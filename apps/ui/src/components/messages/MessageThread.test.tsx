@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import i18next from 'i18next';
 import type { ConversationDTO, MessageDTO } from '@cyberstars/shared/messages';
@@ -348,5 +348,50 @@ describe('DraftThread', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('nope');
     expect(onSend).toHaveBeenCalledWith('hi');
     expect(box().value).toBe('hi');
+  });
+});
+
+describe('MessageThread edit box (#615)', () => {
+  // jsdom has no scrollIntoView; each test file runs in its own window
+  const seen = vi.fn();
+  beforeEach(() => {
+    Element.prototype.scrollIntoView = seen;
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('opens as tall as the whole message, with the caret at its end', async () => {
+    const content = 'line one\nline two\nline three';
+    h.service.getHistory.mockResolvedValue({ messages: [msg({ content })], hasMore: false });
+    // 20px a line plus 16px of padding; the borders take 2px
+    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      return this instanceof HTMLTextAreaElement ? this.value.split('\n').length * 20 + 16 : 0;
+    });
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(40);
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(38);
+    renderThread();
+    await screen.findByText(/line one/);
+    openMenu();
+    fireEvent.click(screen.getByText('Edit'));
+
+    const editor = screen.getByRole('textbox', { name: 'Edit' }) as HTMLTextAreaElement;
+    expect(editor.style.height).toBe('78px');
+    expect(editor).toHaveFocus();
+    expect(editor.selectionStart).toBe(content.length);
+  });
+
+  it('keeps itself in sight inside the thread as it opens and grows', async () => {
+    renderThread();
+    await screen.findByText('salut');
+    openMenu();
+    fireEvent.click(screen.getByText('Edit'));
+    expect(seen).toHaveBeenLastCalledWith({ block: 'nearest' });
+
+    const calls = seen.mock.calls.length;
+    fireEvent.change(screen.getByDisplayValue('salut'), { target: { value: 'salut\nBen' } });
+    expect(seen.mock.calls.length).toBeGreaterThan(calls);
   });
 });
