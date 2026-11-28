@@ -1,6 +1,10 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowUp } from 'lucide-react';
+import { useAutoGrow } from '../../hooks/useAutoGrow';
+
+// The box grows with the text up to this, as the tutor's does, then scrolls
+const BOX_MAX_PX = 160;
 
 // onSend throws when the message wasn't sent; the thread says why through `error`
 export function MessageComposer({
@@ -13,6 +17,8 @@ export function MessageComposer({
   const { t } = useTranslation();
   const [value, setValue] = useState('');
   const [sending, setSending] = useState(false);
+  const boxRef = useRef<HTMLTextAreaElement>(null);
+  useAutoGrow(boxRef, value, BOX_MAX_PX);
 
   const submit = async () => {
     const content = value.trim();
@@ -40,6 +46,7 @@ export function MessageComposer({
         {/* The send button sits inside the box as an arrow, as in the tutor's panel */}
         <div className="relative">
           <textarea
+            ref={boxRef}
             value={value}
             onChange={(e) => setValue(e.target.value)}
             onKeyDown={(e) => {
@@ -52,7 +59,7 @@ export function MessageComposer({
             maxLength={2000}
             placeholder={t('messages.composerPlaceholder')}
             aria-label={t('messages.composerPlaceholder')}
-            className="block w-full resize-none max-h-32 min-h-[44px] pl-4 pr-12 py-[11px] rounded-[22px] bg-[var(--glass)] border border-[var(--border)] text-[13.5px] leading-5 text-[var(--text)] placeholder:text-[var(--text3)] focus:outline-none focus:border-[var(--accent)]/60"
+            className="block w-full resize-none min-h-[44px] pl-4 pr-12 py-[11px] rounded-[22px] bg-[var(--glass)] border border-[var(--border)] text-[13.5px] leading-5 text-[var(--text)] placeholder:text-[var(--text3)] focus:outline-none focus:border-[var(--accent)]/60"
           />
           <button
             type="submit"
