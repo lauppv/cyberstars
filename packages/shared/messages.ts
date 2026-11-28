@@ -65,4 +65,7 @@ export type DmSocketFrame =
       channel: 'dm';
       type: 'reaction';
       payload: { conversationId: number; messageId: number; reactions: MessageReactionDTO[] };
-    };
+    }
+  // The user deleted the conversation for themselves: sent only to their own
+  // tabs, so it leaves the inbox everywhere. The other side gets nothing.
+  | { channel: 'dm'; type: 'hidden'; payload: { conversationId: number } };

@@ -76,32 +76,53 @@ export function listConversations(
 
 // Unread counts per conversation for a user: messages the *other* side sent that
 // this user hasn't read yet. Deleted messages don't count; there is nothing
-// left to read, and a badge pointing at a redacted bubble is just noise. One
-// grouped query, not one per conversation.
+// left to read, and a badge pointing at a redacted bubble is just noise. Nor do
+// the ones the user hid by deleting the conversation. One grouped query, not
+// one per conversation.
 export async function unreadByConversation(userId: number): Promise<Map<number, number>> {
-  const rows = await prisma.directMessage.groupBy({
-    by: ['conversationId'],
-    where: {
-      readAt: null,
-      deleted: false,
-      senderId: { not: userId },
-      conversation: { OR: [{ userAId: userId }, { userBId: userId }] },
-    },
-    _count: { _all: true },
-  });
-  return new Map(rows.map((r) => [r.conversationId, r._count._all]));
+  const rows = await prisma.$queryRaw<{ conversationId: number; count: bigint }[]>`
+    SELECT m."conversation_id" AS "conversationId", COUNT(*) AS "count"
+    FROM "direct_messages" m
+    JOIN "conversations" c ON c."id" = m."conversation_id"
+    WHERE m."read_at" IS NULL
+      AND m."deleted" = false
+      AND m."sender_id" <> ${userId}
+      AND (
+        (c."user_a_id" = ${userId} AND m."id" > COALESCE(c."user_a_hidden_up_to", 0))
+        OR (c."user_b_id" = ${userId} AND m."id" > COALESCE(c."user_b_hidden_up_to", 0))
+      )
+    GROUP BY m."conversation_id"`;
+  return new Map(rows.map((r) => [r.conversationId, Number(r.count)]));
 }
 
+// `after`: the last message the reader hid, so only the ones after it come back
 export function listMessages(
   conversationId: number,
   take: number,
   before?: number,
+  after?: number | null,
 ): Promise<MessageRow[]> {
+  const id = { ...(before ? { lt: before } : {}), ...(after ? { gt: after } : {}) };
   return prisma.directMessage.findMany({
-    where: { conversationId, ...(before ? { id: { lt: before } } : {}) },
+    where: { conversationId, ...(before || after ? { id } : {}) },
     orderBy: { id: 'desc' },
     take,
     include: reactionsInclude,
+  });
+}
+
+// Deletes the conversation for one side only: everything up to its newest
+// message is hidden from that side, and the other side keeps it all.
+export async function hideConversation(conversationId: number, side: 'A' | 'B'): Promise<void> {
+  const newest = await prisma.directMessage.findFirst({
+    where: { conversationId },
+    orderBy: { id: 'desc' },
+    select: { id: true },
+  });
+  if (!newest) return;
+  await prisma.conversation.update({
+    where: { id: conversationId },
+    data: side === 'A' ? { userAHiddenUpTo: newest.id } : { userBHiddenUpTo: newest.id },
   });
 }
 

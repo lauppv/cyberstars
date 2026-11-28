@@ -40,6 +40,19 @@ export async function getHistory(req: Request, res: Response, next: NextFunction
   }
 }
 
+export async function deleteConversation(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
+  try {
+    await messagesService.deleteConversation(req.user!.id, conversationId(req));
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+}
+
 export async function sendMessage(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const message = await messagesService.sendMessage(

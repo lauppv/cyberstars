@@ -55,6 +55,8 @@ router.post(
   validateBody(sendMessageSchema),
   messagesController.sendMessage,
 );
+// Deletes the conversation only for the caller
+router.delete('/conversations/:id', messagesController.deleteConversation);
 router.post('/conversations/:id/read', validateBody(markReadSchema), messagesController.markRead);
 router.patch(
   '/:messageId',

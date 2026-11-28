@@ -12,6 +12,7 @@ const mockRepo = {
   editMessage: vi.fn(),
   softDeleteMessage: vi.fn(),
   toggleReaction: vi.fn(),
+  hideConversation: vi.fn(),
 };
 const mockUserRepo = { findById: vi.fn() };
 const mockWs = { pushToUser: vi.fn() };
@@ -41,6 +42,7 @@ const {
   deleteMessage,
   toggleReaction,
   reportMessage,
+  deleteConversation,
 } = await import('./messages.service.js');
 
 function convRow(over: Partial<Record<string, unknown>> = {}) {
@@ -48,6 +50,8 @@ function convRow(over: Partial<Record<string, unknown>> = {}) {
     id: 100,
     userAId: 1,
     userBId: 2,
+    userAHiddenUpTo: null,
+    userBHiddenUpTo: null,
     createdAt: new Date('2026-07-17T10:00:00.000Z'),
     updatedAt: new Date('2026-07-17T11:00:00.000Z'),
     userA: { id: 1, name: 'Ada', avatarUrl: '/a.png', role: 'ADMIN' },
@@ -159,7 +163,7 @@ describe('messages.service getHistory', () => {
       msgRow({ id: 1 }),
     ]);
     const res = await getHistory(1, 100, 2);
-    expect(mockRepo.listMessages).toHaveBeenCalledWith(100, 3, undefined);
+    expect(mockRepo.listMessages).toHaveBeenCalledWith(100, 3, undefined, null);
     expect(res.messages).toHaveLength(2);
     expect(res.hasMore).toBe(true);
   });
@@ -509,6 +513,85 @@ describe('messages.service blocks (CYB-140)', () => {
     expect(res.reactions).toEqual([{ emoji: '👍', userId: 1 }]);
     expect(mockWs.pushToUser.mock.calls.map((c) => c[0])).toEqual([1]);
     error.mockRestore();
+  });
+});
+
+describe('messages.service deleteConversation (#503)', () => {
+  it('hides the conversation for the caller only and tells only their own tabs', async () => {
+    mockRepo.findConversation.mockResolvedValue(convRow({ messages: [msgRow()] }));
+    await deleteConversation(2, 100);
+    expect(mockRepo.hideConversation).toHaveBeenCalledWith(100, 'B');
+    expect(mockWs.pushToUser.mock.calls).toEqual([
+      [2, { channel: 'dm', type: 'hidden', payload: { conversationId: 100 } }],
+    ]);
+  });
+
+  it('404s for someone outside the conversation, and once it is already deleted', async () => {
+    mockRepo.findConversation.mockResolvedValue(convRow({ messages: [msgRow()] }));
+    await expect(deleteConversation(3, 100)).rejects.toMatchObject({ statusCode: 404 });
+    mockRepo.findConversation.mockResolvedValue(
+      convRow({ userAHiddenUpTo: 500, messages: [msgRow()] }),
+    );
+    await expect(deleteConversation(1, 100)).rejects.toMatchObject({ statusCode: 404 });
+    expect(mockRepo.hideConversation).not.toHaveBeenCalled();
+  });
+
+  it('keeps a deleted conversation out of the inbox until a newer message comes', async () => {
+    mockRepo.listConversations.mockResolvedValue([
+      convRow({ id: 100, userAHiddenUpTo: 500, messages: [msgRow({ id: 500 })] }),
+      convRow({ id: 101, userAHiddenUpTo: 500, messages: [msgRow({ id: 501 })] }),
+    ]);
+    expect((await getInbox(1)).map((c) => c.id)).toEqual([101]);
+    // The other side still sees both
+    expect((await getInbox(2)).map((c) => c.id)).toEqual([100, 101]);
+  });
+
+  it('shows only the messages after the hidden ones', async () => {
+    mockRepo.findConversation.mockResolvedValue(
+      convRow({ userAHiddenUpTo: 500, messages: [msgRow({ id: 501 })] }),
+    );
+    mockRepo.listMessages.mockResolvedValue([msgRow({ id: 501 })]);
+    await getHistory(1, 100);
+    expect(mockRepo.listMessages).toHaveBeenCalledWith(100, 31, undefined, 500);
+    await getHistory(2, 100);
+    expect(mockRepo.listMessages).toHaveBeenLastCalledWith(100, 31, undefined, null);
+  });
+
+  it('404s while nothing came after the hidden messages', async () => {
+    mockRepo.findConversation.mockResolvedValue(
+      convRow({ userAHiddenUpTo: 500, messages: [msgRow({ id: 500 })] }),
+    );
+    await expect(getHistory(1, 100)).rejects.toMatchObject({ statusCode: 404 });
+    await expect(sendMessage(1, 100, 'hi')).rejects.toMatchObject({ statusCode: 404 });
+  });
+
+  it('refuses reacting to, editing or deleting a message one hid', async () => {
+    mockRepo.findConversation.mockResolvedValue(
+      convRow({ userAHiddenUpTo: 500, messages: [msgRow({ id: 501 })] }),
+    );
+    mockRepo.findMessage.mockResolvedValue(msgRow({ id: 500, senderId: 1 }));
+    await expect(toggleReaction(1, 500, '👍')).rejects.toMatchObject({ statusCode: 404 });
+    await expect(editMessage(1, 500, 'x')).rejects.toMatchObject({ statusCode: 404 });
+    await expect(deleteMessage(1, 500)).rejects.toMatchObject({ statusCode: 404 });
+    expect(mockRepo.toggleReaction).not.toHaveBeenCalled();
+    expect(mockRepo.editMessage).not.toHaveBeenCalled();
+    expect(mockRepo.softDeleteMessage).not.toHaveBeenCalled();
+  });
+
+  it("keeps the other side's changes to a hidden message off the screen of the one who hid it", async () => {
+    mockRepo.findConversation.mockResolvedValue(
+      convRow({ userAHiddenUpTo: 500, messages: [msgRow({ id: 501 })] }),
+    );
+    mockRepo.findMessage.mockResolvedValue(msgRow({ id: 500, senderId: 2 }));
+    mockRepo.editMessage.mockResolvedValue(msgRow({ id: 500, senderId: 2, content: 'x' }));
+    mockRepo.softDeleteMessage.mockResolvedValue(msgRow({ id: 500, senderId: 2, deleted: true }));
+    mockRepo.toggleReaction.mockResolvedValue([]);
+
+    await editMessage(2, 500, 'x');
+    await toggleReaction(2, 500, '👍');
+    await deleteMessage(2, 500);
+
+    expect(mockWs.pushToUser.mock.calls.map((c) => c[0])).toEqual([2, 2, 2]);
   });
 });
 

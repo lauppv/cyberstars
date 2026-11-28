@@ -25,6 +25,11 @@ export function sendMessage(conversationId: number, content: string) {
   });
 }
 
+// Deletes the conversation only for the current user
+export function deleteConversation(conversationId: number) {
+  return api.delete<{ ok: boolean }>(`/api/messages/conversations/${conversationId}`);
+}
+
 export function markRead(conversationId: number, upToMessageId: number) {
   return api.post<{ ok: boolean }>(`/api/messages/conversations/${conversationId}/read`, {
     upToMessageId,

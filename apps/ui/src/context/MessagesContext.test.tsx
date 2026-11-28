@@ -126,6 +126,17 @@ describe('MessagesContext', () => {
     expect(screen.getByTestId('count')).toHaveTextContent('0');
   });
 
+  it('drops a conversation deleted in another tab', async () => {
+    h.service.getConversations.mockResolvedValue({
+      conversations: [conv({ id: 10, unreadCount: 2 }), conv({ id: 11, unreadCount: 1 })],
+    });
+    renderProvider();
+    await waitFor(() => expect(screen.getByTestId('ids')).toHaveTextContent('10,11'));
+    dispatch({ channel: 'dm', type: 'hidden', payload: { conversationId: 10 } });
+    expect(screen.getByTestId('ids')).toHaveTextContent('11');
+    expect(screen.getByTestId('unread')).toHaveTextContent('1');
+  });
+
   it('marks the inbox as failed until a load goes through', async () => {
     h.service.getConversations.mockRejectedValueOnce(new Error('down'));
     renderProvider();
