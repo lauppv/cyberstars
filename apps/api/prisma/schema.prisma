@@ -189,11 +189,15 @@ model UserBlock {
 // ordered pair (userAId < userBId) so A<->B and B<->A can't create duplicate
 // rows; the @@unique enforces exactly one conversation per pair.
 model Conversation {
-  id        Int      @id @default(autoincrement())
-  userAId   Int      @map("user_a_id")
-  userBId   Int      @map("user_b_id")
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
+  id              Int      @id @default(autoincrement())
+  userAId         Int      @map("user_a_id")
+  userBId         Int      @map("user_b_id")
+  // Each side can delete the conversation for themselves: the id of the last
+  // message they hid. They see only the messages after it; null hides nothing.
+  userAHiddenUpTo Int?     @map("user_a_hidden_up_to")
+  userBHiddenUpTo Int?     @map("user_b_hidden_up_to")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @default(now()) @updatedAt @map("updated_at")
 
   userA    User            @relation("ConvA", fields: [userAId], references: [id], onDelete: Cascade)
   userB    User            @relation("ConvB", fields: [userBId], references: [id], onDelete: Cascade)
