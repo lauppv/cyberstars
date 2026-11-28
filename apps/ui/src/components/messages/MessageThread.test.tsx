@@ -460,3 +460,76 @@ describe('MessageThread ⋮ menu (#615)', () => {
     expect(screen.getByRole('menu')).toHaveClass('top-full');
   });
 });
+
+describe('MessageThread reading place (#615)', () => {
+  // jsdom scrolls nothing: the thread holds 1000px, shows 400 and sits where
+  // the test scrolls it
+  function scrollable(pane: HTMLElement) {
+    let top = 600;
+    Object.defineProperty(pane, 'scrollHeight', { configurable: true, get: () => 1000 });
+    Object.defineProperty(pane, 'clientHeight', { configurable: true, get: () => 400 });
+    Object.defineProperty(pane, 'scrollTop', {
+      configurable: true,
+      get: () => top,
+      set: (v: number) => {
+        top = Math.min(v, 600);
+      },
+    });
+    return {
+      scrollTo(v: number) {
+        top = v;
+        fireEvent.scroll(pane);
+      },
+      top: () => top,
+    };
+  }
+
+  const older = msg({ id: 99, senderId: 2, content: 'first' });
+  const newer = msg({ id: 100, content: 'second' });
+
+  it('stays where the student reads when they react to a message further up', async () => {
+    h.service.getHistory.mockResolvedValue({ messages: [newer, older], hasMore: false });
+    renderThread();
+    const pane = (await screen.findByText('first')).closest('.overflow-y-auto') as HTMLElement;
+    const scroll = scrollable(pane);
+    scroll.scrollTo(0);
+
+    h.service.toggleReaction.mockResolvedValueOnce({
+      message: { ...older, reactions: [{ userId: 1, emoji: '😎' }] },
+    });
+    fireEvent.click(screen.getAllByRole('button', { name: 'Message actions' })[0]);
+    fireEvent.click(screen.getByText('😎'));
+    expect(await screen.findByRole('button', { pressed: true })).toBeInTheDocument();
+    expect(scroll.top()).toBe(0);
+  });
+
+  it('goes to a new message even from further up', async () => {
+    h.service.getHistory.mockResolvedValue({ messages: [newer, older], hasMore: false });
+    renderThread();
+    const pane = (await screen.findByText('first')).closest('.overflow-y-auto') as HTMLElement;
+    const scroll = scrollable(pane);
+    scroll.scrollTo(0);
+
+    h.service.sendMessage.mockResolvedValueOnce({ message: msg({ id: 101, content: 'third' }) });
+    fireEvent.change(box(), { target: { value: 'third' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+    await waitFor(() => expect(h.service.sendMessage).toHaveBeenCalled());
+    await waitFor(() => expect(scroll.top()).toBe(600));
+  });
+
+  it('stays at the bottom when the newest message changes there', async () => {
+    h.service.getHistory.mockResolvedValue({ messages: [newer, older], hasMore: false });
+    renderThread();
+    const pane = (await screen.findByText('first')).closest('.overflow-y-auto') as HTMLElement;
+    const scroll = scrollable(pane);
+    scroll.scrollTo(590);
+
+    h.service.toggleReaction.mockResolvedValueOnce({
+      message: { ...newer, reactions: [{ userId: 2, emoji: '😎' }] },
+    });
+    fireEvent.click(screen.getAllByRole('button', { name: 'Message actions' })[1]);
+    fireEvent.click(screen.getByText('😎'));
+    expect(await screen.findByRole('button', { pressed: false })).toBeInTheDocument();
+    expect(scroll.top()).toBe(600);
+  });
+});

@@ -129,6 +129,9 @@ function ThreadHeader({
   );
 }
 
+// How near the bottom still counts as reading the newest messages
+const BOTTOM_PX = 40;
+
 // The edit box grows with the text like the message box, though higher, since
 // it edits a message already written
 const EDIT_MAX_PX = 240;
@@ -379,19 +382,45 @@ export function MessageThread({
   );
   useUserSocketFrames(onFrame);
 
-  // Keep the view pinned to the newest message, except after a load-older
-  // prepend, where the reading position is restored instead.
+  // Whether the thread was at its newest message when last scrolled, and which
+  // message was the newest then
+  const atBottomRef = useRef(true);
+  const newestIdRef = useRef<number | null>(null);
+  const onThreadScroll = () => {
+    const el = scrollRef.current;
+    if (el) atBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < BOTTOM_PX;
+  };
+
+  // Go to a new message, and stay at the bottom for one already read there that
+  // changed (a reaction, an edit); a change to one further up (a reaction from
+  // its ⋮) leaves the reading place alone. After a load-older prepend the
+  // reading position is restored instead.
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
+    const newestId = messages[messages.length - 1]?.id ?? null;
     const prepend = prependRef.current;
     if (prepend) {
       prependRef.current = null;
       el.scrollTop = prepend.top + (el.scrollHeight - prepend.height);
-    } else {
+    } else if (newestId !== newestIdRef.current || atBottomRef.current) {
       el.scrollTop = el.scrollHeight;
+      atBottomRef.current = true;
     }
+    newestIdRef.current = newestId;
   }, [messages]);
+
+  // A thread that gets shorter (the message box growing, a phone's keyboard)
+  // keeps its newest message in sight
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const resized = new ResizeObserver(() => {
+      if (atBottomRef.current) el.scrollTop = el.scrollHeight;
+    });
+    resized.observe(el);
+    return () => resized.disconnect();
+  }, []);
 
   const loadOlder = useCallback(() => {
     const oldest = messages[0]?.id;
@@ -534,6 +563,7 @@ export function MessageThread({
 
       <div
         ref={scrollRef}
+        onScroll={onThreadScroll}
         // A step darker than the header and the box, so the conversation reads as its own pane
         className="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-3 chat-glow"
       >
