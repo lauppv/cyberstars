@@ -68,6 +68,22 @@ describe('useAutoGrow', () => {
     expect(box().style.height).toBe('84px');
   });
 
+  it('keeps its wrapper as tall as it was while it measures, and lets go after', () => {
+    layout(linesOf);
+    const held: string[] = [];
+    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      held.push(this.parentElement!.style.minHeight);
+      return linesOf(this as HTMLTextAreaElement) * 20 + 22;
+    });
+    const { rerender } = render(<Probe value="a" />);
+    rerender(<Probe value={'a\nb\nc'} />);
+    expect(held.at(-1)).toBe('44px');
+    expect(box().parentElement!.style.minHeight).toBe('');
+    expect(box().style.height).toBe('84px');
+  });
+
   it('measures again when the window changes size', () => {
     let lines = 1;
     layout(() => lines);

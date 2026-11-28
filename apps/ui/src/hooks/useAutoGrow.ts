@@ -52,10 +52,17 @@ export function useAutoGrow(
 
 function fit(box: HTMLTextAreaElement, maxPx: number) {
   const max = Math.min(maxPx, Math.floor(window.innerHeight * WINDOW_SHARE));
+  // To measure, the box drops to one line for a moment. Its wrapper keeps its
+  // height meanwhile, so nothing around it moves: otherwise a thread scrolled to
+  // the bottom gets taller for that moment, the browser (Firefox) pulls its
+  // scroll up, and it stays up once the box is tall again
+  const wrapper = box.parentElement;
+  if (wrapper) wrapper.style.minHeight = `${wrapper.offsetHeight}px`;
   box.style.height = 'auto';
   const borders = box.offsetHeight - box.clientHeight;
   const height = box.scrollHeight + borders;
   box.style.height = `${Math.min(height, max)}px`;
+  if (wrapper) wrapper.style.minHeight = '';
   // A scrollbar only once the text is taller than the box
   box.style.overflowY = height > max ? 'auto' : 'hidden';
 }
