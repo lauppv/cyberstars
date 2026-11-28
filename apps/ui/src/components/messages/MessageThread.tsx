@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Ban, Check, CheckCheck } from 'lucide-react';
+import { ArrowLeft, Ban, Check, CheckCheck, Trash2 } from 'lucide-react';
 import { Avatar } from '../ui/Avatar';
 import i18next from 'i18next';
 import { useMessages } from '../../context/MessagesContext';
@@ -59,14 +59,18 @@ function ThreadHeader({
   other,
   onBack,
   onBlocked,
+  onDelete,
 }: {
   other: ConversationParticipant;
   onBack: () => void;
   // Set where Block is offered: after the block the conversation is hidden
   onBlocked?: () => void;
+  // Set on a conversation that exists: deletes it only for the current user
+  onDelete?: () => Promise<void>;
 }) {
   const { t } = useTranslation();
   const [confirming, setConfirming] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const block = async () => {
     await blocksService.block(other.id);
     setConfirming(false);
@@ -85,17 +89,40 @@ function ThreadHeader({
         <Avatar url={other.avatarUrl} userId={other.id} size={36} />
         <span className="font-semibold text-[15px] text-[var(--text)] truncate">{other.name}</span>
       </UserLink>
-      {onBlocked && !other.staff && (
-        <button
-          onClick={() => setConfirming(true)}
-          className="ml-auto flex-shrink-0 flex items-center gap-1.5 h-8 px-2.5 rounded-[var(--radius-sm)] text-[12px] text-[var(--text3)] hover:text-[var(--error)] hover:bg-[var(--error)]/10 bg-transparent border-none cursor-pointer transition"
-        >
-          <Ban size={14} aria-hidden />
-          {t('block.block')}
-        </button>
-      )}
+      <div className="ml-auto flex-shrink-0 flex items-center gap-1">
+        {onDelete && (
+          <button
+            onClick={() => setDeleting(true)}
+            aria-label={t('messages.deleteConversation')}
+            title={t('messages.deleteConversation')}
+            className="w-8 h-8 flex items-center justify-center rounded-[var(--radius-sm)] text-[var(--text3)] hover:text-[var(--error)] hover:bg-[var(--error)]/10 bg-transparent border-none cursor-pointer transition"
+          >
+            <Trash2 size={15} aria-hidden />
+          </button>
+        )}
+        {onBlocked && !other.staff && (
+          <button
+            onClick={() => setConfirming(true)}
+            className="flex items-center gap-1.5 h-8 px-2.5 rounded-[var(--radius-sm)] text-[12px] text-[var(--text3)] hover:text-[var(--error)] hover:bg-[var(--error)]/10 bg-transparent border-none cursor-pointer transition"
+          >
+            <Ban size={14} aria-hidden />
+            {t('block.block')}
+          </button>
+        )}
+      </div>
       {confirming && (
         <BlockDialog name={other.name} onConfirm={block} onClose={() => setConfirming(false)} />
+      )}
+      {deleting && onDelete && (
+        <ConfirmDialog
+          title={t('messages.deleteConversationTitle')}
+          confirmLabel={t('messages.delete')}
+          danger
+          onConfirm={onDelete}
+          onClose={() => setDeleting(false)}
+        >
+          {t('messages.deleteConversationText', { name: other.name })}
+        </ConfirmDialog>
       )}
     </div>
   );
@@ -385,9 +412,21 @@ export function MessageThread({
     onBack();
   };
 
+  // Gone only for this student; the dialog stays open with the reason if it fails
+  const onDelete = async () => {
+    await messagesService.deleteConversation(conversation.id);
+    dropConversation(conversation.id);
+    onBack();
+  };
+
   return (
     <div className="flex flex-col h-full">
-      <ThreadHeader other={conversation.other} onBack={onBack} onBlocked={onBlocked} />
+      <ThreadHeader
+        other={conversation.other}
+        onBack={onBack}
+        onBlocked={onBlocked}
+        onDelete={onDelete}
+      />
       {reporting && (
         <ConfirmDialog
           title={t('report.title')}

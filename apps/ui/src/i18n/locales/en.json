@@ -477,7 +477,10 @@
     "seen": "Seen",
     "sent": "Sent",
     "actions": "Message actions",
-    "emptyInboxHint": "Start one from someone's profile or your connections."
+    "emptyInboxHint": "Start one from someone's profile or your connections.",
+    "deleteConversation": "Delete conversation",
+    "deleteConversationTitle": "Delete this conversation?",
+    "deleteConversationText": "It is deleted only for you: {{name}} keeps all the messages. If one of you writes again, the conversation comes back with only the new messages."
   },
   "block": {
     "block": "Block",

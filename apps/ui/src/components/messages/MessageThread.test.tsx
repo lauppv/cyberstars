@@ -13,6 +13,7 @@ const h = vi.hoisted(() => ({
     deleteMessage: vi.fn(),
     toggleReaction: vi.fn(),
     reportMessage: vi.fn(),
+    deleteConversation: vi.fn(),
   },
   blocks: { block: vi.fn() },
   // Stable, as the real context's are: new ones each render would reload the history
@@ -289,6 +290,46 @@ describe('MessageThread block and report (CYB-140)', () => {
   });
 });
 
+describe('MessageThread delete conversation (#503)', () => {
+  it('deletes after asking, then takes it out of the inbox and goes back to the list', async () => {
+    h.service.deleteConversation.mockResolvedValue({ ok: true });
+    const onBack = vi.fn();
+    render(<MessageThread conversation={conversation} currentUserId={1} onBack={onBack} />);
+    await screen.findByText('salut');
+    fireEvent.click(screen.getByRole('button', { name: 'Delete conversation' }));
+    expect(screen.getByRole('dialog')).toHaveTextContent('Ben keeps all the messages');
+    fireEvent.click(screen.getByRole('dialog').querySelectorAll('button')[1]);
+    await waitFor(() => expect(onBack).toHaveBeenCalled());
+    expect(h.service.deleteConversation).toHaveBeenCalledWith(conversation.id);
+    expect(h.messages.dropConversation).toHaveBeenCalledWith(conversation.id);
+  });
+
+  it('keeps the dialog open and says why when it fails', async () => {
+    h.service.deleteConversation.mockRejectedValue(new Error('nope'));
+    const onBack = vi.fn();
+    render(<MessageThread conversation={conversation} currentUserId={1} onBack={onBack} />);
+    await screen.findByText('salut');
+    fireEvent.click(screen.getByRole('button', { name: 'Delete conversation' }));
+    fireEvent.click(screen.getByRole('dialog').querySelectorAll('button')[1]);
+    expect(await screen.findByRole('alert')).toHaveTextContent('nope');
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(onBack).not.toHaveBeenCalled();
+    expect(h.messages.dropConversation).not.toHaveBeenCalled();
+  });
+
+  it('offers it for someone of the team too', async () => {
+    render(
+      <MessageThread
+        conversation={{ ...conversation, other: { ...conversation.other, staff: true } }}
+        currentUserId={1}
+        onBack={() => {}}
+      />,
+    );
+    await screen.findByText('salut');
+    expect(screen.getByRole('button', { name: 'Delete conversation' })).toBeInTheDocument();
+  });
+});
+
 describe('DraftThread', () => {
   const ben = { id: 2, name: 'Ben', avatarUrl: null, staff: false };
 
@@ -296,6 +337,7 @@ describe('DraftThread', () => {
     render(<DraftThread other={ben} onSend={vi.fn()} onBack={() => {}} />);
     expect(screen.getByText('Ben')).toBeInTheDocument();
     expect(h.service.getHistory).not.toHaveBeenCalled();
+    expect(screen.queryByRole('button', { name: 'Delete conversation' })).toBeNull();
   });
 
   it('keeps the text and says why when the first message is not sent', async () => {

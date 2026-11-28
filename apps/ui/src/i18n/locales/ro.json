@@ -507,7 +507,10 @@
     "seen": "Văzut",
     "sent": "Trimis",
     "actions": "Acțiuni mesaj",
-    "emptyInboxHint": "Începe una din profilul cuiva sau din conexiunile tale."
+    "emptyInboxHint": "Începe una din profilul cuiva sau din conexiunile tale.",
+    "deleteConversation": "Șterge conversația",
+    "deleteConversationTitle": "Ștergi conversația?",
+    "deleteConversationText": "Se șterge doar pentru tine: {{name}} păstrează toate mesajele. Dacă unul dintre voi scrie din nou, conversația revine doar cu mesajele noi."
   },
   "block": {
     "block": "Blochează",

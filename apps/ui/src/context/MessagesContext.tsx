@@ -29,8 +29,8 @@ interface MessagesContextValue {
   // don't inflate the unread badge (they're being read live).
   setActiveConversation: (id: number | null) => void;
   markConversationRead: (id: number) => void;
-  // Takes a conversation out of the inbox at once, as after a block, without
-  // waiting for a reload that might fail
+  // Takes a conversation out of the inbox at once, as after a block or a
+  // delete, without waiting for a reload that might fail
   dropConversation: (id: number) => void;
 }
 
@@ -141,6 +141,11 @@ export function MessagesProvider({ children }: { children: ReactNode }) {
     );
   }, []);
 
+  // Deleted in another tab: it leaves this tab's inbox too
+  const applyHidden = useCallback((conversationId: number) => {
+    setConversations((prev) => prev.filter((c) => c.id !== conversationId));
+  }, []);
+
   const onFrame = useCallback(
     (frame: UserSocketFrame) => {
       if (frame.channel !== 'dm') return;
@@ -149,8 +154,9 @@ export function MessagesProvider({ children }: { children: ReactNode }) {
       else if (frame.type === 'deleted') applyDeleted(frame.payload);
       else if (frame.type === 'read' && frame.payload.readerId === user?.id)
         applyOwnRead(frame.payload.conversationId);
+      else if (frame.type === 'hidden') applyHidden(frame.payload.conversationId);
     },
-    [applyIncoming, applyEdited, applyDeleted, applyOwnRead, user?.id],
+    [applyIncoming, applyEdited, applyDeleted, applyOwnRead, applyHidden, user?.id],
   );
   useUserSocketFrames(onFrame);
 
