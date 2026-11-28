@@ -395,3 +395,68 @@ describe('MessageThread edit box (#615)', () => {
     expect(seen.mock.calls.length).toBeGreaterThan(calls);
   });
 });
+
+describe('MessageThread ⋮ menu (#615)', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  // jsdom lays nothing out: the ⋮ stands where the test says, in a window of
+  // 1024 by 768, and the menu is 224 by 150
+  function layout(triggerTop: number, triggerLeft = 600) {
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      if (this.querySelector(':scope > [aria-label="Message actions"]')) {
+        return {
+          top: triggerTop,
+          bottom: triggerTop + 24,
+          left: triggerLeft,
+          right: triggerLeft + 24,
+        } as DOMRect;
+      }
+      return { top: 0, bottom: 0, left: 0, right: 0 } as DOMRect;
+    });
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(150);
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(224);
+  }
+
+  it('opens below the ⋮ when there is room', async () => {
+    layout(300);
+    renderThread();
+    await screen.findByText('salut');
+    openMenu();
+    expect(screen.getByRole('menu')).toHaveClass('top-full');
+  });
+
+  it('opens above the ⋮ on a message at the bottom of the thread', async () => {
+    layout(720);
+    renderThread();
+    await screen.findByText('salut');
+    openMenu();
+    expect(screen.getByRole('menu')).toHaveClass('bottom-full');
+    expect(screen.getByRole('menu')).not.toHaveClass('top-full');
+  });
+
+  it('moves sideways to stay inside the window', async () => {
+    // Mine, so aligned to the ⋮'s right edge, which is at 124: it would start at -100
+    layout(300, 100);
+    renderThread();
+    await screen.findByText('salut');
+    openMenu();
+    expect(screen.getByRole('menu').style.transform).toBe('translateX(108px)');
+  });
+
+  it('opens below again the next time there is room', async () => {
+    layout(720);
+    renderThread();
+    await screen.findByText('salut');
+    openMenu();
+    expect(screen.getByRole('menu')).toHaveClass('bottom-full');
+    openMenu();
+    vi.restoreAllMocks();
+    layout(300);
+    openMenu();
+    expect(screen.getByRole('menu')).toHaveClass('top-full');
+  });
+});

@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { EMOJIS } from '../ui/emojiPalette';
+import { placeMenu, seenBounds, type Place } from './menuPlacement';
 
 // A "⋮" trigger opening a per-message menu: react (emoji grid) plus
 // edit/delete for the owner, or report for a message received. With a mouse it
@@ -23,7 +24,35 @@ export function MessageActions({
 }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const [place, setPlace] = useState<Place>({ up: false, shift: 0 });
   const rootRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  // Measured before the menu is painted, so it never shows in the wrong place
+  // first; again when the window changes size
+  useLayoutEffect(() => {
+    if (!open) return;
+    const measure = (reveal: boolean) => {
+      const root = rootRef.current;
+      const menu = menuRef.current;
+      if (!root || !menu) return;
+      const next = placeMenu(
+        root.getBoundingClientRect(),
+        { width: menu.offsetWidth, height: menu.offsetHeight },
+        seenBounds(root),
+        align,
+      );
+      setPlace((p) => (p.up === next.up && p.shift === next.shift ? p : next));
+      if (reveal && !next.fits) {
+        // Once it stands below; in the frame after this layout
+        requestAnimationFrame(() => menuRef.current?.scrollIntoView?.({ block: 'nearest' }));
+      }
+    };
+    measure(true);
+    const onResize = () => measure(false);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [open, align]);
 
   useEffect(() => {
     if (!open) return;
@@ -55,8 +84,10 @@ export function MessageActions({
       </button>
       {open && (
         <div
+          ref={menuRef}
           role="menu"
-          className={`absolute ${align === 'right' ? 'right-0' : 'left-0'} top-full z-20 mt-1 w-[224px] p-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--popover)] shadow-lg`}
+          style={place.shift ? { transform: `translateX(${place.shift}px)` } : undefined}
+          className={`absolute ${align === 'right' ? 'right-0' : 'left-0'} ${place.up ? 'bottom-full mb-1' : 'top-full mt-1'} z-20 w-[224px] p-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--popover)] shadow-lg`}
         >
           <div className="grid grid-cols-8 gap-0.5">
             {EMOJIS.map((emoji) => (
