@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Ban, Check, CheckCheck, Trash2 } from 'lucide-react';
 import { Avatar } from '../ui/Avatar';
@@ -11,6 +11,7 @@ import { BlockDialog, ConfirmDialog } from './ConfirmDialog';
 import * as blocksService from '../../services/blocksService';
 import { UserLink } from '../ui/UserLink';
 import { LoadError } from '../ui/LoadError';
+import { useAutoGrow } from '../../hooks/useAutoGrow';
 import * as messagesService from '../../services/messagesService';
 import type {
   ConversationDTO,
@@ -123,6 +124,92 @@ function ThreadHeader({
         >
           {t('messages.deleteConversationText', { name: other.name })}
         </ConfirmDialog>
+      )}
+    </div>
+  );
+}
+
+// How near the bottom still counts as reading the newest messages
+const BOTTOM_PX = 40;
+
+// The edit box grows with the text like the message box, though higher, since
+// it edits a message already written
+const EDIT_MAX_PX = 240;
+
+// A message edited in place: it opens as tall as the message with the caret at
+// its end, grows as it is written, and keeps itself, its hint and its buttons
+// in sight inside the thread
+function MessageEditor({
+  draft,
+  error,
+  onChange,
+  onSave,
+  onCancel,
+}: {
+  draft: string;
+  error: string | null;
+  onChange: (draft: string) => void;
+  onSave: () => void;
+  onCancel: () => void;
+}) {
+  const { t } = useTranslation();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLTextAreaElement>(null);
+  useAutoGrow(boxRef, draft, EDIT_MAX_PX);
+
+  useLayoutEffect(() => {
+    const box = boxRef.current;
+    if (!box) return;
+    box.focus({ preventScroll: true });
+    box.setSelectionRange(box.value.length, box.value.length);
+    box.scrollTop = box.scrollHeight;
+  }, []);
+
+  // After the height is set (the hook's layout effect runs first): a message at
+  // the top or the bottom of the thread would leave part of the box outside it
+  useLayoutEffect(() => {
+    rootRef.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [draft, error]);
+
+  return (
+    <div ref={rootRef} className="flex flex-col gap-1 items-end w-full">
+      <textarea
+        ref={boxRef}
+        value={draft}
+        onChange={(e) => onChange(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            onSave();
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            onCancel();
+          }
+        }}
+        rows={1}
+        maxLength={2000}
+        aria-label={t('messages.edit')}
+        className="block w-full resize-none min-h-[40px] px-3.5 py-2 rounded-2xl bg-[var(--glass)] border border-[var(--border)] text-[13px] leading-5 text-[var(--text)] focus:outline-none focus:border-[var(--accent)]/60"
+      />
+      <div className="flex items-center gap-2 text-[10px] text-[var(--text3)]">
+        <span>{t('messages.editHint')}</span>
+        <button
+          onClick={onCancel}
+          className="hover:text-[var(--text)] bg-transparent border-none cursor-pointer"
+        >
+          {t('messages.cancel')}
+        </button>
+        <button
+          onClick={onSave}
+          className="text-[var(--accent)] hover:brightness-125 bg-transparent border-none cursor-pointer font-semibold"
+        >
+          {t('messages.save')}
+        </button>
+      </div>
+      {error && (
+        <p role="alert" className="text-[12px] text-[var(--error)]">
+          {error}
+        </p>
       )}
     </div>
   );
@@ -295,19 +382,45 @@ export function MessageThread({
   );
   useUserSocketFrames(onFrame);
 
-  // Keep the view pinned to the newest message, except after a load-older
-  // prepend, where the reading position is restored instead.
+  // Whether the thread was at its newest message when last scrolled, and which
+  // message was the newest then
+  const atBottomRef = useRef(true);
+  const newestIdRef = useRef<number | null>(null);
+  const onThreadScroll = () => {
+    const el = scrollRef.current;
+    if (el) atBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < BOTTOM_PX;
+  };
+
+  // Go to a new message, and stay at the bottom for one already read there that
+  // changed (a reaction, an edit); a change to one further up (a reaction from
+  // its ⋮) leaves the reading place alone. After a load-older prepend the
+  // reading position is restored instead.
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
+    const newestId = messages[messages.length - 1]?.id ?? null;
     const prepend = prependRef.current;
     if (prepend) {
       prependRef.current = null;
       el.scrollTop = prepend.top + (el.scrollHeight - prepend.height);
-    } else {
+    } else if (newestId !== newestIdRef.current || atBottomRef.current) {
       el.scrollTop = el.scrollHeight;
+      atBottomRef.current = true;
     }
+    newestIdRef.current = newestId;
   }, [messages]);
+
+  // A thread that gets shorter (the message box growing, a phone's keyboard)
+  // keeps its newest message in sight
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const resized = new ResizeObserver(() => {
+      if (atBottomRef.current) el.scrollTop = el.scrollHeight;
+    });
+    resized.observe(el);
+    return () => resized.disconnect();
+  }, []);
 
   const loadOlder = useCallback(() => {
     const oldest = messages[0]?.id;
@@ -450,6 +563,7 @@ export function MessageThread({
 
       <div
         ref={scrollRef}
+        onScroll={onThreadScroll}
         // A step darker than the header and the box, so the conversation reads as its own pane
         className="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-3 chat-glow"
       >
@@ -477,48 +591,18 @@ export function MessageThread({
               return (
                 <div
                   key={m.id}
-                  className={`group max-w-[75%] flex flex-col ${mine ? 'self-end items-end' : 'self-start items-start'}`}
+                  // The edit box takes the bubble's full width, so a long message
+                  // isn't squeezed into a narrow, tall column
+                  className={`group max-w-[75%] flex flex-col ${editing?.id === m.id ? 'w-full' : ''} ${mine ? 'self-end items-end' : 'self-start items-start'}`}
                 >
                   {editing?.id === m.id ? (
-                    <div className="flex flex-col gap-1 items-end w-full">
-                      <textarea
-                        autoFocus
-                        value={editing.draft}
-                        onChange={(e) => setEditing({ id: m.id, draft: e.target.value })}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' && !e.shiftKey) {
-                            e.preventDefault();
-                            saveEdit();
-                          } else if (e.key === 'Escape') {
-                            e.preventDefault();
-                            closeEdit();
-                          }
-                        }}
-                        rows={1}
-                        maxLength={2000}
-                        className="w-full resize-none max-h-32 min-h-[40px] px-3.5 py-2 rounded-2xl bg-[var(--glass)] border border-[var(--border)] text-[13px] text-[var(--text)] focus:outline-none focus:border-[var(--accent)]/60"
-                      />
-                      <div className="flex items-center gap-2 text-[10px] text-[var(--text3)]">
-                        <span>{t('messages.editHint')}</span>
-                        <button
-                          onClick={closeEdit}
-                          className="hover:text-[var(--text)] bg-transparent border-none cursor-pointer"
-                        >
-                          {t('messages.cancel')}
-                        </button>
-                        <button
-                          onClick={saveEdit}
-                          className="text-[var(--accent)] hover:brightness-125 bg-transparent border-none cursor-pointer font-semibold"
-                        >
-                          {t('messages.save')}
-                        </button>
-                      </div>
-                      {editError && (
-                        <p role="alert" className="text-[12px] text-[var(--error)]">
-                          {editError}
-                        </p>
-                      )}
-                    </div>
+                    <MessageEditor
+                      draft={editing.draft}
+                      error={editError}
+                      onChange={(draft) => setEditing({ id: m.id, draft })}
+                      onSave={saveEdit}
+                      onCancel={closeEdit}
+                    />
                   ) : (
                     <div
                       className={`flex items-center gap-1 max-w-full ${mine ? 'flex-row-reverse' : 'flex-row'}`}

@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import i18next from 'i18next';
 import type { ConversationDTO, MessageDTO } from '@cyberstars/shared/messages';
@@ -348,5 +348,188 @@ describe('DraftThread', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('nope');
     expect(onSend).toHaveBeenCalledWith('hi');
     expect(box().value).toBe('hi');
+  });
+});
+
+describe('MessageThread edit box (#615)', () => {
+  // jsdom has no scrollIntoView; each test file runs in its own window
+  const seen = vi.fn();
+  beforeEach(() => {
+    Element.prototype.scrollIntoView = seen;
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('opens as tall as the whole message, with the caret at its end', async () => {
+    const content = 'line one\nline two\nline three';
+    h.service.getHistory.mockResolvedValue({ messages: [msg({ content })], hasMore: false });
+    // 20px a line plus 16px of padding; the borders take 2px
+    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      return this instanceof HTMLTextAreaElement ? this.value.split('\n').length * 20 + 16 : 0;
+    });
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(40);
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(38);
+    renderThread();
+    await screen.findByText(/line one/);
+    openMenu();
+    fireEvent.click(screen.getByText('Edit'));
+
+    const editor = screen.getByRole('textbox', { name: 'Edit' }) as HTMLTextAreaElement;
+    expect(editor.style.height).toBe('78px');
+    expect(editor).toHaveFocus();
+    expect(editor.selectionStart).toBe(content.length);
+  });
+
+  it('keeps itself in sight inside the thread as it opens and grows', async () => {
+    renderThread();
+    await screen.findByText('salut');
+    openMenu();
+    fireEvent.click(screen.getByText('Edit'));
+    expect(seen).toHaveBeenLastCalledWith({ block: 'nearest' });
+
+    const calls = seen.mock.calls.length;
+    fireEvent.change(screen.getByDisplayValue('salut'), { target: { value: 'salut\nBen' } });
+    expect(seen.mock.calls.length).toBeGreaterThan(calls);
+  });
+});
+
+describe('MessageThread ⋮ menu (#615)', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  // jsdom lays nothing out: the ⋮ stands where the test says, in a window of
+  // 1024 by 768, and the menu is 224 by 150
+  function layout(triggerTop: number, triggerLeft = 600) {
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      if (this.querySelector(':scope > [aria-label="Message actions"]')) {
+        return {
+          top: triggerTop,
+          bottom: triggerTop + 24,
+          left: triggerLeft,
+          right: triggerLeft + 24,
+        } as DOMRect;
+      }
+      return { top: 0, bottom: 0, left: 0, right: 0 } as DOMRect;
+    });
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(150);
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(224);
+  }
+
+  it('opens below the ⋮ when there is room', async () => {
+    layout(300);
+    renderThread();
+    await screen.findByText('salut');
+    openMenu();
+    expect(screen.getByRole('menu')).toHaveClass('top-full');
+  });
+
+  it('opens above the ⋮ on a message at the bottom of the thread', async () => {
+    layout(720);
+    renderThread();
+    await screen.findByText('salut');
+    openMenu();
+    expect(screen.getByRole('menu')).toHaveClass('bottom-full');
+    expect(screen.getByRole('menu')).not.toHaveClass('top-full');
+  });
+
+  it('moves sideways to stay inside the window', async () => {
+    // Mine, so aligned to the ⋮'s right edge, which is at 124: it would start at -100
+    layout(300, 100);
+    renderThread();
+    await screen.findByText('salut');
+    openMenu();
+    expect(screen.getByRole('menu').style.transform).toBe('translateX(108px)');
+  });
+
+  it('opens below again the next time there is room', async () => {
+    layout(720);
+    renderThread();
+    await screen.findByText('salut');
+    openMenu();
+    expect(screen.getByRole('menu')).toHaveClass('bottom-full');
+    openMenu();
+    vi.restoreAllMocks();
+    layout(300);
+    openMenu();
+    expect(screen.getByRole('menu')).toHaveClass('top-full');
+  });
+});
+
+describe('MessageThread reading place (#615)', () => {
+  // jsdom scrolls nothing: the thread holds 1000px, shows 400 and sits where
+  // the test scrolls it
+  function scrollable(pane: HTMLElement) {
+    let top = 600;
+    Object.defineProperty(pane, 'scrollHeight', { configurable: true, get: () => 1000 });
+    Object.defineProperty(pane, 'clientHeight', { configurable: true, get: () => 400 });
+    Object.defineProperty(pane, 'scrollTop', {
+      configurable: true,
+      get: () => top,
+      set: (v: number) => {
+        top = Math.min(v, 600);
+      },
+    });
+    return {
+      scrollTo(v: number) {
+        top = v;
+        fireEvent.scroll(pane);
+      },
+      top: () => top,
+    };
+  }
+
+  const older = msg({ id: 99, senderId: 2, content: 'first' });
+  const newer = msg({ id: 100, content: 'second' });
+
+  it('stays where the student reads when they react to a message further up', async () => {
+    h.service.getHistory.mockResolvedValue({ messages: [newer, older], hasMore: false });
+    renderThread();
+    const pane = (await screen.findByText('first')).closest('.overflow-y-auto') as HTMLElement;
+    const scroll = scrollable(pane);
+    scroll.scrollTo(0);
+
+    h.service.toggleReaction.mockResolvedValueOnce({
+      message: { ...older, reactions: [{ userId: 1, emoji: '😎' }] },
+    });
+    fireEvent.click(screen.getAllByRole('button', { name: 'Message actions' })[0]);
+    fireEvent.click(screen.getByText('😎'));
+    expect(await screen.findByRole('button', { pressed: true })).toBeInTheDocument();
+    expect(scroll.top()).toBe(0);
+  });
+
+  it('goes to a new message even from further up', async () => {
+    h.service.getHistory.mockResolvedValue({ messages: [newer, older], hasMore: false });
+    renderThread();
+    const pane = (await screen.findByText('first')).closest('.overflow-y-auto') as HTMLElement;
+    const scroll = scrollable(pane);
+    scroll.scrollTo(0);
+
+    h.service.sendMessage.mockResolvedValueOnce({ message: msg({ id: 101, content: 'third' }) });
+    fireEvent.change(box(), { target: { value: 'third' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+    await waitFor(() => expect(h.service.sendMessage).toHaveBeenCalled());
+    await waitFor(() => expect(scroll.top()).toBe(600));
+  });
+
+  it('stays at the bottom when the newest message changes there', async () => {
+    h.service.getHistory.mockResolvedValue({ messages: [newer, older], hasMore: false });
+    renderThread();
+    const pane = (await screen.findByText('first')).closest('.overflow-y-auto') as HTMLElement;
+    const scroll = scrollable(pane);
+    scroll.scrollTo(590);
+
+    h.service.toggleReaction.mockResolvedValueOnce({
+      message: { ...newer, reactions: [{ userId: 2, emoji: '😎' }] },
+    });
+    fireEvent.click(screen.getAllByRole('button', { name: 'Message actions' })[1]);
+    fireEvent.click(screen.getByText('😎'));
+    expect(await screen.findByRole('button', { pressed: false })).toBeInTheDocument();
+    expect(scroll.top()).toBe(600);
   });
 });
