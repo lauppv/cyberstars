@@ -215,6 +215,7 @@ Open to everyone since 2026-11-15, in English only.
 | POST   | `/api/messages/conversations`          | Yes  | First message, creates the conversation |
 | GET    | `/api/messages/conversations/:id`      | Yes  | Message history, paged                  |
 | POST   | `/api/messages/conversations/:id`      | Yes  | Send a message                          |
+| DELETE | `/api/messages/conversations/:id`      | Yes  | Delete the conversation only for you    |
 | POST   | `/api/messages/conversations/:id/read` | Yes  | Mark read up to an id                   |
 | PATCH  | `/api/messages/:messageId`             | Yes  | Edit own message                        |
 | DELETE | `/api/messages/:messageId`             | Yes  | Soft-delete own message                 |
