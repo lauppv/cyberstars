@@ -188,6 +188,56 @@ describe('Messaging flow', () => {
     expect((await a.get('/api/messages/conversations').expect(200)).body.conversations).toEqual([]);
   });
 
+  it('deleting a conversation hides it only for you; a new message brings back only itself', async () => {
+    const { a, b, idA, conversationId } = await pair();
+    await a
+      .post(`/api/messages/conversations/${conversationId}`)
+      .send({ content: 'two' })
+      .expect(201);
+
+    await b.delete(`/api/messages/conversations/${conversationId}`).expect(200);
+
+    // Gone for B, with no unread left; A keeps everything
+    const inboxB = await b.get('/api/messages/conversations').expect(200);
+    expect(inboxB.body.conversations).toEqual([]);
+    await b.get(`/api/messages/conversations/${conversationId}`).expect(404);
+    await b.delete(`/api/messages/conversations/${conversationId}`).expect(404);
+    const historyA = await a.get(`/api/messages/conversations/${conversationId}`).expect(200);
+    expect(historyA.body.messages).toHaveLength(2);
+
+    // A writes again: the conversation is back for B with only the new message
+    await a
+      .post(`/api/messages/conversations/${conversationId}`)
+      .send({ content: 'three' })
+      .expect(201);
+    const back = await b.get('/api/messages/conversations').expect(200);
+    expect(back.body.conversations).toHaveLength(1);
+    expect(back.body.conversations[0].lastMessage.content).toBe('three');
+    expect(back.body.conversations[0].unreadCount).toBe(1);
+    const historyB = await b.get(`/api/messages/conversations/${conversationId}`).expect(200);
+    expect(historyB.body.messages.map((m: { content: string }) => m.content)).toEqual(['three']);
+
+    // B writing first, as from a profile, lands in the same conversation, still
+    // without the old messages
+    await b.delete(`/api/messages/conversations/${conversationId}`).expect(200);
+    const again = await b
+      .post('/api/messages/conversations')
+      .send({ recipientId: idA, content: 'four' })
+      .expect(201);
+    expect(again.body.conversation.id).toBe(conversationId);
+    const latest = await b.get(`/api/messages/conversations/${conversationId}`).expect(200);
+    expect(latest.body.messages.map((m: { content: string }) => m.content)).toEqual(['four']);
+  });
+
+  it('only a participant can delete a conversation', async () => {
+    const { a, conversationId } = await pair();
+    const { agent: outsider } = await createAuthenticatedAgent();
+    await outsider.delete(`/api/messages/conversations/${conversationId}`).expect(404);
+    expect(
+      (await a.get('/api/messages/conversations').expect(200)).body.conversations,
+    ).toHaveLength(1);
+  });
+
   it('unauthenticated requests are rejected', async () => {
     await agent().get('/api/messages/conversations').expect(401);
   });

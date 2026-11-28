@@ -10,6 +10,7 @@ const mockPrisma = {
   directMessage: {
     groupBy: vi.fn(),
     findMany: vi.fn(),
+    findFirst: vi.fn(),
     create: vi.fn(),
     updateMany: vi.fn(),
     findUnique: vi.fn(),
@@ -21,6 +22,7 @@ const mockPrisma = {
     delete: vi.fn(),
   },
   $transaction: vi.fn(),
+  $queryRaw: vi.fn(),
 };
 
 vi.mock('../config/db.js', () => ({ prisma: mockPrisma }));
@@ -119,19 +121,15 @@ describe('listConversations', () => {
 });
 
 describe('unreadByConversation', () => {
+  // The query itself runs against a real database in the integration tests
   it('maps grouped unread counts', async () => {
-    mockPrisma.directMessage.groupBy.mockResolvedValue([
-      { conversationId: 1, _count: { _all: 3 } },
-      { conversationId: 2, _count: { _all: 1 } },
+    mockPrisma.$queryRaw.mockResolvedValue([
+      { conversationId: 1, count: 3n },
+      { conversationId: 2, count: 1n },
     ]);
     const map = await repo.unreadByConversation(7);
     expect(map.get(1)).toBe(3);
     expect(map.get(2)).toBe(1);
-    expect(mockPrisma.directMessage.groupBy).toHaveBeenCalledWith(
-      expect.objectContaining({
-        where: expect.objectContaining({ readAt: null, deleted: false, senderId: { not: 7 } }),
-      }),
-    );
   });
 });
 
@@ -151,6 +149,14 @@ describe('listMessages', () => {
       expect.objectContaining({ where: { conversationId: 1, id: { lt: 99 } } }),
     );
   });
+
+  it('leaves out the messages the reader hid', async () => {
+    mockPrisma.directMessage.findMany.mockResolvedValue([]);
+    await repo.listMessages(1, 30, 99, 40);
+    expect(mockPrisma.directMessage.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { conversationId: 1, id: { lt: 99, gt: 40 } } }),
+    );
+  });
 });
 
 describe('createMessage', () => {
@@ -165,6 +171,23 @@ describe('createMessage', () => {
       expect.objectContaining({ where: { id: 1 } }),
     );
     expect(mockPrisma.$transaction).toHaveBeenCalled();
+  });
+});
+
+describe('hideConversation', () => {
+  it("sets only the caller's side to the newest message", async () => {
+    mockPrisma.directMessage.findFirst.mockResolvedValue({ id: 42 });
+    await repo.hideConversation(1, 'B');
+    expect(mockPrisma.conversation.update).toHaveBeenCalledWith({
+      where: { id: 1 },
+      data: { userBHiddenUpTo: 42 },
+    });
+  });
+
+  it('changes nothing in a conversation with no messages', async () => {
+    mockPrisma.directMessage.findFirst.mockResolvedValue(null);
+    await repo.hideConversation(1, 'A');
+    expect(mockPrisma.conversation.update).not.toHaveBeenCalled();
   });
 });
 

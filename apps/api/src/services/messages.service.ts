@@ -54,15 +54,35 @@ function otherParticipant(row: repo.ConversationRow, userId: number): number {
   return row.userAId === userId ? row.userBId : row.userAId;
 }
 
+// The last message `userId` hid by deleting the conversation, if they did
+function hiddenUpTo(row: repo.ConversationRow, userId: number): number | null {
+  return row.userAId === userId ? row.userAHiddenUpTo : row.userBHiddenUpTo;
+}
+
+function isHiddenFrom(row: repo.ConversationRow, userId: number, messageId: number): boolean {
+  const upTo = hiddenUpTo(row, userId);
+  return upTo != null && messageId <= upTo;
+}
+
+// A conversation someone deleted stays out of their inbox until a message
+// comes after the ones they hid. row.messages holds only the newest one.
+function isVisibleTo(row: repo.ConversationRow, userId: number): boolean {
+  const upTo = hiddenUpTo(row, userId);
+  if (upTo == null) return true;
+  const newest = row.messages[0];
+  return !!newest && newest.id > upTo;
+}
+
 // Load a conversation and assert the caller participates. A non-participant gets
 // 404 (not 403) so they can't even probe which conversation ids exist. A
 // conversation with someone the caller blocked is hidden from them the same way
-// until they unblock.
+// until they unblock, and one they deleted until a new message comes.
 async function requireConversation(id: number, userId: number): Promise<repo.ConversationRow> {
   const row = await repo.findConversation(id);
   if (
     !row ||
     !isParticipant(row, userId) ||
+    !isVisibleTo(row, userId) ||
     (await blocks.isBlockedBy(userId, otherParticipant(row, userId)))
   ) {
     throw new AppError(404, 'Conversation not found');
@@ -72,14 +92,17 @@ async function requireConversation(id: number, userId: number): Promise<repo.Con
 
 // Live frames reach the other side unless they blocked the one acting: their
 // conversation is hidden from them, so nothing of it should show up live either.
-// It runs after the write is saved, so a failed check only skips the live
-// frame: the request still answers with what was saved.
+// Nor does a frame about a message they hid (`messageId`), as it is gone from
+// their screen. It runs after the write is saved, so a failed check only skips
+// the live frame: the request still answers with what was saved.
 async function pushToOther(
   row: repo.ConversationRow,
   actorId: number,
   frame: Parameters<typeof pushToUser>[1],
+  messageId?: number,
 ): Promise<void> {
   const otherId = otherParticipant(row, actorId);
+  if (messageId != null && isHiddenFrom(row, otherId, messageId)) return;
   try {
     if (await blocks.isBlockedBy(otherId, actorId)) return;
   } catch (err) {
@@ -95,7 +118,9 @@ export async function getInbox(userId: number): Promise<ConversationDTO[]> {
     repo.listConversations(userId, hidden),
     repo.unreadByConversation(userId),
   ]);
-  return rows.map((row) => shapeConversation(row, userId, unread.get(row.id) ?? 0));
+  return rows
+    .filter((row) => isVisibleTo(row, userId))
+    .map((row) => shapeConversation(row, userId, unread.get(row.id) ?? 0));
 }
 
 // No conversation exists until its first message: this sends that message,
@@ -128,7 +153,7 @@ export async function getHistory(
   before?: number,
 ): Promise<ConversationHistory> {
   const row = await requireConversation(conversationId, userId);
-  const rows = await repo.listMessages(conversationId, take + 1, before);
+  const rows = await repo.listMessages(conversationId, take + 1, before, hiddenUpTo(row, userId));
   const hasMore = rows.length > take;
   const messages = rows.slice(0, take).map(shapeMessage);
   const unread = await repo.unreadByConversation(userId);
@@ -194,6 +219,7 @@ export async function toggleReaction(
   const message = await repo.findMessage(messageId);
   if (!message) throw new AppError(404, 'Message not found');
   const row = await requireConversation(message.conversationId, userId);
+  if (isHiddenFrom(row, userId, messageId)) throw new AppError(404, 'Message not found');
   // A deleted message shows only a placeholder; reacting to it is noise.
   if (message.deleted) throw new AppError(400, 'Cannot react to a deleted message');
   // A block stops new reactions, not taking back one left before it
@@ -212,7 +238,7 @@ export async function toggleReaction(
     type: 'reaction',
     payload: { conversationId: message.conversationId, messageId, reactions },
   } as const;
-  await pushToOther(row, userId, frame);
+  await pushToOther(row, userId, frame, messageId);
   pushToUser(userId, frame);
 
   return shapeMessage({ ...message, reactions });
@@ -231,6 +257,7 @@ export async function editMessage(
   }
   // Hidden from one who blocked the other side, as everywhere else
   const row = await requireConversation(message.conversationId, userId);
+  if (isHiddenFrom(row, userId, messageId)) throw new AppError(404, 'Message not found');
   // An edit puts new words in front of the other side, so a block refuses it
   // as it refuses a send
   if (await blocks.isBlockedBy(otherParticipant(row, userId), userId)) {
@@ -242,7 +269,7 @@ export async function editMessage(
 
   // Push the refreshed content live to both sides (like send/delete) so the
   // edit lands on the other participant's screen without a refetch.
-  await pushToOther(row, userId, { channel: 'dm', type: 'edited', payload: dto });
+  await pushToOther(row, userId, { channel: 'dm', type: 'edited', payload: dto }, messageId);
   pushToUser(userId, { channel: 'dm', type: 'edited', payload: dto });
   return dto;
 }
@@ -284,13 +311,24 @@ export async function deleteMessage(userId: number, messageId: number): Promise<
   if (!message || message.senderId !== userId) throw new AppError(404, 'Message not found');
   // Hidden from one who blocked the other side, as everywhere else
   const row = await requireConversation(message.conversationId, userId);
+  if (isHiddenFrom(row, userId, messageId)) throw new AppError(404, 'Message not found');
   const updated = await repo.softDeleteMessage(messageId, userId);
   if (!updated) throw new AppError(404, 'Message not found');
   const dto = shapeMessage(updated);
 
   // A delete is a redaction, so push it live to both sides (like send/read) so the
   // deleted content doesn't linger on the other participant's screen.
-  await pushToOther(row, userId, { channel: 'dm', type: 'deleted', payload: dto });
+  await pushToOther(row, userId, { channel: 'dm', type: 'deleted', payload: dto }, messageId);
   pushToUser(userId, { channel: 'dm', type: 'deleted', payload: dto });
   return dto;
+}
+
+// Deletes a conversation only for the caller: it leaves their inbox and its
+// messages so far stay hidden from them, even when a new message brings it
+// back. The other side keeps everything and is told nothing. The caller's
+// other tabs drop it too.
+export async function deleteConversation(userId: number, conversationId: number): Promise<void> {
+  const row = await requireConversation(conversationId, userId);
+  await repo.hideConversation(conversationId, row.userAId === userId ? 'A' : 'B');
+  pushToUser(userId, { channel: 'dm', type: 'hidden', payload: { conversationId } });
 }
