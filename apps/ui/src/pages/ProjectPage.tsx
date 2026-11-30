@@ -424,8 +424,13 @@ function ProjectView({ project }: { project: Project }) {
             className={`${activeTab === 'workspace' ? 'flex' : 'hidden'} @2xl:flex flex-1 min-w-0 flex-col bg-[var(--panel-bg)] overflow-hidden`}
           >
             {project.language === 'linux' ? (
+              // A sign-in or sign-out (here or in another tab) starts the
+              // terminal again as the new owner: the server keys the session
+              // by who started it, and keeps the files of a student only
               <ProjectTerminal
+                key={user?.id ?? 'guest'}
                 slug={project.slug}
+                signedIn={!!user}
                 onCommandRun={notifyRunComplete}
                 onChecked={passed}
                 passLine={passLine}
@@ -542,17 +547,21 @@ function ProjectView({ project }: { project: Project }) {
   );
 }
 
-// A Linux project's sandbox, started with the project's files; Reset starts
-// it over, since nothing in it is kept. Run Tests checks what the session left
-// behind against the project's checks.
+// A Linux project's sandbox: a signed-in student's starts where they left it
+// (the server keeps its files after every command), a guest's from the
+// project's files. Reset starts it over from those, after asking a student,
+// whose kept files it forgets. Run Tests checks what the session left behind
+// against the project's checks.
 function ProjectTerminal({
   slug,
+  signedIn,
   onCommandRun,
   onChecked,
   passLine,
   onAskTutor,
 }: {
   slug: string;
+  signedIn: boolean;
   onCommandRun: (exitCode: number | undefined) => void;
   onChecked: (passed: boolean) => void;
   passLine: ReactNode;
@@ -589,6 +598,7 @@ function ProjectTerminal({
       isExecuting={terminal.isExecuting}
       onExecute={terminal.execute}
       onReset={() => {
+        if (signedIn && !window.confirm(t('projects.confirmTerminalReset'))) return;
         setResult(null);
         setError(null);
         terminal.reset();

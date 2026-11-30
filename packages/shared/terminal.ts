@@ -29,9 +29,17 @@ export interface TerminalSessionInfo {
   intro?: string;
 }
 
+// A signed-in student's Linux project keeps its files after every command, up
+// to this much gzipped
+export const MAX_KEPT_FILES_BYTES = 512 * 1024;
+
 export interface TerminalExecResult {
   output: string;
   cwd: string;
+  // A signed-in student's Linux project couldn't keep its files after this
+  // command: past the size kept, a file the student can't read, a newer
+  // session of the project (another tab) keeping them, or the save failed
+  notKept?: 'tooBig' | 'unreadable' | 'elsewhere' | 'failed';
 }
 
 // ---------------------------------------------------------------------------

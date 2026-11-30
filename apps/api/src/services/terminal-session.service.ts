@@ -1,10 +1,11 @@
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
-import type {
-  TerminalSetup,
-  TerminalSessionInfo,
-  TerminalExecResult,
+import {
+  MAX_KEPT_FILES_BYTES,
+  type TerminalSetup,
+  type TerminalSessionInfo,
+  type TerminalExecResult,
 } from '@cyberstars/shared/terminal';
 import { findProject } from '@cyberstars/shared/projects';
 import { PROJECTS_DIR } from '@cyberstars/content/paths';
@@ -14,6 +15,7 @@ import { inLine } from './run-waits.js';
 import { addGuestSandboxSource, makeRoomForGuest } from './guest-sandboxes.js';
 import { dockerExec, killLeftovers, SANDBOX_KEEPALIVE } from '@cyberstars-framework/sandbox/docker';
 import { sandbox, SANDBOX_LABEL } from './sandbox.js';
+import * as projectsRepo from '../repositories/projects.repository.js';
 
 const IMAGE = 'cyberstars-linux-sandbox';
 const IDLE_TTL = 15 * 60 * 1000;
@@ -24,6 +26,13 @@ const MAX_SESSIONS = Number(process.env.TERMINAL_MAX_SESSIONS ?? 50);
 // A student or guest has a session per open terminal tab; past a few, a new
 // one closes their oldest, so a script can't pile them up.
 const MAX_SESSIONS_PER_OWNER = 3;
+// A signed-in student's Linux project keeps the newest of their commands with
+// its files (MAX_KEPT_FILES_BYTES), for its checks, at most so many and so
+// long together
+const HISTORY_KEPT = 1000;
+const HISTORY_KEPT_CHARS = 100_000;
+// The longest folder pwd can name
+const PATH_MAX = 4096;
 
 interface Session {
   ownerKey: string;
@@ -38,10 +47,24 @@ interface Session {
   project?: string;
   // The pids of the setup's programs, spared when a command's leftovers go
   keep: string[];
+  // The signed-in student whose project files this session keeps
+  keeperId?: number;
+  // What makes it the session that keeps them (`keepers`)
+  keepClaim?: object;
 }
 
 const sessions = new Map<string, Session>();
 const executing = new Set<string>();
+
+// A student's project is kept by its newest session alone: one open in two
+// tabs, or the one Reset closed, would otherwise write its older files over
+// the newer ones. Keyed by `keptKey`, with the save on its way for each
+const keepers = new Map<string, object>();
+const saving = new Map<string, Promise<void>>();
+
+function keptKey(userId: number, slug: string): string {
+  return `${userId}/${slug}`;
+}
 
 addGuestSandboxSource((ip) =>
   [...sessions]
@@ -131,12 +154,42 @@ export function createSession(
   return startSession(loadSetup(courseKey, lessonSlug, lang), ownerKey, guestIp);
 }
 
-export function createProjectSession(
+// A signed-in student's project starts where they left it (`userId`), unless
+// `fresh` asks for its own files again, which forgets what was kept; a guest's
+// always starts from them and keeps nothing
+export async function createProjectSession(
   slug: string,
   ownerKey: string,
   guestIp?: string,
+  keeper?: { userId: number; fresh?: boolean },
 ): Promise<TerminalSessionInfo> {
-  return startSession(loadProjectSetup(slug), ownerKey, guestIp, slug);
+  const setup = loadProjectSetup(slug);
+  let kept: KeptFiles | null = null;
+  let claim: object | undefined;
+  if (keeper) {
+    // From now on this session keeps the files, and a save of an older one
+    // still on its way lands before they are read or deleted
+    const key = keptKey(keeper.userId, slug);
+    claim = {};
+    keepers.set(key, claim);
+    try {
+      await saving.get(key);
+      if (keeper.fresh) await projectsRepo.deleteTerminal(keeper.userId, slug);
+      // A failed read stops here: a session started from the project's own
+      // files would write over the kept ones with its first command
+      else kept = await projectsRepo.findTerminal(keeper.userId, slug);
+    } catch (err) {
+      if (keepers.get(key) === claim) keepers.delete(key);
+      throw err;
+    }
+  }
+  return startSession(setup, ownerKey, guestIp, slug, keeper?.userId, kept, claim);
+}
+
+interface KeptFiles {
+  files: Uint8Array;
+  cwd: string;
+  history: string[];
 }
 
 async function startSession(
@@ -144,8 +197,11 @@ async function startSession(
   ownerKey: string,
   guestIp?: string,
   project?: string,
+  keeperId?: number,
+  kept: KeptFiles | null = null,
+  keepClaim?: object,
 ): Promise<TerminalSessionInfo> {
-  const cwd = setup?.cwd ?? '/home/student';
+  let cwd = kept?.cwd ?? setup?.cwd ?? '/home/student';
 
   const owned = [...sessions].filter(([, s]) => s.ownerKey === ownerKey);
   if (owned.length >= MAX_SESSIONS_PER_OWNER) void destroySession(owned[0][0]);
@@ -161,12 +217,14 @@ async function startSession(
     ownerKey,
     containerId: '',
     cwd,
-    history: [],
+    history: kept ? [...kept.history] : [],
     lastOutput: '',
     lastActivity: Date.now(),
     guestIp,
     project,
     keep: [],
+    keeperId,
+    keepClaim,
   };
   sessions.set(sessionId, session);
   executing.add(sessionId);
@@ -197,7 +255,21 @@ async function startSession(
       throw new Error('Session not found');
     }
 
-    if (setup) {
+    if (kept) {
+      await dockerExec(
+        ['exec', '-i', containerId, 'sh', '-c', 'base64 -d | tar xzf - -C /home/student'],
+        20_000,
+        Buffer.from(kept.files).toString('base64'),
+      );
+      // A folder that isn't there any more (one in /tmp, which starts empty)
+      // would stop every command at its `cd`, so the project's own is used
+      try {
+        await dockerExec(['exec', session.containerId, 'test', '-d', cwd]);
+      } catch {
+        cwd = setup?.cwd ?? '/home/student';
+        session.cwd = cwd;
+      }
+    } else if (setup) {
       for (const dir of setup.dirs) {
         await dockerExec(['exec', containerId, 'mkdir', '-p', `/home/student/${dir}`]);
       }
@@ -324,37 +396,135 @@ export async function execCommand(
     const script = `${past}\ncd "$(cat /tmp/.cwd)" && { ${command}; } 2>&1; echo $? > /tmp/.exit; pwd > /tmp/.cwd`;
 
     let output: string;
+    let newCwd = session.cwd;
+    let packed: Packed;
     try {
-      // The script goes in on stdin, not as an argument, so ps shows the
-      // student `bash -s` rather than their command wrapped in ours
-      output = await dockerExec(
-        ['exec', '-i', session.containerId, 'timeout', String(EXEC_TIMEOUT), 'bash', '-s'],
-        (EXEC_TIMEOUT + 2) * 1000,
-        script + '\n',
-      );
-    } catch (e: unknown) {
-      output = e instanceof Error ? e.message : 'Command failed';
-    } finally {
+      try {
+        // The script goes in on stdin, not as an argument, so ps shows the
+        // student `bash -s` rather than their command wrapped in ours
+        output = await dockerExec(
+          ['exec', '-i', session.containerId, 'timeout', String(EXEC_TIMEOUT), 'bash', '-s'],
+          (EXEC_TIMEOUT + 2) * 1000,
+          script + '\n',
+        );
+      } catch (e: unknown) {
+        output = e instanceof Error ? e.message : 'Command failed';
+      }
       // The 5s limit stops the command, not what it sent to the background
       await (session.keep.length
         ? killLeftoversBut(session.containerId, session.keep)
         : killLeftovers(session.containerId));
-      releaseSlot();
-    }
 
-    let newCwd = session.cwd;
-    try {
-      newCwd = await dockerExec(['exec', session.containerId, 'cat', '/tmp/.cwd']);
-    } catch {
-      /* cwd read is best-effort */
+      try {
+        const read = await dockerExec(['exec', session.containerId, 'cat', '/tmp/.cwd']);
+        // pwd never writes more than a path; anything longer is the student's own
+        if (read.length <= PATH_MAX) newCwd = read;
+      } catch {
+        /* cwd read is best-effort */
+      }
+      // tar and gzip are sandbox work too, so they run while the slot is held
+      packed = await packFiles(session);
+    } finally {
+      releaseSlot();
     }
 
     session.cwd = newCwd;
     session.lastOutput = output;
 
-    return { output, cwd: newCwd };
+    const notKept = await keepFiles(session, packed);
+    return notKept ? { output, cwd: newCwd, notKept } : { output, cwd: newCwd };
   } finally {
     executing.delete(sessionId);
+  }
+}
+
+type NotKept = NonNullable<TerminalExecResult['notKept']>;
+// A signed-in student's project files packed after a command, why they
+// couldn't be, or null for a session that keeps nothing
+type Packed = { files: Buffer<ArrayBuffer> } | { notKept: NotKept } | null;
+
+async function packFiles(session: Session): Promise<Packed> {
+  if (session.keeperId === undefined || !session.project) return null;
+  if (keepers.get(keptKey(session.keeperId, session.project)) !== session.keepClaim) {
+    return { notKept: 'elsewhere' };
+  }
+  try {
+    // What the home folder holds, not the folder itself: it isn't the
+    // student's, so unpacking it would try to change it and fail. tar's exit
+    // status comes on a line of its own, since a file it can't read (a
+    // `chmod 000`) is left out of an archive that still looks whole
+    const packed = await dockerExec(
+      [
+        'exec',
+        session.containerId,
+        'bash',
+        '-c',
+        `cd /home/student && find . -mindepth 1 -maxdepth 1 -print0 | tar czf - --null -T - 2>/dev/null | head -c ${MAX_KEPT_FILES_BYTES + 1} | base64 -w0; s=\${PIPESTATUS[1]}; echo; echo "$s"`,
+      ],
+      10_000,
+    );
+    const cut = packed.lastIndexOf('\n');
+    const files = Buffer.from(packed.slice(0, Math.max(cut, 0)), 'base64');
+    if (files.length > MAX_KEPT_FILES_BYTES) return { notKept: 'tooBig' };
+    // Never a copy missing files, nor one the next session couldn't unpack
+    if (packed.slice(cut + 1) !== '0') return { notKept: 'unreadable' };
+    if (files[0] !== 0x1f || files[1] !== 0x8b) return { notKept: 'failed' };
+    return { files };
+  } catch (err) {
+    console.error(
+      `[terminal] failed to pack ${session.project} for user ${session.keeperId}:`,
+      err,
+    );
+    return { notKept: 'failed' };
+  }
+}
+
+// The newest of the commands, as many as fit both limits
+function keptHistory(history: string[]): string[] {
+  let from = history.length;
+  let chars = 0;
+  while (
+    from > 0 &&
+    history.length - from < HISTORY_KEPT &&
+    chars + history[from - 1].length <= HISTORY_KEPT_CHARS
+  ) {
+    from--;
+    chars += history[from].length;
+  }
+  return history.slice(from);
+}
+
+// Keeps a signed-in student's project files, folder and commands after a
+// command; says why when they couldn't be kept
+async function keepFiles(session: Session, packed: Packed): Promise<NotKept | undefined> {
+  if (!packed || session.keeperId === undefined || !session.project) return undefined;
+  if ('notKept' in packed) return packed.notKept;
+  // A newer session may have started while the files were packed
+  const key = keptKey(session.keeperId, session.project);
+  if (keepers.get(key) !== session.keepClaim) return 'elsewhere';
+  try {
+    const save = projectsRepo.saveTerminal(session.keeperId, session.project, {
+      files: packed.files,
+      cwd: session.cwd,
+      history: keptHistory(session.history),
+    });
+    const settled = save.then(
+      () => {},
+      () => {},
+    );
+    saving.set(key, settled);
+    try {
+      await save;
+    } finally {
+      if (saving.get(key) === settled) saving.delete(key);
+    }
+    return undefined;
+  } catch (err) {
+    console.error(
+      `[terminal] failed to keep ${session.project} for user ${session.keeperId}:`,
+      err,
+    );
+    return 'failed';
   }
 }
 
@@ -387,6 +557,10 @@ export async function destroySession(sessionId: string, ownerKey?: string): Prom
   // their own session.
   if (ownerKey !== undefined && session.ownerKey !== ownerKey) return;
   sessions.delete(sessionId);
+  if (session.keeperId !== undefined && session.project) {
+    const key = keptKey(session.keeperId, session.project);
+    if (keepers.get(key) === session.keepClaim) keepers.delete(key);
+  }
   try {
     await dockerExec(['rm', '-f', session.containerId], 5000);
   } catch {
