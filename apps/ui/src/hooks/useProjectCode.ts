@@ -17,6 +17,12 @@ function unsavedKey(project: Project): string {
   return `${codeKey(project)}.unsaved`;
 }
 
+// The id of the student who typed or loaded the code on this device, none
+// for a guest, so a student never takes another's code as their own
+function ownerKey(project: Project): string {
+  return `${codeKey(project)}.owner`;
+}
+
 function read(key: string): string | null {
   try {
     return localStorage.getItem(key);
@@ -93,12 +99,20 @@ export function useProjectCode(project: Project, userId: number | null) {
           codeRef.current = saved;
           setCode(saved);
           write(codeKey(project), saved);
+          write(ownerKey(project), String(userId));
           // The device now holds this account's code, so another student's
           // mark on it would claim it for them at their next sign-in
           write(unsavedKey(project), null);
         } else if (codeRef.current) {
-          // Code typed before the account kept it, or as a guest
-          markUnsaved(true);
+          const owner = read(ownerKey(project));
+          if (owner === null || owner === String(userId)) {
+            // Code typed before the account kept it, or as a guest
+            markUnsaved(true);
+          } else {
+            // Another student's code: this one starts on an empty editor
+            codeRef.current = '';
+            setCode('');
+          }
         }
       })
       .catch(() => {
@@ -146,6 +160,7 @@ export function useProjectCode(project: Project, userId: number | null) {
       editedRef.current = true;
       setCode(value);
       write(codeKey(project), value);
+      write(ownerKey(project), userId !== null ? String(userId) : null);
       if (userId !== null) markUnsaved(true);
     },
     [project, userId, markUnsaved],

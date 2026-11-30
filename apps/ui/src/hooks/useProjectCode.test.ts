@@ -10,6 +10,7 @@ const { useProjectCode, SAVE_EVERY_MS } = await import('./useProjectCode');
 const project = { language: 'python', slug: 'shop' } as Project;
 const KEY = 'cyberstars.project.python.shop';
 const UNSAVED = `${KEY}.unsaved`;
+const OWNER = `${KEY}.owner`;
 
 function hidePage(hidden: boolean) {
   Object.defineProperty(document, 'hidden', { configurable: true, value: hidden });
@@ -95,6 +96,29 @@ describe('useProjectCode', () => {
     await waitFor(() => expect(result.current.code).toBe('mine'));
     // The device holds this account's code now, which isn't the other's to send
     expect(localStorage.getItem(UNSAVED)).toBeNull();
+  });
+
+  it('never sends another student’s code to an account that has none', async () => {
+    vi.useFakeTimers();
+    localStorage.setItem(KEY, 'someone else’s');
+    localStorage.setItem(OWNER, '8');
+    const { result } = renderHook(() => useProjectCode(project, 7));
+    await act(async () => {});
+    expect(result.current.code).toBe('');
+    await act(async () => vi.advanceTimersByTime(SAVE_EVERY_MS));
+    expect(projectsService.saveCode).not.toHaveBeenCalled();
+    expect(localStorage.getItem(UNSAVED)).toBeNull();
+  });
+
+  it('marks who typed the code on the device', () => {
+    const { result, rerender } = renderHook(({ id }) => useProjectCode(project, id), {
+      initialProps: { id: 7 as number | null },
+    });
+    act(() => result.current.change('print(1)'));
+    expect(localStorage.getItem(OWNER)).toBe('7');
+    rerender({ id: null });
+    act(() => result.current.change('print(2)'));
+    expect(localStorage.getItem(OWNER)).toBeNull();
   });
 
   it('saves every five minutes only when the code changed', async () => {
