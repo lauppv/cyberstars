@@ -55,6 +55,16 @@ describe('projectsService', () => {
     );
   });
 
+  it('sends a save too big for keepalive as a plain request', async () => {
+    const code = 'ă'.repeat(30_000);
+    await saveCode('python', 'library-desk', code, { writer: 'tab', seq: 1 }, true);
+    expect(mockApi.put).toHaveBeenLastCalledWith(
+      '/api/projects/python/library-desk/code',
+      { code, writer: 'tab', seq: 1 },
+      undefined,
+    );
+  });
+
   it('fetches a project’s text once a visit', async () => {
     const fetch = vi.fn().mockResolvedValue(answer('# text'));
     vi.stubGlobal('fetch', fetch);

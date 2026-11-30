@@ -300,6 +300,18 @@ describe('useProjectCode', () => {
     expect(second.seq).toBeGreaterThan(first.seq);
   });
 
+  it('sends one save when hiding the tab and closing the page come together', async () => {
+    let done: (v: { updatedAt: string }) => void = () => {};
+    vi.mocked(projectsService.saveCode).mockReturnValue(new Promise((r) => (done = r)));
+    const { result } = renderHook(() => useProjectCode(project, 7));
+    await act(async () => {});
+    act(() => result.current.change('print(1)'));
+    await act(async () => hidePage(true));
+    await act(async () => window.dispatchEvent(new Event('pagehide')));
+    expect(projectsService.saveCode).toHaveBeenCalledTimes(1);
+    await act(async () => done({ updatedAt: SAVED_AT }));
+  });
+
   it('saves when the page closes', async () => {
     const { result } = renderHook(() => useProjectCode(project, 7));
     await act(async () => {});

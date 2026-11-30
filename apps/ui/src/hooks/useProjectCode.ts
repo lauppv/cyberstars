@@ -73,6 +73,10 @@ export function useProjectCode(project: Project, userId: number | null) {
   const queueRef = useRef<Promise<unknown>>(Promise.resolve());
   const writerRef = useRef<string>(null);
   const seqRef = useRef(0);
+  // The code a save sent as the student leaves carries, while it is on its
+  // way: hiding the tab and closing the page come one after the other, and
+  // the browser holds only 64 KiB of such saves at once
+  const leavingRef = useRef<string>(null);
 
   const markUnsaved = useCallback(
     (unsaved: boolean) => {
@@ -168,7 +172,14 @@ export function useProjectCode(project: Project, userId: number | null) {
   useEffect(() => {
     flushRef.current = (keepalive: boolean) => {
       if (userId === null || !unsavedRef.current || blockedRef.current) return;
-      send(codeRef.current, keepalive).catch(() => {});
+      const value = codeRef.current;
+      if (keepalive && leavingRef.current === value) return;
+      if (keepalive) leavingRef.current = value;
+      send(value, keepalive)
+        .catch(() => {})
+        .finally(() => {
+          if (leavingRef.current === value) leavingRef.current = null;
+        });
     };
   });
 
