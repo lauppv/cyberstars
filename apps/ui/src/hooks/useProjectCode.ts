@@ -62,6 +62,9 @@ export function useProjectCode(project: Project, userId: number | null) {
   const unsavedRef = useRef(false);
   // The student typed on this visit, maybe while sign-in was still loading
   const editedRef = useRef(false);
+  // The last student signed in on this page, since another tab's sign-out and
+  // sign-in reach it too
+  const lastUserRef = useRef<number | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [loadAttempt, setLoadAttempt] = useState(0);
   // One save at a time, so an older one can't land after a newer one; a save
@@ -105,6 +108,12 @@ export function useProjectCode(project: Project, userId: number | null) {
 
   useEffect(() => {
     if (userId === null) return;
+    if (lastUserRef.current !== null && lastUserRef.current !== userId) {
+      // Another student now: what was typed here is the last one's
+      editedRef.current = false;
+      unsavedRef.current = false;
+    }
+    lastUserRef.current = userId;
     // Read once the student is known, since sign-in may still be loading at first
     if (editedRef.current || read(unsavedKey(project)) === String(userId)) markUnsaved(true);
     let live = true;

@@ -201,6 +201,28 @@ describe('useProjectCode', () => {
     expect(localStorage.getItem(OWNER)).toBeNull();
   });
 
+  it('never sends the last student’s code when another signs in on the page', async () => {
+    vi.useFakeTimers();
+    const { result, rerender } = renderHook(({ id }) => useProjectCode(project, id), {
+      initialProps: { id: 7 as number | null },
+    });
+    await act(async () => {});
+    act(() => result.current.change('the first one’s'));
+    // Signed out and another signed in from another tab
+    rerender({ id: null });
+    vi.mocked(projectsService.getCode).mockResolvedValue({
+      code: 'the second one’s',
+      updatedAt: AT,
+    });
+    const confirm = vi.spyOn(window, 'confirm');
+    rerender({ id: 8 });
+    await act(async () => {});
+    expect(result.current.code).toBe('the second one’s');
+    expect(confirm).not.toHaveBeenCalled();
+    await act(async () => vi.advanceTimersByTime(SAVE_EVERY_MS));
+    expect(projectsService.saveCode).not.toHaveBeenCalled();
+  });
+
   it('saves every five minutes only when the code changed', async () => {
     vi.useFakeTimers();
     const { result } = renderHook(() => useProjectCode(project, 7));
