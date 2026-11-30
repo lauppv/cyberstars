@@ -58,3 +58,30 @@ export async function complete(
     update: {},
   });
 }
+
+// The student's code for a project, or null before their first save
+export async function findCode(
+  userId: number,
+  language: string,
+  projectSlug: string,
+): Promise<string | null> {
+  const row = await prisma.projectCode.findUnique({
+    where: { userId_language_projectSlug: { userId, language, projectSlug } },
+    select: { code: true },
+  });
+  return row?.code ?? null;
+}
+
+// A save replaces the project's code
+export async function saveCode(
+  userId: number,
+  language: string,
+  projectSlug: string,
+  code: string,
+): Promise<void> {
+  await prisma.projectCode.upsert({
+    where: { userId_language_projectSlug: { userId, language, projectSlug } },
+    create: { userId, language, projectSlug, code },
+    update: { code },
+  });
+}

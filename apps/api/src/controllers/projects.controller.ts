@@ -52,6 +52,25 @@ export async function listCompletions(
   }
 }
 
+export async function getCode(req: Request, res: Response, next: NextFunction): Promise<void> {
+  try {
+    const { language, slug } = req.params as Record<string, string>;
+    res.json({ code: await projectsService.getCode(req.user!.id, language, slug) });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function saveCode(req: Request, res: Response, next: NextFunction): Promise<void> {
+  try {
+    const { language, slug } = req.params as Record<string, string>;
+    await projectsService.saveCode(req.user!.id, language, slug, req.body.code);
+    res.status(204).end();
+  } catch (err) {
+    next(err);
+  }
+}
+
 export async function runTests(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const { language, slug } = req.params as Record<string, string>;

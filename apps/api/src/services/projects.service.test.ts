@@ -6,10 +6,13 @@ const mockRepo = {
   uncheck: vi.fn(),
   listCompletions: vi.fn(),
   complete: vi.fn(),
+  findCode: vi.fn(),
+  saveCode: vi.fn(),
 };
 vi.mock('../repositories/projects.repository.js', () => mockRepo);
 
-const { listChecks, setCheck, listCompletions, complete } = await import('./projects.service.js');
+const { listChecks, setCheck, listCompletions, complete, getCode, saveCode } =
+  await import('./projects.service.js');
 
 beforeEach(() => vi.clearAllMocks());
 
@@ -74,5 +77,31 @@ describe('projects.service completions', () => {
     expect(mockRepo.complete).toHaveBeenCalledWith(7, 'python', 'library-desk');
     await expect(complete(7, 'python', 'nope')).rejects.toMatchObject({ statusCode: 404 });
     expect(mockRepo.complete).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('projects.service code', () => {
+  it('reads the student’s code for a project', async () => {
+    mockRepo.findCode.mockResolvedValue('print(1)');
+    expect(await getCode(7, 'python', 'library-desk')).toBe('print(1)');
+    expect(mockRepo.findCode).toHaveBeenCalledWith(7, 'python', 'library-desk');
+  });
+
+  it('saves it', async () => {
+    await saveCode(7, 'python', 'library-desk', 'print(2)');
+    expect(mockRepo.saveCode).toHaveBeenCalledWith(7, 'python', 'library-desk', 'print(2)');
+  });
+
+  it('refuses a project not in the catalog', async () => {
+    await expect(getCode(7, 'python', 'nothing')).rejects.toMatchObject({ statusCode: 404 });
+    await expect(saveCode(7, 'python', 'nothing', 'x')).rejects.toMatchObject({ statusCode: 404 });
+    expect(mockRepo.saveCode).not.toHaveBeenCalled();
+  });
+
+  it('refuses a Linux project, whose work lives in its terminal', async () => {
+    await expect(saveCode(7, 'linux', 'downloads-cleanup', 'ls')).rejects.toMatchObject({
+      statusCode: 400,
+    });
+    expect(mockRepo.saveCode).not.toHaveBeenCalled();
   });
 });

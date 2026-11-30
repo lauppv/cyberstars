@@ -55,3 +55,31 @@ export async function complete(userId: number, language: string, slug: string): 
   if (!findProject(language, slug)) throw new AppError(404, 'Project not found');
   await projectsRepo.complete(userId, language, slug);
 }
+
+// Only a project in Python, C or Java has code to keep: a Linux project's work
+// lives in its terminal
+function codeProject(language: string, slug: string) {
+  const project = findProject(language, slug);
+  if (!project) throw new AppError(404, 'Project not found');
+  if (project.language === 'linux') throw new AppError(400, 'This project has no code to save');
+}
+
+// The student's code for the project, or null before their first save
+export async function getCode(
+  userId: number,
+  language: string,
+  slug: string,
+): Promise<string | null> {
+  codeProject(language, slug);
+  return projectsRepo.findCode(userId, language, slug);
+}
+
+export async function saveCode(
+  userId: number,
+  language: string,
+  slug: string,
+  code: string,
+): Promise<void> {
+  codeProject(language, slug);
+  await projectsRepo.saveCode(userId, language, slug, code);
+}

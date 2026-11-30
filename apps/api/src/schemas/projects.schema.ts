@@ -8,3 +8,8 @@ export const projectCheckSchema = z.object({ checked: z.boolean() });
 export const projectRunSchema = z.object({
   code: z.string().max(CODE_MAX_LENGTH),
 });
+
+// The student's whole program, as the editor holds it
+export const projectCodeSchema = z.object({
+  code: z.string().max(CODE_MAX_LENGTH),
+});

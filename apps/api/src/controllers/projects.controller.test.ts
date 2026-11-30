@@ -6,6 +6,8 @@ const mockService = {
   setCheck: vi.fn(),
   listCompletions: vi.fn(),
   complete: vi.fn(),
+  getCode: vi.fn(),
+  saveCode: vi.fn(),
 };
 vi.mock('../services/projects.service.js', () => mockService);
 const mockRunProjectTests = vi.fn();
@@ -13,7 +15,7 @@ vi.mock('../services/lesson-tests.service.js', () => ({
   runProjectTests: (...a: unknown[]) => mockRunProjectTests(...a),
 }));
 
-const { listChecks, setCheck, listCompletions, runTests } =
+const { listChecks, setCheck, listCompletions, runTests, getCode, saveCode } =
   await import('./projects.controller.js');
 
 function mockRes(): Response {
@@ -123,5 +125,52 @@ describe('runTests', () => {
     expect(res.json).toHaveBeenCalledWith({ status: 'passed' });
     expect(next).not.toHaveBeenCalled();
     spy.mockRestore();
+  });
+});
+
+describe('getCode', () => {
+  const req = {
+    user: { id: 7 },
+    params: { language: 'python', slug: 'library-desk' },
+  } as unknown as Request;
+
+  it('answers the student’s code, null before the first save', async () => {
+    mockService.getCode.mockResolvedValue(null);
+    const res = mockRes();
+    await getCode(req, res, vi.fn());
+    expect(mockService.getCode).toHaveBeenCalledWith(7, 'python', 'library-desk');
+    expect(res.json).toHaveBeenCalledWith({ code: null });
+  });
+
+  it('hands a failure on', async () => {
+    const err = new Error('db down');
+    mockService.getCode.mockRejectedValue(err);
+    const next = vi.fn();
+    await getCode(req, mockRes(), next);
+    expect(next).toHaveBeenCalledWith(err);
+  });
+});
+
+describe('saveCode', () => {
+  const req = {
+    user: { id: 7 },
+    params: { language: 'python', slug: 'library-desk' },
+    body: { code: 'print(1)' },
+  } as unknown as Request;
+
+  it('saves the code and answers with no body', async () => {
+    const res = mockRes();
+    await saveCode(req, res, vi.fn());
+    expect(mockService.saveCode).toHaveBeenCalledWith(7, 'python', 'library-desk', 'print(1)');
+    expect(res.status).toHaveBeenCalledWith(204);
+    expect(res.end).toHaveBeenCalled();
+  });
+
+  it('hands a failure on', async () => {
+    const err = new Error('db down');
+    mockService.saveCode.mockRejectedValue(err);
+    const next = vi.fn();
+    await saveCode(req, mockRes(), next);
+    expect(next).toHaveBeenCalledWith(err);
   });
 });
