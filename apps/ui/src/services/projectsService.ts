@@ -17,6 +17,21 @@ export function getCompletions() {
   return api.get<ProjectCompletionDTO[]>('/api/projects/completions');
 }
 
+// The signed-in student's code for a Python, C or Java project, null before
+// their first save
+export function getCode(language: string, slug: string) {
+  return api.get<{ code: string | null }>(`/api/projects/${language}/${slug}/code`);
+}
+
+// `keepalive` lets the save outlive the page, when the student leaves it
+export function saveCode(language: string, slug: string, code: string, keepalive = false) {
+  return api.put<void>(
+    `/api/projects/${language}/${slug}/code`,
+    { code },
+    keepalive ? { keepalive: true } : undefined,
+  );
+}
+
 // Runs the project's tests on the student's whole program; a pass by a
 // signed-in student finishes the project. `runId` names the run, so the page
 // can ask whether it's waiting for a sandbox.

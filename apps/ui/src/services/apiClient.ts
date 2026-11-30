@@ -105,8 +105,9 @@ export const api = {
       body: body ? JSON.stringify(body) : undefined,
     }),
 
-  put: <T>(path: string, body?: unknown) =>
+  put: <T>(path: string, body?: unknown, init?: RequestInit) =>
     request<T>(path, {
+      ...init,
       method: 'PUT',
       body: body ? JSON.stringify(body) : undefined,
     }),

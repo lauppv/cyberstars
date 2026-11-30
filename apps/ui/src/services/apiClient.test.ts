@@ -85,6 +85,15 @@ describe('apiClient', () => {
     expect(mockFetch).toHaveBeenCalledWith('/api/test', expect.objectContaining({ method: 'PUT' }));
   });
 
+  it('PUT passes on what the caller adds, a keepalive to outlive the page', async () => {
+    mockFetch.mockResolvedValue(jsonResponse({ ok: true }));
+    await api.put('/api/test', { code: 'x' }, { keepalive: true });
+    expect(mockFetch).toHaveBeenCalledWith(
+      '/api/test',
+      expect.objectContaining({ method: 'PUT', keepalive: true }),
+    );
+  });
+
   it('DELETE sends request', async () => {
     mockFetch.mockResolvedValue(jsonResponse({ ok: true }));
     await api.delete('/api/test');
