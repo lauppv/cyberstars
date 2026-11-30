@@ -397,6 +397,24 @@ describe('a signed-in student’s Linux project', () => {
     await command;
   });
 
+  itDocker('keeps only the newest commands that fit, by count and by length', async () => {
+    projectFiles();
+    mockRepo.saveTerminal.mockResolvedValue(undefined);
+    mockRepo.findTerminal.mockResolvedValue(null);
+    const first = await start('user:7', { userId: 7 });
+    await execCommand(first.sessionId, 'ls', 'user:7');
+    const kept = mockRepo.saveTerminal.mock.lastCall![2];
+
+    const long = `echo ${'a'.repeat(1990)}`;
+    mockRepo.findTerminal.mockResolvedValue({ ...kept, history: Array(60).fill(long) });
+    const again = await start('user:7', { userId: 7 });
+    await execCommand(again.sessionId, 'pwd', 'user:7');
+    const { history } = mockRepo.saveTerminal.mock.lastCall![2];
+    expect(history.at(-1)).toBe('pwd');
+    expect(history.join('').length).toBeLessThanOrEqual(100_000);
+    expect(history.length).toBe(51);
+  });
+
   itDocker('keeps nothing for a guest', async () => {
     projectFiles();
     const { sessionId } = await start('guest:abc');

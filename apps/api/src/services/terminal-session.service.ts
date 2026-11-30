@@ -26,9 +26,13 @@ const MAX_SESSIONS = Number(process.env.TERMINAL_MAX_SESSIONS ?? 50);
 // one closes their oldest, so a script can't pile them up.
 const MAX_SESSIONS_PER_OWNER = 3;
 // A signed-in student's Linux project keeps its files after every command, up
-// to this much gzipped, and the newest of their commands for its checks
+// to this much gzipped, and the newest of their commands for its checks, at
+// most so many and so long together
 export const MAX_KEPT_FILES_BYTES = 512 * 1024;
 const HISTORY_KEPT = 1000;
+const HISTORY_KEPT_CHARS = 100_000;
+// The longest folder pwd can name
+const PATH_MAX = 4096;
 
 interface Session {
   ownerKey: string;
@@ -392,47 +396,58 @@ export async function execCommand(
     const script = `${past}\ncd "$(cat /tmp/.cwd)" && { ${command}; } 2>&1; echo $? > /tmp/.exit; pwd > /tmp/.cwd`;
 
     let output: string;
+    let newCwd = session.cwd;
+    let packed: Packed;
     try {
-      // The script goes in on stdin, not as an argument, so ps shows the
-      // student `bash -s` rather than their command wrapped in ours
-      output = await dockerExec(
-        ['exec', '-i', session.containerId, 'timeout', String(EXEC_TIMEOUT), 'bash', '-s'],
-        (EXEC_TIMEOUT + 2) * 1000,
-        script + '\n',
-      );
-    } catch (e: unknown) {
-      output = e instanceof Error ? e.message : 'Command failed';
-    } finally {
+      try {
+        // The script goes in on stdin, not as an argument, so ps shows the
+        // student `bash -s` rather than their command wrapped in ours
+        output = await dockerExec(
+          ['exec', '-i', session.containerId, 'timeout', String(EXEC_TIMEOUT), 'bash', '-s'],
+          (EXEC_TIMEOUT + 2) * 1000,
+          script + '\n',
+        );
+      } catch (e: unknown) {
+        output = e instanceof Error ? e.message : 'Command failed';
+      }
       // The 5s limit stops the command, not what it sent to the background
       await (session.keep.length
         ? killLeftoversBut(session.containerId, session.keep)
         : killLeftovers(session.containerId));
-      releaseSlot();
-    }
 
-    let newCwd = session.cwd;
-    try {
-      newCwd = await dockerExec(['exec', session.containerId, 'cat', '/tmp/.cwd']);
-    } catch {
-      /* cwd read is best-effort */
+      try {
+        const read = await dockerExec(['exec', session.containerId, 'cat', '/tmp/.cwd']);
+        // pwd never writes more than a path; anything longer is the student's own
+        if (read.length <= PATH_MAX) newCwd = read;
+      } catch {
+        /* cwd read is best-effort */
+      }
+      // tar and gzip are sandbox work too, so they run while the slot is held
+      packed = await packFiles(session);
+    } finally {
+      releaseSlot();
     }
 
     session.cwd = newCwd;
     session.lastOutput = output;
 
-    const notKept = await keepFiles(session);
+    const notKept = await keepFiles(session, packed);
     return notKept ? { output, cwd: newCwd, notKept } : { output, cwd: newCwd };
   } finally {
     executing.delete(sessionId);
   }
 }
 
-// Keeps a signed-in student's project files, folder and commands after a
-// command; says why when they couldn't be kept
-async function keepFiles(session: Session): Promise<TerminalExecResult['notKept']> {
-  if (session.keeperId === undefined || !session.project) return undefined;
-  const key = keptKey(session.keeperId, session.project);
-  if (keepers.get(key) !== session.keepClaim) return 'elsewhere';
+type NotKept = NonNullable<TerminalExecResult['notKept']>;
+// A signed-in student's project files packed after a command, why they
+// couldn't be, or null for a session that keeps nothing
+type Packed = { files: Buffer } | { notKept: NotKept } | null;
+
+async function packFiles(session: Session): Promise<Packed> {
+  if (session.keeperId === undefined || !session.project) return null;
+  if (keepers.get(keptKey(session.keeperId, session.project)) !== session.keepClaim) {
+    return { notKept: 'elsewhere' };
+  }
   try {
     // What the home folder holds, not the folder itself: it isn't the
     // student's, so unpacking it would try to change it and fail. tar's exit
@@ -450,16 +465,48 @@ async function keepFiles(session: Session): Promise<TerminalExecResult['notKept'
     );
     const cut = packed.lastIndexOf('\n');
     const files = Buffer.from(packed.slice(0, Math.max(cut, 0)), 'base64');
-    if (files.length > MAX_KEPT_FILES_BYTES) return 'tooBig';
+    if (files.length > MAX_KEPT_FILES_BYTES) return { notKept: 'tooBig' };
     // Never a copy missing files, nor one the next session couldn't unpack
-    if (packed.slice(cut + 1) !== '0') return 'unreadable';
-    if (files[0] !== 0x1f || files[1] !== 0x8b) return 'failed';
-    // A newer session may have started while the files were packed
-    if (keepers.get(key) !== session.keepClaim) return 'elsewhere';
+    if (packed.slice(cut + 1) !== '0') return { notKept: 'unreadable' };
+    if (files[0] !== 0x1f || files[1] !== 0x8b) return { notKept: 'failed' };
+    return { files };
+  } catch (err) {
+    console.error(
+      `[terminal] failed to pack ${session.project} for user ${session.keeperId}:`,
+      err,
+    );
+    return { notKept: 'failed' };
+  }
+}
+
+// The newest of the commands, as many as fit both limits
+function keptHistory(history: string[]): string[] {
+  let from = history.length;
+  let chars = 0;
+  while (
+    from > 0 &&
+    history.length - from < HISTORY_KEPT &&
+    chars + history[from - 1].length <= HISTORY_KEPT_CHARS
+  ) {
+    from--;
+    chars += history[from].length;
+  }
+  return history.slice(from);
+}
+
+// Keeps a signed-in student's project files, folder and commands after a
+// command; says why when they couldn't be kept
+async function keepFiles(session: Session, packed: Packed): Promise<NotKept | undefined> {
+  if (!packed || session.keeperId === undefined || !session.project) return undefined;
+  if ('notKept' in packed) return packed.notKept;
+  // A newer session may have started while the files were packed
+  const key = keptKey(session.keeperId, session.project);
+  if (keepers.get(key) !== session.keepClaim) return 'elsewhere';
+  try {
     const save = projectsRepo.saveTerminal(session.keeperId, session.project, {
-      files,
+      files: packed.files,
       cwd: session.cwd,
-      history: session.history.slice(-HISTORY_KEPT),
+      history: keptHistory(session.history),
     });
     const settled = save.then(
       () => {},
