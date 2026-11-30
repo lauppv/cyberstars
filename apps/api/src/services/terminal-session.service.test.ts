@@ -37,8 +37,8 @@ const {
   execCommand,
   destroySession,
   getSessionView,
-  MAX_KEPT_FILES_BYTES,
 } = await import('./terminal-session.service.js');
+const { MAX_KEPT_FILES_BYTES } = await import('@cyberstars/shared/terminal');
 
 function dockerAvailable(): boolean {
   try {

@@ -1,10 +1,11 @@
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
-import type {
-  TerminalSetup,
-  TerminalSessionInfo,
-  TerminalExecResult,
+import {
+  MAX_KEPT_FILES_BYTES,
+  type TerminalSetup,
+  type TerminalSessionInfo,
+  type TerminalExecResult,
 } from '@cyberstars/shared/terminal';
 import { findProject } from '@cyberstars/shared/projects';
 import { PROJECTS_DIR } from '@cyberstars/content/paths';
@@ -25,10 +26,9 @@ const MAX_SESSIONS = Number(process.env.TERMINAL_MAX_SESSIONS ?? 50);
 // A student or guest has a session per open terminal tab; past a few, a new
 // one closes their oldest, so a script can't pile them up.
 const MAX_SESSIONS_PER_OWNER = 3;
-// A signed-in student's Linux project keeps its files after every command, up
-// to this much gzipped, and the newest of their commands for its checks, at
-// most so many and so long together
-export const MAX_KEPT_FILES_BYTES = 512 * 1024;
+// A signed-in student's Linux project keeps the newest of their commands with
+// its files (MAX_KEPT_FILES_BYTES), for its checks, at most so many and so
+// long together
 const HISTORY_KEPT = 1000;
 const HISTORY_KEPT_CHARS = 100_000;
 // The longest folder pwd can name

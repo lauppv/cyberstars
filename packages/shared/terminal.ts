@@ -29,6 +29,10 @@ export interface TerminalSessionInfo {
   intro?: string;
 }
 
+// A signed-in student's Linux project keeps its files after every command, up
+// to this much gzipped
+export const MAX_KEPT_FILES_BYTES = 512 * 1024;
+
 export interface TerminalExecResult {
   output: string;
   cwd: string;

@@ -95,7 +95,7 @@ describe('useTerminalSession', () => {
     h.exec.mockResolvedValue({ output: '', cwd: '/home/student', notKept: 'tooBig' });
     await act(async () => result.current.execute('head -c 9999999 /dev/zero > big'));
     await act(async () => result.current.execute('ls'));
-    expect(notes()).toEqual([expect.stringMatching(/too big to keep/)]);
+    expect(notes()).toEqual([expect.stringMatching(/too big to keep now \(more than 512 KB/)]);
 
     h.exec.mockResolvedValue({ output: '', cwd: '/home/student' });
     await act(async () => result.current.execute('rm big'));

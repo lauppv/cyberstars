@@ -1300,7 +1300,7 @@
     "enterToRun": "Enter to run",
     "startFailed": "Couldn't start the terminal: {{reason}}",
     "notKept": {
-      "tooBig": "Your files are too big to keep now (more than 512 KB packed). Delete some to keep them for next time.",
+      "tooBig": "Your files are too big to keep now (more than {{size}} KB packed). Delete some to keep them for next time.",
       "unreadable": "Some of your files can't be read, so none were kept after this command. Give yourself read permission on them to keep your files again.",
       "elsewhere": "This project is open in a newer tab or window, so this terminal's files aren't kept any more. Carry on there, or reload this page to pick up where that one is.",
       "failed": "Your files couldn't be kept after this command. The next command tries again."

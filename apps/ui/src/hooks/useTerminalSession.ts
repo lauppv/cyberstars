@@ -7,7 +7,7 @@ import {
   execTerminalCommand,
   destroyTerminalSession,
 } from '../services/terminalService';
-import type { TerminalExecResult } from '@cyberstars/shared/terminal';
+import { MAX_KEPT_FILES_BYTES, type TerminalExecResult } from '@cyberstars/shared/terminal';
 import { setRunWait, withRunWait } from './useRunWait';
 
 export interface TerminalLine {
@@ -105,7 +105,9 @@ export function useTerminalSession(
           setLines((prev) => [...prev, { type: 'output', text: result.output }]);
         }
         if (result.notKept && result.notKept !== notKeptRef.current) {
-          const text = i18next.t(`terminal.notKept.${result.notKept}`);
+          const text = i18next.t(`terminal.notKept.${result.notKept}`, {
+            size: MAX_KEPT_FILES_BYTES / 1024,
+          });
           setLines((prev) => [...prev, { type: 'system', text }]);
         }
         notKeptRef.current = result.notKept;

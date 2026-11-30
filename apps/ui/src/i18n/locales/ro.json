@@ -1317,7 +1317,7 @@
     "enterToRun": "Enter pentru a rula",
     "startFailed": "Terminalul n-a putut porni: {{reason}}",
     "notKept": {
-      "tooBig": "Fișierele tale sunt prea mari ca să fie păstrate acum (peste 512 KB împachetate). Șterge din ele ca să le păstrăm pentru data viitoare.",
+      "tooBig": "Fișierele tale sunt prea mari ca să fie păstrate acum (peste {{size}} KB împachetate). Șterge din ele ca să le păstrăm pentru data viitoare.",
       "unreadable": "Unele dintre fișierele tale nu pot fi citite, așa că nu s-a păstrat nimic după această comandă. Dă-ți drept de citire pe ele ca să-ți păstrăm din nou fișierele.",
       "elsewhere": "Proiectul e deschis într-un tab sau o fereastră mai nouă, așa că fișierele din acest terminal nu se mai păstrează. Continuă acolo sau reîncarcă pagina ca să pornești de unde e acela.",
       "failed": "Fișierele tale nu s-au putut păstra după această comandă. Comanda următoare încearcă din nou."
