@@ -45,10 +45,22 @@ interface Session {
   keep: string[];
   // The signed-in student whose project files this session keeps
   keeperId?: number;
+  // What makes it the session that keeps them (`keepers`)
+  keepClaim?: object;
 }
 
 const sessions = new Map<string, Session>();
 const executing = new Set<string>();
+
+// A student's project is kept by its newest session alone: one open in two
+// tabs, or the one Reset closed, would otherwise write its older files over
+// the newer ones. Keyed by `keptKey`, with the save on its way for each
+const keepers = new Map<string, object>();
+const saving = new Map<string, Promise<void>>();
+
+function keptKey(userId: number, slug: string): string {
+  return `${userId}/${slug}`;
+}
 
 addGuestSandboxSource((ip) =>
   [...sessions]
@@ -149,11 +161,25 @@ export async function createProjectSession(
 ): Promise<TerminalSessionInfo> {
   const setup = loadProjectSetup(slug);
   let kept: KeptFiles | null = null;
-  if (keeper?.fresh) await projectsRepo.deleteTerminal(keeper.userId, slug);
-  // A failed read stops here: a session started from the project's own files
-  // would write over the kept ones with its first command
-  else if (keeper) kept = await projectsRepo.findTerminal(keeper.userId, slug);
-  return startSession(setup, ownerKey, guestIp, slug, keeper?.userId, kept);
+  let claim: object | undefined;
+  if (keeper) {
+    // From now on this session keeps the files, and a save of an older one
+    // still on its way lands before they are read or deleted
+    const key = keptKey(keeper.userId, slug);
+    claim = {};
+    keepers.set(key, claim);
+    try {
+      await saving.get(key);
+      if (keeper.fresh) await projectsRepo.deleteTerminal(keeper.userId, slug);
+      // A failed read stops here: a session started from the project's own
+      // files would write over the kept ones with its first command
+      else kept = await projectsRepo.findTerminal(keeper.userId, slug);
+    } catch (err) {
+      if (keepers.get(key) === claim) keepers.delete(key);
+      throw err;
+    }
+  }
+  return startSession(setup, ownerKey, guestIp, slug, keeper?.userId, kept, claim);
 }
 
 interface KeptFiles {
@@ -169,6 +195,7 @@ async function startSession(
   project?: string,
   keeperId?: number,
   kept: KeptFiles | null = null,
+  keepClaim?: object,
 ): Promise<TerminalSessionInfo> {
   let cwd = kept?.cwd ?? setup?.cwd ?? '/home/student';
 
@@ -193,6 +220,7 @@ async function startSession(
     project,
     keep: [],
     keeperId,
+    keepClaim,
   };
   sessions.set(sessionId, session);
   executing.add(sessionId);
@@ -403,6 +431,8 @@ export async function execCommand(
 // command; says why when they couldn't be kept
 async function keepFiles(session: Session): Promise<TerminalExecResult['notKept']> {
   if (session.keeperId === undefined || !session.project) return undefined;
+  const key = keptKey(session.keeperId, session.project);
+  if (keepers.get(key) !== session.keepClaim) return 'elsewhere';
   try {
     // What the home folder holds, not the folder itself: it isn't the
     // student's, so unpacking it would try to change it and fail. tar's exit
@@ -424,11 +454,23 @@ async function keepFiles(session: Session): Promise<TerminalExecResult['notKept'
     // Never a copy missing files, nor one the next session couldn't unpack
     if (packed.slice(cut + 1) !== '0') return 'unreadable';
     if (files[0] !== 0x1f || files[1] !== 0x8b) return 'failed';
-    await projectsRepo.saveTerminal(session.keeperId, session.project, {
+    // A newer session may have started while the files were packed
+    if (keepers.get(key) !== session.keepClaim) return 'elsewhere';
+    const save = projectsRepo.saveTerminal(session.keeperId, session.project, {
       files,
       cwd: session.cwd,
       history: session.history.slice(-HISTORY_KEPT),
     });
+    const settled = save.then(
+      () => {},
+      () => {},
+    );
+    saving.set(key, settled);
+    try {
+      await save;
+    } finally {
+      if (saving.get(key) === settled) saving.delete(key);
+    }
     return undefined;
   } catch (err) {
     console.error(
@@ -468,6 +510,10 @@ export async function destroySession(sessionId: string, ownerKey?: string): Prom
   // their own session.
   if (ownerKey !== undefined && session.ownerKey !== ownerKey) return;
   sessions.delete(sessionId);
+  if (session.keeperId !== undefined && session.project) {
+    const key = keptKey(session.keeperId, session.project);
+    if (keepers.get(key) === session.keepClaim) keepers.delete(key);
+  }
   try {
     await dockerExec(['rm', '-f', session.containerId], 5000);
   } catch {

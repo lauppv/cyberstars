@@ -365,6 +365,38 @@ describe('a signed-in student’s Linux project', () => {
     error.mockRestore();
   });
 
+  itDocker('keeps the files of the newest session only, as in a second tab', async () => {
+    projectFiles();
+    mockRepo.findTerminal.mockResolvedValue(null);
+    mockRepo.saveTerminal.mockResolvedValue(undefined);
+    const older = await start('user:7', { userId: 7 });
+    const newer = await start('user:7', { userId: 7 });
+    expect((await execCommand(older.sessionId, 'ls', 'user:7')).notKept).toBe('elsewhere');
+    expect(mockRepo.saveTerminal).not.toHaveBeenCalled();
+    expect((await execCommand(newer.sessionId, 'ls', 'user:7')).notKept).toBeUndefined();
+    expect(mockRepo.saveTerminal).toHaveBeenCalledTimes(1);
+  });
+
+  itDocker('lets a save still on its way land before Reset forgets the files', async () => {
+    projectFiles();
+    mockRepo.findTerminal.mockResolvedValue(null);
+    let land!: () => void;
+    mockRepo.saveTerminal.mockReturnValue(new Promise<void>((resolve) => (land = resolve)));
+    mockRepo.deleteTerminal.mockResolvedValue(undefined);
+    const older = await start('user:7', { userId: 7 });
+    const command = execCommand(older.sessionId, 'ls', 'user:7');
+    await vi.waitFor(() => expect(mockRepo.saveTerminal).toHaveBeenCalled(), { timeout: 10_000 });
+
+    await destroySession(older.sessionId);
+    const reset = start('user:7', { userId: 7, fresh: true });
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(mockRepo.deleteTerminal).not.toHaveBeenCalled();
+    land();
+    await reset;
+    expect(mockRepo.deleteTerminal).toHaveBeenCalledWith(7, 'tidy');
+    await command;
+  });
+
   itDocker('keeps nothing for a guest', async () => {
     projectFiles();
     const { sessionId } = await start('guest:abc');

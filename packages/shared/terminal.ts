@@ -33,9 +33,9 @@ export interface TerminalExecResult {
   output: string;
   cwd: string;
   // A signed-in student's Linux project couldn't keep its files after this
-  // command: past the size kept, a file the student can't read, or the save
-  // failed
-  notKept?: 'tooBig' | 'unreadable' | 'failed';
+  // command: past the size kept, a file the student can't read, a newer
+  // session of the project (another tab) keeping them, or the save failed
+  notKept?: 'tooBig' | 'unreadable' | 'elsewhere' | 'failed';
 }
 
 // ---------------------------------------------------------------------------
