@@ -3,7 +3,11 @@ import { authenticateToken, optionalAuth } from '../middleware/auth.js';
 import { requireFeatureAccess } from '../middleware/features.js';
 import { limiter } from '../middleware/rateLimit.js';
 import { validateBody } from '@cyberstars-framework/server-kit/validate';
-import { projectCheckSchema, projectRunSchema } from '../schemas/projects.schema.js';
+import {
+  projectCheckSchema,
+  projectCodeSchema,
+  projectRunSchema,
+} from '../schemas/projects.schema.js';
 import * as projectsController from '../controllers/projects.controller.js';
 import { resolveOwnerKey } from '../controllers/tests.controller.js';
 import { execRateLimitHandler, guestIpLimiter } from './terminal.routes.js';
@@ -52,5 +56,7 @@ router.put(
   validateBody(projectCheckSchema),
   projectsController.setCheck,
 );
+router.get('/:language/:slug/code', projectsController.getCode);
+router.put('/:language/:slug/code', validateBody(projectCodeSchema), projectsController.saveCode);
 
 export default router;

@@ -52,6 +52,32 @@ export async function listCompletions(
   }
 }
 
+export async function getCode(req: Request, res: Response, next: NextFunction): Promise<void> {
+  try {
+    const { language, slug } = req.params as Record<string, string>;
+    const saved = await projectsService.getCode(req.user!.id, language, slug);
+    res.json({ code: saved?.code ?? null, updatedAt: saved?.updatedAt.toISOString() ?? null });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function saveCode(req: Request, res: Response, next: NextFunction): Promise<void> {
+  try {
+    const { language, slug } = req.params as Record<string, string>;
+    const { code, writer, seq } = req.body;
+    const updatedAt = await projectsService.saveCode(req.user!.id, language, slug, code, {
+      writer,
+      seq,
+    });
+    // When the code the account holds was saved, so the page knows later
+    // whether it changed elsewhere
+    res.json({ updatedAt: updatedAt.toISOString() });
+  } catch (err) {
+    next(err);
+  }
+}
+
 export async function runTests(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const { language, slug } = req.params as Record<string, string>;

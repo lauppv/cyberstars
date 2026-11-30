@@ -8,3 +8,11 @@ export const projectCheckSchema = z.object({ checked: z.boolean() });
 export const projectRunSchema = z.object({
   code: z.string().max(CODE_MAX_LENGTH),
 });
+
+// The student's whole program, as the editor holds it
+// with the tab that sends it and the save's number in that tab
+export const projectCodeSchema = z.object({
+  code: z.string().max(CODE_MAX_LENGTH),
+  writer: z.string().uuid(),
+  seq: z.number().int().nonnegative(),
+});

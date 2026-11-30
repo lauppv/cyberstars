@@ -17,6 +17,40 @@ export function getCompletions() {
   return api.get<ProjectCompletionDTO[]>('/api/projects/completions');
 }
 
+// The signed-in student's code for a Python, C or Java project and when it
+// was saved, both null before their first save
+export function getCode(language: string, slug: string) {
+  return api.get<{ code: string | null; updatedAt: string | null }>(
+    `/api/projects/${language}/${slug}/code`,
+  );
+}
+
+// The browser refuses a keepalive request once those in flight carry more
+// than 64 KiB together; this leaves room for another, such as a visit report
+const KEEPALIVE_MAX_BYTES = 60_000;
+
+// `writer` names the tab and `seq` the save's number in it, so a save that
+// arrives late never replaces a newer one. `keepalive` lets the save outlive
+// the page, when the student leaves it. Answers when the code the account
+// holds now was saved. A body too big for `keepalive` goes as a plain
+// request, which still finishes when the tab is only hidden.
+export function saveCode(
+  language: string,
+  slug: string,
+  code: string,
+  { writer, seq }: { writer: string; seq: number },
+  keepalive = false,
+) {
+  const body = { code, writer, seq };
+  const fits =
+    keepalive && new TextEncoder().encode(JSON.stringify(body)).length <= KEEPALIVE_MAX_BYTES;
+  return api.put<{ updatedAt: string }>(
+    `/api/projects/${language}/${slug}/code`,
+    body,
+    fits ? { keepalive: true } : undefined,
+  );
+}
+
 // Runs the project's tests on the student's whole program; a pass by a
 // signed-in student finishes the project. `runId` names the run, so the page
 // can ask whether it's waiting for a sandbox.

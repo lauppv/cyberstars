@@ -143,6 +143,7 @@ model User {
   laniakeaPasses     LaniakeaPass[]
   projectChecks      ProjectStepCheck[]
   projectCompletions ProjectCompletion[]
+  projectCodes       ProjectCode[]
   sessions           Session[]
   laniakeaPlayer     LaniakeaPlayer?
 
@@ -676,6 +677,26 @@ model ProjectCompletion {
 
   @@id([userId, language, projectSlug])
   @@map("project_completions")
+}
+
+// A student's code for a project in Python, C or Java, one file per project.
+// The page keeps it on the device as it is typed and sends it here every few
+// minutes when it changed, and whenever the student leaves the page.
+model ProjectCode {
+  userId      Int      @map("user_id")
+  language    String   @db.VarChar(10)
+  projectSlug String   @map("project_slug") @db.VarChar(100)
+  code        String
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  // The tab that saved it and its save's number: a save that arrives after a
+  // newer one of the same tab is dropped
+  writer      String?  @db.VarChar(36)
+  seq         Int      @default(0)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, language, projectSlug])
+  @@map("project_codes")
 }
 
 model UserSavedCode {
