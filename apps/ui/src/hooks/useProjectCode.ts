@@ -1,0 +1,160 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { Project } from '@cyberstars/shared/projects';
+import * as projectsService from '../services/projectsService';
+import { useCodeSave } from './useCodeSave';
+
+// How often the account gets the code, when it changed since the last save
+export const SAVE_EVERY_MS = 5 * 60_000;
+
+// The code stays on this device as it is typed, one file per project
+export function codeKey(project: Project): string {
+  return `cyberstars.project.${project.language}.${project.slug}`;
+}
+
+// The id of the student whose code on this device the account doesn't have
+// yet, so another account signed in on the same device doesn't take it
+function unsavedKey(project: Project): string {
+  return `${codeKey(project)}.unsaved`;
+}
+
+function read(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function write(key: string, value: string | null) {
+  try {
+    if (value === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, value);
+  } catch {
+    // storage blocked: the code lasts for this visit
+  }
+}
+
+// A code project's code. Every key goes to this device at once; for a
+// signed-in student the account gets it too: every five minutes when it
+// changed, and at once when they leave the tab, the page or the project.
+// On arrival the code the account holds wins, unless this device has newer
+// work of the same student, which goes up with the next save.
+export function useProjectCode(project: Project, userId: number | null) {
+  const [code, setCode] = useState(() => read(codeKey(project)) ?? '');
+  const codeRef = useRef(code);
+  // The account doesn't have the code on screen yet
+  const unsavedRef = useRef(false);
+  // The student typed on this visit, maybe while sign-in was still loading
+  const editedRef = useRef(false);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  // One save at a time, so an older one can't land after a newer one; a save
+  // as the student leaves is sent at once
+  const queueRef = useRef<Promise<unknown>>(Promise.resolve());
+
+  const markUnsaved = useCallback(
+    (unsaved: boolean) => {
+      unsavedRef.current = unsaved;
+      write(unsavedKey(project), unsaved && userId !== null ? String(userId) : null);
+    },
+    [project, userId],
+  );
+
+  const send = useCallback(
+    async (value: string, keepalive = false) => {
+      const put = () => projectsService.saveCode(project.language, project.slug, value, keepalive);
+      // The page is going: the request leaves now, while it still can
+      const run = keepalive ? put() : queueRef.current.then(put);
+      queueRef.current = run.catch(() => {});
+      await run;
+      if (codeRef.current === value) markUnsaved(false);
+    },
+    [project, markUnsaved],
+  );
+
+  const codeSave = useCodeSave(send, loadFailed, `${project.language}/${project.slug}`);
+  const blockedRef = useRef(codeSave.savedCodeUnknown);
+  useEffect(() => {
+    blockedRef.current = codeSave.savedCodeUnknown;
+  }, [codeSave.savedCodeUnknown]);
+
+  useEffect(() => {
+    if (userId === null) return;
+    // Read once the student is known, since sign-in may still be loading at first
+    if (editedRef.current || read(unsavedKey(project)) === String(userId)) markUnsaved(true);
+    let live = true;
+    projectsService
+      .getCode(project.language, project.slug)
+      .then(({ code: saved }) => {
+        if (!live) return;
+        setLoadFailed(false);
+        if (unsavedRef.current) return;
+        if (saved !== null) {
+          codeRef.current = saved;
+          setCode(saved);
+          write(codeKey(project), saved);
+        } else if (codeRef.current) {
+          // Code typed before the account kept it, or as a guest
+          markUnsaved(true);
+        }
+      })
+      .catch(() => {
+        if (live) setLoadFailed(true);
+      });
+    return () => {
+      live = false;
+    };
+  }, [project, userId, loadAttempt, markUnsaved]);
+
+  // Sends the code when the account doesn't have it yet. Not while the
+  // account's code is unknown: Save asks before replacing it.
+  const flushRef = useRef((_keepalive: boolean) => {});
+  useEffect(() => {
+    flushRef.current = (keepalive: boolean) => {
+      if (userId === null || !unsavedRef.current || blockedRef.current) return;
+      send(codeRef.current, keepalive).catch(() => {});
+    };
+  });
+
+  useEffect(() => {
+    if (userId === null) return;
+    const timer = setInterval(() => {
+      if (!document.hidden) flushRef.current(false);
+    }, SAVE_EVERY_MS);
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') flushRef.current(true);
+    };
+    const onPageHide = () => flushRef.current(true);
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('pagehide', onPageHide);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('pagehide', onPageHide);
+    };
+  }, [userId]);
+
+  // Leaving the project within the app
+  useEffect(() => () => flushRef.current(true), []);
+
+  const change = useCallback(
+    (value: string) => {
+      codeRef.current = value;
+      editedRef.current = true;
+      setCode(value);
+      write(codeKey(project), value);
+      if (userId !== null) markUnsaved(true);
+    },
+    [project, userId, markUnsaved],
+  );
+
+  return {
+    code,
+    change,
+    save: () => codeSave.save(codeRef.current),
+    saved: codeSave.saved,
+    saveError: codeSave.error,
+    loadFailed,
+    retryLoad: () => setLoadAttempt((n) => n + 1),
+  };
+}
