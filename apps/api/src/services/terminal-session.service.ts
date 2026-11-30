@@ -397,19 +397,25 @@ async function keepFiles(session: Session): Promise<TerminalExecResult['notKept'
   if (session.keeperId === undefined || !session.project) return undefined;
   try {
     // What the home folder holds, not the folder itself: it isn't the
-    // student's, so unpacking it would try to change it and fail
-    const archive = await dockerExec(
+    // student's, so unpacking it would try to change it and fail. tar's exit
+    // status comes on a line of its own, since a file it can't read (a
+    // `chmod 000`) is left out of an archive that still looks whole
+    const packed = await dockerExec(
       [
         'exec',
         session.containerId,
-        'sh',
+        'bash',
         '-c',
-        `cd /home/student && find . -mindepth 1 -maxdepth 1 -print0 | tar czf - --null -T - 2>/dev/null | head -c ${MAX_KEPT_FILES_BYTES + 1} | base64 -w0`,
+        `cd /home/student && find . -mindepth 1 -maxdepth 1 -print0 | tar czf - --null -T - 2>/dev/null | head -c ${MAX_KEPT_FILES_BYTES + 1} | base64 -w0; s=\${PIPESTATUS[1]}; echo; echo "$s"`,
       ],
       10_000,
     );
-    const files = Buffer.from(archive, 'base64');
+    const cut = packed.lastIndexOf('\n');
+    const files = Buffer.from(packed.slice(0, Math.max(cut, 0)), 'base64');
     if (files.length > MAX_KEPT_FILES_BYTES) return 'tooBig';
+    // Never a copy missing files, nor one the next session couldn't unpack
+    if (packed.slice(cut + 1) !== '0') return 'unreadable';
+    if (files[0] !== 0x1f || files[1] !== 0x8b) return 'failed';
     await projectsRepo.saveTerminal(session.keeperId, session.project, {
       files,
       cwd: session.cwd,

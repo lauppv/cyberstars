@@ -330,6 +330,15 @@ describe('a signed-in student’s Linux project', () => {
     expect(mockRepo.saveTerminal).not.toHaveBeenCalled();
   });
 
+  itDocker('keeps no copy missing a file it can’t read, and says so', async () => {
+    projectFiles();
+    mockRepo.findTerminal.mockResolvedValue(null);
+    const { sessionId } = await start('user:7', { userId: 7 });
+    const result = await execCommand(sessionId, 'chmod 000 docs/a.txt', 'user:7');
+    expect(result.notKept).toBe('unreadable');
+    expect(mockRepo.saveTerminal).not.toHaveBeenCalled();
+  });
+
   itDocker('says when the save failed', async () => {
     projectFiles();
     mockRepo.findTerminal.mockResolvedValue(null);

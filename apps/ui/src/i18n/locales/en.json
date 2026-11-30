@@ -1301,6 +1301,7 @@
     "startFailed": "Couldn't start the terminal: {{reason}}",
     "notKept": {
       "tooBig": "Your files are too big to keep now (more than 512 KB packed). Delete some to keep them for next time.",
+      "unreadable": "Some of your files can't be read, so none were kept after this command. Give yourself read permission on them to keep your files again.",
       "failed": "Your files couldn't be kept after this command. The next command tries again."
     }
   },

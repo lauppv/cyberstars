@@ -1318,6 +1318,7 @@
     "startFailed": "Terminalul n-a putut porni: {{reason}}",
     "notKept": {
       "tooBig": "Fișierele tale sunt prea mari ca să fie păstrate acum (peste 512 KB împachetate). Șterge din ele ca să le păstrăm pentru data viitoare.",
+      "unreadable": "Unele dintre fișierele tale nu pot fi citite, așa că nu s-a păstrat nimic după această comandă. Dă-ți drept de citire pe ele ca să-ți păstrăm din nou fișierele.",
       "failed": "Fișierele tale nu s-au putut păstra după această comandă. Comanda următoare încearcă din nou."
     }
   },
