@@ -93,6 +93,9 @@ export function useProjectCode(project: Project, userId: number | null) {
           codeRef.current = saved;
           setCode(saved);
           write(codeKey(project), saved);
+          // The device now holds this account's code, so another student's
+          // mark on it would claim it for them at their next sign-in
+          write(unsavedKey(project), null);
         } else if (codeRef.current) {
           // Code typed before the account kept it, or as a guest
           markUnsaved(true);

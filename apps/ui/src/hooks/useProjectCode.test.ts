@@ -93,6 +93,8 @@ describe('useProjectCode', () => {
     vi.mocked(projectsService.getCode).mockResolvedValue({ code: 'mine' });
     const { result } = renderHook(() => useProjectCode(project, 7));
     await waitFor(() => expect(result.current.code).toBe('mine'));
+    // The device holds this account's code now, which isn't the other's to send
+    expect(localStorage.getItem(UNSAVED)).toBeNull();
   });
 
   it('saves every five minutes only when the code changed', async () => {
