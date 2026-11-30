@@ -424,7 +424,11 @@ function ProjectView({ project }: { project: Project }) {
             className={`${activeTab === 'workspace' ? 'flex' : 'hidden'} @2xl:flex flex-1 min-w-0 flex-col bg-[var(--panel-bg)] overflow-hidden`}
           >
             {project.language === 'linux' ? (
+              // A sign-in or sign-out (here or in another tab) starts the
+              // terminal again as the new owner: the server keys the session
+              // by who started it, and keeps the files of a student only
               <ProjectTerminal
+                key={user?.id ?? 'guest'}
                 slug={project.slug}
                 signedIn={!!user}
                 onCommandRun={notifyRunComplete}

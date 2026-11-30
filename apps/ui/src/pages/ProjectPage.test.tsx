@@ -80,20 +80,30 @@ vi.mock('../hooks/useTerminalSession', () => ({
     };
   },
 }));
-vi.mock('../components/terminal/TerminalPanel', () => ({
-  TerminalPanel: ({
-    onRunTests,
-    testResult,
-    nextAfterPass,
-    onAskTutor,
-    onReset,
-  }: {
-    onReset: () => void;
-    onRunTests: () => void;
-    testResult: { status: string } | null;
-    nextAfterPass: React.ReactNode;
-    onAskTutor?: () => void;
-  }) => (
+const terminalMounted = vi.fn();
+vi.mock('../components/terminal/TerminalPanel', async () => {
+  const { useEffect } = await import('react');
+  return {
+    TerminalPanel: (props: Parameters<typeof TerminalPanelMock>[0]) => {
+      useEffect(() => terminalMounted(), []);
+      return TerminalPanelMock(props);
+    },
+  };
+});
+function TerminalPanelMock({
+  onRunTests,
+  testResult,
+  nextAfterPass,
+  onAskTutor,
+  onReset,
+}: {
+  onReset: () => void;
+  onRunTests: () => void;
+  testResult: { status: string } | null;
+  nextAfterPass: React.ReactNode;
+  onAskTutor?: () => void;
+}) {
+  return (
     <div>
       <p>Terminal</p>
       <button onClick={onRunTests}>Check the terminal</button>
@@ -101,8 +111,8 @@ vi.mock('../components/terminal/TerminalPanel', () => ({
       {onAskTutor && <button onClick={onAskTutor}>Terminal tutor</button>}
       {testResult?.status === 'passed' && nextAfterPass}
     </div>
-  ),
-}));
+  );
+}
 vi.mock('../components/layout/Topbar', () => ({
   Topbar: ({ breadcrumb }: { breadcrumb: { course: string; lesson: string } }) => (
     <p>
@@ -124,14 +134,18 @@ const { ProjectPage } = await import('./ProjectPage');
 
 const TEXT = 'Intro text\n\n## Alpha\n\nAlpha body\n\n## Beta step\n\nBeta body\n';
 
-function renderPage(path = '/projects/python/shop') {
-  render(
+function page(path: string) {
+  return (
     <MemoryRouter initialEntries={[path]}>
       <Routes>
         <Route path="/projects/:language/:slug" element={<ProjectPage />} />
       </Routes>
-    </MemoryRouter>,
+    </MemoryRouter>
   );
+}
+
+function renderPage(path = '/projects/python/shop') {
+  return render(page(path));
 }
 
 function signedIn(signed = true, id?: number) {
@@ -455,6 +469,16 @@ describe('ProjectPage', () => {
     expect(resetTerminal).toHaveBeenCalledOnce();
     expect(confirm).toHaveBeenCalledWith(expect.stringMatching(/first files/));
     confirm.mockRestore();
+  });
+
+  it('starts the terminal again as the student who signs in while it is open', async () => {
+    signedIn(false);
+    const { rerender } = renderPage('/projects/linux/tidy');
+    await screen.findByRole('button', { name: 'Reset the terminal' });
+    expect(terminalMounted).toHaveBeenCalledOnce();
+    signedIn(true, 7);
+    rerender(page('/projects/linux/tidy'));
+    await waitFor(() => expect(terminalMounted).toHaveBeenCalledTimes(2));
   });
 
   it('starts a guest’s Linux project over without asking, since nothing is kept', async () => {
