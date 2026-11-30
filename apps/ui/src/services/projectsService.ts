@@ -23,11 +23,19 @@ export function getCode(language: string, slug: string) {
   return api.get<{ code: string | null }>(`/api/projects/${language}/${slug}/code`);
 }
 
-// `keepalive` lets the save outlive the page, when the student leaves it
-export function saveCode(language: string, slug: string, code: string, keepalive = false) {
+// `writer` names the tab and `seq` the save's number in it, so a save that
+// arrives late never replaces a newer one. `keepalive` lets the save outlive
+// the page, when the student leaves it.
+export function saveCode(
+  language: string,
+  slug: string,
+  code: string,
+  { writer, seq }: { writer: string; seq: number },
+  keepalive = false,
+) {
   return api.put<void>(
     `/api/projects/${language}/${slug}/code`,
-    { code },
+    { code, writer, seq },
     keepalive ? { keepalive: true } : undefined,
   );
 }

@@ -55,8 +55,11 @@ export function useProjectCode(project: Project, userId: number | null) {
   const [loadFailed, setLoadFailed] = useState(false);
   const [loadAttempt, setLoadAttempt] = useState(0);
   // One save at a time, so an older one can't land after a newer one; a save
-  // as the student leaves is sent at once
+  // as the student leaves is sent at once, and the server drops an older one
+  // of this tab that arrives after it, by its number
   const queueRef = useRef<Promise<unknown>>(Promise.resolve());
+  const writerRef = useRef<string>(null);
+  const seqRef = useRef(0);
 
   const markUnsaved = useCallback(
     (unsaved: boolean) => {
@@ -68,7 +71,10 @@ export function useProjectCode(project: Project, userId: number | null) {
 
   const send = useCallback(
     async (value: string, keepalive = false) => {
-      const put = () => projectsService.saveCode(project.language, project.slug, value, keepalive);
+      writerRef.current ??= crypto.randomUUID();
+      const writer = { writer: writerRef.current, seq: ++seqRef.current };
+      const put = () =>
+        projectsService.saveCode(project.language, project.slug, value, writer, keepalive);
       // The page is going: the request leaves now, while it still can
       const run = keepalive ? put() : queueRef.current.then(put);
       queueRef.current = run.catch(() => {});

@@ -2,7 +2,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const mockPrisma = {
   projectStepCheck: { findMany: vi.fn(), upsert: vi.fn(), deleteMany: vi.fn() },
-  projectCode: { findUnique: vi.fn(), upsert: vi.fn() },
+  projectCode: { findUnique: vi.fn() },
+  $executeRaw: vi.fn(),
 };
 vi.mock('../config/db.js', () => ({ prisma: mockPrisma }));
 
@@ -64,14 +65,10 @@ describe('projects.repository', () => {
     expect(await repo.findCode(7, 'python', 'library-desk')).toBeNull();
   });
 
-  it('replaces the project’s code on a save', async () => {
-    await repo.saveCode(7, 'python', 'library-desk', 'print(2)');
-    expect(mockPrisma.projectCode.upsert).toHaveBeenCalledWith({
-      where: {
-        userId_language_projectSlug: { userId: 7, language: 'python', projectSlug: 'library-desk' },
-      },
-      create: { userId: 7, language: 'python', projectSlug: 'library-desk', code: 'print(2)' },
-      update: { code: 'print(2)' },
-    });
+  it('replaces the project’s code on a save, unless its tab saved a newer one', async () => {
+    await repo.saveCode(7, 'python', 'library-desk', 'print(2)', { writer: 'tab', seq: 3 });
+    const [sql, ...values] = mockPrisma.$executeRaw.mock.calls[0];
+    expect(values).toEqual([7, 'python', 'library-desk', 'print(2)', 'tab', 3]);
+    expect(sql.join('?')).toContain('project_codes.seq < EXCLUDED.seq');
   });
 });

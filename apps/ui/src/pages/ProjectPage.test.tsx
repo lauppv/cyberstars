@@ -361,7 +361,13 @@ describe('ProjectPage', () => {
     openMenu();
     fireEvent.click(screen.getByRole('menuitem', { name: 'Save' }));
     await waitFor(() =>
-      expect(projectsService.saveCode).toHaveBeenCalledWith('python', 'shop', 'print(7)', false),
+      expect(projectsService.saveCode).toHaveBeenCalledWith(
+        'python',
+        'shop',
+        'print(7)',
+        expect.anything(),
+        false,
+      ),
     );
     expect(await screen.findByText('Code saved!')).toBeInTheDocument();
   });

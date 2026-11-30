@@ -11,6 +11,7 @@ const project = { language: 'python', slug: 'shop' } as Project;
 const KEY = 'cyberstars.project.python.shop';
 const UNSAVED = `${KEY}.unsaved`;
 const OWNER = `${KEY}.owner`;
+const WRITER = { writer: expect.any(String), seq: expect.any(Number) };
 
 function hidePage(hidden: boolean) {
   Object.defineProperty(document, 'hidden', { configurable: true, value: hidden });
@@ -131,7 +132,13 @@ describe('useProjectCode', () => {
     act(() => result.current.change('print(1)'));
     expect(localStorage.getItem(UNSAVED)).toBe('7');
     await act(async () => vi.advanceTimersByTime(SAVE_EVERY_MS));
-    expect(projectsService.saveCode).toHaveBeenCalledWith('python', 'shop', 'print(1)', false);
+    expect(projectsService.saveCode).toHaveBeenCalledWith(
+      'python',
+      'shop',
+      'print(1)',
+      WRITER,
+      false,
+    );
     expect(localStorage.getItem(UNSAVED)).toBeNull();
 
     await act(async () => vi.advanceTimersByTime(SAVE_EVERY_MS));
@@ -144,7 +151,13 @@ describe('useProjectCode', () => {
     renderHook(() => useProjectCode(project, 7));
     await act(async () => {});
     await act(async () => vi.advanceTimersByTime(SAVE_EVERY_MS));
-    expect(projectsService.saveCode).toHaveBeenCalledWith('python', 'shop', 'print(1)', false);
+    expect(projectsService.saveCode).toHaveBeenCalledWith(
+      'python',
+      'shop',
+      'print(1)',
+      WRITER,
+      false,
+    );
   });
 
   it('keeps the change marked when the save fails, and tries again', async () => {
@@ -165,7 +178,25 @@ describe('useProjectCode', () => {
     await act(async () => {});
     act(() => result.current.change('print(1)'));
     await act(async () => hidePage(true));
-    expect(projectsService.saveCode).toHaveBeenCalledWith('python', 'shop', 'print(1)', true);
+    expect(projectsService.saveCode).toHaveBeenCalledWith(
+      'python',
+      'shop',
+      'print(1)',
+      WRITER,
+      true,
+    );
+  });
+
+  it('numbers the saves of a tab, so the server keeps its newest', async () => {
+    const { result } = renderHook(() => useProjectCode(project, 7));
+    await act(async () => {});
+    act(() => result.current.change('print(1)'));
+    await act(async () => result.current.save());
+    act(() => result.current.change('print(2)'));
+    await act(async () => hidePage(true));
+    const [first, second] = vi.mocked(projectsService.saveCode).mock.calls.map((c) => c[3]);
+    expect(second.writer).toBe(first.writer);
+    expect(second.seq).toBeGreaterThan(first.seq);
   });
 
   it('saves when the page closes', async () => {
@@ -173,7 +204,13 @@ describe('useProjectCode', () => {
     await act(async () => {});
     act(() => result.current.change('print(1)'));
     await act(async () => window.dispatchEvent(new Event('pagehide')));
-    expect(projectsService.saveCode).toHaveBeenCalledWith('python', 'shop', 'print(1)', true);
+    expect(projectsService.saveCode).toHaveBeenCalledWith(
+      'python',
+      'shop',
+      'print(1)',
+      WRITER,
+      true,
+    );
   });
 
   it('saves when the student leaves the project, and stays quiet with nothing new', async () => {
@@ -184,7 +221,13 @@ describe('useProjectCode', () => {
     hidePage(false);
     act(() => result.current.change('print(1)'));
     unmount();
-    expect(projectsService.saveCode).toHaveBeenCalledWith('python', 'shop', 'print(1)', true);
+    expect(projectsService.saveCode).toHaveBeenCalledWith(
+      'python',
+      'shop',
+      'print(1)',
+      WRITER,
+      true,
+    );
   });
 
   it('saves nothing on its own while the account’s code is unknown', async () => {
@@ -219,7 +262,13 @@ describe('useProjectCode', () => {
     await act(async () => {});
     act(() => result.current.change('print(1)'));
     await act(async () => result.current.save());
-    expect(projectsService.saveCode).toHaveBeenCalledWith('python', 'shop', 'print(1)', false);
+    expect(projectsService.saveCode).toHaveBeenCalledWith(
+      'python',
+      'shop',
+      'print(1)',
+      WRITER,
+      false,
+    );
     expect(result.current.saved).toBe(true);
     expect(localStorage.getItem(UNSAVED)).toBeNull();
   });

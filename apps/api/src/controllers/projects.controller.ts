@@ -64,7 +64,8 @@ export async function getCode(req: Request, res: Response, next: NextFunction): 
 export async function saveCode(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const { language, slug } = req.params as Record<string, string>;
-    await projectsService.saveCode(req.user!.id, language, slug, req.body.code);
+    const { code, writer, seq } = req.body;
+    await projectsService.saveCode(req.user!.id, language, slug, code, { writer, seq });
     res.status(204).end();
   } catch (err) {
     next(err);

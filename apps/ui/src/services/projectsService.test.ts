@@ -41,16 +41,16 @@ describe('projectsService', () => {
   });
 
   it('saves it, with a keepalive when the page is going', async () => {
-    await saveCode('python', 'library-desk', 'print(2)');
+    await saveCode('python', 'library-desk', 'print(2)', { writer: 'tab', seq: 1 });
     expect(mockApi.put).toHaveBeenLastCalledWith(
       '/api/projects/python/library-desk/code',
-      { code: 'print(2)' },
+      { code: 'print(2)', writer: 'tab', seq: 1 },
       undefined,
     );
-    await saveCode('python', 'library-desk', 'print(3)', true);
+    await saveCode('python', 'library-desk', 'print(3)', { writer: 'tab', seq: 2 }, true);
     expect(mockApi.put).toHaveBeenLastCalledWith(
       '/api/projects/python/library-desk/code',
-      { code: 'print(3)' },
+      { code: 'print(3)', writer: 'tab', seq: 2 },
       { keepalive: true },
     );
   });

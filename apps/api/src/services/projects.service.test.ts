@@ -88,18 +88,23 @@ describe('projects.service code', () => {
   });
 
   it('saves it', async () => {
-    await saveCode(7, 'python', 'library-desk', 'print(2)');
-    expect(mockRepo.saveCode).toHaveBeenCalledWith(7, 'python', 'library-desk', 'print(2)');
+    const writer = { writer: 'tab', seq: 1 };
+    await saveCode(7, 'python', 'library-desk', 'print(2)', writer);
+    expect(mockRepo.saveCode).toHaveBeenCalledWith(7, 'python', 'library-desk', 'print(2)', writer);
   });
 
   it('refuses a project not in the catalog', async () => {
     await expect(getCode(7, 'python', 'nothing')).rejects.toMatchObject({ statusCode: 404 });
-    await expect(saveCode(7, 'python', 'nothing', 'x')).rejects.toMatchObject({ statusCode: 404 });
+    await expect(
+      saveCode(7, 'python', 'nothing', 'x', { writer: 'tab', seq: 1 }),
+    ).rejects.toMatchObject({ statusCode: 404 });
     expect(mockRepo.saveCode).not.toHaveBeenCalled();
   });
 
   it('refuses a Linux project, whose work lives in its terminal', async () => {
-    await expect(saveCode(7, 'linux', 'downloads-cleanup', 'ls')).rejects.toMatchObject({
+    await expect(
+      saveCode(7, 'linux', 'downloads-cleanup', 'ls', { writer: 'tab', seq: 1 }),
+    ).rejects.toMatchObject({
       statusCode: 400,
     });
     expect(mockRepo.saveCode).not.toHaveBeenCalled();

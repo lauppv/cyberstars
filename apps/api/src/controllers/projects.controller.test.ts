@@ -155,13 +155,16 @@ describe('saveCode', () => {
   const req = {
     user: { id: 7 },
     params: { language: 'python', slug: 'library-desk' },
-    body: { code: 'print(1)' },
+    body: { code: 'print(1)', writer: 'tab', seq: 2 },
   } as unknown as Request;
 
   it('saves the code and answers with no body', async () => {
     const res = mockRes();
     await saveCode(req, res, vi.fn());
-    expect(mockService.saveCode).toHaveBeenCalledWith(7, 'python', 'library-desk', 'print(1)');
+    expect(mockService.saveCode).toHaveBeenCalledWith(7, 'python', 'library-desk', 'print(1)', {
+      writer: 'tab',
+      seq: 2,
+    });
     expect(res.status).toHaveBeenCalledWith(204);
     expect(res.end).toHaveBeenCalled();
   });

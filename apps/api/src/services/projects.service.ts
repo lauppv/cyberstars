@@ -79,7 +79,8 @@ export async function saveCode(
   language: string,
   slug: string,
   code: string,
+  writer: projectsRepo.CodeWriter,
 ): Promise<void> {
   codeProject(language, slug);
-  await projectsRepo.saveCode(userId, language, slug, code);
+  await projectsRepo.saveCode(userId, language, slug, code, writer);
 }

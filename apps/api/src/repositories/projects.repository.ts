@@ -72,16 +72,26 @@ export async function findCode(
   return row?.code ?? null;
 }
 
-// A save replaces the project's code
+// Who sent a save: the tab and the save's number in it
+export interface CodeWriter {
+  writer: string;
+  seq: number;
+}
+
+// A save replaces the project's code, unless the same tab saved a newer one
+// already: a save sent as the page closes can overtake one still on its way
 export async function saveCode(
   userId: number,
   language: string,
   projectSlug: string,
   code: string,
+  { writer, seq }: CodeWriter,
 ): Promise<void> {
-  await prisma.projectCode.upsert({
-    where: { userId_language_projectSlug: { userId, language, projectSlug } },
-    create: { userId, language, projectSlug, code },
-    update: { code },
-  });
+  await prisma.$executeRaw`
+    INSERT INTO project_codes (user_id, language, project_slug, code, writer, seq, updated_at)
+    VALUES (${userId}, ${language}, ${projectSlug}, ${code}, ${writer}, ${seq}, NOW())
+    ON CONFLICT (user_id, language, project_slug) DO UPDATE
+      SET code = EXCLUDED.code, writer = EXCLUDED.writer, seq = EXCLUDED.seq, updated_at = NOW()
+      WHERE project_codes.writer IS DISTINCT FROM EXCLUDED.writer
+        OR project_codes.seq < EXCLUDED.seq`;
 }
