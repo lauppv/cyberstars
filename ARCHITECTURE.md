@@ -161,12 +161,14 @@ A Linux project opens the same terminal, with `{ project: <slug> }` in the sessi
 
 Open to everyone since 2026-11-15, in English only.
 
-| Method | Endpoint                                  | Auth  | Description                                                       |
-| ------ | ----------------------------------------- | ----- | ----------------------------------------------------------------- |
-| POST   | `/api/projects/:language/:slug/run`       | Owner | Run the project's tests; a pass finishes it for a student. 10/min |
-| GET    | `/api/projects/checks`                    | Yes   | The steps the student ticked                                      |
-| PUT    | `/api/projects/:language/:slug/steps/:id` | Yes   | Tick or untick a step (only the student's note, never graded)     |
-| GET    | `/api/projects/completions`               | Yes   | The projects the student finished                                 |
+| Method | Endpoint                                  | Auth  | Description                                                                 |
+| ------ | ----------------------------------------- | ----- | --------------------------------------------------------------------------- |
+| POST   | `/api/projects/:language/:slug/run`       | Owner | Run the project's tests; a pass finishes it for a student. 10/min           |
+| GET    | `/api/projects/checks`                    | Yes   | The steps the student ticked                                                |
+| PUT    | `/api/projects/:language/:slug/steps/:id` | Yes   | Tick or untick a step (only the student's note, never graded)               |
+| GET    | `/api/projects/:language/:slug/code`      | Yes   | The student's code for a Python, C or Java project, null before a save      |
+| PUT    | `/api/projects/:language/:slug/code`      | Yes   | Save it (`{ code }`), from the page every 5 min when changed and on leaving |
+| GET    | `/api/projects/completions`               | Yes   | The projects the student finished                                           |
 
 ### Forum
 
@@ -297,7 +299,7 @@ Defined in [`apps/api/prisma/schema.prisma`](apps/api/prisma/schema.prisma), cam
 - **User**, **Session**, **Curriculum**, **Lesson**: accounts, signed-in browsers (the SHA-256 of each token's secret, never the secret), courses and lesson metadata (the content stays in files)
 - **UserLessonProgress**, **UserSavedCode**, **LessonSubmission**, **DailyPick**: completion, saved code, judge attempts (the newest 20 per lesson) and the daily picks
 - **ForumCategory**, **ForumThread**, **ForumPost**, **ForumReaction**, **ForumThreadView**: the forum
-- **ProjectStepCheck**, **ProjectCompletion**: the project steps a student ticked, and the projects their tests passed
+- **ProjectStepCheck**, **ProjectCompletion**, **ProjectCode**: the project steps a student ticked, the projects their tests passed, and their code for each Python, C or Java project
 - **SupportTicket**, **SupportMessage**, **Notification**, **Announcement**, **AnnouncementOpener**, **Poll**, **PollOption**, **PollVoter**, **PollViewer**, **PollAnswer**: support, the bell, and the announcements and polls sent (an opener, a voter and a viewer are kept only so each account counts once)
 - **Conversation**, **DirectMessage**, **DmReaction**, **Connection**, **UserBlock**: messages, connections and blocks
 - **TutorConversation**, **TutorMessage**, **TutorPrompt**, **UsageWindow**: the tutor's conversations, the students' messages counted for the admin page (a time each, no account) and the usage limits
