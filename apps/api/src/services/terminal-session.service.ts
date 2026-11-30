@@ -441,7 +441,7 @@ export async function execCommand(
 type NotKept = NonNullable<TerminalExecResult['notKept']>;
 // A signed-in student's project files packed after a command, why they
 // couldn't be, or null for a session that keeps nothing
-type Packed = { files: Buffer } | { notKept: NotKept } | null;
+type Packed = { files: Buffer<ArrayBuffer> } | { notKept: NotKept } | null;
 
 async function packFiles(session: Session): Promise<Packed> {
   if (session.keeperId === undefined || !session.project) return null;
