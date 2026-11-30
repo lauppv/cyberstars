@@ -170,7 +170,7 @@ async function startSession(
   keeperId?: number,
   kept: KeptFiles | null = null,
 ): Promise<TerminalSessionInfo> {
-  const cwd = kept?.cwd ?? setup?.cwd ?? '/home/student';
+  let cwd = kept?.cwd ?? setup?.cwd ?? '/home/student';
 
   const owned = [...sessions].filter(([, s]) => s.ownerKey === ownerKey);
   if (owned.length >= MAX_SESSIONS_PER_OWNER) void destroySession(owned[0][0]);
@@ -229,6 +229,14 @@ async function startSession(
         20_000,
         Buffer.from(kept.files).toString('base64'),
       );
+      // A folder that isn't there any more (one in /tmp, which starts empty)
+      // would stop every command at its `cd`, so the project's own is used
+      try {
+        await dockerExec(['exec', session.containerId, 'test', '-d', cwd]);
+      } catch {
+        cwd = setup?.cwd ?? '/home/student';
+        session.cwd = cwd;
+      }
     } else if (setup) {
       for (const dir of setup.dirs) {
         await dockerExec(['exec', containerId, 'mkdir', '-p', `/home/student/${dir}`]);

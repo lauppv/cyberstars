@@ -303,6 +303,22 @@ describe('a signed-in student’s Linux project', () => {
     ]);
   });
 
+  itDocker('starts in the project’s folder when the kept one is gone', async () => {
+    projectFiles();
+    mockRepo.findTerminal.mockResolvedValue(null);
+    mockRepo.saveTerminal.mockResolvedValue(undefined);
+    const first = await start('user:7', { userId: 7 });
+    await execCommand(first.sessionId, 'mkdir /tmp/work && cd /tmp/work', 'user:7');
+    const kept = mockRepo.saveTerminal.mock.lastCall![2];
+    expect(kept.cwd).toBe('/tmp/work');
+
+    mockRepo.findTerminal.mockResolvedValue(kept);
+    const again = await start('user:7', { userId: 7 });
+    expect(again.cwd).toBe('/home/student');
+    const { output } = await execCommand(again.sessionId, 'cat docs/a.txt', 'user:7');
+    expect(output).toBe('first');
+  });
+
   itDocker(
     'starts over from the project’s own files on Reset, forgetting the kept ones',
     async () => {
