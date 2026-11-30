@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, afterEach } from 'vitest';
+import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import { execSync } from 'child_process';
 
 const { mockExistsSync, mockReadFileSync } = vi.hoisted(() => ({
@@ -22,8 +22,23 @@ vi.mock('@cyberstars/shared/projects', () => ({
     language === 'linux' && slug === 'tidy' ? { slug, language } : undefined,
 }));
 
-const { loadSetup, loadProjectSetup, createSession, execCommand, destroySession } =
-  await import('./terminal-session.service.js');
+const mockRepo = vi.hoisted(() => ({
+  findTerminal: vi.fn(),
+  saveTerminal: vi.fn(),
+  deleteTerminal: vi.fn(),
+}));
+vi.mock('../repositories/projects.repository.js', () => mockRepo);
+
+const {
+  loadSetup,
+  loadProjectSetup,
+  createSession,
+  createProjectSession,
+  execCommand,
+  destroySession,
+  getSessionView,
+  MAX_KEPT_FILES_BYTES,
+} = await import('./terminal-session.service.js');
 
 function dockerAvailable(): boolean {
   try {
@@ -230,5 +245,114 @@ describe('destroySession', () => {
 
     await destroySession(sessionId, 'user:1');
     await expect(execCommand(sessionId, 'echo hi', 'user:1')).rejects.toThrow('Session not found');
+  });
+});
+
+describe('a signed-in student’s Linux project', () => {
+  const setupFile = JSON.stringify({
+    cwd: '/home/student',
+    dirs: ['docs'],
+    files: [{ path: 'docs/a.txt', content: 'first' }],
+  });
+
+  beforeEach(() => {
+    for (const fn of Object.values(mockRepo)) fn.mockReset();
+  });
+
+  function projectFiles() {
+    mockExistsSync.mockReturnValue(true);
+    mockReadFileSync.mockReturnValue(setupFile);
+  }
+
+  async function start(owner: string, keeper?: { userId: number; fresh?: boolean }) {
+    const info = await createProjectSession('tidy', owner, undefined, keeper);
+    sessionsToClean.push(info.sessionId);
+    return info;
+  }
+
+  itDocker('keeps the files, the folder and the commands after a command', async () => {
+    projectFiles();
+    mockRepo.findTerminal.mockResolvedValue(null);
+    mockRepo.saveTerminal.mockResolvedValue(undefined);
+    const { sessionId } = await start('user:7', { userId: 7 });
+    const result = await execCommand(sessionId, 'mkdir x && cd x', 'user:7');
+    expect(result.notKept).toBeUndefined();
+    const [userId, slug, state] = mockRepo.saveTerminal.mock.lastCall!;
+    expect([userId, slug]).toEqual([7, 'tidy']);
+    expect(state.cwd).toBe('/home/student/x');
+    expect(state.history).toEqual(['mkdir x && cd x']);
+    expect(state.files.length).toBeGreaterThan(0);
+  });
+
+  itDocker('starts where the student left it, commands and all', async () => {
+    projectFiles();
+    mockRepo.findTerminal.mockResolvedValue(null);
+    mockRepo.saveTerminal.mockResolvedValue(undefined);
+    const first = await start('user:7', { userId: 7 });
+    await execCommand(first.sessionId, 'mkdir x && echo hi > x/note && cd x', 'user:7');
+    const kept = mockRepo.saveTerminal.mock.lastCall![2];
+
+    mockRepo.findTerminal.mockResolvedValue(kept);
+    const again = await start('user:7', { userId: 7 });
+    expect(again.cwd).toBe('/home/student/x');
+    const { output } = await execCommand(again.sessionId, 'cat note ../docs/a.txt', 'user:7');
+    expect(output).toBe('hi\nfirst');
+    expect(getSessionView(again.sessionId, 'user:7')?.history).toEqual([
+      'mkdir x && echo hi > x/note && cd x',
+      'cat note ../docs/a.txt',
+    ]);
+  });
+
+  itDocker(
+    'starts over from the project’s own files on Reset, forgetting the kept ones',
+    async () => {
+      projectFiles();
+      mockRepo.deleteTerminal.mockResolvedValue(undefined);
+      const { sessionId, cwd } = await start('user:7', { userId: 7, fresh: true });
+      expect(mockRepo.deleteTerminal).toHaveBeenCalledWith(7, 'tidy');
+      expect(mockRepo.findTerminal).not.toHaveBeenCalled();
+      expect(cwd).toBe('/home/student');
+      const { output } = await execCommand(sessionId, 'cat docs/a.txt', 'user:7');
+      expect(output).toBe('first');
+    },
+  );
+
+  itDocker('says when the files are too big to keep, and keeps none', async () => {
+    projectFiles();
+    mockRepo.findTerminal.mockResolvedValue(null);
+    const { sessionId } = await start('user:7', { userId: 7 });
+    const result = await execCommand(
+      sessionId,
+      `head -c ${MAX_KEPT_FILES_BYTES * 2} /dev/urandom > big`,
+      'user:7',
+    );
+    expect(result.notKept).toBe('tooBig');
+    expect(mockRepo.saveTerminal).not.toHaveBeenCalled();
+  });
+
+  itDocker('says when the save failed', async () => {
+    projectFiles();
+    mockRepo.findTerminal.mockResolvedValue(null);
+    mockRepo.saveTerminal.mockRejectedValue(new Error('db down'));
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { sessionId } = await start('user:7', { userId: 7 });
+    expect((await execCommand(sessionId, 'ls', 'user:7')).notKept).toBe('failed');
+    error.mockRestore();
+  });
+
+  itDocker('keeps nothing for a guest', async () => {
+    projectFiles();
+    const { sessionId } = await start('guest:abc');
+    await execCommand(sessionId, 'mkdir x', 'guest:abc');
+    expect(mockRepo.findTerminal).not.toHaveBeenCalled();
+    expect(mockRepo.saveTerminal).not.toHaveBeenCalled();
+  });
+
+  it('doesn’t start when the kept files can’t be read, so none are written over', async () => {
+    projectFiles();
+    mockRepo.findTerminal.mockRejectedValue(new Error('db down'));
+    await expect(createProjectSession('tidy', 'user:7', undefined, { userId: 7 })).rejects.toThrow(
+      'db down',
+    );
   });
 });

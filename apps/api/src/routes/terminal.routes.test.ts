@@ -152,12 +152,54 @@ describe('terminal routes: owner resolution (requireOwner)', () => {
       .send({ project: 'night-shift-logs' });
 
     expect(res.status).toBe(200);
+    // The student's kept files come back
     expect(mockSessionService.createProjectSession).toHaveBeenCalledWith(
       'night-shift-logs',
       'user:42',
       undefined,
+      { userId: 42, fresh: undefined },
     );
     expect(mockSessionService.createSession).not.toHaveBeenCalled();
+  });
+
+  it('starts a project over from its own files on Reset (fresh)', async () => {
+    mockSessionService.createProjectSession.mockResolvedValue({
+      sessionId: 'sid',
+      cwd: '/home/student',
+    });
+
+    const res = await request(app)
+      .post('/api/terminal/session')
+      .set('Cookie', SESSION_COOKIE)
+      .send({ project: 'night-shift-logs', fresh: true });
+
+    expect(res.status).toBe(200);
+    expect(mockSessionService.createProjectSession).toHaveBeenCalledWith(
+      'night-shift-logs',
+      'user:42',
+      undefined,
+      { userId: 42, fresh: true },
+    );
+  });
+
+  it('keeps nothing of a guest’s project', async () => {
+    mockSessionService.createProjectSession.mockResolvedValue({
+      sessionId: 'sid',
+      cwd: '/home/student',
+    });
+
+    const res = await request(app)
+      .post('/api/terminal/session')
+      .set('Cookie', `guestId=${GUEST}`)
+      .send({ project: 'night-shift-logs' });
+
+    expect(res.status).toBe(200);
+    expect(mockSessionService.createProjectSession).toHaveBeenCalledWith(
+      'night-shift-logs',
+      `guest:${GUEST}`,
+      '127.0.0.1',
+      undefined,
+    );
   });
 
   it('refuses a body that names neither a lesson nor a project', async () => {

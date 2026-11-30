@@ -144,6 +144,7 @@ model User {
   projectChecks      ProjectStepCheck[]
   projectCompletions ProjectCompletion[]
   projectCodes       ProjectCode[]
+  projectTerminals   ProjectTerminal[]
   sessions           Session[]
   laniakeaPlayer     LaniakeaPlayer?
 
@@ -697,6 +698,23 @@ model ProjectCode {
 
   @@id([userId, language, projectSlug])
   @@map("project_codes")
+}
+
+// What a student's terminal held for a Linux project, kept after every command
+// so the project picks up where they left it: the home folder as a gzipped tar,
+// the folder they were in, and their commands, which the project's checks read.
+model ProjectTerminal {
+  userId      Int      @map("user_id")
+  projectSlug String   @map("project_slug") @db.VarChar(100)
+  files       Bytes
+  cwd         String
+  history     String[]
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, projectSlug])
+  @@map("project_terminals")
 }
 
 model UserSavedCode {

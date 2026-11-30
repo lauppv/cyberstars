@@ -26,9 +26,14 @@ export function guestIpOf(req: Request): string | undefined {
 export async function createSession(req: Request, res: Response, next: NextFunction) {
   try {
     const owner = resolveOwnerKey(req)!;
-    const { project, courseKey, lessonSlug, lang } = req.body;
+    const { project, fresh, courseKey, lessonSlug, lang } = req.body;
     const session = project
-      ? await sessionService.createProjectSession(project, owner, guestIpOf(req))
+      ? await sessionService.createProjectSession(
+          project,
+          owner,
+          guestIpOf(req),
+          req.user?.id ? { userId: req.user.id, fresh } : undefined,
+        )
       : await sessionService.createSession(courseKey, lessonSlug, owner, lang, guestIpOf(req));
     res.json(session);
   } catch (err) {

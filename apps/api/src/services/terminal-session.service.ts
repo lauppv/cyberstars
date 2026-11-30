@@ -14,6 +14,7 @@ import { inLine } from './run-waits.js';
 import { addGuestSandboxSource, makeRoomForGuest } from './guest-sandboxes.js';
 import { dockerExec, killLeftovers, SANDBOX_KEEPALIVE } from '@cyberstars-framework/sandbox/docker';
 import { sandbox, SANDBOX_LABEL } from './sandbox.js';
+import * as projectsRepo from '../repositories/projects.repository.js';
 
 const IMAGE = 'cyberstars-linux-sandbox';
 const IDLE_TTL = 15 * 60 * 1000;
@@ -24,6 +25,10 @@ const MAX_SESSIONS = Number(process.env.TERMINAL_MAX_SESSIONS ?? 50);
 // A student or guest has a session per open terminal tab; past a few, a new
 // one closes their oldest, so a script can't pile them up.
 const MAX_SESSIONS_PER_OWNER = 3;
+// A signed-in student's Linux project keeps its files after every command, up
+// to this much gzipped, and the newest of their commands for its checks
+export const MAX_KEPT_FILES_BYTES = 512 * 1024;
+const HISTORY_KEPT = 1000;
 
 interface Session {
   ownerKey: string;
@@ -38,6 +43,8 @@ interface Session {
   project?: string;
   // The pids of the setup's programs, spared when a command's leftovers go
   keep: string[];
+  // The signed-in student whose project files this session keeps
+  keeperId?: number;
 }
 
 const sessions = new Map<string, Session>();
@@ -131,12 +138,28 @@ export function createSession(
   return startSession(loadSetup(courseKey, lessonSlug, lang), ownerKey, guestIp);
 }
 
-export function createProjectSession(
+// A signed-in student's project starts where they left it (`userId`), unless
+// `fresh` asks for its own files again, which forgets what was kept; a guest's
+// always starts from them and keeps nothing
+export async function createProjectSession(
   slug: string,
   ownerKey: string,
   guestIp?: string,
+  keeper?: { userId: number; fresh?: boolean },
 ): Promise<TerminalSessionInfo> {
-  return startSession(loadProjectSetup(slug), ownerKey, guestIp, slug);
+  const setup = loadProjectSetup(slug);
+  let kept: KeptFiles | null = null;
+  if (keeper?.fresh) await projectsRepo.deleteTerminal(keeper.userId, slug);
+  // A failed read stops here: a session started from the project's own files
+  // would write over the kept ones with its first command
+  else if (keeper) kept = await projectsRepo.findTerminal(keeper.userId, slug);
+  return startSession(setup, ownerKey, guestIp, slug, keeper?.userId, kept);
+}
+
+interface KeptFiles {
+  files: Uint8Array;
+  cwd: string;
+  history: string[];
 }
 
 async function startSession(
@@ -144,8 +167,10 @@ async function startSession(
   ownerKey: string,
   guestIp?: string,
   project?: string,
+  keeperId?: number,
+  kept: KeptFiles | null = null,
 ): Promise<TerminalSessionInfo> {
-  const cwd = setup?.cwd ?? '/home/student';
+  const cwd = kept?.cwd ?? setup?.cwd ?? '/home/student';
 
   const owned = [...sessions].filter(([, s]) => s.ownerKey === ownerKey);
   if (owned.length >= MAX_SESSIONS_PER_OWNER) void destroySession(owned[0][0]);
@@ -161,12 +186,13 @@ async function startSession(
     ownerKey,
     containerId: '',
     cwd,
-    history: [],
+    history: kept ? [...kept.history] : [],
     lastOutput: '',
     lastActivity: Date.now(),
     guestIp,
     project,
     keep: [],
+    keeperId,
   };
   sessions.set(sessionId, session);
   executing.add(sessionId);
@@ -197,7 +223,13 @@ async function startSession(
       throw new Error('Session not found');
     }
 
-    if (setup) {
+    if (kept) {
+      await dockerExec(
+        ['exec', '-i', containerId, 'sh', '-c', 'base64 -d | tar xzf - -C /home/student'],
+        20_000,
+        Buffer.from(kept.files).toString('base64'),
+      );
+    } else if (setup) {
       for (const dir of setup.dirs) {
         await dockerExec(['exec', containerId, 'mkdir', '-p', `/home/student/${dir}`]);
       }
@@ -352,9 +384,44 @@ export async function execCommand(
     session.cwd = newCwd;
     session.lastOutput = output;
 
-    return { output, cwd: newCwd };
+    const notKept = await keepFiles(session);
+    return notKept ? { output, cwd: newCwd, notKept } : { output, cwd: newCwd };
   } finally {
     executing.delete(sessionId);
+  }
+}
+
+// Keeps a signed-in student's project files, folder and commands after a
+// command; says why when they couldn't be kept
+async function keepFiles(session: Session): Promise<TerminalExecResult['notKept']> {
+  if (session.keeperId === undefined || !session.project) return undefined;
+  try {
+    // What the home folder holds, not the folder itself: it isn't the
+    // student's, so unpacking it would try to change it and fail
+    const archive = await dockerExec(
+      [
+        'exec',
+        session.containerId,
+        'sh',
+        '-c',
+        `cd /home/student && find . -mindepth 1 -maxdepth 1 -print0 | tar czf - --null -T - 2>/dev/null | head -c ${MAX_KEPT_FILES_BYTES + 1} | base64 -w0`,
+      ],
+      10_000,
+    );
+    const files = Buffer.from(archive, 'base64');
+    if (files.length > MAX_KEPT_FILES_BYTES) return 'tooBig';
+    await projectsRepo.saveTerminal(session.keeperId, session.project, {
+      files,
+      cwd: session.cwd,
+      history: session.history.slice(-HISTORY_KEPT),
+    });
+    return undefined;
+  } catch (err) {
+    console.error(
+      `[terminal] failed to keep ${session.project} for user ${session.keeperId}:`,
+      err,
+    );
+    return 'failed';
   }
 }
 
