@@ -33,7 +33,7 @@ describe('useTerminalSession', () => {
     );
 
     await waitFor(() => expect(result.current.isReady).toBe(true));
-    expect(h.createProject).toHaveBeenCalledWith('downloads-cleanup');
+    expect(h.createProject).toHaveBeenCalledWith('downloads-cleanup', false);
     expect(h.create).not.toHaveBeenCalled();
     expect(result.current.cwd).toBe('/home/student/downloads');
   });
@@ -73,5 +73,37 @@ describe('useTerminalSession', () => {
     });
 
     expect(result.current.lines.some((l) => l.text === 'hello')).toBe(true);
+  });
+
+  it('starts a project over from its own files on Reset', async () => {
+    const { result } = renderHook(() =>
+      useTerminalSession('linux', 'downloads-cleanup', undefined, 'project'),
+    );
+    await waitFor(() => expect(result.current.isReady).toBe(true));
+    await act(async () => result.current.reset());
+    expect(h.destroy).toHaveBeenCalledWith('p1');
+    expect(h.createProject).toHaveBeenLastCalledWith('downloads-cleanup', true);
+  });
+
+  it('says once when the files couldn’t be kept, and again after they were', async () => {
+    const { result } = renderHook(() =>
+      useTerminalSession('linux', 'downloads-cleanup', undefined, 'project'),
+    );
+    await waitFor(() => expect(result.current.isReady).toBe(true));
+    const notes = () => result.current.lines.filter((l) => l.type === 'system').map((l) => l.text);
+
+    h.exec.mockResolvedValue({ output: '', cwd: '/home/student', notKept: 'tooBig' });
+    await act(async () => result.current.execute('head -c 9999999 /dev/zero > big'));
+    await act(async () => result.current.execute('ls'));
+    expect(notes()).toEqual([expect.stringMatching(/too big to keep/)]);
+
+    h.exec.mockResolvedValue({ output: '', cwd: '/home/student' });
+    await act(async () => result.current.execute('rm big'));
+    h.exec.mockResolvedValue({ output: '', cwd: '/home/student', notKept: 'failed' });
+    await act(async () => result.current.execute('ls'));
+    expect(notes()).toEqual([
+      expect.stringMatching(/too big to keep/),
+      expect.stringMatching(/couldn't be kept/),
+    ]);
   });
 });

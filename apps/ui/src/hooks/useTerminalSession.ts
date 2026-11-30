@@ -7,6 +7,7 @@ import {
   execTerminalCommand,
   destroyTerminalSession,
 } from '../services/terminalService';
+import type { TerminalExecResult } from '@cyberstars/shared/terminal';
 import { setRunWait, withRunWait } from './useRunWait';
 
 export interface TerminalLine {
@@ -40,33 +41,41 @@ export function useTerminalSession(
     onCommandRunRef.current = onCommandRun;
   }, [onCommandRun]);
 
-  const init = useCallback(async () => {
-    if (!courseKey || !lessonSlug) return;
-    setIsReady(false);
-    setLines([]);
-    try {
-      const info =
-        kind === 'project'
-          ? await createProjectTerminalSession(lessonSlug)
-          : await createTerminalSession(courseKey, lessonSlug, lang);
-      setSessionId(info.sessionId);
-      sessionRef.current = info.sessionId;
-      setCwd(info.cwd);
-      if (info.intro) {
-        setLines([{ type: 'system', text: info.intro }]);
+  // Whether the last command's files couldn't be kept, so the note comes once
+  const notKeptRef = useRef<TerminalExecResult['notKept']>(undefined);
+
+  // `fresh`: a project starts over from its own files (Reset)
+  const init = useCallback(
+    async (fresh = false) => {
+      if (!courseKey || !lessonSlug) return;
+      setIsReady(false);
+      setLines([]);
+      notKeptRef.current = undefined;
+      try {
+        const info =
+          kind === 'project'
+            ? await createProjectTerminalSession(lessonSlug, fresh)
+            : await createTerminalSession(courseKey, lessonSlug, lang);
+        setSessionId(info.sessionId);
+        sessionRef.current = info.sessionId;
+        setCwd(info.cwd);
+        if (info.intro) {
+          setLines([{ type: 'system', text: info.intro }]);
+        }
+        setIsReady(true);
+      } catch (e: unknown) {
+        setLines([
+          {
+            type: 'system',
+            text: i18next.t('terminal.startFailed', {
+              reason: e instanceof Error ? e.message : i18next.t('common.somethingWrong'),
+            }),
+          },
+        ]);
       }
-      setIsReady(true);
-    } catch (e: unknown) {
-      setLines([
-        {
-          type: 'system',
-          text: i18next.t('terminal.startFailed', {
-            reason: e instanceof Error ? e.message : i18next.t('common.somethingWrong'),
-          }),
-        },
-      ]);
-    }
-  }, [courseKey, lessonSlug, lang, kind]);
+    },
+    [courseKey, lessonSlug, lang, kind],
+  );
 
   useEffect(() => {
     if (!courseKey || !lessonSlug) return;
@@ -95,6 +104,11 @@ export function useTerminalSession(
         if (result.output) {
           setLines((prev) => [...prev, { type: 'output', text: result.output }]);
         }
+        if (result.notKept && result.notKept !== notKeptRef.current) {
+          const text = i18next.t(`terminal.notKept.${result.notKept}`);
+          setLines((prev) => [...prev, { type: 'system', text }]);
+        }
+        notKeptRef.current = result.notKept;
         setCwd(result.cwd);
         onCommandRunRef.current?.();
       } catch (e: unknown) {
@@ -121,7 +135,7 @@ export function useTerminalSession(
       sessionRef.current = null;
     }
     setSessionId(null);
-    await init();
+    await init(true);
   }, [init]);
 
   return {

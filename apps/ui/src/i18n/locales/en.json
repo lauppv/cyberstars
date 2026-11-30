@@ -600,6 +600,7 @@
     "textFailed": "This project couldn't load.",
     "saveFailed": "That tick couldn't be saved. Try again.",
     "confirmReset": "Clear the editor? Your code for this project will be lost.",
+    "confirmTerminalReset": "Start over with the project's first files? Your files and commands so far will be lost.",
     "codeLoadFailed": "Your saved code couldn't be loaded, so the editor shows the code kept on this device.",
     "confirmOpenSaved": "Your account has other code for this project, saved on another device or tab. Open it? Cancel keeps the code on this screen.",
     "signInToTrack": "Sign in to keep track of the steps you've done.",
@@ -1297,7 +1298,11 @@
     "starting": "Starting sandbox...",
     "resetTitle": "Reset sandbox",
     "enterToRun": "Enter to run",
-    "startFailed": "Couldn't start the terminal: {{reason}}"
+    "startFailed": "Couldn't start the terminal: {{reason}}",
+    "notKept": {
+      "tooBig": "Your files are too big to keep now (more than 512 KB packed). Delete some to keep them for next time.",
+      "failed": "Your files couldn't be kept after this command. The next command tries again."
+    }
   },
   "gamification": {
     "firstSteps": "{{course}} First Steps",

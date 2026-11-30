@@ -1315,7 +1315,11 @@
     "starting": "Se pornește sandbox-ul...",
     "resetTitle": "Resetează sandbox-ul",
     "enterToRun": "Enter pentru a rula",
-    "startFailed": "Terminalul n-a putut porni: {{reason}}"
+    "startFailed": "Terminalul n-a putut porni: {{reason}}",
+    "notKept": {
+      "tooBig": "Fișierele tale sunt prea mari ca să fie păstrate acum (peste 512 KB împachetate). Șterge din ele ca să le păstrăm pentru data viitoare.",
+      "failed": "Fișierele tale nu s-au putut păstra după această comandă. Comanda următoare încearcă din nou."
+    }
   },
   "gamification": {
     "firstSteps": "Primii pași în {{course}}",

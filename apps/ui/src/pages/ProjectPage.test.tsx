@@ -65,6 +65,7 @@ vi.mock('../hooks/useCodeExecution', () => ({
   }),
 }));
 const useTerminal = vi.fn();
+const resetTerminal = vi.fn();
 vi.mock('../hooks/useTerminalSession', () => ({
   useTerminalSession: (...a: unknown[]) => {
     useTerminal(...a);
@@ -75,7 +76,7 @@ vi.mock('../hooks/useTerminalSession', () => ({
       isReady: true,
       isExecuting: false,
       execute: vi.fn(),
-      reset: vi.fn(),
+      reset: resetTerminal,
     };
   },
 }));
@@ -85,7 +86,9 @@ vi.mock('../components/terminal/TerminalPanel', () => ({
     testResult,
     nextAfterPass,
     onAskTutor,
+    onReset,
   }: {
+    onReset: () => void;
     onRunTests: () => void;
     testResult: { status: string } | null;
     nextAfterPass: React.ReactNode;
@@ -94,6 +97,7 @@ vi.mock('../components/terminal/TerminalPanel', () => ({
     <div>
       <p>Terminal</p>
       <button onClick={onRunTests}>Check the terminal</button>
+      <button onClick={onReset}>Reset the terminal</button>
       {onAskTutor && <button onClick={onAskTutor}>Terminal tutor</button>}
       {testResult?.status === 'passed' && nextAfterPass}
     </div>
@@ -437,5 +441,29 @@ describe('ProjectPage', () => {
     renderPage('/projects/linux/tidy');
     fireEvent.click(await screen.findByRole('button', { name: 'Terminal tutor' }));
     expect(toggleTutor).toHaveBeenCalledOnce();
+  });
+
+  it('asks a student before a Linux project starts over, since its files are kept', async () => {
+    const confirm = vi
+      .spyOn(window, 'confirm')
+      .mockReturnValueOnce(false)
+      .mockReturnValueOnce(true);
+    renderPage('/projects/linux/tidy');
+    fireEvent.click(await screen.findByRole('button', { name: 'Reset the terminal' }));
+    expect(resetTerminal).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Reset the terminal' }));
+    expect(resetTerminal).toHaveBeenCalledOnce();
+    expect(confirm).toHaveBeenCalledWith(expect.stringMatching(/first files/));
+    confirm.mockRestore();
+  });
+
+  it('starts a guest’s Linux project over without asking, since nothing is kept', async () => {
+    signedIn(false);
+    const confirm = vi.spyOn(window, 'confirm');
+    renderPage('/projects/linux/tidy');
+    fireEvent.click(await screen.findByRole('button', { name: 'Reset the terminal' }));
+    expect(resetTerminal).toHaveBeenCalledOnce();
+    expect(confirm).not.toHaveBeenCalled();
+    confirm.mockRestore();
   });
 });
