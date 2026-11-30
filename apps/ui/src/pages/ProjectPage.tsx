@@ -9,7 +9,7 @@ import {
 } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Check, ChevronDown, ChevronRight } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, RotateCcw, Save } from 'lucide-react';
 import { Topbar } from '../components/layout/Topbar';
 import { LessonHeading } from '../components/ui/LessonHeading';
 import { ProgressBar } from '../components/sets/ProgressBar';
@@ -26,12 +26,15 @@ import { TerminalPanel } from '../components/terminal/TerminalPanel';
 import { ResultPanel } from '../components/judge/ResultPanel';
 import { setRunWait, withRunWait } from '../hooks/useRunWait';
 import { useAuth } from '../context/AuthContext';
+import { useTutor } from '../context/TutorContext';
+import { TutorFace } from '../components/tutor/TutorFace';
 import { useGuestSignupPrompt } from '../context/GuestSignupPromptContext';
 import { useCodeExecution } from '../hooks/useCodeExecution';
 import { useGamification } from '../hooks/useGamification';
 import { AchievementToast } from '../components/gamification/AchievementToast';
 import { useResizeSplit } from '../hooks/useResizeSplit';
 import { useTerminalSession } from '../hooks/useTerminalSession';
+import { useProjectCode } from '../hooks/useProjectCode';
 import { courseLabel, courseMeta } from '../constants/courses';
 import { canAccessFeature } from '@cyberstars/shared/features';
 import {
@@ -45,27 +48,6 @@ import type { RunTestsResponse } from '@cyberstars/shared/tests';
 import type { TerminalTestResult } from '@cyberstars/shared/terminal';
 import * as projectsService from '../services/projectsService';
 import { NotFoundPage } from './NotFoundPage';
-
-// The project's code stays on this device for now, one file per project
-function codeKey(project: Project): string {
-  return `cyberstars.project.${project.language}.${project.slug}`;
-}
-
-function readCode(project: Project): string {
-  try {
-    return localStorage.getItem(codeKey(project)) ?? '';
-  } catch {
-    return '';
-  }
-}
-
-function writeCode(project: Project, code: string) {
-  try {
-    localStorage.setItem(codeKey(project), code);
-  } catch {
-    // storage blocked: the code lasts for this visit
-  }
-}
 
 // The project's requirements, each with a box the student ticks once their
 // program does it; the ticks are kept on the account
@@ -240,8 +222,10 @@ function ProjectView({ project }: { project: Project }) {
   const [text, setText] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
   const [activeTab, setActiveTab] = useState<'project' | 'workspace'>('project');
-  const [code, setCode] = useState(() => readCode(project));
   const { user } = useAuth();
+  const tutor = useTutor();
+  const projectCode = useProjectCode(project, user?.id ?? null);
+  const { code } = projectCode;
   const { notifyRunComplete } = useGuestSignupPrompt();
   const gamification = useGamification();
   const { output, isRunning, inputEnded, execute, stop, sendInput, endInput } =
@@ -308,10 +292,12 @@ function ProjectView({ project }: { project: Project }) {
   const meta = courseMeta(project.language);
   const sections = text === null ? null : splitProjectText(text);
 
-  const changeCode = (value: string) => {
-    setCode(value);
-    writeCode(project, value);
-  };
+  // The general chat, which is told the page is this project; an open panel stays as it is
+  const askTutor = tutor?.enabled
+    ? () => {
+        if (!tutor.open) tutor.toggle();
+      }
+    : undefined;
   const run = () => {
     setResults(null);
     execute(code, project.language);
@@ -443,6 +429,7 @@ function ProjectView({ project }: { project: Project }) {
                 onCommandRun={notifyRunComplete}
                 onChecked={passed}
                 passLine={passLine}
+                onAskTutor={askTutor}
               />
             ) : (
               <>
@@ -454,7 +441,30 @@ function ProjectView({ project }: { project: Project }) {
                     />
                     {meta.langLabel}
                   </div>
+                  <CodeActions
+                    signedIn={!!user}
+                    saved={projectCode.saved}
+                    saveError={projectCode.saveError}
+                    onAskTutor={askTutor}
+                    onSave={projectCode.save}
+                    onReset={() => projectCode.change('')}
+                  />
                 </div>
+                {projectCode.loadFailed && (
+                  <div
+                    role="alert"
+                    className="shrink-0 flex items-center gap-3 px-4 py-2 border-b border-[var(--border)] bg-[var(--glass)] text-[12px] text-[var(--error)]"
+                  >
+                    <span className="flex-1 min-w-0">{t('projects.codeLoadFailed')}</span>
+                    <button
+                      type="button"
+                      onClick={projectCode.retryLoad}
+                      className="shrink-0 px-3 py-1 rounded-[var(--radius-sm)] border border-[var(--border)] bg-transparent text-[var(--text)] font-semibold hover:bg-[var(--surface)] transition cursor-pointer"
+                    >
+                      {t('lesson.savedCodeRetry')}
+                    </button>
+                  </div>
+                )}
                 <div ref={workspaceRef} className="flex-1 min-h-0 flex flex-col">
                   <div
                     className="shrink-0 overflow-auto bg-[rgba(13,17,23,0.3)] max-h-[60%] @2xl:max-h-none @2xl:h-[var(--vsplit)]"
@@ -462,7 +472,7 @@ function ProjectView({ project }: { project: Project }) {
                   >
                     <CodeEditor
                       value={code}
-                      onChange={changeCode}
+                      onChange={projectCode.change}
                       language={project.language}
                       fontSize="16px"
                       onRun={run}
@@ -540,11 +550,13 @@ function ProjectTerminal({
   onCommandRun,
   onChecked,
   passLine,
+  onAskTutor,
 }: {
   slug: string;
   onCommandRun: (exitCode: number | undefined) => void;
   onChecked: (passed: boolean) => void;
   passLine: ReactNode;
+  onAskTutor?: () => void;
 }) {
   const { t } = useTranslation();
   // A command counts for the guest's sign-up nudge like a lesson's, as one that went well
@@ -588,6 +600,112 @@ function ProjectTerminal({
       onCloseTests={() => setResult(null)}
       nextAfterPass={passLine}
       testsError={error}
+      onAskTutor={onAskTutor}
     />
+  );
+}
+
+// The ⋯ menu over a code project's editor, a lesson's without Show Solution:
+// the whole program is the project, so its solution stays on the server
+function CodeActions({
+  signedIn,
+  saved,
+  saveError,
+  onAskTutor,
+  onSave,
+  onReset,
+}: {
+  signedIn: boolean;
+  saved: boolean;
+  saveError: string | null;
+  onAskTutor?: () => void;
+  onSave: () => void;
+  onReset: () => void;
+}) {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onClick = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', onClick);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onClick);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  const item =
+    'w-full flex items-center gap-2.5 text-left px-4 py-2.5 text-[13px] text-[var(--text)] hover:bg-[var(--surface)] transition cursor-pointer bg-transparent border-none';
+  const pick = (action: () => void) => () => {
+    setOpen(false);
+    action();
+  };
+
+  return (
+    <div className="flex items-center gap-2">
+      {saved && (
+        <span className="text-[var(--success)] text-[12px] font-semibold animate-pulse">
+          {t('lesson.codeSaved')}
+        </span>
+      )}
+      {saveError && (
+        <span role="alert" className="text-[var(--error)] text-[12px] font-semibold">
+          {saveError}
+        </span>
+      )}
+      <div className="relative" ref={menuRef}>
+        <button
+          onClick={() => setOpen((v) => !v)}
+          aria-haspopup="menu"
+          aria-expanded={open}
+          aria-label={t('lesson.actions')}
+          className="w-8 h-8 flex items-center justify-center rounded-[var(--radius-sm)] text-[var(--text2)] hover:text-[var(--text)] hover:bg-[var(--surface)] transition cursor-pointer bg-transparent border border-[var(--border)]"
+        >
+          <span className="text-[16px] leading-none">⋯</span>
+        </button>
+        {open && (
+          <div
+            role="menu"
+            className="absolute right-0 mt-2 w-52 bg-[var(--bg2)] border border-[var(--border)] rounded-[var(--radius)] shadow-[0_8px_32px_#0008] overflow-hidden z-50 fade-in-up"
+          >
+            {onAskTutor && (
+              <button
+                role="menuitem"
+                data-track="ask-tutor"
+                onClick={pick(onAskTutor)}
+                className={item}
+              >
+                <TutorFace size={16} strokeWidth={1.75} className="text-[var(--text3)]" />
+                {t('lesson.askTutor')}
+              </button>
+            )}
+            {signedIn && (
+              <button role="menuitem" onClick={pick(onSave)} className={item}>
+                <Save size={16} strokeWidth={1.75} className="text-[var(--text3)]" />
+                {t('lesson.save')}
+              </button>
+            )}
+            <button
+              role="menuitem"
+              onClick={pick(() => {
+                if (window.confirm(t('projects.confirmReset'))) onReset();
+              })}
+              className={item}
+            >
+              <RotateCcw size={16} strokeWidth={1.75} className="text-[var(--text3)]" />
+              {t('lesson.reset')}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }

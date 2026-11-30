@@ -7,7 +7,7 @@ import { useCodeSave } from './useCodeSave';
 export const SAVE_EVERY_MS = 5 * 60_000;
 
 // The code stays on this device as it is typed, one file per project
-export function codeKey(project: Project): string {
+function codeKey(project: Project): string {
   return `cyberstars.project.${project.language}.${project.slug}`;
 }
 

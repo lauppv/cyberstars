@@ -38,7 +38,10 @@ vi.mock('../services/projectsService', () => ({
   getCompletions: vi.fn(),
   runTests: vi.fn(),
   checkTerminal: vi.fn(),
+  getCode: vi.fn(),
+  saveCode: vi.fn(),
 }));
+vi.mock('../context/TutorContext', () => ({ useTutor: vi.fn() }));
 vi.mock('../hooks/useRunWait', () => ({
   setRunWait: vi.fn(),
   withRunWait: (_: string, send: (id: string) => Promise<unknown>) => send('run-1'),
@@ -81,14 +84,17 @@ vi.mock('../components/terminal/TerminalPanel', () => ({
     onRunTests,
     testResult,
     nextAfterPass,
+    onAskTutor,
   }: {
     onRunTests: () => void;
     testResult: { status: string } | null;
     nextAfterPass: React.ReactNode;
+    onAskTutor?: () => void;
   }) => (
     <div>
       <p>Terminal</p>
       <button onClick={onRunTests}>Check the terminal</button>
+      {onAskTutor && <button onClick={onAskTutor}>Terminal tutor</button>}
       {testResult?.status === 'passed' && nextAfterPass}
     </div>
   ),
@@ -108,6 +114,7 @@ vi.mock('../hooks/useGamification', () => ({
 
 const { useAuth } = await import('../context/AuthContext');
 const { canAccessFeature } = await import('@cyberstars/shared/features');
+const { useTutor } = await import('../context/TutorContext');
 const projectsService = await import('../services/projectsService');
 const { ProjectPage } = await import('./ProjectPage');
 
@@ -123,11 +130,22 @@ function renderPage(path = '/projects/python/shop') {
   );
 }
 
-function signedIn(signed = true) {
+function signedIn(signed = true, id?: number) {
   vi.mocked(useAuth).mockReturnValue({
-    user: signed ? { role: 'ADMIN' } : null,
+    user: signed ? { id, role: 'ADMIN' } : null,
   } as unknown as ReturnType<typeof useAuth>);
 }
+
+const toggleTutor = vi.fn();
+function tutorOn(open = false) {
+  vi.mocked(useTutor).mockReturnValue({
+    enabled: true,
+    open,
+    toggle: toggleTutor,
+  } as unknown as ReturnType<typeof useTutor>);
+}
+
+const openMenu = () => fireEvent.click(screen.getByRole('button', { name: 'Actions' }));
 
 const box = (title: string) => screen.getByRole('checkbox', { name: `Mark "${title}" as done` });
 
@@ -143,6 +161,9 @@ beforeEach(() => {
     { language: 'python', slug: 'bank', stepId: 'b' },
   ]);
   vi.mocked(projectsService.setCheck).mockResolvedValue(undefined);
+  vi.mocked(projectsService.getCode).mockResolvedValue({ code: null });
+  vi.mocked(projectsService.saveCode).mockResolvedValue(undefined);
+  vi.mocked(useTutor).mockReturnValue(null);
 });
 
 describe('ProjectPage', () => {
@@ -328,5 +349,84 @@ describe('ProjectPage', () => {
     vi.mocked(canAccessFeature).mockReturnValue(allowed);
     renderPage(path);
     expect(screen.getByText('Not found')).toBeInTheDocument();
+  });
+
+  it('opens the account’s code in the editor and saves it from the ⋯ menu', async () => {
+    signedIn(true, 7);
+    vi.mocked(projectsService.getCode).mockResolvedValue({ code: 'print(7)' });
+    renderPage();
+    await waitFor(() =>
+      expect(localStorage.getItem('cyberstars.project.python.shop')).toBe('print(7)'),
+    );
+    openMenu();
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Save' }));
+    await waitFor(() =>
+      expect(projectsService.saveCode).toHaveBeenCalledWith('python', 'shop', 'print(7)', false),
+    );
+    expect(await screen.findByText('Code saved!')).toBeInTheDocument();
+  });
+
+  it('offers no Show Solution on a project, and no Save to a guest', async () => {
+    signedIn(false);
+    renderPage();
+    await screen.findByText('Intro text');
+    openMenu();
+    expect(screen.queryByRole('menuitem', { name: /Solution/ })).toBeNull();
+    expect(screen.queryByRole('menuitem', { name: 'Save' })).toBeNull();
+    expect(screen.getByRole('menuitem', { name: 'Reset' })).toBeInTheDocument();
+  });
+
+  it('clears the editor on Reset once the student says so', async () => {
+    localStorage.setItem('cyberstars.project.python.shop', 'print(1)');
+    const confirm = vi
+      .spyOn(window, 'confirm')
+      .mockReturnValueOnce(false)
+      .mockReturnValueOnce(true);
+    renderPage();
+    await screen.findByText('Intro text');
+    openMenu();
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Reset' }));
+    expect(localStorage.getItem('cyberstars.project.python.shop')).toBe('print(1)');
+    openMenu();
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Reset' }));
+    expect(localStorage.getItem('cyberstars.project.python.shop')).toBe('');
+    confirm.mockRestore();
+  });
+
+  it('says when the saved code didn’t load, and tries again', async () => {
+    signedIn(true, 7);
+    vi.mocked(projectsService.getCode).mockRejectedValueOnce(new Error('down'));
+    renderPage();
+    expect(await screen.findByText(/Your saved code couldn't be loaded/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    await waitFor(() =>
+      expect(screen.queryByText(/Your saved code couldn't be loaded/)).toBeNull(),
+    );
+    expect(projectsService.getCode).toHaveBeenCalledTimes(2);
+  });
+
+  it('opens the tutor from the ⋯ menu', async () => {
+    tutorOn();
+    renderPage();
+    await screen.findByText('Intro text');
+    openMenu();
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Ask the tutor' }));
+    expect(toggleTutor).toHaveBeenCalledOnce();
+  });
+
+  it('leaves a tutor panel already open as it is', async () => {
+    tutorOn(true);
+    renderPage();
+    await screen.findByText('Intro text');
+    openMenu();
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Ask the tutor' }));
+    expect(toggleTutor).not.toHaveBeenCalled();
+  });
+
+  it('gives a Linux project’s terminal Ask the tutor too', async () => {
+    tutorOn();
+    renderPage('/projects/linux/tidy');
+    fireEvent.click(await screen.findByRole('button', { name: 'Terminal tutor' }));
+    expect(toggleTutor).toHaveBeenCalledOnce();
   });
 });
