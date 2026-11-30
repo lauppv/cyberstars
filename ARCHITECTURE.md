@@ -161,14 +161,14 @@ A Linux project opens the same terminal, with `{ project: <slug> }` in the sessi
 
 Open to everyone since 2026-11-15, in English only.
 
-| Method | Endpoint                                  | Auth  | Description                                                                 |
-| ------ | ----------------------------------------- | ----- | --------------------------------------------------------------------------- |
-| POST   | `/api/projects/:language/:slug/run`       | Owner | Run the project's tests; a pass finishes it for a student. 10/min           |
-| GET    | `/api/projects/checks`                    | Yes   | The steps the student ticked                                                |
-| PUT    | `/api/projects/:language/:slug/steps/:id` | Yes   | Tick or untick a step (only the student's note, never graded)               |
-| GET    | `/api/projects/:language/:slug/code`      | Yes   | The student's code for a Python, C or Java project, null before a save      |
-| PUT    | `/api/projects/:language/:slug/code`      | Yes   | Save it (`{ code }`), from the page every 5 min when changed and on leaving |
-| GET    | `/api/projects/completions`               | Yes   | The projects the student finished                                           |
+| Method | Endpoint                                  | Auth  | Description                                                                                |
+| ------ | ----------------------------------------- | ----- | ------------------------------------------------------------------------------------------ |
+| POST   | `/api/projects/:language/:slug/run`       | Owner | Run the project's tests; a pass finishes it for a student. 10/min                          |
+| GET    | `/api/projects/checks`                    | Yes   | The steps the student ticked                                                               |
+| PUT    | `/api/projects/:language/:slug/steps/:id` | Yes   | Tick or untick a step (only the student's note, never graded)                              |
+| GET    | `/api/projects/:language/:slug/code`      | Yes   | The student's code for a Python, C or Java project and its `updatedAt`, null before a save |
+| PUT    | `/api/projects/:language/:slug/code`      | Yes   | Save it (`{ code, writer, seq }`, a tab's late save dropped), answers `updatedAt`          |
+| GET    | `/api/projects/completions`               | Yes   | The projects the student finished                                                          |
 
 ### Forum
 
