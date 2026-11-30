@@ -126,6 +126,7 @@ const RO: Record<string, string> = {
   'Poll not found': 'Sondajul nu există',
   'Project not found': 'Proiectul nu există',
   'Step not found': 'Pasul nu există',
+  'This project has no code to save': 'Acest proiect nu are cod de salvat',
   'Pick at least one option': 'Alege cel puțin o variantă',
   'Pick options from this poll': 'Alege variante din acest sondaj',
   'You already voted in this poll': 'Ai votat deja la acest sondaj',
