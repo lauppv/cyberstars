@@ -64,12 +64,13 @@ function codeProject(language: string, slug: string) {
   if (project.language === 'linux') throw new AppError(400, 'This project has no code to save');
 }
 
-// The student's code for the project, or null before their first save
+// The student's code for the project and when it was saved, or null before
+// their first save
 export async function getCode(
   userId: number,
   language: string,
   slug: string,
-): Promise<string | null> {
+): Promise<{ code: string; updatedAt: Date } | null> {
   codeProject(language, slug);
   return projectsRepo.findCode(userId, language, slug);
 }
@@ -80,7 +81,7 @@ export async function saveCode(
   slug: string,
   code: string,
   writer: projectsRepo.CodeWriter,
-): Promise<void> {
+): Promise<Date> {
   codeProject(language, slug);
-  await projectsRepo.saveCode(userId, language, slug, code, writer);
+  return projectsRepo.saveCode(userId, language, slug, code, writer);
 }

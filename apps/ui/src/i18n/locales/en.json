@@ -601,6 +601,7 @@
     "saveFailed": "That tick couldn't be saved. Try again.",
     "confirmReset": "Clear the editor? Your code for this project will be lost.",
     "codeLoadFailed": "Your saved code couldn't be loaded, so the editor shows the code kept on this device.",
+    "confirmOpenSaved": "Your account has other code for this project, saved on another device or tab. Open it? Cancel keeps the code on this screen.",
     "signInToTrack": "Sign in to keep track of the steps you've done.",
     "markStep": "Mark \"{{title}}\" as done",
     "finishedTag": "Finished",

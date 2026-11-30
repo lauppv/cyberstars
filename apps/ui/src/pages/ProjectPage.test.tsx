@@ -161,8 +161,8 @@ beforeEach(() => {
     { language: 'python', slug: 'bank', stepId: 'b' },
   ]);
   vi.mocked(projectsService.setCheck).mockResolvedValue(undefined);
-  vi.mocked(projectsService.getCode).mockResolvedValue({ code: null });
-  vi.mocked(projectsService.saveCode).mockResolvedValue(undefined);
+  vi.mocked(projectsService.getCode).mockResolvedValue({ code: null, updatedAt: null });
+  vi.mocked(projectsService.saveCode).mockResolvedValue({ updatedAt: '2026-11-30T09:00:00.000Z' });
   vi.mocked(useTutor).mockReturnValue(null);
 });
 
@@ -353,7 +353,10 @@ describe('ProjectPage', () => {
 
   it('opens the account’s code in the editor and saves it from the ⋯ menu', async () => {
     signedIn(true, 7);
-    vi.mocked(projectsService.getCode).mockResolvedValue({ code: 'print(7)' });
+    vi.mocked(projectsService.getCode).mockResolvedValue({
+      code: 'print(7)',
+      updatedAt: '2026-11-30T09:00:00.000Z',
+    });
     renderPage();
     await waitFor(() =>
       expect(localStorage.getItem('cyberstars.project.python.shop')).toBe('print(7)'),

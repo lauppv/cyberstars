@@ -11,6 +11,9 @@ const project = { language: 'python', slug: 'shop' } as Project;
 const KEY = 'cyberstars.project.python.shop';
 const UNSAVED = `${KEY}.unsaved`;
 const OWNER = `${KEY}.owner`;
+const BASE = `${KEY}.base`;
+const AT = '2026-11-30T09:00:00.000Z';
+const SAVED_AT = '2026-11-30T09:05:00.000Z';
 const WRITER = { writer: expect.any(String), seq: expect.any(Number) };
 
 function hidePage(hidden: boolean) {
@@ -25,11 +28,12 @@ function hidePage(hidden: boolean) {
 beforeEach(() => {
   vi.clearAllMocks();
   localStorage.clear();
-  vi.mocked(projectsService.getCode).mockResolvedValue({ code: null });
-  vi.mocked(projectsService.saveCode).mockResolvedValue(undefined);
+  vi.mocked(projectsService.getCode).mockResolvedValue({ code: null, updatedAt: null });
+  vi.mocked(projectsService.saveCode).mockResolvedValue({ updatedAt: SAVED_AT });
 });
 
 afterEach(() => {
+  vi.restoreAllMocks();
   vi.useRealTimers();
   hidePage(false);
 });
@@ -47,7 +51,10 @@ describe('useProjectCode', () => {
 
   it('opens on the account’s code, over what the device kept', async () => {
     localStorage.setItem(KEY, 'old');
-    vi.mocked(projectsService.getCode).mockResolvedValue({ code: 'from the account' });
+    vi.mocked(projectsService.getCode).mockResolvedValue({
+      code: 'from the account',
+      updatedAt: AT,
+    });
     const { result } = renderHook(() => useProjectCode(project, 7));
     await waitFor(() => expect(result.current.code).toBe('from the account'));
     expect(localStorage.getItem(KEY)).toBe('from the account');
@@ -56,7 +63,8 @@ describe('useProjectCode', () => {
   it('keeps the device’s newer work of the same student', async () => {
     localStorage.setItem(KEY, 'newer');
     localStorage.setItem(UNSAVED, '7');
-    vi.mocked(projectsService.getCode).mockResolvedValue({ code: 'older' });
+    localStorage.setItem(BASE, AT);
+    vi.mocked(projectsService.getCode).mockResolvedValue({ code: 'older', updatedAt: AT });
     const { result } = renderHook(() => useProjectCode(project, 7));
     await waitFor(() => expect(projectsService.getCode).toHaveBeenCalled());
     await act(async () => {});
@@ -66,7 +74,8 @@ describe('useProjectCode', () => {
   it('keeps the device’s newer work when sign-in loads after the page', async () => {
     localStorage.setItem(KEY, 'newer');
     localStorage.setItem(UNSAVED, '7');
-    vi.mocked(projectsService.getCode).mockResolvedValue({ code: 'older' });
+    localStorage.setItem(BASE, AT);
+    vi.mocked(projectsService.getCode).mockResolvedValue({ code: 'older', updatedAt: AT });
     const { result, rerender } = renderHook(({ id }) => useProjectCode(project, id), {
       initialProps: { id: null as number | null },
     });
@@ -76,8 +85,78 @@ describe('useProjectCode', () => {
     expect(result.current.code).toBe('newer');
   });
 
+  it('asks before the device’s work replaces code saved elsewhere since', async () => {
+    localStorage.setItem(KEY, 'a week old');
+    localStorage.setItem(UNSAVED, '7');
+    localStorage.setItem(BASE, '2026-11-23T09:00:00.000Z');
+    vi.mocked(projectsService.getCode).mockResolvedValue({ code: 'this week', updatedAt: AT });
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    const { result } = renderHook(() => useProjectCode(project, 7));
+    await waitFor(() => expect(result.current.code).toBe('this week'));
+    expect(confirm).toHaveBeenCalled();
+    expect(localStorage.getItem(UNSAVED)).toBeNull();
+    expect(localStorage.getItem(BASE)).toBe(AT);
+  });
+
+  it('keeps the device’s work when the student says so, and sends it', async () => {
+    vi.useFakeTimers();
+    localStorage.setItem(KEY, 'mine here');
+    localStorage.setItem(UNSAVED, '7');
+    vi.mocked(projectsService.getCode).mockResolvedValue({ code: 'elsewhere', updatedAt: AT });
+    vi.spyOn(window, 'confirm').mockReturnValue(false);
+    const { result } = renderHook(() => useProjectCode(project, 7));
+    await act(async () => {});
+    expect(result.current.code).toBe('mine here');
+    await act(async () => vi.advanceTimersByTime(SAVE_EVERY_MS));
+    expect(projectsService.saveCode).toHaveBeenCalledWith(
+      'python',
+      'shop',
+      'mine here',
+      WRITER,
+      false,
+    );
+  });
+
+  it('asks when the student typed on an old copy before the account’s code came', async () => {
+    localStorage.setItem(KEY, 'old copy');
+    localStorage.setItem(BASE, '2026-11-23T09:00:00.000Z');
+    let answer: (v: { code: string; updatedAt: string }) => void = () => {};
+    vi.mocked(projectsService.getCode).mockReturnValue(new Promise((r) => (answer = r)));
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    const { result } = renderHook(() => useProjectCode(project, 7));
+    act(() => result.current.change('old copy + fix'));
+    await act(async () => answer({ code: 'newer', updatedAt: AT }));
+    expect(confirm).toHaveBeenCalled();
+    expect(result.current.code).toBe('newer');
+  });
+
+  it('asks on Try again when the student typed while the account’s code was unknown', async () => {
+    localStorage.setItem(KEY, 'old copy');
+    vi.mocked(projectsService.getCode).mockRejectedValueOnce(new Error('down'));
+    vi.mocked(projectsService.getCode).mockResolvedValueOnce({ code: 'newer', updatedAt: AT });
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    const { result } = renderHook(() => useProjectCode(project, 7));
+    await waitFor(() => expect(result.current.loadFailed).toBe(true));
+    act(() => result.current.change('old copy + fix'));
+    act(() => result.current.retryLoad());
+    await waitFor(() => expect(result.current.code).toBe('newer'));
+    expect(confirm).toHaveBeenCalled();
+  });
+
+  it('asks nothing when the device’s code is the account’s', async () => {
+    localStorage.setItem(KEY, 'same');
+    localStorage.setItem(UNSAVED, '7');
+    vi.mocked(projectsService.getCode).mockResolvedValue({ code: 'same', updatedAt: AT });
+    const confirm = vi.spyOn(window, 'confirm');
+    renderHook(() => useProjectCode(project, 7));
+    await waitFor(() => expect(localStorage.getItem(UNSAVED)).toBeNull());
+    expect(confirm).not.toHaveBeenCalled();
+    expect(localStorage.getItem(BASE)).toBe(AT);
+  });
+
   it('keeps what was typed while sign-in was loading', async () => {
-    vi.mocked(projectsService.getCode).mockResolvedValue({ code: 'older' });
+    vi.spyOn(window, 'confirm').mockReturnValue(false);
+    vi.mocked(projectsService.getCode).mockResolvedValue({ code: 'older', updatedAt: AT });
     const { result, rerender } = renderHook(({ id }) => useProjectCode(project, id), {
       initialProps: { id: null as number | null },
     });
@@ -92,7 +171,7 @@ describe('useProjectCode', () => {
   it('leaves another account’s unsaved work on the device out', async () => {
     localStorage.setItem(KEY, 'someone else’s');
     localStorage.setItem(UNSAVED, '8');
-    vi.mocked(projectsService.getCode).mockResolvedValue({ code: 'mine' });
+    vi.mocked(projectsService.getCode).mockResolvedValue({ code: 'mine', updatedAt: AT });
     const { result } = renderHook(() => useProjectCode(project, 7));
     await waitFor(() => expect(result.current.code).toBe('mine'));
     // The device holds this account's code now, which isn't the other's to send
@@ -249,7 +328,7 @@ describe('useProjectCode', () => {
 
   it('reads the account’s code again on Try again', async () => {
     vi.mocked(projectsService.getCode).mockRejectedValueOnce(new Error('down'));
-    vi.mocked(projectsService.getCode).mockResolvedValueOnce({ code: 'mine' });
+    vi.mocked(projectsService.getCode).mockResolvedValueOnce({ code: 'mine', updatedAt: AT });
     const { result } = renderHook(() => useProjectCode(project, 7));
     await waitFor(() => expect(result.current.loadFailed).toBe(true));
     act(() => result.current.retryLoad());
@@ -271,5 +350,7 @@ describe('useProjectCode', () => {
     );
     expect(result.current.saved).toBe(true);
     expect(localStorage.getItem(UNSAVED)).toBeNull();
+    // The account's code is the device's now
+    expect(localStorage.getItem(BASE)).toBe(SAVED_AT);
   });
 });

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { Project } from '@cyberstars/shared/projects';
 import * as projectsService from '../services/projectsService';
 import { useCodeSave } from './useCodeSave';
@@ -23,6 +24,12 @@ function ownerKey(project: Project): string {
   return `${codeKey(project)}.owner`;
 }
 
+// When the account's code this device last had was saved, so arriving the
+// page knows whether the account's code changed elsewhere since
+function baseKey(project: Project): string {
+  return `${codeKey(project)}.base`;
+}
+
 function read(key: string): string | null {
   try {
     return localStorage.getItem(key);
@@ -43,9 +50,12 @@ function write(key: string, value: string | null) {
 // A code project's code. Every key goes to this device at once; for a
 // signed-in student the account gets it too: every five minutes when it
 // changed, and at once when they leave the tab, the page or the project.
-// On arrival the code the account holds wins, unless this device has newer
-// work of the same student, which goes up with the next save.
+// On arrival the code the account holds wins, unless this device has work
+// of the same student the account doesn't have yet, which goes up with the
+// next save; when the account's code also changed elsewhere since this device
+// last had it, the student picks which one to keep.
 export function useProjectCode(project: Project, userId: number | null) {
+  const { t } = useTranslation();
   const [code, setCode] = useState(() => read(codeKey(project)) ?? '');
   const codeRef = useRef(code);
   // The account doesn't have the code on screen yet
@@ -78,8 +88,11 @@ export function useProjectCode(project: Project, userId: number | null) {
       // The page is going: the request leaves now, while it still can
       const run = keepalive ? put() : queueRef.current.then(put);
       queueRef.current = run.catch(() => {});
-      await run;
-      if (codeRef.current === value) markUnsaved(false);
+      const { updatedAt } = await run;
+      if (codeRef.current === value) {
+        markUnsaved(false);
+        write(baseKey(project), updatedAt);
+      }
     },
     [project, markUnsaved],
   );
@@ -97,18 +110,29 @@ export function useProjectCode(project: Project, userId: number | null) {
     let live = true;
     projectsService
       .getCode(project.language, project.slug)
-      .then(({ code: saved }) => {
+      .then(({ code: saved, updatedAt }) => {
         if (!live) return;
         setLoadFailed(false);
-        if (unsavedRef.current) return;
-        if (saved !== null) {
+        if (saved !== null && updatedAt !== null) {
+          const keepDevice =
+            saved !== codeRef.current &&
+            unsavedRef.current &&
+            // The account's code is the one this device's work started from,
+            // else it changed elsewhere since and the student picks
+            (read(baseKey(project)) === updatedAt ||
+              !window.confirm(t('projects.confirmOpenSaved')));
+          write(baseKey(project), updatedAt);
+          if (keepDevice) return;
           codeRef.current = saved;
+          editedRef.current = false;
           setCode(saved);
           write(codeKey(project), saved);
           write(ownerKey(project), String(userId));
           // The device now holds this account's code, so another student's
           // mark on it would claim it for them at their next sign-in
-          write(unsavedKey(project), null);
+          markUnsaved(false);
+        } else if (unsavedRef.current) {
+          return;
         } else if (codeRef.current) {
           const owner = read(ownerKey(project));
           if (owner === null || owner === String(userId)) {
@@ -127,7 +151,7 @@ export function useProjectCode(project: Project, userId: number | null) {
     return () => {
       live = false;
     };
-  }, [project, userId, loadAttempt, markUnsaved]);
+  }, [project, userId, loadAttempt, markUnsaved, t]);
 
   // Sends the code when the account doesn't have it yet. Not while the
   // account's code is unknown: Save asks before replacing it.

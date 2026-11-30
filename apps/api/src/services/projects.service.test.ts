@@ -82,14 +82,17 @@ describe('projects.service completions', () => {
 
 describe('projects.service code', () => {
   it('reads the student’s code for a project', async () => {
-    mockRepo.findCode.mockResolvedValue('print(1)');
-    expect(await getCode(7, 'python', 'library-desk')).toBe('print(1)');
+    const row = { code: 'print(1)', updatedAt: new Date() };
+    mockRepo.findCode.mockResolvedValue(row);
+    expect(await getCode(7, 'python', 'library-desk')).toBe(row);
     expect(mockRepo.findCode).toHaveBeenCalledWith(7, 'python', 'library-desk');
   });
 
   it('saves it', async () => {
     const writer = { writer: 'tab', seq: 1 };
-    await saveCode(7, 'python', 'library-desk', 'print(2)', writer);
+    const at = new Date();
+    mockRepo.saveCode.mockResolvedValue(at);
+    expect(await saveCode(7, 'python', 'library-desk', 'print(2)', writer)).toBe(at);
     expect(mockRepo.saveCode).toHaveBeenCalledWith(7, 'python', 'library-desk', 'print(2)', writer);
   });
 

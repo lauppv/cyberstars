@@ -59,17 +59,17 @@ export async function complete(
   });
 }
 
-// The student's code for a project, or null before their first save
-export async function findCode(
+// The student's code for a project and when it was saved, or null before
+// their first save
+export function findCode(
   userId: number,
   language: string,
   projectSlug: string,
-): Promise<string | null> {
-  const row = await prisma.projectCode.findUnique({
+): Promise<{ code: string; updatedAt: Date } | null> {
+  return prisma.projectCode.findUnique({
     where: { userId_language_projectSlug: { userId, language, projectSlug } },
-    select: { code: true },
+    select: { code: true, updatedAt: true },
   });
-  return row?.code ?? null;
 }
 
 // Who sent a save: the tab and the save's number in it
@@ -79,19 +79,28 @@ export interface CodeWriter {
 }
 
 // A save replaces the project's code, unless the same tab saved a newer one
-// already: a save sent as the page closes can overtake one still on its way
+// already: a save sent as the page closes can overtake one still on its way.
+// Answers when the code the account holds now was saved.
 export async function saveCode(
   userId: number,
   language: string,
   projectSlug: string,
   code: string,
   { writer, seq }: CodeWriter,
-): Promise<void> {
-  await prisma.$executeRaw`
+): Promise<Date> {
+  const rows = await prisma.$queryRaw<{ updated_at: Date }[]>`
     INSERT INTO project_codes (user_id, language, project_slug, code, writer, seq, updated_at)
     VALUES (${userId}, ${language}, ${projectSlug}, ${code}, ${writer}, ${seq}, NOW())
     ON CONFLICT (user_id, language, project_slug) DO UPDATE
       SET code = EXCLUDED.code, writer = EXCLUDED.writer, seq = EXCLUDED.seq, updated_at = NOW()
       WHERE project_codes.writer IS DISTINCT FROM EXCLUDED.writer
-        OR project_codes.seq < EXCLUDED.seq`;
+        OR project_codes.seq < EXCLUDED.seq
+    RETURNING updated_at`;
+  if (rows[0]) return rows[0].updated_at;
+  // Dropped for a newer save of the same tab, which the account holds
+  const row = await prisma.projectCode.findUniqueOrThrow({
+    where: { userId_language_projectSlug: { userId, language, projectSlug } },
+    select: { updatedAt: true },
+  });
+  return row.updatedAt;
 }

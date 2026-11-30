@@ -139,7 +139,20 @@ describe('getCode', () => {
     const res = mockRes();
     await getCode(req, res, vi.fn());
     expect(mockService.getCode).toHaveBeenCalledWith(7, 'python', 'library-desk');
-    expect(res.json).toHaveBeenCalledWith({ code: null });
+    expect(res.json).toHaveBeenCalledWith({ code: null, updatedAt: null });
+  });
+
+  it('answers when the code was saved', async () => {
+    mockService.getCode.mockResolvedValue({
+      code: 'print(1)',
+      updatedAt: new Date('2026-11-30T10:00:00Z'),
+    });
+    const res = mockRes();
+    await getCode(req, res, vi.fn());
+    expect(res.json).toHaveBeenCalledWith({
+      code: 'print(1)',
+      updatedAt: '2026-11-30T10:00:00.000Z',
+    });
   });
 
   it('hands a failure on', async () => {
@@ -158,15 +171,15 @@ describe('saveCode', () => {
     body: { code: 'print(1)', writer: 'tab', seq: 2 },
   } as unknown as Request;
 
-  it('saves the code and answers with no body', async () => {
+  it('saves the code and answers when the account’s code was saved', async () => {
+    mockService.saveCode.mockResolvedValue(new Date('2026-11-30T10:00:00Z'));
     const res = mockRes();
     await saveCode(req, res, vi.fn());
     expect(mockService.saveCode).toHaveBeenCalledWith(7, 'python', 'library-desk', 'print(1)', {
       writer: 'tab',
       seq: 2,
     });
-    expect(res.status).toHaveBeenCalledWith(204);
-    expect(res.end).toHaveBeenCalled();
+    expect(res.json).toHaveBeenCalledWith({ updatedAt: '2026-11-30T10:00:00.000Z' });
   });
 
   it('hands a failure on', async () => {

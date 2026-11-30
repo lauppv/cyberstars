@@ -17,15 +17,18 @@ export function getCompletions() {
   return api.get<ProjectCompletionDTO[]>('/api/projects/completions');
 }
 
-// The signed-in student's code for a Python, C or Java project, null before
-// their first save
+// The signed-in student's code for a Python, C or Java project and when it
+// was saved, both null before their first save
 export function getCode(language: string, slug: string) {
-  return api.get<{ code: string | null }>(`/api/projects/${language}/${slug}/code`);
+  return api.get<{ code: string | null; updatedAt: string | null }>(
+    `/api/projects/${language}/${slug}/code`,
+  );
 }
 
 // `writer` names the tab and `seq` the save's number in it, so a save that
 // arrives late never replaces a newer one. `keepalive` lets the save outlive
-// the page, when the student leaves it.
+// the page, when the student leaves it. Answers when the code the account
+// holds now was saved.
 export function saveCode(
   language: string,
   slug: string,
@@ -33,7 +36,7 @@ export function saveCode(
   { writer, seq }: { writer: string; seq: number },
   keepalive = false,
 ) {
-  return api.put<void>(
+  return api.put<{ updatedAt: string }>(
     `/api/projects/${language}/${slug}/code`,
     { code, writer, seq },
     keepalive ? { keepalive: true } : undefined,
