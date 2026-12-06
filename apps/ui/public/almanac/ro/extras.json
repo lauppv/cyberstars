@@ -269,6 +269,11 @@
       "em": "📧",
       "text": "În 2002, un administrator de sistem a primit un raport de eroare: \"nu putem trimite e-mail mai departe de 500 de mile.\" Era real: un timeout de mail prost configurat de ~3 ms permitea mesajelor să ajungă doar la servere aflate în raza distanței pe care o parcurge lumina în acel timp.",
       "src": "Trey Harris, The 500-Mile Email, 2002"
+    },
+    {
+      "em": "📡",
+      "text": "Primul mesaj trimis prin ARPANET, strămoșul internetului, a fost \"LO\" (1969). Echipa de la UCLA voia să scrie \"LOGIN\", dar sistemul s-a blocat după două litere.",
+      "src": "Leonard Kleinrock, UCLA, 1969"
     }
   ],
   "quotes": [

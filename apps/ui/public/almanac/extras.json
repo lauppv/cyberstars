@@ -269,6 +269,11 @@
       "em": "📧",
       "text": "In 2002 a sysadmin got a bug report: \"we can't send email farther than 500 miles.\" It was real: a misconfigured ~3 ms mail timeout only let messages reach servers within the distance light travels in that time.",
       "src": "Trey Harris, The 500-Mile Email, 2002"
+    },
+    {
+      "em": "📡",
+      "text": "The first message sent over ARPANET, the internet's ancestor, was \"LO\" (1969). The team at UCLA meant to type \"LOGIN\", but the system crashed after two letters.",
+      "src": "Leonard Kleinrock, UCLA, 1969"
     }
   ],
   "quotes": [
