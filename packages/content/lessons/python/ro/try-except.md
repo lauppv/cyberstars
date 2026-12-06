@@ -33,7 +33,7 @@ except:
     print("Acela nu e un numar valid")
 ```
 
-Rezultat **Acela nu e un număr valid**
+Rezultat **Acela nu e un numar valid**
 
 Cum funcționează: Python încearcă (try) să ruleze codul din blocul try. Dacă totul merge bine, continuă normal. Dacă apare o eroare, în loc să se prăbușească, Python sare la blocul except și rulează acel cod în schimb
 
