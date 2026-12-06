@@ -59,6 +59,32 @@ English is the source; Romanian is optional and can come later, since a missing 
 - Almanac: `apps/ui/public/almanac/ro/`
 - UI strings: every key in `apps/ui/src/i18n/locales/en.json` also goes in `ro.json`.
 
+## Almanac
+
+The almanac is plain JSON in `apps/ui/public/almanac/`, served as it is. The shapes are in `packages/shared/almanac.ts`.
+
+A new article touches five files, six with a Romanian text:
+
+1. `articles/<slug>.json`: the whole article. The slug is the title in lowercase words joined by dashes (`the-first-computer-bug`). It is also the file name and the article's address, `/almanac/<slug>`.
+2. `index.json`: the article's card at the end of the list, with the same fields except `fullText`. The almanac list, its topic filter, the read of the day and the article's page for search engines all come from here.
+3. `slugs.json`: the slug at the end. A student's dashboard picks its three almanac reads from here.
+4. `ro/index.json`: the card again, in Romanian or copied in English. Romanian readers get this list instead of `index.json`, so a card missing here hides the article from them, even if there is no Romanian text.
+5. `ro/articles/<slug>.json` (optional): the Romanian article, with the same slug. Without it, Romanian readers get the English one.
+
+The fields:
+
+- `cat`: the topic, one of `history`, `oss` (open source), `legends`, `security`, `hardware`, `internet`, `space`, `ai`. `claude`, `gemini` and `chatgpt` are the articles each of those AIs wrote, so a new article goes in one of the others.
+- `tag`: the topic's name on the card, written like the other articles of the topic (`HISTORY`, in Romanian `ISTORIE`).
+- `year`: when the story happens, shown on the card.
+- `title`, `excerpt`: the card's title and its one to three sentences.
+- `fullText`: the article, with an empty line (`\n\n`) between paragraphs.
+- `grad`: the card's background, a CSS gradient. Copy one from an article of the same topic.
+- `author`, `authorEm`, `emoji`, `readTime`: not shown on the page today, but every article has them. Fill them like the other articles of the topic.
+
+A fun fact goes at the end of `funFacts` in `extras.json`: `em` (one emoji), `text` (one or two short sentences) and `src` (who and when). A quote goes at the end of `quotes`: `text`, `author` and `context` (when and where). Put the same item at the same place in `ro/extras.json`: Romanian readers get only that file, so an item missing there never shows in Romanian. Add only what is true, in your own words, and link the source in the PR.
+
+To check, run `npm run dev` and open `/almanac` and `/ro/almanac`. The card is in the list and under its topic, the article opens, and a fun fact or quote shows when you flip through its card.
+
 ## Code
 
 1. Branch from `main` and keep it current: `git fetch upstream && git rebase upstream/main`.
