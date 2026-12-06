@@ -18,6 +18,8 @@ Output
 9
 ```
 
+**min()** and **max()** come with Python, ready to use: min() gives back the smallest item of a list, and max() gives back the largest
+
 What happened? The function **returned two values** separated by a comma. On the outside, we **unpacked** them into two variables, just like we did with tuples. In fact, that's exactly what Python does behind the scenes: it creates a **tuple** and then unpacks it
 
 ```py
@@ -40,7 +42,7 @@ See? It's a tuple. **return a, b** is the same as **return (a, b)**. Python lets
 
 ---
 
-This is incredibly useful for functions that compute related values
+This is incredibly useful for functions that compute related values. Here we also use **sum()**, another one that comes with Python: it adds up all the numbers of a list
 
 ```py
 def player_stats(scores):
