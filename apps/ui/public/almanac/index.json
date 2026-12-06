@@ -535,19 +535,6 @@
     "readTime": "10 min"
   },
   {
-    "slug": "tim-berners-lee-gave-the-web-away-for-free",
-    "cat": "history",
-    "tag": "HISTORY",
-    "year": "1991",
-    "emoji": "🌐",
-    "grad": "linear-gradient(135deg,#0a2a4a,#1a5a8a)",
-    "title": "Tim Berners-Lee gave the web away for free",
-    "excerpt": "In 1989, a physicist at CERN proposed a hypertext system to share research papers. By 1991, the first website was live. He could have patented it and become the richest person alive. Instead, he made it free.",
-    "author": "Editorial",
-    "authorEm": "✨",
-    "readTime": "7 min"
-  },
-  {
     "slug": "javascript-was-created-in-10-days-and-it-won",
     "cat": "history",
     "tag": "HISTORY",
