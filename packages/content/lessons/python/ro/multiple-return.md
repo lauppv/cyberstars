@@ -18,6 +18,8 @@ Ieșire
 9
 ```
 
+**min()** și **max()** vin cu Python, gata de folosit: min() dă înapoi cel mai mic element al unei liste, iar max() pe cel mai mare
+
 Ce s-a întâmplat? Funcția a **returnat două valori** separate printr-o virgulă. În exterior, le-am **despachetat** în două variabile, exact cum am făcut cu tuplele. De fapt, asta este exact ce face Python în culise: creează o **tuplă** și apoi o despachetează
 
 ```py
@@ -40,7 +42,7 @@ Vezi? Este o tuplă. **return a, b** este același lucru cu **return (a, b)**. P
 
 ---
 
-Asta este incredibil de util pentru funcțiile care calculează valori înrudite
+Asta este incredibil de util pentru funcțiile care calculează valori înrudite. Aici folosim și **sum()**, încă o funcție care vine cu Python: adună toate numerele dintr-o listă
 
 ```py
 def statistici_jucator(scoruri):
@@ -88,7 +90,7 @@ Prenume: Tommy
 Nume: Vercetti
 ```
 
-**.split(" ")** este o nouă metodă pentru șiruri: împarte un șir după un separator (în acest caz un spațiu) și returnează o listă cu părțile. Deci **"Tommy Vercetti".split(" ")** ne dă **["Tommy", "Vercetti"]**
+**.split(" ")** este metoda pentru șiruri din lecția Split și join: împarte un șir după un separator (în acest caz un spațiu) și returnează o listă cu părțile. Deci **"Tommy Vercetti".split(" ")** ne dă **["Tommy", "Vercetti"]**
 
 ---
 
