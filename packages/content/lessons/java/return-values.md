@@ -33,15 +33,15 @@ public class Main {
         return n / 2.0;
     }
 
-    public static boolean isVIP(String name) {
-        return name.equals("Tommy Vercetti");
+    public static boolean isAdult(int age) {
+        return age >= 18;
     }
 
     public static void main(String[] args) {
         System.out.println(greet("Lance Vance"));
         System.out.println(half(100));
-        System.out.println(isVIP("Tommy Vercetti"));
-        System.out.println(isVIP("Phil Cassidy"));
+        System.out.println(isAdult(25));
+        System.out.println(isAdult(15));
     }
 }
 ```
