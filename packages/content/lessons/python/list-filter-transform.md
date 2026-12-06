@@ -28,14 +28,14 @@ Same result, shorter code
 **Transforming** means: apply an operation to every element
 
 ```py
-prices = [10.0, 25.5, 8.0, 42.0]
+prices = [10.0, 25.0, 8.0, 42.0]
 with_tax = []
 for price in prices:
     with_tax.append(round(price * 1.19, 2))
 print(with_tax)
 ```
 
-Output **[11.9, 30.35, 9.52, 49.98]**
+Output **[11.9, 29.75, 9.52, 49.98]**
 
 Or with list comprehension
 
