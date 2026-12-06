@@ -1,5 +1,5 @@
-// Shapes of the static almanac JSON served from /almanac/* (generated from the
-// authoring data; see public/almanac/). Consumed by the client only.
+// Shapes of the almanac's JSON, written by hand in apps/ui/public/almanac/ and
+// served as it is from /almanac/*. Consumed by the client only.
 
 export interface AlmanacArticle {
   slug: string;
