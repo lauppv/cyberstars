@@ -486,6 +486,9 @@
   },
   "messages": {
     "conversations": "Conversații",
+    "searchPlaceholder": "Caută după nume",
+    "searchNone": "Nu am găsit pe nimeni",
+    "searchClear": "Șterge căutarea",
     "title": "Mesaje",
     "emptyInbox": "Nicio conversație încă",
     "loadFailed": "Conversațiile tale nu s-au putut încărca.",

@@ -456,6 +456,9 @@
   },
   "messages": {
     "conversations": "Conversations",
+    "searchPlaceholder": "Search by name",
+    "searchNone": "No one found",
+    "searchClear": "Clear search",
     "title": "Messages",
     "emptyInbox": "No conversations yet",
     "loadFailed": "Your conversations couldn't be loaded.",
