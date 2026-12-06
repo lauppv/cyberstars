@@ -52,7 +52,7 @@ k = 33
 print(pi + k)
 ```
 
-asta afișează `text 36.159`
+asta afișează `36.14159`
 
 ---
 
