@@ -90,7 +90,7 @@ Prenume: Tommy
 Nume: Vercetti
 ```
 
-**.split(" ")** este o nouă metodă pentru șiruri: împarte un șir după un separator (în acest caz un spațiu) și returnează o listă cu părțile. Deci **"Tommy Vercetti".split(" ")** ne dă **["Tommy", "Vercetti"]**
+**.split(" ")** este metoda pentru șiruri din lecția Split și join: împarte un șir după un separator (în acest caz un spațiu) și returnează o listă cu părțile. Deci **"Tommy Vercetti".split(" ")** ne dă **["Tommy", "Vercetti"]**
 
 ---
 

@@ -90,7 +90,7 @@ First: Tommy
 Last: Vercetti
 ```
 
-**.split(" ")** is a new string method: it splits a string by a separator (in this case a space) and returns a list of the parts. So **"Tommy Vercetti".split(" ")** gives us **["Tommy", "Vercetti"]**
+**.split(" ")** is the string method from Split and Join: it splits a string by a separator (in this case a space) and returns a list of the parts. So **"Tommy Vercetti".split(" ")** gives us **["Tommy", "Vercetti"]**
 
 ---
 
