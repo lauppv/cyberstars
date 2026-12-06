@@ -521,6 +521,11 @@
       "text": "Make it work, make it right, make it fast.",
       "author": "Kent Beck",
       "context": ""
+    },
+    {
+      "text": "Adding manpower to a late software project makes it later.",
+      "author": "Fred Brooks",
+      "context": "The Mythical Man-Month, 1975"
     }
   ],
   "timeline": [
