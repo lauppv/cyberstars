@@ -44,7 +44,7 @@ for i in range(len(scoruri)):
         break
 ```
 
-Afișează **Am găsit un scor peste 90: 95 la indexul 3**
+Afișează **Am gasit un scor peste 90: 95 la indexul 3**
 
 ---
 

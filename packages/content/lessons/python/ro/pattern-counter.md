@@ -62,7 +62,7 @@ for caracter in text:
 print(f"Litere: {litere}, Cifre: {cifre}, Spatii: {spatii}")
 ```
 
-Rezultat **Litere: 9, Cifre: 3, Spații: 2**
+Rezultat **Litere: 9, Cifre: 3, Spatii: 2**
 
 ---
 
