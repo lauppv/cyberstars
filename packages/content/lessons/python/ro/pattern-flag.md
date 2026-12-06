@@ -55,7 +55,7 @@ else:
     print(f"{tinta} nu este in lista")
 ```
 
-Rezultat **Cortez este în listă!**
+Rezultat **Cortez este in lista!**
 
 Pornim pesimist (**gasit = False**) și trecem la True doar dacă chiar găsim ținta
 
@@ -103,7 +103,7 @@ else:
     print("Parola slaba")
 ```
 
-Rezultat **Parolă puternică**. Trei steaguri, câte unul pentru fiecare cerință
+Rezultat **Parola puternica**. Trei steaguri, câte unul pentru fiecare cerință
 
 ---
 
