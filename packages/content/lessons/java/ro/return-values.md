@@ -33,15 +33,15 @@ public class Main {
         return n / 2.0;
     }
 
-    public static boolean esteVIP(String nume) {
-        return nume.equals("Tommy Vercetti");
+    public static boolean esteMajor(int varsta) {
+        return varsta >= 18;
     }
 
     public static void main(String[] args) {
         System.out.println(saluta("Lance Vance"));
         System.out.println(jumatate(100));
-        System.out.println(esteVIP("Tommy Vercetti"));
-        System.out.println(esteVIP("Phil Cassidy"));
+        System.out.println(esteMajor(25));
+        System.out.println(esteMajor(15));
     }
 }
 ```
