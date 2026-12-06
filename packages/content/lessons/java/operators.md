@@ -54,17 +54,13 @@ public class Main {
 
 **17 / 5 = 3** with remainder **2**, so **17 % 5 = 2**. **20 / 4 = 5** exactly, so the remainder is **0**
 
-% is incredibly useful. The classic example: checking if a number is even
+% is incredibly useful. The classic example: telling even numbers from odd ones. An even number divided by 2 leaves a remainder of 0, an odd one leaves 1
 
 ```java
 public class Main {
     public static void main(String[] args) {
-        int n = 10;
-        if (n % 2 == 0) {
-            System.out.println("even");
-        } else {
-            System.out.println("odd");
-        }
+        System.out.println(10 % 2);   // 0, so 10 is even
+        System.out.println(7 % 2);    // 1, so 7 is odd
     }
 }
 ```

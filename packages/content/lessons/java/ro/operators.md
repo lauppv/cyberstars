@@ -54,17 +54,13 @@ public class Main {
 
 **17 / 5 = 3** cu rest **2**, deci **17 % 5 = 2**. **20 / 4 = 5** exact, deci restul este **0**
 
-% este incredibil de util. Exemplul clasic: să verificăm dacă un număr este par
+% este incredibil de util. Exemplul clasic: să deosebim numerele pare de cele impare. Un număr par împărțit la 2 dă restul 0, unul impar dă restul 1
 
 ```java
 public class Main {
     public static void main(String[] args) {
-        int n = 10;
-        if (n % 2 == 0) {
-            System.out.println("par");
-        } else {
-            System.out.println("impar");
-        }
+        System.out.println(10 % 2);   // 0, deci 10 e par
+        System.out.println(7 % 2);    // 1, deci 7 e impar
     }
 }
 ```
