@@ -28,14 +28,14 @@ Același rezultat, cod mai scurt
 **Transformarea** înseamnă: aplică o operație fiecărui element
 
 ```py
-preturi = [10.0, 25.5, 8.0, 42.0]
+preturi = [10.0, 25.0, 8.0, 42.0]
 cu_taxa = []
 for pret in preturi:
     cu_taxa.append(round(pret * 1.19, 2))
 print(cu_taxa)
 ```
 
-Rezultat **[11.9, 30.35, 9.52, 49.98]**
+Rezultat **[11.9, 29.75, 9.52, 49.98]**
 
 Sau cu list comprehension
 
