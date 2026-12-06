@@ -45,7 +45,6 @@ Apropo, 1, 2, 5, -1, -2019, 2025, 1235123, 0, toate acestea sunt **numere între
 Există și numere **cu virgulă mobilă** (floating-point), adică cu zecimale, precum 3.14 sau -15.6
 
 ```py
-
 pi = 3.14159
 k = 33
 

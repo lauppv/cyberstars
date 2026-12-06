@@ -45,7 +45,6 @@ By the way, 1, 2, 5, -1, -2019, 2025, 1235123, 0, all of these are **integers**
 There are also **floating-point** numbers, meaning with decimals, such as 3.14 or -15.6
 
 ```py
-
 pi = 3.14159
 k = 33
 
