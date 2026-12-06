@@ -13,8 +13,8 @@ console.log(pupils);
 ```
 
 ```text
-[Ana, Ben, Mia]
-[Ana, Ben, Mia]
+["Ana", "Ben", "Mia"]
+["Ana", "Ben", "Mia"]
 ```
 
 Both are sorted: `sorted` and `pupils` are the same array.
@@ -41,7 +41,7 @@ const afternoon = ["Ana"];
 const everyone = [...morning, ...afternoon, "Dan"];
 ```
 
-`everyone` is `[Mia, Ben, Ana, Dan]`, and `morning` and `afternoon` haven't changed.
+`everyone` is `["Mia", "Ben", "Ana", "Dan"]`, and `morning` and `afternoon` haven't changed.
 
 ## Break it on purpose
 
