@@ -384,6 +384,43 @@ body {
   overflow-x: auto;
 }
 
+/* A code block's copy button sits in its top right corner, over room the
+   block keeps free so a long first line scrolls under nothing */
+.tutor-code {
+  position: relative;
+}
+.tutor-code pre {
+  padding-right: 40px;
+}
+.tutor-copy {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  color: var(--text3);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.tutor-copy:hover {
+  color: var(--text);
+}
+.tutor-copy:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+.tutor-copy.tutor-copy-copied {
+  color: var(--success);
+}
+.tutor-copy.tutor-copy-failed {
+  color: var(--error);
+}
+
 /* An answer's code in the editor's oneDark colours (TutorCode's tag groups) */
 .tutor-answer .tok-keyword {
   color: #c678dd;
