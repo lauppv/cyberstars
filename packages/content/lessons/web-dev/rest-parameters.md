@@ -15,8 +15,8 @@ greetAll();
 ```
 
 ```text
-[Mia, Ben, Ana]
-[Dan]
+["Mia", "Ben", "Ana"]
+["Dan"]
 []
 ```
 
@@ -38,7 +38,7 @@ greetAll(...pupils);
 
 ## Break it on purpose
 
-Call `greetAll(pupils)` without the dots. `names` is an array with one item, which is itself the whole array: `[[Mia, Ben]]`. Then write the function as `function greetAll(names)` without dots, and call `greetAll("Mia", "Ben")`. `names` is only "Mia", and "Ben" is lost.
+Call `greetAll(pupils)` without the dots. `names` is an array with one item, which is itself the whole array: `[["Mia", "Ben"]]`. Then write the function as `function greetAll(names)` without dots, and call `greetAll("Mia", "Ben")`. `names` is only "Mia", and "Ben" is lost.
 
 ---
 
