@@ -1318,5 +1318,18 @@
     "excerpt": "Sam Altman prezice că AI-ul va genera mai multă valoare economică decât orice tehnologie anterioară și pledează pentru distribuirea largă a acestei avuții.",
     "author": "Redacția AI",
     "readTime": "6 min"
+  },
+  {
+    "slug": "the-transistor-the-tiny-switch-inside-every-computer",
+    "cat": "hardware",
+    "tag": "HARDWARE",
+    "year": "1947",
+    "emoji": "🔌",
+    "grad": "linear-gradient(135deg,#2a1a40,#5a2f7a)",
+    "title": "Tranzistorul: comutatorul mic din fiecare calculator",
+    "excerpt": "În decembrie 1947, doi cercetători de la Bell Labs au făcut un semnal slab mai puternic cu o bucată de germaniu și două contacte de aur. Acel comutator mic este azi în fiecare calculator, de miliarde de ori.",
+    "author": "Theo",
+    "authorEm": "🦝",
+    "readTime": "4 min"
   }
 ]
