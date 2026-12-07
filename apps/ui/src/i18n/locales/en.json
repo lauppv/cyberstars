@@ -984,10 +984,8 @@
       "gemini": "Gemini",
       "chatgpt": "ChatGPT"
     },
-    "prevTopics": "Previous topics",
-    "nextTopics": "Next topics",
-    "carousel": "Carousel",
-    "showAll": "Show all",
+    "filter": "Filter by topic",
+    "filterOn": "Filter by topic: {{topic}}",
     "featured": "Read of the day",
     "latestReads": "Latest reads",
     "inThisTopic": "in this topic",

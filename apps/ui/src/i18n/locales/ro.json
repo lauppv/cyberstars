@@ -997,10 +997,8 @@
       "gemini": "Gemini",
       "chatgpt": "ChatGPT"
     },
-    "prevTopics": "Subiecte anterioare",
-    "nextTopics": "Subiecte următoare",
-    "carousel": "Carusel",
-    "showAll": "Arată tot",
+    "filter": "Filtrează după subiect",
+    "filterOn": "Filtrează după subiect: {{topic}}",
     "featured": "Lectura zilei",
     "latestReads": "Cele mai noi lecturi",
     "inThisTopic": "în acest subiect",
