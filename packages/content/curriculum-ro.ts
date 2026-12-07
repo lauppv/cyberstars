@@ -638,6 +638,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     inheritance: 'Moștenire',
     important: '!important',
     'backgrounds-and-gradients': 'Fundaluri',
+    gradients: 'Gradienți',
+    'schedule-css-recap': 'Recapitulare CSS',
+    'booleans-and-equality': 'Booleeni și comparații',
+    'triple-equals': 'Triplu egal',
+    'and-or-not': 'Și, sau, nu',
   },
 };
 
