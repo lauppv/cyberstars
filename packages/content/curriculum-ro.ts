@@ -718,6 +718,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     landmarks: 'Repere',
     'section-element': 'Secțiuni',
     'article-element': 'Articole',
+    'aside-element': 'Lângă textul principal',
+    'meta-description': 'Descrierea paginii',
+    viewport: 'Făcut pentru telefoane',
+    'special-characters': 'Semne speciale',
+    'non-breaking-space': 'Spațiul care nu se rupe',
   },
 };
 

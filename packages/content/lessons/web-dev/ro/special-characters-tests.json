@@ -1,0 +1,43 @@
+{
+  "cases": [
+    {
+      "name": "Wiki-ul arată pagina care vine",
+      "visible": true,
+      "page": "wiki.html",
+      "steps": [
+        {
+          "count": ".wiki-list article",
+          "atLeast": 3,
+          "label": "intrări (<article>) în listă (.wiki-list)"
+        },
+        {
+          "text": ".wiki-list article",
+          "contains": "Tools & Spare Parts",
+          "label": "o intrare pentru Tools & Spare Parts"
+        }
+      ]
+    },
+    {
+      "name": "Wiki-ul arată cele două taguri ca text",
+      "visible": true,
+      "page": "wiki.html",
+      "steps": [
+        {
+          "count": "main > article",
+          "equals": 0,
+          "label": "elemente <article> în afara listei (.wiki-list)"
+        },
+        {
+          "text": "main",
+          "contains": "<article>",
+          "label": "textul părții proprii a paginii (<main>)"
+        },
+        {
+          "text": "main",
+          "contains": "</article>",
+          "label": "textul părții proprii a paginii (<main>)"
+        }
+      ]
+    }
+  ]
+}

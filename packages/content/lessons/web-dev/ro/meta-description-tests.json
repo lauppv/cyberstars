@@ -1,0 +1,173 @@
+{
+  "cases": [
+    {
+      "name": "Pagina principală are o descriere",
+      "visible": true,
+      "steps": [
+        {
+          "count": "head meta[name=\"description\"]",
+          "equals": 1,
+          "label": "descrieri (<meta name=\"description\">) în <head>"
+        },
+        {
+          "exists": "head meta[name=\"description\"][content]:not([content=\"\"])",
+          "label": "o propoziție în descriere (content)"
+        }
+      ]
+    },
+    {
+      "name": "crew.html are propria descriere",
+      "visible": true,
+      "steps": [
+        {
+          "open": "crew.html"
+        },
+        {
+          "count": "head meta[name=\"description\"]",
+          "equals": 1,
+          "label": "descrieri (<meta name=\"description\">) în <head>"
+        },
+        {
+          "exists": "head meta[name=\"description\"][content]:not([content=\"\"])",
+          "label": "o propoziție în descriere (content)"
+        },
+        {
+          "exists": "head meta[name=\"description\"][content*=\"crew\" i]",
+          "label": "descrierea care numește subiectul paginii (crew)"
+        }
+      ]
+    },
+    {
+      "name": "people/vega.html are propria descriere",
+      "visible": true,
+      "steps": [
+        {
+          "open": "people/vega.html"
+        },
+        {
+          "count": "head meta[name=\"description\"]",
+          "equals": 1,
+          "label": "descrieri (<meta name=\"description\">) în <head>"
+        },
+        {
+          "exists": "head meta[name=\"description\"][content]:not([content=\"\"])",
+          "label": "o propoziție în descriere (content)"
+        },
+        {
+          "exists": "head meta[name=\"description\"][content*=\"vega\" i]",
+          "label": "descrierea care numește subiectul paginii (vega)"
+        }
+      ]
+    },
+    {
+      "name": "schedule.html are propria descriere",
+      "visible": true,
+      "steps": [
+        {
+          "open": "schedule.html"
+        },
+        {
+          "count": "head meta[name=\"description\"]",
+          "equals": 1,
+          "label": "descrieri (<meta name=\"description\">) în <head>"
+        },
+        {
+          "exists": "head meta[name=\"description\"][content]:not([content=\"\"])",
+          "label": "o propoziție în descriere (content)"
+        },
+        {
+          "exists": "head meta[name=\"description\"][content*=\"flight\" i]",
+          "label": "descrierea care numește subiectul paginii (flight)"
+        }
+      ]
+    },
+    {
+      "name": "boarding.html are propria descriere",
+      "visible": true,
+      "steps": [
+        {
+          "open": "boarding.html"
+        },
+        {
+          "count": "head meta[name=\"description\"]",
+          "equals": 1,
+          "label": "descrieri (<meta name=\"description\">) în <head>"
+        },
+        {
+          "exists": "head meta[name=\"description\"][content]:not([content=\"\"])",
+          "label": "o propoziție în descriere (content)"
+        },
+        {
+          "exists": "head meta[name=\"description\"][content*=\"seat\" i], head meta[name=\"description\"][content*=\"book\" i]",
+          "label": "descrierea care numește subiectul paginii (seat sau book)"
+        }
+      ]
+    },
+    {
+      "name": "wiki.html are propria descriere",
+      "visible": true,
+      "steps": [
+        {
+          "open": "wiki.html"
+        },
+        {
+          "count": "head meta[name=\"description\"]",
+          "equals": 1,
+          "label": "descrieri (<meta name=\"description\">) în <head>"
+        },
+        {
+          "exists": "head meta[name=\"description\"][content]:not([content=\"\"])",
+          "label": "o propoziție în descriere (content)"
+        },
+        {
+          "exists": "head meta[name=\"description\"][content*=\"wiki\" i]",
+          "label": "descrierea care numește subiectul paginii (wiki)"
+        }
+      ]
+    },
+    {
+      "name": "wiki-greenhouse.html are propria descriere",
+      "visible": true,
+      "steps": [
+        {
+          "open": "wiki-greenhouse.html"
+        },
+        {
+          "count": "head meta[name=\"description\"]",
+          "equals": 1,
+          "label": "descrieri (<meta name=\"description\">) în <head>"
+        },
+        {
+          "exists": "head meta[name=\"description\"][content]:not([content=\"\"])",
+          "label": "o propoziție în descriere (content)"
+        },
+        {
+          "exists": "head meta[name=\"description\"][content*=\"greenhouse\" i]",
+          "label": "descrierea care numește subiectul paginii (greenhouse)"
+        }
+      ]
+    },
+    {
+      "name": "wiki-airlock.html are propria descriere",
+      "visible": true,
+      "steps": [
+        {
+          "open": "wiki-airlock.html"
+        },
+        {
+          "count": "head meta[name=\"description\"]",
+          "equals": 1,
+          "label": "descrieri (<meta name=\"description\">) în <head>"
+        },
+        {
+          "exists": "head meta[name=\"description\"][content]:not([content=\"\"])",
+          "label": "o propoziție în descriere (content)"
+        },
+        {
+          "exists": "head meta[name=\"description\"][content*=\"airlock\" i]",
+          "label": "descrierea care numește subiectul paginii (airlock)"
+        }
+      ]
+    }
+  ]
+}
