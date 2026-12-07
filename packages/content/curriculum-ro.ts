@@ -542,6 +542,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'background-color': 'Culoarea fundalului',
     contrast: 'Contrast',
     'text-and-fonts': 'Fonturi',
+    'weight-and-style': 'Grosime, înclinare și majuscule',
+    'text-spacing': 'Spațiu între rânduri și litere',
+    'text-align': 'Alinierea textului',
+    units: 'Pixeli și font-size',
+    rem: 'rem',
   },
 };
 
