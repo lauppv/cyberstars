@@ -532,6 +532,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'what-is-css': 'Ce e CSS',
     'css-rules': 'O regulă CSS',
     'browser-styles': 'Stilurile proprii ale browserului',
+    selectors: 'Clase',
+    ids: 'Id-uri în CSS',
+    'class-or-id': 'Clasă sau id?',
+    'two-rules': 'Două reguli, un element',
+    colors: 'Nume de culori',
   },
 };
 

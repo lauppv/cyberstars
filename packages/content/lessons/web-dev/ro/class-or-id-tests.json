@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "name": "Ambele titluri de tură au clasa shift",
+      "visible": true,
+      "steps": [
+        {
+          "count": "h3.shift",
+          "atLeast": 2,
+          "label": "titluri de tură (<h3 class=\"shift\">)"
+        }
+      ]
+    },
+    {
+      "name": "Turele au o culoare pe care celelalte titluri mici n-o au",
+      "visible": true,
+      "steps": [
+        {
+          "differs": "h3.shift",
+          "from": "h3:not(.shift)",
+          "props": ["color"],
+          "fromLabel": "the other small headings",
+          "label": "titlurile de tură"
+        }
+      ]
+    }
+  ]
+}

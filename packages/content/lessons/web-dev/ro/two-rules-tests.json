@@ -1,0 +1,27 @@
+{
+  "cases": [
+    {
+      "name": "Avertismentul despre Hatch 3 e urgent",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "p.warning.urgent",
+          "label": "un avertisment care are și clasa urgent (<p class=\"warning urgent\">)"
+        }
+      ]
+    },
+    {
+      "name": "Un avertisment urgent are o culoare pe care celelalte avertismente n-o au",
+      "visible": true,
+      "steps": [
+        {
+          "differs": ".warning.urgent",
+          "from": ".warning:not(.urgent)",
+          "props": ["color"],
+          "fromLabel": "the other warnings",
+          "label": "avertismentul urgent"
+        }
+      ]
+    }
+  ]
+}
