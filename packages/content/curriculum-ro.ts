@@ -550,6 +550,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'images-that-fit': 'Imagini care încap',
     'home-css-recap': 'Recapitulare CSS',
     'crew-profile-project': 'Proiect: Profilul unui membru al echipajului',
+    'second-page': 'O a doua pagină',
+    paths: 'Căi',
+    nav: 'Un meniu',
+    lists: 'Liste',
+    'ordered-lists': 'Liste numerotate',
   },
 };
 

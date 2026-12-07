@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {
+      "name": "Rutina de dimineață e o listă numerotată",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "count": "h2 + ol > li:not(:empty)",
+          "atLeast": 3,
+          "label": "pași într-o listă numerotată (<ol>) chiar sub un titlu de parte"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "cases": [
+    {
+      "name": "crew.html e o pagină întreagă",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "doctype": true
+        },
+        {
+          "exists": "html[lang|=\"en\" i]",
+          "label": "tag-ul <html> cu lang pus pe engleză"
+        },
+        {
+          "attr": "head meta[charset]",
+          "name": "charset",
+          "equals": "UTF-8",
+          "ignoreCase": true,
+          "label": "un tag <meta> în <head>"
+        },
+        {
+          "text": "head > title",
+          "nonEmpty": true,
+          "label": "un <title> în <head>"
+        }
+      ]
+    },
+    {
+      "name": "crew.html folosește același style.css",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "style": "body",
+          "prop": "background-color",
+          "equals": "rgb(11, 29, 58)",
+          "label": "pagina (<body>)"
+        },
+        {
+          "text": "h1",
+          "nonEmpty": true,
+          "label": "cel mai mare titlu"
+        }
+      ]
+    },
+    {
+      "name": "Pagina principală are link spre crew.html",
+      "visible": true,
+      "steps": [
+        {
+          "click": "a[href=\"crew.html\"]",
+          "label": "linkul spre crew.html"
+        },
+        {
+          "at": "crew.html"
+        }
+      ]
+    },
+    {
+      "name": "crew.html are link înapoi acasă",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "click": "a[href=\"index.html\"]",
+          "label": "linkul spre index.html"
+        },
+        {
+          "at": "index.html"
+        }
+      ]
+    }
+  ]
+}

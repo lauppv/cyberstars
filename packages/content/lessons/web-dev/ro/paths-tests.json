@@ -1,0 +1,59 @@
+{
+  "cases": [
+    {
+      "name": "Pagina comandantei e în folderul people",
+      "visible": true,
+      "page": "people/vega.html",
+      "steps": [
+        {
+          "text": "head > title",
+          "nonEmpty": true,
+          "label": "un <title> în <head>"
+        },
+        {
+          "text": "h1",
+          "nonEmpty": true,
+          "label": "cel mai mare titlu"
+        }
+      ]
+    },
+    {
+      "name": "Folosește style.css-ul site-ului și arată stația",
+      "visible": true,
+      "page": "people/vega.html",
+      "steps": [
+        {
+          "style": "body",
+          "prop": "background-color",
+          "equals": "rgb(11, 29, 58)",
+          "label": "pagina (<body>)"
+        },
+        {
+          "loaded": "img[src$=\"station.svg\"]",
+          "label": "poza stației (img/station.svg)"
+        }
+      ]
+    },
+    {
+      "name": "crew.html are link spre ea, iar ea are link înapoi",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "click": "a[href=\"people/vega.html\"]",
+          "label": "linkul spre people/vega.html"
+        },
+        {
+          "at": "people/vega.html"
+        },
+        {
+          "click": "a[href$=\"crew.html\"]",
+          "label": "linkul înapoi spre crew.html"
+        },
+        {
+          "at": "crew.html"
+        }
+      ]
+    }
+  ]
+}
