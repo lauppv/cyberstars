@@ -828,6 +828,9 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'set-collection': 'Set',
     'focus-method': 'Du tastatura acolo: focus()',
     'aria-live': 'Schimbări citite cu voce tare: aria-live',
+    'theme-on-every-page': 'Tema pe fiecare pagină',
+    'settings-js-recap': 'Recapitulare JavaScript',
+    'todo-list-project': 'Proiect: Sarcinile mele',
   },
 };
 

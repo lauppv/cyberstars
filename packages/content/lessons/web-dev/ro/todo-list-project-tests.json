@@ -1,0 +1,476 @@
+{
+  "cases": [
+    {
+      "name": "Pagina are scheletul ei",
+      "visible": true,
+      "steps": [
+        {
+          "doctype": true
+        },
+        {
+          "attr": "html",
+          "name": "lang",
+          "equals": "en",
+          "label": "limba paginii (lang pe <html>)"
+        },
+        {
+          "attr": "meta[charset]",
+          "name": "charset",
+          "equals": "utf-8",
+          "ignoreCase": true,
+          "label": "literele paginii (meta charset)"
+        },
+        {
+          "exists": "meta[name=\"viewport\"][content*=\"width=device-width\"]",
+          "label": "pagina făcută pentru lățimea telefonului (meta viewport)"
+        },
+        {
+          "exists": "meta[name=\"description\"][content]:not([content=\"\"])",
+          "label": "o propoziție pentru motoarele de căutare (meta description)"
+        },
+        {
+          "text": "head > title",
+          "equals": "My Tasks",
+          "label": "numele tab-ului (<title>)"
+        },
+        {
+          "text": "h1",
+          "equals": "My Tasks",
+          "label": "cel mai mare titlu (<h1>)"
+        },
+        {
+          "exists": "form#task-form input#task-input",
+          "label": "căsuța #task-input în formularul #task-form"
+        },
+        {
+          "exists": "label[for=\"task-input\"]",
+          "label": "o etichetă pentru căsuța #task-input"
+        },
+        {
+          "exists": "ul#task-list",
+          "label": "lista #task-list"
+        },
+        {
+          "exists": "button#clear-done",
+          "label": "butonul #clear-done"
+        },
+        {
+          "attr": "#task-count",
+          "name": "aria-live",
+          "equals": "polite",
+          "label": "paragraful #task-count"
+        }
+      ]
+    },
+    {
+      "name": "O sarcină e adăugată la finalul listei",
+      "visible": true,
+      "steps": [
+        {
+          "fill": "#task-input",
+          "text": "Water the plants",
+          "label": "căsuța #task-input"
+        },
+        {
+          "submit": "#task-form",
+          "label": "formularul #task-form"
+        },
+        {
+          "fill": "#task-input",
+          "text": "Pack the bag",
+          "label": "căsuța #task-input"
+        },
+        {
+          "submit": "#task-form",
+          "label": "formularul #task-form"
+        },
+        {
+          "count": "#task-list > li",
+          "equals": 2,
+          "label": "sarcini în lista #task-list"
+        },
+        {
+          "text": "#task-list > li:nth-child(2) .task-text",
+          "equals": "Pack the bag",
+          "label": "textul celei de-a doua sarcini (.task-text)"
+        },
+        {
+          "exists": "#task-list > li:nth-child(1) input[type=\"checkbox\"]",
+          "label": "o căsuță de bifat în prima sarcină"
+        },
+        {
+          "exists": "#task-list > li:nth-child(1) button.delete",
+          "label": "un buton de ștergere (button.delete) în prima sarcină"
+        },
+        {
+          "value": "#task-input",
+          "empty": true,
+          "label": "căsuța #task-input, după adăugare"
+        },
+        {
+          "focused": "#task-input",
+          "label": "căsuța #task-input, după adăugare"
+        },
+        {
+          "text": "#task-count",
+          "equals": "2 tasks left",
+          "label": "paragraful #task-count"
+        },
+        {
+          "notSent": true
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "O sarcină goală nu e adăugată",
+      "visible": true,
+      "steps": [
+        {
+          "submit": "#task-form",
+          "label": "formularul #task-form"
+        },
+        {
+          "count": "#task-list > li",
+          "equals": 0,
+          "label": "sarcini în lista #task-list"
+        },
+        {
+          "fill": "#task-input",
+          "text": "   ",
+          "label": "căsuța #task-input"
+        },
+        {
+          "submit": "#task-form",
+          "label": "formularul #task-form"
+        },
+        {
+          "count": "#task-list > li",
+          "equals": 0,
+          "label": "sarcini în lista #task-list"
+        },
+        {
+          "text": "#task-count",
+          "equals": "Nothing left to do",
+          "label": "paragraful #task-count"
+        }
+      ]
+    },
+    {
+      "name": "O sarcină bifată e gata",
+      "visible": true,
+      "steps": [
+        {
+          "fill": "#task-input",
+          "text": "Feed the cat",
+          "label": "căsuța #task-input"
+        },
+        {
+          "submit": "#task-form",
+          "label": "formularul #task-form"
+        },
+        {
+          "fill": "#task-input",
+          "text": "Read a book",
+          "label": "căsuța #task-input"
+        },
+        {
+          "submit": "#task-form",
+          "label": "formularul #task-form"
+        },
+        {
+          "click": "#task-list > li:nth-child(1) input[type=\"checkbox\"]",
+          "label": "căsuța sarcinii 1"
+        },
+        {
+          "exists": "#task-list > li:nth-child(1).done",
+          "label": "prima sarcină, cu clasa done"
+        },
+        {
+          "count": "#task-list > li.done",
+          "equals": 1,
+          "label": "sarcini cu clasa done"
+        },
+        {
+          "style": "#task-list > li:nth-child(1) .task-text",
+          "prop": "text-decoration-line",
+          "equals": "line-through",
+          "label": "textul sarcinii gata"
+        },
+        {
+          "style": "#task-list > li:nth-child(2) .task-text",
+          "prop": "text-decoration-line",
+          "equals": "none",
+          "label": "textul unei sarcini care nu e gata"
+        },
+        {
+          "text": "#task-count",
+          "equals": "1 task left",
+          "label": "paragraful #task-count"
+        },
+        {
+          "click": "#task-list > li:nth-child(1) input[type=\"checkbox\"]",
+          "label": "căsuța sarcinii 1"
+        },
+        {
+          "count": "#task-list > li.done",
+          "equals": 0,
+          "label": "sarcini cu clasa done"
+        },
+        {
+          "text": "#task-count",
+          "equals": "2 tasks left",
+          "label": "paragraful #task-count"
+        }
+      ]
+    },
+    {
+      "name": "Ștergerea scoate sarcina aceea",
+      "visible": true,
+      "steps": [
+        {
+          "fill": "#task-input",
+          "text": "One",
+          "label": "căsuța #task-input"
+        },
+        {
+          "submit": "#task-form",
+          "label": "formularul #task-form"
+        },
+        {
+          "fill": "#task-input",
+          "text": "Two",
+          "label": "căsuța #task-input"
+        },
+        {
+          "submit": "#task-form",
+          "label": "formularul #task-form"
+        },
+        {
+          "fill": "#task-input",
+          "text": "Three",
+          "label": "căsuța #task-input"
+        },
+        {
+          "submit": "#task-form",
+          "label": "formularul #task-form"
+        },
+        {
+          "click": "#task-list > li:nth-child(2) .delete",
+          "label": "butonul de ștergere al sarcinii 2"
+        },
+        {
+          "count": "#task-list > li",
+          "equals": 2,
+          "label": "sarcini în lista #task-list"
+        },
+        {
+          "text": "#task-list > li:nth-child(2) .task-text",
+          "equals": "Three",
+          "label": "textul celei de-a doua sarcini"
+        },
+        {
+          "text": "#task-count",
+          "equals": "2 tasks left",
+          "label": "paragraful #task-count"
+        }
+      ]
+    },
+    {
+      "name": "Sarcinile sunt tot acolo după o reîncărcare",
+      "visible": true,
+      "steps": [
+        {
+          "fill": "#task-input",
+          "text": "Call grandma",
+          "label": "căsuța #task-input"
+        },
+        {
+          "submit": "#task-form",
+          "label": "formularul #task-form"
+        },
+        {
+          "fill": "#task-input",
+          "text": "Buy bread",
+          "label": "căsuța #task-input"
+        },
+        {
+          "submit": "#task-form",
+          "label": "formularul #task-form"
+        },
+        {
+          "click": "#task-list > li:nth-child(2) input[type=\"checkbox\"]",
+          "label": "căsuța sarcinii 2"
+        },
+        {
+          "open": "index.html"
+        },
+        {
+          "count": "#task-list > li",
+          "equals": 2,
+          "label": "sarcini în lista #task-list"
+        },
+        {
+          "text": "#task-list > li:nth-child(1) .task-text",
+          "equals": "Call grandma",
+          "label": "textul primei sarcini"
+        },
+        {
+          "checked": "#task-list > li:nth-child(2) input[type=\"checkbox\"]",
+          "label": "căsuța celei de-a doua sarcini"
+        },
+        {
+          "exists": "#task-list > li:nth-child(2).done",
+          "label": "a doua sarcină, cu clasa done"
+        },
+        {
+          "text": "#task-count",
+          "equals": "1 task left",
+          "label": "paragraful #task-count"
+        }
+      ]
+    },
+    {
+      "name": "Sarcini salvate la o vizită anterioară",
+      "storage": {
+        "tasks": "[{\"text\":\"Wash the car\",\"done\":false},{\"text\":\"Do homework\",\"done\":true},{\"text\":\"Tidy my room\",\"done\":false}]"
+      },
+      "steps": [
+        {
+          "count": "#task-list > li",
+          "equals": 3,
+          "label": "sarcini în lista #task-list"
+        },
+        {
+          "text": "#task-list > li:nth-child(3) .task-text",
+          "equals": "Tidy my room",
+          "label": "textul celei de-a treia sarcini"
+        },
+        {
+          "checked": "#task-list > li:nth-child(2) input[type=\"checkbox\"]",
+          "label": "căsuța celei de-a doua sarcini"
+        },
+        {
+          "text": "#task-count",
+          "equals": "2 tasks left",
+          "label": "paragraful #task-count"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Scoaterea sarcinilor gata",
+      "visible": true,
+      "storage": {
+        "tasks": "[{\"text\":\"A\",\"done\":true},{\"text\":\"B\",\"done\":false},{\"text\":\"C\",\"done\":true}]"
+      },
+      "steps": [
+        {
+          "click": "#clear-done",
+          "label": "butonul #clear-done"
+        },
+        {
+          "count": "#task-list > li",
+          "equals": 1,
+          "label": "sarcini în lista #task-list"
+        },
+        {
+          "text": "#task-list > li:nth-child(1) .task-text",
+          "equals": "B",
+          "label": "sarcina rămasă"
+        },
+        {
+          "open": "index.html"
+        },
+        {
+          "count": "#task-list > li",
+          "equals": 1,
+          "label": "sarcini în lista #task-list"
+        },
+        {
+          "text": "#task-count",
+          "equals": "1 task left",
+          "label": "paragraful #task-count"
+        }
+      ]
+    },
+    {
+      "name": "Deschis sau întunecat, cum cere dispozitivul",
+      "visible": true,
+      "colorScheme": "dark",
+      "steps": [
+        {
+          "fill": "#task-input",
+          "text": "Sleep",
+          "label": "căsuța #task-input"
+        },
+        {
+          "submit": "#task-form",
+          "label": "formularul #task-form"
+        },
+        {
+          "contrast": "h1",
+          "atLeast": 4.5,
+          "on": "dark",
+          "label": "cel mai mare titlu"
+        },
+        {
+          "contrast": "#task-list > li:nth-child(1) .task-text",
+          "atLeast": 4.5,
+          "on": "dark",
+          "label": "textul unei sarcini"
+        }
+      ]
+    },
+    {
+      "name": "Într-un sistem deschis",
+      "colorScheme": "light",
+      "steps": [
+        {
+          "fill": "#task-input",
+          "text": "Run",
+          "label": "căsuța #task-input"
+        },
+        {
+          "submit": "#task-form",
+          "label": "formularul #task-form"
+        },
+        {
+          "contrast": "h1",
+          "atLeast": 4.5,
+          "on": "light",
+          "label": "cel mai mare titlu"
+        },
+        {
+          "contrast": "#task-list > li:nth-child(1) .task-text",
+          "atLeast": 4.5,
+          "on": "light",
+          "label": "textul unei sarcini"
+        }
+      ]
+    },
+    {
+      "name": "Pe un telefon, totul încape",
+      "visible": true,
+      "width": 375,
+      "steps": [
+        {
+          "fill": "#task-input",
+          "text": "A rather long task that should wrap nicely on a small phone screen",
+          "label": "căsuța #task-input"
+        },
+        {
+          "submit": "#task-form",
+          "label": "formularul #task-form"
+        },
+        {
+          "fits": true
+        }
+      ]
+    }
+  ]
+}

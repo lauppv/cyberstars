@@ -1,0 +1,208 @@
+{
+  "cases": [
+    {
+      "name": "Mai puțină mișcare se alege cu butonul ei",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "click": "#motion-less",
+          "label": "butonul Less"
+        },
+        {
+          "text": "#current-motion",
+          "equals": "Motion: less",
+          "label": "paragraful #current-motion"
+        },
+        {
+          "attr": "#motion-less",
+          "name": "aria-pressed",
+          "equals": "true",
+          "label": "butonul Less (#motion-less)"
+        },
+        {
+          "attr": "#motion-full",
+          "name": "aria-pressed",
+          "equals": "false",
+          "label": "butonul Full (#motion-full)"
+        },
+        {
+          "exists": "html.less-motion",
+          "label": "clasa less-motion pe <html>"
+        },
+        {
+          "text": "#settings-text",
+          "equals": "As text: {\"theme\":\"system\",\"motion\":\"less\"}",
+          "label": "paragraful #settings-text"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Salvat și liniștit pe fiecare pagină",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "click": "#motion-less",
+          "label": "butonul Less"
+        },
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "exists": "html.less-motion",
+          "label": "clasa less-motion pe <html> al paginii de bord"
+        },
+        {
+          "animated": "#pad-panel .live",
+          "off": true,
+          "label": "eticheta LIVE"
+        },
+        {
+          "style": ".stats > .stat",
+          "prop": "transition-duration",
+          "equals": "0s",
+          "every": true,
+          "label": "tranziția fiecărui card"
+        },
+        {
+          "hover": "#crew-count",
+          "label": "cardul echipajului"
+        },
+        {
+          "style": "#crew-count",
+          "prop": "transform",
+          "equals": "none",
+          "label": "cardul echipajului, sub mouse"
+        },
+        {
+          "open": "settings.html"
+        },
+        {
+          "text": "#current-motion",
+          "equals": "Motion: less",
+          "label": "paragraful #current-motion"
+        },
+        {
+          "attr": "#motion-less",
+          "name": "aria-pressed",
+          "equals": "true",
+          "label": "butonul Less (#motion-less)"
+        }
+      ]
+    },
+    {
+      "name": "Full aduce mișcarea înapoi",
+      "visible": true,
+      "page": "settings.html",
+      "storage": {
+        "settings": "{\"theme\":\"dark\",\"motion\":\"less\"}"
+      },
+      "steps": [
+        {
+          "exists": "html.less-motion",
+          "label": "clasa less-motion pe <html>"
+        },
+        {
+          "click": "#motion-full",
+          "label": "butonul Full"
+        },
+        {
+          "count": "html.less-motion",
+          "equals": 0,
+          "label": "clasa less-motion pe <html>"
+        },
+        {
+          "attr": "#motion-full",
+          "name": "aria-pressed",
+          "equals": "true",
+          "label": "butonul Full (#motion-full)"
+        },
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "animated": "#pad-panel .live",
+          "label": "eticheta LIVE"
+        }
+      ]
+    },
+    {
+      "name": "Tema rămâne când se schimbă mișcarea",
+      "page": "settings.html",
+      "storage": {
+        "settings": "{\"theme\":\"light\",\"motion\":\"full\"}"
+      },
+      "steps": [
+        {
+          "click": "#motion-less",
+          "label": "butonul Less"
+        },
+        {
+          "open": "index.html"
+        },
+        {
+          "exists": "html.light.less-motion",
+          "label": "clasele light și less-motion pe <html>"
+        }
+      ]
+    },
+    {
+      "name": "Uitarea setărilor aduce înapoi mișcarea full",
+      "page": "settings.html",
+      "storage": {
+        "settings": "{\"theme\":\"dark\",\"motion\":\"less\"}"
+      },
+      "steps": [
+        {
+          "click": "#reset-settings",
+          "label": "butonul #reset-settings"
+        },
+        {
+          "text": "#current-motion",
+          "equals": "Motion: full",
+          "label": "paragraful #current-motion"
+        },
+        {
+          "attr": "#motion-full",
+          "name": "aria-pressed",
+          "equals": "true",
+          "label": "butonul Full (#motion-full)"
+        },
+        {
+          "count": "html.less-motion",
+          "equals": 0,
+          "label": "clasa less-motion pe <html>"
+        }
+      ]
+    },
+    {
+      "name": "Setări aduse cu mai puțină mișcare",
+      "page": "settings.html",
+      "steps": [
+        {
+          "fill": "#import",
+          "text": "{\"theme\":\"dark\",\"motion\":\"less\"}",
+          "label": "căsuța #import"
+        },
+        {
+          "click": "#import-button",
+          "label": "butonul #import-button"
+        },
+        {
+          "attr": "#motion-less",
+          "name": "aria-pressed",
+          "equals": "true",
+          "label": "butonul Less (#motion-less)"
+        },
+        {
+          "exists": "html.less-motion",
+          "label": "clasa less-motion pe <html>"
+        }
+      ]
+    }
+  ]
+}
