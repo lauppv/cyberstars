@@ -851,6 +851,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'promise-all': 'Două răspunsuri deodată',
     'loading-state': 'Ocupată, apoi gata',
     'response-ok': 'Când răspunsul e o eroare',
+    'try-catch': 'try și catch',
+    'throw-error': 'Arunci o eroare',
+    finally: 'Orice s-ar întâmpla: finally',
+    'try-again-button': 'Încearcă din nou',
+    'object-destructuring': 'Desfaci un obiect',
   },
 };
 
