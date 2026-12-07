@@ -531,6 +531,11 @@
       "text": "Să adaugi oameni la un proiect software întârziat îl întârzie și mai mult.",
       "author": "Fred Brooks",
       "context": "The Mythical Man-Month, 1975"
+    },
+    {
+      "text": "Există două feluri de a construi un design de software: unul este să-l faci atât de simplu încât evident nu are defecte, iar celălalt este să-l faci atât de complicat încât nu are defecte evidente.",
+      "author": "Tony Hoare",
+      "context": "1980, prelegerea pentru Premiul Turing"
     }
   ],
   "timeline": [
