@@ -1,0 +1,15 @@
+{
+  "cases": [
+    {
+      "name": "Sub titlu urmează două paragrafe scrise de tine",
+      "visible": true,
+      "steps": [
+        {
+          "count": "h1 ~ p:not(:empty)",
+          "atLeast": 2,
+          "label": "paragrafe (<p>) cu cuvinte, sub titlu"
+        }
+      ]
+    }
+  ]
+}

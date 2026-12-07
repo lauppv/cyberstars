@@ -506,6 +506,13 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'course-order': 'Medium · O ordine pentru cursuri',
     'signal-time': 'Hard · În cât timp ajunge semnalul la toate turnurile',
   },
+  'web-dev': {
+    'first-page': 'Primul tău tag',
+    paragraphs: 'Paragrafe',
+    'page-frame': 'Scheletul paginii',
+    'page-title': 'Titlul din tab',
+    'attributes-and-lang': 'Atribute și lang',
+  },
 };
 
 // The names of a course's parts in Romanian, by course and part key, the same
