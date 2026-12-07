@@ -1,0 +1,27 @@
+{
+  "cases": [
+    {
+      "name": "Consola arată echipajul dinainte să acosteze nava",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "Crew on board: 4"
+        }
+      ]
+    },
+    {
+      "name": "Iar după, încă doi",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "Crew on board: 6"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

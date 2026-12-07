@@ -585,6 +585,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'js-comments': 'Comentarii în JavaScript',
     defer: 'Când rulează un script',
     'let-and-const': 'const',
+    let: 'let',
+    names: 'Nume bune',
+    'strings-and-template-literals': 'Stringuri',
+    'template-literals': 'Template literals',
+    'string-length-and-case': 'Lungime și majuscule',
   },
 };
 
