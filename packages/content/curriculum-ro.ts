@@ -728,6 +728,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'flex-direction': 'Direcția flex',
     'justify-content': 'Unde stau elementele pe rând',
     'align-items': 'Sus, jos sau la mijloc',
+    gap: 'Spațiu între elemente',
+    'flex-wrap': 'Un rând nou când nu mai e loc',
+    'flex-grow': 'Crește în spațiul rămas',
+    'flex-basis': 'Mărimea de pornire',
+    'flex-shrink': 'Cine cedează spațiu',
   },
 };
 
