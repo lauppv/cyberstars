@@ -172,6 +172,8 @@ Open to everyone since 2026-11-15, in English only.
 
 ### Forum
 
+While the forum is switched off (`OFF_FEATURES` in `packages/shared/features.ts`), every route here answers 404.
+
 | Method | Endpoint                              | Auth  | Description             |
 | ------ | ------------------------------------- | ----- | ----------------------- |
 | GET    | `/api/forum/categories`               | Yes   | List categories         |
