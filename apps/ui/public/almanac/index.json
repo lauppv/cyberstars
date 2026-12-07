@@ -1015,7 +1015,7 @@
     "emoji": "🔵",
     "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
     "title": "Google's AI safety approach: responsible by design",
-    "excerpt": "Google published detailed model cards, red-team results, and safety evaluations for every Gemini release. Transparency as a competitive advantage.",
+    "excerpt": "Google publishes model cards, red-team results and safety evaluations for its Gemini releases, though not always on time. Transparency as a competitive advantage.",
     "author": "AI Desk",
     "readTime": "5 min"
   },
