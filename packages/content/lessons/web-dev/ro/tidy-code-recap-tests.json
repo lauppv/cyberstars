@@ -1,0 +1,221 @@
+{
+  "cases": [
+    {
+      "name": "Un raport trece prin api.js și se întoarce ca Report",
+      "visible": true,
+      "page": "tracker.html",
+      "fetch": {
+        "https://cyberstars.app/api/practice/starships": {
+          "body": "[{\"id\": 1, \"name\": \"Aurora\", \"class\": \"Cargo\", \"status\": \"Docked\", \"crew\": 4}, {\"id\": 2, \"name\": \"Comet Runner\", \"class\": \"Explorer\", \"status\": \"On the way\", \"crew\": 6}, {\"id\": 3, \"name\": \"Lunar Ferry\", \"class\": \"Shuttle\", \"status\": \"Boarding\", \"crew\": 2}, {\"id\": 4, \"name\": \"Red Horizon\", \"class\": \"Cargo\", \"status\": \"Leaving\", \"crew\": 5}, {\"id\": 5, \"name\": \"Silver Gull\", \"class\": \"Explorer\", \"status\": \"Docked\", \"crew\": 7}]"
+        },
+        "https://cyberstars.app/api/practice/crew": {
+          "body": "[{\"id\": 1, \"name\": \"Vega\", \"role\": \"Commander\"}, {\"id\": 2, \"name\": \"Orion\", \"role\": \"Pilot\"}, {\"id\": 3, \"name\": \"Lyra\", \"role\": \"Engineer\"}, {\"id\": 4, \"name\": \"Altair\", \"role\": \"Doctor\"}, {\"id\": 5, \"name\": \"Nova\", \"role\": \"Navigator\"}, {\"id\": 6, \"name\": \"Rigel\", \"role\": \"Scientist\"}]"
+        },
+        "POST https://cyberstars.app/api/practice/starships": {
+          "status": 201,
+          "body": "{\"id\": 6, \"name\": \"Comet Runner\", \"class\": \"Explorer\", \"status\": \"Reported\", \"crew\": 0}"
+        }
+      },
+      "steps": [
+        {
+          "fill": "#sighting-name",
+          "text": "Comet Runner",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "select": "#sighting-class",
+          "option": "Explorer",
+          "label": "lista de clase"
+        },
+        {
+          "click": "#sighting-form button",
+          "label": "butonul formularului"
+        },
+        {
+          "requested": "https://cyberstars.app/api/practice/starships",
+          "method": "POST",
+          "json": {
+            "name": "Comet Runner",
+            "class": "Explorer"
+          }
+        },
+        {
+          "text": "#reports > li.report .report-name",
+          "equals": "Comet Runner",
+          "label": "numele raportului"
+        },
+        {
+          "text": "#reports > li.report .report-class",
+          "equals": "Explorer",
+          "label": "clasa raportului"
+        },
+        {
+          "attr": "#reports > li.report",
+          "name": "title",
+          "equals": "Report 6",
+          "label": "raportul"
+        },
+        {
+          "value": "#sighting-name",
+          "empty": true,
+          "label": "căsuța pentru nume, după raport"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Trackerul trimite rapoarte cu reportShip din api.js",
+      "visible": true,
+      "page": "tracker.html",
+      "files": {
+        "api.js": "export const SHIPS_URL = \"https://fake.test/starships\";\nexport const CREW_URL = \"https://fake.test/crew\";\n\nexport async function getJson(url) {\n  return url === SHIPS_URL ? [{\"id\": 1, \"name\": \"Aurora\", \"class\": \"Cargo\", \"status\": \"Docked\", \"crew\": 4}, {\"id\": 2, \"name\": \"Comet Runner\", \"class\": \"Explorer\", \"status\": \"On the way\", \"crew\": 6}, {\"id\": 3, \"name\": \"Lunar Ferry\", \"class\": \"Shuttle\", \"status\": \"Boarding\", \"crew\": 2}, {\"id\": 4, \"name\": \"Red Horizon\", \"class\": \"Cargo\", \"status\": \"Leaving\", \"crew\": 5}, {\"id\": 5, \"name\": \"Silver Gull\", \"class\": \"Explorer\", \"status\": \"Docked\", \"crew\": 7}] : [{\"id\": 1, \"name\": \"Vega\", \"role\": \"Commander\"}, {\"id\": 2, \"name\": \"Orion\", \"role\": \"Pilot\"}, {\"id\": 3, \"name\": \"Lyra\", \"role\": \"Engineer\"}, {\"id\": 4, \"name\": \"Altair\", \"role\": \"Doctor\"}, {\"id\": 5, \"name\": \"Nova\", \"role\": \"Navigator\"}, {\"id\": 6, \"name\": \"Rigel\", \"role\": \"Scientist\"}];\n}\n\nexport async function reportShip(name, kind) {\n  return { id: 77, name: \"Sent by the test: \" + name, class: kind, status: \"Reported\", crew: 0 };\n}\n"
+      },
+      "steps": [
+        {
+          "fill": "#sighting-name",
+          "text": "Aurora",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "click": "#sighting-form button",
+          "label": "butonul formularului"
+        },
+        {
+          "text": "#reports > li.report .report-name",
+          "equals": "Sent by the test: Aurora",
+          "label": "numele raportului, cu un api.js al testului"
+        },
+        {
+          "attr": "#reports > li.report",
+          "name": "title",
+          "equals": "Report 77",
+          "label": "raportul, cu un api.js al testului"
+        }
+      ]
+    },
+    {
+      "name": "Trackerul își face rapoartele cu report.js",
+      "visible": true,
+      "page": "tracker.html",
+      "fetch": {
+        "https://cyberstars.app/api/practice/starships": {
+          "body": "[{\"id\": 1, \"name\": \"Aurora\", \"class\": \"Cargo\", \"status\": \"Docked\", \"crew\": 4}, {\"id\": 2, \"name\": \"Comet Runner\", \"class\": \"Explorer\", \"status\": \"On the way\", \"crew\": 6}, {\"id\": 3, \"name\": \"Lunar Ferry\", \"class\": \"Shuttle\", \"status\": \"Boarding\", \"crew\": 2}, {\"id\": 4, \"name\": \"Red Horizon\", \"class\": \"Cargo\", \"status\": \"Leaving\", \"crew\": 5}, {\"id\": 5, \"name\": \"Silver Gull\", \"class\": \"Explorer\", \"status\": \"Docked\", \"crew\": 7}]"
+        },
+        "https://cyberstars.app/api/practice/crew": {
+          "body": "[{\"id\": 1, \"name\": \"Vega\", \"role\": \"Commander\"}, {\"id\": 2, \"name\": \"Orion\", \"role\": \"Pilot\"}, {\"id\": 3, \"name\": \"Lyra\", \"role\": \"Engineer\"}, {\"id\": 4, \"name\": \"Altair\", \"role\": \"Doctor\"}, {\"id\": 5, \"name\": \"Nova\", \"role\": \"Navigator\"}, {\"id\": 6, \"name\": \"Rigel\", \"role\": \"Scientist\"}]"
+        },
+        "POST https://cyberstars.app/api/practice/starships": {
+          "status": 201,
+          "body": "{\"id\": 6, \"name\": \"Lunar Ferry\", \"class\": \"Shuttle\", \"status\": \"Reported\", \"crew\": 0}"
+        }
+      },
+      "files": {
+        "report.js": "export default class Report {\n  constructor({ name }) {\n    this.name = name;\n  }\n\n  toItem() {\n    const item = document.createElement(\"li\");\n    item.className = \"report\";\n    item.innerHTML = '<span class=\"report-name\"></span>';\n    item.querySelector(\".report-name\").textContent = \"Made by the test: \" + this.name;\n    return item;\n  }\n}\n"
+      },
+      "steps": [
+        {
+          "fill": "#sighting-name",
+          "text": "Lunar Ferry",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "click": "#sighting-form button",
+          "label": "butonul formularului"
+        },
+        {
+          "text": "#reports > li.report .report-name",
+          "equals": "Made by the test: Lunar Ferry",
+          "label": "raportul, cu un report.js al testului"
+        }
+      ]
+    },
+    {
+      "name": "Report e o clasă",
+      "page": "tracker.html",
+      "fetch": {
+        "https://cyberstars.app/api/practice/starships": {
+          "body": "[{\"id\": 1, \"name\": \"Aurora\", \"class\": \"Cargo\", \"status\": \"Docked\", \"crew\": 4}, {\"id\": 2, \"name\": \"Comet Runner\", \"class\": \"Explorer\", \"status\": \"On the way\", \"crew\": 6}, {\"id\": 3, \"name\": \"Lunar Ferry\", \"class\": \"Shuttle\", \"status\": \"Boarding\", \"crew\": 2}, {\"id\": 4, \"name\": \"Red Horizon\", \"class\": \"Cargo\", \"status\": \"Leaving\", \"crew\": 5}, {\"id\": 5, \"name\": \"Silver Gull\", \"class\": \"Explorer\", \"status\": \"Docked\", \"crew\": 7}]"
+        },
+        "https://cyberstars.app/api/practice/crew": {
+          "body": "[{\"id\": 1, \"name\": \"Vega\", \"role\": \"Commander\"}, {\"id\": 2, \"name\": \"Orion\", \"role\": \"Pilot\"}, {\"id\": 3, \"name\": \"Lyra\", \"role\": \"Engineer\"}, {\"id\": 4, \"name\": \"Altair\", \"role\": \"Doctor\"}, {\"id\": 5, \"name\": \"Nova\", \"role\": \"Navigator\"}, {\"id\": 6, \"name\": \"Rigel\", \"role\": \"Scientist\"}]"
+        }
+      },
+      "files": {
+        "menu.js": "document.addEventListener(\"DOMContentLoaded\", () => {\nimport(\"./report.js\").then((m) => {\n  const report = new m.default({ id: 9, name: \"Night Owl\", class: \"Explorer\", status: \"Reported\", crew: 0 });\n  const item = report.toItem();\n  console.log(\"test: \" + (String(m.default).startsWith(\"class\") ? \"a class\" : \"not a class\") + \", \" + report.name + \", \" + report.kind + \", \" + item.querySelector(\".report-name\").textContent);\n});\n});\n"
+      },
+      "steps": [
+        {
+          "logged": "test: a class, Night Owl, Explorer, Night Owl"
+        }
+      ]
+    },
+    {
+      "name": "Un raport care dă greș spune de ce",
+      "page": "tracker.html",
+      "fetch": {
+        "https://cyberstars.app/api/practice/starships": {
+          "body": "[{\"id\": 1, \"name\": \"Aurora\", \"class\": \"Cargo\", \"status\": \"Docked\", \"crew\": 4}, {\"id\": 2, \"name\": \"Comet Runner\", \"class\": \"Explorer\", \"status\": \"On the way\", \"crew\": 6}, {\"id\": 3, \"name\": \"Lunar Ferry\", \"class\": \"Shuttle\", \"status\": \"Boarding\", \"crew\": 2}, {\"id\": 4, \"name\": \"Red Horizon\", \"class\": \"Cargo\", \"status\": \"Leaving\", \"crew\": 5}, {\"id\": 5, \"name\": \"Silver Gull\", \"class\": \"Explorer\", \"status\": \"Docked\", \"crew\": 7}]"
+        },
+        "https://cyberstars.app/api/practice/crew": {
+          "body": "[{\"id\": 1, \"name\": \"Vega\", \"role\": \"Commander\"}, {\"id\": 2, \"name\": \"Orion\", \"role\": \"Pilot\"}, {\"id\": 3, \"name\": \"Lyra\", \"role\": \"Engineer\"}, {\"id\": 4, \"name\": \"Altair\", \"role\": \"Doctor\"}, {\"id\": 5, \"name\": \"Nova\", \"role\": \"Navigator\"}, {\"id\": 6, \"name\": \"Rigel\", \"role\": \"Scientist\"}]"
+        },
+        "POST https://cyberstars.app/api/practice/starships": {
+          "status": 400,
+          "body": "{}"
+        }
+      },
+      "steps": [
+        {
+          "fill": "#sighting-name",
+          "text": "Comet",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "click": "#sighting-form button",
+          "label": "butonul formularului"
+        },
+        {
+          "text": "#report-status",
+          "label": "paragraful #report-status",
+          "equals": "Couldn't report the starship: The tracker answered 400"
+        },
+        {
+          "count": "#reports > li.report",
+          "equals": 0,
+          "label": "rapoartele"
+        }
+      ]
+    },
+    {
+      "name": "Restul trackerului merge ca înainte",
+      "page": "tracker.html",
+      "fetch": {
+        "https://cyberstars.app/api/practice/starships": {
+          "body": "[{\"id\": 1, \"name\": \"Aurora\", \"class\": \"Cargo\", \"status\": \"Docked\", \"crew\": 4}, {\"id\": 2, \"name\": \"Comet Runner\", \"class\": \"Explorer\", \"status\": \"On the way\", \"crew\": 6}, {\"id\": 3, \"name\": \"Lunar Ferry\", \"class\": \"Shuttle\", \"status\": \"Boarding\", \"crew\": 2}, {\"id\": 4, \"name\": \"Red Horizon\", \"class\": \"Cargo\", \"status\": \"Leaving\", \"crew\": 5}, {\"id\": 5, \"name\": \"Silver Gull\", \"class\": \"Explorer\", \"status\": \"Docked\", \"crew\": 7}]"
+        },
+        "https://cyberstars.app/api/practice/crew": {
+          "body": "[{\"id\": 1, \"name\": \"Vega\", \"role\": \"Commander\"}, {\"id\": 2, \"name\": \"Orion\", \"role\": \"Pilot\"}, {\"id\": 3, \"name\": \"Lyra\", \"role\": \"Engineer\"}, {\"id\": 4, \"name\": \"Altair\", \"role\": \"Doctor\"}, {\"id\": 5, \"name\": \"Nova\", \"role\": \"Navigator\"}, {\"id\": 6, \"name\": \"Rigel\", \"role\": \"Scientist\"}]"
+        }
+      },
+      "steps": [
+        {
+          "count": "#ships > li.ship",
+          "equals": 5,
+          "label": "cardurile de nave"
+        },
+        {
+          "text": "#crew > li.in-charge",
+          "equals": "★ Vega, Commander",
+          "label": "omul care conduce"
+        },
+        {
+          "text": "#crew-total",
+          "label": "paragraful #crew-total",
+          "equals": "People on all starships: 24"
+        }
+      ]
+    }
+  ]
+}

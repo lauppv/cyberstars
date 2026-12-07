@@ -876,6 +876,12 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     super: 'Ce face deja prima clasă',
     getters: 'O valoare calculată când e citită',
     setters: 'O valoare verificată când e scrisă',
+    'private-fields': 'O valoare pe care doar clasa o poate atinge',
+    'debugger-breakpoints': 'Te oprești pe un rând',
+    'step-through': 'Pas cu pas',
+    'debugger-keyword': 'Un breakpoint în cod',
+    'tidy-code-recap': 'Recapitulare',
+    'text-adventure-project': 'Proiect: Pierdut pe stație',
   },
 };
 
