@@ -20,6 +20,7 @@ vi.mock('../components/layout/Topbar', () => ({
 }));
 vi.mock('../services/userService', () => ({ getPublicProfile: vi.fn() }));
 vi.mock('../services/connectionsService', () => ({ sendRequest: vi.fn() }));
+vi.mock('../services/adminService', () => ({ updateUserRole: vi.fn() }));
 vi.mock('../context/CurriculumContext', () => ({
   useCurriculum: () => ({
     courses: [
@@ -51,6 +52,8 @@ const userService = await import('../services/userService');
 const mockGetPublicProfile = vi.mocked(userService.getPublicProfile);
 const connectionsService = await import('../services/connectionsService');
 const mockSendRequest = vi.mocked(connectionsService.sendRequest);
+const adminService = await import('../services/adminService');
+const mockUpdateUserRole = vi.mocked(adminService.updateUserRole);
 
 const loggedIn = () =>
   mockUseAuth.mockReturnValue({
@@ -101,6 +104,7 @@ const fullProfile: PublicProfile = {
   connectionRelation: 'none',
   blockedByMe: false,
   staff: false,
+  role: 'USER',
 };
 
 function renderPage() {
@@ -235,6 +239,63 @@ describe('PublicProfilePage', () => {
     renderPage();
     await screen.findByText('Send message');
     expect(screen.queryByRole('button', { name: 'Block' })).toBeNull();
+  });
+
+  it('lets an admin make a student a moderator', async () => {
+    mockUseAuth.mockReturnValue({
+      user: { id: 1, role: 'ADMIN' },
+      isLoading: false,
+    } as unknown as ReturnType<typeof useAuth>);
+    mockUpdateUserRole.mockResolvedValue({ ok: true });
+    renderPage();
+    await screen.findByRole('group', { name: 'Role' });
+    expect(screen.queryByRole('button', { name: 'Admin' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Moderator' }));
+    await waitFor(() => expect(mockUpdateUserRole).toHaveBeenCalledWith(7, 'MODERATOR'));
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Moderator' }).getAttribute('aria-pressed')).toBe(
+        'true',
+      ),
+    );
+  });
+
+  it('offers the admin role only to the founder', async () => {
+    mockUseAuth.mockReturnValue({
+      user: { id: 1, role: 'FOUNDER' },
+      isLoading: false,
+    } as unknown as ReturnType<typeof useAuth>);
+    renderPage();
+    await screen.findByRole('group', { name: 'Role' });
+    expect(screen.getByRole('button', { name: 'Admin' })).toBeDefined();
+  });
+
+  it('reports a failed role change', async () => {
+    mockUseAuth.mockReturnValue({
+      user: { id: 1, role: 'ADMIN' },
+      isLoading: false,
+    } as unknown as ReturnType<typeof useAuth>);
+    mockUpdateUserRole.mockRejectedValue(new Error('Only the founder can manage admins'));
+    renderPage();
+    await screen.findByRole('group', { name: 'Role' });
+    fireEvent.click(screen.getByRole('button', { name: 'Moderator' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Only the founder can manage admins',
+    );
+  });
+
+  it('shows no role control to a student, nor on your own profile', async () => {
+    const { unmount } = renderPage();
+    await screen.findByText('Nova');
+    expect(screen.queryByRole('group', { name: 'Role' })).toBeNull();
+    unmount();
+    mockUseAuth.mockReturnValue({
+      user: { id: 7, role: 'ADMIN' },
+      isLoading: false,
+    } as unknown as ReturnType<typeof useAuth>);
+    mockGetPublicProfile.mockResolvedValue({ ...fullProfile, isSelf: true, role: 'ADMIN' });
+    renderPage();
+    await screen.findByText('Nova');
+    expect(screen.queryByRole('group', { name: 'Role' })).toBeNull();
   });
 
   it('shows the not-found message on a 404', async () => {

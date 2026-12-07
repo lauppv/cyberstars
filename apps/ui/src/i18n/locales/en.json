@@ -1539,6 +1539,7 @@
     }
   },
   "publicProfile": {
+    "role": "Role",
     "notFound": "This explorer could not be found.",
     "error": "Could not load this profile.",
     "rank": "Rank #{{n}}",
