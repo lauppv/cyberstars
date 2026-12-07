@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "name": "O parte Duty Board are id-ul duty",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "exists": "h2#duty",
+          "label": "un titlu de parte cu id-ul duty (<h2 id=\"duty\">)"
+        }
+      ]
+    },
+    {
+      "name": "Sarcinile sunt numerotate, chiar sub titlu",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "count": "#duty + ol > li",
+          "atLeast": 3,
+          "label": "sarcini într-o listă numerotată chiar sub el"
+        }
+      ]
+    },
+    {
+      "name": "O sarcină are în ea lista celor care lucrează la ea",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "count": "#duty + ol > li > ul > li, #duty + ol > li > ol > li",
+          "atLeast": 2,
+          "label": "membri ai echipajului în lista dintr-o sarcină"
+        }
+      ]
+    },
+    {
+      "name": "Un link de sub titlu sare la tabla cu sarcini",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "exists": "p:not(h2 ~ p) a[href=\"#duty\"]",
+          "label": "un link spre #duty deasupra primei părți"
+        }
+      ]
+    }
+  ]
+}

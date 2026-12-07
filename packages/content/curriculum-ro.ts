@@ -555,6 +555,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     nav: 'Un meniu',
     lists: 'Liste',
     'ordered-lists': 'Liste numerotate',
+    'nested-lists': 'Liste în liste',
+    'div-and-span': 'div',
+    span: 'span',
+    'crew-html-recap': 'Recapitulare HTML',
+    'box-model': 'Orice element e o cutie',
   },
 };
 

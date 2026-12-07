@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "name": "Partea Decks are o listă de punți",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "exists": "h2 + ul.decks",
+          "label": "o listă cu clasa decks chiar sub un titlu de parte"
+        },
+        {
+          "count": ".decks > li",
+          "atLeast": 3,
+          "label": "punți"
+        }
+      ]
+    },
+    {
+      "name": "Fiecare punte își are încăperile într-o listă din ea",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "count": ".decks > li:has(> :is(ul, ol) > li + li)",
+          "atLeast": 3,
+          "label": "punți cu cel puțin două încăperi într-o listă din ele"
+        },
+        {
+          "count": ".decks > ul, .decks > ol",
+          "equals": 0,
+          "label": "liste puse între punți"
+        }
+      ]
+    }
+  ]
+}
