@@ -886,6 +886,17 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
 };
 
 // The names of a course's parts in Romanian, by course and part key, the same
-// way: every part has one (curriculum-ro.test.ts), but a web course's, English
-// only until it is translated.
-export const partTitlesRo: Record<string, Record<string, string>> = {};
+// way: every part has one (curriculum-ro.test.ts).
+export const partTitlesRo: Record<string, Record<string, string>> = {
+  'web-dev': {
+    'station-home': 'Pagina stației',
+    'crew-directory': 'Lista echipajului',
+    'flight-schedule': 'Orarul zborurilor',
+    'boarding-form': 'Formularul de îmbarcare',
+    'station-wiki': 'Wiki-ul stației',
+    'mission-dashboard': 'Pagina de bord a misiunii',
+    'settings-and-themes': 'Setări și teme',
+    'starship-tracker': 'Trackerul de nave',
+    'tidy-code': 'Cod ordonat',
+  },
+};
