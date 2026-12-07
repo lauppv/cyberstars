@@ -1,7 +1,31 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { OFF_FEATURES } from '@cyberstars/shared/features';
 import { agent, createAuthenticatedAgent } from './helpers.js';
 
+describe('Forum switched off', () => {
+  it('answers 404 on every forum route, to a guest and a student alike', async () => {
+    expect(OFF_FEATURES.forum).toBe(true);
+    await agent().get('/api/forum/categories').expect(404);
+    const { agent: a } = await createAuthenticatedAgent();
+    await a.get('/api/forum/categories').expect(404);
+    await a.get('/api/forum/threads/1').expect(404);
+    await a
+      .post('/api/forum/threads')
+      .send({ categorySlug: 'help-python', title: 'Hello there', content: 'Hi.' })
+      .expect(404);
+  });
+});
+
+// The forum's own flows, with the forum switched on as it will be again
 describe('Forum flow', () => {
+  const wasOff = OFF_FEATURES.forum;
+  beforeAll(() => {
+    OFF_FEATURES.forum = false;
+  });
+  afterAll(() => {
+    OFF_FEATURES.forum = wasOff;
+  });
+
   it('refuses to show the forum to a guest', async () => {
     await agent().get('/api/forum/categories').expect(401);
   });
