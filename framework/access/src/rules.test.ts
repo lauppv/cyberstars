@@ -37,4 +37,21 @@ describe('featureRule', () => {
     preview.reports = false;
     expect(canAccessFeature('reports', undefined, true)).toBe(true);
   });
+
+  it('closes a feature switched off to everyone, admins and development included', () => {
+    const off: Partial<Record<'reports' | 'search', boolean>> = { search: true };
+    const canAccessFeature = featureRule<'reports' | 'search', Role>({
+      preview: { reports: true, search: false },
+      off,
+      isAdmin: (role) => role === 'staff',
+    });
+    for (const isProd of [true, false]) {
+      expect(canAccessFeature('search', 'staff', isProd)).toBe(false);
+      expect(canAccessFeature('search', 'member', isProd)).toBe(false);
+      expect(canAccessFeature('search', undefined, isProd)).toBe(false);
+    }
+    expect(canAccessFeature('reports', 'staff', true)).toBe(true);
+    off.search = false;
+    expect(canAccessFeature('search', undefined, true)).toBe(true);
+  });
 });
