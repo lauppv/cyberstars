@@ -1,0 +1,92 @@
+{
+  "cases": [
+    {
+      "name": "Miercuri, 14 mai 2031, la 9:30 dimineața",
+      "visible": true,
+      "page": "dashboard.html",
+      "clock": "2031-05-14T09:30:00",
+      "steps": [
+        {
+          "order": ["#greeting", "#today-date", "#last-update", "#crew-count"],
+          "label": "salutul, data, ultima actualizare, apoi cardurile"
+        },
+        {
+          "text": "#today-date",
+          "equals": "Wednesday, May 14, 2031",
+          "label": "data (#today-date)"
+        },
+        {
+          "text": "#last-update",
+          "equals": "Last update: 9:30 AM",
+          "label": "paragraful #last-update"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Duminică, 1 iunie 2031, la 21:05",
+      "visible": true,
+      "page": "dashboard.html",
+      "clock": "2031-06-01T21:05:00",
+      "steps": [
+        {
+          "text": "#today-date",
+          "equals": "Sunday, June 1, 2031",
+          "label": "data (#today-date)"
+        },
+        {
+          "text": "#last-update",
+          "equals": "Last update: 9:05 PM",
+          "label": "paragraful #last-update"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "În ajunul Anului Nou, la prânz",
+      "visible": false,
+      "page": "dashboard.html",
+      "clock": "2031-12-31T12:00:00",
+      "steps": [
+        {
+          "text": "#today-date",
+          "equals": "Wednesday, December 31, 2031",
+          "label": "data (#today-date)"
+        },
+        {
+          "text": "#last-update",
+          "equals": "Last update: 12:00 PM",
+          "label": "paragraful #last-update"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Pe 3 martie 2032, imediat după miezul nopții",
+      "visible": false,
+      "page": "dashboard.html",
+      "clock": "2032-03-03T00:07:00",
+      "steps": [
+        {
+          "text": "#today-date",
+          "equals": "Wednesday, March 3, 2032",
+          "label": "data (#today-date)"
+        },
+        {
+          "text": "#last-update",
+          "equals": "Last update: 12:07 AM",
+          "label": "paragraful #last-update"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

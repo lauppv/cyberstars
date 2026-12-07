@@ -788,6 +788,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'for-in': 'Fiecare cheie a unui obiect',
     'object-keys-and-values': 'Chei și valori',
     'object-entries': 'Fiecare cheie cu valoarea ei',
+    dates: 'Date',
+    'date-text': 'O dată de citit',
+    'days-between': 'Zile între două date',
+    'set-timeout': 'O dată, puțin mai târziu',
+    'set-interval': 'Iar și iar',
   },
 };
 
