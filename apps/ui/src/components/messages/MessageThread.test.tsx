@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { act, render, screen, fireEvent, waitFor } from '@testing-library/react';
 import i18next from 'i18next';
 import type { ConversationDTO, MessageDTO } from '@cyberstars/shared/messages';
 import { ApiClientError } from '../../services/apiClient';
@@ -464,7 +464,7 @@ describe('MessageThread ⋮ menu (#615)', () => {
 describe('MessageThread reading place (#615)', () => {
   // jsdom scrolls nothing: the thread holds 1000px, shows 400 and sits where
   // the test scrolls it
-  function scrollable(pane: HTMLElement) {
+  async function scrollable(pane: HTMLElement) {
     let top = 600;
     Object.defineProperty(pane, 'scrollHeight', { configurable: true, get: () => 1000 });
     Object.defineProperty(pane, 'clientHeight', { configurable: true, get: () => 400 });
@@ -475,6 +475,9 @@ describe('MessageThread reading place (#615)', () => {
         top = Math.min(v, 600);
       },
     });
+    // the thread's first scroll to its newest message can land after the
+    // messages show on a slow runner: let it run before the test scrolls
+    await act(async () => {});
     return {
       scrollTo(v: number) {
         top = v;
@@ -491,7 +494,7 @@ describe('MessageThread reading place (#615)', () => {
     h.service.getHistory.mockResolvedValue({ messages: [newer, older], hasMore: false });
     renderThread();
     const pane = (await screen.findByText('first')).closest('.overflow-y-auto') as HTMLElement;
-    const scroll = scrollable(pane);
+    const scroll = await scrollable(pane);
     scroll.scrollTo(0);
 
     h.service.toggleReaction.mockResolvedValueOnce({
@@ -507,7 +510,7 @@ describe('MessageThread reading place (#615)', () => {
     h.service.getHistory.mockResolvedValue({ messages: [newer, older], hasMore: false });
     renderThread();
     const pane = (await screen.findByText('first')).closest('.overflow-y-auto') as HTMLElement;
-    const scroll = scrollable(pane);
+    const scroll = await scrollable(pane);
     scroll.scrollTo(0);
 
     h.service.sendMessage.mockResolvedValueOnce({ message: msg({ id: 101, content: 'third' }) });
@@ -521,7 +524,7 @@ describe('MessageThread reading place (#615)', () => {
     h.service.getHistory.mockResolvedValue({ messages: [newer, older], hasMore: false });
     renderThread();
     const pane = (await screen.findByText('first')).closest('.overflow-y-auto') as HTMLElement;
-    const scroll = scrollable(pane);
+    const scroll = await scrollable(pane);
     scroll.scrollTo(590);
 
     h.service.toggleReaction.mockResolvedValueOnce({
