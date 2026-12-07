@@ -738,6 +738,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'margin-auto': 'Un margin care împinge',
     'position-relative': 'Mută puțin un element',
     'position-absolute': 'Într-un colț',
+    'position-fixed': 'Fix în fereastră',
+    'position-sticky': 'Lipit sus',
+    'z-index': 'Cine e deasupra',
+    'wiki-css-recap': 'Recapitulare: CSS pentru wiki',
+    'arrow-functions': 'Funcții săgeată',
   },
 };
 
