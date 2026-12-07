@@ -1,0 +1,136 @@
+{
+  "cases": [
+    {
+      "name": "Într-o fereastră lată de 375 de pixeli, poza pătrată",
+      "visible": true,
+      "width": 375,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "shows": "main img[src*=\"earth\"]",
+          "file": "img/earth-square.jpg",
+          "label": "poza Pământului"
+        },
+        {
+          "loaded": "main img[src*=\"earth\"]",
+          "label": "poza Pământului"
+        },
+        {
+          "fits": true
+        }
+      ]
+    },
+    {
+      "name": "Într-o fereastră lată de 1280 de pixeli, poza lată",
+      "visible": true,
+      "width": 1280,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "shows": "main img[src*=\"earth\"]",
+          "file": "img/earth-large.jpg",
+          "label": "poza Pământului"
+        },
+        {
+          "loaded": "main img[src*=\"earth\"]",
+          "label": "poza Pământului"
+        },
+        {
+          "fits": true
+        }
+      ]
+    },
+    {
+      "name": "Poza își păstrează textul, legenda și lățimea",
+      "visible": true,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "exists": "main img[src*=\"earth\"][alt]:not([alt=\"\"])",
+          "label": "poza Pământului cu un text pentru cei care n-o pot vedea (alt)"
+        },
+        {
+          "text": "main figure:has(img[src*=\"earth\"]) > figcaption",
+          "nonEmpty": true,
+          "label": "legenda pozei (<figcaption> în figura ei)"
+        },
+        {
+          "fills": "main img[src*=\"earth\"]",
+          "label": "poza Pământului"
+        }
+      ]
+    },
+    {
+      "name": "Într-o fereastră lată de 600 de pixeli, poza pătrată",
+      "visible": false,
+      "width": 600,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "shows": "main img[src*=\"earth\"]",
+          "file": "img/earth-square.jpg",
+          "label": "poza Pământului"
+        },
+        {
+          "loaded": "main img[src*=\"earth\"]",
+          "label": "poza Pământului"
+        },
+        {
+          "fits": true
+        }
+      ]
+    },
+    {
+      "name": "Într-o fereastră lată de 640 de pixeli, poza lată",
+      "visible": false,
+      "width": 640,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "shows": "main img[src*=\"earth\"]",
+          "file": "img/earth-small.jpg",
+          "label": "poza Pământului"
+        },
+        {
+          "loaded": "main img[src*=\"earth\"]",
+          "label": "poza Pământului"
+        },
+        {
+          "fits": true
+        }
+      ]
+    },
+    {
+      "name": "Într-o fereastră lată de 800 de pixeli, poza lată",
+      "visible": false,
+      "width": 800,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "shows": "main img[src*=\"earth\"]",
+          "file": "img/earth-large.jpg",
+          "label": "poza Pământului"
+        },
+        {
+          "loaded": "main img[src*=\"earth\"]",
+          "label": "poza Pământului"
+        },
+        {
+          "fits": true
+        }
+      ]
+    }
+  ]
+}

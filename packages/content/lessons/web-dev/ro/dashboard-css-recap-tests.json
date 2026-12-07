@@ -1,0 +1,209 @@
+{
+  "cases": [
+    {
+      "name": "Pe un telefon, unul sub altul",
+      "visible": true,
+      "width": 375,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "exists": ".gallery > section:has(img[src$=\"station.svg\"]) h2",
+          "label": "partea stației, cu titlul ei, în .gallery"
+        },
+        {
+          "exists": ".gallery > section:has(img[src*=\"earth\"]) h2",
+          "label": "partea Pământului, cu titlul ei, în .gallery"
+        },
+        {
+          "layout": ".gallery > section:has(img[src$=\"station.svg\"]), .gallery > section:has(img[src*=\"earth\"])",
+          "arrange": "column",
+          "label": "partea stației și cea a Pământului"
+        },
+        {
+          "against": ".gallery > section:has(img[src*=\"earth\"])",
+          "in": ".gallery",
+          "side": "right",
+          "within": 1,
+          "inLabel": "the gallery (.gallery)",
+          "label": "partea Pământului"
+        },
+        {
+          "against": ".gallery > section:has(img[src$=\"station.svg\"])",
+          "in": ".gallery",
+          "side": "right",
+          "within": 1,
+          "inLabel": "the gallery (.gallery)",
+          "label": "partea stației"
+        },
+        {
+          "fits": true
+        },
+        {
+          "shows": ".gallery > section:has(img[src*=\"earth\"]) img",
+          "file": "img/earth-square.jpg",
+          "label": "poza Pământului"
+        }
+      ]
+    },
+    {
+      "name": "Într-o fereastră lată de 700 de pixeli, una lângă alta",
+      "visible": true,
+      "width": 700,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "exists": ".gallery > section:has(img[src$=\"station.svg\"]) h2",
+          "label": "partea stației, cu titlul ei, în .gallery"
+        },
+        {
+          "exists": ".gallery > section:has(img[src*=\"earth\"]) h2",
+          "label": "partea Pământului, cu titlul ei, în .gallery"
+        },
+        {
+          "layout": ".gallery > section:has(img[src$=\"station.svg\"]), .gallery > section:has(img[src*=\"earth\"])",
+          "arrange": "row",
+          "gap": 16,
+          "label": "partea stației și cea a Pământului"
+        },
+        {
+          "size": ".gallery > section:has(img[src$=\"station.svg\"])",
+          "minWidth": 300,
+          "label": "partea stației"
+        },
+        {
+          "size": ".gallery > section:has(img[src*=\"earth\"])",
+          "minWidth": 300,
+          "label": "partea Pământului"
+        },
+        {
+          "against": ".gallery > section:has(img[src$=\"station.svg\"])",
+          "in": ".gallery",
+          "side": "left",
+          "within": 1,
+          "inLabel": "the gallery (.gallery)",
+          "label": "partea stației"
+        },
+        {
+          "against": ".gallery > section:has(img[src*=\"earth\"])",
+          "in": ".gallery",
+          "side": "right",
+          "within": 1,
+          "inLabel": "the gallery (.gallery)",
+          "label": "partea Pământului"
+        },
+        {
+          "fits": true
+        }
+      ]
+    },
+    {
+      "name": "Pe un calculator, una lângă alta, cu poza stației la mijloc",
+      "visible": true,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "exists": ".gallery > section:has(img[src$=\"station.svg\"]) h2",
+          "label": "partea stației, cu titlul ei, în .gallery"
+        },
+        {
+          "exists": ".gallery > section:has(img[src*=\"earth\"]) h2",
+          "label": "partea Pământului, cu titlul ei, în .gallery"
+        },
+        {
+          "layout": ".gallery > section:has(img[src$=\"station.svg\"]), .gallery > section:has(img[src*=\"earth\"])",
+          "arrange": "row",
+          "gap": 16,
+          "label": "partea stației și cea a Pământului"
+        },
+        {
+          "size": ".gallery > section:has(img[src$=\"station.svg\"])",
+          "minWidth": 440,
+          "label": "partea stației"
+        },
+        {
+          "size": ".gallery > section:has(img[src*=\"earth\"])",
+          "minWidth": 440,
+          "label": "partea Pământului"
+        },
+        {
+          "against": ".gallery > section:has(img[src$=\"station.svg\"])",
+          "in": ".gallery",
+          "side": "left",
+          "within": 1,
+          "inLabel": "the gallery (.gallery)",
+          "label": "partea stației"
+        },
+        {
+          "against": ".gallery > section:has(img[src*=\"earth\"])",
+          "in": ".gallery",
+          "side": "right",
+          "within": 1,
+          "inLabel": "the gallery (.gallery)",
+          "label": "partea Pământului"
+        },
+        {
+          "fits": true
+        },
+        {
+          "centered": ".gallery > section:has(img[src$=\"station.svg\"]) img",
+          "label": "poza stației"
+        },
+        {
+          "centered": ".gallery > section:has(img[src$=\"station.svg\"]) figcaption",
+          "label": "legenda stației"
+        },
+        {
+          "fills": ".gallery > section:has(img[src*=\"earth\"]) img",
+          "label": "poza Pământului"
+        }
+      ]
+    },
+    {
+      "name": "Într-o fereastră lată de 640 de pixeli",
+      "width": 640,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "exists": ".gallery > section:has(img[src$=\"station.svg\"]) h2",
+          "label": "partea stației, cu titlul ei, în .gallery"
+        },
+        {
+          "exists": ".gallery > section:has(img[src*=\"earth\"]) h2",
+          "label": "partea Pământului, cu titlul ei, în .gallery"
+        },
+        {
+          "layout": ".gallery > section:has(img[src$=\"station.svg\"]), .gallery > section:has(img[src*=\"earth\"])",
+          "arrange": "column",
+          "label": "partea stației și cea a Pământului"
+        },
+        {
+          "against": ".gallery > section:has(img[src*=\"earth\"])",
+          "in": ".gallery",
+          "side": "right",
+          "within": 1,
+          "inLabel": "the gallery (.gallery)",
+          "label": "partea Pământului"
+        },
+        {
+          "against": ".gallery > section:has(img[src$=\"station.svg\"])",
+          "in": ".gallery",
+          "side": "right",
+          "within": 1,
+          "inLabel": "the gallery (.gallery)",
+          "label": "partea stației"
+        },
+        {
+          "fits": true
+        }
+      ]
+    }
+  ]
+}

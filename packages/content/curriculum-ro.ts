@@ -773,6 +773,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     breakpoints: 'Breakpoint-uri',
     'layout-by-width': 'O așezare pentru fiecare lățime',
     'mobile-first': 'Întâi telefonul',
+    srcset: 'O poză în mai multe mărimi',
+    'picture-element': 'Altă poză pentru alt ecran',
+    'dashboard-css-recap': 'Recapitulare: CSS pentru pagina de bord',
+    'array-includes': 'Caută într-un array',
+    'array-slice': 'O bucată dintr-un array',
   },
 };
 
