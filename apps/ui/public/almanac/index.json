@@ -1370,5 +1370,18 @@
     "author": "Mr. Noah",
     "authorEm": "🕵️",
     "readTime": "5 min"
+  },
+  {
+    "slug": "mecipt-1-the-computer-a-romanian-university-built-itself",
+    "cat": "history",
+    "tag": "HISTORY",
+    "year": "1961",
+    "emoji": "🇷🇴",
+    "grad": "linear-gradient(135deg,#1a3a2a,#2a7a4a)",
+    "title": "MECIPT-1: the computer a Romanian university built itself",
+    "excerpt": "In 1961, a small team at the Polytechnic Institute of Timișoara turned on a computer they had designed and built themselves. It was the first computer built at a Romanian university.",
+    "author": "Ms. Clara",
+    "authorEm": "🦄",
+    "readTime": "4 min"
   }
 ]
