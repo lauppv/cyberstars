@@ -45,11 +45,19 @@ describe('servePages', () => {
   });
 
   it('sends an app-only page the app, kept out of search results', async () => {
-    for (const address of ['/profile', '/forum/t/42', '/ro/settings', '/u/7']) {
+    for (const address of ['/profile', '/messages', '/ro/settings', '/u/7']) {
       const res = await request(app).get(address);
       expect(res.status, address).toBe(200);
       expect(res.text).toBe('landing');
       expect(res.headers['x-robots-tag']).toBe('noindex');
+    }
+  });
+
+  it("answers 404 for the forum's pages while it is switched off", async () => {
+    for (const address of ['/forum', '/forum/c/help-python', '/forum/t/42', '/ro/forum']) {
+      const res = await request(app).get(address);
+      expect(res.status, address).toBe(404);
+      expect(res.text).toBe('landing');
     }
   });
 
