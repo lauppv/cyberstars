@@ -1,0 +1,14 @@
+{
+  "slug": "the-morris-worm-the-night-the-young-internet-got-sick",
+  "cat": "security",
+  "tag": "SECURITY",
+  "year": "1988",
+  "emoji": "🐛",
+  "grad": "linear-gradient(135deg,#1a2a1a,#3a5a2a)",
+  "title": "The Morris worm: the night the young internet got sick",
+  "excerpt": "In November 1988, a student's program copied itself across the internet and slowed thousands of computers to a stop. One wrong number in its code made it much worse.",
+  "fullText": "On the evening of November 2, 1988, a program started copying itself from computer to computer across the internet. The internet was small then: about 60,000 computers, most of them at universities and research labs.\n\nThe program was written by Robert Tappan Morris, a 22-year-old student at Cornell University. To hide where it came from, he started it from a computer at MIT. He said later that he did not mean to cause damage.\n\nA program that spreads by itself, with no human help, is called a worm. The Morris worm got into computers in three ways: a test mode left on in the email program sendmail, a bug in a small program called finger that let it write past the end of its memory (a buffer overflow), and weak passwords that it simply guessed.\n\nThen came the mistake. If a computer said \"I already have the worm\", the worm still copied itself there one time in seven, so that nobody could stop it with a fake answer. That was far too often. Computers got the worm again and again, until they were so busy that they could not do anything else.\n\nIn about a day, around 6,000 computers were sick, by the guesses of the time. That was about one in ten. Teams at Berkeley and MIT stayed awake for nights to understand it and stop it.\n\nMorris was the first person found guilty under the US Computer Fraud and Abuse Act. He got three years of probation, 400 hours of community service and a fine of $10,050. Later he became a professor at MIT and one of the founders of Y Combinator, which helps young companies start.\n\nThe worm also changed how the internet protects itself. A few weeks later, the first team for computer emergencies, CERT, opened at Carnegie Mellon University. And many programmers learned to always check the size of what they write into memory.",
+  "author": "Mr. Noah",
+  "authorEm": "🕵️",
+  "readTime": "5 min"
+}
