@@ -688,6 +688,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'user-invalid': 'După ce încearcă vizitatorul',
     'checked-state': 'Variante bifate',
     'disabled-fields': 'Căsuțe dezactivate',
+    'accent-color': 'accent-color',
+    spacing: 'Spațiu',
+    hierarchy: 'Ierarhie',
+    'boarding-css-recap': 'Recapitulare CSS',
+    'field-value': 'Ce e într-o căsuță',
   },
 };
 
