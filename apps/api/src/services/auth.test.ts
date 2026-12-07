@@ -373,6 +373,7 @@ describe('the account answer', () => {
     interests: [],
     interestsAt: null,
     codeLanguage: null,
+    showEmoji: true,
   };
 
   it('is what GET /auth/me answers', async () => {
@@ -428,6 +429,11 @@ describe('the account answer', () => {
     expect(accountAnswer({ ...ada, codeLanguage: 'java' }).codeLanguage).toBe('java');
     expect(accountAnswer({ ...ada, codeLanguage: null }).codeLanguage).toBeNull();
     expect(accountAnswer({ ...ada, codeLanguage: 'cobol' }).codeLanguage).toBeNull();
+  });
+
+  it('says whether messages show emoticons as emoji', () => {
+    expect(accountAnswer(ada).showEmoji).toBe(true);
+    expect(accountAnswer({ ...ada, showEmoji: false }).showEmoji).toBe(false);
   });
 
   it('says whether the email is confirmed, and whether a link waits for it', () => {

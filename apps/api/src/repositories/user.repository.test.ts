@@ -138,6 +138,16 @@ describe('saveCodeLanguage', () => {
   });
 });
 
+describe('saveShowEmoji', () => {
+  it('stores whether messages show emoticons as emoji', async () => {
+    await repo.saveShowEmoji(1, false);
+    expect(mockPrisma.user.update).toHaveBeenCalledWith({
+      where: { id: 1 },
+      data: { showEmoji: false },
+    });
+  });
+});
+
 describe('create', () => {
   it('bootstraps the first account as ADMIN', async () => {
     const tx = {
