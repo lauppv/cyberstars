@@ -600,6 +600,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'numbers-from-the-page': 'Numere de pe pagină',
     arrays: 'Array-uri',
     'changing-arrays': 'Cum schimbi un array',
+    'query-selector-all': 'querySelectorAll',
+    'for-loops': 'Bucle for',
+    'loop-through-array': 'O buclă peste un array',
+    'building-a-string': 'Cum construiești un string',
+    'endless-loops': 'Bucle infinite',
   },
 };
 
