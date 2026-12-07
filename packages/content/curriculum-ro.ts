@@ -623,6 +623,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'table-sections-and-spans': 'Secțiunile unui tabel',
     'spanning-cells': 'Celule care se întind',
     'schedule-html-recap': 'Recapitulare HTML',
+    combinators: 'Combinatori',
+    'child-combinator': 'Doar copiii',
+    'sibling-combinators': 'Frați',
+    'table-borders': 'Bordurile unui tabel',
+    'attribute-selectors': 'Selectori de atribute',
   },
 };
 

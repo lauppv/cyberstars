@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "name": "Linkurile care deschid un tab nou sunt subliniate",
+      "visible": true,
+      "steps": [
+        {
+          "style": "a[target=\"_blank\"]",
+          "prop": "text-decoration-line",
+          "every": true,
+          "equals": "underline",
+          "label": "fiecare link care deschide un tab nou"
+        }
+      ]
+    },
+    {
+      "name": "Celelalte linkuri nu sunt",
+      "visible": true,
+      "steps": [
+        {
+          "style": "a:not([target=\"_blank\"])",
+          "prop": "text-decoration-line",
+          "every": true,
+          "equals": "none",
+          "label": "fiecare alt link"
+        }
+      ]
+    }
+  ]
+}
