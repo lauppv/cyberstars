@@ -485,6 +485,7 @@
     "emptyHint": "Termină o lecție ca să ocupi primul loc."
   },
   "messages": {
+    "showEmoji": "Arată emoticoanele ca emoji",
     "conversations": "Conversații",
     "searchPlaceholder": "Caută după nume",
     "searchNone": "Nu am găsit pe nimeni",

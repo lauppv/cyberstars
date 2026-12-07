@@ -6,12 +6,19 @@ vi.mock('./apiClient', async (actual) => ({
   api: mockApi,
 }));
 
-const { saveCodeLanguage, uploadAvatar } = await import('./profileService');
+const { saveCodeLanguage, saveShowEmoji, uploadAvatar } = await import('./profileService');
 
 describe('saveCodeLanguage', () => {
   it('puts the language picked on the account', async () => {
     await saveCodeLanguage('java');
     expect(mockApi.put).toHaveBeenCalledWith('/api/profile/code-language', { language: 'java' });
+  });
+});
+
+describe('saveShowEmoji', () => {
+  it('puts the choice on the account', async () => {
+    await saveShowEmoji(false);
+    expect(mockApi.put).toHaveBeenCalledWith('/api/profile/show-emoji', { showEmoji: false });
   });
 });
 

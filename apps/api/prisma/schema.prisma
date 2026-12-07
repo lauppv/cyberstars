@@ -127,6 +127,8 @@ model User {
   // The language picked last on a course taught in Python, Java and C, which
   // its lessons open in. NULL until one is picked, which opens Python.
   codeLanguage    String?   @map("code_language") @db.VarChar(10)
+  // Messages show :) and :D as emoji; off, as typed (#626)
+  showEmoji       Boolean   @default(true) @map("show_emoji")
 
   progress           UserLessonProgress[]
   savedCode          UserSavedCode[]

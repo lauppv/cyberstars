@@ -8,6 +8,7 @@ import { LoadingSpinner } from '../components/ui/LoadingSpinner';
 import { LoadError } from '../components/ui/LoadError';
 import { ConversationList } from '../components/messages/ConversationList';
 import { DraftThread, MessageThread } from '../components/messages/MessageThread';
+import { useShowEmoji } from '../hooks/useShowEmoji';
 import { canAccessFeature } from '@cyberstars/shared/features';
 import { MessageSquare } from 'lucide-react';
 import { EmptyState } from '../components/ui/EmptyState';
@@ -19,6 +20,7 @@ export function MessagesPage() {
   const { t } = useTranslation();
   const { user, isLoading: authLoading } = useAuth();
   const { conversations, loading, loadFailed, refresh, startWith } = useMessages();
+  const [showEmoji, setShowEmoji] = useShowEmoji();
   const canAccess = canAccessFeature('messaging', user?.role, import.meta.env.PROD);
 
   // Deep-link from a DM notification: /messages with { openConversationId }.
@@ -109,6 +111,7 @@ export function MessagesPage() {
                 conversations={conversations}
                 selectedId={selected?.id ?? null}
                 currentUserId={user.id}
+                showEmoji={showEmoji}
                 onSelect={select}
               />
             )}
@@ -121,6 +124,8 @@ export function MessagesPage() {
                 key={selected.id}
                 conversation={selected}
                 currentUserId={user.id}
+                showEmoji={showEmoji}
+                onShowEmoji={setShowEmoji}
                 onBack={() => select(null)}
               />
             ) : draft ? (
@@ -128,6 +133,8 @@ export function MessagesPage() {
                 key={`draft-${draft.id}`}
                 other={draft}
                 onSend={sendFirst}
+                showEmoji={showEmoji}
+                onShowEmoji={setShowEmoji}
                 onBack={() => select(null)}
               />
             ) : (
