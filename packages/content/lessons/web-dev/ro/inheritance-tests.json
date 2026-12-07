@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "name": "Fiecare celulă a tabelului zborurilor e într-un font monospace",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "style": "#flights td, #flights th",
+          "prop": "font-family",
+          "every": true,
+          "endsWith": "monospace",
+          "label": "fiecare celulă din #flights"
+        }
+      ]
+    },
+    {
+      "name": "Restul paginii își păstrează fontul",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "style": "h1 + p",
+          "prop": "font-family",
+          "endsWith": "sans-serif",
+          "label": "introducerea"
+        }
+      ]
+    }
+  ]
+}

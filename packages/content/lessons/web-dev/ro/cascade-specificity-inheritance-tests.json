@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "name": "Zborul anulat are clasa cancelled",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "text": "#flights tr.cancelled td.status",
+          "equals": "Cancelled",
+          "label": "starea rândului cu clasa cancelled"
+        }
+      ]
+    },
+    {
+      "name": "Celulele lui au o culoare pe care celelalte nu o au",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "differs": "#flights tr.cancelled td",
+          "from": "#flights tbody tr:not(.cancelled) td",
+          "props": ["color"],
+          "fromLabel": "the other flights' cells",
+          "label": "celulele zborului anulat"
+        }
+      ]
+    }
+  ]
+}

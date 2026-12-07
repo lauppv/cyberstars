@@ -633,6 +633,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'first-last-nth': 'Primul, ultimul, al n-lea',
     'pseudo-elements': 'Pseudo-elemente',
     'more-pseudo-elements': 'Mai multe pseudo-elemente',
+    'cascade-specificity-inheritance': 'Specificitate',
+    'order-wins': 'Ordinea câștigă',
+    inheritance: 'Moștenire',
+    important: '!important',
+    'backgrounds-and-gradients': 'Fundaluri',
   },
 };
 
