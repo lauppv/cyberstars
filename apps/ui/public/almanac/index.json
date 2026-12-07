@@ -906,8 +906,8 @@
     "year": "2024",
     "emoji": "🔵",
     "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
-    "title": "Gemini Flash: the fastest frontier model in the world",
-    "excerpt": "Google optimized Gemini for speed without sacrificing much quality. Flash processes requests 5x faster than Ultra, perfect for real-time applications.",
+    "title": "Gemini Flash: Google's model built for speed",
+    "excerpt": "Google built Gemini Flash to be fast and cheap while staying smart enough for most tasks, a good fit for real-time applications.",
     "author": "AI Desk",
     "readTime": "4 min"
   },
