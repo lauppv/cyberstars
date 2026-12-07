@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "name": "Pagina spune tema când se deschide",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "order": ["#theme-buttons", "#current-theme"],
+          "label": "butoanele de temă, apoi #current-theme"
+        },
+        {
+          "text": "#current-theme",
+          "equals": "Theme: system",
+          "label": "paragraful #current-theme"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Un click pe un buton de temă spune tema aceea",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "click": "#theme-dark",
+          "label": "butonul Dark"
+        },
+        {
+          "text": "#current-theme",
+          "equals": "Theme: dark",
+          "label": "paragraful #current-theme"
+        },
+        {
+          "click": "#theme-light",
+          "label": "butonul Light"
+        },
+        {
+          "text": "#current-theme",
+          "equals": "Theme: light",
+          "label": "paragraful #current-theme"
+        },
+        {
+          "click": "#theme-system",
+          "label": "butonul System"
+        },
+        {
+          "text": "#current-theme",
+          "equals": "Theme: system",
+          "label": "paragraful #current-theme"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Iar și iar",
+      "page": "settings.html",
+      "steps": [
+        {
+          "click": "#theme-light",
+          "label": "butonul Light"
+        },
+        {
+          "click": "#theme-light",
+          "label": "butonul Light"
+        },
+        {
+          "text": "#current-theme",
+          "equals": "Theme: light",
+          "label": "paragraful #current-theme"
+        },
+        {
+          "click": "#theme-dark",
+          "label": "butonul Dark"
+        },
+        {
+          "text": "#current-theme",
+          "equals": "Theme: dark",
+          "label": "paragraful #current-theme"
+        }
+      ]
+    }
+  ]
+}

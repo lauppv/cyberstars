@@ -813,6 +813,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'dark-mode': 'Modul întunecat',
     'reduced-motion': 'Mai puțină mișcare',
     'visually-hidden': 'Doar pentru cititoarele de ecran',
+    'settings-css-recap': 'Recapitulare CSS',
+    methods: 'O funcție într-un obiect',
+    'this-keyword': 'this',
+    'null-or-undefined': 'null și undefined',
+    'optional-chaining': 'Oprește-te la nimic: ?.',
   },
 };
 

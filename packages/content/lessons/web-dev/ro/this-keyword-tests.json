@@ -1,0 +1,116 @@
+{
+  "cases": [
+    {
+      "name": "Un click apasă tema pe care o alege, și doar pe ea",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "text": "#current-theme",
+          "equals": "Theme: system",
+          "label": "paragraful #current-theme"
+        },
+        {
+          "click": "#theme-dark",
+          "label": "butonul Dark"
+        },
+        {
+          "text": "#current-theme",
+          "equals": "Theme: dark",
+          "label": "paragraful #current-theme"
+        },
+        {
+          "attr": "#theme-dark",
+          "name": "aria-pressed",
+          "equals": "true",
+          "label": "butonul Dark (#theme-dark)"
+        },
+        {
+          "attr": "#theme-system",
+          "name": "aria-pressed",
+          "equals": "false",
+          "label": "butonul System (#theme-system)"
+        },
+        {
+          "attr": "#theme-light",
+          "name": "aria-pressed",
+          "equals": "false",
+          "label": "butonul Light (#theme-light)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Aspectul apăsat urmează",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "click": "#theme-light",
+          "label": "butonul Light"
+        },
+        {
+          "differs": "#theme-light",
+          "from": "#theme-dark, #theme-system",
+          "props": ["background-color", "color", "border-top-color", "font-weight"],
+          "fromLabel": "the buttons that aren't pressed",
+          "label": "butonul Light apăsat"
+        },
+        {
+          "style": "#theme-light",
+          "prop": "transform",
+          "equals": "matrix(1.1, 0, 0, 1.1, 0, 0)",
+          "label": "butonul Light apăsat"
+        }
+      ]
+    },
+    {
+      "name": "Înainte și înapoi",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "click": "#theme-light",
+          "label": "butonul Light"
+        },
+        {
+          "click": "#theme-system",
+          "label": "butonul System"
+        },
+        {
+          "text": "#current-theme",
+          "equals": "Theme: system",
+          "label": "paragraful #current-theme"
+        },
+        {
+          "attr": "#theme-system",
+          "name": "aria-pressed",
+          "equals": "true",
+          "label": "butonul System (#theme-system)"
+        },
+        {
+          "attr": "#theme-light",
+          "name": "aria-pressed",
+          "equals": "false",
+          "label": "butonul Light (#theme-light)"
+        },
+        {
+          "click": "#theme-dark",
+          "label": "butonul Dark"
+        },
+        {
+          "click": "#theme-dark",
+          "label": "butonul Dark"
+        },
+        {
+          "attr": "#theme-dark",
+          "name": "aria-pressed",
+          "equals": "true",
+          "label": "butonul Dark (#theme-dark)"
+        }
+      ]
+    }
+  ]
+}
