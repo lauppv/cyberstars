@@ -1,0 +1,252 @@
+{
+  "cases": [
+    {
+      "name": "Un nume făcut doar din spații primește un mesaj lângă căsuță",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "text": "#passenger-error",
+          "equals": "",
+          "label": "mesajul de lângă căsuța pentru nume la început (#passenger-error)"
+        },
+        {
+          "order": ["#passenger", "#passenger-error", "label[for=\"email\"]"],
+          "label": "căsuța pentru nume, mesajul ei, apoi eticheta căsuței pentru email"
+        },
+        {
+          "fill": "#passenger",
+          "text": "   ",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "ida@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-102",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "OS4821",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#passenger-error",
+          "equals": "Please write your name",
+          "label": "mesajul de lângă căsuța pentru nume (#passenger-error)"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "",
+          "label": "confirmarea cât timp numele e greșit (#confirmation)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Mesajul dispare după ce numele e bun",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "   ",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "ida@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-102",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "OS4821",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#passenger-error",
+          "equals": "Please write your name",
+          "label": "mesajul de lângă căsuța pentru nume (#passenger-error)"
+        },
+        {
+          "fill": "#passenger",
+          "text": "Ida Moreau",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#passenger-error",
+          "equals": "",
+          "label": "mesajul de lângă căsuța pentru nume după ce numele e bun (#passenger-error)"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "Seat booked for Ida Moreau on SL-102",
+          "label": "confirmarea (#confirmation)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Un nume bun nu primește niciun mesaj",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Clara Diaz",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "clara@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-103",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "CD2041",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "Seat booked for Clara Diaz on SL-103",
+          "label": "confirmarea (#confirmation)"
+        },
+        {
+          "text": "#passenger-error",
+          "equals": "",
+          "label": "mesajul de lângă căsuța pentru nume (#passenger-error)"
+        }
+      ]
+    },
+    {
+      "name": "Un nume reparat, apoi stricat din nou",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "    ",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "oliver@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-105",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "OG7310",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#passenger-error",
+          "equals": "Please write your name",
+          "label": "mesajul de lângă căsuța pentru nume (#passenger-error)"
+        },
+        {
+          "fill": "#passenger",
+          "text": "Oliver Grant",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "Seat booked for Oliver Grant on SL-105",
+          "label": "confirmarea (#confirmation)"
+        },
+        {
+          "text": "#passenger-error",
+          "equals": "",
+          "label": "mesajul de lângă căsuța pentru nume (#passenger-error)"
+        },
+        {
+          "fill": "#passenger",
+          "text": "  ",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#passenger-error",
+          "equals": "Please write your name",
+          "label": "mesajul de lângă căsuța pentru nume după ce numele e din nou doar spații (#passenger-error)"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "",
+          "label": "confirmarea după ce numele e din nou doar spații (#confirmation)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

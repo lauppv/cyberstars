@@ -1,0 +1,700 @@
+{
+  "cases": [
+    {
+      "name": "Pagina are scheletul ei",
+      "visible": true,
+      "steps": [
+        {
+          "doctype": true
+        },
+        {
+          "attr": "html",
+          "name": "lang",
+          "equals": "en",
+          "label": "tag-ul <html>"
+        },
+        {
+          "attr": "head meta[charset]",
+          "name": "charset",
+          "equals": "UTF-8",
+          "ignoreCase": true,
+          "label": "un tag <meta> în <head>"
+        },
+        {
+          "text": "head > title",
+          "equals": "Cargo Request",
+          "label": "un <title> în <head>"
+        },
+        {
+          "text": "h1",
+          "equals": "Cargo Request",
+          "label": "cel mai mare titlu"
+        },
+        {
+          "count": "h1",
+          "equals": 1,
+          "label": "cele mai mari titluri"
+        },
+        {
+          "exists": "head link[rel=\"stylesheet\"][href$=\"style.css\"]",
+          "label": "un link către style.css în head"
+        },
+        {
+          "exists": "head script[src$=\"script.js\"][defer]",
+          "label": "un script.js în head care așteaptă toată pagina"
+        }
+      ]
+    },
+    {
+      "name": "Fiecare căsuță e în formular, cu eticheta ei",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "form#request input#crew[name=\"crew\"]:is(:not([type]), [type=\"text\" i])",
+          "label": "o căsuță de text cu id=\"crew\" și name=\"crew\" în formularul cu id=\"request\""
+        },
+        {
+          "exists": "form#request input#item[name=\"item\"]:is(:not([type]), [type=\"text\" i])",
+          "label": "o căsuță de text cu id=\"item\" și name=\"item\" în formular"
+        },
+        {
+          "exists": "form#request input#quantity[name=\"quantity\"][type=\"number\" i]",
+          "label": "o căsuță pentru numere cu id=\"quantity\" și name=\"quantity\" în formular"
+        },
+        {
+          "exists": "form#request input#code[name=\"code\"]",
+          "label": "o căsuță cu id=\"code\" și name=\"code\" în formular"
+        },
+        {
+          "exists": "form#request select#module[name=\"module\"]",
+          "label": "o listă cu id=\"module\" și name=\"module\" în formular"
+        },
+        {
+          "exists": "form#request input#fragile[name=\"fragile\"][type=\"checkbox\" i][value=\"yes\"]",
+          "label": "o căsuță de bifat cu id=\"fragile\", name=\"fragile\" și value=\"yes\" în formular"
+        },
+        {
+          "exists": "form#request textarea#notes[name=\"notes\"]",
+          "label": "o căsuță pentru o notă mai lungă cu id=\"notes\" și name=\"notes\" în formular"
+        },
+        {
+          "count": "form#request label:is([for=\"crew\"], [for=\"item\"], [for=\"quantity\"], [for=\"code\"], [for=\"module\"], [for=\"fragile\"], [for=\"notes\"])",
+          "equals": 7,
+          "label": "etichete legate de crew, item, quantity, code, module, fragile și notes"
+        },
+        {
+          "count": "form#request fieldset input[type=\"radio\" i][name=\"priority\"]:is([value=\"low\"], [value=\"normal\"], [value=\"urgent\"])",
+          "equals": 3,
+          "label": "butoane rotunde numite priority, low, normal și urgent, într-un grup"
+        },
+        {
+          "text": "form#request fieldset > legend",
+          "nonEmpty": true,
+          "label": "întrebarea de deasupra grupului de butoane rotunde"
+        },
+        {
+          "count": "input[name=\"priority\"] + label",
+          "equals": 3,
+          "label": "etichete imediat după butonul lor rotund"
+        },
+        {
+          "checked": "input[name=\"priority\"][value=\"normal\"]",
+          "label": "butonul rotund normal, la început"
+        },
+        {
+          "value": "#module",
+          "empty": true,
+          "label": "lista de module, la început"
+        }
+      ]
+    },
+    {
+      "name": "O cerere întreagă ajunge la biroul de aprovizionare",
+      "visible": true,
+      "steps": [
+        {
+          "attr": "form#request",
+          "name": "action",
+          "equals": "https://supply.example.com/requests",
+          "label": "formularul"
+        },
+        {
+          "attr": "form#request",
+          "name": "method",
+          "equals": "post",
+          "ignoreCase": true,
+          "label": "formularul"
+        },
+        {
+          "click": "input[name=\"priority\"][value=\"urgent\"] + label",
+          "label": "eticheta butonului rotund urgent"
+        },
+        {
+          "checked": "input[name=\"priority\"][value=\"urgent\"]",
+          "label": "butonul rotund urgent"
+        },
+        {
+          "click": "#fragile",
+          "label": "căsuța fragile"
+        },
+        {
+          "fill": "#crew",
+          "text": "Mara Vega",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#item",
+          "text": "Seed packs",
+          "label": "căsuța pentru obiect"
+        },
+        {
+          "fill": "#quantity",
+          "text": "4",
+          "label": "căsuța pentru câte bucăți"
+        },
+        {
+          "fill": "#code",
+          "text": "FD-2041",
+          "label": "căsuța pentru cod"
+        },
+        {
+          "select": "#module",
+          "option": "greenhouse",
+          "label": "lista de module"
+        },
+        {
+          "fill": "#notes",
+          "text": "Keep them dry",
+          "label": "căsuța pentru note"
+        },
+        {
+          "click": "#send",
+          "label": "butonul de trimitere"
+        },
+        {
+          "sent": {
+            "crew": "Mara Vega",
+            "item": "Seed packs",
+            "quantity": "4",
+            "code": "FD-2041",
+            "module": "greenhouse",
+            "priority": "urgent",
+            "fragile": "yes",
+            "notes": "Keep them dry"
+          }
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "O căsuță goală oprește cererea",
+      "visible": true,
+      "steps": [
+        {
+          "count": "form#request :is(#crew, #item, #quantity, #code, #module):invalid",
+          "equals": 5,
+          "label": "căsuțele crew, item, quantity, code și module, refuzate de browser cât timp sunt goale"
+        },
+        {
+          "submit": "#request",
+          "label": "formularul"
+        },
+        {
+          "notSent": true
+        }
+      ]
+    },
+    {
+      "name": "Răspunsurile lungi sunt tăiate, cele greșite refuzate",
+      "visible": true,
+      "steps": [
+        {
+          "fill": "#item",
+          "text": "Spare filters for the water recycling unit XL",
+          "label": "căsuța pentru obiect"
+        },
+        {
+          "value": "#item",
+          "equals": "Spare filters for the water recycling un",
+          "label": "căsuța pentru obiect, după 45 de caractere"
+        },
+        {
+          "fill": "#notes",
+          "text": "Please pack the filters in two boxes, since the small hatch of the lab is narrow. If the ship has no room for both, send the first box now and the second one later. Thank you, the lab crew will meet the ship at the dock as usual.",
+          "label": "căsuța pentru note"
+        },
+        {
+          "value": "#notes",
+          "equals": "Please pack the filters in two boxes, since the small hatch of the lab is narrow. If the ship has no room for both, send the first box now and the second one later. Thank you, the lab crew will meet t",
+          "label": "căsuța pentru note, după o notă lungă"
+        },
+        {
+          "fill": "#crew",
+          "text": "Mara Vega",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#item",
+          "text": "ab",
+          "label": "căsuța pentru obiect"
+        },
+        {
+          "fill": "#quantity",
+          "text": "25",
+          "label": "căsuța pentru câte bucăți"
+        },
+        {
+          "fill": "#code",
+          "text": "FD-204",
+          "label": "căsuța pentru cod"
+        },
+        {
+          "select": "#module",
+          "option": "greenhouse",
+          "label": "lista de module"
+        },
+        {
+          "exists": "#item:invalid",
+          "label": "căsuța pentru obiect cu 2 caractere, refuzată de browser"
+        },
+        {
+          "exists": "#quantity:invalid",
+          "label": "căsuța pentru câte bucăți cu 25, refuzată de browser"
+        },
+        {
+          "exists": "#code:invalid",
+          "label": "căsuța pentru cod cu FD-204, refuzată de browser"
+        },
+        {
+          "submit": "#request",
+          "label": "formularul"
+        },
+        {
+          "notSent": true
+        }
+      ]
+    },
+    {
+      "name": "Alte răspunsuri greșite",
+      "steps": [
+        {
+          "fill": "#quantity",
+          "text": "0",
+          "label": "căsuța pentru câte bucăți"
+        },
+        {
+          "exists": "#quantity:invalid",
+          "label": "căsuța pentru câte bucăți cu 0, refuzată de browser"
+        },
+        {
+          "fill": "#quantity",
+          "text": "2.5",
+          "label": "căsuța pentru câte bucăți"
+        },
+        {
+          "exists": "#quantity:invalid",
+          "label": "căsuța pentru câte bucăți cu 2.5, refuzată de browser"
+        },
+        {
+          "fill": "#code",
+          "text": "MDX-1180",
+          "label": "căsuța pentru cod"
+        },
+        {
+          "exists": "#code:invalid",
+          "label": "căsuța pentru cod cu MDX-1180, refuzată de browser"
+        },
+        {
+          "fill": "#code",
+          "text": "MD-11800",
+          "label": "căsuța pentru cod"
+        },
+        {
+          "exists": "#code:invalid",
+          "label": "căsuța pentru cod cu MD-11800, refuzată de browser"
+        }
+      ]
+    },
+    {
+      "name": "Clear golește formularul",
+      "visible": true,
+      "steps": [
+        {
+          "fill": "#crew",
+          "text": "Mara Vega",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "click": "input[name=\"priority\"][value=\"urgent\"] + label",
+          "label": "eticheta butonului rotund urgent"
+        },
+        {
+          "click": "#fragile",
+          "label": "căsuța fragile"
+        },
+        {
+          "click": "#clear",
+          "label": "butonul cu id=\"clear\""
+        },
+        {
+          "value": "#crew",
+          "empty": true,
+          "label": "căsuța pentru nume, după Clear"
+        },
+        {
+          "checked": "input[name=\"priority\"][value=\"normal\"]",
+          "label": "butonul rotund normal, după Clear"
+        },
+        {
+          "checked": "#fragile",
+          "off": true,
+          "label": "căsuța fragile, după Clear"
+        },
+        {
+          "notSent": true
+        }
+      ]
+    },
+    {
+      "name": "Formularul arată ca parte din pagină, și pe telefon",
+      "visible": true,
+      "width": 375,
+      "steps": [
+        {
+          "style": "body",
+          "prop": "font-family",
+          "endsWith": "sans-serif",
+          "label": "pagina (<body>)"
+        },
+        {
+          "style": "form#request :is(input, select, textarea, button)",
+          "prop": "font-family",
+          "endsWith": "sans-serif",
+          "every": true,
+          "label": "fiecare câmp și buton din formular"
+        },
+        {
+          "layout": "label[for=\"crew\"], #crew, label[for=\"item\"], #item, label[for=\"quantity\"], #quantity",
+          "arrange": "column",
+          "label": "etichetele și căsuțele crew, item și quantity"
+        },
+        {
+          "style": "form#request input:is([type=\"radio\" i], [type=\"checkbox\" i])",
+          "prop": "accent-color",
+          "not": "auto",
+          "every": true,
+          "label": "fiecare buton rotund și fiecare căsuță de bifat"
+        },
+        {
+          "differs": "#send",
+          "from": "#clear",
+          "props": ["background-color", "color", "font-weight", "font-size", "border-top-color"],
+          "fromLabel": "the clear button",
+          "label": "butonul de trimitere"
+        },
+        {
+          "contrast": "form#request label",
+          "atLeast": 4.5,
+          "every": true,
+          "label": "o etichetă din formular"
+        },
+        {
+          "fits": true
+        }
+      ]
+    },
+    {
+      "name": "Formularul te ajută pe parcurs",
+      "visible": true,
+      "steps": [
+        {
+          "differs": "input[name=\"priority\"]:checked + label",
+          "from": "input[name=\"priority\"]:not(:checked) + label",
+          "props": [
+            "color",
+            "background-color",
+            "font-weight",
+            "font-style",
+            "text-decoration-line",
+            "border-top-color",
+            "outline-style",
+            "box-shadow"
+          ],
+          "fromLabel": "the labels of the other two",
+          "label": "eticheta butonului rotund ales"
+        },
+        {
+          "click": "input[name=\"priority\"][value=\"urgent\"] + label",
+          "label": "eticheta butonului rotund urgent"
+        },
+        {
+          "differs": "input[name=\"priority\"][value=\"urgent\"] + label",
+          "from": "input[name=\"priority\"]:not(:checked) + label",
+          "props": [
+            "color",
+            "background-color",
+            "font-weight",
+            "font-style",
+            "text-decoration-line",
+            "border-top-color",
+            "outline-style",
+            "box-shadow"
+          ],
+          "fromLabel": "the labels of the other two",
+          "label": "eticheta lui urgent, după ce e ales"
+        },
+        {
+          "fill": "#code",
+          "text": "FD-204",
+          "label": "căsuța pentru cod"
+        },
+        {
+          "press": "Tab",
+          "on": "#code",
+          "label": "căsuța pentru cod"
+        },
+        {
+          "differs": "#code",
+          "from": "#crew",
+          "props": [
+            "border-top-color",
+            "border-top-style",
+            "border-top-width",
+            "background-color",
+            "color",
+            "outline-style",
+            "outline-color",
+            "box-shadow"
+          ],
+          "fromLabel": "the name box, still empty and not touched yet",
+          "label": "căsuța pentru cod, părăsită cu un cod greșit"
+        }
+      ]
+    },
+    {
+      "name": "Codul spune felul mărfii",
+      "visible": true,
+      "steps": [
+        {
+          "fill": "#code",
+          "text": "FD",
+          "label": "căsuța pentru cod"
+        },
+        {
+          "text": "#kind",
+          "equals": "Food",
+          "label": "paragraful cu id=\"kind\""
+        },
+        {
+          "fill": "#code",
+          "text": "MD-0412",
+          "label": "căsuța pentru cod"
+        },
+        {
+          "text": "#kind",
+          "equals": "Medicine",
+          "label": "paragraful cu id=\"kind\""
+        },
+        {
+          "fill": "#crew",
+          "text": "Mara Vega",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#item",
+          "text": "Seed packs",
+          "label": "căsuța pentru obiect"
+        },
+        {
+          "fill": "#quantity",
+          "text": "4",
+          "label": "căsuța pentru câte bucăți"
+        },
+        {
+          "fill": "#code",
+          "text": "XX-1234",
+          "label": "căsuța pentru cod"
+        },
+        {
+          "select": "#module",
+          "option": "greenhouse",
+          "label": "lista de module"
+        },
+        {
+          "text": "#kind",
+          "equals": "Unknown kind",
+          "label": "paragraful cu id=\"kind\""
+        },
+        {
+          "submit": "#request",
+          "label": "formularul"
+        },
+        {
+          "notSent": true
+        }
+      ]
+    },
+    {
+      "name": "Un nume din spații e refuzat, cu voce tare",
+      "visible": true,
+      "steps": [
+        {
+          "fill": "#crew",
+          "text": "   ",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#item",
+          "text": "Seed packs",
+          "label": "căsuța pentru obiect"
+        },
+        {
+          "fill": "#quantity",
+          "text": "4",
+          "label": "căsuța pentru câte bucăți"
+        },
+        {
+          "fill": "#code",
+          "text": "FD-2041",
+          "label": "căsuța pentru cod"
+        },
+        {
+          "select": "#module",
+          "option": "greenhouse",
+          "label": "lista de module"
+        },
+        {
+          "submit": "#request",
+          "label": "formularul"
+        },
+        {
+          "notSent": true
+        },
+        {
+          "text": "#crew-error",
+          "equals": "Write your name",
+          "label": "paragraful cu id=\"crew-error\""
+        },
+        {
+          "attr": "#crew",
+          "name": "aria-invalid",
+          "equals": "true",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "attr": "#crew",
+          "name": "aria-describedby",
+          "equals": "crew-error",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#crew",
+          "text": "Kenji Arano",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "submit": "#request",
+          "label": "formularul"
+        },
+        {
+          "sent": {
+            "crew": "Kenji Arano"
+          }
+        },
+        {
+          "text": "#crew-error",
+          "equals": "",
+          "label": "paragraful cu id=\"crew-error\", după ce numele e bun"
+        },
+        {
+          "count": "#crew[aria-invalid=\"true\"]",
+          "equals": 0,
+          "label": "căsuțe pentru nume încă marcate ca greșite"
+        }
+      ]
+    },
+    {
+      "name": "Alt membru al echipajului, alte coduri",
+      "steps": [
+        {
+          "fill": "#crew",
+          "text": " ",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#item",
+          "text": "Wrench set",
+          "label": "căsuța pentru obiect"
+        },
+        {
+          "fill": "#quantity",
+          "text": "1",
+          "label": "căsuța pentru câte bucăți"
+        },
+        {
+          "fill": "#code",
+          "text": "AB-0001",
+          "label": "căsuța pentru cod"
+        },
+        {
+          "select": "#module",
+          "option": "dock",
+          "label": "lista de module"
+        },
+        {
+          "text": "#kind",
+          "equals": "Unknown kind",
+          "label": "paragraful cu id=\"kind\""
+        },
+        {
+          "fill": "#code",
+          "text": "TL-0099",
+          "label": "căsuța pentru cod"
+        },
+        {
+          "text": "#kind",
+          "equals": "Tools",
+          "label": "paragraful cu id=\"kind\""
+        },
+        {
+          "submit": "#request",
+          "label": "formularul"
+        },
+        {
+          "notSent": true
+        },
+        {
+          "text": "#crew-error",
+          "equals": "Write your name",
+          "label": "paragraful cu id=\"crew-error\""
+        },
+        {
+          "fill": "#crew",
+          "text": "Ines Lindqvist",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "submit": "#request",
+          "label": "formularul"
+        },
+        {
+          "sent": {
+            "crew": "Ines Lindqvist",
+            "item": "Wrench set",
+            "quantity": "1",
+            "code": "TL-0099",
+            "module": "dock",
+            "priority": "normal"
+          }
+        },
+        {
+          "count": "#crew[aria-invalid=\"true\"]",
+          "equals": 0,
+          "label": "căsuțe pentru nume încă marcate ca greșite"
+        }
+      ]
+    }
+  ]
+}

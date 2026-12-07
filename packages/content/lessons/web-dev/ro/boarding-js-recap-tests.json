@@ -1,0 +1,308 @@
+{
+  "cases": [
+    {
+      "name": "Un număr de ecuson greșit primește mesajul lui după ce pasagerul iese din căsuță",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "text": "#badge-error",
+          "equals": "",
+          "label": "mesajul de lângă căsuța pentru numărul ecusonului la început (#badge-error)"
+        },
+        {
+          "count": "#badge-number[aria-invalid=\"true\"]",
+          "equals": 0,
+          "label": "căsuțe pentru numărul ecusonului marcate ca greșite"
+        },
+        {
+          "order": ["#badge-number", "#badge-error", "label[for=\"phone\"]"],
+          "label": "căsuța pentru numărul ecusonului, mesajul ei, apoi eticheta căsuței pentru telefon"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "OS482",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "press": "Tab",
+          "on": "#badge-number",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "text": "#badge-error",
+          "equals": "Two capital letters and four digits, like OS4821",
+          "label": "mesajul de lângă căsuța pentru numărul ecusonului (#badge-error)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Un cititor de ecran aude mesajul și că o căsuță e greșită",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "attr": "#badge-number",
+          "name": "aria-describedby",
+          "equals": "badge-error",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "exists": "form #badge-error",
+          "label": "mesajul de lângă căsuța pentru numărul ecusonului (#badge-error)"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "os4821",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "press": "Tab",
+          "on": "#badge-number",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "attr": "#badge-number",
+          "name": "aria-invalid",
+          "equals": "true",
+          "label": "căsuța pentru numărul ecusonului, părăsită cu un număr greșit"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "După ce numărul e bun, mesajul dispare",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#badge-number",
+          "text": "OS482",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "press": "Tab",
+          "on": "#badge-number",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "text": "#badge-error",
+          "equals": "Two capital letters and four digits, like OS4821",
+          "label": "mesajul de lângă căsuța pentru numărul ecusonului (#badge-error)"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "OS4821",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "press": "Tab",
+          "on": "#badge-number",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "text": "#badge-error",
+          "equals": "",
+          "label": "mesajul de lângă căsuța pentru numărul ecusonului după ce numărul e bun (#badge-error)"
+        },
+        {
+          "count": "#badge-number[aria-invalid=\"true\"]",
+          "equals": 0,
+          "label": "căsuțe pentru numărul ecusonului marcate ca greșite"
+        },
+        {
+          "text": "#pass-badge",
+          "equals": "OS4821",
+          "label": "numărul ecusonului de pe tichet (#pass-badge)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Restul formularului și tichetul merg în continuare",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "   ",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "ida@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-102",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "OS4821",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#passenger-error",
+          "equals": "Please write your name",
+          "label": "mesajul de lângă căsuța pentru nume (#passenger-error)"
+        },
+        {
+          "fill": "#passenger",
+          "text": "Ida Moreau",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "ida@station.example",
+          "label": "căsuța pentru email"
+        },
+        {
+          "fill": "#notes",
+          "text": "Wheelchair, please",
+          "label": "căsuța pentru note"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "Seat booked for Ida Moreau on SL-102",
+          "label": "confirmarea (#confirmation)"
+        },
+        {
+          "text": "#pass-initials",
+          "equals": "IM",
+          "label": "inițialele de pe tichet (#pass-initials)"
+        },
+        {
+          "text": "#pass-role",
+          "equals": "crew",
+          "label": "rândul Traveling as de pe tichet (#pass-role)"
+        },
+        {
+          "text": "#pass-help",
+          "equals": "yes",
+          "label": "rândul Help at the gate de pe tichet (#pass-help)"
+        },
+        {
+          "text": "#pass-destination",
+          "equals": "Mars Relay",
+          "label": "destinația de pe tichet (#pass-destination)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Alte numere, greșite și bune",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#badge-number",
+          "text": "XOS4821",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "press": "Tab",
+          "on": "#badge-number",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "text": "#badge-error",
+          "equals": "Two capital letters and four digits, like OS4821",
+          "label": "mesajul de lângă căsuța pentru numărul ecusonului (#badge-error)"
+        },
+        {
+          "attr": "#badge-number",
+          "name": "aria-invalid",
+          "equals": "true",
+          "label": "căsuța pentru numărul ecusonului, părăsită cu un număr greșit"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "KA2077",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "press": "Tab",
+          "on": "#badge-number",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "text": "#badge-error",
+          "equals": "",
+          "label": "mesajul de lângă căsuța pentru numărul ecusonului (#badge-error)"
+        },
+        {
+          "count": "#badge-number[aria-invalid=\"true\"]",
+          "equals": 0,
+          "label": "căsuțe pentru numărul ecusonului marcate ca greșite"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "KA20771",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "press": "Tab",
+          "on": "#badge-number",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "text": "#badge-error",
+          "equals": "Two capital letters and four digits, like OS4821",
+          "label": "mesajul de lângă căsuța pentru numărul ecusonului (#badge-error)"
+        },
+        {
+          "attr": "#badge-number",
+          "name": "aria-invalid",
+          "equals": "true",
+          "label": "căsuța pentru numărul ecusonului, părăsită cu un număr greșit"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "ZZ0000",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "press": "Tab",
+          "on": "#badge-number",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "text": "#badge-error",
+          "equals": "",
+          "label": "mesajul de lângă căsuța pentru numărul ecusonului (#badge-error)"
+        },
+        {
+          "count": "#badge-number[aria-invalid=\"true\"]",
+          "equals": 0,
+          "label": "căsuțe pentru numărul ecusonului marcate ca greșite"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

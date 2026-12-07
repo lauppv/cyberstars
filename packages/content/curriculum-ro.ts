@@ -708,6 +708,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'regex-test': 'Expresii regulate',
     'regex-patterns': 'Forma unui text',
     'pattern-attribute': 'Atributul pattern',
+    'error-messages': 'Mesaje de eroare',
+    'custom-validity': 'Regulile tale',
+    'aria-describedby': 'O eroare pe care o auzi',
+    'boarding-js-recap': 'Recapitulare: JavaScript pentru formulare',
+    'cargo-request-project': 'Proiect: Cerere de marfă',
   },
 };
 
