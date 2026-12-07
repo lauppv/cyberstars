@@ -527,6 +527,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'jump-links': 'Linkuri de salt',
     'images-and-alt': 'Imagini',
     'alt-text': 'Textul din alt',
+    'image-size': 'Mărimea imaginii',
+    'home-html-recap': 'Recapitulare HTML',
+    'what-is-css': 'Ce e CSS',
+    'css-rules': 'O regulă CSS',
+    'browser-styles': 'Stilurile proprii ale browserului',
   },
 };
 
