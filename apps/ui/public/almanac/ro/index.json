@@ -1331,5 +1331,18 @@
     "author": "Theo",
     "authorEm": "🦝",
     "readTime": "4 min"
+  },
+  {
+    "slug": "the-first-spam-email-an-ad-sent-to-the-whole-network",
+    "cat": "internet",
+    "tag": "INTERNET",
+    "year": "1978",
+    "emoji": "📧",
+    "grad": "linear-gradient(135deg,#103a3a,#1f7a7a)",
+    "title": "Primul email spam: o reclamă trimisă întregii rețele",
+    "excerpt": "În mai 1978, un manager de marketing a trimis un singur email către sute de oameni din ARPANET, ca să-i invite să vadă calculatoare noi. Nu s-au bucurat, iar emailul a devenit primul spam.",
+    "author": "Sam",
+    "authorEm": "🦉",
+    "readTime": "4 min"
   }
 ]

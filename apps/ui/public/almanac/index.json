@@ -1331,5 +1331,18 @@
     "author": "Theo",
     "authorEm": "🦝",
     "readTime": "4 min"
+  },
+  {
+    "slug": "the-first-spam-email-an-ad-sent-to-the-whole-network",
+    "cat": "internet",
+    "tag": "INTERNET",
+    "year": "1978",
+    "emoji": "📧",
+    "grad": "linear-gradient(135deg,#103a3a,#1f7a7a)",
+    "title": "The first spam email: an ad sent to the whole network",
+    "excerpt": "In May 1978, a marketing manager sent one email to hundreds of people on the ARPANET to invite them to see new computers. They were not happy, and it became the first spam.",
+    "author": "Sam",
+    "authorEm": "🦉",
+    "readTime": "4 min"
   }
 ]
