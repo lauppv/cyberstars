@@ -643,6 +643,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'booleans-and-equality': 'Booleeni și comparații',
     'triple-equals': 'Triplu egal',
     'and-or-not': 'Și, sau, nu',
+    'if-else': 'if și else',
+    'else-if-and-the-ternary': 'else if',
+    ternary: 'Operatorul ternar',
+    'while-loops': 'Bucle while',
+    'for-or-while': 'for sau while',
   },
 };
 
