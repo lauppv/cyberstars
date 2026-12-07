@@ -859,7 +859,7 @@
     "emoji": "🔵",
     "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
     "title": "Gemini's 1 million token context: reading entire libraries",
-    "excerpt": "While others measured context in thousands, Google pushed to 1 million tokens. You could feed Gemini an entire codebase of 30,000 files.",
+    "excerpt": "While others measured context in thousands, Google pushed to 1 million tokens. You could feed Gemini about 30,000 lines of code at once.",
     "author": "AI Desk",
     "readTime": "5 min"
   },

@@ -859,7 +859,7 @@
     "emoji": "🔵",
     "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
     "title": "Contextul de 1 milion de tokeni al Gemini: citirea unor biblioteci întregi",
-    "excerpt": "În timp ce alții măsurau contextul în mii, Google a împins limita la 1 milion de tokeni. Puteai să-i dai lui Gemini o bază de cod întreagă de 30.000 de fișiere.",
+    "excerpt": "În timp ce alții măsurau contextul în mii, Google a împins limita la 1 milion de tokeni. Puteai să-i dai lui Gemini aproximativ 30.000 de linii de cod dintr-odată.",
     "author": "Redacția AI",
     "readTime": "5 min"
   },
