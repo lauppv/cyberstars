@@ -778,6 +778,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'dashboard-css-recap': 'Recapitulare: CSS pentru pagina de bord',
     'array-includes': 'Caută într-un array',
     'array-slice': 'O bucată dintr-un array',
+    join: 'Unește un array într-un text',
+    split: 'Taie un text într-un array',
+    map: 'map',
+    'filter-then-map': 'filter, apoi map',
+    reduce: 'reduce',
   },
 };
 
