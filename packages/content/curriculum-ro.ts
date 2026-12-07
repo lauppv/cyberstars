@@ -565,6 +565,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'one-side-or-four': 'O latură sau patru',
     inspect: 'Inspect',
     'margin-collapse': 'Margin-uri care se contopesc',
+    'box-sizing-and-sizes': 'Lățime și înălțime',
+    'border-box': 'border-box',
+    'min-and-max': 'Mărimi minime și maxime',
+    'margins-and-centering': 'Centrarea unei cutii',
+    'centering-text': 'Centrarea textului',
   },
 };
 

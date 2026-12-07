@@ -1,0 +1,15 @@
+{
+  "cases": [
+    {
+      "name": "Lista de sarcini e centrată pe lățimea paginii",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "centered": "#duty + ol",
+          "label": "lista de sarcini"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "cases": [
+    {
+      "name": "Orice card are 260 de pixeli lățime, cu border cu tot",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "size": "#cards > .card:nth-child(1)",
+          "minWidth": 259,
+          "maxWidth": 261,
+          "label": "cardul 1"
+        },
+        {
+          "size": "#cards > .card:nth-child(2)",
+          "minWidth": 259,
+          "maxWidth": 261,
+          "label": "cardul 2"
+        },
+        {
+          "size": "#cards > .card:nth-child(3)",
+          "minWidth": 259,
+          "maxWidth": 261,
+          "label": "cardul 3"
+        },
+        {
+          "size": "#cards > .card:nth-child(4)",
+          "minWidth": 259,
+          "maxWidth": 261,
+          "label": "cardul 4"
+        }
+      ]
+    }
+  ]
+}
