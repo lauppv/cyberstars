@@ -531,6 +531,11 @@
       "text": "Adding manpower to a late software project makes it later.",
       "author": "Fred Brooks",
       "context": "The Mythical Man-Month, 1975"
+    },
+    {
+      "text": "There are two ways of constructing a software design: one way is to make it so simple that there are obviously no deficiencies, and the other way is to make it so complicated that there are no obvious deficiencies.",
+      "author": "Tony Hoare",
+      "context": "1980, Turing Award lecture"
     }
   ],
   "timeline": [
