@@ -768,6 +768,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     repeat: 'repeat()',
     minmax: 'minmax()',
     'auto-fit': 'Câte coloane încap',
+    'flex-or-grid': 'Flex sau grid',
+    'media-queries': 'Media queries',
+    breakpoints: 'Breakpoint-uri',
+    'layout-by-width': 'O așezare pentru fiecare lățime',
+    'mobile-first': 'Întâi telefonul',
   },
 };
 
