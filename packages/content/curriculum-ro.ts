@@ -748,6 +748,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'style-property': 'Un stil din script',
     bubbling: 'Evenimentele urcă',
     'event-delegation': 'Un ascultător pentru toți',
+    'shared-script': 'Un script pentru toate paginile',
+    'aria-expanded': 'Deschis sau închis',
+    'wiki-js-recap': 'Recapitulare: JavaScript pentru wiki',
+    'spaceport-launch-project': 'Proiect: Lansare la cosmodrom',
+    'video-element': 'Video',
   },
 };
 

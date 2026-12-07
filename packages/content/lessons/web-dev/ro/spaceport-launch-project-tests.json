@@ -1,0 +1,418 @@
+{
+  "cases": [
+    {
+      "name": "Pagina are scheletul ei",
+      "visible": true,
+      "steps": [
+        {
+          "doctype": true
+        },
+        {
+          "attr": "html",
+          "name": "lang",
+          "equals": "en",
+          "label": "tag-ul <html>"
+        },
+        {
+          "attr": "head meta[charset]",
+          "name": "charset",
+          "equals": "UTF-8",
+          "ignoreCase": true,
+          "label": "un tag <meta> în <head>"
+        },
+        {
+          "exists": "head meta[name=\"viewport\"][content*=\"width=device-width\"]",
+          "label": "un tag <meta> în <head> care face pagina cât telefonul de lată"
+        },
+        {
+          "exists": "head meta[name=\"description\"][content]:not([content=\"\"])",
+          "label": "un tag <meta> în <head> cu o propoziție despre pagină"
+        },
+        {
+          "text": "head > title",
+          "equals": "Lyra Spaceport",
+          "label": "un <title> în <head>"
+        },
+        {
+          "text": "h1",
+          "equals": "Lyra Spaceport",
+          "label": "cel mai mare titlu"
+        },
+        {
+          "count": "h1",
+          "equals": 1,
+          "label": "cele mai mari titluri"
+        }
+      ]
+    },
+    {
+      "name": "Un header, partea proprie a paginii și un footer",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "header h1",
+          "label": "cel mai mare titlu, într-un <header>"
+        },
+        {
+          "text": "header button#menu-button",
+          "equals": "Menu",
+          "label": "butonul cu id=\"menu-button\" în header"
+        },
+        {
+          "exists": "header nav#menu[aria-label]:not([aria-label=\"\"])",
+          "label": "un meniu (<nav>) cu id=\"menu\" în header, cu un nume pentru cititoarele de ecran"
+        },
+        {
+          "exists": "main",
+          "label": "partea proprie a paginii (<main>)"
+        },
+        {
+          "exists": "footer",
+          "label": "un footer"
+        },
+        {
+          "order": ["header", "main", "footer"],
+          "label": "headerul, partea proprie a paginii și footerul"
+        }
+      ]
+    },
+    {
+      "name": "Headerul e un singur rând pe un calculator",
+      "visible": true,
+      "steps": [
+        {
+          "layout": "header h1, #menu-button",
+          "arrange": "row",
+          "label": "numele și butonul Menu"
+        },
+        {
+          "against": "header h1",
+          "in": "header",
+          "side": "left",
+          "within": 48,
+          "inLabel": "the header",
+          "label": "numele"
+        },
+        {
+          "against": "#menu-button",
+          "in": "header",
+          "side": "right",
+          "within": 48,
+          "inLabel": "the header",
+          "label": "butonul Menu"
+        }
+      ]
+    },
+    {
+      "name": "Pe un calculator, excursiile și vizita ta stau una lângă alta",
+      "visible": true,
+      "steps": [
+        {
+          "count": "#trips .trip-list > article.trip",
+          "atLeast": 3,
+          "label": "excursii (<article class=\"trip\">) în lista de excursii a secțiunii cu excursii"
+        },
+        {
+          "count": "#trips article.trip:not(:has(h3))",
+          "equals": 0,
+          "label": "excursii fără numele lor într-un <h3>"
+        },
+        {
+          "count": "#trips article.trip:not(:has(button))",
+          "equals": 0,
+          "label": "excursii fără buton"
+        },
+        {
+          "layout": "#trips article.trip:nth-of-type(-n+3)",
+          "arrange": "row",
+          "gap": 8,
+          "label": "primele trei excursii"
+        },
+        {
+          "layout": "#trips, aside",
+          "arrange": "row",
+          "label": "secțiunea cu excursii și aside-ul"
+        },
+        {
+          "size": "aside",
+          "minWidth": 200,
+          "maxWidth": 400,
+          "label": "aside-ul"
+        }
+      ]
+    },
+    {
+      "name": "Cardurile au insigna și butoanele lor",
+      "visible": true,
+      "steps": [
+        {
+          "count": "#trips article.trip .badge",
+          "equals": 1,
+          "label": "insigne"
+        },
+        {
+          "text": "#trips article.trip .badge",
+          "equals": "Best seller",
+          "label": "insigna"
+        },
+        {
+          "against": "#trips article.trip .badge",
+          "in": ".trip",
+          "side": "top right",
+          "inLabel": "its card",
+          "label": "insigna"
+        },
+        {
+          "against": "#trips article.trip button",
+          "in": ".trip",
+          "side": "bottom",
+          "within": 32,
+          "inLabel": "its card",
+          "label": "butonul fiecărei excursii"
+        }
+      ]
+    },
+    {
+      "name": "Pe un telefon, totul încape, iar headerul rămâne",
+      "visible": true,
+      "width": 375,
+      "steps": [
+        {
+          "fits": true
+        },
+        {
+          "layout": "#trips, aside",
+          "arrange": "column",
+          "label": "secțiunea cu excursii și aside-ul"
+        },
+        {
+          "scroll": 600
+        },
+        {
+          "inView": "header",
+          "label": "headerul, după o derulare în jos"
+        }
+      ]
+    },
+    {
+      "name": "Cu alte excursii",
+      "visible": false,
+      "files": {
+        "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <meta name=\"description\" content=\"Trips to watch a launch, from Lyra Spaceport.\" />\n    <title>Lyra Spaceport</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <header>\n      <h1>Lyra Spaceport</h1>\n      <button type=\"button\" id=\"menu-button\" aria-expanded=\"false\">Menu</button>\n      <nav id=\"menu\" aria-label=\"Main menu\">\n        <a href=\"#trips\">Trips</a>\n        <a href=\"#visit\">Your visit</a>\n        <a href=\"#contact\">Contact</a>\n      </nav>\n    </header>\n    <main>\n      <section id=\"trips\">\n        <h2>Trips &amp; prices</h2>\n        <p>Watch a real rocket launch from our stands, 4&nbsp;km from the pad. Pick a trip, and we keep a seat for you.</p>\n        <div class=\"trip-list\">\n          <article class=\"trip\">\n            <h3>Morning Stands</h3>\n            <p>€29</p>\n            <p>A seat on the stands.</p>\n            <button type=\"button\">Choose</button>\n          </article>\n          <article class=\"trip\">\n            <h3>Rocket Garden</h3>\n            <p>€19</p>\n            <p>Walk between real rockets that flew, and read the story of each one on the boards beside it. A guide answers your questions, and children get a map with a game on it.</p>\n            <button type=\"button\">Choose</button>\n          </article>\n          <article class=\"trip\">\n            <span class=\"badge\">Best seller</span>\n            <h3>Night Watch</h3>\n            <p>€62</p>\n            <p>The launch at night, from the roof.</p>\n            <button type=\"button\">Choose</button>\n          </article>\n          <article class=\"trip\">\n            <h3>School Group</h3>\n            <p>€15</p>\n            <p>For a class with its teacher.</p>\n            <button type=\"button\">Choose</button>\n          </article>\n          <article class=\"trip\">\n            <h3>Sunrise over the Sea</h3>\n            <p>€75</p>\n            <p>A boat takes you out at dawn, and you watch the launch from the water, far from the crowds, with breakfast on board and a guide who talks you through the countdown.</p>\n            <button type=\"button\">Choose</button>\n          </article>\n          <article class=\"trip\">\n            <h3>Pad Tour</h3>\n            <p>€99</p>\n            <p>A bus ride round the pads.</p>\n            <button type=\"button\">Choose</button>\n          </article>\n          <article class=\"trip\">\n            <h3>Mission Control</h3>\n            <p>€180</p>\n            <p>A day beside the people who fly the rocket.</p>\n            <button type=\"button\">Choose</button>\n          </article>\n        </div>\n      </section>\n      <aside id=\"visit\">\n        <h2>Your visit</h2>\n        <p id=\"choice\">No trip chosen yet</p>\n        <h3>What to bring</h3>\n        <ul>\n          <li>Ear plugs: a launch is loud</li>\n          <li>A warm jacket for the night</li>\n          <li>Water and a snack</li>\n        </ul>\n      </aside>\n    </main>\n    <footer id=\"contact\">\n      <p>Lyra Spaceport, 12 Coast Road</p>\n      <p><a href=\"mailto:visit@lyra-spaceport.test\">visit@lyra-spaceport.test</a></p>\n    </footer>\n  </body>\n</html>\n"
+      },
+      "steps": [
+        {
+          "wraps": "#trips article.trip",
+          "label": "excursiile"
+        },
+        {
+          "against": "#trips article.trip button",
+          "in": ".trip",
+          "side": "bottom",
+          "within": 32,
+          "inLabel": "its card",
+          "label": "butonul fiecărei excursii"
+        },
+        {
+          "click": "#trips article.trip:nth-of-type(5) button",
+          "label": "butonul celei de-a cincea excursii"
+        },
+        {
+          "text": "p#choice",
+          "equals": "You chose: Sunrise over the Sea",
+          "label": "paragraful cu id=\"choice\""
+        },
+        {
+          "count": "#trips article.trip.chosen",
+          "equals": 1,
+          "label": "excursii alese"
+        },
+        {
+          "exists": "#trips article.trip:nth-of-type(5).chosen",
+          "label": "a cincea excursie, aleasă"
+        }
+      ]
+    },
+    {
+      "name": "Nimic nu acoperă headerul sau meniul lui",
+      "visible": false,
+      "width": 375,
+      "files": {
+        "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <meta name=\"description\" content=\"Watch a rocket launch from the stands of Lyra Spaceport.\" />\n    <title>Lyra Spaceport</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <header>\n      <h1>Lyra Spaceport</h1>\n      <button type=\"button\" id=\"menu-button\" aria-expanded=\"false\">Menu</button>\n      <nav id=\"menu\" aria-label=\"Main menu\">\n        <a href=\"#trips\">Trips</a>\n        <a href=\"#visit\">Your visit</a>\n        <a href=\"#contact\">Contact</a>\n      </nav>\n    </header>\n    <main>\n      <section id=\"trips\">\n        <h2>Trips &amp; prices</h2>\n        <p>Watch a real rocket launch from our stands, 4&nbsp;km from the pad. Pick a trip, and we keep a seat for you.</p>\n        <div class=\"trip-list\">\n          <article class=\"trip\">\n            <h3>Trip 1</h3>\n            <p>€21</p>\n            <p>A seat on the stands with a guide, who explains every step of the countdown to you.</p>\n            <button type=\"button\">Choose</button>\n          </article>\n          <article class=\"trip\">\n            <h3>Trip 2</h3>\n            <p>€22</p>\n            <p>A seat on the stands with a guide, who explains every step of the countdown to you.</p>\n            <button type=\"button\">Choose</button>\n          </article>\n          <article class=\"trip\">\n            <h3>Trip 3</h3>\n            <p>€23</p>\n            <p>A seat on the stands with a guide, who explains every step of the countdown to you.</p>\n            <button type=\"button\">Choose</button>\n          </article>\n          <article class=\"trip\">\n            <span class=\"badge\">Best seller</span>\n            <h3>Trip 4</h3>\n            <p>€24</p>\n            <p>A seat on the stands with a guide, who explains every step of the countdown to you.</p>\n            <button type=\"button\">Choose</button>\n          </article>\n          <article class=\"trip\">\n            <h3>Trip 5</h3>\n            <p>€25</p>\n            <p>A seat on the stands with a guide, who explains every step of the countdown to you.</p>\n            <button type=\"button\">Choose</button>\n          </article>\n          <article class=\"trip\">\n            <h3>Trip 6</h3>\n            <p>€26</p>\n            <p>A seat on the stands with a guide, who explains every step of the countdown to you.</p>\n            <button type=\"button\">Choose</button>\n          </article>\n          <article class=\"trip\">\n            <h3>Trip 7</h3>\n            <p>€27</p>\n            <p>A seat on the stands with a guide, who explains every step of the countdown to you.</p>\n            <button type=\"button\">Choose</button>\n          </article>\n          <article class=\"trip\">\n            <h3>Trip 8</h3>\n            <p>€28</p>\n            <p>A seat on the stands with a guide, who explains every step of the countdown to you.</p>\n            <button type=\"button\">Choose</button>\n          </article>\n          <article class=\"trip\">\n            <h3>Trip 9</h3>\n            <p>€29</p>\n            <p>A seat on the stands with a guide, who explains every step of the countdown to you.</p>\n            <button type=\"button\">Choose</button>\n          </article>\n          <article class=\"trip\">\n            <h3>Trip 10</h3>\n            <p>€30</p>\n            <p>A seat on the stands with a guide, who explains every step of the countdown to you.</p>\n            <button type=\"button\">Choose</button>\n          </article>\n        </div>\n      </section>\n      <aside id=\"visit\">\n        <h2>Your visit</h2>\n        <p id=\"choice\">No trip chosen yet</p>\n        <h3>What to bring</h3>\n        <ul>\n          <li>Ear plugs: a launch is loud</li>\n          <li>A warm jacket for the night</li>\n          <li>Water and a snack</li>\n        </ul>\n      </aside>\n    </main>\n    <footer id=\"contact\">\n      <p>Lyra Spaceport, 12 Coast Road</p>\n      <p><a href=\"mailto:visit@lyra-spaceport.test\">visit@lyra-spaceport.test</a></p>\n    </footer>\n  </body>\n</html>\n"
+      },
+      "steps": [
+        {
+          "scroll": 1200
+        },
+        {
+          "inView": "header",
+          "label": "headerul, după o derulare în jos"
+        },
+        {
+          "onTop": "header",
+          "label": "headerul, peste excursii"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul Menu"
+        },
+        {
+          "visible": "#menu",
+          "label": "meniul"
+        },
+        {
+          "onTop": "#menu a:last-of-type",
+          "label": "ultimul link al meniului, peste excursii"
+        }
+      ]
+    },
+    {
+      "name": "Butonul Menu deschide și închide meniul",
+      "visible": true,
+      "width": 375,
+      "steps": [
+        {
+          "exists": "head script[src$=\"script.js\"][defer]",
+          "label": "un script.js în head care așteaptă toată pagina"
+        },
+        {
+          "hidden": "#menu",
+          "label": "meniul, înainte de orice apăsare"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul Menu, înainte de orice apăsare"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul Menu"
+        },
+        {
+          "visible": "#menu",
+          "label": "meniul, după ce e deschis"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "true",
+          "label": "butonul Menu, după ce e apăsat"
+        },
+        {
+          "layout": "#menu-button, #menu",
+          "arrange": "column",
+          "label": "butonul Menu și meniul deschis"
+        },
+        {
+          "layout": "#menu a",
+          "arrange": "column",
+          "label": "linkurile meniului"
+        },
+        {
+          "onTop": "#menu a",
+          "label": "primul link al meniului, peste pagină"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul Menu, a doua oară"
+        },
+        {
+          "hidden": "#menu",
+          "label": "meniul, după a doua apăsare"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul Menu, după a doua apăsare"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Un link din meniu îl închide",
+      "visible": true,
+      "steps": [
+        {
+          "click": "#menu-button",
+          "label": "butonul Menu"
+        },
+        {
+          "exists": "#menu a[href=\"#trips\"]",
+          "label": "un link din meniu către excursii"
+        },
+        {
+          "click": "#menu a[href=\"#trips\"]",
+          "label": "linkul meniului către excursii"
+        },
+        {
+          "hidden": "#menu",
+          "label": "meniul, după ce i s-a ales linkul"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul Menu, după ce s-a ales un link"
+        }
+      ]
+    },
+    {
+      "name": "Butonul unei excursii o alege",
+      "visible": true,
+      "steps": [
+        {
+          "text": "p#choice",
+          "equals": "No trip chosen yet",
+          "label": "paragraful cu id=\"choice\", înainte de orice alegere"
+        },
+        {
+          "click": "#trips article.trip:nth-of-type(2) button",
+          "label": "butonul celei de-a doua excursii"
+        },
+        {
+          "text": "p#choice",
+          "contains": "You chose: ",
+          "label": "paragraful cu id=\"choice\""
+        },
+        {
+          "exists": "#trips article.trip:nth-of-type(2).chosen",
+          "label": "a doua excursie, aleasă"
+        },
+        {
+          "differs": "#trips article.trip.chosen",
+          "from": "#trips article.trip:not(.chosen)",
+          "props": [
+            "background-color",
+            "border-top-color",
+            "border-top-width",
+            "box-shadow",
+            "outline-style",
+            "color"
+          ],
+          "fromLabel": "the other trips",
+          "label": "excursia aleasă"
+        },
+        {
+          "click": "#trips article.trip:nth-of-type(1) button",
+          "label": "butonul primei excursii"
+        },
+        {
+          "count": "#trips article.trip.chosen",
+          "equals": 1,
+          "label": "excursii alese"
+        },
+        {
+          "exists": "#trips article.trip:nth-of-type(1).chosen",
+          "label": "prima excursie, aleasă"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}
