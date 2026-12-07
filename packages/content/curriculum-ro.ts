@@ -512,6 +512,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'page-frame': 'Scheletul paginii',
     'page-title': 'Titlul din tab',
     'attributes-and-lang': 'Atribute și lang',
+    'any-letter': 'Orice literă',
+    headings: 'Titluri',
+    'headings-by-meaning': 'Titluri după înțeles',
+    'paragraphs-and-line-breaks': 'Spații și Enter',
+    'line-breaks': 'Rânduri noi',
   },
 };
 
