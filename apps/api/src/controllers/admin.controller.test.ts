@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { Request, Response } from 'express';
+import { AppError } from '@cyberstars-framework/server-kit/errors';
 
 const mockService = { getStats: vi.fn() };
 vi.mock('../services/admin.service.js', () => mockService);
@@ -7,8 +8,10 @@ const mockNotifications = { announce: vi.fn(), listAnnouncements: vi.fn() };
 vi.mock('../services/notifications.service.js', () => mockNotifications);
 const mockPolls = { send: vi.fn(), list: vi.fn() };
 vi.mock('../services/polls.service.js', () => mockPolls);
+const mockUserRepo = { getRole: vi.fn(), updateRole: vi.fn() };
+vi.mock('../repositories/user.repository.js', () => mockUserRepo);
 
-const { getStats, sendAnnouncement, getAnnouncements, sendPoll, getPolls } =
+const { getStats, sendAnnouncement, getAnnouncements, sendPoll, getPolls, updateUserRole } =
   await import('./admin.controller.js');
 
 function mockReq(query: Record<string, unknown> = {}): Request {
@@ -119,5 +122,156 @@ describe('getPolls', () => {
     const next = vi.fn();
     await getPolls(mockReq(), mockRes(), next);
     expect(next).toHaveBeenCalledWith(expect.any(Error));
+  });
+});
+
+// A role change request: who asks, about whom, and the role they ask for
+function roleReq(overrides: Partial<Request>): Request {
+  return { params: {}, body: {}, ...overrides } as unknown as Request;
+}
+
+describe('updateUserRole', () => {
+  it('returns 403 for non-admin', async () => {
+    mockUserRepo.getRole.mockResolvedValue('MODERATOR');
+    const next = vi.fn();
+    await updateUserRole(
+      roleReq({
+        user: { id: 1 } as Request['user'],
+        params: { userId: '2' } as Record<string, string>,
+        body: { role: 'MODERATOR' },
+      }),
+      mockRes(),
+      next,
+    );
+    expect((next.mock.calls[0][0] as AppError).statusCode).toBe(403);
+  });
+
+  it('returns 400 for a non-numeric user ID', async () => {
+    mockUserRepo.getRole.mockResolvedValue('ADMIN');
+    const next = vi.fn();
+    await updateUserRole(
+      roleReq({
+        user: { id: 1 } as Request['user'],
+        params: { userId: 'abc' } as Record<string, string>,
+        body: { role: 'MODERATOR' },
+      }),
+      mockRes(),
+      next,
+    );
+    expect((next.mock.calls[0][0] as AppError).statusCode).toBe(400);
+  });
+
+  it('returns 400 when admin tries to change own role', async () => {
+    mockUserRepo.getRole.mockResolvedValue('ADMIN');
+    const next = vi.fn();
+    await updateUserRole(
+      roleReq({
+        user: { id: 1 } as Request['user'],
+        params: { userId: '1' } as Record<string, string>,
+        body: { role: 'USER' },
+      }),
+      mockRes(),
+      next,
+    );
+    expect((next.mock.calls[0][0] as AppError).statusCode).toBe(400);
+  });
+
+  it('updates role successfully', async () => {
+    mockUserRepo.getRole.mockResolvedValueOnce('ADMIN').mockResolvedValueOnce('USER');
+    mockUserRepo.updateRole.mockResolvedValue(undefined);
+    const res = mockRes();
+    await updateUserRole(
+      roleReq({
+        user: { id: 1 } as Request['user'],
+        params: { userId: '2' } as Record<string, string>,
+        body: { role: 'MODERATOR' },
+      }),
+      res,
+      vi.fn(),
+    );
+    expect(mockUserRepo.updateRole).toHaveBeenCalledWith(2, 'MODERATOR');
+    expect(res.json).toHaveBeenCalledWith({ ok: true });
+  });
+
+  it('blocks a plain admin from promoting to admin', async () => {
+    mockUserRepo.getRole.mockResolvedValueOnce('ADMIN').mockResolvedValueOnce('USER');
+    const next = vi.fn();
+    await updateUserRole(
+      roleReq({
+        user: { id: 1 } as Request['user'],
+        params: { userId: '2' } as Record<string, string>,
+        body: { role: 'ADMIN' },
+      }),
+      mockRes(),
+      next,
+    );
+    expect((next.mock.calls[0][0] as AppError).statusCode).toBe(403);
+    expect(mockUserRepo.updateRole).not.toHaveBeenCalled();
+  });
+
+  it('blocks a plain admin from demoting another admin', async () => {
+    mockUserRepo.getRole.mockResolvedValueOnce('ADMIN').mockResolvedValueOnce('ADMIN');
+    const next = vi.fn();
+    await updateUserRole(
+      roleReq({
+        user: { id: 1 } as Request['user'],
+        params: { userId: '2' } as Record<string, string>,
+        body: { role: 'USER' },
+      }),
+      mockRes(),
+      next,
+    );
+    expect((next.mock.calls[0][0] as AppError).statusCode).toBe(403);
+    expect(mockUserRepo.updateRole).not.toHaveBeenCalled();
+  });
+
+  it('blocks anyone from modifying the founder', async () => {
+    mockUserRepo.getRole.mockResolvedValueOnce('ADMIN').mockResolvedValueOnce('FOUNDER');
+    const next = vi.fn();
+    await updateUserRole(
+      roleReq({
+        user: { id: 1 } as Request['user'],
+        params: { userId: '2' } as Record<string, string>,
+        body: { role: 'USER' },
+      }),
+      mockRes(),
+      next,
+    );
+    expect((next.mock.calls[0][0] as AppError).statusCode).toBe(403);
+    expect(mockUserRepo.updateRole).not.toHaveBeenCalled();
+  });
+
+  it('lets the founder promote a user to admin', async () => {
+    mockUserRepo.getRole.mockResolvedValueOnce('FOUNDER').mockResolvedValueOnce('USER');
+    mockUserRepo.updateRole.mockResolvedValue(undefined);
+    const res = mockRes();
+    await updateUserRole(
+      roleReq({
+        user: { id: 1 } as Request['user'],
+        params: { userId: '2' } as Record<string, string>,
+        body: { role: 'ADMIN' },
+      }),
+      res,
+      vi.fn(),
+    );
+    expect(mockUserRepo.updateRole).toHaveBeenCalledWith(2, 'ADMIN');
+    expect(res.json).toHaveBeenCalledWith({ ok: true });
+  });
+
+  it('lets the founder demote an admin', async () => {
+    mockUserRepo.getRole.mockResolvedValueOnce('FOUNDER').mockResolvedValueOnce('ADMIN');
+    mockUserRepo.updateRole.mockResolvedValue(undefined);
+    const res = mockRes();
+    await updateUserRole(
+      roleReq({
+        user: { id: 1 } as Request['user'],
+        params: { userId: '2' } as Record<string, string>,
+        body: { role: 'USER' },
+      }),
+      res,
+      vi.fn(),
+    );
+    expect(mockUserRepo.updateRole).toHaveBeenCalledWith(2, 'USER');
+    expect(res.json).toHaveBeenCalledWith({ ok: true });
   });
 });

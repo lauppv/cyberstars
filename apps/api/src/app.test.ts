@@ -267,6 +267,13 @@ describe('the forum switch', () => {
       OFF_FEATURES.forum = true;
     }
   });
+
+  // Changing a role used to live under /api/forum and went quiet with it
+  it('switched off, the role change still asks for an account, not 404', async () => {
+    expect(OFF_FEATURES.forum).toBe(true);
+    const res = await request(app).put('/api/admin/users/2/role').send({ role: 'MODERATOR' });
+    expect(res.status).toBe(401);
+  });
 });
 
 describe('preview feature gate', () => {

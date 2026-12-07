@@ -37,3 +37,8 @@ export const pollSchema = z.object({
     }),
   other: z.boolean().optional(),
 });
+
+// FOUNDER is never assignable: there is one founder, set in the database
+export const updateUserRoleSchema = z.object({
+  role: z.enum(['USER', 'MODERATOR', 'ADMIN']),
+});

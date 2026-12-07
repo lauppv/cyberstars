@@ -7,7 +7,6 @@ import {
   createPostSchema,
   updatePostSchema,
   toggleReactionSchema,
-  updateUserRoleSchema,
   categorySchema,
 } from '../schemas/forum.schema.js';
 import * as forumController from '../controllers/forum.controller.js';
@@ -79,12 +78,5 @@ router.put(
   forumController.updatePost,
 );
 router.delete('/posts/:postId', authenticateToken, forumController.deletePost);
-
-router.put(
-  '/users/:userId/role',
-  authenticateToken,
-  validateBody(updateUserRoleSchema),
-  forumController.updateUserRole,
-);
 
 export default router;
