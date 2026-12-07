@@ -703,6 +703,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'or-default': 'O valoare implicită cu ||',
     switch: 'switch',
     trim: 'Spațiile de la capete',
+    'string-includes': 'Caută într-un text',
+    'string-slice': 'Taie un text în bucăți',
+    'regex-test': 'Expresii regulate',
+    'regex-patterns': 'Forma unui text',
+    'pattern-attribute': 'Atributul pattern',
   },
 };
 

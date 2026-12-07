@@ -1,0 +1,202 @@
+{
+  "cases": [
+    {
+      "name": "Un număr de ecuson care respectă regula apare pe tichet",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "exists": "form#booking input#badge-number[name=\"badge\"]",
+          "label": "o căsuță cu id=\"badge-number\" și name=\"badge\" în formular"
+        },
+        {
+          "exists": "label[for=\"badge-number\"]",
+          "label": "eticheta căsuței pentru numărul ecusonului"
+        },
+        {
+          "order": [
+            "#email",
+            "label[for=\"badge-number\"]",
+            "#badge-number",
+            "label[for=\"phone\"]"
+          ],
+          "label": "căsuța pentru email, apoi eticheta și căsuța pentru numărul ecusonului, apoi eticheta căsuței pentru telefon"
+        },
+        {
+          "text": "#pass-badge",
+          "equals": "No valid badge yet",
+          "label": "numărul ecusonului de pe tichet la început (#pass-badge)"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "OS4821",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "text": "#pass-badge",
+          "equals": "OS4821",
+          "label": "numărul ecusonului de pe tichet (#pass-badge)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Un număr care încalcă regula nu apare",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#badge-number",
+          "text": "OS482",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "text": "#pass-badge",
+          "equals": "No valid badge yet",
+          "label": "numărul ecusonului de pe tichet cu OS482, cu o cifră în minus (#pass-badge)"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "os4821",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "text": "#pass-badge",
+          "equals": "No valid badge yet",
+          "label": "numărul ecusonului de pe tichet cu os4821, cu litere mici (#pass-badge)"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "OS48215",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "text": "#pass-badge",
+          "equals": "No valid badge yet",
+          "label": "numărul ecusonului de pe tichet cu OS48215, cu o cifră în plus (#pass-badge)"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "XOS4821",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "text": "#pass-badge",
+          "equals": "No valid badge yet",
+          "label": "numărul ecusonului de pe tichet cu XOS4821, cu o literă în plus (#pass-badge)"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "VB1090",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "text": "#pass-badge",
+          "equals": "VB1090",
+          "label": "numărul ecusonului de pe tichet (#pass-badge)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "O căsuță goală n-are ecuson",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#badge-number",
+          "text": "KA2077",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "text": "#pass-badge",
+          "equals": "KA2077",
+          "label": "numărul ecusonului de pe tichet (#pass-badge)"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "text": "#pass-badge",
+          "equals": "No valid badge yet",
+          "label": "numărul ecusonului de pe tichet după ce căsuța e golită (#pass-badge)"
+        }
+      ]
+    },
+    {
+      "name": "Alte numere",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#badge-number",
+          "text": "AB12C4",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "text": "#pass-badge",
+          "equals": "No valid badge yet",
+          "label": "numărul ecusonului de pe tichet (#pass-badge)"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "ZZ0000",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "text": "#pass-badge",
+          "equals": "ZZ0000",
+          "label": "numărul ecusonului de pe tichet (#pass-badge)"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "I1234",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "text": "#pass-badge",
+          "equals": "No valid badge yet",
+          "label": "numărul ecusonului de pe tichet (#pass-badge)"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "XID12345",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "text": "#pass-badge",
+          "equals": "No valid badge yet",
+          "label": "numărul ecusonului de pe tichet (#pass-badge)"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "ID 1234",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "text": "#pass-badge",
+          "equals": "No valid badge yet",
+          "label": "numărul ecusonului de pe tichet (#pass-badge)"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "TL0099",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "text": "#pass-badge",
+          "equals": "TL0099",
+          "label": "numărul ecusonului de pe tichet (#pass-badge)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}
