@@ -678,6 +678,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     textareas: 'Căsuțe pentru texte lungi',
     'button-types': 'Tipuri de butoane',
     'required-fields': 'Câmpuri obligatorii',
+    'length-limits': 'Limite de lungime',
+    'form-action': 'Unde merge un formular',
+    'boarding-html-recap': 'Recapitulare HTML',
+    'fields-look': 'Cum arată căsuțele',
+    'form-layout': 'Așezarea formularului',
   },
 };
 
