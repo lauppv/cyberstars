@@ -10,6 +10,7 @@ import { securityHeaders } from './middleware/securityHeaders.js';
 import { serveStatic } from './middleware/static.js';
 import { auth } from './services/auth.js';
 import { requireFeatureAccess } from './middleware/features.js';
+import { optionalAuth } from './middleware/auth.js';
 import progressRoutes from './routes/progress.routes.js';
 import lessonsRoutes from './routes/lessons.routes.js';
 import forumRoutes from './routes/forum.routes.js';
@@ -75,8 +76,9 @@ app.use('/auth', auth.router);
 app.use('/api/progress', progressRoutes);
 app.use('/api/lessons', lessonsRoutes);
 // Answers 404 while the forum is switched off (OFF_FEATURES), before any of
-// its routes asks for an account, so a guest gets the same answer
-app.use('/api/forum', requireFeatureAccess('forum'), forumRoutes);
+// its routes asks for an account, so a guest gets the same answer. optionalAuth
+// first, so the gate knows an admin if the forum is ever put in preview.
+app.use('/api/forum', optionalAuth, requireFeatureAccess('forum'), forumRoutes);
 app.use('/api/terminal', terminalRoutes);
 app.use('/api/support', supportRoutes);
 app.use('/api/profile', profileRoutes);
