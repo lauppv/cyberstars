@@ -831,6 +831,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'theme-on-every-page': 'Tema pe fiecare pagină',
     'settings-js-recap': 'Recapitulare JavaScript',
     'todo-list-project': 'Proiect: Sarcinile mele',
+    'template-element': 'Un card păstrat pentru mai târziu',
+    'aria-busy': 'Încă se încarcă',
+    'tracker-html-recap': 'Recapitulare HTML',
+    spinner: 'Un spinner',
+    skeleton: 'Carduri schelet',
   },
 };
 

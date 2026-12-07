@@ -1,0 +1,74 @@
+{
+  "cases": [
+    {
+      "name": "Lista spune că încă se încarcă",
+      "visible": true,
+      "page": "tracker.html",
+      "steps": [
+        {
+          "attr": "#ships",
+          "name": "aria-busy",
+          "equals": "true",
+          "label": "lista #ships"
+        },
+        {
+          "count": "#ships li",
+          "equals": 0,
+          "label": "elemente în lista #ships"
+        }
+      ]
+    },
+    {
+      "name": "Un rând le spune tuturor că se încarcă navele",
+      "visible": true,
+      "page": "tracker.html",
+      "steps": [
+        {
+          "text": "main #tracker-status",
+          "contains": "Loading",
+          "label": "paragraful #tracker-status"
+        },
+        {
+          "attr": "#tracker-status",
+          "name": "aria-live",
+          "equals": "polite",
+          "label": "paragraful #tracker-status"
+        },
+        {
+          "order": ["#tracker-status", "#ships"],
+          "label": "rândul #tracker-status, apoi lista #ships"
+        },
+        {
+          "visible": "#tracker-status",
+          "label": "paragraful #tracker-status"
+        }
+      ]
+    },
+    {
+      "name": "Doar lista e ocupată",
+      "page": "tracker.html",
+      "steps": [
+        {
+          "count": "[aria-busy]",
+          "equals": 1,
+          "label": "elemente cu aria-busy"
+        }
+      ]
+    },
+    {
+      "name": "Cardul așteaptă tot în șablonul lui",
+      "page": "tracker.html",
+      "steps": [
+        {
+          "exists": "main template#ship-template",
+          "label": "un <template> cu id-ul ship-template în partea principală"
+        },
+        {
+          "count": ".ship-name, .ship-class, .ship-status",
+          "equals": 0,
+          "label": "părți ale unui card arătate pe pagină"
+        }
+      ]
+    }
+  ]
+}

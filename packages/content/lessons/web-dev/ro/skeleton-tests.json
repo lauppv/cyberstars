@@ -1,0 +1,143 @@
+{
+  "cases": [
+    {
+      "name": "Blocuri gri așteaptă acolo unde vor veni cardurile",
+      "visible": true,
+      "page": "tracker.html",
+      "steps": [
+        {
+          "count": "#ships > li.skeleton",
+          "atLeast": 3,
+          "label": "carduri schelet (li.skeleton) în lista #ships"
+        },
+        {
+          "style": "#ships > li.skeleton",
+          "prop": "height",
+          "atLeast": 60,
+          "every": true,
+          "label": "fiecare card schelet"
+        },
+        {
+          "fills": "#ships > li.skeleton",
+          "label": "primul card schelet"
+        },
+        {
+          "differs": "#ships > li.skeleton",
+          "from": "main > p",
+          "props": ["background-color"],
+          "fromLabel": "the paragraphs of the page",
+          "label": "cardurile schelet"
+        },
+        {
+          "text": "#ships",
+          "equals": "",
+          "label": "lista #ships"
+        },
+        {
+          "style": "#ships > li",
+          "prop": "list-style-type",
+          "equals": "none",
+          "every": true,
+          "label": "fiecare element al listei #ships (bulina lui)"
+        }
+      ]
+    },
+    {
+      "name": "Le întâlnește doar ochiul",
+      "visible": true,
+      "page": "tracker.html",
+      "steps": [
+        {
+          "count": "#ships > li.skeleton[aria-hidden=\"true\"]",
+          "atLeast": 3,
+          "label": "carduri schelet cu aria-hidden=\"true\""
+        },
+        {
+          "count": "#ships > li.skeleton:not([aria-hidden=\"true\"])",
+          "equals": 0,
+          "label": "carduri schelet pe care le întâlnește un cititor de ecran"
+        },
+        {
+          "attr": "#ships",
+          "name": "aria-busy",
+          "equals": "true",
+          "label": "lista #ships"
+        }
+      ]
+    },
+    {
+      "name": "Și în modul întunecat",
+      "visible": true,
+      "page": "tracker.html",
+      "colorScheme": "dark",
+      "steps": [
+        {
+          "count": "#ships > li.skeleton",
+          "atLeast": 3,
+          "label": "carduri schelet (li.skeleton) în lista #ships"
+        },
+        {
+          "style": "#ships > li.skeleton",
+          "prop": "height",
+          "atLeast": 60,
+          "every": true,
+          "label": "fiecare card schelet"
+        },
+        {
+          "fills": "#ships > li.skeleton",
+          "label": "primul card schelet"
+        },
+        {
+          "differs": "#ships > li.skeleton",
+          "from": "main > p",
+          "props": ["background-color"],
+          "fromLabel": "the paragraphs of the page",
+          "label": "cardurile schelet"
+        }
+      ]
+    },
+    {
+      "name": "Și pe un telefon",
+      "page": "tracker.html",
+      "width": 375,
+      "steps": [
+        {
+          "count": "#ships > li.skeleton",
+          "atLeast": 3,
+          "label": "carduri schelet (li.skeleton) în lista #ships"
+        },
+        {
+          "style": "#ships > li.skeleton",
+          "prop": "height",
+          "atLeast": 60,
+          "every": true,
+          "label": "fiecare card schelet"
+        },
+        {
+          "fills": "#ships > li.skeleton",
+          "label": "primul card schelet"
+        },
+        {
+          "differs": "#ships > li.skeleton",
+          "from": "main > p",
+          "props": ["background-color"],
+          "fromLabel": "the paragraphs of the page",
+          "label": "cardurile schelet"
+        },
+        {
+          "fits": true
+        }
+      ]
+    },
+    {
+      "name": "Spinnerul se învârte în continuare",
+      "page": "tracker.html",
+      "steps": [
+        {
+          "animated": "#tracker-status > .spinner",
+          "label": "spinnerul"
+        }
+      ]
+    }
+  ]
+}
