@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "name": "Programul are clasa hours",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "h2#visiting + p.hours",
+          "label": "programul, chiar sub Visiting Hours (<p class=\"hours\">)"
+        }
+      ]
+    },
+    {
+      "name": "Programul stă pe un panou al lui",
+      "visible": true,
+      "steps": [
+        {
+          "differs": ".hours",
+          "from": "p:not(.hours):not(.warning)",
+          "props": ["background-color"],
+          "fromLabel": "the other paragraphs",
+          "label": "programul"
+        }
+      ]
+    },
+    {
+      "name": "Programul e într-un font monospace, centrat",
+      "visible": true,
+      "steps": [
+        {
+          "style": ".hours",
+          "prop": "font-family",
+          "endsWith": "monospace",
+          "label": "programul"
+        },
+        {
+          "style": ".hours",
+          "prop": "text-align",
+          "equals": "center",
+          "label": "programul"
+        }
+      ]
+    },
+    {
+      "name": "Programul se citește ușor",
+      "visible": true,
+      "steps": [
+        {
+          "contrast": ".hours",
+          "atLeast": 4.5,
+          "label": "programul"
+        }
+      ]
+    }
+  ]
+}

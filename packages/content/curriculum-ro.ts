@@ -547,6 +547,9 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'text-align': 'Alinierea textului',
     units: 'Pixeli și font-size',
     rem: 'rem',
+    'images-that-fit': 'Imagini care încap',
+    'home-css-recap': 'Recapitulare CSS',
+    'crew-profile-project': 'Proiect: Profilul unui membru al echipajului',
   },
 };
 
