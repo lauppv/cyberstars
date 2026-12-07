@@ -783,6 +783,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     map: 'map',
     'filter-then-map': 'filter, apoi map',
     reduce: 'reduce',
+    find: 'Primul care se potrivește: find',
+    'some-and-every': 'E vreunul? Sunt toate?',
+    'for-in': 'Fiecare cheie a unui obiect',
+    'object-keys-and-values': 'Chei și valori',
+    'object-entries': 'Fiecare cheie cu valoarea ei',
   },
 };
 
