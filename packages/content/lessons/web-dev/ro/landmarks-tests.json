@@ -1,0 +1,78 @@
+{
+  "cases": [
+    {
+      "name": "Pagina principală are două meniuri, fiecare cu un nume",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "header nav[aria-label]:not([aria-label=\"\"])",
+          "label": "un nume (aria-label) pe meniul din header"
+        },
+        {
+          "exists": "main nav[aria-label]:not([aria-label=\"\"]) a[href=\"#today\"]",
+          "label": "un al doilea meniu cu un nume (aria-label) în <main>, cu linkul către azi"
+        },
+        {
+          "exists": "main nav[aria-label]:not([aria-label=\"\"]) a[href=\"#visiting\"]",
+          "label": "linkul către orele de vizită, în al doilea meniu"
+        },
+        {
+          "click": "main nav a[href=\"#visiting\"]",
+          "label": "linkul către orele de vizită"
+        },
+        {
+          "inView": "#visiting",
+          "label": "orele de vizită (#visiting)"
+        }
+      ]
+    },
+    {
+      "name": "Meniul fiecărei pagini are un nume",
+      "visible": true,
+      "steps": [
+        {
+          "open": "crew.html"
+        },
+        {
+          "exists": "header nav[aria-label]:not([aria-label=\"\"])",
+          "label": "un nume (aria-label) pe meniul din header"
+        },
+        {
+          "open": "people/vega.html"
+        },
+        {
+          "exists": "header nav[aria-label]:not([aria-label=\"\"])",
+          "label": "un nume (aria-label) pe meniul din header"
+        },
+        {
+          "open": "schedule.html"
+        },
+        {
+          "exists": "header nav[aria-label]:not([aria-label=\"\"])",
+          "label": "un nume (aria-label) pe meniul din header"
+        },
+        {
+          "open": "boarding.html"
+        },
+        {
+          "exists": "header nav[aria-label]:not([aria-label=\"\"])",
+          "label": "un nume (aria-label) pe meniul din header"
+        }
+      ]
+    },
+    {
+      "name": "Primul link de salt merge în continuare, pe un telefon",
+      "width": 375,
+      "steps": [
+        {
+          "click": "main nav a[href=\"#today\"]",
+          "label": "linkul către azi"
+        },
+        {
+          "inView": "#today",
+          "label": "partea despre azi (#today)"
+        }
+      ]
+    }
+  ]
+}

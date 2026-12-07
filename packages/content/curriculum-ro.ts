@@ -713,6 +713,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'aria-describedby': 'O eroare pe care o auzi',
     'boarding-js-recap': 'Recapitulare: JavaScript pentru formulare',
     'cargo-request-project': 'Proiect: Cerere de marfă',
+    'header-and-footer': 'Header și footer',
+    'main-element': 'Partea proprie a paginii',
+    landmarks: 'Repere',
+    'section-element': 'Secțiuni',
+    'article-element': 'Articole',
   },
 };
 

@@ -1,0 +1,158 @@
+{
+  "cases": [
+    {
+      "name": "Pagina principală are un header și un footer",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "body > header:first-child",
+          "label": "un header (<header>) chiar în partea de sus a paginii"
+        },
+        {
+          "text": "header .site-name",
+          "contains": "Orbital Station 7",
+          "label": "numele stației în header (.site-name)"
+        },
+        {
+          "exists": "header nav a[href$=\"crew.html\"]",
+          "label": "meniul (<nav>) în header"
+        },
+        {
+          "text": "body > footer:last-child",
+          "contains": "Docking Ring B",
+          "label": "un footer (<footer>) chiar la sfârșitul paginii"
+        },
+        {
+          "order": ["header", "h1", "footer"],
+          "label": "headerul, cel mai mare titlu și footerul"
+        }
+      ]
+    },
+    {
+      "name": "Fiecare pagină are același header și același footer",
+      "visible": true,
+      "steps": [
+        {
+          "open": "crew.html"
+        },
+        {
+          "exists": "body > header:first-child",
+          "label": "un header (<header>) chiar în partea de sus a paginii"
+        },
+        {
+          "text": "header .site-name",
+          "contains": "Orbital Station 7",
+          "label": "numele stației în header (.site-name)"
+        },
+        {
+          "exists": "header nav a[href$=\"crew.html\"]",
+          "label": "meniul (<nav>) în header"
+        },
+        {
+          "text": "body > footer:last-child",
+          "contains": "Docking Ring B",
+          "label": "un footer (<footer>) chiar la sfârșitul paginii"
+        },
+        {
+          "open": "people/vega.html"
+        },
+        {
+          "exists": "body > header:first-child",
+          "label": "un header (<header>) chiar în partea de sus a paginii"
+        },
+        {
+          "text": "header .site-name",
+          "contains": "Orbital Station 7",
+          "label": "numele stației în header (.site-name)"
+        },
+        {
+          "exists": "header nav a[href$=\"crew.html\"]",
+          "label": "meniul (<nav>) în header"
+        },
+        {
+          "text": "body > footer:last-child",
+          "contains": "Docking Ring B",
+          "label": "un footer (<footer>) chiar la sfârșitul paginii"
+        },
+        {
+          "open": "schedule.html"
+        },
+        {
+          "exists": "body > header:first-child",
+          "label": "un header (<header>) chiar în partea de sus a paginii"
+        },
+        {
+          "text": "header .site-name",
+          "contains": "Orbital Station 7",
+          "label": "numele stației în header (.site-name)"
+        },
+        {
+          "exists": "header nav a[href$=\"crew.html\"]",
+          "label": "meniul (<nav>) în header"
+        },
+        {
+          "text": "body > footer:last-child",
+          "contains": "Docking Ring B",
+          "label": "un footer (<footer>) chiar la sfârșitul paginii"
+        },
+        {
+          "open": "boarding.html"
+        },
+        {
+          "exists": "body > header:first-child",
+          "label": "un header (<header>) chiar în partea de sus a paginii"
+        },
+        {
+          "text": "header .site-name",
+          "contains": "Orbital Station 7",
+          "label": "numele stației în header (.site-name)"
+        },
+        {
+          "exists": "header nav a[href$=\"crew.html\"]",
+          "label": "meniul (<nav>) în header"
+        },
+        {
+          "text": "body > footer:last-child",
+          "contains": "Docking Ring B",
+          "label": "un footer (<footer>) chiar la sfârșitul paginii"
+        }
+      ]
+    },
+    {
+      "name": "Meniul duce peste tot, chiar și de pe pagina comandantului",
+      "steps": [
+        {
+          "open": "people/vega.html"
+        },
+        {
+          "click": "header nav a[href$=\"schedule.html\"]",
+          "label": "linkul din meniu spre orar"
+        },
+        {
+          "at": "schedule.html"
+        },
+        {
+          "click": "header nav a[href$=\"boarding.html\"]",
+          "label": "linkul din meniu spre pagina de îmbarcare"
+        },
+        {
+          "at": "boarding.html"
+        },
+        {
+          "click": "header nav a[href$=\"crew.html\"]",
+          "label": "linkul din meniu spre echipaj"
+        },
+        {
+          "at": "crew.html"
+        },
+        {
+          "click": "header nav a[href$=\"index.html\"]",
+          "label": "linkul din meniu către pagina principală"
+        },
+        {
+          "at": "index.html"
+        }
+      ]
+    }
+  ]
+}
