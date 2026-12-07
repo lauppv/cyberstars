@@ -628,6 +628,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'sibling-combinators': 'Frați',
     'table-borders': 'Bordurile unui tabel',
     'attribute-selectors': 'Selectori de atribute',
+    'pseudo-classes': 'Pseudo-clase',
+    focus: 'Focus',
+    'first-last-nth': 'Primul, ultimul, al n-lea',
+    'pseudo-elements': 'Pseudo-elemente',
+    'more-pseudo-elements': 'Mai multe pseudo-elemente',
   },
 };
 

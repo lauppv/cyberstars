@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "name": "Buletele listei echipajului sunt aurii",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "style": "#crew li",
+          "prop": "color",
+          "pseudo": "::marker",
+          "equals": "rgb(255, 209, 102)",
+          "label": "markerul unui element din lista echipajului"
+        },
+        {
+          "style": "#crew li",
+          "prop": "color",
+          "not": "rgb(255, 209, 102)",
+          "label": "cuvintele unui element din lista echipajului"
+        }
+      ]
+    },
+    {
+      "name": "Prima literă a introducerii e mare",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "style": "h1 + p",
+          "prop": "font-size",
+          "pseudo": "::first-letter",
+          "atLeast": 32,
+          "label": "prima literă a introducerii"
+        },
+        {
+          "style": "h1 + p",
+          "prop": "font-size",
+          "atMost": 18,
+          "label": "textul introducerii"
+        }
+      ]
+    }
+  ]
+}

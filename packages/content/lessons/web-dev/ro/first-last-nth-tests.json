@@ -1,0 +1,18 @@
+{
+  "cases": [
+    {
+      "name": "Rândurile pare au fundalul lor",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "differs": "#flights tbody tr:nth-child(even)",
+          "from": "#flights tbody tr:nth-child(odd)",
+          "props": ["background-color"],
+          "fromLabel": "the odd rows",
+          "label": "rândurile pare ale tabelului zborurilor"
+        }
+      ]
+    }
+  ]
+}
