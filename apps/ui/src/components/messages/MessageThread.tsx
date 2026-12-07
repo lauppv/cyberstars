@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Ban, Check, CheckCheck, Trash2 } from 'lucide-react';
+import { ArrowLeft, Ban, Check, CheckCheck, Smile, Trash2 } from 'lucide-react';
 import { Avatar } from '../ui/Avatar';
 import i18next from 'i18next';
 import { useMessages } from '../../context/MessagesContext';
@@ -8,6 +8,7 @@ import { useUserSocketFrames } from '../../context/UserSocketContext';
 import { MessageComposer } from './MessageComposer';
 import { MessageActions } from './MessageActions';
 import { BlockDialog, ConfirmDialog } from './ConfirmDialog';
+import { emoticonsToEmoji } from './emoticons';
 import * as blocksService from '../../services/blocksService';
 import { UserLink } from '../ui/UserLink';
 import { LoadError } from '../ui/LoadError';
@@ -59,11 +60,16 @@ function groupReactions(reactions: MessageReactionDTO[], currentUserId: number) 
 function ThreadHeader({
   other,
   onBack,
+  showEmoji,
+  onShowEmoji,
   onBlocked,
   onDelete,
 }: {
   other: ConversationParticipant;
   onBack: () => void;
+  // The account's switch: messages show :) and :D as emoji, or as typed
+  showEmoji: boolean;
+  onShowEmoji: (on: boolean) => void;
   // Set where Block is offered: after the block the conversation is hidden
   onBlocked?: () => void;
   // Set on a conversation that exists: deletes it only for the current user
@@ -91,6 +97,17 @@ function ThreadHeader({
         <span className="font-semibold text-[15px] text-[var(--text)] truncate">{other.name}</span>
       </UserLink>
       <div className="ml-auto flex-shrink-0 flex items-center gap-1">
+        <button
+          onClick={() => onShowEmoji(!showEmoji)}
+          aria-pressed={showEmoji}
+          aria-label={t('messages.showEmoji')}
+          title={t('messages.showEmoji')}
+          className={`w-8 h-8 flex items-center justify-center rounded-[var(--radius-sm)] hover:bg-[var(--surface2)] bg-transparent border-none cursor-pointer transition ${
+            showEmoji ? 'text-[var(--accent)]' : 'text-[var(--text3)] hover:text-[var(--text)]'
+          }`}
+        >
+          <Smile size={15} aria-hidden />
+        </button>
         {onDelete && (
           <button
             onClick={() => setDeleting(true)}
@@ -220,10 +237,14 @@ function MessageEditor({
 export function DraftThread({
   other,
   onSend,
+  showEmoji,
+  onShowEmoji,
   onBack,
 }: {
   other: ConversationParticipant;
   onSend: (content: string) => Promise<void>;
+  showEmoji: boolean;
+  onShowEmoji: (on: boolean) => void;
   onBack: () => void;
 }) {
   const [sendError, setSendError] = useState<string | null>(null);
@@ -237,7 +258,7 @@ export function DraftThread({
   };
   return (
     <div className="flex flex-col h-full">
-      <ThreadHeader other={other} onBack={onBack} />
+      <ThreadHeader other={other} onBack={onBack} showEmoji={showEmoji} onShowEmoji={onShowEmoji} />
       <div className="flex-1 chat-glow" />
       <MessageComposer onSend={send} error={sendError} />
     </div>
@@ -247,10 +268,15 @@ export function DraftThread({
 export function MessageThread({
   conversation,
   currentUserId,
+  showEmoji,
+  onShowEmoji,
   onBack,
 }: {
   conversation: ConversationDTO;
   currentUserId: number;
+  // Shown, never saved: the message stays as typed, so the switch works on old ones too
+  showEmoji: boolean;
+  onShowEmoji: (on: boolean) => void;
   onBack: () => void;
 }) {
   const { t } = useTranslation();
@@ -537,6 +563,8 @@ export function MessageThread({
       <ThreadHeader
         other={conversation.other}
         onBack={onBack}
+        showEmoji={showEmoji}
+        onShowEmoji={onShowEmoji}
         onBlocked={onBlocked}
         onDelete={onDelete}
       />
@@ -620,7 +648,11 @@ export function MessageThread({
                               : 'bg-[var(--glass)] border border-[var(--border)] text-[var(--text)]'
                         }`}
                       >
-                        {m.deleted ? t('messages.deletedMessage') : m.content}
+                        {m.deleted
+                          ? t('messages.deletedMessage')
+                          : showEmoji
+                            ? emoticonsToEmoji(m.content)
+                            : m.content}
                       </div>
                       {!m.deleted && (
                         <MessageActions

@@ -455,6 +455,7 @@
     "emptyHint": "Complete a lesson to claim the top spot."
   },
   "messages": {
+    "showEmoji": "Show emoticons as emoji",
     "conversations": "Conversations",
     "searchPlaceholder": "Search by name",
     "searchNone": "No one found",
