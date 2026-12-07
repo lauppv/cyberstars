@@ -1,0 +1,103 @@
+{
+  "cases": [
+    {
+      "name": "Cu mai puțină mișcare, pagina de bord stă pe loc",
+      "visible": true,
+      "page": "dashboard.html",
+      "colorScheme": "dark",
+      "reducedMotion": true,
+      "steps": [
+        {
+          "animated": "#pad-panel .live",
+          "off": true,
+          "label": "eticheta LIVE"
+        },
+        {
+          "visible": "#pad-panel .live",
+          "label": "eticheta LIVE"
+        },
+        {
+          "style": ".stats > .stat",
+          "prop": "transition-duration",
+          "equals": "0s",
+          "every": true,
+          "label": "tranziția fiecărui card"
+        },
+        {
+          "hover": "#crew-count",
+          "label": "cardul echipajului"
+        },
+        {
+          "style": "#crew-count",
+          "prop": "transform",
+          "equals": "none",
+          "label": "cardul echipajului, sub mouse"
+        },
+        {
+          "style": "#crew-count",
+          "prop": "border-top-color",
+          "equals": "rgb(255, 209, 102)",
+          "label": "bordura cardului echipajului, sub mouse"
+        }
+      ]
+    },
+    {
+      "name": "Cu mai puțină mișcare, iconițele temelor nu se rotesc",
+      "visible": true,
+      "page": "settings.html",
+      "reducedMotion": true,
+      "steps": [
+        {
+          "hover": "#theme-light",
+          "label": "butonul Light"
+        },
+        {
+          "style": "#theme-light span",
+          "prop": "transform",
+          "equals": "none",
+          "label": "iconița butonului Light, sub mouse"
+        },
+        {
+          "style": "#theme-system",
+          "prop": "transform",
+          "equals": "matrix(1.1, 0, 0, 1.1, 0, 0)",
+          "label": "butonul System apăsat, tot mai mare"
+        }
+      ]
+    },
+    {
+      "name": "Fără dorința asta, totul se mișcă la fel ca înainte",
+      "visible": true,
+      "page": "dashboard.html",
+      "colorScheme": "dark",
+      "steps": [
+        {
+          "animated": "#pad-panel .live",
+          "label": "eticheta LIVE"
+        },
+        {
+          "hover": "#crew-count",
+          "label": "cardul echipajului"
+        },
+        {
+          "style": "#crew-count",
+          "prop": "transform",
+          "equals": "matrix(1, 0, 0, 1, 0, -4)",
+          "label": "cardul echipajului, sub mouse"
+        }
+      ]
+    },
+    {
+      "name": "Mai puțină mișcare și în tema deschisă",
+      "page": "dashboard.html",
+      "reducedMotion": true,
+      "steps": [
+        {
+          "animated": "#pad-panel .live",
+          "off": true,
+          "label": "eticheta LIVE"
+        }
+      ]
+    }
+  ]
+}

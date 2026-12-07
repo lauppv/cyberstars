@@ -808,6 +808,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'transition-timing': 'Cum se mișcă schimbarea',
     translate: 'Mută-l: translate',
     'rotate-and-scale': 'Rotește-l, mărește-l',
+    keyframes: 'Animații cu cadre cheie',
+    'animation-repeat': 'O animație care continuă',
+    'dark-mode': 'Modul întunecat',
+    'reduced-motion': 'Mai puțină mișcare',
+    'visually-hidden': 'Doar pentru cititoarele de ecran',
   },
 };
 
