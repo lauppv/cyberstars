@@ -870,6 +870,12 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     import: 'Folosești cu import',
     'export-default': 'Lucrul principal al unui fișier',
     'shared-module': 'Un modul, două pagini',
+    classes: 'Clase',
+    'class-methods': 'Metode într-o clasă',
+    extends: 'O clasă care pornește de la alta',
+    super: 'Ce face deja prima clasă',
+    getters: 'O valoare calculată când e citită',
+    setters: 'O valoare verificată când e scrisă',
   },
 };
 
