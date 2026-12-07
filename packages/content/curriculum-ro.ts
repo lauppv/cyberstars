@@ -693,6 +693,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     hierarchy: 'Ierarhie',
     'boarding-css-recap': 'Recapitulare CSS',
     'field-value': 'Ce e într-o căsuță',
+    'event-object': 'Obiectul evenimentului',
+    'input-event': 'Evenimentul input',
+    'change-event': 'Evenimentul change',
+    'keyboard-events': 'Evenimente de la tastatură',
+    'submit-event': 'Evenimentul submit',
   },
 };
 
