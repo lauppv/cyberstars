@@ -1318,5 +1318,18 @@
     "excerpt": "Sam Altman predicts AI will generate more economic value than any previous technology, and argues for distributing that wealth broadly.",
     "author": "AI Desk",
     "readTime": "6 min"
+  },
+  {
+    "slug": "the-transistor-the-tiny-switch-inside-every-computer",
+    "cat": "hardware",
+    "tag": "HARDWARE",
+    "year": "1947",
+    "emoji": "🔌",
+    "grad": "linear-gradient(135deg,#2a1a40,#5a2f7a)",
+    "title": "The transistor: the tiny switch inside every computer",
+    "excerpt": "In December 1947, two scientists at Bell Labs made a weak signal stronger with a piece of germanium and two gold contacts. That small switch is now inside every computer, billions of times over.",
+    "author": "Theo",
+    "authorEm": "🦝",
+    "readTime": "4 min"
   }
 ]

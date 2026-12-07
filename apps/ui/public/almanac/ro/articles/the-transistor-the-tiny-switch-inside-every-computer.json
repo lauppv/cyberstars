@@ -1,0 +1,14 @@
+{
+  "slug": "the-transistor-the-tiny-switch-inside-every-computer",
+  "cat": "hardware",
+  "tag": "HARDWARE",
+  "year": "1947",
+  "emoji": "🔌",
+  "grad": "linear-gradient(135deg,#2a1a40,#5a2f7a)",
+  "title": "Tranzistorul: comutatorul mic din fiecare calculator",
+  "excerpt": "În decembrie 1947, doi cercetători de la Bell Labs au făcut un semnal slab mai puternic cu o bucată de germaniu și două contacte de aur. Acel comutator mic este azi în fiecare calculator, de miliarde de ori.",
+  "fullText": "În anii 1940, calculatoarele și rețelele de telefonie mergeau cu tuburi electronice. Un tub arăta ca un bec mic. Putea face un semnal slab mai puternic sau putea lucra ca un comutator pornit/oprit, dar era mare, se încălzea, consuma mult curent și se ardea des.\n\nLa Bell Labs, în New Jersey, o echipă condusă de William Shockley voia ceva mai bun: un comutator făcut dintr-un cristal solid, fără nimic care să se încălzească. Doi cercetători din echipă, John Bardeen și Walter Brattain, au făcut cele mai multe experimente.\n\nPe 16 decembrie 1947, a mers. Dispozitivul lor era o bucată mică de germaniu (un material gri care lasă curentul să treacă doar puțin), cu două contacte de aur apăsate foarte aproape unul de altul pe ea. Un semnal slab intra și ieșea mult mai puternic. Era primul tranzistor.\n\nO săptămână mai târziu, pe 23 decembrie, l-au arătat conducerii Bell Labs. Compania l-a ținut secret câteva luni și l-a anunțat în iunie 1948. Shockley nu apărea în primul brevet și nu i-a plăcut asta. În câteva săptămâni a proiectat o variantă mai bună și mai ușor de construit, tranzistorul cu joncțiuni.\n\nÎn 1956, Bardeen, Brattain și Shockley au primit împreună Premiul Nobel pentru Fizică.\n\nDe ce contează? Un calculator face totul cu comutatoare care sunt pornite sau oprite, 1 sau 0. Tranzistoarele au făcut aceste comutatoare mici, reci și ieftine. Întâi au ajuns în radiouri, apoi în calculatoare, apoi multe au fost puse împreună pe un singur cip. Intel 4004, în 1971, avea 2.300. Un cip de telefon de azi are miliarde.\n\nFiecare program pe care îl rulezi și fiecare linie de cod pe care o scrii ajung, la final, miliarde de comutatoare mici care se pornesc și se opresc.",
+  "author": "Theo",
+  "authorEm": "🦝",
+  "readTime": "4 min"
+}
