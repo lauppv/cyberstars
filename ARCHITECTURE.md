@@ -245,6 +245,7 @@ A student can block someone from a conversation or a profile, but not someone of
 | PUT    | `/api/profile/code-language` | Yes  | The language picked on a multi-language course      |
 | POST   | `/api/profile/avatar`        | Yes  | Upload an avatar                                    |
 | DELETE | `/api/profile/avatar`        | Yes  | Remove it                                           |
+| PUT    | `/api/profile/show-emoji`    | Yes  | Whether messages show emoticons as emoji            |
 | POST   | `/api/profile/password`      | Yes  | Change the password                                 |
 | POST   | `/api/profile/email/request` | Yes  | Send a code to a new email                          |
 | POST   | `/api/profile/email/confirm` | Yes  | Confirm it with the code                            |
