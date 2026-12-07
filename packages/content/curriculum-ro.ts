@@ -763,6 +763,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'grid-rows': 'Rândurile gridului',
     'grid-span': 'Peste două coloane',
     'grid-lines': 'Liniile gridului',
+    'grid-cell-align': 'Unde stă un element în celula lui',
+    'template-areas': 'Un grid desenat în cuvinte',
+    repeat: 'repeat()',
+    minmax: 'minmax()',
+    'auto-fit': 'Câte coloane încap',
   },
 };
 
