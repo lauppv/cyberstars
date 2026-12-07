@@ -865,6 +865,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'post-from-form': 'Un formular care trimite',
     'tracker-js-recap': 'Recapitulare JavaScript',
     'space-quiz-project': 'Proiect: Quiz spațial',
+    'module-script': 'Un script ca modul',
+    export: 'Împarți cu export',
+    import: 'Folosești cu import',
+    'export-default': 'Lucrul principal al unui fișier',
+    'shared-module': 'Un modul, două pagini',
   },
 };
 
