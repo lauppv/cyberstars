@@ -570,6 +570,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'min-and-max': 'Mărimi minime și maxime',
     'margins-and-centering': 'Centrarea unei cutii',
     'centering-text': 'Centrarea textului',
+    'body-is-a-box': 'Și body e o cutie',
+    display: 'display',
+    'bigger-targets': 'Ținte mai mari',
+    overflow: 'overflow',
+    ellipsis: 'Un rând tăiat scurt',
   },
 };
 

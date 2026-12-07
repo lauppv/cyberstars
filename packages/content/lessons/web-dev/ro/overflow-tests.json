@@ -1,0 +1,64 @@
+{
+  "cases": [
+    {
+      "name": "Orice card are un bio",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "count": "#cards > .card > p.bio:not(:empty)",
+          "atLeast": 4,
+          "label": "carduri cu un bio (<p class=\"bio\">)"
+        }
+      ]
+    },
+    {
+      "name": "Un bio are cel mult 100 de pixeli înălțime",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "size": "#cards > .card:nth-child(1) .bio",
+          "maxHeight": 100,
+          "label": "bio-ul cardului 1"
+        },
+        {
+          "size": "#cards > .card:nth-child(2) .bio",
+          "maxHeight": 100,
+          "label": "bio-ul cardului 2"
+        },
+        {
+          "size": "#cards > .card:nth-child(3) .bio",
+          "maxHeight": 100,
+          "label": "bio-ul cardului 3"
+        },
+        {
+          "size": "#cards > .card:nth-child(4) .bio",
+          "maxHeight": 100,
+          "label": "bio-ul cardului 4"
+        }
+      ]
+    },
+    {
+      "name": "Un bio lung se derulează în cutia lui",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "style": ".bio",
+          "prop": "overflow-y",
+          "every": true,
+          "not": "visible",
+          "label": "orice bio"
+        },
+        {
+          "style": ".bio",
+          "prop": "overflow-y",
+          "every": true,
+          "not": "hidden",
+          "label": "orice bio"
+        }
+      ]
+    }
+  ]
+}

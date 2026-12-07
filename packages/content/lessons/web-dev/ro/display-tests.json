@@ -1,0 +1,17 @@
+{
+  "cases": [
+    {
+      "name": "Primele două carduri stau unul lângă altul, cu părțile de sus aliniate",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "layout": "#cards > .card:nth-child(-n+2)",
+          "arrange": "row",
+          "align": "start",
+          "label": "primele două carduri"
+        }
+      ]
+    }
+  ]
+}
