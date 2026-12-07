@@ -615,6 +615,9 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'removing-elements': 'Cum scoți elemente',
     'old-lists': 'Liste vechi',
     'textcontent-and-innerhtml': 'textContent și innerHTML',
+    'innerhtml-danger': 'Pericolul din innerHTML',
+    'crew-js-recap': 'Recapitulare JavaScript',
+    'cargo-ledger-project': 'Proiect: registrul magaziei',
   },
 };
 
