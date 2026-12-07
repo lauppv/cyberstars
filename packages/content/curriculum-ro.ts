@@ -575,6 +575,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'bigger-targets': 'Ținte mai mari',
     overflow: 'overflow',
     ellipsis: 'Un rând tăiat scurt',
+    'borders-radius-shadows': 'Colțuri rotunde',
+    'one-border': 'Bordura unei singure părți',
+    shadows: 'Umbre',
+    'crew-css-recap': 'Recapitulare CSS',
+    'script-and-defer': 'Primul tău script',
   },
 };
 
