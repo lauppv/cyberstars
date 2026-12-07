@@ -43,6 +43,7 @@ import { SolutionModal } from '../components/code/SolutionModal';
 import { RunTestsButton } from '../components/judge/RunTestsButton';
 import { SolutionConfirmModal } from '../components/code/SolutionConfirmModal';
 import { ShareToForumModal } from '../components/forum/ShareToForumModal';
+import { isFeatureOff } from '@cyberstars/shared/features';
 import { SendFeedback } from '../components/support/SendFeedback';
 import { LessonTour } from '../components/tour/LessonTour';
 import { TourNotice } from '../components/tour/TourNotice';
@@ -996,7 +997,7 @@ export function LessonPage() {
                 {t('lesson.save')}
               </button>
             )}
-            {isLoggedIn && userCode.trim().length > 0 && (
+            {isLoggedIn && !isFeatureOff('forum') && userCode.trim().length > 0 && (
               <button
                 role="menuitem"
                 onClick={() => {
