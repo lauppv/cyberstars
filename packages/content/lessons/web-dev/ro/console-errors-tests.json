@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "Verificarea sistemelor rulează până la capăt",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "All systems go"
+        }
+      ]
+    },
+    {
+      "name": "Consola nu arată nicio eroare",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

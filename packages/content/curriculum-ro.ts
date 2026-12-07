@@ -580,6 +580,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     shadows: 'Umbre',
     'crew-css-recap': 'Recapitulare CSS',
     'script-and-defer': 'Primul tău script',
+    'console-log': 'Consola',
+    'console-errors': 'Cum citești o eroare',
+    'js-comments': 'Comentarii în JavaScript',
+    defer: 'Când rulează un script',
+    'let-and-const': 'const',
   },
 };
 

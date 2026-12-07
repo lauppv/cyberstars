@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "Consola arată Crew directory loaded",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "Crew directory loaded"
+        }
+      ]
+    },
+    {
+      "name": "Consola arată numărul 4",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "4"
+        }
+      ]
+    }
+  ]
+}
