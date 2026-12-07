@@ -1,0 +1,85 @@
+{
+  "cases": [
+    {
+      "name": "Camera de pe rampă pornește singură, fără sunet",
+      "visible": true,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "exists": "main video#pad-camera",
+          "label": "camera de pe rampă (#pad-camera) în partea principală"
+        },
+        {
+          "loaded": "#pad-camera",
+          "label": "camera de pe rampă (#pad-camera)"
+        },
+        {
+          "playing": "#pad-camera",
+          "label": "camera de pe rampă (#pad-camera)"
+        },
+        {
+          "muted": "#pad-camera",
+          "label": "camera de pe rampă (#pad-camera)"
+        }
+      ]
+    },
+    {
+      "name": "Camera de pe rampă poate fi pusă în continuare pe pauză",
+      "visible": true,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "attr": "#pad-camera",
+          "name": "controls",
+          "label": "camera de pe rampă (#pad-camera)"
+        }
+      ]
+    },
+    {
+      "name": "Video-ul lansării așteaptă în continuare un click pe play",
+      "visible": true,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "playing": "#launch-video",
+          "off": true,
+          "label": "video-ul lansării (#launch-video)"
+        },
+        {
+          "attr": "#launch-video",
+          "name": "controls",
+          "label": "video-ul lansării (#launch-video)"
+        }
+      ]
+    },
+    {
+      "name": "Camera de pe rampă o ia de la capăt când se termină",
+      "visible": true,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "playing": "#pad-camera",
+          "label": "camera de pe rampă (#pad-camera)"
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "playing": "#pad-camera",
+          "label": "camera de pe rampă (#pad-camera)"
+        }
+      ]
+    }
+  ]
+}

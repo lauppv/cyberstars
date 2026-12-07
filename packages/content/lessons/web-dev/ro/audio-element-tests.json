@@ -1,0 +1,65 @@
+{
+  "cases": [
+    {
+      "name": "Numărătoarea inversă, cu butoanele ei",
+      "visible": true,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "exists": "main audio#countdown",
+          "label": "numărătoarea inversă (#countdown) în partea principală"
+        },
+        {
+          "attr": "#countdown",
+          "name": "controls",
+          "label": "numărătoarea inversă (#countdown)"
+        },
+        {
+          "visible": "#countdown",
+          "label": "numărătoarea inversă (#countdown)"
+        },
+        {
+          "loaded": "#countdown",
+          "label": "numărătoarea inversă (#countdown)"
+        }
+      ]
+    },
+    {
+      "name": "Numărătoarea inversă îl așteaptă pe vizitator",
+      "visible": true,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "playing": "#countdown",
+          "off": true,
+          "label": "numărătoarea inversă (#countdown)"
+        }
+      ]
+    },
+    {
+      "name": "Video-urile sunt ca înainte",
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "playing": "#pad-camera",
+          "label": "camera de pe rampă (#pad-camera)"
+        },
+        {
+          "muted": "#pad-camera",
+          "label": "camera de pe rampă (#pad-camera)"
+        },
+        {
+          "playing": "#launch-video",
+          "off": true,
+          "label": "video-ul lansării (#launch-video)"
+        }
+      ]
+    }
+  ]
+}

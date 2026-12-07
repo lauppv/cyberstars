@@ -753,6 +753,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'wiki-js-recap': 'Recapitulare: JavaScript pentru wiki',
     'spaceport-launch-project': 'Proiect: Lansare la cosmodrom',
     'video-element': 'Video',
+    'video-on-its-own': 'Un video care pornește singur',
+    'audio-element': 'Sunet',
+    captions: 'Subtitrări',
+    'figure-and-figcaption': 'Figuri și legende',
+    'dashboard-html-recap': 'Recapitulare: HTML pentru pagina de bord',
   },
 };
 

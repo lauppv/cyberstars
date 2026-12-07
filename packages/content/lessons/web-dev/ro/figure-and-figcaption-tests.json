@@ -1,0 +1,66 @@
+{
+  "cases": [
+    {
+      "name": "Video-ul lansării și legenda lui sunt o singură figură",
+      "visible": true,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "exists": "main figure #launch-video",
+          "label": "o figură (<figure>) în jurul video-ului lansării"
+        },
+        {
+          "text": "figure:has(#launch-video) > figcaption",
+          "nonEmpty": true,
+          "label": "legenda video-ului lansării (<figcaption> în figura lui)"
+        },
+        {
+          "visible": "figure:has(#launch-video) > figcaption",
+          "label": "legenda video-ului lansării"
+        }
+      ]
+    },
+    {
+      "name": "Video-ul lansării merge ca înainte",
+      "visible": true,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "loaded": "#launch-video, #launch-video track",
+          "label": "video-ul lansării și cuvintele lui"
+        },
+        {
+          "attr": "#launch-video",
+          "name": "controls",
+          "label": "video-ul lansării (#launch-video)"
+        },
+        {
+          "playing": "#launch-video",
+          "off": true,
+          "label": "video-ul lansării (#launch-video)"
+        }
+      ]
+    },
+    {
+      "name": "Restul paginii de bord e ca înainte",
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "playing": "#pad-camera",
+          "label": "camera de pe rampă (#pad-camera)"
+        },
+        {
+          "attr": "#countdown",
+          "name": "controls",
+          "label": "numărătoarea inversă (#countdown)"
+        }
+      ]
+    }
+  ]
+}
