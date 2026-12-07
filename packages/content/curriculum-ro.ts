@@ -610,6 +610,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     functions: 'Funcții',
     parameters: 'Parametri',
     'return-values': 'Valori întoarse',
+    'doing-or-working-out': 'Faci sau calculezi',
+    'creating-and-removing-elements': 'Elemente noi',
+    'removing-elements': 'Cum scoți elemente',
+    'old-lists': 'Liste vechi',
+    'textcontent-and-innerhtml': 'textContent și innerHTML',
   },
 };
 

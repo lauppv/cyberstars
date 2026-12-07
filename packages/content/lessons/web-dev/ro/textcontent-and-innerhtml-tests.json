@@ -1,0 +1,33 @@
+{
+  "cases": [
+    {
+      "name": "Apare ultimul sosit, cu numele îngroșat",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "exists": "p#latest",
+          "label": "un paragraf cu id-ul latest"
+        },
+        {
+          "click": "button#add-rookie",
+          "label": "butonul Add a rookie"
+        },
+        {
+          "click": "button#add-rookie",
+          "label": "butonul Add a rookie"
+        },
+        {
+          "text": "#latest",
+          "equals": "Rookie 2 just arrived",
+          "label": "paragraful #latest"
+        },
+        {
+          "text": "#latest strong",
+          "equals": "Rookie 2",
+          "label": "numele îngroșat din #latest"
+        }
+      ]
+    }
+  ]
+}
