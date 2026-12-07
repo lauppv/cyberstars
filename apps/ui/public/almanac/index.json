@@ -691,7 +691,7 @@
     "emoji": "🟣",
     "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
     "title": "Claude 4: the model that says 'I don't know' honestly",
-    "excerpt": "Claude 4 brought calibrated uncertainty: it wouldn't just give answers, it would tell you how confident it was. A small change with enormous implications.",
+    "excerpt": "Claude 4 can say in plain words when it isn't sure. It shows no confidence score, so checking important facts is still your job.",
     "author": "AI Desk",
     "readTime": "5 min"
   },

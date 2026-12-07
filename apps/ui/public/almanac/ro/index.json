@@ -691,7 +691,7 @@
     "emoji": "🟣",
     "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
     "title": "Claude 4: modelul care spune sincer „nu știu”",
-    "excerpt": "Claude 4 a adus incertitudinea calibrată: nu doar dădea răspunsuri, ci îți spunea cât de încrezător era. O schimbare mică, cu implicații enorme.",
+    "excerpt": "Claude 4 poate spune în cuvinte simple când nu este sigur. Nu afișează niciun scor de încredere, așa că verificarea faptelor importante rămâne treaba ta.",
     "author": "Redacția AI",
     "readTime": "5 min"
   },
