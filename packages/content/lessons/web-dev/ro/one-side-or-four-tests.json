@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "name": "Lista de sarcini are fundalul ei",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "differs": "#duty + ol",
+          "from": "body",
+          "props": ["background-color"],
+          "fromLabel": "the page",
+          "label": "lista de sarcini"
+        }
+      ]
+    },
+    {
+      "name": "Are spațiu sus și jos",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "style": "#duty + ol",
+          "prop": "padding-top",
+          "atLeast": 8,
+          "label": "lista de sarcini"
+        },
+        {
+          "style": "#duty + ol",
+          "prop": "padding-bottom",
+          "atLeast": 8,
+          "label": "lista de sarcini"
+        }
+      ]
+    },
+    {
+      "name": "Are mai mult spațiu în stânga decât în dreapta",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "style": "#duty + ol",
+          "prop": "padding-left",
+          "atLeast": 32,
+          "label": "lista de sarcini"
+        },
+        {
+          "style": "#duty + ol",
+          "prop": "padding-right",
+          "atMost": 24,
+          "label": "lista de sarcini"
+        }
+      ]
+    }
+  ]
+}

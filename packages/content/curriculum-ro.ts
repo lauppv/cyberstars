@@ -560,6 +560,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     span: 'span',
     'crew-html-recap': 'Recapitulare HTML',
     'box-model': 'Orice element e o cutie',
+    borders: 'Border',
+    margins: 'Margin',
+    'one-side-or-four': 'O latură sau patru',
+    inspect: 'Inspect',
+    'margin-collapse': 'Margin-uri care se contopesc',
   },
 };
 
