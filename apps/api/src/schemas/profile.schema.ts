@@ -24,6 +24,10 @@ export const saveCodeLanguageSchema = z.object({
   language: z.enum(CODE_LANGUAGES),
 });
 
+export const saveShowEmojiSchema = z.object({
+  showEmoji: z.boolean(),
+});
+
 export const changePasswordSchema = z.object({
   currentPassword: z.string().min(1, 'Current password is required'),
   newPassword: passwordField,

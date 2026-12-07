@@ -8,6 +8,7 @@ import {
   updateProfileSchema,
   saveInterestsSchema,
   saveCodeLanguageSchema,
+  saveShowEmojiSchema,
   changePasswordSchema,
   requestEmailChangeSchema,
   confirmEmailChangeSchema,
@@ -55,6 +56,12 @@ router.put(
   authenticateToken,
   validateBody(saveCodeLanguageSchema),
   profileController.saveCodeLanguage,
+);
+router.put(
+  '/show-emoji',
+  authenticateToken,
+  validateBody(saveShowEmojiSchema),
+  profileController.saveShowEmoji,
 );
 router.post(
   '/avatar',
