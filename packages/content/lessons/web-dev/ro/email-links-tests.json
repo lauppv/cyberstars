@@ -1,0 +1,21 @@
+{
+  "cases": [
+    {
+      "name": "Un link începe un email către echipaj",
+      "visible": true,
+      "steps": [
+        {
+          "attr": "a[href^=\"mailto:\"]",
+          "name": "href",
+          "equals": "mailto:crew@station.example",
+          "label": "un link de email"
+        },
+        {
+          "text": "a[href^=\"mailto:\"]",
+          "nonEmpty": true,
+          "label": "linkul de email"
+        }
+      ]
+    }
+  ]
+}

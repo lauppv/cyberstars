@@ -522,6 +522,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'inline-and-block': 'Inline și bloc',
     comments: 'Comentarii',
     links: 'Linkuri',
+    'new-tab-links': 'Linkuri care deschid un tab nou',
+    'email-links': 'Linkuri de email',
+    'jump-links': 'Linkuri de salt',
+    'images-and-alt': 'Imagini',
+    'alt-text': 'Textul din alt',
   },
 };
 

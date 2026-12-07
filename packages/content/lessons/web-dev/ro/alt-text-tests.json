@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "name": "Poza stației spune ce arată",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "img[src=\"img/station.svg\"][alt]:not([alt=\"\"])",
+          "label": "poza stației cu cuvinte în alt"
+        }
+      ]
+    },
+    {
+      "name": "Linia apare între două părți, ca decor",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "h2 ~ img[src=\"img/divider.svg\"]:has(~ h2)",
+          "label": "linia (img/divider.svg) între două părți"
+        },
+        {
+          "loaded": "img[src=\"img/divider.svg\"]",
+          "label": "linia"
+        },
+        {
+          "attr": "img[src=\"img/divider.svg\"]",
+          "name": "alt",
+          "equals": "",
+          "label": "linia"
+        }
+      ]
+    }
+  ]
+}

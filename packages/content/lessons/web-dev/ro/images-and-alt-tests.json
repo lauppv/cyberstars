@@ -1,0 +1,18 @@
+{
+  "cases": [
+    {
+      "name": "Poza stației apare chiar sub titlu",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "body > h1 + img[src=\"img/station.svg\"], body > h1 + p > img[src=\"img/station.svg\"]",
+          "label": "poza stației (img/station.svg) chiar sub titlu"
+        },
+        {
+          "loaded": "img[src=\"img/station.svg\"]",
+          "label": "poza stației"
+        }
+      ]
+    }
+  ]
+}
