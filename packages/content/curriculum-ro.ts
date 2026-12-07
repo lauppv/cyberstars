@@ -743,6 +743,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'z-index': 'Cine e deasupra',
     'wiki-css-recap': 'Recapitulare: CSS pentru wiki',
     'arrow-functions': 'Funcții săgeată',
+    'default-parameters': 'Parametri cu valoare implicită',
+    scope: 'Unde trăiește o variabilă',
+    'style-property': 'Un stil din script',
+    bubbling: 'Evenimentele urcă',
+    'event-delegation': 'Un ascultător pentru toți',
   },
 };
 
