@@ -698,6 +698,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'change-event': 'Evenimentul change',
     'keyboard-events': 'Evenimente de la tastatură',
     'submit-event': 'Evenimentul submit',
+    'prevent-default': 'Oprește ce face browserul singur',
+    'truthy-and-falsy': 'Truthy și falsy',
+    'or-default': 'O valoare implicită cu ||',
+    switch: 'switch',
+    trim: 'Spațiile de la capete',
   },
 };
 
