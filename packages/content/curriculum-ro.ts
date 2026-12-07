@@ -683,6 +683,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'boarding-html-recap': 'Recapitulare HTML',
     'fields-look': 'Cum arată căsuțele',
     'form-layout': 'Așezarea formularului',
+    'focus-visible': 'Un inel doar pentru tastatură',
+    'valid-and-invalid': 'Valid și invalid',
+    'user-invalid': 'După ce încearcă vizitatorul',
+    'checked-state': 'Variante bifate',
+    'disabled-fields': 'Căsuțe dezactivate',
   },
 };
 

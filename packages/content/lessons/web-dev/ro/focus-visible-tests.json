@@ -1,0 +1,218 @@
+{
+  "cases": [
+    {
+      "name": "Tab arată un inel clar pe următoarea căsuță",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "press": "Tab",
+          "on": "#passenger",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "style": "#email",
+          "prop": "outline-width",
+          "atLeast": 2,
+          "label": "căsuța pentru email, la care ajungi cu Tab"
+        },
+        {
+          "style": "#email",
+          "prop": "outline-style",
+          "not": "auto",
+          "label": "căsuța pentru email, la care ajungi cu Tab"
+        },
+        {
+          "style": "#email",
+          "prop": "outline-style",
+          "not": "none",
+          "label": "căsuța pentru email, la care ajungi cu Tab"
+        }
+      ]
+    },
+    {
+      "name": "Și pe listă, pe note și pe butoane",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "press": "Tab",
+          "on": "#phone",
+          "label": "căsuța pentru telefon"
+        },
+        {
+          "style": "#flight",
+          "prop": "outline-width",
+          "atLeast": 2,
+          "label": "lista de zboruri, la care ajungi cu Tab"
+        },
+        {
+          "style": "#flight",
+          "prop": "outline-style",
+          "not": "auto",
+          "label": "lista de zboruri, la care ajungi cu Tab"
+        },
+        {
+          "style": "#flight",
+          "prop": "outline-style",
+          "not": "none",
+          "label": "lista de zboruri, la care ajungi cu Tab"
+        },
+        {
+          "press": "Tab",
+          "on": "#notes",
+          "label": "căsuța pentru note"
+        },
+        {
+          "style": "[type=\"submit\" i]",
+          "prop": "outline-width",
+          "atLeast": 2,
+          "label": "butonul de trimis, la care ajungi cu Tab"
+        },
+        {
+          "style": "[type=\"submit\" i]",
+          "prop": "outline-style",
+          "not": "auto",
+          "label": "butonul de trimis, la care ajungi cu Tab"
+        },
+        {
+          "style": "[type=\"submit\" i]",
+          "prop": "outline-style",
+          "not": "none",
+          "label": "butonul de trimis, la care ajungi cu Tab"
+        },
+        {
+          "press": "Tab",
+          "on": "#contact-phone",
+          "label": "căsuța pentru telefonul persoanei de contact"
+        },
+        {
+          "style": "#notes",
+          "prop": "outline-width",
+          "atLeast": 2,
+          "label": "căsuța pentru note, la care ajungi cu Tab"
+        },
+        {
+          "style": "#notes",
+          "prop": "outline-style",
+          "not": "auto",
+          "label": "căsuța pentru note, la care ajungi cu Tab"
+        },
+        {
+          "style": "#notes",
+          "prop": "outline-style",
+          "not": "none",
+          "label": "căsuța pentru note, la care ajungi cu Tab"
+        }
+      ]
+    },
+    {
+      "name": "Un click cu mouse-ul nu desenează niciun inel",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "click": "#seat-window",
+          "label": "locul de la fereastră"
+        },
+        {
+          "style": "#seat-window",
+          "prop": "outline-style",
+          "equals": "none",
+          "label": "locul de la fereastră, după un click cu mouse-ul"
+        },
+        {
+          "click": "[type=\"reset\" i]",
+          "label": "butonul care golește formularul"
+        },
+        {
+          "style": "[type=\"reset\" i]",
+          "prop": "outline-style",
+          "equals": "none",
+          "label": "butonul care golește formularul, după un click cu mouse-ul"
+        }
+      ]
+    },
+    {
+      "name": "Alte căsuțe, cu mouse-ul și cu tastatura",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "press": "Tab",
+          "on": "#bags",
+          "label": "căsuța pentru bagaje"
+        },
+        {
+          "style": "#seat-window",
+          "prop": "outline-width",
+          "atLeast": 2,
+          "label": "locul de la fereastră, la care ajungi cu Tab"
+        },
+        {
+          "style": "#seat-window",
+          "prop": "outline-style",
+          "not": "auto",
+          "label": "locul de la fereastră, la care ajungi cu Tab"
+        },
+        {
+          "style": "#seat-window",
+          "prop": "outline-style",
+          "not": "none",
+          "label": "locul de la fereastră, la care ajungi cu Tab"
+        },
+        {
+          "click": "label[for=\"extra-meal\"]",
+          "label": "eticheta căsuței pentru masa caldă"
+        },
+        {
+          "style": "#extra-meal",
+          "prop": "outline-style",
+          "equals": "none",
+          "label": "căsuța pentru masa caldă, după un click pe eticheta ei"
+        },
+        {
+          "press": "Tab"
+        },
+        {
+          "style": "#extra-blanket",
+          "prop": "outline-width",
+          "atLeast": 2,
+          "label": "căsuța pentru pătură, la care ajungi cu Tab"
+        },
+        {
+          "style": "#extra-blanket",
+          "prop": "outline-style",
+          "not": "auto",
+          "label": "căsuța pentru pătură, la care ajungi cu Tab"
+        },
+        {
+          "style": "#extra-blanket",
+          "prop": "outline-style",
+          "not": "none",
+          "label": "căsuța pentru pătură, la care ajungi cu Tab"
+        },
+        {
+          "press": "Tab"
+        },
+        {
+          "style": "#extra-wifi",
+          "prop": "outline-width",
+          "atLeast": 2,
+          "label": "căsuța pentru Wi-Fi, la care ajungi cu Tab"
+        },
+        {
+          "style": "#extra-wifi",
+          "prop": "outline-style",
+          "not": "auto",
+          "label": "căsuța pentru Wi-Fi, la care ajungi cu Tab"
+        },
+        {
+          "style": "#extra-wifi",
+          "prop": "outline-style",
+          "not": "none",
+          "label": "căsuța pentru Wi-Fi, la care ajungi cu Tab"
+        }
+      ]
+    }
+  ]
+}

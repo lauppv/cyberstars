@@ -1,0 +1,181 @@
+{
+  "cases": [
+    {
+      "name": "Wi-Fi, bifat de la început, iese în evidență",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "differs": "label[for=\"extra-wifi\"]",
+          "from": "label[for=\"extra-meal\"], label[for=\"extra-blanket\"]",
+          "props": [
+            "color",
+            "background-color",
+            "font-weight",
+            "font-style",
+            "text-decoration-line",
+            "opacity",
+            "border-top-style",
+            "border-top-color"
+          ],
+          "label": "eticheta Wi-Fi, bifat de la început",
+          "fromLabel": "the labels of the meal and the blanket, not ticked"
+        },
+        {
+          "contrast": "label[for=\"extra-wifi\"]",
+          "atLeast": 4.5,
+          "label": "eticheta Wi-Fi, bifat"
+        }
+      ]
+    },
+    {
+      "name": "Iese în evidență doar locul ales",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "click": "label[for=\"seat-aisle\"]",
+          "label": "eticheta locului de pe culoar"
+        },
+        {
+          "differs": "label[for=\"seat-aisle\"]",
+          "from": "label[for=\"seat-window\"]",
+          "props": [
+            "color",
+            "background-color",
+            "font-weight",
+            "font-style",
+            "text-decoration-line",
+            "opacity",
+            "border-top-style",
+            "border-top-color"
+          ],
+          "label": "eticheta locului de pe culoar, ales",
+          "fromLabel": "the label of the window seat"
+        },
+        {
+          "click": "label[for=\"seat-window\"]",
+          "label": "eticheta locului de la fereastră"
+        },
+        {
+          "differs": "label[for=\"seat-window\"]",
+          "from": "label[for=\"seat-aisle\"]",
+          "props": [
+            "color",
+            "background-color",
+            "font-weight",
+            "font-style",
+            "text-decoration-line",
+            "opacity",
+            "border-top-style",
+            "border-top-color"
+          ],
+          "label": "eticheta locului de la fereastră, ales",
+          "fromLabel": "the label of the aisle seat"
+        },
+        {
+          "contrast": "label[for=\"seat-window\"]",
+          "atLeast": 4.5,
+          "label": "eticheta locului de la fereastră, ales"
+        }
+      ]
+    },
+    {
+      "name": "O căsuță debifată nu mai iese în evidență",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "click": "label[for=\"extra-wifi\"]",
+          "label": "eticheta căsuței pentru Wi-Fi"
+        },
+        {
+          "click": "label[for=\"extra-meal\"]",
+          "label": "eticheta căsuței pentru masa caldă"
+        },
+        {
+          "differs": "label[for=\"extra-meal\"]",
+          "from": "label[for=\"extra-wifi\"], label[for=\"extra-blanket\"]",
+          "props": [
+            "color",
+            "background-color",
+            "font-weight",
+            "font-style",
+            "text-decoration-line",
+            "opacity",
+            "border-top-style",
+            "border-top-color"
+          ],
+          "label": "eticheta mesei, bifată",
+          "fromLabel": "the labels of Wi-Fi, unticked, and the blanket"
+        }
+      ]
+    },
+    {
+      "name": "Alte variante",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "click": "label[for=\"extra-blanket\"]",
+          "label": "eticheta căsuței pentru pătură"
+        },
+        {
+          "click": "label[for=\"seat-window\"]",
+          "label": "eticheta locului de la fereastră"
+        },
+        {
+          "differs": "label[for=\"extra-blanket\"]",
+          "from": "label[for=\"extra-meal\"]",
+          "props": [
+            "color",
+            "background-color",
+            "font-weight",
+            "font-style",
+            "text-decoration-line",
+            "opacity",
+            "border-top-style",
+            "border-top-color"
+          ],
+          "label": "eticheta păturii, bifată",
+          "fromLabel": "the label of the meal"
+        },
+        {
+          "differs": "label[for=\"seat-window\"]",
+          "from": "label[for=\"seat-aisle\"]",
+          "props": [
+            "color",
+            "background-color",
+            "font-weight",
+            "font-style",
+            "text-decoration-line",
+            "opacity",
+            "border-top-style",
+            "border-top-color"
+          ],
+          "label": "eticheta locului de la fereastră, ales",
+          "fromLabel": "the label of the aisle seat"
+        },
+        {
+          "click": "label[for=\"seat-aisle\"]",
+          "label": "eticheta locului de pe culoar"
+        },
+        {
+          "differs": "label[for=\"seat-aisle\"]",
+          "from": "label[for=\"seat-window\"]",
+          "props": [
+            "color",
+            "background-color",
+            "font-weight",
+            "font-style",
+            "text-decoration-line",
+            "opacity",
+            "border-top-style",
+            "border-top-color"
+          ],
+          "label": "eticheta locului de pe culoar, ales",
+          "fromLabel": "the label of the window seat"
+        }
+      ]
+    }
+  ]
+}
