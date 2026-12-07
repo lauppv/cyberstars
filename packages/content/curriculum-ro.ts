@@ -862,6 +862,9 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'spread-objects': 'O copie cu o singură schimbare',
     'rest-parameters': 'Oricâte valori',
     'post-request': 'Trimiți date',
+    'post-from-form': 'Un formular care trimite',
+    'tracker-js-recap': 'Recapitulare JavaScript',
+    'space-quiz-project': 'Proiect: Quiz spațial',
   },
 };
 
