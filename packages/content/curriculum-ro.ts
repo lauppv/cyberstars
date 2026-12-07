@@ -823,6 +823,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'json-parse': 'Textul înapoi în date: JSON.parse',
     'local-storage': 'Păstrat după reîncărcare: localStorage',
     'saving-objects': 'Salvezi un obiect',
+    'remove-item': 'Uită un singur lucru: removeItem',
+    'map-collection': 'Map',
+    'set-collection': 'Set',
+    'focus-method': 'Du tastatura acolo: focus()',
+    'aria-live': 'Schimbări citite cu voce tare: aria-live',
   },
 };
 

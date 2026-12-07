@@ -1,0 +1,119 @@
+{
+  "cases": [
+    {
+      "name": "Butonul uită setările salvate",
+      "visible": true,
+      "page": "settings.html",
+      "storage": {
+        "settings": "{\"theme\":\"dark\",\"motion\":\"less\"}"
+      },
+      "steps": [
+        {
+          "exists": "button#reset-settings",
+          "label": "butonul #reset-settings"
+        },
+        {
+          "text": "#current-theme",
+          "equals": "Theme: Dark",
+          "label": "paragraful #current-theme"
+        },
+        {
+          "click": "#reset-settings",
+          "label": "butonul #reset-settings"
+        },
+        {
+          "text": "#current-theme",
+          "equals": "Theme: Same as my device",
+          "label": "paragraful #current-theme"
+        },
+        {
+          "text": "#current-motion",
+          "equals": "Motion: full",
+          "label": "paragraful #current-motion"
+        },
+        {
+          "text": "#settings-text",
+          "equals": "As text: {\"theme\":\"system\",\"motion\":\"full\"}",
+          "label": "paragraful #settings-text"
+        },
+        {
+          "attr": "#theme-system",
+          "name": "aria-pressed",
+          "equals": "true",
+          "label": "butonul System (#theme-system)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "După o reîncărcare, nu e nimic salvat",
+      "visible": true,
+      "page": "settings.html",
+      "storage": {
+        "settings": "{\"theme\":\"light\",\"motion\":\"less\"}"
+      },
+      "steps": [
+        {
+          "click": "#reset-settings",
+          "label": "butonul #reset-settings"
+        },
+        {
+          "open": "settings.html"
+        },
+        {
+          "text": "#current-theme",
+          "equals": "Theme: Same as my device",
+          "label": "paragraful #current-theme"
+        },
+        {
+          "text": "#current-motion",
+          "equals": "Motion: full",
+          "label": "paragraful #current-motion"
+        }
+      ]
+    },
+    {
+      "name": "O alegere nouă salvează din nou",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "click": "#reset-settings",
+          "label": "butonul #reset-settings"
+        },
+        {
+          "click": "#theme-light",
+          "label": "butonul Light"
+        },
+        {
+          "open": "settings.html"
+        },
+        {
+          "text": "#current-theme",
+          "equals": "Theme: Light",
+          "label": "paragraful #current-theme"
+        }
+      ]
+    },
+    {
+      "name": "Nimic salvat, nimic stricat",
+      "page": "settings.html",
+      "steps": [
+        {
+          "click": "#reset-settings",
+          "label": "butonul #reset-settings"
+        },
+        {
+          "text": "#current-theme",
+          "equals": "Theme: Same as my device",
+          "label": "paragraful #current-theme"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

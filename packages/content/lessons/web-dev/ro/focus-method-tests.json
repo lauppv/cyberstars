@@ -1,0 +1,80 @@
+{
+  "cases": [
+    {
+      "name": "După ce setările sunt uitate, tastatura e pe System",
+      "visible": true,
+      "page": "settings.html",
+      "storage": {
+        "settings": "{\"theme\":\"dark\",\"motion\":\"less\"}"
+      },
+      "steps": [
+        {
+          "click": "#reset-settings",
+          "label": "butonul #reset-settings"
+        },
+        {
+          "focused": "#theme-system",
+          "label": "butonul System (#theme-system)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "După ce aduci setări, tastatura e pe tema pe care au ales-o",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "fill": "#import",
+          "text": "{\"theme\":\"light\",\"motion\":\"less\"}",
+          "label": "căsuța #import"
+        },
+        {
+          "click": "#import-button",
+          "label": "butonul #import-button"
+        },
+        {
+          "focused": "#theme-light",
+          "label": "butonul Light (#theme-light)"
+        },
+        {
+          "text": "#current-theme",
+          "equals": "Theme: Light",
+          "label": "paragraful #current-theme"
+        }
+      ]
+    },
+    {
+      "name": "Doar cu tastatura",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "fill": "#import",
+          "text": "{\"theme\":\"dark\",\"motion\":\"full\"}",
+          "label": "căsuța #import"
+        },
+        {
+          "press": "Enter",
+          "on": "#import-button",
+          "label": "butonul #import-button"
+        },
+        {
+          "focused": "#theme-dark",
+          "label": "butonul Dark (#theme-dark)"
+        },
+        {
+          "press": "Enter",
+          "on": "#reset-settings",
+          "label": "butonul #reset-settings"
+        },
+        {
+          "focused": "#theme-system",
+          "label": "butonul System (#theme-system)"
+        }
+      ]
+    }
+  ]
+}

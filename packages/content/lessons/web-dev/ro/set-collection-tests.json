@@ -1,0 +1,101 @@
+{
+  "cases": [
+    {
+      "name": "Fiecare temă încercată, o singură dată",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "order": ["#picks", "#tried"],
+          "label": "#picks, apoi #tried"
+        },
+        {
+          "text": "#tried",
+          "equals": "Themes tried: 0",
+          "label": "paragraful #tried"
+        },
+        {
+          "click": "#theme-dark",
+          "label": "butonul Dark"
+        },
+        {
+          "text": "#tried",
+          "equals": "Themes tried: 1 (dark)",
+          "label": "paragraful #tried"
+        },
+        {
+          "click": "#theme-dark",
+          "label": "butonul Dark"
+        },
+        {
+          "click": "#theme-light",
+          "label": "butonul Light"
+        },
+        {
+          "click": "#theme-dark",
+          "label": "butonul Dark"
+        },
+        {
+          "text": "#tried",
+          "equals": "Themes tried: 2 (dark, light)",
+          "label": "paragraful #tried"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Toate trei",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "click": "#theme-system",
+          "label": "butonul System"
+        },
+        {
+          "click": "#theme-light",
+          "label": "butonul Light"
+        },
+        {
+          "click": "#theme-system",
+          "label": "butonul System"
+        },
+        {
+          "click": "#theme-dark",
+          "label": "butonul Dark"
+        },
+        {
+          "text": "#tried",
+          "equals": "Themes tried: 3 (system, light, dark)",
+          "label": "paragraful #tried"
+        }
+      ]
+    },
+    {
+      "name": "Numărătorile merg în continuare",
+      "page": "settings.html",
+      "steps": [
+        {
+          "click": "#theme-light",
+          "label": "butonul Light"
+        },
+        {
+          "click": "#theme-light",
+          "label": "butonul Light"
+        },
+        {
+          "text": "#picks",
+          "equals": "Picked: light 2",
+          "label": "paragraful #picks"
+        },
+        {
+          "text": "#tried",
+          "equals": "Themes tried: 1 (light)",
+          "label": "paragraful #tried"
+        }
+      ]
+    }
+  ]
+}

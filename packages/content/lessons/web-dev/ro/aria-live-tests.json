@@ -1,0 +1,89 @@
+{
+  "cases": [
+    {
+      "name": "Tema și nota sunt citite cu voce tare când se schimbă",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "attr": "#current-theme",
+          "name": "aria-live",
+          "equals": "polite",
+          "label": "paragraful #current-theme"
+        },
+        {
+          "attr": "#saved-note",
+          "name": "aria-live",
+          "equals": "polite",
+          "label": "paragraful #saved-note"
+        },
+        {
+          "order": ["#reset-settings", "#saved-note", "#picks"],
+          "label": "butonul #reset-settings, #saved-note, apoi #picks"
+        }
+      ]
+    },
+    {
+      "name": "Nota spune ce s-a întâmplat",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "text": "#saved-note",
+          "equals": "",
+          "label": "paragraful #saved-note, înainte de orice alegere"
+        },
+        {
+          "click": "#theme-dark",
+          "label": "butonul Dark"
+        },
+        {
+          "text": "#saved-note",
+          "equals": "Saved in this browser",
+          "label": "paragraful #saved-note"
+        },
+        {
+          "click": "#reset-settings",
+          "label": "butonul #reset-settings"
+        },
+        {
+          "text": "#saved-note",
+          "equals": "Your settings are forgotten",
+          "label": "paragraful #saved-note"
+        },
+        {
+          "click": "#theme-light",
+          "label": "butonul Light"
+        },
+        {
+          "text": "#saved-note",
+          "equals": "Saved in this browser",
+          "label": "paragraful #saved-note"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Și setările aduse sunt salvate",
+      "page": "settings.html",
+      "steps": [
+        {
+          "fill": "#import",
+          "text": "{\"theme\":\"light\",\"motion\":\"less\"}",
+          "label": "căsuța #import"
+        },
+        {
+          "click": "#import-button",
+          "label": "butonul #import-button"
+        },
+        {
+          "text": "#saved-note",
+          "equals": "Saved in this browser",
+          "label": "paragraful #saved-note"
+        }
+      ]
+    }
+  ]
+}
