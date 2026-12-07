@@ -89,6 +89,7 @@ function makeUser(role: UserRole, id = 99): AuthenticatedUser {
     placementLevel: null,
     interests: ['python'],
     codeLanguage: null,
+    showEmoji: true,
   };
 }
 
