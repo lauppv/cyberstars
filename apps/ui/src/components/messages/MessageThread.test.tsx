@@ -60,8 +60,13 @@ function msg(over: Partial<MessageDTO> = {}): MessageDTO {
   };
 }
 
+// The account's switch, on as for a new account
+const emoji = { showEmoji: true, onShowEmoji: vi.fn() };
+
 function renderThread() {
-  return render(<MessageThread conversation={conversation} currentUserId={1} onBack={() => {}} />);
+  return render(
+    <MessageThread conversation={conversation} currentUserId={1} {...emoji} onBack={() => {}} />,
+  );
 }
 
 function openMenu() {
@@ -266,7 +271,9 @@ describe('MessageThread block and report (CYB-140)', () => {
   it('blocks after asking, then refreshes the inbox and goes back to the list', async () => {
     h.blocks.block.mockResolvedValue({ ok: true });
     const onBack = vi.fn();
-    render(<MessageThread conversation={conversation} currentUserId={1} onBack={onBack} />);
+    render(
+      <MessageThread conversation={conversation} currentUserId={1} {...emoji} onBack={onBack} />,
+    );
     await screen.findByText('salut');
     fireEvent.click(screen.getByRole('button', { name: 'Block' }));
     expect(screen.getByRole('dialog')).toHaveTextContent("Ben won't be able to send you messages");
@@ -282,6 +289,7 @@ describe('MessageThread block and report (CYB-140)', () => {
       <MessageThread
         conversation={{ ...conversation, other: { ...conversation.other, staff: true } }}
         currentUserId={1}
+        {...emoji}
         onBack={() => {}}
       />,
     );
@@ -294,7 +302,9 @@ describe('MessageThread delete conversation (#503)', () => {
   it('deletes after asking, then takes it out of the inbox and goes back to the list', async () => {
     h.service.deleteConversation.mockResolvedValue({ ok: true });
     const onBack = vi.fn();
-    render(<MessageThread conversation={conversation} currentUserId={1} onBack={onBack} />);
+    render(
+      <MessageThread conversation={conversation} currentUserId={1} {...emoji} onBack={onBack} />,
+    );
     await screen.findByText('salut');
     fireEvent.click(screen.getByRole('button', { name: 'Delete conversation' }));
     expect(screen.getByRole('dialog')).toHaveTextContent('Ben keeps all the messages');
@@ -307,7 +317,9 @@ describe('MessageThread delete conversation (#503)', () => {
   it('keeps the dialog open and says why when it fails', async () => {
     h.service.deleteConversation.mockRejectedValue(new Error('nope'));
     const onBack = vi.fn();
-    render(<MessageThread conversation={conversation} currentUserId={1} onBack={onBack} />);
+    render(
+      <MessageThread conversation={conversation} currentUserId={1} {...emoji} onBack={onBack} />,
+    );
     await screen.findByText('salut');
     fireEvent.click(screen.getByRole('button', { name: 'Delete conversation' }));
     fireEvent.click(screen.getByRole('dialog').querySelectorAll('button')[1]);
@@ -322,6 +334,7 @@ describe('MessageThread delete conversation (#503)', () => {
       <MessageThread
         conversation={{ ...conversation, other: { ...conversation.other, staff: true } }}
         currentUserId={1}
+        {...emoji}
         onBack={() => {}}
       />,
     );
@@ -330,11 +343,68 @@ describe('MessageThread delete conversation (#503)', () => {
   });
 });
 
+describe('MessageThread emoticons as emoji (#626)', () => {
+  const typed = 'nice :) see a:Docs <3';
+
+  it('shows standing emoticons as emoji while the switch is on', async () => {
+    h.service.getHistory.mockResolvedValueOnce({
+      messages: [msg({ content: typed })],
+      hasMore: false,
+    });
+    renderThread();
+    expect(await screen.findByText('nice 🙂 see a:Docs ❤️')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Show emoticons as emoji' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+  });
+
+  it('shows the message as typed while it is off', async () => {
+    h.service.getHistory.mockResolvedValueOnce({
+      messages: [msg({ content: typed })],
+      hasMore: false,
+    });
+    render(
+      <MessageThread
+        conversation={conversation}
+        currentUserId={1}
+        showEmoji={false}
+        onShowEmoji={emoji.onShowEmoji}
+        onBack={() => {}}
+      />,
+    );
+    expect(await screen.findByText(typed)).toBeInTheDocument();
+    const toggle = screen.getByRole('button', { name: 'Show emoticons as emoji' });
+    expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(toggle);
+    expect(emoji.onShowEmoji).toHaveBeenCalledWith(true);
+  });
+
+  it('turns it off from the header', async () => {
+    renderThread();
+    await screen.findByText('salut');
+    fireEvent.click(screen.getByRole('button', { name: 'Show emoticons as emoji' }));
+    expect(emoji.onShowEmoji).toHaveBeenCalledWith(false);
+  });
+
+  it('edits the message as typed', async () => {
+    h.service.getHistory.mockResolvedValueOnce({
+      messages: [msg({ content: typed })],
+      hasMore: false,
+    });
+    renderThread();
+    await screen.findByText('nice 🙂 see a:Docs ❤️');
+    openMenu();
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Edit' }));
+    expect(screen.getByDisplayValue(typed)).toBeInTheDocument();
+  });
+});
+
 describe('DraftThread', () => {
   const ben = { id: 2, name: 'Ben', avatarUrl: null, staff: false };
 
   it('shows who the draft is to and loads nothing', () => {
-    render(<DraftThread other={ben} onSend={vi.fn()} onBack={() => {}} />);
+    render(<DraftThread other={ben} onSend={vi.fn()} {...emoji} onBack={() => {}} />);
     expect(screen.getByText('Ben')).toBeInTheDocument();
     expect(h.service.getHistory).not.toHaveBeenCalled();
     expect(screen.queryByRole('button', { name: 'Delete conversation' })).toBeNull();
@@ -342,7 +412,7 @@ describe('DraftThread', () => {
 
   it('keeps the text and says why when the first message is not sent', async () => {
     const onSend = vi.fn().mockRejectedValue(new Error('nope'));
-    render(<DraftThread other={ben} onSend={onSend} onBack={() => {}} />);
+    render(<DraftThread other={ben} onSend={onSend} {...emoji} onBack={() => {}} />);
     fireEvent.change(box(), { target: { value: 'hi' } });
     fireEvent.click(screen.getByRole('button', { name: 'Send' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('nope');

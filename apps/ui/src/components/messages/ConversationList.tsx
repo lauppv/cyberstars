@@ -6,6 +6,7 @@ import { Link } from 'react-router';
 import { Inbox, Search, X } from 'lucide-react';
 import { EmptyState } from '../ui/EmptyState';
 import i18next from 'i18next';
+import { emoticonsToEmoji } from './emoticons';
 
 // When the last message came: its time today, else its day ("22 nov.")
 function shortWhen(iso: string): string {
@@ -26,11 +27,14 @@ export function ConversationList({
   conversations,
   selectedId,
   currentUserId,
+  showEmoji = true,
   onSelect,
 }: {
   conversations: ConversationDTO[];
   selectedId: number | null;
   currentUserId: number;
+  // The last message shows :) and :D as emoji, as the thread does
+  showEmoji?: boolean;
   onSelect: (id: number) => void;
 }) {
   const { t } = useTranslation();
@@ -109,7 +113,7 @@ export function ConversationList({
           const preview = c.lastMessage
             ? c.lastMessage.deleted
               ? t('messages.deletedMessage')
-              : `${c.lastMessage.senderId === currentUserId ? t('messages.youPrefix') : ''}${c.lastMessage.content}`
+              : `${c.lastMessage.senderId === currentUserId ? t('messages.youPrefix') : ''}${showEmoji ? emoticonsToEmoji(c.lastMessage.content) : c.lastMessage.content}`
             : t('messages.noMessagesYet');
           const unread = c.unreadCount > 0;
           return (

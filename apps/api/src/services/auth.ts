@@ -97,6 +97,7 @@ export function accountAnswer(user: Account): AuthenticatedUser {
     placementLevel: user.placementScore === null ? null : placementLevel(user.placementScore),
     interests: user.interestsAt ? (user.interests as Interest[]) : null,
     codeLanguage: isCodeLanguage(user.codeLanguage) ? user.codeLanguage : null,
+    showEmoji: user.showEmoji,
   };
 }
 

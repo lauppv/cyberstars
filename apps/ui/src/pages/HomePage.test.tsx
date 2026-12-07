@@ -127,6 +127,7 @@ const loggedInAuth = {
     placementLevel: null,
     interests: ['python'],
     codeLanguage: null,
+    showEmoji: true,
   },
   sessionEnded: false,
   dismissSessionEnded: vi.fn(),
