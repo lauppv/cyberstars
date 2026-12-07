@@ -537,6 +537,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'class-or-id': 'Clasă sau id?',
     'two-rules': 'Două reguli, un element',
     colors: 'Nume de culori',
+    'hex-colors': 'Culori hex',
+    'rgb-and-alpha': 'rgb() și culori transparente',
+    'background-color': 'Culoarea fundalului',
+    contrast: 'Contrast',
+    'text-and-fonts': 'Fonturi',
   },
 };
 
