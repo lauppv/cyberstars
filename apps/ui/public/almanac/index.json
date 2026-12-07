@@ -1071,11 +1071,11 @@
     "slug": "imagen-3-and-gemini-text-to-image-reaches-photorealism",
     "cat": "gemini",
     "tag": "GEMINI",
-    "year": "2025",
+    "year": "2024",
     "emoji": "🔵",
     "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
     "title": "Imagen 3 and Gemini: text-to-image reaches photorealism",
-    "excerpt": "Google's image generation, powered by Gemini's understanding, creates images that professional photographers mistake for real photographs.",
+    "excerpt": "Google's Imagen 3, used inside Gemini, turned text into images that look like real photographs.",
     "author": "AI Desk",
     "readTime": "4 min"
   },
