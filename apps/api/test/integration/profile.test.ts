@@ -41,6 +41,15 @@ describe('Profile flow', () => {
     expect((await a.get('/auth/me').expect(200)).body.codeLanguage).toBe('java');
   });
 
+  it('keeps on the account whether messages show emoticons as emoji', async () => {
+    const { agent: a } = await createAuthenticatedAgent();
+    expect((await a.get('/auth/me').expect(200)).body.showEmoji).toBe(true);
+    await a.put('/api/profile/show-emoji').send({ showEmoji: false }).expect(204);
+    expect((await a.get('/auth/me').expect(200)).body.showEmoji).toBe(false);
+    await a.put('/api/profile/show-emoji').send({ showEmoji: 'no' }).expect(400);
+    expect((await a.get('/auth/me').expect(200)).body.showEmoji).toBe(false);
+  });
+
   it('unauthenticated user cannot update profile', async () => {
     await agent().patch('/api/profile').send({ bio: 'Nope' }).expect(401);
   });

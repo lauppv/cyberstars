@@ -485,6 +485,7 @@
     "emptyHint": "Termină o lecție ca să ocupi primul loc."
   },
   "messages": {
+    "showEmoji": "Arată emoticoanele ca emoji",
     "conversations": "Conversații",
     "searchPlaceholder": "Caută după nume",
     "searchNone": "Nu am găsit pe nimeni",
@@ -997,10 +998,8 @@
       "gemini": "Gemini",
       "chatgpt": "ChatGPT"
     },
-    "prevTopics": "Subiecte anterioare",
-    "nextTopics": "Subiecte următoare",
-    "carousel": "Carusel",
-    "showAll": "Arată tot",
+    "filter": "Filtrează după subiect",
+    "filterOn": "Filtrează după subiect: {{topic}}",
     "featured": "Lectura zilei",
     "latestReads": "Cele mai noi lecturi",
     "inThisTopic": "în acest subiect",

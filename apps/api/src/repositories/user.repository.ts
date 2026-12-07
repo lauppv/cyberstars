@@ -32,6 +32,7 @@ export async function findById(id: number) {
       interests: true,
       interestsAt: true,
       codeLanguage: true,
+      showEmoji: true,
     },
   });
 }
@@ -132,6 +133,10 @@ export async function saveInterests(id: number, interests: string[]): Promise<vo
 
 export async function saveCodeLanguage(id: number, codeLanguage: string): Promise<void> {
   await prisma.user.update({ where: { id }, data: { codeLanguage } });
+}
+
+export async function saveShowEmoji(id: number, showEmoji: boolean): Promise<void> {
+  await prisma.user.update({ where: { id }, data: { showEmoji } });
 }
 
 // Only the first passing run stamps the date; later passes leave it alone.

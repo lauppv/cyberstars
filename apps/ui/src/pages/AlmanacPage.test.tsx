@@ -128,10 +128,13 @@ describe('AlmanacPage', () => {
     expect(vi.mocked(fetchAlmanacExtras)).toHaveBeenCalledWith('ro');
   });
 
-  it('renders the filters once loaded', async () => {
+  it('opens on the read of the day, with only a filter button for the topics', async () => {
     renderWithRouter(<AlmanacPage />);
-    expect(await screen.findByText('All')).toBeInTheDocument();
-    expect(screen.getByText('History')).toBeInTheDocument();
+    const button = await screen.findByRole('button', { name: 'Filter by topic' });
+    expect(button).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByText('Read of the day')).toBeInTheDocument();
+    expect(screen.queryByText('History')).not.toBeInTheDocument();
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
   });
 
   it('renders the featured read on "all" filter', async () => {
@@ -143,7 +146,7 @@ describe('AlmanacPage', () => {
     vi.mocked(fetchAlmanacIndex).mockRejectedValueOnce(new Error('boom'));
     vi.mocked(fetchAlmanacExtras).mockRejectedValueOnce(new Error('boom'));
     renderWithRouter(<AlmanacPage />);
-    expect(await screen.findByText('All')).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Filter by topic' })).toBeInTheDocument();
     expect(screen.queryByText('Read of the day')).not.toBeInTheDocument();
   });
 
@@ -162,11 +165,73 @@ describe('AlmanacPage', () => {
     }
   });
 
-  it('filters articles when a category chip is clicked', async () => {
+  it('filters by a topic in two clicks, and gets back to All', async () => {
     renderWithRouter(<AlmanacPage />);
-    await screen.findByText('Read of the day');
-    fireEvent.click(screen.getByText('Security'));
+    fireEvent.click(await screen.findByRole('button', { name: 'Filter by topic' }));
+    const items = screen.getAllByRole('menuitemradio');
+    expect(items.map((item) => item.textContent)).toEqual([
+      'All',
+      'History',
+      'Open Source',
+      'Legends',
+      'Security',
+      'Hardware',
+      'Internet',
+      'Space',
+      'AI & Future',
+      'Claude',
+      'Gemini',
+      'ChatGPT',
+    ]);
+    expect(screen.getByRole('menuitemradio', { name: 'All' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    fireEvent.click(screen.getByRole('menuitemradio', { name: 'Security' }));
+
+    // The read of the day goes, the button stays by the list, saying the topic
     expect(screen.queryByText('Read of the day')).not.toBeInTheDocument();
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    const button = screen.getByRole('button', { name: 'Filter by topic: Security' });
+    expect(button).toHaveTextContent('Security');
+    expect(button).toHaveFocus();
+
+    fireEvent.click(button);
+    expect(screen.getByRole('menuitemradio', { name: 'Security' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    fireEvent.click(screen.getByRole('menuitemradio', { name: 'All' }));
+    expect(screen.getByText('Read of the day')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Filter by topic' })).toHaveFocus();
+  });
+
+  it('works the menu with the keyboard', async () => {
+    renderWithRouter(<AlmanacPage />);
+    const button = await screen.findByRole('button', { name: 'Filter by topic' });
+    fireEvent.keyDown(button, { key: 'ArrowDown' });
+    const all = screen.getByRole('menuitemradio', { name: 'All' });
+    expect(all).toHaveFocus();
+    fireEvent.keyDown(all, { key: 'ArrowDown' });
+    expect(screen.getByRole('menuitemradio', { name: 'History' })).toHaveFocus();
+    fireEvent.keyDown(document.activeElement!, { key: 'ArrowUp' });
+    fireEvent.keyDown(document.activeElement!, { key: 'ArrowUp' });
+    expect(screen.getByRole('menuitemradio', { name: 'ChatGPT' })).toHaveFocus();
+    fireEvent.keyDown(document.activeElement!, { key: 'Home' });
+    expect(all).toHaveFocus();
+    fireEvent.keyDown(document.activeElement!, { key: 'End' });
+    expect(screen.getByRole('menuitemradio', { name: 'ChatGPT' })).toHaveFocus();
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    expect(button).toHaveFocus();
+  });
+
+  it('closes the menu on a click outside it', async () => {
+    renderWithRouter(<AlmanacPage />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Filter by topic' }));
+    expect(screen.getByRole('menu')).toBeInTheDocument();
+    fireEvent.mouseDown(screen.getByText('Latest reads'));
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
   });
 
   it('paginates articles', async () => {
@@ -227,23 +292,6 @@ describe('AlmanacPage', () => {
     renderWithRouter(<AlmanacPage />, '/almanac/no-such-article');
     await screen.findByText('Read of the day');
     expect(screen.queryByText('✕')).toBeNull();
-  });
-
-  it('toggles show all topics', async () => {
-    renderWithRouter(<AlmanacPage />);
-    const toggleBtn = await screen.findByText('Show all');
-    fireEvent.click(toggleBtn);
-    expect(screen.getByText('Carousel')).toBeInTheDocument();
-    fireEvent.click(screen.getByText('Carousel'));
-    expect(screen.getByText('Show all')).toBeInTheDocument();
-  });
-
-  it('navigates topics with carousel arrows', async () => {
-    renderWithRouter(<AlmanacPage />);
-    const nextTopicBtn = await screen.findByLabelText('Next topics');
-    const prevTopicBtn = screen.getByLabelText('Previous topics');
-    fireEvent.click(nextTopicBtn);
-    fireEvent.click(prevTopicBtn);
   });
 });
 

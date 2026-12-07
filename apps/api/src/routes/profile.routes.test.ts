@@ -45,6 +45,7 @@ const mockUserRepo = {
   updateProfile: vi.fn().mockResolvedValue(null),
   saveInterests: vi.fn().mockResolvedValue(undefined),
   saveCodeLanguage: vi.fn().mockResolvedValue(undefined),
+  saveShowEmoji: vi.fn().mockResolvedValue(undefined),
   getRole: vi.fn().mockResolvedValue('USER'),
   updateRole: vi.fn().mockResolvedValue(undefined),
 };
@@ -220,6 +221,28 @@ describe('PUT /api/profile/code-language', () => {
   it('passes a storage failure on as an error', async () => {
     mockUserRepo.saveCodeLanguage.mockRejectedValueOnce(new Error('db down'));
     expect((await put({ language: 'c' })).status).toBe(500);
+  });
+});
+
+describe('PUT /api/profile/show-emoji', () => {
+  const put = (body: object) =>
+    request(app).put('/api/profile/show-emoji').set('Cookie', SESSION_COOKIE).send(body);
+
+  it('returns 401 without token', async () => {
+    const res = await request(app).put('/api/profile/show-emoji').send({ showEmoji: false });
+    expect(res.status).toBe(401);
+  });
+
+  it('saves the choice', async () => {
+    expect((await put({ showEmoji: false })).status).toBe(204);
+    expect(mockUserRepo.saveShowEmoji).toHaveBeenCalledWith(1, false);
+  });
+
+  it('refuses anything but true or false', async () => {
+    for (const showEmoji of ['yes', 1, null, undefined]) {
+      expect((await put({ showEmoji })).status).toBe(400);
+    }
+    expect(mockUserRepo.saveShowEmoji).not.toHaveBeenCalled();
   });
 });
 

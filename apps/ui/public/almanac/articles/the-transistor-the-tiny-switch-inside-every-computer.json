@@ -1,0 +1,14 @@
+{
+  "slug": "the-transistor-the-tiny-switch-inside-every-computer",
+  "cat": "hardware",
+  "tag": "HARDWARE",
+  "year": "1947",
+  "emoji": "🔌",
+  "grad": "linear-gradient(135deg,#2a1a40,#5a2f7a)",
+  "title": "The transistor: the tiny switch inside every computer",
+  "excerpt": "In December 1947, two scientists at Bell Labs made a weak signal stronger with a piece of germanium and two gold contacts. That small switch is now inside every computer, billions of times over.",
+  "fullText": "In the 1940s, computers and telephone networks ran on vacuum tubes. A tube looked like a small light bulb. It could make a weak signal stronger or work as an on/off switch, but it was big, got hot, used a lot of power and burned out often.\n\nAt Bell Labs in New Jersey, a team led by William Shockley wanted something better: a switch made from a solid crystal, with nothing to heat up. Two scientists in the team, John Bardeen and Walter Brattain, did most of the experiments.\n\nOn December 16, 1947, it worked. Their device was a small piece of germanium (a grey material that lets electricity through only a little) with two gold contacts pressed very close together on top. A weak signal went in and came out much stronger. It was the first transistor.\n\nA week later, on December 23, they showed it to the leaders of Bell Labs. The company kept it secret for months and told the world in June 1948. Shockley was not named on the first patent, and he did not like that. In a few weeks he designed a better version that was easier to build, the junction transistor.\n\nIn 1956, Bardeen, Brattain and Shockley shared the Nobel Prize in Physics for it.\n\nWhy does it matter? A computer does everything with switches that are on or off, 1 or 0. Transistors made those switches small, cool and cheap. First they went into radios, then into computers, and then many of them were put together on one chip. The Intel 4004 in 1971 had 2,300 of them. A phone chip today has billions.\n\nEvery program you run, and every line of code you write, ends up as billions of these tiny switches turning on and off.",
+  "author": "Theo",
+  "authorEm": "🦝",
+  "readTime": "4 min"
+}
