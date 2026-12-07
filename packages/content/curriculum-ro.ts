@@ -673,6 +673,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'date-fields': 'Căsuțe pentru date',
     checkboxes: 'Căsuțe de bifat',
     'radio-buttons': 'Butoane radio',
+    'fieldset-and-legend': 'Grupuri cu o întrebare',
+    'select-lists': 'Liste de ales',
+    textareas: 'Căsuțe pentru texte lungi',
+    'button-types': 'Tipuri de butoane',
+    'required-fields': 'Câmpuri obligatorii',
   },
 };
 

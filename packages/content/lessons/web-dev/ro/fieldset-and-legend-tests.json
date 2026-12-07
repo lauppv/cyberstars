@@ -1,0 +1,102 @@
+{
+  "cases": [
+    {
+      "name": "Locurile sunt un grup cu o întrebare deasupra",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "exists": "fieldset:has(input[name=\"seat\"][value=\"window\"]):has(input[name=\"seat\"][value=\"aisle\"]):not(:has(input[name=\"extras\"]))",
+          "label": "un grup (fieldset) care ține cele două locuri și niciun extra"
+        },
+        {
+          "text": "fieldset:has(input[name=\"seat\"][value=\"window\"]):has(input[name=\"seat\"][value=\"aisle\"]):not(:has(input[name=\"extras\"])) > legend",
+          "nonEmpty": true,
+          "label": "o întrebare (legend) deasupra grupului de locuri"
+        }
+      ]
+    },
+    {
+      "name": "Extra sunt un grup cu o întrebare deasupra",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "exists": "fieldset:has(input[name=\"extras\"][value=\"meal\"]):has(input[name=\"extras\"][value=\"blanket\"]):has(input[name=\"extras\"][value=\"wifi\"]):not(:has(input[name=\"seat\"]))",
+          "label": "un grup (fieldset) care ține cele trei extra și niciun loc"
+        },
+        {
+          "text": "fieldset:has(input[name=\"extras\"][value=\"meal\"]):has(input[name=\"extras\"][value=\"blanket\"]):has(input[name=\"extras\"][value=\"wifi\"]):not(:has(input[name=\"seat\"])) > legend",
+          "nonEmpty": true,
+          "label": "o întrebare (legend) deasupra grupului de extra"
+        }
+      ]
+    },
+    {
+      "name": "Variantele merg în continuare și sunt trimise",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "click": "label:has(input[name=\"seat\"][value=\"aisle\"]), input[name=\"seat\"][value=\"aisle\"] + label, label:has(+ input[name=\"seat\"][value=\"aisle\"])",
+          "label": "eticheta locului de pe culoar"
+        },
+        {
+          "click": "label:has(input[name=\"extras\"][value=\"blanket\"]), input[name=\"extras\"][value=\"blanket\"] + label, label:has(+ input[name=\"extras\"][value=\"blanket\"])",
+          "label": "eticheta căsuței pentru pătură"
+        },
+        {
+          "exists": "form:has(#passenger):valid",
+          "label": "formularul de rezervare gata de trimis, fără nicio căsuță refuzată de browser"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "sent": {
+            "seat": "aisle",
+            "extras": "blanket"
+          }
+        },
+        {
+          "sent": {
+            "extras": "wifi"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Alte variante",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "click": "label:has(input[name=\"seat\"][value=\"window\"]), input[name=\"seat\"][value=\"window\"] + label, label:has(+ input[name=\"seat\"][value=\"window\"])",
+          "label": "eticheta locului de la fereastră"
+        },
+        {
+          "click": "label:has(input[name=\"extras\"][value=\"meal\"]), input[name=\"extras\"][value=\"meal\"] + label, label:has(+ input[name=\"extras\"][value=\"meal\"])",
+          "label": "eticheta căsuței pentru masa caldă"
+        },
+        {
+          "click": "label:has(input[name=\"extras\"][value=\"wifi\"]), input[name=\"extras\"][value=\"wifi\"] + label, label:has(+ input[name=\"extras\"][value=\"wifi\"])",
+          "label": "eticheta căsuței pentru Wi-Fi"
+        },
+        {
+          "exists": "form:has(#passenger):valid",
+          "label": "formularul de rezervare gata de trimis, fără nicio căsuță refuzată de browser"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "sent": {
+            "seat": "window",
+            "extras": "meal"
+          }
+        }
+      ]
+    }
+  ]
+}

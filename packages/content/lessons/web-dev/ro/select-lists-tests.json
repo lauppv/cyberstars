@@ -1,0 +1,114 @@
+{
+  "cases": [
+    {
+      "name": "O listă de zboruri, fără nimic ales la început",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "exists": "select#flight",
+          "label": "o listă de ales (select) cu id-ul flight"
+        },
+        {
+          "count": "#flight option",
+          "equals": 6,
+          "label": "variante în lista de zboruri (una goală, apoi câte una pentru fiecare zbor)"
+        },
+        {
+          "value": "#flight",
+          "empty": true,
+          "label": "lista de zboruri la început"
+        },
+        {
+          "click": "label[for=\"flight\"], label:has(#flight)",
+          "label": "eticheta listei de zboruri"
+        },
+        {
+          "exists": "#flight:focus",
+          "label": "lista de zboruri, gata de folosit după un click pe eticheta ei"
+        }
+      ]
+    },
+    {
+      "name": "O variantă pentru fiecare zbor, cu codul lui ca valoare",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "text": "#flight option[value=\"SL-101\"]",
+          "contains": "Moon Base",
+          "label": "varianta cu valoarea SL-101 din lista de zboruri"
+        },
+        {
+          "text": "#flight option[value=\"SL-102\"]",
+          "contains": "Mars Relay",
+          "label": "varianta cu valoarea SL-102 din lista de zboruri"
+        },
+        {
+          "text": "#flight option[value=\"SL-103\"]",
+          "contains": "Europa Outpost",
+          "label": "varianta cu valoarea SL-103 din lista de zboruri"
+        },
+        {
+          "text": "#flight option[value=\"SL-104\"]",
+          "contains": "Lunar Gateway",
+          "label": "varianta cu valoarea SL-104 din lista de zboruri"
+        },
+        {
+          "text": "#flight option[value=\"SL-105\"]",
+          "contains": "Orbital Yard",
+          "label": "varianta cu valoarea SL-105 din lista de zboruri"
+        }
+      ]
+    },
+    {
+      "name": "Formularul trimite zborul ales",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "select": "#flight",
+          "option": "SL-103",
+          "label": "varianta SL-103 din lista de zboruri"
+        },
+        {
+          "exists": "form:has(#passenger):valid",
+          "label": "formularul de rezervare gata de trimis, fără nicio căsuță refuzată de browser"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "sent": {
+            "flight": "SL-103"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Alt zbor",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "select": "#flight",
+          "option": "SL-105",
+          "label": "varianta SL-105 din lista de zboruri"
+        },
+        {
+          "exists": "form:has(#passenger):valid",
+          "label": "formularul de rezervare gata de trimis, fără nicio căsuță refuzată de browser"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "sent": {
+            "flight": "SL-105"
+          }
+        }
+      ]
+    }
+  ]
+}
