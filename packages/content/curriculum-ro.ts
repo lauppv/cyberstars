@@ -723,6 +723,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     viewport: 'Făcut pentru telefoane',
     'special-characters': 'Semne speciale',
     'non-breaking-space': 'Spațiul care nu se rupe',
+    'wiki-html-recap': 'Recapitulare: HTML pentru wiki',
+    'display-flex': 'Unul lângă altul cu flex',
+    'flex-direction': 'Direcția flex',
+    'justify-content': 'Unde stau elementele pe rând',
+    'align-items': 'Sus, jos sau la mijloc',
   },
 };
 
