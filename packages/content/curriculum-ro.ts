@@ -653,6 +653,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     objects: 'Obiecte',
     'changing-objects': 'Cum schimbi un obiect',
     'arrays-of-objects': 'Array-uri de obiecte',
+    'objects-from-the-page': 'Obiecte din pagină',
+    filter: 'filter',
+    sort: 'sort',
+    'sort-changes-the-array': 'sort schimbă array-ul',
+    'reordering-the-page': 'Cum reordonezi pagina',
   },
 };
 

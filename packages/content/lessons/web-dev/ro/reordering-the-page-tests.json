@@ -1,0 +1,59 @@
+{
+  "cases": [
+    {
+      "name": "Un click pune zborurile în ordinea plecării",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "text": "button#sort-by-time",
+          "equals": "Sort by time",
+          "label": "butonul (<button id=\"sort-by-time\">)"
+        },
+        {
+          "click": "button#sort-by-time",
+          "label": "butonul Sort by time"
+        },
+        {
+          "text": "#flights tbody tr:nth-child(1) .code",
+          "equals": "SL-103",
+          "label": "primul zbor după sortare"
+        },
+        {
+          "text": "#flights tbody tr:nth-child(2) .code",
+          "equals": "SL-101",
+          "label": "al doilea zbor"
+        },
+        {
+          "text": "#flights tbody tr:nth-child(5) .code",
+          "equals": "SL-104",
+          "label": "ultimul zbor"
+        }
+      ]
+    },
+    {
+      "name": "Rândurile se mută, cu clasele lor",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "click": "button#sort-by-time",
+          "label": "butonul Sort by time"
+        },
+        {
+          "count": "#flights tbody tr",
+          "equals": 5,
+          "label": "rânduri în tabel"
+        },
+        {
+          "text": "#flights tbody tr.cancelled .code",
+          "equals": "SL-104",
+          "label": "rândul anulat"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}
