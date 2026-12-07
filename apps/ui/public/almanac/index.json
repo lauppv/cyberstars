@@ -1331,5 +1331,18 @@
     "author": "Theo",
     "authorEm": "🦝",
     "readTime": "4 min"
+  },
+  {
+    "slug": "ariane-5-the-rocket-lost-to-a-number-that-didnt-fit",
+    "cat": "space",
+    "tag": "SPACE",
+    "year": "1996",
+    "emoji": "🚀",
+    "grad": "linear-gradient(135deg,#0a1a2a,#1a3a5a)",
+    "title": "Ariane 5: the rocket lost to a number that didn't fit",
+    "excerpt": "Europe's new rocket blew up 37 seconds into its first flight in 1996. The cause was not an engine. It was a 64-bit number copied into a 16-bit space.",
+    "author": "Dr. Sofia",
+    "authorEm": "🔭",
+    "readTime": "4 min"
   }
 ]

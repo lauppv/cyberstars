@@ -1,0 +1,14 @@
+{
+  "slug": "ariane-5-the-rocket-lost-to-a-number-that-didnt-fit",
+  "cat": "space",
+  "tag": "SPACE",
+  "year": "1996",
+  "emoji": "🚀",
+  "grad": "linear-gradient(135deg,#0a1a2a,#1a3a5a)",
+  "title": "Ariane 5: the rocket lost to a number that didn't fit",
+  "excerpt": "Europe's new rocket blew up 37 seconds into its first flight in 1996. The cause was not an engine. It was a 64-bit number copied into a 16-bit space.",
+  "fullText": "On June 4, 1996, Europe's new rocket, Ariane 5, took off for the first time from Kourou, in French Guiana. It carried four science satellites called Cluster, built to study the space around the Earth.\n\nAbout 37 seconds after liftoff, the rocket suddenly turned sideways. The strong air forces started to break it apart, and its self-destruct system blew it up. Nobody was hurt, but the rocket and the four satellites were lost.\n\nA group of experts found the cause a few weeks later. It was not an engine or a broken part. It was a small piece of software.\n\nThe rocket's guidance computer worked with a number about how fast the rocket moved sideways. It kept that number as a 64-bit number with a decimal point, and then copied it into a 16-bit whole number. A 16-bit whole number can only hold values up to 32,767. Ariane 5 was much faster than the older Ariane 4, so the number was too big to fit. The copy failed, and the computer stopped.\n\nThe backup computer ran the same code, so it had stopped too, a moment earlier. Then the main flight computer read an error code as if it were real flight data, and turned the engines hard to one side.\n\nThe sad part: this code came from Ariane 4, where the number never got that big. And after liftoff, Ariane 5 did not even need it. It was still running only because Ariane 4 had needed it for about 40 seconds of flight.\n\nIt is a lesson every programmer meets one day: know how big your numbers can get, and check them before you trust them. Ariane 5 flew again in 1997, then more than a hundred times until 2023. In 2021, it carried the James Webb Space Telescope.",
+  "author": "Dr. Sofia",
+  "authorEm": "🔭",
+  "readTime": "4 min"
+}

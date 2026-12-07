@@ -1331,5 +1331,18 @@
     "author": "Theo",
     "authorEm": "🦝",
     "readTime": "4 min"
+  },
+  {
+    "slug": "ariane-5-the-rocket-lost-to-a-number-that-didnt-fit",
+    "cat": "space",
+    "tag": "SPAȚIU",
+    "year": "1996",
+    "emoji": "🚀",
+    "grad": "linear-gradient(135deg,#0a1a2a,#1a3a5a)",
+    "title": "Ariane 5: racheta pierdută din cauza unui număr care nu încăpea",
+    "excerpt": "Noua rachetă a Europei a explodat la 37 de secunde după primul ei zbor, în 1996. Cauza nu a fost un motor, ci un număr pe 64 de biți copiat într-un loc de 16 biți.",
+    "author": "Dr. Sofia",
+    "authorEm": "🔭",
+    "readTime": "4 min"
   }
 ]
