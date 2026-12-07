@@ -663,6 +663,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'toggle-button': 'Un buton comutator',
     'schedule-js-recap': 'Recapitulare JavaScript',
     'launch-board-project': 'Proiect: tabla de lansări',
+    'text-fields': 'Căsuțe de text',
+    labels: 'Etichete',
+    placeholder: 'Un indiciu în căsuță',
+    forms: 'Formulare',
+    'field-names': 'Ce trimite un formular',
   },
 };
 

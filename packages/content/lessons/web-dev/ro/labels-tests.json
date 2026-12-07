@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "name": "Căsuța pentru nume are o etichetă care duce la ea",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "text": "label[for=\"passenger\"], label:has(#passenger)",
+          "nonEmpty": true,
+          "label": "o etichetă pentru căsuța cu id-ul passenger"
+        },
+        {
+          "click": "label[for=\"passenger\"], label:has(#passenger)",
+          "label": "eticheta căsuței pentru nume"
+        },
+        {
+          "press": "N"
+        },
+        {
+          "press": "o"
+        },
+        {
+          "value": "input#passenger",
+          "equals": "No",
+          "label": "căsuța pentru nume, după un click pe eticheta ei și scris"
+        }
+      ]
+    }
+  ]
+}
