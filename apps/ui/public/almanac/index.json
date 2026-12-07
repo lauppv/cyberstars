@@ -1159,7 +1159,7 @@
     "emoji": "🟢",
     "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
     "title": "OpenAI's o1 model: AI that thinks before it speaks",
-    "excerpt": "The o1 model introduced 'chain of thought' reasoning, spending more time thinking through problems before answering. PhD-level performance on science and math.",
+    "excerpt": "The o1 model was trained to think through problems step by step before answering. On a test of PhD-level science questions, it beat human experts' accuracy.",
     "author": "AI Desk",
     "readTime": "5 min"
   },

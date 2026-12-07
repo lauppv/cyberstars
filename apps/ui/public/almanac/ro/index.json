@@ -1159,7 +1159,7 @@
     "emoji": "🟢",
     "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
     "title": "Modelul o1 de la OpenAI: AI care gândește înainte să vorbească",
-    "excerpt": "Modelul o1 a introdus raționamentul de tip „lanț de gândire”, petrecând mai mult timp gândind problemele înainte de a răspunde. Performanță la nivel de doctorat în știință și matematică.",
+    "excerpt": "Modelul o1 a fost antrenat să gândească problemele pas cu pas înainte de a răspunde. La un test cu întrebări de știință la nivel de doctorat, a depășit acuratețea experților umani.",
     "author": "Redacția AI",
     "readTime": "5 min"
   },
