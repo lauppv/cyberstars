@@ -595,6 +595,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'text-content': 'textContent',
     'first-click': 'Primul click',
     'home-js-recap': 'Recapitulare JavaScript',
+    'numbers-and-operators': 'Numere și operatori',
+    rounding: 'Rotunjire',
+    'numbers-from-the-page': 'Numere de pe pagină',
+    arrays: 'Array-uri',
+    'changing-arrays': 'Cum schimbi un array',
   },
 };
 

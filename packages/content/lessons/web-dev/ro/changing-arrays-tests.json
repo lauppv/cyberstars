@@ -1,0 +1,27 @@
+{
+  "cases": [
+    {
+      "name": "O tură de seară face patru",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "Shifts: 4"
+        }
+      ]
+    },
+    {
+      "name": "Ultima e anulată",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "Cancelled: Evening"
+        },
+        {
+          "logged": "Shifts: 3"
+        }
+      ]
+    }
+  ]
+}
