@@ -758,6 +758,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     captions: 'Subtitrări',
     'figure-and-figcaption': 'Figuri și legende',
     'dashboard-html-recap': 'Recapitulare: HTML pentru pagina de bord',
+    'display-grid': 'Un grid',
+    'fr-unit': 'Unitatea fr',
+    'grid-rows': 'Rândurile gridului',
+    'grid-span': 'Peste două coloane',
+    'grid-lines': 'Liniile gridului',
   },
 };
 
