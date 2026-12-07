@@ -1,0 +1,164 @@
+{
+  "cases": [
+    {
+      "name": "O căsuță pentru numărul de bagaje, cu eticheta ei",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "exists": "input#bags[type=\"number\" i]",
+          "label": "o căsuță pentru număr cu id-ul bags"
+        },
+        {
+          "click": "label[for=\"bags\"], label:has(#bags)",
+          "label": "eticheta căsuței pentru bagaje"
+        },
+        {
+          "exists": "#bags:focus",
+          "label": "căsuța pentru bagaje, gata de scris după un click pe eticheta ei"
+        }
+      ]
+    },
+    {
+      "name": "Două bagaje sunt trimise",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#bags",
+          "text": "2",
+          "label": "căsuța pentru bagaje"
+        },
+        {
+          "exists": "form:has(#passenger):valid",
+          "label": "formularul de rezervare gata de trimis, fără nicio căsuță refuzată de browser"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "sent": {
+            "bags": "2"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patru bagaje sunt prea multe",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#bags",
+          "text": "4",
+          "label": "căsuța pentru bagaje"
+        },
+        {
+          "exists": "#bags:invalid",
+          "label": "căsuța pentru bagaje, pe care browserul refuză s-o trimită"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "notSent": true
+        }
+      ]
+    },
+    {
+      "name": "Mai puțin decât niciunul nu se trimite",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#bags",
+          "text": "-1",
+          "label": "căsuța pentru bagaje"
+        },
+        {
+          "exists": "#bags:invalid",
+          "label": "căsuța pentru bagaje, pe care browserul refuză s-o trimită"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "notSent": true
+        }
+      ]
+    },
+    {
+      "name": "Trei bagaje",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#bags",
+          "text": "3",
+          "label": "căsuța pentru bagaje"
+        },
+        {
+          "exists": "form:has(#passenger):valid",
+          "label": "formularul de rezervare gata de trimis, fără nicio căsuță refuzată de browser"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "sent": {
+            "bags": "3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Niciun bagaj",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#bags",
+          "text": "0",
+          "label": "căsuța pentru bagaje"
+        },
+        {
+          "exists": "form:has(#passenger):valid",
+          "label": "formularul de rezervare gata de trimis, fără nicio căsuță refuzată de browser"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "sent": {
+            "bags": "0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "O jumătate de bagaj",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#bags",
+          "text": "1.5",
+          "label": "căsuța pentru bagaje"
+        },
+        {
+          "exists": "#bags:invalid",
+          "label": "căsuța pentru bagaje, pe care browserul refuză s-o trimită"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "notSent": true
+        }
+      ]
+    }
+  ]
+}

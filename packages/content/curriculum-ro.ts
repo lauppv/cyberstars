@@ -668,6 +668,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     placeholder: 'Un indiciu în căsuță',
     forms: 'Formulare',
     'field-names': 'Ce trimite un formular',
+    'input-types': 'Tipuri de căsuțe',
+    'number-fields': 'Căsuțe pentru numere',
+    'date-fields': 'Căsuțe pentru date',
+    checkboxes: 'Căsuțe de bifat',
+    'radio-buttons': 'Butoane radio',
   },
 };
 

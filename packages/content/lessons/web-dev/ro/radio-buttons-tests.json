@@ -1,0 +1,93 @@
+{
+  "cases": [
+    {
+      "name": "Două butoane rotunde pentru loc, fiecare cu eticheta lui",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "count": "input[type=\"radio\" i][name=\"seat\"]",
+          "equals": 2,
+          "label": "butoane rotunde numite seat"
+        },
+        {
+          "click": "label:has(input[name=\"seat\"][value=\"window\"]), input[name=\"seat\"][value=\"window\"] + label, label:has(+ input[name=\"seat\"][value=\"window\"])",
+          "label": "eticheta locului de la fereastră (value window)"
+        },
+        {
+          "checked": "input[name=\"seat\"][value=\"window\"]",
+          "label": "locul de la fereastră după un click pe eticheta lui"
+        }
+      ]
+    },
+    {
+      "name": "Un singur loc odată, iar formularul îl trimite",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "click": "label:has(input[name=\"seat\"][value=\"window\"]), input[name=\"seat\"][value=\"window\"] + label, label:has(+ input[name=\"seat\"][value=\"window\"])",
+          "label": "eticheta locului de la fereastră (value window)"
+        },
+        {
+          "click": "label:has(input[name=\"seat\"][value=\"aisle\"]), input[name=\"seat\"][value=\"aisle\"] + label, label:has(+ input[name=\"seat\"][value=\"aisle\"])",
+          "label": "eticheta locului de pe culoar (value aisle)"
+        },
+        {
+          "checked": "input[name=\"seat\"][value=\"aisle\"]",
+          "label": "locul de pe culoar după un click pe eticheta lui"
+        },
+        {
+          "checked": "input[name=\"seat\"][value=\"window\"]",
+          "off": true,
+          "label": "locul de la fereastră după ce e ales cel de pe culoar"
+        },
+        {
+          "exists": "form:has(#passenger):valid",
+          "label": "formularul de rezervare gata de trimis, fără nicio căsuță refuzată de browser"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "sent": {
+            "seat": "aisle"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Celălalt loc",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "click": "label:has(input[name=\"seat\"][value=\"aisle\"]), input[name=\"seat\"][value=\"aisle\"] + label, label:has(+ input[name=\"seat\"][value=\"aisle\"])",
+          "label": "eticheta locului de pe culoar (value aisle)"
+        },
+        {
+          "click": "label:has(input[name=\"seat\"][value=\"window\"]), input[name=\"seat\"][value=\"window\"] + label, label:has(+ input[name=\"seat\"][value=\"window\"])",
+          "label": "eticheta locului de la fereastră (value window)"
+        },
+        {
+          "checked": "input[name=\"seat\"][value=\"aisle\"]",
+          "off": true,
+          "label": "locul de pe culoar după ce e ales cel de la fereastră"
+        },
+        {
+          "exists": "form:has(#passenger):valid",
+          "label": "formularul de rezervare gata de trimis, fără nicio căsuță refuzată de browser"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "sent": {
+            "seat": "window"
+          }
+        }
+      ]
+    }
+  ]
+}
