@@ -648,6 +648,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     ternary: 'Operatorul ternar',
     'while-loops': 'Bucle while',
     'for-or-while': 'for sau while',
+    'break-and-continue': 'break',
+    continue: 'continue',
+    objects: 'Obiecte',
+    'changing-objects': 'Cum schimbi un obiect',
+    'arrays-of-objects': 'Array-uri de obiecte',
   },
 };
 

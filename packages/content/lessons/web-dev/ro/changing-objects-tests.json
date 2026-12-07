@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "Următorul zbor are o oră nouă",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "logged": "New time: 10:05"
+        }
+      ]
+    },
+    {
+      "name": "Și o poartă",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "logged": "Gate: 3"
+        }
+      ]
+    }
+  ]
+}
