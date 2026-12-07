@@ -990,8 +990,8 @@
     "year": "2025",
     "emoji": "🔵",
     "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
-    "title": "Google's TPU v5: the custom chips powering Gemini",
-    "excerpt": "While others buy NVIDIA GPUs, Google designs its own AI chips. TPU v5 gave Gemini a hardware advantage no competitor could buy.",
+    "title": "Google's TPUs: the custom chips powering Gemini",
+    "excerpt": "While others buy NVIDIA GPUs, Google designs its own AI chips. TPUs give Gemini a hardware edge, and Google now rents them to other AI companies too.",
     "author": "AI Desk",
     "readTime": "5 min"
   },

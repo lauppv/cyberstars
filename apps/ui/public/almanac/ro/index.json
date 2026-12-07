@@ -990,8 +990,8 @@
     "year": "2025",
     "emoji": "🔵",
     "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
-    "title": "TPU v5 de la Google: cipurile personalizate care alimentează Gemini",
-    "excerpt": "În timp ce alții cumpără GPU-uri NVIDIA, Google își proiectează propriile cipuri AI. TPU v5 i-a oferit lui Gemini un avantaj hardware pe care niciun competitor nu îl putea cumpăra.",
+    "title": "TPU-urile Google: cipurile personalizate care alimentează Gemini",
+    "excerpt": "În timp ce alții cumpără GPU-uri NVIDIA, Google își proiectează propriile cipuri AI. TPU-urile îi dau lui Gemini un avantaj hardware, iar acum Google le închiriază și altor companii AI.",
     "author": "Redacția AI",
     "readTime": "5 min"
   },
