@@ -83,6 +83,13 @@ describe('getPublicProfile', () => {
     expect(p.emailConfirmed).toBe(true);
   });
 
+  it('says the role, for an admin to change it', async () => {
+    mockUserRepo.findById.mockResolvedValue(makeUser({ role: 'MODERATOR' }));
+    const p = await getPublicProfile(7, 42);
+    expect(p.role).toBe('MODERATOR');
+    expect(p.staff).toBe(true);
+  });
+
   it('says when the email is not confirmed yet', async () => {
     mockUserRepo.findById.mockResolvedValue(makeUser({ emailConfirmedAt: null }));
     const p = await getPublicProfile(7, null);
