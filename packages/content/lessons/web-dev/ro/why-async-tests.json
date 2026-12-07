@@ -1,0 +1,85 @@
+{
+  "cases": [
+    {
+      "name": "Pagina cere și merge mai departe fără să aștepte",
+      "visible": true,
+      "page": "tracker.html",
+      "clock": "2031-05-14T09:30:00",
+      "steps": [
+        {
+          "logged": "Asking for the starships"
+        },
+        {
+          "logged": "Waiting for the answer"
+        },
+        {
+          "logged": "The starships answered",
+          "none": true
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "logged": "The starships answered"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Răspunsul vine o secundă mai târziu, nu mai devreme",
+      "visible": true,
+      "page": "tracker.html",
+      "clock": "2031-05-14T09:30:00",
+      "steps": [
+        {
+          "wait": 900
+        },
+        {
+          "logged": "The starships answered",
+          "none": true
+        },
+        {
+          "wait": 100
+        },
+        {
+          "logged": "The starships answered"
+        }
+      ]
+    },
+    {
+      "name": "Pagina poate fi folosită cât așteaptă",
+      "page": "tracker.html",
+      "clock": "2031-05-14T09:30:00",
+      "steps": [
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "header nav",
+          "label": "meniul"
+        },
+        {
+          "logged": "The starships answered",
+          "none": true
+        }
+      ]
+    },
+    {
+      "name": "Doar trackerul cere",
+      "page": "index.html",
+      "clock": "2031-05-14T09:30:00",
+      "steps": [
+        {
+          "wait": 1000
+        },
+        {
+          "logged": "Asking for the starships",
+          "none": true
+        }
+      ]
+    }
+  ]
+}

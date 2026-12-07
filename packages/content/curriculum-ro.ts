@@ -836,6 +836,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'tracker-html-recap': 'Recapitulare HTML',
     spinner: 'Un spinner',
     skeleton: 'Carduri schelet',
+    shimmer: 'O lumină care se mișcă',
+    'while-busy': 'Doar cât se încarcă',
+    'tracker-css-recap': 'Recapitulare CSS',
+    'why-async': 'Pagina nu așteaptă',
+    'new-promise': 'Un promise',
   },
 };
 

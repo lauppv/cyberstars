@@ -1,0 +1,223 @@
+{
+  "cases": [
+    {
+      "name": "Un card de navă arată ca un card",
+      "visible": true,
+      "page": "tracker.html",
+      "files": {
+        "menu.js": "const list = document.querySelector(\"#ships\");\nconst mold = document.querySelector(\"#ship-template\");\nlist.replaceChildren();\nfor (let i = 0; i < 4; i++) {\n  list.append(mold.content.cloneNode(true));\n}\nlist.setAttribute(\"aria-busy\", \"false\");\n"
+      },
+      "steps": [
+        {
+          "style": "#ships > li.ship",
+          "prop": "height",
+          "atLeast": 60,
+          "every": true,
+          "label": "fiecare card de navă"
+        },
+        {
+          "style": "#ships > li.ship",
+          "prop": "padding-top",
+          "atLeast": 12,
+          "every": true,
+          "label": "fiecare card de navă (spațiu înăuntru, sus)"
+        },
+        {
+          "style": "#ships > li.ship",
+          "prop": "padding-left",
+          "atLeast": 12,
+          "every": true,
+          "label": "fiecare card de navă (spațiu înăuntru, în stânga)"
+        },
+        {
+          "style": "#ships > li.ship",
+          "prop": "border-top-left-radius",
+          "atLeast": 8,
+          "every": true,
+          "label": "colțul fiecărui card de navă"
+        },
+        {
+          "differs": "#ships > li.ship",
+          "from": "main > p",
+          "props": ["background-color"],
+          "fromLabel": "the paragraphs of the page",
+          "label": "cardurile navelor"
+        },
+        {
+          "differs": "#ships > li.ship .ship-status",
+          "from": "#ships > li.ship .ship-name",
+          "props": ["background-color"],
+          "fromLabel": "the starships' names",
+          "label": "stările navelor"
+        },
+        {
+          "contrast": "#ships > li.ship .ship-name",
+          "atLeast": 4.5,
+          "every": true,
+          "label": "numele fiecărei nave"
+        },
+        {
+          "contrast": "#ships > li.ship .ship-class",
+          "atLeast": 4.5,
+          "every": true,
+          "label": "clasa fiecărei nave"
+        },
+        {
+          "contrast": "#ships > li.ship .ship-status",
+          "atLeast": 4.5,
+          "every": true,
+          "label": "starea fiecărei nave"
+        }
+      ]
+    },
+    {
+      "name": "Două carduri unul lângă altul într-o fereastră lată",
+      "visible": true,
+      "page": "tracker.html",
+      "files": {
+        "menu.js": "const list = document.querySelector(\"#ships\");\nconst mold = document.querySelector(\"#ship-template\");\nlist.replaceChildren();\nfor (let i = 0; i < 4; i++) {\n  list.append(mold.content.cloneNode(true));\n}\nlist.setAttribute(\"aria-busy\", \"false\");\n"
+      },
+      "steps": [
+        {
+          "layout": "#ships > li.ship:nth-child(-n+2)",
+          "arrange": "row",
+          "gap": 8,
+          "align": "start",
+          "label": "primele două carduri de nave"
+        },
+        {
+          "layout": "#ships > li.ship:nth-child(odd)",
+          "arrange": "column",
+          "gap": 8,
+          "align": "start",
+          "label": "primul și al treilea card de navă"
+        }
+      ]
+    },
+    {
+      "name": "Unul sub altul pe un telefon",
+      "visible": true,
+      "page": "tracker.html",
+      "width": 375,
+      "files": {
+        "menu.js": "const list = document.querySelector(\"#ships\");\nconst mold = document.querySelector(\"#ship-template\");\nlist.replaceChildren();\nfor (let i = 0; i < 4; i++) {\n  list.append(mold.content.cloneNode(true));\n}\nlist.setAttribute(\"aria-busy\", \"false\");\n"
+      },
+      "steps": [
+        {
+          "layout": "#ships > li.ship",
+          "arrange": "column",
+          "gap": 8,
+          "label": "cardurile navelor"
+        },
+        {
+          "fills": "#ships > li.ship",
+          "label": "primul card de navă"
+        },
+        {
+          "fits": true
+        }
+      ]
+    },
+    {
+      "name": "Scheletele stau la fel",
+      "visible": true,
+      "page": "tracker.html",
+      "steps": [
+        {
+          "layout": "#ships > li.skeleton:nth-child(-n+2)",
+          "arrange": "row",
+          "gap": 8,
+          "label": "primele două carduri schelet"
+        },
+        {
+          "count": "#ships > li.skeleton",
+          "atLeast": 3,
+          "label": "carduri schelet"
+        }
+      ]
+    },
+    {
+      "name": "Și în modul întunecat",
+      "page": "tracker.html",
+      "colorScheme": "dark",
+      "files": {
+        "menu.js": "const list = document.querySelector(\"#ships\");\nconst mold = document.querySelector(\"#ship-template\");\nlist.replaceChildren();\nfor (let i = 0; i < 4; i++) {\n  list.append(mold.content.cloneNode(true));\n}\nlist.setAttribute(\"aria-busy\", \"false\");\n"
+      },
+      "steps": [
+        {
+          "style": "#ships > li.ship",
+          "prop": "height",
+          "atLeast": 60,
+          "every": true,
+          "label": "fiecare card de navă"
+        },
+        {
+          "style": "#ships > li.ship",
+          "prop": "padding-top",
+          "atLeast": 12,
+          "every": true,
+          "label": "fiecare card de navă (spațiu înăuntru, sus)"
+        },
+        {
+          "style": "#ships > li.ship",
+          "prop": "padding-left",
+          "atLeast": 12,
+          "every": true,
+          "label": "fiecare card de navă (spațiu înăuntru, în stânga)"
+        },
+        {
+          "style": "#ships > li.ship",
+          "prop": "border-top-left-radius",
+          "atLeast": 8,
+          "every": true,
+          "label": "colțul fiecărui card de navă"
+        },
+        {
+          "differs": "#ships > li.ship",
+          "from": "main > p",
+          "props": ["background-color"],
+          "fromLabel": "the paragraphs of the page",
+          "label": "cardurile navelor"
+        },
+        {
+          "differs": "#ships > li.ship .ship-status",
+          "from": "#ships > li.ship .ship-name",
+          "props": ["background-color"],
+          "fromLabel": "the starships' names",
+          "label": "stările navelor"
+        },
+        {
+          "contrast": "#ships > li.ship .ship-name",
+          "atLeast": 4.5,
+          "every": true,
+          "label": "numele fiecărei nave"
+        },
+        {
+          "contrast": "#ships > li.ship .ship-class",
+          "atLeast": 4.5,
+          "every": true,
+          "label": "clasa fiecărei nave"
+        },
+        {
+          "contrast": "#ships > li.ship .ship-status",
+          "atLeast": 4.5,
+          "every": true,
+          "label": "starea fiecărei nave"
+        }
+      ]
+    },
+    {
+      "name": "Nimic nu iese în afară pe o tabletă",
+      "page": "tracker.html",
+      "width": 650,
+      "files": {
+        "menu.js": "const list = document.querySelector(\"#ships\");\nconst mold = document.querySelector(\"#ship-template\");\nlist.replaceChildren();\nfor (let i = 0; i < 4; i++) {\n  list.append(mold.content.cloneNode(true));\n}\nlist.setAttribute(\"aria-busy\", \"false\");\n"
+      },
+      "steps": [
+        {
+          "fits": true
+        }
+      ]
+    }
+  ]
+}
