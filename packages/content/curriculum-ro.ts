@@ -846,6 +846,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'async-await': 'async și await',
     'async-returns-promise': 'O funcție async dă un promise',
     'fetch-response': 'Ceri cu fetch',
+    'response-json': 'Citești JSON',
+    'clone-template': 'Un card pentru fiecare navă',
+    'promise-all': 'Două răspunsuri deodată',
+    'loading-state': 'Ocupată, apoi gata',
+    'response-ok': 'Când răspunsul e o eroare',
   },
 };
 
