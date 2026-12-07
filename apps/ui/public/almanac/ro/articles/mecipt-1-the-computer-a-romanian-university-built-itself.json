@@ -1,0 +1,14 @@
+{
+  "slug": "mecipt-1-the-computer-a-romanian-university-built-itself",
+  "cat": "history",
+  "tag": "ISTORIE",
+  "year": "1961",
+  "emoji": "🇷🇴",
+  "grad": "linear-gradient(135deg,#1a3a2a,#2a7a4a)",
+  "title": "MECIPT-1: calculatorul pe care o universitate românească l-a construit singură",
+  "excerpt": "În 1961, o echipă mică de la Institutul Politehnic din Timișoara a pornit un calculator proiectat și construit de ea. A fost primul calculator construit într-o universitate din România.",
+  "fullText": "În anii 1950, calculatoarele erau rare și foarte scumpe. Doar câteva țări din lume le construiau.\n\nLa Institutul Politehnic din Timișoara, o echipă mică a hotărât să construiască unul singură. Iosif Kaufmann și Wilhelm Löwenfeld au început proiectul în 1956. În 1961, li s-a alăturat un inginer tânăr, Vasile Baltac. Au muncit ani la rând, cu puține piese și cu foarte puțini bani.\n\nPe 25 martie 1961, mașina lor a început să lucreze: MECIPT-1, Mașina Electronică de Calcul a Institutului Politehnic Timișoara. A fost primul calculator construit într-o universitate din România. Primul calculator din România apăruse cu câțiva ani înainte: CIFA-1, construit în 1957 la București de echipa lui Victor Toma, la Institutul de Fizică Atomică.\n\nMECIPT-1 era construit cu tuburi electronice, care arătau ca niște becuri mici. Memoria lui era un tambur magnetic, un cilindru de metal care se rotea repede și ținea datele ca mici pete magnetice. Putea ține 1.024 de numere. Telefonul din buzunarul tău ține de milioane de ori mai mult.\n\nÎn mai 1962, MECIPT-1 a tradus și o propoziție din engleză în română. Programul a fost scris de o programatoare, Erika Domokos, cu un dicționar de doar 60-70 de cuvinte. A fost o încercare foarte timpurie de traducere automată, aceeași idee pe care o folosesc azi aplicațiile de traducere.\n\nStudenții care au învățat pe MECIPT-1 au construit versiunile următoare și i-au învățat pe studenții de după ei. Azi, Timișoara este încă unul dintre marile orașe ale informaticii din România.",
+  "author": "Dna Clara",
+  "authorEm": "🦄",
+  "readTime": "4 min"
+}

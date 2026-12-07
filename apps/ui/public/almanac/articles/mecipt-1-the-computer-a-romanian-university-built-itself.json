@@ -1,0 +1,14 @@
+{
+  "slug": "mecipt-1-the-computer-a-romanian-university-built-itself",
+  "cat": "history",
+  "tag": "HISTORY",
+  "year": "1961",
+  "emoji": "🇷🇴",
+  "grad": "linear-gradient(135deg,#1a3a2a,#2a7a4a)",
+  "title": "MECIPT-1: the computer a Romanian university built itself",
+  "excerpt": "In 1961, a small team at the Polytechnic Institute of Timișoara turned on a computer they had designed and built themselves. It was the first computer built at a Romanian university.",
+  "fullText": "In the 1950s, computers were rare and very expensive. Only a few countries in the world were building them.\n\nAt the Polytechnic Institute of Timișoara, a small team decided to build one themselves. Iosif Kaufmann and Wilhelm Löwenfeld started the design in 1956. In 1961, a young engineer, Vasile Baltac, joined them. They worked for years, with few parts and very little money.\n\nOn March 25, 1961, their machine started working: MECIPT-1, the Electronic Computing Machine of the Polytechnic Institute of Timișoara. It was the first computer built at a Romanian university. The first computer in Romania had come a few years earlier: CIFA-1, built in 1957 in Bucharest by Victor Toma's team at the Institute of Atomic Physics.\n\nMECIPT-1 was built with vacuum tubes, which looked like small light bulbs. Its memory was a magnetic drum, a metal cylinder that turned fast and kept data as tiny magnetic spots. It could hold 1,024 numbers. The phone in your pocket holds millions of times more.\n\nIn May 1962, MECIPT-1 also translated a sentence from English into Romanian. A programmer, Erika Domokos, wrote the program, with a dictionary of only 60 to 70 words. It was a very early try at machine translation, the same idea that translation apps use today.\n\nThe students who learned on MECIPT-1 built the next versions and taught the next students. Today, Timișoara is still one of the big cities for computer science in Romania.",
+  "author": "Ms. Clara",
+  "authorEm": "🦄",
+  "readTime": "4 min"
+}
