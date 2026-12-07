@@ -1,0 +1,14 @@
+{
+  "slug": "the-first-spam-email-an-ad-sent-to-the-whole-network",
+  "cat": "internet",
+  "tag": "INTERNET",
+  "year": "1978",
+  "emoji": "📧",
+  "grad": "linear-gradient(135deg,#103a3a,#1f7a7a)",
+  "title": "The first spam email: an ad sent to the whole network",
+  "excerpt": "In May 1978, a marketing manager sent one email to hundreds of people on the ARPANET to invite them to see new computers. They were not happy, and it became the first spam.",
+  "fullText": "On May 3, 1978, Gary Thuerk wanted to invite people to see some new computers. He was a marketing manager at DEC (Digital Equipment Corporation), and his company was showing its new DECSYSTEM-20 at two events in California.\n\nMost companies would send letters. Thuerk had another idea: the ARPANET, the network that later grew into the internet. It linked a few thousand people, mostly at universities, research labs and the US military. He took the printed list of their email addresses and sent one message to several hundred of them at the same time. Sources give different numbers, about 400.\n\nIt did not go well. The email program could not fit so many addresses in the \"To:\" line, so many of them ended up in the text of the message itself. And the people who got it were angry. The network was paid for by the US government and was meant for research, not for selling things. The office that ran the ARPANET called the email a clear break of the rules and complained to DEC.\n\nNobody called it \"spam\" yet. The word came later, from a 1970 Monty Python comedy sketch in which a group of people keep singing \"Spam, spam, spam\" (a brand of canned meat) until nobody else can talk. Unwanted messages felt the same way: they push out everything else.\n\nToday, a big part of all email is spam, and filters work hard so that you never see it. It all started with one invitation to come and look at a new computer.",
+  "author": "Sam",
+  "authorEm": "🦉",
+  "readTime": "4 min"
+}
