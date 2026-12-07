@@ -841,6 +841,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'tracker-css-recap': 'Recapitulare CSS',
     'why-async': 'Pagina nu așteaptă',
     'new-promise': 'Un promise',
+    'promise-then': 'Când vine valoarea',
+    'promise-catch': 'Un promise care dă greș',
+    'async-await': 'async și await',
+    'async-returns-promise': 'O funcție async dă un promise',
+    'fetch-response': 'Ceri cu fetch',
   },
 };
 
