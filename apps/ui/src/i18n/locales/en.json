@@ -666,7 +666,8 @@
       },
       "signup": {
         "title": "Create your account",
-        "subtitle": "An account saves your progress and opens the AI tutor."
+        "subtitle": "An account saves your progress and opens the AI tutor.",
+        "subtitleForum": "An account saves your progress and opens the forum and the AI tutor."
       }
     },
     "backToLogin": "← Back to sign in",

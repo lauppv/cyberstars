@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
+import { OFF_FEATURES } from '@cyberstars/shared/features';
 
 const login = vi.fn().mockResolvedValue(undefined);
 const signup = vi.fn().mockResolvedValue(undefined);
@@ -80,5 +81,26 @@ describe('AuthPage', () => {
     signUp();
     await waitFor(() => expect(screen.getByText('tour')).toBeInTheDocument());
     expect(signup).toHaveBeenLastCalledWith(expect.objectContaining({ placementScore: undefined }));
+  });
+
+  it('names the forum in the sign-up subtitle only while it is on', () => {
+    const subtitle = () => {
+      const { unmount } = render(
+        <MemoryRouter initialEntries={[{ pathname: '/getstarted', state: { mode: 'signup' } }]}>
+          <AuthPage />
+        </MemoryRouter>,
+      );
+      const text = screen.getByText(/An account saves your progress/).textContent;
+      unmount();
+      return text;
+    };
+    expect(OFF_FEATURES.forum).toBe(true);
+    expect(subtitle()).not.toMatch(/forum/);
+    OFF_FEATURES.forum = false;
+    try {
+      expect(subtitle()).toMatch(/forum/);
+    } finally {
+      OFF_FEATURES.forum = true;
+    }
   });
 });

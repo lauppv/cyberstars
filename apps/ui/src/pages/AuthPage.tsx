@@ -9,6 +9,7 @@ import { Reveal } from '../components/landing/Reveal';
 import { EyeIcon } from '../components/ui/EyeIcon';
 import { TOUR_PATH } from '../constants/tour';
 import { clearPlacementScore, readPlacementScore } from '../services/placementScore';
+import { isFeatureOff } from '@cyberstars/shared/features';
 
 function getPasswordStrength(pw: string): number {
   if (pw.length === 0) return 0;
@@ -139,11 +140,13 @@ export function AuthPage() {
                       : t('auth.resetTitle')}
                 </h1>
                 <p className="text-[15px] text-[var(--text2)] leading-relaxed mt-3 mb-0 text-balance">
-                  {mode === 'login' || mode === 'signup'
-                    ? t(`auth.heading.${mode}.subtitle`)
-                    : mode === 'forgot'
-                      ? t('auth.forgotSubtitle')
-                      : t('auth.resetSubtitle')}
+                  {mode === 'signup' && !isFeatureOff('forum')
+                    ? t('auth.heading.signup.subtitleForum')
+                    : mode === 'login' || mode === 'signup'
+                      ? t(`auth.heading.${mode}.subtitle`)
+                      : mode === 'forgot'
+                        ? t('auth.forgotSubtitle')
+                        : t('auth.resetSubtitle')}
                 </p>
               </div>
             </Reveal>

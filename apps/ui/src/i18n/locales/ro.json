@@ -668,7 +668,8 @@
       },
       "signup": {
         "title": "Creează-ți contul",
-        "subtitle": "Contul îți salvează progresul și îți deschide tutorele AI."
+        "subtitle": "Contul îți salvează progresul și îți deschide tutorele AI.",
+        "subtitleForum": "Contul îți salvează progresul și îți deschide forumul și tutorele AI."
       }
     },
     "backToLogin": "← Înapoi la conectare",
