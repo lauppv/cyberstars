@@ -1,0 +1,130 @@
+{
+  "cases": [
+    {
+      "name": "Tema aleasă e tot acolo după o reîncărcare",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "click": "#theme-dark",
+          "label": "butonul Dark"
+        },
+        {
+          "open": "settings.html"
+        },
+        {
+          "text": "#current-theme",
+          "equals": "Theme: Dark",
+          "label": "paragraful #current-theme"
+        },
+        {
+          "attr": "#theme-dark",
+          "name": "aria-pressed",
+          "equals": "true",
+          "label": "butonul Dark (#theme-dark)"
+        },
+        {
+          "attr": "#theme-system",
+          "name": "aria-pressed",
+          "equals": "false",
+          "label": "butonul System (#theme-system)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Un vizitator care a salvat Light înainte",
+      "visible": true,
+      "page": "settings.html",
+      "storage": {
+        "theme": "light"
+      },
+      "steps": [
+        {
+          "text": "#current-theme",
+          "equals": "Theme: Light",
+          "label": "paragraful #current-theme"
+        },
+        {
+          "attr": "#theme-light",
+          "name": "aria-pressed",
+          "equals": "true",
+          "label": "butonul Light (#theme-light)"
+        }
+      ]
+    },
+    {
+      "name": "O primă vizită pornește ca în HTML",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "text": "#current-theme",
+          "equals": "Theme: Same as my device",
+          "label": "paragraful #current-theme"
+        },
+        {
+          "attr": "#theme-system",
+          "name": "aria-pressed",
+          "equals": "true",
+          "label": "butonul System (#theme-system)"
+        }
+      ]
+    },
+    {
+      "name": "Contează ultima alegere",
+      "page": "settings.html",
+      "storage": {
+        "theme": "dark"
+      },
+      "steps": [
+        {
+          "text": "#current-theme",
+          "equals": "Theme: Dark",
+          "label": "paragraful #current-theme"
+        },
+        {
+          "click": "#theme-system",
+          "label": "butonul System"
+        },
+        {
+          "click": "#theme-light",
+          "label": "butonul Light"
+        },
+        {
+          "open": "settings.html"
+        },
+        {
+          "text": "#current-theme",
+          "equals": "Theme: Light",
+          "label": "paragraful #current-theme"
+        }
+      ]
+    },
+    {
+      "name": "Și o temă adusă e păstrată",
+      "page": "settings.html",
+      "steps": [
+        {
+          "fill": "#import",
+          "text": "{\"theme\":\"dark\",\"motion\":\"full\"}",
+          "label": "căsuța #import"
+        },
+        {
+          "click": "#import-button",
+          "label": "butonul #import-button"
+        },
+        {
+          "open": "settings.html"
+        },
+        {
+          "text": "#current-theme",
+          "equals": "Theme: Dark",
+          "label": "paragraful #current-theme"
+        }
+      ]
+    }
+  ]
+}

@@ -818,6 +818,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'this-keyword': 'this',
     'null-or-undefined': 'null și undefined',
     'optional-chaining': 'Oprește-te la nimic: ?.',
+    'nullish-default': 'O valoare de rezervă: ??',
+    'json-stringify': 'Date ca text: JSON.stringify',
+    'json-parse': 'Textul înapoi în date: JSON.parse',
+    'local-storage': 'Păstrat după reîncărcare: localStorage',
+    'saving-objects': 'Salvezi un obiect',
   },
 };
 

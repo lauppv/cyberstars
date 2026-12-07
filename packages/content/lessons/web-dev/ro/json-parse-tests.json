@@ -1,0 +1,121 @@
+{
+  "cases": [
+    {
+      "name": "Setările lipite sunt folosite",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "exists": ".settings textarea#import",
+          "label": "o căsuță în care să lipești (textarea#import) printre setări"
+        },
+        {
+          "exists": "label[for=\"import\"]",
+          "label": "o etichetă pentru căsuța #import"
+        },
+        {
+          "exists": "button#import-button",
+          "label": "butonul #import-button"
+        },
+        {
+          "fill": "#import",
+          "text": "{\"theme\":\"light\",\"motion\":\"less\"}",
+          "label": "căsuța #import"
+        },
+        {
+          "click": "#import-button",
+          "label": "butonul #import-button"
+        },
+        {
+          "text": "#current-theme",
+          "equals": "Theme: Light",
+          "label": "paragraful #current-theme"
+        },
+        {
+          "text": "#current-motion",
+          "equals": "Motion: less",
+          "label": "paragraful #current-motion"
+        },
+        {
+          "attr": "#theme-light",
+          "name": "aria-pressed",
+          "equals": "true",
+          "label": "butonul Light (#theme-light)"
+        },
+        {
+          "text": "#settings-text",
+          "equals": "As text: {\"theme\":\"light\",\"motion\":\"less\"}",
+          "label": "paragraful #settings-text"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Alte setări, scrise cu spații",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "fill": "#import",
+          "text": "{ \"motion\": \"full\", \"theme\": \"dark\" }",
+          "label": "căsuța #import"
+        },
+        {
+          "click": "#import-button",
+          "label": "butonul #import-button"
+        },
+        {
+          "text": "#current-theme",
+          "equals": "Theme: Dark",
+          "label": "paragraful #current-theme"
+        },
+        {
+          "text": "#current-motion",
+          "equals": "Motion: full",
+          "label": "paragraful #current-motion"
+        }
+      ]
+    },
+    {
+      "name": "De două ori",
+      "page": "settings.html",
+      "steps": [
+        {
+          "fill": "#import",
+          "text": "{\"theme\":\"dark\",\"motion\":\"less\"}",
+          "label": "căsuța #import"
+        },
+        {
+          "click": "#import-button",
+          "label": "butonul #import-button"
+        },
+        {
+          "fill": "#import",
+          "text": "{\"theme\":\"system\",\"motion\":\"full\"}",
+          "label": "căsuța #import"
+        },
+        {
+          "click": "#import-button",
+          "label": "butonul #import-button"
+        },
+        {
+          "text": "#current-theme",
+          "equals": "Theme: Same as my device",
+          "label": "paragraful #current-theme"
+        },
+        {
+          "text": "#current-motion",
+          "equals": "Motion: full",
+          "label": "paragraful #current-motion"
+        },
+        {
+          "text": "#settings-text",
+          "equals": "As text: {\"theme\":\"system\",\"motion\":\"full\"}",
+          "label": "paragraful #settings-text"
+        }
+      ]
+    }
+  ]
+}
