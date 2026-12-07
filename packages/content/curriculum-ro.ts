@@ -618,6 +618,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'innerhtml-danger': 'Pericolul din innerHTML',
     'crew-js-recap': 'Recapitulare JavaScript',
     'cargo-ledger-project': 'Proiect: registrul magaziei',
+    tables: 'Tabele',
+    'table-headers': 'Celule de antet',
+    'table-sections-and-spans': 'Secțiunile unui tabel',
+    'spanning-cells': 'Celule care se întind',
+    'schedule-html-recap': 'Recapitulare HTML',
   },
 };
 
