@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "name": "Butonul începe neapăsat",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "text": "button#hide-cancelled",
+          "equals": "Hide cancelled",
+          "label": "butonul (<button id=\"hide-cancelled\">)"
+        },
+        {
+          "attr": "button#hide-cancelled",
+          "name": "aria-pressed",
+          "equals": "false",
+          "label": "butonul"
+        }
+      ]
+    },
+    {
+      "name": "Un click ascunde zborul anulat",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "click": "button#hide-cancelled",
+          "label": "butonul Hide cancelled"
+        },
+        {
+          "style": "#flights tr.cancelled",
+          "prop": "display",
+          "equals": "none",
+          "label": "rândul anulat"
+        },
+        {
+          "text": "button#hide-cancelled",
+          "equals": "Show cancelled",
+          "label": "butonul"
+        },
+        {
+          "attr": "button#hide-cancelled",
+          "name": "aria-pressed",
+          "equals": "true",
+          "label": "butonul"
+        },
+        {
+          "style": "#flights tbody tr:first-child",
+          "prop": "display",
+          "not": "none",
+          "label": "primul rând"
+        }
+      ]
+    },
+    {
+      "name": "Un al doilea click îl aduce înapoi",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "click": "button#hide-cancelled",
+          "label": "butonul Hide cancelled"
+        },
+        {
+          "click": "button#hide-cancelled",
+          "label": "butonul Hide cancelled"
+        },
+        {
+          "style": "#flights tr.cancelled",
+          "prop": "display",
+          "not": "none",
+          "label": "rândul anulat"
+        },
+        {
+          "text": "button#hide-cancelled",
+          "equals": "Hide cancelled",
+          "label": "butonul"
+        },
+        {
+          "attr": "button#hide-cancelled",
+          "name": "aria-pressed",
+          "equals": "false",
+          "label": "butonul"
+        }
+      ]
+    }
+  ]
+}

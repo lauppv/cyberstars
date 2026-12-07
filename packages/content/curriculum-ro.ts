@@ -658,6 +658,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     sort: 'sort',
     'sort-changes-the-array': 'sort schimbă array-ul',
     'reordering-the-page': 'Cum reordonezi pagina',
+    'attributes-and-classlist': 'Atribute',
+    classlist: 'classList',
+    'toggle-button': 'Un buton comutator',
+    'schedule-js-recap': 'Recapitulare JavaScript',
+    'launch-board-project': 'Proiect: tabla de lansări',
   },
 };
 
