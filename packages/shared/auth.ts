@@ -47,6 +47,8 @@ export interface AuthenticatedUser {
   // The language picked last on a course taught in Python, Java and C, which
   // its lessons open in; null until one is picked.
   codeLanguage: CodeLanguage | null;
+  // Messages show :) and :D as emoji; off, as typed. On for a new account.
+  showEmoji: boolean;
 }
 
 export interface LoginPayload {

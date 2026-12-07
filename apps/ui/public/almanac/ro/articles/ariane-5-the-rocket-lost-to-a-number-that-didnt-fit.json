@@ -1,0 +1,14 @@
+{
+  "slug": "ariane-5-the-rocket-lost-to-a-number-that-didnt-fit",
+  "cat": "space",
+  "tag": "SPAȚIU",
+  "year": "1996",
+  "emoji": "🚀",
+  "grad": "linear-gradient(135deg,#0a1a2a,#1a3a5a)",
+  "title": "Ariane 5: racheta pierdută din cauza unui număr care nu încăpea",
+  "excerpt": "Noua rachetă a Europei a explodat la 37 de secunde după primul ei zbor, în 1996. Cauza nu a fost un motor, ci un număr pe 64 de biți copiat într-un loc de 16 biți.",
+  "fullText": "Pe 4 iunie 1996, noua rachetă a Europei, Ariane 5, a decolat pentru prima dată de la Kourou, în Guyana Franceză. Ducea patru sateliți de cercetare numiți Cluster, construiți ca să studieze spațiul din jurul Pământului.\n\nLa aproximativ 37 de secunde după decolare, racheta s-a întors brusc într-o parte. Forțele puternice ale aerului au început să o rupă, iar sistemul ei de autodistrugere a aruncat-o în aer. Nimeni nu a fost rănit, dar racheta și cei patru sateliți s-au pierdut.\n\nUn grup de experți a găsit cauza câteva săptămâni mai târziu. Nu era un motor sau o piesă stricată. Era o bucată mică de software.\n\nCalculatorul de ghidare al rachetei lucra cu un număr care spunea cât de repede se mișcă racheta în lateral. Ținea acest număr pe 64 de biți, cu virgulă, apoi îl copia într-un număr întreg pe 16 biți. Un întreg pe 16 biți poate ține valori doar până la 32.767. Ariane 5 era mult mai rapidă decât vechea Ariane 4, așa că numărul era prea mare ca să încapă. Copierea a dat eroare, iar calculatorul s-a oprit.\n\nCalculatorul de rezervă rula același cod, așa că se oprise și el, cu o clipă înainte. Apoi calculatorul principal de zbor a citit un cod de eroare ca și cum ar fi fost date reale de zbor și a întors motoarele cu putere într-o parte.\n\nPartea tristă: codul venea de la Ariane 4, unde numărul nu ajungea niciodată atât de mare. Iar după decolare, Ariane 5 nici măcar nu avea nevoie de el. Rula doar pentru că Ariane 4 avusese nevoie de el în primele aproximativ 40 de secunde de zbor.\n\nE o lecție pe care orice programator o întâlnește într-o zi: află cât de mari pot fi numerele tale și verifică-le înainte să ai încredere în ele. Ariane 5 a zburat din nou în 1997, apoi de peste o sută de ori, până în 2023. În 2021 a dus în spațiu telescopul James Webb.",
+  "author": "Dr. Sofia",
+  "authorEm": "🔭",
+  "readTime": "4 min"
+}

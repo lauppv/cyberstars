@@ -260,6 +260,19 @@ export async function saveCodeLanguage(
   }
 }
 
+export async function saveShowEmoji(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
+  try {
+    await userRepo.saveShowEmoji(req.user!.id, req.body.showEmoji);
+    res.status(204).end();
+  } catch (err) {
+    next(err);
+  }
+}
+
 export async function cancelEmailChange(
   req: Request,
   res: Response,

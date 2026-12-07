@@ -52,6 +52,7 @@ const baseUser: AuthenticatedUser = {
   placementLevel: null,
   interests: ['python'],
   codeLanguage: null,
+  showEmoji: true,
 };
 
 const refreshUser = vi.fn();

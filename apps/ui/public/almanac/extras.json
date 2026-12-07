@@ -274,6 +274,11 @@
       "em": "📡",
       "text": "The first message sent over ARPANET, the internet's ancestor, was \"LO\" (1969). The team at UCLA meant to type \"LOGIN\", but the system crashed after two letters.",
       "src": "Leonard Kleinrock, UCLA, 1969"
+    },
+    {
+      "em": "🔢",
+      "text": "The word \"bit\", short for \"binary digit\", first appeared in print in 1948, in Claude Shannon's paper on information. Shannon wrote that his colleague John Tukey had suggested it.",
+      "src": "Claude Shannon, 1948"
     }
   ],
   "quotes": [
@@ -531,6 +536,11 @@
       "text": "Adding manpower to a late software project makes it later.",
       "author": "Fred Brooks",
       "context": "The Mythical Man-Month, 1975"
+    },
+    {
+      "text": "There are two ways of constructing a software design: one way is to make it so simple that there are obviously no deficiencies, and the other way is to make it so complicated that there are no obvious deficiencies.",
+      "author": "Tony Hoare",
+      "context": "1980, Turing Award lecture"
     }
   ],
   "timeline": [

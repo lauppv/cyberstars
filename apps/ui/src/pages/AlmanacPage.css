@@ -12,98 +12,94 @@
   }
 }
 
-/* ===== Filter chips ===== */
-.almanac-filters-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 32px;
-}
-
-.almanac-filters {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  flex: 1;
-  min-width: 0;
-  flex-wrap: nowrap;
-  overflow: hidden;
-}
-
-.almanac-filters.show-all {
-  flex-wrap: wrap;
-  overflow: visible;
-}
-
-.topic-nav {
+/* ===== Topic filter ===== */
+.topic-filter {
+  position: relative;
   flex-shrink: 0;
-  width: 32px;
+}
+
+/* Over the read of the day's top right corner, outside the card itself */
+.almanac-hero-wrap {
+  position: relative;
+}
+
+.almanac-hero-wrap > .topic-filter {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.topic-filter-btn {
+  min-width: 32px;
   height: 32px;
-  border-radius: 50%;
+  padding: 0 9px;
+  border-radius: 20px;
   border: 1px solid var(--border);
   background: var(--glass);
   color: var(--text2);
-  font-size: 16px;
-  line-height: 1;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.15s;
-}
-
-.topic-nav:hover {
-  border-color: var(--accent);
-  color: var(--text);
-}
-
-.topic-showall {
-  flex-shrink: 0;
-  padding: 7px 14px;
-  border-radius: 20px;
-  border: 1px dashed var(--border);
-  background: transparent;
-  color: var(--text3);
   font-family: var(--font);
   font-size: 12px;
   font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.topic-showall:hover {
-  border-color: var(--accent);
-  color: var(--text);
-}
-
-.almanac-chip {
-  flex-shrink: 0;
   white-space: nowrap;
-  padding: 7px 16px;
-  border-radius: 20px;
-  border: 1px solid var(--border);
-  background: var(--glass);
-  color: var(--text2);
-  font-family: var(--font);
-  font-size: 12px;
-  font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  transition: all 0.15s;
 }
 
-.almanac-chip:hover {
-  border-color: var(--text3);
+.topic-filter-btn:hover {
+  border-color: var(--accent);
   color: var(--text);
 }
 
-.almanac-chip.active {
+.topic-filter-btn.active {
+  padding: 0 14px 0 11px;
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
-  box-shadow: 0 4px 16px var(--accent-glow);
+}
+
+.topic-filter-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  min-width: 200px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 4px 0;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 32px #0008;
+}
+
+.topic-filter-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.topic-filter-item:hover,
+.topic-filter-item:focus-visible {
+  background: var(--surface);
+}
+
+.topic-filter-item[aria-checked='true'] {
+  color: var(--accent);
+  font-weight: 600;
 }
 
 /* ===== Hero featured ===== */
@@ -203,13 +199,21 @@
 
 .section-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   margin-bottom: 20px;
-  gap: 16px;
+  gap: 8px 16px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .section-head h2 {
+  white-space: nowrap;
   font-size: 28px;
   font-weight: 700;
   letter-spacing: -0.5px;

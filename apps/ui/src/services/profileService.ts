@@ -24,6 +24,10 @@ export function saveCodeLanguage(language: CodeLanguage) {
   return api.put<void>('/api/profile/code-language', { language });
 }
 
+export function saveShowEmoji(showEmoji: boolean) {
+  return api.put<void>('/api/profile/show-emoji', { showEmoji });
+}
+
 export async function uploadAvatar(file: File): Promise<{ avatarUrl: string }> {
   const form = new FormData();
   form.append('avatar', file);

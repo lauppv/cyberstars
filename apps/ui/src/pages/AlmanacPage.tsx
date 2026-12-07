@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Topbar } from '../components/layout/Topbar';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner';
 import { StoryModal } from './StoryModal';
+import { AlmanacTopicFilter } from './AlmanacTopicFilter';
 import {
   fetchAlmanacIndex,
   fetchAlmanacExtras,
@@ -24,20 +25,20 @@ function dailyIndex(len: number): number {
   return (h >>> 0) % len;
 }
 
-const CATEGORIES = [
-  { id: 'all' },
-  { id: 'history' },
-  { id: 'oss' },
-  { id: 'legends' },
-  { id: 'security' },
-  { id: 'hardware' },
-  { id: 'internet' },
-  { id: 'space' },
-  { id: 'ai' },
-  { id: 'claude' },
-  { id: 'gemini' },
-  { id: 'chatgpt' },
-];
+const TOPICS = [
+  'all',
+  'history',
+  'oss',
+  'legends',
+  'security',
+  'hardware',
+  'internet',
+  'space',
+  'ai',
+  'claude',
+  'gemini',
+  'chatgpt',
+] as const;
 
 function Pagination({
   page,
@@ -103,12 +104,12 @@ export function AlmanacPage() {
   const { slug } = useParams<{ slug?: string }>();
   const navigate = useNavigate();
   const [filter, setFilter] = useState('all');
+  // A pick moves the filter between the read of the day and the list's head
+  const [topicPicked, setTopicPicked] = useState(false);
   const [page, setPage] = useState(1);
   const [factIdx, setFactIdx] = useState(0);
   const [quoteIdx, setQuoteIdx] = useState(0);
   const [loadedStory, setLoadedStory] = useState<AlmanacArticle | null>(null);
-  const [topicOffset, setTopicOffset] = useState(0);
-  const [showAllTopics, setShowAllTopics] = useState(false);
   const [cards, setCards] = useState<AlmanacCard[] | null>(null);
   const [extras, setExtras] = useState<AlmanacExtras | null>(null);
 
@@ -143,10 +144,6 @@ export function AlmanacPage() {
 
   const openArticle = (articleSlug: string) => navigate(`/almanac/${articleSlug}`);
 
-  const visibleCategories = showAllTopics
-    ? CATEGORIES
-    : [...CATEGORIES.slice(topicOffset), ...CATEGORIES.slice(0, topicOffset)];
-
   if (!cards || !extras) {
     return (
       <>
@@ -175,68 +172,51 @@ export function AlmanacPage() {
   const nextQuote = () => setQuoteIdx((quoteIdx + 1) % extras.quotes.length);
   const prevQuote = () => setQuoteIdx((quoteIdx - 1 + extras.quotes.length) % extras.quotes.length);
 
+  const topicFilter = (
+    <AlmanacTopicFilter
+      topics={TOPICS}
+      value={filter}
+      onChange={(topic) => {
+        setFilter(topic);
+        setPage(1);
+        setTopicPicked(true);
+      }}
+      focusOnMount={topicPicked}
+    />
+  );
+
   return (
     <>
       <Topbar />
       <main className="almanac-page">
-        <div className="almanac-filters-bar">
-          {!showAllTopics && (
-            <button
-              className="topic-nav"
-              onClick={() => setTopicOffset((o) => (o - 1 + CATEGORIES.length) % CATEGORIES.length)}
-              aria-label={t('almanac.prevTopics')}
-            >
-              ‹
-            </button>
-          )}
-          <div className={'almanac-filters' + (showAllTopics ? ' show-all' : '')}>
-            {visibleCategories.map((c) => (
-              <button
-                key={c.id}
-                className={'almanac-chip' + (filter === c.id ? ' active' : '')}
-                onClick={() => {
-                  setFilter(c.id);
-                  setPage(1);
-                }}
-              >
-                <span>{t(`almanac.categories.${c.id}`)}</span>
-              </button>
-            ))}
-          </div>
-          {!showAllTopics && (
-            <button
-              className="topic-nav"
-              onClick={() => setTopicOffset((o) => (o + 1) % CATEGORIES.length)}
-              aria-label={t('almanac.nextTopics')}
-            >
-              ›
-            </button>
-          )}
-          <button className="topic-showall" onClick={() => setShowAllTopics((s) => !s)}>
-            {showAllTopics ? t('almanac.carousel') : t('almanac.showAll')}
-          </button>
-        </div>
-
         {featured && (
-          <article className="almanac-hero" onClick={() => openArticle(featured.slug)}>
-            <div className="hero-content">
-              <div className="hero-cat">
-                {t('almanac.featured')}
-                {featured.catLabel && <span> · {featured.catLabel}</span>}
+          <div className="almanac-hero-wrap">
+            <article className="almanac-hero" onClick={() => openArticle(featured.slug)}>
+              <div className="hero-content">
+                <div className="hero-cat">
+                  {t('almanac.featured')}
+                  {featured.catLabel && <span> · {featured.catLabel}</span>}
+                </div>
+                <h2 className="hero-title">{featured.title}</h2>
+                <p className="hero-excerpt">{featured.excerpt}</p>
+                <div className="hero-meta">
+                  <span>{featured.date}</span>
+                </div>
               </div>
-              <h2 className="hero-title">{featured.title}</h2>
-              <p className="hero-excerpt">{featured.excerpt}</p>
-              <div className="hero-meta">
-                <span>{featured.date}</span>
-              </div>
-            </div>
-          </article>
+            </article>
+            {/* Beside the read of the day, outside the card that opens it */}
+            {topicFilter}
+          </div>
         )}
 
         <div className="almanac-grid">
           <div>
             <div className="section-head">
-              <h2>{t('almanac.latestReads')}</h2>
+              <div className="section-title">
+                <h2>{t('almanac.latestReads')}</h2>
+                {/* Without the read of the day, on a topic, the filter stays here */}
+                {!featured && topicFilter}
+              </div>
               <div className="meta">
                 {filtered.length}{' '}
                 {filter === 'all'

@@ -455,6 +455,7 @@
     "emptyHint": "Complete a lesson to claim the top spot."
   },
   "messages": {
+    "showEmoji": "Show emoticons as emoji",
     "conversations": "Conversations",
     "searchPlaceholder": "Search by name",
     "searchNone": "No one found",
@@ -984,10 +985,8 @@
       "gemini": "Gemini",
       "chatgpt": "ChatGPT"
     },
-    "prevTopics": "Previous topics",
-    "nextTopics": "Next topics",
-    "carousel": "Carousel",
-    "showAll": "Show all",
+    "filter": "Filter by topic",
+    "filterOn": "Filter by topic: {{topic}}",
     "featured": "Read of the day",
     "latestReads": "Latest reads",
     "inThisTopic": "in this topic",

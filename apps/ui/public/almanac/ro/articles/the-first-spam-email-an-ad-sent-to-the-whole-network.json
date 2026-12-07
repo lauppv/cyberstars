@@ -1,0 +1,14 @@
+{
+  "slug": "the-first-spam-email-an-ad-sent-to-the-whole-network",
+  "cat": "internet",
+  "tag": "INTERNET",
+  "year": "1978",
+  "emoji": "📧",
+  "grad": "linear-gradient(135deg,#103a3a,#1f7a7a)",
+  "title": "Primul email spam: o reclamă trimisă întregii rețele",
+  "excerpt": "În mai 1978, un manager de marketing a trimis un singur email către sute de oameni din ARPANET, ca să-i invite să vadă calculatoare noi. Nu s-au bucurat, iar emailul a devenit primul spam.",
+  "fullText": "Pe 3 mai 1978, Gary Thuerk voia să invite oameni să vadă niște calculatoare noi. Era manager de marketing la DEC (Digital Equipment Corporation), iar compania lui își prezenta noul DECSYSTEM-20 la două evenimente din California.\n\nCele mai multe companii ar fi trimis scrisori. Thuerk a avut altă idee: ARPANET, rețeaua din care a crescut mai târziu internetul. Ea lega câteva mii de oameni, mai ales de la universități, laboratoare de cercetare și armata americană. A luat lista tipărită cu adresele lor de email și a trimis un singur mesaj către câteva sute dintre ei, în același timp. Sursele dau numere diferite, în jur de 400.\n\nNu a mers bine. Programul de email nu putea să încapă atâtea adrese în rândul „To:”, așa că multe au ajuns chiar în textul mesajului. Iar oamenii care l-au primit s-au supărat. Rețeaua era plătită de guvernul american și era făcută pentru cercetare, nu pentru vânzări. Biroul care conducea ARPANET a spus că emailul încalcă clar regulile și s-a plâns la DEC.\n\nNimeni nu îi spunea încă „spam”. Cuvântul a venit mai târziu, dintr-o scenetă comică Monty Python din 1970, în care un grup de oameni tot cântă „Spam, spam, spam” (o marcă de carne la conservă) până când nimeni altcineva nu mai poate vorbi. Mesajele nedorite păreau la fel: împing deoparte tot restul.\n\nAzi, o parte mare din tot emailul este spam, iar filtrele muncesc din greu ca să nu-l vezi niciodată. Totul a început cu o singură invitație de a veni să vezi un calculator nou.",
+  "author": "Sam",
+  "authorEm": "🦉",
+  "readTime": "4 min"
+}
