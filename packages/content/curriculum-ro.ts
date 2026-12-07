@@ -605,6 +605,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'loop-through-array': 'O buclă peste un array',
     'building-a-string': 'Cum construiești un string',
     'endless-loops': 'Bucle infinite',
+    'for-of': 'for...of',
+    'adding-up': 'Cum aduni',
+    functions: 'Funcții',
+    parameters: 'Parametri',
+    'return-values': 'Valori întoarse',
   },
 };
 
