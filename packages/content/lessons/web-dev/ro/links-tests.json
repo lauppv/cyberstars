@@ -1,0 +1,15 @@
+{
+  "cases": [
+    {
+      "name": "Un paragraf are un link spre o pagină de pe alt site",
+      "visible": true,
+      "steps": [
+        {
+          "text": "p a[href^=\"https://\"]",
+          "nonEmpty": true,
+          "label": "un link într-un paragraf spre alt site (href care începe cu https://)"
+        }
+      ]
+    }
+  ]
+}

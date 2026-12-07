@@ -517,6 +517,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'headings-by-meaning': 'Titluri după înțeles',
     'paragraphs-and-line-breaks': 'Spații și Enter',
     'line-breaks': 'Rânduri noi',
+    'bold-italic-and-friends': 'strong și em',
+    'more-text-tags': 'Alte tag-uri pentru text',
+    'inline-and-block': 'Inline și bloc',
+    comments: 'Comentarii',
+    links: 'Linkuri',
   },
 };
 
