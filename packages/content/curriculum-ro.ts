@@ -803,6 +803,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'aria-hidden': 'Doar pentru ochi',
     'settings-html-recap': 'Recapitulare HTML',
     'custom-properties': 'O valoare numită o dată',
+    'theme-variables': 'O temă întreagă într-o clasă',
+    transitions: 'O schimbare care durează',
+    'transition-timing': 'Cum se mișcă schimbarea',
+    translate: 'Mută-l: translate',
+    'rotate-and-scale': 'Rotește-l, mărește-l',
   },
 };
 
