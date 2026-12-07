@@ -590,6 +590,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'strings-and-template-literals': 'Stringuri',
     'template-literals': 'Template literals',
     'string-length-and-case': 'Lungime și majuscule',
+    'quotes-inside-quotes': 'Ghilimele în ghilimele',
+    'selecting-elements': 'Cum găsești un element',
+    'text-content': 'textContent',
+    'first-click': 'Primul click',
+    'home-js-recap': 'Recapitulare JavaScript',
   },
 };
 

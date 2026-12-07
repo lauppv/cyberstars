@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "Lista echipajului e găsită",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "<ul>"
+        }
+      ]
+    },
+    {
+      "name": "Titlul tablei de serviciu e găsit",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "<h2>"
+        }
+      ]
+    }
+  ]
+}
