@@ -8,6 +8,8 @@ const h = vi.hoisted(() => ({
   canAccess: vi.fn((..._a: unknown[]) => true),
   // Launched (false) or still in preview (true)
   preview: { webDevelopment: false, projects: false } as Record<string, boolean>,
+  // Switched off for everyone
+  off: { forum: false } as Record<string, boolean>,
   auth: {
     user: null as null | { name: string; email: string; role: string; avatarUrl: string | null },
   },
@@ -43,6 +45,7 @@ vi.mock('../../hooks/useGamification', () => ({
 vi.mock('@cyberstars/shared/features', () => ({
   canAccessFeature: (...a: unknown[]) => h.canAccess(...a),
   PREVIEW_FEATURES: h.preview,
+  isFeatureOff: (feature: string) => h.off[feature] === true,
 }));
 
 import { Sidebar } from './Sidebar';
@@ -63,6 +66,7 @@ beforeEach(() => {
   h.canAccess.mockReturnValue(true);
   h.preview.webDevelopment = false;
   h.preview.projects = false;
+  h.off.forum = false;
   h.auth = { user: null };
   h.messages = { enabled: true, totalUnread: 0 };
   h.sections = { forum: [], support: [], connections: 0, laniakea: 0 };
@@ -112,6 +116,15 @@ describe('Sidebar', () => {
       ['Tutor'],
     ]);
     expect(screen.queryByText('Community')).toBeNull();
+  });
+
+  it('leaves no Forum row, not even a locked one, while the forum is switched off', () => {
+    h.auth = { user: USER };
+    h.off.forum = true;
+    renderSidebar();
+    expect(screen.queryByText('Forum')).toBeNull();
+    expect(screen.getByRole('link', { name: 'Messages' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Connections' })).toBeInTheDocument();
   });
 
   it('leads a student to Laniakea, saying how many of the first Python lessons still open it', () => {

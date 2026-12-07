@@ -669,7 +669,8 @@
       },
       "signup": {
         "title": "Creează-ți contul",
-        "subtitle": "Contul îți salvează progresul și îți deschide forumul și tutorele AI."
+        "subtitle": "Contul îți salvează progresul și îți deschide tutorele AI.",
+        "subtitleForum": "Contul îți salvează progresul și îți deschide forumul și tutorele AI."
       }
     },
     "backToLogin": "← Înapoi la conectare",
@@ -715,7 +716,7 @@
       },
       {
         "title": "Păstrează un ton potrivit",
-        "desc": "Fără spam, reclame în forum sau oriunde pe platformă."
+        "desc": "Fără spam sau reclame, nicăieri pe platformă."
       },
       {
         "title": "Fără exploatarea bug-urilor",
@@ -723,7 +724,7 @@
       },
       {
         "title": "Confidențialitate",
-        "desc": "Nu distribui informații personale (email, număr de telefon, adresă de acasă, locul de muncă), ale tale sau ale altora, în forum sau în orice parte publică a platformei."
+        "desc": "Nu distribui informații personale (email, număr de telefon, adresă de acasă, locul de muncă), ale tale sau ale altora, în nicio parte publică a platformei."
       }
     ],
     "tutorPrivacyTitle": "Tutorul și datele tale",
@@ -1559,6 +1560,7 @@
     }
   },
   "publicProfile": {
+    "role": "Rol",
     "notFound": "Acest explorator nu a putut fi găsit.",
     "error": "Nu am putut încărca acest profil.",
     "rank": "Locul {{n}}",

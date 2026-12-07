@@ -667,7 +667,8 @@
       },
       "signup": {
         "title": "Create your account",
-        "subtitle": "An account saves your progress and opens the forum and the AI tutor."
+        "subtitle": "An account saves your progress and opens the AI tutor.",
+        "subtitleForum": "An account saves your progress and opens the forum and the AI tutor."
       }
     },
     "backToLogin": "← Back to sign in",
@@ -713,7 +714,7 @@
       },
       {
         "title": "Keep it appropriate",
-        "desc": "No spam, advertising in the forum, or anywhere on the platform."
+        "desc": "No spam or advertising, anywhere on the platform."
       },
       {
         "title": "No exploiting bugs",
@@ -721,7 +722,7 @@
       },
       {
         "title": "Privacy",
-        "desc": "Do not share personal information (email, phone number, home address, workplace), your own or anyone else's, in the forum or in any public part of the platform."
+        "desc": "Do not share personal information (email, phone number, home address, workplace), your own or anyone else's, in any public part of the platform."
       }
     ],
     "tutorPrivacyTitle": "The tutor & your data",
@@ -1538,6 +1539,7 @@
     }
   },
   "publicProfile": {
+    "role": "Role",
     "notFound": "This explorer could not be found.",
     "error": "Could not load this profile.",
     "rank": "Rank #{{n}}",

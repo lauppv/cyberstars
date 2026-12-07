@@ -18,10 +18,6 @@ export const toggleReactionSchema = z.object({
   emoji: z.string().min(1).max(10),
 });
 
-export const updateUserRoleSchema = z.object({
-  role: z.enum(['USER', 'MODERATOR', 'ADMIN']),
-});
-
 export const categorySchema = z.object({
   name: z.string().trim().min(1, 'Name is required').max(100),
   description: z.string().trim().min(1, 'Description is required').max(500),

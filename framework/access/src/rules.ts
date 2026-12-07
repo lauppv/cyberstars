@@ -8,8 +8,14 @@
 // is a one-line edit: flip the feature to false.
 export type PreviewFlags<Feature extends string> = Record<Feature, boolean>;
 
+// The app's features switched off (true): closed to everyone, admins and
+// development included, while their code stays. Turning one back on is a
+// one-line edit too
+export type OffFlags<Feature extends string> = Partial<Record<Feature, boolean>>;
+
 export interface FeatureOptions<Feature extends string, Role extends string> {
   preview: PreviewFlags<Feature>;
+  off?: OffFlags<Feature>;
   // Which roles reach a preview feature in production; undefined for a guest
   isAdmin: (role: Role | undefined) => boolean;
 }
@@ -19,12 +25,13 @@ export interface FeatureOptions<Feature extends string, Role extends string> {
 export function featureRule<Feature extends string, Role extends string>(
   options: FeatureOptions<Feature, Role>,
 ) {
-  const { preview, isAdmin } = options;
+  const { preview, off, isAdmin } = options;
   return function canAccessFeature(
     feature: Feature,
     role: Role | undefined,
     isProd: boolean,
   ): boolean {
+    if (off?.[feature]) return false; // switched off, for everyone
     if (!preview[feature]) return true; // launched
     if (!isProd) return true; // development: open to everyone
     return isAdmin(role); // preview in production: admins only

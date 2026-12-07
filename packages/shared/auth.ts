@@ -17,6 +17,16 @@ export function isStaff(role: UserRole | undefined | null): boolean {
   return role === 'MODERATOR' || isAdmin(role);
 }
 
+// The roles an actor may give another account, empty when they can't change
+// it: the founder gives any role but founder, a plain admin only User or
+// Moderator and never to an admin, and nobody touches the founder. The server
+// checks the same (admin.controller.ts updateUserRole).
+export function assignableRoles(actor: UserRole | undefined | null, target: UserRole): UserRole[] {
+  if (!isAdmin(actor) || target === 'FOUNDER') return [];
+  if (actor === 'FOUNDER') return ['USER', 'MODERATOR', 'ADMIN'];
+  return target === 'ADMIN' ? [] : ['USER', 'MODERATOR'];
+}
+
 export interface AuthenticatedUser {
   id: number;
   name: string;

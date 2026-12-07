@@ -11,13 +11,19 @@ import { useNotifications } from '../context/NotificationContext';
 import { forumRoutes } from '../constants/forumRoutes';
 import { RESTRICTED_FORUM_CATEGORIES } from '@cyberstars/shared/constants';
 import * as forumService from '../services/forumService';
+import * as adminService from '../services/adminService';
 import type {
   ForumCategoryDTO,
   ForumThreadSummaryDTO,
   ForumThreadDetailDTO,
   ForumPostDTO,
 } from '@cyberstars/shared/forum';
-import { isAdmin, type AuthenticatedUser, type UserRole } from '@cyberstars/shared/auth';
+import {
+  assignableRoles,
+  isAdmin,
+  type AuthenticatedUser,
+  type UserRole,
+} from '@cyberstars/shared/auth';
 import './ForumPage.css';
 import { MessagesSquare } from 'lucide-react';
 import { EmptyState } from '../components/ui/EmptyState';
@@ -684,7 +690,7 @@ function ThreadView({ threadId, user }: { threadId: number; user: AuthenticatedU
   const handleChangeRole = async (userId: number, role: UserRole) => {
     setActionError(null);
     try {
-      await forumService.updateUserRole(userId, role);
+      await adminService.updateUserRole(userId, role);
       loadThread();
     } catch (err) {
       setActionError(errMsg(err));
@@ -840,13 +846,8 @@ function PostCard({
 
   const isOwner = currentUser != null && currentUser.id === post.authorId;
   const canManage = currentUser != null && canModerate(currentUser.role, post.authorRole, isOwner);
-  const isFounder = currentUser?.role === 'FOUNDER';
-  // Founder manages anyone (bar the founder); a plain admin only USER<->MODERATOR.
-  const canChangeRole =
-    currentUser != null &&
-    !isOwner &&
-    post.authorRole !== 'FOUNDER' &&
-    (isFounder || (isAdmin(currentUser.role) && post.authorRole !== 'ADMIN'));
+  // Nobody changes their own role
+  const roles = isOwner ? [] : assignableRoles(currentUser?.role, post.authorRole);
 
   const saveEdit = () => {
     if (!draft.trim()) return;
@@ -896,16 +897,18 @@ function PostCard({
           <div className="post-username">{post.authorName}</div>
         </UserLink>
         <RoleBadge role={post.authorRole} />
-        {canChangeRole && (
+        {roles.length > 0 && (
           <select
             className="role-select"
             value={post.authorRole}
             onChange={(e) => onChangeRole(e.target.value as UserRole)}
             title={t('forum.changeRole')}
           >
-            <option value="USER">{t('forum.roles.USER')}</option>
-            <option value="MODERATOR">{t('forum.roles.MODERATOR')}</option>
-            {isFounder && <option value="ADMIN">{t('forum.roles.ADMIN')}</option>}
+            {roles.map((r) => (
+              <option key={r} value={r}>
+                {t(`forum.roles.${r}`)}
+              </option>
+            ))}
           </select>
         )}
       </div>

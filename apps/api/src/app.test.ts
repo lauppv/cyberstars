@@ -9,6 +9,7 @@ process.env.CORS_DEV_ORIGIN = 'http://localhost:5173, http://second.test';
 
 import { SESSION_COOKIE } from './testing/sessions.js';
 import { isGuestId } from './services/guest-id.js';
+import { OFF_FEATURES } from '@cyberstars/shared/features';
 
 function makePrismaProxy() {
   return new Proxy(
@@ -136,13 +137,6 @@ describe('endpoint smoke tests: auth-protected routes return 401 without token',
     ['get', '/api/progress/python/booleans/code'],
     ['put', '/api/progress/python/booleans/code'],
     ['post', '/api/progress/python/booleans/access'],
-    ['get', '/api/forum/categories'],
-    ['get', '/api/forum/categories/general/threads'],
-    ['get', '/api/forum/threads/1'],
-    ['post', '/api/forum/threads'],
-    ['post', '/api/forum/categories'],
-    ['put', '/api/forum/categories/general'],
-    ['delete', '/api/forum/categories/general'],
     ['post', '/api/terminal/session'],
     ['post', '/api/terminal/exec'],
     ['delete', '/api/terminal/session/123'],
@@ -244,6 +238,41 @@ describe('a run waiting for a sandbox', () => {
     await slot;
     const after = await request(app).get('/api/runs/run-1/waiting').set('Cookie', `guestId=${me}`);
     expect(after.body).toEqual({ waiting: false });
+  });
+});
+
+describe('the forum switch', () => {
+  const routes: ['get' | 'post' | 'put' | 'delete', string][] = [
+    ['get', '/api/forum/categories'],
+    ['get', '/api/forum/categories/general/threads'],
+    ['get', '/api/forum/threads/1'],
+    ['post', '/api/forum/threads'],
+    ['post', '/api/forum/categories'],
+    ['put', '/api/forum/categories/general'],
+    ['delete', '/api/forum/categories/general'],
+  ];
+
+  it.each(routes)('switched off, %s %s answers 404', async (method, path) => {
+    expect(OFF_FEATURES.forum).toBe(true);
+    const res = await request(app)[method](path);
+    expect(res.status).toBe(404);
+  });
+
+  it.each(routes)('switched on, %s %s asks for an account', async (method, path) => {
+    OFF_FEATURES.forum = false;
+    try {
+      const res = await request(app)[method](path);
+      expect(res.status).toBe(401);
+    } finally {
+      OFF_FEATURES.forum = true;
+    }
+  });
+
+  // Changing a role used to live under /api/forum and went quiet with it
+  it('switched off, the role change still asks for an account, not 404', async () => {
+    expect(OFF_FEATURES.forum).toBe(true);
+    const res = await request(app).put('/api/admin/users/2/role').send({ role: 'MODERATOR' });
+    expect(res.status).toBe(401);
   });
 });
 

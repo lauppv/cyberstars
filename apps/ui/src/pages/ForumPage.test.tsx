@@ -41,10 +41,11 @@ vi.mock('../services/forumService', () => ({
   updatePost: vi.fn(),
   deletePost: vi.fn(),
   deleteThread: vi.fn(),
-  updateUserRole: vi.fn(),
 }));
+vi.mock('../services/adminService', () => ({ updateUserRole: vi.fn() }));
 
 const forumService = await import('../services/forumService');
+const adminService = await import('../services/adminService');
 const mocked = {
   getCategories: vi.mocked(forumService.getCategories),
   createCategory: vi.mocked(forumService.createCategory),
@@ -59,7 +60,7 @@ const mocked = {
   updatePost: vi.mocked(forumService.updatePost),
   deletePost: vi.mocked(forumService.deletePost),
   deleteThread: vi.mocked(forumService.deleteThread),
-  updateUserRole: vi.mocked(forumService.updateUserRole),
+  updateUserRole: vi.mocked(adminService.updateUserRole),
 };
 
 const { ForumPage } = await import('./ForumPage');

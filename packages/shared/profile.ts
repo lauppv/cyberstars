@@ -1,4 +1,5 @@
 import type { BadgeRef } from './badges.js';
+import type { UserRole } from './auth.js';
 
 // Public-profile DTO returned by GET /api/users/:id/profile. Each optional
 // section is present only when the target user's matching privacy flag is on
@@ -65,4 +66,6 @@ export interface PublicProfile {
   blockedByMe: boolean;
   // A moderator, an admin or the founder, whom a student can't block
   staff: boolean;
+  // Their role, which an admin may change from here (assignableRoles)
+  role: UserRole;
 }

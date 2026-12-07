@@ -1,8 +1,11 @@
-import { PREVIEW_FEATURES } from './features.js';
+import { isFeatureOff, PREVIEW_FEATURES } from './features.js';
 
 // The projects' pages are pre-rendered once Projects is launched; back in
 // preview they'd be app-only again
 const PROJECT_PATHS = ['/projects', '/projects/:language', '/projects/:language/:slug'];
+
+// The forum's pages, a 404 like any unknown address while it is switched off
+export const FORUM_PATHS = ['/forum', '/forum/c/:categorySlug', '/forum/t/:threadId'];
 
 // The app's pages that only make sense inside the app: sign-in, the account,
 // the community and the rest. They have no pre-rendered page and stay out of
@@ -29,9 +32,7 @@ export const APP_ONLY_PATHS = [
   '/leaderboard',
   '/messages',
   '/connections',
-  '/forum',
-  '/forum/c/:categorySlug',
-  '/forum/t/:threadId',
+  ...(isFeatureOff('forum') ? [] : FORUM_PATHS),
   '/u/:userId',
 ];
 

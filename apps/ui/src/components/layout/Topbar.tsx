@@ -4,6 +4,7 @@ import { ListTree, PanelLeft } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { NotificationBell } from './NotificationBell';
 import { useSidebar } from './AppShell';
+import { isFeatureOff, type FeatureKey } from '@cyberstars/shared/features';
 
 interface TopbarProps {
   breadcrumb?: { course?: string; lesson?: string; courseHref?: string };
@@ -12,13 +13,14 @@ interface TopbarProps {
   onSidebarToggle?: () => void;
 }
 
-// What the header names when a page passes no breadcrumb, matched by prefix
-const TITLES: [string, string][] = [
+// What the header names when a page passes no breadcrumb, matched by prefix.
+// A section of a feature switched off goes unnamed: its pages are not found.
+const TITLES: [string, string, FeatureKey?][] = [
   ['/progress', 'nav.progress'],
   ['/courses', 'nav.courses'],
   ['/algorithms', 'nav.algorithms'],
   ['/projects', 'nav.projects'],
-  ['/forum', 'nav.forum'],
+  ['/forum', 'nav.forum', 'forum'],
   ['/almanac', 'nav.almanac'],
   ['/leaderboard', 'nav.leaderboard'],
   ['/messages', 'messages.title'],
@@ -34,7 +36,8 @@ const TITLES: [string, string][] = [
 function titleKey(pathname: string, isLoggedIn: boolean): string | null {
   // Home is the dashboard only for a student, a visitor gets the welcome page there
   if (pathname === '/') return isLoggedIn ? 'nav.dashboard' : null;
-  return TITLES.find(([prefix]) => pathname.startsWith(prefix))?.[1] ?? null;
+  const match = TITLES.find(([prefix]) => pathname.startsWith(prefix));
+  return match && !(match[2] && isFeatureOff(match[2])) ? match[1] : null;
 }
 
 const iconButton =

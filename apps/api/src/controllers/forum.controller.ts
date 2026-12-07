@@ -538,40 +538,6 @@ export async function deleteThread(req: Request, res: Response, next: NextFuncti
   }
 }
 
-export async function updateUserRole(
-  req: Request,
-  res: Response,
-  next: NextFunction,
-): Promise<void> {
-  try {
-    const actorId = req.user!.id;
-    const actorRole = await userRepo.getRole(actorId);
-    if (!isAdmin(actorRole)) throw new AppError(403, 'Only admins can change roles');
-
-    const targetId = parseInt(req.params.userId as string);
-    if (isNaN(targetId)) throw new AppError(400, 'Invalid user ID');
-    if (targetId === actorId) throw new AppError(400, 'You cannot change your own role');
-
-    const role = req.body.role as Role;
-    const targetRole = await userRepo.getRole(targetId);
-
-    // The founder is untouchable: no admin (and FOUNDER is never assignable via
-    // the API, guarded by the request schema) can alter a founder account.
-    if (targetRole === 'FOUNDER') throw new AppError(403, 'The founder cannot be modified');
-
-    // Only the founder may appoint or remove admins. A plain admin is confined to
-    // toggling USER <-> MODERATOR on non-admin accounts.
-    if (actorRole !== 'FOUNDER' && (role === 'ADMIN' || targetRole === 'ADMIN')) {
-      throw new AppError(403, 'Only the founder can manage admins');
-    }
-
-    await userRepo.updateRole(targetId, role);
-    res.json({ ok: true });
-  } catch (err) {
-    next(err);
-  }
-}
-
 export async function createCategory(
   req: Request,
   res: Response,

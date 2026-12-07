@@ -176,7 +176,7 @@ describe('Auth flow', () => {
     await a.get('/api/progress/python').expect(401);
     await a.post('/api/support/tickets').send({}).expect(401);
     await a.patch('/api/profile').send({}).expect(401);
-    await a.post('/api/forum/threads').send({}).expect(401);
+    await a.post('/api/connections').send({}).expect(401);
   });
 });
 

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { canAccessFeature, PREVIEW_FEATURES, type FeatureKey } from './features.js';
+import { canAccessFeature, isFeatureOff, PREVIEW_FEATURES, type FeatureKey } from './features.js';
 
 // These assertions describe the gate's behavior for a preview vs. a launched
 // feature. They force the sample flag to the state under test (in try/finally)
@@ -37,5 +37,12 @@ describe('canAccessFeature', () => {
     withFlag(false, () => {
       expect(canAccessFeature(SAMPLE, undefined, true)).toBe(true);
     });
+  });
+
+  it('keeps the forum from everyone while it is switched off, admins and dev included', () => {
+    expect(isFeatureOff('forum')).toBe(true);
+    expect(canAccessFeature('forum', 'FOUNDER', true)).toBe(false);
+    expect(canAccessFeature('forum', 'ADMIN', false)).toBe(false);
+    expect(canAccessFeature('forum', undefined, false)).toBe(false);
   });
 });

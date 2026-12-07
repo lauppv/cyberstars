@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { courses } from '@cyberstars/content/curriculum';
-import { PREVIEW_FEATURES } from '@cyberstars/shared/features';
+import { OFF_FEATURES, PREVIEW_FEATURES } from '@cyberstars/shared/features';
 import {
   lessonStatement,
   listCourses,
@@ -139,6 +139,19 @@ describe('listPages', () => {
       expect(links(listPages('ADMIN', true))).toContain('/projects');
     } finally {
       PREVIEW_FEATURES.projects = launchedProjects;
+    }
+  });
+
+  it('leaves the Forum out for everyone while it is switched off', () => {
+    const wasOff = OFF_FEATURES.forum;
+    try {
+      OFF_FEATURES.forum = true;
+      expect(links(listPages('USER', true))).not.toContain('/forum');
+      expect(links(listPages('ADMIN', false))).not.toContain('/forum');
+      OFF_FEATURES.forum = false;
+      expect(links(listPages('USER', true))).toContain('/forum');
+    } finally {
+      OFF_FEATURES.forum = wasOff;
     }
   });
 });

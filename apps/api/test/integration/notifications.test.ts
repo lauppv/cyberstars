@@ -1,6 +1,16 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { OFF_FEATURES } from '@cyberstars/shared/features';
 import { agent, createAuthenticatedAgent, userIdFor } from './helpers.js';
 import { prisma } from '../../src/config/db.js';
+
+// The forum's notifications, with the forum switched on as it will be again
+const forumWasOff = OFF_FEATURES.forum;
+beforeAll(() => {
+  OFF_FEATURES.forum = false;
+});
+afterAll(() => {
+  OFF_FEATURES.forum = forumWasOff;
+});
 
 type Notification = {
   id: number;

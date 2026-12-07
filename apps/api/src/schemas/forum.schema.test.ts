@@ -4,7 +4,6 @@ import {
   createPostSchema,
   updatePostSchema,
   toggleReactionSchema,
-  updateUserRoleSchema,
 } from './forum.schema.js';
 
 describe('createThreadSchema', () => {
@@ -53,15 +52,5 @@ describe('updatePostSchema', () => {
 describe('toggleReactionSchema', () => {
   it('rejects an empty emoji', () => {
     expect(toggleReactionSchema.safeParse({ emoji: '' }).success).toBe(false);
-  });
-});
-
-describe('updateUserRoleSchema', () => {
-  it('rejects an unknown role', () => {
-    expect(updateUserRoleSchema.safeParse({ role: 'SUPERADMIN' }).success).toBe(false);
-  });
-
-  it('accepts a known role', () => {
-    expect(updateUserRoleSchema.parse({ role: 'MODERATOR' })).toEqual({ role: 'MODERATOR' });
   });
 });

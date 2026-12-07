@@ -10,7 +10,6 @@ import type {
   CreateCategoryRequest,
   UpdateCategoryRequest,
 } from '@cyberstars/shared/forum';
-import type { UserRole } from '@cyberstars/shared/auth';
 
 export function getCategories() {
   return api.get<ForumCategoryDTO[]>('/api/forum/categories');
@@ -65,8 +64,4 @@ export function deletePost(postId: number) {
 
 export function deleteThread(threadId: number) {
   return api.delete<{ ok: boolean }>(`/api/forum/threads/${threadId}`);
-}
-
-export function updateUserRole(userId: number, role: UserRole) {
-  return api.put<{ ok: boolean }>(`/api/forum/users/${userId}/role`, { role });
 }

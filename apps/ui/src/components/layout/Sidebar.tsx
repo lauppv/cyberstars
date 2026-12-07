@@ -39,7 +39,7 @@ import { useAllProgress } from '../../context/ProgressContext';
 import { FIRST_STEPS_LESSONS, LANIAKEA_COURSE } from '@cyberstars/shared/laniakea';
 import { firstSteps } from '../laniakea/firstSteps';
 import { isAdmin } from '@cyberstars/shared/auth';
-import { canAccessFeature, PREVIEW_FEATURES } from '@cyberstars/shared/features';
+import { canAccessFeature, isFeatureOff, PREVIEW_FEATURES } from '@cyberstars/shared/features';
 import { NEW_TONE, isMarkedNew } from '../../constants/newMarks';
 
 // "wide" is a sidebar that was left open, unfolded only where there is room
@@ -433,13 +433,16 @@ export function Sidebar({
 
         {user && (
           <Section>
-            <NavItem
-              to="/forum"
-              icon={MessagesSquare}
-              label={t('nav.forum')}
-              badge={sections.forum.length}
-              onNavigate={onNavigate}
-            />
+            {/* Switched off, the forum leaves no row behind, not even a locked one */}
+            {!isFeatureOff('forum') && (
+              <NavItem
+                to="/forum"
+                icon={MessagesSquare}
+                label={t('nav.forum')}
+                badge={sections.forum.length}
+                onNavigate={onNavigate}
+              />
+            )}
             {messagesEnabled ? (
               <NavItem
                 to="/messages"

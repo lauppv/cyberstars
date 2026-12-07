@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
+import { OFF_FEATURES } from '@cyberstars/shared/features';
 
 let auth: { user: object | null; isLoading: boolean } = { user: null, isLoading: false };
 
@@ -27,7 +28,8 @@ function renderAt(path: string) {
           <Route path="/almanac" element={<span>almanac</span>} />
           <Route path="/projects" element={<span>projects</span>} />
           <Route path="/projects/:language/:slug" element={<span>project</span>} />
-          <Route path="/forum/t/:threadId" element={<span>thread</span>} />
+          <Route path="/messages" element={<span>messages</span>} />
+          <Route path="*" element={<span>not found</span>} />
           <Route path="/confirm-email" element={<span>confirm email</span>} />
         </Routes>
       </GuestGate>
@@ -52,14 +54,14 @@ describe('GuestGate', () => {
 
   it('sends a guest from any other page to sign-in, remembering where they were', () => {
     auth = { user: null, isLoading: false };
-    renderAt('/forum/t/7?page=2');
-    expect(screen.queryByText('thread')).not.toBeInTheDocument();
-    expect(screen.getByText('sign in from /forum/t/7?page=2')).toBeInTheDocument();
+    renderAt('/messages?with=2');
+    expect(screen.queryByText('messages')).not.toBeInTheDocument();
+    expect(screen.getByText('sign in from /messages?with=2')).toBeInTheDocument();
   });
 
   it('shows nothing on such a page until it knows who is signed in', () => {
     auth = { user: null, isLoading: true };
-    const { container } = renderAt('/forum/t/7');
+    const { container } = renderAt('/messages');
     expect(container).toBeEmptyDOMElement();
   });
 
@@ -71,7 +73,25 @@ describe('GuestGate', () => {
 
   it('lets a signed-in student open any page', () => {
     auth = { user: {}, isLoading: false };
+    renderAt('/messages');
+    expect(screen.getByText('messages')).toBeInTheDocument();
+  });
+
+  it('shows a guest the not-found page of the forum while it is switched off', () => {
+    expect(OFF_FEATURES.forum).toBe(true);
+    auth = { user: null, isLoading: false };
     renderAt('/forum/t/7');
-    expect(screen.getByText('thread')).toBeInTheDocument();
+    expect(screen.getByText('not found')).toBeInTheDocument();
+  });
+
+  it('asks a guest to sign in for the forum while it is on', () => {
+    OFF_FEATURES.forum = false;
+    try {
+      auth = { user: null, isLoading: false };
+      renderAt('/forum/t/7');
+      expect(screen.getByText('sign in from /forum/t/7')).toBeInTheDocument();
+    } finally {
+      OFF_FEATURES.forum = true;
+    }
   });
 });
