@@ -856,6 +856,12 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     finally: 'Orice s-ar întâmpla: finally',
     'try-again-button': 'Încearcă din nou',
     'object-destructuring': 'Desfaci un obiect',
+    'array-destructuring': 'Desfaci o listă',
+    'destructured-parameters': 'Desfaci ce primește o funcție',
+    'spread-arrays': 'Împrăștii o listă',
+    'spread-objects': 'O copie cu o singură schimbare',
+    'rest-parameters': 'Oricâte valori',
+    'post-request': 'Trimiți date',
   },
 };
 
