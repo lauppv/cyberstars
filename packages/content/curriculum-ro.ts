@@ -733,6 +733,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'flex-grow': 'Crește în spațiul rămas',
     'flex-basis': 'Mărimea de pornire',
     'flex-shrink': 'Cine cedează spațiu',
+    'align-self': 'Un element în felul lui',
+    'flex-order': 'Altă ordine pe ecran',
+    'margin-auto': 'Un margin care împinge',
+    'position-relative': 'Mută puțin un element',
+    'position-absolute': 'Într-un colț',
   },
 };
 
