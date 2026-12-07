@@ -798,6 +798,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'mute-button': 'Cu sunet, fără sunet',
     'dashboard-js-recap': 'Recapitulare JavaScript',
     'mission-status-project': 'Proiect: Starea roverului',
+    'html-before-aria': 'Întâi HTML, apoi ARIA',
+    'aria-pressed': 'Un buton care rămâne apăsat',
+    'aria-hidden': 'Doar pentru ochi',
+    'settings-html-recap': 'Recapitulare HTML',
+    'custom-properties': 'O valoare numită o dată',
   },
 };
 
