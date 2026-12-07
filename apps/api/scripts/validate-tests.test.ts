@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { describe, it, expect } from 'vitest';
 import type { LessonTestsSpec } from '@cyberstars/shared/tests';
 import {
@@ -9,6 +12,7 @@ import {
   auditWebSpec,
   MAX_CASES,
   MAX_WEB_CASES,
+  sameButWords,
 } from './validate-tests.js';
 import type { WebTestsSpec } from '@cyberstars/shared/webTests';
 
@@ -509,5 +513,54 @@ describe('auditWebSpec', () => {
     expect(one([{ animated: '.live', off: false, label: 'it' }])).toEqual([
       expect.stringMatching(/off is true or left out/),
     ]);
+  });
+});
+
+// A RO web spec graded on the English site may change only its words
+describe('sameButWords', () => {
+  const english = {
+    cases: [
+      {
+        name: 'The tab has a name',
+        steps: [{ text: 'title', nonEmpty: true, label: 'a <title>' }],
+      },
+    ],
+  };
+  const write = (spec: unknown) => {
+    const base = fs.mkdtempSync(path.join(os.tmpdir(), 'web-ro-'));
+    fs.mkdirSync(path.join(base, 'ro'));
+    fs.writeFileSync(path.join(base, 'page-tests.json'), JSON.stringify(english));
+    fs.writeFileSync(path.join(base, 'ro', 'page-tests.json'), JSON.stringify(spec));
+    return base;
+  };
+
+  it('passes a spec with only its names and labels in Romanian', () => {
+    const base = write({
+      cases: [
+        {
+          name: 'Tab-ul are un nume',
+          steps: [{ text: 'title', nonEmpty: true, label: 'un <title>' }],
+        },
+      ],
+    });
+    expect(sameButWords(base, path.join(base, 'ro'), 'page')).toBeNull();
+  });
+
+  it('refuses a spec that checks something else', () => {
+    const base = write({
+      cases: [
+        {
+          name: 'Tab-ul are un nume',
+          steps: [{ text: 'title', equals: 'Statia', label: 'un <title>' }],
+        },
+      ],
+    });
+    expect(sameButWords(base, path.join(base, 'ro'), 'page')).toMatch(/more than names and labels/);
+  });
+
+  it('refuses a spec with no English one to match', () => {
+    const base = write(english);
+    fs.rmSync(path.join(base, 'page-tests.json'));
+    expect(sameButWords(base, path.join(base, 'ro'), 'page')).toMatch(/no English tests file/);
   });
 });
