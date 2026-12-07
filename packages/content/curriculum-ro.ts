@@ -793,6 +793,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'days-between': 'Zile între două date',
     'set-timeout': 'O dată, puțin mai târziu',
     'set-interval': 'Iar și iar',
+    'clear-interval': 'Oprește cronometrul',
+    'play-and-pause': 'Propriul tău buton Play',
+    'mute-button': 'Cu sunet, fără sunet',
+    'dashboard-js-recap': 'Recapitulare JavaScript',
+    'mission-status-project': 'Proiect: Starea roverului',
   },
 };
 

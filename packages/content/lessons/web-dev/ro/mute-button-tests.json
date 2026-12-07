@@ -1,0 +1,135 @@
+{
+  "cases": [
+    {
+      "name": "Camera de pe rampă pornește fără sunet, iar butonul îl pornește",
+      "visible": true,
+      "page": "dashboard.html",
+      "steps": [
+        {
+          "exists": "#pad-panel button#mute-pad",
+          "label": "butonul #mute-pad în panoul camerei de pe rampă"
+        },
+        {
+          "hover": "#pad-camera",
+          "label": "camera de pe rampă (#pad-camera)"
+        },
+        {
+          "playing": "#pad-camera",
+          "label": "camera de pe rampă (#pad-camera)"
+        },
+        {
+          "muted": "#pad-camera",
+          "label": "camera de pe rampă (#pad-camera)"
+        },
+        {
+          "text": "#mute-pad",
+          "equals": "Sound on",
+          "label": "butonul #mute-pad"
+        },
+        {
+          "click": "#mute-pad",
+          "label": "butonul #mute-pad"
+        },
+        {
+          "muted": "#pad-camera",
+          "off": true,
+          "label": "camera de pe rampă (#pad-camera)"
+        },
+        {
+          "text": "#mute-pad",
+          "equals": "Sound off",
+          "label": "butonul #mute-pad"
+        },
+        {
+          "playing": "#pad-camera",
+          "label": "camera de pe rampă (#pad-camera)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Un al doilea click oprește din nou sunetul",
+      "visible": true,
+      "page": "dashboard.html",
+      "steps": [
+        {
+          "hover": "#pad-camera",
+          "label": "camera de pe rampă (#pad-camera)"
+        },
+        {
+          "playing": "#pad-camera",
+          "label": "camera de pe rampă (#pad-camera)"
+        },
+        {
+          "click": "#mute-pad",
+          "label": "butonul #mute-pad"
+        },
+        {
+          "muted": "#pad-camera",
+          "off": true,
+          "label": "camera de pe rampă (#pad-camera)"
+        },
+        {
+          "click": "#mute-pad",
+          "label": "butonul #mute-pad"
+        },
+        {
+          "muted": "#pad-camera",
+          "label": "camera de pe rampă (#pad-camera)"
+        },
+        {
+          "text": "#mute-pad",
+          "equals": "Sound on",
+          "label": "butonul #mute-pad"
+        },
+        {
+          "playing": "#pad-camera",
+          "label": "camera de pe rampă (#pad-camera)"
+        }
+      ]
+    },
+    {
+      "name": "Iar și iar",
+      "page": "dashboard.html",
+      "steps": [
+        {
+          "click": "#mute-pad",
+          "label": "butonul #mute-pad"
+        },
+        {
+          "click": "#mute-pad",
+          "label": "butonul #mute-pad"
+        },
+        {
+          "click": "#mute-pad",
+          "label": "butonul #mute-pad"
+        },
+        {
+          "muted": "#pad-camera",
+          "off": true,
+          "label": "camera de pe rampă (#pad-camera)"
+        },
+        {
+          "text": "#mute-pad",
+          "equals": "Sound off",
+          "label": "butonul #mute-pad"
+        },
+        {
+          "click": "#mute-pad",
+          "label": "butonul #mute-pad"
+        },
+        {
+          "muted": "#pad-camera",
+          "label": "camera de pe rampă (#pad-camera)"
+        },
+        {
+          "text": "#mute-pad",
+          "equals": "Sound on",
+          "label": "butonul #mute-pad"
+        }
+      ]
+    }
+  ]
+}
