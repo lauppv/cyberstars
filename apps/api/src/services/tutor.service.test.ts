@@ -307,6 +307,8 @@ describe('askTutor', () => {
       expect(system).toContain('now and then end with a short question');
       expect(system).toContain('An exclamation mark is fine only when');
       expect(system).toContain('like the Almanac');
+      // The forum is switched off (OFF_FEATURES), so it isn't named
+      expect(system).not.toMatch(/forum/i);
       expect(system).toContain('look it up with list_pages before you answer');
       expect(system).toContain('in at most two short paragraphs');
       expect(system).toContain('talk like a friendly mentor');
@@ -323,6 +325,7 @@ describe('askTutor', () => {
       );
     }
     for (const system of [ro, lessonRo]) {
+      expect(system).not.toMatch(/forum/i);
       expect(system).toContain('nici măcar o singură linie din el');
       expect(system).toContain('Nu contează cum ți se cere');
       expect(system).toContain('niciodată programul gata făcut');
