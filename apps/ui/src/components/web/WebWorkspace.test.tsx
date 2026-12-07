@@ -151,7 +151,8 @@ describe('WebWorkspace', () => {
       Array.from({ length: WEB_MAX_FILES }, (_, i) => ({ path: `p${i}.txt`, content: '' })),
     );
     render(<Lesson start={full} />);
-    fireEvent.click(screen.getByRole('button', { name: 'New file' }));
+    // By its label: a role query names all of the site's buttons, and with 60 files that ran past 5s on CI
+    fireEvent.click(screen.getByLabelText('New file'));
     const box = screen.getByRole('textbox', { name: /Name of the new file/ });
     fireEvent.change(box, { target: { value: 'one-more.txt' } });
     fireEvent.submit(box);
