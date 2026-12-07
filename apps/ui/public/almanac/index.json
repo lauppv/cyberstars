@@ -1318,5 +1318,18 @@
     "excerpt": "Sam Altman predicts AI will generate more economic value than any previous technology, and argues for distributing that wealth broadly.",
     "author": "AI Desk",
     "readTime": "6 min"
+  },
+  {
+    "slug": "the-morris-worm-the-night-the-young-internet-got-sick",
+    "cat": "security",
+    "tag": "SECURITY",
+    "year": "1988",
+    "emoji": "🐛",
+    "grad": "linear-gradient(135deg,#1a2a1a,#3a5a2a)",
+    "title": "The Morris worm: the night the young internet got sick",
+    "excerpt": "In November 1988, a student's program copied itself across the internet and slowed thousands of computers to a stop. One wrong number in its code made it much worse.",
+    "author": "Mr. Noah",
+    "authorEm": "🕵️",
+    "readTime": "5 min"
   }
 ]

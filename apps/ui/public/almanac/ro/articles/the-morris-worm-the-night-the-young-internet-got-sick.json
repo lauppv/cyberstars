@@ -1,0 +1,14 @@
+{
+  "slug": "the-morris-worm-the-night-the-young-internet-got-sick",
+  "cat": "security",
+  "tag": "SECURITATE",
+  "year": "1988",
+  "emoji": "🐛",
+  "grad": "linear-gradient(135deg,#1a2a1a,#3a5a2a)",
+  "title": "Viermele Morris: noaptea în care tânărul internet s-a îmbolnăvit",
+  "excerpt": "În noiembrie 1988, programul unui student s-a copiat singur prin internet și a blocat mii de calculatoare. Un singur număr greșit din codul lui a făcut totul mult mai rău.",
+  "fullText": "În seara de 2 noiembrie 1988, un program a început să se copieze din calculator în calculator prin internet. Pe atunci, internetul era mic: cam 60.000 de calculatoare, cele mai multe la universități și laboratoare de cercetare.\n\nProgramul fusese scris de Robert Tappan Morris, un student de 22 de ani de la Universitatea Cornell. Ca să ascundă de unde vine, l-a pornit de pe un calculator de la MIT. Mai târziu a spus că nu a vrut să facă rău.\n\nUn program care se răspândește singur, fără ajutorul unui om, se numește vierme (în engleză, worm). Viermele Morris intra în calculatoare în trei feluri: printr-un mod de test lăsat pornit în programul de email sendmail, printr-un bug într-un program mic numit finger, care îl lăsa să scrie dincolo de capătul memoriei lui (un buffer overflow), și prin parole slabe, pe care pur și simplu le ghicea.\n\nApoi a venit greșeala. Dacă un calculator răspundea „am deja viermele”, viermele se copia totuși acolo o dată din șapte, ca nimeni să nu-l poată opri cu un răspuns fals. Era mult prea des. Calculatoarele primeau viermele iar și iar, până ajungeau atât de ocupate încât nu mai puteau face nimic altceva.\n\nÎn aproximativ o zi, în jur de 6.000 de calculatoare erau bolnave, după estimările de atunci. Asta însemna cam unul din zece. Echipe de la Berkeley și MIT au stat treze nopți întregi ca să-l înțeleagă și să-l oprească.\n\nMorris a fost primul om condamnat după legea americană Computer Fraud and Abuse Act. A primit trei ani de probațiune, 400 de ore de muncă în folosul comunității și o amendă de 10.050 de dolari. Mai târziu a devenit profesor la MIT și unul dintre fondatorii Y Combinator, care ajută companiile tinere să pornească.\n\nViermele a schimbat și felul în care internetul se apără. Câteva săptămâni mai târziu, la Universitatea Carnegie Mellon s-a deschis CERT, prima echipă pentru urgențe informatice. Iar mulți programatori au învățat să verifice mereu cât de mult scriu în memorie.",
+  "author": "Dl. Noah",
+  "authorEm": "🕵️",
+  "readTime": "5 min"
+}

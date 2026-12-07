@@ -1318,5 +1318,18 @@
     "excerpt": "Sam Altman prezice că AI-ul va genera mai multă valoare economică decât orice tehnologie anterioară și pledează pentru distribuirea largă a acestei avuții.",
     "author": "Redacția AI",
     "readTime": "6 min"
+  },
+  {
+    "slug": "the-morris-worm-the-night-the-young-internet-got-sick",
+    "cat": "security",
+    "tag": "SECURITATE",
+    "year": "1988",
+    "emoji": "🐛",
+    "grad": "linear-gradient(135deg,#1a2a1a,#3a5a2a)",
+    "title": "Viermele Morris: noaptea în care tânărul internet s-a îmbolnăvit",
+    "excerpt": "În noiembrie 1988, programul unui student s-a copiat singur prin internet și a blocat mii de calculatoare. Un singur număr greșit din codul lui a făcut totul mult mai rău.",
+    "author": "Dl. Noah",
+    "authorEm": "🕵️",
+    "readTime": "5 min"
   }
 ]
