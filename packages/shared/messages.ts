@@ -68,4 +68,14 @@ export type DmSocketFrame =
     }
   // The user deleted the conversation for themselves: sent only to their own
   // tabs, so it leaves the inbox everywhere. The other side gets nothing.
-  | { channel: 'dm'; type: 'hidden'; payload: { conversationId: number } };
+  | { channel: 'dm'; type: 'hidden'; payload: { conversationId: number } }
+  // The other participant is typing in the conversation: sent only to them,
+  // never saved. It shows until TYPING_SHOW_MS pass without another one, or
+  // their message comes.
+  | { channel: 'dm'; type: 'typing'; payload: { conversationId: number; userId: number } };
+
+// A student typing sends the signal at most once in this long, and the other
+// side shows it this long after the last one, a little more than the gap
+// between two, so it stays up while they keep typing.
+export const TYPING_SEND_MS = 3000;
+export const TYPING_SHOW_MS = 5000;
