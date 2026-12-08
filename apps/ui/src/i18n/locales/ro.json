@@ -186,7 +186,6 @@
     "continueWhereLeftOff": "Continuă de unde ai rămas",
     "recentlyAccessed": "Accesate recent",
     "fromAlmanac": "Din Almanah",
-    "viewAll": "Vezi tot",
     "readTime": "{{time}} de citit",
     "readMore": "Citește",
     "activity": "Activitate",
@@ -213,9 +212,6 @@
     "completed": "Finalizată",
     "completedLessonToday": "Ai finalizat lecția de azi.",
     "completedAlgoToday": "Ai rezolvat provocarea de azi.",
-    "review": "Revizuiește",
-    "startLesson": "Începe lecția",
-    "solveChallenge": "Rezolvă provocarea",
     "marketing": {
       "title": "Învață să programezi <1>gratuit</1>",
       "subtitle": "<1>Python</1>, <3>Java</3>, <5>C</5>, <7>Linux</7> și <9>dezvoltare web</9>, direct în browser.",
@@ -235,22 +231,12 @@
     "dayAgo_one": "acum o zi",
     "dayAgo_few": "acum {{count}} zile",
     "dayAgo_other": "acum {{count}} de zile",
-    "laniakea": {
-      "locked_one": "Termină prima lecție de Python ca să deschizi jocul de explorare, unde lecțiile terminate sunt planete de cucerit.",
-      "locked_few": "Termină primele {{count}} lecții de Python ca să deschizi jocul de explorare, unde lecțiile terminate sunt planete de cucerit.",
-      "locked_other": "Termină primele {{count}} de lecții de Python ca să deschizi jocul de explorare, unde lecțiile terminate sunt planete de cucerit.",
-      "open": "Fiecare lecție de Python pe care o termini e o planetă de cucerit.",
-      "owned": "Planete cucerite: {{owned}}/{{total}}",
-      "recaps_one": "{{count}} recapitulare deschisă",
-      "recaps_few": "{{count}} recapitulări deschise",
-      "recaps_other": "{{count}} de recapitulări deschise",
-      "ready_one": "{{count}} planetă gata de cucerit",
-      "ready_few": "{{count}} planete gata de cucerit",
-      "ready_other": "{{count}} de planete gata de cucerit",
-      "fly": "Zbori în Laniakea"
-    },
     "dailyBonusToday": "+{{pct}}% azi",
-    "levelShort": "Nivel"
+    "levelShort": "Nivel",
+    "updates": {
+      "title": "Noutăți",
+      "nothing": "Nimic nou în ultimele 7 zile."
+    }
   },
   "landing": {
     "hero": {

@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { useAuth, wasSignedIn } from '../context/AuthContext';
@@ -24,7 +24,7 @@ import {
   dailyBonusXp,
 } from '@cyberstars/shared/constants';
 import { StoryModal } from './StoryModal';
-import { LaniakeaCard } from '../components/laniakea/LaniakeaCard';
+import { UpdatesCard } from '../components/updates/UpdatesCard';
 import { DashboardNotices } from '../components/notifications/DashboardNotices';
 import { LandingPage } from './LandingPage';
 import { fetchAlmanacSlugs, fetchAlmanacArticle } from '../services/almanacService';
@@ -81,7 +81,6 @@ function isFirstDay(createdAt: string): boolean {
 }
 
 export function HomePage() {
-  const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const lang = i18n.language === 'ro' ? 'ro' : 'en';
   const { isLoggedIn, isLoading, user } = useAuth();
@@ -264,7 +263,7 @@ export function HomePage() {
               <StatsCard streak={streak} />
             </div>
 
-            {/* ── Today's picks and Laniakea ── */}
+            {/* ── Today's picks and the updates ── */}
             <div
               className={`grid grid-cols-1 ${
                 ROW_COLS[[lessonOfTheDay, algoOfTheDay].filter(Boolean).length + 1]
@@ -281,7 +280,6 @@ export function HomePage() {
                   xp={lessonOfTheDay.xp}
                   bonusRatio={daily?.bonusRatio ?? 0}
                   completedText={t('home.completedLessonToday')}
-                  cta={t('home.startLesson')}
                 />
               )}
               {algoOfTheDay && (
@@ -295,10 +293,9 @@ export function HomePage() {
                   xp={algoOfTheDay.xp}
                   bonusRatio={daily?.bonusRatio ?? 0}
                   completedText={t('home.completedAlgoToday')}
-                  cta={t('home.solveChallenge')}
                 />
               )}
-              <LaniakeaCard />
+              <UpdatesCard />
             </div>
 
             <ActivityHeatmap activityCounts={activityCounts} months={HEATMAP_MONTHS} />
@@ -306,20 +303,7 @@ export function HomePage() {
             {/* ── Almanac Highlights ── */}
             {almanacHighlights?.length !== 0 && (
               <section>
-                <div className="flex items-center justify-between mb-3">
-                  <SectionHeader noMargin>{t('home.fromAlmanac')}</SectionHeader>
-                  <button
-                    onClick={() => navigate('/almanac')}
-                    className="group inline-flex items-center gap-1 text-xs text-[var(--accent)] font-medium bg-transparent border-none cursor-pointer"
-                  >
-                    {t('home.viewAll')}
-                    <ArrowRight
-                      size={12}
-                      aria-hidden="true"
-                      className="transition-transform group-hover:translate-x-0.5"
-                    />
-                  </button>
-                </div>
+                <SectionHeader>{t('home.fromAlmanac')}</SectionHeader>
                 <div className="grid grid-cols-1 @xl:grid-cols-3 gap-3.5">
                   {(almanacHighlights ?? [null, null, null]).map((a, i) => {
                     if (!a) {
@@ -335,7 +319,7 @@ export function HomePage() {
                       <button
                         key={i}
                         onClick={() => setAlmanacStory(a)}
-                        className="text-left p-5 panel rounded-[var(--radius-lg)] hover:border-[var(--accent)] hover:-translate-y-0.5 transition cursor-pointer flex flex-col"
+                        className="text-left p-5 panel rounded-[var(--radius-lg)] card-glow flex flex-col"
                       >
                         <div className="flex items-center gap-1.5 text-[9px] font-semibold tracking-[0.8px] mb-2">
                           <div className="w-1.5 h-1.5 rounded-full" style={{ background: color }} />
@@ -415,8 +399,10 @@ function ContinueCard({
   const { t } = useTranslation();
   const { color } = courseMeta(courseKey);
   return (
+    // The whole card continues the lesson (its title's link stretched over
+    // it); the recent lessons lie above that link, each its own
     <div
-      className="@3xl:col-span-2 p-5 panel rounded-[var(--radius-lg)] flex flex-col"
+      className="relative @3xl:col-span-2 p-5 panel rounded-[var(--radius-lg)] flex flex-col card-glow"
       style={{ backgroundImage: courseWash(courseKey) }}
     >
       <h2 className="section-label mb-4">{t('home.continueWhereLeftOff')}</h2>
@@ -424,19 +410,13 @@ function ContinueCard({
         <CourseMark courseKey={courseKey} size={44} />
         <div className="flex-1 min-w-0">
           <div className="text-[12px] text-[var(--text3)]">{courseTitle}</div>
-          <div className="text-[18px] font-bold tracking-[-0.3px] truncate">{title}</div>
+          <Link
+            to={`/lesson/${courseKey}/${slug}`}
+            className="block text-[18px] font-bold tracking-[-0.3px] truncate no-underline text-[var(--text)] outline-none after:absolute after:inset-0 after:content-['']"
+          >
+            {title}
+          </Link>
         </div>
-        <button
-          onClick={() => navigate(`/lesson/${courseKey}/${slug}`)}
-          className="btn btn-primary flex-shrink-0 group"
-        >
-          {t('courses.continue')}
-          <ArrowRight
-            size={14}
-            aria-hidden="true"
-            className="transition-transform group-hover:translate-x-0.5"
-          />
-        </button>
       </div>
       <ProgressBar
         pct={pct}
@@ -452,7 +432,7 @@ function ContinueCard({
               <button
                 key={`${l.courseKey}/${l.slug}`}
                 onClick={() => navigate(`/lesson/${l.courseKey}/${l.slug}`)}
-                className="flex items-center gap-2.5 p-2 rounded-[var(--radius-sm)] bg-transparent border-none hover:bg-[var(--accent)]/5 transition cursor-pointer text-left text-[var(--text)] min-w-0"
+                className="relative z-[1] flex items-center gap-2.5 p-2 rounded-[var(--radius-sm)] bg-transparent border-none hover:bg-[var(--accent)]/5 transition cursor-pointer text-left text-[var(--text)] min-w-0"
               >
                 <CourseMark courseKey={l.courseKey} size={24} />
                 <div className="flex-1 min-w-0">
@@ -476,7 +456,6 @@ function ContinueCard({
 // still to go, then the days in a row, the lessons done and the badges on one
 // line; the whole picture is on Progress
 function StatsCard({ streak }: { streak: number | null }) {
-  const navigate = useNavigate();
   const { t } = useTranslation();
   const g = useGamification();
   const stats = [
@@ -488,22 +467,13 @@ function StatsCard({ streak }: { streak: number | null }) {
       label: t('profile.badges'),
     },
   ];
+  // The whole card opens Progress
   return (
-    <div className="p-5 panel rounded-[var(--radius-lg)] flex flex-col">
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="section-label">{t('nav.progress')}</h2>
-        <button
-          onClick={() => navigate('/progress')}
-          className="group inline-flex items-center gap-1 text-xs text-[var(--accent)] font-medium bg-transparent border-none cursor-pointer"
-        >
-          {t('home.viewAll')}
-          <ArrowRight
-            size={12}
-            aria-hidden="true"
-            className="transition-transform group-hover:translate-x-0.5"
-          />
-        </button>
-      </div>
+    <Link
+      to="/progress"
+      className="p-5 panel rounded-[var(--radius-lg)] flex flex-col no-underline text-[var(--text)] card-glow"
+    >
+      <h2 className="section-label mb-4">{t('nav.progress')}</h2>
       <div className="flex-1 flex items-center gap-4 py-2">
         <LevelRing level={g.xp.level} pct={g.xp.xpPct} />
         <div className="min-w-0">
@@ -533,7 +503,7 @@ function StatsCard({ streak }: { streak: number | null }) {
           ))}
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
 
@@ -589,7 +559,6 @@ function OfTheDayCard({
   xp,
   bonusRatio,
   completedText,
-  cta,
 }: {
   heading: string;
   courseKey: string;
@@ -600,12 +569,14 @@ function OfTheDayCard({
   xp: number | null;
   bonusRatio: number;
   completedText: string;
-  cta: string;
 }) {
-  const navigate = useNavigate();
   const { t } = useTranslation();
+  // The whole card opens the lesson, lit on hover
   return (
-    <div className="p-5 panel rounded-[var(--radius-lg)] flex flex-col">
+    <Link
+      to={`/lesson/${courseKey}/${slug}`}
+      className="p-5 panel rounded-[var(--radius-lg)] flex flex-col no-underline text-[var(--text)] card-glow"
+    >
       <div className="flex items-center justify-between gap-2 mb-4">
         <h3 className="section-label">{heading}</h3>
         {completed && (
@@ -622,7 +593,7 @@ function OfTheDayCard({
           <div className="text-[14px] font-bold leading-snug line-clamp-2">{title}</div>
         </div>
       </div>
-      <div className="mt-auto pt-5 flex items-center justify-between gap-2">
+      <div className="mt-auto pt-5">
         <span
           className={`text-[11px] font-semibold ${completed ? 'text-[var(--success)]' : 'text-[var(--accent)]'}`}
         >
@@ -634,18 +605,7 @@ function OfTheDayCard({
             </span>
           )}
         </span>
-        <button
-          onClick={() => navigate(`/lesson/${courseKey}/${slug}`)}
-          className="btn btn-secondary btn-sm flex-shrink-0 group"
-        >
-          {completed ? t('home.review') : cta}
-          <ArrowRight
-            size={12}
-            aria-hidden="true"
-            className="transition-transform group-hover:translate-x-0.5"
-          />
-        </button>
       </div>
-    </div>
+    </Link>
   );
 }

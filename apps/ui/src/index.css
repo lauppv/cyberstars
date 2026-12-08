@@ -116,6 +116,20 @@ body {
   background:
     radial-gradient(ellipse 90% 55% at 85% 0%, var(--accent-wash), transparent 70%), var(--bg2);
 }
+/* A card that is itself the link, with no button of its own: the Almanac's
+   purple light round it on hover. --glow gives it another colour (a course's) */
+.card-glow {
+  cursor: pointer;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.card-glow:hover,
+.card-glow:focus-visible,
+.card-glow:has(:focus-visible) {
+  border-color: var(--glow, var(--accent));
+  box-shadow: 0 16px 60px color-mix(in srgb, var(--glow, var(--accent)) 20%, transparent);
+}
 .landing-wash-strong {
   background: linear-gradient(
     var(--page-bg),
