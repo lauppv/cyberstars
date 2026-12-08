@@ -10,10 +10,8 @@ Pagina de bord are trei lucruri de văzut sau de ascultat. La două dintre ele �
 
 Echipajul a trimis două note pentru pagina de bord:
 
-```text
-- the pad camera needs a line under it: "Pad 2, live. The camera films the launch tower all day."
-- a new part, "The station from outside": the station's picture, img/station.svg, with the line "Orbital Station 7, seen from a supply ship."
-```
+> - camera de pe rampă are nevoie de un rând sub ea: „Pad 2, live. The camera films the launch tower all day.”
+> - o parte nouă, „The station from outside”: poza stației, `img/station.svg`, cu rândul „Orbital Station 7, seen from a supply ship.”
 
 - Camera de pe rampă și o legendă a ta despre ea sunt o singură figură.
 - Camera de pe rampă pornește în continuare singură, fără sunet, și poate fi pusă în continuare pe pauză.
