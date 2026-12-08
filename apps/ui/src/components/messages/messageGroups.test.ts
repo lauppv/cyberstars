@@ -23,7 +23,7 @@ describe('messagePlaces', () => {
     const places = messagePlaces([
       { senderId: 1, createdAt: first },
       { senderId: 1, createdAt: later(first, 60_000) },
-      { senderId: 1, createdAt: later(first, 60_000 + GROUP_GAP_MS) },
+      { senderId: 1, createdAt: later(first, GROUP_GAP_MS) },
     ]);
     expect(places).toEqual([
       { newDay: true, firstOfGroup: true, lastOfGroup: false },
@@ -60,6 +60,14 @@ describe('messagePlaces', () => {
     ]);
     expect(places[0].lastOfGroup).toBe(true);
     expect(places[1]).toEqual({ newDay: true, firstOfGroup: true, lastOfGroup: true });
+  });
+
+  it('ends a group five minutes after its first message, however steady the pace', () => {
+    const first = at(17, 10);
+    const places = messagePlaces(
+      [0, 4, 8, 12].map((m) => ({ senderId: 1, createdAt: later(first, m * 60_000) })),
+    );
+    expect(places.map((p) => p.firstOfGroup)).toEqual([true, false, true, false]);
   });
 
   it('has nothing to place in an empty thread', () => {
