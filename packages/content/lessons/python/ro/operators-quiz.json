@@ -201,9 +201,9 @@
     {
       "id": "q28",
       "text": "Ce afișează?",
-      "code": "x = 15\nif x % 5 == 0:\n    print(\"Se imparte la 5\")\nelse:\n    print(\"Are rest\")",
-      "options": ["Are rest", "0", "3", "Se imparte la 5"],
-      "answer": 3
+      "code": "x = 15\nprint(x % 5)\nprint(x // 5)",
+      "options": ["0\n3", "3\n0", "5\n3", "0\n5"],
+      "answer": 0
     },
     {
       "id": "q29",
@@ -383,7 +383,7 @@
       "id": "op-even",
       "kind": "prints",
       "text": "Ce afișează?",
-      "code": "n = {{n}}\nif n % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")",
+      "code": "n = {{n}}\nprint(n % 2)",
       "values": [
         {
           "n": 14
@@ -399,9 +399,9 @@
         }
       ],
       "mistakes": [
-        ["n % 2 == 0", "n % 2 == 1"],
-        ["if n % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")", "print(n % 2)"],
-        ["if n % 2 == 0:\n    print(\"par\")\nelse:\n    print(\"impar\")", "print(n // 2)"]
+        ["n % 2", "n // 2"],
+        ["n % 2", "n / 2"],
+        ["n % 2", "n * 2"]
       ]
     },
     {
