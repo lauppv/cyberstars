@@ -1,11 +1,13 @@
-import type { CSSProperties } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { useContext, type CSSProperties } from 'react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { courseMeta, courseWash } from '../../constants/courses';
 import { BetaBadge } from '../ui/BetaBadge';
 import { NEW_TONE } from '../../constants/newMarks';
 import { CourseMark } from '../ui/CourseMark';
 import { ProgressBar } from './ProgressBar';
+import { SetSlotContext } from './setSlot';
+import { setWallpaper, shiftLines } from './setWallpapers';
 
 export interface SetCardProps {
   // The course or language the card stands for: its colour, mark and wash
@@ -57,7 +59,85 @@ export function SetCard({
   dimmed,
 }: SetCardProps) {
   const { t } = useTranslation();
+  const slot = useContext(SetSlotContext);
   const { color } = courseMeta(setKey);
+  if (slot === 'prev' || slot === 'next')
+    return <SideSet setKey={setKey} side={slot} title={title} />;
+  if (slot === 'front')
+    return (
+      <div className="@container relative h-full flex items-center justify-center">
+        <CodeWall setKey={setKey} />
+        <div
+          className={`relative flex flex-col items-center text-center gap-4 w-full max-w-[520px] px-6 ${
+            dimmed ? 'opacity-70' : ''
+          }`}
+          style={{ '--course': color } as CSSProperties}
+        >
+          {/* Only Beta, New or Coming soon over the title: the XP and the
+          count wait in the drawer */}
+          {(beta || (badge && badgeTone !== 'accent')) && (
+            <div className="flex items-center gap-2.5">
+              {beta && <BetaBadge hint={betaHint} />}
+              {badge && badgeTone !== 'accent' && (
+                <span
+                  className={`text-[12px] font-semibold px-2.5 py-0.5 rounded-full border ${BADGE_TONE[badgeTone]}`}
+                >
+                  {badge}
+                </span>
+              )}
+            </div>
+          )}
+          {/* A long title wraps to two balanced lines at most, sized from the
+          middle zone's width, never from the window's */}
+          <h2 className="m-0 max-w-full flex items-center justify-center gap-3 text-[clamp(1.75rem,9cqi,3.5rem)] leading-[1.1] font-bold tracking-[-0.02em]">
+            <CourseMark courseKey={setKey} size={40} />
+            {onOpen ? (
+              <button
+                type="button"
+                onClick={onOpen}
+                className="min-w-0 line-clamp-2 text-balance p-0 bg-transparent border-0 text-inherit [font:inherit] cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-[var(--course)]"
+              >
+                {title}
+              </button>
+            ) : (
+              <span className="min-w-0 line-clamp-2 text-balance">{title}</span>
+            )}
+          </h2>
+          <p className="m-0 text-[15px] leading-relaxed text-[var(--text2)] max-w-[440px]">
+            {description}
+          </p>
+          {/* A set that doesn't open yet has no drawer: say why here */}
+          {!onOpen && (
+            <p className="m-0 text-[13px] text-[var(--text3)] max-w-[440px]">
+              {t('common.comingSoonHint')}
+            </p>
+          )}
+          {progress && (
+            <ProgressBar
+              pct={progress.pct}
+              color={color}
+              label={progress.label}
+              className="w-full max-w-[340px] text-left"
+            />
+          )}
+          {onOpen && (
+            <div className="flex flex-wrap justify-center gap-2.5 mt-1">
+              {progress && onContinue && (
+                <button onClick={onContinue} className="btn btn-primary">
+                  {t('courses.continue')}
+                </button>
+              )}
+              <button
+                onClick={onOpen}
+                className={`btn ${progress && onContinue ? 'btn-secondary' : 'btn-primary'}`}
+              >
+                {openLabel}
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    );
   return (
     <div
       onClick={onOpen}
@@ -152,6 +232,89 @@ export function SetCard({
             )}
           </div>
         )}
+      </div>
+    </div>
+  );
+}
+
+// The set's own code, faint, behind the middle zone, fading out toward the
+// half circles and behind the words
+function CodeWall({ setKey }: { setKey: string }) {
+  const code = setWallpaper(setKey);
+  const { color } = courseMeta(setKey);
+  const fade = 'linear-gradient(to right, transparent, #000 18%, #000 82%, transparent)';
+  return (
+    <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
+      <div
+        className="absolute inset-0 flex justify-center gap-12 overflow-hidden opacity-[0.24]"
+        style={{ color, maskImage: fade, WebkitMaskImage: fade }}
+      >
+        {[0, 9, 17].map((by, k) => (
+          <pre key={by} className={`set-wall ${k === 1 ? '-mt-16' : k === 2 ? '-mt-36' : ''}`}>
+            {by ? shiftLines(code, by) : code}
+          </pre>
+        ))}
+      </div>
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_46%_at_50%_50%,var(--bg)_30%,transparent_100%)]" />
+    </div>
+  );
+}
+
+// The set before or after the one in front: a half circle over the outer 30%,
+// from top to bottom, drawn by its code alone (no line, no fill) with a soft
+// edge, fading out toward the window's edge, its name by the curve
+function SideSet({
+  setKey,
+  side,
+  title,
+}: {
+  setKey: string;
+  side: 'prev' | 'next';
+  title: string;
+}) {
+  const { color } = courseMeta(setKey);
+  const prev = side === 'prev';
+  // Two fades over the code: the half circle's soft edge, its middle on the
+  // window's edge and its height the whole zone, then toward the window's edge
+  const curve = `radial-gradient(ellipse 100% 50% at ${prev ? '0%' : '100%'} 50%, #000 55%, transparent 100%)`;
+  const edge = `linear-gradient(to ${prev ? 'right' : 'left'}, transparent, #000 45%)`;
+  const code = setWallpaper(setKey);
+  const Chevron = prev ? ChevronLeft : ChevronRight;
+  return (
+    <div className="relative h-full">
+      <div className="absolute inset-0" style={{ maskImage: edge, WebkitMaskImage: edge }}>
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 overflow-hidden flex gap-8 opacity-[0.45] transition-opacity duration-300 group-hover:opacity-70 ${
+            prev ? '' : 'justify-end'
+          }`}
+          style={{ color, maskImage: curve, WebkitMaskImage: curve }}
+        >
+          {[0, 7, 13].map((by, k) => (
+            <pre
+              key={by}
+              className={`set-wall shrink-0 ${k === 1 ? '-mt-10' : k === 2 ? '-mt-24' : ''}`}
+            >
+              {by ? shiftLines(code, by) : code}
+            </pre>
+          ))}
+        </div>
+      </div>
+      {/* The arrow keeps one place whatever the name's length: the name hangs
+      below the window's middle, the arrow just above it */}
+      <div
+        className={`absolute top-1/2 max-w-[80%] [text-shadow:0_1px_10px_rgb(0_0_0/0.85)] ${
+          prev ? 'right-[10%] text-right' : 'left-[10%]'
+        }`}
+      >
+        <Chevron
+          size={20}
+          aria-hidden="true"
+          className={`absolute -top-7 text-[var(--text2)] ${prev ? 'right-0' : 'left-0'}`}
+        />
+        <div className="text-[20px] font-semibold leading-tight line-clamp-2 text-balance text-[var(--text)]">
+          {title}
+        </div>
       </div>
     </div>
   );

@@ -8,6 +8,8 @@ import { LoadingSpinner } from '../ui/LoadingSpinner';
 const WIDTHS = {
   wide: 'max-w-[1040px]',
   narrow: 'max-w-[600px]',
+  // Edge to edge, for the three zones of Courses, Algorithms and Projects
+  full: 'max-w-none',
 } as const;
 
 export function PageContainer({
@@ -20,7 +22,9 @@ export function PageContainer({
   children: ReactNode;
 }) {
   return (
-    <main className={`flex-1 w-full mx-auto px-4 sm:px-7 pt-8 pb-16 ${WIDTHS[width]} ${className}`}>
+    <main
+      className={`flex-1 w-full mx-auto ${width === 'full' ? 'relative' : 'px-4 sm:px-7 pt-8 pb-16'} ${WIDTHS[width]} ${className}`}
+    >
       {children}
     </main>
   );

@@ -24,7 +24,11 @@ function Grid({
 }
 
 const slots = () => screen.getAllByTestId('set-slot');
-const front = () => slots().findIndex((s) => !s.firstElementChild!.hasAttribute('inert'));
+const front = () => slots().findIndex((s) => !s.hasAttribute('inert'));
+// The half circle showing on a side; every set has one on each side, the
+// ones not showing inert
+const side = (at: 'prev' | 'next') =>
+  screen.getAllByTestId(`set-${at}`).find((b) => !b.hasAttribute('inert'));
 
 describe('SetGrid', () => {
   beforeEach(() => localStorage.clear());
@@ -57,37 +61,38 @@ describe('SetGrid', () => {
     expect(front()).toBe(2);
   });
 
-  it('fades only the outermost visible cards toward their side of the row', () => {
-    render(<Grid names={['Python', 'C', 'Java', 'Linux', 'Web', 'Trees', 'Graphs']} />);
-    const right = 'linear-gradient(to left, transparent 35%, #000)';
-    const left = 'linear-gradient(to right, transparent 35%, #000)';
-    const expectMasks = (masks: string[]) => {
-      expect(slots().map((slot) => slot.style.maskImage)).toEqual(masks);
-    };
-
-    expectMasks(['', '', right, '', '', left, '']);
-    expect(slots()[3]).toHaveStyle({ opacity: '0' });
-    expect(slots()[4]).toHaveStyle({ opacity: '0' });
+  it('shows the sets before and after the front one as the half circles beside it', () => {
+    render(<Grid names={['Python', 'C', 'Java', 'Linux', 'Web']} />);
+    expect(side('prev')).toHaveTextContent('Web');
+    expect(side('next')).toHaveTextContent('C');
+    expect(screen.getAllByTestId('set-prev').filter((b) => !b.hasAttribute('inert'))).toHaveLength(
+      1,
+    );
 
     fireEvent.click(screen.getByRole('button', { name: 'Next' }));
-    expectMasks(['', '', '', right, '', '', left]);
-
-    fireEvent.click(screen.getByRole('button', { name: 'Previous' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Previous' }));
-    expectMasks(['', right, '', '', left, '', '']);
+    expect(side('prev')).toHaveTextContent('Python');
+    expect(side('next')).toHaveTextContent('Java');
   });
 
-  it('does not mask a row with only the front card and its neighbours', () => {
+  it('puts the other set on both sides when there are two', () => {
+    render(<Grid names={['Python', 'C']} />);
+    expect(side('prev')).toHaveTextContent('C');
+    expect(side('next')).toHaveTextContent('C');
+  });
+
+  it('hides every set but the front one from the keyboard and screen readers', () => {
     render(<Grid />);
-    for (const slot of slots()) {
-      expect(slot.style.maskImage).toBe('');
-    }
+    slots().forEach((slot, i) => {
+      expect(slot.hasAttribute('inert')).toBe(i !== 0);
+      expect(slot.getAttribute('aria-hidden')).toBe(i === 0 ? null : 'true');
+    });
+    expect(screen.getAllByRole('button', { name: 'Python' })).toHaveLength(1);
   });
 
-  it('brings a side card to the front instead of opening it', () => {
+  it('brings a side set to the front instead of opening it', () => {
     const onOpen = vi.fn();
     render(<Grid onOpen={onOpen} />);
-    fireEvent.click(slots()[1]);
+    fireEvent.click(side('next')!);
     expect(front()).toBe(1);
     expect(onOpen).not.toHaveBeenCalled();
   });

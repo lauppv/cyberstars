@@ -1,33 +1,62 @@
-import { Children, isValidElement, useRef, useState, type ReactNode } from 'react';
+import { Children, Fragment, isValidElement, useRef, useState, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { SetSlotContext } from './setSlot';
 
-// The cards of Courses, Algorithms and Projects as a coverflow: one card in
-// front, its neighbours turned away on either side, and below them where the
-// student is in the row. The row is a loop: past the last card comes the first.
-// With `remember` the card in front is kept in this browser, so the student
-// comes back to the course they left, not to the first one
+// One slow, soft move for every set on a turn
+const GLIDE =
+  'transition-[transform,opacity] duration-700 ease-[cubic-bezier(.22,.8,.2,1)] motion-reduce:transition-none';
+
+// Courses, Algorithms and Projects as three zones: the set in front fills the
+// middle 40%, the one before it and the one after it lie as faded half circles
+// over the outer 30% on either side, each over a wallpaper of its own code.
+// The row is a loop: past the last set comes the first. With `remember` the
+// set in front is kept in this browser, so the student comes back to the
+// course they left, not to the first one
 export function SetGrid({ children, remember }: { children: ReactNode; remember?: string }) {
   const { t } = useTranslation();
   const cards = Children.toArray(children);
   const keys = cards.map((card) => (isValidElement(card) ? String(card.key) : ''));
   const storageKey = remember ? `cyberstars.frontCard.${remember}` : null;
-  // A card that is gone since leaves the first one in front
+  // A set that is gone since leaves the first one in front
   const [front, setFront] = useState(() => Math.max(0, keys.indexOf(readFront(storageKey) ?? '')));
+  // Which way the row last turned: what leaves goes out that way, what comes
+  // in comes from the other side
+  const [dir, setDir] = useState<1 | -1>(1);
+  // The set that was in front before the last turn: its sets are the ones
+  // still gliding out
+  const [from, setFrom] = useState(front);
+  // A turn under way: first the sets about to show are put, unseen, on the
+  // side they come from, then the row turns
+  const [move, setMove] = useState<{ to: number; dir: 1 | -1 } | null>(null);
   const swipe = useRef<{ x: number; moved: boolean } | null>(null);
   const total = cards.length;
+  const wrap = (i: number) => ((i % total) + total) % total;
   const go = (i: number) => {
-    const next = ((i % total) + total) % total;
+    const next = wrap(i);
+    if (next === front) return;
+    // The short way round the loop says which way it turns
+    let delta = wrap(next - front);
+    if (delta > total / 2) delta -= total;
+    const turn = delta > 0 ? 1 : -1;
+    // First the sets about to show go, unseen, to the side they come from;
+    // reading the layout makes the browser take those places, so the turn
+    // glides from there instead of jumping
+    flushSync(() => setMove({ to: next, dir: turn }));
+    void document.body.offsetWidth;
+    setMove(null);
     setFront(next);
+    setFrom(front);
+    setDir(turn);
     saveFront(storageKey, keys[next]);
   };
 
   return (
-    // In the middle of the window: its height less the topbar (3rem) and the
-    // page's own padding (2rem + 4rem)
-    <div className="flex flex-col justify-center gap-5 min-h-[calc(100dvh-9rem)]">
+    // The whole window under the topbar (3rem), from top to bottom
+    <div className="relative h-[calc(100dvh-3rem)] min-h-[520px]">
       <div
-        className="grid overflow-x-clip py-2 [perspective:1200px] touch-pan-y"
+        className="absolute inset-0 overflow-hidden touch-pan-y"
         onPointerDown={(e) => (swipe.current = { x: e.clientX, moved: false })}
         onPointerUp={(e) => {
           const dx = e.clientX - (swipe.current?.x ?? e.clientX);
@@ -36,54 +65,88 @@ export function SetGrid({ children, remember }: { children: ReactNode; remember?
             go(front + (dx < 0 ? 1 : -1));
           }
         }}
-        // A swipe that ends on a card isn't a click on it
+        // A swipe that ends on a set isn't a click on it
         onClickCapture={(e) => {
           if (swipe.current?.moved) e.stopPropagation();
           swipe.current = null;
         }}
       >
         {cards.map((card, i) => {
-          // How far the card is from the front, the short way round the loop
-          let d = (((i - front) % total) + total) % total;
-          if (d > total / 2) d -= total;
-          const a = Math.abs(d);
-          // Only the far cards fade outward; the clear end also hides the page's clip.
-          const mask =
-            a === 2
-              ? `linear-gradient(to ${d < 0 ? 'right' : 'left'}, transparent 35%, #000)`
-              : undefined;
+          const c = offset(i, front, total);
+          const next = move ? offset(i, move.to, total) : c;
+          // Only the sets that show, come in or glide out are drawn; the rest
+          // (all their code wallpapers) stay out of the page's layers
+          const near = (o: number) => Math.abs(o) <= 1;
+          const live = near(c) || near(offset(i, from, total)) || (move !== null && near(next));
+          // A place the set doesn't show in waits off it, on the side the row
+          // turned toward; one about to show is first put on the side it comes
+          // from, without a move
+          const place = (shownNow: boolean, shownNext: boolean, span: number) => {
+            if (shownNow) return { x: 0, glide: true };
+            if (move && shownNext) return { x: move.dir * span, glide: false };
+            return { x: -dir * span, glide: true };
+          };
+          const frontPlace = place(c === 0, next === 0, 85);
+          const sides = (['prev', 'next'] as const).map((slot) => {
+            const at = slot === 'prev' ? -1 : 1;
+            // With two sets the other one stands on both sides
+            const shownAt = (o: number) => o === at || (total === 2 && o !== 0);
+            const shown = shownAt(c);
+            return { slot, shown, ...place(shown, shownAt(next), 115) };
+          });
           return (
-            <div
-              key={i}
-              data-testid="set-slot"
-              onClick={d ? () => go(i) : undefined}
-              className={`[grid-area:1/1] grid w-full max-w-[440px] justify-self-center rounded-[var(--radius-lg)] transition-[transform,opacity,filter,box-shadow] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none ${
-                d
-                  ? 'cursor-pointer shadow-[0_12px_30px_-10px_rgb(0_0_0/0.6)]'
-                  : 'shadow-[0_0_0_1px_rgb(255_255_255/0.1),0_28px_60px_-12px_rgb(0_0_0/0.75),0_0_50px_-10px_color-mix(in_srgb,var(--accent)_35%,transparent)]'
-              } ${a > 2 ? 'pointer-events-none' : ''}`}
-              style={{
-                transform: `translateX(${d * 62}%) translateZ(${-a * 170}px) rotateY(${-d * 38}deg)`,
-                opacity: a > 2 ? 0 : 1 - a * 0.28,
-                // The cards behind go soft, so the front one stands out
-                filter: d ? `blur(${a * 1.5}px) brightness(${1 - a * 0.2})` : 'none',
-                maskImage: mask,
-                WebkitMaskImage: mask,
-                zIndex: total - a,
-              }}
-            >
-              {/* Only the front card takes clicks and the keyboard; a click on
-              a side card brings it to the front */}
-              <div inert={d !== 0} className="grid">
-                {card}
+            <Fragment key={keys[i]}>
+              <div
+                data-testid="set-slot"
+                inert={c !== 0}
+                aria-hidden={c !== 0 || undefined}
+                className={`absolute inset-y-0 left-0 right-0 md:left-[30%] md:right-[30%] ${
+                  frontPlace.glide ? GLIDE : ''
+                } ${c ? 'pointer-events-none' : ''}`}
+                style={{
+                  transform: `translateX(${frontPlace.x}%) scale(${c ? 0.94 : 1})`,
+                  opacity: c ? 0 : 1,
+                  display: live ? undefined : 'none',
+                }}
+              >
+                <SetSlotContext value="front">{card}</SetSlotContext>
               </div>
-            </div>
+              {total > 1 &&
+                sides.map(({ slot, shown, x, glide }) => (
+                  <button
+                    key={slot}
+                    type="button"
+                    data-testid={`set-${slot}`}
+                    inert={!shown}
+                    // A shortcut for the pointer; the keyboard and screen
+                    // readers turn the row with the controls under it
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    // Never takes focus on a click: the turn makes it inert,
+                    // which would drop focus to the page
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => go(i)}
+                    className={`group absolute inset-y-0 z-10 hidden md:block w-[30%] p-0 border-0 bg-transparent cursor-pointer text-left ${glide ? GLIDE : ''} ${
+                      slot === 'prev' ? 'left-0' : 'right-0'
+                    } ${shown ? '' : 'pointer-events-none'}`}
+                    style={{
+                      transform: `translateX(${x}%)`,
+                      opacity: shown ? 1 : 0,
+                      display: live ? undefined : 'none',
+                    }}
+                  >
+                    <div inert className="h-full">
+                      <SetSlotContext value={slot}>{card}</SetSlotContext>
+                    </div>
+                  </button>
+                ))}
+            </Fragment>
           );
         })}
       </div>
 
       {total > 1 && (
-        <div className="flex items-center justify-center gap-3">
+        <div className="absolute bottom-5 inset-x-0 z-20 flex items-center justify-center gap-3">
           <button
             type="button"
             onClick={() => go(front - 1)}
@@ -121,6 +184,13 @@ export function SetGrid({ children, remember }: { children: ReactNode; remember?
       )}
     </div>
   );
+}
+
+// How far set i is from the front, the short way round the loop
+function offset(i: number, front: number, total: number) {
+  let d = (((i - front) % total) + total) % total;
+  if (d > total / 2) d -= total;
+  return d;
 }
 
 // Storage can be off (private windows, blocked site data): then every visit

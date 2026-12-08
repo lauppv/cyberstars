@@ -127,17 +127,27 @@ const cssCourse = {
   lessons: [{ slug: 'selectors', title: 'Selectors', sortOrder: 1 }],
 };
 
+// A set in its place in the row, found by its title. Every set is drawn in
+// the middle and as the half circles beside it, the ones not showing hidden
+// from screen readers, so the title alone is found more than once
+const setCard = (title: string | RegExp) =>
+  screen
+    .getAllByTestId('set-slot')
+    .find((slot) =>
+      within(slot).queryByRole('heading', { name: title, hidden: true }),
+    ) as HTMLElement;
+
 describe('CoursesPage', () => {
   afterEach(() => vi.unstubAllEnvs());
 
-  it('labels a multi-language course with its languages, no longer Beta', () => {
+  it('shows a multi-language course without its languages, no longer Beta', () => {
     mockUseCurriculum.mockReturnValue({
       courses: [pythonCourse, treesCourse],
       isLoading: false,
       refresh: vi.fn(),
     });
     renderPage();
-    expect(screen.getByText('Python · Java · C')).toBeInTheDocument();
+    expect(screen.queryByText('Python · Java · C')).toBeNull();
     expect(screen.queryByText('Beta')).toBeNull();
 
     renderPage('/courses/trees-graphs');
@@ -155,13 +165,11 @@ describe('CoursesPage', () => {
     });
     mockNavigate.mockClear();
     const { unmount } = renderPage();
-    const card = screen.getByText('Web Development').closest('.panel') as HTMLElement;
-    expect(card).not.toHaveAttribute('aria-disabled');
-    expect(within(card).getByText('HTML · CSS · JavaScript')).toBeInTheDocument();
+    const card = setCard('Web Development');
+    expect(within(card).queryByText('HTML · CSS · JavaScript')).toBeNull();
     expect(within(card).queryByText('New')).toBeNull();
     expect(within(card).queryByText('Coming soon')).toBeNull();
-    expect(within(card).getByText(/lesson/)).toBeInTheDocument();
-    fireEvent.click(within(card).getByRole('button', { name: /View Syllabus/ }));
+    fireEvent.click(within(card).getByRole('button', { name: /View Syllabus/, hidden: true }));
     expect(mockNavigate).toHaveBeenCalledWith('/courses/web-dev');
     unmount();
 
@@ -172,7 +180,7 @@ describe('CoursesPage', () => {
       'href',
       '/lesson/web-dev/first-page',
     );
-    expect(screen.getByText('Python')).toBeInTheDocument();
+    expect(setCard('Python')).toBeDefined();
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
     expect(mockNavigate).toHaveBeenCalledWith('/courses');
     opened.unmount();
@@ -196,11 +204,13 @@ describe('CoursesPage', () => {
         mockNavigate.mockClear();
         const opens = role === 'ADMIN' || role === 'FOUNDER';
         const { unmount } = renderPage();
-        const card = screen.getByText('Web Development').closest('.panel') as HTMLElement;
+        const card = setCard('Web Development');
         expect(within(card).getByText('Coming soon')).toBeInTheDocument();
         expect(within(card).queryByText('New')).toBeNull();
-        expect(card.hasAttribute('aria-disabled')).toBe(!opens);
-        fireEvent.click(card);
+        // Its title opens it only for those let in
+        const title = within(card).queryByRole('button', { name: 'Web Development', hidden: true });
+        expect(title !== null).toBe(opens);
+        if (title) fireEvent.click(title);
         expect(mockNavigate).toHaveBeenCalledTimes(opens ? 1 : 0);
         unmount();
 
@@ -224,18 +234,20 @@ describe('CoursesPage', () => {
       const outside = renderPage();
       // A web course has no card of its own next to the others
       expect(screen.queryByText('JavaScript')).toBeNull();
-      const card = screen.getByText('Web Development').closest('.panel') as HTMLElement;
+      const card = setCard('Web Development');
       expect(within(card).queryByText('New')).toBeNull();
-      fireEvent.click(within(card).getByRole('button', { name: /View Courses/ }));
+      fireEvent.click(within(card).getByRole('button', { name: /View Courses/, hidden: true }));
       expect(mockNavigate).toHaveBeenCalledWith('/courses/web');
       outside.unmount();
 
       mockNavigate.mockClear();
       const { unmount } = renderPage('/courses/web');
-      expect(screen.getByText('JavaScript')).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'CSS' })).toBeInTheDocument();
+      expect(setCard('JavaScript')).toBeDefined();
+      expect(setCard('CSS')).toBeDefined();
       expect(screen.queryByText('Python')).toBeNull();
-      fireEvent.click(screen.getByText('JavaScript'));
+      fireEvent.click(
+        within(setCard('JavaScript')).getByRole('button', { name: 'JavaScript', hidden: true }),
+      );
       expect(mockNavigate).toHaveBeenCalledWith('/courses/javascript');
       unmount();
 
@@ -290,8 +302,8 @@ describe('CoursesPage', () => {
       refresh: vi.fn(),
     });
     renderPage();
-    expect(screen.getByText('Python')).toBeDefined();
-    expect(screen.getByText('Java')).toBeDefined();
+    expect(setCard('Python')).toBeDefined();
+    expect(setCard('Java')).toBeDefined();
   });
 
   it('shows View Syllabus button when no progress', () => {
@@ -439,7 +451,7 @@ describe('CoursesPage', () => {
     expect(mockNavigate).toHaveBeenCalledWith('/lesson/python/booleans');
   });
 
-  it('clicking a course card opens its page', () => {
+  it("clicking a course's title opens its page", () => {
     mockUseCurriculum.mockReturnValue({
       courses: [pythonCourse],
       isLoading: false,
@@ -452,7 +464,7 @@ describe('CoursesPage', () => {
       refresh: vi.fn(),
     });
     renderPage();
-    fireEvent.click(screen.getByText('Python'));
+    fireEvent.click(within(setCard('Python')).getByRole('button', { name: 'Python' }));
     expect(mockNavigate).toHaveBeenCalledWith('/courses/python');
   });
 
