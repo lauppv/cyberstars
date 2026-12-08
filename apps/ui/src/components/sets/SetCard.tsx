@@ -106,6 +106,12 @@ export function SetCard({
           <p className="m-0 text-[15px] leading-relaxed text-[var(--text2)] max-w-[440px]">
             {description}
           </p>
+          {/* A set that doesn't open yet has no drawer: say why here */}
+          {!onOpen && (
+            <p className="m-0 text-[13px] text-[var(--text3)] max-w-[440px]">
+              {t('common.comingSoonHint')}
+            </p>
+          )}
           {progress && (
             <ProgressBar
               pct={progress.pct}
