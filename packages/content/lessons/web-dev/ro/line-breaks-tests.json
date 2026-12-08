@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "name": "Prima parte are adresa pe trei rânduri",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "h2 ~ p:has(> br ~ br):has(~ h2 ~ h2)",
+          "label": "un paragraf în prima parte, împărțit în trei rânduri sau mai multe"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "cases": [
+    {
+      "name": "O lumină trece peste cardurile schelet",
+      "visible": true,
+      "page": "tracker.html",
+      "steps": [
+        {
+          "style": "#ships > li.skeleton",
+          "prop": "background-image",
+          "not": "none",
+          "every": true,
+          "label": "imaginea de fundal a fiecărui card schelet (un gradient)"
+        },
+        {
+          "animated": "#ships > li.skeleton",
+          "label": "primul card schelet"
+        },
+        {
+          "wait": 2000
+        },
+        {
+          "animated": "#ships > li.skeleton",
+          "label": "primul card schelet, două secunde mai târziu"
+        },
+        {
+          "animated": "#ships > li.skeleton:nth-child(3)",
+          "label": "al treilea card schelet, două secunde mai târziu"
+        }
+      ]
+    },
+    {
+      "name": "Sunt tot blocuri gri",
+      "visible": true,
+      "page": "tracker.html",
+      "steps": [
+        {
+          "count": "#ships > li.skeleton",
+          "atLeast": 3,
+          "label": "carduri schelet (li.skeleton) în lista #ships"
+        },
+        {
+          "style": "#ships > li.skeleton",
+          "prop": "height",
+          "atLeast": 60,
+          "every": true,
+          "label": "fiecare card schelet"
+        },
+        {
+          "differs": "#ships > li.skeleton",
+          "from": "main > p",
+          "props": ["background-color"],
+          "fromLabel": "paragrafele paginii",
+          "label": "cardurile schelet"
+        }
+      ]
+    },
+    {
+      "name": "Cu mai puțină mișcare pe dispozitiv, lumina stă pe loc",
+      "visible": true,
+      "page": "tracker.html",
+      "reducedMotion": true,
+      "steps": [
+        {
+          "animated": "#ships > li.skeleton",
+          "off": true,
+          "label": "primul card schelet"
+        },
+        {
+          "animated": "#ships > li.skeleton:nth-child(3)",
+          "off": true,
+          "label": "al treilea card schelet"
+        },
+        {
+          "visible": "#ships > li.skeleton",
+          "label": "primul card schelet"
+        }
+      ]
+    },
+    {
+      "name": "Cu Less ales pe pagina de setări, lumina stă pe loc",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "click": "#motion-less",
+          "label": "butonul Less"
+        },
+        {
+          "open": "tracker.html"
+        },
+        {
+          "animated": "#ships > li.skeleton",
+          "off": true,
+          "label": "primul card schelet"
+        },
+        {
+          "animated": "#tracker-status > .spinner",
+          "off": true,
+          "label": "spinnerul"
+        }
+      ]
+    },
+    {
+      "name": "Și în modul întunecat",
+      "page": "tracker.html",
+      "colorScheme": "dark",
+      "steps": [
+        {
+          "animated": "#ships > li.skeleton",
+          "label": "primul card schelet"
+        },
+        {
+          "differs": "#ships > li.skeleton",
+          "from": "main > p",
+          "props": ["background-color"],
+          "fromLabel": "paragrafele paginii",
+          "label": "cardurile schelet"
+        }
+      ]
+    }
+  ]
+}

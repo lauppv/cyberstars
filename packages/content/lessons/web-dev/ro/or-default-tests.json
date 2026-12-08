@@ -1,0 +1,117 @@
+{
+  "cases": [
+    {
+      "name": "Tichetul arată notele sau No notes",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "text": "#pass-notes",
+          "equals": "No notes",
+          "label": "notele de pe tichet la început (#pass-notes)"
+        },
+        {
+          "fill": "#notes",
+          "text": "Vegan meal",
+          "label": "căsuța pentru note"
+        },
+        {
+          "text": "#pass-notes",
+          "equals": "Vegan meal",
+          "label": "notele de pe tichet (#pass-notes)"
+        },
+        {
+          "fill": "#notes",
+          "text": "",
+          "label": "căsuța pentru note"
+        },
+        {
+          "text": "#pass-notes",
+          "equals": "No notes",
+          "label": "notele de pe tichet după ce notele sunt șterse (#pass-notes)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Escape golește și notele de pe tichet",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#notes",
+          "text": "Vegan meal",
+          "label": "căsuța pentru note"
+        },
+        {
+          "press": "Escape",
+          "on": "#notes",
+          "label": "căsuța pentru note"
+        },
+        {
+          "text": "#pass-notes",
+          "equals": "No notes",
+          "label": "notele de pe tichet după Escape (#pass-notes)"
+        },
+        {
+          "text": "#notes-left",
+          "equals": "200 characters left",
+          "label": "numărătorul de sub căsuța pentru note (#notes-left)"
+        }
+      ]
+    },
+    {
+      "name": "Numele are în continuare mesajul lui",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "text": "#pass-name",
+          "equals": "No name yet",
+          "label": "numele de pe tichet (#pass-name)"
+        }
+      ]
+    },
+    {
+      "name": "Alte note",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#notes",
+          "text": "Window seat, please",
+          "label": "căsuța pentru note"
+        },
+        {
+          "text": "#pass-notes",
+          "equals": "Window seat, please",
+          "label": "notele de pe tichet (#pass-notes)"
+        },
+        {
+          "text": "#notes-left",
+          "equals": "181 characters left",
+          "label": "numărătorul de sub căsuța pentru note (#notes-left)"
+        },
+        {
+          "press": "Escape",
+          "on": "#notes",
+          "label": "căsuța pentru note"
+        },
+        {
+          "text": "#pass-notes",
+          "equals": "No notes",
+          "label": "notele de pe tichet (#pass-notes)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

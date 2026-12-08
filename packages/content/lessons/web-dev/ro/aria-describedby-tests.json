@@ -1,0 +1,231 @@
+{
+  "cases": [
+    {
+      "name": "Căsuța pentru nume e descrisă de mesajul ei",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "attr": "#passenger",
+          "name": "aria-describedby",
+          "equals": "passenger-error",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "exists": "form #passenger-error",
+          "label": "mesajul de lângă căsuța pentru nume (#passenger-error)"
+        },
+        {
+          "count": "#passenger[aria-invalid=\"true\"]",
+          "equals": 0,
+          "label": "căsuțe pentru nume marcate ca greșite"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Un nume făcut doar din spații marchează căsuța ca greșită",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "   ",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "ida@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-102",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "OS4821",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#passenger-error",
+          "equals": "Please write your name",
+          "label": "mesajul de lângă căsuța pentru nume (#passenger-error)"
+        },
+        {
+          "attr": "#passenger",
+          "name": "aria-invalid",
+          "equals": "true",
+          "label": "căsuța pentru nume, doar cu spații în ea"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "După ce numele e bun, căsuța nu mai e marcată ca greșită",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "   ",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "ida@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-102",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "OS4821",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "attr": "#passenger",
+          "name": "aria-invalid",
+          "equals": "true",
+          "label": "căsuța pentru nume, doar cu spații în ea"
+        },
+        {
+          "fill": "#passenger",
+          "text": "Ida Moreau",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "count": "#passenger[aria-invalid=\"true\"]",
+          "equals": 0,
+          "label": "căsuțe pentru nume marcate ca greșite"
+        },
+        {
+          "text": "#passenger-error",
+          "equals": "",
+          "label": "mesajul de lângă căsuța pentru nume după ce numele e bun (#passenger-error)"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "Seat booked for Ida Moreau on SL-102",
+          "label": "confirmarea (#confirmation)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Alt nume, reparat, apoi stricat din nou",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "  ",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "kenji@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-104",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "KA2077",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "attr": "#passenger",
+          "name": "aria-invalid",
+          "equals": "true",
+          "label": "căsuța pentru nume, doar cu spații în ea"
+        },
+        {
+          "fill": "#passenger",
+          "text": "Kenji Arano",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "count": "#passenger[aria-invalid=\"true\"]",
+          "equals": 0,
+          "label": "căsuțe pentru nume marcate ca greșite"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "Seat booked for Kenji Arano on SL-104",
+          "label": "confirmarea (#confirmation)"
+        },
+        {
+          "fill": "#passenger",
+          "text": "     ",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "attr": "#passenger",
+          "name": "aria-invalid",
+          "equals": "true",
+          "label": "căsuța pentru nume, doar cu spații în ea"
+        },
+        {
+          "text": "#passenger-error",
+          "equals": "Please write your name",
+          "label": "mesajul de lângă căsuța pentru nume (#passenger-error)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

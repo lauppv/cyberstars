@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "name": "Pagina spune că e în engleză",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "html[lang|=\"en\" i]",
+          "label": "tag-ul <html> cu lang pus pe engleză"
+        }
+      ]
+    }
+  ]
+}

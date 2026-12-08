@@ -1,0 +1,41 @@
+{
+  "cases": [
+    {
+      "name": "style.css are link din head",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "head link[rel=\"stylesheet\"][href=\"style.css\"]",
+          "label": "un <link> spre style.css în <head>"
+        }
+      ]
+    },
+    {
+      "name": "Cel mai mare titlu are culoarea lui",
+      "visible": true,
+      "steps": [
+        {
+          "style": "h1",
+          "prop": "color",
+          "not": "rgb(0, 0, 0)",
+          "label": "cel mai mare titlu"
+        }
+      ]
+    },
+    {
+      "name": "Regulile vin din style.css",
+      "visible": false,
+      "files": {
+        "style.css": "h1 { color: rgb(1, 2, 3); }"
+      },
+      "steps": [
+        {
+          "style": "h1",
+          "prop": "color",
+          "equals": "rgb(1, 2, 3)",
+          "label": "cel mai mare titlu"
+        }
+      ]
+    }
+  ]
+}

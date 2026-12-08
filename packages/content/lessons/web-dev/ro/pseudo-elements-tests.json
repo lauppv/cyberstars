@@ -1,0 +1,23 @@
+{
+  "cases": [
+    {
+      "name": "Caption-ul primește un semn înaintea lui",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "style": "#flights caption",
+          "prop": "content",
+          "pseudo": "::before",
+          "not": "none",
+          "label": "::before-ul caption-ului"
+        },
+        {
+          "text": "#flights caption",
+          "nonEmpty": true,
+          "label": "caption-ul"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "cases": [
+    {
+      "name": "Fiecare temă aleasă, cu de câte ori",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "order": ["#reset-settings", "#picks"],
+          "label": "butonul #reset-settings, apoi #picks"
+        },
+        {
+          "text": "#picks",
+          "equals": "Picked: nothing yet",
+          "label": "paragraful #picks"
+        },
+        {
+          "click": "#theme-light",
+          "label": "butonul Light"
+        },
+        {
+          "text": "#picks",
+          "equals": "Picked: light 1",
+          "label": "paragraful #picks"
+        },
+        {
+          "click": "#theme-dark",
+          "label": "butonul Dark"
+        },
+        {
+          "click": "#theme-light",
+          "label": "butonul Light"
+        },
+        {
+          "text": "#picks",
+          "equals": "Picked: light 2, dark 1",
+          "label": "paragraful #picks"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "În ordinea în care au fost alese prima dată",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "click": "#theme-system",
+          "label": "butonul System"
+        },
+        {
+          "click": "#theme-dark",
+          "label": "butonul Dark"
+        },
+        {
+          "click": "#theme-dark",
+          "label": "butonul Dark"
+        },
+        {
+          "click": "#theme-system",
+          "label": "butonul System"
+        },
+        {
+          "click": "#theme-dark",
+          "label": "butonul Dark"
+        },
+        {
+          "text": "#picks",
+          "equals": "Picked: system 2, dark 3",
+          "label": "paragraful #picks"
+        }
+      ]
+    },
+    {
+      "name": "Și setările aduse se numără",
+      "page": "settings.html",
+      "steps": [
+        {
+          "click": "#theme-dark",
+          "label": "butonul Dark"
+        },
+        {
+          "fill": "#import",
+          "text": "{\"theme\":\"dark\",\"motion\":\"less\"}",
+          "label": "căsuța #import"
+        },
+        {
+          "click": "#import-button",
+          "label": "butonul #import-button"
+        },
+        {
+          "text": "#picks",
+          "equals": "Picked: dark 2",
+          "label": "paragraful #picks"
+        }
+      ]
+    },
+    {
+      "name": "Doar vizita asta",
+      "page": "settings.html",
+      "steps": [
+        {
+          "click": "#theme-light",
+          "label": "butonul Light"
+        },
+        {
+          "open": "settings.html"
+        },
+        {
+          "text": "#picks",
+          "equals": "Picked: nothing yet",
+          "label": "paragraful #picks"
+        }
+      ]
+    }
+  ]
+}

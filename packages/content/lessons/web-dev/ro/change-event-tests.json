@@ -1,0 +1,140 @@
+{
+  "cases": [
+    {
+      "name": "Zborul ales apare pe tichet",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "select": "#flight",
+          "option": "SL-102",
+          "label": "lista de zboruri"
+        },
+        {
+          "text": "#pass-flight",
+          "equals": "SL-102",
+          "label": "zborul de pe tichet (#pass-flight)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Tichetul spune dacă masa caldă e bifată",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "text": "#pass-meal",
+          "equals": "no",
+          "label": "masa caldă de pe tichet la început (#pass-meal)"
+        },
+        {
+          "click": "label[for=\"extra-meal\"]",
+          "label": "eticheta căsuței pentru masa caldă"
+        },
+        {
+          "checked": "#extra-meal",
+          "label": "căsuța pentru masa caldă"
+        },
+        {
+          "text": "#pass-meal",
+          "equals": "yes",
+          "label": "masa caldă de pe tichet (#pass-meal)"
+        },
+        {
+          "click": "label[for=\"extra-meal\"]",
+          "label": "eticheta căsuței pentru masa caldă"
+        },
+        {
+          "checked": "#extra-meal",
+          "off": true,
+          "label": "căsuța pentru masa caldă"
+        },
+        {
+          "text": "#pass-meal",
+          "equals": "no",
+          "label": "masa caldă de pe tichet (#pass-meal)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Numele și numărătorul merg în continuare",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Lena Park",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#notes",
+          "text": "Vegan meal",
+          "label": "căsuța pentru note"
+        },
+        {
+          "text": "#pass-name",
+          "equals": "Lena Park",
+          "label": "numele de pe tichet (#pass-name)"
+        },
+        {
+          "text": "#notes-left",
+          "equals": "190 characters left",
+          "label": "numărătorul de sub căsuța pentru note (#notes-left)"
+        }
+      ]
+    },
+    {
+      "name": "Alte zboruri, unul după altul",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "select": "#flight",
+          "option": "SL-104",
+          "label": "lista de zboruri"
+        },
+        {
+          "text": "#pass-flight",
+          "equals": "SL-104",
+          "label": "zborul de pe tichet (#pass-flight)"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-101",
+          "label": "lista de zboruri"
+        },
+        {
+          "text": "#pass-flight",
+          "equals": "SL-101",
+          "label": "zborul de pe tichet (#pass-flight)"
+        },
+        {
+          "click": "label[for=\"extra-meal\"]",
+          "label": "eticheta căsuței pentru masa caldă"
+        },
+        {
+          "text": "#pass-meal",
+          "equals": "yes",
+          "label": "masa caldă de pe tichet (#pass-meal)"
+        },
+        {
+          "click": "label[for=\"seat-aisle\"]",
+          "label": "eticheta locului de pe culoar"
+        },
+        {
+          "text": "#pass-seat",
+          "equals": "aisle",
+          "label": "locul de pe tichet (#pass-seat)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

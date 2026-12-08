@@ -1,0 +1,198 @@
+{
+  "cases": [
+    {
+      "name": "Pagina despre seră e o pagină întreagă a site-ului",
+      "visible": true,
+      "page": "wiki-greenhouse.html",
+      "steps": [
+        {
+          "doctype": true
+        },
+        {
+          "exists": "html[lang|=\"en\" i]",
+          "label": "tag-ul <html> cu lang pus pe engleză"
+        },
+        {
+          "attr": "head meta[charset]",
+          "name": "charset",
+          "equals": "UTF-8",
+          "ignoreCase": true,
+          "label": "un tag <meta> în <head>"
+        },
+        {
+          "text": "head > title",
+          "nonEmpty": true,
+          "label": "un <title> în <head>"
+        },
+        {
+          "style": "body",
+          "prop": "background-color",
+          "equals": "rgb(11, 29, 58)",
+          "label": "pagina (<body>)"
+        },
+        {
+          "text": "body > header .site-name",
+          "contains": "Orbital Station 7",
+          "label": "numele stației în header (.site-name)"
+        },
+        {
+          "exists": "header nav[aria-label]:not([aria-label=\"\"])",
+          "label": "un nume (aria-label) pe meniul din header"
+        },
+        {
+          "count": "main",
+          "equals": 1,
+          "label": "partea proprie a paginii (<main>)"
+        },
+        {
+          "text": "body > main h1",
+          "nonEmpty": true,
+          "label": "cel mai mare titlu, în <main>"
+        },
+        {
+          "text": "body > footer",
+          "contains": "Docking Ring B",
+          "label": "footerul (<footer>)"
+        },
+        {
+          "order": ["body > header", "body > main", "body > footer"],
+          "label": "headerul, <main> și footerul"
+        }
+      ]
+    },
+    {
+      "name": "Pagina despre seră e împărțită în părți, fiecare cu titlul ei",
+      "visible": true,
+      "page": "wiki-greenhouse.html",
+      "steps": [
+        {
+          "count": "main section",
+          "atLeast": 2,
+          "label": "părți (<section>) în <main>"
+        },
+        {
+          "count": "main section:not(:has(> :is(h2, h3, h4, h5, h6)))",
+          "equals": 0,
+          "label": "părți (<section>) fără un titlu al lor în ele"
+        },
+        {
+          "outline": true
+        }
+      ]
+    },
+    {
+      "name": "Pagina despre ecluză e o pagină întreagă a site-ului",
+      "visible": true,
+      "page": "wiki-airlock.html",
+      "steps": [
+        {
+          "doctype": true
+        },
+        {
+          "exists": "html[lang|=\"en\" i]",
+          "label": "tag-ul <html> cu lang pus pe engleză"
+        },
+        {
+          "attr": "head meta[charset]",
+          "name": "charset",
+          "equals": "UTF-8",
+          "ignoreCase": true,
+          "label": "un tag <meta> în <head>"
+        },
+        {
+          "text": "head > title",
+          "nonEmpty": true,
+          "label": "un <title> în <head>"
+        },
+        {
+          "style": "body",
+          "prop": "background-color",
+          "equals": "rgb(11, 29, 58)",
+          "label": "pagina (<body>)"
+        },
+        {
+          "text": "body > header .site-name",
+          "contains": "Orbital Station 7",
+          "label": "numele stației în header (.site-name)"
+        },
+        {
+          "exists": "header nav[aria-label]:not([aria-label=\"\"])",
+          "label": "un nume (aria-label) pe meniul din header"
+        },
+        {
+          "count": "main",
+          "equals": 1,
+          "label": "partea proprie a paginii (<main>)"
+        },
+        {
+          "text": "body > main h1",
+          "nonEmpty": true,
+          "label": "cel mai mare titlu, în <main>"
+        },
+        {
+          "text": "body > footer",
+          "contains": "Docking Ring B",
+          "label": "footerul (<footer>)"
+        },
+        {
+          "order": ["body > header", "body > main", "body > footer"],
+          "label": "headerul, <main> și footerul"
+        }
+      ]
+    },
+    {
+      "name": "Pagina despre ecluză e împărțită în părți, fiecare cu titlul ei",
+      "visible": true,
+      "page": "wiki-airlock.html",
+      "steps": [
+        {
+          "count": "main section",
+          "atLeast": 2,
+          "label": "părți (<section>) în <main>"
+        },
+        {
+          "count": "main section:not(:has(> :is(h2, h3, h4, h5, h6)))",
+          "equals": 0,
+          "label": "părți (<section>) fără un titlu al lor în ele"
+        },
+        {
+          "outline": true
+        }
+      ]
+    },
+    {
+      "name": "Pagina principală duce la amândouă",
+      "visible": true,
+      "steps": [
+        {
+          "click": "main a[href$=\"wiki-greenhouse.html\"]",
+          "label": "linkul către pagina despre seră"
+        },
+        {
+          "at": "wiki-greenhouse.html"
+        },
+        {
+          "click": "header nav a[href$=\"index.html\"]",
+          "label": "linkul din meniu către pagina principală"
+        },
+        {
+          "at": "index.html"
+        },
+        {
+          "click": "main a[href$=\"wiki-airlock.html\"]",
+          "label": "linkul către pagina despre ecluză"
+        },
+        {
+          "at": "wiki-airlock.html"
+        },
+        {
+          "click": "header nav a[href$=\"crew.html\"]",
+          "label": "linkul din meniu spre echipaj"
+        },
+        {
+          "at": "crew.html"
+        }
+      ]
+    }
+  ]
+}

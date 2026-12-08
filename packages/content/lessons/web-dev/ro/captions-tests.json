@@ -1,0 +1,75 @@
+{
+  "cases": [
+    {
+      "name": "Video-ul lansării are cuvintele lui",
+      "visible": true,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "exists": "#launch-video track",
+          "label": "cuvintele video-ului lansării (un <track> în #launch-video)"
+        },
+        {
+          "loaded": "#launch-video track",
+          "label": "cuvintele video-ului lansării (un <track> în #launch-video)"
+        },
+        {
+          "attr": "#launch-video track",
+          "name": "kind",
+          "equals": "captions",
+          "label": "cuvintele video-ului lansării (un <track> în #launch-video)"
+        },
+        {
+          "attr": "#launch-video track",
+          "name": "srclang",
+          "equals": "en",
+          "label": "cuvintele video-ului lansării (un <track> în #launch-video)"
+        },
+        {
+          "attr": "#launch-video track",
+          "name": "label",
+          "equals": "English",
+          "label": "cuvintele video-ului lansării (un <track> în #launch-video)"
+        }
+      ]
+    },
+    {
+      "name": "Cuvintele apar de la început",
+      "visible": true,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "attr": "#launch-video track",
+          "name": "default",
+          "label": "cuvintele video-ului lansării (un <track> în #launch-video)"
+        }
+      ]
+    },
+    {
+      "name": "Restul paginii de bord e ca înainte",
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "playing": "#pad-camera",
+          "label": "camera de pe rampă (#pad-camera)"
+        },
+        {
+          "playing": "#launch-video",
+          "off": true,
+          "label": "video-ul lansării (#launch-video)"
+        },
+        {
+          "attr": "#countdown",
+          "name": "controls",
+          "label": "numărătoarea inversă (#countdown)"
+        }
+      ]
+    }
+  ]
+}

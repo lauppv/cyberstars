@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "name": "Paragrafele care nu sunt avertismente nu sunt negre",
+      "visible": true,
+      "steps": [
+        {
+          "style": "p:not(.warning)",
+          "prop": "color",
+          "every": true,
+          "not": "rgb(0, 0, 0)",
+          "label": "orice paragraf care nu e avertisment"
+        }
+      ]
+    },
+    {
+      "name": "Titlurile mici care nu sunt ture nu sunt negre",
+      "visible": true,
+      "steps": [
+        {
+          "style": "h3:not(.shift)",
+          "prop": "color",
+          "every": true,
+          "not": "rgb(0, 0, 0)",
+          "label": "orice titlu mic (<h3>) care nu e tură"
+        }
+      ]
+    }
+  ]
+}

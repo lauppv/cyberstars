@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "Consola arată prima tură",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "First shift: Morning"
+        }
+      ]
+    },
+    {
+      "name": "Și pe ultima",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "Last shift: Night"
+        }
+      ]
+    }
+  ]
+}

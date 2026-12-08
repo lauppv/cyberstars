@@ -1,0 +1,184 @@
+{
+  "cases": [
+    {
+      "name": "Un formular pentru raportarea unei nave",
+      "visible": true,
+      "page": "tracker.html",
+      "steps": [
+        {
+          "exists": "main form#sighting-form",
+          "label": "un formular cu id-ul sighting-form în partea principală"
+        },
+        {
+          "exists": "#sighting-form input#sighting-name[name=\"sighting-name\"]",
+          "label": "o căsuță pentru nume, cu id-ul și numele sighting-name, în formular"
+        },
+        {
+          "exists": "#sighting-form select#sighting-class[name=\"sighting-class\"]",
+          "label": "o listă pentru alegerea clasei, cu id-ul și numele sighting-class, în formular"
+        },
+        {
+          "click": "label[for=\"sighting-name\"], label:has(#sighting-name)",
+          "label": "eticheta căsuței pentru nume"
+        },
+        {
+          "exists": "#sighting-name:focus",
+          "label": "căsuța numelui, gata de folosit după un click pe eticheta ei"
+        },
+        {
+          "click": "label[for=\"sighting-class\"], label:has(#sighting-class)",
+          "label": "eticheta listei de clase"
+        },
+        {
+          "exists": "#sighting-class:focus",
+          "label": "lista de clase, gata de folosit după un click pe eticheta ei"
+        },
+        {
+          "count": "#sighting-class option",
+          "equals": 3,
+          "label": "clase din care alegi"
+        },
+        {
+          "text": "#sighting-class option",
+          "equals": "Cargo",
+          "label": "opțiunea Cargo"
+        },
+        {
+          "text": "#sighting-class option",
+          "equals": "Shuttle",
+          "label": "opțiunea Shuttle"
+        },
+        {
+          "text": "#sighting-class option",
+          "equals": "Explorer",
+          "label": "opțiunea Explorer"
+        },
+        {
+          "order": ["#ships", "#sighting-form"],
+          "label": "lista navelor, apoi formularul"
+        }
+      ]
+    },
+    {
+      "name": "O navă fără nume nu e raportată",
+      "visible": true,
+      "page": "tracker.html",
+      "steps": [
+        {
+          "click": "#sighting-form button",
+          "label": "butonul formularului"
+        },
+        {
+          "notSent": true
+        }
+      ]
+    },
+    {
+      "name": "Un raport întreg e trimis",
+      "visible": true,
+      "page": "tracker.html",
+      "steps": [
+        {
+          "fill": "#sighting-name",
+          "text": "Comet Runner",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "select": "#sighting-class",
+          "option": "Explorer",
+          "label": "lista de clase"
+        },
+        {
+          "click": "#sighting-form button",
+          "label": "butonul formularului"
+        },
+        {
+          "sent": {
+            "sighting-name": "Comet Runner"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rapoartele așteaptă într-un șablon",
+      "visible": true,
+      "page": "tracker.html",
+      "steps": [
+        {
+          "exists": "main ul#reports",
+          "label": "o listă (<ul>) cu id-ul reports"
+        },
+        {
+          "count": "#reports li",
+          "equals": 0,
+          "label": "elemente în lista #reports"
+        },
+        {
+          "exists": "main template#report-template",
+          "label": "un <template> cu id-ul report-template"
+        },
+        {
+          "count": ".report-name, .report-class",
+          "equals": 0,
+          "label": "părți ale unui raport arătate pe pagină"
+        },
+        {
+          "order": ["#sighting-form", "#reports"],
+          "label": "formularul, apoi lista de rapoarte"
+        }
+      ]
+    },
+    {
+      "name": "O copie a șablonului de raport",
+      "visible": true,
+      "page": "tracker.html",
+      "files": {
+        "menu.js": "const mold = document.querySelector(\"#report-template\");\nconst list = document.querySelector(\"#reports\");\nlist.append(mold.content.cloneNode(true));\n"
+      },
+      "steps": [
+        {
+          "count": "#reports > li.report",
+          "equals": 1,
+          "label": "rapoarte (li.report) în listă, după ce pui acolo o copie a șablonului"
+        },
+        {
+          "text": "#reports > li.report .report-name",
+          "nonEmpty": true,
+          "label": "numele raportului (.report-name)"
+        },
+        {
+          "text": "#reports > li.report .report-class",
+          "nonEmpty": true,
+          "label": "clasa raportului (.report-class)"
+        }
+      ]
+    },
+    {
+      "name": "Lista navelor încă se încarcă",
+      "page": "tracker.html",
+      "steps": [
+        {
+          "attr": "#ships",
+          "name": "aria-busy",
+          "equals": "true",
+          "label": "lista #ships"
+        },
+        {
+          "count": "[aria-busy]",
+          "equals": 1,
+          "label": "elemente cu aria-busy"
+        },
+        {
+          "text": "#tracker-status",
+          "contains": "Loading",
+          "label": "paragraful #tracker-status"
+        },
+        {
+          "count": ".ship-name",
+          "equals": 0,
+          "label": "carduri de nave arătate pe pagină"
+        }
+      ]
+    }
+  ]
+}

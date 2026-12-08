@@ -1,0 +1,69 @@
+{
+  "cases": [
+    {
+      "name": "Eticheta, căsuța și un buton stau într-un formular",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "exists": "form #passenger",
+          "label": "căsuța pentru nume într-un <form>"
+        },
+        {
+          "exists": "form label[for=\"passenger\"], form label:has(#passenger)",
+          "label": "eticheta căsuței pentru nume în formular"
+        },
+        {
+          "text": "form button",
+          "nonEmpty": true,
+          "label": "un buton în formular, cu un cuvânt pe el"
+        }
+      ]
+    },
+    {
+      "name": "Butonul trimite formularul",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "input#passenger",
+          "text": "Ida Moreau",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "notSent": true
+        },
+        {
+          "click": "form button",
+          "label": "butonul formularului"
+        },
+        {
+          "sent": {}
+        },
+        {
+          "at": "boarding.html"
+        }
+      ]
+    },
+    {
+      "name": "Și Enter în căsuța pentru nume îl trimite",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "input#passenger",
+          "text": "Ida Moreau",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "press": "Enter",
+          "on": "input#passenger",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "sent": {}
+        }
+      ]
+    }
+  ]
+}

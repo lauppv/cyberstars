@@ -699,3 +699,145 @@ describe('MessageThread typing (#506)', () => {
     }
   });
 });
+
+describe('MessageThread days and groups (#507)', () => {
+  // On the reader's own clock, so the days hold in any time zone. The history
+  // comes newest first, so each list is written oldest first and turned round
+  const at = (day: number, hour: number, minute = 0) =>
+    new Date(2026, 6, day, hour, minute).toISOString();
+  const time = (iso: string) =>
+    new Date(iso).toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit' });
+
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 6, 17, 18, 0));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('draws a line where the day changes and the time only under a group’s last message', async () => {
+    h.service.getHistory.mockResolvedValueOnce({
+      messages: [
+        msg({ id: 1, content: 'first', createdAt: at(15, 9) }),
+        msg({ id: 2, content: 'second', createdAt: at(16, 20) }),
+        msg({ id: 3, content: 'third', createdAt: at(16, 20, 2) }),
+        msg({ id: 4, content: 'answer', senderId: 2, createdAt: at(17, 8) }),
+      ].reverse(),
+      hasMore: false,
+    });
+    renderThread();
+    await screen.findByText('answer');
+
+    expect(screen.getByText('Wednesday, July 15')).toBeInTheDocument();
+    expect(screen.getByText('Yesterday')).toBeInTheDocument();
+    expect(screen.getByText('Today')).toBeInTheDocument();
+    expect(screen.queryByText(time(at(16, 20)))).toBeNull();
+    expect(screen.getByText(time(at(16, 20, 2)))).toBeInTheDocument();
+    expect(screen.getAllByText('Sent')).toHaveLength(2);
+  });
+
+  it('keeps the whole date in the tooltip of every message', async () => {
+    h.service.getHistory.mockResolvedValueOnce({
+      messages: [
+        msg({ id: 1, content: 'one', createdAt: at(16, 20) }),
+        msg({ id: 2, content: 'two', createdAt: at(16, 20, 1) }),
+      ].reverse(),
+      hasMore: false,
+    });
+    renderThread();
+    expect(await screen.findByText('one')).toHaveAttribute(
+      'title',
+      expect.stringContaining('Thursday, July 16, 2026'),
+    );
+  });
+
+  it('keeps the edited and deleted marks inside a group', async () => {
+    h.service.getHistory.mockResolvedValueOnce({
+      messages: [
+        msg({ id: 1, content: 'typo fixed', createdAt: at(17, 10), editedAt: at(17, 10, 1) }),
+        msg({ id: 2, content: '', deleted: true, createdAt: at(17, 10, 2) }),
+        msg({ id: 3, content: 'last', createdAt: at(17, 10, 3) }),
+      ].reverse(),
+      hasMore: false,
+    });
+    renderThread();
+    await screen.findByText('last');
+
+    expect(screen.getByText(`edited ${time(at(17, 10, 1))}`)).toBeInTheDocument();
+    expect(screen.getByText('Message deleted')).toBeInTheDocument();
+    expect(screen.queryByText(time(at(17, 10)))).toBeNull();
+    expect(screen.getByText(time(at(17, 10, 3)))).toBeInTheDocument();
+  });
+
+  it('shows Sent/Seen under the last message of a group that is not deleted', async () => {
+    h.service.getHistory.mockResolvedValueOnce({
+      messages: [
+        msg({ id: 1, content: 'a', createdAt: at(17, 10), readAt: at(17, 11) }),
+        msg({ id: 2, content: '', deleted: true, createdAt: at(17, 10, 1) }),
+      ].reverse(),
+      hasMore: false,
+    });
+    renderThread();
+    await screen.findByText('a');
+    expect(screen.getByText('Seen')).toBeInTheDocument();
+    expect(screen.getByText(time(at(17, 10, 1)))).toBeInTheDocument();
+  });
+
+  it('keeps the group’s time and Sent under the edit box of its last message', async () => {
+    h.service.getHistory.mockResolvedValueOnce({
+      messages: [
+        msg({ id: 1, content: 'one', createdAt: at(17, 10) }),
+        msg({ id: 2, content: 'two', createdAt: at(17, 10, 1) }),
+      ].reverse(),
+      hasMore: false,
+    });
+    renderThread();
+    await screen.findByText('two');
+    fireEvent.click(screen.getAllByRole('button', { name: 'Message actions' })[1]);
+    fireEvent.click(screen.getByText('Edit'));
+    expect(screen.getByRole('textbox', { name: 'Edit' })).toBeInTheDocument();
+    expect(screen.getByText(time(at(17, 10, 1)))).toBeInTheDocument();
+    expect(screen.getByText('Sent')).toBeInTheDocument();
+  });
+
+  it('moves the day lines on at midnight while the thread stays open', async () => {
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] });
+    vi.setSystemTime(new Date(2026, 6, 17, 23, 50));
+    h.service.getHistory.mockResolvedValueOnce({
+      messages: [msg({ id: 1, content: 'late', createdAt: at(17, 23, 40) })],
+      hasMore: false,
+    });
+    renderThread();
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    expect(screen.getByText('Today')).toBeInTheDocument();
+    await act(() => vi.advanceTimersByTimeAsync(20 * 60 * 1000));
+    expect(screen.getByText('Yesterday')).toBeInTheDocument();
+  });
+
+  it('marks the day line as a divider for screen readers', async () => {
+    h.service.getHistory.mockResolvedValueOnce({
+      messages: [msg({ id: 1, content: 'hi', createdAt: at(16, 9) })],
+      hasMore: false,
+    });
+    renderThread();
+    await screen.findByText('hi');
+    expect(screen.getByRole('separator', { name: 'Yesterday' })).toBeInTheDocument();
+  });
+
+  it('says the day in Romanian on a Romanian page', async () => {
+    await i18next.changeLanguage('ro');
+    try {
+      h.service.getHistory.mockResolvedValueOnce({
+        messages: [msg({ id: 1, content: 'salut', createdAt: at(16, 9) })],
+        hasMore: false,
+      });
+      renderThread();
+      await screen.findByText('salut');
+      expect(screen.getByText('Ieri')).toBeInTheDocument();
+    } finally {
+      await i18next.changeLanguage('en');
+    }
+  });
+});

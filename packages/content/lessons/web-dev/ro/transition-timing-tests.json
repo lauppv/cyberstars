@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "name": "Bordura pornește repede și încetinește la final",
+      "visible": true,
+      "page": "dashboard.html",
+      "steps": [
+        {
+          "style": ".stats > .stat",
+          "prop": "transition-timing-function",
+          "equals": "ease-out",
+          "every": true,
+          "label": "tranziția fiecărui card"
+        }
+      ]
+    },
+    {
+      "name": "Așteaptă o zecime de secundă înainte să pornească",
+      "visible": true,
+      "page": "dashboard.html",
+      "steps": [
+        {
+          "style": ".stats > .stat",
+          "prop": "transition-delay",
+          "equals": "0.1s",
+          "every": true,
+          "label": "tranziția fiecărui card"
+        }
+      ]
+    },
+    {
+      "name": "Cardurile se aprind în continuare",
+      "visible": true,
+      "page": "dashboard.html",
+      "steps": [
+        {
+          "style": ".stats > .stat",
+          "prop": "transition-duration",
+          "not": "0s",
+          "every": true,
+          "label": "tranziția fiecărui card"
+        },
+        {
+          "hover": "#crew-count",
+          "label": "cardul echipajului"
+        },
+        {
+          "style": "#crew-count",
+          "prop": "border-top-color",
+          "equals": "rgb(255, 209, 102)",
+          "label": "bordura cardului echipajului, sub mouse"
+        }
+      ]
+    }
+  ]
+}

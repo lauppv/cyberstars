@@ -1,0 +1,231 @@
+{
+  "cases": [
+    {
+      "name": "wiki.html e o pagină întreagă a site-ului",
+      "visible": true,
+      "page": "wiki.html",
+      "steps": [
+        {
+          "doctype": true
+        },
+        {
+          "exists": "html[lang|=\"en\" i]",
+          "label": "tag-ul <html> cu lang pus pe engleză"
+        },
+        {
+          "attr": "head meta[charset]",
+          "name": "charset",
+          "equals": "UTF-8",
+          "ignoreCase": true,
+          "label": "un tag <meta> în <head>"
+        },
+        {
+          "text": "head > title",
+          "nonEmpty": true,
+          "label": "un <title> în <head>"
+        },
+        {
+          "style": "body",
+          "prop": "background-color",
+          "equals": "rgb(11, 29, 58)",
+          "label": "pagina (<body>)"
+        },
+        {
+          "text": "body > header .site-name",
+          "contains": "Orbital Station 7",
+          "label": "numele stației în header (.site-name)"
+        },
+        {
+          "exists": "header nav[aria-label]:not([aria-label=\"\"])",
+          "label": "un nume (aria-label) pe meniul din header"
+        },
+        {
+          "count": "main",
+          "equals": 1,
+          "label": "partea proprie a paginii (<main>)"
+        },
+        {
+          "text": "body > main h1",
+          "nonEmpty": true,
+          "label": "cel mai mare titlu, în <main>"
+        },
+        {
+          "text": "body > footer",
+          "contains": "Docking Ring B",
+          "label": "footerul (<footer>)"
+        },
+        {
+          "order": ["body > header", "body > main", "body > footer"],
+          "label": "headerul, <main> și footerul"
+        }
+      ]
+    },
+    {
+      "name": "Wiki-ul își înșiră paginile",
+      "visible": true,
+      "page": "wiki.html",
+      "steps": [
+        {
+          "count": ".wiki-list article",
+          "atLeast": 2,
+          "label": "intrări (<article>) în listă (.wiki-list)"
+        },
+        {
+          "count": ".wiki-list article:not(:has(:is(h2, h3)))",
+          "equals": 0,
+          "label": "intrări fără titlu"
+        },
+        {
+          "count": ".wiki-list article:not(:has(a[href]))",
+          "equals": 0,
+          "label": "intrări fără link"
+        },
+        {
+          "outline": true
+        },
+        {
+          "click": ".wiki-list article a[href$=\"wiki-greenhouse.html\"]",
+          "label": "linkul către pagina despre seră, în intrarea ei"
+        },
+        {
+          "at": "wiki-greenhouse.html"
+        },
+        {
+          "open": "wiki.html"
+        },
+        {
+          "click": ".wiki-list article a[href$=\"wiki-airlock.html\"]",
+          "label": "linkul către pagina despre ecluză, în intrarea ei"
+        },
+        {
+          "at": "wiki-airlock.html"
+        }
+      ]
+    },
+    {
+      "name": "Fiecare meniu duce la wiki",
+      "visible": true,
+      "steps": [
+        {
+          "open": "index.html"
+        },
+        {
+          "click": "header nav a[href$=\"wiki.html\"]",
+          "label": "linkul din meniu către wiki, pe index.html"
+        },
+        {
+          "at": "wiki.html"
+        },
+        {
+          "open": "crew.html"
+        },
+        {
+          "click": "header nav a[href$=\"wiki.html\"]",
+          "label": "linkul din meniu către wiki, pe crew.html"
+        },
+        {
+          "at": "wiki.html"
+        },
+        {
+          "open": "people/vega.html"
+        },
+        {
+          "click": "header nav a[href$=\"wiki.html\"]",
+          "label": "linkul din meniu către wiki, pe people/vega.html"
+        },
+        {
+          "at": "wiki.html"
+        },
+        {
+          "open": "schedule.html"
+        },
+        {
+          "click": "header nav a[href$=\"wiki.html\"]",
+          "label": "linkul din meniu către wiki, pe schedule.html"
+        },
+        {
+          "at": "wiki.html"
+        },
+        {
+          "open": "boarding.html"
+        },
+        {
+          "click": "header nav a[href$=\"wiki.html\"]",
+          "label": "linkul din meniu către wiki, pe boarding.html"
+        },
+        {
+          "at": "wiki.html"
+        },
+        {
+          "open": "wiki-greenhouse.html"
+        },
+        {
+          "click": "header nav a[href$=\"wiki.html\"]",
+          "label": "linkul din meniu către wiki, pe wiki-greenhouse.html"
+        },
+        {
+          "at": "wiki.html"
+        },
+        {
+          "open": "wiki-airlock.html"
+        },
+        {
+          "click": "header nav a[href$=\"wiki.html\"]",
+          "label": "linkul din meniu către wiki, pe wiki-airlock.html"
+        },
+        {
+          "at": "wiki.html"
+        }
+      ]
+    },
+    {
+      "name": "Fiecare pagină din wiki își conține articolul",
+      "visible": true,
+      "page": "wiki-greenhouse.html",
+      "steps": [
+        {
+          "text": "main > article h1",
+          "nonEmpty": true,
+          "label": "cel mai mare titlu, într-un <article> din <main>"
+        },
+        {
+          "count": "main > article section",
+          "atLeast": 2,
+          "label": "părți (<section>) în articol"
+        },
+        {
+          "open": "wiki-airlock.html"
+        },
+        {
+          "text": "main > article h1",
+          "nonEmpty": true,
+          "label": "cel mai mare titlu, într-un <article> din <main>"
+        },
+        {
+          "count": "main > article section",
+          "atLeast": 2,
+          "label": "părți (<section>) în articol"
+        }
+      ]
+    },
+    {
+      "name": "Și de pe paginile din wiki se ajunge la wiki",
+      "page": "wiki-airlock.html",
+      "width": 375,
+      "steps": [
+        {
+          "click": "header nav a[href$=\"wiki.html\"]",
+          "label": "linkul din meniu către wiki"
+        },
+        {
+          "at": "wiki.html"
+        },
+        {
+          "text": ".wiki-list article",
+          "contains": "Airlock",
+          "label": "o intrare despre ecluză"
+        }
+      ]
+    }
+  ]
+}

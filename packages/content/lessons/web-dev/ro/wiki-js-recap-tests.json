@@ -1,0 +1,710 @@
+{
+  "cases": [
+    {
+      "name": "Meniul pornește închis și se deschide peste pagină",
+      "visible": true,
+      "page": "index.html",
+      "steps": [
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "true",
+          "label": "butonul #menu-button"
+        },
+        {
+          "layout": "header nav a",
+          "arrange": "column",
+          "label": "linkurile meniului deschis"
+        },
+        {
+          "size": "header",
+          "maxHeight": 90,
+          "label": "headerul, cu meniul deschis (pagina de sub el nu trebuie să se miște)"
+        },
+        {
+          "onTop": "header nav a:first-child",
+          "label": "primul link al meniului deschis"
+        },
+        {
+          "onTop": "header nav a:last-child",
+          "label": "ultimul link al meniului deschis"
+        },
+        {
+          "style": "header nav",
+          "prop": "background-color",
+          "not": "rgba(0, 0, 0, 0)",
+          "label": "fundalul meniului deschis"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul #menu-button"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Escape închide meniul, oriunde ar fi focusul",
+      "visible": true,
+      "page": "wiki-tools.html",
+      "steps": [
+        {
+          "press": "Escape"
+        },
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "press": "Escape"
+        },
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "true",
+          "label": "butonul #menu-button"
+        },
+        {
+          "press": "Escape",
+          "on": "header nav a:last-child",
+          "label": "ultimul link al meniului"
+        },
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul #menu-button"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Un click pe pagină închide meniul",
+      "visible": true,
+      "page": "people/vega.html",
+      "steps": [
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "click": "main h1",
+          "label": "titlul paginii"
+        },
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "true",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "footer p",
+          "label": "footerul"
+        },
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul #menu-button"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Pe fiecare pagină",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "true",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul #menu-button"
+        },
+        {
+          "open": "schedule.html"
+        },
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "true",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul #menu-button"
+        },
+        {
+          "open": "boarding.html"
+        },
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "true",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul #menu-button"
+        },
+        {
+          "open": "wiki.html"
+        },
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "true",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul #menu-button"
+        },
+        {
+          "open": "wiki-greenhouse.html"
+        },
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "true",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul #menu-button"
+        },
+        {
+          "open": "wiki-airlock.html"
+        },
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "true",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul #menu-button"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Headerul lipit, Back to top și cardurile wiki-ului merg în continuare",
+      "visible": true,
+      "page": "wiki.html",
+      "steps": [
+        {
+          "scroll": "end"
+        },
+        {
+          "inView": "header",
+          "label": "headerul"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "onTop": "header nav a:first-child",
+          "label": "primul link al meniului deschis"
+        },
+        {
+          "onTop": ".to-top",
+          "label": "linkul Back to top"
+        },
+        {
+          "click": ".wiki-list article:nth-child(2) h2",
+          "label": "titlul celui de-al doilea card"
+        },
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "text": "#picked",
+          "equals": "The Airlock",
+          "label": "titlul ales (#picked)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "O ciornă de pagină fără buton tot nu arată nicio eroare",
+      "visible": true,
+      "page": "wiki-draft.html",
+      "files": {
+        "wiki-draft.html": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <meta name=\"description\" content=\"Where the tools and spare parts of Orbital Station 7 are kept, and how the crew stop them from floating away.\" />\n    <title>Draft: The Kitchen</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n    <script src=\"menu.js\" defer></script>\n  </head>\n  <body>\n    <header>\n      <p class=\"site-name\">Orbital Station 7</p>\n      <nav aria-label=\"Main menu\">\n        <a href=\"index.html\">Home</a>\n        <a href=\"crew.html\">Crew</a>\n        <a href=\"schedule.html\">Schedule</a>\n        <a href=\"boarding.html\">Boarding</a>\n        <a href=\"wiki.html\">Wiki</a>\n      </nav>\n    </header>\n    <main class=\"wiki-page\">\n    <article>\n      <h1>Draft: The Kitchen</h1>\n      <p>A broken pump can't wait for the next supply ship. So the station keeps its own tools and spare parts on board.</p>\n\n      <section>\n        <h2>Where they are</h2>\n        <p>Everything is in the cargo bay, on the lower deck. Tomas Okafor, the engineer, keeps a list of every part and where it is.</p>\n      </section>\n\n      <section>\n        <h2>Nothing floats away</h2>\n        <p>On the station, nothing falls: it floats. So every tool is tied to a belt, and every box of parts closes with a lid.</p>\n      </section>\n    </article>\n\n    <aside class=\"fact-box\">\n      <h2>Facts</h2>\n      <ul>\n        <li>Spare parts: 1,200</li>\n        <li>Heaviest tool: <span class=\"measure\">12&nbsp;kg</span></li>\n        <li>Longest cable: <span class=\"measure\">30&nbsp;m</span></li>\n      </ul>\n    </aside>\n    </main>\n\n    <footer>\n      <p>Orbital Station 7 · Docking Ring B · Low Earth Orbit</p>\n      <p>Written by the crew, for everyone on board and back on Earth.</p>\n      <a class=\"to-top\" href=\"#top\">Back to top</a>\n    </footer>\n  </body>\n</html>\n"
+      },
+      "steps": [
+        {
+          "press": "Escape"
+        },
+        {
+          "click": "main h1",
+          "label": "titlul paginii"
+        },
+        {
+          "press": "Escape",
+          "on": "header nav a:first-child",
+          "label": "primul link al meniului"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Pe un telefon",
+      "page": "index.html",
+      "width": 375,
+      "steps": [
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "true",
+          "label": "butonul #menu-button"
+        },
+        {
+          "layout": "header nav a",
+          "arrange": "column",
+          "label": "linkurile meniului deschis"
+        },
+        {
+          "size": "header",
+          "maxHeight": 90,
+          "label": "headerul, cu meniul deschis (pagina de sub el nu trebuie să se miște)"
+        },
+        {
+          "onTop": "header nav a:first-child",
+          "label": "primul link al meniului deschis"
+        },
+        {
+          "onTop": "header nav a:last-child",
+          "label": "ultimul link al meniului deschis"
+        },
+        {
+          "style": "header nav",
+          "prop": "background-color",
+          "not": "rgba(0, 0, 0, 0)",
+          "label": "fundalul meniului deschis"
+        },
+        {
+          "press": "Escape",
+          "on": "header nav a:first-child",
+          "label": "primul link al meniului"
+        },
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul #menu-button"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "O pagină adăugată mai târziu în wiki",
+      "page": "wiki-kitchen.html",
+      "files": {
+        "wiki-kitchen.html": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <meta name=\"description\" content=\"Where the tools and spare parts of Orbital Station 7 are kept, and how the crew stop them from floating away.\" />\n    <title>The Kitchen</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n    <script src=\"menu.js\" defer></script>\n  </head>\n  <body>\n    <header>\n      <p class=\"site-name\">Orbital Station 7</p>\n      <button type=\"button\" id=\"menu-button\" aria-expanded=\"false\">Menu</button>\n      <nav aria-label=\"Main menu\">\n        <a href=\"index.html\">Home</a>\n        <a href=\"crew.html\">Crew</a>\n        <a href=\"schedule.html\">Schedule</a>\n        <a href=\"boarding.html\">Boarding</a>\n        <a href=\"wiki.html\">Wiki</a>\n      </nav>\n    </header>\n    <main class=\"wiki-page\">\n    <article>\n      <h1>The Kitchen</h1>\n      <p>A broken pump can't wait for the next supply ship. So the station keeps its own tools and spare parts on board.</p>\n\n      <section>\n        <h2>Where they are</h2>\n        <p>Everything is in the cargo bay, on the lower deck. Tomas Okafor, the engineer, keeps a list of every part and where it is.</p>\n      </section>\n\n      <section>\n        <h2>Nothing floats away</h2>\n        <p>On the station, nothing falls: it floats. So every tool is tied to a belt, and every box of parts closes with a lid.</p>\n      </section>\n    </article>\n\n    <aside class=\"fact-box\">\n      <h2>Facts</h2>\n      <ul>\n        <li>Spare parts: 1,200</li>\n        <li>Heaviest tool: <span class=\"measure\">12&nbsp;kg</span></li>\n        <li>Longest cable: <span class=\"measure\">30&nbsp;m</span></li>\n      </ul>\n    </aside>\n    </main>\n\n    <footer>\n      <p>Orbital Station 7 · Docking Ring B · Low Earth Orbit</p>\n      <p>Written by the crew, for everyone on board and back on Earth.</p>\n      <a class=\"to-top\" href=\"#top\">Back to top</a>\n    </footer>\n  </body>\n</html>\n"
+      },
+      "steps": [
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "true",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": ".fact-box h2",
+          "label": "titlul cutiei cu date"
+        },
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "attr": "#menu-button",
+          "name": "aria-expanded",
+          "equals": "false",
+          "label": "butonul #menu-button"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

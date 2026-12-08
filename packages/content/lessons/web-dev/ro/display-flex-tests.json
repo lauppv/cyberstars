@@ -1,0 +1,103 @@
+{
+  "cases": [
+    {
+      "name": "Numele și meniul împart un rând pe pagina principală",
+      "visible": true,
+      "steps": [
+        {
+          "layout": ".site-name, header nav",
+          "arrange": "row",
+          "label": "numele stației și meniul principal"
+        }
+      ]
+    },
+    {
+      "name": "Și pe paginile din wiki",
+      "visible": true,
+      "page": "wiki.html",
+      "steps": [
+        {
+          "layout": ".site-name, header nav",
+          "arrange": "row",
+          "label": "numele stației și meniul principal"
+        },
+        {
+          "open": "wiki-greenhouse.html"
+        },
+        {
+          "layout": ".site-name, header nav",
+          "arrange": "row",
+          "label": "numele stației și meniul principal"
+        }
+      ]
+    },
+    {
+      "name": "Celălalt meniu al paginii principale rămâne la mijloc",
+      "visible": true,
+      "steps": [
+        {
+          "centered": ".jumps a",
+          "label": "linkurile meniului „On this page” de pe pagina principală"
+        }
+      ]
+    },
+    {
+      "name": "Pe un telefon, nimic nu iese în afară",
+      "visible": true,
+      "width": 375,
+      "steps": [
+        {
+          "layout": ".site-name, header nav",
+          "arrange": "row",
+          "label": "numele stației și meniul principal"
+        },
+        {
+          "fits": true
+        }
+      ]
+    },
+    {
+      "name": "Pe fiecare altă pagină",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "layout": ".site-name, header nav",
+          "arrange": "row",
+          "label": "numele stației și meniul principal"
+        },
+        {
+          "open": "crew.html"
+        },
+        {
+          "layout": ".site-name, header nav",
+          "arrange": "row",
+          "label": "numele stației și meniul principal"
+        },
+        {
+          "open": "schedule.html"
+        },
+        {
+          "layout": ".site-name, header nav",
+          "arrange": "row",
+          "label": "numele stației și meniul principal"
+        },
+        {
+          "open": "people/vega.html"
+        },
+        {
+          "layout": ".site-name, header nav",
+          "arrange": "row",
+          "label": "numele stației și meniul principal"
+        },
+        {
+          "open": "wiki-tools.html"
+        },
+        {
+          "layout": ".site-name, header nav",
+          "arrange": "row",
+          "label": "numele stației și meniul principal"
+        }
+      ]
+    }
+  ]
+}

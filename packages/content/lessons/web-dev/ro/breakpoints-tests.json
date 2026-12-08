@@ -1,0 +1,144 @@
+{
+  "cases": [
+    {
+      "name": "Într-o fereastră lată de 800 de pixeli, unul lângă altul, fiecare de cel puțin 360 de pixeli",
+      "visible": true,
+      "width": 800,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "layout": "#pad-panel, #launch-panel",
+          "arrange": "row",
+          "gap": 16,
+          "label": "panoul camerei de pe rampă și cel al ultimei lansări"
+        },
+        {
+          "size": "#pad-panel",
+          "minWidth": 359,
+          "label": "panoul camerei de pe rampă"
+        },
+        {
+          "size": "#launch-panel",
+          "minWidth": 359,
+          "label": "panoul ultimei lansări"
+        },
+        {
+          "fits": true
+        }
+      ]
+    },
+    {
+      "name": "Într-o fereastră lată de 760 de pixeli, unul sub altul",
+      "visible": true,
+      "width": 760,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "layout": "#pad-panel, #launch-panel, #countdown-panel, #duty-panel",
+          "arrange": "column",
+          "gap": 16,
+          "label": "cele patru panouri"
+        },
+        {
+          "fits": true
+        }
+      ]
+    },
+    {
+      "name": "Într-o fereastră lată de 700 de pixeli, unul sub altul",
+      "visible": true,
+      "width": 700,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "layout": "#pad-panel, #launch-panel, #countdown-panel, #duty-panel",
+          "arrange": "column",
+          "gap": 16,
+          "label": "cele patru panouri"
+        },
+        {
+          "fits": true
+        }
+      ]
+    },
+    {
+      "name": "Într-o fereastră lată de 780 de pixeli",
+      "width": 780,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "layout": "#pad-panel, #launch-panel",
+          "arrange": "row",
+          "gap": 16,
+          "label": "panoul camerei de pe rampă și cel al ultimei lansări"
+        },
+        {
+          "size": "#pad-panel",
+          "minWidth": 359,
+          "label": "panoul camerei de pe rampă"
+        },
+        {
+          "size": "#launch-panel",
+          "minWidth": 359,
+          "label": "panoul ultimei lansări"
+        },
+        {
+          "fits": true
+        }
+      ]
+    },
+    {
+      "name": "Într-o fereastră lată de 770 de pixeli",
+      "width": 770,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "layout": "#pad-panel, #launch-panel, #countdown-panel, #duty-panel",
+          "arrange": "column",
+          "gap": 16,
+          "label": "cele patru panouri"
+        },
+        {
+          "fits": true
+        }
+      ]
+    },
+    {
+      "name": "Pe un calculator",
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "layout": "#pad-panel, #launch-panel",
+          "arrange": "row",
+          "gap": 16,
+          "label": "panoul camerei de pe rampă și cel al ultimei lansări"
+        },
+        {
+          "size": "#pad-panel",
+          "minWidth": 359,
+          "label": "panoul camerei de pe rampă"
+        },
+        {
+          "size": "#launch-panel",
+          "minWidth": 359,
+          "label": "panoul ultimei lansări"
+        },
+        {
+          "fits": true
+        }
+      ]
+    }
+  ]
+}

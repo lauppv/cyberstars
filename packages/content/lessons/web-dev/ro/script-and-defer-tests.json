@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "name": "crew.html încarcă crew.js la sfârșitul lui body",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "exists": "body > script[src=\"crew.js\"]",
+          "label": "un <script> pentru crew.js în <body>"
+        }
+      ]
+    },
+    {
+      "name": "O fereastră cu un mesaj salută vizitatorul",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "alerted": "Crew directory ready"
+        }
+      ]
+    }
+  ]
+}

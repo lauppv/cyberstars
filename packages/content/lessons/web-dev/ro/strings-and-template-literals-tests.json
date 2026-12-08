@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "name": "Consola arată noul venit",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "New arrival: Lena Park"
+        }
+      ]
+    }
+  ]
+}

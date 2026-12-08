@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "name": "Un paragraf evidențiază trei lucruri",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "p:has(> mark ~ mark ~ mark)",
+          "label": "un paragraf cu trei părți evidențiate (<mark>)"
+        }
+      ]
+    },
+    {
+      "name": "Lucrurile evidențiate stau pe un rând",
+      "visible": true,
+      "steps": [
+        {
+          "layout": "p:has(> mark ~ mark ~ mark) > mark",
+          "arrange": "row",
+          "label": "părțile evidențiate"
+        }
+      ]
+    }
+  ]
+}

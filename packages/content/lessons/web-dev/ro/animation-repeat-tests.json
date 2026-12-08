@@ -1,0 +1,69 @@
+{
+  "cases": [
+    {
+      "name": "Eticheta LIVE pulsează cât timp e deschisă pagina",
+      "visible": true,
+      "page": "dashboard.html",
+      "steps": [
+        {
+          "animated": "#pad-panel .live",
+          "label": "eticheta LIVE"
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "animated": "#pad-panel .live",
+          "label": "eticheta LIVE, după 2.5 secunde"
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "animated": "#pad-panel .live",
+          "label": "eticheta LIVE, după 5.5 secunde"
+        },
+        {
+          "style": "#pad-panel .live",
+          "prop": "animation-iteration-count",
+          "equals": "infinite",
+          "label": "animația etichetei LIVE"
+        }
+      ]
+    },
+    {
+      "name": "Slăbește și revine, câte o secundă în fiecare sens",
+      "visible": true,
+      "page": "dashboard.html",
+      "steps": [
+        {
+          "style": "#pad-panel .live",
+          "prop": "animation-direction",
+          "equals": "alternate",
+          "label": "animația etichetei LIVE"
+        },
+        {
+          "style": "#pad-panel .live",
+          "prop": "animation-duration",
+          "equals": "1s",
+          "label": "animația etichetei LIVE"
+        }
+      ]
+    },
+    {
+      "name": "Nu dispare niciodată",
+      "page": "dashboard.html",
+      "steps": [
+        {
+          "visible": "#pad-panel .live",
+          "label": "eticheta LIVE"
+        },
+        {
+          "text": "#pad-panel .live",
+          "equals": "LIVE",
+          "label": "eticheta LIVE"
+        }
+      ]
+    }
+  ]
+}

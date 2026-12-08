@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "name": "Celulele de antet stau pe un gradient",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "style": "#flights th",
+          "prop": "background-image",
+          "every": true,
+          "not": "none",
+          "label": "fiecare celulă de antet"
+        }
+      ]
+    },
+    {
+      "name": "Celulele zborurilor nu",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "style": "#flights td",
+          "prop": "background-image",
+          "every": true,
+          "equals": "none",
+          "label": "fiecare celulă a zborurilor"
+        }
+      ]
+    }
+  ]
+}

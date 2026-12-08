@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "name": "Un avertisment are cuvintele importante în <strong>",
+      "visible": true,
+      "steps": [
+        {
+          "text": "p strong",
+          "nonEmpty": true,
+          "label": "cuvinte importante (<strong>) într-un paragraf"
+        }
+      ]
+    },
+    {
+      "name": "Un cuvânt e accentuat cu <em>",
+      "visible": true,
+      "steps": [
+        {
+          "text": "p em",
+          "nonEmpty": true,
+          "label": "un cuvânt accentuat (<em>) într-un paragraf"
+        }
+      ]
+    }
+  ]
+}

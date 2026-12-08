@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "name": "Pagina se termină cu o parte de trei reguli, fiecare pe rândul ei",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "body > h2:nth-last-child(4) + p:not(:empty) + p:not(:empty) + p:not(:empty)",
+          "label": "o ultimă parte la finalul paginii: un titlu <h2>, apoi trei paragrafe (<p>)"
+        }
+      ]
+    }
+  ]
+}

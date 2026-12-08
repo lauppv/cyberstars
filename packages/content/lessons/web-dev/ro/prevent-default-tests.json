@@ -1,0 +1,162 @@
+{
+  "cases": [
+    {
+      "name": "Pagina răspunde, iar formularul rămâne aici",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Ida Moreau",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "ida@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-102",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "notSent": true
+        },
+        {
+          "text": "#confirmation",
+          "equals": "Seat booked for Ida Moreau on SL-102",
+          "label": "confirmarea (#confirmation)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Un formular refuzat de browser nu primește niciun răspuns",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "notSent": true
+        },
+        {
+          "text": "#confirmation",
+          "equals": "",
+          "label": "confirmarea încă goală (#confirmation)"
+        }
+      ]
+    },
+    {
+      "name": "Alt pasager, care trimite cu Enter",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Oliver Grant",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "oliver@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-103",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "press": "Enter",
+          "on": "#email",
+          "label": "căsuța pentru email"
+        },
+        {
+          "notSent": true
+        },
+        {
+          "text": "#confirmation",
+          "equals": "Seat booked for Oliver Grant on SL-103",
+          "label": "confirmarea (#confirmation)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "O a doua trimitere, cu alt zbor",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Sofia Lind",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "sofia@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-105",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "Seat booked for Sofia Lind on SL-105",
+          "label": "confirmarea (#confirmation)"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-101",
+          "label": "lista de zboruri"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "notSent": true
+        },
+        {
+          "text": "#confirmation",
+          "equals": "Seat booked for Sofia Lind on SL-101",
+          "label": "confirmarea (#confirmation)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

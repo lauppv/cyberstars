@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "name": "Visiting Hours e o parte între Today on Board și reguli",
+      "visible": true,
+      "steps": [
+        {
+          "text": "h2#visiting",
+          "nonEmpty": true,
+          "label": "titlul Visiting Hours (<h2 id=\"visiting\">)"
+        },
+        {
+          "exists": "h2#today ~ h2#visiting:has(~ h2)",
+          "label": "Visiting Hours după Today on Board, cu partea de reguli după el"
+        }
+      ]
+    },
+    {
+      "name": "Programul apare chiar sub titlu, câte o zi pe fiecare rând",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "h2#visiting + p:has(> br ~ br)",
+          "label": "un paragraf chiar sub Visiting Hours, pe trei rânduri sau mai multe"
+        }
+      ]
+    },
+    {
+      "name": "După program vine o regulă, cu cuvintele importante în <strong>",
+      "visible": true,
+      "steps": [
+        {
+          "text": "h2#visiting + p + p strong",
+          "nonEmpty": true,
+          "label": "cuvinte importante (<strong>) în paragraful de după program"
+        }
+      ]
+    },
+    {
+      "name": "Un link de lângă Jump to today duce la Visiting Hours",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "p:has(> a[href=\"#today\"]) > a[href=\"#visiting\"]",
+          "label": "un link spre #visiting în paragraful linkului spre #today"
+        }
+      ]
+    }
+  ]
+}

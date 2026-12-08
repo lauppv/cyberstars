@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "Today on Board are id-ul today",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "h2#today",
+          "label": "titlul Today on Board (<h2 id=\"today\">)"
+        }
+      ]
+    },
+    {
+      "name": "Un link de deasupra primei părți sare la el",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "p:not(h2 ~ p) > a[href=\"#today\"]",
+          "label": "un link spre #today, deasupra primei părți"
+        }
+      ]
+    }
+  ]
+}

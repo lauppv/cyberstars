@@ -1,0 +1,223 @@
+{
+  "cases": [
+    {
+      "name": "Pe un calculator, trei coloane",
+      "visible": true,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "layout": "#crew-count, .stats > .stat:nth-child(2), .stats > .stat:nth-child(3)",
+          "arrange": "row",
+          "gap": 16,
+          "label": "primele trei carduri"
+        },
+        {
+          "against": ".stats > .stat:nth-child(3)",
+          "in": ".stats",
+          "side": "right",
+          "within": 1,
+          "inLabel": "cutia cu carduri (.stats)",
+          "label": "cardul 3"
+        },
+        {
+          "size": ".stats > .stat:nth-child(2)",
+          "minWidth": 285,
+          "maxWidth": 310,
+          "label": "cardul 2"
+        }
+      ]
+    },
+    {
+      "name": "Într-o fereastră lată de 800 de pixeli, două coloane",
+      "visible": true,
+      "width": 800,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "layout": "#crew-count, .stats > .stat:nth-child(2)",
+          "arrange": "row",
+          "gap": 16,
+          "label": "cardul echipajului și cardul 2"
+        },
+        {
+          "against": ".stats > .stat:nth-child(2)",
+          "in": ".stats",
+          "side": "right",
+          "within": 1,
+          "inLabel": "cutia cu carduri (.stats)",
+          "label": "cardul 2"
+        },
+        {
+          "layout": ".stats > .stat:nth-child(2), .stats > .stat:nth-child(3)",
+          "arrange": "column",
+          "gap": 16,
+          "label": "cardul 2 și cardul 3"
+        },
+        {
+          "against": "#next-launch",
+          "in": ".stats",
+          "side": "left",
+          "within": 1,
+          "inLabel": "cutia cu carduri (.stats)",
+          "label": "cardul următoarei lansări"
+        },
+        {
+          "against": "#next-launch",
+          "in": ".stats",
+          "side": "right",
+          "within": 1,
+          "inLabel": "cutia cu carduri (.stats)",
+          "label": "cardul următoarei lansări"
+        },
+        {
+          "size": ".stats > .stat:nth-child(2)",
+          "minWidth": 260,
+          "label": "cardul 2"
+        },
+        {
+          "fits": true
+        }
+      ]
+    },
+    {
+      "name": "Într-o fereastră lată de 600 de pixeli, două coloane",
+      "visible": true,
+      "width": 600,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "layout": "#crew-count, .stats > .stat:nth-child(2)",
+          "arrange": "row",
+          "gap": 16,
+          "label": "cardul echipajului și cardul 2"
+        },
+        {
+          "against": ".stats > .stat:nth-child(2)",
+          "in": ".stats",
+          "side": "right",
+          "within": 1,
+          "inLabel": "cutia cu carduri (.stats)",
+          "label": "cardul 2"
+        },
+        {
+          "layout": ".stats > .stat:nth-child(2), .stats > .stat:nth-child(3)",
+          "arrange": "column",
+          "gap": 16,
+          "label": "cardul 2 și cardul 3"
+        },
+        {
+          "against": "#next-launch",
+          "in": ".stats",
+          "side": "left",
+          "within": 1,
+          "inLabel": "cutia cu carduri (.stats)",
+          "label": "cardul următoarei lansări"
+        },
+        {
+          "against": "#next-launch",
+          "in": ".stats",
+          "side": "right",
+          "within": 1,
+          "inLabel": "cutia cu carduri (.stats)",
+          "label": "cardul următoarei lansări"
+        },
+        {
+          "size": ".stats > .stat:nth-child(2)",
+          "minWidth": 260,
+          "label": "cardul 2"
+        },
+        {
+          "fits": true
+        }
+      ]
+    },
+    {
+      "name": "Pe un ecran foarte lat, tot trei",
+      "width": 1920,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "layout": "#crew-count, .stats > .stat:nth-child(2), .stats > .stat:nth-child(3)",
+          "arrange": "row",
+          "gap": 16,
+          "label": "primele trei carduri"
+        },
+        {
+          "against": ".stats > .stat:nth-child(3)",
+          "in": ".stats",
+          "side": "right",
+          "within": 1,
+          "inLabel": "cutia cu carduri (.stats)",
+          "label": "cardul 3"
+        },
+        {
+          "size": ".stats > .stat:nth-child(2)",
+          "minWidth": 285,
+          "maxWidth": 310,
+          "label": "cardul 2"
+        }
+      ]
+    },
+    {
+      "name": "Într-o fereastră lată de 700 de pixeli",
+      "width": 700,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "layout": "#crew-count, .stats > .stat:nth-child(2)",
+          "arrange": "row",
+          "gap": 16,
+          "label": "cardul echipajului și cardul 2"
+        },
+        {
+          "against": ".stats > .stat:nth-child(2)",
+          "in": ".stats",
+          "side": "right",
+          "within": 1,
+          "inLabel": "cutia cu carduri (.stats)",
+          "label": "cardul 2"
+        },
+        {
+          "layout": ".stats > .stat:nth-child(2), .stats > .stat:nth-child(3)",
+          "arrange": "column",
+          "gap": 16,
+          "label": "cardul 2 și cardul 3"
+        },
+        {
+          "against": "#next-launch",
+          "in": ".stats",
+          "side": "left",
+          "within": 1,
+          "inLabel": "cutia cu carduri (.stats)",
+          "label": "cardul următoarei lansări"
+        },
+        {
+          "against": "#next-launch",
+          "in": ".stats",
+          "side": "right",
+          "within": 1,
+          "inLabel": "cutia cu carduri (.stats)",
+          "label": "cardul următoarei lansări"
+        },
+        {
+          "size": ".stats > .stat:nth-child(2)",
+          "minWidth": 260,
+          "label": "cardul 2"
+        },
+        {
+          "fits": true
+        }
+      ]
+    }
+  ]
+}

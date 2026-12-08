@@ -1,0 +1,208 @@
+{
+  "cases": [
+    {
+      "name": "Un click pornește numărătoarea de la 10",
+      "visible": true,
+      "page": "dashboard.html",
+      "clock": "2031-05-14T09:30:00",
+      "steps": [
+        {
+          "exists": "#countdown-panel button#start-countdown",
+          "label": "butonul #start-countdown în panoul numărătorii inverse"
+        },
+        {
+          "exists": "#countdown-panel #launch-countdown",
+          "label": "numărătoarea #launch-countdown în panoul numărătorii inverse"
+        },
+        {
+          "click": "#start-countdown",
+          "label": "butonul #start-countdown"
+        },
+        {
+          "text": "#launch-countdown",
+          "equals": "10",
+          "label": "numărătoarea (#launch-countdown)"
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "text": "#launch-countdown",
+          "equals": "9",
+          "label": "numărătoarea (#launch-countdown)"
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "text": "#launch-countdown",
+          "equals": "6",
+          "label": "numărătoarea (#launch-countdown)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Lift off, apoi se oprește",
+      "visible": true,
+      "page": "dashboard.html",
+      "clock": "2031-05-14T09:30:00",
+      "steps": [
+        {
+          "click": "#start-countdown",
+          "label": "butonul #start-countdown"
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "text": "#launch-countdown",
+          "equals": "1",
+          "label": "numărătoarea (#launch-countdown)"
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "text": "#launch-countdown",
+          "equals": "Lift off!",
+          "label": "numărătoarea (#launch-countdown)"
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "text": "#launch-countdown",
+          "equals": "Lift off!",
+          "label": "numărătoarea (#launch-countdown)"
+        }
+      ]
+    },
+    {
+      "name": "Butonul așteaptă cât timp numără",
+      "visible": true,
+      "page": "dashboard.html",
+      "clock": "2031-05-14T09:30:00",
+      "steps": [
+        {
+          "exists": "#start-countdown:enabled",
+          "label": "butonul #start-countdown, gata de apăsat"
+        },
+        {
+          "click": "#start-countdown",
+          "label": "butonul #start-countdown"
+        },
+        {
+          "exists": "#start-countdown:disabled",
+          "label": "butonul #start-countdown, care nu poate fi apăsat cât timp numără"
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "exists": "#start-countdown:enabled",
+          "label": "butonul #start-countdown, din nou gata după Lift off!"
+        }
+      ]
+    },
+    {
+      "name": "O a doua numărătoare",
+      "page": "dashboard.html",
+      "clock": "2031-05-14T09:30:00",
+      "steps": [
+        {
+          "click": "#start-countdown",
+          "label": "butonul #start-countdown"
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "wait": 2000
+        },
+        {
+          "text": "#launch-countdown",
+          "equals": "Lift off!",
+          "label": "numărătoarea (#launch-countdown)"
+        },
+        {
+          "click": "#start-countdown",
+          "label": "butonul #start-countdown"
+        },
+        {
+          "text": "#launch-countdown",
+          "equals": "10",
+          "label": "numărătoarea (#launch-countdown)"
+        },
+        {
+          "wait": 2000
+        },
+        {
+          "text": "#launch-countdown",
+          "equals": "8",
+          "label": "numărătoarea (#launch-countdown)"
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "wait": 2000
+        },
+        {
+          "text": "#launch-countdown",
+          "equals": "Lift off!",
+          "label": "numărătoarea (#launch-countdown)"
+        },
+        {
+          "wait": 2000
+        },
+        {
+          "text": "#launch-countdown",
+          "equals": "Lift off!",
+          "label": "numărătoarea (#launch-countdown)"
+        }
+      ]
+    },
+    {
+      "name": "Nimic nu numără înainte de click",
+      "page": "dashboard.html",
+      "clock": "2031-05-14T09:30:00",
+      "steps": [
+        {
+          "wait": 3000
+        },
+        {
+          "text": "#launch-countdown",
+          "equals": "",
+          "label": "numărătoarea (#launch-countdown)"
+        }
+      ]
+    }
+  ]
+}

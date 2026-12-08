@@ -1,0 +1,182 @@
+{
+  "cases": [
+    {
+      "name": "Un spinner rotund în rândul de încărcare",
+      "visible": true,
+      "page": "tracker.html",
+      "steps": [
+        {
+          "exists": "#tracker-status > .spinner",
+          "label": "un element cu clasa spinner în paragraful #tracker-status"
+        },
+        {
+          "attr": "#tracker-status > .spinner",
+          "name": "aria-hidden",
+          "equals": "true",
+          "label": "spinnerul"
+        },
+        {
+          "order": ["#tracker-status > .spinner", "#ships"],
+          "label": "spinnerul, apoi lista #ships"
+        },
+        {
+          "style": "#tracker-status > .spinner",
+          "prop": "border-top-left-radius",
+          "atLeast": 8,
+          "label": "colțul din stânga sus al spinnerului"
+        },
+        {
+          "style": "#tracker-status > .spinner",
+          "prop": "border-bottom-right-radius",
+          "atLeast": 8,
+          "label": "colțul din dreapta jos al spinnerului"
+        },
+        {
+          "style": "#tracker-status > .spinner",
+          "prop": "border-top-width",
+          "atLeast": 2,
+          "label": "inelul spinnerului (bordura de sus)"
+        },
+        {
+          "style": "#tracker-status > .spinner",
+          "prop": "border-bottom-width",
+          "atLeast": 2,
+          "label": "inelul spinnerului (bordura de jos)"
+        },
+        {
+          "text": "#tracker-status",
+          "contains": "Loading",
+          "label": "paragraful #tracker-status"
+        }
+      ]
+    },
+    {
+      "name": "Spinnerul se învârte întruna",
+      "visible": true,
+      "page": "tracker.html",
+      "steps": [
+        {
+          "animated": "#tracker-status > .spinner",
+          "label": "spinnerul"
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "animated": "#tracker-status > .spinner",
+          "label": "spinnerul, o secundă și jumătate mai târziu"
+        }
+      ]
+    },
+    {
+      "name": "O parte a inelului iese în evidență",
+      "visible": true,
+      "page": "tracker.html",
+      "steps": [
+        {
+          "style": "#tracker-status > .spinner",
+          "prop": "border-top-color",
+          "not": "rgba(0, 0, 0, 0)",
+          "label": "partea colorată a spinnerului (bordura de sus)"
+        }
+      ]
+    },
+    {
+      "name": "Și în modul întunecat",
+      "page": "tracker.html",
+      "colorScheme": "dark",
+      "steps": [
+        {
+          "exists": "#tracker-status > .spinner",
+          "label": "un element cu clasa spinner în paragraful #tracker-status"
+        },
+        {
+          "attr": "#tracker-status > .spinner",
+          "name": "aria-hidden",
+          "equals": "true",
+          "label": "spinnerul"
+        },
+        {
+          "order": ["#tracker-status > .spinner", "#ships"],
+          "label": "spinnerul, apoi lista #ships"
+        },
+        {
+          "style": "#tracker-status > .spinner",
+          "prop": "border-top-left-radius",
+          "atLeast": 8,
+          "label": "colțul din stânga sus al spinnerului"
+        },
+        {
+          "style": "#tracker-status > .spinner",
+          "prop": "border-bottom-right-radius",
+          "atLeast": 8,
+          "label": "colțul din dreapta jos al spinnerului"
+        },
+        {
+          "style": "#tracker-status > .spinner",
+          "prop": "border-top-width",
+          "atLeast": 2,
+          "label": "inelul spinnerului (bordura de sus)"
+        },
+        {
+          "style": "#tracker-status > .spinner",
+          "prop": "border-bottom-width",
+          "atLeast": 2,
+          "label": "inelul spinnerului (bordura de jos)"
+        },
+        {
+          "animated": "#tracker-status > .spinner",
+          "label": "spinnerul"
+        }
+      ]
+    },
+    {
+      "name": "Cu mai puțină mișcare pe dispozitiv, stă pe loc",
+      "visible": true,
+      "page": "tracker.html",
+      "reducedMotion": true,
+      "steps": [
+        {
+          "animated": "#tracker-status > .spinner",
+          "off": true,
+          "label": "spinnerul"
+        },
+        {
+          "visible": "#tracker-status > .spinner",
+          "label": "spinnerul"
+        },
+        {
+          "size": "#tracker-status > .spinner",
+          "minWidth": 16,
+          "maxWidth": 48,
+          "minHeight": 16,
+          "maxHeight": 48,
+          "label": "spinnerul"
+        }
+      ]
+    },
+    {
+      "name": "Cu Less ales pe pagina de setări, stă pe loc",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "click": "#motion-less",
+          "label": "butonul Less"
+        },
+        {
+          "open": "tracker.html"
+        },
+        {
+          "animated": "#tracker-status > .spinner",
+          "off": true,
+          "label": "spinnerul"
+        },
+        {
+          "visible": "#tracker-status > .spinner",
+          "label": "spinnerul"
+        }
+      ]
+    }
+  ]
+}

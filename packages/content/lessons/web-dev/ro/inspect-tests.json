@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "name": "Titlul paginii principale stă chiar sub meniu",
+      "visible": true,
+      "steps": [
+        {
+          "style": "h1",
+          "prop": "margin-top",
+          "equals": "0px",
+          "label": "cel mai mare titlu"
+        }
+      ]
+    },
+    {
+      "name": "La fel și titlul listei echipajului",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "style": "h1",
+          "prop": "margin-top",
+          "equals": "0px",
+          "label": "cel mai mare titlu"
+        }
+      ]
+    }
+  ]
+}

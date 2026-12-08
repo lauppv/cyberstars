@@ -1,0 +1,79 @@
+{
+  "cases": [
+    {
+      "name": "Lista de serviciu are o linie groasă în stânga",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "style": "#duty + ol",
+          "prop": "border-left-width",
+          "atLeast": 3,
+          "label": "lista de sarcini"
+        },
+        {
+          "style": "#duty + ol",
+          "prop": "border-left-style",
+          "not": "none",
+          "label": "lista de sarcini"
+        }
+      ]
+    },
+    {
+      "name": "Nicio bordură pe celelalte părți",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "style": "#duty + ol",
+          "prop": "border-top-style",
+          "equals": "none",
+          "label": "lista de sarcini"
+        },
+        {
+          "style": "#duty + ol",
+          "prop": "border-right-style",
+          "equals": "none",
+          "label": "lista de sarcini"
+        },
+        {
+          "style": "#duty + ol",
+          "prop": "border-bottom-style",
+          "equals": "none",
+          "label": "lista de sarcini"
+        }
+      ]
+    },
+    {
+      "name": "Colțurile din dreapta sunt rotunjite, cele din stânga pătrate",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "style": "#duty + ol",
+          "prop": "border-top-right-radius",
+          "atLeast": 4,
+          "label": "lista de sarcini"
+        },
+        {
+          "style": "#duty + ol",
+          "prop": "border-bottom-right-radius",
+          "atLeast": 4,
+          "label": "lista de sarcini"
+        },
+        {
+          "style": "#duty + ol",
+          "prop": "border-top-left-radius",
+          "equals": "0px",
+          "label": "lista de sarcini"
+        },
+        {
+          "style": "#duty + ol",
+          "prop": "border-bottom-left-radius",
+          "equals": "0px",
+          "label": "lista de sarcini"
+        }
+      ]
+    }
+  ]
+}

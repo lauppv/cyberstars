@@ -1,0 +1,92 @@
+{
+  "cases": [
+    {
+      "name": "Camera de pe rampă și legenda ei sunt o singură figură",
+      "visible": true,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "text": "main figure:has(#pad-camera) > figcaption",
+          "nonEmpty": true,
+          "label": "legenda camerei de pe rampă (<figcaption> în figura ei)"
+        },
+        {
+          "playing": "#pad-camera",
+          "label": "camera de pe rampă (#pad-camera)"
+        },
+        {
+          "muted": "#pad-camera",
+          "label": "camera de pe rampă (#pad-camera)"
+        },
+        {
+          "attr": "#pad-camera",
+          "name": "controls",
+          "label": "camera de pe rampă (#pad-camera)"
+        }
+      ]
+    },
+    {
+      "name": "Poza stației, cu textul și legenda ei",
+      "visible": true,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "exists": "main img[src$=\"station.svg\"]",
+          "label": "poza stației (img/station.svg) în partea principală"
+        },
+        {
+          "loaded": "main img[src$=\"station.svg\"]",
+          "label": "poza stației"
+        },
+        {
+          "exists": "main img[src$=\"station.svg\"][alt]:not([alt=\"\"])",
+          "label": "poza stației cu un text pentru cei care n-o pot vedea (alt)"
+        },
+        {
+          "text": "main figure:has(img[src$=\"station.svg\"]) > figcaption",
+          "nonEmpty": true,
+          "label": "legenda pozei stației (<figcaption> în figura ei)"
+        },
+        {
+          "count": "main h2",
+          "atLeast": 4,
+          "label": "titlurile părților paginii de bord (<h2>)"
+        },
+        {
+          "outline": true
+        }
+      ]
+    },
+    {
+      "name": "Video-ul lansării și numărătoarea inversă merg ca înainte",
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "loaded": "#launch-video, #launch-video track, #countdown",
+          "label": "video-ul lansării, cuvintele lui și numărătoarea inversă"
+        },
+        {
+          "playing": "#launch-video",
+          "off": true,
+          "label": "video-ul lansării (#launch-video)"
+        },
+        {
+          "text": "figure:has(#launch-video) > figcaption",
+          "nonEmpty": true,
+          "label": "legenda video-ului lansării"
+        },
+        {
+          "attr": "#countdown",
+          "name": "controls",
+          "label": "numărătoarea inversă (#countdown)"
+        }
+      ]
+    }
+  ]
+}

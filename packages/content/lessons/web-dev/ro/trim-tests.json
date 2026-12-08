@@ -1,0 +1,177 @@
+{
+  "cases": [
+    {
+      "name": "Un nume făcut doar din spații nu e un nume pe tichet",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "   ",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "text": "#pass-name",
+          "equals": "No name yet",
+          "label": "numele de pe tichet când sunt scrise doar spații (#pass-name)"
+        },
+        {
+          "fill": "#passenger",
+          "text": "  Ida Moreau  ",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "text": "#pass-name",
+          "equals": "Ida Moreau",
+          "label": "numele de pe tichet (#pass-name)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Un nume făcut doar din spații nu rezervă niciun loc",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "   ",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "ida@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-102",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "notSent": true
+        },
+        {
+          "text": "#confirmation",
+          "equals": "Please write your name",
+          "label": "confirmarea (#confirmation)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Un nume adevărat cu spații în jur rezervă în continuare locul",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "  Ida Moreau ",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "ida@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-102",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "Seat booked for Ida Moreau on SL-102",
+          "label": "confirmarea (#confirmation)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Alt nume din spații, apoi unul adevărat",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "     ",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "noah@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-104",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "Please write your name",
+          "label": "confirmarea (#confirmation)"
+        },
+        {
+          "text": "#pass-name",
+          "equals": "No name yet",
+          "label": "numele de pe tichet (#pass-name)"
+        },
+        {
+          "fill": "#passenger",
+          "text": " Noah Berg",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "Seat booked for Noah Berg on SL-104",
+          "label": "confirmarea (#confirmation)"
+        },
+        {
+          "text": "#pass-name",
+          "equals": "Noah Berg",
+          "label": "numele de pe tichet (#pass-name)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

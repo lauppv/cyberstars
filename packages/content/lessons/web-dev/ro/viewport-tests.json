@@ -1,0 +1,145 @@
+{
+  "cases": [
+    {
+      "name": "Pagina principală e făcută pentru telefoane",
+      "visible": true,
+      "steps": [
+        {
+          "count": "head meta[name=\"viewport\"]",
+          "equals": 1,
+          "label": "rânduri viewport (<meta name=\"viewport\">) în <head>"
+        },
+        {
+          "exists": "head meta[name=\"viewport\"][content*=\"width=device-width\" i]",
+          "label": "un rând viewport cu width=device-width"
+        }
+      ]
+    },
+    {
+      "name": "crew.html e făcută pentru telefoane",
+      "visible": true,
+      "steps": [
+        {
+          "open": "crew.html"
+        },
+        {
+          "count": "head meta[name=\"viewport\"]",
+          "equals": 1,
+          "label": "rânduri viewport (<meta name=\"viewport\">) în <head>"
+        },
+        {
+          "exists": "head meta[name=\"viewport\"][content*=\"width=device-width\" i]",
+          "label": "un rând viewport cu width=device-width"
+        }
+      ]
+    },
+    {
+      "name": "people/vega.html e făcută pentru telefoane",
+      "visible": true,
+      "steps": [
+        {
+          "open": "people/vega.html"
+        },
+        {
+          "count": "head meta[name=\"viewport\"]",
+          "equals": 1,
+          "label": "rânduri viewport (<meta name=\"viewport\">) în <head>"
+        },
+        {
+          "exists": "head meta[name=\"viewport\"][content*=\"width=device-width\" i]",
+          "label": "un rând viewport cu width=device-width"
+        }
+      ]
+    },
+    {
+      "name": "schedule.html e făcută pentru telefoane",
+      "visible": true,
+      "steps": [
+        {
+          "open": "schedule.html"
+        },
+        {
+          "count": "head meta[name=\"viewport\"]",
+          "equals": 1,
+          "label": "rânduri viewport (<meta name=\"viewport\">) în <head>"
+        },
+        {
+          "exists": "head meta[name=\"viewport\"][content*=\"width=device-width\" i]",
+          "label": "un rând viewport cu width=device-width"
+        }
+      ]
+    },
+    {
+      "name": "boarding.html e făcută pentru telefoane",
+      "visible": true,
+      "steps": [
+        {
+          "open": "boarding.html"
+        },
+        {
+          "count": "head meta[name=\"viewport\"]",
+          "equals": 1,
+          "label": "rânduri viewport (<meta name=\"viewport\">) în <head>"
+        },
+        {
+          "exists": "head meta[name=\"viewport\"][content*=\"width=device-width\" i]",
+          "label": "un rând viewport cu width=device-width"
+        }
+      ]
+    },
+    {
+      "name": "wiki.html e făcută pentru telefoane",
+      "visible": true,
+      "steps": [
+        {
+          "open": "wiki.html"
+        },
+        {
+          "count": "head meta[name=\"viewport\"]",
+          "equals": 1,
+          "label": "rânduri viewport (<meta name=\"viewport\">) în <head>"
+        },
+        {
+          "exists": "head meta[name=\"viewport\"][content*=\"width=device-width\" i]",
+          "label": "un rând viewport cu width=device-width"
+        }
+      ]
+    },
+    {
+      "name": "wiki-greenhouse.html e făcută pentru telefoane",
+      "visible": true,
+      "steps": [
+        {
+          "open": "wiki-greenhouse.html"
+        },
+        {
+          "count": "head meta[name=\"viewport\"]",
+          "equals": 1,
+          "label": "rânduri viewport (<meta name=\"viewport\">) în <head>"
+        },
+        {
+          "exists": "head meta[name=\"viewport\"][content*=\"width=device-width\" i]",
+          "label": "un rând viewport cu width=device-width"
+        }
+      ]
+    },
+    {
+      "name": "wiki-airlock.html e făcută pentru telefoane",
+      "visible": true,
+      "steps": [
+        {
+          "open": "wiki-airlock.html"
+        },
+        {
+          "count": "head meta[name=\"viewport\"]",
+          "equals": 1,
+          "label": "rânduri viewport (<meta name=\"viewport\">) în <head>"
+        },
+        {
+          "exists": "head meta[name=\"viewport\"][content*=\"width=device-width\" i]",
+          "label": "un rând viewport cu width=device-width"
+        }
+      ]
+    }
+  ]
+}

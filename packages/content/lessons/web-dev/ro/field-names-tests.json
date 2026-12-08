@@ -1,0 +1,46 @@
+{
+  "cases": [
+    {
+      "name": "Formularul trimite numele scris",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "input#passenger",
+          "text": "Ida Moreau",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "click": "form button",
+          "label": "butonul formularului"
+        },
+        {
+          "sent": {
+            "passenger": "Ida Moreau"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Alt pasager",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "input#passenger",
+          "text": "Noah Berg",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "press": "Enter",
+          "on": "input#passenger",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "sent": {
+            "passenger": "Noah Berg"
+          }
+        }
+      ]
+    }
+  ]
+}

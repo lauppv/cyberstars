@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "name": "Notița pe margine nu mai apare",
+      "visible": true,
+      "steps": [
+        {
+          "count": "small",
+          "equals": 0,
+          "label": "notițe pe margine (<small>) pe pagină"
+        }
+      ]
+    },
+    {
+      "name": "Restul paginii apare în continuare",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "sub",
+          "label": "partea de jos (<sub>)"
+        },
+        {
+          "exists": "sup",
+          "label": "partea de sus (<sup>)"
+        },
+        {
+          "count": "h2",
+          "atLeast": 3,
+          "label": "titluri de parte (<h2>)"
+        },
+        {
+          "count": "h3",
+          "atLeast": 3,
+          "label": "titluri mai mici (<h3>)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "cases": [
+    {
+      "name": "Ocupată cât vin răspunsurile, gata când au ajuns",
+      "visible": true,
+      "page": "tracker.html",
+      "fetch": {
+        "https://cyberstars.app/api/practice/starships": {
+          "body": "[{\"id\": 1, \"name\": \"Aurora\", \"class\": \"Cargo\", \"status\": \"Docked\", \"crew\": 4}, {\"id\": 2, \"name\": \"Comet Runner\", \"class\": \"Explorer\", \"status\": \"On the way\", \"crew\": 6}, {\"id\": 3, \"name\": \"Lunar Ferry\", \"class\": \"Shuttle\", \"status\": \"Boarding\", \"crew\": 2}, {\"id\": 4, \"name\": \"Red Horizon\", \"class\": \"Cargo\", \"status\": \"Leaving\", \"crew\": 5}, {\"id\": 5, \"name\": \"Silver Gull\", \"class\": \"Explorer\", \"status\": \"Docked\", \"crew\": 7}]",
+          "delay": 800
+        },
+        "https://cyberstars.app/api/practice/crew": {
+          "body": "[{\"id\": 1, \"name\": \"Vega\", \"role\": \"Commander\"}, {\"id\": 2, \"name\": \"Orion\", \"role\": \"Pilot\"}, {\"id\": 3, \"name\": \"Lyra\", \"role\": \"Engineer\"}, {\"id\": 4, \"name\": \"Altair\", \"role\": \"Doctor\"}, {\"id\": 5, \"name\": \"Nova\", \"role\": \"Navigator\"}, {\"id\": 6, \"name\": \"Rigel\", \"role\": \"Scientist\"}]",
+          "delay": 800
+        }
+      },
+      "steps": [
+        {
+          "attr": "#ships",
+          "name": "aria-busy",
+          "equals": "true",
+          "label": "lista #ships"
+        },
+        {
+          "visible": "#ships > li.skeleton",
+          "label": "primul card schelet"
+        },
+        {
+          "text": "#tracker-status",
+          "label": "paragraful #tracker-status",
+          "contains": "Loading"
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "attr": "#ships",
+          "name": "aria-busy",
+          "equals": "false",
+          "label": "lista #ships"
+        },
+        {
+          "hidden": "#ships > li.skeleton",
+          "label": "cardurile schelet"
+        },
+        {
+          "count": "#ships > li.ship",
+          "equals": 5,
+          "label": "cardurile de nave"
+        },
+        {
+          "visible": "#ships > li.ship",
+          "label": "primul card de navă"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Fiecare încărcare face lista din nou ocupată până îi ajung răspunsurile",
+      "visible": true,
+      "page": "tracker.html",
+      "fetch": {
+        "https://cyberstars.app/api/practice/starships": {
+          "body": "[{\"id\": 1, \"name\": \"Aurora\", \"class\": \"Cargo\", \"status\": \"Docked\", \"crew\": 4}, {\"id\": 2, \"name\": \"Comet Runner\", \"class\": \"Explorer\", \"status\": \"On the way\", \"crew\": 6}, {\"id\": 3, \"name\": \"Lunar Ferry\", \"class\": \"Shuttle\", \"status\": \"Boarding\", \"crew\": 2}, {\"id\": 4, \"name\": \"Red Horizon\", \"class\": \"Cargo\", \"status\": \"Leaving\", \"crew\": 5}, {\"id\": 5, \"name\": \"Silver Gull\", \"class\": \"Explorer\", \"status\": \"Docked\", \"crew\": 7}]",
+          "delay": 1500
+        },
+        "https://cyberstars.app/api/practice/crew": {
+          "body": "[{\"id\": 1, \"name\": \"Vega\", \"role\": \"Commander\"}, {\"id\": 2, \"name\": \"Orion\", \"role\": \"Pilot\"}, {\"id\": 3, \"name\": \"Lyra\", \"role\": \"Engineer\"}, {\"id\": 4, \"name\": \"Altair\", \"role\": \"Doctor\"}, {\"id\": 5, \"name\": \"Nova\", \"role\": \"Navigator\"}, {\"id\": 6, \"name\": \"Rigel\", \"role\": \"Scientist\"}]",
+          "delay": 1500
+        }
+      },
+      "files": {
+        "menu.js": "document.addEventListener(\"DOMContentLoaded\", () => {\ndocument.querySelector(\"h1\").addEventListener(\"click\", () => loadShips());\n});\n"
+      },
+      "steps": [
+        {
+          "wait": 2500
+        },
+        {
+          "attr": "#ships",
+          "name": "aria-busy",
+          "equals": "false",
+          "label": "lista #ships, după prima încărcare"
+        },
+        {
+          "click": "h1",
+          "label": "titlul, care în testul ăsta apelează din nou loadShips"
+        },
+        {
+          "attr": "#ships",
+          "name": "aria-busy",
+          "equals": "true",
+          "label": "lista #ships, cât loadShips încarcă din nou"
+        },
+        {
+          "wait": 2500
+        },
+        {
+          "attr": "#ships",
+          "name": "aria-busy",
+          "equals": "false",
+          "label": "lista #ships, după a doua încărcare"
+        }
+      ]
+    },
+    {
+      "name": "Răspunsuri rapide",
+      "page": "tracker.html",
+      "fetch": {
+        "https://cyberstars.app/api/practice/starships": {
+          "body": "[{\"id\": 1, \"name\": \"Aurora\", \"class\": \"Cargo\", \"status\": \"Docked\", \"crew\": 4}, {\"id\": 2, \"name\": \"Comet Runner\", \"class\": \"Explorer\", \"status\": \"On the way\", \"crew\": 6}, {\"id\": 3, \"name\": \"Lunar Ferry\", \"class\": \"Shuttle\", \"status\": \"Boarding\", \"crew\": 2}, {\"id\": 4, \"name\": \"Red Horizon\", \"class\": \"Cargo\", \"status\": \"Leaving\", \"crew\": 5}, {\"id\": 5, \"name\": \"Silver Gull\", \"class\": \"Explorer\", \"status\": \"Docked\", \"crew\": 7}]"
+        },
+        "https://cyberstars.app/api/practice/crew": {
+          "body": "[{\"id\": 1, \"name\": \"Vega\", \"role\": \"Commander\"}, {\"id\": 2, \"name\": \"Orion\", \"role\": \"Pilot\"}, {\"id\": 3, \"name\": \"Lyra\", \"role\": \"Engineer\"}, {\"id\": 4, \"name\": \"Altair\", \"role\": \"Doctor\"}, {\"id\": 5, \"name\": \"Nova\", \"role\": \"Navigator\"}, {\"id\": 6, \"name\": \"Rigel\", \"role\": \"Scientist\"}]"
+        }
+      },
+      "steps": [
+        {
+          "attr": "#ships",
+          "name": "aria-busy",
+          "equals": "false",
+          "label": "lista #ships"
+        },
+        {
+          "hidden": "#ships > li.skeleton",
+          "label": "cardurile schelet"
+        },
+        {
+          "count": "#ships > li.ship",
+          "equals": 5,
+          "label": "cardurile de nave"
+        }
+      ]
+    }
+  ]
+}

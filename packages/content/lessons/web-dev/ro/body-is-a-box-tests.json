@@ -1,0 +1,54 @@
+{
+  "cases": [
+    {
+      "name": "Pe un ecran lat, body are cel mult 960 de pixeli lățime",
+      "visible": true,
+      "width": 1600,
+      "steps": [
+        {
+          "size": "body",
+          "maxWidth": 960,
+          "label": "body"
+        }
+      ]
+    },
+    {
+      "name": "Stă la mijlocul ferestrei",
+      "visible": true,
+      "width": 1600,
+      "steps": [
+        {
+          "centered": "body",
+          "label": "body"
+        }
+      ]
+    },
+    {
+      "name": "Nimic nu alunecă într-o parte pe telefon",
+      "visible": true,
+      "width": 320,
+      "steps": [
+        {
+          "fits": true
+        }
+      ]
+    },
+    {
+      "name": "Și lista echipajului stă în coloană",
+      "visible": true,
+      "width": 1600,
+      "page": "crew.html",
+      "steps": [
+        {
+          "size": "body",
+          "maxWidth": 960,
+          "label": "body"
+        },
+        {
+          "centered": "body",
+          "label": "body"
+        }
+      ]
+    }
+  ]
+}

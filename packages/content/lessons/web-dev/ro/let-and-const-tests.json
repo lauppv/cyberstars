@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "Consola arată minutele pe orbită",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "Minutes per orbit: 92"
+        }
+      ]
+    },
+    {
+      "name": "Consola arată echipajul de la bord",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "Crew on board: 4"
+        }
+      ]
+    }
+  ]
+}

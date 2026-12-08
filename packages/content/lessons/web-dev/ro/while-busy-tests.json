@@ -1,0 +1,84 @@
+{
+  "cases": [
+    {
+      "name": "Cât lista e ocupată, scheletele apar",
+      "visible": true,
+      "page": "tracker.html",
+      "steps": [
+        {
+          "attr": "#ships",
+          "name": "aria-busy",
+          "equals": "true",
+          "label": "lista #ships"
+        },
+        {
+          "visible": "#ships > li.skeleton",
+          "label": "primul card schelet"
+        },
+        {
+          "visible": "#ships > li.skeleton:nth-child(3)",
+          "label": "al treilea card schelet"
+        }
+      ]
+    },
+    {
+      "name": "Când lista nu mai e ocupată, scheletele pleacă, iar cardurile rămân",
+      "visible": true,
+      "page": "tracker.html",
+      "files": {
+        "menu.js": "const list = document.querySelector(\"#ships\");\nlist.append(document.querySelector(\"#ship-template\").content.cloneNode(true));\nlist.setAttribute(\"aria-busy\", \"false\");\n"
+      },
+      "steps": [
+        {
+          "attr": "#ships",
+          "name": "aria-busy",
+          "equals": "false",
+          "label": "lista #ships, după ce un script a spus că e încărcată"
+        },
+        {
+          "hidden": "#ships > li.skeleton",
+          "label": "cardurile schelet"
+        },
+        {
+          "visible": "#ships > li.ship",
+          "label": "cardul de navă adăugat de script"
+        },
+        {
+          "visible": "#ships > li.ship .ship-name",
+          "label": "numele de pe cardul navei"
+        }
+      ]
+    },
+    {
+      "name": "Un card poate veni cât e încă ocupată",
+      "page": "tracker.html",
+      "files": {
+        "menu.js": "const list = document.querySelector(\"#ships\");\nlist.append(document.querySelector(\"#ship-template\").content.cloneNode(true));\nlist.setAttribute(\"aria-busy\", \"true\");\n"
+      },
+      "steps": [
+        {
+          "visible": "#ships > li.skeleton",
+          "label": "primul card schelet"
+        },
+        {
+          "visible": "#ships > li.ship",
+          "label": "cardul de navă adăugat de script"
+        }
+      ]
+    },
+    {
+      "name": "Scheletele pleacă și în modul întunecat",
+      "page": "tracker.html",
+      "colorScheme": "dark",
+      "files": {
+        "menu.js": "const list = document.querySelector(\"#ships\");\nlist.append(document.querySelector(\"#ship-template\").content.cloneNode(true));\nlist.setAttribute(\"aria-busy\", \"false\");\n"
+      },
+      "steps": [
+        {
+          "hidden": "#ships > li.skeleton",
+          "label": "cardurile schelet"
+        }
+      ]
+    }
+  ]
+}

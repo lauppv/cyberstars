@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "name": "Celulele tabelului zborurilor își împart bordurile",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "style": "#flights",
+          "prop": "border-collapse",
+          "equals": "collapse",
+          "label": "tabelul zborurilor"
+        }
+      ]
+    },
+    {
+      "name": "Fiecare celulă are o linie jos",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "style": "#flights td, #flights th",
+          "prop": "border-bottom-style",
+          "every": true,
+          "not": "none",
+          "label": "fiecare celulă din #flights"
+        }
+      ]
+    }
+  ]
+}

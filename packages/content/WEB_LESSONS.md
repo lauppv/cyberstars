@@ -79,6 +79,15 @@ Bad (`web-dev/if-else.md`): "the first flight", "the boarding paragraph", "whate
 
 The first part teaches HTML and CSS only. JavaScript starts in the second part, once the student is at home with a page (decided 2026-11-09).
 
+## 10. The Romanian version
+
+Every lesson has a Romanian twin in `lessons/web-dev/ro/`: `<slug>.md` and `<slug>-tests.json`, and its title in `curriculum-ro.ts` (`lessonTitlesRo`, and `partTitlesRo` for a new part).
+
+- Translate the lesson's text, the tests' `name`, `label`, `fromLabel` and `inLabel` (said after „decât” and „în”: `celelalte paragrafe`, `cutia cu carduri (.stats)`), and the title. Everything else of the tests stays exactly as in English: the checker grades the Romanian tests with the English solution.
+- The station site stays in English: its pages, ids, classes, the texts a mission asks for (in backticks), `-code.md`, the solution and the practice API.
+- The examples' own code may speak Romanian (`const elevi = ["Ana", "Mihai"]`), but never with diacritics: no ă, â, î, ș, ț in a code block or in inline code. The prose keeps its diacritics.
+- Keep the same words as the other lessons: card, căsuță, etichetă, panou, șablon, cititor de ecran, regiune live, „Strică-l intenționat”, „Misiune:”, „**Ce vei vedea**:”.
+
 ## Checklist
 
 Before a lesson goes for review, every answer is yes:

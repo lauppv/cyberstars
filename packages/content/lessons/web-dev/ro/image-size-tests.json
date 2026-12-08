@@ -1,0 +1,38 @@
+{
+  "cases": [
+    {
+      "name": "Poza stației are un width și un height",
+      "visible": true,
+      "steps": [
+        {
+          "attr": "img[src=\"img/station.svg\"]",
+          "name": "width",
+          "label": "poza stației"
+        },
+        {
+          "attr": "img[src=\"img/station.svg\"]",
+          "name": "height",
+          "label": "poza stației"
+        }
+      ]
+    },
+    {
+      "name": "Apare cu 240 de pixeli lățime, cu forma ei",
+      "visible": true,
+      "steps": [
+        {
+          "size": "img[src=\"img/station.svg\"]",
+          "minWidth": 239,
+          "maxWidth": 241,
+          "label": "poza stației"
+        },
+        {
+          "size": "img[src=\"img/station.svg\"]",
+          "minHeight": 149,
+          "maxHeight": 151,
+          "label": "poza stației"
+        }
+      ]
+    }
+  ]
+}

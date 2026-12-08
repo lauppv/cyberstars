@@ -1,0 +1,54 @@
+{
+  "cases": [
+    {
+      "name": "Fundalul paginii e albastru de noapte",
+      "visible": true,
+      "steps": [
+        {
+          "style": "body",
+          "prop": "background-color",
+          "equals": "rgb(11, 29, 58)",
+          "label": "pagina (<body>)"
+        }
+      ]
+    },
+    {
+      "name": "Textul paginii e deschis, pus pe body",
+      "visible": true,
+      "steps": [
+        {
+          "style": "body",
+          "prop": "color",
+          "equals": "rgb(240, 244, 255)",
+          "label": "pagina (<body>)"
+        }
+      ]
+    },
+    {
+      "name": "Paragrafele sunt deschise",
+      "visible": true,
+      "steps": [
+        {
+          "style": "p:not(.warning):not(.address)",
+          "prop": "color",
+          "every": true,
+          "equals": "rgb(240, 244, 255)",
+          "label": "orice paragraf care nu e avertisment sau adresa"
+        }
+      ]
+    },
+    {
+      "name": "Avertismentele stau pe o bandă a lor",
+      "visible": true,
+      "steps": [
+        {
+          "differs": ".warning",
+          "from": "p:not(.warning)",
+          "props": ["background-color"],
+          "fromLabel": "celelalte paragrafe",
+          "label": "avertismentele"
+        }
+      ]
+    }
+  ]
+}

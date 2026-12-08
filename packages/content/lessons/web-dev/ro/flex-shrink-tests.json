@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "name": "Pe un telefon, numele rămâne pe un singur rând",
+      "visible": true,
+      "width": 375,
+      "steps": [
+        {
+          "size": ".site-name",
+          "maxHeight": 40,
+          "label": "numele stației"
+        },
+        {
+          "layout": ".site-name, header nav",
+          "arrange": "row",
+          "label": "numele stației și meniul principal"
+        },
+        {
+          "fits": true
+        }
+      ]
+    },
+    {
+      "name": "Și pe o pagină din wiki",
+      "visible": true,
+      "page": "wiki-airlock.html",
+      "width": 375,
+      "steps": [
+        {
+          "size": ".site-name",
+          "maxHeight": 40,
+          "label": "numele stației"
+        },
+        {
+          "layout": ".site-name, header nav",
+          "arrange": "row",
+          "label": "numele stației și meniul principal"
+        },
+        {
+          "fits": true
+        }
+      ]
+    },
+    {
+      "name": "Pe un calculator, headerul ca înainte",
+      "visible": true,
+      "steps": [
+        {
+          "layout": ".site-name, header nav",
+          "arrange": "row",
+          "gap": 24,
+          "label": "numele stației și meniul principal"
+        },
+        {
+          "size": ".site-name",
+          "maxHeight": 40,
+          "label": "numele stației"
+        }
+      ]
+    },
+    {
+      "name": "Pe un telefon foarte mic",
+      "page": "people/vega.html",
+      "width": 320,
+      "steps": [
+        {
+          "size": ".site-name",
+          "maxHeight": 40,
+          "label": "numele stației"
+        },
+        {
+          "layout": ".site-name, header nav",
+          "arrange": "row",
+          "label": "numele stației și meniul principal"
+        },
+        {
+          "fits": true
+        }
+      ]
+    }
+  ]
+}

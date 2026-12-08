@@ -1,0 +1,164 @@
+{
+  "cases": [
+    {
+      "name": "Un email de la stație spune crew",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "text": "#pass-role",
+          "equals": "guest",
+          "label": "rândul Traveling as de pe tichet la început (#pass-role)"
+        },
+        {
+          "fill": "#email",
+          "text": "mara@station.example",
+          "label": "căsuța pentru email"
+        },
+        {
+          "text": "#pass-role",
+          "equals": "crew",
+          "label": "rândul Traveling as de pe tichet (#pass-role)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Orice alt email spune guest",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#email",
+          "text": "ida@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "text": "#pass-role",
+          "equals": "guest",
+          "label": "rândul Traveling as de pe tichet (#pass-role)"
+        },
+        {
+          "fill": "#email",
+          "text": "tomas@station.example",
+          "label": "căsuța pentru email"
+        },
+        {
+          "text": "#pass-role",
+          "equals": "crew",
+          "label": "rândul Traveling as de pe tichet (#pass-role)"
+        },
+        {
+          "fill": "#email",
+          "text": "tomas@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "text": "#pass-role",
+          "equals": "guest",
+          "label": "rândul Traveling as de pe tichet după ce emailul se schimbă (#pass-role)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Numele și rezervarea merg în continuare",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Ida Moreau",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "ida@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-103",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "Seat booked for Ida Moreau on SL-103",
+          "label": "confirmarea (#confirmation)"
+        },
+        {
+          "fill": "#passenger",
+          "text": "   ",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "text": "#pass-name",
+          "equals": "No name yet",
+          "label": "numele de pe tichet (#pass-name)"
+        }
+      ]
+    },
+    {
+      "name": "Emailuri care doar seamănă cu cele de la stație",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#email",
+          "text": "ines@station.example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "text": "#pass-role",
+          "equals": "guest",
+          "label": "rândul Traveling as de pe tichet (#pass-role)"
+        },
+        {
+          "fill": "#email",
+          "text": "station.example@mail.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "text": "#pass-role",
+          "equals": "guest",
+          "label": "rândul Traveling as de pe tichet (#pass-role)"
+        },
+        {
+          "fill": "#email",
+          "text": "ines@mystation.example",
+          "label": "căsuța pentru email"
+        },
+        {
+          "text": "#pass-role",
+          "equals": "guest",
+          "label": "rândul Traveling as de pe tichet (#pass-role)"
+        },
+        {
+          "fill": "#email",
+          "text": "kenji.arano@station.example",
+          "label": "căsuța pentru email"
+        },
+        {
+          "text": "#pass-role",
+          "equals": "crew",
+          "label": "rândul Traveling as de pe tichet (#pass-role)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

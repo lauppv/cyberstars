@@ -1,0 +1,112 @@
+{
+  "cases": [
+    {
+      "name": "boarding.html e o pagină întreagă a site-ului",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "doctype": true
+        },
+        {
+          "exists": "html[lang|=\"en\" i]",
+          "label": "tag-ul <html> cu lang pus pe engleză"
+        },
+        {
+          "attr": "head meta[charset]",
+          "name": "charset",
+          "equals": "UTF-8",
+          "ignoreCase": true,
+          "label": "un tag <meta> în <head>"
+        },
+        {
+          "text": "head > title",
+          "nonEmpty": true,
+          "label": "un <title> în <head>"
+        },
+        {
+          "text": "h1",
+          "nonEmpty": true,
+          "label": "cel mai mare titlu"
+        },
+        {
+          "style": "body",
+          "prop": "background-color",
+          "equals": "rgb(11, 29, 58)",
+          "label": "pagina (<body>)"
+        }
+      ]
+    },
+    {
+      "name": "O căsuță pentru nume, gata de scris",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "exists": "input#passenger:is(:not([type]), [type=\"text\" i])",
+          "label": "o căsuță de scris (<input>) cu id-ul passenger"
+        },
+        {
+          "fill": "input#passenger",
+          "text": "Ida Moreau",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "value": "input#passenger",
+          "equals": "Ida Moreau",
+          "label": "căsuța pentru nume"
+        }
+      ]
+    },
+    {
+      "name": "Fiecare meniu duce la pagina de îmbarcare și înapoi",
+      "visible": true,
+      "steps": [
+        {
+          "click": "nav a[href$=\"boarding.html\"]",
+          "label": "linkul din meniu spre pagina de îmbarcare"
+        },
+        {
+          "at": "boarding.html"
+        },
+        {
+          "open": "crew.html"
+        },
+        {
+          "click": "nav a[href$=\"boarding.html\"]",
+          "label": "linkul din meniu spre pagina de îmbarcare"
+        },
+        {
+          "at": "boarding.html"
+        },
+        {
+          "open": "people/vega.html"
+        },
+        {
+          "click": "nav a[href$=\"boarding.html\"]",
+          "label": "linkul din meniu spre pagina de îmbarcare"
+        },
+        {
+          "at": "boarding.html"
+        },
+        {
+          "open": "schedule.html"
+        },
+        {
+          "click": "nav a[href$=\"boarding.html\"]",
+          "label": "linkul din meniu spre pagina de îmbarcare"
+        },
+        {
+          "at": "boarding.html"
+        },
+        {
+          "click": "nav a[href$=\"schedule.html\"]",
+          "label": "linkul din meniu spre orar"
+        },
+        {
+          "at": "schedule.html"
+        }
+      ]
+    }
+  ]
+}

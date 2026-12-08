@@ -1,0 +1,27 @@
+{
+  "cases": [
+    {
+      "name": "Un rând se luminează sub mouse",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "style": "#flights tbody tr:nth-child(2)",
+          "prop": "background-color",
+          "equals": "rgba(0, 0, 0, 0)",
+          "label": "al doilea zbor, înainte să fie mouse-ul pe el"
+        },
+        {
+          "hover": "#flights tbody tr:nth-child(2)",
+          "label": "al doilea zbor"
+        },
+        {
+          "style": "#flights tbody tr:nth-child(2)",
+          "prop": "background-color",
+          "not": "rgba(0, 0, 0, 0)",
+          "label": "al doilea zbor, cu mouse-ul pe el"
+        }
+      ]
+    }
+  ]
+}

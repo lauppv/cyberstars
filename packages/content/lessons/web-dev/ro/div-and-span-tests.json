@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "name": "O cutie ține cel puțin patru carduri",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "exists": "div#cards",
+          "label": "o cutie (<div id=\"cards\">)"
+        },
+        {
+          "count": "div#cards > div.card",
+          "atLeast": 4,
+          "label": "carduri (<div class=\"card\">) în cutie"
+        }
+      ]
+    },
+    {
+      "name": "Fiecare card are un nume și o meserie",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "count": "#cards > .card:has(> h3 + p:not(:empty))",
+          "atLeast": 4,
+          "label": "carduri cu un nume (<h3>) și un paragraf sub el"
+        }
+      ]
+    }
+  ]
+}

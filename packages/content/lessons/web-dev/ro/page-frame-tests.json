@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "name": "Pagina începe cu <!DOCTYPE html>",
+      "visible": true,
+      "steps": [
+        {
+          "doctype": true
+        }
+      ]
+    },
+    {
+      "name": "Titlul și paragrafele sunt în body",
+      "visible": true,
+      "steps": [
+        {
+          "text": "body > h1",
+          "nonEmpty": true,
+          "label": "cel mai mare titlu (<h1>) în <body>"
+        },
+        {
+          "count": "h1 ~ p:not(:empty)",
+          "atLeast": 2,
+          "label": "paragrafe (<p>) cu cuvinte, sub titlu"
+        }
+      ]
+    }
+  ]
+}

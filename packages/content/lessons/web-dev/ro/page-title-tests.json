@@ -1,0 +1,15 @@
+{
+  "cases": [
+    {
+      "name": "Tab-ul are un nume",
+      "visible": true,
+      "steps": [
+        {
+          "text": "head > title",
+          "nonEmpty": true,
+          "label": "un <title> în <head>"
+        }
+      ]
+    }
+  ]
+}

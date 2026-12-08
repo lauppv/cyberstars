@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "name": "Linkurile meniului de pe pagina principală sunt centrate",
+      "visible": true,
+      "steps": [
+        {
+          "centered": "nav a",
+          "label": "linkurile meniului"
+        }
+      ]
+    },
+    {
+      "name": "Linkurile meniului de pe lista echipajului sunt centrate",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "centered": "nav a",
+          "label": "linkurile meniului"
+        }
+      ]
+    }
+  ]
+}

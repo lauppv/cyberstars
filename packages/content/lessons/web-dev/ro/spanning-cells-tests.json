@@ -1,0 +1,52 @@
+{
+  "cases": [
+    {
+      "name": "Nota din subsol se întinde peste cele patru coloane",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "fills": "#flights > tfoot td",
+          "label": "nota din subsol"
+        }
+      ]
+    },
+    {
+      "name": "O parte Docking Bays are tabelul ei",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "exists": "h2 + table#bays",
+          "label": "un tabel cu id-ul bays imediat sub titlul unei părți"
+        },
+        {
+          "count": "#bays th",
+          "atLeast": 3,
+          "label": "celule de antet în #bays"
+        },
+        {
+          "count": "#bays tbody tr",
+          "atLeast": 3,
+          "label": "rânduri cu nave în #bays"
+        }
+      ]
+    },
+    {
+      "name": "Celula pentru Bay 1 se întinde peste cele două nave ale lui",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "exists": "#bays td[rowspan=\"2\"]",
+          "label": "o celulă din #bays întinsă peste două rânduri"
+        },
+        {
+          "count": "#bays tbody tr:has(> td[rowspan=\"2\"]) + tr > td",
+          "equals": 2,
+          "label": "celule în rândul de sub celula întinsă, care ocupă unul dintre locurile lui"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "cases": [
+    {
+      "name": "Tabelul are un caption, ca titlu",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "text": "#flights > caption:first-child",
+          "nonEmpty": true,
+          "label": "un caption, primul în tabel"
+        }
+      ]
+    },
+    {
+      "name": "Etichetele, zborurile și o notă stau în secțiunile lor",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "count": "#flights > thead > tr > th",
+          "equals": 4,
+          "label": "celule de antet în <thead>"
+        },
+        {
+          "count": "#flights > tbody > tr",
+          "equals": 5,
+          "label": "zboruri în <tbody>"
+        },
+        {
+          "text": "#flights > tfoot td",
+          "nonEmpty": true,
+          "label": "o notă în <tfoot>"
+        }
+      ]
+    }
+  ]
+}

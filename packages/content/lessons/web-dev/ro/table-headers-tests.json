@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "name": "Primul rând etichetează cele patru coloane",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "count": "#flights tr:first-child > th[scope=\"col\"]",
+          "equals": 4,
+          "label": "antete de coloană (<th scope=\"col\">) în primul rând"
+        },
+        {
+          "text": "#flights tr:first-child > th:first-child",
+          "equals": "Flight",
+          "label": "primul antet"
+        },
+        {
+          "text": "#flights tr:first-child > th:last-child",
+          "equals": "Status",
+          "label": "ultimul antet"
+        }
+      ]
+    }
+  ]
+}

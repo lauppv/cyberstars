@@ -1,0 +1,66 @@
+{
+  "cases": [
+    {
+      "name": "Fiecare meserie are fundalul ei",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "differs": ".role",
+          "from": ".card",
+          "props": ["background-color"],
+          "fromLabel": "cardul său",
+          "label": "orice meserie"
+        }
+      ]
+    },
+    {
+      "name": "Fiecare meserie are spațiu pe laterale și colțuri rotunjite",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "style": ".role",
+          "prop": "padding-left",
+          "every": true,
+          "atLeast": 4,
+          "label": "orice meserie"
+        },
+        {
+          "style": ".role",
+          "prop": "padding-right",
+          "every": true,
+          "atLeast": 4,
+          "label": "orice meserie"
+        },
+        {
+          "style": ".role",
+          "prop": "border-top-left-radius",
+          "every": true,
+          "atLeast": 4,
+          "label": "orice meserie"
+        }
+      ]
+    },
+    {
+      "name": "Fiecare meserie rămâne pe rândul ei și se citește ușor",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "style": ".role",
+          "prop": "display",
+          "every": true,
+          "not": "block",
+          "label": "orice meserie"
+        },
+        {
+          "contrast": ".role",
+          "atLeast": 4.5,
+          "every": true,
+          "label": "orice meserie"
+        }
+      ]
+    }
+  ]
+}

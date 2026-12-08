@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "name": "Orice card are fundalul lui",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "differs": ".card",
+          "from": "body",
+          "props": ["background-color"],
+          "fromLabel": "pagina",
+          "label": "orice card"
+        }
+      ]
+    },
+    {
+      "name": "Orice card are spațiu în el",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "style": ".card",
+          "prop": "padding-top",
+          "every": true,
+          "atLeast": 12,
+          "label": "orice card"
+        },
+        {
+          "style": ".card",
+          "prop": "padding-right",
+          "every": true,
+          "atLeast": 12,
+          "label": "orice card"
+        },
+        {
+          "style": ".card",
+          "prop": "padding-bottom",
+          "every": true,
+          "atLeast": 12,
+          "label": "orice card"
+        },
+        {
+          "style": ".card",
+          "prop": "padding-left",
+          "every": true,
+          "atLeast": 12,
+          "label": "orice card"
+        }
+      ]
+    }
+  ]
+}

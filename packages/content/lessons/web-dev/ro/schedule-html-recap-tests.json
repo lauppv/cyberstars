@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {
+      "name": "Fiecare rând de zbor își numește celulele",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "count": "#flights > tbody > tr:has(> td.code:first-child + td.destination + td.departs + td.status)",
+          "equals": 5,
+          "label": "rânduri de zbor cu celulele code, destination, departs și status"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "name": "Cel mai mare titlu e centrat",
+      "visible": true,
+      "steps": [
+        {
+          "style": "h1",
+          "prop": "text-align",
+          "equals": "center",
+          "label": "cel mai mare titlu"
+        }
+      ]
+    },
+    {
+      "name": "Linkurile de salt sunt centrate",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "p.jumps:has(a[href=\"#today\"])",
+          "label": "paragraful cu linkurile de salt (<p class=\"jumps\">)"
+        },
+        {
+          "style": "p.jumps",
+          "prop": "text-align",
+          "equals": "center",
+          "label": "paragraful cu linkurile de salt"
+        }
+      ]
+    }
+  ]
+}

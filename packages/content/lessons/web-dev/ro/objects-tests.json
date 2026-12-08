@@ -1,0 +1,17 @@
+{
+  "cases": [
+    {
+      "name": "Consola arată următorul zbor",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "logged": "Next flight: SL-102 to Mars Relay at 09:45"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}
