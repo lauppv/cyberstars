@@ -54,10 +54,15 @@ function useMidnight() {
   }, [day]);
 }
 
-// The line between two days of the conversation
+// The line between two days of the conversation; a screen reader hears it as
+// a divider with the day, not as part of a message
 function DayLine({ label }: { label: string }) {
   return (
-    <div className="flex items-center gap-3 mt-4 mb-3 first:mt-0 text-[11px] font-medium text-[var(--text3)]">
+    <div
+      role="separator"
+      aria-label={label}
+      className="flex items-center gap-3 mt-4 mb-3 first:mt-0 text-[11px] font-medium text-[var(--text3)]"
+    >
       <span aria-hidden className="flex-1 h-px bg-[var(--border)]" />
       <span>{label}</span>
       <span aria-hidden className="flex-1 h-px bg-[var(--border)]" />

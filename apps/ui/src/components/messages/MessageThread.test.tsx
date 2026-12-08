@@ -723,6 +723,16 @@ describe('MessageThread days and groups (#507)', () => {
     expect(screen.getByText('Yesterday')).toBeInTheDocument();
   });
 
+  it('marks the day line as a divider for screen readers', async () => {
+    h.service.getHistory.mockResolvedValueOnce({
+      messages: [msg({ id: 1, content: 'hi', createdAt: at(16, 9) })],
+      hasMore: false,
+    });
+    renderThread();
+    await screen.findByText('hi');
+    expect(screen.getByRole('separator', { name: 'Yesterday' })).toBeInTheDocument();
+  });
+
   it('says the day in Romanian on a Romanian page', async () => {
     await i18next.changeLanguage('ro');
     try {
