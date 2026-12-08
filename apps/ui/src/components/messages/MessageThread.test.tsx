@@ -2,9 +2,12 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act, render, screen, fireEvent, waitFor } from '@testing-library/react';
 import i18next from 'i18next';
 import type { ConversationDTO, MessageDTO } from '@cyberstars/shared/messages';
+import type { UserSocketFrame } from '@cyberstars/shared/notifications';
 import { ApiClientError } from '../../services/apiClient';
 
 const h = vi.hoisted(() => ({
+  // The thread's live frame handler, to push frames as the socket would
+  onFrame: null as null | ((frame: UserSocketFrame) => void),
   service: {
     getHistory: vi.fn(),
     sendMessage: vi.fn(),
@@ -14,6 +17,7 @@ const h = vi.hoisted(() => ({
     toggleReaction: vi.fn(),
     reportMessage: vi.fn(),
     deleteConversation: vi.fn(),
+    sendTyping: vi.fn(),
   },
   blocks: { block: vi.fn() },
   // Stable, as the real context's are: new ones each render would reload the history
@@ -30,7 +34,11 @@ vi.mock('../../services/blocksService', () => h.blocks);
 vi.mock('../../context/MessagesContext', () => ({
   useMessages: () => h.messages,
 }));
-vi.mock('../../context/UserSocketContext', () => ({ useUserSocketFrames: () => {} }));
+vi.mock('../../context/UserSocketContext', () => ({
+  useUserSocketFrames: (fn: (frame: UserSocketFrame) => void) => {
+    h.onFrame = fn;
+  },
+}));
 vi.mock('../ui/UserLink', () => ({
   UserLink: ({ children }: { children: React.ReactNode }) => <span>{children}</span>,
 }));
@@ -79,6 +87,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   h.service.getHistory.mockResolvedValue({ messages: [msg()], hasMore: false });
   h.service.markRead.mockResolvedValue({ ok: true });
+  h.service.sendTyping.mockResolvedValue(undefined);
 });
 
 describe('MessageThread failures', () => {
@@ -604,5 +613,89 @@ describe('MessageThread reading place (#615)', () => {
     fireEvent.click(screen.getByText('😎'));
     expect(await screen.findByRole('button', { pressed: false })).toBeInTheDocument();
     expect(scroll.top()).toBe(600);
+  });
+});
+
+describe('MessageThread typing (#506)', () => {
+  const typingFrame = (userId: number, conversationId = 10): UserSocketFrame => ({
+    channel: 'dm',
+    type: 'typing',
+    payload: { conversationId, userId },
+  });
+
+  it('tells the other side once while the student keeps typing, and again after a send', async () => {
+    h.service.sendMessage.mockResolvedValue({ message: msg({ id: 101, content: 'hey' }) });
+    renderThread();
+    await screen.findByText('salut');
+
+    fireEvent.change(box(), { target: { value: 'h' } });
+    fireEvent.change(box(), { target: { value: 'he' } });
+    fireEvent.change(box(), { target: { value: 'hey' } });
+    expect(h.service.sendTyping).toHaveBeenCalledTimes(1);
+    expect(h.service.sendTyping).toHaveBeenCalledWith(10);
+
+    fireEvent.keyDown(box(), { key: 'Enter' });
+    await screen.findByText('hey');
+    fireEvent.change(box(), { target: { value: 'a' } });
+    expect(h.service.sendTyping).toHaveBeenCalledTimes(2);
+  });
+
+  it('sends nothing for a box emptied or only spaces', async () => {
+    renderThread();
+    await screen.findByText('salut');
+    fireEvent.change(box(), { target: { value: '   ' } });
+    expect(h.service.sendTyping).not.toHaveBeenCalled();
+  });
+
+  it('shows the other person typing until their message comes', async () => {
+    renderThread();
+    await screen.findByText('salut');
+
+    act(() => h.onFrame!(typingFrame(2)));
+    expect(screen.getByRole('status')).toHaveTextContent('Ben is typing…');
+
+    act(() =>
+      h.onFrame!({
+        channel: 'dm',
+        type: 'message',
+        payload: msg({ id: 102, senderId: 2, content: 'gata' }),
+      }),
+    );
+    expect(await screen.findByText('gata')).toBeInTheDocument();
+    expect(screen.queryByText('Ben is typing…')).toBeNull();
+  });
+
+  it('hides it a few seconds after the last signal', async () => {
+    renderThread();
+    await screen.findByText('salut');
+    vi.useFakeTimers();
+    try {
+      act(() => h.onFrame!(typingFrame(2)));
+      expect(screen.getByText('Ben is typing…')).toBeInTheDocument();
+      act(() => vi.advanceTimersByTime(5000));
+      expect(screen.queryByText('Ben is typing…')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('ignores its own echo and another conversation', async () => {
+    renderThread();
+    await screen.findByText('salut');
+    act(() => h.onFrame!(typingFrame(1)));
+    act(() => h.onFrame!(typingFrame(2, 11)));
+    expect(screen.queryByText(/is typing/)).toBeNull();
+  });
+
+  it('says it in Romanian on a Romanian page', async () => {
+    await i18next.changeLanguage('ro');
+    try {
+      renderThread();
+      await screen.findByText('salut');
+      act(() => h.onFrame!(typingFrame(2)));
+      expect(screen.getByText('Ben scrie…')).toBeInTheDocument();
+    } finally {
+      await i18next.changeLanguage('en');
+    }
   });
 });
