@@ -113,6 +113,9 @@ export function SetGrid({ children, remember }: { children: ReactNode; remember?
                     // readers turn the row with the controls under it
                     tabIndex={-1}
                     aria-hidden="true"
+                    // Never takes focus on a click: the turn makes it inert,
+                    // which would drop focus to the page
+                    onMouseDown={(e) => e.preventDefault()}
                     onClick={() => go(i)}
                     className={`group absolute inset-y-0 z-10 hidden md:block w-[30%] p-0 border-0 bg-transparent cursor-pointer text-left ${glide ? GLIDE : ''} ${
                       slot === 'prev' ? 'left-0' : 'right-0'
