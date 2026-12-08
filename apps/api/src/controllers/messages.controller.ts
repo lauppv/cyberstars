@@ -75,6 +75,15 @@ export async function markRead(req: Request, res: Response, next: NextFunction):
   }
 }
 
+export async function typing(req: Request, res: Response, next: NextFunction): Promise<void> {
+  try {
+    await messagesService.typing(req.user!.id, conversationId(req));
+    res.status(204).end();
+  } catch (err) {
+    next(err);
+  }
+}
+
 export async function editMessage(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const id = parseInt(req.params.messageId as string);

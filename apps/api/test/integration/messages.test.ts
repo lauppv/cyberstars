@@ -238,6 +238,16 @@ describe('Messaging flow', () => {
     ).toHaveLength(1);
   });
 
+  it('typing answers 204 to a participant and 404 to anyone else, saving nothing', async () => {
+    const { a, b, conversationId } = await pair();
+    const { agent: outsider } = await createAuthenticatedAgent();
+    await a.post(`/api/messages/conversations/${conversationId}/typing`).expect(204);
+    await b.post(`/api/messages/conversations/${conversationId}/typing`).expect(204);
+    await outsider.post(`/api/messages/conversations/${conversationId}/typing`).expect(404);
+    const history = await b.get(`/api/messages/conversations/${conversationId}`).expect(200);
+    expect(history.body.messages).toHaveLength(1);
+  });
+
   it('unauthenticated requests are rejected', async () => {
     await agent().get('/api/messages/conversations').expect(401);
   });

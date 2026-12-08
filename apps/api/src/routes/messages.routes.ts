@@ -35,6 +35,14 @@ const reactLimiter = limiter({
   keyGenerator: perUser,
 });
 
+// The client sends a typing signal at most every TYPING_SEND_MS (3 s), 20 a
+// minute; a little room over that for two tabs at once.
+const typingLimiter = limiter({
+  windowMs: 60_000,
+  limit: 30,
+  keyGenerator: perUser,
+});
+
 const router = Router();
 
 // Messaging requires an identity (no guests) and passes the preview gate: on
@@ -58,6 +66,7 @@ router.post(
 // Deletes the conversation only for the caller
 router.delete('/conversations/:id', messagesController.deleteConversation);
 router.post('/conversations/:id/read', validateBody(markReadSchema), messagesController.markRead);
+router.post('/conversations/:id/typing', typingLimiter, messagesController.typing);
 router.patch(
   '/:messageId',
   sendLimiter,
