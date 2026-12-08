@@ -692,6 +692,23 @@ describe('MessageThread days and groups (#507)', () => {
     expect(screen.getByText(time(at(17, 10, 1)))).toBeInTheDocument();
   });
 
+  it('keeps the group’s time and Sent under the edit box of its last message', async () => {
+    h.service.getHistory.mockResolvedValueOnce({
+      messages: [
+        msg({ id: 1, content: 'one', createdAt: at(17, 10) }),
+        msg({ id: 2, content: 'two', createdAt: at(17, 10, 1) }),
+      ].reverse(),
+      hasMore: false,
+    });
+    renderThread();
+    await screen.findByText('two');
+    fireEvent.click(screen.getAllByRole('button', { name: 'Message actions' })[1]);
+    fireEvent.click(screen.getByText('Edit'));
+    expect(screen.getByRole('textbox', { name: 'Edit' })).toBeInTheDocument();
+    expect(screen.getByText(time(at(17, 10, 1)))).toBeInTheDocument();
+    expect(screen.getByText('Sent')).toBeInTheDocument();
+  });
+
   it('says the day in Romanian on a Romanian page', async () => {
     await i18next.changeLanguage('ro');
     try {

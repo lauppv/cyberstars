@@ -722,10 +722,11 @@ export function MessageThread({
                         ))}
                       </div>
                     )}
-                    {editing?.id !== m.id && (place.lastOfGroup || edited || ticks) && (
+                    {(place.lastOfGroup || edited || ticks) && (
                       // The time only under a group's last message; an edit keeps
                       // its mark under any, and Sent/Seen goes under the last one
-                      // not deleted
+                      // not deleted. It stays under the edit box, the only place
+                      // the group shows it
                       <div
                         className={`flex items-center gap-1.5 mt-1 px-1 text-[11px] text-[var(--text3)] tabular-nums ${mine ? 'justify-end' : ''}`}
                       >
