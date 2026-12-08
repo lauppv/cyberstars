@@ -1,0 +1,281 @@
+{
+  "cases": [
+    {
+      "name": "O persoană de contact fără telefon oprește formularul",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Ida Moreau",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "ida@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-102",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "OS4821",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "fill": "#contact-name",
+          "text": "Lena Moreau",
+          "label": "căsuța pentru numele ei"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "",
+          "label": "confirmarea cu o persoană de contact fără telefon (#confirmation)"
+        },
+        {
+          "exists": "#contact-phone:invalid",
+          "label": "căsuța pentru telefonul ei, refuzată de browser"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Cu telefonul ei, rezervarea trece",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Ida Moreau",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "ida@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-102",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "OS4821",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "fill": "#contact-name",
+          "text": "Lena Moreau",
+          "label": "căsuța pentru numele ei"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "",
+          "label": "confirmarea încă goală (#confirmation)"
+        },
+        {
+          "fill": "#contact-phone",
+          "text": "+33 6 12 34 56 78",
+          "label": "căsuța pentru telefonul ei"
+        },
+        {
+          "count": "#contact-phone:invalid",
+          "equals": 0,
+          "label": "căsuțe pentru telefonul persoanei de contact refuzate de browser"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "Seat booked for Ida Moreau on SL-102",
+          "label": "confirmarea (#confirmation)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Fără persoană de contact, telefonul rămâne opțional",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Noah Berg",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "noah@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-104",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "NB1234",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "Seat booked for Noah Berg on SL-104",
+          "label": "confirmarea (#confirmation)"
+        },
+        {
+          "count": "#contact-phone:invalid",
+          "equals": 0,
+          "label": "căsuțe pentru telefonul persoanei de contact refuzate de browser"
+        }
+      ]
+    },
+    {
+      "name": "Un telefon șters, apoi o persoană de contact ștearsă, apoi una făcută doar din spații",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Sofia Lind",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "sofia@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-103",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "SL5150",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "fill": "#contact-name",
+          "text": "Tomas Lind",
+          "label": "căsuța pentru numele ei"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "",
+          "label": "confirmarea încă goală (#confirmation)"
+        },
+        {
+          "fill": "#contact-phone",
+          "text": "+47 412 34 567",
+          "label": "căsuța pentru telefonul ei"
+        },
+        {
+          "fill": "#contact-phone",
+          "text": "",
+          "label": "căsuța pentru telefonul ei"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "",
+          "label": "confirmarea după ce telefonul ei e șters (#confirmation)"
+        },
+        {
+          "fill": "#contact-name",
+          "text": "",
+          "label": "căsuța pentru numele ei"
+        },
+        {
+          "count": "#contact-phone:invalid",
+          "equals": 0,
+          "label": "căsuțe pentru telefonul persoanei de contact refuzate de browser"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "Seat booked for Sofia Lind on SL-103",
+          "label": "confirmarea (#confirmation)"
+        },
+        {
+          "fill": "#contact-name",
+          "text": "   ",
+          "label": "căsuța pentru numele ei"
+        },
+        {
+          "count": "#contact-phone:invalid",
+          "equals": 0,
+          "label": "căsuțe pentru telefonul persoanei de contact refuzate de browser"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-105",
+          "label": "lista de zboruri"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "Seat booked for Sofia Lind on SL-105",
+          "label": "confirmarea (#confirmation)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

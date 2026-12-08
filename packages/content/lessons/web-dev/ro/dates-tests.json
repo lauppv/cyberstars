@@ -1,0 +1,232 @@
+{
+  "cases": [
+    {
+      "name": "Într-o miercuri dimineața",
+      "visible": true,
+      "page": "dashboard.html",
+      "clock": "2031-05-14T09:30:00",
+      "steps": [
+        {
+          "order": ["h1", "#greeting", "#crew-count"],
+          "label": "titlul, salutul, apoi cardurile"
+        },
+        {
+          "text": "#greeting",
+          "equals": "Good morning, crew",
+          "label": "salutul (#greeting)"
+        },
+        {
+          "exists": ".week > li:nth-child(3).today",
+          "label": "miercurea din săptămână cu clasa today"
+        },
+        {
+          "count": ".week .today",
+          "equals": 1,
+          "label": "zile cu clasa today"
+        },
+        {
+          "differs": ".week .today",
+          "from": ".week li:not(.today)",
+          "props": ["background-color", "color"],
+          "fromLabel": "celelalte zile",
+          "label": "ziua de azi"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Într-o miercuri după-amiaza",
+      "visible": true,
+      "page": "dashboard.html",
+      "clock": "2031-05-14T15:00:00",
+      "steps": [
+        {
+          "text": "#greeting",
+          "equals": "Good afternoon, crew",
+          "label": "salutul (#greeting)"
+        },
+        {
+          "exists": ".week > li:nth-child(3).today",
+          "label": "miercurea din săptămână cu clasa today"
+        },
+        {
+          "count": ".week .today",
+          "equals": 1,
+          "label": "zile cu clasa today"
+        },
+        {
+          "differs": ".week .today",
+          "from": ".week li:not(.today)",
+          "props": ["background-color", "color"],
+          "fromLabel": "celelalte zile",
+          "label": "ziua de azi"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Într-o duminică seara",
+      "visible": true,
+      "page": "dashboard.html",
+      "clock": "2031-05-18T21:00:00",
+      "steps": [
+        {
+          "text": "#greeting",
+          "equals": "Good evening, crew",
+          "label": "salutul (#greeting)"
+        },
+        {
+          "exists": ".week > li:nth-child(7).today",
+          "label": "duminica din săptămână cu clasa today"
+        },
+        {
+          "count": ".week .today",
+          "equals": 1,
+          "label": "zile cu clasa today"
+        },
+        {
+          "differs": ".week .today",
+          "from": ".week li:not(.today)",
+          "props": ["background-color", "color"],
+          "fromLabel": "celelalte zile",
+          "label": "ziua de azi"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Într-o luni la prânz",
+      "visible": false,
+      "page": "dashboard.html",
+      "clock": "2031-05-12T12:00:00",
+      "steps": [
+        {
+          "text": "#greeting",
+          "equals": "Good afternoon, crew",
+          "label": "salutul (#greeting)"
+        },
+        {
+          "exists": ".week > li:nth-child(1).today",
+          "label": "lunea din săptămână cu clasa today"
+        },
+        {
+          "count": ".week .today",
+          "equals": 1,
+          "label": "zile cu clasa today"
+        },
+        {
+          "differs": ".week .today",
+          "from": ".week li:not(.today)",
+          "props": ["background-color", "color"],
+          "fromLabel": "celelalte zile",
+          "label": "ziua de azi"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Într-o vineri la 17:59",
+      "visible": false,
+      "page": "dashboard.html",
+      "clock": "2031-05-16T17:59:00",
+      "steps": [
+        {
+          "text": "#greeting",
+          "equals": "Good afternoon, crew",
+          "label": "salutul (#greeting)"
+        },
+        {
+          "exists": ".week > li:nth-child(5).today",
+          "label": "vinerea din săptămână cu clasa today"
+        },
+        {
+          "count": ".week .today",
+          "equals": 1,
+          "label": "zile cu clasa today"
+        },
+        {
+          "differs": ".week .today",
+          "from": ".week li:not(.today)",
+          "props": ["background-color", "color"],
+          "fromLabel": "celelalte zile",
+          "label": "ziua de azi"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Într-o sâmbătă la 18:00",
+      "visible": false,
+      "page": "dashboard.html",
+      "clock": "2031-05-17T18:00:00",
+      "steps": [
+        {
+          "text": "#greeting",
+          "equals": "Good evening, crew",
+          "label": "salutul (#greeting)"
+        },
+        {
+          "exists": ".week > li:nth-child(6).today",
+          "label": "sâmbăta din săptămână cu clasa today"
+        },
+        {
+          "count": ".week .today",
+          "equals": 1,
+          "label": "zile cu clasa today"
+        },
+        {
+          "differs": ".week .today",
+          "from": ".week li:not(.today)",
+          "props": ["background-color", "color"],
+          "fromLabel": "celelalte zile",
+          "label": "ziua de azi"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Într-o marți imediat după miezul nopții",
+      "visible": false,
+      "page": "dashboard.html",
+      "clock": "2031-05-13T00:05:00",
+      "steps": [
+        {
+          "text": "#greeting",
+          "equals": "Good morning, crew",
+          "label": "salutul (#greeting)"
+        },
+        {
+          "exists": ".week > li:nth-child(2).today",
+          "label": "marțea din săptămână cu clasa today"
+        },
+        {
+          "count": ".week .today",
+          "equals": 1,
+          "label": "zile cu clasa today"
+        },
+        {
+          "differs": ".week .today",
+          "from": ".week li:not(.today)",
+          "props": ["background-color", "color"],
+          "fromLabel": "celelalte zile",
+          "label": "ziua de azi"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "cases": [
+    {
+      "name": "Un vizitator care a salvat setări înainte",
+      "visible": true,
+      "page": "settings.html",
+      "storage": {
+        "settings": "{\"theme\":\"dark\",\"motion\":\"less\"}"
+      },
+      "steps": [
+        {
+          "text": "#current-theme",
+          "equals": "Theme: Dark",
+          "label": "paragraful #current-theme"
+        },
+        {
+          "text": "#current-motion",
+          "equals": "Motion: less",
+          "label": "paragraful #current-motion"
+        },
+        {
+          "attr": "#theme-dark",
+          "name": "aria-pressed",
+          "equals": "true",
+          "label": "butonul Dark (#theme-dark)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Ambele setări sunt păstrate după o reîncărcare",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "fill": "#import",
+          "text": "{\"theme\":\"light\",\"motion\":\"less\"}",
+          "label": "căsuța #import"
+        },
+        {
+          "click": "#import-button",
+          "label": "butonul #import-button"
+        },
+        {
+          "open": "settings.html"
+        },
+        {
+          "text": "#current-theme",
+          "equals": "Theme: Light",
+          "label": "paragraful #current-theme"
+        },
+        {
+          "text": "#current-motion",
+          "equals": "Motion: less",
+          "label": "paragraful #current-motion"
+        }
+      ]
+    },
+    {
+      "name": "Și un buton de temă le salvează pe amândouă",
+      "visible": true,
+      "page": "settings.html",
+      "storage": {
+        "settings": "{\"theme\":\"light\",\"motion\":\"less\"}"
+      },
+      "steps": [
+        {
+          "click": "#theme-dark",
+          "label": "butonul Dark"
+        },
+        {
+          "open": "settings.html"
+        },
+        {
+          "text": "#current-theme",
+          "equals": "Theme: Dark",
+          "label": "paragraful #current-theme"
+        },
+        {
+          "text": "#current-motion",
+          "equals": "Motion: less",
+          "label": "paragraful #current-motion"
+        }
+      ]
+    },
+    {
+      "name": "O primă vizită pornește ca în HTML",
+      "page": "settings.html",
+      "steps": [
+        {
+          "text": "#current-theme",
+          "equals": "Theme: Same as my device",
+          "label": "paragraful #current-theme"
+        },
+        {
+          "text": "#current-motion",
+          "equals": "Motion: full",
+          "label": "paragraful #current-motion"
+        }
+      ]
+    },
+    {
+      "name": "Setări salvate cu spații",
+      "page": "settings.html",
+      "storage": {
+        "settings": "{ \"motion\": \"full\", \"theme\": \"light\" }"
+      },
+      "steps": [
+        {
+          "text": "#current-theme",
+          "equals": "Theme: Light",
+          "label": "paragraful #current-theme"
+        },
+        {
+          "text": "#current-motion",
+          "equals": "Motion: full",
+          "label": "paragraful #current-motion"
+        }
+      ]
+    }
+  ]
+}

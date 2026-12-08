@@ -1,0 +1,64 @@
+{
+  "cases": [
+    {
+      "name": "Chemarea la cină",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "click": "button#call-dinner",
+          "label": "butonul Call to dinner"
+        },
+        {
+          "text": "#intercom",
+          "equals": "Dinner is ready",
+          "label": "interfonul"
+        }
+      ]
+    },
+    {
+      "name": "Chemarea pe punte",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "click": "button#call-bridge",
+          "label": "butonul Call to the bridge"
+        },
+        {
+          "text": "#intercom",
+          "equals": "Report to the bridge",
+          "label": "interfonul"
+        }
+      ]
+    },
+    {
+      "name": "Unul după altul",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "text": "#intercom",
+          "equals": "",
+          "label": "interfonul înainte de orice click"
+        },
+        {
+          "click": "button#call-dinner",
+          "label": "butonul Call to dinner"
+        },
+        {
+          "click": "button#call-bridge",
+          "label": "butonul Call to the bridge"
+        },
+        {
+          "text": "#intercom",
+          "equals": "Report to the bridge",
+          "label": "interfonul"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

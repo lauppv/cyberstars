@@ -1,0 +1,130 @@
+{
+  "cases": [
+    {
+      "name": "Consola spune cine face rezervarea, iar formularul e trimis",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Ida Moreau",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "ida@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-102",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "logged": "Sending the booking for Ida Moreau"
+        },
+        {
+          "sent": {
+            "passenger": "Ida Moreau",
+            "flight": "SL-102"
+          }
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Un formular refuzat de browser nu scrie nimic",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "notSent": true
+        },
+        {
+          "logged": "Sending the booking for",
+          "none": true
+        }
+      ]
+    },
+    {
+      "name": "Alt pasager",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Lena Park",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "lena@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-105",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-08-02",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "logged": "Sending the booking for Lena Park"
+        },
+        {
+          "sent": {
+            "passenger": "Lena Park",
+            "flight": "SL-105",
+            "date": "2031-08-02"
+          }
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Doar un nume e refuzat în continuare și nu scrie nimic",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Noah Berg",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "notSent": true
+        },
+        {
+          "logged": "Sending the booking for Noah Berg",
+          "none": true
+        }
+      ]
+    }
+  ]
+}

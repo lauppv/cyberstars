@@ -1,0 +1,242 @@
+{
+  "cases": [
+    {
+      "name": "O rezervare cu un număr de ecuson corect trece",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Ida Moreau",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "ida@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-102",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "OS4821",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "Seat booked for Ida Moreau on SL-102",
+          "label": "confirmarea (#confirmation)"
+        },
+        {
+          "count": "#badge-number:invalid",
+          "equals": 0,
+          "label": "căsuțe pentru numărul ecusonului refuzate de browser"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Browserul refuză un număr de ecuson care încalcă regula",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Ida Moreau",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "ida@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-102",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "OS482",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "exists": "#badge-number:invalid",
+          "label": "căsuța pentru numărul ecusonului, refuzată de browser"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "",
+          "label": "confirmarea după o rezervare refuzată (#confirmation)"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "OS4821",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "Seat booked for Ida Moreau on SL-102",
+          "label": "confirmarea (#confirmation)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Fără număr de ecuson, fără rezervare",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Noah Berg",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "noah@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-104",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "",
+          "label": "confirmarea fără număr de ecuson (#confirmation)"
+        },
+        {
+          "exists": "#badge-number:invalid",
+          "label": "căsuța goală pentru numărul ecusonului, refuzată de browser"
+        }
+      ]
+    },
+    {
+      "name": "Alte numere de ecuson",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Lena Park",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "lena@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-105",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "XOS4821",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "",
+          "label": "confirmarea încă goală (#confirmation)"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "os4821",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "",
+          "label": "confirmarea încă goală (#confirmation)"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "OS48215",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "",
+          "label": "confirmarea încă goală (#confirmation)"
+        },
+        {
+          "fill": "#badge-number",
+          "text": "KA2077",
+          "label": "căsuța pentru numărul ecusonului"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "Seat booked for Lena Park on SL-105",
+          "label": "confirmarea (#confirmation)"
+        },
+        {
+          "text": "#pass-badge",
+          "equals": "KA2077",
+          "label": "numărul ecusonului de pe tichet (#pass-badge)"
+        }
+      ]
+    }
+  ]
+}

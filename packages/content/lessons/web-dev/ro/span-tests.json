@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "name": "Orice meserie e într-un span cu clasa role",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "count": "#cards > .card:has(p > span.role:not(:empty))",
+          "atLeast": 4,
+          "label": "carduri cu meseria în <span class=\"role\">"
+        }
+      ]
+    },
+    {
+      "name": "Meseria rămâne pe rândul ei",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "style": ".role",
+          "prop": "display",
+          "every": true,
+          "equals": "inline",
+          "label": "orice meserie"
+        }
+      ]
+    }
+  ]
+}

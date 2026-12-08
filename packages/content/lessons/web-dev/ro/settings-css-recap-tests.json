@@ -1,0 +1,160 @@
+{
+  "cases": [
+    {
+      "name": "Cele două setări sunt carduri, unul lângă altul pe un calculator",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "count": ".settings > .setting",
+          "equals": 2,
+          "label": "setările (section.setting în .settings)"
+        },
+        {
+          "exists": ".settings > .setting #theme-buttons",
+          "label": "setarea temei, cu butoanele ei"
+        },
+        {
+          "exists": ".settings > .setting #motion-buttons",
+          "label": "setarea mișcării, cu butoanele ei"
+        },
+        {
+          "layout": ".settings > .setting",
+          "arrange": "row",
+          "gap": 16,
+          "label": "cele două setări"
+        },
+        {
+          "against": ".settings > .setting:nth-child(1)",
+          "in": ".settings",
+          "side": "left",
+          "within": 1,
+          "inLabel": "cutia cu setări (.settings)",
+          "label": "prima setare"
+        },
+        {
+          "against": ".settings > .setting:nth-child(2)",
+          "in": ".settings",
+          "side": "right",
+          "within": 1,
+          "inLabel": "cutia cu setări (.settings)",
+          "label": "a doua setare"
+        },
+        {
+          "differs": ".settings > .setting",
+          "from": "body",
+          "props": ["background-color"],
+          "fromLabel": "pagina",
+          "label": "fiecare setare"
+        },
+        {
+          "style": ".settings > .setting",
+          "prop": "border-top-left-radius",
+          "atLeast": 4,
+          "every": true,
+          "label": "colțurile fiecărei setări"
+        }
+      ]
+    },
+    {
+      "name": "Pe un telefon, unul sub altul",
+      "visible": true,
+      "width": 375,
+      "page": "settings.html",
+      "steps": [
+        {
+          "layout": ".settings > .setting",
+          "arrange": "column",
+          "gap": 16,
+          "label": "cele două setări"
+        },
+        {
+          "against": ".settings > .setting:nth-child(1)",
+          "in": ".settings",
+          "side": "right",
+          "within": 1,
+          "inLabel": "cutia cu setări (.settings)",
+          "label": "prima setare"
+        },
+        {
+          "fits": true
+        }
+      ]
+    },
+    {
+      "name": "Butoanele stau pe un rând și se aprind încet",
+      "visible": true,
+      "page": "settings.html",
+      "colorScheme": "dark",
+      "steps": [
+        {
+          "layout": "#theme-buttons > button",
+          "arrange": "row",
+          "gap": 8,
+          "label": "butoanele de temă"
+        },
+        {
+          "layout": "#motion-buttons > button",
+          "arrange": "row",
+          "gap": 8,
+          "label": "butoanele de mișcare"
+        },
+        {
+          "style": "#theme-light",
+          "prop": "transition-duration",
+          "not": "0s",
+          "label": "tranziția butonului Light"
+        },
+        {
+          "hover": "#theme-light",
+          "label": "butonul Light"
+        },
+        {
+          "style": "#theme-light",
+          "prop": "border-top-color",
+          "equals": "rgb(255, 209, 102)",
+          "label": "bordura butonului Light, sub mouse"
+        }
+      ]
+    },
+    {
+      "name": "Cu mai puțină mișcare, butoanele se schimbă dintr-odată",
+      "page": "settings.html",
+      "reducedMotion": true,
+      "steps": [
+        {
+          "style": "#theme-light",
+          "prop": "transition-duration",
+          "equals": "0s",
+          "label": "tranziția butonului Light"
+        },
+        {
+          "style": "#motion-less",
+          "prop": "transition-duration",
+          "equals": "0s",
+          "label": "tranziția butonului Less"
+        }
+      ]
+    },
+    {
+      "name": "Și în tema deschisă",
+      "page": "settings.html",
+      "colorScheme": "light",
+      "steps": [
+        {
+          "differs": ".settings > .setting",
+          "from": "body",
+          "props": ["background-color"],
+          "fromLabel": "pagina",
+          "label": "fiecare setare"
+        },
+        {
+          "contrast": "#theme-buttons button, #motion-buttons button",
+          "atLeast": 4.5,
+          "every": true,
+          "label": "textul fiecărui buton de setări"
+        }
+      ]
+    }
+  ]
+}

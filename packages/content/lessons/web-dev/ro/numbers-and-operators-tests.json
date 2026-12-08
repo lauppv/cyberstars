@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "Consola arată cât ține oxigenul",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "Oxygen lasts 140 hours"
+        }
+      ]
+    },
+    {
+      "name": "Și orele rămase după ultima zi întreagă",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "Hours past the last full day: 20"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "cases": [
+    {
+      "name": "Colțurile fiecărui card sunt rotunjite",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "style": ".card",
+          "prop": "border-top-left-radius",
+          "every": true,
+          "atLeast": 8,
+          "label": "orice card"
+        },
+        {
+          "style": ".card",
+          "prop": "border-top-right-radius",
+          "every": true,
+          "atLeast": 8,
+          "label": "orice card"
+        },
+        {
+          "style": ".card",
+          "prop": "border-bottom-right-radius",
+          "every": true,
+          "atLeast": 8,
+          "label": "orice card"
+        },
+        {
+          "style": ".card",
+          "prop": "border-bottom-left-radius",
+          "every": true,
+          "atLeast": 8,
+          "label": "orice card"
+        }
+      ]
+    },
+    {
+      "name": "Colțurile listei de serviciu sunt rotunjite",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "style": "#duty + ol",
+          "prop": "border-top-left-radius",
+          "every": true,
+          "atLeast": 8,
+          "label": "lista de sarcini"
+        },
+        {
+          "style": "#duty + ol",
+          "prop": "border-top-right-radius",
+          "every": true,
+          "atLeast": 8,
+          "label": "lista de sarcini"
+        },
+        {
+          "style": "#duty + ol",
+          "prop": "border-bottom-right-radius",
+          "every": true,
+          "atLeast": 8,
+          "label": "lista de sarcini"
+        },
+        {
+          "style": "#duty + ol",
+          "prop": "border-bottom-left-radius",
+          "every": true,
+          "atLeast": 8,
+          "label": "lista de sarcini"
+        }
+      ]
+    }
+  ]
+}

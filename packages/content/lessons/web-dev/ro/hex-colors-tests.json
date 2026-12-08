@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "name": "Titlurile părților sunt albastrul logo-ului",
+      "visible": true,
+      "steps": [
+        {
+          "style": "h2:not(#today)",
+          "prop": "color",
+          "every": true,
+          "equals": "rgb(29, 78, 137)",
+          "label": "orice titlu de parte în afară de Today on Board"
+        }
+      ]
+    },
+    {
+      "name": "Cel mai mare titlu e auriul logo-ului",
+      "visible": true,
+      "steps": [
+        {
+          "style": "h1",
+          "prop": "color",
+          "equals": "rgb(122, 79, 1)",
+          "label": "cel mai mare titlu"
+        }
+      ]
+    }
+  ]
+}

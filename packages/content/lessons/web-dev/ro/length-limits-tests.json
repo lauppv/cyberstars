@@ -1,0 +1,171 @@
+{
+  "cases": [
+    {
+      "name": "Un nume de un caracter nu se trimite",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "I",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "ida@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-101",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "exists": "#passenger:invalid",
+          "label": "căsuța pentru nume, pe care browserul refuză s-o trimită"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "notSent": true
+        }
+      ]
+    },
+    {
+      "name": "Un nume de două caractere se trimite",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Al",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "ida@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-101",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "exists": "form:has(#passenger):valid",
+          "label": "formularul de rezervare gata de trimis, fără nicio căsuță refuzată de browser"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "sent": {
+            "passenger": "Al",
+            "email": "ida@example.com",
+            "flight": "SL-101",
+            "date": "2031-05-14"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Căsuța pentru nume se oprește la 40 de caractere",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Sofia Isabella Lind-Moreau of Oslo and Porto",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "value": "#passenger",
+          "equals": "Sofia Isabella Lind-Moreau of Oslo and P",
+          "label": "căsuța pentru nume după ce scrii peste 40 de caractere"
+        }
+      ]
+    },
+    {
+      "name": "Căsuța pentru note se oprește la 200 de caractere",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#notes",
+          "text": "I travel with my grandmother, who is ninety and has never been to space. She would like a seat near the window, a warm blanket and a cup of tea. She also asks if she may bring her knitting, and her small dog, who is very calm.",
+          "label": "căsuța pentru note"
+        },
+        {
+          "value": "#notes",
+          "equals": "I travel with my grandmother, who is ninety and has never been to space. She would like a seat near the window, a warm blanket and a cup of tea. She also asks if she may bring her knitting, and her sm",
+          "label": "căsuța pentru note după ce scrii peste 200 de caractere"
+        }
+      ]
+    },
+    {
+      "name": "Alt nume lung",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Oliver Alexander Grant from the Orbital Yard",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "value": "#passenger",
+          "equals": "Oliver Alexander Grant from the Orbital ",
+          "label": "căsuța pentru nume după ce scrii un nume lung"
+        },
+        {
+          "fill": "#email",
+          "text": "noah.berg@mail.example",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-104",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2032-01-09",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "fill": "#notes",
+          "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "label": "căsuța pentru note"
+        },
+        {
+          "exists": "form:has(#passenger):valid",
+          "label": "formularul de rezervare gata de trimis, fără nicio căsuță refuzată de browser"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "sent": {
+            "passenger": "Oliver Alexander Grant from the Orbital ",
+            "email": "noah.berg@mail.example",
+            "flight": "SL-104",
+            "date": "2032-01-09"
+          }
+        }
+      ]
+    }
+  ]
+}

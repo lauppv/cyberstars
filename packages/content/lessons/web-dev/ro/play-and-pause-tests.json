@@ -1,0 +1,116 @@
+{
+  "cases": [
+    {
+      "name": "Butonul pornește video-ul lansării",
+      "visible": true,
+      "page": "dashboard.html",
+      "steps": [
+        {
+          "exists": "#launch-panel button#play-launch",
+          "label": "butonul #play-launch în panoul ultimei lansări"
+        },
+        {
+          "text": "#play-launch",
+          "equals": "Play",
+          "label": "butonul #play-launch"
+        },
+        {
+          "playing": "#launch-video",
+          "off": true,
+          "label": "video-ul lansării (#launch-video)"
+        },
+        {
+          "click": "#play-launch",
+          "label": "butonul #play-launch"
+        },
+        {
+          "playing": "#launch-video",
+          "label": "video-ul lansării (#launch-video)"
+        },
+        {
+          "text": "#play-launch",
+          "equals": "Pause",
+          "label": "butonul #play-launch"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Un al doilea click îl pune pe pauză",
+      "visible": true,
+      "page": "dashboard.html",
+      "steps": [
+        {
+          "click": "#play-launch",
+          "label": "butonul #play-launch"
+        },
+        {
+          "playing": "#launch-video",
+          "label": "video-ul lansării (#launch-video)"
+        },
+        {
+          "click": "#play-launch",
+          "label": "butonul #play-launch"
+        },
+        {
+          "playing": "#launch-video",
+          "off": true,
+          "label": "video-ul lansării (#launch-video)"
+        },
+        {
+          "text": "#play-launch",
+          "equals": "Play",
+          "label": "butonul #play-launch"
+        }
+      ]
+    },
+    {
+      "name": "Iar și iar",
+      "page": "dashboard.html",
+      "steps": [
+        {
+          "click": "#play-launch",
+          "label": "butonul #play-launch"
+        },
+        {
+          "click": "#play-launch",
+          "label": "butonul #play-launch"
+        },
+        {
+          "click": "#play-launch",
+          "label": "butonul #play-launch"
+        },
+        {
+          "playing": "#launch-video",
+          "label": "video-ul lansării (#launch-video)"
+        },
+        {
+          "text": "#play-launch",
+          "equals": "Pause",
+          "label": "butonul #play-launch"
+        },
+        {
+          "click": "#play-launch",
+          "label": "butonul #play-launch"
+        },
+        {
+          "playing": "#launch-video",
+          "off": true,
+          "label": "video-ul lansării (#launch-video)"
+        },
+        {
+          "text": "#play-launch",
+          "equals": "Play",
+          "label": "butonul #play-launch"
+        },
+        {
+          "attr": "#launch-video",
+          "name": "controls",
+          "label": "video-ul lansării (#launch-video)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "cases": [
+    {
+      "name": "Tichetul arată numele pe măsură ce e scris, fără niciun click",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Ida Moreau",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "text": "#pass-name",
+          "equals": "Ida Moreau",
+          "label": "numele de pe tichet (#pass-name)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Numărătorul urmează notele",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "text": "#notes-left",
+          "equals": "200 characters left",
+          "label": "numărătorul de sub căsuța pentru note la început (#notes-left)"
+        },
+        {
+          "fill": "#notes",
+          "text": "Vegan meal",
+          "label": "căsuța pentru note"
+        },
+        {
+          "text": "#notes-left",
+          "equals": "190 characters left",
+          "label": "numărătorul de sub căsuța pentru note (#notes-left)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Locul apare în continuare",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "click": "label[for=\"seat-window\"]",
+          "label": "eticheta locului de la fereastră"
+        },
+        {
+          "text": "#pass-seat",
+          "equals": "window",
+          "label": "locul de pe tichet (#pass-seat)"
+        }
+      ]
+    },
+    {
+      "name": "Alte note și nume, schimbate din nou",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#notes",
+          "text": "Window seat, please",
+          "label": "căsuța pentru note"
+        },
+        {
+          "text": "#notes-left",
+          "equals": "181 characters left",
+          "label": "numărătorul de sub căsuța pentru note (#notes-left)"
+        },
+        {
+          "fill": "#notes",
+          "text": "",
+          "label": "căsuța pentru note"
+        },
+        {
+          "text": "#notes-left",
+          "equals": "200 characters left",
+          "label": "numărătorul de sub căsuța pentru note după ce căsuța e golită (#notes-left)"
+        },
+        {
+          "fill": "#passenger",
+          "text": "Oliver Grant",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "text": "#pass-name",
+          "equals": "Oliver Grant",
+          "label": "numele de pe tichet (#pass-name)"
+        },
+        {
+          "fill": "#passenger",
+          "text": "Oliver",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "text": "#pass-name",
+          "equals": "Oliver",
+          "label": "numele de pe tichet (#pass-name)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

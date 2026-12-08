@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "name": "Paragrafele au loc între rânduri",
+      "visible": true,
+      "steps": [
+        {
+          "style": "p",
+          "prop": "line-height",
+          "every": true,
+          "atLeast": 24,
+          "label": "orice paragraf"
+        }
+      ]
+    },
+    {
+      "name": "Titlurile părților au loc între litere",
+      "visible": true,
+      "steps": [
+        {
+          "style": "h2",
+          "prop": "letter-spacing",
+          "every": true,
+          "atLeast": 1,
+          "label": "orice titlu de parte"
+        }
+      ]
+    }
+  ]
+}

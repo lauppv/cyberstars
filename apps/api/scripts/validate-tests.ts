@@ -863,8 +863,38 @@ export function auditWebSpec(spec: WebTestsSpec, sitePaths: Set<string>): string
   return messages;
 }
 
+// The words a student reads in a web spec: a case's name, a check's label and
+// what a differs or against check names beside it
+const WEB_WORDS = new Set(['name', 'label', 'fromLabel', 'inLabel']);
+
+function withoutWords(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(withoutWords);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value)
+        .filter(([key]) => !WEB_WORDS.has(key))
+        .map(([key, v]) => [key, withoutWords(v)]),
+    );
+  }
+  return value;
+}
+
+// A RO web spec graded on the English site must check what the English one
+// checks; only its names and labels are in Romanian. Null when it does.
+export function sameButWords(baseDir: string, roDir: string, slug: string): string | null {
+  const read = (dir: string) =>
+    withoutWords(JSON.parse(fs.readFileSync(path.join(dir, `${slug}${TESTS_SUFFIX}`), 'utf8')));
+  if (!fs.existsSync(path.join(baseDir, `${slug}${TESTS_SUFFIX}`))) {
+    return 'has no English tests file to match';
+  }
+  return JSON.stringify(read(baseDir)) === JSON.stringify(read(roDir))
+    ? null
+    : 'tests differ from the English ones in more than names and labels, but have no ro/ solution of their own';
+}
+
 // Every web course's tested lessons: a solution, the spec's shape, and a RO
-// solution, which has its own words, graded against a RO spec
+// spec, graded on its own RO solution when there is one, else on the English
+// site with the English checks in Romanian words
 function checkWebCourses(problems: Problem[]): void {
   for (const courseKey of WEB_COURSE_KEYS) {
     const baseDir = contentDir(courseKey);
@@ -875,7 +905,16 @@ function checkWebCourses(problems: Problem[]): void {
       [roDir, [...roSlugs], 'ro/'],
     ] as const) {
       for (const slug of slugs) {
-        const solution = path.join(dir, `${slug}-solution.md`);
+        // A Romanian lesson builds the same English site, so with no ro/
+        // solution of its own it is graded on the English one, and its spec
+        // may change only the words the student reads
+        const own = path.join(dir, `${slug}-solution.md`);
+        const english = where === 'ro/' && !fs.existsSync(own);
+        const solution = english ? path.join(baseDir, `${slug}-solution.md`) : own;
+        if (english) {
+          const message = sameButWords(baseDir, roDir, slug);
+          if (message) problems.push({ courseKey, slug, message: `ro/${slug}: ${message}` });
+        }
         if (!fs.existsSync(solution)) {
           problems.push({
             courseKey,

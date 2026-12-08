@@ -1,0 +1,124 @@
+{
+  "cases": [
+    {
+      "name": "O căsuță pentru email și una pentru telefon, fiecare cu eticheta ei",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "exists": "input#email[type=\"email\" i]",
+          "label": "o căsuță cu id-ul email, făcută pentru o adresă de email"
+        },
+        {
+          "exists": "input#phone[type=\"tel\" i]",
+          "label": "o căsuță cu id-ul phone, făcută pentru un număr de telefon"
+        },
+        {
+          "click": "label[for=\"email\"], label:has(#email)",
+          "label": "eticheta căsuței pentru email"
+        },
+        {
+          "exists": "#email:focus",
+          "label": "căsuța pentru email, gata de scris după un click pe eticheta ei"
+        },
+        {
+          "click": "label[for=\"phone\"], label:has(#phone)",
+          "label": "eticheta căsuței pentru telefon"
+        },
+        {
+          "exists": "#phone:focus",
+          "label": "căsuța pentru telefon, gata de scris după un click pe eticheta ei"
+        }
+      ]
+    },
+    {
+      "name": "Formularul trimite emailul și telefonul",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Ida Moreau",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "ida@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "fill": "#phone",
+          "text": "+33 6 12 34 56 78",
+          "label": "căsuța pentru telefon"
+        },
+        {
+          "exists": "form:has(#passenger):valid",
+          "label": "formularul de rezervare gata de trimis, fără nicio căsuță refuzată de browser"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "sent": {
+            "email": "ida@example.com",
+            "phone": "+33 6 12 34 56 78"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Un email fără @ nu e trimis",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#email",
+          "text": "ida.example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "exists": "#email:invalid",
+          "label": "căsuța pentru email, pe care browserul refuză s-o trimită"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "notSent": true
+        }
+      ]
+    },
+    {
+      "name": "Alt pasager",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#email",
+          "text": "noah.berg@mail.example",
+          "label": "căsuța pentru email"
+        },
+        {
+          "fill": "#phone",
+          "text": "555 0199",
+          "label": "căsuța pentru telefon"
+        },
+        {
+          "exists": "form:has(#passenger):valid",
+          "label": "formularul de rezervare gata de trimis, fără nicio căsuță refuzată de browser"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "sent": {
+            "email": "noah.berg@mail.example",
+            "phone": "555 0199"
+          }
+        }
+      ]
+    }
+  ]
+}

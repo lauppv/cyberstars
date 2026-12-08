@@ -1,0 +1,43 @@
+{
+  "cases": [
+    {
+      "name": "Niciun link nu e subliniat",
+      "visible": true,
+      "steps": [
+        {
+          "style": "a",
+          "prop": "text-decoration-line",
+          "every": true,
+          "equals": "none",
+          "label": "orice link"
+        }
+      ]
+    },
+    {
+      "name": "Orice link are culoarea ta, nu albastrul browserului",
+      "visible": true,
+      "steps": [
+        {
+          "style": "a",
+          "prop": "color",
+          "every": true,
+          "not": "rgb(0, 0, 238)",
+          "label": "orice link"
+        }
+      ]
+    },
+    {
+      "name": "Linkurile arată în continuare altfel decât textul din jur",
+      "visible": true,
+      "steps": [
+        {
+          "differs": "p a",
+          "from": "p",
+          "props": ["color"],
+          "fromLabel": "paragrafele din jurul lor",
+          "label": "linkurile din paragrafe"
+        }
+      ]
+    }
+  ]
+}

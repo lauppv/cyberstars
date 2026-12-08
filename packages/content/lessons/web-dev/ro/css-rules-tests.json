@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "name": "Orice titlu de parte are o culoare aleasă de tine",
+      "visible": true,
+      "steps": [
+        {
+          "style": "h2",
+          "prop": "color",
+          "every": true,
+          "not": "rgb(0, 0, 0)",
+          "label": "orice titlu de parte (<h2>)"
+        }
+      ]
+    },
+    {
+      "name": "Orice titlu de parte e subliniat",
+      "visible": true,
+      "steps": [
+        {
+          "style": "h2",
+          "prop": "text-decoration-line",
+          "every": true,
+          "equals": "underline",
+          "label": "orice titlu de parte (<h2>)"
+        }
+      ]
+    }
+  ]
+}

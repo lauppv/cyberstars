@@ -1,0 +1,217 @@
+{
+  "cases": [
+    {
+      "name": "Formularul e un card la mijlocul paginii",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "differs": "#booking",
+          "from": "body",
+          "props": ["background-color"],
+          "label": "formularul de rezervare",
+          "fromLabel": "pagina"
+        },
+        {
+          "centered": "#booking",
+          "label": "formularul de rezervare"
+        }
+      ]
+    },
+    {
+      "name": "Fiecare etichetă, întrebare și buton se citește bine pe card",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "contrast": "#booking label",
+          "atLeast": 4.5,
+          "every": true,
+          "label": "fiecare etichetă din formular"
+        },
+        {
+          "contrast": "#booking legend",
+          "atLeast": 4.5,
+          "every": true,
+          "label": "fiecare întrebare (legend) din formular"
+        },
+        {
+          "contrast": "#booking button",
+          "atLeast": 4.5,
+          "every": true,
+          "label": "fiecare buton din formular"
+        }
+      ]
+    },
+    {
+      "name": "Pe un telefon, totul rămâne pe card",
+      "visible": true,
+      "page": "boarding.html",
+      "width": 375,
+      "steps": [
+        {
+          "fits": true
+        },
+        {
+          "against": "#booking input, #booking select, #booking textarea, #booking button",
+          "in": "form",
+          "side": "top",
+          "within": 2000,
+          "label": "fiecare căsuță, listă și buton din formular",
+          "inLabel": "formularul"
+        }
+      ]
+    },
+    {
+      "name": "Inelul, semnele și variantele merg în continuare",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "press": "Tab",
+          "on": "#passenger",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "style": "#email",
+          "prop": "outline-width",
+          "atLeast": 2,
+          "label": "căsuța pentru email, la care ajungi cu Tab"
+        },
+        {
+          "style": "#email",
+          "prop": "outline-style",
+          "not": "auto",
+          "label": "căsuța pentru email, la care ajungi cu Tab"
+        },
+        {
+          "style": "#email",
+          "prop": "outline-style",
+          "not": "none",
+          "label": "căsuța pentru email, la care ajungi cu Tab"
+        },
+        {
+          "fill": "#email",
+          "text": "ida.example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "click": "h1",
+          "label": "cel mai mare titlu al paginii"
+        },
+        {
+          "differs": "#email",
+          "from": "#passenger",
+          "props": [
+            "border-top-color",
+            "border-top-style",
+            "border-top-width",
+            "background-color",
+            "color",
+            "box-shadow",
+            "outline-style",
+            "outline-color"
+          ],
+          "label": "căsuța pentru email cu ida.example.com",
+          "fromLabel": "căsuța pentru nume, încă neatinsă"
+        },
+        {
+          "click": "label[for=\"seat-aisle\"]",
+          "label": "eticheta locului de pe culoar"
+        },
+        {
+          "differs": "label[for=\"seat-aisle\"]",
+          "from": "label[for=\"seat-window\"]",
+          "props": [
+            "color",
+            "background-color",
+            "font-weight",
+            "font-style",
+            "text-decoration-line",
+            "opacity",
+            "border-top-style",
+            "border-top-color"
+          ],
+          "label": "eticheta locului de pe culoar, ales",
+          "fromLabel": "eticheta locului de la fereastră"
+        }
+      ]
+    },
+    {
+      "name": "Pe un telefon, după un click pe trimite",
+      "page": "boarding.html",
+      "width": 375,
+      "steps": [
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "notSent": true
+        },
+        {
+          "differs": "#email",
+          "from": "#phone",
+          "props": [
+            "border-top-color",
+            "border-top-style",
+            "border-top-width",
+            "background-color",
+            "color",
+            "box-shadow",
+            "outline-style",
+            "outline-color"
+          ],
+          "label": "căsuța goală pentru email, după un click pe trimite",
+          "fromLabel": "căsuța goală pentru telefon"
+        },
+        {
+          "differs": "label[for=\"extra-wifi\"]",
+          "from": "label[for=\"extra-meal\"]",
+          "props": [
+            "color",
+            "background-color",
+            "font-weight",
+            "font-style",
+            "text-decoration-line",
+            "opacity",
+            "border-top-style",
+            "border-top-color"
+          ],
+          "label": "eticheta Wi-Fi, bifat",
+          "fromLabel": "eticheta căsuței pentru masa caldă"
+        },
+        {
+          "differs": "label[for=\"extra-spacewalk\"]",
+          "from": "label[for=\"extra-meal\"]",
+          "props": [
+            "color",
+            "background-color",
+            "font-weight",
+            "font-style",
+            "text-decoration-line",
+            "opacity",
+            "border-top-style",
+            "border-top-color"
+          ],
+          "label": "eticheta plimbării în spațiu",
+          "fromLabel": "eticheta căsuței pentru masa caldă"
+        },
+        {
+          "contrast": "#booking label",
+          "atLeast": 4.5,
+          "every": true,
+          "label": "fiecare etichetă din formular"
+        },
+        {
+          "against": "#booking input, #booking select, #booking textarea, #booking button",
+          "in": "form",
+          "side": "top",
+          "within": 2000,
+          "label": "fiecare căsuță, listă și buton din formular",
+          "inLabel": "formularul"
+        }
+      ]
+    }
+  ]
+}

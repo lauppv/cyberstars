@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "name": "Alarma așteaptă un click",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "text": "button#alarm",
+          "equals": "Sound the alarm",
+          "label": "butonul (<button id=\"alarm\">)"
+        },
+        {
+          "text": "#intercom",
+          "equals": "",
+          "label": "interfonul (#intercom) înainte de click"
+        }
+      ]
+    },
+    {
+      "name": "Un click pornește alarma",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "click": "button#alarm",
+          "label": "butonul Sound the alarm"
+        },
+        {
+          "text": "#intercom",
+          "equals": "Alarm! All crew to the bridge",
+          "label": "interfonul"
+        },
+        {
+          "logged": "Alarm sounded"
+        }
+      ]
+    }
+  ]
+}

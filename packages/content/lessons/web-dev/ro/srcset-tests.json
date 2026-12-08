@@ -1,0 +1,125 @@
+{
+  "cases": [
+    {
+      "name": "O poză cu Pământul, cu textul și legenda ei",
+      "visible": true,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "exists": "main img[src*=\"earth\"][srcset*=\"earth-small.jpg\"][srcset*=\"earth-large.jpg\"]",
+          "label": "poza Pământului, cu ambele fișiere din care se alege"
+        },
+        {
+          "exists": "main img[src*=\"earth\"][alt]:not([alt=\"\"])",
+          "label": "poza Pământului cu un text pentru cei care n-o pot vedea (alt)"
+        },
+        {
+          "text": "main figure:has(img[src*=\"earth\"]) > figcaption",
+          "nonEmpty": true,
+          "label": "legenda pozei (<figcaption> în figura ei)"
+        },
+        {
+          "fills": "main img[src*=\"earth\"]",
+          "label": "poza Pământului"
+        },
+        {
+          "outline": true
+        }
+      ]
+    },
+    {
+      "name": "Într-o fereastră lată de 375 de pixeli, browserul alege earth-small.jpg",
+      "visible": true,
+      "width": 375,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "shows": "main img[src*=\"earth\"]",
+          "file": "img/earth-small.jpg",
+          "label": "poza Pământului"
+        },
+        {
+          "loaded": "main img[src*=\"earth\"]",
+          "label": "poza Pământului"
+        }
+      ]
+    },
+    {
+      "name": "Într-o fereastră lată de 1280 de pixeli, browserul alege earth-large.jpg",
+      "visible": true,
+      "width": 1280,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "shows": "main img[src*=\"earth\"]",
+          "file": "img/earth-large.jpg",
+          "label": "poza Pământului"
+        },
+        {
+          "loaded": "main img[src*=\"earth\"]",
+          "label": "poza Pământului"
+        }
+      ]
+    },
+    {
+      "name": "Într-o fereastră lată de 600 de pixeli, browserul alege earth-small.jpg",
+      "visible": false,
+      "width": 600,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "shows": "main img[src*=\"earth\"]",
+          "file": "img/earth-small.jpg",
+          "label": "poza Pământului"
+        },
+        {
+          "loaded": "main img[src*=\"earth\"]",
+          "label": "poza Pământului"
+        }
+      ]
+    },
+    {
+      "name": "Într-o fereastră lată de 800 de pixeli, browserul alege earth-large.jpg",
+      "visible": false,
+      "width": 800,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "shows": "main img[src*=\"earth\"]",
+          "file": "img/earth-large.jpg",
+          "label": "poza Pământului"
+        },
+        {
+          "loaded": "main img[src*=\"earth\"]",
+          "label": "poza Pământului"
+        }
+      ]
+    },
+    {
+      "name": "Pe un telefon, lată cât figura ei",
+      "width": 375,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "fills": "main img[src*=\"earth\"]",
+          "label": "poza Pământului"
+        },
+        {
+          "fits": true
+        }
+      ]
+    }
+  ]
+}

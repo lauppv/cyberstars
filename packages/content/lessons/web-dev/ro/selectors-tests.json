@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "name": "Ambele avertismente au clasa warning",
+      "visible": true,
+      "steps": [
+        {
+          "count": "p.warning",
+          "atLeast": 2,
+          "label": "paragrafe cu avertismente (<p class=\"warning\">)"
+        }
+      ]
+    },
+    {
+      "name": "Avertismentele au o culoare pe care celelalte paragrafe n-o au",
+      "visible": true,
+      "steps": [
+        {
+          "differs": ".warning",
+          "from": "p:not(.warning)",
+          "props": ["color"],
+          "fromLabel": "celelalte paragrafe",
+          "label": "avertismentele"
+        }
+      ]
+    }
+  ]
+}

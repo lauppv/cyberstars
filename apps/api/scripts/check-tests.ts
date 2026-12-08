@@ -36,9 +36,17 @@ import { sandbox } from '../src/services/sandbox.js';
 const TESTS_SUFFIX = '-tests.json';
 
 function solutionCode(dir: string, slug: string, courseKey: string): string {
+  // A web lesson's solution is a whole site, a fenced block per file. Its
+  // Romanian lesson builds the same English site, so with no ro/ solution of
+  // its own it is graded on the English one (validate-tests keeps the specs
+  // the same but for their words).
+  if (WEB_COURSE_KEYS.includes(courseKey)) {
+    const own = path.join(dir, `${slug}-solution.md`);
+    const english = path.join(path.dirname(dir), `${slug}-solution.md`);
+    const roFallback = path.basename(dir) === 'ro' && !fs.existsSync(own);
+    return fs.readFileSync(roFallback ? english : own, 'utf8');
+  }
   const md = fs.readFileSync(path.join(dir, `${slug}-solution.md`), 'utf8');
-  // A web lesson's solution is a whole site, a fenced block per file
-  if (WEB_COURSE_KEYS.includes(courseKey)) return md;
   const fenced = md.match(/```[\w-]*\n([\s\S]*?)```/);
   if (!fenced) throw new Error(`${dir}/${slug}-solution.md has no fenced block`);
   return fenced[1];

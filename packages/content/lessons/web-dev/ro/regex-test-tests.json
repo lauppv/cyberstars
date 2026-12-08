@@ -1,0 +1,174 @@
+{
+  "cases": [
+    {
+      "name": "Notele despre un scaun cu rotile cer ajutor la poartă",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "text": "#pass-help",
+          "equals": "no",
+          "label": "rândul Help at the gate de pe tichet la început (#pass-help)"
+        },
+        {
+          "fill": "#notes",
+          "text": "I use a wheelchair",
+          "label": "căsuța pentru note"
+        },
+        {
+          "text": "#pass-help",
+          "equals": "yes",
+          "label": "rândul Help at the gate de pe tichet (#pass-help)"
+        },
+        {
+          "fill": "#notes",
+          "text": "Window seat, please",
+          "label": "căsuța pentru note"
+        },
+        {
+          "text": "#pass-help",
+          "equals": "no",
+          "label": "rândul Help at the gate de pe tichet pentru alte note (#pass-help)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Orice majuscule contează, iar Escape îl ia înapoi",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#notes",
+          "text": "Wheelchair at the gate, please",
+          "label": "căsuța pentru note"
+        },
+        {
+          "text": "#pass-help",
+          "equals": "yes",
+          "label": "rândul Help at the gate de pe tichet cu un W mare (#pass-help)"
+        },
+        {
+          "fill": "#notes",
+          "text": "WHEELCHAIR",
+          "label": "căsuța pentru note"
+        },
+        {
+          "text": "#pass-help",
+          "equals": "yes",
+          "label": "rândul Help at the gate de pe tichet cu majuscule (#pass-help)"
+        },
+        {
+          "press": "Escape",
+          "on": "#notes",
+          "label": "căsuța pentru note"
+        },
+        {
+          "text": "#pass-help",
+          "equals": "no",
+          "label": "rândul Help at the gate de pe tichet după Escape (#pass-help)"
+        },
+        {
+          "text": "#pass-notes",
+          "equals": "No notes",
+          "label": "notele de pe tichet (#pass-notes)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Restul tichetului merge în continuare",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Ida Moreau",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "text": "#pass-initials",
+          "equals": "IM",
+          "label": "inițialele de pe tichet (#pass-initials)"
+        },
+        {
+          "fill": "#email",
+          "text": "ida@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-101",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "Seat booked for Ida Moreau on SL-101",
+          "label": "confirmarea (#confirmation)"
+        }
+      ]
+    },
+    {
+      "name": "Alte note",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#notes",
+          "text": "My wheelchair folds up",
+          "label": "căsuța pentru note"
+        },
+        {
+          "text": "#pass-help",
+          "equals": "yes",
+          "label": "rândul Help at the gate de pe tichet (#pass-help)"
+        },
+        {
+          "fill": "#notes",
+          "text": "A warm blanket",
+          "label": "căsuța pentru note"
+        },
+        {
+          "text": "#pass-help",
+          "equals": "no",
+          "label": "rândul Help at the gate de pe tichet (#pass-help)"
+        },
+        {
+          "fill": "#notes",
+          "text": "wheelCHAIR, thank you",
+          "label": "căsuța pentru note"
+        },
+        {
+          "text": "#pass-help",
+          "equals": "yes",
+          "label": "rândul Help at the gate de pe tichet (#pass-help)"
+        },
+        {
+          "fill": "#notes",
+          "text": "",
+          "label": "căsuța pentru note"
+        },
+        {
+          "text": "#pass-help",
+          "equals": "no",
+          "label": "rândul Help at the gate de pe tichet după ce notele sunt șterse (#pass-help)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

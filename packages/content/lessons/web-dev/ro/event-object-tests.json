@@ -1,0 +1,106 @@
+{
+  "cases": [
+    {
+      "name": "Locul de pe culoar apare pe tichet",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "noErrors": true
+        },
+        {
+          "click": "label[for=\"seat-aisle\"]",
+          "label": "eticheta locului de pe culoar"
+        },
+        {
+          "text": "#pass-seat",
+          "equals": "aisle",
+          "label": "locul de pe tichet (#pass-seat)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Tichetul se schimbă odată cu locul",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "click": "label[for=\"seat-window\"]",
+          "label": "eticheta locului de la fereastră"
+        },
+        {
+          "text": "#pass-seat",
+          "equals": "window",
+          "label": "locul de pe tichet (#pass-seat)"
+        },
+        {
+          "click": "label[for=\"seat-aisle\"]",
+          "label": "eticheta locului de pe culoar"
+        },
+        {
+          "text": "#pass-seat",
+          "equals": "aisle",
+          "label": "locul de pe tichet (#pass-seat)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Numele apare în continuare la un click",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Clara Diaz",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "click": "button#show-pass",
+          "label": "butonul Show my pass"
+        },
+        {
+          "text": "#pass-name",
+          "equals": "Clara Diaz",
+          "label": "numele de pe tichet (#pass-name)"
+        }
+      ]
+    },
+    {
+      "name": "Locurile în altă ordine, cu un click pe butonul rotund",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "click": "label[for=\"seat-aisle\"]",
+          "label": "eticheta locului de pe culoar"
+        },
+        {
+          "click": "label[for=\"seat-window\"]",
+          "label": "eticheta locului de la fereastră"
+        },
+        {
+          "text": "#pass-seat",
+          "equals": "window",
+          "label": "locul de pe tichet (#pass-seat)"
+        },
+        {
+          "click": "#seat-aisle",
+          "label": "butonul rotund al locului de pe culoar"
+        },
+        {
+          "text": "#pass-seat",
+          "equals": "aisle",
+          "label": "locul de pe tichet (#pass-seat)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "cases": [
+    {
+      "name": "Pagina are cel mai mare titlu, cu cuvinte în el",
+      "visible": true,
+      "steps": [
+        {
+          "text": "h1",
+          "nonEmpty": true,
+          "label": "cel mai mare titlu (<h1>)"
+        }
+      ]
+    }
+  ]
+}

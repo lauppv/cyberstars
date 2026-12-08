@@ -1,0 +1,205 @@
+{
+  "cases": [
+    {
+      "name": "wiki-tools.html e o pagină întreagă a site-ului",
+      "visible": true,
+      "page": "wiki-tools.html",
+      "steps": [
+        {
+          "doctype": true
+        },
+        {
+          "exists": "html[lang|=\"en\" i]",
+          "label": "tag-ul <html> cu lang pus pe engleză"
+        },
+        {
+          "attr": "head meta[charset]",
+          "name": "charset",
+          "equals": "UTF-8",
+          "ignoreCase": true,
+          "label": "un tag <meta> în <head>"
+        },
+        {
+          "text": "head > title",
+          "nonEmpty": true,
+          "label": "un <title> în <head>"
+        },
+        {
+          "style": "body",
+          "prop": "background-color",
+          "equals": "rgb(11, 29, 58)",
+          "label": "pagina (<body>)"
+        },
+        {
+          "text": "body > header .site-name",
+          "contains": "Orbital Station 7",
+          "label": "numele stației în header (.site-name)"
+        },
+        {
+          "exists": "header nav[aria-label]:not([aria-label=\"\"])",
+          "label": "un nume (aria-label) pe meniul din header"
+        },
+        {
+          "count": "main",
+          "equals": 1,
+          "label": "partea proprie a paginii (<main>)"
+        },
+        {
+          "text": "body > main h1",
+          "nonEmpty": true,
+          "label": "cel mai mare titlu, în <main>"
+        },
+        {
+          "text": "body > footer",
+          "contains": "Docking Ring B",
+          "label": "footerul (<footer>)"
+        },
+        {
+          "order": ["body > header", "body > main", "body > footer"],
+          "label": "headerul, <main> și footerul"
+        },
+        {
+          "text": "head > title",
+          "contains": "Tools & Spare Parts",
+          "label": "numele tab-ului (<title>)"
+        },
+        {
+          "text": "main > article h1",
+          "contains": "Tools & Spare Parts",
+          "label": "cel mai mare titlu, într-un <article> din <main>"
+        },
+        {
+          "count": "body > :not(header, main, footer, script)",
+          "equals": 0,
+          "label": "elemente direct în <body>, în afara headerului, a lui <main> și a footerului"
+        }
+      ]
+    },
+    {
+      "name": "Articolul e împărțit în părți, cu o cutie cu date după el",
+      "visible": true,
+      "page": "wiki-tools.html",
+      "steps": [
+        {
+          "count": "main > article section",
+          "atLeast": 2,
+          "label": "părți (<section>) în articol"
+        },
+        {
+          "count": "main section:not(:has(> :is(h2, h3, h4, h5, h6)))",
+          "equals": 0,
+          "label": "părți (<section>) fără un titlu al lor în ele"
+        },
+        {
+          "count": "article aside",
+          "equals": 0,
+          "label": "aside-uri în articol"
+        },
+        {
+          "exists": "main > aside.fact-box",
+          "label": "o cutie cu date (<aside> cu clasa fact-box) în <main>"
+        },
+        {
+          "order": ["main > article", ".fact-box"],
+          "label": "articolul, apoi cutia cu date"
+        },
+        {
+          "exists": ".fact-box :is(h2, h3, h4)",
+          "label": "un titlu în cutia cu date"
+        }
+      ]
+    },
+    {
+      "name": "Într-o căutare și pe un telefon",
+      "visible": true,
+      "page": "wiki-tools.html",
+      "steps": [
+        {
+          "count": "head meta[name=\"description\"]",
+          "equals": 1,
+          "label": "descrieri (<meta name=\"description\">) în <head>"
+        },
+        {
+          "exists": "head meta[name=\"description\"][content*=\"tool\" i]",
+          "label": "descrierea care numește subiectul paginii (tools)"
+        },
+        {
+          "count": "head meta[name=\"viewport\"]",
+          "equals": 1,
+          "label": "rânduri viewport (<meta name=\"viewport\">) în <head>"
+        },
+        {
+          "exists": "head meta[name=\"viewport\"][content*=\"width=device-width\" i]",
+          "label": "un rând viewport cu width=device-width"
+        }
+      ]
+    },
+    {
+      "name": "Un număr rămâne cu unitatea lui, chiar și fără loc",
+      "visible": true,
+      "page": "wiki-tools.html",
+      "width": 320,
+      "files": {
+        "style.css": ".measure {\n  display: inline-block;\n  width: 0;\n}\n"
+      },
+      "steps": [
+        {
+          "count": ".fact-box .measure",
+          "atLeast": 2,
+          "label": "numere cu unitățile lor (.measure) în cutia cu date"
+        },
+        {
+          "size": ".fact-box .measure",
+          "maxHeight": 28,
+          "label": "primul număr cu unitatea lui (.measure), strâns fără niciun loc"
+        }
+      ]
+    },
+    {
+      "name": "Wiki-ul duce la pagina nouă și înapoi",
+      "visible": true,
+      "page": "wiki.html",
+      "steps": [
+        {
+          "text": ".wiki-list article",
+          "contains": "Tools & Spare Parts",
+          "label": "o intrare pentru Tools & Spare Parts"
+        },
+        {
+          "click": ".wiki-list article a[href$=\"wiki-tools.html\"]",
+          "label": "linkul către pagina despre unelte, în intrarea ei"
+        },
+        {
+          "at": "wiki-tools.html"
+        },
+        {
+          "click": "header nav a[href$=\"wiki.html\"]",
+          "label": "linkul din meniu către wiki"
+        },
+        {
+          "at": "wiki.html"
+        }
+      ]
+    },
+    {
+      "name": "Fiecare număr rămâne cu unitatea lui",
+      "page": "wiki-tools.html",
+      "width": 320,
+      "files": {
+        "style.css": ".measure {\n  display: inline-block;\n  width: 0;\n}\n"
+      },
+      "steps": [
+        {
+          "count": ".fact-box .measure",
+          "atLeast": 2,
+          "label": "numere cu unitățile lor (.measure) în cutia cu date"
+        },
+        {
+          "size": ".fact-box .measure ~ .measure, .fact-box :has(.measure) ~ * .measure",
+          "maxHeight": 28,
+          "label": "alt număr cu unitatea lui (.measure), strâns fără niciun loc"
+        }
+      ]
+    }
+  ]
+}

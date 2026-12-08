@@ -1,0 +1,27 @@
+{
+  "cases": [
+    {
+      "name": "Consola arată ecusonul cu majuscule",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "Badge: LENA PARK"
+        }
+      ]
+    },
+    {
+      "name": "Consola numără literele",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "Letters in the name: 9"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

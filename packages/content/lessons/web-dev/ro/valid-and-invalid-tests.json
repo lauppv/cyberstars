@@ -1,0 +1,144 @@
+{
+  "cases": [
+    {
+      "name": "Un email greșit arată altfel decât un nume bun",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Ida Moreau",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "ida.example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "click": "h1",
+          "label": "cel mai mare titlu al paginii"
+        },
+        {
+          "differs": "#email",
+          "from": "#passenger",
+          "props": [
+            "border-top-color",
+            "border-top-style",
+            "border-top-width",
+            "background-color",
+            "color",
+            "box-shadow",
+            "outline-style",
+            "outline-color"
+          ],
+          "label": "căsuța pentru email cu ida.example.com",
+          "fromLabel": "căsuța pentru nume cu Ida Moreau"
+        }
+      ]
+    },
+    {
+      "name": "Un nume prea scurt arată altfel decât un email bun",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "I",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "ida@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "click": "h1",
+          "label": "cel mai mare titlu al paginii"
+        },
+        {
+          "differs": "#passenger",
+          "from": "#email",
+          "props": [
+            "border-top-color",
+            "border-top-style",
+            "border-top-width",
+            "background-color",
+            "color",
+            "box-shadow",
+            "outline-style",
+            "outline-color"
+          ],
+          "label": "căsuța pentru nume doar cu I",
+          "fromLabel": "căsuța pentru email cu ida@example.com"
+        }
+      ]
+    },
+    {
+      "name": "Alte răspunsuri",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#bags",
+          "text": "4",
+          "label": "căsuța pentru bagaje"
+        },
+        {
+          "fill": "#phone",
+          "text": "555 0199",
+          "label": "căsuța pentru telefon"
+        },
+        {
+          "click": "h1",
+          "label": "cel mai mare titlu al paginii"
+        },
+        {
+          "differs": "#bags",
+          "from": "#phone",
+          "props": [
+            "border-top-color",
+            "border-top-style",
+            "border-top-width",
+            "background-color",
+            "color",
+            "box-shadow",
+            "outline-style",
+            "outline-color"
+          ],
+          "label": "căsuța pentru bagaje cu 4 bagaje",
+          "fromLabel": "căsuța pentru telefon cu 555 0199"
+        },
+        {
+          "fill": "#bags",
+          "text": "2",
+          "label": "căsuța pentru bagaje"
+        },
+        {
+          "fill": "#email",
+          "text": "noah.berg",
+          "label": "căsuța pentru email"
+        },
+        {
+          "click": "h1",
+          "label": "cel mai mare titlu al paginii"
+        },
+        {
+          "differs": "#email",
+          "from": "#bags",
+          "props": [
+            "border-top-color",
+            "border-top-style",
+            "border-top-width",
+            "background-color",
+            "color",
+            "box-shadow",
+            "outline-style",
+            "outline-color"
+          ],
+          "label": "căsuța pentru email cu noah.berg",
+          "fromLabel": "căsuța pentru bagaje cu 2 bagaje"
+        }
+      ]
+    }
+  ]
+}

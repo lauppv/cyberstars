@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "name": "Ambele scripturi se încarcă din head, cu defer",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "exists": "head script[src=\"check.js\"][defer]",
+          "label": "un <script> pentru check.js în <head>, cu defer"
+        },
+        {
+          "exists": "head script[src=\"crew.js\"][defer]",
+          "label": "un <script> pentru crew.js în <head>, cu defer"
+        }
+      ]
+    },
+    {
+      "name": "Tot rulează",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "Crew directory loaded"
+        },
+        {
+          "logged": "All systems go"
+        }
+      ]
+    }
+  ]
+}

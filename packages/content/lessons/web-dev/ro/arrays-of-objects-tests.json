@@ -1,0 +1,20 @@
+{
+  "cases": [
+    {
+      "name": "Consola înșiră zborurile de mâine",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "logged": "Tomorrow: SL-201 to Moon Base"
+        },
+        {
+          "logged": "Tomorrow: SL-202 to Titan Dock"
+        },
+        {
+          "logged": "Tomorrow: SL-203 to Mars Relay"
+        }
+      ]
+    }
+  ]
+}

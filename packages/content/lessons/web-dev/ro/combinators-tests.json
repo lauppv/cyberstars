@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "name": "Fiecare celulă din tabelul zborurilor are spațiu înăuntru",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "style": "#flights td, #flights th",
+          "prop": "padding-left",
+          "every": true,
+          "atLeast": 8,
+          "label": "fiecare celulă din #flights"
+        },
+        {
+          "style": "#flights td, #flights th",
+          "prop": "padding-right",
+          "every": true,
+          "atLeast": 8,
+          "label": "fiecare celulă din #flights"
+        }
+      ]
+    },
+    {
+      "name": "Celulele tabelului docurilor nu se schimbă",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "style": "#bays td",
+          "prop": "padding-left",
+          "every": true,
+          "atMost": 2,
+          "label": "fiecare celulă din #bays"
+        }
+      ]
+    }
+  ]
+}

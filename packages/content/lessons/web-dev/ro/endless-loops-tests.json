@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "name": "countdown.js se încarcă din head",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "exists": "head script[src=\"countdown.js\"][defer]",
+          "label": "un <script> pentru countdown.js în <head>, cu defer"
+        }
+      ]
+    },
+    {
+      "name": "Răcirea numără 3, 2, 1, apoi oprește motoarele",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "Cooling: 3"
+        },
+        {
+          "logged": "Cooling: 2"
+        },
+        {
+          "logged": "Cooling: 1"
+        },
+        {
+          "logged": "Engines off"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "name": "Linkul spre alt site deschide un tab nou",
+      "visible": true,
+      "steps": [
+        {
+          "attr": "p a[href^=\"https://\"]",
+          "name": "target",
+          "equals": "_blank",
+          "label": "linkul spre alt site"
+        }
+      ]
+    },
+    {
+      "name": "Tab-ul nou nu are cale înapoi spre pagina ta",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "p a[href^=\"https://\"][rel~=\"noopener\" i]",
+          "label": "linkul spre alt site cu rel=\"noopener\""
+        }
+      ]
+    }
+  ]
+}

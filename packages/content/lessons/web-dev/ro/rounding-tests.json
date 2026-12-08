@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "Consola arată zilele întregi de oxigen",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "Full days of oxygen: 5"
+        }
+      ]
+    },
+    {
+      "name": "Și destule butelii pentru 31 de zile",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "Tanks for 31 days: 38"
+        }
+      ]
+    }
+  ]
+}

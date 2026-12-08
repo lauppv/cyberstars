@@ -1,0 +1,42 @@
+{
+  "cases": [
+    {
+      "name": "Titlurile turelor sunt cu majuscule",
+      "visible": true,
+      "steps": [
+        {
+          "style": ".shift",
+          "prop": "text-transform",
+          "every": true,
+          "equals": "uppercase",
+          "label": "orice titlu de tură"
+        }
+      ]
+    },
+    {
+      "name": "Titlurile turelor nu sunt îngroșate",
+      "visible": true,
+      "steps": [
+        {
+          "style": ".shift",
+          "prop": "font-weight",
+          "every": true,
+          "not": "700",
+          "label": "orice titlu de tură"
+        }
+      ]
+    },
+    {
+      "name": "Adresa e înclinată (italic)",
+      "visible": true,
+      "steps": [
+        {
+          "style": ".address",
+          "prop": "font-style",
+          "equals": "italic",
+          "label": "adresa"
+        }
+      ]
+    }
+  ]
+}

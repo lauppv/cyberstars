@@ -1,0 +1,222 @@
+{
+  "cases": [
+    {
+      "name": "Pagina are scheletul ei",
+      "visible": true,
+      "steps": [
+        {
+          "attr": "html",
+          "name": "lang",
+          "equals": "en",
+          "label": "tag-ul <html>"
+        },
+        {
+          "attr": "head meta[charset]",
+          "name": "charset",
+          "equals": "UTF-8",
+          "ignoreCase": true,
+          "label": "un tag <meta> în <head>"
+        },
+        {
+          "text": "head > title",
+          "equals": "Cargo Ledger",
+          "label": "un <title> în <head>"
+        },
+        {
+          "text": "h1",
+          "equals": "Cargo Ledger",
+          "label": "cel mai mare titlu"
+        },
+        {
+          "count": "h1",
+          "equals": 1,
+          "label": "cele mai mari titluri"
+        }
+      ]
+    },
+    {
+      "name": "Lăzile sunt o listă cu greutățile lor",
+      "visible": true,
+      "steps": [
+        {
+          "count": "ul#cargo > li",
+          "atLeast": 4,
+          "label": "lăzi în lista cu id=\"cargo\""
+        },
+        {
+          "count": "ul#cargo > li:not(:has(span.item)), ul#cargo > li:not(:has(span.weight))",
+          "equals": 0,
+          "label": "lăzi fără conținut (clasa item) sau greutate (clasa weight)"
+        }
+      ]
+    },
+    {
+      "name": "Totalurile sunt scrise",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "head script[src$=\"script.js\"][defer]",
+          "label": "un script.js în head care așteaptă toată pagina"
+        },
+        {
+          "text": "p#total",
+          "contains": "Total: ",
+          "label": "totalul"
+        },
+        {
+          "text": "p#total",
+          "contains": " crates",
+          "label": "totalul"
+        },
+        {
+          "text": "p#average",
+          "contains": "Average: ",
+          "label": "media"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Adună greutățile de pe pagină",
+      "visible": false,
+      "files": {
+        "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Cargo Ledger</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Cargo Ledger</h1>\n    <ul id=\"cargo\">\n      <li><span class=\"item\">A</span>: <span class=\"weight\">10</span> kg</li>\n      <li><span class=\"item\">B</span>: <span class=\"weight\">20</span> kg</li>\n      <li><span class=\"item\">C</span>: <span class=\"weight\">31</span> kg</li>\n      <li><span class=\"item\">D</span>: <span class=\"weight\">40</span> kg</li>\n      <li><span class=\"item\">E</span>: <span class=\"weight\">50</span> kg</li>\n    </ul>\n    <p id=\"total\"></p>\n    <p id=\"average\"></p>\n    <button type=\"button\" id=\"new-crate\">New crate</button>\n  </body>\n</html>\n"
+      },
+      "steps": [
+        {
+          "text": "p#total",
+          "equals": "Total: 151 kg in 5 crates",
+          "label": "totalul"
+        },
+        {
+          "text": "p#average",
+          "equals": "Average: 30 kg",
+          "label": "media"
+        }
+      ]
+    },
+    {
+      "name": "O ladă nouă intră în registru",
+      "visible": true,
+      "steps": [
+        {
+          "click": "button#new-crate",
+          "label": "butonul New crate"
+        },
+        {
+          "text": "ul#cargo > li:last-child .item",
+          "equals": "Spare parts",
+          "label": "conținutul lăzii noi"
+        },
+        {
+          "text": "ul#cargo > li:last-child .weight",
+          "equals": "25",
+          "label": "greutatea lăzii noi"
+        }
+      ]
+    },
+    {
+      "name": "Totalurile țin cont de lada nouă",
+      "visible": false,
+      "files": {
+        "index.html": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Cargo Ledger</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n    <script src=\"script.js\" defer></script>\n  </head>\n  <body>\n    <h1>Cargo Ledger</h1>\n    <ul id=\"cargo\">\n      <li><span class=\"item\">A</span>: <span class=\"weight\">10</span> kg</li>\n      <li><span class=\"item\">B</span>: <span class=\"weight\">20</span> kg</li>\n      <li><span class=\"item\">C</span>: <span class=\"weight\">31</span> kg</li>\n      <li><span class=\"item\">D</span>: <span class=\"weight\">40</span> kg</li>\n    </ul>\n    <p id=\"total\"></p>\n    <p id=\"average\"></p>\n    <button type=\"button\" id=\"new-crate\">New crate</button>\n  </body>\n</html>\n"
+      },
+      "steps": [
+        {
+          "click": "button#new-crate",
+          "label": "butonul New crate"
+        },
+        {
+          "click": "button#new-crate",
+          "label": "butonul New crate"
+        },
+        {
+          "text": "p#total",
+          "equals": "Total: 151 kg in 6 crates",
+          "label": "totalul după două lăzi noi"
+        },
+        {
+          "text": "p#average",
+          "equals": "Average: 25 kg",
+          "label": "media după două lăzi noi"
+        }
+      ]
+    },
+    {
+      "name": "Registrul stă într-o coloană centrată",
+      "visible": true,
+      "steps": [
+        {
+          "style": "ul#cargo",
+          "prop": "box-sizing",
+          "equals": "border-box",
+          "label": "lista lăzilor"
+        },
+        {
+          "size": "body",
+          "maxWidth": 640,
+          "label": "body-ul paginii"
+        },
+        {
+          "centered": "body",
+          "label": "body-ul paginii"
+        }
+      ]
+    },
+    {
+      "name": "Lista e un panou separat",
+      "visible": true,
+      "steps": [
+        {
+          "style": "ul#cargo",
+          "prop": "background-color",
+          "not": "rgba(0, 0, 0, 0)",
+          "label": "lista lăzilor"
+        },
+        {
+          "differs": "ul#cargo",
+          "from": "body",
+          "props": ["background-color"],
+          "fromLabel": "pagina",
+          "label": "lista lăzilor"
+        },
+        {
+          "style": "ul#cargo",
+          "prop": "padding-top",
+          "atLeast": 8,
+          "label": "lista lăzilor"
+        },
+        {
+          "style": "ul#cargo",
+          "prop": "border-top-width",
+          "atLeast": 1,
+          "label": "lista lăzilor"
+        },
+        {
+          "style": "ul#cargo",
+          "prop": "border-top-left-radius",
+          "atLeast": 4,
+          "label": "lista lăzilor"
+        },
+        {
+          "contrast": "ul#cargo li",
+          "atLeast": 4.5,
+          "every": true,
+          "label": "o ladă"
+        }
+      ]
+    },
+    {
+      "name": "Încape pe telefon",
+      "visible": true,
+      "width": 375,
+      "steps": [
+        {
+          "fits": true
+        }
+      ]
+    }
+  ]
+}

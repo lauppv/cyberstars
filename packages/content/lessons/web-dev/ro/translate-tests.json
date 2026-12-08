@@ -1,0 +1,81 @@
+{
+  "cases": [
+    {
+      "name": "Sub mouse, un card urcă 4 pixeli",
+      "visible": true,
+      "page": "dashboard.html",
+      "steps": [
+        {
+          "style": "#crew-count",
+          "prop": "transform",
+          "equals": "none",
+          "label": "cardul echipajului, fără mouse peste el"
+        },
+        {
+          "hover": "#crew-count",
+          "label": "cardul de sub mouse"
+        },
+        {
+          "style": "#crew-count",
+          "prop": "transform",
+          "equals": "matrix(1, 0, 0, 1, 0, -4)",
+          "label": "cardul echipajului, sub mouse"
+        }
+      ]
+    },
+    {
+      "name": "Fiecare card face asta, încet",
+      "visible": true,
+      "page": "dashboard.html",
+      "steps": [
+        {
+          "hover": "#next-launch",
+          "label": "cardul de sub mouse"
+        },
+        {
+          "style": "#next-launch",
+          "prop": "transform",
+          "equals": "matrix(1, 0, 0, 1, 0, -4)",
+          "label": "cardul următoarei lansări, sub mouse"
+        },
+        {
+          "style": "#crew-count",
+          "prop": "transform",
+          "equals": "none",
+          "label": "cardul echipajului, fără mouse peste el"
+        },
+        {
+          "style": ".stats > .stat",
+          "prop": "transition-property",
+          "not": "border-color",
+          "every": true,
+          "label": "tranziția fiecărui card, care îi încetinește și mutarea"
+        }
+      ]
+    },
+    {
+      "name": "Cardurile din jurul lui rămân unde sunt",
+      "visible": true,
+      "page": "dashboard.html",
+      "steps": [
+        {
+          "hover": ".stats > .stat:nth-child(2)",
+          "label": "cardul de sub mouse"
+        },
+        {
+          "layout": "#crew-count, .stats > .stat:nth-child(3)",
+          "arrange": "row",
+          "gap": 16,
+          "align": "start",
+          "label": "cardul echipajului și cardul 3, lângă cardul de sub mouse"
+        },
+        {
+          "style": ".stats > .stat:nth-child(2)",
+          "prop": "border-top-color",
+          "equals": "rgb(255, 209, 102)",
+          "label": "bordura cardului 2, sub mouse"
+        }
+      ]
+    }
+  ]
+}

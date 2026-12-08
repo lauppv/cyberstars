@@ -1,0 +1,124 @@
+{
+  "cases": [
+    {
+      "name": "Înainte de orice nume, tichetul spune asta",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "text": "#pass-name",
+          "equals": "No name yet",
+          "label": "numele de pe tichet la început (#pass-name)"
+        }
+      ]
+    },
+    {
+      "name": "Numele apare, iar un nume șters aduce mesajul înapoi",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Ida Moreau",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "text": "#pass-name",
+          "equals": "Ida Moreau",
+          "label": "numele de pe tichet (#pass-name)"
+        },
+        {
+          "fill": "#passenger",
+          "text": "",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "text": "#pass-name",
+          "equals": "No name yet",
+          "label": "numele de pe tichet după ce numele e șters (#pass-name)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Rezervarea primește în continuare răspunsul",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Clara Diaz",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "clara@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-104",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "Seat booked for Clara Diaz on SL-104",
+          "label": "confirmarea (#confirmation)"
+        },
+        {
+          "notSent": true
+        }
+      ]
+    },
+    {
+      "name": "Alt nume, șters, apoi scris din nou",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Noah Berg",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "text": "#pass-name",
+          "equals": "Noah Berg",
+          "label": "numele de pe tichet (#pass-name)"
+        },
+        {
+          "fill": "#passenger",
+          "text": "",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "text": "#pass-name",
+          "equals": "No name yet",
+          "label": "numele de pe tichet (#pass-name)"
+        },
+        {
+          "fill": "#passenger",
+          "text": "N",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "text": "#pass-name",
+          "equals": "N",
+          "label": "numele de pe tichet (#pass-name)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

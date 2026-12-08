@@ -1,0 +1,95 @@
+{
+  "cases": [
+    {
+      "name": "Cât timp se încarcă datele",
+      "visible": true,
+      "page": "dashboard.html",
+      "clock": "2031-05-14T09:30:00",
+      "steps": [
+        {
+          "order": ["#last-update", "#live-status", "#crew-count"],
+          "label": "ultima actualizare, #live-status, apoi cardurile"
+        },
+        {
+          "text": "#live-status",
+          "equals": "Loading live data...",
+          "label": "paragraful #live-status"
+        },
+        {
+          "wait": 1000
+        },
+        {
+          "text": "#live-status",
+          "equals": "Loading live data...",
+          "label": "paragraful #live-status"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Două secunde mai târziu",
+      "visible": true,
+      "page": "dashboard.html",
+      "clock": "2031-05-14T09:30:00",
+      "steps": [
+        {
+          "wait": 2000
+        },
+        {
+          "text": "#live-status",
+          "equals": "Live data loaded",
+          "label": "paragraful #live-status"
+        }
+      ]
+    },
+    {
+      "name": "Se schimbă o singură dată",
+      "visible": true,
+      "page": "dashboard.html",
+      "clock": "2031-05-14T09:30:00",
+      "steps": [
+        {
+          "wait": 3000
+        },
+        {
+          "text": "#live-status",
+          "equals": "Live data loaded",
+          "label": "paragraful #live-status"
+        },
+        {
+          "wait": 3000
+        },
+        {
+          "text": "#live-status",
+          "equals": "Live data loaded",
+          "label": "paragraful #live-status"
+        }
+      ]
+    },
+    {
+      "name": "Chiar înainte de două secunde",
+      "page": "dashboard.html",
+      "clock": "2031-05-14T09:30:00",
+      "steps": [
+        {
+          "wait": 1900
+        },
+        {
+          "text": "#live-status",
+          "equals": "Loading live data...",
+          "label": "paragraful #live-status"
+        },
+        {
+          "wait": 150
+        },
+        {
+          "text": "#live-status",
+          "equals": "Live data loaded",
+          "label": "paragraful #live-status"
+        }
+      ]
+    }
+  ]
+}

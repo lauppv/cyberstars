@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "name": "Orice paragraf se citește ușor",
+      "visible": true,
+      "steps": [
+        {
+          "contrast": "p",
+          "atLeast": 4.5,
+          "every": true,
+          "label": "orice paragraf"
+        }
+      ]
+    },
+    {
+      "name": "Orice link se citește ușor",
+      "visible": true,
+      "steps": [
+        {
+          "contrast": "a",
+          "atLeast": 4.5,
+          "every": true,
+          "label": "orice link"
+        }
+      ]
+    },
+    {
+      "name": "Orice titlu se citește ușor",
+      "visible": true,
+      "steps": [
+        {
+          "contrast": "h1, h2, h3",
+          "atLeast": 3,
+          "every": true,
+          "label": "orice titlu"
+        }
+      ]
+    }
+  ]
+}

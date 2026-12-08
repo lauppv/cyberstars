@@ -1,0 +1,74 @@
+{
+  "cases": [
+    {
+      "name": "Orice card are un border de jur împrejur",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "style": ".card",
+          "prop": "border-top-style",
+          "every": true,
+          "not": "none",
+          "label": "orice card"
+        },
+        {
+          "style": ".card",
+          "prop": "border-right-style",
+          "every": true,
+          "not": "none",
+          "label": "orice card"
+        },
+        {
+          "style": ".card",
+          "prop": "border-bottom-style",
+          "every": true,
+          "not": "none",
+          "label": "orice card"
+        },
+        {
+          "style": ".card",
+          "prop": "border-left-style",
+          "every": true,
+          "not": "none",
+          "label": "orice card"
+        }
+      ]
+    },
+    {
+      "name": "Border-ul are cel puțin 1 pixel grosime",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "style": ".card",
+          "prop": "border-top-width",
+          "every": true,
+          "atLeast": 1,
+          "label": "orice card"
+        },
+        {
+          "style": ".card",
+          "prop": "border-right-width",
+          "every": true,
+          "atLeast": 1,
+          "label": "orice card"
+        },
+        {
+          "style": ".card",
+          "prop": "border-bottom-width",
+          "every": true,
+          "atLeast": 1,
+          "label": "orice card"
+        },
+        {
+          "style": ".card",
+          "prop": "border-left-width",
+          "every": true,
+          "atLeast": 1,
+          "label": "orice card"
+        }
+      ]
+    }
+  ]
+}

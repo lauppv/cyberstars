@@ -1,0 +1,47 @@
+{
+  "cases": [
+    {
+      "name": "Formula apei are 2 jos",
+      "visible": true,
+      "steps": [
+        {
+          "text": "sub",
+          "equals": "2",
+          "label": "o parte jos (<sub>)"
+        },
+        {
+          "text": "p:has(> sub)",
+          "contains": "H2O",
+          "label": "paragraful cu formula apei"
+        }
+      ]
+    },
+    {
+      "name": "O putere e sus",
+      "visible": true,
+      "steps": [
+        {
+          "text": "sup",
+          "nonEmpty": true,
+          "label": "o parte sus (<sup>)"
+        }
+      ]
+    },
+    {
+      "name": "O notiță pe margine e mică, iar un cuvânt e evidențiat",
+      "visible": true,
+      "steps": [
+        {
+          "text": "small",
+          "nonEmpty": true,
+          "label": "o notiță pe margine (<small>)"
+        },
+        {
+          "text": "mark",
+          "nonEmpty": true,
+          "label": "un cuvânt evidențiat (<mark>)"
+        }
+      ]
+    }
+  ]
+}

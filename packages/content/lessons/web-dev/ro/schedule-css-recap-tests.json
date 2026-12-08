@@ -1,0 +1,94 @@
+{
+  "cases": [
+    {
+      "name": "Fiecare stare are un semn înaintea ei",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "style": "#flights tbody tr:nth-child(1) td.status",
+          "prop": "content",
+          "pseudo": "::before",
+          "not": "none",
+          "label": "::before-ul stării zborului 1"
+        },
+        {
+          "style": "#flights tbody tr:nth-child(2) td.status",
+          "prop": "content",
+          "pseudo": "::before",
+          "not": "none",
+          "label": "::before-ul stării zborului 2"
+        },
+        {
+          "style": "#flights tbody tr:nth-child(3) td.status",
+          "prop": "content",
+          "pseudo": "::before",
+          "not": "none",
+          "label": "::before-ul stării zborului 3"
+        },
+        {
+          "style": "#flights tbody tr:nth-child(4) td.status",
+          "prop": "content",
+          "pseudo": "::before",
+          "not": "none",
+          "label": "::before-ul stării zborului 4"
+        }
+      ]
+    },
+    {
+      "name": "Fiecare fel de stare arată diferit",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "differs": "#flights tbody tr:nth-child(1) td.status",
+          "from": "#flights tbody tr:nth-child(3) td.status, #flights tbody tr:nth-child(5) td.status",
+          "props": ["color", "background-color"],
+          "fromLabel": "statusurile On time și Delayed",
+          "label": "starea Boarding"
+        },
+        {
+          "differs": "#flights tbody tr:nth-child(1) td.status",
+          "from": "#flights tbody tr:nth-child(4) td.status",
+          "props": ["color"],
+          "fromLabel": "statusul Cancelled",
+          "label": "starea Boarding"
+        },
+        {
+          "differs": "#flights tbody tr:nth-child(5) td.status",
+          "from": "#flights tbody tr:nth-child(3) td.status",
+          "props": ["color", "background-color"],
+          "fromLabel": "statusul Delayed",
+          "label": "starea On time"
+        },
+        {
+          "differs": "#flights tbody tr:nth-child(2) td.status",
+          "from": "#flights tbody tr:nth-child(4) td.status",
+          "props": ["color", "background-color"],
+          "fromLabel": "statusul Cancelled",
+          "label": "starea On time"
+        },
+        {
+          "differs": "#flights tbody tr:nth-child(3) td.status",
+          "from": "#flights tbody tr:nth-child(4) td.status",
+          "props": ["color"],
+          "fromLabel": "statusul Cancelled",
+          "label": "starea Delayed"
+        }
+      ]
+    },
+    {
+      "name": "Fiecare stare se citește ușor",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "contrast": "#flights tbody td.status",
+          "atLeast": 4.5,
+          "every": true,
+          "label": "fiecare stare"
+        }
+      ]
+    }
+  ]
+}

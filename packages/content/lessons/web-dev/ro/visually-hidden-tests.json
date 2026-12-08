@@ -1,0 +1,71 @@
+{
+  "cases": [
+    {
+      "name": "Eticheta LIVE are o propoziție pentru cititoarele de ecran",
+      "visible": true,
+      "page": "dashboard.html",
+      "steps": [
+        {
+          "text": "#pad-panel .live .visually-hidden",
+          "nonEmpty": true,
+          "label": "textul pentru cititoarele de ecran (.visually-hidden) în eticheta LIVE"
+        },
+        {
+          "style": "#pad-panel .live .visually-hidden",
+          "prop": "display",
+          "not": "none",
+          "label": "textul pentru cititoarele de ecran, pe care un cititor de ecran îl citește în continuare"
+        },
+        {
+          "style": "#pad-panel .live .visually-hidden",
+          "prop": "visibility",
+          "equals": "visible",
+          "label": "textul pentru cititoarele de ecran, pe care un cititor de ecran îl citește în continuare"
+        }
+      ]
+    },
+    {
+      "name": "Ochiul vede doar LIVE",
+      "visible": true,
+      "page": "dashboard.html",
+      "steps": [
+        {
+          "size": "#pad-panel .live .visually-hidden",
+          "maxWidth": 1,
+          "maxHeight": 1,
+          "label": "textul pentru cititoarele de ecran"
+        },
+        {
+          "style": "#pad-panel .live .visually-hidden",
+          "prop": "overflow-x",
+          "equals": "hidden",
+          "label": "textul pentru cititoarele de ecran, ale cărui cuvinte nu ies din cutia lui"
+        },
+        {
+          "size": "#pad-panel .live",
+          "maxWidth": 90,
+          "label": "eticheta LIVE"
+        },
+        {
+          "fits": true
+        }
+      ]
+    },
+    {
+      "name": "Și pe un telefon",
+      "width": 375,
+      "page": "dashboard.html",
+      "steps": [
+        {
+          "size": "#pad-panel .live .visually-hidden",
+          "maxWidth": 1,
+          "maxHeight": 1,
+          "label": "textul pentru cititoarele de ecran"
+        },
+        {
+          "fits": true
+        }
+      ]
+    }
+  ]
+}

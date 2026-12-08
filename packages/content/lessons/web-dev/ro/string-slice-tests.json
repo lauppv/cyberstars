@@ -1,0 +1,145 @@
+{
+  "cases": [
+    {
+      "name": "Tichetul arată inițialele numelui",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Ida Moreau",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "text": "#pass-initials",
+          "equals": "IM",
+          "label": "inițialele de pe tichet (#pass-initials)"
+        },
+        {
+          "fill": "#passenger",
+          "text": "Noah Berg",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "text": "#pass-initials",
+          "equals": "NB",
+          "label": "inițialele de pe tichet (#pass-initials)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Un cuvânt dă o literă, iar fără nume nu e nicio literă",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Ida",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "text": "#pass-initials",
+          "equals": "I",
+          "label": "inițialele de pe tichet pentru un nume dintr-un cuvânt (#pass-initials)"
+        },
+        {
+          "fill": "#passenger",
+          "text": "",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "text": "#pass-initials",
+          "equals": "",
+          "label": "inițialele de pe tichet fără nume (#pass-initials)"
+        },
+        {
+          "text": "#pass-name",
+          "equals": "No name yet",
+          "label": "numele de pe tichet (#pass-name)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Spațiile din jurul numelui nu contează, iar restul merge în continuare",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "  Lena Park ",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "text": "#pass-initials",
+          "equals": "LP",
+          "label": "inițialele de pe tichet cu spații în jurul numelui (#pass-initials)"
+        },
+        {
+          "fill": "#email",
+          "text": "lena@station.example",
+          "label": "căsuța pentru email"
+        },
+        {
+          "text": "#pass-role",
+          "equals": "crew",
+          "label": "rândul Traveling as de pe tichet (#pass-role)"
+        }
+      ]
+    },
+    {
+      "name": "Alte nume, lungi și scurte",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Clara Diaz Lopez",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "text": "#pass-initials",
+          "equals": "CD",
+          "label": "inițialele de pe tichet pentru un nume din trei cuvinte (#pass-initials)"
+        },
+        {
+          "fill": "#passenger",
+          "text": "Oliver Grant",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "text": "#pass-initials",
+          "equals": "OG",
+          "label": "inițialele de pe tichet (#pass-initials)"
+        },
+        {
+          "fill": "#passenger",
+          "text": "Kenji",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "text": "#pass-initials",
+          "equals": "K",
+          "label": "inițialele de pe tichet (#pass-initials)"
+        },
+        {
+          "fill": "#passenger",
+          "text": "Sofia Lind",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "text": "#pass-initials",
+          "equals": "SL",
+          "label": "inițialele de pe tichet (#pass-initials)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

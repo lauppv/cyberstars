@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "name": "Textul paginii e într-o listă care se termină cu sans-serif",
+      "visible": true,
+      "steps": [
+        {
+          "style": "p",
+          "prop": "font-family",
+          "endsWith": "sans-serif",
+          "label": "paragrafele"
+        }
+      ]
+    },
+    {
+      "name": "Cel mai mare titlu are fontul lui",
+      "visible": true,
+      "steps": [
+        {
+          "differs": "h1",
+          "from": "p",
+          "props": ["font-family"],
+          "fromLabel": "paragrafele",
+          "label": "cel mai mare titlu"
+        }
+      ]
+    }
+  ]
+}

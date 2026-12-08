@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "name": "Un banner urmează după introducere",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "exists": "h1 + p + div.banner",
+          "label": "o cutie cu clasa banner imediat după introducere"
+        }
+      ]
+    },
+    {
+      "name": "Arată stația, acoperind tot, centrată",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "style": ".banner",
+          "prop": "background-image",
+          "endsWith": "/img/station.svg\")",
+          "label": "bannerul"
+        },
+        {
+          "style": ".banner",
+          "prop": "background-size",
+          "equals": "cover",
+          "label": "bannerul"
+        },
+        {
+          "style": ".banner",
+          "prop": "background-position",
+          "equals": "50% 50%",
+          "label": "bannerul"
+        }
+      ]
+    },
+    {
+      "name": "Are între 120 și 240 de pixeli înălțime",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "size": ".banner",
+          "minHeight": 120,
+          "maxHeight": 240,
+          "label": "bannerul"
+        }
+      ]
+    }
+  ]
+}

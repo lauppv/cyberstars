@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "name": "Tabla își păstrează ordinea",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "logged": "First on the board: SL-101"
+        }
+      ]
+    },
+    {
+      "name": "Copia sortată începe cu cel mai devreme",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "logged": "Earliest: SL-103"
+        },
+        {
+          "text": "#last-departure",
+          "equals": "Last departure: SL-104 at 11:00",
+          "label": "paragraful #last-departure"
+        }
+      ]
+    }
+  ]
+}

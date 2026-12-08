@@ -1,0 +1,43 @@
+{
+  "cases": [
+    {
+      "name": "Orice card are cel puțin 140 de pixeli înălțime",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "size": "#cards > .card:nth-child(1)",
+          "minHeight": 140,
+          "label": "cardul 1"
+        },
+        {
+          "size": "#cards > .card:nth-child(2)",
+          "minHeight": 140,
+          "label": "cardul 2"
+        },
+        {
+          "size": "#cards > .card:nth-child(3)",
+          "minHeight": 140,
+          "label": "cardul 3"
+        },
+        {
+          "size": "#cards > .card:nth-child(4)",
+          "minHeight": 140,
+          "label": "cardul 4"
+        }
+      ]
+    },
+    {
+      "name": "Lista de sarcini are cel mult 600 de pixeli lățime",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "size": "#duty + ol",
+          "maxWidth": 600,
+          "label": "lista de sarcini"
+        }
+      ]
+    }
+  ]
+}

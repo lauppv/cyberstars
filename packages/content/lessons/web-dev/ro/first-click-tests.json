@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "name": "Butonul e acolo, iar starea așteaptă",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "text": "button#wake",
+          "equals": "Wake the crew",
+          "label": "butonul (<button id=\"wake\">)"
+        },
+        {
+          "text": "#status",
+          "equals": "Directory checked",
+          "label": "rândul de stare înainte de click"
+        }
+      ]
+    },
+    {
+      "name": "Un click trezește echipajul",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "click": "button#wake",
+          "label": "butonul Wake the crew"
+        },
+        {
+          "text": "#status",
+          "equals": "The crew is awake",
+          "label": "rândul de stare"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

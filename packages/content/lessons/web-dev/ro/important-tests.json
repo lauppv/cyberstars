@@ -1,0 +1,41 @@
+{
+  "cases": [
+    {
+      "name": "schedule.html leagă board.css după style.css",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "exists": "head link[href=\"style.css\"] ~ link[href=\"board.css\"]",
+          "label": "un <link> spre board.css după cel spre style.css"
+        }
+      ]
+    },
+    {
+      "name": "Caption-ul e cu italic, din board.css",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "style": "#flights caption",
+          "prop": "font-style",
+          "equals": "italic",
+          "label": "caption-ul"
+        }
+      ]
+    },
+    {
+      "name": "Fiecare paragraf își păstrează culoarea deschisă",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "contrast": "p",
+          "atLeast": 4.5,
+          "every": true,
+          "label": "orice paragraf"
+        }
+      ]
+    }
+  ]
+}

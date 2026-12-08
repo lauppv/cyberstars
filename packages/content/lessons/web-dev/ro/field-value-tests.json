@@ -1,0 +1,120 @@
+{
+  "cases": [
+    {
+      "name": "Tichetul și butonul lui sunt acolo",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "text": "button#show-pass",
+          "equals": "Show my pass",
+          "label": "butonul (<button id=\"show-pass\">)"
+        },
+        {
+          "exists": "#pass-name",
+          "label": "numele de pe tichet (#pass-name)"
+        }
+      ]
+    },
+    {
+      "name": "Un click pune pe tichet numele scris",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Ida Moreau",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "click": "button#show-pass",
+          "label": "butonul Show my pass"
+        },
+        {
+          "text": "#pass-name",
+          "equals": "Ida Moreau",
+          "label": "numele de pe tichet (#pass-name)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Butonul nu trimite niciodată formularul",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Ida Moreau",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "ida@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-102",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "click": "button#show-pass",
+          "label": "butonul Show my pass"
+        },
+        {
+          "notSent": true
+        },
+        {
+          "text": "#pass-name",
+          "equals": "Ida Moreau",
+          "label": "numele de pe tichet (#pass-name)"
+        }
+      ]
+    },
+    {
+      "name": "Alte nume, unul după altul",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Noah Berg",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "click": "button#show-pass",
+          "label": "butonul Show my pass"
+        },
+        {
+          "text": "#pass-name",
+          "equals": "Noah Berg",
+          "label": "numele de pe tichet (#pass-name)"
+        },
+        {
+          "fill": "#passenger",
+          "text": "Sofia Lind",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "click": "button#show-pass",
+          "label": "butonul Show my pass"
+        },
+        {
+          "text": "#pass-name",
+          "equals": "Sofia Lind",
+          "label": "numele de pe tichet (#pass-name)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

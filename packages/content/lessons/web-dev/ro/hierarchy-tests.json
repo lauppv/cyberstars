@@ -1,0 +1,84 @@
+{
+  "cases": [
+    {
+      "name": "Book my seat iese cel mai mult în evidență",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "style": "#booking [type=\"submit\" i]",
+          "prop": "font-size",
+          "atLeast": 18,
+          "label": "butonul Book my seat"
+        },
+        {
+          "size": "#booking [type=\"submit\" i]",
+          "minHeight": 44,
+          "label": "butonul Book my seat"
+        },
+        {
+          "differs": "#booking [type=\"submit\" i]",
+          "from": "#booking [type=\"reset\" i]",
+          "props": ["background-color", "color", "border-top-color", "border-top-style"],
+          "label": "butonul Book my seat",
+          "fromLabel": "butonul care golește formularul"
+        },
+        {
+          "contrast": "#booking [type=\"submit\" i]",
+          "atLeast": 4.5,
+          "label": "butonul Book my seat"
+        }
+      ]
+    },
+    {
+      "name": "Clear the form rămâne discret, dar se citește",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "style": "#booking [type=\"reset\" i]",
+          "prop": "font-size",
+          "atMost": 16,
+          "label": "butonul care golește formularul"
+        },
+        {
+          "contrast": "#booking [type=\"reset\" i]",
+          "atLeast": 4.5,
+          "label": "butonul care golește formularul"
+        }
+      ]
+    },
+    {
+      "name": "Pe un telefon",
+      "page": "boarding.html",
+      "width": 375,
+      "steps": [
+        {
+          "style": "#booking [type=\"submit\" i]",
+          "prop": "font-size",
+          "atLeast": 18,
+          "label": "butonul Book my seat"
+        },
+        {
+          "size": "#booking [type=\"submit\" i]",
+          "minHeight": 44,
+          "label": "butonul Book my seat"
+        },
+        {
+          "contrast": "#booking [type=\"submit\" i]",
+          "atLeast": 4.5,
+          "label": "butonul Book my seat"
+        },
+        {
+          "style": "#booking [type=\"reset\" i]",
+          "prop": "font-size",
+          "atMost": 16,
+          "label": "butonul care golește formularul"
+        },
+        {
+          "fits": true
+        }
+      ]
+    }
+  ]
+}

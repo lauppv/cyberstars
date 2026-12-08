@@ -1,0 +1,17 @@
+{
+  "cases": [
+    {
+      "name": "Pagina poate arăta orice literă",
+      "visible": true,
+      "steps": [
+        {
+          "attr": "head meta[charset]",
+          "name": "charset",
+          "equals": "UTF-8",
+          "ignoreCase": true,
+          "label": "un tag <meta> în <head>"
+        }
+      ]
+    }
+  ]
+}

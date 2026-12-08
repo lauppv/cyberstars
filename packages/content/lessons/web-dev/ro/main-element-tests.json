@@ -1,0 +1,181 @@
+{
+  "cases": [
+    {
+      "name": "Pagina principală are partea ei proprie",
+      "visible": true,
+      "steps": [
+        {
+          "count": "main",
+          "equals": 1,
+          "label": "partea proprie a paginii (<main>)"
+        },
+        {
+          "exists": "body > main h1",
+          "label": "cel mai mare titlu, în <main>"
+        },
+        {
+          "exists": "main #today",
+          "label": "partea despre azi (#today), în <main>"
+        },
+        {
+          "count": "main header, main footer",
+          "equals": 0,
+          "label": "un header sau un footer în <main>"
+        },
+        {
+          "count": "body > :not(header, main, footer, script)",
+          "equals": 0,
+          "label": "elemente direct în <body>, în afara headerului, a lui <main> și a footerului"
+        },
+        {
+          "order": ["body > header", "body > main", "body > footer"],
+          "label": "headerul, <main> și footerul"
+        }
+      ]
+    },
+    {
+      "name": "Și crew.html are partea ei proprie",
+      "visible": true,
+      "steps": [
+        {
+          "open": "crew.html"
+        },
+        {
+          "count": "main",
+          "equals": 1,
+          "label": "partea proprie a paginii (<main>)"
+        },
+        {
+          "exists": "body > main h1",
+          "label": "cel mai mare titlu, în <main>"
+        },
+        {
+          "exists": "main #cards",
+          "label": "cardurile echipajului (#cards), în <main>"
+        },
+        {
+          "count": "main header, main footer",
+          "equals": 0,
+          "label": "un header sau un footer în <main>"
+        },
+        {
+          "count": "body > :not(header, main, footer, script)",
+          "equals": 0,
+          "label": "elemente direct în <body>, în afara headerului, a lui <main> și a footerului"
+        },
+        {
+          "order": ["body > header", "body > main", "body > footer"],
+          "label": "headerul, <main> și footerul"
+        }
+      ]
+    },
+    {
+      "name": "Și people/vega.html are partea ei proprie",
+      "visible": true,
+      "steps": [
+        {
+          "open": "people/vega.html"
+        },
+        {
+          "count": "main",
+          "equals": 1,
+          "label": "partea proprie a paginii (<main>)"
+        },
+        {
+          "exists": "body > main h1",
+          "label": "cel mai mare titlu, în <main>"
+        },
+        {
+          "exists": "main img",
+          "label": "poza comandantului, în <main>"
+        },
+        {
+          "count": "main header, main footer",
+          "equals": 0,
+          "label": "un header sau un footer în <main>"
+        },
+        {
+          "count": "body > :not(header, main, footer, script)",
+          "equals": 0,
+          "label": "elemente direct în <body>, în afara headerului, a lui <main> și a footerului"
+        },
+        {
+          "order": ["body > header", "body > main", "body > footer"],
+          "label": "headerul, <main> și footerul"
+        }
+      ]
+    },
+    {
+      "name": "Și schedule.html are partea ei proprie",
+      "visible": true,
+      "steps": [
+        {
+          "open": "schedule.html"
+        },
+        {
+          "count": "main",
+          "equals": 1,
+          "label": "partea proprie a paginii (<main>)"
+        },
+        {
+          "exists": "body > main h1",
+          "label": "cel mai mare titlu, în <main>"
+        },
+        {
+          "exists": "main #flights",
+          "label": "tabelul zborurilor (#flights), în <main>"
+        },
+        {
+          "count": "main header, main footer",
+          "equals": 0,
+          "label": "un header sau un footer în <main>"
+        },
+        {
+          "count": "body > :not(header, main, footer, script)",
+          "equals": 0,
+          "label": "elemente direct în <body>, în afara headerului, a lui <main> și a footerului"
+        },
+        {
+          "order": ["body > header", "body > main", "body > footer"],
+          "label": "headerul, <main> și footerul"
+        }
+      ]
+    },
+    {
+      "name": "Și boarding.html are partea ei proprie",
+      "visible": true,
+      "steps": [
+        {
+          "open": "boarding.html"
+        },
+        {
+          "count": "main",
+          "equals": 1,
+          "label": "partea proprie a paginii (<main>)"
+        },
+        {
+          "exists": "body > main h1",
+          "label": "cel mai mare titlu, în <main>"
+        },
+        {
+          "exists": "main #booking",
+          "label": "formularul de rezervare (#booking), în <main>"
+        },
+        {
+          "count": "main header, main footer",
+          "equals": 0,
+          "label": "un header sau un footer în <main>"
+        },
+        {
+          "count": "body > :not(header, main, footer, script)",
+          "equals": 0,
+          "label": "elemente direct în <body>, în afara headerului, a lui <main> și a footerului"
+        },
+        {
+          "order": ["body > header", "body > main", "body > footer"],
+          "label": "headerul, <main> și footerul"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "name": "O căsuță pentru note, cu loc pentru câteva rânduri, goală la început",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "exists": "textarea#notes",
+          "label": "o căsuță pentru un text mai lung (textarea) cu id-ul notes"
+        },
+        {
+          "size": "#notes",
+          "minHeight": 56,
+          "label": "căsuța pentru note, destul de înaltă pentru trei rânduri"
+        },
+        {
+          "value": "#notes",
+          "empty": true,
+          "label": "căsuța pentru note la început"
+        },
+        {
+          "click": "label[for=\"notes\"], label:has(#notes)",
+          "label": "eticheta căsuței pentru note"
+        },
+        {
+          "exists": "#notes:focus",
+          "label": "căsuța pentru note, gata de scris după un click pe eticheta ei"
+        }
+      ]
+    },
+    {
+      "name": "Formularul trimite notele",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#notes",
+          "text": "Window seat, please. I get cold.",
+          "label": "căsuța pentru note"
+        },
+        {
+          "exists": "form:has(#passenger):valid",
+          "label": "formularul de rezervare gata de trimis, fără nicio căsuță refuzată de browser"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "sent": {
+            "notes": "Window seat, please. I get cold."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Note pe două rânduri",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#notes",
+          "text": "I travel with a cat.\nShe is very calm.",
+          "label": "căsuța pentru note"
+        },
+        {
+          "exists": "form:has(#passenger):valid",
+          "label": "formularul de rezervare gata de trimis, fără nicio căsuță refuzată de browser"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "sent": {
+            "notes": "I travel with a cat.\nShe is very calm."
+          }
+        }
+      ]
+    }
+  ]
+}

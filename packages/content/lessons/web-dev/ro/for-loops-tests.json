@@ -1,0 +1,33 @@
+{
+  "cases": [
+    {
+      "name": "Numărătoarea merge de la 5 la 1",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "5"
+        },
+        {
+          "logged": "3"
+        },
+        {
+          "logged": "2"
+        },
+        {
+          "logged": "1"
+        }
+      ]
+    },
+    {
+      "name": "Apoi Liftoff!",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "Liftoff!"
+        }
+      ]
+    }
+  ]
+}

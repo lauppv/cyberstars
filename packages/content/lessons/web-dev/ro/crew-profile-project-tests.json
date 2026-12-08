@@ -1,0 +1,159 @@
+{
+  "cases": [
+    {
+      "name": "Scheletul: doctype, engleză, orice literă, tab-ul",
+      "visible": true,
+      "steps": [
+        {
+          "doctype": true
+        },
+        {
+          "exists": "html[lang|=\"en\" i]",
+          "label": "tag-ul <html> cu lang pus pe engleză"
+        },
+        {
+          "attr": "head meta[charset]",
+          "name": "charset",
+          "equals": "UTF-8",
+          "ignoreCase": true,
+          "label": "un tag <meta> în <head>"
+        },
+        {
+          "text": "head > title",
+          "equals": "Crew Profile",
+          "label": "un <title> în <head>"
+        }
+      ]
+    },
+    {
+      "name": "Numele e singurul cel mai mare titlu, iar meseria e sub el",
+      "visible": true,
+      "steps": [
+        {
+          "count": "h1",
+          "equals": 1,
+          "label": "cele mai mari titluri"
+        },
+        {
+          "text": "h1",
+          "nonEmpty": true,
+          "label": "numele"
+        },
+        {
+          "text": "h1 + p.role",
+          "nonEmpty": true,
+          "label": "meseria, chiar sub nume (<p class=\"role\">)"
+        }
+      ]
+    },
+    {
+      "name": "Două părți, ceva important și un link de email",
+      "visible": true,
+      "steps": [
+        {
+          "count": "h1 ~ h2",
+          "atLeast": 2,
+          "label": "titluri de parte (<h2>)"
+        },
+        {
+          "outline": true
+        },
+        {
+          "text": "h2 ~ p strong",
+          "nonEmpty": true,
+          "label": "ceva important (<strong>) într-o parte"
+        },
+        {
+          "exists": "a[href^=\"mailto:\"]",
+          "label": "un link care începe un email"
+        }
+      ]
+    },
+    {
+      "name": "style.css îi dă paginii aspectul",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "head link[rel=\"stylesheet\"][href=\"style.css\"]",
+          "label": "un <link> spre style.css în <head>"
+        },
+        {
+          "style": "h1",
+          "prop": "text-align",
+          "equals": "center",
+          "label": "numele"
+        },
+        {
+          "style": "p.role",
+          "prop": "font-style",
+          "equals": "italic",
+          "label": "meseria"
+        }
+      ]
+    },
+    {
+      "name": "Orice regulă e în style.css",
+      "visible": false,
+      "files": {
+        "style.css": "h1 { color: rgb(1, 2, 3); }"
+      },
+      "steps": [
+        {
+          "style": "h1",
+          "prop": "color",
+          "equals": "rgb(1, 2, 3)",
+          "label": "numele"
+        }
+      ]
+    },
+    {
+      "name": "Textul se citește bine",
+      "visible": true,
+      "steps": [
+        {
+          "contrast": "h1, h2",
+          "atLeast": 3,
+          "every": true,
+          "label": "orice titlu"
+        },
+        {
+          "contrast": "p",
+          "atLeast": 4.5,
+          "every": true,
+          "label": "orice paragraf"
+        }
+      ]
+    },
+    {
+      "name": "Textul crește odată cu mărimea textului aleasă de vizitator",
+      "visible": false,
+      "files": {
+        "zoom.css": "html { font-size: 32px; }\n",
+        "zoomed.html": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n    <link rel=\"stylesheet\" href=\"zoom.css\" />\n  </head>\n  <body>\n    <h1>Ada Okafor</h1>\n    <p class=\"role\">Pilot</p>\n  </body>\n</html>\n"
+      },
+      "page": "zoomed.html",
+      "steps": [
+        {
+          "size": "h1",
+          "minHeight": 40,
+          "label": "numele, pentru un vizitator cu textul de 32px"
+        },
+        {
+          "size": "p.role",
+          "minHeight": 30,
+          "label": "meseria, pentru un vizitator cu textul de 32px"
+        }
+      ]
+    },
+    {
+      "name": "Încape pe telefon",
+      "visible": true,
+      "width": 375,
+      "steps": [
+        {
+          "fits": true
+        }
+      ]
+    }
+  ]
+}

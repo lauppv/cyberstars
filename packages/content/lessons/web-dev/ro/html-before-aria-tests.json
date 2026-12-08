@@ -1,0 +1,222 @@
+{
+  "cases": [
+    {
+      "name": "Pagina de setări e o pagină ca celelalte",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "doctype": true
+        },
+        {
+          "attr": "html",
+          "name": "lang",
+          "equals": "en",
+          "label": "limba paginii (lang pe <html>)"
+        },
+        {
+          "text": "head > title",
+          "nonEmpty": true,
+          "label": "numele tab-ului (<title>)"
+        },
+        {
+          "count": "h1",
+          "equals": 1,
+          "label": "titluri cele mai mari (<h1>)"
+        },
+        {
+          "exists": "body > header:first-child",
+          "label": "un header (<header>) chiar în partea de sus a paginii"
+        },
+        {
+          "exists": "body > main h1",
+          "label": "conținutul paginii în <main>, cu titlul lui"
+        },
+        {
+          "text": "body > footer:last-child",
+          "contains": "Docking Ring B",
+          "label": "footerul (<footer>) chiar la sfârșitul paginii"
+        },
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "outline": true
+        }
+      ]
+    },
+    {
+      "name": "Trei butoane adevărate pentru temă",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "exists": "main #theme-buttons",
+          "label": "cutia cu butoanele de temă (#theme-buttons) în partea principală"
+        },
+        {
+          "exists": "#theme-buttons > button#theme-light[type=\"button\"]",
+          "label": "butonul Light (un <button type=\"button\"> cu id-ul theme-light)"
+        },
+        {
+          "exists": "#theme-buttons > button#theme-dark[type=\"button\"]",
+          "label": "butonul Dark (un <button type=\"button\"> cu id-ul theme-dark)"
+        },
+        {
+          "exists": "#theme-buttons > button#theme-system[type=\"button\"]",
+          "label": "butonul System (un <button type=\"button\"> cu id-ul theme-system)"
+        },
+        {
+          "text": "#theme-light",
+          "contains": "Light",
+          "label": "butonul Light"
+        },
+        {
+          "text": "#theme-dark",
+          "contains": "Dark",
+          "label": "butonul Dark"
+        },
+        {
+          "text": "#theme-system",
+          "contains": "System",
+          "label": "butonul System"
+        },
+        {
+          "order": ["main h2", "#theme-buttons"],
+          "label": "un titlu, apoi butoanele de temă"
+        },
+        {
+          "press": "Tab",
+          "on": "#theme-light",
+          "label": "butonul Light"
+        },
+        {
+          "focused": "#theme-dark",
+          "label": "butonul Dark, după ce apeși Tab pe butonul Light"
+        }
+      ]
+    },
+    {
+      "name": "Meniul fiecărei pagini duce la setări",
+      "visible": true,
+      "steps": [
+        {
+          "open": "index.html"
+        },
+        {
+          "exists": "header nav a[href$=\"settings.html\"]",
+          "label": "un link la settings.html în meniul din index.html"
+        },
+        {
+          "open": "crew.html"
+        },
+        {
+          "exists": "header nav a[href$=\"settings.html\"]",
+          "label": "un link la settings.html în meniul din crew.html"
+        },
+        {
+          "open": "people/vega.html"
+        },
+        {
+          "exists": "header nav a[href$=\"settings.html\"]",
+          "label": "un link la settings.html în meniul din people/vega.html"
+        },
+        {
+          "open": "schedule.html"
+        },
+        {
+          "exists": "header nav a[href$=\"settings.html\"]",
+          "label": "un link la settings.html în meniul din schedule.html"
+        },
+        {
+          "open": "boarding.html"
+        },
+        {
+          "exists": "header nav a[href$=\"settings.html\"]",
+          "label": "un link la settings.html în meniul din boarding.html"
+        },
+        {
+          "open": "wiki-greenhouse.html"
+        },
+        {
+          "exists": "header nav a[href$=\"settings.html\"]",
+          "label": "un link la settings.html în meniul din wiki-greenhouse.html"
+        },
+        {
+          "open": "wiki-airlock.html"
+        },
+        {
+          "exists": "header nav a[href$=\"settings.html\"]",
+          "label": "un link la settings.html în meniul din wiki-airlock.html"
+        },
+        {
+          "open": "wiki.html"
+        },
+        {
+          "exists": "header nav a[href$=\"settings.html\"]",
+          "label": "un link la settings.html în meniul din wiki.html"
+        },
+        {
+          "open": "wiki-tools.html"
+        },
+        {
+          "exists": "header nav a[href$=\"settings.html\"]",
+          "label": "un link la settings.html în meniul din wiki-tools.html"
+        },
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "exists": "header nav a[href$=\"settings.html\"]",
+          "label": "un link la settings.html în meniul din dashboard.html"
+        },
+        {
+          "open": "settings.html"
+        },
+        {
+          "exists": "header nav a[href$=\"settings.html\"]",
+          "label": "un link la settings.html în meniul din settings.html"
+        }
+      ]
+    },
+    {
+      "name": "Linkul din meniu către setări merge, și de pe pagina comandantului",
+      "steps": [
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "header nav a[href$=\"settings.html\"]",
+          "label": "linkul din meniu către setări"
+        },
+        {
+          "at": "settings.html"
+        },
+        {
+          "open": "people/vega.html"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "header nav a[href$=\"settings.html\"]",
+          "label": "linkul din meniu către setări"
+        },
+        {
+          "at": "settings.html"
+        }
+      ]
+    }
+  ]
+}

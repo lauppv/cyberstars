@@ -1,0 +1,194 @@
+{
+  "cases": [
+    {
+      "name": "Pagina de bord e o pagină ca celelalte",
+      "visible": true,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "doctype": true
+        },
+        {
+          "attr": "html",
+          "name": "lang",
+          "equals": "en",
+          "label": "limba paginii (lang pe <html>)"
+        },
+        {
+          "text": "head > title",
+          "nonEmpty": true,
+          "label": "numele tab-ului (<title>)"
+        },
+        {
+          "count": "h1",
+          "equals": 1,
+          "label": "titluri cele mai mari (<h1>)"
+        },
+        {
+          "exists": "body > header:first-child",
+          "label": "un header (<header>) chiar în partea de sus a paginii"
+        },
+        {
+          "text": "header .site-name",
+          "contains": "Orbital Station 7",
+          "label": "numele stației în header (.site-name)"
+        },
+        {
+          "exists": "body > main h1",
+          "label": "conținutul paginii în <main>, cu titlul lui"
+        },
+        {
+          "text": "body > footer:last-child",
+          "contains": "Docking Ring B",
+          "label": "footerul (<footer>) chiar la sfârșitul paginii"
+        },
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "header nav",
+          "label": "meniul (nav-ul din header)"
+        }
+      ]
+    },
+    {
+      "name": "Video-ul lansării, cu butoanele lui",
+      "visible": true,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "exists": "main video#launch-video",
+          "label": "video-ul lansării (#launch-video) în partea principală"
+        },
+        {
+          "attr": "#launch-video",
+          "name": "controls",
+          "label": "video-ul lansării"
+        },
+        {
+          "loaded": "#launch-video",
+          "label": "video-ul lansării"
+        },
+        {
+          "visible": "#launch-video",
+          "label": "video-ul lansării"
+        }
+      ]
+    },
+    {
+      "name": "Meniul fiecărei pagini duce la pagina de bord",
+      "visible": true,
+      "steps": [
+        {
+          "open": "index.html"
+        },
+        {
+          "exists": "header nav a[href$=\"dashboard.html\"]",
+          "label": "un link către dashboard.html în meniul din index.html"
+        },
+        {
+          "open": "crew.html"
+        },
+        {
+          "exists": "header nav a[href$=\"dashboard.html\"]",
+          "label": "un link către dashboard.html în meniul din crew.html"
+        },
+        {
+          "open": "people/vega.html"
+        },
+        {
+          "exists": "header nav a[href$=\"dashboard.html\"]",
+          "label": "un link către dashboard.html în meniul din people/vega.html"
+        },
+        {
+          "open": "schedule.html"
+        },
+        {
+          "exists": "header nav a[href$=\"dashboard.html\"]",
+          "label": "un link către dashboard.html în meniul din schedule.html"
+        },
+        {
+          "open": "boarding.html"
+        },
+        {
+          "exists": "header nav a[href$=\"dashboard.html\"]",
+          "label": "un link către dashboard.html în meniul din boarding.html"
+        },
+        {
+          "open": "wiki.html"
+        },
+        {
+          "exists": "header nav a[href$=\"dashboard.html\"]",
+          "label": "un link către dashboard.html în meniul din wiki.html"
+        },
+        {
+          "open": "wiki-greenhouse.html"
+        },
+        {
+          "exists": "header nav a[href$=\"dashboard.html\"]",
+          "label": "un link către dashboard.html în meniul din wiki-greenhouse.html"
+        },
+        {
+          "open": "wiki-airlock.html"
+        },
+        {
+          "exists": "header nav a[href$=\"dashboard.html\"]",
+          "label": "un link către dashboard.html în meniul din wiki-airlock.html"
+        },
+        {
+          "open": "wiki-tools.html"
+        },
+        {
+          "exists": "header nav a[href$=\"dashboard.html\"]",
+          "label": "un link către dashboard.html în meniul din wiki-tools.html"
+        },
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "exists": "header nav a[href$=\"dashboard.html\"]",
+          "label": "un link către dashboard.html în meniul din dashboard.html"
+        }
+      ]
+    },
+    {
+      "name": "Linkul din meniu către pagina de bord merge, și de pe pagina comandantului",
+      "steps": [
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "header nav a[href$=\"dashboard.html\"]",
+          "label": "linkul din meniu către pagina de bord"
+        },
+        {
+          "at": "dashboard.html"
+        },
+        {
+          "open": "people/vega.html"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "header nav a[href$=\"dashboard.html\"]",
+          "label": "linkul din meniu către pagina de bord"
+        },
+        {
+          "at": "dashboard.html"
+        }
+      ]
+    }
+  ]
+}

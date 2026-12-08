@@ -1,0 +1,283 @@
+{
+  "cases": [
+    {
+      "name": "Pe un telefon, ca înainte",
+      "visible": true,
+      "width": 375,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "layout": ".stats > .stat",
+          "arrange": "column",
+          "gap": 16,
+          "label": "cardurile"
+        },
+        {
+          "against": "#next-launch",
+          "in": ".stats",
+          "side": "right",
+          "within": 1,
+          "inLabel": "cutia cu carduri (.stats)",
+          "label": "cardul următoarei lansări"
+        },
+        {
+          "size": "#crew-count",
+          "maxHeight": 210,
+          "label": "cardul echipajului"
+        },
+        {
+          "layout": ".week > li:nth-child(1), .week > li:nth-child(5)",
+          "arrange": "column",
+          "align": "start",
+          "label": "Luni și vineri, sub ea"
+        },
+        {
+          "layout": "#pad-panel, #launch-panel, #countdown-panel, #duty-panel",
+          "arrange": "column",
+          "gap": 16,
+          "label": "cele patru panouri"
+        },
+        {
+          "fits": true
+        }
+      ]
+    },
+    {
+      "name": "Într-o fereastră lată de 600 de pixeli, ca înainte",
+      "visible": true,
+      "width": 600,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "against": "#crew-count",
+          "in": ".stats",
+          "side": "top left",
+          "within": 1,
+          "inLabel": "cutia cu carduri (.stats)",
+          "label": "cardul echipajului"
+        },
+        {
+          "size": "#crew-count",
+          "minHeight": 360,
+          "label": "cardul echipajului"
+        },
+        {
+          "against": "#next-launch",
+          "in": ".stats",
+          "side": "right",
+          "within": 1,
+          "inLabel": "cutia cu carduri (.stats)",
+          "label": "cardul următoarei lansări"
+        },
+        {
+          "layout": ".week > li",
+          "arrange": "row",
+          "label": "cele șapte zile"
+        },
+        {
+          "layout": "#pad-panel, #launch-panel, #countdown-panel, #duty-panel",
+          "arrange": "column",
+          "gap": 16,
+          "label": "cele patru panouri"
+        },
+        {
+          "fits": true
+        }
+      ]
+    },
+    {
+      "name": "Pe un calculator, ca înainte",
+      "visible": true,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "against": "#crew-count",
+          "in": ".stats",
+          "side": "top left",
+          "within": 1,
+          "inLabel": "cutia cu carduri (.stats)",
+          "label": "cardul echipajului"
+        },
+        {
+          "size": "#crew-count",
+          "minHeight": 360,
+          "label": "cardul echipajului"
+        },
+        {
+          "against": "#next-launch",
+          "in": ".stats",
+          "side": "right",
+          "within": 1,
+          "inLabel": "cutia cu carduri (.stats)",
+          "label": "cardul următoarei lansări"
+        },
+        {
+          "layout": ".week > li",
+          "arrange": "row",
+          "label": "cele șapte zile"
+        },
+        {
+          "layout": "#pad-panel, #launch-panel",
+          "arrange": "row",
+          "gap": 16,
+          "label": "panoul camerei de pe rampă și cel al ultimei lansări"
+        },
+        {
+          "layout": "#countdown-panel, #duty-panel",
+          "arrange": "row",
+          "gap": 16,
+          "label": "panoul numărătorii inverse și panoul celor de serviciu"
+        },
+        {
+          "layout": "#crew-count, .stats > .stat:nth-child(2), .stats > .stat:nth-child(3)",
+          "arrange": "row",
+          "gap": 16,
+          "label": "primele trei carduri"
+        }
+      ]
+    },
+    {
+      "name": "Într-o fereastră lată de 560 de pixeli",
+      "width": 560,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "layout": ".stats > .stat",
+          "arrange": "column",
+          "gap": 16,
+          "label": "cardurile"
+        },
+        {
+          "against": "#next-launch",
+          "in": ".stats",
+          "side": "right",
+          "within": 1,
+          "inLabel": "cutia cu carduri (.stats)",
+          "label": "cardul următoarei lansări"
+        },
+        {
+          "size": "#crew-count",
+          "maxHeight": 210,
+          "label": "cardul echipajului"
+        },
+        {
+          "layout": ".week > li:nth-child(1), .week > li:nth-child(5)",
+          "arrange": "column",
+          "align": "start",
+          "label": "Luni și vineri, sub ea"
+        },
+        {
+          "layout": "#pad-panel, #launch-panel, #countdown-panel, #duty-panel",
+          "arrange": "column",
+          "gap": 16,
+          "label": "cele patru panouri"
+        },
+        {
+          "fits": true
+        }
+      ]
+    },
+    {
+      "name": "Într-o fereastră lată de 800 de pixeli",
+      "width": 800,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "against": "#crew-count",
+          "in": ".stats",
+          "side": "top left",
+          "within": 1,
+          "inLabel": "cutia cu carduri (.stats)",
+          "label": "cardul echipajului"
+        },
+        {
+          "size": "#crew-count",
+          "minHeight": 360,
+          "label": "cardul echipajului"
+        },
+        {
+          "against": "#next-launch",
+          "in": ".stats",
+          "side": "right",
+          "within": 1,
+          "inLabel": "cutia cu carduri (.stats)",
+          "label": "cardul următoarei lansări"
+        },
+        {
+          "layout": ".week > li",
+          "arrange": "row",
+          "label": "cele șapte zile"
+        },
+        {
+          "layout": "#pad-panel, #launch-panel",
+          "arrange": "row",
+          "gap": 16,
+          "label": "panoul camerei de pe rampă și cel al ultimei lansări"
+        },
+        {
+          "layout": "#countdown-panel, #duty-panel",
+          "arrange": "row",
+          "gap": 16,
+          "label": "panoul numărătorii inverse și panoul celor de serviciu"
+        },
+        {
+          "fits": true
+        }
+      ]
+    },
+    {
+      "name": "Într-o fereastră lată de 760 de pixeli",
+      "width": 760,
+      "steps": [
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "against": "#crew-count",
+          "in": ".stats",
+          "side": "top left",
+          "within": 1,
+          "inLabel": "cutia cu carduri (.stats)",
+          "label": "cardul echipajului"
+        },
+        {
+          "size": "#crew-count",
+          "minHeight": 360,
+          "label": "cardul echipajului"
+        },
+        {
+          "against": "#next-launch",
+          "in": ".stats",
+          "side": "right",
+          "within": 1,
+          "inLabel": "cutia cu carduri (.stats)",
+          "label": "cardul următoarei lansări"
+        },
+        {
+          "layout": ".week > li",
+          "arrange": "row",
+          "label": "cele șapte zile"
+        },
+        {
+          "layout": "#pad-panel, #launch-panel, #countdown-panel, #duty-panel",
+          "arrange": "column",
+          "gap": 16,
+          "label": "cele patru panouri"
+        },
+        {
+          "fits": true
+        }
+      ]
+    }
+  ]
+}

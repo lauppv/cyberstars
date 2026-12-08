@@ -1,0 +1,67 @@
+{
+  "cases": [
+    {
+      "name": "O etichetă LIVE în panoul camerei de pe rampă",
+      "visible": true,
+      "page": "dashboard.html",
+      "steps": [
+        {
+          "text": "#pad-panel .live",
+          "equals": "LIVE",
+          "label": "eticheta .live în panoul camerei de pe rampă"
+        },
+        {
+          "order": ["#pad-panel h2", "#pad-panel .live", "#pad-camera"],
+          "label": "titlul panoului, eticheta LIVE, apoi camera de pe rampă"
+        },
+        {
+          "contrast": "#pad-panel .live",
+          "atLeast": 4.5,
+          "label": "textul etichetei LIVE"
+        }
+      ]
+    },
+    {
+      "name": "Apare încet când se deschide pagina",
+      "visible": true,
+      "page": "dashboard.html",
+      "steps": [
+        {
+          "animated": "#pad-panel .live",
+          "label": "eticheta LIVE, când se deschide pagina"
+        },
+        {
+          "style": "#pad-panel .live",
+          "prop": "animation-duration",
+          "equals": "1s",
+          "label": "animația etichetei LIVE"
+        }
+      ]
+    },
+    {
+      "name": "Apoi rămâne",
+      "visible": true,
+      "page": "dashboard.html",
+      "steps": [
+        {
+          "wait": 1500
+        },
+        {
+          "animated": "#pad-panel .live",
+          "off": true,
+          "label": "eticheta LIVE, după o secundă și jumătate"
+        },
+        {
+          "style": "#pad-panel .live",
+          "prop": "opacity",
+          "equals": "1",
+          "label": "eticheta LIVE, după animația ei"
+        },
+        {
+          "visible": "#pad-panel .live",
+          "label": "eticheta LIVE"
+        }
+      ]
+    }
+  ]
+}

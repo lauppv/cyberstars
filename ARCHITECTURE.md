@@ -34,7 +34,7 @@ cyberstars/
 │       ├── visuals.ts             # Puts a multi-language course's named visuals into its lessons
 │       ├── lessons/               # Courses: python (112), c (106), java (109), linux (55),
 │       │                          #   trees-graphs (12) in python/, java/, c/ plus visuals/,
-│       │                          #   and web-dev (375, English only)
+│       │                          #   and web-dev (375, English + ro/)
 │       ├── algorithms/            # Challenge sets: python (20), java (20), c (32), and
 │       │                          #   trees-graphs (16) in python/, java/, c/
 │       ├── projects/              # Projects: python, java, c and linux, 10 each (English
@@ -102,7 +102,7 @@ Not API routes: static files generated from `packages/content/` at build time in
 
 ### Web lessons and the practice API
 
-The Web Development course is open to everyone since 2026-11-15, in English only.
+The Web Development course is open to everyone since 2026-11-15, in English and Romanian.
 
 | Method | Endpoint                                    | Auth     | Description                                                                            |
 | ------ | ------------------------------------------- | -------- | -------------------------------------------------------------------------------------- |

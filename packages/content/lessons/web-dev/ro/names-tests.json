@@ -1,0 +1,27 @@
+{
+  "cases": [
+    {
+      "name": "Consola arată buteliile de oxigen",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "Oxygen tanks: 7"
+        }
+      ]
+    },
+    {
+      "name": "Consola arată orele pe butelie",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "logged": "Hours per tank: 20"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

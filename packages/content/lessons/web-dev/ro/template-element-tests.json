@@ -1,0 +1,238 @@
+{
+  "cases": [
+    {
+      "name": "Trackerul e o pagină ca celelalte",
+      "visible": true,
+      "page": "tracker.html",
+      "steps": [
+        {
+          "doctype": true
+        },
+        {
+          "attr": "html",
+          "name": "lang",
+          "equals": "en",
+          "label": "limba paginii (lang pe <html>)"
+        },
+        {
+          "text": "head > title",
+          "nonEmpty": true,
+          "label": "numele tab-ului (<title>)"
+        },
+        {
+          "count": "h1",
+          "equals": 1,
+          "label": "titluri cele mai mari (<h1>)"
+        },
+        {
+          "exists": "body > header:first-child",
+          "label": "un header (<header>) chiar în partea de sus a paginii"
+        },
+        {
+          "exists": "body > main h1",
+          "label": "conținutul paginii în <main>, cu titlul lui"
+        },
+        {
+          "text": "body > footer:last-child",
+          "contains": "Docking Ring B",
+          "label": "footerul (<footer>) chiar la sfârșitul paginii"
+        },
+        {
+          "hidden": "header nav",
+          "label": "meniul (nav-ul din header)"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "visible": "header nav",
+          "label": "meniul (nav-ul din header)"
+        }
+      ]
+    },
+    {
+      "name": "Lista e goală, iar cardul așteaptă într-un șablon",
+      "visible": true,
+      "page": "tracker.html",
+      "steps": [
+        {
+          "exists": "main ul#ships",
+          "label": "o listă (<ul>) cu id-ul ships în partea principală"
+        },
+        {
+          "count": "#ships li",
+          "equals": 0,
+          "label": "elemente în lista #ships"
+        },
+        {
+          "exists": "main template#ship-template",
+          "label": "un <template> cu id-ul ship-template în partea principală"
+        },
+        {
+          "count": ".ship-name, .ship-class, .ship-status",
+          "equals": 0,
+          "label": "părți ale unui card arătate pe pagină"
+        }
+      ]
+    },
+    {
+      "name": "O copie a șablonului e un card întreg",
+      "visible": true,
+      "page": "tracker.html",
+      "files": {
+        "menu.js": "const mold = document.querySelector(\"#ship-template\");\nconst list = document.querySelector(\"#ships\");\nlist.append(mold.content.cloneNode(true));\nlist.append(mold.content.cloneNode(true));\n"
+      },
+      "steps": [
+        {
+          "count": "#ships > li.ship",
+          "equals": 2,
+          "label": "carduri (li.ship) în listă, după ce pui acolo două copii ale șablonului"
+        },
+        {
+          "text": "#ships > li.ship .ship-name",
+          "nonEmpty": true,
+          "label": "numele cardului (.ship-name)"
+        },
+        {
+          "text": "#ships > li.ship .ship-class",
+          "nonEmpty": true,
+          "label": "clasa cardului (.ship-class)"
+        },
+        {
+          "text": "#ships > li.ship .ship-status",
+          "nonEmpty": true,
+          "label": "starea cardului (.ship-status)"
+        },
+        {
+          "order": [
+            "#ships > li.ship .ship-name",
+            "#ships > li.ship .ship-class",
+            "#ships > li.ship .ship-status"
+          ],
+          "label": "numele, apoi clasa, apoi starea"
+        }
+      ]
+    },
+    {
+      "name": "Meniul fiecărei pagini duce la tracker",
+      "visible": true,
+      "steps": [
+        {
+          "open": "index.html"
+        },
+        {
+          "exists": "header nav a[href$=\"tracker.html\"]",
+          "label": "un link la tracker.html în meniul din index.html"
+        },
+        {
+          "open": "crew.html"
+        },
+        {
+          "exists": "header nav a[href$=\"tracker.html\"]",
+          "label": "un link la tracker.html în meniul din crew.html"
+        },
+        {
+          "open": "people/vega.html"
+        },
+        {
+          "exists": "header nav a[href$=\"tracker.html\"]",
+          "label": "un link la tracker.html în meniul din people/vega.html"
+        },
+        {
+          "open": "schedule.html"
+        },
+        {
+          "exists": "header nav a[href$=\"tracker.html\"]",
+          "label": "un link la tracker.html în meniul din schedule.html"
+        },
+        {
+          "open": "boarding.html"
+        },
+        {
+          "exists": "header nav a[href$=\"tracker.html\"]",
+          "label": "un link la tracker.html în meniul din boarding.html"
+        },
+        {
+          "open": "wiki-greenhouse.html"
+        },
+        {
+          "exists": "header nav a[href$=\"tracker.html\"]",
+          "label": "un link la tracker.html în meniul din wiki-greenhouse.html"
+        },
+        {
+          "open": "wiki-airlock.html"
+        },
+        {
+          "exists": "header nav a[href$=\"tracker.html\"]",
+          "label": "un link la tracker.html în meniul din wiki-airlock.html"
+        },
+        {
+          "open": "wiki.html"
+        },
+        {
+          "exists": "header nav a[href$=\"tracker.html\"]",
+          "label": "un link la tracker.html în meniul din wiki.html"
+        },
+        {
+          "open": "wiki-tools.html"
+        },
+        {
+          "exists": "header nav a[href$=\"tracker.html\"]",
+          "label": "un link la tracker.html în meniul din wiki-tools.html"
+        },
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "exists": "header nav a[href$=\"tracker.html\"]",
+          "label": "un link la tracker.html în meniul din dashboard.html"
+        },
+        {
+          "open": "tracker.html"
+        },
+        {
+          "exists": "header nav a[href$=\"tracker.html\"]",
+          "label": "un link la tracker.html în meniul din tracker.html"
+        },
+        {
+          "open": "settings.html"
+        },
+        {
+          "exists": "header nav a[href$=\"tracker.html\"]",
+          "label": "un link la tracker.html în meniul din settings.html"
+        }
+      ]
+    },
+    {
+      "name": "Linkul din meniu către tracker merge, și de pe pagina comandantului",
+      "steps": [
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "header nav a[href$=\"tracker.html\"]",
+          "label": "linkul din meniu către tracker"
+        },
+        {
+          "at": "tracker.html"
+        },
+        {
+          "open": "people/vega.html"
+        },
+        {
+          "click": "#menu-button",
+          "label": "butonul #menu-button"
+        },
+        {
+          "click": "header nav a[href$=\"tracker.html\"]",
+          "label": "linkul din meniu către tracker"
+        },
+        {
+          "at": "tracker.html"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "cases": [
+    {
+      "name": "Titlurile turelor sunt gri-ardezie",
+      "visible": true,
+      "steps": [
+        {
+          "style": ".shift",
+          "prop": "color",
+          "every": true,
+          "equals": "rgb(84, 104, 125)",
+          "label": "orice titlu de tură"
+        }
+      ]
+    },
+    {
+      "name": "Adresa e albastrul logo-ului, transparent la 70%",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "p.address:has(> br)",
+          "label": "paragraful cu adresa (<p class=\"address\">)"
+        },
+        {
+          "style": ".address",
+          "prop": "color",
+          "equals": "rgba(29, 78, 137, 0.7)",
+          "label": "adresa"
+        }
+      ]
+    }
+  ]
+}

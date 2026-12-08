@@ -1,0 +1,96 @@
+{
+  "cases": [
+    {
+      "name": "schedule.html e o pagină întreagă a site-ului",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "doctype": true
+        },
+        {
+          "exists": "html[lang|=\"en\" i]",
+          "label": "tag-ul <html> cu lang pus pe engleză"
+        },
+        {
+          "attr": "head meta[charset]",
+          "name": "charset",
+          "equals": "UTF-8",
+          "ignoreCase": true,
+          "label": "un tag <meta> în <head>"
+        },
+        {
+          "text": "head > title",
+          "nonEmpty": true,
+          "label": "un <title> în <head>"
+        },
+        {
+          "text": "h1",
+          "nonEmpty": true,
+          "label": "cel mai mare titlu"
+        },
+        {
+          "style": "body",
+          "prop": "background-color",
+          "equals": "rgb(11, 29, 58)",
+          "label": "pagina (<body>)"
+        }
+      ]
+    },
+    {
+      "name": "Tabelul zborurilor are un rând pentru fiecare zbor, cu câte patru celule",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "count": "#flights tr:has(> td:nth-child(4))",
+          "atLeast": 5,
+          "label": "rânduri de patru celule în tabelul cu id-ul flights"
+        },
+        {
+          "text": "#flights tr:has(> td) > td:first-child",
+          "equals": "SL-101",
+          "label": "prima celulă a unui rând"
+        },
+        {
+          "text": "#flights",
+          "contains": "Lunar Gateway 11:00 Cancelled",
+          "label": "tabelul zborurilor"
+        }
+      ]
+    },
+    {
+      "name": "Fiecare meniu duce la orar",
+      "visible": true,
+      "steps": [
+        {
+          "click": "nav a[href$=\"schedule.html\"]",
+          "label": "linkul din meniu spre orar"
+        },
+        {
+          "at": "schedule.html"
+        },
+        {
+          "open": "crew.html"
+        },
+        {
+          "click": "nav a[href$=\"schedule.html\"]",
+          "label": "linkul din meniu spre orar"
+        },
+        {
+          "at": "schedule.html"
+        },
+        {
+          "open": "people/vega.html"
+        },
+        {
+          "click": "nav a[href$=\"schedule.html\"]",
+          "label": "linkul din meniu spre orar"
+        },
+        {
+          "at": "schedule.html"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "cases": [
+    {
+      "name": "Cardurile stau la cel puțin 24 de pixeli unul de altul",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "layout": "#cards > .card",
+          "arrange": "column",
+          "gap": 24,
+          "label": "cardurile"
+        }
+      ]
+    }
+  ]
+}

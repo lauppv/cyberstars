@@ -1,0 +1,23 @@
+{
+  "cases": [
+    {
+      "name": "Prima parte are în ea o parte mai mică",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "h2 ~ h3:has(~ h2)",
+          "label": "un titlu mai mic (<h3>) în prima parte"
+        }
+      ]
+    },
+    {
+      "name": "Titlurile formează un cuprins bun",
+      "visible": true,
+      "steps": [
+        {
+          "outline": true
+        }
+      ]
+    }
+  ]
+}

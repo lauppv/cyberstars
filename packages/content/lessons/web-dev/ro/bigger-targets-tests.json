@@ -1,0 +1,75 @@
+{
+  "cases": [
+    {
+      "name": "Linkurile din meniu sunt ținte mari",
+      "visible": true,
+      "steps": [
+        {
+          "size": "nav a:nth-of-type(1)",
+          "minHeight": 32,
+          "label": "linkul 1 din meniu"
+        },
+        {
+          "size": "nav a:nth-of-type(2)",
+          "minHeight": 32,
+          "label": "linkul 2 din meniu"
+        },
+        {
+          "size": "nav",
+          "minHeight": 32,
+          "label": "meniul"
+        },
+        {
+          "style": "nav a",
+          "prop": "padding-left",
+          "every": true,
+          "atLeast": 8,
+          "label": "orice link din meniu"
+        },
+        {
+          "style": "nav a",
+          "prop": "padding-right",
+          "every": true,
+          "atLeast": 8,
+          "label": "orice link din meniu"
+        }
+      ]
+    },
+    {
+      "name": "La fel și cele de pe lista echipajului",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "size": "nav a:nth-of-type(1)",
+          "minHeight": 32,
+          "label": "linkul 1 din meniu"
+        },
+        {
+          "size": "nav a:nth-of-type(2)",
+          "minHeight": 32,
+          "label": "linkul 2 din meniu"
+        },
+        {
+          "size": "nav",
+          "minHeight": 32,
+          "label": "meniul"
+        },
+        {
+          "style": "nav a",
+          "prop": "padding-left",
+          "every": true,
+          "atLeast": 8,
+          "label": "orice link din meniu"
+        },
+        {
+          "style": "nav a",
+          "prop": "padding-right",
+          "every": true,
+          "atLeast": 8,
+          "label": "orice link din meniu"
+        }
+      ]
+    }
+  ]
+}

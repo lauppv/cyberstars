@@ -1,0 +1,110 @@
+{
+  "cases": [
+    {
+      "name": "Escape în căsuța pentru note o golește",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#notes",
+          "text": "Vegan meal",
+          "label": "căsuța pentru note"
+        },
+        {
+          "press": "Escape",
+          "on": "#notes",
+          "label": "căsuța pentru note"
+        },
+        {
+          "value": "#notes",
+          "empty": true,
+          "label": "căsuța pentru note"
+        },
+        {
+          "text": "#notes-left",
+          "equals": "200 characters left",
+          "label": "numărătorul de sub căsuța pentru note (#notes-left)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Escape în altă căsuță lasă notele în pace",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#notes",
+          "text": "Vegan meal",
+          "label": "căsuța pentru note"
+        },
+        {
+          "fill": "#passenger",
+          "text": "Ida Moreau",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "press": "Escape",
+          "on": "#passenger",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "value": "#notes",
+          "equals": "Vegan meal",
+          "label": "căsuța pentru note"
+        },
+        {
+          "text": "#notes-left",
+          "equals": "190 characters left",
+          "label": "numărătorul de sub căsuța pentru note (#notes-left)"
+        }
+      ]
+    },
+    {
+      "name": "Celelalte taste scriu ca de obicei, iar alte note se golesc și ele",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#notes",
+          "text": "No nuts",
+          "label": "căsuța pentru note"
+        },
+        {
+          "press": "a",
+          "on": "#notes",
+          "label": "căsuța pentru note"
+        },
+        {
+          "value": "#notes",
+          "contains": "No nuts",
+          "label": "căsuța pentru note"
+        },
+        {
+          "fill": "#notes",
+          "text": "Window seat, please",
+          "label": "căsuța pentru note"
+        },
+        {
+          "press": "Escape",
+          "on": "#notes",
+          "label": "căsuța pentru note"
+        },
+        {
+          "value": "#notes",
+          "empty": true,
+          "label": "căsuța pentru note"
+        },
+        {
+          "text": "#notes-left",
+          "equals": "200 characters left",
+          "label": "numărătorul de sub căsuța pentru note (#notes-left)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

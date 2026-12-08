@@ -1,0 +1,72 @@
+{
+  "cases": [
+    {
+      "name": "O căsuță pentru ziua călătoriei, cu eticheta ei",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "exists": "input#travel-date[type=\"date\" i]",
+          "label": "o căsuță pentru dată cu id-ul travel-date"
+        },
+        {
+          "click": "label[for=\"travel-date\"], label:has(#travel-date)",
+          "label": "eticheta căsuței pentru dată"
+        },
+        {
+          "exists": "#travel-date:focus",
+          "label": "căsuța pentru dată, gata de scris după un click pe eticheta ei"
+        }
+      ]
+    },
+    {
+      "name": "Formularul trimite data ca an-lună-zi",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "exists": "form:has(#passenger):valid",
+          "label": "formularul de rezervare gata de trimis, fără nicio căsuță refuzată de browser"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "sent": {
+            "date": "2031-05-14"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Altă zi",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#travel-date",
+          "text": "2032-01-09",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "exists": "form:has(#passenger):valid",
+          "label": "formularul de rezervare gata de trimis, fără nicio căsuță refuzată de browser"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "sent": {
+            "date": "2032-01-09"
+          }
+        }
+      ]
+    }
+  ]
+}

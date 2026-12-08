@@ -1,0 +1,95 @@
+{
+  "cases": [
+    {
+      "name": "O parte pentru mișcare, cu două butoane adevărate",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "exists": "main #motion-buttons > button#motion-full[type=\"button\"]",
+          "label": "butonul Full (un <button type=\"button\"> cu id-ul motion-full în #motion-buttons)"
+        },
+        {
+          "exists": "main #motion-buttons > button#motion-less[type=\"button\"]",
+          "label": "butonul Less (un <button type=\"button\"> cu id-ul motion-less în #motion-buttons)"
+        },
+        {
+          "text": "#motion-full",
+          "contains": "Full",
+          "label": "butonul Full"
+        },
+        {
+          "text": "#motion-less",
+          "contains": "Less",
+          "label": "butonul Less"
+        },
+        {
+          "order": ["#theme-buttons", "#motion-buttons"],
+          "label": "butoanele de temă, apoi butoanele de mișcare"
+        },
+        {
+          "count": "main h2",
+          "atLeast": 2,
+          "label": "titluri ale părților setărilor (<h2>)"
+        },
+        {
+          "outline": true
+        }
+      ]
+    },
+    {
+      "name": "Full e apăsat, cu iconițe peste care trece un cititor de ecran",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "attr": "#motion-full",
+          "name": "aria-pressed",
+          "equals": "true",
+          "label": "butonul Full (#motion-full)"
+        },
+        {
+          "attr": "#motion-less",
+          "name": "aria-pressed",
+          "equals": "false",
+          "label": "butonul Less (#motion-less)"
+        },
+        {
+          "text": "#motion-full span[aria-hidden=\"true\"]",
+          "nonEmpty": true,
+          "label": "o iconiță ascunsă de cititoarele de ecran în butonul Full"
+        },
+        {
+          "text": "#motion-less span[aria-hidden=\"true\"]",
+          "nonEmpty": true,
+          "label": "o iconiță ascunsă de cititoarele de ecran în butonul Less"
+        },
+        {
+          "size": "#motion-full span[aria-hidden=\"true\"]",
+          "maxWidth": 40,
+          "label": "iconița ascunsă a butonului Full, doar iconița"
+        }
+      ]
+    },
+    {
+      "name": "Cel apăsat arată apăsat, ca la teme",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "differs": "#motion-full",
+          "from": "#motion-less",
+          "props": ["background-color", "color", "border-top-color", "font-weight"],
+          "fromLabel": "butonul Less",
+          "label": "butonul Full apăsat"
+        },
+        {
+          "contrast": "#motion-buttons button",
+          "atLeast": 4.5,
+          "every": true,
+          "label": "textul fiecărui buton de mișcare"
+        }
+      ]
+    }
+  ]
+}

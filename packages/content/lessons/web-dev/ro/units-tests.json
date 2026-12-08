@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "name": "Cel mai mare titlu are cel puțin 40 de pixeli",
+      "visible": true,
+      "steps": [
+        {
+          "style": "h1",
+          "prop": "font-size",
+          "atLeast": 40,
+          "label": "cel mai mare titlu"
+        }
+      ]
+    },
+    {
+      "name": "Paragrafele au între 17 și 20 de pixeli",
+      "visible": true,
+      "steps": [
+        {
+          "style": "p",
+          "prop": "font-size",
+          "every": true,
+          "atLeast": 17,
+          "atMost": 20,
+          "label": "orice paragraf"
+        }
+      ]
+    }
+  ]
+}

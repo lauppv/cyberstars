@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "name": "Butoanele Light și Dark au o iconiță peste care trece un cititor de ecran",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "text": "#theme-light span[aria-hidden=\"true\"]",
+          "nonEmpty": true,
+          "label": "o iconiță ascunsă de cititoarele de ecran (un span cu aria-hidden) în butonul Light"
+        },
+        {
+          "text": "#theme-dark span[aria-hidden=\"true\"]",
+          "nonEmpty": true,
+          "label": "o iconiță ascunsă de cititoarele de ecran (un span cu aria-hidden) în butonul Dark"
+        },
+        {
+          "size": "#theme-light span[aria-hidden=\"true\"]",
+          "maxWidth": 40,
+          "label": "iconița ascunsă a butonului Light, doar iconița"
+        },
+        {
+          "size": "#theme-dark span[aria-hidden=\"true\"]",
+          "maxWidth": 40,
+          "label": "iconița ascunsă a butonului Dark, doar iconița"
+        },
+        {
+          "order": ["#theme-light span[aria-hidden=\"true\"]", "#theme-dark"],
+          "label": "iconița butonului Light, apoi butonul Dark"
+        }
+      ]
+    },
+    {
+      "name": "Butoanele își spun în continuare cuvintele",
+      "visible": true,
+      "page": "settings.html",
+      "steps": [
+        {
+          "text": "#theme-light",
+          "contains": "Light",
+          "label": "butonul Light"
+        },
+        {
+          "text": "#theme-dark",
+          "contains": "Dark",
+          "label": "butonul Dark"
+        },
+        {
+          "text": "#theme-system",
+          "contains": "System",
+          "label": "butonul System"
+        },
+        {
+          "count": "#theme-buttons button[aria-hidden], #theme-buttons[aria-hidden]",
+          "equals": 0,
+          "label": "butoane de temă ascunse de cititoarele de ecran"
+        },
+        {
+          "attr": "#theme-system",
+          "name": "aria-pressed",
+          "equals": "true",
+          "label": "butonul System (#theme-system)"
+        }
+      ]
+    }
+  ]
+}

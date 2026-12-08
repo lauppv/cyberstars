@@ -1,0 +1,20 @@
+{
+  "cases": [
+    {
+      "name": "O parte Crew are lista echipajului",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "exists": "h2 + ul#crew",
+          "label": "o listă cu id-ul crew chiar sub un titlu de parte (<h2>)"
+        },
+        {
+          "count": "#crew > li:not(:empty)",
+          "atLeast": 4,
+          "label": "membri ai echipajului în listă"
+        }
+      ]
+    }
+  ]
+}

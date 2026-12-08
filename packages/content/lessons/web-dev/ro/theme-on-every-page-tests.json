@@ -1,0 +1,252 @@
+{
+  "cases": [
+    {
+      "name": "O temă deschisă salvată apare pe fiecare pagină",
+      "visible": true,
+      "storage": {
+        "settings": "{\"theme\":\"light\",\"motion\":\"full\"}"
+      },
+      "colorScheme": "dark",
+      "steps": [
+        {
+          "open": "index.html"
+        },
+        {
+          "exists": "html.light",
+          "label": "clasa light pe <html> din index.html"
+        },
+        {
+          "open": "crew.html"
+        },
+        {
+          "exists": "html.light",
+          "label": "clasa light pe <html> din crew.html"
+        },
+        {
+          "open": "people/vega.html"
+        },
+        {
+          "exists": "html.light",
+          "label": "clasa light pe <html> din people/vega.html"
+        },
+        {
+          "open": "schedule.html"
+        },
+        {
+          "exists": "html.light",
+          "label": "clasa light pe <html> din schedule.html"
+        },
+        {
+          "open": "boarding.html"
+        },
+        {
+          "exists": "html.light",
+          "label": "clasa light pe <html> din boarding.html"
+        },
+        {
+          "open": "wiki-greenhouse.html"
+        },
+        {
+          "exists": "html.light",
+          "label": "clasa light pe <html> din wiki-greenhouse.html"
+        },
+        {
+          "open": "wiki-airlock.html"
+        },
+        {
+          "exists": "html.light",
+          "label": "clasa light pe <html> din wiki-airlock.html"
+        },
+        {
+          "open": "wiki.html"
+        },
+        {
+          "exists": "html.light",
+          "label": "clasa light pe <html> din wiki.html"
+        },
+        {
+          "open": "wiki-tools.html"
+        },
+        {
+          "exists": "html.light",
+          "label": "clasa light pe <html> din wiki-tools.html"
+        },
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "exists": "html.light",
+          "label": "clasa light pe <html> din dashboard.html"
+        },
+        {
+          "open": "settings.html"
+        },
+        {
+          "exists": "html.light",
+          "label": "clasa light pe <html> din settings.html"
+        },
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "contrast": "main > p",
+          "atLeast": 4.5,
+          "on": "light",
+          "every": true,
+          "label": "fiecare paragraf din partea principală"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "O temă întunecată salvată câștigă în fața unui sistem deschis",
+      "visible": true,
+      "storage": {
+        "settings": "{\"theme\":\"dark\",\"motion\":\"full\"}"
+      },
+      "colorScheme": "light",
+      "page": "dashboard.html",
+      "steps": [
+        {
+          "exists": "html.dark",
+          "label": "clasa dark pe <html>"
+        },
+        {
+          "style": "body",
+          "prop": "background-color",
+          "equals": "rgb(11, 29, 58)",
+          "label": "pagina"
+        },
+        {
+          "open": "people/vega.html"
+        },
+        {
+          "style": "body",
+          "prop": "background-color",
+          "equals": "rgb(11, 29, 58)",
+          "label": "pagina"
+        }
+      ]
+    },
+    {
+      "name": "Scriptul temei rulează înainte să apară pagina",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "head > script[src$=\"theme.js\"]:not([defer]):not([async])",
+          "label": "theme.js în head-ul din index.html, fără defer"
+        },
+        {
+          "open": "people/vega.html"
+        },
+        {
+          "exists": "head > script[src=\"../theme.js\"]:not([defer]):not([async])",
+          "label": "theme.js în head-ul din people/vega.html, fără defer"
+        }
+      ]
+    },
+    {
+      "name": "Aleasă pe pagina de setări, văzută imediat și peste tot",
+      "visible": true,
+      "page": "settings.html",
+      "colorScheme": "dark",
+      "steps": [
+        {
+          "click": "#theme-light",
+          "label": "butonul Light"
+        },
+        {
+          "exists": "html.light",
+          "label": "clasa light pe <html> al paginii de setări, imediat"
+        },
+        {
+          "open": "crew.html"
+        },
+        {
+          "exists": "html.light",
+          "label": "clasa light pe <html> din crew.html"
+        },
+        {
+          "open": "settings.html"
+        },
+        {
+          "click": "#theme-dark",
+          "label": "butonul Dark"
+        },
+        {
+          "exists": "html.dark",
+          "label": "clasa dark pe <html>"
+        },
+        {
+          "count": "html.light",
+          "equals": 0,
+          "label": "clasa light pe <html>"
+        }
+      ]
+    },
+    {
+      "name": "System și setările uitate lasă aspectul dispozitivului",
+      "page": "settings.html",
+      "storage": {
+        "settings": "{\"theme\":\"light\",\"motion\":\"full\"}"
+      },
+      "colorScheme": "dark",
+      "steps": [
+        {
+          "click": "#theme-system",
+          "label": "butonul System"
+        },
+        {
+          "count": "html.light, html.dark",
+          "equals": 0,
+          "label": "o clasă de temă pe <html>"
+        },
+        {
+          "click": "#theme-light",
+          "label": "butonul Light"
+        },
+        {
+          "click": "#reset-settings",
+          "label": "butonul #reset-settings"
+        },
+        {
+          "count": "html.light, html.dark",
+          "equals": 0,
+          "label": "o clasă de temă pe <html>"
+        },
+        {
+          "open": "index.html"
+        },
+        {
+          "style": "body",
+          "prop": "background-color",
+          "equals": "rgb(11, 29, 58)",
+          "label": "pagina"
+        }
+      ]
+    },
+    {
+      "name": "Nimic salvat: aspectul dispozitivului",
+      "page": "dashboard.html",
+      "colorScheme": "dark",
+      "steps": [
+        {
+          "count": "html.light, html.dark",
+          "equals": 0,
+          "label": "o clasă de temă pe <html>"
+        },
+        {
+          "style": "body",
+          "prop": "background-color",
+          "equals": "rgb(11, 29, 58)",
+          "label": "pagina"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

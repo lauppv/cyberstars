@@ -1,0 +1,113 @@
+{
+  "cases": [
+    {
+      "name": "Numărătoarea pornește de la 0",
+      "visible": true,
+      "page": "wiki.html",
+      "steps": [
+        {
+          "text": "#thanks-count",
+          "equals": "Thanks: 0",
+          "label": "numărul de mulțumiri (#thanks-count)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Fiecare click adună unu",
+      "visible": true,
+      "page": "wiki.html",
+      "steps": [
+        {
+          "click": "button#thank",
+          "label": "butonul #thank"
+        },
+        {
+          "text": "#thanks-count",
+          "equals": "Thanks: 1",
+          "label": "numărul de mulțumiri (#thanks-count)"
+        },
+        {
+          "click": "button#thank",
+          "label": "butonul #thank"
+        },
+        {
+          "text": "#thanks-count",
+          "equals": "Thanks: 2",
+          "label": "numărul de mulțumiri (#thanks-count)"
+        },
+        {
+          "click": "button#thank",
+          "label": "butonul #thank"
+        },
+        {
+          "text": "#thanks-count",
+          "equals": "Thanks: 3",
+          "label": "numărul de mulțumiri (#thanks-count)"
+        },
+        {
+          "text": "#wiki-message",
+          "equals": "Thank you! The writers will be glad.",
+          "label": "mesajul (#wiki-message)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Șapte click-uri",
+      "page": "wiki.html",
+      "steps": [
+        {
+          "click": "button#thank",
+          "label": "butonul #thank"
+        },
+        {
+          "click": "button#thank",
+          "label": "butonul #thank"
+        },
+        {
+          "click": "button#thank",
+          "label": "butonul #thank"
+        },
+        {
+          "click": "button#thank",
+          "label": "butonul #thank"
+        },
+        {
+          "click": "button#thank",
+          "label": "butonul #thank"
+        },
+        {
+          "click": "button#thank",
+          "label": "butonul #thank"
+        },
+        {
+          "click": "button#thank",
+          "label": "butonul #thank"
+        },
+        {
+          "text": "#thanks-count",
+          "equals": "Thanks: 7",
+          "label": "numărul de mulțumiri (#thanks-count)"
+        },
+        {
+          "text": "#wiki-message",
+          "equals": "Thank you! The writers will be glad.",
+          "label": "mesajul (#wiki-message)"
+        },
+        {
+          "text": "#article-count",
+          "equals": "3 articles in the wiki",
+          "label": "numărul de articole (#article-count)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

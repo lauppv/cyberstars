@@ -1,0 +1,47 @@
+{
+  "cases": [
+    {
+      "name": "Căsuța pentru nume arată un exemplu și începe goală",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "exists": "input#passenger[placeholder]:not([placeholder=\"\"])",
+          "label": "căsuța pentru nume cu un indiciu (placeholder)"
+        },
+        {
+          "value": "input#passenger",
+          "empty": true,
+          "label": "căsuța pentru nume, înainte de orice scris"
+        }
+      ]
+    },
+    {
+      "name": "Căsuța pentru nume își păstrează eticheta",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "text": "label[for=\"passenger\"], label:has(#passenger)",
+          "nonEmpty": true,
+          "label": "o etichetă pentru căsuța cu id-ul passenger"
+        },
+        {
+          "click": "label[for=\"passenger\"], label:has(#passenger)",
+          "label": "eticheta căsuței pentru nume"
+        },
+        {
+          "press": "N"
+        },
+        {
+          "press": "o"
+        },
+        {
+          "value": "input#passenger",
+          "equals": "No",
+          "label": "căsuța pentru nume, după un click pe eticheta ei și scris"
+        }
+      ]
+    }
+  ]
+}

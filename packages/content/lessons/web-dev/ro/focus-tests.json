@@ -1,0 +1,47 @@
+{
+  "cases": [
+    {
+      "name": "Tab arată un outline clar pe primul link",
+      "visible": true,
+      "steps": [
+        {
+          "press": "Tab"
+        },
+        {
+          "style": "nav a:first-child",
+          "prop": "outline-width",
+          "atLeast": 2,
+          "label": "primul link din meniu, cu focus"
+        },
+        {
+          "style": "nav a:first-child",
+          "prop": "outline-style",
+          "not": "auto",
+          "label": "primul link din meniu, cu focus"
+        },
+        {
+          "style": "nav a:first-child",
+          "prop": "outline-style",
+          "not": "none",
+          "label": "primul link din meniu, cu focus"
+        }
+      ]
+    },
+    {
+      "name": "Și pe orar",
+      "visible": true,
+      "page": "schedule.html",
+      "steps": [
+        {
+          "press": "Tab"
+        },
+        {
+          "style": "nav a:first-child",
+          "prop": "outline-width",
+          "atLeast": 2,
+          "label": "primul link din meniu, cu focus"
+        }
+      ]
+    }
+  ]
+}

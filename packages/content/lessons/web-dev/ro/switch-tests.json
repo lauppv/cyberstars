@@ -1,0 +1,142 @@
+{
+  "cases": [
+    {
+      "name": "Tichetul spune unde merge zborul",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "text": "#pass-destination",
+          "equals": "No flight yet",
+          "label": "destinația de pe tichet la început (#pass-destination)"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-102",
+          "label": "lista de zboruri"
+        },
+        {
+          "text": "#pass-destination",
+          "equals": "Mars Relay",
+          "label": "destinația de pe tichet (#pass-destination)"
+        },
+        {
+          "text": "#pass-flight",
+          "equals": "SL-102",
+          "label": "zborul de pe tichet (#pass-flight)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Alt zbor, alt loc",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "select": "#flight",
+          "option": "SL-101",
+          "label": "lista de zboruri"
+        },
+        {
+          "text": "#pass-destination",
+          "equals": "Moon Base",
+          "label": "destinația de pe tichet (#pass-destination)"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-105",
+          "label": "lista de zboruri"
+        },
+        {
+          "text": "#pass-destination",
+          "equals": "Orbital Yard",
+          "label": "destinația de pe tichet (#pass-destination)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Rezervarea primește în continuare răspunsul",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "fill": "#passenger",
+          "text": "Ida Moreau",
+          "label": "căsuța pentru nume"
+        },
+        {
+          "fill": "#email",
+          "text": "ida@example.com",
+          "label": "căsuța pentru email"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-104",
+          "label": "lista de zboruri"
+        },
+        {
+          "fill": "#travel-date",
+          "text": "2031-05-14",
+          "label": "căsuța pentru dată"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "text": "#confirmation",
+          "equals": "Seat booked for Ida Moreau on SL-104",
+          "label": "confirmarea (#confirmation)"
+        },
+        {
+          "notSent": true
+        }
+      ]
+    },
+    {
+      "name": "Toate celelalte zboruri, apoi înapoi la niciunul",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "select": "#flight",
+          "option": "SL-103",
+          "label": "lista de zboruri"
+        },
+        {
+          "text": "#pass-destination",
+          "equals": "Europa Outpost",
+          "label": "destinația de pe tichet (#pass-destination)"
+        },
+        {
+          "select": "#flight",
+          "option": "SL-104",
+          "label": "lista de zboruri"
+        },
+        {
+          "text": "#pass-destination",
+          "equals": "Lunar Gateway",
+          "label": "destinația de pe tichet (#pass-destination)"
+        },
+        {
+          "select": "#flight",
+          "option": "Pick a flight",
+          "label": "lista de zboruri"
+        },
+        {
+          "text": "#pass-destination",
+          "equals": "No flight yet",
+          "label": "destinația de pe tichet fără niciun zbor ales (#pass-destination)"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

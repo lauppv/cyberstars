@@ -1,0 +1,118 @@
+{
+  "cases": [
+    {
+      "name": "Trei căsuțe pentru extra, doar Wi-Fi bifat la început",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "count": "input[type=\"checkbox\" i][name=\"extras\"]",
+          "equals": 3,
+          "label": "căsuțe de bifat numite extras"
+        },
+        {
+          "checked": "input[name=\"extras\"][value=\"meal\"]",
+          "off": true,
+          "label": "căsuța pentru masa caldă (value meal) la început"
+        },
+        {
+          "checked": "input[name=\"extras\"][value=\"blanket\"]",
+          "off": true,
+          "label": "căsuța pentru pătură (value blanket) la început"
+        },
+        {
+          "checked": "input[name=\"extras\"][value=\"wifi\"]",
+          "label": "căsuța pentru Wi-Fi (value wifi) la început"
+        }
+      ]
+    },
+    {
+      "name": "Un click pe fiecare etichetă îi bifează sau debifează căsuța",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "click": "label:has(input[name=\"extras\"][value=\"meal\"]), input[name=\"extras\"][value=\"meal\"] + label, label:has(+ input[name=\"extras\"][value=\"meal\"])",
+          "label": "eticheta căsuței pentru masa caldă"
+        },
+        {
+          "checked": "input[name=\"extras\"][value=\"meal\"]",
+          "label": "căsuța pentru masa caldă după un click pe eticheta ei"
+        },
+        {
+          "click": "label:has(input[name=\"extras\"][value=\"blanket\"]), input[name=\"extras\"][value=\"blanket\"] + label, label:has(+ input[name=\"extras\"][value=\"blanket\"])",
+          "label": "eticheta căsuței pentru pătură"
+        },
+        {
+          "checked": "input[name=\"extras\"][value=\"blanket\"]",
+          "label": "căsuța pentru pătură după un click pe eticheta ei"
+        },
+        {
+          "click": "label:has(input[name=\"extras\"][value=\"wifi\"]), input[name=\"extras\"][value=\"wifi\"] + label, label:has(+ input[name=\"extras\"][value=\"wifi\"])",
+          "label": "eticheta căsuței pentru Wi-Fi"
+        },
+        {
+          "checked": "input[name=\"extras\"][value=\"wifi\"]",
+          "off": true,
+          "label": "căsuța pentru Wi-Fi după un click pe eticheta ei"
+        }
+      ]
+    },
+    {
+      "name": "Formularul trimite fiecare extra bifat",
+      "visible": true,
+      "page": "boarding.html",
+      "steps": [
+        {
+          "click": "label:has(input[name=\"extras\"][value=\"meal\"]), input[name=\"extras\"][value=\"meal\"] + label, label:has(+ input[name=\"extras\"][value=\"meal\"])",
+          "label": "eticheta căsuței pentru masa caldă"
+        },
+        {
+          "exists": "form:has(#passenger):valid",
+          "label": "formularul de rezervare gata de trimis, fără nicio căsuță refuzată de browser"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "sent": {
+            "extras": "meal"
+          }
+        },
+        {
+          "sent": {
+            "extras": "wifi"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Alte extra",
+      "page": "boarding.html",
+      "steps": [
+        {
+          "click": "label:has(input[name=\"extras\"][value=\"blanket\"]), input[name=\"extras\"][value=\"blanket\"] + label, label:has(+ input[name=\"extras\"][value=\"blanket\"])",
+          "label": "eticheta căsuței pentru pătură"
+        },
+        {
+          "click": "label:has(input[name=\"extras\"][value=\"wifi\"]), input[name=\"extras\"][value=\"wifi\"] + label, label:has(+ input[name=\"extras\"][value=\"wifi\"])",
+          "label": "eticheta căsuței pentru Wi-Fi"
+        },
+        {
+          "exists": "form:has(#passenger):valid",
+          "label": "formularul de rezervare gata de trimis, fără nicio căsuță refuzată de browser"
+        },
+        {
+          "click": "form button:not([type]), form [type=\"submit\" i]",
+          "label": "butonul de trimis al formularului"
+        },
+        {
+          "sent": {
+            "extras": "blanket"
+          }
+        }
+      ]
+    }
+  ]
+}

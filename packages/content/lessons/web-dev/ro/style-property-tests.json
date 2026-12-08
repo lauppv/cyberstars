@@ -1,0 +1,180 @@
+{
+  "cases": [
+    {
+      "name": "Textul mai mare face elementul html cu 2px mai mare",
+      "visible": true,
+      "page": "wiki.html",
+      "steps": [
+        {
+          "style": "html",
+          "prop": "font-size",
+          "equals": "16px",
+          "label": "mărimea fontului elementului html"
+        },
+        {
+          "click": "button#text-bigger",
+          "label": "butonul #text-bigger"
+        },
+        {
+          "style": "html",
+          "prop": "font-size",
+          "equals": "18px",
+          "label": "mărimea fontului elementului html"
+        },
+        {
+          "style": ".wiki-list article p",
+          "prop": "font-size",
+          "atLeast": 20,
+          "label": "textul unui card"
+        },
+        {
+          "click": "button#text-bigger",
+          "label": "butonul #text-bigger"
+        },
+        {
+          "style": "html",
+          "prop": "font-size",
+          "equals": "20px",
+          "label": "mărimea fontului elementului html"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Textul mai mic scade 2px",
+      "visible": true,
+      "page": "wiki.html",
+      "steps": [
+        {
+          "click": "button#text-bigger",
+          "label": "butonul #text-bigger"
+        },
+        {
+          "click": "button#text-bigger",
+          "label": "butonul #text-bigger"
+        },
+        {
+          "click": "button#text-smaller",
+          "label": "butonul #text-smaller"
+        },
+        {
+          "style": "html",
+          "prop": "font-size",
+          "equals": "18px",
+          "label": "mărimea fontului elementului html"
+        },
+        {
+          "click": "button#text-smaller",
+          "label": "butonul #text-smaller"
+        },
+        {
+          "style": "html",
+          "prop": "font-size",
+          "equals": "16px",
+          "label": "mărimea fontului elementului html"
+        },
+        {
+          "click": "button#text-smaller",
+          "label": "butonul #text-smaller"
+        },
+        {
+          "style": "html",
+          "prop": "font-size",
+          "equals": "14px",
+          "label": "mărimea fontului elementului html"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    },
+    {
+      "name": "Restul wiki-ului merge în continuare",
+      "visible": true,
+      "page": "wiki.html",
+      "steps": [
+        {
+          "text": "#article-count",
+          "equals": "3 articles in the wiki",
+          "label": "numărul de articole (#article-count)"
+        },
+        {
+          "click": "button#thank",
+          "label": "butonul #thank"
+        },
+        {
+          "text": "#thanks-count",
+          "equals": "Thanks: 1",
+          "label": "numărul de mulțumiri (#thanks-count)"
+        }
+      ]
+    },
+    {
+      "name": "Multe click-uri, în orice ordine",
+      "page": "wiki.html",
+      "steps": [
+        {
+          "click": "button#text-bigger",
+          "label": "butonul #text-bigger"
+        },
+        {
+          "click": "button#text-bigger",
+          "label": "butonul #text-bigger"
+        },
+        {
+          "click": "button#text-bigger",
+          "label": "butonul #text-bigger"
+        },
+        {
+          "click": "button#text-smaller",
+          "label": "butonul #text-smaller"
+        },
+        {
+          "click": "button#text-bigger",
+          "label": "butonul #text-bigger"
+        },
+        {
+          "click": "button#text-bigger",
+          "label": "butonul #text-bigger"
+        },
+        {
+          "style": "html",
+          "prop": "font-size",
+          "equals": "24px",
+          "label": "mărimea fontului elementului html"
+        },
+        {
+          "click": "button#text-smaller",
+          "label": "butonul #text-smaller"
+        },
+        {
+          "click": "button#text-smaller",
+          "label": "butonul #text-smaller"
+        },
+        {
+          "click": "button#text-smaller",
+          "label": "butonul #text-smaller"
+        },
+        {
+          "click": "button#text-smaller",
+          "label": "butonul #text-smaller"
+        },
+        {
+          "click": "button#text-smaller",
+          "label": "butonul #text-smaller"
+        },
+        {
+          "style": "html",
+          "prop": "font-size",
+          "equals": "14px",
+          "label": "mărimea fontului elementului html"
+        },
+        {
+          "noErrors": true
+        }
+      ]
+    }
+  ]
+}

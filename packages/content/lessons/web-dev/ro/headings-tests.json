@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "name": "Pagina are două părți cu titluri <h2>",
+      "visible": true,
+      "steps": [
+        {
+          "count": "h1 ~ h2",
+          "atLeast": 2,
+          "label": "titluri de parte (<h2>) sub cel mai mare titlu"
+        }
+      ]
+    },
+    {
+      "name": "A doua parte are părți mai mici cu titluri <h3>",
+      "visible": true,
+      "steps": [
+        {
+          "count": "h2 ~ h2 ~ h3",
+          "atLeast": 2,
+          "label": "titluri mai mici (<h3>) în a doua parte"
+        },
+        {
+          "count": "h3 + p:not(:empty)",
+          "atLeast": 2,
+          "label": "paragrafe chiar sub un titlu mai mic (<h3>)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "cases": [
+    {
+      "name": "Pagina principală începe cu meniul, iar el duce la echipaj",
+      "visible": true,
+      "steps": [
+        {
+          "exists": "body > nav:first-child",
+          "label": "un meniu (<nav>) chiar la începutul lui <body>"
+        },
+        {
+          "click": "nav a[href$=\"crew.html\"]",
+          "label": "linkul din meniu spre echipaj"
+        },
+        {
+          "at": "crew.html"
+        }
+      ]
+    },
+    {
+      "name": "Lista echipajului începe cu meniul, iar el duce acasă",
+      "visible": true,
+      "page": "crew.html",
+      "steps": [
+        {
+          "exists": "body > nav:first-child",
+          "label": "un meniu (<nav>) chiar la începutul lui <body>"
+        },
+        {
+          "click": "nav a[href$=\"index.html\"]",
+          "label": "linkul din meniu spre acasă"
+        },
+        {
+          "at": "index.html"
+        }
+      ]
+    },
+    {
+      "name": "Pagina comandantei începe cu meniul, iar ambele linkuri merg",
+      "visible": true,
+      "page": "people/vega.html",
+      "steps": [
+        {
+          "exists": "body > nav:first-child",
+          "label": "un meniu (<nav>) chiar la începutul lui <body>"
+        },
+        {
+          "click": "nav a[href$=\"crew.html\"]",
+          "label": "linkul din meniu spre echipaj"
+        },
+        {
+          "at": "crew.html"
+        },
+        {
+          "open": "people/vega.html"
+        },
+        {
+          "click": "nav a[href$=\"index.html\"]",
+          "label": "linkul din meniu spre acasă"
+        },
+        {
+          "at": "index.html"
+        }
+      ]
+    }
+  ]
+}
