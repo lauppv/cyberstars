@@ -65,7 +65,7 @@ export function SetCard({
     return <SideSet setKey={setKey} side={slot} title={title} />;
   if (slot === 'front')
     return (
-      <div className="relative h-full flex items-center justify-center">
+      <div className="@container relative h-full flex items-center justify-center">
         <CodeWall setKey={setKey} />
         <div
           className={`relative flex flex-col items-center text-center gap-4 w-full max-w-[520px] px-6 ${
@@ -87,18 +87,20 @@ export function SetCard({
               )}
             </div>
           )}
-          <h2 className="m-0 max-w-full flex items-center justify-center gap-3 whitespace-nowrap text-[clamp(1.75rem,3.2vw,3.5rem)] leading-[1.1] font-bold tracking-[-0.02em]">
+          {/* A long title wraps to two balanced lines at most, sized from the
+          middle zone's width, never from the window's */}
+          <h2 className="m-0 max-w-full flex items-center justify-center gap-3 text-[clamp(1.75rem,9cqi,3.5rem)] leading-[1.1] font-bold tracking-[-0.02em]">
             <CourseMark courseKey={setKey} size={40} />
             {onOpen ? (
               <button
                 type="button"
                 onClick={onOpen}
-                className="p-0 bg-transparent border-0 text-inherit [font:inherit] cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-[var(--course)]"
+                className="min-w-0 line-clamp-2 text-balance p-0 bg-transparent border-0 text-inherit [font:inherit] cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-[var(--course)]"
               >
                 {title}
               </button>
             ) : (
-              title
+              <span className="min-w-0 line-clamp-2 text-balance">{title}</span>
             )}
           </h2>
           <p className="m-0 text-[15px] leading-relaxed text-[var(--text2)] max-w-[440px]">
@@ -295,7 +297,7 @@ function SideSet({
       {/* The arrow keeps one place whatever the name's length: the name hangs
       below the window's middle, the arrow just above it */}
       <div
-        className={`absolute top-1/2 [text-shadow:0_1px_10px_rgb(0_0_0/0.85)] ${
+        className={`absolute top-1/2 max-w-[80%] [text-shadow:0_1px_10px_rgb(0_0_0/0.85)] ${
           prev ? 'right-[10%] text-right' : 'left-[10%]'
         }`}
       >
@@ -304,7 +306,7 @@ function SideSet({
           aria-hidden="true"
           className={`absolute -top-7 text-[var(--text2)] ${prev ? 'right-0' : 'left-0'}`}
         />
-        <div className="text-[20px] font-semibold leading-tight whitespace-nowrap text-[var(--text)]">
+        <div className="text-[20px] font-semibold leading-tight line-clamp-2 text-balance text-[var(--text)]">
           {title}
         </div>
       </div>
