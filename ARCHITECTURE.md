@@ -204,37 +204,40 @@ While the forum is switched off (`OFF_FEATURES` in `packages/shared/features.ts`
 
 ### Notifications, messages and connections
 
-| Method | Endpoint                               | Auth | Description                             |
-| ------ | -------------------------------------- | ---- | --------------------------------------- |
-| GET    | `/api/notifications`                   | Yes  | Notifications and the unread count      |
-| POST   | `/api/notifications/read`              | Yes  | Mark read up to an id                   |
-| POST   | `/api/notifications/:id/read`          | Yes  | Mark one read                           |
-| POST   | `/api/notifications/:id/opened`        | Yes  | An announcement clicked in the bell     |
-| GET    | `/api/notifications/notices`           | Yes  | Announcements and polls still to show   |
-| POST   | `/api/notifications/notices/shown`     | Yes  | The dashboard showed these              |
-| WS     | `/ws/user`                             | Yes  | Pushes new notifications and messages   |
-| GET    | `/api/polls/:id`                       | Yes  | A poll I got, no counts, and if I voted |
-| POST   | `/api/polls/:id/vote`                  | Yes  | Vote once, anonymously                  |
-| GET    | `/api/messages/conversations`          | Yes  | Inbox with unread counts                |
-| POST   | `/api/messages/conversations`          | Yes  | First message, creates the conversation |
-| GET    | `/api/messages/conversations/:id`      | Yes  | Message history, paged                  |
-| POST   | `/api/messages/conversations/:id`      | Yes  | Send a message                          |
-| DELETE | `/api/messages/conversations/:id`      | Yes  | Delete the conversation only for you    |
-| POST   | `/api/messages/conversations/:id/read` | Yes  | Mark read up to an id                   |
-| PATCH  | `/api/messages/:messageId`             | Yes  | Edit own message                        |
-| DELETE | `/api/messages/:messageId`             | Yes  | Soft-delete own message                 |
-| POST   | `/api/messages/:messageId/reactions`   | Yes  | Toggle a reaction                       |
-| POST   | `/api/messages/:messageId/report`      | Yes  | Report a received message to the admins |
-| GET    | `/api/connections`                     | Yes  | Connections and pending requests        |
-| POST   | `/api/connections`                     | Yes  | Send a request                          |
-| POST   | `/api/connections/:id/accept`          | Yes  | Accept (addressee only)                 |
-| POST   | `/api/connections/:id/decline`         | Yes  | Decline (addressee only)                |
-| DELETE | `/api/connections/:id`                 | Yes  | Cancel a request or remove a connection |
-| GET    | `/api/blocks`                          | Yes  | The people I blocked                    |
-| PUT    | `/api/blocks/:userId`                  | Yes  | Block someone                           |
-| DELETE | `/api/blocks/:userId`                  | Yes  | Unblock                                 |
+| Method | Endpoint                                 | Auth | Description                             |
+| ------ | ---------------------------------------- | ---- | --------------------------------------- |
+| GET    | `/api/notifications`                     | Yes  | Notifications and the unread count      |
+| POST   | `/api/notifications/read`                | Yes  | Mark read up to an id                   |
+| POST   | `/api/notifications/:id/read`            | Yes  | Mark one read                           |
+| POST   | `/api/notifications/:id/opened`          | Yes  | An announcement clicked in the bell     |
+| GET    | `/api/notifications/notices`             | Yes  | Announcements and polls still to show   |
+| POST   | `/api/notifications/notices/shown`       | Yes  | The dashboard showed these              |
+| WS     | `/ws/user`                               | Yes  | Pushes new notifications and messages   |
+| GET    | `/api/polls/:id`                         | Yes  | A poll I got, no counts, and if I voted |
+| POST   | `/api/polls/:id/vote`                    | Yes  | Vote once, anonymously                  |
+| GET    | `/api/messages/conversations`            | Yes  | Inbox with unread counts                |
+| POST   | `/api/messages/conversations`            | Yes  | First message, creates the conversation |
+| GET    | `/api/messages/conversations/:id`        | Yes  | Message history, paged                  |
+| POST   | `/api/messages/conversations/:id`        | Yes  | Send a message                          |
+| DELETE | `/api/messages/conversations/:id`        | Yes  | Delete the conversation only for you    |
+| POST   | `/api/messages/conversations/:id/read`   | Yes  | Mark read up to an id                   |
+| POST   | `/api/messages/conversations/:id/typing` | Yes  | Tell the other person I'm typing        |
+| PATCH  | `/api/messages/:messageId`               | Yes  | Edit own message                        |
+| DELETE | `/api/messages/:messageId`               | Yes  | Soft-delete own message                 |
+| POST   | `/api/messages/:messageId/reactions`     | Yes  | Toggle a reaction                       |
+| POST   | `/api/messages/:messageId/report`        | Yes  | Report a received message to the admins |
+| GET    | `/api/connections`                       | Yes  | Connections and pending requests        |
+| POST   | `/api/connections`                       | Yes  | Send a request                          |
+| POST   | `/api/connections/:id/accept`            | Yes  | Accept (addressee only)                 |
+| POST   | `/api/connections/:id/decline`           | Yes  | Decline (addressee only)                |
+| DELETE | `/api/connections/:id`                   | Yes  | Cancel a request or remove a connection |
+| GET    | `/api/blocks`                            | Yes  | The people I blocked                    |
+| PUT    | `/api/blocks/:userId`                    | Yes  | Block someone                           |
+| DELETE | `/api/blocks/:userId`                    | Yes  | Unblock                                 |
 
 The actor never gets their own notification, and repeat replies, reactions or Laniakea recap counts collapse into one unread row. An official announcement from the admin page lands in every bell but the sender's, and opens in a window over the page; the admin page says how many accounts clicked it in the bell, never who, and Mark all read doesn't count. So does a poll, where each student ticks one or more options and votes once; who voted is kept only so no one votes twice, never what they picked, and only the admin page shows the counts. A poll can end on an Other where the student writes their own answer, kept without their name; it reaches the admins' bells and lists under the poll on the admin page. The dashboard also opens the announcements and polls a student hasn't read in a window, one at a time and oldest first, on arrival there or at once when one comes in while they are on it; closing it marks them all shown, so it never opens with them again, and the bell keeps any skipped.
+
+In a conversation the other person sees when someone is typing; the signal is never saved, and it doesn't reach someone who blocked them or deleted the conversation. Messages are grouped by day, and one person's messages a few minutes apart sit together under one time.
 
 A student can block someone from a conversation or a profile, but not someone of the team (a moderator, an admin or the founder), so a word about the rules always gets through. A block either way stops messages, edits, new reactions and connection requests between the two (a reaction left before it can still be taken back), and ends their connection or pending request; a block and a request between the same two take turns, so neither slips past the other. The one who blocked no longer sees the conversation, live or in the inbox, and can't edit or delete in it, until they unblock in Settings; the blocked one isn't told: a send just fails with words that don't say who blocked whom. Reporting a received message opens a rule-violation support ticket for the admins with a copy of the message, so a later edit or delete doesn't change it; reports and the support form share one limit of new tickets, and an admin who sent the reported message isn't told of it.
 
