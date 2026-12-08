@@ -23,7 +23,7 @@ export function PageContainer({
 }) {
   return (
     <main
-      className={`flex-1 w-full mx-auto ${width === 'full' ? '' : 'px-4 sm:px-7 pt-8 pb-16'} ${WIDTHS[width]} ${className}`}
+      className={`flex-1 w-full mx-auto ${width === 'full' ? 'relative' : 'px-4 sm:px-7 pt-8 pb-16'} ${WIDTHS[width]} ${className}`}
     >
       {children}
     </main>

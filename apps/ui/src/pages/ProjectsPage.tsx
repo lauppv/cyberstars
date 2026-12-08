@@ -103,7 +103,8 @@ export function ProjectsPage() {
 
       <PageContainer width="full">
         {failed && !open && (
-          <div className="mb-4">
+          // Over the top of the row, so the row still fits the window
+          <div className="absolute top-4 inset-x-4 sm:inset-x-7 z-30">
             <LoadError text={t('projects.checksFailed')} onRetry={retry} />
           </div>
         )}
