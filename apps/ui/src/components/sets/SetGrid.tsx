@@ -24,6 +24,9 @@ export function SetGrid({ children, remember }: { children: ReactNode; remember?
   // Which way the row last turned: what leaves goes out that way, what comes
   // in comes from the other side
   const [dir, setDir] = useState<1 | -1>(1);
+  // The set that was in front before the last turn: its sets are the ones
+  // still gliding out
+  const [from, setFrom] = useState(front);
   // A turn under way: first the sets about to show are put, unseen, on the
   // side they come from, then the row turns
   const [move, setMove] = useState<{ to: number; dir: 1 | -1 } | null>(null);
@@ -44,6 +47,7 @@ export function SetGrid({ children, remember }: { children: ReactNode; remember?
     void document.body.offsetWidth;
     setMove(null);
     setFront(next);
+    setFrom(front);
     setDir(turn);
     saveFront(storageKey, keys[next]);
   };
@@ -70,6 +74,10 @@ export function SetGrid({ children, remember }: { children: ReactNode; remember?
         {cards.map((card, i) => {
           const c = offset(i, front, total);
           const next = move ? offset(i, move.to, total) : c;
+          // Only the sets that show, come in or glide out are drawn; the rest
+          // (all their code wallpapers) stay out of the page's layers
+          const near = (o: number) => Math.abs(o) <= 1;
+          const live = near(c) || near(offset(i, from, total)) || (move !== null && near(next));
           // A place the set doesn't show in waits off it, on the side the row
           // turned toward; one about to show is first put on the side it comes
           // from, without a move
@@ -98,6 +106,7 @@ export function SetGrid({ children, remember }: { children: ReactNode; remember?
                 style={{
                   transform: `translateX(${frontPlace.x}%) scale(${c ? 0.94 : 1})`,
                   opacity: c ? 0 : 1,
+                  display: live ? undefined : 'none',
                 }}
               >
                 <SetSlotContext value="front">{card}</SetSlotContext>
@@ -120,7 +129,11 @@ export function SetGrid({ children, remember }: { children: ReactNode; remember?
                     className={`group absolute inset-y-0 z-10 hidden md:block w-[30%] p-0 border-0 bg-transparent cursor-pointer text-left ${glide ? GLIDE : ''} ${
                       slot === 'prev' ? 'left-0' : 'right-0'
                     } ${shown ? '' : 'pointer-events-none'}`}
-                    style={{ transform: `translateX(${x}%)`, opacity: shown ? 1 : 0 }}
+                    style={{
+                      transform: `translateX(${x}%)`,
+                      opacity: shown ? 1 : 0,
+                      display: live ? undefined : 'none',
+                    }}
                   >
                     <div inert className="h-full">
                       <SetSlotContext value={slot}>{card}</SetSlotContext>
