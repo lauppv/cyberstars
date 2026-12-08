@@ -508,6 +508,7 @@
     "edited": "editat {{time}}",
     "back": "Înapoi",
     "loadOlder": "Încarcă mesaje mai vechi",
+    "typing": "{{name}} scrie…",
     "seen": "Văzut",
     "sent": "Trimis",
     "actions": "Acțiuni mesaj",

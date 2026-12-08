@@ -6,12 +6,15 @@ import { useAutoGrow } from '../../hooks/useAutoGrow';
 // The box grows with the text up to this, as the tutor's does, then scrolls
 const BOX_MAX_PX = 160;
 
-// onSend throws when the message wasn't sent; the thread says why through `error`
+// onSend throws when the message wasn't sent; the thread says why through
+// `error`. onTyping hears every change that leaves words in the box.
 export function MessageComposer({
   onSend,
+  onTyping,
   error,
 }: {
   onSend: (content: string) => Promise<void>;
+  onTyping?: () => void;
   error: string | null;
 }) {
   const { t } = useTranslation();
@@ -48,7 +51,10 @@ export function MessageComposer({
           <textarea
             ref={boxRef}
             value={value}
-            onChange={(e) => setValue(e.target.value)}
+            onChange={(e) => {
+              setValue(e.target.value);
+              if (e.target.value.trim()) onTyping?.();
+            }}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault();
