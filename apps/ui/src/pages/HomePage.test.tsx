@@ -55,8 +55,8 @@ vi.mock('./LandingPage', () => ({
 vi.mock('../components/ui/LoadingSpinner', () => ({
   LoadingSpinner: () => <div>Loading...</div>,
 }));
-vi.mock('../components/laniakea/LaniakeaCard', () => ({
-  LaniakeaCard: () => <div>Laniakea card</div>,
+vi.mock('../components/updates/UpdatesCard', () => ({
+  UpdatesCard: () => <div>Updates card</div>,
 }));
 vi.mock('../components/notifications/DashboardNotices', () => ({
   DashboardNotices: ({ held }: { held?: boolean }) => (
@@ -451,7 +451,7 @@ describe('HomePage', () => {
     expect(within(recent).queryByText('Intro')).not.toBeInTheDocument();
   });
 
-  it('continue section navigates on click', () => {
+  it('makes the whole continue card a link to the lesson', () => {
     mockUseAuth.mockReturnValue(loggedInAuth);
     mockUseCurriculum.mockReturnValue({
       courses: [pythonCourse],
@@ -482,10 +482,11 @@ describe('HomePage', () => {
       refresh: vi.fn(),
     });
     renderPage();
-    fireEvent.click(
-      screen.getByText('Continue where you left off').closest('div')!.querySelector('button')!,
+    const card = screen.getByText('Continue where you left off').closest('div')!;
+    expect(within(card).getByRole('link', { name: 'Intro' })).toHaveAttribute(
+      'href',
+      '/lesson/python/intro',
     );
-    expect(mockNavigate).toHaveBeenCalledWith('/lesson/python/intro');
   });
 
   it('shows activity heatmap when logged in', () => {
@@ -494,10 +495,10 @@ describe('HomePage', () => {
     expect(screen.getByText('Activity')).toBeDefined();
   });
 
-  it('shows a student the Laniakea card', () => {
+  it('shows a student the updates card', () => {
     mockUseAuth.mockReturnValue(loggedInAuth);
     renderPage();
-    expect(screen.getByText('Laniakea card')).toBeDefined();
+    expect(screen.getByText('Updates card')).toBeDefined();
   });
 
   it('shows almanac highlights when logged in', () => {
@@ -591,7 +592,7 @@ describe('HomePage', () => {
     expect(screen.queryByText('Recommended')).toBeNull();
   });
 
-  it('shows the completed state and review CTA for a done daily pick', async () => {
+  it('shows the completed state for a done daily pick, the whole card opening it', async () => {
     mockUseAuth.mockReturnValue(loggedInAuth);
     mockUseCurriculum.mockReturnValue({
       courses: [pythonCourse],
@@ -627,9 +628,10 @@ describe('HomePage', () => {
       bonusRatio: 0,
     } as never);
     renderPage();
-    const review = await screen.findByText('Review');
-    fireEvent.click(review);
-    expect(mockNavigate).toHaveBeenCalledWith('/lesson/python/intro');
+    const heading = await screen.findByText('Lesson of the Day');
+    const card = heading.closest('a');
+    expect(card).toHaveAttribute('href', '/lesson/python/intro');
+    expect(within(card!).getByText('Completed')).toBeInTheDocument();
   });
 
   it('keeps the daily section empty when the fetch fails', async () => {

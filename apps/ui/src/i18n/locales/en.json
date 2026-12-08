@@ -175,7 +175,6 @@
     "continueWhereLeftOff": "Continue where you left off",
     "recentlyAccessed": "Recently accessed",
     "fromAlmanac": "From the Almanac",
-    "viewAll": "View all",
     "readTime": "{{time}} read",
     "readMore": "Read",
     "activity": "Activity",
@@ -201,9 +200,6 @@
     "completed": "Completed",
     "completedLessonToday": "You've completed today's lesson.",
     "completedAlgoToday": "You've solved today's challenge.",
-    "review": "Review",
-    "startLesson": "Start lesson",
-    "solveChallenge": "Solve challenge",
     "marketing": {
       "title": "Learn to code <1>for free</1>",
       "subtitle": "<1>Python</1>, <3>Java</3>, <5>C</5>, <7>Linux</7> and <9>web development</9>, right in your browser.",
@@ -215,19 +211,12 @@
     "activeDays_other": "<0>{{count}}</0> active days in {{period}}",
     "lastMonths_one": "the last month",
     "lastMonths_other": "the last {{count}} months",
-    "laniakea": {
-      "locked_one": "Finish the first Python lesson to open the explorer game, where the lessons you finish are planets to conquer.",
-      "locked_other": "Finish the first {{count}} Python lessons to open the explorer game, where the lessons you finish are planets to conquer.",
-      "open": "Every Python lesson you finish is a planet to conquer.",
-      "owned": "Planets conquered: {{owned}}/{{total}}",
-      "recaps_one": "{{count}} recap open",
-      "recaps_other": "{{count}} recaps open",
-      "ready_one": "{{count}} planet ready to conquer",
-      "ready_other": "{{count}} planets ready to conquer",
-      "fly": "Fly to Laniakea"
-    },
     "dailyBonusToday": "+{{pct}}% today",
-    "levelShort": "Level"
+    "levelShort": "Level",
+    "updates": {
+      "title": "Updates",
+      "nothing": "Nothing new in the last 7 days."
+    }
   },
   "landing": {
     "hero": {
