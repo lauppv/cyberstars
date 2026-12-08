@@ -1,4 +1,4 @@
-import { baseLanguage } from '@cyberstars/shared/constants';
+import { baseLanguage, WEB_COURSE_KEYS } from '@cyberstars/shared/constants';
 
 // A few lines in each set's own language, drawn faintly behind it on the
 // Courses, Algorithms and Projects pages
@@ -144,7 +144,9 @@ btn.addEventListener("click", () => {
 
 export function setWallpaper(key: string): string {
   const base = baseLanguage(key);
-  const code = WALLPAPERS[base] ?? (base.startsWith('web') ? WALLPAPERS.web : WALLPAPERS.python);
+  const code =
+    WALLPAPERS[base] ??
+    (base.startsWith('web') || WEB_COURSE_KEYS.includes(key) ? WALLPAPERS.web : WALLPAPERS.python);
   // Twice over, so a tall window is still covered
   return `${code}\n\n${code}`;
 }
