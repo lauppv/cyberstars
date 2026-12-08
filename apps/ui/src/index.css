@@ -876,3 +876,13 @@ body {
     animation: fadeIn 0.2s ease;
   }
 }
+
+/* The faint code behind Courses, Algorithms and Projects (SetCard) */
+.set-wall {
+  margin: 0;
+  font-family: var(--mono);
+  font-feature-settings: var(--mono-features);
+  font-size: 13px;
+  line-height: 1.75;
+  white-space: pre;
+}
