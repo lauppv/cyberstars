@@ -640,7 +640,7 @@ export function MessageThread({
               </button>
             )}
             {hasMore && olderError && (
-              <p role="alert" className="self-center text-[12px] text-[var(--error)] mb-1">
+              <p role="alert" className="self-center text-[12px] text-[var(--error)] mt-3 mb-1">
                 {olderError}
               </p>
             )}
