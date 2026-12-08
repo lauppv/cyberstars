@@ -165,25 +165,25 @@
     },
     {
       "id": "q23",
-      "text": "In the Calculation Panel mission the user types 17, then 5. What is the fourth line the program prints?",
+      "text": "In the Calculation Panel mission a = 17 and b = 5. What is the fourth line the program prints?",
       "options": ["3", "2", "3.4", "85"],
       "answer": 2
     },
     {
       "id": "q24",
-      "text": "In the Calculation Panel mission the user types 7, then 2. What does the program print for `a ** b`?",
+      "text": "In the Calculation Panel mission a = 7 and b = 2. What does the program print for `a ** b`?",
       "options": ["14", "128", "9", "49"],
       "answer": 3
     },
     {
       "id": "q25",
-      "text": "In the Calculation Panel mission the user types 9, then 3. What does the program print for `a / b`?",
+      "text": "In the Calculation Panel mission a = 9 and b = 3. What does the program print for `a / b`?",
       "options": ["3.0", "3", "0", "27"],
       "answer": 0
     },
     {
       "id": "q26",
-      "text": "In the Calculation Panel mission the user types 9, then 4. What does the program print for the remainder?",
+      "text": "In the Calculation Panel mission a = 9 and b = 4. What does the program print for the remainder?",
       "options": ["2", "1", "2.25", "0"],
       "answer": 1
     },
@@ -191,8 +191,8 @@
       "id": "q27-v2",
       "text": "Why may the Calculation Panel mission assume that `b` is not 0?",
       "options": [
-        "0 is not a whole number, so int() can't read it",
-        "input() can't read a 0",
+        "0 is not a whole number",
+        "A variable can't hold a 0",
         "Dividing by 0 stops the program with an error",
         "Every operation with 0 gives 0"
       ],
