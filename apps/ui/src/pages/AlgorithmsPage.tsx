@@ -60,7 +60,7 @@ export function AlgorithmsPage() {
     <div className="min-h-screen flex flex-col bg-transparent text-[var(--text)]">
       <Topbar />
 
-      <PageContainer>
+      <PageContainer width="full">
         <SetGrid remember="algorithms">
           {sets.map((course) => {
             const progress = progressMap[course.key];

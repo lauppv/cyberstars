@@ -101,7 +101,7 @@ export function ProjectsPage() {
     <div className="min-h-screen flex flex-col bg-transparent text-[var(--text)]">
       <Topbar />
 
-      <PageContainer>
+      <PageContainer width="full">
         {failed && !open && (
           <div className="mb-4">
             <LoadError text={t('projects.checksFailed')} onRetry={retry} />

@@ -177,7 +177,7 @@ export function CoursesPage() {
         }
       />
 
-      <PageContainer>
+      <PageContainer width="full">
         {failedCourses.size > 0 && (
           <div className="mb-4">
             <LoadError text={t('progress.loadFailed')} onRetry={refreshProgress} />
