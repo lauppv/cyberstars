@@ -48,10 +48,7 @@ function joins(start: Placed, prev: Placed, next: Placed, now: Date): boolean {
 
 // The thread's messages, oldest first, as they sit: a day line before the
 // first message of each day, groups that never cross one.
-export function messagePlaces(
-  messages: readonly Placed[],
-  now: Date = new Date(),
-): MessagePlace[] {
+export function messagePlaces(messages: readonly Placed[], now: Date = new Date()): MessagePlace[] {
   let start = messages[0];
   const first = messages.map((m, i) => {
     const prev = messages[i - 1];
