@@ -87,11 +87,10 @@ describe('AlgorithmsPage', () => {
     expect(mockNavigate).toHaveBeenCalledWith('/algorithms/python');
   });
 
-  it('counts a set on its card like a course', () => {
+  it('leaves how many challenges a set holds to its drawer', () => {
     noProgress();
     renderPage();
-    expect(screen.getByText('challenges')).toBeInTheDocument();
-    expect(screen.getByText('2', { selector: 'strong' })).toBeInTheDocument();
+    expect(screen.queryByText('challenges')).toBeNull();
   });
 
   it('offers Continue once a set is started, to the challenge opened last', () => {

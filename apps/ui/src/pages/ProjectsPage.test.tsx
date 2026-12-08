@@ -87,6 +87,16 @@ beforeEach(() => {
   ]);
 });
 
+// A set in its place in the row, found by its title. Every set is drawn in
+// the middle and as the half circles beside it, the ones not showing hidden
+// from screen readers, so the title alone is found more than once
+const setCard = (title: string | RegExp) =>
+  screen
+    .getAllByTestId('set-slot')
+    .find((slot) =>
+      within(slot).queryByRole('heading', { name: title, hidden: true }),
+    ) as HTMLElement;
+
 describe('ProjectsPage', () => {
   it('finishes a project only by its judge, not by ticking every step', async () => {
     vi.mocked(projectsService.getCompletions).mockResolvedValue([]);
@@ -98,11 +108,11 @@ describe('ProjectsPage', () => {
   it('shows a card per language, as Algorithms does, each opening its projects', () => {
     renderPage();
     for (const name of ['Python', 'C', 'Java', 'Linux']) {
-      expect(
-        screen.getByRole('heading', { level: 2, name: new RegExp(`^${name}`) }),
-      ).toBeInTheDocument();
+      expect(setCard(new RegExp(`^${name}`))).toBeDefined();
     }
-    fireEvent.click(screen.getAllByRole('button', { name: /View Projects/ })[2]);
+    fireEvent.click(
+      within(setCard(/^Java/)).getByRole('button', { name: /View Projects/, hidden: true }),
+    );
     expect(mockNavigate).toHaveBeenCalledWith('/projects/java');
   });
 
@@ -118,8 +128,9 @@ describe('ProjectsPage', () => {
     renderPage();
     expect(await screen.findByText('Finished: 1 of 1')).toBeInTheDocument();
     // Python's still going; C's one project is finished, so it has no Continue
-    expect(screen.getAllByRole('button', { name: 'Continue' })).toHaveLength(1);
-    fireEvent.click(screen.getAllByRole('button', { name: /View Projects/ })[0]);
+    const c = setCard(/^C/);
+    expect(within(c).queryByRole('button', { name: 'Continue', hidden: true })).toBeNull();
+    fireEvent.click(within(c).getByRole('button', { name: /View Projects/, hidden: true }));
     expect(mockNavigate).toHaveBeenCalledWith('/projects/c');
   });
 
