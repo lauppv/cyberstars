@@ -41,15 +41,14 @@ print(a % b)   # remainder (modulo)
 
 This will print **2**. The **%** operator gives us the remainder of the division. It’s called the **modulo** operator. Don’t worry about the name, just remember what it does :)
 
-% is extremely useful. For example, how do we know if a number is even? An even number is one that divides by 2 with no remainder. So **n % 2 == 0** means n is even
+% is extremely useful. For example, how do we know if a number is even? An even number is one that divides by 2 with no remainder, so its remainder is 0
 
 ```py
-n = 10
-if n % 2 == 0:
-    print("even")
-else:
-    print("odd")
+print(10 % 2)
+print(7 % 2)
 ```
+
+This prints **0** and then **1**. 10 is even, 7 is odd. In the next lesson, If/Else, you will use this to let the program decide on its own
 
 There is one more operator, used for powers
 
