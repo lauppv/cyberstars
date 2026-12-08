@@ -73,7 +73,7 @@ Just like in math, parentheses **()** force what to do first. When in doubt, add
 
 ## Mission: The Calculation Panel
 
-The station receives two numbers and must display the result of each operation. Read two integers `a` and `b` (you may assume `b` is not 0), then print, one per line, in this order:
+The station receives two whole numbers, stored in `a` and `b`, and must display the result of each operation. Print, one per line, in this order:
 
 - the sum (`a + b`)
 - the difference (`a - b`)
@@ -83,16 +83,13 @@ The station receives two numbers and must display the result of each operation. 
 - the remainder (`a % b`)
 - `a` to the power of `b` (`a ** b`)
 
+**Input** (already set at the top of your code, change the values to test):
+
+- `a`, `b`: two whole numbers (you may assume `b` is not 0)
+
 **Example**
 
-If the user types
-
-```text
-17
-5
-```
-
-the program prints something like
+With the starter values, `a = 17` and `b = 5`, your program should print
 
 ```text
 22
