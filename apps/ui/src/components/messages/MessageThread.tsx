@@ -42,6 +42,18 @@ function dateTimeLabel(iso: string): string {
   });
 }
 
+// Draws the thread again at the reader's midnight, so an open thread moves
+// Today to Yesterday without waiting for a new message.
+function useMidnight() {
+  const [day, setDay] = useState(() => new Date().toDateString());
+  useEffect(() => {
+    const midnight = new Date();
+    midnight.setHours(24, 0, 0, 0);
+    const id = setTimeout(() => setDay(new Date().toDateString()), midnight.getTime() - Date.now());
+    return () => clearTimeout(id);
+  }, [day]);
+}
+
 // The line between two days of the conversation
 function DayLine({ label }: { label: string }) {
   return (
@@ -572,7 +584,9 @@ export function MessageThread({
     onBack();
   };
 
-  const places = messagePlaces(messages);
+  useMidnight();
+  const now = new Date();
+  const places = messagePlaces(messages, now);
 
   return (
     <div className="flex flex-col h-full">
@@ -637,7 +651,7 @@ export function MessageThread({
               const ticks = mine && place.lastLiveOfGroup;
               return (
                 <Fragment key={m.id}>
-                  {place.newDay && <DayLine label={dayLabel(m.createdAt)} />}
+                  {place.newDay && <DayLine label={dayLabel(m.createdAt, now)} />}
                   <div
                     // The edit box takes the bubble's full width, so a long message
                     // isn't squeezed into a narrow, tall column. A group's messages

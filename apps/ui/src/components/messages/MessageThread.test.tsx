@@ -709,6 +709,20 @@ describe('MessageThread days and groups (#507)', () => {
     expect(screen.getByText('Sent')).toBeInTheDocument();
   });
 
+  it('moves the day lines on at midnight while the thread stays open', async () => {
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] });
+    vi.setSystemTime(new Date(2026, 6, 17, 23, 50));
+    h.service.getHistory.mockResolvedValueOnce({
+      messages: [msg({ id: 1, content: 'late', createdAt: at(17, 23, 40) })],
+      hasMore: false,
+    });
+    renderThread();
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    expect(screen.getByText('Today')).toBeInTheDocument();
+    await act(() => vi.advanceTimersByTimeAsync(20 * 60 * 1000));
+    expect(screen.getByText('Yesterday')).toBeInTheDocument();
+  });
+
   it('says the day in Romanian on a Romanian page', async () => {
     await i18next.changeLanguage('ro');
     try {
