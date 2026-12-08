@@ -165,25 +165,25 @@
     },
     {
       "id": "q23",
-      "text": "In the Calculation Panel mission a = 17 and b = 5. What is the fourth line the program prints?",
+      "text": "In the Calculation Panel mission, `a = 17` and `b = 5`. What is the fourth line the program prints?",
       "options": ["3", "2", "3.4", "85"],
       "answer": 2
     },
     {
       "id": "q24",
-      "text": "In the Calculation Panel mission a = 7 and b = 2. What does the program print for `a ** b`?",
+      "text": "In the Calculation Panel mission, `a = 7` and `b = 2`. What does the program print for `a ** b`?",
       "options": ["14", "128", "9", "49"],
       "answer": 3
     },
     {
       "id": "q25",
-      "text": "In the Calculation Panel mission a = 9 and b = 3. What does the program print for `a / b`?",
+      "text": "In the Calculation Panel mission, `a = 9` and `b = 3`. What does the program print for `a / b`?",
       "options": ["3.0", "3", "0", "27"],
       "answer": 0
     },
     {
       "id": "q26",
-      "text": "In the Calculation Panel mission a = 9 and b = 4. What does the program print for the remainder?",
+      "text": "In the Calculation Panel mission, `a = 9` and `b = 4`. What does the program print for the remainder?",
       "options": ["2", "1", "2.25", "0"],
       "answer": 1
     },

@@ -165,25 +165,25 @@
     },
     {
       "id": "q23",
-      "text": "În misiunea Panoul de calcul a = 17 și b = 5. Care e a patra linie pe care o afișează programul?",
+      "text": "În misiunea Panoul de calcul, `a = 17` și `b = 5`. Care e a patra linie pe care o afișează programul?",
       "options": ["3", "2", "3.4", "85"],
       "answer": 2
     },
     {
       "id": "q24",
-      "text": "În misiunea Panoul de calcul a = 7 și b = 2. Ce afișează programul pentru `a ** b`?",
+      "text": "În misiunea Panoul de calcul, `a = 7` și `b = 2`. Ce afișează programul pentru `a ** b`?",
       "options": ["14", "128", "9", "49"],
       "answer": 3
     },
     {
       "id": "q25",
-      "text": "În misiunea Panoul de calcul a = 9 și b = 3. Ce afișează programul pentru `a / b`?",
+      "text": "În misiunea Panoul de calcul, `a = 9` și `b = 3`. Ce afișează programul pentru `a / b`?",
       "options": ["3.0", "3", "0", "27"],
       "answer": 0
     },
     {
       "id": "q26",
-      "text": "În misiunea Panoul de calcul a = 9 și b = 4. Ce afișează programul pentru rest?",
+      "text": "În misiunea Panoul de calcul, `a = 9` și `b = 4`. Ce afișează programul pentru rest?",
       "options": ["2", "1", "2.25", "0"],
       "answer": 1
     },
