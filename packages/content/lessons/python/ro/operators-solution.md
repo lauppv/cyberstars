@@ -1,6 +1,6 @@
 ```py
-a = int(input("Introdu primul numar: "))
-b = int(input("Introdu al doilea numar: "))
+a = 17
+b = 5
 
 print(a + b)
 print(a - b)

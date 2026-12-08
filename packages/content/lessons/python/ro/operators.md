@@ -41,15 +41,14 @@ print(a % b)   # rest (modulo)
 
 Asta va afișa **2**. Operatorul **%** ne dă restul împărțirii. Se numește operatorul **modulo**. Nu-ți face griji de nume, doar reține ce face :)
 
-% este extrem de util. De exemplu, cum știm dacă un număr este par? Un număr par este unul care se împarte la 2 fără rest. Deci **n % 2 == 0** înseamnă că n este par
+% este extrem de util. De exemplu, cum știm dacă un număr este par? Un număr par este unul care se împarte la 2 fără rest, deci restul lui este 0
 
 ```py
-n = 10
-if n % 2 == 0:
-    print("par")
-else:
-    print("impar")
+print(10 % 2)
+print(7 % 2)
 ```
+
+Asta afișează **0**, apoi **1**. 10 este par, 7 este impar. În lecția următoare, If/Else, vei folosi asta ca programul să decidă singur
 
 Mai există un operator, folosit pentru puteri
 
@@ -74,7 +73,7 @@ Exact ca în matematică, parantezele **()** forțează ce să se facă mai înt
 
 ## Misiune: Panoul de calcul
 
-Stația primește două numere și trebuie să afișeze rezultatul fiecărei operații. Citește două numere întregi `a` și `b` (poți presupune că `b` nu este 0), apoi afișează, câte unul pe linie, în această ordine:
+Stația primește două numere întregi, stocate în `a` și `b`, și trebuie să afișeze rezultatul fiecărei operații. Afișează, câte unul pe linie, în această ordine:
 
 - suma (`a + b`)
 - diferența (`a - b`)
@@ -84,16 +83,13 @@ Stația primește două numere și trebuie să afișeze rezultatul fiecărei ope
 - restul (`a % b`)
 - `a` la puterea `b` (`a ** b`)
 
+**Intrare** (deja setat în partea de sus a codului tău, schimbă valorile ca să testezi):
+
+- `a`, `b`: două numere întregi (poți presupune că `b` nu este 0)
+
 **Exemplu**
 
-Dacă utilizatorul tastează
-
-```text
-17
-5
-```
-
-programul afișează ceva de forma
+Cu valorile de start, `a = 17` și `b = 5`, programul tău ar trebui să afișeze
 
 ```text
 22

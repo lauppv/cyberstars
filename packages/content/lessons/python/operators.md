@@ -41,15 +41,14 @@ print(a % b)   # remainder (modulo)
 
 This will print **2**. The **%** operator gives us the remainder of the division. It’s called the **modulo** operator. Don’t worry about the name, just remember what it does :)
 
-% is extremely useful. For example, how do we know if a number is even? An even number is one that divides by 2 with no remainder. So **n % 2 == 0** means n is even
+% is extremely useful. For example, how do we know if a number is even? An even number is one that divides by 2 with no remainder, so its remainder is 0
 
 ```py
-n = 10
-if n % 2 == 0:
-    print("even")
-else:
-    print("odd")
+print(10 % 2)
+print(7 % 2)
 ```
+
+This prints **0** and then **1**. 10 is even, 7 is odd. In the next lesson, If/Else, you will use this to let the program decide on its own
 
 There is one more operator, used for powers
 
@@ -74,7 +73,7 @@ Just like in math, parentheses **()** force what to do first. When in doubt, add
 
 ## Mission: The Calculation Panel
 
-The station receives two numbers and must display the result of each operation. Read two integers `a` and `b` (you may assume `b` is not 0), then print, one per line, in this order:
+The station receives two whole numbers, stored in `a` and `b`, and must display the result of each operation. Print, one per line, in this order:
 
 - the sum (`a + b`)
 - the difference (`a - b`)
@@ -84,16 +83,13 @@ The station receives two numbers and must display the result of each operation. 
 - the remainder (`a % b`)
 - `a` to the power of `b` (`a ** b`)
 
+**Input** (already set at the top of your code, change the values to test):
+
+- `a`, `b`: two whole numbers (you may assume `b` is not 0)
+
 **Example**
 
-If the user types
-
-```text
-17
-5
-```
-
-the program prints something like
+With the starter values, `a = 17` and `b = 5`, your program should print
 
 ```text
 22

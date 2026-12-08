@@ -130,29 +130,29 @@
     {
       "id": "op-even-87e347",
       "text": "What does this print?",
-      "code": "n = 14\nif n % 2 == 0:\n    print(\"even\")\nelse:\n    print(\"odd\")",
-      "options": ["even", "odd", "0", "7"],
+      "code": "n = 14\nprint(n % 2)",
+      "options": ["0", "7", "7.0", "28"],
       "answer": 0
     },
     {
       "id": "op-even-6fcf6e",
       "text": "What does this print?",
-      "code": "n = 9\nif n % 2 == 0:\n    print(\"even\")\nelse:\n    print(\"odd\")",
-      "options": ["odd", "even", "1", "4"],
+      "code": "n = 9\nprint(n % 2)",
+      "options": ["1", "4", "4.5", "18"],
       "answer": 0
     },
     {
       "id": "op-even-4fb198",
       "text": "What does this print?",
-      "code": "n = 30\nif n % 2 == 0:\n    print(\"even\")\nelse:\n    print(\"odd\")",
-      "options": ["even", "odd", "0", "15"],
+      "code": "n = 30\nprint(n % 2)",
+      "options": ["0", "15", "15.0", "60"],
       "answer": 0
     },
     {
       "id": "op-even-3ebd96",
       "text": "What does this print?",
-      "code": "n = 21\nif n % 2 == 0:\n    print(\"even\")\nelse:\n    print(\"odd\")",
-      "options": ["odd", "even", "1", "10"],
+      "code": "n = 21\nprint(n % 2)",
+      "options": ["1", "10", "10.5", "42"],
       "answer": 0
     },
     {

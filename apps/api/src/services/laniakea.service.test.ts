@@ -305,7 +305,7 @@ describe('onBoard', () => {
 describe('getState', () => {
   it('opens the game once the six lessons of First steps are done, those and no others', async () => {
     mockProgress.getByCourse.mockResolvedValue([
-      ...done(...FIRST_STEPS.slice(0, 5), 'if-else', 'for', 'input'),
+      ...done(...FIRST_STEPS.slice(0, 5), 'operators', 'for', 'input'),
       { lessonSlug: 'comment', completed: false },
     ]);
     const locked = await service.getState(4, NOW);
@@ -314,7 +314,7 @@ describe('getState', () => {
     expect(locked.unlockAt).toBe(6);
     expect(locked.nextLesson).toBe('comment');
     expect(locked.planets[0]).toMatchObject({ slug: 'print', lessonDone: false });
-    expect(locked.planets[1]).toMatchObject({ slug: 'if-else', lessonDone: true });
+    expect(locked.planets[1]).toMatchObject({ slug: 'operators', lessonDone: true });
 
     mockProgress.getByCourse.mockResolvedValue(done(...FIRST_STEPS));
     const open = await service.getState(4, NOW);
@@ -341,8 +341,8 @@ describe('getState', () => {
       nextRecapAt: new Date(NOW.getTime() + DAY_MS).toISOString(),
       retryAt: null,
     });
-    expect(state.planets[1]).toMatchObject({ slug: 'if-else', lessonDone: false, hasQuiz: true });
-    expect(state.planets[2]).toMatchObject({ slug: 'if-elif-else', hasQuiz: false });
+    expect(state.planets[1]).toMatchObject({ slug: 'operators', hasQuiz: false });
+    expect(state.planets[2]).toMatchObject({ slug: 'if-else', lessonDone: false, hasQuiz: true });
     expect(state.planets.map((p) => p.slug)).not.toContain('comment');
     expect(state.serverNow).toBe(NOW.toISOString());
   });
