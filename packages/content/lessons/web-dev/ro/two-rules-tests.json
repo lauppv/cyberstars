@@ -18,7 +18,7 @@
           "differs": ".warning.urgent",
           "from": ".warning:not(.urgent)",
           "props": ["color"],
-          "fromLabel": "the other warnings",
+          "fromLabel": "celelalte avertismente",
           "label": "avertismentul urgent"
         }
       ]

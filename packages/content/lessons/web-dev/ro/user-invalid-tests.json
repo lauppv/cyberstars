@@ -28,7 +28,7 @@
             "outline-color"
           ],
           "label": "căsuța pentru email cu ida.example.com",
-          "fromLabel": "the name box, not touched yet"
+          "fromLabel": "căsuța pentru nume, încă neatinsă"
         }
       ]
     },
@@ -70,7 +70,7 @@
             "outline-color"
           ],
           "label": "căsuța pentru nume doar cu I",
-          "fromLabel": "the email box, once fixed"
+          "fromLabel": "căsuța pentru email, după ce e corectată"
         }
       ]
     },
@@ -100,7 +100,7 @@
             "outline-color"
           ],
           "label": "căsuța goală pentru email, după un click pe trimite",
-          "fromLabel": "the empty phone box"
+          "fromLabel": "căsuța goală pentru telefon"
         }
       ]
     },
@@ -139,7 +139,7 @@
             "outline-color"
           ],
           "label": "căsuța pentru bagaje cu 4 bagaje",
-          "fromLabel": "the phone box with 555 0199 and the email box not touched yet"
+          "fromLabel": "căsuța pentru telefon cu 555 0199 și căsuța pentru email încă neatinsă"
         },
         {
           "click": "form button:not([type]), form [type=\"submit\" i]",
@@ -162,7 +162,7 @@
             "outline-color"
           ],
           "label": "lista de zboruri fără nimic ales, după un click pe trimite",
-          "fromLabel": "the list for a flight back, which may stay empty"
+          "fromLabel": "lista pentru un zbor de întoarcere, care poate rămâne goală"
         }
       ]
     }

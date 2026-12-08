@@ -12,7 +12,7 @@
           "in": ".stats",
           "side": "left",
           "within": 1,
-          "inLabel": "the box of cards (.stats)",
+          "inLabel": "cutia cu carduri (.stats)",
           "label": "primul card de pe rând"
         },
         {
@@ -20,7 +20,7 @@
           "in": ".stats",
           "side": "right",
           "within": 1,
-          "inLabel": "the box of cards (.stats)",
+          "inLabel": "cutia cu carduri (.stats)",
           "label": "ultimul card de pe rând"
         },
         {
@@ -56,7 +56,7 @@
           "in": ".stats",
           "side": "left",
           "within": 1,
-          "inLabel": "the box of cards (.stats)",
+          "inLabel": "cutia cu carduri (.stats)",
           "label": "primul card de pe rând"
         },
         {
@@ -64,7 +64,7 @@
           "in": ".stats",
           "side": "right",
           "within": 1,
-          "inLabel": "the box of cards (.stats)",
+          "inLabel": "cutia cu carduri (.stats)",
           "label": "ultimul card de pe rând"
         },
         {
@@ -127,7 +127,7 @@
           "in": ".stats",
           "side": "left",
           "within": 1,
-          "inLabel": "the box of cards (.stats)",
+          "inLabel": "cutia cu carduri (.stats)",
           "label": "cardul 7"
         },
         {
@@ -135,7 +135,7 @@
           "in": ".stats",
           "side": "right",
           "within": 1,
-          "inLabel": "the box of cards (.stats)",
+          "inLabel": "cutia cu carduri (.stats)",
           "label": "cardul 9"
         },
         {

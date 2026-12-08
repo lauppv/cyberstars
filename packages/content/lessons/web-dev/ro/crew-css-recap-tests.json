@@ -9,7 +9,7 @@
           "differs": ".role",
           "from": ".card",
           "props": ["background-color"],
-          "fromLabel": "its card",
+          "fromLabel": "cardul său",
           "label": "orice meserie"
         }
       ]

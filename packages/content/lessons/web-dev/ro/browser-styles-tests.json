@@ -34,7 +34,7 @@
           "differs": "p a",
           "from": "p",
           "props": ["color"],
-          "fromLabel": "the paragraphs around them",
+          "fromLabel": "paragrafele din jurul lor",
           "label": "linkurile din paragrafe"
         }
       ]

@@ -44,7 +44,7 @@
           "in": ".photo",
           "side": "bottom",
           "label": "caption-ul",
-          "inLabel": "the picture box"
+          "inLabel": "cutia pozei"
         },
         {
           "style": ".caption",
@@ -75,7 +75,7 @@
           "in": ".photo",
           "side": "bottom",
           "label": "caption-ul",
-          "inLabel": "the picture box"
+          "inLabel": "cutia pozei"
         }
       ]
     },
@@ -175,7 +175,7 @@
           "in": ".photo",
           "side": "bottom",
           "label": "caption-ul",
-          "inLabel": "the picture box"
+          "inLabel": "cutia pozei"
         },
         {
           "size": ".photo",
@@ -202,7 +202,7 @@
           "in": ".photo",
           "side": "bottom",
           "label": "caption-ul",
-          "inLabel": "the picture box"
+          "inLabel": "cutia pozei"
         },
         {
           "size": ".photo",
@@ -232,7 +232,7 @@
           "in": ".photo",
           "side": "bottom",
           "label": "caption-ul",
-          "inLabel": "the picture box"
+          "inLabel": "cutia pozei"
         },
         {
           "size": ".photo",

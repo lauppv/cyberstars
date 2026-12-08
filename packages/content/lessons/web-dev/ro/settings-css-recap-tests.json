@@ -29,7 +29,7 @@
           "in": ".settings",
           "side": "left",
           "within": 1,
-          "inLabel": "the box of settings (.settings)",
+          "inLabel": "cutia cu setări (.settings)",
           "label": "prima setare"
         },
         {
@@ -37,14 +37,14 @@
           "in": ".settings",
           "side": "right",
           "within": 1,
-          "inLabel": "the box of settings (.settings)",
+          "inLabel": "cutia cu setări (.settings)",
           "label": "a doua setare"
         },
         {
           "differs": ".settings > .setting",
           "from": "body",
           "props": ["background-color"],
-          "fromLabel": "the page",
+          "fromLabel": "pagina",
           "label": "fiecare setare"
         },
         {
@@ -73,7 +73,7 @@
           "in": ".settings",
           "side": "right",
           "within": 1,
-          "inLabel": "the box of settings (.settings)",
+          "inLabel": "cutia cu setări (.settings)",
           "label": "prima setare"
         },
         {
@@ -145,7 +145,7 @@
           "differs": ".settings > .setting",
           "from": "body",
           "props": ["background-color"],
-          "fromLabel": "the page",
+          "fromLabel": "pagina",
           "label": "fiecare setare"
         },
         {

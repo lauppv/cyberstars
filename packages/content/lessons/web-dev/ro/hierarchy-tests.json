@@ -21,7 +21,7 @@
           "from": "#booking [type=\"reset\" i]",
           "props": ["background-color", "color", "border-top-color", "border-top-style"],
           "label": "butonul Book my seat",
-          "fromLabel": "the button that clears the form"
+          "fromLabel": "butonul care golește formularul"
         },
         {
           "contrast": "#booking [type=\"submit\" i]",

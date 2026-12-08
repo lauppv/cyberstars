@@ -39,7 +39,7 @@
           "in": "h2",
           "side": "top",
           "within": 57,
-          "inLabel": "a heading with 60px of room above its words",
+          "inLabel": "un titlu cu 60px de spațiu deasupra textului",
           "label": "insigna New"
         }
       ]
@@ -57,7 +57,7 @@
           "in": "h2",
           "side": "top",
           "within": 57,
-          "inLabel": "a heading with 60px of room above its words",
+          "inLabel": "un titlu cu 60px de spațiu deasupra textului",
           "label": "insigna New"
         }
       ]

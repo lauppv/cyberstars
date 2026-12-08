@@ -44,35 +44,35 @@
           "differs": "#flights tbody tr:nth-child(1) td.status",
           "from": "#flights tbody tr:nth-child(3) td.status, #flights tbody tr:nth-child(5) td.status",
           "props": ["color", "background-color"],
-          "fromLabel": "the On time and Delayed statuses",
+          "fromLabel": "statusurile On time și Delayed",
           "label": "starea Boarding"
         },
         {
           "differs": "#flights tbody tr:nth-child(1) td.status",
           "from": "#flights tbody tr:nth-child(4) td.status",
           "props": ["color"],
-          "fromLabel": "the Cancelled status",
+          "fromLabel": "statusul Cancelled",
           "label": "starea Boarding"
         },
         {
           "differs": "#flights tbody tr:nth-child(5) td.status",
           "from": "#flights tbody tr:nth-child(3) td.status",
           "props": ["color", "background-color"],
-          "fromLabel": "the Delayed status",
+          "fromLabel": "statusul Delayed",
           "label": "starea On time"
         },
         {
           "differs": "#flights tbody tr:nth-child(2) td.status",
           "from": "#flights tbody tr:nth-child(4) td.status",
           "props": ["color", "background-color"],
-          "fromLabel": "the Cancelled status",
+          "fromLabel": "statusul Cancelled",
           "label": "starea On time"
         },
         {
           "differs": "#flights tbody tr:nth-child(3) td.status",
           "from": "#flights tbody tr:nth-child(4) td.status",
           "props": ["color"],
-          "fromLabel": "the Cancelled status",
+          "fromLabel": "statusul Cancelled",
           "label": "starea Delayed"
         }
       ]

@@ -20,7 +20,7 @@
           "differs": "h1",
           "from": "p",
           "props": ["font-family"],
-          "fromLabel": "the paragraphs",
+          "fromLabel": "paragrafele",
           "label": "cel mai mare titlu"
         }
       ]

@@ -19,7 +19,7 @@
           "differs": "h3.shift",
           "from": "h3:not(.shift)",
           "props": ["color"],
-          "fromLabel": "the other small headings",
+          "fromLabel": "celelalte titluri mici",
           "label": "titlurile de tură"
         }
       ]

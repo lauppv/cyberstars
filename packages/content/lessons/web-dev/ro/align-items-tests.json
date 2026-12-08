@@ -9,7 +9,7 @@
           "in": "header",
           "side": "top",
           "within": 28,
-          "inLabel": "the header",
+          "inLabel": "headerul",
           "label": "linkurile meniului principal"
         },
         {
@@ -17,7 +17,7 @@
           "in": "header",
           "side": "bottom",
           "within": 28,
-          "inLabel": "the header",
+          "inLabel": "headerul",
           "label": "linkurile meniului principal"
         }
       ]
@@ -37,7 +37,7 @@
           "in": "header",
           "side": "top",
           "within": 28,
-          "inLabel": "the header",
+          "inLabel": "headerul",
           "label": "linkurile meniului principal"
         },
         {
@@ -45,7 +45,7 @@
           "in": "header",
           "side": "bottom",
           "within": 28,
-          "inLabel": "the header",
+          "inLabel": "headerul",
           "label": "linkurile meniului principal"
         }
       ]
@@ -62,7 +62,7 @@
           "in": "header",
           "side": "top",
           "within": 40,
-          "inLabel": "the header",
+          "inLabel": "headerul",
           "label": "linkurile meniului principal"
         },
         {
@@ -70,7 +70,7 @@
           "in": "header",
           "side": "bottom",
           "within": 40,
-          "inLabel": "the header",
+          "inLabel": "headerul",
           "label": "linkurile meniului principal"
         }
       ]

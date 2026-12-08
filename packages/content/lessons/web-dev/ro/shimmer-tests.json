@@ -50,7 +50,7 @@
           "differs": "#ships > li.skeleton",
           "from": "main > p",
           "props": ["background-color"],
-          "fromLabel": "the paragraphs of the page",
+          "fromLabel": "paragrafele paginii",
           "label": "cardurile schelet"
         }
       ]
@@ -114,7 +114,7 @@
           "differs": "#ships > li.skeleton",
           "from": "main > p",
           "props": ["background-color"],
-          "fromLabel": "the paragraphs of the page",
+          "fromLabel": "paragrafele paginii",
           "label": "cardurile schelet"
         }
       ]

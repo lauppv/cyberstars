@@ -40,14 +40,14 @@
           "differs": "#ships > li.ship",
           "from": "main > p",
           "props": ["background-color"],
-          "fromLabel": "the paragraphs of the page",
+          "fromLabel": "paragrafele paginii",
           "label": "cardurile navelor"
         },
         {
           "differs": "#ships > li.ship .ship-status",
           "from": "#ships > li.ship .ship-name",
           "props": ["background-color"],
-          "fromLabel": "the starships' names",
+          "fromLabel": "numele navelor",
           "label": "stările navelor"
         },
         {
@@ -176,14 +176,14 @@
           "differs": "#ships > li.ship",
           "from": "main > p",
           "props": ["background-color"],
-          "fromLabel": "the paragraphs of the page",
+          "fromLabel": "paragrafele paginii",
           "label": "cardurile navelor"
         },
         {
           "differs": "#ships > li.ship .ship-status",
           "from": "#ships > li.ship .ship-name",
           "props": ["background-color"],
-          "fromLabel": "the starships' names",
+          "fromLabel": "numele navelor",
           "label": "stările navelor"
         },
         {

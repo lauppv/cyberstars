@@ -46,7 +46,7 @@
           "in": "main",
           "side": "left",
           "within": 1,
-          "inLabel": "the page's main part",
+          "inLabel": "partea principală a paginii",
           "label": "articolul"
         },
         {
@@ -54,7 +54,7 @@
           "in": "main",
           "side": "right",
           "within": 1,
-          "inLabel": "the page's main part",
+          "inLabel": "partea principală a paginii",
           "label": "cutia cu date"
         }
       ]
@@ -80,7 +80,7 @@
           "in": "main",
           "side": "left",
           "within": 1,
-          "inLabel": "the page's main part",
+          "inLabel": "partea principală a paginii",
           "label": "articolul"
         },
         {
@@ -88,7 +88,7 @@
           "in": "main",
           "side": "right",
           "within": 1,
-          "inLabel": "the page's main part",
+          "inLabel": "partea principală a paginii",
           "label": "cutia cu date"
         }
       ]
@@ -132,7 +132,7 @@
           "in": "main",
           "side": "left",
           "within": 1,
-          "inLabel": "the page's main part",
+          "inLabel": "partea principală a paginii",
           "label": "articolul"
         },
         {
@@ -140,7 +140,7 @@
           "in": "main",
           "side": "right",
           "within": 1,
-          "inLabel": "the page's main part",
+          "inLabel": "partea principală a paginii",
           "label": "cutia cu date"
         }
       ]

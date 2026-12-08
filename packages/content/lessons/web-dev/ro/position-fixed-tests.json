@@ -64,7 +64,7 @@
           "in": "html",
           "side": "bottom right",
           "within": 40,
-          "inLabel": "the window, at the end of the page",
+          "inLabel": "fereastra, la capătul paginii",
           "label": "linkul Back to top"
         },
         {
@@ -91,7 +91,7 @@
           "in": "html",
           "side": "bottom right",
           "within": 40,
-          "inLabel": "the window, at the end of the page",
+          "inLabel": "fereastra, la capătul paginii",
           "label": "linkul Back to top"
         },
         {
@@ -126,7 +126,7 @@
           "in": "html",
           "side": "bottom right",
           "within": 40,
-          "inLabel": "the window, at the end of the page",
+          "inLabel": "fereastra, la capătul paginii",
           "label": "linkul Back to top"
         },
         {

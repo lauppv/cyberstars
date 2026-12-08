@@ -21,7 +21,7 @@
           "in": "main",
           "side": "top",
           "within": 1,
-          "inLabel": "the page's main part",
+          "inLabel": "partea principală a paginii",
           "label": "cutia cu date"
         },
         {
@@ -29,7 +29,7 @@
           "in": ".fact-box",
           "side": "bottom",
           "within": 40,
-          "inLabel": "the fact box",
+          "inLabel": "cutia cu informații",
           "label": "ultima dată"
         }
       ]
@@ -55,7 +55,7 @@
           "in": "main",
           "side": "top",
           "within": 1,
-          "inLabel": "the page's main part",
+          "inLabel": "partea principală a paginii",
           "label": "cutia cu date"
         },
         {
@@ -63,7 +63,7 @@
           "in": ".fact-box",
           "side": "bottom",
           "within": 40,
-          "inLabel": "the fact box",
+          "inLabel": "cutia cu informații",
           "label": "ultima dată"
         }
       ]
@@ -91,7 +91,7 @@
           "in": "main",
           "side": "top",
           "within": 1,
-          "inLabel": "the page's main part",
+          "inLabel": "partea principală a paginii",
           "label": "cutia cu date"
         },
         {
@@ -99,7 +99,7 @@
           "in": ".fact-box",
           "side": "bottom",
           "within": 40,
-          "inLabel": "the fact box",
+          "inLabel": "cutia cu informații",
           "label": "ultima dată"
         }
       ]

@@ -39,7 +39,7 @@
           "differs": ".stat",
           "from": "body",
           "props": ["background-color"],
-          "fromLabel": "the page",
+          "fromLabel": "pagina",
           "label": "orice card"
         },
         {
@@ -78,7 +78,7 @@
           "differs": "#theme-system",
           "from": "#theme-light, #theme-dark",
           "props": ["background-color", "color", "border-top-color", "font-weight"],
-          "fromLabel": "the buttons that aren't pressed",
+          "fromLabel": "butoanele neapăsate",
           "label": "butonul apăsat"
         }
       ]
@@ -141,7 +141,7 @@
           "differs": ".wiki-list article",
           "from": "body",
           "props": ["background-color"],
-          "fromLabel": "the page",
+          "fromLabel": "pagina",
           "label": "fiecare card al wiki-ului"
         }
       ]

@@ -113,7 +113,7 @@
           "differs": "#launches tbody tr:nth-child(even) td:first-child",
           "from": "#launches tbody tr:nth-child(odd) td:first-child",
           "props": ["background-color"],
-          "fromLabel": "the odd launches",
+          "fromLabel": "lansările impare",
           "label": "lansările pare"
         },
         {
@@ -130,7 +130,7 @@
           "differs": "#launches tbody tr:nth-child(3) td:first-child",
           "from": "#launches tbody tr:not(:nth-child(3)) td:first-child",
           "props": ["background-color"],
-          "fromLabel": "the other launches",
+          "fromLabel": "celelalte lansări",
           "label": "a treia lansare, sub mouse"
         },
         {
@@ -141,7 +141,7 @@
           "differs": "#launches tbody tr:nth-child(4) td:first-child",
           "from": "#launches tbody tr:not(:nth-child(4)) td:first-child",
           "props": ["background-color"],
-          "fromLabel": "the other launches",
+          "fromLabel": "celelalte lansări",
           "label": "a patra lansare, cu dungă și sub mouse"
         }
       ]

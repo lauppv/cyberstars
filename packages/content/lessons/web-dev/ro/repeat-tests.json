@@ -45,7 +45,7 @@
           "in": ".week",
           "side": "left",
           "within": 1,
-          "inLabel": "the week (.week)",
+          "inLabel": "săptămâna (.week)",
           "label": "Monday"
         },
         {
@@ -53,7 +53,7 @@
           "in": ".week",
           "side": "right",
           "within": 1,
-          "inLabel": "the week (.week)",
+          "inLabel": "săptămâna (.week)",
           "label": "Sunday"
         },
         {
@@ -95,7 +95,7 @@
           "in": ".week",
           "side": "left",
           "within": 1,
-          "inLabel": "the week (.week)",
+          "inLabel": "săptămâna (.week)",
           "label": "Monday"
         },
         {
@@ -103,7 +103,7 @@
           "in": ".week",
           "side": "right",
           "within": 1,
-          "inLabel": "the week (.week)",
+          "inLabel": "săptămâna (.week)",
           "label": "Sunday"
         },
         {
@@ -155,7 +155,7 @@
           "in": ".week",
           "side": "right",
           "within": 1,
-          "inLabel": "the week (.week)",
+          "inLabel": "săptămâna (.week)",
           "label": "a doua zi de Sunday"
         }
       ]

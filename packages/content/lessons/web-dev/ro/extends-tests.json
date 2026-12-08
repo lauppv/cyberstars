@@ -54,7 +54,7 @@
           "differs": "#crew > li.in-charge",
           "from": "#crew > li:not(.in-charge)",
           "props": ["color", "font-weight", "background-color"],
-          "fromLabel": "the rest of the crew",
+          "fromLabel": "restul echipajului",
           "label": "omul care conduce"
         },
         {

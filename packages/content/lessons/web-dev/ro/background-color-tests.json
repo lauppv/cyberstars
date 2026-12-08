@@ -45,7 +45,7 @@
           "differs": ".warning",
           "from": "p:not(.warning)",
           "props": ["background-color"],
-          "fromLabel": "the other paragraphs",
+          "fromLabel": "celelalte paragrafe",
           "label": "avertismentele"
         }
       ]

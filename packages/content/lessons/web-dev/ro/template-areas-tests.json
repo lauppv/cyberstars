@@ -43,7 +43,7 @@
           "in": ".panels",
           "side": "top left",
           "within": 1,
-          "inLabel": "the box of panels (.panels)",
+          "inLabel": "cutia cu panouri (.panels)",
           "label": "panoul camerei de pe rampă (#pad-panel)"
         },
         {
@@ -51,7 +51,7 @@
           "in": ".panels",
           "side": "top right",
           "within": 1,
-          "inLabel": "the box of panels (.panels)",
+          "inLabel": "cutia cu panouri (.panels)",
           "label": "panoul ultimei lansări (#launch-panel)"
         },
         {
@@ -59,7 +59,7 @@
           "in": ".panels",
           "side": "bottom left",
           "within": 1,
-          "inLabel": "the box of panels (.panels)",
+          "inLabel": "cutia cu panouri (.panels)",
           "label": "panoul numărătorii inverse (#countdown-panel)"
         },
         {
@@ -67,7 +67,7 @@
           "in": ".panels",
           "side": "bottom right",
           "within": 1,
-          "inLabel": "the box of panels (.panels)",
+          "inLabel": "cutia cu panouri (.panels)",
           "label": "panoul numărătorii inverse (#countdown-panel)"
         },
         {
@@ -81,7 +81,7 @@
           "in": "#pad-panel",
           "side": "left",
           "within": 48,
-          "inLabel": "its panel",
+          "inLabel": "panoul său",
           "label": "camera de pe rampă"
         },
         {
@@ -89,7 +89,7 @@
           "in": "#launch-panel",
           "side": "left",
           "within": 48,
-          "inLabel": "its panel",
+          "inLabel": "panoul său",
           "label": "video-ul lansării"
         },
         {
@@ -110,7 +110,7 @@
           "in": ".panels",
           "side": "top left",
           "within": 1,
-          "inLabel": "the box of panels (.panels)",
+          "inLabel": "cutia cu panouri (.panels)",
           "label": "panoul camerei de pe rampă (#pad-panel)"
         },
         {
@@ -118,7 +118,7 @@
           "in": ".panels",
           "side": "top right",
           "within": 1,
-          "inLabel": "the box of panels (.panels)",
+          "inLabel": "cutia cu panouri (.panels)",
           "label": "panoul ultimei lansări (#launch-panel)"
         },
         {
@@ -126,7 +126,7 @@
           "in": ".panels",
           "side": "bottom left",
           "within": 1,
-          "inLabel": "the box of panels (.panels)",
+          "inLabel": "cutia cu panouri (.panels)",
           "label": "panoul numărătorii inverse (#countdown-panel)"
         },
         {
@@ -134,7 +134,7 @@
           "in": ".panels",
           "side": "bottom right",
           "within": 1,
-          "inLabel": "the box of panels (.panels)",
+          "inLabel": "cutia cu panouri (.panels)",
           "label": "panoul numărătorii inverse (#countdown-panel)"
         },
         {
@@ -148,7 +148,7 @@
           "in": "#pad-panel",
           "side": "left",
           "within": 48,
-          "inLabel": "its panel",
+          "inLabel": "panoul său",
           "label": "camera de pe rampă"
         },
         {
@@ -156,7 +156,7 @@
           "in": "#launch-panel",
           "side": "left",
           "within": 48,
-          "inLabel": "its panel",
+          "inLabel": "panoul său",
           "label": "video-ul lansării"
         },
         {
@@ -178,7 +178,7 @@
           "in": ".panels",
           "side": "top left",
           "within": 1,
-          "inLabel": "the box of panels (.panels)",
+          "inLabel": "cutia cu panouri (.panels)",
           "label": "panoul camerei de pe rampă (#pad-panel)"
         },
         {
@@ -186,7 +186,7 @@
           "in": ".panels",
           "side": "top right",
           "within": 1,
-          "inLabel": "the box of panels (.panels)",
+          "inLabel": "cutia cu panouri (.panels)",
           "label": "panoul ultimei lansări (#launch-panel)"
         },
         {
@@ -194,7 +194,7 @@
           "in": ".panels",
           "side": "bottom left",
           "within": 1,
-          "inLabel": "the box of panels (.panels)",
+          "inLabel": "cutia cu panouri (.panels)",
           "label": "panoul numărătorii inverse (#countdown-panel)"
         },
         {
@@ -202,7 +202,7 @@
           "in": ".panels",
           "side": "bottom right",
           "within": 1,
-          "inLabel": "the box of panels (.panels)",
+          "inLabel": "cutia cu panouri (.panels)",
           "label": "panoul numărătorii inverse (#countdown-panel)"
         }
       ]

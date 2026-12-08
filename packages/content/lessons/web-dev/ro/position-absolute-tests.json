@@ -14,7 +14,7 @@
           "against": ".wiki-list article .badge",
           "in": ".wiki-list article",
           "side": "top right",
-          "inLabel": "its entry",
+          "inLabel": "intrarea sa",
           "label": "insigna New"
         }
       ]
@@ -32,7 +32,7 @@
           "against": ".wiki-list article .badge",
           "in": ".wiki-list article",
           "side": "top right",
-          "inLabel": "its entry",
+          "inLabel": "intrarea sa",
           "label": "insigna New"
         }
       ]
@@ -48,7 +48,7 @@
           "against": ".wiki-list article .badge",
           "in": ".wiki-list article",
           "side": "top right",
-          "inLabel": "its entry",
+          "inLabel": "intrarea sa",
           "label": "insigna New"
         },
         {
@@ -58,7 +58,7 @@
           "against": ".wiki-list article .badge",
           "in": ".wiki-list article",
           "side": "top right",
-          "inLabel": "its entry",
+          "inLabel": "intrarea sa",
           "label": "insigna New"
         }
       ]
@@ -75,7 +75,7 @@
           "against": ".wiki-list article .badge",
           "in": ".wiki-list article",
           "side": "top right",
-          "inLabel": "its entry",
+          "inLabel": "intrarea sa",
           "label": "insigna New"
         }
       ]

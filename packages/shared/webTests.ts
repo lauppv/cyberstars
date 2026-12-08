@@ -859,7 +859,7 @@ export function webFailureText(f: WebFailure, lang: Lang = f.lang ?? 'en'): stri
       }
       if (f.detail === 'outside') {
         return ro
-          ? `Se aștepta ${label} în interiorul ${f.other}, dar iese în afară.`
+          ? `Se aștepta ${label} în întregime în ${f.other}, dar iese în afară.`
           : `Expected ${label} inside ${f.other}, found it sticking out.`;
       }
       return ro

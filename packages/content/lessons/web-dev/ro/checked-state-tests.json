@@ -19,7 +19,7 @@
             "border-top-color"
           ],
           "label": "eticheta Wi-Fi, bifat de la început",
-          "fromLabel": "the labels of the meal and the blanket, not ticked"
+          "fromLabel": "etichetele căsuțelor pentru masa caldă și pătură, nebifate"
         },
         {
           "contrast": "label[for=\"extra-wifi\"]",
@@ -51,7 +51,7 @@
             "border-top-color"
           ],
           "label": "eticheta locului de pe culoar, ales",
-          "fromLabel": "the label of the window seat"
+          "fromLabel": "eticheta locului de la fereastră"
         },
         {
           "click": "label[for=\"seat-window\"]",
@@ -71,7 +71,7 @@
             "border-top-color"
           ],
           "label": "eticheta locului de la fereastră, ales",
-          "fromLabel": "the label of the aisle seat"
+          "fromLabel": "eticheta locului de pe culoar"
         },
         {
           "contrast": "label[for=\"seat-window\"]",
@@ -107,7 +107,7 @@
             "border-top-color"
           ],
           "label": "eticheta mesei, bifată",
-          "fromLabel": "the labels of Wi-Fi, unticked, and the blanket"
+          "fromLabel": "etichetele căsuțelor pentru Wi-Fi, nebifată, și pătură"
         }
       ]
     },
@@ -137,7 +137,7 @@
             "border-top-color"
           ],
           "label": "eticheta păturii, bifată",
-          "fromLabel": "the label of the meal"
+          "fromLabel": "eticheta căsuței pentru masa caldă"
         },
         {
           "differs": "label[for=\"seat-window\"]",
@@ -153,7 +153,7 @@
             "border-top-color"
           ],
           "label": "eticheta locului de la fereastră, ales",
-          "fromLabel": "the label of the aisle seat"
+          "fromLabel": "eticheta locului de pe culoar"
         },
         {
           "click": "label[for=\"seat-aisle\"]",
@@ -173,7 +173,7 @@
             "border-top-color"
           ],
           "label": "eticheta locului de pe culoar, ales",
-          "fromLabel": "the label of the window seat"
+          "fromLabel": "eticheta locului de la fereastră"
         }
       ]
     }

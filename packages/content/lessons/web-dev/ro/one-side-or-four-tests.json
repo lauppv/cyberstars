@@ -9,7 +9,7 @@
           "differs": "#duty + ol",
           "from": "body",
           "props": ["background-color"],
-          "fromLabel": "the page",
+          "fromLabel": "pagina",
           "label": "lista de sarcini"
         }
       ]

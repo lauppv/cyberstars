@@ -26,7 +26,7 @@
           "in": ".panels",
           "side": "bottom left",
           "within": 1,
-          "inLabel": "the box of panels (.panels)",
+          "inLabel": "cutia cu panouri (.panels)",
           "label": "panoul numărătorii inverse"
         },
         {
@@ -34,7 +34,7 @@
           "in": ".panels",
           "side": "bottom right",
           "within": 1,
-          "inLabel": "the box of panels (.panels)",
+          "inLabel": "cutia cu panouri (.panels)",
           "label": "panoul celor de serviciu (#duty-panel)"
         },
         {
@@ -42,7 +42,7 @@
           "in": ".panels",
           "side": "top left",
           "within": 1,
-          "inLabel": "the box of panels (.panels)",
+          "inLabel": "cutia cu panouri (.panels)",
           "label": "panoul camerei de pe rampă"
         },
         {
@@ -50,7 +50,7 @@
           "in": ".panels",
           "side": "top right",
           "within": 1,
-          "inLabel": "the box of panels (.panels)",
+          "inLabel": "cutia cu panouri (.panels)",
           "label": "panoul ultimei lansări"
         }
       ]

@@ -19,7 +19,7 @@
           "in": ".panels",
           "side": "left",
           "within": 1,
-          "inLabel": "the box of panels (.panels)",
+          "inLabel": "cutia cu panouri (.panels)",
           "label": "panoul ultimei lansări"
         },
         {
@@ -27,7 +27,7 @@
           "in": ".panels",
           "side": "right",
           "within": 1,
-          "inLabel": "the box of panels (.panels)",
+          "inLabel": "cutia cu panouri (.panels)",
           "label": "panoul ultimei lansări"
         },
         {
@@ -35,7 +35,7 @@
           "in": ".panels",
           "side": "right",
           "within": 1,
-          "inLabel": "the box of panels (.panels)",
+          "inLabel": "cutia cu panouri (.panels)",
           "label": "panoul celor de serviciu"
         },
         {
@@ -91,7 +91,7 @@
           "in": ".panels",
           "side": "left",
           "within": 1,
-          "inLabel": "the box of panels (.panels)",
+          "inLabel": "cutia cu panouri (.panels)",
           "label": "panoul ultimei lansări"
         },
         {
@@ -99,7 +99,7 @@
           "in": ".panels",
           "side": "right",
           "within": 1,
-          "inLabel": "the box of panels (.panels)",
+          "inLabel": "cutia cu panouri (.panels)",
           "label": "panoul ultimei lansări"
         },
         {
@@ -107,7 +107,7 @@
           "in": ".panels",
           "side": "right",
           "within": 1,
-          "inLabel": "the box of panels (.panels)",
+          "inLabel": "cutia cu panouri (.panels)",
           "label": "panoul celor de serviciu"
         },
         {
@@ -157,7 +157,7 @@
           "in": ".panels",
           "side": "left",
           "within": 1,
-          "inLabel": "the box of panels (.panels)",
+          "inLabel": "cutia cu panouri (.panels)",
           "label": "panoul ultimei lansări"
         },
         {
@@ -165,7 +165,7 @@
           "in": ".panels",
           "side": "right",
           "within": 1,
-          "inLabel": "the box of panels (.panels)",
+          "inLabel": "cutia cu panouri (.panels)",
           "label": "panoul ultimei lansări"
         },
         {
@@ -173,7 +173,7 @@
           "in": ".panels",
           "side": "right",
           "within": 1,
-          "inLabel": "the box of panels (.panels)",
+          "inLabel": "cutia cu panouri (.panels)",
           "label": "panoul celor de serviciu"
         },
         {

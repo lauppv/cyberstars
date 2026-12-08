@@ -17,7 +17,7 @@
           "in": ".stats",
           "side": "top left",
           "within": 1,
-          "inLabel": "the box of cards (.stats)",
+          "inLabel": "cutia cu carduri (.stats)",
           "label": "cardul echipajului"
         },
         {
@@ -64,7 +64,7 @@
           "in": ".stats",
           "side": "top left",
           "within": 1,
-          "inLabel": "the box of cards (.stats)",
+          "inLabel": "cutia cu carduri (.stats)",
           "label": "cardul echipajului"
         },
         {
@@ -103,7 +103,7 @@
           "in": ".stats",
           "side": "top left",
           "within": 1,
-          "inLabel": "the box of cards (.stats)",
+          "inLabel": "cutia cu carduri (.stats)",
           "label": "cardul echipajului"
         },
         {
@@ -117,7 +117,7 @@
           "in": ".stats",
           "side": "right",
           "within": 1,
-          "inLabel": "the box of cards (.stats)",
+          "inLabel": "cutia cu carduri (.stats)",
           "label": "cardul următoarei lansări"
         }
       ]

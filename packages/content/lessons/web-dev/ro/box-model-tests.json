@@ -9,7 +9,7 @@
           "differs": ".card",
           "from": "body",
           "props": ["background-color"],
-          "fromLabel": "the page",
+          "fromLabel": "pagina",
           "label": "orice card"
         }
       ]

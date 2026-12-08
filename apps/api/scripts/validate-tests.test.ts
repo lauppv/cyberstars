@@ -526,10 +526,10 @@ describe('sameButWords', () => {
       },
     ],
   };
-  const write = (spec: unknown) => {
+  const write = (spec: unknown, en: unknown = english) => {
     const base = fs.mkdtempSync(path.join(os.tmpdir(), 'web-ro-'));
     fs.mkdirSync(path.join(base, 'ro'));
-    fs.writeFileSync(path.join(base, 'page-tests.json'), JSON.stringify(english));
+    fs.writeFileSync(path.join(base, 'page-tests.json'), JSON.stringify(en));
     fs.writeFileSync(path.join(base, 'ro', 'page-tests.json'), JSON.stringify(spec));
     return base;
   };
@@ -543,6 +543,32 @@ describe('sameButWords', () => {
         },
       ],
     });
+    expect(sameButWords(base, path.join(base, 'ro'), 'page')).toBeNull();
+  });
+
+  it('passes a spec whose differs and against checks name the others in Romanian', () => {
+    const steps = (from: string, inside: string, label: string) => [
+      { differs: 'p.note', from: 'p', props: ['color'], fromLabel: from, label },
+      { against: '.badge', in: 'h2', side: 'top', inLabel: inside, label },
+    ];
+    const base = write(
+      {
+        cases: [
+          {
+            name: 'Nota iese în evidență',
+            steps: steps('celelalte paragrafe', 'titlul ei', 'nota'),
+          },
+        ],
+      },
+      {
+        cases: [
+          {
+            name: 'The note stands out',
+            steps: steps('the other paragraphs', 'its heading', 'the note'),
+          },
+        ],
+      },
+    );
     expect(sameButWords(base, path.join(base, 'ro'), 'page')).toBeNull();
   });
 

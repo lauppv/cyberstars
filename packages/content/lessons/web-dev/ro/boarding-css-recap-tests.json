@@ -10,7 +10,7 @@
           "from": "body",
           "props": ["background-color"],
           "label": "formularul de rezervare",
-          "fromLabel": "the page"
+          "fromLabel": "pagina"
         },
         {
           "centered": "#booking",
@@ -58,7 +58,7 @@
           "side": "top",
           "within": 2000,
           "label": "fiecare căsuță, listă și buton din formular",
-          "inLabel": "the form"
+          "inLabel": "formularul"
         }
       ]
     },
@@ -113,7 +113,7 @@
             "outline-color"
           ],
           "label": "căsuța pentru email cu ida.example.com",
-          "fromLabel": "the name box, not touched yet"
+          "fromLabel": "căsuța pentru nume, încă neatinsă"
         },
         {
           "click": "label[for=\"seat-aisle\"]",
@@ -133,7 +133,7 @@
             "border-top-color"
           ],
           "label": "eticheta locului de pe culoar, ales",
-          "fromLabel": "the label of the window seat"
+          "fromLabel": "eticheta locului de la fereastră"
         }
       ]
     },
@@ -163,7 +163,7 @@
             "outline-color"
           ],
           "label": "căsuța goală pentru email, după un click pe trimite",
-          "fromLabel": "the empty phone box"
+          "fromLabel": "căsuța goală pentru telefon"
         },
         {
           "differs": "label[for=\"extra-wifi\"]",
@@ -179,7 +179,7 @@
             "border-top-color"
           ],
           "label": "eticheta Wi-Fi, bifat",
-          "fromLabel": "the label of the meal"
+          "fromLabel": "eticheta căsuței pentru masa caldă"
         },
         {
           "differs": "label[for=\"extra-spacewalk\"]",
@@ -195,7 +195,7 @@
             "border-top-color"
           ],
           "label": "eticheta plimbării în spațiu",
-          "fromLabel": "the label of the meal"
+          "fromLabel": "eticheta căsuței pentru masa caldă"
         },
         {
           "contrast": "#booking label",
@@ -209,7 +209,7 @@
           "side": "top",
           "within": 2000,
           "label": "fiecare căsuță, listă și buton din formular",
-          "inLabel": "the form"
+          "inLabel": "formularul"
         }
       ]
     }

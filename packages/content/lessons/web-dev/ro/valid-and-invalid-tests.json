@@ -33,7 +33,7 @@
             "outline-color"
           ],
           "label": "căsuța pentru email cu ida.example.com",
-          "fromLabel": "the name box with Ida Moreau"
+          "fromLabel": "căsuța pentru nume cu Ida Moreau"
         }
       ]
     },
@@ -70,7 +70,7 @@
             "outline-color"
           ],
           "label": "căsuța pentru nume doar cu I",
-          "fromLabel": "the email box with ida@example.com"
+          "fromLabel": "căsuța pentru email cu ida@example.com"
         }
       ]
     },
@@ -106,7 +106,7 @@
             "outline-color"
           ],
           "label": "căsuța pentru bagaje cu 4 bagaje",
-          "fromLabel": "the phone box with 555 0199"
+          "fromLabel": "căsuța pentru telefon cu 555 0199"
         },
         {
           "fill": "#bags",
@@ -136,7 +136,7 @@
             "outline-color"
           ],
           "label": "căsuța pentru email cu noah.berg",
-          "fromLabel": "the bags box with 2 bags"
+          "fromLabel": "căsuța pentru bagaje cu 2 bagaje"
         }
       ]
     }

@@ -10,7 +10,7 @@
           "in": ".wiki-list",
           "side": "left",
           "within": 1,
-          "inLabel": "the list",
+          "inLabel": "lista",
           "label": "primul card de pe rând"
         },
         {
@@ -18,7 +18,7 @@
           "in": ".wiki-list",
           "side": "right",
           "within": 1,
-          "inLabel": "the list",
+          "inLabel": "lista",
           "label": "ultimul card de pe rând"
         },
         {
@@ -38,7 +38,7 @@
           "in": "article",
           "side": "top",
           "within": 32,
-          "inLabel": "its card",
+          "inLabel": "cardul său",
           "label": "titlul fiecărui card"
         },
         {
@@ -46,7 +46,7 @@
           "in": "article",
           "side": "bottom",
           "within": 32,
-          "inLabel": "its card",
+          "inLabel": "cardul său",
           "label": "linkul fiecărui card"
         }
       ]
@@ -62,7 +62,7 @@
           "in": ".wiki-list",
           "side": "left",
           "within": 1,
-          "inLabel": "the list",
+          "inLabel": "lista",
           "label": "primul card de pe rând"
         },
         {
@@ -70,7 +70,7 @@
           "in": ".wiki-list",
           "side": "right",
           "within": 1,
-          "inLabel": "the list",
+          "inLabel": "lista",
           "label": "ultimul card de pe rând"
         },
         {
@@ -95,7 +95,7 @@
           "in": ".wiki-list",
           "side": "left",
           "within": 1,
-          "inLabel": "the list",
+          "inLabel": "lista",
           "label": "primul card de pe rând"
         },
         {
@@ -103,7 +103,7 @@
           "in": ".wiki-list",
           "side": "right",
           "within": 1,
-          "inLabel": "the list",
+          "inLabel": "lista",
           "label": "ultimul card de pe rând"
         },
         {
@@ -116,7 +116,7 @@
           "in": "article",
           "side": "top",
           "within": 32,
-          "inLabel": "its card",
+          "inLabel": "cardul său",
           "label": "titlul fiecărui card"
         },
         {
@@ -124,7 +124,7 @@
           "in": "article",
           "side": "bottom",
           "within": 32,
-          "inLabel": "its card",
+          "inLabel": "cardul său",
           "label": "linkul fiecărui card"
         }
       ]

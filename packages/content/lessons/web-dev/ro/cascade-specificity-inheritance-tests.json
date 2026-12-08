@@ -21,7 +21,7 @@
           "differs": "#flights tr.cancelled td",
           "from": "#flights tbody tr:not(.cancelled) td",
           "props": ["color"],
-          "fromLabel": "the other flights' cells",
+          "fromLabel": "celulele celorlalte zboruri",
           "label": "celulele zborului anulat"
         }
       ]

@@ -80,7 +80,7 @@
           "differs": "#motion-full",
           "from": "#motion-less",
           "props": ["background-color", "color", "border-top-color", "font-weight"],
-          "fromLabel": "the Less button",
+          "fromLabel": "butonul Less",
           "label": "butonul Full apăsat"
         },
         {

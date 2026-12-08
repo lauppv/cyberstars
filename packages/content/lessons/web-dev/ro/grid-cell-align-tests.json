@@ -71,7 +71,7 @@
           "in": ".stats",
           "side": "top left",
           "within": 1,
-          "inLabel": "the box of cards (.stats)",
+          "inLabel": "cutia cu carduri (.stats)",
           "label": "cardul echipajului"
         },
         {

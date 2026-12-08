@@ -391,7 +391,7 @@
           "differs": "#send",
           "from": "#clear",
           "props": ["background-color", "color", "font-weight", "font-size", "border-top-color"],
-          "fromLabel": "the clear button",
+          "fromLabel": "butonul care golește formularul",
           "label": "butonul de trimitere"
         },
         {
@@ -422,7 +422,7 @@
             "outline-style",
             "box-shadow"
           ],
-          "fromLabel": "the labels of the other two",
+          "fromLabel": "etichetele celorlalte două",
           "label": "eticheta butonului rotund ales"
         },
         {
@@ -442,7 +442,7 @@
             "outline-style",
             "box-shadow"
           ],
-          "fromLabel": "the labels of the other two",
+          "fromLabel": "etichetele celorlalte două",
           "label": "eticheta lui urgent, după ce e ales"
         },
         {
@@ -468,7 +468,7 @@
             "outline-color",
             "box-shadow"
           ],
-          "fromLabel": "the name box, still empty and not touched yet",
+          "fromLabel": "căsuța pentru nume, încă goală și neatinsă",
           "label": "căsuța pentru cod, părăsită cu un cod greșit"
         }
       ]

@@ -90,7 +90,7 @@
           "in": "header",
           "side": "left",
           "within": 48,
-          "inLabel": "the header",
+          "inLabel": "headerul",
           "label": "numele"
         },
         {
@@ -98,7 +98,7 @@
           "in": "header",
           "side": "right",
           "within": 48,
-          "inLabel": "the header",
+          "inLabel": "headerul",
           "label": "butonul Menu"
         }
       ]
@@ -159,7 +159,7 @@
           "against": "#trips article.trip .badge",
           "in": ".trip",
           "side": "top right",
-          "inLabel": "its card",
+          "inLabel": "cardul său",
           "label": "insigna"
         },
         {
@@ -167,7 +167,7 @@
           "in": ".trip",
           "side": "bottom",
           "within": 32,
-          "inLabel": "its card",
+          "inLabel": "cardul său",
           "label": "butonul fiecărei excursii"
         }
       ]
@@ -210,7 +210,7 @@
           "in": ".trip",
           "side": "bottom",
           "within": 32,
-          "inLabel": "its card",
+          "inLabel": "cardul său",
           "label": "butonul fiecărei excursii"
         },
         {
@@ -393,7 +393,7 @@
             "outline-style",
             "color"
           ],
-          "fromLabel": "the other trips",
+          "fromLabel": "celelalte excursii",
           "label": "excursia aleasă"
         },
         {

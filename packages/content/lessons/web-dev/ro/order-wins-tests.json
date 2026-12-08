@@ -14,7 +14,7 @@
           "differs": "#flights tr.delayed td",
           "from": "#flights tbody tr:not(.cancelled):not(.delayed) td",
           "props": ["color"],
-          "fromLabel": "the flights neither delayed nor cancelled",
+          "fromLabel": "zborurile nici întârziate, nici anulate",
           "label": "celulele zborului întârziat"
         }
       ]
@@ -31,7 +31,7 @@
           "differs": "#flights tr.delayed.cancelled td",
           "from": "#flights tr.delayed:not(.cancelled) td",
           "props": ["color"],
-          "fromLabel": "a row only delayed",
+          "fromLabel": "un rând doar întârziat",
           "label": "un rând și întârziat și anulat"
         }
       ]

@@ -863,8 +863,9 @@ export function auditWebSpec(spec: WebTestsSpec, sitePaths: Set<string>): string
   return messages;
 }
 
-// The words a student reads in a web spec: a case's name and a check's label
-const WEB_WORDS = new Set(['name', 'label']);
+// The words a student reads in a web spec: a case's name, a check's label and
+// what a differs or against check names beside it
+const WEB_WORDS = new Set(['name', 'label', 'fromLabel', 'inLabel']);
 
 function withoutWords(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(withoutWords);

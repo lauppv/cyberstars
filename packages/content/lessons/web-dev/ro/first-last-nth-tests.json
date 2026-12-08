@@ -9,7 +9,7 @@
           "differs": "#flights tbody tr:nth-child(even)",
           "from": "#flights tbody tr:nth-child(odd)",
           "props": ["background-color"],
-          "fromLabel": "the odd rows",
+          "fromLabel": "rândurile impare",
           "label": "rândurile pare ale tabelului zborurilor"
         }
       ]

@@ -28,7 +28,7 @@
           "differs": ".week .today",
           "from": ".week li:not(.today)",
           "props": ["background-color", "color"],
-          "fromLabel": "the other days",
+          "fromLabel": "celelalte zile",
           "label": "ziua de azi"
         },
         {
@@ -60,7 +60,7 @@
           "differs": ".week .today",
           "from": ".week li:not(.today)",
           "props": ["background-color", "color"],
-          "fromLabel": "the other days",
+          "fromLabel": "celelalte zile",
           "label": "ziua de azi"
         },
         {
@@ -92,7 +92,7 @@
           "differs": ".week .today",
           "from": ".week li:not(.today)",
           "props": ["background-color", "color"],
-          "fromLabel": "the other days",
+          "fromLabel": "celelalte zile",
           "label": "ziua de azi"
         },
         {
@@ -124,7 +124,7 @@
           "differs": ".week .today",
           "from": ".week li:not(.today)",
           "props": ["background-color", "color"],
-          "fromLabel": "the other days",
+          "fromLabel": "celelalte zile",
           "label": "ziua de azi"
         },
         {
@@ -156,7 +156,7 @@
           "differs": ".week .today",
           "from": ".week li:not(.today)",
           "props": ["background-color", "color"],
-          "fromLabel": "the other days",
+          "fromLabel": "celelalte zile",
           "label": "ziua de azi"
         },
         {
@@ -188,7 +188,7 @@
           "differs": ".week .today",
           "from": ".week li:not(.today)",
           "props": ["background-color", "color"],
-          "fromLabel": "the other days",
+          "fromLabel": "celelalte zile",
           "label": "ziua de azi"
         },
         {
@@ -220,7 +220,7 @@
           "differs": ".week .today",
           "from": ".week li:not(.today)",
           "props": ["background-color", "color"],
-          "fromLabel": "the other days",
+          "fromLabel": "celelalte zile",
           "label": "ziua de azi"
         },
         {
