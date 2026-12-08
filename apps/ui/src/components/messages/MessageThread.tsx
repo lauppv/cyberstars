@@ -1,4 +1,12 @@
-import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Ban, Check, CheckCheck, Smile, Trash2 } from 'lucide-react';
 import { Avatar } from '../ui/Avatar';
@@ -10,6 +18,7 @@ import { MessageActions } from './MessageActions';
 import { BlockDialog, ConfirmDialog } from './ConfirmDialog';
 import { emoticonsToEmoji } from './emoticons';
 import { dayLabel, messagePlaces } from './messageGroups';
+import { typingThrottle, useTypingIndicator } from './typing';
 import * as blocksService from '../../services/blocksService';
 import { UserLink } from '../ui/UserLink';
 import { LoadError } from '../ui/LoadError';
@@ -404,6 +413,17 @@ export function MessageThread({
     setAttempt((a) => a + 1);
   };
 
+  // Whether the other person is typing, and the signal that tells them this
+  // student is (at most once every few seconds, never saved)
+  const { typing: otherTyping, heard: heardTyping, stop: stopTyping } = useTypingIndicator();
+  const typing = useMemo(
+    () =>
+      typingThrottle(() => {
+        messagesService.sendTyping(conversationId).catch(() => {});
+      }),
+    [conversationId],
+  );
+
   // Live frames for this conversation.
   const onFrame = useCallback(
     (frame: UserSocketFrame) => {
@@ -411,7 +431,12 @@ export function MessageThread({
       if (frame.type === 'message' && frame.payload.conversationId === conversationId) {
         const msg = frame.payload;
         setMessages((prev) => (prev.some((m) => m.id === msg.id) ? prev : [...prev, msg]));
-        if (msg.senderId !== currentUserId) markReadUpTo(msg.id);
+        if (msg.senderId !== currentUserId) {
+          markReadUpTo(msg.id);
+          stopTyping();
+        }
+      } else if (frame.type === 'typing' && frame.payload.conversationId === conversationId) {
+        if (frame.payload.userId !== currentUserId) heardTyping();
       } else if (
         (frame.type === 'edited' || frame.type === 'deleted') &&
         frame.payload.conversationId === conversationId
@@ -435,7 +460,7 @@ export function MessageThread({
         );
       }
     },
-    [conversationId, currentUserId, markReadUpTo],
+    [conversationId, currentUserId, markReadUpTo, heardTyping, stopTyping],
   );
   useUserSocketFrames(onFrame);
 
@@ -466,6 +491,13 @@ export function MessageThread({
     }
     newestIdRef.current = newestId;
   }, [messages]);
+
+  // The typing line shows under the newest message, so a reader at the bottom
+  // keeps it in sight
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (el && otherTyping && atBottomRef.current) el.scrollTop = el.scrollHeight;
+  }, [otherTyping]);
 
   // A thread that gets shorter (the message box growing, a phone's keyboard)
   // keeps its newest message in sight
@@ -499,13 +531,15 @@ export function MessageThread({
       try {
         const { message } = await messagesService.sendMessage(conversationId, content);
         setMessages((prev) => (prev.some((m) => m.id === message.id) ? prev : [...prev, message]));
+        // The next words typed tell the other side at once
+        typing.reset();
         clearErrors();
       } catch (err) {
         setSendError(errMsg(err));
         throw err; // the composer keeps the text
       }
     },
-    [conversationId, clearErrors],
+    [conversationId, clearErrors, typing],
   );
 
   const startEdit = (m: MessageDTO) => {
@@ -788,6 +822,14 @@ export function MessageThread({
                 </Fragment>
               );
             })}
+            {otherTyping && (
+              <p
+                role="status"
+                className="self-start mt-3 px-1 text-[12px] italic text-[var(--text3)]"
+              >
+                {t('messages.typing', { name: conversation.other.name })}
+              </p>
+            )}
           </>
         )}
       </div>
@@ -808,7 +850,7 @@ export function MessageThread({
           {actionError}
         </p>
       )}
-      {!loadFailed && <MessageComposer onSend={send} error={sendError} />}
+      {!loadFailed && <MessageComposer onSend={send} onTyping={typing.typed} error={sendError} />}
     </div>
   );
 }

@@ -480,6 +480,7 @@
     "loadOlder": "Load older messages",
     "today": "Today",
     "yesterday": "Yesterday",
+    "typing": "{{name}} is typing…",
     "seen": "Seen",
     "sent": "Sent",
     "actions": "Message actions",

@@ -10,6 +10,7 @@ const mockService = {
   markRead: vi.fn(),
   editMessage: vi.fn(),
   deleteMessage: vi.fn(),
+  typing: vi.fn(),
 };
 vi.mock('../services/messages.service.js', () => mockService);
 
@@ -127,6 +128,24 @@ describe('markRead', () => {
     );
     expect(mockService.markRead).toHaveBeenCalledWith(10, 3, 50);
     expect(res.json).toHaveBeenCalledWith({ ok: true });
+  });
+});
+
+describe('typing', () => {
+  it('tells the other side and answers 204 with no body', async () => {
+    mockService.typing.mockResolvedValue(undefined);
+    const res = { status: vi.fn().mockReturnThis(), end: vi.fn() } as unknown as Response;
+    await ctrl.typing(mockReq({ params: { id: '3' } }), res, vi.fn());
+    expect(mockService.typing).toHaveBeenCalledWith(10, 3);
+    expect(res.status).toHaveBeenCalledWith(204);
+    expect(res.end).toHaveBeenCalled();
+  });
+
+  it('forwards errors to next', async () => {
+    mockService.typing.mockRejectedValue(new AppError(404, 'Conversation not found'));
+    const next = vi.fn();
+    await ctrl.typing(mockReq({ params: { id: '3' } }), mockRes(), next);
+    expect(next).toHaveBeenCalledWith(expect.any(AppError));
   });
 });
 

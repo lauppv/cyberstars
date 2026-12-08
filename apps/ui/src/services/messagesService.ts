@@ -36,6 +36,11 @@ export function markRead(conversationId: number, upToMessageId: number) {
   });
 }
 
+// Tells the other participant the student is typing; nothing is saved
+export function sendTyping(conversationId: number) {
+  return api.post<void>(`/api/messages/conversations/${conversationId}/typing`);
+}
+
 export function editMessage(messageId: number, content: string) {
   return api.patch<{ message: MessageDTO }>(`/api/messages/${messageId}`, { content });
 }
