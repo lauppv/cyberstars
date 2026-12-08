@@ -112,6 +112,18 @@ async function pushToOther(
   pushToUser(otherId, frame);
 }
 
+// The caller is typing in the conversation: the other participant's tabs hear
+// it, unless they hid the conversation or blocked the caller. Nothing is saved.
+export async function typing(userId: number, conversationId: number): Promise<void> {
+  const row = await requireConversation(conversationId, userId);
+  if (!isVisibleTo(row, otherParticipant(row, userId))) return;
+  await pushToOther(row, userId, {
+    channel: 'dm',
+    type: 'typing',
+    payload: { conversationId, userId },
+  });
+}
+
 export async function getInbox(userId: number): Promise<ConversationDTO[]> {
   const hidden = await blocks.blockedIds(userId);
   const [rows, unread] = await Promise.all([

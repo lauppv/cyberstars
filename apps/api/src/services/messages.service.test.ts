@@ -43,6 +43,7 @@ const {
   toggleReaction,
   reportMessage,
   deleteConversation,
+  typing,
 } = await import('./messages.service.js');
 
 function convRow(over: Partial<Record<string, unknown>> = {}) {
@@ -244,6 +245,44 @@ describe('messages.service markRead', () => {
       type: 'read',
       payload: { conversationId: 100, upToMessageId: 500, readerId: 2 },
     });
+  });
+});
+
+describe('messages.service typing (#506)', () => {
+  const frame = (userId: number) => ({
+    channel: 'dm',
+    type: 'typing',
+    payload: { conversationId: 100, userId },
+  });
+
+  it('tells only the other participant, and saves nothing', async () => {
+    mockRepo.findConversation.mockResolvedValue(convRow({ messages: [msgRow()] }));
+    await typing(1, 100);
+    expect(mockWs.pushToUser.mock.calls).toEqual([[2, frame(1)]]);
+    await typing(2, 100);
+    expect(mockWs.pushToUser).toHaveBeenLastCalledWith(1, frame(2));
+    expect(mockRepo.createMessage).not.toHaveBeenCalled();
+  });
+
+  it('404s for someone outside the conversation', async () => {
+    mockRepo.findConversation.mockResolvedValue(convRow({ messages: [msgRow()] }));
+    await expect(typing(3, 100)).rejects.toMatchObject({ statusCode: 404 });
+    expect(mockWs.pushToUser).not.toHaveBeenCalled();
+  });
+
+  it('tells no one who blocked the one typing', async () => {
+    mockRepo.findConversation.mockResolvedValue(convRow({ messages: [msgRow()] }));
+    block(2, 1);
+    await typing(1, 100);
+    expect(mockWs.pushToUser).not.toHaveBeenCalled();
+  });
+
+  it('tells no one who deleted the conversation', async () => {
+    mockRepo.findConversation.mockResolvedValue(
+      convRow({ userBHiddenUpTo: 500, messages: [msgRow({ id: 500 })] }),
+    );
+    await typing(1, 100);
+    expect(mockWs.pushToUser).not.toHaveBeenCalled();
   });
 });
 
