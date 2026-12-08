@@ -634,6 +634,7 @@ export function MessageThread({
               const mine = m.senderId === currentUserId;
               const place = places[i];
               const edited = !m.deleted && m.editedAt;
+              const ticks = mine && place.lastLiveOfGroup;
               return (
                 <Fragment key={m.id}>
                   {place.newDay && <DayLine label={dayLabel(m.createdAt)} />}
@@ -721,9 +722,10 @@ export function MessageThread({
                         ))}
                       </div>
                     )}
-                    {editing?.id !== m.id && (place.lastOfGroup || edited) && (
+                    {editing?.id !== m.id && (place.lastOfGroup || edited || ticks) && (
                       // The time only under a group's last message; an edit keeps
-                      // its mark under any
+                      // its mark under any, and Sent/Seen goes under the last one
+                      // not deleted
                       <div
                         className={`flex items-center gap-1.5 mt-1 px-1 text-[11px] text-[var(--text3)] tabular-nums ${mine ? 'justify-end' : ''}`}
                       >
@@ -740,9 +742,9 @@ export function MessageThread({
                             </span>
                           </>
                         )}
-                        {mine && !m.deleted && place.lastOfGroup && (
+                        {ticks && (
                           <>
-                            <span aria-hidden>·</span>
+                            {(place.lastOfGroup || edited) && <span aria-hidden>·</span>}
                             {/* Two ticks in the accent once read, one tick before; the word
                               stays grey, since the accent is too dark for small text */}
                             <span className="inline-flex items-center gap-0.5">

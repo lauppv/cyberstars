@@ -7,6 +7,7 @@ export const GROUP_GAP_MS = 5 * 60 * 1000;
 interface Placed {
   senderId: number;
   createdAt: string;
+  deleted?: boolean;
 }
 
 // Where a message sits in the thread: after a day line, and at the start or
@@ -15,6 +16,8 @@ export interface MessagePlace {
   newDay: boolean;
   firstOfGroup: boolean;
   lastOfGroup: boolean;
+  // The group's last message still there: Sent/Seen sits under it
+  lastLiveOfGroup: boolean;
 }
 
 // Days are the reader's own, in their time zone.
@@ -47,12 +50,20 @@ export function messagePlaces(messages: readonly Placed[]): MessagePlace[] {
     start = m;
     return true;
   });
+  const lastLive = messages.map(() => false);
+  let live = -1;
+  messages.forEach((m, i) => {
+    if (first[i]) live = -1;
+    if (!m.deleted) live = i;
+    if ((i === messages.length - 1 || first[i + 1]) && live >= 0) lastLive[live] = true;
+  });
   return messages.map((m, i) => {
     const prev = messages[i - 1];
     return {
       newDay: !prev || !sameDay(new Date(prev.createdAt), new Date(m.createdAt)),
       firstOfGroup: first[i],
       lastOfGroup: i === messages.length - 1 || first[i + 1],
+      lastLiveOfGroup: lastLive[i],
     };
   });
 }

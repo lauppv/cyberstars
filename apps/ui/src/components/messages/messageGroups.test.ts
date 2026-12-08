@@ -26,9 +26,9 @@ describe('messagePlaces', () => {
       { senderId: 1, createdAt: later(first, GROUP_GAP_MS) },
     ]);
     expect(places).toEqual([
-      { newDay: true, firstOfGroup: true, lastOfGroup: false },
-      { newDay: false, firstOfGroup: false, lastOfGroup: false },
-      { newDay: false, firstOfGroup: false, lastOfGroup: true },
+      { newDay: true, firstOfGroup: true, lastOfGroup: false, lastLiveOfGroup: false },
+      { newDay: false, firstOfGroup: false, lastOfGroup: false, lastLiveOfGroup: false },
+      { newDay: false, firstOfGroup: false, lastOfGroup: true, lastLiveOfGroup: true },
     ]);
   });
 
@@ -59,7 +59,12 @@ describe('messagePlaces', () => {
       { senderId: 1, createdAt: at(17, 0, 0) },
     ]);
     expect(places[0].lastOfGroup).toBe(true);
-    expect(places[1]).toEqual({ newDay: true, firstOfGroup: true, lastOfGroup: true });
+    expect(places[1]).toEqual({
+      newDay: true,
+      firstOfGroup: true,
+      lastOfGroup: true,
+      lastLiveOfGroup: true,
+    });
   });
 
   it('ends a group five minutes after its first message, however steady the pace', () => {
@@ -68,6 +73,15 @@ describe('messagePlaces', () => {
       [0, 4, 8, 12].map((m) => ({ senderId: 1, createdAt: later(first, m * 60_000) })),
     );
     expect(places.map((p) => p.firstOfGroup)).toEqual([true, false, true, false]);
+  });
+
+  it('gives Sent/Seen to the group’s last message that is not deleted', () => {
+    const places = messagePlaces([
+      { senderId: 1, createdAt: at(17, 10) },
+      { senderId: 1, createdAt: at(17, 10, 1), deleted: true },
+      { senderId: 1, createdAt: at(17, 10, 2), deleted: true },
+    ]);
+    expect(places.map((p) => p.lastLiveOfGroup)).toEqual([true, false, false]);
   });
 
   it('has nothing to place in an empty thread', () => {

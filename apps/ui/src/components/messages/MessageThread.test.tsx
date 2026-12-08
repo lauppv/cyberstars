@@ -678,6 +678,20 @@ describe('MessageThread days and groups (#507)', () => {
     expect(screen.getByText(time(at(17, 10, 3)))).toBeInTheDocument();
   });
 
+  it('shows Sent/Seen under the last message of a group that is not deleted', async () => {
+    h.service.getHistory.mockResolvedValueOnce({
+      messages: [
+        msg({ id: 1, content: 'a', createdAt: at(17, 10), readAt: at(17, 11) }),
+        msg({ id: 2, content: '', deleted: true, createdAt: at(17, 10, 1) }),
+      ].reverse(),
+      hasMore: false,
+    });
+    renderThread();
+    await screen.findByText('a');
+    expect(screen.getByText('Seen')).toBeInTheDocument();
+    expect(screen.getByText(time(at(17, 10, 1)))).toBeInTheDocument();
+  });
+
   it('says the day in Romanian on a Romanian page', async () => {
     await i18next.changeLanguage('ro');
     try {
