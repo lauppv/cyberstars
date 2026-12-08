@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Ban, Check, CheckCheck, Smile, Trash2 } from 'lucide-react';
 import { Avatar } from '../ui/Avatar';
@@ -9,6 +9,7 @@ import { MessageComposer } from './MessageComposer';
 import { MessageActions } from './MessageActions';
 import { BlockDialog, ConfirmDialog } from './ConfirmDialog';
 import { emoticonsToEmoji } from './emoticons';
+import { dayLabel, messagePlaces } from './messageGroups';
 import * as blocksService from '../../services/blocksService';
 import { UserLink } from '../ui/UserLink';
 import { LoadError } from '../ui/LoadError';
@@ -29,14 +30,44 @@ function timeLabel(iso: string): string {
   });
 }
 
-// Day + time for the message's timestamp line (e.g. "22 iul. 14:32").
+// The whole date and time, for the tooltip over a message (e.g. "Friday, 17 July 2026, 14:32").
 function dateTimeLabel(iso: string): string {
   return new Date(iso).toLocaleString(i18next.language, {
+    weekday: 'long',
     day: 'numeric',
-    month: 'short',
+    month: 'long',
+    year: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
   });
+}
+
+// Draws the thread again at the reader's midnight, so an open thread moves
+// Today to Yesterday without waiting for a new message.
+function useMidnight() {
+  const [day, setDay] = useState(() => new Date().toDateString());
+  useEffect(() => {
+    const midnight = new Date();
+    midnight.setHours(24, 0, 0, 0);
+    const id = setTimeout(() => setDay(new Date().toDateString()), midnight.getTime() - Date.now());
+    return () => clearTimeout(id);
+  }, [day]);
+}
+
+// The line between two days of the conversation; a screen reader hears it as
+// a divider with the day, not as part of a message
+function DayLine({ label }: { label: string }) {
+  return (
+    <div
+      role="separator"
+      aria-label={label}
+      className="flex items-center gap-3 mt-4 mb-3 first:mt-0 text-[11px] font-medium text-[var(--text3)]"
+    >
+      <span aria-hidden className="flex-1 h-px bg-[var(--border)]" />
+      <span>{label}</span>
+      <span aria-hidden className="flex-1 h-px bg-[var(--border)]" />
+    </div>
+  );
 }
 
 /** The server's reason in the page's language, else a general one. */
@@ -558,6 +589,10 @@ export function MessageThread({
     onBack();
   };
 
+  useMidnight();
+  const now = new Date();
+  const places = messagePlaces(messages, now);
+
   return (
     <div className="flex flex-col h-full">
       <ThreadHeader
@@ -593,7 +628,7 @@ export function MessageThread({
         ref={scrollRef}
         onScroll={onThreadScroll}
         // A step darker than the header and the box, so the conversation reads as its own pane
-        className="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-3 chat-glow"
+        className="flex-1 overflow-y-auto px-4 py-4 flex flex-col chat-glow"
       >
         {loading ? (
           <div className="text-center text-[13px] text-[var(--text3)] py-8">…</div>
@@ -610,132 +645,147 @@ export function MessageThread({
               </button>
             )}
             {hasMore && olderError && (
-              <p role="alert" className="self-center text-[12px] text-[var(--error)] mb-1">
+              <p role="alert" className="self-center text-[12px] text-[var(--error)] mt-3 mb-1">
                 {olderError}
               </p>
             )}
-            {messages.map((m) => {
+            {messages.map((m, i) => {
               const mine = m.senderId === currentUserId;
+              const place = places[i];
+              const edited = !m.deleted && m.editedAt;
+              const ticks = mine && place.lastLiveOfGroup;
               return (
-                <div
-                  key={m.id}
-                  // The edit box takes the bubble's full width, so a long message
-                  // isn't squeezed into a narrow, tall column
-                  className={`group max-w-[75%] flex flex-col ${editing?.id === m.id ? 'w-full' : ''} ${mine ? 'self-end items-end' : 'self-start items-start'}`}
-                >
-                  {editing?.id === m.id ? (
-                    <MessageEditor
-                      draft={editing.draft}
-                      error={editError}
-                      onChange={(draft) => setEditing({ id: m.id, draft })}
-                      onSave={saveEdit}
-                      onCancel={closeEdit}
-                    />
-                  ) : (
-                    <div
-                      className={`flex items-center gap-1 max-w-full ${mine ? 'flex-row-reverse' : 'flex-row'}`}
-                    >
+                <Fragment key={m.id}>
+                  {place.newDay && <DayLine label={dayLabel(m.createdAt, now)} />}
+                  <div
+                    // The edit box takes the bubble's full width, so a long message
+                    // isn't squeezed into a narrow, tall column. A group's messages
+                    // sit close together, groups further apart
+                    className={`group max-w-[75%] flex flex-col ${place.newDay ? '' : place.firstOfGroup ? 'mt-3' : 'mt-1'} ${editing?.id === m.id ? 'w-full' : ''} ${mine ? 'self-end items-end' : 'self-start items-start'}`}
+                  >
+                    {editing?.id === m.id ? (
+                      <MessageEditor
+                        draft={editing.draft}
+                        error={editError}
+                        onChange={(draft) => setEditing({ id: m.id, draft })}
+                        onSave={saveEdit}
+                        onCancel={closeEdit}
+                      />
+                    ) : (
                       <div
-                        // A bubble with one sharp corner on the sender's side:
-                        // yours filled with the accent, theirs a quiet glass
-                        className={`px-3.5 py-2 rounded-2xl text-[13.5px] leading-relaxed whitespace-pre-wrap break-words min-w-0 ${
-                          mine ? 'rounded-br-[4px]' : 'rounded-bl-[4px]'
-                        } ${
-                          m.deleted
-                            ? 'bg-transparent border border-dashed border-[var(--border)] italic text-[var(--text3)]'
-                            : mine
-                              ? 'bg-[var(--accent)] text-white'
-                              : 'bg-[var(--glass)] border border-[var(--border)] text-[var(--text)]'
-                        }`}
+                        className={`flex items-center gap-1 max-w-full ${mine ? 'flex-row-reverse' : 'flex-row'}`}
                       >
-                        {m.deleted
-                          ? t('messages.deletedMessage')
-                          : showEmoji
-                            ? emoticonsToEmoji(m.content)
-                            : m.content}
-                      </div>
-                      {!m.deleted && (
-                        <MessageActions
-                          // The menu opens toward the middle of the pane, so
-                          // the panel's edge never cuts it
-                          align={mine ? 'right' : 'left'}
-                          canModify={mine}
-                          onReact={(emoji) => react(m.id, emoji)}
-                          onEdit={() => startEdit(m)}
-                          onDelete={() => remove(m.id)}
-                          onReport={() => {
-                            setReported(false);
-                            setReporting({ id: m.id, note: '' });
-                          }}
-                        />
-                      )}
-                    </div>
-                  )}
-                  {!m.deleted && m.reactions.length > 0 && (
-                    // Pinned to the bubble's bottom edge; under the edit box they
-                    // keep clear of its hint
-                    <div
-                      className={`relative flex flex-wrap gap-1 px-2 ${editing?.id === m.id ? 'mt-1' : '-mt-1.5'} ${mine ? 'justify-end' : ''}`}
-                    >
-                      {groupReactions(m.reactions, currentUserId).map((g) => (
-                        <button
-                          key={g.emoji}
-                          onClick={() => react(m.id, g.emoji)}
-                          aria-pressed={g.active}
-                          // Opaque, with a ring of the thread's background, so the
-                          // chip reads apart from the bubble it overlaps
-                          className={`flex items-center gap-1 h-[22px] px-1.5 rounded-full text-[12px] leading-none border ring-2 ring-[var(--bg2)] transition cursor-pointer ${
-                            g.active
-                              ? 'bg-[color-mix(in_srgb,var(--accent)_28%,var(--surface2))] border-[var(--accent)]/60'
-                              : 'bg-[var(--surface2)] border-[var(--border)] hover:border-[var(--accent)]/50'
+                        <div
+                          title={dateTimeLabel(m.createdAt)}
+                          // A bubble with one sharp corner on the sender's side:
+                          // yours filled with the accent, theirs a quiet glass
+                          className={`px-3.5 py-2 rounded-2xl text-[13.5px] leading-relaxed whitespace-pre-wrap break-words min-w-0 ${
+                            mine ? 'rounded-br-[4px]' : 'rounded-bl-[4px]'
+                          } ${
+                            m.deleted
+                              ? 'bg-transparent border border-dashed border-[var(--border)] italic text-[var(--text3)]'
+                              : mine
+                                ? 'bg-[var(--accent)] text-white'
+                                : 'bg-[var(--glass)] border border-[var(--border)] text-[var(--text)]'
                           }`}
                         >
-                          <span>{g.emoji}</span>
-                          {g.count > 1 && (
-                            <span className="text-[11px] text-[var(--text2)] tabular-nums">
-                              {g.count}
-                            </span>
-                          )}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                  {editing?.id !== m.id && (
-                    <div
-                      className={`flex items-center gap-1.5 mt-1 px-1 text-[11px] text-[var(--text3)] tabular-nums ${mine ? 'justify-end' : ''}`}
-                    >
-                      <span>{dateTimeLabel(m.createdAt)}</span>
-                      {!m.deleted && m.editedAt && (
-                        <>
-                          <span aria-hidden>·</span>
-                          <span className="italic">
-                            {t('messages.edited', { time: timeLabel(m.editedAt) })}
-                          </span>
-                        </>
-                      )}
-                      {mine && !m.deleted && (
-                        <>
-                          <span aria-hidden>·</span>
-                          {/* Two ticks in the accent once read, one tick before; the word
-                              stays grey, since the accent is too dark for small text */}
-                          <span className="inline-flex items-center gap-0.5">
-                            {m.readAt ? (
-                              <CheckCheck
-                                size={13}
-                                strokeWidth={2.25}
-                                className="text-[var(--accent)]"
-                                aria-hidden
-                              />
-                            ) : (
-                              <Check size={13} strokeWidth={2.25} aria-hidden />
+                          {m.deleted
+                            ? t('messages.deletedMessage')
+                            : showEmoji
+                              ? emoticonsToEmoji(m.content)
+                              : m.content}
+                        </div>
+                        {!m.deleted && (
+                          <MessageActions
+                            // The menu opens toward the middle of the pane, so
+                            // the panel's edge never cuts it
+                            align={mine ? 'right' : 'left'}
+                            canModify={mine}
+                            onReact={(emoji) => react(m.id, emoji)}
+                            onEdit={() => startEdit(m)}
+                            onDelete={() => remove(m.id)}
+                            onReport={() => {
+                              setReported(false);
+                              setReporting({ id: m.id, note: '' });
+                            }}
+                          />
+                        )}
+                      </div>
+                    )}
+                    {!m.deleted && m.reactions.length > 0 && (
+                      // Pinned to the bubble's bottom edge; under the edit box they
+                      // keep clear of its hint
+                      <div
+                        className={`relative flex flex-wrap gap-1 px-2 ${editing?.id === m.id ? 'mt-1' : '-mt-1.5'} ${mine ? 'justify-end' : ''}`}
+                      >
+                        {groupReactions(m.reactions, currentUserId).map((g) => (
+                          <button
+                            key={g.emoji}
+                            onClick={() => react(m.id, g.emoji)}
+                            aria-pressed={g.active}
+                            // Opaque, with a ring of the thread's background, so the
+                            // chip reads apart from the bubble it overlaps
+                            className={`flex items-center gap-1 h-[22px] px-1.5 rounded-full text-[12px] leading-none border ring-2 ring-[var(--bg2)] transition cursor-pointer ${
+                              g.active
+                                ? 'bg-[color-mix(in_srgb,var(--accent)_28%,var(--surface2))] border-[var(--accent)]/60'
+                                : 'bg-[var(--surface2)] border-[var(--border)] hover:border-[var(--accent)]/50'
+                            }`}
+                          >
+                            <span>{g.emoji}</span>
+                            {g.count > 1 && (
+                              <span className="text-[11px] text-[var(--text2)] tabular-nums">
+                                {g.count}
+                              </span>
                             )}
-                            {m.readAt ? t('messages.seen') : t('messages.sent')}
-                          </span>
-                        </>
-                      )}
-                    </div>
-                  )}
-                </div>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                    {(place.lastOfGroup || edited || ticks) && (
+                      // The time only under a group's last message; an edit keeps
+                      // its mark under any, and Sent/Seen goes under the last one
+                      // not deleted. It stays under the edit box, the only place
+                      // the group shows it
+                      <div
+                        className={`flex items-center gap-1.5 mt-1 px-1 text-[11px] text-[var(--text3)] tabular-nums ${mine ? 'justify-end' : ''}`}
+                      >
+                        {place.lastOfGroup && (
+                          <time dateTime={m.createdAt} title={dateTimeLabel(m.createdAt)}>
+                            {timeLabel(m.createdAt)}
+                          </time>
+                        )}
+                        {edited && (
+                          <>
+                            {place.lastOfGroup && <span aria-hidden>·</span>}
+                            <span className="italic">
+                              {t('messages.edited', { time: timeLabel(edited) })}
+                            </span>
+                          </>
+                        )}
+                        {ticks && (
+                          <>
+                            {(place.lastOfGroup || edited) && <span aria-hidden>·</span>}
+                            {/* Two ticks in the accent once read, one tick before; the word
+                              stays grey, since the accent is too dark for small text */}
+                            <span className="inline-flex items-center gap-0.5">
+                              {m.readAt ? (
+                                <CheckCheck
+                                  size={13}
+                                  strokeWidth={2.25}
+                                  className="text-[var(--accent)]"
+                                  aria-hidden
+                                />
+                              ) : (
+                                <Check size={13} strokeWidth={2.25} aria-hidden />
+                              )}
+                              {m.readAt ? t('messages.seen') : t('messages.sent')}
+                            </span>
+                          </>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </Fragment>
               );
             })}
           </>

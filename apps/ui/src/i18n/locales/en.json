@@ -478,6 +478,8 @@
     "edited": "edited {{time}}",
     "back": "Back",
     "loadOlder": "Load older messages",
+    "today": "Today",
+    "yesterday": "Yesterday",
     "seen": "Seen",
     "sent": "Sent",
     "actions": "Message actions",
