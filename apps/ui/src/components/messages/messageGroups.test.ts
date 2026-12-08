@@ -84,6 +84,17 @@ describe('messagePlaces', () => {
     expect(places.map((p) => p.lastLiveOfGroup)).toEqual([true, false, false]);
   });
 
+  it('keeps a message a little ahead of the reader’s clock on today', () => {
+    const places = messagePlaces(
+      [
+        { senderId: 1, createdAt: at(17, 23, 58) },
+        { senderId: 2, createdAt: at(18, 0, 1) },
+      ],
+      new Date(2026, 6, 17, 23, 59),
+    );
+    expect(places.map((p) => p.newDay)).toEqual([true, false]);
+  });
+
   it('has nothing to place in an empty thread', () => {
     expect(messagePlaces([])).toEqual([]);
   });
@@ -111,6 +122,10 @@ describe('dayLabel', () => {
   it('says Yesterday across the first of the month', () => {
     const first = new Date(2026, 7, 1, 8);
     expect(dayLabel(at(31, 22), first)).toBe('Yesterday');
+  });
+
+  it('says Today for a message a little ahead of the reader’s clock', () => {
+    expect(dayLabel(at(18, 0, 1), new Date(2026, 6, 17, 23, 59))).toBe('Today');
   });
 
   it('speaks the reader’s language', async () => {

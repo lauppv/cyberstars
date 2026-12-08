@@ -29,12 +29,18 @@ function sameDay(a: Date, b: Date): boolean {
   );
 }
 
+// When a message was sent, as the reader's clock sees it: a clock a little
+// behind the server's would put a new message on tomorrow.
+function seen(iso: string, now: Date): Date {
+  return new Date(Math.min(new Date(iso).getTime(), now.getTime()));
+}
+
 // A message joins the group before it when the same person sent it on the
 // same day, within the gap of the group's first message: a steady pace never
 // chains one group across a long talk.
-function joins(start: Placed, prev: Placed, next: Placed): boolean {
-  const a = new Date(start.createdAt);
-  const b = new Date(next.createdAt);
+function joins(start: Placed, prev: Placed, next: Placed, now: Date): boolean {
+  const a = seen(start.createdAt, now);
+  const b = seen(next.createdAt, now);
   return (
     prev.senderId === next.senderId && sameDay(a, b) && b.getTime() - a.getTime() <= GROUP_GAP_MS
   );
@@ -42,11 +48,14 @@ function joins(start: Placed, prev: Placed, next: Placed): boolean {
 
 // The thread's messages, oldest first, as they sit: a day line before the
 // first message of each day, groups that never cross one.
-export function messagePlaces(messages: readonly Placed[]): MessagePlace[] {
+export function messagePlaces(
+  messages: readonly Placed[],
+  now: Date = new Date(),
+): MessagePlace[] {
   let start = messages[0];
   const first = messages.map((m, i) => {
     const prev = messages[i - 1];
-    if (prev && joins(start, prev, m)) return false;
+    if (prev && joins(start, prev, m, now)) return false;
     start = m;
     return true;
   });
@@ -60,7 +69,7 @@ export function messagePlaces(messages: readonly Placed[]): MessagePlace[] {
   return messages.map((m, i) => {
     const prev = messages[i - 1];
     return {
-      newDay: !prev || !sameDay(new Date(prev.createdAt), new Date(m.createdAt)),
+      newDay: !prev || !sameDay(seen(prev.createdAt, now), seen(m.createdAt, now)),
       firstOfGroup: first[i],
       lastOfGroup: i === messages.length - 1 || first[i + 1],
       lastLiveOfGroup: lastLive[i],
@@ -71,7 +80,7 @@ export function messagePlaces(messages: readonly Placed[]): MessagePlace[] {
 // The day line's words: Today, Yesterday, else the date, with the year when
 // it is not this one.
 export function dayLabel(iso: string, now: Date = new Date()): string {
-  const day = new Date(iso);
+  const day = seen(iso, now);
   if (sameDay(day, now)) return i18next.t('messages.today');
   const yesterday = new Date(now);
   yesterday.setDate(now.getDate() - 1);
