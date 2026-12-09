@@ -33,7 +33,7 @@ describe('useTerminalSession', () => {
     );
 
     await waitFor(() => expect(result.current.isReady).toBe(true));
-    expect(h.createProject).toHaveBeenCalledWith('downloads-cleanup', false);
+    expect(h.createProject).toHaveBeenCalledWith('downloads-cleanup', 'en', false);
     expect(h.create).not.toHaveBeenCalled();
     expect(result.current.cwd).toBe('/home/student/downloads');
   });
@@ -82,7 +82,7 @@ describe('useTerminalSession', () => {
     await waitFor(() => expect(result.current.isReady).toBe(true));
     await act(async () => result.current.reset());
     expect(h.destroy).toHaveBeenCalledWith('p1');
-    expect(h.createProject).toHaveBeenLastCalledWith('downloads-cleanup', true);
+    expect(h.createProject).toHaveBeenLastCalledWith('downloads-cleanup', 'en', true);
   });
 
   it('says once when the files couldn’t be kept, and again after they were', async () => {

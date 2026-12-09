@@ -74,6 +74,13 @@ describe('projectsService', () => {
     expect(fetch).toHaveBeenCalledWith('/projects/python/once.md');
   });
 
+  it('fetches the Romanian text from ro/', async () => {
+    const fetch = vi.fn().mockResolvedValue(answer('# text'));
+    vi.stubGlobal('fetch', fetch);
+    expect(await getProjectText('python', 'once-ro', 'ro')).toBe('# text');
+    expect(fetch).toHaveBeenCalledWith('/projects/python/ro/once-ro.md');
+  });
+
   it('fails on a missing file, or the app page answered in its place, and tries again next time', async () => {
     const fetch = vi
       .fn()

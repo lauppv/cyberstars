@@ -14,6 +14,14 @@ interface ProjectRo {
 
 export const PROJECTS_RO: Record<string, ProjectRo> = {};
 
+// The language the project is shown in when the page is in `lang`: Romanian
+// once it has its words here (and so, as projects.test.ts checks, its text,
+// tests and the rest), else English. Its text, its tests and its reference all
+// come from that one language, so what the student reads is what is checked.
+export function projectLang(project: Project, lang: string): 'en' | 'ro' {
+  return lang === 'ro' && `${project.language}/${project.slug}` in PROJECTS_RO ? 'ro' : 'en';
+}
+
 // The project as the page shows it in `lang`: its Romanian title, summary and
 // step titles when it has them, else the English ones
 export function localizeProject(project: Project, lang: string): Project {

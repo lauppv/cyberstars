@@ -17,15 +17,18 @@ export interface TerminalLine {
 }
 
 // A lesson's sandbox, or with `kind` 'project' the Linux project `lessonSlug`
-// names (its files are English only, so the language doesn't matter there)
+// names, in the language `shownIn` gives (the one the page shows the project
+// in) or else the site's. Another language starts another session, with that
+// language's files; the other one's kept files stay for when it comes back.
 export function useTerminalSession(
   courseKey: string,
   lessonSlug: string,
   onCommandRun?: () => void,
   kind: 'lesson' | 'project' = 'lesson',
+  shownIn?: 'en' | 'ro',
 ) {
   const { i18n } = useTranslation();
-  const lang = i18n.language === 'ro' ? 'ro' : 'en';
+  const lang = shownIn ?? (i18n.language === 'ro' ? 'ro' : 'en');
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [cwd, setCwd] = useState('/home/student');
   const [lines, setLines] = useState<TerminalLine[]>([]);
@@ -54,7 +57,7 @@ export function useTerminalSession(
       try {
         const info =
           kind === 'project'
-            ? await createProjectTerminalSession(lessonSlug, fresh)
+            ? await createProjectTerminalSession(lessonSlug, lang, fresh)
             : await createTerminalSession(courseKey, lessonSlug, lang);
         setSessionId(info.sessionId);
         sessionRef.current = info.sessionId;

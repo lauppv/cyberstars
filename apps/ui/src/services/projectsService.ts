@@ -52,12 +52,19 @@ export function saveCode(
 }
 
 // Runs the project's tests on the student's whole program; a pass by a
-// signed-in student finishes the project. `runId` names the run, so the page
+// signed-in student finishes the project. `lang` is the language the page
+// shows the project in (`projectLang`), whose tests it runs. `runId` names the run, so the page
 // can ask whether it's waiting for a sandbox.
-export function runTests(language: string, slug: string, code: string, runId?: string) {
+export function runTests(
+  language: string,
+  slug: string,
+  code: string,
+  lang: 'en' | 'ro',
+  runId?: string,
+) {
   return api.post<RunTestsResponse>(
     `/api/projects/${language}/${slug}/run`,
-    { code },
+    { code, lang },
     runId ? { headers: { 'X-Run-Id': runId } } : undefined,
   );
 }
@@ -68,11 +75,17 @@ export function checkTerminal(sessionId: string, project: string) {
 }
 
 // A project's steps are a static file, generated into public/projects/ at
-// build time like the lessons (see lessonService)
+// build time like the lessons (see lessonService), the Romanian one in ro/.
+// `lang` is the language the page shows the project in (`projectLang`), so a
+// project not in Romanian yet is asked in English without a miss first.
 const texts = new Map<string, Promise<string>>();
 
-export function getProjectText(language: string, slug: string): Promise<string> {
-  const path = `/projects/${language}/${slug}.md`;
+export function getProjectText(
+  language: string,
+  slug: string,
+  lang: 'en' | 'ro' = 'en',
+): Promise<string> {
+  const path = `/projects/${language}/${lang === 'ro' ? 'ro/' : ''}${slug}.md`;
   const hit = texts.get(path);
   if (hit) return hit;
   const pending = fetch(path)

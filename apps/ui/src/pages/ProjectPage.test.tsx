@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
+import i18n from 'i18next';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import type React from 'react';
 
@@ -25,6 +26,16 @@ vi.mock('@cyberstars/shared/projects', async (importOriginal) => {
     findProject: (language: string, slug: string) =>
       projects.find((p) => p.language === language && p.slug === slug),
   };
+});
+// Shop is in Romanian too, Bank only in English
+vi.mock('@cyberstars/shared/projects-ro', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@cyberstars/shared/projects-ro')>();
+  actual.PROJECTS_RO['python/shop'] = {
+    title: 'Magazin',
+    summary: '',
+    steps: { a: 'Pasul alfa', b: 'Pasul beta' },
+  };
+  return actual;
 });
 vi.mock('../context/AuthContext', () => ({ useAuth: vi.fn() }));
 vi.mock('@cyberstars/shared/features', async (importOriginal) => ({
@@ -133,6 +144,7 @@ const projectsService = await import('../services/projectsService');
 const { ProjectPage } = await import('./ProjectPage');
 
 const TEXT = 'Intro text\n\n## Alpha\n\nAlpha body\n\n## Beta step\n\nBeta body\n';
+const TEXT_RO = 'Text intro\n\n## Pasul alfa\n\nCorp alfa\n\n## Pasul beta\n\nCorp beta\n';
 
 function page(path: string) {
   return (
@@ -184,7 +196,53 @@ beforeEach(() => {
   vi.mocked(useTutor).mockReturnValue(null);
 });
 
+afterEach(async () => {
+  await i18n.changeLanguage('en');
+});
+
 describe('ProjectPage', () => {
+  it('shows the project in Romanian once the site is, keeping the code and running its tests', async () => {
+    vi.mocked(projectsService.getProjectText).mockImplementation(async (_l, _s, lang) =>
+      lang === 'ro' ? TEXT_RO : TEXT,
+    );
+    vi.mocked(projectsService.getCode).mockResolvedValue({
+      code: 'print(1)',
+      updatedAt: '2026-11-30T09:00:00.000Z',
+    });
+    vi.mocked(projectsService.runTests).mockResolvedValue({
+      status: 'failed',
+    } as Awaited<ReturnType<typeof projectsService.runTests>>);
+    signedIn(true, 7);
+    renderPage();
+    await screen.findByText('Intro text');
+    await waitFor(() =>
+      expect(localStorage.getItem('cyberstars.project.python.shop')).toBe('print(1)'),
+    );
+    await act(() => i18n.changeLanguage('ro'));
+    expect(await screen.findByText('Text intro')).toBeInTheDocument();
+    expect(projectsService.getProjectText).toHaveBeenLastCalledWith('python', 'shop', 'ro');
+    expect(screen.getByRole('heading', { level: 1, name: 'Magazin' })).toBeInTheDocument();
+    expect(screen.getByText('1. Pasul alfa')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: i18n.t('tests.run') }));
+    await waitFor(() =>
+      expect(projectsService.runTests).toHaveBeenCalledWith(
+        'python',
+        'shop',
+        'print(1)',
+        'ro',
+        'run-1',
+      ),
+    );
+  });
+
+  it('stays in English on a project not in Romanian yet', async () => {
+    await i18n.changeLanguage('ro');
+    renderPage('/projects/python/bank');
+    await screen.findByText('Intro text');
+    expect(projectsService.getProjectText).toHaveBeenCalledWith('python', 'bank', 'en');
+    expect(screen.getByRole('heading', { level: 1, name: 'Bank' })).toBeInTheDocument();
+  });
+
   it('lays the project out like a lesson, with the steps ticked and the next one open', async () => {
     renderPage();
     expect(screen.getByText('Python Projects / Shop')).toBeInTheDocument();
@@ -290,7 +348,13 @@ describe('ProjectPage', () => {
   it('opens a terminal with the project’s files on a Linux project, no editor', async () => {
     renderPage('/projects/linux/tidy');
     expect(await screen.findByText('Terminal')).toBeInTheDocument();
-    expect(useTerminal).toHaveBeenCalledWith('linux', 'tidy', expect.any(Function), 'project');
+    expect(useTerminal).toHaveBeenCalledWith(
+      'linux',
+      'tidy',
+      expect.any(Function),
+      'project',
+      'en',
+    );
     expect(screen.queryByRole('button', { name: /Run/ })).toBeNull();
   });
 
@@ -309,7 +373,7 @@ describe('ProjectPage', () => {
     expect(screen.queryByText('Finished')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Run Tests' }));
     expect(await screen.findByText('Project finished: +100 XP')).toBeInTheDocument();
-    expect(projectsService.runTests).toHaveBeenCalledWith('python', 'shop', '', 'run-1');
+    expect(projectsService.runTests).toHaveBeenCalledWith('python', 'shop', '', 'en', 'run-1');
     expect(screen.getByText('Finished')).toBeInTheDocument();
     // The badges are read again, so one the project earns is announced
     expect(refreshBadges).toHaveBeenCalledOnce();
