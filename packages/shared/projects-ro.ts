@@ -569,7 +569,7 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {
     steps: {
       meet: 'Uită-te la jurnal',
       'not-found': 'Pagini care nu existau',
-      visitors: 'Vizitatorii cei mai deși',
+      visitors: 'Vizitatorii cei mai activi',
       broken: 'Linkuri stricate',
       hours: 'Orele cele mai aglomerate',
       intruder: 'Vizitatorul de noapte',

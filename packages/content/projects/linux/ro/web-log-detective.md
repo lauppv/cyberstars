@@ -44,7 +44,7 @@ Cu spații între ele, are: adresa IP a vizitatorului, două liniuțe, ora într
 
 Salvează fiecare cerere la care serverul a răspuns cu `404` în `~/raport/negasite.txt`: rânduri întregi, în ordinea din jurnal. Ai grijă: `404` poate fi și parte dintr-o oră sau dintr-un număr de bytes, iar rândurile acelea nu-și au locul aici. Numără-le și pe ele.
 
-## Vizitatorii cei mai deși
+## Vizitatorii cei mai activi
 
 Ce adrese au cerut cel mai mult? Salvează cele mai active cinci în `~/raport/top-vizitatori.txt`, cea mai activă prima. Fiecare rând e un număr și apoi adresa, ca acesta, inventat:
 
