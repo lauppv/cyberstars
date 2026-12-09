@@ -88,7 +88,7 @@ describe('runTests', () => {
       ip: '127.0.0.1',
       get: () => undefined,
       params: { language: 'python', slug: 'library-desk' },
-      body: { code: 'print(1)' },
+      body: { code: 'print(1)', lang: 'ro' },
     }) as unknown as Request;
 
   it('judges the program, and a signed-in student’s pass finishes the project', async () => {
@@ -102,6 +102,7 @@ describe('runTests', () => {
       'print(1)',
       undefined,
       null,
+      'ro',
     );
     expect(mockService.complete).toHaveBeenCalledWith(7, 'python', 'library-desk');
     expect(res.json).toHaveBeenCalledWith({ status: 'passed' });

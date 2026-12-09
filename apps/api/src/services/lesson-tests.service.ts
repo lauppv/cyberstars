@@ -13,6 +13,7 @@ import { inLine } from './run-waits.js';
 import { getReference, putReference, referenceKey } from './reference-cache.js';
 import { readHarness, studentHarness, studentLines, wrapCode, type Harness } from './harness.js';
 import { findProject } from '@cyberstars/shared/projects';
+import { projectLang } from '@cyberstars/shared/projects-ro';
 import { runWebLessonTests } from './web-tests.js';
 import { PROJECTS_DIR } from '@cyberstars/content/paths';
 import type {
@@ -412,8 +413,10 @@ export async function runLessonTests(
 
 // A project's tests and reference solution sit beside its steps
 // (packages/content/projects/<language>/<slug>-tests.json and -solution.md),
-// English only, and stay on the server like a lesson's. The whole program is
-// the student's: no hidden part, and only stdin goes in.
+// the Romanian ones in ro/, and stay on the server like a lesson's. Both come
+// from the language the page shows the project in (`projectLang` of the
+// page's `lang`), so the output expected is the one the student read about.
+// The whole program is the student's: no hidden part, and only stdin goes in.
 export async function runProjectTests(
   ownerKey: string,
   language: string,
@@ -421,13 +424,16 @@ export async function runProjectTests(
   userCode: string,
   guestIp?: string,
   waitKey: string | null = null,
+  pageLang?: string,
 ): Promise<RunTestsResponse> {
   const project = findProject(language, slug);
-  const dir = path.join(PROJECTS_DIR, language);
-  const specFile = path.join(dir, `${slug}-tests.json`);
-  if (!project || project.language === 'linux' || !fs.existsSync(specFile)) {
+  if (!project || project.language === 'linux') {
     throw new AppError(404, 'This project has no tests');
   }
+  const lang = projectLang(project, pageLang);
+  const dir = path.join(PROJECTS_DIR, language, lang === 'ro' ? 'ro' : '');
+  const specFile = path.join(dir, `${slug}-tests.json`);
+  if (!fs.existsSync(specFile)) throw new AppError(404, 'This project has no tests');
   const md = fs.readFileSync(path.join(dir, `${slug}-solution.md`), 'utf8');
   const solutionCode = md.match(/```[\w-]*\n([\s\S]*?)```/)?.[1];
   if (!solutionCode) throw new AppError(500, 'Test run failed, please try again');
@@ -439,7 +445,7 @@ export async function runProjectTests(
     runtime: language,
     cacheCourse: `project/${language}`,
     slug,
-    lang: 'en',
+    lang,
     solutionCode,
     program: userCode,
     harness: null,

@@ -88,6 +88,7 @@ export async function runTests(req: Request, res: Response, next: NextFunction):
       req.body.code,
       guestIpOf(req),
       requestWaitKey(req),
+      req.body.lang,
     );
     await completeIfPassed(req, result.status === 'passed', language, slug);
     res.json(result);

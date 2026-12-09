@@ -6,6 +6,9 @@ import type { Project } from './projects.js';
 // (packages/content/projects/<language>/ro/), and a project without an entry
 // here stays English in both languages. Names a programmer uses as they are
 // stay in English (commands, keywords, file formats).
+// The languages a project can be shown in
+export type ProjectLang = 'en' | 'ro';
+
 interface ProjectRo {
   title: string;
   summary: string;
@@ -18,7 +21,7 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {};
 // once it has its words here (and so, as projects.test.ts checks, its text,
 // tests and the rest), else English. Its text, its tests and its reference all
 // come from that one language, so what the student reads is what is checked.
-export function projectLang(project: Project, lang: string): 'en' | 'ro' {
+export function projectLang(project: Project, lang: string | undefined): ProjectLang {
   return lang === 'ro' && `${project.language}/${project.slug}` in PROJECTS_RO ? 'ro' : 'en';
 }
 
