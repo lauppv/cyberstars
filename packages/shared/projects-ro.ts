@@ -417,6 +417,21 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {
       finally: 'Numără fiecare încercare',
     },
   },
+  'java/smart-home': {
+    title: 'Casa inteligentă',
+    summary:
+      'Un singur hub pentru luminile, caloriferul și prizele unui apartament: interfețe pentru ce poate face fiecare dispozitiv, camere pornite sau oprite deodată și electricitatea consumată de fiecare.',
+    steps: {
+      devices: 'Dispozitivele',
+      status: 'Starea',
+      switch: 'Pornit și oprit',
+      dim: 'Intensitatea',
+      thermostat: 'Termostatul',
+      room: 'O cameră întreagă',
+      energy: 'Timp și energie',
+      bill: 'Factura lunii',
+    },
+  },
 };
 
 // The language the project is shown in when the page is in `lang`: Romanian

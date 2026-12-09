@@ -1,0 +1,16 @@
+{
+  "comparator": "trimmed",
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "6\nlumina plafoniera sufragerie 60\nlumina veioza sufragerie 40\nincalzitor calorifer sufragerie 2000\npriza tv sufragerie 120\nlumina lampa birou 30\npriza frigider bucatarie 150\nstare\nporneste plafoniera\nporneste plafoniera\nporneste veioza\nintensitate veioza 50\nintensitate tv 50\nintensitate veioza 5\nporneste calorifer\nseteaza calorifer 24\nseteaza veioza 24\nporneste frigider\nstare\nasteapta 60\nopreste calorifer\ncamera sufragerie opreste\ncamera sufragerie opreste\nasteapta 120\nenergie\nporneste canapea\nintensitate veioza jumatate\ncamera pod porneste\ncamera sufragerie poate\ngateste\niesire\n"
+    },
+    {
+      "visible": true,
+      "stdin": "3\nlumina hol hol 10\nincalzitor convector dormitor 1500\npriza laptop dormitor 65\nenergie\nporneste laptop\nintensitate hol 30\nasteapta 90\nseteaza convector 30\nseteaza convector 31\nporneste convector\ncamera dormitor opreste\ncamera dormitor porneste\nstare\nasteapta 30\nenergie\nopreste hol\nopreste hol\ncamera hol porneste\nstare\niesire\n"
+    },
+    {
+      "stdin": "1\npriza fierbator bucatarie 2000\nporneste fierbator\nasteapta 3\nenergie\nintensitate fierbator 50\nseteaza fierbator 20\ncamera bucatarie opreste\nasteapta\ngateste\niesire\n"
+    }
+  ]
+}
