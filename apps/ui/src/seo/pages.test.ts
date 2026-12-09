@@ -3,6 +3,8 @@ import '../i18n';
 import type { Course } from '@cyberstars/shared/lesson';
 import type { AlmanacArticle } from '@cyberstars/shared/almanac';
 import { buildPages, summary, type ContentSource, type Page } from './pages';
+import { findProject } from '@cyberstars/shared/projects';
+import { localizeProject } from '@cyberstars/shared/projects-ro';
 
 const course = (key: string, title: string, slugs: string[]): Course => ({
   key,
@@ -41,11 +43,17 @@ const source: ContentSource = {
   },
   almanac: () => [{ ...article, fullText: undefined } as unknown as AlmanacArticle],
   article: (slug, lang) => (lang === 'en' ? { article, modified: '2026-09-30' } : null),
-  // Two Python projects have their text, every other project none
-  project(language, slug) {
+  // Two Python projects have their text, League Table in Romanian too, every
+  // other project none
+  project(language, slug, lang) {
     if (language !== 'python') return null;
-    if (slug === 'league-table') return { text: 'League\n\n## Read', modified: '2026-11-01' };
-    if (slug === 'month-calendar') return { text: 'Calendar', modified: '2026-11-03' };
+    if (slug === 'league-table') {
+      return lang === 'ro'
+        ? { text: 'Liga\n\n## Citeste', modified: '2026-11-02' }
+        : { text: 'League\n\n## Read', modified: '2026-11-01' };
+    }
+    if (slug === 'month-calendar' && lang === 'en')
+      return { text: 'Calendar', modified: '2026-11-03' };
     return null;
   },
 };
@@ -153,12 +161,12 @@ describe('the pre-rendered pages', () => {
     });
   });
 
-  it('gives each project a page of its own, in English only', () => {
+  it('gives each project a page of its own, in each language it has its text in', () => {
     const league = page('/projects/python/league-table');
     expect(league).toMatchObject({
       lang: 'en',
       title: 'League Table: a free Python project, no card | CyberStars',
-      alternates: { en: '/projects/python/league-table' },
+      alternates: { en: '/projects/python/league-table', ro: '/ro/projects/python/league-table' },
       lastmod: '2026-11-01',
       view: { kind: 'project', text: 'League\n\n## Read', next: { label: 'Wall Calendar' } },
     });
@@ -172,7 +180,16 @@ describe('the pre-rendered pages', () => {
         { item: 'https://cyberstars.app/projects/python/league-table' },
       ],
     });
-    expect(pages.filter((p) => p.path.startsWith('/ro/projects'))).toEqual([]);
+    const roTitle = localizeProject(findProject('python', 'league-table')!, 'ro').title;
+    expect(page('/ro/projects/python/league-table')).toMatchObject({
+      lang: 'ro',
+      title: `${roTitle}: proiect gratuit de Python, fără card | CyberStars`,
+      view: { kind: 'project', title: roTitle, text: 'Liga\n\n## Citeste' },
+    });
+    expect(page('/projects/python/month-calendar').alternates).toEqual({
+      en: '/projects/python/month-calendar',
+    });
+    expect(page('/ro/projects/python/month-calendar')).toBeUndefined();
   });
 
   it('lists the projects that have their text, by language', () => {
@@ -190,10 +207,16 @@ describe('the pre-rendered pages', () => {
     });
     expect(page('/projects/c')).toBeUndefined();
     expect(page('/projects')).toMatchObject({
-      alternates: { en: '/projects' },
+      alternates: { en: '/projects', ro: '/ro/projects' },
       view: { kind: 'projects', languages: [{ path: '/projects/python' }] },
     });
     expect(page('/projects').description.length).toBeLessThanOrEqual(155);
+    // The Romanian list holds only the project there in Romanian
+    expect(page('/ro/projects/python')).toMatchObject({
+      title: 'Proiecte gratuite de Python, fără card | CyberStars',
+      view: { projects: [{ path: '/ro/projects/python/league-table' }] },
+    });
+    expect(page('/ro/projects').description.length).toBeLessThanOrEqual(155);
   });
 });
 

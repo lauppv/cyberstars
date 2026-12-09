@@ -120,9 +120,11 @@ describe('the static pages', () => {
     ).toContain('<h1>C Projects</h1><p>Bytes</p>');
   });
 
-  it('lists the projects in the header of the English pages only', () => {
+  it('lists the projects in the header, in each language', () => {
     expect(draw({ kind: 'courses', courses: [] })).toContain('<a href="/projects">Projects</a>');
-    expect(draw({ kind: 'courses', courses: [] }, { lang: 'ro' })).not.toContain('/projects');
+    expect(draw({ kind: 'courses', courses: [] }, { lang: 'ro' })).toContain(
+      '<a href="/ro/projects">Proiecte</a>',
+    );
   });
 
   it('leaves the landing page to the app', () => {

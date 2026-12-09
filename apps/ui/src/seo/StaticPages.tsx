@@ -158,12 +158,7 @@ export function StaticPage({ page }: { page: Page }) {
         <nav>
           <a href={twinPath('/courses', page.lang)}>{t('nav.courses')}</a>{' '}
           <a href={twinPath('/algorithms', page.lang)}>{t('nav.algorithms')}</a>{' '}
-          {/* The projects are in English only, so only the English pages list them */}
-          {page.lang === 'en' && (
-            <>
-              <a href="/projects">{t('nav.projects')}</a>{' '}
-            </>
-          )}
+          <a href={twinPath('/projects', page.lang)}>{t('nav.projects')}</a>{' '}
           <a href={twinPath('/almanac', page.lang)}>{t('nav.almanac')}</a>
           {twin && (
             <>
