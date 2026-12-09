@@ -476,6 +476,21 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {
       check: 'Verifică munca',
     },
   },
+  'linux/contacts-merge': {
+    title: 'Contactele unite',
+    summary:
+      'Pune două liste de contacte de pe telefon într-o singură listă pentru un telefon nou: numere scrise la fel, fiecare om o dată, iar numerele care lipsesc sau s-au schimbat, găsite.',
+    steps: {
+      look: 'Uită-te la ambele liste',
+      together: 'Totul într-un fișier',
+      numbers: 'Un singur fel de a scrie un număr',
+      once: 'Fiecare o singură dată',
+      conflict: 'Două numere pentru un nume',
+      missing: 'Numere care lipsesc',
+      mobiles: 'Mobile și telefoane fixe',
+      import: 'Gata de importat',
+    },
+  },
 };
 
 // The language the project is shown in when the page is in `lang`: Romanian
