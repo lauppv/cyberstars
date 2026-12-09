@@ -181,10 +181,6 @@ function questionOf(spec: QuizSpec, id: string) {
   return spec.questions.find((q) => q.id === id);
 }
 
-// The ways of asking a test uses; the others wait until the game's page can
-// show them.
-const ASKED_FORMS: readonly QuizForm[] = ['choose', 'type'];
-
 // How the test asks its question at `index`, `q` as the student reads it: the
 // way it was drawn with, unless the question can no longer be asked so.
 function formAt(quiz: StoredQuiz, index: number, q: PoolQuestion): QuizForm {
@@ -342,7 +338,7 @@ export async function startQuiz(
     const drawn = drawQuestions(spec.questions, row.seen, QUIZ_LENGTH);
     const ways = drawn.ids.map((id) => {
       const q = questionOf(spec, id)!;
-      return formsOf(q, questionOf(shown, id) ?? q).filter((f) => ASKED_FORMS.includes(f));
+      return formsOf(q, questionOf(shown, id) ?? q);
     });
     const forms = assignForms(ways);
     const order = spreadForms(forms);

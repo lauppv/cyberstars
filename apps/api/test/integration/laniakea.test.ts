@@ -97,7 +97,7 @@ describe('Laniakea', () => {
     expect(opened.body.mode).toBe('conquer');
     expect(opened.body.questions).toHaveLength(10);
     for (const q of opened.body.questions) {
-      expect(['choose', 'type']).toContain(q.form);
+      expect(['choose', 'type', 'click-line']).toContain(q.form);
       if (q.form === 'choose') expect(q.options).toHaveLength(4);
       else expect(q.options).toBeUndefined();
     }

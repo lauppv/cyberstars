@@ -1203,6 +1203,8 @@
       "typedLines": "Shift+Enter starts a new line.",
       "check": "Check",
       "rightAnswer": "The right answer",
+      "clickLine": "Click the line in the code",
+      "lineLabel": "Line {{n}}: {{line}}",
       "next": "Next question",
       "result": "See the result",
       "close": "Back to the ship",

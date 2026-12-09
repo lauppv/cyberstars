@@ -16,6 +16,7 @@ import { formatWait } from './waitText';
 import { withCode } from './codeText';
 import { SendFeedback } from '../../components/support/SendFeedback';
 import { TypedAnswer } from './TypedAnswer';
+import { LineAnswer } from './LineAnswer';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
@@ -26,6 +27,11 @@ function asShown(question: QuizQuestion, answer: QuizAnswer): string {
   const lines = [question.text, question.code, question.output && `Output:\n${question.output}`];
   if (question.form === 'type') {
     lines.push(`Typed: ${answer.reply}`, `Right: ${answer.right}`);
+  }
+  if (question.form === 'click-line') {
+    lines.push(
+      `Clicked line ${Number(answer.reply) + 1}, the right one is ${Number(answer.right) + 1}`,
+    );
   }
   if (question.form === 'choose') {
     lines.push(
@@ -226,7 +232,17 @@ export function QuizDialog({
               </span>
             </div>
             <p className="lnk-question">{withCode(question.text)}</p>
-            {question.code && <pre className="lnk-code">{question.code}</pre>}
+            {question.form === 'click-line' && question.code ? (
+              <LineAnswer
+                key={shown}
+                code={question.code}
+                answer={answered}
+                pending={pending}
+                onReply={reply}
+              />
+            ) : (
+              question.code && <pre className="lnk-code">{question.code}</pre>
+            )}
             {question.output && (
               <>
                 <div className="lnk-label mb-1">{t('laniakea.quiz.output')}</div>

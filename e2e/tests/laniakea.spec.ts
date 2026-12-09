@@ -83,6 +83,14 @@ async function takeTest(page: Page, slug: string, right: (index: number) => bool
     if (q.form === 'type') {
       await dialog.locator('.lnk-typed-field').fill(right(i) ? answer! : `not ${answer}`);
       await dialog.getByRole('button', { name: 'Check' }).click();
+    } else if (q.form === 'click-line') {
+      const at = q.code!.split('\n').findIndex((line) => line.trim() === answer);
+      const other = q.code!.split('\n').findIndex((line, k) => k !== at && line.trim() !== '');
+      await dialog
+        .locator('.lnk-lines li')
+        .nth(right(i) ? at : other)
+        .getByRole('button')
+        .click();
     } else {
       const options = q.options!;
       const at = options.indexOf(answer!);

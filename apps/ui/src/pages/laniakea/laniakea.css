@@ -481,6 +481,64 @@ kbd.lnk-kbd {
   border-color: rgba(255, 107, 138, 0.85);
   background: rgba(255, 107, 138, 0.12);
 }
+.lnk-lines {
+  font-family: var(--mono);
+  font-feature-settings: var(--mono-features);
+  font-size: 13px;
+  line-height: 1.55;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 8px 6px;
+  margin: 0;
+  list-style: none;
+  overflow-x: auto;
+}
+.lnk-line {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  text-align: left;
+  padding: 1px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.lnk-line:hover:not([disabled]) {
+  border-color: rgba(167, 155, 255, 0.7);
+  background: rgba(108, 92, 231, 0.14);
+}
+.lnk-line:focus-visible {
+  outline: 2px solid #a79bff;
+  outline-offset: 1px;
+}
+.lnk-line[disabled] {
+  cursor: default;
+}
+.lnk-line-gap {
+  display: block;
+  white-space: pre;
+}
+.lnk-line-no {
+  min-width: 1.5em;
+  text-align: right;
+  opacity: 0.4;
+  user-select: none;
+}
+.lnk-line-text {
+  white-space: pre;
+}
+.lnk-line.lnk-right {
+  border-color: rgba(0, 214, 143, 0.8);
+  background: rgba(0, 214, 143, 0.12);
+}
+.lnk-line.lnk-wrong {
+  border-color: rgba(255, 107, 138, 0.85);
+  background: rgba(255, 107, 138, 0.12);
+}
 .lnk-options {
   display: grid;
   gap: 8px;

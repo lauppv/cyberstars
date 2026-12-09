@@ -324,3 +324,49 @@ describe('QuizDialog typed questions', () => {
     expect(screen.getByLabelText(/Type the value/)).toHaveValue('');
   });
 });
+
+describe('QuizDialog line questions', () => {
+  function lines(): QuizView {
+    const base = quiz();
+    base.questions[0] = {
+      form: 'click-line',
+      text: 'Which line stops this program from printing this?',
+      code: 'x = 1\n\nif x > 0\n    print(x)',
+      output: '1',
+    };
+    return base;
+  }
+
+  it('shows each line of the code as a button, a gap as nothing to click', async () => {
+    service.startQuiz.mockResolvedValue(lines());
+    open();
+    expect(await screen.findByText('Click the line in the code')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Line 1: x = 1' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Line 3: if x > 0' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Line 4: print(x)' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Line 2/ })).not.toBeInTheDocument();
+    expect(screen.queryByText('x = 1', { selector: 'pre' })).not.toBeInTheDocument();
+    expect(screen.getByText('It prints')).toBeInTheDocument();
+  });
+
+  it('sends the line clicked and marks it and the right one', async () => {
+    service.startQuiz.mockResolvedValue(lines());
+    service.answerQuiz.mockResolvedValue(reply({ reply: 0, right: 2, correct: false }));
+    open();
+    fireEvent.click(await screen.findByRole('button', { name: 'Line 1: x = 1' }));
+    expect(await screen.findByText('Wrong')).toBeInTheDocument();
+    expect(service.answerQuiz).toHaveBeenCalledWith('print', 0, 0);
+    expect(screen.getByRole('button', { name: 'Line 1: x = 1' })).toHaveClass('lnk-wrong');
+    expect(screen.getByRole('button', { name: 'Line 3: if x > 0' })).toHaveClass('lnk-right');
+    expect(screen.getByRole('button', { name: 'Line 4: print(x)' })).toBeDisabled();
+  });
+
+  it('takes no option keys on a line question', async () => {
+    service.startQuiz.mockResolvedValue(lines());
+    open();
+    const card = (await screen.findByText('Question 1 of 10')).closest('.lnk-quiz-card')!;
+    fireEvent.keyDown(card, { key: '1' });
+    fireEvent.keyDown(card, { key: 'a' });
+    expect(service.answerQuiz).not.toHaveBeenCalled();
+  });
+});
