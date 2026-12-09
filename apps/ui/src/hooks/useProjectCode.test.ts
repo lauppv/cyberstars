@@ -5,7 +5,7 @@ import type { Project } from '@cyberstars/shared/projects';
 vi.mock('../services/projectsService', () => ({ getCode: vi.fn(), saveCode: vi.fn() }));
 
 const projectsService = await import('../services/projectsService');
-const { useProjectCode, SAVE_EVERY_MS } = await import('./useProjectCode');
+const { useProjectCode, hasDeviceCode, SAVE_EVERY_MS } = await import('./useProjectCode');
 
 const project = { language: 'python', slug: 'shop' } as Project;
 const KEY = 'cyberstars.project.python.shop';
@@ -39,6 +39,41 @@ afterEach(() => {
 });
 
 describe('useProjectCode', () => {
+  it('keeps a Romanian page’s code apart, on the device and in the account', async () => {
+    localStorage.setItem(KEY, 'list');
+    vi.useFakeTimers();
+    const { result } = renderHook(() => useProjectCode(project, 7, 'ro'));
+    expect(result.current.code).toBe('');
+    await act(async () => {});
+    expect(projectsService.getCode).toHaveBeenCalledWith('python', 'shop', 'ro');
+    act(() => result.current.change('lista'));
+    expect(localStorage.getItem(`${KEY}.ro`)).toBe('lista');
+    expect(localStorage.getItem(`${KEY}.ro.owner`)).toBe('7');
+    expect(localStorage.getItem(KEY)).toBe('list');
+    await act(async () => vi.advanceTimersByTime(SAVE_EVERY_MS));
+    expect(projectsService.saveCode).toHaveBeenCalledWith(
+      'python',
+      'shop',
+      'ro',
+      'lista',
+      WRITER,
+      false,
+    );
+  });
+
+  it('tells whether the device holds this student’s code in a language', () => {
+    expect(hasDeviceCode(project, 'en', 7)).toBe(false);
+    localStorage.setItem(KEY, 'list');
+    // Typed as a guest: the account takes it
+    expect(hasDeviceCode(project, 'en', 7)).toBe(true);
+    expect(hasDeviceCode(project, 'en', null)).toBe(true);
+    expect(hasDeviceCode(project, 'ro', 7)).toBe(false);
+    localStorage.setItem(OWNER, '8');
+    expect(hasDeviceCode(project, 'en', 7)).toBe(false);
+    expect(hasDeviceCode(project, 'en', 8)).toBe(true);
+    expect(hasDeviceCode(project, 'en', null)).toBe(false);
+  });
+
   it('keeps a guest’s code on the device only', () => {
     localStorage.setItem(KEY, 'print(1)');
     const { result } = renderHook(() => useProjectCode(project, null));
@@ -111,6 +146,7 @@ describe('useProjectCode', () => {
     expect(projectsService.saveCode).toHaveBeenCalledWith(
       'python',
       'shop',
+      'en',
       'mine here',
       WRITER,
       false,
@@ -236,6 +272,7 @@ describe('useProjectCode', () => {
     expect(projectsService.saveCode).toHaveBeenCalledWith(
       'python',
       'shop',
+      'en',
       'print(1)',
       WRITER,
       false,
@@ -255,6 +292,7 @@ describe('useProjectCode', () => {
     expect(projectsService.saveCode).toHaveBeenCalledWith(
       'python',
       'shop',
+      'en',
       'print(1)',
       WRITER,
       false,
@@ -282,6 +320,7 @@ describe('useProjectCode', () => {
     expect(projectsService.saveCode).toHaveBeenCalledWith(
       'python',
       'shop',
+      'en',
       'print(1)',
       WRITER,
       true,
@@ -295,7 +334,7 @@ describe('useProjectCode', () => {
     await act(async () => result.current.save());
     act(() => result.current.change('print(2)'));
     await act(async () => hidePage(true));
-    const [first, second] = vi.mocked(projectsService.saveCode).mock.calls.map((c) => c[3]);
+    const [first, second] = vi.mocked(projectsService.saveCode).mock.calls.map((c) => c[4]);
     expect(second.writer).toBe(first.writer);
     expect(second.seq).toBeGreaterThan(first.seq);
   });
@@ -320,6 +359,7 @@ describe('useProjectCode', () => {
     expect(projectsService.saveCode).toHaveBeenCalledWith(
       'python',
       'shop',
+      'en',
       'print(1)',
       WRITER,
       true,
@@ -337,6 +377,7 @@ describe('useProjectCode', () => {
     expect(projectsService.saveCode).toHaveBeenCalledWith(
       'python',
       'shop',
+      'en',
       'print(1)',
       WRITER,
       true,
@@ -378,6 +419,7 @@ describe('useProjectCode', () => {
     expect(projectsService.saveCode).toHaveBeenCalledWith(
       'python',
       'shop',
+      'en',
       'print(1)',
       WRITER,
       false,

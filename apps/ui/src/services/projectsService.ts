@@ -1,5 +1,6 @@
 import { api } from './apiClient';
 import type { ProjectCheckDTO, ProjectCompletionDTO } from '@cyberstars/shared/projects';
+import type { ProjectLang } from '@cyberstars/shared/projects-ro';
 import type { RunTestsResponse } from '@cyberstars/shared/tests';
 import type { TerminalTestResult } from '@cyberstars/shared/terminal';
 
@@ -17,11 +18,18 @@ export function getCompletions() {
   return api.get<ProjectCompletionDTO[]>('/api/projects/completions');
 }
 
-// The signed-in student's code for a Python, C or Java project and when it
-// was saved, both null before their first save
-export function getCode(language: string, slug: string) {
+// The languages the signed-in student has work kept in for a project: its
+// code, or a Linux project's files
+export function getWorkLangs(language: string, slug: string) {
+  return api.get<{ langs: ProjectLang[] }>(`/api/projects/${language}/${slug}/langs`);
+}
+
+// The signed-in student's code for a Python, C or Java project in `lang` (each
+// language's tests differ, so each keeps its own) and when it was saved, both
+// null before their first save there
+export function getCode(language: string, slug: string, lang: ProjectLang) {
   return api.get<{ code: string | null; updatedAt: string | null }>(
-    `/api/projects/${language}/${slug}/code`,
+    `/api/projects/${language}/${slug}/code?lang=${lang}`,
   );
 }
 
@@ -37,11 +45,12 @@ const KEEPALIVE_MAX_BYTES = 60_000;
 export function saveCode(
   language: string,
   slug: string,
+  lang: ProjectLang,
   code: string,
   { writer, seq }: { writer: string; seq: number },
   keepalive = false,
 ) {
-  const body = { code, writer, seq };
+  const body = { code, writer, seq, lang };
   const fits =
     keepalive && new TextEncoder().encode(JSON.stringify(body)).length <= KEEPALIVE_MAX_BYTES;
   return api.put<{ updatedAt: string }>(

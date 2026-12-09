@@ -449,6 +449,7 @@ describe('ProjectPage', () => {
       expect(projectsService.saveCode).toHaveBeenCalledWith(
         'python',
         'shop',
+        'en',
         'print(7)',
         expect.anything(),
         false,

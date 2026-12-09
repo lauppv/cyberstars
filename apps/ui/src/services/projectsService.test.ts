@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 const mockApi = { get: vi.fn(), put: vi.fn() };
 vi.mock('./apiClient', () => ({ api: mockApi }));
 
-const { getChecks, setCheck, getProjectText, getCode, saveCode } =
+const { getChecks, setCheck, getProjectText, getCode, saveCode, getWorkLangs } =
   await import('./projectsService');
 
 function answer(body: string, init: { status?: number; type?: string } = {}) {
@@ -36,31 +36,37 @@ describe('projectsService', () => {
 
   it('reads the student’s code for a project', async () => {
     mockApi.get.mockResolvedValue({ code: 'print(1)' });
-    expect(await getCode('python', 'library-desk')).toEqual({ code: 'print(1)' });
-    expect(mockApi.get).toHaveBeenCalledWith('/api/projects/python/library-desk/code');
+    expect(await getCode('python', 'library-desk', 'ro')).toEqual({ code: 'print(1)' });
+    expect(mockApi.get).toHaveBeenCalledWith('/api/projects/python/library-desk/code?lang=ro');
+  });
+
+  it('asks the languages the student has work kept in', async () => {
+    mockApi.get.mockResolvedValue({ langs: ['en'] });
+    expect(await getWorkLangs('python', 'library-desk')).toEqual({ langs: ['en'] });
+    expect(mockApi.get).toHaveBeenCalledWith('/api/projects/python/library-desk/langs');
   });
 
   it('saves it, with a keepalive when the page is going', async () => {
-    await saveCode('python', 'library-desk', 'print(2)', { writer: 'tab', seq: 1 });
+    await saveCode('python', 'library-desk', 'ro', 'print(2)', { writer: 'tab', seq: 1 });
     expect(mockApi.put).toHaveBeenLastCalledWith(
       '/api/projects/python/library-desk/code',
-      { code: 'print(2)', writer: 'tab', seq: 1 },
+      { code: 'print(2)', writer: 'tab', seq: 1, lang: 'ro' },
       undefined,
     );
-    await saveCode('python', 'library-desk', 'print(3)', { writer: 'tab', seq: 2 }, true);
+    await saveCode('python', 'library-desk', 'en', 'print(3)', { writer: 'tab', seq: 2 }, true);
     expect(mockApi.put).toHaveBeenLastCalledWith(
       '/api/projects/python/library-desk/code',
-      { code: 'print(3)', writer: 'tab', seq: 2 },
+      { code: 'print(3)', writer: 'tab', seq: 2, lang: 'en' },
       { keepalive: true },
     );
   });
 
   it('sends a save too big for keepalive as a plain request', async () => {
     const code = 'ă'.repeat(30_000);
-    await saveCode('python', 'library-desk', code, { writer: 'tab', seq: 1 }, true);
+    await saveCode('python', 'library-desk', 'en', code, { writer: 'tab', seq: 1 }, true);
     expect(mockApi.put).toHaveBeenLastCalledWith(
       '/api/projects/python/library-desk/code',
-      { code, writer: 'tab', seq: 1 },
+      { code, writer: 'tab', seq: 1, lang: 'en' },
       undefined,
     );
   });
