@@ -28,6 +28,7 @@ describe('parseQuiz', () => {
       options: ['a', 'b', 'c', 'd'],
       answer: 1,
       template: 'q1',
+      kind: null,
     });
     expect(spec.questions[1].code).toBeNull();
     expect(spec.questions[1].output).toBeNull();
@@ -47,6 +48,15 @@ describe('parseQuiz', () => {
       'q1-v2',
       ...made.map(() => 'ie-branch'),
     ]);
+  });
+
+  it("names a made question's kind from its template, none for one written by hand", () => {
+    const made = pool(9).map((q, i) => ({ ...q, id: `ie-branch-${i}0c7d7` }));
+    const spec = parseQuiz(
+      { questions: [question(1)], templates: [{ id: 'ie-branch', kind: 'prints' }] },
+      { questions: made },
+    );
+    expect(spec.questions.map((q) => q.kind)).toEqual([null, ...made.map(() => 'prints')]);
   });
 
   it.each([
