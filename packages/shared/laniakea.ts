@@ -36,6 +36,15 @@ export const QUIZ_OPTIONS = 4;
 // it, 30 of 100, and every test of a round can keep the limit.
 export const QUIZ_SAME_TEXT = 3;
 
+// The ways a question can be asked: picking one of its four options, typing
+// the answer, or clicking the line of the code the question asks for. A test
+// mixes them, as far as its questions allow.
+export type QuizForm = 'choose' | 'type' | 'click-line';
+
+// What a typed answer is: what the code prints, the value a variable holds at
+// the end, or the name of the error that stops the code.
+export type TypedAnswer = 'output' | 'value' | 'error';
+
 // A failed test opens the next try this much later. A test left untouched this
 // long is dropped, so it never holds the planet.
 export const QUIZ_RETRY_MS = 5 * 60 * 1000;
