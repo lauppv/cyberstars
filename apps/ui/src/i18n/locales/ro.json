@@ -374,7 +374,7 @@
       "projects": {
         "title": "Proiecte",
         "text": "Construiești programe adevărate, pas cu pas: un clasament de fotbal, un joc de aventură în text și altele, în Python, C, Java și Linux. Testele îți spun când merge totul.",
-        "picture": "Proiectul League Table în Python, ușor: cei șapte pași ai lui, primii trei bifați."
+        "picture": "Proiectul Clasamentul ligii în Python, ușor: cei șapte pași ai lui, primii trei bifați."
       }
     },
     "free": {
@@ -418,7 +418,7 @@
       },
       "romanian": {
         "q": "E și în română?",
-        "a": "Da, site-ul și lecțiile, în afară de proiecte, care deocamdată sunt în engleză. Schimbi din EN și RO, sus."
+        "a": "Da, site-ul, lecțiile și proiectele. Schimbi din EN și RO, sus."
       }
     },
     "cta": {
