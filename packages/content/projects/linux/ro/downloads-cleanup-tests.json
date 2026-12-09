@@ -1,0 +1,53 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "wc -l < inainte.txt",
+      "expected": "16"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "find descarcari -name '*.part' -o -name '*.tmp' | wc -l",
+      "expected": "0"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "find descarcari -maxdepth 1 -type f | wc -l",
+      "expected": "0"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "ls descarcari/imagini descarcari/documente descarcari/muzica descarcari/video descarcari/arhive",
+      "expected": "descarcari/arhive:\nformulare-taxe.zip\npoze-vechi.zip\n\ndescarcari/documente:\ncv-final.docx\nfactura-aprilie.pdf\nfactura-martie.pdf\nreteta-clatite.txt\n\ndescarcari/imagini:\ncaptura-login.png\ntort-aniversar.jpg\nzi-la-plaja.jpg\n\ndescarcari/muzica:\nmuzica-de-drum.mp3\npodcast-ep12.mp3\n\ndescarcari/video:\nvideo-vacanta.mp4"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "find descarcari -name '*-copie*' | wc -l",
+      "expected": "0"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "sort fisiere-mari.txt",
+      "expected": "./arhive/poze-vechi.zip\n./video/video-vacanta.mp4"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "cat dupa.txt",
+      "expected": "descarcari/arhive/formulare-taxe.zip\ndescarcari/arhive/poze-vechi.zip\ndescarcari/documente/cv-final.docx\ndescarcari/documente/factura-aprilie.pdf\ndescarcari/documente/factura-martie.pdf\ndescarcari/documente/reteta-clatite.txt\ndescarcari/imagini/captura-login.png\ndescarcari/imagini/tort-aniversar.jpg\ndescarcari/imagini/zi-la-plaja.jpg\ndescarcari/muzica/muzica-de-drum.mp3\ndescarcari/muzica/podcast-ep12.mp3\ndescarcari/video/video-vacanta.mp4"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "mv"
+    },
+    {
+      "kind": "command",
+      "name": "rm"
+    },
+    {
+      "kind": "command",
+      "name": "find"
+    }
+  ]
+}

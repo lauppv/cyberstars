@@ -491,6 +491,20 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {
       import: 'Gata de importat',
     },
   },
+  'linux/downloads-cleanup': {
+    title: 'Ordine în descărcări',
+    summary:
+      'Sortează un dosar de descărcări dezordonat pe rafturi după felul fișierelor, aruncă gunoiul și copia și găsește fișierele care ocupă cel mai mult loc.',
+    steps: {
+      stock: 'Numără ce e acolo',
+      junk: 'Aruncă gunoiul',
+      shelves: 'Fă rafturile',
+      sort: 'Sortează după fel',
+      copy: 'Șterge copia',
+      big: 'Găsește fișierele mari',
+      after: 'Înainte și după',
+    },
+  },
 };
 
 // The language the project is shown in when the page is in `lang`: Romanian
