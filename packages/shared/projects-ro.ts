@@ -1,0 +1,28 @@
+import type { Project } from './projects.js';
+
+// The projects in Romanian: each one's title, summary and step titles, keyed
+// `<language>/<slug>`, the steps by their id. Its text, tests and reference
+// solution sit in the ro/ folder beside the English ones
+// (packages/content/projects/<language>/ro/), and a project without an entry
+// here stays English in both languages. Names a programmer uses as they are
+// stay in English (commands, keywords, file formats).
+interface ProjectRo {
+  title: string;
+  summary: string;
+  steps: Record<string, string>;
+}
+
+export const PROJECTS_RO: Record<string, ProjectRo> = {};
+
+// The project as the page shows it in `lang`: its Romanian title, summary and
+// step titles when it has them, else the English ones
+export function localizeProject(project: Project, lang: string): Project {
+  const ro = lang === 'ro' ? PROJECTS_RO[`${project.language}/${project.slug}`] : undefined;
+  if (!ro) return project;
+  return {
+    ...project,
+    title: ro.title,
+    summary: ro.summary,
+    steps: project.steps.map((step) => ({ ...step, title: ro.steps[step.id] ?? step.title })),
+  };
+}

@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { describe, it, expect } from 'vitest';
 import { PROJECTS, findProject, splitProjectText } from '@cyberstars/shared/projects';
+import { PROJECTS_RO, localizeProject } from '@cyberstars/shared/projects-ro';
 import { PROJECTS_DIR } from './paths.js';
 
 describe('splitProjectText', () => {
@@ -95,6 +96,46 @@ describe.each(PROJECTS.map((p) => [`${p.language}/${p.slug}`, p] as const))('%s'
     }
   });
 
+  // A project in Romanian has all of it in ro/: its title, summary and steps in
+  // the catalog, its text with a section per step, its tests and its reference
+  // program or starting files, the code and what it reads or prints without
+  // diacritics
+  const roDir = path.join(PROJECTS_DIR, project.language, 'ro');
+  it.runIf(fs.existsSync(path.join(roDir, `${project.slug}.md`)))('has its Romanian twin', () => {
+    const ro = PROJECTS_RO[`${project.language}/${project.slug}`];
+    expect(ro, 'its words in projects-ro.ts').toBeDefined();
+    expect(Object.keys(ro.steps).sort()).toEqual(project.steps.map((s) => s.id).sort());
+
+    const text = fs.readFileSync(path.join(roDir, `${project.slug}.md`), 'utf8');
+    const { intro, steps } = splitProjectText(text);
+    expect(intro).not.toBe('');
+    expect(steps.map((s) => s.title)).toEqual(
+      localizeProject(project, 'ro').steps.map((s) => s.title),
+    );
+    for (const step of steps) expect(step.body, step.title).not.toBe('');
+    expect(withDiacritics(codeOf(text)), 'code in the text').toEqual([]);
+
+    const tests = fs.readFileSync(path.join(roDir, `${project.slug}-tests.json`), 'utf8');
+    expect(withDiacritics(tests), 'tests').toEqual([]);
+    if (project.language === 'linux') {
+      expect(JSON.parse(tests).checks.length).toBeGreaterThan(0);
+      const setup = fs.readFileSync(path.join(roDir, `${project.slug}-setup.json`), 'utf8');
+      expect(withDiacritics(setup), 'starting files').toEqual([]);
+      const { cwd, files } = JSON.parse(setup);
+      expect(cwd).toMatch(/^\/home\/student(\/|$)/);
+      expect(files.length).toBeGreaterThan(0);
+      expect(files.length).toBeLessThanOrEqual(20);
+      for (const file of files) expect(file.path).toMatch(/^[\w.-]+(\/[\w.-]+)*$/);
+    } else {
+      const { cases } = JSON.parse(tests);
+      expect(cases.length).toBeGreaterThanOrEqual(3);
+      expect(cases.filter((c: { visible?: boolean }) => c.visible).length).toBeGreaterThan(0);
+      const solution = fs.readFileSync(path.join(roDir, `${project.slug}-solution.md`), 'utf8');
+      expect(solution).toMatch(/^```(python|c|java)\n[\s\S]+\n```\n$/);
+      expect(withDiacritics(solution), 'reference solution').toEqual([]);
+    }
+  });
+
   it('names each step once, in a form the database keeps', () => {
     const ids = project.steps.map((s) => s.id);
     expect(new Set(ids).size).toBe(ids.length);
@@ -103,7 +144,29 @@ describe.each(PROJECTS.map((p) => [`${p.language}/${p.slug}`, p] as const))('%s'
   });
 });
 
+// Every Romanian entry in the catalog belongs to a project that has its text
+it('keeps no Romanian words for a project without its Romanian text', () => {
+  for (const key of Object.keys(PROJECTS_RO)) {
+    const [language, slug] = key.split('/');
+    expect(findProject(language, slug), key).toBeDefined();
+    expect(fs.existsSync(path.join(PROJECTS_DIR, language, 'ro', `${slug}.md`)), key).toBe(true);
+  }
+});
+
 it('gives each project its own slug in its language', () => {
   const keys = PROJECTS.map((p) => `${p.language}/${p.slug}`);
   expect(new Set(keys).size).toBe(keys.length);
 });
+
+// The fenced blocks and the inline code of a project's text
+function codeOf(text: string): string {
+  const blocks = text.match(/^(```|~~~)[^\n]*\n[\s\S]*?^\1/gm) ?? [];
+  const rest = text.replace(/^(```|~~~)[^\n]*\n[\s\S]*?^\1/gm, '');
+  return [...blocks, ...(rest.match(/`[^`\n]+`/g) ?? [])].join('\n');
+}
+
+// The lines with a Romanian diacritic, so a test names them: code, input and
+// output stay ASCII, like the Romanian lessons'
+function withDiacritics(text: string): string[] {
+  return text.split('\n').filter((line) => /[ăâîșțşţĂÂÎȘȚŞŢ]/.test(line));
+}
