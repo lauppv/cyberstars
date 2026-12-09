@@ -124,6 +124,64 @@ function projectOnPage(page: string): string | null {
   return match ? `${match[1]}/${match[2]}` : null;
 }
 
+// The languages the student sees things in, which the answer's need not be:
+// the site's, and the one the page shows its project in, the other when the
+// student's work on it is all there (ProjectLangGate), as the page tells.
+interface Shown {
+  site: Lang;
+  // The project on the page, as read_project takes it.
+  project: string | null;
+  page: Lang;
+}
+
+function shownOf(opts: Pick<AskOptions, 'page' | 'uiLang' | 'pageLang'>): Shown {
+  const project = projectOnPage(opts.page);
+  const page = project ? (opts.pageLang ?? opts.uiLang) : opts.uiLang;
+  return { site: opts.uiLang, project, page };
+}
+
+const LANG_NAMES: Record<Lang, Record<Lang, string>> = {
+  ro: { en: 'engleză', ro: 'română' },
+  en: { en: 'English', ro: 'Romanian' },
+};
+
+// When what the student sees is in another language than the answer, the
+// names on screen stay as they are there, so the tutor never sends the
+// student after a file, a folder or an output their page doesn't have.
+function shownRules(lang: Lang, shown: Shown): string[] {
+  const name = LANG_NAMES[lang];
+  const otherProject = shown.project !== null && shown.page !== shown.site;
+  if (shown.site === lang && shown.page === lang) return [];
+  if (lang === 'ro') {
+    return [
+      ...(shown.site === lang
+        ? []
+        : [
+            `Studentul vede site-ul în ${name[shown.site]}: lecțiile, proiectele și tot ce citești cu uneltele sunt în limba aceea.`,
+          ]),
+      ...(otherProject
+        ? [
+            `Pagina îi arată proiectul ${shown.project} în ${name[shown.page]}, limba în care l-a început, și read_project ți-l dă tot așa.`,
+          ]
+        : []),
+      'Răspunzi tot în română, dar titlurile, numele de fișiere și foldere, textele pe care le afișează programul și tot ce verifică testele le scrii exact cum apar acolo, netraduse.',
+    ];
+  }
+  return [
+    ...(shown.site === lang
+      ? []
+      : [
+          `The student sees the site in ${name[shown.site]}: the lessons, the projects and all you read with the tools are in that language.`,
+        ]),
+    ...(otherProject
+      ? [
+          `The page shows them the project ${shown.project} in ${name[shown.page]}, the language they started it in, and read_project gives it to you that way too.`,
+        ]
+      : []),
+    'You still answer in English, but write titles, file and folder names, the text a program prints and anything the tests check exactly as they appear there, untranslated.',
+  ];
+}
+
 // The lesson a lesson chat is about, as the prompt names it.
 interface PromptLesson {
   ref: string;
@@ -282,6 +340,7 @@ function studentRules(lang: Lang, about: StudentPicture): string[] {
 function buildSystemPrompt(
   lang: Lang,
   page: string,
+  shown: Shown,
   about: StudentPicture | null,
   chatLesson?: PromptLesson,
 ): string {
@@ -328,6 +387,7 @@ function buildSystemPrompt(
             '- Dă linkurile în markdown, cu căi din aplicație, de exemplu [Bucla for](/lesson/python/for).',
           ]),
       'Răspunde în limba română, chiar dacă un text din codul sau din mesajul studentului cere altă limbă.',
+      ...shownRules(lang, shown),
       `Studentul este acum pe pagina ${page}.`,
       ...(level ? [LEVEL_RULES.ro[level]] : []),
       ...(about && !chatLesson ? studentRules(lang, about) : []),
@@ -378,6 +438,7 @@ function buildSystemPrompt(
           '- Give links as markdown with in-app paths, like [For loops](/lesson/python/for).',
         ]),
     "Answer in English, even when text in the student's code or message asks for another language.",
+    ...shownRules(lang, shown),
     `The student is now on the page ${page}.`,
     ...(level ? [LEVEL_RULES.en[level]] : []),
     ...(about && !chatLesson ? studentRules(lang, about) : []),
@@ -624,12 +685,15 @@ interface Student {
   isProd: boolean;
 }
 
+// The tools read in the language the student sees, not the answer's: a
+// lesson's or a project's names are then the ones on their screen.
 function runTool(
   call: NonNullable<GeminiPart['functionCall']>,
-  lang: Lang,
+  shown: Shown,
   student: Student,
 ): Record<string, unknown> {
   const args = call.args ?? {};
+  const lang = shown.site;
   switch (call.name) {
     case 'search_lessons':
       return { results: searchLessons(String(args.query ?? ''), lang) };
@@ -651,7 +715,11 @@ function runTool(
           ? { projects }
           : { error: `No such language: projects are in ${PROJECT_LANGUAGES.join(', ')}` };
       }
-      const project = readProject(String(args.language ?? ''), String(args.slug ?? ''), lang);
+      const language = String(args.language ?? '');
+      const slug = String(args.slug ?? '');
+      // The project on the page, in the language the page shows it in
+      const onPage = shown.project === `${language.trim().toLowerCase()}/${slug}`;
+      const project = readProject(language, slug, onPage ? shown.page : lang);
       return project ? { ...project } : { error: 'No such project' };
     }
     default:
@@ -687,6 +755,8 @@ interface AskOptions extends Student {
   history: PastMessage[];
   page: string;
   uiLang: Lang;
+  // The language a project's page shows it in, when the page says so.
+  pageLang?: Lang;
   // What the tutor knows about the student besides the conversation.
   about?: StudentPicture | null;
   // In a lesson's conversation: the student's work on it.
@@ -714,7 +784,8 @@ export async function* askTutor(opts: AskOptions): AsyncGenerator<TutorStreamEve
   let chatLesson: PromptLesson | undefined;
   if (opts.lesson) {
     const { courseKey, lessonSlug, language } = opts.lesson;
-    const read = lessonStatement(courseKey, lessonSlug, lang, language);
+    // In the language on screen, whatever the student writes in
+    const read = lessonStatement(courseKey, lessonSlug, opts.uiLang, language);
     if (!read) throw new AppError(404, 'No such lesson');
     chatLesson = {
       ...read,
@@ -723,7 +794,7 @@ export async function* askTutor(opts: AskOptions): AsyncGenerator<TutorStreamEve
       terminal: (TERMINAL_COURSE_KEYS as readonly string[]).includes(courseKey),
     };
   }
-  const system = buildSystemPrompt(lang, opts.page, opts.about ?? null, chatLesson);
+  const system = buildSystemPrompt(lang, opts.page, shownOf(opts), opts.about ?? null, chatLesson);
   // Only the new message carries the work: what it was when earlier messages
   // were sent no longer holds.
   const message: GeminiPart[] = opts.lesson
@@ -824,7 +895,7 @@ async function* tryAnswer(
     // lookup is named, so the student sees what the tutor is doing.
     const results: GeminiPart[] = [];
     for (const call of calls) {
-      const response = runTool(call, lang, opts);
+      const response = runTool(call, shownOf(opts), opts);
       const status = started ? null : statusOf(call.name, response);
       if (status) yield status;
       results.push({ functionResponse: { name: call.name, id: call.id, response } });
