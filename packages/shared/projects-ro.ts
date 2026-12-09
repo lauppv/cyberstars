@@ -520,6 +520,20 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {
       end: 'Când s-a terminat',
     },
   },
+  'linux/manuscript': {
+    title: 'Manuscrisul',
+    summary:
+      'Pregătește un roman scurt pentru tipar din terminal: numărul de cuvinte, un cuprins, notițe și spații duble, un cuvânt folosit prea des și un nume nou pentru erou.',
+    steps: {
+      words: 'Cât de lung e',
+      contents: 'Cuprinsul',
+      notes: 'Notițe uitate',
+      spaces: 'Spații duble',
+      suddenly: 'Prea brusc',
+      rename: 'Un nume nou',
+      book: 'Cartea',
+    },
+  },
 };
 
 // The language the project is shown in when the page is in `lang`: Romanian
