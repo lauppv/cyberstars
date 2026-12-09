@@ -12,7 +12,7 @@ import {
 } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Eye, LayoutPanelLeft, PanelLeft, RotateCcw, Save, Share2 } from 'lucide-react';
-import { useParams, useNavigate } from 'react-router';
+import { Link, useParams, useNavigate } from 'react-router';
 import { useLesson } from '../hooks/useLesson';
 import { useCodeSave } from '../hooks/useCodeSave';
 import { useCodeLanguage } from '../hooks/useCodeLanguage';
@@ -801,23 +801,43 @@ export function LessonPage() {
             </VisualSteps.Provider>
           </div>
 
+          {/* Real links, so a search engine goes from lesson to lesson as a
+              student does; with no lesson on that side, a disabled button */}
           <div className="flex gap-3 mt-10 pb-4">
-            <button
-              data-track="previous-lesson"
-              onClick={() => prevLesson && navigate(`/lesson/${category}/${prevLesson.slug}`)}
-              disabled={!prevLesson}
-              className="btn btn-secondary"
-            >
-              {t('lesson.previous')}
-            </button>
-            <button
-              data-track="next-lesson"
-              onClick={goNext}
-              disabled={!nextLesson}
-              className="btn btn-primary"
-            >
-              {t('lesson.next')}
-            </button>
+            {prevLesson ? (
+              <Link
+                to={`/lesson/${category}/${prevLesson.slug}`}
+                data-track="previous-lesson"
+                className="btn btn-secondary"
+              >
+                {t('lesson.previous')}
+              </Link>
+            ) : (
+              <button type="button" disabled className="btn btn-secondary">
+                {t('lesson.previous')}
+              </button>
+            )}
+            {/* The tour holds a new account here until the tests pass, so its
+                Next stays a button that only says why (goNext) */}
+            {nextLesson && !inTour ? (
+              <Link
+                to={`/lesson/${category}/${nextLesson.slug}`}
+                data-track="next-lesson"
+                className="btn btn-primary"
+              >
+                {t('lesson.next')}
+              </Link>
+            ) : (
+              <button
+                type="button"
+                data-track="next-lesson"
+                onClick={goNext}
+                disabled={!nextLesson}
+                className="btn btn-primary"
+              >
+                {t('lesson.next')}
+              </button>
+            )}
           </div>
           {isLoggedIn && (
             <div className="pb-4">
