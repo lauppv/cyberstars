@@ -1,0 +1,19 @@
+{
+  "comparator": "trimmed",
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "melodie|Blinding Lights|The Weeknd|3:20\nmelodie|Hips Don't Lie|Shakira|3:35\nmelodie|Bohemian Rhapsody|Queen|5:55\nmelodie|Levitating|Dua Lipa|3:23\nmelodie|Yellow|Coldplay|4:29\nepisod|De ce e cerul albastru|Ora de stiinta|12|28:40\nepisod|Gauri negre|Ora de stiinta|13|41:05\nreda muzica\namesteca muzica 7\namesteca muzica 7\namesteca muzica 2026\nincape muzica 12:00\nstatistici\nsterge muzica 3\nreda muzica\niesire\n"
+    },
+    {
+      "visible": true,
+      "stdin": "reda muzica\nmelodie|Only One|Ana|2:05\namesteca muzica 1\nepisod|Pilot|Mistere|1|1:02:03\nreda podcasturi\nstatistici\niesire\n"
+    },
+    {
+      "stdin": "melodie|A|X|1:00\nmelodie|B|X|2:00\nmelodie|C|X|3:00\nmelodie|D|X|4:00\nmelodie|E|X|5:00\nmelodie|F|X|6:00\nmelodie|G|X|7:00\namesteca muzica 0\namesteca muzica 123456789\namesteca muzica 2147483647\nincape muzica 9:30\nincape muzica 0:30\nsterge muzica 8\nsterge muzica 0\nsterge muzica 1\nincape muzica 2:00\nstatistici\niesire\n"
+    },
+    {
+      "stdin": "melodie|Broken|X\nmelodie|Bad|X|3:75\nmelodie|Bad2|X|trei:00\nepisod|E|S|doi|1:00\nvideo|V|X|1:00\nreda radio\namesteca muzica\nincape muzica\nsterge podcasturi x\nsari\nstatistici\niesire\n"
+    }
+  ]
+}

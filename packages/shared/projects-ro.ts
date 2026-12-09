@@ -391,6 +391,19 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {
       'bad-input': 'Date greșite',
     },
   },
+  'java/playlist': {
+    title: 'Lista de redare',
+    summary:
+      'Playerul de muzică și podcasturi al unei mașini, construit pe o singură clasă generică Playlist: liste separate, bucle for prin Iterable, o amestecare pe care o sămânță o repetă și metode generice.',
+    steps: {
+      tracks: 'Piese',
+      generic: 'O singură clasă pentru amândouă listele',
+      iterable: 'Treci prin ea cu for',
+      shuffle: 'Amestecare care se repetă',
+      fit: 'Încape în drum',
+      'generic-methods': 'Metode generice',
+    },
+  },
 };
 
 // The language the project is shown in when the page is in `lang`: Romanian
