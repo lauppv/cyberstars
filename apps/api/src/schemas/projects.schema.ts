@@ -12,9 +12,11 @@ export const projectRunSchema = z.object({
 });
 
 // The student's whole program, as the editor holds it
-// with the tab that sends it and the save's number in that tab
+// with the tab that sends it and the save's number in that tab, kept apart
+// for the page's `lang` when the project has it (English else)
 export const projectCodeSchema = z.object({
   code: z.string().max(CODE_MAX_LENGTH),
+  lang: z.enum(['en', 'ro']).optional(),
   writer: z.string().uuid(),
   seq: z.number().int().nonnegative(),
 });

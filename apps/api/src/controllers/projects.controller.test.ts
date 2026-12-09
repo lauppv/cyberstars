@@ -133,13 +133,14 @@ describe('getCode', () => {
   const req = {
     user: { id: 7 },
     params: { language: 'python', slug: 'library-desk' },
+    query: { lang: 'ro' },
   } as unknown as Request;
 
-  it('answers the student’s code, null before the first save', async () => {
+  it('answers the student’s code in the page’s language, null before the first save', async () => {
     mockService.getCode.mockResolvedValue(null);
     const res = mockRes();
     await getCode(req, res, vi.fn());
-    expect(mockService.getCode).toHaveBeenCalledWith(7, 'python', 'library-desk');
+    expect(mockService.getCode).toHaveBeenCalledWith(7, 'python', 'library-desk', 'ro');
     expect(res.json).toHaveBeenCalledWith({ code: null, updatedAt: null });
   });
 
@@ -169,17 +170,21 @@ describe('saveCode', () => {
   const req = {
     user: { id: 7 },
     params: { language: 'python', slug: 'library-desk' },
-    body: { code: 'print(1)', writer: 'tab', seq: 2 },
+    body: { code: 'print(1)', writer: 'tab', seq: 2, lang: 'ro' },
   } as unknown as Request;
 
   it('saves the code and answers when the account’s code was saved', async () => {
     mockService.saveCode.mockResolvedValue(new Date('2026-11-30T10:00:00Z'));
     const res = mockRes();
     await saveCode(req, res, vi.fn());
-    expect(mockService.saveCode).toHaveBeenCalledWith(7, 'python', 'library-desk', 'print(1)', {
-      writer: 'tab',
-      seq: 2,
-    });
+    expect(mockService.saveCode).toHaveBeenCalledWith(
+      7,
+      'python',
+      'library-desk',
+      'ro',
+      'print(1)',
+      { writer: 'tab', seq: 2 },
+    );
     expect(res.json).toHaveBeenCalledWith({ updatedAt: '2026-11-30T10:00:00.000Z' });
   });
 

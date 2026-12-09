@@ -27,4 +27,12 @@ describe('Project code', () => {
     await agent.put(CODE).send({ code: 'there', writer: OTHER_TAB, seq: 1 }).expect(200);
     expect((await agent.get(CODE).expect(200)).body.code).toBe('there');
   });
+
+  it('keeps the Romanian page’s code apart from the English one', async () => {
+    const { agent } = await createAuthenticatedAgent();
+    await agent.put(CODE).send({ code: 'list', writer: TAB, seq: 1 }).expect(200);
+    await agent.put(CODE).send({ code: 'lista', writer: TAB, seq: 2, lang: 'ro' }).expect(200);
+    expect((await agent.get(CODE).expect(200)).body.code).toBe('list');
+    expect((await agent.get(`${CODE}?lang=ro`).expect(200)).body.code).toBe('lista');
+  });
 });

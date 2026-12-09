@@ -52,10 +52,15 @@ describe('projects.repository', () => {
   it('reads the student’s code for a project and when it was saved', async () => {
     const row = { code: 'print(1)', updatedAt: new Date('2026-11-30T10:00:00Z') };
     mockPrisma.projectCode.findUnique.mockResolvedValue(row);
-    expect(await repo.findCode(7, 'python', 'library-desk')).toEqual(row);
+    expect(await repo.findCode(7, 'python', 'library-desk', 'ro')).toEqual(row);
     expect(mockPrisma.projectCode.findUnique).toHaveBeenCalledWith({
       where: {
-        userId_language_projectSlug: { userId: 7, language: 'python', projectSlug: 'library-desk' },
+        userId_language_projectSlug_lang: {
+          userId: 7,
+          language: 'python',
+          projectSlug: 'library-desk',
+          lang: 'ro',
+        },
       },
       select: { code: true, updatedAt: true },
     });
@@ -63,17 +68,18 @@ describe('projects.repository', () => {
 
   it('answers null before the first save', async () => {
     mockPrisma.projectCode.findUnique.mockResolvedValue(null);
-    expect(await repo.findCode(7, 'python', 'library-desk')).toBeNull();
+    expect(await repo.findCode(7, 'python', 'library-desk', 'en')).toBeNull();
   });
 
   it('replaces the project’s code on a save, unless its tab saved a newer one', async () => {
     const at = new Date('2026-11-30T10:00:00Z');
     mockPrisma.$queryRaw.mockResolvedValue([{ updated_at: at }]);
     expect(
-      await repo.saveCode(7, 'python', 'library-desk', 'print(2)', { writer: 'tab', seq: 3 }),
+      await repo.saveCode(7, 'python', 'library-desk', 'ro', 'print(2)', { writer: 'tab', seq: 3 }),
     ).toBe(at);
     const [sql, ...values] = mockPrisma.$queryRaw.mock.calls[0];
-    expect(values).toEqual([7, 'python', 'library-desk', 'print(2)', 'tab', 3]);
+    expect(values).toEqual([7, 'python', 'library-desk', 'ro', 'print(2)', 'tab', 3]);
+    expect(sql.join('?')).toContain('ON CONFLICT (user_id, language, project_slug, lang)');
     expect(sql.join('?')).toContain('project_codes.seq < EXCLUDED.seq');
   });
 
@@ -82,7 +88,7 @@ describe('projects.repository', () => {
     mockPrisma.$queryRaw.mockResolvedValue([]);
     mockPrisma.projectCode.findUniqueOrThrow.mockResolvedValue({ updatedAt: at });
     expect(
-      await repo.saveCode(7, 'python', 'library-desk', 'print(1)', { writer: 'tab', seq: 1 }),
+      await repo.saveCode(7, 'python', 'library-desk', 'en', 'print(1)', { writer: 'tab', seq: 1 }),
     ).toBe(at);
   });
 });

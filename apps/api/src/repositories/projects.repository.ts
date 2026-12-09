@@ -60,15 +60,17 @@ export async function complete(
   });
 }
 
-// The student's code for a project and when it was saved, or null before
-// their first save
+// The student's code for a project in `lang` (each language has its own
+// tests, so each keeps its own) and when it was saved, or null before their
+// first save there
 export function findCode(
   userId: number,
   language: string,
   projectSlug: string,
+  lang: ProjectLang,
 ): Promise<{ code: string; updatedAt: Date } | null> {
   return prisma.projectCode.findUnique({
-    where: { userId_language_projectSlug: { userId, language, projectSlug } },
+    where: { userId_language_projectSlug_lang: { userId, language, projectSlug, lang } },
     select: { code: true, updatedAt: true },
   });
 }
@@ -86,13 +88,14 @@ export async function saveCode(
   userId: number,
   language: string,
   projectSlug: string,
+  lang: ProjectLang,
   code: string,
   { writer, seq }: CodeWriter,
 ): Promise<Date> {
   const rows = await prisma.$queryRaw<{ updated_at: Date }[]>`
-    INSERT INTO project_codes (user_id, language, project_slug, code, writer, seq, updated_at)
-    VALUES (${userId}, ${language}, ${projectSlug}, ${code}, ${writer}, ${seq}, NOW())
-    ON CONFLICT (user_id, language, project_slug) DO UPDATE
+    INSERT INTO project_codes (user_id, language, project_slug, lang, code, writer, seq, updated_at)
+    VALUES (${userId}, ${language}, ${projectSlug}, ${lang}, ${code}, ${writer}, ${seq}, NOW())
+    ON CONFLICT (user_id, language, project_slug, lang) DO UPDATE
       SET code = EXCLUDED.code, writer = EXCLUDED.writer, seq = EXCLUDED.seq, updated_at = NOW()
       WHERE project_codes.writer IS DISTINCT FROM EXCLUDED.writer
         OR project_codes.seq < EXCLUDED.seq
@@ -100,7 +103,7 @@ export async function saveCode(
   if (rows[0]) return rows[0].updated_at;
   // Dropped for a newer save of the same tab, which the account holds
   const row = await prisma.projectCode.findUniqueOrThrow({
-    where: { userId_language_projectSlug: { userId, language, projectSlug } },
+    where: { userId_language_projectSlug_lang: { userId, language, projectSlug, lang } },
     select: { updatedAt: true },
   });
   return row.updatedAt;
