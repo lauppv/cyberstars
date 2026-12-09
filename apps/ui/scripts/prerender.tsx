@@ -105,8 +105,11 @@ const source: ContentSource = {
 
 function renderBody(page: Page): string {
   if (page.view.kind !== 'landing') return renderToString(<StaticPage page={page} />);
+  // Under /ro, like the app's own router (App.tsx), so the Romanian landing
+  // links to /ro/getstarted, /ro/courses and the rest
+  const basename = page.lang === 'ro' ? '/ro' : undefined;
   return renderToString(
-    <MemoryRouter>
+    <MemoryRouter basename={basename} initialEntries={[page.path]}>
       <CurriculumProvider initialCourses={source.courses}>
         <LandingPage />
       </CurriculumProvider>
