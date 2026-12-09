@@ -115,6 +115,45 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {
       report: 'Raportul',
     },
   },
+  'python/markdown-html': {
+    title: 'Din Markdown în HTML',
+    summary:
+      'Transformă în HTML buletinul unui club, scris ca text simplu cu câteva semne: paragrafe, titluri, text îngroșat, linkuri, liste și blocuri de cod.',
+    steps: {
+      paragraphs: 'Paragrafe',
+      headings: 'Titluri',
+      inline: 'Îngroșat, cursiv și linkuri',
+      lists: 'Liste',
+      escape: 'Caractere sigure',
+      code: 'Cod',
+    },
+  },
+  'python/mini-spreadsheet': {
+    title: 'Mini tabel de calcul',
+    summary:
+      'Un mic tabel de calcul ca Excel: celule cu numere, text și formule care folosesc alte celule, zone, erori și formule care se învârt în cerc.',
+    steps: {
+      table: 'Celulele și tabelul',
+      arithmetic: 'Calcule',
+      references: 'Celule care folosesc celule',
+      ranges: 'Zone',
+      errors: 'Când ceva nu e în regulă',
+      cycles: 'În cerc',
+    },
+  },
+  'python/sudoku': {
+    title: 'Ajutor la sudoku',
+    summary:
+      'Un ajutor pentru sudoku-ul de duminică: arată careul, găsește greșelile, completează căsuțele sigure și rezolvă restul încercând cifre și luându-le înapoi.',
+    steps: {
+      grid: 'Citește și arată careul',
+      mistakes: 'Găsește greșelile',
+      candidates: 'Ce ar putea merge aici',
+      sure: 'Căsuțele sigure',
+      backtracking: 'Încearcă și ia înapoi',
+      impossible: 'Fără soluție',
+    },
+  },
 };
 
 // The language the project is shown in when the page is in `lang`: Romanian
