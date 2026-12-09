@@ -57,8 +57,8 @@ async function rightChoices(userId: number): Promise<number[]> {
   return quiz.ids.map((id, i) => quiz.orders[i].indexOf(answers.get(id)!));
 }
 
-const answer = (a: Agent, index: number, choice: number) =>
-  a.post('/api/laniakea/print/quiz/answer').send({ index, choice });
+const answer = (a: Agent, index: number, reply: number) =>
+  a.post('/api/laniakea/print/quiz/answer').send({ index, reply });
 
 describe('Laniakea', () => {
   it('stays closed until the six lessons of First steps are done', async () => {

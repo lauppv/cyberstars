@@ -30,6 +30,7 @@ function spec(word: string, n = 12) {
       options: ['right', 'w1', 'w2', 'w3'].map((o) => `${o}-${i + 1}`),
       answer: 0,
       template: `q${i + 1}`,
+      kind: null as string | null,
     })),
   };
 }
@@ -405,12 +406,21 @@ describe('startQuiz', () => {
       expect(view.questions[i].text).toBe(`Intrebarea ${n}?`);
       expect(view.questions[i].code).toBe(RO.questions[n - 1].code);
       expect(view.questions[i].output).toBe(RO.questions[n - 1].output);
-      expect(view.questions[i].options).toEqual(
-        quiz.orders[i].map((k) => EN.questions[n - 1].options[k]),
-      );
+      expect(view.questions[i]).toMatchObject({
+        form: 'choose',
+        options: quiz.orders[i].map((k) => EN.questions[n - 1].options[k]),
+      });
       expect([...quiz.orders[i]].sort()).toEqual([0, 1, 2, 3]);
     });
     expect(written).toMatchObject({ quizAt: NOW, seen: [], retryAt: null });
+    expect(quiz.forms).toEqual(Array(10).fill('choose'));
+    expect(quiz.lang).toBe('ro');
+  });
+
+  it('goes on with a test in the language it started in', async () => {
+    await service.startQuiz(4, 'print', 'ro', NOW);
+    const view = await service.startQuiz(4, 'print', 'en', new Date(NOW.getTime() + 60_000));
+    expect(view.questions[0].text).toMatch(/^Intrebarea/);
   });
 
   it('picks up a test still going on where it was', async () => {
@@ -423,11 +433,7 @@ describe('startQuiz', () => {
     expect(written).toBeNull();
     expect(row.quiz!.ids).toEqual(first.ids);
     expect(view.answers).toEqual([
-      {
-        choice: first.orders[0].indexOf(0),
-        correct: true,
-        correctChoice: first.orders[0].indexOf(0),
-      },
+      { reply: first.orders[0].indexOf(0), correct: true, right: first.orders[0].indexOf(0) },
     ]);
   });
 
@@ -478,14 +484,14 @@ describe('answerQuiz', () => {
     const miss = await service.answerQuiz(4, 'print', 1, wrong(right[1]), NOW);
 
     expect(hit).toEqual({
-      choice: right[0],
+      reply: right[0],
       correct: true,
-      correctChoice: right[0],
+      right: right[0],
       status: 'active',
       planet: null,
       leveledUp: false,
     });
-    expect(miss).toMatchObject({ correct: false, correctChoice: right[1], status: 'active' });
+    expect(miss).toMatchObject({ correct: false, right: right[1], status: 'active' });
     expect(row.quiz!.answers).toEqual([right[0], wrong(right[1])]);
     expect(row.seen).toEqual(row.quiz!.ids.slice(0, 2));
   });
@@ -496,7 +502,7 @@ describe('answerQuiz', () => {
 
     const again = await service.answerQuiz(4, 'print', 0, wrong(right[0]), NOW);
 
-    expect(again).toMatchObject({ choice: right[0], correct: true });
+    expect(again).toMatchObject({ reply: right[0], correct: true });
     expect(written).toBeNull();
     expect(counted).toHaveLength(1);
   });
@@ -581,5 +587,161 @@ describe('answerQuiz', () => {
     await expect(service.answerQuiz(4, 'print', 0, 0, NOW)).rejects.toMatchObject({
       statusCode: 404,
     });
+  });
+
+  it('refuses a reply that does not fit the question', async () => {
+    await started();
+    written = null;
+    for (const reply of ['right-1', 4, -1, 1.5]) {
+      await expect(service.answerQuiz(4, 'print', 0, reply, NOW)).rejects.toMatchObject({
+        statusCode: 400,
+      });
+    }
+    expect(written).toBeNull();
+  });
+
+  it('answers a test from before the ways of asking were kept as one of options', async () => {
+    row = planet({
+      quiz: {
+        ids: EN.questions.slice(0, 10).map((q) => q.id),
+        orders: Array(10).fill([3, 2, 1, 0]),
+        answers: [],
+      },
+      quizAt: NOW,
+    });
+    const view = await service.startQuiz(4, 'print', 'ro', NOW);
+    expect(view.questions.every((q) => q.form === 'choose')).toBe(true);
+    expect(await service.answerQuiz(4, 'print', 0, 3, NOW)).toMatchObject({
+      correct: true,
+      right: 3,
+    });
+  });
+});
+
+// A pool whose first questions can be typed or clicked as well as chosen: what
+// a program prints, the value a variable holds, the error that stops it, and
+// the line that breaks a program.
+function kinds(word: string) {
+  const base = spec(word);
+  base.questions[0] = {
+    ...base.questions[0],
+    code: 'print("Hi")',
+    options: [`${word} Hi`, 'a', 'b', 'c'],
+    kind: 'prints',
+  };
+  base.questions[1] = {
+    ...base.questions[1],
+    code: 'x = 5',
+    options: ["'5'", '5', 'a', 'b'],
+    kind: 'holds',
+  };
+  base.questions[2] = {
+    ...base.questions[2],
+    code: 'x = 1\nif x > 0\n    print(x)',
+    output: '1',
+    options: ['if x > 0', 'x = 1', 'print(x)', 'a'],
+    kind: 'wrong-line',
+  };
+  return base;
+}
+
+describe('answerQuiz in other ways', () => {
+  const EN_KINDS = kinds('Question');
+  const RO_KINDS = kinds('Intrebarea');
+
+  beforeEach(() => {
+    mockQuiz.loadQuiz.mockImplementation((_slug: string, lang: string) =>
+      lang === 'ro' ? RO_KINDS : EN_KINDS,
+    );
+  });
+
+  // A test of the pool's first three questions asked the other way, in `lang`
+  function asked(lang: 'en' | 'ro'): void {
+    row = planet({
+      quiz: {
+        ids: ['q1', 'q2', 'q3', ...EN.questions.slice(3, 10).map((q) => q.id)],
+        orders: Array(10).fill([0, 1, 2, 3]),
+        answers: [],
+        forms: ['type', 'type', 'click-line', ...Array(7).fill('choose')],
+        lang,
+      },
+      quizAt: NOW,
+    });
+  }
+
+  it('shows a typed question without its options and a line question with its code', async () => {
+    asked('en');
+    const view = await service.startQuiz(4, 'print', 'en', NOW);
+    expect(view.questions[0]).toEqual({
+      form: 'type',
+      typed: 'output',
+      text: 'Question 1?',
+      code: 'print("Hi")',
+      output: null,
+    });
+    expect(view.questions[1]).toMatchObject({ form: 'type', typed: 'value' });
+    expect(view.questions[2]).toEqual({
+      form: 'click-line',
+      text: 'Question 3?',
+      code: 'x = 1\nif x > 0\n    print(x)',
+      output: '1',
+    });
+  });
+
+  it('checks a typed answer in the language of the test', async () => {
+    asked('ro');
+    const miss = await service.answerQuiz(4, 'print', 0, 'Question Hi', NOW);
+    expect(miss).toMatchObject({ correct: false, right: 'Intrebarea Hi' });
+    asked('ro');
+    expect(await service.answerQuiz(4, 'print', 0, 'Intrebarea Hi\n', NOW)).toMatchObject({
+      correct: true,
+    });
+  });
+
+  it('takes a value in double quotes and counts no option picked', async () => {
+    asked('en');
+    await service.answerQuiz(4, 'print', 0, 'Question Hi', NOW);
+    expect(await service.answerQuiz(4, 'print', 1, '"5"', NOW)).toMatchObject({
+      correct: true,
+      right: "'5'",
+    });
+    expect(counted.map((c) => c.pick)).toEqual([null, null]);
+  });
+
+  it('checks the line clicked by its place in the code', async () => {
+    asked('en');
+    await service.answerQuiz(4, 'print', 0, 'x', NOW);
+    await service.answerQuiz(4, 'print', 1, 'x', NOW);
+    expect(await service.answerQuiz(4, 'print', 2, 1, NOW)).toMatchObject({
+      correct: true,
+      right: 1,
+    });
+    asked('en');
+    row.quiz!.answers = ['x', 'x'];
+    expect(await service.answerQuiz(4, 'print', 2, 0, NOW)).toMatchObject({
+      correct: false,
+      right: 1,
+    });
+  });
+
+  it('refuses a number for a typed answer and a line past the code', async () => {
+    asked('en');
+    await expect(service.answerQuiz(4, 'print', 0, 1, NOW)).rejects.toMatchObject({
+      statusCode: 400,
+    });
+    row.quiz!.answers = ['x', 'x'];
+    await expect(service.answerQuiz(4, 'print', 2, 3, NOW)).rejects.toMatchObject({
+      statusCode: 400,
+    });
+    await expect(service.answerQuiz(4, 'print', 2, '1', NOW)).rejects.toMatchObject({
+      statusCode: 400,
+    });
+  });
+
+  it('asks a question with its options when it can no longer be asked the way it was drawn', async () => {
+    asked('en');
+    row.quiz!.forms![3] = 'type';
+    const view = await service.startQuiz(4, 'print', 'en', NOW);
+    expect(view.questions[3].form).toBe('choose');
   });
 });

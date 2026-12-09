@@ -19,6 +19,7 @@ function quiz(over: Partial<QuizView> = {}): QuizView {
     slug: 'print',
     mode: 'conquer',
     questions: Array.from({ length: 10 }, (_, i) => ({
+      form: 'choose' as const,
       text: `Question ${i + 1}: what does \`print\` do?`,
       code: i === 0 ? 'print("5")' : null,
       output: i === 1 ? 'Ready\nGo' : null,
@@ -31,9 +32,9 @@ function quiz(over: Partial<QuizView> = {}): QuizView {
 
 function reply(over: Partial<QuizAnswerResult> = {}): QuizAnswerResult {
   return {
-    choice: 1,
+    reply: 1,
     correct: true,
-    correctChoice: 1,
+    right: 1,
     status: 'active',
     planet: null,
     leveledUp: false,
@@ -62,7 +63,7 @@ describe('QuizDialog', () => {
 
   it('shows the right answer at once, then moves on', async () => {
     service.startQuiz.mockResolvedValue(quiz());
-    service.answerQuiz.mockResolvedValue(reply({ choice: 0, correct: false, correctChoice: 1 }));
+    service.answerQuiz.mockResolvedValue(reply({ reply: 0, correct: false, right: 1 }));
     open();
     fireEvent.click(await screen.findByRole('button', { name: /a1/ }));
 
@@ -77,9 +78,7 @@ describe('QuizDialog', () => {
   });
 
   it('shows the output a question asks for under its label, the options as code', async () => {
-    service.startQuiz.mockResolvedValue(
-      quiz({ answers: [{ choice: 1, correct: true, correctChoice: 1 }] }),
-    );
+    service.startQuiz.mockResolvedValue(quiz({ answers: [{ reply: 1, correct: true, right: 1 }] }));
     open();
     expect(await screen.findByText('Question 2 of 10')).toBeInTheDocument();
     expect(screen.getByText('It prints')).toBeInTheDocument();
@@ -102,15 +101,13 @@ describe('QuizDialog', () => {
   });
 
   it('picks up a test where it was', async () => {
-    service.startQuiz.mockResolvedValue(
-      quiz({ answers: [{ choice: 1, correct: true, correctChoice: 1 }] }),
-    );
+    service.startQuiz.mockResolvedValue(quiz({ answers: [{ reply: 1, correct: true, right: 1 }] }));
     open();
     expect(await screen.findByText('Question 2 of 10')).toBeInTheDocument();
   });
 
   it('ends at the fifth wrong answer and says when to try again', async () => {
-    const wrong = { choice: 0, correct: false, correctChoice: 1 };
+    const wrong = { reply: 0, correct: false, right: 1 };
     service.startQuiz.mockResolvedValue(quiz({ answers: [wrong, wrong, wrong, wrong] }));
     const planet = testPlanet({ retryAt: new Date(NOW + 300_000).toISOString() });
     service.answerQuiz.mockResolvedValue(reply({ ...wrong, status: 'failed', planet }));
@@ -167,7 +164,7 @@ describe('QuizDialog', () => {
       'This planet is already yours for good.',
     ],
   ])('tells the outcome of %s', async (_, result, heading, words) => {
-    const right = { choice: 1, correct: true, correctChoice: 1 };
+    const right = { reply: 1, correct: true, right: 1 };
     service.startQuiz.mockResolvedValue(quiz({ answers: Array(9).fill(right) }));
     service.answerQuiz.mockResolvedValue(result);
     open();
@@ -209,7 +206,7 @@ describe('QuizDialog', () => {
 describe('QuizDialog feedback', () => {
   it('reports an answered question as the student saw it', async () => {
     service.startQuiz.mockResolvedValue(quiz());
-    service.answerQuiz.mockResolvedValue(reply({ choice: 0, correct: false, correctChoice: 1 }));
+    service.answerQuiz.mockResolvedValue(reply({ reply: 0, correct: false, right: 1 }));
     support.createTicket.mockResolvedValue({ ticketId: 4 });
     open();
     await screen.findByText('Question 1 of 10');

@@ -44,12 +44,22 @@ describe('laniakea controller', () => {
     ]);
   });
 
-  it('answers a question', async () => {
+  it('answers a question with an option, a line or a text', async () => {
     mockService.answerQuiz.mockResolvedValue({ correct: true });
     const r = res();
-    await answerQuiz(req({ slug: 'print' }, { index: 2, choice: 1 }), r, vi.fn());
-    expect(mockService.answerQuiz).toHaveBeenCalledWith(7, 'print', 2, 1);
+    await answerQuiz(req({ slug: 'print' }, { index: 2, reply: 1 }), r, vi.fn());
+    await answerQuiz(req({ slug: 'print' }, { index: 3, reply: 'Hi' }), res(), vi.fn());
+    expect(mockService.answerQuiz.mock.calls).toEqual([
+      [7, 'print', 2, 1],
+      [7, 'print', 3, 'Hi'],
+    ]);
     expect(r.json).toHaveBeenCalledWith({ correct: true });
+  });
+
+  it('takes the option a page from before sends as its choice', async () => {
+    mockService.answerQuiz.mockResolvedValue({ correct: true });
+    await answerQuiz(req({ slug: 'print' }, { index: 2, choice: 1 }), res(), vi.fn());
+    expect(mockService.answerQuiz).toHaveBeenCalledWith(7, 'print', 2, 1);
   });
 
   it('marks the recaps seen with no body back', async () => {
@@ -70,7 +80,7 @@ describe('laniakea controller', () => {
     const next = vi.fn();
     await getState(req(), res(), next);
     await startQuiz(req({ slug: 'print' }), res(), next);
-    await answerQuiz(req({ slug: 'print' }, { index: 0, choice: 0 }), res(), next);
+    await answerQuiz(req({ slug: 'print' }, { index: 0, reply: 0 }), res(), next);
     await markSeen(req(), res(), next);
     expect(next.mock.calls).toEqual([[boom], [boom], [boom], [boom]]);
   });
