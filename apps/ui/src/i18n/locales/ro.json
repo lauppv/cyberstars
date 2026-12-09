@@ -666,6 +666,8 @@
     "next": "Următorul",
     "checksFailed": "Pașii bifați nu s-au putut încărca.",
     "textFailed": "Proiectul nu s-a putut încărca.",
+    "startedInOther": "Ai început proiectul în engleză, așa că se deschide în engleză, cu ce ai lucrat.",
+    "startHere": "Începe-l în română",
     "saveFailed": "Bifa nu s-a putut salva. Încearcă din nou.",
     "confirmReset": "Golești editorul? Codul tău pentru acest proiect se va pierde.",
     "confirmTerminalReset": "O iei de la capăt cu fișierele de început ale proiectului? Fișierele și comenzile tale de până acum se vor pierde.",

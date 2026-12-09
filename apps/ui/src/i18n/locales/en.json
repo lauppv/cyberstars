@@ -594,6 +594,8 @@
     "next": "Next",
     "checksFailed": "Your ticked steps couldn't load.",
     "textFailed": "This project couldn't load.",
+    "startedInOther": "You started this project in Romanian, so it opens in Romanian, with your work.",
+    "startHere": "Start it in English",
     "saveFailed": "That tick couldn't be saved. Try again.",
     "confirmReset": "Clear the editor? Your code for this project will be lost.",
     "confirmTerminalReset": "Start over with the project's first files? Your files and commands so far will be lost.",

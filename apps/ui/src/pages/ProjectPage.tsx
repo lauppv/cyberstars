@@ -2,6 +2,7 @@ import {
   useCallback,
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
@@ -34,7 +35,7 @@ import { useGamification } from '../hooks/useGamification';
 import { AchievementToast } from '../components/gamification/AchievementToast';
 import { useResizeSplit } from '../hooks/useResizeSplit';
 import { useTerminalSession } from '../hooks/useTerminalSession';
-import { useProjectCode } from '../hooks/useProjectCode';
+import { hasDeviceCode, useProjectCode } from '../hooks/useProjectCode';
 import { courseLabel, courseMeta } from '../constants/courses';
 import { canAccessFeature } from '@cyberstars/shared/features';
 import {
@@ -44,7 +45,7 @@ import {
   splitProjectText,
   type Project,
 } from '@cyberstars/shared/projects';
-import { localizeProject, projectLang } from '@cyberstars/shared/projects-ro';
+import { localizeProject, projectLang, type ProjectLang } from '@cyberstars/shared/projects-ro';
 import type { RunTestsResponse } from '@cyberstars/shared/tests';
 import type { TerminalTestResult } from '@cyberstars/shared/terminal';
 import * as projectsService from '../services/projectsService';
@@ -222,24 +223,91 @@ export function ProjectPage() {
     return <NotFoundPage />;
   }
   // Another project starts with its own text, code and tabs
-  return <ProjectView key={`${project.language}/${project.slug}`} project={project} />;
+  return <ProjectLangGate key={`${project.language}/${project.slug}`} project={project} />;
 }
 
-function ProjectView({ project }: { project: Project }) {
-  const { t, i18n } = useTranslation();
+// The language a project opens in: the site's, once the project has it,
+// unless all the student's work on it is in the other one (code written for
+// the other language's tests, or a Linux project's files), where it opens
+// with that work until they start it in the site's language too. The work in
+// either language stays kept, apart.
+function ProjectLangGate({ project }: { project: Project }) {
+  const { i18n } = useTranslation();
+  const { user, isLoading } = useAuth();
+  const userId = user?.id ?? null;
+  const siteLang = projectLang(project, i18n.language);
+  const other: ProjectLang | null =
+    projectLang(project, 'ro') === 'ro' ? (siteLang === 'ro' ? 'en' : 'ro') : null;
+  // The languages the signed-in student's account has work in, null on a
+  // failed read, which leaves this device's to tell
+  const [account, setAccount] = useState<{ userId: number; langs: ProjectLang[] | null } | null>(
+    null,
+  );
+  // Started in the site's language on this visit, by the student's choice
+  const [chosen, setChosen] = useState<ProjectLang | null>(null);
+
+  useEffect(() => {
+    if (userId === null || other === null) return;
+    let live = true;
+    projectsService
+      .getWorkLangs(project.language, project.slug)
+      .then(({ langs }) => live && setAccount({ userId, langs }))
+      .catch(() => live && setAccount({ userId, langs: null }));
+    return () => {
+      live = false;
+    };
+  }, [project, userId, other]);
+
+  const known = !isLoading && (userId === null || other === null || account?.userId === userId);
+  const accountLangs = account?.userId === userId ? account.langs : null;
+  // Decided once per language, student and answer, so typing or clearing the
+  // editor never moves the page to the other language
+  const decided = useMemo(() => {
+    if (!known) return null;
+    if (other === null || chosen === siteLang) return siteLang;
+    const has = (l: ProjectLang) =>
+      (accountLangs?.includes(l) ?? false) ||
+      (project.language !== 'linux' && hasDeviceCode(project, l, userId));
+    return !has(siteLang) && has(other) ? other : siteLang;
+  }, [known, other, chosen, siteLang, accountLangs, project, userId]);
+  // While another student's answer is on its way, the page stays as it was
+  const [last, setLast] = useState<ProjectLang | null>(null);
+  if (decided !== null && decided !== last) setLast(decided);
+  const lang = decided ?? last;
+
+  if (lang === null) return <LoadingSpinner />;
+  return (
+    <ProjectView
+      key={lang}
+      project={project}
+      lang={lang}
+      startHere={lang !== siteLang ? () => setChosen(siteLang) : undefined}
+    />
+  );
+}
+
+// `lang` is the language the project is shown in: its text, the steps'
+// titles, the tests Run Tests runs and the code or files kept all go by it.
+// `startHere` starts it in the site's language, when it opened in the other
+// one for the student's work there.
+function ProjectView({
+  project,
+  lang,
+  startHere,
+}: {
+  project: Project;
+  lang: ProjectLang;
+  startHere?: () => void;
+}) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
-  // The language the project is shown in: Romanian once it has it. Its text
-  // keeps the language it came in, so the steps' titles, their sections and
-  // the tests Run Tests runs change together when the site's language does;
-  // the code, kept by project, stays as it is.
-  const lang = projectLang(project, i18n.language);
   const [loaded, setLoaded] = useState<{ lang: 'en' | 'ro'; text: string } | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [activeTab, setActiveTab] = useState<'project' | 'workspace'>('project');
   const { user } = useAuth();
   const tutor = useTutor();
-  const projectCode = useProjectCode(project, user?.id ?? null);
+  const projectCode = useProjectCode(project, user?.id ?? null, lang);
   const { code } = projectCode;
   const { notifyRunComplete } = useGuestSignupPrompt();
   const gamification = useGamification();
@@ -404,6 +472,19 @@ function ProjectView({ project }: { project: Project }) {
                   difficulty={project.difficulty}
                   difficultyLabel={t(`algoList.filters.${project.difficulty}`)}
                 />
+
+                {startHere && (
+                  <p className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[var(--text2)]">
+                    {t('projects.startedInOther')}
+                    <button
+                      type="button"
+                      onClick={startHere}
+                      className="font-semibold text-[var(--accent)] hover:underline"
+                    >
+                      {t('projects.startHere')}
+                    </button>
+                  </p>
+                )}
 
                 {failed ? (
                   <LoadError text={t('projects.textFailed')} onRetry={retry} />
