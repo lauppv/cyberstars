@@ -1,5 +1,10 @@
 import { api } from './apiClient';
-import type { LaniakeaState, QuizAnswerResult, QuizView } from '@cyberstars/shared/laniakea';
+import type {
+  LaniakeaState,
+  QuizAnswerResult,
+  QuizReply,
+  QuizView,
+} from '@cyberstars/shared/laniakea';
 
 export function getLaniakea() {
   return api.get<LaniakeaState>('/api/laniakea');
@@ -10,8 +15,9 @@ export function startQuiz(slug: string, lang: 'en' | 'ro') {
   return api.post<QuizView>(`/api/laniakea/${slug}/quiz`, { lang });
 }
 
-export function answerQuiz(slug: string, index: number, choice: number) {
-  return api.post<QuizAnswerResult>(`/api/laniakea/${slug}/quiz/answer`, { index, choice });
+// `reply` is the option's or the code line's place as shown, or the text typed.
+export function answerQuiz(slug: string, index: number, reply: QuizReply) {
+  return api.post<QuizAnswerResult>(`/api/laniakea/${slug}/quiz/answer`, { index, reply });
 }
 
 // The game is open: the recaps on its board need no count on the sidebar.

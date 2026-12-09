@@ -224,18 +224,19 @@ describe('LaniakeaPage', () => {
       slug: 'lists',
       mode: 'recap',
       questions: Array.from({ length: 10 }, () => ({
+        form: 'choose',
         text: 'Q?',
         code: null,
         output: null,
         options: ['a', 'b', 'c', 'd'],
       })),
-      answers: Array(9).fill({ choice: 0, correct: true, correctChoice: 0 }),
+      answers: Array(9).fill({ reply: 0, correct: true, right: 0 }),
     });
     const kept = testPlanet({ slug: 'lists', level: 8 });
     h.answerQuiz.mockResolvedValue({
-      choice: 0,
+      reply: 0,
       correct: true,
-      correctChoice: 0,
+      right: 0,
       status: 'passed',
       planet: kept,
       leveledUp: true,

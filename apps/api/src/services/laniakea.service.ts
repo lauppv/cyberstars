@@ -14,7 +14,10 @@ import {
   type LaniakeaState,
   type QuizAnswer,
   type QuizAnswerResult,
+  type QuizForm,
   type QuizMode,
+  type QuizQuestion,
+  type QuizReply,
   type QuizView,
 } from '@cyberstars/shared/laniakea';
 import { AppError } from '@cyberstars-framework/server-kit/errors';
@@ -23,6 +26,14 @@ import * as laniakeaRepo from '../repositories/laniakea.repository.js';
 import type { PlanetRow, StoredQuiz } from '../repositories/laniakea.repository.js';
 import { config } from '../config/index.js';
 import { loadQuiz, quizSlugs, type PoolQuestion, type QuizSpec } from './laniakea-quiz.js';
+import {
+  assignForms,
+  formsOf,
+  lineOf,
+  spreadForms,
+  typedAnswer,
+  typedRight,
+} from './laniakea-forms.js';
 
 // The game's planets in their lessons' order, each with the lessons it covers:
 // First steps, whose lessons open the game, then one for each lesson.
@@ -170,14 +181,52 @@ function questionOf(spec: QuizSpec, id: string) {
   return spec.questions.find((q) => q.id === id);
 }
 
-function answerOf(quiz: StoredQuiz, index: number, choice: number, spec: QuizSpec): QuizAnswer {
-  const right = questionOf(spec, quiz.ids[index])!.answer;
-  const correctChoice = quiz.orders[index].indexOf(right);
-  return { choice, correct: choice === correctChoice, correctChoice };
+// How the test asks its question at `index`, `q` as the student reads it: the
+// way it was drawn with, unless the question can no longer be asked so.
+function formAt(quiz: StoredQuiz, index: number, q: PoolQuestion): QuizForm {
+  const form = quiz.forms?.[index] ?? 'choose';
+  return formsOf(q).includes(form) ? form : 'choose';
 }
 
-// The test as the student sees it: each question in the page's language with
-// its options shuffled as drawn, and the answers so far.
+// The question at `index` in the language the test is read in.
+function shownAt(quiz: StoredQuiz, index: number, spec: QuizSpec, shown: QuizSpec) {
+  return questionOf(shown, quiz.ids[index]) ?? questionOf(spec, quiz.ids[index])!;
+}
+
+// The right reply to the test's question at `index`, given as `reply` is, and
+// whether `reply` is it.
+function answerOf(
+  quiz: StoredQuiz,
+  index: number,
+  reply: QuizReply,
+  spec: QuizSpec,
+  shown: QuizSpec,
+): QuizAnswer {
+  const q = shownAt(quiz, index, spec, shown);
+  const form = formAt(quiz, index, q);
+  const rightText = q.options[q.answer];
+  if (form === 'type') {
+    const correct = typeof reply === 'string' && typedRight(typedAnswer(q)!, reply, rightText);
+    return { reply, correct, right: rightText };
+  }
+  const right =
+    form === 'click-line'
+      ? lineOf(q.code!, rightText)
+      : quiz.orders[index].indexOf(questionOf(spec, quiz.ids[index])!.answer);
+  return { reply, correct: reply === right, right };
+}
+
+// A reply that fits the question at `index`: an option's place, a line's
+// place in the code, or a text.
+function fits(quiz: StoredQuiz, index: number, reply: QuizReply, q: PoolQuestion): boolean {
+  const form = formAt(quiz, index, q);
+  if (form === 'type') return typeof reply === 'string';
+  const count = form === 'click-line' ? q.code!.split('\n').length : q.options.length;
+  return typeof reply === 'number' && Number.isInteger(reply) && reply >= 0 && reply < count;
+}
+
+// The test as the student sees it: each question in the test's language, asked
+// as drawn, its options shuffled as drawn, and the answers so far.
 function quizView(
   slug: string,
   mode: QuizMode,
@@ -188,16 +237,15 @@ function quizView(
   return {
     slug,
     mode,
-    questions: quiz.ids.map((id, i) => {
-      const q = questionOf(shown, id) ?? questionOf(spec, id)!;
-      return {
-        text: q.text,
-        code: q.code,
-        output: q.output,
-        options: quiz.orders[i].map((k) => q.options[k]),
-      };
+    questions: quiz.ids.map((_, i): QuizQuestion => {
+      const q = shownAt(quiz, i, spec, shown);
+      const base = { text: q.text, code: q.code, output: q.output };
+      const form = formAt(quiz, i, q);
+      if (form === 'type') return { ...base, form, typed: typedAnswer(q)! };
+      if (form === 'click-line') return { ...base, form };
+      return { ...base, form, options: quiz.orders[i].map((k) => q.options[k]) };
     }),
-    answers: quiz.answers.map((choice, i) => answerOf(quiz, i, choice, spec)),
+    answers: quiz.answers.map((reply, i) => answerOf(quiz, i, reply, spec, shown)),
   };
 }
 
@@ -272,21 +320,35 @@ export async function startQuiz(
   if (!unlocked(done)) throw new AppError(403, 'Laniakea is still locked');
   if (!lessonsDone(slug, done)) throw new AppError(403, 'Finish this lesson to reach its planet');
   const spec = questionsFor(slug);
-  const shown = loadQuiz(slug, lang) ?? spec;
   const day = dayMs();
 
   return laniakeaRepo.withPlanet(userId, LANIAKEA_COURSE, slug, (row) => {
     const mode = quizMode(row.level, row.passedAt, now, day);
     const live = liveQuiz(row, spec, now);
-    if (live) return { change: null, result: quizView(slug, mode, live, spec, shown) };
+    // A test goes on in the language it started in, since a typed answer is
+    // checked in it
+    if (live) {
+      const shown = loadQuiz(slug, live.lang ?? lang) ?? spec;
+      return { change: null, result: quizView(slug, mode, live, spec, shown) };
+    }
     if (row.retryAt && row.retryAt > now) {
       throw new AppError(409, 'This planet opens for another try soon');
     }
+    const shown = loadQuiz(slug, lang) ?? spec;
     const drawn = drawQuestions(spec.questions, row.seen, QUIZ_LENGTH);
+    const ways = drawn.ids.map((id) => {
+      const q = questionOf(spec, id)!;
+      return formsOf(q, questionOf(shown, id) ?? q);
+    });
+    const forms = assignForms(ways);
+    const order = spreadForms(forms);
+    const ids = order.map((i) => drawn.ids[i]);
     const quiz: StoredQuiz = {
-      ids: drawn.ids,
-      orders: drawn.ids.map((id) => shuffle(questionOf(spec, id)!.options.map((_, k) => k))),
+      ids,
+      orders: ids.map((id) => shuffle(questionOf(spec, id)!.options.map((_, k) => k))),
       answers: [],
+      forms: order.map((i) => forms[i]),
+      lang,
     };
     return {
       change: { quiz, quizAt: now, seen: drawn.seen, retryAt: null },
@@ -304,7 +366,7 @@ export async function answerQuiz(
   userId: number,
   slug: string,
   index: number,
-  choice: number,
+  reply: QuizReply,
   now = new Date(),
 ): Promise<QuizAnswerResult> {
   const spec = questionsFor(slug);
@@ -313,24 +375,28 @@ export async function answerQuiz(
   return laniakeaRepo.withPlanet<QuizAnswerResult>(userId, LANIAKEA_COURSE, slug, (row) => {
     const quiz = liveQuiz(row, spec, now);
     if (!quiz) throw new AppError(404, 'This test is over');
+    const shown = loadQuiz(slug, quiz.lang ?? 'en') ?? spec;
     if (index < quiz.answers.length) {
-      const again = answerOf(quiz, index, quiz.answers[index], spec);
+      const again = answerOf(quiz, index, quiz.answers[index], spec, shown);
       return {
         change: null,
         result: { ...again, status: 'active', planet: null, leveledUp: false },
       };
     }
     if (index !== quiz.answers.length) throw new AppError(409, 'Answer the questions in order');
+    const q = shownAt(quiz, index, spec, shown);
+    if (!fits(quiz, index, reply, q))
+      throw new AppError(400, "This answer doesn't fit the question");
 
-    const answers = [...quiz.answers, choice];
-    const answer = answerOf(quiz, index, choice, spec);
-    const wrong = answers.filter((c, i) => !answerOf(quiz, i, c, spec).correct).length;
+    const answers = [...quiz.answers, reply];
+    const answer = answerOf(quiz, index, reply, spec, shown);
+    const wrong = answers.filter((r, i) => !answerOf(quiz, i, r, spec, shown).correct).length;
     const seen = row.seen.includes(quiz.ids[index]) ? row.seen : [...row.seen, quiz.ids[index]];
     const ended = { quiz: null, quizAt: null, seen };
     // Counted once, here, since an answer sent again comes back above.
     const counted = {
       questionId: quiz.ids[index],
-      pick: quiz.orders[index][choice],
+      pick: formAt(quiz, index, q) === 'choose' ? quiz.orders[index][reply as number] : null,
       correct: answer.correct,
     };
 

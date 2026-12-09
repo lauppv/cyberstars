@@ -36,6 +36,15 @@ export const QUIZ_OPTIONS = 4;
 // it, 30 of 100, and every test of a round can keep the limit.
 export const QUIZ_SAME_TEXT = 3;
 
+// The ways a question can be asked: picking one of its four options, typing
+// the answer, or clicking the line of the code the question asks for. A test
+// mixes them, as far as its questions allow.
+export type QuizForm = 'choose' | 'type' | 'click-line';
+
+// What a typed answer is: what the code prints, the value a variable holds at
+// the end, or the name of the error that stops the code.
+export type TypedAnswer = 'output' | 'value' | 'error';
+
 // A failed test opens the next try this much later. A test left untouched this
 // long is dropped, so it never holds the planet.
 export const QUIZ_RETRY_MS = 5 * 60 * 1000;
@@ -92,22 +101,32 @@ export interface LaniakeaState {
 // practice, which changes nothing.
 export type QuizMode = 'conquer' | 'recap' | 'practice';
 
-interface QuizQuestion {
+interface QuizQuestionBase {
   text: string;
   // A snippet the question is about, shown as code.
   code: string | null;
   // What a program prints, shown under the code: the output the student has to
   // get with a line, a value or a whole program.
   output: string | null;
-  // In the order shown, which is shuffled for each test.
-  options: string[];
 }
 
+// A question as the test asks it: with its options, in the order shown, which
+// is shuffled for each test; to be answered by typing; or by clicking a line of
+// its code.
+export type QuizQuestion =
+  | (QuizQuestionBase & { form: 'choose'; options: string[] })
+  | (QuizQuestionBase & { form: 'type'; typed: TypedAnswer })
+  | (QuizQuestionBase & { form: 'click-line' });
+
+// What the student gives for a question: the place of the option or of the
+// code's line picked, as shown, or the text typed.
+export type QuizReply = number | string;
+
 export interface QuizAnswer {
-  // Positions in the options as shown.
-  choice: number;
+  reply: QuizReply;
   correct: boolean;
-  correctChoice: number;
+  // The right one, given the same way.
+  right: QuizReply;
 }
 
 export interface QuizView {

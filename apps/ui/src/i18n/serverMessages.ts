@@ -173,6 +173,8 @@ const RO: Record<string, string> = {
   'This planet opens for another try soon': 'Planeta se deschide curând pentru o nouă încercare',
   'This test is over': 'Testul s-a încheiat',
   'Answer the questions in order': 'Răspunde la întrebări în ordine',
+  "This answer doesn't fit the question": 'Răspunsul nu se potrivește cu întrebarea',
+  'An answer needs a reply': 'Răspunsul lipsește',
   'Invalid session ID': 'Sesiune invalidă',
   'Session not found': 'Sesiunea nu există',
   'Command too long': 'Comanda e prea lungă',

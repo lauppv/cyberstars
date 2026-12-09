@@ -30,10 +30,12 @@ export interface QuizQuestionSpec {
   answer: number;
 }
 
-// A question of a lesson's pool: as its file holds it, and the template that
-// made it, or its own id when it was written by hand.
+// A question of a lesson's pool: as its file holds it, the template that made
+// it, or its own id when it was written by hand, and that template's kind
+// (laniakea-templates.ts), null for one written by hand.
 export interface PoolQuestion extends QuizQuestionSpec {
   template: string;
+  kind: string | null;
 }
 
 export interface QuizSpec {
@@ -62,10 +64,22 @@ function questionsIn(raw: unknown): Record<string, unknown>[] {
 // (madeId in laniakea-templates.ts).
 const templateOf = (madeId: string) => madeId.replace(/-[^-]*$/, '');
 
+// The kind of each of a quiz file's templates, by id.
+function templateKinds(raw: unknown): Map<string, string> {
+  const list = (raw as { templates?: unknown } | null)?.templates;
+  const kinds = new Map<string, string>();
+  if (!Array.isArray(list)) return kinds;
+  for (const t of list as { id?: unknown; kind?: unknown }[]) {
+    if (typeof t?.id === 'string' && typeof t.kind === 'string') kinds.set(t.id, t.kind);
+  }
+  return kinds;
+}
+
 // Reads a lesson's pool from its files' contents, the quiz file and the made
 // questions, or throws saying what is wrong with it.
 export function parseQuiz(quiz: unknown, made: unknown = {}): QuizSpec {
   const hand = questionsIn(quiz);
+  const kinds = templateKinds(quiz);
   const list = [...hand, ...questionsIn(made)];
   if (list.length < QUIZ_LENGTH) {
     throw new Error(`${list.length} questions, a test needs ${QUIZ_LENGTH}`);
@@ -101,6 +115,7 @@ export function parseQuiz(quiz: unknown, made: unknown = {}): QuizSpec {
       options: options as string[],
       answer: q.answer as number,
       template: i < hand.length ? q.id : templateOf(q.id),
+      kind: i < hand.length ? null : (kinds.get(templateOf(q.id)) ?? null),
     };
   });
   return { questions };

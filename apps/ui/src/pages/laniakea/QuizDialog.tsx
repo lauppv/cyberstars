@@ -7,30 +7,41 @@ import {
   QUIZ_OUT,
   type QuizAnswer,
   type QuizAnswerResult,
+  type QuizQuestion,
+  type QuizReply,
   type QuizView,
 } from '@cyberstars/shared/laniakea';
 import * as laniakeaService from '../../services/laniakeaService';
 import { formatWait } from './waitText';
 import { withCode } from './codeText';
 import { SendFeedback } from '../../components/support/SendFeedback';
+import { TypedAnswer } from './TypedAnswer';
+import { LineAnswer } from './LineAnswer';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
 type Phase = 'loading' | 'failed' | 'asking' | 'done';
 
 // The question as the student saw it, for a report about it
-function asShown(question: QuizView['questions'][number], answer: QuizAnswer): string {
-  return [
-    question.text,
-    question.code,
-    question.output && `Output:\n${question.output}`,
-    ...question.options.map(
-      (o, i) =>
-        `${LETTERS[i]}. ${o}${i === answer.correctChoice ? ' (right)' : ''}${i === answer.choice && !answer.correct ? ' (picked)' : ''}`,
-    ),
-  ]
-    .filter(Boolean)
-    .join('\n');
+function asShown(question: QuizQuestion, answer: QuizAnswer): string {
+  const lines = [question.text, question.code, question.output && `Output:\n${question.output}`];
+  if (question.form === 'type') {
+    lines.push(`Typed: ${answer.reply}`, `Right: ${answer.right}`);
+  }
+  if (question.form === 'click-line') {
+    lines.push(
+      `Clicked line ${Number(answer.reply) + 1}, the right one is ${Number(answer.right) + 1}`,
+    );
+  }
+  if (question.form === 'choose') {
+    lines.push(
+      ...question.options.map(
+        (o, i) =>
+          `${LETTERS[i]}. ${o}${i === answer.right ? ' (right)' : ''}${i === answer.reply && !answer.correct ? ' (picked)' : ''}`,
+      ),
+    );
+  }
+  return lines.filter(Boolean).join('\n');
 }
 
 // A test on a planet: one question at a time, the right answer shown as soon
@@ -76,24 +87,26 @@ export function QuizDialog({
   }, [slug, lang]);
 
   useEffect(open, [open]);
-  useEffect(() => card.current?.focus(), [phase, shown]);
+  // The field of a question to type takes the keys at once; otherwise the card
+  // does, for the options' keys and Enter
+  useEffect(() => {
+    const field = card.current?.querySelector<HTMLElement>('.lnk-typed-field:not(:disabled)');
+    (field ?? card.current)?.focus();
+  }, [phase, shown, answers.length]);
 
   const answered = answers[shown];
   const wrong = answers.filter((a) => !a.correct).length;
   const right = answers.length - wrong;
   const over = result !== null && result.status !== 'active';
 
-  const choose = (choice: number) => {
+  const reply = (given: QuizReply) => {
     if (!view || answered || pending) return;
     setPending(true);
     setError('');
     laniakeaService
-      .answerQuiz(slug, shown, choice)
+      .answerQuiz(slug, shown, given)
       .then((r) => {
-        setAnswers((list) => [
-          ...list,
-          { choice: r.choice, correct: r.correct, correctChoice: r.correctChoice },
-        ]);
+        setAnswers((list) => [...list, { reply: r.reply, correct: r.correct, right: r.right }]);
         setResult(r);
       })
       .catch((err: Error) => setError(err.message))
@@ -117,10 +130,14 @@ export function QuizDialog({
       if (e.key === 'Enter' && phase === 'done') close();
       return;
     }
+    if (answered) {
+      if (e.key === 'Enter') next();
+      return;
+    }
+    if (question?.form !== 'choose') return;
     const pick =
       '1234'.indexOf(e.key) >= 0 ? '1234'.indexOf(e.key) : 'abcd'.indexOf(e.key.toLowerCase());
-    if (pick >= 0 && !answered) choose(pick);
-    else if (e.key === 'Enter' && answered) next();
+    if (pick >= 0) reply(pick);
   };
 
   const question = view?.questions[shown];
@@ -128,7 +145,7 @@ export function QuizDialog({
   // whose options are programs shows every option in the code font, so they all
   // read alike
   const codeOptions =
-    !!question &&
+    question?.form === 'choose' &&
     (question.code !== null ||
       question.output !== null ||
       question.options.some((o) => o.includes('\n')));
@@ -215,38 +232,59 @@ export function QuizDialog({
               </span>
             </div>
             <p className="lnk-question">{withCode(question.text)}</p>
-            {question.code && <pre className="lnk-code">{question.code}</pre>}
+            {question.form === 'click-line' && question.code ? (
+              <LineAnswer
+                key={shown}
+                code={question.code}
+                answer={answered}
+                pending={pending}
+                onReply={reply}
+              />
+            ) : (
+              question.code && <pre className="lnk-code">{question.code}</pre>
+            )}
             {question.output && (
               <>
                 <div className="lnk-label mb-1">{t('laniakea.quiz.output')}</div>
                 <pre className="lnk-code">{question.output}</pre>
               </>
             )}
-            <ul className="lnk-options">
-              {question.options.map((option, i) => {
-                const state = !answered
-                  ? ''
-                  : i === answered.correctChoice
-                    ? 'lnk-right'
-                    : i === answered.choice
-                      ? 'lnk-wrong'
-                      : '';
-                return (
-                  <li key={i}>
-                    <button
-                      type="button"
-                      className={`lnk-option ${state} ${codeOptions ? 'lnk-is-code' : ''}`}
-                      disabled={!!answered || pending}
-                      aria-pressed={answered ? answered.choice === i : undefined}
-                      onClick={() => choose(i)}
-                    >
-                      <span className="lnk-letter">{LETTERS[i]}</span>
-                      <span className="lnk-text">{withCode(option)}</span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+            {question.form === 'choose' && (
+              <ul className="lnk-options">
+                {question.options.map((option, i) => {
+                  const state = !answered
+                    ? ''
+                    : i === answered.right
+                      ? 'lnk-right'
+                      : i === answered.reply
+                        ? 'lnk-wrong'
+                        : '';
+                  return (
+                    <li key={i}>
+                      <button
+                        type="button"
+                        className={`lnk-option ${state} ${codeOptions ? 'lnk-is-code' : ''}`}
+                        disabled={!!answered || pending}
+                        aria-pressed={answered ? answered.reply === i : undefined}
+                        onClick={() => reply(i)}
+                      >
+                        <span className="lnk-letter">{LETTERS[i]}</span>
+                        <span className="lnk-text">{withCode(option)}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            {question.form === 'type' && (
+              <TypedAnswer
+                key={shown}
+                typed={question.typed}
+                answer={answered}
+                pending={pending}
+                onReply={reply}
+              />
+            )}
             {error && (
               <p role="alert" className="m-0 mb-3 text-[13px]" style={{ color: '#ff6b8a' }}>
                 {error}

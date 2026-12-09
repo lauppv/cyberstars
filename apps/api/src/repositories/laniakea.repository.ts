@@ -1,14 +1,19 @@
 import { Prisma } from '@prisma/client';
-import { QUIZ_OPTIONS } from '@cyberstars/shared/laniakea';
+import { QUIZ_OPTIONS, type QuizForm, type QuizReply } from '@cyberstars/shared/laniakea';
 import { prisma } from '../config/db.js';
 
 // The test going on, as kept on the planet: its questions by id, each one's
-// options in the order shown (positions in the file's list), and the answers
-// so far as positions in that shown order.
+// options in the order shown (positions in the file's list), how each is asked,
+// the replies so far (an option or a line as its position shown, or the text
+// typed) and the language the student reads it in. A test from before the ways
+// of asking and the language were kept has neither: every question chosen from
+// its options, in English.
 export interface StoredQuiz {
   ids: string[];
   orders: number[][];
-  answers: number[];
+  answers: QuizReply[];
+  forms?: QuizForm[];
+  lang?: 'en' | 'ro';
 }
 
 export interface PlanetRow {
@@ -24,10 +29,11 @@ export interface PlanetRow {
 export type PlanetChange = Partial<Omit<PlanetRow, 'lessonSlug'>>;
 
 // One new answer to a question of the planet, counted without who gave it:
-// `pick` is the option's place in the question's file.
+// `pick` is the option's place in the question's file, null when the question
+// wasn't asked with its options.
 export interface CountedAnswer {
   questionId: string;
-  pick: number;
+  pick: number | null;
   correct: boolean;
 }
 
@@ -119,6 +125,15 @@ async function countAnswer(
   { questionId, pick, correct }: CountedAnswer,
 ): Promise<void> {
   const picks = Array.from({ length: QUIZ_OPTIONS }, (_, k) => (k === pick ? 1 : 0));
+  if (pick === null) {
+    await tx.$executeRaw`
+      INSERT INTO laniakea_question_stats (course_key, lesson_slug, question_id, answered, wrong, picks)
+      VALUES (${courseKey}, ${lessonSlug}, ${questionId}, 1, ${correct ? 0 : 1}, ${picks}::int[])
+      ON CONFLICT (course_key, lesson_slug, question_id) DO UPDATE SET
+        answered = laniakea_question_stats.answered + 1,
+        wrong = laniakea_question_stats.wrong + EXCLUDED.wrong`;
+    return;
+  }
   const at = pick + 1;
   await tx.$executeRaw`
     INSERT INTO laniakea_question_stats (course_key, lesson_slug, question_id, answered, wrong, picks)

@@ -1195,6 +1195,16 @@
       "output": "It prints",
       "right": "Right",
       "wrong": "Wrong",
+      "typed": {
+        "output": "Type what it prints",
+        "value": "Type the value as Python shows it (a text goes in quotes)",
+        "error": "Type the error's name"
+      },
+      "typedLines": "Shift+Enter starts a new line.",
+      "check": "Check",
+      "rightAnswer": "The right answer",
+      "clickLine": "Click the line in the code",
+      "lineLabel": "Line {{n}}: {{line}}",
       "next": "Next question",
       "result": "See the result",
       "close": "Back to the ship",

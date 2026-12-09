@@ -19,6 +19,7 @@ function quiz(over: Partial<QuizView> = {}): QuizView {
     slug: 'print',
     mode: 'conquer',
     questions: Array.from({ length: 10 }, (_, i) => ({
+      form: 'choose' as const,
       text: `Question ${i + 1}: what does \`print\` do?`,
       code: i === 0 ? 'print("5")' : null,
       output: i === 1 ? 'Ready\nGo' : null,
@@ -31,9 +32,9 @@ function quiz(over: Partial<QuizView> = {}): QuizView {
 
 function reply(over: Partial<QuizAnswerResult> = {}): QuizAnswerResult {
   return {
-    choice: 1,
+    reply: 1,
     correct: true,
-    correctChoice: 1,
+    right: 1,
     status: 'active',
     planet: null,
     leveledUp: false,
@@ -62,7 +63,7 @@ describe('QuizDialog', () => {
 
   it('shows the right answer at once, then moves on', async () => {
     service.startQuiz.mockResolvedValue(quiz());
-    service.answerQuiz.mockResolvedValue(reply({ choice: 0, correct: false, correctChoice: 1 }));
+    service.answerQuiz.mockResolvedValue(reply({ reply: 0, correct: false, right: 1 }));
     open();
     fireEvent.click(await screen.findByRole('button', { name: /a1/ }));
 
@@ -77,9 +78,7 @@ describe('QuizDialog', () => {
   });
 
   it('shows the output a question asks for under its label, the options as code', async () => {
-    service.startQuiz.mockResolvedValue(
-      quiz({ answers: [{ choice: 1, correct: true, correctChoice: 1 }] }),
-    );
+    service.startQuiz.mockResolvedValue(quiz({ answers: [{ reply: 1, correct: true, right: 1 }] }));
     open();
     expect(await screen.findByText('Question 2 of 10')).toBeInTheDocument();
     expect(screen.getByText('It prints')).toBeInTheDocument();
@@ -102,15 +101,13 @@ describe('QuizDialog', () => {
   });
 
   it('picks up a test where it was', async () => {
-    service.startQuiz.mockResolvedValue(
-      quiz({ answers: [{ choice: 1, correct: true, correctChoice: 1 }] }),
-    );
+    service.startQuiz.mockResolvedValue(quiz({ answers: [{ reply: 1, correct: true, right: 1 }] }));
     open();
     expect(await screen.findByText('Question 2 of 10')).toBeInTheDocument();
   });
 
   it('ends at the fifth wrong answer and says when to try again', async () => {
-    const wrong = { choice: 0, correct: false, correctChoice: 1 };
+    const wrong = { reply: 0, correct: false, right: 1 };
     service.startQuiz.mockResolvedValue(quiz({ answers: [wrong, wrong, wrong, wrong] }));
     const planet = testPlanet({ retryAt: new Date(NOW + 300_000).toISOString() });
     service.answerQuiz.mockResolvedValue(reply({ ...wrong, status: 'failed', planet }));
@@ -167,7 +164,7 @@ describe('QuizDialog', () => {
       'This planet is already yours for good.',
     ],
   ])('tells the outcome of %s', async (_, result, heading, words) => {
-    const right = { choice: 1, correct: true, correctChoice: 1 };
+    const right = { reply: 1, correct: true, right: 1 };
     service.startQuiz.mockResolvedValue(quiz({ answers: Array(9).fill(right) }));
     service.answerQuiz.mockResolvedValue(result);
     open();
@@ -209,7 +206,7 @@ describe('QuizDialog', () => {
 describe('QuizDialog feedback', () => {
   it('reports an answered question as the student saw it', async () => {
     service.startQuiz.mockResolvedValue(quiz());
-    service.answerQuiz.mockResolvedValue(reply({ choice: 0, correct: false, correctChoice: 1 }));
+    service.answerQuiz.mockResolvedValue(reply({ reply: 0, correct: false, right: 1 }));
     support.createTicket.mockResolvedValue({ ticketId: 4 });
     open();
     await screen.findByText('Question 1 of 10');
@@ -248,5 +245,128 @@ describe('QuizDialog feedback', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Next question' }));
     fireEvent.click(await screen.findByRole('button', { name: /b2/ }));
     expect(await screen.findByRole('button', { name: /Something off/ })).toBeInTheDocument();
+  });
+});
+
+describe('QuizDialog typed questions', () => {
+  // The first question asks what the code prints, the second for a value, both typed
+  function typed(): QuizView {
+    const base = quiz();
+    base.questions[0] = {
+      form: 'type',
+      typed: 'output',
+      text: 'What does this print?',
+      code: 'print("Hi")',
+      output: null,
+    };
+    base.questions[1] = {
+      form: 'type',
+      typed: 'value',
+      text: 'What is in `x`?',
+      code: 'x = 5',
+      output: null,
+    };
+    return base;
+  }
+
+  it('asks for the output in a field of its own, with no options', async () => {
+    service.startQuiz.mockResolvedValue(typed());
+    service.answerQuiz.mockResolvedValue(
+      reply({ reply: 'Hi\nthere', right: 'Hi', correct: false }),
+    );
+    open();
+    const field = await screen.findByLabelText('Type what it prints');
+    expect(field.tagName).toBe('TEXTAREA');
+    expect(field).toHaveFocus();
+    expect(field).toHaveAttribute('autocapitalize', 'off');
+    expect(screen.queryByRole('button', { name: /a1/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Check' })).toBeDisabled();
+
+    // letters go in the field, they pick nothing
+    fireEvent.keyDown(field, { key: 'a' });
+    fireEvent.change(field, { target: { value: 'Hi\nthere' } });
+    fireEvent.keyDown(field, { key: 'Enter', shiftKey: true });
+    expect(service.answerQuiz).not.toHaveBeenCalled();
+    fireEvent.keyDown(field, { key: 'Enter' });
+
+    expect(await screen.findByText('Wrong')).toBeInTheDocument();
+    expect(service.answerQuiz).toHaveBeenCalledWith('print', 0, 'Hi\nthere');
+    expect(field).toBeDisabled();
+    expect(field).toHaveClass('lnk-wrong');
+    expect(screen.getByText('The right answer')).toBeInTheDocument();
+    expect(screen.getByText('Hi', { selector: 'pre' })).toBeInTheDocument();
+  });
+
+  it('sends a value on Enter and shows it right', async () => {
+    service.startQuiz.mockResolvedValue({
+      ...typed(),
+      answers: [{ reply: 'Hi', correct: true, right: 'Hi' }],
+    });
+    service.answerQuiz.mockResolvedValue(reply({ reply: '5', right: '5', correct: true }));
+    open();
+    const field = await screen.findByLabelText(/Type the value/);
+    expect(field.tagName).toBe('INPUT');
+    fireEvent.change(field, { target: { value: '5' } });
+    fireEvent.submit(field.closest('form')!);
+    expect(await screen.findByText('Right')).toBeInTheDocument();
+    expect(field).toHaveClass('lnk-right');
+    expect(screen.queryByText('The right answer')).not.toBeInTheDocument();
+  });
+
+  it('opens the next typed question empty when the test is picked up', async () => {
+    service.startQuiz.mockResolvedValue({
+      ...typed(),
+      answers: [{ reply: 'Ho', correct: false, right: 'Hi' }],
+    });
+    open();
+    // the second question waits; the first keeps what was typed
+    expect(await screen.findByText('Question 2 of 10')).toBeInTheDocument();
+    expect(screen.getByLabelText(/Type the value/)).toHaveValue('');
+  });
+});
+
+describe('QuizDialog line questions', () => {
+  function lines(): QuizView {
+    const base = quiz();
+    base.questions[0] = {
+      form: 'click-line',
+      text: 'Which line stops this program from printing this?',
+      code: 'x = 1\n\nif x > 0\n    print(x)',
+      output: '1',
+    };
+    return base;
+  }
+
+  it('shows each line of the code as a button, a gap as nothing to click', async () => {
+    service.startQuiz.mockResolvedValue(lines());
+    open();
+    expect(await screen.findByText('Click the line in the code')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Line 1: x = 1' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Line 3: if x > 0' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Line 4: print(x)' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Line 2/ })).not.toBeInTheDocument();
+    expect(screen.queryByText('x = 1', { selector: 'pre' })).not.toBeInTheDocument();
+    expect(screen.getByText('It prints')).toBeInTheDocument();
+  });
+
+  it('sends the line clicked and marks it and the right one', async () => {
+    service.startQuiz.mockResolvedValue(lines());
+    service.answerQuiz.mockResolvedValue(reply({ reply: 0, right: 2, correct: false }));
+    open();
+    fireEvent.click(await screen.findByRole('button', { name: 'Line 1: x = 1' }));
+    expect(await screen.findByText('Wrong')).toBeInTheDocument();
+    expect(service.answerQuiz).toHaveBeenCalledWith('print', 0, 0);
+    expect(screen.getByRole('button', { name: 'Line 1: x = 1' })).toHaveClass('lnk-wrong');
+    expect(screen.getByRole('button', { name: 'Line 3: if x > 0' })).toHaveClass('lnk-right');
+    expect(screen.getByRole('button', { name: 'Line 4: print(x)' })).toBeDisabled();
+  });
+
+  it('takes no option keys on a line question', async () => {
+    service.startQuiz.mockResolvedValue(lines());
+    open();
+    const card = (await screen.findByText('Question 1 of 10')).closest('.lnk-quiz-card')!;
+    fireEvent.keyDown(card, { key: '1' });
+    fireEvent.keyDown(card, { key: 'a' });
+    expect(service.answerQuiz).not.toHaveBeenCalled();
   });
 });

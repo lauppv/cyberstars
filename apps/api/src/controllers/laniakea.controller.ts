@@ -31,9 +31,18 @@ export async function startQuiz(req: Request, res: Response, next: NextFunction)
 
 export async function answerQuiz(req: Request, res: Response, next: NextFunction) {
   try {
-    const { index, choice } = req.body as { index: number; choice: number };
+    const { index, reply, choice } = req.body as {
+      index: number;
+      reply?: number | string;
+      choice?: number;
+    };
     res.json(
-      await laniakeaService.answerQuiz(req.user!.id, req.params.slug as string, index, choice),
+      await laniakeaService.answerQuiz(
+        req.user!.id,
+        req.params.slug as string,
+        index,
+        (reply ?? choice)!,
+      ),
     );
   } catch (err) {
     next(err);
