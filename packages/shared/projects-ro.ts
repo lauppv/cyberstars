@@ -321,6 +321,34 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {
       end: 'Sfârșitul partidei',
     },
   },
+  'java/config-parser': {
+    title: 'Cititor de setări',
+    summary:
+      'Citește setările JSON ale unui joc, grupuri în grupuri, cu un parser recursiv al tău: tokenuri, orice adâncime, setări găsite după calea lor și fișiere stricate semnalate.',
+    steps: {
+      input: 'Fișierul și întrebările',
+      tokens: 'Tokenuri',
+      reader: 'Cititorul recursiv',
+      paths: 'Găsește o setare',
+      types: 'Ce fel de valoare e',
+      errors: 'Fișiere stricate',
+      print: 'Scrie-o înapoi',
+    },
+  },
+  'java/drawing-undo': {
+    title: 'Desen cu anulare',
+    summary:
+      'Un program de desenat pe o grilă de caractere în care fiecare unealtă e un obiect care se poate face și desface: dreptunghiuri, linii, text, umplere, anulare, refacere și istoric.',
+    steps: {
+      canvas: 'Planșa',
+      command: 'O comandă e un obiect',
+      lines: 'Linii și cuvinte',
+      fill: 'Umple',
+      undo: 'Anulare',
+      redo: 'Refacere',
+      history: 'Istoric',
+    },
+  },
 };
 
 // The language the project is shown in when the page is in `lang`: Romanian
