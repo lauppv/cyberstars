@@ -33,6 +33,7 @@ export async function createSession(req: Request, res: Response, next: NextFunct
           owner,
           guestIpOf(req),
           req.user?.id ? { userId: req.user.id, fresh } : undefined,
+          lang,
         )
       : await sessionService.createSession(courseKey, lessonSlug, owner, lang, guestIpOf(req));
     res.json(session);

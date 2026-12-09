@@ -1,4 +1,5 @@
 import { prisma } from '../config/db.js';
+import type { ProjectLang } from '@cyberstars/shared/projects-ro';
 
 // Every step the student ticked, in every project
 export function listChecks(
@@ -105,14 +106,16 @@ export async function saveCode(
   return row.updatedAt;
 }
 
-// What the student's terminal held for a Linux project, or null before their
-// first command there
+// What the student's terminal held for a Linux project in `lang` (each
+// language starts from its own files, so each keeps its own), or null before
+// their first command there
 export function findTerminal(
   userId: number,
   projectSlug: string,
+  lang: ProjectLang,
 ): Promise<{ files: Uint8Array; cwd: string; history: string[] } | null> {
   return prisma.projectTerminal.findUnique({
-    where: { userId_projectSlug: { userId, projectSlug } },
+    where: { userId_projectSlug_lang: { userId, projectSlug, lang } },
     select: { files: true, cwd: true, history: true },
   });
 }
@@ -120,16 +123,22 @@ export function findTerminal(
 export async function saveTerminal(
   userId: number,
   projectSlug: string,
+  lang: ProjectLang,
   state: { files: Uint8Array<ArrayBuffer>; cwd: string; history: string[] },
 ): Promise<void> {
   await prisma.projectTerminal.upsert({
-    where: { userId_projectSlug: { userId, projectSlug } },
-    create: { userId, projectSlug, ...state },
+    where: { userId_projectSlug_lang: { userId, projectSlug, lang } },
+    create: { userId, projectSlug, lang, ...state },
     update: state,
   });
 }
 
-// Reset: the project starts over from its own files
-export async function deleteTerminal(userId: number, projectSlug: string): Promise<void> {
-  await prisma.projectTerminal.deleteMany({ where: { userId, projectSlug } });
+// Reset: the project starts over from its own files in `lang`, the other
+// language's kept files left as they are
+export async function deleteTerminal(
+  userId: number,
+  projectSlug: string,
+  lang: ProjectLang,
+): Promise<void> {
+  await prisma.projectTerminal.deleteMany({ where: { userId, projectSlug, lang } });
 }
