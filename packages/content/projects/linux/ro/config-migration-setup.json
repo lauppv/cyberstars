@@ -1,0 +1,35 @@
+{
+  "cwd": "/home/student",
+  "dirs": ["aplicatii"],
+  "files": [
+    {
+      "path": "aplicatii/magazin/config/app.conf",
+      "content": "name=magazin\nport=8080\ncache_server=cache-old.lan\nlog_level=info\n"
+    },
+    {
+      "path": "aplicatii/magazin/config/db.conf",
+      "content": "db_host=db-old.lan\ndb_port=5432\ndb_name=magazin\ndb_user=magazin\n"
+    },
+    {
+      "path": "aplicatii/blog/config/app.conf",
+      "content": "name=blog\nport=8081\nlog_level=warn\nupload_port=5432\n"
+    },
+    {
+      "path": "aplicatii/blog/config/db.conf",
+      "content": "db_host=db-old.lan\ndb_port=5432\ndb_name=blog\nreplica_host=db-old.lan\n"
+    },
+    {
+      "path": "aplicatii/facturi/config/db.conf",
+      "content": "db_host=db-old.lan\ndb_port=5432\ndb_name=facturi\n"
+    },
+    {
+      "path": "aplicatii/facturi/config/mail.conf",
+      "content": "smtp_host=mail.lan\nsmtp_port=587\ncache_server=cache-old.lan\n"
+    },
+    {
+      "path": "aplicatii/facturi/NOTITE.txt",
+      "content": "2024-03: am mutat facturile de pe primul disc al lui db-old.lan pe al doilea.\nIntreaba-l pe Matei inainte sa umbli la setari.\n"
+    }
+  ],
+  "intro": "Cele trei aplicatii si fisierele lor de setari sunt in ~/aplicatii."
+}

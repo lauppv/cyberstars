@@ -461,6 +461,21 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {
       tidy: 'Fă ordine',
     },
   },
+  'linux/config-migration': {
+    title: 'Mutarea setărilor',
+    summary:
+      'Mută trei aplicații pe un server nou de baze de date schimbându-le fișierele de setări cu sed, în siguranță: întâi un backup, apoi o încercare, apoi doar rândurile care trebuie schimbate.',
+    steps: {
+      map: 'Harta fișierelor de setări',
+      find: 'Găsește serverul vechi',
+      backup: 'Întâi un backup',
+      preview: 'Încearcă schimbarea fără s-o faci',
+      host: 'Mută-te pe serverul nou',
+      port: 'Portul nou',
+      cache: 'Oprește cache-ul',
+      check: 'Verifică munca',
+    },
+  },
 };
 
 // The language the project is shown in when the page is in `lang`: Romanian
