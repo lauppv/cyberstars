@@ -221,6 +221,35 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {
       save: 'Salvează',
     },
   },
+  'c/print-spooler': {
+    title: 'Coada de tipărire',
+    summary:
+      'Programul dintre un birou și imprimantele lui, cu o listă înlănțuită drept coadă: întâi lucrările urgente, tipărire minut cu minut, lucrări anulate, hârtie blocată și un raport.',
+    steps: {
+      printers: 'Imprimantele',
+      submit: 'Trimite o lucrare',
+      queue: 'Ordinea din coadă',
+      tick: 'Tipărirea',
+      cancel: 'Anulează',
+      jam: 'Hârtie blocată',
+      report: 'Raportul biroului',
+      cleanup: 'Curățenie',
+    },
+  },
+  'c/rle-compressor': {
+    title: 'Compresorul de niveluri',
+    summary:
+      'Împachetează hărțile unui joc pixel art cu codare pe secvențe, despachetează-le la loc, găsește datele stricate și arată că nu s-a pierdut nimic.',
+    steps: {
+      mode: 'Ce faci cu rândurile',
+      runs: 'Secvențe',
+      'long-runs': 'Secvențe lungi',
+      saved: 'Cât s-a economisit',
+      expand: 'Decomprimarea',
+      broken: 'Date stricate',
+      check: 'Dovedește',
+    },
+  },
 };
 
 // The language the project is shown in when the page is in `lang`: Romanian
