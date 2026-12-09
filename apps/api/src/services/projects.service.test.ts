@@ -8,10 +8,12 @@ const mockRepo = {
   complete: vi.fn(),
   findCode: vi.fn(),
   saveCode: vi.fn(),
+  findCodeLangs: vi.fn(),
+  findTerminalLangs: vi.fn(),
 };
 vi.mock('../repositories/projects.repository.js', () => mockRepo);
 
-const { listChecks, setCheck, listCompletions, complete, getCode, saveCode } =
+const { listChecks, setCheck, listCompletions, complete, getCode, saveCode, workLangs } =
   await import('./projects.service.js');
 
 beforeEach(() => vi.clearAllMocks());
@@ -133,5 +135,24 @@ describe('projects.service code', () => {
       statusCode: 400,
     });
     expect(mockRepo.saveCode).not.toHaveBeenCalled();
+  });
+});
+
+describe('projects.service workLangs', () => {
+  it('names the languages a code project’s code is kept in, English first', async () => {
+    mockRepo.findCodeLangs.mockResolvedValue(['ro', 'en']);
+    expect(await workLangs(7, 'python', 'library-desk')).toEqual(['en', 'ro']);
+    expect(mockRepo.findCodeLangs).toHaveBeenCalledWith(7, 'python', 'library-desk');
+  });
+
+  it('names those a Linux project’s terminal kept files in', async () => {
+    mockRepo.findTerminalLangs.mockResolvedValue(['en']);
+    expect(await workLangs(7, 'linux', 'downloads-cleanup')).toEqual(['en']);
+    expect(mockRepo.findTerminalLangs).toHaveBeenCalledWith(7, 'downloads-cleanup');
+    expect(mockRepo.findCodeLangs).not.toHaveBeenCalled();
+  });
+
+  it('refuses a project not in the catalog', async () => {
+    await expect(workLangs(7, 'python', 'nothing')).rejects.toMatchObject({ statusCode: 404 });
   });
 });

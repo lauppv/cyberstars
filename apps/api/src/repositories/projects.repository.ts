@@ -75,6 +75,20 @@ export function findCode(
   });
 }
 
+// The languages the student wrote code in for a project, an empty editor
+// not counted
+export async function findCodeLangs(
+  userId: number,
+  language: string,
+  projectSlug: string,
+): Promise<string[]> {
+  const rows = await prisma.projectCode.findMany({
+    where: { userId, language, projectSlug, NOT: { code: '' } },
+    select: { lang: true },
+  });
+  return rows.map((r) => r.lang);
+}
+
 // Who sent a save: the tab and the save's number in it
 export interface CodeWriter {
   writer: string;
@@ -121,6 +135,15 @@ export function findTerminal(
     where: { userId_projectSlug_lang: { userId, projectSlug, lang } },
     select: { files: true, cwd: true, history: true },
   });
+}
+
+// The languages the student's terminal kept files in for a Linux project
+export async function findTerminalLangs(userId: number, projectSlug: string): Promise<string[]> {
+  const rows = await prisma.projectTerminal.findMany({
+    where: { userId, projectSlug },
+    select: { lang: true },
+  });
+  return rows.map((r) => r.lang);
 }
 
 export async function saveTerminal(

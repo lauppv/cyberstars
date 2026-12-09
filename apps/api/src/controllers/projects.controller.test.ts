@@ -8,6 +8,7 @@ const mockService = {
   complete: vi.fn(),
   getCode: vi.fn(),
   saveCode: vi.fn(),
+  workLangs: vi.fn(),
 };
 vi.mock('../services/projects.service.js', () => mockService);
 const mockRunProjectTests = vi.fn();
@@ -15,7 +16,7 @@ vi.mock('../services/lesson-tests.service.js', () => ({
   runProjectTests: (...a: unknown[]) => mockRunProjectTests(...a),
 }));
 
-const { listChecks, setCheck, listCompletions, runTests, getCode, saveCode } =
+const { listChecks, setCheck, listCompletions, runTests, getCode, saveCode, workLangs } =
   await import('./projects.controller.js');
 
 function mockRes(): Response {
@@ -126,6 +127,29 @@ describe('runTests', () => {
     expect(res.json).toHaveBeenCalledWith({ status: 'passed' });
     expect(next).not.toHaveBeenCalled();
     spy.mockRestore();
+  });
+});
+
+describe('workLangs', () => {
+  const req = {
+    user: { id: 7 },
+    params: { language: 'python', slug: 'library-desk' },
+  } as unknown as Request;
+
+  it('answers the languages the student has work kept in', async () => {
+    mockService.workLangs.mockResolvedValue(['en']);
+    const res = mockRes();
+    await workLangs(req, res, vi.fn());
+    expect(mockService.workLangs).toHaveBeenCalledWith(7, 'python', 'library-desk');
+    expect(res.json).toHaveBeenCalledWith({ langs: ['en'] });
+  });
+
+  it('hands a failure on', async () => {
+    const err = new Error('db down');
+    mockService.workLangs.mockRejectedValue(err);
+    const next = vi.fn();
+    await workLangs(req, mockRes(), next);
+    expect(next).toHaveBeenCalledWith(err);
   });
 });
 

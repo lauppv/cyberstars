@@ -52,6 +52,15 @@ export async function listCompletions(
   }
 }
 
+export async function workLangs(req: Request, res: Response, next: NextFunction): Promise<void> {
+  try {
+    const { language, slug } = req.params as Record<string, string>;
+    res.json({ langs: await projectsService.workLangs(req.user!.id, language, slug) });
+  } catch (err) {
+    next(err);
+  }
+}
+
 export async function getCode(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const { language, slug } = req.params as Record<string, string>;

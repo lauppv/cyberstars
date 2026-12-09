@@ -56,6 +56,7 @@ router.put(
   validateBody(projectCheckSchema),
   projectsController.setCheck,
 );
+router.get('/:language/:slug/langs', projectsController.workLangs);
 router.get('/:language/:slug/code', projectsController.getCode);
 router.put('/:language/:slug/code', validateBody(projectCodeSchema), projectsController.saveCode);
 

@@ -35,4 +35,13 @@ describe('Project code', () => {
     expect((await agent.get(CODE).expect(200)).body.code).toBe('list');
     expect((await agent.get(`${CODE}?lang=ro`).expect(200)).body.code).toBe('lista');
   });
+
+  it('names the languages the student wrote code in, an empty editor not counted', async () => {
+    const { agent } = await createAuthenticatedAgent();
+    const LANGS = '/api/projects/python/library-desk/langs';
+    expect((await agent.get(LANGS).expect(200)).body).toEqual({ langs: [] });
+    await agent.put(CODE).send({ code: 'list', writer: TAB, seq: 1 }).expect(200);
+    await agent.put(CODE).send({ code: '', writer: TAB, seq: 2, lang: 'ro' }).expect(200);
+    expect((await agent.get(LANGS).expect(200)).body).toEqual({ langs: ['en'] });
+  });
 });

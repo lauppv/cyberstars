@@ -2,7 +2,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const mockPrisma = {
   projectStepCheck: { findMany: vi.fn(), upsert: vi.fn(), deleteMany: vi.fn() },
-  projectCode: { findUnique: vi.fn(), findUniqueOrThrow: vi.fn() },
+  projectCode: { findUnique: vi.fn(), findUniqueOrThrow: vi.fn(), findMany: vi.fn() },
+  projectTerminal: { findMany: vi.fn() },
   $queryRaw: vi.fn(),
 };
 vi.mock('../config/db.js', () => ({ prisma: mockPrisma }));
@@ -90,5 +91,23 @@ describe('projects.repository', () => {
     expect(
       await repo.saveCode(7, 'python', 'library-desk', 'en', 'print(1)', { writer: 'tab', seq: 1 }),
     ).toBe(at);
+  });
+
+  it('names the languages the student wrote code in, an empty editor not counted', async () => {
+    mockPrisma.projectCode.findMany.mockResolvedValue([{ lang: 'en' }]);
+    expect(await repo.findCodeLangs(7, 'python', 'library-desk')).toEqual(['en']);
+    expect(mockPrisma.projectCode.findMany).toHaveBeenCalledWith({
+      where: { userId: 7, language: 'python', projectSlug: 'library-desk', NOT: { code: '' } },
+      select: { lang: true },
+    });
+  });
+
+  it('names the languages a Linux project’s terminal kept files in', async () => {
+    mockPrisma.projectTerminal.findMany.mockResolvedValue([{ lang: 'ro' }]);
+    expect(await repo.findTerminalLangs(7, 'downloads-cleanup')).toEqual(['ro']);
+    expect(mockPrisma.projectTerminal.findMany).toHaveBeenCalledWith({
+      where: { userId: 7, projectSlug: 'downloads-cleanup' },
+      select: { lang: true },
+    });
   });
 });

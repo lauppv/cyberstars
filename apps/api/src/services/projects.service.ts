@@ -67,6 +67,23 @@ function codeProject(language: string, slug: string, lang: string | undefined): 
   return projectLang(project, lang);
 }
 
+// The languages the student has work kept in for a project: its code, or for
+// a Linux project its terminal's files. A project started in one language
+// opens in it while the other has nothing yet.
+export async function workLangs(
+  userId: number,
+  language: string,
+  slug: string,
+): Promise<ProjectLang[]> {
+  const project = findProject(language, slug);
+  if (!project) throw new AppError(404, 'Project not found');
+  const langs =
+    project.language === 'linux'
+      ? await projectsRepo.findTerminalLangs(userId, slug)
+      : await projectsRepo.findCodeLangs(userId, language, slug);
+  return (['en', 'ro'] as const).filter((l) => langs.includes(l));
+}
+
 // The student's code for the project in the page's `lang` and when it was
 // saved, or null before their first save there
 export async function getCode(
