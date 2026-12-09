@@ -448,8 +448,8 @@ describe('askTutor', () => {
       { type: 'status', lookup: 'projects' },
       { type: 'status', lookup: 'read', title: 'League Table' },
     ]);
-    expect(tools.listProjects).toHaveBeenCalledWith('python');
-    expect(tools.readProject).toHaveBeenCalledWith('python', 'league-table');
+    expect(tools.listProjects).toHaveBeenCalledWith('python', 'en');
+    expect(tools.readProject).toHaveBeenCalledWith('python', 'league-table', 'en');
   });
 
   it('tells the model when it asks for the projects of a language that has none', async () => {
@@ -479,6 +479,71 @@ describe('askTutor', () => {
     }
   });
 
+  it("reads the page's project in the language the page shows it in, others in the site's", async () => {
+    tools.readProject.mockReturnValue({ title: 'League Table', statement: 'text' });
+    stream.mockImplementation(() => text('ok'));
+    stream
+      .mockReturnValueOnce(call('read_project', { language: 'Python', slug: 'league-table' }))
+      .mockReturnValueOnce(call('read_project', { language: 'python', slug: 'word-count' }));
+    tools.listProjects.mockReturnValue([]);
+
+    await collect(
+      askTutor({
+        ...base,
+        message: 'ce trebuie să afișeze?',
+        page: '/projects/python/league-table',
+        uiLang: 'ro',
+        pageLang: 'en',
+      }),
+    );
+
+    expect(tools.readProject).toHaveBeenNthCalledWith(1, 'Python', 'league-table', 'en');
+    expect(tools.readProject).toHaveBeenNthCalledWith(2, 'python', 'word-count', 'ro');
+  });
+
+  it('keeps to the site language off a project page, whatever pageLang says', async () => {
+    tools.readProject.mockReturnValue({ title: 'League Table', statement: 'text' });
+    stream
+      .mockReturnValueOnce(call('read_project', { language: 'python', slug: 'league-table' }))
+      .mockReturnValueOnce(text('ok'));
+
+    await collect(askTutor({ ...base, page: '/projects/python', uiLang: 'ro', pageLang: 'en' }));
+
+    expect(tools.readProject).toHaveBeenCalledWith('python', 'league-table', 'ro');
+    expect(stream.mock.calls[0][0].system).not.toContain('the language they started it in');
+  });
+
+  it('keeps the names on screen when it answers in another language', async () => {
+    stream.mockImplementation(() => text('ok'));
+
+    await collect(askTutor({ ...base, message: 'de ce nu merge?', uiLang: 'en' }));
+    await collect(askTutor({ ...base, message: 'why does it fail?', uiLang: 'ro' }));
+    await collect(
+      askTutor({
+        ...base,
+        message: 'de ce nu merge?',
+        page: '/projects/linux/backup',
+        uiLang: 'ro',
+        pageLang: 'en',
+      }),
+    );
+    await collect(askTutor({ ...base, message: 'why does it fail?', uiLang: 'en' }));
+    const [roOnEn, enOnRo, roOnEnProject, same] = stream.mock.calls.map(
+      (c) => c[0].system as string,
+    );
+
+    expect(roOnEn).toContain('Studentul vede site-ul în engleză');
+    expect(roOnEn).toContain('le scrii exact cum apar acolo, netraduse');
+    expect(enOnRo).toContain('The student sees the site in Romanian');
+    expect(enOnRo).toContain('exactly as they appear there, untranslated');
+    expect(roOnEnProject).not.toContain('Studentul vede site-ul');
+    expect(roOnEnProject).toContain(
+      'Pagina îi arată proiectul linux/backup în engleză, limba în care l-a început',
+    );
+    expect(roOnEnProject).toContain('netraduse');
+    expect(same).not.toContain('untranslated');
+  });
+
   it("names the project a project's page is, for read_project", async () => {
     stream.mockReturnValueOnce(text('ok'));
     await collect(askTutor({ ...base, page: '/projects/python/league-table' }));
@@ -503,7 +568,7 @@ describe('askTutor', () => {
     expect(ro).not.toContain('ca site-uri web');
   });
 
-  it('reads a lesson in the language of the conversation', async () => {
+  it('reads a lesson in the language the site shows it in, not the one written in', async () => {
     tools.readLesson.mockReturnValue({ title: 'For', statement: 'text' });
     stream
       .mockReturnValueOnce(call('read_lesson', { course: 'python', slug: 'for' }))
@@ -512,7 +577,7 @@ describe('askTutor', () => {
     const events = await collect(askTutor({ ...base, message: 'ce cere lecția asta?' }));
 
     expect(events[0]).toEqual({ type: 'status', lookup: 'read', title: 'For' });
-    expect(tools.readLesson).toHaveBeenCalledWith('python', 'for', 'ro');
+    expect(tools.readLesson).toHaveBeenCalledWith('python', 'for', 'en');
     const result = stream.mock.calls[1][0].contents[2].parts[0].functionResponse;
     expect(result.response).toEqual({ title: 'For', statement: 'text' });
   });
@@ -990,10 +1055,12 @@ describe('askTutor: a lesson chat', () => {
       ...ask,
       message: 'de ce nu merge testul 2',
       page: '/lesson/python/for',
+      uiLang: 'ro',
       lesson: { ...lesson, courseKey: 'python', lessonSlug: 'for' },
     });
 
     expect(tools.lessonStatement).toHaveBeenCalledWith('python', 'for', 'ro', undefined);
+    expect(system).not.toContain('netraduse');
     expect(system).toContain(
       'Conversația aceasta este despre lecția „Sort descending” (python/for)',
     );
@@ -1001,6 +1068,21 @@ describe('askTutor: a lesson chat', () => {
     expect(system).toContain('nu da niciodată link spre altă lecție sau pagină');
     expect(system).not.toContain('Dă linkurile');
     expect(turn.parts[0].text).toContain('Testul 2 a picat.');
+  });
+
+  it('reads the lesson as the page shows it when the student writes in the other language', async () => {
+    const { system } = await lastTurn({
+      ...ask,
+      message: 'de ce nu merge testul 2',
+      page: '/lesson/linux/awk-counting',
+      uiLang: 'en',
+      lesson: { ...lesson, courseKey: 'linux', lessonSlug: 'awk-counting' },
+    });
+
+    expect(tools.lessonStatement).toHaveBeenCalledWith('linux', 'awk-counting', 'en', undefined);
+    expect(system).toContain('Răspunde în limba română,');
+    expect(system).toContain('Studentul vede site-ul în engleză');
+    expect(system).toContain('le scrii exact cum apar acolo, netraduse');
   });
 
   describe('on a Linux lesson', () => {

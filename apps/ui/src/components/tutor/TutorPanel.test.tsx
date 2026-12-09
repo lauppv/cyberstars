@@ -938,6 +938,51 @@ describe('TutorPanel: the history', () => {
     expect(screen.getByRole('complementary', { name: 'Tutor' })).toBeInTheDocument();
   });
 
+  it("sends the language a project's page shows it in, only while that page is open", async () => {
+    function ShowsEnglish() {
+      const showPageLang = useTutor()!.showPageLang;
+      useEffect(() => showPageLang('en'), [showPageLang]);
+      return null;
+    }
+    function Page() {
+      const tutor = useTutor()!;
+      const [on, setOn] = useState(true);
+      return (
+        <>
+          <button onClick={tutor.toggle}>toggle</button>
+          <button onClick={() => setOn(false)}>leave project</button>
+          {on && <ShowsEnglish />}
+          {tutor.open && <TutorPanel />}
+        </>
+      );
+    }
+    render(
+      <StrictMode>
+        <MemoryRouter initialEntries={['/projects/linux/backup']}>
+          <TutorProvider>
+            <Page />
+          </TutorProvider>
+        </MemoryRouter>
+      </StrictMode>,
+    );
+    await openPanel();
+    const first = answer();
+    type('Ce fișier citesc?');
+    expect(h.streamChat.mock.calls[0][0]).toMatchObject({
+      page: '/projects/linux/backup',
+      lang: 'en',
+      pageLang: 'en',
+    });
+    first.emit({ type: 'done', finish: 'complete' });
+    await first.end();
+
+    fireEvent.click(screen.getByText('leave project'));
+    answer();
+    type('Și acum?');
+    await waitFor(() => expect(h.streamChat).toHaveBeenCalledTimes(2));
+    expect(h.streamChat.mock.calls[1][0]).not.toHaveProperty('pageLang');
+  });
+
   it('closes on a phone once a conversation is picked', async () => {
     vi.stubGlobal(
       'matchMedia',

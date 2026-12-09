@@ -21,6 +21,12 @@ vi.mock('@cyberstars/shared/projects', () => ({
   findProject: (language: string, slug: string) =>
     language === 'linux' && slug === 'tidy' ? { slug, language } : undefined,
 }));
+// Tidy is in Romanian too
+vi.mock('@cyberstars/shared/projects-ro', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@cyberstars/shared/projects-ro')>();
+  actual.PROJECTS_RO['linux/tidy'] = { title: 'Ordine', summary: '', steps: {} };
+  return actual;
+});
 
 const mockRepo = vi.hoisted(() => ({
   findTerminal: vi.fn(),
@@ -85,6 +91,8 @@ describe('loadProjectSetup', () => {
       files: [],
     });
     expect(mockReadFileSync.mock.lastCall?.[0]).toMatch(/projects\/linux\/tidy-setup\.json$/);
+    loadProjectSetup('tidy', 'ro');
+    expect(mockReadFileSync.mock.lastCall?.[0]).toMatch(/projects\/linux\/ro\/tidy-setup\.json$/);
   });
 
   it('is a 404 for a slug that isn’t a Linux project, before any file is read', () => {
@@ -264,8 +272,12 @@ describe('a signed-in student’s Linux project', () => {
     mockReadFileSync.mockReturnValue(setupFile);
   }
 
-  async function start(owner: string, keeper?: { userId: number; fresh?: boolean }) {
-    const info = await createProjectSession('tidy', owner, undefined, keeper);
+  async function start(
+    owner: string,
+    keeper?: { userId: number; fresh?: boolean },
+    lang?: 'en' | 'ro',
+  ) {
+    const info = await createProjectSession('tidy', owner, undefined, keeper, lang);
     sessionsToClean.push(info.sessionId);
     return info;
   }
@@ -277,8 +289,8 @@ describe('a signed-in student’s Linux project', () => {
     const { sessionId } = await start('user:7', { userId: 7 });
     const result = await execCommand(sessionId, 'mkdir x && cd x', 'user:7');
     expect(result.notKept).toBeUndefined();
-    const [userId, slug, state] = mockRepo.saveTerminal.mock.lastCall!;
-    expect([userId, slug]).toEqual([7, 'tidy']);
+    const [userId, slug, lang, state] = mockRepo.saveTerminal.mock.lastCall!;
+    expect([userId, slug, lang]).toEqual([7, 'tidy', 'en']);
     expect(state.cwd).toBe('/home/student/x');
     expect(state.history).toEqual(['mkdir x && cd x']);
     expect(state.files.length).toBeGreaterThan(0);
@@ -290,7 +302,7 @@ describe('a signed-in student’s Linux project', () => {
     mockRepo.saveTerminal.mockResolvedValue(undefined);
     const first = await start('user:7', { userId: 7 });
     await execCommand(first.sessionId, 'mkdir x && echo hi > x/note && cd x', 'user:7');
-    const kept = mockRepo.saveTerminal.mock.lastCall![2];
+    const kept = mockRepo.saveTerminal.mock.lastCall![3];
 
     mockRepo.findTerminal.mockResolvedValue(kept);
     const again = await start('user:7', { userId: 7 });
@@ -309,7 +321,7 @@ describe('a signed-in student’s Linux project', () => {
     mockRepo.saveTerminal.mockResolvedValue(undefined);
     const first = await start('user:7', { userId: 7 });
     await execCommand(first.sessionId, 'mkdir /tmp/work && cd /tmp/work', 'user:7');
-    const kept = mockRepo.saveTerminal.mock.lastCall![2];
+    const kept = mockRepo.saveTerminal.mock.lastCall![3];
     expect(kept.cwd).toBe('/tmp/work');
 
     mockRepo.findTerminal.mockResolvedValue(kept);
@@ -325,7 +337,7 @@ describe('a signed-in student’s Linux project', () => {
       projectFiles();
       mockRepo.deleteTerminal.mockResolvedValue(undefined);
       const { sessionId, cwd } = await start('user:7', { userId: 7, fresh: true });
-      expect(mockRepo.deleteTerminal).toHaveBeenCalledWith(7, 'tidy');
+      expect(mockRepo.deleteTerminal).toHaveBeenCalledWith(7, 'tidy', 'en');
       expect(mockRepo.findTerminal).not.toHaveBeenCalled();
       expect(cwd).toBe('/home/student');
       const { output } = await execCommand(sessionId, 'cat docs/a.txt', 'user:7');
@@ -365,6 +377,27 @@ describe('a signed-in student’s Linux project', () => {
     error.mockRestore();
   });
 
+  itDocker('keeps each language’s files apart, so a switch forgets nothing', async () => {
+    projectFiles();
+    mockRepo.findTerminal.mockResolvedValue(null);
+    mockRepo.saveTerminal.mockResolvedValue(undefined);
+    mockRepo.deleteTerminal.mockResolvedValue(undefined);
+    const ro = await start('user:7', { userId: 7 }, 'ro');
+    expect(mockRepo.findTerminal).toHaveBeenCalledWith(7, 'tidy', 'ro');
+    expect(mockReadFileSync.mock.lastCall?.[0]).toMatch(/linux\/ro\/tidy-setup\.json$/);
+    expect(getSessionView(ro.sessionId, 'user:7')?.projectLang).toBe('ro');
+    // The English session doesn't take the Romanian one's place as keeper
+    const en = await start('user:7', { userId: 7 }, 'en');
+    expect((await execCommand(ro.sessionId, 'ls', 'user:7')).notKept).toBeUndefined();
+    expect(mockRepo.saveTerminal.mock.lastCall!.slice(0, 3)).toEqual([7, 'tidy', 'ro']);
+    expect((await execCommand(en.sessionId, 'ls', 'user:7')).notKept).toBeUndefined();
+    expect(mockRepo.saveTerminal.mock.lastCall!.slice(0, 3)).toEqual([7, 'tidy', 'en']);
+    // Reset in one language forgets that language's files only
+    await start('user:7', { userId: 7, fresh: true }, 'ro');
+    expect(mockRepo.deleteTerminal).toHaveBeenCalledWith(7, 'tidy', 'ro');
+    expect(mockRepo.deleteTerminal).not.toHaveBeenCalledWith(7, 'tidy', 'en');
+  });
+
   itDocker('keeps the files of the newest session only, as in a second tab', async () => {
     projectFiles();
     mockRepo.findTerminal.mockResolvedValue(null);
@@ -393,7 +426,7 @@ describe('a signed-in student’s Linux project', () => {
     expect(mockRepo.deleteTerminal).not.toHaveBeenCalled();
     land();
     await reset;
-    expect(mockRepo.deleteTerminal).toHaveBeenCalledWith(7, 'tidy');
+    expect(mockRepo.deleteTerminal).toHaveBeenCalledWith(7, 'tidy', 'en');
     await command;
   });
 
@@ -403,13 +436,13 @@ describe('a signed-in student’s Linux project', () => {
     mockRepo.findTerminal.mockResolvedValue(null);
     const first = await start('user:7', { userId: 7 });
     await execCommand(first.sessionId, 'ls', 'user:7');
-    const kept = mockRepo.saveTerminal.mock.lastCall![2];
+    const kept = mockRepo.saveTerminal.mock.lastCall![3];
 
     const long = `echo ${'a'.repeat(1990)}`;
     mockRepo.findTerminal.mockResolvedValue({ ...kept, history: Array(60).fill(long) });
     const again = await start('user:7', { userId: 7 });
     await execCommand(again.sessionId, 'pwd', 'user:7');
-    const { history } = mockRepo.saveTerminal.mock.lastCall![2];
+    const { history } = mockRepo.saveTerminal.mock.lastCall![3];
     expect(history.at(-1)).toBe('pwd');
     expect(history.join('').length).toBeLessThanOrEqual(100_000);
     expect(history.length).toBe(51);

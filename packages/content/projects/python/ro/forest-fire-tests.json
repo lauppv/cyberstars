@@ -1,0 +1,28 @@
+{
+  "comparator": "trimmed",
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "6 10 10\nvant: est\nCCCC.CCCCC\nCFCC.CC#CC\nCCCC..C#CC\nCC.CCCC#CC\nCC.CC.CCCC\nCCCCC.CCC.\n"
+    },
+    {
+      "visible": true,
+      "stdin": "3 5 5\nvant: niciunul\nCCCCC\nCCFCC\nCCCCC\n"
+    },
+    {
+      "stdin": "5 9 3\nvant: vest\nCCCC#CCCC\nCCCC#CCCF\nCC.C#CCCC\nCCCC#.CCC\nCCCC#CCCC\n"
+    },
+    {
+      "stdin": "4 6 20\nvant: sud\n.CF..C\n.C.C.C\nCC#CCC\nC.CC.C\n"
+    },
+    {
+      "stdin": "2 3 4\nvant: nord\nCCC\nC.C\n"
+    },
+    {
+      "stdin": "5 5 6\nvant: nord\nCCCCC\nCCCCC\nCC#CC\nCCCCC\nCCFCC\n"
+    },
+    {
+      "stdin": "1 1 1\nvant: est\n.\n"
+    }
+  ]
+}

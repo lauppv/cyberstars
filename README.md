@@ -13,7 +13,7 @@
 
 A free, open-source platform to learn Python, Java, C, Linux and web development in your browser. Read a lesson, write code next to it, run it, and pass the lesson's tests to finish it.
 
-Live at [cyberstars.app](https://cyberstars.app), in English and Romanian (the projects in English for now).
+Live at [cyberstars.app](https://cyberstars.app), in English and Romanian.
 
 ## Features
 

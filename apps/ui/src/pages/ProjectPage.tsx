@@ -2,6 +2,7 @@ import {
   useCallback,
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
@@ -34,7 +35,7 @@ import { useGamification } from '../hooks/useGamification';
 import { AchievementToast } from '../components/gamification/AchievementToast';
 import { useResizeSplit } from '../hooks/useResizeSplit';
 import { useTerminalSession } from '../hooks/useTerminalSession';
-import { useProjectCode } from '../hooks/useProjectCode';
+import { hasDeviceCode, useProjectCode } from '../hooks/useProjectCode';
 import { courseLabel, courseMeta } from '../constants/courses';
 import { canAccessFeature } from '@cyberstars/shared/features';
 import {
@@ -44,14 +45,22 @@ import {
   splitProjectText,
   type Project,
 } from '@cyberstars/shared/projects';
+import { localizeProject, projectLang, type ProjectLang } from '@cyberstars/shared/projects-ro';
 import type { RunTestsResponse } from '@cyberstars/shared/tests';
 import type { TerminalTestResult } from '@cyberstars/shared/terminal';
 import * as projectsService from '../services/projectsService';
 import { NotFoundPage } from './NotFoundPage';
 
 // The project's requirements, each with a box the student ticks once their
-// program does it; the ticks are kept on the account
-function Steps({ project, sections }: { project: Project; sections: { body: string }[] }) {
+// program does it; the ticks are kept on the account. Each step is named by
+// its section of the text, so its title is in the text's language.
+function Steps({
+  project,
+  sections,
+}: {
+  project: Project;
+  sections: { title: string; body: string }[];
+}) {
   const { t } = useTranslation();
   const { user } = useAuth();
   const [checked, setChecked] = useState<Set<string> | null>(null);
@@ -154,6 +163,7 @@ function Steps({ project, sections }: { project: Project; sections: { body: stri
 
       <ol className="m-0 p-0 list-none flex flex-col">
         {project.steps.map((step, i) => {
+          const title = sections[i]?.title ?? step.title;
           const isChecked = checked?.has(step.id) ?? false;
           const isOpen = open.has(step.id);
           const canTick = !!user && !!checked && !saving.has(step.id);
@@ -164,7 +174,7 @@ function Steps({ project, sections }: { project: Project; sections: { body: stri
                   type="button"
                   role="checkbox"
                   aria-checked={isChecked}
-                  aria-label={t('projects.markStep', { title: step.title })}
+                  aria-label={t('projects.markStep', { title })}
                   disabled={!canTick}
                   onClick={() => toggleCheck(step.id)}
                   className={`shrink-0 w-[18px] h-[18px] rounded-[4px] border flex items-center justify-center transition cursor-pointer disabled:cursor-not-allowed ${
@@ -182,7 +192,7 @@ function Steps({ project, sections }: { project: Project; sections: { body: stri
                   className="flex-1 min-w-0 flex items-center gap-2 text-left bg-transparent border-none p-0 cursor-pointer text-[var(--text)] group"
                 >
                   <span className="flex-1 min-w-0 text-[14px] font-medium leading-tight group-hover:text-[var(--accent)] transition">
-                    {i + 1}. {step.title}
+                    {i + 1}. {title}
                   </span>
                   {isOpen ? (
                     <ChevronDown size={16} className="text-[var(--text3)]" />
@@ -213,18 +223,94 @@ export function ProjectPage() {
     return <NotFoundPage />;
   }
   // Another project starts with its own text, code and tabs
-  return <ProjectView key={`${project.language}/${project.slug}`} project={project} />;
+  return <ProjectLangGate key={`${project.language}/${project.slug}`} project={project} />;
 }
 
-function ProjectView({ project }: { project: Project }) {
+// The language a project opens in: the site's, once the project has it,
+// unless all the student's work on it is in the other one (code written for
+// the other language's tests, or a Linux project's files), where it opens
+// with that work until they start it in the site's language too. The work in
+// either language stays kept, apart.
+function ProjectLangGate({ project }: { project: Project }) {
+  const { i18n } = useTranslation();
+  const { user, isLoading } = useAuth();
+  const userId = user?.id ?? null;
+  const siteLang = projectLang(project, i18n.language);
+  const other: ProjectLang | null =
+    projectLang(project, 'ro') === 'ro' ? (siteLang === 'ro' ? 'en' : 'ro') : null;
+  // The languages the signed-in student's account has work in, null on a
+  // failed read, which leaves this device's to tell
+  const [account, setAccount] = useState<{ userId: number; langs: ProjectLang[] | null } | null>(
+    null,
+  );
+  // Started in the site's language on this visit, by the student's choice
+  const [chosen, setChosen] = useState<ProjectLang | null>(null);
+
+  useEffect(() => {
+    if (userId === null || other === null) return;
+    let live = true;
+    projectsService
+      .getWorkLangs(project.language, project.slug)
+      .then(({ langs }) => live && setAccount({ userId, langs }))
+      .catch(() => live && setAccount({ userId, langs: null }));
+    return () => {
+      live = false;
+    };
+  }, [project, userId, other]);
+
+  const known = !isLoading && (userId === null || other === null || account?.userId === userId);
+  const accountLangs = account?.userId === userId ? account.langs : null;
+  // Decided once per language, student and answer, so typing or clearing the
+  // editor never moves the page to the other language
+  const decided = useMemo(() => {
+    if (!known) return null;
+    if (other === null || chosen === siteLang) return siteLang;
+    const has = (l: ProjectLang) =>
+      (accountLangs?.includes(l) ?? false) ||
+      (project.language !== 'linux' && hasDeviceCode(project, l, userId));
+    return !has(siteLang) && has(other) ? other : siteLang;
+  }, [known, other, chosen, siteLang, accountLangs, project, userId]);
+  // While another student's answer is on its way, the page stays as it was
+  const [last, setLast] = useState<ProjectLang | null>(null);
+  if (decided !== null && decided !== last) setLast(decided);
+  const lang = decided ?? last;
+
+  if (lang === null) return <LoadingSpinner />;
+  return (
+    <ProjectView
+      key={lang}
+      project={project}
+      lang={lang}
+      startHere={lang !== siteLang ? () => setChosen(siteLang) : undefined}
+    />
+  );
+}
+
+// `lang` is the language the project is shown in: its text, the steps'
+// titles, the tests Run Tests runs and the code or files kept all go by it.
+// `startHere` starts it in the site's language, when it opened in the other
+// one for the student's work there.
+function ProjectView({
+  project,
+  lang,
+  startHere,
+}: {
+  project: Project;
+  lang: ProjectLang;
+  startHere?: () => void;
+}) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [text, setText] = useState<string | null>(null);
+  const [loaded, setLoaded] = useState<{ lang: 'en' | 'ro'; text: string } | null>(null);
   const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [activeTab, setActiveTab] = useState<'project' | 'workspace'>('project');
   const { user } = useAuth();
   const tutor = useTutor();
-  const projectCode = useProjectCode(project, user?.id ?? null);
+  const showPageLang = tutor?.showPageLang;
+  // The tutor reads the project as this page shows it, in its language
+  useEffect(() => showPageLang?.(lang), [showPageLang, lang]);
+  const projectCode = useProjectCode(project, user?.id ?? null, lang);
   const { code } = projectCode;
   const { notifyRunComplete } = useGuestSignupPrompt();
   const gamification = useGamification();
@@ -254,14 +340,22 @@ function ProjectView({ project }: { project: Project }) {
     containerRef: workspaceRef,
   });
 
-  const fetchText = useCallback(() => {
+  useEffect(() => {
+    let live = true;
     projectsService
-      .getProjectText(project.language, project.slug)
-      .then(setText)
-      .catch(() => setFailed(true));
-  }, [project]);
-
-  useEffect(fetchText, [fetchText]);
+      .getProjectText(project.language, project.slug, lang)
+      .then((text) => {
+        if (!live) return;
+        setFailed(false);
+        setLoaded({ lang, text });
+      })
+      .catch(() => {
+        if (live) setFailed(true);
+      });
+    return () => {
+      live = false;
+    };
+  }, [project, lang, attempt]);
 
   useEffect(() => {
     if (!user) return;
@@ -282,7 +376,7 @@ function ProjectView({ project }: { project: Project }) {
 
   const retry = () => {
     setFailed(false);
-    fetchText();
+    setAttempt((n) => n + 1);
   };
 
   const siblings = PROJECTS.filter((p) => p.language === project.language);
@@ -290,7 +384,9 @@ function ProjectView({ project }: { project: Project }) {
   const prev = siblings[index - 1];
   const next = siblings[index + 1];
   const meta = courseMeta(project.language);
-  const sections = text === null ? null : splitProjectText(text);
+  const shownLang = loaded?.lang ?? lang;
+  const { title } = localizeProject(project, shownLang);
+  const sections = loaded === null ? null : splitProjectText(loaded.text);
 
   // The general chat, which is told the page is this project; an open panel stays as it is
   const askTutor = tutor?.enabled
@@ -315,7 +411,7 @@ function ProjectView({ project }: { project: Project }) {
     try {
       const verdict = await withRunWait(
         testsRunner,
-        (runId) => projectsService.runTests(project.language, project.slug, code, runId),
+        (runId) => projectsService.runTests(project.language, project.slug, code, shownLang, runId),
         () => void runTestsRef.current(),
       );
       setResults(verdict);
@@ -342,7 +438,7 @@ function ProjectView({ project }: { project: Project }) {
       <Topbar
         breadcrumb={{
           course: t('projects.setTitle', { language: courseLabel(project.language, t) }),
-          lesson: project.title,
+          lesson: title,
           courseHref: `/projects/${project.language}`,
         }}
       />
@@ -367,7 +463,7 @@ function ProjectView({ project }: { project: Project }) {
             <div className="flex-1 min-h-0 overflow-y-auto">
               <div className="px-9 py-8">
                 <LessonHeading
-                  title={project.title}
+                  title={title}
                   position={t('projects.nOfM', { n: index + 1, total: siblings.length })}
                   badge={
                     finished && (
@@ -379,6 +475,19 @@ function ProjectView({ project }: { project: Project }) {
                   difficulty={project.difficulty}
                   difficultyLabel={t(`algoList.filters.${project.difficulty}`)}
                 />
+
+                {startHere && (
+                  <p className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[var(--text2)]">
+                    {t('projects.startedInOther')}
+                    <button
+                      type="button"
+                      onClick={startHere}
+                      className="font-semibold text-[var(--accent)] hover:underline"
+                    >
+                      {t('projects.startHere')}
+                    </button>
+                  </p>
+                )}
 
                 {failed ? (
                   <LoadError text={t('projects.textFailed')} onRetry={retry} />
@@ -428,8 +537,9 @@ function ProjectView({ project }: { project: Project }) {
               // terminal again as the new owner: the server keys the session
               // by who started it, and keeps the files of a student only
               <ProjectTerminal
-                key={user?.id ?? 'guest'}
+                key={`${user?.id ?? 'guest'}/${lang}`}
                 slug={project.slug}
+                lang={lang}
                 signedIn={!!user}
                 onCommandRun={notifyRunComplete}
                 onChecked={passed}
@@ -548,12 +658,13 @@ function ProjectView({ project }: { project: Project }) {
 }
 
 // A Linux project's sandbox: a signed-in student's starts where they left it
-// (the server keeps its files after every command), a guest's from the
-// project's files. Reset starts it over from those, after asking a student,
-// whose kept files it forgets. Run Tests checks what the session left behind
+// (the server keeps its files after every command, apart for each language),
+// a guest's from the project's files in `lang`. Reset starts it over from
+// those, after asking a student, whose kept files in that language it forgets. Run Tests checks what the session left behind
 // against the project's checks.
 function ProjectTerminal({
   slug,
+  lang,
   signedIn,
   onCommandRun,
   onChecked,
@@ -561,6 +672,7 @@ function ProjectTerminal({
   onAskTutor,
 }: {
   slug: string;
+  lang: 'en' | 'ro';
   signedIn: boolean;
   onCommandRun: (exitCode: number | undefined) => void;
   onChecked: (passed: boolean) => void;
@@ -570,7 +682,7 @@ function ProjectTerminal({
   const { t } = useTranslation();
   // A command counts for the guest's sign-up nudge like a lesson's, as one that went well
   const commandRun = useCallback(() => onCommandRun(0), [onCommandRun]);
-  const terminal = useTerminalSession('linux', slug, commandRun, 'project');
+  const terminal = useTerminalSession('linux', slug, commandRun, 'project', lang);
   const [checking, setChecking] = useState(false);
   const [result, setResult] = useState<TerminalTestResult | null>(null);
   const [error, setError] = useState<string | null>(null);

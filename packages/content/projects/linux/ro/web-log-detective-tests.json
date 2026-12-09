@@ -1,0 +1,70 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "wc -l < raport/negasite.txt",
+      "expected": "35"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "grep -vc '\" 404 ' raport/negasite.txt",
+      "expected": "0"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "awk '{print $1, $2}' raport/top-vizitatori.txt",
+      "expected": "97 81.12.40.7\n75 92.85.3.114\n41 45.9.148.3\n34 5.2.199.20\n33 188.24.66.1"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "awk '{print $1, $2}' raport/pagini-stricate.txt",
+      "expected": "15 /meniu/deserturi\n10 /program\n10 /carduri-cadou"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "awk '{print $1, $2}' raport/pe-ore.txt",
+      "expected": "41 03\n20 09\n20 10\n20 11\n46 12\n34 13\n20 14\n20 15\n20 16\n20 17\n20 18\n22 19\n20 20\n20 21"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "wc -l < raport/intrus.txt",
+      "expected": "41"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "grep -vc '^45.9.148.3 ' raport/intrus.txt",
+      "expected": "0"
+    },
+    {
+      "kind": "file_contains",
+      "path": "raport/rezumat.txt",
+      "text": "Cereri: 343"
+    },
+    {
+      "kind": "file_contains",
+      "path": "raport/rezumat.txt",
+      "text": "Negasite: 35"
+    },
+    {
+      "kind": "file_contains",
+      "path": "raport/rezumat.txt",
+      "text": "Ora cea mai aglomerata: 12"
+    },
+    {
+      "kind": "file_contains",
+      "path": "raport/rezumat.txt",
+      "text": "Intrus: 45.9.148.3 (41 autentificari refuzate)"
+    },
+    {
+      "kind": "file_contains",
+      "path": "raport/rezumat.txt",
+      "text": "Bytes trimisi: 1936770"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "uniq"
+    }
+  ]
+}

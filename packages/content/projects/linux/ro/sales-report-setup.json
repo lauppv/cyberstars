@@ -1,0 +1,11 @@
+{
+  "cwd": "/home/student/magazin",
+  "dirs": ["magazin"],
+  "files": [
+    {
+      "path": "magazin/comenzi.csv",
+      "content": "comanda,data,client,oras,produs,cant,pret\n1001,2026-10-01,Ioana,Brasov,Ficus,2,30\n1002,2026-10-01,Paul,Cluj,Cactus,3,12\n1003,2026-10-02,Sofia,Timisoara,Monstera,2,45\n1004,2026-10-03,Dan,Timisoara,Monstera,3,45\n1005,2026-10-04,Alina,Iasi,Cactus,2,12\n1006,2026-10-04,Selma,Brasov,Fikus,1,30\n1007,2026-10-05,Ioana,Iasi,Monstera,1,45\n1008,2026-10-06,Ana,Iasi,Cactus,1,12\n1009,2026-10-07,Felix,Iasi,Ficus,2,30\n1010,2026-10-08,Sara,Iasi,Fikus,2,30\n1011,2026-10-08,Horia,Cluj,Cactus,1,12\n1012,2026-10-09,Sofia,Iasi,Monstera,1,45\n1013,2026-10-10,Sofia,Timisoara,Cactus,3,12\n1014,2026-10-11,Horia,Timisoara,Orhidee,2,38\n1015,2026-10-12,Horia,Constanta,Cactus,1,12\n1016,2026-10-12,Paul,Constanta,Feriga,1,18\n1017,2026-10-13,Selma,Iasi,Monstera,1,45\n1018,2026-10-14,Alina,Cluj,Cactus,3,12\n1019,2026-10-15,Sofia,Brasov,Orhidee,2,38\n1020,2026-10-16,Dan,Cluj,Monstera,3,45\n1021,2026-10-16,Ioana,Cluj,Orhidee,2,38\n1022,2026-10-17,Petru,Cluj,Cactus,2,12\n1023,2026-10-18,Sara,Iasi,Cactus,1,12\n1024,2026-10-19,Selma,Cluj,Ficus,1,30\n1025,2026-10-19,Petru,Cluj,Monstera,1,45\n1026,2026-10-20,Sara,Brasov,Cactus,1,12\n1027,2026-10-21,Ana,Iasi,Ficus,3,30\n1028,2026-10-22,Ioana,Iasi,Ficus,1,30\n1029,2026-10-23,Selma,Brasov,Ficus,2,30\n1030,2026-10-23,Selma,Cluj,Orhidee,3,38\n1031,2026-10-24,Sofia,Timisoara,Feriga,2,18\n1032,2026-10-25,Sofia,Timisoara,Limba soacrei,1,25\n1033,2026-10-26,Selma,Brasov,Ficus,1,30\n1034,2026-10-27,Horia,Cluj,Orhidee,2,38\n1035,2026-10-27,Ioana,Cluj,Cactus,3,12\n1036,2026-10-28,Horia,Constanta,Cactus,2,12\n1037,2026-10-29,Sofia,Iasi,Ficus,3,30\n1038,2026-10-30,Alina,Cluj,Monstera,1,45\n"
+    }
+  ],
+  "intro": "Comenzile din octombrie sunt in ~/magazin/comenzi.csv."
+}

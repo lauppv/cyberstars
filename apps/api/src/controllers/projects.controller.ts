@@ -52,10 +52,20 @@ export async function listCompletions(
   }
 }
 
+export async function workLangs(req: Request, res: Response, next: NextFunction): Promise<void> {
+  try {
+    const { language, slug } = req.params as Record<string, string>;
+    res.json({ langs: await projectsService.workLangs(req.user!.id, language, slug) });
+  } catch (err) {
+    next(err);
+  }
+}
+
 export async function getCode(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const { language, slug } = req.params as Record<string, string>;
-    const saved = await projectsService.getCode(req.user!.id, language, slug);
+    const lang = typeof req.query.lang === 'string' ? req.query.lang : undefined;
+    const saved = await projectsService.getCode(req.user!.id, language, slug, lang);
     res.json({ code: saved?.code ?? null, updatedAt: saved?.updatedAt.toISOString() ?? null });
   } catch (err) {
     next(err);
@@ -65,8 +75,8 @@ export async function getCode(req: Request, res: Response, next: NextFunction): 
 export async function saveCode(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const { language, slug } = req.params as Record<string, string>;
-    const { code, writer, seq } = req.body;
-    const updatedAt = await projectsService.saveCode(req.user!.id, language, slug, code, {
+    const { code, writer, seq, lang } = req.body;
+    const updatedAt = await projectsService.saveCode(req.user!.id, language, slug, lang, code, {
       writer,
       seq,
     });
@@ -88,6 +98,7 @@ export async function runTests(req: Request, res: Response, next: NextFunction):
       req.body.code,
       guestIpOf(req),
       requestWaitKey(req),
+      req.body.lang,
     );
     await completeIfPassed(req, result.status === 'passed', language, slug);
     res.json(result);

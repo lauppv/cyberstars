@@ -28,6 +28,12 @@ describe('tutorChatSchema', () => {
     expect(() => tutorChatSchema.parse({ ...valid, lang: 'fr' })).toThrow();
   });
 
+  it('takes the language the page shows its project in, only English or Romanian', () => {
+    expect(tutorChatSchema.parse({ ...valid, pageLang: 'en' }).pageLang).toBe('en');
+    expect(tutorChatSchema.parse(valid).pageLang).toBeUndefined();
+    expect(() => tutorChatSchema.parse({ ...valid, pageLang: 'fr' })).toThrow();
+  });
+
   it('takes a lesson or challenge the curriculum lists as the conversation', () => {
     const lesson = { courseKey: 'algo-python', lessonSlug: 'anagram-check' };
     expect(tutorChatSchema.parse({ ...valid, lesson }).lesson).toEqual(lesson);

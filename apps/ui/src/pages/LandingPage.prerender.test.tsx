@@ -81,13 +81,18 @@ describe('the pre-rendered landing page', () => {
     }
   });
 
-  it('links the Romanian page to the Romanian twins, with no projects', async () => {
+  it('links the Romanian page to the Romanian twins', async () => {
     await i18n.changeLanguage('ro');
     const html = prerender('ro');
-    for (const href of ['/ro/courses', '/ro/algorithms', '/ro/almanac', '/ro/getstarted']) {
+    for (const href of [
+      '/ro/courses',
+      '/ro/algorithms',
+      '/ro/projects',
+      '/ro/almanac',
+      '/ro/getstarted',
+    ]) {
       expect(html).toContain(`href="${href}"`);
     }
-    expect(html).not.toContain('href="/ro/projects"');
     expect(html).not.toContain('href="/projects"');
   });
 });

@@ -9,12 +9,13 @@ export function createTerminalSession(courseKey: string, lessonSlug: string, lan
   return api.post<TerminalSessionInfo>('/api/terminal/session', { courseKey, lessonSlug, lang });
 }
 
-// A Linux project's sandbox: where a signed-in student left it, or with
-// `fresh` the project's own files again, forgetting the kept ones
-export function createProjectTerminalSession(project: string, fresh = false) {
+// A Linux project's sandbox in `lang`: where a signed-in student left it in
+// that language, or with `fresh` the project's own files again, forgetting the
+// ones kept in that language
+export function createProjectTerminalSession(project: string, lang: 'en' | 'ro', fresh = false) {
   return api.post<TerminalSessionInfo>(
     '/api/terminal/session',
-    fresh ? { project, fresh } : { project },
+    fresh ? { project, lang, fresh } : { project, lang },
   );
 }
 

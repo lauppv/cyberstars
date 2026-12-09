@@ -356,6 +356,20 @@ describe('chat', () => {
     expect(mockTutor.askTutor).toHaveBeenCalledWith(expect.objectContaining({ uiLang: 'en' }));
   });
 
+  it("passes on the language a project's page shows it in, only when sent", async () => {
+    mockTutor.askTutor.mockReturnValue(answer({ type: 'done', finish: 'blocked' }));
+
+    await chat(
+      mockReq({ page: '/projects/linux/backup', pageLang: 'en' }),
+      mockRes() as unknown as Response,
+      vi.fn(),
+    );
+    await chat(mockReq(), mockRes() as unknown as Response, vi.fn());
+
+    expect(mockTutor.askTutor.mock.calls[0][0]).toMatchObject({ uiLang: 'ro', pageLang: 'en' });
+    expect(mockTutor.askTutor.mock.calls[1][0]).not.toHaveProperty('pageLang');
+  });
+
   it('tells the tutor it runs on prod when it does', async () => {
     Object.assign(config, { isProduction: true });
     mockTutor.askTutor.mockReturnValue(answer({ type: 'done', finish: 'blocked' }));

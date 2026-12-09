@@ -164,15 +164,18 @@ export async function runTerminalTests(
 // A Linux project's checks sit beside its steps
 // (packages/content/projects/linux/<slug>-tests.json) and only judge a session
 // started for that project, with its files.
+// The checks are in the language the session's files are in, which the page's
+// language chose when it started (`createProjectSession`)
 export async function runProjectTerminalTests(
   ownerKey: string,
   sessionId: string,
   slug: string,
 ): Promise<TerminalTestResult> {
-  const file = path.join(PROJECTS_DIR, 'linux', `${slug}-tests.json`);
-  if (!findProject('linux', slug) || !fs.existsSync(file)) {
-    throw new AppError(404, 'This project has no tests');
-  }
+  if (!findProject('linux', slug)) throw new AppError(404, 'This project has no tests');
+  const lang = getSessionView(sessionId, ownerKey)?.projectLang ?? 'en';
+  const dir = path.join(PROJECTS_DIR, 'linux', lang === 'ro' ? 'ro' : '');
+  const file = path.join(dir, `${slug}-tests.json`);
+  if (!fs.existsSync(file)) throw new AppError(404, 'This project has no tests');
   const spec = JSON.parse(fs.readFileSync(file, 'utf8')) as TerminalTestsSpec;
   return checkSession(ownerKey, sessionId, spec, slug);
 }

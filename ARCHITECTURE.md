@@ -37,8 +37,9 @@ cyberstars/
 │       │                          #   and web-dev (375, English + ro/)
 │       ├── algorithms/            # Challenge sets: python (20), java (20), c (32), and
 │       │                          #   trees-graphs (16) in python/, java/, c/
-│       ├── projects/              # Projects: python, java, c and linux, 10 each (English
-│       │                          #   only), catalogued in packages/shared/projects.ts
+│       ├── projects/              # Projects: python, java, c and linux, 10 each, catalogued
+│       │                          #   in packages/shared/projects.ts; Romanian twins in
+│       │                          #   <language>/ro/, their words in shared/projects-ro.ts
 │       ├── variants/              # Accepted and rejected solutions per tested lesson
 │       └── scripts/               # Static-content generator
 │
@@ -155,20 +156,21 @@ The judge runs the student's code in the owner's container and the reference sol
 | POST   | `/api/terminal/check`       | Owner | Check the sandbox's state; a pass completes the lesson |
 | DELETE | `/api/terminal/session/:id` | Owner | Close the terminal                                     |
 
-A Linux project opens the same terminal, with `{ project: <slug> }` in the session request, and is checked with `POST /api/terminal/project-check` (`{ sessionId, project }`), whose pass finishes it for a student.
+A Linux project opens the same terminal, with `{ project: <slug>, lang }` in the session request (the language's own files), and is checked with `POST /api/terminal/project-check` (`{ sessionId, project }`), whose pass finishes it for a student.
 
 ### Projects
 
-Open to everyone since 2026-11-15, in English only.
+Open to everyone since 2026-11-15, in English and Romanian: a run and the code carry the language the page shows the project in (`lang`), since each language has its own tests and keeps its own code.
 
-| Method | Endpoint                                  | Auth  | Description                                                                                |
-| ------ | ----------------------------------------- | ----- | ------------------------------------------------------------------------------------------ |
-| POST   | `/api/projects/:language/:slug/run`       | Owner | Run the project's tests; a pass finishes it for a student. 10/min                          |
-| GET    | `/api/projects/checks`                    | Yes   | The steps the student ticked                                                               |
-| PUT    | `/api/projects/:language/:slug/steps/:id` | Yes   | Tick or untick a step (only the student's note, never graded)                              |
-| GET    | `/api/projects/:language/:slug/code`      | Yes   | The student's code for a Python, C or Java project and its `updatedAt`, null before a save |
-| PUT    | `/api/projects/:language/:slug/code`      | Yes   | Save it (`{ code, writer, seq }`, a tab's late save dropped), answers `updatedAt`          |
-| GET    | `/api/projects/completions`               | Yes   | The projects the student finished                                                          |
+| Method | Endpoint                                  | Auth  | Description                                                                                           |
+| ------ | ----------------------------------------- | ----- | ----------------------------------------------------------------------------------------------------- |
+| POST   | `/api/projects/:language/:slug/run`       | Owner | Run the project's tests (`{ code, lang }`); a pass finishes it for a student. 10/min                  |
+| GET    | `/api/projects/checks`                    | Yes   | The steps the student ticked                                                                          |
+| PUT    | `/api/projects/:language/:slug/steps/:id` | Yes   | Tick or untick a step (only the student's note, never graded)                                         |
+| GET    | `/api/projects/:language/:slug/langs`     | Yes   | The languages the student has work in on the project                                                  |
+| GET    | `/api/projects/:language/:slug/code`      | Yes   | The student's code for a Python, C or Java project (`?lang=`) and its `updatedAt`, null before a save |
+| PUT    | `/api/projects/:language/:slug/code`      | Yes   | Save it (`{ code, writer, seq, lang }`, a tab's late save dropped), answers `updatedAt`               |
+| GET    | `/api/projects/completions`               | Yes   | The projects the student finished                                                                     |
 
 ### Forum
 
@@ -305,7 +307,7 @@ Defined in [`apps/api/prisma/schema.prisma`](apps/api/prisma/schema.prisma), cam
 - **User**, **Session**, **Curriculum**, **Lesson**: accounts, signed-in browsers (the SHA-256 of each token's secret, never the secret), courses and lesson metadata (the content stays in files)
 - **UserLessonProgress**, **UserSavedCode**, **LessonSubmission**, **DailyPick**: completion, saved code, judge attempts (the newest 20 per lesson) and the daily picks
 - **ForumCategory**, **ForumThread**, **ForumPost**, **ForumReaction**, **ForumThreadView**: the forum
-- **ProjectStepCheck**, **ProjectCompletion**, **ProjectCode**, **ProjectTerminal**: the project steps a student ticked, the projects their tests passed, their code for each Python, C or Java project, and their files and commands in each Linux project's terminal
+- **ProjectStepCheck**, **ProjectCompletion**, **ProjectCode**, **ProjectTerminal**: the project steps a student ticked, the projects their tests passed, their code for each Python, C or Java project, and their files and commands in each Linux project's terminal, apart for each language
 - **SupportTicket**, **SupportMessage**, **Notification**, **Announcement**, **AnnouncementOpener**, **Poll**, **PollOption**, **PollVoter**, **PollViewer**, **PollAnswer**: support, the bell, and the announcements and polls sent (an opener, a voter and a viewer are kept only so each account counts once)
 - **Conversation**, **DirectMessage**, **DmReaction**, **Connection**, **UserBlock**: messages, connections and blocks
 - **TutorConversation**, **TutorMessage**, **TutorPrompt**, **UsageWindow**: the tutor's conversations, the students' messages counted for the admin page (a time each, no account) and the usage limits

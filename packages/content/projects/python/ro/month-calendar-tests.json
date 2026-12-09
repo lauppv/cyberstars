@@ -1,0 +1,25 @@
+{
+  "comparator": "trimmed",
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "2026 11 3\n5\nZ 14.11 Mama\nZ 23.11 Ana\nS 30.11 Sfantul Andrei\nS 25.12 Craciun\nZ 2.11 Bunica Ana\n"
+    },
+    {
+      "visible": true,
+      "stdin": "2024 2 1\n0\n"
+    },
+    {
+      "stdin": "2023 12 3\n4\nZ 29.2 Tanti Lia\nS 1.1 Anul Nou\nS 2.1 A doua zi de Anul Nou\nS 24.2 Dragobete\n"
+    },
+    {
+      "stdin": "1900 2 2\n1\nZ 29.2 Nimeni\n"
+    },
+    {
+      "stdin": "2000 2 1\n2\nZ 29.2 Unchiul Leo\nS 26.2 Sarbatoare de sambata\n"
+    },
+    {
+      "stdin": "2031 6 1\n3\nZ 5.6 Ana\nZ 5.6 Dan\nS 1.6 Ziua Copilului\n"
+    }
+  ]
+}

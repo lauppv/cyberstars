@@ -1,0 +1,16 @@
+{
+  "comparator": "trimmed",
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "2\nLaser 20\nInkjet 5\ntrimite ana 30 normal\ntrimite dan 8 normal\ntrimite ioana 12 urgent\ntrimite radu 50 normal\ncoada\nasteapta 2\ncoada\nblocaj Inkjet\ncoada\nasteapta 3\nanuleaza 4\nanuleaza 4\nreparat Inkjet\ntrimite mara 6 urgent\ntrimite sara 4 normal\nasteapta 2\nraport\ntrimite ana multe normal\ntrimite ana 3 curand\nasteapta zero\ntipareste\niesire\n"
+    },
+    {
+      "visible": true,
+      "stdin": "1\nBirou 10\ntrimite ana 25 normal\ntrimite dan 5 urgent\ntrimite eva 5 urgent\nasteapta 1\ncoada\nblocaj Birou\ncoada\nreparat Birou\nasteapta 5\nraport\niesire\n"
+    },
+    {
+      "stdin": "3\nA 4\nB 4\nC 100\nraport\ncoada\ntrimite x 8 normal\ntrimite y 8 normal\ntrimite z 8 normal\ntrimite w 8 normal\nasteapta 1\nanuleaza 4\nanuleaza 3\nanuleaza 9\nblocaj Z\nasteapta 2\nraport\niesire\n"
+    }
+  ]
+}

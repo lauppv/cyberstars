@@ -1,0 +1,25 @@
+{
+  "comparator": "trimmed",
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "3\nB01|Morometii|Marin Preda|2\nB02|Enigma Otiliei|George Calinescu|1\nB03|Amintiri din copilarie|Ion Creanga|3\nlista\ncauta ma\ncauta CREANGA\ncauta zzz\niesire\n"
+    },
+    {
+      "visible": true,
+      "stdin": "3\nB01|Morometii|Marin Preda|2\nB02|Enigma Otiliei|George Calinescu|1\nB03|Amintiri din copilarie|Ion Creanga|3\nimprumuta Ana B01 3\nimprumuta Ana B09 3\nimprumuta Radu B02 4\nimprumuta Ana B02 5\nimprumuta Ana B01 5\nimprumuta Ana B03 6\nimprumuta Ana B02 6\nlista\nreturneaza Ana B01 10\nreturneaza Ana B01 11\nreturneaza Ana B09 11\nmembru Ana\nmembru Mihai\niesire\n"
+    },
+    {
+      "stdin": "4\nB01|Morometii|Marin Preda|2\nB02|Enigma Otiliei|George Calinescu|1\nB03|Amintiri din copilarie|Ion Creanga|3\nB04|Povestea lui Harap-Alb|Ion Creanga|1\nimprumuta Ana B01 3\nimprumuta Ana B03 7\nimprumuta Ana B04 7\nimprumuta Ana B02 8\nreturneaza Ana B01 20\nreturneaza Ana B03 22\nmembru Ana\nplateste Ana 10\nplateste Ana 2\nplateste Mihai 1\nimprumuta Radu B01 1\nreturneaza Radu B01 30\nimprumuta Radu B03 31\nplateste Radu 5\nimprumuta Radu B03 31\nraport 40\niesire\n"
+    },
+    {
+      "stdin": "3\nB01|Morometii|Marin Preda|2\nB02|Enigma Otiliei|George Calinescu|1\nB03|Amintiri din copilarie|Ion Creanga|3\nraport 1\nimprumuta Ana B01 3\nimprumuta Radu B01 4\nimprumuta Radu B02 4\nreturneaza Ana B01 18\nimprumuta Ioana B01 19\nraport 20\niesire\n"
+    },
+    {
+      "stdin": "2\nB01|Morometii|Marin Preda|2\nB02|Enigma Otiliei|George Calinescu|1\n\nimprumta Ana B01 3\nimprumuta Ana B01\nimprumuta Ana B01 trei\ncauta\ncauta a b\nreturneaza Ana B01 x\nplateste Ana multi\nplateste Ana\nmembru\nraport\nraport curand\nlista\niesire\n"
+    },
+    {
+      "stdin": "5\nC1|Micul Print|Antoine de Saint-Exupery|2\nC2|Pippi Sosetica|Astrid Lindgren|1\nC3|Charlie si fabrica de ciocolata|Roald Dahl|2\nC4|Uriasul cel prietenos|Roald Dahl|1\nC5|Heidi, fetita muntilor|Johanna Spyri|1\ncauta dahl\nimprumuta Ana C3 1\nimprumuta Dan C3 2\nimprumuta Eva C3 3\nimprumuta Ana C4 3\nimprumuta Ana C5 3\nimprumuta Ana C1 4\nreturneaza Dan C3 40\nmembru Dan\nimprumuta Dan C1 41\nplateste Dan 13.00\nimprumuta Dan C1 41\nraport 41\niesire\n"
+    }
+  ]
+}

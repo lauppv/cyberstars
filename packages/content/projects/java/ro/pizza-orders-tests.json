@@ -1,0 +1,16 @@
+{
+  "comparator": "trimmed",
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "4\nMargherita 25\nDiavola 32\nFunghi 28\nQuattro 35\nmeniu\ncomanda Ana\nadauga 1 Margherita mare\nadauga 1 Diavola mica ardei\nadauga 1 Hawaii mare\nadauga 1 Funghi imensa\nadauga 1 Funghi medie ananas\narata 1\nadauga 1 Funghi medie cascaval masline\narata 1\ntrimite 1 5\nadauga 1 Quattro mare\ncomanda Dan\nadauga 2 Quattro mare\nadauga 2 Quattro medie sunca\ntrimite 2 2.5\ntrimite 3 2\ntrimite 2 x\nraport\nadauga doi Margherita mare\nadauga 2\ncoace 2\n\ninchide\n"
+    },
+    {
+      "visible": true,
+      "stdin": "2\nCapricciosa 40\nCalzone 30\ncomanda Mara\nadauga 1 Capricciosa MARE cascaval sunca masline\nadauga 1 Calzone Medie\nadauga 1 Calzone mica ardei ardei\narata 1\ntrimite 1 3\narata 1\ncomanda Radu\ntrimite 2 1\nadauga 2 Calzone mare\nadauga 2 Calzone mare\nadauga 2 Calzone mare\narata 2\ntrimite 2 10.5\nraport\ninchide\n"
+    },
+    {
+      "stdin": "1\nMargherita 25\nraport\narata 1\ncomanda\nadauga 1\narata x\nmeniu\ninchide\n"
+    }
+  ]
+}

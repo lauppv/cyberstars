@@ -1,0 +1,65 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "wc -l < magazin/date.csv",
+      "expected": "38"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "grep -c '^comanda,' magazin/date.csv",
+      "expected": "0"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "grep -c Fikus magazin/curat.csv",
+      "expected": "0"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "grep -c ',Ficus,' magazin/curat.csv",
+      "expected": "10"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "cat magazin/pe-orase.txt",
+      "expected": "665 Cluj\n513 Iasi\n398 Timisoara\n268 Brasov\n54 Constanta"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "cat magazin/pe-produse.txt",
+      "expected": "23 Cactus\n18 Ficus\n13 Monstera\n11 Orhidee\n3 Feriga\n1 Limba soacrei"
+    },
+    {
+      "kind": "file_contains",
+      "path": "magazin/raport.txt",
+      "text": "Comenzi: 38"
+    },
+    {
+      "kind": "file_contains",
+      "path": "magazin/raport.txt",
+      "text": "Plante trimise: 69"
+    },
+    {
+      "kind": "file_contains",
+      "path": "magazin/raport.txt",
+      "text": "Incasari: 1898"
+    },
+    {
+      "kind": "file_contains",
+      "path": "magazin/raport.txt",
+      "text": "Cel mai bun oras: Cluj"
+    },
+    {
+      "kind": "file_contains",
+      "path": "magazin/raport.txt",
+      "text": "Cea mai vanduta: Cactus"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "awk"
+    }
+  ]
+}

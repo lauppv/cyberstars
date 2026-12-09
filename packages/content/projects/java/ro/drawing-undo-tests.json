@@ -1,0 +1,19 @@
+{
+  "comparator": "trimmed",
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "12 6\ndreptunghi 1 1 6 4 #\numple 3 2 o\ntext 8 1 HEI\narata\nlinie 0 5 11 5 =\narata\nanuleaza\nanuleaza\narata\nrefa\numple 0 0 ~\narata\nistoric\nrefa\nanuleaza\nanuleaza\nanuleaza\nanuleaza\nanuleaza\nanuleaza\nistoric\narata\niesire\n"
+    },
+    {
+      "visible": true,
+      "stdin": "5 3\narata\ntext 0 1 SALUTLUME\narata\nanuleaza\nistoric\niesire\n"
+    },
+    {
+      "stdin": "8 5\ndreptunghi 0 0 8 5 *\ndreptunghi 2 1 4 3 *\numple 3 2 x\numple 0 0 .\narata\nanuleaza\nanuleaza\nrefa\numple 3 2 *\narata\nrefa\nistoric\nlinie 7 0 7 4 |\nlinie 0 0 3 3 /\nlinie 5 4 1 4 -\narata\nanuleaza\nanuleaza\nanuleaza\nanuleaza\nrefa\narata\niesire\n"
+    },
+    {
+      "stdin": "4 4\ndreptunghi 2 2 5 5 #\ntext -1 0 abc\nlinie 3 3 3 -2 !\narata\numple 9 9 x\numple 0 0 ##\ndreptunghi 1 2 3\ntext unu 1 a\npulverizeaza 1 1\nistoric\niesire\n"
+    }
+  ]
+}

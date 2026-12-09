@@ -1,0 +1,24 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "cat contacte/unite.csv",
+      "expected": "Ana Lupu,0722111222\nCabinet Dr. Enache,0264555666\nDan Radu,0733777888\nDan Radu,0799888777\nFlorin Vasile,0755123456\nGabriela Nica,0766432100\nInstalator Horia,0742600700\nIoana Vlad,0740202303\nMama,0721000111\nMihai Halip,0744333444\nPizzeria Roma,0264999000\nSofia Stan,"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "cat contacte/contacte.csv",
+      "expected": "nume,telefon\nAna Lupu,0722111222\nCabinet Dr. Enache,0264555666\nDan Radu,0799888777\nFlorin Vasile,0755123456\nGabriela Nica,0766432100\nInstalator Horia,0742600700\nIoana Vlad,0740202303\nMama,0721000111\nMihai Halip,0744333444\nPizzeria Roma,0264999000\nSofia Stan,"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "awk"
+    },
+    {
+      "kind": "command",
+      "name": "sort"
+    }
+  ]
+}

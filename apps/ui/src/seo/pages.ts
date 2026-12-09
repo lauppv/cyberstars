@@ -8,6 +8,7 @@ import type { AlmanacArticle, AlmanacCard } from '@cyberstars/shared/almanac';
 import { ALGO_COURSE_KEYS, LISTED_COURSE_KEYS, baseLanguage } from '@cyberstars/shared/constants';
 import { PREVIEW_FEATURES } from '@cyberstars/shared/features';
 import { PROJECTS, PROJECT_LANGUAGES, type ProjectLanguage } from '@cyberstars/shared/projects';
+import { localizeProject } from '@cyberstars/shared/projects-ro';
 import { courseLabel, courseTitle } from '../constants/courses';
 import { lessonTitle } from '../services/lessonService';
 import { twinPath, type Lang } from '../i18n';
@@ -20,8 +21,12 @@ export interface ContentSource {
   lesson(courseKey: string, slug: string, lang: Lang): { text: string; modified: string } | null;
   almanac(lang: Lang): AlmanacCard[];
   article(slug: string, lang: Lang): { article: AlmanacArticle; modified: string } | null;
-  // A project's text, in English only like the projects themselves
-  project(language: ProjectLanguage, slug: string): { text: string; modified: string } | null;
+  // A project's text in a language, null where it has none
+  project(
+    language: ProjectLanguage,
+    slug: string,
+    lang: Lang,
+  ): { text: string; modified: string } | null;
 }
 
 export interface Link {
@@ -324,25 +329,42 @@ export function buildPages(source: ContentSource): Page[] {
   return pages;
 }
 
-// The projects are in English only, so each of their pages is too: the list,
-// a page per language and one per project, none with a Romanian twin
+// The projects: the list, a page per language and one per project, in each
+// language. A list says only the projects there in its language, and a
+// project's page has a twin where its text is in the other language too.
 function projectPages(source: ContentSource): Page[] {
-  const lang: Lang = 'en';
+  return LANGS.flatMap((lang) => projectPagesIn(source, lang));
+}
+
+function projectPagesIn(source: ContentSource, lang: Lang): Page[] {
   const t = i18n.getFixedT(lang);
   const free = t('seo.free');
-  const projectsLink = { path: '/projects', label: t('nav.projects') };
-  const only = (path: string): Page['alternates'] => ({ en: path });
+  const projectsLink = { path: twinPath('/projects', lang), label: t('nav.projects') };
+  // Where a project lives in each language its text exists in
+  const projectAlternates = (language: ProjectLanguage, slug: string): Page['alternates'] => {
+    const alternates: Page['alternates'] = {};
+    for (const l of LANGS) {
+      if (source.project(language, slug, l)) {
+        alternates[l] = twinPath(`/projects/${language}/${slug}`, l);
+      }
+    }
+    return alternates;
+  };
 
   const pages: Page[] = [];
   const languages = PROJECT_LANGUAGES.flatMap((language) => {
     const name = courseLabel(language, t);
     const setName = t('projects.setTitle', { language: name });
     const description = t(`projects.desc.${language}`);
-    const link = { path: `/projects/${language}`, label: setName };
-    const projects = PROJECTS.filter((p) => p.language === language).flatMap((project) => {
-      const content = source.project(language, project.slug);
+    const link = { path: twinPath(`/projects/${language}`, lang), label: setName };
+    const projects = PROJECTS.filter((p) => p.language === language).flatMap((p) => {
+      const content = source.project(language, p.slug, lang);
       if (!content) return [];
-      const projectLink = { path: `/projects/${language}/${project.slug}`, label: project.title };
+      const project = localizeProject(p, lang);
+      const projectLink = {
+        path: twinPath(`/projects/${language}/${project.slug}`, lang),
+        label: project.title,
+      };
       return [{ project, content, link: projectLink }];
     });
     if (projects.length === 0) return [];
@@ -354,7 +376,7 @@ function projectPages(source: ContentSource): Page[] {
         lang,
         title: t('seo.projectTitle', { project: project.title, language: name }),
         description: freeFirst(free, project.summary),
-        alternates: only(projectLink.path),
+        alternates: projectAlternates(language, project.slug),
         breadcrumb,
         view: {
           kind: 'project',
@@ -372,7 +394,7 @@ function projectPages(source: ContentSource): Page[] {
       lang,
       title: t('seo.projectListTitle', { language: name }),
       description: freeFirst(free, description),
-      alternates: only(link.path),
+      alternates: everywhere(`/projects/${language}`),
       breadcrumb: [projectsLink, link],
       view: {
         kind: 'projectSet',
@@ -393,7 +415,7 @@ function projectPages(source: ContentSource): Page[] {
       lang,
       title: t('seo.projectsTitle'),
       description: t('seo.projectsDescription'),
-      alternates: only(projectsLink.path),
+      alternates: everywhere('/projects'),
       breadcrumb: [projectsLink],
       view: {
         kind: 'projects',

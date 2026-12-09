@@ -1,0 +1,22 @@
+{
+  "comparator": "trimmed",
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "cuvinte: carne parte carte lapte salam copac capac cacao papuc alama lemne verde stele balon tipar\ncarte: carne parte carte\ncapac: papuc alama copac cacao abcde capa capac\nverde: balon salam tipar lapte stele lemne carne\nstele: lemne stele\n"
+    },
+    {
+      "visible": true,
+      "stdin": "cuvinte: Carne Parte\ncarne: parte carne\n"
+    },
+    {
+      "stdin": "cuvinte: eleve verde lemne stele teren rebel reper\neleve: verde lemne stele teren rebel reper\nreper: eleve lemne\nstele: teren stele teren\nverde: REPER LEMNE Verde\n"
+    },
+    {
+      "stdin": "cuvinte: robot motor rotor tutor popor\nrotor: robot motor tutor popor robot motor robot\nmotor: rotor tutori motor\n"
+    },
+    {
+      "stdin": "cuvinte: zzzzz\n"
+    }
+  ]
+}

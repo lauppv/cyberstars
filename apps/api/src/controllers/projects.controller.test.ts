@@ -8,6 +8,7 @@ const mockService = {
   complete: vi.fn(),
   getCode: vi.fn(),
   saveCode: vi.fn(),
+  workLangs: vi.fn(),
 };
 vi.mock('../services/projects.service.js', () => mockService);
 const mockRunProjectTests = vi.fn();
@@ -15,7 +16,7 @@ vi.mock('../services/lesson-tests.service.js', () => ({
   runProjectTests: (...a: unknown[]) => mockRunProjectTests(...a),
 }));
 
-const { listChecks, setCheck, listCompletions, runTests, getCode, saveCode } =
+const { listChecks, setCheck, listCompletions, runTests, getCode, saveCode, workLangs } =
   await import('./projects.controller.js');
 
 function mockRes(): Response {
@@ -88,7 +89,7 @@ describe('runTests', () => {
       ip: '127.0.0.1',
       get: () => undefined,
       params: { language: 'python', slug: 'library-desk' },
-      body: { code: 'print(1)' },
+      body: { code: 'print(1)', lang: 'ro' },
     }) as unknown as Request;
 
   it('judges the program, and a signed-in student’s pass finishes the project', async () => {
@@ -102,6 +103,7 @@ describe('runTests', () => {
       'print(1)',
       undefined,
       null,
+      'ro',
     );
     expect(mockService.complete).toHaveBeenCalledWith(7, 'python', 'library-desk');
     expect(res.json).toHaveBeenCalledWith({ status: 'passed' });
@@ -128,17 +130,41 @@ describe('runTests', () => {
   });
 });
 
-describe('getCode', () => {
+describe('workLangs', () => {
   const req = {
     user: { id: 7 },
     params: { language: 'python', slug: 'library-desk' },
   } as unknown as Request;
 
-  it('answers the student’s code, null before the first save', async () => {
+  it('answers the languages the student has work kept in', async () => {
+    mockService.workLangs.mockResolvedValue(['en']);
+    const res = mockRes();
+    await workLangs(req, res, vi.fn());
+    expect(mockService.workLangs).toHaveBeenCalledWith(7, 'python', 'library-desk');
+    expect(res.json).toHaveBeenCalledWith({ langs: ['en'] });
+  });
+
+  it('hands a failure on', async () => {
+    const err = new Error('db down');
+    mockService.workLangs.mockRejectedValue(err);
+    const next = vi.fn();
+    await workLangs(req, mockRes(), next);
+    expect(next).toHaveBeenCalledWith(err);
+  });
+});
+
+describe('getCode', () => {
+  const req = {
+    user: { id: 7 },
+    params: { language: 'python', slug: 'library-desk' },
+    query: { lang: 'ro' },
+  } as unknown as Request;
+
+  it('answers the student’s code in the page’s language, null before the first save', async () => {
     mockService.getCode.mockResolvedValue(null);
     const res = mockRes();
     await getCode(req, res, vi.fn());
-    expect(mockService.getCode).toHaveBeenCalledWith(7, 'python', 'library-desk');
+    expect(mockService.getCode).toHaveBeenCalledWith(7, 'python', 'library-desk', 'ro');
     expect(res.json).toHaveBeenCalledWith({ code: null, updatedAt: null });
   });
 
@@ -168,17 +194,21 @@ describe('saveCode', () => {
   const req = {
     user: { id: 7 },
     params: { language: 'python', slug: 'library-desk' },
-    body: { code: 'print(1)', writer: 'tab', seq: 2 },
+    body: { code: 'print(1)', writer: 'tab', seq: 2, lang: 'ro' },
   } as unknown as Request;
 
   it('saves the code and answers when the account’s code was saved', async () => {
     mockService.saveCode.mockResolvedValue(new Date('2026-11-30T10:00:00Z'));
     const res = mockRes();
     await saveCode(req, res, vi.fn());
-    expect(mockService.saveCode).toHaveBeenCalledWith(7, 'python', 'library-desk', 'print(1)', {
-      writer: 'tab',
-      seq: 2,
-    });
+    expect(mockService.saveCode).toHaveBeenCalledWith(
+      7,
+      'python',
+      'library-desk',
+      'ro',
+      'print(1)',
+      { writer: 'tab', seq: 2 },
+    );
     expect(res.json).toHaveBeenCalledWith({ updatedAt: '2026-11-30T10:00:00.000Z' });
   });
 

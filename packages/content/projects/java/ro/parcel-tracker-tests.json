@@ -1,0 +1,16 @@
+{
+  "comparator": "trimmed",
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "trimite P1 Iasi Brasov 2.5 1\ntrimite P2 Iasi Arad 0.8 1\ntrimite P3 Constanta Brasov 14 2\ntrimite P1 Iasi Brasov 1 1\ntrimite P4 Iasi Iasi 1 1\ntrimite P5 Iasi Brasov 45 1\ndepozit Iasi\nscaneaza P1 livrare 1\nscaneaza P1 plecare 1\nscaneaza P1 sosire 2 Sibiu\nscaneaza P1 livrare 2\nscaneaza P1 plecare 2\nscaneaza P1 sosire 3 Brasov\nscaneaza P1 livrare 3\nscaneaza P1 esec 3\nscaneaza P1 livrare 4\nscaneaza P1 predare 4\nurmareste P1\nscaneaza P2 plecare 1\nscaneaza P2 sosire 2 Arad\nscaneaza P2 livrare 2\nscaneaza P2 esec 2\nscaneaza P2 livrare 3\nscaneaza P2 esec 3\nscaneaza P2 livrare 4\nscaneaza P2 esec 4\nurmareste P2\nscaneaza P2 livrare 5\nscaneaza P3 zbor 3\nscaneaza P9 plecare 3\ndepozit Constanta\nintarziate 7\nraport\ntrimite P6 Iasi Brasov greu 2\nscaneaza P3 sosire 3\nurmareste\niesire\n"
+    },
+    {
+      "visible": true,
+      "stdin": "trimite A1 Oradea Pitesti 10 3\ntrimite A2 Pitesti Oradea 10.5 3\nscaneaza A1 plecare 3\nscaneaza A1 sosire 4 Pitesti\nscaneaza A1 plecare 4\nscaneaza A1 sosire 5 Oradea\nscaneaza A1 livrare 5\nscaneaza A1 plecare 5\nscaneaza A1 sosire 6 Pitesti\nscaneaza A1 livrare 6\nscaneaza A1 predare 6\nurmareste A1\nscaneaza A1 esec 7\ndepozit Pitesti\nintarziate 6\nintarziate 8\nraport\niesire\n"
+    },
+    {
+      "stdin": "raport\nintarziate 1\ntrimite B1 Brasov Brasov 2 1\ntrimite B1 Brasov Iasi 0 1\ntrimite B1 Brasov Iasi 31 1\ntrimite B1 Brasov Iasi 1 1\nurmareste B1\nscaneaza B1 esec 2\nscaneaza B1 sosire 2 Iasi\nscaneaza B1 teleportare 2\ndepozit Iasi\ndepozit Brasov\niesire\n"
+    }
+  ]
+}

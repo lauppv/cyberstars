@@ -140,7 +140,7 @@ describe('terminal routes: owner resolution (requireOwner)', () => {
     expect(mockSessionService.destroySession).not.toHaveBeenCalled();
   });
 
-  it("starts a Linux project's sandbox when the body names a project", async () => {
+  it("starts a Linux project's sandbox in the page's language when the body names a project", async () => {
     mockSessionService.createProjectSession.mockResolvedValue({
       sessionId: 'sid',
       cwd: '/home/student',
@@ -149,15 +149,16 @@ describe('terminal routes: owner resolution (requireOwner)', () => {
     const res = await request(app)
       .post('/api/terminal/session')
       .set('Cookie', SESSION_COOKIE)
-      .send({ project: 'night-shift-logs' });
+      .send({ project: 'night-shift-logs', lang: 'ro' });
 
     expect(res.status).toBe(200);
-    // The student's kept files come back
+    // The student's kept files in that language come back
     expect(mockSessionService.createProjectSession).toHaveBeenCalledWith(
       'night-shift-logs',
       'user:42',
       undefined,
       { userId: 42, fresh: undefined },
+      'ro',
     );
     expect(mockSessionService.createSession).not.toHaveBeenCalled();
   });
@@ -179,6 +180,7 @@ describe('terminal routes: owner resolution (requireOwner)', () => {
       'user:42',
       undefined,
       { userId: 42, fresh: true },
+      undefined,
     );
   });
 
@@ -198,6 +200,7 @@ describe('terminal routes: owner resolution (requireOwner)', () => {
       'night-shift-logs',
       `guest:${GUEST}`,
       '127.0.0.1',
+      undefined,
       undefined,
     );
   });

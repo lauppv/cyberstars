@@ -143,6 +143,7 @@ export async function chat(req: Request, res: Response, next: NextFunction) {
       ...(lesson && { lesson: await lessonWork(userId, lesson, req.body.work) }),
       page: req.body.page,
       uiLang: req.body.lang === 'ro' ? 'ro' : 'en',
+      ...(req.body.pageLang && { pageLang: req.body.pageLang }),
       about,
       role,
       isProd: config.isProduction,

@@ -14,7 +14,8 @@
 //                                   (see visuals.ts); a web course also
 //                                   gets its images, <courseKey>/assets/
 //   <public>/projects/<language>/ : each project's steps (<slug>.md), copied
-//                                   from packages/content/projects/
+//                                   from packages/content/projects/, and
+//                                   its Romanian ones in ro/
 //
 // The app names its static files folder; the UI runs it before dev and build:
 //
@@ -209,6 +210,13 @@ for (const project of PROJECTS) {
   fs.mkdirSync(path.join(PROJECTS_OUT, project.language), { recursive: true });
   fs.copyFileSync(src, path.join(PROJECTS_OUT, project.language, file));
   projectFiles++;
+  // Its Romanian text, when it has one, in ro/ beside it like a lesson's
+  const roSrc = path.join(PROJECTS_DIR, project.language, 'ro', file);
+  if (fs.existsSync(roSrc)) {
+    fs.mkdirSync(path.join(PROJECTS_OUT, project.language, 'ro'), { recursive: true });
+    fs.copyFileSync(roSrc, path.join(PROJECTS_OUT, project.language, 'ro', file));
+    projectFiles++;
+  }
 }
 
 if (broken.length) {

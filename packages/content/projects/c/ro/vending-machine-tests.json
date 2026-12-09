@@ -1,0 +1,19 @@
+{
+  "comparator": "trimmed",
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "3\nA1 Apa 250 2\nA2 Chipsuri 380 1\nB1 Cafea 420 3\nlista\nmoneda 100\nmoneda 20\nmoneda 100\ncumpara A9\ncumpara A2\nmoneda 100\ncumpara A1\nmoneda 500\ncumpara A2\nmoneda 100\nmoneda 100\nmoneda 100\nmoneda 50\ncumpara A2\nmoneda 500\nmoneda 500\ncumpara B1\nmoneda 50\nrestituie\nrestituie\nreumple A2 4\nlista\nmoneda 500\ncumpara B1\nraport\ndanseaza\niesire\n"
+    },
+    {
+      "visible": true,
+      "stdin": "2\nA1 Guma 150 3\nA2 Ceai 330 1\nmoneda 500\ncumpara A2\nmoneda 500\ncumpara A2\nrestituie\nmoneda 10\nmoneda 10\nmoneda 50\ncumpara A1\nmoneda 100\ncumpara A1\nraport\niesire\n"
+    },
+    {
+      "stdin": "2\nX1 Baton 260 5\nX2 Bomboane 120 1\nmoneda 100\nmoneda 100\nmoneda 100\ncumpara X1\nmoneda 100\nmoneda 100\nmoneda 100\ncumpara X1\nmoneda 100\nmoneda 100\nmoneda 100\ncumpara X1\nmoneda 100\nmoneda 100\nmoneda 100\ncumpara X1\nmoneda 100\nmoneda 100\nmoneda 100\ncumpara X1\nmoneda 100\nmoneda 100\nmoneda 100\ncumpara X1\nlista\nraport\nmoneda abc\nreumple X1 doua\nreumple Y1 3\nreumple X1 0\nreumple X1 4\nlista\niesire\n"
+    },
+    {
+      "stdin": "3\nA1 Apa 250 0\nB1 Suc 400 2\nC1 Biscuit 90 9\nlista\ncumpara A1\ncumpara C1\nmoneda 50\nmoneda 50\ncumpara C1\nmoneda 500\ncumpara B1\ndanseaza acum\niesire\n"
+    }
+  ]
+}

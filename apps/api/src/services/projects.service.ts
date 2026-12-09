@@ -5,6 +5,7 @@ import {
   type ProjectCompletionDTO,
   type ProjectLanguage,
 } from '@cyberstars/shared/projects';
+import { projectLang, type ProjectLang } from '@cyberstars/shared/projects-ro';
 import * as projectsRepo from '../repositories/projects.repository.js';
 
 // The ticks of steps still in the catalog: a step taken out of a project
@@ -57,31 +58,51 @@ export async function complete(userId: number, language: string, slug: string): 
 }
 
 // Only a project in Python, C or Java has code to keep: a Linux project's work
-// lives in its terminal
-function codeProject(language: string, slug: string) {
+// lives in its terminal. Answers the language its code is kept in for the
+// page's `lang`: the one the project is shown in (`projectLang`)
+function codeProject(language: string, slug: string, lang: string | undefined): ProjectLang {
   const project = findProject(language, slug);
   if (!project) throw new AppError(404, 'Project not found');
   if (project.language === 'linux') throw new AppError(400, 'This project has no code to save');
+  return projectLang(project, lang);
 }
 
-// The student's code for the project and when it was saved, or null before
-// their first save
+// The languages the student has work kept in for a project: its code, or for
+// a Linux project its terminal's files. A project started in one language
+// opens in it while the other has nothing yet.
+export async function workLangs(
+  userId: number,
+  language: string,
+  slug: string,
+): Promise<ProjectLang[]> {
+  const project = findProject(language, slug);
+  if (!project) throw new AppError(404, 'Project not found');
+  const langs =
+    project.language === 'linux'
+      ? await projectsRepo.findTerminalLangs(userId, slug)
+      : await projectsRepo.findCodeLangs(userId, language, slug);
+  return (['en', 'ro'] as const).filter((l) => langs.includes(l));
+}
+
+// The student's code for the project in the page's `lang` and when it was
+// saved, or null before their first save there
 export async function getCode(
   userId: number,
   language: string,
   slug: string,
+  lang: string | undefined,
 ): Promise<{ code: string; updatedAt: Date } | null> {
-  codeProject(language, slug);
-  return projectsRepo.findCode(userId, language, slug);
+  return projectsRepo.findCode(userId, language, slug, codeProject(language, slug, lang));
 }
 
 export async function saveCode(
   userId: number,
   language: string,
   slug: string,
+  lang: string | undefined,
   code: string,
   writer: projectsRepo.CodeWriter,
 ): Promise<Date> {
-  codeProject(language, slug);
-  return projectsRepo.saveCode(userId, language, slug, code, writer);
+  const kept = codeProject(language, slug, lang);
+  return projectsRepo.saveCode(userId, language, slug, kept, code, writer);
 }

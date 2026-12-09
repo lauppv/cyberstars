@@ -7,8 +7,14 @@ export const createSessionSchema = z.union([
     lessonSlug: z.string().min(1),
     lang: z.enum(['en', 'ro']).optional(),
   }),
-  // `fresh`: start over from the project's own files, forgetting the kept ones
-  z.object({ project: z.string().min(1).max(100), fresh: z.boolean().optional() }),
+  // `fresh`: start over from the project's own files, forgetting the kept ones.
+  // `lang` is the page's language, whose files it starts with when the project
+  // has it (English else).
+  z.object({
+    project: z.string().min(1).max(100),
+    lang: z.enum(['en', 'ro']).optional(),
+    fresh: z.boolean().optional(),
+  }),
 ]);
 
 export const execSchema = z.object({

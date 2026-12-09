@@ -1,0 +1,15 @@
+{
+  "cwd": "/home/student/contacte",
+  "dirs": ["contacte"],
+  "files": [
+    {
+      "path": "contacte/telefon-vechi.csv",
+      "content": "Ana Lupu,07 22 11 12 22\nMihai Halip,07 44 33 34 44\nCabinet Dr. Enache,02 64 55 56 66\nDan Radu,07 33 77 78 88\nSofia Stan,\nFlorin Vasile,07 55 12 34 56\nMama,07 21 00 01 11\nPizzeria Roma,02 64 99 90 00\n"
+    },
+    {
+      "path": "contacte/telefon-nou.csv",
+      "content": "Mama,+40 7 21 00 01 11\nAna Lupu,+40722111222\nDan Radu,07 33 77 78 88\nDan Radu,07 99 88 87 77\nGabriela Nica,+40 7 66 43 21 00\nFlorin Vasile,0755123456\nIoana Vlad,07 40 20 23 03\nInstalator Horia,07 42 60 07 00\n"
+    }
+  ],
+  "intro": "Cele doua liste de contacte ale telefoanelor sunt in ~/contacte."
+}

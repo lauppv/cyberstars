@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
+import i18n from 'i18next';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import type React from 'react';
 
@@ -26,6 +27,16 @@ vi.mock('@cyberstars/shared/projects', async (importOriginal) => {
       projects.find((p) => p.language === language && p.slug === slug),
   };
 });
+// Shop is in Romanian too, Bank only in English
+vi.mock('@cyberstars/shared/projects-ro', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@cyberstars/shared/projects-ro')>();
+  actual.PROJECTS_RO['python/shop'] = {
+    title: 'Magazin',
+    summary: '',
+    steps: { a: 'Pasul alfa', b: 'Pasul beta' },
+  };
+  return actual;
+});
 vi.mock('../context/AuthContext', () => ({ useAuth: vi.fn() }));
 vi.mock('@cyberstars/shared/features', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@cyberstars/shared/features')>()),
@@ -40,6 +51,7 @@ vi.mock('../services/projectsService', () => ({
   checkTerminal: vi.fn(),
   getCode: vi.fn(),
   saveCode: vi.fn(),
+  getWorkLangs: vi.fn(),
 }));
 vi.mock('../context/TutorContext', () => ({ useTutor: vi.fn() }));
 vi.mock('../hooks/useRunWait', () => ({
@@ -133,6 +145,7 @@ const projectsService = await import('../services/projectsService');
 const { ProjectPage } = await import('./ProjectPage');
 
 const TEXT = 'Intro text\n\n## Alpha\n\nAlpha body\n\n## Beta step\n\nBeta body\n';
+const TEXT_RO = 'Text intro\n\n## Pasul alfa\n\nCorp alfa\n\n## Pasul beta\n\nCorp beta\n';
 
 function page(path: string) {
   return (
@@ -155,11 +168,14 @@ function signedIn(signed = true, id?: number) {
 }
 
 const toggleTutor = vi.fn();
+const leftPage = vi.fn();
+const showPageLang = vi.fn(() => leftPage);
 function tutorOn(open = false) {
   vi.mocked(useTutor).mockReturnValue({
     enabled: true,
     open,
     toggle: toggleTutor,
+    showPageLang,
   } as unknown as ReturnType<typeof useTutor>);
 }
 
@@ -180,11 +196,145 @@ beforeEach(() => {
   ]);
   vi.mocked(projectsService.setCheck).mockResolvedValue(undefined);
   vi.mocked(projectsService.getCode).mockResolvedValue({ code: null, updatedAt: null });
+  vi.mocked(projectsService.getWorkLangs).mockResolvedValue({ langs: [] });
   vi.mocked(projectsService.saveCode).mockResolvedValue({ updatedAt: '2026-11-30T09:00:00.000Z' });
   vi.mocked(useTutor).mockReturnValue(null);
 });
 
+afterEach(async () => {
+  await i18n.changeLanguage('en');
+});
+
 describe('ProjectPage', () => {
+  it('shows the project in Romanian once the site is, with its own code and tests', async () => {
+    vi.mocked(projectsService.getProjectText).mockImplementation(async (_l, _s, lang) =>
+      lang === 'ro' ? TEXT_RO : TEXT,
+    );
+    vi.mocked(projectsService.getCode).mockImplementation(async (_l, _s, lang) => ({
+      code: lang === 'ro' ? 'print(2)' : null,
+      updatedAt: lang === 'ro' ? '2026-11-30T09:00:00.000Z' : null,
+    }));
+    vi.mocked(projectsService.getWorkLangs).mockResolvedValue({ langs: ['ro'] });
+    vi.mocked(projectsService.runTests).mockResolvedValue({
+      status: 'failed',
+    } as Awaited<ReturnType<typeof projectsService.runTests>>);
+    signedIn(true, 7);
+    await i18n.changeLanguage('ro');
+    renderPage();
+    expect(await screen.findByText('Text intro')).toBeInTheDocument();
+    expect(projectsService.getProjectText).toHaveBeenLastCalledWith('python', 'shop', 'ro');
+    expect(screen.getByRole('heading', { level: 1, name: 'Magazin' })).toBeInTheDocument();
+    expect(screen.getByText('1. Pasul alfa')).toBeInTheDocument();
+    expect(screen.queryByText(i18n.t('projects.startedInOther'))).toBeNull();
+    await waitFor(() =>
+      expect(localStorage.getItem('cyberstars.project.python.shop.ro')).toBe('print(2)'),
+    );
+    fireEvent.click(screen.getByRole('button', { name: i18n.t('tests.run') }));
+    await waitFor(() =>
+      expect(projectsService.runTests).toHaveBeenCalledWith(
+        'python',
+        'shop',
+        'print(2)',
+        'ro',
+        'run-1',
+      ),
+    );
+  });
+
+  it('keeps a project started in English in English, until the student starts it in Romanian', async () => {
+    vi.mocked(projectsService.getProjectText).mockImplementation(async (_l, _s, lang) =>
+      lang === 'ro' ? TEXT_RO : TEXT,
+    );
+    vi.mocked(projectsService.getCode).mockImplementation(async (_l, _s, lang) => ({
+      code: lang === 'en' ? 'print(1)' : null,
+      updatedAt: lang === 'en' ? '2026-11-30T09:00:00.000Z' : null,
+    }));
+    vi.mocked(projectsService.getWorkLangs).mockResolvedValue({ langs: ['en'] });
+    vi.mocked(projectsService.runTests).mockResolvedValue({
+      status: 'failed',
+    } as Awaited<ReturnType<typeof projectsService.runTests>>);
+    signedIn(true, 7);
+    renderPage();
+    await screen.findByText('Intro text');
+    await act(() => i18n.changeLanguage('ro'));
+    // Still the English project, with the student's code and its tests
+    expect(screen.getByText('Intro text')).toBeInTheDocument();
+    expect(screen.getByText(i18n.t('projects.startedInOther'))).toBeInTheDocument();
+    await waitFor(() =>
+      expect(localStorage.getItem('cyberstars.project.python.shop')).toBe('print(1)'),
+    );
+    fireEvent.click(screen.getByRole('button', { name: i18n.t('tests.run') }));
+    await waitFor(() =>
+      expect(projectsService.runTests).toHaveBeenLastCalledWith(
+        'python',
+        'shop',
+        'print(1)',
+        'en',
+        'run-1',
+      ),
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: i18n.t('projects.startHere') }));
+    expect(await screen.findByText('Text intro')).toBeInTheDocument();
+    expect(screen.queryByText(i18n.t('projects.startedInOther'))).toBeNull();
+    await waitFor(() =>
+      expect(projectsService.getCode).toHaveBeenCalledWith('python', 'shop', 'ro'),
+    );
+    // The English code stays kept, apart
+    expect(localStorage.getItem('cyberstars.project.python.shop')).toBe('print(1)');
+    expect(localStorage.getItem('cyberstars.project.python.shop.ro')).toBeNull();
+  });
+
+  it('keeps a guest’s project started in English in English', async () => {
+    signedIn(false);
+    localStorage.setItem('cyberstars.project.python.shop', 'print(1)');
+    vi.mocked(projectsService.getProjectText).mockImplementation(async (_l, _s, lang) =>
+      lang === 'ro' ? TEXT_RO : TEXT,
+    );
+    await i18n.changeLanguage('ro');
+    renderPage();
+    expect(await screen.findByText('Intro text')).toBeInTheDocument();
+    expect(screen.getByText(i18n.t('projects.startedInOther'))).toBeInTheDocument();
+    expect(projectsService.getWorkLangs).not.toHaveBeenCalled();
+  });
+
+  it('tells the tutor the language the project is shown in', async () => {
+    tutorOn();
+    signedIn(false);
+    localStorage.setItem('cyberstars.project.python.shop', 'print(1)');
+    vi.mocked(projectsService.getProjectText).mockImplementation(async (_l, _s, lang) =>
+      lang === 'ro' ? TEXT_RO : TEXT,
+    );
+    await i18n.changeLanguage('ro');
+    renderPage();
+    await screen.findByText('Intro text');
+    expect(showPageLang).toHaveBeenLastCalledWith('en');
+
+    fireEvent.click(screen.getByRole('button', { name: i18n.t('projects.startHere') }));
+    await screen.findByText('Text intro');
+    expect(leftPage).toHaveBeenCalled();
+    expect(showPageLang).toHaveBeenLastCalledWith('ro');
+  });
+
+  it('opens in the site’s language when the account’s languages can’t be read', async () => {
+    vi.mocked(projectsService.getProjectText).mockImplementation(async (_l, _s, lang) =>
+      lang === 'ro' ? TEXT_RO : TEXT,
+    );
+    vi.mocked(projectsService.getWorkLangs).mockRejectedValue(new Error('down'));
+    signedIn(true, 7);
+    await i18n.changeLanguage('ro');
+    renderPage();
+    expect(await screen.findByText('Text intro')).toBeInTheDocument();
+  });
+
+  it('stays in English on a project not in Romanian yet', async () => {
+    await i18n.changeLanguage('ro');
+    renderPage('/projects/python/bank');
+    await screen.findByText('Intro text');
+    expect(projectsService.getProjectText).toHaveBeenCalledWith('python', 'bank', 'en');
+    expect(screen.getByRole('heading', { level: 1, name: 'Bank' })).toBeInTheDocument();
+  });
+
   it('lays the project out like a lesson, with the steps ticked and the next one open', async () => {
     renderPage();
     expect(screen.getByText('Python Projects / Shop')).toBeInTheDocument();
@@ -290,7 +440,13 @@ describe('ProjectPage', () => {
   it('opens a terminal with the project’s files on a Linux project, no editor', async () => {
     renderPage('/projects/linux/tidy');
     expect(await screen.findByText('Terminal')).toBeInTheDocument();
-    expect(useTerminal).toHaveBeenCalledWith('linux', 'tidy', expect.any(Function), 'project');
+    expect(useTerminal).toHaveBeenCalledWith(
+      'linux',
+      'tidy',
+      expect.any(Function),
+      'project',
+      'en',
+    );
     expect(screen.queryByRole('button', { name: /Run/ })).toBeNull();
   });
 
@@ -309,7 +465,7 @@ describe('ProjectPage', () => {
     expect(screen.queryByText('Finished')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Run Tests' }));
     expect(await screen.findByText('Project finished: +100 XP')).toBeInTheDocument();
-    expect(projectsService.runTests).toHaveBeenCalledWith('python', 'shop', '', 'run-1');
+    expect(projectsService.runTests).toHaveBeenCalledWith('python', 'shop', '', 'en', 'run-1');
     expect(screen.getByText('Finished')).toBeInTheDocument();
     // The badges are read again, so one the project earns is announced
     expect(refreshBadges).toHaveBeenCalledOnce();
@@ -385,6 +541,7 @@ describe('ProjectPage', () => {
       expect(projectsService.saveCode).toHaveBeenCalledWith(
         'python',
         'shop',
+        'en',
         'print(7)',
         expect.anything(),
         false,

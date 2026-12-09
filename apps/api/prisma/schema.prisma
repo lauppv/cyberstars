@@ -689,6 +689,9 @@ model ProjectCode {
   userId      Int      @map("user_id")
   language    String   @db.VarChar(10)
   projectSlug String   @map("project_slug") @db.VarChar(100)
+  // The language of the tests it was written for: each has its own commands
+  // and data, so each keeps its own
+  lang        String   @default("en") @db.VarChar(2)
   code        String
   updatedAt   DateTime @updatedAt @map("updated_at")
   // The tab that saved it and its save's number: a save that arrives after a
@@ -698,7 +701,7 @@ model ProjectCode {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@id([userId, language, projectSlug])
+  @@id([userId, language, projectSlug, lang])
   @@map("project_codes")
 }
 
@@ -708,6 +711,8 @@ model ProjectCode {
 model ProjectTerminal {
   userId      Int      @map("user_id")
   projectSlug String   @map("project_slug") @db.VarChar(100)
+  // The language its files are in: each starts from its own, so each keeps its own
+  lang        String   @default("en") @db.VarChar(2)
   files       Bytes
   cwd         String
   history     String[]
@@ -715,7 +720,7 @@ model ProjectTerminal {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@id([userId, projectSlug])
+  @@id([userId, projectSlug, lang])
   @@map("project_terminals")
 }
 

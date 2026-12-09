@@ -8,6 +8,7 @@ import {
   type TerminalExecResult,
 } from '@cyberstars/shared/terminal';
 import { findProject } from '@cyberstars/shared/projects';
+import { projectLang, type ProjectLang } from '@cyberstars/shared/projects-ro';
 import { PROJECTS_DIR } from '@cyberstars/content/paths';
 import { AppError } from '@cyberstars-framework/server-kit/errors';
 import { contentDir } from './paths.js';
@@ -43,8 +44,11 @@ interface Session {
   lastActivity: number;
   // The network a guest's session counts against (guest-sandboxes.ts)
   guestIp?: string;
-  // The Linux project the session was started for, whose judge it answers to
+  // The Linux project the session was started for, whose judge it answers to,
+  // and the language of its files, whose checks it answers to and whose kept
+  // files it keeps
   project?: string;
+  projectLang?: ProjectLang;
   // The pids of the setup's programs, spared when a command's leftovers go
   keep: string[];
   // The signed-in student whose project files this session keeps
@@ -58,12 +62,14 @@ const executing = new Set<string>();
 
 // A student's project is kept by its newest session alone: one open in two
 // tabs, or the one Reset closed, would otherwise write its older files over
-// the newer ones. Keyed by `keptKey`, with the save on its way for each
+// the newer ones. Keyed by `keptKey`, with the save on its way for each.
+// Each language of a project keeps its own files, so switching the site's
+// language starts that language's and leaves the other's for when it's back.
 const keepers = new Map<string, object>();
 const saving = new Map<string, Promise<void>>();
 
-function keptKey(userId: number, slug: string): string {
-  return `${userId}/${slug}`;
+function keptKey(userId: number, slug: string, lang: ProjectLang): string {
+  return `${userId}/${slug}/${lang}`;
 }
 
 addGuestSandboxSource((ip) =>
@@ -135,11 +141,13 @@ export function loadSetup(
 }
 
 // A Linux project's starting files sit beside its steps
-// (packages/content/projects/linux/<slug>-setup.json), English only like the
-// project. A slug outside the catalog is a 404, so no other file is read.
-export function loadProjectSetup(slug: string): TerminalSetup | null {
+// (packages/content/projects/linux/<slug>-setup.json), the Romanian ones in
+// ro/ (`lang` is already the project's, `projectLang`). A slug outside the
+// catalog is a 404, so no other file is read.
+export function loadProjectSetup(slug: string, lang: ProjectLang = 'en'): TerminalSetup | null {
   if (!findProject('linux', slug)) throw new AppError(404, 'Project not found');
-  const filePath = path.join(PROJECTS_DIR, 'linux', `${slug}-setup.json`);
+  const dir = path.join(PROJECTS_DIR, 'linux', lang === 'ro' ? 'ro' : '');
+  const filePath = path.join(dir, `${slug}-setup.json`);
   if (!fs.existsSync(filePath)) return null;
   return JSON.parse(fs.readFileSync(filePath, 'utf-8'));
 }
@@ -154,36 +162,41 @@ export function createSession(
   return startSession(loadSetup(courseKey, lessonSlug, lang), ownerKey, guestIp);
 }
 
-// A signed-in student's project starts where they left it (`userId`), unless
-// `fresh` asks for its own files again, which forgets what was kept; a guest's
-// always starts from them and keeps nothing
+// A signed-in student's project starts where they left it (`userId`) in the
+// project's language for the page's `lang`, unless `fresh` asks for its own
+// files again, which forgets what was kept in that language; a guest's always
+// starts from them and keeps nothing
 export async function createProjectSession(
   slug: string,
   ownerKey: string,
   guestIp?: string,
   keeper?: { userId: number; fresh?: boolean },
+  lang?: string,
 ): Promise<TerminalSessionInfo> {
-  const setup = loadProjectSetup(slug);
+  const project = findProject('linux', slug);
+  if (!project) throw new AppError(404, 'Project not found');
+  const shownIn = projectLang(project, lang);
+  const setup = loadProjectSetup(slug, shownIn);
   let kept: KeptFiles | null = null;
   let claim: object | undefined;
   if (keeper) {
     // From now on this session keeps the files, and a save of an older one
     // still on its way lands before they are read or deleted
-    const key = keptKey(keeper.userId, slug);
+    const key = keptKey(keeper.userId, slug, shownIn);
     claim = {};
     keepers.set(key, claim);
     try {
       await saving.get(key);
-      if (keeper.fresh) await projectsRepo.deleteTerminal(keeper.userId, slug);
+      if (keeper.fresh) await projectsRepo.deleteTerminal(keeper.userId, slug, shownIn);
       // A failed read stops here: a session started from the project's own
       // files would write over the kept ones with its first command
-      else kept = await projectsRepo.findTerminal(keeper.userId, slug);
+      else kept = await projectsRepo.findTerminal(keeper.userId, slug, shownIn);
     } catch (err) {
       if (keepers.get(key) === claim) keepers.delete(key);
       throw err;
     }
   }
-  return startSession(setup, ownerKey, guestIp, slug, keeper?.userId, kept, claim);
+  return startSession(setup, ownerKey, guestIp, slug, keeper?.userId, kept, claim, shownIn);
 }
 
 interface KeptFiles {
@@ -200,6 +213,7 @@ async function startSession(
   keeperId?: number,
   kept: KeptFiles | null = null,
   keepClaim?: object,
+  projectLang?: ProjectLang,
 ): Promise<TerminalSessionInfo> {
   let cwd = kept?.cwd ?? setup?.cwd ?? '/home/student';
 
@@ -222,6 +236,7 @@ async function startSession(
     lastActivity: Date.now(),
     guestIp,
     project,
+    projectLang,
     keep: [],
     keeperId,
     keepClaim,
@@ -445,7 +460,9 @@ type Packed = { files: Buffer<ArrayBuffer> } | { notKept: NotKept } | null;
 
 async function packFiles(session: Session): Promise<Packed> {
   if (session.keeperId === undefined || !session.project) return null;
-  if (keepers.get(keptKey(session.keeperId, session.project)) !== session.keepClaim) {
+  if (
+    keepers.get(keptKey(session.keeperId, session.project, langOf(session))) !== session.keepClaim
+  ) {
     return { notKept: 'elsewhere' };
   }
   try {
@@ -500,10 +517,10 @@ async function keepFiles(session: Session, packed: Packed): Promise<NotKept | un
   if (!packed || session.keeperId === undefined || !session.project) return undefined;
   if ('notKept' in packed) return packed.notKept;
   // A newer session may have started while the files were packed
-  const key = keptKey(session.keeperId, session.project);
+  const key = keptKey(session.keeperId, session.project, langOf(session));
   if (keepers.get(key) !== session.keepClaim) return 'elsewhere';
   try {
-    const save = projectsRepo.saveTerminal(session.keeperId, session.project, {
+    const save = projectsRepo.saveTerminal(session.keeperId, session.project, langOf(session), {
       files: packed.files,
       cwd: session.cwd,
       history: keptHistory(session.history),
@@ -533,6 +550,11 @@ export interface SessionView {
   history: string[];
   cwd: string;
   project?: string;
+  projectLang?: ProjectLang;
+}
+
+function langOf(session: Session): ProjectLang {
+  return session.projectLang ?? 'en';
 }
 
 // Read-only snapshot for the state-check judge (terminal-tests.service). A
@@ -547,6 +569,7 @@ export function getSessionView(sessionId: string, ownerKey: string): SessionView
     history: [...session.history],
     cwd: session.cwd,
     project: session.project,
+    projectLang: session.projectLang,
   };
 }
 
@@ -558,7 +581,7 @@ export async function destroySession(sessionId: string, ownerKey?: string): Prom
   if (ownerKey !== undefined && session.ownerKey !== ownerKey) return;
   sessions.delete(sessionId);
   if (session.keeperId !== undefined && session.project) {
-    const key = keptKey(session.keeperId, session.project);
+    const key = keptKey(session.keeperId, session.project, langOf(session));
     if (keepers.get(key) === session.keepClaim) keepers.delete(key);
   }
   try {

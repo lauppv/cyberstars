@@ -1,0 +1,30 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "cat roman/cuprins.txt",
+      "expected": "Capitolul 1: Farul\nCapitolul 2: Portul\nCapitolul 3: Furtuna\nCapitolul 4: Salvarea\nCapitolul 5: Dimineata de dupa\nCapitolul 6: Paznicul"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "grep -c '  ' roman/capitol-*.txt",
+      "expected": "roman/capitol-01.txt:0\nroman/capitol-02.txt:0\nroman/capitol-03.txt:0\nroman/capitol-04.txt:0\nroman/capitol-05.txt:0\nroman/capitol-06.txt:0"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "grep -oh 'Ion[a-z]*\\|Petru' roman/capitol-*.txt | sort | uniq -c | awk '{print $1, $2}'",
+      "expected": "3 Ionescu\n8 Petru"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "cat roman/capitol-*.txt | cmp -s - paznicul.txt && echo same",
+      "expected": "same"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "sed"
+    }
+  ]
+}

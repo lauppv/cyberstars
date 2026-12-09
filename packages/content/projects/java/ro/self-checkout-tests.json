@@ -1,0 +1,16 @@
+{
+  "comparator": "trimmed",
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "5\n101 Lapte 6.50 bucata\n102 Paine 4.20 bucata\n201 Banane 7.90 kg\n301 Bere 5.00 alcool\n302 Vin 32.00 alcool\nscaneaza 101 2\nscaneaza 999\nscaneaza 201\ncantareste 201 1250\ncantareste 101 300\nscaneaza 301 2\ntotal\nplateste numerar 50\nangajat 25\nscaneaza 302\nangajat 16\ntotal\nplateste numerar 20\nplateste card 12\nplateste card 1234\nplateste card 1234\niesire\n"
+    },
+    {
+      "visible": true,
+      "stdin": "2\n1 Mar 2.00 bucata\n2 Branza 45.99 kg\nplateste numerar 1\nscaneaza 1\nplateste numerar 2\ntotal\ncantareste 2 333\nplateste monede 5\nplateste numerar 20.00\niesire\n"
+    },
+    {
+      "stdin": "3\n7 Televizor 1999.99 bucata\n8 Gin 80.00 alcool\n9 Nuci 30.00 kg\nscaneaza 7\nplateste card 0000\nplateste card 12345\nplateste numerar 2000\nscaneaza 8 3\nangajat 17\nangajat 30\ncantareste 9 10\nscaneaza 7 doi\ncantareste 9\nangajat batran\ntotal\niesire\n"
+    }
+  ]
+}

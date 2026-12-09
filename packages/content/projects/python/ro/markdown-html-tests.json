@@ -1,0 +1,22 @@
+{
+  "comparator": "trimmed",
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "# Noutati de la clubul de robotica\n\nSaptamana asta am reusit in sfarsit sa facem **robotul care urmareste linia** sa mearga.\nNe-a luat *trei* seri si un motor ars.\n\n## Ce am facut\n\n- Am lipit noua placa cu senzori\n- Am scris codul pentru bucla **PID**\n- Am testat pe [pista scolii](https://example.org/pista)\n\n## Intalnirea urmatoare\n\n1. Aduceti laptopurile\n2. Incarcati bateriile\n\nCodul pentru testul motorului:\n\n```\nif speed > 100 && ready:\n    run(<motor>)\n```\n\nIntrebari? Intrebati-o pe doamna Pop & pe domnul Ionescu.\n"
+    },
+    {
+      "visible": true,
+      "stdin": "# Salut\n\nUn singur paragraf.\n"
+    },
+    {
+      "stdin": "#nu e titlu\n#### Nici asta\n### Titlu mic\n\nText cu **ingrosat** si *cursiv*\nsi un [link](http://a.b) si [link stricat\n- unu\n- doi *em*\n1. primul\n2. al doilea\nrand simplu dupa lista\n- iar\n\n```\n<b>pastreaza   spatiile</b>\n# nu e titlu\n- nu e lista\n"
+    },
+    {
+      "stdin": "Foloseste 3 < 5 & 7 > 2.\n**a** **b** *c* *d*\n"
+    },
+    {
+      "stdin": "- doar o lista\n- cu [doua](x) [linkuri](y)\n\n## Final *aici*\n```\nx\n```\ngata\n"
+    }
+  ]
+}

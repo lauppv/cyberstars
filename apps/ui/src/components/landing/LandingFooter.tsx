@@ -9,8 +9,7 @@ const footLink =
 
 // Sections of this page, each by its id and the heading it opens on
 // The site's public sections, real links so a search engine follows them from
-// the home page to every course, challenge, project and article. The projects
-// are in English only, so the Romanian page leaves them out (as StaticPages does)
+// the home page to every course, challenge, project and article
 const PAGES = [
   ['/courses', 'nav.courses'],
   ['/algorithms', 'nav.algorithms'],
@@ -25,8 +24,7 @@ const SECTIONS = [
 ] as const;
 
 export function LandingFooter() {
-  const { t, i18n } = useTranslation();
-  const pages = PAGES.filter(([to]) => to !== '/projects' || i18n.language !== 'ro');
+  const { t } = useTranslation();
   return (
     <footer className="border-t border-[var(--border)]">
       <div className="max-w-[1120px] mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
@@ -38,7 +36,7 @@ export function LandingFooter() {
           aria-label={t('landing.footer.label')}
           className="flex flex-wrap gap-x-5 gap-y-2 sm:ml-auto"
         >
-          {pages.map(([to, label]) => (
+          {PAGES.map(([to, label]) => (
             <Link key={to} to={to} className={footLink}>
               {t(label)}
             </Link>

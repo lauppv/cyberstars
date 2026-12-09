@@ -75,7 +75,9 @@ describe('readLesson', () => {
 describe('lessonStatement', () => {
   it("reads the lesson's title and its statement in the asked language", () => {
     const ro = lessonStatement('algo-python', 'caesar-cipher', 'ro');
-    expect(ro!.title).toEqual(expect.any(String));
+    // The title the Romanian page shows, as read_lesson gives it
+    expect(ro!.title).toBe(readLesson('algo-python', 'caesar-cipher', 'ro')!.title);
+    expect(ro!.title).not.toBe(lessonStatement('algo-python', 'caesar-cipher', 'en')!.title);
     expect(ro!.statement).toEqual(readLesson('algo-python', 'caesar-cipher', 'ro')!.statement);
   });
 
@@ -229,17 +231,26 @@ describe('readProject', () => {
     expect(project.statement).not.toMatch(/^def |^import /m);
   });
 
+  it('reads the Romanian twin in Romanian', () => {
+    const project = readProject('python', 'league-table', 'ro')!;
+    expect(project.title).toBe('Clasamentul ligii');
+    expect(project.steps).toContain('Citește toate rândurile');
+    expect(project.statement).toContain('Leii 2-1 Tigrii');
+  });
+
   it('reads nothing for a project the catalog does not list', () => {
     expect(readProject('python', 'league-table-solution')).toBeNull();
     expect(readProject('python', '../python/league-table')).toBeNull();
     expect(readProject('rust', 'league-table')).toBeNull();
   });
 
-  it('reads every project whole', () => {
+  it('reads every project whole, in both languages', () => {
     for (const p of PROJECTS) {
-      const statement = readProject(p.language, p.slug)!.statement;
-      expect(statement.length).toBeGreaterThan(0);
-      expect(statement.length).toBeLessThan(12_000);
+      for (const lang of ['en', 'ro'] as const) {
+        const statement = readProject(p.language, p.slug, lang)!.statement;
+        expect(statement.length).toBeGreaterThan(0);
+        expect(statement.length).toBeLessThan(12_000);
+      }
     }
   });
 });

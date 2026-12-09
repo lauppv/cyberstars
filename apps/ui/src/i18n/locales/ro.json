@@ -8,7 +8,8 @@
     "leaderboard": "Clasament",
     "messages": "Mesaje",
     "almanac": "Almanah",
-    "laniakea": "Laniakea"
+    "laniakea": "Laniakea",
+    "projects": "Proiecte"
   },
   "pages": {
     "homeTitle": "Bine ai revenit, {{name}}",
@@ -373,7 +374,7 @@
       "projects": {
         "title": "Proiecte",
         "text": "Construiești programe adevărate, pas cu pas: un clasament de fotbal, un joc de aventură în text și altele, în Python, C, Java și Linux. Testele îți spun când merge totul.",
-        "picture": "Proiectul League Table în Python, ușor: cei șapte pași ai lui, primii trei bifați."
+        "picture": "Proiectul Clasamentul ligii în Python, ușor: cei șapte pași ai lui, primii trei bifați."
       }
     },
     "free": {
@@ -417,7 +418,7 @@
       },
       "romanian": {
         "q": "E și în română?",
-        "a": "Da, site-ul și lecțiile, în afară de proiecte, care deocamdată sunt în engleză. Schimbi din EN și RO, sus."
+        "a": "Da, site-ul, lecțiile și proiectele. Schimbi din EN și RO, sus."
       }
     },
     "cta": {
@@ -643,6 +644,41 @@
     "challengeNoun_one": "provocare",
     "challengeNoun_few": "provocări",
     "challengeNoun_other": "de provocări"
+  },
+  "projects": {
+    "setTitle": "Proiecte {{language}}",
+    "count": "Proiecte: {{count}}",
+    "viewProjects": "Vezi proiectele",
+    "desc": {
+      "python": "Programe adevărate, de la un joc de aventură la un tabel de calcul, făcute cu input, liste, dicționare, funcții și recursivitate.",
+      "c": "Unelte aproape de mașină: octeți și biți, fișiere binare, stive, liste înlănțuite și procese.",
+      "java": "Sisteme de clase care lucrează împreună: moștenire, interfețe, generice, excepții și colecții.",
+      "linux": "Treburi reale în linia de comandă: faci ordine în foldere, cauți în loguri, repari fișiere de configurare și scoți rapoarte."
+    },
+    "finished": "Terminate: {{done}} din {{total}}",
+    "noMatch": "Niciun proiect nu corespunde acestui filtru.",
+    "noneYet": "Încă nu sunt proiecte aici.",
+    "nOfM": "Proiectul {{n}} din {{total}}",
+    "steps": "Pași",
+    "stepsDone": "{{done}} / {{total}}",
+    "tabProject": "Proiect",
+    "previous": "Anteriorul",
+    "next": "Următorul",
+    "checksFailed": "Pașii bifați nu s-au putut încărca.",
+    "textFailed": "Proiectul nu s-a putut încărca.",
+    "startedInOther": "Ai început proiectul în engleză, așa că se deschide în engleză, cu ce ai lucrat.",
+    "startHere": "Începe-l în română",
+    "saveFailed": "Bifa nu s-a putut salva. Încearcă din nou.",
+    "confirmReset": "Golești editorul? Codul tău pentru acest proiect se va pierde.",
+    "confirmTerminalReset": "O iei de la capăt cu fișierele de început ale proiectului? Fișierele și comenzile tale de până acum se vor pierde.",
+    "codeLoadFailed": "Codul tău salvat nu s-a putut încărca, așa că editorul arată codul păstrat pe acest dispozitiv.",
+    "confirmOpenSaved": "Contul tău are alt cod pentru acest proiect, salvat pe alt dispozitiv sau în alt tab. Îl deschizi? Anulează păstrează codul de pe ecran.",
+    "signInToTrack": "Conectează-te ca să ții evidența pașilor făcuți.",
+    "markStep": "Marchează „{{title}}” ca făcut",
+    "finishedTag": "Terminat",
+    "passedXp": "Proiect terminat: +{{xp}} XP",
+    "passedGuest": "Toate testele trec. Conectează-te ca să păstrezi proiectul și XP-ul lui.",
+    "showOutput": "Înapoi la rezultat"
   },
   "auth": {
     "showPassword": "Arată parola",
@@ -1627,6 +1663,10 @@
     "algorithmsDescription": "Gratuit, fără card: probleme de algoritmi în Python, Java și C, de la ușor la greu. Scrii soluția în browser și o rulezi pe teste ascunse.",
     "algorithmListTitle": "Probleme gratuite de {{course}}, fără card | CyberStars",
     "challengeTitle": "{{lesson}} în {{course}}: problemă gratuită, fără card | CyberStars",
+    "projectsTitle": "Proiecte de programare gratuite, fără card | CyberStars",
+    "projectsDescription": "Complet gratuit, fără card: programe adevărate în Python, C, Java și Linux. Le construiești pas cu pas în browser și le termini când trec testele.",
+    "projectListTitle": "Proiecte gratuite de {{language}}, fără card | CyberStars",
+    "projectTitle": "{{project}}: proiect gratuit de {{language}}, fără card | CyberStars",
     "almanacTitle": "Almanahul: povești din istoria informaticii | CyberStars",
     "almanacDescription": "Lecturi scurte despre oamenii, mașinile și ideile din spatele informaticii: legende, open source, internet, securitate, spațiu și AI.",
     "articleTitle": "{{title}} | Almanahul CyberStars",

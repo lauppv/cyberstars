@@ -1,0 +1,43 @@
+{
+  "comparator": "trimmed",
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "# Setarile pentru Star Miner\n{\n  \"jucator\": \"Ioana\",\n  \"volum\": 0.8,\n  \"grafica\": {\n    \"ecran_complet\": true,\n    \"rezolutie\": { \"latime\": 1920, \"inaltime\": 1080 },\n    \"umbre\": \"multe\"\n  },\n  \"controale\": [\"W\", \"A\", \"S\", \"D\"],\n  \"salvari\": [\n    { \"nume\": \"Baza de pe Luna\", \"nivel\": 4 },\n    { \"nume\": \"Asteroid\", \"nivel\": 7, \"greu\": true }\n  ],\n  \"trucuri\": null,\n  \"moduri\": []\n}\n---\nvezi jucator\nvezi grafica.rezolutie.latime\nvezi controale[2]\nvezi salvari[1].nume\nvezi salvari\ntip volum\ntip trucuri\ntip grafica\nvezi grafica.culoare\nvezi salvari[5].nume\nafiseaza grafica\nafiseaza moduri\nafiseaza salvari[0]\nzboara departe\niesire\n"
+    },
+    {
+      "visible": true,
+      "stdin": "{ \"nume\": \"Test\", \"elemente\": [1, 2.5, \"trei\", false, null, [], {}] }\n---\nvezi elemente[1]\nvezi elemente[2]\ntip elemente[3]\ntip elemente[4]\ntip elemente[5]\nvezi elemente[6]\nafiseaza .\nafiseaza elemente[7]\nvezi elemente\nvezi nume.primul\nvezi elemente[x]\niesire\n"
+    },
+    {
+      "stdin": "{\n  \"a\": 1,\n  \"b\": 2\n  \"c\": 3\n}\n---\nvezi a\niesire\n"
+    },
+    {
+      "stdin": "{\n  \"joc\": \"Star Miner\",\n  volum: 3\n}\n---\n"
+    },
+    {
+      "stdin": "{\n  \"x\": 1,\n  \"x\": 2\n}\n---\n"
+    },
+    {
+      "stdin": "{\n  \"niveluri\": [\n    { \"id\": 1, \"inamici\": [\"drona\", \"stanca\"] },\n    { \"id\": 2, \"inamici\": [] }\n  ]\n---\n"
+    },
+    {
+      "stdin": "[1, 2]\n---\n"
+    },
+    {
+      "stdin": "{ \"a\": \"neinchis }\n---\n"
+    },
+    {
+      "stdin": "{ \"bun\": true } { \"inca\": 1 }\n---\n"
+    },
+    {
+      "stdin": "{ \"adanc\": { \"mai_adanc\": { \"foarte_adanc\": [ { \"x\": [ [ 7 ] ] } ] } } }\n---\nvezi adanc.mai_adanc.foarte_adanc[0].x[0][0]\nafiseaza adanc\ntip adanc.mai_adanc.foarte_adanc\niesire\n"
+    },
+    {
+      "stdin": "{ \"pret\": 4@5 }\n---\n"
+    },
+    {
+      "stdin": "{ \"lista\": [1 2] }\n---\n"
+    }
+  ]
+}

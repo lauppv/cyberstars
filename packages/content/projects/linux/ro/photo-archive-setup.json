@@ -1,0 +1,71 @@
+{
+  "cwd": "/home/student",
+  "dirs": ["telefon"],
+  "files": [
+    {
+      "path": "telefon/IMG_20220611_174402.jpg",
+      "content": "poza facuta 20220611\n"
+    },
+    {
+      "path": "telefon/IMG_20220612_090115.jpg",
+      "content": "poza facuta 20220612\n"
+    },
+    {
+      "path": "telefon/IMG_20221224_201933.jpg",
+      "content": "poza facuta 20221224\n"
+    },
+    {
+      "path": "telefon/IMG_20230402_121010.jpg",
+      "content": "poza facuta 20230402\n"
+    },
+    {
+      "path": "telefon/IMG_20230715_183040.jpg",
+      "content": "poza facuta 20230715\n"
+    },
+    {
+      "path": "telefon/IMG_20230716_101522.jpg",
+      "content": "poza facuta 20230716\n"
+    },
+    {
+      "path": "telefon/IMG_20230803_095847.jpg",
+      "content": "poza facuta 20230803\n"
+    },
+    {
+      "path": "telefon/PXL_20230806_160212.jpg",
+      "content": "poza facuta 20230806\n"
+    },
+    {
+      "path": "telefon/PXL_20231031_190455.jpg",
+      "content": "poza facuta 20231031\n"
+    },
+    {
+      "path": "telefon/PXL_20240101_000312.jpg",
+      "content": "poza facuta 20240101\n"
+    },
+    {
+      "path": "telefon/PXL_20240214_131700.jpg",
+      "content": "poza facuta 20240214\n"
+    },
+    {
+      "path": "telefon/PXL_20240722_082236.jpg",
+      "content": "poza facuta 20240722\n"
+    },
+    {
+      "path": "telefon/PXL_20240723_154410.jpg",
+      "content": "poza facuta 20240723\n"
+    },
+    {
+      "path": "telefon/Screenshot_20230520_224501.png",
+      "content": "poza facuta 20230520\n"
+    },
+    {
+      "path": "telefon/Screenshot_20240305_081233.png",
+      "content": "poza facuta 20240305\n"
+    },
+    {
+      "path": "telefon/Screenshot_20240611_140027.png",
+      "content": "poza facuta 20240611\n"
+    }
+  ],
+  "intro": "Pozele de pe telefonul bunicii sunt in ~/telefon."
+}

@@ -1,0 +1,31 @@
+{
+  "cwd": "/home/student/roman",
+  "dirs": ["roman"],
+  "files": [
+    {
+      "path": "roman/capitol-01.txt",
+      "content": "Capitolul 1: Farul\n\nIon pazea farul de unsprezece ani cand a venit scrisoarea.\nEra de la doamna Ionescu, capitanul portului, si era scurta.\nDeodata statia avea sa fie inchisa, iar Ion trebuia sa plece.\nA citit-o de doua ori, apoi a impaturit-o  si a pus-o in haina.\n[TODO: descrie marea aici]\n"
+    },
+    {
+      "path": "roman/capitol-02.txt",
+      "content": "Capitolul 2: Portul\n\nPortul era linistit dimineata, iar barcile inca dormeau.\nIon a trecut pe langa piata de peste, unde doamna Ionescu striga deja.\nDeodata l-a vazut si s-a oprit.\n\"Ai primit scrisoarea mea\", a spus ea. Ion a dat din cap.\n"
+    },
+    {
+      "path": "roman/capitol-03.txt",
+      "content": "Capitolul 3: Furtuna\n\nFurtuna a venit in a treia noapte, mai repede decat spusese oricine.\nDeodata luminile orasului s-au stins, o strada dupa alta.\nDoar farul mai ardea, pentru ca Ion nu plecase inca.\nIn larg, o barca mica se intorcea spre  stanci.\n[TODO: numele barcii]\n"
+    },
+    {
+      "path": "roman/capitol-04.txt",
+      "content": "Capitolul 4: Salvarea\n\nIon a coborat scarile in fuga, sarind cate doua trepte, si a iesit in ploaie.\nBarca era aproape acum si auzea voci peste vant.\nDeodata o franghie a zburat din intuneric si a cazut la picioarele lui.\nA tras, si a tras, pana cand barca s-a frecat de nisip.\n"
+    },
+    {
+      "path": "roman/capitol-05.txt",
+      "content": "Capitolul 5: Dimineata de dupa\n\nDimineata tot orasul a coborat pe tarm.\nDoamna Ionescu a stat langa Ion si n-a spus nimic multa vreme.\nApoi a scos scrisoarea din haina lui si a rupt-o in doua.\n"
+    },
+    {
+      "path": "roman/capitol-06.txt",
+      "content": "Capitolul 6: Paznicul\n\nStatia a ramas deschisa, iar Ion a ramas cu ea.\nDeodata, s-a gandit el, unsprezece ani nu mai pareau atat de multi.\nA urcat scarile in seara aceea si a aprins lampa, ca intotdeauna.\n[TODO: ultimul rand]\n"
+    }
+  ],
+  "intro": "Cele sase capitole din Paznicul sunt in ~/roman."
+}

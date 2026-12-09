@@ -38,6 +38,8 @@ export const tutorChatSchema = z
       .max(200)
       .regex(/^\/[\w\-/]*$/),
     lang: z.enum(['en', 'ro']).optional(),
+    // The language a project's page shows it in, which can be the other one
+    pageLang: z.enum(['en', 'ro']).optional(),
     // What the conversation is about; without it, a general one.
     lesson: tutorLessonSchema.optional(),
     // The conversation the message continues; without it, a new one.
