@@ -1,0 +1,25 @@
+{
+  "comparator": "trimmed",
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "Leii 2-1 Tigrii\nUrsii 0-0 Lupii\nTigrii 4-0 Ursii\nLupii 2-2 Leii\nLeii 3-1 Ursii\nTigrii 1-1 Lupii\nUrsii 2-1 Leii\nLupii 0-3 Tigrii\nLeii 2:1 Lupii\n\nTigrii 2-2 Leii\nLupii 1-0 Ursii\nVulturii 1-0\nLeii 1-1 Leii\n"
+    },
+    {
+      "visible": true,
+      "stdin": "Cometa 1-0 Lupii\nLupii 2-2 Cometa\n"
+    },
+    {
+      "stdin": "Rechinii 3-0 Bufnitele\nBufnitele 1-2 Vulpile\nVulpile 0-0 Rechinii\nAricii 5-1 Bufnitele\nRechinii 2-2 Aricii\nVulpile 1-3 Aricii\nBufnitele 0-4 Rechinii\nAricii 1-1 Vulpile\nRechinii 2 - 1 Vulpile\nBufnitele 2-2 Aricii\nVulpile 2-0 Bufnitele\n"
+    },
+    {
+      "stdin": "Leii doi-unu Tigrii\nTigrii\n"
+    },
+    {
+      "stdin": "Unirea 10-0 Victoria\nVictoria 0-10 Unirea\nRapid 3-3 Victoria\nUnirea 1-1 Rapid\n"
+    },
+    {
+      "stdin": "A 1-0 B\nB 1-0 C\nC 1-0 A\n"
+    }
+  ]
+}

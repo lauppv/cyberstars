@@ -15,7 +15,66 @@ interface ProjectRo {
   steps: Record<string, string>;
 }
 
-export const PROJECTS_RO: Record<string, ProjectRo> = {};
+export const PROJECTS_RO: Record<string, ProjectRo> = {
+  'python/league-table': {
+    title: 'Clasamentul ligii',
+    summary:
+      'Citește rezultatele unui sezon de fotbal și afișează clasamentul: echipele de la cea mai bună la cea mai slabă, cu punctele, golurile și ultimele rezultate.',
+    steps: {
+      read: 'Citește toate rândurile',
+      'bad-lines': 'Sari peste rândurile greșite',
+      numbers: 'Numără pentru fiecare echipă',
+      order: 'Ordonează echipele',
+      table: 'Afișează clasamentul',
+      form: 'Adaugă coloana Forma',
+      records: 'Cifrele sezonului',
+    },
+  },
+  'python/library-desk': {
+    title: 'Ghișeul bibliotecii',
+    summary:
+      'Programul de la ghișeul unei biblioteci mici: lista cărților, împrumuturi, returnări cu taxe de întârziere și un raport la final de zi.',
+    steps: {
+      catalog: 'Încarcă catalogul',
+      list: 'Afișează cărțile',
+      find: 'Caută în catalog',
+      borrow: 'Împrumută o carte',
+      return: 'Returnează o carte',
+      fees: 'Taxe de întârziere',
+      member: 'Fișa membrului',
+      report: 'Raportul de la final de zi',
+      'bad-input': 'Date greșite',
+    },
+  },
+  'python/text-adventure': {
+    title: 'Aventură în mod text',
+    summary:
+      'Un motor pentru jocuri de aventură în mod text, care citește orice lume din datele de intrare: camere, ieșiri, obiecte, drumuri încuiate, camere întunecate și o țintă de atins.',
+    steps: {
+      world: 'Citește lumea',
+      look: 'Privește în jur',
+      go: 'Plimbă-te',
+      items: 'Ia lucruri',
+      locks: 'Drumuri încuiate',
+      dark: 'Camere întunecate',
+      win: 'Câștigă jocul',
+    },
+  },
+  'python/month-calendar': {
+    title: 'Calendarul lunii',
+    summary:
+      'Afișează un calendar de perete pentru orice luni, calculând singur anii bisecți și zilele săptămânii, cu zile de naștere, sărbători și zile lucrătoare.',
+    steps: {
+      input: 'Ce trebuie afișat',
+      length: 'Cât de lungă e o lună',
+      weekday: 'Ce zi e pe 1',
+      grid: 'Luna de pe perete',
+      months: 'Mai multe luni',
+      events: 'Zile de naștere și sărbători',
+      working: 'Zile lucrătoare',
+    },
+  },
+};
 
 // The language the project is shown in when the page is in `lang`: Romanian
 // once it has its words here (and so, as projects.test.ts checks, its text,

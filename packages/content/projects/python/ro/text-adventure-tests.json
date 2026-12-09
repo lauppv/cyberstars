@@ -1,0 +1,25 @@
+{
+  "comparator": "trimmed",
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "5\nbucatarie|Bucatarie\nFaina acopera fiecare masa. Cuptorul e inca cald.\niesiri: nord=hol, est=camara\nobiecte: nimic\ncamara|Camara\nRafturi cu borcane de dulceata si o lampa intr-un carlig.\niesiri: vest=bucatarie\nobiecte: lampa\nhol|Hol\nUn hol lung, cu portrete de brutari de altadata.\niesiri: sud=bucatarie, jos=pivnita, vest=magazin\nobiecte: cheia\npivnita|Pivnita\nSaci de faina si o carte de retete prafuita pe un butoi.\niesiri: sus=hol\nobiecte: reteta\nmagazin|Magazin\nPartea din fata a brutariei. Usa spre strada e chiar aici.\niesiri: est=hol\nobiecte: nimic\n1\nhol jos cheia\nintuneric: pivnita\ntinta: reteta magazin\nstart bucatarie\npriveste\nmergi vest\nmergi nord\nmergi jos\ndescuie jos\nia cheia\ndescuie jos\nmergi jos\nia reteta\nmergi sus\nmergi sud\nmergi est\nia lampa\ninventar\nmergi vest\nmergi nord\nmergi jos\nia reteta\nlasa cheia\npriveste\nmergi sus\nmergi vest\n"
+    },
+    {
+      "visible": true,
+      "stdin": "5\nbucatarie|Bucatarie\nFaina acopera fiecare masa. Cuptorul e inca cald.\niesiri: nord=hol, est=camara\nobiecte: nimic\ncamara|Camara\nRafturi cu borcane de dulceata si o lampa intr-un carlig.\niesiri: vest=bucatarie\nobiecte: lampa\nhol|Hol\nUn hol lung, cu portrete de brutari de altadata.\niesiri: sud=bucatarie, jos=pivnita, vest=magazin\nobiecte: cheia\npivnita|Pivnita\nSaci de faina si o carte de retete prafuita pe un butoi.\niesiri: sus=hol\nobiecte: reteta\nmagazin|Magazin\nPartea din fata a brutariei. Usa spre strada e chiar aici.\niesiri: est=hol\nobiecte: nimic\n1\nhol jos cheia\nintuneric: pivnita\ntinta: reteta magazin\nstart bucatarie\ninventar\nia lampa\nmergi est\nia lampa\nia lampa\nlasa lampa\nlasa lampa\npriveste\ndescuie vest\ndanseaza\n\nmergi vest\nmergi nord\ndescuie sud\niesire\n"
+    },
+    {
+      "stdin": "4\npoarta|Poarta castelului\nO poarta grea de lemn sub o arcada de piatra.\niesiri: nord=curte\nobiecte: torta, franghia\ncurte|Curtea\nIarba creste printre pietre. In mijloc e o fantana.\niesiri: sud=poarta, est=turn\nobiecte: moneda\nturn|Turnul\nO scara ingusta urca in spirala spre intuneric.\niesiri: vest=curte, sus=varf\nobiecte: nimic\nvarf|Varful turnului\nVant si o priveliste peste toata valea. O coroana straluceste pe jos.\niesiri: jos=turn\nobiecte: coroana\n2\ncurte est moneda\nturn sus franghia\nintuneric: nimic\ntinta: coroana poarta\nstart poarta\nia torta\nmergi nord\nmergi est\ndescuie est\nia moneda\ndescuie est\nmergi est\nmergi sus\ndescuie sus\nmergi vest\nmergi sud\nia franghia\nmergi nord\nmergi est\ndescuie sus\nmergi sus\nia coroana\ninventar\nmergi jos\nmergi vest\nmergi sud\n"
+    },
+    {
+      "stdin": "4\npoarta|Poarta castelului\nO poarta grea de lemn sub o arcada de piatra.\niesiri: nord=curte\nobiecte: torta, franghia\ncurte|Curtea\nIarba creste printre pietre. In mijloc e o fantana.\niesiri: sud=poarta, est=turn\nobiecte: moneda\nturn|Turnul\nO scara ingusta urca in spirala spre intuneric.\niesiri: vest=curte, sus=varf\nobiecte: nimic\nvarf|Varful turnului\nVant si o priveliste peste toata valea. O coroana straluceste pe jos.\niesiri: jos=turn\nobiecte: coroana\n2\ncurte est moneda\nturn sus franghia\nintuneric: nimic\ntinta: coroana poarta\nstart poarta\nmergi nord\nmergi vest\npriveste\nmergi est\nia moneda\nlasa moneda\nmergi sud\npriveste\niesire\n"
+    },
+    {
+      "stdin": "2\ncelula|Celula\nO celula mica, cu un pat de paie.\niesiri: nimic\nobiecte: lingura\ncoridor|Coridorul\nUn coridor rece.\niesiri: nord=celula\nobiecte: nimic\n0\nintuneric: celula\ntinta: lingura coridor\nstart celula\npriveste\nia lingura\ninventar\nmergi nord\niesire\n"
+    },
+    {
+      "stdin": "5\nbucatarie|Bucatarie\nFaina acopera fiecare masa. Cuptorul e inca cald.\niesiri: nord=hol, est=camara\nobiecte: nimic\ncamara|Camara\nRafturi cu borcane de dulceata si o lampa intr-un carlig.\niesiri: vest=bucatarie\nobiecte: lampa\nhol|Hol\nUn hol lung, cu portrete de brutari de altadata.\niesiri: sud=bucatarie, jos=pivnita, vest=magazin\nobiecte: cheia\npivnita|Pivnita\nSaci de faina si o carte de retete prafuita pe un butoi.\niesiri: sus=hol\nobiecte: reteta\nmagazin|Magazin\nPartea din fata a brutariei. Usa spre strada e chiar aici.\niesiri: est=hol\nobiecte: nimic\n1\nhol jos cheia\nintuneric: pivnita\ntinta: reteta magazin\nstart bucatarie\nmergi nord\nia cheia\nlasa cheia\ndescuie jos\nia cheia\ndescuie jos\nmergi jos\nmergi sus\nmergi vest\nmergi est\nmergi sud\nmergi est\nia lampa\nmergi vest\nmergi nord\nmergi jos\nia reteta\nmergi sus\nmergi vest\n"
+    }
+  ]
+}
