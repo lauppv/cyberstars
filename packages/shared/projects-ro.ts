@@ -432,6 +432,20 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {
       bill: 'Factura lunii',
     },
   },
+  'linux/homework-inbox': {
+    title: 'Temele clasei',
+    summary:
+      'Treci prin temele trimise de o clasă: ce a venit, ce lipsește, ce fișiere sunt stricate, cine a copiat și cine a lăsat lucrul neterminat.',
+    steps: {
+      count: 'Ce a venit',
+      empty: 'Fișiere stricate',
+      missing: 'Cine n-a trimis tema 3',
+      copied: 'Cine a copiat',
+      todo: 'Lucru neterminat',
+      lines: 'Cine a scris cel mai mult',
+      folders: 'Un dosar pentru fiecare temă',
+    },
+  },
 };
 
 // The language the project is shown in when the page is in `lang`: Romanian

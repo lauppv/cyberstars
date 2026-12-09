@@ -1,0 +1,71 @@
+{
+  "cwd": "/home/student",
+  "dirs": ["teme"],
+  "files": [
+    {
+      "path": "teme/ana_tema1.py",
+      "content": "# Autor: Ana\nname = input()\nprint(\"Salut, \" + name)\n"
+    },
+    {
+      "path": "teme/mihai_tema1.py",
+      "content": ""
+    },
+    {
+      "path": "teme/diana_tema1.py",
+      "content": "# Autor: Diana\nname = input()\nprint(\"Salut, \" + name)\n"
+    },
+    {
+      "path": "teme/florin_tema1.py",
+      "content": "# Autor: Florin\nname = input()\nprint(\"Salut, \" + name)\n"
+    },
+    {
+      "path": "teme/ioana_tema1.py",
+      "content": "# Autor: Ioana\nname = input()\nprint(\"Salut, \" + name)\n"
+    },
+    {
+      "path": "teme/horia_tema1.py",
+      "content": "# Autor: Horia\nname = input()\nprint(\"Salut, \" + name)\n"
+    },
+    {
+      "path": "teme/ana_tema2.py",
+      "content": "# Autor: Ana\nn = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(total)\n"
+    },
+    {
+      "path": "teme/mihai_tema2.py",
+      "content": "# Autor: Mihai\nn = int(input())\nprint(n * (n + 1) // 2)\n"
+    },
+    {
+      "path": "teme/diana_tema2.py",
+      "content": "# Autor: Diana\nn = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(total)\n"
+    },
+    {
+      "path": "teme/ioana_tema2.py",
+      "content": "# Autor: Ioana\nn = int(input())\nprint(n * (n + 1) // 2)\n"
+    },
+    {
+      "path": "teme/horia_tema2.py",
+      "content": "# Autor: Ioana\nn = int(input())\nprint(n * (n + 1) // 2)\n"
+    },
+    {
+      "path": "teme/ana_tema3.py",
+      "content": "# Autor: Ana\nwords = input().split()\ncounts = {}\nfor w in words:\n    counts[w] = counts.get(w, 0) + 1\nfor w in counts:\n    print(w, counts[w])\n"
+    },
+    {
+      "path": "teme/diana_tema3.py",
+      "content": "# Autor: Diana\nwords = input().split()\ncounts = {}\nfor w in words:\n    counts[w] = counts.get(w, 0) + 1\n# TODO sorteaza dupa numar\nfor w in counts:\n    print(w, counts[w])\nprint(\"debug\")\n"
+    },
+    {
+      "path": "teme/ioana_tema3.py",
+      "content": "# Autor: Ioana\nwords = input().split()\ncounts = {}\nfor w in words:\n    counts[w] = counts.get(w, 0) + 1\n# TODO sorteaza dupa numar\nfor w in counts:\n    print(w, counts[w])\n"
+    },
+    {
+      "path": "teme/florin_tema3.py",
+      "content": "# Autor: Florin\nwords = input().split()\ncounts = {}\nfor w in words:\n    counts[w] = counts.get(w, 0) + 1\n# TODO sorteaza dupa numar\n# TODO cu litere mici\nfor w in counts:\n    print(w, counts[w])\n"
+    },
+    {
+      "path": "catalog.txt",
+      "content": "ana\ndiana\nflorin\nhoria\nioana\nmihai\n"
+    }
+  ],
+  "intro": "Temele trimise sunt in ~/teme, lista clasei in ~/catalog.txt."
+}

@@ -1,0 +1,50 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "cat goale.txt",
+      "expected": "teme/mihai_tema1.py"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "cat tema3-primite.txt",
+      "expected": "ana\ndiana\nflorin\nioana"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "cat tema3-lipsa.txt",
+      "expected": "horia\nmihai"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "ls teme teme/tema1 teme/tema2 teme/tema3",
+      "expected": "teme:\ntema1\ntema2\ntema3\n\nteme/tema1:\nana_tema1.py\ndiana_tema1.py\nflorin_tema1.py\nhoria_tema1.py\nioana_tema1.py\nmihai_tema1.py\n\nteme/tema2:\nana_tema2.py\ndiana_tema2.py\nhoria_tema2.py\nioana_tema2.py\nmihai_tema2.py\n\nteme/tema3:\nana_tema3.py\ndiana_tema3.py\nflorin_tema3.py\nioana_tema3.py"
+    },
+    {
+      "kind": "file_contains",
+      "path": "notite.txt",
+      "text": "Fisier gol: mihai tema1"
+    },
+    {
+      "kind": "file_contains",
+      "path": "notite.txt",
+      "text": "Lipsa tema3: horia, mihai"
+    },
+    {
+      "kind": "file_contains",
+      "path": "notite.txt",
+      "text": "Copiat tema2: horia (de la ioana)"
+    },
+    {
+      "kind": "file_contains",
+      "path": "notite.txt",
+      "text": "Print de depanare uitat: diana tema3"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "grep"
+    }
+  ]
+}
