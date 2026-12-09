@@ -505,6 +505,21 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {
       after: 'Înainte și după',
     },
   },
+  'linux/incident-timeline': {
+    title: 'Cronologia unei pane',
+    summary:
+      'Pune jurnalele a trei servicii într-o singură cronologie, află ce a oprit plățile unei librării timp de douăzeci de minute și scrie raportul.',
+    steps: {
+      look: 'Uită-te la jurnale',
+      errors: 'Erori pe serviciu',
+      tag: 'Spune de unde vine fiecare rând',
+      timeline: 'O singură cronologie',
+      window: 'Jumătatea de oră care contează',
+      first: 'Ce s-a stricat întâi',
+      spread: 'Cât de departe s-a întins',
+      end: 'Când s-a terminat',
+    },
+  },
 };
 
 // The language the project is shown in when the page is in `lang`: Romanian

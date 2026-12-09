@@ -1,0 +1,50 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "md5sum < incident/cronologie.txt",
+      "expected": "d0997de9eaabbd53f340246176a2205c  -"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "ls incident",
+      "expected": "cauza.txt\ncronologie.txt\ndb.log\ninterval.txt\nplati.log\npostmortem.txt\nweb.log"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "md5sum < incident/interval.txt",
+      "expected": "c68fd94407bbc42ed60e1e78ae0077cc  -"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "cat incident/cauza.txt",
+      "expected": "2026-11-05 14:03:12 ERROR disc plin, nu pot scrie in tabelul comenzi [db]"
+    },
+    {
+      "kind": "file_contains",
+      "path": "incident/postmortem.txt",
+      "text": "14:03:12"
+    },
+    {
+      "kind": "file_contains",
+      "path": "incident/postmortem.txt",
+      "text": "14:19:02"
+    },
+    {
+      "kind": "file_contains",
+      "path": "incident/postmortem.txt",
+      "text": "14:21:40"
+    },
+    {
+      "kind": "file_contains",
+      "path": "incident/postmortem.txt",
+      "text": "Erori: 24"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "sort"
+    }
+  ]
+}
