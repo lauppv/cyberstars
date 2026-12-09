@@ -562,6 +562,21 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {
       halves: 'Prima jumătate, a doua jumătate',
     },
   },
+  'linux/web-log-detective': {
+    title: 'Detectivul din jurnal',
+    summary:
+      'Citește jurnalul serverului web al unei pizzerii ca să găsești paginile care lipsesc, orele cele mai aglomerate și vizitatorul care încearcă parole la trei dimineața.',
+    steps: {
+      meet: 'Uită-te la jurnal',
+      'not-found': 'Pagini care nu existau',
+      visitors: 'Vizitatorii cei mai deși',
+      broken: 'Linkuri stricate',
+      hours: 'Orele cele mai aglomerate',
+      intruder: 'Vizitatorul de noapte',
+      bytes: 'Cât s-a trimis',
+      report: 'Raportul',
+    },
+  },
 };
 
 // The language the project is shown in when the page is in `lang`: Romanian
