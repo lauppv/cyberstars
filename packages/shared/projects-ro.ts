@@ -534,6 +534,19 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {
       book: 'Cartea',
     },
   },
+  'linux/photo-archive': {
+    title: 'Arhiva de poze',
+    summary:
+      'Fă din pozele de pe un telefon o arhivă: capturile de ecran deoparte, un dosar pentru fiecare an, un album de vară, o listă cu toate pozele și dosare pe care nimeni nu le poate schimba din greșeală.',
+    steps: {
+      look: 'Uită-te la ce a venit de pe telefon',
+      screenshots: 'Pune capturile deoparte',
+      years: 'Un dosar pentru fiecare an',
+      album: 'Albumul de vară',
+      index: 'Lista pozelor',
+      lock: 'Blochează arhiva',
+    },
+  },
 };
 
 // The language the project is shown in when the page is in `lang`: Romanian
