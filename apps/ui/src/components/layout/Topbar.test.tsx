@@ -98,16 +98,14 @@ describe('Topbar', () => {
     expect(screen.getByText('/')).toBeInTheDocument();
   });
 
-  it('breadcrumb course click navigates to courseHref when provided', () => {
+  it('breadcrumb course links to courseHref when provided', () => {
     renderTopbar({ breadcrumb: { course: 'Python', courseHref: '/courses/python' } });
-    fireEvent.click(screen.getByText('Python'));
-    expect(mockNavigate).toHaveBeenCalledWith('/courses/python');
+    expect(screen.getByRole('link', { name: 'Python' })).toHaveAttribute('href', '/courses/python');
   });
 
-  it('breadcrumb course click falls back to /courses without courseHref', () => {
+  it('breadcrumb course links to /courses without courseHref', () => {
     renderTopbar({ breadcrumb: { course: 'Python' } });
-    fireEvent.click(screen.getByText('Python'));
-    expect(mockNavigate).toHaveBeenCalledWith('/courses');
+    expect(screen.getByRole('link', { name: 'Python' })).toHaveAttribute('href', '/courses');
   });
 
   it('renders the lesson list toggle when showSidebarToggle is true', () => {
