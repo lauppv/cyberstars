@@ -65,4 +65,11 @@ describe('the pre-rendered landing page', () => {
     const html = prerender();
     expect(html).toMatch(/data-picture="read" aria-hidden="false" class="[^"]*opacity-100/);
   });
+
+  it('links its footer to the courses, the challenges, the projects and the almanac', () => {
+    const html = prerender();
+    for (const href of ['/courses', '/algorithms', '/projects', '/almanac']) {
+      expect(html).toContain(`href="${href}"`);
+    }
+  });
 });
