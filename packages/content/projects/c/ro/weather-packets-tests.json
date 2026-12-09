@@ -1,0 +1,16 @@
+{
+  "comparator": "trimmed",
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "pachet 399E0060\npachet 359AC0F6\npachet 7BB8A028\npachet 3A3E0000\npachet 3A1C0001\npachet 7BBBC028\npachet 399A4084\nstatii\ncodifica 3 21.5 64 12 0 0\ncodifica 16 20 50 5 0 0\ncodifica 3 -4.2 88 30 1 1\npachet zz\nasculta\niesire\n"
+    },
+    {
+      "visible": true,
+      "stdin": "pachet 0x00064000\npachet FFFFFFFF\npachet 00000000\ncodifica 0 -40 0 0 0 0\ncodifica 15 62.3 100 255 1 1\ncodifica 15 62.4 100 255 1 1\nstatii\niesire\n"
+    },
+    {
+      "stdin": "statii\ncodifica 5 0 0 0 2 0\ncodifica 5 1.0\npachet 5641C810\npachet 5641C814\npachet 5641C812\nstatii\niesire\n"
+    }
+  ]
+}

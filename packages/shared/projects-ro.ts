@@ -278,6 +278,20 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {
       route: 'Desenează drumul',
     },
   },
+  'c/weather-packets': {
+    title: 'Pachete meteo',
+    summary:
+      'Despachetează cu operații pe biți rapoarte meteo strânse în numere de 32 de biți, aruncă-le pe cele stricate, fă rezumatul fiecărei stații și împachetează rapoarte în sens invers.',
+    steps: {
+      layout: 'Pachetul',
+      receive: 'Primește un pachet',
+      fields: 'Temperatură, umiditate, vânt',
+      flags: 'Indicatori',
+      broken: 'Pachete stricate',
+      stations: 'Rezumatul stațiilor',
+      encode: 'Împachetează un raport',
+    },
+  },
 };
 
 // The language the project is shown in when the page is in `lang`: Romanian
