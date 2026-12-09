@@ -4,18 +4,18 @@
 // placed clear of what is already in `placedPositions`.
 // Where the black holes (each with its size), quasars and Dyson spheres sit:
 // out past the planets, so none sits inside a black hole's disk or a jet.
-const BLACK_HOLES: [number[], number][] = [
+export const BLACK_HOLES: [number[], number][] = [
   [[-11500, 600, -9500], 1.0],
   [[12000, -800, 6000], 1.4],
   [[-8500, 200, 14000], 0.7],
   [[18000, 1200, -16000], 1.1],
   [[-22000, -1500, -8000], 0.85],
 ];
-const QUASARS: number[][] = [
+export const QUASARS: number[][] = [
   [25000, 5000, -20000],
   [-28000, -8000, 18000],
 ];
-const DYSON_SPHERES: number[][] = [
+export const DYSON_SPHERES: number[][] = [
   [-15000, 800, -10000],
   [20000, -2000, 12000],
 ];
