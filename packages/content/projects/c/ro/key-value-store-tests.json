@@ -1,0 +1,19 @@
+{
+  "comparator": "trimmed",
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "pune nuci 4\npune peste 2\npune salata 6\npune nuci 5\nciteste salata\nciteste zahar\nsterge peste\nciteste salata\nciteste peste\narata\npune drojdie 9\narata\nstatistici\niesire\n"
+    },
+    {
+      "visible": true,
+      "stdin": "citeste orice\narata\nstatistici\npune mere 12\npune porumb 3\npune porumb -4\narata\nsterge mere\nsterge mere\nciteste porumb\niesire\n"
+    },
+    {
+      "stdin": "pune paine 30\npune otet 2\npune zahar 1\npune ciocolata 5\npune iaurt 10\npune piersici 20\nsterge otet\nsterge paine\nciteste otet\npune unt 1\npune pungi 2\narata\nstatistici\npune ciocolatacualune 1\niesire\n"
+    },
+    {
+      "stdin": "pune a 1\npune b 2\narata\nsterge a\nsterge b\narata\nstatistici\njongleaza a b\npune a 3\narata\niesire\n"
+    }
+  ]
+}

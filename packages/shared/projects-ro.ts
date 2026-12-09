@@ -154,6 +154,45 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {
       impossible: 'Fără soluție',
     },
   },
+  'c/calculator': {
+    title: 'Calculatorul magazinului',
+    summary:
+      'Un calculator care ia tot calculul deodată, cu paranteze, socotit cum fac cele adevărate, cu două stive, cu erori și variabile.',
+    steps: {
+      numbers: 'Numerele și răspunsul',
+      stacks: 'Două stive',
+      brackets: 'Paranteze',
+      negative: 'Numere negative',
+      errors: 'Greșeli',
+      variables: 'Ține minte',
+    },
+  },
+  'c/hexdump': {
+    title: 'Hex dump',
+    summary:
+      'Vezi fiecare octet al unui fișier care arată bine, dar nu e: un hex dump cu poziții, octeții ca text, rândurile la fel scrise o singură dată și ce conține fișierul.',
+    steps: {
+      read: 'Citește fiecare octet',
+      hex: 'Octeții în hexazecimal',
+      offsets: 'Unde începe fiecare rând',
+      text: 'Mai ușor de citit',
+      repeats: 'Același rând din nou',
+      summary: 'Ce e în fișier',
+    },
+  },
+  'c/key-value-store': {
+    title: 'Depozit de chei și valori',
+    summary:
+      'Stocul unui magazin salvat pe disc: un fișier binar cu locuri de aceeași mărime, un hash care sare direct la o cheie, chei care vor același loc și ștergerea.',
+    steps: {
+      file: 'Un fișier de locuri',
+      slots: 'Sari la un loc',
+      hash: 'În ce loc intră o cheie',
+      'set-get': 'Pune și citește',
+      delete: 'Șterge fără să rupi lanțul',
+      dump: 'Vezi înăuntru',
+    },
+  },
 };
 
 // The language the project is shown in when the page is in `lang`: Romanian

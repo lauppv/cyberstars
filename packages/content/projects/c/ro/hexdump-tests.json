@@ -1,0 +1,25 @@
+{
+  "comparator": "trimmed",
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "Salut, CyberStars!\nRandul doi\tse termina aici.\n\n0123456789ABCDEFGHIJKLMNOPQRSTUV0123456789ABCDEFGHIJKLMNOPQRSTUV\n"
+    },
+    {
+      "visible": true,
+      "stdin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab\n"
+    },
+    {
+      "stdin": "Temperatura:\t21.5\nUmiditate:\t64\nTemperatura:\t21.5\nUmiditate:\t64\nTemperatura:\t21.5\nUmiditate:\t64\n"
+    },
+    {
+      "stdin": "00000000000000000000000000000000000000000000000000000000000000001\n"
+    },
+    {
+      "stdin": "xxxxxxxxxxxxxxxxyyyyyyyyyyyyyyyyxxxxxxxxxxxxxxxx\n"
+    },
+    {
+      "stdin": "ÄÖ ü€ 🙂\n"
+    }
+  ]
+}
