@@ -13,6 +13,7 @@ import {
   type ProjectDifficulty,
   type ProjectLanguage,
 } from '@cyberstars/shared/projects';
+import { localizeProject, projectLang } from '@cyberstars/shared/projects-ro';
 import { contentDir, readLocalized } from './paths.js';
 
 // What the tutor can look up while it answers: the lessons and algorithm
@@ -302,8 +303,8 @@ export function listPages(role: UserRole | undefined, isProd: boolean): AppMap {
   return { pages, courses: listCourses() };
 }
 
-// A project students build in Projects (packages/shared/projects.ts), in
-// English only
+// A project students build in Projects (packages/shared/projects.ts), in the
+// student's language when the project has it (packages/shared/projects-ro.ts)
 interface ProjectInfo {
   title: string;
   language: string;
@@ -315,7 +316,8 @@ interface ProjectInfo {
 // Longer than a lesson's: a project's story, input and output come whole
 const PROJECT_MAX_CHARS = 12_000;
 
-function projectInfo(p: (typeof PROJECTS)[number]): ProjectInfo {
+function projectInfo(project: (typeof PROJECTS)[number], lang: Lang): ProjectInfo {
+  const p = localizeProject(project, lang);
   return {
     title: p.title,
     language: p.language,
@@ -335,10 +337,11 @@ function projectLanguage(language: string): ProjectLanguage | null {
 // lists them, so the tutor suggests one that fits what the student knows. No
 // steps here: read_project gives them for the one picked. Null for a language
 // with no projects, so the tutor hears so instead of an empty list.
-export function listProjects(language?: string): ProjectInfo[] | null {
-  if (!language?.trim()) return PROJECTS.map(projectInfo);
+export function listProjects(language?: string, lang: Lang = 'en'): ProjectInfo[] | null {
+  const info = (p: (typeof PROJECTS)[number]) => projectInfo(p, lang);
+  if (!language?.trim()) return PROJECTS.map(info);
   const key = projectLanguage(language);
-  return key ? PROJECTS.filter((p) => p.language === key).map(projectInfo) : null;
+  return key ? PROJECTS.filter((p) => p.language === key).map(info) : null;
 }
 
 // Only a project the catalog lists can be read, so a made-up slug never
@@ -346,6 +349,7 @@ export function listProjects(language?: string): ProjectInfo[] | null {
 export function readProject(
   language: string,
   slug: string,
+  lang: Lang = 'en',
 ): (ProjectInfo & { steps: string[]; statement: string }) | null {
   const key = projectLanguage(language);
   const project = key && findProject(key, slug);
@@ -353,11 +357,11 @@ export function readProject(
   const statement = readLocalized(
     path.join(PROJECTS_DIR, project.language),
     `${project.slug}.md`,
-    'en',
+    projectLang(project, lang),
   );
   return {
-    ...projectInfo(project),
-    steps: project.steps.map((step) => step.title),
+    ...projectInfo(project, lang),
+    steps: localizeProject(project, lang).steps.map((step) => step.title),
     statement: statement.slice(0, PROJECT_MAX_CHARS),
   };
 }

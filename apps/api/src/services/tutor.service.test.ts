@@ -448,8 +448,8 @@ describe('askTutor', () => {
       { type: 'status', lookup: 'projects' },
       { type: 'status', lookup: 'read', title: 'League Table' },
     ]);
-    expect(tools.listProjects).toHaveBeenCalledWith('python');
-    expect(tools.readProject).toHaveBeenCalledWith('python', 'league-table');
+    expect(tools.listProjects).toHaveBeenCalledWith('python', 'en');
+    expect(tools.readProject).toHaveBeenCalledWith('python', 'league-table', 'en');
   });
 
   it('tells the model when it asks for the projects of a language that has none', async () => {

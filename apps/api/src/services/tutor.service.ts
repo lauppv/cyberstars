@@ -313,7 +313,7 @@ function buildSystemPrompt(
         : [
             '- Când studentul întreabă cu ce curs să înceapă sau ce învață într-un curs, ține-te de cursurile de mai jos și de ce predă fiecare aici, nu de ce se face cu limbajul în altă parte. Dacă vrea ceva ce CyberStars nu predă, ca aplicații de mobil sau jocuri, spune-i asta deschis și numește cursul cel mai apropiat.',
             '- Cursul Dezvoltare web e un singur site al studentului, construit pagină cu pagină: întâi HTML, după aceea CSS, apoi JavaScript, și fiecare lecție pornește de la site-ul din lecția dinainte. Cine vrea să facă site-uri începe cu el.',
-            '- Când studentul vrea să construiască ceva adevărat sau să exerseze ce a învățat, propune-i un proiect găsit cu list_projects: într-un limbaj pe care l-a studiat și de o dificultate pe măsura lui, ușor după primele lecții, mai greu mai târziu. Proiectele sunt deocamdată doar în engleză.',
+            '- Când studentul vrea să construiască ceva adevărat sau să exerseze ce a învățat, propune-i un proiect găsit cu list_projects: într-un limbaj pe care l-a studiat și de o dificultate pe măsura lui, ușor după primele lecții, mai greu mai târziu.',
             '- Când studentul îți cere să-l verifici dintr-o lecție, citește-o întâi, apoi pune-i două sau trei întrebări scurte despre ea, câte una: aștepți răspunsul, spui scurt dacă e corect și de ce, apoi pui următoarea întrebare.',
           ]),
       '- Pentru o temă de programare din afara CyberStars, explică ideile și dă exemple scurte, niciodată programul gata făcut.',
@@ -365,7 +365,7 @@ function buildSystemPrompt(
       : [
           '- When the student asks which course to take or what a course teaches, go by the courses below and what each teaches here, not by what the language is used for elsewhere. If they want something CyberStars does not teach, like mobile apps or games, say so plainly and name the course that comes closest.',
           "- The Web Development course is one website of the student's own, built page by page: HTML first, then CSS, then JavaScript, and each lesson starts from the site of the lesson before. Anyone who wants to make websites starts there.",
-          '- When the student wants to build something real or practise what they learned, suggest a project found with list_projects: in a language they have studied and of a difficulty that fits how far they are, an easy one after the first lessons, harder ones later. The projects are in English only for now.',
+          '- When the student wants to build something real or practise what they learned, suggest a project found with list_projects: in a language they have studied and of a difficulty that fits how far they are, an easy one after the first lessons, harder ones later.',
           '- When the student asks you to quiz them on a lesson, read it first, then ask two or three short questions about it, one at a time: wait for each answer, say briefly whether it is right and why, then ask the next.',
         ]),
     '- For a programming task from outside CyberStars, explain the ideas and show short examples, never the finished program.',
@@ -646,12 +646,12 @@ function runTool(
         return { error: 'Projects are not open yet' };
       }
       if (call.name === 'list_projects') {
-        const projects = listProjects(args.language ? String(args.language) : undefined);
+        const projects = listProjects(args.language ? String(args.language) : undefined, lang);
         return projects
           ? { projects }
           : { error: `No such language: projects are in ${PROJECT_LANGUAGES.join(', ')}` };
       }
-      const project = readProject(String(args.language ?? ''), String(args.slug ?? ''));
+      const project = readProject(String(args.language ?? ''), String(args.slug ?? ''), lang);
       return project ? { ...project } : { error: 'No such project' };
     }
     default:
