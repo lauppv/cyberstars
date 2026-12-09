@@ -292,6 +292,35 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {
       encode: 'Împachetează un raport',
     },
   },
+  'java/car-rental': {
+    title: 'Închirieri auto',
+    summary:
+      'Un birou de închirieri cu mașini, o dubă și scutere, fiecare cu prețul calculat în felul lui prin moștenire: închirieri, returnări, revizii la fiecare 1000 km și un raport al lunii.',
+    steps: {
+      fleet: 'Flota',
+      list: 'Lista vehiculelor',
+      rent: 'Închiriază',
+      return: 'Returnează și plătește',
+      available: 'Ce e liber',
+      service: 'Revizia',
+      customer: 'Clienții',
+      report: 'Raportul lunii',
+    },
+  },
+  'java/chess-moves': {
+    title: 'Mutări de șah',
+    summary:
+      'O tablă de șah pentru un club de copii care verifică fiecare mutare: fiecare piesă e o clasă cu felul ei de a se muta, mutări pe rând, capturi, pioni, șah, șah mat și pat.',
+    steps: {
+      board: 'Tabla',
+      pieces: 'Piesele sunt clase',
+      moves: 'Mutări pe rând',
+      path: 'Nimic în cale',
+      pawns: 'Pionii',
+      check: 'Șah',
+      end: 'Sfârșitul partidei',
+    },
+  },
 };
 
 // The language the project is shown in when the page is in `lang`: Romanian

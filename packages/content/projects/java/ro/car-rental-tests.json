@@ -1,0 +1,16 @@
+{
+  "comparator": "trimmed",
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "5\nmasina AB-101-AA Honda 120\nmasina AB-102-BB Skoda 160\nduba AB-201-VN Ford 200\nscuter AB-301-SC Vespa 50\nscuter AB-302-SC Piaggio 45\nlista\ninchiriaza AB-101-AA Ana 3\ninchiriaza AB-101-AA Dan 3\ninchiriaza AB-999-XX Dan 3\ninchiriaza AB-201-VN Dan 4\ninchiriaza AB-301-SC Ioana 4\nreturneaza AB-101-AA 6 520\nreturneaza AB-201-VN 4 130\nreturneaza AB-301-SC 9 40\nreturneaza AB-301-SC 9 40\nlibere scuter\nlibere masina\ninchiriaza AB-102-BB Ana 10\nreturneaza AB-102-BB 14 1100\ninchiriaza AB-102-BB Radu 15\nlibere masina\nrevizuit AB-102-BB\ninchiriaza AB-102-BB Radu 15\nclient Ana\nclient Radu\nrevizuit AB-102-BB\nraport\ninchiriaza AB-101-AA Ana curand\nreturneaza AB-101-AA\nconduce AB-101-AA\ninchide\n"
+    },
+    {
+      "visible": true,
+      "stdin": "3\nmasina CD-1 Polo 100\nduba CD-2 Transit 150\nscuter CD-3 Vespa 40\ninchiriaza CD-3 Ana 1\nreturneaza CD-3 3 10\ninchiriaza CD-3 Ana 5\nreturneaza CD-3 5 0\ninchiriaza CD-2 Dan 2\nreturneaza CD-2 1 10\nreturneaza CD-2 2 2600\nlista\ninchiriaza CD-2 Eva 3\nrevizuit CD-2\ninchiriaza CD-1 Eva 10\nreturneaza CD-1 11 150\nreturneaza CD-1 11 0\nclient Ana\nclient Dan\nlibere duba\nlibere masina\nraport\ninchide\n"
+    },
+    {
+      "stdin": "1\nmasina X-1 Fiat 80\nraport\nlibere autobuz\nclient Nimeni\ninchiriaza X-1 Ana\nrevizuit X-1\ninchide\n"
+    }
+  ]
+}
