@@ -96,12 +96,12 @@ describe.each(PROJECTS.map((p) => [`${p.language}/${p.slug}`, p] as const))('%s'
     }
   });
 
-  // A project in Romanian has all of it in ro/: its title, summary and steps in
-  // the catalog, its text with a section per step, its tests and its reference
-  // program or starting files, the code and what it reads or prints without
-  // diacritics
+  // Every project is in Romanian too, all of it in ro/: its title, summary and
+  // steps in the catalog, its text with a section per step, its tests and its
+  // reference program or starting files, the code and what it reads or prints
+  // without diacritics
   const roDir = path.join(PROJECTS_DIR, project.language, 'ro');
-  it.runIf(fs.existsSync(path.join(roDir, `${project.slug}.md`)))('has its Romanian twin', () => {
+  it('has its Romanian twin', () => {
     const ro = PROJECTS_RO[`${project.language}/${project.slug}`];
     expect(ro, 'its words in projects-ro.ts').toBeDefined();
     expect(Object.keys(ro.steps).sort()).toEqual(project.steps.map((s) => s.id).sort());
