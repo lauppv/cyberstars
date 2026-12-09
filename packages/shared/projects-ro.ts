@@ -547,6 +547,21 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {
       lock: 'Blochează arhiva',
     },
   },
+  'linux/sales-report': {
+    title: 'Raportul vânzărilor',
+    summary:
+      'Fă dintr-o lună de comenzi ale unui magazin de plante, aflate într-un fișier CSV, un raport de vânzări cu awk: încasări, cele mai bune orașe, cele mai vândute plante și cele mai mari comenzi.',
+    steps: {
+      look: 'Uită-te la fișier',
+      data: 'Doar comenzile',
+      typo: 'Repară greșeala',
+      revenue: 'Ce a intrat',
+      biggest: 'Cele mai mari comenzi',
+      cities: 'Bani pe oraș',
+      products: 'Plante care se vând',
+      halves: 'Prima jumătate, a doua jumătate',
+    },
+  },
 };
 
 // The language the project is shown in when the page is in `lang`: Romanian
