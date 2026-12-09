@@ -27,6 +27,8 @@ export interface TutorChatRequest {
   message: string;
   page: string;
   lang: 'en' | 'ro';
+  // On a project's page, the language it shows the project in
+  pageLang?: 'en' | 'ro';
   // A message about a lesson comes with the student's work on it.
   lesson?: TutorLessonRef;
   // The conversation it continues; without one it starts a new one.

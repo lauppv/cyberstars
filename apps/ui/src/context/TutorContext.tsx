@@ -129,6 +129,9 @@ interface TutorContextValue {
   // A lesson page says where its work is read while it is open. The function
   // it gets back says it has gone, which closes the panel on its conversation.
   enterLesson: (lesson: TutorLessonRef, readWork: () => TutorLessonWork) => () => void;
+  // A project's page says the language it shows the project in, which can be
+  // the other one; the function it gets back says it has gone.
+  showPageLang: (lang: 'en' | 'ro') => () => void;
   // A lesson page says where the student stands on it, whenever that changes.
   reportStage: (lesson: TutorLessonRef, stage: TutorLessonStage) => void;
   // Where the student stands on the shown conversation's lesson, as last told.
@@ -227,6 +230,8 @@ export function TutorProvider({ children }: { children: ReactNode }) {
   const stagesNow = useRef<Record<string, TutorLessonStage>>({});
   // Where each open lesson page's work is read, by lesson.
   const works = useRef(new Map<string, () => TutorLessonWork>());
+  // The language the open project's page shows it in, as it last said.
+  const pageLang = useRef<{ lang: 'en' | 'ro' } | null>(null);
   // Bumped by every choice of what to show, so a lesson's conversation found
   // late never replaces one picked since.
   const choice = useRef(0);
@@ -399,6 +404,7 @@ export function TutorProvider({ children }: { children: ReactNode }) {
             message: question,
             page: SAFE_PAGE.test(pathname) ? pathname : '/',
             lang: i18n.language === 'ro' ? 'ro' : 'en',
+            ...(pageLang.current && { pageLang: pageLang.current.lang }),
             ...(lesson && { lesson: refOf(lesson) }),
             ...(id !== null && { conversationId: id }),
             ...(readWork && { work: readWork() }),
@@ -472,6 +478,15 @@ export function TutorProvider({ children }: { children: ReactNode }) {
         if (works.current.has(lessonKey)) return;
         if (lessonKeyOf(shownRef.current?.lesson ?? null) === lessonKey) setOpen(false);
       });
+    };
+  }, []);
+
+  const showPageLang = useCallback((lang: 'en' | 'ro') => {
+    const said = { lang };
+    pageLang.current = said;
+    return () => {
+      // A page that said it since keeps its own
+      if (pageLang.current === said) pageLang.current = null;
     };
   }, []);
 
@@ -618,6 +633,7 @@ export function TutorProvider({ children }: { children: ReactNode }) {
     openLesson,
     askLesson,
     enterLesson,
+    showPageLang,
     reportStage,
     stage: (current?.lesson && stages[lessonKeyOf(current.lesson)!]) || null,
     cheer: (current?.lesson && cheers[lessonKeyOf(current.lesson)!]) || null,

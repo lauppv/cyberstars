@@ -307,6 +307,9 @@ function ProjectView({
   const [activeTab, setActiveTab] = useState<'project' | 'workspace'>('project');
   const { user } = useAuth();
   const tutor = useTutor();
+  const showPageLang = tutor?.showPageLang;
+  // The tutor reads the project as this page shows it, in its language
+  useEffect(() => showPageLang?.(lang), [showPageLang, lang]);
   const projectCode = useProjectCode(project, user?.id ?? null, lang);
   const { code } = projectCode;
   const { notifyRunComplete } = useGuestSignupPrompt();

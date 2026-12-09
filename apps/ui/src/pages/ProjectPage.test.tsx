@@ -168,11 +168,14 @@ function signedIn(signed = true, id?: number) {
 }
 
 const toggleTutor = vi.fn();
+const leftPage = vi.fn();
+const showPageLang = vi.fn(() => leftPage);
 function tutorOn(open = false) {
   vi.mocked(useTutor).mockReturnValue({
     enabled: true,
     open,
     toggle: toggleTutor,
+    showPageLang,
   } as unknown as ReturnType<typeof useTutor>);
 }
 
@@ -293,6 +296,24 @@ describe('ProjectPage', () => {
     expect(await screen.findByText('Intro text')).toBeInTheDocument();
     expect(screen.getByText(i18n.t('projects.startedInOther'))).toBeInTheDocument();
     expect(projectsService.getWorkLangs).not.toHaveBeenCalled();
+  });
+
+  it('tells the tutor the language the project is shown in', async () => {
+    tutorOn();
+    signedIn(false);
+    localStorage.setItem('cyberstars.project.python.shop', 'print(1)');
+    vi.mocked(projectsService.getProjectText).mockImplementation(async (_l, _s, lang) =>
+      lang === 'ro' ? TEXT_RO : TEXT,
+    );
+    await i18n.changeLanguage('ro');
+    renderPage();
+    await screen.findByText('Intro text');
+    expect(showPageLang).toHaveBeenLastCalledWith('en');
+
+    fireEvent.click(screen.getByRole('button', { name: i18n.t('projects.startHere') }));
+    await screen.findByText('Text intro');
+    expect(leftPage).toHaveBeenCalled();
+    expect(showPageLang).toHaveBeenLastCalledWith('ro');
   });
 
   it('opens in the site’s language when the account’s languages can’t be read', async () => {
