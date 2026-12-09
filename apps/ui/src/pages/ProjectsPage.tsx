@@ -23,6 +23,7 @@ import {
   type ProjectCheckDTO,
   type ProjectCompletionDTO,
 } from '@cyberstars/shared/projects';
+import { localizeProject } from '@cyberstars/shared/projects-ro';
 import * as projectsService from '../services/projectsService';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -38,7 +39,7 @@ interface LanguageProjects {
 // Only passing its judge finishes a project; ticks are the student's own notes.
 export function ProjectsPage() {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user } = useAuth();
   const { language } = useParams<{ language?: string }>();
   const [checks, setChecks] = useState<ProjectCheckDTO[] | null>(null);
@@ -76,7 +77,7 @@ export function ProjectsPage() {
           completions.filter((c) => c.language === lang).map((c) => c.slug),
         );
         const projects = PROJECTS.filter((p) => p.language === lang).map((p, i) => ({
-          ...p,
+          ...localizeProject(p, i18n.language),
           number: i + 1,
           done: ticks.get(p.slug) ?? 0,
           finished: finishedSlugs.has(p.slug),
@@ -88,7 +89,7 @@ export function ProjectsPage() {
           ticked: projects.reduce((n, p) => n + p.done, 0),
         };
       }),
-    [checks, completions],
+    [checks, completions, i18n.language],
   );
 
   const open = language ? byLanguage.find((l) => l.language === language) : undefined;

@@ -2,6 +2,7 @@ import { useMemo, useRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Check } from 'lucide-react';
 import { findProject } from '@cyberstars/shared/projects';
+import { localizeProject } from '@cyberstars/shared/projects-ro';
 import { useCurriculum } from '../../context/CurriculumContext';
 import { TutorHero } from '../tutor/TutorHero';
 import { useTimesShown } from './useTimesShown';
@@ -125,23 +126,24 @@ export function AlgorithmsPicture() {
 
 // A real project's steps as its page lists them, the first three ticked off
 // and the bar filled as far: what a project is, a program built a step at a
-// time, without any of its code. The steps stay in English, like the projects
-const PROJECT = findProject('python', 'league-table')!;
+// time, without any of its code, in the page's language
+const LEAGUE_TABLE = findProject('python', 'league-table')!;
 const PROJECT_DONE = 3;
 
 export function ProjectsPicture() {
-  const { t } = useTranslation();
-  const d = DIFFICULTY[PROJECT.difficulty];
-  const total = PROJECT.steps.length;
+  const { t, i18n } = useTranslation();
+  const project = localizeProject(LEAGUE_TABLE, i18n.language);
+  const d = DIFFICULTY[project.difficulty];
+  const total = project.steps.length;
   return (
     <Box label={t('landing.features.projects.picture')} height="min-h-[220px]">
       <div className="flex items-center justify-between gap-2 mb-2">
-        <span className="text-[14px] font-bold">{PROJECT.title}</span>
+        <span className="text-[14px] font-bold">{project.title}</span>
         <span
           className="text-[10px] font-semibold px-2 py-0.5 rounded-full"
           style={{ background: d.bg, color: d.text }}
         >
-          {t(`algoList.diff.${PROJECT.difficulty}`)}
+          {t(`algoList.diff.${project.difficulty}`)}
         </span>
       </div>
       <div className="flex items-center gap-2 mb-2">
@@ -150,7 +152,7 @@ export function ProjectsPicture() {
             className="h-full rounded-full"
             style={{
               width: `${(PROJECT_DONE / total) * 100}%`,
-              background: courseMeta(PROJECT.language).color,
+              background: courseMeta(project.language).color,
             }}
           />
         </div>
@@ -159,7 +161,7 @@ export function ProjectsPicture() {
         </span>
       </div>
       <ul className="m-0 p-0 list-none">
-        {PROJECT.steps.map((step, i) => (
+        {project.steps.map((step, i) => (
           <li
             key={step.id}
             className="flex items-center gap-2.5 py-[5px] border-b border-[var(--border)] last:border-b-0 text-[13px] leading-4"
