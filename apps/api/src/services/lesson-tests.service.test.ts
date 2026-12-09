@@ -1240,8 +1240,19 @@ describe('runLessonTests on a challenge with a hidden part', () => {
 
 describe('runProjectTests', () => {
   it('judges a Romanian page against the Romanian tests and reference, from ro/', async () => {
+    stubFiles(ONE_CASE);
+    stubVerdict({ syntaxError: null, cases: [{ user: program(), solution: program() }] });
+    await runProjectTests('user:1', 'python', 'library-desk', 'print("ok")', undefined, null, 'ro');
+    const read = mockReadFileSync.mock.calls.map((c) => String(c[0]));
+    expect(read.some((f) => /projects\/python\/ro\/library-desk-tests\.json$/.test(f))).toBe(true);
+    expect(read.some((f) => /projects\/python\/ro\/library-desk-solution\.md$/.test(f))).toBe(true);
+  });
+
+  it('judges a Romanian page in English while the project has no Romanian', async () => {
+    // Taken out for this test only, and put back as it was
     const { PROJECTS_RO } = await import('@cyberstars/shared/projects-ro');
-    PROJECTS_RO['python/library-desk'] = { title: 'Biblioteca', summary: '', steps: {} };
+    const real = PROJECTS_RO['python/library-desk'];
+    delete PROJECTS_RO['python/library-desk'];
     try {
       stubFiles(ONE_CASE);
       stubVerdict({ syntaxError: null, cases: [{ user: program(), solution: program() }] });
@@ -1255,24 +1266,11 @@ describe('runProjectTests', () => {
         'ro',
       );
       const read = mockReadFileSync.mock.calls.map((c) => String(c[0]));
-      expect(read.some((f) => /projects\/python\/ro\/library-desk-tests\.json$/.test(f))).toBe(
-        true,
-      );
-      expect(read.some((f) => /projects\/python\/ro\/library-desk-solution\.md$/.test(f))).toBe(
-        true,
-      );
+      expect(read.some((f) => /projects\/python\/library-desk-tests\.json$/.test(f))).toBe(true);
+      expect(read.some((f) => /\/ro\//.test(f))).toBe(false);
     } finally {
-      delete PROJECTS_RO['python/library-desk'];
+      PROJECTS_RO['python/library-desk'] = real;
     }
-  });
-
-  it('judges a Romanian page in English while the project has no Romanian', async () => {
-    stubFiles(ONE_CASE);
-    stubVerdict({ syntaxError: null, cases: [{ user: program(), solution: program() }] });
-    await runProjectTests('user:1', 'python', 'library-desk', 'print("ok")', undefined, null, 'ro');
-    const read = mockReadFileSync.mock.calls.map((c) => String(c[0]));
-    expect(read.some((f) => /projects\/python\/library-desk-tests\.json$/.test(f))).toBe(true);
-    expect(read.some((f) => /\/ro\//.test(f))).toBe(false);
   });
 
   it.each([
