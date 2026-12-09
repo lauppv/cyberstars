@@ -446,6 +446,21 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {
       folders: 'Un dosar pentru fiecare temă',
     },
   },
+  'linux/mailing-list': {
+    title: 'Lista de abonați',
+    summary:
+      'Curăță un an de înscrieri la newsletter până devin o listă la care poți trimite: fără rânduri goale, fără majuscule, fără adrese de două ori, fără adrese stricate și fără cei care au cerut să plece.',
+    steps: {
+      look: 'Uită-te la înscrieri',
+      blank: 'Scoate rândurile goale',
+      lower: 'Un singur fel de a scrie',
+      once: 'Fiecare o singură dată',
+      valid: 'Doar adrese adevărate',
+      unsub: 'Scoate-i pe cei care au cerut',
+      domains: 'Cine îl citește',
+      tidy: 'Fă ordine',
+    },
+  },
 };
 
 // The language the project is shown in when the page is in `lang`: Romanian

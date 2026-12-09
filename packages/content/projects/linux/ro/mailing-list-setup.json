@@ -1,0 +1,15 @@
+{
+  "cwd": "/home/student/newsletter",
+  "dirs": ["newsletter"],
+  "files": [
+    {
+      "path": "newsletter/inscrieri.txt",
+      "content": "ana.lupu@gmail.com\nPaul.Florea@Yahoo.com\nioana@scoala.ro\n\ndan.radu@gmail.com\nANA.LUPU@GMAIL.COM\nsofia.stan@outlook.com\nhoria@gmail\npetru.dinu@yahoo.com\nioana@scoala.ro\ncarla.m@gmail.com\nmatei.husar@outlook.com\ngeorge.toma@gmail.com\nnu-e-email\nlucia.lazar@yahoo.com\n\nsimona.popa@scoala.ro\nselma.dobre@gmail.com\nPetru.Dinu@yahoo.com\nalex.vlad@outlook.com\nclara.nistor@gmail.com\n"
+    },
+    {
+      "path": "newsletter/dezabonati.txt",
+      "content": "dan.radu@gmail.com\nalex.vlad@outlook.com\n"
+    }
+  ],
+  "intro": "Inscrierile la newsletterul librariei sunt in ~/newsletter."
+}

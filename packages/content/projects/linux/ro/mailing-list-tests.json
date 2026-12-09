@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "cat newsletter/lista.txt",
+      "expected": "ana.lupu@gmail.com\ncarla.m@gmail.com\nclara.nistor@gmail.com\ngeorge.toma@gmail.com\nioana@scoala.ro\nlucia.lazar@yahoo.com\nmatei.husar@outlook.com\npaul.florea@yahoo.com\npetru.dinu@yahoo.com\nselma.dobre@gmail.com\nsimona.popa@scoala.ro\nsofia.stan@outlook.com"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "cat newsletter/scoala.txt",
+      "expected": "ioana@scoala.ro\nsimona.popa@scoala.ro"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "ls newsletter",
+      "expected": "dezabonati.txt\ninscrieri.txt\nlista.txt\nscoala.txt"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "grep"
+    },
+    {
+      "kind": "command",
+      "name": "sort"
+    }
+  ]
+}
