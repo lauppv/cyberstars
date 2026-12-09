@@ -75,7 +75,9 @@ describe('readLesson', () => {
 describe('lessonStatement', () => {
   it("reads the lesson's title and its statement in the asked language", () => {
     const ro = lessonStatement('algo-python', 'caesar-cipher', 'ro');
-    expect(ro!.title).toEqual(expect.any(String));
+    // The title the Romanian page shows, as read_lesson gives it
+    expect(ro!.title).toBe(readLesson('algo-python', 'caesar-cipher', 'ro')!.title);
+    expect(ro!.title).not.toBe(lessonStatement('algo-python', 'caesar-cipher', 'en')!.title);
     expect(ro!.statement).toEqual(readLesson('algo-python', 'caesar-cipher', 'ro')!.statement);
   });
 

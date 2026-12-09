@@ -180,7 +180,9 @@ export function lessonStatement(
 ): { title: string; statement: string } | null {
   const lesson = lessons.find((l) => l.courseKey === courseKey && l.slug === slug);
   if (!lesson) return null;
-  return { title: lesson.title, statement: readStatement(courseKey, slug, lang, language) };
+  // The title the page shows, as search_lessons and read_lesson give it
+  const title = lang === 'ro' ? (lessonTitlesRo[courseKey]?.[slug] ?? lesson.title) : lesson.title;
+  return { title, statement: readStatement(courseKey, slug, lang, language) };
 }
 
 interface PageInfo {
