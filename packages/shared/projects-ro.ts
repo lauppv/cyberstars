@@ -376,6 +376,21 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {
       report: 'Colete întârziate și raportul',
     },
   },
+  'java/pizza-orders': {
+    title: 'Comenzi de pizza',
+    summary:
+      'Programul de comenzi al unei pizzerii: un meniu în trei mărimi, comenzi cu extra, o ofertă pentru comenzile mari, taxa de livrare și cele mai vândute pizza la închidere.',
+    steps: {
+      menu: 'Meniul',
+      sizes: 'Trei mărimi',
+      orders: 'Comenzi',
+      show: 'Arată o comandă',
+      deal: 'Oferta',
+      delivery: 'Livrarea',
+      report: 'La închidere',
+      'bad-input': 'Date greșite',
+    },
+  },
 };
 
 // The language the project is shown in when the page is in `lang`: Romanian
