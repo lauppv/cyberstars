@@ -1242,6 +1242,14 @@
       "output": "Afișează",
       "right": "Corect",
       "wrong": "Greșit",
+      "typed": {
+        "output": "Scrie ce afișează",
+        "value": "Scrie valoarea cum o arată Python (un text stă între ghilimele)",
+        "error": "Scrie numele erorii"
+      },
+      "typedLines": "Shift+Enter începe un rând nou.",
+      "check": "Verifică",
+      "rightAnswer": "Răspunsul corect",
       "next": "Următoarea întrebare",
       "result": "Vezi rezultatul",
       "close": "Înapoi la navă",

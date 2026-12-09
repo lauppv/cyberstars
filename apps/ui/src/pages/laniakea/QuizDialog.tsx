@@ -15,6 +15,7 @@ import * as laniakeaService from '../../services/laniakeaService';
 import { formatWait } from './waitText';
 import { withCode } from './codeText';
 import { SendFeedback } from '../../components/support/SendFeedback';
+import { TypedAnswer } from './TypedAnswer';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
@@ -23,6 +24,9 @@ type Phase = 'loading' | 'failed' | 'asking' | 'done';
 // The question as the student saw it, for a report about it
 function asShown(question: QuizQuestion, answer: QuizAnswer): string {
   const lines = [question.text, question.code, question.output && `Output:\n${question.output}`];
+  if (question.form === 'type') {
+    lines.push(`Typed: ${answer.reply}`, `Right: ${answer.right}`);
+  }
   if (question.form === 'choose') {
     lines.push(
       ...question.options.map(
@@ -77,7 +81,12 @@ export function QuizDialog({
   }, [slug, lang]);
 
   useEffect(open, [open]);
-  useEffect(() => card.current?.focus(), [phase, shown]);
+  // The field of a question to type takes the keys at once; otherwise the card
+  // does, for the options' keys and Enter
+  useEffect(() => {
+    const field = card.current?.querySelector<HTMLElement>('.lnk-typed-field:not(:disabled)');
+    (field ?? card.current)?.focus();
+  }, [phase, shown, answers.length]);
 
   const answered = answers[shown];
   const wrong = answers.filter((a) => !a.correct).length;
@@ -250,6 +259,15 @@ export function QuizDialog({
                   );
                 })}
               </ul>
+            )}
+            {question.form === 'type' && (
+              <TypedAnswer
+                key={shown}
+                typed={question.typed}
+                answer={answered}
+                pending={pending}
+                onReply={reply}
+              />
             )}
             {error && (
               <p role="alert" className="m-0 mb-3 text-[13px]" style={{ color: '#ff6b8a' }}>

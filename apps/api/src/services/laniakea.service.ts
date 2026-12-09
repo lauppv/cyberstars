@@ -183,7 +183,7 @@ function questionOf(spec: QuizSpec, id: string) {
 
 // The ways of asking a test uses; the others wait until the game's page can
 // show them.
-const ASKED_FORMS: readonly QuizForm[] = ['choose'];
+const ASKED_FORMS: readonly QuizForm[] = ['choose', 'type'];
 
 // How the test asks its question at `index`, `q` as the student reads it: the
 // way it was drawn with, unless the question can no longer be asked so.

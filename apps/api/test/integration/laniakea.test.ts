@@ -48,12 +48,19 @@ async function student(done = FIRST_STEPS) {
   return { agent: s.agent, userId };
 }
 
-// Where the right option of each question shows in the test going on
+const PRINT = (userId: number) => ({
+  userId_courseKey_lessonSlug: { userId, courseKey: 'python', lessonSlug: 'print' },
+});
+
+// Asks every question of the test going on with its options, and gives where
+// the right option of each shows
 async function rightChoices(userId: number): Promise<number[]> {
-  const row = await prisma.laniakeaPlanet.findUniqueOrThrow({
-    where: { userId_courseKey_lessonSlug: { userId, courseKey: 'python', lessonSlug: 'print' } },
-  });
+  const row = await prisma.laniakeaPlanet.findUniqueOrThrow({ where: PRINT(userId) });
   const quiz = row.quiz as unknown as StoredQuiz;
+  await prisma.laniakeaPlanet.update({
+    where: PRINT(userId),
+    data: { quiz: { ...quiz, forms: quiz.ids.map(() => 'choose') } },
+  });
   return quiz.ids.map((id, i) => quiz.orders[i].indexOf(answers.get(id)!));
 }
 
@@ -89,7 +96,11 @@ describe('Laniakea', () => {
     const opened = await agent.post('/api/laniakea/print/quiz').send({ lang: 'ro' }).expect(200);
     expect(opened.body.mode).toBe('conquer');
     expect(opened.body.questions).toHaveLength(10);
-    expect(opened.body.questions[0].options).toHaveLength(4);
+    for (const q of opened.body.questions) {
+      expect(['choose', 'type']).toContain(q.form);
+      if (q.form === 'choose') expect(q.options).toHaveLength(4);
+      else expect(q.options).toBeUndefined();
+    }
 
     const right = await rightChoices(userId);
     let last;
@@ -151,7 +162,13 @@ describe('Laniakea', () => {
     ).quiz as unknown as StoredQuiz;
     await prisma.laniakeaPlanet.updateMany({
       where: { userId: two.userId },
-      data: { quiz: { ...twoQuiz, ids: [id, ...twoQuiz.ids.filter((q) => q !== id).slice(0, 9)] } },
+      data: {
+        quiz: {
+          ...twoQuiz,
+          ids: [id, ...twoQuiz.ids.filter((q) => q !== id).slice(0, 9)],
+          forms: twoQuiz.ids.map(() => 'choose'),
+        },
+      },
     });
     const right = answers.get(id)!;
     const wrongPick = (right + 1) % 4;
@@ -193,6 +210,36 @@ describe('Laniakea', () => {
     const refused = await agent.post('/api/laniakea/print/quiz').send({ lang: 'en' }).expect(409);
     expect(refused.body.error).toBe('This planet opens for another try soon');
     await answer(agent, 5, 0).expect(404);
+  });
+
+  it('checks a typed answer in the language the test started in', async () => {
+    const { agent, userId } = await student();
+    await agent.post('/api/laniakea/print/quiz').send({ lang: 'ro' }).expect(200);
+    // a question of what a short program prints, asked first and to be typed
+    const ro = loadQuiz('print', 'ro')!;
+    const typed = ro.questions.find(
+      (q) => q.kind === 'prints' && !q.options[q.answer].includes('\n'),
+    )!;
+    const row = await prisma.laniakeaPlanet.findUniqueOrThrow({ where: PRINT(userId) });
+    const quiz = row.quiz as unknown as StoredQuiz;
+    const ids = [typed.id, ...quiz.ids.filter((id) => id !== typed.id).slice(0, 9)];
+    await prisma.laniakeaPlanet.update({
+      where: PRINT(userId),
+      data: { quiz: { ...quiz, ids, forms: ids.map((_, i) => (i === 0 ? 'type' : 'choose')) } },
+    });
+
+    const view = await agent.post('/api/laniakea/print/quiz').send({ lang: 'en' }).expect(200);
+    expect(view.body.questions[0]).toMatchObject({ form: 'type', typed: 'output' });
+    const right = typed.options[typed.answer];
+    const sent = await agent
+      .post('/api/laniakea/print/quiz/answer')
+      .send({ index: 0, reply: `${right}\n` })
+      .expect(200);
+    expect(sent.body).toMatchObject({ correct: true, right, reply: `${right}\n` });
+    await agent
+      .post('/api/laniakea/print/quiz/answer')
+      .send({ index: 1, reply: 'text' })
+      .expect(400);
   });
 
   it("refuses a planet whose lesson isn't done", async () => {

@@ -5,10 +5,11 @@ import { completeLessons, resetDB } from '../helpers/db.js';
 import { signupViaAPI } from '../helpers/auth.js';
 
 interface Question {
+  form: 'choose' | 'type' | 'click-line';
   text: string;
   code: string | null;
   output: string | null;
-  options: string[];
+  options?: string[];
 }
 
 // The scene draws without a GPU in the browser job, so the ship flies slowly
@@ -16,23 +17,25 @@ test.describe.configure({ timeout: 120_000 });
 
 const QUIZ_DIR = path.join(import.meta.dirname, '../../packages/content/lessons/python');
 
-// The right option of every question of a planet, by what the page shows of it,
+// The server never asks two questions of a pool with the same text, code and
+// output, so they name a question whichever way it is asked.
+function keyOf(q: Pick<Question, 'text' | 'code' | 'output'>): string {
+  return JSON.stringify([q.text, q.code ?? null, q.output ?? null]);
+}
+
+// The right answer of every question of a planet, by what the page shows of it,
 // from the files the server draws its questions from
-function rightOptions(slug: string): Map<string, string> {
+function rightAnswers(slug: string): Map<string, string> {
   const right = new Map<string, string>();
   for (const file of [`${slug}-quiz.json`, `${slug}-quiz-made.json`]) {
     const full = path.join(QUIZ_DIR, file);
     if (!fs.existsSync(full)) continue;
     const { questions } = JSON.parse(fs.readFileSync(full, 'utf8')) as {
-      questions: (Question & { answer: number })[];
+      questions: (Question & { options: string[]; answer: number })[];
     };
     for (const q of questions) right.set(keyOf(q), q.options[q.answer]);
   }
   return right;
-}
-
-function keyOf(q: Question): string {
-  return JSON.stringify([q.text, q.code ?? null, q.output ?? null, [...q.options].sort()]);
 }
 
 // A student with the first `done` Python lessons completed, on the game's page
@@ -69,16 +72,23 @@ async function landOnFirstSteps(page: Page, slug: string) {
 
 // Lands and answers the test's questions, right ones while `right` says so
 async function takeTest(page: Page, slug: string, right: (index: number) => boolean) {
-  const answers = rightOptions(slug);
+  const answers = rightAnswers(slug);
   const { questions } = await landOnFirstSteps(page, slug);
 
   const dialog = page.getByRole('dialog');
   for (let i = 0; ; i++) {
-    const answer = answers.get(keyOf(questions[i]));
+    const q = questions[i];
+    const answer = answers.get(keyOf(q));
     expect(answer, `question ${i + 1} is in ${slug}'s files`).toBeDefined();
-    const at = questions[i].options.indexOf(answer!);
-    const choice = right(i) ? at : (at + 1) % questions[i].options.length;
-    await dialog.locator('.lnk-option').nth(choice).click();
+    if (q.form === 'type') {
+      await dialog.locator('.lnk-typed-field').fill(right(i) ? answer! : `not ${answer}`);
+      await dialog.getByRole('button', { name: 'Check' }).click();
+    } else {
+      const options = q.options!;
+      const at = options.indexOf(answer!);
+      const choice = right(i) ? at : (at + 1) % options.length;
+      await dialog.locator('.lnk-option').nth(choice).click();
+    }
 
     const result = dialog.getByRole('button', { name: 'See the result' });
     const next = dialog.getByRole('button', { name: 'Next question' });

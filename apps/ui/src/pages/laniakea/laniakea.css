@@ -452,6 +452,35 @@ kbd.lnk-kbd {
   white-space: pre;
   overflow-x: auto;
 }
+.lnk-typed {
+  margin: 0 0 16px;
+}
+.lnk-typed-field {
+  width: 100%;
+  display: block;
+  font-family: var(--mono);
+  font-feature-settings: var(--mono-features);
+  font-size: 13px;
+  line-height: 1.55;
+  color: inherit;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 10px 12px;
+  resize: vertical;
+}
+.lnk-typed-field:focus-visible {
+  outline: 2px solid #a79bff;
+  outline-offset: 2px;
+}
+.lnk-typed-field.lnk-right {
+  border-color: rgba(0, 214, 143, 0.8);
+  background: rgba(0, 214, 143, 0.12);
+}
+.lnk-typed-field.lnk-wrong {
+  border-color: rgba(255, 107, 138, 0.85);
+  background: rgba(255, 107, 138, 0.12);
+}
 .lnk-options {
   display: grid;
   gap: 8px;
