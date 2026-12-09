@@ -349,6 +349,33 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {
       history: 'Istoric',
     },
   },
+  'java/order-book': {
+    title: 'Registrul bursei',
+    summary:
+      'Bursa din spatele unui joc de bursă la școală: oferte de cumpărare și de vânzare în cozi cu priorități, tranzacții de îndată ce prețurile se potrivesc, ordine parțiale, ordine la piață și cine ce are.',
+    steps: {
+      orders: 'Ordine',
+      book: 'Registrul',
+      matching: 'Potrivirea',
+      partial: 'O parte dintr-un ordin',
+      'cancel-market': 'Anulări și ordine la piață',
+      traders: 'Cine ce are',
+    },
+  },
+  'java/parcel-tracker': {
+    title: 'Urmărirea coletelor',
+    summary:
+      'Urmărește colete între depozite: taxa poștală după greutate, o stare care se schimbă doar în feluri care au sens, livrări ratate, drumul fiecărui colet și coletele întârziate.',
+    steps: {
+      send: 'Trimite un colet',
+      statuses: 'Stări',
+      scan: 'Scanări',
+      track: 'Urmărește',
+      failed: 'Nimeni acasă',
+      depot: 'Ce e la depozit',
+      report: 'Colete întârziate și raportul',
+    },
+  },
 };
 
 // The language the project is shown in when the page is in `lang`: Romanian
