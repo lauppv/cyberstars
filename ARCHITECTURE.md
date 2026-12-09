@@ -156,20 +156,21 @@ The judge runs the student's code in the owner's container and the reference sol
 | POST   | `/api/terminal/check`       | Owner | Check the sandbox's state; a pass completes the lesson |
 | DELETE | `/api/terminal/session/:id` | Owner | Close the terminal                                     |
 
-A Linux project opens the same terminal, with `{ project: <slug> }` in the session request, and is checked with `POST /api/terminal/project-check` (`{ sessionId, project }`), whose pass finishes it for a student.
+A Linux project opens the same terminal, with `{ project: <slug>, lang }` in the session request (the language's own files), and is checked with `POST /api/terminal/project-check` (`{ sessionId, project }`), whose pass finishes it for a student.
 
 ### Projects
 
-Open to everyone since 2026-11-15, in English only.
+Open to everyone since 2026-11-15, in English and Romanian: a run and the code carry the language the page shows the project in (`lang`), since each language has its own tests and keeps its own code.
 
-| Method | Endpoint                                  | Auth  | Description                                                                                |
-| ------ | ----------------------------------------- | ----- | ------------------------------------------------------------------------------------------ |
-| POST   | `/api/projects/:language/:slug/run`       | Owner | Run the project's tests; a pass finishes it for a student. 10/min                          |
-| GET    | `/api/projects/checks`                    | Yes   | The steps the student ticked                                                               |
-| PUT    | `/api/projects/:language/:slug/steps/:id` | Yes   | Tick or untick a step (only the student's note, never graded)                              |
-| GET    | `/api/projects/:language/:slug/code`      | Yes   | The student's code for a Python, C or Java project and its `updatedAt`, null before a save |
-| PUT    | `/api/projects/:language/:slug/code`      | Yes   | Save it (`{ code, writer, seq }`, a tab's late save dropped), answers `updatedAt`          |
-| GET    | `/api/projects/completions`               | Yes   | The projects the student finished                                                          |
+| Method | Endpoint                                  | Auth  | Description                                                                                           |
+| ------ | ----------------------------------------- | ----- | ----------------------------------------------------------------------------------------------------- |
+| POST   | `/api/projects/:language/:slug/run`       | Owner | Run the project's tests (`{ code, lang }`); a pass finishes it for a student. 10/min                  |
+| GET    | `/api/projects/checks`                    | Yes   | The steps the student ticked                                                                          |
+| PUT    | `/api/projects/:language/:slug/steps/:id` | Yes   | Tick or untick a step (only the student's note, never graded)                                         |
+| GET    | `/api/projects/:language/:slug/langs`     | Yes   | The languages the student has work in on the project                                                  |
+| GET    | `/api/projects/:language/:slug/code`      | Yes   | The student's code for a Python, C or Java project (`?lang=`) and its `updatedAt`, null before a save |
+| PUT    | `/api/projects/:language/:slug/code`      | Yes   | Save it (`{ code, writer, seq, lang }`, a tab's late save dropped), answers `updatedAt`               |
+| GET    | `/api/projects/completions`               | Yes   | The projects the student finished                                                                     |
 
 ### Forum
 
