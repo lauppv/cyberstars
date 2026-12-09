@@ -250,6 +250,34 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {
       check: 'Dovedește',
     },
   },
+  'c/vending-machine': {
+    title: 'Automatul de gustări',
+    summary:
+      'Creierul unui automat de gustări: produse și prețuri, monede la intrare, gustarea și restul la ieșire în monede adevărate din tuburile lui și raportul tehnicianului.',
+    steps: {
+      load: 'Încarcă produsele',
+      list: 'Arată produsele',
+      coin: 'Introdu monede',
+      buy: 'Cumpără',
+      change: 'Restul, în monede adevărate',
+      refund: 'Dă banii înapoi',
+      technician: 'Vizita tehnicianului',
+      'bad-input': 'Date greșite',
+    },
+  },
+  'c/warehouse-robot': {
+    title: 'Robotul din depozit',
+    summary:
+      'Conduce un robot de depozit între stații pe o hartă desenată din caractere: cele mai scurte drumuri prin căutare în lățime, tot traseul și drumul desenat pe hartă.',
+    steps: {
+      map: 'Harta și comanda',
+      search: 'Cât de departe e totul',
+      leg: 'O etapă',
+      round: 'Tot traseul',
+      blocked: 'Când nu poate merge',
+      route: 'Desenează drumul',
+    },
+  },
 };
 
 // The language the project is shown in when the page is in `lang`: Romanian
