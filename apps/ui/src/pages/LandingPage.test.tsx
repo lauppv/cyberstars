@@ -135,7 +135,19 @@ describe('LandingPage', () => {
       expect(scrollIntoView).toHaveBeenCalledOnce();
       expect(scrollIntoView.mock.contexts[0]).toBe(document.getElementById(id));
     }
-    expect(foot.queryByRole('link', { name: 'Courses' })).toBeNull();
+  });
+
+  it('links the footer to the public sections, for search engines too', () => {
+    renderPage();
+    const foot = within(footer());
+    for (const [name, href] of [
+      ['Courses', '/courses'],
+      ['Algorithms', '/algorithms'],
+      ['Projects', '/projects'],
+      ['Almanac', '/almanac'],
+    ]) {
+      expect(foot.getByRole('link', { name })).toHaveAttribute('href', href);
+    }
   });
 
   it('links the source code and the license from the footer', () => {

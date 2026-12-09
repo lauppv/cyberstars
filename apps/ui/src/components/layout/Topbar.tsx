@@ -1,4 +1,4 @@
-import { useNavigate, useLocation } from 'react-router';
+import { Link, useNavigate, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { ListTree, PanelLeft } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
@@ -86,12 +86,12 @@ export function Topbar({
         {breadcrumb ? (
           <div className="flex items-center gap-2 ml-1 text-[13px] text-[var(--text3)] min-w-0">
             {breadcrumb.course && (
-              <span
-                className="hidden sm:inline text-[var(--text2)] hover:text-[var(--text)] cursor-pointer transition whitespace-nowrap"
-                onClick={() => navigate(breadcrumb.courseHref ?? '/courses')}
+              <Link
+                to={breadcrumb.courseHref ?? '/courses'}
+                className="hidden sm:inline text-[var(--text2)] hover:text-[var(--text)] no-underline transition whitespace-nowrap"
               >
                 {breadcrumb.course}
-              </span>
+              </Link>
             )}
             {breadcrumb.course && breadcrumb.lesson && (
               <span className="hidden sm:inline opacity-40">/</span>
