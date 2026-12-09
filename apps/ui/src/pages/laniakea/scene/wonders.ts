@@ -2,6 +2,24 @@
 // The sights around the planets: black holes, quasars, Dyson spheres, ships
 // flying their rounds and shooting stars, with the lights of the scene. Each is
 // placed clear of what is already in `placedPositions`.
+// Where the black holes (each with its size), quasars and Dyson spheres sit:
+// out past the planets, so none sits inside a black hole's disk or a jet.
+export const BLACK_HOLES: [number[], number][] = [
+  [[-11500, 600, -9500], 1.0],
+  [[12000, -800, 6000], 1.4],
+  [[-8500, 200, 14000], 0.7],
+  [[18000, 1200, -16000], 1.1],
+  [[-22000, -1500, -8000], 0.85],
+];
+export const QUASARS: number[][] = [
+  [25000, 5000, -20000],
+  [-28000, -8000, 18000],
+];
+export const DYSON_SPHERES: number[][] = [
+  [-15000, 800, -10000],
+  [20000, -2000, 12000],
+];
+
 export function addWonders(THREE: any, scene: any, camera: any, placedPositions: any[]) {
   // ===== Black holes =====
   const blackHoles: any[] = [];
@@ -96,12 +114,7 @@ export function addWonders(THREE: any, scene: any, camera: any, placedPositions:
     });
     placedPositions.push(new THREE.Vector3(...position));
   }
-  // Out past the planets, so none sits inside its disk
-  makeBlackHole([-11500, 600, -9500], 1.0);
-  makeBlackHole([12000, -800, 6000], 1.4);
-  makeBlackHole([-8500, 200, 14000], 0.7);
-  makeBlackHole([18000, 1200, -16000], 1.1);
-  makeBlackHole([-22000, -1500, -8000], 0.85);
+  for (const [position, scale] of BLACK_HOLES) makeBlackHole(position, scale);
 
   // ===== Quasars (bipolar jets) =====
   const quasars: any[] = [];
@@ -257,8 +270,7 @@ export function addWonders(THREE: any, scene: any, camera: any, placedPositions:
     quasars.push({ group: grp, glow, disk });
     placedPositions.push(new THREE.Vector3(...position));
   }
-  makeQuasar([25000, 5000, -20000]);
-  makeQuasar([-28000, -8000, 18000]);
+  QUASARS.forEach(makeQuasar);
 
   // ===== Dyson Sphere =====
   const dysonSpheres: any[] = [];
@@ -361,8 +373,7 @@ export function addWonders(THREE: any, scene: any, camera: any, placedPositions:
     dysonSpheres.push({ group: grp, lights });
     placedPositions.push(new THREE.Vector3(...position));
   }
-  makeDyson([-15000, 800, -10000]);
-  makeDyson([20000, -2000, 12000]);
+  DYSON_SPHERES.forEach(makeDyson);
 
   // ===== Civilian ships (NPC) =====
   const ships: any[] = [];

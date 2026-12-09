@@ -8,12 +8,11 @@ import {
   addMarks,
   animateMarks,
   makePlanet,
-  seededRandom,
   setMark,
   type Marks,
   type PlanetMark,
 } from './planets';
-import { REACH, hashOf, type PlanetSpot } from '../planetLayout';
+import { REACH, hashOf, seededRandom, type PlanetSpot } from '../planetLayout';
 import type { ShipPose } from '../navMath';
 
 // The planet the nose points at, how far its surface is, and whether the ship
