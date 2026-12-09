@@ -38,6 +38,18 @@ export function hashOf(word: string): number {
   return h >>> 0;
 }
 
+// A repeatable stream of numbers in [0, 1) from a seed.
+export function seededRandom(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 export function layoutPlanets(slugs: string[], looks: number): PlanetSpot[] {
   const center: Vec3 = [0, 0, -FIRST_AHEAD - START_RADIUS];
   const growth = RING / (2 * Math.PI);
