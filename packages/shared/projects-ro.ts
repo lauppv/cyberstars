@@ -404,6 +404,19 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {
       'generic-methods': 'Metode generice',
     },
   },
+  'java/self-checkout': {
+    title: 'Casa de autoservire',
+    summary:
+      'Casa de autoservire a unui supermarket la care fiecare problemă e o excepție a ei: coduri de bare necunoscute, cântarul, verificarea vârstei și plăți care nu merg.',
+    steps: {
+      products: 'Produsele',
+      scan: 'Scanarea și prima ta excepție',
+      weight: 'Produse vândute la kilogram',
+      age: 'Verificarea vârstei',
+      pay: 'Plata',
+      finally: 'Numără fiecare încercare',
+    },
+  },
 };
 
 // The language the project is shown in when the page is in `lang`: Romanian
