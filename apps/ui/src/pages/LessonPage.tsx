@@ -67,7 +67,7 @@ import { TUTOR_RUN_OUTPUT_MAX_LENGTH, type TutorLessonWork } from '@cyberstars/s
 import * as progressService from '../services/progressService';
 import * as testsService from '../services/testsService';
 import * as terminalService from '../services/terminalService';
-import { WEB_DEVELOPMENT, courseMeta } from '../constants/courses';
+import { courseMeta } from '../constants/courses';
 import {
   TERMINAL_COURSE_KEYS,
   ALGO_COURSE_KEYS,
@@ -1105,11 +1105,10 @@ export function LessonPage() {
           breadcrumb={{
             course: course?.title,
             lesson: title,
+            // The course's own page, which lists all its lessons
             courseHref: category.startsWith('algo-')
               ? `/algorithms/${category.replace('algo-', '')}`
-              : WEB_COURSE_KEYS.includes(category)
-                ? `/courses/${WEB_DEVELOPMENT}`
-                : '/courses',
+              : `/courses/${category}`,
           }}
         />
       )}
