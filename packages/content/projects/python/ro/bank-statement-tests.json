@@ -1,0 +1,22 @@
+{
+  "comparator": "trimmed",
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "mega image=mancare\nlidl=mancare\nnetflix=distractie\nspotify=distractie\ncinema=distractie\nsalariu=venit\nchirie=casa\nenel=casa\nuber=transport\n\ndata,descriere,suma\n2026-09-01,Salariu ACME SRL,4500.00\n2026-09-02,Chirie septembrie,-1500.00\n2026-09-03,\"Mega Image, Str. Mare 12\",-212.40\n2026-09-05,Netflix,-49.99\n2026-09-10,Cursa Uber,-23.50\n2026-09-14,Lidl Calea Parcului,-180.10\n2026-09-20,Factura Enel,-161.00\n2026-09-25,Spotify,-25.99\n2026-10-01,Salariu ACME SRL,4500.00\n2026-10-02,Chirie octombrie,-1500.00\n2026-10-04,Farmacia din colt,-64.25\n2026-10-05,Netflix,-49.99\n2026-10-09,\"Cinema City, Mall\",-58.00\n2026-10-25,Spotify,-25.99\n2026-10-28,Cadou de la mama,300.00\n"
+    },
+    {
+      "visible": true,
+      "stdin": "kaufland=mancare\norange=telefon\n\ndata,descriere,suma\n2026-03-01,Salariu,3000.00\n2026-03-03,Kaufland Vest,-150.00\n2026-03-04,Abonament Orange,-40.00\n2026-03-20,Kaufland Vest,-150.00\n"
+    },
+    {
+      "stdin": "bolt=transport\nglovo=mancare\nworld class=sport\ndigi=internet\nmancare=mancare\n\ndata,descriere,suma\n2026-01-02,Salariu,5200.50\n2026-01-03,Cursa Bolt,-18.90\n2026-01-05,\"Glovo, comanda 4411\",-75.30\n2026-01-06,Sala World Class,-199.00\n2026-01-10,DIGI internet,-55.00\n2026-02-02,Salariu,5200.50\n2026-02-03,Cursa Bolt,-18.90\n2026-02-06,Sala World Class,-199.00\n2026-02-10,DIGI internet,-55.00\n2026-02-14,\"Flori, trandafiri\",-120.00\n2026-03-02,Salariu,5200.50\n2026-03-06,Sala World Class,-199.00\n2026-03-10,DIGI internet,-60.00\n2026-03-11,Mancare de strada,-42.10\n2026-03-15,Retur Glovo,75.30\n"
+    },
+    {
+      "stdin": "x=y\n\ndata,descriere,suma\n2026-05-01,Bani de buzunar,100.00\n"
+    },
+    {
+      "stdin": "cafea=cafea\ncafe=cafenea\n\ndata,descriere,suma\n2026-07-01,CAFENEA Centru,-12.00\n2026-07-02,\"Cafea, boabe\",-48.50\n2026-08-01,Cafenea Centru,-12.00\n2026-08-02,Pranz la cafeneaua noua,-30.00\n"
+    }
+  ]
+}

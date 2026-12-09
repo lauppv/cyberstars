@@ -74,6 +74,47 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {
       working: 'Zile lucrătoare',
     },
   },
+  'python/wordle-referee': {
+    title: 'Arbitrul jocului de cuvinte',
+    summary:
+      'Arbitrează un joc în care se ghicește un cuvânt de cinci litere: marchează fiecare încercare cu verde, galben sau gri, cu literele repetate tratate corect, și ține scorul.',
+    steps: {
+      read: 'Cuvintele și jocurile',
+      marks: 'Marchează o încercare',
+      repeats: 'Litere care se repetă',
+      game: 'Un joc',
+      'not-words': 'Încercări care nu se pun',
+      absent: 'Litere de uitat',
+      score: 'Scorul',
+    },
+  },
+  'python/bank-statement': {
+    title: 'Extrasul de cont',
+    summary:
+      'Pune fiecare plată dintr-un fișier al băncii într-un grup după regulile tale, apoi arată unde s-au dus banii, lună de lună, și care plăți vin în fiecare lună.',
+    steps: {
+      read: 'Citește regulile și extrasul',
+      commas: 'Virgule în descriere',
+      rules: 'Pune-o pe fiecare într-o categorie',
+      categories: 'Unde s-au dus banii',
+      months: 'Lună de lună',
+      biggest: 'Cele mai mari cheltuieli',
+      subscriptions: 'Abonamente',
+    },
+  },
+  'python/forest-fire': {
+    title: 'Incendiu de pădure',
+    summary:
+      'Arată pas cu pas cum trece un incendiu printr-o hartă a pădurii, cu toate căsuțele schimbându-se în același timp, cu vântul care împinge focul și apa care îl oprește.',
+    steps: {
+      map: 'Harta',
+      step: 'Un pas',
+      steps: 'Pas după pas',
+      wind: 'Vântul',
+      water: 'Apa',
+      report: 'Raportul',
+    },
+  },
 };
 
 // The language the project is shown in when the page is in `lang`: Romanian
