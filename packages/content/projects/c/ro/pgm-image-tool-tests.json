@@ -1,0 +1,25 @@
+{
+  "comparator": "trimmed",
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "P2\n8 6\n255\n0 0 0 0 0 0 0 0\n0 60 60 60 200 200 200 0\n0 60 255 60 200 255 200 0\n0 60 60 60 200 200 200 0\n0 120 120 120 120 120 120 0\n0 0 0 0 0 0 0 0\narata\nstatistici\ninverseaza\narata\ninverseaza\nlumineaza 100\narata\nlumineaza -100\noglindeste\narata\nroteste\narata\nroteste\nroteste\nroteste\ndecupeaza 1 1 6 4\narata\ndecupeaza 4 4 9 9\nestompeaza\narata\nsalveaza rezultat.pgm\ncat rezultat.pgm\nlumineaza mult\npicteaza\niesire\n"
+    },
+    {
+      "visible": true,
+      "stdin": "P2\n8 6\n255\n0 0 0 0 0 0 0 0\n0 60 60 60 200 200 200 0\n0 60 255 60 200 255 200 0\n0 60 60 60 200 200 200 0\n0 120 120 120 120 120 120 0\n0 0 0 0 0 0 0 0\noglindeste\narata\noglindeste\nroteste\narata\nroteste\nroteste\nroteste\ndecupeaza 1 1 6 4\narata\nestompeaza\narata\nsalveaza rezultat.pgm\ncat rezultat.pgm\nstatistici\niesire\n"
+    },
+    {
+      "stdin": "P2\n3 2\n15\n0 5 10\n15 7 3\narata\nroteste\narata\nstatistici\ndecupeaza 0 0 2 2\ndecupeaza 1 1 1 1\narata\nlumineaza -20\narata\ninverseaza\narata\nsalveaza mica.pgm\ncat mica.pgm\ncat lipsa.pgm\niesire\n"
+    },
+    {
+      "stdin": "P5\n2 2\n255\n1 2 3 4\niesire\n"
+    },
+    {
+      "stdin": "P2\n2 2\n255\n1 2 3\n"
+    },
+    {
+      "stdin": "P2\n4 4\n100\n0 25 50 75\n100 75 50 25\n0 0 100 100\n50 50 50 50\nestompeaza\narata\noglindeste\nroteste\narata\ndecupeaza 0 0 4\nstatistici\niesire\n"
+    }
+  ]
+}

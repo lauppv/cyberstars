@@ -193,6 +193,34 @@ export const PROJECTS_RO: Record<string, ProjectRo> = {
       dump: 'Vezi înăuntru',
     },
   },
+  'c/parallel-counter': {
+    title: 'Numărătoare în paralel',
+    summary:
+      'Numără cuvintele din arhiva unui ziar cu mai multe procese deodată: câte un proces copil pentru fiecare bucată, cifrele trimise înapoi prin pipe-uri și adunate.',
+    steps: {
+      job: 'Sarcina',
+      count: 'Numără o bucată',
+      fork: 'Un proces pentru fiecare bucată',
+      pipe: 'Trimite cifrele înapoi',
+      wait: 'Așteaptă-i pe toți',
+      check: 'Verifică munca în echipă',
+    },
+  },
+  'c/pgm-image-tool': {
+    title: 'Unealtă pentru imagini PGM',
+    summary:
+      'O unealtă de terminal pentru scanări alb-negru: citește în memorie o imagine PGM, o arată ca text, o inversează, o luminează, o oglindește, o rotește, o decupează, o estompează și o salvează.',
+    steps: {
+      read: 'Citește imaginea',
+      show: 'O previzualizare',
+      invert: 'Inversează și luminează',
+      rotate: 'Oglindește și rotește',
+      crop: 'Decupează',
+      blur: 'Estompează',
+      stats: 'Statistici',
+      save: 'Salvează',
+    },
+  },
 };
 
 // The language the project is shown in when the page is in `lang`: Romanian

@@ -1,0 +1,44 @@
+{
+  "comparator": "trimmed",
+  "structure": {
+    "requires": [
+      {
+        "kind": "call",
+        "name": "fork"
+      },
+      {
+        "kind": "call",
+        "name": "pipe"
+      },
+      {
+        "kind": "call",
+        "name": "waitpid"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "3 a\nFurtuna a venit in a treia noapte.\nDeodata s-au stins luminile orasului.\nDoar farul mai ardea.\nDeparte pe mare, o barca mica se intorcea.\nAndrei a coborat scarile in fuga, cate doua odata.\nBarca era aproape acum; a auzit voci.\nO franghie a zburat din intuneric.\nA tras pana cand barca s-a frecat de nisip.\n"
+    },
+    {
+      "visible": true,
+      "stdin": "1 un\nUn caine, un mar, Un ban.\n"
+    },
+    {
+      "stdin": "5 mare\nO mare.\nMare!\nMarea nu e tot mare.\n"
+    },
+    {
+      "stdin": "2 n\nN-am stiut. N-ai venit; n.\n\n123 456 !!!\nCuvinte cu LITERE Mari\n"
+    },
+    {
+      "stdin": "9 x\nx\n"
+    },
+    {
+      "stdin": "4 cuvant\n"
+    },
+    {
+      "stdin": "8 lorem\nLorem ipsum line 1 dolor sit amet, lorem again\nLorem ipsum line 2 dolor sit amet, lorem again\nLorem ipsum line 3 dolor sit amet, lorem again\nLorem ipsum line 4 dolor sit amet, lorem again\nLorem ipsum line 5 dolor sit amet, lorem again\nLorem ipsum line 6 dolor sit amet, lorem again\nLorem ipsum line 7 dolor sit amet, lorem again\nLorem ipsum line 8 dolor sit amet, lorem again\nLorem ipsum line 9 dolor sit amet, lorem again\nLorem ipsum line 10 dolor sit amet, lorem again\nLorem ipsum line 11 dolor sit amet, lorem again\nLorem ipsum line 12 dolor sit amet, lorem again\nLorem ipsum line 13 dolor sit amet, lorem again\nLorem ipsum line 14 dolor sit amet, lorem again\nLorem ipsum line 15 dolor sit amet, lorem again\nLorem ipsum line 16 dolor sit amet, lorem again\nLorem ipsum line 17 dolor sit amet, lorem again\nLorem ipsum line 18 dolor sit amet, lorem again\nLorem ipsum line 19 dolor sit amet, lorem again\nLorem ipsum line 20 dolor sit amet, lorem again\n"
+    }
+  ]
+}
