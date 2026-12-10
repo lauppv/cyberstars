@@ -507,6 +507,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'zigzag-levels': 'Medium · Niveluri în zigzag',
     'tree-lca': 'Medium · Cel mai apropiat strămoș comun în orice arbore',
     'sorted-to-bst': 'Medium · Din șir sortat în arbore binar de căutare',
+    'tree-from-traversals': 'Hard · Construiește un arbore din două parcurgeri',
     'path-exists': 'Easy · Există un drum',
     'count-islands': 'Easy · Numără insulele',
     'flood-fill': 'Easy · Umple o regiune',
