@@ -35,7 +35,7 @@ cyberstars/
 │       ├── lessons/               # Courses: python (112), c (106), java (109), linux (55),
 │       │                          #   trees-graphs (12) in python/, java/, c/ plus visuals/,
 │       │                          #   and web-dev (375, English + ro/)
-│       ├── algorithms/            # Challenge sets: python (20), java (20), c (32), and
+│       ├── algorithms/            # Challenge sets: python (20), java (20), c (40), and
 │       │                          #   trees-graphs (16) in python/, java/, c/
 │       ├── projects/              # Projects: python, java, c and linux, 10 each, catalogued
 │       │                          #   in packages/shared/projects.ts; Romanian twins in
