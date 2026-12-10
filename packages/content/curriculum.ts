@@ -36,7 +36,7 @@ export const courses = [
     key: 'algo-python',
     title: 'Python Algorithms',
     description:
-      'Python problems from easy to hard: strings, lists and dictionaries put to work in palindromes, a Caesar cipher, Two Sum, sorting and a matrix spiral.',
+      'Python problems from easy to hard: strings, lists and dictionaries put to work in palindromes, a Caesar cipher, Two Sum, sorting, matrices and a Sudoku check.',
     sortOrder: 5,
   },
   {
