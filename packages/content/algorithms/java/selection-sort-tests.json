@@ -9,15 +9,19 @@
     "forbids": [
       {
         "kind": "call",
-        "name": "sort"
+        "name": "Arrays.sort"
+      },
+      {
+        "kind": "call",
+        "name": "Arrays.parallelSort"
+      },
+      {
+        "kind": "call",
+        "name": "Collections.sort"
       },
       {
         "kind": "call",
         "name": "sorted"
-      },
-      {
-        "kind": "call",
-        "name": "parallelSort"
       },
       {
         "kind": "call",
