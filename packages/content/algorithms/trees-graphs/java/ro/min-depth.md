@@ -1,0 +1,67 @@
+O **frunză** e un nod fără copii. **Adâncimea minimă** a unui arbore e câte noduri are cel mai scurt drum de la rădăcină până jos, la o frunză. Citește un arbore binar și afișează-i adâncimea minimă. Un arbore gol are adâncimea minimă 0.
+
+### Cum se scrie un arbore
+
+Un arbore vine pe o singură linie, citit nivel cu nivel, de la stânga la dreapta. După un nod vin două locuri pentru copiii lui, întâi cel stâng, iar un copil care lipsește se scrie `null`. `null`-urile de la sfârșit se lasă deoparte, iar un arbore gol e doar `null`.
+
+```
+        8
+      /   \
+     4     11
+    /     /  \
+   2     9    15
+```
+
+Arborele acesta se scrie `8 4 11 2 null 9 15`: întâi `8`, apoi copiii lui, `4` și `11`, apoi copiii lui `4` (`2` și niciunul), apoi cei ai lui `11` (`9` și `15`). Copiii lui `2`, `9` și `15` ar fi toți `null` la sfârșit, așa că se lasă deoparte.
+
+Partea ascunsă a programului citește deja datele și construiește arborele din `Nod`-uri cu `valoare`, `stanga` și `dreapta`, apoi afișează ce întoarce `adancimeMinima`. Tu scrii `adancimeMinima`.
+
+### Date de intrare
+
+- Linia 1: arborele, scris ca mai sus. Arborele are cel mult 500 de noduri, fiecare valoare între -10^4 și 10^4.
+
+### Rezultat
+
+Un număr întreg: adâncimea minimă a arborelui.
+
+### Exemple
+
+```
+Intrare:
+8 4 11 2 null 9 15
+
+Ieșire:
+3
+```
+
+`4` are un singur copil, deci nu e o frunză: drumul merge mai departe, până la `2`. Toate frunzele (`2`, `9` și `15`) sunt la adâncimea trei.
+
+```
+Intrare:
+3 9 20 null null 15 7
+
+Ieșire:
+2
+```
+
+`9` e o frunză chiar sub rădăcină, deci cel mai scurt drum e `3`, `9`.
+
+```
+Intrare:
+5 null 7 null 9
+
+Ieșire:
+3
+```
+
+Rădăcina are doar un copil drept, deci nu e o frunză. Singura frunză e `9`, la adâncimea trei.
+
+```
+Intrare:
+null
+
+Ieșire:
+0
+```
+
+Un arbore gol nu are niciun nod.
