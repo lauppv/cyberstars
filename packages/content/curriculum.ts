@@ -2989,6 +2989,13 @@ export const lessons = [
     sortOrder: 35,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-trees-graphs',
+    slug: 'cheapest-flight',
+    title: 'Medium · Cheapest Flight with at Most k Stops',
+    sortOrder: 36,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'web-dev',

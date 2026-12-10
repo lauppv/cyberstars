@@ -524,6 +524,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'redundant-cable': 'Medium · Cablul în plus',
     'captured-regions': 'Medium · Umple lacurile',
     'fewest-flights': 'Medium · Cele mai puține zboruri',
+    'cheapest-flight': 'Medium · Cel mai ieftin zbor cu cel mult k escale',
   },
   'web-dev': {
     'first-page': 'Primul tău tag',
