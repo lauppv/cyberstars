@@ -2623,6 +2623,13 @@ export const lessons = [
     sortOrder: 35,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-java',
+    slug: 'generic-binary-search',
+    title: 'Hard · Generic Binary Search',
+    sortOrder: 36,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'algo-c',

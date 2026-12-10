@@ -468,6 +468,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'selection-sort': 'Medium · Selection Sort',
     'shopping-cart': 'Medium · Coș de cumpărături',
     'lru-cache': 'Hard · Cache LRU',
+    'generic-binary-search': 'Hard · Căutare binară generică',
   },
   'algo-c': {
     'reverse-array': 'Easy · Inversează un array',
