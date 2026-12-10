@@ -2518,6 +2518,13 @@ export const lessons = [
     sortOrder: 20,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-java',
+    slug: 'time-of-day',
+    title: 'Easy · Time of Day',
+    sortOrder: 21,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'algo-c',

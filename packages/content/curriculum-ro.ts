@@ -453,6 +453,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'queue-impl': 'Medium · Implementează o coadă',
     'palindrome-number': 'Easy · Număr palindrom',
     'matrix-multiply': 'Medium · Înmulțirea matricelor',
+    'time-of-day': 'Easy · Ora din zi',
   },
   'algo-c': {
     'reverse-array': 'Easy · Inversează un array',
