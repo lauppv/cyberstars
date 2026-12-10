@@ -3010,6 +3010,13 @@ export const lessons = [
     sortOrder: 38,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-trees-graphs',
+    slug: 'critical-links',
+    title: 'Hard · Critical Links',
+    sortOrder: 39,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'web-dev',
