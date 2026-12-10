@@ -2602,6 +2602,13 @@ export const lessons = [
     sortOrder: 32,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-java',
+    slug: 'selection-sort',
+    title: 'Medium · Selection Sort',
+    sortOrder: 33,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'algo-c',
