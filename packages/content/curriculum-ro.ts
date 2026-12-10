@@ -461,6 +461,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'library-loans': 'Medium · Împrumuturi la bibliotecă',
     'vending-machine': 'Medium · Automat de vânzare',
     'min-stack': 'Medium · Stivă cu minim',
+    'circular-buffer': 'Medium · Buffer circular',
   },
   'algo-c': {
     'reverse-array': 'Easy · Inversează un array',

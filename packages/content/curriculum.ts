@@ -2574,6 +2574,13 @@ export const lessons = [
     sortOrder: 28,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-java',
+    slug: 'circular-buffer',
+    title: 'Medium · Circular Buffer',
+    sortOrder: 29,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'algo-c',
