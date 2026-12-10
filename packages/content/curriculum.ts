@@ -2940,6 +2940,13 @@ export const lessons = [
     sortOrder: 28,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-trees-graphs',
+    slug: 'town-judge',
+    title: 'Easy · Find the Town Judge',
+    sortOrder: 29,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'web-dev',

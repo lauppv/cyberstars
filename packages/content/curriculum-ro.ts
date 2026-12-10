@@ -517,6 +517,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'rotting-fruit': 'Medium · Minute până se strică toate fructele',
     'course-order': 'Medium · O ordine pentru cursuri',
     'signal-time': 'Hard · În cât timp ajunge semnalul la toate turnurile',
+    'town-judge': 'Easy · Găsește judecătorul orașului',
   },
   'web-dev': {
     'first-page': 'Primul tău tag',
