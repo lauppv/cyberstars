@@ -30,7 +30,7 @@ Ieșire:
 1
 ```
 
-Orice secvență mai lungă de un caracter repetă `q`, deci răspunsul este `q`.
+Orice secvență mai lungă de un caracter repetă `q`, deci cea mai lungă secvență este `q`, iar răspunsul este 1.
 
 ```
 Intrare:

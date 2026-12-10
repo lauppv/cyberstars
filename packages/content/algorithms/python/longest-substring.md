@@ -30,7 +30,7 @@ Output:
 1
 ```
 
-Every substring longer than one character repeats `q`, so the answer is `q`.
+Every substring longer than one character repeats `q`, so the longest substring is `q` and the answer is 1.
 
 ```
 Input:
