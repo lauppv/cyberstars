@@ -2525,6 +2525,13 @@ export const lessons = [
     sortOrder: 21,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-java',
+    slug: 'point-distance',
+    title: 'Easy · Point and Distance',
+    sortOrder: 22,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'algo-c',

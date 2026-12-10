@@ -454,6 +454,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'palindrome-number': 'Easy · Număr palindrom',
     'matrix-multiply': 'Medium · Înmulțirea matricelor',
     'time-of-day': 'Easy · Ora din zi',
+    'point-distance': 'Easy · Punct și distanță',
   },
   'algo-c': {
     'reverse-array': 'Easy · Inversează un array',
