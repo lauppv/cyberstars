@@ -2996,6 +2996,13 @@ export const lessons = [
     sortOrder: 36,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-trees-graphs',
+    slug: 'connect-cities',
+    title: 'Medium · Connect the Cities',
+    sortOrder: 37,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'web-dev',
