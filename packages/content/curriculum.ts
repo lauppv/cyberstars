@@ -2588,6 +2588,13 @@ export const lessons = [
     sortOrder: 30,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-java',
+    slug: 'payable-interface',
+    title: 'Medium · Payable Interface',
+    sortOrder: 31,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'algo-c',

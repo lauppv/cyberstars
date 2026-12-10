@@ -1,0 +1,117 @@
+{
+  "comparator": "trimmed",
+  "structure": {
+    "requires": [
+      {
+        "kind": "interface"
+      },
+      {
+        "kind": "implements"
+      },
+      {
+        "kind": "function",
+        "name": "getPayment"
+      },
+      {
+        "kind": "class",
+        "name": "SalariedEmployee"
+      },
+      {
+        "kind": "class",
+        "name": "HourlyEmployee"
+      },
+      {
+        "kind": "class",
+        "name": "Invoice"
+      },
+      {
+        "kind": "call",
+        "name": "SalariedEmployee"
+      },
+      {
+        "kind": "call",
+        "name": "HourlyEmployee"
+      },
+      {
+        "kind": "call",
+        "name": "Invoice"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "4\nsalaried Alice 3000\nhourly Bob 45 20\ninvoice Laptop 2 900\nhourly Chen 10 15\n"
+    },
+    {
+      "visible": true,
+      "stdin": "2\ninvoice Paper 1000 10000\nsalaried Maria 1000000\n"
+    },
+    {
+      "stdin": "1\nhourly Zoe 0 50\n"
+    },
+    {
+      "stdin": "2\nhourly Omar 40 10\nhourly Lena 41 10\n"
+    },
+    {
+      "stdin": "1\nsalaried A 1\n",
+      "generated": true
+    },
+    {
+      "stdin": "1\nhourly B 1 1\n",
+      "generated": true
+    },
+    {
+      "stdin": "1\ninvoice C 1 1\n",
+      "generated": true
+    },
+    {
+      "stdin": "1\nhourly Max 100 1000\n",
+      "generated": true
+    },
+    {
+      "stdin": "4\nhourly Kenji 39 7\nhourly Amara 40 7\nhourly Lucas 41 7\nhourly Priya 80 7\n",
+      "generated": true
+    },
+    {
+      "stdin": "100\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\ninvoice Printer 1000 10000\n",
+      "generated": true
+    },
+    {
+      "stdin": "100\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\nsalaried Sofia 1000000\n",
+      "generated": true
+    },
+    {
+      "stdin": "100\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\nhourly Noah 100 1000\n",
+      "generated": true
+    },
+    {
+      "stdin": "2\nsalaried Abcdefghijklmnopqrst 500000\ninvoice Cables 3 4\n",
+      "generated": true
+    },
+    {
+      "stdin": "100\ninvoice Omar 96 2595\nsalaried Alice 612209\nsalaried Ida 438567\nhourly Lucas 45 55\nsalaried Chairs 591350\nsalaried Bob 939390\nsalaried Printer 965492\ninvoice Zoe 831 5778\nhourly Amara 39 911\ninvoice Ida 936 2931\nhourly Noah 20 308\ninvoice Kenji 398 1729\nsalaried Maria 352335\ninvoice Omar 15 7273\nhourly Cables 23 341\ninvoice Mateo 422 7309\nsalaried Alice 443433\nhourly Ida 4 593\nsalaried Noah 259877\ninvoice Lena 236 6716\ninvoice Kenji 878 5214\nhourly Sofia 53 208\nhourly Maria 71 474\ninvoice Lucas 330 5711\nhourly Lena 38 466\ninvoice Cables 852 3163\nhourly Laptop 55 440\nsalaried Lucas 638440\nsalaried Amara 225623\nhourly Cables 58 830\nsalaried Chen 461552\nsalaried Lena 201195\ninvoice Sofia 341 9219\nsalaried Priya 451713\nsalaried Lucas 150759\nsalaried Zoe 336653\ninvoice Amara 594 6521\ninvoice Noah 928 6627\nhourly Zoe 44 689\nhourly Cables 75 407\nsalaried Noah 385076\nsalaried Maria 813965\ninvoice Laptop 535 8256\nhourly Bob 46 854\ninvoice Mateo 679 6986\ninvoice Printer 575 9097\nsalaried Paper 34301\nsalaried Amara 428932\nhourly Lucas 79 396\nsalaried Bob 967178\nsalaried Printer 575818\nhourly Printer 60 498\ninvoice Kenji 608 8686\ninvoice Lucas 717 2419\nhourly Printer 74 623\ninvoice Chairs 615 8996\ninvoice Amara 159 2088\nsalaried Laptop 814240\nhourly Amara 2 296\nhourly Zoe 76 757\nhourly Lena 66 594\nhourly Alice 42 853\nhourly Ida 12 404\ninvoice Amara 873 1367\nsalaried Kenji 789417\ninvoice Amara 133 8516\nsalaried Paper 903046\nsalaried Noah 117679\ninvoice Zoe 482 5915\ninvoice Maria 88 5347\ninvoice Printer 687 4601\ninvoice Printer 859 1782\nhourly Maria 97 134\ninvoice Lena 606 3111\nhourly Amara 39 119\nhourly Kenji 28 927\ninvoice Noah 722 118\ninvoice Chen 430 1236\nsalaried Lucas 798763\nhourly Chen 69 142\nhourly Chairs 63 680\ninvoice Paper 572 2468\ninvoice Cables 848 7847\nhourly Priya 70 783\nhourly Noah 48 963\ninvoice Paper 671 269\ninvoice Chairs 515 199\nsalaried Laptop 628019\nsalaried Mateo 881645\nhourly Maria 17 832\ninvoice Laptop 920 1297\nsalaried Laptop 542561\nhourly Kenji 3 31\nhourly Maria 92 939\nhourly Paper 4 83\nhourly Zoe 5 437\ninvoice Lucas 597 6616\nsalaried Chairs 145965\nhourly Zoe 67 674\ninvoice Lena 6 1980\n",
+      "generated": true
+    },
+    {
+      "stdin": "100\ninvoice Chairs 285 5815\ninvoice Lena 685 1979\nsalaried Maria 560063\nhourly Kenji 100 577\ninvoice Ida 467 6938\nhourly Noah 53 367\ninvoice Lena 386 1096\ninvoice Lena 462 4581\nsalaried Noah 435541\nhourly Cables 69 642\nsalaried Laptop 536862\nsalaried Bob 89822\nsalaried Chen 588198\ninvoice Printer 569 2389\nsalaried Chairs 481663\nhourly Kenji 36 833\nsalaried Printer 151709\nhourly Maria 78 897\ninvoice Priya 637 3395\nsalaried Ida 806895\nsalaried Maria 108113\nsalaried Zoe 483149\ninvoice Ida 801 8285\ninvoice Priya 569 4196\ninvoice Laptop 925 9188\ninvoice Noah 277 9206\ninvoice Sofia 549 7719\nhourly Amara 18 630\nsalaried Maria 981676\nsalaried Amara 655924\nhourly Maria 61 479\nhourly Laptop 73 928\nsalaried Amara 841810\ninvoice Ida 999 3875\nhourly Kenji 2 208\nhourly Printer 0 912\ninvoice Priya 611 8970\nhourly Printer 88 764\nsalaried Sofia 903310\nsalaried Laptop 636627\nsalaried Amara 381849\nsalaried Priya 231638\nhourly Sofia 0 345\nsalaried Alice 144943\nsalaried Priya 544514\nhourly Chairs 67 12\nsalaried Printer 442864\nsalaried Laptop 789032\ninvoice Sofia 186 1108\ninvoice Lucas 783 8490\nsalaried Kenji 830234\nhourly Amara 42 378\nhourly Mateo 100 142\nhourly Paper 63 919\ninvoice Noah 592 2616\nsalaried Printer 686306\nhourly Mateo 0 439\nsalaried Lena 234426\ninvoice Printer 505 2785\nsalaried Mateo 17335\ninvoice Noah 164 2996\nsalaried Lucas 376534\nhourly Printer 25 473\ninvoice Cables 784 4618\ninvoice Sofia 724 205\ninvoice Noah 311 4790\nhourly Sofia 99 475\nsalaried Laptop 93813\nsalaried Laptop 627191\nhourly Alice 90 578\nsalaried Zoe 262740\nhourly Sofia 1 806\nhourly Amara 43 904\nsalaried Kenji 417166\ninvoice Sofia 740 1049\nsalaried Priya 196968\ninvoice Sofia 748 36\nsalaried Chen 372244\ninvoice Laptop 991 7678\nsalaried Printer 458701\nsalaried Omar 407025\ninvoice Paper 596 1650\nsalaried Lucas 289714\nsalaried Lucas 202183\ninvoice Lena 474 4573\nsalaried Omar 950827\nsalaried Noah 964283\ninvoice Bob 202 6495\nsalaried Omar 878988\nhourly Bob 63 856\nsalaried Mateo 518917\nhourly Laptop 86 148\nhourly Sofia 13 471\nsalaried Chairs 827346\ninvoice Chairs 890 1136\nsalaried Sofia 609261\ninvoice Cables 246 1583\ninvoice Amara 409 3736\nsalaried Omar 450908\nsalaried Alice 271261\n",
+      "generated": true
+    },
+    {
+      "stdin": "50\ninvoice Mateo 344 840\ninvoice Sofia 282 6394\ninvoice Chairs 602 6844\ninvoice Ida 358 6709\nhourly Printer 75 30\nhourly Bob 61 136\ninvoice Zoe 23 7387\ninvoice Priya 91 3599\nsalaried Laptop 570462\ninvoice Cables 180 3031\nsalaried Kenji 900180\nhourly Paper 56 869\nsalaried Ida 85634\ninvoice Paper 62 6993\ninvoice Alice 198 1131\nsalaried Lucas 4829\ninvoice Omar 171 7145\nsalaried Alice 624646\ninvoice Noah 561 1550\nsalaried Omar 114286\nsalaried Chen 776703\ninvoice Sofia 427 9678\nsalaried Paper 598153\ninvoice Mateo 487 9775\ninvoice Bob 167 9762\ninvoice Maria 416 5636\ninvoice Kenji 45 6733\ninvoice Alice 974 9277\ninvoice Maria 570 9571\nsalaried Zoe 208027\nhourly Ida 31 920\ninvoice Laptop 252 4711\nhourly Maria 90 657\ninvoice Mateo 102 8909\ninvoice Zoe 785 7045\ninvoice Priya 214 212\ninvoice Cables 46 2179\ninvoice Lena 841 7010\nhourly Zoe 41 554\nhourly Noah 70 976\nhourly Bob 64 971\nhourly Alice 62 120\ninvoice Chen 577 2637\ninvoice Mateo 346 6564\nsalaried Amara 802658\nhourly Maria 36 191\nhourly Ida 48 544\nsalaried Cables 129193\ninvoice Mateo 222 2407\ninvoice Printer 622 9837\n",
+      "generated": true
+    },
+    {
+      "stdin": "20\nhourly Alice 75 77\nhourly Bob 81 924\nhourly Chen 93 789\nhourly Maria 69 9\nhourly Omar 69 367\nhourly Lena 50 338\nhourly Zoe 41 208\nhourly Noah 62 353\nhourly Ida 91 761\nhourly Sofia 95 520\nhourly Kenji 91 929\nhourly Amara 51 879\nhourly Lucas 96 168\nhourly Priya 70 412\nhourly Mateo 57 755\nhourly Laptop 42 967\nhourly Paper 59 945\nhourly Chairs 88 336\nhourly Printer 46 866\nhourly Cables 78 693\n",
+      "generated": true
+    },
+    {
+      "stdin": "3\nhourly Ida 0 1000\ninvoice Paper 1 10000\nsalaried Mateo 999999\n",
+      "generated": true
+    },
+    {
+      "stdin": "7\ninvoice Kenji 240 1814\nsalaried Laptop 767342\nhourly Printer 31 273\ninvoice Amara 228 9800\nhourly Chen 26 518\ninvoice Lena 862 9811\ninvoice Omar 977 6497\n",
+      "generated": true
+    }
+  ]
+}
