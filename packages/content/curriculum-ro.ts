@@ -466,6 +466,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'payable-interface': 'Medium · Interfața Plătibil',
     'word-frequency': 'Medium · Frecvența cuvintelor',
     'selection-sort': 'Medium · Selection Sort',
+    'shopping-cart': 'Medium · Coș de cumpărături',
   },
   'algo-c': {
     'reverse-array': 'Easy · Inversează un array',

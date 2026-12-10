@@ -2609,6 +2609,13 @@ export const lessons = [
     sortOrder: 33,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-java',
+    slug: 'shopping-cart',
+    title: 'Medium · Shopping Cart',
+    sortOrder: 34,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'algo-c',
