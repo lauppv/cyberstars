@@ -498,6 +498,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'kth-smallest': 'Medium · A k-a cea mai mică valoare într-un arbore binar de căutare',
     'valid-bst': 'Medium · E un arbore binar de căutare',
     'min-depth': 'Easy · Adâncimea minimă a unui arbore',
+    'count-leaves': 'Easy · Numără frunzele',
     'path-exists': 'Easy · Există un drum',
     'count-islands': 'Easy · Numără insulele',
     'flood-fill': 'Easy · Umple o regiune',

@@ -1,0 +1,77 @@
+O **frunză** e un nod fără copii. Citește un arbore binar și afișează câte frunze are. Un arbore gol nu are niciuna.
+
+### Cum se scrie un arbore
+
+Un arbore vine pe o singură linie, citit nivel cu nivel, de la stânga la dreapta. După un nod vin două locuri pentru copiii lui, întâi cel stâng, iar un copil care lipsește se scrie `null`. `null`-urile de la sfârșit se lasă deoparte, iar un arbore gol e doar `null`.
+
+```
+        8
+      /   \
+     4     11
+    /     /  \
+   2     9    15
+```
+
+Arborele acesta se scrie `8 4 11 2 null 9 15`: întâi `8`, apoi copiii lui, `4` și `11`, apoi copiii lui `4` (`2` și niciunul), apoi cei ai lui `11` (`9` și `15`). Copiii lui `2`, `9` și `15` ar fi toți `null` la sfârșit, așa că se lasă deoparte.
+
+Partea ascunsă a programului citește deja datele și construiește arborele din `Nod`-uri cu `valoare`, `stanga` și `dreapta`, apoi afișează ce întoarce `numara_frunze`. Tu scrii `numara_frunze`.
+
+### Date de intrare
+
+- Linia 1: arborele, scris ca mai sus. Arborele are cel mult 500 de noduri, fiecare valoare între -10^4 și 10^4.
+
+### Rezultat
+
+Un număr întreg: câte frunze are arborele.
+
+### Exemple
+
+```
+Intrare:
+8 4 11 2 null 9 15
+
+Ieșire:
+3
+```
+
+Frunzele sunt `2`, `9` și `15`. `4` are un copil, deci nu e o frunză.
+
+```
+Intrare:
+1 2 3 null 4 null null 5 6
+
+Ieșire:
+3
+```
+
+Frunzele sunt `3`, `5` și `6`. `3` e o frunză, chiar dacă e mai sus decât celelalte două:
+
+```
+      1
+    /   \
+   2     3
+    \
+     4
+    / \
+   5   6
+```
+
+```
+Intrare:
+42
+
+Ieșire:
+1
+```
+
+O rădăcină singură nu are copii, deci e o frunză.
+
+```
+Intrare:
+null
+
+Ieșire:
+0
+```
+
+Un arbore gol nu are niciun nod.
