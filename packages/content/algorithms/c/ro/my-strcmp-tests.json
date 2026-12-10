@@ -1,0 +1,217 @@
+{
+  "comparator": "trimmed",
+  "structure": {
+    "requires": [
+      {
+        "kind": "function",
+        "name": "strcmp_propriu"
+      }
+    ],
+    "forbids": [
+      {
+        "kind": "call",
+        "name": "strcmp"
+      },
+      {
+        "kind": "call",
+        "name": "strncmp"
+      },
+      {
+        "kind": "call",
+        "name": "strcasecmp"
+      },
+      {
+        "kind": "call",
+        "name": "strncasecmp"
+      },
+      {
+        "kind": "call",
+        "name": "memcmp"
+      },
+      {
+        "kind": "call",
+        "name": "bcmp"
+      },
+      {
+        "kind": "call",
+        "name": "strcoll"
+      },
+      {
+        "kind": "call",
+        "name": "strverscmp"
+      },
+      {
+        "kind": "call",
+        "name": "wcscmp"
+      },
+      {
+        "kind": "call",
+        "name": "wcsncmp"
+      },
+      {
+        "kind": "call",
+        "name": "wmemcmp"
+      },
+      {
+        "kind": "call",
+        "name": "__builtin_strcmp"
+      },
+      {
+        "kind": "call",
+        "name": "__builtin_strncmp"
+      },
+      {
+        "kind": "call",
+        "name": "__builtin_memcmp"
+      },
+      {
+        "kind": "call",
+        "name": "__builtin_bcmp"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "apple\nbanana\n"
+    },
+    {
+      "visible": true,
+      "stdin": "cart\ncar\n"
+    },
+    {
+      "stdin": "code\ncode\n"
+    },
+    {
+      "stdin": "banana\napple\n"
+    },
+    {
+      "stdin": "a\na\n",
+      "generated": true
+    },
+    {
+      "stdin": "a\nb\n",
+      "generated": true
+    },
+    {
+      "stdin": "b\na\n",
+      "generated": true
+    },
+    {
+      "stdin": "z\na\n",
+      "generated": true
+    },
+    {
+      "stdin": "a\nz\n",
+      "generated": true
+    },
+    {
+      "stdin": "ab\nabc\n",
+      "generated": true
+    },
+    {
+      "stdin": "abc\nab\n",
+      "generated": true
+    },
+    {
+      "stdin": "a\naa\n",
+      "generated": true
+    },
+    {
+      "stdin": "aa\na\n",
+      "generated": true
+    },
+    {
+      "stdin": "abcd\nabce\n",
+      "generated": true
+    },
+    {
+      "stdin": "abce\nabcd\n",
+      "generated": true
+    },
+    {
+      "stdin": "zebra\nzebra\n",
+      "generated": true
+    },
+    {
+      "stdin": "apple\napply\n",
+      "generated": true
+    },
+    {
+      "stdin": "cat\ndog\n",
+      "generated": true
+    },
+    {
+      "stdin": "dog\ncat\n",
+      "generated": true
+    },
+    {
+      "stdin": "b\nab\n",
+      "generated": true
+    },
+    {
+      "stdin": "ab\nb\n",
+      "generated": true
+    },
+    {
+      "stdin": "car\ncart\n",
+      "generated": true
+    },
+    {
+      "stdin": "vsijqtqtvccbynucnsltpornzeecqjnnkgrglashamvudkyderjajfqcmczyvascyvggpgjyjyglqrgeicgiogvxidrrulccxxch\nvsijqtqtvccbynucnsltpornzeecqjnnkgrglashamvudkyderjajfqcmczyvascyvggpgjyjyglqrgeicgiogvxidrrulccxxch\n",
+      "generated": true
+    },
+    {
+      "stdin": "vsijqtqtvccbynucnsltpornzeecqjnnkgrglashamvudkyderjajfqcmczyvascyvggpgjyjyglqrgeicgiogvxidrrulccxxch\nvsijqtqtvccbynucnsltpornzeecqjnnkgrglashamvudkyderjajfqcmczyvascyvggpgjyjyglqrgeicgiogvxidrrulccxxc\n",
+      "generated": true
+    },
+    {
+      "stdin": "vsijqtqtvccbynucnsltpornzeecqjnnkgrglashamvudkyderjajfqcmczyvascyvggpgjyjyglqrgeicgiogvxidrrulccxxc\nvsijqtqtvccbynucnsltpornzeecqjnnkgrglashamvudkyderjajfqcmczyvascyvggpgjyjyglqrgeicgiogvxidrrulccxxch\n",
+      "generated": true
+    },
+    {
+      "stdin": "vsijqtqtvccbynucnsltpornzeecqjnnkgrglashamvudkyderjajfqcmczyvascyvggpgjyjyglqrgeicgiogvxidrrulccxxch\nvsijqtqtvccbynucnsltpornzeecqjnnkgrglashamvudkyderjajfqcmczyvascyvggpgjyjyglqrgeicgiogvxidrrulccxxca\n",
+      "generated": true
+    },
+    {
+      "stdin": "vsijqtqtvccbynucnsltpornzeecqjnnkgrglashamvudkyderjajfqcmczyvascyvggpgjyjyglqrgeicgiogvxidrrulccxxca\nvsijqtqtvccbynucnsltpornzeecqjnnkgrglashamvudkyderjajfqcmczyvascyvggpgjyjyglqrgeicgiogvxidrrulccxxch\n",
+      "generated": true
+    },
+    {
+      "stdin": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n",
+      "generated": true
+    },
+    {
+      "stdin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\nzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\n",
+      "generated": true
+    },
+    {
+      "stdin": "tavuhzrhejrtfmfjrzhvubjkcntvizhcxxun\ntavuhzrhejrtfmfjrzhvubjboznpemxzaogreddkpecpumyjxytezbcbulojpihmjrizdxvsnnovzibdsex\n",
+      "generated": true
+    },
+    {
+      "stdin": "awvmavzqnyxynqgrppndiifexpbqmmsxdheabswaun\nawvmavzqnyxynqgrppquoqjp\n",
+      "generated": true
+    },
+    {
+      "stdin": "ngoagrqwamkbwramqqmjiyunbrijfatwtwwjndscxryyiqwbomdbfirwkizwsaqnwu\nngoagrqwamkbwramqqmjiyunbrijfatwtwwjndscxghvnmdhze\n",
+      "generated": true
+    },
+    {
+      "stdin": "nafhegimnivtuelxbwyvhipdkyyfoifevamfutwxxmrtlgheqjmcj\nnafhegimnivtuelxbwyvhipdkyyfoifevamfuthkdxiqygcdqcfnjvqahnnqdbstnvzbkuwumqgqftisazegsydgzvqgmlhws\n",
+      "generated": true
+    },
+    {
+      "stdin": "krgedbhytidohxltoqesobsuaqgiuqjqmffxghcrigihamg\nkrgedbhytidohxltoqetqgkqecdxprbdlykiniuw\n",
+      "generated": true
+    },
+    {
+      "stdin": "asohxngkycfyizxbdwejxbezfa\nasohxnyhxjrosjpgvvywbrqcluywhfrfnqnbretjrnmxo\n",
+      "generated": true
+    },
+    {
+      "stdin": "ytkivnpgmdqgvftwesjpenucpruwsgzecynxsotalrftubfsrjdxojwvhssveehbykpsfhnwstmrsd\nlhbxfsapjutwkfmiufvhlvhpqophvunagrmjrkctzxcovewhwqaddqigclrhxrfcvpmjmhriezpapcmwqzdsf\n",
+      "generated": true
+    }
+  ]
+}
