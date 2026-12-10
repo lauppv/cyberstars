@@ -2560,6 +2560,13 @@ export const lessons = [
     sortOrder: 26,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-java',
+    slug: 'vending-machine',
+    title: 'Medium · Vending Machine',
+    sortOrder: 27,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'algo-c',

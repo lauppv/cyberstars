@@ -459,6 +459,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'car-odometer': 'Easy · Kilometrajul mașinii',
     'fraction-class': 'Medium · Clasa fracție',
     'library-loans': 'Medium · Împrumuturi la bibliotecă',
+    'vending-machine': 'Medium · Automat de vânzare',
   },
   'algo-c': {
     'reverse-array': 'Easy · Inversează un array',
