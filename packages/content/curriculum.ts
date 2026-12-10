@@ -2837,6 +2837,13 @@ export const lessons = [
   },
   {
     courseKey: 'algo-trees-graphs',
+    slug: 'tree-diameter',
+    title: 'Medium · Diameter of a Tree',
+    sortOrder: 14,
+    hasCodeFile: true,
+  },
+  {
+    courseKey: 'algo-trees-graphs',
     slug: 'path-exists',
     title: 'Easy · Is There a Path',
     sortOrder: 21,

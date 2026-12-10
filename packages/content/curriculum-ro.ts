@@ -502,6 +502,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'symmetric-tree': 'Easy · E arborele simetric',
     'balanced-tree': 'Easy · E arborele echilibrat',
     'bst-insert': 'Easy · Inserează într-un arbore binar de căutare',
+    'tree-diameter': 'Medium · Diametrul unui arbore',
     'path-exists': 'Easy · Există un drum',
     'count-islands': 'Easy · Numără insulele',
     'flood-fill': 'Easy · Umple o regiune',
