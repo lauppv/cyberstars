@@ -2844,6 +2844,13 @@ export const lessons = [
   },
   {
     courseKey: 'algo-trees-graphs',
+    slug: 'right-side-view',
+    title: 'Medium · The Tree Seen from the Right',
+    sortOrder: 15,
+    hasCodeFile: true,
+  },
+  {
+    courseKey: 'algo-trees-graphs',
     slug: 'path-exists',
     title: 'Easy · Is There a Path',
     sortOrder: 21,
