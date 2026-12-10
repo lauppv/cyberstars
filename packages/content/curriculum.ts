@@ -2982,6 +2982,13 @@ export const lessons = [
     sortOrder: 34,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-trees-graphs',
+    slug: 'fewest-flights',
+    title: 'Medium · Fewest Flights',
+    sortOrder: 35,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'web-dev',

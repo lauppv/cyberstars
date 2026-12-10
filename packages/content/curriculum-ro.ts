@@ -523,6 +523,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'two-teams': 'Medium · Împarte în două echipe',
     'redundant-cable': 'Medium · Cablul în plus',
     'captured-regions': 'Medium · Umple lacurile',
+    'fewest-flights': 'Medium · Cele mai puține zboruri',
   },
   'web-dev': {
     'first-page': 'Primul tău tag',
