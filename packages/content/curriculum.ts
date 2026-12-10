@@ -2858,6 +2858,13 @@ export const lessons = [
   },
   {
     courseKey: 'algo-trees-graphs',
+    slug: 'tree-lca',
+    title: 'Medium · Lowest Common Ancestor in Any Tree',
+    sortOrder: 17,
+    hasCodeFile: true,
+  },
+  {
+    courseKey: 'algo-trees-graphs',
     slug: 'path-exists',
     title: 'Easy · Is There a Path',
     sortOrder: 21,
