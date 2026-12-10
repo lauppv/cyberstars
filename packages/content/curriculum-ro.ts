@@ -464,6 +464,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'circular-buffer': 'Medium · Buffer circular',
     'task-queue': 'Medium · Coadă de sarcini',
     'payable-interface': 'Medium · Interfața Plătibil',
+    'word-frequency': 'Medium · Frecvența cuvintelor',
   },
   'algo-c': {
     'reverse-array': 'Easy · Inversează un array',

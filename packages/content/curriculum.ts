@@ -2595,6 +2595,13 @@ export const lessons = [
     sortOrder: 31,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-java',
+    slug: 'word-frequency',
+    title: 'Medium · Word Frequency',
+    sortOrder: 32,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'algo-c',
