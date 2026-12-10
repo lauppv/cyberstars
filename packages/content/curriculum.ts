@@ -2816,6 +2816,13 @@ export const lessons = [
   },
   {
     courseKey: 'algo-trees-graphs',
+    slug: 'symmetric-tree',
+    title: 'Easy · Is the Tree Symmetric',
+    sortOrder: 11,
+    hasCodeFile: true,
+  },
+  {
+    courseKey: 'algo-trees-graphs',
     slug: 'path-exists',
     title: 'Easy · Is There a Path',
     sortOrder: 21,
