@@ -2637,6 +2637,13 @@ export const lessons = [
     sortOrder: 37,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-java',
+    slug: 'meeting-rooms',
+    title: 'Hard · Meeting Rooms',
+    sortOrder: 38,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'algo-c',

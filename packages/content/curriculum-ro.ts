@@ -470,6 +470,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'lru-cache': 'Hard · Cache LRU',
     'generic-binary-search': 'Hard · Căutare binară generică',
     'immutable-money': 'Medium · Bani care nu se schimbă',
+    'meeting-rooms': 'Hard · Săli de ședință',
   },
   'algo-c': {
     'reverse-array': 'Easy · Inversează un array',
