@@ -2539,6 +2539,13 @@ export const lessons = [
     sortOrder: 23,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-java',
+    slug: 'car-odometer',
+    title: 'Easy · Car Odometer',
+    sortOrder: 24,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'algo-c',
