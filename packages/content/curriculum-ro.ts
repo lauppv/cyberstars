@@ -504,6 +504,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'bst-insert': 'Easy · Inserează într-un arbore binar de căutare',
     'tree-diameter': 'Medium · Diametrul unui arbore',
     'right-side-view': 'Medium · Arborele văzut din dreapta',
+    'zigzag-levels': 'Medium · Niveluri în zigzag',
     'path-exists': 'Easy · Există un drum',
     'count-islands': 'Easy · Numără insulele',
     'flood-fill': 'Easy · Umple o regiune',
