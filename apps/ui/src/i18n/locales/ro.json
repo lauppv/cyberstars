@@ -11,12 +11,6 @@
     "laniakea": "Laniakea",
     "projects": "Proiecte"
   },
-  "pages": {
-    "homeTitle": "Bine ai revenit, {{name}}",
-    "homeTitleNoName": "Bine ai revenit",
-    "homeNewTitle": "Bun venit, {{name}}",
-    "homeNewTitleNoName": "Bun venit"
-  },
   "sidebar": {
     "label": "Navigare principală",
     "show": "Arată bara laterală",
