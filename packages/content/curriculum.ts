@@ -3003,6 +3003,13 @@ export const lessons = [
     sortOrder: 37,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-trees-graphs',
+    slug: 'word-ladder',
+    title: 'Hard · Word Ladder',
+    sortOrder: 38,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'web-dev',

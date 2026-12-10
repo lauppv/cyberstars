@@ -526,6 +526,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'fewest-flights': 'Medium · Cele mai puține zboruri',
     'cheapest-flight': 'Medium · Cel mai ieftin zbor cu cel mult k escale',
     'connect-cities': 'Medium · Leagă orașele',
+    'word-ladder': 'Hard · Scara de cuvinte',
   },
   'web-dev': {
     'first-page': 'Primul tău tag',
