@@ -2546,6 +2546,13 @@ export const lessons = [
     sortOrder: 24,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-java',
+    slug: 'fraction-class',
+    title: 'Medium · Fraction Class',
+    sortOrder: 25,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'algo-c',

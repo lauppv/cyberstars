@@ -1,0 +1,111 @@
+{
+  "comparator": "trimmed",
+  "structure": {
+    "requires": [
+      {
+        "kind": "class",
+        "name": "Fractie"
+      },
+      {
+        "kind": "function",
+        "name": "aduna"
+      },
+      {
+        "kind": "function",
+        "name": "scade"
+      },
+      {
+        "kind": "function",
+        "name": "inmulteste"
+      },
+      {
+        "kind": "function",
+        "name": "imparte"
+      },
+      {
+        "kind": "call",
+        "name": "Fractie"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "1/2\n1/3\n"
+    },
+    {
+      "visible": true,
+      "stdin": "3/4\n-3/4\n"
+    },
+    {
+      "stdin": "2/4\n0/1\n"
+    },
+    {
+      "stdin": "5/1\n2/1\n"
+    },
+    {
+      "stdin": "0/1\n0/1\n",
+      "generated": true
+    },
+    {
+      "stdin": "0/5\n3/7\n",
+      "generated": true
+    },
+    {
+      "stdin": "1/1\n1/1\n",
+      "generated": true
+    },
+    {
+      "stdin": "-1/2\n-1/2\n",
+      "generated": true
+    },
+    {
+      "stdin": "1000/1\n1000/1\n",
+      "generated": true
+    },
+    {
+      "stdin": "-1000/1\n1000/1\n",
+      "generated": true
+    },
+    {
+      "stdin": "1/1000\n1/999\n",
+      "generated": true
+    },
+    {
+      "stdin": "-1000/999\n1000/997\n",
+      "generated": true
+    },
+    {
+      "stdin": "999/1000\n-1/1000\n",
+      "generated": true
+    },
+    {
+      "stdin": "6/8\n9/12\n",
+      "generated": true
+    },
+    {
+      "stdin": "-4/6\n0/3\n",
+      "generated": true
+    },
+    {
+      "stdin": "10/5\n-20/10\n",
+      "generated": true
+    },
+    {
+      "stdin": "7/3\n3/7\n",
+      "generated": true
+    },
+    {
+      "stdin": "-469/119\n724/882\n",
+      "generated": true
+    },
+    {
+      "stdin": "-882/487\n-930/900\n",
+      "generated": true
+    },
+    {
+      "stdin": "-997/991\n983/977\n",
+      "generated": true
+    }
+  ]
+}

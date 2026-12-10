@@ -457,6 +457,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'point-distance': 'Easy · Punct și distanță',
     'employee-raise': 'Easy · Mărirea de salariu',
     'car-odometer': 'Easy · Kilometrajul mașinii',
+    'fraction-class': 'Medium · Clasa fracție',
   },
   'algo-c': {
     'reverse-array': 'Easy · Inversează un array',
