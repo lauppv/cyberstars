@@ -467,6 +467,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'word-frequency': 'Medium · Frecvența cuvintelor',
     'selection-sort': 'Medium · Selection Sort',
     'shopping-cart': 'Medium · Coș de cumpărături',
+    'lru-cache': 'Hard · Cache LRU',
   },
   'algo-c': {
     'reverse-array': 'Easy · Inversează un array',

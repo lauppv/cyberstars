@@ -2616,6 +2616,13 @@ export const lessons = [
     sortOrder: 34,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-java',
+    slug: 'lru-cache',
+    title: 'Hard · LRU Cache',
+    sortOrder: 35,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'algo-c',
