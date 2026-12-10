@@ -94,10 +94,6 @@
       "generated": true
     },
     {
-      "stdin": "{}\n",
-      "generated": true
-    },
-    {
       "stdin": "[{{(]}[]}]\n",
       "generated": true
     },

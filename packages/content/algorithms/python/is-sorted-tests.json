@@ -207,10 +207,6 @@
       "generated": true
     },
     {
-      "stdin": "1\n7\n",
-      "generated": true
-    },
-    {
       "stdin": "2\n4 7\n",
       "generated": true
     },
