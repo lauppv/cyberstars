@@ -2532,6 +2532,13 @@ export const lessons = [
     sortOrder: 22,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-java',
+    slug: 'employee-raise',
+    title: 'Easy · Employee Raise',
+    sortOrder: 23,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'algo-c',
