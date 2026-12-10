@@ -2644,6 +2644,13 @@ export const lessons = [
     sortOrder: 38,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-java',
+    slug: 'doubly-linked-deque',
+    title: 'Hard · Doubly Linked Deque',
+    sortOrder: 39,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'algo-c',

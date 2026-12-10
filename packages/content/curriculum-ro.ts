@@ -471,6 +471,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'generic-binary-search': 'Hard · Căutare binară generică',
     'immutable-money': 'Medium · Bani care nu se schimbă',
     'meeting-rooms': 'Hard · Săli de ședință',
+    'doubly-linked-deque': 'Hard · Coadă dublă înlănțuită',
   },
   'algo-c': {
     'reverse-array': 'Easy · Inversează un array',
