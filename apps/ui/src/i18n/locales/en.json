@@ -551,7 +551,7 @@
       "c": "How a program really works underneath: pointers, recursion, memory you manage by hand, linked lists and files, then a full tour of the operating system: system calls, processes, exec, pipes, signals, threads, deadlock, and the scheduling and memory algorithms behind them, ending with a shell of your own.",
       "java": "Object-oriented programming from the ground up. After the basics, recursion and the tools for text and arrays, you build programs from classes and objects, inheritance, interfaces, records and generics, then collections, lambdas and streams, exceptions, files and threads, ending with six larger projects.",
       "linux": "A real terminal, right in your browser. Manage files, search with grep and find, chain commands with pipes, edit text with sed and awk, then permissions and processes.",
-      "algo-python": "Python problems from easy to hard: strings, lists and dictionaries put to work in palindromes, a Caesar cipher, Two Sum, sorting and a matrix spiral.",
+      "algo-python": "Python problems from easy to hard: strings, lists and dictionaries put to work in palindromes, a Caesar cipher, Two Sum, sorting, matrices and a Sudoku check.",
       "algo-java": "Java problems where you design the classes yourself: a bank account, a shape hierarchy, your own stack, queue and linked list, generics and iterators, plus searching and sorting.",
       "algo-c": "C problems close to the machine: arrays, pointers, dynamic memory, a linked list and merge sort, then real concurrency with fork, pipes, threads, mutexes and semaphores.",
       "algo-trees-graphs": "Tree problems from easy to hard, in Python, Java or C: depth, mirror images, binary search trees, levels and paths. Every challenge comes in all three, and you can switch language on any of them.",
@@ -610,7 +610,7 @@
   },
   "algorithms": {
     "desc": {
-      "algo-python": "Python problems from easy to hard: strings, lists and dictionaries put to work in palindromes, a Caesar cipher, Two Sum, sorting and a matrix spiral.",
+      "algo-python": "Python problems from easy to hard: strings, lists and dictionaries put to work in palindromes, a Caesar cipher, Two Sum, sorting, matrices and a Sudoku check.",
       "algo-java": "Java problems where you design the classes yourself: a bank account, a shape hierarchy, your own stack, queue and linked list, generics and iterators, plus searching and sorting.",
       "algo-c": "C problems close to the machine: arrays, pointers, dynamic memory, a linked list and merge sort, then real concurrency with fork, pipes, threads, mutexes and semaphores.",
       "algo-trees-graphs": "Tree problems from easy to hard, in Python, Java or C: depth, mirror images, binary search trees, levels and paths. Every challenge comes in all three, and you can switch language on any of them."

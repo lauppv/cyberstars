@@ -1,0 +1,163 @@
+{
+  "comparator": "trimmed",
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "XLII\n"
+    },
+    {
+      "visible": true,
+      "stdin": "MMXXVI\n"
+    },
+    {
+      "stdin": "IX\n"
+    },
+    {
+      "stdin": "CDXLIV\n"
+    },
+    {
+      "stdin": "I\n"
+    },
+    {
+      "stdin": "IV\n"
+    },
+    {
+      "stdin": "XC\n"
+    },
+    {
+      "stdin": "CM\n"
+    },
+    {
+      "stdin": "MMMCMXCIX\n"
+    },
+    {
+      "stdin": "LVIII\n"
+    },
+    {
+      "stdin": "MCMXCIV\n"
+    },
+    {
+      "stdin": "CCCXC\n"
+    },
+    {
+      "stdin": "III\n",
+      "generated": true
+    },
+    {
+      "stdin": "VIII\n",
+      "generated": true
+    },
+    {
+      "stdin": "XIV\n",
+      "generated": true
+    },
+    {
+      "stdin": "XIX\n",
+      "generated": true
+    },
+    {
+      "stdin": "XL\n",
+      "generated": true
+    },
+    {
+      "stdin": "XLIX\n",
+      "generated": true
+    },
+    {
+      "stdin": "XCIX\n",
+      "generated": true
+    },
+    {
+      "stdin": "CD\n",
+      "generated": true
+    },
+    {
+      "stdin": "CDXCIX\n",
+      "generated": true
+    },
+    {
+      "stdin": "D\n",
+      "generated": true
+    },
+    {
+      "stdin": "CMXLIV\n",
+      "generated": true
+    },
+    {
+      "stdin": "M\n",
+      "generated": true
+    },
+    {
+      "stdin": "MCDXLIV\n",
+      "generated": true
+    },
+    {
+      "stdin": "MMCMXCIX\n",
+      "generated": true
+    },
+    {
+      "stdin": "MMMDCCCLXXXVIII\n",
+      "generated": true
+    },
+    {
+      "stdin": "MMM\n",
+      "generated": true
+    },
+    {
+      "stdin": "MMDCCIII\n",
+      "generated": true
+    },
+    {
+      "stdin": "MMMCMXXXVI\n",
+      "generated": true
+    },
+    {
+      "stdin": "MDXXXIV\n",
+      "generated": true
+    },
+    {
+      "stdin": "MMCCLXXVIII\n",
+      "generated": true
+    },
+    {
+      "stdin": "CCLXXIX\n",
+      "generated": true
+    },
+    {
+      "stdin": "DCCCLXVII\n",
+      "generated": true
+    },
+    {
+      "stdin": "MCDXXXVII\n",
+      "generated": true
+    },
+    {
+      "stdin": "CCCLXXXVIII\n",
+      "generated": true
+    },
+    {
+      "stdin": "MDCCLXXX\n",
+      "generated": true
+    },
+    {
+      "stdin": "MMMDXXXV\n",
+      "generated": true
+    },
+    {
+      "stdin": "MDVII\n",
+      "generated": true
+    },
+    {
+      "stdin": "MCCCXXXVIII\n",
+      "generated": true
+    },
+    {
+      "stdin": "MMMCLIV\n",
+      "generated": true
+    },
+    {
+      "stdin": "DCCCLXXVIII\n",
+      "generated": true
+    }
+  ]
+}
