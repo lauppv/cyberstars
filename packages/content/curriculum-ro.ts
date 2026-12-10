@@ -522,6 +522,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'largest-island': 'Easy · Cea mai mare insulă',
     'two-teams': 'Medium · Împarte în două echipe',
     'redundant-cable': 'Medium · Cablul în plus',
+    'captured-regions': 'Medium · Umple lacurile',
   },
   'web-dev': {
     'first-page': 'Primul tău tag',

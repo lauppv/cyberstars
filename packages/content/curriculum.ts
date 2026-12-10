@@ -2975,6 +2975,13 @@ export const lessons = [
     sortOrder: 33,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-trees-graphs',
+    slug: 'captured-regions',
+    title: 'Medium · Fill the Lakes',
+    sortOrder: 34,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'web-dev',
