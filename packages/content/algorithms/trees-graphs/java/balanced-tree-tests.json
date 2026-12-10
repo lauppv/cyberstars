@@ -1,0 +1,76 @@
+{
+  "comparator": "trimmed",
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "8 4 11 2 null 9 15\n"
+    },
+    {
+      "visible": true,
+      "stdin": "1 2 3 4 null null 5 6 null null 7\n"
+    },
+    {
+      "visible": true,
+      "stdin": "1 null 2 null 3\n"
+    },
+    {
+      "visible": true,
+      "stdin": "null\n"
+    },
+    {
+      "stdin": "7\n"
+    },
+    {
+      "stdin": "1 2\n"
+    },
+    {
+      "stdin": "1 2 null 3\n"
+    },
+    {
+      "stdin": "1 2 3 4\n"
+    },
+    {
+      "stdin": "1 2 3 4 5 null null 6\n"
+    },
+    {
+      "stdin": "1 2 2 3 null null 3 4 null null 4\n"
+    },
+    {
+      "stdin": "1 2 3 4 5 6 null 7 null null null 8\n"
+    },
+    {
+      "stdin": "8 8 1 8 2 1 5 1 8 1 null 2 null null null 5\n"
+    },
+    {
+      "stdin": "3 9 20 null null 15 7\n"
+    },
+    {
+      "stdin": "1031 433\n",
+      "generated": true
+    },
+    {
+      "stdin": "4849 -3222 -5506 -9869 -5068 -1635 -8983 6647 -5491 5935 -6402 9352 -6717 2088 -8568 -9323 8697 2867 -6803 -7460 3045 -3305 7722 5583 1062 9648 9765 -2316 5330 5897 -7091 -3496 -8697 -6447 597 2212 2044 -4181 -69 1367 6541 -8320 6949 -6396 -9146 -7004 913 7107 9819 910 5509 -5435 8246 7347 7873 3672 4989 -8283 1343 -5599 7275 -7016 3383 6328 -3539 4620 -2947 -8494 -5291 5044 -7949 999 8096 7149 -1178 3741 469 3868 -4349 3380 7751 -8350 -7110 -5260 -1007 -7447 -3254 -3179 -1984 8462 5145 1206 -2087 -3203 null -6211 414 3096 -1305 375 1387 365 5681 -468 999 4898 -5208 -898 6231 4540 null -7672 2851 3585 6355 8668 9457 6190 null 3004 7058 -2285 null 6533 null null null 6458 1378 -1910 7132 8271 2018 -1024 8657 -1876 1880 8141 904 690 -5899 -3508 null 1848 -9926 5507 -6455 -2611 -7843 5315 null -3684 -8492 -3378 null 2979 null null null 1742 -3796 -1916 3017 527 2557 -6957 null 9540 4340 1143 null -473 null null null -5349 8616 -1924 null -1987 null null null 3501 null null null null null -2878 6644 -9994 3987 -4882 7910 5248 null -316 4716 9682 null 5523 null null null 2510 -7501 9192 null 296 null null null 9370 null null null null null 7694 -8136 -1328 null 652 null null null -1941 null null null null null 935 null null null null null null null -3768 -4537 1542 -643 8913 -1162 -8370 null 8002 9330 7434 null -8793 null null null -2592 -7110 718 null 7268 null null null -1863 null null null null null -9835 -6754 3634 null 3229 null null null 5545 null null null null null 5101 null null null null null null null 682 -5027 -4270 null -9540 null null null -3701 null null null null null 7827 null null null null null null null 5612 null null null null null null null null null -1226 -254 1777 null -7891 null null null -7119 null null null null null -8488 null null null null null null null -2241 null null null null null null null null null -2611 null null null null null null null null null null null -8410 6818 -4268 null 115 null null null -9086 null null -9049 null null -2679 null null null null null null null 4803 null null null null null null null null null -6274 null null null null null null null null null null null 9126 null null null null null null null null null null null null null 7899 null null null null null null null null null null null null null null null -7082 null null null null null null null null null -8966\n",
+      "generated": true
+    },
+    {
+      "stdin": "-1243 -6619 -5493 -4442 -5707 3058 9625 8820 1071 7841 -1269 9695 -4872 2427 -1586 -3459 -1219 8269 1046 -173 -9001 3894 -2561 8352 -9275 -9258 -8515 7879 237 -5565 9380 2418 9265 6739 8859 null 8172 null null null 9453 -5508 47 5690 6086 -6459 5408 -5402 -4375 -9559 -7973 null null 3657 null null null 4499 null null null null null -7765 null null null null -4597 null null null null null null null null null 8933 -5093 -1927 -3215 6246 -4811 -1991 -6457 959 -256 null 7486 -9814 null null -7027 null null null null null null null null null null null null -4269\n",
+      "generated": true
+    },
+    {
+      "stdin": "-9161 -4004 -8088 -4095 6606 -5959 4866 -9317 -5065 1687 -8288 6453 2379 2423 -2544 -951 -3221 8376 null null null 4814 null null 9488 6665 -9843 -5775 6447 -6101 8101 null 9688 null null null null null null null null null 5560 null null null null -9257 null 3016 -1654 -2439 null null null null null null null null null null -3089\n",
+      "generated": true
+    },
+    {
+      "stdin": "-6525 5197 4378 -6323 6992 287 -4693 -6870 -3145 4875 -6655 1596 8827 4189 6120 5058 -5934 -7973 9783 8889 9751 1952 6658 1310 -827 7705 -4588 -826 4448 -4909 -6101 -6683 null null null 9629 6287 null 4470 -6939 -4087 -8726 -739 null -3315 -5559 -3310 null null 8412 null 1574 7138 -4971 -8061 2343 -8993 null 4204 9227 -8645 2533 -9817 null null null null 4254 3355 null null 4094 -1276 -330 2892 -3463 4902 2603 null null null null null 4140 null null null null null -4160 null null -8861 null null null null null 4273 null null 6992 8143 8636 null null -2183 null null null null null null null null 1422 null -2612 null null -218 null null -2896 451 null null null null null null null null null null -6604 -5698 null null null null null -7915 null null null null null null null null null null null null null null 54\n",
+      "generated": true
+    },
+    {
+      "stdin": "1736 -6676 -8575 -3250 -8848 8485 -4319 4091 2602 -6687 -5801 5529 9351 -2274 1523 -806 -6495 935 -2176 729 5685 -6506 421 6657 -6163 603 7328 -1118 6151 -391 3280 -4425 -2615 8696 8896 8382 8521 8978 -3190 1940 3921 6394 2656 -8359 -2208 -5445 7042 2863 -6086 -6336 -2226 -8220 -2396 4296 -1253 -2384 -275 5423 375 -133 8541 -2884 null -5928 -7805 -9737 -125 -9858 6673 -9318 -6855 60 -7478 2434 -5229 -1840 -6239 1231 8690 7393 1202 9115 4490 8505 -5730 139 -8123 -2005 60 -2177 -1347 1052 -5415 3233 null 5669 -1253 1843 1949 6034 9211 -152 null -4173 -1390 -4114 null 3315 null null null -6026 3621 2596 null -403 null null null -3478 null null null null null -9823 -8564 8969 -5467 6419 8096 171 -3795 541 236 3905 -8205 -9918 -2078 6682 null 1654 4469 3410 7520 -9178 -3081 -7740 null -4696 1213 -7963 null -4903 null null null -1930 -3961 4455 9552 4330 -9279 6542 null -2061 -3754 9029 null -9127 null null null 7589 -3498 -9280 null 7187 null null null 5460 null null null null null 7701 8226 5467 null 7886 null null null -9408 null null null null null -8027 null null null null null null null -7937 null null null null null null null null null -592 4824 6425 -978 -7683 6480 9239 null -9221 -2066 4065 null -7512 null null null 3187 -4523 9075 null -6367 null null null 9022 null null null null null 9956 -1560 3226 null -873 null null null -9416 null null null null null 10 null null null null null null null 9461 3696 -473 null -7072 null null null 7501 null null null null null 4123 null null null null null null null 2828 null null null null null null null null null 8115 null null null null null null null null null null null null null -5035 -7320 -9034 null -2566 null null null -8996 null null null null null -5313 null null null null null null null 7228 null null null null null null null null null -9637 null null null null null null null null null null null 4324 null null null null null null null null null null null null null null null 323\n",
+      "generated": true
+    },
+    {
+      "stdin": "8252 -674 9725 -4769 1957 8616 9754 -6643 -1925 -175 4186 8265 8629 9748 9807 -9805 -5987 -4201 -959 -468 1465 3336 5038 8257 8300 null 9615 null null 9786 9956 -9831 -6755 -6308 -5912 -4766 -3194 -1610 -917 -567 -359 478 1796 2796 3488 4574 7619 null null 8267 8506 8774 9674 null null 9945 null -9931 null -7836 -6648 -6375 -6279 -5986 -5832 null -4271 -3787 -2910 -1923 -1071 null -857 -662 -566 -400 -249 -50 805 1748 1916 1993 2965 3410 4119 4386 4688 6328 7673 null null null 8558 8722 9439 9620 9691 9943 null null -9840 -8626 -7581 -6661 null -6446 null -6298 -6020 null null -5848 -5561 -4552 -4260 -3912 -3500 -3135 -2881 null -1692 -1438 -979 null -722 -663 -596 null -526 null null -314 -214 -95 14 479 1432 1494 1785 1843 1952 1985 2095 2854 3163 3365 3468 3643 4148 4248 4494 4647 4708 5261 7370 7645 7768 8536 null 8693 null 9076 9441 null 9625 null 9694 null null null null -9157 -8494 -7826 -7329 -6683 null -6558 null null null -6269 -5999 -5887 -5844 -5719 -5022 -4665 -4354 null null -4196 -3809 -3684 -3497 -3169 -2954 -2894 -2595 -1775 -1618 -1446 -1120 null -971 -768 null null null -608 null -542 -507 null -269 null null -117 -63 null 41 null 575 1367 1453 null 1501 1759 1789 null null null null null null 2075 2563 2832 2949 3108 3248 null 3389 null null 3611 3975 null null null 4279 4489 null 4578 4665 4706 4902 5243 5842 6641 7412 null null 7689 7857 null null null null 8970 9407 null null null 9668 null null -9514 -9153 -8514 -8284 null -7620 -7520 -6888 null null -6581 -6541 null -6033 null null null null null null -5792 -5680 -5559 -4918 -4714 -4558 -4522 -4297 null -3979 -3843 null -3704 -3541 null -3417 null -3143 -2981 null null null -2671 -2233 null null -1683 null -1447 null -1227 -1108 null null null -727 null null null null null null null null -136 -105 null null 36 113 495 768 1236 null null null null 1595 null null null null 2038 null 2482 2772 null null 2893 null 3016 null 3178 null 3382 null 3491 null 3807 4029 null 4376 4467 null null null 4652 null null null 4827 4934 null null 5720 5969 6558 6905 7404 7578 null 7714 7798 8027 8796 null 9373 null null null -9569 -9208 null -8740 -8544 null -8400 -8137 -7772 -7616 -7522 -7384 -7092 -6792 -6603 null null -6533 null null -5820 -5775 null -5654 null -5215 -5020 -4782 null null -4648 null null null null null -4003 -3941 -3872 null null null null null null -3198 null null -3064 -2974 -2816 -2617 -2278 -2131 null null -1577 null -1372 -1212 null -1091 null null null null null null null null 61 277 null 574 648 null 886 1362 1524 null 2001 2056 2326 null 2623 null null null null null null null null 3383 null 3607 3751 3884 null 4065 4329 null null null null null 4730 null 4906 null 5404 5738 5860 5981 6400 6593 6815 7010 null null 7440 null null 7759 null null 7940 8072 null null null null -9796 null -9249 -9169 -8907 -8735 null -8539 -8484 -8311 null -8132 null -7725 null null -7539 null -7442 null -7140 -7006 null null null null null null null null null -5732 null -5642 -5538 -5038 null null -4914 null null -4589 -4047 -3999 null null -3879 null -3299 null null -3048 null null null -2717 -2655 -2613 -2324 -2244 null -2007 null -1500 -1427 -1267 null -1152 -1098 null null null 165 370 548 null null 730 842 1143 1315 null null 1554 1999 2022 null null 2187 2384 null 2634 null null 3518 null null null null 3932 null null null null 4715 null null null 5357 5689 null 5758 null 5870 null 6206 6343 6499 null 6632 6681 null 6929 7124 null null 7755 null null null 8062 8142 -9804 -9721 -9505 -9218 null null -9123 -8882 null -8648 null null null null -8359 null null -7982 null -7651 null null -7454 null -7290 null null -6996 null null null null null -5281 -5136 null null null -4636 null null null null null null null -3359 null null -3023 -2813 null null null null null -2591 null null null -2062 -1981 null null null null null -1245 -1156 null null null null null 330 null null null 692 null null null 911 null null null null null null null null null 2123 null null null null null null null null null null null 5313 5372 5516 null null null null 5906 6178 6271 null null 6414 6551 null null null 6723 null null 7102 7239 null null null null null null null null null -9692 null -9495 null null null -9073 null -8796 -8682 null null null -8014 -7866 null null null null null -7159 null null -5494 -5279 -5202 -5071 null null -3404 -3345 null -3021 null -2778 null -2345 null null null -1928 null null null null null null 683 710 null 1016 2097 null null 5346 null null null 5655 null null 6012 6200 6251 null null 6442 null null null null 7061 null 7135 7300 null -9671 null null -9092 -8925 null -8773 null null null null null -7863 -7193 null -5518 -5297 null -5227 null -5168 -5103 null null null -3354 null null -3009 null null -2541 null null null null null null 729 null null null null null null 5582 null null null null null 6227 null null null 7039 null null 7154 7245 7363 null null null null -8980 null null -8755 null null null null null null -5420 null null null null null null null null null null null null null 715 null 5580 null null null null null null null null null null null -9067 null null null null -5329 null null 5564\n",
+      "generated": true
+    }
+  ]
+}

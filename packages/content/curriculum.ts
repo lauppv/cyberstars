@@ -2823,6 +2823,13 @@ export const lessons = [
   },
   {
     courseKey: 'algo-trees-graphs',
+    slug: 'balanced-tree',
+    title: 'Easy · Is the Tree Balanced',
+    sortOrder: 12,
+    hasCodeFile: true,
+  },
+  {
+    courseKey: 'algo-trees-graphs',
     slug: 'path-exists',
     title: 'Easy · Is There a Path',
     sortOrder: 21,

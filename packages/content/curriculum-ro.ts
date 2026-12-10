@@ -500,6 +500,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'min-depth': 'Easy · Adâncimea minimă a unui arbore',
     'count-leaves': 'Easy · Numără frunzele',
     'symmetric-tree': 'Easy · E arborele simetric',
+    'balanced-tree': 'Easy · E arborele echilibrat',
     'path-exists': 'Easy · Există un drum',
     'count-islands': 'Easy · Numără insulele',
     'flood-fill': 'Easy · Umple o regiune',
