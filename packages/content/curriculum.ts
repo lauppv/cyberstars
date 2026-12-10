@@ -2865,6 +2865,13 @@ export const lessons = [
   },
   {
     courseKey: 'algo-trees-graphs',
+    slug: 'sorted-to-bst',
+    title: 'Medium · Sorted Array to a Binary Search Tree',
+    sortOrder: 18,
+    hasCodeFile: true,
+  },
+  {
+    courseKey: 'algo-trees-graphs',
     slug: 'path-exists',
     title: 'Easy · Is There a Path',
     sortOrder: 21,
