@@ -2553,6 +2553,13 @@ export const lessons = [
     sortOrder: 25,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-java',
+    slug: 'library-loans',
+    title: 'Medium · Library Loans',
+    sortOrder: 26,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'algo-c',
