@@ -472,6 +472,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'immutable-money': 'Medium · Bani care nu se schimbă',
     'meeting-rooms': 'Hard · Săli de ședință',
     'doubly-linked-deque': 'Hard · Coadă dublă înlănțuită',
+    'expression-evaluator': 'Hard · Evaluator de expresii',
   },
   'algo-c': {
     'reverse-array': 'Easy · Inversează un array',

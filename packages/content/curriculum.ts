@@ -2651,6 +2651,13 @@ export const lessons = [
     sortOrder: 39,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-java',
+    slug: 'expression-evaluator',
+    title: 'Hard · Expression Evaluator',
+    sortOrder: 40,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'algo-c',
