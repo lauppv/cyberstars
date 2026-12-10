@@ -16,4 +16,4 @@ def ladder_length(begin, end, words):
                 if next_word in unused:
                     unused.remove(next_word)
                     queue.append((next_word, size + 1))
-    return 0
+    return -1

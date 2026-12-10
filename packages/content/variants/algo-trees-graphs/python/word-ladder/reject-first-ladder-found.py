@@ -17,8 +17,8 @@ def ladder_length(begin, end, words):
             if not seen[i] and one_letter_apart(word, words[i]):
                 seen[i] = True
                 found = climb(words[i], size + 1)
-                if found:
+                if found > 0:
                     return found
-        return 0
+        return -1
 
     return climb(begin, 1)

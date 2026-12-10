@@ -22,7 +22,7 @@ class Solution {
                 }
             }
         }
-        return 0;
+        return -1;
     }
 
     // words lists the words a step can land on.

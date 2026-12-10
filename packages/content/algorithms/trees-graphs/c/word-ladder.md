@@ -1,4 +1,4 @@
-A **word ladder** goes from one word to another by changing one letter at a time. Each step changes exactly one letter, keeps the other letters in their places, and has to land on a word from a list. Read a start word `begin`, an end word `end` and the list, then print how many words the shortest ladder from `begin` to `end` has, counting `begin` and `end` too. Print `0` if there is no ladder.
+A **word ladder** goes from one word to another by changing one letter at a time. Each step changes exactly one letter, keeps the other letters in their places, and has to land on a word from a list. Read a start word `begin`, an end word `end` and the list, then print how many words the shortest ladder from `begin` to `end` has, counting `begin` and `end` too. Print `-1` if there is no ladder.
 
 `begin` doesn't have to be in the list, but every other word of the ladder does, `end` included.
 
@@ -22,7 +22,7 @@ All the words, `begin` and `end` included, have the same length, between 1 and 1
 
 ### Output
 
-The number of words in the shortest ladder, or `0`.
+The number of words in the shortest ladder, or `-1`.
 
 ### Examples
 
@@ -55,7 +55,7 @@ ward
 word
 
 Output:
-0
+-1
 ```
 
 `ward` is one letter away from `warm`, but `warm` isn't in the list, so no step can land on it.

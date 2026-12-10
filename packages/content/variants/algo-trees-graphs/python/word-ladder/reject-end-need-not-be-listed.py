@@ -22,4 +22,4 @@ def ladder_length(begin, end, words):
             if not seen[i] and one_letter_apart(word, words[i]):
                 seen[i] = True
                 queue.append((words[i], size + 1))
-    return 0
+    return -1

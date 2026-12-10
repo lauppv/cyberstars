@@ -1,4 +1,4 @@
-O **scară de cuvinte** merge de la un cuvânt la altul schimbând câte o literă. Fiecare pas schimbă exact o literă, lasă celelalte litere pe locurile lor și trebuie să ajungă pe un cuvânt dintr-o listă. Citește un cuvânt de început `inceput`, un cuvânt de sfârșit `sfarsit` și lista, apoi afișează câte cuvinte are cea mai scurtă scară de la `inceput` la `sfarsit`, numărând și `inceput`, și `sfarsit`. Afișează `0` dacă nu există nicio scară.
+O **scară de cuvinte** merge de la un cuvânt la altul schimbând câte o literă. Fiecare pas schimbă exact o literă, lasă celelalte litere pe locurile lor și trebuie să ajungă pe un cuvânt dintr-o listă. Citește un cuvânt de început `inceput`, un cuvânt de sfârșit `sfarsit` și lista, apoi afișează câte cuvinte are cea mai scurtă scară de la `inceput` la `sfarsit`, numărând și `inceput`, și `sfarsit`. Afișează `-1` dacă nu există nicio scară.
 
 `inceput` nu trebuie să fie în listă, dar fiecare alt cuvânt al scării trebuie să fie, inclusiv `sfarsit`.
 
@@ -22,7 +22,7 @@ Toate cuvintele, inclusiv `inceput` și `sfarsit`, au aceeași lungime, între 1
 
 ### Rezultat
 
-Numărul de cuvinte din cea mai scurtă scară, sau `0`.
+Numărul de cuvinte din cea mai scurtă scară, sau `-1`.
 
 ### Exemple
 
@@ -55,7 +55,7 @@ ward
 word
 
 Ieșire:
-0
+-1
 ```
 
 `ward` e la o literă distanță de `warm`, dar `warm` nu e în listă, așa că niciun pas nu poate ajunge pe el.

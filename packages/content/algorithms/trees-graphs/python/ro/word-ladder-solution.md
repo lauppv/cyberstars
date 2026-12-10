@@ -27,5 +27,5 @@ def lungime_scara(inceput, sfarsit, cuvinte):
             if lungime[i] == 0 and difera_o_litera(cuvinte[u], cuvinte[i]):
                 lungime[i] = lungime[u] + 1
                 coada.append(i)
-    return 0
+    return -1
 ```

@@ -27,5 +27,5 @@ def ladder_length(begin, end, words):
             if size[i] == 0 and one_letter_apart(words[u], words[i]):
                 size[i] = size[u] + 1
                 queue.append(i)
-    return 0
+    return -1
 ```

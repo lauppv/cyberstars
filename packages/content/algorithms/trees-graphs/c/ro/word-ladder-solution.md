@@ -36,6 +36,6 @@ int lungime_scara(void) {
             }
         }
     }
-    return 0;
+    return -1;
 }
 ```

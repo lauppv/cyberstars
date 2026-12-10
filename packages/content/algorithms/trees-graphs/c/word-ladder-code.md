@@ -8,5 +8,5 @@
 
 int ladder_length(void) {
     // Write your code here
-    return 0;
+    return -1;
 }

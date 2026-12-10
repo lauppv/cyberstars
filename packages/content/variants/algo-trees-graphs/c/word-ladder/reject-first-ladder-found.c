@@ -26,7 +26,7 @@ int climb(const char *word, int size) {
             }
         }
     }
-    return 0;
+    return -1;
 }
 
 int ladder_length(void) {

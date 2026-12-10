@@ -39,7 +39,7 @@ int ladder_length(void) {
             word[i] = saved;
         }
         if (head == tail) {
-            return 0;
+            return -1;
         }
         int u = queue[head++];
         strcpy(word, sorted[u]);

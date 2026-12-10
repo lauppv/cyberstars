@@ -8,5 +8,5 @@
 
 int lungime_scara(void) {
     // Scrie codul tau aici
-    return 0;
+    return -1;
 }
