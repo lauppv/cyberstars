@@ -2879,6 +2879,13 @@ export const lessons = [
   },
   {
     courseKey: 'algo-trees-graphs',
+    slug: 'max-path-sum',
+    title: 'Hard · Largest Path Sum in a Tree',
+    sortOrder: 20,
+    hasCodeFile: true,
+  },
+  {
+    courseKey: 'algo-trees-graphs',
     slug: 'path-exists',
     title: 'Easy · Is There a Path',
     sortOrder: 21,
