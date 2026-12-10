@@ -521,6 +521,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'keys-and-rooms': 'Easy · Chei și camere',
     'largest-island': 'Easy · Cea mai mare insulă',
     'two-teams': 'Medium · Împarte în două echipe',
+    'redundant-cable': 'Medium · Cablul în plus',
   },
   'web-dev': {
     'first-page': 'Primul tău tag',

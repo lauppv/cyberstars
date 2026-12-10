@@ -2968,6 +2968,13 @@ export const lessons = [
     sortOrder: 32,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-trees-graphs',
+    slug: 'redundant-cable',
+    title: 'Medium · The Extra Cable',
+    sortOrder: 33,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'web-dev',
