@@ -2947,6 +2947,13 @@ export const lessons = [
     sortOrder: 29,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-trees-graphs',
+    slug: 'keys-and-rooms',
+    title: 'Easy · Keys and Rooms',
+    sortOrder: 30,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'web-dev',
