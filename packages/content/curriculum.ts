@@ -2630,6 +2630,13 @@ export const lessons = [
     sortOrder: 36,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-java',
+    slug: 'immutable-money',
+    title: 'Medium · Immutable Money',
+    sortOrder: 37,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'algo-c',

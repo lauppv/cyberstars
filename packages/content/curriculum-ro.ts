@@ -469,6 +469,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'shopping-cart': 'Medium · Coș de cumpărături',
     'lru-cache': 'Hard · Cache LRU',
     'generic-binary-search': 'Hard · Căutare binară generică',
+    'immutable-money': 'Medium · Bani care nu se schimbă',
   },
   'algo-c': {
     'reverse-array': 'Easy · Inversează un array',
