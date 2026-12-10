@@ -1,0 +1,117 @@
+{
+  "comparator": "trimmed",
+  "structure": {
+    "requires": [
+      {
+        "kind": "interface"
+      },
+      {
+        "kind": "implements"
+      },
+      {
+        "kind": "function",
+        "name": "getPlata"
+      },
+      {
+        "kind": "class",
+        "name": "AngajatSalariat"
+      },
+      {
+        "kind": "class",
+        "name": "AngajatPeOra"
+      },
+      {
+        "kind": "class",
+        "name": "Factura"
+      },
+      {
+        "kind": "call",
+        "name": "AngajatSalariat"
+      },
+      {
+        "kind": "call",
+        "name": "AngajatPeOra"
+      },
+      {
+        "kind": "call",
+        "name": "Factura"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "4\nsalariat Alice 3000\npeora Bob 45 20\nfactura Laptop 2 900\npeora Chen 10 15\n"
+    },
+    {
+      "visible": true,
+      "stdin": "2\nfactura Paper 1000 10000\nsalariat Maria 1000000\n"
+    },
+    {
+      "stdin": "1\npeora Zoe 0 50\n"
+    },
+    {
+      "stdin": "2\npeora Omar 40 10\npeora Lena 41 10\n"
+    },
+    {
+      "stdin": "1\nsalariat A 1\n",
+      "generated": true
+    },
+    {
+      "stdin": "1\npeora B 1 1\n",
+      "generated": true
+    },
+    {
+      "stdin": "1\nfactura C 1 1\n",
+      "generated": true
+    },
+    {
+      "stdin": "1\npeora Max 100 1000\n",
+      "generated": true
+    },
+    {
+      "stdin": "4\npeora Kenji 39 7\npeora Amara 40 7\npeora Lucas 41 7\npeora Priya 80 7\n",
+      "generated": true
+    },
+    {
+      "stdin": "100\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\nfactura Printer 1000 10000\n",
+      "generated": true
+    },
+    {
+      "stdin": "100\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\nsalariat Sofia 1000000\n",
+      "generated": true
+    },
+    {
+      "stdin": "100\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\npeora Noah 100 1000\n",
+      "generated": true
+    },
+    {
+      "stdin": "2\nsalariat Abcdefghijklmnopqrst 500000\nfactura Cables 3 4\n",
+      "generated": true
+    },
+    {
+      "stdin": "100\nfactura Omar 96 2595\nsalariat Alice 612209\nsalariat Ida 438567\npeora Lucas 45 55\nsalariat Chairs 591350\nsalariat Bob 939390\nsalariat Printer 965492\nfactura Zoe 831 5778\npeora Amara 39 911\nfactura Ida 936 2931\npeora Noah 20 308\nfactura Kenji 398 1729\nsalariat Maria 352335\nfactura Omar 15 7273\npeora Cables 23 341\nfactura Mateo 422 7309\nsalariat Alice 443433\npeora Ida 4 593\nsalariat Noah 259877\nfactura Lena 236 6716\nfactura Kenji 878 5214\npeora Sofia 53 208\npeora Maria 71 474\nfactura Lucas 330 5711\npeora Lena 38 466\nfactura Cables 852 3163\npeora Laptop 55 440\nsalariat Lucas 638440\nsalariat Amara 225623\npeora Cables 58 830\nsalariat Chen 461552\nsalariat Lena 201195\nfactura Sofia 341 9219\nsalariat Priya 451713\nsalariat Lucas 150759\nsalariat Zoe 336653\nfactura Amara 594 6521\nfactura Noah 928 6627\npeora Zoe 44 689\npeora Cables 75 407\nsalariat Noah 385076\nsalariat Maria 813965\nfactura Laptop 535 8256\npeora Bob 46 854\nfactura Mateo 679 6986\nfactura Printer 575 9097\nsalariat Paper 34301\nsalariat Amara 428932\npeora Lucas 79 396\nsalariat Bob 967178\nsalariat Printer 575818\npeora Printer 60 498\nfactura Kenji 608 8686\nfactura Lucas 717 2419\npeora Printer 74 623\nfactura Chairs 615 8996\nfactura Amara 159 2088\nsalariat Laptop 814240\npeora Amara 2 296\npeora Zoe 76 757\npeora Lena 66 594\npeora Alice 42 853\npeora Ida 12 404\nfactura Amara 873 1367\nsalariat Kenji 789417\nfactura Amara 133 8516\nsalariat Paper 903046\nsalariat Noah 117679\nfactura Zoe 482 5915\nfactura Maria 88 5347\nfactura Printer 687 4601\nfactura Printer 859 1782\npeora Maria 97 134\nfactura Lena 606 3111\npeora Amara 39 119\npeora Kenji 28 927\nfactura Noah 722 118\nfactura Chen 430 1236\nsalariat Lucas 798763\npeora Chen 69 142\npeora Chairs 63 680\nfactura Paper 572 2468\nfactura Cables 848 7847\npeora Priya 70 783\npeora Noah 48 963\nfactura Paper 671 269\nfactura Chairs 515 199\nsalariat Laptop 628019\nsalariat Mateo 881645\npeora Maria 17 832\nfactura Laptop 920 1297\nsalariat Laptop 542561\npeora Kenji 3 31\npeora Maria 92 939\npeora Paper 4 83\npeora Zoe 5 437\nfactura Lucas 597 6616\nsalariat Chairs 145965\npeora Zoe 67 674\nfactura Lena 6 1980\n",
+      "generated": true
+    },
+    {
+      "stdin": "100\nfactura Chairs 285 5815\nfactura Lena 685 1979\nsalariat Maria 560063\npeora Kenji 100 577\nfactura Ida 467 6938\npeora Noah 53 367\nfactura Lena 386 1096\nfactura Lena 462 4581\nsalariat Noah 435541\npeora Cables 69 642\nsalariat Laptop 536862\nsalariat Bob 89822\nsalariat Chen 588198\nfactura Printer 569 2389\nsalariat Chairs 481663\npeora Kenji 36 833\nsalariat Printer 151709\npeora Maria 78 897\nfactura Priya 637 3395\nsalariat Ida 806895\nsalariat Maria 108113\nsalariat Zoe 483149\nfactura Ida 801 8285\nfactura Priya 569 4196\nfactura Laptop 925 9188\nfactura Noah 277 9206\nfactura Sofia 549 7719\npeora Amara 18 630\nsalariat Maria 981676\nsalariat Amara 655924\npeora Maria 61 479\npeora Laptop 73 928\nsalariat Amara 841810\nfactura Ida 999 3875\npeora Kenji 2 208\npeora Printer 0 912\nfactura Priya 611 8970\npeora Printer 88 764\nsalariat Sofia 903310\nsalariat Laptop 636627\nsalariat Amara 381849\nsalariat Priya 231638\npeora Sofia 0 345\nsalariat Alice 144943\nsalariat Priya 544514\npeora Chairs 67 12\nsalariat Printer 442864\nsalariat Laptop 789032\nfactura Sofia 186 1108\nfactura Lucas 783 8490\nsalariat Kenji 830234\npeora Amara 42 378\npeora Mateo 100 142\npeora Paper 63 919\nfactura Noah 592 2616\nsalariat Printer 686306\npeora Mateo 0 439\nsalariat Lena 234426\nfactura Printer 505 2785\nsalariat Mateo 17335\nfactura Noah 164 2996\nsalariat Lucas 376534\npeora Printer 25 473\nfactura Cables 784 4618\nfactura Sofia 724 205\nfactura Noah 311 4790\npeora Sofia 99 475\nsalariat Laptop 93813\nsalariat Laptop 627191\npeora Alice 90 578\nsalariat Zoe 262740\npeora Sofia 1 806\npeora Amara 43 904\nsalariat Kenji 417166\nfactura Sofia 740 1049\nsalariat Priya 196968\nfactura Sofia 748 36\nsalariat Chen 372244\nfactura Laptop 991 7678\nsalariat Printer 458701\nsalariat Omar 407025\nfactura Paper 596 1650\nsalariat Lucas 289714\nsalariat Lucas 202183\nfactura Lena 474 4573\nsalariat Omar 950827\nsalariat Noah 964283\nfactura Bob 202 6495\nsalariat Omar 878988\npeora Bob 63 856\nsalariat Mateo 518917\npeora Laptop 86 148\npeora Sofia 13 471\nsalariat Chairs 827346\nfactura Chairs 890 1136\nsalariat Sofia 609261\nfactura Cables 246 1583\nfactura Amara 409 3736\nsalariat Omar 450908\nsalariat Alice 271261\n",
+      "generated": true
+    },
+    {
+      "stdin": "50\nfactura Mateo 344 840\nfactura Sofia 282 6394\nfactura Chairs 602 6844\nfactura Ida 358 6709\npeora Printer 75 30\npeora Bob 61 136\nfactura Zoe 23 7387\nfactura Priya 91 3599\nsalariat Laptop 570462\nfactura Cables 180 3031\nsalariat Kenji 900180\npeora Paper 56 869\nsalariat Ida 85634\nfactura Paper 62 6993\nfactura Alice 198 1131\nsalariat Lucas 4829\nfactura Omar 171 7145\nsalariat Alice 624646\nfactura Noah 561 1550\nsalariat Omar 114286\nsalariat Chen 776703\nfactura Sofia 427 9678\nsalariat Paper 598153\nfactura Mateo 487 9775\nfactura Bob 167 9762\nfactura Maria 416 5636\nfactura Kenji 45 6733\nfactura Alice 974 9277\nfactura Maria 570 9571\nsalariat Zoe 208027\npeora Ida 31 920\nfactura Laptop 252 4711\npeora Maria 90 657\nfactura Mateo 102 8909\nfactura Zoe 785 7045\nfactura Priya 214 212\nfactura Cables 46 2179\nfactura Lena 841 7010\npeora Zoe 41 554\npeora Noah 70 976\npeora Bob 64 971\npeora Alice 62 120\nfactura Chen 577 2637\nfactura Mateo 346 6564\nsalariat Amara 802658\npeora Maria 36 191\npeora Ida 48 544\nsalariat Cables 129193\nfactura Mateo 222 2407\nfactura Printer 622 9837\n",
+      "generated": true
+    },
+    {
+      "stdin": "20\npeora Alice 75 77\npeora Bob 81 924\npeora Chen 93 789\npeora Maria 69 9\npeora Omar 69 367\npeora Lena 50 338\npeora Zoe 41 208\npeora Noah 62 353\npeora Ida 91 761\npeora Sofia 95 520\npeora Kenji 91 929\npeora Amara 51 879\npeora Lucas 96 168\npeora Priya 70 412\npeora Mateo 57 755\npeora Laptop 42 967\npeora Paper 59 945\npeora Chairs 88 336\npeora Printer 46 866\npeora Cables 78 693\n",
+      "generated": true
+    },
+    {
+      "stdin": "3\npeora Ida 0 1000\nfactura Paper 1 10000\nsalariat Mateo 999999\n",
+      "generated": true
+    },
+    {
+      "stdin": "7\nfactura Kenji 240 1814\nsalariat Laptop 767342\npeora Printer 31 273\nfactura Amara 228 9800\npeora Chen 26 518\nfactura Lena 862 9811\nfactura Omar 977 6497\n",
+      "generated": true
+    }
+  ]
+}

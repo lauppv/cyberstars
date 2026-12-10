@@ -1,0 +1,99 @@
+{
+  "comparator": "trimmed",
+  "structure": {
+    "requires": [
+      {
+        "kind": "class",
+        "name": "Employee"
+      },
+      {
+        "kind": "function",
+        "name": "raise"
+      },
+      {
+        "kind": "call",
+        "name": "Employee"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "3\nEmma 1000\nBrian 2500\nChloe 999\n10\n"
+    },
+    {
+      "visible": true,
+      "stdin": "1\nOmar 50000\n0\n"
+    },
+    {
+      "stdin": "2\nLucas 1\nMia 1000000\n100\n"
+    },
+    {
+      "stdin": "1\nNoah 199\n50\n"
+    },
+    {
+      "stdin": "1\nIda 1\n0\n",
+      "generated": true
+    },
+    {
+      "stdin": "1\nIda 1\n99\n",
+      "generated": true
+    },
+    {
+      "stdin": "1\nIda 1\n1\n",
+      "generated": true
+    },
+    {
+      "stdin": "1\nHugo 999\n5\n",
+      "generated": true
+    },
+    {
+      "stdin": "1\nEmma 1000000\n1\n",
+      "generated": true
+    },
+    {
+      "stdin": "2\nLeo 33\nZara 67\n33\n",
+      "generated": true
+    },
+    {
+      "stdin": "2\nFelix 12345\nFelix 12345\n7\n",
+      "generated": true
+    },
+    {
+      "stdin": "1\nAbcdefghijklmnopqrst 500000\n100\n",
+      "generated": true
+    },
+    {
+      "stdin": "3\na 10\nB 20\ncD 30\n50\n",
+      "generated": true
+    },
+    {
+      "stdin": "100\nKenji 933686\nMateo 650753\nEmma 232881\nHugo 673962\nLena 627523\nZara 4871\nKenji 885307\nHugo 389191\nOmar 546893\nLeo 264044\nBrian 673380\nOmar 296376\nOmar 936000\nMia 488372\nMateo 28544\nOmar 755500\nAmara 95057\nKenji 922244\nKenji 728004\nRavix 222812\nZarax 652488\nOmarx 119907\nRavix 427090\nMateox 390835\nLenax 648048\nAmarax 641509\nKenjix 768055\nFelixx 1604\nAmarax 390652\nIdax 976610\nNoahx 839132\nLenax 968337\nRavix 980422\nSofiax 78782\nLenax 60009\nAmarax 23208\nAmarax 98028\nLenax 975815\nBrianxx 283406\nKenjixx 394173\nEmmaxx 119360\nRavixx 764550\nIdaxx 625493\nOmarxx 420077\nBrianxx 980056\nChloexx 697359\nLucasxx 430052\nZaraxx 90072\nHugoxx 833802\nLenaxx 227987\nIdaxx 328257\nSofiaxx 209020\nLenaxx 395623\nEmmaxx 755989\nOmarxx 116281\nYukixx 907846\nBrianxx 914602\nHugoxxx 348877\nYukixxx 298463\nLeoxxx 677968\nMateoxxx 797805\nOmarxxx 149678\nZaraxxx 756047\nLeoxxx 416424\nMiaxxx 35384\nAmaraxxx 756265\nSofiaxxx 684117\nChloexxx 743082\nLucasxxx 658424\nMateoxxx 618075\nEmmaxxx 935054\nAmaraxxx 806470\nSofiaxxx 307096\nLucasxxx 533728\nChloexxx 379198\nRavixxx 252261\nFelixxxxx 328456\nNoahxxxx 671960\nBrianxxxx 335145\nFelixxxxx 514696\nZaraxxxx 62683\nLenaxxxx 581511\nMateoxxxx 7321\nHugoxxxx 109610\nFelixxxxx 253408\nKenjixxxx 177024\nMiaxxxx 946307\nRavixxxx 99928\nSofiaxxxx 679758\nLucasxxxx 314216\nKenjixxxx 768240\nZaraxxxx 107486\nEmmaxxxx 636432\nBrianxxxx 792709\nLenaxxxx 36082\nKenjixxxxx 202273\nMateoxxxxx 428620\nZaraxxxxx 281599\nOmarxxxxx 851753\nBrianxxxxx 902639\n100\n",
+      "generated": true
+    },
+    {
+      "stdin": "100\nAmara 629862\nHugo 934742\nHugo 679369\nMateo 855202\nIda 328399\nFelix 256198\nLena 650171\nSofia 435662\nEmma 242389\nZara 79598\nHugo 926876\nSofia 406479\nRavi 35436\nEmma 197853\nKenji 165768\nSofia 873131\nLeo 768401\nIda 411620\nLucas 437556\nLucasx 806469\nLucasx 101606\nMateox 919570\nLenax 262805\nZarax 780266\nMateox 182811\nEmmax 572174\nMiax 417460\nLeox 435013\nLucasx 62346\nLenax 206072\nBrianx 538678\nEmmax 883933\nSofiax 476933\nOmarx 120496\nChloex 638116\nHugox 583357\nAmarax 403610\nSofiax 893875\nChloexx 374544\nBrianxx 870192\nHugoxx 463218\nMiaxx 517533\nYukixx 506605\nAmaraxx 525919\nMiaxx 909162\nOmarxx 422342\nEmmaxx 269663\nLeoxx 825241\nIdaxx 364525\nOmarxx 113327\nNoahxx 655034\nLucasxx 671716\nHugoxx 612198\nSofiaxx 639051\nZaraxx 450648\nNoahxx 313393\nIdaxx 88842\nYukixxx 464712\nKenjixxx 634192\nLucasxxx 494220\nMiaxxx 643026\nOmarxxx 261560\nChloexxx 178345\nEmmaxxx 922440\nHugoxxx 777747\nRavixxx 950623\nHugoxxx 767505\nNoahxxx 874149\nAmaraxxx 654898\nZaraxxx 819472\nIdaxxx 842432\nMiaxxx 402835\nRavixxx 942841\nMateoxxx 322675\nIdaxxx 351490\nLenaxxx 138086\nHugoxxxx 89478\nZaraxxxx 584230\nLenaxxxx 11291\nBrianxxxx 589246\nMateoxxxx 342380\nKenjixxxx 267656\nBrianxxxx 772957\nOmarxxxx 806322\nYukixxxx 39724\nSofiaxxxx 335141\nChloexxxx 650050\nHugoxxxx 736015\nMiaxxxx 770441\nEmmaxxxx 944422\nMateoxxxx 121199\nLeoxxxx 869069\nKenjixxxx 140028\nAmaraxxxx 703738\nLucasxxxx 539437\nHugoxxxxx 495375\nSofiaxxxxx 345214\nZaraxxxxx 106228\nKenjixxxxx 129033\nLucasxxxxx 751912\n0\n",
+      "generated": true
+    },
+    {
+      "stdin": "100\nMia 112511\nBrian 503861\nKenji 254086\nRavi 112767\nSofia 135894\nLeo 531116\nLucas 400391\nAmara 449457\nAmara 37744\nKenji 147805\nChloe 339768\nMateo 346925\nFelix 893422\nLeo 845417\nIda 488377\nLena 652278\nBrian 623841\nFelix 733899\nLeo 939496\nAmarax 971501\nBrianx 331123\nSofiax 808391\nEmmax 628466\nLucasx 99424\nNoahx 912421\nMiax 684876\nLeox 599560\nEmmax 830080\nLeox 221413\nLucasx 877004\nMiax 729664\nFelixx 565511\nHugox 437300\nRavix 600944\nIdax 118212\nRavix 621536\nLucasx 783601\nIdax 823425\nSofiaxx 215877\nBrianxx 378515\nZaraxx 914685\nFelixxx 968746\nHugoxx 765646\nFelixxx 573131\nFelixxx 794217\nMiaxx 851302\nNoahxx 159518\nSofiaxx 923982\nMateoxx 274349\nNoahxx 303664\nNoahxx 854836\nRavixx 122262\nMateoxx 627350\nLucasxx 163187\nFelixxx 176806\nZaraxx 539464\nFelixxx 936445\nAmaraxxx 551427\nLeoxxx 67847\nMateoxxx 197838\nKenjixxx 553140\nNoahxxx 631994\nFelixxxx 138588\nOmarxxx 669796\nLucasxxx 623502\nHugoxxx 641996\nHugoxxx 121795\nLenaxxx 35531\nLucasxxx 673620\nIdaxxx 903603\nMiaxxx 594173\nZaraxxx 539311\nSofiaxxx 705934\nBrianxxx 919046\nBrianxxx 415555\nNoahxxx 542311\nLeoxxxx 596552\nChloexxxx 789623\nEmmaxxxx 155454\nLucasxxxx 813435\nLucasxxxx 576679\nHugoxxxx 839426\nMateoxxxx 156545\nHugoxxxx 881818\nMateoxxxx 778431\nZaraxxxx 569883\nZaraxxxx 151935\nIdaxxxx 389992\nRavixxxx 161847\nHugoxxxx 998400\nChloexxxx 60396\nZaraxxxx 750151\nOmarxxxx 561067\nMateoxxxx 565413\nLucasxxxx 113701\nMateoxxxxx 932026\nLenaxxxxx 797766\nNoahxxxxx 110973\nLucasxxxxx 144429\nZaraxxxxx 154269\n37\n",
+      "generated": true
+    },
+    {
+      "stdin": "100\nFelix 60\nOmar 16\nSofia 5\nBrian 5\nHugo 80\nLeo 81\nLeo 10\nKenji 57\nMateo 100\nMateo 94\nChloe 27\nMateo 31\nKenji 25\nNoah 37\nChloe 4\nFelix 4\nAmara 54\nLeo 29\nRavi 62\nKenjix 39\nLucasx 67\nFelixx 68\nYukix 11\nIdax 49\nNoahx 64\nLenax 60\nLeox 85\nZarax 86\nKenjix 99\nNoahx 1\nKenjix 90\nRavix 93\nIdax 19\nLenax 98\nBrianx 20\nEmmax 7\nKenjix 97\nOmarx 10\nFelixxx 79\nNoahxx 74\nIdaxx 43\nKenjixx 25\nNoahxx 60\nMiaxx 40\nKenjixx 52\nHugoxx 62\nKenjixx 80\nLucasxx 52\nEmmaxx 35\nMateoxx 62\nNoahxx 55\nBrianxx 26\nLucasxx 7\nFelixxx 34\nRavixx 25\nLeoxx 40\nLeoxx 25\nIdaxxx 39\nEmmaxxx 40\nBrianxxx 26\nEmmaxxx 70\nLeoxxx 36\nOmarxxx 28\nLeoxxx 39\nChloexxx 33\nKenjixxx 100\nEmmaxxx 1\nHugoxxx 54\nAmaraxxx 55\nEmmaxxx 1\nZaraxxx 69\nMateoxxx 70\nLeoxxx 39\nYukixxx 8\nBrianxxx 60\nAmaraxxx 72\nChloexxxx 70\nMateoxxxx 1\nIdaxxxx 41\nBrianxxxx 91\nIdaxxxx 37\nZaraxxxx 30\nAmaraxxxx 70\nLeoxxxx 13\nZaraxxxx 78\nLeoxxxx 84\nYukixxxx 12\nYukixxxx 39\nHugoxxxx 82\nIdaxxxx 44\nKenjixxxx 76\nMateoxxxx 36\nMateoxxxx 55\nFelixxxxx 20\nHugoxxxx 61\nZaraxxxxx 95\nYukixxxxx 38\nFelixxxxxx 16\nAmaraxxxxx 17\nKenjixxxxx 19\n15\n",
+      "generated": true
+    },
+    {
+      "stdin": "50\nLena 453507\nSofia 548881\nYuki 727604\nAmara 625801\nIda 282851\nZara 406207\nNoah 465138\nLucas 51342\nIda 479765\nKenji 921885\nLucas 496647\nLucas 579222\nChloe 39541\nLena 205505\nFelix 399591\nOmar 326461\nFelix 663261\nKenji 586000\nZara 737195\nYukix 365841\nKenjix 749836\nKenjix 768318\nOmarx 293308\nZarax 941605\nIdax 806426\nMateox 680747\nSofiax 395315\nAmarax 546864\nLucasx 995366\nEmmax 731383\nMateox 361561\nSofiax 662338\nOmarx 183790\nLucasx 383785\nLenax 531449\nBrianx 905515\nAmarax 581910\nEmmax 54505\nMiaxx 212259\nChloexx 120043\nOmarxx 595618\nChloexx 199785\nNoahxx 845686\nHugoxx 770216\nYukixx 469696\nLeoxx 791635\nEmmaxx 955480\nAmaraxx 69502\nMiaxx 913703\nZaraxx 596134\n54\n",
+      "generated": true
+    },
+    {
+      "stdin": "3\nKenji 7\nKenji 7\nKenji 7\n14\n",
+      "generated": true
+    },
+    {
+      "stdin": "3\nYuki 101\nRavi 199\nLena 301\n49\n",
+      "generated": true
+    }
+  ]
+}

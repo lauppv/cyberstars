@@ -1,0 +1,99 @@
+{
+  "comparator": "trimmed",
+  "structure": {
+    "requires": [
+      {
+        "kind": "class",
+        "name": "Point"
+      },
+      {
+        "kind": "function",
+        "name": "distanceTo"
+      },
+      {
+        "kind": "call",
+        "name": "Point"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "visible": true,
+      "stdin": "0 0\n3 4\n"
+    },
+    {
+      "visible": true,
+      "stdin": "2 3\n7 5\n"
+    },
+    {
+      "stdin": "5 5\n5 5\n"
+    },
+    {
+      "stdin": "-10000 -10000\n10000 10000\n"
+    },
+    {
+      "stdin": "0 0\n1 1\n",
+      "generated": true
+    },
+    {
+      "stdin": "-3 -4\n0 0\n",
+      "generated": true
+    },
+    {
+      "stdin": "1 1\n2 2\n",
+      "generated": true
+    },
+    {
+      "stdin": "0 0\n0 7\n",
+      "generated": true
+    },
+    {
+      "stdin": "-6 0\n6 0\n",
+      "generated": true
+    },
+    {
+      "stdin": "10000 -10000\n-10000 10000\n",
+      "generated": true
+    },
+    {
+      "stdin": "-10000 0\n10000 0\n",
+      "generated": true
+    },
+    {
+      "stdin": "0 -10000\n0 10000\n",
+      "generated": true
+    },
+    {
+      "stdin": "1 2\n3 4\n",
+      "generated": true
+    },
+    {
+      "stdin": "-1 -1\n-2 -3\n",
+      "generated": true
+    },
+    {
+      "stdin": "9999 9999\n10000 10000\n",
+      "generated": true
+    },
+    {
+      "stdin": "-5080 -6947\n-4812 -2464\n",
+      "generated": true
+    },
+    {
+      "stdin": "-8994 9131\n-4422 -1007\n",
+      "generated": true
+    },
+    {
+      "stdin": "3 13\n32 1\n",
+      "generated": true
+    },
+    {
+      "stdin": "-7 13\n7 -13\n",
+      "generated": true
+    },
+    {
+      "stdin": "123 -456\n-789 1011\n",
+      "generated": true
+    }
+  ]
+}
