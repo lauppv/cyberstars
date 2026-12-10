@@ -519,6 +519,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'signal-time': 'Hard · În cât timp ajunge semnalul la toate turnurile',
     'town-judge': 'Easy · Găsește judecătorul orașului',
     'keys-and-rooms': 'Easy · Chei și camere',
+    'largest-island': 'Easy · Cea mai mare insulă',
   },
   'web-dev': {
     'first-page': 'Primul tău tag',

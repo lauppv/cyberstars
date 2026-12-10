@@ -2954,6 +2954,13 @@ export const lessons = [
     sortOrder: 30,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-trees-graphs',
+    slug: 'largest-island',
+    title: 'Easy · The Largest Island',
+    sortOrder: 31,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'web-dev',
