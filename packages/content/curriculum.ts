@@ -2567,6 +2567,13 @@ export const lessons = [
     sortOrder: 27,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-java',
+    slug: 'min-stack',
+    title: 'Medium · Min Stack',
+    sortOrder: 28,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'algo-c',
