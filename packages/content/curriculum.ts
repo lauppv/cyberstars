@@ -2961,6 +2961,13 @@ export const lessons = [
     sortOrder: 31,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-trees-graphs',
+    slug: 'two-teams',
+    title: 'Medium · Split into Two Teams',
+    sortOrder: 32,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'web-dev',

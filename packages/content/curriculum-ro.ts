@@ -520,6 +520,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'town-judge': 'Easy · Găsește judecătorul orașului',
     'keys-and-rooms': 'Easy · Chei și camere',
     'largest-island': 'Easy · Cea mai mare insulă',
+    'two-teams': 'Medium · Împarte în două echipe',
   },
   'web-dev': {
     'first-page': 'Primul tău tag',
