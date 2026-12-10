@@ -3017,6 +3017,13 @@ export const lessons = [
     sortOrder: 39,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-trees-graphs',
+    slug: 'alien-alphabet',
+    title: 'Hard · The Alien Alphabet',
+    sortOrder: 40,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'web-dev',

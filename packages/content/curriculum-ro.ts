@@ -528,6 +528,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'connect-cities': 'Medium · Leagă orașele',
     'word-ladder': 'Hard · Scara de cuvinte',
     'critical-links': 'Hard · Legături critice',
+    'alien-alphabet': 'Hard · Alfabetul extraterestru',
   },
   'web-dev': {
     'first-page': 'Primul tău tag',
