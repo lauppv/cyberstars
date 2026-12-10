@@ -213,14 +213,6 @@ describe('HomePage', () => {
     expect(screen.queryByTestId('landing')).toBeNull();
   });
 
-  it('welcomes a student back by their first name', () => {
-    mockUseAuth.mockReturnValue(loggedInAuth);
-    renderPage();
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'Welcome back, Alice' }),
-    ).toBeInTheDocument();
-  });
-
   it('shows the spinner, not the first lesson, until the progress is in', () => {
     mockUseAuth.mockReturnValue(loggedInAuth);
     mockUseCurriculum.mockReturnValue({
@@ -279,15 +271,6 @@ describe('HomePage', () => {
     expect(within(card).getByText('Booleans')).toBeInTheDocument();
     expect(within(card).queryByText('Intro')).toBeNull();
     expect(screen.getByRole('img', { name: 'Level 1, 40%' })).toBeInTheDocument();
-  });
-
-  it('welcomes a new account, not back, on its first day', () => {
-    mockUseAuth.mockReturnValue({
-      ...loggedInAuth,
-      user: { ...loggedInAuth.user!, createdAt: new Date(Date.now() - 60_000).toISOString() },
-    });
-    renderPage();
-    expect(screen.getByRole('heading', { level: 1, name: 'Welcome, Alice' })).toBeInTheDocument();
   });
 
   it('shows continue where you left off section', () => {

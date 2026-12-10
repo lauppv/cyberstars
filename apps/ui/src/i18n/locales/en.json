@@ -11,12 +11,6 @@
     "almanac": "Almanac",
     "laniakea": "Laniakea"
   },
-  "pages": {
-    "homeTitle": "Welcome back, {{name}}",
-    "homeTitleNoName": "Welcome back",
-    "homeNewTitle": "Welcome, {{name}}",
-    "homeNewTitleNoName": "Welcome"
-  },
   "sidebar": {
     "label": "Main navigation",
     "show": "Show sidebar",

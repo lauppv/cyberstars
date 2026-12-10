@@ -73,13 +73,6 @@ interface ResolvedPick {
   xp: number | null;
 }
 
-const DAY_MS = 24 * 60 * 60 * 1000;
-
-// Whether the account was made in the last 24 hours
-function isFirstDay(createdAt: string): boolean {
-  return Date.now() - new Date(createdAt).getTime() < DAY_MS;
-}
-
 export function HomePage() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language === 'ro' ? 'ro' : 'en';
@@ -234,19 +227,11 @@ export function HomePage() {
   }
 
   if (isLoggedIn && user) {
-    const firstName = user.name?.trim().split(/\s+/)[0];
-    // A new account is welcomed, not welcomed back, on its first day
-    const greeting = isFirstDay(user.createdAt) ? 'homeNew' : 'home';
     return (
       <div className="min-h-screen flex flex-col bg-transparent text-[var(--text)]">
         <Topbar />
 
         <PageContainer>
-          <h1 className="m-0 mb-6 text-2xl font-bold tracking-[-0.4px]">
-            {firstName
-              ? t(`pages.${greeting}Title`, { name: firstName })
-              : t(`pages.${greeting}TitleNoName`)}
-          </h1>
           <div className="space-y-5">
             {/* ── What to do next, and how far along ── */}
             <div className={`grid grid-cols-1 ${continueTo ? ROW_COLS[3] : ''} gap-5`}>
