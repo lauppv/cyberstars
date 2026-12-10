@@ -2581,6 +2581,13 @@ export const lessons = [
     sortOrder: 29,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'algo-java',
+    slug: 'task-queue',
+    title: 'Medium · Task Queue',
+    sortOrder: 30,
+    hasCodeFile: true,
+  },
 
   {
     courseKey: 'algo-c',
