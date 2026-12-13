@@ -4449,6 +4449,27 @@ export const lessons = [
     sortOrder: 39,
     hasCodeFile: false,
   },
+  {
+    courseKey: 'git',
+    slug: 'pull-conflict',
+    title: 'A Conflict from a Pull',
+    sortOrder: 40,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'pull-rebase',
+    title: 'git pull --rebase: A Straight Line',
+    sortOrder: 41,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'recap-teamwork',
+    title: 'Recap: Release Day',
+    sortOrder: 42,
+    hasCodeFile: false,
+  },
 ];
 
 // A long course split into parts, by course key: each part's name and the
@@ -5030,6 +5051,9 @@ export const courseParts: Record<string, { key: string; title: string; lessons: 
         'git-fetch',
         'git-pull',
         'push-rejected',
+        'pull-conflict',
+        'pull-rebase',
+        'recap-teamwork',
       ],
     },
   ],

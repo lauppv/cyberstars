@@ -995,6 +995,9 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'git-fetch': 'git fetch: vezi ce s-a schimbat pe server',
     'git-pull': 'git pull: aduci schimbările',
     'push-rejected': 'Când push-ul e refuzat',
+    'pull-conflict': 'Un conflict de la pull',
+    'pull-rebase': 'git pull --rebase: o linie dreaptă',
+    'recap-teamwork': 'Recapitulare: ziua lansării',
   },
 };
 

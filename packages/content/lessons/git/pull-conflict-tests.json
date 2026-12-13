@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git cat-file -p main:leaderboard.txt",
+      "expected": "1. ada 1200\n2. linus 1150\n3. grace 990\n4. margaret 905\n5. alan 870",
+      "label": "The server's leaderboard has all five players, sorted by score"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git merge-base --is-ancestor 2dfbe19 main && echo yes",
+      "expected": "yes",
+      "label": "Oliver's commit is still in the history"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars rev-parse main; git -C server/cyberstars.git rev-parse main) | sort -u | wc -l",
+      "expected": "1",
+      "label": "Your main and the server's are the same"
+    }
+  ]
+}
