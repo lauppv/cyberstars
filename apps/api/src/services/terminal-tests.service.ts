@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { contentDir } from './paths.js';
@@ -55,11 +56,13 @@ function abs(p: string): string {
   return p.startsWith('/') ? p : `${HOME}/${p}`;
 }
 
-// A container-run check emits `<i> P|F` (boolean) or `<i> O <base64-stdout>`
-// (command_output, compared on the server). cwd_is and printed are evaluated
-// server-side, so they produce no script line.
-function scriptLine(check: TerminalCheck, i: number): string | null {
-  const ok = (cond: string) => `if ${cond}; then echo '${i} P'; else echo '${i} F'; fi`;
+// A container-run check emits `<secret> <i> P|F` (boolean) or
+// `<secret> <i> O <base64-stdout>` (command_output, compared on the server),
+// `secret` being made for that one check (`judge`). cwd_is and printed are
+// evaluated server-side, so they produce no script line.
+function scriptLine(check: TerminalCheck, i: number, secret: string): string | null {
+  const tag = `${secret} ${i}`;
+  const ok = (cond: string) => `if ${cond}; then echo '${tag} P'; else echo '${tag} F'; fi`;
   switch (check.kind) {
     case 'file_exists':
       return ok(`test -f ${shq(abs(check.path))}`);
@@ -79,8 +82,9 @@ function scriptLine(check: TerminalCheck, i: number): string | null {
       return ok(`[ "$(stat -c %a ${shq(abs(check.path))} 2>/dev/null)" = ${shq(check.mode)} ]`);
     case 'command_output':
       // Run the authored probe in a subshell so its cwd changes don't leak;
-      // ship stdout base64-encoded; the server decodes + compares.
-      return `printf '${i} O '; ( ${check.cmd} ) 2>&1 | base64 -w0; echo`;
+      // ship stdout base64-encoded; the server decodes + compares. Its stdin
+      // is empty: the batch's is the script itself, which it mustn't read.
+      return `printf '${tag} O '; ( ${check.cmd} ) </dev/null 2>&1 | base64 -w0; echo`;
     case 'cwd_is':
     case 'printed':
       return null;
@@ -252,7 +256,11 @@ async function judge(session: SessionView, spec: TerminalTestsSpec): Promise<Ter
   const results: TerminalCheckResult[] = new Array(checks.length);
 
   // Container checks batch into one docker exec; cwd_is and printed are
-  // resolved here.
+  // resolved here. Only a line carrying this check's secret is a verdict:
+  // nothing in the sandbox can make one up, since the secret is never on a
+  // command line there (the script goes in on stdin) and nothing of the
+  // student's runs beside the probes (`judgeSession`).
+  const secret = crypto.randomBytes(16).toString('hex');
   const containerIndexes: number[] = [];
   const scriptLines: string[] = [`cd ${shq(HOME)} 2>/dev/null || true`];
   checks.forEach((check, i) => {
@@ -266,7 +274,7 @@ async function judge(session: SessionView, spec: TerminalTestsSpec): Promise<Ter
       results[i] = { passed, ...checkMessage(check) };
       return;
     }
-    const line = scriptLine(check, i);
+    const line = scriptLine(check, i, secret);
     if (line !== null) {
       containerIndexes.push(i);
       scriptLines.push(line);
@@ -277,22 +285,26 @@ async function judge(session: SessionView, spec: TerminalTestsSpec): Promise<Ter
     let raw: string;
     try {
       raw = await dockerExec(
-        ['exec', session.containerId, 'bash', '-c', scriptLines.join('\n')],
+        ['exec', '-i', session.containerId, 'bash', '-s'],
         CHECK_TIMEOUT_MS,
+        scriptLines.join('\n') + '\n',
       );
     } catch {
       throw new AppError(500, 'Could not check your work, please try again');
     }
-    const verdicts = new Map<number, { flag: string; data?: string }>();
+    // A check gets one verdict: a second line for it fails it
+    const verdicts = new Map<number, { flag: string; data?: string } | 'twice'>();
     for (const line of raw.split('\n')) {
-      const m = line.match(/^(\d+) ([PFO])(?: (.*))?$/);
-      if (m) verdicts.set(Number(m[1]), { flag: m[2], data: m[3] });
+      const m = line.match(/^([0-9a-f]+) (\d+) ([PFO])(?: (.*))?$/);
+      if (!m || m[1] !== secret) continue;
+      const i = Number(m[2]);
+      verdicts.set(i, verdicts.has(i) ? 'twice' : { flag: m[3], data: m[4] });
     }
     for (const i of containerIndexes) {
       const check = checks[i];
       const verdict = verdicts.get(i);
       let passed = false;
-      if (verdict) {
+      if (verdict && verdict !== 'twice') {
         if (verdict.flag === 'P') passed = true;
         else if (verdict.flag === 'O' && check.kind === 'command_output') {
           const actual = Buffer.from(verdict.data ?? '', 'base64').toString('utf8');
