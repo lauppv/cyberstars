@@ -21,11 +21,3 @@ export function speakerOf(firstName: string): Speaker | null {
   if (firstName === 'You') return 'you';
   return GIT_TEAM.find((m) => m.name.split(' ')[0] === firstName)?.key ?? null;
 }
-
-export function initialsOf(teammate: TeammateKey): string {
-  const member = GIT_TEAM.find((m) => m.key === teammate)!;
-  return member.name
-    .split(' ')
-    .map((part) => part[0])
-    .join('');
-}

@@ -1,6 +1,9 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MarkdownRenderer } from './MarkdownRenderer';
+
+// A Git lesson's chat shows the signed-in student's avatar beside their messages
+vi.mock('../../context/AuthContext', () => ({ useAuth: () => ({ user: null }) }));
 
 describe('MarkdownRenderer', () => {
   it('renders an untagged multi-line fence as a block, not inline', () => {
