@@ -8,6 +8,9 @@
 // - A runtime's runner changed: every lesson of that language, EN only (the
 //   variants are EN, and a RO spec differs from its twin only in names).
 // - The judge engine shared by all three changed: every language.
+// - A terminal lesson's setup, checks, solution or variants changed: that
+//   lesson, EN and RO; the terminal's sessions, its judge or its image
+//   changed: every terminal lesson, EN only.
 // - Only this planner or its workflow changed: one lesson per language, so
 //   the job itself is exercised without paying for a whole run.
 //
@@ -19,13 +22,17 @@ import fs from 'fs';
 import { fileURLToPath } from 'url';
 import {
   MULTI_LANGUAGE_COURSE_KEYS,
+  TERMINAL_COURSE_KEYS,
   WEB_COURSE_KEYS,
   isMultiLanguage,
 } from '@cyberstars/shared/constants';
 import { contentDir } from '../src/services/paths.js';
-import { WEB_LANGUAGE, getRuntime } from '../src/runtimes/registry.js';
+import { LINUX_SANDBOX_IMAGE, WEB_LANGUAGE, getRuntime } from '../src/runtimes/registry.js';
 
-type Runtime = 'python' | 'c' | 'java' | typeof WEB_LANGUAGE;
+// The terminal's lessons, graded in its own sandbox rather than a language's
+const TERMINAL = 'linux';
+
+type Runtime = 'python' | 'c' | 'java' | typeof WEB_LANGUAGE | typeof TERMINAL;
 
 // A multi-language course counts once per language, as <course>/<language>.
 const multi = (runtime: Runtime) => MULTI_LANGUAGE_COURSE_KEYS.map((key) => `${key}/${runtime}`);
@@ -35,18 +42,28 @@ const COURSES: Record<Runtime, string[]> = {
   c: ['c', 'algo-c', ...multi('c')],
   java: ['java', 'algo-java', ...multi('java')],
   web: [...WEB_COURSE_KEYS],
+  [TERMINAL]: [...TERMINAL_COURSE_KEYS],
 };
 
-// The web judge's image is the app's own: the job builds it from here
+// The web judge's image and the terminal's are the app's own: the job builds
+// them from here
 const BUILT_IMAGES: Partial<Record<Runtime, string>> = {
   web: 'apps/api/src/runtimes/web-sandbox',
+  [TERMINAL]: 'apps/api/src/runtimes/linux-sandbox',
 };
 
 // Seconds check-tests takes per lesson on a CI runner, from the slowest shard
 // of a full run (web from 291 lessons in EN and RO, which cost about the same
-// as EN alone, since the variants are EN only). A plan is split into as many
+// as EN alone, since the variants are EN only; linux from a local run, about
+// 1.6 s a lesson for its solution and a fresh session, until a CI run says). A plan is split into as many
 // shards as keep each under SHARD_SECONDS: ~10 minutes, plus a minute of setup.
-export const SECONDS_PER_LESSON: Record<Runtime, number> = { python: 8, c: 6, java: 40, web: 11 };
+export const SECONDS_PER_LESSON: Record<Runtime, number> = {
+  python: 8,
+  c: 6,
+  java: 40,
+  web: 11,
+  [TERMINAL]: 3,
+};
 export const SHARD_SECONDS = 600;
 
 export const RUNTIME_FILES: Record<Runtime, string[]> = {
@@ -70,6 +87,12 @@ export const RUNTIME_FILES: Record<Runtime, string[]> = {
     'apps/api/src/runtimes/web-sandbox/Dockerfile',
     'packages/shared/webTests.ts',
     'packages/shared/webFiles.ts',
+  ],
+  [TERMINAL]: [
+    'apps/api/src/services/terminal-session.service.ts',
+    'apps/api/src/services/terminal-tests.service.ts',
+    'apps/api/src/runtimes/linux-sandbox/Dockerfile',
+    'packages/shared/terminal.ts',
   ],
 };
 
@@ -110,6 +133,10 @@ export const SELF_FILES = [
 // packages/content/variants/trees-graphs/c/trees/reject-no-struct.c -> trees-graphs/c/trees.
 const LESSON_FILE =
   /^packages\/content\/(lessons|algorithms)\/(python|c|java|web-dev)\/(?:ro\/)?([^/]+)-(?:tests\.json|solution\.md|harness\.md)$/;
+// packages/content/lessons/linux/ro/awk-setup.json -> linux/awk
+const TERMINAL_LESSON_FILE = new RegExp(
+  `^packages/content/lessons/(${TERMINAL_COURSE_KEYS.join('|')})/(?:ro/)?([^/]+)-(?:tests\\.json|solution\\.md|setup\\.json)$`,
+);
 const VARIANT_FILE = /^packages\/content\/variants\/([^/]+)\/([^/]+)\/[^/]+$/;
 const MULTI_LESSON_FILE =
   /^packages\/content\/(lessons|algorithms)\/([^/]+)\/(python|c|java)\/(?:ro\/)?([^/]+)-(?:tests\.json|solution\.md|harness\.md)$/;
@@ -133,6 +160,8 @@ function changedLesson(file: string): string | null {
   }
   const multiVariant = MULTI_VARIANT_FILE.exec(file);
   if (multiVariant && isMultiLanguage(multiVariant[1])) return multiVariant.slice(1).join('/');
+  const terminalLesson = TERMINAL_LESSON_FILE.exec(file);
+  if (terminalLesson) return `${terminalLesson[1]}/${terminalLesson[2]}`;
   const lesson = LESSON_FILE.exec(file);
   if (lesson) {
     const [, root, lang, slug] = lesson;
@@ -180,7 +209,7 @@ export function planChecks(changed: string[], all = false): Shard[] {
     const args = [...targets].sort().map(([lesson, lang]) => (lang ? `${lesson}:${lang}` : lesson));
     const perShard = Math.max(1, Math.floor(SHARD_SECONDS / SECONDS_PER_LESSON[runtime]));
     const count = Math.ceil(args.length / perShard);
-    const image = getRuntime(runtime)!.image;
+    const image = runtime === TERMINAL ? LINUX_SANDBOX_IMAGE : getRuntime(runtime)!.image;
     const build = BUILT_IMAGES[runtime];
     for (let i = 0; i < count; i++) {
       shards.push({

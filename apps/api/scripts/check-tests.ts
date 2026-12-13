@@ -14,6 +14,15 @@
 // concept the lesson teaches, not the reference's exact shape. English only:
 // a RO spec differs from its EN twin only in the identifiers.
 //
+// A terminal course (Linux) has no program to run: each lesson starts a real
+// terminal session from its setup, as a student's does, sends the commands of
+// its solution's bash block one by one, then runs the lesson's checks; it
+// passes only if every check and every requires rule passes and no forbids
+// rule matches. A fresh session, with no command typed, must fail them: a
+// lesson already done when it opens is a bug. Its variants are .sh files, one
+// command a line. In Romanian it is graded where it has its own ro/ setup or
+// tests, with the Romanian solution.
+//
 // A multi-language course is graded in each language, its target naming one
 // the way its folders do: trees-graphs/java/trees. Without a language, all
 // three; its variants sit in variants/<course>/<language>/<slug>/.
@@ -23,17 +32,35 @@
 //   npx tsx apps/api/scripts/check-tests.ts java --lang=ro              # only the RO specs
 //   npx tsx apps/api/scripts/check-tests.ts c:en python/string-reverse  # a language per target
 //   npx tsx apps/api/scripts/check-tests.ts trees-graphs/c/trees        # one lesson, in C
+//   npx tsx apps/api/scripts/check-tests.ts linux/awk                   # a terminal lesson
 import fs from 'fs';
 import path from 'path';
-import { CODE_LANGUAGES, WEB_COURSE_KEYS, isMultiLanguage } from '@cyberstars/shared/constants';
+import {
+  CODE_LANGUAGES,
+  TERMINAL_COURSE_KEYS,
+  WEB_COURSE_KEYS,
+  isMultiLanguage,
+} from '@cyberstars/shared/constants';
 import { webFailureText } from '@cyberstars/shared/webTests';
 import type { RunTestsResponse } from '@cyberstars/shared/tests';
+import type { TerminalTestResult } from '@cyberstars/shared/terminal';
 import { VARIANTS_DIR } from '@cyberstars/content/paths';
 import { contentDir } from '../src/services/paths.js';
 import { runLessonTests } from '../src/services/lesson-tests.service.js';
 import { sandbox } from '../src/services/sandbox.js';
+import {
+  createSession,
+  destroyAllSessions,
+  destroySession,
+  execCommand,
+} from '../src/services/terminal-session.service.js';
+import { runTerminalTests } from '../src/services/terminal-tests.service.js';
 
 const TESTS_SUFFIX = '-tests.json';
+const SETUP_SUFFIX = '-setup.json';
+
+const isTerminal = (courseKey: string) =>
+  (TERMINAL_COURSE_KEYS as readonly string[]).includes(courseKey);
 
 function solutionCode(dir: string, slug: string, courseKey: string): string {
   // A web lesson's solution is a whole site, a fenced block per file. Its
@@ -52,13 +79,124 @@ function solutionCode(dir: string, slug: string, courseKey: string): string {
   return fenced[1];
 }
 
-function slugsIn(dir: string): string[] {
+// The lessons a folder grades: those with tests there, and in a terminal
+// course's ro/ also those with only a setup there (their checks fall back to
+// the English ones)
+function slugsIn(dir: string, terminal = false): string[] {
   if (!fs.existsSync(dir)) return [];
-  return fs
-    .readdirSync(dir)
-    .filter((f) => f.endsWith(TESTS_SUFFIX))
-    .map((f) => f.slice(0, -TESTS_SUFFIX.length))
-    .sort();
+  const suffixes = terminal ? [TESTS_SUFFIX, SETUP_SUFFIX] : [TESTS_SUFFIX];
+  const slugs = new Set<string>();
+  for (const f of fs.readdirSync(dir)) {
+    const suffix = suffixes.find((s) => f.endsWith(s));
+    if (suffix) slugs.add(f.slice(0, -suffix.length));
+  }
+  return [...slugs].sort();
+}
+
+// The commands of a terminal lesson's solution or variant, one a line, the
+// empty ones dropped
+function commandLines(text: string): string[] {
+  return text.split('\n').filter((line) => line.trim() !== '');
+}
+
+// A terminal lesson's solution: its bash block, from ro/ when it has one there
+function solutionCommands(dir: string, slug: string): string[] {
+  const own = path.join(dir, `${slug}-solution.md`);
+  const file = fs.existsSync(own) ? own : path.join(path.dirname(dir), `${slug}-solution.md`);
+  const bash = fs.readFileSync(file, 'utf8').match(/```bash\n([\s\S]*?)```/);
+  if (!bash) throw new Error(`${file} has no bash block`);
+  return commandLines(bash[1]);
+}
+
+// Starts a session for the lesson as a student's starts, types the commands
+// into it one by one and runs the lesson's checks
+async function gradeTerminal(
+  courseKey: string,
+  slug: string,
+  commands: string[],
+  lang: string,
+): Promise<TerminalTestResult> {
+  const owner = `check:${courseKey}:${process.pid}`;
+  const { sessionId } = await createSession(courseKey, slug, owner, lang);
+  try {
+    for (const command of commands) await execCommand(sessionId, command, owner);
+    // Judged in the language the session started in
+    return await runTerminalTests(owner, sessionId, courseKey, slug);
+  } finally {
+    await destroySession(sessionId, owner);
+  }
+}
+
+// The checks and rules a terminal verdict failed, in the words of their keys
+function failedChecks(result: TerminalTestResult): string {
+  return result.checks
+    .filter((c) => !c.passed)
+    .map((c) => `${c.messageKey}${c.params ? ` ${JSON.stringify(c.params)}` : ''}`)
+    .join('; ');
+}
+
+// Grades a terminal lesson's solution, a fresh session and its variants, and
+// returns how many of them came out the wrong way
+async function checkTerminalLesson(
+  target: Target,
+  dir: string,
+  slug: string,
+  lang: string,
+  label: string,
+): Promise<number> {
+  const { courseKey } = target;
+  const started = Date.now();
+  let result: TerminalTestResult;
+  let fresh: TerminalTestResult;
+  try {
+    result = await gradeTerminal(courseKey, slug, solutionCommands(dir, slug), lang);
+    fresh = await gradeTerminal(courseKey, slug, [], lang);
+  } catch (err) {
+    console.log(`FAIL  ${label}  ${err instanceof Error ? err.message : String(err)}`);
+    return 1;
+  }
+  const secs = ((Date.now() - started) / 1000).toFixed(1);
+  if (result.status !== 'passed') {
+    console.log(`FAIL  ${label}  ${secs}s  the solution fails: ${failedChecks(result)}`);
+    return 1;
+  }
+  if (fresh.status === 'passed') {
+    console.log(`FAIL  ${label}  ${secs}s  passes before any command is typed`);
+    return 1;
+  }
+  console.log(`ok    ${label}  ${result.checks.length} checks  ${secs}s`);
+  if (lang !== 'en') return 0;
+
+  let wrong = 0;
+  for (const file of variantsOf(target, slug)) {
+    const name = path.basename(file);
+    const shouldPass = name.startsWith('accept-');
+    let variant: TerminalTestResult;
+    try {
+      variant = await gradeTerminal(
+        courseKey,
+        slug,
+        commandLines(fs.readFileSync(file, 'utf8')),
+        lang,
+      );
+    } catch (err) {
+      wrong++;
+      console.log(
+        `  FAIL  ${name}  run error: ${err instanceof Error ? err.message : String(err)}`,
+      );
+      continue;
+    }
+    const passed = variant.status === 'passed';
+    if (passed === shouldPass) {
+      console.log(`  ok    ${name}  ${passed ? 'passed' : `failed (${failedChecks(variant)})`}`);
+      continue;
+    }
+    wrong++;
+    console.log(
+      `  FAIL  ${name}  ${shouldPass ? `should pass, failed: ${failedChecks(variant)}` : 'should fail, but passed'}`,
+    );
+  }
+  return wrong;
 }
 
 interface Target {
@@ -168,12 +306,18 @@ async function main() {
     const { courseKey, language, onlySlug, targetLang } = target;
     const base = contentDir(courseKey, language);
     const onlyLang = targetLang ?? langArg;
+    const terminal = isTerminal(courseKey);
     for (const lang of onlyLang ? [onlyLang] : ['en', 'ro']) {
       const dir = lang === 'ro' ? path.join(base, 'ro') : base;
-      const slugs = onlySlug ? [onlySlug].filter((s) => slugsIn(dir).includes(s)) : slugsIn(dir);
+      const all = slugsIn(dir, terminal);
+      const slugs = onlySlug ? [onlySlug].filter((s) => all.includes(s)) : all;
       for (const slug of slugs) {
         const where = language ? `${courseKey}/${language}` : courseKey;
         const label = `${where}/${lang === 'ro' ? 'ro/' : ''}${slug}`;
+        if (terminal) {
+          failures += await checkTerminalLesson(target, dir, slug, lang, label);
+          continue;
+        }
         const started = Date.now();
         try {
           const result = await runLessonTests(
@@ -212,6 +356,7 @@ async function main() {
     }
   }
 
+  await destroyAllSessions();
   await sandbox.drainAll();
   if (failures) {
     console.error(`\n${failures} lesson(s) failed`);
