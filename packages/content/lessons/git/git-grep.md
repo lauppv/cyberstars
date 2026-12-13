@@ -2,8 +2,8 @@
 Diego: I want to rename the dark class to night. Which files use dark at all?
 ```
 
-**git grep** searches the files Git tracks for a text, like `grep -r` does, but faster
-and without wandering into `.git` or files Git ignores.
+**git grep** searches for a text in the files Git tracks. It is like `grep -r` from the
+Linux course, but faster, and it never wanders into `.git` or into files Git ignores.
 
 ```bash
 git grep -n dark
@@ -14,10 +14,11 @@ index.html:7:<body class="dark">
 style.css:14:body.dark {
 ```
 
-`-n` adds each line's number. `-l` lists only the files, and `-i` ignores case. It
-reads your files as they are now, saved or not.
+Each line gives the file, the line number and the line itself. `-n` adds the line
+numbers, `-l` lists only the names of the files, and `-i` ignores capital letters. It
+searches your files as they are now, whether they are in a commit or not.
 
-It can search an older commit too: give it after the text.
+It can search an older commit too: give the commit after the text.
 
 ```bash
 git grep -n footer HEAD~5

@@ -2,12 +2,12 @@
 Maya: Diego a șters contact.html săptămâna trecută, dar încă avem nevoie de el! Poți să-l aduci înapoi, exact cum l-a scris Oliver, și să-i faci commit?
 ```
 
-Un fișier șters într-un commit dispare din folder și din commit-urile de după, dar
-toate commit-urile mai vechi îl au încă. Ca să-l aduci înapoi, îți trebuie ultimul
-commit care îl avea: cel **dinaintea** ștergerii.
+Un fișier șters într-un commit dispare din folderul tău și din commit-urile de după. Dar
+fiecare commit mai vechi îl are încă. Ca să-l aduci înapoi, ai nevoie de ultimul commit
+care încă îl avea: cel chiar **de dinaintea** ștergerii.
 
-Întâi găsești ștergerea. `git log` cu calea fișierului listează commit-urile care l-au
-schimbat, cu ștergerea prima:
+Întâi găsește ștergerea. `git log` cu calea fișierului arată commit-urile care l-au
+schimbat, ștergerea prima:
 
 ```bash
 git log --oneline -- contact.html
@@ -18,15 +18,16 @@ git log --oneline -- contact.html
 9c25c1a Add the contact page
 ```
 
-`--diff-filter=D` listează doar commit-urile care l-au șters, util când fișierul s-a
-schimbat de multe ori. Apoi iei fișierul din commit-ul dinainte, cu `~1`, cum ai făcut
-cu `git restore --source`:
+Când fișierul s-a schimbat de multe ori, `--diff-filter=D` arată doar commit-urile care
+l-au șters (`D` de la „deleted”). Apoi ia fișierul din commit-ul de dinaintea ștergerii,
+cu `~1`, cum ai făcut cu `git restore --source`:
 
 ```bash
 git restore --source=7d670a0~1 contact.html
 ```
 
-Fișierul revine în folderul tău, ca un fișier nou căruia îi dai `git add` și commit.
+Citește-l așa: „adu înapoi `contact.html` cum era cu un commit înainte de `7d670a0`”.
+Fișierul revine în folderul tău ca fișier nou, gata pentru `git add` și commit.
 
 ---
 

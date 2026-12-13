@@ -2,7 +2,7 @@
 Diego: Am pus linkuri în footer, pe branch-ul meu new-footer. Poți să te uiți înainte să-i fac merge?
 ```
 
-Ca să lucrezi pe un branch sau doar să te uiți la el, **treci** pe el (switch):
+Ca să lucrezi pe un branch, sau doar ca să te uiți la el, **treci** pe el (switch):
 
 ```bash
 git switch search
@@ -12,13 +12,14 @@ git switch search
 Switched to branch 'search'
 ```
 
-HEAD se mută pe branch-ul ăla, iar Git schimbă fișierele din folderul tău ca să fie ca
-în cel mai nou commit al lui. Un fișier pe care branch-ul l-a schimbat arată acum cum
-îl are branch-ul. Treci înapoi și arată cum îl are `main`.
+Se întâmplă două lucruri. HEAD se mută pe branch-ul acela: în panou, `HEAD →` sare la
+eticheta `search`. Iar Git schimbă fișierele din folderul tău ca să se potrivească cu
+cel mai nou commit al branch-ului. Un fișier pe care branch-ul l-a schimbat arată acum
+cum îl are branch-ul. Treci înapoi și arată din nou cum îl are `main`. E ca un singur
+birou pe care Git îți schimbă hârtiile.
 
-De asta Git îți cere să faci commit sau să pui deoparte schimbările înainte să treci pe
-alt branch: ar putea fi suprascrise. Cu un `git status` curat, poți trece oricând fără
-grijă.
+De aceea Git îți cere să pui în commit, sau deoparte, schimbările înainte să treci pe alt
+branch: ar putea fi suprascrise. Cu un `git status` curat, trecerea e mereu sigură.
 
 ```repo
 {
@@ -86,9 +87,9 @@ grijă.
 }
 ```
 
-În ghidurile mai vechi o să vezi și `git checkout search`. Face același lucru, dar
-`checkout` face și multe alte lucruri. `git switch` face doar asta, așa că e mai greu
-să greșești.
+În ghidurile mai vechi vei vedea `git checkout search`. Face același lucru, dar
+`checkout` face și multe alte lucruri. `git switch` face doar asta, așa că e mai greu să
+greșești.
 
 ---
 

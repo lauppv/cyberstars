@@ -2,9 +2,10 @@
 Maya: Your quiz branch works, but "js" and "remove console.log oops" don't belong in main's history. Bring the quiz into main as one clean commit, "Add the daily quiz".
 ```
 
-A merge brings in every commit of a branch, good messages and bad. **git merge
---squash** brings in the branch's **changes** only: it stages everything the branch
-changed, and lets you commit it as one new commit.
+A merge brings in every commit of a branch, the ones with good messages and the ones
+with bad messages. Sometimes you'd rather have the branch's work arrive as one tidy
+commit. **git merge --squash** does that. To squash means to press things flat: it takes
+everything the branch changed, stages it, and lets you commit it as one new commit.
 
 ```bash
 git merge --squash quiz
@@ -126,9 +127,11 @@ git commit -m "Add the daily quiz"
 }
 ```
 
-Many teams merge this way: one feature, one commit on `main`. The price is that Git no
-longer sees the branch as merged, so `git branch -d quiz` refuses and you delete it with
-`-D` once you are sure.
+Many teams merge this way: one feature, one commit on `main`. There is a price, though.
+Git no longer sees the branch as merged, because none of its own commits are on `main`.
+So when you later delete the branch with `git branch -d quiz`, Git refuses, to protect
+work it thinks is unmerged. Once you are sure, `-D` deletes it anyway. You'll learn more
+about deleting branches in the next lesson.
 
 ---
 

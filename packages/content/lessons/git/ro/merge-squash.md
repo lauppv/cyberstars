@@ -2,9 +2,10 @@
 Maya: Branch-ul tău quiz funcționează, dar "js" și "remove console.log oops" n-au ce căuta în istoricul lui main. Adu quiz-ul în main ca un singur commit curat, "Add the daily quiz".
 ```
 
-Un merge aduce toate commit-urile unui branch, cu mesaje bune și proaste. **git merge
---squash** aduce doar **schimbările** branch-ului: pune în staging tot ce a schimbat
-branch-ul și te lasă să le faci commit ca un singur commit nou.
+Un merge aduce fiecare commit al unui branch, și pe cele cu mesaje bune, și pe cele cu
+mesaje proaste. Uneori ai prefera ca munca branch-ului să sosească într-un singur commit
+ordonat. **git merge --squash** face asta. „Squash” înseamnă a turti: ia tot ce a
+schimbat branch-ul, pune în staging și te lasă să faci din asta un singur commit nou.
 
 ```bash
 git merge --squash quiz
@@ -126,9 +127,11 @@ git commit -m "Add the daily quiz"
 }
 ```
 
-Multe echipe fac merge așa: un feature, un commit pe `main`. Prețul e că Git nu mai
-vede branch-ul ca unit, așa că `git branch -d quiz` refuză și îl ștergi cu `-D` după ce
-ești sigur.
+Multe echipe fac merge așa: o funcție nouă, un commit pe `main`. Există totuși un preț.
+Git nu mai vede branch-ul ca unit, pentru că niciunul dintre commit-urile lui nu e pe
+`main`. Așa că atunci când ștergi mai târziu branch-ul cu `git branch -d quiz`, Git
+refuză, ca să protejeze munca pe care o crede neunită. Când ești sigur, `-D` îl șterge
+oricum. Afli mai multe despre ștergerea branch-urilor în lecția următoare.
 
 ---
 

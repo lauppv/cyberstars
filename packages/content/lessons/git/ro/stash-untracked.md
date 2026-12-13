@@ -4,26 +4,26 @@ You: Sunt la jumătatea paginii de căutare, iar culorile aurii din style.css...
 Maya: Pune totul în stash. Și search.html cel nou, altfel o să-ți stea în cale.
 ```
 
-`git stash` simplu ia schimbările din fișierele **urmărite**. Un fișier nou, pe care
-Git încă nu-l urmărește, rămâne în folder: îți stă în cale și ar putea să se strecoare
-în următorul commit.
+Un simplu `git stash` ia doar schimbările din fișierele **urmărite**, cele pe care Git
+le cunoaște deja. Un fișier nou, pe care Git nu-l urmărește încă, rămâne în folder.
+Acolo îți stă în cale și ar putea intra din greșeală în următorul commit.
 
-`-u` (de la „untracked”, neurmărit) pune în stash și fișierele noi:
+`-u` („untracked”, neurmărit) pune deoparte și fișierele noi:
 
 ```bash
 git stash -u
 ```
 
-Acum folderul e cu adevărat curat, ca în ultimul commit, iar `git stash pop` aduce
-înapoi tot, inclusiv fișierele noi, care rămân neurmărite.
+Acum folderul e curat cu adevărat, exact ca în ultimul commit. Iar `git stash pop` aduce
+totul înapoi, inclusiv fișierele noi, tot neurmărite.
 
-| Comandă        | Pune în stash                             |
-| -------------- | ----------------------------------------- |
-| `git stash`    | schimbările din fișierele urmărite        |
-| `git stash -u` | pe acestea și fișierele noi               |
-| `git stash -a` | pe acestea și chiar și fișierele ignorate |
+| Comandă        | Pune deoparte                          |
+| -------------- | -------------------------------------- |
+| `git stash`    | schimbările din fișierele urmărite     |
+| `git stash -u` | pe acelea, plus fișierele noi          |
+| `git stash -a` | pe acelea, plus chiar și cele ignorate |
 
-`git stash -u -m "search page"` îi dă și un nume, cum ai învățat.
+Îi poți da și un nume, cum ai învățat: `git stash -u -m "search page"`.
 
 ---
 

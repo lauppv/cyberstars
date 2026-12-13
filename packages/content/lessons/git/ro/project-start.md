@@ -3,15 +3,15 @@ Maya: Ai învățat toată trusa de unelte, așa că iată primul tău feature a
 Maya: Am dat push la plan azi-dimineață, în docs/streak.md. Pornește din cel mai nou main, pe un branch al tău, streak. În lecțiile următoare îl construiești, ții pasul cu echipa și îl lansezi.
 ```
 
-Fiecare proiect din partea asta e o singură bucată de muncă, de la prima comandă până
-la capăt, așa cum lucrează echipa de fapt. Într-un proiect, fiecare lecție începe de
-unde s-a terminat cea dinainte. Primul e un feature, de la un branch gol până la
-release.
+Bine ai venit în ultima parte. Fiecare proiect de aici e o bucată de muncă adevărată, de
+la prima comandă până la final, cum lucrează cu adevărat echipa. Într-un proiect,
+fiecare lecție începe de unde s-a terminat cea dinainte. Primul proiect e o funcție
+nouă, de la un branch gol până la lansare.
 
-Orice muncă nouă începe la fel:
+Orice bucată nouă de muncă începe la fel:
 
-1. iei de pe server cel mai nou `main`, ca să construiești pe ce are echipa azi;
-2. faci un branch pentru munca asta, cu numele ei.
+1. iei cel mai nou `main` de pe server, ca să construiești pe ce are echipa azi;
+2. faci un branch pentru muncă, numit după ea.
 
 ```bash
 git switch main
@@ -19,12 +19,12 @@ git pull
 git switch -c search
 ```
 
-Dacă pornești dintr-un `main` vechi, mai târziu ai mai mult de recuperat și mai multe
-conflicte. Dacă pornești chiar pe `main`, munca ta făcută pe jumătate îi încurcă pe
-toți.
+De ce ambii pași? Dacă pornești dintr-un `main` vechi, ai mai mult de recuperat mai
+târziu și mai multe conflicte. Dacă pornești chiar pe `main`, munca ta pe jumătate le
+stă tuturor în cale.
 
-Dacă nu ești sigur unde ești, `git status` și `git log --oneline -3` îți spun: branch-ul
-și cât de departe e de `origin/main`.
+Nu știi sigur unde ești? `git status` și `git log --oneline -3` îți spun: branch-ul pe
+care ești și cât de departe e de `origin/main`.
 
 ---
 

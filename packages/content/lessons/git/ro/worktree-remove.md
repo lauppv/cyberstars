@@ -2,21 +2,21 @@
 Maya: Mersi pentru hotfix! Acum poți închide al doilea folder, și-a făcut treaba.
 ```
 
-Când munca dintr-un worktree e în commit-uri, șterge-l:
+Când munca dintr-un worktree e în commit-uri, scoate worktree-ul:
 
 ```bash
 git worktree remove ../hotfix
 ```
 
-Comanda șterge folderul și notița lui Git despre el. Commit-urile rămân, bineînțeles:
-sunt în repository, nu în folder. Git refuză când folderul are schimbări fără commit;
-`--force` îl șterge oricum, cu schimbări cu tot.
+Șterge folderul și notița lui Git despre el. Commit-urile rămân, desigur: sunt în
+repository, nu în folder. Git refuză când folderul are schimbări care nu sunt în commit,
+așa că nu se pierde nimic din greșeală. `--force` îl scoate oricum, cu schimbări cu tot.
 
-Nu șterge doar folderul cu `rm -r`: Git ar crede în continuare că worktree-ul există
-și ar ține `main` „deschis” acolo. Dacă se întâmplă, `git worktree prune` curăță
-notițele despre folderele care nu mai există.
+Nu șterge pur și simplu folderul cu `rm -r`: Git ar crede în continuare că worktree-ul
+există și ar ține `main` „ocupat” de el. Dacă se întâmplă, `git worktree prune` curăță
+notițele folderelor care nu mai există.
 
-`git worktree list` îți arată ce a rămas.
+`git worktree list` arată ce a rămas.
 
 ---
 

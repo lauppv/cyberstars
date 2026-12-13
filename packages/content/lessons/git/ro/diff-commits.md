@@ -2,20 +2,20 @@
 Lukas: Și ce fișiere o să schimbe următorul deploy? Doar numele, ca să știu ce să verific.
 ```
 
-`git diff` compară și două commit-uri: schimbările pe care le arată sunt ce trebuie
-făcut ca să ajungi de la primul la al doilea.
+`git diff` poate compara și două commit-uri. Arată ce s-a schimbat pe drumul de la
+primul la al doilea:
 
 ```bash
 git diff HEAD~3 HEAD
 ```
 
-La o schimbare mare, rândurile sunt prea multe ca să le citești. Două opțiuni le
-rezumă:
+La o schimbare mare sunt prea multe rânduri de citit. Două opțiuni dau în schimb un
+rezumat scurt:
 
-| Opțiune       | Arată                                                        |
-| ------------- | ------------------------------------------------------------ |
-| `--stat`      | fiecare fișier, cu câte rânduri a câștigat și câte a pierdut |
-| `--name-only` | doar numele fișierelor care s-au schimbat                    |
+| Opțiune       | Arată                                                   |
+| ------------- | ------------------------------------------------------- |
+| `--stat`      | fiecare fișier, cu câte rânduri a câștigat și a pierdut |
+| `--name-only` | doar numele fișierelor care s-au schimbat               |
 
 ```bash
 git diff --stat HEAD~2 HEAD
@@ -28,7 +28,11 @@ git diff --stat HEAD~2 HEAD
  3 files changed, 7 insertions(+), 1 deletion(-)
 ```
 
-Adaugă o cale ca să compari doar unele fișiere: `git diff HEAD~3 HEAD -- style.css`.
+Numărul de după fiecare fișier spune câte dintre rândurile lui s-au schimbat, iar
+semnele `+` și `-` arată câte dintre ele au fost adăugate și câte șterse:
+`index.html | 2 +-` înseamnă un rând adăugat și unul șters. Ultimul rând adună totul.
+
+Adaugă o cale ca să compari doar anumite fișiere: `git diff HEAD~3 HEAD -- style.css`.
 
 ---
 

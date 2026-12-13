@@ -2,8 +2,9 @@
 Lukas: Someone put our server's login, deploy@cyberstars.example, somewhere in the code. I don't know which file. Who added it, and when?
 ```
 
-`--grep` searches the messages. To search the **changes** themselves, use `-S`: it
-keeps the commits that added or removed the text you give, in any file.
+`--grep` searches the messages. But what if the message doesn't mention what you are
+looking for? Then search the **changes** themselves, with `-S`. It keeps the commits
+that added or removed the text you give, in any file:
 
 ```bash
 git log -S "Learn to code"
@@ -17,11 +18,15 @@ Date:   Mon Mar 2 11:15:00 2026 +0000
     Start the CyberStars site
 ```
 
-People call it the **pickaxe**: it digs through every change ever made. It answers
-questions like "when did this line appear?" or "when did this function disappear?",
-even when you don't know where to look.
+Here Git found the commit where "Learn to code" first appeared: Maya's very first
+commit.
 
-Add `-p` to see each commit's changes too, and so the line itself.
+People call `-S` the **pickaxe**, after the tool miners dig with: it digs through every
+change ever made. It answers questions like "when did this line appear?" or "when did
+this function disappear?", even when you don't know which file to look in.
+
+Add `-p` to see each commit's changes too, with their `-` and `+` lines, so you see the
+line itself. The `p` is for "patch", another word for a change.
 
 ---
 

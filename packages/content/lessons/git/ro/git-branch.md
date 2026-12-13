@@ -2,20 +2,23 @@
 Camille: Vreau să încerc un dark mode pentru site, dar o să dureze o săptămână, iar main trebuie să meargă în continuare. Poți face un branch numit dark-mode pentru asta?
 ```
 
-Până acum fiecare commit a mers pe o singură linie, `main`. O echipă adevărată lucrează
-la multe lucruri deodată: o pagină nouă, o reparație de bug, un experiment. Fiecare
-primește linia lui, un **branch**, ca să nu se încurce între ele.
+Până acum, fiecare commit a mers pe o singură linie, `main`. Dar o echipă adevărată
+lucrează la mai multe lucruri deodată: o pagină nouă, o reparație, un experiment. Dacă
+toate ar merge pe `main`, un experiment pe jumătate ar încurca o reparație urgentă. Așa
+că fiecare bucată de muncă primește propria linie de istoric, un **branch** (ramură), ca
+ramurile unui copac care cresc din același trunchi.
 
-Un branch e doar un nume pus pe un commit. Și `main` e un branch. Faci unul pe loc și
-nu costă nimic: Git doar scrie o etichetă nouă.
+Știi deja din lecția despre `.git` ce e de fapt un branch: doar un nume care stă pe un
+commit. Și `main` e un branch. De aceea să faci unul e instantaneu și nu costă nimic: Git
+doar scrie o etichetă nouă.
 
 ```bash
 git branch search
 ```
 
-Asta face un branch numit `search` pe commit-ul pe care ești. Tu rămâi unde erai. Ca să
-vezi lista de branch-uri, rulează `git branch` fără niciun nume: cel pe care ești are
-un `*` în față.
+Asta face un branch numit `search` pe commit-ul pe care ești. Rămâi unde erai: face doar
+eticheta. Ca să vezi lista branch-urilor, rulează `git branch` fără niciun nume. Cel pe
+care ești are un `*` în față:
 
 ```bash
 git branch
@@ -25,6 +28,8 @@ git branch
 * main
   search
 ```
+
+În panou, eticheta nouă apare lângă `main`, pe același punct.
 
 ```repo
 {
@@ -77,8 +82,8 @@ git branch
 }
 ```
 
-Numele de branch-uri sunt scurte și spun ce muncă e acolo: `search`, `fix-login`,
-`new-footer`. Folosește cratime, fără spații.
+Numele de branch-uri sunt scurte și spun ce muncă e: `search`, `fix-login`,
+`new-footer`. Pune cratime între cuvinte, niciodată spații.
 
 ---
 

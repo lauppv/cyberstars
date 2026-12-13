@@ -5,22 +5,22 @@ Lukas: Scuze, eu sunt de vină: marți am făcut din greșeală commit la server
 Maya: Și folderul tău tmp cu experimente poate să dispară. Logurile însă nu: Lukas le citește.
 ```
 
-Iată trusa de unelte din partea asta:
+Acum ai o trusă întreagă de unelte pentru anulat. Iat-o:
 
-| Comanda                                | Anulează                                        |
-| -------------------------------------- | ----------------------------------------------- |
-| `git restore <file>`                   | schimbările tale dintr-un fișier, nu în staging |
-| `git restore --staged <file>`          | un fișier din zona de staging                   |
-| `git restore --source <commit> <file>` | un fișier, înapoi la orice commit               |
-| `git rm --cached <file>`               | urmărirea, păstrând fișierul                    |
-| `git clean -n` / `-fd`                 | listează / șterge fișierele neurmărite          |
-| `git revert <commit>`                  | un commit comun, cu un commit nou               |
-| `git reset --soft <commit>`            | commit-urile tale, păstrându-le schimbările     |
-| `git reset --hard <commit>`            | commit-urile tale și orice schimbare            |
+| Comandă                                | Anulează                                             |
+| -------------------------------------- | ---------------------------------------------------- |
+| `git restore <file>`                   | schimbările tale dintr-un fișier, nu în staging      |
+| `git restore --staged <file>`          | un fișier din zona de staging                        |
+| `git restore --source <commit> <file>` | un fișier, înapoi la orice commit                    |
+| `git rm --cached <file>`               | urmărirea, păstrând fișierul                         |
+| `git clean -n` / `-fd`                 | arată / șterge fișierele pe care Git nu le urmărește |
+| `git revert <commit>`                  | un commit împărțit, cu un commit nou                 |
+| `git reset --soft <commit>`            | commit-urile tale, păstrându-le schimbările          |
+| `git reset --hard <commit>`            | commit-urile tale și orice schimbare                 |
 
-Iar `.gitignore` ține fișierele departe de ochii lui Git. Întrebarea-cheie e mereu: l-ai
-împărțit deja cu echipa? Dacă da, adaugi un commit care repară. Dacă e doar al tău, îl
-poți rescrie.
+Iar `.gitignore` ține fișierele departe de ochii lui Git. O singură întrebare decide
+mare parte din asta: **echipa îl are deja?** Dacă da, adaugă un commit care repară. Dacă
+e doar al tău, îl poți rescrie.
 
 ---
 

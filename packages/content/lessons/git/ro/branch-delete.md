@@ -2,8 +2,8 @@
 Lukas: Avem prea multe branch-uri vechi. Le poți șterge pe cele cărora li s-a făcut deja merge în main? Experimentul lui Diego nu e unit, pe ăla lasă-l.
 ```
 
-După ce faci merge la un branch, commit-urile lui fac parte din `main`. Numele
-branch-ului nu mai trebuie, iar numele vechi doar încurcă. Îl ștergi cu `-d`:
+Odată ce un branch e unit, commit-urile lui fac parte din `main`. Numele branch-ului nu
+mai e necesar, iar numele vechi doar lungesc lista. Șterge un branch cu `-d`:
 
 ```bash
 git branch -d search
@@ -11,20 +11,15 @@ git branch -d search
 
 Pleacă doar eticheta. Commit-urile rămân, pentru că le are `main`.
 
-`-d` e prudent: refuză să șteargă un branch care are commit-uri pe care nu le are
-niciun alt branch, pentru că acele commit-uri s-ar pierde:
+`-d` e atent: refuză să șteargă un branch ale cărui commit-uri nu le are niciun alt
+branch, pentru că acele commit-uri s-ar pierde:
 
 ```text
 error: The branch 'search' is not fully merged.
 ```
 
-`-D`, cu D mare, îl șterge oricum. Folosește-l doar când chiar vrei să arunci munca.
-
-Ca să vezi ce branch-uri sunt unite în cel pe care ești, întreabă:
-
-```bash
-git branch --merged
-```
+Așa că `-d` e sigur de încercat: pe un branch unit șterge, pe unul neunit spune nu. `-D`,
+cu D mare, șterge branch-ul oricum. Folosește-l doar când chiar vrei să arunci munca.
 
 Nu poți șterge branch-ul pe care ești. Treci întâi pe altul.
 

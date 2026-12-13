@@ -3,23 +3,25 @@ Oliver: Your branch is called serch-page. With a typo, it'll haunt us forever in
 ```
 
 A branch's name is only a label on a commit, so renaming it changes nothing in the
-history. **git branch -m** ("move") renames the branch you are on:
+history. **git branch -m** renames the branch you are on. The `m` is for "move", like
+moving a file to a new name:
 
 ```bash
 git branch -m new-name
 ```
 
-Or any other branch, by giving the old name first:
+To rename another branch, give its old name first:
 
 ```bash
 git branch -m old-name new-name
 ```
 
-Your commits stay where they were, and you stay on the branch under its new name.
+Your commits stay where they were, and you stay on the branch, under its new name.
 
-A branch that is already on the server is another story: renaming it on your computer
-doesn't rename it there. Pick good names before you share them: short, lowercase,
-words joined by `-`, saying what the work is (`search-page`, `fix-footer-link`).
+Once a branch is shared with the team, renaming it is harder: your rename doesn't
+change the team's copy. (You'll learn how branches are shared in the next part.) So pick
+good names from the start: short, lowercase, words joined by `-`, saying what the work
+is, like `search-page` or `fix-footer-link`.
 
 ---
 

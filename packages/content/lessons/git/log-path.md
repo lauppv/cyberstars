@@ -2,18 +2,20 @@
 Camille: The page style has changed a lot since March. Which commits touched style.css? Only those.
 ```
 
-Give `git log` a path after `--`, and it keeps only the commits that changed that file
-or folder:
+To see the history of just one file or folder, give its path to `git log`, after `--`:
 
 ```bash
 git log --oneline -- lessons
 ```
 
-The `--` means "what follows are paths, not branches or options". Git can often guess
-without it, but with it the command always reads the same.
+Now Git keeps only the commits that changed something inside `lessons`.
+
+What is the `--` for? It means "everything after this is a path, not an option or the
+name of a branch". Most of the time Git could guess without it, but with `--` the
+command always means the same thing, even when a file has the same name as a branch.
 
 Several paths work too: `git log -- index.html style.css`. And the other options mix
-in: `git log --author=Diego -- index.html` is Diego's commits to the home page.
+in: `git log --author=Diego -- index.html` shows Diego's commits to the home page.
 
 ---
 

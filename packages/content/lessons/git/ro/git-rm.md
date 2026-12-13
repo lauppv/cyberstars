@@ -2,25 +2,28 @@
 Oliver: Clasamentul vine acum din baza de date, așa că leaderboard.txt nu mai folosește la nimic. Te rog șterge-l din repository, într-un commit separat.
 ```
 
-Să ștergi un fișier urmărit e o schimbare ca oricare alta: trebuie să-i faci commit,
-altfel fișierul rămâne în repository. **git rm** șterge fișierul și pune ștergerea
-în staging, într-un singur pas:
+Să ștergi un fișier pe care Git îl urmărește e o schimbare ca oricare alta: trebuie să
+intre într-un commit. Dacă nu intră, fișierul dispare din folderul tău, dar rămâne în
+proiect pentru toți ceilalți. **git rm** șterge fișierul și pune ștergerea în staging,
+dintr-un singur pas. „rm” vine de la „remove” (a scoate).
 
 ```bash
 git rm old-page.html
 git commit -m "Remove the old page"
 ```
 
-Dacă îl ștergi în alt fel (`rm`, un manager de fișiere), `git status` îl arată ca
-`deleted:`, dar nu în staging. Atunci `git add old-page.html` (da, `add`, pentru un
-fișier care nu mai există) sau `git rm old-page.html` pune ștergerea în staging.
+Dacă ștergi fișierul altfel, cu `rm` sau dintr-un manager de fișiere, `git status` îl
+arată ca `deleted:`, dar nu în staging. În panou e un `D` la Modificate. Poți totuși să
+pui ștergerea în staging, cu `git rm old-page.html` sau cu `git add old-page.html`. Da,
+`add`, pentru un fișier care nu mai există: pui în cutie schimbarea „fișierul ăsta a
+fost șters”.
 
-Fișierul dispare din folder și din commit-urile următoare, niciodată din istoric:
-`git show` pe un commit mai vechi încă îl are și l-ai putea aduce înapoi, cum arată
-o parte de mai târziu.
+A dispărut fișierul și din istoric? Nu. Dispare din folderul tău și din commit-urile
+care vin după. Commit-urile mai vechi îl au încă: `git show` pe unul dintre ele îl
+găsește, iar o parte de mai târziu arată cum îl aduci înapoi. Git nu uită.
 
-`git rm --cached` e altă unealtă: nu mai urmărește un fișier, dar îl păstrează în
-folder. Și ea vine mai târziu.
+`git rm --cached` e altceva: nu mai urmărește un fișier, dar îl păstrează în folderul
+tău. Vine mai târziu în curs.
 
 ---
 

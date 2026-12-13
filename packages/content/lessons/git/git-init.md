@@ -2,7 +2,9 @@ Camille is building a small daily quiz for the site. She made its files in a fol
 called `quiz`, but Git does not look after that folder yet. She asks you to set it
 up.
 
-A folder becomes a repository with **git init**. Run it inside the folder:
+A folder on your computer is just a folder. Git doesn't watch it until you ask. To turn
+a folder into a repository, you use **git init**. "Init" is short for initialize: to
+set something up so it can start. Run it inside the folder:
 
 ```bash
 cd quiz
@@ -13,23 +15,27 @@ git init
 Initialized empty Git repository in /home/student/quiz/.git/
 ```
 
-Git made a hidden folder, `.git`, inside `quiz`. That is where Git keeps the whole
-history of this repository: every commit, every branch, every setting. Your own
-files stay where they were. Never change `.git` by hand. Git's commands do that for
-you.
+What happened? Git made a new folder inside `quiz`, called `.git`. Its name starts with
+a dot, so it is hidden: a plain `ls` doesn't show it, but `ls -a` does. This hidden
+folder is where Git keeps everything: every commit, every setting, the whole history of
+the project. Your own files stay exactly where they were.
 
-"Empty" means there are no commits yet. `git init` does not save your files. It only
-starts watching the folder. You make the first commit a few lessons from now.
+Never change anything inside `.git` by hand. Git's commands do that for you, safely.
+You'll have a look inside it a few lessons from now.
+
+Git says the repository is "empty". That means it has no commits yet. `git init`
+doesn't save your files. It only starts watching the folder. Your first commit comes a
+few lessons from now.
 
 ### One repository per project
 
-Run `git init` in the project's own folder, not in a folder above it. Run in your
-home folder, it would make one repository of everything there, every project mixed
-together. If that happens by mistake, delete the `.git` folder it made, and nothing
-else is lost.
+Run `git init` in the project's own folder, never in a folder above it. If you ran it
+in your home folder, for example, Git would watch everything in there as one big
+project, all your projects mixed together. If that ever happens by mistake, don't
+panic: delete the `.git` folder it made, and nothing else is lost.
 
-`git init quiz` does the same as `cd quiz` and then `git init`: it takes the folder
-as its argument.
+A shortcut: `git init quiz` does the same as `cd quiz` and then `git init`. You give it
+the folder's name, and it sets up that folder, without moving you into it.
 
 ---
 

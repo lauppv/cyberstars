@@ -1,26 +1,34 @@
-Mâine îți faci primul commit. Înainte de asta, Git trebuie să știe cine ești. Fiecare
-commit poartă numele și emailul autorului, ca echipa să vadă cine ce a făcut și pe
-cine să întrebe despre asta.
+Mâine îți faci primul commit. Înainte de asta, Git trebuie să știe cine ești. De ce?
+Pentru că fiecare commit poartă numele și emailul persoanei care l-a făcut. Așa ai
+văzut, în lecția trecută, că Diego a adăugat subsolul. Iar când cineva are o întrebare
+despre o schimbare, știe pe cine să întrebe.
 
-I-o spui lui Git o singură dată, cu **git config**:
+I-o spui lui Git o singură dată, cu **git config**. „Config” vine de la configurare:
+setările.
 
 ```bash
 git config --global user.name "Ada Lovelace"
 git config --global user.email ada@example.com
 ```
 
-- `user.name` e numele pe care colegii îl văd în istoric.
-- `user.email` e emailul de lângă el. Pe un site ca GitHub, leagă commit-urile tale
-  de contul tău.
-- `--global` înseamnă „pentru toate repo-urile de pe calculatorul ăsta”. Fără el,
-  setarea rămâne doar în repo-ul în care ești.
+Hai să luăm fiecare parte:
 
-Ghilimelele trebuie puse pentru că numele are un spațiu. Fără ele, terminalul ar lua
-`Lovelace` drept un cuvânt separat.
+- `user.name` e numele unei setări: numele pe care colegii tăi îl văd în istoric. Aici
+  primește valoarea `Ada Lovelace`;
+- `user.email` e emailul afișat lângă numele tău. Pe un site ca GitHub, unde multe
+  echipe își țin proiectele, îți leagă și commit-urile de contul tău de acolo;
+- `--global` înseamnă „pentru fiecare repository de pe calculatorul ăsta”. O setezi o
+  dată și o folosesc toate proiectele. Fără `--global`, setarea ar merge doar în
+  repository-ul în care ești acum.
 
-### Îl întrebi pe Git ce știe
+De ce ghilimelele în jurul numelui? Pentru că are un spațiu în el. Fără ghilimele,
+terminalul ar crede că `Lovelace` e un cuvânt separat. Emailul n-are spații, așa că nu
+are nevoie de ghilimele.
 
-Dă-i lui `git config` doar numele unei setări și îți afișează valoarea:
+### Întrebi Git ce știe
+
+Ca să verifici o setare, dă-i lui `git config` doar numele ei, fără valoare. Git
+afișează ce are:
 
 ```bash
 git config --global user.name
@@ -30,11 +38,12 @@ git config --global user.name
 Ada Lovelace
 ```
 
-Dacă nu afișează nimic, setarea nu există încă.
+Dacă nu afișează nimic, setarea aceea nu există încă.
 
-Git ține setările astea într-un fișier din folderul tău de acasă, `.gitconfig`. Îl
-poți citi cu `cat ~/.gitconfig`, dar schimbă-l cu `git config`, ca o greșeală de
-tastare să nu-l strice.
+Git scrie setările astea într-un fișier din folderul tău personal, numit `.gitconfig`.
+Punctul de la început îl face fișier ascuns. Poți să te uiți în el cu
+`cat ~/.gitconfig`, dar schimbă-l mereu cu `git config`: așa o greșeală de scriere nu
+poate strica fișierul.
 
 ---
 

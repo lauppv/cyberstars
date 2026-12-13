@@ -2,30 +2,35 @@
 Sofia: Someone changed the leaderboard yesterday and now grace has 100 more points. Was that on purpose? Can you look at what that commit did?
 ```
 
-`git log` lists commits. **git show** opens one: its id, author, date and message,
-and then its changes, in the same form as `git diff`.
+`git log` gives you the list of commits, like the table of contents of a book.
+**git show** opens one of them, like opening the book at one page. It shows the
+commit's id, author, date and message, and then what it changed, with the same `-` and
+`+` lines as `git diff`.
 
-With no id, it shows the newest commit:
+With nothing after it, it opens the newest commit:
 
 ```bash
 git show
 ```
 
-Give it an id, short or long, to open any other:
+Give it an id, short or full, to open any other commit:
 
 ```bash
 git show 4f1c2d9
 ```
 
-You can also count back from where you are. **HEAD** is the commit you are on, and
-`~` goes back: `HEAD~1` is the commit before it, `HEAD~2` the one before that.
+### Counting back
+
+Copying ids is boring, and it's easy to get one wrong. So Git also lets you count back
+from where you are. You know **HEAD** from the panel: it is where you are now, here the
+newest commit. Add `~` and a number to go back: `HEAD~1` is one commit before HEAD, and
+`HEAD~2` is two commits before it.
 
 ```bash
 git show HEAD~1
 ```
 
-This is handy because you don't need to copy an id: "the one before the last" is
-always `HEAD~1`.
+So "the commit before the last one" is always `HEAD~1`, whatever its id is.
 
 ---
 

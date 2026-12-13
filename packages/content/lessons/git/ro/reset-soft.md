@@ -2,18 +2,29 @@
 Maya: Un lucru mic: ultimul tău commit face două lucruri deodată, pagina de contact și reparația din footer. Îl poți împărți în două? E doar pe calculatorul tău, așa că e în regulă să-l refaci.
 ```
 
-`git revert` adaugă un commit. Când un commit e **doar pe calculatorul tău**, nu-l are
-încă nimeni, așa că îl poți și lua înapoi de-a binelea, cu **git reset**.
+`git revert` repară un commit adăugând un commit nou deasupra. E calea sigură când
+echipa are deja commit-ul. Dar un commit care e **doar pe calculatorul tău** e altceva:
+nimeni altcineva nu l-a văzut încă. Îl poți lua înapoi de-adevăratelea, ca și cum nu
+l-ai fi făcut niciodată. Pentru asta, Git are **git reset**.
 
-`git reset` mută branch-ul tău înapoi la un commit mai vechi. Cu `--soft`, schimbările
-din commit-urile pe care le lași în urmă se păstrează și sunt în staging:
+Gândește-te la istoric ca la un teanc de pagini de jurnal, cea mai nouă deasupra.
+`git reset` ia pagini de deasupra teancului. Cu `--soft`, nu se pierde nimic din ce e
+scris pe paginile acelea: toate schimbările lor se întorc în zona de staging, gata
+pentru un commit nou.
 
 ```bash
 git reset --soft HEAD~1
 ```
 
-Ultimul commit dispare din istoric, dar toate schimbările lui sunt în zona de staging,
-gata de un commit nou, unul singur sau mai multe.
+Ai cunoscut `HEAD~1` în lecția despre `git show`: înseamnă „cu un commit înainte de
+unde sunt acum”. Deci comanda spune: „mută `main` înapoi cu un commit și păstrează
+schimbările”.
+
+După ea, două lucruri sunt adevărate:
+
+- ultimul commit a dispărut din istoric, iar `main` stă pe commit-ul de dinaintea lui;
+- fiecare schimbare din commit-ul acela e în zona de staging. În panou îi vezi
+  fișierele la În staging.
 
 ```guess
 {
@@ -85,11 +96,19 @@ gata de un commit nou, unul singur sau mai multe.
 }
 ```
 
-### Doar înainte să le împarți cu alții
+Acum poți face din nou commit-urile, cum le vrei: ca un singur commit sau ca mai multe.
+Atenție: `git commit` ia tot ce e în staging. Ca să pui în commit doar unul dintre
+fișiere, scoate-l întâi pe celălalt din zona de staging cu `git restore --staged`, cum
+ai învățat acum câteva lecții. Apoi dă-i din nou `git add` pentru commit-ul următor.
 
-Folosește `git reset` doar pe commit-uri pe care nu le are nimeni altcineva. Un coleg care
-are deja commit-ul ar ajunge cu un istoric care nu se mai potrivește cu al tău. Pentru
-commit-urile împărțite cu echipa, folosește `git revert`.
+### Doar înainte să împarți
+
+De ce doar pe commit-urile tale? Imaginează-ți că Diego are deja commit-ul tău pe
+calculatorul lui. Dacă îl scoți din istoricul tău, istoricul lui și al tău nu mai
+seamănă, iar să le pui din nou laolaltă devine o încurcătură. Așa că ține minte:
+
+- un commit pe care doar tu îl ai: `git reset` e în regulă;
+- un commit pe care echipa îl are deja: folosește `git revert`.
 
 ---
 

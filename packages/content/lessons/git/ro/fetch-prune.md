@@ -2,8 +2,9 @@
 Lukas: Am șters dark-mode și old-test de pe server, erau terminate. Dar pun pariu că git branch -r al tău încă le arată.
 ```
 
-`git fetch` aduce commit-uri noi și branch-uri noi, dar nu scoate nimic: un branch
-șters de pe server rămâne în lista ta ca `origin/old-branch`, pentru totdeauna.
+`git fetch` aduce commit-uri noi și branch-uri noi, dar nu șterge niciodată nimic. Așa
+că un branch șters pe server rămâne în lista ta ca o fotografie veche,
+`origin/old-branch`, pentru totdeauna:
 
 ```bash
 git branch -r
@@ -17,7 +18,10 @@ git branch -r
   origin/profile-page
 ```
 
-**--prune** scoate branch-urile remote-tracking al căror branch nu mai e pe server:
+(`-r` arată doar branch-urile de urmărire, fotografiile.)
+
+**--prune** aruncă fotografiile branch-urilor care nu mai sunt pe server. „Prune”
+înseamnă a tăia crengile uscate ale unui copac:
 
 ```bash
 git fetch --prune
@@ -29,8 +33,8 @@ From /home/student/server/cyberstars
  - [deleted]         (none)     -> origin/old-test
 ```
 
-Atinge doar pozele `origin/...`, niciodată branch-urile tale. Mulți îl fac
-comportamentul implicit, așa că fiecare fetch face curat:
+Atinge doar fotografiile `origin/...`, niciodată branch-urile tale. Mulți îl fac
+implicit, ca fiecare fetch să facă ordine:
 
 ```bash
 git config --global fetch.prune true

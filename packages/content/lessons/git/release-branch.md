@@ -3,13 +3,16 @@ Lukas: What's on main today becomes version 2.1. I want to test it for a week, a
 Lukas: So make a release branch: release-2.1, from main. Set VERSION to 2.1.0 there, and push it so I can test it.
 ```
 
-`main` never stops: new features land on it every day. A release needs a copy that
-stops, where only fixes go. That copy is a **release branch**, made from `main` when the
-release is decided:
+`main` never stops: new features land on it every day. But a release, a version that
+goes out to the people who use the site, needs a copy that holds still, where only bug
+fixes go. That copy is a **release branch**, made from `main` when the release is
+decided:
 
 ```bash
 git switch -c release-2.1 main
 ```
+
+The `main` at the end says where the new branch starts.
 
 ```repo
 {
@@ -83,12 +86,13 @@ git switch -c release-2.1 main
 }
 ```
 
-`main` goes on with the next version's work. A fix made on the release branch is merged
-back into `main` later, so it isn't lost there.
+`main` goes on with the work for the next version. A fix made on the release branch is
+merged back into `main` later, so it isn't lost there.
 
-Many projects keep the version in a file, here `VERSION`. Version numbers have three
-parts, `MAJOR.MINOR.PATCH`: `2.1.0` is the first of 2.1, and its fixes will be `2.1.1`,
-`2.1.2`.
+Many projects keep their version number in a file, here `VERSION`. Version numbers have
+three parts, `MAJOR.MINOR.PATCH`: the first goes up for big changes, the second for new
+features, and the last for bug fixes. `2.1.0` is the first release of 2.1, and its fixes
+will be `2.1.1`, `2.1.2`, and so on.
 
 ---
 

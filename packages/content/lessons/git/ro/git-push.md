@@ -2,8 +2,8 @@
 Maya: Pagina ta „Despre” arată super. Trimite-o pe server, ca s-o primim toți!
 ```
 
-Commit-urile tale stau pe calculatorul tău până le trimiți. **git push** trimite pe
-server commit-urile branch-ului tău:
+Commit-urile tale rămân pe calculatorul tău până le trimiți. Nimeni altcineva nu le
+poate vedea încă. **git push** trimite commit-urile branch-ului tău pe server:
 
 ```bash
 git push
@@ -14,15 +14,18 @@ To https://github.com/example/shop.git
    5314f7f..112055c  main -> main
 ```
 
-Rândul `main -> main` înseamnă că branch-ul tău `main` a ajuns în `main` de pe
-server, care s-a mutat de la primul commit la al doilea.
+Hai să-l citim: `main -> main` înseamnă că `main`-ul tău a ajuns la `main`-ul de pe
+server, iar `5314f7f..112055c` spune că `main`-ul serverului s-a mutat de la primul
+commit la al doilea.
 
 ### origin/main
 
 Repository-ul tău mai ține minte și unde erau branch-urile serverului ultima dată când
-ai vorbit cu el. Acestea sunt **branch-urile remote-tracking**, numite după remote:
-`origin/main` înseamnă „main, așa cum îl avea origin”. Se mută doar când vorbești cu
-serverul. În graful de deasupra terminalului apar lângă branch-urile tale.
+ai vorbit cu el. Acestea sunt **branch-urile de urmărire a remote-ului**
+(remote-tracking branches), numite după remote: `origin/main` înseamnă „`main`, așa cum
+îl avea `origin`”. Gândește-te la el ca la o fotografie a branch-ului de pe server: se
+schimbă doar când vorbești din nou cu serverul. În panou, etichetele astea apar lângă
+branch-urile tale, iar un al doilea graf, mai jos, arată istoricul serverului.
 
 ```guess
 {
@@ -117,8 +120,8 @@ serverul. În graful de deasupra terminalului apar lângă branch-urile tale.
 }
 ```
 
-Înainte de un push, `git status` îți spune cu cât ești înainte: "Your branch is ahead
-of 'origin/main' by 1 commit."
+Înainte de un push, `git status` îți spune cu cât ești înaintea serverului: "Your branch
+is ahead of 'origin/main' by 1 commit." După push, îți spune că ești la zi.
 
 ---
 

@@ -3,12 +3,13 @@ Lukas: New repository, same habits. Set it up the way you like it before you sta
 Oliver: And when you're ready, I'd love a review of my leaderboard-v2 branch. Open it in a folder of its own, so your main stays put.
 ```
 
-Your setup, in one place:
+This part was about making Git yours. In short:
 
-- settings at three levels: system, `--global` for you, local for one repository;
-- aliases for the commands you type all day;
-- hooks, kept in the repository and turned on with `core.hooksPath`;
-- worktrees, to have two branches open at once.
+- settings at three levels: system, `--global` for you, and local for one repository;
+- aliases, short names for the commands you type all day;
+- hooks, scripts that check your work, kept in the repository and turned on with
+  `core.hooksPath`;
+- worktrees, to have two branches open at once, in two folders.
 
 ---
 

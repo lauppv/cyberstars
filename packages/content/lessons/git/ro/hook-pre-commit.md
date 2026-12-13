@@ -2,9 +2,12 @@
 Lukas: Luna trecută a scăpat de două ori un console.log într-un commit. Așa că am scris un hook care îl refuză, e în hooks/pre-commit. Pornește-l în repository-ul tău, apoi fă commit la pagina de quiz. Încă are un console.log, o să vezi.
 ```
 
-Un **hook** e un script pe care Git îl rulează la un anumit moment din munca lui.
-`pre-commit` rulează înainte de fiecare commit: când se termină cu o eroare (un cod de
-ieșire diferit de 0), Git nu face commit-ul.
+Un **hook** e un script pe care Git îl rulează singur, într-un anumit moment al muncii
+lui, ca o alarmă care sună la o oră fixă. Hook-ul `pre-commit` rulează chiar înainte de
+fiecare commit („pre” înseamnă înainte). Dacă scriptul se termină cu o eroare, Git nu
+face commit-ul. Așa că un hook poate opri greșelile înainte să ajungă în istoric.
+
+Iată hook-ul lui Lukas:
 
 ```bash
 #!/bin/bash
@@ -15,18 +18,28 @@ if git diff --cached | grep -q '^+.*console\.log'; then
 fi
 ```
 
-Git caută hook-urile în `.git/hooks`, dar folderul ăla nu intră în commit-uri, deci nu
-poate fi împărțit cu echipa. Așa că echipele își țin hook-urile în repository, aici în
-`hooks/`, și îi spun lui Git să caute acolo, în fiecare clonă:
+Rând cu rând:
+
+- `#!/bin/bash` spune că fișierul e un script bash, ca cele din cursul de Linux;
+- rândul cu `#` e un comentariu pentru oameni;
+- `git diff --cached` afișează ce e în staging, iar `grep -q` caută în el, în liniște,
+  un rând adăugat (`^+`) care conține `console.log`;
+- dacă găsește unul, scriptul afișează un mesaj și se termină cu `exit 1`. Orice cod de
+  ieșire diferit de 0 înseamnă „ceva nu e în regulă”, așa că Git oprește commit-ul.
+
+Git caută hook-urile în `.git/hooks`. Dar folderul ăla nu intră niciodată într-un
+commit, așa că un hook de acolo nu poate fi împărțit cu echipa. De aceea echipele își
+țin hook-urile chiar în repository, aici într-un folder numit `hooks/`, și îi spun lui
+Git să caute acolo, o dată în fiecare clonă:
 
 ```bash
 git config core.hooksPath hooks
 ```
 
-Un hook trebuie să fie executabil. Lukas l-a pus așa în commit; la unul de-al tău, rulează
-`chmod +x hooks/pre-commit`.
+Un hook trebuie să fie executabil, adică să aibă voie să ruleze ca program. Lukas l-a
+pus în commit așa. Pentru un hook al tău, rulează `chmod +x hooks/pre-commit`.
 
-Un hook e o plasă de siguranță, nu un zid: `git commit --no-verify` îl sare, pentru
+Un hook e o plasă de siguranță, nu un zid: `git commit --no-verify` sare peste el, pentru
 rarele dăți când chiar asta vrei.
 
 ---

@@ -3,27 +3,28 @@ Lukas: Iar e zi de lansare! Am dat push la notele de lansare. Pagina ta cu stati
 Lukas: Apoi puțină curățenie: branch-ul tău stats-draft de pe server nu mai e necesar, munca lui e în pagina cu statistici. Iar eu am șters old-test de pe server; lista ta de branch-uri ar trebui să-l uite.
 ```
 
-Cum lucrezi în echipă, până acum:
+Acum poți lucra cu o echipă printr-un server. Iată tot fluxul de până acum:
 
 | Comandă                             | Ce face                                             |
 | ----------------------------------- | --------------------------------------------------- |
-| `git clone <address>`               | propria ta copie a repository-ului de pe server     |
+| `git clone <address>`               | copia ta a repository-ului de pe server             |
 | `git remote -v`                     | serverele cu care vorbește copia ta                 |
 | `git fetch`                         | descarcă ce e nou, nu schimbă nimic din ce e al tău |
 | `git pull`                          | fetch, apoi merge în branch-ul tău                  |
 | `git pull --rebase`                 | fetch, apoi commit-urile tale deasupra              |
 | `git push`                          | îți trimite commit-urile                            |
-| `git push -u origin <branch>`       | trimite un branch nou și îl urmărește               |
+| `git push -u origin <branch>`       | trimite un branch nou și îl urmează                 |
 | `git push origin --delete <branch>` | șterge un branch de pe server                       |
 | `git fetch --prune`                 | uită branch-urile pe care serverul le-a șters       |
 
-`git push` nu trimite tag-urile. Trimite-l pe unul după nume:
+Un singur lucru nou pentru sarcina de azi: tag-urile. `git push` trimite doar
+branch-uri, niciodată tag-uri. Ca să trimiți un tag, dă-i push după nume:
 
 ```bash
 git push origin v2.3
 ```
 
-Ritmul unei zile: pull, lucrezi, commit, iar pull, push.
+Ritmul unei zile de lucru: pull, lucrezi, commit, din nou pull, push.
 
 ---
 

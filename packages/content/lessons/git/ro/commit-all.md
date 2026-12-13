@@ -2,16 +2,16 @@
 Diego: Ai schimbat index.html și style.css pentru linkurile din footer, nu? Fă-le commit pe amândouă împreună. Și lasă notes.txt în pace, alea sunt doar notițele tale.
 ```
 
-Când fiecare schimbare din fișierele pe care Git le urmărește deja trebuie să intre în
-următorul commit, câte un `git add` pentru fiecare fișier înseamnă mult de scris.
-**git commit -a** pune în staging fiecare schimbare din fișierele urmărite și le face
-commit, într-un singur pas:
+Uneori fiecare schimbare pe care ai făcut-o își are locul în următorul commit. Să scrii
+`git add` pentru fiecare fișier e atunci multă muncă. **git commit -a** face ambii pași
+deodată: pune în staging fiecare schimbare din fișierele pe care Git le urmărește deja
+și le pune în commit. `a` vine de la „all” (tot).
 
 ```bash
 git commit -a -m "Link the about and contact pages"
 ```
 
-Cele două opțiuni se unesc în `-am`:
+Două opțiuni scurte se pot lipi într-una: `-a -m` devine `-am`.
 
 ```bash
 git commit -am "Link the about and contact pages"
@@ -50,11 +50,11 @@ git commit -am "Link the about and contact pages"
 
 Două lucruri de ținut minte:
 
-- `-a` nu adaugă niciodată un fișier **nou**. Git încă nu-l urmărește, așa că un
-  fișier nou are mereu nevoie mai întâi de `git add`. Aici asta te ajută: notițele
-  tale rămân pe dinafară.
-- `-a` ia **fiecare** schimbare din fișierele urmărite. Rulează mai întâi
-  `git status`, ca să nu intre nimic din greșeală.
+- `-a` nu ia niciodată un fișier **nou**. Git nu-l urmărește încă, așa că un fișier nou
+  are mereu nevoie întâi de propriul `git add`. Aici asta te ajută: notițele tale rămân
+  pe dinafară;
+- `-a` ia **fiecare** schimbare din fișierele urmărite de Git, chiar și pe cele pe care
+  le-ai uitat. Rulează întâi `git status`, ca să nu intre nimic din greșeală.
 
 ---
 

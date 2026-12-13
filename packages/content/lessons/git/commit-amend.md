@@ -2,17 +2,17 @@
 Camille: Your last commit says "pgae" and it doesn't have contact.css, so the page has no style. It's not pushed yet, right? Then just fix that commit.
 ```
 
-You made a commit and saw the mistake right after: a typo in the message, a file you
-forgot. When the commit is still only yours, you can redo it with
-**git commit --amend**:
+You made a commit, and right after you saw the mistake: a typo in the message, or a
+file you forgot. When the commit is still only yours, you can redo it with
+**git commit --amend**. To amend means to correct:
 
 ```bash
 git add footer.css
 git commit --amend -m "Add the footer style"
 ```
 
-Git makes a new commit in place of the last one: everything that was in it, plus
-what is staged now, with the new message. The old commit leaves the branch.
+Git makes a new commit in place of the last one: everything that was in it, plus what
+is staged now, with the new message. The old commit leaves the branch.
 
 ```repo
 {
@@ -80,8 +80,8 @@ what is staged now, with the new message. The old commit leaves the branch.
 
 Without `-m`, Git keeps the old message. That is handy when only a file was missing.
 
-Like `git reset`, amending rewrites history: the new commit has a new id. Amend only
-commits you have not pushed.
+Like `git reset`, amending rewrites history: the new commit has a new id, since the id
+is calculated from what the commit holds. So amend only commits you haven't pushed.
 
 ---
 

@@ -2,16 +2,16 @@
 Maya: You wrote the contact page, nice. Put it on a branch of its own, contact-page, and commit it there. "Add the contact page", please. Main stays as it is until we've looked at it.
 ```
 
-Making a branch and switching to it usually go together, so `git switch` does both
-with `-c`, for "create":
+Making a branch and switching to it usually go together, so `git switch` can do both
+at once with `-c`, for "create":
 
 ```bash
 git switch -c search
 ```
 
-This makes `search` on the commit you are on and moves HEAD to it, in one go. Your
-changes that are not committed come along, so you can start a branch even after you
-began the work.
+This makes `search` on the commit you are on and moves HEAD to it, in one step. Your
+changes that are not committed come along with you, so you can start a branch even
+after you began the work.
 
 The commits you make now go on the new branch. `main` stays where it was.
 
@@ -95,7 +95,7 @@ The commits you make now go on the new branch. `main` stays where it was.
 }
 ```
 
-`git checkout -b search` is the older way to say the same.
+`git checkout -b search` is the older way to say the same thing.
 
 ---
 

@@ -3,7 +3,7 @@ Camille: Branch-ul meu new-colours se bate cap în cap cu munca lui Diego de pe 
 Maya: Am decis la ședință: păstrăm titlul lui Diego, "CyberStars: Learn by Doing", dar culoarea de fundal a Camillei, #101826. Poți face merge așa?
 ```
 
-Un merge poate da conflict în mai multe fișiere deodată. Git se oprește și le listează
+Un merge poate avea conflicte în mai multe fișiere deodată. Git se oprește și le arată
 pe toate:
 
 ```text
@@ -12,16 +12,16 @@ CONFLICT (content): Merge conflict in style.css
 Automatic merge failed; fix conflicts and then commit the result.
 ```
 
-Fiecare fișier se rezolvă separat, iar merge-ul primește commit doar după ce le-ai
-rezolvat pe toate. Pentru fiecare fișier poți:
+Rezolvi fiecare fișier separat, și faci commit-ul de merge doar după ce le-ai rezolvat
+pe toate. Pentru fiecare fișier poți:
 
 - să-l editezi în panoul de fișiere, păstrând ce vrei și ștergând marcajele;
 - sau să iei o parte întreagă: `git checkout --ours <file>` păstrează branch-ul pe care
-  ești, `git checkout --theirs <file>` branch-ul care vine.
+  ești, iar `git checkout --theirs <file>` branch-ul care vine.
 
-Apoi dai `git add` fiecărui fișier. `git status` le arată pe cele care sunt încă la
-"Unmerged paths", așa că știi mereu ce a mai rămas. Când nu mai e niciunul,
-`git commit` termină merge-ul.
+Apoi dă `git add` fiecărui fișier. `git status` le arată pe cele rămase la "Unmerged
+paths", așa că știi mereu ce mai e. Când nu mai rămâne niciunul, `git commit` termină
+merge-ul.
 
 ---
 

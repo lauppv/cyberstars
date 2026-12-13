@@ -2,8 +2,8 @@
 Maya: Your about page looks great. Send it to the server so we all get it!
 ```
 
-Your commits stay on your computer until you send them. **git push** sends the
-commits of your branch to the server:
+Your commits stay on your computer until you send them. Nobody else can see them yet.
+**git push** sends the commits of your branch to the server:
 
 ```bash
 git push
@@ -14,15 +14,17 @@ To https://github.com/example/shop.git
    5314f7f..112055c  main -> main
 ```
 
-The line `main -> main` means your `main` went to the server's `main`, which moved
-from the first commit to the second.
+Let's read it: `main -> main` means your `main` went to the server's `main`, and
+`5314f7f..112055c` says the server's `main` moved from the first commit to the second.
 
 ### origin/main
 
 Your repository also remembers where the server's branches were the last time you
-talked to it. Those are the **remote-tracking branches**, named after the remote:
-`origin/main` is "main, as origin had it". They only move when you talk to the
-server. In the graph above the terminal they show next to your own branches.
+talked to it. These are the **remote-tracking branches**, named after the remote:
+`origin/main` means "`main`, as `origin` had it". Think of it as a photo of the server's
+branch: it only changes when you talk to the server again. In the panel, these labels
+show next to your own branches, and a second graph below shows the server's own
+history.
 
 ```guess
 {
@@ -117,8 +119,8 @@ server. In the graph above the terminal they show next to your own branches.
 }
 ```
 
-Before a push, `git status` tells you how far you are ahead: "Your branch is ahead of
-'origin/main' by 1 commit."
+Before a push, `git status` tells you how far ahead of the server you are: "Your branch
+is ahead of 'origin/main' by 1 commit." After the push, it says you are up to date.
 
 ---
 

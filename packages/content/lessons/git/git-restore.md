@@ -2,21 +2,22 @@
 Camille: Oops. I tried a pink background in style.css and now the whole site is pink. Can you put the file back as it was? Keep your link in index.html, that one is good.
 ```
 
-Everyone breaks things. Git's best feature is that almost every mistake can be
-undone. This part of the course is about undoing.
+Everyone breaks things, even the best programmers. The good news: with Git, almost
+every mistake can be undone. This whole part of the course is about undoing.
 
-The simplest case: you changed a file, did not stage it, and you want it back as it
-was in the last commit. **git restore** does that:
+Let's start with the simplest case. You changed a file, you haven't staged it, and now
+you want it back as it was in the last commit. **git restore** does that:
 
 ```bash
 git restore menu.css
 ```
 
-The file goes back to the version of the last commit. Your other files stay as they
-are.
+The file goes back to the version of the last commit, as if you had never touched it.
+Your other files stay as they are.
 
-Careful: the changes you throw away were never saved in a commit, so Git cannot
-bring them back. Run `git diff` first if you are not sure what you would lose.
+Careful: the changes you throw away were never saved in a commit, so Git can't bring
+them back. It is like closing a document without saving. If you are not sure what you
+would lose, run `git diff` first and look.
 
 ### More than one file
 
@@ -27,11 +28,11 @@ git restore menu.css footer.css
 git restore .
 ```
 
-`git restore .` is a big broom. Here it would also take away your link in
-`index.html`.
+`git restore .` is a big broom: it sweeps away every change. Here it would also take
+away your good link in `index.html`, so name the file instead.
 
-You will also meet the older way to say the same thing, `git checkout -- menu.css`.
-It works too, but `git restore` is the one made for it.
+In older guides you'll also see `git checkout -- menu.css`. It does the same thing, but
+`git restore` is the command made for it, so it is easier to remember.
 
 ---
 

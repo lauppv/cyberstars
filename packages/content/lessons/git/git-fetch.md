@@ -2,8 +2,9 @@
 Oliver: I pushed two commits this morning, and Sofia one of them. Have a look before you start, but don't change your main yet, you're in the middle of something.
 ```
 
-The others push while you work, so the server gets ahead of you. **git fetch**
-downloads what is new on the server, without changing anything of yours:
+Your teammates push while you work, so the server gets ahead of you. **git fetch**
+downloads what is new on the server, without changing anything of yours. To fetch means
+to go and get something.
 
 ```bash
 git fetch
@@ -14,8 +15,8 @@ From https://github.com/example/shop
    5314f7f..2e8340b  main       -> origin/main
 ```
 
-Only the remote-tracking branches move: `origin/main` now shows where the server's
-main is. Your `main`, your files, your staging area: all as they were.
+Only the photos move: `origin/main` now shows where the server's `main` is. Your own
+`main`, your files, your staging area: all stay as they were.
 
 ```guess
 {
@@ -124,17 +125,18 @@ main is. Your `main`, your files, your staging area: all as they were.
 }
 ```
 
-Then you can look at the new commits before taking them:
+Now you can look at the new commits before you take them:
 
 ```bash
 git log --oneline main..origin/main
 ```
 
-`main..origin/main` means "the commits origin/main has and main doesn't". That is
-exactly what is new. `git status` says it too: "Your branch is behind 'origin/main'
-by 2 commits."
+You know ranges: `main..origin/main` means "the commits `origin/main` has and `main`
+doesn't". That is exactly what is new. `git status` says it too: "Your branch is behind
+'origin/main' by 2 commits."
 
-Fetch is always safe. Many developers fetch first thing in the morning.
+Fetch is always safe, because it changes nothing of yours. Many developers fetch first
+thing in the morning, like reading the news.
 
 ---
 

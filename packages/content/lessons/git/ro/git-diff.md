@@ -2,8 +2,12 @@
 Camille: Ieri am schimbat două lucruri în style.css și nu mai țin minte care. Te uiți tu? Nu face încă niciun commit.
 ```
 
-`git status` îți spune ce fișiere s-au schimbat. **git diff** îți arată cum: fiecare
-rând care e diferit față de ultimul commit.
+`git status` îți spune **care** fișiere s-au schimbat. Nu-ți spune **ce** s-a schimbat
+în ele. Pentru asta există **git diff**.
+
+Știi jocul „găsește diferențele”, cu două poze una lângă alta? `git diff` îl joacă
+pentru tine. Compară fiecare fișier cu ultimul commit și arată doar rândurile care sunt
+diferite.
 
 ```bash
 git diff
@@ -21,20 +25,34 @@ index 3b18e51..a4c2f0d 100644
  }
 ```
 
-Cum îl citești:
+Arată înfricoșător prima dată, așa că hai să-l citim rând cu rând:
 
-- `--- a/menu.css` e fișierul așa cum era în ultimul commit, `+++ b/menu.css` e
+- `diff --git a/menu.css b/menu.css` numește fișierul. `a/` e versiunea veche, iar `b/`
+  cea nouă;
+- `index 3b18e51..a4c2f0d 100644` e mai mult pentru Git: id-urile scurte ale versiunii
+  vechi și noi a fișierului, și `100644`, care înseamnă „un fișier obișnuit”. Poți sări
+  peste rândul ăsta;
+- `--- a/menu.css` e fișierul așa cum era în ultimul commit, iar `+++ b/menu.css`
   fișierul așa cum e acum;
-- `@@ -1,3 +1,3 @@` spune unde e schimbarea: de la rândul 1, 3 rânduri;
-- un rând care începe cu `-` a fost șters, un rând care începe cu `+` a fost adăugat.
-  Un rând schimbat apare de două ori: cel vechi șters, cel nou adăugat;
-- rândurile cu un spațiu în față nu s-au schimbat. Git le arată ca să vezi unde ești.
+- `@@ -1,3 +1,3 @@` spune unde ești în fișier. `-1,3` înseamnă „în fișierul vechi,
+  începând de la rândul 1, 3 rânduri”, iar `+1,3` înseamnă același lucru pentru
+  fișierul nou;
+- apoi vin rândurile propriu-zise. Un rând care începe cu `-` a fost șters, iar unul
+  care începe cu `+` a fost adăugat. Un rând care începe cu un spațiu nu s-a schimbat:
+  Git arată câteva dintre ele ca să vezi unde e schimbarea.
 
-În terminal, rândurile șterse sunt roșii, iar cele adăugate verzi.
+Deci aici, în `menu.css`, rândul `color: white;` a devenit `color: gold;`. Când schimbi
+un rând, Git îl arată de două ori: rândul vechi șters și rândul nou adăugat. În
+terminal, rândurile șterse sunt roșii, iar cele adăugate verzi, așa că le vezi ușor.
 
-`git diff` arată doar schimbările care **nu sunt în staging**. Nici un fișier nou de
-care Git încă nu are grijă nu apare în el. Dă-i un nume de fișier ca să vezi doar
-fișierul ăla: `git diff menu.css`.
+Două lucruri de știut:
+
+- `git diff` arată doar schimbările care **nu sunt încă în staging**. Odată ce dai
+  `git add` unui fișier, schimbările lui ies din `git diff`. Lecția următoare arată cum
+  le vezi din nou;
+- un fișier nou pe care Git nu-l urmărește încă nu apare nici el în `git diff`.
+
+Ca să vezi un singur fișier, dă-i numele: `git diff menu.css`.
 
 ---
 

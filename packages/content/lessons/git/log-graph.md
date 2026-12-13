@@ -2,13 +2,12 @@
 Maya: There's a lot going on in the repo this week. Before standup, can you get a picture of every branch at once?
 ```
 
-`git log` shows the history of the branch you are on. Three options turn it into a
-map of the whole repository:
+`git log` normally shows the history of the branch you are on, and nothing else. Three
+options turn it into a map of the whole repository:
 
 - `--all` shows the commits of every branch, not only yours;
-- `--graph` draws the lines of the history next to the commits, with `|`, `/` and
-  `\`;
-- `--oneline` keeps one commit a line, so the picture fits.
+- `--graph` draws the lines of the history next to the commits, with `|`, `/` and `\`;
+- `--oneline` keeps one commit a line, so the picture fits on the screen.
 
 ```bash
 git log --graph --oneline --all
@@ -23,8 +22,10 @@ git log --graph --oneline --all
 * 0d1e2f3 Start the project
 ```
 
-Each `*` is a commit. A line going off to the side is a branch, and two lines joining
-are a merge. It is the same picture as the graph above the terminal, in text.
+Let's read it from the bottom up, like the history grew. Each `*` is a commit. After
+`Start the project`, the line splits in two: one side got `Fix the menu`, the other
+`Add the login form`. At the top, the two lines join again in the merge commit. It is
+the same picture as the graph in the panel, drawn with letters.
 
 Add `--decorate` to see the branch names next to their commits.
 

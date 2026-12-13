@@ -2,19 +2,22 @@
 Camille: Stilul paginii s-a schimbat mult din martie. Ce commit-uri au atins style.css? Doar pe alea.
 ```
 
-Dă-i lui `git log` o cale după `--` și păstrează doar commit-urile care au schimbat
-fișierul sau folderul ăla:
+Ca să vezi istoricul unui singur fișier sau folder, dă-i lui `git log` calea lui, după
+`--`:
 
 ```bash
 git log --oneline -- lessons
 ```
 
-`--` înseamnă „ce urmează sunt căi, nu branch-uri sau opțiuni”. Git poate ghici des
-și fără el, dar cu el comanda se citește mereu la fel.
+Acum Git păstrează doar commit-urile care au schimbat ceva în `lessons`.
 
-Merg și mai multe căi: `git log -- index.html style.css`. Și celelalte opțiuni se
-combină cu ele: `git log --author=Diego -- index.html` sunt commit-urile lui Diego pe
-pagina principală.
+La ce folosește `--`? Înseamnă „tot ce urmează e o cale, nu o opțiune sau numele unui
+branch”. De cele mai multe ori Git ar ghici și fără el, dar cu `--` comanda înseamnă
+mereu același lucru, chiar și când un fișier are același nume ca un branch.
+
+Merg și mai multe căi: `git log -- index.html style.css`. Iar celelalte opțiuni se
+combină: `git log --author=Diego -- index.html` arată commit-urile lui Diego în pagina
+principală.
 
 ---
 

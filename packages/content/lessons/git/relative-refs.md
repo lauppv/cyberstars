@@ -2,8 +2,8 @@
 Sofia: My typo fix was a few commits ago, the fourth one before the newest I think. Can you open it without hunting for its id?
 ```
 
-You met `HEAD~1`, the commit before the one you are on. The number counts back as far
-as you like:
+You met `HEAD~1` in the `git show` lesson: the commit one before where you are. The
+number can be as big as you like:
 
 | Name     | The commit                 |
 | -------- | -------------------------- |
@@ -12,11 +12,14 @@ as you like:
 | `HEAD~3` | three before               |
 | `main~2` | two before `main`'s newest |
 
-`^` is another way to step back: `HEAD^` is `HEAD~1`, and `HEAD^^` is `HEAD~2`. On a
-merge commit they differ (a merge has two parents and `^2` picks the second), which
-you'll see with branches. For now, `~` with a number is the clearest.
+The last line shows that it works with a branch's name too: `main~2` is two commits
+before the newest commit of `main`.
 
-Every command that takes a commit takes these names: `git show HEAD~2`,
+There is a second way to step back, with `^`: `HEAD^` is the same as `HEAD~1`, and
+`HEAD^^` the same as `HEAD~2`. The two only differ on a commit with two parents, which
+you'll meet with branches. For now, `~` with a number is the clearest.
+
+Every command that takes a commit also takes these names: `git show HEAD~2`,
 `git log HEAD~5`, `git diff HEAD~3 HEAD`.
 
 ---

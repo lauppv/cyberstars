@@ -3,11 +3,12 @@ Lukas: Serverul scrie fișiere de log în proiect, iar .env conține parola baze
 ```
 
 Unele fișiere stau în folderul proiectului, dar nu trebuie să ajungă niciodată în
-istoric: loguri pe care le scrie aplicația, fișiere cu parole, lucruri pe care le face
-calculatorul tău. Git le poate ignora.
+istoric: loguri scrise de aplicație, fișiere cu parole, fișiere pe care calculatorul le
+face singur. Îi poți spune lui Git să le ignore, ca să nici nu le mai arate.
 
-Le scrii într-un fișier numit **.gitignore**, în rădăcina repository-ului, câte un
-tipar pe rând:
+Le scrii într-un fișier numit **.gitignore**, în folderul de sus al repository-ului, câte
+un tipar pe rând. Un tipar (pattern) e un nume care poate ține locul mai multor
+fișiere:
 
 ```text
 *.tmp
@@ -15,28 +16,28 @@ build/
 secrets.txt
 ```
 
-- `secrets.txt` ignoră fișierul ăsta, în orice folder;
-- `*.tmp` ignoră orice fișier al cărui nume se termină în `.tmp`. `*` înseamnă „orice
-  caractere”;
-- `build/` ignoră un folder întreg.
+- `secrets.txt` ignoră orice fișier cu numele ăsta, în orice folder;
+- `*.tmp` ignoră orice fișier al cărui nume se termină în `.tmp`. Steluța `*` înseamnă
+  „orice”: `notes.tmp`, `a.tmp`, `test-2.tmp`...;
+- `build/` ignoră un folder întreg, cu tot ce e în el.
 
 Un fișier ignorat dispare din `git status`, iar `git add .` îl sare. Fișierul e tot în
-folder, doar că Git nu se mai uită la el.
+folderul tău: doar că Git nu se mai uită la el.
 
-`.gitignore` e și el un fișier obișnuit și îi faci commit. Așa toată echipa ignoră
+`.gitignore` e și el un fișier obișnuit, și îl pui în commit. Așa toată echipa ignoră
 aceleași fișiere.
 
-### Faci fișierul
+### Cum faci fișierul
 
-Îl poți scrie în panoul de fișiere de lângă terminal sau chiar din terminal: `printf`
+Îl poți scrie în panoul de fișiere de lângă terminal, sau chiar din terminal. `printf`
 scrie text într-un fișier, iar `\n` începe un rând nou:
 
 ```bash
 printf '*.tmp\nbuild/\n' > .gitignore
 ```
 
-Apoi verifici cu `git status`: ce ai listat a dispărut, iar `.gitignore` apare ca fișier
-nou.
+Apoi verifică cu `git status`: ce ai scris în listă a dispărut, iar `.gitignore` apare ca
+fișier nou.
 
 ---
 

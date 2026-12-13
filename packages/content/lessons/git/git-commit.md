@@ -2,36 +2,65 @@
 Camille: Thanks! about.html is staged. Can you make the commit? Call it "Add the about page", that is how we name things here.
 ```
 
-**git commit** takes everything in the staging area and saves it in the history as
-a new commit. Your name and email come from `git config`, the date from the clock,
-and the message from you:
+In the last lesson you put `about.html` in the staging area, the box of things that go
+into the next commit. Now it is time to close the box and save it in the history. This
+is what **git commit** does: it takes everything in the staging area and makes a new
+commit from it, a new picture of the project.
 
 ```bash
-git commit -m "Fix the login button"
+git commit -m "Fix the footer link"
 ```
 
+A commit needs four things. Let's see where Git gets each one:
+
+- **the files**: from the staging area, and only from there;
+- **your name and email**: from `git config`, which you set up in the second lesson;
+- **the date**: from the computer's clock;
+- **the message**: from you. It is the text after `-m`.
+
+`-m` is short for "message". The quotes around the message are needed because it has
+spaces in it. Without `-m`, Git would open a text editor and wait for you to write the
+message there. This terminal has no text editor, so always give `-m`.
+
+### What Git answers
+
 ```text
-[main 1a2b3c4] Fix the login button
+[main 1a2b3c4] Fix the footer link
  1 file changed, 2 insertions(+), 1 deletion(-)
 ```
 
-`-m` is for "message". Without it, Git opens a text editor for you to write one.
-This terminal has no editor, so always give `-m`.
+Let's read it:
+
+- `main` is the line of history the new commit went on;
+- `1a2b3c4` is the new commit's short id. Git calculated it just now, from the commit;
+- then comes your message;
+- the second line counts what changed: one file, two lines added (`+`) and one line
+  removed (`-`). When you change a line, Git counts it as the old line removed and the
+  new line added.
 
 ### A good message
 
-The team reads messages in `git log` for years, so they matter:
+The team will read your message in `git log` for years, so it should be easy to
+understand:
 
 - say what the commit does, starting with a verb: "Add the about page", "Fix the
-  footer link", not "changes" or "stuff";
-- keep it short, one line, about 50 characters;
-- one commit, one idea. Two unrelated changes are two commits.
+  footer link". Not "changes" or "stuff", which tell nobody anything;
+- keep it short: one line, about 50 characters at most;
+- one commit, one idea. Two changes that have nothing to do with each other are two
+  commits.
 
-### What happens to the graph
+### What happens in the panel
 
-Each commit points back to the one before it, its **parent**. **main** is the name
-of the line you are on: a label that sits on its newest commit and moves up with
-each new one. **HEAD** marks where you are now.
+Watch the graph when you make the commit. A new dot appears at the top: your commit.
+A line joins it to the dot below, the commit that came just before it. Git calls that
+commit its **parent**. Every commit remembers its parent, and that is how the commits
+make a chain, the history.
+
+The `main` label moves up to your new commit by itself. It always sits on the newest
+commit of its line. `HEAD →` is on `main`, so it moves up with it: you are still on
+the newest commit.
+
+Before you run the command, try to guess the new graph:
 
 ```guess
 {
@@ -138,8 +167,9 @@ each new one. **HEAD** marks where you are now.
 }
 ```
 
-After the commit, `git status` says the working tree is clean again, apart from the
-changes you did not stage.
+And the Staged list under the graph? It says "Nothing" again, because its file is now
+inside the commit. Run `git status` and it says the same thing in words: "nothing to
+commit, working tree clean".
 
 ---
 

@@ -3,12 +3,14 @@ Lukas: Repository nou, aceleași obiceiuri. Configurează-l cum îți place îna
 Oliver: Și când ești gata, mi-ar plăcea un review la branch-ul meu leaderboard-v2. Deschide-l într-un folder doar al lui, ca main-ul tău să rămână pe loc.
 ```
 
-Setup-ul tău, într-un singur loc:
+Partea asta a fost despre cum faci Git-ul să fie al tău. Pe scurt:
 
-- setări pe trei niveluri: system, `--global` pentru tine, local pentru un repository;
-- alias-uri pentru comenzile pe care le scrii toată ziua;
-- hook-uri, ținute în repository și pornite cu `core.hooksPath`;
-- worktree-uri, ca să ai două branch-uri deschise deodată.
+- setări pe trei niveluri: system, `--global` pentru tine și local pentru un singur
+  repository;
+- alias-uri, nume scurte pentru comenzile pe care le scrii toată ziua;
+- hook-uri, scripturi care îți verifică munca, ținute în repository și pornite cu
+  `core.hooksPath`;
+- worktree-uri, ca să ai două branch-uri deschise deodată, în două foldere.
 
 ---
 

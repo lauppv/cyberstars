@@ -3,11 +3,12 @@ Lukas: Ai folderul plin de resturi: un folder build, un log, un fișier tmp. git
 ```
 
 `git restore` aduce înapoi fișiere pe care Git le urmărește. Fișierele pe care Git nu
-le-a urmărit niciodată sunt alt fel de dezordine: ce iese din build, loguri, fișiere de
-test. **git clean** le șterge.
+le-a urmărit niciodată sunt alt fel de dezordine: lucruri lăsate în urmă de programele
+tale, ca rezultatul unui build, loguri și fișiere de test. **git clean** le șterge.
 
-Le șterge definitiv, fără cale de întoarcere, așa că nu pornește fără un flag. Uită-te
-întâi cu `-n` („dry run”, o probă), care doar listează ce ar șterge:
+Le șterge definitiv, fără cale de întoarcere, nici măcar cu Git. De aceea refuză să
+ruleze fără o opțiune. Întâi uită-te cu `-n`, o „repetiție” (dry run): doar arată ce ar
+șterge, ca o repetiție înainte de spectacol.
 
 ```bash
 git clean -n
@@ -18,22 +19,22 @@ Would remove debug.log
 Would remove tmp.txt
 ```
 
-Pentru **foldere** neurmărite îți trebuie și `-d`. Când lista e bună, `-f` („force”)
-șterge:
+Folderele pe care Git nu le urmărește au nevoie și de `-d`. Când lista arată bine, `-f`
+(„force”, forțat) chiar șterge:
 
 ```bash
 git clean -nd
 git clean -fd
 ```
 
-| Flag | Ce face                                         |
-| ---- | ----------------------------------------------- |
-| `-n` | doar listează, nu șterge nimic                  |
-| `-f` | șterge                                          |
-| `-d` | ia și folderele neurmărite                      |
-| `-x` | ia și fișierele pe care le ascunde `.gitignore` |
+| Opțiune | Ce face                                                               |
+| ------- | --------------------------------------------------------------------- |
+| `-n`    | doar arată, nu șterge nimic                                           |
+| `-f`    | șterge                                                                |
+| `-d`    | ia și folderele neurmărite                                            |
+| `-x`    | ia și fișierele pe care Git are ordin să le ignore (lecția următoare) |
 
-`git clean` nu se atinge niciodată de fișierele urmărite: schimbările tale din ele
+`git clean` nu atinge niciodată fișierele urmărite, așa că schimbările tale din ele
 rămân. Rulează-l mereu întâi cu `-n`.
 
 ---

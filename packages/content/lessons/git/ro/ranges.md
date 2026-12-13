@@ -2,9 +2,11 @@
 Lukas: Site-ul live rulează codul din "Add the deploy script", ăla e ultimul pe care l-am pus live. Ce commit-uri s-au mai făcut de atunci? Alea pleacă data viitoare.
 ```
 
-Două commit-uri cu `..` între ele formează un **interval** (range): `A..B` înseamnă
-commit-urile la care ajungi din B, dar nu din A. Într-un istoric drept, asta înseamnă
-„după A, până la B”.
+Lukas vrea să știe ce s-a pus în commit-uri după un anumit commit. Pentru întrebări ca
+asta, Git are **intervale** (ranges). Două commit-uri cu `..` între ele fac un interval:
+`A..B` înseamnă „commit-urile la care ajungi pornind de la B, dar nu de la A”. Să ajungi
+la un commit înseamnă să mergi înapoi spre el, din părinte în părinte. Într-un istoric
+drept, înseamnă pur și simplu „tot ce e după A, până la B inclusiv”.
 
 ```bash
 git log --oneline HEAD~3..HEAD
@@ -16,11 +18,12 @@ git log --oneline HEAD~3..HEAD
 d9be63c Fix the footer colour
 ```
 
-Commit-ul din stânga e lăsat pe dinafară, cel din dreapta e inclus. Dacă nu scrii
-partea din dreapta, Git folosește HEAD: `4382e73..` e `4382e73..HEAD`.
+Commit-ul din stânga rămâne pe dinafară, iar cel din dreapta e inclus. Dacă lași partea
+dreaptă goală, Git folosește HEAD: `4382e73..` înseamnă `4382e73..HEAD`, „tot ce e după
+`4382e73`, până unde sunt eu”.
 
-Intervalele răspund la întrebări ca „ce e nou de la ultimul release?” sau „ce are
-branch-ul ăsta și main nu are?”, pe care le vei întâlni la branch-uri.
+Intervalele răspund la întrebări ca „ce e nou de la ultima versiune?”. Cu branch-urile,
+mai târziu în curs, vor răspunde și la „ce are branch-ul ăsta și `main` nu are?”.
 
 ---
 

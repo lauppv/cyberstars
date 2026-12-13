@@ -4,25 +4,26 @@ You: I'm halfway through the search page, and the gold colours in style.css...
 Maya: Stash it all. The new search.html too, or it'll sit in the way.
 ```
 
-Plain `git stash` takes your changes to **tracked** files. A new file Git doesn't track
-yet stays in the folder: it's in the way, and it could slip into the next commit.
+Plain `git stash` takes only your changes to **tracked** files, the ones Git already
+knows. A new file that Git doesn't track yet stays in the folder. There it's in the way,
+and it could slip into the next commit by accident.
 
-`-u` ("untracked") stashes new files too:
+`-u` ("untracked") puts new files aside too:
 
 ```bash
 git stash -u
 ```
 
-Now the folder is truly clean, as in the last commit, and `git stash pop` brings back
-everything, the new files included, still untracked.
+Now the folder is really clean, exactly as in the last commit. And `git stash pop`
+brings everything back, the new files included, still untracked.
 
-| Command        | Stashes                       |
+| Command        | Puts aside                    |
 | -------------- | ----------------------------- |
 | `git stash`    | changes to tracked files      |
 | `git stash -u` | those, and new files          |
 | `git stash -a` | those, and even ignored files |
 
-`git stash -u -m "search page"` gives it a name as well, as you learned.
+You can name it as well, as you learned: `git stash -u -m "search page"`.
 
 ---
 

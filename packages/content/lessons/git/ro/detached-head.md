@@ -2,15 +2,16 @@
 Lukas: Pentru notele de release îmi trebuie primul motto al site-ului, din README-ul primului commit al Mayei. Ea l-a schimbat între timp. Poți să te uiți?
 ```
 
-Poți să vizitezi orice commit și să vezi proiectul exact cum era. Dă-i lui
-`git switch` un commit, cu `--detach`:
+`git switch` te duce pe un branch. Te poate duce și la orice commit anume, ca să vezi
+proiectul exact cum era atunci. Dă-i commit-ul cu `--detach`:
 
 ```bash
 git switch --detach 02bc6aa
 ```
 
-Acum în folderul tău sunt fișierele din commit-ul ăla. Le poți citi, rula, te poți
-uita în jur. (Comanda mai veche `git checkout 02bc6aa` face același lucru.)
+Folderul tău conține acum fișierele din commit-ul acela. Le poți citi, rula, te poți
+uita în jur, ca la o vizită la muzeul propriului proiect. (Comanda mai veche
+`git checkout 02bc6aa` face același lucru.)
 
 ```guess
 {
@@ -89,12 +90,15 @@ uita în jur. (Comanda mai veche `git checkout 02bc6aa` face același lucru.)
 }
 ```
 
-### Detached HEAD
+### HEAD detașat
 
-Git îți spune că ești în starea "detached HEAD". Sună înfricoșător, dar înseamnă doar
-că HEAD e pe un commit, nu pe un branch. Dacă ai face acum un commit, niciun branch nu
-s-ar muta pe el și, după ce pleci, ar fi greu de găsit. Așa că uită-te, dar nu face
-commit aici.
+Git îți spune că ești în starea „detached HEAD” (HEAD detașat). Sună înfricoșător, dar
+înseamnă doar că HEAD e pe un commit, nu pe un branch. În panou, eticheta se face
+galbenă și scrie doar `HEAD`, fără săgeata spre un branch. Ține mouse-ul pe ea și îți
+spune același lucru.
+
+De ce contează? Dacă ai face un commit acum, niciun branch n-ar urca la el. Odată ce
+pleci, ar fi greu de găsit din nou. Așa că uită-te, dar nu face commit-uri aici.
 
 Ca să te întorci, treci pe branch-ul tău:
 
@@ -102,7 +106,7 @@ Ca să te întorci, treci pe branch-ul tău:
 git switch main
 ```
 
-Fișierele tale revin la cea mai nouă versiune, iar HEAD e din nou pe `main`.
+Fișierele tale revin la cea mai nouă versiune, iar `HEAD →` e din nou pe `main`.
 
 ---
 

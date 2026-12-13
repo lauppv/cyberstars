@@ -3,7 +3,7 @@ Lukas: Release day again! I pushed the release notes. Your stats page is committ
 Lukas: Then some cleaning: your stats-draft branch on the server isn't needed any more, its work is in the stats page. And I deleted old-test on the server; your list of branches should forget it.
 ```
 
-The team workflow so far:
+You can now work with a team through a server. Here is the whole workflow so far:
 
 | Command                             | What it does                                   |
 | ----------------------------------- | ---------------------------------------------- |
@@ -17,13 +17,14 @@ The team workflow so far:
 | `git push origin --delete <branch>` | deletes a branch on the server                 |
 | `git fetch --prune`                 | forgets branches the server deleted            |
 
-Tags are not pushed by `git push`. Send one by name:
+One new thing for today's task: tags. `git push` sends branches only, never tags. To
+send a tag, push it by its name:
 
 ```bash
 git push origin v2.3
 ```
 
-The rhythm of a day: pull, work, commit, pull again, push.
+The rhythm of a working day: pull, work, commit, pull again, push.
 
 ---
 

@@ -4,9 +4,12 @@ You: Sunt în mijlocul meniului nou din index.html...
 Maya: Pune-l deoparte, repară greșeala, apoi te întorci la el. Nu face commit la un meniu pe jumătate gata.
 ```
 
-Ești în mijlocul unui lucru și ai nevoie pentru câteva minute de un folder curat: un
-fix urgent, un pull, o privire pe alt branch. Munca ta nu e gata de commit. **git
-stash** o pune deoparte:
+Imaginează-ți că gătești și sună cineva la ușă. Nu arunci mâncarea și nici n-o servești
+pe jumătate gătită. Dai tigaia deoparte, deschizi ușa, apoi te întorci la gătit.
+
+**git stash** face același lucru cu munca ta. Uneori ești în mijlocul a ceva care nu e
+gata de commit și ai nevoie de un folder curat pentru câteva minute, de exemplu pentru o
+reparație urgentă. `git stash` îți pune schimbările deoparte:
 
 ```bash
 git stash
@@ -16,15 +19,25 @@ git stash
 Saved working directory and index state WIP on main: 5314f7f Add a footer
 ```
 
-Schimbările tale din fișierele urmărite pleacă din folder și ajung într-un loc sigur,
-**stash**-ul. Folderul e din nou curat, ca în ultimul commit. Faci ce ai de făcut,
-apoi îți aduci munca înapoi:
+Hai să citim răspunsul lui Git:
+
+- „working directory” e numele lung dat de Git folderului tău de lucru, iar „index” e
+  un nume mai vechi al zonei de staging. Deci Git a salvat ce era în amândouă;
+- `WIP` vine de la „work in progress”, adică muncă în desfășurare, încă neterminată;
+- `on main: 5314f7f Add a footer` spune unde erai: pe `main`, deasupra commit-ului
+  `5314f7f`.
+
+Schimbările tale pleacă din folder și ajung într-un loc sigur, **stash**-ul. Folderul e
+din nou curat, exact ca în ultimul commit. Uită-te la panou: la Modificate scrie „Nimic”,
+iar numărul de la Stash-uri a urcat de la 0 la 1.
+
+Acum fă ce ai de făcut. Când ai terminat, adu-ți munca înapoi:
 
 ```bash
 git stash pop
 ```
 
-`pop` pune schimbările înapoi în folder și le scoate din stash.
+`pop` pune schimbările înapoi în folder și le scoate din stash. Stash-uri revine la 0.
 
 ```places
 {
@@ -74,8 +87,9 @@ git stash pop
 }
 ```
 
-Un fișier nou, pe care Git încă nu-l urmărește, nu intră în stash. Adaugă `-u` ca să
-le iei și pe astea: `git stash -u`.
+Încă ceva: `git stash` ia doar schimbările din fișierele pe care Git le urmărește deja.
+Un fișier nou, pe care Git nu l-a salvat niciodată, rămâne în folder. Adaugă `-u` ca să-l
+pui și pe el deoparte: `git stash -u`. Îl exersezi puțin mai târziu.
 
 ---
 

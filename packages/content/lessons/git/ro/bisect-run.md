@@ -3,9 +3,10 @@ Camille: Pagina și-a pierdut fontul: totul apare în Times New Roman. La v1.0 e
 Lukas: Nu le verifica de mână. Ți-am lăsat check.sh în folderul home: iese cu 0 când style.css are fontul și cu 1 când nu. Lasă bisect să-l ruleze.
 ```
 
-În `git bisect` ai verificat tu fiecare commit și ai răspuns good sau bad. Când un
-script poate să-ți spună, **git bisect run** răspunde în locul tău: rulează scriptul
-pe fiecare commit și ia codul de ieșire 0 ca good și 1 ca bad.
+La `git bisect`, ai verificat singur fiecare commit și ai răspuns good sau bad. Când un
+script poate spune asta, **git bisect run** răspunde în locul tău. Rulează scriptul pe
+fiecare commit și îi citește codul de ieșire, numărul pe care îl dă înapoi un program
+când se termină: 0 înseamnă bun, 1 înseamnă stricat.
 
 ```bash
 git bisect start HEAD v1.0
@@ -19,11 +20,11 @@ singur până afișează primul commit stricat:
 ab6de439308bb204975203231e423d0b9dd33a1b is the first bad commit
 ```
 
-Îl închei cu `git bisect reset`, ca înainte.
+Încheie cu `git bisect reset`, ca înainte.
 
-Scriptul trebuie să stea **în afara** repository-ului sau să fie în fiecare commit:
-bisect trece pe commit-uri vechi, iar un script adăugat abia de curând ar dispărea
-la jumătatea drumului. De asta l-a pus Lukas în folderul tău home.
+Un lucru de urmărit: scriptul trebuie să stea **în afara** repository-ului, sau să fie în
+fiecare commit. Bisect te duce la commit-uri vechi, iar un script adăugat abia de curând
+ar dispărea la jumătatea drumului. De aceea Lukas l-a pus în folderul tău personal.
 
 ---
 

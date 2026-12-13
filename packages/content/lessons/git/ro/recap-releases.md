@@ -3,12 +3,13 @@ Maya: Lumea a găsit o greșeală de scriere în 2.1: README-ul zice "Lern to co
 Lukas: Atunci e 2.1.1. Repar-o pe branch-ul de release, pune VERSION la 2.1.1, pune-i tag, dă push la tot. Fă merge la release în main ca fix-ul să ajungă și acolo, și fă-mi fișierul de descărcat.
 ```
 
-Un patch release, de la început până la descărcare:
+O versiune de reparații (patch release), o versiune mică doar cu reparații, merge de la
+început până la descărcare așa:
 
-- reparațiile ajung pe branch-ul de release, nu pe `main`;
+- reparațiile merg pe branch-ul de versiune, nu pe `main`;
 - versiunea crește în ultima ei parte, `2.1.0` → `2.1.1`;
 - un tag adnotat o marchează, trimis cu push după nume;
-- branch-ul de release intră prin merge în `main`, ca să nu se piardă nicio reparație;
+- branch-ul de versiune e unit în `main`, ca să nu se piardă nicio reparație;
 - `git archive` împachetează tag-ul pentru descărcare.
 
 ---

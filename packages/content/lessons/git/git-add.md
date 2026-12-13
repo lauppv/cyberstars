@@ -2,15 +2,21 @@
 Camille: The about page is ready, can you put it in the next commit? Only the page, please. My colours in style.css were just a test, they are not ready.
 ```
 
-A commit does not take every change in the folder. You choose what goes in. The
-place where you put the chosen changes is the **staging area**: think of it as a
-box you fill before you close it and send it.
+A commit doesn't take every change in the folder. You choose what goes into it. Why?
+Because sometimes you changed two things and only one of them is ready, like Camille
+here: her page is ready, her colours are not.
+
+The place where you put the changes you chose is the **staging area**. Think of it as a
+box you are packing to send. You put things into the box one by one, and when you are
+happy with it, you close it and send it. Closing the box is the commit.
 
 So a change goes through three places:
 
-1. the **work folder**, where you change files;
-2. the **staging area**, with **git add**;
-3. the **history**, with `git commit`, in the next lesson.
+1. the **work folder**, where you change your files;
+2. the **staging area**, the box. You put a change there with **git add**;
+3. the **history**. The box goes there with `git commit`, in the next lesson.
+
+Watch how the two files move:
 
 ```places
 {
@@ -58,19 +64,24 @@ So a change goes through three places:
 }
 ```
 
-`git add` takes the files you name:
+`git add` takes the names of the files to put in the box:
 
 ```bash
 git add notes.txt todo.txt
 ```
 
-`git add .` takes every change in the folder you are in, and below it. It is quick,
-but it takes everything, also what you did not mean to commit. Name the files when
-you are not sure.
+There is also `git add .`, where the dot means "this folder". It takes every change in
+the folder you are in, and in all the folders inside it. It's quick, but it takes
+everything, also what you didn't mean to commit. When you are not sure, name the files
+one by one.
 
-After `git add`, `git status` lists the file under "Changes to be committed": it is
-staged. If you change the file again after adding it, the new change is not staged.
-Git staged the file as it was when you ran `git add`, so add it again.
+After `git add`, `git status` lists the file under a new heading, "Changes to be
+committed": the file is **staged**, it is in the box. In the panel it moves from
+Changed to Staged. A new file shows there with an `A`, for "added".
+
+One thing surprises everybody at first. If you change a file again after `git add`,
+the new change is not in the box. Git put the file in the box as it was at the moment
+of `git add`, like a photo. So after a new change, add the file again.
 
 ---
 

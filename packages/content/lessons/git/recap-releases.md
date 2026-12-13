@@ -3,11 +3,12 @@ Maya: People found a typo on 2.1: the README says "Lern to code". It's on main t
 Lukas: Then it's 2.1.1. Fix it on the release branch, set VERSION to 2.1.1, tag it, push it all. Merge the release into main so the fix lands there too, and make me the download file.
 ```
 
-A patch release, from start to download:
+A patch release, a small version with only bug fixes, goes from start to download like
+this:
 
 - fixes go on the release branch, not on `main`;
 - the version goes up in its last part, `2.1.0` → `2.1.1`;
-- an annotated tag marks it, pushed by name;
+- an annotated tag marks it, pushed by its name;
 - the release branch is merged into `main`, so no fix is lost;
 - `git archive` packs the tag for download.
 

@@ -2,27 +2,43 @@
 Oliver: Review la branch-ul tău quiz: titlul paginii spune "Daliy Quiz". Te rog repară-l în commit-ul care a adăugat pagina, nu într-un al patrulea commit. Vreau trei commit-uri curate.
 ```
 
-`git commit --amend` repară **ultimul** commit. Ca să repari unul mai vechi, faci un
-commit mic care spune ce commit repară, apoi lași un rebase să-l topească în el.
+`git commit --amend` repară doar **ultimul** commit. Ca să repari unul mai vechi, o faci
+în doi pași: întâi faci un commit mic care spune ce commit repară, apoi lași un rebase
+să-l topească în commit-ul acela.
 
-Întâi fix-ul, marcat cu **--fixup** și cu commit-ul căruia îi aparține:
+Pasul unu, reparația, marcată cu **--fixup** și commit-ul căruia îi aparține:
 
 ```bash
 git commit -a --fixup=HEAD~2
 ```
 
-Git îi scrie mesajul pentru tine: `fixup! Add the quiz page`. Apoi un rebase interactiv
-cu **--autosquash** mută fiecare commit `fixup!` imediat după ținta lui și le topește
-împreună:
+Git scrie mesajul pentru tine: `fixup! Add the quiz page`, ca toată lumea să vadă la ce
+folosește.
+
+Pasul doi, un rebase cu **-i** și **--autosquash**:
 
 ```bash
 git rebase -i --autosquash main
 ```
 
-`-i` deschide lista commit-urilor într-un editor, ca s-o schimbi de mână. Terminalul
-ăsta nu are editor, așa că Git păstrează lista cum a scris-o, iar ea e deja bună. Pe
-calculatorul tău, salvează lista și închide editorul. `main` e locul de unde pornește
-branch-ul tău: rebase-ul rescrie commit-urile de după el.
+`main` e locul de unde pornește branch-ul tău: rebase-ul face din nou fiecare commit de
+după el. `-i` înseamnă „interactiv”: de obicei Git îți arată întâi o listă cu acele
+commit-uri, câte unul pe rând, și te lasă s-o schimbi de mână înainte să înceapă. Iată
+cum arată lista:
+
+```text
+pick 1a2b3c4 Add the quiz page
+fixup 9f8e7d6 fixup! Add the quiz page
+pick 5d6e7f8 Add the quiz script
+pick 0a1b2c3 Link the quiz
+```
+
+Fiecare rând e un commit și ce să facă cu el: `pick` înseamnă „păstrează-l”, iar `fixup`
+înseamnă „topește-l în commit-ul de deasupra”. `--autosquash` ți-a pregătit lista: a
+mutat commit-ul `fixup!` imediat sub ținta lui și l-a marcat `fixup`. Pe calculatorul
+tău, lista se deschide într-un editor de text, iar tu o salvezi și închizi editorul.
+Terminalul ăsta n-are editor, așa că Git folosește lista exact cum a pregătit-o, și e
+deja bună.
 
 ```repo
 {
@@ -126,8 +142,8 @@ branch-ul tău: rebase-ul rescrie commit-urile de după el.
 }
 ```
 
-Rescrie istoricul, așa că fă-l doar pe commit-uri pe care nu le are nimeni
-altcineva, sau cu `--force-with-lease` pe un branch care e numai al tău.
+Rescrie istoricul, așa că folosește-l doar pe commit-uri pe care nu le mai are nimeni,
+sau cu `--force-with-lease` pe un branch care e numai al tău.
 
 ---
 

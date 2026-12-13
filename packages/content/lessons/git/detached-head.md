@@ -2,15 +2,16 @@
 Lukas: For the release notes I need the site's very first motto, from the README of Maya's first commit. She changed it since. Can you look it up?
 ```
 
-You can visit any commit and see the project exactly as it was. Give `git switch` a
-commit with `--detach`:
+`git switch` takes you to a branch. It can also take you to any single commit, so you
+can see the project exactly as it was back then. Give it the commit with `--detach`:
 
 ```bash
 git switch --detach 02bc6aa
 ```
 
 Your folder now holds the files of that commit. You can read them, run them, look
-around. (The older command `git checkout 02bc6aa` does the same.)
+around, like a visit to a museum of your own project. (The older command
+`git checkout 02bc6aa` does the same.)
 
 ```guess
 {
@@ -91,10 +92,12 @@ around. (The older command `git checkout 02bc6aa` does the same.)
 
 ### Detached HEAD
 
-Git tells you that you are in "detached HEAD" state. It sounds scary, but it only
-means HEAD is on a commit, not on a branch. If you made a commit now, no branch would
-move to it, and once you leave it would be hard to find. So look, but don't commit
-here.
+Git tells you that you are in "detached HEAD" state. It sounds scary, but it only means
+that HEAD is on a commit, not on a branch. In the panel, the label turns yellow and
+says just `HEAD`, without the arrow to a branch. Point at it and it tells you the same.
+
+Why does it matter? If you made a commit now, no branch would move up to it. Once you
+left, it would be hard to find again. So look, but don't commit here.
 
 To come back, switch to your branch:
 
@@ -102,7 +105,7 @@ To come back, switch to your branch:
 git switch main
 ```
 
-Your files are back to the newest version, and HEAD is on `main` again.
+Your files are back to the newest version, and `HEAD →` is on `main` again.
 
 ---
 

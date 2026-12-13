@@ -4,9 +4,13 @@ You: I'm in the middle of the new menu in index.html...
 Maya: Put it aside, fix the typo, then pick it up again. Don't commit a half-done menu.
 ```
 
-You are in the middle of something and need a clean folder for a few minutes: an
-urgent fix, a pull, a look at another branch. Your work is not ready to commit.
-**git stash** puts it aside:
+Imagine you are cooking and someone rings the doorbell. You don't throw the food away,
+and you don't serve it half cooked. You put the pan aside, open the door, and then go
+back to cooking.
+
+**git stash** does the same with your work. Sometimes you are in the middle of
+something that is not ready to commit, and you need a clean folder for a few minutes,
+for an urgent fix for example. `git stash` puts your changes aside:
 
 ```bash
 git stash
@@ -16,15 +20,26 @@ git stash
 Saved working directory and index state WIP on main: 5314f7f Add a footer
 ```
 
-Your changes to tracked files leave the folder and go to a safe place, the **stash**.
-The folder is clean again, as in the last commit. Do what you need, then bring your
-work back:
+Let's read Git's answer:
+
+- "working directory" is Git's long name for your work folder, and "index" is an
+  older name for the staging area. So Git saved what was in both;
+- `WIP` stands for "work in progress": work that is not finished yet;
+- `on main: 5314f7f Add a footer` says where you were: on `main`, on top of the commit
+  `5314f7f`.
+
+Your changes leave the folder and go to a safe place, the **stash**. The folder is
+clean again, exactly as in the last commit. Look at the panel: Changed says "Nothing",
+and the number under Stashes went from 0 to 1.
+
+Now do what you need to do. When you are done, bring your work back:
 
 ```bash
 git stash pop
 ```
 
-`pop` puts the changes back in the folder and takes them off the stash.
+`pop` puts the changes back in the folder and takes them out of the stash. Stashes
+goes back to 0.
 
 ```places
 {
@@ -74,8 +89,9 @@ git stash pop
 }
 ```
 
-A new file that Git does not track yet is not stashed. Add `-u` to take those too:
-`git stash -u`.
+One more thing: `git stash` only takes changes to files that Git already tracks. A new
+file that Git has never saved stays in the folder. Add `-u` to put those aside too:
+`git stash -u`. You'll practise it a little later.
 
 ---
 

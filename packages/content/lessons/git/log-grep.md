@@ -3,23 +3,25 @@ Camille: For the monthly notes I need every fix we made. Can you find the commit
 ```
 
 `--grep` filters by the **message**: it keeps the commits whose message contains the
-text you give.
+text you give. Its name comes from `grep`, the Linux command that searches text.
 
 ```bash
 git log --oneline --grep=footer
 ```
 
-The text is case sensitive: `--grep=fix` doesn't find `Fix the footer`. Add `-i` to
-ignore case:
+Capital letters matter here too: `--grep=fix` doesn't find `Fix the footer`. Add `-i`
+to ignore the difference. The `i` is for "ignore case", and the case of a letter is
+whether it is capital or small:
 
 ```bash
 git log --oneline -i --grep=fix
 ```
 
-Good messages make this work: when every bug fix starts with `Fix`, one `--grep` lists
-them all. One more reason to write clear messages.
+This is where good messages pay off. When every bug fix starts with `Fix`, one `--grep`
+finds them all. One more reason to write clear messages.
 
-`--author`, `--since` and `--grep` combine: all of them must match.
+Filters also work together: `--author`, `--since` and `--grep` in one command keep only
+the commits that match all of them.
 
 ---
 

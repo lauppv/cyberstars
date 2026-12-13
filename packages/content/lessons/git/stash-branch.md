@@ -2,10 +2,10 @@
 Diego: Remember the menu you stashed last week? main has moved since, I made the title louder. If you pop it on main now it'll clash. Put it on a branch of its own instead, called menu, and commit it there.
 ```
 
-A stash remembers the commit it was made on. When the branch moved on a lot since,
-`git stash pop` may clash with the new commits. **git stash branch** avoids that: it
-makes a new branch starting at the stash's own commit, switches to it, and pops the
-stash there, where it fits for sure.
+A stash remembers the commit it was made on. If the branch moved on a lot since then,
+`git stash pop` may clash with the new commits and give you a conflict.
+**git stash branch** avoids that. It makes a new branch that starts at the stash's own
+commit, switches to it, and pops the stash there, where it fits for sure:
 
 ```bash
 git stash branch menu
@@ -90,10 +90,10 @@ git stash branch menu
 }
 ```
 
-Commit them there like any work. Later the branch is merged or rebased like any other,
-and a conflict, if any, is solved then.
+Then commit the changes there, like any work on a branch. Later the branch is merged or
+rebased like any other, and if there is a conflict, you solve it then, calmly.
 
-With several stashes, name one: `git stash branch menu stash@{1}`.
+With several stashes, name the one you want: `git stash branch menu stash@{1}`.
 
 ---
 

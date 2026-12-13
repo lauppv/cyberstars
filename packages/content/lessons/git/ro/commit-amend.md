@@ -2,17 +2,17 @@
 Camille: Ultimul tău commit zice "pgae" și nu are contact.css, așa că pagina n-are stil. Încă nu i-ai dat push, nu? Atunci repară pur și simplu commit-ul ăla.
 ```
 
-Ai făcut un commit și ai văzut greșeala imediat după: o greșeală de scriere în mesaj,
-un fișier uitat. Cât timp commit-ul e încă doar al tău, îl poți reface cu
-**git commit --amend**:
+Ai făcut un commit și imediat după ai văzut greșeala: o greșeală de scriere în mesaj sau
+un fișier uitat. Cât timp commit-ul e doar al tău, îl poți reface cu
+**git commit --amend**. „Amend” înseamnă a corecta:
 
 ```bash
 git add footer.css
 git commit --amend -m "Add the footer style"
 ```
 
-Git face un commit nou în locul ultimului: tot ce era în el, plus ce e acum în
-staging, cu mesajul nou. Commit-ul vechi iese din branch.
+Git face un commit nou în locul ultimului: tot ce era în el, plus ce e acum în staging,
+cu mesajul nou. Commit-ul vechi pleacă de pe branch.
 
 ```repo
 {
@@ -80,8 +80,9 @@ staging, cu mesajul nou. Commit-ul vechi iese din branch.
 
 Fără `-m`, Git păstrează mesajul vechi. E util când lipsea doar un fișier.
 
-Ca `git reset`, amend-ul rescrie istoricul: commit-ul nou are un id nou. Fă amend
-doar pe commit-uri cărora nu le-ai dat push.
+Ca `git reset`, amend rescrie istoricul: commit-ul nou are un id nou, pentru că id-ul e
+calculat din ce conține commit-ul. Așa că corectează doar commit-uri pe care nu le-ai
+trimis pe server.
 
 ---
 

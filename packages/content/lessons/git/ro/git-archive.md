@@ -3,23 +3,27 @@ Lukas: Pagina de descărcare are nevoie de versiunea 2.0 într-un singur fișier
 Lukas: După aia despachetează-l în ~/check și uită-te, înainte să-l pun online.
 ```
 
-Dacă ai împacheta folderul de mână, ai lua ce e în el acum: schimbările tale fără
-commit, fișierele pe care Git le ignoră, chiar și `.git`. **git archive** împachetează
-în schimb un commit, exact cum a fost salvat:
+Ca oamenii să poată descărca o versiune, o împachetezi într-un singur fișier. Dacă ai
+împacheta folderul de mână, ai lua ce e în el chiar acum: schimbările tale care nu sunt
+în commit, fișierele pe care Git le ignoră și chiar `.git`. **git archive** împachetează
+în schimb un commit, exact cum a fost pus în commit:
 
 ```bash
 git archive --format=tar.gz --prefix=cyberstars-2.0/ -o ~/cyberstars-2.0.tar.gz v2.0
 ```
 
-| Parte                        | Înseamnă                                         |
+E o comandă lungă, așa că iat-o bucată cu bucată:
+
+| Bucata                       | Înseamnă                                         |
 | ---------------------------- | ------------------------------------------------ |
 | `--format=tar.gz`            | un fișier tar comprimat cu gzip (merge și `zip`) |
 | `--prefix=cyberstars-2.0/`   | fiecare fișier în folderul ăsta, terminat cu `/` |
-| `-o ~/cyberstars-2.0.tar.gz` | unde îl scrie                                    |
+| `-o ~/cyberstars-2.0.tar.gz` | unde să-l scrie                                  |
 | `v2.0`                       | ce commit: un tag, un branch sau un id           |
 
-Ca să despachetezi un `.tar.gz`: `tar` cu `-x` (extract), `-z` (gzip), `-f` (fișierul)
-și `-C` pentru folderul în care despachetezi, care trebuie să existe:
+Un fișier `.tar.gz` înseamnă multe fișiere puse laolaltă (tar) și apoi micșorate (gzip),
+ca o arhivă zip. Ca să-l despachetezi, folosește `tar` cu `-x` (extrage), `-z` (gzip),
+`-f` (fișierul) și `-C` pentru folderul în care despachetezi, care trebuie să existe:
 
 ```bash
 mkdir ~/check

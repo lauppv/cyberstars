@@ -3,29 +3,29 @@ Lukas: Tag-ul tău v2.1 e pe cel mai nou commit de pe main, Add dark mode. Trebu
 Lukas: Pune-l unde trebuie, cu mesajul Release 2.1, și trimite-l pe server.
 ```
 
-Un tag nu se mută niciodată singur, iar `git tag` refuză un nume deja folosit. Ca să
-pui un tag în altă parte, îl ștergi și îl faci din nou, pe commit-ul pe care îl vrei,
-scris după numele tag-ului:
+Un tag nu se mută niciodată singur, iar `git tag` refuză un nume deja luat. Așa că, ca
+să pui un tag în alt loc, îl ștergi și îl faci din nou, pe commit-ul pe care îl vrei. Dă
+commit-ul (sau un branch, pentru cel mai nou commit al lui) imediat după numele
+tag-ului:
 
 ```bash
 git tag -d v2.1
 git tag -a v2.1 release-2.1 -m "Release 2.1"
 ```
 
-Tag-urile nu ajung pe server cu `git push`, care trimite branch-uri. Dai push la un tag
-după nume, sau la toate tag-urile pe care le ai cu `--tags`:
+Ține minte: `git push` trimite branch-uri, niciodată tag-uri. Dă push unui tag după
+nume, sau tuturor tag-urilor tale cu `--tags`:
 
 ```bash
 git push origin v2.1
 git push --tags
 ```
 
-`git log --oneline -1 v2.1` îți arată pe ce commit e un tag.
+`git log --oneline -1 v2.1` arată pe ce commit stă un tag.
 
-Odată ce un tag e pe server, nu-l mai muta: colegii tăi poate l-au luat deja cu fetch,
-iar Git nu actualizează un tag pe care îl au. Fă mai bine o versiune nouă, `v2.1.1`. Un
-tag trimis din greșeală se șterge de pe server ca un branch:
-`git push origin --delete v2.1`.
+Odată ce un tag e pe server, nu-l mai muta: colegii tăi l-au putut aduce deja, iar Git
+nu actualizează un tag pe care îl au. Fă în schimb o versiune nouă, `v2.1.1`. Un tag
+trimis din greșeală se șterge de pe server ca un branch: `git push origin --delete v2.1`.
 
 ---
 

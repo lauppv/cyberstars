@@ -2,16 +2,16 @@
 Maya: Ai scris pagina de contact, super. Pune-o pe un branch separat, contact-page, și fă-i commit acolo. "Add the contact page", te rog. main rămâne cum e până ne uităm pe ea.
 ```
 
-De obicei faci un branch și treci pe el în același timp, așa că `git switch` le face pe
-amândouă cu `-c`, de la „create”:
+De obicei, să faci un branch și să treci pe el merg împreună, așa că `git switch` le
+poate face pe amândouă deodată, cu `-c`, de la „create” (a crea):
 
 ```bash
 git switch -c search
 ```
 
-Asta face `search` pe commit-ul pe care ești și mută HEAD pe el, dintr-odată.
-Schimbările tale fără commit vin cu tine, așa că poți porni un branch chiar și după ce
-ai început munca.
+Asta face `search` pe commit-ul pe care ești și mută HEAD pe el, dintr-un singur pas.
+Schimbările tale care nu sunt în commit vin cu tine, așa că poți începe un branch chiar
+și după ce ai început munca.
 
 Commit-urile pe care le faci acum merg pe branch-ul nou. `main` rămâne unde era.
 
@@ -95,7 +95,7 @@ Commit-urile pe care le faci acum merg pe branch-ul nou. `main` rămâne unde er
 }
 ```
 
-`git checkout -b search` e varianta mai veche pentru același lucru.
+`git checkout -b search` e felul mai vechi de a spune același lucru.
 
 ---
 

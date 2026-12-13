@@ -2,17 +2,20 @@
 Maya: Pentru commit-urile CyberStars, te rog să folosești adresa de echipă, you@cyberstars.example. Dar doar în repository-ul ăsta: celelalte proiecte ale tale să rămână cu adresa ta.
 ```
 
-Git își citește setările din trei locuri, fiecare mai precis decât cel dinainte:
+Îți amintești de `--global` din lecția despre `git config`? E unul din trei niveluri. Git
+își citește setările din trei locuri, fiecare mai aproape de proiectul tău decât cel
+dinainte:
 
-| Nivel  | Opțiune                    | Fișier           | Se aplică la                     |
-| ------ | -------------------------- | ---------------- | -------------------------------- |
-| system | `--system`                 | `/etc/gitconfig` | toți utilizatorii calculatorului |
-| global | `--global`                 | `~/.gitconfig`   | toate repository-urile tale      |
-| local  | `--local` (sau fără nimic) | `.git/config`    | doar repository-ul ăsta          |
+| Nivel  | Opțiune               | Fișier           | Se aplică la                         |
+| ------ | --------------------- | ---------------- | ------------------------------------ |
+| system | `--system`            | `/etc/gitconfig` | fiecare utilizator al calculatorului |
+| global | `--global`            | `~/.gitconfig`   | toate repository-urile tale          |
+| local  | `--local` (sau nimic) | `.git/config`    | doar repository-ul ăsta              |
 
-Când o setare e în mai multe locuri, câștigă cea mai precisă: local înaintea lui
-global, global înaintea lui system. Așa că îți setezi numele o singură dată, global, și
-schimbi doar ce e diferit în repository-ul care are nevoie:
+Când aceeași setare e în mai multe locuri, câștigă cea mai apropiată: local înaintea
+lui global, global înaintea lui system. E ca regulile de acasă, de la școală și din
+țară: aici contează regula cea mai precisă. Așa că îți setezi numele o dată, global, și
+schimbi doar ce e diferit în singurul repository care are nevoie:
 
 ```bash
 git config --local user.email work@example.com
@@ -24,7 +27,7 @@ Ca să vezi fiecare setare și fișierul din care vine:
 git config --list --show-origin
 ```
 
-Iar ca să citești una: `git config user.email` îți dă valoarea care câștigă aici,
+Iar ca să citești una: `git config user.email` o dă pe cea care câștigă aici, iar
 `git config --global user.email` pe cea globală.
 
 ---

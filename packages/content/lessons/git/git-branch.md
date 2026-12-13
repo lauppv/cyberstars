@@ -2,20 +2,22 @@
 Camille: I want to try a dark mode for the site, but it will take a week and main must keep working. Can you make a branch called dark-mode for it?
 ```
 
-Until now every commit went on one line, `main`. A real team works on many things at
-once: a new page, a bug fix, an experiment. Each one gets its own line, a
-**branch**, so they don't get in each other's way.
+Until now, every commit went on one line, `main`. But a real team works on many things
+at once: a new page, a bug fix, an experiment. If they all went on `main`, a half-done
+experiment would get in the way of an urgent fix. So each piece of work gets its own
+line of history, a **branch**, like the branches of a tree growing from the same trunk.
 
-A branch is only a name on a commit. `main` is a branch too. Making one is instant
-and costs nothing: Git just writes a new label.
+You already know from the `.git` lesson what a branch really is: just a name that sits
+on a commit. `main` is a branch too. That is why making one is instant and costs
+nothing: Git only writes a new label.
 
 ```bash
 git branch search
 ```
 
-This makes a branch called `search` on the commit you are on. You stay where you
-were. To list the branches, run `git branch` with no name: the one you are on has a
-`*` in front.
+This makes a branch called `search` on the commit you are on. You stay where you were:
+it only makes the label. To list the branches, run `git branch` with no name. The one
+you are on has a `*` in front of it:
 
 ```bash
 git branch
@@ -25,6 +27,8 @@ git branch
 * main
   search
 ```
+
+In the panel, the new label appears next to `main`, on the same dot.
 
 ```repo
 {
@@ -77,8 +81,8 @@ git branch
 }
 ```
 
-Branch names are short and say what the work is: `search`, `fix-login`,
-`new-footer`. Use dashes, no spaces.
+Branch names are short and say what the work is: `search`, `fix-login`, `new-footer`.
+Use dashes between the words, never spaces.
 
 ---
 

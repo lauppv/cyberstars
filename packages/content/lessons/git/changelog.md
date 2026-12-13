@@ -3,18 +3,23 @@ Maya: Version 2.1 needs its changelog: what changed since 2.0, one line per comm
 Maya: Oh, and who did the most work since 2.0? I want to thank them in the release post.
 ```
 
-A tag is a commit, so ranges work with tags: `v2.0..HEAD` is every commit since 2.0.
-`--format` writes each one the way you want, here as a list item:
+A **changelog** is a list of what changed in each version, for the people who use the
+project. Git can write most of it for you.
+
+A tag is a name for a commit, so ranges work with tags too: `v2.0..HEAD` is every commit
+since version 2.0. And `--format` writes each commit the way you want, here as a list
+item:
 
 ```bash
 git log --format='- %s' v2.0..HEAD
 ```
 
-`%s` is the subject; others are `%an` (author), `%h` (short id) and `%ad` (date). With
-`>` the list goes into a file instead of the screen.
+In the format, `%s` stands for the subject. Others are `%an` (the author's name), `%h`
+(the short id) and `%ad` (the date). Add `>` and a file name to send the list into a
+file instead of the screen.
 
-To count who wrote what, **git shortlog** groups commits by author. `-s` gives only the
-counts, `-n` sorts by them:
+To count who wrote what, you know **git shortlog** from the history part. Give it the
+range, so it counts only those commits:
 
 ```bash
 git shortlog -sn v2.0..HEAD
@@ -26,9 +31,6 @@ git shortlog -sn v2.0..HEAD
      1	Maya Thompson
      1	Oliver Bennett
 ```
-
-Give `shortlog` a range or a branch: alone, in a terminal like this one, it waits for a
-log on its input and prints nothing.
 
 ---
 

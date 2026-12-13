@@ -8,9 +8,9 @@ Shipping a patch release is the recap of the Releases part, done in the worktree
 2. an annotated tag `v2.1.1` on it;
 3. the branch and the tag pushed.
 
-A worktree shares the repository: the tag you make in `~/hotfix` is in `~/cyberstars`
-too, and `origin` is the same server. `git push` there pushes `release-2.1`, the branch
-that folder is on.
+Remember that a worktree shares the repository: the tag you make in `~/hotfix` is in
+`~/cyberstars` too, and `origin` is the same server. `git push` in `~/hotfix` pushes
+`release-2.1`, the branch that folder is on.
 
 ---
 

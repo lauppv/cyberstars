@@ -2,13 +2,17 @@
 Camille: Ultimele tale două commit-uri se numesc "wip" și "more wip" și amestecă stilul meniului cu meniul în sine. Le poți reface? Aș vrea întâi stilul, într-un commit separat. Meniul din index.html nu e gata încă, lasă-l deoparte deocamdată.
 ```
 
-Știi deja un fel de `git reset`: `--soft` ia înapoi commit-uri și le păstrează
-schimbările în staging. Fără niciun flag, Git folosește alt fel, **--mixed**: ia înapoi
-commit-urile și le păstrează schimbările în fișierele tale, dar **nu în staging**.
+Cunoști un fel de `git reset`: `--soft` ia commit-urile înapoi și le păstrează
+schimbările în staging, în cutie. Fără nicio opțiune, Git folosește alt fel,
+**--mixed**. Și el ia commit-urile înapoi, dar le pune schimbările în fișierele tale,
+**nu în staging**. Cutia e goală și alegi din nou de la zero.
 
 ```bash
 git reset HEAD~2
 ```
+
+Asta ia înapoi cele mai noi două commit-uri. `main` se mută înapoi cu două commit-uri,
+iar tot ce au schimbat ele te așteaptă în folder.
 
 ```places
 {
@@ -39,13 +43,13 @@ git reset HEAD~2
 }
 ```
 
-| Comanda                   | Commit-urile | Schimbările lor                  |
+| Comandă                   | Commit-urile | Schimbările lor                  |
 | ------------------------- | ------------ | -------------------------------- |
 | `git reset --soft HEAD~2` | luate înapoi | în staging                       |
 | `git reset HEAD~2`        | luate înapoi | în fișierele tale, nu în staging |
 
-Îl folosești când vrei să împarți altfel schimbările în commit-uri. Ca orice reset,
-doar pentru commit-uri pe care nu le are nimeni altcineva.
+Folosește-l când vrei să împarți schimbările în commit-uri altfel. Ca orice reset, doar
+pentru commit-uri pe care nu le mai are nimeni.
 
 ---
 

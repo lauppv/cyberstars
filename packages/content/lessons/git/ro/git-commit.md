@@ -2,37 +2,64 @@
 Camille: Mersi! about.html e în staging. Faci tu commit-ul? Pune-i numele "Add the about page", așa denumim lucrurile aici.
 ```
 
-**git commit** ia tot ce e în zona de staging și salvează totul în istoric ca un
-commit nou. Numele și emailul tău vin din `git config`, data din ceas, iar mesajul de la tine:
+În lecția trecută ai pus `about.html` în zona de staging, cutia cu lucrurile care intră
+în următorul commit. Acum e momentul să închizi cutia și s-o salvezi în istoric. Asta
+face **git commit**: ia tot ce e în zona de staging și face din ele un commit nou, o
+nouă poză a proiectului.
 
 ```bash
-git commit -m "Fix the login button"
+git commit -m "Fix the footer link"
 ```
 
+Un commit are nevoie de patru lucruri. Hai să vedem de unde ia Git fiecare:
+
+- **fișierele**: din zona de staging, și doar de acolo;
+- **numele și emailul tău**: din `git config`, pe care l-ai setat în a doua lecție;
+- **data**: din ceasul calculatorului;
+- **mesajul**: de la tine. E textul de după `-m`.
+
+`-m` vine de la „message” (mesaj). Ghilimelele din jurul mesajului sunt necesare pentru
+că are spații în el. Fără `-m`, Git ar deschide un editor de text și ar aștepta să scrii
+mesajul acolo. Terminalul ăsta n-are editor de text, așa că dă mereu `-m`.
+
+### Ce răspunde Git
+
 ```text
-[main 1a2b3c4] Fix the login button
+[main 1a2b3c4] Fix the footer link
  1 file changed, 2 insertions(+), 1 deletion(-)
 ```
 
-`-m` vine de la „message”. Fără el, Git îți deschide un editor de text ca să scrii
-mesajul. Terminalul ăsta nu are editor, așa că dă mereu `-m`.
+Hai să-l citim:
+
+- `main` e linia de istoric pe care a ajuns commit-ul nou;
+- `1a2b3c4` e id-ul scurt al commit-ului nou. Git tocmai l-a calculat, din commit;
+- urmează mesajul tău;
+- al doilea rând numără ce s-a schimbat: un fișier, două rânduri adăugate (`+`) și un
+  rând șters (`-`). Când schimbi un rând, Git îl numără ca rândul vechi șters și rândul
+  nou adăugat.
 
 ### Un mesaj bun
 
-Echipa citește mesajele în `git log` ani de zile, așa că ele contează:
+Echipa îți va citi mesajul în `git log` ani de zile, așa că trebuie să fie ușor de
+înțeles:
 
-- spune ce face commit-ul și începe cu un verb: "Add the about page", "Fix the
-  footer link", nu "changes" sau "stuff";
-- ține-l scurt, un rând, cam 50 de caractere;
-- un commit, o idee. Două schimbări fără legătură sunt două commit-uri.
+- spune ce face commit-ul, începând cu un verb: "Add the about page", "Fix the footer
+  link". Nu "changes" sau "stuff", care nu spun nimic nimănui;
+- ține-l scurt: un rând, cel mult vreo 50 de caractere;
+- un commit, o idee. Două schimbări care n-au legătură între ele înseamnă două
+  commit-uri.
 
-La noi, mesajele se scriu în engleză, ca în majoritatea echipelor.
+### Ce se întâmplă în panou
 
-### Ce se întâmplă cu graful
+Uită-te la graf când faci commit-ul. Sus apare un punct nou: commit-ul tău. O linie îl
+leagă de punctul de dedesubt, commit-ul care a venit chiar înaintea lui. Git îl numește
+**părintele** lui. Fiecare commit își ține minte părintele, și așa formează commit-urile
+un lanț, istoricul.
 
-Fiecare commit arată înapoi spre cel dinaintea lui, **părintele** lui. **main** e
-numele liniei pe care ești: o etichetă care stă pe cel mai nou commit al ei și urcă
-la fiecare commit nou. **HEAD** arată unde ești acum.
+Eticheta `main` urcă singură la commit-ul tău nou. Stă mereu pe cel mai nou commit al
+liniei ei. `HEAD →` e pe `main`, așa că urcă odată cu ea: ești tot pe cel mai nou commit.
+
+Înainte să rulezi comanda, încearcă să ghicești cum arată graful nou:
 
 ```guess
 {
@@ -139,8 +166,9 @@ la fiecare commit nou. **HEAD** arată unde ești acum.
 }
 ```
 
-După commit, `git status` spune din nou că folderul de lucru e curat, în afară de
-schimbările pe care nu le-ai pus în staging.
+Și lista În staging de sub graf? Spune din nou „Nimic”, pentru că fișierul ei e acum în
+commit. Rulează `git status` și îți spune același lucru în cuvinte: "nothing to commit,
+working tree clean".
 
 ---
 

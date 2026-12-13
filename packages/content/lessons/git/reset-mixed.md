@@ -3,12 +3,16 @@ Camille: Your last two commits are called "wip" and "more wip", and they mix the
 ```
 
 You know one kind of `git reset`: `--soft` takes commits back and keeps their changes
-staged. With no flag, Git uses another kind, **--mixed**: it takes the commits back and
-keeps their changes in your files, but **not staged**.
+staged, in the box. With no flag at all, Git uses another kind, **--mixed**. It also
+takes the commits back, but it puts their changes in your files, **not staged**. The
+box is empty, and you choose again from the start.
 
 ```bash
 git reset HEAD~2
 ```
+
+This takes back the two newest commits. `main` moves back two commits, and everything
+they changed is waiting in your folder.
 
 ```places
 {
@@ -44,7 +48,7 @@ git reset HEAD~2
 | `git reset --soft HEAD~2` | taken back  | staged                    |
 | `git reset HEAD~2`        | taken back  | in your files, not staged |
 
-Use it when you want to cut the changes into commits again in another way. Like every
+Use it when you want to cut the changes into commits in a different way. Like every
 reset, only for commits nobody else has.
 
 ---

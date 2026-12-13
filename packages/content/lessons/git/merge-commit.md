@@ -2,9 +2,10 @@
 Oliver: My gold colour for the top three is on leaderboard-colors. Sofia added a lesson on main in the meantime. Can you merge my branch into main?
 ```
 
-When both branches got new commits since they split, Git can't just slide a label.
-It makes a **merge commit**: a commit with **two parents**, the newest commit of each
-branch. It holds the work of both.
+Now the harder case. When **both** branches got new commits since they split, Git can't
+just slide a label forward. Instead, it makes a **merge commit**: a commit with **two
+parents**, the newest commit of each branch. It holds the work of both sides, like a
+river where two streams flow together.
 
 ```repo
 {
@@ -94,12 +95,12 @@ branch. It holds the work of both.
 }
 ```
 
-Git finds the commit where the branches split, looks at what each side changed since,
-and puts both together. When they changed different files, or different parts of a
-file, that just works.
+How does Git do it? It finds the commit where the branches split, looks at what each
+side changed since then, and puts both sets of changes together. When they changed
+different files, or different parts of the same file, that just works.
 
-Git writes the message itself: `Merge branch 'leaderboard-colors'`. It would let you
-change it in an editor; here it keeps its own.
+Git writes the merge commit's message itself: `Merge branch 'leaderboard-colors'`. It
+would let you change it in a text editor. This terminal has none, so it keeps its own.
 
 ```guess
 {

@@ -2,23 +2,25 @@
 Maya: Noua culoare a titlului pusă de Diego e aceeași cu fundalul, nimeni nu poate citi titlul! Commit-ul e deja pe server și îl are toată lumea. Te rog anulează-l, dar nu te atinge de istoric.
 ```
 
-Unele commit-uri sunt deja împărțite cu ceilalți: echipa le are, iar peste ele stă
-altă muncă. Dacă ai șterge un astfel de commit, istoricul tuturor ar fi diferit de al
-tău. Pentru ele, Git are **git revert**.
+Unele commit-uri sunt deja împărțite cu ceilalți: toată echipa le are, iar peste ele
+stă altă muncă. Dacă ai șterge un astfel de commit din istoricul tău, al tău n-ar mai
+semăna cu al celorlalți. Pentru ele, Git are **git revert**.
 
-`git revert` face un commit **nou**, care face opusul celui pe care îl numești: ce a
-adăugat e scos, ce a scos revine.
+`git revert` face un commit **nou** care face opusul celui pe care îl numești: ce a
+adăugat e șters, iar ce a șters revine. Ca atunci când scrii „Corectare: ...” într-un
+jurnal, în loc să rupi pagina.
 
 ```bash
 git revert 4f1c2d9
 ```
 
-Commit-ul vechi rămâne în istoric, iar cel nou îl anulează. Toată lumea vede ce s-a
-întâmplat și de ce. Nu se rescrie nimic.
+Commit-ul vechi rămâne în istoric, iar cel nou îl anulează. Toată lumea poate vedea ce
+s-a întâmplat și de ce. Nu se rescrie nimic.
 
-Git scrie mesajul pentru tine: `Revert "..."` cu mesajul vechi. Ți-ar deschide un
-editor ca să-l poți schimba, așa că în terminalul ăsta adaugă `--no-edit`, ca să
-păstrezi mesajul lui Git așa cum e.
+Git scrie singur mesajul commit-ului nou: `Revert "..."`, cu mesajul vechi între
+ghilimele. De obicei ar deschide un editor de text ca să-l poți schimba. Terminalul ăsta
+n-are editor, așa că adaugă `--no-edit`, care înseamnă „păstrează mesajul lui Git așa
+cum e”.
 
 ```guess
 {
@@ -111,7 +113,8 @@ păstrezi mesajul lui Git așa cum e.
 }
 ```
 
-`HEAD~1` merge aici pentru că commit-ul lui Diego e penultimul. Merge și orice id.
+Poți numi commit-ul de anulat după id, sau numărând înapoi: dacă e cel de dinaintea
+celui mai nou, ajunge `HEAD~1`.
 
 ---
 

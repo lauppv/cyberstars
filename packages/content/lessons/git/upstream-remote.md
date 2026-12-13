@@ -3,14 +3,18 @@ Maya: On big projects you can't push to the main server, so you work on your own
 Maya: Oliver and Sofia pushed to the team's server this morning. Bring their work into your main and push it to your fork.
 ```
 
-A repository can have several remotes. In the fork way of working, there are two:
+A repository can have several remotes. Big open projects use this: you can't push to
+their server, so you work on your own copy of it on the server, called a **fork**. Then
+there are two remotes:
 
 | Remote     | Where                 | You                 |
 | ---------- | --------------------- | ------------------- |
 | `origin`   | your fork             | push your work here |
 | `upstream` | the team's repository | only fetch from it  |
 
-Your clone knows only `origin`. Add the team's repository under the name `upstream`
+"Upstream" means up the river, where the water comes from: the original project.
+
+Your clone knows only `origin`. Add the team's repository under the name `upstream`,
 with **git remote add**:
 
 ```bash
@@ -19,15 +23,15 @@ git remote -v
 ```
 
 Then fetch it, and its branches appear as `upstream/main` and so on. Bringing them in
-is a merge (or a rebase) like with `origin`:
+is a merge (or a rebase), as with `origin`:
 
 ```bash
 git fetch upstream
 git merge upstream/main
 ```
 
-And push to your fork as usual. On GitHub and other sites, "fork" and "upstream" work
-exactly like this; the site just keeps both repositories for you.
+And you push to your fork as usual. On GitHub and other sites, "fork" and "upstream"
+work exactly like this: the site just keeps both repositories for you.
 
 ---
 

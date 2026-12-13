@@ -3,14 +3,15 @@ Maya: Am nevoie de trei răspunsuri pentru raportul meu lunar, iar tu ești acum
 Maya: Unu, ce a pus Diego în commit-uri de pe 12 martie încoace. Doi, fiecare reparație a fișierului cu clasamentul. Trei, ce fișiere s-au schimbat în ultimele cinci commit-uri.
 ```
 
-Să citești istoricul înseamnă mai ales să-i pui întrebarea potrivită:
+Acum poți pune istoricului aproape orice întrebare. Iată ce filtru răspunde la ce
+întrebare:
 
 - **cine** cu `--author`, **când** cu `--since` și `--until`, **de ce** cu `--grep`;
 - **unde** cu o cale după `--`, și `--follow` prin redenumiri;
 - **ce** cu `-S`, `git grep`, `git show <commit>:<file>` și `git diff`;
 - **care commit-uri** cu nume ca `HEAD~3` și intervale ca `A..B`.
 
-Filtrele se combină și fiecare dintre ele merge cu `--oneline`.
+Filtrele se combină între ele, și fiecare merge cu `--oneline`.
 
 ---
 

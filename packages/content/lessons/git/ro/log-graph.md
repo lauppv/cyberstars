@@ -2,12 +2,12 @@
 Maya: Se întâmplă multe în repo săptămâna asta. Înainte de standup, poți să-ți faci o imagine cu toate branch-urile deodată?
 ```
 
-`git log` arată istoricul branch-ului pe care ești. Trei opțiuni îl transformă într-o
-hartă a întregului repository:
+De obicei, `git log` arată istoricul branch-ului pe care ești și nimic altceva. Trei
+opțiuni îl transformă într-o hartă a întregului repository:
 
-- `--all` arată commit-urile de pe toate branch-urile, nu doar de pe al tău;
+- `--all` arată commit-urile fiecărui branch, nu doar ale tău;
 - `--graph` desenează liniile istoricului lângă commit-uri, cu `|`, `/` și `\`;
-- `--oneline` ține câte un commit pe rând, ca să încapă imaginea.
+- `--oneline` păstrează un commit pe rând, ca desenul să încapă pe ecran.
 
 ```bash
 git log --graph --oneline --all
@@ -22,9 +22,10 @@ git log --graph --oneline --all
 * 0d1e2f3 Start the project
 ```
 
-Fiecare `*` e un commit. O linie care pleacă într-o parte e un branch, iar două linii
-care se unesc sunt un merge. E aceeași imagine ca graful de deasupra terminalului, doar
-că în text.
+Hai să-l citim de jos în sus, cum a crescut istoricul. Fiecare `*` e un commit. După
+`Start the project`, linia se desparte în două: o parte a primit `Fix the menu`, cealaltă
+`Add the login form`. Sus, cele două linii se unesc din nou în commit-ul de merge. E
+același desen ca graful din panou, făcut din litere.
 
 Adaugă `--decorate` ca să vezi numele branch-urilor lângă commit-urile lor.
 

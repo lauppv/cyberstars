@@ -2,10 +2,13 @@
 Oliver: Hey, quick question. Camille made two commits about the style, and I need their ids for a bug report. Can you find them?
 ```
 
-You already know **git log**: it prints every commit, newest first. With a long
-history that is a lot to read, so `git log` takes options that show less.
+In the first lesson you met **git log**: it prints every commit, newest first. That's
+fine for six commits. But real projects have hundreds or thousands of them, far too many
+to read. So `git log` takes **options**: extra words after the command that change what
+it shows. An option starts with `-` or `--`.
 
-`--oneline` shows each commit on one line, its short id and its message:
+The most useful one is `--oneline`. It shows each commit on one line, with only its
+short id and its message:
 
 ```bash
 git log --oneline
@@ -17,26 +20,30 @@ a17e0b3 Add a search box
 02bc6aa Start the project
 ```
 
-The short id is the first seven characters of the long one. Git takes it anywhere
-the long id works.
+Remember the short id? It is the first seven characters of the full id, the same code
+you see in the panel next to each dot. Git accepts it anywhere the full id works.
 
-`-n` with a number shows only that many commits, the newest ones. `-3` is short for
-`-n 3`:
+To see only the newest few commits, give a number with `-n`: `git log -n 3` shows
+three. There is an even shorter way to write it, `-3`:
 
 ```bash
 git log --oneline -2
 ```
 
-`--author` shows only the commits of one person. Git compares it with the author's
-name and email, so a part of the name is enough:
+To see only one person's commits, use `--author`:
 
 ```bash
 git log --author=Lena
 ```
 
-You can put options together, in any order. When the history is longer than the
-screen, `git log` shows it one page at a time: press the space bar for the next
-page and `q` to stop.
+Git looks for that text in each author's name and email, so a part of the name is
+enough: `Lena` finds Lena Fischer.
+
+You can put several options together, in any order: `git log --oneline -2` and
+`git log -2 --oneline` do the same thing.
+
+On your own computer, when the history is longer than the screen, `git log` shows it
+one page at a time. Press the space bar for the next page, and `q` to stop.
 
 ---
 

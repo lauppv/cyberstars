@@ -4,18 +4,18 @@ Maya: Îl poți salva? Adu-l înapoi, pune-l peste main-ul de azi și fă-i merg
 Diego: A, și titlul paginii zice "Yuor profile". Repară-l chiar în Add the profile page al meu, te rog, nu într-un commit separat.
 ```
 
-Trusa de salvare:
+Partea asta ți-a dat uneltele care salvează ziua. Iată-le:
 
 | Comandă                                             | Te salvează când                                             |
 | --------------------------------------------------- | ------------------------------------------------------------ |
 | `git stash`, `git stash pop`                        | ai nevoie de un folder curat pentru o clipă                  |
 | `git commit --amend`                                | ultimul commit are o greșeală                                |
 | `git commit --fixup` + `git rebase -i --autosquash` | un commit mai vechi are o greșeală                           |
-| `git rebase <branch>`                               | branch-ul tău ar trebui să pornească de la un commit mai nou |
+| `git rebase <branch>`                               | branch-ul tău ar trebui să pornească dintr-un commit mai nou |
 | `git cherry-pick <commit>`                          | vrei un singur commit, nu tot branch-ul                      |
 | `git reflog`                                        | un commit pare pierdut                                       |
-| `git blame <file>`                                  | vrei să afli de unde vine un rând                            |
-| `git bisect`                                        | cauți commit-ul care a stricat ceva                          |
+| `git blame <file>`                                  | vrei să știi de unde vine un rând                            |
+| `git bisect`                                        | ai nevoie de commit-ul care a stricat ceva                   |
 
 ---
 

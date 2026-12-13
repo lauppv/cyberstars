@@ -2,19 +2,22 @@
 Oliver: Ai făcut azi-dimineață rebase la search pe main? Hotărâserăm să lăsăm branch-ul ăla unde era, Lukas îl testează așa cum era. Poți să-l pui înapoi exact ca înainte?
 ```
 
-Un rebase îți dă commit-urilor id-uri noi, iar cele vechi par să fi dispărut. Nu au
-dispărut: Git le păstrează și ține minte unde era branch-ul înainte.
+Un rebase le dă commit-urilor tale id-uri noi, iar cele vechi par să fi dispărut. Nu au
+dispărut: Git le păstrează o vreme și ține minte unde era branch-ul înainte.
 
-Imediat după un rebase (sau un reset, sau un merge), **ORIG_HEAD** numește commit-ul pe
-care era HEAD înainte. Așa că cea mai rapidă anulare e:
+Imediat după un rebase (sau un reset, sau un merge), numele **ORIG_HEAD** arată spre
+commit-ul pe care era HEAD înainte. „Orig” vine de la original. Așa că cea mai rapidă
+anulare e:
 
 ```bash
 git reset --hard ORIG_HEAD
 ```
 
-Totuși, ORIG_HEAD se schimbă la următoarea comandă de felul ăsta. Reflog-ul le
-păstrează pe toate: `search@{1}` e locul unde era branch-ul `search` cu o mutare în
-urmă.
+Branch-ul tău sare înapoi unde era, cu commit-urile vechi și id-urile lor vechi.
+
+Atenție: ORIG_HEAD se schimbă la următorul rebase, reset sau merge. Pentru mutări mai
+vechi, Git ține un jurnal cu fiecare loc în care a fost HEAD, **reflog**-ul. Îl cunoști
+cum trebuie peste câteva lecții, dar iată o privire:
 
 ```bash
 git reflog -4
@@ -27,11 +30,12 @@ git reflog -4
 c44f2e1 HEAD@{3}: rebase (start): checkout main
 ```
 
-Rândul de dinaintea lui `rebase (start)`, mai jos, e locul unde erai înainte să
-înceapă.
+Citește-l de jos în sus: rebase-ul a început, a făcut din nou fiecare commit și a
+terminat. `HEAD@{2}` înseamnă „unde era HEAD acum două mutări”. Rândul de imediat sub
+`rebase (start)` e locul în care erai înainte să înceapă rebase-ul.
 
-Ca orice `reset --hard`, aruncă schimbările la care nu ai făcut commit, așa că verifică
-întâi `git status`.
+Ca orice `reset --hard`, asta aruncă schimbările pe care nu le-ai pus în commit, așa că
+verifică întâi `git status`.
 
 ---
 

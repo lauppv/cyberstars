@@ -6,12 +6,14 @@ Oliver: Camille pushed to main a minute ago, so start from the newest. And clean
 The last step of a review round, all of it from earlier parts:
 
 - switch to `main` and bring it up to date;
-- merge with `--no-ff`, which makes a merge commit even when Git could just move
-  `main`, and `-m` for its message;
+- merge with `--no-ff`, which makes a merge commit even when Git could just slide
+  `main` forward ("ff" is short for fast-forward), and `-m` for its message;
 - push `main`;
-- delete the branch here and on the server.
+- delete the branch, here and on the server.
 
-On GitHub, the green Merge button does the first four of these on the server.
+Why a merge commit here? So the quiz shows in the history as one piece of work, with all
+its commits joined at one point. On GitHub, the green Merge button of a pull request
+does the first steps of this list on the server.
 
 ---
 

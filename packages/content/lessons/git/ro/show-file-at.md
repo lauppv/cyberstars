@@ -2,24 +2,27 @@
 Maya: Înainte să scriu "for free" pe pagina principală, ce scria acolo exact? Aș vrea tot fișierul vechi, nu un diff.
 ```
 
-`git show` poate afișa și un **fișier așa cum era** într-un commit. Pune commit-ul,
-două puncte și calea:
+Uneori nu vrei să vezi ce s-a schimbat, ci un fișier întreg așa cum era atunci.
+`git show` poate și asta: scrie commit-ul, două puncte `:` și calea fișierului.
 
 ```bash
 git show HEAD~2:style.css
 ```
 
-Calea pornește din folderul de sus al repository-ului, oricare ar fi folderul în care
-ești. Nu se schimbă nimic în folderul tău: Git doar afișează versiunea veche. Ca s-o
-salvezi, trimite-o într-un fișier:
+Citește-l ca „fișierul `style.css`, așa cum era în commit-ul `HEAD~2`”.
+
+Calea pornește mereu din folderul de sus al repository-ului, oricare ar fi folderul în
+care ești. Și nu se schimbă nimic în folderul tău: Git doar afișează versiunea veche pe
+ecran. Ca s-o păstrezi, trimite-o într-un fișier cu `>`, ca în cursul de Linux:
 
 ```bash
 git show HEAD~2:style.css > old-style.css
 ```
 
-Ca să găsești commit-ul de folosit, te ajută `git log` cu calea fișierului: commit-ul
-dinaintea celui care l-a schimbat are încă versiunea veche. Iar `<commit>~1:` citește
-din commit-ul dinaintea oricărui commit pe care îl numești.
+Cum găsești commit-ul potrivit? `git log` cu calea fișierului arată commit-urile care
+l-au schimbat, iar commit-ul **de dinaintea** unei schimbări are încă versiunea veche.
+`~1` citește commit-ul de dinaintea oricărui commit pe care îl numești:
+`4f1c2d9~1:index.html` e `index.html` chiar înainte de commit-ul `4f1c2d9`.
 
 ---
 

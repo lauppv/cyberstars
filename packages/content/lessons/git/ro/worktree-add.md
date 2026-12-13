@@ -4,18 +4,19 @@ You: Sunt în mijlocul paginii de căutare, pe branch-ul meu...
 Maya: De data asta nu-i da stash. Deschide main într-un al doilea folder, un worktree, și lasă-ți branch-ul cum e.
 ```
 
-Un repository are un singur folder de lucru și un singur branch deschis în el. Ca să
-lucrezi pe două branch-uri deodată, dă-i repository-ului un al doilea folder, un
-**worktree**, cu alt branch în el:
+De obicei, un repository are un singur folder de lucru, cu un singur branch în el. Ca să
+lucrezi pe două branch-uri deodată, poți da repository-ului un al doilea folder, un
+**worktree**, cu alt branch în el. E ca și cum ai avea un al doilea birou, ca să nu fie
+nevoie să-l strângi pe primul.
 
 ```bash
 git worktree add ../hotfix main
 ```
 
-`../hotfix` e un folder nou lângă `cyberstars`, cu `main` deschis în el. Împarte
-același repository: un commit făcut într-un folder apare imediat în istoricul
-celuilalt. Treci de la unul la altul cu `cd`, și nu trebuie să dai stash sau commit
-la nimic făcut pe jumătate.
+`../hotfix` e un folder nou lângă `cyberstars` (`..` înseamnă „folderul de deasupra”), cu
+`main` în el. Ambele foldere împart un singur repository: un commit făcut într-unul e
+imediat în istoricul celuilalt. Te muți între ele cu `cd`, și nu trebuie să pui nimic
+deoparte sau să faci commit la muncă pe jumătate.
 
 ```bash
 git worktree list
@@ -26,8 +27,11 @@ git worktree list
 /home/student/hotfix      6de386e [main]
 ```
 
-Un branch poate fi deschis într-un singur worktree, așa că Git refuză să deschidă
-`main` într-un al doilea folder cât timp e deja deschis în altul.
+Fiecare rând e un folder, commit-ul pe care e și branch-ul lui, între paranteze
+pătrate.
+
+Un branch poate fi deschis într-un singur worktree odată. Așa că Git refuză să deschidă
+`main` într-un al doilea folder cât timp alt folder îl are deja.
 
 ---
 

@@ -2,14 +2,15 @@
 Lukas: Reparația arată bine. Lanseaz-o ca 2.1.1: VERSION, tag-ul, serverul. Totul din ~/hotfix, te rog.
 ```
 
-Lansarea unui patch release e recapitularea părții Release-uri, făcută în worktree:
+Lansarea unei versiuni de reparații e recapitularea părții despre versiuni, făcută în
+worktree:
 
-1. `VERSION` crește la `2.1.1`, într-un commit separat;
+1. `VERSION` crește la `2.1.1`, într-un commit al lui;
 2. un tag adnotat `v2.1.1` pe el;
-3. push la branch și la tag.
+3. push pentru branch și pentru tag.
 
-Un worktree împarte același repository: tag-ul pe care îl faci în `~/hotfix` e și în
-`~/cyberstars`, iar `origin` e același server. `git push` de acolo dă push la
+Ține minte că un worktree împarte repository-ul: tag-ul pe care îl faci în `~/hotfix` e
+și în `~/cyberstars`, iar `origin` e același server. `git push` în `~/hotfix` trimite
 `release-2.1`, branch-ul pe care e folderul ăla.
 
 ---

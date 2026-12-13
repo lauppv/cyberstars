@@ -2,15 +2,16 @@
 Sofia: More lessons are coming, and not only Python ones. Can you move lessons/print.md into a folder of its own, lessons/python? And commit it, so everyone gets the new layout.
 ```
 
-To Git, moving or renaming a file is a file removed in one place and the same file
-added in another. **git mv** does both at once and stages them:
+For Git, moving or renaming a file is two changes: the file is removed from one place
+and added in another. **git mv** does both at once, and stages them. "mv" is short for
+move.
 
 ```bash
 mkdir -p docs
 git mv notes.md docs/notes.md
 ```
 
-`git mv` doesn't make folders, so `mkdir -p` makes the new one first. Then
+`git mv` doesn't make folders, so `mkdir -p` makes the new folder first. Then
 `git status` shows one rename, ready to commit:
 
 ```text
@@ -18,12 +19,15 @@ Changes to be committed:
         renamed:    notes.md -> docs/notes.md
 ```
 
-You can also move the file any other way, with `mv` or in a file manager, and then
-`git add` both the old path and the new one (or `git add -A`). Git sees that the
-content is the same and calls it a rename again. `git mv` is just the short way.
+In the panel, the file shows under Staged with an `R`, for "renamed".
 
-Renaming with Git, not around it, keeps the history readable: `git log` can follow the
-file through the rename, as you'll see in the next part.
+You could also move the file another way, with the `mv` command or in a file manager,
+and then `git add` both the old name and the new one. Git sees that the content is the
+same and calls it a rename again. (`git add -A` works too: it stages every change in the
+whole repository, new and deleted files included.) `git mv` is just the short way.
+
+Why does it matter? Because then Git knows it is the same file with a new name, and
+`git log` can follow its history through the move. You'll see how in the next part.
 
 ---
 
