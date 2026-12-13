@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars rev-parse origin/main; git -C server/cyberstars.git rev-parse main) | sort -u | wc -l",
+      "expected": "1",
+      "label": "origin/main has Camille's commit"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars merge-base streak origin/main | cut -c1-7",
+      "expected": "a2ac26e",
+      "label": "streak starts from it"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log --format=%s origin/main..streak",
+      "expected": "Show the streak on the home page\nAdd the streak counter",
+      "label": "Your two commits are on top, in order"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-list --merges --count streak",
+      "expected": "0",
+      "label": "No merge commit was made"
+    }
+  ]
+}

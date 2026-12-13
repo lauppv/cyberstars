@@ -4540,6 +4540,28 @@ export const lessons = [
     sortOrder: 52,
     hasCodeFile: false,
   },
+  {
+    courseKey: 'git',
+    slug: 'project-start',
+    title: 'Final Project: A New Feature',
+    sortOrder: 53,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'project-build',
+    title: 'Build It Commit by Commit',
+    sortOrder: 54,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'project-catch-up',
+    title: 'A Teammate Changed main',
+    sortOrder: 55,
+    hasCodeFile: false,
+  },
+  { courseKey: 'git', slug: 'project-ship', title: 'Ship It', sortOrder: 56, hasCodeFile: false },
 ];
 
 // A long course split into parts, by course key: each part's name and the
@@ -5141,6 +5163,11 @@ export const courseParts: Record<string, { key: string; title: string; lessons: 
         'git-bisect',
         'recap-rescue',
       ],
+    },
+    {
+      key: 'final-project',
+      title: 'Final Project',
+      lessons: ['project-start', 'project-build', 'project-catch-up', 'project-ship'],
     },
   ],
 };

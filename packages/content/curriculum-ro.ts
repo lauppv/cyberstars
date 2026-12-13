@@ -1008,6 +1008,10 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'git-blame': 'git blame: cine a scris rândul ăsta?',
     'git-bisect': 'git bisect: găsești commitul care a stricat totul',
     'recap-rescue': 'Recapitulare: weekendul pierdut',
+    'project-start': 'Proiect final: un feature nou',
+    'project-build': 'Îl construiești commit cu commit',
+    'project-catch-up': 'Un coleg a schimbat main',
+    'project-ship': 'Îl lansezi',
   },
 };
 
@@ -1041,5 +1045,6 @@ export const partTitlesRo: Record<string, Record<string, string>> = {
     branches: 'Branch-uri',
     teamwork: 'Lucrul în echipă',
     rescue: 'Unelte de salvare',
+    'final-project': 'Proiectul final',
   },
 };
