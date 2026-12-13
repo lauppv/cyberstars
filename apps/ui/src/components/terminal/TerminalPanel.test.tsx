@@ -68,3 +68,30 @@ describe('TerminalPanel prompt', () => {
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 });
+
+describe('TerminalPanel file panel', () => {
+  const panel = (files?: { kind: 'unreadable' }) => (
+    <TerminalPanel
+      lines={[]}
+      cwd="/home/student"
+      isReady
+      isExecuting={false}
+      onExecute={vi.fn()}
+      onReset={vi.fn()}
+      filePanel={{ files, sessionId: 's1', onRead: vi.fn(), onSave: vi.fn() }}
+    />
+  );
+
+  it('shows no files when the session has no file panel', () => {
+    render(panel());
+    expect(screen.queryByRole('region', { name: 'The files of your home folder' })).toBeNull();
+  });
+
+  it('shows the files beside the terminal when it has one', () => {
+    render(panel({ kind: 'unreadable' }));
+    expect(
+      screen.getByRole('region', { name: 'The files of your home folder' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('textbox')).toBeInTheDocument();
+  });
+});

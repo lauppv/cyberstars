@@ -2,10 +2,16 @@ import { useState, useRef, useEffect, useCallback, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next';
 import { Eye, RotateCcw } from 'lucide-react';
 import type { TerminalLine } from '../../hooks/useTerminalSession';
-import type { GitRepoView, TerminalTestResult } from '@cyberstars/shared/terminal';
+import type {
+  GitRepoView,
+  TerminalFilesView,
+  TerminalTestResult,
+} from '@cyberstars/shared/terminal';
 import { TerminalTestResults } from './TerminalTestResults';
 import { TutorFace } from '../tutor/TutorFace';
 import { RepoPanel } from './git/RepoPanel';
+import { FilePanel } from './files/FilePanel';
+import type { ReadFile, SaveFile } from './files/useOpenFile';
 
 interface Props {
   lines: TerminalLine[];
@@ -29,6 +35,14 @@ interface Props {
   trailing?: ReactNode;
   // A Git lesson's repository, drawn above the terminal
   repo?: GitRepoView;
+  // The file panel's files and how to open and save one, when the session
+  // has a file panel (#700)
+  filePanel?: {
+    files: TerminalFilesView | undefined;
+    sessionId: string | null;
+    onRead: ReadFile;
+    onSave: SaveFile;
+  };
 }
 
 export function TerminalPanel({
@@ -51,6 +65,7 @@ export function TerminalPanel({
   onAskTutor,
   trailing,
   repo,
+  filePanel,
 }: Props) {
   const { t } = useTranslation();
   const [input, setInput] = useState('');
@@ -214,10 +229,19 @@ export function TerminalPanel({
       </div>
 
       {repo && <RepoPanel repo={repo} />}
+      {filePanel?.files && (
+        <FilePanel
+          key={filePanel.sessionId}
+          files={filePanel.files}
+          onRead={filePanel.onRead}
+          onSave={filePanel.onSave}
+        />
+      )}
 
       <div
         ref={scrollRef}
-        className="flex-1 min-h-0 overflow-y-auto p-4 font-mono text-[13px] leading-[1.6] bg-[rgba(13,17,23,0.3)]"
+        // Beside the files the terminal keeps room for its prompt
+        className={`flex-1 ${filePanel?.files ? 'min-h-[6rem]' : 'min-h-0'} overflow-y-auto p-4 font-mono text-[13px] leading-[1.6] bg-[rgba(13,17,23,0.3)]`}
         onClick={() => inputRef.current?.focus()}
       >
         {lines.map((line, i) => (

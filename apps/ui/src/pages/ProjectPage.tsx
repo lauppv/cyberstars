@@ -777,6 +777,12 @@ function ProjectTerminal({
     <TerminalPanel
       lines={terminal.lines}
       cwd={terminal.cwd}
+      filePanel={{
+        files: terminal.files,
+        sessionId: terminal.sessionId,
+        onRead: terminal.readFile,
+        onSave: terminal.saveFile,
+      }}
       isReady={terminal.isReady}
       isExecuting={terminal.isExecuting}
       onExecute={terminal.execute}
