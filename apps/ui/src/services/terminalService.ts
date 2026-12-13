@@ -2,6 +2,8 @@ import { api } from './apiClient.js';
 import type {
   TerminalSessionInfo,
   TerminalExecResult,
+  TerminalFileRead,
+  TerminalFileSave,
   TerminalTestResult,
 } from '@cyberstars/shared/terminal';
 
@@ -26,6 +28,27 @@ export function execTerminalCommand(sessionId: string, command: string, runId?: 
     { sessionId, command },
     runId ? { headers: { 'X-Run-Id': runId } } : undefined,
   );
+}
+
+// The file panel (#700): a file of the session's home folder, by its path
+// from there, and its text written back over the version the editor started
+// from (`expected`, null to write a removed file again)
+export function readTerminalFile(sessionId: string, path: string) {
+  return api.post<TerminalFileRead>('/api/terminal/file/read', { sessionId, path });
+}
+
+export function saveTerminalFile(
+  sessionId: string,
+  path: string,
+  content: string,
+  expected: string | null,
+) {
+  return api.post<TerminalFileSave>('/api/terminal/file/save', {
+    sessionId,
+    path,
+    content,
+    expected,
+  });
 }
 
 export function destroyTerminalSession(sessionId: string) {
