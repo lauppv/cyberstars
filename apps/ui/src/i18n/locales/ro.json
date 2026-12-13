@@ -365,6 +365,11 @@
         "text": "Îți construiești propriul site, pagină cu pagină, în HTML, CSS și JavaScript, și îl vezi cum se schimbă pe măsură ce scrii.",
         "picture": "O lecție web așa cum o are studentul: în stânga script.js, care deschide ușile docului la un clic, iar în dreapta pagina principală a stației pe care rulează, cu imaginea stației, unde scrie Doors open."
       },
+      "git": {
+        "title": "Git",
+        "text": "Intri în echipa care construiește CyberStars și înveți Git pe codul ei, cu un desen care îți arată pe loc ce face fiecare comandă cu istoricul.",
+        "picture": "O lecție de Git: git merge leaderboard-colors în terminal, apoi graful commit-urilor, cu commit-ul de merge pe main și branch-ul pe care l-a adus."
+      },
       "projects": {
         "title": "Proiecte",
         "text": "Construiești programe adevărate, pas cu pas: un clasament de fotbal, un joc de aventură în text și altele, în Python, C, Java și Linux. Testele îți spun când merge totul.",

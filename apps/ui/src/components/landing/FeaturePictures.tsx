@@ -9,6 +9,8 @@ import { useTimesShown } from './useTimesShown';
 import { curriculumCounts } from './curriculumCounts';
 import { DIFF_COLORS } from '../../constants/difficulty';
 import { courseMeta } from '../../constants/courses';
+import type { GitCommit, GitLabel } from '@cyberstars/shared/terminal';
+import { CommitGraph } from '../terminal/git/CommitGraph';
 
 // The pictures for "what's inside", one per place a visitor can go. They are
 // drawn with the app's own pieces and real data, so there are no screenshots
@@ -224,6 +226,54 @@ export function LinuxPicture() {
     <Box label={t('landing.features.linux.picture')} height="min-h-[220px]">
       <div className="min-h-[220px] -m-4 p-4 bg-[rgba(13,17,23,0.3)]">
         <TerminalLines prompt="student@sandbox:~/halvenor$" session={LINUX_SESSION} />
+      </div>
+    </Box>
+  );
+}
+
+// The Git course's merge lesson (merge-commit) once the student merged
+// Oliver's branch: the command and what git prints, then the commit graph
+// as a lesson's films draw it (each subject over its branches, without the
+// short ids, so nothing is cut on a phone), the ids those of the lesson's
+// repository. The repository stays in English, as in the course.
+const GIT_SESSION: [string, string][] = [
+  [
+    'git merge leaderboard-colors',
+    "Merge made by the 'ort' strategy.\n style.css | 4 ++++\n 1 file changed, 4 insertions(+)",
+  ],
+];
+
+const GIT_COMMITS: GitCommit[] = [
+  {
+    id: '96aba64',
+    parents: ['86de972', 'ef465a9'],
+    subject: "Merge branch 'leaderboard-colors'",
+  },
+  { id: '86de972', parents: ['5314f7f'], subject: 'Add the loops lesson' },
+  { id: 'ef465a9', parents: ['5314f7f'], subject: 'Colour the top three' },
+  { id: '5314f7f', parents: ['962bf63'], subject: 'Add a footer' },
+  { id: '962bf63', parents: ['98e6287'], subject: 'Make the title bigger' },
+];
+
+const GIT_LABELS: GitLabel[] = [
+  { name: 'main', kind: 'branch', commit: '96aba64' },
+  { name: 'leaderboard-colors', kind: 'branch', commit: 'ef465a9' },
+];
+
+export function GitPicture() {
+  const { t } = useTranslation();
+  return (
+    <Box label={t('landing.features.git.picture')} height="min-h-[220px]">
+      <div className="-m-4 p-4 pb-3 bg-[rgba(13,17,23,0.3)] border-b border-[var(--border)]">
+        <TerminalLines prompt="student@sandbox:~/cyberstars$" session={GIT_SESSION} />
+      </div>
+      <div className="mt-7 overflow-hidden">
+        <CommitGraph
+          commits={GIT_COMMITS}
+          labels={GIT_LABELS}
+          head={{ branch: 'main', commit: '96aba64' }}
+          picture
+        />
       </div>
     </Box>
   );

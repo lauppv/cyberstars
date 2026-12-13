@@ -3,6 +3,7 @@ import type { FeatureKey } from '@cyberstars/shared/features';
 import {
   AlgorithmsPicture,
   CoursesPicture,
+  GitPicture,
   LinuxPicture,
   ProjectsPicture,
   TutorPicture,
@@ -11,11 +12,13 @@ import {
 
 // The parts of CyberStars the landing page shows under What's inside, in order,
 // each with its picture. Messages, connections and the leaderboard stay off it;
-// Web Development and the projects come right after the courses, each marked
-// Coming soon while in preview and New for a while once launched (FEATURE_FLAGS).
+// Web Development, Git and the projects come right after the courses, each
+// marked Coming soon while in preview and New for a while once launched
+// (FEATURE_FLAGS).
 export const FEATURES: [string, ComponentType][] = [
   ['courses', CoursesPicture],
   ['web', WebPicture],
+  ['git', GitPicture],
   ['projects', ProjectsPicture],
   ['algorithms', AlgorithmsPicture],
   ['linux', LinuxPicture],
@@ -25,6 +28,7 @@ export const FEATURES: [string, ComponentType][] = [
 // The parts that are a feature behind a flag, by the flag's key
 export const FEATURE_FLAGS: Partial<Record<string, FeatureKey>> = {
   web: 'webDevelopment',
+  git: 'gitCourse',
   projects: 'projects',
 };
 

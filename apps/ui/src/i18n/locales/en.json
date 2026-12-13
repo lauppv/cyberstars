@@ -338,6 +338,11 @@
         "text": "Build a website of your own, page by page, in HTML, CSS and JavaScript, and watch it change as you type.",
         "picture": "A web lesson as the student has it: script.js on the left opening the docking bay's doors on a click, and on the right the station's home page it runs on, with the station's picture, saying Doors open."
       },
+      "git": {
+        "title": "Git",
+        "text": "Join the team that builds CyberStars and learn Git on its code, with a live picture of what each command does to the history.",
+        "picture": "A Git lesson: git merge leaderboard-colors in the terminal, then the commit graph with the merge commit on main and the branch it brought in."
+      },
       "projects": {
         "title": "Projects",
         "text": "Build real programs step by step: a league table, a text adventure and more, in Python, C, Java and Linux. Tests tell you when it all works.",
