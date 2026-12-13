@@ -2,31 +2,32 @@
 Maya: Diego a făcut titlul mai mare pe main, iar branch-ul tău îl redenumește. Când faci rebase, o să ai un conflict. Păstrează-ți titlul, CyberStars Academy.
 ```
 
-Un rebase îți face din nou commit-urile unul câte unul, așa că un conflict îl poate
-opri la oricare dintre ele. Git spune ce commit n-a putut aplica:
+Un rebase îți face din nou commit-urile unul câte unul, așa că un conflict îl poate opri
+la oricare dintre ele. Git îți spune ce commit n-a putut face din nou:
 
 ```text
 CONFLICT (content): Merge conflict in index.html
 error: could not apply 4b0841d... Rename the site
 ```
 
-Îl rezolvi ca de obicei: repari fișierul, ștergi marcajele, îi dai `git add`. Apoi, în
+Îl rezolvi ca de obicei: repari fișierul, ștergi marcajele și îi dai `git add`. Apoi, în
 loc să faci commit, îi spui rebase-ului să continue:
 
 ```bash
 git rebase --continue
 ```
 
-Rebase-ul face commit-ul, cu mesajul lui vechi, și trece la următorul. Când nu mai e
-niciunul, a terminat. `git rebase --abort` pune totul înapoi cum era înainte de rebase,
-ca `git merge --abort`.
+Rebase-ul face commit-ul, cu mesajul lui vechi, și trece la următorul. Când nu mai rămâne
+niciunul, a terminat. Dacă vrei să ieși, `git rebase --abort` pune totul înapoi cum era
+înainte de rebase, ca `git merge --abort`.
 
 ### Părțile sunt invers
 
-În timpul unui rebase, baza vine prima: Git stă pe `main` și îi adaugă commit-ul tău.
-Așa că în marcaje `HEAD` e partea lui **main**, iar cealaltă parte e commit-ul tău. La
-fel e și la `git checkout --ours` (versiunea din main) și la `--theirs` (versiunea din
-commit-ul tău). La început îi încurcă pe toți: citește marcajele, nu cuvintele.
+Există o surpriză. În timpul unui rebase, Git stă întâi pe `main`, apoi îți adaugă
+commit-urile deasupra. Așa că în marcaje, `HEAD` e partea lui **main**, iar cealaltă
+parte e commit-ul tău, invers față de un merge. La fel e și cu `git checkout --ours`
+(versiunea din main) și `--theirs` (cea din commit-ul tău). Îi încurcă pe toți la
+început. Sfatul: citește rândurile dintre marcaje, nu numele de pe ele.
 
 ---
 

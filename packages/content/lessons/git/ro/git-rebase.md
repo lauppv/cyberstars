@@ -2,9 +2,11 @@
 Oliver: Branch-ul tău search a pornit înainte de commit-urile Sofiei și ale Camillei. Înainte să-i fac review, poți să-l muți peste main-ul de azi? Fără commit de merge, te rog.
 ```
 
-`git pull --rebase` îți mută commit-urile deasupra celor de pe server. **git rebase**
-face același lucru cu orice branch: ia commit-urile branch-ului tău de când s-a
-despărțit și le face din nou, unul câte unul, deasupra branch-ului pe care îl numești.
+Știi că `git pull --rebase` îți mută commit-urile deasupra celor de pe server.
+**git rebase** face același lucru cu orice branch. Ia commit-urile pe care le-a făcut
+branch-ul tău de când s-a despărțit și le face din nou, unul câte unul, deasupra
+branch-ului pe care îl numești. „Rebase” înseamnă a da ceva o bază nouă, un punct de
+pornire nou.
 
 ```bash
 git switch search
@@ -176,17 +178,18 @@ git rebase main
 }
 ```
 
-Rezultatul arată ca și cum ai fi început munca azi: o singură linie dreaptă, ușor de
-citit la review și ușor de unit printr-un merge fast-forward.
+Rezultatul se citește ca și cum ai fi început munca azi, de la cel mai nou `main`: o
+singură linie dreaptă, ușor de verificat și ușor de unit mai târziu ca fast-forward.
 
 ### Merge sau rebase?
 
-Amândouă unesc două linii de muncă. Un merge păstrează ce s-a întâmplat de fapt, cu
-un commit de merge. Un rebase îți rescrie commit-urile într-o linie dreaptă. Echipele
-aleg un stil; multe fac rebase pe branch-urile lor înainte să le facă merge.
+Ambele aduc împreună două linii de muncă. Un merge păstrează ce s-a întâmplat de fapt,
+cu un commit de merge acolo unde se unesc liniile. Un rebase îți rescrie commit-urile
+într-o linie dreaptă, ca și cum liniile nu s-ar fi despărțit niciodată. Echipele aleg un
+stil. Multe fac rebase pe branch-urile lor înainte să le unească.
 
-Regula de mai devreme rămâne: fă rebase doar pe commit-uri pe care nu le are
-nimeni altcineva. Un branch pe care lucrează și alții primește merge, nu rebase.
+Regula de dinainte rămâne: fă rebase doar pe commit-uri pe care nu le mai are nimeni. Un
+branch pe care lucrează și alții se unește cu merge, niciodată cu rebase.
 
 ---
 

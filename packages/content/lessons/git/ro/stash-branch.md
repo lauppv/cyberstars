@@ -2,10 +2,10 @@
 Diego: Mai ții minte meniul pe care l-ai pus în stash săptămâna trecută? main s-a mutat de atunci, am făcut titlul mai mare. Dacă îi dai pop acum pe main, o să se bată cap în cap. Pune-l mai bine pe un branch separat, numit menu, și fă commit acolo.
 ```
 
-Un stash ține minte commit-ul pe care a fost făcut. Când branch-ul s-a mutat mult de
-atunci, `git stash pop` poate să se bată cap în cap cu commit-urile noi. **git stash
-branch** evită asta: face un branch nou care pornește chiar din commit-ul stash-ului,
-trece pe el și dă pop la stash acolo, unde se potrivește sigur.
+Un stash ține minte commit-ul pe care a fost făcut. Dacă de atunci branch-ul a mers mult
+înainte, `git stash pop` se poate lovi de commit-urile noi și îți poate da un conflict.
+**git stash branch** evită asta. Face un branch nou care pornește chiar din commit-ul
+stash-ului, trece pe el și dă pop stash-ului acolo, unde se potrivește sigur:
 
 ```bash
 git stash branch menu
@@ -90,10 +90,11 @@ git stash branch menu
 }
 ```
 
-Fă commit cu ele acolo, ca la orice muncă. Mai târziu, branch-ul primește merge sau
-rebase ca oricare altul, iar un conflict, dacă apare, se rezolvă atunci.
+Apoi pune schimbările în commit acolo, ca orice muncă pe un branch. Mai târziu branch-ul
+e unit sau mutat cu rebase ca oricare altul, iar dacă apare un conflict, îl rezolvi
+atunci, liniștit.
 
-Când ai mai multe stash-uri, numește-l pe unul: `git stash branch menu stash@{1}`.
+Cu mai multe stash-uri, numește-l pe cel pe care îl vrei: `git stash branch menu stash@{1}`.
 
 ---
 
