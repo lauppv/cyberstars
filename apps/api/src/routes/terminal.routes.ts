@@ -7,6 +7,8 @@ import {
   execSchema,
   checkSchema,
   projectCheckSchema,
+  fileReadSchema,
+  fileSaveSchema,
 } from '../schemas/terminal.schema.js';
 import { requireFeatureAccess } from '../middleware/features.js';
 import {
@@ -15,6 +17,9 @@ import {
   exec,
   checkTests,
   checkProject,
+  readFile,
+  saveFile,
+  touch,
   destroy,
 } from '../controllers/terminal.controller.js';
 
@@ -88,6 +93,18 @@ const checkLimiter = limiter({
   handler: execRateLimitHandler,
 });
 
+// A limit per user or guest, for the file panel's reads and saves: each is a
+// docker exec, a save also a project's files packed and kept
+export function ownerLimiter(limit: number) {
+  return limiter({ windowMs: 60_000, limit, keyGenerator, handler: execRateLimitHandler });
+}
+// Saves count apart from commands and from reads: an editor saved often
+// never takes a command's turn
+const fileReadLimiter = ownerLimiter(60);
+const fileSaveLimiter = ownerLimiter(30);
+// The editor says it is in use at most once a minute per tab
+const touchLimiter = ownerLimiter(20);
+
 const router = Router();
 
 router.post(
@@ -127,6 +144,32 @@ router.post(
   checkLimiter,
   validateBody(projectCheckSchema),
   checkProject,
+);
+router.post(
+  '/file/read',
+  optionalAuth,
+  requireOwner,
+  guestIpLimiter(180),
+  fileReadLimiter,
+  validateBody(fileReadSchema),
+  readFile,
+);
+router.post(
+  '/file/save',
+  optionalAuth,
+  requireOwner,
+  guestIpLimiter(90),
+  fileSaveLimiter,
+  validateBody(fileSaveSchema),
+  saveFile,
+);
+router.post(
+  '/session/:sessionId/touch',
+  optionalAuth,
+  requireOwner,
+  guestIpLimiter(60),
+  touchLimiter,
+  touch,
 );
 router.delete('/session/:sessionId', optionalAuth, requireOwner, destroy);
 

@@ -6,13 +6,23 @@ import {
   createProjectTerminalSession,
   execTerminalCommand,
   destroyTerminalSession,
+  readTerminalFile,
+  saveTerminalFile,
+  touchTerminalSession,
 } from '../services/terminalService';
 import {
   MAX_KEPT_FILES_BYTES,
   type GitRepoView,
   type TerminalExecResult,
+  type TerminalFileRead,
+  type TerminalFileSave,
+  type TerminalFilesView,
 } from '@cyberstars/shared/terminal';
 import { setRunWait, withRunWait } from './useRunWait';
+
+// How often typing in the file panel's editor tells the server the session is
+// in use: well inside the 15 minutes an idle session is kept
+const KEEP_ALIVE_MS = 60_000;
 
 export interface TerminalLine {
   type: 'input' | 'output' | 'system';
@@ -40,6 +50,19 @@ export function useTerminalSession(
   const [isExecuting, setIsExecuting] = useState(false);
   // A Git lesson's repository, as the last answer drew it
   const [repo, setRepo] = useState<GitRepoView | undefined>(undefined);
+  // The home folder's files, when the session has a file panel (#700)
+  const [files, setFiles] = useState<TerminalFilesView | undefined>(undefined);
+  // A file panel's save on its way
+  const [isSaving, setIsSaving] = useState(false);
+  const savingRef = useRef(false);
+  // The server takes one command, read or save of a session at a time, so
+  // they go in turn: a file opened while a command runs is read after it
+  const turnRef = useRef<Promise<unknown>>(Promise.resolve());
+  const inTurn = useCallback(<T>(work: () => Promise<T>): Promise<T> => {
+    const run = turnRef.current.then(work, work);
+    turnRef.current = run.catch(() => {});
+    return run;
+  }, []);
   const sessionRef = useRef<string | null>(null);
   const onCommandRunRef = useRef(onCommandRun);
   // The terminal's entry in the notice about a command waiting for a sandbox,
@@ -52,6 +75,13 @@ export function useTerminalSession(
 
   // Whether the last command's files couldn't be kept, so the note comes once
   const notKeptRef = useRef<TerminalExecResult['notKept']>(undefined);
+  const noteNotKept = useCallback((notKept: TerminalExecResult['notKept']) => {
+    if (notKept && notKept !== notKeptRef.current) {
+      const text = i18next.t(`terminal.notKept.${notKept}`, { size: MAX_KEPT_FILES_BYTES / 1024 });
+      setLines((prev) => [...prev, { type: 'system', text }]);
+    }
+    notKeptRef.current = notKept;
+  }, []);
 
   // `fresh`: a project starts over from its own files (Reset)
   const init = useCallback(
@@ -60,6 +90,9 @@ export function useTerminalSession(
       setIsReady(false);
       setLines([]);
       setRepo(undefined);
+      setFiles(undefined);
+      // A new session doesn't wait for what the old one still has on its way
+      turnRef.current = Promise.resolve();
       notKeptRef.current = undefined;
       try {
         const info =
@@ -70,6 +103,7 @@ export function useTerminalSession(
         sessionRef.current = info.sessionId;
         setCwd(info.cwd);
         setRepo(info.repo);
+        setFiles(info.files);
         if (info.intro) {
           setLines([{ type: 'system', text: info.intro }]);
         }
@@ -112,22 +146,17 @@ export function useTerminalSession(
       try {
         const result = await withRunWait(
           runner,
-          (runId) => execTerminalCommand(session, command, runId),
+          (runId) => inTurn(() => execTerminalCommand(session, command, runId)),
           () => void executeRef.current(command),
         );
         if (left()) return;
         if (result.output) {
           setLines((prev) => [...prev, { type: 'output', text: result.output }]);
         }
-        if (result.notKept && result.notKept !== notKeptRef.current) {
-          const text = i18next.t(`terminal.notKept.${result.notKept}`, {
-            size: MAX_KEPT_FILES_BYTES / 1024,
-          });
-          setLines((prev) => [...prev, { type: 'system', text }]);
-        }
-        notKeptRef.current = result.notKept;
+        noteNotKept(result.notKept);
         setCwd(result.cwd);
         if (result.repo) setRepo(result.repo);
+        if (result.files) setFiles(result.files);
         onCommandRunRef.current?.();
       } catch (e: unknown) {
         if (left()) return;
@@ -142,11 +171,63 @@ export function useTerminalSession(
         setIsExecuting(false);
       }
     },
-    [isExecuting, cwd, runner],
+    [isExecuting, cwd, runner, noteNotKept, inTurn],
   );
   useEffect(() => {
     executeRef.current = execute;
   }, [execute]);
+
+  // A file of the panel's, from the session it is shown for: an answer for a
+  // session left since is null, which the panel drops
+  const readFile = useCallback(
+    async (path: string): Promise<TerminalFileRead | null> => {
+      const session = sessionRef.current;
+      if (!session) return null;
+      const read = await inTurn(() => readTerminalFile(session, path));
+      return session === sessionRef.current ? read : null;
+    },
+    [inTurn],
+  );
+
+  // A save answers like a command: the files, a Git lesson's repository and
+  // whether a project kept its files come with it
+  const saveFile = useCallback(
+    async (
+      path: string,
+      content: string,
+      expected: string | null,
+    ): Promise<TerminalFileSave | null> => {
+      const session = sessionRef.current;
+      if (!session || savingRef.current) return null;
+      savingRef.current = true;
+      setIsSaving(true);
+      try {
+        const result = await inTurn(() => saveTerminalFile(session, path, content, expected));
+        if (session !== sessionRef.current) return null;
+        if (result.saved) {
+          setFiles(result.files);
+          if (result.repo) setRepo(result.repo);
+          noteNotKept(result.notKept);
+        }
+        return result;
+      } finally {
+        savingRef.current = false;
+        setIsSaving(false);
+      }
+    },
+    [noteNotKept, inTurn],
+  );
+  // Typing in the file panel's editor reaches the server only on a save, so
+  // it says it is in use at most once a minute, or the idle sandbox, with the
+  // files the editor is about to save, would go
+  const touchedRef = useRef(0);
+  const keepAlive = useCallback(() => {
+    const session = sessionRef.current;
+    const now = Date.now();
+    if (!session || now - touchedRef.current < KEEP_ALIVE_MS) return;
+    touchedRef.current = now;
+    touchTerminalSession(session).catch(() => {});
+  }, []);
   useEffect(() => () => setRunWait(runner, null), [runner]);
 
   const reset = useCallback(async () => {
@@ -167,5 +248,11 @@ export function useTerminalSession(
     execute,
     reset,
     repo,
+    files,
+    readFile,
+    saveFile,
+    isSaving,
+    inTurn,
+    keepAlive,
   };
 }

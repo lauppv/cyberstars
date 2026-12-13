@@ -50,6 +50,7 @@ import { LessonTour } from '../components/tour/LessonTour';
 import { SkipTourButton } from '../components/tour/SkipTourButton';
 import { TourNotice } from '../components/tour/TourNotice';
 import { TerminalPanel } from '../components/terminal/TerminalPanel';
+import { confirmLeave } from '../components/terminal/files/leaveGuard';
 import { MarkdownRenderer } from '../components/markdown/MarkdownRenderer';
 import { PreviewCourseContext } from '../components/web/previewCell';
 import { VisualSteps } from '../components/visual/VisualSteps';
@@ -160,6 +161,7 @@ export function LessonPage() {
     isTerminal ? lesson : '',
     notifyGuestRun,
   );
+  const terminalInTurn = terminal.inTurn;
   const { saveCode, progress, loadProgress } = useProgress(category);
   const saveShownCode = useCallback(
     (code: string) => saveCode(lesson, code, shownLanguage),
@@ -467,7 +469,7 @@ export function LessonPage() {
     if (!nextLesson) return;
     // The tour holds a new account here until the tests pass.
     if (inTour) showTourNotice();
-    else navigate(`/lesson/${category}/${nextLesson.slug}`);
+    else if (confirmLeave()) navigate(`/lesson/${category}/${nextLesson.slug}`);
   };
   // Under a passing Run Tests: a student who just passed most likely wants to
   // move on, without going back to the lesson tab and scrolling to its end.
@@ -599,11 +601,11 @@ export function LessonPage() {
     setTerminalTestsError(null);
     try {
       const lang = i18n.language === 'ro' ? 'ro' : 'en';
-      const results = await terminalService.checkTerminalTests(
-        terminal.sessionId,
-        category,
-        lesson,
-        lang,
+      const session = terminal.sessionId;
+      // After a save or a command still on its way, so the judge reads the
+      // files they leave
+      const results = await terminalInTurn(() =>
+        terminalService.checkTerminalTests(session, category, lesson, lang),
       );
       setTerminalTestResult(results);
       setFailedRuns((n) => (results.status === 'passed' ? 0 : n + 1));
@@ -622,6 +624,7 @@ export function LessonPage() {
     isChecking,
     t,
     terminal.sessionId,
+    terminalInTurn,
     category,
     lesson,
     i18n,
@@ -1175,6 +1178,13 @@ export function LessonPage() {
                     lines={terminal.lines}
                     cwd={terminal.cwd}
                     repo={terminal.repo}
+                    filePanel={{
+                      files: terminal.files,
+                      sessionId: terminal.sessionId,
+                      onRead: terminal.readFile,
+                      onSave: terminal.saveFile,
+                      onEdit: terminal.keepAlive,
+                    }}
                     isReady={terminal.isReady}
                     isExecuting={terminal.isExecuting}
                     onExecute={terminal.execute}

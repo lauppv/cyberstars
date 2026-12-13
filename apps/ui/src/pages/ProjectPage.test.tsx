@@ -89,6 +89,7 @@ vi.mock('../hooks/useTerminalSession', () => ({
       isExecuting: false,
       execute: vi.fn(),
       reset: resetTerminal,
+      inTurn: <T,>(work: () => Promise<T>) => work(),
     };
   },
 }));

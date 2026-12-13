@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { FILE_PANEL_LIMITS } from '@cyberstars/shared/terminal';
 
 // A lesson's sandbox, or a Linux project's (`project` is its slug)
 export const createSessionSchema = z.union([
@@ -37,4 +38,26 @@ export const checkSchema = z.object({
 export const projectCheckSchema = z.object({
   sessionId: z.string().uuid(),
   project: z.string().min(1).max(100),
+});
+
+// The file panel (#700). A path the panel never lists, one that leaves the
+// home folder, is turned away by the service with `cannotOpen`.
+const panelFile = {
+  sessionId: z.string().uuid(),
+  path: z.string().min(1).max(FILE_PANEL_LIMITS.path),
+};
+
+export const fileReadSchema = z.object(panelFile);
+
+// `expected`: the version the editor started from, as the listing or the read
+// gave it; null to write again a file a command removed. Bytes past the limit
+// are refused by the service, which counts them as UTF-8.
+export const fileSaveSchema = z.object({
+  ...panelFile,
+  content: z.string().max(FILE_PANEL_LIMITS.fileBytes),
+  expected: z
+    .string()
+    .regex(/^\d+:[\d.]+$/)
+    .max(64)
+    .nullable(),
 });

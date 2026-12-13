@@ -179,6 +179,7 @@ const RO: Record<string, string> = {
   'Session not found': 'Sesiunea nu există',
   'Command too long': 'Comanda e prea lungă',
   'A command is already running in this session': 'O comandă rulează deja în această sesiune',
+  'This terminal has no file panel': 'Terminalul ăsta nu are panou de fișiere',
   'Too many guest runs from your network right now. Try again in a minute, or sign in.':
     'Prea multe rulări fără cont din rețeaua ta acum. Încearcă peste un minut sau conectează-te.',
   'Command failed': 'Comanda a eșuat',

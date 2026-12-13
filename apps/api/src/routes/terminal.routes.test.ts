@@ -58,13 +58,16 @@ const mockSessionService = vi.hoisted(() => ({
   execCommand: vi.fn(),
   destroySession: vi.fn(),
   loadSetup: vi.fn(),
+  readSessionFile: vi.fn(),
+  saveSessionFile: vi.fn(),
 }));
 vi.mock('../services/terminal-session.service.js', () => mockSessionService);
 
 const { app } = await import('../app.js');
 // A guest id shaped like the ones the server hands out
 const GUEST = '3f2c8a4e-9b1d-4c7a-8e5f-0a6b2d9c1e74';
-const { execRateLimitHandler, guestIpLimiter } = await import('./terminal.routes.js');
+const { execRateLimitHandler, guestIpLimiter, ownerLimiter } = await import('./terminal.routes.js');
+const { AppError } = await import('@cyberstars-framework/server-kit/errors');
 
 vi.mock('../repositories/session.repository.js', async () =>
   (await import('../testing/sessions.js')).fakeSessionRepo(42),
@@ -296,5 +299,125 @@ describe('guestIpLimiter', () => {
       const res = await request(limited).post('/').set('Cookie', SESSION_COOKIE);
       expect(res.status).toBe(204);
     }
+  });
+});
+
+describe('the file panel’s routes', () => {
+  const SESSION = '11111111-1111-4111-8111-111111111111';
+
+  it('want an owner before anything else', async () => {
+    for (const route of ['read', 'save']) {
+      const res = await request(app).post(`/api/terminal/file/${route}`).send({});
+      expect(res.status).toBe(401);
+    }
+    expect(mockSessionService.readSessionFile).not.toHaveBeenCalled();
+  });
+
+  it('open a file of the owner’s session', async () => {
+    mockSessionService.readSessionFile.mockResolvedValue({
+      kind: 'text',
+      content: 'hi',
+      version: '2:1.5',
+    });
+    const res = await request(app)
+      .post('/api/terminal/file/read')
+      .set('Cookie', `guestId=${GUEST}`)
+      .send({ sessionId: SESSION, path: 'notes.txt' });
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ kind: 'text', content: 'hi', version: '2:1.5' });
+    expect(mockSessionService.readSessionFile).toHaveBeenCalledWith(
+      SESSION,
+      `guest:${GUEST}`,
+      'notes.txt',
+    );
+  });
+
+  it('save a file, a removed one too', async () => {
+    mockSessionService.saveSessionFile.mockResolvedValue({ saved: false, reason: 'changed' });
+    for (const expected of ['2:1767603600.1234567890', null]) {
+      const res = await request(app)
+        .post('/api/terminal/file/save')
+        .set('Cookie', SESSION_COOKIE)
+        .send({ sessionId: SESSION, path: 'a/b.sh', content: 'echo hi\n', expected });
+      expect(res.status).toBe(200);
+      expect(res.body).toEqual({ saved: false, reason: 'changed' });
+      expect(mockSessionService.saveSessionFile).toHaveBeenLastCalledWith(
+        SESSION,
+        'user:42',
+        'a/b.sh',
+        'echo hi\n',
+        expected,
+      );
+    }
+  });
+
+  it('refuse a body that isn’t a read or a save', async () => {
+    const bad = [
+      ['read', { sessionId: 'nope', path: 'a' }],
+      ['read', { sessionId: SESSION, path: '' }],
+      ['read', { sessionId: SESSION, path: 'x'.repeat(256) }],
+      ['save', { sessionId: SESSION, path: 'a', content: 'x' }],
+      ['save', { sessionId: SESSION, path: 'a', content: 'x', expected: '$(rm -rf ~)' }],
+      [
+        'save',
+        { sessionId: SESSION, path: 'a', content: 'x'.repeat(100 * 1024 + 1), expected: null },
+      ],
+    ] as const;
+    for (const [route, body] of bad) {
+      const res = await request(app)
+        .post(`/api/terminal/file/${route}`)
+        .set('Cookie', SESSION_COOKIE)
+        .send(body);
+      expect(res.status).toBe(400);
+    }
+    expect(mockSessionService.readSessionFile).not.toHaveBeenCalled();
+    expect(mockSessionService.saveSessionFile).not.toHaveBeenCalled();
+  });
+
+  it('answer with the service’s refusal', async () => {
+    mockSessionService.saveSessionFile.mockRejectedValue(
+      new AppError(409, 'A command is already running in this session'),
+    );
+    const res = await request(app)
+      .post('/api/terminal/file/save')
+      .set('Cookie', SESSION_COOKIE)
+      .send({ sessionId: SESSION, path: 'a', content: 'x', expected: null });
+    expect(res.status).toBe(409);
+    expect(res.body.error).toBe('A command is already running in this session');
+
+    mockSessionService.readSessionFile.mockRejectedValue(new AppError(404, 'Session not found'));
+    const read = await request(app)
+      .post('/api/terminal/file/read')
+      .set('Cookie', SESSION_COOKIE)
+      .send({ sessionId: SESSION, path: 'a' });
+    expect(read.status).toBe(404);
+  });
+});
+
+describe('ownerLimiter', () => {
+  // A bare app with a limiter that counts, so the limit of 2 holds
+  async function makeApp() {
+    testing.on = false;
+    const express = (await import('express')).default;
+    const cookieParser = (await import('cookie-parser')).default;
+    const limited = express();
+    limited.use(cookieParser());
+    limited.post('/', ownerLimiter(2), (_req, res) => {
+      res.sendStatus(204);
+    });
+    testing.on = true;
+    return limited;
+  }
+
+  it('counts each owner on their own', async () => {
+    const limited = await makeApp();
+    for (let i = 0; i < 2; i++) {
+      expect((await request(limited).post('/').set('Cookie', `guestId=${GUEST}`)).status).toBe(204);
+    }
+    const res = await request(limited).post('/').set('Cookie', `guestId=${GUEST}`);
+    expect(res.status).toBe(429);
+    expect(res.body.error).toMatch(/try again in \d+s/);
+    const other = '9f2c8a4e-9b1d-4c7a-8e5f-0a6b2d9c1e74';
+    expect((await request(limited).post('/').set('Cookie', `guestId=${other}`)).status).toBe(204);
   });
 });

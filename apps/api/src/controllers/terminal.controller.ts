@@ -100,6 +100,48 @@ export async function checkProject(req: Request, res: Response, next: NextFuncti
   }
 }
 
+// The file panel (#700): open a file of the session's home folder, and save it
+export async function readFile(req: Request, res: Response, next: NextFunction) {
+  try {
+    const { sessionId, path } = req.body;
+    res.json(await sessionService.readSessionFile(sessionId, resolveOwnerKey(req)!, path));
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function saveFile(req: Request, res: Response, next: NextFunction) {
+  try {
+    const { sessionId, path, content, expected } = req.body;
+    res.json(
+      await sessionService.saveSessionFile(
+        sessionId,
+        resolveOwnerKey(req)!,
+        path,
+        content,
+        expected,
+      ),
+    );
+  } catch (err) {
+    next(err);
+  }
+}
+
+// Keeps the session alive while its file panel's editor is in use
+export function touch(req: Request, res: Response, next: NextFunction) {
+  try {
+    const { sessionId } = destroySchema.parse({ sessionId: req.params.sessionId });
+    sessionService.touchSession(sessionId, resolveOwnerKey(req)!);
+    res.status(204).end();
+  } catch (err) {
+    if (err instanceof ZodError) {
+      next(new AppError(400, 'Invalid session ID'));
+    } else {
+      next(err);
+    }
+  }
+}
+
 export async function destroy(req: Request, res: Response, next: NextFunction) {
   try {
     const { sessionId } = destroySchema.parse({ sessionId: req.params.sessionId });

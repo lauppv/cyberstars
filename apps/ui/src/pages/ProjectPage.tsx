@@ -26,6 +26,7 @@ import { CodeEditor } from '../components/code/CodeEditor';
 import { CodeOutput } from '../components/code/CodeOutput';
 import { RunButton } from '../components/code/RunButton';
 import { TerminalPanel } from '../components/terminal/TerminalPanel';
+import { confirmLeave } from '../components/terminal/files/leaveGuard';
 import { ResultPanel } from '../components/judge/ResultPanel';
 import { setRunWait, withRunWait } from '../hooks/useRunWait';
 import { useAuth } from '../context/AuthContext';
@@ -548,14 +549,18 @@ function ProjectView({
 
                 <div className="flex gap-3 mt-10 pb-4">
                   <button
-                    onClick={() => prev && navigate(`/projects/${prev.language}/${prev.slug}`)}
+                    onClick={() =>
+                      prev && confirmLeave() && navigate(`/projects/${prev.language}/${prev.slug}`)
+                    }
                     disabled={!prev}
                     className="btn btn-secondary"
                   >
                     {t('projects.previous')}
                   </button>
                   <button
-                    onClick={() => next && navigate(`/projects/${next.language}/${next.slug}`)}
+                    onClick={() =>
+                      next && confirmLeave() && navigate(`/projects/${next.language}/${next.slug}`)
+                    }
                     disabled={!next}
                     className="btn btn-primary"
                   >
@@ -763,7 +768,10 @@ function ProjectTerminal({
     setChecking(true);
     setError(null);
     try {
-      const verdict = await projectsService.checkTerminal(terminal.sessionId, slug);
+      const session = terminal.sessionId;
+      // After a save or a command still on its way, so the judge reads the
+      // files they leave
+      const verdict = await terminal.inTurn(() => projectsService.checkTerminal(session, slug));
       setResult(verdict);
       onChecked(verdict.status === 'passed');
     } catch (err) {
@@ -777,6 +785,13 @@ function ProjectTerminal({
     <TerminalPanel
       lines={terminal.lines}
       cwd={terminal.cwd}
+      filePanel={{
+        files: terminal.files,
+        sessionId: terminal.sessionId,
+        onRead: terminal.readFile,
+        onSave: terminal.saveFile,
+        onEdit: terminal.keepAlive,
+      }}
       isReady={terminal.isReady}
       isExecuting={terminal.isExecuting}
       onExecute={terminal.execute}

@@ -6,6 +6,9 @@ const h = vi.hoisted(() => ({
   createProject: vi.fn(),
   exec: vi.fn(),
   destroy: vi.fn(),
+  read: vi.fn(),
+  save: vi.fn(),
+  touch: vi.fn(),
 }));
 
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ i18n: { language: 'en' } }) }));
@@ -14,6 +17,9 @@ vi.mock('../services/terminalService', () => ({
   createProjectTerminalSession: (...a: unknown[]) => h.createProject(...a),
   execTerminalCommand: (...a: unknown[]) => h.exec(...a),
   destroyTerminalSession: (...a: unknown[]) => h.destroy(...a),
+  readTerminalFile: (...a: unknown[]) => h.read(...a),
+  saveTerminalFile: (...a: unknown[]) => h.save(...a),
+  touchTerminalSession: (...a: unknown[]) => h.touch(...a),
 }));
 
 import { useTerminalSession } from './useTerminalSession';
@@ -24,6 +30,7 @@ beforeEach(() => {
   h.createProject.mockResolvedValue({ sessionId: 'p1', cwd: '/home/student/downloads' });
   h.exec.mockResolvedValue({ output: 'hello', cwd: '/home/student' });
   h.destroy.mockResolvedValue(undefined);
+  h.touch.mockResolvedValue(undefined);
 });
 
 describe('useTerminalSession', () => {
@@ -142,5 +149,200 @@ describe('useTerminalSession', () => {
     expect(result.current.cwd).toBe('/home/student');
     expect(result.current.lines.map((l) => l.text)).not.toContain('from a');
     expect(result.current.isExecuting).toBe(false);
+  });
+});
+
+describe('useTerminalSession: the file panel', () => {
+  const listed = (path: string, version: string) => ({
+    kind: 'files' as const,
+    entries: [{ path, kind: 'file' as const, version }],
+  });
+
+  it('has no files without the panel, and the session’s after every command with it', async () => {
+    const plain = renderHook(() => useTerminalSession('linux', 'intro'));
+    await waitFor(() => expect(plain.result.current.isReady).toBe(true));
+    expect(plain.result.current.files).toBeUndefined();
+
+    h.create.mockResolvedValue({
+      sessionId: 's2',
+      cwd: '/home/student',
+      files: listed('a', '1:1'),
+    });
+    h.exec.mockResolvedValue({ output: '', cwd: '/home/student', files: listed('a', '2:2') });
+    const { result } = renderHook(() => useTerminalSession('git', 'conflict'));
+    await waitFor(() => expect(result.current.files).toEqual(listed('a', '1:1')));
+    await act(async () => {
+      await result.current.execute('echo x > a');
+    });
+    expect(result.current.files).toEqual(listed('a', '2:2'));
+  });
+
+  it('opens and saves in the session, the save bringing the files and the repository', async () => {
+    h.read.mockResolvedValue({ kind: 'text', content: 'hi', version: '2:1' });
+    h.save.mockResolvedValue({
+      saved: true,
+      version: '3:2',
+      files: listed('a', '3:2'),
+      repo: { kind: 'none' },
+    });
+    const { result } = renderHook(() => useTerminalSession('linux', 'intro'));
+    await waitFor(() => expect(result.current.isReady).toBe(true));
+
+    await act(async () => {
+      expect(await result.current.readFile('a')).toEqual({
+        kind: 'text',
+        content: 'hi',
+        version: '2:1',
+      });
+    });
+    expect(h.read).toHaveBeenCalledWith('s1', 'a');
+    await act(async () => {
+      await result.current.saveFile('a', 'new', '2:1');
+    });
+    expect(h.save).toHaveBeenCalledWith('s1', 'a', 'new', '2:1');
+    expect(result.current.files).toEqual(listed('a', '3:2'));
+    expect(result.current.repo).toEqual({ kind: 'none' });
+    expect(result.current.isSaving).toBe(false);
+  });
+
+  it('says once when a save couldn’t keep a project’s files', async () => {
+    h.save.mockResolvedValue({
+      saved: true,
+      version: '3:2',
+      files: listed('a', '3:2'),
+      notKept: 'tooBig',
+    });
+    const { result } = renderHook(() => useTerminalSession('linux', 'intro'));
+    await waitFor(() => expect(result.current.isReady).toBe(true));
+    await act(async () => {
+      await result.current.saveFile('a', 'x', '1:1');
+      await result.current.saveFile('a', 'y', '3:2');
+    });
+    const notes = result.current.lines.filter((l) => l.text.includes('too big to keep'));
+    expect(notes).toHaveLength(1);
+  });
+
+  it('leaves the files as they were when a save didn’t happen', async () => {
+    h.create.mockResolvedValue({
+      sessionId: 's1',
+      cwd: '/home/student',
+      files: listed('a', '1:1'),
+    });
+    h.save.mockResolvedValue({ saved: false, reason: 'changed' });
+    const { result } = renderHook(() => useTerminalSession('linux', 'intro'));
+    await waitFor(() => expect(result.current.files).toBeDefined());
+    let answer: unknown;
+    await act(async () => {
+      answer = await result.current.saveFile('a', 'x', '0:0');
+    });
+    expect(answer).toEqual({ saved: false, reason: 'changed' });
+    expect(result.current.files).toEqual(listed('a', '1:1'));
+  });
+
+  it('sends a read after the command before it, never beside it', async () => {
+    let finish: (v: unknown) => void = () => {};
+    h.exec.mockImplementationOnce(() => new Promise((resolve) => (finish = resolve)));
+    h.read.mockResolvedValue({ kind: 'gone' });
+    const { result } = renderHook(() => useTerminalSession('linux', 'intro'));
+    await waitFor(() => expect(result.current.isReady).toBe(true));
+
+    let running: Promise<void> = Promise.resolve();
+    let reading: Promise<unknown> = Promise.resolve();
+    act(() => {
+      running = result.current.execute('sleep 1');
+      reading = result.current.readFile('a');
+    });
+    await waitFor(() => expect(h.exec).toHaveBeenCalled());
+    expect(h.read).not.toHaveBeenCalled();
+    await act(async () => {
+      finish({ output: '', cwd: '/home/student' });
+      await running;
+      await reading;
+    });
+    expect(h.read).toHaveBeenCalledTimes(1);
+  });
+
+  it('runs work given to inTurn, such as a check, after a save on its way', async () => {
+    let finish: (v: unknown) => void = () => {};
+    h.save.mockImplementationOnce(() => new Promise((resolve) => (finish = resolve)));
+    const check = vi.fn().mockResolvedValue('passed');
+    const { result } = renderHook(() => useTerminalSession('linux', 'intro'));
+    await waitFor(() => expect(result.current.isReady).toBe(true));
+
+    let saving: Promise<unknown> = Promise.resolve();
+    let checking: Promise<unknown> = Promise.resolve();
+    act(() => {
+      saving = result.current.saveFile('a', 'x', 'v1');
+      checking = result.current.inTurn(check);
+    });
+    await waitFor(() => expect(h.save).toHaveBeenCalled());
+    expect(check).not.toHaveBeenCalled();
+    await act(async () => {
+      finish({ saved: false, reason: 'changed' });
+      await saving;
+    });
+    await expect(checking).resolves.toBe('passed');
+    expect(check).toHaveBeenCalledTimes(1);
+  });
+
+  it('tells the server the editor is in use at most once a minute', async () => {
+    const { result } = renderHook(() => useTerminalSession('linux', 'intro'));
+    await waitFor(() => expect(result.current.isReady).toBe(true));
+    const now = vi.spyOn(Date, 'now').mockReturnValue(1_000_000);
+    result.current.keepAlive();
+    result.current.keepAlive();
+    expect(h.touch).toHaveBeenCalledTimes(1);
+    expect(h.touch).toHaveBeenCalledWith('s1');
+    now.mockReturnValue(1_000_000 + 60_000);
+    result.current.keepAlive();
+    expect(h.touch).toHaveBeenCalledTimes(2);
+    now.mockRestore();
+  });
+
+  it('goes on after a command that failed', async () => {
+    h.exec.mockRejectedValueOnce(new Error('boom'));
+    h.read.mockResolvedValue({ kind: 'gone' });
+    const { result } = renderHook(() => useTerminalSession('linux', 'intro'));
+    await waitFor(() => expect(result.current.isReady).toBe(true));
+    await act(async () => {
+      await result.current.execute('bad');
+    });
+    await act(async () => {
+      expect(await result.current.readFile('a')).toEqual({ kind: 'gone' });
+    });
+  });
+
+  it('drops an answer for a session left since, and does nothing without one', async () => {
+    let answer: (v: unknown) => void = () => {};
+    h.read.mockImplementationOnce(() => new Promise((resolve) => (answer = resolve)));
+    h.save.mockImplementationOnce(() => new Promise((resolve) => (answer = resolve)));
+    let n = 0;
+    h.create.mockImplementation(async () => ({ sessionId: `s${++n}`, cwd: '/home/student' }));
+    const { result } = renderHook(() => useTerminalSession('linux', 'intro'));
+    await waitFor(() => expect(result.current.isReady).toBe(true));
+
+    let read: Promise<unknown> = Promise.resolve();
+    act(() => {
+      read = result.current.readFile('a');
+    });
+    await act(async () => {
+      await result.current.reset();
+    });
+    await act(async () => {
+      answer({ kind: 'gone' });
+      expect(await read).toBeNull();
+    });
+
+    let saved: Promise<unknown> = Promise.resolve();
+    act(() => {
+      saved = result.current.saveFile('a', 'x', null);
+    });
+    await act(async () => {
+      await result.current.reset();
+    });
+    await act(async () => {
+      answer({ saved: true, version: '1:1', files: listed('a', '1:1') });
+      expect(await saved).toBeNull();
+    });
   });
 });

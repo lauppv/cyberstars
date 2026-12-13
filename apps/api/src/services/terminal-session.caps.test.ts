@@ -11,7 +11,7 @@ vi.mock('child_process', () => {
   return { execFile, default: { execFile } };
 });
 
-const { createSession, getSessionView, activeCount, destroyAllSessions } =
+const { createSession, getSessionView, activeCount, destroyAllSessions, touchSession } =
   await import('./terminal-session.service.js');
 const { sandbox } = await import('./sandbox.js');
 const { acquireForRun, releaseAfterRun, drainAll } = sandbox;
@@ -118,6 +118,23 @@ describe('sandboxes per guest network', () => {
     await guestSession('g-b', '9.9.9.8');
     await acquireForRun('guest:c', 'python', '9.9.9.8');
     expect(getSessionView(a.sessionId, 'g-a')).toBeNull();
+  });
+
+  it('counts a touch from the file panel’s editor as use, so another session goes first', async () => {
+    const a = await guestSession('g-a', '9.9.9.7');
+    later();
+    const b = await guestSession('g-b', '9.9.9.7');
+    later();
+    touchSession(a.sessionId, 'g-a');
+    await acquireForRun('guest:c', 'python', '9.9.9.7');
+    expect(getSessionView(a.sessionId, 'g-a')).not.toBeNull();
+    expect(getSessionView(b.sessionId, 'g-b')).toBeNull();
+  });
+
+  it('is "not found" when touching a session that is gone or someone else’s', async () => {
+    const a = await guestSession('g-a', '9.9.9.6');
+    expect(() => touchSession(a.sessionId, 'g-b')).toThrow('Session not found');
+    expect(() => touchSession('no-such-session', 'g-a')).toThrow('Session not found');
   });
 
   it('turns a guest away when everything on their network is busy', async () => {

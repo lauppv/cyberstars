@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeAll } from 'vitest';
+import { describe, it, expect, vi, beforeAll, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { TerminalPanel } from './TerminalPanel';
 import type { TerminalLine } from '../../hooks/useTerminalSession';
@@ -66,5 +66,63 @@ describe('TerminalPanel prompt', () => {
     expect(output.compareDocumentPosition(input) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(input).toHaveFocus();
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+});
+
+describe('TerminalPanel file panel', () => {
+  const panel = (files?: { kind: 'unreadable' }) => (
+    <TerminalPanel
+      lines={[]}
+      cwd="/home/student"
+      isReady
+      isExecuting={false}
+      onExecute={vi.fn()}
+      onReset={vi.fn()}
+      filePanel={{ files, sessionId: 's1', onRead: vi.fn(), onSave: vi.fn() }}
+    />
+  );
+
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('shows no files when the session has no file panel', () => {
+    render(panel());
+    expect(screen.queryByRole('region', { name: 'The files of your home folder' })).toBeNull();
+    expect(screen.queryByRole('separator')).toBeNull();
+  });
+
+  it('shows the files beside the terminal when it has one', () => {
+    render(panel({ kind: 'unreadable' }));
+    expect(
+      screen.getByRole('region', { name: 'The files of your home folder' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('textbox')).toBeInTheDocument();
+  });
+
+  it('lets a drag share the height between the files and the terminal, kept on the device', () => {
+    render(panel({ kind: 'unreadable' }));
+    const files = screen.getByRole('region', { name: 'The files of your home folder' });
+    expect(files.style.height).toBe('45%');
+    const rect = vi
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockReturnValue({ top: 0, left: 0, width: 600, height: 400 } as DOMRect);
+
+    fireEvent.pointerDown(screen.getByRole('separator'));
+    fireEvent.pointerMove(window, { clientY: 280 });
+    fireEvent.pointerUp(window);
+    rect.mockRestore();
+
+    expect(files.style.height).toBe('70%');
+    expect(localStorage.getItem('cyberstars.terminalFiles.split')).toBe('70');
+  });
+
+  it('drops the divider while the files are folded away', () => {
+    render(panel({ kind: 'unreadable' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Hide the files' }));
+    expect(screen.queryByRole('separator')).toBeNull();
+    expect(screen.getByRole('region', { name: 'The files of your home folder' }).style.height).toBe(
+      '',
+    );
   });
 });
