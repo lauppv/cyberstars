@@ -5,7 +5,7 @@ Lukas: Sorry, that's me: I committed server.log by mistake on Tuesday. Git shoul
 Maya: And your tmp folder of experiments can go too. Not the logs, though: Lukas reads them.
 ```
 
-Here is the toolbox of this part:
+You now have a whole toolbox for undoing. Here it is:
 
 | Command                                | Undoes                                  |
 | -------------------------------------- | --------------------------------------- |
@@ -18,8 +18,9 @@ Here is the toolbox of this part:
 | `git reset --soft <commit>`            | your own commits, keeping their changes |
 | `git reset --hard <commit>`            | your own commits and every change       |
 
-And `.gitignore` keeps files out of sight. The key question is always: is it shared
-already? If yes, add a commit that fixes it. If it is only yours, you may rewrite it.
+And `.gitignore` keeps files out of sight. One question decides most of it: **does the
+team have it already?** If yes, add a commit that fixes it. If it is only yours, you may
+rewrite it.
 
 ---
 

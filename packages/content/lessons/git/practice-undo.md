@@ -3,8 +3,8 @@ Oliver: Bad morning. My commit "Change the leaderboard format" dropped grace fro
 Maya: And look at your own folder before you do: you staged a secrets.txt by accident, and README.md has two typos.
 ```
 
-Three mistakes, each needing a different tool. The question to ask every time is
-**where the mistake is**:
+Three mistakes, and each one needs a different tool. To choose the right one, ask
+yourself every time: **where is the mistake?**
 
 | Where it is                          | The tool                      |
 | ------------------------------------ | ----------------------------- |
@@ -13,8 +13,8 @@ Three mistakes, each needing a different tool. The question to ask every time is
 | in a commit others have              | `git revert <commit>`         |
 | in your own last commits, not shared | `git reset`                   |
 
-Order matters too: Git won't revert while your folder has changes in the way, so clean
-up your own folder first. `git status` tells you where each file is.
+The order matters too: Git won't revert while your folder has changes in the way. So
+clean up your own folder first. `git status` tells you where each file is.
 
 `secrets.txt` holds a password: it must never get into a commit. Keep the file, but out
 of Git.

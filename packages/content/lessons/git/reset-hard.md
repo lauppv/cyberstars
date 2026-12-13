@@ -4,15 +4,16 @@ You: Badly. Two commits and a change I didn't even commit, and it looks worse ev
 Camille: Then throw it all away and start fresh from the team's last commit. It happens to all of us.
 ```
 
-`git reset --soft` moves the branch back and keeps the changes. `git reset --hard`
-moves it back and **throws everything away**: the commits you leave behind, the
-staging area, and every change to your files.
+`git reset --soft` moves `main` back and keeps the changes. `git reset --hard` moves it
+back and **throws everything away**: the commits you leave behind, the staging area,
+and every change in your files.
 
 ```bash
 git reset --hard 4f1c2d9
 ```
 
-Your folder becomes exactly that commit. It is the strongest undo in Git.
+Your folder becomes exactly that commit, as if nothing had happened after it. It is the
+strongest undo Git has.
 
 ```repo
 {
@@ -74,9 +75,9 @@ Now you know all three kinds:
 
 ### Think twice
 
-Uncommitted changes thrown away by `--hard` are gone for good. Commits can still be
-found for a while (you will see how later in the course), but only if you know how to
-look. Before a `--hard`, run `git status` and `git log` and be sure.
+Changes you never committed are gone for good after a `--hard`. The commits themselves
+can still be found for a while (you'll see how later in the course), but only if you
+know where to look. So before a `--hard`, run `git status` and `git log`, and be sure.
 
 Untracked files are not touched: `git reset` only works on files Git tracks.
 

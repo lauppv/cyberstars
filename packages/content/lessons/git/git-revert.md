@@ -2,23 +2,24 @@
 Maya: Diego's new title colour is the same as the background, nobody can read the title! The commit is already on the server and everyone has it. Please undo it, but don't touch the history.
 ```
 
-Some commits are already shared: the team has them, and other work sits on top of
-them. Deleting such a commit would leave everyone's history different from yours.
-For those, Git has **git revert**.
+Some commits are already shared: the whole team has them, and other work sits on top of
+them. If you deleted such a commit from your history, yours would no longer match
+everyone else's. For those, Git has **git revert**.
 
-`git revert` makes a **new** commit that does the opposite of the one you name: what
-it added is removed, what it removed comes back.
+`git revert` makes a **new** commit that does the opposite of the one you name: what it
+added is removed, and what it removed comes back. Like writing "Correction: ..." in a
+diary instead of tearing out the page.
 
 ```bash
 git revert 4f1c2d9
 ```
 
-The old commit stays in the history, and the new one undoes it. Everyone can see
-what happened and why. Nothing is rewritten.
+The old commit stays in the history, and the new one undoes it. Everyone can see what
+happened and why. Nothing is rewritten.
 
-Git writes the message for you: `Revert "..."` with the old message. It would open
-an editor to let you change it, so in this terminal add `--no-edit` to keep Git's
-message as it is.
+Git writes the new commit's message for you: `Revert "..."`, with the old message
+inside the quotes. Normally it would open a text editor so you could change it. This
+terminal has no editor, so add `--no-edit`, which means "keep Git's message as it is".
 
 ```guess
 {
@@ -111,8 +112,8 @@ message as it is.
 }
 ```
 
-`HEAD~1` works here because Diego's commit is the one before the last. Any id works
-too.
+You can name the commit to revert by its id, or by counting back: if it is the one
+before the newest, `HEAD~1` is enough.
 
 ---
 
