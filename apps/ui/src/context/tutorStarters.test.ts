@@ -1,5 +1,13 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import type { CourseProgress } from '@cyberstars/shared/progress';
+
+// The courses closed in production, Git's while it waits for its launch
+const closed = vi.hoisted(() => ({ keys: new Set(['git']) }));
+vi.mock('@cyberstars/shared/constants', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@cyberstars/shared/constants')>()),
+  isClosedCourse: (courseKey: string) => closed.keys.has(courseKey),
+}));
+
 import { pickStarters, type StudentState } from './tutorStarters';
 
 const NOW = Date.parse('2026-10-20T12:00:00Z');
@@ -30,7 +38,10 @@ function student(overrides: Partial<StudentState>): StudentState {
 const keys = (pathname: string, s: StudentState) =>
   pickStarters(pathname, s).map((st) => (st.values ? `${st.key}:${st.values.lesson}` : st.key));
 
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  vi.restoreAllMocks();
+  closed.keys = new Set(['git']);
+});
 
 describe('pickStarters', () => {
   it('offers three at random, the page one first, when nothing is known about the student', () => {
@@ -96,5 +107,25 @@ describe('pickStarters', () => {
       'tutor.start.course',
       'tutor.start.idea',
     ]);
+  });
+
+  it('offers the Git question first to a student who picked Git, once its course is open', () => {
+    const s = student({ interests: ['git'] });
+    expect(keys('/', s)).toEqual(['tutor.start.course', 'tutor.start.idea', 'tutor.start.help']);
+
+    closed.keys = new Set();
+    expect(keys('/', s)).toEqual(['tutor.start.git', 'tutor.start.course', 'tutor.start.idea']);
+    expect(keys('/', student({ level: 'advanced', interests: ['git'] }))[0]).toBe(
+      'tutor.start.git',
+    );
+  });
+
+  it('never offers the Git question at random while its course is closed', () => {
+    for (let i = 0; i < 20; i++) {
+      vi.spyOn(Math, 'random').mockReturnValue(i / 20);
+      for (const level of [null, 'beginner', 'intermediate', 'advanced'] as const) {
+        expect(keys('/', student({ level }))).not.toContain('tutor.start.git');
+      }
+    }
   });
 });

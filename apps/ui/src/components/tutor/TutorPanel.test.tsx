@@ -49,7 +49,8 @@ vi.mock('../../context/ProgressContext', () => ({
 vi.mock('../../context/CurriculumContext', () => ({
   useCurriculum: () => ({ courses: h.courses }),
 }));
-vi.mock('@cyberstars/shared/features', () => ({
+vi.mock('@cyberstars/shared/features', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@cyberstars/shared/features')>()),
   canAccessFeature: (...a: unknown[]) => h.canAccess(...a),
 }));
 vi.mock('../../services/tutorService', () => ({

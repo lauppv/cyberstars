@@ -1,4 +1,4 @@
-import { INTEREST_COURSES, type Interest } from '@cyberstars/shared/interests';
+import { INTEREST_COURSES, isOpenInterest, type Interest } from '@cyberstars/shared/interests';
 import type { PlacementLevel } from '@cyberstars/shared/placement';
 import type { CourseProgress } from '@cyberstars/shared/progress';
 
@@ -23,6 +23,7 @@ const GENERAL_STARTERS = [
   'recursion',
   'list',
   'linux',
+  'git',
   'stuck',
   'debug',
   'better',
@@ -40,6 +41,7 @@ const LEVEL_STARTERS: Record<PlacementLevel, string[]> = {
     'languages',
     'list',
     'linux',
+    'git',
     'stuck',
   ],
   intermediate: [
@@ -50,19 +52,31 @@ const LEVEL_STARTERS: Record<PlacementLevel, string[]> = {
     'recursion',
     'list',
     'linux',
+    'git',
     'stuck',
     'debug',
     'better',
   ],
-  advanced: ['challenge', 'recursion', 'debug', 'better', 'pointers', 'complexity', 'threads'],
+  advanced: [
+    'challenge',
+    'recursion',
+    'debug',
+    'better',
+    'pointers',
+    'complexity',
+    'threads',
+    'git',
+  ],
 };
 // The questions that belong to one thing to learn: offered first to a student
-// who picked it, never to one who picked other things.
+// who picked it, never to one who picked other things, and to no one while
+// its course is closed.
 const STARTER_INTEREST: Record<string, Interest> = {
   list: 'python',
   pointers: 'c',
   threads: 'c',
   linux: 'linux',
+  git: 'git',
   challenge: 'algorithms',
 };
 const PAGE_STARTERS: [path: string, starter: string][] = [
@@ -128,8 +142,9 @@ function fromProgress({ interests, progress, now }: StudentState): TutorStarter[
 export function pickStarters(pathname: string, student: StudentState): TutorStarter[] {
   const fits = PAGE_STARTERS.find(([path]) => pathname.startsWith(path))?.[1];
   const personal = fromProgress(student);
+  const tied = (starter: string) => STARTER_INTEREST[starter];
   const pool = (student.level ? LEVEL_STARTERS[student.level] : GENERAL_STARTERS).filter(
-    (starter) => starter !== fits,
+    (starter) => starter !== fits && (!tied(starter) || isOpenInterest(tied(starter))),
   );
   const picked = fits ? [fits] : [];
 
@@ -141,7 +156,6 @@ export function pickStarters(pathname: string, student: StudentState): TutorStar
   }
 
   const interests = student.interests ?? [];
-  const tied = (starter: string) => STARTER_INTEREST[starter];
   const fill = interests.length
     ? [
         ...pool.filter((s) => tied(s) && interests.includes(tied(s))),
