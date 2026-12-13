@@ -20,6 +20,10 @@ export function saveInterests(interests: Interest[]) {
   return api.put<void>('/api/profile/interests', { interests });
 }
 
+export function skipTour() {
+  return api.post<void>('/api/profile/skip-tour');
+}
+
 export function saveCodeLanguage(language: CodeLanguage) {
   return api.put<void>('/api/profile/code-language', { language });
 }

@@ -1608,6 +1608,8 @@
   "tour": {
     "start": "Let's go",
     "finish": "Start exploring",
+    "skip": "Skip intro",
+    "skipFailed": "Couldn't skip the intro. Try again.",
     "language": {
       "title": "Select language · Selectează limba",
       "body": "Choose the language for the platform. You can change it later in Settings.",
