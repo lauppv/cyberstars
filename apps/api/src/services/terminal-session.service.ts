@@ -84,7 +84,7 @@ interface Session {
 
 // A lesson's identity as its session keeps it: the check judges this lesson,
 // in this language, whatever the request names
-export interface SessionLesson {
+interface SessionLesson {
   courseKey: string;
   lessonSlug: string;
   lang: 'en' | 'ro';
