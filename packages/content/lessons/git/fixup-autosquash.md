@@ -29,7 +29,7 @@ and lets you change it by hand before it starts. Here is what that list looks li
 pick 1a2b3c4 Add the quiz page
 fixup 9f8e7d6 fixup! Add the quiz page
 pick 5d6e7f8 Add the quiz script
-pick 0a1b2c3 Link the quiz from the home page
+pick 0a1b2c3 Link the quiz
 ```
 
 Each line is a commit and what to do with it: `pick` means "keep it", and `fixup` means
