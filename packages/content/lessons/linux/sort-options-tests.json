@@ -10,7 +10,7 @@
     {
       "kind": "command",
       "name": "sort",
-      "pattern": "^(?=.*\\bsort\\s[^|]*-\\S*n)(?=.*-k\\s*3)"
+      "pattern": "^(?=.*\\bsort\\s[^|]*-\\S*n)(?=.*(-\\S*k\\s*3|--key[= ]3))"
     }
   ]
 }
