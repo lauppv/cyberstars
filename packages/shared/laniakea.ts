@@ -27,7 +27,7 @@ export function planetLessons(slugs: string[]): { slug: string; lessons: string[
 // each. It ends as soon as QUIZ_OUT answers are wrong, since it can no longer
 // reach QUIZ_PASS right ones; otherwise every question is asked.
 export const QUIZ_LENGTH = 10;
-const QUIZ_PASS = 6;
+export const QUIZ_PASS = 6;
 export const QUIZ_OUT = QUIZ_LENGTH - QUIZ_PASS + 1;
 export const QUIZ_OPTIONS = 4;
 

@@ -406,10 +406,39 @@ kbd.lnk-kbd {
 .lnk-field:focus {
   border-color: #a79bff;
 }
+/* A test's two sides: the planet's shields, one for each question, and the
+   ship's hull, a cell for each hit it can take */
+.lnk-battle {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  margin: 12px 0 12px;
+}
+.lnk-side {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+.lnk-battle.lnk-hit {
+  animation: lnk-hit 0.35s ease-out;
+}
+@keyframes lnk-hit {
+  20% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  80% {
+    transform: translateX(-2px);
+  }
+}
 .lnk-progress {
   display: flex;
   gap: 4px;
-  margin: 10px 0 16px;
+  margin: 6px 0 0;
 }
 .lnk-progress > span {
   flex: 1;
@@ -425,6 +454,9 @@ kbd.lnk-kbd {
 }
 .lnk-progress > span.lnk-now {
   background: #a79bff;
+}
+.lnk-hull > span.lnk-on {
+  background: #8fcbff;
 }
 .lnk-question {
   font-size: 16px;
@@ -708,6 +740,9 @@ kbd.lnk-kbd {
 @media (prefers-reduced-motion: reduce) {
   .lnk-root * {
     transition: none !important;
+  }
+  .lnk-battle.lnk-hit {
+    animation: none;
   }
 }
 
