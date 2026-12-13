@@ -4259,6 +4259,34 @@ export const lessons = [
     sortOrder: 11,
     hasCodeFile: false,
   },
+  {
+    courseKey: 'git',
+    slug: 'git-restore',
+    title: 'git restore: Undo a Change to a File',
+    sortOrder: 12,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'restore-staged',
+    title: 'Take a File Out of the Next Commit',
+    sortOrder: 13,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'gitignore',
+    title: '.gitignore: Files Git Should Not See',
+    sortOrder: 14,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'rm-cached',
+    title: 'A File That Should Never Have Been Tracked',
+    sortOrder: 15,
+    hasCodeFile: false,
+  },
 ];
 
 // A long course split into parts, by course key: each part's name and the
@@ -4795,6 +4823,11 @@ export const courseParts: Record<string, { key: string; title: string; lessons: 
         'git-show',
         'recap-first-repository',
       ],
+    },
+    {
+      key: 'broke-something',
+      title: 'I Broke Something',
+      lessons: ['git-restore', 'restore-staged', 'gitignore', 'rm-cached'],
     },
   ],
 };

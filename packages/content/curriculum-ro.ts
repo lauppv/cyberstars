@@ -967,6 +967,10 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'git-diff-staged': 'Verifici înainte de commit',
     'git-show': 'git show: te uiți într-un commit',
     'recap-first-repository': 'Recapitulare: primul tău feature',
+    'git-restore': 'git restore: anulezi o schimbare',
+    'restore-staged': 'Scoți un fișier din următorul commit',
+    gitignore: '.gitignore: fișiere pe care Git nu le vede',
+    'rm-cached': 'Un fișier care nu trebuia urmărit',
   },
 };
 
@@ -996,5 +1000,6 @@ export const partTitlesRo: Record<string, Record<string, string>> = {
   },
   git: {
     'first-repository': 'Primul tău repo',
+    'broke-something': 'Am stricat ceva',
   },
 };
