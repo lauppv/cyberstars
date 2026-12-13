@@ -30,9 +30,8 @@ git remote add origin https://github.com/example/shop.git
 From now on, `origin` means that address in every command. The name `origin` is only a
 habit, but such a strong one that every guide and every teammate expects it.
 
-`git remote remove <name>` takes a remote away, and `git remote set-url <name>
-
-<address>` changes its address.
+`git remote remove <name>` takes a remote away, and `git remote set-url <name> <address>`
+changes its address.
 
 ---
 
