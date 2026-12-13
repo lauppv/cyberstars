@@ -317,6 +317,21 @@ describe('runTerminalTests', () => {
       expect(probes).toHaveLength(2);
       for (const probe of probes) expect(probe).toMatch(/\) <\/dev\/null 2>&1 \| base64/);
     });
+
+    it('come from file probes that read an empty stdin too, never the script', async () => {
+      // cmp and diff read files the student made, which can link to /dev/stdin
+      mockGetSessionView.mockReturnValue(lessonView('cp'));
+      answer('');
+      await runTerminalTests('user:1', 'sid', 'linux', 'cp');
+      const script: string = mockDockerExec.mock.calls[0][2];
+      expect(script).toContain('cmp -s');
+      expect(script).toContain('diff -rq');
+      const probes = script.split('\n').filter((line) => line.startsWith('if '));
+      expect(probes.length).toBeGreaterThan(1);
+      for (const probe of probes) {
+        expect(probe).toMatch(/^if \{ .*; \} <\/dev\/null; then /);
+      }
+    });
   });
 
   it('covers files_equal + dirs_equal check messages (cp)', async () => {

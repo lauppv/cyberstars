@@ -59,10 +59,13 @@ function abs(p: string): string {
 // A container-run check emits `<secret> <i> P|F` (boolean) or
 // `<secret> <i> O <base64-stdout>` (command_output, compared on the server),
 // `secret` being made for that one check (`judge`). cwd_is and printed are
-// evaluated server-side, so they produce no script line.
+// evaluated server-side, so they produce no script line. Every probe's stdin
+// is empty: the batch's is the script itself, secret and all, which a probe
+// reading a file the student made (a link to /dev/stdin) mustn't get.
 function scriptLine(check: TerminalCheck, i: number, secret: string): string | null {
   const tag = `${secret} ${i}`;
-  const ok = (cond: string) => `if ${cond}; then echo '${tag} P'; else echo '${tag} F'; fi`;
+  const ok = (cond: string) =>
+    `if { ${cond}; } </dev/null; then echo '${tag} P'; else echo '${tag} F'; fi`;
   switch (check.kind) {
     case 'file_exists':
       return ok(`test -f ${shq(abs(check.path))}`);
@@ -82,8 +85,7 @@ function scriptLine(check: TerminalCheck, i: number, secret: string): string | n
       return ok(`[ "$(stat -c %a ${shq(abs(check.path))} 2>/dev/null)" = ${shq(check.mode)} ]`);
     case 'command_output':
       // Run the authored probe in a subshell so its cwd changes don't leak;
-      // ship stdout base64-encoded; the server decodes + compares. Its stdin
-      // is empty: the batch's is the script itself, which it mustn't read.
+      // ship stdout base64-encoded; the server decodes + compares.
       return `printf '${tag} O '; ( ${check.cmd} ) </dev/null 2>&1 | base64 -w0; echo`;
     case 'cwd_is':
     case 'printed':
