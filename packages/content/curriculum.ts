@@ -74,6 +74,13 @@ export const courses = [
       'Build a website of your own, page by page: write each page in HTML, style it with CSS, then bring it to life with JavaScript, and see it change as you type.',
     sortOrder: 10,
   },
+  {
+    key: 'git',
+    title: 'Git',
+    description:
+      'Join the team that builds CyberStars and learn Git on its code: save your work in commits, undo mistakes, build on branches, work with teammates and rescue lost work, in a real terminal with a live picture of the history.',
+    sortOrder: 11,
+  },
 ];
 
 export const lessons = [
@@ -4181,6 +4188,9 @@ export const lessons = [
     title: 'Project: Lost on the Station',
     sortOrder: 375,
   },
+  { courseKey: 'git', slug: 'meet-git', title: 'Your First Day', sortOrder: 1, hasCodeFile: false },
+  { courseKey: 'git', slug: 'git-config', title: 'git config: Who You Are', sortOrder: 2, hasCodeFile: false },
+  { courseKey: 'git', slug: 'git-init', title: 'git init: A New Repository', sortOrder: 3, hasCodeFile: false },
 ];
 
 // A long course split into parts, by course key: each part's name and the
@@ -4699,6 +4709,9 @@ export const courseParts: Record<string, { key: string; title: string; lessons: 
         'project-mission-control',
       ],
     },
+  ],
+  git: [
+    { key: 'first-repository', title: 'Your First Repository', lessons: ['meet-git', 'git-config', 'git-init'] },
   ],
 };
 

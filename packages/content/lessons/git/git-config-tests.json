@@ -1,0 +1,10 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git config --global --get user.name >/dev/null && git config --global --get user.email >/dev/null && echo set",
+      "expected": "set"
+    }
+  ],
+  "requires": [{ "kind": "command", "name": "git config", "pattern": "\\bgit\\s+config\\b" }]
+}

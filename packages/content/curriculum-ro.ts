@@ -955,6 +955,11 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'tidy-code-recap': 'Recapitulare',
     'text-adventure-project': 'Proiect: Pierdut pe stație',
   },
+  git: {
+    'meet-git': 'Prima ta zi',
+    'git-config': 'git config: cine ești',
+    'git-init': 'git init: un repo nou',
+  },
 };
 
 // The names of a course's parts in Romanian, by course and part key, the same
@@ -980,5 +985,8 @@ export const partTitlesRo: Record<string, Record<string, string>> = {
     text: 'Unelte pentru text',
     doors: 'Uși încuiate',
     watchdog: 'Paznicul',
+  },
+  git: {
+    'first-repository': 'Primul tău repo',
   },
 };

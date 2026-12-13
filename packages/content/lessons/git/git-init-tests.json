@@ -1,0 +1,12 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C quiz rev-parse --show-toplevel",
+      "expected": "/home/student/quiz"
+    },
+    { "kind": "file_contains", "path": "quiz/quiz.js", "text": "What does print() do?" },
+    { "kind": "file_contains", "path": "quiz/index.html", "text": "<h1>Daily Quiz</h1>" }
+  ],
+  "requires": [{ "kind": "command", "name": "git init", "pattern": "\\bgit\\s+init\\b" }]
+}
