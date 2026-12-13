@@ -26,6 +26,12 @@
     },
     {
       "kind": "command_output",
+      "cmd": "git -C cyberstars check-ignore -q --no-index server.log && echo yes",
+      "expected": "yes",
+      "label": "Git ignores server.log too"
+    },
+    {
+      "kind": "command_output",
       "cmd": "git -C cyberstars ls-files server.log | wc -l",
       "expected": "0",
       "label": "Git no longer tracks server.log"
