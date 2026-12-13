@@ -2,27 +2,39 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log -2 --format=%s",
-      "expected": "Fix a typo in the print lesson\nAdd the loops lesson",
-      "label": "The two newest commits have the messages Sofia asked for, in her order"
+      "cmd": "git -C cyberstars log -4 --format=%s",
+      "expected": "Remove the old draft\nRename the basics lesson\nFix a typo in the print lesson\nAdd the loops lesson",
+      "label": "The four newest commits have the messages Sofia asked for, in her order"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log -2 --format=%an",
-      "expected": "You\nYou",
-      "label": "You made both"
+      "cmd": "git -C cyberstars log -4 --format=%an",
+      "expected": "You\nYou\nYou\nYou",
+      "label": "You made all four"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD~1",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD~3",
       "expected": "lessons/loops.md",
       "label": "The first one holds only the new lesson"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD~2",
       "expected": "lessons/print.md",
       "label": "The second one holds only the typo fix"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-status --find-renames -r HEAD~1",
+      "expected": "R100\tlessons/basics.md\tlessons/variables.md",
+      "label": "The third one only renames basics.md to variables.md"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-status -r HEAD",
+      "expected": "D\tlessons/draft.md",
+      "label": "The fourth one only deletes draft.md"
     },
     {
       "kind": "command_output",

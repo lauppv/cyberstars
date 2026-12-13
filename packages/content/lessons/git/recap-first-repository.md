@@ -1,19 +1,23 @@
 ```message
 Sofia: I wrote a new lesson, lessons/loops.md, and I fixed a typo in lessons/print.md. Can you commit them for me? Two commits please, they are two different things.
 Sofia: First the new lesson, "Add the loops lesson". Then the typo, "Fix a typo in the print lesson".
+Sofia: While you're in there: lessons/basics.md is really about variables, so it should be lessons/variables.md. And lessons/draft.md can go, it's an old draft. One commit each, please.
 ```
 
 Time to put the whole first part together. Here is what you have learned:
 
-| Command               | What it does                             |
-| --------------------- | ---------------------------------------- |
-| `git status`          | lists what changed since the last commit |
-| `git add <file>`      | puts a change in the staging area        |
-| `git diff`            | shows the changes not staged yet         |
-| `git diff --staged`   | shows what the next commit will hold     |
-| `git commit -m "..."` | saves the staging area as a new commit   |
-| `git log --oneline`   | lists the history, one line per commit   |
-| `git show <commit>`   | opens one commit                         |
+| Command                | What it does                                      |
+| ---------------------- | ------------------------------------------------- |
+| `git status`           | lists what changed since the last commit          |
+| `git add <file>`       | puts a change in the staging area                 |
+| `git diff`             | shows the changes not staged yet                  |
+| `git diff --staged`    | shows what the next commit will hold              |
+| `git commit -m "..."`  | saves the staging area as a new commit            |
+| `git log --oneline`    | lists the history, one line per commit            |
+| `git show <commit>`    | opens one commit                                  |
+| `git commit -am "..."` | stages every change to a tracked file and commits |
+| `git mv <old> <new>`   | renames a file and stages the rename              |
+| `git rm <file>`        | deletes a file and stages the deletion            |
 
 The rhythm is always the same: look, choose, look again, commit.
 
@@ -136,9 +140,12 @@ The rhythm is always the same: look, choose, look again, commit.
 Commit Sofia's work as two commits, in this order:
 
 1. the new `lessons/loops.md`, with the message `Add the loops lesson`;
-2. the fix in `lessons/print.md`, with the message `Fix a typo in the print lesson`.
+2. the fix in `lessons/print.md`, with the message `Fix a typo in the print lesson`;
+3. `lessons/basics.md` renamed to `lessons/variables.md`, with the message
+   `Rename the basics lesson`;
+4. `lessons/draft.md` deleted, with the message `Remove the old draft`.
 
 **Expected result**
 
-The two newest commits are yours, each with one file and its message, and
+The four newest commits are yours, each with one change and its message, and
 `git status` says the working tree is clean.
