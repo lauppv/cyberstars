@@ -18,6 +18,9 @@ interface PanelTabsProps<K extends string> extends Omit<
   // Something on the bar before the tabs, outside the tab list (dev mode's
   // sidebar button)
   lead?: ReactNode;
+  // Something on the bar after the tabs, at its far end (the tour's skip
+  // button)
+  trail?: ReactNode;
 }
 
 export function PanelTabs<K extends string>({
@@ -26,6 +29,7 @@ export function PanelTabs<K extends string>({
   onSelect,
   fill = false,
   lead,
+  trail,
   className = '',
   ...rest
 }: PanelTabsProps<K>) {
@@ -33,7 +37,9 @@ export function PanelTabs<K extends string>({
     <div
       role="tablist"
       className={
-        lead ? `flex ${fill ? 'flex-1' : ''}` : `flex border-b border-[var(--border)] ${className}`
+        lead || trail
+          ? `flex ${fill ? 'flex-1' : ''}`
+          : `flex border-b border-[var(--border)] ${className}`
       }
       {...rest}
     >
@@ -58,11 +64,12 @@ export function PanelTabs<K extends string>({
       })}
     </div>
   );
-  if (!lead) return list;
+  if (!lead && !trail) return list;
   return (
     <div className={`flex gap-1 border-b border-[var(--border)] ${className}`}>
-      <div className="shrink-0 flex items-center">{lead}</div>
+      {lead && <div className="shrink-0 flex items-center">{lead}</div>}
       {list}
+      {trail && <div className="shrink-0 flex items-center pr-2">{trail}</div>}
     </div>
   );
 }
