@@ -1,47 +1,43 @@
-Comanda **sed** (stream editor) face transformări de text din mers. Cea mai
-folosită utilizare a ei este caută și înlocuiește:
+Să schimbi același cuvânt în o mie de linii de mână nu e o opțiune. **sed** (stream
+editor) schimbă textul pe măsură ce trece prin el, linie cu linie.
+
+Cea mai folosită comandă a lui e `s` (substitute): `s/vechi/nou/`.
 
 ```bash
-sed 's/old/new/' fisier.txt
+sed 's/cat/dog/' pets.txt
 ```
 
-`s` vine de la **substitute**. Aceasta înlocuiește **prima** apariție a lui `old` cu
-`new` pe fiecare linie.
+Asta înlocuiește primul `cat` de pe fiecare linie cu `dog` și afișează rezultatul.
+Fișierul în sine rămâne cum era.
 
-### Înlocuiește toate aparițiile pe fiecare linie cu `g`
+| Scris           | Face                                                     |
+| --------------- | -------------------------------------------------------- |
+| `s/vechi/nou/g` | înlocuiește fiecare potrivire de pe linie, nu doar prima |
+| `s/vechi/nou/I` | nu ține cont de literele mari și mici                    |
+| `-n '5,10p'`    | afișează doar liniile de la 5 la 10                      |
+| `'/draft/d'`    | șterge liniile care conțin `draft`                       |
+| `-i`            | schimbă fișierul însuși, pe loc: atenție                 |
+
+Partea `vechi` e un model, ca al lui `grep -E`, cu mai puține semne. Încă un semn e util
+aici: `[^,]` înseamnă orice caracter care **nu** e virgulă, așa că `[^,]*` e un șir de
+caractere până la următoarea virgulă.
 
 ```bash
-sed 's/error/WARNING/g' jurnal.txt
+sed 's/[^,]*,/X,/' people.csv
 ```
 
-`g`-ul de la final (de la _global_) înlocuiește fiecare potrivire de pe linie, nu doar
-prima.
-
-### sed nu modifică fișierul original
-
-Implicit, `sed` afișează rezultatul la stdout. Fișierul rămâne neschimbat. Ca să-l
-salvezi, folosește redirectarea:
-
-```bash
-sed 's/old/new/g' date.txt > date_reparate.txt
-```
-
-### Delimitatori
-
-`/` este convenția, dar poți folosi orice caracter:
-
-```bash
-sed 's|/usr/bin|/opt/bin|g' cai.txt
-```
-
-Folosirea lui `|` evită să escapezi toate slash-urile.
+înlocuiește prima coloană a fiecărei linii cu `X`.
 
 ---
 
-## Misiune: Corectarea Raportului de Inspecție
+## Misiune: Sigur de trimis
 
-Stația a trecut reinspecția de siguranță: fiecare test picat a fost rulat din nou și a trecut. `raport.txt` arată încă rezultatele vechi, iar regulile inspecției spun că un rezultat retestat se scrie `PASS (retest)`, ca delegația să vadă care au fost rulate de două ori. Salvează raportul corectat ca `arhiva/raport-curat.txt`, făcut din `raport.txt`, nu scris din nou.
+Înainte ca lista victimelor să ajungă la un jurnalist, nimeni n-ar trebui să poată citi
+din ea adresele de email ale clienților. Fă `~/.cache-sync/proof/victims-safe.csv` din
+`data/exports/victims.csv`, cu partea dinaintea `@` din fiecare email înlocuită cu `***`.
+Restul rămâne cum era: `ana.pop@mail.example` devine `***@mail.example`.
 
 **Rezultat așteptat**
 
-`arhiva/raport-curat.txt` are fiecare test picat marcat `PASS (retest)`, pe celelalte cum erau, și niciun `FAIL` rămas.
+`.cache-sync/proof/victims-safe.csv` e lista victimelor cu `***` înaintea `@`-ului din
+fiecare email, făcută de `sed` din listă, fără nicio altă schimbare.

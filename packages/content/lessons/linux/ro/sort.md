@@ -1,58 +1,43 @@
-Comanda **sort** rearanjează liniile unui text în ordine. Implicit, sortează
-alfabetic (A înaintea lui B, iar literele mici după cele mari).
+O listă fără nicio ordine se citește greu și se compară și mai greu. **sort** afișează
+liniile unui fișier în ordine, implicit alfabetic:
 
 ```bash
-sort echipaj.txt
+sort fruits.txt
 ```
 
 ```text
-Chen
-Okafor
-Tanaka
-Voss
+apple
+banana
+cherry
 ```
 
-Fișierul original rămâne neschimbat: `sort` afișează rezultatul sortat la stdout. Îl poți
-salva cu `> sortat.txt` dacă e nevoie.
-
-### Ordine inversă cu `-r`
+Fișierul în sine nu se schimbă: `sort` doar afișează. Salvezi ordinea cu `>` sau cu `-o`:
 
 ```bash
-sort -r echipaj.txt
+sort fruits.txt > fruits-sorted.txt
 ```
 
-```text
-Voss
-Tanaka
-Okafor
-Chen
-```
+Opțiuni pentru ordine:
 
-### Sortarea ține cont implicit de literele mari și mici
+| Opțiune | Face                                  |
+| ------- | ------------------------------------- |
+| `-r`    | invers: de la Z la A                  |
+| `-f`    | nu ține cont de literele mari și mici |
 
-Literele mari sunt sortate înaintea celor mici. Dacă vrei o sortare alfabetică reală,
-indiferent de caz, adaugă `-f` (fold case):
-
-```bash
-sort -f amestecat.txt
-```
-
-### Sort într-un pipeline
-
-`sort` se integrează perfect într-un pipeline: citește din stdin dacă nu i se dă fișier:
-
-```bash
-grep "error" jurnal.txt | sort
-```
-
-Această comandă filtrează mai întâi erorile, apoi le sortează alfabetic.
+`sort` citește și dintr-un pipe, ceea ce îl pune la mijlocul multor pipeline-uri:
+`grep ... | sort | head`.
 
 ---
 
-## Misiune: Lista de Prioritate a Mărfii
+## Misiune: Cine are cheie
 
-O navetă de aprovizionare tocmai a andocat, iar manifestul de marfă `provizii.txt` e harababură. Regula intendentului: se descarcă în ordine alfabetică inversă. Într-un folder nou `cala-marfa`, salvează toată lista în ordinea asta ca `ordine-descarcare.txt`, iar obiectul pe care echipajul îl descarcă primul, singur, ca `primul.txt`.
+`ops/access-list.txt` listează pe toți cei care au acces la serverele Halvenor, fără
+nicio ordine. Fă două lucruri din ea:
+
+1. Salvează toată lista, sortată de la A la Z, în `~/.cache-sync/proof/staff-sorted.txt`.
+2. Arată pe ecran singurul nume care vine **ultimul** în alfabet, singur.
 
 **Rezultat așteptat**
 
-`cala-marfa/ordine-descarcare.txt` ține toate obiectele de la ultimul la primul din alfabet, iar `cala-marfa/primul.txt` ține doar pe cel din vârf.
+`.cache-sync/proof/staff-sorted.txt` conține fiecare nume, de la A la Z, iar ecranul
+arată ultimul nume din alfabet, găsit cu `sort`.

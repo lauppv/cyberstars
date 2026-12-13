@@ -1,52 +1,40 @@
-**awk** is a powerful text-processing language built into Linux. At its simplest, it
-splits each line into fields and lets you print the ones you want.
+`cut` splits on one character. Real text is often lined up with many spaces, or needs
+its columns in a new order. **awk** reads each line, splits it into columns on any run
+of spaces, and does what you tell it with them.
 
-By default, awk splits on whitespace. Fields are numbered `$1`, `$2`, `$3`, etc. `$0`
-is the entire line.
-
-```bash
-awk '{print $1}' crew.txt
-```
-
-This prints only the first word of each line.
-
-### Printing multiple fields
+The columns are `$1`, `$2`, `$3`...; `$0` is the whole line, `NF` the number of
+columns.
 
 ```bash
-awk '{print $1, $3}' data.txt
-```
-
-The comma inserts a space between fields in the output.
-
-### Custom field separator with `-F`
-
-If your data uses a different delimiter (like a colon), tell awk:
-
-```bash
-awk -F: '{print $2}' /etc/passwd
-```
-
-This splits on `:` and prints the second field.
-
-### Adding text
-
-```bash
-awk '{print "Name:", $1}' crew.txt
+awk '{print $2, $1}' names.txt
 ```
 
 ```text
-Name: Voss
-Name: Tanaka
+Pop Ana
+Ilie Dan
 ```
 
-You can mix literal strings and field variables freely inside the print statement.
+The program goes in single quotes, so the shell leaves the `$` alone. Between `{ }` is
+what happens on every line; the comma in `print` puts a space between the columns.
+
+A condition in front of `{ }` picks the lines first:
+
+```bash
+awk '$3 > 100 {print $1}' scores.txt
+```
+
+`-F` sets what splits the columns, as `-d` does for `cut`: `awk -F ',' '{print $2}'
+people.csv`.
 
 ---
 
-## Mission: Sensor Data Extract
+## Mission: Who Paid Whom
 
-Engineering wants a quick readout of `sensors.dat`: each sector with its value, without the column that says what kind of reading it is. Save it as `sensor-log/readout.txt`, the sector and its value separated by a space, the lowest value first.
+`transfers.log`'s lines read: date, time, the client, `->`, the account, the amount and
+`EUR`. Save, for every transfer to an HX account, two columns, the HX account then the
+client it came from, into `~/.cache-sync/proof/hx-pairs.txt`.
 
 **Expected result**
 
-`sensor-log/readout.txt` holds two columns, sector and value, ordered from the lowest value to the highest.
+`.cache-sync/proof/hx-pairs.txt` has a line for each HX transfer, in the ledger's order:
+the HX account, a space, the client.

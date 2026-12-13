@@ -1,47 +1,48 @@
-Comanda **uniq** elimină liniile duplicate **adiacente**. Acesta este un detaliu esențial:
-funcționează doar pe linii care sunt una lângă alta. De aceea, aproape întotdeauna se face
-mai întâi **sort** și apoi se trimite prin pipe spre `uniq`.
+„De câte ori apare fiecare nume?” e una dintre cele mai puse întrebări despre o listă.
+**uniq** răspunde la ea, cu o capcană: vede doar repetările care stau **una lângă alta**.
+Așa că aproape mereu vine după `sort`:
 
 ```bash
-sort acces.log | uniq
-```
-
-Această comandă elimină toate duplicatele și afișează fiecare linie unică o singură dată.
-
-### Numărarea duplicatelor cu `-c`
-
-```bash
-sort acces.log | uniq -c
+sort visits.txt | uniq
 ```
 
 ```text
-      3 deck 1
-      1 deck 3
-      2 deck 7
+Ana
+Dan
+Ion
 ```
 
-Fiecare linie este precedată de numărul de apariții. E un tipar incredibil de util
-pentru analize rapide de date.
+Fiecare nume o dată. Opțiunile:
 
-### De ce sortăm întâi?
+| Opțiune | Face                                             |
+| ------- | ------------------------------------------------ |
+| `-c`    | pune în fața fiecărei linii de câte ori a apărut |
+| `-d`    | doar liniile care au apărut de mai multe ori     |
+| `-u`    | doar liniile care au apărut exact o dată         |
 
-Fără sortare, `uniq` colapsează doar secvențele de linii identice consecutive:
+Pipeline-ul pe care orice utilizator de Linux îl știe pe de rost numără, apoi pune cel
+mai mare număr deasupra:
+
+```bash
+sort visits.txt | uniq -c | sort -rn
+```
 
 ```text
-alpha
-alpha    <- eliminata (duplicat adiacent)
-beta
-alpha    <- NU este eliminata (nu este adiacenta)
+      5 Ana
+      3 Ion
+      1 Dan
 ```
-
-Combinația `sort | uniq` este atât de des folosită încât merită să o ai în memoria musculară.
 
 ---
 
-## Misiune: Auditul Accesului pe Ușă
+## Misiune: Cine a fost luat cel mai des
 
-Securitatea a semnalat activitate neobișnuită pe Puntea 7. `acces_usa.log` înregistrează fiecare membru al echipajului care a trecut cardul pe ușă, câte un nume la fiecare trecere. Securitatea vrea un bilanț în `securitate/bilant-acces.txt`: fiecare nume o singură dată, cu de câte ori a trecut, cel mai activ primul.
+`senders.txt` are câte un cod de client pe linie: o linie pentru fiecare plată care a
+plecat de la acel client într-un cont HX. Salvează o numărătoare în
+`~/.cache-sync/proof/senders-tally.txt`: fiecare client o dată, cu numărul plăților lui în
+față, cei mai mulți primii.
 
 **Rezultat așteptat**
 
-`securitate/bilant-acces.txt` are câte o linie pentru fiecare membru al echipajului, un număr înaintea fiecărui nume, de la cele mai multe treceri la cele mai puține.
+`.cache-sync/proof/senders-tally.txt` are o linie pe client, cu un număr în față, de la
+cele mai multe plăți la cele mai puține.

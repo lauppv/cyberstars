@@ -1,46 +1,44 @@
-The **sed** command (stream editor) performs text transformations on the fly. Its most
-common use is find and replace:
+Changing the same word in a thousand lines by hand is not an option. **sed** (stream
+editor) changes text as it passes through, line by line.
+
+Its most used command is `s` (substitute): `s/old/new/`.
 
 ```bash
-sed 's/old/new/' file.txt
+sed 's/cat/dog/' pets.txt
 ```
 
-The `s` stands for **substitute**. This replaces the **first** occurrence of `old` with
-`new` on each line.
+That replaces the first `cat` on each line with `dog` and prints the result. The file
+itself stays as it was.
 
-### Replace all occurrences on each line with `g`
+| Written       | Does                                                 |
+| ------------- | ---------------------------------------------------- |
+| `s/old/new/g` | replaces every match on the line, not only the first |
+| `s/old/new/I` | ignores capital and small letters                    |
+| `-n '5,10p'`  | prints only lines 5 to 10                            |
+| `'/draft/d'`  | deletes the lines that hold `draft`                  |
+| `-i`          | changes the file itself, in place: careful           |
+
+The `old` part is a pattern, like `grep -E`'s with fewer signs. One more sign is useful
+here: `[^,]` is any one character that is **not** a comma, so `[^,]*` is a run of
+characters up to the next comma.
 
 ```bash
-sed 's/error/WARNING/g' log.txt
+sed 's/[^,]*,/X,/' people.csv
 ```
 
-The trailing `g` (global) replaces every match on the line, not just the first.
-
-### sed does not modify the original file
-
-By default, `sed` prints the result to stdout. The file stays unchanged. To save, use
-redirection:
-
-```bash
-sed 's/old/new/g' data.txt > data_fixed.txt
-```
-
-### Delimiters
-
-The `/` is conventional but you can use any character:
-
-```bash
-sed 's|/usr/bin|/opt/bin|g' paths.txt
-```
-
-Using `|` avoids escaping all those slashes.
+replaces each line's first column with `X`.
 
 ---
 
-## Mission: Inspection Report Fix
+## Mission: Safe to Send
 
-The station passed its safety re-inspection: every test that failed has been run again and passed. `report.txt` still shows the old results, and the inspection rules say a retested result reads `PASS (retest)`, so the delegation can tell which ones were run twice. Save the corrected report as `records/report-clean.txt`, made from `report.txt`, not typed again.
+Before the victims list goes to a journalist, nobody should be able to read the clients'
+email addresses from it. Make `~/.cache-sync/proof/victims-safe.csv` from
+`data/exports/victims.csv`, with the part of every email before the `@` replaced by
+`***`. Everything else stays as it was: `ana.pop@mail.example` becomes
+`***@mail.example`.
 
 **Expected result**
 
-`records/report-clean.txt` has every test that had failed marked `PASS (retest)`, the others as they were, and no `FAIL` left.
+`.cache-sync/proof/victims-safe.csv` is the victims list with `***` before every email's
+`@`, made by `sed` from the list, nothing else changed.

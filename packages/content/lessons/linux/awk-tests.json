@@ -2,14 +2,15 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "cat sensor-log/readout.txt",
-      "expected": "gamma 15\ndelta 68\nalpha 72\nepsilon 99\nbeta 101"
+      "cmd": "cat .cache-sync/proof/hx-pairs.txt",
+      "expected": "HX-4471 C10232\nHX-9035 C10247\nHX-4471 C10047\nHX-4471 C10729\nHX-2208 C10186\nHX-9035 C10737\nHX-4471 C10689\nHX-9035 C10917\nHX-2208 C10022\nHX-2208 C10611\nHX-2208 C10876\nHX-2208 C10832\nHX-4471 C10292\nHX-2208 C10112\nHX-4471 C10891\nHX-2208 C10519\nHX-2208 C10831\nHX-9035 C10154\nHX-2208 C10905\nHX-9035 C10255\nHX-9035 C10186\nHX-9035 C10931\nHX-2208 C10847\nHX-9035 C10946\nHX-4471 C10960\nHX-9035 C10425\nHX-2208 C10938\nHX-4471 C10821\nHX-4471 C10093\nHX-9035 C10483\nHX-2208 C10392\nHX-2208 C10439\nHX-4471 C10954\nHX-9035 C10449\nHX-4471 C10594\nHX-2208 C10621"
     }
   ],
   "requires": [
     {
       "kind": "command",
-      "pattern": "^(?=.*\\bawk\\b)(?=.*sensors\\.dat)"
+      "name": "awk",
+      "pattern": "\\bawk\\s.*\\$5.*\\$3"
     }
   ]
 }

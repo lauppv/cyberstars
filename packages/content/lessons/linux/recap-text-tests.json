@@ -1,30 +1,22 @@
 {
   "checks": [
     {
-      "kind": "command_output",
-      "cmd": "head -n 1 report.txt | awk '{print $2, $1}'",
-      "expected": "Voss 3"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "awk",
+        "pattern": "^(?=.*\\bawk\\s)(?=.*fees\\.csv)(?=.*END)[^>;&]*$"
+      },
+      "expected": "42.57"
     },
     {
-      "kind": "command_output",
-      "cmd": "awk '{print $2, $1}' report.txt | sort",
-      "expected": "Chen 2\nTanaka 2\nVoss 3"
-    },
-    {
-      "kind": "command_output",
-      "cmd": "cat scan-total.txt",
-      "expected": "6"
-    }
-  ],
-  "requires": [
-    {
-      "kind": "command",
-      "name": "uniq",
-      "pattern": "^(?=.*raw_data\\.csv)(?=.*\\|\\s*uniq\\b)(?=.*-\\S*c)"
-    },
-    {
-      "kind": "command",
-      "pattern": "^(?=.*\\bawk\\b)(?=.*scan)(?=.*raw_data\\.csv)"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "uniq",
+        "pattern": "^(?=.*fees\\.csv)(?=.*\\|\\s*uniq\\s+(-\\S+\\s+)*-\\S*c)[^>;&]*$"
+      },
+      "expected": "11 C10412\n9 C10077\n8 C10650"
     }
   ]
 }

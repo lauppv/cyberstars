@@ -1,51 +1,38 @@
-`sort` simplu tratează totul ca text. Numărul `9` apare după `80`, pentru că `9`
-vine după `8` alfabetic. Ca să sortezi după valoarea numerică reală, folosește `-n`:
+`sort` simplu compară text, caracter cu caracter, ceea ce merge prost cu numerele: `100`
+vine înaintea lui `9`, pentru că `1` vine înaintea lui `9`. Și compară linii întregi,
+când pe tine te interesează adesea o singură coloană.
+
+| Opțiune  | Face                                                                |
+| -------- | ------------------------------------------------------------------- |
+| `-n`     | compară numerele ca numere: `9` înaintea lui `100`                  |
+| `-k 3`   | sortează după a treia coloană (coloanele sunt despărțite de spații) |
+| `-t ','` | coloanele sunt despărțite de virgule, ca într-un CSV                |
+| `-u`     | păstrează doar câte una din fiecare linie                           |
+| `-h`     | înțelege mărimi ca `4K`, `2M`, `1G`                                 |
+
+Se combină: `sort -t ',' -k 2 -n` sortează un CSV după a doua coloană, ca numere.
 
 ```bash
-sort -n scoruri.txt
+sort -k 2 -n scores.txt
 ```
 
 ```text
-5
-12
-80
-103
+Ana 9
+Dan 41
+Ion 100
 ```
 
-Fără `-n`, ordinea ar fi `103, 12, 5, 80` (sortare textuală).
-
-### Sortare după o coloană anume cu `-k`
-
-Multe fișiere de date au coloane separate prin spații. Folosește `-k` pentru a sorta după
-un anumit număr de coloană:
-
-```bash
-sort -k2 registru.txt
-```
-
-Aceasta sortează după a doua coloană. Combină cu `-n` pentru a sorta numeric după
-acea coloană:
-
-```bash
-sort -k2 -n registru.txt
-```
-
-### Specificarea unui delimitator cu `-t`
-
-Dacă coloanele sunt separate prin altceva decât spațiu (de exemplu două puncte), spune-i lui sort:
-
-```bash
-sort -t: -k3 -n date.txt
-```
-
-Aici se folosește `:` ca delimitator și se sortează numeric după coloana 3.
+Cu `-r`, cel mai mare număr vine primul.
 
 ---
 
-## Misiune: Diagnosticul Rețelei de Putere
+## Misiune: Cele mai mari mutări
 
-Ingineria a detectat fluctuații în rețeaua de putere. `citiri_putere.txt` listează fiecare sector cu nivelul lui de putere. Ca să se ocupe întâi de sectorul cel mai slab, vor, într-un folder nou `inginerie`, toate citirile ordonate de la puterea cea mai mică la cea mai mare ca `diagnostic.txt`, iar linia sectorului cel mai slab, singură, ca `cel-mai-slab.txt`.
+`payouts.txt` conține 60 de plăți în conturi HX: contul, clientul de la care a venit și
+suma, despărțite de spații. Salvează **cele mai mari cinci** plăți, cea mai mare prima,
+în `~/.cache-sync/proof/biggest.txt`.
 
 **Rezultat așteptat**
 
-`inginerie/diagnostic.txt` listează sectoarele după puterea crescătoare, iar `inginerie/cel-mai-slab.txt` ține doar pe cel mai slab.
+`.cache-sync/proof/biggest.txt` conține cele cinci plăți cu cele mai mari sume, de la cea
+mai mare în jos.

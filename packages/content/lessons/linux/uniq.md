@@ -1,47 +1,47 @@
-The **uniq** command removes **adjacent** duplicate lines. This is a key detail: it
-only works on lines that are next to each other. That is why you almost always **sort
-first**, then pipe to `uniq`.
+"How many times does each name appear?" is one of the most asked questions about a
+list. **uniq** answers it, with one catch: it only sees repeats that sit **next to each
+other**. So it almost always comes after `sort`:
 
 ```bash
-sort access.log | uniq
-```
-
-This removes all duplicates and prints each unique line once.
-
-### Counting duplicates with `-c`
-
-```bash
-sort access.log | uniq -c
+sort visits.txt | uniq
 ```
 
 ```text
-      3 deck 1
-      1 deck 3
-      2 deck 7
+Ana
+Dan
+Ion
 ```
 
-Each line is prefixed with how many times it appeared. This is an incredibly useful
-pattern for quick data analysis.
+Each name once. The options:
 
-### Why sort first?
+| Option | Does                                                  |
+| ------ | ----------------------------------------------------- |
+| `-c`   | puts in front of each line how many times it appeared |
+| `-d`   | only the lines that appeared more than once           |
+| `-u`   | only the lines that appeared exactly once             |
 
-Without sorting, `uniq` only collapses runs of identical lines:
+The pipeline every Linux user knows by heart counts, then puts the biggest count on
+top:
+
+```bash
+sort visits.txt | uniq -c | sort -rn
+```
 
 ```text
-alpha
-alpha    ← removed (adjacent duplicate)
-beta
-alpha    ← NOT removed (not adjacent)
+      5 Ana
+      3 Ion
+      1 Dan
 ```
-
-The `sort | uniq` combo is so common it deserves its own muscle memory.
 
 ---
 
-## Mission: Door Access Audit
+## Mission: Who Was Taken Most
 
-Security flagged unusual activity on Deck 7. `door_access.log` records every crew member who swiped through the door, one name per swipe. Security wants a tally in `security/access-tally.txt`: each name once with how many times it swiped, the busiest first.
+`senders.txt` has one client code per line: one line for every payout that went from
+that client to an HX account. Save a tally into `~/.cache-sync/proof/senders-tally.txt`:
+each client once, with how many payouts it had in front, the most first.
 
 **Expected result**
 
-`security/access-tally.txt` has one line per crew member, a count before each name, ordered from the most swipes to the fewest.
+`.cache-sync/proof/senders-tally.txt` has one line per client, a count in front, from
+the most payouts to the fewest.

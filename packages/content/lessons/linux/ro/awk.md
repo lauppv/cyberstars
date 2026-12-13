@@ -1,55 +1,39 @@
-**awk** este un limbaj puternic de procesare de text integrat în Linux. În forma sa
-cea mai simplă, împarte fiecare linie în câmpuri și te lasă să afișezi pe cele
-dorite.
+`cut` desparte după un singur caracter. Textul adevărat e des aliniat cu multe spații sau
+îi trebuie coloanele într-o ordine nouă. **awk** citește fiecare linie, o desparte în
+coloane după orice șir de spații și face cu ele ce îi spui.
 
-Implicit, awk împarte după spațiul alb. Câmpurile sunt numerotate `$1`, `$2`, `$3`,
-etc. `$0` este întreaga linie.
-
-```bash
-awk '{print $1}' echipaj.txt
-```
-
-Aceasta afișează doar primul cuvânt din fiecare linie.
-
-### Afișarea mai multor câmpuri
+Coloanele sunt `$1`, `$2`, `$3`...; `$0` e toată linia, `NF` numărul de coloane.
 
 ```bash
-awk '{print $1, $3}' date.txt
-```
-
-Virgula inserează un spațiu între câmpuri în output.
-
-### Separator de câmp personalizat cu `-F`
-
-Dacă datele tale folosesc un alt delimitator (cum ar fi două puncte), spune-i lui
-awk:
-
-```bash
-awk -F: '{print $2}' /etc/passwd
-```
-
-Aceasta împarte după `:` și afișează al doilea câmp.
-
-### Adăugarea de text
-
-```bash
-awk '{print "Nume:", $1}' echipaj.txt
+awk '{print $2, $1}' names.txt
 ```
 
 ```text
-Nume: Voss
-Nume: Tanaka
+Pop Ana
+Ilie Dan
 ```
 
-Poți combina liber șiruri literale și variabile de câmp în interiorul instrucțiunii
-print.
+Programul stă între ghilimele simple, ca shell-ul să lase `$`-ul în pace. Între `{ }` e
+ce se întâmplă pe fiecare linie; virgula din `print` pune un spațiu între coloane.
+
+O condiție în fața lui `{ }` alege întâi liniile:
+
+```bash
+awk '$3 > 100 {print $1}' scores.txt
+```
+
+`-F` spune ce desparte coloanele, cum face `-d` la `cut`: `awk -F ',' '{print $2}'
+people.csv`.
 
 ---
 
-## Misiune: Extragerea Datelor de la Senzori
+## Misiune: Cine pe cine a plătit
 
-Ingineria vrea o citire rapidă din `senzori.dat`: fiecare sector cu valoarea lui, fără coloana care spune ce fel de citire e. Salvează-o ca `jurnal-senzori/citire.txt`, sectorul și valoarea despărțite de un spațiu, cea mai mică valoare întâi.
+Liniile din `transfers.log` sunt: data, ora, clientul, `->`, contul, suma și `EUR`.
+Salvează, pentru fiecare transfer într-un cont HX, două coloane, contul HX apoi clientul
+de la care a venit, în `~/.cache-sync/proof/hx-pairs.txt`.
 
 **Rezultat așteptat**
 
-`jurnal-senzori/citire.txt` ține două coloane, sectorul și valoarea, ordonate de la cea mai mică valoare la cea mai mare.
+`.cache-sync/proof/hx-pairs.txt` are o linie pentru fiecare transfer HX, în ordinea din
+registru: contul HX, un spațiu, clientul.
