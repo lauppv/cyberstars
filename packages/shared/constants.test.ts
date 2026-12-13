@@ -11,6 +11,8 @@ import {
   TERMINAL_COURSE_KEYS,
   WEB_COURSE_KEYS,
   LISTED_COURSE_KEYS,
+  GIT_COURSE_KEY,
+  courseFeature,
   isClosedCourse,
   xpForLesson,
   xpForCourse,
@@ -195,13 +197,32 @@ describe('web courses', () => {
     }
   });
 
-  it('leave every other course open and listed as before', () => {
+  it('leave every other course open and listed as before, Git aside', () => {
     for (const key of [...ALL_COURSE_KEYS, ...TERMINAL_COURSE_KEYS]) {
+      if (key === GIT_COURSE_KEY) continue;
       expect(isClosedCourse(key)).toBe(false);
     }
-    expect(
-      LISTED_COURSE_KEYS.slice(0, MAIN_COURSE_KEYS.length + TERMINAL_COURSE_KEYS.length),
-    ).toEqual([...MAIN_COURSE_KEYS, ...TERMINAL_COURSE_KEYS]);
+    expect(LISTED_COURSE_KEYS.slice(0, MAIN_COURSE_KEYS.length + 1)).toEqual([
+      ...MAIN_COURSE_KEYS,
+      'linux',
+    ]);
+  });
+});
+
+describe('the Git course', () => {
+  it('is a terminal course', () => {
+    expect(TERMINAL_COURSE_KEYS).toContain(GIT_COURSE_KEY);
+  });
+
+  it('is closed and listed nowhere while it is in preview', () => {
+    expect(courseFeature(GIT_COURSE_KEY)).toBe('gitCourse');
+    expect(isClosedCourse(GIT_COURSE_KEY)).toBe(PREVIEW_FEATURES.gitCourse);
+    expect(LISTED_COURSE_KEYS.includes(GIT_COURSE_KEY)).toBe(!PREVIEW_FEATURES.gitCourse);
+  });
+
+  it('leaves the web courses waiting on Web Development, and no other course on a feature', () => {
+    for (const key of WEB_COURSE_KEYS) expect(courseFeature(key)).toBe('webDevelopment');
+    for (const key of [...ALL_COURSE_KEYS, 'linux']) expect(courseFeature(key)).toBeNull();
   });
 });
 

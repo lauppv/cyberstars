@@ -23,6 +23,7 @@ import {
   CODE_LANGUAGES,
   isBeta,
   isMultiLanguage,
+  courseFeature,
 } from '@cyberstars/shared/constants';
 import { canAccessFeature, PREVIEW_FEATURES } from '@cyberstars/shared/features';
 import { LoadError } from '../components/ui/LoadError';
@@ -144,10 +145,20 @@ export function CoursesPage() {
       });
   }, [serverCourses, progressMap, t]);
 
-  // The cards shown: the web courses inside Web Development, else the others
+  // The cards shown: the web courses inside Web Development, else the others,
+  // a closed one (Git in preview) only for those it opens for
+  const role = user?.role;
   const allCourses = useMemo(
-    () => courseData(inWeb ? WEB_COURSE_KEYS : [...MAIN_COURSE_KEYS, ...TERMINAL_COURSE_KEYS]),
-    [courseData, inWeb],
+    () =>
+      courseData(
+        inWeb
+          ? WEB_COURSE_KEYS
+          : [...MAIN_COURSE_KEYS, ...TERMINAL_COURSE_KEYS].filter((key) => {
+              const feature = courseFeature(key);
+              return !feature || canAccessFeature(feature, role, import.meta.env.PROD);
+            }),
+      ),
+    [courseData, inWeb, role],
   );
   // The one web course standing as the Web Development card, its syllabus only
   // for those its card opens for

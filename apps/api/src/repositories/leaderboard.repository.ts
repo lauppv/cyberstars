@@ -2,6 +2,7 @@ import { Prisma } from '@prisma/client';
 import { prisma } from '../config/db.js';
 import {
   DAILY_BONUS_RATIO,
+  TERMINAL_COURSE_KEYS,
   WEB_COURSE_KEYS,
   isClosedCourse,
   xpForLesson,
@@ -58,7 +59,7 @@ async function lessonXpTable(): Promise<Prisma.Sql> {
 //
 // Our test accounts (BOT_EMAIL_ENDINGS) never show on the board.
 export async function getRanked(): Promise<LeaderboardRow[]> {
-  const closed = WEB_COURSE_KEYS.filter(isClosedCourse);
+  const closed = [...WEB_COURSE_KEYS, ...TERMINAL_COURSE_KEYS].filter(isClosedCourse);
   const bots = BOT_EMAIL_ENDINGS.map((ending) => `%${ending}`);
   const catalog = Prisma.join(
     PROJECTS.map(
