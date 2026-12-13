@@ -137,7 +137,7 @@ The rhythm is always the same: look, choose, look again, commit.
 
 ## Mission: Your First Feature
 
-Commit Sofia's work as two commits, in this order:
+Commit Sofia's work as four commits, in this order:
 
 1. the new `lessons/loops.md`, with the message `Add the loops lesson`;
 2. the fix in `lessons/print.md`, with the message `Fix a typo in the print lesson`;
