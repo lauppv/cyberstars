@@ -288,6 +288,32 @@ describe('execCommand', () => {
       'Session not found',
     );
   });
+
+  // The programs the Linux course teaches; a shell's own commands (cd, alias,
+  // history, jobs, read) have no page, `help` tells of them
+  const TAUGHT = [
+    ...['ls', 'pwd', 'mkdir', 'rmdir', 'touch', 'cp', 'mv', 'rm', 'ln', 'tree', 'file'],
+    ...['cat', 'less', 'head', 'tail', 'wc', 'echo', 'tee', 'base64', 'sha256sum', 'diff'],
+    ...['grep', 'find', 'xargs', 'which', 'sort', 'uniq', 'cut', 'tr', 'sed', 'awk'],
+    ...['chmod', 'id', 'whoami', 'env', 'date', 'sleep', 'df', 'du', 'uptime'],
+    ...['ps', 'top', 'kill', 'tar', 'gzip', 'zcat', 'zgrep', 'man'],
+  ];
+
+  itDocker('shows the manual of every program the course teaches', async () => {
+    mockExistsSync.mockReturnValue(false);
+    const { sessionId } = await createSession('linux', 'test', 'user:1');
+    sessionsToClean.push(sessionId);
+    const missing = await execCommand(
+      sessionId,
+      `for c in ${TAUGHT.join(' ')}; do man $c 2>/dev/null | grep -q '^NAME' || echo $c; done`,
+      'user:1',
+    );
+    expect(missing.output).toBe('');
+    const found = await execCommand(sessionId, 'man -k copy', 'user:1');
+    expect(found.output).toContain('cp (1)');
+    const builtin = await execCommand(sessionId, 'help cd | head -1', 'user:1');
+    expect(builtin.output).toContain('cd: cd [-L|[-P [-e]] [-@]] [dir]');
+  });
 });
 
 describe('a setup’s commands', () => {
