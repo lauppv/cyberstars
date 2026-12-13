@@ -35,7 +35,7 @@ export function GuessBlock({ guess }: { guess: Guess }) {
   const result = revealed && picked !== null ? (picked === answer ? 'right' : 'wrong') : null;
 
   return (
-    <section className="my-4 panel rounded p-3 flex flex-col gap-3">
+    <section className="my-4 panel rounded p-3 flex flex-col gap-3 font-sans whitespace-normal [&_p]:m-0!">
       <p className="section-label">{t('gitGuess.title')}</p>
       <p className="text-[var(--text)]">{t('gitGuess.question')}</p>
       <code className="block font-mono text-[13px] px-3 py-2 rounded-[var(--radius-sm)] bg-[var(--panel-bg)] text-[var(--text)]">
