@@ -51,6 +51,8 @@ describe('the preview API', () => {
     });
     expect((me.body as { onboardedAt: string | null }).onboardedAt).not.toBeNull();
     expect(me.body).not.toHaveProperty('password');
+    // Every preview shares this storage, so no password goes in it
+    expect(localStorage.getItem('cyberstars.preview.v1')).not.toContain(pat.password);
   });
 
   it('refuses a second account on the same email', async () => {
@@ -61,15 +63,15 @@ describe('the preview API', () => {
     });
   });
 
-  it('signs out and back in, and refuses a wrong password', async () => {
+  it('signs out and back in with any password, and refuses an unknown email', async () => {
     await call('POST', '/auth/signup', pat);
     await call('POST', '/auth/logout');
     expect((await call('GET', '/auth/me')).status).toBe(401);
     expect(
-      await call('POST', '/auth/login', { email: 'pat@example.com', password: 'nope-nope-1' }),
+      await call('POST', '/auth/login', { email: 'sam@example.com', password: pat.password }),
     ).toEqual({ status: 401, body: { error: 'Invalid email or password' } });
     expect(
-      (await call('POST', '/auth/login', { email: 'PAT@example.com', password: pat.password }))
+      (await call('POST', '/auth/login', { email: 'PAT@example.com', password: 'nope-nope-1' }))
         .status,
     ).toBe(200);
     expect((await call('GET', '/auth/me')).status).toBe(200);

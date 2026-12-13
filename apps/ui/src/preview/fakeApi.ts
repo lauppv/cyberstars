@@ -17,9 +17,10 @@ export const NOT_IN_PREVIEW = 'Not available in the preview';
 
 const STORE_KEY = 'cyberstars.preview.v1';
 
-interface StoredUser extends AuthenticatedUser {
-  password: string;
-}
+// No password is kept, not even a hash: every preview, a fork's included,
+// shares this storage (one origin), and someone may type a password they use
+// elsewhere. Any password signs an account in.
+type StoredUser = AuthenticatedUser;
 
 interface Store {
   users: StoredUser[];
@@ -62,18 +63,12 @@ const error = (status: number, words: string): FakeAnswer => ({
 });
 const notInPreview = () => error(501, NOT_IN_PREVIEW);
 
-function publicUser(user: StoredUser): AuthenticatedUser {
-  const { password: _password, ...rest } = user;
-  return rest;
-}
-
-function newUser(id: number, name: string, email: string, password: string): StoredUser {
+function newUser(id: number, name: string, email: string): StoredUser {
   const now = new Date().toISOString();
   return {
     id,
     name,
     email,
-    password,
     role: 'USER',
     avatarUrl: null,
     bio: null,
@@ -159,7 +154,7 @@ export function createFakeApi(readFile: ReadFile) {
           .toLowerCase();
         if (store.users.some((u) => u.email === email)) return error(409, 'User already exists');
         const id = store.users.reduce((max, u) => Math.max(max, u.id), 0) + 1;
-        store.users.push(newUser(id, String(body.name ?? ''), email, String(body.password ?? '')));
+        store.users.push(newUser(id, String(body.name ?? ''), email));
         store.session = id;
         return ok({ message: 'Signed up' });
       },
@@ -171,7 +166,7 @@ export function createFakeApi(readFile: ReadFile) {
         const email = String(body.email ?? '')
           .trim()
           .toLowerCase();
-        const user = store.users.find((u) => u.email === email && u.password === body.password);
+        const user = store.users.find((u) => u.email === email);
         if (!user) return error(401, 'Invalid email or password');
         store.session = user.id;
         return ok({ message: 'Logged in' });
@@ -185,7 +180,7 @@ export function createFakeApi(readFile: ReadFile) {
         return ok({ message: 'Logged out' });
       },
     ],
-    ['GET', /^\/auth\/me$/, ({ user }) => ok(publicUser(user!))],
+    ['GET', /^\/auth\/me$/, ({ user }) => ok(user)],
 
     // The profile
     [
