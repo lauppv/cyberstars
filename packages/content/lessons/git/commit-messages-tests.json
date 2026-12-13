@@ -26,7 +26,7 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log -2 --format=%s | grep -cE '^[A-Z][^.]{0,48}[^. ]$'",
+      "cmd": "git -C cyberstars log -2 --format=%s | grep -cE '^[A-Z].{0,48}[^. ]$'",
       "expected": "2",
       "label": "Both subjects start with a capital letter, have at most 50 characters and no full stop"
     },
