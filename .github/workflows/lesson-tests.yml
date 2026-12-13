@@ -1,7 +1,8 @@
 name: Lesson tests
 
 # Grades lessons again through the real judge (check-tests: each reference
-# solution and the lesson's accept/reject variants), but only the ones a PR can
+# solution and the lesson's accept/reject variants; a terminal lesson's solution
+# typed into a real session), but only the ones a PR can
 # have changed: apps/api/scripts/changed-lessons.ts plans that from the PR's files. A PR
 # that touches no lesson, runner or judge file skips the job. A manual run
 # grades every lesson in EN and RO.
@@ -49,7 +50,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup-node-and-deps
-      # The web judge's image is the app's own, built from the repo
+      # The web judge's image and the terminal's are the app's own, built from the repo
       - run: if [ -n "$BUILD" ]; then docker build -t "$IMAGE" "$BUILD"; else docker pull "$IMAGE"; fi
         env:
           IMAGE: ${{ matrix.image }}
