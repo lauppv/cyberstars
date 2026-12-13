@@ -1139,8 +1139,16 @@
       "back": "Înapoi la panou"
     },
     "intro": {
-      "title": "Bun venit la bord, căpitane.",
-      "body": "Fiecare lecție de Python pe care o termini e o planetă acolo, în spațiu. Zbori până la ea, aterizezi și răspunzi la 10 întrebări despre lecția ei: dacă ai 6 corecte, e a ta. Treci testul din nou după 1, 2, 4 și până la 64 de zile, și rămâne a ta pentru totdeauna.",
+      "title": "Bun venit la bord, {{rank}}.",
+      "body": "Fiecare lecție de Python pe care o termini e o planetă acolo, în spațiu. Zbori până la ea, aterizezi și răspunzi la cele 10 întrebări: fiecare răspuns corect îi sparge un scut, iar cu 6 e a ta. Întoarce-te când e gata și crește, treaptă cu treaptă, până rămâne a ta pentru totdeauna. Poți lipsi oricât: nu pierzi niciodată nimic.",
+      "back": "Bine ai revenit, {{rank}}.",
+      "grow_one": "O planetă e gata să crească.",
+      "grow_few": "{{count}} planete sunt gata să crească.",
+      "grow_other": "{{count}} de planete sunt gata să crească.",
+      "conquer_one": "O planetă e gata de cucerit.",
+      "conquer_few": "{{count}} planete sunt gata de cucerit.",
+      "conquer_other": "{{count}} de planete sunt gata de cucerit.",
+      "calm": "Nu te așteaptă nimic. Planetele tale sunt în siguranță.",
       "begin": "Preia cârma",
       "fly": "Zbor înainte / înapoi",
       "turn": "Rotire stânga / dreapta",
@@ -1265,6 +1273,19 @@
       "practiceForeverBody": "Bravo. Planeta e deja a ta pentru totdeauna."
     },
     "achievement": "Realizare: planeta {{planet}} e a ta pentru totdeauna",
+    "hail": {
+      "cadet": "cadetule",
+      "pilot": "pilotule",
+      "captain": "căpitane",
+      "commander": "comandante",
+      "admiral": "amirale"
+    },
+    "guide": {
+      "fly": "Ține W apăsat ca să zbori spre {{planet}}, drept înainte.",
+      "flyTouch": "Ține apăsată săgeata în sus ca să zbori spre {{planet}}, drept înainte.",
+      "land": "Ești destul de aproape. Apasă E ca să aterizezi.",
+      "landTouch": "Ești destul de aproape. Apasă Aterizează."
+    },
     "rank": {
       "cadet": "Cadet",
       "pilot": "Pilot",

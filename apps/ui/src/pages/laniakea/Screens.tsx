@@ -2,7 +2,8 @@ import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { Lock, Monitor, Play, Rocket } from 'lucide-react';
-import type { LaniakeaState } from '@cyberstars/shared/laniakea';
+import { rankOf, type LaniakeaPlanet, type LaniakeaState } from '@cyberstars/shared/laniakea';
+import { isOwned, statusOf } from './planetStatus';
 import { BetaBadge } from '../../components/ui/BetaBadge';
 
 export function LoadingScreen({ failed, onRetry }: { failed: boolean; onRetry: () => void }) {
@@ -76,9 +77,27 @@ const KEYS: [string[], string][] = [
   [['Q'], 'quit'],
 ];
 
-export function IntroScreen({ isTouch, onBegin }: { isTouch: boolean; onBegin: () => void }) {
+// What the game opens on. A student with no planet yet reads what the game is;
+// one who comes back is greeted by rank and told what waits: the planets ready
+// to grow and those ready to conquer, or that nothing does. Nothing is ever
+// said to be lost, since nothing is.
+export function IntroScreen({
+  planets,
+  now,
+  isTouch,
+  onBegin,
+}: {
+  planets: LaniakeaPlanet[];
+  now: number;
+  isTouch: boolean;
+  onBegin: () => void;
+}) {
   const { t } = useTranslation();
   const begin = useRef<HTMLButtonElement>(null);
+  const owned = planets.filter(isOwned).length;
+  const rank = t(`laniakea.hail.${rankOf(owned).rank}`);
+  const grow = planets.filter((p) => statusOf(p, now) === 'recap').length;
+  const conquer = planets.filter((p) => statusOf(p, now) === 'conquerable').length;
   // Focused for Enter, without scrolling a short screen past its top
   useEffect(() => begin.current?.focus({ preventScroll: true }), []);
   return (
@@ -98,8 +117,23 @@ export function IntroScreen({ isTouch, onBegin }: { isTouch: boolean; onBegin: (
       <div className="mb-3">
         <BetaBadge hint={t('laniakea.betaHint')} />
       </div>
-      <h1>{t('laniakea.intro.title')}</h1>
-      <p>{t('laniakea.intro.body')}</p>
+      {owned === 0 ? (
+        <>
+          <h1>{t('laniakea.intro.title', { rank })}</h1>
+          <p>{t('laniakea.intro.body')}</p>
+        </>
+      ) : (
+        <>
+          <h1>{t('laniakea.intro.back', { rank })}</h1>
+          <p>
+            {grow > 0 && <span className="block">{t('laniakea.intro.grow', { count: grow })}</span>}
+            {conquer > 0 && (
+              <span className="block">{t('laniakea.intro.conquer', { count: conquer })}</span>
+            )}
+            {grow + conquer === 0 && t('laniakea.intro.calm')}
+          </p>
+        </>
+      )}
       {isTouch ? (
         <div className="lnk-keys !grid-cols-1">
           <div>{t('laniakea.intro.touchSteer')}</div>

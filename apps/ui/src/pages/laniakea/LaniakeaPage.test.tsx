@@ -155,6 +155,85 @@ describe('LaniakeaPage', () => {
     await waitFor(() => expect(h.markSeen).toHaveBeenCalledTimes(1));
   });
 
+  it('greets a student with no planet yet as a cadet and says what the game is', async () => {
+    h.getLaniakea.mockResolvedValue(
+      state({ planets: [testPlanet(), testPlanet({ slug: 'lists' })] }),
+    );
+    renderPage();
+    expect(await screen.findByRole('heading', { name: 'Welcome aboard, cadet.' })).toBeVisible();
+    expect(screen.getByText(/nothing is ever lost/)).toBeInTheDocument();
+  });
+
+  it('leads a student with no planet yet to the first one, then to landing on it', async () => {
+    h.getLaniakea.mockResolvedValue(
+      state({ planets: [testPlanet(), testPlanet({ slug: 'lists' })] }),
+    );
+    await flying();
+    await waitFor(() => expect(h.engine.setTarget).toHaveBeenLastCalledWith('print'));
+    act(() => h.events!.onPose({ position: [0, 0, 0], quaternion: [0, 0, 0, 1] }, 0));
+    expect(screen.getByText('Hold W to fly to First steps, straight ahead.')).toBeInTheDocument();
+    act(() => h.events!.onPose({ position: [0, 0, -1300], quaternion: [0, 0, 0, 1] }, 0));
+    expect(screen.getByText("You're close enough. Press E to land.")).toBeInTheDocument();
+    expect(screen.queryByText(/Hold W to fly/)).toBeNull();
+
+    // another target is the student's own choice, so the guide steps aside
+    fireEvent.click(screen.getByRole('button', { name: /^Lists/ }));
+    expect(screen.queryByText(/close enough/)).toBeNull();
+  });
+
+  it('keeps the guide quiet while a failed test holds the first planet', async () => {
+    h.getLaniakea.mockResolvedValue(
+      state({ planets: [testPlanet({ retryAt: '2026-10-24T12:04:00.000Z' })] }),
+    );
+    await flying();
+    await waitFor(() => expect(h.engine.setTarget).toHaveBeenLastCalledWith('print'));
+    act(() => h.events!.onPose({ position: [0, 0, -1300], quaternion: [0, 0, 0, 1] }, 0));
+    expect(screen.getByText("You're there")).toBeInTheDocument();
+    expect(screen.queryByText(/close enough/)).toBeNull();
+  });
+
+  it('starts a first visit from the keyboard the same way', async () => {
+    h.getLaniakea.mockResolvedValue(state({ planets: [testPlanet()] }));
+    renderPage();
+    await screen.findByRole('button', { name: /Take the helm/ });
+    key('Enter');
+    await waitFor(() => expect(h.engine.setTarget).toHaveBeenLastCalledWith('print'));
+  });
+
+  it('welcomes a student back by rank and says what waits, with no guide', async () => {
+    h.getLaniakea.mockResolvedValue(
+      state({
+        planets: [
+          testPlanet(),
+          testPlanet({ slug: 'lists', level: 2, nextRecapAt: '2026-10-24T11:00:00.000Z' }),
+          testPlanet({ slug: 'for', level: 1, nextRecapAt: '2026-10-24T11:30:00.000Z' }),
+        ],
+      }),
+    );
+    renderPage();
+    expect(await screen.findByRole('heading', { name: 'Welcome back, pilot.' })).toBeVisible();
+    expect(screen.getByText('2 planets are ready to grow.')).toBeInTheDocument();
+    expect(screen.getByText('1 planet is ready to conquer.')).toBeInTheDocument();
+    expect(screen.queryByText(/Nothing waits/)).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: /Take the helm/ }));
+    await waitFor(() => expect(h.createExplorer).toHaveBeenCalled());
+    expect(h.engine.setTarget).not.toHaveBeenCalledWith('print');
+  });
+
+  it('says that nothing waits when every planet is conquered and its recap still closed', async () => {
+    h.getLaniakea.mockResolvedValue(
+      state({
+        planets: [testPlanet({ slug: 'lists', level: 2, nextRecapAt: '2026-10-25T12:00:00.000Z' })],
+      }),
+    );
+    renderPage();
+    expect(
+      await screen.findByText('Nothing waits for you. Your planets are safe.'),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/ready to/)).toBeNull();
+  });
+
   it('starts the ship from the intro and hands the scene the planets, their marks and the controls', async () => {
     await flying();
     const [, , spots, touch] = h.createExplorer.mock.calls[0];
@@ -389,6 +468,22 @@ describe('LaniakeaPage', () => {
     expect(screen.queryByRole('region', { name: 'Board' })).toBeNull();
     expect(h.engine.setTarget).toHaveBeenLastCalledWith('print');
     expect(screen.queryByText('Velocity')).toBeNull();
+    vi.unstubAllGlobals();
+  });
+
+  it('leads a first visit on a touch screen with its own controls', async () => {
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => ({ matches: true })),
+    );
+    h.getLaniakea.mockResolvedValue(state({ planets: [testPlanet()] }));
+    await flying();
+    act(() => h.events!.onPose({ position: [0, 0, 0], quaternion: [0, 0, 0, 1] }, 0));
+    expect(
+      screen.getByText('Hold the up arrow to fly to First steps, straight ahead.'),
+    ).toBeInTheDocument();
+    act(() => h.events!.onPose({ position: [0, 0, -1300], quaternion: [0, 0, 0, 1] }, 0));
+    expect(screen.getByText("You're close enough. Tap Land.")).toBeInTheDocument();
     vi.unstubAllGlobals();
   });
 });

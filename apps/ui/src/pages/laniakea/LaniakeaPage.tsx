@@ -182,6 +182,21 @@ export function LaniakeaPage() {
 
   const quit = useCallback(() => navigate('/'), [navigate]);
 
+  // A student with no planet yet is led to the first one: it is the target
+  // from the start, and the readout says how to fly there and land, but not
+  // while a failed test holds the planet, when landing does nothing
+  const firstPlanet = state?.planets[0] ?? null;
+  const firstVisit = !!state && !state.planets.some(isOwned);
+  const guided =
+    firstVisit &&
+    !!firstPlanet &&
+    target === firstPlanet.slug &&
+    canFly(statusOf(firstPlanet, now));
+  const begin = useCallback(() => {
+    setStarted(true);
+    if (firstVisit) setTarget((picked) => picked ?? firstPlanet?.slug ?? null);
+  }, [firstVisit, firstPlanet]);
+
   const land = useCallback(
     (slug: string) => {
       const planet = planets.get(slug);
@@ -206,7 +221,7 @@ export function LaniakeaPage() {
       if (!started) {
         if (e.code === 'Enter' || e.code === 'Space') {
           e.preventDefault();
-          setStarted(true);
+          begin();
         }
         return;
       }
@@ -234,7 +249,7 @@ export function LaniakeaPage() {
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [unlocked, started, paused, leaving, quizSlug, quit, land, jump, feeds]);
+  }, [unlocked, started, paused, leaving, quizSlug, quit, land, jump, begin, feeds]);
 
   useEffect(() => {
     if (!notice) return;
@@ -365,6 +380,16 @@ export function LaniakeaPage() {
           title={target ? (titles.get(target) ?? target) : null}
           isTouch={isTouch}
           onJump={canJump ? jump : undefined}
+          guide={
+            guided
+              ? {
+                  fly: t(isTouch ? 'laniakea.guide.flyTouch' : 'laniakea.guide.fly', {
+                    planet: titles.get(firstPlanet.slug) ?? firstPlanet.slug,
+                  }),
+                  land: t(isTouch ? 'laniakea.guide.landTouch' : 'laniakea.guide.land'),
+                }
+              : undefined
+          }
         />
       )}
       <StarMap pose={feeds.pose} spots={spots} marks={marks} lines={lines} target={target} />
@@ -386,7 +411,9 @@ export function LaniakeaPage() {
         </>
       )}
 
-      {!started && <IntroScreen isTouch={isTouch} onBegin={() => setStarted(true)} />}
+      {!started && (
+        <IntroScreen planets={state.planets} now={now} isTouch={isTouch} onBegin={begin} />
+      )}
       {started && paused && !leaving && !quizSlug && (
         <PauseScreen onResume={() => setPaused(false)} onQuit={quit} />
       )}

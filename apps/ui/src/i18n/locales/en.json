@@ -1093,8 +1093,14 @@
       "back": "Back to the dashboard"
     },
     "intro": {
-      "title": "Welcome aboard, captain.",
-      "body": "Every Python lesson you finish is a planet out there. Fly to one, land and answer 10 questions about its lesson: get 6 right and it's yours. Pass it again after 1, 2, 4 and up to 64 days, and it stays yours for good.",
+      "title": "Welcome aboard, {{rank}}.",
+      "body": "Every Python lesson you finish is a planet out there. Fly to one, land and answer its 10 questions: each right answer breaks one of its shields, and 6 make it yours. Come back when it is ready and it grows, step by step, until it is yours for good. Stay away as long as you like: nothing is ever lost.",
+      "back": "Welcome back, {{rank}}.",
+      "grow_one": "{{count}} planet is ready to grow.",
+      "grow_other": "{{count}} planets are ready to grow.",
+      "conquer_one": "{{count}} planet is ready to conquer.",
+      "conquer_other": "{{count}} planets are ready to conquer.",
+      "calm": "Nothing waits for you. Your planets are safe.",
       "begin": "Take the helm",
       "fly": "Fly forward / back",
       "turn": "Turn left / right",
@@ -1218,6 +1224,19 @@
       "practiceForeverBody": "Well done. This planet is already yours for good."
     },
     "achievement": "Achievement: {{planet}} is yours for good",
+    "hail": {
+      "cadet": "cadet",
+      "pilot": "pilot",
+      "captain": "captain",
+      "commander": "commander",
+      "admiral": "admiral"
+    },
+    "guide": {
+      "fly": "Hold W to fly to {{planet}}, straight ahead.",
+      "flyTouch": "Hold the up arrow to fly to {{planet}}, straight ahead.",
+      "land": "You're close enough. Press E to land.",
+      "landTouch": "You're close enough. Tap Land."
+    },
     "rank": {
       "cadet": "Cadet",
       "pilot": "Pilot",

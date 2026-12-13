@@ -7,19 +7,23 @@ import { km } from './waitText';
 
 // Below the middle: how far the target is and which way to turn and climb to
 // face it, the words the arrow in front of the ship says. A target that is the
-// student's own planet can be jumped to instead of flown to (`onJump`).
+// student's own planet can be jumped to instead of flown to (`onJump`). On a
+// first visit it also says what to do (`guide`): how to fly there, then, once
+// there, how to land.
 export function TargetReadout({
   pose,
   spot,
   title,
   isTouch = false,
   onJump,
+  guide,
 }: {
   pose: Feed<ShipPose | null>;
   spot: PlanetSpot | null;
   title: string | null;
   isTouch?: boolean;
   onJump?: () => void;
+  guide?: { fly: string; land: string };
 }) {
   const { t } = useTranslation();
   const ship = useFeed(pose);
@@ -39,6 +43,11 @@ export function TargetReadout({
 
   return (
     <div className="lnk-hud lnk-panel lnk-bottom-center" role="status">
+      {guide && (
+        <div className="mb-2 text-[13px] font-semibold lnk-purple">
+          {surface < REACH ? guide.land : guide.fly}
+        </div>
+      )}
       <div className="flex items-center gap-2 text-[11px] lnk-label">
         <Crosshair size={12} /> {t('laniakea.hud.target')}
       </div>
