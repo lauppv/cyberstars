@@ -119,3 +119,23 @@ export function branchColour(name: string): string {
   for (const ch of name) hash = (hash * 31 + ch.charCodeAt(0)) | 0;
   return PALETTE[Math.abs(hash) % PALETTE.length];
 }
+
+// A +N chip, for the labels a row folds away
+export const MORE_WIDTH = 36;
+
+// A picture's chip, about as wide as its name: the chips' 10.5px letters,
+// their padding and border, and a tag's icon
+export function chipWidthOf(label: GitLabel): number {
+  return Math.min(120, Math.ceil(label.name.length * 6.5) + 16 + (label.kind === 'tag' ? 14 : 0));
+}
+
+// The labels of a picture's row that fit in `room`, leaving room for the +N
+// of the rest
+export function fitting(own: GitLabel[], room: number, gap: number): GitLabel[] {
+  const widths = own.map(chipWidthOf);
+  if (widths.reduce((sum, w) => sum + w + gap, 0) <= room) return own;
+  let used = MORE_WIDTH + gap;
+  let count = 0;
+  while (count < own.length && used + widths[count] + gap <= room) used += widths[count++] + gap;
+  return own.slice(0, count);
+}
