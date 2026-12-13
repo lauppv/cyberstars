@@ -6,16 +6,7 @@ import { TopbarAction } from './TopbarAction';
 // Shared "preview locked" treatment for the top-right actions (the bell). On prod a non-admin sees the control but can't enter
 // the feature: hovering shows a tooltip, clicking opens a small "coming soon"
 // hint. It wears the same shape as the live action it stands in for.
-// `align` is the side the hint opens from, like the live list it stands in for.
-export function LockedIcon({
-  icon,
-  label,
-  align = 'right',
-}: {
-  icon: ReactNode;
-  label: string;
-  align?: 'left' | 'right';
-}) {
+export function LockedIcon({ icon, label }: { icon: ReactNode; label: string }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -51,7 +42,7 @@ export function LockedIcon({
       {open && (
         <div
           role="dialog"
-          className={`fixed inset-x-2 top-[60px] w-auto sm:absolute sm:inset-x-auto sm:top-full ${align === 'left' ? 'sm:left-0' : 'sm:right-0'} sm:mt-2 sm:w-60 bg-[var(--bg2)] border border-[var(--border)] rounded-[var(--radius)] shadow-[0_8px_32px_#0008] overflow-hidden z-50 fade-in-up p-3`}
+          className="fixed inset-x-2 top-[60px] w-auto sm:absolute sm:inset-x-auto sm:top-full sm:right-0 sm:mt-2 sm:w-60 bg-[var(--bg2)] border border-[var(--border)] rounded-[var(--radius)] shadow-[0_8px_32px_#0008] overflow-hidden z-50 fade-in-up p-3"
         >
           <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[var(--text)] mb-1.5">
             <span className="truncate">{label}</span>

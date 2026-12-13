@@ -26,7 +26,7 @@ import { useGuestSignupPrompt } from '../context/GuestSignupPromptContext';
 import { useTutor, type TutorLessonStage } from '../context/TutorContext';
 import { xpForLesson } from '@cyberstars/shared/constants';
 import { Topbar } from '../components/layout/Topbar';
-import { DevModeNav } from '../components/layout/DevModeNav';
+import { DevModeBell, DevModeNav } from '../components/layout/DevModeNav';
 import { useFloatingSidebar, useSidebar } from '../components/layout/AppShell';
 import { LessonHeading } from '../components/ui/LessonHeading';
 import type { Difficulty } from '../constants/difficulty';
@@ -718,6 +718,8 @@ export function LessonPage() {
     devMode && sidebar && !inTour ? <DevModeNav onOpen={() => setMenuOpen(false)} /> : null;
   // A web lesson puts it in its own bar
   const lessonBarButton = isWeb ? null : sidebarButton;
+  // and the bell last on the right of the code's bar, as the topbar has it
+  const devBell = sidebarButton ? <DevModeBell /> : null;
   const skipTourButton = <SkipTourButton onSkip={() => skipTour().then(refreshUser)} />;
   const inlineSkip = inTour && !tourCardOpen && !lessonCompleted;
 
@@ -1016,6 +1018,7 @@ export function LessonPage() {
           </div>
         )}
       </div>
+      {devBell}
     </div>
   );
 
@@ -1186,6 +1189,7 @@ export function LessonPage() {
                         ? () => tutor.openLesson({ courseKey: category, lessonSlug: lesson, title })
                         : undefined
                     }
+                    trailing={devBell}
                   />
                 </div>
               ) : (
