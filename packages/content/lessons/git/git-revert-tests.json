@@ -1,0 +1,36 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%s",
+      "expected": "Revert \"Change the title colour\"",
+      "label": "The newest commit undoes the title colour"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -2 --format=%s | tail -n 1",
+      "expected": "Add the loops lesson",
+      "label": "Sofia's commit is still there, right before it"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-list --count HEAD",
+      "expected": "9",
+      "label": "No commit was removed"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git revert",
+      "pattern": "\\bgit\\s+revert\\b"
+    }
+  ],
+  "forbids": [
+    {
+      "kind": "command",
+      "name": "git reset",
+      "pattern": "\\bgit\\s+reset\\b"
+    }
+  ]
+}

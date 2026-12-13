@@ -971,6 +971,10 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'restore-staged': 'Scoți un fișier din următorul commit',
     gitignore: '.gitignore: fișiere pe care Git nu le vede',
     'rm-cached': 'Un fișier care nu trebuia urmărit',
+    'restore-source': 'Aduci înapoi o versiune veche',
+    'git-revert': 'git revert: anulezi un commit comun',
+    'reset-soft': 'Îți iei înapoi ultimul commit',
+    'reset-hard': 'O iei de la capăt',
   },
 };
 

@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -3 --format=%s",
+      "expected": "Fix the footer\nAdd the contact page\nAdd a footer",
+      "label": "Your two commits sit on top of the team's last commit, in order"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD~1",
+      "expected": "contact.html",
+      "label": "The first one holds only the contact page"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
+      "expected": "index.html",
+      "label": "The second one holds only the footer fix"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git reset",
+      "pattern": "\\bgit\\s+reset\\b"
+    }
+  ]
+}

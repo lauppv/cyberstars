@@ -4287,6 +4287,28 @@ export const lessons = [
     sortOrder: 15,
     hasCodeFile: false,
   },
+  {
+    courseKey: 'git',
+    slug: 'restore-source',
+    title: 'Bring Back an Old Version of a File',
+    sortOrder: 16,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'git-revert',
+    title: 'git revert: Undo a Shared Commit',
+    sortOrder: 17,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'reset-soft',
+    title: 'Take Back Your Last Commit',
+    sortOrder: 18,
+    hasCodeFile: false,
+  },
+  { courseKey: 'git', slug: 'reset-hard', title: 'Start Over', sortOrder: 19, hasCodeFile: false },
 ];
 
 // A long course split into parts, by course key: each part's name and the
@@ -4827,7 +4849,16 @@ export const courseParts: Record<string, { key: string; title: string; lessons: 
     {
       key: 'broke-something',
       title: 'I Broke Something',
-      lessons: ['git-restore', 'restore-staged', 'gitignore', 'rm-cached'],
+      lessons: [
+        'git-restore',
+        'restore-staged',
+        'gitignore',
+        'rm-cached',
+        'restore-source',
+        'git-revert',
+        'reset-soft',
+        'reset-hard',
+      ],
     },
   ],
 };
