@@ -8,6 +8,7 @@ import type {
 import { AppError } from '@cyberstars-framework/server-kit/errors';
 import { askTutor, type LessonWork } from '../services/tutor.service.js';
 import * as submissions from '../services/submissions.service.js';
+import { tutorTerminalView, type TutorTerminalView } from '../services/terminal-session.service.js';
 import * as conversations from '../services/tutor-conversations.service.js';
 import * as userRepo from '../repositories/user.repository.js';
 import * as usage from '../services/usage.service.js';
@@ -45,20 +46,23 @@ function costOf(words: string, tokens: number, finish: TutorAnswerEnd | null): n
 
 // The student's work on the lesson as the model gets it. The verdict is read
 // from the stored attempt the student has on screen, so what the model sees of
-// a test run is what the judge showed them, never what the client claims.
+// a test run is what the judge showed them, never what the client claims. So
+// are a Git lesson's repository and the file panel's file: read from the
+// student's own session of this lesson (a signed-in student's terminals are
+// keyed `user:<id>`, resolveOwnerKey), never taken from the request.
 async function lessonWork(
   userId: number,
   lesson: TutorLessonRef,
   work: TutorLessonWork | undefined,
 ): Promise<LessonWork> {
-  const verdict = work?.submissionId
-    ? await submissions.findForLesson(
-        userId,
-        work.submissionId,
-        lesson.courseKey,
-        lesson.lessonSlug,
-      )
-    : null;
+  const [verdict, terminal] = await Promise.all([
+    work?.submissionId
+      ? submissions.findForLesson(userId, work.submissionId, lesson.courseKey, lesson.lessonSlug)
+      : null,
+    work?.sessionId
+      ? tutorTerminalView(work.sessionId, `user:${userId}`, lesson, work.openFile?.path)
+      : ({} as TutorTerminalView),
+  ]);
   return {
     ...lesson,
     code: work?.code ?? '',
@@ -66,6 +70,10 @@ async function lessonWork(
     verdict,
     ...(work?.checks && { checks: work.checks }),
     ...(work?.language && { language: work.language }),
+    ...(terminal.repo && { repo: terminal.repo }),
+    ...(terminal.file && {
+      file: { ...terminal.file, unsaved: work?.openFile?.unsaved === true },
+    }),
   };
 }
 

@@ -30,6 +30,9 @@ vi.mock('../services/usage.service.js', () => mockUsage);
 const mockSubmissions = { findForLesson: vi.fn() };
 vi.mock('../services/submissions.service.js', () => mockSubmissions);
 
+const mockTerminal = { tutorTerminalView: vi.fn() };
+vi.mock('../services/terminal-session.service.js', () => mockTerminal);
+
 const { chat, getConversation, deleteConversation, listConversations } =
   await import('./tutor.controller.js');
 const { config } = await import('../config/index.js');
@@ -338,6 +341,66 @@ describe('chat', () => {
       verdict: null,
       language: 'c',
     });
+  });
+
+  it("reads a Git lesson's repository and open file from the student's own session", async () => {
+    mockTutor.askTutor.mockReturnValue(answer({ type: 'done', finish: 'blocked' }));
+    const repo = { kind: 'none' };
+    mockTerminal.tutorTerminalView.mockResolvedValue({
+      repo,
+      file: { path: 'menu.txt', content: 'Tea' },
+    });
+    const lesson = { courseKey: 'git', lessonSlug: 'merge-conflict' };
+    const sessionId = '0b5e3f0c-6a43-4a1f-9a65-8a3c1d2b7e10';
+
+    await chat(
+      mockReq({
+        lesson,
+        work: {
+          code: '',
+          runOutput: '$ git merge',
+          sessionId,
+          openFile: { path: 'menu.txt', unsaved: true },
+        },
+      }),
+      mockRes() as unknown as Response,
+      vi.fn(),
+    );
+
+    // The signed-in student's key, as their terminal sessions have it
+    expect(mockTerminal.tutorTerminalView).toHaveBeenCalledWith(
+      sessionId,
+      'user:5',
+      lesson,
+      'menu.txt',
+    );
+    expect(mockTutor.askTutor.mock.calls[0][0].lesson).toEqual({
+      ...lesson,
+      code: '',
+      runOutput: '$ git merge',
+      verdict: null,
+      repo,
+      file: { path: 'menu.txt', content: 'Tea', unsaved: true },
+    });
+  });
+
+  it('gives no repository or file the session did not give, nor without a session', async () => {
+    mockTutor.askTutor.mockReturnValue(answer({ type: 'done', finish: 'blocked' }));
+    mockTerminal.tutorTerminalView.mockResolvedValue({});
+    const lesson = { courseKey: 'git', lessonSlug: 'merge-conflict' };
+    const work = { code: '', runOutput: '', openFile: { path: 'menu.txt', unsaved: false } };
+
+    await chat(
+      mockReq({ lesson, work: { ...work, sessionId: '0b5e3f0c-6a43-4a1f-9a65-8a3c1d2b7e10' } }),
+      mockRes() as unknown as Response,
+      vi.fn(),
+    );
+    await chat(mockReq({ lesson, work }), mockRes() as unknown as Response, vi.fn());
+
+    expect(mockTerminal.tutorTerminalView).toHaveBeenCalledTimes(1);
+    for (const [opts] of mockTutor.askTutor.mock.calls) {
+      expect(opts.lesson).toEqual({ ...lesson, code: '', runOutput: '', verdict: null });
+    }
   });
 
   it('sends no lesson work in the general conversation', async () => {

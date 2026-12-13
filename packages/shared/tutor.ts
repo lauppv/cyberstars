@@ -60,6 +60,12 @@ export interface TutorLessonWork {
   submissionId?: number;
   // On a Linux lesson: the checks of the last Run Tests on screen, if any.
   checks?: TutorTerminalCheck[];
+  // On a terminal lesson: its session. The server reads from it what the
+  // tutor gets besides: a Git lesson's repository, the file panel's file.
+  sessionId?: string;
+  // On a lesson with the file panel: the file open in it, and whether the
+  // editor holds changes not saved yet. The server reads the file itself.
+  openFile?: { path: string; unsaved: boolean };
   // On a course taught in Python, Java and C: the language on screen.
   language?: CodeLanguage;
 }
