@@ -247,6 +247,17 @@ export async function saveInterests(
   }
 }
 
+// A new account may leave the tour without passing its lesson: the lesson stays
+// unfinished, only the tour ends.
+export async function skipTour(req: Request, res: Response, next: NextFunction): Promise<void> {
+  try {
+    await userRepo.markOnboarded(req.user!.id);
+    res.status(204).end();
+  } catch (err) {
+    next(err);
+  }
+}
+
 export async function saveCodeLanguage(
   req: Request,
   res: Response,
