@@ -4372,6 +4372,34 @@ export const lessons = [
     sortOrder: 28,
     hasCodeFile: false,
   },
+  {
+    courseKey: 'git',
+    slug: 'branch-delete',
+    title: 'Clean Up Old Branches',
+    sortOrder: 29,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'log-graph',
+    title: 'See Every Branch at Once',
+    sortOrder: 30,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'git-tag',
+    title: 'git tag: Name a Release',
+    sortOrder: 31,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'recap-branches',
+    title: 'Recap: Dark Mode',
+    sortOrder: 32,
+    hasCodeFile: false,
+  },
 ];
 
 // A long course split into parts, by course key: each part's name and the
@@ -4936,6 +4964,10 @@ export const courseParts: Record<string, { key: string; title: string; lessons: 
         'merge-commit',
         'merge-conflict',
         'merge-abort',
+        'branch-delete',
+        'log-graph',
+        'git-tag',
+        'recap-branches',
       ],
     },
   ],

@@ -984,6 +984,10 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'merge-commit': 'Un commit de merge',
     'merge-conflict': 'Primul tău conflict',
     'merge-abort': 'Renunți la un merge',
+    'branch-delete': 'Ștergi branch-urile vechi',
+    'log-graph': 'Vezi toate branch-urile deodată',
+    'git-tag': 'git tag: dai nume unei versiuni',
+    'recap-branches': 'Recapitulare: dark mode',
   },
 };
 

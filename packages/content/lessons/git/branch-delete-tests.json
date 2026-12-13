@@ -1,0 +1,17 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars for-each-ref --format='%(refname:short)' refs/heads",
+      "expected": "experiment\nmain",
+      "label": "Only experiment and main are left"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git branch -d",
+      "pattern": "\\bgit\\s+branch\\s+(-d|--delete)\\b"
+    }
+  ]
+}

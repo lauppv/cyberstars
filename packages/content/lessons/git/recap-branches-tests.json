@@ -1,0 +1,52 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log --format=%s main | grep -c '^Add dark mode$'",
+      "expected": "1",
+      "label": "main has the commit Add dark mode"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars ls-tree --name-only main dark.css",
+      "expected": "dark.css",
+      "label": "dark.css is in it"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars for-each-ref --format='%(refname:short)' refs/heads",
+      "expected": "main",
+      "label": "dark-mode is deleted"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -t v1.1",
+      "expected": "tag",
+      "label": "v1.1 is an annotated tag"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse 'v1.1^{commit}' main | sort -u | wc -l",
+      "expected": "1",
+      "label": "v1.1 is on the newest commit of main"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars symbolic-ref --short HEAD",
+      "expected": "main",
+      "label": "You are on main"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "a new branch",
+      "pattern": "\\bgit\\s+(switch\\s+(-c|--create)|checkout\\s+-b|branch)\\s+dark-mode\\b"
+    },
+    {
+      "kind": "command",
+      "name": "git merge",
+      "pattern": "\\bgit\\s+merge\\b"
+    }
+  ]
+}
