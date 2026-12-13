@@ -1300,6 +1300,21 @@
       "failed": "Your files couldn't be kept after this command. The next command tries again."
     }
   },
+  "gitGuess": {
+    "title": "Guess first",
+    "question": "Which picture shows the repository after this command?",
+    "choice": "Picture {{letter}}",
+    "pick": "Pick a picture, then run the command in the terminal.",
+    "picked": "Your pick: picture {{letter}}. Now run the command in the terminal.",
+    "right": "Right!",
+    "wrong": "Not quite: it's picture {{letter}}.",
+    "unpicked": "It's picture {{letter}}.",
+    "newestFirst": "Commits, newest first:",
+    "after": "after {{parents}}",
+    "and": " and ",
+    "headOn": "HEAD on {{branch}}",
+    "headDetached": "HEAD here, detached"
+  },
   "gitRepo": {
     "title": "Repository",
     "show": "Show the repository",
