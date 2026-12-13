@@ -276,8 +276,30 @@ function printedMatches(
       const shown = new Set(lines);
       return expected.every((line) => shown.has(line));
     }
+    if (check.match === 'ends') {
+      return expected.every((line) => lines.some((shown) => endsWith(shown, line)));
+    }
+    if (check.match === 'paths') {
+      if (lines.length !== expected.length) return false;
+      const left = [...lines];
+      return expected.every((line) => {
+        const at = left.findIndex((shown) => endsWith(shown, line));
+        if (at < 0) return false;
+        left.splice(at, 1);
+        return true;
+      });
+    }
     return lines.length === expected.length && lines.every((line, j) => line === expected[j]);
   });
+}
+
+// A printed line that is `end`, or ends with it right after a `/` or a space:
+// `./logs/a.log` and `-rw-r--r-- 1 student student 9 Nov 2 09:00 a.log` end
+// with `a.log`, `data.log` doesn't
+function endsWith(line: string, end: string): boolean {
+  if (line === end) return true;
+  if (!end || !line.endsWith(end)) return false;
+  return /[\s/]/.test(line[line.length - end.length - 1]);
 }
 
 // A lesson's checks judge only a session started for that lesson, in the

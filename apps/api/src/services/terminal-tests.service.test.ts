@@ -622,6 +622,72 @@ describe('the printed check', () => {
       );
     });
   });
+
+  describe('paths', () => {
+    beforeEach(() =>
+      write({
+        checks: [
+          {
+            kind: 'printed',
+            by: { kind: 'command', name: 'find' },
+            expected: 'ops/old/plan.txt\ndata/plan.txt',
+            match: 'paths',
+          },
+        ],
+      }),
+    );
+
+    it('passes on the same paths in any order, from wherever they were typed', async () => {
+      for (const out of [
+        'ops/old/plan.txt\ndata/plan.txt',
+        './data/plan.txt\n./ops/old/plan.txt',
+        '/home/student/halvenor/ops/old/plan.txt\n/home/student/halvenor/data/plan.txt',
+      ]) {
+        expect((await run(['find . -name plan.txt'], [out])).status, out).toBe('passed');
+      }
+    });
+
+    it('fails on a path more or less, or a name that only ends the same', async () => {
+      for (const out of [
+        './data/plan.txt',
+        './data/plan.txt\n./ops/old/plan.txt\n./ops/plan.txt',
+        './data/plan.txt\n./ops/gold/plan.txt',
+        './data/myplan.txt\n./ops/old/plan.txt',
+        './data/plan.txt\n./data/plan.txt',
+      ]) {
+        expect((await run(['find . -name plan.txt'], [out])).status, out).toBe('failed');
+      }
+    });
+  });
+
+  describe('ends', () => {
+    beforeEach(() =>
+      write({
+        checks: [
+          {
+            kind: 'printed',
+            by: { kind: 'command', pattern: '^ls\\s+-\\S*l' },
+            expected: 'salaries.txt',
+            match: 'ends',
+          },
+        ],
+      }),
+    );
+
+    it('passes when a printed line ends with each expected one, after a space or a /', async () => {
+      const long =
+        'total 8\n---------- 1 student student 9 Nov  2 09:00 salaries.txt\n-rw-r--r-- 1 student student 4 Nov  2 09:00 notes.txt';
+      expect((await run(['ls -l'], [long])).status).toBe('passed');
+      expect((await run(['ls -l vault'], ['vault/salaries.txt'])).status).toBe('passed');
+    });
+
+    it('fails on a name that only ends the same, or another command', async () => {
+      expect(
+        (await run(['ls -l'], ['-rw------- 1 student student 9 Nov  2 old-salaries.txt'])).status,
+      ).toBe('failed');
+      expect((await run(['ls'], ['salaries.txt'])).status).toBe('failed');
+    });
+  });
 });
 
 describe('the head lesson', () => {

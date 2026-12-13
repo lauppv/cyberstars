@@ -206,8 +206,14 @@ export type TerminalCheck = (
       expected: string;
       // exact (default): the same lines, each trimmed at both ends, empty
       // lines at the end ignored. contains: every line of `expected` is among
-      // the printed lines
-      match?: 'exact' | 'contains';
+      // the printed lines. The two others take a line that ends with the
+      // expected one, after a `/` or a space, so the path a student typed
+      // (`./logs/a.log`, `~/halvenor/logs/a.log`) or the columns before a
+      // name (`ls -l`, `ps`) don't matter: paths, as many lines as
+      // `expected`, in any order, each ending with one of its lines (`find`,
+      // `grep -r`); ends, every line of `expected` ends one of the printed
+      // ones
+      match?: 'exact' | 'contains' | 'paths' | 'ends';
     }
   | {
       kind: 'script';
