@@ -2,8 +2,9 @@
 Oliver: Am făcut push la două commit-uri azi-dimineață, unul dintre ele e al Sofiei. Aruncă o privire înainte să începi, dar nu-ți schimba încă main-ul, ești în mijlocul a ceva.
 ```
 
-Ceilalți fac push cât timp tu lucrezi, așa că serverul ajunge înaintea ta. **git
-fetch** descarcă ce e nou pe server, fără să schimbe nimic din ce e al tău:
+Colegii tăi fac push în timp ce tu lucrezi, așa că serverul ajunge înaintea ta.
+**git fetch** descarcă ce e nou pe server, fără să schimbe nimic din ce e al tău.
+„Fetch” înseamnă a merge să aduci ceva.
 
 ```bash
 git fetch
@@ -14,9 +15,8 @@ From https://github.com/example/shop
    5314f7f..2e8340b  main       -> origin/main
 ```
 
-Se mută doar branch-urile remote-tracking: `origin/main` arată acum unde e main-ul de
-pe server. Branch-ul tău `main`, fișierele tale, zona ta de staging: toate sunt cum
-erau.
+Se mută doar fotografiile: `origin/main` arată acum unde e `main`-ul serverului.
+`main`-ul tău, fișierele tale, zona ta de staging: toate rămân cum erau.
 
 ```guess
 {
@@ -125,17 +125,18 @@ erau.
 }
 ```
 
-Apoi te poți uita la commit-urile noi înainte să le iei:
+Acum te poți uita la commit-urile noi înainte să le iei:
 
 ```bash
 git log --oneline main..origin/main
 ```
 
-`main..origin/main` înseamnă „commit-urile pe care le are origin/main și main nu”.
-Exact asta e partea nouă. `git status` o spune și el: "Your branch is behind
-'origin/main' by 2 commits."
+Cunoști intervalele: `main..origin/main` înseamnă „commit-urile pe care le are
+`origin/main` și `main` nu”. Exact asta e ce e nou. Îți spune și `git status`: "Your
+branch is behind 'origin/main' by 2 commits."
 
-Fetch e mereu sigur. Mulți programatori dau fetch la prima oră, dimineața.
+Fetch e mereu sigur, pentru că nu schimbă nimic din ce e al tău. Mulți programatori dau
+fetch la prima oră a dimineții, cum citești știrile.
 
 ---
 

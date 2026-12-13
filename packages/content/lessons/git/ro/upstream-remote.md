@@ -3,12 +3,16 @@ Maya: La proiectele mari nu poți da push pe serverul principal, așa că lucrez
 Maya: Oliver și Sofia au dat push azi-dimineață pe serverul echipei. Adu-le munca în main-ul tău și dă push cu ea pe fork-ul tău.
 ```
 
-Un repository poate avea mai multe remote-uri. Când lucrezi cu un fork, sunt două:
+Un repository poate avea mai multe remote-uri. Proiectele mari, deschise tuturor,
+folosesc asta: nu poți face push pe serverul lor, așa că lucrezi pe o copie a ta pe
+server, numită **fork**. Atunci sunt două remote-uri:
 
 | Remote     | Unde                  | Tu                        |
 | ---------- | --------------------- | ------------------------- |
-| `origin`   | fork-ul tău           | aici dai push la munca ta |
-| `upstream` | repository-ul echipei | doar dai fetch de aici    |
+| `origin`   | fork-ul tău           | aici îți trimiți munca    |
+| `upstream` | repository-ul echipei | doar iei de acolo (fetch) |
+
+„Upstream” înseamnă în susul râului, de unde vine apa: proiectul original.
 
 Clona ta știe doar de `origin`. Adaugă repository-ul echipei sub numele `upstream`, cu
 **git remote add**:
@@ -18,16 +22,16 @@ git remote add upstream /home/student/server/cyberstars.git
 git remote -v
 ```
 
-Apoi dai fetch, iar branch-urile lui apar ca `upstream/main` și așa mai departe. Le
-aduci cu un merge (sau un rebase), ca la `origin`:
+Apoi dă-i fetch, iar branch-urile lui apar ca `upstream/main` și așa mai departe. Să le
+aduci la tine e un merge (sau un rebase), ca la `origin`:
 
 ```bash
 git fetch upstream
 git merge upstream/main
 ```
 
-Și dai push pe fork-ul tău, ca de obicei. Pe GitHub și pe alte site-uri, „fork” și
-„upstream” merg exact așa; site-ul doar ține ambele repository-uri pentru tine.
+Iar push-ul îl faci în fork-ul tău, ca de obicei. Pe GitHub și alte site-uri, „fork” și
+„upstream” merg exact așa: site-ul doar ține ambele repository-uri pentru tine.
 
 ---
 

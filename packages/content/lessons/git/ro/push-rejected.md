@@ -3,8 +3,9 @@ You: Am încercat să fac push la pagina mea „Despre” și serverul a zis nu.
 Lukas: Deloc, sunt eu, am făcut push acum un minut la o schimbare în README. Dă întâi pull, apoi încearcă din nou push-ul.
 ```
 
-`main` de pe server s-a mutat de la ultimul tău pull, așa că are un commit pe care tu
-nu îl ai. Dacă push-ul tău ar trece, commit-ul lui Lukas s-ar pierde. Git refuză:
+Iată ce s-a întâmplat. `main`-ul serverului s-a mutat de când ai dat ultima oară pull:
+are un commit pe care tu nu-l ai. Dacă push-ul tău ar trece, `main`-ul serverului ar sări
+la commit-ul tău, iar commit-ul lui Lukas s-ar pierde. Așa că Git refuză:
 
 ```text
  ! [rejected]        main -> main (fetch first)
@@ -13,10 +14,13 @@ hint: Updates were rejected because the remote contains work that you do
 hint: not have locally.
 ```
 
-Nu s-a stricat nimic. Trebuie doar să aduci întâi commit-ul lui Lukas. Branch-ul tău
-`main` și cel de pe server s-au mutat fiecare de când s-au despărțit, așa că
-merge-ul din pull e un merge adevărat, cu un **commit de merge**, ca atunci când
-unești două branch-uri. Apoi istoricul tău are ambele commit-uri, iar push-ul trece.
+„Rejected” înseamnă refuzat, iar „refs” e cuvântul lui Git pentru numele de branch-uri
+și tag-uri. Sfatul (hint) o spune direct: serverul are muncă pe care tu n-o ai încă.
+
+Nimic nu e stricat. Trebuie doar să aduci întâi commit-ul lui Lukas. `main`-ul tău și al
+serverului s-au mutat fiecare de când s-au despărțit, așa că pull-ul face un merge
+adevărat, cu un **commit de merge**, exact ca la unirea a două branch-uri. Apoi istoricul
+tău are ambele commit-uri, iar push-ul trece.
 
 ```bash
 git pull
@@ -152,12 +156,12 @@ git push
 }
 ```
 
-Mesajul commit-ului de merge îl scrie Git: "Merge branch 'main' of ...". E în regulă
+Git scrie singur mesajul commit-ului de merge: "Merge branch 'main' of ...". E în regulă
 să-l păstrezi.
 
-Nu „repara” niciodată un push refuzat cu `git push --force`. Asta face push oricum și
-aruncă commit-urile pe care nu le aveai. În lecțiile următoare vei vedea cum să eviți
-commit-ul de merge, pe calea sigură.
+Nu „repara” niciodată un push refuzat cu `git push --force`. Asta trimite oricum și
+aruncă commit-urile pe care nu le aveai, adică munca colegului tău. În lecțiile
+următoare vezi cum eviți commit-ul de merge, pe calea sigură.
 
 ---
 

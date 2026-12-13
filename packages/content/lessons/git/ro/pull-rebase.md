@@ -2,12 +2,14 @@
 Maya: O mică rugăminte: ne place un istoric drept pe main, fără commit-uri "Merge branch 'main' of..." peste tot. Data viitoare când dai pull, fă rebase în loc de merge.
 ```
 
-Când s-au mutat și branch-ul tău `main`, și cel de pe server, un pull simplu face un
-commit de merge. E corect, dar într-o echipă ocupată main se umple de commit-uri de
-merge care nu spun nimic.
+Când `main`-ul tău și al serverului s-au mutat amândouă, un pull simplu face un commit de
+merge. E corect, dar într-o echipă ocupată `main` se umple de commit-uri de merge care nu
+spun nimic folositor.
 
-`git pull --rebase` face altfel: îți ia commit-urile deoparte, aduce `main` la cel de
-pe server, apoi îți pune commit-urile înapoi **deasupra**, unul câte unul.
+`git pull --rebase` o face altfel. Îți dă la o parte commit-urile pentru o clipă, aduce
+`main` la nivelul serverului, apoi îți pune commit-urile înapoi **deasupra**, unul câte
+unul. E ca atunci când lași pe cineva să treacă înaintea ta la coadă: intră el, iar tu
+stai imediat în spatele lui.
 
 ```repo
 {
@@ -93,15 +95,16 @@ pe server, apoi îți pune commit-urile înapoi **deasupra**, unul câte unul.
 }
 ```
 
-Commit-ul tău primește un id nou, pentru că părintele lui s-a schimbat, dar are aceeași
-schimbare și același mesaj. Apoi `git push` trece ca fast-forward.
+Commit-ul tău primește un id nou, pentru că i s-a schimbat părintele (ține minte: id-ul
+e calculat din tot ce e în commit, inclusiv părintele). Dar conține aceeași schimbare și
+același mesaj. După asta, `git push` trece fără commit de merge.
 
-Rebase-ul îți rescrie commit-urile, așa că fă-l doar cu commit-uri la care nu ai dat
-încă push. Aici nu au fost niciodată trimise: dai pull pentru că push-ul ți-a fost
-refuzat, sau înainte să dai push.
+Rebase-ul îți rescrie commit-urile, așa că folosește-l doar pe commit-uri care nu sunt
+încă trimise pe server. Aici nu sunt niciodată: dai pull pentru că push-ul ți-a fost
+refuzat, sau înainte să faci push.
 
-`git config --global pull.rebase true` face ca fiecare `git pull` să dea rebase, ca să
-nu mai fie nevoie să-l scrii.
+`git config --global pull.rebase true` face ca fiecare `git pull` să facă rebase, ca să
+nu mai trebuiască să-l scrii.
 
 ---
 

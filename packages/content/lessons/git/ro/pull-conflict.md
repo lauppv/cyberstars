@@ -4,16 +4,16 @@ You: Vai, eu l-am adăugat pe alan, 870, pe același rând! E în ultimul meu co
 Oliver: Atunci o să ai un conflict când dai pull. Păstrează-le pe amândouă, după scor: margaret a 4-a, alan al 5-lea.
 ```
 
-Un pull e un merge, așa că poate avea și el un conflict, când tu și un coleg ați
-schimbat aceleași rânduri. Îl rezolvi exact ca pe un conflict între branch-uri:
+Un pull e un fetch și un merge, așa că poate avea și el un conflict, când tu și un coleg
+ați schimbat aceleași rânduri. Îl rezolvi exact ca pe un conflict între branch-uri:
 
 1. `git pull` se oprește și numește fișierul în conflict;
-2. îl deschizi, îl faci cum trebuie să fie, ștergi marcajele;
-3. `git add` pe fișier și `git commit --no-edit` ca să termini merge-ul;
+2. deschide fișierul, fă-l să spună ce trebuie și șterge marcajele;
+3. dă `git add` fișierului, apoi `git commit --no-edit` ca să termini merge-ul;
 4. `git push`, ca serverul să primească și el versiunea reparată.
 
-În marcaje, `HEAD` e partea ta. Cealaltă parte e a serverului, numită după id-ul
-commit-ului pe care Git l-a adus cu fetch.
+În marcaje, `HEAD` e partea ta. Cealaltă parte e a serverului, numită după id-ul lung al
+commit-ului pe care l-a adus Git:
 
 ```text
 <<<<<<< HEAD
@@ -23,9 +23,9 @@ commit-ului pe care Git l-a adus cu fetch.
 >>>>>>> 2dfbe19730005ba5797a9fdf1469a5a1d3b75009
 ```
 
-Aici niciuna dintre părți nu e bună singură: răspunsul are nevoie de ambele rânduri,
-într-o ordine nouă, cu un număr nou. E normal: un conflict se rezolvă gândindu-te ce
-trebuie să spună fișierul, nu alegând o parte.
+Aici nicio parte nu e bună singură: răspunsul are nevoie de ambele rânduri, într-o
+ordine nouă și cu numere noi. E normal. Un conflict îl rezolvi gândindu-te ce trebuie să
+spună fișierul, nu doar alegând o parte.
 
 ---
 

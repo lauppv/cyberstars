@@ -2,31 +2,34 @@
 Oliver: Branch-ul tău search e pe server, dar a pornit înainte de lecția Sofiei despre bucle. Poți să-l pui peste main-ul de azi înainte să-i fac review? E branch-ul tău, nimeni altcineva nu lucrează pe el.
 ```
 
-Știi deja că `git pull --rebase` păstrează o linie dreaptă. Pe branch-ul tău, când
-aduci `main` de pe server cu `--rebase`, commit-urile branch-ului tău se mută deasupra
-lui:
+Știi că `git pull --rebase` îți pune commit-urile deasupra celor de pe server. Pe
+propriul tău branch, un pull al `main`-ului de pe server cu `--rebase` îți mută
+commit-urile branch-ului deasupra celui mai nou `main`:
 
 ```bash
 git pull --rebase origin main
 ```
 
-Dar branch-ul tău era deja trimis cu push, iar commit-urile lui au acum id-uri noi.
-Copia de pe server le are pe cele vechi, așa că un push simplu e refuzat:
+Dar branch-ul ăsta era deja pe server, iar commit-urile lui au acum id-uri noi. Serverul
+le are încă pe cele vechi, așa că un push simplu e refuzat:
 
 ```text
  ! [rejected]        search -> search (non-fast-forward)
 ```
 
-E singura dată când înlocuiești un branch de pe server, și doar un branch care e numai
-al tău. `git push --force` l-ar înlocui orice ar fi. **--force-with-lease** îl
-înlocuiește doar dacă branch-ul de pe server e tot unde l-ai văzut ultima dată, așa că
-nu ștergi niciodată un commit la care un coleg a dat push între timp:
+„Non-fast-forward” înseamnă că branch-ul de pe server nu poate pur și simplu să înainteze
+până la al tău.
+
+Asta e singura dată când înlocuiești un branch pe server, și doar un branch care e numai
+al tău. `git push --force` l-ar înlocui orice ar fi. **--force-with-lease** e varianta
+atentă: înlocuiește branch-ul doar dacă copia de pe server e încă unde ai văzut-o ultima
+dată. Așa nu ștergi niciodată un commit pe care l-a trimis între timp un coleg.
 
 ```bash
 git push --force-with-lease
 ```
 
-Nu da niciodată force-push pe `main` sau pe vreun branch pe care lucrează și alții.
+Nu forța niciodată push-ul pe `main` sau pe vreun branch pe care lucrează și alții.
 
 ---
 

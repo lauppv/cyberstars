@@ -2,8 +2,8 @@
 Oliver: OK, acum poți să-mi iei commit-urile. Adu-le în main-ul tău, ca să lucrezi pe cea mai nouă versiune.
 ```
 
-**git pull** face două lucruri unul după altul: `git fetch`, apoi un merge care aduce în
-branch-ul tău branch-ul pe care acesta îl urmărește. Pentru `main`, asta înseamnă:
+**git pull** face două lucruri la rând: un `git fetch`, apoi un merge al branch-ului de
+pe server în al tău. Pentru `main`, e la fel ca și cum ai scrie:
 
 ```bash
 git fetch
@@ -13,7 +13,7 @@ git merge origin/main
 iar `git pull` singur le face pe amândouă.
 
 Când nu ai commit-uri ale tale pe care serverul să nu le aibă, merge-ul e un
-fast-forward: `main` al tău alunecă în sus până la `origin/main` și ai exact ce are
+fast-forward: `main`-ul tău urcă pur și simplu la `origin/main`, iar acum ai exact ce are
 serverul.
 
 ```repo
@@ -125,8 +125,8 @@ serverul.
 }
 ```
 
-Dă pull înainte să te apuci de lucru și dă pull înainte să dai push. Cu cât copia ta
-se depărtează mai puțin de server, cu atât ai mai puține surprize.
+Un obicei bun: dă pull înainte să începi să lucrezi, și dă pull înainte să faci push. Cu
+cât copia ta se depărtează mai puțin de server, cu atât ai mai puține surprize.
 
 ---
 
