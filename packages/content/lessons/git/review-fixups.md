@@ -5,19 +5,27 @@ Oliver: 2. quiz.js still has a console.log line. Take it out in Add the quiz scr
 Oliver: Keep the three commits, each fixed where it belongs, so the history reads well. Don't push yet: I'll tell you when.
 ```
 
-A second project: a **review round**. You pushed your branch `quiz`, Oliver reviewed it
-and asks for changes. Over three lessons you fix it, bring it up to date and merge it.
+A second project: a **review round**. Before work goes into `main`, a teammate reads
+it, the way a friend reads your essay before you hand it in. You pushed your branch
+`quiz`, Oliver reviewed it, and he asks for changes. Over three lessons you fix it,
+bring it up to date, and merge it.
+
+On GitHub and similar sites, this happens in a **pull request**: a page where you ask
+the team to merge your branch. It shows your commits and their changes, teammates leave
+comments on the lines, and you push fixes to the same branch until they approve. Then
+someone presses Merge. Here Oliver sends his comments in the chat instead, but the
+steps in Git are the same.
 
 Each fix goes into the commit it belongs to, with `--fixup` and `--autosquash`, as you
 learned. With two fixups, mind one thing: each new commit moves `HEAD`, so `HEAD~2` is
-not the same commit before and after the first fixup. Name the commit by its id from
+not the same commit before and after the first fixup. So name the commit by its id from
 `git log --oneline`, or by its message, with `:/` and the start of its subject:
 
 ```bash
 git commit -a --fixup=":/Add the quiz page"
 ```
 
-Make both fixups, then one rebase folds them both in.
+Make both fixups, then one rebase melts them both in.
 
 ---
 

@@ -2,15 +2,15 @@
 Camille: I pushed a smaller footer while you were working. Can you bring your branch up to date before you ship? A straight line, like Maya likes it.
 ```
 
-While you built the feature, the team kept pushing. Before you ship, your branch must
-start from the newest `main`, so you test your work together with theirs.
+While you built the feature, the team kept pushing. Before you ship, your branch has to
+start from the newest `main`, so you can test your work together with theirs.
 
 You know both halves already:
 
 - `git fetch` downloads the team's new commits into `origin/main`;
 - `git rebase` moves your branch on top of a newer commit.
 
-You can rebase straight onto `origin/main`, without touching your own `main`:
+You can rebase straight onto `origin/main`, without touching your own `main` at all:
 
 ```bash
 git fetch
@@ -104,7 +104,8 @@ git rebase origin/main
 }
 ```
 
-Your branch is not on the server yet, so rebasing it is safe.
+Your branch isn't on the server yet, so rebasing it is safe: nobody else has these
+commits.
 
 ---
 

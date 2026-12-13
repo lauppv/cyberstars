@@ -3,7 +3,8 @@ Maya: Reviewed, looks great. Ship it! Into main, onto the server, and tag the re
 Lukas: And clean up after yourself: no streak branch left, not on your computer and not on the server.
 ```
 
-The last steps of every feature:
+To ship means to send your work out to the people who use it. These are the last steps
+of every feature:
 
 1. bring the branch into `main`. It starts from the newest `main`, so it is a
    fast-forward;
@@ -11,17 +12,17 @@ The last steps of every feature:
 3. tag the release and push the tag;
 4. delete the branch, here and on the server.
 
-A branch on the server is deleted with a push:
+You know how to delete a branch on the server, with a push:
 
 ```bash
 git push origin --delete search
 ```
 
-Before you push, check once more that nothing new came in: `git fetch` and
+Before you push, check once more that nothing new came in: `git fetch`, then
 `git status`. If the server moved, you know what to do.
 
-This is the whole loop you will run for every feature, at CyberStars and anywhere
-else: pull, branch, commit, catch up, ship, clean up. Welcome to the team.
+This is the whole loop you'll run for every feature, at CyberStars and anywhere else:
+pull, branch, commit, catch up, ship, clean up. Welcome to the team.
 
 ---
 

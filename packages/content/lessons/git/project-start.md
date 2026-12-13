@@ -3,9 +3,10 @@ Maya: You've learned the whole toolbox, so here's your first real feature: a str
 Maya: I pushed the plan to docs/streak.md this morning. Start from the newest main, on a branch of your own, streak. Over the next lessons you'll build it, catch up with the team and ship it.
 ```
 
-Each project in this part is one piece of work, from the first command to the end,
-the way the team really works. Within a project, each lesson starts where the one
-before ended. This first one is a feature, from an empty branch to the release.
+Welcome to the last part. Each project here is one real piece of work, from the first
+command to the end, the way the team really works. Inside a project, each lesson starts
+where the one before it ended. This first project is a feature, from an empty branch to
+the release.
 
 Every new piece of work starts the same way:
 
@@ -18,11 +19,11 @@ git pull
 git switch -c search
 ```
 
-Starting from an old `main` means more to catch up with later, and more conflicts.
-Starting on `main` itself means your half-done work gets in everyone's way.
+Why both steps? Starting from an old `main` means more to catch up with later, and more
+conflicts. Starting on `main` itself means your half-done work gets in everyone's way.
 
-If you are not sure where you are, `git status` and `git log --oneline -3` tell you:
-the branch, and how far it is from `origin/main`.
+Not sure where you are? `git status` and `git log --oneline -3` tell you: the branch
+you are on, and how far it is from `origin/main`.
 
 ---
 
