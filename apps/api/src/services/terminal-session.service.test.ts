@@ -426,6 +426,21 @@ describe('a Git lesson’s repository', () => {
     expect(result.repo).toMatchObject({ changed: [{ path: 'notes.txt', change: 'modified' }] });
   });
 
+  itDocker('stops what the student’s git filters start during the read', async () => {
+    mockExistsSync.mockReturnValue(true);
+    mockReadFileSync.mockReturnValue(JSON.stringify(gitSetup));
+    const { sessionId } = await createSession('git', 'test', 'user:1');
+    sessionsToClean.push(sessionId);
+    await execCommand(
+      sessionId,
+      `git config filter.x.clean 'sh -c "setsid sleep 1001 >/dev/null 2>&1 &"; cat' && ` +
+        `echo '* filter=x' > .gitattributes && echo v2 > notes.txt`,
+      'user:1',
+    );
+    const after = await execCommand(sessionId, 'ps -eo args=', 'user:1');
+    expect(after.output).not.toContain('sleep 1001');
+  });
+
   itDocker('is not read on a Linux lesson', async () => {
     mockExistsSync.mockReturnValue(true);
     mockReadFileSync.mockReturnValue(JSON.stringify(gitSetup));

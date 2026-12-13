@@ -351,7 +351,7 @@ async function startSession(
     }
 
     await dockerExec(['exec', '-i', containerId, 'bash', '-c', 'cat > /tmp/.cwd'], 10_000, cwd);
-    if (git) repo = await readGitState(containerId, cwd);
+    if (git) repo = await readRepo(session, cwd);
   } catch (err) {
     void destroySession(sessionId);
     throw err;
@@ -469,6 +469,21 @@ function killLeftoversBut(containerId: string, keep: string[]): Promise<void> {
   );
 }
 
+// What the student left running, the setup's programs spared
+function stopLeftovers(session: Session): Promise<void> {
+  return session.keep.length
+    ? killLeftoversBut(session.containerId, session.keep)
+    : killLeftovers(session.containerId);
+}
+
+// `git status` runs the clean filters the student's .gitattributes and config
+// name, so whatever they start in the background is stopped after the read too
+async function readRepo(session: Session, cwd: string): Promise<GitRepoView> {
+  const repo = await readGitState(session.containerId, cwd);
+  await stopLeftovers(session);
+  return repo;
+}
+
 export async function execCommand(
   sessionId: string,
   command: string,
@@ -517,9 +532,7 @@ export async function execCommand(
         output = e instanceof Error ? e.message : 'Command failed';
       }
       // The 5s limit stops the command, not what it sent to the background
-      await (session.keep.length
-        ? killLeftoversBut(session.containerId, session.keep)
-        : killLeftovers(session.containerId));
+      await stopLeftovers(session);
 
       try {
         const read = await dockerExec(['exec', session.containerId, 'cat', '/tmp/.cwd']);
@@ -532,7 +545,7 @@ export async function execCommand(
       packed = await packFiles(session);
       // So is the read of a Git lesson's repository, in the folder the
       // command left the student in
-      if (session.git) repo = await readGitState(session.containerId, newCwd);
+      if (session.git) repo = await readRepo(session, newCwd);
     } finally {
       releaseSlot();
     }
