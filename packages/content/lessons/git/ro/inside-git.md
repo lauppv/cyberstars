@@ -1,5 +1,5 @@
 ```message
-Lukas: Ți-ai făcut primele commit-uri. Vrei să vezi unde le ține Git? Aruncă o privire în folderul .git. Odată ce știi asta, restul cursului are mult mai mult sens.
+Lukas: Ai văzut un istoric plin de commit-uri. Vrei să vezi unde le ține Git? Aruncă o privire în folderul .git. Odată ce știi asta, restul cursului are mult mai mult sens.
 ```
 
 În lecția despre `git init`, Git a făcut un folder ascuns numit `.git`. Folderul ăsta

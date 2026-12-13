@@ -1,5 +1,5 @@
 ```message
-Lukas: You've made your first commits. Want to see where Git keeps them? Have a look inside the .git folder. Once you know that, the rest of the course makes a lot more sense.
+Lukas: You've seen a history full of commits. Want to see where Git keeps them? Have a look inside the .git folder. Once you know that, the rest of the course makes a lot more sense.
 ```
 
 In the `git init` lesson, Git made a hidden folder called `.git`. That folder **is** the
