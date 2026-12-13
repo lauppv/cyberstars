@@ -638,6 +638,10 @@ body {
 .animate-fade-in {
   animation: fadeIn 0.2s ease;
 }
+/* A command still running: a quick one is done before the spinner shows */
+.terminal-wait {
+  animation: fadeIn 0.2s ease 0.3s both;
+}
 .animate-fade-up {
   animation: fadeUp 0.4s ease;
 }

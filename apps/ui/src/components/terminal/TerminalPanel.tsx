@@ -249,6 +249,12 @@ export function TerminalPanel({
           </form>
         )}
 
+        {isReady && isExecuting && (
+          <div role="status" aria-label={t('terminal.running')} className="terminal-wait">
+            <span className="inline-block w-3 h-3 border-2 border-[var(--text3)] border-t-transparent rounded-full animate-spin" />
+          </div>
+        )}
+
         {!isReady && (
           <div className="text-[var(--text3)] animate-pulse">{t('terminal.starting')}</div>
         )}
