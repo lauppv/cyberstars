@@ -58,11 +58,13 @@ describe('TerminalPanel prompt', () => {
   it('shows the next prompt only after the command answered, under its output', () => {
     const { rerender } = render(panel(true));
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+    expect(screen.getByRole('status', { name: 'The command is running' })).toBeInTheDocument();
 
     rerender(panel(false, [...ran, { type: 'output', text: 'notes.txt' }]));
     const output = screen.getByText('notes.txt');
     const input = screen.getByRole('textbox');
     expect(output.compareDocumentPosition(input) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(input).toHaveFocus();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 });
