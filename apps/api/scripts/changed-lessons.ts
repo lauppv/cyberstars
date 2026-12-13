@@ -91,6 +91,8 @@ export const RUNTIME_FILES: Record<Runtime, string[]> = {
   [TERMINAL]: [
     'apps/api/src/services/terminal-session.service.ts',
     'apps/api/src/services/terminal-tests.service.ts',
+    'apps/api/src/services/terminal-script.service.ts',
+    'apps/api/src/services/terminal-files.ts',
     'apps/api/src/runtimes/linux-sandbox/Dockerfile',
     'packages/shared/terminal.ts',
   ],
