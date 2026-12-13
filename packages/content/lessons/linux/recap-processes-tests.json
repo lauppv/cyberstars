@@ -25,12 +25,12 @@
     {
       "kind": "command",
       "name": "date",
-      "pattern": "^(?=.*\\bdate\\b)(?=.*[^>]>[^>])"
+      "pattern": "^(?=.*\\bdate\\b.*>)"
     },
     {
       "kind": "command",
       "name": "df",
-      "pattern": "^(?=.*\\bdf\\b)(?=.*>>)"
+      "pattern": "^(?=.*\\bdf\\b.*>)"
     }
   ]
 }
