@@ -7,7 +7,8 @@
         "name": "tar",
         "pattern": "^\\s*tar\\s+-?\\S*t\\S*f\\s+\\S*hr-2026-w47\\.tar\\s*$"
       },
-      "expected": "hr/staff.csv\nhr/bonus-list.txt\nhr/holidays.txt\nhr/reviews/\nhr/reviews/opryce.txt"
+      "expected": "hr/staff.csv\nhr/bonus-list.txt\nhr/holidays.txt\nhr/reviews/\nhr/reviews/opryce.txt",
+      "match": "paths"
     },
     {
       "kind": "command_output",
