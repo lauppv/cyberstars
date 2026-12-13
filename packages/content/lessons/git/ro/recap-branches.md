@@ -4,22 +4,22 @@ Diego: Iar branch-ul meu toggle are butonul care îl pornește. Trei commit-uri,
 Lukas: Și după ce intră tot, fă curat printre branch-uri și pune tag-ul v1.1 pe main.
 ```
 
-Lucrul cu branch-uri, într-un singur tabel:
+Acum știi cum lucrează o echipă cu branch-uri. Iată tot fluxul într-un singur tabel:
 
-| Comandă                           | Ce face                                                   |
-| --------------------------------- | --------------------------------------------------------- |
-| `git branch <name>`               | face un branch acolo unde ești                            |
-| `git switch <name>`               | te mută pe un branch                                      |
-| `git switch -c <name>`            | amândouă deodată                                          |
-| `git merge <name>`                | aduce un branch în cel pe care ești                       |
-| `git merge --abort`               | renunță la un merge                                       |
-| `git merge --squash <name>`       | pune munca unui branch în staging, ca o singură schimbare |
-| `git branch -d <name>`            | șterge un branch deja unit                                |
-| `git log --graph --oneline --all` | desenează toate branch-urile                              |
-| `git tag -a <name> -m "..."`      | dă nume unei versiuni                                     |
+| Comandă                           | Ce face                                                  |
+| --------------------------------- | -------------------------------------------------------- |
+| `git branch <name>`               | face un branch unde ești                                 |
+| `git switch <name>`               | te mută pe un branch                                     |
+| `git switch -c <name>`            | amândouă deodată                                         |
+| `git merge <name>`                | aduce un branch în cel pe care ești                      |
+| `git merge --abort`               | renunță la un merge                                      |
+| `git merge --squash <name>`       | pune munca unui branch în staging ca o singură schimbare |
+| `git branch -d <name>`            | șterge un branch unit                                    |
+| `git log --graph --oneline --all` | desenează fiecare branch                                 |
+| `git tag -a <name> -m "..."`      | numește o versiune                                       |
 
-Ritmul: un branch pentru fiecare bucată de muncă, commit-uri pe el, un merge când e
-gata, apoi ștergi branch-ul.
+Ritmul: un branch pentru fiecare bucată de muncă, commit-uri pe el, un merge când e gata,
+apoi ștergi branch-ul.
 
 ---
 

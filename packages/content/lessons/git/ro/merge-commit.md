@@ -2,9 +2,10 @@
 Oliver: Culoarea mea aurie pentru primii trei e pe leaderboard-colors. Între timp, Sofia a adăugat o lecție pe main. Îmi poți face merge la branch în main?
 ```
 
-Când ambele branch-uri au primit commit-uri noi de când s-au despărțit, Git nu mai
-poate doar să mute o etichetă. Face un **commit de merge**: un commit cu **doi
-părinți**, cel mai nou commit de pe fiecare branch. El conține munca amândurora.
+Acum cazul mai greu. Când **ambele** branch-uri au primit commit-uri noi de când s-au
+despărțit, Git nu poate doar să împingă o etichetă înainte. În schimb, face un **commit
+de merge**: un commit cu **doi părinți**, cel mai nou commit al fiecărui branch. Conține
+munca ambelor părți, ca un râu în care se varsă două pâraie.
 
 ```repo
 {
@@ -94,12 +95,13 @@ părinți**, cel mai nou commit de pe fiecare branch. El conține munca amândur
 }
 ```
 
-Git găsește commit-ul unde s-au despărțit branch-urile, se uită ce a schimbat fiecare
-parte de atunci și le pune laolaltă. Când au schimbat fișiere diferite sau părți
-diferite ale unui fișier, totul se leagă fără probleme.
+Cum face Git asta? Găsește commit-ul în care s-au despărțit branch-urile, se uită ce a
+schimbat fiecare parte de atunci și pune ambele seturi de schimbări împreună. Când au
+schimbat fișiere diferite, sau părți diferite ale aceluiași fișier, merge pur și simplu.
 
-Git scrie singur mesajul: `Merge branch 'leaderboard-colors'`. Te-ar lăsa să-l schimbi
-într-un editor; aici îl păstrează pe al lui.
+Git scrie singur mesajul commit-ului de merge: `Merge branch 'leaderboard-colors'`. Te-ar
+lăsa să-l schimbi într-un editor de text. Terminalul ăsta n-are, așa că își păstrează
+mesajul lui.
 
 ```guess
 {

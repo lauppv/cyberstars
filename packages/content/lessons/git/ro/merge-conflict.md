@@ -4,7 +4,7 @@ Diego: Stai, am schimbat și eu titlul, pe main! Cu majuscule.
 Maya: Am vorbit despre asta: câștigă titlul Camillei. Fă merge și păstrează CyberStars Academy.
 ```
 
-Când ambele branch-uri au schimbat **aceleași rânduri**, Git nu are cum să știe ce
+Și dacă ambele branch-uri au schimbat **aceleași rânduri**? Atunci Git nu poate ști ce
 versiune vrei. Se oprește în mijlocul merge-ului și îți spune:
 
 ```text
@@ -13,11 +13,12 @@ CONFLICT (content): Merge conflict in index.html
 Automatic merge failed; fix conflicts and then commit the result.
 ```
 
-Ăsta e un **conflict**. Nu s-a stricat nimic: Git doar te roagă să decizi tu.
+Asta e un **conflict**. Nu-ți face griji, nimic nu e stricat. Git te roagă pur și simplu
+să decizi tu, pentru că e proiectul tău, nu al lui Git.
 
 ### În fișier
 
-Git scrie ambele versiuni în fișier, între niște marcaje:
+Git scrie ambele versiuni în fișier, între niște rânduri-marcaj:
 
 ```text
 <<<<<<< HEAD
@@ -27,29 +28,31 @@ Git scrie ambele versiuni în fișier, între niște marcaje:
 >>>>>>> greeting
 ```
 
-- între `<<<<<<< HEAD` și `=======` e partea ta, branch-ul pe care ești;
-- între `=======` și `>>>>>>> greeting` e partea pe care o aduci prin merge.
+- între `<<<<<<< HEAD` și `=======` e partea ta: branch-ul pe care ești;
+- între `=======` și `>>>>>>> greeting` e partea pe care o aduci, aici branch-ul
+  `greeting`.
 
-Deschide fișierul, în panoul de fișiere sau în orice editor, și fă-l cum trebuie să
-fie: păstrezi o parte, pe cealaltă sau un amestec. Apoi șterge cele trei rânduri cu
-marcaje. Restul fișierului rămâne neatins.
+Deschide fișierul, în panoul de fișiere sau în orice editor, și fă-l să spună ce
+trebuie: păstrează o parte, cealaltă parte sau un amestec din ambele. Apoi șterge cele
+trei rânduri-marcaj. Nimic altceva din fișier nu e atins. În panou, un fișier în
+conflict are un `U`, de la „unmerged” (neunit).
 
 ### Termini merge-ul
 
-Îi spui lui Git că ai rezolvat conflictul punând fișierul în staging, apoi faci
-commit. Git are deja pregătit un mesaj pentru commit-ul de merge:
+Spune-i lui Git că ai rezolvat conflictul punând fișierul în staging, apoi fă commit-ul.
+Git are deja pregătit un mesaj pentru commit-ul de merge, iar `--no-edit` îl păstrează:
 
 ```bash
 git add index.html
 git commit --no-edit
 ```
 
-`git status` arată un fișier în conflict la "Unmerged paths", așa că e mereu clar ce
-mai ai de făcut.
+`git status` arată fiecare fișier încă în conflict la "Unmerged paths", așa că e mereu
+clar ce mai e de făcut.
 
-Când vrei o parte întreagă, `git checkout --ours index.html` ia versiunea fișierului
-de pe branch-ul tău, iar `git checkout --theirs index.html` pe cea de pe celălalt
-branch.
+Când vrei o parte întreagă, există o scurtătură: `git checkout --ours index.html` ia
+versiunea fișierului de pe branch-ul tău, iar `git checkout --theirs index.html` pe cea
+de pe celălalt branch.
 
 ---
 

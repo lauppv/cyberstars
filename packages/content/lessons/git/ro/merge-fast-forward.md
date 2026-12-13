@@ -2,17 +2,19 @@
 Sofia: Corectura mea pentru greșeala de scriere e pe fix-typo, iar Maya a zis că e bună. O poți aduce în main?
 ```
 
-Când munca de pe un branch e gata, o aduci în alt branch cu **git merge**. Treci pe
-branch-ul care primește munca, apoi faci merge la celălalt în el:
+Când munca de pe un branch e gata, o aduci în alt branch cu **git merge**. „Merge”
+înseamnă a uni două lucruri într-unul. Întâi treci pe branch-ul care primește munca,
+apoi unești celălalt branch în el:
 
 ```bash
 git switch main
 git merge search
 ```
 
-Când `main` nu s-a mișcat de când a pornit branch-ul, nu e nimic de pus laolaltă:
-branch-ul e pur și simplu `main` plus câteva commit-uri. Așa că Git doar mută eticheta
-`main` înainte, pe cel mai nou commit al branch-ului. Asta e un **fast-forward**.
+Iată cazul ușor. Dacă `main` nu s-a mișcat de când a pornit branch-ul, n-ai ce uni:
+branch-ul e pur și simplu `main` plus câteva commit-uri deasupra. Așa că Git doar mută
+eticheta `main` înainte, până la cel mai nou commit al branch-ului. Asta se numește
+**fast-forward** (derulare înainte), ca butonul care sare înainte într-un video.
 
 ```text
 Updating 5314f7f..a1b2c3d
@@ -20,6 +22,8 @@ Fast-forward
  index.html | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 ```
+
+`Updating 5314f7f..a1b2c3d` spune că `main` s-a mutat de la primul commit la al doilea.
 
 ```guess
 {

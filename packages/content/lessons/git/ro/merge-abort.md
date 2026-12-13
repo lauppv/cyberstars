@@ -2,19 +2,20 @@
 Maya: Stai! Nu termina merge-ul ăla. Camille și Diego încă discută despre titlu. Pune main înapoi cum era înainte de merge, îl facem mâine.
 ```
 
-Ai început un merge, ai dat de un conflict și acum nu mai vrei să continui. Poate nu
-știi încă cum să-l rezolvi sau trebuie să decidă cineva mai întâi. Poți oricând să dai
-înapoi:
+Ai început un merge, ai dat de un conflict, iar acum nu mai vrei să continui. Poate nu
+știi încă să-l rezolvi, sau trebuie să decidă altcineva întâi. Poți oricând să te
+retragi:
 
 ```bash
 git merge --abort
 ```
 
-Git pune totul înapoi cum era chiar înainte de `git merge`: fișierele, zona de staging,
-branch-ul. Nu se face niciun commit de merge, iar marcajele de conflict dispar.
+Git pune totul înapoi exact cum era chiar înainte de `git merge`: fișierele, zona de
+staging, branch-ul. Nu se face niciun commit de merge, iar marcajele de conflict
+dispar. „Abort” înseamnă a opri ceva și a te întoarce.
 
-De unde știi că ești în mijlocul unui merge? `git status` îți spune sus de tot:
-"You have unmerged paths", cu o sugestie să rezolvi conflictele sau să renunți (abort).
+De unde știi că ești în mijlocul unui merge? `git status` îți spune sus: "You have
+unmerged paths", cu un sfat să rezolvi conflictele sau să renunți.
 
 E un obicei bun: când un merge o ia într-o direcție la care nu te așteptai, renunță la
 el, uită-te liniștit la cele două branch-uri și încearcă din nou.
