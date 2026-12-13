@@ -1,0 +1,35 @@
+<!doctype html>
+<!--
+  GitHub Pages answers every address it has no file for with this page, the
+  one 404.html of the repo's site (the gh-pages branch's top, put there by
+  .github/workflows/pr-preview.yml). A pull request's preview is an app with
+  addresses of its own (/cyberstars/pr-preview/pr-12/courses), so for one of
+  those it keeps the address and opens the preview's own page, which puts the
+  address back before the app reads it (apps/ui/vite.config.ts).
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>CyberStars preview</title>
+    <script>
+      (function () {
+        var match = location.pathname.match(/^(\/[^/]+\/pr-preview\/pr-\d+\/)/);
+        // The preview's own page missing too: it was removed, say so
+        if (!match || location.pathname === match[1]) return;
+        try {
+          sessionStorage.setItem(
+            'cyberstars.preview.path',
+            location.pathname + location.search + location.hash,
+          );
+        } catch (e) {
+          return;
+        }
+        location.replace(match[1]);
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Nothing here. A pull request's preview is removed once the pull request is closed.</p>
+  </body>
+</html>
