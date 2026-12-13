@@ -19,9 +19,10 @@ together:
 git rebase -i --autosquash main
 ```
 
-`-i` usually opens a list of the commits to edit by hand. Here the list is already right,
-so it runs at once. `main` is where your branch starts: the rebase rewrites the commits
-after it.
+`-i` opens the list of the commits in an editor, for you to change by hand. This terminal
+has no editor, so Git keeps the list as it wrote it, and it is already right. On your own
+computer, save the list and close the editor. `main` is where your branch starts: the
+rebase rewrites the commits after it.
 
 ```repo
 {
