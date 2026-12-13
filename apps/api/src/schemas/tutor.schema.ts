@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { lessons } from '@cyberstars/content/curriculum';
 import { TUTOR_MESSAGE_MAX_LENGTH, TUTOR_RUN_OUTPUT_MAX_LENGTH } from '@cyberstars/shared/tutor';
 import { CODE_LANGUAGES } from '@cyberstars/shared/constants';
+import { FILE_PANEL_LIMITS } from '@cyberstars/shared/terminal';
 import { WEB_MAX_LENGTH, codeMaxLength } from '@cyberstars/shared/webFiles';
 
 // A lesson or algorithm challenge the curriculum lists, so a conversation can
@@ -26,6 +27,10 @@ const tutorWorkSchema = z.object({
     .max(30)
     .optional(),
   language: z.enum(CODE_LANGUAGES).optional(),
+  sessionId: z.string().uuid().optional(),
+  openFile: z
+    .object({ path: z.string().min(1).max(FILE_PANEL_LIMITS.path), unsaved: z.boolean() })
+    .optional(),
 });
 
 export const tutorChatSchema = z

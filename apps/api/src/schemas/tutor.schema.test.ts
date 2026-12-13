@@ -79,6 +79,24 @@ describe('tutorChatSchema: the work on a lesson', () => {
     expect(() => tutorChatSchema.parse({ ...valid, lesson: linux, work: long })).toThrow();
   });
 
+  it("takes a terminal lesson's session and the file open beside it, nothing malformed", () => {
+    const git = { courseKey: 'git', lessonSlug: 'merge-conflict' };
+    const terminal = {
+      code: '',
+      runOutput: '$ git merge feature',
+      sessionId: '0b5e3f0c-6a43-4a1f-9a65-8a3c1d2b7e10',
+      openFile: { path: 'menu.txt', unsaved: false },
+    };
+    const parse = (w: object) => tutorChatSchema.parse({ ...valid, lesson: git, work: w }).work;
+    expect(parse(terminal)).toEqual(terminal);
+    expect(() => parse({ ...terminal, sessionId: 'not-a-session' })).toThrow();
+    expect(() => parse({ ...terminal, openFile: { path: '', unsaved: false } })).toThrow();
+    expect(() =>
+      parse({ ...terminal, openFile: { path: 'x'.repeat(256), unsaved: false } }),
+    ).toThrow();
+    expect(() => parse({ ...terminal, openFile: { path: 'menu.txt' } })).toThrow();
+  });
+
   it('takes the language on screen, only one the lessons are taught in', () => {
     const trees = { courseKey: 'trees-graphs', lessonSlug: 'trees' };
     const java = { ...work, language: 'java' };

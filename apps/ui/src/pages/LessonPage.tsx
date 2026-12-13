@@ -51,6 +51,7 @@ import { SkipTourButton } from '../components/tour/SkipTourButton';
 import { TourNotice } from '../components/tour/TourNotice';
 import { TerminalPanel } from '../components/terminal/TerminalPanel';
 import { confirmLeave } from '../components/terminal/files/leaveGuard';
+import type { OpenFileState } from '../components/terminal/files/FilePanel';
 import { MarkdownRenderer } from '../components/markdown/MarkdownRenderer';
 import { TerminalRuns } from '../components/terminal/git/TerminalRuns';
 import { PreviewCourseContext } from '../components/web/previewCell';
@@ -352,8 +353,16 @@ export function LessonPage() {
   // The lesson chat sends the work as it is when a message goes: the code, the
   // end of the last run's output and the verdict on screen, which the server
   // reads from the stored attempt. A Linux lesson has no code: it sends the end
-  // of the terminal session and the checks of its last Run Tests instead.
+  // of the terminal session and the checks of its last Run Tests instead, with
+  // the session, from which the server reads a Git lesson's repository.
   const tutorWork = useRef<TutorLessonWork>({ code: '', runOutput: '' });
+  // The file open in the terminal's file panel, which the server reads for
+  // the tutor from the session (sent with it), as it reads a Git lesson's
+  // repository
+  const tutorOpenFile = useRef<OpenFileState | null>(null);
+  const reportOpenFile = useCallback((open: OpenFileState | null) => {
+    tutorOpenFile.current = open;
+  }, []);
   useEffect(() => {
     if (isTerminal) {
       const session = terminal.lines
@@ -363,6 +372,7 @@ export function LessonPage() {
       tutorWork.current = {
         code: '',
         runOutput: session.slice(-TUTOR_RUN_OUTPUT_MAX_LENGTH),
+        ...(terminal.sessionId && { sessionId: terminal.sessionId }),
         ...(terminalTestResult && {
           checks: terminalTestResult.checks.map((check) => ({
             passed: check.passed,
@@ -390,6 +400,7 @@ export function LessonPage() {
     isTerminal,
     isWeb,
     terminal.lines,
+    terminal.sessionId,
     terminalTestResult,
     t,
     userCode,
@@ -437,7 +448,11 @@ export function LessonPage() {
   const enterTutorLesson = tutor?.enterLesson;
   useEffect(() => {
     if (!enterTutorLesson) return;
-    return enterTutorLesson({ courseKey: category, lessonSlug: lesson }, () => tutorWork.current);
+    return enterTutorLesson({ courseKey: category, lessonSlug: lesson }, () => {
+      const work = tutorWork.current;
+      const openFile = tutorOpenFile.current;
+      return work.sessionId && openFile ? { ...work, openFile } : work;
+    });
   }, [enterTutorLesson, category, lesson]);
 
   useEffect(() => {
@@ -1187,6 +1202,7 @@ export function LessonPage() {
                       onRead: terminal.readFile,
                       onSave: terminal.saveFile,
                       onEdit: terminal.keepAlive,
+                      onOpenChange: reportOpenFile,
                     }}
                     isReady={terminal.isReady}
                     isExecuting={terminal.isExecuting}
