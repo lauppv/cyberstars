@@ -18,7 +18,11 @@ const TIER_KEYS = ['bronze', 'silver', 'gold', 'platinum', 'diamond', 'legend'];
 // name is the course's title, the part's, or for a project badge its language's
 export function badgeLabel(t: TFunction, badge: BadgeRef, name: string): string {
   if (badge.kind === 'part') return name;
-  if (badge.kind === 'complete') return t('gamification.complete');
+  // Web Development's last badge is its station; any other course's, the course
+  if (badge.kind === 'complete')
+    return badge.key === 'web-dev'
+      ? t('gamification.complete')
+      : t('gamification.courseComplete', { course: name });
   const project = badge.kind === 'project';
   if (badge.level === 0) {
     return project

@@ -291,6 +291,40 @@ describe('execCommand', () => {
     );
   });
 
+  itDocker('runs a script by its path once it may be run, and nowhere but home', async () => {
+    mockExistsSync.mockReturnValue(false);
+    const { sessionId } = await createSession('linux', 'test', 'user:1');
+    sessionsToClean.push(sessionId);
+    await execCommand(sessionId, "printf '#!/bin/bash\\necho hello\\n' > s.sh", 'user:1');
+    const before = await execCommand(sessionId, './s.sh', 'user:1');
+    expect(before.output).toContain('Permission denied');
+    const after = await execCommand(sessionId, 'chmod +x s.sh && ./s.sh', 'user:1');
+    expect(after.output.trim()).toBe('hello');
+    const inTmp = await execCommand(sessionId, 'cp s.sh /tmp/s.sh && /tmp/s.sh', 'user:1');
+    expect(inTmp.output).toContain('Permission denied');
+  });
+
+  itDocker('starts the container with every limit of the sandbox', async () => {
+    mockExistsSync.mockReturnValue(false);
+    const { sessionId } = await createSession('linux', 'test', 'user:1');
+    sessionsToClean.push(sessionId);
+    // A container's hostname is the start of its id
+    const { output } = await execCommand(sessionId, 'hostname', 'user:1');
+    const host = JSON.parse(
+      execSync(`docker inspect --format '{{json .HostConfig}}' ${output.trim()}`).toString(),
+    );
+    expect(host).toMatchObject({
+      NetworkMode: 'none',
+      Memory: 128 * 1024 * 1024,
+      PidsLimit: 64,
+      NanoCpus: 500_000_000,
+      CapDrop: ['ALL'],
+      SecurityOpt: ['no-new-privileges'],
+      ReadonlyRootfs: true,
+      Tmpfs: { '/home/student': 'size=16m,mode=0777,exec', '/tmp': 'size=4m,mode=0777' },
+    });
+  });
+
   // The programs the Linux course teaches; a shell's own commands (cd, alias,
   // history, jobs, read) have no page, `help` tells of them
   const TAUGHT = [

@@ -321,7 +321,9 @@ async function startSession(
       '--cap-drop=ALL',
       '--security-opt=no-new-privileges',
       '--read-only',
-      '--tmpfs=/home/student:size=16m,mode=0777',
+      // `exec`, or a script can't be run by its path (`./s.sh`): a tmpfs is
+      // noexec unless told. /tmp keeps the default
+      '--tmpfs=/home/student:size=16m,mode=0777,exec',
       '--tmpfs=/tmp:size=4m,mode=0777',
       IMAGE,
       ...SANDBOX_KEEPALIVE,

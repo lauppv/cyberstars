@@ -1448,6 +1448,7 @@
     "projectTierDesc_other": "Finalizează {{count}} de proiecte în {{language}}",
     "partDesc": "Finalizează toate lecțiile din {{part}}",
     "complete": "Stație completă",
+    "courseComplete": "{{course}} terminat",
     "completeDesc": "Finalizează toate părțile din {{course}}"
   },
   "level": {
