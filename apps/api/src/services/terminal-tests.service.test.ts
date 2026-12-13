@@ -917,12 +917,13 @@ describe('the Git lessons’ probes', () => {
       }));
   }
 
-  // The commands of a probe: split at ; && || | and $( ) outside quotes (a
-  // quoted word reads as Q), with -C <dir> and the redirections dropped
+  // The commands of a probe: split at ; && || | ( $( and ), a word in single
+  // quotes read as Q (the shell runs nothing in it; one in double quotes
+  // still runs its $( )), with -C <dir> and the redirections dropped
   function commandsOf(cmd: string): string[][] {
     return cmd
-      .replace(/'[^']*'|"[^"]*"/g, 'Q')
-      .split(/;|&&|\|\||\||\$\(|\)/)
+      .replace(/'[^']*'/g, 'Q')
+      .split(/;|&&|\|\||\||\$\(|\(|\)/)
       .map((part) => part.replace(/\d?>\s*\S+/g, '').trim())
       .filter(Boolean)
       .map((part) => part.split(/\s+/));
