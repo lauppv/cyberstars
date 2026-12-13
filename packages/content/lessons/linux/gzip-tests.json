@@ -5,9 +5,9 @@
       "by": {
         "kind": "command",
         "name": "zgrep",
-        "pattern": "^\\s*zgrep\\s[^|;&<>]*[Hh][Xx]"
+        "pattern": "^(?!.*\\s-[a-zA-Z]*h)(?!.*--no-filename)\\s*zgrep\\s[^|;&<>]*[Hh][Xx]"
       },
-      "expected": "app-2026-09.log.gz:2026-09-03 transfer to HX-4471 queued\napp-2026-11.log.gz:2026-11-02 transfer to HX-9035 queued\napp-2026-11.log.gz:2026-11-20 transfer to HX-2208 queued",
+      "expected": "transfer to HX-4471 queued\ntransfer to HX-9035 queued\ntransfer to HX-2208 queued",
       "match": "ends"
     },
     {
