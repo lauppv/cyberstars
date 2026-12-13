@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterAll } from 'vitest';
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
+import { execFileSync } from 'child_process';
 import type { TerminalTestsSpec } from '@cyberstars/shared/terminal';
 
 const { mockDockerExec, mockGetSessionView } = vi.hoisted(() => ({
@@ -33,6 +35,7 @@ const {
   ruleLabel,
   checkMessage,
   probedFile,
+  PROBE_GIT,
 } = await import('./terminal-tests.service.js');
 const { contentDir } = await import('./paths.js');
 const { PROJECTS_DIR } = await import('@cyberstars/content/paths');
@@ -709,6 +712,20 @@ describe('the kill lesson', () => {
 });
 
 describe('what a check shows', () => {
+  it('shows a check by its label when the spec gives one', () => {
+    expect(
+      checkMessage({
+        kind: 'command_output',
+        cmd: 'git -C site log -1 --format=%an',
+        expected: 'You',
+        label: 'Your commit is the newest on main',
+      }),
+    ).toEqual({
+      messageKey: 'terminalTests.check.label',
+      params: { label: 'Your commit is the newest on main' },
+    });
+  });
+
   it('shows a probe only by the one file it reads, never its search or count', () => {
     expect(probedFile("grep -vc '^45.9.148.3 ' report/intruder.txt")).toBe('report/intruder.txt');
     expect(probedFile('grep -c Fikus shop/clean.csv')).toBe('shop/clean.csv');
@@ -786,5 +803,168 @@ describe('a lesson check on a project session', () => {
     await expect(runTerminalTests('user:1', 'sid', 'linux', 'cd')).rejects.toThrow(
       'Session not found',
     );
+  });
+});
+
+// The probes' git, on the host's git: a repository whose settings would run
+// programs of the student's on a read runs none of them under PROBE_GIT
+describe.skipIf(!fs.existsSync('/usr/bin/git'))('the probes’ git', () => {
+  function trapped() {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'probe-git-'));
+    const marks = path.join(dir, 'marks');
+    const trap = path.join(dir, 'trap.sh');
+    fs.writeFileSync(trap, `#!/bin/sh\necho ran >> ${marks}\nexit 1\n`, { mode: 0o755 });
+    const git = (...args: string[]) =>
+      execFileSync('/usr/bin/git', ['-C', path.join(dir, 'repo'), ...args], {
+        env: { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' },
+      });
+    execFileSync('/usr/bin/git', ['init', '-q', path.join(dir, 'repo')]);
+    fs.writeFileSync(path.join(dir, 'repo', 'a.txt'), 'a\n');
+    git('add', 'a.txt');
+    git('-c', 'user.name=A', '-c', 'user.email=a@example.com', 'commit', '-q', '-m', 'one');
+    for (const [key, value] of [
+      ['core.fsmonitor', trap],
+      ['log.showSignature', 'true'],
+      ['gpg.program', trap],
+      ['core.pager', trap],
+      ['core.hooksPath', dir],
+    ]) {
+      git('config', key, value);
+    }
+    return { dir, marks };
+  }
+
+  const probe = (dir: string, command: string) =>
+    execFileSync('bash', ['-c', `${PROBE_GIT}\ncd ${dir} && ${command}`], {
+      env: { PATH: process.env.PATH, HOME: dir, GIT_CONFIG_NOSYSTEM: '1' },
+      encoding: 'utf8',
+    });
+
+  it('runs no program of the repository’s settings on a read', () => {
+    const { dir, marks } = trapped();
+    // The trap works: git without the probe's settings runs it
+    execFileSync('bash', ['-c', `cd ${dir} && git -C repo status --porcelain || true`], {
+      env: { PATH: process.env.PATH, HOME: dir, GIT_CONFIG_NOSYSTEM: '1' },
+    });
+    expect(fs.existsSync(marks)).toBe(true);
+    fs.rmSync(marks);
+
+    const out = probe(
+      dir,
+      'git -C repo log --format=%s; git -C repo rev-parse HEAD; git -C repo ls-files; git -C repo status --porcelain',
+    );
+    expect(out).toContain('one');
+    expect(out).toContain('a.txt');
+    expect(fs.existsSync(marks)).toBe(false);
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+});
+
+// A Git lesson's probes read the student's repository, which the student
+// wrote: a probe may only run git's read-only commands (under PROBE_GIT), and
+// none that would run a program of theirs (an external diff, a textconv
+// filter, a refresh of the index through fsmonitor), nor any other program
+// than these plain readers
+describe('the Git lessons’ probes', () => {
+  const READS = new Set([
+    'log',
+    'rev-parse',
+    'rev-list',
+    'cat-file',
+    'for-each-ref',
+    'ls-files',
+    'ls-tree',
+    'check-ignore',
+    'merge-base',
+    'show-ref',
+    'symbolic-ref',
+    'config',
+    'stash',
+    'diff-index',
+    'diff-tree',
+    'tag',
+    'branch',
+    'remote',
+  ]);
+  const NEVER =
+    /(?:^|\s)(?:-p|--patch|--stat|--ext-diff|--textconv|--filters|-m|--modified|--show-signature|--edit-description|-[dDmMcC]\b)(?=\s|$)/;
+  const PROGRAMS = new Set([
+    'git',
+    'test',
+    '[',
+    'echo',
+    'printf',
+    'cat',
+    'wc',
+    'grep',
+    'sort',
+    'head',
+    'tail',
+    'tr',
+    'cut',
+    'true',
+    'false',
+  ]);
+
+  function gitSpecs() {
+    const dir = contentDir('git');
+    return fs
+      .readdirSync(dir)
+      .filter((f) => f.endsWith('-tests.json'))
+      .map((f) => ({
+        file: f,
+        spec: JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) as TerminalTestsSpec,
+      }));
+  }
+
+  // The commands of a probe: split at ; && || | ( $( and ), a word in single
+  // quotes read as Q (the shell runs nothing in it; one in double quotes
+  // still runs its $( )), with -C <dir> and the redirections dropped
+  function commandsOf(cmd: string): string[][] {
+    return cmd
+      .replace(/'[^']*'/g, 'Q')
+      .split(/;|&&|\|\||\||\$\(|\(|\)/)
+      .map((part) => part.replace(/\d?>\s*\S+/g, '').trim())
+      .filter(Boolean)
+      .map((part) => part.split(/\s+/));
+  }
+
+  it('run only git’s read-only commands, and no other program than plain readers', () => {
+    const wrong: string[] = [];
+    for (const { file, spec } of gitSpecs()) {
+      for (const check of spec.checks ?? []) {
+        if (check.kind !== 'command_output') continue;
+        for (const words of commandsOf(check.cmd)) {
+          if (!PROGRAMS.has(words[0])) wrong.push(`${file}: runs ${words[0]}`);
+          if (words[0] !== 'git') continue;
+          const rest = words[1] === '-C' ? words.slice(3) : words.slice(1);
+          if (!READS.has(rest[0])) wrong.push(`${file}: git ${rest[0]}`);
+          if (rest[0] === 'config' && rest[1] !== '--get' && rest[2] !== '--get')
+            wrong.push(`${file}: git config writes`);
+          if (rest[0] === 'stash' && rest[1] !== 'list')
+            wrong.push(`${file}: git stash ${rest[1]}`);
+          if (
+            ['tag', 'branch', 'remote'].includes(rest[0]) &&
+            rest.length > 1 &&
+            !/^(?:-l|--list|-v|--format=\S+|--points-at|--merged|--no-merged|--show-current|get-url)$/.test(
+              rest[1],
+            )
+          )
+            wrong.push(`${file}: git ${rest.join(' ')}`);
+          // cat-file's -p prints an object as it is (no textconv without
+          // --textconv); everywhere else -p is a patch
+          const options = rest.slice(1).filter((w) => !(rest[0] === 'cat-file' && w === '-p'));
+          if (NEVER.test(` ${options.join(' ')}`)) wrong.push(`${file}: git ${rest.join(' ')}`);
+        }
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
+
+  it('catch a probe that would run the student’s programs', () => {
+    expect(commandsOf('git -C quiz status --porcelain')[0].slice(3)[0]).toBe('status');
+    expect(READS.has('status')).toBe(false);
+    expect(NEVER.test(' log -p')).toBe(true);
+    expect(commandsOf('cd quiz && sh run.sh').map((w) => w[0])).toEqual(['cd', 'sh']);
   });
 });

@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git log -1 --format=%s quiz-page",
+      "expected": "Add the quiz page",
+      "label": "The server has quiz-page with your commit"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --abbrev-ref 'quiz-page@{upstream}'",
+      "expected": "origin/quiz-page",
+      "label": "Your quiz-page follows origin/quiz-page"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git log -1 --format=%s main",
+      "expected": "Add a footer",
+      "label": "The server's main did not move"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git push",
+      "pattern": "\\bgit\\s+push\\b"
+    }
+  ]
+}

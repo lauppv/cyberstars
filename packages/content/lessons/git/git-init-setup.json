@@ -1,0 +1,19 @@
+{
+  "cwd": "/home/student",
+  "files": [
+    {
+      "path": "quiz/index.html",
+      "content": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Daily Quiz</title>\n</head>\n<body>\n  <h1>Daily Quiz</h1>\n  <p id=\"question\"></p>\n  <script src=\"quiz.js\"></script>\n</body>\n</html>\n"
+    },
+    {
+      "path": "quiz/quiz.js",
+      "content": "const question = \"What does print() do?\";\ndocument.getElementById(\"question\").textContent = question;\n"
+    }
+  ],
+  "dirs": [],
+  "commands": [
+    "git config --global user.name 'You'",
+    "git config --global user.email you@example.com",
+    "git config --global pull.rebase false"
+  ]
+}

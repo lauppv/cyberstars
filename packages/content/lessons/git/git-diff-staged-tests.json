@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%an",
+      "expected": "You",
+      "label": "You made a new commit"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
+      "expected": "index.html",
+      "label": "It changes index.html and nothing else"
+    },
+    {
+      "kind": "file_contains",
+      "path": "cyberstars/style.css",
+      "text": "font-size: 56px;",
+      "label": "Camille's changes are still in style.css"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git diff --staged",
+      "pattern": "\\bgit\\s+diff\\b.*\\s--(staged|cached)\\b"
+    }
+  ]
+}

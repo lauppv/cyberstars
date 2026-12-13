@@ -1,0 +1,46 @@
+```message
+Lukas: Welcome to the real setup! Until now you had your own copy of the project. From today we all share it through our server. First, get your copy from the server: it's at ~/server/cyberstars.git.
+```
+
+A team keeps one copy of the repository on a **server** that everyone can reach:
+GitHub, GitLab or the company's own. Each developer has a full copy of it on their
+own computer, works there, and sends their commits to the server when they are
+ready.
+
+To get your copy, you **clone** the repository:
+
+```bash
+git clone https://github.com/example/shop.git
+```
+
+Git makes a folder named after the repository, `shop`, downloads every commit and
+every branch into it, and switches to the main branch. Your copy is a full
+repository: the whole history is on your computer, not only the newest files.
+
+### Where the server is
+
+On a real team the server has an address like the one above. In this course the
+team's server is a folder in your home, `~/server/cyberstars.git`, and Git talks to
+it the same way:
+
+```bash
+git clone ~/server/shop.git
+```
+
+A repository ending in `.git` is a **bare** repository: it has the history but no
+work folder, because nobody works on the server itself. The folder Git makes for
+your copy drops the `.git`.
+
+You can give the folder another name as a second argument:
+`git clone ~/server/shop.git my-shop`.
+
+---
+
+## Mission: Your Own Copy
+
+Clone the team's repository from `~/server/cyberstars.git` into a folder called
+`cyberstars` in your home folder.
+
+**Expected result**
+
+`cyberstars` holds the team's files, and `git log` there shows their six commits.

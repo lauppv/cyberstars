@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -t v1.0",
+      "expected": "tag",
+      "label": "v1.0 is an annotated tag"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short 'v1.0^{commit}'",
+      "expected": "5314f7f",
+      "label": "It is on the newest commit of main"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars for-each-ref --format='%(contents:subject)' refs/tags/v1.0",
+      "expected": "First release",
+      "label": "Its message is First release"
+    }
+  ]
+}

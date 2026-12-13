@@ -171,6 +171,19 @@ describe('askTutor', () => {
     expect(python).not.toContain('On Linux the commands are the solution');
   });
 
+  it('lets a general chat on a Git lesson name a git command, never write it', async () => {
+    stream.mockImplementation(() => text(['Ok.']));
+    await collect(askTutor({ ...base, page: '/lesson/git/git-stash' }));
+    await collect(
+      askTutor({ ...base, message: 'ce comandă folosesc?', page: '/lesson/git/git-add' }),
+    );
+
+    const [en, ro] = stream.mock.calls.map((c) => c[0].system as string);
+    expect(en).toContain('In Git the commands are the solution');
+    expect(en).not.toContain('On Linux the commands are the solution');
+    expect(ro).toContain('La Git comenzile sunt soluția');
+  });
+
   it('passes on each piece of the answer as it comes, then says it is complete', async () => {
     stream.mockReturnValue(text(['  Try the ', 'For lesson.']));
 

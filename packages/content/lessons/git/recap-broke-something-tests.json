@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p HEAD:leaderboard.txt",
+      "expected": "1. ada 1200\n2. linus 1150\n3. grace 990",
+      "label": "The leaderboard has its three rows again"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log --format=%s -3 | grep -c '^Revert \"Speed up the leaderboard\"$'",
+      "expected": "1",
+      "label": "A new commit undoes Diego's change"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-list --count HEAD",
+      "expected": "10",
+      "label": "Every commit of the team is still there"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars check-ignore -q debug.log && echo yes",
+      "expected": "yes",
+      "label": "Git ignores log files"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --name-only HEAD",
+      "expected": "",
+      "label": "index.html and everything else is committed or restored"
+    }
+  ],
+  "forbids": [
+    {
+      "kind": "command",
+      "name": "git reset",
+      "pattern": "\\bgit\\s+reset\\b"
+    }
+  ]
+}

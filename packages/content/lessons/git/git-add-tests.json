@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --cached --name-only HEAD",
+      "expected": "about.html",
+      "label": "about.html, and only it, is staged"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-list --count HEAD",
+      "expected": "6",
+      "label": "No commit was made yet"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git add",
+      "pattern": "\\bgit\\s+add\\b"
+    }
+  ]
+}

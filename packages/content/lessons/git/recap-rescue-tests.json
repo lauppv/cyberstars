@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -3 --format=%s main",
+      "expected": "Link the profile page\nAdd the profile page\nAdd the loops lesson",
+      "label": "main ends with Diego's two commits on top of Sofia's"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-list --merges --count main",
+      "expected": "0",
+      "label": "No merge commit was made"
+    },
+    {
+      "kind": "file_contains",
+      "path": "cyberstars/style.css",
+      "text": ".gold {",
+      "label": "Your gold colours are back in style.css"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p main:style.css | grep -c gold",
+      "expected": "0",
+      "label": "They are not committed"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars symbolic-ref --short HEAD",
+      "expected": "main",
+      "label": "You are on main"
+    }
+  ]
+}

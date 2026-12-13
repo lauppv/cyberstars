@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "kind": "file_contains",
+      "path": "cyberstars/index.html",
+      "text": "<footer>Made by the CyberStars team | <a href=\"about.html\">About</a> | <a href=\"contact.html\">Contact</a></footer>",
+      "label": "The footer links are back in index.html"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "grep -c nav cyberstars/style.css",
+      "expected": "0",
+      "label": "The menu is not back"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars stash list",
+      "expected": "stash@{0}: On main: new menu",
+      "label": "Only the menu is left on the pile"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git stash",
+      "pattern": "\\bgit\\s+stash\\b"
+    }
+  ]
+}

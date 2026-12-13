@@ -8,6 +8,7 @@ export type FeatureKey =
   | 'connections'
   | 'tutorChat'
   | 'webDevelopment'
+  | 'gitCourse'
   | 'projects'
   | 'forum';
 
@@ -26,6 +27,10 @@ export const PREVIEW_FEATURES: PreviewFlags<FeatureKey> = {
   // preview the card opens for admins and the founder only, and the courses
   // are listed nowhere else (isClosedCourse)
   webDevelopment: false,
+  // The Git course (GIT_COURSE_KEY): while in preview its card opens for
+  // admins and the founder only, and it is listed nowhere else
+  // (isClosedCourse)
+  gitCourse: true,
   projects: false,
   forum: false,
 };

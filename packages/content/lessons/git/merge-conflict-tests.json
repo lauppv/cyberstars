@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-list --parents -n 1 main | wc -w",
+      "expected": "3",
+      "label": "main has a merge commit"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p main:index.html | grep -c '<h1>CyberStars Academy</h1>'",
+      "expected": "1",
+      "label": "The merged index.html has Camille's title"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p main:index.html | grep -cE '^(<<<<<<<|=======|>>>>>>>)'",
+      "expected": "0",
+      "label": "No conflict marker is left in it"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p main:index.html | grep -c '<footer>'",
+      "expected": "1",
+      "label": "The rest of the page is still there"
+    }
+  ]
+}

@@ -551,7 +551,8 @@
       "algo-trees-graphs": "Tree problems from easy to hard, in Python, Java or C: depth, mirror images, binary search trees, levels and paths. Every challenge comes in all three, and you can switch language on any of them.",
       "trees-graphs": "The structures behind folders, maps and networks, taught in Python, Java or C: every lesson comes in all three, and you can switch language on any of them.",
       "web": "Build web pages from scratch: structure them with HTML, style them with CSS, then bring them to life with JavaScript.",
-      "web-dev": "Build a website of your own, page by page: write each page in HTML, style it with CSS, then bring it to life with JavaScript, and see it change as you type."
+      "web-dev": "Build a website of your own, page by page: write each page in HTML, style it with CSS, then bring it to life with JavaScript, and see it change as you type.",
+      "git": "Join the team that builds CyberStars and learn Git on its code: save your work in commits, undo mistakes, build on branches, work with teammates and rescue lost work, in a real terminal with a live picture of the history."
     },
     "names": {
       "python": "Python",
@@ -564,7 +565,8 @@
       "algo-c": "C Algorithms",
       "algo-trees-graphs": "Trees and Graphs Algorithms",
       "web": "Web Development",
-      "web-dev": "Web Development"
+      "web-dev": "Web Development",
+      "git": "Git"
     }
   },
   "projects": {
@@ -1353,6 +1355,38 @@
     "headOn": "HEAD on {{branch}}",
     "headDetached": "HEAD here, detached"
   },
+  "gitFilm": {
+    "repoTitle": "The history, step by step",
+    "placesTitle": "The three places, step by step",
+    "folder": "Work folder",
+    "staged": "Staging area",
+    "history": "History",
+    "empty": "nothing",
+    "previous": "Previous",
+    "next": "Next",
+    "step": "{{at}} / {{of}}"
+  },
+  "gitTeam": {
+    "title": "Your team",
+    "chat": "The team's chat",
+    "you": "You",
+    "roles": {
+      "maya": "Team lead",
+      "oliver": "Backend",
+      "camille": "Design",
+      "lukas": "Releases and servers",
+      "sofia": "Lessons",
+      "diego": "New features"
+    },
+    "countries": {
+      "us": "United States",
+      "gb": "United Kingdom",
+      "fr": "France",
+      "de": "Germany",
+      "it": "Italy",
+      "es": "Spain"
+    }
+  },
   "gitRepo": {
     "title": "Repository",
     "show": "Show the repository",
@@ -1653,7 +1687,8 @@
       "command_output": "{{path}} is as the mission asks",
       "command_output_plain": "The result is what the mission asks for",
       "cwd_is": "You are in {{path}}",
-      "printed": "{{name}} showed what the mission asks for"
+      "printed": "{{name}} showed what the mission asks for",
+      "label": "{{label}}"
     },
     "require": {
       "command": "Use the {{name}} command"

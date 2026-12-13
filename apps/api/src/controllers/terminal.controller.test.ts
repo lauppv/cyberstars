@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import type { Request, Response } from 'express';
 import { AppError } from '@cyberstars-framework/server-kit/errors';
 
@@ -36,7 +36,13 @@ vi.mock('@prisma/client', () => ({
   },
 }));
 
+const mockGetRole = vi.fn();
+vi.mock('../repositories/user.repository.js', () => ({
+  getRole: (...args: unknown[]) => mockGetRole(...args),
+}));
+
 const ctrl = await import('./terminal.controller.js');
+const { config } = await import('../config/index.js');
 
 function mockReq(overrides: Partial<Request> = {}): Request {
   return {
@@ -69,6 +75,44 @@ describe('createSession', () => {
     await ctrl.createSession(req, res, next);
     expect(res.json).toHaveBeenCalledWith(session);
     expect(next).not.toHaveBeenCalled();
+  });
+});
+
+describe('createSession of a closed course', () => {
+  const wasProduction = config.isProduction;
+  const open = async (user: Request['user']) => {
+    mockCreateSession.mockResolvedValue({ sessionId: 'abc', cwd: '/home/student' });
+    const res = mockRes();
+    const next = vi.fn();
+    await ctrl.createSession(
+      mockReq({ user, body: { courseKey: 'git', lessonSlug: 'meet-git' } }),
+      res,
+      next,
+    );
+    return { res, next };
+  };
+
+  afterEach(() => Object.assign(config, { isProduction: wasProduction }));
+
+  it('starts no sandbox on production for a student or a guest, as if the lesson were not there', async () => {
+    Object.assign(config, { isProduction: true });
+    mockGetRole.mockResolvedValue('USER');
+    for (const user of [{ id: 1 } as Request['user'], undefined]) {
+      const { res, next } = await open(user);
+      expect(res.json).not.toHaveBeenCalled();
+      expect(next.mock.calls[0][0]).toMatchObject({ statusCode: 404 });
+    }
+    expect(mockCreateSession).not.toHaveBeenCalled();
+  });
+
+  it('starts one on production for an admin, and in development for anyone', async () => {
+    Object.assign(config, { isProduction: true });
+    mockGetRole.mockResolvedValue('ADMIN');
+    expect((await open({ id: 1 } as Request['user'])).res.json).toHaveBeenCalled();
+    Object.assign(config, { isProduction: false });
+    mockGetRole.mockClear();
+    expect((await open(undefined)).res.json).toHaveBeenCalled();
+    expect(mockGetRole).not.toHaveBeenCalled();
   });
 });
 

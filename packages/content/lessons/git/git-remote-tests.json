@@ -1,0 +1,17 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars remote get-url origin",
+      "expected": "/home/student/server/cyberstars.git",
+      "label": "origin is the team's server"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git remote add",
+      "pattern": "\\bgit\\s+remote\\s+add\\b"
+    }
+  ]
+}
