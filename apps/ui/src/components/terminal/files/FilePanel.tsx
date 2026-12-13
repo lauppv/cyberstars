@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { FILE_PANEL_LIMITS, type TerminalFilesView } from '@cyberstars/shared/terminal';
 import { CodeEditor } from '../../code/CodeEditor';
+import { ResizeHandle } from '../../ui/ResizeHandle';
 import { buildFileTree, editorLanguage, type FileNode } from './fileTree';
 import { useOpenFile, type FileMessage, type ReadFile, type SaveFile } from './useOpenFile';
 
@@ -39,12 +40,15 @@ interface Props {
   files: TerminalFilesView;
   onRead: ReadFile;
   onSave: SaveFile;
+  // The pane's split with the terminal under it (`useResizeSplit`): the
+  // panel's height as a percentage, and the divider under it that drags it
+  split?: { size: number; dragging: boolean; onPointerDown: (e: React.PointerEvent) => void };
 }
 
 const iconButton =
   'flex items-center gap-1.5 px-2 py-1 rounded-[var(--radius-sm)] text-[12px] font-semibold bg-transparent border border-[var(--border)] text-[var(--text2)] hover:text-[var(--text)] hover:bg-[var(--surface)] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition';
 
-export function FilePanel({ files, onRead, onSave }: Props) {
+export function FilePanel({ files, onRead, onSave, split }: Props) {
   const { t } = useTranslation();
   const [folded, setFolded] = useState(readFolded);
   const [closedFolders, setClosedFolders] = useState<Set<string>>(() => new Set());
@@ -240,43 +244,54 @@ export function FilePanel({ files, onRead, onSave }: Props) {
     </div>
   );
 
+  // Open, it takes the height the divider gives it, and gives some back when
+  // the terminal under it needs the room for its prompt
+  const sized = !folded && split;
   return (
-    <section
-      aria-label={t('terminalFiles.region')}
-      className={`@container flex flex-col min-h-[2.25rem] border-b border-[var(--border)] bg-[rgba(13,17,23,0.3)] ${folded ? 'shrink-0' : 'flex-[0_1_45%]'}`}
-    >
-      <button
-        type="button"
-        onClick={toggle}
-        aria-expanded={!folded}
-        aria-label={folded ? t('terminalFiles.show') : t('terminalFiles.hide')}
-        className="shrink-0 flex items-center gap-2 px-4 py-1.5 text-left text-[12px] font-semibold text-[var(--text2)] hover:text-[var(--text)] bg-transparent border-none cursor-pointer"
+    <>
+      <section
+        aria-label={t('terminalFiles.region')}
+        style={sized ? { height: `${split.size}%` } : undefined}
+        className={`@container flex flex-col min-h-[2.25rem] border-b border-[var(--border)] bg-[rgba(13,17,23,0.3)] ${folded ? 'shrink-0' : sized ? 'shrink' : 'flex-[0_1_45%]'}`}
       >
-        <FolderOpen size={14} strokeWidth={1.75} className="text-[var(--text3)]" />
-        {t('terminalFiles.title')}
-        {opened && (
-          <span className="font-mono font-normal text-[var(--text3)] truncate">{opened.path}</span>
-        )}
-        <ChevronDown
-          size={14}
-          strokeWidth={1.75}
-          className={`ml-auto shrink-0 transition-transform ${folded ? '-rotate-90' : ''}`}
-        />
-      </button>
-      {!folded && (
-        <>
-          {file.message && (
-            <p role="status" className="shrink-0 m-0 px-4 pb-1.5 text-[12px] text-[var(--text2)]">
-              {say(file.message)}
-            </p>
+        <button
+          type="button"
+          onClick={toggle}
+          aria-expanded={!folded}
+          aria-label={folded ? t('terminalFiles.show') : t('terminalFiles.hide')}
+          className="shrink-0 flex items-center gap-2 px-4 py-1.5 text-left text-[12px] font-semibold text-[var(--text2)] hover:text-[var(--text)] bg-transparent border-none cursor-pointer"
+        >
+          <FolderOpen size={14} strokeWidth={1.75} className="text-[var(--text3)]" />
+          {t('terminalFiles.title')}
+          {opened && (
+            <span className="font-mono font-normal text-[var(--text3)] truncate">
+              {opened.path}
+            </span>
           )}
-          <div className="flex-1 min-h-0 grid grid-cols-1 grid-rows-[minmax(0,1fr)] @lg:grid-cols-[11rem_minmax(0,1fr)] border-t border-[var(--border)]">
-            {list}
-            {editor}
-          </div>
-        </>
+          <ChevronDown
+            size={14}
+            strokeWidth={1.75}
+            className={`ml-auto shrink-0 transition-transform ${folded ? '-rotate-90' : ''}`}
+          />
+        </button>
+        {!folded && (
+          <>
+            {file.message && (
+              <p role="status" className="shrink-0 m-0 px-4 pb-1.5 text-[12px] text-[var(--text2)]">
+                {say(file.message)}
+              </p>
+            )}
+            <div className="flex-1 min-h-0 grid grid-cols-1 grid-rows-[minmax(0,1fr)] @lg:grid-cols-[11rem_minmax(0,1fr)] border-t border-[var(--border)]">
+              {list}
+              {editor}
+            </div>
+          </>
+        )}
+      </section>
+      {sized && (
+        <ResizeHandle axis="y" onPointerDown={split.onPointerDown} dragging={split.dragging} />
       )}
-    </section>
+    </>
   );
 }
 

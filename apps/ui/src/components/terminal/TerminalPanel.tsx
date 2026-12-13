@@ -12,6 +12,7 @@ import { TutorFace } from '../tutor/TutorFace';
 import { RepoPanel } from './git/RepoPanel';
 import { FilePanel } from './files/FilePanel';
 import type { ReadFile, SaveFile } from './files/useOpenFile';
+import { useResizeSplit } from '../../hooks/useResizeSplit';
 
 interface Props {
   lines: TerminalLine[];
@@ -75,6 +76,17 @@ export function TerminalPanel({
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  // The file panel and the terminal share what the repository leaves, split
+  // by a divider, the height kept on the device
+  const splitRef = useRef<HTMLDivElement>(null);
+  const filesSplit = useResizeSplit({
+    axis: 'y',
+    initial: 45,
+    min: 15,
+    max: 80,
+    containerRef: splitRef,
+    storageKey: 'cyberstars.terminalFiles.split',
+  });
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -229,63 +241,66 @@ export function TerminalPanel({
       </div>
 
       {repo && <RepoPanel repo={repo} />}
-      {filePanel?.files && (
-        <FilePanel
-          key={filePanel.sessionId}
-          files={filePanel.files}
-          onRead={filePanel.onRead}
-          onSave={filePanel.onSave}
-        />
-      )}
-
-      <div
-        ref={scrollRef}
-        // Beside the files the terminal keeps room for its prompt
-        className={`flex-1 ${filePanel?.files ? 'min-h-[6rem]' : 'min-h-0'} overflow-y-auto p-4 font-mono text-[13px] leading-[1.6] bg-[rgba(13,17,23,0.3)]`}
-        onClick={() => inputRef.current?.focus()}
-      >
-        {lines.map((line, i) => (
-          <div key={i} className={lineClass(line.type)}>
-            {line.type === 'input' && (
-              <span className="text-[#7EE787]">{line.prompt ?? prompt} </span>
-            )}
-            <span className="whitespace-pre-wrap">{line.text}</span>
-          </div>
-        ))}
-
-        {/* As in a real shell, the next prompt comes after the command's output */}
-        {isReady && !isExecuting && (
-          <form onSubmit={handleSubmitCmd} className="flex items-center">
-            <span className="text-[#7EE787] shrink-0">{prompt}&nbsp;</span>
-            <input
-              ref={inputRef}
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={handleKeyDown}
-              data-plain
-              className="flex-1 bg-transparent border-none outline-none text-[var(--text)] font-mono text-[13px] caret-[var(--accent)]"
-              spellCheck={false}
-              autoComplete="off"
-            />
-            <button
-              type="submit"
-              title={t('terminal.enterToRun')}
-              className="shrink-0 ml-2 px-2 py-0.5 rounded-[var(--radius-sm)] bg-[var(--success)] text-black font-semibold text-[11px] hover:brightness-110 transition cursor-pointer"
-            >
-              ↵
-            </button>
-          </form>
+      <div ref={splitRef} className="flex-1 min-h-0 flex flex-col">
+        {filePanel?.files && (
+          <FilePanel
+            key={filePanel.sessionId}
+            files={filePanel.files}
+            onRead={filePanel.onRead}
+            onSave={filePanel.onSave}
+            split={filesSplit}
+          />
         )}
 
-        {isReady && isExecuting && (
-          <div role="status" aria-label={t('terminal.running')} className="terminal-wait">
-            <span className="inline-block w-3 h-3 border-2 border-[var(--text3)] border-t-transparent rounded-full animate-spin" />
-          </div>
-        )}
+        <div
+          ref={scrollRef}
+          // Beside the files the terminal keeps room for its prompt
+          className={`flex-1 ${filePanel?.files ? 'min-h-[6rem]' : 'min-h-0'} overflow-y-auto p-4 font-mono text-[13px] leading-[1.6] bg-[rgba(13,17,23,0.3)]`}
+          onClick={() => inputRef.current?.focus()}
+        >
+          {lines.map((line, i) => (
+            <div key={i} className={lineClass(line.type)}>
+              {line.type === 'input' && (
+                <span className="text-[#7EE787]">{line.prompt ?? prompt} </span>
+              )}
+              <span className="whitespace-pre-wrap">{line.text}</span>
+            </div>
+          ))}
 
-        {!isReady && (
-          <div className="text-[var(--text3)] animate-pulse">{t('terminal.starting')}</div>
-        )}
+          {/* As in a real shell, the next prompt comes after the command's output */}
+          {isReady && !isExecuting && (
+            <form onSubmit={handleSubmitCmd} className="flex items-center">
+              <span className="text-[#7EE787] shrink-0">{prompt}&nbsp;</span>
+              <input
+                ref={inputRef}
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={handleKeyDown}
+                data-plain
+                className="flex-1 bg-transparent border-none outline-none text-[var(--text)] font-mono text-[13px] caret-[var(--accent)]"
+                spellCheck={false}
+                autoComplete="off"
+              />
+              <button
+                type="submit"
+                title={t('terminal.enterToRun')}
+                className="shrink-0 ml-2 px-2 py-0.5 rounded-[var(--radius-sm)] bg-[var(--success)] text-black font-semibold text-[11px] hover:brightness-110 transition cursor-pointer"
+              >
+                ↵
+              </button>
+            </form>
+          )}
+
+          {isReady && isExecuting && (
+            <div role="status" aria-label={t('terminal.running')} className="terminal-wait">
+              <span className="inline-block w-3 h-3 border-2 border-[var(--text3)] border-t-transparent rounded-full animate-spin" />
+            </div>
+          )}
+
+          {!isReady && (
+            <div className="text-[var(--text3)] animate-pulse">{t('terminal.starting')}</div>
+          )}
+        </div>
       </div>
 
       {testResult && onCloseTests && (
