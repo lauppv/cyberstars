@@ -38,6 +38,11 @@ describe('courseParts', () => {
     expect(PART_STARTS).toEqual(starts);
   });
 
+  it('keeps part keys apart across courses, since a part badge is found by its key', () => {
+    const keys = Object.values(courseParts).flatMap((parts) => parts.map((p) => p.key));
+    expect(keys.filter((key, i) => keys.indexOf(key) !== i)).toEqual([]);
+  });
+
   it('gives each part a key of its own, a name and lessons', () => {
     for (const [courseKey, parts] of Object.entries(courseParts)) {
       const keys = parts.map((p) => p.key);
