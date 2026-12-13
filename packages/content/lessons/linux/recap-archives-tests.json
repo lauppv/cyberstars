@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "tar -tzf .cache-sync/out/halvenor-proof.tar.gz | sed 's#^\\./##' | sort",
+      "expected": "notes/\nnotes/night-shift.txt\nnotes/today.txt\nproof/\nproof/bonus-2026.txt\nproof/corvel-contract.txt\nproof/hx-moves.txt\nproof/report.txt"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "cd .cache-sync/out && sha256sum -c halvenor-proof.sha256",
+      "expected": "halvenor-proof.tar.gz: OK"
+    },
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "sha256sum",
+        "pattern": "^\\s*sha256sum\\s+(-c|--check)\\s+\\S*halvenor-proof\\.sha256\\s*$"
+      },
+      "expected": "halvenor-proof.tar.gz: OK"
+    }
+  ]
+}

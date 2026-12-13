@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "tar",
+        "pattern": "^\\s*tar\\s+-?\\S*t\\S*f\\s+\\S*hr-2026-w47\\.tar\\s*$"
+      },
+      "expected": "hr/staff.csv\nhr/bonus-list.txt\nhr/holidays.txt\nhr/reviews/\nhr/reviews/opryce.txt"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "cd .cache-sync/unpacked && find . -type f",
+      "expected": "./hr/bonus-list.txt"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "cat .cache-sync/unpacked/hr/bonus-list.txt",
+      "expected": "Bonus 2026\nOwen Pryce: 48,000 EUR\nFelix Brandt: 6,000 EUR"
+    }
+  ]
+}

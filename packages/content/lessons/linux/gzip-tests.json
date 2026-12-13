@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "zgrep",
+        "pattern": "^\\s*zgrep\\s[^|;&<>]*[Hh][Xx]"
+      },
+      "expected": "app-2026-09.log.gz:2026-09-03 transfer to HX-4471 queued\napp-2026-11.log.gz:2026-11-02 transfer to HX-9035 queued\napp-2026-11.log.gz:2026-11-20 transfer to HX-2208 queued",
+      "match": "ends"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "ls .cache-sync/out",
+      "expected": "proof.tar.gz"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "tar -tzf .cache-sync/out/proof.tar.gz | sed 's#^\\./##' | sort",
+      "expected": "proof/\nproof/bonus-2026.txt\nproof/corvel-contract.txt\nproof/hx-moves.txt\nproof/report.txt"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "ls /home/student/halvenor/app/logs/archive",
+      "expected": "app-2026-09.log.gz\napp-2026-10.log.gz\napp-2026-11.log.gz"
+    }
+  ]
+}
