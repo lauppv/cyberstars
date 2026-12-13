@@ -3,10 +3,27 @@
     {
       "kind": "command_output",
       "cmd": "git -C quiz rev-parse --show-toplevel",
-      "expected": "/home/student/quiz"
+      "expected": "/home/student/quiz",
+      "label": "quiz is a repository of its own"
     },
-    { "kind": "file_contains", "path": "quiz/quiz.js", "text": "What does print() do?" },
-    { "kind": "file_contains", "path": "quiz/index.html", "text": "<h1>Daily Quiz</h1>" }
+    {
+      "kind": "file_contains",
+      "path": "quiz/quiz.js",
+      "text": "What does print() do?",
+      "label": "Camille's quiz.js is as she left it"
+    },
+    {
+      "kind": "file_contains",
+      "path": "quiz/index.html",
+      "text": "<h1>Daily Quiz</h1>",
+      "label": "Camille's index.html is as she left it"
+    }
   ],
-  "requires": [{ "kind": "command", "name": "git init", "pattern": "\\bgit\\s+init\\b" }]
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git init",
+      "pattern": "\\bgit\\s+init\\b"
+    }
+  ]
 }

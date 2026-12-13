@@ -8,7 +8,8 @@
         "pattern": "\\bgit\\s+log\\b"
       },
       "expected": "Author: Maya Thompson <maya@example.com>\nAuthor: Oliver Bennett <oliver@example.com>",
-      "match": "contains"
+      "match": "contains",
+      "label": "git log showed who started the site and who added the leaderboard"
     }
   ]
 }

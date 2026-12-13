@@ -2,6 +2,14 @@ Welcome to the team. You are the newest developer at CyberStars, the site where
 people learn to code. From today you work on the site itself, together with six
 teammates.
 
+```team
+
+```
+
+```message
+Maya: Hi, and welcome! Before you change anything, have a look at the project's history. It tells you who built what.
+```
+
 Many people change the same files every day. How does the team know who changed
 what? How do they get an old version back when something breaks? They use **Git**.
 
