@@ -1,8 +1,6 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
-import { useDevMode } from './useDevMode';
-
-const KEY = 'cyberstars.devMode';
+import { devTutorRoom, useDevMode } from './useDevMode';
 
 // A window as wide as asked, which can be narrowed or widened later
 function windowOf(wide: boolean) {
@@ -21,43 +19,27 @@ function windowOf(wide: boolean) {
   };
 }
 
-beforeEach(() => {
-  localStorage.clear();
-});
-
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
 describe('useDevMode', () => {
-  it('starts off, and turning it on lasts to the next visit', () => {
-    windowOf(true);
+  it('is on from a tablet up, off on a phone, and follows the window', () => {
+    const resize = windowOf(true);
     const { result } = renderHook(() => useDevMode());
-    expect(result.current).toMatchObject({ available: true, on: false });
-    act(() => result.current.toggle());
-    expect(result.current.on).toBe(true);
-    expect(localStorage.getItem(KEY)).toBe('on');
-    expect(renderHook(() => useDevMode()).result.current.on).toBe(true);
-  });
-
-  it('forgets it once turned off', () => {
-    windowOf(true);
-    localStorage.setItem(KEY, 'on');
-    const { result } = renderHook(() => useDevMode());
-    act(() => result.current.toggle());
-    expect(result.current.on).toBe(false);
-    expect(localStorage.getItem(KEY)).toBeNull();
-  });
-
-  it('is not there on a phone, even when left on, and comes back on a wider window', () => {
-    const resize = windowOf(false);
-    localStorage.setItem(KEY, 'on');
-    const { result } = renderHook(() => useDevMode());
-    expect(result.current).toMatchObject({ available: false, on: false });
-    resize(true);
-    expect(result.current).toMatchObject({ available: true, on: true });
+    expect(result.current).toBe(true);
     resize(false);
-    expect(result.current.on).toBe(false);
-    expect(localStorage.getItem(KEY)).toBe('on');
+    expect(result.current).toBe(false);
+    resize(true);
+    expect(result.current).toBe(true);
+  });
+});
+
+describe('devTutorRoom', () => {
+  it("leaves the tutor's panel and its history their room", () => {
+    expect(devTutorRoom(null)).toBe('right-0');
+    expect(devTutorRoom({ open: false, historyOpen: true })).toBe('right-0');
+    expect(devTutorRoom({ open: true, historyOpen: false })).toBe('right-[400px]');
+    expect(devTutorRoom({ open: true, historyOpen: true })).toBe('right-[400px] lg:right-[640px]');
   });
 });

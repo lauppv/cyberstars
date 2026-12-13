@@ -1,16 +1,7 @@
-import { useCallback, useState, useSyncExternalStore } from 'react';
+import { useSyncExternalStore } from 'react';
 
-const STORAGE_KEY = 'cyberstars.devMode';
-// A phone has no room for three panels, so dev mode exists from a tablet up
+// A phone has no room for three panels, so dev mode starts at a tablet
 const WIDE = '(min-width: 768px)';
-
-function storedDevMode(): boolean {
-  try {
-    return localStorage.getItem(STORAGE_KEY) === 'on';
-  } catch {
-    return false;
-  }
-}
 
 function watchWidth(onChange: () => void) {
   const query = window.matchMedia?.(WIDE);
@@ -20,26 +11,17 @@ function watchWidth(onChange: () => void) {
 
 const isWide = () => window.matchMedia?.(WIDE).matches ?? true;
 
-// Dev mode lays a lesson out over the whole window: the statement, the editor
-// and the output, nothing else. It stays on across lessons and visits until
-// the student turns it off, and only a wide enough window has it: on a
-// narrower one the button is gone and the lesson looks as usual, even when it
-// was left on.
-export function useDevMode(): { available: boolean; on: boolean; toggle: () => void } {
-  const [picked, setPicked] = useState(storedDevMode);
-  const available = useSyncExternalStore(watchWidth, isWide, () => false);
+// Dev mode lays a lesson or a project over the whole window: the statement,
+// the editor or the terminal, and the output, nothing else. It is the only
+// layout a window from 768px has; a narrower one keeps the topbar and shows
+// the panels as tabs.
+export function useDevMode(): boolean {
+  return useSyncExternalStore(watchWidth, isWide, () => false);
+}
 
-  const toggle = useCallback(() => {
-    setPicked((was) => {
-      try {
-        if (was) localStorage.removeItem(STORAGE_KEY);
-        else localStorage.setItem(STORAGE_KEY, 'on');
-      } catch {
-        // storage blocked: the choice lasts for this page
-      }
-      return !was;
-    });
-  }, []);
-
-  return { available, on: picked && available, toggle };
+// Dev mode's window leaves the tutor's panel its room on the right, as the
+// shell does with the sidebar closed; its history goes beside it from lg up
+export function devTutorRoom(tutor: { open: boolean; historyOpen: boolean } | null): string {
+  if (!tutor?.open) return 'right-0';
+  return tutor.historyOpen ? 'right-[400px] lg:right-[640px]' : 'right-[400px]';
 }

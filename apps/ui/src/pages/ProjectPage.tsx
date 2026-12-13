@@ -10,8 +10,10 @@ import {
 } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Check, ChevronDown, ChevronRight, RotateCcw, Save } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, LayoutPanelLeft, RotateCcw, Save } from 'lucide-react';
 import { Topbar } from '../components/layout/Topbar';
+import { useFloatingSidebar, useSidebar } from '../components/layout/AppShell';
+import { DevModeNav } from '../components/layout/DevModeNav';
 import { LessonHeading } from '../components/ui/LessonHeading';
 import { ProgressBar } from '../components/sets/ProgressBar';
 import { LoadError } from '../components/ui/LoadError';
@@ -34,6 +36,7 @@ import { useCodeExecution } from '../hooks/useCodeExecution';
 import { useGamification } from '../hooks/useGamification';
 import { AchievementToast } from '../components/gamification/AchievementToast';
 import { useResizeSplit } from '../hooks/useResizeSplit';
+import { devTutorRoom, useDevMode } from '../hooks/useDevMode';
 import { useTerminalSession } from '../hooks/useTerminalSession';
 import { hasDeviceCode, useProjectCode } from '../hooks/useProjectCode';
 import { courseLabel, courseMeta } from '../constants/courses';
@@ -339,6 +342,30 @@ function ProjectView({
     max: 80,
     containerRef: workspaceRef,
   });
+  // Dev mode, as on a lesson: the whole window from 768px up, the sidebar
+  // floating over it, and the lesson's own splits, kept on the device
+  const devMode = useDevMode();
+  useFloatingSidebar(devMode);
+  const sidebar = useSidebar();
+  const nav = devMode && sidebar ? <DevModeNav /> : null;
+  const devHSplit = useResizeSplit({
+    axis: 'x',
+    initial: 25,
+    min: 15,
+    max: 50,
+    containerRef: bandRef,
+    storageKey: 'cyberstars.devMode.lesson',
+  });
+  const devVSplit = useResizeSplit({
+    axis: 'y',
+    initial: 85,
+    min: 40,
+    max: 92,
+    containerRef: workspaceRef,
+    storageKey: 'cyberstars.devMode.code',
+  });
+  const hSplitShown = devMode ? devHSplit : hSplit;
+  const vSplitShown = devMode ? devVSplit : vSplit;
 
   useEffect(() => {
     let live = true;
@@ -434,18 +461,23 @@ function ProjectView({
   );
 
   return (
-    <div className="h-screen bg-transparent flex flex-col text-[var(--text)] overflow-hidden">
-      <Topbar
-        breadcrumb={{
-          course: t('projects.setTitle', { language: courseLabel(project.language, t) }),
-          lesson: title,
-          courseHref: `/projects/${project.language}`,
-        }}
-      />
+    <div
+      className={`${devMode ? `fixed inset-y-0 left-0 ${devTutorRoom(tutor)} z-[60] @container bg-[var(--page-bg)]` : 'h-screen bg-transparent'} flex flex-col text-[var(--text)] overflow-hidden`}
+    >
+      {!devMode && (
+        <Topbar
+          breadcrumb={{
+            course: t('projects.setTitle', { language: courseLabel(project.language, t) }),
+            lesson: title,
+            courseHref: `/projects/${project.language}`,
+          }}
+        />
+      )}
 
       <PanelTabs
-        className="@2xl:hidden bg-[var(--glass)]"
+        className={`@2xl:hidden bg-[var(--glass)] ${nav ? 'pl-2' : ''}`}
         fill
+        lead={nav}
         tabs={[
           { key: 'project' as const, label: t('projects.tabProject') },
           { key: 'workspace' as const, label: t('lesson.tabCode') },
@@ -454,12 +486,22 @@ function ProjectView({
         onSelect={setActiveTab}
       />
 
-      <div className="flex flex-1 overflow-hidden justify-center">
-        <div ref={bandRef} className="flex w-full @5xl:w-4/5 overflow-hidden">
+      <div className="flex flex-1 overflow-hidden">
+        <div ref={bandRef} className="flex w-full overflow-hidden">
           <div
-            style={{ '--split': `${hSplit.size}%` } as CSSProperties}
+            style={{ '--split': `${hSplitShown.size}%` } as CSSProperties}
             className={`${activeTab === 'project' ? 'flex' : 'hidden'} @2xl:flex w-full @2xl:w-[var(--split)] @2xl:flex-none min-w-0 flex-col bg-[var(--panel-bg)]`}
           >
+            {/* No topbar in dev mode: the sidebar's button heads the project */}
+            {nav && (
+              <PanelTabs
+                className="hidden @2xl:flex shrink-0 px-3"
+                tabs={[{ key: 'project' as const, label: t('projects.tabProject') }]}
+                active="project"
+                onSelect={() => {}}
+                lead={nav}
+              />
+            )}
             <div className="flex-1 min-h-0 overflow-y-auto">
               <div className="px-9 py-8">
                 <LessonHeading
@@ -525,8 +567,8 @@ function ProjectView({
           <ResizeHandle
             axis="x"
             className="hidden @2xl:block"
-            onPointerDown={hSplit.onPointerDown}
-            dragging={hSplit.dragging}
+            onPointerDown={hSplitShown.onPointerDown}
+            dragging={hSplitShown.dragging}
           />
 
           <div
@@ -556,14 +598,31 @@ function ProjectView({
                     />
                     {meta.langLabel}
                   </div>
-                  <CodeActions
-                    signedIn={!!user}
-                    saved={projectCode.saved}
-                    saveError={projectCode.saveError}
-                    onAskTutor={askTutor}
-                    onSave={projectCode.save}
-                    onReset={() => projectCode.change('')}
-                  />
+                  <div className="flex items-center gap-2">
+                    {devMode && (
+                      <button
+                        type="button"
+                        data-track="dev-mode-reset"
+                        onClick={() => {
+                          devHSplit.reset();
+                          devVSplit.reset();
+                        }}
+                        aria-label={t('lesson.devModeReset')}
+                        title={t('lesson.devModeReset')}
+                        className="w-8 h-8 flex items-center justify-center rounded-[var(--radius-sm)] text-[var(--text2)] hover:text-[var(--text)] hover:bg-[var(--surface)] transition cursor-pointer bg-transparent border border-[var(--border)]"
+                      >
+                        <LayoutPanelLeft size={14} aria-hidden="true" />
+                      </button>
+                    )}
+                    <CodeActions
+                      signedIn={!!user}
+                      saved={projectCode.saved}
+                      saveError={projectCode.saveError}
+                      onAskTutor={askTutor}
+                      onSave={projectCode.save}
+                      onReset={() => projectCode.change('')}
+                    />
+                  </div>
                 </div>
                 {projectCode.loadFailed && (
                   <div
@@ -583,7 +642,7 @@ function ProjectView({
                 <div ref={workspaceRef} className="flex-1 min-h-0 flex flex-col">
                   <div
                     className="shrink-0 overflow-auto bg-[rgba(13,17,23,0.3)] max-h-[60%] @2xl:max-h-none @2xl:h-[var(--vsplit)]"
-                    style={{ '--vsplit': `${vSplit.size}%` } as CSSProperties}
+                    style={{ '--vsplit': `${vSplitShown.size}%` } as CSSProperties}
                   >
                     <CodeEditor
                       value={code}
@@ -596,11 +655,17 @@ function ProjectView({
                   <ResizeHandle
                     axis="y"
                     className="hidden @2xl:block"
-                    onPointerDown={vSplit.onPointerDown}
-                    dragging={vSplit.dragging}
+                    onPointerDown={vSplitShown.onPointerDown}
+                    dragging={vSplitShown.dragging}
                   />
-                  <div className="flex-1 min-h-0 p-3 border-t border-[var(--border)] bg-[var(--glass)] flex flex-col">
-                    <div className="flex gap-2 mb-3 items-center flex-wrap">
+                  {/* In dev mode the output sits low, so Run and Run Tests stand
+                      one above the other beside it, as on a lesson */}
+                  <div
+                    className={`flex-1 min-h-0 p-3 border-t border-[var(--border)] bg-[var(--glass)] flex ${devMode ? 'flex-row gap-3' : 'flex-col'}`}
+                  >
+                    <div
+                      className={`flex gap-2 ${devMode ? 'flex-col items-stretch shrink-0 max-w-[160px]' : 'mb-3 items-center flex-wrap'}`}
+                    >
                       <RunButton onClick={run} isRunning={isRunning} onStop={stop} />
                       <button
                         onClick={runTests}
