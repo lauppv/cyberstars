@@ -1347,6 +1347,37 @@
       "failed": "Fișierele tale nu s-au putut păstra după această comandă. Comanda următoare încearcă din nou."
     }
   },
+  "gitRepo": {
+    "title": "Repository",
+    "show": "Arată repository-ul",
+    "hide": "Ascunde repository-ul",
+    "region": "Repository-ul",
+    "none": "Folderul ăsta nu e într-un repository Git.",
+    "unreadable": "Repository-ul n-a putut fi desenat de data asta.",
+    "noCommits": "Încă nu există niciun commit.",
+    "detached": "HEAD e detașat: arată spre un commit, nu spre un branch.",
+    "changed": "Modificate",
+    "staged": "În staging",
+    "stashes": "Stash-uri",
+    "nothing": "Nimic",
+    "remote": "{{name}}, remote-ul",
+    "remoteEmpty": "Remote-ul nu are încă niciun commit.",
+    "cut": {
+      "commits": "Sunt desenate doar cele mai noi {{count}} de commit-uri.",
+      "labels": "Se văd doar {{count}} de branch-uri și tag-uri.",
+      "files": "Se văd doar {{count}} de fișiere în fiecare loc.",
+      "remote": "E desenată doar o parte din remote."
+    },
+    "change": {
+      "added": "nou, adăugat",
+      "modified": "modificat",
+      "deleted": "șters",
+      "renamed": "redenumit",
+      "typechange": "și-a schimbat tipul",
+      "untracked": "nou, încă neadăugat",
+      "conflict": "în conflict"
+    }
+  },
   "gamification": {
     "firstSteps": "Primii pași în {{course}}",
     "firstStepsDesc": "Finalizează prima lecție de {{course}}",

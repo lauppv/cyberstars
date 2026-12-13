@@ -7,7 +7,11 @@ import {
   execTerminalCommand,
   destroyTerminalSession,
 } from '../services/terminalService';
-import { MAX_KEPT_FILES_BYTES, type TerminalExecResult } from '@cyberstars/shared/terminal';
+import {
+  MAX_KEPT_FILES_BYTES,
+  type GitRepoView,
+  type TerminalExecResult,
+} from '@cyberstars/shared/terminal';
 import { setRunWait, withRunWait } from './useRunWait';
 
 export interface TerminalLine {
@@ -34,6 +38,8 @@ export function useTerminalSession(
   const [lines, setLines] = useState<TerminalLine[]>([]);
   const [isReady, setIsReady] = useState(false);
   const [isExecuting, setIsExecuting] = useState(false);
+  // A Git lesson's repository, as the last answer drew it
+  const [repo, setRepo] = useState<GitRepoView | undefined>(undefined);
   const sessionRef = useRef<string | null>(null);
   const onCommandRunRef = useRef(onCommandRun);
   // The terminal's entry in the notice about a command waiting for a sandbox,
@@ -53,6 +59,7 @@ export function useTerminalSession(
       if (!courseKey || !lessonSlug) return;
       setIsReady(false);
       setLines([]);
+      setRepo(undefined);
       notKeptRef.current = undefined;
       try {
         const info =
@@ -62,6 +69,7 @@ export function useTerminalSession(
         setSessionId(info.sessionId);
         sessionRef.current = info.sessionId;
         setCwd(info.cwd);
+        setRepo(info.repo);
         if (info.intro) {
           setLines([{ type: 'system', text: info.intro }]);
         }
@@ -97,13 +105,17 @@ export function useTerminalSession(
       setIsExecuting(true);
       const snap = `student@sandbox:${cwd.replace('/home/student', '~')}$`;
       setLines((prev) => [...prev, { type: 'input', text: command, prompt: snap }]);
+      const session = sessionRef.current;
+      // An answer for a session left since (another lesson, Reset) is dropped,
+      // so it can't draw over the new one's terminal and repository
+      const left = () => session !== sessionRef.current;
       try {
-        const session = sessionRef.current;
         const result = await withRunWait(
           runner,
           (runId) => execTerminalCommand(session, command, runId),
           () => void executeRef.current(command),
         );
+        if (left()) return;
         if (result.output) {
           setLines((prev) => [...prev, { type: 'output', text: result.output }]);
         }
@@ -115,8 +127,10 @@ export function useTerminalSession(
         }
         notKeptRef.current = result.notKept;
         setCwd(result.cwd);
+        if (result.repo) setRepo(result.repo);
         onCommandRunRef.current?.();
       } catch (e: unknown) {
+        if (left()) return;
         setLines((prev) => [
           ...prev,
           {
@@ -124,8 +138,9 @@ export function useTerminalSession(
             text: e instanceof Error ? e.message : i18next.t('common.somethingWrong'),
           },
         ]);
+      } finally {
+        setIsExecuting(false);
       }
-      setIsExecuting(false);
     },
     [isExecuting, cwd, runner],
   );
@@ -151,5 +166,6 @@ export function useTerminalSession(
     isExecuting,
     execute,
     reset,
+    repo,
   };
 }
