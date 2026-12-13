@@ -7,6 +7,8 @@ import { StringIndexTable } from './StringIndexTable';
 import { remarkGreen } from './remarkGreen';
 import { parseVisual } from '../visual/parseVisual';
 import { parseGuess } from '../terminal/git/parseGuess';
+import { parseFilm } from '../terminal/git/parseFilm';
+import { parseMessages } from '../terminal/git/parseMessages';
 import type { Components } from 'react-markdown';
 import { CODE_LANGUAGES } from '@cyberstars/shared/constants';
 
@@ -31,6 +33,16 @@ const VisualPlayer = lazy(() =>
 // A Git lesson's guess (#702) and the commit graph it draws, the same way
 const GuessBlock = lazy(() =>
   import('../terminal/git/GuessBlock').then((m) => ({ default: m.GuessBlock })),
+);
+
+// And its films (```repo, ```places), the team's chat (```message) and the
+// team itself (```team)
+const GitFilm = lazy(() => import('../terminal/git/GitFilm').then((m) => ({ default: m.GitFilm })));
+const TeamChat = lazy(() =>
+  import('../terminal/git/TeamChat').then((m) => ({ default: m.TeamChat })),
+);
+const TeamCard = lazy(() =>
+  import('../terminal/git/TeamCard').then((m) => ({ default: m.TeamCard })),
 );
 
 const components: Components = {
@@ -99,6 +111,35 @@ const components: Components = {
         <Suspense fallback={<div className="my-4 panel rounded min-h-[300px]" />}>
           {/* Keyed by its source, so a pick never carries over to the next lesson's guess */}
           <GuessBlock key={String(children)} guess={guess.guess} />
+        </Suspense>
+      );
+    }
+
+    // A film or a chat the parser can't read falls through to a plain code block too
+    if (!isInline && (lang === 'repo' || lang === 'places')) {
+      const read = parseFilm(lang, String(children));
+      if ('film' in read) {
+        return (
+          <Suspense fallback={<div className="my-4 panel rounded min-h-[260px]" />}>
+            <GitFilm key={String(children)} film={read.film} />
+          </Suspense>
+        );
+      }
+    }
+    if (!isInline && lang === 'message') {
+      const read = parseMessages(String(children));
+      if ('messages' in read) {
+        return (
+          <Suspense fallback={<div className="my-4 min-h-[60px]" />}>
+            <TeamChat messages={read.messages} />
+          </Suspense>
+        );
+      }
+    }
+    if (!isInline && lang === 'team') {
+      return (
+        <Suspense fallback={<div className="my-4 panel rounded min-h-[200px]" />}>
+          <TeamCard />
         </Suspense>
       );
     }

@@ -1365,6 +1365,38 @@
     "headOn": "HEAD pe {{branch}}",
     "headDetached": "HEAD aici, detașat"
   },
+  "gitFilm": {
+    "repoTitle": "Istoricul, pas cu pas",
+    "placesTitle": "Cele trei locuri, pas cu pas",
+    "folder": "Folderul de lucru",
+    "staged": "Zona de staging",
+    "history": "Istoricul",
+    "empty": "nimic",
+    "previous": "Înapoi",
+    "next": "Înainte",
+    "step": "{{at}} / {{of}}"
+  },
+  "gitTeam": {
+    "title": "Echipa ta",
+    "chat": "Chatul echipei",
+    "you": "Tu",
+    "roles": {
+      "maya": "Șefa echipei",
+      "oliver": "Backend",
+      "camille": "Design",
+      "lukas": "Lansări și servere",
+      "sofia": "Lecții",
+      "diego": "Funcții noi"
+    },
+    "countries": {
+      "us": "Statele Unite",
+      "gb": "Regatul Unit",
+      "fr": "Franța",
+      "de": "Germania",
+      "it": "Italia",
+      "es": "Spania"
+    }
+  },
   "gitRepo": {
     "title": "Repository",
     "show": "Arată repository-ul",

@@ -1317,6 +1317,38 @@
     "headOn": "HEAD on {{branch}}",
     "headDetached": "HEAD here, detached"
   },
+  "gitFilm": {
+    "repoTitle": "The history, step by step",
+    "placesTitle": "The three places, step by step",
+    "folder": "Work folder",
+    "staged": "Staging area",
+    "history": "History",
+    "empty": "nothing",
+    "previous": "Previous",
+    "next": "Next",
+    "step": "{{at}} / {{of}}"
+  },
+  "gitTeam": {
+    "title": "Your team",
+    "chat": "The team's chat",
+    "you": "You",
+    "roles": {
+      "maya": "Team lead",
+      "oliver": "Backend",
+      "camille": "Design",
+      "lukas": "Releases and servers",
+      "sofia": "Lessons",
+      "diego": "New features"
+    },
+    "countries": {
+      "us": "United States",
+      "gb": "United Kingdom",
+      "fr": "France",
+      "de": "Germany",
+      "it": "Italy",
+      "es": "Spain"
+    }
+  },
   "gitRepo": {
     "title": "Repository",
     "show": "Show the repository",
