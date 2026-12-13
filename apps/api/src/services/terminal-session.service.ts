@@ -6,7 +6,9 @@ import {
   type TerminalSetup,
   type TerminalSessionInfo,
   type TerminalExecResult,
+  type GitRepoView,
 } from '@cyberstars/shared/terminal';
+import { GIT_COURSE_KEY } from '@cyberstars/shared/constants';
 import { findProject } from '@cyberstars/shared/projects';
 import { projectLang, type ProjectLang } from '@cyberstars/shared/projects-ro';
 import { PROJECTS_DIR } from '@cyberstars/content/paths';
@@ -16,6 +18,7 @@ import { inLine } from './run-waits.js';
 import { addGuestSandboxSource, makeRoomForGuest } from './guest-sandboxes.js';
 import { dockerExec, killLeftovers, SANDBOX_KEEPALIVE } from '@cyberstars-framework/sandbox/docker';
 import { sandbox, SANDBOX_LABEL } from './sandbox.js';
+import { readGitState } from './git-state.js';
 import * as projectsRepo from '../repositories/projects.repository.js';
 
 const IMAGE = 'cyberstars-linux-sandbox';
@@ -55,6 +58,8 @@ interface Session {
   keeperId?: number;
   // What makes it the session that keeps them (`keepers`)
   keepClaim?: object;
+  // A Git lesson's: every answer carries the repository's picture
+  git?: boolean;
 }
 
 const sessions = new Map<string, Session>();
@@ -160,7 +165,9 @@ export function createSession(
   guestIp?: string,
 ): Promise<TerminalSessionInfo> {
   return named(
-    startSession(loadSetup(courseKey, lessonSlug, lang), ownerKey, guestIp),
+    startSession(loadSetup(courseKey, lessonSlug, lang), ownerKey, guestIp, {
+      git: courseKey === GIT_COURSE_KEY,
+    }),
     `lesson ${courseKey}/${lessonSlug} (${lang ?? 'en'})`,
   );
 }
@@ -215,7 +222,13 @@ export async function createProjectSession(
     }
   }
   return named(
-    startSession(setup, ownerKey, guestIp, slug, keeper?.userId, kept, claim, shownIn),
+    startSession(setup, ownerKey, guestIp, {
+      project: slug,
+      keeperId: keeper?.userId,
+      kept,
+      keepClaim: claim,
+      projectLang: shownIn,
+    }),
     `project linux/${slug} (${shownIn})`,
   );
 }
@@ -226,17 +239,25 @@ interface KeptFiles {
   history: string[];
 }
 
+// A Linux project's session names the project and, for a signed-in student,
+// who keeps its files; a Git lesson's says so
+interface SessionKind {
+  project?: string;
+  keeperId?: number;
+  kept?: KeptFiles | null;
+  keepClaim?: object;
+  projectLang?: ProjectLang;
+  git?: boolean;
+}
+
 async function startSession(
   setup: TerminalSetup | null,
   ownerKey: string,
-  guestIp?: string,
-  project?: string,
-  keeperId?: number,
-  kept: KeptFiles | null = null,
-  keepClaim?: object,
-  projectLang?: ProjectLang,
+  guestIp: string | undefined,
+  { project, keeperId, kept = null, keepClaim, projectLang, git }: SessionKind,
 ): Promise<TerminalSessionInfo> {
   let cwd = kept?.cwd ?? setup?.cwd ?? '/home/student';
+  let repo: GitRepoView | undefined;
 
   const owned = [...sessions].filter(([, s]) => s.ownerKey === ownerKey);
   if (owned.length >= MAX_SESSIONS_PER_OWNER) void destroySession(owned[0][0]);
@@ -261,6 +282,7 @@ async function startSession(
     keep: [],
     keeperId,
     keepClaim,
+    git,
   };
   sessions.set(sessionId, session);
   executing.add(sessionId);
@@ -329,6 +351,7 @@ async function startSession(
     }
 
     await dockerExec(['exec', '-i', containerId, 'bash', '-c', 'cat > /tmp/.cwd'], 10_000, cwd);
+    if (git) repo = await readGitState(containerId, cwd);
   } catch (err) {
     void destroySession(sessionId);
     throw err;
@@ -338,7 +361,7 @@ async function startSession(
 
   startGC();
 
-  return { sessionId, cwd, intro: setup?.intro };
+  return { sessionId, cwd, intro: setup?.intro, ...(repo && { repo }) };
 }
 
 // How many of the session's commands `history` lists, the newest ones
@@ -480,6 +503,7 @@ export async function execCommand(
     let output: string;
     let newCwd = session.cwd;
     let packed: Packed;
+    let repo: GitRepoView | undefined;
     try {
       try {
         // The script goes in on stdin, not as an argument, so ps shows the
@@ -506,6 +530,9 @@ export async function execCommand(
       }
       // tar and gzip are sandbox work too, so they run while the slot is held
       packed = await packFiles(session);
+      // So is the read of a Git lesson's repository, in the folder the
+      // command left the student in
+      if (session.git) repo = await readGitState(session.containerId, newCwd);
     } finally {
       releaseSlot();
     }
@@ -514,7 +541,7 @@ export async function execCommand(
     session.lastOutput = output;
 
     const notKept = await keepFiles(session, packed);
-    return notKept ? { output, cwd: newCwd, notKept } : { output, cwd: newCwd };
+    return { output, cwd: newCwd, ...(notKept && { notKept }), ...(repo && { repo }) };
   } finally {
     executing.delete(sessionId);
   }

@@ -28,6 +28,16 @@ vi.mock('@cyberstars/shared/projects-ro', async (importOriginal) => {
   return actual;
 });
 
+// The Git course has no lessons yet (#703), so its key isn't a course's yet
+vi.mock('./paths.js', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('./paths.js')>();
+  return {
+    ...actual,
+    contentDir: (courseKey: string) =>
+      courseKey === 'git' ? '/lessons/git' : actual.contentDir(courseKey),
+  };
+});
+
 const mockRepo = vi.hoisted(() => ({
   findTerminal: vi.fn(),
   saveTerminal: vi.fn(),
@@ -349,6 +359,80 @@ git push -q origin main`,
     expect(amended.output.trim()).toBe('first');
     const empty = await execCommand(sessionId, 'touch b && git add b && git commit', 'user:1');
     expect(empty.output).toContain('Aborting commit due to empty commit message');
+  });
+});
+
+describe('a Git lesson’s repository', () => {
+  const gitSetup = {
+    cwd: '/home/student/app',
+    dirs: ['app'],
+    files: [{ path: 'app/notes.txt', content: 'v1\n' }],
+    commands: ['git init -q', 'git add notes.txt && git commit -qm "First notes"'],
+  };
+
+  itDocker('comes with the session’s start and every command, as they left it', async () => {
+    mockExistsSync.mockReturnValue(true);
+    mockReadFileSync.mockReturnValue(JSON.stringify(gitSetup));
+    const info = await createSession('git', 'test', 'user:1');
+    sessionsToClean.push(info.sessionId);
+    expect(info.repo).toMatchObject({
+      kind: 'repo',
+      head: { branch: 'main' },
+      commits: [{ subject: 'First notes', parents: [] }],
+      labels: [{ name: 'main', kind: 'branch' }],
+    });
+
+    const staged = await execCommand(
+      info.sessionId,
+      'echo v2 > notes.txt && git add notes.txt',
+      'user:1',
+    );
+    expect(staged.repo).toMatchObject({
+      staged: [{ path: 'notes.txt', change: 'modified' }],
+      changed: [],
+    });
+
+    const committed = await execCommand(
+      info.sessionId,
+      'git -c user.name=S -c user.email=s@x commit -qm "<b>v2</b>" && git switch -qc idea',
+      'user:1',
+    );
+    expect(committed.repo).toMatchObject({
+      head: { branch: 'idea' },
+      staged: [],
+      commits: [{ subject: '<b>v2</b>' }, { subject: 'First notes' }],
+    });
+
+    // Not a command of the student's: the judge's rules never see it
+    const history = await execCommand(info.sessionId, 'history', 'user:1');
+    expect(history.output).not.toContain('for-each-ref');
+
+    const away = await execCommand(info.sessionId, 'cd ..', 'user:1');
+    expect(away.repo).toEqual({ kind: 'none' });
+  });
+
+  itDocker('isn’t slowed by the student’s own git settings', async () => {
+    mockExistsSync.mockReturnValue(true);
+    mockReadFileSync.mockReturnValue(JSON.stringify(gitSetup));
+    const { sessionId } = await createSession('git', 'test', 'user:1');
+    sessionsToClean.push(sessionId);
+    const started = Date.now();
+    const result = await execCommand(
+      sessionId,
+      "git config core.fsmonitor 'sleep 30' && echo v2 > notes.txt",
+      'user:1',
+    );
+    expect(Date.now() - started).toBeLessThan(5000);
+    expect(result.repo).toMatchObject({ changed: [{ path: 'notes.txt', change: 'modified' }] });
+  });
+
+  itDocker('is not read on a Linux lesson', async () => {
+    mockExistsSync.mockReturnValue(true);
+    mockReadFileSync.mockReturnValue(JSON.stringify(gitSetup));
+    const info = await createSession('linux', 'test', 'user:1');
+    sessionsToClean.push(info.sessionId);
+    expect(info.repo).toBeUndefined();
+    expect((await execCommand(info.sessionId, 'git status', 'user:1')).repo).toBeUndefined();
   });
 });
 
