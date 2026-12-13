@@ -726,7 +726,7 @@ describe('the file panel', () => {
     },
   );
 
-  // The home folder is mounted noexec, so a script runs with `bash go.sh`
+  // Run by its path, so the save must have kept it executable
   itDocker('keeps the file’s mode', async () => {
     const { sessionId } = await start();
     const { files } = await execCommand(
@@ -735,7 +735,7 @@ describe('the file panel', () => {
       'user:1',
     );
     await saveSessionFile(sessionId, 'user:1', 'go.sh', 'echo b\n', versionOf(files, 'go.sh')!);
-    const ran = await execCommand(sessionId, 'bash go.sh && stat -c %a go.sh', 'user:1');
+    const ran = await execCommand(sessionId, './go.sh && stat -c %a go.sh', 'user:1');
     expect(ran.output).toBe('b\n755');
   });
 
