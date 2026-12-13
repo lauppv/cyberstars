@@ -2,16 +2,16 @@
 Camille: Am dat push la un footer mai mic cât lucrai tu. Îți poți aduce branch-ul la zi înainte să-l lansezi? O linie dreaptă, cum îi place Mayei.
 ```
 
-Cât ai construit tu feature-ul, echipa a dat în continuare push. Înainte să lansezi,
-branch-ul tău trebuie să pornească din cel mai nou `main`, ca să-ți testezi munca
-împreună cu a lor.
+Cât timp ai construit funcția, echipa a tot dat push. Înainte să lansezi, branch-ul tău
+trebuie să pornească din cel mai nou `main`, ca să-ți poți testa munca împreună cu a
+lor.
 
 Știi deja ambele jumătăți:
 
-- `git fetch` descarcă commit-urile noi ale echipei în `origin/main`;
-- `git rebase` îți mută branch-ul peste un commit mai nou.
+- `git fetch` descarcă noile commit-uri ale echipei în `origin/main`;
+- `git rebase` îți mută branch-ul deasupra unui commit mai nou.
 
-Poți face rebase direct peste `origin/main`, fără să te atingi de `main`-ul tău:
+Poți face rebase direct pe `origin/main`, fără să atingi deloc `main`-ul tău:
 
 ```bash
 git fetch
@@ -105,7 +105,8 @@ git rebase origin/main
 }
 ```
 
-Branch-ul tău nu e încă pe server, așa că rebase-ul e sigur.
+Branch-ul tău nu e încă pe server, așa că rebase-ul e sigur: nimeni altcineva nu are
+commit-urile astea.
 
 ---
 

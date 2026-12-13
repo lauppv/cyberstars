@@ -2,20 +2,19 @@
 Oliver: Am văzut streak.js, frumos! Înainte să dai push: un commit pentru contor, unul pentru pagina principală, te rog. Review-urile sunt mult mai ușoare așa.
 ```
 
-Ai scris feature-ul: un fișier nou, `streak.js`, care numără zilele, și două rânduri
-noi în `index.html` care arată numărul și încarcă scriptul. Acum salvează-l în
-commit-uri.
+Ai scris funcția: un fișier nou, `streak.js`, care numără zilele, și două rânduri noi în
+`index.html`, care arată numărul și încarcă scriptul. Acum salveaz-o în commit-uri.
 
-Un feature are de obicei mai multe commit-uri, fiecare un pas care are sens singur:
+O funcție înseamnă de obicei mai multe commit-uri, fiecare un pas care are sens singur:
 
 - fiecare commit face un singur lucru, iar mesajul lui spune ce;
-- după fiecare commit, proiectul merge.
+- fiecare commit lasă proiectul funcțional.
 
-Așa, cine face review citește feature-ul pas cu pas, iar dacă un pas are o problemă,
-poate fi anulat singur, cu revert.
+Așa cineva care verifică munca o poate citi pas cu pas, ca pe capitolele unei povești.
+Iar dacă un pas are o problemă, poate fi anulat singur, cu revert.
 
-Uită-te înainte de fiecare commit, cum ai învățat la început: `git status` pentru ce
-s-a schimbat, `git diff` pentru cum, `git diff --staged` pentru ce intră în commit.
+Uită-te înainte de fiecare commit, cum ai învățat chiar la început: `git status` pentru
+ce s-a schimbat, `git diff` pentru cum și `git diff --staged` pentru ce intră.
 
 ---
 

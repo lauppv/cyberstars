@@ -3,15 +3,17 @@ Oliver: Aprobat! Fă-i merge în main, cu un commit de merge numit Merge the dai
 Oliver: Camille a dat push pe main acum un minut, așa că pornește din cel mai nou. Și după aia fă curat cu branch-ul, peste tot.
 ```
 
-Ultimul pas dintr-o rundă de review, tot din părțile dinainte:
+Ultimul pas al unei runde de review, totul din părțile de dinainte:
 
 - treci pe `main` și adu-l la zi;
-- fă merge cu `--no-ff`, care face un commit de merge chiar și când Git ar putea doar
-  să mute `main`, și cu `-m` pentru mesajul lui;
-- dă push la `main`;
-- șterge branch-ul aici și pe server.
+- unește cu `--no-ff`, care face un commit de merge chiar și când Git ar putea doar să
+  împingă `main` înainte („ff” vine de la fast-forward), și `-m` pentru mesajul lui;
+- dă push lui `main`;
+- șterge branch-ul, aici și pe server.
 
-Pe GitHub, butonul verde Merge face primele patru dintre astea pe server.
+De ce un commit de merge aici? Ca quiz-ul să apară în istoric ca o singură bucată de
+muncă, cu toate commit-urile lui unite într-un punct. Pe GitHub, butonul verde Merge al
+unui pull request face pe server primii pași din lista asta.
 
 ---
 
