@@ -1,8 +1,13 @@
 {
-  "requires": [
+  "checks": [
     {
-      "kind": "command",
-      "name": "pwd"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "pwd",
+        "pattern": "^\\s*\\(?\\s*(\\S*/)?pwd(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
+      },
+      "expected": "/home/student/halvenor/app/releases/2026-11-28"
     }
   ]
 }

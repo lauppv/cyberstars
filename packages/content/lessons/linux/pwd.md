@@ -1,41 +1,42 @@
-Every time you use the terminal, you are inside a folder. Linux calls it a
-**directory**. This is your _current location_, also known as the
-**working directory**.
+Before you change or delete anything on a machine, you make sure where you are. A
+command run in the wrong folder does the right thing to the wrong files.
 
-Knowing where you are matters: commands like "list the files here" or "delete this
-file" act on your current directory.
-
-To find out where you are, use **pwd**. It stands for **print working directory**.
-
-```bash
-pwd
-```
-
-It prints the full path of the folder you are in, for example:
+Linux keeps all its files in one tree of folders. The tree starts at the **root**,
+written as a single `/`. Every folder has a full **path** from the root down to it,
+with a `/` between the folders:
 
 ```text
 /home/student
 ```
 
-This path is read like a road: it starts at `/` (the **root** of the whole system)
-and each `/` separates one folder from the next. So `/home/student` means:
+This path reads: in the root there is a folder `home`, and in it a folder `student`.
+`/home/student` is your **home folder**, where your own files live. The terminal also
+writes it as `~`.
 
-- `/`: the root
-- `home`: a folder inside root
-- `student`: a folder inside home (this is _your_ folder)
+At any moment the terminal stands in one folder, the **working folder**. Commands look
+for files there unless you say otherwise. **pwd** (print working directory) prints its
+full path:
 
-When you start the terminal you usually begin in your **home directory**, the place
-that belongs to you. For the user `student`, that home directory is `/home/student`.
+```bash
+pwd
+```
 
-`pwd` never changes anything. It only _reports_. It is completely safe to run as
-often as you like.
+```text
+/home/student/projects/blog
+```
+
+`pwd` takes no arguments and changes nothing, so you can type it whenever you are not
+sure where you are.
 
 ---
 
-## Mission: Locate Your Position
+## Mission: Where Did You Land?
 
-You have just arrived at the station and opened a fresh terminal. Before doing anything else, find out the full path of the folder you are standing in.
+The intern's account did not open in its home folder. It opened somewhere among
+Halvenor's own folders, and you don't know where.
+
+Before you touch anything, find out exactly where you are.
 
 **Expected result**
 
-The terminal shows a path that starts at the root `/` and ends with your own folder.
+The full path of the folder you are in is on the screen. It starts with `/`.

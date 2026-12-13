@@ -1,47 +1,48 @@
-Acum că știi unde te afli folosind `pwd`, următoarea întrebare este: **ce se
-găsește aici?**
+Pe o mașină pe care nu o cunoști, primul lucru pe care îl scrie oricine este o privire
+în jur. **ls** (list) arată ce conține un folder.
 
-Comanda **ls** (prescurtare de la **list**) îți arată fișierele și folderele din
-directorul tău curent.
+Fără argument, `ls` listează folderul în care te afli:
 
 ```bash
 ls
 ```
 
-Dacă folderul conține câteva elemente, ar putea afișa:
-
 ```text
-misiune.txt  rapoarte  unelte
+notes.txt
+photos
+report.pdf
 ```
 
-Fiecare nume este fie un **fișier** (precum `misiune.txt`), fie un **folder /
-director** (precum `rapoarte` și `unelte`). Cu simpla comandă `ls`, ele pot părea
-identice. Într-o lecție viitoare vei învăța cum să le deosebești dintr-o privire.
-
-Poți lista și conținutul unui folder fără a intra în el, dându-i numele lui `ls`:
+Dă-i un folder și îl listează pe acela, fără să te ducă acolo:
 
 ```bash
-ls rapoarte
+ls photos
 ```
 
 ```text
-ianuarie.log  februarie.log
+beach.jpg
+mountains.jpg
 ```
 
-Astfel arunci o privire înăuntrul lui `rapoarte` în timp ce rămâi pe loc.
+Poți numi mai multe foldere deodată: `ls photos videos` le listează pe fiecare sub
+numele lui.
 
-La fel ca `pwd`, `ls` doar _privește_. Nu modifică și nu șterge nimic. Îl poți
-rula oricând te simți pierdut.
+`ls` pune numele în ordine, literele mari înaintea celor mici. Aici terminalul afișează
+câte un nume pe linie; pe calculatorul tău, `ls` le pune unul lângă altul, pe coloane,
+dar numele sunt aceleași.
 
-Un obicei util: rulează `ls` ori de câte ori ajungi într-un director nou, ca să știi
-mereu cu ce lucrezi.
+Un nume cu un punct și o terminație, ca `notes.txt`, este de obicei un fișier; un nume
+fără așa ceva este adesea un folder. E doar un obicei, nu o regulă. Lecția următoare
+arată cum afli sigur.
 
 ---
 
-## Misiune: Inventar
+## Misiune: O primă privire
 
-Echipajul anterior a lăsat fișiere și foldere în directorul tău personal, iar unul dintre foldere păstrează jurnalele lor de raport. Înainte să-ți înceapă tura, află ce au lăsat în urmă și ce luni acoperă rapoartele lor. Rămâi tot timpul în directorul tău personal.
+Stai în folderul principal al Halvenor. Fără să ieși din el, vezi ce se află aici și ce
+conține folderul în care banca își ține logurile (jurnalele).
 
 **Rezultat așteptat**
 
-Poți numi tot ce se află în directorul tău personal și fiecare jurnal de raport, fără să fi plecat de acasă.
+Pe ecran sunt numele a ce conține acest folder, și la fel fișierele de log. Ești tot în
+același folder.

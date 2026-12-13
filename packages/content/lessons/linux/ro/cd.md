@@ -1,67 +1,42 @@
-Până acum doar ai _privit_ directoarele. Acum vei învăța să **te deplasezi între
-ele**.
-
-Comanda **cd** (**change directory**) te duce într-un alt folder. După `cd`,
-_directorul tău curent de lucru_ se schimbă, iar `pwd` o va confirma.
-
-### Intrarea într-un folder
-
-Dă-i lui `cd` numele unui folder care există în locul unde te afli:
+Aproape orice treabă începe cu mersul în folderul potrivit. **cd** (change directory)
+mută terminalul în alt folder, care devine folderul de lucru.
 
 ```bash
-cd rapoarte
+cd projects
 pwd
 ```
 
 ```text
-/home/student/rapoarte
+/home/student/projects
 ```
 
-Te-ai deplasat în jos, în `rapoarte`.
+Câteva locuri au nume scurte:
 
-### Întoarcerea în sus: `..`
+| Comandă         | Te duce                                    |
+| --------------- | ------------------------------------------ |
+| `cd ..`         | în folderul de deasupra celui în care ești |
+| `cd` sau `cd ~` | în folderul tău acasă                      |
+| `cd -`          | în folderul în care erai înainte           |
 
-Numele special `..` înseamnă **directorul părinte**, un nivel mai sus. Pentru a
-ieși din `rapoarte` și a te întoarce în `/home/student`:
+Poți coborî mai multe niveluri deodată cu o cale: `cd projects/blog/drafts`. Și poți
+urca și coborî dintr-o mișcare: `cd ../photos` urcă un nivel, apoi intră în `photos`.
 
-```bash
-cd ..
-pwd
-```
+Când `cd` reușește, nu afișează nimic. Când folderul nu există, îți spune:
 
 ```text
-/home/student
+bash: cd: fotos: No such file or directory
 ```
 
-### Scurtături utile
-
-| Comandă | Unde te duce                                                             |
-| ------- | ------------------------------------------------------------------------ |
-| `cd ~`  | directorul tău personal (`/home/student`)                                |
-| `cd /`  | rădăcina întregului sistem                                               |
-| `cd ..` | un director mai sus                                                      |
-| `cd`    | tot acasă (scrierea lui `cd` fără nimic este o scurtătură pentru `cd ~`) |
-
-### Căi
-
-Poți sări și peste mai multe niveluri deodată, dând o cale completă:
-
-```bash
-cd /home/student/rapoarte
-```
-
-O cale care începe cu `/` este **absolută**: funcționează indiferent unde te
-afli. O cale fără `/` la început (precum `rapoarte`) este **relativă**: se
-interpretează pornind de la locația ta curentă.
-
-Sfat: te-ai pierdut? `cd ~` te aduce mereu acasă, iar `pwd` îți spune mereu unde te afli.
+Un obicei bun pe o mașină pe care nu o cunoști: `ls` ca să vezi ce e acolo, `cd` în
+folderul dorit, apoi iar `ls`.
 
 ---
 
-## Misiune: Ajunge la Seiful de Scripturi
+## Misiune: Uneltele adminilor
 
-Un script de automatizare critic e păstrat undeva în folderul `unelte`, cu un folder sau două mai jos, și nimeni n-a notat unde. Mergi până acolo câte un folder pe rând, uitându-te în jur la fiecare oprire, și termină în folderul care ține scriptul.
+Adminii își țin uneltele într-un folder undeva sub `halvenor`. Găsește acel folder,
+câte un nivel pe rând, și stai în el.
 
 **Rezultat așteptat**
 
-Stai în folderul cu scriptul, iar listarea lui arată scriptul.
+Stai în folderul care conține uneltele adminilor.

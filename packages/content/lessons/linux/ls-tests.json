@@ -1,12 +1,28 @@
 {
-  "requires": [
+  "checks": [
     {
-      "kind": "command",
-      "name": "ls"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "ls",
+        "pattern": "^\\s*\\(?\\s*(\\S*/)?ls(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
+      },
+      "expected": "README.txt\napp\nbackups\ndata\nops",
+      "match": "ends"
     },
     {
-      "kind": "command",
-      "pattern": "ls\\b.*reports"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "ls",
+        "pattern": "^\\s*\\(?\\s*(\\S*/)?ls(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
+      },
+      "expected": "access.log\napp.log\nerror.log\nmail.log\npayments.log",
+      "match": "ends"
+    },
+    {
+      "kind": "cwd_is",
+      "path": "/home/student/halvenor"
     }
   ]
 }

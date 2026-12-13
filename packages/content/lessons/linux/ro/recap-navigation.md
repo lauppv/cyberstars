@@ -1,13 +1,26 @@
-E timpul să pui cap la cap primul capitol: să afli unde ești, să vezi ce e în jur și să te muți din folder în folder. Nimic din capitolul acesta nu schimbă și nu șterge vreun fișier, așa că explorează cât vrei.
+Un server pe care nu l-ai văzut niciodată și nimeni care să te ghideze. Tot ce îți
+trebuie ca să te descurci ai deja:
 
-De data asta nimeni nu-ți spune ce folder să deschizi. Te uiți, hotărăști, mergi.
+| Comandă                              | Face                                                                  |
+| ------------------------------------ | --------------------------------------------------------------------- |
+| `pwd`                                | afișează unde ești                                                    |
+| `ls`, `ls -a`, `ls -l`, `ls -t`      | listează un folder, și numele ascunse, cu detalii, cel mai nou primul |
+| `cd folder`, `cd ..`, `cd ~`, `cd -` | te mută în jos, în sus, acasă, înapoi                                 |
+| `tree -L 2`                          | desenează un folder pe două niveluri                                  |
+| `man`, `--help`                      | îți spun ce fac o comandă și opțiunile ei                             |
+
+Ține minte diferența dintre `/home/student/notes` (absolută: aceeași de oriunde) și
+`notes` sau `../notes` (relative: de unde stai).
 
 ---
 
-## Misiune: Seiful Ascuns
+## Misiune: Notițele lor
 
-Serviciul de informații al stației raportează un seif ascuns undeva în directorul `statie`. Seiful e un folder, iar o listare simplă nu-l arată. Caută prin structură folder cu folder și termină în interiorul seifului.
+Adminii Halvenor își țin notițele pe acest server. Se zice că le-au ascuns într-un
+folder al cărui nume începe cu un punct, undeva printre backup-urile băncii.
+
+Găsește acel folder și stai în el.
 
 **Rezultat așteptat**
 
-Stai în seif, iar listarea lui arată ce păstrează.
+Stai în folderul ascuns care conține notițele adminilor.

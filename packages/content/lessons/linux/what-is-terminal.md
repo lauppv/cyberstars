@@ -1,53 +1,54 @@
-A **terminal** is a text window where you talk to your computer by **typing
-commands** instead of clicking buttons.
+Most servers in the world have no screen and no mouse, and most of the web runs on
+Linux. People reach these machines through a **terminal**: a window where you type a
+command and the computer answers in text. A typed command can also be saved and run
+again tomorrow, or on a hundred machines at once. A click can't.
 
-You type a command, press Enter, and the computer runs it and shows you the
-result. The small symbol at the start of the line (often `$`) is called the
-**prompt**. It means the computer is ready and waiting for you.
+The line where you type is the **prompt**. You type a command, press Enter, and the
+answer appears under it. Then a new prompt waits for the next command.
 
-The first command we will learn is **echo**. It simply prints back whatever text you
-give it.
-
-```bash
-echo Hello
-```
-
-This displays:
-
-```text
-Hello
-```
-
-You can print any text you like:
+The first command is **echo**. It prints back the words you give it:
 
 ```bash
-echo Welcome to Linux
+echo Good morning
 ```
 
 ```text
-Welcome to Linux
+Good morning
 ```
 
-If your text needs to stay exactly as written (with spaces), you can wrap it in
-quotes:
+The words after the command are its **arguments**. `echo` prints them as they are,
+with one space between them. To keep several spaces, or signs the terminal reads in its
+own way, put the words in quotes:
 
 ```bash
-echo "Linux is fun"
+echo "Two   spaces   stay"
 ```
 
 ```text
-Linux is fun
+Two   spaces   stay
 ```
 
-Don't worry about memorising everything. The terminal is a place to experiment.
-Try a command, see what happens, try another.
+Upper and lower case letters are different for Linux: `echo` works, `Echo` and `ECHO`
+don't.
+
+### A word before you start
+
+In this course you play an intruder in the computer of a made-up company. In real life,
+getting into a computer without permission is against the law. People who test a
+company's security for a living do it with that company's written permission.
 
 ---
 
-## Mission: First Transmission
+## Mission: You Are In
 
-The station's communication array just came online and needs a signal test. Send the first message from this terminal: the terminal has to print back exactly `Mission control online`.
+Halvenor is a small online bank. Its ads say _Your money, safe with us_. A message
+reached you last week: Halvenor moves its clients' money where it shouldn't, and the
+account of an intern who left was never closed. You used that account, and the terminal
+on the right is now open on one of Halvenor's servers.
+
+First, make sure your commands reach the server: make it answer with the line
+`Halvenor, I am in.`
 
 **Expected result**
 
-The line `Mission control online` appears under your command, word for word.
+The line `Halvenor, I am in.` appears under your command, exactly as written here.

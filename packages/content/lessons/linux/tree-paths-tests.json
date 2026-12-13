@@ -2,21 +2,17 @@
   "checks": [
     {
       "kind": "cwd_is",
-      "path": "reports"
-    }
-  ],
-  "requires": [
-    {
-      "kind": "command",
-      "name": "tree"
+      "path": "/home/student/halvenor/data/exports"
     },
     {
-      "kind": "command",
-      "name": "cd"
-    },
-    {
-      "kind": "command",
-      "pattern": "ls\\b.*\\.\\./tools"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "ls",
+        "pattern": "^(?=.*\\.\\./)\\s*\\(?\\s*(\\S*/)?ls(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
+      },
+      "expected": "app.conf\ndb.conf\nmail.conf\npayments.conf",
+      "match": "ends"
     }
   ]
 }

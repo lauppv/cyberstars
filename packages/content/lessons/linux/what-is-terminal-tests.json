@@ -1,8 +1,13 @@
 {
-  "requires": [
+  "checks": [
     {
-      "kind": "command",
-      "pattern": "echo\\b.*Mission control online"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "echo",
+        "pattern": "^\\s*\\(?\\s*(\\S*/)?echo(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
+      },
+      "expected": "Halvenor, I am in."
     }
   ]
 }

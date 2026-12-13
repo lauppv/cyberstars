@@ -1,7 +1,14 @@
 {
-  "checks": [{ "kind": "cwd_is", "path": "tools/scripts" }],
+  "checks": [
+    {
+      "kind": "cwd_is",
+      "path": "/home/student/halvenor/ops/tools"
+    }
+  ],
   "requires": [
-    { "kind": "command", "name": "cd" },
-    { "kind": "command", "name": "ls" }
+    {
+      "kind": "command",
+      "name": "cd"
+    }
   ]
 }

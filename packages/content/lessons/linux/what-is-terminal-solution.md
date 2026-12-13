@@ -1,7 +1,3 @@
 ```bash
-echo Mission control online
-```
-
-```text
-Mission control online
+echo "Halvenor, I am in."
 ```

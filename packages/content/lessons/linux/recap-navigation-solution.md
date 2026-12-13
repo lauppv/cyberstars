@@ -1,14 +1,6 @@
 ```bash
-cd station
+cd halvenor/backups
+ls -a daily weekly old
+cd old/.notes
 ls
-cd archive
-ls -a
-cd .vault
-ls
-```
-
-```text
-archive  comms  engine  log.txt
-.  ..  .vault  old.txt
-codes.txt
 ```

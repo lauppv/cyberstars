@@ -1,13 +1,26 @@
-Time to put the first chapter together: finding out where you are, seeing what is around you and moving from folder to folder. Nothing in this chapter changes or deletes a file, so explore as much as you like.
+A server you have never seen, and nobody to show you around. Everything you need to
+find your way you already have:
 
-This time nobody tells you which folder to open. Look, decide, move.
+| Command                              | Does                                                         |
+| ------------------------------------ | ------------------------------------------------------------ |
+| `pwd`                                | prints where you are                                         |
+| `ls`, `ls -a`, `ls -l`, `ls -t`      | lists a folder, hidden names too, with details, newest first |
+| `cd folder`, `cd ..`, `cd ~`, `cd -` | moves you down, up, home, back                               |
+| `tree -L 2`                          | draws a folder two levels deep                               |
+| `man`, `--help`                      | tells you what a command and its options do                  |
+
+Remember the difference between `/home/student/notes` (absolute: the same from
+anywhere) and `notes` or `../notes` (relative: from where you stand).
 
 ---
 
-## Mission: The Hidden Vault
+## Mission: Their Notes
 
-Station intelligence reports a vault hidden somewhere inside the `station` directory. The vault is a folder, and a plain listing won't show it. Search the structure folder by folder and finish standing inside the vault.
+The admins of Halvenor keep their notes on this server. Word is they hid them in a
+folder whose name starts with a dot, somewhere among the bank's backups.
+
+Find that folder and stand in it.
 
 **Expected result**
 
-You stand in the vault, and listing it shows what it keeps.
+You stand in the hidden folder that holds the admins' notes.
