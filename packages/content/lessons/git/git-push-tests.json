@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git log -1 --format=%s main",
+      "expected": "Add the about page",
+      "label": "The server's main has your commit"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short origin/main",
+      "expected": "112055c",
+      "label": "origin/main knows it"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git push",
+      "pattern": "\\bgit\\s+push\\b"
+    }
+  ]
+}

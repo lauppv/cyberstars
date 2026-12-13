@@ -4400,6 +4400,34 @@ export const lessons = [
     sortOrder: 32,
     hasCodeFile: false,
   },
+  {
+    courseKey: 'git',
+    slug: 'git-clone',
+    title: "git clone: Get the Team's Project",
+    sortOrder: 33,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'git-remote',
+    title: 'git remote: Where Is the Server?',
+    sortOrder: 34,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'git-push',
+    title: 'git push: Share Your Work',
+    sortOrder: 35,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'push-new-branch',
+    title: 'Push a New Branch',
+    sortOrder: 36,
+    hasCodeFile: false,
+  },
 ];
 
 // A long course split into parts, by course key: each part's name and the
@@ -4969,6 +4997,11 @@ export const courseParts: Record<string, { key: string; title: string; lessons: 
         'git-tag',
         'recap-branches',
       ],
+    },
+    {
+      key: 'teamwork',
+      title: 'Working in a Team',
+      lessons: ['git-clone', 'git-remote', 'git-push', 'push-new-branch'],
     },
   ],
 };

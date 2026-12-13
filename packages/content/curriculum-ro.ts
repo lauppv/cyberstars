@@ -988,6 +988,10 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'log-graph': 'Vezi toate branch-urile deodată',
     'git-tag': 'git tag: dai nume unei versiuni',
     'recap-branches': 'Recapitulare: dark mode',
+    'git-clone': 'git clone: iei proiectul echipei',
+    'git-remote': 'git remote: unde e serverul?',
+    'git-push': 'git push: îți împarți munca',
+    'push-new-branch': 'Faci push la un branch nou',
   },
 };
 
@@ -1019,5 +1023,6 @@ export const partTitlesRo: Record<string, Record<string, string>> = {
     'first-repository': 'Primul tău repo',
     'broke-something': 'Am stricat ceva',
     branches: 'Branch-uri',
+    teamwork: 'Lucrul în echipă',
   },
 };
