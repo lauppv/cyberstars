@@ -4,7 +4,7 @@ Diego: And my toggle branch has the button that switches it on. Three commits, b
 Lukas: And once it's all in, clean up the branches and tag main as v1.1.
 ```
 
-The branch workflow in one table:
+You now know how a team works with branches. Here is the whole workflow in one table:
 
 | Command                           | What it does                            |
 | --------------------------------- | --------------------------------------- |
@@ -18,7 +18,7 @@ The branch workflow in one table:
 | `git log --graph --oneline --all` | draws every branch                      |
 | `git tag -a <name> -m "..."`      | names a release                         |
 
-The rhythm: a branch for each piece of work, commits on it, a merge when it's done,
+The rhythm: a branch for each piece of work, commits on it, a merge when it's done, and
 then delete the branch.
 
 ---

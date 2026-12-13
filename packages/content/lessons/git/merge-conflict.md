@@ -4,7 +4,7 @@ Diego: Wait, I changed the title too, on main! In capitals.
 Maya: We talked about it: Camille's title wins. Merge it, and keep CyberStars Academy.
 ```
 
-When both branches changed the **same lines**, Git can't know which version you
+What if both branches changed the **same lines**? Then Git can't know which version you
 want. It stops in the middle of the merge and tells you:
 
 ```text
@@ -13,11 +13,12 @@ CONFLICT (content): Merge conflict in index.html
 Automatic merge failed; fix conflicts and then commit the result.
 ```
 
-This is a **conflict**. Nothing is broken: Git is just asking you to decide.
+This is a **conflict**. Don't worry, nothing is broken. Git is simply asking you to
+decide, because it is your project, not Git's.
 
 ### Inside the file
 
-Git writes both versions into the file, between markers:
+Git writes both versions into the file, between marker lines:
 
 ```text
 <<<<<<< HEAD
@@ -27,28 +28,31 @@ Git writes both versions into the file, between markers:
 >>>>>>> greeting
 ```
 
-- between `<<<<<<< HEAD` and `=======` is your side, the branch you are on;
-- between `=======` and `>>>>>>> greeting` is the side you are merging in.
+- between `<<<<<<< HEAD` and `=======` is your side: the branch you are on;
+- between `=======` and `>>>>>>> greeting` is the side you are merging in, here the
+  branch `greeting`.
 
-Open the file, in the file panel or any editor, and make it what it should be: keep
-one side, the other, or a mix. Then remove the three marker lines. Nothing else
-in the file is touched.
+Open the file, in the file panel or any editor, and make it say what it should: keep
+one side, the other side, or a mix of both. Then remove the three marker lines. Nothing
+else in the file is touched. In the panel, a file in conflict shows a `U`, for
+"unmerged".
 
 ### Finishing the merge
 
 Tell Git the conflict is solved by staging the file, then commit. Git already has a
-message ready for the merge commit:
+message ready for the merge commit, and `--no-edit` keeps it:
 
 ```bash
 git add index.html
 git commit --no-edit
 ```
 
-`git status` lists a file in conflict under "Unmerged paths", so it's always clear
-what is left to do.
+`git status` lists every file still in conflict under "Unmerged paths", so it's always
+clear what is left to do.
 
-When you want one side whole, `git checkout --ours index.html` takes your branch's
-version of the file and `git checkout --theirs index.html` the other branch's.
+When you want one side whole, there is a shortcut: `git checkout --ours index.html`
+takes your branch's version of the file, and `git checkout --theirs index.html` the
+other branch's.
 
 ---
 

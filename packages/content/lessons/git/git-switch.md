@@ -2,7 +2,7 @@
 Diego: I put links in the footer, on my branch new-footer. Can you have a look before I merge it?
 ```
 
-To work on a branch, or just look at it, you **switch** to it:
+To work on a branch, or just to look at it, you **switch** to it:
 
 ```bash
 git switch search
@@ -12,11 +12,13 @@ git switch search
 Switched to branch 'search'
 ```
 
-HEAD moves to that branch, and Git changes the files in your folder to match its
-newest commit. A file the branch changed now looks the way the branch has it. Switch
-back, and it looks the way `main` has it.
+Two things happen. HEAD moves to that branch: in the panel, `HEAD →` jumps to the
+`search` label. And Git changes the files in your folder to match the branch's newest
+commit. A file the branch changed now looks the way the branch has it. Switch back, and
+it looks the way `main` has it again. It's like having one desk where Git swaps the
+papers for you.
 
-That is why Git asks you to commit or put away your changes before switching: they
+That is why Git asks you to commit, or put aside, your changes before switching: they
 could be overwritten. With a clean `git status`, switching is always safe.
 
 ```repo
@@ -85,9 +87,8 @@ could be overwritten. With a clean `git status`, switching is always safe.
 }
 ```
 
-You will also see `git checkout search` in older guides. It does the same, but
-`checkout` does many other things too. `git switch` does only this, so it is harder
-to get wrong.
+In older guides you'll see `git checkout search`. It does the same, but `checkout` does
+many other things too. `git switch` does only this, so it is harder to get wrong.
 
 ---
 

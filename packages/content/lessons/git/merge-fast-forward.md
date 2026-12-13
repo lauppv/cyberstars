@@ -2,18 +2,19 @@
 Sofia: My typo fix is on fix-typo, and Maya said it's good. Can you bring it into main?
 ```
 
-When the work on a branch is done, you bring it into another branch with **git
-merge**. You switch to the branch that receives the work, then merge the other one
-into it:
+When the work on a branch is done, you bring it into another branch with **git merge**.
+To merge means to join two things into one. First switch to the branch that receives
+the work, then merge the other branch into it:
 
 ```bash
 git switch main
 git merge search
 ```
 
-When `main` has not moved since the branch started, there is nothing to put
-together: the branch is simply `main` plus a few commits. So Git just moves the `main`
-label forward to the branch's newest commit. This is a **fast-forward**.
+Here is the easy case. If `main` hasn't moved since the branch started, there is
+nothing to join: the branch is simply `main` plus a few commits on top. So Git just
+moves the `main` label forward, up to the branch's newest commit. This is called a
+**fast-forward**, like the button that skips ahead in a video.
 
 ```text
 Updating 5314f7f..a1b2c3d
@@ -21,6 +22,8 @@ Fast-forward
  index.html | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 ```
+
+`Updating 5314f7f..a1b2c3d` says that `main` moved from the first commit to the second.
 
 ```guess
 {

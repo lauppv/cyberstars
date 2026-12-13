@@ -3,7 +3,8 @@ Camille: My new-colours branch clashes with Diego's work on main, in two files t
 Maya: Decided in the meeting: keep Diego's title, "CyberStars: Learn by Doing", but Camille's background colour, #101826. Can you merge it like that?
 ```
 
-A merge can clash in several files at once. Git stops and lists every one:
+A merge can have conflicts in several files at once. Git stops and lists every one of
+them:
 
 ```text
 CONFLICT (content): Merge conflict in index.html
@@ -11,15 +12,15 @@ CONFLICT (content): Merge conflict in style.css
 Automatic merge failed; fix conflicts and then commit the result.
 ```
 
-Each file is solved on its own, and the merge is committed only once all are. For each
-file, you can:
+You solve each file on its own, and you commit the merge only once all of them are
+solved. For each file, you can:
 
 - edit it in the file panel, keeping what you want and removing the markers;
-- or take one side whole: `git checkout --ours <file>` keeps the branch you are on,
+- or take one side whole: `git checkout --ours <file>` keeps the branch you are on, and
   `git checkout --theirs <file>` the branch coming in.
 
 Then `git add` each file. `git status` lists the ones still under "Unmerged paths", so
-you always know what is left. When none is, `git commit` finishes the merge.
+you always know what is left. When none is left, `git commit` finishes the merge.
 
 ---
 

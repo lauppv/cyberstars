@@ -3,7 +3,8 @@ Lukas: git branch shows six branches in your repo. Some were merged long ago. Ca
 ```
 
 After a while, a repository collects branches. Some are merged and only clutter the
-list; others still hold work. `git branch` takes two filters to tell them apart:
+list. Others still hold work nobody wants to lose. Instead of trying `-d` on each one,
+you can ask Git which is which:
 
 | Command                  | Lists the branches                             |
 | ------------------------ | ---------------------------------------------- |
@@ -19,11 +20,11 @@ git branch --no-merged
   search
 ```
 
-A merged branch is safe to delete with `-d`: its work is in `main`. That is also what
-`-d` checks before it deletes, and why it refuses a branch that isn't merged.
+A branch in the `--merged` list is safe to delete with `-d`: all its work is in `main`.
+That is exactly what `-d` checks before it deletes.
 
-`git branch -v` shows each branch with its newest commit too, handy to remember what a
-branch was for.
+`git branch -v` shows each branch with its newest commit too, handy when you forgot what
+a branch was for.
 
 ---
 
