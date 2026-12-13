@@ -1348,6 +1348,21 @@
       "failed": "Fișierele tale nu s-au putut păstra după această comandă. Comanda următoare încearcă din nou."
     }
   },
+  "gitGuess": {
+    "title": "Ghicește întâi",
+    "question": "Care imagine arată repository-ul după această comandă?",
+    "choice": "Imaginea {{letter}}",
+    "pick": "Alege o imagine, apoi rulează comanda în terminal.",
+    "picked": "Ai ales imaginea {{letter}}. Acum rulează comanda în terminal.",
+    "right": "Corect!",
+    "wrong": "Nu chiar: este imaginea {{letter}}.",
+    "unpicked": "Este imaginea {{letter}}.",
+    "newestFirst": "Commit-uri, de la cel mai nou:",
+    "after": "după {{parents}}",
+    "and": " și ",
+    "headOn": "HEAD pe {{branch}}",
+    "headDetached": "HEAD aici, detașat"
+  },
   "gitRepo": {
     "title": "Repository",
     "show": "Arată repository-ul",

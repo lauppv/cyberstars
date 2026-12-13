@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef, useEffect, useId } from 'react';
+import { useState, useCallback, useRef, useEffect, useId, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import i18next from 'i18next';
 import {
@@ -23,6 +23,8 @@ import { setRunWait, withRunWait } from './useRunWait';
 // How often typing in the file panel's editor tells the server the session is
 // in use: well inside the 15 minutes an idle session is kept
 const KEEP_ALIVE_MS = 60_000;
+
+const NO_RUNS: readonly string[] = [];
 
 export interface TerminalLine {
   type: 'input' | 'output' | 'system';
@@ -55,6 +57,14 @@ export function useTerminalSession(
   // A file panel's save on its way
   const [isSaving, setIsSaving] = useState(false);
   const savingRef = useRef(false);
+  // The commands run in this lesson, for its guesses (#702): kept across a
+  // Reset or another language, and none for another lesson
+  const runsKey = `${kind}:${courseKey}/${lessonSlug}`;
+  const [ran, setRan] = useState<{ key: string; commands: readonly string[] }>({
+    key: runsKey,
+    commands: NO_RUNS,
+  });
+  const runs = useMemo(() => (ran.key === runsKey ? ran.commands : NO_RUNS), [ran, runsKey]);
   // The server takes one command, read or save of a session at a time, so
   // they go in turn: a file opened while a command runs is read after it
   const turnRef = useRef<Promise<unknown>>(Promise.resolve());
@@ -157,6 +167,10 @@ export function useTerminalSession(
         setCwd(result.cwd);
         if (result.repo) setRepo(result.repo);
         if (result.files) setFiles(result.files);
+        setRan((prev) => ({
+          key: runsKey,
+          commands: [...(prev.key === runsKey ? prev.commands : NO_RUNS), command],
+        }));
         onCommandRunRef.current?.();
       } catch (e: unknown) {
         if (left()) return;
@@ -171,7 +185,7 @@ export function useTerminalSession(
         setIsExecuting(false);
       }
     },
-    [isExecuting, cwd, runner, noteNotKept, inTurn],
+    [isExecuting, cwd, runner, noteNotKept, inTurn, runsKey],
   );
   useEffect(() => {
     executeRef.current = execute;
@@ -248,6 +262,7 @@ export function useTerminalSession(
     execute,
     reset,
     repo,
+    runs,
     files,
     readFile,
     saveFile,

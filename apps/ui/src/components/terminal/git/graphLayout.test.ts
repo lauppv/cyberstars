@@ -1,6 +1,13 @@
 import { describe, it, expect } from 'vitest';
-import type { GitCommit } from '@cyberstars/shared/terminal';
-import { branchColour, commitOwners, layoutGraph } from './graphLayout';
+import type { GitCommit, GitLabel } from '@cyberstars/shared/terminal';
+import {
+  MORE_WIDTH,
+  branchColour,
+  chipWidthOf,
+  commitOwners,
+  fitting,
+  layoutGraph,
+} from './graphLayout';
 
 const c = (id: string, ...parents: string[]): GitCommit => ({ id, parents, subject: id });
 
@@ -107,5 +114,30 @@ describe('commitOwners', () => {
     expect(branchColour('main')).toBe(branchColour('main'));
     const owners = commitOwners([c('a')], [{ name: 'origin/main', kind: 'remote', commit: 'a' }]);
     expect(owners.get('a')).toBe('main');
+  });
+});
+
+describe("a picture's chips", () => {
+  const branch = (name: string): GitLabel => ({ name, kind: 'branch', commit: 'c1' });
+  const labels = [branch('main'), branch('feature'), branch('release')];
+  const all = labels.reduce((sum, l) => sum + chipWidthOf(l) + 4, 0);
+
+  it('are as wide as their names, up to a limit', () => {
+    expect(chipWidthOf(branch('feature'))).toBeGreaterThan(chipWidthOf(branch('main')));
+    expect(chipWidthOf({ ...branch('main'), kind: 'tag' })).toBeGreaterThan(
+      chipWidthOf(branch('main')),
+    );
+    expect(chipWidthOf(branch('x'.repeat(60)))).toBe(120);
+  });
+
+  it('all show when they fit', () => {
+    expect(fitting(labels, all, 4)).toEqual(labels);
+  });
+
+  it('leave room for the +N of the ones that do not', () => {
+    const two = chipWidthOf(labels[0]) + chipWidthOf(labels[1]) + 8;
+    expect(fitting(labels, all - 1, 4)).toEqual(labels.slice(0, 2));
+    expect(fitting(labels, two + MORE_WIDTH + 4, 4)).toEqual(labels.slice(0, 2));
+    expect(fitting(labels, MORE_WIDTH, 4)).toEqual([]);
   });
 });

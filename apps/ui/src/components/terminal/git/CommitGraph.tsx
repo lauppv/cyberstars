@@ -1,8 +1,17 @@
-import { useMemo } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Tag } from 'lucide-react';
 import type { GitCommit, GitLabel } from '@cyberstars/shared/terminal';
-import { branchColour, colourName, commitOwners, layoutGraph, type LanePoint } from './graphLayout';
+import {
+  MORE_WIDTH,
+  branchColour,
+  chipWidthOf,
+  colourName,
+  commitOwners,
+  fitting,
+  layoutGraph,
+  type LanePoint,
+} from './graphLayout';
 import { uniqueKeys } from './uniqueKey';
 
 // One repository's commits as dots joined by lines, newest on top, each with
@@ -18,18 +27,33 @@ interface Props {
   head?: { branch?: string; commit?: string };
   // The remote's smaller picture
   compact?: boolean;
+  // A guess's picture (#702), in a lesson's narrow column: a commit's
+  // subject on one line and its chips, each as wide as its name, on the next,
+  // without the short ids, which a drawn picture doesn't have
+  picture?: boolean;
 }
 
 // A row's labels past these many fold into a +N
 const SHOWN_LABELS = 3;
 
-export function CommitGraph({ commits, labels, head, compact }: Props) {
+export function CommitGraph({ commits, labels, head, compact, picture }: Props) {
   const { t } = useTranslation();
-  const row = compact ? 22 : 26;
+  const row = picture ? 40 : compact ? 22 : 26;
   const lane = compact ? 12 : 14;
   const chip = compact ? 64 : 80;
   const headChip = 52;
   const gap = 4;
+
+  // A picture's width, so its chips that don't fit fold into a +N
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [boxWidth, setBoxWidth] = useState(Infinity);
+  useLayoutEffect(() => {
+    const el = boxRef.current;
+    if (!picture || !el || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(([entry]) => setBoxWidth(entry.contentRect.width));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [picture]);
 
   const headBranch = head?.branch;
   const headCommit = head?.commit;
@@ -82,37 +106,45 @@ export function CommitGraph({ commits, labels, head, compact }: Props) {
         placed.push({ key: 'HEAD', commit, left, width: headChip, head: true });
         left += headChip + gap;
       }
-      const shown = own.length > SHOWN_LABELS ? own.slice(0, SHOWN_LABELS - 1) : own;
+      const shown = picture
+        ? fitting(own, boxWidth - graphWidth - 6 - left, gap)
+        : own.length > SHOWN_LABELS
+          ? own.slice(0, SHOWN_LABELS - 1)
+          : own;
       for (const label of shown) {
+        const width = picture ? chipWidthOf(label) : chip;
         placed.push({
           key: keyOf(`${label.kind}:${label.name}`),
           commit,
           left,
-          width: chip,
+          width,
           label,
         });
-        left += chip + gap;
+        left += width + gap;
       }
       if (shown.length < own.length) {
         placed.push({
           key: `more:${commit}`,
           commit,
           left,
-          width: 36,
+          width: MORE_WIDTH,
           more: own.slice(shown.length),
         });
-        left += 36 + gap;
+        left += MORE_WIDTH + gap;
       }
       widest = Math.max(widest, left);
     }
     return { placed, widest };
-  }, [labels, headCommit, headBranch, rowOf, chip]);
+  }, [labels, headCommit, headBranch, rowOf, chip, picture, boxWidth, graphWidth]);
 
-  const textLeft = graphWidth + 6 + chips.widest;
+  const textLeft = graphWidth + 6 + (picture ? 0 : chips.widest);
+  // A chip's top: in its row's middle, or a picture's second line
+  const chipTop = (r: number) => (picture ? r * row + row / 2 : r * row + (row - 18) / 2);
   const edgesKey = useMemo(() => hashOf(commits.map((c) => c.id).join()), [commits]);
 
   return (
     <div
+      ref={boxRef}
       className={`relative ${compact ? 'text-[11px]' : 'text-[12px]'}`}
       style={{ height: commits.length * row }}
     >
@@ -157,7 +189,7 @@ export function CommitGraph({ commits, labels, head, compact }: Props) {
       {chips.placed.map((c) => {
         const r = rowOf.get(c.commit)!;
         const style = {
-          transform: `translate(${graphWidth + 6 + c.left}px, ${r * row + (row - 18) / 2}px)`,
+          transform: `translate(${graphWidth + 6 + c.left}px, ${chipTop(r)}px)`,
           width: c.width,
         };
         if (c.head) {
@@ -214,9 +246,15 @@ export function CommitGraph({ commits, labels, head, compact }: Props) {
         <div
           key={commit.id}
           className="git-move git-new absolute top-0 right-0 flex items-center gap-2 whitespace-nowrap overflow-hidden"
-          style={{ left: textLeft, height: row, transform: `translateY(${i * row}px)` }}
+          style={{
+            left: textLeft,
+            height: picture ? row / 2 : row,
+            transform: `translateY(${i * row}px)`,
+          }}
         >
-          <span className="font-mono text-[var(--text3)] shrink-0">{commit.id.slice(0, 7)}</span>
+          {!picture && (
+            <span className="font-mono text-[var(--text3)] shrink-0">{commit.id.slice(0, 7)}</span>
+          )}
           <span className="truncate text-[var(--text)]" title={commit.subject}>
             {commit.subject}
           </span>

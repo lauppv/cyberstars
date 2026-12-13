@@ -6,6 +6,7 @@ import { CodeCell } from '../code/CodeCell';
 import { StringIndexTable } from './StringIndexTable';
 import { remarkGreen } from './remarkGreen';
 import { parseVisual } from '../visual/parseVisual';
+import { parseGuess } from '../terminal/git/parseGuess';
 import type { Components } from 'react-markdown';
 import { CODE_LANGUAGES } from '@cyberstars/shared/constants';
 
@@ -25,6 +26,11 @@ const PREVIEW_LANGS = ['html', 'css'];
 // The player is its own chunk, fetched only when a lesson has a visual
 const VisualPlayer = lazy(() =>
   import('../visual/VisualPlayer').then((m) => ({ default: m.VisualPlayer })),
+);
+
+// A Git lesson's guess (#702) and the commit graph it draws, the same way
+const GuessBlock = lazy(() =>
+  import('../terminal/git/GuessBlock').then((m) => ({ default: m.GuessBlock })),
 );
 
 const components: Components = {
@@ -82,6 +88,17 @@ const components: Components = {
       return (
         <Suspense fallback={<div className="my-4 panel rounded min-h-[170px]" />}>
           <VisualPlayer visual={visual} />
+        </Suspense>
+      );
+    }
+
+    // A guess the parser can't read falls through to a plain code block too
+    const guess = !isInline && lang === 'guess' ? parseGuess(String(children)) : null;
+    if (guess && 'guess' in guess) {
+      return (
+        <Suspense fallback={<div className="my-4 panel rounded min-h-[300px]" />}>
+          {/* Keyed by its source, so a pick never carries over to the next lesson's guess */}
+          <GuessBlock key={String(children)} guess={guess.guess} />
         </Suspense>
       );
     }
