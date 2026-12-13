@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Navigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Check } from 'lucide-react';
-import { INTERESTS, type Interest } from '@cyberstars/shared/interests';
+import { INTERESTS, isOpenInterest, type Interest } from '@cyberstars/shared/interests';
 import { useAuth } from '../context/AuthContext';
 import { TutorMark } from '../components/tutor/TutorMark';
 import { saveInterests } from '../services/profileService';
@@ -10,6 +10,7 @@ import { saveInterests } from '../services/profileService';
 // Asked once, right after the tour (CYB-69): what the student wants to learn.
 // The tutor picks its suggestions by the answer. TourGate keeps a new account
 // here until it answers, and the saved answer sends it on to the dashboard.
+// A closed course's interest waits until the course opens.
 export function InterestsPage() {
   const { t } = useTranslation();
   const { user, refreshUser } = useAuth();
@@ -48,7 +49,7 @@ export function InterestsPage() {
             <p className="m-0 text-[var(--text2)] leading-relaxed">{t('interests.intro')}</p>
           </div>
           <div className="flex flex-col gap-2 mb-6">
-            {INTERESTS.map((interest) => {
+            {INTERESTS.filter(isOpenInterest).map((interest) => {
               const on = picked.includes(interest);
               return (
                 <button
