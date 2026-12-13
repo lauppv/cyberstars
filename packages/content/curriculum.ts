@@ -4323,6 +4323,34 @@ export const lessons = [
     sortOrder: 21,
     hasCodeFile: false,
   },
+  {
+    courseKey: 'git',
+    slug: 'git-branch',
+    title: 'git branch: A Line of Its Own',
+    sortOrder: 22,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'git-switch',
+    title: 'git switch: Move Between Branches',
+    sortOrder: 23,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'switch-create',
+    title: 'Create and Switch at Once',
+    sortOrder: 24,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'merge-fast-forward',
+    title: 'git merge: Fast-Forward',
+    sortOrder: 25,
+    hasCodeFile: false,
+  },
 ];
 
 // A long course split into parts, by course key: each part's name and the
@@ -4875,6 +4903,11 @@ export const courseParts: Record<string, { key: string; title: string; lessons: 
         'detached-head',
         'recap-broke-something',
       ],
+    },
+    {
+      key: 'branches',
+      title: 'Branches',
+      lessons: ['git-branch', 'git-switch', 'switch-create', 'merge-fast-forward'],
     },
   ],
 };

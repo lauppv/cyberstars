@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars symbolic-ref --short HEAD",
+      "expected": "contact-page",
+      "label": "You are on contact-page"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%s contact-page",
+      "expected": "Add the contact page",
+      "label": "Its newest commit is Add the contact page"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars ls-tree --name-only contact-page contact.html",
+      "expected": "contact.html",
+      "label": "contact.html is in it"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short main",
+      "expected": "5314f7f",
+      "label": "main did not move"
+    }
+  ]
+}

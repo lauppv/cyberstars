@@ -977,6 +977,10 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'reset-hard': 'O iei de la capăt',
     'detached-head': 'O vizită în trecut',
     'recap-broke-something': 'Recapitulare: bugul de vineri',
+    'git-branch': 'git branch: o linie separată',
+    'git-switch': 'git switch: treci de la un branch la altul',
+    'switch-create': 'Creezi și treci pe el dintr-odată',
+    'merge-fast-forward': 'git merge: fast-forward',
   },
 };
 
@@ -1007,5 +1011,6 @@ export const partTitlesRo: Record<string, Record<string, string>> = {
   git: {
     'first-repository': 'Primul tău repo',
     'broke-something': 'Am stricat ceva',
+    branches: 'Branch-uri',
   },
 };
