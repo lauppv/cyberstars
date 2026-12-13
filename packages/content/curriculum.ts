@@ -4231,6 +4231,34 @@ export const lessons = [
     sortOrder: 7,
     hasCodeFile: false,
   },
+  {
+    courseKey: 'git',
+    slug: 'git-diff',
+    title: 'git diff: What Did I Change?',
+    sortOrder: 8,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'git-diff-staged',
+    title: 'Check Before You Commit',
+    sortOrder: 9,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'git-show',
+    title: 'git show: Look Inside a Commit',
+    sortOrder: 10,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'recap-first-repository',
+    title: 'Recap: Your First Feature',
+    sortOrder: 11,
+    hasCodeFile: false,
+  },
 ];
 
 // A long course split into parts, by course key: each part's name and the
@@ -4762,6 +4790,10 @@ export const courseParts: Record<string, { key: string; title: string; lessons: 
         'git-add',
         'git-commit',
         'git-log',
+        'git-diff',
+        'git-diff-staged',
+        'git-show',
+        'recap-first-repository',
       ],
     },
   ],

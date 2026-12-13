@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -2 --format=%s",
+      "expected": "Fix a typo in the print lesson\nAdd the loops lesson",
+      "label": "The two newest commits have the messages Sofia asked for, in her order"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -2 --format=%an",
+      "expected": "You\nYou",
+      "label": "You made both"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD~1",
+      "expected": "lessons/loops.md",
+      "label": "The first one holds only the new lesson"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
+      "expected": "lessons/print.md",
+      "label": "The second one holds only the typo fix"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --name-only HEAD",
+      "expected": "",
+      "label": "Nothing is left uncommitted"
+    }
+  ]
+}

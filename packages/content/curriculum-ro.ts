@@ -963,6 +963,10 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'git-add': 'git add: alegi ce intră',
     'git-commit': 'git commit: salvezi o versiune',
     'git-log': 'git log: citești istoricul',
+    'git-diff': 'git diff: ce am schimbat?',
+    'git-diff-staged': 'Verifici înainte de commit',
+    'git-show': 'git show: te uiți într-un commit',
+    'recap-first-repository': 'Recapitulare: primul tău feature',
   },
 };
 
