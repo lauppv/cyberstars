@@ -1,19 +1,23 @@
 {
   "checks": [
     {
-      "kind": "files_equal",
-      "a": "mystery.dat",
-      "b": "identified/readme.txt"
-    }
-  ],
-  "requires": [
-    {
-      "kind": "command",
-      "pattern": "^(?=.*\\bwhich\\b)(?=.*\\bwc\\b)"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "file",
+        "pattern": "^\\s*\\(?\\s*(\\S*/)?file(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
+      },
+      "expected": "IMG_0412.jpg: ASCII text",
+      "match": "ends"
     },
     {
-      "kind": "command",
-      "pattern": "^(?=.*\\bfile\\b)(?=.*mystery\\.dat)"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "which",
+        "pattern": "^(?=.*shred)\\s*\\(?\\s*(\\S*/)?which(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
+      },
+      "expected": "/usr/bin/shred"
     }
   ]
 }

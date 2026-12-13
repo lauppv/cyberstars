@@ -1,23 +1,23 @@
 {
   "checks": [
     {
-      "kind": "files_equal",
-      "a": "station/comms/relay/distress.log",
-      "b": "rescue/signal.log"
-    }
-  ],
-  "requires": [
-    {
-      "kind": "command",
-      "pattern": "^(?=.*\\bfind\\b)(?=.*station)(?=.*distress\\.log)"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "find",
+        "pattern": "^(?=.*-i?name)\\s*\\(?\\s*(\\S*/)?find(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
+      },
+      "expected": "reports/q2/.cache/payments.kbak",
+      "match": "paths"
     },
     {
-      "kind": "command",
-      "pattern": "^(?=.*\\bgrep\\b)(?=.* -\\S*r)(?=.*SOS)(?=.*station)"
-    },
-    {
-      "kind": "command",
-      "pattern": "^(?=.*\\bwhich\\b)(?=.*\\bgrep\\b)"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "grep",
+        "pattern": "^(?=.*kbak)\\s*\\(?\\s*(\\S*/)?grep(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
+      },
+      "expected": "backup_key = HXK-8812-TRWZ-4410"
     }
   ]
 }

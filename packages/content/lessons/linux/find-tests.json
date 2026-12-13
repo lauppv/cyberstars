@@ -1,19 +1,14 @@
 {
   "checks": [
     {
-      "kind": "files_equal",
-      "a": "data/vault/secret.txt",
-      "b": "vault-copy/secret-backup.txt"
-    }
-  ],
-  "requires": [
-    {
-      "kind": "command",
-      "pattern": "^(?=.*\\bfind\\b)(?=.*-name)(?=.*secret\\.txt)"
-    },
-    {
-      "kind": "command",
-      "pattern": "^(?=.*\\bfind\\b)(?=.*-name)(?=.*\\*\\.txt)"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "find",
+        "pattern": "^(?=.*-i?name)\\s*\\(?\\s*(\\S*/)?find(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
+      },
+      "expected": "backups/old/2025/q3/lantern-plan-final.txt",
+      "match": "paths"
     }
   ]
 }

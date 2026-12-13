@@ -1,18 +1,33 @@
-Capitolul 4 a fost despre căutare: linii în fișiere, fișiere în foldere, programe în sistem.
+Căutarea, într-un singur tabel:
 
-O căutare după felul greșit de lucru nu găsește nimic, așa că înainte de fiecare pas întreabă-te ce cauți.
+| Comandă                                   | Găsește                                                                   |
+| ----------------------------------------- | ------------------------------------------------------------------------- |
+| `grep cuvânt fișier`                      | liniile care conțin un cuvânt                                             |
+| `grep -i`, `-c`, `-n`, `-v`, `-w`         | orice litere, un număr, numere de linie, celelalte linii, cuvinte întregi |
+| `grep -r cuvânt folder`                   | linii din toate fișierele de sub un folder, cu căile lor                  |
+| `grep -E 'model'`                         | linii care conțin text de o anumită formă                                 |
+| `find folder -name 'model'`               | fișiere după nume                                                         |
+| `find ... -type f -newermt ... -size ...` | fișiere după fel, dată, mărime                                            |
+| `find ... -exec cmd {} \;`                | face ceva cu fiecare fișier găsit                                         |
+| `file`, `which`                           | ce e de fapt un fișier, unde stă o comandă                                |
+
+O căutare duce adesea la următoarea: o linie numește un fișier, numele fișierului duce
+la folderul lui, fișierul conține răspunsul.
 
 ---
 
-## Misiune: Urmărirea Semnalului de Salvare
+## Misiune: Cheia de backup
 
-Un semnal de pericol slab vine de undeva din directorul `statie`. Comanda are nevoie să-l urmărești:
+Adminii au scos cheia de backup a plăților din configurație înainte de audit. Unul dintre
+fișierele lor spune în ce fel de fișier a ajuns; ca s-o găsești îți trebuie trei căutări,
+fiecare ducând la următoarea:
 
-1. Găsește fișierul numit `pericol.log`, oriunde ar sta în arborele `statie`.
-2. Găsește fiecare linie care pomenește `SOS` în orice fișier de sub `statie`, cu fișierul din care vine fiecare. Nu orice SOS e real: unul e un semnal vechi de test.
-3. Predă apelul real echipei de salvare: copiază jurnalul care ține SOS-ul real în `salvare/semnal.log`.
-4. Echipa de salvare vrea să ruleze aceeași căutare pe calculatorul ei: arată-le unde e instalat programul cu care ai căutat textul.
+1. Caută în folderele Halvenor ce au scris adminii despre cheia de backup (backup key).
+2. Găsește fișierul la care trimite.
+3. Arată linia cheii din el: o cheie de forma completă (`HXK-`, patru cifre, patru
+   litere mari, patru cifre).
 
 **Rezultat așteptat**
 
-Știi unde e `pericol.log` și care SOS e real, `salvare/semnal.log` e o copie a jurnalului cu apelul real, iar tu vezi calea programului de căutare.
+Calea fișierului care conține cheia e pe ecran, găsită după nume, și la fel linia cu
+cheia, singură.

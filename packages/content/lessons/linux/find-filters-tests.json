@@ -1,24 +1,14 @@
 {
   "checks": [
     {
-      "kind": "files_equal",
-      "a": "station/notes.txt",
-      "b": "txt-index/notes.txt"
-    },
-    {
-      "kind": "files_equal",
-      "a": "station/bay/manifest.txt",
-      "b": "txt-index/manifest.txt"
-    }
-  ],
-  "requires": [
-    {
-      "kind": "command",
-      "pattern": "^(?=.*\\bfind\\b)(?=.*station)(?=.*-type\\s+d)"
-    },
-    {
-      "kind": "command",
-      "pattern": "^(?=.*\\bfind\\b)(?=.*station)(?=.*-type\\s+f)(?=.*-name)"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "find",
+        "pattern": "^(?=.*-newer)\\s*\\(?\\s*(\\S*/)?find(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
+      },
+      "expected": "deploy/2026/release-07.txt\nreports/q4/report-11.txt\nops/tools/check-disk.sh\nbackups/old/2025/q4/list-03.txt",
+      "match": "paths"
     }
   ]
 }

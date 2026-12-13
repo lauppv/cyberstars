@@ -1,69 +1,44 @@
-Two small but handy commands round off your searching skills: **which** and **file**.
+A name can lie. A file called `photo.jpg` can hold text, and a command called `ls` could,
+in theory, be any program. Two commands tell you the truth.
 
-### Where does a command live? `which`
-
-When you type `ls`, Linux runs a program stored somewhere on disk. The which
-command tells you _exactly where_ that program is:
+**file** looks inside a file, not at its name, and says what it holds:
 
 ```bash
-which ls
+file report.pdf holiday.jpg notes
 ```
 
 ```text
-/bin/ls
+report.pdf:  PDF document, version 1.7
+holiday.jpg: JPEG image data, JFIF standard 1.01
+notes:       ASCII text
 ```
 
+**which** says where a command really lives: which program runs when you type its
+name.
+
 ```bash
-which grep
+which python3
 ```
 
 ```text
-/usr/bin/grep
+/usr/bin/python3
 ```
 
-This is useful when you want to know whether a command is installed at all: if
-`which` prints nothing, the command was not found.
-
-### What kind of file is this? `file`
-
-A file's name does not always tell you what is inside it. The file command
-inspects the content and reports the type:
-
-```bash
-file notes.txt
-```
-
-```text
-notes.txt: ASCII text
-```
-
-```bash
-file photo.png
-```
-
-```text
-photo.png: PNG image data
-```
-
-`file` looks at the actual bytes, so it is right even when the extension is missing or
-wrong.
-
-| Command | Question it answers                  |
-| ------- | ------------------------------------ |
-| `which` | "Where is this _program_ installed?" |
-| `file`  | "What _type_ of file is this?"       |
+Most programs live in `/usr/bin`. When `which` prints nothing, there is no such
+program here. `type ls` says more: whether a name is a program, a word bash knows
+itself, or a shortcut someone set up.
 
 ---
 
-## Mission: Unknown Data Probe
+## Mission: Not a Photo
 
-A routine scan found `mystery.dat` in your home directory. Nobody knows what it holds, and its name says nothing.
+`halvenor/data/photos` holds the pictures from the bank's office party. One of them is
+not a picture at all: someone hid text behind a photo's name. Find out which one.
 
-1. Before you trust the tools, find where the program that counts lines is installed.
-2. Find out what kind of data `mystery.dat` really holds, without opening it.
-3. If it turns out to be readable, read it.
-4. File it under a name that makes sense: a copy in a new `identified` folder as `readme.txt`.
+Then find where the program `shred`, which the admins' cleanup script calls, really
+lives.
 
 **Expected result**
 
-You see where the line counter lives, what kind of file `mystery.dat` is and its message, and `identified/readme.txt` is a copy of it.
+The file that holds text instead of a picture is named on the screen with what it
+really holds, and so is the full path of `shred`.

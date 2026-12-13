@@ -1,0 +1,13 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "grep",
+        "pattern": "^(?=.*dump\\.txt)\\s*\\(?\\s*(\\S*/)?grep(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
+      },
+      "expected": "row 28: transfer key HXK-4680-XKWP-4095 ok\nrow 83: transfer key HXK-1416-PULM-9419 ok\nrow 159: transfer key HXK-3063-WMYP-2114 ok\nrow 404: transfer key HXK-3702-GFGL-3196 ok\nrow 409: transfer key HXK-1372-VNRV-9543 ok\nrow 433: transfer key HXK-7608-PNKK-2488 ok\nrow 530: transfer key HXK-3809-EQWH-1049 ok\nrow 654: transfer key HXK-7148-LEFN-5651 ok\nrow 668: transfer key HXK-4246-QECS-7896 ok\nrow 675: transfer key HXK-8643-QRTD-1406 ok\nrow 746: transfer key HXK-8143-ECXA-9633 ok"
+    }
+  ]
+}

@@ -1,58 +1,39 @@
-`grep` searches _inside_ files for text. But sometimes you are looking for the **file
-itself**: "where did I put that file called `report.txt`?". That is what **find**
-does.
+A file whose name you half remember, somewhere on the disk. `grep` searches inside
+files; **find** searches for the files themselves.
 
-`find` walks through a directory tree and lists files that match what you describe.
-
-The basic form is: `find WHERE-TO-LOOK CONDITIONS`.
-
-### Find by name: `-name`
-
-The most common condition is `-name`, to match files by their name:
+`find` takes where to start, then what to look for. `-name` matches the file's name,
+with the same wildcards as the shell:
 
 ```bash
-find . -name report.txt
+find projects -name '*.html'
 ```
 
 ```text
-./docs/report.txt
-./archive/old/report.txt
+projects/blog/index.html
+projects/shop/cart.html
+projects/shop/old/cart.html
 ```
 
-`.` means "start from here". `find` searches that folder **and every sub-folder
-inside it**, and prints the path of every match.
+It goes through every folder under the start, at any depth, and prints each path it
+finds. `.` as the start means "here".
 
-### Wildcards
+Some details:
 
-The `*` symbol matches "any characters". Wrap the pattern in quotes so the shell does
-not expand it first:
-
-```bash
-find . -name "*.log"
-```
-
-This finds every file ending in `.log`, anywhere in the tree.
-
-### Where to search
-
-You can point `find` at any folder, not just `.`:
-
-```bash
-find logs -name "error.txt"
-```
-
-`find` is your tool for "I know the name, not the location".
+- Put the pattern in quotes, so the shell passes `*.html` to `find` instead of
+  replacing it with the names in the folder you stand in.
+- `-iname` ignores capital and small letters.
+- `-type f` keeps only files, `-type d` only folders.
+- Folders it may not enter print `Permission denied`; a later lesson shows how to hide
+  that noise.
 
 ---
 
-## Mission: Locate and Secure the Classified File
+## Mission: The Plan
 
-Intelligence reports that a classified document called `secret.txt` is stored somewhere under your home directory, but nobody remembers where.
-
-1. Find where it is, searching by its name.
-2. While you are at it, list every `.txt` file in the tree with one search.
-3. Secure the classified file: copy it into a new `vault-copy` folder as `secret-backup.txt`.
+A note says Owen Pryce saved the whole plan of the scheme in a file whose name starts
+with `lantern-plan`. Somewhere in Halvenor's folders, among two hundred files. Find
+its path.
 
 **Expected result**
 
-You know the path of `secret.txt`, you see every `.txt` file, and `vault-copy/secret-backup.txt` reads like the classified file.
+The path of the one file whose name starts with `lantern-plan` is on the screen.

@@ -1,66 +1,46 @@
-Comanda `grep` simplă este utilă, dar câteva opțiuni o fac mult mai inteligentă.
+Adesea nu vrei liniile în sine, ci ceva despre ele: câte sunt, pe ce linie stau sau toate
+liniile în afară de acestea. Câteva opțiuni răspund la asta.
 
-### Ignoră majusculele/minusculele: `grep -i`
-
-În mod implicit, `grep` ține cont de majuscule: `Error` și `error` sunt diferite.
-Opțiunea `-i` face căutarea **insensibilă la majuscule/minuscule**:
-
-```bash
-grep -i error sistem.log
-```
-
-Astfel se potrivesc `error`, `Error`, `ERROR` și orice combinație.
-
-### Numără potrivirile: `grep -c`
-
-Opțiunea `-c` afișează doar numărul de linii care se potrivesc, nu și liniile în
-sine:
+| Opțiune | Face                                                                                  |
+| ------- | ------------------------------------------------------------------------------------- |
+| `-i`    | nu ține cont de literele mari și mici: `error`, `Error` și `ERROR` se potrivesc toate |
+| `-c`    | afișează doar câte linii se potrivesc                                                 |
+| `-n`    | pune numărul fiecărei linii în fața ei                                                |
+| `-v`    | întoarce căutarea: liniile care **nu** se potrivesc                                   |
+| `-w`    | doar cuvinte întregi: `port` nu mai găsește `report`                                  |
 
 ```bash
-grep -c warning sistem.log
+grep -c error server.log
 ```
 
 ```text
-3
+14
 ```
 
-### Inversează potrivirea: `grep -v`
-
-Opțiunea `-v` inversează căutarea: afișează liniile care **NU** conțin cuvântul:
-
 ```bash
-grep -v info sistem.log
-```
-
-Astfel se ascund toate liniile cu `info` și se afișează tot restul.
-
-### Afișează numerele liniilor: `grep -n`
-
-Opțiunea `-n` pune numărul liniei în fața fiecărei potriviri:
-
-```bash
-grep -n error sistem.log
+grep -n "disk full" server.log
 ```
 
 ```text
-5:error: sensor 3 offline
+212:10:02 error disk full
 ```
 
-Opțiunile se pot combina, la fel ca la `ls`: `grep -in error sistem.log` este
-insensibilă la majuscule _și_ numerotată.
+Opțiunile se combină ca oricare altele: `grep -ic error server.log` numără liniile care
+se potrivesc, oricum ar fi scrise literele.
 
 ---
 
-## Misiune: Rezumatul de Final de Tură
+## Misiune: Cine a bătut la ușă
 
-Înainte să predai tura echipei de noapte, rezumă `sistem.log` în trei căutări:
+Logul de autentificare al Halvenor, `auth.log`, are 1.200 de linii. Răspunde cu el la
+două întrebări:
 
-1. Câte linii de rutină `info` s-au înregistrat? Doar numărul, nu liniile.
-2. Tot ce nu e un `warning`, ca echipa de noapte să vadă restul dintr-o privire.
-3. Liniile `warning`, fiecare cu poziția ei în fișier, ca echipa să sară direct la ele.
-
-Apoi păstrează o copie a jurnalului pentru tura următoare ca `predare/brief-noapte.log`.
+1. Câte linii raportează o autentificare eșuată (failed)? Logul o scrie în mai multe
+   feluri: cu litere mari, fără, la începutul unui cuvânt sau la mijloc.
+2. Pe ce linii apare șefa IT, utilizatoarea `mkessler`? Arată acele linii cu numerele
+   lor.
 
 **Rezultat așteptat**
 
-Vezi un singur număr, apoi liniile fără avertismente, apoi avertismentele cu numerele lor de linie, iar copia așteaptă în `predare`.
+Numărul liniilor cu autentificări eșuate e pe ecran, un număr singur, și la fel liniile
+lui `mkessler`, fiecare cu numărul ei de linie în față.

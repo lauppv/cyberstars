@@ -1,58 +1,34 @@
-`find -name` matches by name. But `find` can filter by other properties too, most
-usefully by type and size.
+Which files changed last night? Which ones are big? Which of these names are folders?
+`find` can filter on much more than the name, and the filters add up.
 
-### Filter by type: `-type`
+| Filter                    | Keeps                                               |
+| ------------------------- | --------------------------------------------------- |
+| `-type f`, `-type d`      | files, folders                                      |
+| `-size +1M`, `-size -10k` | bigger than 1 MB, smaller than 10 KB                |
+| `-mtime -2`               | changed in the last two days                        |
+| `-newermt '2026-03-01'`   | changed after that date and time                    |
+| `! -newermt '2026-03-02'` | `!` turns a filter around: **not** changed after it |
 
-The `-type` option says whether you want files or directories:
-
-| Condition | Matches       |
-| --------- | ------------- |
-| `-type f` | regular files |
-| `-type d` | directories   |
-
-```bash
-find . -type d
-```
-
-That lists every folder under `.`. To find only files:
+Filters written one after another must all be true:
 
 ```bash
-find . -type f -name "*.log"
+find logs -type f -newermt '2026-03-01' ! -newermt '2026-03-02'
 ```
 
-This reads as: under `.`, find things that are files _and_ whose name ends in
-`.log`. Multiple conditions are simply listed one after another: `find` requires
-all of them to match.
+That keeps the files of `logs` changed on 1 March, from midnight to midnight. A time
+can follow the date: `'2026-03-01 18:00'`.
 
-### Filter by size: `-size`
-
-The `-size` option matches files by how big they are:
-
-| Example     | Matches                 |
-| ----------- | ----------------------- |
-| `-size +1k` | bigger than 1 kilobyte  |
-| `-size -1k` | smaller than 1 kilobyte |
-| `-size +1M` | bigger than 1 megabyte  |
-
-A `+` means "more than", a `-` means "less than". The letter is the unit (`k`, `M`,
-`G`).
-
-```bash
-find . -type f -size +1k
-```
-
-That finds every file larger than 1 KB.
+`ls -l` shows a file's time of last change, and `touch -d` can set one: that is how you
+check what a date filter will find.
 
 ---
 
-## Mission: Station Directory Scan
+## Mission: Last Friday Night
 
-The chief engineer is reorganising the `station` folder and needs an overview first:
-
-1. Every folder inside `station`, and nothing that is a file.
-2. Every text note in `station`, the files ending in `.txt`, wherever they sit.
-3. All those notes gathered in a new `txt-index` folder, each under its own name.
+The Friday job ran on the night of 27 November 2026, and something on this server
+changed with it. Stand in Halvenor's main folder and list every file changed on 27
+November, from midnight to midnight.
 
 **Expected result**
 
-You see the folder paths, then the paths of the text notes, and `txt-index` holds a copy of each note.
+The paths of exactly the files changed on 27 November 2026 are on the screen.

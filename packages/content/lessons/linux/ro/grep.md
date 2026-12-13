@@ -1,43 +1,39 @@
-Un fișier de log poate avea mii de linii. Rareori ai nevoie de toate. Ai nevoie
-doar de liniile care menționează un anumit cuvânt. Comanda **grep** ți le găsește.
-
-`grep` caută într-un fișier și afișează doar liniile care conțin textul căutat.
-
-Tiparul este: `grep CUVÂNT FIȘIER`.
+Un cuvânt într-un fișier de mii de linii: asta e căutarea pe care o scrie orice
+utilizator de Linux în fiecare zi. **grep** afișează doar liniile care conțin textul pe
+care îl ceri.
 
 ```bash
-grep error sistem.log
+grep error server.log
 ```
 
 ```text
-error: sensor 3 offline
-error: low coolant
+10:02 error disk full
+11:40 error mail server down
 ```
 
-Fiecare linie care conține `error` este afișată; toate celelalte sunt ascunse.
+Orice linie care conține `error` e afișată; toate celelalte sunt lăsate deoparte.
+Textul poate fi oriunde în linie, și în interiorul unui cuvânt mai lung: `grep port`
+găsește și `report`.
 
-### Căutarea unei expresii
-
-Dacă textul căutat conține spații, pune-l între ghilimele:
+Dacă textul are spații, pune-l între ghilimele:
 
 ```bash
-grep "low coolant" sistem.log
+grep "disk full" server.log
 ```
 
-### Când nu se potrivește nimic
+Când nicio linie nu îl conține, `grep` nu afișează nimic și promptul revine. Nu e o
+eroare: înseamnă „negăsit”.
 
-Dacă nicio linie nu se potrivește, `grep` pur și simplu nu afișează nimic și te
-întoarce la prompt. Nu este o eroare. Înseamnă „nu a fost găsit”.
-
-`grep` este unul dintre cele mai puternice instrumente de zi cu zi din Linux. „Unde
-este menționat acest cuvânt?” `grep` îți răspunde instant.
+`grep` face diferența între literele mari și cele mici: `grep Error` nu găsește `error`.
+Lecția următoare arată cum treci peste asta.
 
 ---
 
-## Misiune: Scanarea Avertismentelor
+## Misiune: Lăsate la vedere
 
-Comandantul stației vrea un raport rapid din jurnalul de evenimente al turei, `sistem.log`: fiecare linie care e un `warning` și, într-o a doua căutare, tot ce spune jurnalul despre senzori (`sensor`). Păstrează o copie a jurnalului pentru registru ca `scanare/tura.log`.
+Adminii scriu în loguri mai mult decât ar trebui. Logul aplicației Halvenor are 1.500 de
+linii: arată doar liniile care pomenesc o parolă (password).
 
 **Rezultat așteptat**
 
-Vezi doar liniile de avertisment, apoi doar liniile despre senzori, iar copia din `scanare` spune ce spune originalul.
+Pe ecran sunt doar liniile din logul aplicației care pomenesc `password`, toate.
