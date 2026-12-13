@@ -523,22 +523,20 @@ const START_TIME = (pid: string) => `sed 's/.*) //' /proc/${pid}/stat 2>/dev/nul
 // Like killLeftovers, but sparing the setup's programs: everything else of the
 // student's is stopped first, so nothing can fork while the rest is killed.
 // A program is known by its pid and start time, so a process of the student's
-// that got the pid of one they killed is stopped too.
+// that got the pid of one they killed is stopped too. Rejects when docker
+// fails or runs out of time, as something of the student's may still run.
 function killLeftoversBut(containerId: string, keep: string[]): Promise<void> {
   const others =
     `ps -o pid= -u student | while read -r p; do case " 1 $$ " in *" $p "*) continue ;; esac; ` +
     `case " ${keep.join(' ')} " in *" $p:$(${START_TIME('$p')}) "*) ;; *) echo "$p" ;; esac; done`;
   const script = `for i in 1 2 3; do kill -STOP $(${others}) 2>/dev/null; done; kill -9 $(${others}) 2>/dev/null; true`;
-  return dockerExec(['exec', containerId, 'sh', '-c', script], 5_000).then(
-    () => {},
-    () => {},
-  );
+  return dockerExec(['exec', containerId, 'sh', '-c', script], 5_000).then(() => {});
 }
 
 // What the student left running, the setup's programs spared
 function stopLeftovers(session: Session): Promise<void> {
   return session.keep.length
-    ? killLeftoversBut(session.containerId, session.keep)
+    ? killLeftoversBut(session.containerId, session.keep).catch(() => {})
     : killLeftovers(session.containerId);
 }
 
@@ -835,7 +833,8 @@ function langOf(session: Session): ProjectLang {
 // it as they do, so none of them starts while it reads the session and its
 // sandbox, and it never reads what one of them is still changing. What the
 // student left running is stopped first, the lesson's own programs spared,
-// so nothing of theirs runs beside the judge's probes.
+// so nothing of theirs runs beside the judge's probes. A stop that may not
+// have finished turns the check away, as the probes' secret relies on it.
 export async function judgeSession<T>(
   sessionId: string,
   ownerKey: string,
@@ -849,7 +848,11 @@ export async function judgeSession<T>(
   executing.add(sessionId);
   try {
     session.lastActivity = Date.now();
-    await stopLeftovers(session);
+    try {
+      await killLeftoversBut(session.containerId, session.keep);
+    } catch {
+      throw new AppError(500, 'Could not get the terminal ready for the check, please try again');
+    }
     return await judge(viewOf(session));
   } finally {
     executing.delete(sessionId);

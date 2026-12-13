@@ -133,12 +133,31 @@ describe('the judge’s turn with a session', () => {
 
   it('stops what the student left running before the judge looks', async () => {
     const { sessionId } = await createSession('linux', 'test', 'user:1');
-    killLeftovers.mockClear();
+    dockerExec.mockClear();
     const judge = vi.fn(async () => {
-      expect(killLeftovers).toHaveBeenCalledWith(expect.stringMatching(/^container-/));
+      const stops = dockerExec.mock.calls.filter(([args]) => args.join(' ').includes('kill -9'));
+      expect(stops).toHaveLength(1);
+      expect(stops[0][0][1]).toMatch(/^container-/);
     });
     await judgeSession(sessionId, 'user:1', judge);
     expect(judge).toHaveBeenCalledOnce();
+  });
+
+  it('turns the check away when the stop may not have finished', async () => {
+    const { sessionId } = await createSession('linux', 'test', 'user:1');
+    const answer = dockerExec.getMockImplementation()!;
+    dockerExec.mockImplementation(async (args: string[]) => {
+      if (args.join(' ').includes('kill -9')) throw new Error('timed out');
+      return answer(args);
+    });
+    const judge = vi.fn(async () => 'verdict');
+    await expect(judgeSession(sessionId, 'user:1', judge)).rejects.toMatchObject({
+      statusCode: 500,
+    });
+    expect(judge).not.toHaveBeenCalled();
+    // The session is free again for the next command or check
+    dockerExec.mockImplementation(answer);
+    expect(await judgeSession(sessionId, 'user:1', judge)).toBe('verdict');
   });
 
   it('spares the lesson’s own programs, as after a command', async () => {
