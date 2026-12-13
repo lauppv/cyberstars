@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "kind": "path_absent",
+      "path": "cyberstars/.git/MERGE_HEAD",
+      "label": "No merge is going on"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-list --merges --count main",
+      "expected": "1",
+      "label": "main has a merge commit"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%p main | wc -w",
+      "expected": "2",
+      "label": "It is the newest commit of main"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p HEAD:index.html | grep -c '<h1>CyberStars: Learn by Doing</h1>'",
+      "expected": "1",
+      "label": "index.html keeps Diego's title"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p HEAD:style.css | grep -c 'background: #101826;'",
+      "expected": "1",
+      "label": "style.css keeps Camille's background"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p HEAD:index.html | grep -cE '^(<<<<<<<|=======|>>>>>>>)'; git -C cyberstars cat-file -p HEAD:style.css | grep -cE '^(<<<<<<<|=======|>>>>>>>)'",
+      "expected": "0\n0",
+      "label": "No conflict marker is left"
+    }
+  ]
+}
