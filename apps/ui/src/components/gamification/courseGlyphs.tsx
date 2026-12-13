@@ -161,6 +161,12 @@ const PART_GLYPHS: Record<string, ReactNode> = {
       <circle cx="0" cy="12" r="4" />
     </>
   ),
+  history: (
+    <>
+      <circle cx="-4" cy="-4" r="10" />
+      <path d="M3.5 3.5 L14 14 M-9 -4 H1" />
+    </>
+  ),
   'broke-something': <path d="M-12 -6 H6 A9 9 0 0 1 6 12 H-6 M-6 -12 L-12 -6 L-6 0" />,
   branches: (
     <>
@@ -174,6 +180,18 @@ const PART_GLYPHS: Record<string, ReactNode> = {
       <circle cx="0" cy="0" r="16" />
       <circle cx="0" cy="0" r="7" />
       <path d="M-11.3 -11.3 L-5 -5 M11.3 -11.3 L5 -5 M-11.3 11.3 L-5 5 M11.3 11.3 L5 5" />
+    </>
+  ),
+  setup: (
+    <>
+      <circle cx="0" cy="0" r="7" />
+      <path d="M0 -16 V-10 M0 10 V16 M-16 0 H-10 M10 0 H16 M-11.3 -11.3 L-7 -7 M7 7 L11.3 11.3 M-11.3 11.3 L-7 7 M7 -7 L11.3 -11.3" />
+    </>
+  ),
+  releases: (
+    <>
+      <path d="M-15 -12 H3 L15 0 L3 12 H-15 Z" />
+      <circle cx="-8" cy="0" r="2.5" />
     </>
   ),
   'final-project': <path d="M-10 17 V-16 H12 L6 -9 L12 -2 H-10" />,
