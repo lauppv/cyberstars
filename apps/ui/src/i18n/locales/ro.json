@@ -1667,7 +1667,8 @@
       "command_output": "{{path}} este cum cere misiunea",
       "command_output_plain": "Rezultatul este cel cerut de misiune",
       "cwd_is": "Ești în {{path}}",
-      "printed": "{{name}} a afișat ce cere misiunea"
+      "printed": "{{name}} a afișat ce cere misiunea",
+      "script": "Scriptul tău merge pe {{name}}"
     },
     "require": {
       "command": "Folosește comanda {{name}}"

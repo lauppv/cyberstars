@@ -3,12 +3,16 @@ import fs from 'fs';
 import path from 'path';
 import type { TerminalTestsSpec } from '@cyberstars/shared/terminal';
 
-const { mockDockerExec, mockGetSessionView } = vi.hoisted(() => ({
+const { mockDockerExec, mockGetSessionView, mockRunScripts } = vi.hoisted(() => ({
   mockDockerExec: vi.fn(),
   mockGetSessionView: vi.fn(),
+  mockRunScripts: vi.fn(),
 }));
 
 vi.mock('@cyberstars-framework/sandbox/docker', () => ({ dockerExec: mockDockerExec }));
+// A script check's runs in the sandbox (terminal-script.service.test.ts runs
+// them for real)
+vi.mock('./terminal-script.service.js', () => ({ runScripts: mockRunScripts }));
 // The judge's turn with a session, which the session service gives it: the
 // session a test hands over, none being "not found"
 vi.mock('./terminal-session.service.js', async () => {
@@ -33,6 +37,7 @@ const {
   ruleLabel,
   checkMessage,
   probedFile,
+  scriptCheckProblems,
 } = await import('./terminal-tests.service.js');
 const { contentDir } = await import('./paths.js');
 const { PROJECTS_DIR } = await import('@cyberstars/content/paths');
@@ -94,6 +99,7 @@ function lessonView(slug: string, over: Parameters<typeof view>[0] = {}, lang: '
 beforeEach(() => {
   mockDockerExec.mockReset();
   mockGetSessionView.mockReset();
+  mockRunScripts.mockReset();
 });
 
 describe('loadTerminalTestsSpec', () => {
@@ -723,6 +729,7 @@ describe('what a check shows', () => {
     const leaks: string[] = [];
     for (const { file, spec } of linuxSpecs()) {
       for (const check of spec.checks ?? []) {
+        if (check.kind === 'script') continue;
         const shown = Object.values(checkMessage(check).params ?? {});
         if (check.kind === 'command_output' && shown.some((v) => v === check.cmd)) {
           leaks.push(`${path.basename(file)}: ${check.cmd}`);
@@ -741,6 +748,163 @@ describe('what a check shows', () => {
       }
     }
     expect(leaks).toEqual([]);
+  });
+});
+
+describe('the script check', () => {
+  const slug = 'zz-script-fixture';
+  const file = path.join(contentDir('linux'), `${slug}-tests.json`);
+  afterAll(() => {
+    if (fs.existsSync(file)) fs.unlinkSync(file);
+  });
+
+  const cases = [
+    {
+      name: 'a folder with no keys in it',
+      files: [{ path: 'data/a.conf', content: 'port=80\n' }],
+      args: ['data'],
+      expected: '',
+    },
+    {
+      name: 'a folder with one key',
+      files: [{ path: 'data/b.conf', content: 'password=hunter2\n' }],
+      args: ['data'],
+      expected: 'data/b.conf',
+    },
+    { name: 'no folder given', expected: 'usage: find-keys.sh FOLDER', exit: 2 },
+  ];
+  const check = { kind: 'script' as const, path: 'tools/find-keys.sh', cases };
+
+  const run = async (runs: unknown[], spec: TerminalTestsSpec = { checks: [check] }) => {
+    fs.writeFileSync(file, JSON.stringify(spec));
+    mockRunScripts.mockResolvedValue([runs]);
+    mockGetSessionView.mockReturnValue(lessonView(slug));
+    return runTerminalTests('user:1', 'sid', 'linux', slug);
+  };
+
+  it('passes when every case printed its lines and ended as asked, judged on the server', async () => {
+    const res = await run([
+      { stdout: '', status: 0 },
+      { stdout: '  data/b.conf \n\n', status: 0 },
+      { stdout: 'usage: find-keys.sh FOLDER\n', status: 2 },
+    ]);
+    expect(res.status).toBe('passed');
+    expect(res.checks.map((c) => c.params?.name)).toEqual(cases.map((c) => c.name));
+    expect(mockRunScripts).toHaveBeenCalledWith(
+      expect.objectContaining({ containerId: 'container-abc' }),
+      [check],
+      expect.any(Number),
+    );
+  });
+
+  it('shows a line per case with its name alone', async () => {
+    const res = await run([null, null, null]);
+    expect(res.status).toBe('failed');
+    expect(res.checks).toEqual(
+      cases.map((c) => ({
+        passed: false,
+        messageKey: 'terminalTests.check.script',
+        params: { name: c.name },
+      })),
+    );
+  });
+
+  it('fails a case on other lines, another exit status, or no answer', async () => {
+    const res = await run([
+      { stdout: 'data/a.conf', status: 0 },
+      { stdout: 'data/b.conf', status: 1 },
+      null,
+    ]);
+    expect(res.checks.map((c) => c.passed)).toEqual([false, false, false]);
+  });
+
+  it('never takes a verdict from what the script printed', async () => {
+    const res = await run([
+      { stdout: 'PASSED\nall tests passed', status: 0 },
+      { stdout: 'data/b.conf', status: 0 },
+      { stdout: 'usage: find-keys.sh FOLDER', status: 2 },
+    ]);
+    expect(res.checks.map((c) => c.passed)).toEqual([false, true, true]);
+  });
+
+  it('runs the scripts after the state probes, with what is left of the check’s time', async () => {
+    const order: string[] = [];
+    mockDockerExec.mockImplementation(async (_a: string[], _t: number, script: string) => {
+      order.push('probes');
+      const secret = script.match(/'([0-9a-f]{32}) \d+ /)![1];
+      return `${secret} 0 P`;
+    });
+    mockRunScripts.mockImplementation(async () => {
+      order.push('scripts');
+      return [[{ stdout: '', status: 0 }]];
+    });
+    fs.writeFileSync(
+      file,
+      JSON.stringify({
+        checks: [
+          { kind: 'file_exists', path: 'tools/find-keys.sh' },
+          { ...check, cases: [cases[0]] },
+        ],
+      }),
+    );
+    mockGetSessionView.mockReturnValue(lessonView(slug));
+    const res = await runTerminalTests('user:1', 'sid', 'linux', slug);
+    expect(order).toEqual(['probes', 'scripts']);
+    expect(res.status).toBe('passed');
+    const budget = mockRunScripts.mock.calls[0][2] as number;
+    expect(budget).toBeGreaterThan(11_000);
+    expect(budget).toBeLessThanOrEqual(12_000);
+  });
+
+  it('refuses a broken script check before running anything', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    await expect(run([], { checks: [{ ...check, path: '../../etc/passwd' }] })).rejects.toThrow(
+      'Could not check your work',
+    );
+    expect(mockRunScripts).not.toHaveBeenCalled();
+  });
+
+  it('finds what is wrong with a script check', () => {
+    expect(scriptCheckProblems(check)).toEqual([]);
+    const name = (n: number) => ({ name: `case ${n}`, expected: '' });
+    const problems = scriptCheckProblems({
+      kind: 'script',
+      path: 'tools/../x.sh',
+      cases: [
+        { name: '', expected: '' },
+        { name: 'twice', expected: '' },
+        { name: 'twice', expected: '' },
+        { name: 'files', expected: '', files: [{ path: '/etc/x', content: '' }] },
+        { name: 'exit', expected: '', exit: 300 },
+        { name: 'big', expected: '', stdin: 'x'.repeat(64 * 1024 + 1) },
+        { name: 'arg', expected: '', args: ['a\0b'] },
+        name(8),
+        name(9),
+      ],
+    });
+    expect(problems).toEqual([
+      "the script's path tools/../x.sh",
+      '9 cases, 1 to 8 allowed',
+      'case name (no name)',
+      'two cases named twice',
+      'files: file /etc/x',
+      'exit: exit 300',
+      'big: 65537 bytes of input',
+      'arg: an argument',
+    ]);
+  });
+
+  it('keeps every lesson’s script checks to their limits', () => {
+    const wrong: string[] = [];
+    for (const { file: specFile, spec } of linuxSpecs()) {
+      for (const c of spec.checks ?? []) {
+        if (c.kind !== 'script') continue;
+        for (const problem of scriptCheckProblems(c)) {
+          wrong.push(`${path.basename(specFile)}: ${problem}`);
+        }
+      }
+    }
+    expect(wrong).toEqual([]);
   });
 });
 
