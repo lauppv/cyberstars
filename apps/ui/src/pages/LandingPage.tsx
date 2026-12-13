@@ -45,6 +45,7 @@ export function LandingPage() {
                       5: <span className="text-[var(--text)] font-semibold" />,
                       7: <span className="text-[var(--text)] font-semibold" />,
                       9: <span className="text-[var(--text)] font-semibold" />,
+                      11: <span className="text-[var(--text)] font-semibold" />,
                     }}
                   />
                 </p>
