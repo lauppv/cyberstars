@@ -14,6 +14,7 @@ const h = vi.hoisted(() => ({
   engine: {
     setMarks: vi.fn(),
     setLevels: vi.fn(),
+    setLines: vi.fn(),
     setTarget: vi.fn(),
     setActive: vi.fn(),
     dispose: vi.fn(),
@@ -256,6 +257,54 @@ describe('LaniakeaPage', () => {
       expect(h.engine.setMarks).toHaveBeenLastCalledWith(
         expect.objectContaining({ lists: 'forever' }),
       ),
+    );
+  });
+
+  it('draws the constellations and celebrates the conquest that completes one', async () => {
+    const first = testPlanet({ level: 1, nextRecapAt: '2026-10-25T12:00:00.000Z' });
+    h.getLaniakea.mockResolvedValue(
+      state({ planets: [first, testPlanet({ slug: 'recap-variables' })] }),
+    );
+    h.startQuiz.mockResolvedValue({
+      slug: 'recap-variables',
+      mode: 'conquer',
+      questions: Array.from({ length: 10 }, () => ({
+        form: 'choose',
+        text: 'Q?',
+        code: null,
+        output: null,
+        options: ['a', 'b', 'c', 'd'],
+      })),
+      answers: Array(9).fill({ reply: 0, correct: true, right: 0 }),
+    });
+    const won = testPlanet({ slug: 'recap-variables', level: 1 });
+    h.answerQuiz.mockResolvedValue({
+      reply: 0,
+      correct: true,
+      right: 0,
+      status: 'passed',
+      planet: won,
+      leveledUp: true,
+    });
+    await flying();
+    await waitFor(() =>
+      expect(h.engine.setLines).toHaveBeenLastCalledWith([
+        { from: 'print', to: 'recap-variables', kind: 'path' },
+      ]),
+    );
+    act(() => h.events!.onAim({ slug: 'recap-variables', distance: 300, inReach: true }));
+    expect(screen.getByText('Constellation Player Card · 1 of 2')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Land' }));
+    fireEvent.click((await screen.findAllByRole('button', { name: /a$/ }))[0]);
+    fireEvent.click(await screen.findByRole('button', { name: 'See the result' }));
+    h.getLaniakea.mockResolvedValue(state({ planets: [first, won] }));
+    fireEvent.click(screen.getByRole('button', { name: 'Back to the ship' }));
+
+    expect(await screen.findByText('Constellation complete: Player Card')).toBeInTheDocument();
+    await waitFor(() =>
+      expect(h.engine.setLines).toHaveBeenLastCalledWith([
+        { from: 'print', to: 'recap-variables', kind: 'complete' },
+      ]),
     );
   });
 

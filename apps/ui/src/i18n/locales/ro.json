@@ -1261,6 +1261,10 @@
       "practiceForeverBody": "Bravo. Planeta e deja a ta pentru totdeauna."
     },
     "achievement": "Realizare: planeta {{planet}} e a ta pentru totdeauna",
+    "constellation": {
+      "of": "Constelația {{name}} · {{owned}} din {{total}}",
+      "complete": "Constelație completă: {{name}}"
+    },
     "firstSteps": {
       "name": "Primii pași",
       "covers_one": "Lecția 1",

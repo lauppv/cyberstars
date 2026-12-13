@@ -17,6 +17,8 @@ import {
   type PlanetMark,
 } from './planets';
 import { MAX_STATIONS, growthOf } from '../growth';
+import { LINE_LOOK } from '../colors';
+import type { LineKind, StarLine } from '../constellations';
 import { REACH, hashOf, seededRandom, type PlanetSpot } from '../planetLayout';
 import type { ShipPose } from '../navMath';
 
@@ -38,6 +40,8 @@ export interface Explorer {
   setMarks: (marks: Record<string, PlanetMark>) => void;
   // The step each of the student's planets has climbed to, which it shows.
   setLevels: (levels: Record<string, number>) => void;
+  // The constellations' lines, each between two planets.
+  setLines: (lines: StarLine[]) => void;
   // The planet the arrow points to, or none.
   setTarget: (slug: string | null) => void;
   // Off while the intro, the pause or a test is up: the ship drifts to a stop.
@@ -152,6 +156,9 @@ export function createExplorer(
   const wonders = addWonders(THREE, scene, camera, placed);
   const arrow = makeArrow(THREE);
   scene.add(arrow);
+
+  // One set of line segments for each kind of line, made when first needed
+  const lineSets = new Map<LineKind, any>();
 
   const controls = attachControls(touch);
   let target: PlanetObject | null = null;
@@ -306,6 +313,36 @@ export function createExplorer(
         );
         const { stations, grown } = growthOf(level);
         setGrowth(p.growth, p.marks, p.radius, stations, grown);
+      }
+    },
+    setLines(lines) {
+      for (const kind of Object.keys(LINE_LOOK) as LineKind[]) {
+        const points: number[] = [];
+        for (const line of lines) {
+          const from = bySlug.get(line.from);
+          const to = bySlug.get(line.to);
+          if (line.kind !== kind || !from || !to) continue;
+          points.push(...from.group.position.toArray(), ...to.group.position.toArray());
+        }
+        let set = lineSets.get(kind);
+        if (!set) {
+          if (!points.length) continue;
+          set = new THREE.LineSegments(
+            new THREE.BufferGeometry(),
+            new THREE.LineBasicMaterial({
+              color: LINE_LOOK[kind].color,
+              transparent: true,
+              opacity: LINE_LOOK[kind].opacity,
+              depthWrite: false,
+            }),
+          );
+          // its ends are far apart, so it is never wholly out of sight
+          set.frustumCulled = false;
+          scene.add(set);
+          lineSets.set(kind, set);
+        }
+        set.geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+        set.visible = points.length > 0;
       }
     },
     setTarget(slug) {

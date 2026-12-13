@@ -4,23 +4,27 @@ import type { Feed } from './feed';
 import { headingOf, mapPoint, type ShipPose } from './navMath';
 import type { PlanetSpot } from './planetLayout';
 import type { PlanetMark } from './scene/planets';
-import { MARK_COLOR } from './colors';
+import { LINE_LOOK, MARK_COLOR } from './colors';
+import type { StarLine } from './constellations';
 
 const SIZE = 180;
 const RANGE = 9000;
 
 // The map in the corner, seen from above with the ship in the middle and its
-// nose up: the student's planets in blue, the rest neutral, the target ringed.
+// nose up: the student's planets in blue, the rest neutral, the target ringed,
+// and the constellations' lines under them.
 // It draws straight from the ship's pose, without rendering the page.
 export function StarMap({
   pose,
   spots,
   marks,
+  lines,
   target,
 }: {
   pose: Feed<ShipPose | null>;
   spots: PlanetSpot[];
   marks: Record<string, PlanetMark>;
+  lines: StarLine[];
   target: string | null;
 }) {
   const { t } = useTranslation();
@@ -46,8 +50,23 @@ export function StarMap({
       ctx.stroke();
 
       const heading = headingOf(ship);
+      const at = new Map(
+        spots.map((spot) => [spot.slug, mapPoint(ship, heading, spot.position, RANGE, SIZE - 8)]),
+      );
+      for (const line of lines) {
+        const from = at.get(line.from);
+        const to = at.get(line.to);
+        // a line with both ends past the rim would only run along it
+        if (!from || !to || (from.outside && to.outside)) continue;
+        ctx.strokeStyle = LINE_LOOK[line.kind].color;
+        ctx.globalAlpha = LINE_LOOK[line.kind].opacity;
+        ctx.beginPath();
+        ctx.moveTo(from.x + 4, from.y + 4);
+        ctx.lineTo(to.x + 4, to.y + 4);
+        ctx.stroke();
+      }
       for (const spot of spots) {
-        const p = mapPoint(ship, heading, spot.position, RANGE, SIZE - 8);
+        const p = at.get(spot.slug)!;
         const x = p.x + 4;
         const y = p.y + 4;
         const mark = marks[spot.slug] ?? 'none';
@@ -78,7 +97,7 @@ export function StarMap({
     };
     draw();
     return pose.subscribe(draw);
-  }, [pose, spots, marks, target]);
+  }, [pose, spots, marks, lines, target]);
 
   return (
     <div className="lnk-hud lnk-panel lnk-map lnk-bottom-right !p-2">

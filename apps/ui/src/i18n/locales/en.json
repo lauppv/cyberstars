@@ -1214,6 +1214,10 @@
       "practiceForeverBody": "Well done. This planet is already yours for good."
     },
     "achievement": "Achievement: {{planet}} is yours for good",
+    "constellation": {
+      "of": "Constellation {{name}} · {{owned}} of {{total}}",
+      "complete": "Constellation complete: {{name}}"
+    },
     "firstSteps": {
       "name": "First steps",
       "covers_one": "Lesson 1",

@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router';
 import { Award, ChevronDown, ChevronUp, LogOut, Pause, PanelRight } from 'lucide-react';
 import {
   FOREVER_LEVEL,
+  type LaniakeaPlanet,
   type LaniakeaState,
   type QuizAnswerResult,
 } from '@cyberstars/shared/laniakea';
@@ -13,6 +14,12 @@ import { createFeed } from './feed';
 import { LOOK_COUNT, layoutPlanets } from './planetLayout';
 import { canFly, statusOf } from './planetStatus';
 import { markOf } from './colors';
+import {
+  constellationByPlanet,
+  constellationName,
+  constellationsOf,
+  starLines,
+} from './constellations';
 import { useNow } from './waitText';
 import { useRecapsSeen } from './useRecapsSeen';
 import type { ShipPose } from './navMath';
@@ -78,7 +85,9 @@ export function LaniakeaPage() {
   const [target, setTarget] = useState<string | null>(null);
   const [engineFailed, setEngineFailed] = useState(false);
   const [engineReady, setEngineReady] = useState(false);
-  const [achievement, setAchievement] = useState<string | null>(null);
+  // What the last test won beyond its planet: a planet kept for good or a
+  // constellation complete, said for a few seconds
+  const [notice, setNotice] = useState<string | null>(null);
 
   const feeds = useMemo(
     () => ({
@@ -118,6 +127,15 @@ export function LaniakeaPage() {
     [state],
   );
 
+  const constellations = useMemo(
+    () => constellationByPlanet(constellationsOf(state?.planets ?? [])),
+    [state],
+  );
+  const lines = useMemo(
+    () => starLines([...new Set(constellations.values())], state?.planets ?? []),
+    [constellations, state],
+  );
+
   const unlocked = state?.unlocked ?? false;
   useEffect(() => {
     if (!unlocked || !spots.length || !mount.current) return;
@@ -155,6 +173,7 @@ export function LaniakeaPage() {
 
   useEffect(() => engine.current?.setMarks(marks), [marks, engineReady]);
   useEffect(() => engine.current?.setLevels(levels), [levels, engineReady]);
+  useEffect(() => engine.current?.setLines(lines), [lines, engineReady]);
   useEffect(() => engine.current?.setTarget(target), [target, engineReady]);
   const flying = started && !paused && !leaving && !quizSlug;
   useEffect(() => engine.current?.setActive(flying), [flying, engineReady]);
@@ -206,21 +225,30 @@ export function LaniakeaPage() {
   }, [unlocked, started, paused, leaving, quizSlug, quit, land, feeds]);
 
   useEffect(() => {
-    if (!achievement) return;
-    const id = setTimeout(() => setAchievement(null), 7000);
+    if (!notice) return;
+    const id = setTimeout(() => setNotice(null), 7000);
     return () => clearTimeout(id);
-  }, [achievement]);
+  }, [notice]);
 
   const closeQuiz = (result: QuizAnswerResult | null) => {
     const slug = quizSlug;
     setQuizSlug(null);
-    if (result?.planet) {
+    if (result?.planet && state) {
       const moved = result.planet;
-      setState((s) =>
-        s ? { ...s, planets: s.planets.map((p) => (p.slug === moved.slug ? moved : p)) } : s,
-      );
+      const taken = (list: LaniakeaPlanet[]) =>
+        list.map((p) => (p.slug === moved.slug ? moved : p));
+      setState((s) => (s ? { ...s, planets: taken(s.planets) } : s));
       if (result.leveledUp && moved.level >= FOREVER_LEVEL && slug) {
-        setAchievement(titles.get(slug) ?? slug);
+        setNotice(t('laniakea.achievement', { planet: titles.get(slug) ?? slug }));
+      }
+      // the conquest that takes the last planet of a constellation
+      const group = constellationByPlanet(constellationsOf(taken(state.planets))).get(moved.slug);
+      if (result.leveledUp && moved.level === 1 && group?.complete) {
+        setNotice(
+          t('laniakea.constellation.complete', {
+            name: constellationName(titles.get(group.slug) ?? group.slug),
+          }),
+        );
       }
     }
     load();
@@ -289,14 +317,15 @@ export function LaniakeaPage() {
         planets={planets}
         titles={titles}
         covers={covers}
+        constellations={constellations}
         now={now}
         isTouch={isTouch}
         onLand={land}
       />
-      {achievement && (
+      {notice && (
         <div className="lnk-hud lnk-panel lnk-aim !top-[120px]" role="status">
           <span className="inline-flex items-center gap-2 lnk-gold font-semibold text-[13px]">
-            <Award size={16} /> {t('laniakea.achievement', { planet: achievement })}
+            <Award size={16} /> {notice}
           </span>
         </div>
       )}
@@ -323,7 +352,7 @@ export function LaniakeaPage() {
           title={target ? (titles.get(target) ?? target) : null}
         />
       )}
-      <StarMap pose={feeds.pose} spots={spots} marks={marks} target={target} />
+      <StarMap pose={feeds.pose} spots={spots} marks={marks} lines={lines} target={target} />
       {!isTouch && <SpeedPanel speed={feeds.speed} />}
 
       {isTouch && (

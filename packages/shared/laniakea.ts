@@ -23,6 +23,24 @@ export function planetLessons(slugs: string[]): { slug: string; lessons: string[
   ];
 }
 
+// A course's chapters, which the game draws as constellations: the planets up
+// to each recap and the recap's own, named by the recap's planet. The planets
+// after the last recap close no chapter, so they are in none.
+const RECAP_PREFIX = 'recap-';
+
+export function planetChapters(planets: string[]): { slug: string; planets: string[] }[] {
+  const chapters: { slug: string; planets: string[] }[] = [];
+  let open: string[] = [];
+  for (const slug of planets) {
+    open.push(slug);
+    if (slug.startsWith(RECAP_PREFIX)) {
+      chapters.push({ slug, planets: open });
+      open = [];
+    }
+  }
+  return chapters;
+}
+
 // A test: QUIZ_LENGTH questions drawn from the lesson's pool, four options
 // each. It ends as soon as QUIZ_OUT answers are wrong, since it can no longer
 // reach QUIZ_PASS right ones; otherwise every question is asked.
