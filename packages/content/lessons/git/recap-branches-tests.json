@@ -14,9 +14,39 @@
     },
     {
       "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%s main",
+      "expected": "Add the dark mode toggle",
+      "label": "main's newest commit is Add the dark mode toggle"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-list --parents -n 1 main | wc -w",
+      "expected": "2",
+      "label": "It is a single commit, not a merge"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars ls-tree --name-only main toggle.js",
+      "expected": "toggle.js",
+      "label": "It has Diego's toggle.js"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p main:index.html | grep -c -e 'browser, for free.</p>' -e '<button id=\"dark\">'",
+      "expected": "2",
+      "label": "The page has Maya's line and Diego's button"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p main:index.html | grep -cE '^(<<<<<<<|=======|>>>>>>>)'",
+      "expected": "0",
+      "label": "No conflict marker is left"
+    },
+    {
+      "kind": "command_output",
       "cmd": "git -C cyberstars for-each-ref --format='%(refname:short)' refs/heads",
       "expected": "main",
-      "label": "dark-mode is deleted"
+      "label": "dark-mode and toggle are deleted"
     },
     {
       "kind": "command_output",
