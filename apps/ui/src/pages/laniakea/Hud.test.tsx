@@ -336,6 +336,25 @@ describe('ShipStats', () => {
     expect(screen.getByText('Ready to grow').nextSibling).toHaveTextContent('1');
   });
 
+  it('says the rank and how many planets the next one takes', () => {
+    const { unmount } = render(
+      <ShipStats now={NOW} planets={[testPlanet({ level: 8 }), testPlanet({ slug: 'a' })]} />,
+    );
+    expect(screen.getByText('Pilot')).toBeInTheDocument();
+    expect(screen.getByText('4 more planets to Captain')).toBeInTheDocument();
+    unmount();
+    render(<ShipStats now={NOW} planets={[testPlanet()]} />);
+    expect(screen.getByText('Cadet')).toBeInTheDocument();
+    expect(screen.getByText('1 more planet to Pilot')).toBeInTheDocument();
+  });
+
+  it('says nothing of a next rank to an admiral', () => {
+    const planets = Array.from({ length: 30 }, (_, i) => testPlanet({ slug: `p${i}`, level: 1 }));
+    render(<ShipStats now={NOW} planets={planets} />);
+    expect(screen.getByText('Admiral')).toBeInTheDocument();
+    expect(screen.queryByText(/more planet/)).toBeNull();
+  });
+
   it('shows the speed', () => {
     const speed = createFeed(0);
     render(<SpeedPanel speed={speed} />);

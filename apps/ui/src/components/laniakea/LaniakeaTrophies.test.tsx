@@ -57,6 +57,7 @@ describe('LaniakeaTrophies', () => {
     expect(await screen.findByText('Planets conquered')).toBeInTheDocument();
     expect(screen.getByText('Planets conquered').previousSibling).toHaveTextContent('3');
     expect(screen.getByText('Kept for good').previousSibling).toHaveTextContent('2');
+    expect(screen.getByText('Rank').previousSibling).toHaveTextContent('Pilot');
     expect(screen.getByText('Beta')).toBeInTheDocument();
     // First steps by the planet's name, the others by their lesson's title
     const achievements = screen.getAllByRole('listitem');

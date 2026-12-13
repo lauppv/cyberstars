@@ -718,6 +718,7 @@
   },
   "profile": {
     "laniakea": {
+      "rank": "Rank",
       "conquered": "Planets conquered",
       "forever": "Kept for good",
       "keeper": "Keeper of {{planet}}",
@@ -1217,6 +1218,15 @@
       "practiceForeverBody": "Well done. This planet is already yours for good."
     },
     "achievement": "Achievement: {{planet}} is yours for good",
+    "rank": {
+      "cadet": "Cadet",
+      "pilot": "Pilot",
+      "captain": "Captain",
+      "commander": "Commander",
+      "admiral": "Admiral",
+      "next_one": "{{count}} more planet to {{rank}}",
+      "next_other": "{{count}} more planets to {{rank}}"
+    },
     "constellation": {
       "of": "Constellation {{name}} · {{owned}} of {{total}}",
       "complete": "Constellation complete: {{name}}"

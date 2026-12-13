@@ -41,6 +41,30 @@ export function planetChapters(planets: string[]): { slug: string; planets: stri
   return chapters;
 }
 
+// The ranks a student climbs by conquering planets, each with the number of
+// planets that brings it. A planet is never lost, so neither is a rank.
+const RANKS = [
+  { key: 'cadet', planets: 0 },
+  { key: 'pilot', planets: 1 },
+  { key: 'captain', planets: 5 },
+  { key: 'commander', planets: 15 },
+  { key: 'admiral', planets: 30 },
+] as const;
+
+export type Rank = (typeof RANKS)[number]['key'];
+
+// The rank `owned` planets bring, and the next one with how many planets are
+// still to conquer for it, or null at the last rank.
+export function rankOf(owned: number): { rank: Rank; next: { rank: Rank; left: number } | null } {
+  let at = 0;
+  while (at + 1 < RANKS.length && RANKS[at + 1].planets <= owned) at++;
+  const next = RANKS[at + 1];
+  return {
+    rank: RANKS[at].key,
+    next: next ? { rank: next.key, left: next.planets - owned } : null,
+  };
+}
+
 // A test: QUIZ_LENGTH questions drawn from the lesson's pool, four options
 // each. It ends as soon as QUIZ_OUT answers are wrong, since it can no longer
 // reach QUIZ_PASS right ones; otherwise every question is asked.
