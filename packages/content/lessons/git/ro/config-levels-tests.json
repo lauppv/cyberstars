@@ -1,0 +1,16 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "cat cyberstars/.git/config | grep -c 'email = you@cyberstars.example'",
+      "expected": "1",
+      "label": "Setările proprii ale repository-ului au adresa ta de echipă"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git config --global --get user.email",
+      "expected": "you@example.com",
+      "label": "Adresa ta globală a rămas la fel"
+    }
+  ]
+}

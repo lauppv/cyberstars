@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "cat cyberstars/.git/config | grep -c 'hooksPath = hooks'",
+      "expected": "1",
+      "label": "Hook-urile echipei sunt pornite"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git config --global --get alias.unstage",
+      "expected": "restore --staged",
+      "label": "git unstage e un alias global pentru restore --staged"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars ls-files secrets.txt | wc -l",
+      "expected": "0",
+      "label": "secrets.txt nu mai e în următorul commit"
+    },
+    {
+      "kind": "file_exists",
+      "path": "cyberstars/secrets.txt",
+      "label": "dar e tot în folderul tău"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C review symbolic-ref --short HEAD",
+      "expected": "leaderboard-v2",
+      "label": "~/review e un worktree pe leaderboard-v2"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars symbolic-ref --short HEAD",
+      "expected": "main",
+      "label": "Aici ești tot pe main"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git unstage",
+      "pattern": "\\bgit\\s+unstage\\b"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "checks": [
+    {
+      "kind": "path_absent",
+      "path": "hotfix",
+      "label": "~/hotfix nu mai există"
+    },
+    {
+      "kind": "path_absent",
+      "path": "cyberstars/.git/worktrees/hotfix",
+      "label": "Git nu-l mai arată în listă"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%s main",
+      "expected": "Say who made the site",
+      "label": "main are încă commit-ul hotfix-ului"
+    }
+  ]
+}
