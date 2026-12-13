@@ -64,6 +64,14 @@ Your folder becomes exactly that commit. It is the strongest undo in Git.
 }
 ```
 
+Now you know all three kinds:
+
+| Command                   | The commits | Their changes             |
+| ------------------------- | ----------- | ------------------------- |
+| `git reset --soft HEAD~2` | taken back  | staged                    |
+| `git reset HEAD~2`        | taken back  | in your files, not staged |
+| `git reset --hard HEAD~2` | taken back  | gone                      |
+
 ### Think twice
 
 Uncommitted changes thrown away by `--hard` are gone for good. Commits can still be
