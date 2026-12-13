@@ -2,18 +2,27 @@
 Maya: Small thing: your last commit does two things at once, the contact page and the footer fix. Can you split it in two? It's only on your computer, so it's fine to redo it.
 ```
 
-`git revert` adds a commit. When a commit is **only on your computer**, nobody has it
-yet, so you can also take it back for real, with **git reset**.
+`git revert` fixes a commit by adding a new commit on top. That is the safe way when
+the team already has the commit. But a commit that is **only on your computer** is
+different: nobody else has seen it yet. You can really take it back, as if you had
+never made it. For that, Git has **git reset**.
 
-`git reset` moves your branch back to an older commit. With `--soft`, the changes of
-the commits you leave behind are kept, and staged:
+Think of the history as a pile of diary pages, the newest on top. `git reset` takes
+pages off the top of the pile. With `--soft`, nothing written on those pages is lost:
+all their changes go back into the staging area, ready for a new commit.
 
 ```bash
 git reset --soft HEAD~1
 ```
 
-The last commit is gone from the history, but its changes are all in the staging
-area, ready to commit again, in one commit or in several.
+You met `HEAD~1` in the `git show` lesson: it means "one commit before where I am
+now". So the command says: "move `main` back by one commit, and keep the changes".
+
+After it, two things are true:
+
+- the last commit is gone from the history, and `main` sits on the commit before it;
+- every change from that commit is in the staging area. In the panel you see its files
+  under Staged.
 
 ```guess
 {
@@ -85,11 +94,20 @@ area, ready to commit again, in one commit or in several.
 }
 ```
 
+Now you can make the commits again, the way you want them: as one commit or as
+several. Careful: `git commit` takes everything that is staged. To commit only one of
+the files, first take the other one out of the staging area with
+`git restore --staged`, as you learned a few lessons ago. Then `git add` it back for
+the next commit.
+
 ### Only before you share
 
-Use `git reset` only on commits nobody else has. A teammate who already has the
-commit would get a history that no longer matches yours. For shared commits, use
-`git revert`.
+Why only on your own commits? Imagine Diego already has your commit on his computer.
+If you take it out of your history, his history and yours no longer match, and putting
+them back together becomes a mess. So remember:
+
+- a commit only you have: `git reset` is fine;
+- a commit the team already has: use `git revert`.
 
 ---
 

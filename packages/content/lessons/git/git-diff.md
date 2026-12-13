@@ -2,8 +2,12 @@
 Camille: I changed two things in style.css yesterday and I don't remember which. Can you look? Don't commit anything yet.
 ```
 
-`git status` says which files changed. **git diff** shows how: every line that is
-different from the last commit.
+`git status` tells you **which** files changed. It doesn't tell you **what** changed
+inside them. For that, there is **git diff**.
+
+Do you know the "spot the difference" game, with two pictures side by side? `git diff`
+plays it for you. It compares every file with the last commit and shows only the lines
+that are different.
 
 ```bash
 git diff
@@ -21,21 +25,32 @@ index 3b18e51..a4c2f0d 100644
  }
 ```
 
-How to read it:
+It looks scary the first time, so let's read it one line at a time:
 
-- `--- a/menu.css` is the file as it was in the last commit, `+++ b/menu.css` the
+- `diff --git a/menu.css b/menu.css` names the file. `a/` is the old version and `b/`
+  the new one;
+- `index 3b18e51..a4c2f0d 100644` is mostly for Git itself: short ids of the old and
+  the new version of the file, and `100644`, which means "a normal file". You can skip
+  this line;
+- `--- a/menu.css` is the file as it was in the last commit, and `+++ b/menu.css` the
   file as it is now;
-- `@@ -1,3 +1,3 @@` says where the change is: from line 1, 3 lines;
-- a line starting with `-` was removed, a line starting with `+` was added. A
-  changed line shows as both: the old one removed, the new one added;
-- the lines with a space in front did not change. Git shows them so you see where
-  you are.
+- `@@ -1,3 +1,3 @@` says where in the file you are. `-1,3` means "in the old file,
+  starting at line 1, 3 lines", and `+1,3` means the same for the new file;
+- then come the lines themselves. A line that starts with `-` was removed, and a line
+  that starts with `+` was added. A line that starts with a space did not change: Git
+  shows a few of those so you can see where the change is.
 
-In the terminal, removed lines are red and added lines green.
+So here, in `menu.css`, the line `color: white;` became `color: gold;`. When you change
+a line, Git shows it twice: the old line removed, the new line added. In the terminal,
+removed lines are red and added lines are green, so they are easy to spot.
 
-`git diff` shows only changes that are **not staged**. A new file Git does not look
-after yet is not in it either. Give it a file name to see only that file:
-`git diff menu.css`.
+Two things to know:
+
+- `git diff` shows only changes that are **not staged** yet. Once you `git add` a
+  file, its changes leave `git diff`. The next lesson shows how to see them again;
+- a new file that Git doesn't track yet isn't in `git diff` either.
+
+To see only one file, give its name: `git diff menu.css`.
 
 ---
 
