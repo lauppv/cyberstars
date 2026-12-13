@@ -711,14 +711,14 @@ function describeChecks(checks: TutorTerminalCheck[] | undefined, l: Labels): st
 
 // A Git lesson's repository is drawn beside the terminal; the model gets it as
 // text, in the student's turn. Everything in it comes from their repository,
-// so it all goes in one block, with no control character that could start a
-// line of its own, and only the newest commits, as git log would list them.
+// so it all goes in one block, with no control character or Unicode line or
+// paragraph separator that could start a line of its own, and only the newest commits, as git log would list them.
 const COMMITS_SHOWN = 12;
 const REMOTE_COMMITS_SHOWN = 6;
 const FILES_SHOWN = 20;
 
 function plain(text: string): string {
-  return text.replace(/\p{Cc}/gu, ' ');
+  return text.replace(/[\p{Cc}\p{Zl}\p{Zp}]/gu, ' ');
 }
 
 function short(id: string): string {
