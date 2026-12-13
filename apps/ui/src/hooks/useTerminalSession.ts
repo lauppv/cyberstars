@@ -105,13 +105,17 @@ export function useTerminalSession(
       setIsExecuting(true);
       const snap = `student@sandbox:${cwd.replace('/home/student', '~')}$`;
       setLines((prev) => [...prev, { type: 'input', text: command, prompt: snap }]);
+      const session = sessionRef.current;
+      // An answer for a session left since (another lesson, Reset) is dropped,
+      // so it can't draw over the new one's terminal and repository
+      const left = () => session !== sessionRef.current;
       try {
-        const session = sessionRef.current;
         const result = await withRunWait(
           runner,
           (runId) => execTerminalCommand(session, command, runId),
           () => void executeRef.current(command),
         );
+        if (left()) return;
         if (result.output) {
           setLines((prev) => [...prev, { type: 'output', text: result.output }]);
         }
@@ -126,6 +130,7 @@ export function useTerminalSession(
         if (result.repo) setRepo(result.repo);
         onCommandRunRef.current?.();
       } catch (e: unknown) {
+        if (left()) return;
         setLines((prev) => [
           ...prev,
           {
@@ -133,8 +138,9 @@ export function useTerminalSession(
             text: e instanceof Error ? e.message : i18next.t('common.somethingWrong'),
           },
         ]);
+      } finally {
+        setIsExecuting(false);
       }
-      setIsExecuting(false);
     },
     [isExecuting, cwd, runner],
   );

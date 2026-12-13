@@ -106,4 +106,41 @@ describe('useTerminalSession', () => {
       expect.stringMatching(/couldn't be kept/),
     ]);
   });
+
+  it('drops an answer that comes after the lesson changed', async () => {
+    const repoA = {
+      kind: 'repo',
+      head: {},
+      commits: [],
+      labels: [],
+      staged: [],
+      changed: [],
+      stashes: 1,
+    };
+    const repoB = { ...repoA, stashes: 2 };
+    h.create.mockResolvedValueOnce({ sessionId: 'a', cwd: '/home/student', repo: repoA });
+    let answer!: (r: unknown) => void;
+    h.exec.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+    const { result, rerender } = renderHook(({ slug }) => useTerminalSession('git', slug), {
+      initialProps: { slug: 'a' },
+    });
+    await waitFor(() => expect(result.current.repo).toEqual(repoA));
+
+    let pending!: Promise<void>;
+    act(() => {
+      pending = result.current.execute('git log');
+    });
+    h.create.mockResolvedValueOnce({ sessionId: 'b', cwd: '/home/student', repo: repoB });
+    rerender({ slug: 'b' });
+    await waitFor(() => expect(result.current.repo).toEqual(repoB));
+
+    await act(async () => {
+      answer({ output: 'from a', cwd: '/tmp', repo: repoA });
+      await pending;
+    });
+    expect(result.current.repo).toEqual(repoB);
+    expect(result.current.cwd).toBe('/home/student');
+    expect(result.current.lines.map((l) => l.text)).not.toContain('from a');
+    expect(result.current.isExecuting).toBe(false);
+  });
 });
