@@ -138,6 +138,10 @@ describe('the judge’s turn with a session', () => {
       const stops = dockerExec.mock.calls.filter(([args]) => args.join(' ').includes('kill -9'));
       expect(stops).toHaveLength(1);
       expect(stops[0][0][1]).toMatch(/^container-/);
+      // All at once, then it looks again and fails while something is left
+      const script = stops[0][0].at(-1);
+      expect(script).toContain('kill -9 -1');
+      expect(script).toMatch(/\[ -z "\$left" \] && exit 0;.*exit 1$/);
     });
     await judgeSession(sessionId, 'user:1', judge);
     expect(judge).toHaveBeenCalledOnce();

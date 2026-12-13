@@ -523,13 +523,33 @@ const START_TIME = (pid: string) => `sed 's/.*) //' /proc/${pid}/stat 2>/dev/nul
 // Like killLeftovers, but sparing the setup's programs: everything else of the
 // student's is stopped first, so nothing can fork while the rest is killed.
 // A program is known by its pid and start time, so a process of the student's
-// that got the pid of one they killed is stopped too. Rejects when docker
-// fails or runs out of time, as something of the student's may still run.
+// that got the pid of one they killed is stopped too. With none to spare,
+// `kill -9 -1` stops them all at once. Then it looks again, and kills again,
+// until nothing of the student's is left; it fails when something still is,
+// or when it can't look (a fork of its own failed, say). A process that ended
+// and waits to be reaped runs nothing and doesn't count, nor does the sleep
+// PID 1 starts again each time it is killed (SANDBOX_KEEPALIVE): a child of
+// PID 1 running the sleep binary itself. Rejects when docker fails or runs
+// out of time too, as something of the student's may still run.
 function killLeftoversBut(containerId: string, keep: string[]): Promise<void> {
-  const others =
-    `ps -o pid= -u student | while read -r p; do case " 1 $$ " in *" $p "*) continue ;; esac; ` +
-    `case " ${keep.join(' ')} " in *" $p:$(${START_TIME('$p')}) "*) ;; *) echo "$p" ;; esac; done`;
-  const script = `for i in 1 2 3; do kill -STOP $(${others}) 2>/dev/null; done; kill -9 $(${others}) 2>/dev/null; true`;
+  // Sets `left` to the student's processes but PID 1, this shell and the
+  // spared ones, reading the state, parent and start time from
+  // /proc/<pid>/stat (fields 3, 4 and 22, counted after the name, see
+  // START_TIME)
+  const look =
+    'look() { all=$(ps -o pid= -u student) || return 1; left=; for p in $all; do ' +
+    'case " 1 $$ " in *" $p "*) continue ;; esac; ' +
+    `st=$(sed 's/.*) //' /proc/$p/stat 2>/dev/null) || { [ -e /proc/$p ] && return 1; continue; }; ` +
+    'set -- $st; [ "$1" = Z ] && continue; ' +
+    '[ "$2" = 1 ] && [ "$(readlink /proc/$p/exe)" = /usr/bin/sleep ] && continue; ' +
+    `case " ${keep.join(' ')} " in *" $p:\${20} "*) ;; *) left="$left $p" ;; esac; done; }`;
+  const stop = keep.length
+    ? 'for i in 1 2 3; do look || exit 1; kill -STOP $left 2>/dev/null; done; look || exit 1; kill -9 $left 2>/dev/null'
+    : 'kill -9 -1 2>/dev/null';
+  const check =
+    'i=0; while [ $i -lt 20 ]; do look || exit 1; [ -z "$left" ] && exit 0; ' +
+    'kill -9 $left 2>/dev/null; sleep 0.05; i=$((i + 1)); done; exit 1';
+  const script = `${look}; ${stop}; ${check}`;
   return dockerExec(['exec', containerId, 'sh', '-c', script], 5_000).then(() => {});
 }
 
