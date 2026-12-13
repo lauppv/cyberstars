@@ -44,7 +44,7 @@
     },
     {
       "kind": "command_output",
-      "cmd": "grep -qE '^[[:space:]]*(function[[:space:]]+)?check_file[[:space:]]*(\\(\\))?[[:space:]]*\\{?[[:space:]]*$' .cache-sync/tools/check-files.sh && grep -qE '^[[:space:]]*check_file[[:space:]]+\"?\\$' .cache-sync/tools/check-files.sh && echo function",
+      "cmd": "grep -qE '(^|[;&|[:space:]])(function[[:space:]]+check_file\\b|check_file[[:space:]]*\\(\\))' .cache-sync/tools/check-files.sh && grep -qE '(^|[;&|]|\\bdo|\\bthen|\\belse)[[:space:]]*check_file[[:space:]]+\"?\\$' .cache-sync/tools/check-files.sh && echo function",
       "expected": "function"
     }
   ]
