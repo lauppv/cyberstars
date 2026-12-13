@@ -822,20 +822,24 @@ function langOf(session: Session): ProjectLang {
 // The terminal judge's turn with a session (terminal-tests.service): the
 // owner's own, with no command, read or save running in it. The judge holds
 // it as they do, so none of them starts while it reads the session and its
-// sandbox, and it never reads what one of them is still changing.
+// sandbox, and it never reads what one of them is still changing. What the
+// student left running is stopped first, the lesson's own programs spared,
+// so nothing of theirs runs beside the judge's probes.
 export async function judgeSession<T>(
   sessionId: string,
   ownerKey: string,
   judge: (session: SessionView) => Promise<T>,
 ): Promise<T> {
-  const session = getSessionView(sessionId, ownerKey);
-  if (!session) throw new AppError(404, 'Session not found');
+  const session = sessions.get(sessionId);
+  if (!session || session.ownerKey !== ownerKey) throw new AppError(404, 'Session not found');
   if (executing.has(sessionId)) {
     throw new AppError(409, 'A command is already running in this session');
   }
   executing.add(sessionId);
   try {
-    return await judge(session);
+    session.lastActivity = Date.now();
+    await stopLeftovers(session);
+    return await judge(viewOf(session));
   } finally {
     executing.delete(sessionId);
   }
@@ -848,6 +852,10 @@ export function getSessionView(sessionId: string, ownerKey: string): SessionView
   const session = sessions.get(sessionId);
   if (!session || session.ownerKey !== ownerKey) return null;
   session.lastActivity = Date.now();
+  return viewOf(session);
+}
+
+function viewOf(session: Session): SessionView {
   return {
     containerId: session.containerId,
     history: [...session.history],

@@ -4,12 +4,16 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 // mocked: terminal-session.service.test.ts runs a real sandbox when the image
 // is there.
 
-const { dockerExec } = vi.hoisted(() => ({ dockerExec: vi.fn() }));
+const { dockerExec, killLeftovers, setup } = vi.hoisted(() => ({
+  dockerExec: vi.fn(),
+  killLeftovers: vi.fn(async () => {}),
+  setup: { json: '' },
+}));
 
 vi.mock('@cyberstars-framework/sandbox/docker', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   dockerExec,
-  killLeftovers: vi.fn(async () => {}),
+  killLeftovers,
 }));
 vi.mock('fs', async (importOriginal) => {
   const actual = await importOriginal<typeof import('fs')>();
@@ -18,7 +22,7 @@ vi.mock('fs', async (importOriginal) => {
     existsSync: (p: string) => (String(p).endsWith('-setup.json') ? true : actual.existsSync(p)),
     readFileSync: (p: string, ...rest: unknown[]) =>
       String(p).endsWith('-setup.json')
-        ? JSON.stringify({ cwd: '/home/student', dirs: [], files: [], filePanel: true })
+        ? setup.json
         : (actual.readFileSync as (...a: unknown[]) => unknown)(p, ...rest),
   };
   return { ...patched, default: patched };
@@ -35,8 +39,11 @@ const { createSession, execCommand, judgeSession, readSessionFile, destroyAllSes
 let container = 0;
 beforeEach(() => {
   vi.clearAllMocks();
+  setup.json = JSON.stringify({ cwd: '/home/student', dirs: [], files: [], filePanel: true });
   dockerExec.mockImplementation(async (args: string[]) => {
     if (args[0] === 'run') return `container-${++container}`;
+    // A setup program's pid
+    if (args.join(' ').includes('mkfifo')) return '42\n';
     if (args.includes('/tmp/.cwd') && args[1] !== '-i') return '/home/student';
     return '';
   });
@@ -122,5 +129,36 @@ describe('the judge’s turn with a session', () => {
       }),
     ).rejects.toThrow('boom');
     await execCommand(sessionId, 'ls', 'user:1');
+  });
+
+  it('stops what the student left running before the judge looks', async () => {
+    const { sessionId } = await createSession('linux', 'test', 'user:1');
+    killLeftovers.mockClear();
+    const judge = vi.fn(async () => {
+      expect(killLeftovers).toHaveBeenCalledWith(expect.stringMatching(/^container-/));
+    });
+    await judgeSession(sessionId, 'user:1', judge);
+    expect(judge).toHaveBeenCalledOnce();
+  });
+
+  it('spares the lesson’s own programs, as after a command', async () => {
+    setup.json = JSON.stringify({
+      cwd: '/home/student',
+      dirs: [],
+      files: [],
+      processes: [{ cmd: 'reactor-monitor --watch' }],
+    });
+    const { sessionId } = await createSession('linux', 'test', 'user:1');
+    killLeftovers.mockClear();
+    dockerExec.mockClear();
+    const judge = vi.fn(async () => {
+      const stops = dockerExec.mock.calls.filter(([args]) => args.join(' ').includes('kill -9'));
+      expect(stops).toHaveLength(1);
+      // Every process of the student's but the setup's program (42)
+      expect(stops[0][0].join(' ')).toContain('" 1 $$ 42 "');
+    });
+    await judgeSession(sessionId, 'user:1', judge);
+    expect(judge).toHaveBeenCalledOnce();
+    expect(killLeftovers).not.toHaveBeenCalled();
   });
 });
