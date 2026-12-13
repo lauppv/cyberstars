@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -2 --format=%s",
+      "expected": "Add the contact page\nAdd a footer",
+      "label": "Add the contact page sits right on the team's last commit"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
+      "expected": "contact.css\ncontact.html",
+      "label": "It holds contact.html and contact.css"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git commit --amend",
+      "pattern": "\\bgit\\s+commit\\b.*\\s--amend\\b"
+    }
+  ]
+}

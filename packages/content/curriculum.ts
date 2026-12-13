@@ -4470,6 +4470,27 @@ export const lessons = [
     sortOrder: 42,
     hasCodeFile: false,
   },
+  {
+    courseKey: 'git',
+    slug: 'git-stash',
+    title: 'git stash: Put Work Away for a Minute',
+    sortOrder: 43,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'stash-list',
+    title: 'More Than One Stash',
+    sortOrder: 44,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'commit-amend',
+    title: 'git commit --amend: Fix the Last Commit',
+    sortOrder: 45,
+    hasCodeFile: false,
+  },
 ];
 
 // A long course split into parts, by course key: each part's name and the
@@ -5056,6 +5077,7 @@ export const courseParts: Record<string, { key: string; title: string; lessons: 
         'recap-teamwork',
       ],
     },
+    { key: 'rescue', title: 'Rescue Tools', lessons: ['git-stash', 'stash-list', 'commit-amend'] },
   ],
 };
 

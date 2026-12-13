@@ -998,6 +998,9 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'pull-conflict': 'Un conflict de la pull',
     'pull-rebase': 'git pull --rebase: o linie dreaptă',
     'recap-teamwork': 'Recapitulare: ziua lansării',
+    'git-stash': 'git stash: pui munca deoparte',
+    'stash-list': 'Mai multe stash-uri',
+    'commit-amend': 'git commit --amend: repari ultimul commit',
   },
 };
 
@@ -1030,5 +1033,6 @@ export const partTitlesRo: Record<string, Record<string, string>> = {
     'broke-something': 'Am stricat ceva',
     branches: 'Branch-uri',
     teamwork: 'Lucrul în echipă',
+    rescue: 'Unelte de salvare',
   },
 };
