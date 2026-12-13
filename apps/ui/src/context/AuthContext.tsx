@@ -18,7 +18,8 @@ interface AuthContextType {
   login: (payload: LoginPayload) => Promise<void>;
   signup: (payload: SignupPayload) => Promise<void>;
   logout: () => Promise<void>;
-  refreshUser: () => void;
+  // Reads the account again; resolves false when the read fails
+  refreshUser: () => Promise<boolean>;
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -112,12 +113,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const dismissSessionEnded = useCallback(() => setSessionEnded(false), []);
 
-  const refreshUser = useCallback(() => {
-    authService
-      .getMe()
-      .then(setUser)
-      .catch(() => {});
-  }, []);
+  const refreshUser = useCallback(
+    () =>
+      authService
+        .getMe()
+        .then((me) => {
+          setUser(me);
+          return true;
+        })
+        .catch(() => false),
+    [],
+  );
 
   return (
     <AuthContext

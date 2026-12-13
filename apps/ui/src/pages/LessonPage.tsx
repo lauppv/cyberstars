@@ -720,7 +720,16 @@ export function LessonPage() {
   const lessonBarButton = isWeb ? null : sidebarButton;
   // and the bell last on the right of the code's bar, as the topbar has it
   const devBell = sidebarButton ? <DevModeBell /> : null;
-  const skipTourButton = <SkipTourButton onSkip={() => skipTour().then(refreshUser)} />;
+  // The tour lets go only once the account is read again, so a failed read
+  // shows the button's error instead of leaving it greyed out
+  const skipTourButton = (
+    <SkipTourButton
+      onSkip={async () => {
+        await skipTour();
+        if (!(await refreshUser())) throw new Error('Could not read the account again');
+      }}
+    />
+  );
   const inlineSkip = inTour && !tourCardOpen && !lessonCompleted;
 
   // The lesson's text and the latest test run, on the left of every lesson
