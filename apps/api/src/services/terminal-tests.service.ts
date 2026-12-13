@@ -116,9 +116,7 @@ export function probedFile(cmd: string): string | null {
 // (`scriptCaseMessage`), never its files, arguments or expected output
 type OneLineCheck = Exclude<TerminalCheck, { kind: 'script' }>;
 
-function scriptCaseMessage(
-  scriptCase: TerminalScriptCase,
-): Omit<TerminalCheckResult, 'passed'> {
+function scriptCaseMessage(scriptCase: TerminalScriptCase): Omit<TerminalCheckResult, 'passed'> {
   return { messageKey: 'terminalTests.check.script', params: { name: scriptCase.name } };
 }
 
