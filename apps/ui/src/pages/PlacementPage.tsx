@@ -5,7 +5,7 @@ import { Check, X } from 'lucide-react';
 import { LandingNav } from '../components/landing/LandingNav';
 import { CodeStill } from '../components/landing/CodeStill';
 import {
-  PLACEMENT_COURSES,
+  OPEN_PLACEMENT_COURSES,
   pickQuestions,
   type PlacementCourse,
   type PlacementQuestion,
@@ -176,7 +176,7 @@ export function PlacementPage() {
               <p className="m-0 mb-6 text-[var(--text2)] leading-relaxed">{t('placement.intro')}</p>
               <h2 className="m-0 mb-3 text-base font-semibold">{t('placement.pick')}</h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-6">
-                {PLACEMENT_COURSES.map((course) => (
+                {OPEN_PLACEMENT_COURSES.map((course) => (
                   <button
                     key={course}
                     type="button"

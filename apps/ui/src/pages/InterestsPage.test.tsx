@@ -9,6 +9,13 @@ vi.mock('../context/AuthContext', () => ({
   useAuth: () => ({ user, refreshUser }),
 }));
 
+// The courses closed in production, Git's while it waits for its launch
+const closed = vi.hoisted(() => ({ keys: new Set(['git']) }));
+vi.mock('@cyberstars/shared/constants', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@cyberstars/shared/constants')>()),
+  isClosedCourse: (courseKey: string) => closed.keys.has(courseKey),
+}));
+
 const saveInterests = vi.fn();
 vi.mock('../services/profileService', () => ({
   saveInterests: (...args: unknown[]) => saveInterests(...args),
@@ -33,6 +40,7 @@ const proceed = () => screen.getByRole('button', { name: 'Continue' });
 beforeEach(() => {
   vi.clearAllMocks();
   user = { interests: null };
+  closed.keys = new Set(['git']);
 });
 
 describe('InterestsPage', () => {
@@ -65,6 +73,22 @@ describe('InterestsPage', () => {
     expect(await screen.findByText("Couldn't save that. Try again.")).toBeInTheDocument();
     expect(proceed()).toBeEnabled();
     expect(refreshUser).not.toHaveBeenCalled();
+  });
+
+  it('offers Web Development, and Git only once its course is open', async () => {
+    saveInterests.mockResolvedValue(undefined);
+    const { unmount } = renderPage();
+    expect(option('Web Development')).toBeInTheDocument();
+    expect(screen.queryByText('Git', { selector: 'span' })).not.toBeInTheDocument();
+    unmount();
+
+    closed.keys = new Set();
+    renderPage();
+    fireEvent.click(option('Web Development'));
+    fireEvent.click(option('Git'));
+    fireEvent.click(proceed());
+    expect(saveInterests).toHaveBeenCalledWith(['git', 'web-dev']);
+    await waitFor(() => expect(refreshUser).toHaveBeenCalled());
   });
 
   it('sends on to the dashboard a student who already answered', () => {

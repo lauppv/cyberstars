@@ -322,6 +322,8 @@ const INTEREST_NAMES: Record<Lang, Record<Interest, string>> = {
     c: 'C',
     java: 'Java',
     linux: 'Linux',
+    git: 'Git',
+    'web-dev': 'web development',
     algorithms: 'algorithm challenges',
   },
   ro: {
@@ -329,6 +331,8 @@ const INTEREST_NAMES: Record<Lang, Record<Interest, string>> = {
     c: 'C',
     java: 'Java',
     linux: 'Linux',
+    git: 'Git',
+    'web-dev': 'dezvoltare web',
     algorithms: 'probleme de algoritmi',
   },
 };

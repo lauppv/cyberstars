@@ -1903,6 +1903,7 @@
       "recursion": "Ce este recursivitatea?",
       "list": "La ce folosește o listă?",
       "linux": "De ce să învăț terminalul Linux?",
+      "git": "De ce folosește toată lumea Git?",
       "stuck": "Ce fac când m-am blocat la o problemă?",
       "debug": "Cum găsesc o greșeală în codul meu?",
       "better": "Cum devin mai bun la programare?",
@@ -1966,6 +1967,7 @@
       "c": "C",
       "java": "Java",
       "linux": "Linux",
+      "git": "Git",
       "web": "Dezvoltare web",
       "algorithms": "Algoritmi"
     },
@@ -2160,6 +2162,81 @@
         "q": "Ce afișează ultima comandă?",
         "options": ["5 3 4", "3", "12", "mon tue wed"]
       },
+      "git1": {
+        "q": "Ce salvează un commit?",
+        "options": [
+          "O fotografie a fișierelor tale în acel moment",
+          "Doar ultimul fișier schimbat",
+          "Fișierele tale pe GitHub",
+          "Un backup al întregului calculator"
+        ]
+      },
+      "git2": {
+        "q": "Ce comandă arată ce fișiere ai schimbat de la ultimul commit?",
+        "options": ["git log", "git status", "git commit", "git init"]
+      },
+      "git3": {
+        "q": "Ce comandă pornește un repository nou în folderul în care ești?",
+        "options": ["git start", "git new", "git clone", "git init"]
+      },
+      "git4": {
+        "q": "Ce face git add notes.txt?",
+        "options": [
+          "Creează notes.txt",
+          "Pune schimbarea din notes.txt în următorul commit",
+          "Face un commit cu notes.txt",
+          "Trimite notes.txt pe remote"
+        ]
+      },
+      "git5": {
+        "q": "Ce e un branch?",
+        "options": [
+          "O copie a întregului folder",
+          "Un folder din .git",
+          "Un nume care arată spre un commit și se mută cu cele noi",
+          "Alt repository pe server"
+        ]
+      },
+      "git6": {
+        "q": "Pe ce branch e commitul \"Fix typo\"?",
+        "options": ["main", "fix", "Pe amândouă", "Pe niciunul"]
+      },
+      "git7": {
+        "q": "Ce face ultima comandă?",
+        "options": [
+          "Aduce commiturile din fix în main",
+          "Șterge branch-ul fix",
+          "Aduce commiturile din main în fix",
+          "Redenumește fix în main"
+        ]
+      },
+      "git8": {
+        "q": "Ai schimbat app.py și nu ai dat git add. Ce comandă aruncă schimbarea?",
+        "options": [
+          "git reset app.py",
+          "git restore app.py",
+          "git restore --staged app.py",
+          "git revert app.py"
+        ]
+      },
+      "git9": {
+        "q": "Un merge s-a oprit la acest conflict. Ce e între <<<<<<< HEAD și =======?",
+        "options": [
+          "Versiunea de pe branch-ul adus",
+          "Versiunea de pe branch-ul tău",
+          "Versiunea de dinainte de ambele schimbări",
+          "O sugestie de la Git"
+        ]
+      },
+      "git10": {
+        "q": "Un commit greșit e deja trimis și echipa l-a luat. Cum îl anulezi fără risc?",
+        "options": [
+          "git reset --hard HEAD~1, apoi git push --force",
+          "Ștergi folderul .git",
+          "git restore .",
+          "git revert <commit>"
+        ]
+      },
       "web1": {
         "q": "Ce tag face cel mai important titlu din pagină?",
         "options": ["<h6>", "<head>", "<h1>", "<title>"]
@@ -2275,6 +2352,8 @@
       "c": "C",
       "java": "Java",
       "linux": "Linux",
+      "git": "Git",
+      "web-dev": "Dezvoltare web",
       "algorithms": "Algoritmi"
     },
     "options": {
@@ -2282,6 +2361,8 @@
       "c": "Cum funcționează programele pe dedesubt: pointeri, memorie, procese și thread-uri.",
       "java": "Programare orientată pe obiecte: clase, interfețe, colecții, stream-uri și thread-uri.",
       "linux": "Un terminal adevărat în browser: fișiere, grep, pipe-uri și permisiuni.",
+      "git": "Salvezi fiecare versiune a muncii tale, te întorci în timp și lucrezi în echipă cu branch-uri.",
+      "web-dev": "Construiești pagini web în browser: HTML, CSS și JavaScript, de la primul tag la un site întreg.",
       "algorithms": "Probleme de la ușor la greu în Python, Java și C, verificate de evaluator."
     },
     "continue": "Continuă",

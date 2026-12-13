@@ -1848,6 +1848,7 @@
       "recursion": "What is recursion?",
       "list": "What is a list good for?",
       "linux": "Why learn the Linux terminal?",
+      "git": "Why does everyone use Git?",
       "stuck": "What do I do when I'm stuck on a problem?",
       "debug": "How do I find a bug in my code?",
       "better": "How do I get better at programming?",
@@ -1911,6 +1912,7 @@
       "c": "C",
       "java": "Java",
       "linux": "Linux",
+      "git": "Git",
       "web": "Web Development",
       "algorithms": "Algorithms"
     },
@@ -2105,6 +2107,81 @@
         "q": "What does the last command print?",
         "options": ["5 3 4", "3", "12", "mon tue wed"]
       },
+      "git1": {
+        "q": "What does a commit save?",
+        "options": [
+          "A snapshot of your files at that moment",
+          "Only the file you changed last",
+          "Your files on GitHub",
+          "A backup of your whole computer"
+        ]
+      },
+      "git2": {
+        "q": "Which command shows which files you changed since the last commit?",
+        "options": ["git log", "git status", "git commit", "git init"]
+      },
+      "git3": {
+        "q": "Which command starts a new repository in the folder you're in?",
+        "options": ["git start", "git new", "git clone", "git init"]
+      },
+      "git4": {
+        "q": "What does git add notes.txt do?",
+        "options": [
+          "Creates notes.txt",
+          "Puts the change in notes.txt in the next commit",
+          "Makes a commit with notes.txt",
+          "Sends notes.txt to the remote"
+        ]
+      },
+      "git5": {
+        "q": "What is a branch?",
+        "options": [
+          "A copy of the whole folder",
+          "A folder inside .git",
+          "A name that points to a commit and moves with new ones",
+          "Another repository on the server"
+        ]
+      },
+      "git6": {
+        "q": "Which branch has the commit \"Fix typo\"?",
+        "options": ["main", "fix", "Both", "Neither"]
+      },
+      "git7": {
+        "q": "What does the last command do?",
+        "options": [
+          "Brings the commits of fix into main",
+          "Deletes the branch fix",
+          "Brings the commits of main into fix",
+          "Renames fix to main"
+        ]
+      },
+      "git8": {
+        "q": "You changed app.py and haven't run git add. Which command throws your change away?",
+        "options": [
+          "git reset app.py",
+          "git restore app.py",
+          "git restore --staged app.py",
+          "git revert app.py"
+        ]
+      },
+      "git9": {
+        "q": "A merge stopped on this conflict. What is between <<<<<<< HEAD and =======?",
+        "options": [
+          "The version from the branch being merged in",
+          "The version on your own branch",
+          "The version before both changes",
+          "A suggestion from Git"
+        ]
+      },
+      "git10": {
+        "q": "A bad commit is already pushed and your team has pulled it. What is the safe way to undo it?",
+        "options": [
+          "git reset --hard HEAD~1, then git push --force",
+          "Delete the .git folder",
+          "git restore .",
+          "git revert <commit>"
+        ]
+      },
       "web1": {
         "q": "Which tag makes the most important heading of a page?",
         "options": ["<h6>", "<head>", "<h1>", "<title>"]
@@ -2220,6 +2297,8 @@
       "c": "C",
       "java": "Java",
       "linux": "Linux",
+      "git": "Git",
+      "web-dev": "Web Development",
       "algorithms": "Algorithms"
     },
     "options": {
@@ -2227,6 +2306,8 @@
       "c": "How programs really work: pointers, memory, processes and threads.",
       "java": "Object-oriented programming: classes, interfaces, collections, streams and threads.",
       "linux": "A real terminal in your browser: files, grep, pipes and permissions.",
+      "git": "Save every version of your work, go back in time, and work in a team with branches.",
+      "web-dev": "Build web pages in the browser: HTML, CSS and JavaScript, from your first tag to a whole site.",
       "algorithms": "Problems from easy to hard in Python, Java and C, checked by the judge."
     },
     "continue": "Continue",
