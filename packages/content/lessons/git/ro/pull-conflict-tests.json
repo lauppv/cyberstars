@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git cat-file -p main:leaderboard.txt",
+      "expected": "1. ada 1200\n2. linus 1150\n3. grace 990\n4. margaret 905\n5. alan 870",
+      "label": "Clasamentul de pe server are toți cei cinci jucători, în ordinea scorului"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git merge-base --is-ancestor 2dfbe19 main && echo yes",
+      "expected": "yes",
+      "label": "Commit-ul lui Oliver e tot în istoric"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars rev-parse main; git -C server/cyberstars.git rev-parse main) | sort -u | wc -l",
+      "expected": "1",
+      "label": "main-ul tău și cel de pe server sunt la fel"
+    }
+  ]
+}

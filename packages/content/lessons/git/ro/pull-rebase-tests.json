@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git log -2 --format=%s main",
+      "expected": "Add the about page\nAdd margaret to the leaderboard",
+      "label": "main-ul serverului se termină cu commit-ul lui Oliver, apoi cu al tău"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git rev-list --merges --count main",
+      "expected": "0",
+      "label": "Nu s-a făcut niciun commit de merge"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars rev-parse main; git -C server/cyberstars.git rev-parse main) | sort -u | wc -l",
+      "expected": "1",
+      "label": "main-ul tău și cel de pe server sunt la fel"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git log -2 --format=%s main",
+      "expected": "Add the stats page\nWrite the release notes",
+      "label": "main-ul serverului se termină cu commit-ul lui Lukas, apoi cu al tău"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git rev-list --merges --count main",
+      "expected": "0",
+      "label": "Nu s-a făcut niciun commit de merge"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git cat-file -t v2.0",
+      "expected": "tag",
+      "label": "Serverul are tag-ul adnotat v2.0"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C server/cyberstars.git rev-parse 'v2.0^{commit}'; git -C server/cyberstars.git rev-parse main) | sort -u | wc -l",
+      "expected": "1",
+      "label": "E pe commit-ul tău"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git for-each-ref --format='%(refname:short)' refs/heads",
+      "expected": "main",
+      "label": "Pe server a rămas doar main"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars for-each-ref --format='%(refname:short)' refs/heads",
+      "expected": "main",
+      "label": "Pe calculatorul tău a rămas doar main"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars for-each-ref --format='%(refname:short)' refs/remotes",
+      "expected": "origin/HEAD\norigin/main",
+      "label": "Branch-urile tale remote-tracking sunt la fel cu cele de pe server"
+    }
+  ]
+}
