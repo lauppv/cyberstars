@@ -2,25 +2,25 @@
 Maya: Pentru ședința echipei: câte commit-uri a făcut fiecare dintre noi? Pune-i primii pe cei care au cele mai multe.
 ```
 
-**git shortlog** grupează istoricul după autor. Cu `-s` arată doar câte commit-uri a
-făcut fiecare, iar `-n` îi pune primii pe cei cu cele mai multe:
+**git shortlog** grupează istoricul după autor, ca să vezi cine ce commit-uri a făcut.
+Cu `-s` (de la „summary”, rezumat) dă doar câte commit-uri a făcut fiecare persoană, iar
+cu `-n` (de la „numbered”) îi pune primii pe cei cu cele mai multe:
 
 ```bash
 git shortlog -sn HEAD
 ```
 
-Dă-i branch-ul sau commit-ul de la care să numere, aici `HEAD`. Fără el,
-`git shortlog` citește în schimb un log de la intrare, iar în terminalul ăsta
-intrarea e goală, așa că nu afișează nimic.
+De ce `HEAD` la final? Spune de unde să înceapă numărătoarea. Fără el, `git shortlog`
+așteaptă să i se trimită rezultatul lui `git log`. Aici nu i se trimite nimic, așa că nu
+afișează nimic. Deci dă-i mereu `HEAD` sau numele unui branch.
 
-Fără `-s`, arată mesajele de commit ale fiecărei persoane sub numele ei, un rezumat
-rapid pentru notele unui release. Și celelalte filtre merg:
-`git shortlog -sn --since=2026-03-14
-HEAD` numără doar ultimele zile.
+Fără `-s`, arată mesajele fiecărei persoane sub numele ei: un rezumat rapid când scrii
+notele unei versiuni. Celelalte filtre merg și ele: `git shortlog -sn --since=2026-03-14
+HEAD` numără doar ultimele câteva zile.
 
-Numărul de commit-uri spune puțin despre câtă muncă a făcut cineva. Commit-urile
-mici și clare sunt un lucru bun, așa că citește-l ca pe o imagine a istoricului, nu
-ca pe un scor.
+O vorbă de grijă: numărul de commit-uri spune puțin despre câtă muncă a făcut cineva.
+Commit-urile mici și clare sunt un obicei bun, așa că un om atent poate avea multe.
+Citește numerele ca o imagine a istoricului, nu ca un scor.
 
 ---
 

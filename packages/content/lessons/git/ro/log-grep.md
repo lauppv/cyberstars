@@ -2,24 +2,26 @@
 Camille: Pentru notițele lunare am nevoie de fiecare reparație pe care am făcut-o. Poți găsi commit-urile al căror mesaj conține Fix?
 ```
 
-`--grep` filtrează după **mesaj**: păstrează commit-urile al căror mesaj conține
-textul pe care i-l dai.
+`--grep` filtrează după **mesaj**: păstrează commit-urile al căror mesaj conține textul
+pe care îl dai. Numele vine de la `grep`, comanda din Linux care caută în text.
 
 ```bash
 git log --oneline --grep=footer
 ```
 
-Literele mari și mici contează: `--grep=fix` nu găsește `Fix the footer`. Adaugă
-`-i` ca să nu mai conteze:
+Și aici contează literele mari: `--grep=fix` nu găsește `Fix the footer`. Adaugă `-i`
+ca să nu mai conteze. `i` vine de la „ignore case”, adică „nu ține cont dacă literele
+sunt mari sau mici”:
 
 ```bash
 git log --oneline -i --grep=fix
 ```
 
-Mesajele bune fac asta posibil: când fiecare reparație de bug începe cu `Fix`, un
-singur `--grep` le arată pe toate. Încă un motiv să scrii mesaje clare.
+Aici se văd roadele mesajelor bune. Când fiecare reparație începe cu `Fix`, un singur
+`--grep` le găsește pe toate. Încă un motiv să scrii mesaje clare.
 
-`--author`, `--since` și `--grep` se combină: trebuie să se potrivească toate.
+Filtrele merg și împreună: `--author`, `--since` și `--grep` într-o singură comandă
+păstrează doar commit-urile care se potrivesc cu toate.
 
 ---
 
