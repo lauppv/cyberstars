@@ -34,7 +34,8 @@ cyberstars/
 │       ├── visuals.ts             # Puts a multi-language course's named visuals into its lessons
 │       ├── lessons/               # Courses: python (112), c (106), java (109), linux (55),
 │       │                          #   trees-graphs (12) in python/, java/, c/ plus visuals/,
-│       │                          #   and web-dev (375, English + ro/)
+│       │                          #   web-dev (375, English + ro/) and git (56, English,
+│       │                          #   closed to all but admins on production for now)
 │       ├── algorithms/            # Challenge sets: python (20), java (20), c (40), and
 │       │                          #   trees-graphs (40) in python/, java/, c/
 │       ├── projects/              # Projects: python, java, c and linux, 10 each, catalogued
@@ -147,7 +148,7 @@ There is no endpoint that marks a lesson complete: only the judge does, on a pas
 
 The judge runs the student's code in the owner's container and the reference solution in a container of the judge's own, which no student's code enters, and compares the outputs on the server, so neither the solution nor the expected output reaches the student's container. It stops at the first failing test and never shows a hidden test's expected output.
 
-### Terminal (Linux course)
+### Terminal (Linux and Git courses)
 
 | Method | Endpoint                    | Auth  | Description                                            |
 | ------ | --------------------------- | ----- | ------------------------------------------------------ |
@@ -155,6 +156,8 @@ The judge runs the student's code in the owner's container and the reference sol
 | POST   | `/api/terminal/exec`        | Owner | Run a command (30/min)                                 |
 | POST   | `/api/terminal/check`       | Owner | Check the sandbox's state; a pass completes the lesson |
 | DELETE | `/api/terminal/session/:id` | Owner | Close the terminal                                     |
+
+A Git lesson's session also sends the repository's picture with every answer, and opens only for admins on production while the course is closed (404 for anyone else).
 
 A Linux project opens the same terminal, with `{ project: <slug>, lang }` in the session request (the language's own files), and is checked with `POST /api/terminal/project-check` (`{ sessionId, project }`), whose pass finishes it for a student.
 
