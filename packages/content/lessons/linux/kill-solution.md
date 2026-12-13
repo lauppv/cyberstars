@@ -1,7 +1,7 @@
 ```bash
 ps aux | grep nav-computer
-kill 39
-kill -9 39
+kill $(pgrep -f nav-computer)
+kill -9 $(pgrep -f nav-computer)
 mkdir incident-log
 ps aux > incident-log/after-kill.txt
 grep -c nav-computer incident-log/after-kill.txt
