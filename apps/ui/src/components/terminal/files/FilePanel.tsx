@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   ArrowLeft,
@@ -42,6 +42,9 @@ interface Props {
   onSave: SaveFile;
   // Called as the student types in the editor
   onEdit?: () => void;
+  // Told which file is open and whether the editor holds unsaved changes to
+  // it, null when none is (and when the panel goes)
+  onOpenChange?: (open: OpenFileState | null) => void;
   // The pane's split with the terminal under it (`useResizeSplit`): the
   // panel's height as a percentage, and the divider under it that drags it
   split?: { size: number; dragging: boolean; onPointerDown: (e: React.PointerEvent) => void };
@@ -50,12 +53,24 @@ interface Props {
 const iconButton =
   'flex items-center gap-1.5 px-2 py-1 rounded-[var(--radius-sm)] text-[12px] font-semibold bg-transparent border border-[var(--border)] text-[var(--text2)] hover:text-[var(--text)] hover:bg-[var(--surface)] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition';
 
-export function FilePanel({ files, onRead, onSave, onEdit, split }: Props) {
+export interface OpenFileState {
+  path: string;
+  unsaved: boolean;
+}
+
+export function FilePanel({ files, onRead, onSave, onEdit, onOpenChange, split }: Props) {
   const { t } = useTranslation();
   const [folded, setFolded] = useState(readFolded);
   const [closedFolders, setClosedFolders] = useState<Set<string>>(() => new Set());
   const file = useOpenFile(files, onRead, onSave);
   const { opened, notice } = file;
+  const openPath = opened?.path ?? null;
+  const { dirty } = file;
+  useEffect(() => {
+    if (!onOpenChange) return;
+    onOpenChange(openPath === null ? null : { path: openPath, unsaved: dirty });
+    return () => onOpenChange(null);
+  }, [onOpenChange, openPath, dirty]);
   const tree = useMemo(() => (files.kind === 'files' ? buildFileTree(files.entries) : []), [files]);
 
   const toggle = () => {

@@ -10,7 +10,7 @@ import type {
 import { TerminalTestResults } from './TerminalTestResults';
 import { TutorFace } from '../tutor/TutorFace';
 import { RepoPanel } from './git/RepoPanel';
-import { FilePanel } from './files/FilePanel';
+import { FilePanel, type OpenFileState } from './files/FilePanel';
 import type { ReadFile, SaveFile } from './files/useOpenFile';
 import { confirmLeave } from './files/leaveGuard';
 import { useResizeSplit } from '../../hooks/useResizeSplit';
@@ -46,6 +46,8 @@ interface Props {
     onSave: SaveFile;
     // Called as the student types, to keep the session alive
     onEdit?: () => void;
+    // Told which file is open in the panel, for the tutor
+    onOpenChange?: (open: OpenFileState | null) => void;
   };
 }
 
@@ -254,6 +256,7 @@ export function TerminalPanel({
             onRead={filePanel.onRead}
             onSave={filePanel.onSave}
             onEdit={filePanel.onEdit}
+            onOpenChange={filePanel.onOpenChange}
             split={filesSplit}
           />
         )}

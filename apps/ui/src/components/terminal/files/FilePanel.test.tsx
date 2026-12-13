@@ -198,6 +198,28 @@ describe('FilePanel', () => {
     await waitFor(() => expect(save).toHaveBeenCalledWith('app/plan.txt', 'start\nmine\n', '8:3'));
   });
 
+  it('tells which file is open and whether it holds unsaved changes, for the tutor', async () => {
+    const onOpenChange = vi.fn();
+    const { unmount } = render(
+      <FilePanel files={FILES} onRead={read} onSave={save} onOpenChange={onOpenChange} />,
+    );
+    expect(onOpenChange).toHaveBeenLastCalledWith(null);
+    await openPlan();
+    expect(onOpenChange).toHaveBeenLastCalledWith({ path: 'app/plan.txt', unsaved: false });
+
+    type('more\n');
+    expect(onOpenChange).toHaveBeenLastCalledWith({ path: 'app/plan.txt', unsaved: true });
+    save.mockResolvedValueOnce({ saved: true, version: '11:2', files: FILES });
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    await waitFor(() =>
+      expect(onOpenChange).toHaveBeenLastCalledWith({ path: 'app/plan.txt', unsaved: false }),
+    );
+
+    // A new session's panel (Reset, another lesson) starts with none open
+    unmount();
+    expect(onOpenChange).toHaveBeenLastCalledWith(null);
+  });
+
   it('folds away, and stays folded on this device', () => {
     const { unmount } = show();
     fireEvent.click(screen.getByRole('button', { name: 'Hide the files' }));
