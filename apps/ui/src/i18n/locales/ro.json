@@ -581,7 +581,8 @@
       "algo-trees-graphs": "Probleme cu arbori de la ușor la greu, în Python, Java sau C: adâncime, imagini în oglindă, arbori binari de căutare, niveluri și drumuri. Fiecare problemă există în toate trei și poți schimba limbajul la oricare dintre ele.",
       "trees-graphs": "Structurile din spatele folderelor, hărților și rețelelor, predate în Python, Java sau C: fiecare lecție există în toate trei și poți schimba limbajul la oricare dintre ele.",
       "web": "Construiești pagini web de la zero: structura cu HTML, aspectul cu CSS, apoi le dai viață cu JavaScript.",
-      "web-dev": "Construiești un site al tău, pagină cu pagină: scrii fiecare pagină în HTML, îi dai aspect cu CSS, apoi îi dai viață cu JavaScript și o vezi cum se schimbă pe măsură ce scrii."
+      "web-dev": "Construiești un site al tău, pagină cu pagină: scrii fiecare pagină în HTML, îi dai aspect cu CSS, apoi îi dai viață cu JavaScript și o vezi cum se schimbă pe măsură ce scrii.",
+      "git": "Intri în echipa care face CyberStars și înveți Git pe codul ei: îți salvezi munca în commituri, repari greșeli, lucrezi pe branch-uri, colaborezi cu colegii și recuperezi munca pierdută, într-un terminal adevărat, cu istoricul desenat live."
     },
     "lessons_few": "lecții",
     "names": {
@@ -595,7 +596,8 @@
       "algo-c": "Algoritmi C",
       "algo-trees-graphs": "Algoritmi pe arbori și grafuri",
       "web": "Dezvoltare web",
-      "web-dev": "Dezvoltare web"
+      "web-dev": "Dezvoltare web",
+      "git": "Git"
     }
   },
   "algorithms": {

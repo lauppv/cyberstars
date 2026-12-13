@@ -32,6 +32,17 @@ const GLYPHS: Record<string, ReactNode> = {
       <path d="M-10 -5 L-4 0 L-10 5 M0 6 H10" />
     </>
   ),
+  // Three lines, the outer two joining the middle one at different heights:
+  // work on branches coming back together
+  git: (
+    <>
+      <path d="M0 18 V-18 M-12 18 V8 C-12 0 0 0 0 -8 M12 18 V14 C12 8 0 8 0 2" />
+      <circle cx="0" cy="-18" r="3.4" fill="currentColor" stroke="none" />
+      <circle cx="-12" cy="18" r="3.4" fill="currentColor" stroke="none" />
+      <circle cx="0" cy="18" r="3.4" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="18" r="3.4" fill="currentColor" stroke="none" />
+    </>
+  ),
   'trees-graphs': (
     <>
       <circle cx="0" cy="-12" r="5" />
@@ -141,6 +152,31 @@ const PART_GLYPHS: Record<string, ReactNode> = {
     </>
   ),
   watchdog: <path d="M-18 2 H-9 L-5 -10 L1 14 L5 2 H18" />,
+  // Git: what the student does to the history in each part
+  'first-repository': (
+    <>
+      <path d="M0 -8 V-4 M0 4 V8" />
+      <circle cx="0" cy="-12" r="4" />
+      <circle cx="0" cy="0" r="4" />
+      <circle cx="0" cy="12" r="4" />
+    </>
+  ),
+  'broke-something': <path d="M-12 -6 H6 A9 9 0 0 1 6 12 H-6 M-6 -12 L-12 -6 L-6 0" />,
+  branches: (
+    <>
+      <path d="M-8 16 V-16 M-8 6 C-8 -2 8 -2 8 -10" />
+      <circle cx="8" cy="-13" r="3.4" fill="currentColor" stroke="none" />
+    </>
+  ),
+  teamwork: <path d="M-7 14 V-14 M-13 -8 L-7 -14 L-1 -8 M7 -14 V14 M1 8 L7 14 L13 8" />,
+  rescue: (
+    <>
+      <circle cx="0" cy="0" r="16" />
+      <circle cx="0" cy="0" r="7" />
+      <path d="M-11.3 -11.3 L-5 -5 M11.3 -11.3 L5 -5 M-11.3 11.3 L-5 5 M11.3 11.3 L5 5" />
+    </>
+  ),
+  'final-project': <path d="M-10 17 V-16 H12 L6 -9 L12 -2 H-10" />,
 };
 
 export function partGlyph(partKey: string): ReactNode {
