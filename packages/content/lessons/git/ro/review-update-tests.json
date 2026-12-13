@@ -1,0 +1,35 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars rev-parse quiz; git -C server/cyberstars.git rev-parse quiz) | sort -u | wc -l",
+      "expected": "1",
+      "label": "quiz de pe server e branch-ul tău"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git log -4 --format=%s quiz",
+      "expected": "Link the quiz\nAdd the quiz script\nAdd the quiz page\nAdd the loops lesson",
+      "label": "Cele trei commit-uri ale lui sunt peste ale Sofiei"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git cat-file -p quiz~2:quiz/index.html | grep -c '<h1>Daily Quiz</h1>'",
+      "expected": "1",
+      "label": "cu reparațiile tale"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git log -1 --format=%s main",
+      "expected": "Add the loops lesson",
+      "label": "main de pe server nu s-a schimbat"
+    }
+  ],
+  "forbids": [
+    {
+      "kind": "command",
+      "name": "git push --force",
+      "pattern": "\\bgit\\s+push\\b.*\\s(--force(\\s|$)|-f\\b)"
+    }
+  ]
+}
