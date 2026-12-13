@@ -325,8 +325,8 @@
       },
       "linux": {
         "title": "Linux terminal",
-        "text": "A real terminal right in the page, with missions to solve on a machine of your own.",
-        "picture": "A Linux terminal: pwd, ls and ls reports, each with its output."
+        "text": "A real terminal right in the page and a story: you get into the server of a bank that hides something, and you find it with grep, pipes and scripts of your own.",
+        "picture": "A terminal on the bank's server: grep counts 36 transfers to HX accounts, a pipe lists the three accounts, and a script runs."
       },
       "tutor": {
         "title": "An AI tutor",

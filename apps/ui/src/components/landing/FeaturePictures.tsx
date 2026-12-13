@@ -185,39 +185,45 @@ export function ProjectsPicture() {
   );
 }
 
-// The first steps of the Linux course (pwd, ls), in the lesson terminal's
-// prompt and colours, with the Romanian lesson's own file names on a Romanian page
-const SESSION: Record<'en' | 'ro', [string, string][]> = {
-  en: [
-    ['pwd', '/home/student'],
-    ['ls', 'mission.txt  reports  tools'],
-    ['ls reports', 'january.log  february.log'],
-  ],
-  ro: [
-    ['pwd', '/home/student'],
-    ['ls', 'misiune.txt  rapoarte  unelte'],
-    ['ls rapoarte', 'ianuarie.log  februarie.log'],
-  ],
-};
+// Commands with what they print, in the lesson terminal's prompt and colours,
+// the cursor waiting after the last one; a long command wraps anywhere, as in
+// a terminal
+function TerminalLines({ prompt, session }: { prompt: string; session: [string, string][] }) {
+  return (
+    <div className="font-mono text-[11px] min-[400px]:text-[12px] leading-[1.7]">
+      {session.map(([command, output]) => (
+        <div key={command}>
+          <div className="break-all">
+            <span className="text-[#7EE787]">{prompt} </span>
+            {command}
+          </div>
+          {output && <div className="text-[var(--text2)] whitespace-pre">{output}</div>}
+        </div>
+      ))}
+      <div>
+        <span className="text-[#7EE787]">{prompt} </span>
+        <span className="inline-block w-[7px] h-[14px] align-middle bg-[var(--text2)]" />
+      </div>
+    </div>
+  );
+}
+
+// The course's story: the intern's old account open on Halvenor's server,
+// the bank's own files (the same in English and Romanian, as in the lessons)
+// searched with grep, a pipe and a script. None of it is a mission's
+// solution; the outputs are what the lessons' server prints.
+const LINUX_SESSION: [string, string][] = [
+  ['grep -c HX- data/ledger/transfers.log', '36'],
+  ["grep HX- data/ledger/transfers.log | cut -d ' ' -f 5 | sort -u", 'HX-2208\nHX-4471\nHX-9035'],
+  ['bash ops/tools/check-disk.sh', 'done'],
+];
 
 export function LinuxPicture() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   return (
-    <Box label={t('landing.features.linux.picture')}>
-      <div className="h-[220px] -m-4 p-4 font-mono text-[12px] leading-[1.7] bg-[rgba(13,17,23,0.3)]">
-        {SESSION[i18n.language === 'ro' ? 'ro' : 'en'].map(([command, output]) => (
-          <div key={command}>
-            <div>
-              <span className="text-[#7EE787]">student@sandbox:~$ </span>
-              {command}
-            </div>
-            <div className="text-[var(--text2)] whitespace-pre">{output}</div>
-          </div>
-        ))}
-        <div>
-          <span className="text-[#7EE787]">student@sandbox:~$ </span>
-          <span className="inline-block w-[7px] h-[14px] align-middle bg-[var(--text2)]" />
-        </div>
+    <Box label={t('landing.features.linux.picture')} height="min-h-[220px]">
+      <div className="min-h-[220px] -m-4 p-4 bg-[rgba(13,17,23,0.3)]">
+        <TerminalLines prompt="student@sandbox:~/halvenor$" session={LINUX_SESSION} />
       </div>
     </Box>
   );

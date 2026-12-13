@@ -91,11 +91,18 @@ describe('FeaturesSection', () => {
     expect(picture).toHaveTextContent('5Group Anagramshard');
   });
 
-  it('shows a Linux session in the lesson terminal prompt', () => {
+  it("shows the Linux course's story: grep, a pipe and a script on the bank's server", () => {
     renderSection();
-    const picture = parts().getByRole('img', { name: /A Linux terminal/ });
-    expect(picture).toHaveTextContent('student@sandbox:~$ pwd/home/student');
-    expect(picture).toHaveTextContent('mission.txt reports tools');
+    const row = parts().getByRole('heading', { name: 'Linux terminal' }).closest('li')!;
+    expect(row).toHaveTextContent(/server of a bank that hides something/);
+    const picture = within(row).getByRole('img', { name: /A terminal on the bank's server/ });
+    expect(picture).toHaveTextContent(
+      'student@sandbox:~/halvenor$ grep -c HX- data/ledger/transfers.log36',
+    );
+    expect(picture).toHaveTextContent("| cut -d ' ' -f 5 | sort -uHX-2208 HX-4471 HX-9035");
+    expect(picture).toHaveTextContent(
+      'student@sandbox:~/halvenor$ bash ops/tools/check-disk.shdone',
+    );
   });
 
   it("shows the tutor's chat before a conversation starts, its questions leading nowhere", () => {

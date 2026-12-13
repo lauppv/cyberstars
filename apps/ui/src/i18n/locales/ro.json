@@ -352,8 +352,8 @@
       },
       "linux": {
         "title": "Terminalul Linux",
-        "text": "Un terminal adevărat chiar în pagină, cu misiuni de rezolvat pe o mașină doar a ta.",
-        "picture": "Un terminal Linux: pwd, ls și ls rapoarte, fiecare cu rezultatul lui."
+        "text": "Un terminal adevărat chiar în pagină și o poveste: intri pe serverul unei bănci care ascunde ceva și afli ce, cu grep, pipe-uri și scripturile tale.",
+        "picture": "Un terminal pe serverul băncii: grep numără 36 de transferuri către conturi HX, un pipe arată cele trei conturi, iar un script rulează."
       },
       "tutor": {
         "title": "Un tutore AI",
