@@ -1,0 +1,16 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "cat cyberstars/.git/config | grep -c 'email = you@cyberstars.example'",
+      "expected": "1",
+      "label": "This repository's own settings have your team address"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git config --global --get user.email",
+      "expected": "you@example.com",
+      "label": "Your global address is unchanged"
+    }
+  ]
+}

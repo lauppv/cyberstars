@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git config --global --get alias.lg | tr ' ' '\\n' | grep -cxE 'log|--oneline|--graph|--all'",
+      "expected": "4",
+      "label": "git lg is a global alias for the graph of every branch"
+    },
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "git lg",
+        "pattern": "\\bgit\\s+lg\\b"
+      },
+      "expected": "* 5314f7f Add a footer",
+      "match": "contains",
+      "label": "You used it"
+    }
+  ]
+}
