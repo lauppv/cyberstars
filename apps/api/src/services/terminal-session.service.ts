@@ -23,13 +23,14 @@ import { dockerExec, killLeftovers, SANDBOX_KEEPALIVE } from '@cyberstars-framew
 import { sandbox, SANDBOX_LABEL } from './sandbox.js';
 import { readGitState } from './git-state.js';
 import { listFiles, readFile, writeFile } from './terminal-files.js';
+import { LINUX_SANDBOX_IMAGE } from '../runtimes/registry.js';
 
 // Loaded only when a signed-in student's project keeps its files: the
 // repository brings the database's settings with it, and check:tests starts
 // lesson sessions without them
 const projectsRepo = () => import('../repositories/projects.repository.js');
 
-const IMAGE = 'cyberstars-linux-sandbox';
+const IMAGE = LINUX_SANDBOX_IMAGE;
 const IDLE_TTL = 15 * 60 * 1000;
 const EXEC_TIMEOUT = 5;
 // Each session is a live 128 MB sandbox container, so the total must be bounded

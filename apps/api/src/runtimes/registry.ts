@@ -21,6 +21,11 @@ const webRuntime: LanguageRuntime = {
   pids: '192',
 };
 
+// The terminal's sandbox, for the Linux course's lessons and projects: an
+// image of the app's own (runtimes/linux-sandbox), started by the terminal's
+// sessions rather than as a language of the code sandbox
+export const LINUX_SANDBOX_IMAGE = 'cyberstars-linux-sandbox';
+
 // The languages code runs in, by the name a run asks the sandbox for: the
 // sandbox's own presets, and the web judge's. The only list of them on the server
 export const LANGUAGES: Record<string, LanguageRuntime> = {
