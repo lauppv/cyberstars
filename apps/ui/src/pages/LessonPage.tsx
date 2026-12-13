@@ -230,8 +230,8 @@ export function LessonPage() {
   });
   // Dev mode, the layout of every wide window, has splits of its own, kept on
   // the device: the statement narrow on the left, the output low under the
-  // code. Linux lessons keep the plain layout
-  const devMode = useDevMode() && !isTerminal;
+  // code (a Linux lesson's terminal takes the whole right side)
+  const devMode = useDevMode();
   // Dev mode's window holds the whole screen, so its sidebar floats over the
   // lesson: opened to go somewhere else, not to keep beside the code
   const sidebar = useSidebar();
