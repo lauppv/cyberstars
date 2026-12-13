@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git log -1 --format=%s release-2.1",
+      "expected": "Set the version to 2.1.0",
+      "label": "The server has release-2.1 with your commit"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C server/cyberstars.git rev-parse release-2.1~1; git -C server/cyberstars.git rev-parse main) | sort -u | wc -l",
+      "expected": "1",
+      "label": "It starts at main's newest commit"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git cat-file -p release-2.1:VERSION",
+      "expected": "2.1.0",
+      "label": "VERSION is 2.1.0 there"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git log -1 --format=%s main",
+      "expected": "Add dark mode",
+      "label": "The server's main didn't change"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --abbrev-ref release-2.1@{upstream}",
+      "expected": "origin/release-2.1",
+      "label": "Your release-2.1 tracks origin/release-2.1"
+    }
+  ]
+}

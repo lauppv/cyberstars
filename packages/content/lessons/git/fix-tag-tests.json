@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git cat-file -t v2.1",
+      "expected": "tag",
+      "label": "The server has v2.1, an annotated tag"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C server/cyberstars.git rev-list -n 1 v2.1; git -C server/cyberstars.git rev-parse release-2.1) | sort -u | wc -l",
+      "expected": "1",
+      "label": "It is on Set the version to 2.1.0"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git for-each-ref --format='%(contents:subject)' refs/tags/v2.1",
+      "expected": "Release 2.1",
+      "label": "Its message is Release 2.1"
+    }
+  ]
+}
