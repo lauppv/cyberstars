@@ -699,7 +699,8 @@ export function LessonPage() {
   if (isLoading) {
     return (
       <div className="h-screen flex flex-col bg-transparent text-[var(--text)]">
-        <Topbar />
+        {/* Dev mode has no topbar, so it doesn't flash one while loading */}
+        {!devMode && <Topbar />}
         <div className="flex-1 flex items-center justify-center">
           <LoadingSpinner />
         </div>
