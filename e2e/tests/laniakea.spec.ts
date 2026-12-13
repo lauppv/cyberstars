@@ -79,6 +79,8 @@ async function takeTest(page: Page, slug: string, right: (index: number) => bool
   const { questions } = await landOnFirstSteps(page, slug);
 
   const dialog = page.getByRole('dialog');
+  await expect(dialog.getByText("Planet's shields")).toBeVisible();
+  await expect(dialog.getByText('Your ship')).toBeVisible();
   for (let i = 0; ; i++) {
     const q = questions[i];
     const answer = answers.get(keyOf(q));
@@ -121,6 +123,9 @@ test('conquers First steps with every answer right', async ({ page }) => {
 
   const board = page.getByRole('region', { name: 'Board' });
   await expect(board.getByRole('button', { name: /First steps.*Can grow again in/ })).toBeVisible();
+  // the first planet makes a pilot, and the guide has nothing left to say
+  await expect(page.getByText('Pilot', { exact: true })).toBeVisible();
+  await expect(page.getByText(/Hold W to fly|close enough/)).toBeHidden();
 });
 
 test('a test with five wrong answers holds the planet for another try', async ({ page }) => {
