@@ -5,7 +5,7 @@ Lukas: Scuze, eu sunt de vină: marți am făcut din greșeală commit la server
 Maya: Și folderul tău tmp cu experimente poate să dispară. Logurile însă nu: Lukas le citește.
 ```
 
-Iată trusa de unelte a părții ăsteia:
+Iată trusa de unelte din partea asta:
 
 | Comanda                                | Anulează                                        |
 | -------------------------------------- | ----------------------------------------------- |
@@ -24,12 +24,12 @@ poți rescrie.
 
 ---
 
-## Misiune: Bugul de vineri
+## Misiune: Bug-ul de vineri
 
 1. Aruncă schimbările tale din `index.html`.
 2. Anulează commit-ul lui Diego, fără să schimbi istoricul pe care echipa îl are deja.
-3. Fă ca Git să ignore toate fișierele de log, să nu mai urmărească `server.log`, dar
-   păstrează fișierul, și fă commit la asta.
+3. Fă ca Git să ignore toate fișierele de log și să nu mai urmărească `server.log`, dar
+   păstrează fișierul. Apoi fă commit la asta.
 4. Șterge folderul `tmp` cu tot ce e în el și păstrează fișierele de log pe disc.
 
 **Rezultat așteptat**

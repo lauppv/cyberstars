@@ -1030,7 +1030,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'reset-hard': 'O iei de la capăt',
     'detached-head': 'O vizită în trecut',
     'practice-undo': 'Exercițiu: trei greșeli',
-    'recap-broke-something': 'Recapitulare: bugul de vineri',
+    'recap-broke-something': 'Recapitulare: bug-ul de vineri',
     'git-branch': 'git branch: o linie separată',
     'git-switch': 'git switch: treci de la un branch la altul',
     'switch-create': 'Creezi și treci pe el dintr-odată',
