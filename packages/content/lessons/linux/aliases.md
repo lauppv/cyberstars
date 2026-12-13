@@ -25,10 +25,10 @@ An alias lasts until the terminal closes. The ones you want every day go into
 ## Mission: Newest First
 
 When you open the case folder, you always want to see the files newest first. Make an
-alias `lt` for the listing that puts the most recently changed file at the top. Then use
+alias `lt` that lists just the names, the most recently changed file at the top. Then use
 it in `~/.cache-sync/proof`.
 
 **Expected result**
 
-The alias `lt` lists the folder it is run in, newest first, and you ran it in
+The alias `lt` lists the names in the folder it is run in, newest first, and you ran it in
 `.cache-sync/proof`.

@@ -25,10 +25,10 @@ Un alias ține până se închide terminalul. Cele pe care le vrei în fiecare z
 ## Misiune: Cele mai noi primele
 
 Când deschizi folderul cazului, vrei mereu să vezi fișierele de la cel mai nou. Fă un alias
-`lt` pentru listarea care pune sus fișierul schimbat cel mai recent. Apoi folosește-l în
+`lt` care listează doar numele, cu fișierul schimbat cel mai recent sus. Apoi folosește-l în
 `~/.cache-sync/proof`.
 
 **Rezultat așteptat**
 
-Alias-ul `lt` listează folderul în care e rulat, de la cel mai nou, iar tu l-ai rulat în
+Alias-ul `lt` listează numele din folderul în care e rulat, de la cel mai nou, iar tu l-ai rulat în
 `.cache-sync/proof`.
