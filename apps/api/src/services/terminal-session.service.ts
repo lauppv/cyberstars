@@ -67,12 +67,17 @@ interface Session {
   lastActivity: number;
   // The network a guest's session counts against (guest-sandboxes.ts)
   guestIp?: string;
+  // The lesson the session was started for, whose judge it answers to, in
+  // the language of its files
+  lesson?: SessionLesson;
   // The Linux project the session was started for, whose judge it answers to,
   // and the language of its files, whose checks it answers to and whose kept
   // files it keeps
   project?: string;
   projectLang?: ProjectLang;
-  // The pids of the setup's programs, spared when a command's leftovers go
+  // The setup's programs, spared when a command's leftovers go: each as
+  // `pid:start`, its start time from /proc, because a pid freed when the
+  // student kills one can go to a process of theirs
   keep: string[];
   // The signed-in student whose project files this session keeps
   keeperId?: number;
@@ -82,6 +87,14 @@ interface Session {
   git?: boolean;
   // One with a file panel: every answer carries the home folder's files
   filePanel?: boolean;
+}
+
+// A lesson's identity as its session keeps it: the check judges this lesson,
+// in this language, whatever the request names
+interface SessionLesson {
+  courseKey: string;
+  lessonSlug: string;
+  lang: 'en' | 'ro';
 }
 
 const sessions = new Map<string, Session>();
@@ -188,6 +201,7 @@ export function createSession(
 ): Promise<TerminalSessionInfo> {
   return named(
     startSession(loadSetup(courseKey, lessonSlug, lang), ownerKey, guestIp, {
+      lesson: { courseKey, lessonSlug, lang: lang === 'ro' ? 'ro' : 'en' },
       git: courseKey === GIT_COURSE_KEY,
     }),
     `lesson ${courseKey}/${lessonSlug} (${lang ?? 'en'})`,
@@ -262,9 +276,10 @@ interface KeptFiles {
   history: string[];
 }
 
-// A Linux project's session names the project and, for a signed-in student,
-// who keeps its files; a Git lesson's says so
+// A lesson's session names the lesson, a Linux project's the project and, for
+// a signed-in student, who keeps its files; a Git lesson's says so
 interface SessionKind {
+  lesson?: SessionLesson;
   project?: string;
   keeperId?: number;
   kept?: KeptFiles | null;
@@ -277,7 +292,7 @@ async function startSession(
   setup: TerminalSetup | null,
   ownerKey: string,
   guestIp: string | undefined,
-  { project, keeperId, kept = null, keepClaim, projectLang, git }: SessionKind,
+  { lesson, project, keeperId, kept = null, keepClaim, projectLang, git }: SessionKind,
 ): Promise<TerminalSessionInfo> {
   let cwd = kept?.cwd ?? setup?.cwd ?? '/home/student';
   let repo: GitRepoView | undefined;
@@ -303,6 +318,7 @@ async function startSession(
     printedFrom: 0,
     lastActivity: Date.now(),
     guestIp,
+    lesson,
     project,
     projectLang,
     keep: [],
@@ -425,7 +441,7 @@ function shellQuote(text: string): string {
 // polite stop when the program is stubborn, builds a string that holds its
 // memory, then reads the pipe forever and throws every line away: the student
 // can write to the pipe too, and nothing they write there may run in a
-// process the cleanup spares. Returns its pid.
+// process the cleanup spares. Returns its pid and start time (`pid:start`).
 async function startProgram(
   containerId: string,
   i: number,
@@ -452,7 +468,7 @@ async function startProgram(
       '-c',
       `mkdir ${dir} && ln -s /bin/bash ${dir}/${name} && mkfifo ${dir}/pipe && ` +
         `{ exec -a ${shellQuote(program.cmd)} ${dir}/${name} 0<>${dir}/pipe >/dev/null 2>&1 & } && ` +
-        `echo $! && cat > ${dir}/pipe`,
+        `echo "$!:$(${START_TIME('$!')})" && cat > ${dir}/pipe`,
     ],
     10_000,
     script.join('\n') + '\n',
@@ -505,21 +521,48 @@ async function runSetupCommands(containerId: string, setup: TerminalSetup): Prom
   await killLeftovers(containerId);
 }
 
+// A shell command printing when the process `pid` started, in clock ticks
+// since boot (field 22 of /proc/<pid>/stat, counted after the name, which
+// may hold spaces and brackets). It doesn't change when the process execs.
+const START_TIME = (pid: string) => `sed 's/.*) //' /proc/${pid}/stat 2>/dev/null | cut -d' ' -f20`;
+
 // Like killLeftovers, but sparing the setup's programs: everything else of the
 // student's is stopped first, so nothing can fork while the rest is killed.
+// A program is known by its pid and start time, so a process of the student's
+// that got the pid of one they killed is stopped too. With none to spare,
+// `kill -9 -1` stops them all at once. Then it looks again, and kills again,
+// until nothing of the student's is left; it fails when something still is,
+// or when it can't look (a fork of its own failed, say). A process that ended
+// and waits to be reaped runs nothing and doesn't count, nor does the sleep
+// PID 1 starts again each time it is killed (SANDBOX_KEEPALIVE): a child of
+// PID 1 running the sleep binary itself. Rejects when docker fails or runs
+// out of time too, as something of the student's may still run.
 function killLeftoversBut(containerId: string, keep: string[]): Promise<void> {
-  const others = `ps -o pid= -u student | while read -r p; do case " 1 $$ ${keep.join(' ')} " in *" $p "*) ;; *) echo "$p" ;; esac; done`;
-  const script = `for i in 1 2 3; do kill -STOP $(${others}) 2>/dev/null; done; kill -9 $(${others}) 2>/dev/null; true`;
-  return dockerExec(['exec', containerId, 'sh', '-c', script], 5_000).then(
-    () => {},
-    () => {},
-  );
+  // Sets `left` to the student's processes but PID 1, this shell and the
+  // spared ones, reading the state, parent and start time from
+  // /proc/<pid>/stat (fields 3, 4 and 22, counted after the name, see
+  // START_TIME)
+  const look =
+    'look() { all=$(ps -o pid= -u student) || return 1; left=; for p in $all; do ' +
+    'case " 1 $$ " in *" $p "*) continue ;; esac; ' +
+    `st=$(sed 's/.*) //' /proc/$p/stat 2>/dev/null) || { [ -e /proc/$p ] && return 1; continue; }; ` +
+    'set -- $st; [ "$1" = Z ] && continue; ' +
+    '[ "$2" = 1 ] && [ "$(readlink /proc/$p/exe)" = /usr/bin/sleep ] && continue; ' +
+    `case " ${keep.join(' ')} " in *" $p:\${20} "*) ;; *) left="$left $p" ;; esac; done; }`;
+  const stop = keep.length
+    ? 'for i in 1 2 3; do look || exit 1; kill -STOP $left 2>/dev/null; done; look || exit 1; kill -9 $left 2>/dev/null'
+    : 'kill -9 -1 2>/dev/null';
+  const check =
+    'i=0; while [ $i -lt 20 ]; do look || exit 1; [ -z "$left" ] && exit 0; ' +
+    'kill -9 $left 2>/dev/null; sleep 0.05; i=$((i + 1)); done; exit 1';
+  const script = `${look}; ${stop}; ${check}`;
+  return dockerExec(['exec', containerId, 'sh', '-c', script], 5_000).then(() => {});
 }
 
 // What the student left running, the setup's programs spared
 function stopLeftovers(session: Session): Promise<void> {
   return session.keep.length
-    ? killLeftoversBut(session.containerId, session.keep)
+    ? killLeftoversBut(session.containerId, session.keep).catch(() => {})
     : killLeftovers(session.containerId);
 }
 
@@ -544,7 +587,10 @@ export async function execCommand(
   if (!session || session.ownerKey !== ownerKey) throw new Error('Session not found');
 
   if (command.length > 2000) throw new Error('Command too long');
-  if (executing.has(sessionId)) throw new Error('A command is already running in this session');
+  // A command, a file panel's read or save, or a check holds the session
+  if (executing.has(sessionId)) {
+    throw new AppError(409, 'A command is already running in this session');
+  }
 
   executing.add(sessionId);
   try {
@@ -800,6 +846,7 @@ export interface SessionView {
   history: string[];
   printed: (string | null)[];
   cwd: string;
+  lesson?: SessionLesson;
   project?: string;
   projectLang?: ProjectLang;
 }
@@ -808,18 +855,54 @@ function langOf(session: Session): ProjectLang {
   return session.projectLang ?? 'en';
 }
 
-// Read-only snapshot for the state-check judge (terminal-tests.service). A
-// mismatched owner returns null (reported as "not found" upstream). Reading for
-// a check counts as activity so the session isn't GC'd mid-run.
+// The terminal judge's turn with a session (terminal-tests.service): the
+// owner's own, with no command, read or save running in it. The judge holds
+// it as they do, so none of them starts while it reads the session and its
+// sandbox, and it never reads what one of them is still changing. What the
+// student left running is stopped first, the lesson's own programs spared,
+// so nothing of theirs runs beside the judge's probes. A stop that may not
+// have finished turns the check away, as the probes' secret relies on it.
+export async function judgeSession<T>(
+  sessionId: string,
+  ownerKey: string,
+  judge: (session: SessionView) => Promise<T>,
+): Promise<T> {
+  const session = sessions.get(sessionId);
+  if (!session || session.ownerKey !== ownerKey) throw new AppError(404, 'Session not found');
+  if (executing.has(sessionId)) {
+    throw new AppError(409, 'A command is already running in this session');
+  }
+  executing.add(sessionId);
+  try {
+    session.lastActivity = Date.now();
+    try {
+      await killLeftoversBut(session.containerId, session.keep);
+    } catch {
+      throw new AppError(500, 'Could not get the terminal ready for the check, please try again');
+    }
+    return await judge(viewOf(session));
+  } finally {
+    executing.delete(sessionId);
+  }
+}
+
+// Read-only snapshot of a session. A mismatched owner returns null (reported
+// as "not found" upstream). Reading for a check counts as activity so the
+// session isn't GC'd mid-run.
 export function getSessionView(sessionId: string, ownerKey: string): SessionView | null {
   const session = sessions.get(sessionId);
   if (!session || session.ownerKey !== ownerKey) return null;
   session.lastActivity = Date.now();
+  return viewOf(session);
+}
+
+function viewOf(session: Session): SessionView {
   return {
     containerId: session.containerId,
     history: [...session.history],
     printed: [...session.printed],
     cwd: session.cwd,
+    lesson: session.lesson && { ...session.lesson },
     project: session.project,
     projectLang: session.projectLang,
   };

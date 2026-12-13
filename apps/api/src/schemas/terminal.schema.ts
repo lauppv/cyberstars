@@ -27,6 +27,8 @@ export const destroySchema = z.object({
   sessionId: z.string().uuid(),
 });
 
+// A lesson's checks, on a session started for that lesson. `lang` is still
+// taken, but the session's own language is the one judged
 export const checkSchema = z.object({
   sessionId: z.string().uuid(),
   courseKey: z.string().min(1),

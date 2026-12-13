@@ -127,6 +127,19 @@ describe('createSession', () => {
     expect(info.sessionId).toBeDefined();
     expect(info.cwd).toBe('/home/student');
   });
+
+  itDocker('remembers the lesson it was started for, in its language', async () => {
+    mockExistsSync.mockReturnValue(false);
+    const en = await createSession('linux', 'test', 'user:1');
+    const ro = await createSession('linux', 'test', 'user:1', 'ro');
+    sessionsToClean.push(en.sessionId, ro.sessionId);
+    expect(getSessionView(en.sessionId, 'user:1')?.lesson).toEqual({
+      courseKey: 'linux',
+      lessonSlug: 'test',
+      lang: 'en',
+    });
+    expect(getSessionView(ro.sessionId, 'user:1')?.lesson?.lang).toBe('ro');
+  });
 });
 
 describe('execCommand', () => {

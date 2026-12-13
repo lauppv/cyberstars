@@ -1,8 +1,9 @@
+import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { contentDir } from './paths.js';
 import { dockerExec } from '@cyberstars-framework/sandbox/docker';
-import { getSessionView } from './terminal-session.service.js';
+import { judgeSession, type SessionView } from './terminal-session.service.js';
 import { compareOutputs } from './lesson-tests.service.js';
 import { AppError } from '@cyberstars-framework/server-kit/errors';
 import { findProject } from '@cyberstars/shared/projects';
@@ -55,11 +56,16 @@ function abs(p: string): string {
   return p.startsWith('/') ? p : `${HOME}/${p}`;
 }
 
-// A container-run check emits `<i> P|F` (boolean) or `<i> O <base64-stdout>`
-// (command_output, compared on the server). cwd_is and printed are evaluated
-// server-side, so they produce no script line.
-function scriptLine(check: TerminalCheck, i: number): string | null {
-  const ok = (cond: string) => `if ${cond}; then echo '${i} P'; else echo '${i} F'; fi`;
+// A container-run check emits `<secret> <i> P|F` (boolean) or
+// `<secret> <i> O <base64-stdout>` (command_output, compared on the server),
+// `secret` being made for that one check (`judge`). cwd_is and printed are
+// evaluated server-side, so they produce no script line. Every probe's stdin
+// is empty: the batch's is the script itself, secret and all, which a probe
+// reading a file the student made (a link to /dev/stdin) mustn't get.
+function scriptLine(check: TerminalCheck, i: number, secret: string): string | null {
+  const tag = `${secret} ${i}`;
+  const ok = (cond: string) =>
+    `if { ${cond}; } </dev/null; then echo '${tag} P'; else echo '${tag} F'; fi`;
   switch (check.kind) {
     case 'file_exists':
       return ok(`test -f ${shq(abs(check.path))}`);
@@ -80,7 +86,7 @@ function scriptLine(check: TerminalCheck, i: number): string | null {
     case 'command_output':
       // Run the authored probe in a subshell so its cwd changes don't leak;
       // ship stdout base64-encoded; the server decodes + compares.
-      return `printf '${i} O '; ( ${check.cmd} ) 2>&1 | base64 -w0; echo`;
+      return `printf '${tag} O '; ( ${check.cmd} ) </dev/null 2>&1 | base64 -w0; echo`;
     case 'cwd_is':
     case 'printed':
       return null;
@@ -187,16 +193,29 @@ function printedMatches(
   });
 }
 
+// A lesson's checks judge only a session started for that lesson, in the
+// language its files are in, which the page's language chose when it started
+// (`createSession`). The request names the lesson so that a session started
+// for another one is refused, as a project's is; a page switched to the other
+// language starts a new session, so the language is the session's.
 export async function runTerminalTests(
   ownerKey: string,
   sessionId: string,
   courseKey: string,
   lessonSlug: string,
-  lang?: string,
 ): Promise<TerminalTestResult> {
-  const spec = loadTerminalTestsSpec(courseKey, lessonSlug, lang);
-  if (!spec) throw new AppError(404, 'This lesson has no tests');
-  return checkSession(ownerKey, sessionId, spec);
+  return checkSession(ownerKey, sessionId, ({ lesson, project }) => {
+    if (
+      project !== undefined ||
+      lesson?.courseKey !== courseKey ||
+      lesson.lessonSlug !== lessonSlug
+    ) {
+      return null;
+    }
+    const spec = loadTerminalTestsSpec(courseKey, lessonSlug, lesson.lang);
+    if (!spec) throw new AppError(404, 'This lesson has no tests');
+    return spec;
+  });
 }
 
 // A Linux project's checks sit beside its steps
@@ -210,28 +229,40 @@ export async function runProjectTerminalTests(
   slug: string,
 ): Promise<TerminalTestResult> {
   if (!findProject('linux', slug)) throw new AppError(404, 'This project has no tests');
-  const lang = getSessionView(sessionId, ownerKey)?.projectLang ?? 'en';
-  const dir = path.join(PROJECTS_DIR, 'linux', lang === 'ro' ? 'ro' : '');
-  const file = path.join(dir, `${slug}-tests.json`);
-  if (!fs.existsSync(file)) throw new AppError(404, 'This project has no tests');
-  const spec = JSON.parse(fs.readFileSync(file, 'utf8')) as TerminalTestsSpec;
-  return checkSession(ownerKey, sessionId, spec, slug);
+  return checkSession(ownerKey, sessionId, ({ project, projectLang }) => {
+    if (project !== slug) return null;
+    const dir = path.join(PROJECTS_DIR, 'linux', projectLang === 'ro' ? 'ro' : '');
+    const file = path.join(dir, `${slug}-tests.json`);
+    if (!fs.existsSync(file)) throw new AppError(404, 'This project has no tests');
+    return JSON.parse(fs.readFileSync(file, 'utf8')) as TerminalTestsSpec;
+  });
 }
 
-async function checkSession(
+// Judges the session with the checks `specFor` gives for it, null for a
+// session that wasn't started for what is judged, which is "not found" like
+// someone else's. No command runs in the session meanwhile (`judgeSession`).
+function checkSession(
   ownerKey: string,
   sessionId: string,
-  spec: TerminalTestsSpec,
-  project?: string,
+  specFor: (session: SessionView) => TerminalTestsSpec | null,
 ): Promise<TerminalTestResult> {
-  const session = getSessionView(sessionId, ownerKey);
-  if (!session || session.project !== project) throw new AppError(404, 'Session not found');
+  return judgeSession(sessionId, ownerKey, (session) => {
+    const spec = specFor(session);
+    if (!spec) throw new AppError(404, 'Session not found');
+    return judge(session, spec);
+  });
+}
 
+async function judge(session: SessionView, spec: TerminalTestsSpec): Promise<TerminalTestResult> {
   const checks = spec.checks ?? [];
   const results: TerminalCheckResult[] = new Array(checks.length);
 
   // Container checks batch into one docker exec; cwd_is and printed are
-  // resolved here.
+  // resolved here. Only a line carrying this check's secret is a verdict:
+  // nothing in the sandbox can make one up, since the secret is never on a
+  // command line there (the script goes in on stdin) and nothing of the
+  // student's runs beside the probes (`judgeSession`).
+  const secret = crypto.randomBytes(16).toString('hex');
   const containerIndexes: number[] = [];
   const scriptLines: string[] = [`cd ${shq(HOME)} 2>/dev/null || true`];
   checks.forEach((check, i) => {
@@ -245,7 +276,7 @@ async function checkSession(
       results[i] = { passed, ...checkMessage(check) };
       return;
     }
-    const line = scriptLine(check, i);
+    const line = scriptLine(check, i, secret);
     if (line !== null) {
       containerIndexes.push(i);
       scriptLines.push(line);
@@ -256,22 +287,26 @@ async function checkSession(
     let raw: string;
     try {
       raw = await dockerExec(
-        ['exec', session.containerId, 'bash', '-c', scriptLines.join('\n')],
+        ['exec', '-i', session.containerId, 'bash', '-s'],
         CHECK_TIMEOUT_MS,
+        scriptLines.join('\n') + '\n',
       );
     } catch {
       throw new AppError(500, 'Could not check your work, please try again');
     }
-    const verdicts = new Map<number, { flag: string; data?: string }>();
+    // A check gets one verdict: a second line for it fails it
+    const verdicts = new Map<number, { flag: string; data?: string } | 'twice'>();
     for (const line of raw.split('\n')) {
-      const m = line.match(/^(\d+) ([PFO])(?: (.*))?$/);
-      if (m) verdicts.set(Number(m[1]), { flag: m[2], data: m[3] });
+      const m = line.match(/^([0-9a-f]+) (\d+) ([PFO])(?: (.*))?$/);
+      if (!m || m[1] !== secret) continue;
+      const i = Number(m[2]);
+      verdicts.set(i, verdicts.has(i) ? 'twice' : { flag: m[3], data: m[4] });
     }
     for (const i of containerIndexes) {
       const check = checks[i];
       const verdict = verdicts.get(i);
       let passed = false;
-      if (verdict) {
+      if (verdict && verdict !== 'twice') {
         if (verdict.flag === 'P') passed = true;
         else if (verdict.flag === 'O' && check.kind === 'command_output') {
           const actual = Buffer.from(verdict.data ?? '', 'base64').toString('utf8');

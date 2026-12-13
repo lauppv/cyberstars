@@ -63,14 +63,9 @@ export async function exec(req: Request, res: Response, next: NextFunction) {
 
 export async function checkTests(req: Request, res: Response, next: NextFunction) {
   try {
-    const { sessionId, courseKey, lessonSlug, lang } = req.body;
-    const result = await runTerminalTests(
-      resolveOwnerKey(req)!,
-      sessionId,
-      courseKey,
-      lessonSlug,
-      lang,
-    );
+    // The lesson is judged in its session's language, whatever `lang` says
+    const { sessionId, courseKey, lessonSlug } = req.body;
+    const result = await runTerminalTests(resolveOwnerKey(req)!, sessionId, courseKey, lessonSlug);
     // Server-authoritative completion: only a judge-confirmed pass marks the
     // lesson complete, and only for a logged-in user (guests have no progress).
     if (result.status === 'passed' && req.user?.id) {

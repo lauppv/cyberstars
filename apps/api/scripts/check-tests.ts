@@ -120,7 +120,8 @@ async function gradeTerminal(
   const { sessionId } = await createSession(courseKey, slug, owner, lang);
   try {
     for (const command of commands) await execCommand(sessionId, command, owner);
-    return await runTerminalTests(owner, sessionId, courseKey, slug, lang);
+    // Judged in the language the session started in
+    return await runTerminalTests(owner, sessionId, courseKey, slug);
   } finally {
     await destroySession(sessionId, owner);
   }
