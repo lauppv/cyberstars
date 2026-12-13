@@ -2,9 +2,9 @@
 Lukas: Următorul hook: hooks/commit-msg deja refuză "wip" ca mesaj. Poți să-i mai adaugi o regulă? Un prim rând mai lung de 50 de caractere e refuzat, cu mesajul Subject over 50 characters. Fă-i commit, apoi fă commit la schimbarea din clasament ca să-l încerci.
 ```
 
-`commit-msg` rulează după ce mesajul e scris, înainte să se facă commit-ul. Git îi dă
-un argument, `$1`: calea unui fișier care conține mesajul. Regula lui Lukas îi citește
-primul rând:
+Hook-ul `commit-msg` rulează după ce mesajul e scris, chiar înainte să se facă
+commit-ul. Git îi dă un argument, `$1`: calea unui fișier care conține mesajul. Regula
+lui Lukas citește primul rând din fișierul ăsta:
 
 ```bash
 #!/bin/bash
@@ -16,17 +16,21 @@ if [ "$(head -n 1 "$1")" = "wip" ]; then
 fi
 ```
 
-Bucățile de care ai nevoie pentru o regulă de lungime, în bash:
+`head -n 1 "$1"` afișează primul rând al fișierului cu mesajul, iar `$( ... )` pune ce
+afișează în comparație. Dacă primul rând e exact `wip`, hook-ul refuză commit-ul.
 
-| Bucată                      | Îți dă                             |
-| --------------------------- | ---------------------------------- |
-| `subject=$(head -n 1 "$1")` | primul rând, într-o variabilă      |
-| `${#subject}`               | lungimea lui, în caractere         |
-| `[ "$n" -gt 50 ]`           | adevărat când `n` e mai mare ca 50 |
+Regula ta are nevoie de încă trei bucăți de bash:
 
-Modifică `hooks/commit-msg` în panoul de fișiere. Hook-urile sunt deja pornite aici,
-așa că următorul tău commit îl rulează: fă mai întâi commit la hook, cu un mesaj
-scurt, și regula își verifică propriul commit.
+| Bucata                      | Dă                                    |
+| --------------------------- | ------------------------------------- |
+| `subject=$(head -n 1 "$1")` | primul rând, într-o variabilă         |
+| `${#subject}`               | lungimea lui, în caractere            |
+| `[ "$n" -gt 50 ]`           | adevărat când `n` e mai mare decât 50 |
+
+(`-gt` vine de la „greater than”, mai mare decât.) Editează `hooks/commit-msg` în panoul
+de fișiere. Hook-urile sunt deja pornite aici, așa că următorul tău commit îl rulează:
+pune întâi hook-ul însuși în commit, cu un mesaj scurt, iar regula își verifică propriul
+commit.
 
 ---
 
