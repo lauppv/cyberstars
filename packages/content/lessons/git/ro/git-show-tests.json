@@ -1,0 +1,15 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "git show",
+        "pattern": "\\bgit\\s+show\\b"
+      },
+      "expected": "Author: Oliver Bennett <oliver@example.com>\n-3. grace 990\n+3. grace 1090",
+      "match": "contains",
+      "label": "git show a deschis commit-ul care a schimbat clasamentul"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "git shortlog",
+        "pattern": "\\bgit\\s+shortlog\\b"
+      },
+      "expected": "4\tCamille Laurent\n4\tSofia Rossi\n3\tDiego Herrera\n3\tOliver Bennett\n2\tLukas Weber\n2\tMaya Thompson",
+      "match": "exact",
+      "label": "git shortlog a numărat commit-urile fiecărei persoane, cele mai multe primele"
+    }
+  ]
+}

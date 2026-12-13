@@ -1,0 +1,15 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "git show",
+        "pattern": "\\bgit\\s+show\\s+\\S+:(\\./)?index\\.html\\b"
+      },
+      "expected": "<p>Learn to code in your browser.</p>\n<footer>Made by the CyberStars team</footer>",
+      "match": "contains",
+      "label": "git show a afișat index.html așa cum era înainte de \"Say that it is free\""
+    }
+  ]
+}

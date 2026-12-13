@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-list --count --author=You HEAD",
+      "expected": "2",
+      "label": "Ai făcut un singur commit nou"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
+      "expected": "index.html\nstyle.css",
+      "label": "Conține index.html și style.css"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars ls-files notes.txt | wc -l",
+      "expected": "0",
+      "label": "notes.txt tot nu e urmărit"
+    },
+    {
+      "kind": "file_exists",
+      "path": "cyberstars/notes.txt",
+      "label": "notes.txt e tot acolo"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git commit -a",
+      "pattern": "\\bgit\\s+commit\\b.*\\s(-[a-zA-Z]*a[a-zA-Z]*|--all)(\\s|$)"
+    }
+  ]
+}

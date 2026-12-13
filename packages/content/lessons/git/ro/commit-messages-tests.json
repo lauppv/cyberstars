@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-list --count --author=You HEAD",
+      "expected": "2",
+      "label": "Ai făcut două commit-uri"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD | wc -l",
+      "expected": "1",
+      "label": "Cel mai nou schimbă un singur fișier"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD~1 | wc -l",
+      "expected": "1",
+      "label": "Cel dinaintea lui schimbă un singur fișier"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --name-only HEAD | wc -l",
+      "expected": "0",
+      "label": "Ambele schimbări sunt în commit-uri"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -2 --format=%s | grep -cE '^[A-Z].{0,48}[^. ]$'",
+      "expected": "2",
+      "label": "Ambele subiecte încep cu literă mare, au cel mult 50 de caractere și nu au punct la final"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -2 --format=%s | grep -c ' '",
+      "expected": "2",
+      "label": "Amândouă spun ce s-a schimbat, în mai mult de un cuvânt"
+    }
+  ]
+}

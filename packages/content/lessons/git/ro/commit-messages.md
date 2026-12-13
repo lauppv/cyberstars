@@ -1,0 +1,42 @@
+```message
+Maya: Încă ceva înainte de următorul tău commit. Luna trecută cineva a scris "stuff" și "fix" ca mesaje și nimeni n-a mai știut ce s-a schimbat. Te rog, ține-le pe ale noastre ușor de citit.
+```
+
+Un mesaj de commit e o notiță pentru echipă și pentru tine peste șase luni. `git log
+--oneline` arată doar primul lui rând, **subiectul**, așa că subiectul trebuie să
+spună singur ce face commit-ul.
+
+Aproape peste tot, echipele urmează pentru el aceleași câteva reguli:
+
+| Regulă                                  | Bine                            | Nu așa                                                                     |
+| --------------------------------------- | ------------------------------- | -------------------------------------------------------------------------- |
+| spune ce face commit-ul, ca o comandă   | `Add the about page`            | `Added the about page`, `Adding stuff`                                     |
+| începe cu literă mare                   | `Fix the footer link`           | `fix the footer link`                                                      |
+| ține-l scurt: cel mult 50 de caractere  | `Sort the leaderboard by score` | `Sort the leaderboard so that the players with the most points come first` |
+| fără punct la final                     | `Make the title bigger`         | `Make the title bigger.`                                                   |
+| o schimbare, un commit                  | două commit-uri, unul pentru fiecare schimbare | `Fix footer and add margaret`                               |
+
+„Ca o comandă” înseamnă felul în care ai termina propoziția englezească _If applied,
+this commit will..._: _...Add the about page_. Deci `Add`, `Fix`, `Remove`, `Make`,
+nu `Added` sau `Adding`.
+
+Când ai nevoie să explici mai mult, lasă un rând gol după subiect și scrie cât vrei.
+`git commit -m` primește pentru asta un al doilea `-m`:
+
+```bash
+git commit -m "Sort the leaderboard by score" -m "Players were listed in sign-up order."
+```
+
+---
+
+## Misiune: Două commit-uri clare
+
+Ai două schimbări fără legătură între ele: un stil pentru footer în `style.css` și un
+jucător nou în `leaderboard.txt`. Fă-le în două commit-uri, unul pentru fiecare
+fișier, fiecare cu un mesaj care respectă regulile de mai sus.
+
+**Rezultat așteptat**
+
+Două commit-uri noi, fiecare schimbă un singur fișier, cu subiecte care spun ce fac,
+ca o comandă, din mai mult de un cuvânt, încep cu literă mare, au cel mult 50 de
+caractere și nu au punct la final.

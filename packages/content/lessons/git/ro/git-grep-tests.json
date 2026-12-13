@@ -1,0 +1,15 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "git grep",
+        "pattern": "\\bgit\\s+grep\\b"
+      },
+      "expected": "index.html\nstyle.css",
+      "match": "exact",
+      "label": "git grep a afișat fișierele care conțin dark, doar după nume"
+    }
+  ]
+}

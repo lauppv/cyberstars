@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-status -r HEAD",
+      "expected": "D\tleaderboard.txt",
+      "label": "Cel mai nou commit șterge leaderboard.txt și nimic altceva"
+    },
+    {
+      "kind": "path_absent",
+      "path": "cyberstars/leaderboard.txt",
+      "label": "Fișierul nu mai e în folder"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --name-only HEAD | wc -l",
+      "expected": "0",
+      "label": "Nu mai e nimic de pus în commit"
+    }
+  ]
+}

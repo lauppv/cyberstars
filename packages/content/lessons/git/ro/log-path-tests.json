@@ -1,0 +1,15 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "git log",
+        "pattern": "\\bgit\\s+log\\b"
+      },
+      "expected": "463c462 Add dark mode\nd9be63c Fix the footer colour\ndb5db8e Style the footer\n962bf63 Make the title bigger\ne359ce6 Add the page style",
+      "match": "exact",
+      "label": "git log a afișat commit-urile care au schimbat style.css, și doar pe ele"
+    }
+  ]
+}
