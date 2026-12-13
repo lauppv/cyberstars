@@ -1331,6 +1331,53 @@
       "conflict": "in conflict"
     }
   },
+  "terminalFiles": {
+    "title": "Files",
+    "region": "The files of your home folder",
+    "list": "Files",
+    "show": "Show the files",
+    "hide": "Hide the files",
+    "empty": "Your home folder is empty.",
+    "unreadable": "The files couldn't be listed this time. The next command tries again.",
+    "cut": "Only {{count}} files and folders are listed.",
+    "pick": "Click a file to open it here.",
+    "opening": "Opening...",
+    "back": "Back to the files",
+    "save": "Save",
+    "saving": "Saving...",
+    "saveHint": "Save (Ctrl+S)",
+    "unsaved": "Not saved yet",
+    "close": "Close it",
+    "discard": "{{name}} has changes you haven't saved. Leave it and lose them?",
+    "removed": "{{name}} was removed in the terminal.",
+    "changed": "{{name}} changed in the terminal while you were editing it. Which version do you want?",
+    "keepMine": "Keep mine",
+    "takeTheirs": "Take the new one",
+    "saveAgain": "Save mine again",
+    "saveOver": "Save mine over it",
+    "lost": {
+      "gone": "{{name}} was removed in the terminal, but your changes in it aren't saved.",
+      "other": "{{name}} changed in the terminal into a file that can't be opened here, and your changes in it aren't saved."
+    },
+    "notOpenable": {
+      "link": "{{name}} is a link: open the file it points to.",
+      "other": "{{name}} isn't a file the editor can open."
+    },
+    "cantOpen": {
+      "tooBig": "{{name}} is bigger than {{size}} KB, too big to open here. Read it in the terminal.",
+      "binary": "{{name}} isn't a text file, so it can't be opened here.",
+      "gone": "{{name}} isn't there any more.",
+      "cannotOpen": "{{name}} can't be opened here. Maybe you can't read it."
+    },
+    "notSaved": {
+      "gone": "{{name}} wasn't saved: its folder isn't there any more.",
+      "cannotOpen": "{{name}} can't be saved here.",
+      "readOnly": "{{name}} wasn't saved: you don't have the right to write it.",
+      "full": "{{name}} wasn't saved: your home folder is full. Make some room in the terminal first.",
+      "tooBig": "{{name}} wasn't saved: it is bigger than {{size}} KB.",
+      "failed": "{{name}} couldn't be saved. Try again."
+    }
+  },
   "gamification": {
     "firstSteps": "{{course}} First Steps",
     "firstStepsDesc": "Complete your first {{course}} lesson",

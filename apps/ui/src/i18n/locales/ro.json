@@ -1379,6 +1379,53 @@
       "conflict": "în conflict"
     }
   },
+  "terminalFiles": {
+    "title": "Fișiere",
+    "region": "Fișierele din folderul tău",
+    "list": "Fișiere",
+    "show": "Arată fișierele",
+    "hide": "Ascunde fișierele",
+    "empty": "Folderul tău e gol.",
+    "unreadable": "Fișierele n-au putut fi listate de data asta. Comanda următoare încearcă din nou.",
+    "cut": "Se văd doar {{count}} de fișiere și foldere.",
+    "pick": "Dă click pe un fișier ca să-l deschizi aici.",
+    "opening": "Se deschide...",
+    "back": "Înapoi la fișiere",
+    "save": "Salvează",
+    "saving": "Se salvează...",
+    "saveHint": "Salvează (Ctrl+S)",
+    "unsaved": "Nesalvat încă",
+    "close": "Închide-l",
+    "discard": "{{name}} are modificări pe care nu le-ai salvat. Îl lași și le pierzi?",
+    "removed": "{{name}} a fost șters din terminal.",
+    "changed": "{{name}} s-a schimbat în terminal cât îl editai. Ce versiune vrei?",
+    "keepMine": "Păstrez versiunea mea",
+    "takeTheirs": "Iau versiunea nouă",
+    "saveAgain": "Salvez din nou versiunea mea",
+    "saveOver": "Salvez versiunea mea peste el",
+    "lost": {
+      "gone": "{{name}} a fost șters din terminal, dar modificările tale din el nu sunt salvate.",
+      "other": "{{name}} s-a schimbat în terminal într-un fișier care nu se poate deschide aici, iar modificările tale din el nu sunt salvate."
+    },
+    "notOpenable": {
+      "link": "{{name}} e un link: deschide fișierul spre care arată.",
+      "other": "{{name}} nu e un fișier pe care editorul îl poate deschide."
+    },
+    "cantOpen": {
+      "tooBig": "{{name}} are peste {{size}} KB, e prea mare ca să se deschidă aici. Citește-l în terminal.",
+      "binary": "{{name}} nu e un fișier text, așa că nu se poate deschide aici.",
+      "gone": "{{name}} nu mai există.",
+      "cannotOpen": "{{name}} nu se poate deschide aici. Poate nu ai drept să-l citești."
+    },
+    "notSaved": {
+      "gone": "{{name}} nu s-a salvat: folderul lui nu mai există.",
+      "cannotOpen": "{{name}} nu se poate salva aici.",
+      "readOnly": "{{name}} nu s-a salvat: nu ai drept să scrii în el.",
+      "full": "{{name}} nu s-a salvat: folderul tău e plin. Fă loc mai întâi din terminal.",
+      "tooBig": "{{name}} nu s-a salvat: are peste {{size}} KB.",
+      "failed": "{{name}} nu s-a putut salva. Mai încearcă o dată."
+    }
+  },
   "gamification": {
     "firstSteps": "Primii pași în {{course}}",
     "firstStepsDesc": "Finalizează prima lecție de {{course}}",
