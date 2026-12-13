@@ -156,6 +156,17 @@ describe('askTutor', () => {
     expect(empty).not.toContain('go by all of this');
   });
 
+  it('names Git and Web Development among what the student wants to learn', async () => {
+    stream.mockImplementation(() => text(['Ok.']));
+    const about = { ...nobody, interests: ['git' as const, 'web-dev' as const] };
+    await collect(askTutor({ ...base, about }));
+    await collect(askTutor({ ...base, message: 'ce să învăț acum?', about }));
+
+    const [en, ro] = stream.mock.calls.map((c) => c[0].system as string);
+    expect(en).toContain('The student said they want to learn Git and web development.');
+    expect(ro).toContain('Studentul a spus că vrea să învețe Git și dezvoltare web.');
+  });
+
   it('lets a general chat on a Linux lesson or project name a command, never write it', async () => {
     stream.mockImplementation(() => text(['Ok.']));
     await collect(askTutor({ ...base, page: '/projects/linux/web-log-detective' }));
