@@ -156,6 +156,23 @@ describe('the preview API', () => {
     });
   });
 
+  it('gives a project’s saved code back with the time it was saved', async () => {
+    await call('POST', '/auth/signup', pat);
+    expect((await call('GET', '/api/projects/python/league-table/code?lang=en')).body).toEqual({
+      code: null,
+      updatedAt: null,
+    });
+    const saved = await call('PUT', '/api/projects/python/league-table/code', {
+      code: 'print(1)',
+      lang: 'en',
+    });
+    const { updatedAt } = saved.body as { updatedAt: string };
+    expect((await call('GET', '/api/projects/python/league-table/code?lang=en')).body).toEqual({
+      code: 'print(1)',
+      updatedAt,
+    });
+  });
+
   it('starts a web lesson from the site the build wrote for it', async () => {
     expect((await call('GET', '/api/lessons/web-dev/paragraphs/start?lang=ro')).body).toEqual({
       course: '```html index.html\n<p>Salut</p>\n```',

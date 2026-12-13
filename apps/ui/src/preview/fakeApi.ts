@@ -27,6 +27,9 @@ interface Store {
   session: number | null;
   // Saved code, by `<course>/<slug>[/<language>]` or `project:<language>/<slug>/<lang>`
   code: Record<string, string>;
+  // When a project's code was saved, by its key in `code`: the page keeps
+  // the account's code only with it
+  savedAt?: Record<string, string>;
 }
 
 export interface FakeAnswer {
@@ -266,18 +269,21 @@ export function createFakeApi(readFile: ReadFile) {
     [
       'GET',
       /^\/api\/projects\/([^/]+)\/([^/]+)\/code$/,
-      ({ store, query }, [language, slug]) =>
-        ok({
-          code: store.code[`project:${language}/${slug}/${query.get('lang') ?? 'en'}`] ?? null,
-          updatedAt: null,
-        }),
+      ({ store, query }, [language, slug]) => {
+        const key = `project:${language}/${slug}/${query.get('lang') ?? 'en'}`;
+        const code = store.code[key] ?? null;
+        return ok({ code, updatedAt: code === null ? null : (store.savedAt?.[key] ?? null) });
+      },
     ],
     [
       'PUT',
       /^\/api\/projects\/([^/]+)\/([^/]+)\/code$/,
       ({ store, body }, [language, slug]) => {
-        store.code[`project:${language}/${slug}/${String(body.lang ?? 'en')}`] = String(body.code);
-        return ok({ updatedAt: new Date().toISOString() });
+        const key = `project:${language}/${slug}/${String(body.lang ?? 'en')}`;
+        const updatedAt = new Date().toISOString();
+        store.code[key] = String(body.code);
+        store.savedAt = { ...store.savedAt, [key]: updatedAt };
+        return ok({ updatedAt });
       },
     ],
 
