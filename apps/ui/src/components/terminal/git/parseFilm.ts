@@ -24,7 +24,7 @@ import { parsePicture, type GuessPicture } from './parseGuess';
 // A film that doesn't read gets a reason, which the content check prints and
 // the lesson shows the fence as plain text for.
 
-export interface RepoStep {
+interface RepoStep {
   caption: string;
   command?: string;
   picture: GuessPicture;
