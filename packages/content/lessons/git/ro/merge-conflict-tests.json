@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-list --parents -n 1 main | wc -w",
+      "expected": "3",
+      "label": "main are un commit de merge"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p main:index.html | grep -c '<h1>CyberStars Academy</h1>'",
+      "expected": "1",
+      "label": "index.html de după merge are titlul Camillei"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p main:index.html | grep -cE '^(<<<<<<<|=======|>>>>>>>)'",
+      "expected": "0",
+      "label": "Nu a mai rămas niciun marcaj de conflict în el"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p main:index.html | grep -c '<footer>'",
+      "expected": "1",
+      "label": "Restul paginii e tot acolo"
+    }
+  ]
+}

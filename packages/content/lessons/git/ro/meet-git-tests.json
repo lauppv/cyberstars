@@ -1,0 +1,15 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "git log",
+        "pattern": "\\bgit\\s+log\\b"
+      },
+      "expected": "Author: Maya Thompson <maya@example.com>\nAuthor: Oliver Bennett <oliver@example.com>",
+      "match": "contains",
+      "label": "git log a arătat cine a pornit site-ul și cine a adăugat clasamentul"
+    }
+  ]
+}

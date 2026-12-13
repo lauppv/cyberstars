@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -2 --format=%s",
+      "expected": "Add the contact page\nAdd a footer",
+      "label": "Add the contact page stă chiar pe ultimul commit al echipei"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
+      "expected": "contact.css\ncontact.html",
+      "label": "Conține contact.html și contact.css"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git commit --amend",
+      "pattern": "\\bgit\\s+commit\\b.*\\s--amend\\b"
+    }
+  ]
+}

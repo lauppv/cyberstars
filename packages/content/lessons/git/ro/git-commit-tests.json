@@ -1,0 +1,35 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%s",
+      "expected": "Add the about page",
+      "label": "Cel mai nou commit se numește Add the about page"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%an",
+      "expected": "You",
+      "label": "L-ai făcut tu"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars ls-tree --name-only HEAD about.html",
+      "expected": "about.html",
+      "label": "about.html e în el"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-list --count HEAD",
+      "expected": "7",
+      "label": "E un singur commit nou"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git commit",
+      "pattern": "\\bgit\\s+commit\\b"
+    }
+  ]
+}
