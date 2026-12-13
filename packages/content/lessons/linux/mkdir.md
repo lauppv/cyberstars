@@ -1,69 +1,55 @@
-You can move around the station. Now it is time to build. The first building
-block is a new directory (folder).
-
-The **mkdir** command (**make directory**) creates a folder. Give it the name you
-want:
+Every piece of work starts with its folders: one for the code, one for the data, one
+for the results. **mkdir** (make directory) makes them.
 
 ```bash
 mkdir reports
 ```
 
-Nothing is printed when it succeeds: Linux stays quiet on success. Run `ls` to
-confirm the folder appeared:
+Name several and it makes them all:
 
 ```bash
-ls
+mkdir drafts photos music
+```
+
+A path makes a folder inside another, but only if the one above exists already:
+
+```bash
+mkdir trip/photos
 ```
 
 ```text
-reports
+mkdir: cannot create directory 'trip/photos': No such file or directory
 ```
 
-### Making several folders at once
-
-`mkdir` accepts more than one name:
+`-p` (parents) makes every missing folder on the way, and stays quiet when the folder
+is already there:
 
 ```bash
-mkdir logs data backups
+mkdir -p trip/photos/day-1
 ```
 
-That creates three folders in one go.
-
-### Nested folders: `mkdir -p`
-
-What if you want a folder _inside_ a folder that does not exist yet? This fails:
+The shell can also write a list for you with **braces**: `trip/{photos,maps}` becomes
+`trip/photos trip/maps` before `mkdir` even sees it, so this makes both:
 
 ```bash
-mkdir projects/website
+mkdir -p trip/{photos,maps}
 ```
 
-```text
-mkdir: cannot create directory 'projects/website': No such file or directory
-```
+No spaces inside the braces, or the shell reads them as separate words.
 
-The `-p` option (**parents**) tells `mkdir` to create every missing folder along the
-path:
-
-```bash
-mkdir -p projects/website
-```
-
-Now both `projects` and `projects/website` exist.
+A name that starts with a dot makes a hidden folder, like every hidden name: plain `ls`
+won't show it.
 
 ---
 
-## Mission: Build a Workspace
+## Mission: A Place of Your Own
 
-The upcoming mission needs its own folders, and the quartermaster has drawn the plan. Your home directory is empty: build this structure in it.
+Up to now you only looked. From here on you will gather what you find, and you need a
+place for it on this server, under a name nobody looks at twice.
 
-```text
-mission
-├── backups
-├── data
-└── logs
-    └── day1
-```
+In your home folder, make a hidden folder `.cache-sync` with three folders inside it:
+`notes`, `proof` and `tools`. Use as few commands as you can.
 
 **Expected result**
 
-Drawing the `mission` folder as a tree shows exactly the plan above.
+`.cache-sync` exists in your home folder, and inside it `notes`, `proof` and `tools`.

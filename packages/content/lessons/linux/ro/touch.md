@@ -1,62 +1,37 @@
-Folderele au nevoie de fișiere în interiorul lor. Cea mai rapidă cale de a crea
-un fișier nou, gol, este comanda **touch**.
+Un fișier gol este adesea un început: un fișier de notițe pe care îl vei umple, un
+marcaj care spune „gata”, un log în care va scrie un program. **touch** creează unul:
 
 ```bash
-touch notite.txt
+touch ideas.txt
 ```
 
-Din nou, succesul este tăcut. Confirmă cu `ls`:
+Numește mai multe și le creează pe toate, în orice folder care există:
 
 ```bash
-ls
+touch drafts/a.txt drafts/b.txt
 ```
 
-```text
-notite.txt
-```
+Dacă fișierul există deja, `touch` lasă neatins ce e în el și doar îi mută ora ultimei
+schimbări la acum. Asta înseamnă numele lui: atinge fișierul. Programele care refac doar
+ce s-a schimbat citesc acea oră, așa că `touch` e și un mod de a spune „tratează
+fișierul ăsta ca pe unul nou”.
 
-Fișierul există, dar este complet gol (0 octeți) până când pui ceva în el.
-
-### Mai multe fișiere simultan
-
-La fel ca `mkdir`, `touch` acceptă mai multe nume:
+`touch -d` pune altă oră în loc de acum, scrisă ca o dată:
 
 ```bash
-touch jurnal1.txt jurnal2.txt jurnal3.txt
+touch -d '2026-01-31 09:00' report.txt
 ```
 
-### Crearea unui fișier într-un folder
-
-Dacă folderul există deja, poți face `touch` la un fișier direct în interiorul lui:
-
-```bash
-touch rapoarte/rezumat.txt
-```
-
-(Folderul trebuie să existe în prealabil: `touch` nu creează foldere.)
-
-### De ce se numește „touch"?
-
-Dacă fișierul _există deja_, `touch` nu îl șterge, ci doar îi actualizează ora de
-„ultimă modificare". Acesta este scopul său original. Pentru un începător, gândește-te
-la el pur și simplu ca la „creează un fișier gol".
+Un fișier creat de `touch` este cu adevărat gol: zero bytes. `ls -l` îi arată mărimea
+`0`.
 
 ---
 
-## Misiune: Pregătește Fișierele Misiunii
+## Misiune: Gata de umplut
 
-Comandantul stației are nevoie de fișiere goale pentru briefing-ul de azi și de un loc pentru jurnalele zilnice în folderul `rapoarte` pe care îl ai deja. Când termini, directorul tău personal trebuie să arate așa, cu toate fișierele goale:
-
-```text
-.
-├── echipaj.txt
-├── misiune.txt
-└── rapoarte
-    └── jurnale
-        ├── ziua1.log
-        └── ziua2.log
-```
+Folderul tău `.cache-sync` există. Creează trei fișiere goale în el: `todo.txt` și
+`seen.txt` în `notes`, și `.keep` în `proof`.
 
 **Rezultat așteptat**
 
-Desenat ca arbore, directorul tău personal arată exact ca planul de mai sus.
+Cele trei fișiere există unde spune misiunea și fiecare e gol: zero bytes.

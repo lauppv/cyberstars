@@ -1,12 +1,27 @@
 {
   "checks": [
-    { "kind": "file_exists", "path": "mission.txt" },
-    { "kind": "file_exists", "path": "crew.txt" },
-    { "kind": "file_exists", "path": "reports/logs/day1.log" },
-    { "kind": "file_exists", "path": "reports/logs/day2.log" }
+    {
+      "kind": "file_exists",
+      "path": ".cache-sync/notes/todo.txt"
+    },
+    {
+      "kind": "file_exists",
+      "path": ".cache-sync/notes/seen.txt"
+    },
+    {
+      "kind": "file_exists",
+      "path": ".cache-sync/proof/.keep"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "cat .cache-sync/notes/todo.txt .cache-sync/notes/seen.txt .cache-sync/proof/.keep | wc -c",
+      "expected": "0"
+    }
   ],
   "requires": [
-    { "kind": "command", "name": "touch" },
-    { "kind": "command", "name": "mkdir" }
+    {
+      "kind": "command",
+      "name": "touch"
+    }
   ]
 }

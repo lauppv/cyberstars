@@ -1,11 +1,6 @@
 ```bash
-mv draft.txt report.txt
-mv report.txt archive
-mv notes.txt archive/notes-2026.txt
-mv archive records
-ls records
-```
-
-```text
-notes-2026.txt  report.txt
+mv lantern-part1.txt cache-0001.tmp
+mv lantern-part2.txt cache-0002.tmp
+mv finance blobs
+ls
 ```

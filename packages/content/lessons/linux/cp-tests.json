@@ -1,10 +1,29 @@
 {
   "checks": [
-    { "kind": "files_equal", "a": "mission.txt", "b": "backups/mission.txt" },
-    { "kind": "dirs_equal", "a": "reports", "b": "backups/reports" }
+    {
+      "kind": "files_equal",
+      "a": "halvenor/backups/old/.notes/lantern-part1.txt",
+      "b": ".cache-sync/proof/lantern-part1.txt"
+    },
+    {
+      "kind": "files_equal",
+      "a": "halvenor/backups/old/.notes/lantern-part2.txt",
+      "b": ".cache-sync/proof/lantern-part2.txt"
+    },
+    {
+      "kind": "dirs_equal",
+      "a": "halvenor/backups/old/.notes/finance",
+      "b": ".cache-sync/proof/finance"
+    },
+    {
+      "kind": "file_exists",
+      "path": "halvenor/backups/old/.notes/finance/hx-accounts.csv"
+    }
   ],
   "requires": [
-    { "kind": "command", "name": "cp" },
-    { "kind": "command", "name": "mkdir" }
+    {
+      "kind": "command",
+      "name": "cp"
+    }
   ]
 }

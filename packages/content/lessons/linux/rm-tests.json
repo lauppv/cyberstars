@@ -1,13 +1,34 @@
 {
   "checks": [
-    { "kind": "file_exists", "path": "keep/mission.txt" },
-    { "kind": "file_exists", "path": "mission.txt" },
-    { "kind": "path_absent", "path": "junk.txt" },
-    { "kind": "path_absent", "path": "temp.log" },
-    { "kind": "path_absent", "path": "cache.tmp" }
+    {
+      "kind": "path_absent",
+      "path": ".cache-sync/notes/draft-1.txt"
+    },
+    {
+      "kind": "path_absent",
+      "path": ".cache-sync/notes/draft-2.txt"
+    },
+    {
+      "kind": "path_absent",
+      "path": ".cache-sync/proof/copy-of-todo.txt"
+    },
+    {
+      "kind": "file_exists",
+      "path": ".cache-sync/notes/todo.txt"
+    },
+    {
+      "kind": "file_exists",
+      "path": ".cache-sync/proof/cache-0001.tmp"
+    },
+    {
+      "kind": "file_exists",
+      "path": ".cache-sync/proof/cache-0002.tmp"
+    }
   ],
   "requires": [
-    { "kind": "command", "name": "rm" },
-    { "kind": "command", "name": "cp" }
+    {
+      "kind": "command",
+      "name": "rm"
+    }
   ]
 }

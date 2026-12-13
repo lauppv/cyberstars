@@ -1,0 +1,26 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "ls .cache-sync/proof/statements/*.csv | wc -l",
+      "expected": "20"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "ls halvenor/tmp/lantern-out | grep -c csv",
+      "expected": "0"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "ls halvenor/tmp/lantern-out | wc -l",
+      "expected": "20"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "mv",
+      "pattern": "^\\s*mv\\s.*\\*"
+    }
+  ]
+}

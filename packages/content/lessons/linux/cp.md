@@ -1,57 +1,45 @@
-Sometimes you need a copy of a file: a backup, or a starting point for something
-new. The **cp** command (**copy**) does exactly that.
+Before you change a file, you copy it, so the old version is there if the change goes
+wrong. A copy is also how you take something with you.
 
-The pattern is always: `cp SOURCE DESTINATION`.
-
-```bash
-cp mission.txt mission-backup.txt
-```
-
-This makes a second file, `mission-backup.txt`, with the same contents. The original
-is left untouched.
-
-### Copying into a folder
-
-If the destination is an existing folder, the copy keeps its original name and lands
-inside that folder:
+**cp** (copy) takes the file and then where the copy goes:
 
 ```bash
-cp mission.txt backups
+cp report.txt report-old.txt
 ```
 
-This creates `backups/mission.txt`.
-
-### Copying a whole folder: `cp -r`
-
-A plain `cp` refuses to copy a directory:
+If the last name is a folder, the copy goes inside it and keeps its name. Name several
+files and the last name must be a folder:
 
 ```bash
-cp reports reports-backup
+cp a.txt b.txt backup/
 ```
 
-```text
-cp: -r not specified; omitting directory 'reports'
-```
-
-The `-r` option (**recursive**) copies the folder _and everything inside it_:
+A folder is copied only with `-r` (recursive), which copies it with everything in it:
 
 ```bash
-cp -r reports reports-backup
+cp -r photos backup/
 ```
 
-Now `reports-backup` is a full copy of `reports`.
+Now `backup/photos` holds the same files as `photos`.
 
-### A word of caution
+Be careful: if a file with the copy's name exists already, `cp` writes over it without
+asking. `-i` (interactive) asks first, and `-v` (verbose) says each file it copies.
 
-If the destination file already exists, `cp` **overwrites** it without asking. Pick
-your destination names carefully.
+The original is never touched: after `cp` there are two files with the same contents.
 
 ---
 
-## Mission: Emergency Backup
+## Mission: Take It With You
 
-A solar storm warning has been issued. Before it hits, everything that matters must exist twice: put a copy of the mission file and of the whole `reports` folder, every log inside it included, into a new folder called `backups`. The originals stay where they are.
+Copy what you found so far into your own folder, and leave the originals where they
+are:
+
+- both halves of Owen Pryce's note, from the admins' notes folder, into
+  `.cache-sync/proof`;
+- the whole folder `finance`, which sits next to the notes, into `.cache-sync/proof`, so
+  that it becomes `.cache-sync/proof/finance`.
 
 **Expected result**
 
-`backups` holds the mission file and a `reports` folder with the same logs as the original, which is still in your home directory.
+`.cache-sync/proof` holds the two halves of the note and the folder `finance` with all
+its files, and the originals are still in their place.

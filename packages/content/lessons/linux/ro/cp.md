@@ -1,57 +1,45 @@
-Uneori ai nevoie de o copie a unui fișier: un backup, sau un punct de pornire
-pentru ceva nou. Comanda **cp** (**copy**) face exact asta.
+Înainte să schimbi un fișier, îl copiezi, ca vechea versiune să fie acolo dacă
+schimbarea iese prost. O copie e și felul în care iei ceva cu tine.
 
-Tiparul este întotdeauna: `cp SURSĂ DESTINAȚIE`.
-
-```bash
-cp misiune.txt misiune-backup.txt
-```
-
-Astfel se creează un al doilea fișier, `misiune-backup.txt`, cu același conținut.
-Originalul rămâne neatins.
-
-### Copierea într-un folder
-
-Dacă destinația este un folder existent, copia își păstrează numele original și
-ajunge în interiorul acelui folder:
+**cp** (copy) primește fișierul, apoi locul unde merge copia:
 
 ```bash
-cp misiune.txt backups
+cp report.txt report-old.txt
 ```
 
-Astfel se creează `backups/misiune.txt`.
-
-### Copierea unui folder întreg: `cp -r`
-
-Un `cp` simplu refuză să copieze un director:
+Dacă ultimul nume este un folder, copia ajunge în el și își păstrează numele. Numește
+mai multe fișiere, iar ultimul nume trebuie să fie un folder:
 
 ```bash
-cp rapoarte rapoarte-backup
+cp a.txt b.txt backup/
 ```
 
-```text
-cp: -r not specified; omitting directory 'rapoarte'
-```
-
-Opțiunea `-r` (**recursive**) copiază folderul _și tot ce se află în el_:
+Un folder se copiază doar cu `-r` (recursive), care îl copiază cu tot ce are în el:
 
 ```bash
-cp -r rapoarte rapoarte-backup
+cp -r photos backup/
 ```
 
-Acum `rapoarte-backup` este o copie completă a lui `rapoarte`.
+Acum `backup/photos` conține aceleași fișiere ca `photos`.
 
-### O notă de prudență
+Ai grijă: dacă există deja un fișier cu numele copiei, `cp` scrie peste el fără să
+întrebe. `-i` (interactive) întreabă înainte, iar `-v` (verbose) spune fiecare fișier pe
+care îl copiază.
 
-Dacă fișierul destinație există deja, `cp` îl **suprascrie** fără să întrebe. Alege-ți
-cu grijă numele destinațiilor.
+Originalul nu e atins niciodată: după `cp` există două fișiere cu același conținut.
 
 ---
 
-## Misiune: Backup de Urgență
+## Misiune: Ia-le cu tine
 
-S-a emis o alertă de furtună solară. Înainte să lovească, tot ce contează trebuie să existe de două ori: pune o copie a fișierului misiunii și a întregului folder `rapoarte`, cu toate jurnalele din el, într-un folder nou numit `backupuri`. Originalele rămân unde sunt.
+Copiază în folderul tău ce ai găsit până acum și lasă originalele unde sunt:
+
+- ambele jumătăți ale notiței lui Owen Pryce, din folderul cu notițele adminilor, în
+  `.cache-sync/proof`;
+- tot folderul `finance`, care stă lângă notițe, în `.cache-sync/proof`, astfel încât să
+  devină `.cache-sync/proof/finance`.
 
 **Rezultat așteptat**
 
-`backupuri` ține fișierul misiunii și un folder `rapoarte` cu aceleași jurnale ca originalul, care e tot în directorul tău personal.
+`.cache-sync/proof` conține cele două jumătăți ale notiței și folderul `finance` cu
+toate fișierele lui, iar originalele sunt tot la locul lor.

@@ -1,11 +1,22 @@
 {
   "checks": [
-    { "kind": "dir_exists", "path": "mission/logs/day1" },
-    { "kind": "dir_exists", "path": "mission/data" },
-    { "kind": "dir_exists", "path": "mission/backups" }
+    {
+      "kind": "dir_exists",
+      "path": ".cache-sync/notes"
+    },
+    {
+      "kind": "dir_exists",
+      "path": ".cache-sync/proof"
+    },
+    {
+      "kind": "dir_exists",
+      "path": ".cache-sync/tools"
+    }
   ],
   "requires": [
-    { "kind": "command", "name": "mkdir" },
-    { "kind": "command", "name": "tree" }
+    {
+      "kind": "command",
+      "name": "mkdir"
+    }
   ]
 }

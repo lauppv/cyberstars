@@ -1,30 +1,24 @@
 {
   "checks": [
     {
-      "kind": "file_exists",
-      "path": "archive/a.log"
+      "kind": "path_absent",
+      "path": ".cache-sync/old-empty"
     },
     {
       "kind": "path_absent",
-      "path": "empty-bay"
-    },
-    {
-      "kind": "path_absent",
-      "path": "old-data"
+      "path": ".cache-sync/scratch"
     },
     {
       "kind": "dir_exists",
-      "path": "mission"
-    }
-  ],
-  "requires": [
-    {
-      "kind": "command",
-      "name": "rmdir"
+      "path": ".cache-sync/notes"
     },
     {
-      "kind": "command",
-      "name": "rm"
+      "kind": "dir_exists",
+      "path": ".cache-sync/proof"
+    },
+    {
+      "kind": "dir_exists",
+      "path": ".cache-sync/tools"
     }
   ]
 }

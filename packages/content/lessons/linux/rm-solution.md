@@ -1,12 +1,5 @@
 ```bash
-mkdir keep
-cp mission.txt keep
-ls
-rm junk.txt temp.log cache.tmp
-ls
-```
-
-```text
-cache.tmp  junk.txt  keep  mission.txt  temp.log
-keep  mission.txt
+ls notes proof
+rm notes/draft-1.txt notes/draft-2.txt proof/copy-of-todo.txt
+ls notes proof
 ```

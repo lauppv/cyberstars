@@ -1,49 +1,42 @@
-Când un fișier nu mai este necesar, comanda **rm** (**remove**) îl șterge.
+Fișierele temporare se adună: ciorne, copii, exporturi lăsate la jumătate. **rm**
+(remove) le șterge:
 
 ```bash
-rm old-notite.txt
+rm draft.txt
 ```
 
-Fișierul dispare imediat. Rulează `ls` pentru a confirma că a dispărut.
-
-### O avertizare serioasă
-
-**Nu există coș de gunoi** în terminal. `rm` nu mută fișierele la coș, ci le
-**distruge permanent**. Nu există „undo".
-
-Așa că, înainte să apeși Enter, citește-ți întotdeauna comanda de două ori. Un obicei
-bun este să rulezi `ls` mai întâi și să te asiguri că ștergi exact ceea ce vrei.
-
-### Ștergerea mai multor fișiere
-
-`rm` acceptă mai multe nume:
+Numește mai multe și le șterge pe toate:
 
 ```bash
-rm jurnal1.txt jurnal2.txt jurnal3.txt
+rm a.txt b.txt old/c.txt
 ```
 
-### Întrebare înainte de fiecare ștergere: `rm -i`
+În terminal nu există coș de gunoi. Un fișier șters cu `rm` a dispărut și nimic de pe
+mașină nu îl mai aduce înapoi. Așa că te uiți înainte să ștergi:
 
-Opțiunea `-i` (**interactive**) îl face pe `rm` să ceară confirmare înainte să șteargă
-fiecare fișier:
+1. `ls` pe folder și citești numele.
+2. Apoi `rm` exact pe acele fișiere.
 
-```bash
-rm -i important.txt
-```
+Două opțiuni îl fac mai sigur:
 
-```text
-rm: remove regular file 'important.txt'?
-```
+| Opțiune | Face                                                                          |
+| ------- | ----------------------------------------------------------------------------- |
+| `-i`    | întreabă înainte de fiecare fișier; `y` îl șterge, orice altceva îl păstrează |
+| `-v`    | spune fiecare fișier pe care îl șterge                                        |
 
-Tastezi `y` pentru a confirma sau `n` pentru a anula. Pentru începători, `rm -i`
-este un obicei sigur atunci când ștergi ceva de care nu ești sigur.
+`rm` refuză un folder; lecția următoare arată cum pleacă folderele.
 
 ---
 
-## Misiune: Curăță Datele Inutile
+## Misiune: Curăță resturile
 
-O scanare de mentenanță a găsit fișiere inutile în directorul tău personal. Contează doar fișierul misiunii, iar ștergerea nu are „undo”, așa că pune întâi o copie a lui într-un folder nou `pastreaza`. Apoi scapă de toate celelalte fișiere din directorul tău personal.
+Folderul tău are resturi de mai devreme: două ciorne în `notes` și o copie a listei de
+treburi a adminilor în `proof`, de care nu mai ai nevoie.
+
+Șterge aceste trei fișiere. Păstrează tot restul, inclusiv `todo.txt`-ul tău și
+fișierele cache.
 
 **Rezultat așteptat**
 
-Directorul tău personal ține fișierul misiunii și `pastreaza` cu copia lui, nimic altceva.
+Cele două ciorne și copia listei de treburi au dispărut, iar restul folderului
+`.cache-sync` e tot acolo.
