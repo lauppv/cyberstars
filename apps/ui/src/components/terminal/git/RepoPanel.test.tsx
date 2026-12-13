@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import type { GitRepo } from '@cyberstars/shared/terminal';
 import { RepoPanel } from './RepoPanel';
@@ -54,6 +54,28 @@ describe('RepoPanel', () => {
     );
     expect(screen.queryByTitle(/HEAD is detached/)).toBeNull();
     expect(container.innerHTML).not.toContain('NaN');
+  });
+
+  it('keeps names cut to the same text apart', () => {
+    const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const cut = 'feature/add-the-login-form-with-email-and-password-validati…';
+    render(
+      <RepoPanel
+        repo={{
+          ...repo,
+          labels: [
+            { name: cut, kind: 'branch', commit: a },
+            { name: cut, kind: 'branch', commit: b },
+          ],
+          changed: [
+            { path: 'docs/long…', change: 'untracked' },
+            { path: 'docs/long…', change: 'untracked' },
+          ],
+        }}
+      />,
+    );
+    expect(errors.mock.calls.flat().join()).not.toMatch(/same key/);
+    errors.mockRestore();
   });
 
   it('says when the folder has no repository, or it couldn’t be read', () => {

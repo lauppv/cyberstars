@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Tag } from 'lucide-react';
 import type { GitCommit, GitLabel } from '@cyberstars/shared/terminal';
 import { branchColour, colourName, commitOwners, layoutGraph, type LanePoint } from './graphLayout';
+import { uniqueKeys } from './uniqueKey';
 
 // One repository's commits as dots joined by lines, newest on top, each with
 // its labels, short id and first line. Commits and labels are keyed by what
@@ -66,6 +67,7 @@ export function CommitGraph({ commits, labels, head, compact }: Props) {
       more?: GitLabel[];
     }[] = [];
     let widest = 0;
+    const keyOf = uniqueKeys();
     // HEAD's commit can be past the commits drawn (an old one checked out)
     const headShown = headCommit && rowOf.has(headCommit) ? [headCommit] : [];
     const commitsWithChips = new Set([...byCommit.keys(), ...headShown]);
@@ -82,7 +84,13 @@ export function CommitGraph({ commits, labels, head, compact }: Props) {
       }
       const shown = own.length > SHOWN_LABELS ? own.slice(0, SHOWN_LABELS - 1) : own;
       for (const label of shown) {
-        placed.push({ key: `${label.kind}:${label.name}`, commit, left, width: chip, label });
+        placed.push({
+          key: keyOf(`${label.kind}:${label.name}`),
+          commit,
+          left,
+          width: chip,
+          label,
+        });
         left += chip + gap;
       }
       if (shown.length < own.length) {

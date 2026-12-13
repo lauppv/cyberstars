@@ -4,6 +4,7 @@ import { ChevronDown, GitBranch } from 'lucide-react';
 import type { GitFile, GitRepoView } from '@cyberstars/shared/terminal';
 import { GIT_VIEW_LIMITS } from '@cyberstars/shared/terminal';
 import { CommitGraph } from './CommitGraph';
+import { uniqueKeys } from './uniqueKey';
 
 // A Git lesson's repository above its terminal (#699): the commit graph, the
 // three places a change goes through (changed, staged, stashed) and, when
@@ -125,6 +126,7 @@ const MARKS: Record<GitFile['change'], string> = {
 
 function Place({ title, files, tone }: { title: string; files: GitFile[]; tone: string }) {
   const { t } = useTranslation();
+  const keyOf = uniqueKeys();
   return (
     <div className="min-w-0">
       <PlaceTitle>{title}</PlaceTitle>
@@ -134,7 +136,7 @@ function Place({ title, files, tone }: { title: string; files: GitFile[]; tone: 
         <ul className="flex flex-col gap-0.5">
           {files.map((file) => (
             <li
-              key={`${file.change}:${file.path}`}
+              key={keyOf(`${file.change}:${file.path}`)}
               className="git-new flex items-center gap-1.5 text-[12px] min-w-0"
             >
               <span
