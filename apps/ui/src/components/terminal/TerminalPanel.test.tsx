@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeAll } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { TerminalPanel } from './TerminalPanel';
+import type { TerminalLine } from '../../hooks/useTerminalSession';
 
 beforeAll(() => {
   // jsdom has no layout, so focusing and scrolling the terminal is a no-op
@@ -38,5 +39,32 @@ describe('TerminalPanel menu', () => {
 
     expect(screen.queryByRole('menuitem', { name: 'Ask the tutor' })).not.toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: 'Reset' })).toBeInTheDocument();
+  });
+});
+
+describe('TerminalPanel prompt', () => {
+  const ran: TerminalLine[] = [{ type: 'input', text: 'ls', prompt: 'student@sandbox:~$' }];
+  const panel = (isExecuting: boolean, lines = ran) => (
+    <TerminalPanel
+      lines={lines}
+      cwd="/home/student"
+      isReady
+      isExecuting={isExecuting}
+      onExecute={vi.fn()}
+      onReset={vi.fn()}
+    />
+  );
+
+  it('shows the next prompt only after the command answered, under its output', () => {
+    const { rerender } = render(panel(true));
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+    expect(screen.getByRole('status', { name: 'The command is running' })).toBeInTheDocument();
+
+    rerender(panel(false, [...ran, { type: 'output', text: 'notes.txt' }]));
+    const output = screen.getByText('notes.txt');
+    const input = screen.getByRole('textbox');
+    expect(output.compareDocumentPosition(input) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(input).toHaveFocus();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 });

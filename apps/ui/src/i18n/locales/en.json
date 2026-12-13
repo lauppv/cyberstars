@@ -1291,6 +1291,7 @@
     "starting": "Starting sandbox...",
     "resetTitle": "Reset sandbox",
     "enterToRun": "Enter to run",
+    "running": "The command is running",
     "startFailed": "Couldn't start the terminal: {{reason}}",
     "notKept": {
       "tooBig": "Your files are too big to keep now (more than {{size}} KB packed). Delete some to keep them for next time.",
