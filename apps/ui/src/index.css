@@ -204,6 +204,31 @@ body {
 .algo-progress {
   transition: width 0.95s linear;
 }
+/* A Git lesson's repository (components/terminal/git): after a command a
+   commit or a label that moved slides to its place, and a new one fades in */
+.git-move {
+  transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.git-new {
+  transition:
+    transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 320ms ease;
+}
+
+@starting-style {
+  .git-new {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .git-move,
+  .git-new {
+    transition: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .algo-films *,
   .algo-progress {

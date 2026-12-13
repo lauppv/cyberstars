@@ -1155,6 +1155,7 @@ export function LessonPage() {
                   <TerminalPanel
                     lines={terminal.lines}
                     cwd={terminal.cwd}
+                    repo={terminal.repo}
                     isReady={terminal.isReady}
                     isExecuting={terminal.isExecuting}
                     onExecute={terminal.execute}
