@@ -1001,6 +1001,9 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'git-stash': 'git stash: pui munca deoparte',
     'stash-list': 'Mai multe stash-uri',
     'commit-amend': 'git commit --amend: repari ultimul commit',
+    'git-rebase': 'git rebase: îți muți branch-ul',
+    'rebase-conflict': 'Un conflict în timpul unui rebase',
+    'cherry-pick': 'git cherry-pick: iei un singur commit',
   },
 };
 

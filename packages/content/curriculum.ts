@@ -4491,6 +4491,27 @@ export const lessons = [
     sortOrder: 45,
     hasCodeFile: false,
   },
+  {
+    courseKey: 'git',
+    slug: 'git-rebase',
+    title: 'git rebase: Move Your Branch',
+    sortOrder: 46,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'rebase-conflict',
+    title: 'A Conflict During a Rebase',
+    sortOrder: 47,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'cherry-pick',
+    title: 'git cherry-pick: Take One Commit',
+    sortOrder: 48,
+    hasCodeFile: false,
+  },
 ];
 
 // A long course split into parts, by course key: each part's name and the
@@ -5077,7 +5098,18 @@ export const courseParts: Record<string, { key: string; title: string; lessons: 
         'recap-teamwork',
       ],
     },
-    { key: 'rescue', title: 'Rescue Tools', lessons: ['git-stash', 'stash-list', 'commit-amend'] },
+    {
+      key: 'rescue',
+      title: 'Rescue Tools',
+      lessons: [
+        'git-stash',
+        'stash-list',
+        'commit-amend',
+        'git-rebase',
+        'rebase-conflict',
+        'cherry-pick',
+      ],
+    },
   ],
 };
 

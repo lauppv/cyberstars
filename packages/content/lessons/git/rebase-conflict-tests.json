@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "kind": "path_absent",
+      "path": "cyberstars/.git/rebase-merge",
+      "label": "No rebase is going on"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars rev-parse main; git -C cyberstars merge-base main title) | sort -u | wc -l",
+      "expected": "1",
+      "label": "title starts from the newest commit of main"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log --format=%s main..title",
+      "expected": "Rename the site to CyberStars Academy",
+      "label": "Your commit is on top of it"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p title:index.html | grep -c '<h1>CyberStars Academy</h1>'",
+      "expected": "1",
+      "label": "Your title is in it"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p title:index.html | grep -cE '^(<<<<<<<|=======|>>>>>>>)'",
+      "expected": "0",
+      "label": "No conflict marker is left"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git rebase",
+      "pattern": "\\bgit\\s+rebase\\b"
+    }
+  ]
+}
