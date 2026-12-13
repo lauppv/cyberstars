@@ -70,7 +70,9 @@ interface Session {
   // files it keeps
   project?: string;
   projectLang?: ProjectLang;
-  // The pids of the setup's programs, spared when a command's leftovers go
+  // The setup's programs, spared when a command's leftovers go: each as
+  // `pid:start`, its start time from /proc, because a pid freed when the
+  // student kills one can go to a process of theirs
   keep: string[];
   // The signed-in student whose project files this session keeps
   keeperId?: number;
@@ -433,7 +435,7 @@ function shellQuote(text: string): string {
 // polite stop when the program is stubborn, builds a string that holds its
 // memory, then reads the pipe forever and throws every line away: the student
 // can write to the pipe too, and nothing they write there may run in a
-// process the cleanup spares. Returns its pid.
+// process the cleanup spares. Returns its pid and start time (`pid:start`).
 async function startProgram(
   containerId: string,
   i: number,
@@ -460,7 +462,7 @@ async function startProgram(
       '-c',
       `mkdir ${dir} && ln -s /bin/bash ${dir}/${name} && mkfifo ${dir}/pipe && ` +
         `{ exec -a ${shellQuote(program.cmd)} ${dir}/${name} 0<>${dir}/pipe >/dev/null 2>&1 & } && ` +
-        `echo $! && cat > ${dir}/pipe`,
+        `echo "$!:$(${START_TIME('$!')})" && cat > ${dir}/pipe`,
     ],
     10_000,
     script.join('\n') + '\n',
@@ -513,10 +515,19 @@ async function runSetupCommands(containerId: string, setup: TerminalSetup): Prom
   await killLeftovers(containerId);
 }
 
+// A shell command printing when the process `pid` started, in clock ticks
+// since boot (field 22 of /proc/<pid>/stat, counted after the name, which
+// may hold spaces and brackets). It doesn't change when the process execs.
+const START_TIME = (pid: string) => `sed 's/.*) //' /proc/${pid}/stat 2>/dev/null | cut -d' ' -f20`;
+
 // Like killLeftovers, but sparing the setup's programs: everything else of the
 // student's is stopped first, so nothing can fork while the rest is killed.
+// A program is known by its pid and start time, so a process of the student's
+// that got the pid of one they killed is stopped too.
 function killLeftoversBut(containerId: string, keep: string[]): Promise<void> {
-  const others = `ps -o pid= -u student | while read -r p; do case " 1 $$ ${keep.join(' ')} " in *" $p "*) ;; *) echo "$p" ;; esac; done`;
+  const others =
+    `ps -o pid= -u student | while read -r p; do case " 1 $$ " in *" $p "*) continue ;; esac; ` +
+    `case " ${keep.join(' ')} " in *" $p:$(${START_TIME('$p')}) "*) ;; *) echo "$p" ;; esac; done`;
   const script = `for i in 1 2 3; do kill -STOP $(${others}) 2>/dev/null; done; kill -9 $(${others}) 2>/dev/null; true`;
   return dockerExec(['exec', containerId, 'sh', '-c', script], 5_000).then(
     () => {},

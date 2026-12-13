@@ -43,7 +43,7 @@ beforeEach(() => {
   dockerExec.mockImplementation(async (args: string[]) => {
     if (args[0] === 'run') return `container-${++container}`;
     // A setup program's pid
-    if (args.join(' ').includes('mkfifo')) return '42\n';
+    if (args.join(' ').includes('mkfifo')) return '42:1234\n';
     if (args.includes('/tmp/.cwd') && args[1] !== '-i') return '/home/student';
     return '';
   });
@@ -154,8 +154,9 @@ describe('the judge’s turn with a session', () => {
     const judge = vi.fn(async () => {
       const stops = dockerExec.mock.calls.filter(([args]) => args.join(' ').includes('kill -9'));
       expect(stops).toHaveLength(1);
-      // Every process of the student's but the setup's program (42)
-      expect(stops[0][0].join(' ')).toContain('" 1 $$ 42 "');
+      // Every process of the student's but the setup's program (pid 42,
+      // started at 1234)
+      expect(stops[0][0].join(' ')).toContain('" 42:1234 "');
     });
     await judgeSession(sessionId, 'user:1', judge);
     expect(judge).toHaveBeenCalledOnce();
