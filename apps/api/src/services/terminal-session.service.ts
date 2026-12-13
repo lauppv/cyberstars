@@ -407,7 +407,9 @@ const SETUP_COMMANDS_TIMEOUT = 20_000;
 // Runs a setup's commands one after the other in one exec, as the student, in
 // the setup's folder. The first that fails stops them, its output in the
 // error, so a session never starts from half a setup. What they print goes to
-// a file, not to the student, and what they leave running is stopped.
+// a file, not to the student, and what they leave running is stopped. Each
+// reads an empty stdin: bash reads the script from stdin, so a command reading
+// its own (`cat`, `git hash-object --stdin`) would eat the commands after it.
 async function runSetupCommands(containerId: string, setup: TerminalSetup): Promise<void> {
   const commands = setup.commands ?? [];
   const script = [
@@ -415,7 +417,7 @@ async function runSetupCommands(containerId: string, setup: TerminalSetup): Prom
     ...Object.entries(SETUP_GIT_ENV).map(([name, value]) => `export ${name}=${shellQuote(value)}`),
     ...commands.map(
       (command, i) =>
-        `{ ${command}\n} >/tmp/.setup 2>&1 || ` +
+        `{ ${command}\n} </dev/null >/tmp/.setup 2>&1 || ` +
         `{ echo ${shellQuote(`command ${i + 1} (${command}) failed:`)}; cat /tmp/.setup; exit 1; } >&2`,
     ),
     'rm -f /tmp/.setup',

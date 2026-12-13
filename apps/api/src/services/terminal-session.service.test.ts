@@ -288,6 +288,18 @@ git push -q origin main`,
     expect(activeCount()).toBe(0);
   });
 
+  itDocker('runs the commands after one that reads its input', async () => {
+    mockExistsSync.mockReturnValue(true);
+    mockReadFileSync.mockReturnValue(
+      JSON.stringify({ ...repoSetup, commands: ['cat > read.txt', 'touch after.txt'] }),
+    );
+    const { sessionId } = await createSession('linux', 'test', 'user:1');
+    sessionsToClean.push(sessionId);
+    const result = await execCommand(sessionId, 'ls; wc -c < read.txt', 'user:1');
+    expect(result.output).toContain('after.txt');
+    expect(result.output.trim().endsWith('0')).toBe(true);
+  });
+
   itDocker('lets the student make a repository in the home folder', async () => {
     mockExistsSync.mockReturnValue(false);
     const { sessionId } = await createSession('linux', 'test', 'user:1');
