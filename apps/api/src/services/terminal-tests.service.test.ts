@@ -9,7 +9,22 @@ const { mockDockerExec, mockGetSessionView } = vi.hoisted(() => ({
 }));
 
 vi.mock('@cyberstars-framework/sandbox/docker', () => ({ dockerExec: mockDockerExec }));
-vi.mock('./terminal-session.service.js', () => ({ getSessionView: mockGetSessionView }));
+// The judge's turn with a session, which the session service gives it: the
+// session a test hands over, none being "not found"
+vi.mock('./terminal-session.service.js', async () => {
+  const { AppError } = await import('@cyberstars-framework/server-kit/errors');
+  return {
+    judgeSession: async (
+      sessionId: string,
+      ownerKey: string,
+      judge: (session: unknown) => Promise<unknown>,
+    ) => {
+      const session = mockGetSessionView(sessionId, ownerKey);
+      if (!session) throw new AppError(404, 'Session not found');
+      return judge(session);
+    },
+  };
+});
 
 const {
   loadTerminalTestsSpec,

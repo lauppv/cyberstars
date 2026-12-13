@@ -552,7 +552,10 @@ export async function execCommand(
   if (!session || session.ownerKey !== ownerKey) throw new Error('Session not found');
 
   if (command.length > 2000) throw new Error('Command too long');
-  if (executing.has(sessionId)) throw new Error('A command is already running in this session');
+  // A command, a file panel's read or save, or a check holds the session
+  if (executing.has(sessionId)) {
+    throw new AppError(409, 'A command is already running in this session');
+  }
 
   executing.add(sessionId);
   try {
@@ -816,9 +819,31 @@ function langOf(session: Session): ProjectLang {
   return session.projectLang ?? 'en';
 }
 
-// Read-only snapshot for the state-check judge (terminal-tests.service). A
-// mismatched owner returns null (reported as "not found" upstream). Reading for
-// a check counts as activity so the session isn't GC'd mid-run.
+// The terminal judge's turn with a session (terminal-tests.service): the
+// owner's own, with no command, read or save running in it. The judge holds
+// it as they do, so none of them starts while it reads the session and its
+// sandbox, and it never reads what one of them is still changing.
+export async function judgeSession<T>(
+  sessionId: string,
+  ownerKey: string,
+  judge: (session: SessionView) => Promise<T>,
+): Promise<T> {
+  const session = getSessionView(sessionId, ownerKey);
+  if (!session) throw new AppError(404, 'Session not found');
+  if (executing.has(sessionId)) {
+    throw new AppError(409, 'A command is already running in this session');
+  }
+  executing.add(sessionId);
+  try {
+    return await judge(session);
+  } finally {
+    executing.delete(sessionId);
+  }
+}
+
+// Read-only snapshot of a session. A mismatched owner returns null (reported
+// as "not found" upstream). Reading for a check counts as activity so the
+// session isn't GC'd mid-run.
 export function getSessionView(sessionId: string, ownerKey: string): SessionView | null {
   const session = sessions.get(sessionId);
   if (!session || session.ownerKey !== ownerKey) return null;

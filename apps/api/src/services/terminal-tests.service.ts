@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { contentDir } from './paths.js';
 import { dockerExec } from '@cyberstars-framework/sandbox/docker';
-import { getSessionView, type SessionView } from './terminal-session.service.js';
+import { judgeSession, type SessionView } from './terminal-session.service.js';
 import { compareOutputs } from './lesson-tests.service.js';
 import { AppError } from '@cyberstars-framework/server-kit/errors';
 import { findProject } from '@cyberstars/shared/projects';
@@ -234,16 +234,20 @@ export async function runProjectTerminalTests(
 
 // Judges the session with the checks `specFor` gives for it, null for a
 // session that wasn't started for what is judged, which is "not found" like
-// someone else's
-async function checkSession(
+// someone else's. No command runs in the session meanwhile (`judgeSession`).
+function checkSession(
   ownerKey: string,
   sessionId: string,
   specFor: (session: SessionView) => TerminalTestsSpec | null,
 ): Promise<TerminalTestResult> {
-  const session = getSessionView(sessionId, ownerKey);
-  const spec = session && specFor(session);
-  if (!session || !spec) throw new AppError(404, 'Session not found');
+  return judgeSession(sessionId, ownerKey, (session) => {
+    const spec = specFor(session);
+    if (!spec) throw new AppError(404, 'Session not found');
+    return judge(session, spec);
+  });
+}
 
+async function judge(session: SessionView, spec: TerminalTestsSpec): Promise<TerminalTestResult> {
   const checks = spec.checks ?? [];
   const results: TerminalCheckResult[] = new Array(checks.length);
 
