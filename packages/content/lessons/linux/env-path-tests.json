@@ -14,7 +14,7 @@
     {
       "kind": "command",
       "name": "export",
-      "pattern": "^\\s*export\\s+PATH=[\"\\']?(\\$PATH|\\$\\{PATH\\}):"
+      "pattern": "^\\s*(export\\s+)?PATH=(?=\\S*(\\$PATH|\\$\\{PATH\\}))"
     }
   ]
 }
