@@ -1,24 +1,31 @@
 {
   "checks": [
     {
-      "kind": "dir_exists",
-      "path": "engine-bay"
+      "kind": "file_mode",
+      "path": ".cache-sync",
+      "mode": "700"
     },
     {
       "kind": "file_mode",
-      "path": "engine-bay/engine_control.sh",
-      "mode": "750"
+      "path": ".cache-sync/proof/hx-moves.txt",
+      "mode": "600"
     },
     {
       "kind": "file_mode",
-      "path": "engine-bay/readme.txt",
-      "mode": "640"
+      "path": ".cache-sync/proof/report.txt",
+      "mode": "600"
+    },
+    {
+      "kind": "file_mode",
+      "path": ".cache-sync/tools/collect.sh",
+      "mode": "700"
     }
   ],
   "requires": [
     {
       "kind": "command",
-      "pattern": "^(?=.*\\bchmod\\b)(?=.*\\b[0-7]{3}\\b)"
+      "name": "chmod",
+      "pattern": "^\\s*chmod\\s+[0-7]{3}\\s"
     }
   ]
 }

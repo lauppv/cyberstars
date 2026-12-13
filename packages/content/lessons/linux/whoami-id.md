@@ -1,58 +1,41 @@
-Before changing ownership, you need to know who you are on the system. Two commands
-tell you:
+Permissions are always about **who** is asking. Before you wonder why a door is shut,
+check which account you are using.
 
-### `whoami`: your username
+**whoami** prints your user name:
 
 ```bash
 whoami
 ```
 
 ```text
-student
+ana
 ```
 
-Simple and direct: prints just your login name.
-
-### `id`: full identity details
+**id** says more: your user number (uid), your main group (gid), and every group you
+belong to.
 
 ```bash
 id
 ```
 
 ```text
-uid=1000(student) gid=1000(crew) groups=1000(crew),27(sudo)
+uid=1001(ana) gid=1001(ana) groups=1001(ana),27(sudo),100(users)
 ```
 
-This shows your user ID (uid), primary group (gid), and all groups you belong
-to. Groups determine which "group" permissions apply to you.
+A group gives its members the middle three letters of `ls -l`. Being in a group like
+`sudo` or `wheel` usually means you may run commands as **root**, the user who may do
+anything, with `sudo` in front: that is the account every attacker wants.
 
-### Ownership in `ls -l`
-
-```bash
-ls -l mission.txt
-```
-
-```text
--rw-r--r-- 1 student crew 512 Jan 10 08:00 mission.txt
-```
-
-The two names after the link count are the **owner** (`student`) and the **group**
-(`crew`). The owner column determines who the "user" permissions apply to.
-
-### Why this matters
-
-If you are not the owner of a file and not in its group, the "others" permissions apply
-to you. Understanding your identity helps you predict what you can and cannot do.
+`groups` prints only the groups. `ls -ld folder` shows a folder's own permissions,
+instead of listing what is in it.
 
 ---
 
-## Mission: Identity Verification
+## Mission: Whose Account Is This?
 
-A classified document turned up in your home directory. Station protocol: log who you are before you touch it, then lock it down.
-
-1. Write the log `id-check/identity.txt`: your username alone on the first line, then your full identity with your groups.
-2. Make `classified.doc` readable and writable by its owner only, with no access for anyone else.
+Before you go further, be sure what this account may do. Show your user name, then
+every number and group your account has.
 
 **Expected result**
 
-`id-check/identity.txt` starts with your username and goes on with your user and group ids, and only you can open `classified.doc`.
+Your user name is on the screen, and so is the full line `id` prints for your account.

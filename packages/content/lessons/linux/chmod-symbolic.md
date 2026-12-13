@@ -1,49 +1,37 @@
-The **chmod** command changes file permissions. In **symbolic mode**, you specify:
-
-1. **Who**: `u` (user/owner), `g` (group), `o` (others), `a` (all)
-2. **Action**: `+` (add), `-` (remove), `=` (set exactly)
-3. **Permission**: `r`, `w`, `x`
-
-### Adding execute permission for the owner
+The owner of a file may change its permissions, whatever they are now. **chmod** (change
+mode) does it, and the easiest way to write the change is with letters:
 
 ```bash
-chmod u+x script.sh
+chmod u+x build.sh
 ```
 
-Now the owner can run `script.sh` as a program.
+Read it in three parts: **who** (`u` the user who owns it, `g` the group, `o` others, `a`
+all three), **how** (`+` adds, `-` takes away, `=` sets exactly), and **what** (`r`, `w`,
+`x`).
 
-### Removing write permission from group and others
+| Written             | Does                                                  |
+| ------------------- | ----------------------------------------------------- |
+| `chmod u+x f`       | the owner may run it                                  |
+| `chmod go-w f`      | the group and others may no longer change it          |
+| `chmod a+r f`       | everyone may read it                                  |
+| `chmod u=rw,go= f`  | the owner reads and writes, nobody else gets anything |
+| `chmod -R u+rw dir` | the same change for the folder and everything in it   |
 
-```bash
-chmod go-w secret.txt
-```
-
-Group and others can no longer modify this file.
-
-### Setting exact permissions
-
-```bash
-chmod u=rwx,g=rx,o=r file.txt
-```
-
-This sets owner to full access, group to read+execute, others to read only.
-
-### Multiple changes at once
-
-```bash
-chmod u+x,g-w file.txt
-```
-
-Add execute for user AND remove write for group in one command.
-
-After each `chmod`, verify with `ls -l` to confirm the change took effect.
+A file with no permissions at all, `----------`, can still be changed by its owner with
+`chmod`: that is why owning a file matters more than its letters.
 
 ---
 
-## Mission: Activate the Firmware Deployer
+## Mission: The HR Room
 
-A firmware update is ready in `deploy.sh`, but it can't run yet, and it carries settings outsiders must never read. Change only what has to change: the owner gets to run it, and everyone outside the owner and the group loses the right to read it. Every other permission stays as it is. Then put a copy in a new `deploy-ready` folder.
+Earlier, `find` complained about `halvenor/hr`. Look closely: the folder, and the file
+in it, belong to your account, since the intern's backup job made them. The admins only
+took every right away.
+
+Give yourself back the rights you need, only for your account, with letters, and copy
+the file inside `hr` into `~/.cache-sync/proof`.
 
 **Expected result**
 
-`deploy.sh` can be run by its owner and can't be read by others, its other permissions are untouched, and a copy sits in `deploy-ready`.
+`halvenor/hr` is `rwx` for its owner and closed to everyone else, and the file from it is
+copied into `.cache-sync/proof`.
