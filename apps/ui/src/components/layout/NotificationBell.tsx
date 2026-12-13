@@ -10,7 +10,8 @@ import { LockedIcon } from './LockedIcon';
 import { TopbarAction } from './TopbarAction';
 import type { NotificationDTO } from '@cyberstars/shared/notifications';
 
-export function NotificationBell() {
+// `align` is the side its list opens from: the topbar's right by default
+export function NotificationBell({ align = 'right' }: { align?: 'left' | 'right' }) {
   const { t } = useTranslation();
   const { user } = useAuth();
   const { enabled, unreadCount, noteBellWindow } = useNotifications();
@@ -66,6 +67,7 @@ export function NotificationBell() {
       {open && (
         <NotificationDropdown
           onClose={() => setOpen(false)}
+          align={align}
           onAnnouncement={setAnnouncement}
           onPoll={(n) => setPollId(n.entityId)}
         />
