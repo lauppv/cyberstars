@@ -190,7 +190,7 @@ export interface TerminalExecResult {
  * of the target state, not absence of exploration artifacts) except
  * `path_absent`, which is for explicit delete missions.
  */
-export type TerminalCheck =
+export type TerminalCheck = (
   | { kind: 'file_exists' | 'dir_exists' | 'path_exists' | 'path_absent'; path: string }
   | { kind: 'files_equal' | 'dirs_equal'; a: string; b: string }
   | { kind: 'file_contains'; path: string; text: string }
@@ -207,7 +207,13 @@ export type TerminalCheck =
       // lines at the end ignored. contains: every line of `expected` is among
       // the printed lines
       match?: 'exact' | 'contains';
-    };
+    }
+) & {
+  // What the student reads for it, in the spec's language, in place of the
+  // kind's own words: a Git lesson's probes say nothing a student can read
+  // ("The result is what the mission asks for") without one
+  label?: string;
+};
 
 /**
  * Command-trace rule matched against session.history: `name` matches a command

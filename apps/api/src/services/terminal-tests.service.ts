@@ -125,6 +125,8 @@ export function probedFile(cmd: string): string | null {
 }
 
 export function checkMessage(check: TerminalCheck): Omit<TerminalCheckResult, 'passed'> {
+  if (check.label)
+    return { messageKey: 'terminalTests.check.label', params: { label: check.label } };
   const key = `terminalTests.check.${check.kind}`;
   switch (check.kind) {
     // The copy only: the original can be the file the mission asks to find

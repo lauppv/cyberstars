@@ -712,6 +712,20 @@ describe('the kill lesson', () => {
 });
 
 describe('what a check shows', () => {
+  it('shows a check by its label when the spec gives one', () => {
+    expect(
+      checkMessage({
+        kind: 'command_output',
+        cmd: 'git -C site log -1 --format=%an',
+        expected: 'You',
+        label: 'Your commit is the newest on main',
+      }),
+    ).toEqual({
+      messageKey: 'terminalTests.check.label',
+      params: { label: 'Your commit is the newest on main' },
+    });
+  });
+
   it('shows a probe only by the one file it reads, never its search or count', () => {
     expect(probedFile("grep -vc '^45.9.148.3 ' report/intruder.txt")).toBe('report/intruder.txt');
     expect(probedFile('grep -c Fikus shop/clean.csv')).toBe('shop/clean.csv');

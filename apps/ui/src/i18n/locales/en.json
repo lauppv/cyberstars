@@ -1649,7 +1649,8 @@
       "command_output": "{{path}} is as the mission asks",
       "command_output_plain": "The result is what the mission asks for",
       "cwd_is": "You are in {{path}}",
-      "printed": "{{name}} showed what the mission asks for"
+      "printed": "{{name}} showed what the mission asks for",
+      "label": "{{label}}"
     },
     "require": {
       "command": "Use the {{name}} command"
