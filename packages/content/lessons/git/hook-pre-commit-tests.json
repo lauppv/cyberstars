@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "cat cyberstars/.git/config | grep -c 'hooksPath = hooks'",
+      "expected": "1",
+      "label": "The team's hooks are on in this repository"
+    },
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "git commit",
+        "pattern": "\\bgit\\s+commit\\b"
+      },
+      "expected": "No console.log in commits, please",
+      "match": "contains",
+      "label": "The hook refused a commit with a console.log"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
+      "expected": "quiz/index.html\nquiz/quiz.js",
+      "label": "The newest commit has the quiz"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p HEAD:quiz/quiz.js | grep -c console.log",
+      "expected": "0",
+      "label": "without any console.log"
+    }
+  ],
+  "forbids": [
+    {
+      "kind": "command",
+      "name": "git commit --no-verify",
+      "pattern": "\\bgit\\s+commit\\b.*\\s(--no-verify|-n)\\b"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "git log",
+        "pattern": "\\bgit\\s+log\\b"
+      },
+      "expected": "c57a387 Fix a typo in the loops lesson\nd151fb2 Move the Python lessons to their own folder\n6cf2e78 Add the loops lesson",
+      "match": "exact",
+      "label": "git log listed the loops lesson's whole history"
+    }
+  ]
+}

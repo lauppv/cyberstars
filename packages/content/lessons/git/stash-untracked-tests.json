@@ -1,0 +1,52 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%s",
+      "expected": "Fix a typo in the README",
+      "label": "The newest commit is the fix"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
+      "expected": "README.md",
+      "label": "It changes only README.md"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p HEAD:README.md | grep -c 'Learn to code'",
+      "expected": "1",
+      "label": "It fixes the typo"
+    },
+    {
+      "kind": "file_exists",
+      "path": "cyberstars/search.html",
+      "label": "search.html is back"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars ls-files search.html | wc -l",
+      "expected": "0",
+      "label": "It is not committed"
+    },
+    {
+      "kind": "file_contains",
+      "path": "cyberstars/style.css",
+      "text": ".gold {",
+      "label": "Your colours are back in style.css"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars stash list | wc -l",
+      "expected": "0",
+      "label": "The stash pile is empty"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git stash -u",
+      "pattern": "\\bgit\\s+stash\\b.*\\s(-[a-zA-Z]*[ua][a-zA-Z]*|--include-untracked|--all)(\\s|$)"
+    }
+  ]
+}

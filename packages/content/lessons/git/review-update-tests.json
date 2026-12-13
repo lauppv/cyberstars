@@ -1,0 +1,35 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars rev-parse quiz; git -C server/cyberstars.git rev-parse quiz) | sort -u | wc -l",
+      "expected": "1",
+      "label": "The server's quiz is your branch"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git log -4 --format=%s quiz",
+      "expected": "Link the quiz\nAdd the quiz script\nAdd the quiz page\nAdd the loops lesson",
+      "label": "Its three commits are on top of Sofia's"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git cat-file -p quiz~2:quiz/index.html | grep -c '<h1>Daily Quiz</h1>'",
+      "expected": "1",
+      "label": "with your fixes"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git log -1 --format=%s main",
+      "expected": "Add the loops lesson",
+      "label": "The server's main didn't change"
+    }
+  ],
+  "forbids": [
+    {
+      "kind": "command",
+      "name": "git push --force",
+      "pattern": "\\bgit\\s+push\\b.*\\s(--force(\\s|$)|-f\\b)"
+    }
+  ]
+}

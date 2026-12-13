@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --find-renames --no-commit-id --name-status -r HEAD",
+      "expected": "R100\tlessons/print.md\tlessons/python/print.md",
+      "label": "The newest commit renames lessons/print.md to lessons/python/print.md"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --name-only HEAD | wc -l",
+      "expected": "0",
+      "label": "Nothing is left to commit"
+    },
+    {
+      "kind": "path_absent",
+      "path": "cyberstars/lessons/print.md",
+      "label": "The old file is gone"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p HEAD:hooks/commit-msg | grep -c \"Subject over 50 characters\"",
+      "expected": "1",
+      "label": "The rule is committed in hooks/commit-msg"
+    },
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "git commit",
+        "pattern": "\\bgit\\s+commit\\b"
+      },
+      "expected": "Subject over 50 characters",
+      "match": "contains",
+      "label": "Your hook refused a long subject"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
+      "expected": "leaderboard.txt",
+      "label": "The newest commit has the leaderboard change"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%s | grep -cE '^.{1,50}$'",
+      "expected": "1",
+      "label": "Its subject has at most 50 characters"
+    }
+  ],
+  "forbids": [
+    {
+      "kind": "command",
+      "name": "git commit --no-verify",
+      "pattern": "\\bgit\\s+commit\\b.*\\s(--no-verify|-n)\\b"
+    }
+  ]
+}

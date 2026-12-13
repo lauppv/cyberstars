@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-status -r HEAD",
+      "expected": "D\tleaderboard.txt",
+      "label": "The newest commit deletes leaderboard.txt and nothing else"
+    },
+    {
+      "kind": "path_absent",
+      "path": "cyberstars/leaderboard.txt",
+      "label": "The file is gone from the folder"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --name-only HEAD | wc -l",
+      "expected": "0",
+      "label": "Nothing is left to commit"
+    }
+  ]
+}

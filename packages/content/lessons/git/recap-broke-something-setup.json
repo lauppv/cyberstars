@@ -30,11 +30,16 @@
     "mkdir -p '/home/student/cyberstars/lessons' && printf %s '# Loops\n\nA for loop repeats code for each item in a list.\n' > '/home/student/cyberstars/lessons/loops.md'",
     "git -C '/home/student/cyberstars' add -A",
     "GIT_AUTHOR_NAME='Sofia Rossi' GIT_AUTHOR_EMAIL=sofia@example.com GIT_AUTHOR_DATE=2026-03-09T09:40:00+0000 GIT_COMMITTER_NAME='Sofia Rossi' GIT_COMMITTER_EMAIL=sofia@example.com GIT_COMMITTER_DATE=2026-03-09T09:40:00+0000 git -C '/home/student/cyberstars' commit -q -m 'Add the loops lesson'",
+    "printf %s 'started on port 8080\n' > '/home/student/cyberstars/server.log'",
+    "git -C '/home/student/cyberstars' add -A",
+    "GIT_AUTHOR_NAME='Lukas Weber' GIT_AUTHOR_EMAIL=lukas@example.com GIT_AUTHOR_DATE=2026-03-10T11:15:00+0000 GIT_COMMITTER_NAME='Lukas Weber' GIT_COMMITTER_EMAIL=lukas@example.com GIT_COMMITTER_DATE=2026-03-10T11:15:00+0000 git -C '/home/student/cyberstars' commit -q -m 'Add the deploy check'",
     "printf %s '1. ada 1200\n2. linus 1150\n' > '/home/student/cyberstars/leaderboard.txt'",
     "git -C '/home/student/cyberstars' add -A",
-    "GIT_AUTHOR_NAME='Diego Herrera' GIT_AUTHOR_EMAIL=diego@example.com GIT_AUTHOR_DATE=2026-03-10T11:15:00+0000 GIT_COMMITTER_NAME='Diego Herrera' GIT_COMMITTER_EMAIL=diego@example.com GIT_COMMITTER_DATE=2026-03-10T11:15:00+0000 git -C '/home/student/cyberstars' commit -q -m 'Speed up the leaderboard'",
+    "GIT_AUTHOR_NAME='Diego Herrera' GIT_AUTHOR_EMAIL=diego@example.com GIT_AUTHOR_DATE=2026-03-10T14:05:00+0000 GIT_COMMITTER_NAME='Diego Herrera' GIT_COMMITTER_EMAIL=diego@example.com GIT_COMMITTER_DATE=2026-03-10T14:05:00+0000 git -C '/home/student/cyberstars' commit -q -m 'Speed up the leaderboard'",
     "printf %s '<!DOCTYPE html>\n<html>\n<head>\n  <title>CyberStars</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <h1>CyberStars!!! test test</h1>\n  <p>Learn to code in your browser.</p>\n  <footer>Made by the CyberStars team</footer>\n</body>\n</html>\n' > '/home/student/cyberstars/index.html'",
-    "printf %s 'leaderboard: 2 rows\n' > '/home/student/cyberstars/debug.log'"
+    "printf %s 'leaderboard: 2 rows\n' > '/home/student/cyberstars/debug.log'",
+    "mkdir -p '/home/student/cyberstars/tmp' && printf %s '<p>test</p>\n' > '/home/student/cyberstars/tmp/try.html'",
+    "mkdir -p '/home/student/cyberstars/tmp/notes' && printf %s 'a red footer?\n' > '/home/student/cyberstars/tmp/notes/ideas.txt'"
   ],
   "filePanel": true
 }

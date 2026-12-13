@@ -1,0 +1,10 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars for-each-ref --format='%(refname:short)' refs/remotes/origin",
+      "expected": "origin/HEAD\norigin/main\norigin/profile-page",
+      "label": "Only the server's branches are left"
+    }
+  ]
+}

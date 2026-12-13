@@ -122,7 +122,7 @@ export function codeLanguageOf(courseKey: string, picked?: string | null): strin
 export const PART_STARTS: Readonly<Record<string, readonly number[]>> = {
   'web-dev': [1, 44, 112, 157, 207, 246, 292, 325, 359],
   linux: [1, 9, 16, 25, 33, 42, 50, 60, 65, 72, 78],
-  git: [1, 12, 22, 33, 43, 53],
+  git: [1, 17, 30, 44, 59, 74, 90, 97, 103],
 };
 
 // The lessons a lesson's XP is spread over: its part (first and last

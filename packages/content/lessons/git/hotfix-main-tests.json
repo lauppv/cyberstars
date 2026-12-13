@@ -1,0 +1,56 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git log -2 --format=%s main",
+      "expected": "Fix the score of margaret\nStyle the footer",
+      "label": "The server's main ends with your fix on top of Camille's commit"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git cat-file -p main:leaderboard.txt | grep -c '^4. margaret 905$'",
+      "expected": "1",
+      "label": "margaret's score is right there"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git ls-tree --name-only main VERSION | wc -l",
+      "expected": "0",
+      "label": "main still has no VERSION file"
+    },
+    {
+      "kind": "path_absent",
+      "path": "hotfix",
+      "label": "~/hotfix is gone"
+    },
+    {
+      "kind": "path_absent",
+      "path": "cyberstars/.git/worktrees/hotfix",
+      "label": "Git no longer lists it"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars symbolic-ref --short HEAD",
+      "expected": "profile",
+      "label": "~/cyberstars is still on profile"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --name-only HEAD",
+      "expected": "index.html",
+      "label": "with your index.html change not committed"
+    },
+    {
+      "kind": "file_exists",
+      "path": "cyberstars/profile.html",
+      "label": "and your new profile.html"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git cherry-pick",
+      "pattern": "\\bgit\\s+cherry-pick\\b"
+    }
+  ]
+}

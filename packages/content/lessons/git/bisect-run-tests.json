@@ -1,0 +1,26 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "git bisect run",
+        "pattern": "\\bgit\\s+bisect\\s+run\\b"
+      },
+      "expected": "ab6de439308bb204975203231e423d0b9dd33a1b is the first bad commit",
+      "match": "contains",
+      "label": "git bisect run found the commit that lost the font"
+    },
+    {
+      "kind": "path_absent",
+      "path": "cyberstars/.git/BISECT_START",
+      "label": "The bisect is over"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars symbolic-ref --short HEAD",
+      "expected": "main",
+      "label": "You are back on main"
+    }
+  ]
+}

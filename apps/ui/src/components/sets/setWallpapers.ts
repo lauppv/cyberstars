@@ -117,6 +117,26 @@ if [ -f config.env ]; then
   source config.env
 fi
 echo "done: $(date)"`,
+  git: `git switch -c fix/login-button
+git add src/Login.tsx
+git commit -m "Fix the login button"
+git push -u origin fix/login-button
+
+git log --oneline --graph
+* 3f2a91c (HEAD -> main) Merge fix/login-button
+|\\
+| * 8c41d07 Fix the login button
+|/
+* 1b9e4f2 Add the dark theme
+* 0a7c3d5 First commit
+
+git status
+git diff --staged
+git stash push -m "half done"
+git rebase main
+git tag v1.0.0
+git fetch --prune origin
+git restore notes.md`,
   web: `<!doctype html>
 <html lang="en">
 <head>

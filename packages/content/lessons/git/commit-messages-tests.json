@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-list --count --author=You HEAD",
+      "expected": "2",
+      "label": "You made two commits"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD | wc -l",
+      "expected": "1",
+      "label": "The newest changes one file"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD~1 | wc -l",
+      "expected": "1",
+      "label": "The one before it changes one file"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --name-only HEAD | wc -l",
+      "expected": "0",
+      "label": "Both changes are committed"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -2 --format=%s | grep -cE '^[A-Z].{0,48}[^. ]$'",
+      "expected": "2",
+      "label": "Both subjects start with a capital letter, have at most 50 characters and no full stop"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -2 --format=%s | grep -c ' '",
+      "expected": "2",
+      "label": "Both say what changed, in more than one word"
+    }
+  ]
+}

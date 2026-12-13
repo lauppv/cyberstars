@@ -1,0 +1,37 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "git log",
+        "pattern": "\\bgit\\s+log\\b"
+      },
+      "expected": "463c462 Add dark mode\ne38f9ea Add a search box",
+      "match": "exact",
+      "label": "Diego's commits since 12 March"
+    },
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "git log",
+        "pattern": "\\bgit\\s+log\\b"
+      },
+      "expected": "dbe81cb Fix the leaderboard order",
+      "match": "exact",
+      "label": "The leaderboard's fixes"
+    },
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "git diff",
+        "pattern": "\\bgit\\s+diff\\b"
+      },
+      "expected": "README.md\ndeploy.sh\nindex.html\nlessons/python/loops.md\nstyle.css",
+      "match": "exact",
+      "label": "The files changed in the last five commits"
+    }
+  ]
+}

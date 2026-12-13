@@ -1,0 +1,7 @@
+```bash
+sed -i 's/Daliy/Daily/' quiz/index.html
+git log --oneline -4
+git commit -a --fixup=HEAD~2
+git rebase -i --autosquash main
+git log --oneline -4
+```
