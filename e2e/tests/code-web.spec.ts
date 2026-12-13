@@ -38,10 +38,7 @@ test('Run Tests grades the site in a browser and says why it failed', async ({
   await expect(result).toContainText('Expected the biggest heading (<h1>), found none.');
   await expect(result).toContainText('0 / 1');
 
-  await page
-    .getByRole('group', { name: 'What the left side shows' })
-    .getByRole('button', { name: 'Code' })
-    .click();
+  // The code stays open beside the verdict; another click on Code would hide it
   await writeIndex(page, PAGE('<h1>Welcome aboard</h1>'));
   await page.getByRole('button', { name: 'Run Tests' }).click();
   await expect(result).toContainText('Accepted', { timeout: 60_000 });
