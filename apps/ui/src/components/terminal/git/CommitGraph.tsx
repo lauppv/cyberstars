@@ -66,7 +66,9 @@ export function CommitGraph({ commits, labels, head, compact }: Props) {
       more?: GitLabel[];
     }[] = [];
     let widest = 0;
-    const commitsWithChips = new Set([...byCommit.keys(), ...(headCommit ? [headCommit] : [])]);
+    // HEAD's commit can be past the commits drawn (an old one checked out)
+    const headShown = headCommit && rowOf.has(headCommit) ? [headCommit] : [];
+    const commitsWithChips = new Set([...byCommit.keys(), ...headShown]);
     for (const commit of commitsWithChips) {
       const own = (byCommit.get(commit) ?? []).sort(
         (a, b) =>

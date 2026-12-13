@@ -48,6 +48,14 @@ describe('RepoPanel', () => {
     expect(screen.getByTitle(/HEAD is detached/)).toHaveTextContent('HEAD');
   });
 
+  it('leaves out HEAD when its commit is past the ones drawn', () => {
+    const { container } = render(
+      <RepoPanel repo={{ ...repo, head: { commit: 'c'.repeat(40) } }} />,
+    );
+    expect(screen.queryByTitle(/HEAD is detached/)).toBeNull();
+    expect(container.innerHTML).not.toContain('NaN');
+  });
+
   it('says when the folder has no repository, or it couldn’t be read', () => {
     const { rerender } = render(<RepoPanel repo={{ kind: 'none' }} />);
     expect(screen.getByText("This folder isn't in a Git repository.")).toBeInTheDocument();
