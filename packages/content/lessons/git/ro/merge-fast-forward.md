@@ -1,5 +1,5 @@
 ```message
-Sofia: Reparația mea de greșeală de scriere e pe fix-typo, iar Maya a zis că e bună. O poți aduce în main?
+Sofia: Corectura mea pentru greșeala de scriere e pe fix-typo, iar Maya a zis că e bună. O poți aduce în main?
 ```
 
 Când munca de pe un branch e gata, o aduci în alt branch cu **git merge**. Treci pe

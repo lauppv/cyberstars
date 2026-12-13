@@ -32,9 +32,9 @@ e359ce6 Add the page style
 
 ## Misiune: Munca lui Oliver
 
-Afișează fiecare commit făcut de Oliver, câte unul pe rând, și niciunul al altcuiva.
+Afișează fiecare commit făcut de Oliver, fiecare pe un rând, și niciunul al altcuiva.
 
 **Rezultat așteptat**
 
-Commit-urile lui Oliver, cel mai nou primul, câte unul pe rând, cu id-ul scurt și
+Commit-urile lui Oliver, cel mai nou primul, fiecare pe un rând, cu id-ul scurt și
 subiectul.

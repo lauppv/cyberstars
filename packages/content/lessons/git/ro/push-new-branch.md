@@ -10,7 +10,7 @@ remote-ul și branch-ul:
 git push -u origin search
 ```
 
-Asta face `search` pe server, iar `-u` (de la „upstream”) îi spune lui `search` al tău
+Asta creează `search` pe server, iar `-u` (de la „upstream”) îi spune lui `search` al tău
 să urmărească de acum `origin/search`. După asta, `git push` și `git pull` pe branch-ul
 ăsta nu mai au nevoie de nume.
 

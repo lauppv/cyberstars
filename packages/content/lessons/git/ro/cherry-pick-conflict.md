@@ -17,8 +17,8 @@ rebase, îi spui să continue:
 git cherry-pick --continue
 ```
 
-Face commit-ul, cu mesajul și autorul originale. `git cherry-pick --abort` pune
-branch-ul înapoi cum era.
+Face commit-ul, cu mesajul original și cu autorul original.
+`git cherry-pick --abort` pune branch-ul înapoi cum era.
 
 Părțile marcajelor: `HEAD` e branch-ul pe care ești (aici cel de release), iar
 cealaltă parte e commit-ul pe care îl iei.

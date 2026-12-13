@@ -20,8 +20,8 @@ pagina principală.
 
 ## Misiune: Istoria stilului
 
-Afișează commit-urile care au schimbat `style.css`, câte unul pe rând.
+Afișează commit-urile care au schimbat `style.css`, fiecare pe un rând.
 
 **Rezultat așteptat**
 
-Fiecare commit care a schimbat `style.css`, cel mai nou primul, câte unul pe rând.
+Fiecare commit care a schimbat `style.css`, cel mai nou primul, fiecare pe un rând.

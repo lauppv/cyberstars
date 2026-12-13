@@ -12,7 +12,7 @@ Un feature are de obicei mai multe commit-uri, fiecare un pas care are sens sing
 - după fiecare commit, proiectul merge.
 
 Așa, cine face review citește feature-ul pas cu pas, iar dacă un pas are o problemă,
-poate fi anulat cu revert separat.
+poate fi anulat singur, cu revert.
 
 Uită-te înainte de fiecare commit, cum ai învățat la început: `git status` pentru ce
 s-a schimbat, `git diff` pentru cum, `git diff --staged` pentru ce intră în commit.

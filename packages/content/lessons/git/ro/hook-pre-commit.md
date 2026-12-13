@@ -23,7 +23,7 @@ poate fi împărțit cu echipa. Așa că echipele își țin hook-urile în repo
 git config core.hooksPath hooks
 ```
 
-Un hook trebuie să fie executabil. Lukas a dat commit așa; la unul de-al tău, rulează
+Un hook trebuie să fie executabil. Lukas l-a pus așa în commit; la unul de-al tău, rulează
 `chmod +x hooks/pre-commit`.
 
 Un hook e o plasă de siguranță, nu un zid: `git commit --no-verify` îl sare, pentru

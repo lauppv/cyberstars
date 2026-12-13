@@ -45,7 +45,7 @@ git reset HEAD~2
 | `git reset HEAD~2`        | luate înapoi | în fișierele tale, nu în staging |
 
 Îl folosești când vrei să împarți altfel schimbările în commit-uri. Ca orice reset,
-doar pentru commit-uri pe care nu le mai are nimeni.
+doar pentru commit-uri pe care nu le are nimeni altcineva.
 
 ---
 

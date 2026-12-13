@@ -21,7 +21,7 @@ d151fb2 Move the Python lessons to their own folder
 git log --oneline --follow -- lessons/python/print.md
 ```
 
-Merge pe un singur fișier o dată. Și merge doar pentru că redenumirea a intrat în
+Merge doar pe câte un fișier. Și merge doar pentru că redenumirea a intrat în
 commit ca redenumire, cu `git mv` sau cu calea veche și cea nouă adăugate împreună,
 cum ai făcut în prima parte.
 
@@ -30,7 +30,7 @@ cum ai făcut în prima parte.
 ## Misiune: Toată povestea lecției despre bucle
 
 Afișează fiecare commit din istoria lui `lessons/python/loops.md`, inclusiv pe cele de
-dinainte de mutare, câte unul pe rând.
+dinainte de mutare, fiecare pe un rând.
 
 **Rezultat așteptat**
 

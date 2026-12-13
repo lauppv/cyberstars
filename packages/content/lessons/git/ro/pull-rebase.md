@@ -97,8 +97,8 @@ Commit-ul tău primește un id nou, pentru că părintele lui s-a schimbat, dar 
 schimbare și același mesaj. Apoi `git push` trece ca fast-forward.
 
 Rebase-ul îți rescrie commit-urile, așa că fă-l doar cu commit-uri la care nu ai dat
-încă push. Aici nu ai dat niciodată: dai pull pentru că push-ul ți-a fost refuzat, sau
-înainte să dai push.
+încă push. Aici nu au fost niciodată trimise: dai pull pentru că push-ul ți-a fost
+refuzat, sau înainte să dai push.
 
 `git config --global pull.rebase true` face ca fiecare `git pull` să dea rebase, ca să
 nu mai fie nevoie să-l scrii.

@@ -13,9 +13,9 @@ Datele se scriu an, lună, zi: `2026-03-14`. Git înțelege și cuvinte mai simp
 `--since="2 weeks ago"` sau `--since=yesterday`, utile într-un proiect adevărat,
 unde „azi” se tot mută.
 
-O dată singură ia și o oră: ora de acum. Așa că `--since=2026-03-10` rulat la
-prânz lasă pe dinafară un commit făcut în dimineața aceea. Dă și ora când contează
-și pune-o între ghilimele, pentru că are un spațiu:
+Dacă dai doar data, Git îi pune și o oră: ora de acum. Așa că `--since=2026-03-10`
+rulat la prânz lasă pe dinafară un commit făcut în dimineața aceea. Dă și ora când
+contează și pune-o între ghilimele, pentru că are un spațiu:
 
 ```bash
 git log --oneline --since="2026-03-10 00:00" --until="2026-03-11 00:00"
@@ -31,8 +31,8 @@ db5db8e Style the footer
 ## Misiune: De la weekend încoace
 
 Weekendul a fost sâmbătă 14 și duminică 15 martie 2026. Afișează fiecare commit
-făcut de atunci, câte unul pe rând.
+făcut de atunci, fiecare pe un rând.
 
 **Rezultat așteptat**
 
-Commit-urile de luni 16 martie încoace, cel mai nou primul, câte unul pe rând.
+Commit-urile de luni 16 martie încoace, cel mai nou primul, fiecare pe un rând.

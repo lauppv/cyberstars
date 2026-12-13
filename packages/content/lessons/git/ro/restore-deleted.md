@@ -1,5 +1,5 @@
 ```message
-Maya: Diego a șters contact.html săptămâna trecută, dar încă avem nevoie de el! Îl poți aduce înapoi, exact cum l-a scris Oliver, și să-i faci commit?
+Maya: Diego a șters contact.html săptămâna trecută, dar încă avem nevoie de el! Poți să-l aduci înapoi, exact cum l-a scris Oliver, și să-i faci commit?
 ```
 
 Un fișier șters într-un commit dispare din folder și din commit-urile de după, dar

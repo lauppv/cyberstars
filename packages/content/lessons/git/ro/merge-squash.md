@@ -1,5 +1,5 @@
 ```message
-Maya: Branch-ul tău quiz merge, dar "js" și "remove console.log oops" n-au ce căuta în istoricul lui main. Adu quiz-ul în main ca un singur commit curat, "Add the daily quiz".
+Maya: Branch-ul tău quiz funcționează, dar "js" și "remove console.log oops" n-au ce căuta în istoricul lui main. Adu quiz-ul în main ca un singur commit curat, "Add the daily quiz".
 ```
 
 Un merge aduce toate commit-urile unui branch, cu mesaje bune și proaste. **git merge

@@ -18,13 +18,13 @@ Filtrele se combină și fiecare dintre ele merge cu `--oneline`.
 
 Răspunde la cele trei întrebări ale Mayei, fiecare cu o singură comandă:
 
-1. Commit-urile lui Diego de pe 12 martie 2026 încoace, câte unul pe rând.
+1. Commit-urile lui Diego de pe 12 martie 2026 încoace, fiecare pe un rând.
 2. Commit-urile care au schimbat `leaderboard.txt` și al căror mesaj conține `Fix`,
-   câte unul pe rând.
+   fiecare pe un rând.
 3. Numele fișierelor care s-au schimbat între commit-ul cu cinci înaintea celui mai
    nou și cel mai nou.
 
 **Rezultat așteptat**
 
-Trei răspunsuri pe ecran: două liste de commit-uri, câte unul pe rând, și o listă de
+Trei răspunsuri pe ecran: două liste de commit-uri, fiecare pe un rând, și o listă de
 nume de fișiere.

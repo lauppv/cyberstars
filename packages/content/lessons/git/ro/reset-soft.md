@@ -87,7 +87,7 @@ gata de un commit nou, unul singur sau mai multe.
 
 ### Doar înainte să le împarți cu alții
 
-Folosește `git reset` doar pe commit-uri pe care nu le mai are nimeni. Un coleg care
+Folosește `git reset` doar pe commit-uri pe care nu le are nimeni altcineva. Un coleg care
 are deja commit-ul ar ajunge cu un istoric care nu se mai potrivește cu al tău. Pentru
 commit-urile împărțite cu echipa, folosește `git revert`.
 

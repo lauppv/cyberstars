@@ -40,7 +40,7 @@
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-index --name-only HEAD",
       "expected": "",
-      "label": "Nu a rămas nimic în afara unui commit"
+      "label": "Nu a rămas nimic fără commit"
     }
   ]
 }

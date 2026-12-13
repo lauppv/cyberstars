@@ -25,8 +25,8 @@ singur `--grep` le arată pe toate. Încă un motiv să scrii mesaje clare.
 
 ## Misiune: Toate reparațiile
 
-Afișează commit-urile al căror mesaj conține `Fix`, câte unul pe rând.
+Afișează commit-urile al căror mesaj conține `Fix`, fiecare pe un rând.
 
 **Rezultat așteptat**
 
-Fiecare commit cu `Fix` în mesaj, cel mai nou primul, câte unul pe rând.
+Fiecare commit cu `Fix` în mesaj, cel mai nou primul, fiecare pe un rând.

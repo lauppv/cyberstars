@@ -2,8 +2,8 @@
 Oliver: OK, acum poți să-mi iei commit-urile. Adu-le în main-ul tău, ca să lucrezi pe cea mai nouă versiune.
 ```
 
-**git pull** face două lucruri unul după altul: `git fetch`, apoi un merge în branch-ul
-tău al branch-ului pe care îl urmărește. Pentru `main`, asta înseamnă:
+**git pull** face două lucruri unul după altul: `git fetch`, apoi un merge care aduce în
+branch-ul tău branch-ul pe care acesta îl urmărește. Pentru `main`, asta înseamnă:
 
 ```bash
 git fetch

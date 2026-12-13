@@ -42,8 +42,8 @@ următoare și pe `q` ca să te oprești.
 
 ## Misiune: Commit-urile Camillei
 
-Oliver are nevoie de commit-urile Camillei, doar de ale ei. Afișează-le, câte unul
-pe rând.
+Oliver are nevoie de commit-urile Camillei, doar de ale ei. Afișează-le, fiecare pe
+un rând.
 
 **Rezultat așteptat**
 

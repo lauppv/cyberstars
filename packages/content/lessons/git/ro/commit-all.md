@@ -61,7 +61,7 @@ Două lucruri de ținut minte:
 ## Misiune: Amândouă deodată
 
 Fă commit la schimbările tale din `index.html` și `style.css` într-un singur commit,
-cu o singură comandă, fără `git add`. `notes.txt` trebuie să rămână în afara Git.
+cu o singură comandă, fără `git add`. `notes.txt` trebuie să rămână în afara lui Git.
 
 **Rezultat așteptat**
 

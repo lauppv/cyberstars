@@ -29,7 +29,7 @@ trebuie să spună fișierul, nu alegând o parte.
 
 ---
 
-## Misiune: Amândouă în clasament
+## Misiune: Amândoi în clasament
 
 Adu commit-ul lui Oliver, păstrează ambii jucători noi în clasament, în ordinea
 scorului, și trimite rezultatul pe server. Clasamentul trebuie să se termine așa:

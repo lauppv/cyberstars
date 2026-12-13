@@ -2,8 +2,8 @@
 Lukas: Pentru notele de release îmi trebuie primul motto al site-ului, din README-ul primului commit al Mayei. Ea l-a schimbat între timp. Poți să te uiți?
 ```
 
-Poți vizita orice commit și vezi proiectul exact cum era. Dă-i lui `git switch` un
-commit, cu `--detach`:
+Poți să vizitezi orice commit și să vezi proiectul exact cum era. Dă-i lui
+`git switch` un commit, cu `--detach`:
 
 ```bash
 git switch --detach 02bc6aa

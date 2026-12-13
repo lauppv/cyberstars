@@ -126,7 +126,7 @@ branch-ul tău: rebase-ul rescrie commit-urile de după el.
 }
 ```
 
-Rescrie istoricul, așa că fă-l doar pe commit-uri pe care nu le mai are nimeni
+Rescrie istoricul, așa că fă-l doar pe commit-uri pe care nu le are nimeni
 altcineva, sau cu `--force-with-lease` pe un branch care e numai al tău.
 
 ---

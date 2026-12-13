@@ -2,8 +2,8 @@
 Camille: Mersi! about.html e în staging. Faci tu commit-ul? Pune-i numele "Add the about page", așa denumim lucrurile aici.
 ```
 
-**git commit** ia tot ce e în zona de staging și salvează în istoric ca un commit
-nou. Numele și emailul tău vin din `git config`, data din ceas, iar mesajul de la tine:
+**git commit** ia tot ce e în zona de staging și salvează totul în istoric ca un
+commit nou. Numele și emailul tău vin din `git config`, data din ceas, iar mesajul de la tine:
 
 ```bash
 git commit -m "Fix the login button"

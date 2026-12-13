@@ -32,4 +32,4 @@ Afișează numele fișierelor urmărite de Git care conțin `dark`, și doar num
 
 **Rezultat așteptat**
 
-Fișierele care folosesc `dark`, câte unul pe rând.
+Fișierele care folosesc `dark`, fiecare pe un rând.

@@ -80,7 +80,7 @@ staging, cu mesajul nou. Commit-ul vechi iese din branch.
 
 Fără `-m`, Git păstrează mesajul vechi. E util când lipsea doar un fișier.
 
-Ca `git reset`, `--amend` rescrie istoricul: commit-ul nou are un id nou. Folosește-l
+Ca `git reset`, amend-ul rescrie istoricul: commit-ul nou are un id nou. Fă amend
 doar pe commit-uri cărora nu le-ai dat push.
 
 ---

@@ -39,4 +39,4 @@ cel mai nou commit.
 
 **Rezultat așteptat**
 
-Numele fișierelor pe care le schimbă următorul deploy, câte unul pe rând.
+Numele fișierelor pe care le schimbă următorul deploy, fiecare pe un rând.

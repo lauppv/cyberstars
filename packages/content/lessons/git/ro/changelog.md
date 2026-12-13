@@ -1,5 +1,5 @@
 ```message
-Maya: Versiunea 2.1 are nevoie de changelog: ce s-a schimbat de la 2.0, un rând pe commit. Îl poți pune în CHANGELOG.md și să-i dai commit?
+Maya: Versiunea 2.1 are nevoie de changelog: ce s-a schimbat de la 2.0, un rând pe commit. Poți să-l pui în CHANGELOG.md și să-i dai commit?
 Maya: A, și cine a lucrat cel mai mult de la 2.0? Vreau să-i mulțumesc în postarea despre release.
 ```
 

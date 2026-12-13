@@ -185,7 +185,7 @@ Amândouă unesc două linii de muncă. Un merge păstrează ce s-a întâmplat 
 un commit de merge. Un rebase îți rescrie commit-urile într-o linie dreaptă. Echipele
 aleg un stil; multe fac rebase pe branch-urile lor înainte să le facă merge.
 
-Regula de mai devreme rămâne: fă rebase doar pe commit-uri pe care nu le mai are
+Regula de mai devreme rămâne: fă rebase doar pe commit-uri pe care nu le are
 nimeni altcineva. Un branch pe care lucrează și alții primește merge, nu rebase.
 
 ---

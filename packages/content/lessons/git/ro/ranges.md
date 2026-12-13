@@ -26,8 +26,8 @@ branch-ul ăsta și main nu are?”, pe care le vei întâlni la branch-uri.
 
 ## Misiune: Ce pleacă data viitoare
 
-Afișează commit-urile făcute după `Add the deploy script`, până la cel mai nou, câte
-unul pe rând.
+Afișează commit-urile făcute după `Add the deploy script`, până la cel mai nou, fiecare
+pe un rând.
 
 **Rezultat așteptat**
 

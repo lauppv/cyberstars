@@ -96,7 +96,7 @@ părinți**, cel mai nou commit de pe fiecare branch. El conține munca amândur
 
 Git găsește commit-ul unde s-au despărțit branch-urile, se uită ce a schimbat fiecare
 parte de atunci și le pune laolaltă. Când au schimbat fișiere diferite sau părți
-diferite ale unui fișier, merge fără probleme.
+diferite ale unui fișier, totul se leagă fără probleme.
 
 Git scrie singur mesajul: `Merge branch 'leaderboard-colors'`. Te-ar lăsa să-l schimbi
 într-un editor; aici îl păstrează pe al lui.
