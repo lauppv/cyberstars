@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { contentDir } from './paths.js';
 import { dockerExec } from '@cyberstars-framework/sandbox/docker';
-import { getSessionView } from './terminal-session.service.js';
+import { getSessionView, type SessionView } from './terminal-session.service.js';
 import { compareOutputs } from './lesson-tests.service.js';
 import { AppError } from '@cyberstars-framework/server-kit/errors';
 import { findProject } from '@cyberstars/shared/projects';
@@ -187,16 +187,29 @@ function printedMatches(
   });
 }
 
+// A lesson's checks judge only a session started for that lesson, in the
+// language its files are in, which the page's language chose when it started
+// (`createSession`). The request names the lesson so that a session started
+// for another one is refused, as a project's is; a page switched to the other
+// language starts a new session, so the language is the session's.
 export async function runTerminalTests(
   ownerKey: string,
   sessionId: string,
   courseKey: string,
   lessonSlug: string,
-  lang?: string,
 ): Promise<TerminalTestResult> {
-  const spec = loadTerminalTestsSpec(courseKey, lessonSlug, lang);
-  if (!spec) throw new AppError(404, 'This lesson has no tests');
-  return checkSession(ownerKey, sessionId, spec);
+  return checkSession(ownerKey, sessionId, ({ lesson, project }) => {
+    if (
+      project !== undefined ||
+      lesson?.courseKey !== courseKey ||
+      lesson.lessonSlug !== lessonSlug
+    ) {
+      return null;
+    }
+    const spec = loadTerminalTestsSpec(courseKey, lessonSlug, lesson.lang);
+    if (!spec) throw new AppError(404, 'This lesson has no tests');
+    return spec;
+  });
 }
 
 // A Linux project's checks sit beside its steps
@@ -210,22 +223,26 @@ export async function runProjectTerminalTests(
   slug: string,
 ): Promise<TerminalTestResult> {
   if (!findProject('linux', slug)) throw new AppError(404, 'This project has no tests');
-  const lang = getSessionView(sessionId, ownerKey)?.projectLang ?? 'en';
-  const dir = path.join(PROJECTS_DIR, 'linux', lang === 'ro' ? 'ro' : '');
-  const file = path.join(dir, `${slug}-tests.json`);
-  if (!fs.existsSync(file)) throw new AppError(404, 'This project has no tests');
-  const spec = JSON.parse(fs.readFileSync(file, 'utf8')) as TerminalTestsSpec;
-  return checkSession(ownerKey, sessionId, spec, slug);
+  return checkSession(ownerKey, sessionId, ({ project, projectLang }) => {
+    if (project !== slug) return null;
+    const dir = path.join(PROJECTS_DIR, 'linux', projectLang === 'ro' ? 'ro' : '');
+    const file = path.join(dir, `${slug}-tests.json`);
+    if (!fs.existsSync(file)) throw new AppError(404, 'This project has no tests');
+    return JSON.parse(fs.readFileSync(file, 'utf8')) as TerminalTestsSpec;
+  });
 }
 
+// Judges the session with the checks `specFor` gives for it, null for a
+// session that wasn't started for what is judged, which is "not found" like
+// someone else's
 async function checkSession(
   ownerKey: string,
   sessionId: string,
-  spec: TerminalTestsSpec,
-  project?: string,
+  specFor: (session: SessionView) => TerminalTestsSpec | null,
 ): Promise<TerminalTestResult> {
   const session = getSessionView(sessionId, ownerKey);
-  if (!session || session.project !== project) throw new AppError(404, 'Session not found');
+  const spec = session && specFor(session);
+  if (!session || !spec) throw new AppError(404, 'Session not found');
 
   const checks = spec.checks ?? [];
   const results: TerminalCheckResult[] = new Array(checks.length);

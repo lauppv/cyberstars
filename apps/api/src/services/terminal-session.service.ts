@@ -62,6 +62,9 @@ interface Session {
   lastActivity: number;
   // The network a guest's session counts against (guest-sandboxes.ts)
   guestIp?: string;
+  // The lesson the session was started for, whose judge it answers to, in
+  // the language of its files
+  lesson?: SessionLesson;
   // The Linux project the session was started for, whose judge it answers to,
   // and the language of its files, whose checks it answers to and whose kept
   // files it keeps
@@ -77,6 +80,14 @@ interface Session {
   git?: boolean;
   // One with a file panel: every answer carries the home folder's files
   filePanel?: boolean;
+}
+
+// A lesson's identity as its session keeps it: the check judges this lesson,
+// in this language, whatever the request names
+export interface SessionLesson {
+  courseKey: string;
+  lessonSlug: string;
+  lang: 'en' | 'ro';
 }
 
 const sessions = new Map<string, Session>();
@@ -183,6 +194,7 @@ export function createSession(
 ): Promise<TerminalSessionInfo> {
   return named(
     startSession(loadSetup(courseKey, lessonSlug, lang), ownerKey, guestIp, {
+      lesson: { courseKey, lessonSlug, lang: lang === 'ro' ? 'ro' : 'en' },
       git: courseKey === GIT_COURSE_KEY,
     }),
     `lesson ${courseKey}/${lessonSlug} (${lang ?? 'en'})`,
@@ -256,9 +268,10 @@ interface KeptFiles {
   history: string[];
 }
 
-// A Linux project's session names the project and, for a signed-in student,
-// who keeps its files; a Git lesson's says so
+// A lesson's session names the lesson, a Linux project's the project and, for
+// a signed-in student, who keeps its files; a Git lesson's says so
 interface SessionKind {
+  lesson?: SessionLesson;
   project?: string;
   keeperId?: number;
   kept?: KeptFiles | null;
@@ -271,7 +284,7 @@ async function startSession(
   setup: TerminalSetup | null,
   ownerKey: string,
   guestIp: string | undefined,
-  { project, keeperId, kept = null, keepClaim, projectLang, git }: SessionKind,
+  { lesson, project, keeperId, kept = null, keepClaim, projectLang, git }: SessionKind,
 ): Promise<TerminalSessionInfo> {
   let cwd = kept?.cwd ?? setup?.cwd ?? '/home/student';
   let repo: GitRepoView | undefined;
@@ -297,6 +310,7 @@ async function startSession(
     printedFrom: 0,
     lastActivity: Date.now(),
     guestIp,
+    lesson,
     project,
     projectLang,
     keep: [],
@@ -793,6 +807,7 @@ export interface SessionView {
   history: string[];
   printed: (string | null)[];
   cwd: string;
+  lesson?: SessionLesson;
   project?: string;
   projectLang?: ProjectLang;
 }
@@ -813,6 +828,7 @@ export function getSessionView(sessionId: string, ownerKey: string): SessionView
     history: [...session.history],
     printed: [...session.printed],
     cwd: session.cwd,
+    lesson: session.lesson && { ...session.lesson },
     project: session.project,
     projectLang: session.projectLang,
   };

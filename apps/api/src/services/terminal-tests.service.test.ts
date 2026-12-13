@@ -50,6 +50,7 @@ function view(
     printed: (string | null)[];
     cwd: string;
     project: string;
+    lesson: { courseKey: string; lessonSlug: string; lang: 'en' | 'ro' };
   }> = {},
 ) {
   return {
@@ -59,6 +60,11 @@ function view(
     cwd: '/home/student',
     ...over,
   };
+}
+
+// A session started for a Linux lesson, in its language
+function lessonView(slug: string, over: Parameters<typeof view>[0] = {}, lang: 'en' | 'ro' = 'en') {
+  return view({ lesson: { courseKey: 'linux', lessonSlug: slug, lang }, ...over });
 }
 
 beforeEach(() => {
@@ -93,11 +99,11 @@ describe('loadTerminalTestsSpec', () => {
 });
 
 describe('runTerminalTests', () => {
-  it('throws 404 when the lesson has no tests (before session lookup)', async () => {
+  it('throws 404 when the lesson has no tests', async () => {
+    mockGetSessionView.mockReturnValue(lessonView('no-such-lesson-xyz'));
     await expect(runTerminalTests('user:1', 'sid', 'linux', 'no-such-lesson-xyz')).rejects.toThrow(
       'This lesson has no tests',
     );
-    expect(mockGetSessionView).not.toHaveBeenCalled();
   });
 
   it('throws 404 when the session is missing or not owned', async () => {
@@ -107,9 +113,48 @@ describe('runTerminalTests', () => {
     );
   });
 
+  it('judges only the lesson the session was started for', async () => {
+    const passingCd = {
+      cwd: '/home/student/tools/scripts',
+      history: ['cd tools', 'ls', 'cd scripts'],
+    };
+    for (const started of [
+      lessonView('pwd', passingCd),
+      view({ ...passingCd, lesson: { courseKey: 'git', lessonSlug: 'cd', lang: 'en' } }),
+      view(passingCd),
+    ]) {
+      mockGetSessionView.mockReturnValue(started);
+      await expect(runTerminalTests('user:1', 'sid', 'linux', 'cd')).rejects.toThrow(
+        'Session not found',
+      );
+    }
+    expect(mockDockerExec).not.toHaveBeenCalled();
+  });
+
+  it('judges in the language the session was started in', async () => {
+    mockGetSessionView.mockReturnValue(
+      lessonView(
+        'cd',
+        { cwd: '/home/student/unelte/scripturi', history: ['cd unelte', 'ls', 'cd scripturi'] },
+        'ro',
+      ),
+    );
+    expect((await runTerminalTests('user:1', 'sid', 'linux', 'cd')).status).toBe('passed');
+    mockGetSessionView.mockReturnValue(
+      lessonView('cd', {
+        cwd: '/home/student/unelte/scripturi',
+        history: ['cd unelte', 'ls', 'cd scripturi'],
+      }),
+    );
+    expect((await runTerminalTests('user:1', 'sid', 'linux', 'cd')).status).toBe('failed');
+  });
+
   it('evaluates cwd_is server-side without touching the container', async () => {
     mockGetSessionView.mockReturnValue(
-      view({ cwd: '/home/student/tools/scripts', history: ['cd tools', 'ls', 'cd scripts'] }),
+      lessonView('cd', {
+        cwd: '/home/student/tools/scripts',
+        history: ['cd tools', 'ls', 'cd scripts'],
+      }),
     );
     const res = await runTerminalTests('user:1', 'sid', 'linux', 'cd');
     expect(res.status).toBe('passed');
@@ -117,7 +162,9 @@ describe('runTerminalTests', () => {
   });
 
   it('fails cwd_is when the student is in the wrong directory', async () => {
-    mockGetSessionView.mockReturnValue(view({ cwd: '/home/student/tools', history: ['cd tools'] }));
+    mockGetSessionView.mockReturnValue(
+      lessonView('cd', { cwd: '/home/student/tools', history: ['cd tools'] }),
+    );
     const res = await runTerminalTests('user:1', 'sid', 'linux', 'cd');
     expect(res.status).toBe('failed');
     expect(res.checks.find((c) => c.messageKey === 'terminalTests.check.cwd_is')?.passed).toBe(
@@ -127,7 +174,7 @@ describe('runTerminalTests', () => {
 
   it('fails a requires rule (command name) when it is absent from history', async () => {
     mockGetSessionView.mockReturnValue(
-      view({ cwd: '/home/student/tools/scripts', history: ['pwd'] }),
+      lessonView('cd', { cwd: '/home/student/tools/scripts', history: ['pwd'] }),
     );
     const res = await runTerminalTests('user:1', 'sid', 'linux', 'cd');
     expect(res.status).toBe('failed');
@@ -138,7 +185,7 @@ describe('runTerminalTests', () => {
 
   it('passes container state checks when the probe returns P for each', async () => {
     mockGetSessionView.mockReturnValue(
-      view({ history: ['touch mission.txt crew.txt', 'mkdir -p reports/logs'] }),
+      lessonView('touch', { history: ['touch mission.txt crew.txt', 'mkdir -p reports/logs'] }),
     );
     mockDockerExec.mockResolvedValue('0 P\n1 P\n2 P\n3 P\n');
     const res = await runTerminalTests('user:1', 'sid', 'linux', 'touch');
@@ -147,7 +194,7 @@ describe('runTerminalTests', () => {
   });
 
   it('fails when a container state check returns F', async () => {
-    mockGetSessionView.mockReturnValue(view({ history: ['touch mission.txt'] }));
+    mockGetSessionView.mockReturnValue(lessonView('touch', { history: ['touch mission.txt'] }));
     mockDockerExec.mockResolvedValue('0 P\n1 F\n2 P\n');
     const res = await runTerminalTests('user:1', 'sid', 'linux', 'touch');
     expect(res.status).toBe('failed');
@@ -157,7 +204,7 @@ describe('runTerminalTests', () => {
     const alerts = 'critical: pressure drop deck 7\ncritical: radiation spike lab 3';
     const healthy = 'ok: oxygen normal\nok: temperature stable\nok: gravity nominal';
     mockGetSessionView.mockReturnValue(
-      view({
+      lessonView('redirect-out', {
         history: [
           'mkdir report',
           'grep critical sensors.log > report/alerts.txt',
@@ -174,7 +221,7 @@ describe('runTerminalTests', () => {
 
   it('fails command_output when the produced output differs', async () => {
     mockGetSessionView.mockReturnValue(
-      view({ history: ['grep critical sensors.log > report/alerts.txt'] }),
+      lessonView('redirect-out', { history: ['grep critical sensors.log > report/alerts.txt'] }),
     );
     mockDockerExec.mockResolvedValue(`0 O ${b64('nothing here')}\n`);
     const res = await runTerminalTests('user:1', 'sid', 'linux', 'redirect-out');
@@ -182,7 +229,7 @@ describe('runTerminalTests', () => {
   });
 
   it('maps a dockerExec failure to a 500 error', async () => {
-    mockGetSessionView.mockReturnValue(view({ history: ['touch mission.txt'] }));
+    mockGetSessionView.mockReturnValue(lessonView('touch', { history: ['touch mission.txt'] }));
     mockDockerExec.mockRejectedValue(new Error('boom'));
     await expect(runTerminalTests('user:1', 'sid', 'linux', 'touch')).rejects.toThrow(
       'Could not check your work',
@@ -191,7 +238,7 @@ describe('runTerminalTests', () => {
 
   it('covers files_equal + dirs_equal check messages (cp)', async () => {
     mockGetSessionView.mockReturnValue(
-      view({
+      lessonView('cp', {
         history: ['mkdir backups', 'cp mission.txt backups/mission.txt', 'cp -r reports backups'],
       }),
     );
@@ -204,7 +251,7 @@ describe('runTerminalTests', () => {
 
   it('covers the file_mode check message (chmod-numeric)', async () => {
     mockGetSessionView.mockReturnValue(
-      view({
+      lessonView('chmod-numeric', {
         history: [
           'mkdir engine-bay',
           'mv engine_control.sh engine-bay/',
@@ -223,7 +270,7 @@ describe('runTerminalTests', () => {
 
   it('covers the file_contains check message (stderr)', async () => {
     mockGetSessionView.mockReturnValue(
-      view({
+      lessonView('stderr', {
         history: [
           'ls report.txt ghost.txt 2> errors.log',
           'mkdir logs',
@@ -243,7 +290,7 @@ describe('runTerminalTests', () => {
 
   it('covers dir_exists (mkdir) and path_absent (rm) checks', async () => {
     mockGetSessionView.mockReturnValue(
-      view({
+      lessonView('mkdir', {
         history: ['mkdir -p mission/logs/day1 mission/data mission/backups', 'tree mission'],
       }),
     );
@@ -251,7 +298,7 @@ describe('runTerminalTests', () => {
     expect((await runTerminalTests('user:1', 'sid', 'linux', 'mkdir')).status).toBe('passed');
 
     mockGetSessionView.mockReturnValue(
-      view({
+      lessonView('rm', {
         history: ['cp mission.txt keep/mission.txt', 'rm junk.txt', 'rm temp.log cache.tmp'],
       }),
     );
@@ -277,7 +324,7 @@ describe('runTerminalTests', () => {
     });
 
     it('passes path_exists but fails the empty (no name/pattern) rule', async () => {
-      mockGetSessionView.mockReturnValue(view({ history: ['ls'] }));
+      mockGetSessionView.mockReturnValue(lessonView(slug, { history: ['ls'] }));
       mockDockerExec.mockResolvedValue('0 P\n');
       const res = await runTerminalTests('user:1', 'sid', 'linux', slug);
       expect(
@@ -309,7 +356,7 @@ describe('runTerminalTests', () => {
     });
 
     it('handles an absolute path, an empty-data O verdict, and a pattern-only forbid', async () => {
-      mockGetSessionView.mockReturnValue(view({ history: ['ls -l'] }));
+      mockGetSessionView.mockReturnValue(lessonView(slug, { history: ['ls -l'] }));
       // Index 1 is an O verdict with no base64 payload -> decodes to ''.
       mockDockerExec.mockResolvedValue('0 P\n1 O\n');
       const res = await runTerminalTests('user:1', 'sid', 'linux', slug);
@@ -334,7 +381,7 @@ describe('runTerminalTests', () => {
     });
 
     it('falls back to an empty name and passes (an empty rule never matches)', async () => {
-      mockGetSessionView.mockReturnValue(view({ history: ['ls'] }));
+      mockGetSessionView.mockReturnValue(lessonView(slug, { history: ['ls'] }));
       const res = await runTerminalTests('user:1', 'sid', 'linux', slug);
       expect(res.status).toBe('passed');
       const forbid = res.checks.find((c) => c.messageKey === 'terminalTests.forbid.command');
@@ -360,13 +407,13 @@ describe('runTerminalTests', () => {
     });
 
     it('passes when the forbidden command is absent', async () => {
-      mockGetSessionView.mockReturnValue(view({ history: ['ls'] }));
+      mockGetSessionView.mockReturnValue(lessonView(slug, { history: ['ls'] }));
       const res = await runTerminalTests('user:1', 'sid', 'linux', slug);
       expect(res.status).toBe('passed');
     });
 
     it('fails when the forbidden command was used', async () => {
-      mockGetSessionView.mockReturnValue(view({ history: ['ls', 'rm junk.txt'] }));
+      mockGetSessionView.mockReturnValue(lessonView(slug, { history: ['ls', 'rm junk.txt'] }));
       const res = await runTerminalTests('user:1', 'sid', 'linux', slug);
       expect(res.status).toBe('failed');
       expect(res.checks.find((c) => c.messageKey === 'terminalTests.forbid.command')?.passed).toBe(
@@ -385,7 +432,7 @@ describe('the printed check', () => {
   });
 
   const run = async (history: string[], printed: (string | null)[]) => {
-    mockGetSessionView.mockReturnValue(view({ history, printed }));
+    mockGetSessionView.mockReturnValue(lessonView(slug, { history, printed }));
     return runTerminalTests('user:1', 'sid', 'linux', slug);
   };
 
@@ -482,10 +529,10 @@ describe('the head lesson', () => {
       expect(command).toBe(`head -n 5 ${log}`);
       expect(solution).not.toMatch(/\b(mkdir|cp)\b/);
 
-      mockGetSessionView.mockReturnValue(view({ history: [command], printed: [shown] }));
-      expect((await runTerminalTests('user:1', 'sid', 'linux', 'head', lang)).status).toBe(
-        'passed',
+      mockGetSessionView.mockReturnValue(
+        lessonView('head', { history: [command], printed: [shown] }, lang),
       );
+      expect((await runTerminalTests('user:1', 'sid', 'linux', 'head')).status).toBe('passed');
       for (const other of [
         `sed -n 1,5p ${log}`,
         `sed -n 1,5p ${log}; head /dev/null`,
@@ -493,10 +540,10 @@ describe('the head lesson', () => {
         `cat ${log} && head -n 5 ${log}`,
         `head -n 5 <(sed -n 1,5p ${log}) ${log}`,
       ]) {
-        mockGetSessionView.mockReturnValue(view({ history: [other], printed: [shown] }));
-        expect((await runTerminalTests('user:1', 'sid', 'linux', 'head', lang)).status).toBe(
-          'failed',
+        mockGetSessionView.mockReturnValue(
+          lessonView('head', { history: [other], printed: [shown] }, lang),
         );
+        expect((await runTerminalTests('user:1', 'sid', 'linux', 'head')).status).toBe('failed');
       }
     }
   });
@@ -515,10 +562,10 @@ describe('the head lesson', () => {
       ],
     ] as const) {
       for (const command of [`/usr/bin/head -n 5 ${log}`, `(head -n 5 ${log})`]) {
-        mockGetSessionView.mockReturnValue(view({ history: [command], printed: [shown] }));
-        expect((await runTerminalTests('user:1', 'sid', 'linux', 'head', lang)).status).toBe(
-          'passed',
+        mockGetSessionView.mockReturnValue(
+          lessonView('head', { history: [command], printed: [shown] }, lang),
         );
+        expect((await runTerminalTests('user:1', 'sid', 'linux', 'head')).status).toBe('passed');
       }
     }
   });
