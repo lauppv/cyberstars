@@ -26,6 +26,10 @@ export interface TerminalSetup {
   // session's history, nor seen by the judge's command rules
   commands?: string[];
   intro?: string;
+  // A file panel beside the terminal, whose files open in an editor (#700).
+  // Off by default: a list of the files would give away the lessons that ask
+  // the student to find them with `ls -a` or `find`
+  filePanel?: boolean;
 }
 
 export interface TerminalSessionInfo {
@@ -34,7 +38,66 @@ export interface TerminalSessionInfo {
   intro?: string;
   // A Git lesson's repository as the session starts
   repo?: GitRepoView;
+  // The home folder's files as the session starts, when it has a file panel
+  files?: TerminalFilesView;
 }
+
+// ---------------------------------------------------------------------------
+// The file panel (#700): the files of the sandbox's home folder, listed after
+// every command and save, and a text file opened in an editor and saved back.
+// A save is not a command: it never enters the session's history.
+// ---------------------------------------------------------------------------
+
+export const FILE_PANEL_LIMITS = {
+  // Entries listed; the rest are left out and `cut` says so
+  entries: 500,
+  // Characters of a path from the home folder; a longer one isn't listed and
+  // can't be opened
+  path: 255,
+  // Bytes of a file that opens in the editor, and of one saved
+  fileBytes: 100 * 1024,
+} as const;
+
+export interface TerminalFileEntry {
+  // From the home folder, `/` between folders
+  path: string;
+  // A link is listed but not opened; `other` is a pipe or a socket
+  kind: 'file' | 'folder' | 'link' | 'other';
+  // Its size and when it last changed: a different one means the file did
+  version: string;
+}
+
+// `unreadable`: listing failed or took too long. The `.git` folders are never
+// listed; other hidden files are
+export type TerminalFilesView =
+  | { kind: 'files'; entries: TerminalFileEntry[]; cut?: boolean }
+  | { kind: 'unreadable' };
+
+// A file opened: its text and version, or why it can't be. `gone`: there is
+// no such file; `cannotOpen`: a folder, a link, a file the student can't read
+// or a path the panel never lists
+export type TerminalFileRead =
+  | { kind: 'text'; content: string; version: string }
+  | { kind: 'tooBig' | 'binary' | 'gone' | 'cannotOpen' };
+
+// A save: the file's new version and, as after a command, the home folder's
+// files, a Git lesson's repository and whether a project kept its files; or
+// why it wasn't saved. `changed`: the file isn't the version the editor
+// started from (a command changed or removed it); `gone`: its folder isn't
+// there any more; `readOnly`: the student took away the right to write it;
+// `full`: the home folder has no room for it
+export type TerminalFileSave =
+  | {
+      saved: true;
+      version: string;
+      files: TerminalFilesView;
+      repo?: GitRepoView;
+      notKept?: TerminalExecResult['notKept'];
+    }
+  | {
+      saved: false;
+      reason: 'changed' | 'gone' | 'cannotOpen' | 'readOnly' | 'full' | 'tooBig' | 'failed';
+    };
 
 // ---------------------------------------------------------------------------
 // The Git course's picture of the repository the student is in, read in the
@@ -110,6 +173,8 @@ export interface TerminalExecResult {
   notKept?: 'tooBig' | 'unreadable' | 'elsewhere' | 'failed';
   // A Git lesson's repository after the command
   repo?: GitRepoView;
+  // The home folder's files after the command, when it has a file panel
+  files?: TerminalFilesView;
 }
 
 // ---------------------------------------------------------------------------
