@@ -52,6 +52,7 @@ import { TourNotice } from '../components/tour/TourNotice';
 import { TerminalPanel } from '../components/terminal/TerminalPanel';
 import { confirmLeave } from '../components/terminal/files/leaveGuard';
 import { MarkdownRenderer } from '../components/markdown/MarkdownRenderer';
+import { TerminalRuns } from '../components/terminal/git/TerminalRuns';
 import { PreviewCourseContext } from '../components/web/previewCell';
 import { VisualSteps } from '../components/visual/VisualSteps';
 import { Segmented } from '../components/ui/Segmented';
@@ -797,7 +798,9 @@ export function LessonPage() {
           <div className="lesson-body">
             <VisualSteps.Provider value={visualSteps}>
               <PreviewCourseContext.Provider value={category}>
-                <MarkdownRenderer content={content} />
+                <TerminalRuns.Provider value={isTerminal ? terminal.runs : null}>
+                  <MarkdownRenderer content={content} />
+                </TerminalRuns.Provider>
               </PreviewCourseContext.Provider>
             </VisualSteps.Provider>
           </div>
