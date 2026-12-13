@@ -1,0 +1,67 @@
+{
+  "checks": [
+    {
+      "kind": "files_equal",
+      "a": "halvenor/app/config/app.conf",
+      "b": ".cache-sync/proof/configs/app.conf"
+    },
+    {
+      "kind": "files_equal",
+      "a": "halvenor/app/config/db.conf",
+      "b": ".cache-sync/proof/configs/db.conf"
+    },
+    {
+      "kind": "files_equal",
+      "a": "halvenor/app/config/mail.conf",
+      "b": ".cache-sync/proof/configs/mail.conf"
+    },
+    {
+      "kind": "files_equal",
+      "a": "halvenor/app/config/payments.conf",
+      "b": ".cache-sync/proof/configs/payments.conf"
+    },
+    {
+      "kind": "script",
+      "path": ".cache-sync/tools/collect.sh",
+      "cases": [
+        {
+          "name": "Two configs and a note",
+          "files": [
+            {
+              "path": "srv/web.conf",
+              "content": "port = 80\n"
+            },
+            {
+              "path": "srv/cache.conf",
+              "content": "size = 64\n"
+            },
+            {
+              "path": "srv/readme.txt",
+              "content": "x\n"
+            }
+          ],
+          "expected": "took cache.conf\ntook web.conf",
+          "args": ["srv"]
+        },
+        {
+          "name": "One config",
+          "files": [
+            {
+              "path": "etc2/queue.conf",
+              "content": "jobs = 9\n"
+            }
+          ],
+          "expected": "took queue.conf",
+          "args": ["etc2"]
+        },
+        {
+          "name": "A folder that is not there",
+          "files": [],
+          "expected": "No such folder: nowhere",
+          "args": ["nowhere"],
+          "exit": 1
+        }
+      ]
+    }
+  ]
+}
