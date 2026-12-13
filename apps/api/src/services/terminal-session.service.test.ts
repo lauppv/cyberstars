@@ -43,6 +43,7 @@ const {
   execCommand,
   destroySession,
   getSessionView,
+  activeCount,
 } = await import('./terminal-session.service.js');
 const { MAX_KEPT_FILES_BYTES } = await import('@cyberstars/shared/terminal');
 
@@ -219,6 +220,56 @@ describe('execCommand', () => {
     expect(result.output).toMatch(/1\s+echo 'it''s me'\n\s+2\s+history$/);
   });
 
+  itDocker(
+    'keeps what each command printed beside it, for the printed check',
+    async () => {
+      mockExistsSync.mockReturnValue(false);
+      const { sessionId } = await createSession('linux', 'test', 'user:1');
+      sessionsToClean.push(sessionId);
+
+      await execCommand(sessionId, 'printf "a\\nb\\n"', 'user:1');
+      await execCommand(sessionId, 'ls /nope', 'user:1');
+      // Stopped at the time limit: what it printed doesn't count
+      await execCommand(sessionId, 'echo early; sleep 9', 'user:1');
+      const { history, printed } = getSessionView(sessionId, 'user:1')!;
+      expect(history).toHaveLength(3);
+      expect(printed[0]).toBe('a\nb');
+      expect(printed[1]).toContain('No such file');
+      expect(printed[2]).toBeNull();
+    },
+    30_000,
+  );
+
+  itDocker(
+    'keeps a session’s outputs under its total, the oldest dropped first',
+    async () => {
+      mockExistsSync.mockReturnValue(false);
+      const { sessionId } = await createSession('linux', 'test', 'user:1');
+      sessionsToClean.push(sessionId);
+
+      // Past the 1 MB a docker exec buffers: nothing kept, the session still works
+      await execCommand(sessionId, 'head -c 1100000 /dev/zero | tr "\\0" x', 'user:1');
+      // 20 outputs of 100 KB, each kept only to its first 64 KB
+      for (let i = 0; i < 20; i++) {
+        await execCommand(
+          sessionId,
+          `printf 'out${i} '; head -c 100000 /dev/zero | tr "\\0" y`,
+          'user:1',
+        );
+      }
+      await execCommand(sessionId, 'echo last', 'user:1');
+      const { printed } = getSessionView(sessionId, 'user:1')!;
+      expect(printed[0]).toBeNull();
+      const kept = printed.filter((p): p is string => p !== null);
+      expect(kept.every((p) => p.length <= 64 * 1024)).toBe(true);
+      expect(kept.reduce((n, p) => n + p.length, 0)).toBeLessThanOrEqual(1024 * 1024);
+      expect(printed[1]).toBeNull();
+      expect(printed[20]).toMatch(/^out19 y/);
+      expect(printed[21]).toBe('last');
+    },
+    120_000,
+  );
+
   itDocker('rejects a command from a different user', async () => {
     mockExistsSync.mockReturnValue(false);
     const { sessionId } = await createSession('linux', 'test', 'user:1');
@@ -226,6 +277,128 @@ describe('execCommand', () => {
     await expect(execCommand(sessionId, 'whoami', 'guest:other')).rejects.toThrow(
       'Session not found',
     );
+  });
+});
+
+describe('a setup’s commands', () => {
+  const repoSetup = {
+    cwd: '/home/student/app',
+    dirs: ['app'],
+    files: [{ path: 'app/notes.txt', content: 'v1\n' }],
+    commands: [
+      'git init -q',
+      'git add notes.txt && git commit -qm "First notes"',
+      'git switch -qc idea && echo idea >> notes.txt && git commit -qam "An idea"',
+      'git switch -q main',
+      'git init -q --bare /home/student/remote.git && git remote add origin /home/student/remote.git',
+      'git push -q origin main idea',
+      // A teammate pushes first, from a clone of their own
+      `git clone -q /home/student/remote.git /tmp/mate && cd /tmp/mate &&
+echo hi > mate.txt && git add mate.txt && GIT_AUTHOR_NAME=Maria git commit -qm "Maria's file" &&
+git push -q origin main`,
+      'rm -rf /tmp/mate',
+    ],
+  };
+
+  itDocker('prepares the same repository for every student, out of their history', async () => {
+    mockExistsSync.mockReturnValue(true);
+    mockReadFileSync.mockReturnValue(JSON.stringify(repoSetup));
+    const logs: string[] = [];
+    for (const owner of ['user:1', 'user:2']) {
+      const { sessionId, cwd } = await createSession('linux', 'test', owner);
+      sessionsToClean.push(sessionId);
+      expect(cwd).toBe('/home/student/app');
+      const result = await execCommand(
+        sessionId,
+        'git fetch -q && git log --oneline --all --format="%h %an %s"',
+        owner,
+      );
+      logs.push(result.output);
+      // The setup's commands are nobody's but the lesson's
+      expect(getSessionView(sessionId, owner)?.history).toEqual([
+        'git fetch -q && git log --oneline --all --format="%h %an %s"',
+      ]);
+    }
+    expect(logs[0]).toContain("Maria Maria's file");
+    expect(logs[0]).toContain('CyberStars An idea');
+    expect(logs[0]).toContain('CyberStars First notes');
+    expect(logs[1]).toBe(logs[0]);
+  });
+
+  itDocker('starts no session when a command fails, and names the lesson', async () => {
+    mockExistsSync.mockReturnValue(true);
+    mockReadFileSync.mockReturnValue(
+      JSON.stringify({ ...repoSetup, commands: ['git init -q', 'git merge nowhere'] }),
+    );
+    const error = await createSession('linux', 'broken', 'user:1', 'ro').catch((err) => err);
+    expect(error).toBeInstanceOf(Error);
+    expect(error.message).toContain('lesson linux/broken (ro)');
+    expect(error.message).toContain('command 2 (git merge nowhere) failed');
+    expect(error.message).toContain('nowhere');
+    expect(activeCount()).toBe(0);
+  });
+
+  itDocker('runs the commands after one that reads its input', async () => {
+    mockExistsSync.mockReturnValue(true);
+    mockReadFileSync.mockReturnValue(
+      JSON.stringify({ ...repoSetup, commands: ['cat > read.txt', 'touch after.txt'] }),
+    );
+    const { sessionId } = await createSession('linux', 'test', 'user:1');
+    sessionsToClean.push(sessionId);
+    const result = await execCommand(sessionId, 'ls; wc -c < read.txt', 'user:1');
+    expect(result.output).toContain('after.txt');
+    expect(result.output.trim().endsWith('0')).toBe(true);
+  });
+
+  itDocker('starts each command in the setup’s folder, with the setup’s author', async () => {
+    mockExistsSync.mockReturnValue(true);
+    mockReadFileSync.mockReturnValue(
+      JSON.stringify({
+        ...repoSetup,
+        commands: [
+          'git init -q',
+          'cd /tmp && export GIT_AUTHOR_NAME=Maria',
+          'pwd > where.txt && git add where.txt && git commit -qm where',
+        ],
+      }),
+    );
+    const { sessionId } = await createSession('linux', 'test', 'user:1');
+    sessionsToClean.push(sessionId);
+    const result = await execCommand(sessionId, 'cat where.txt; git log --format=%an', 'user:1');
+    expect(result.output).toBe('/home/student/app\nCyberStars');
+  });
+
+  itDocker('lets the student make a repository in the home folder', async () => {
+    mockExistsSync.mockReturnValue(false);
+    const { sessionId } = await createSession('linux', 'test', 'user:1');
+    sessionsToClean.push(sessionId);
+    const made = await execCommand(sessionId, 'git init && git status', 'user:1');
+    expect(made.output).toContain('On branch main');
+    expect(made.output).not.toContain('hint:');
+    const manual = await execCommand(sessionId, 'git help commit | head -5', 'user:1');
+    expect(manual.output).toContain('git-commit - Record changes to the repository');
+    // No name or email in the image: telling git who you are is a lesson
+    const unknown = await execCommand(
+      sessionId,
+      'touch a && git add a && git commit -m a',
+      'user:1',
+    );
+    expect(unknown.output).toContain('Please tell me who you are');
+    // Where git would open an editor it keeps its message, and an empty one is refused
+    await execCommand(
+      sessionId,
+      'git config --global user.name A; git config --global user.email a@a',
+      'user:1',
+    );
+    await execCommand(sessionId, 'git commit -qm first', 'user:1');
+    const amended = await execCommand(
+      sessionId,
+      'git commit --amend -q && git log --format=%s',
+      'user:1',
+    );
+    expect(amended.output.trim()).toBe('first');
+    const empty = await execCommand(sessionId, 'touch b && git add b && git commit', 'user:1');
+    expect(empty.output).toContain('Aborting commit due to empty commit message');
   });
 });
 

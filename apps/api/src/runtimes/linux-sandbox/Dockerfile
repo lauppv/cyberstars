@@ -2,11 +2,31 @@
 # Build:  docker build -t cyberstars-linux-sandbox server/runtimes/linux-sandbox
 FROM debian:12-slim
 
+# The slim image drops every manual page while packages install
+# (/etc/dpkg/dpkg.cfg.d/docker); git's are kept, so `git help commit` works.
+# This file sorts after that one, so its rules win.
+RUN printf '%s\n' \
+      'path-include=/usr/share/man/man1/git*' \
+      'path-include=/usr/share/man/man5/git*' \
+      'path-include=/usr/share/man/man7/git*' \
+      > /etc/dpkg/dpkg.cfg.d/keep-git-man
+
 # GNU coreutils (not BusyBox) so learners see the real flags taught in the lessons.
 RUN apt-get update && apt-get install -y --no-install-recommends \
       coreutils findutils grep sed gawk less tree procps \
-      file man-db manpages bash ca-certificates \
+      file man-db manpages bash ca-certificates git \
  && rm -rf /var/lib/apt/lists/*
+
+# Git for the Git course. The home folder is a tmpfs owned by root, and git
+# refuses a repository in someone else's folder, so every folder is trusted
+# (the sandbox has one user). New repositories start on `main`. The terminal
+# has no editor, so a step that would open one keeps the message git proposes
+# (`commit --amend`, `rebase --continue`); an empty one is still refused, so
+# `git commit` without -m still asks for a message. No name or email: telling
+# git who you are is a lesson.
+RUN git config --system safe.directory '*' \
+ && git config --system init.defaultBranch main \
+ && git config --system core.editor true
 
 RUN useradd -m -s /bin/bash student
 

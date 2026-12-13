@@ -1519,7 +1519,8 @@
       "file_mode": "{{path}} has the permissions the mission asks for",
       "command_output": "{{path}} is as the mission asks",
       "command_output_plain": "The result is what the mission asks for",
-      "cwd_is": "You are in {{path}}"
+      "cwd_is": "You are in {{path}}",
+      "printed": "{{name}} showed what the mission asks for"
     },
     "require": {
       "command": "Use the {{name}} command"

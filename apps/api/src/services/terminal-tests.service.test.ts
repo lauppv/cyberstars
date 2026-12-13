@@ -44,11 +44,18 @@ function linuxSpecs(): { file: string; spec: TerminalTestsSpec }[] {
 const b64 = (s: string) => Buffer.from(s, 'utf8').toString('base64');
 
 function view(
-  over: Partial<{ containerId: string; history: string[]; cwd: string; project: string }> = {},
+  over: Partial<{
+    containerId: string;
+    history: string[];
+    printed: (string | null)[];
+    cwd: string;
+    project: string;
+  }> = {},
 ) {
   return {
     containerId: 'container-abc',
     history: [] as string[],
+    printed: [] as (string | null)[],
     cwd: '/home/student',
     ...over,
   };
@@ -369,6 +376,154 @@ describe('runTerminalTests', () => {
   });
 });
 
+describe('the printed check', () => {
+  const slug = 'zz-printed-fixture';
+  const file = path.join(contentDir('linux'), `${slug}-tests.json`);
+  const write = (spec: TerminalTestsSpec) => fs.writeFileSync(file, JSON.stringify(spec));
+  afterAll(() => {
+    if (fs.existsSync(file)) fs.unlinkSync(file);
+  });
+
+  const run = async (history: string[], printed: (string | null)[]) => {
+    mockGetSessionView.mockReturnValue(view({ history, printed }));
+    return runTerminalTests('user:1', 'sid', 'linux', slug);
+  };
+
+  describe('exact (the default)', () => {
+    beforeEach(() =>
+      write({
+        checks: [
+          {
+            kind: 'printed',
+            by: { kind: 'command', name: 'tail' },
+            expected: 'oxygen low\nairlock open',
+          },
+        ],
+      }),
+    );
+
+    it('passes when the command printed those lines, on the server', async () => {
+      const res = await run(['ls', 'tail -n 2 log'], ['log', '  oxygen low \nairlock open\n\n']);
+      expect(res.status).toBe('passed');
+      expect(mockDockerExec).not.toHaveBeenCalled();
+    });
+
+    it('fails when another command printed them', async () => {
+      const res = await run(['echo "oxygen low\nairlock open"'], ['oxygen low\nairlock open']);
+      expect(res.status).toBe('failed');
+    });
+
+    it('fails when the command printed other lines, more or fewer', async () => {
+      for (const out of [
+        'airlock open',
+        'oxygen low\nairlock open\nall clear',
+        'airlock open\noxygen low',
+      ]) {
+        expect((await run(['tail log'], [out])).status, out).toBe('failed');
+      }
+    });
+
+    it('fails for a command whose output wasn’t kept (timed out, dropped)', async () => {
+      expect((await run(['tail -n 2 log'], [null])).status).toBe('failed');
+      // A kept project's earlier commands have no output beside them
+      expect((await run(['tail -n 2 log'], [])).status).toBe('failed');
+    });
+
+    it('tells which command should have printed it, never what', async () => {
+      const res = await run(['tail log'], ['nothing']);
+      expect(res.checks).toEqual([
+        { passed: false, messageKey: 'terminalTests.check.printed', params: { name: 'tail' } },
+      ]);
+      expect(JSON.stringify(res)).not.toMatch(/oxygen|airlock/);
+    });
+  });
+
+  describe('contains, by a pattern', () => {
+    beforeEach(() =>
+      write({
+        checks: [
+          {
+            kind: 'printed',
+            by: { kind: 'command', pattern: '^grep\\s.*-i' },
+            expected: 'ERROR disk full\nerror fan stopped',
+            match: 'contains',
+          },
+        ],
+      }),
+    );
+
+    it('passes when every expected line is among the printed ones', async () => {
+      const res = await run(
+        ['grep -i error log'],
+        ['error fan stopped\nsome other line\nERROR disk full'],
+      );
+      expect(res.status).toBe('passed');
+      expect(res.checks[0].params).toEqual({ name: 'grep' });
+    });
+
+    it('fails when a line is missing, or the pattern doesn’t match the command', async () => {
+      expect((await run(['grep -i error log'], ['ERROR disk full'])).status).toBe('failed');
+      expect((await run(['grep error log'], ['ERROR disk full\nerror fan stopped'])).status).toBe(
+        'failed',
+      );
+    });
+  });
+});
+
+describe('the head lesson', () => {
+  it('passes on head’s five lines and fails without head, in both languages', async () => {
+    for (const [lang, log] of [
+      ['en', 'system.log'],
+      ['ro', 'sistem.log'],
+    ] as const) {
+      const dir = lang === 'ro' ? path.join(contentDir('linux'), 'ro') : contentDir('linux');
+      const solution = fs.readFileSync(path.join(dir, 'head-solution.md'), 'utf8');
+      const [, command, shown] = solution.match(/```bash\n(.*)\n```\n\n```text\n([\s\S]*)\n```/)!;
+      expect(command).toBe(`head -n 5 ${log}`);
+      expect(solution).not.toMatch(/\b(mkdir|cp)\b/);
+
+      mockGetSessionView.mockReturnValue(view({ history: [command], printed: [shown] }));
+      expect((await runTerminalTests('user:1', 'sid', 'linux', 'head', lang)).status).toBe(
+        'passed',
+      );
+      for (const other of [
+        `sed -n 1,5p ${log}`,
+        `sed -n 1,5p ${log}; head /dev/null`,
+        `sed -n 1,5p ${log} | head`,
+        `cat ${log} && head -n 5 ${log}`,
+        `head -n 5 <(sed -n 1,5p ${log}) ${log}`,
+      ]) {
+        mockGetSessionView.mockReturnValue(view({ history: [other], printed: [shown] }));
+        expect((await runTerminalTests('user:1', 'sid', 'linux', 'head', lang)).status).toBe(
+          'failed',
+        );
+      }
+    }
+  });
+
+  it('takes head by its full path or in a subshell', async () => {
+    for (const [lang, log, shown] of [
+      [
+        'en',
+        'system.log',
+        'boot sequence started\nloading kernel\nmounting drives\nnetwork check\nlife support online',
+      ],
+      [
+        'ro',
+        'sistem.log',
+        'secventa de pornire initiata\nincarcare kernel\nmontare unitati\nverificare retea\nsuport de viata online',
+      ],
+    ] as const) {
+      for (const command of [`/usr/bin/head -n 5 ${log}`, `(head -n 5 ${log})`]) {
+        mockGetSessionView.mockReturnValue(view({ history: [command], printed: [shown] }));
+        expect((await runTerminalTests('user:1', 'sid', 'linux', 'head', lang)).status).toBe(
+          'passed',
+        );
+      }
+    }
+  });
+});
+
 describe('what a command rule shows', () => {
   it('names a command, never a file or a word the pattern searches for', () => {
     const wrong: string[] = [];
@@ -419,7 +574,7 @@ describe('what a check shows', () => {
     expect(probedFile("ps -eo args= | grep -c '^/usr/bin/nav-computer'")).toBeNull();
   });
 
-  it('never hands over a probe or the original a copy is checked against', () => {
+  it('never hands over a probe, what was to be printed or the original a copy is checked against', () => {
     const leaks: string[] = [];
     for (const { file, spec } of linuxSpecs()) {
       for (const check of spec.checks ?? []) {
@@ -429,6 +584,14 @@ describe('what a check shows', () => {
         }
         if (check.kind === 'files_equal' && shown.includes(check.a)) {
           leaks.push(`${path.basename(file)}: ${check.a}`);
+        }
+        if (
+          check.kind === 'printed' &&
+          check.expected
+            .split('\n')
+            .some((line) => line.trim() && shown.some((v) => v.includes(line.trim())))
+        ) {
+          leaks.push(`${path.basename(file)}: ${check.expected}`);
         }
       }
     }

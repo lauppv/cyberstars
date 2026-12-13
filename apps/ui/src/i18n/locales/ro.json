@@ -1571,7 +1571,8 @@
       "file_mode": "{{path}} are permisiunile pe care le cere misiunea",
       "command_output": "{{path}} este cum cere misiunea",
       "command_output_plain": "Rezultatul este cel cerut de misiune",
-      "cwd_is": "Ești în {{path}}"
+      "cwd_is": "Ești în {{path}}",
+      "printed": "{{name}} a afișat ce cere misiunea"
     },
     "require": {
       "command": "Folosește comanda {{name}}"

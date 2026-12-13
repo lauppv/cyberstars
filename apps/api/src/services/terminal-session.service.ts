@@ -34,13 +34,24 @@ const HISTORY_KEPT = 1000;
 const HISTORY_KEPT_CHARS = 100_000;
 // The longest folder pwd can name
 const PATH_MAX = 4096;
+// What a command printed is kept beside it for the `printed` check: the start
+// of a long output only, and the session's outputs together under a total,
+// the oldest dropped first
+const PRINTED_KEPT = 64 * 1024;
+const PRINTED_KEPT_TOTAL = 1024 * 1024;
 
 interface Session {
   ownerKey: string;
   containerId: string;
   cwd: string;
   history: string[];
-  lastOutput: string;
+  // What each command of `history` printed, as the sandbox sent it; null for
+  // one that timed out or failed to run, a kept project's earlier commands and
+  // one whose output was dropped for the total
+  printed: (string | null)[];
+  printedChars: number;
+  // The oldest command whose output may still be kept
+  printedFrom: number;
   lastActivity: number;
   // The network a guest's session counts against (guest-sandboxes.ts)
   guestIp?: string;
@@ -159,7 +170,25 @@ export function createSession(
   lang?: string,
   guestIp?: string,
 ): Promise<TerminalSessionInfo> {
-  return startSession(loadSetup(courseKey, lessonSlug, lang), ownerKey, guestIp);
+  return named(
+    startSession(loadSetup(courseKey, lessonSlug, lang), ownerKey, guestIp),
+    `lesson ${courseKey}/${lessonSlug} (${lang ?? 'en'})`,
+  );
+}
+
+// A setup command that failed is a broken lesson, so the error, which only
+// the server's log shows, says which one
+class SetupFailed extends Error {}
+
+async function named<T>(starting: Promise<T>, source: string): Promise<T> {
+  try {
+    return await starting;
+  } catch (err) {
+    if (err instanceof SetupFailed) {
+      throw new Error(`The setup of ${source} failed: ${err.message}`, { cause: err });
+    }
+    throw err;
+  }
 }
 
 // A signed-in student's project starts where they left it (`userId`) in the
@@ -196,7 +225,10 @@ export async function createProjectSession(
       throw err;
     }
   }
-  return startSession(setup, ownerKey, guestIp, slug, keeper?.userId, kept, claim, shownIn);
+  return named(
+    startSession(setup, ownerKey, guestIp, slug, keeper?.userId, kept, claim, shownIn),
+    `project linux/${slug} (${shownIn})`,
+  );
 }
 
 interface KeptFiles {
@@ -232,7 +264,9 @@ async function startSession(
     containerId: '',
     cwd,
     history: kept ? [...kept.history] : [],
-    lastOutput: '',
+    printed: kept ? kept.history.map(() => null) : [],
+    printedChars: 0,
+    printedFrom: 0,
     lastActivity: Date.now(),
     guestIp,
     project,
@@ -300,6 +334,7 @@ async function startSession(
           file.content,
         );
       }
+      if (setup.commands?.length) await runSetupCommands(containerId, setup);
     }
 
     for (const [i, program] of (setup?.processes ?? []).entries()) {
@@ -317,6 +352,23 @@ async function startSession(
   startGC();
 
   return { sessionId, cwd, intro: setup?.intro };
+}
+
+function keepPrinted(session: Session, at: number, output: string): void {
+  // A slice of a longer string keeps the whole of it alive in V8, up to the
+  // 1 MB a command may print; a copy lets the rest go
+  const kept =
+    output.length > PRINTED_KEPT
+      ? Buffer.from(output.slice(0, PRINTED_KEPT), 'utf8').toString('utf8')
+      : output;
+  session.printed[at] = kept;
+  session.printedChars += kept.length;
+  while (session.printedChars > PRINTED_KEPT_TOTAL && session.printedFrom < at) {
+    const oldest = session.printed[session.printedFrom];
+    if (oldest !== null) session.printedChars -= oldest.length;
+    session.printed[session.printedFrom] = null;
+    session.printedFrom += 1;
+  }
 }
 
 // How many of the session's commands `history` lists, the newest ones
@@ -368,6 +420,51 @@ async function startProgram(
   return pid.trim();
 }
 
+// Who made a setup's commits, and when, unless a command says otherwise
+// (`GIT_AUTHOR_NAME=Maria git commit ...` for a teammate's), so its commit
+// ids are the same for every student and a lesson can name them
+const SETUP_GIT_ENV = {
+  GIT_AUTHOR_NAME: 'CyberStars',
+  GIT_AUTHOR_EMAIL: 'lessons@example.com',
+  GIT_AUTHOR_DATE: '2026-01-05T09:00:00Z',
+  GIT_COMMITTER_NAME: 'CyberStars',
+  GIT_COMMITTER_EMAIL: 'lessons@example.com',
+  GIT_COMMITTER_DATE: '2026-01-05T09:00:00Z',
+};
+// A long prepared history is still one exec, a few seconds at most
+const SETUP_COMMANDS_TIMEOUT = 20_000;
+
+// Runs a setup's commands one after the other in one exec, as the student, in
+// the setup's folder. The first that fails stops them, its output in the
+// error, so a session never starts from half a setup. What they print goes to
+// a file, not to the student, and what they leave running is stopped. Each
+// reads an empty stdin: bash reads the script from stdin, so a command reading
+// its own (`cat`, `git hash-object --stdin`) would eat the commands after it.
+// Each runs in a subshell, so a `cd` or an `export` in one doesn't carry on.
+async function runSetupCommands(containerId: string, setup: TerminalSetup): Promise<void> {
+  const commands = setup.commands ?? [];
+  const script = [
+    `cd ${shellQuote(setup.cwd)} || exit 1`,
+    ...Object.entries(SETUP_GIT_ENV).map(([name, value]) => `export ${name}=${shellQuote(value)}`),
+    ...commands.map(
+      (command, i) =>
+        `( ${command}\n) </dev/null >/tmp/.setup 2>&1 || ` +
+        `{ echo ${shellQuote(`command ${i + 1} (${command}) failed:`)}; cat /tmp/.setup; exit 1; } >&2`,
+    ),
+    'rm -f /tmp/.setup',
+  ];
+  try {
+    await dockerExec(
+      ['exec', '-i', containerId, 'bash', '-s'],
+      SETUP_COMMANDS_TIMEOUT,
+      script.join('\n') + '\n',
+    );
+  } catch (err) {
+    throw new SetupFailed(err instanceof Error ? err.message : String(err), { cause: err });
+  }
+  await killLeftovers(containerId);
+}
+
 // Like killLeftovers, but sparing the setup's programs: everything else of the
 // student's is stopped first, so nothing can fork while the rest is killed.
 function killLeftoversBut(containerId: string, keep: string[]): Promise<void> {
@@ -401,6 +498,9 @@ export async function execCommand(
     const releaseSlot = await inLine(waitKey, (onWait) => sandbox.acquireSlot({ onWait }));
     session.lastActivity = Date.now();
     session.history.push(command);
+    // Beside its command from the start, so the two lists stay in step even
+    // if the run below throws
+    const printedAt = session.printed.push(null) - 1;
 
     // A shell started for one command keeps no history, so the session's is
     // handed to it first, for `history` to list
@@ -411,6 +511,8 @@ export async function execCommand(
     const script = `${past}\ncd "$(cat /tmp/.cwd)" && { ${command}; } 2>&1; echo $? > /tmp/.exit; pwd > /tmp/.cwd`;
 
     let output: string;
+    // Only what a command that ran to its end printed
+    let printed: string | null = null;
     let newCwd = session.cwd;
     let packed: Packed;
     try {
@@ -422,6 +524,7 @@ export async function execCommand(
           (EXEC_TIMEOUT + 2) * 1000,
           script + '\n',
         );
+        printed = output;
       } catch (e: unknown) {
         output = e instanceof Error ? e.message : 'Command failed';
       }
@@ -444,7 +547,7 @@ export async function execCommand(
     }
 
     session.cwd = newCwd;
-    session.lastOutput = output;
+    if (printed !== null) keepPrinted(session, printedAt, printed);
 
     const notKept = await keepFiles(session, packed);
     return notKept ? { output, cwd: newCwd, notKept } : { output, cwd: newCwd };
@@ -548,6 +651,7 @@ async function keepFiles(session: Session, packed: Packed): Promise<NotKept | un
 export interface SessionView {
   containerId: string;
   history: string[];
+  printed: (string | null)[];
   cwd: string;
   project?: string;
   projectLang?: ProjectLang;
@@ -567,6 +671,7 @@ export function getSessionView(sessionId: string, ownerKey: string): SessionView
   return {
     containerId: session.containerId,
     history: [...session.history],
+    printed: [...session.printed],
     cwd: session.cwd,
     project: session.project,
     projectLang: session.projectLang,
