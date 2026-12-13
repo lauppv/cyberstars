@@ -1,5 +1,10 @@
+import fs from 'fs';
+import path from 'path';
 import { describe, it, expect } from 'vitest';
 import { renderToString } from 'react-dom/server';
+import { GIT_COURSE_KEY } from '@cyberstars/shared/constants';
+import { lessons } from '@cyberstars/content/curriculum';
+import { courseDir } from '@cyberstars/content/paths';
 import '../i18n';
 import { StaticPage } from './StaticPages';
 import type { Page, View } from './pages';
@@ -129,5 +134,106 @@ describe('the static pages', () => {
 
   it('leaves the landing page to the app', () => {
     expect(draw({ kind: 'landing' })).not.toContain('<h1>');
+  });
+});
+
+// A Git lesson's page, drawn from its text alone, without the empty comments
+// renderToString puts between two pieces of text
+const gitLesson = (text: string, lang: Page['lang'] = 'en') =>
+  draw({ kind: 'lesson', title: 'Git', text }, { lang }).replaceAll('<!-- -->', '');
+
+const picture = (subject: string) => ({
+  commits: [{ id: 'c1', parents: [], subject }],
+  branches: { main: 'c1' },
+  head: 'main',
+});
+
+describe("the static pages of the Git course's fences (#737)", () => {
+  it('draws a film as its captions in order, each with the command that made it', () => {
+    const repo = JSON.stringify({
+      steps: [
+        { caption: 'One commit on `main`.', ...picture('Start') },
+        { command: 'git commit', caption: 'A second one.', ...picture('More') },
+      ],
+    });
+    const html = gitLesson('```repo\n' + repo + '\n```');
+    expect(html).toContain(
+      '<ol><li>One commit on <code>main</code>.</li><li><code>git commit</code>: A second one.</li></ol>',
+    );
+    expect(html).not.toMatch(/"caption"|"commits"|<pre/);
+  });
+
+  it('draws the three places step by step the same way', () => {
+    const places = JSON.stringify({
+      steps: [
+        { caption: 'You changed it.', folder: ['a.txt'], staged: [], history: [] },
+        {
+          command: 'git add a.txt',
+          caption: 'Staged.',
+          folder: [],
+          staged: ['a.txt'],
+          history: [],
+        },
+      ],
+    });
+    expect(gitLesson('```places\n' + places + '\n```')).toContain(
+      '<ol><li>You changed it.</li><li><code>git add a.txt</code>: Staged.</li></ol>',
+    );
+  });
+
+  it('draws a guess as its command and why, without the choices', () => {
+    const guess = JSON.stringify({
+      command: 'git merge feature',
+      choices: [picture('One'), picture('Two'), picture('Three')],
+      answer: 1,
+      why: 'Both branches moved on, so the merge makes a commit with `two` parents.',
+    });
+    const html = gitLesson('```guess\n' + guess + '\n```');
+    expect(html).toContain(
+      '<p><code>git merge feature</code></p><p>Both branches moved on, so the merge makes a commit with <code>two</code> parents.</p>',
+    );
+    expect(html).not.toMatch(/Three|"choices"/);
+  });
+
+  it("draws the team's chat as a quote by name, the student as You, Tu in Romanian", () => {
+    const chat = '```message\nMaya: Can you fix `index.html`?\nYou: On it.\n```';
+    expect(gitLesson(chat)).toContain(
+      '<blockquote><p><strong>Maya</strong>: Can you fix <code>index.html</code>?</p><p><strong>You</strong>: On it.</p></blockquote>',
+    );
+    expect(gitLesson(chat, 'ro')).toContain('<p><strong>Tu</strong>: On it.</p>');
+  });
+
+  it('draws the team as its names and roles, in the page language', () => {
+    const fence = '```team\n```';
+    expect(gitLesson(fence)).toContain('<li>Maya Thompson, Team lead</li>');
+    expect(gitLesson(fence, 'ro')).toContain('<li>Maya Thompson, Șefa echipei</li>');
+    expect(gitLesson(fence)).toContain('<li>Diego Herrera, ');
+  });
+
+  it('keeps any other fence, and one that does not read, a plain code block', () => {
+    expect(gitLesson('```bash\ngit status\n```')).toContain(
+      '<pre><code class="language-bash">git status\n</code></pre>',
+    );
+    expect(gitLesson('```message\nBob: hi\n```')).toContain(
+      '<pre><code class="language-message">Bob: hi\n</code></pre>',
+    );
+  });
+
+  it("leaves no JSON on any Git lesson's page, in English or Romanian", () => {
+    const left: string[] = [];
+    for (const { courseKey, slug } of lessons.filter((l) => l.courseKey === GIT_COURSE_KEY)) {
+      for (const lang of ['en', 'ro'] as const) {
+        const file = path.join(courseDir(courseKey), lang === 'ro' ? 'ro' : '', `${slug}.md`);
+        const html = gitLesson(fs.readFileSync(file, 'utf8'), lang);
+        if (
+          /language-(repo|places|guess|message|team)|&quot;(caption|commits|choices)&quot;/.test(
+            html,
+          )
+        ) {
+          left.push(`${lang}/${slug}`);
+        }
+      }
+    }
+    expect(left).toEqual([]);
   });
 });

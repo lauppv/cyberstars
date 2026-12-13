@@ -4,11 +4,15 @@
 // first paint) and gets the app instead. The landing page is the exception:
 // it's the app's own LandingPage, see scripts/prerender.tsx.
 import i18n from 'i18next';
-import type { ReactNode } from 'react';
-import ReactMarkdown from 'react-markdown';
+import { Children, isValidElement, type ReactNode } from 'react';
+import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkDirective from 'remark-directive';
 import { remarkGreen } from '../components/markdown/remarkGreen';
+import { parseFilm } from '../components/terminal/git/parseFilm';
+import { parseGuess } from '../components/terminal/git/parseGuess';
+import { parseMessages } from '../components/terminal/git/parseMessages';
+import { GIT_TEAM, type Speaker } from '../components/terminal/git/team';
 import { twinPath } from '../i18n';
 import type { Link, Page } from './pages';
 
@@ -23,6 +27,111 @@ function Links({ links }: { links: (Link & { description?: string })[] }) {
       ))}
     </ul>
   );
+}
+
+// Text with `code` in it, as the Git course's captions and messages write it
+function Words({ text }: { text: string }) {
+  return (
+    <>
+      {text
+        .split(/(`[^`\n]+`)/)
+        .map((piece, i) =>
+          /^`[^`]+`$/.test(piece) ? <code key={i}>{piece.slice(1, -1)}</code> : piece,
+        )}
+    </>
+  );
+}
+
+// A fenced block's language and text, from the code element ReactMarkdown
+// puts inside its pre
+function fenceOf(children: ReactNode): { lang: string; source: string } | null {
+  const code = Children.toArray(children)[0];
+  if (!isValidElement<{ className?: string; children?: ReactNode }>(code)) return null;
+  const lang = /language-(\S+)/.exec(code.props.className ?? '')?.[1];
+  // an empty fence, as ```team is, has no text at all
+  const source = code.props.children ?? '';
+  return lang && typeof source === 'string' ? { lang, source } : null;
+}
+
+// A Git lesson's own fences (#737), which the app draws, in the words a
+// crawler can read instead of their JSON: a film as its steps' captions, a
+// guess as its command and why, the team's chat as a quote and the team as
+// its names and roles. A fence the app's parsers can't read stays a code
+// block, as every other fence does.
+function gitFence(lang: string, source: string, lng: string): ReactNode | null {
+  const t = i18n.getFixedT(lng);
+  if (lang === 'repo' || lang === 'places') {
+    const read = parseFilm(lang, source);
+    if (!('film' in read)) return null;
+    return (
+      <ol>
+        {read.film.steps.map((step, i) => (
+          <li key={i}>
+            {step.command && (
+              <>
+                <code>{step.command}</code>:{' '}
+              </>
+            )}
+            <Words text={step.caption} />
+          </li>
+        ))}
+      </ol>
+    );
+  }
+  if (lang === 'guess') {
+    const read = parseGuess(source);
+    if (!('guess' in read)) return null;
+    return (
+      <>
+        <p>
+          <code>{read.guess.command}</code>
+        </p>
+        <p>
+          <Words text={read.guess.why} />
+        </p>
+      </>
+    );
+  }
+  if (lang === 'message') {
+    const read = parseMessages(source);
+    if (!('messages' in read)) return null;
+    const nameOf = (speaker: Speaker) =>
+      speaker === 'you'
+        ? t('gitTeam.you')
+        : GIT_TEAM.find((m) => m.key === speaker)!.name.split(' ')[0];
+    return (
+      <blockquote>
+        {read.messages.map((message, i) => (
+          <p key={i}>
+            <strong>{nameOf(message.from)}</strong>: <Words text={message.text} />
+          </p>
+        ))}
+      </blockquote>
+    );
+  }
+  if (lang === 'team') {
+    return (
+      <ul>
+        {GIT_TEAM.map((member) => (
+          <li key={member.key}>
+            {member.name}, {t(`gitTeam.roles.${member.key}`)}
+          </li>
+        ))}
+      </ul>
+    );
+  }
+  return null;
+}
+
+// A lesson's code blocks stay plain, but for the Git course's own fences
+function lessonBlocks(lng: string): Components {
+  return {
+    pre({ children, node: _node, ...rest }) {
+      const fence = fenceOf(children);
+      const drawn = fence ? gitFence(fence.lang, fence.source, lng) : null;
+      return drawn ?? <pre {...rest}>{children}</pre>;
+    },
+  };
 }
 
 function Content({ page }: { page: Page }): ReactNode {
@@ -56,8 +165,12 @@ function Content({ page }: { page: Page }): ReactNode {
         <>
           <h1>{view.title}</h1>
           {/* The app's MarkdownRenderer turns code into editors, which need a
-              browser; here every example stays a plain code block */}
-          <ReactMarkdown remarkPlugins={[remarkGfm, remarkDirective, remarkGreen]}>
+              browser; here every example stays a plain code block, and a Git
+              lesson's films, guesses, chat and team become words (gitFence) */}
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm, remarkDirective, remarkGreen]}
+            components={lessonBlocks(page.lang)}
+          >
             {view.text}
           </ReactMarkdown>
           <nav>
