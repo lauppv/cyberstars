@@ -846,7 +846,10 @@ export interface TutorTerminalView {
 // nothing, like one that is gone. The file is read only while nothing else
 // holds the session, and the read doesn't hold it: a command the student
 // types meanwhile runs as usual, and if its cleanup stops the read, the tutor
-// answers without the file.
+// answers without the file. On a busy server the read waits a moment for a
+// slot, not in the line with runs, and the tutor answers without the file.
+const TUTOR_FILE_SLOT_WAIT_MS = 2_000;
+
 export async function tutorTerminalView(
   sessionId: string,
   ownerKey: string,
@@ -865,7 +868,9 @@ export async function tutorTerminalView(
   if (session.git && session.repo) view.repo = session.repo;
   if (filePath === undefined || !session.filePanel || executing.has(sessionId)) return view;
   try {
-    const releaseSlot = await sandbox.acquireSlot();
+    const releaseSlot = await sandbox.acquireSlot({
+      signal: AbortSignal.timeout(TUTOR_FILE_SLOT_WAIT_MS),
+    });
     try {
       const read = await readFile(session.containerId, filePath);
       if (read.kind === 'text') view.file = { path: filePath, content: read.content };

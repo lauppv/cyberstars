@@ -54,6 +54,13 @@ const {
   tutorTerminalView,
   destroyAllSessions,
 } = await import('./terminal-session.service.js');
+const { sandbox } = await import('./sandbox.js');
+
+// Takes every sandbox slot; the returned function gives them back
+async function takeAllSlots(): Promise<Array<() => void>> {
+  const { maxBusySlots } = sandbox.slots();
+  return Promise.all(Array.from({ length: maxBusySlots }, () => sandbox.acquireSlot()));
+}
 
 const LISTED = { kind: 'files', entries: [{ path: 'a.txt', kind: 'file', version: '1:1' }] };
 const REPO = { kind: 'none' };
@@ -313,4 +320,19 @@ describe('what the tutor gets of a lesson’s session (#734)', () => {
     read({ kind: 'text', content: 'x', version: '1:1' });
     expect(await view).toMatchObject({ file: { path: 'a.txt', content: 'x' } });
   });
+
+  it('waits only a moment for a slot on a busy server, then answers without the file', async () => {
+    const { sessionId } = await createSession('git', 'test', 'user:1');
+    const held = await takeAllSlots();
+    const timeout = vi.spyOn(AbortSignal, 'timeout').mockReturnValueOnce(AbortSignal.abort());
+    try {
+      expect(await tutorTerminalView(sessionId, 'user:1', GIT, 'a.txt')).toEqual({ repo: REPO });
+      expect(timeout).toHaveBeenCalledWith(2_000);
+      expect(files.readFile).not.toHaveBeenCalled();
+    } finally {
+      timeout.mockRestore();
+      held.forEach((release) => release());
+    }
+  });
+
 });
