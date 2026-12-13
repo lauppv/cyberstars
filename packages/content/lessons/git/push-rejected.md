@@ -3,8 +3,9 @@ You: I tried to push my about page and the server said no. Did I break something
 Lukas: Nope, that's me, I pushed a README change a minute ago. Pull first, then push again.
 ```
 
-The server's `main` moved since you last pulled, so it has a commit you don't have.
-If your push went through, Lukas's commit would be lost. Git refuses:
+Here is what happened. The server's `main` moved since you last pulled: it has a commit
+you don't have. If your push went through, the server's `main` would jump to your
+commit, and Lukas's commit would be lost. So Git refuses:
 
 ```text
  ! [rejected]        main -> main (fetch first)
@@ -13,10 +14,13 @@ hint: Updates were rejected because the remote contains work that you do
 hint: not have locally.
 ```
 
+"Rejected" means refused, and "refs" is Git's word for branch and tag names. The hint
+says it plainly: the server has work you don't have yet.
+
 Nothing is broken. You only need to bring in Lukas's commit first. Your `main` and the
-server's have each moved since they split, so the pull's merge is a real merge, with a
-**merge commit**, like merging two branches. Then your history has both commits, and
-the push goes through.
+server's have each moved since they split, so the pull makes a real merge, with a
+**merge commit**, just like merging two branches. Then your history has both commits,
+and the push goes through.
 
 ```bash
 git pull
@@ -152,12 +156,12 @@ git push
 }
 ```
 
-The merge commit's message is written by Git: "Merge branch 'main' of ...". It is
-fine to keep it.
+Git writes the merge commit's message itself: "Merge branch 'main' of ...". It is fine
+to keep it.
 
-Never "fix" a refused push with `git push --force`. That pushes anyway and throws
-away the commits you didn't have. You'll see in the next lessons how to avoid the
-merge commit, the safe way.
+Never "fix" a refused push with `git push --force`. That pushes anyway and throws away
+the commits you didn't have, your teammate's work. In the next lessons you'll see how to
+avoid the merge commit, the safe way.
 
 ---
 

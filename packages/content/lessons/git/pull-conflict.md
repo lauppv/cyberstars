@@ -4,16 +4,16 @@ You: Oh no, I added alan, 870, on the same line! It's in my last commit.
 Oliver: Then you'll get a conflict when you pull. Keep both, sorted by score: margaret 4th, alan 5th.
 ```
 
-A pull is a merge, so it can have a conflict too, when you and a teammate changed the
-same lines. You solve it exactly like a conflict between branches:
+A pull is a fetch and a merge, so it can have a conflict too, when you and a teammate
+changed the same lines. You solve it exactly like a conflict between branches:
 
 1. `git pull` stops and names the file in conflict;
-2. open it, make it what it should be, remove the markers;
-3. `git add` the file and `git commit --no-edit` to finish the merge;
+2. open the file, make it say what it should, and remove the markers;
+3. `git add` the file, then `git commit --no-edit` to finish the merge;
 4. `git push`, so the server gets the fixed version too.
 
-In the markers, `HEAD` is your side. The other side is the server's, named by the
-commit id Git fetched.
+In the markers, `HEAD` is your side. The other side is the server's, named by the long
+id of the commit Git fetched:
 
 ```text
 <<<<<<< HEAD
@@ -23,9 +23,9 @@ commit id Git fetched.
 >>>>>>> 2dfbe19730005ba5797a9fdf1469a5a1d3b75009
 ```
 
-Here neither side is right on its own: the answer needs both lines, in a new order,
-with a new number. That's normal: a conflict is solved by thinking about what the
-file should say, not by picking a side.
+Here neither side is right on its own: the answer needs both lines, in a new order and
+with new numbers. That's normal. You solve a conflict by thinking about what the file
+should say, not only by picking a side.
 
 ---
 

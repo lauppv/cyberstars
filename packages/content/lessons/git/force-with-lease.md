@@ -2,30 +2,33 @@
 Oliver: Your search branch is on the server, but it started before Sofia's loops lesson. Can you put it on top of today's main before I review it? It's your branch, nobody else works on it.
 ```
 
-You know `git pull --rebase` keeps a straight line. On your own branch, pulling the
-server's `main` with `--rebase` moves your branch's commits on top of it:
+You know that `git pull --rebase` puts your commits on top of the server's. On your own
+branch, pulling the server's `main` with `--rebase` moves your branch's commits on top
+of the newest `main`:
 
 ```bash
 git pull --rebase origin main
 ```
 
-But your branch was already pushed, and its commits have new ids now. The server's
-copy has the old ones, so a plain push is refused:
+But this branch was already pushed, and its commits have new ids now. The server still
+has the old ones, so a plain push is refused:
 
 ```text
  ! [rejected]        search -> search (non-fast-forward)
 ```
 
-This is the one time you replace a branch on the server, and only a branch that is
-yours alone. `git push --force` would replace it no matter what. **--force-with-lease**
-replaces it only if the server's branch is still where you last saw it, so you never
-wipe out a commit a teammate pushed in the meantime:
+"Non-fast-forward" means the server's branch can't simply slide forward to yours.
+
+This is the one time you replace a branch on the server, and only a branch that is yours
+alone. `git push --force` would replace it no matter what. **--force-with-lease** is the
+careful version: it replaces the branch only if the server's copy is still where you
+last saw it. So you never wipe out a commit a teammate pushed in the meantime.
 
 ```bash
 git push --force-with-lease
 ```
 
-Never force-push `main`, or any branch others work on.
+Never force-push `main`, or any branch other people work on.
 
 ---
 

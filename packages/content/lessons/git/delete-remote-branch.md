@@ -9,9 +9,9 @@ round. A branch on the server is deleted with a push:
 git push origin --delete old-branch
 ```
 
-Your own branch is deleted as before, with `git branch -d`. It checks that the work is
-merged, into the branch it tracks or the one you are on. So bring `main` up to date
-first, then delete the branch from `main`:
+Your own branch is deleted as before, with `git branch -d`. Remember, `-d` checks that
+the work is merged, either into the branch it tracks or into the one you are on. So
+bring `main` up to date first, then delete the branch from `main`:
 
 ```bash
 git switch main
@@ -19,8 +19,8 @@ git pull
 git branch -d search
 ```
 
-If `-d` says the branch is "not fully merged", stop and look: it usually means `main`
-doesn't have the merge yet.
+If `-d` says the branch is "not fully merged", stop and look: it usually means your
+`main` doesn't have the merge yet.
 
 ---
 

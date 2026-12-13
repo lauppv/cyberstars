@@ -2,8 +2,8 @@
 Oliver: OK, now you can take my commits. Bring them into your main, so you work on the newest version.
 ```
 
-**git pull** does two things in a row: `git fetch`, then a merge of the branch your
-branch follows into it. For `main`, that is:
+**git pull** does two things in a row: a `git fetch`, then a merge of the server's
+branch into yours. For `main`, it is the same as typing:
 
 ```bash
 git fetch
@@ -13,8 +13,8 @@ git merge origin/main
 and `git pull` alone does both.
 
 When you have no commits of your own that the server doesn't have, the merge is a
-fast-forward: your `main` slides up to `origin/main`, and you have exactly what the
-server has.
+fast-forward: your `main` simply slides up to `origin/main`, and now you have exactly
+what the server has.
 
 ```repo
 {
@@ -125,8 +125,8 @@ server has.
 }
 ```
 
-Pull before you start working, and pull before you push. The less your copy drifts
-from the server, the fewer surprises.
+A good habit: pull before you start working, and pull before you push. The less your
+copy drifts away from the server, the fewer surprises you get.
 
 ---
 
