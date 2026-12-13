@@ -14,15 +14,36 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars rev-list --count HEAD",
-      "expected": "10",
-      "label": "Every commit of the team is still there"
+      "cmd": "git -C cyberstars log --format=%s | grep -c '^Speed up the leaderboard$'",
+      "expected": "1",
+      "label": "Diego's commit is still in the history"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars check-ignore -q debug.log && echo yes",
       "expected": "yes",
       "label": "Git ignores log files"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars ls-files server.log | wc -l",
+      "expected": "0",
+      "label": "Git no longer tracks server.log"
+    },
+    {
+      "kind": "file_exists",
+      "path": "cyberstars/server.log",
+      "label": "server.log is still on disk"
+    },
+    {
+      "kind": "file_exists",
+      "path": "cyberstars/debug.log",
+      "label": "debug.log is still on disk"
+    },
+    {
+      "kind": "path_absent",
+      "path": "cyberstars/tmp",
+      "label": "tmp is gone"
     },
     {
       "kind": "command_output",
