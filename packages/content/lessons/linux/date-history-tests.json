@@ -10,12 +10,12 @@
     {
       "kind": "command",
       "name": "date",
-      "pattern": "^\\s*date\\s+\\S*%"
+      "pattern": "^\\s*date\\s+(\\S*%|-I\\b|--iso-8601\\b)"
     },
     {
       "kind": "command",
       "name": "history",
-      "pattern": "^\\s*history\\s+10\\s*$"
+      "pattern": "^\\s*history\\b"
     }
   ]
 }
