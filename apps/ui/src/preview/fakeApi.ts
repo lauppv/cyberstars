@@ -120,6 +120,8 @@ async function courseProgress(courseKey: string, readFile: ReadFile): Promise<Fa
 }
 
 type Params = string[];
+// A handler that changes the store answers at once; one that waits (reads a
+// file) must not change it, since its changes would never be saved
 type Handler = (
   ctx: {
     store: Store;
@@ -311,11 +313,12 @@ export function createFakeApi(readFile: ReadFile) {
       const match = pattern.exec(path);
       if (!match) continue;
       try {
-        const result = await handler(
-          { store, user, body, query: url.searchParams },
-          match.slice(1),
-        );
-        save(store);
+        const result = handler({ store, user, body, query: url.searchParams }, match.slice(1));
+        // An await lets other requests in, so a store saved after one would
+        // undo what they wrote meanwhile (a sign-out, saved code): a handler
+        // that waits only reads, and a write is loaded, made and saved in one go
+        if (result instanceof Promise) return await result;
+        if (method !== 'GET' && method !== 'HEAD') save(store);
         return result;
       } catch {
         return notInPreview();

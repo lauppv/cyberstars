@@ -77,6 +77,24 @@ describe('the preview API', () => {
     expect((await call('GET', '/auth/me')).status).toBe(200);
   });
 
+  it('keeps a sign-out made while a slower request is still on its way', async () => {
+    let release = () => {};
+    const slowApi = createFakeApi(async (path) => {
+      await new Promise<void>((done) => (release = done));
+      return files[path];
+    });
+    await slowApi('POST', new URL('/auth/signup', 'https://preview.test'), JSON.stringify(pat));
+    const progress = slowApi(
+      'GET',
+      new URL('/api/progress/python', 'https://preview.test'),
+      undefined,
+    );
+    await slowApi('POST', new URL('/auth/logout', 'https://preview.test'), undefined);
+    release();
+    expect((await progress).status).toBe(200);
+    expect((await call('GET', '/auth/me')).status).toBe(401);
+  });
+
   it('answers a guest as the server does: signed out', async () => {
     expect(await call('GET', '/auth/me')).toEqual({
       status: 401,
