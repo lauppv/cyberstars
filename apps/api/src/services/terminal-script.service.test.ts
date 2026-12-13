@@ -127,6 +127,24 @@ describe('a script check’s cases, in a real sandbox', () => {
   );
 
   itDocker(
+    'does not wait on a job the script left running',
+    async () => {
+      const id = await sessionWith('echo hi; sleep 30 & setsid sleep 30 &');
+      const started = Date.now();
+      const runs = await run(id, [
+        { name: 'one', expected: '' },
+        { name: 'two', expected: '' },
+        { name: 'three', expected: '' },
+      ]);
+      expect(runs).toEqual(Array(3).fill({ stdout: 'hi\n', status: 0 }));
+      // Docker waits 2 s for an output a process still holds, at each case
+      expect(Date.now() - started).toBeLessThan(3_000);
+      expect(await caseFolders(id)).toBe('0');
+    },
+    20_000,
+  );
+
+  itDocker(
     'starts no case once the check’s time is spent',
     async () => {
       const id = await sessionWith('while :; do :; done');

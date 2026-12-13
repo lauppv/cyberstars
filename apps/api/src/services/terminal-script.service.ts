@@ -44,12 +44,22 @@ const WRITE_CASE = [
 
 // The script runs with bash, by its path from the home folder, in the case's
 // folder; `timeout` kills it, and its stderr goes nowhere, so anything on the
-// exec's own stderr is docker's
-const RUN_CASE = 'exec timeout -s KILL "$0" bash "$@" 2>/dev/null';
+// exec's own stderr is docker's. Its stdout goes to a file beside the folder,
+// read once it ended: a job it left running holds that file, not the exec's
+// stdout, which docker would wait on. One byte past the limit is read, so a
+// run past it shows
+const RUN_CASE = [
+  'o="$PWD.out"',
+  'timeout -s KILL "$0" bash "$@" > "$o" 2>/dev/null',
+  's=$?',
+  `head -c ${OUTPUT_MAX + 1} -- "$o"`,
+  'exit $s',
+].join('\n');
 
 // What the script left in the folder may be made unreadable; the links in it
 // aren't followed
-const REMOVE_CASE = 'chmod -R u+rwx -- "$1" 2>/dev/null; rm -rf -- "$1" && ! test -e "$1"';
+const REMOVE_CASE =
+  'chmod -R u+rwx -- "$1" 2>/dev/null; rm -rf -- "$1" "$1.out" && ! test -e "$1" && ! test -e "$1.out"';
 
 const b64 = (text: string) => Buffer.from(text, 'utf8').toString('base64');
 
