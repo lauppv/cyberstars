@@ -145,21 +145,24 @@ export function CoursesPage() {
       });
   }, [serverCourses, progressMap, t]);
 
-  // The cards shown: the web courses inside Web Development, else the others,
-  // a closed one (Git in preview) only for those it opens for
+  // The cards shown: the web courses inside Web Development, else the others.
+  // A course waiting on its own feature (Git) shows to everyone, Coming soon
+  // and dimmed while in preview, but opens only for those the feature lets in
   const role = user?.role;
   const allCourses = useMemo(
-    () =>
-      courseData(
-        inWeb
-          ? WEB_COURSE_KEYS
-          : [...MAIN_COURSE_KEYS, ...TERMINAL_COURSE_KEYS].filter((key) => {
-              const feature = courseFeature(key);
-              return !feature || canAccessFeature(feature, role, import.meta.env.PROD);
-            }),
-      ),
-    [courseData, inWeb, role],
+    () => courseData(inWeb ? WEB_COURSE_KEYS : [...MAIN_COURSE_KEYS, ...TERMINAL_COURSE_KEYS]),
+    [courseData, inWeb],
   );
+  const opens = (key: string) => {
+    const feature = courseFeature(key);
+    return !feature || canAccessFeature(feature, role, import.meta.env.PROD);
+  };
+  const featureBadge = (key: string): CardBadge | undefined => {
+    const feature = courseFeature(key);
+    if (!feature || WEB_COURSE_KEYS.includes(key)) return undefined;
+    if (PREVIEW_FEATURES[feature]) return { text: t('common.comingSoon'), tone: 'muted' };
+    return isMarkedNew(feature) ? { text: t('common.new'), tone: 'new' } : undefined;
+  };
   // The one web course standing as the Web Development card, its syllabus only
   // for those its card opens for
   const webCourse = useMemo(
@@ -168,7 +171,7 @@ export function CoursesPage() {
   );
 
   const syllabus = selectedKey
-    ? (allCourses.find((c) => c.key === selectedKey) ??
+    ? (allCourses.find((c) => c.key === selectedKey && opens(c.key)) ??
       (webOpen && webCourse?.key === selectedKey ? webCourse : null))
     : null;
 
@@ -197,9 +200,19 @@ export function CoursesPage() {
         )}
         {/* The web courses are a row of their own, with their own card in front */}
         <SetGrid key={inWeb ? 'web' : 'main'} remember={inWeb ? 'webCourses' : 'courses'}>
-          {allCourses.map((c) => (
-            <CourseCard key={c.key} course={c} open onOpen={openCourse} />
-          ))}
+          {allCourses.map((c) => {
+            const badge = featureBadge(c.key);
+            return (
+              <CourseCard
+                key={c.key}
+                course={c}
+                badge={badge}
+                open={opens(c.key)}
+                dimmed={badge?.tone === 'muted'}
+                onOpen={openCourse}
+              />
+            );
+          })}
           {!inWeb &&
             (webCourse ? (
               <CourseCard
