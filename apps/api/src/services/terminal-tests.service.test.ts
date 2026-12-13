@@ -874,6 +874,7 @@ describe('the Git lessons’ probes', () => {
     'for-each-ref',
     'ls-files',
     'ls-tree',
+    'check-ignore',
     'merge-base',
     'show-ref',
     'symbolic-ref',
@@ -948,8 +949,10 @@ describe('the Git lessons’ probes', () => {
             )
           )
             wrong.push(`${file}: git ${rest.join(' ')}`);
-          if (NEVER.test(` ${rest.slice(1).join(' ')}`))
-            wrong.push(`${file}: git ${rest.join(' ')}`);
+          // cat-file's -p prints an object as it is (no textconv without
+          // --textconv); everywhere else -p is a patch
+          const options = rest.slice(1).filter((w) => !(rest[0] === 'cat-file' && w === '-p'));
+          if (NEVER.test(` ${options.join(' ')}`)) wrong.push(`${file}: git ${rest.join(' ')}`);
         }
       }
     }
