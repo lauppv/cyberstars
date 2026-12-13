@@ -4,16 +4,20 @@ import path from 'path';
 import { contentDir } from './paths.js';
 import { dockerExec } from '@cyberstars-framework/sandbox/docker';
 import { judgeSession, type SessionView } from './terminal-session.service.js';
+import { runScripts, type ScriptRun } from './terminal-script.service.js';
+import { isPanelPath } from './terminal-files.js';
 import { compareOutputs } from './lesson-tests.service.js';
 import { AppError } from '@cyberstars-framework/server-kit/errors';
 import { findProject } from '@cyberstars/shared/projects';
 import { PROJECTS_DIR } from '@cyberstars/content/paths';
-import type {
-  TerminalCheck,
-  TerminalCheckResult,
-  TerminalCommandRule,
-  TerminalTestResult,
-  TerminalTestsSpec,
+import {
+  SCRIPT_CHECK_LIMITS as SCRIPT_LIMITS,
+  type TerminalCheck,
+  type TerminalCheckResult,
+  type TerminalCommandRule,
+  type TerminalScriptCase,
+  type TerminalTestResult,
+  type TerminalTestsSpec,
 } from '@cyberstars/shared/terminal';
 
 // Server-side judge for Linux/terminal lessons. Unlike the code judge (stdin →
@@ -106,6 +110,7 @@ function scriptLine(check: TerminalCheck, i: number, secret: string): string | n
       return `printf '${tag} O '; ( ${check.cmd} ) </dev/null 2>&1 | base64 -w0; echo`;
     case 'cwd_is':
     case 'printed':
+    case 'script':
       return null;
   }
 }
@@ -124,7 +129,15 @@ export function probedFile(cmd: string): string | null {
   return paths.length === 1 ? paths[0] : null;
 }
 
-export function checkMessage(check: TerminalCheck): Omit<TerminalCheckResult, 'passed'> {
+// A `script` check shows a line per case, each with its name only
+// (`scriptCaseMessage`), never its files, arguments or expected output
+type OneLineCheck = Exclude<TerminalCheck, { kind: 'script' }>;
+
+function scriptCaseMessage(scriptCase: TerminalScriptCase): Omit<TerminalCheckResult, 'passed'> {
+  return { messageKey: 'terminalTests.check.script', params: { name: scriptCase.name } };
+}
+
+export function checkMessage(check: OneLineCheck): Omit<TerminalCheckResult, 'passed'> {
   if (check.label)
     return { messageKey: 'terminalTests.check.label', params: { label: check.label } };
   const key = `terminalTests.check.${check.kind}`;
@@ -189,6 +202,61 @@ function printedLines(text: string): string[] {
     .map((line) => line.trim());
   while (lines.length && lines[lines.length - 1] === '') lines.pop();
   return lines;
+}
+
+// What is wrong with a `script` check, nothing for a good one: its paths go
+// into the sandbox, so each is a path from the home folder the file panel
+// could open (no `..`), and a case keeps to SCRIPT_CHECK_LIMITS
+export function scriptCheckProblems(check: Extract<TerminalCheck, { kind: 'script' }>): string[] {
+  const problems: string[] = [];
+  if (!isPanelPath(check.path)) problems.push(`the script's path ${check.path}`);
+  const cases = Array.isArray(check.cases) ? check.cases : [];
+  if (cases.length < 1 || cases.length > SCRIPT_LIMITS.cases) {
+    problems.push(`${cases.length} cases, 1 to ${SCRIPT_LIMITS.cases} allowed`);
+  }
+  const names = new Set<string>();
+  for (const c of cases) {
+    const name = typeof c.name === 'string' ? c.name.trim() : '';
+    const label = name || '(no name)';
+    if (!name || name.length > SCRIPT_LIMITS.name) problems.push(`case name ${label}`);
+    if (names.has(name)) problems.push(`two cases named ${label}`);
+    names.add(name);
+    if (typeof c.expected !== 'string') problems.push(`${label}: no expected output`);
+    if (c.exit !== undefined && !(Number.isInteger(c.exit) && c.exit >= 0 && c.exit <= 255)) {
+      problems.push(`${label}: exit ${c.exit}`);
+    }
+    const files = c.files ?? [];
+    const paths = new Set<string>();
+    if (files.length > SCRIPT_LIMITS.files) problems.push(`${label}: ${files.length} files`);
+    for (const file of files) {
+      if (!isPanelPath(file.path) || paths.has(file.path) || typeof file.content !== 'string') {
+        problems.push(`${label}: file ${file.path}`);
+      }
+      paths.add(file.path);
+    }
+    const args = c.args ?? [];
+    if (args.length > SCRIPT_LIMITS.args) problems.push(`${label}: ${args.length} arguments`);
+    if (args.some((arg) => typeof arg !== 'string' || arg.includes('\0'))) {
+      problems.push(`${label}: an argument`);
+    }
+    const bytes = [...files.map((f) => f.content), c.stdin ?? ''].reduce(
+      (sum, text) => sum + Buffer.byteLength(String(text), 'utf8'),
+      0,
+    );
+    if (bytes > SCRIPT_LIMITS.bytes) problems.push(`${label}: ${bytes} bytes of input`);
+  }
+  return problems;
+}
+
+// A case passes when its run printed `expected`, line for line as `printed`
+// compares them, and ended with its exit status. Only the run's own stdout
+// and status are read, here on the server: nothing the script prints can say
+// it passed
+function scriptCasePassed(scriptCase: TerminalScriptCase, run: ScriptRun): boolean {
+  if (!run || run.status !== (scriptCase.exit ?? 0)) return false;
+  const expected = printedLines(scriptCase.expected);
+  const lines = printedLines(run.stdout);
+  return lines.length === expected.length && lines.every((line, j) => line === expected[j]);
 }
 
 // Passes when a command of the session matching `by` printed `expected`
@@ -274,7 +342,9 @@ function checkSession(
 
 async function judge(session: SessionView, spec: TerminalTestsSpec): Promise<TerminalTestResult> {
   const checks = spec.checks ?? [];
-  const results: TerminalCheckResult[] = new Array(checks.length);
+  // A line per check, a `script` check's a line per case
+  const results: TerminalCheckResult[][] = new Array(checks.length);
+  const started = Date.now();
 
   // Container checks batch into one docker exec; cwd_is and printed are
   // resolved here. Only a line carrying this check's secret is a verdict:
@@ -287,14 +357,15 @@ async function judge(session: SessionView, spec: TerminalTestsSpec): Promise<Ter
   checks.forEach((check, i) => {
     if (check.kind === 'cwd_is') {
       const passed = session.cwd.replace(/\/+$/, '') === abs(check.path).replace(/\/+$/, '');
-      results[i] = { passed, ...checkMessage(check) };
+      results[i] = [{ passed, ...checkMessage(check) }];
       return;
     }
     if (check.kind === 'printed') {
       const passed = printedMatches(check, session.history, session.printed);
-      results[i] = { passed, ...checkMessage(check) };
+      results[i] = [{ passed, ...checkMessage(check) }];
       return;
     }
+    if (check.kind === 'script') return;
     const line = scriptLine(check, i, secret);
     if (line !== null) {
       containerIndexes.push(i);
@@ -332,25 +403,51 @@ async function judge(session: SessionView, spec: TerminalTestsSpec): Promise<Ter
           passed = compareOutputs(check.expected, actual, 'trimmed');
         }
       }
-      results[i] = { passed, ...checkMessage(check) };
+      results[i] = [{ passed, ...checkMessage(check as OneLineCheck) }];
     }
   }
 
+  // The scripts run after the probes, so nothing they change reaches a probe,
+  // each case in a run of its own (terminal-script.service), with what is
+  // left of the check's time
+  const scriptIndexes = checks.flatMap((check, i) => (check.kind === 'script' ? [i] : []));
+  if (scriptIndexes.length > 0) {
+    const scripts = scriptIndexes.map(
+      (i) => checks[i] as Extract<TerminalCheck, { kind: 'script' }>,
+    );
+    for (const check of scripts) {
+      const problems = scriptCheckProblems(check);
+      if (problems.length) {
+        console.error(`[terminal] a script check is broken: ${problems.join('; ')}`);
+        throw new AppError(500, 'Could not check your work, please try again');
+      }
+    }
+    const runs = await runScripts(session, scripts, CHECK_TIMEOUT_MS - (Date.now() - started));
+    scriptIndexes.forEach((i, k) => {
+      results[i] = scripts[k].cases.map((scriptCase, j) => ({
+        passed: scriptCasePassed(scriptCase, runs[k][j]),
+        ...scriptCaseMessage(scriptCase),
+      }));
+    });
+  }
+
+  const lines = results.flat();
+
   for (const rule of spec.requires ?? []) {
-    results.push({
+    lines.push({
       passed: ruleMatches(rule, session.history),
       messageKey: 'terminalTests.require.command',
       params: { name: ruleLabel(rule) },
     });
   }
   for (const rule of spec.forbids ?? []) {
-    results.push({
+    lines.push({
       passed: !ruleMatches(rule, session.history),
       messageKey: 'terminalTests.forbid.command',
       params: { name: ruleLabel(rule) },
     });
   }
 
-  const status = results.every((r) => r.passed) ? 'passed' : 'failed';
-  return { status, checks: results };
+  const status = lines.every((r) => r.passed) ? 'passed' : 'failed';
+  return { status, checks: lines };
 }

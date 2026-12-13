@@ -185,8 +185,9 @@ export interface TerminalExecResult {
 
 /**
  * A state check runs in the live session container; a `cwd_is` check runs on
- * the server against the session's tracked cwd, and a `printed` check against
- * what the session's commands printed. All are junk-tolerant (assert presence
+ * the server against the session's tracked cwd, a `printed` check against
+ * what the session's commands printed, and a `script` check runs the student's
+ * script on each of its cases, a run apart (terminal-script.service). All are junk-tolerant (assert presence
  * of the target state, not absence of exploration artifacts) except
  * `path_absent`, which is for explicit delete missions.
  */
@@ -208,12 +209,43 @@ export type TerminalCheck = (
       // the printed lines
       match?: 'exact' | 'contains';
     }
+  | {
+      kind: 'script';
+      // The student's script, run with `bash`, so it needs no `chmod +x`
+      path: string;
+      cases: TerminalScriptCase[];
+    }
 ) & {
   // What the student reads for it, in the spec's language, in place of the
   // kind's own words: a Git lesson's probes say nothing a student can read
   // ("The result is what the mission asks for") without one
   label?: string;
 };
+
+// One run of a `script` check (#711): the judge writes `files` into a folder
+// of its own, runs the script there with `args` and `stdin`, and compares
+// what it printed on stdout (as `printed` does with `exact`; stderr isn't
+// read) and its exit status with `expected` and `exit` (0 by default). The
+// student only ever sees `name`
+export interface TerminalScriptCase {
+  name: string;
+  files?: TerminalFile[];
+  args?: string[];
+  stdin?: string;
+  expected: string;
+  exit?: number;
+}
+
+// A `script` check runs the student's code once per case, each run in the
+// sandbox apart, so a spec keeps few and small
+export const SCRIPT_CHECK_LIMITS = {
+  cases: 8,
+  name: 80,
+  files: 20,
+  args: 20,
+  // Bytes of a case's files and stdin together
+  bytes: 64 * 1024,
+} as const;
 
 /**
  * Command-trace rule matched against session.history: `name` matches a command

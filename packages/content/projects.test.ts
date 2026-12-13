@@ -85,8 +85,11 @@ describe.each(PROJECTS.map((p) => [`${p.language}/${p.slug}`, p] as const))('%s'
       expect(tests.checks.length).toBeGreaterThan(0);
       for (const check of tests.checks) expect(check.expected).not.toBe('AUTO');
       // A project keeps its commands between visits but not what they
-      // printed, so a `printed` check would fail after a reload
-      expect(tests.checks.map((c: { kind: string }) => c.kind)).not.toContain('printed');
+      // printed, so a `printed` check would fail after a reload; a `script`
+      // check is for lessons only, for now (#711)
+      const kinds = tests.checks.map((c: { kind: string }) => c.kind);
+      expect(kinds).not.toContain('printed');
+      expect(kinds).not.toContain('script');
     } else {
       expect(tests.cases.length).toBeGreaterThanOrEqual(3);
       for (const testCase of tests.cases) expect(typeof testCase.stdin).toBe('string');
@@ -124,6 +127,7 @@ describe.each(PROJECTS.map((p) => [`${p.language}/${p.slug}`, p] as const))('%s'
       const { checks } = JSON.parse(tests);
       expect(checks.length).toBeGreaterThan(0);
       expect(checks.map((c: { kind: string }) => c.kind)).not.toContain('printed');
+      expect(checks.map((c: { kind: string }) => c.kind)).not.toContain('script');
       const setup = fs.readFileSync(path.join(roDir, `${project.slug}-setup.json`), 'utf8');
       expect(withDiacritics(setup), 'starting files').toEqual([]);
       const { cwd, files } = JSON.parse(setup);

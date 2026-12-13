@@ -1688,6 +1688,7 @@
       "command_output_plain": "The result is what the mission asks for",
       "cwd_is": "You are in {{path}}",
       "printed": "{{name}} showed what the mission asks for",
+      "script": "Your script works on {{name}}",
       "label": "{{label}}"
     },
     "require": {
