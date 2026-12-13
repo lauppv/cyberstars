@@ -1,15 +1,13 @@
 {
   "checks": [
     {
-      "kind": "files_equal",
-      "a": "sistem.log",
-      "b": "diagnostic/pornire.log"
-    }
-  ],
-  "requires": [
-    {
-      "kind": "command",
-      "pattern": "^(?=.*\\bhead\\b)(?=.*(^|\\D)5(\\D|$))(?=.*sistem\\.log)"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "head",
+        "pattern": "^\\s*\\(?\\s*(\\S*/)?head\\s[^;&|#`$(]*sistem\\.log[^;&|#`$(]*$"
+      },
+      "expected": "secventa de pornire initiata\nincarcare kernel\nmontare unitati\nverificare retea\nsuport de viata online"
     }
   ]
 }

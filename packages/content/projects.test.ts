@@ -84,6 +84,9 @@ describe.each(PROJECTS.map((p) => [`${p.language}/${p.slug}`, p] as const))('%s'
     if (project.language === 'linux') {
       expect(tests.checks.length).toBeGreaterThan(0);
       for (const check of tests.checks) expect(check.expected).not.toBe('AUTO');
+      // A project keeps its commands between visits but not what they
+      // printed, so a `printed` check would fail after a reload
+      expect(tests.checks.map((c: { kind: string }) => c.kind)).not.toContain('printed');
     } else {
       expect(tests.cases.length).toBeGreaterThanOrEqual(3);
       for (const testCase of tests.cases) expect(typeof testCase.stdin).toBe('string');
@@ -118,7 +121,9 @@ describe.each(PROJECTS.map((p) => [`${p.language}/${p.slug}`, p] as const))('%s'
     const tests = fs.readFileSync(path.join(roDir, `${project.slug}-tests.json`), 'utf8');
     expect(withDiacritics(tests), 'tests').toEqual([]);
     if (project.language === 'linux') {
-      expect(JSON.parse(tests).checks.length).toBeGreaterThan(0);
+      const { checks } = JSON.parse(tests);
+      expect(checks.length).toBeGreaterThan(0);
+      expect(checks.map((c: { kind: string }) => c.kind)).not.toContain('printed');
       const setup = fs.readFileSync(path.join(roDir, `${project.slug}-setup.json`), 'utf8');
       expect(withDiacritics(setup), 'starting files').toEqual([]);
       const { cwd, files } = JSON.parse(setup);

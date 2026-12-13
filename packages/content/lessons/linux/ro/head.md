@@ -39,10 +39,10 @@ La fel ca `cat`, `head` doar citește. Nu schimbă nimic.
 
 ---
 
-## Misiune: Verifică și Arhivează Pornirea
+## Misiune: Verifică Pornirea
 
-`sistem.log` ține tot ce s-a întâmplat de la ultima repornire, cele mai vechi întâi. Ingineria vrea primele cinci evenimente de pornire și nimic după ele, plus o copie a întregului jurnal păstrată ca `diagnostic/pornire.log`.
+`sistem.log` ține tot ce s-a întâmplat de la ultima repornire, cele mai vechi întâi. Ingineria vrea să vadă primele cinci evenimente de pornire și nimic după ele.
 
 **Rezultat așteptat**
 
-Vezi exact cinci linii, cele mai vechi din jurnal, iar copia din `diagnostic` spune ce spune originalul.
+Vezi exact cinci linii, cele mai vechi din jurnal.

@@ -220,6 +220,56 @@ describe('execCommand', () => {
     expect(result.output).toMatch(/1\s+echo 'it''s me'\n\s+2\s+history$/);
   });
 
+  itDocker(
+    'keeps what each command printed beside it, for the printed check',
+    async () => {
+      mockExistsSync.mockReturnValue(false);
+      const { sessionId } = await createSession('linux', 'test', 'user:1');
+      sessionsToClean.push(sessionId);
+
+      await execCommand(sessionId, 'printf "a\\nb\\n"', 'user:1');
+      await execCommand(sessionId, 'ls /nope', 'user:1');
+      // Stopped at the time limit: what it printed doesn't count
+      await execCommand(sessionId, 'echo early; sleep 9', 'user:1');
+      const { history, printed } = getSessionView(sessionId, 'user:1')!;
+      expect(history).toHaveLength(3);
+      expect(printed[0]).toBe('a\nb');
+      expect(printed[1]).toContain('No such file');
+      expect(printed[2]).toBeNull();
+    },
+    30_000,
+  );
+
+  itDocker(
+    'keeps a session’s outputs under its total, the oldest dropped first',
+    async () => {
+      mockExistsSync.mockReturnValue(false);
+      const { sessionId } = await createSession('linux', 'test', 'user:1');
+      sessionsToClean.push(sessionId);
+
+      // Past the 1 MB a docker exec buffers: nothing kept, the session still works
+      await execCommand(sessionId, 'head -c 1100000 /dev/zero | tr "\\0" x', 'user:1');
+      // 20 outputs of 100 KB, each kept only to its first 64 KB
+      for (let i = 0; i < 20; i++) {
+        await execCommand(
+          sessionId,
+          `printf 'out${i} '; head -c 100000 /dev/zero | tr "\\0" y`,
+          'user:1',
+        );
+      }
+      await execCommand(sessionId, 'echo last', 'user:1');
+      const { printed } = getSessionView(sessionId, 'user:1')!;
+      expect(printed[0]).toBeNull();
+      const kept = printed.filter((p): p is string => p !== null);
+      expect(kept.every((p) => p.length <= 64 * 1024)).toBe(true);
+      expect(kept.reduce((n, p) => n + p.length, 0)).toBeLessThanOrEqual(1024 * 1024);
+      expect(printed[1]).toBeNull();
+      expect(printed[20]).toMatch(/^out19 y/);
+      expect(printed[21]).toBe('last');
+    },
+    120_000,
+  );
+
   itDocker('rejects a command from a different user', async () => {
     mockExistsSync.mockReturnValue(false);
     const { sessionId } = await createSession('linux', 'test', 'user:1');

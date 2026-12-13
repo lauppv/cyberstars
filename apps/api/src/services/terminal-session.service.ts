@@ -34,13 +34,24 @@ const HISTORY_KEPT = 1000;
 const HISTORY_KEPT_CHARS = 100_000;
 // The longest folder pwd can name
 const PATH_MAX = 4096;
+// What a command printed is kept beside it for the `printed` check: the start
+// of a long output only, and the session's outputs together under a total,
+// the oldest dropped first
+const PRINTED_KEPT = 64 * 1024;
+const PRINTED_KEPT_TOTAL = 1024 * 1024;
 
 interface Session {
   ownerKey: string;
   containerId: string;
   cwd: string;
   history: string[];
-  lastOutput: string;
+  // What each command of `history` printed, as the sandbox sent it; null for
+  // one that timed out or failed to run, a kept project's earlier commands and
+  // one whose output was dropped for the total
+  printed: (string | null)[];
+  printedChars: number;
+  // The oldest command whose output may still be kept
+  printedFrom: number;
   lastActivity: number;
   // The network a guest's session counts against (guest-sandboxes.ts)
   guestIp?: string;
@@ -253,7 +264,9 @@ async function startSession(
     containerId: '',
     cwd,
     history: kept ? [...kept.history] : [],
-    lastOutput: '',
+    printed: kept ? kept.history.map(() => null) : [],
+    printedChars: 0,
+    printedFrom: 0,
     lastActivity: Date.now(),
     guestIp,
     project,
@@ -339,6 +352,23 @@ async function startSession(
   startGC();
 
   return { sessionId, cwd, intro: setup?.intro };
+}
+
+function keepPrinted(session: Session, at: number, output: string): void {
+  // A slice of a longer string keeps the whole of it alive in V8, up to the
+  // 1 MB a command may print; a copy lets the rest go
+  const kept =
+    output.length > PRINTED_KEPT
+      ? Buffer.from(output.slice(0, PRINTED_KEPT), 'utf8').toString('utf8')
+      : output;
+  session.printed[at] = kept;
+  session.printedChars += kept.length;
+  while (session.printedChars > PRINTED_KEPT_TOTAL && session.printedFrom < at) {
+    const oldest = session.printed[session.printedFrom];
+    if (oldest !== null) session.printedChars -= oldest.length;
+    session.printed[session.printedFrom] = null;
+    session.printedFrom += 1;
+  }
 }
 
 // How many of the session's commands `history` lists, the newest ones
@@ -468,6 +498,9 @@ export async function execCommand(
     const releaseSlot = await inLine(waitKey, (onWait) => sandbox.acquireSlot({ onWait }));
     session.lastActivity = Date.now();
     session.history.push(command);
+    // Beside its command from the start, so the two lists stay in step even
+    // if the run below throws
+    const printedAt = session.printed.push(null) - 1;
 
     // A shell started for one command keeps no history, so the session's is
     // handed to it first, for `history` to list
@@ -478,6 +511,8 @@ export async function execCommand(
     const script = `${past}\ncd "$(cat /tmp/.cwd)" && { ${command}; } 2>&1; echo $? > /tmp/.exit; pwd > /tmp/.cwd`;
 
     let output: string;
+    // Only what a command that ran to its end printed
+    let printed: string | null = null;
     let newCwd = session.cwd;
     let packed: Packed;
     try {
@@ -489,6 +524,7 @@ export async function execCommand(
           (EXEC_TIMEOUT + 2) * 1000,
           script + '\n',
         );
+        printed = output;
       } catch (e: unknown) {
         output = e instanceof Error ? e.message : 'Command failed';
       }
@@ -511,7 +547,7 @@ export async function execCommand(
     }
 
     session.cwd = newCwd;
-    session.lastOutput = output;
+    if (printed !== null) keepPrinted(session, printedAt, printed);
 
     const notKept = await keepFiles(session, packed);
     return notKept ? { output, cwd: newCwd, notKept } : { output, cwd: newCwd };
@@ -615,6 +651,7 @@ async function keepFiles(session: Session, packed: Packed): Promise<NotKept | un
 export interface SessionView {
   containerId: string;
   history: string[];
+  printed: (string | null)[];
   cwd: string;
   project?: string;
   projectLang?: ProjectLang;
@@ -634,6 +671,7 @@ export function getSessionView(sessionId: string, ownerKey: string): SessionView
   return {
     containerId: session.containerId,
     history: [...session.history],
+    printed: [...session.printed],
     cwd: session.cwd,
     project: session.project,
     projectLang: session.projectLang,
