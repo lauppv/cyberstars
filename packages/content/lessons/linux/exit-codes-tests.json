@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "grep",
+        "pattern": "^(?=.*\\bgrep\\s+-\\S*q)(?=.*HX-9035)(?=.*transfers\\.log)(?=.*&&)(?=.*\\|\\|)"
+      },
+      "expected": "FOUND"
+    },
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "grep",
+        "pattern": "^(?=.*\\bgrep\\s+-\\S*q)(?=.*HX-9035)(?=.*payroll\\.log)(?=.*&&)(?=.*\\|\\|)"
+      },
+      "expected": "CLEAN"
+    }
+  ]
+}

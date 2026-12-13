@@ -1,0 +1,55 @@
+{
+  "checks": [
+    {
+      "kind": "script",
+      "path": ".cache-sync/tools/watch.sh",
+      "cases": [
+        {
+          "name": "Three accounts",
+          "files": [
+            {
+              "path": "list.txt",
+              "content": "HX-9035\nHX-4471\nHX-2208\n"
+            },
+            {
+              "path": "ledger.txt",
+              "content": "2026-11-01 C10234 -> HX-9035 38.00\n2026-11-02 C10871 -> HX-4471 25.50\n2026-11-03 C10234 -> HX-9035 12.00\n2026-11-04 C10022 -> C10501 90.00\n2026-11-05 C10045 -> HX-9035 40.00\n2026-11-06 C10871 -> C10022 15.00\n"
+            }
+          ],
+          "expected": "HX-9035: 3\nHX-4471: 1\nHX-2208: 0",
+          "args": ["list.txt", "ledger.txt"]
+        },
+        {
+          "name": "Clients, not accounts",
+          "files": [
+            {
+              "path": "w.txt",
+              "content": "C10871\nC10234\n"
+            },
+            {
+              "path": "l.txt",
+              "content": "2026-11-01 C10234 -> HX-9035 38.00\n2026-11-02 C10871 -> HX-4471 25.50\n2026-11-03 C10234 -> HX-9035 12.00\n2026-11-04 C10022 -> C10501 90.00\n2026-11-05 C10045 -> HX-9035 40.00\n2026-11-06 C10871 -> C10022 15.00\n"
+            }
+          ],
+          "expected": "C10871: 2\nC10234: 2",
+          "args": ["w.txt", "l.txt"]
+        },
+        {
+          "name": "One account",
+          "files": [
+            {
+              "path": "one.txt",
+              "content": "C10022\n"
+            },
+            {
+              "path": "nov.txt",
+              "content": "2026-11-01 C10234 -> HX-9035 38.00\n2026-11-02 C10871 -> HX-4471 25.50\n2026-11-03 C10234 -> HX-9035 12.00\n2026-11-04 C10022 -> C10501 90.00\n2026-11-05 C10045 -> HX-9035 40.00\n2026-11-06 C10871 -> C10022 15.00\n"
+            }
+          ],
+          "expected": "C10022: 2",
+          "args": ["one.txt", "nov.txt"]
+        }
+      ]
+    }
+  ]
+}

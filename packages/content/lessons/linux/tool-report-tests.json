@@ -1,0 +1,50 @@
+{
+  "checks": [
+    {
+      "kind": "script",
+      "path": ".cache-sync/tools/report.sh",
+      "cases": [
+        {
+          "name": "HX-9035 in November",
+          "files": [
+            {
+              "path": "nov.log",
+              "content": "2026-11-01 C10234 -> HX-9035 38.00 EUR\n2026-11-02 C10871 -> HX-4471 25.50 EUR\n2026-11-05 C10045 -> HX-9035 40.50 EUR\n2026-11-09 C10022 -> C10501 90.00 EUR\n2026-11-12 C10777 -> HX-9035 12.00 EUR\n"
+            }
+          ],
+          "expected": "Report for HX-9035\nmoves: 3\ntotal: 90.5",
+          "args": ["nov.log", "HX-9035"]
+        },
+        {
+          "name": "HX-4471 in November",
+          "files": [
+            {
+              "path": "nov.log",
+              "content": "2026-11-01 C10234 -> HX-9035 38.00 EUR\n2026-11-02 C10871 -> HX-4471 25.50 EUR\n2026-11-05 C10045 -> HX-9035 40.50 EUR\n2026-11-09 C10022 -> C10501 90.00 EUR\n2026-11-12 C10777 -> HX-9035 12.00 EUR\n"
+            }
+          ],
+          "expected": "Report for HX-4471\nmoves: 1\ntotal: 25.5",
+          "args": ["nov.log", "HX-4471"]
+        },
+        {
+          "name": "An account with no moves",
+          "files": [
+            {
+              "path": "oct.log",
+              "content": "2026-10-03 C10111 -> HX-2208 20.00 EUR\n2026-10-04 C10112 -> C10113 5.00 EUR\n"
+            }
+          ],
+          "expected": "Report for HX-9035\nmoves: 0\ntotal: 0",
+          "args": ["oct.log", "HX-9035"]
+        },
+        {
+          "name": "A ledger that is not there",
+          "files": [],
+          "expected": "No such file: dec.log",
+          "args": ["dec.log", "HX-9035"],
+          "exit": 1
+        }
+      ]
+    }
+  ]
+}

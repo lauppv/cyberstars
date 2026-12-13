@@ -1,0 +1,51 @@
+{
+  "checks": [
+    {
+      "kind": "script",
+      "path": ".cache-sync/tools/copy-all.sh",
+      "cases": [
+        {
+          "name": "Plain names",
+          "files": [
+            {
+              "path": "in/a.txt",
+              "content": "a\n"
+            },
+            {
+              "path": "in/b.txt",
+              "content": "b\n"
+            }
+          ],
+          "expected": "copied 2 files",
+          "args": ["in", "out"]
+        },
+        {
+          "name": "Names with spaces",
+          "files": [
+            {
+              "path": "case files/bonus list.txt",
+              "content": "x\n"
+            },
+            {
+              "path": "case files/q4 report.txt",
+              "content": "y\n"
+            },
+            {
+              "path": "case files/keys.txt",
+              "content": "z\n"
+            }
+          ],
+          "expected": "copied 3 files",
+          "args": ["case files", "the copy"]
+        },
+        {
+          "name": "A folder that is not there",
+          "files": [],
+          "expected": "No such folder: missing",
+          "args": ["missing", "out"],
+          "exit": 1
+        }
+      ]
+    }
+  ]
+}

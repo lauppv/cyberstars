@@ -1,0 +1,82 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "verify.sh",
+        "pattern": "^(?=.*verify\\.sh)(?=.*out)[^|;&<>]*$"
+      },
+      "expected": "all 2 files intact"
+    },
+    {
+      "kind": "script",
+      "path": ".cache-sync/tools/verify.sh",
+      "cases": [
+        {
+          "name": "All intact",
+          "files": [
+            {
+              "path": "case/moves.txt",
+              "content": "m\n"
+            },
+            {
+              "path": "case/report.txt",
+              "content": "r\n"
+            },
+            {
+              "path": "case/keys.txt",
+              "content": "k\n"
+            },
+            {
+              "path": "case/SHA256SUMS",
+              "content": "01a60e35df88d8b49546cb3f8f4ba4f406870f9b8e1f394c9d48ab73548d748d  moves.txt\n8e54b0ca18020275e4aef1ca0eb5e197e066c065c1864817652a8a39c55402cd  report.txt\n19732980d68fbd00358a0a4d98246c960400b87e4fa2a2e155db98be2b42ed6c  keys.txt\n"
+            }
+          ],
+          "expected": "all 3 files intact",
+          "args": ["case"]
+        },
+        {
+          "name": "Two files changed",
+          "files": [
+            {
+              "path": "ev/moves.txt",
+              "content": "m\n"
+            },
+            {
+              "path": "ev/keys.txt",
+              "content": "k\n"
+            },
+            {
+              "path": "ev/report.txt",
+              "content": "R\n"
+            },
+            {
+              "path": "ev/bonus.txt",
+              "content": "B\n"
+            },
+            {
+              "path": "ev/SHA256SUMS",
+              "content": "01a60e35df88d8b49546cb3f8f4ba4f406870f9b8e1f394c9d48ab73548d748d  moves.txt\n8e54b0ca18020275e4aef1ca0eb5e197e066c065c1864817652a8a39c55402cd  report.txt\n19732980d68fbd00358a0a4d98246c960400b87e4fa2a2e155db98be2b42ed6c  keys.txt\n0263829989b6fd954f72baaf2fc64bc2e2f01d692d4de72986ea808f6e99813f  bonus.txt\n"
+            }
+          ],
+          "expected": "changed: report.txt\nchanged: bonus.txt",
+          "args": ["ev"],
+          "exit": 1
+        },
+        {
+          "name": "No checksums",
+          "files": [
+            {
+              "path": "plain/a.txt",
+              "content": "a\n"
+            }
+          ],
+          "expected": "No checksums in plain",
+          "args": ["plain"],
+          "exit": 2
+        }
+      ]
+    }
+  ]
+}
