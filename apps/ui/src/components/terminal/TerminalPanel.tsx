@@ -225,7 +225,8 @@ export function TerminalPanel({
           </div>
         ))}
 
-        {isReady && (
+        {/* As in a real shell, the next prompt comes after the command's output */}
+        {isReady && !isExecuting && (
           <form onSubmit={handleSubmitCmd} className="flex items-center">
             <span className="text-[#7EE787] shrink-0">{prompt}&nbsp;</span>
             <input
@@ -233,7 +234,6 @@ export function TerminalPanel({
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
-              disabled={isExecuting}
               data-plain
               className="flex-1 bg-transparent border-none outline-none text-[var(--text)] font-mono text-[13px] caret-[var(--accent)]"
               spellCheck={false}
@@ -241,9 +241,8 @@ export function TerminalPanel({
             />
             <button
               type="submit"
-              disabled={isExecuting}
               title={t('terminal.enterToRun')}
-              className="shrink-0 ml-2 px-2 py-0.5 rounded-[var(--radius-sm)] bg-[var(--success)] text-black font-semibold text-[11px] hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed transition cursor-pointer"
+              className="shrink-0 ml-2 px-2 py-0.5 rounded-[var(--radius-sm)] bg-[var(--success)] text-black font-semibold text-[11px] hover:brightness-110 transition cursor-pointer"
             >
               ↵
             </button>
