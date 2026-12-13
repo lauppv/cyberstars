@@ -15,6 +15,13 @@ const tools = {
 };
 vi.mock('./tutor-tools.service.js', () => tools);
 
+// Git stays closed unless a test opens it
+const closed = vi.hoisted(() => ({ git: true }));
+vi.mock('@cyberstars/shared/constants', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@cyberstars/shared/constants')>()),
+  isClosedCourse: (courseKey: string) => courseKey === 'git' && closed.git,
+}));
+
 const { askTutor, detectLanguage } = await import('./tutor.service.js');
 
 interface Chunk {
@@ -733,6 +740,31 @@ describe('askTutor', () => {
     await expect(collect(askTutor({ ...base, signal: leave.signal }))).rejects.toBe(abort);
     expect(log).not.toHaveBeenCalled();
     log.mockRestore();
+  });
+});
+
+describe('askTutor: the courses its opening words name', () => {
+  async function opening(message: string) {
+    gemini.converseStream.mockImplementation(() => text('ok'));
+    await collect(askTutor({ ...base, message }));
+    return (gemini.converseStream.mock.calls.at(-1)![0].system as string).split('\n')[0];
+  }
+
+  afterEach(() => {
+    closed.git = true;
+  });
+
+  it('names Git only once the course is open, in both languages', async () => {
+    expect(await opening('hi')).toContain('learn Python, Java, C, Linux and web development');
+    expect(await opening('salut, ce cursuri aveti')).toContain(
+      'învață Python, Java, C, Linux și dezvoltare web',
+    );
+
+    closed.git = false;
+    expect(await opening('hi')).toContain('learn Python, Java, C, Linux, Git and web development');
+    expect(await opening('salut, ce cursuri aveti')).toContain(
+      'învață Python, Java, C, Linux, Git și dezvoltare web',
+    );
   });
 });
 
