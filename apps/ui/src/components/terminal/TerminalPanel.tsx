@@ -12,6 +12,7 @@ import { TutorFace } from '../tutor/TutorFace';
 import { RepoPanel } from './git/RepoPanel';
 import { FilePanel } from './files/FilePanel';
 import type { ReadFile, SaveFile } from './files/useOpenFile';
+import { confirmLeave } from './files/leaveGuard';
 import { useResizeSplit } from '../../hooks/useResizeSplit';
 
 interface Props {
@@ -226,6 +227,8 @@ export function TerminalPanel({
                   role="menuitem"
                   onClick={() => {
                     setMenuOpen(false);
+                    // A new session: the file panel's unsaved changes go
+                    if (!confirmLeave()) return;
                     onReset();
                   }}
                   className="w-full flex items-center gap-2.5 text-left px-4 py-2.5 text-[13px] text-[var(--text)] hover:bg-[var(--surface)] transition cursor-pointer bg-transparent border-none"

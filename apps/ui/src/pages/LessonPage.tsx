@@ -50,6 +50,7 @@ import { LessonTour } from '../components/tour/LessonTour';
 import { SkipTourButton } from '../components/tour/SkipTourButton';
 import { TourNotice } from '../components/tour/TourNotice';
 import { TerminalPanel } from '../components/terminal/TerminalPanel';
+import { confirmLeave } from '../components/terminal/files/leaveGuard';
 import { MarkdownRenderer } from '../components/markdown/MarkdownRenderer';
 import { PreviewCourseContext } from '../components/web/previewCell';
 import { VisualSteps } from '../components/visual/VisualSteps';
@@ -468,7 +469,7 @@ export function LessonPage() {
     if (!nextLesson) return;
     // The tour holds a new account here until the tests pass.
     if (inTour) showTourNotice();
-    else navigate(`/lesson/${category}/${nextLesson.slug}`);
+    else if (confirmLeave()) navigate(`/lesson/${category}/${nextLesson.slug}`);
   };
   // Under a passing Run Tests: a student who just passed most likely wants to
   // move on, without going back to the lesson tab and scrolling to its end.

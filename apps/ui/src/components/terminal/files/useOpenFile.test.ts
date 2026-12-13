@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
 import type { TerminalFilesView } from '@cyberstars/shared/terminal';
 import { useOpenFile } from './useOpenFile';
+import { confirmLeave } from './leaveGuard';
 
 const read = vi.fn();
 const save = vi.fn();
@@ -292,5 +293,41 @@ describe('useOpenFile', () => {
     expect(leave()).toBe(true);
     act(() => result.current.close());
     expect(leave()).toBe(false);
+  });
+
+  it('asks before a link leads to another page with unsaved changes, and after it nothing', async () => {
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    const link = document.createElement('a');
+    link.href = '/lesson/linux/next';
+    document.body.append(link);
+    // Whether the guard stopped the click; then the test stops it, as the
+    // router would, so jsdom doesn't try to navigate
+    let stopped = false;
+    link.addEventListener('click', (e) => {
+      stopped = e.defaultPrevented;
+      e.preventDefault();
+    });
+    const click = () => {
+      link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 }));
+      return stopped;
+    };
+    const { result } = await opened();
+    expect(click()).toBe(false);
+    expect(confirm).not.toHaveBeenCalled();
+    expect(confirmLeave()).toBe(true);
+
+    act(() => result.current.edit('two\n'));
+    expect(click()).toBe(true);
+    expect(confirm).toHaveBeenCalledTimes(1);
+    expect(confirmLeave()).toBe(false);
+    confirm.mockReturnValue(true);
+    expect(click()).toBe(false);
+
+    act(() => result.current.close());
+    confirm.mockClear();
+    click();
+    expect(confirm).not.toHaveBeenCalled();
+    link.remove();
+    confirm.mockRestore();
   });
 });

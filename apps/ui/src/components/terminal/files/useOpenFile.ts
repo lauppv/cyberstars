@@ -4,6 +4,7 @@ import type {
   TerminalFileSave,
   TerminalFilesView,
 } from '@cyberstars/shared/terminal';
+import { confirmLeave, holdUnsaved, leavesPage } from './leaveGuard';
 
 // The file open in the file panel's editor (#700), kept in step with the
 // sandbox. The list that comes after every command and save gives each file's
@@ -259,13 +260,25 @@ export function useOpenFile(files: TerminalFilesView | undefined, read: ReadFile
     show(current.path, raw, notice.version);
   }, [notice, show]);
 
-  // Leaving the page with unsaved changes asks first
+  // Leaving the page with unsaved changes asks first: closing or reloading
+  // the tab, and a link to another page of the app, asked about in the
+  // capture phase so the router never sees a click the student takes back
+  const unsavedPath = dirty && opened ? opened.path : null;
   useEffect(() => {
-    if (!dirty) return;
+    if (unsavedPath === null) return;
+    holdUnsaved(unsavedPath);
     const stay = (e: BeforeUnloadEvent) => e.preventDefault();
+    const leave = (e: MouseEvent) => {
+      if (leavesPage(e) && !confirmLeave()) e.preventDefault();
+    };
     window.addEventListener('beforeunload', stay);
-    return () => window.removeEventListener('beforeunload', stay);
-  }, [dirty]);
+    document.addEventListener('click', leave, true);
+    return () => {
+      holdUnsaved(null);
+      window.removeEventListener('beforeunload', stay);
+      document.removeEventListener('click', leave, true);
+    };
+  }, [unsavedPath]);
 
   return {
     opened,
