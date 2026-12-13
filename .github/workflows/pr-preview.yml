@@ -31,13 +31,15 @@ concurrency:
 
 jobs:
   build:
-    # A fork's PR is built only once it has the label, and a label other than
-    # `preview` changes nothing
+    # A fork's PR is built only when the `preview` label goes on, never on a
+    # push: a push's payload still has the label until `unlabel` takes it off,
+    # so the label always stands for the commit a maintainer read. A label
+    # other than `preview` changes nothing.
     if: >-
       github.event_name == 'pull_request' &&
       (github.event.action != 'labeled' || github.event.label.name == 'preview') &&
       (github.event.pull_request.head.repo.full_name == github.repository ||
-       contains(github.event.pull_request.labels.*.name, 'preview'))
+       github.event.action == 'labeled')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
