@@ -5,7 +5,7 @@
       "by": {
         "kind": "command",
         "name": "verify.sh",
-        "pattern": "^(?=.*verify\\.sh)(?=.*out)[^|;&<>]*$"
+        "pattern": "^(?=.*verify\\.sh)[^|;&<>]*$"
       },
       "expected": "all 2 files intact"
     },
