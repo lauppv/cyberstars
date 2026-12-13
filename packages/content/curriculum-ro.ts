@@ -1004,6 +1004,10 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'git-rebase': 'git rebase: îți muți branch-ul',
     'rebase-conflict': 'Un conflict în timpul unui rebase',
     'cherry-pick': 'git cherry-pick: iei un singur commit',
+    'git-reflog': 'git reflog: găsești un commit pierdut',
+    'git-blame': 'git blame: cine a scris rândul ăsta?',
+    'git-bisect': 'git bisect: găsești commitul care a stricat totul',
+    'recap-rescue': 'Recapitulare: weekendul pierdut',
   },
 };
 

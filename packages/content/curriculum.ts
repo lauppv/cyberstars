@@ -4512,6 +4512,34 @@ export const lessons = [
     sortOrder: 48,
     hasCodeFile: false,
   },
+  {
+    courseKey: 'git',
+    slug: 'git-reflog',
+    title: 'git reflog: Find a Lost Commit',
+    sortOrder: 49,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'git-blame',
+    title: 'git blame: Who Wrote This Line?',
+    sortOrder: 50,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'git-bisect',
+    title: 'git bisect: Find the Commit That Broke It',
+    sortOrder: 51,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'recap-rescue',
+    title: 'Recap: The Lost Weekend',
+    sortOrder: 52,
+    hasCodeFile: false,
+  },
 ];
 
 // A long course split into parts, by course key: each part's name and the
@@ -5108,6 +5136,10 @@ export const courseParts: Record<string, { key: string; title: string; lessons: 
         'git-rebase',
         'rebase-conflict',
         'cherry-pick',
+        'git-reflog',
+        'git-blame',
+        'git-bisect',
+        'recap-rescue',
       ],
     },
   ],

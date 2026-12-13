@@ -1,0 +1,26 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "git bisect",
+        "pattern": "\\bgit\\s+bisect\\b"
+      },
+      "expected": "0624d814e190f99d7edf9a76e60e41feb11fb0a7 is the first bad commit",
+      "match": "contains",
+      "label": "git bisect found the commit that broke the title"
+    },
+    {
+      "kind": "path_absent",
+      "path": "cyberstars/.git/BISECT_START",
+      "label": "The bisect is over"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars symbolic-ref --short HEAD",
+      "expected": "main",
+      "label": "You are back on main"
+    }
+  ]
+}

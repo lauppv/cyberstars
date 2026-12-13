@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -3 --format=%s profile-page",
+      "expected": "Style the profile page\nAdd the profile page\nAdd a footer",
+      "label": "profile-page is back with both commits"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%an profile-page",
+      "expected": "You",
+      "label": "They are your commits"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git reflog",
+      "pattern": "\\bgit\\s+(reflog|log\\b.*\\s(-g|--walk-reflogs)\\b)"
+    }
+  ]
+}
