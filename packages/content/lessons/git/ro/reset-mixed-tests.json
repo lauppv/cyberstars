@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short HEAD~1",
+      "expected": "5314f7f",
+      "label": "Un commit nou stă peste ultimul commit al echipei"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
+      "expected": "style.css",
+      "label": "Conține doar style.css"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p HEAD:style.css | grep -c 'nav a'",
+      "expected": "1",
+      "label": "Are tot stilul meniului"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --name-only HEAD",
+      "expected": "index.html",
+      "label": "index.html are încă meniul, fără commit"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --cached --name-only HEAD | wc -l",
+      "expected": "0",
+      "label": "Nimic nu e în staging"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git reset",
+      "pattern": "\\bgit\\s+reset\\b"
+    }
+  ]
+}

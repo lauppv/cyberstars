@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars ls-files config.local",
+      "expected": "",
+      "label": "config.local nu mai e în proiect"
+    },
+    {
+      "kind": "file_exists",
+      "path": "cyberstars/config.local",
+      "label": "config.local e tot în folderul tău"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars check-ignore -q config.local && echo yes",
+      "expected": "yes",
+      "label": "Git ignoră config.local"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars ls-tree --name-only HEAD .gitignore",
+      "expected": ".gitignore",
+      "label": "Ai făcut commit la .gitignore"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git rm --cached",
+      "pattern": "\\bgit\\s+rm\\b.*--cached\\b"
+    }
+  ]
+}

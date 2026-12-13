@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -2 --format=%s main",
+      "expected": "Add the daily quiz\nAdd the loops lesson",
+      "label": "Add the daily quiz stă pe commit-ul Sofiei"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r main",
+      "expected": "quiz/index.html\nquiz/quiz.js",
+      "label": "Conține pagina quiz-ului și scriptul ei"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p main:quiz/quiz.js | grep -c console.log",
+      "expected": "0",
+      "label": "Scriptul e versiunea finală de pe branch"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-list --merges --count main",
+      "expected": "0",
+      "label": "Nu s-a făcut niciun commit de merge"
+    }
+  ]
+}

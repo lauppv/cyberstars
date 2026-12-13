@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short HEAD",
+      "expected": "5314f7f",
+      "label": "main e din nou pe Add a footer"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --name-only HEAD",
+      "expected": "",
+      "label": "Nu a rămas nicio schimbare în fișiere"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git reset",
+      "pattern": "\\bgit\\s+reset\\b"
+    }
+  ]
+}

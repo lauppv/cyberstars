@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars symbolic-ref --short HEAD",
+      "expected": "new-footer",
+      "label": "Ești pe new-footer"
+    },
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "cat",
+        "pattern": "\\b(cat|head|tail|grep)\\b"
+      },
+      "expected": "<footer>Made by the CyberStars team | <a href=\"about.html\">About</a> | <a href=\"contact.html\">Contact</a></footer>",
+      "match": "contains",
+      "label": "Ai citit footer-ul lui Diego"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git switch",
+      "pattern": "\\bgit\\s+(switch|checkout)\\b"
+    }
+  ]
+}

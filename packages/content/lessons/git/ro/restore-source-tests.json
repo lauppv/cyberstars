@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p HEAD:leaderboard.txt",
+      "expected": "1. ada 1200\n2. linus 1150\n3. grace 990",
+      "label": "Clasamentul din cel mai nou commit al tău e cum era înainte de schimbarea lui Diego"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%an",
+      "expected": "You",
+      "label": "Ai făcut un commit nou"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p HEAD:style.css | grep -c footer",
+      "expected": "1",
+      "label": "Stilul Camillei pentru footer e tot acolo"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git restore",
+      "pattern": "\\bgit\\s+(restore|checkout)\\b"
+    }
+  ]
+}

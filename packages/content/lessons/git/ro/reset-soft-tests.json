@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -3 --format=%s",
+      "expected": "Fix the footer\nAdd the contact page\nAdd a footer",
+      "label": "Cele două commit-uri ale tale stau peste ultimul commit al echipei, în ordine"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD~1",
+      "expected": "contact.html",
+      "label": "Primul conține doar pagina de contact"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
+      "expected": "index.html",
+      "label": "Al doilea conține doar reparația din footer"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git reset",
+      "pattern": "\\bgit\\s+reset\\b"
+    }
+  ]
+}
