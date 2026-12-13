@@ -54,8 +54,10 @@ const {
   destroySession,
   getSessionView,
   activeCount,
+  readSessionFile,
+  saveSessionFile,
 } = await import('./terminal-session.service.js');
-const { MAX_KEPT_FILES_BYTES } = await import('@cyberstars/shared/terminal');
+const { MAX_KEPT_FILES_BYTES, FILE_PANEL_LIMITS } = await import('@cyberstars/shared/terminal');
 
 function dockerAvailable(): boolean {
   try {
@@ -527,6 +529,309 @@ describe('a Git lesson’s repository', () => {
   });
 });
 
+describe('the file panel', () => {
+  const panelSetup = {
+    cwd: '/home/student',
+    dirs: ['app'],
+    files: [
+      { path: 'notes.txt', content: 'one\n' },
+      { path: '.gitignore', content: '*.log\n' },
+      { path: 'app/main.py', content: 'print(1)\n' },
+    ],
+    filePanel: true,
+  };
+
+  function withSetup(setup: object) {
+    mockExistsSync.mockReturnValue(true);
+    mockReadFileSync.mockReturnValue(JSON.stringify(setup));
+  }
+
+  async function start(setup: object = panelSetup, course = 'linux') {
+    withSetup(setup);
+    const info = await createSession(course, 'test', 'user:1');
+    sessionsToClean.push(info.sessionId);
+    return info;
+  }
+
+  function entries(view: unknown) {
+    const files = view as {
+      kind: string;
+      entries: { path: string; kind: string; version: string }[];
+    };
+    expect(files.kind).toBe('files');
+    return files.entries;
+  }
+
+  function versionOf(view: unknown, path: string) {
+    return entries(view).find((e) => e.path === path)?.version;
+  }
+
+  itDocker(
+    'lists the home folder as the session starts, hidden files too, never .git',
+    async () => {
+      const info = await start({
+        ...panelSetup,
+        commands: ['git init -q', 'git init -q app'],
+      });
+      const listed = entries(info.files).map((e) => `${e.kind} ${e.path}`);
+      expect(listed.sort()).toEqual([
+        'file .gitignore',
+        'file app/main.py',
+        'file notes.txt',
+        'folder app',
+      ]);
+    },
+  );
+
+  itDocker('follows what the terminal does', async () => {
+    const { sessionId, files } = await start();
+    const before = versionOf(files, 'notes.txt');
+    const result = await execCommand(
+      sessionId,
+      'echo more >> notes.txt && rm app/main.py && ln -s notes.txt link',
+      'user:1',
+    );
+    const after = entries(result.files);
+    expect(after.find((e) => e.path === 'notes.txt')?.version).not.toBe(before);
+    expect(after.some((e) => e.path === 'app/main.py')).toBe(false);
+    expect(after.find((e) => e.path === 'link')?.kind).toBe('link');
+  });
+
+  itDocker('is off, and refused, without the setting', async () => {
+    const info = await start({ ...panelSetup, filePanel: undefined });
+    expect(info.files).toBeUndefined();
+    expect((await execCommand(info.sessionId, 'ls', 'user:1')).files).toBeUndefined();
+    await expect(readSessionFile(info.sessionId, 'user:1', 'notes.txt')).rejects.toMatchObject({
+      statusCode: 403,
+    });
+    await expect(
+      saveSessionFile(info.sessionId, 'user:1', 'notes.txt', 'x', null),
+    ).rejects.toMatchObject({ statusCode: 403 });
+  });
+
+  itDocker('belongs to the session’s owner alone', async () => {
+    const { sessionId } = await start();
+    await expect(readSessionFile(sessionId, 'user:2', 'notes.txt')).rejects.toMatchObject({
+      statusCode: 404,
+      message: 'Session not found',
+    });
+    await expect(
+      saveSessionFile(sessionId, 'user:2', 'notes.txt', 'x', null),
+    ).rejects.toMatchObject({ statusCode: 404 });
+  });
+
+  itDocker('opens a text file with its version', async () => {
+    const { sessionId, files } = await start();
+    expect(await readSessionFile(sessionId, 'user:1', 'notes.txt')).toEqual({
+      kind: 'text',
+      content: 'one\n',
+      version: versionOf(files, 'notes.txt'),
+    });
+  });
+
+  itDocker('says why a file can’t be opened', async () => {
+    const { sessionId } = await start();
+    await execCommand(
+      sessionId,
+      `head -c ${FILE_PANEL_LIMITS.fileBytes + 1} /dev/zero | tr '\\0' a > big.txt && ` +
+        `printf 'a\\0b' > nul.bin && printf '\\xff\\xfe' > latin.txt && ln -s /etc/passwd pw && ` +
+        `ln -s app away && echo s > secret && chmod 000 secret && mkfifo pipe`,
+      'user:1',
+    );
+    const read = (path: string) => readSessionFile(sessionId, 'user:1', path);
+    expect(await read('big.txt')).toEqual({ kind: 'tooBig' });
+    expect(await read('nul.bin')).toEqual({ kind: 'binary' });
+    expect(await read('latin.txt')).toEqual({ kind: 'binary' });
+    expect(await read('missing.txt')).toEqual({ kind: 'gone' });
+    for (const path of [
+      'app',
+      'pw',
+      'away/main.py',
+      'secret',
+      'pipe',
+      '../etc/passwd',
+      '/etc/passwd',
+    ]) {
+      expect(await read(path)).toEqual({ kind: 'cannotOpen' });
+    }
+  });
+
+  itDocker('keeps a byte order mark and Windows line ends as they are', async () => {
+    const { sessionId } = await start();
+    await execCommand(sessionId, "printf '\\xef\\xbb\\xbfa\\r\\nb\\r\\n' > win.txt", 'user:1');
+    const read = await readSessionFile(sessionId, 'user:1', 'win.txt');
+    expect(read).toMatchObject({ kind: 'text', content: '﻿a\r\nb\r\n' });
+  });
+
+  itDocker(
+    'saves into the sandbox, where the next command sees it, and isn’t a command',
+    async () => {
+      const { sessionId, files } = await start();
+      const script = 'for i in 1 2 3; do\n  echo "line $i"\ndone\necho "$1"\necho done\n';
+      await execCommand(sessionId, 'touch run.sh', 'user:1');
+      const { files: listed } = await execCommand(sessionId, 'ls', 'user:1');
+      const saved = await saveSessionFile(
+        sessionId,
+        'user:1',
+        'run.sh',
+        script,
+        versionOf(listed, 'run.sh')!,
+      );
+      expect(saved).toMatchObject({ saved: true });
+      if (!saved.saved) return;
+      expect(versionOf(saved.files, 'run.sh')).toBe(saved.version);
+      expect(saved.version).not.toBe(versionOf(files, 'run.sh'));
+
+      const ran = await execCommand(sessionId, 'bash run.sh hi', 'user:1');
+      expect(ran.output).toBe('line 1\nline 2\nline 3\nhi\ndone');
+      expect(getSessionView(sessionId, 'user:1')?.history).toEqual([
+        'touch run.sh',
+        'ls',
+        'bash run.sh hi',
+      ]);
+    },
+  );
+
+  // The home folder is mounted noexec, so a script runs with `bash go.sh`
+  itDocker('keeps the file’s mode', async () => {
+    const { sessionId } = await start();
+    const { files } = await execCommand(
+      sessionId,
+      "printf 'echo a\\n' > go.sh && chmod 755 go.sh",
+      'user:1',
+    );
+    await saveSessionFile(sessionId, 'user:1', 'go.sh', 'echo b\n', versionOf(files, 'go.sh')!);
+    const ran = await execCommand(sessionId, 'bash go.sh && stat -c %a go.sh', 'user:1');
+    expect(ran.output).toBe('b\n755');
+  });
+
+  itDocker('won’t write over a file a command changed or removed since it opened', async () => {
+    const { sessionId, files } = await start();
+    const opened = versionOf(files, 'notes.txt')!;
+    await execCommand(sessionId, 'echo two >> notes.txt', 'user:1');
+    expect(await saveSessionFile(sessionId, 'user:1', 'notes.txt', 'mine\n', opened)).toEqual({
+      saved: false,
+      reason: 'changed',
+    });
+    const { output } = await execCommand(sessionId, 'cat notes.txt', 'user:1');
+    expect(output).toBe('one\ntwo');
+
+    const { files: now } = await execCommand(sessionId, 'rm notes.txt', 'user:1');
+    expect(versionOf(now, 'notes.txt')).toBeUndefined();
+    expect(await saveSessionFile(sessionId, 'user:1', 'notes.txt', 'mine\n', opened)).toEqual({
+      saved: false,
+      reason: 'changed',
+    });
+    // The student chose to write it again
+    expect(await saveSessionFile(sessionId, 'user:1', 'notes.txt', 'mine\n', null)).toMatchObject({
+      saved: true,
+    });
+    expect((await execCommand(sessionId, 'cat notes.txt', 'user:1')).output).toBe('mine');
+  });
+
+  itDocker('says why a file wasn’t saved', async () => {
+    const { sessionId, files } = await start();
+    const { files: now } = await execCommand(
+      sessionId,
+      'chmod 444 notes.txt && mkdir gone && touch gone/a && ln -s app away',
+      'user:1',
+    );
+    const save = (path: string, expected: string | null, content = 'x\n') =>
+      saveSessionFile(sessionId, 'user:1', path, content, expected);
+    expect(await save('notes.txt', versionOf(now, 'notes.txt')!)).toEqual({
+      saved: false,
+      reason: 'readOnly',
+    });
+    expect(await save('app', versionOf(files, 'app')!)).toEqual({
+      saved: false,
+      reason: 'cannotOpen',
+    });
+    expect(await save('away/new.txt', null)).toEqual({ saved: false, reason: 'cannotOpen' });
+    expect(await save('../tmp/x', null)).toEqual({ saved: false, reason: 'cannotOpen' });
+    expect(await save('big.txt', null, 'a'.repeat(FILE_PANEL_LIMITS.fileBytes + 1))).toEqual({
+      saved: false,
+      reason: 'tooBig',
+    });
+    await execCommand(sessionId, 'rm -r gone', 'user:1');
+    expect(await save('gone/a', null)).toEqual({ saved: false, reason: 'gone' });
+    // Nothing of it ran as a command
+    expect(getSessionView(sessionId, 'user:1')?.history).toHaveLength(2);
+  });
+
+  itDocker('says when the home folder has no room for the file, and leaves it whole', async () => {
+    const { sessionId, files } = await start();
+    await execCommand(sessionId, 'head -c 20M /dev/zero > fill 2>/dev/null; true', 'user:1');
+    const result = await saveSessionFile(
+      sessionId,
+      'user:1',
+      'notes.txt',
+      'a'.repeat(90_000),
+      versionOf(files, 'notes.txt')!,
+    );
+    expect(result).toEqual({ saved: false, reason: 'full' });
+    expect((await execCommand(sessionId, 'cat notes.txt', 'user:1')).output).toBe('one');
+  });
+
+  itDocker('isn’t done while a command runs', async () => {
+    const { sessionId, files } = await start();
+    const running = execCommand(sessionId, 'sleep 1', 'user:1');
+    await new Promise((r) => setTimeout(r, 100));
+    await expect(readSessionFile(sessionId, 'user:1', 'notes.txt')).rejects.toMatchObject({
+      statusCode: 409,
+    });
+    await expect(
+      saveSessionFile(sessionId, 'user:1', 'notes.txt', 'x', versionOf(files, 'notes.txt')!),
+    ).rejects.toMatchObject({ statusCode: 409 });
+    await running;
+  });
+
+  itDocker('lets a merge conflict be fixed in the editor', async () => {
+    const info = await start(
+      {
+        cwd: '/home/student/app',
+        dirs: ['app'],
+        files: [{ path: 'app/plan.txt', content: 'start\n' }],
+        commands: [
+          'git init -q',
+          'git add plan.txt && git commit -qm "Plan"',
+          'git switch -qc idea && echo idea >> plan.txt && git commit -qam "Idea"',
+          'git switch -q main && echo main >> plan.txt && git commit -qam "Main"',
+        ],
+        filePanel: true,
+      },
+      'git',
+    );
+    const merged = await execCommand(
+      info.sessionId,
+      'git -c user.name=S -c user.email=s@x merge idea',
+      'user:1',
+    );
+    expect(merged.output).toContain('CONFLICT');
+    expect(merged.repo).toMatchObject({ changed: [{ path: 'plan.txt', change: 'conflict' }] });
+
+    const opened = await readSessionFile(info.sessionId, 'user:1', 'app/plan.txt');
+    expect(opened).toMatchObject({ kind: 'text' });
+    if (opened.kind !== 'text') return;
+    expect(opened.content).toContain('<<<<<<< HEAD');
+    const saved = await saveSessionFile(
+      info.sessionId,
+      'user:1',
+      'app/plan.txt',
+      'start\nmain\nidea\n',
+      opened.version,
+    );
+    // The repository's picture comes with the save, as with a command
+    expect(saved).toMatchObject({ saved: true, repo: { kind: 'repo' } });
+
+    const done = await execCommand(
+      info.sessionId,
+      'git add plan.txt && git -c user.name=S -c user.email=s@x commit -qm "Both" && git log --format=%p -1 | wc -w && cat plan.txt',
+      'user:1',
+    );
+    expect(done.output).toBe('2\nstart\nmain\nidea');
+  });
+});
+
 describe('destroySession', () => {
   itDocker('removes the session', async () => {
     mockExistsSync.mockReturnValue(false);
@@ -611,6 +916,52 @@ describe('a signed-in student’s Linux project', () => {
       'mkdir x && echo hi > x/note && cd x',
       'cat note ../docs/a.txt',
     ]);
+  });
+
+  itDocker('keeps a file saved in the editor, as after a command', async () => {
+    mockExistsSync.mockReturnValue(true);
+    mockReadFileSync.mockReturnValue(JSON.stringify({ ...JSON.parse(setupFile), filePanel: true }));
+    mockRepo.findTerminal.mockResolvedValue(null);
+    mockRepo.saveTerminal.mockResolvedValue(undefined);
+    const first = await start('user:7', { userId: 7 });
+    const opened = await readSessionFile(first.sessionId, 'user:7', 'docs/a.txt');
+    if (opened.kind !== 'text') throw new Error(opened.kind);
+    const saved = await saveSessionFile(
+      first.sessionId,
+      'user:7',
+      'docs/a.txt',
+      'edited\n',
+      opened.version,
+    );
+    expect(saved).toMatchObject({ saved: true });
+    expect(saved).not.toHaveProperty('notKept');
+    const kept = mockRepo.saveTerminal.mock.lastCall![3];
+    // A save isn't one of the commands the project's checks read
+    expect(kept.history).toEqual([]);
+
+    mockRepo.findTerminal.mockResolvedValue(kept);
+    const again = await start('user:7', { userId: 7 });
+    const { output } = await execCommand(again.sessionId, 'cat docs/a.txt', 'user:7');
+    expect(output).toBe('edited');
+  });
+
+  itDocker('says when an older session’s save can’t be kept', async () => {
+    mockExistsSync.mockReturnValue(true);
+    mockReadFileSync.mockReturnValue(JSON.stringify({ ...JSON.parse(setupFile), filePanel: true }));
+    mockRepo.findTerminal.mockResolvedValue(null);
+    mockRepo.saveTerminal.mockResolvedValue(undefined);
+    const older = await start('user:7', { userId: 7 });
+    await start('user:7', { userId: 7 });
+    const opened = await readSessionFile(older.sessionId, 'user:7', 'docs/a.txt');
+    if (opened.kind !== 'text') throw new Error(opened.kind);
+    const saved = await saveSessionFile(
+      older.sessionId,
+      'user:7',
+      'docs/a.txt',
+      'x',
+      opened.version,
+    );
+    expect(saved).toMatchObject({ saved: true, notKept: 'elsewhere' });
   });
 
   itDocker('starts in the project’s folder when the kept one is gone', async () => {

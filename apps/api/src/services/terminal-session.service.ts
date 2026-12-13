@@ -6,6 +6,9 @@ import {
   type TerminalSetup,
   type TerminalSessionInfo,
   type TerminalExecResult,
+  type TerminalFileRead,
+  type TerminalFileSave,
+  type TerminalFilesView,
   type GitRepoView,
 } from '@cyberstars/shared/terminal';
 import { GIT_COURSE_KEY } from '@cyberstars/shared/constants';
@@ -19,6 +22,7 @@ import { addGuestSandboxSource, makeRoomForGuest } from './guest-sandboxes.js';
 import { dockerExec, killLeftovers, SANDBOX_KEEPALIVE } from '@cyberstars-framework/sandbox/docker';
 import { sandbox, SANDBOX_LABEL } from './sandbox.js';
 import { readGitState } from './git-state.js';
+import { listFiles, readFile, writeFile } from './terminal-files.js';
 import * as projectsRepo from '../repositories/projects.repository.js';
 
 const IMAGE = 'cyberstars-linux-sandbox';
@@ -71,6 +75,8 @@ interface Session {
   keepClaim?: object;
   // A Git lesson's: every answer carries the repository's picture
   git?: boolean;
+  // One with a file panel: every answer carries the home folder's files
+  filePanel?: boolean;
 }
 
 const sessions = new Map<string, Session>();
@@ -269,6 +275,7 @@ async function startSession(
 ): Promise<TerminalSessionInfo> {
   let cwd = kept?.cwd ?? setup?.cwd ?? '/home/student';
   let repo: GitRepoView | undefined;
+  let files: TerminalFilesView | undefined;
 
   const owned = [...sessions].filter(([, s]) => s.ownerKey === ownerKey);
   if (owned.length >= MAX_SESSIONS_PER_OWNER) void destroySession(owned[0][0]);
@@ -296,6 +303,7 @@ async function startSession(
     keeperId,
     keepClaim,
     git,
+    filePanel: setup?.filePanel === true,
   };
   sessions.set(sessionId, session);
   executing.add(sessionId);
@@ -365,6 +373,7 @@ async function startSession(
 
     await dockerExec(['exec', '-i', containerId, 'bash', '-c', 'cat > /tmp/.cwd'], 10_000, cwd);
     if (git) repo = await readRepo(session, cwd);
+    if (session.filePanel) files = await listFiles(containerId);
   } catch (err) {
     void destroySession(sessionId);
     throw err;
@@ -374,7 +383,7 @@ async function startSession(
 
   startGC();
 
-  return { sessionId, cwd, intro: setup?.intro, ...(repo && { repo }) };
+  return { sessionId, cwd, intro: setup?.intro, ...(repo && { repo }), ...(files && { files }) };
 }
 
 function keepPrinted(session: Session, at: number, output: string): void {
@@ -554,6 +563,7 @@ export async function execCommand(
     let newCwd = session.cwd;
     let packed: Packed;
     let repo: GitRepoView | undefined;
+    let files: TerminalFilesView | undefined;
     try {
       try {
         // The script goes in on stdin, not as an argument, so ps shows the
@@ -582,6 +592,8 @@ export async function execCommand(
       // So is the read of a Git lesson's repository, in the folder the
       // command left the student in
       if (session.git) repo = await readRepo(session, newCwd);
+      // And the list of the files beside it
+      if (session.filePanel) files = await listFiles(session.containerId);
     } finally {
       releaseSlot();
     }
@@ -590,7 +602,93 @@ export async function execCommand(
     if (printed !== null) keepPrinted(session, printedAt, printed);
 
     const notKept = await keepFiles(session, packed);
-    return { output, cwd: newCwd, ...(notKept && { notKept }), ...(repo && { repo }) };
+    return {
+      output,
+      cwd: newCwd,
+      ...(notKept && { notKept }),
+      ...(repo && { repo }),
+      ...(files && { files }),
+    };
+  } finally {
+    executing.delete(sessionId);
+  }
+}
+
+// The file panel's session: the owner's own, with the panel on, and no
+// command, read or save running in it. A read and a save hold the session as
+// a command does: they run as the student, and the cleanup at a command's end
+// stops everything of the student's.
+function panelSession(sessionId: string, ownerKey: string): Session {
+  const session = sessions.get(sessionId);
+  // Someone else's session is "not found", as for a command
+  if (!session || session.ownerKey !== ownerKey) throw new AppError(404, 'Session not found');
+  if (!session.filePanel) throw new AppError(403, 'This terminal has no file panel');
+  if (executing.has(sessionId)) {
+    throw new AppError(409, 'A command is already running in this session');
+  }
+  return session;
+}
+
+// Opens a file of the home folder for the editor
+export async function readSessionFile(
+  sessionId: string,
+  ownerKey: string,
+  path: string,
+): Promise<TerminalFileRead> {
+  const session = panelSession(sessionId, ownerKey);
+  executing.add(sessionId);
+  try {
+    const releaseSlot = await sandbox.acquireSlot();
+    session.lastActivity = Date.now();
+    try {
+      return await readFile(session.containerId, path);
+    } finally {
+      releaseSlot();
+    }
+  } finally {
+    executing.delete(sessionId);
+  }
+}
+
+// Writes the editor's text into a file of the home folder. It isn't a
+// command: the session's history and the judge's command rules never see it,
+// while its checks on the files do. After it, as after a command, a project
+// keeps its files and the answer carries the files and the repository.
+// `expected` is the version the editor started from, null for a file that was
+// removed and is written again.
+export async function saveSessionFile(
+  sessionId: string,
+  ownerKey: string,
+  path: string,
+  content: string,
+  expected: string | null,
+): Promise<TerminalFileSave> {
+  const session = panelSession(sessionId, ownerKey);
+  executing.add(sessionId);
+  try {
+    const releaseSlot = await sandbox.acquireSlot();
+    session.lastActivity = Date.now();
+    let written: Awaited<ReturnType<typeof writeFile>>;
+    let packed: Packed = null;
+    let files: TerminalFilesView;
+    let repo: GitRepoView | undefined;
+    try {
+      written = await writeFile(session.containerId, path, content, expected);
+      if (!written.saved) return written;
+      packed = await packFiles(session);
+      files = await listFiles(session.containerId);
+      if (session.git) repo = await readRepo(session, session.cwd);
+    } finally {
+      releaseSlot();
+    }
+    const notKept = await keepFiles(session, packed);
+    return {
+      saved: true,
+      version: written.version,
+      files,
+      ...(repo && { repo }),
+      ...(notKept && { notKept }),
+    };
   } finally {
     executing.delete(sessionId);
   }
