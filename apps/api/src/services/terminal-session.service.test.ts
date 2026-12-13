@@ -320,6 +320,36 @@ describe('execCommand', () => {
     );
 
     itDocker(
+      'keeps the state when the shell ends early, and says exit for an exit',
+      async () => {
+        const run = await session();
+        expect(await run('x=1; echo before; exit')).toBe('before\nexit');
+        expect(await run('echo "$? $x"; pwd')).toBe('0 1\n/home/student');
+        expect(await run('cd /etc; y=2; exit 3')).toBe('exit');
+        expect(await run('echo "$? $y"; pwd')).toBe('3 2\n/etc');
+        await run('quit() { z=3; exit 4; }');
+        expect(await run('quit')).toBe('exit');
+        expect(await run('echo "$? $z"')).toBe('4 3');
+        // A fatal error says only what it is
+        expect(await run('readonly r=1; r=2; echo never')).toMatch(
+          /^bash: line \d+: r: readonly variable$/,
+        );
+        expect(await run('echo "$? $r"')).toBe('1 1');
+        expect(await run('set -e; w=5; false; echo never')).toBe('');
+        expect(await run('echo "$? $w"')).toBe('1 5');
+        // A subshell's exit is the student's own
+        expect(await run('(exit 2); echo "$?"; v=$(exit 4); echo "$?"')).toBe('2\n4');
+        // A trap of the student's own isn't run at a command's normal end...
+        expect(await run("trap 'echo bye' EXIT; v=6")).toBe('');
+        expect(await run('echo "$v"')).toBe('6');
+        // ...and replaces ours when the command ends early
+        expect(await run("trap 'echo bye' EXIT; u=7; exit")).toBe('bye');
+        expect(await run('echo "[$u] $v"')).toBe('[] 6');
+      },
+      60_000,
+    );
+
+    itDocker(
       'leaves the state as it was when it grows past its limit',
       async () => {
         const run = await session();

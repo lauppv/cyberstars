@@ -470,8 +470,16 @@ const BASH_OWN = [
 // command, so a closing `&`, `\` or `#` comment stays the student's. Their
 // own aliases and functions apply on that line too, so ours go by `\builtin`
 // and the programs by their path; `>|` writes over noclobber, and what comes
-// after runs with errors and xtrace sent nowhere. A command that ends the
-// shell (`exit`, `set -e`) leaves the state as it was.
+// after runs with errors and xtrace sent nowhere.
+//
+// A command that ends the shell early (`exit`, a fatal error such as setting
+// a read-only variable, `set -e`) leaves through the EXIT trap, which keeps
+// the state and `$?` all the same and ends the script as a success, so the
+// student gets what was printed. Nothing closes: `exit` only prints `exit`,
+// as bash does as it leaves. Subshells don't run the trap, and the normal
+// end takes it away first; a `trap ... EXIT` of the student's own replaces it
+// for that command. A command stopped at the time limit runs it too, but
+// `timeout` still fails the run.
 //
 // The aliases come last in the state: a function's body is read again when
 // the state is, and the ones it was written before mustn't change it. The
@@ -493,14 +501,20 @@ function commandScript(command: string, history: string[]): string {
       `else /usr/bin/rm -f ${SHELL_STATE}.new; (( __cyberstars_size > ${SHELL_STATE_MAX} )) && ` +
       `\\builtin echo ${shellQuote(`bash: variables, aliases and functions over ${SHELL_STATE_MAX / 1024} KB in all, so what this command changed in them is not kept`)}; fi`,
   ].join('; ');
+  const keep = `\\builtin pwd >| /tmp/.cwd; ( ${write} )`;
+  const early =
+    '{ \\builtin echo $? >| /tmp/.exit; ' +
+    'if [[ $BASH_COMMAND == exit || $BASH_COMMAND == "exit "* ]]; then \\builtin echo exit; fi; ' +
+    `${keep}; } 2>/dev/null; \\builtin exit 0`;
   return [
     'shopt -s expand_aliases',
     ...past,
     'cd -- "$(< /tmp/.cwd)" || { echo 1 >| /tmp/.exit; pwd >| /tmp/.cwd; exit 0; }',
     `source ${SHELL_STATE} </dev/null >/dev/null 2>&1`,
+    `\\builtin trap ${shellQuote(early)} EXIT`,
     `(\\builtin exit $(< /tmp/.exit)) 2>/dev/null; { ${command}`,
     '',
-    `} 2>&1; { \\builtin echo $? >| /tmp/.exit; \\builtin pwd >| /tmp/.cwd; ( ${write} ); } 2>/dev/null`,
+    `} 2>&1; { \\builtin echo $? >| /tmp/.exit; \\builtin trap - EXIT; ${keep}; } 2>/dev/null`,
   ].join('\n');
 }
 
