@@ -11,7 +11,7 @@ import {
   type CSSProperties,
 } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Eye, LayoutPanelLeft, PanelLeft, RotateCcw, Save, Share2 } from 'lucide-react';
+import { Eye, LayoutPanelLeft, RotateCcw, Save, Share2 } from 'lucide-react';
 import { Link, useParams, useNavigate } from 'react-router';
 import { useLesson } from '../hooks/useLesson';
 import { useCodeSave } from '../hooks/useCodeSave';
@@ -26,6 +26,7 @@ import { useGuestSignupPrompt } from '../context/GuestSignupPromptContext';
 import { useTutor, type TutorLessonStage } from '../context/TutorContext';
 import { xpForLesson } from '@cyberstars/shared/constants';
 import { Topbar } from '../components/layout/Topbar';
+import { DevModeNav } from '../components/layout/DevModeNav';
 import { useFloatingSidebar, useSidebar } from '../components/layout/AppShell';
 import { LessonHeading } from '../components/ui/LessonHeading';
 import type { Difficulty } from '../constants/difficulty';
@@ -708,22 +709,7 @@ export function LessonPage() {
 
   // Dev mode's sidebar button, first on the left, before the lesson's tabs
   const sidebarButton =
-    devMode && sidebar && !inTour ? (
-      <button
-        type="button"
-        data-track="dev-mode-sidebar"
-        onClick={() => {
-          setMenuOpen(false);
-          sidebar.toggle();
-        }}
-        aria-label={t(sidebar.state === 'open' ? 'sidebar.hide' : 'sidebar.show')}
-        aria-expanded={sidebar.state === 'open'}
-        title={t(sidebar.state === 'open' ? 'sidebar.hide' : 'sidebar.show')}
-        className="w-8 h-8 shrink-0 flex items-center justify-center rounded-[var(--radius-sm)] text-[var(--text2)] hover:text-[var(--text)] hover:bg-[var(--surface)] transition cursor-pointer bg-transparent border border-[var(--border)]"
-      >
-        <PanelLeft size={14} aria-hidden="true" />
-      </button>
-    ) : null;
+    devMode && sidebar && !inTour ? <DevModeNav onOpen={() => setMenuOpen(false)} /> : null;
   // A web lesson puts it in its own bar
   const lessonBarButton = isWeb ? null : sidebarButton;
 
