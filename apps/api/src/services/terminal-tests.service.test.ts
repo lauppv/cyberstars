@@ -108,16 +108,41 @@ beforeEach(() => {
 describe('loadTerminalTestsSpec', () => {
   it('loads the English spec for a lesson that has tests', () => {
     const spec = loadTerminalTestsSpec('linux', 'cd');
-    expect(spec?.checks).toEqual([{ kind: 'cwd_is', path: 'tools/scripts' }]);
-    expect(spec?.requires).toEqual([
-      { kind: 'command', name: 'cd' },
-      { kind: 'command', name: 'ls' },
-    ]);
+    expect(spec?.checks).toEqual([{ kind: 'cwd_is', path: '/home/student/halvenor/ops/tools' }]);
+    expect(spec?.requires).toEqual([{ kind: 'command', name: 'cd' }]);
   });
 
-  it('prefers the ro/ spec when lang is ro and the file exists', () => {
-    const spec = loadTerminalTestsSpec('linux', 'cd', 'ro');
-    expect(spec?.checks).toEqual([{ kind: 'cwd_is', path: 'unelte/scripturi' }]);
+  // The Linux lessons keep one spec for both languages (their server's files
+  // are English in RO too), so a lesson with an ro/ spec is a fixture
+  describe('a lesson with an ro/ spec (via a temporary fixture)', () => {
+    const slug = 'zz-ro-fixture';
+    const en = path.join(contentDir('linux'), `${slug}-tests.json`);
+    const ro = path.join(contentDir('linux'), 'ro', `${slug}-tests.json`);
+
+    beforeEach(() => {
+      fs.writeFileSync(en, JSON.stringify({ checks: [{ kind: 'cwd_is', path: 'tools' }] }));
+      fs.writeFileSync(ro, JSON.stringify({ checks: [{ kind: 'cwd_is', path: 'unelte' }] }));
+    });
+    afterAll(() => {
+      for (const file of [en, ro]) if (fs.existsSync(file)) fs.unlinkSync(file);
+    });
+
+    it('prefers the ro/ spec when lang is ro and the file exists', () => {
+      expect(loadTerminalTestsSpec('linux', slug, 'ro')?.checks).toEqual([
+        { kind: 'cwd_is', path: 'unelte' },
+      ]);
+    });
+
+    it('judges in the language the session was started in', async () => {
+      mockGetSessionView.mockReturnValue(
+        lessonView(slug, { cwd: '/home/student/unelte', history: ['cd unelte'] }, 'ro'),
+      );
+      expect((await runTerminalTests('user:1', 'sid', 'linux', slug)).status).toBe('passed');
+      mockGetSessionView.mockReturnValue(
+        lessonView(slug, { cwd: '/home/student/unelte', history: ['cd unelte'] }),
+      );
+      expect((await runTerminalTests('user:1', 'sid', 'linux', slug)).status).toBe('failed');
+    });
   });
 
   it('falls back to the English spec when no ro/ file exists', () => {
@@ -148,8 +173,8 @@ describe('runTerminalTests', () => {
 
   it('judges only the lesson the session was started for', async () => {
     const passingCd = {
-      cwd: '/home/student/tools/scripts',
-      history: ['cd tools', 'ls', 'cd scripts'],
+      cwd: '/home/student/halvenor/ops/tools',
+      history: ['cd halvenor/ops/tools'],
     };
     for (const started of [
       lessonView('pwd', passingCd),
@@ -164,29 +189,11 @@ describe('runTerminalTests', () => {
     expect(mockDockerExec).not.toHaveBeenCalled();
   });
 
-  it('judges in the language the session was started in', async () => {
-    mockGetSessionView.mockReturnValue(
-      lessonView(
-        'cd',
-        { cwd: '/home/student/unelte/scripturi', history: ['cd unelte', 'ls', 'cd scripturi'] },
-        'ro',
-      ),
-    );
-    expect((await runTerminalTests('user:1', 'sid', 'linux', 'cd')).status).toBe('passed');
-    mockGetSessionView.mockReturnValue(
-      lessonView('cd', {
-        cwd: '/home/student/unelte/scripturi',
-        history: ['cd unelte', 'ls', 'cd scripturi'],
-      }),
-    );
-    expect((await runTerminalTests('user:1', 'sid', 'linux', 'cd')).status).toBe('failed');
-  });
-
   it('evaluates cwd_is server-side without touching the container', async () => {
     mockGetSessionView.mockReturnValue(
       lessonView('cd', {
-        cwd: '/home/student/tools/scripts',
-        history: ['cd tools', 'ls', 'cd scripts'],
+        cwd: '/home/student/halvenor/ops/tools',
+        history: ['cd halvenor/ops/tools'],
       }),
     );
     const res = await runTerminalTests('user:1', 'sid', 'linux', 'cd');
@@ -196,7 +203,7 @@ describe('runTerminalTests', () => {
 
   it('fails cwd_is when the student is in the wrong directory', async () => {
     mockGetSessionView.mockReturnValue(
-      lessonView('cd', { cwd: '/home/student/tools', history: ['cd tools'] }),
+      lessonView('cd', { cwd: '/home/student/halvenor/ops', history: ['cd halvenor/ops'] }),
     );
     const res = await runTerminalTests('user:1', 'sid', 'linux', 'cd');
     expect(res.status).toBe('failed');
@@ -207,7 +214,7 @@ describe('runTerminalTests', () => {
 
   it('fails a requires rule (command name) when it is absent from history', async () => {
     mockGetSessionView.mockReturnValue(
-      lessonView('cd', { cwd: '/home/student/tools/scripts', history: ['pwd'] }),
+      lessonView('cd', { cwd: '/home/student/halvenor/ops/tools', history: ['pwd'] }),
     );
     const res = await runTerminalTests('user:1', 'sid', 'linux', 'cd');
     expect(res.status).toBe('failed');
@@ -218,43 +225,48 @@ describe('runTerminalTests', () => {
 
   it('passes container state checks when the probe returns P for each', async () => {
     mockGetSessionView.mockReturnValue(
-      lessonView('touch', { history: ['touch mission.txt crew.txt', 'mkdir -p reports/logs'] }),
+      lessonView('touch', {
+        history: [
+          'mkdir -p .cache-sync/notes',
+          'touch .cache-sync/notes/todo.txt .cache-sync/notes/seen.txt',
+        ],
+      }),
     );
-    answer('0 P\n1 P\n2 P\n3 P\n');
+    answer(`0 P\n1 P\n2 P\n3 O ${b64('0\n')}\n`);
     const res = await runTerminalTests('user:1', 'sid', 'linux', 'touch');
     expect(res.status).toBe('passed');
     expect(mockDockerExec).toHaveBeenCalledOnce();
   });
 
   it('fails when a container state check returns F', async () => {
-    mockGetSessionView.mockReturnValue(lessonView('touch', { history: ['touch mission.txt'] }));
+    mockGetSessionView.mockReturnValue(
+      lessonView('touch', { history: ['touch .cache-sync/notes/todo.txt'] }),
+    );
     answer('0 P\n1 F\n2 P\n');
     const res = await runTerminalTests('user:1', 'sid', 'linux', 'touch');
     expect(res.status).toBe('failed');
   });
 
   it('compares command_output on the server (decoding base64)', async () => {
-    const alerts = 'critical: pressure drop deck 7\ncritical: radiation spike lab 3';
-    const healthy = 'ok: oxygen normal\nok: temperature stable\nok: gravity nominal';
+    const check = loadTerminalTestsSpec('linux', 'redirect-out')!.checks![0];
+    const moves = check.kind === 'command_output' ? check.expected : '';
     mockGetSessionView.mockReturnValue(
       lessonView('redirect-out', {
-        history: [
-          'mkdir report',
-          'grep critical sensors.log > report/alerts.txt',
-          'grep ok sensors.log > report/healthy.txt',
-        ],
+        history: ['grep HX- transfers.log > ~/.cache-sync/proof/hx-moves.txt'],
       }),
     );
-    answer(`0 O ${b64(alerts + '\n')}\n1 O ${b64(healthy + '\n')}\n`);
+    answer(`0 O ${b64(moves + '\n')}\n`);
     const res = await runTerminalTests('user:1', 'sid', 'linux', 'redirect-out');
     expect(res.status).toBe('passed');
     const outputs = res.checks.filter((c) => c.messageKey === 'terminalTests.check.command_output');
-    expect(outputs.map((c) => c.passed)).toEqual([true, true]);
+    expect(outputs.map((c) => c.passed)).toEqual([true]);
   });
 
   it('fails command_output when the produced output differs', async () => {
     mockGetSessionView.mockReturnValue(
-      lessonView('redirect-out', { history: ['grep critical sensors.log > report/alerts.txt'] }),
+      lessonView('redirect-out', {
+        history: ['grep HX- transfers.log > ~/.cache-sync/proof/hx-moves.txt'],
+      }),
     );
     answer(`0 O ${b64('nothing here')}\n`);
     const res = await runTerminalTests('user:1', 'sid', 'linux', 'redirect-out');
@@ -262,7 +274,9 @@ describe('runTerminalTests', () => {
   });
 
   it('maps a dockerExec failure to a 500 error', async () => {
-    mockGetSessionView.mockReturnValue(lessonView('touch', { history: ['touch mission.txt'] }));
+    mockGetSessionView.mockReturnValue(
+      lessonView('touch', { history: ['touch .cache-sync/notes/todo.txt'] }),
+    );
     mockDockerExec.mockRejectedValue(new Error('boom'));
     await expect(runTerminalTests('user:1', 'sid', 'linux', 'touch')).rejects.toThrow(
       'Could not check your work',
@@ -272,7 +286,12 @@ describe('runTerminalTests', () => {
   describe('the verdict lines', () => {
     const touched = () =>
       mockGetSessionView.mockReturnValue(
-        lessonView('touch', { history: ['touch mission.txt crew.txt', 'mkdir -p reports/logs'] }),
+        lessonView('touch', {
+          history: [
+            'mkdir -p .cache-sync/notes',
+            'touch .cache-sync/notes/todo.txt .cache-sync/notes/seen.txt',
+          ],
+        }),
       );
     const fileChecks = (checks: { messageKey: string; passed: boolean }[]) =>
       checks.filter((c) => c.messageKey === 'terminalTests.check.file_exists').map((c) => c.passed);
@@ -298,7 +317,7 @@ describe('runTerminalTests', () => {
         mockDockerExec.mockResolvedValue(forged);
         const res = await runTerminalTests('user:1', 'sid', 'linux', 'touch');
         expect(res.status).toBe('failed');
-        expect(fileChecks(res.checks)).toEqual([false, false, false, false]);
+        expect(fileChecks(res.checks)).toEqual([false, false, false]);
       }
       // Beside the real lines, a forged one changes no verdict either
       mockDockerExec.mockImplementation(async (_a: string[], _t: number, script: string) => {
@@ -306,15 +325,15 @@ describe('runTerminalTests', () => {
         return `0 P\n${secret} 0 F\n1 P\n${secret} 1 P\nx ${secret} 2 P\n${secret} 3 P\n`;
       });
       const res = await runTerminalTests('user:1', 'sid', 'linux', 'touch');
-      expect(fileChecks(res.checks)).toEqual([false, true, false, true]);
+      expect(fileChecks(res.checks)).toEqual([false, true, false]);
     });
 
     it('fail a check that gets two of them', async () => {
       touched();
-      answer('0 P\n0 P\n1 F\n1 P\n2 P\n3 P\n');
+      answer('0 P\n0 P\n1 F\n1 P\n2 P\n');
       const res = await runTerminalTests('user:1', 'sid', 'linux', 'touch');
       expect(res.status).toBe('failed');
-      expect(fileChecks(res.checks)).toEqual([false, false, true, true]);
+      expect(fileChecks(res.checks)).toEqual([false, false, true]);
     });
 
     it('come from probes that read an empty stdin, never the script', async () => {
@@ -323,7 +342,7 @@ describe('runTerminalTests', () => {
       await runTerminalTests('user:1', 'sid', 'linux', 'redirect-out');
       const script: string = mockDockerExec.mock.calls[0][2];
       const probes = script.split('\n').filter((line) => line.includes(' O '));
-      expect(probes).toHaveLength(2);
+      expect(probes).toHaveLength(1);
       for (const probe of probes) expect(probe).toMatch(/\) <\/dev\/null 2>&1 \| base64/);
     });
 
@@ -346,10 +365,13 @@ describe('runTerminalTests', () => {
   it('covers files_equal + dirs_equal check messages (cp)', async () => {
     mockGetSessionView.mockReturnValue(
       lessonView('cp', {
-        history: ['mkdir backups', 'cp mission.txt backups/mission.txt', 'cp -r reports backups'],
+        history: [
+          'cp lantern-part1.txt lantern-part2.txt ~/.cache-sync/proof/',
+          'cp -r finance ~/.cache-sync/proof/',
+        ],
       }),
     );
-    answer('0 P\n1 P\n');
+    answer('0 P\n1 P\n2 P\n3 P\n');
     const res = await runTerminalTests('user:1', 'sid', 'linux', 'cp');
     expect(res.status).toBe('passed');
     expect(res.checks.some((c) => c.messageKey === 'terminalTests.check.files_equal')).toBe(true);
@@ -360,13 +382,12 @@ describe('runTerminalTests', () => {
     mockGetSessionView.mockReturnValue(
       lessonView('chmod-numeric', {
         history: [
-          'mkdir engine-bay',
-          'mv engine_control.sh engine-bay/',
-          'chmod 750 engine-bay/engine_control.sh',
+          'chmod 700 ~/.cache-sync tools/collect.sh',
+          'chmod 600 proof/hx-moves.txt proof/report.txt',
         ],
       }),
     );
-    answer('0 P\n1 P\n2 P\n');
+    answer('0 P\n1 P\n2 P\n3 P\n');
     const res = await runTerminalTests('user:1', 'sid', 'linux', 'chmod-numeric');
     expect(res.status).toBe('passed');
     const shown = res.checks.filter((c) => c.messageKey === 'terminalTests.check.file_mode');
@@ -375,30 +396,40 @@ describe('runTerminalTests', () => {
     for (const c of shown) expect(Object.keys(c.params ?? {})).toEqual(['path']);
   });
 
-  it('covers the file_contains check message (stderr)', async () => {
-    mockGetSessionView.mockReturnValue(
-      lessonView('stderr', {
-        history: [
-          'ls report.txt ghost.txt 2> errors.log',
-          'mkdir logs',
-          'mv errors.log logs/',
-          'grep "No such" logs/errors.log',
-        ],
-      }),
-    );
-    answer('0 P\n1 P\n');
-    const res = await runTerminalTests('user:1', 'sid', 'linux', 'stderr');
-    expect(res.status).toBe('passed');
-    const shown = res.checks.filter((c) => c.messageKey === 'terminalTests.check.file_contains');
-    expect(shown.length).toBeGreaterThan(0);
-    // The path only: the expected value can be the mission's answer.
-    for (const c of shown) expect(Object.keys(c.params ?? {})).toEqual(['path']);
+  describe('the file_contains check message (via a temporary fixture)', () => {
+    const slug = 'zz-contains-fixture';
+    const file = path.join(contentDir('linux'), `${slug}-tests.json`);
+
+    beforeEach(() => {
+      fs.writeFileSync(
+        file,
+        JSON.stringify({
+          checks: [{ kind: 'file_contains', path: 'notes/errors.log', text: 'No such file' }],
+        }),
+      );
+    });
+    afterAll(() => {
+      if (fs.existsSync(file)) fs.unlinkSync(file);
+    });
+
+    it('shows the path only', async () => {
+      mockGetSessionView.mockReturnValue(
+        lessonView(slug, { history: ['ls ghost.txt 2> notes/errors.log'] }),
+      );
+      answer('0 P\n');
+      const res = await runTerminalTests('user:1', 'sid', 'linux', slug);
+      expect(res.status).toBe('passed');
+      const shown = res.checks.filter((c) => c.messageKey === 'terminalTests.check.file_contains');
+      expect(shown.length).toBeGreaterThan(0);
+      // The path only: the expected value can be the mission's answer.
+      for (const c of shown) expect(Object.keys(c.params ?? {})).toEqual(['path']);
+    });
   });
 
   it('covers dir_exists (mkdir) and path_absent (rm) checks', async () => {
     mockGetSessionView.mockReturnValue(
       lessonView('mkdir', {
-        history: ['mkdir -p mission/logs/day1 mission/data mission/backups', 'tree mission'],
+        history: ['mkdir -p .cache-sync/notes .cache-sync/proof .cache-sync/tools'],
       }),
     );
     answer('0 P\n1 P\n2 P\n');
@@ -406,10 +437,10 @@ describe('runTerminalTests', () => {
 
     mockGetSessionView.mockReturnValue(
       lessonView('rm', {
-        history: ['cp mission.txt keep/mission.txt', 'rm junk.txt', 'rm temp.log cache.tmp'],
+        history: ['rm notes/draft-1.txt notes/draft-2.txt proof/copy-of-todo.txt'],
       }),
     );
-    answer('0 P\n1 P\n2 P\n3 P\n4 P\n');
+    answer('0 P\n1 P\n2 P\n3 P\n4 P\n5 P\n');
     expect((await runTerminalTests('user:1', 'sid', 'linux', 'rm')).status).toBe('passed');
   });
 
@@ -691,27 +722,24 @@ describe('the printed check', () => {
 });
 
 describe('the head lesson', () => {
-  it('passes on head’s five lines and fails without head, in both languages', async () => {
-    for (const [lang, log] of [
-      ['en', 'system.log'],
-      ['ro', 'sistem.log'],
-    ] as const) {
-      const dir = lang === 'ro' ? path.join(contentDir('linux'), 'ro') : contentDir('linux');
-      const solution = fs.readFileSync(path.join(dir, 'head-solution.md'), 'utf8');
-      const [, command, shown] = solution.match(/```bash\n(.*)\n```\n\n```text\n([\s\S]*)\n```/)!;
-      expect(command).toBe(`head -n 5 ${log}`);
-      expect(solution).not.toMatch(/\b(mkdir|cp)\b/);
+  const check = loadTerminalTestsSpec('linux', 'head')!.checks![0];
+  const shown = check.kind === 'printed' ? check.expected : '';
 
+  it('passes on head’s six lines and fails without head, in both languages', async () => {
+    const solution = fs.readFileSync(path.join(contentDir('linux'), 'head-solution.md'), 'utf8');
+    expect(solution).toContain('head -n 6 clients.csv');
+    expect(shown.split('\n')).toHaveLength(6);
+    for (const lang of ['en', 'ro'] as const) {
       mockGetSessionView.mockReturnValue(
-        lessonView('head', { history: [command], printed: [shown] }, lang),
+        lessonView('head', { history: ['head -n 6 clients.csv'], printed: [shown] }, lang),
       );
       expect((await runTerminalTests('user:1', 'sid', 'linux', 'head')).status).toBe('passed');
       for (const other of [
-        `sed -n 1,5p ${log}`,
-        `sed -n 1,5p ${log}; head /dev/null`,
-        `sed -n 1,5p ${log} | head`,
-        `cat ${log} && head -n 5 ${log}`,
-        `head -n 5 <(sed -n 1,5p ${log}) ${log}`,
+        'sed -n 1,6p clients.csv',
+        'sed -n 1,6p clients.csv; head /dev/null',
+        'sed -n 1,6p clients.csv | head',
+        'cat clients.csv && head -n 6 clients.csv',
+        'head -n 6 <(sed -n 1,6p clients.csv) clients.csv',
       ]) {
         mockGetSessionView.mockReturnValue(
           lessonView('head', { history: [other], printed: [shown] }, lang),
@@ -722,24 +750,11 @@ describe('the head lesson', () => {
   });
 
   it('takes head by its full path or in a subshell', async () => {
-    for (const [lang, log, shown] of [
-      [
-        'en',
-        'system.log',
-        'boot sequence started\nloading kernel\nmounting drives\nnetwork check\nlife support online',
-      ],
-      [
-        'ro',
-        'sistem.log',
-        'secventa de pornire initiata\nincarcare kernel\nmontare unitati\nverificare retea\nsuport de viata online',
-      ],
-    ] as const) {
-      for (const command of [`/usr/bin/head -n 5 ${log}`, `(head -n 5 ${log})`]) {
-        mockGetSessionView.mockReturnValue(
-          lessonView('head', { history: [command], printed: [shown] }, lang),
-        );
-        expect((await runTerminalTests('user:1', 'sid', 'linux', 'head')).status).toBe('passed');
-      }
+    for (const command of ['/usr/bin/head -n 6 clients.csv', '(head -n 6 clients.csv)']) {
+      mockGetSessionView.mockReturnValue(
+        lessonView('head', { history: [command], printed: [shown] }),
+      );
+      expect((await runTerminalTests('user:1', 'sid', 'linux', 'head')).status).toBe('passed');
     }
   });
 });
@@ -776,7 +791,7 @@ describe('the kill lesson', () => {
       ]) {
         expect(re.test(ok), ok).toBe(true);
       }
-      for (const no of ['kill 31', 'kill -15 31', 'kill -s TERM 31', 'pkill -9 nav-computer']) {
+      for (const no of ['kill 31', 'kill -15 31', 'kill -s TERM 31', 'pkill -9 export-clients']) {
         expect(re.test(no), no).toBe(false);
       }
     }
