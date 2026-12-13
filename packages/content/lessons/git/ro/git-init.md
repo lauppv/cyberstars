@@ -1,7 +1,9 @@
 Camille face un mic quiz zilnic pentru site. I-a pus fișierele într-un folder numit
 `quiz`, dar Git încă nu are grijă de folderul ăsta. Te roagă pe tine să-l pregătești.
 
-Un folder devine repo cu **git init**. Rulează comanda în folder:
+Un folder de pe calculator e doar un folder. Git nu-l urmărește până nu-i ceri. Ca să
+transformi un folder în repository, folosești **git init**. „Init” vine de la
+inițializare: să pregătești ceva ca să poată porni. Rulează-l în folder:
 
 ```bash
 cd quiz
@@ -12,23 +14,28 @@ git init
 Initialized empty Git repository in /home/student/quiz/.git/
 ```
 
-Git a făcut un folder ascuns, `.git`, în `quiz`. Acolo ține Git tot istoricul
-repo-ului: fiecare commit, fiecare branch, fiecare setare. Fișierele tale rămân unde
-erau. Nu schimba niciodată `.git` de mână. Comenzile Git fac asta pentru tine.
+Ce s-a întâmplat? Git a făcut un folder nou în `quiz`, numit `.git`. Numele lui începe
+cu un punct, deci e ascuns: un `ls` simplu nu-l arată, dar `ls -a` da. În folderul
+ascuns ăsta ține Git totul: fiecare commit, fiecare setare, tot istoricul proiectului.
+Fișierele tale rămân exact unde erau.
 
-"Empty" înseamnă că încă nu există niciun commit. `git init` nu îți salvează
-fișierele. Doar începe să urmărească folderul. Primul commit îl faci peste câteva
-lecții.
+Nu schimba niciodată nimic de mână în `.git`. Comenzile lui Git fac asta pentru tine, în
+siguranță. Arunci o privire înăuntru peste câteva lecții.
 
-### Un repo pentru fiecare proiect
+Git spune că repository-ul e „gol” (empty). Asta înseamnă că nu are încă niciun commit.
+`git init` nu-ți salvează fișierele. Doar începe să urmărească folderul. Primul tău
+commit vine peste câteva lecții.
 
-Rulează `git init` în folderul proiectului, nu într-un folder de deasupra lui. Rulat
-în folderul tău de acasă, ar face un singur repo din tot ce e acolo, cu toate
-proiectele amestecate. Dacă se întâmplă din greșeală, șterge folderul `.git` pe care
-l-a făcut și nu se pierde nimic altceva.
+### Un repository pentru fiecare proiect
 
-`git init quiz` face același lucru ca `cd quiz` urmat de `git init`: primește folderul
-ca argument.
+Rulează `git init` în folderul proiectului, niciodată într-un folder de deasupra. Dacă
+l-ai rula în folderul tău personal, de exemplu, Git ar urmări tot ce e acolo ca pe un
+singur proiect mare, cu toate proiectele tale amestecate. Dacă se întâmplă vreodată din
+greșeală, fără panică: șterge folderul `.git` pe care l-a făcut, și nu se pierde nimic
+altceva.
+
+O scurtătură: `git init quiz` face același lucru ca `cd quiz` urmat de `git init`. Îi
+dai numele folderului și îl pregătește pe acela, fără să te mute în el.
 
 ---
 

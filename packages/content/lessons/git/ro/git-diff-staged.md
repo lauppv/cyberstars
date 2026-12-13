@@ -2,31 +2,34 @@
 Diego: Am pus în staging un link spre pagina „Despre” în index.html. Îl verifici și îi faci commit? Lasă stilul în pace, Camille încă lucrează la el.
 ```
 
-`git diff` arată ce s-a schimbat, dar nu e în staging. Odată ce o schimbare e în
-staging, nu mai apare în `git diff`. Ca să vezi ce va conține următorul commit, cere
-schimbările din staging:
+În lecția trecută ai văzut că, odată ce o schimbare e în staging, iese din `git diff`.
+Atunci cum verifici ce e în cutie înainte s-o închizi? Ceri schimbările din staging:
 
 ```bash
 git diff --staged
 ```
 
-`--cached` înseamnă același lucru ca `--staged`. Amândouă compară zona de staging cu
-ultimul commit, așa că vezi exact ce o să salveze `git commit`.
+Arată schimbările la fel ca `git diff`, cu aceleași rânduri cu `-` și `+`, dar doar
+pentru ce e în staging: exact ce va salva următorul `git commit`. `--cached` înseamnă
+același lucru ca `--staged`. („Cache” e un alt nume vechi al zonei de staging. Git a
+avut câteva.)
 
-| Comandă             | Arată                                                 |
-| ------------------- | ----------------------------------------------------- |
-| `git diff`          | schimbările din folder care nu sunt în staging        |
-| `git diff --staged` | schimbările din staging, gata pentru următorul commit |
+| Comandă             | Arată                                             |
+| ------------------- | ------------------------------------------------- |
+| `git diff`          | schimbările din folder, care nu sunt în staging   |
+| `git diff --staged` | schimbările din staging, gata de următorul commit |
 
-Să te uiți înainte de commit durează o secundă și prinde multe: un rând pe care ai
-uitat să-l ștergi, un test pe care nu voiai să-l păstrezi, un fișier pus în staging
-din greșeală.
+Să te uiți înainte de commit durează câteva secunde și prinde multe: un rând pe care ai
+uitat să-l ștergi, un test pe care nu voiai să-l păstrezi, un fișier intrat din
+greșeală.
 
-### Faci commit doar la ce e în staging
+### Doar ce e în staging
 
-`git commit -m` ia doar zona de staging, așa că o schimbare pe care n-ai pus-o în
-staging rămâne în folder, în afara commit-ului. (`git commit -a` ar pune mai întâi
-în staging fiecare fișier schimbat. Pe ăla trebuie să-l eviți aici.)
+`git commit -m` ia doar ce e în staging. O schimbare pe care n-ai pus-o în staging
+rămâne în folder, în afara commit-ului. Exact de asta ai nevoie aici: link-ul lui Diego
+intră, stilul Camillei rămâne pe dinafară. (Mai există și `git commit -a`, care pune
+întâi în staging fiecare fișier schimbat. Ar lua și munca Camillei, așa că nu-l folosi
+aici. Îl cunoști în lecția următoare.)
 
 ---
 

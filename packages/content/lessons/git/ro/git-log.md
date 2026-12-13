@@ -2,10 +2,13 @@
 Oliver: Salut, o întrebare rapidă. Camille a făcut două commit-uri legate de stil și am nevoie de id-urile lor pentru un raport de bug. Mi le poți găsi?
 ```
 
-Știi deja **git log**: afișează fiecare commit, cel mai nou primul. Cu un istoric
-lung e mult de citit, așa că `git log` primește opțiuni care arată mai puțin.
+În prima lecție ai cunoscut **git log**: afișează fiecare commit, cel mai nou primul.
+Pentru șase commit-uri e în regulă. Dar proiectele adevărate au sute sau mii, mult prea
+multe de citit. Așa că `git log` primește **opțiuni**: cuvinte în plus după comandă,
+care schimbă ce arată. O opțiune începe cu `-` sau `--`.
 
-`--oneline` arată fiecare commit pe un singur rând: id-ul scurt și mesajul:
+Cea mai folositoare e `--oneline`. Arată fiecare commit pe un singur rând, doar cu id-ul
+scurt și mesajul:
 
 ```bash
 git log --oneline
@@ -17,26 +20,31 @@ a17e0b3 Add a search box
 02bc6aa Start the project
 ```
 
-Id-ul scurt e format din primele șapte caractere ale celui lung. Git îl acceptă
-oriunde merge id-ul lung.
+Îți amintești id-ul scurt? Sunt primele șapte caractere ale id-ului întreg, același cod
+pe care îl vezi în panou lângă fiecare punct. Git îl acceptă oriunde merge id-ul
+întreg.
 
-`-n` cu un număr arată doar atâtea commit-uri, cele mai noi. `-3` e prescurtarea
-pentru `-n 3`:
+Ca să vezi doar cele mai noi câteva commit-uri, dă un număr cu `-n`: `git log -n 3`
+arată trei. Există și un fel mai scurt de a-l scrie, `-3`:
 
 ```bash
 git log --oneline -2
 ```
 
-`--author` arată doar commit-urile unei persoane. Git îl compară cu numele și emailul
-autorului, așa că ajunge o parte din nume:
+Ca să vezi doar commit-urile unei persoane, folosește `--author`:
 
 ```bash
 git log --author=Lena
 ```
 
-Poți pune opțiunile împreună, în orice ordine. Când istoricul e mai lung decât
-ecranul, `git log` îl arată pagină cu pagină: apasă pe space pentru pagina
-următoare și pe `q` ca să te oprești.
+Git caută textul ăsta în numele și emailul fiecărui autor, așa că ajunge o parte din
+nume: `Lena` o găsește pe Lena Fischer.
+
+Poți pune mai multe opțiuni împreună, în orice ordine: `git log --oneline -2` și
+`git log -2 --oneline` fac același lucru.
+
+Pe calculatorul tău, când istoricul e mai lung decât ecranul, `git log` îl arată câte o
+pagină. Apasă bara de spațiu pentru pagina următoare și `q` ca să te oprești.
 
 ---
 

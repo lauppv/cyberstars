@@ -4,22 +4,29 @@ Sofia: Întâi lecția nouă, "Add the loops lesson". Apoi greșeala, "Fix a typ
 Sofia: Dacă tot ești acolo: lessons/basics.md e de fapt despre variabile, așa că ar trebui să fie lessons/variables.md. Iar lessons/draft.md poate pleca, e o ciornă veche. Câte un commit pentru fiecare, te rog.
 ```
 
-E timpul să pui cap la cap toată prima parte. Iată ce ai învățat:
+Asta e finalul primei părți. Bravo! Iată tot ce ai învățat, într-un singur tabel:
 
-| Comandă                | Ce face                                                                   |
-| ---------------------- | ------------------------------------------------------------------------- |
-| `git status`           | arată ce s-a schimbat de la ultimul commit                                |
-| `git add <file>`       | pune o schimbare în zona de staging                                       |
-| `git diff`             | arată schimbările care încă nu sunt în staging                            |
-| `git diff --staged`    | arată ce va conține următorul commit                                      |
-| `git commit -m "..."`  | salvează zona de staging ca un commit nou                                 |
-| `git log --oneline`    | arată istoricul, câte un rând pentru fiecare commit                       |
-| `git show <commit>`    | deschide un commit                                                        |
-| `git commit -am "..."` | pune în staging orice schimbare dintr-un fișier urmărit și îi face commit |
-| `git mv <old> <new>`   | redenumește un fișier și pune redenumirea în staging                      |
-| `git rm <file>`        | șterge un fișier și pune ștergerea în staging                             |
+| Comandă                | Ce face                                                              |
+| ---------------------- | -------------------------------------------------------------------- |
+| `git status`           | arată ce s-a schimbat de la ultimul commit                           |
+| `git add <file>`       | pune o schimbare în zona de staging                                  |
+| `git diff`             | arată schimbările care nu sunt încă în staging                       |
+| `git diff --staged`    | arată ce va conține următorul commit                                 |
+| `git commit -m "..."`  | salvează zona de staging ca un commit nou                            |
+| `git log --oneline`    | arată istoricul, un rând pe commit                                   |
+| `git show <commit>`    | deschide un commit                                                   |
+| `git commit -am "..."` | pune în staging orice schimbare a unui fișier urmărit și face commit |
+| `git mv <old> <new>`   | redenumește un fișier și pune redenumirea în staging                 |
+| `git rm <file>`        | șterge un fișier și pune ștergerea în staging                        |
 
-Ritmul e mereu același: te uiți, alegi, te uiți din nou, faci commit.
+În tabel, un cuvânt între `<...>` e un loc pe care îl completezi tu: `<file>` înseamnă
+numele unui fișier, de exemplu `git add index.html`.
+
+În fiecare zi vei folosi comenzile astea în același ritm: **te uiți** (`git status`,
+`git diff`), **alegi** (`git add`), **te uiți din nou** (`git diff --staged`) și **faci
+commit-ul**.
+
+Înainte să începi munca Sofiei, ghicește ce va conține primul commit:
 
 ```guess
 {

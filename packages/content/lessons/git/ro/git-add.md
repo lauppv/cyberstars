@@ -2,15 +2,21 @@
 Camille: Pagina „Despre” e gata, o pui în următorul commit? Doar pagina, te rog. Culorile mele din style.css erau doar un test, nu sunt gata.
 ```
 
-Un commit nu ia toate schimbările din folder. Tu alegi ce intră. Locul în care pui
-schimbările alese este **zona de staging**: gândește-te la ea ca la o cutie pe care o
-umpli înainte s-o închizi și s-o trimiți.
+Un commit nu ia toate schimbările din folder. Tu alegi ce intră în el. De ce? Pentru că
+uneori ai schimbat două lucruri și doar unul e gata, ca la Camille aici: pagina ei e
+gata, culorile nu.
+
+Locul în care pui schimbările alese e **zona de staging**. Gândește-te la ea ca la o
+cutie pe care o pregătești de trimis. Pui lucrurile în cutie unul câte unul, iar când
+ești mulțumit, o închizi și o trimiți. Închiderea cutiei e commit-ul.
 
 Așa că o schimbare trece prin trei locuri:
 
-1. **folderul de lucru**, unde schimbi fișierele;
-2. **zona de staging**, cu **git add**;
-3. **istoricul**, cu `git commit`, în lecția următoare.
+1. **folderul de lucru**, unde îți schimbi fișierele;
+2. **zona de staging**, cutia. Pui o schimbare acolo cu **git add**;
+3. **istoricul**. Cutia ajunge acolo cu `git commit`, în lecția următoare.
+
+Uită-te cum se mută cele două fișiere:
 
 ```places
 {
@@ -58,20 +64,24 @@ Așa că o schimbare trece prin trei locuri:
 }
 ```
 
-`git add` ia fișierele pe care le numești:
+`git add` primește numele fișierelor de pus în cutie:
 
 ```bash
 git add notes.txt todo.txt
 ```
 
-`git add .` ia toate schimbările din folderul în care ești și din cele de sub el. E
-rapid, dar ia tot, chiar și ce nu voiai să pui în commit. Numește fișierele când nu
-ești sigur.
+Mai există și `git add .`, unde punctul înseamnă „folderul ăsta”. Ia toate schimbările
+din folderul în care ești și din toate folderele din el. E rapid, dar ia tot, chiar și
+ce nu voiai să pui în commit. Când nu ești sigur, numește fișierele unul câte unul.
 
-După `git add`, `git status` arată fișierul la "Changes to be committed": e în
-staging. Dacă schimbi fișierul din nou după ce l-ai adăugat, schimbarea nouă nu e în
-staging. Git a pus în staging fișierul așa cum era când ai rulat `git add`, așa că
-adaugă-l din nou.
+După `git add`, `git status` arată fișierul sub un titlu nou, "Changes to be committed":
+fișierul e **în staging**, e în cutie. În panou trece de la Modificate la În staging. Un
+fișier nou apare acolo cu un `A`, de la „added” (adăugat).
+
+Un lucru îi surprinde pe toți la început. Dacă schimbi din nou un fișier după
+`git add`, schimbarea nouă nu e în cutie. Git a pus fișierul în cutie așa cum era în
+momentul `git add`, ca o fotografie. Așa că după o schimbare nouă, adaugă fișierul din
+nou.
 
 ---
 
