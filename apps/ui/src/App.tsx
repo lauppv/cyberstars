@@ -22,6 +22,7 @@ import { usePageViews } from './hooks/usePageViews';
 import { useGuestSteps } from './hooks/useGuestSteps';
 import { HomePage } from './pages/HomePage';
 import { langFromPath } from './i18n';
+import { appPath, withBase } from './basePath';
 import { isFeatureOff } from '@cyberstars/shared/features';
 
 // HomePage stays eager; it's the landing route, so splitting it would only add a
@@ -106,8 +107,10 @@ function Presence() {
 }
 
 // Romanian pages live under /ro. As the router's base it stays out of every
-// route and link in the app, which keep working in both languages unchanged
-const basename = langFromPath(window.location.pathname) === 'ro' ? '/ro' : undefined;
+// route and link in the app, which keep working in both languages unchanged.
+// A pull request's preview adds its folder in front (basePath.ts)
+const basename =
+  withBase(langFromPath(appPath(window.location.pathname)) === 'ro' ? '/ro' : '') || undefined;
 
 function App() {
   return (

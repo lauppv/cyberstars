@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { extensionOf, type WebFile } from '@cyberstars/shared/webFiles';
+import { withBase } from '../../basePath';
 import { buildPreviewPage, type PreviewPage } from './previewDocument';
 import {
   PREVIEW_SOURCE,
@@ -61,7 +62,7 @@ export function loadImage(url: string): Promise<string | null> {
 }
 
 export function assetUrl(courseKey: string, path: string): string {
-  return `/lessons/${courseKey}/assets/${path}`;
+  return withBase(`/lessons/${courseKey}/assets/${path}`);
 }
 
 function storageKey(courseKey: string, lessonSlug: string): string {
