@@ -1091,8 +1091,8 @@ export function LessonPage() {
         />
       )}
 
-      <div className="flex flex-1 overflow-hidden justify-center">
-        <div ref={bandRef} className={`flex w-full ${devMode ? '' : '@5xl:w-4/5'} overflow-hidden`}>
+      <div className="flex flex-1 overflow-hidden">
+        <div ref={bandRef} className="flex w-full overflow-hidden">
           {isWeb ? (
             <Suspense
               fallback={

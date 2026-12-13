@@ -486,8 +486,8 @@ function ProjectView({
         onSelect={setActiveTab}
       />
 
-      <div className="flex flex-1 overflow-hidden justify-center">
-        <div ref={bandRef} className={`flex w-full ${devMode ? '' : '@5xl:w-4/5'} overflow-hidden`}>
+      <div className="flex flex-1 overflow-hidden">
+        <div ref={bandRef} className="flex w-full overflow-hidden">
           <div
             style={{ '--split': `${hSplitShown.size}%` } as CSSProperties}
             className={`${activeTab === 'project' ? 'flex' : 'hidden'} @2xl:flex w-full @2xl:w-[var(--split)] @2xl:flex-none min-w-0 flex-col bg-[var(--panel-bg)]`}
