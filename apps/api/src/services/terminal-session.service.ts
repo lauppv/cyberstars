@@ -535,19 +535,22 @@ const START_TIME = (pid: string) => `sed 's/.*) //' /proc/${pid}/stat 2>/dev/nul
 // or when it can't look (a fork of its own failed, say). A process that ended
 // and waits to be reaped runs nothing and doesn't count, nor does the sleep
 // PID 1 starts again each time it is killed (SANDBOX_KEEPALIVE): a child of
-// PID 1 running the sleep binary itself. Rejects when docker fails or runs
-// out of time too, as something of the student's may still run.
+// PID 1 in PID 1's own session, running the sleep binary itself. A `sleep`
+// the student left in the background is a child of PID 1 too once its shell
+// ends, but in the session of the `docker exec` that started it, and no
+// process can join PID 1's. Rejects when docker fails or runs out of time
+// too, as something of the student's may still run.
 function killLeftoversBut(containerId: string, keep: string[]): Promise<void> {
   // Sets `left` to the student's processes but PID 1, this shell and the
-  // spared ones, reading the state, parent and start time from
-  // /proc/<pid>/stat (fields 3, 4 and 22, counted after the name, see
+  // spared ones, reading the state, parent, session and start time from
+  // /proc/<pid>/stat (fields 3, 4, 6 and 22, counted after the name, see
   // START_TIME)
   const look =
     'look() { all=$(ps -o pid= -u student) || return 1; left=; for p in $all; do ' +
     'case " 1 $$ " in *" $p "*) continue ;; esac; ' +
     `st=$(sed 's/.*) //' /proc/$p/stat 2>/dev/null) || { [ -e /proc/$p ] && return 1; continue; }; ` +
     'set -- $st; [ "$1" = Z ] && continue; ' +
-    '[ "$2" = 1 ] && [ "$(readlink /proc/$p/exe)" = /usr/bin/sleep ] && continue; ' +
+    '[ "$2" = 1 ] && [ "$4" = 1 ] && [ "$(readlink /proc/$p/exe)" = /usr/bin/sleep ] && continue; ' +
     `case " ${keep.join(' ')} " in *" $p:\${20} "*) ;; *) left="$left $p" ;; esac; done; }`;
   const stop = keep.length
     ? 'for i in 1 2 3; do look || exit 1; kill -STOP $left 2>/dev/null; done; look || exit 1; kill -9 $left 2>/dev/null'
