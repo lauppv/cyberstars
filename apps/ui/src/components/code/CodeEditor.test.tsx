@@ -51,3 +51,20 @@ describe('CodeEditor run keybinding', () => {
     expect(container.querySelector('.cm-editor')).not.toBeNull();
   });
 });
+
+describe('CodeEditor save keybinding', () => {
+  it('saves on Ctrl+S instead of the browser', () => {
+    const onSave = vi.fn();
+    const { container } = renderEditor('python', { onSave });
+    const content = container.querySelector('.cm-content') as HTMLElement;
+    const event = new KeyboardEvent('keydown', {
+      key: 's',
+      ctrlKey: true,
+      bubbles: true,
+      cancelable: true,
+    });
+    content.dispatchEvent(event);
+    expect(onSave).toHaveBeenCalledTimes(1);
+    expect(event.defaultPrevented).toBe(true);
+  });
+});

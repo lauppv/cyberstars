@@ -17,6 +17,8 @@ interface CodeEditorProps {
   minHeight?: string;
   fontSize?: string;
   onRun?: () => void;
+  // Ctrl+S (Cmd+S on a Mac) calls it rather than the browser's own save
+  onSave?: () => void;
   readOnly?: boolean;
 }
 
@@ -76,6 +78,7 @@ export function CodeEditor({
   minHeight = '100px',
   fontSize = '16px',
   onRun,
+  onSave,
   readOnly = false,
 }: CodeEditorProps) {
   const extensions = getExtensions(language);
@@ -87,6 +90,22 @@ export function CodeEditor({
             key: 'Mod-Enter',
             run: () => {
               onRun();
+              return true;
+            },
+          },
+        ]),
+      ),
+    );
+  }
+  if (onSave) {
+    extensions.push(
+      Prec.highest(
+        keymap.of([
+          {
+            key: 'Mod-s',
+            preventDefault: true,
+            run: () => {
+              onSave();
               return true;
             },
           },
