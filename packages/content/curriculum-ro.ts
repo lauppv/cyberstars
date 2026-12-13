@@ -981,6 +981,9 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'git-switch': 'git switch: treci de la un branch la altul',
     'switch-create': 'Creezi și treci pe el dintr-odată',
     'merge-fast-forward': 'git merge: fast-forward',
+    'merge-commit': 'Un commit de merge',
+    'merge-conflict': 'Primul tău conflict',
+    'merge-abort': 'Renunți la un merge',
   },
 };
 

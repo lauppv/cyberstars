@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "kind": "path_absent",
+      "path": "cyberstars/.git/MERGE_HEAD",
+      "label": "No merge is going on"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short HEAD",
+      "expected": "89e5b56",
+      "label": "main is on Diego's commit"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --name-only HEAD",
+      "expected": "",
+      "label": "index.html is as it was before the merge"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git merge --abort",
+      "pattern": "\\bgit\\s+merge\\s+--abort\\b"
+    }
+  ]
+}

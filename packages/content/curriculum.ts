@@ -4351,6 +4351,27 @@ export const lessons = [
     sortOrder: 25,
     hasCodeFile: false,
   },
+  {
+    courseKey: 'git',
+    slug: 'merge-commit',
+    title: 'A Merge Commit',
+    sortOrder: 26,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'merge-conflict',
+    title: 'Your First Conflict',
+    sortOrder: 27,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'merge-abort',
+    title: 'Back Out of a Merge',
+    sortOrder: 28,
+    hasCodeFile: false,
+  },
 ];
 
 // A long course split into parts, by course key: each part's name and the
@@ -4907,7 +4928,15 @@ export const courseParts: Record<string, { key: string; title: string; lessons: 
     {
       key: 'branches',
       title: 'Branches',
-      lessons: ['git-branch', 'git-switch', 'switch-create', 'merge-fast-forward'],
+      lessons: [
+        'git-branch',
+        'git-switch',
+        'switch-create',
+        'merge-fast-forward',
+        'merge-commit',
+        'merge-conflict',
+        'merge-abort',
+      ],
     },
   ],
 };
