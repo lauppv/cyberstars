@@ -106,6 +106,13 @@ const treesCourse = {
   lessons: [{ slug: 'trees', title: 'Trees', sortOrder: 1 }],
 };
 
+const gitCourse = {
+  key: 'git',
+  title: 'Git',
+  description: 'Learn Git',
+  lessons: [{ slug: 'meet-git', title: 'Meet Git', sortOrder: 1 }],
+};
+
 const webCourse = {
   key: 'web-dev',
   title: 'Web Development',
@@ -220,6 +227,61 @@ describe('CoursesPage', () => {
       }
       signedInAs();
     });
+  });
+
+  it('in preview shows Git as coming soon to everyone in production, opening for admins and the founder only', () => {
+    const original = PREVIEW_FEATURES.gitCourse;
+    PREVIEW_FEATURES.gitCourse = true;
+    try {
+      vi.stubEnv('PROD', true);
+      mockUseCurriculum.mockReturnValue({
+        courses: [pythonCourse, gitCourse],
+        isLoading: false,
+        refresh: vi.fn(),
+      });
+      for (const role of [undefined, 'USER', 'MODERATOR', 'ADMIN', 'FOUNDER'] as const) {
+        signedInAs(role);
+        mockNavigate.mockClear();
+        const opens = role === 'ADMIN' || role === 'FOUNDER';
+        const { unmount } = renderPage();
+        const card = setCard('Git');
+        expect(within(card).getByText('Coming soon')).toBeInTheDocument();
+        // Its title opens it only for those let in
+        const title = within(card).queryByRole('button', { name: 'Git', hidden: true });
+        expect(title !== null).toBe(opens);
+        if (title) fireEvent.click(title);
+        expect(mockNavigate).toHaveBeenCalledTimes(opens ? 1 : 0);
+        unmount();
+
+        // Its own address opens the syllabus only for them too
+        const inside = renderPage('/courses/git');
+        expect(screen.queryByRole('link', { name: /Meet Git/ }) !== null).toBe(opens);
+        inside.unmount();
+      }
+    } finally {
+      PREVIEW_FEATURES.gitCourse = original;
+      signedInAs();
+    }
+  });
+
+  it('once launched shows Git like any other course', () => {
+    const original = PREVIEW_FEATURES.gitCourse;
+    PREVIEW_FEATURES.gitCourse = false;
+    try {
+      vi.stubEnv('PROD', true);
+      signedInAs('USER');
+      mockUseCurriculum.mockReturnValue({
+        courses: [pythonCourse, gitCourse],
+        isLoading: false,
+        refresh: vi.fn(),
+      });
+      renderPage('/courses/git');
+      expect(within(setCard('Git')).queryByText('Coming soon')).toBeNull();
+      expect(screen.getByRole('link', { name: /Meet Git/ })).toBeInTheDocument();
+    } finally {
+      PREVIEW_FEATURES.gitCourse = original;
+      signedInAs();
+    }
   });
 
   it('with several web courses lists them inside Web Development, and opens their syllabus over them', () => {
