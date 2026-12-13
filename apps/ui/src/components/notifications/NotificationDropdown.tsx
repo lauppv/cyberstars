@@ -78,13 +78,10 @@ export function NotificationDropdown({
   onClose,
   onAnnouncement,
   onPoll,
-  align = 'right',
 }: {
   onClose: () => void;
   onAnnouncement: (n: NotificationDTO) => void;
   onPoll: (n: NotificationDTO) => void;
-  /** The bell's side it opens from: the topbar's right, or dev mode's left. */
-  align?: 'left' | 'right';
 }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -118,7 +115,7 @@ export function NotificationDropdown({
   return (
     <div
       role="menu"
-      className={`fixed inset-x-2 top-[60px] w-auto sm:absolute sm:inset-x-auto sm:top-full ${align === 'left' ? 'sm:left-0' : 'sm:right-0'} sm:mt-2 sm:w-80 bg-[var(--bg2)] border border-[var(--border)] rounded-[var(--radius)] shadow-[0_8px_32px_#0008] overflow-hidden z-50 fade-in-up`}
+      className="fixed inset-x-2 top-[60px] w-auto sm:absolute sm:inset-x-auto sm:top-full sm:right-0 sm:mt-2 sm:w-80 bg-[var(--bg2)] border border-[var(--border)] rounded-[var(--radius)] shadow-[0_8px_32px_#0008] overflow-hidden z-50 fade-in-up"
     >
       <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border)]">
         <span className="text-[13px] font-semibold text-[var(--text)]">{t('notif.title')}</span>
