@@ -32,7 +32,70 @@ export interface TerminalSessionInfo {
   sessionId: string;
   cwd: string;
   intro?: string;
+  // A Git lesson's repository as the session starts
+  repo?: GitRepoView;
 }
+
+// ---------------------------------------------------------------------------
+// The Git course's picture of the repository the student is in, read in the
+// sandbox after every command. It all comes from the student's repository, so
+// names, messages and paths are shown as text only, and the server cuts them
+// and their number (GIT_VIEW_LIMITS).
+// ---------------------------------------------------------------------------
+
+export const GIT_VIEW_LIMITS = {
+  commits: 200,
+  // The remote's picture is the smaller one
+  remoteCommits: 100,
+  labels: 100,
+  files: 50,
+  // Characters of a branch, tag or remote name, a message's first line, a path
+  name: 60,
+  subject: 72,
+  path: 120,
+} as const;
+
+export interface GitCommit {
+  id: string;
+  parents: string[];
+  // The first line of its message
+  subject: string;
+}
+
+// A branch, a tag, or a remote branch (`origin/main`), on its commit
+export interface GitLabel {
+  name: string;
+  kind: 'branch' | 'tag' | 'remote';
+  commit: string;
+}
+
+export interface GitFile {
+  path: string;
+  change: 'added' | 'modified' | 'deleted' | 'renamed' | 'typechange' | 'untracked' | 'conflict';
+}
+
+export interface GitRepo {
+  kind: 'repo';
+  // `branch` unless HEAD is detached; no `commit` before the first one
+  head: { branch?: string; commit?: string };
+  // Newest first, every parent after its children
+  commits: GitCommit[];
+  labels: GitLabel[];
+  // The three places of a change: none of them for a repository without a
+  // working folder (the student is in .git or in a bare one)
+  staged: GitFile[];
+  changed: GitFile[];
+  stashes: number;
+  // What the remote itself holds (`origin`, or else the first one), when it
+  // is a folder the sandbox can read
+  remote?: { name: string; commits: GitCommit[]; labels: GitLabel[]; cut?: boolean };
+  // What the limits left out
+  cut?: { commits?: boolean; labels?: boolean; files?: boolean };
+}
+
+// `none`: the folder isn't in a repository; `unreadable`: reading it failed or
+// took too long
+export type GitRepoView = { kind: 'none' } | { kind: 'unreadable' } | GitRepo;
 
 // A signed-in student's Linux project keeps its files after every command, up
 // to this much gzipped
@@ -45,6 +108,8 @@ export interface TerminalExecResult {
   // command: past the size kept, a file the student can't read, a newer
   // session of the project (another tab) keeping them, or the save failed
   notKept?: 'tooBig' | 'unreadable' | 'elsewhere' | 'failed';
+  // A Git lesson's repository after the command
+  repo?: GitRepoView;
 }
 
 // ---------------------------------------------------------------------------

@@ -46,6 +46,11 @@ export const ALL_COURSE_KEYS = [...MAIN_COURSE_KEYS, ...ALGO_COURSE_KEYS] as con
 // Terminal courses run in a Linux sandbox, not the /api/code editor pipeline.
 export const TERMINAL_COURSE_KEYS = ['linux'] as const;
 
+// The Git course's lessons run in the terminal's sandbox too, and every
+// command's answer carries a picture of the repository (#699). Not in
+// TERMINAL_COURSE_KEYS until its lessons are written (#703).
+export const GIT_COURSE_KEY = 'git';
+
 // The courses under the Web Development card on the Courses page. Their
 // lessons are web lessons: a site of several files in an IDE with a live
 // preview (packages/shared/webFiles.ts) instead of one file of code.
