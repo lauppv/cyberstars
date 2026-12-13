@@ -50,7 +50,7 @@ test('a merge conflict is solved in the file panel', async ({ authedPage: page }
   await page.keyboard.insertText(
     '<!DOCTYPE html>\n<html>\n<body>\n<h1>CyberStars Academy</h1>\n</body>\n</html>\n',
   );
-  await files.getByRole('button', { name: 'Save' }).click();
+  await files.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(files.getByRole('img', { name: 'Not saved yet' })).toHaveCount(0, {
     timeout: 15_000,
   });
