@@ -53,6 +53,16 @@ write() {
     fi
     git add -A
     [[ -n $was ]] && git diff --cached --quiet && return 0
+    # A pull request closed meanwhile keeps no preview: its removal may
+    # already be through (a fork's publish runs in a workflow of its own)
+    if [[ $action == publish ]]; then
+      local state
+      state=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${pr}" --jq .state)
+      if [[ $state != open ]]; then
+        echo "pull request #${pr} is ${state}, nothing published"
+        exit 0
+      fi
+    fi
     local commit
     commit=$(git commit-tree "$(git write-tree)" -m "${action} preview of #${pr}")
     if git push --quiet --force-with-lease="gh-pages:${was}" origin "${commit}:refs/heads/gh-pages"; then

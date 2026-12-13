@@ -23,10 +23,12 @@ on:
 permissions:
   contents: read
 
-# A newer push stops the build of the one before. Closing, and a label other
-# than `preview`, run in a group of their own, so they never stop a build.
+# A newer push stops the build of the one before. Closing waits in the same
+# group for a publish still going, so it never lands before one. `unlabel` and
+# a label other than `preview` run in a group of their own, so they never
+# stop a build.
 concurrency:
-  group: pr-preview-${{ github.event.pull_request.number }}-${{ github.event_name }}-${{ (github.event.action == 'closed' || (github.event.action == 'labeled' && github.event.label.name != 'preview')) && github.run_id || 'build' }}
+  group: pr-preview-${{ github.event.pull_request.number }}-${{ ((github.event_name == 'pull_request_target' && github.event.action != 'closed') || (github.event.action == 'labeled' && github.event.label.name != 'preview')) && github.run_id || 'build' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
