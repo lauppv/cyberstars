@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git log -1 --format=%s release-2.1",
+      "expected": "Set the version to 2.1.0",
+      "label": "Serverul are release-2.1 cu commit-ul tău"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C server/cyberstars.git rev-parse release-2.1~1; git -C server/cyberstars.git rev-parse main) | sort -u | wc -l",
+      "expected": "1",
+      "label": "Pornește de la cel mai nou commit de pe main"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git cat-file -p release-2.1:VERSION",
+      "expected": "2.1.0",
+      "label": "Acolo VERSION e 2.1.0"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git log -1 --format=%s main",
+      "expected": "Add dark mode",
+      "label": "main de pe server nu s-a schimbat"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --abbrev-ref release-2.1@{upstream}",
+      "expected": "origin/release-2.1",
+      "label": "release-2.1 al tău urmărește origin/release-2.1"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "checks": [
+    {
+      "kind": "file_exists",
+      "path": "cyberstars-2.0.tar.gz",
+      "label": "~/cyberstars-2.0.tar.gz există"
+    },
+    {
+      "kind": "file_exists",
+      "path": "check/cyberstars-2.0/index.html",
+      "label": "Se despachetează într-un folder cyberstars-2.0"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "cat check/cyberstars-2.0/VERSION",
+      "expected": "2.0.0",
+      "label": "E versiunea 2.0"
+    },
+    {
+      "kind": "path_absent",
+      "path": "check/cyberstars-2.0/search.html",
+      "label": "Nu are nimic adăugat după v2.0"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "grep -c dark.css check/cyberstars-2.0/index.html",
+      "expected": "0",
+      "label": "Nu are nimic fără commit"
+    },
+    {
+      "kind": "path_absent",
+      "path": "check/cyberstars-2.0/.git",
+      "label": "Nu are .git"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git archive",
+      "pattern": "\\bgit\\s+archive\\b"
+    }
+  ]
+}
