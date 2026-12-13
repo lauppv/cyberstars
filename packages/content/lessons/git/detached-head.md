@@ -93,8 +93,8 @@ around, like a visit to a museum of your own project. (The older command
 ### Detached HEAD
 
 Git tells you that you are in "detached HEAD" state. It sounds scary, but it only means
-that HEAD is on a commit, not on a branch. In the panel, the label says just `HEAD`,
-without the arrow to a branch, and a note under the graph says so too.
+that HEAD is on a commit, not on a branch. In the panel, the label turns yellow and
+says just `HEAD`, without the arrow to a branch. Point at it and it tells you the same.
 
 Why does it matter? If you made a commit now, no branch would move up to it. Once you
 left, it would be hard to find again. So look, but don't commit here.
