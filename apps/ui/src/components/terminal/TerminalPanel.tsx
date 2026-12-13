@@ -25,6 +25,8 @@ interface Props {
   nextAfterPass?: ReactNode;
   testsError?: string | null;
   onAskTutor?: () => void;
+  // Last on the right of the bar, after the ⋯ menu (dev mode's bell)
+  trailing?: ReactNode;
   // A Git lesson's repository, drawn above the terminal
   repo?: GitRepoView;
 }
@@ -47,6 +49,7 @@ export function TerminalPanel({
   nextAfterPass,
   testsError,
   onAskTutor,
+  trailing,
   repo,
 }: Props) {
   const { t } = useTranslation();
@@ -206,6 +209,7 @@ export function TerminalPanel({
               </div>
             )}
           </div>
+          {trailing}
         </div>
       </div>
 
