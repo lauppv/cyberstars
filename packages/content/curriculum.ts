@@ -4893,7 +4893,7 @@ export const lessons = [
   {
     courseKey: 'git',
     slug: 'project-start',
-    title: 'Final Project: A New Feature',
+    title: 'Project 1: A New Feature',
     sortOrder: 103,
     hasCodeFile: false,
   },
@@ -4912,6 +4912,48 @@ export const lessons = [
     hasCodeFile: false,
   },
   { courseKey: 'git', slug: 'project-ship', title: 'Ship It', sortOrder: 106, hasCodeFile: false },
+  {
+    courseKey: 'git',
+    slug: 'review-fixups',
+    title: 'Project 2: Review Round',
+    sortOrder: 107,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'review-update',
+    title: 'Update the Branch Under Review',
+    sortOrder: 108,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'review-merge',
+    title: 'Approved: Merge It',
+    sortOrder: 109,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'hotfix-worktree',
+    title: 'Project 3: Hotfix Day',
+    sortOrder: 110,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'hotfix-tag',
+    title: 'Ship the Hotfix',
+    sortOrder: 111,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'hotfix-main',
+    title: 'The Fix on main Too',
+    sortOrder: 112,
+    hasCodeFile: false,
+  },
 ];
 
 // A long course split into parts, by course key: each part's name and the
@@ -5585,7 +5627,18 @@ export const courseParts: Record<string, { key: string; title: string; lessons: 
     {
       key: 'final-project',
       title: 'Projects',
-      lessons: ['project-start', 'project-build', 'project-catch-up', 'project-ship'],
+      lessons: [
+        'project-start',
+        'project-build',
+        'project-catch-up',
+        'project-ship',
+        'review-fixups',
+        'review-update',
+        'review-merge',
+        'hotfix-worktree',
+        'hotfix-tag',
+        'hotfix-main',
+      ],
     },
   ],
 };

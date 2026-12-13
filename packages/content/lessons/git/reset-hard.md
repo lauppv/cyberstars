@@ -67,7 +67,7 @@ Your folder becomes exactly that commit. It is the strongest undo in Git.
 ### Think twice
 
 Uncommitted changes thrown away by `--hard` are gone for good. Commits can still be
-found for a while (you will see how in the last part), but only if you know how to
+found for a while (you will see how later in the course), but only if you know how to
 look. Before a `--hard`, run `git status` and `git log` and be sure.
 
 Untracked files are not touched: `git reset` only works on files Git tracks.

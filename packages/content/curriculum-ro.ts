@@ -1058,10 +1058,16 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     changelog: 'Un changelog din istorie',
     'git-archive': 'git archive: o versiune de descărcat',
     'recap-releases': 'Misiune: versiunea 2.1.1',
-    'project-start': 'Proiect final: un feature nou',
+    'project-start': 'Proiectul 1: un feature nou',
     'project-build': 'Îl construiești commit cu commit',
     'project-catch-up': 'Un coleg a schimbat main',
     'project-ship': 'Îl lansezi',
+    'review-fixups': 'Proiectul 2: runda de review',
+    'review-update': 'Actualizezi branch-ul aflat în review',
+    'review-merge': 'Aprobat: îl faci merge',
+    'hotfix-worktree': 'Proiectul 3: ziua hotfix-ului',
+    'hotfix-tag': 'Lansezi hotfix-ul',
+    'hotfix-main': 'Fix-ul și pe main',
   },
 };
 

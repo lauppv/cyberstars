@@ -1,0 +1,52 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C hotfix symbolic-ref --short HEAD",
+      "expected": "release-2.1",
+      "label": "~/hotfix is a worktree on release-2.1"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%s release-2.1",
+      "expected": "Fix the score of margaret",
+      "label": "Its newest commit is your fix"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r release-2.1",
+      "expected": "leaderboard.txt",
+      "label": "It changes only leaderboard.txt"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p release-2.1:leaderboard.txt | grep -c '^4. margaret 905$'",
+      "expected": "1",
+      "label": "margaret's score is 905"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars symbolic-ref --short HEAD",
+      "expected": "profile",
+      "label": "~/cyberstars is still on profile"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --name-only HEAD",
+      "expected": "index.html",
+      "label": "with your index.html change not committed"
+    },
+    {
+      "kind": "file_exists",
+      "path": "cyberstars/profile.html",
+      "label": "and your new profile.html"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git worktree add",
+      "pattern": "\\bgit\\s+worktree\\s+add\\b"
+    }
+  ]
+}
