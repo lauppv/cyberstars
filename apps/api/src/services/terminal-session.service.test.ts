@@ -245,6 +245,150 @@ describe('execCommand', () => {
     expect(result.output).toMatch(/1\s+echo 'it''s me'\n\s+2\s+history$/);
   });
 
+  describe('what the shell knows, from one command to the next', () => {
+    async function session(): Promise<(command: string) => Promise<string>> {
+      mockExistsSync.mockReturnValue(false);
+      const { sessionId } = await createSession('linux', 'test', 'user:1');
+      sessionsToClean.push(sessionId);
+      return async (command) => (await execCommand(sessionId, command, 'user:1')).output;
+    }
+
+    itDocker(
+      'keeps variables, exported ones, aliases, functions and $?',
+      async () => {
+        const run = await session();
+        expect(await run('echo "[$?]"')).toBe('[0]');
+        await run('x=5');
+        expect(await run('echo "[$x]"')).toBe('[5]');
+        await run('export GREETING=hello');
+        await run('printf \'#!/bin/bash\\necho "from a script: $GREETING"\\n\' > s.sh');
+        expect(await run('bash s.sh')).toBe('from a script: hello');
+        // Not exported, so a script doesn't see it
+        expect(await run('bash -c \'echo "[$x]"\'')).toBe('[]');
+        await run("alias ll='ls -d'");
+        expect(await run('ll /etc')).toBe('/etc');
+        await run('greet() { echo "hi $1"; }');
+        expect(await run('greet Ana')).toBe('hi Ana');
+        await run('ls nothere');
+        expect(await run('echo "status: $?"')).toBe('status: 2');
+        expect(await run('echo "status: $?"')).toBe('status: 0');
+        // Arrays, numbers and values over several lines come back as they were
+        await run('declare -a list=(a "b c"); declare -i n=4; text=$\'one\\ntwo\'');
+        expect(await run('echo "${list[1]} $((n + 1))"; echo "$text"')).toBe('b c 5\none\ntwo');
+        // An exported function too
+        await run('shout() { echo HEY; }; export -f shout');
+        expect(await run('bash -c shout')).toBe('HEY');
+        // Taken away, it stays away
+        await run('unset x; unalias ll; unset -f greet');
+        expect(await run('echo "[$x]"; type ll greet 2>&1 | grep -c "not found"')).toBe('[]\n2');
+        // `cd -` goes back to the folder before
+        await run('cd /etc');
+        await run('cd /tmp');
+        expect(await run('cd - >/dev/null; pwd')).toBe('/etc');
+      },
+      60_000,
+    );
+
+    itDocker(
+      'starts no command with an error it didn’t cause',
+      async () => {
+        const run = await session();
+        await run('x=1; readonly y=2; export Z=3');
+        expect(await run('echo ok')).toBe('ok');
+        expect(await run('echo "$y $Z"')).toBe('2 3');
+        // The student's own cd, pwd and echo don't change ours
+        await run('cd() { builtin cd "$@" && echo moved; }');
+        await run("alias pwd='echo nowhere'; alias echo='echo X'");
+        expect(await run('cd /etc')).toBe('moved');
+        expect(await run('builtin pwd')).toBe('/etc');
+        await run('unset -f cd; unalias pwd echo');
+        // Shell options don't carry on, nor break what follows in the same command
+        expect(await run('set -x; true')).toBe('+ true');
+        await run('set -C; echo kept > ~/f; false');
+        expect(await run('echo "$? $x"; cat ~/f')).toBe('1 1\nkept');
+        // A command reading its input gets none, and doesn't eat what follows
+        expect(await run('read -r line; echo "[$line]"; cat')).toBe('[]');
+        // A closing & and a comment are the student's
+        expect(await run('sleep 1 &')).toBe('');
+        expect(await run('echo hi # a comment')).toBe('hi');
+        expect(await run('echo hi \\')).toBe('hi');
+        // Nor a shell in POSIX mode
+        await run('set -o posix; x=7');
+        expect(await run('echo "$x"')).toBe('7');
+      },
+      60_000,
+    );
+
+    itDocker(
+      'keeps the state when the shell ends early, and says exit for an exit',
+      async () => {
+        const run = await session();
+        expect(await run('x=1; echo before; exit')).toBe('before\nexit');
+        expect(await run('echo "$? $x"; pwd')).toBe('0 1\n/home/student');
+        expect(await run('cd /etc; y=2; exit 3')).toBe('exit');
+        expect(await run('echo "$? $y"; pwd')).toBe('3 2\n/etc');
+        await run('quit() { z=3; exit 4; }');
+        expect(await run('quit')).toBe('exit');
+        expect(await run('echo "$? $z"')).toBe('4 3');
+        // A fatal error says only what it is
+        expect(await run('readonly r=1; r=2; echo never')).toMatch(
+          /^bash: line \d+: r: readonly variable$/,
+        );
+        expect(await run('echo "$? $r"')).toBe('1 1');
+        expect(await run('set -e; w=5; false; echo never')).toBe('');
+        expect(await run('echo "$? $w"')).toBe('1 5');
+        // A subshell's exit is the student's own
+        expect(await run('(exit 2); echo "$?"; v=$(exit 4); echo "$?"')).toBe('2\n4');
+        // A trap of the student's own isn't run at a command's normal end...
+        expect(await run("trap 'echo bye' EXIT; v=6")).toBe('');
+        expect(await run('echo "$v"')).toBe('6');
+        // ...and replaces ours when the command ends early
+        expect(await run("trap 'echo bye' EXIT; u=7; exit")).toBe('bye');
+        expect(await run('echo "[$u] $v"')).toBe('[] 6');
+      },
+      60_000,
+    );
+
+    itDocker(
+      'leaves the state as it was when it grows past its limit',
+      async () => {
+        const run = await session();
+        await run('cd /etc; kept=yes');
+        expect(await run('big=$(head -c 300000 /dev/zero | tr "\\0" a); echo "${#big}"')).toBe(
+          '300000\nbash: variables, aliases and functions over 256 KB in all, so what this command changed in them is not kept',
+        );
+        expect(await run('echo "${#big} $kept"; pwd')).toBe('0 yes\n/etc');
+        expect(await run('ls -a /tmp | grep -c shell')).toBe('1');
+      },
+      60_000,
+    );
+
+    itDocker(
+      'runs the command when the state can’t be read, and Reset starts clean',
+      async () => {
+        const run = await session();
+        // A command's own changes to the files are written over as it ends,
+        // so they are broken from outside, between two commands
+        const container = await run('hostname');
+        const between = (script: string) =>
+          execSync(`docker exec ${container} sh -c ${JSON.stringify(script)}`);
+        await run('x=1');
+        between("echo 'declare -- broken=(' > /tmp/.shell; echo nonsense > /tmp/.exit");
+        expect(await run('echo "ran [$x]"')).toBe('ran []');
+        await run('x=2');
+        between('chmod 000 /tmp/.shell; rm /tmp/.exit');
+        expect(await run('echo "ran [$x]"')).toBe('ran []');
+        // And the next one is kept again
+        await run('x=3');
+        expect(await run('echo "ran [$x]"')).toBe('ran [3]');
+        // Each session has a state of its own
+        const other = await session();
+        expect(await other('echo "[$x]"')).toBe('[]');
+      },
+      60_000,
+    );
+  });
+
   itDocker(
     'keeps what each command printed beside it, for the printed check',
     async () => {

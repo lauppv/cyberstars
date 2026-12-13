@@ -395,7 +395,12 @@ async function startSession(
       session.keep.push(await startProgram(containerId, i, program));
     }
 
-    await dockerExec(['exec', '-i', containerId, 'bash', '-c', 'cat > /tmp/.cwd'], 10_000, cwd);
+    // The first command's `$?` is 0, as in a new shell
+    await dockerExec(
+      ['exec', '-i', containerId, 'bash', '-c', 'cat > /tmp/.cwd && echo 0 > /tmp/.exit'],
+      10_000,
+      cwd,
+    );
     if (git) repo = await readRepo(session, cwd);
     if (session.filePanel) files = await listFiles(containerId);
   } catch (err) {
@@ -432,6 +437,85 @@ const HISTORY_SHOWN = 100;
 
 function shellQuote(text: string): string {
   return `'${text.replace(/'/g, "'\\''")}'`;
+}
+
+// What a shell knows that the next command's shell should too: the variables
+// (plain and exported), aliases and functions, written after each command
+// and read back before the next. Only the shell that runs the student's next
+// command reads it, never the judge's probes or a setup's programs. /tmp
+// holds 4 MB, so a state past its limit isn't written.
+const SHELL_STATE = '/tmp/.shell';
+const SHELL_STATE_MAX = 256 * 1024;
+// Bash's own variables, left out of the state: the read-only ones would start
+// every command with an error once read back, the rest change by themselves
+// or do something when set (RANDOM seeds, SECONDS restarts the clock,
+// BASH_ARGV0 renames the shell). PWD comes from the folder.
+const BASH_OWN = [
+  'BASH*',
+  ...['DIRSTACK', 'EPOCHREALTIME', 'EPOCHSECONDS', 'EUID', 'FUNCNAME', 'GROUPS', 'HISTCMD'],
+  ...['LINENO', 'PIPESTATUS', 'PPID', 'PWD', 'RANDOM', 'SECONDS', 'SHELLOPTS', 'SHLVL'],
+  ...['SRANDOM', 'UID', '_'],
+].join('|');
+
+// The script a command runs in: a fresh `bash -s` that gets the session's
+// history, folder, state and the last command's exit status first, so to the
+// student it is one shell. Aliases work only when told (a shell reading a
+// script ignores them) and only from the line after they are read, so the
+// state comes on a line of its own. A state that can't be read is passed
+// over in silence: the command runs all the same.
+//
+// The command and everything after it are one list, which bash reads whole
+// before it runs any of it, so a command reading its stdin (`cat`, `read`)
+// can't eat what follows. An end of line and an empty line follow the
+// command, so a closing `&`, `\` or `#` comment stays the student's. Their
+// own aliases and functions apply on that line too, so ours go by `\builtin`
+// and the programs by their path; `>|` writes over noclobber, and what comes
+// after runs with errors and xtrace sent nowhere.
+//
+// A command that ends the shell early (`exit`, a fatal error such as setting
+// a read-only variable, `set -e`) leaves through the EXIT trap, which keeps
+// the state and `$?` all the same and ends the script as a success, so the
+// student gets what was printed. Nothing closes: `exit` only prints `exit`,
+// as bash does as it leaves. Subshells don't run the trap, and the normal
+// end takes it away first; a `trap ... EXIT` of the student's own replaces it
+// for that command. A command stopped at the time limit runs it too, but
+// `timeout` still fails the run.
+//
+// The aliases come last in the state: a function's body is read again when
+// the state is, and the ones it was written before mustn't change it. The
+// state is written to the side and moved in place only once whole and within
+// its limit, past which the student is told.
+function commandScript(command: string, history: string[]): string {
+  const past = history.slice(-HISTORY_SHOWN).map((line) => `history -s ${shellQuote(line)}`);
+  const write = [
+    '\\builtin set +e +o pipefail',
+    '\\builtin mapfile -t __cyberstars_names < <(\\builtin compgen -v)',
+    '{ for __cyberstars_name in "${__cyberstars_names[@]}"; do ' +
+      `case $__cyberstars_name in ${BASH_OWN}) ;; *) \\builtin declare -p -- "$__cyberstars_name" ;; esac; done; ` +
+      '\\builtin declare -f; \\builtin declare -Fx; \\builtin alias -p; } ' +
+      `| /usr/bin/head -c ${SHELL_STATE_MAX + 1} >| ${SHELL_STATE}.new`,
+    '__cyberstars_status="${PIPESTATUS[*]}"',
+    `__cyberstars_size=$(/usr/bin/stat -c %s ${SHELL_STATE}.new)`,
+    `if [[ $__cyberstars_status == "0 0" ]] && (( __cyberstars_size <= ${SHELL_STATE_MAX} )); ` +
+      `then /usr/bin/mv -f ${SHELL_STATE}.new ${SHELL_STATE}; ` +
+      `else /usr/bin/rm -f ${SHELL_STATE}.new; (( __cyberstars_size > ${SHELL_STATE_MAX} )) && ` +
+      `\\builtin echo ${shellQuote(`bash: variables, aliases and functions over ${SHELL_STATE_MAX / 1024} KB in all, so what this command changed in them is not kept`)}; fi`,
+  ].join('; ');
+  const keep = `\\builtin pwd >| /tmp/.cwd; ( ${write} )`;
+  const early =
+    '{ \\builtin echo $? >| /tmp/.exit; ' +
+    'if [[ $BASH_COMMAND == exit || $BASH_COMMAND == "exit "* ]]; then \\builtin echo exit; fi; ' +
+    `${keep}; } 2>/dev/null; \\builtin exit 0`;
+  return [
+    'shopt -s expand_aliases',
+    ...past,
+    'cd -- "$(< /tmp/.cwd)" || { echo 1 >| /tmp/.exit; pwd >| /tmp/.cwd; exit 0; }',
+    `source ${SHELL_STATE} </dev/null >/dev/null 2>&1`,
+    `\\builtin trap ${shellQuote(early)} EXIT`,
+    `(\\builtin exit $(< /tmp/.exit)) 2>/dev/null; { ${command}`,
+    '',
+    `} 2>&1; { \\builtin echo $? >| /tmp/.exit; \\builtin trap - EXIT; ${keep}; } 2>/dev/null`,
+  ].join('\n');
 }
 
 // Starts one of the setup's programs: a shell reading its script from a pipe
@@ -535,19 +619,22 @@ const START_TIME = (pid: string) => `sed 's/.*) //' /proc/${pid}/stat 2>/dev/nul
 // or when it can't look (a fork of its own failed, say). A process that ended
 // and waits to be reaped runs nothing and doesn't count, nor does the sleep
 // PID 1 starts again each time it is killed (SANDBOX_KEEPALIVE): a child of
-// PID 1 running the sleep binary itself. Rejects when docker fails or runs
-// out of time too, as something of the student's may still run.
+// PID 1 in PID 1's own session, running the sleep binary itself. A `sleep`
+// the student left in the background is a child of PID 1 too once its shell
+// ends, but in the session of the `docker exec` that started it, and no
+// process can join PID 1's. Rejects when docker fails or runs out of time
+// too, as something of the student's may still run.
 function killLeftoversBut(containerId: string, keep: string[]): Promise<void> {
   // Sets `left` to the student's processes but PID 1, this shell and the
-  // spared ones, reading the state, parent and start time from
-  // /proc/<pid>/stat (fields 3, 4 and 22, counted after the name, see
+  // spared ones, reading the state, parent, session and start time from
+  // /proc/<pid>/stat (fields 3, 4, 6 and 22, counted after the name, see
   // START_TIME)
   const look =
     'look() { all=$(ps -o pid= -u student) || return 1; left=; for p in $all; do ' +
     'case " 1 $$ " in *" $p "*) continue ;; esac; ' +
     `st=$(sed 's/.*) //' /proc/$p/stat 2>/dev/null) || { [ -e /proc/$p ] && return 1; continue; }; ` +
     'set -- $st; [ "$1" = Z ] && continue; ' +
-    '[ "$2" = 1 ] && [ "$(readlink /proc/$p/exe)" = /usr/bin/sleep ] && continue; ' +
+    '[ "$2" = 1 ] && [ "$4" = 1 ] && [ "$(readlink /proc/$p/exe)" = /usr/bin/sleep ] && continue; ' +
     `case " ${keep.join(' ')} " in *" $p:\${20} "*) ;; *) left="$left $p" ;; esac; done; }`;
   const stop = keep.length
     ? 'for i in 1 2 3; do look || exit 1; kill -STOP $left 2>/dev/null; done; look || exit 1; kill -9 $left 2>/dev/null'
@@ -603,13 +690,7 @@ export async function execCommand(
     // if the run below throws
     const printedAt = session.printed.push(null) - 1;
 
-    // A shell started for one command keeps no history, so the session's is
-    // handed to it first, for `history` to list
-    const past = session.history
-      .slice(-HISTORY_SHOWN)
-      .map((line) => `history -s ${shellQuote(line)}`)
-      .join('\n');
-    const script = `${past}\ncd "$(cat /tmp/.cwd)" && { ${command}; } 2>&1; echo $? > /tmp/.exit; pwd > /tmp/.cwd`;
+    const script = commandScript(command, session.history);
 
     let output: string;
     // Only what a command that ran to its end printed
