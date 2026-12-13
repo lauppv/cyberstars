@@ -1,53 +1,43 @@
-Pe o stație spațială contează să știi când se întâmplă lucrurile. Comanda
-`date` afișează data și ora curentă:
+Orice notiță despre un incident începe cu momentul în care s-a întâmplat. **date** afișează
+data și ora:
 
 ```bash
 date
 ```
 
 ```text
-Mon Mar 17 14:32:01 UTC 2157
+Mon Nov 30 09:14:02 UTC 2026
 ```
 
-Comanda `uptime` îți spune de cât timp rulează sistemul de la ultima pornire:
+După un `+` îți alegi singur forma, cu coduri care încep cu `%`:
+
+| Cod            | Afișează                           |
+| -------------- | ---------------------------------- |
+| `%Y` `%m` `%d` | anul, luna, ziua: `2026` `11` `30` |
+| `%H:%M`        | orele și minutele                  |
+| `%F`           | toată data ca `2026-11-30`         |
+| `%A`           | numele zilei                       |
 
 ```bash
-uptime
+date +%F
 ```
 
-```text
- 14:32:01 up 42 days,  3:17,  1 user,  load average: 0.12, 0.08, 0.05
-```
+`2026-11-30` se sortează corect ca text, de aceea e forma de folosit în numele de fișiere.
 
-Această stație a fost online 42 de zile fără repornire, o stabilitate
-impresionantă.
-
-### Reactualizarea comenzilor anterioare
-
-Comanda `history` arată fiecare comandă pe care ai tastat-o în sesiunea curentă
-(și deseori și în cele precedente):
-
-```bash
-history
-```
-
-```text
-    1  ls
-    2  cd logs
-    3  grep error sistem.log
-    4  history
-```
-
-Ca să rulezi din nou o comandă anterioară, apasă săgeata în sus: fiecare apăsare
-aduce comanda dinainte, gata de modificat sau de rulat cu Enter. Asta economisește
-timp atunci când repeți comenzi complexe.
+**history** listează comenzile pe care le-ai scris în acest terminal, numerotate.
+`history 5` le arată doar pe ultimele cinci. `!42` rulează din nou comanda cu numărul 42,
+iar `!!` pe ultima: util, dar citește întâi ce va rula.
 
 ---
 
-## Misiune: Înregistrează Ora
+## Misiune: Notează
 
-Protocolul stației cere un jurnal de tură scris la începutul fiecărei gărzi. Scrie `evidente-schimb/jurnal-schimb.txt` cu data și ora curentă pe prima linie și de cât timp funcționează stația pe a doua. Apoi revezi lista numerotată a comenzilor pe care le-ai tastat în sesiunea asta.
+Începe notițele nopții:
+
+1. Salvează data de azi, în forma `YYYY-MM-DD`, în `~/.cache-sync/notes/today.txt`.
+2. Uită-te înapoi la ultimele zece comenzi pe care le-ai scris.
 
 **Rezultat așteptat**
 
-`evidente-schimb/jurnal-schimb.txt` are două linii, ora și apoi timpul de funcționare al stației, iar tu ți-ai văzut comenzile numerotate.
+`.cache-sync/notes/today.txt` conține data de azi ca `YYYY-MM-DD`, făcută de `date`, iar
+ultimele tale zece comenzi au fost pe ecran.

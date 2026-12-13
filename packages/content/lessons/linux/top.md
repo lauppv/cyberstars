@@ -1,41 +1,37 @@
-While `ps` gives you a one-time snapshot, the `top` command shows a **live,
-continuously updating** view of processes, sorted by CPU or memory usage. It is the
-station engineer's dashboard.
-
-In a full terminal you would simply type:
+`ps` is a photo; **top** is a live view. It refreshes every few seconds, with the busiest
+processes on top, and above them a summary of the machine: how long it has been up, its
+load, its memory.
 
 ```bash
 top
 ```
 
-It takes over your screen and refreshes every few seconds. Press `q` to quit.
+Inside it, `M` sorts by memory, `P` by processor, and `q` quits.
 
-Since our sandbox does not have an interactive screen, you can get similar results
-with `ps aux --sort`:
+In a script, or here, the live screen is in the way. `-b` (batch) prints instead of
+redrawing, `-n 1` stops after one round, and `-o %MEM` sorts by memory:
 
 ```bash
-ps aux --sort=-%cpu
+top -b -n 1 -o %MEM | head -n 12
 ```
 
-```text
-USER       PID %CPU %MEM  ...  COMMAND
-root        42  8.2  1.4  ...  /usr/bin/reactor-monitor --port=7700
-root       305  1.1  0.8  ...  /usr/sbin/life-support
-student   1201  0.0  0.2  ...  bash
-```
+The first lines are the summary, then the column names, then the processes, the one
+with the most memory first.
 
-The `-%cpu` means "sort by CPU, descending": the hungriest process appears first.
-You can also sort by memory: `--sort=-%mem`.
-
-On a real station you would use `top` or its friendlier cousin `htop` to watch
-processes live. Here in the sandbox, `ps aux --sort` is your practical equivalent.
+`ps` can sort too: `ps aux --sort=-%mem` lists the processes from the most memory to the
+least. The `-` in front of `%mem` means "biggest first".
 
 ---
 
-## Mission: Runaway Process Hunt
+## Mission: The Heavy One
 
-The station's main computer is running out of memory, and the bridge wants a written report on the culprit before the alarms trigger. Save the process list's heading line and the one process holding the most memory, nothing else, as `memory-report/top-offender.txt`.
+Something is eating the server's memory. Look at it two ways:
+
+1. One round of `top`, sorted by memory.
+2. A `ps` list sorted from the most memory down, cut to its column names and the one
+   process that uses the most.
 
 **Expected result**
 
-`memory-report/top-offender.txt` has two lines: the heading of the process list, and the process that holds the most memory.
+`top`'s view sorted by memory is on the screen, and so is the line of the process that
+uses the most memory, under the column names.

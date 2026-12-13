@@ -1,28 +1,26 @@
-Felicitări, cadet. Ai învățat navigare, gestionarea fișierelor, căutare,
-pipeline-uri, procesare de text, permisiuni și unelte de sistem. Acum este
-momentul să te dovedești.
+Proiectul acesta cere tot ce ai învățat de la începutul cursului: orientarea, fișierele,
+căutarea, pipe-urile, uneltele de text și procesele, într-o singură noapte încurcată.
 
-Directorul Centru de Comandă al stației este o harababură. Un ofițer anterior
-a lăsat fișiere împrăștiate prin foldere greșite, permisiuni stricate și niciun
-raport de sinteză. Ofițerul tău comandant are nevoie ca directorul să fie
-organizat și un raport final generat înainte să înceapă următorul schimb.
+Plănuiește înainte să scrii: întâi te uiți (`ps`, `ls`, `du`), apoi acționezi (`kill`,
+`rm`), iar nota o scrii la final. Verifică fiecare pas înainte de următorul.
 
 ---
 
-## Misiune: Reorganizarea Centrului de Comandă
+## Misiune: Tura de noapte
 
-Un ofițer din tura anterioară a lăsat Centrul de Comandă în haos: totul aruncat în `intrari/`, nimic sortat, setările de securitate deschise oricui și niciun raport pentru comandă. Căpitanul vrea totul reparat înainte de următoarea rotație a echipajului. Nimeni nu-ți spune cum; ai uneltele.
+Cele două joburi de export de azi-noapte, `export-clients` și `export-cards`, s-au blocat
+amândouă. Fă ordine după ele:
 
-Ordinele căpitanului:
-
-- Jurnalele stau în `jurnale/`, iar fișierele de configurare în `config/`. Notițele personale ale ofițerului rămân în `intrari/`, singure.
-- `rapoarte/probleme-critice.txt`: fiecare linie `CRITICAL` din toate jurnalele, fiecare cu jurnalul din care vine.
-- `rapoarte/config-sortat.txt`: fiecare setare din toate fișierele de configurare, într-o singură listă alfabetică.
-- `config/securitate.conf` ține datele de acces: doar proprietarul lui îl poate citi sau modifica, iar nimeni altcineva nu primește nimic.
-- `rapoarte/rezumat-misiune.txt`: data și ora curentă pe prima linie, `Stare: complet` pe a doua.
-
-Tot ce e în rapoarte vine direct din fișiere și din sistem, nu scris de mână, în afară de linia de stare.
+1. Oprește ambele joburi de export. Unul dintre ele nu răspunde la o cerere politicoasă.
+   Serverul web trebuie să meargă mai departe.
+2. Fiecare job a lăsat fișiere `.part` în `halvenor/data/exports/tmp`. Șterge fiecare
+   fișier `.part` de acolo, și nimic altceva.
+3. Logul lor este `halvenor/app/logs/export.log`. Salvează fiecare mesaj de eroare diferit
+   din el o singură dată, sortate de la A la Z, în `~/.cache-sync/notes/night-shift.txt`:
+   doar mesajul, cuvintele de după `ERROR `, fără dată și oră.
 
 **Rezultat așteptat**
 
-`intrari/` ține doar notițele, fiecare jurnal și fișier de configurare e în folderul lui, `securitate.conf` e închis pentru oricine în afară de proprietar, iar cele trei rapoarte spun ce a cerut căpitanul. Stația contează pe tine, cadet.
+Niciun job de export nu mai rulează, iar serverul web da.
+`halvenor/data/exports/tmp` nu mai are fișiere `.part` și păstrează restul.
+`night-shift.txt` listează fiecare mesaj de eroare din log o dată, de la A la Z.

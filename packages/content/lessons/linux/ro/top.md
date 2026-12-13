@@ -1,43 +1,37 @@
-În timp ce `ps` îți oferă o instantanee unică, comanda `top` îți arată o vedere
-**live, actualizată continuu** a proceselor, sortate după consumul de CPU sau
-memorie. Este tabloul de bord al inginerului de stație.
-
-Într-un terminal complet ai tasta pur și simplu:
+`ps` e o fotografie; **top** e o imagine în direct. Se reîmprospătează la câteva secunde,
+cu procesele cele mai ocupate sus, iar deasupra lor un rezumat al mașinii: de cât timp
+merge, cât e de încărcată, câtă memorie are.
 
 ```bash
 top
 ```
 
-Comanda preia ecranul și se reîmprospătează la câteva secunde. Apasă `q` pentru a
-ieși.
+În el, `M` sortează după memorie, `P` după procesor, iar `q` iese.
 
-Pentru că sandbox-ul nostru nu are un ecran interactiv, poți obține rezultate
-asemănătoare cu `ps aux --sort`:
+Într-un script, sau aici, ecranul în direct încurcă. `-b` (batch) afișează în loc să
+redeseneze, `-n 1` se oprește după o tură, iar `-o %MEM` sortează după memorie:
 
 ```bash
-ps aux --sort=-%cpu
+top -b -n 1 -o %MEM | head -n 12
 ```
 
-```text
-USER       PID %CPU %MEM  ...  COMMAND
-root        42  8.2  1.4  ...  /usr/bin/reactor-monitor --port=7700
-root       305  1.1  0.8  ...  /usr/sbin/life-support
-student   1201  0.0  0.2  ...  bash
-```
+Primele linii sunt rezumatul, apoi numele coloanelor, apoi procesele, cel cu cea mai multă
+memorie primul.
 
-`-%cpu` înseamnă „sortează după CPU, descrescător”: procesul cel mai lacom apare
-primul. Poți sorta și după memorie: `--sort=-%mem`.
-
-Pe o stație reală ai folosi `top` sau varianta sa mai prietenoasă, `htop`, ca să
-urmărești procesele live. Aici, în sandbox, `ps aux --sort` este echivalentul
-practic.
+Și `ps` poate sorta: `ps aux --sort=-%mem` listează procesele de la cea mai multă memorie
+la cea mai puțină. `-` din fața lui `%mem` înseamnă „cel mai mare primul”.
 
 ---
 
-## Misiune: Vânătoarea Procesului Scăpat de Sub Control
+## Misiune: Cel greu
 
-Calculatorul principal al stației rămâne fără memorie, iar puntea vrea un raport scris despre vinovat înainte să pornească alarmele. Salvează linia de titlu a listei de procese și singurul proces care ține cea mai multă memorie, nimic altceva, ca `raport-memorie/vinovat-principal.txt`.
+Ceva mănâncă memoria serverului. Uită-te în două feluri:
+
+1. O tură de `top`, sortată după memorie.
+2. O listă `ps` sortată de la cea mai multă memorie în jos, tăiată la numele coloanelor
+   și la singurul proces care folosește cea mai multă.
 
 **Rezultat așteptat**
 
-`raport-memorie/vinovat-principal.txt` are două linii: titlul listei de procese și procesul care ține cea mai multă memorie.
+Imaginea lui `top` sortată după memorie e pe ecran, la fel și linia procesului care
+folosește cea mai multă memorie, sub numele coloanelor.

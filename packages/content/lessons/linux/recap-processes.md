@@ -1,19 +1,28 @@
-Chapter 8 was about the system itself: which programs are running, stopping one, how much disk is used, and when things happened.
+Looking after a machine, in one table:
 
-When something goes wrong on a real machine, this is where you start looking.
+| Command                                      | Does                                    |
+| -------------------------------------------- | --------------------------------------- |
+| `ps aux`, `pgrep -af name`                   | what runs, with full command lines      |
+| `top -b -n 1 -o %MEM`, `ps aux --sort=-%mem` | who uses the most                       |
+| `kill PID`, `kill -9 PID`                    | asks a process to stop, ends it at once |
+| `df -h`, `du -sh *`                          | free space, what takes it               |
+| `date +%F`, `history`                        | when, and what you did                  |
+
+A health note puts these side by side, so the next person sees the machine as you saw
+it.
 
 ---
 
-## Mission: System Health Inspection
+## Mission: The Health Note
 
-The station is approaching a debris field, and the captain wants a systems check on file before entry. Check how much disk space the station has left, then write `inspection.txt`:
+Write `~/.cache-sync/notes/health.txt` in three parts, each from a command:
 
-1. the date and time of the inspection, on the first line;
-2. the process lines of the reactor monitor and of life support, to prove both are running;
-3. how much room the `logs` folder takes, in all and readable at a glance, on the last line.
-
-Every line comes straight from the system, not typed by hand.
+1. Its first line: today's date as `YYYY-MM-DD`.
+2. Then the line of every Halvenor process, with its PID and full command line (their
+   command lines all hold `halvenor`).
+3. Last, the line `df -h` prints for your home folder's disk, without its column names.
 
 **Expected result**
 
-`inspection.txt` opens with the timestamp, shows the reactor monitor and life support running, and ends with the size of `logs`.
+`health.txt` starts with today's date, lists each Halvenor process with its command line,
+and ends with the `df -h` line of your home's disk.

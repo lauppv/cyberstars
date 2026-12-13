@@ -2,28 +2,19 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "ps -eo args= | grep -c '^/usr/bin/nav-computer'",
+      "cmd": "ps -eo args= | grep -c '^/opt/halvenor/export-clients'",
       "expected": "0"
     },
     {
       "kind": "command_output",
-      "cmd": "ps -eo args= | grep -c -e '^/usr/bin/reactor-monitor' -e '^/usr/sbin/life-support'",
+      "cmd": "ps -eo args= | grep -c -e '^/usr/bin/halvenor-web' -e '^/usr/bin/halvenor-mail'",
       "expected": "2"
-    },
-    {
-      "kind": "file_contains",
-      "path": "incident-log/after-kill.txt",
-      "text": "reactor-monitor"
-    },
-    {
-      "kind": "command_output",
-      "cmd": "grep -c nav-computer incident-log/after-kill.txt",
-      "expected": "0"
     }
   ],
   "requires": [
     {
       "kind": "command",
+      "name": "kill",
       "pattern": "^(?=.*\\bkill\\b)(?=.*(-9|-(SIG)?KILL|-[sn]\\s*(9|(SIG)?KILL)|--signal[=\\s]\\s*(9|(SIG)?KILL))\\b)"
     }
   ]

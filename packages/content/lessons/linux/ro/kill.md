@@ -1,49 +1,42 @@
-Uneori un proces se comportă urât: îngheață, consumă tot CPU-ul sau pur și
-simplu trebuie oprit. Comanda `kill` trimite un **semnal** către un proces,
-cerându-i (sau forțându-l) să se termine.
-
-Forma de bază este: `kill PID`.
+Un proces care s-a blocat nu se oprește singur. **kill** îi trimite un **semnal**, un
+mesaj care îi cere să se oprească, după PID-ul lui:
 
 ```bash
-kill 510
+kill 412
 ```
 
-Aceasta trimite semnalul **15 (SIGTERM)**, un politicos „te rog să te oprești”.
-Majoritatea programelor bine educate își fac curățenie și ies.
+Dacă nu spui care, `kill` trimite `TERM`, cererea politicoasă: programul își poate salva
+munca și se poate încheia curat. Cele mai multe o fac.
 
-### Forțarea unui proces încăpățânat
-
-Dacă un proces ignoră SIGTERM, trimite semnalul **9 (SIGKILL)**, o terminare
-imediată și necondiționată:
+Un program blocat, sau care ignoră `TERM`, are nevoie de `KILL`, pe care programul nu-l
+poate prinde sau refuza: sistemul îl încheie imediat.
 
 ```bash
-kill -9 510
+kill -9 412
 ```
 
-Procesul nu mai are șansa să curețe nimic; kernelul îl distruge instantaneu.
-Folosește `-9` doar când semnalul politicos eșuează.
+`-9` și `-KILL` sunt același semnal. Folosește-l la final: programul nu mai are ocazia să
+facă ordine, așa că întâi cere politicos și așteaptă o clipă.
 
-### Joburi în fundal cu &
+| Comandă       | Face                                          |
+| ------------- | --------------------------------------------- |
+| `kill PID`    | îi cere să se oprească (`TERM`)               |
+| `kill -9 PID` | îl încheie imediat (`KILL`)                   |
+| `pkill nume`  | trimite semnalul fiecărui proces cu acel nume |
+| `kill -l`     | listează toate semnalele                      |
 
-Poți porni un proces în fundal adăugând `&` la sfârșit:
-
-```bash
-sleep 300 &
-```
-
-```text
-[1] 1312
-```
-
-Shell-ul îți dă PID-ul (`1312`) ca să-l poți opri ulterior cu `kill`, dacă e
-nevoie.
+`pgrep` găsește întâi PID-ul. Contul tău poate opri doar procesele lui; `root` poate opri
+orice.
 
 ---
 
-## Misiune: Oprește Calculatorul de Navigație Blocat
+## Misiune: Deblochează-l
 
-Calculatorul de navigație s-a blocat în mijlocul unui calcul și nu mai răspunde la o cerere politicoasă de oprire. Pilotul vrea să dispară, și doar el: monitorul reactorului și suportul vital rămân pornite. Găsește-i procesul și oprește-l cu forța, apoi păstrează o listă proaspătă a proceselor care încă rulează ca `jurnal-incident/dupa-oprire.txt`.
+Exportul clienților atârnă de toată noaptea și ține memoria serverului. Oprește-l. Nu
+răspunde la o cerere politicoasă, așa că verifică dacă a dispărut cu adevărat. Serverul web
+și coada de mail trebuie să meargă mai departe.
 
 **Rezultat așteptat**
 
-Calculatorul de navigație nu mai rulează, celelalte programe ale stației da, iar `jurnal-incident/dupa-oprire.txt` e o listă de procese fără el.
+Jobul de export nu mai rulează, încheiat cu `KILL`, iar serverul web și coada de mail încă
+rulează.

@@ -1,52 +1,47 @@
-Every station has limited storage. Two commands help you monitor disk space:
+A full disk stops everything: logs can't be written, uploads fail, databases freeze. Two
+commands find the space.
 
-**`df`** (disk free) shows how much space is available on each mounted filesystem.
-Add `-h` for human-readable sizes:
+**df** (disk free) shows each disk: its size, how much is used, how much is left, and
+where it is mounted. `-h` writes the sizes for humans, in K, M and G:
 
 ```bash
-df -h
+df -h ~
 ```
 
 ```text
-Filesystem      Size  Used Avail Use% Mounted on
-/dev/sda1        50G   32G   18G  64% /
-tmpfs           2.0G     0  2.0G   0% /tmp
+Filesystem  Size  Used Avail Use% Mounted on
+tmpfs        16M  9.1M  7.0M  57% /home/student
 ```
 
-**`du`** (disk usage) shows how much space a directory or file occupies:
+Given a path, `df` shows only the disk that path is on.
+
+**du** (disk usage) says how much space files and folders take. `-s` gives one total for
+each name instead of every folder inside it, and `-h` again makes it readable:
 
 ```bash
-du -h logs/
+du -sh photos/*
 ```
 
 ```text
-4.0K    logs/access.log
-12K     logs/error.log
-16K     logs/
+1.2G    photos/2024
+340M    photos/2025
 ```
 
-### Summarize a directory
-
-When you only want the total size without listing every file, use `-s`
-(summary):
-
-```bash
-du -sh logs/
-```
-
-```text
-16K     logs/
-```
-
-Together: `df -h` answers "how full is the disk?" and `du -sh FOLDER` answers "how
-big is this folder?"
+`du -sh * | sort -h` puts the biggest last: the quickest way to find what fills a disk.
 
 ---
 
-## Mission: Storage Audit
+## Mission: The Full Disk
 
-The engineers suspect `cargo-bay` is eating into the station's disk reserves. Before they approve the next archive, look at how much space the station's filesystems have left, then file one line in `audit/storage-report.txt`: the total size of `cargo-bay`, everything inside it counted, in units a person reads at a glance.
+The stuck export also filled the disk. Find out:
+
+1. How much space is left on the disk of your home folder, in human sizes.
+2. Which folder of `halvenor/data` takes the most space: show the size of each one.
+
+Then find the half-written file the export left behind in that folder, and delete it.
+Nothing else goes.
 
 **Expected result**
 
-`audit/storage-report.txt` holds a single line: a size like `12K` followed by `cargo-bay`.
+The free space of your home's disk and the size of each folder of `halvenor/data` are
+on the screen, and the export's half-written `.part` file is gone, everything else kept.

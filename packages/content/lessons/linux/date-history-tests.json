@@ -2,24 +2,20 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "wc -l < shift-records/shift-log.txt",
-      "expected": "2"
-    },
-    {
-      "kind": "command_output",
-      "cmd": "head -n 1 shift-records/shift-log.txt | grep -c ' 20[0-9][0-9]$'",
-      "expected": "1"
-    },
-    {
-      "kind": "command_output",
-      "cmd": "tail -n 1 shift-records/shift-log.txt | grep -c 'load average'",
-      "expected": "1"
+      "cmd": "[ \"$(cat .cache-sync/notes/today.txt)\" = \"$(date +%F)\" ] && echo same",
+      "expected": "same"
     }
   ],
   "requires": [
     {
       "kind": "command",
-      "name": "history"
+      "name": "date",
+      "pattern": "^\\s*date\\s+\\S*%"
+    },
+    {
+      "kind": "command",
+      "name": "history",
+      "pattern": "^\\s*history\\s+10\\s*$"
     }
   ]
 }

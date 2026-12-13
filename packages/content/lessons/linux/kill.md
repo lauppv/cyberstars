@@ -1,48 +1,42 @@
-Sometimes a process misbehaves: it freezes, consumes all the CPU, or simply needs
-to be stopped. The `kill` command sends a **signal** to a process, asking (or
-forcing) it to terminate.
-
-The basic usage is: `kill PID`.
+A process that hangs won't stop on its own. **kill** sends it a **signal**, a message
+that asks it to stop, by its PID:
 
 ```bash
-kill 510
+kill 412
 ```
 
-This sends signal **15 (SIGTERM)**, a polite "please shut down." Most well-behaved
-programs will clean up and exit.
+Without saying which, `kill` sends `TERM`, the polite request: the program may save its
+work and end cleanly. Most do.
 
-### Forcing a stubborn process
-
-If a process ignores SIGTERM, send signal **9 (SIGKILL)**, an immediate,
-unconditional termination:
+A program that is stuck, or that ignores `TERM`, needs `KILL`, which the program can't
+catch or refuse: the system ends it at once.
 
 ```bash
-kill -9 510
+kill -9 412
 ```
 
-The process gets no chance to clean up; the kernel destroys it instantly. Use `-9`
-only when the polite signal fails.
+`-9` and `-KILL` are the same signal. Use it last: the program gets no chance to clean
+up, so ask politely first and wait a moment.
 
-### Background jobs with &
+| Command       | Does                                             |
+| ------------- | ------------------------------------------------ |
+| `kill PID`    | asks it to stop (`TERM`)                         |
+| `kill -9 PID` | ends it at once (`KILL`)                         |
+| `pkill name`  | sends the signal to every process with that name |
+| `kill -l`     | lists every signal                               |
 
-You can start a process in the background by appending `&`:
-
-```bash
-sleep 300 &
-```
-
-```text
-[1] 1312
-```
-
-The shell gives you its PID (`1312`) so you can `kill` it later if needed.
+`pgrep` finds the PID first. Your account may only stop its own processes; `root` may
+stop any.
 
 ---
 
-## Mission: Terminate the Frozen Nav-Computer
+## Mission: Unstick It
 
-The navigation computer locked up mid-calculation and no longer answers a polite request to stop. The pilot needs it gone, and only it: the reactor monitor and life support keep running. Find its process and stop it by force, then file a fresh list of the processes still running as `incident-log/after-kill.txt`.
+The client export has been hanging all night and holds the server's memory. Stop it.
+It doesn't answer a polite request, so check it is really gone. The web server and the
+mail queue must keep running.
 
 **Expected result**
 
-The navigation computer is no longer running, the other station programs are, and `incident-log/after-kill.txt` is a process list without it.
+The export job is no longer running, ended with `KILL`, and the web server and the mail
+queue still are.

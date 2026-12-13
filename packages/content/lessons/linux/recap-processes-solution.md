@@ -1,7 +1,6 @@
 ```bash
-df -h
-date > inspection.txt
-ps aux | grep -e reactor-monitor -e life-support | grep -v grep >> inspection.txt
-du -sh logs >> inspection.txt
-cat inspection.txt
+date +%F > ~/.cache-sync/notes/health.txt
+pgrep -af halvenor >> ~/.cache-sync/notes/health.txt
+df -h ~ | tail -n 1 >> ~/.cache-sync/notes/health.txt
+cat ~/.cache-sync/notes/health.txt
 ```
