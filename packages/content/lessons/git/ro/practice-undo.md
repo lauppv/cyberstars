@@ -3,8 +3,8 @@ Oliver: Dimineață proastă. Commit-ul meu "Change the leaderboard format" a sc
 Maya: Și uită-te în folderul tău înainte: ai pus din greșeală în staging un secrets.txt, iar README.md are două greșeli de scriere.
 ```
 
-Trei greșeli, fiecare cu altă unealtă. Întrebarea pe care ți-o pui de fiecare dată e
-**unde e greșeala**:
+Trei greșeli, și fiecare are nevoie de altă unealtă. Ca s-o alegi pe cea potrivită,
+întreabă-te de fiecare dată: **unde e greșeala?**
 
 | Unde e                                   | Unealta                       |
 | ---------------------------------------- | ----------------------------- |
@@ -13,12 +13,12 @@ Trei greșeli, fiecare cu altă unealtă. Întrebarea pe care ți-o pui de fieca
 | într-un commit pe care îl au și alții    | `git revert <commit>`         |
 | în ultimele tale commit-uri, neîmpărțite | `git reset`                   |
 
-Contează și ordinea: Git nu face revert cât timp ai în folder schimbări care îl
-încurcă, așa că întâi faci ordine în folderul tău. `git status` îți spune unde e
+Contează și ordinea: Git nu face revert cât timp folderul tău are schimbări care îi
+stau în cale. Așa că fă întâi ordine în folderul tău. `git status` îți spune unde e
 fiecare fișier.
 
-`secrets.txt` conține o parolă: nu trebuie să ajungă niciodată într-un commit. Păstrezi
-fișierul, dar în afara lui Git.
+`secrets.txt` conține o parolă: nu trebuie să ajungă niciodată într-un commit.
+Păstrează fișierul, dar în afara lui Git.
 
 ---
 

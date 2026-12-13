@@ -2,15 +2,15 @@
 Maya: Văd notes.txt în zona ta de staging. Sunt notițele tale, nu? Nu au ce căuta în proiect. Scoate-le din commit, dar nu le șterge.
 ```
 
-`git add .` e rapid și uneori ia și un fișier pe care nu-l voiai. Înainte de commit îl
-poți scoate din zona de staging:
+`git add .` e rapid, și uneori pune în cutie un fișier pe care nu-l voiai acolo. Nicio
+problemă: înainte de commit, îl poți scoate înapoi din zona de staging.
 
 ```bash
 git restore --staged todo.txt
 ```
 
-Fișierul iese din zona de staging și atât. Schimbările lui rămân în folder exact cum
-erau. Un fișier nou redevine neurmărit.
+Fișierul iese din zona de staging, și atât. Schimbările lui rămân în folderul tău,
+exact cum erau: nu se pierde nimic. Un fișier nou redevine neurmărit (untracked).
 
 ```places
 {
@@ -43,15 +43,15 @@ erau. Un fișier nou redevine neurmărit.
 }
 ```
 
-Deci există două feluri de restore:
+Deci există două feluri de restore. Diferența e ce schimbă:
 
-| Comanda                       | Ce schimbă                                    |
+| Comandă                       | Ce schimbă                                    |
 | ----------------------------- | --------------------------------------------- |
 | `git restore <file>`          | fișierul din folder, înapoi la ultimul commit |
 | `git restore --staged <file>` | doar zona de staging, fișierul rămâne cum e   |
 
-`git status` le arată pe amândouă ca sugestii, așa că nu trebuie să le ții minte. Unii
-folosesc `git reset <file>` pentru a doua. Face același lucru.
+Nu trebuie să le înveți pe de rost: `git status` le arată pe amândouă în sfaturile lui.
+Unii folosesc `git reset <file>` pentru a doua. Face același lucru.
 
 ---
 

@@ -4,15 +4,16 @@ You: Prost. Două commit-uri și o schimbare căreia nici nu i-am făcut commit,
 Camille: Atunci aruncă tot și ia-o de la capăt de la ultimul commit al echipei. Ni se întâmplă tuturor.
 ```
 
-`git reset --soft` mută branch-ul înapoi și păstrează schimbările. `git reset --hard`
-îl mută înapoi și **aruncă tot**: commit-urile pe care le lași în urmă, zona de staging
-și orice schimbare din fișierele tale.
+`git reset --soft` mută `main` înapoi și păstrează schimbările. `git reset --hard` îl
+mută înapoi și **aruncă tot**: commit-urile pe care le lași în urmă, zona de staging și
+orice schimbare din fișierele tale.
 
 ```bash
 git reset --hard 4f1c2d9
 ```
 
-Folderul tău devine exact commit-ul ăla. E cea mai puternică anulare din Git.
+Folderul tău devine exact commit-ul acela, ca și cum nimic nu s-ar fi întâmplat după el.
+E cea mai puternică anulare pe care o are Git.
 
 ```repo
 {
@@ -64,22 +65,23 @@ Folderul tău devine exact commit-ul ăla. E cea mai puternică anulare din Git.
 }
 ```
 
-Acum le știi pe toate trei:
+Acum le cunoști pe toate trei:
 
-| Comanda                   | Commit-urile | Schimbările lor                  |
+| Comandă                   | Commit-urile | Schimbările lor                  |
 | ------------------------- | ------------ | -------------------------------- |
 | `git reset --soft HEAD~2` | luate înapoi | în staging                       |
 | `git reset HEAD~2`        | luate înapoi | în fișierele tale, nu în staging |
-| `git reset --hard HEAD~2` | luate înapoi | pierdute                         |
+| `git reset --hard HEAD~2` | luate înapoi | dispărute                        |
 
 ### Gândește-te de două ori
 
-Schimbările fără commit aruncate de `--hard` sunt pierdute definitiv. Commit-urile se
-mai pot găsi o vreme (o să vezi cum, mai târziu în curs), dar doar dacă știi unde să
-cauți. Înainte de un `--hard`, rulează `git status` și `git log` și asigură-te.
+Schimbările pe care nu le-ai pus niciodată în commit dispar definitiv după un `--hard`.
+Commit-urile însele mai pot fi găsite o vreme (vezi cum mai târziu în curs), dar doar
+dacă știi unde să cauți. Așa că înainte de un `--hard`, rulează `git status` și
+`git log`, și fii sigur.
 
-Fișierele neurmărite nu sunt atinse: `git reset` lucrează doar cu fișierele pe care
-Git le urmărește.
+Fișierele neurmărite nu sunt atinse: `git reset` lucrează doar cu fișierele pe care Git
+le urmărește.
 
 ---
 

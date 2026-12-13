@@ -3,25 +3,28 @@ Diego: Of. Săptămâna trecută am făcut commit la config.local și în el e p
 Lukas: Și ai grijă să nu-i mai facă nimeni commit.
 ```
 
-`.gitignore` merge doar pentru fișierele pe care Git încă nu le urmărește. Un fișier
-care e deja într-un commit rămâne urmărit, chiar dacă îi adaugi numele în `.gitignore`.
+`.gitignore` are o capcană: merge doar pentru fișierele pe care Git nu le urmărește
+încă. Un fișier care e deja într-un commit rămâne urmărit, chiar dacă îi adaugi numele
+în `.gitignore`.
 
-Ca Git să nu-l mai urmărească, îl scoți din repository, dar nu și din folder:
+Ca să nu-l mai urmărească, scoate-l din repository, dar nu din folderul tău:
 
 ```bash
 git rm --cached secrets.txt
 ```
 
-`--cached` înseamnă „doar din zona de staging”. Fără el, `git rm` șterge fișierul și
+`--cached` înseamnă „doar din zona de staging”. Fără el, `git rm` ar șterge fișierul și
 din folderul tău. Scoaterea e pusă în staging, așa că următorul commit scoate fișierul
-din proiect. Adaugă-i numele în `.gitignore` în același commit, ca să nu se întoarcă
-din greșeală.
+din proiect. Adaugă-i numele în `.gitignore` în același commit, ca să nu se poată
+întoarce din greșeală.
 
-### Commit-urile vechi încă îl au
+### Commit-urile vechi îl au încă
 
-Fișierul rămâne în commit-urile vechi. Oricine le poate deschide și îl poate citi. Cu
-o parolă adevărată, singura rezolvare sigură e să schimbi parola. Se poate rescrie tot
-istoricul, dar e o treabă mare pentru toată echipa, iar parola a fost deja văzută.
+Ține minte: Git nu uită. Fișierul rămâne în commit-urile vechi, și oricine are
+repository-ul le poate deschide și îl poate citi. Așa că, dacă o parolă adevărată a
+ajuns într-un commit, singura reparație sigură e să schimbi parola. Rescrierea întregului
+istoric e posibilă, dar e o muncă mare pentru toată echipa, iar parola poate să fi fost
+văzută deja.
 
 ---
 
