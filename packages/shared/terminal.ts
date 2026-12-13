@@ -55,8 +55,9 @@ export interface TerminalExecResult {
 
 /**
  * A state check runs in the live session container; a `cwd_is` check runs on
- * the server against the session's tracked cwd. All are junk-tolerant (assert
- * presence of the target state, not absence of exploration artifacts) except
+ * the server against the session's tracked cwd, and a `printed` check against
+ * what the session's commands printed. All are junk-tolerant (assert presence
+ * of the target state, not absence of exploration artifacts) except
  * `path_absent`, which is for explicit delete missions.
  */
 export type TerminalCheck =
@@ -65,7 +66,18 @@ export type TerminalCheck =
   | { kind: 'file_contains'; path: string; text: string }
   | { kind: 'file_mode'; path: string; mode: string }
   | { kind: 'command_output'; cmd: string; expected: string }
-  | { kind: 'cwd_is'; path: string };
+  | { kind: 'cwd_is'; path: string }
+  | {
+      kind: 'printed';
+      // The command that must have printed it, so `echo` with the same words
+      // doesn't pass
+      by: TerminalCommandRule;
+      expected: string;
+      // exact (default): the same lines, each trimmed at both ends, empty
+      // lines at the end ignored. contains: every line of `expected` is among
+      // the printed lines
+      match?: 'exact' | 'contains';
+    };
 
 /**
  * Command-trace rule matched against session.history: `name` matches a command

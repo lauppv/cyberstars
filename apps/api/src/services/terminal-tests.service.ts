@@ -56,8 +56,8 @@ function abs(p: string): string {
 }
 
 // A container-run check emits `<i> P|F` (boolean) or `<i> O <base64-stdout>`
-// (command_output, compared on the server). cwd_is is evaluated server-side, so
-// it produces no script line.
+// (command_output, compared on the server). cwd_is and printed are evaluated
+// server-side, so they produce no script line.
 function scriptLine(check: TerminalCheck, i: number): string | null {
   const ok = (cond: string) => `if ${cond}; then echo '${i} P'; else echo '${i} F'; fi`;
   switch (check.kind) {
@@ -82,6 +82,7 @@ function scriptLine(check: TerminalCheck, i: number): string | null {
       // ship stdout base64-encoded; the server decodes + compares.
       return `printf '${i} O '; ( ${check.cmd} ) 2>&1 | base64 -w0; echo`;
     case 'cwd_is':
+    case 'printed':
       return null;
   }
 }
@@ -113,6 +114,10 @@ export function checkMessage(check: TerminalCheck): Omit<TerminalCheckResult, 'p
     case 'file_contains':
     case 'file_mode':
       return { messageKey: key, params: { path: check.path } };
+    // Only the command that should have printed it, never what it should have
+    // printed, which is the answer
+    case 'printed':
+      return { messageKey: key, params: { name: ruleLabel(check.by) } };
     // Never the probe itself, whose search, count or field can be the answer
     case 'command_output': {
       const file = probedFile(check.cmd);
@@ -136,17 +141,50 @@ export function ruleLabel(rule: TerminalCommandRule): string {
   return pattern.match(/^[a-z][\w-]*/i)?.[0] ?? pattern.replace(/\\/g, '');
 }
 
-function ruleMatches(rule: TerminalCommandRule, history: string[]): boolean {
-  if (rule.pattern) {
-    const re = new RegExp(rule.pattern);
-    return history.some((h) => re.test(h));
-  }
+function ruleRegex(rule: TerminalCommandRule): RegExp | null {
+  if (rule.pattern) return new RegExp(rule.pattern);
   if (rule.name) {
     const escaped = rule.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const re = new RegExp(`(^|\\s|\\||&|;)${escaped}(\\s|$)`);
-    return history.some((h) => re.test(h));
+    return new RegExp(`(^|\\s|\\||&|;)${escaped}(\\s|$)`);
   }
-  return false;
+  return null;
+}
+
+function ruleMatches(rule: TerminalCommandRule, history: string[]): boolean {
+  const re = ruleRegex(rule);
+  return re !== null && history.some((h) => re.test(h));
+}
+
+// Lines as a terminal shows them: each trimmed at both ends, the empty ones at
+// the end dropped
+function printedLines(text: string): string[] {
+  const lines = text
+    .replace(/\r\n/g, '\n')
+    .split('\n')
+    .map((line) => line.trim());
+  while (lines.length && lines[lines.length - 1] === '') lines.pop();
+  return lines;
+}
+
+// Passes when a command of the session matching `by` printed `expected`
+function printedMatches(
+  check: Extract<TerminalCheck, { kind: 'printed' }>,
+  history: string[],
+  printed: (string | null)[],
+): boolean {
+  const re = ruleRegex(check.by);
+  if (!re) return false;
+  const expected = printedLines(check.expected);
+  return history.some((command, i) => {
+    const output = printed[i];
+    if (output == null || !re.test(command)) return false;
+    const lines = printedLines(output);
+    if (check.match === 'contains') {
+      const shown = new Set(lines);
+      return expected.every((line) => shown.has(line));
+    }
+    return lines.length === expected.length && lines.every((line, j) => line === expected[j]);
+  });
 }
 
 export async function runTerminalTests(
@@ -192,12 +230,18 @@ async function checkSession(
   const checks = spec.checks ?? [];
   const results: TerminalCheckResult[] = new Array(checks.length);
 
-  // Container checks batch into one docker exec; cwd_is is resolved here.
+  // Container checks batch into one docker exec; cwd_is and printed are
+  // resolved here.
   const containerIndexes: number[] = [];
   const scriptLines: string[] = [`cd ${shq(HOME)} 2>/dev/null || true`];
   checks.forEach((check, i) => {
     if (check.kind === 'cwd_is') {
       const passed = session.cwd.replace(/\/+$/, '') === abs(check.path).replace(/\/+$/, '');
+      results[i] = { passed, ...checkMessage(check) };
+      return;
+    }
+    if (check.kind === 'printed') {
+      const passed = printedMatches(check, session.history, session.printed);
       results[i] = { passed, ...checkMessage(check) };
       return;
     }
