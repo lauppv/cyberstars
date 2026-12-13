@@ -20,6 +20,11 @@ export interface TerminalSetup {
   files: TerminalFile[];
   dirs: string[];
   processes?: TerminalProcess[];
+  // Shell commands run once as the session starts, after the files are in
+  // place, in `cwd`, as the student, with a fixed author and date for git:
+  // a lesson's prepared repository. They are not the student's: never in the
+  // session's history, nor seen by the judge's command rules
+  commands?: string[];
   intro?: string;
 }
 

@@ -159,7 +159,25 @@ export function createSession(
   lang?: string,
   guestIp?: string,
 ): Promise<TerminalSessionInfo> {
-  return startSession(loadSetup(courseKey, lessonSlug, lang), ownerKey, guestIp);
+  return named(
+    startSession(loadSetup(courseKey, lessonSlug, lang), ownerKey, guestIp),
+    `lesson ${courseKey}/${lessonSlug} (${lang ?? 'en'})`,
+  );
+}
+
+// A setup command that failed is a broken lesson, so the error, which only
+// the server's log shows, says which one
+class SetupFailed extends Error {}
+
+async function named<T>(starting: Promise<T>, source: string): Promise<T> {
+  try {
+    return await starting;
+  } catch (err) {
+    if (err instanceof SetupFailed) {
+      throw new Error(`The setup of ${source} failed: ${err.message}`, { cause: err });
+    }
+    throw err;
+  }
 }
 
 // A signed-in student's project starts where they left it (`userId`) in the
@@ -196,7 +214,10 @@ export async function createProjectSession(
       throw err;
     }
   }
-  return startSession(setup, ownerKey, guestIp, slug, keeper?.userId, kept, claim, shownIn);
+  return named(
+    startSession(setup, ownerKey, guestIp, slug, keeper?.userId, kept, claim, shownIn),
+    `project linux/${slug} (${shownIn})`,
+  );
 }
 
 interface KeptFiles {
@@ -300,6 +321,7 @@ async function startSession(
           file.content,
         );
       }
+      if (setup.commands?.length) await runSetupCommands(containerId, setup);
     }
 
     for (const [i, program] of (setup?.processes ?? []).entries()) {
@@ -366,6 +388,48 @@ async function startProgram(
     script.join('\n') + '\n',
   );
   return pid.trim();
+}
+
+// Who made a setup's commits, and when, unless a command says otherwise
+// (`GIT_AUTHOR_NAME=Maria git commit ...` for a teammate's), so its commit
+// ids are the same for every student and a lesson can name them
+const SETUP_GIT_ENV = {
+  GIT_AUTHOR_NAME: 'CyberStars',
+  GIT_AUTHOR_EMAIL: 'lessons@example.com',
+  GIT_AUTHOR_DATE: '2026-01-05T09:00:00Z',
+  GIT_COMMITTER_NAME: 'CyberStars',
+  GIT_COMMITTER_EMAIL: 'lessons@example.com',
+  GIT_COMMITTER_DATE: '2026-01-05T09:00:00Z',
+};
+// A long prepared history is still one exec, a few seconds at most
+const SETUP_COMMANDS_TIMEOUT = 20_000;
+
+// Runs a setup's commands one after the other in one exec, as the student, in
+// the setup's folder. The first that fails stops them, its output in the
+// error, so a session never starts from half a setup. What they print goes to
+// a file, not to the student, and what they leave running is stopped.
+async function runSetupCommands(containerId: string, setup: TerminalSetup): Promise<void> {
+  const commands = setup.commands ?? [];
+  const script = [
+    `cd ${shellQuote(setup.cwd)} || exit 1`,
+    ...Object.entries(SETUP_GIT_ENV).map(([name, value]) => `export ${name}=${shellQuote(value)}`),
+    ...commands.map(
+      (command, i) =>
+        `{ ${command}\n} >/tmp/.setup 2>&1 || ` +
+        `{ echo ${shellQuote(`command ${i + 1} (${command}) failed:`)}; cat /tmp/.setup; exit 1; } >&2`,
+    ),
+    'rm -f /tmp/.setup',
+  ];
+  try {
+    await dockerExec(
+      ['exec', '-i', containerId, 'bash', '-s'],
+      SETUP_COMMANDS_TIMEOUT,
+      script.join('\n') + '\n',
+    );
+  } catch (err) {
+    throw new SetupFailed(err instanceof Error ? err.message : String(err), { cause: err });
+  }
+  await killLeftovers(containerId);
 }
 
 // Like killLeftovers, but sparing the setup's programs: everything else of the
