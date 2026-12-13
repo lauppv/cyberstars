@@ -133,6 +133,12 @@ vi.mock('../components/layout/Topbar', () => ({
   ),
 }));
 vi.mock('./NotFoundPage', () => ({ NotFoundPage: () => <p>Not found</p> }));
+// A phone's window unless a test widens it to dev mode
+const devMode = vi.hoisted(() => ({ on: false }));
+vi.mock('../hooks/useDevMode', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../hooks/useDevMode')>()),
+  useDevMode: () => devMode.on,
+}));
 const refreshBadges = vi.fn();
 vi.mock('../hooks/useGamification', () => ({
   useGamification: () => ({ newBadge: null, dismissNewBadge: vi.fn(), refresh: refreshBadges }),
@@ -186,6 +192,7 @@ const box = (title: string) => screen.getByRole('checkbox', { name: `Mark "${tit
 beforeEach(() => {
   vi.clearAllMocks();
   localStorage.clear();
+  devMode.on = false;
   vi.mocked(canAccessFeature).mockReturnValue(true);
   signedIn();
   vi.mocked(projectsService.getProjectText).mockResolvedValue(TEXT);
@@ -333,6 +340,14 @@ describe('ProjectPage', () => {
     await screen.findByText('Intro text');
     expect(projectsService.getProjectText).toHaveBeenCalledWith('python', 'bank', 'en');
     expect(screen.getByRole('heading', { level: 1, name: 'Bank' })).toBeInTheDocument();
+  });
+
+  it('lays out over the whole window from a tablet up, with no topbar', async () => {
+    devMode.on = true;
+    const { container } = renderPage();
+    expect(await screen.findByText('Intro text')).toBeInTheDocument();
+    expect(screen.queryByText('Python Projects / Shop')).toBeNull();
+    expect(container.firstElementChild).toHaveClass('fixed', 'inset-y-0', 'left-0', 'right-0');
   });
 
   it('lays the project out like a lesson, with the steps ticked and the next one open', async () => {
