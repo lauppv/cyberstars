@@ -5,9 +5,9 @@
       "by": {
         "kind": "command",
         "name": "grep",
-        "pattern": "^(?=.*\\s-\\S*[rR])\\s*\\(?\\s*(\\S*/)?grep(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
+        "pattern": "^(?=.*\\s-\\S*[rR])(?!.*\\s-[a-zA-Z]*h)(?!.*--no-filename)\\s*\\(?\\s*(\\S*/)?grep(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
       },
-      "expected": "ops/tools/old/deploy-2024.sh:export VAULT_PASS=blue-heron-1987",
+      "expected": "VAULT_PASS=blue-heron-1987",
       "match": "ends"
     }
   ]
