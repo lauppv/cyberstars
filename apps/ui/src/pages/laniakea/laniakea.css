@@ -26,6 +26,22 @@
   background: radial-gradient(ellipse 70% 65% at 50% 50%, transparent 50%, rgba(0, 0, 0, 0.4) 100%);
 }
 
+/* A jump: the sky whites out and comes back around the new planet */
+.lnk-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(circle, #dfeaff 0%, rgba(77, 163, 255, 0.5) 55%, transparent 100%);
+  opacity: 0;
+  animation: lnk-flash 0.6s ease-out;
+}
+@keyframes lnk-flash {
+  from {
+    opacity: 0.9;
+  }
+}
+
 .lnk-panel {
   background: rgba(6, 8, 18, 0.62);
   border: 1px solid rgba(108, 92, 231, 0.28);
@@ -741,7 +757,8 @@ kbd.lnk-kbd {
   .lnk-root * {
     transition: none !important;
   }
-  .lnk-battle.lnk-hit {
+  .lnk-battle.lnk-hit,
+  .lnk-flash {
     animation: none;
   }
 }

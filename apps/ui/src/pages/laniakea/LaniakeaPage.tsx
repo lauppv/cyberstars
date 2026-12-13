@@ -12,7 +12,7 @@ import * as laniakeaService from '../../services/laniakeaService';
 import { usePlanetNames } from '../../components/laniakea/usePlanetNames';
 import { createFeed } from './feed';
 import { LOOK_COUNT, layoutPlanets } from './planetLayout';
-import { canFly, statusOf } from './planetStatus';
+import { canFly, isOwned, statusOf } from './planetStatus';
 import { markOf } from './colors';
 import {
   constellationByPlanet,
@@ -85,6 +85,8 @@ export function LaniakeaPage() {
   const [target, setTarget] = useState<string | null>(null);
   const [engineFailed, setEngineFailed] = useState(false);
   const [engineReady, setEngineReady] = useState(false);
+  // Counts the jumps, so each one flashes anew
+  const [jumps, setJumps] = useState(0);
   // What the last test won beyond its planet: a planet kept for good or a
   // constellation complete, said for a few seconds
   const [notice, setNotice] = useState<string | null>(null);
@@ -188,6 +190,15 @@ export function LaniakeaPage() {
     [planets, offset],
   );
 
+  // A jump takes the ship to one of the student's own planets; the others are
+  // flown to
+  const canJump = !!target && !!planets.get(target) && isOwned(planets.get(target)!);
+  const jump = useCallback(() => {
+    if (!canJump || !engine.current) return;
+    engine.current.jumpTo(target);
+    setJumps((n) => n + 1);
+  }, [canJump, target]);
+
   useEffect(() => {
     if (!unlocked) return;
     const onKey = (e: KeyboardEvent) => {
@@ -215,6 +226,7 @@ export function LaniakeaPage() {
       }
       if (paused) return;
       if (e.code === 'KeyB') setBoardOpen((o) => !o);
+      if (e.code === 'KeyJ') jump();
       if (e.code === 'KeyE') {
         const aim = feeds.aim.get();
         if (aim?.inReach) land(aim.slug);
@@ -222,7 +234,7 @@ export function LaniakeaPage() {
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [unlocked, started, paused, leaving, quizSlug, quit, land, feeds]);
+  }, [unlocked, started, paused, leaving, quizSlug, quit, land, jump, feeds]);
 
   useEffect(() => {
     if (!notice) return;
@@ -281,6 +293,7 @@ export function LaniakeaPage() {
     <div className={`lnk-root ${isTouch ? 'lnk-touch' : ''}`}>
       <div ref={mount} className="lnk-scene" />
       <div className="lnk-vignette" />
+      {jumps > 0 && <div key={jumps} className="lnk-flash" />}
 
       {engineFailed && <LoadingScreen failed onRetry={() => window.location.reload()} />}
 
@@ -350,6 +363,8 @@ export function LaniakeaPage() {
           pose={feeds.pose}
           spot={targetSpot}
           title={target ? (titles.get(target) ?? target) : null}
+          isTouch={isTouch}
+          onJump={canJump ? jump : undefined}
         />
       )}
       <StarMap pose={feeds.pose} spots={spots} marks={marks} lines={lines} target={target} />

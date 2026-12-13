@@ -70,6 +70,7 @@ const KEYS: [string[], string][] = [
   [['K', 'O'], 'pitch'],
   [['Shift'], 'boost'],
   [['E'], 'land'],
+  [['J'], 'jump'],
   [['B'], 'board'],
   [['Esc'], 'pause'],
   [['Q'], 'quit'],

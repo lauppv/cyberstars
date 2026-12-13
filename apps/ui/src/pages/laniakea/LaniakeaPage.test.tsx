@@ -16,6 +16,7 @@ const h = vi.hoisted(() => ({
     setLevels: vi.fn(),
     setLines: vi.fn(),
     setTarget: vi.fn(),
+    jumpTo: vi.fn(),
     setActive: vi.fn(),
     dispose: vi.fn(),
   },
@@ -333,6 +334,23 @@ describe('LaniakeaPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Keep flying' }));
     expect(screen.queryByRole('alertdialog')).toBeNull();
     expect(screen.queryByText('Dashboard')).toBeNull();
+  });
+
+  it("jumps to the target with J or its button, only to a planet of the student's", async () => {
+    await flying();
+    act(() => h.events!.onPose({ position: [0, 0, 0], quaternion: [0, 0, 0, 1] }, 0));
+    fireEvent.click(screen.getByRole('button', { name: /^First steps/ }));
+    expect(screen.queryByRole('button', { name: 'Jump here' })).toBeNull();
+    key('KeyJ');
+    expect(h.engine.jumpTo).not.toHaveBeenCalled();
+    expect(document.querySelector('.lnk-flash')).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: /^Lists/ }));
+    key('KeyJ');
+    expect(h.engine.jumpTo).toHaveBeenLastCalledWith('lists');
+    expect(document.querySelector('.lnk-flash')).not.toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Jump here' }));
+    expect(h.engine.jumpTo).toHaveBeenCalledTimes(2);
   });
 
   it('says so when the 3D engine cannot load', async () => {

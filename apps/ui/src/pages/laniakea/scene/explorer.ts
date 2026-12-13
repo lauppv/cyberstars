@@ -44,6 +44,8 @@ export interface Explorer {
   setLines: (lines: StarLine[]) => void;
   // The planet the arrow points to, or none.
   setTarget: (slug: string | null) => void;
+  // Puts the ship in front of a planet, close enough to land, facing it.
+  jumpTo: (slug: string) => void;
   // Off while the intro, the pause or a test is up: the ship drifts to a stop.
   setActive: (active: boolean) => void;
   dispose: () => void;
@@ -52,6 +54,9 @@ export interface Explorer {
 // A planet counts as aimed at within this many radians of the nose, past the
 // edge it shows.
 const AIM_CONE = 0.12;
+
+// A jump ends this share of REACH from the planet's surface.
+const JUMP_SHORT = 0.6;
 
 // A planet's stations are small, so they are drawn only from this near.
 const STATIONS_SEEN = 5000;
@@ -347,6 +352,21 @@ export function createExplorer(
     },
     setTarget(slug) {
       target = slug ? (bySlug.get(slug) ?? null) : null;
+    },
+    // the ship comes out on the side it was on, so the sky it knew stays ahead
+    jumpTo(slug) {
+      const p = bySlug.get(slug);
+      if (!p) return;
+      toPlanet.subVectors(camera.position, p.group.position);
+      if (toPlanet.lengthSq() < 1e-6) toPlanet.set(0, 0, 1);
+      toPlanet.normalize();
+      camera.position
+        .copy(p.group.position)
+        .addScaledVector(toPlanet, p.radius + REACH * JUMP_SHORT);
+      camera.lookAt(p.group.position);
+      velocity.set(0, 0, 0);
+      yawRate = 0;
+      pitchRate = 0;
     },
     // the ship flies through planets, so it stops where it is while it doesn't
     // fly: landed, paused or asked to leave

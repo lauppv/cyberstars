@@ -230,6 +230,30 @@ describe('TargetReadout', () => {
     expect(screen.getByText(/° up$/)).toBeInTheDocument();
   });
 
+  it("offers a jump to a planet of the student's, with its key on a keyboard", () => {
+    const onJump = vi.fn();
+    const pose = createFeed<ShipPose | null>(START);
+    const { unmount } = render(
+      <TargetReadout pose={pose} spot={spot} title="Print" onJump={onJump} />,
+    );
+    expect(screen.getByText('J to jump')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Jump here' }));
+    expect(onJump).toHaveBeenCalledTimes(1);
+    unmount();
+    render(<TargetReadout pose={pose} spot={spot} title="Print" isTouch onJump={onJump} />);
+    expect(screen.getByRole('button', { name: 'Jump here' })).toBeInTheDocument();
+    expect(screen.queryByText('J to jump')).toBeNull();
+  });
+
+  it('offers no jump to another planet, nor once the ship is there', () => {
+    const pose = createFeed<ShipPose | null>(START);
+    render(<TargetReadout pose={pose} spot={spot} title="Print" />);
+    expect(screen.queryByRole('button', { name: 'Jump here' })).toBeNull();
+    const near = { ...spot, position: [0, 0, -500] as [number, number, number] };
+    render(<TargetReadout pose={pose} spot={near} title="Print" onJump={vi.fn()} />);
+    expect(screen.queryByRole('button', { name: 'Jump here' })).toBeNull();
+  });
+
   it('says when the ship has arrived', () => {
     const near = { ...spot, position: [0, 0, -500] as [number, number, number] };
     render(<TargetReadout pose={createFeed<ShipPose | null>(START)} spot={near} title="Print" />);

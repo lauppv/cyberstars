@@ -1,20 +1,25 @@
 import { useTranslation } from 'react-i18next';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Crosshair } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Crosshair, Zap } from 'lucide-react';
 import { useFeed, type Feed } from './feed';
 import { bearingTo, type ShipPose } from './navMath';
 import { REACH, type PlanetSpot } from './planetLayout';
 import { km } from './waitText';
 
 // Below the middle: how far the target is and which way to turn and climb to
-// face it, the words the arrow in front of the ship says.
+// face it, the words the arrow in front of the ship says. A target that is the
+// student's own planet can be jumped to instead of flown to (`onJump`).
 export function TargetReadout({
   pose,
   spot,
   title,
+  isTouch = false,
+  onJump,
 }: {
   pose: Feed<ShipPose | null>;
   spot: PlanetSpot | null;
   title: string | null;
+  isTouch?: boolean;
+  onJump?: () => void;
 }) {
   const { t } = useTranslation();
   const ship = useFeed(pose);
@@ -72,6 +77,14 @@ export function TargetReadout({
               </span>
             </>
           )}
+        </div>
+      )}
+      {onJump && surface >= REACH && (
+        <div className="mt-2 flex items-center gap-2">
+          <button type="button" className="lnk-btn" onClick={onJump}>
+            <Zap size={13} /> {t('laniakea.hud.jump')}
+          </button>
+          {!isTouch && <span className="text-[11px] lnk-dim">{t('laniakea.hud.jumpKey')}</span>}
         </div>
       )}
     </div>
