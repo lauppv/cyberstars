@@ -20,6 +20,7 @@ import { useResizeSplit } from '../../hooks/useResizeSplit';
 import { FileTree } from './FileTree';
 import { addFile, addFolder, removePath, renamePath, type Site, type SiteError } from './siteFiles';
 import { RunNotice } from './RunNotice';
+import { withBase } from '../../basePath';
 import { assetUrl, useWebPreview, type ConsoleEntry } from './useWebPreview';
 
 // A web lesson's workspace (CYB-109), a small IDE in the spirit of VS Code.
@@ -450,7 +451,7 @@ export default function WebWorkspace({
           <iframe
             key={frame.id}
             ref={frameRef}
-            src={WEB_PREVIEW_PATH}
+            src={withBase(WEB_PREVIEW_PATH)}
             // No allow-same-origin: the page gets an origin of its own and
             // can't reach the lesson, its cookies or the API
             sandbox="allow-scripts allow-forms allow-modals"

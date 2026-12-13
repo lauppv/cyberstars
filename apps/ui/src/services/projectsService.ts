@@ -3,6 +3,7 @@ import type { ProjectCheckDTO, ProjectCompletionDTO } from '@cyberstars/shared/p
 import type { ProjectLang } from '@cyberstars/shared/projects-ro';
 import type { RunTestsResponse } from '@cyberstars/shared/tests';
 import type { TerminalTestResult } from '@cyberstars/shared/terminal';
+import { withBase } from '../basePath';
 
 // Every step the signed-in student ticked, in every project
 export function getChecks() {
@@ -97,7 +98,7 @@ export function getProjectText(
   const path = `/projects/${language}/${lang === 'ro' ? 'ro/' : ''}${slug}.md`;
   const hit = texts.get(path);
   if (hit) return hit;
-  const pending = fetch(path)
+  const pending = fetch(withBase(path))
     .then((res) => {
       // Vite's dev server answers a missing file with the app's page
       if (!res.ok || res.headers.get('content-type')?.includes('text/html')) {

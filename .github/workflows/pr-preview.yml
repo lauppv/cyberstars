@@ -1,0 +1,113 @@
+name: PR preview
+
+# A pull request's site on GitHub Pages, to look at it without running it
+# locally: https://<owner>.github.io/<repo>/pr-preview/pr-<n>/. It is the UI
+# alone, built with VITE_PREVIEW, which answers the API in the browser
+# (apps/ui/src/preview/), so nothing it does reaches production.
+#
+# A pull request from this repo gets its preview on every push. One from a
+# fork doesn't run with a token that can write, so its build goes up as an
+# artifact and pr-preview-fork.yml publishes it, but only while the PR has the
+# `preview` label, which only a maintainer can put on after reading the code. A
+# new push to a fork's PR takes the label off again (`unlabel`), so code added
+# after the review never gets published without another look.
+# Closing a pull request takes its preview off (`remove`).
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+  # Runs this file as main has it, with a token that can write, and never
+  # checks out the pull request's code
+  pull_request_target:
+    types: [synchronize, closed]
+
+permissions:
+  contents: read
+
+# A newer push stops the build of the one before. Closing waits in the same
+# group for a publish still going, so it never lands before one. `unlabel` and
+# a label other than `preview` run in a group of their own, so they never
+# stop a build.
+concurrency:
+  group: pr-preview-${{ github.event.pull_request.number }}-${{ ((github.event_name == 'pull_request_target' && github.event.action != 'closed') || (github.event.action == 'labeled' && github.event.label.name != 'preview')) && github.run_id || 'build' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    # A fork's PR is built only when the `preview` label goes on, never on a
+    # push: a push's payload still has the label until `unlabel` takes it off,
+    # so the label always stands for the commit a maintainer read. A label
+    # other than `preview` changes nothing.
+    if: >-
+      github.event_name == 'pull_request' &&
+      (github.event.action != 'labeled' || github.event.label.name == 'preview') &&
+      (github.event.pull_request.head.repo.full_name == github.repository ||
+       github.event.action == 'labeled')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-node-and-deps
+      - run: npm run gen:content
+      - run: npm run build:preview -w @cyberstars/ui
+        env:
+          VITE_PREVIEW: '1'
+          PREVIEW_BASE: /${{ github.event.repository.name }}/pr-preview/pr-${{ github.event.pull_request.number }}/
+      # pr-preview-fork.yml reads which pull request this is from here
+      - run: echo '${{ github.event.pull_request.number }}' > apps/ui/dist/preview/pr-number
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: apps/ui/dist/
+          include-hidden-files: true
+          retention-days: 3
+
+  publish:
+    needs: build
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: preview
+          path: site
+      - run: rm site/preview/pr-number && .github/scripts/pr-preview.sh publish "$PR" site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          PREVIEW_SHA: ${{ github.event.pull_request.head.sha }}
+
+  unlabel:
+    if: >-
+      github.event_name == 'pull_request_target' &&
+      github.event.action == 'synchronize' &&
+      github.event.pull_request.head.repo.full_name != github.repository &&
+      contains(github.event.pull_request.labels.*.name, 'preview')
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - run: |
+          gh pr edit "$PR" --repo "$GITHUB_REPOSITORY" --remove-label preview
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "New commits came in, so the \`preview\` label is off until a maintainer reads them and puts it back."
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+
+  remove:
+    if: github.event_name == 'pull_request_target' && github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      # main's script, never the pull request's
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - run: .github/scripts/pr-preview.sh remove "$PR"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
