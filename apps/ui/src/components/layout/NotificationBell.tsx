@@ -46,7 +46,13 @@ export function NotificationBell({ align = 'right' }: { align?: 'left' | 'right'
 
   if (!enabled) {
     if (!user) return null;
-    return <LockedIcon icon={<Bell size={16} strokeWidth={1.75} />} label={t('notif.title')} />;
+    return (
+      <LockedIcon
+        icon={<Bell size={16} strokeWidth={1.75} />}
+        label={t('notif.title')}
+        align={align}
+      />
+    );
   }
 
   return (
