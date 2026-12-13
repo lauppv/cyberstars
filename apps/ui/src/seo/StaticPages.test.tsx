@@ -139,7 +139,7 @@ describe('the static pages', () => {
 
 // A Git lesson's page, drawn from its text alone, without the empty comments
 // renderToString puts between two pieces of text
-const gitLesson = (text: string, lang = 'en') =>
+const gitLesson = (text: string, lang: Page['lang'] = 'en') =>
   draw({ kind: 'lesson', title: 'Git', text }, { lang }).replaceAll('<!-- -->', '');
 
 const picture = (subject: string) => ({
@@ -222,7 +222,7 @@ describe("the static pages of the Git course's fences (#737)", () => {
   it("leaves no JSON on any Git lesson's page, in English or Romanian", () => {
     const left: string[] = [];
     for (const { courseKey, slug } of lessons.filter((l) => l.courseKey === GIT_COURSE_KEY)) {
-      for (const lang of ['en', 'ro']) {
+      for (const lang of ['en', 'ro'] as const) {
         const file = path.join(courseDir(courseKey), lang === 'ro' ? 'ro' : '', `${slug}.md`);
         const html = gitLesson(fs.readFileSync(file, 'utf8'), lang);
         if (
