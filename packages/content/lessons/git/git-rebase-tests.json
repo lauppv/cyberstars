@@ -1,0 +1,35 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars rev-parse main; git -C cyberstars merge-base main search) | sort -u | wc -l",
+      "expected": "1",
+      "label": "search starts from the newest commit of main"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log --format=%s main..search",
+      "expected": "Link the search page\nAdd a search page",
+      "label": "Your two commits are on top of it, in their order"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-list --merges --count search",
+      "expected": "0",
+      "label": "No merge commit was made"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short main",
+      "expected": "c44f2e1",
+      "label": "main did not move"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git rebase",
+      "pattern": "\\bgit\\s+rebase\\b"
+    }
+  ]
+}

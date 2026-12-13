@@ -85,8 +85,9 @@ export function parseGuess(source: string): GuessReading {
   };
 }
 
-// The picture, or what is wrong with it
-function parsePicture(raw: unknown): GuessPicture | string {
+// The picture, or what is wrong with it (a ```repo film's steps are read the
+// same way)
+export function parsePicture(raw: unknown): GuessPicture | string {
   if (!isRecord(raw)) return "it isn't an object";
   if (!Array.isArray(raw.commits) || raw.commits.length === 0) return 'it has no commits';
   const commits: GitCommit[] = [];

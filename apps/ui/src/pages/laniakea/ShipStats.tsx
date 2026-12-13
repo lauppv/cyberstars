@@ -1,21 +1,31 @@
 import { useTranslation } from 'react-i18next';
-import { FOREVER_LEVEL, type LaniakeaPlanet } from '@cyberstars/shared/laniakea';
+import { FOREVER_LEVEL, rankOf, type LaniakeaPlanet } from '@cyberstars/shared/laniakea';
 import { useFeed, type Feed } from './feed';
 import { statusOf } from './planetStatus';
 import { BetaBadge } from '../../components/ui/BetaBadge';
 
-// Top left: how many planets are the student's, how many for good, and how
-// many recaps are open now.
+// Top left: the student's rank with the planets still to conquer for the next
+// one, how many planets are theirs, how many for good, and how many recaps are
+// open now.
 export function ShipStats({ planets, now }: { planets: LaniakeaPlanet[]; now: number }) {
   const { t } = useTranslation();
   const owned = planets.filter((p) => p.level >= 1).length;
   const forever = planets.filter((p) => p.level >= FOREVER_LEVEL).length;
   const recaps = planets.filter((p) => statusOf(p, now) === 'recap').length;
+  const { rank, next } = rankOf(owned);
   return (
     <div className="lnk-hud lnk-panel lnk-top-left">
       <div className="flex items-center gap-2 text-[12px] font-semibold">
         {t('laniakea.hud.ship')} <BetaBadge hint={t('laniakea.betaHint')} />
       </div>
+      <div className="mt-1.5 text-[13px] font-semibold lnk-purple">
+        {t(`laniakea.rank.${rank}`)}
+      </div>
+      {next && (
+        <div className="text-[11px] lnk-dim">
+          {t('laniakea.rank.next', { count: next.left, rank: t(`laniakea.rank.${next.rank}`) })}
+        </div>
+      )}
       <div className="lnk-stats">
         <div>
           <span className="lnk-label">{t('laniakea.hud.planets')}</span>

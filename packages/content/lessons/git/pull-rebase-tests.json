@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git log -2 --format=%s main",
+      "expected": "Add the about page\nAdd margaret to the leaderboard",
+      "label": "The server's main ends with Oliver's commit, then yours"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git rev-list --merges --count main",
+      "expected": "0",
+      "label": "No merge commit was made"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars rev-parse main; git -C server/cyberstars.git rev-parse main) | sort -u | wc -l",
+      "expected": "1",
+      "label": "Your main and the server's are the same"
+    }
+  ]
+}

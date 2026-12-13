@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short origin/main",
+      "expected": "2e8340b",
+      "label": "origin/main is on the server's newest commit"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short main",
+      "expected": "5314f7f",
+      "label": "Your main did not move"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git fetch",
+      "pattern": "\\bgit\\s+fetch\\b"
+    }
+  ]
+}

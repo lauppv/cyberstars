@@ -91,6 +91,29 @@ describe('MarkdownRenderer', () => {
     expect(container.querySelector('code')!.textContent).toContain('"command": 1');
   });
 
+  it('renders a Git lesson’s films, chat and team, loaded on demand', async () => {
+    const step = (caption: string) => ({ caption, folder: ['a.txt'], staged: [], history: [] });
+    const film = JSON.stringify({ steps: [step('One.'), step('Two.')] });
+    render(
+      <MarkdownRenderer
+        content={'```places\n' + film + '\n```\n\n```message\nMaya: Hello!\n```\n\n```team\n```'}
+      />,
+    );
+    expect(await screen.findByText('One.')).toBeInTheDocument();
+    expect(await screen.findByText('Hello!')).toBeInTheDocument();
+    expect(await screen.findByText('Your team')).toBeInTheDocument();
+  });
+
+  it('leaves a film or a chat it cannot read as a plain block', () => {
+    const { container } = render(
+      <MarkdownRenderer content={'```repo\n{}\n```\n\n```message\nBob: hi\n```'} />,
+    );
+    expect([...container.querySelectorAll('code')].map((c) => c.textContent)).toEqual([
+      '{}\n',
+      'Bob: hi\n',
+    ]);
+  });
+
   it('renders a ```css preview fence as a preview cell, loaded on demand', async () => {
     const fence = '<style>\n  /* show */\n  p { color: red; }\n  /* /show */\n</style>\n<p>Hi</p>';
     render(<MarkdownRenderer content={'```css preview\n' + fence + '\n```'} />);

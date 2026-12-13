@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --cached --name-only HEAD",
+      "expected": "index.html",
+      "label": "Only index.html is staged"
+    },
+    {
+      "kind": "file_exists",
+      "path": "cyberstars/notes.txt",
+      "label": "notes.txt is still in the folder"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-list --count HEAD",
+      "expected": "6",
+      "label": "No commit was made"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git restore --staged",
+      "pattern": "\\bgit\\s+(restore\\b.*--staged|reset)\\b"
+    }
+  ]
+}

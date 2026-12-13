@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log --format=%s main..streak",
+      "expected": "Show the streak on the home page\nAdd the streak counter",
+      "label": "streak has the two commits, in order"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r streak~1",
+      "expected": "streak.js",
+      "label": "The first holds only streak.js"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r streak",
+      "expected": "index.html",
+      "label": "The second holds only index.html"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short main",
+      "expected": "42dc52c",
+      "label": "main did not move"
+    }
+  ]
+}

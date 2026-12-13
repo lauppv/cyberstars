@@ -551,7 +551,8 @@
       "algo-trees-graphs": "Tree problems from easy to hard, in Python, Java or C: depth, mirror images, binary search trees, levels and paths. Every challenge comes in all three, and you can switch language on any of them.",
       "trees-graphs": "The structures behind folders, maps and networks, taught in Python, Java or C: every lesson comes in all three, and you can switch language on any of them.",
       "web": "Build web pages from scratch: structure them with HTML, style them with CSS, then bring them to life with JavaScript.",
-      "web-dev": "Build a website of your own, page by page: write each page in HTML, style it with CSS, then bring it to life with JavaScript, and see it change as you type."
+      "web-dev": "Build a website of your own, page by page: write each page in HTML, style it with CSS, then bring it to life with JavaScript, and see it change as you type.",
+      "git": "Join the team that builds CyberStars and learn Git on its code: save your work in commits, undo mistakes, build on branches, work with teammates and rescue lost work, in a real terminal with a live picture of the history."
     },
     "names": {
       "python": "Python",
@@ -564,7 +565,8 @@
       "algo-c": "C Algorithms",
       "algo-trees-graphs": "Trees and Graphs Algorithms",
       "web": "Web Development",
-      "web-dev": "Web Development"
+      "web-dev": "Web Development",
+      "git": "Git"
     }
   },
   "projects": {
@@ -718,6 +720,7 @@
   },
   "profile": {
     "laniakea": {
+      "rank": "Rank",
       "conquered": "Planets conquered",
       "forever": "Kept for good",
       "keeper": "Keeper of {{planet}}",
@@ -1092,14 +1095,21 @@
       "back": "Back to the dashboard"
     },
     "intro": {
-      "title": "Welcome aboard, captain.",
-      "body": "Every Python lesson you finish is a planet out there. Fly to one, land and answer 10 questions about its lesson: get 6 right and it's yours. Pass it again after 1, 2, 4 and up to 64 days, and it stays yours for good.",
+      "title": "Welcome aboard, {{rank}}.",
+      "body": "Every Python lesson you finish is a planet out there. Fly to one, land and answer its 10 questions: each right answer breaks one of its shields, and 6 make it yours. Come back when it is ready and it grows, step by step, until it is yours for good. Stay away as long as you like: nothing is ever lost.",
+      "back": "Welcome back, {{rank}}.",
+      "grow_one": "{{count}} planet is ready to grow.",
+      "grow_other": "{{count}} planets are ready to grow.",
+      "conquer_one": "{{count}} planet is ready to conquer.",
+      "conquer_other": "{{count}} planets are ready to conquer.",
+      "calm": "Nothing waits for you. Your planets are safe.",
       "begin": "Take the helm",
       "fly": "Fly forward / back",
       "turn": "Turn left / right",
       "pitch": "Nose up / down",
       "boost": "Boost",
       "land": "Land on the planet ahead",
+      "jump": "Jump to the target, when it is a planet of yours",
       "board": "Show or hide the board",
       "pause": "Pause",
       "quit": "Back to the dashboard",
@@ -1113,7 +1123,7 @@
       "ship": "CyberStars ship",
       "planets": "Planets",
       "forever": "For good",
-      "recaps": "Recaps open",
+      "recaps": "Ready to grow",
       "velocity": "Velocity",
       "board": "Board",
       "pause": "Pause",
@@ -1127,6 +1137,8 @@
       "down": "{{deg}}° down",
       "ahead": "Straight ahead",
       "arrived": "You're there",
+      "jump": "Jump here",
+      "jumpKey": "J to jump",
       "distance": "{{km}} km",
       "forward": "Fly forward",
       "back": "Fly back",
@@ -1149,8 +1161,8 @@
       "soon": "Its questions are on the way",
       "conquerable": "Ready to conquer",
       "retry": "Next try in {{wait}}",
-      "recap": "Recap open",
-      "owned": "Next recap in {{wait}}",
+      "recap": "Ready to grow",
+      "owned": "Can grow again in {{wait}}",
       "forever": "Yours for good"
     },
     "wait": {
@@ -1177,6 +1189,8 @@
       "conquer": "Conquest",
       "recap": "Recap",
       "practice": "Practice",
+      "shields": "Planet's shields",
+      "ship": "Your ship",
       "question": "Question {{n}} of {{total}}",
       "output": "It prints",
       "right": "Right",
@@ -1200,18 +1214,44 @@
       "loading": "Opening the test…",
       "failed": "The test couldn't open.",
       "outTitle": "Not this time",
-      "outBody": "Five answers were wrong, so this test is over. The planet opens for another try in 5 minutes.",
+      "outBody": "Your ship took 5 hits and pulls back. Nothing is lost: try again in 5 minutes.",
       "conqueredTitle": "Planet conquered",
-      "conqueredBody": "It's yours now. Its first recap opens in {{wait}}.",
-      "recapTitle": "Recap passed",
-      "recapBody": "The planet climbs to step {{level}} of {{total}}. Its next recap opens in {{wait}}.",
+      "conqueredBody": "It's yours now. Pass its recap and it grows: the first one opens in {{wait}}.",
+      "recapTitle": "The planet grew",
+      "recapBody": "Step {{level}} of {{total}}. A new station now orbits it. It can grow again in {{wait}}.",
       "foreverTitle": "Yours for good",
       "foreverBody": "You passed every recap, so {{planet}} is yours forever. Achievement unlocked: keeper of {{planet}}.",
       "practiceTitle": "Practice done",
-      "practiceBody": "Well done. Practice doesn't move the planet: its next recap opens in {{wait}}.",
+      "practiceBody": "Well done. Practice doesn't grow the planet: it can grow again in {{wait}}.",
       "practiceForeverBody": "Well done. This planet is already yours for good."
     },
     "achievement": "Achievement: {{planet}} is yours for good",
+    "hail": {
+      "cadet": "cadet",
+      "pilot": "pilot",
+      "captain": "captain",
+      "commander": "commander",
+      "admiral": "admiral"
+    },
+    "guide": {
+      "fly": "Hold W to fly to {{planet}}, straight ahead.",
+      "flyTouch": "Hold the up arrow to fly to {{planet}}, straight ahead.",
+      "land": "You're close enough. Press E to land.",
+      "landTouch": "You're close enough. Tap Land."
+    },
+    "rank": {
+      "cadet": "Cadet",
+      "pilot": "Pilot",
+      "captain": "Captain",
+      "commander": "Commander",
+      "admiral": "Admiral",
+      "next_one": "{{count}} more planet to {{rank}}",
+      "next_other": "{{count}} more planets to {{rank}}"
+    },
+    "constellation": {
+      "of": "Constellation {{name}} · {{owned}} of {{total}}",
+      "complete": "Constellation complete: {{name}}"
+    },
     "firstSteps": {
       "name": "First steps",
       "covers_one": "Lesson 1",
@@ -1314,6 +1354,38 @@
     "and": " and ",
     "headOn": "HEAD on {{branch}}",
     "headDetached": "HEAD here, detached"
+  },
+  "gitFilm": {
+    "repoTitle": "The history, step by step",
+    "placesTitle": "The three places, step by step",
+    "folder": "Work folder",
+    "staged": "Staging area",
+    "history": "History",
+    "empty": "nothing",
+    "previous": "Previous",
+    "next": "Next",
+    "step": "{{at}} / {{of}}"
+  },
+  "gitTeam": {
+    "title": "Your team",
+    "chat": "The team's chat",
+    "you": "You",
+    "roles": {
+      "maya": "Team lead",
+      "oliver": "Backend",
+      "camille": "Design",
+      "lukas": "Releases and servers",
+      "sofia": "Lessons",
+      "diego": "New features"
+    },
+    "countries": {
+      "us": "United States",
+      "gb": "United Kingdom",
+      "fr": "France",
+      "de": "Germany",
+      "it": "Italy",
+      "es": "Spain"
+    }
   },
   "gitRepo": {
     "title": "Repository",
@@ -1616,7 +1688,8 @@
       "command_output_plain": "The result is what the mission asks for",
       "cwd_is": "You are in {{path}}",
       "printed": "{{name}} showed what the mission asks for",
-      "script": "Your script works on {{name}}"
+      "script": "Your script works on {{name}}",
+      "label": "{{label}}"
     },
     "require": {
       "command": "Use the {{name}} command"

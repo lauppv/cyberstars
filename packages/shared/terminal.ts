@@ -191,7 +191,7 @@ export interface TerminalExecResult {
  * of the target state, not absence of exploration artifacts) except
  * `path_absent`, which is for explicit delete missions.
  */
-export type TerminalCheck =
+export type TerminalCheck = (
   | { kind: 'file_exists' | 'dir_exists' | 'path_exists' | 'path_absent'; path: string }
   | { kind: 'files_equal' | 'dirs_equal'; a: string; b: string }
   | { kind: 'file_contains'; path: string; text: string }
@@ -214,7 +214,13 @@ export type TerminalCheck =
       // The student's script, run with `bash`, so it needs no `chmod +x`
       path: string;
       cases: TerminalScriptCase[];
-    };
+    }
+) & {
+  // What the student reads for it, in the spec's language, in place of the
+  // kind's own words: a Git lesson's probes say nothing a student can read
+  // ("The result is what the mission asks for") without one
+  label?: string;
+};
 
 // One run of a `script` check (#711): the judge writes `files` into a folder
 // of its own, runs the script there with `args` and `stdin`, and compares

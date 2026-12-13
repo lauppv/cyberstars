@@ -1,0 +1,35 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%s",
+      "expected": "Add the about page",
+      "label": "The newest commit is called Add the about page"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%an",
+      "expected": "You",
+      "label": "You made it"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars ls-tree --name-only HEAD about.html",
+      "expected": "about.html",
+      "label": "about.html is in it"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-list --count HEAD",
+      "expected": "7",
+      "label": "It is one new commit"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git commit",
+      "pattern": "\\bgit\\s+commit\\b"
+    }
+  ]
+}

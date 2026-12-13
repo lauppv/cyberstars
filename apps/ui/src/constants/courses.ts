@@ -22,6 +22,7 @@ const LANGUAGE_META: Record<string, CourseMeta> = {
   java: { icon: '☕', color: '#E76F00', label: 'Java', langLabel: 'Java' },
   c: { icon: '⚙️', color: '#A8B9CC', label: 'C', langLabel: 'C' },
   linux: { icon: '🐧', color: '#FCC624', label: 'Linux', langLabel: 'Bash' },
+  git: { icon: '🌿', color: '#F05032', label: 'Git', langLabel: 'Git' },
   // Taught in Python, Java and C, so its editor shows the one picked instead.
   'trees-graphs': {
     icon: '🌳',

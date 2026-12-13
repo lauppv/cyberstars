@@ -9,6 +9,10 @@ import { completeIfPassed } from './projects.controller.js';
 import * as progressService from '../services/progress.service.js';
 import { requestWaitKey } from './runs.controller.js';
 import { guestKey } from '../services/guest-id.js';
+import { courseFeature } from '@cyberstars/shared/constants';
+import { canAccessFeature, PREVIEW_FEATURES } from '@cyberstars/shared/features';
+import * as userRepo from '../repositories/user.repository.js';
+import { config } from '../config/index.js';
 
 // Keyed like runs and Run Tests: a guest's id is a cookie they can set by hand,
 // so it gets its own `guest:` space and can never be read as a student's key
@@ -23,10 +27,24 @@ export function guestIpOf(req: Request): string | undefined {
   return req.user ? undefined : ipKeyGenerator(req.ip ?? '');
 }
 
+// A closed course's lessons (isClosedCourse) start a sandbox only for whoever
+// may open its card: on production the admins and the founder. Anyone else
+// gets the "not found" a lesson that doesn't exist gets, as a gated feature's
+// routes do. The role is read only when the gate needs it.
+async function mayOpenCourse(req: Request, courseKey: string): Promise<boolean> {
+  const feature = courseFeature(courseKey);
+  if (!feature || !PREVIEW_FEATURES[feature] || !config.isProduction) return true;
+  const role = req.user ? await userRepo.getRole(req.user.id) : undefined;
+  return canAccessFeature(feature, role, config.isProduction);
+}
+
 export async function createSession(req: Request, res: Response, next: NextFunction) {
   try {
     const owner = resolveOwnerKey(req)!;
     const { project, fresh, courseKey, lessonSlug, lang } = req.body;
+    if (!project && !(await mayOpenCourse(req, courseKey))) {
+      throw new AppError(404, 'Lesson not found');
+    }
     const session = project
       ? await sessionService.createProjectSession(
           project,

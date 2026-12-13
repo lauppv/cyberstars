@@ -1,0 +1,140 @@
+```message
+Oliver: OK, now you can take my commits. Bring them into your main, so you work on the newest version.
+```
+
+**git pull** does two things in a row: `git fetch`, then a merge of the branch your
+branch follows into it. For `main`, that is:
+
+```bash
+git fetch
+git merge origin/main
+```
+
+and `git pull` alone does both.
+
+When you have no commits of your own that the server doesn't have, the merge is a
+fast-forward: your `main` slides up to `origin/main`, and you have exactly what the
+server has.
+
+```repo
+{
+  "steps": [
+    {
+      "caption": "The server got two new commits. Your main is behind.",
+      "commits": [
+        {
+          "id": "c1",
+          "parents": [
+            "c0"
+          ],
+          "subject": "Add a footer"
+        },
+        {
+          "id": "c0",
+          "parents": [],
+          "subject": "Make the title bigger"
+        }
+      ],
+      "branches": {
+        "main": "c1"
+      },
+      "head": "main",
+      "remotes": {
+        "origin/main": "c1"
+      }
+    },
+    {
+      "caption": "The fetch part brings them in and moves origin/main.",
+      "command": "git fetch",
+      "commits": [
+        {
+          "id": "c3",
+          "parents": [
+            "c2"
+          ],
+          "subject": "Add the variables lesson"
+        },
+        {
+          "id": "c2",
+          "parents": [
+            "c1"
+          ],
+          "subject": "Add margaret to the leaderboard"
+        },
+        {
+          "id": "c1",
+          "parents": [
+            "c0"
+          ],
+          "subject": "Add a footer"
+        },
+        {
+          "id": "c0",
+          "parents": [],
+          "subject": "Make the title bigger"
+        }
+      ],
+      "branches": {
+        "main": "c1"
+      },
+      "head": "main",
+      "remotes": {
+        "origin/main": "c3"
+      }
+    },
+    {
+      "caption": "The merge part slides main up to origin/main.",
+      "command": "git merge origin/main",
+      "commits": [
+        {
+          "id": "c3",
+          "parents": [
+            "c2"
+          ],
+          "subject": "Add the variables lesson"
+        },
+        {
+          "id": "c2",
+          "parents": [
+            "c1"
+          ],
+          "subject": "Add margaret to the leaderboard"
+        },
+        {
+          "id": "c1",
+          "parents": [
+            "c0"
+          ],
+          "subject": "Add a footer"
+        },
+        {
+          "id": "c0",
+          "parents": [],
+          "subject": "Make the title bigger"
+        }
+      ],
+      "branches": {
+        "main": "c3"
+      },
+      "head": "main",
+      "remotes": {
+        "origin/main": "c3"
+      }
+    }
+  ]
+}
+```
+
+Pull before you start working, and pull before you push. The less your copy drifts
+from the server, the fewer surprises.
+
+---
+
+## Mission: Up to Date
+
+Bring the server's new commits into your `main`.
+
+**Expected result**
+
+Your `main` is on the same commit as the server's, and `git status` says your branch
+is up to date.

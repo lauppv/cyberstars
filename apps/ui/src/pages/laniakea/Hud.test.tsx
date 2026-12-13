@@ -10,6 +10,7 @@ import { ShipStats, SpeedPanel } from './ShipStats';
 import { withCode } from './codeText';
 import type { ShipPose } from './navMath';
 import type { Aim } from './scene/explorer';
+import type { Constellation } from './constellations';
 
 const NOW = Date.parse('2026-10-24T12:00:00Z');
 const later = (ms: number) => new Date(NOW + ms).toISOString();
@@ -60,9 +61,9 @@ describe('ShipBoard', () => {
   it('lists the reachable planets, what is open now first, with their countdowns', () => {
     board();
     expect(rows()).toEqual([
-      'If/ElseRecap open',
+      'If/ElseReady to grow',
       'Variables (Strings)Ready to conquer',
-      'PrintNext recap in 1h 0m',
+      'PrintCan grow again in 1h 0m',
     ]);
     expect(screen.getByText('1 more planet waits for its lesson')).toBeInTheDocument();
   });
@@ -99,7 +100,7 @@ describe('ShipBoard', () => {
 
   it('says which lessons a planet covers beside its name', () => {
     board({ covers: new Map([['print', 'Lessons 1–6']]) });
-    expect(rows()).toContain('Print · Lessons 1–6Next recap in 1h 0m');
+    expect(rows()).toContain('Print · Lessons 1–6Can grow again in 1h 0m');
   });
 
   it('says how to fill an empty board', () => {
@@ -113,7 +114,12 @@ describe('AimCard', () => {
     ['print', testPlanet()],
     ['lists', testPlanet({ slug: 'lists', lessonDone: false })],
   ]);
-  const card = (aim: Aim | null, isTouch = false, covers = new Map<string, string>()) => {
+  const card = (
+    aim: Aim | null,
+    isTouch = false,
+    covers = new Map<string, string>(),
+    constellations = new Map<string, Constellation>(),
+  ) => {
     const feed = createFeed<Aim | null>(aim);
     const onLand = vi.fn();
     render(
@@ -122,6 +128,7 @@ describe('AimCard', () => {
         planets={planets}
         titles={TITLES}
         covers={covers}
+        constellations={constellations}
         now={NOW}
         isTouch={isTouch}
         onLand={onLand}
@@ -137,12 +144,30 @@ describe('AimCard', () => {
         planets={planets}
         titles={TITLES}
         covers={new Map()}
+        constellations={new Map()}
         now={NOW}
         isTouch={false}
         onLand={vi.fn()}
       />,
     );
     expect(container).toBeEmptyDOMElement();
+  });
+
+  it('names the constellation of the planet ahead and how much of it is conquered', () => {
+    const group = { slug: 'if-else', planets: ['print', 'if-else'], owned: 1, complete: false };
+    const aim = { slug: 'print', distance: 1434, inReach: false };
+    card(aim, false, new Map(), new Map([['print', group]]));
+    const line = screen.getByText('Constellation If/Else · 1 of 2');
+    expect(line).toHaveClass('lnk-dim');
+  });
+
+  it('shows a complete constellation in blue, and no line for a planet in none', () => {
+    const group = { slug: 'if-else', planets: ['print', 'if-else'], owned: 2, complete: true };
+    const aim = { slug: 'print', distance: 1434, inReach: false };
+    card(aim, false, new Map(), new Map([['print', group]]));
+    expect(screen.getByText('Constellation If/Else · 2 of 2')).toHaveClass('lnk-blue');
+    card(aim);
+    expect(screen.getAllByText(/^Constellation/)).toHaveLength(1);
   });
 
   it('asks to fly closer, then offers to land', () => {
@@ -205,6 +230,30 @@ describe('TargetReadout', () => {
     expect(screen.getByText(/° up$/)).toBeInTheDocument();
   });
 
+  it("offers a jump to a planet of the student's, with its key on a keyboard", () => {
+    const onJump = vi.fn();
+    const pose = createFeed<ShipPose | null>(START);
+    const { unmount } = render(
+      <TargetReadout pose={pose} spot={spot} title="Print" onJump={onJump} />,
+    );
+    expect(screen.getByText('J to jump')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Jump here' }));
+    expect(onJump).toHaveBeenCalledTimes(1);
+    unmount();
+    render(<TargetReadout pose={pose} spot={spot} title="Print" isTouch onJump={onJump} />);
+    expect(screen.getByRole('button', { name: 'Jump here' })).toBeInTheDocument();
+    expect(screen.queryByText('J to jump')).toBeNull();
+  });
+
+  it('offers no jump to another planet, nor once the ship is there', () => {
+    const pose = createFeed<ShipPose | null>(START);
+    render(<TargetReadout pose={pose} spot={spot} title="Print" />);
+    expect(screen.queryByRole('button', { name: 'Jump here' })).toBeNull();
+    const near = { ...spot, position: [0, 0, -500] as [number, number, number] };
+    render(<TargetReadout pose={pose} spot={near} title="Print" onJump={vi.fn()} />);
+    expect(screen.queryByRole('button', { name: 'Jump here' })).toBeNull();
+  });
+
   it('says when the ship has arrived', () => {
     const near = { ...spot, position: [0, 0, -500] as [number, number, number] };
     render(<TargetReadout pose={createFeed<ShipPose | null>(START)} spot={near} title="Print" />);
@@ -220,6 +269,7 @@ describe('StarMap', () => {
         pose={pose}
         spots={[{ slug: 'print', position: [0, 0, -1600], radius: 100, look: 0 }]}
         marks={{ print: 'owned' }}
+        lines={[]}
         target="print"
       />,
     );
@@ -248,14 +298,23 @@ describe('StarMap', () => {
         spots={[
           { slug: 'print', position: [0, 0, -1600], radius: 100, look: 0 },
           { slug: 'lists', position: [0, 0, -90000], radius: 100, look: 0 },
+          { slug: 'far', position: [90000, 0, 0], radius: 100, look: 0 },
         ]}
         marks={{ print: 'owned' }}
+        lines={[
+          { from: 'print', to: 'lists', kind: 'path' },
+          { from: 'lists', to: 'far', kind: 'held' },
+          { from: 'print', to: 'gone', kind: 'held' },
+        ]}
         target="print"
       />,
     );
-    // two planets, the target's ring and the two rings of the map itself
-    expect(ctx.arc).toHaveBeenCalledTimes(5);
+    // three planets, the target's ring and the two rings of the map itself
+    expect(ctx.arc).toHaveBeenCalledTimes(6);
     expect(ctx.closePath).toHaveBeenCalledTimes(1);
+    // the ship's two sides, and the one line with an end on the map: not the
+    // one between two planets past the rim, nor the one to a planet not there
+    expect(ctx.lineTo).toHaveBeenCalledTimes(3);
     getContext.mockRestore();
   });
 });
@@ -274,7 +333,26 @@ describe('ShipStats', () => {
     );
     expect(screen.getByText('Planets').nextSibling).toHaveTextContent('2/3');
     expect(screen.getByText('For good').nextSibling).toHaveTextContent('1');
-    expect(screen.getByText('Recaps open').nextSibling).toHaveTextContent('1');
+    expect(screen.getByText('Ready to grow').nextSibling).toHaveTextContent('1');
+  });
+
+  it('says the rank and how many planets the next one takes', () => {
+    const { unmount } = render(
+      <ShipStats now={NOW} planets={[testPlanet({ level: 8 }), testPlanet({ slug: 'a' })]} />,
+    );
+    expect(screen.getByText('Pilot')).toBeInTheDocument();
+    expect(screen.getByText('4 more planets to Captain')).toBeInTheDocument();
+    unmount();
+    render(<ShipStats now={NOW} planets={[testPlanet()]} />);
+    expect(screen.getByText('Cadet')).toBeInTheDocument();
+    expect(screen.getByText('1 more planet to Pilot')).toBeInTheDocument();
+  });
+
+  it('says nothing of a next rank to an admiral', () => {
+    const planets = Array.from({ length: 30 }, (_, i) => testPlanet({ slug: `p${i}`, level: 1 }));
+    render(<ShipStats now={NOW} planets={planets} />);
+    expect(screen.getByText('Admiral')).toBeInTheDocument();
+    expect(screen.queryByText(/more planet/)).toBeNull();
   });
 
   it('shows the speed', () => {

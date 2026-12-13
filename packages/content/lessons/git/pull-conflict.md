@@ -1,0 +1,46 @@
+```message
+Oliver: I added margaret to the leaderboard, 905 points.
+You: Oh no, I added alan, 870, on the same line! It's in my last commit.
+Oliver: Then you'll get a conflict when you pull. Keep both, sorted by score: margaret 4th, alan 5th.
+```
+
+A pull is a merge, so it can have a conflict too, when you and a teammate changed the
+same lines. You solve it exactly like a conflict between branches:
+
+1. `git pull` stops and names the file in conflict;
+2. open it, make it what it should be, remove the markers;
+3. `git add` the file and `git commit --no-edit` to finish the merge;
+4. `git push`, so the server gets the fixed version too.
+
+In the markers, `HEAD` is your side. The other side is the server's, named by the
+commit id Git fetched.
+
+```text
+<<<<<<< HEAD
+4. alan 870
+=======
+4. margaret 905
+>>>>>>> 2dfbe19730005ba5797a9fdf1469a5a1d3b75009
+```
+
+Here neither side is right on its own: the answer needs both lines, in a new order,
+with a new number. That's normal: a conflict is solved by thinking about what the
+file should say, not by picking a side.
+
+---
+
+## Mission: Both on the Board
+
+Bring in Oliver's commit, keep both new players on the leaderboard, sorted by score,
+and send the result to the server. The leaderboard must end:
+
+```text
+3. grace 990
+4. margaret 905
+5. alan 870
+```
+
+**Expected result**
+
+The server's `leaderboard.txt` has all five players in that order, with no conflict
+markers.

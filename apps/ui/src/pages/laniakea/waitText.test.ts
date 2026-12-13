@@ -43,7 +43,7 @@ describe('statusText', () => {
         'owned',
         NOW,
       ),
-    ).toBe('Next recap in 1d 0h');
+    ).toBe('Can grow again in 1d 0h');
   });
 });
 

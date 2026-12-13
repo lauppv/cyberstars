@@ -5,7 +5,9 @@ import {
   QUIZ_OUT,
   RECAP_DAYS,
   nextRecapAt,
+  planetChapters,
   planetLessons,
+  rankOf,
 } from './laniakea.js';
 
 describe('the rules', () => {
@@ -54,5 +56,39 @@ describe('planetLessons', () => {
   it('keeps a shorter course as one planet, and none without lessons', () => {
     expect(planetLessons(['a', 'b'])).toEqual([{ slug: 'a', lessons: ['a', 'b'] }]);
     expect(planetLessons([])).toEqual([]);
+  });
+});
+
+describe('planetChapters', () => {
+  it('closes a chapter with each recap, which names it', () => {
+    expect(planetChapters(['print', 'if', 'recap-if', 'for', 'while', 'recap-loops'])).toEqual([
+      { slug: 'recap-if', planets: ['print', 'if', 'recap-if'] },
+      { slug: 'recap-loops', planets: ['for', 'while', 'recap-loops'] },
+    ]);
+  });
+
+  it('leaves the planets after the last recap in no chapter', () => {
+    expect(planetChapters(['print', 'recap-if', 'project-a', 'project-b'])).toEqual([
+      { slug: 'recap-if', planets: ['print', 'recap-if'] },
+    ]);
+    expect(planetChapters(['print', 'if'])).toEqual([]);
+  });
+});
+
+describe('rankOf', () => {
+  it('starts a student as a cadet, one planet from pilot', () => {
+    expect(rankOf(0)).toEqual({ rank: 'cadet', next: { rank: 'pilot', left: 1 } });
+  });
+
+  it('gives a rank from its first planet on, and counts the planets to the next', () => {
+    expect(rankOf(1)).toEqual({ rank: 'pilot', next: { rank: 'captain', left: 4 } });
+    expect(rankOf(5).rank).toBe('captain');
+    expect(rankOf(14)).toEqual({ rank: 'captain', next: { rank: 'commander', left: 1 } });
+    expect(rankOf(15).rank).toBe('commander');
+  });
+
+  it('has nothing past admiral', () => {
+    expect(rankOf(30)).toEqual({ rank: 'admiral', next: null });
+    expect(rankOf(107)).toEqual({ rank: 'admiral', next: null });
   });
 });

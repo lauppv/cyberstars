@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars check-ignore -q debug.log && git -C cyberstars check-ignore -q logs/server.log && echo yes",
+      "expected": "yes",
+      "label": "Git ignores every log file"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars check-ignore -q .env && echo yes",
+      "expected": "yes",
+      "label": "Git ignores .env"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars ls-tree --name-only HEAD .gitignore",
+      "expected": ".gitignore",
+      "label": ".gitignore is committed"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars ls-files debug.log logs .env",
+      "expected": "",
+      "label": "No log file or .env is in the repository"
+    }
+  ]
+}

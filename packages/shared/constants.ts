@@ -1,4 +1,4 @@
-import { PREVIEW_FEATURES } from './features.js';
+import { PREVIEW_FEATURES, type FeatureKey } from './features.js';
 
 export function progressPct(completed: number, total: number): number {
   return total > 0 ? Math.round((completed / total) * 100) : 0;
@@ -44,11 +44,10 @@ export const ALGO_COURSE_KEYS = [
 export const ALL_COURSE_KEYS = [...MAIN_COURSE_KEYS, ...ALGO_COURSE_KEYS] as const;
 
 // Terminal courses run in a Linux sandbox, not the /api/code editor pipeline.
-export const TERMINAL_COURSE_KEYS = ['linux'] as const;
+export const TERMINAL_COURSE_KEYS = ['linux', 'git'] as const;
 
 // The Git course's lessons run in the terminal's sandbox too, and every
-// command's answer carries a picture of the repository (#699). Not in
-// TERMINAL_COURSE_KEYS until its lessons are written (#703).
+// command's answer carries a picture of the repository (#699).
 export const GIT_COURSE_KEY = 'git';
 
 // The courses under the Web Development card on the Courses page. Their
@@ -56,11 +55,22 @@ export const GIT_COURSE_KEY = 'git';
 // preview (packages/shared/webFiles.ts) instead of one file of code.
 export const WEB_COURSE_KEYS: readonly string[] = ['web-dev'];
 
-// A web course while Web Development is in preview (PREVIEW_FEATURES): only
-// admins and the founder open its card, and its courses are listed nowhere
-// else. Launching is flipping that flag.
+// The feature a course waits on while it is in preview (PREVIEW_FEATURES):
+// the web courses on Web Development, Git on its own
+const COURSE_FEATURES: Record<string, FeatureKey> = {
+  ...Object.fromEntries(WEB_COURSE_KEYS.map((key) => [key, 'webDevelopment' as const])),
+  [GIT_COURSE_KEY]: 'gitCourse',
+};
+
+export function courseFeature(courseKey: string): FeatureKey | null {
+  return COURSE_FEATURES[courseKey] ?? null;
+}
+
+// A course whose feature is in preview: only admins and the founder open its
+// card, and it is listed nowhere else. Launching is flipping that flag.
 export function isClosedCourse(courseKey: string): boolean {
-  return PREVIEW_FEATURES.webDevelopment && WEB_COURSE_KEYS.includes(courseKey);
+  const feature = courseFeature(courseKey);
+  return feature !== null && PREVIEW_FEATURES[feature];
 }
 
 // The courses Home, Progress, profiles, the daily picks, the sitemap and the
@@ -68,8 +78,8 @@ export function isClosedCourse(courseKey: string): boolean {
 export const LISTED_COURSE_KEYS: readonly string[] = [
   ...MAIN_COURSE_KEYS,
   ...TERMINAL_COURSE_KEYS,
-  ...(PREVIEW_FEATURES.webDevelopment ? [] : WEB_COURSE_KEYS),
-];
+  ...WEB_COURSE_KEYS,
+].filter((key) => !isClosedCourse(key));
 
 // The lesson every new account is walked through before the rest of the app
 // opens up. Passing its tests is what ends the tour (progress.service).
@@ -112,6 +122,7 @@ export function codeLanguageOf(courseKey: string, picked?: string | null): strin
 export const PART_STARTS: Readonly<Record<string, readonly number[]>> = {
   'web-dev': [1, 44, 112, 157, 207, 246, 292, 325, 359],
   linux: [1, 8, 15, 22, 29, 36, 44, 49],
+  git: [1, 12, 22, 33, 43, 53],
 };
 
 // The lessons a lesson's XP is spread over: its part (first and last

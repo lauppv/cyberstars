@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git log -3 --format=%s main",
+      "expected": "Show the streak on the home page\nAdd the streak counter\nMake the footer smaller",
+      "label": "The server's main ends with your two commits"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git rev-list --merges --count main",
+      "expected": "0",
+      "label": "No merge commit was made"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C server/cyberstars.git rev-parse 'v2.1^{commit}'; git -C server/cyberstars.git rev-parse main) | sort -u | wc -l",
+      "expected": "1",
+      "label": "The server has the tag v2.1 on them"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git cat-file -t v2.1",
+      "expected": "tag",
+      "label": "v2.1 is an annotated tag"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars for-each-ref --format='%(refname:short)' refs/heads/streak refs/remotes/origin/streak",
+      "expected": "",
+      "label": "streak is deleted on your computer"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git for-each-ref --format='%(refname:short)' refs/heads/streak",
+      "expected": "",
+      "label": "streak is not on the server"
+    }
+  ]
+}
