@@ -4620,6 +4620,86 @@ export const courseParts: Record<string, { key: string; title: string; lessons: 
       ],
     },
   ],
+  linux: [
+    {
+      key: 'inside',
+      title: 'Inside the Server',
+      lessons: [
+        'what-is-terminal',
+        'pwd',
+        'ls',
+        'ls-options',
+        'cd',
+        'tree-paths',
+        'recap-navigation',
+      ],
+    },
+    {
+      key: 'files',
+      title: 'Working with Files',
+      lessons: ['mkdir', 'touch', 'cp', 'mv', 'rm', 'rm-dir', 'recap-files'],
+    },
+    {
+      key: 'reading',
+      title: 'Reading Their Files',
+      lessons: ['cat', 'cat-options', 'head', 'tail', 'wc', 'less', 'recap-viewing'],
+    },
+    {
+      key: 'hunt',
+      title: 'The Hunt',
+      lessons: [
+        'grep',
+        'grep-options',
+        'grep-recursive',
+        'find',
+        'find-filters',
+        'which-file',
+        'recap-search',
+      ],
+    },
+    {
+      key: 'pipes',
+      title: 'Pipes and Redirects',
+      lessons: [
+        'redirect-out',
+        'redirect-append',
+        'redirect-in',
+        'pipe',
+        'pipelines',
+        'stderr',
+        'recap-pipes',
+      ],
+    },
+    {
+      key: 'text',
+      title: 'Text Tools',
+      lessons: ['sort', 'sort-options', 'uniq', 'cut', 'sed', 'awk', 'awk-counting', 'recap-text'],
+    },
+    {
+      key: 'doors',
+      title: 'Locked Doors',
+      lessons: [
+        'permissions-intro',
+        'chmod-symbolic',
+        'chmod-numeric',
+        'whoami-id',
+        'recap-permissions',
+      ],
+    },
+    {
+      key: 'watchdog',
+      title: 'The Watchdog',
+      lessons: [
+        'ps',
+        'top',
+        'kill',
+        'df-du',
+        'date-history',
+        'recap-processes',
+        'project-mission-control',
+      ],
+    },
+  ],
 };
 
 // The lessons of a web course that start from their own files alone, by course

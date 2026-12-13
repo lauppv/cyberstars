@@ -971,4 +971,14 @@ export const partTitlesRo: Record<string, Record<string, string>> = {
     'starship-tracker': 'Trackerul de nave',
     'tidy-code': 'Cod ordonat',
   },
+  linux: {
+    inside: 'În server',
+    files: 'Lucrul cu fișiere',
+    reading: 'Le citim fișierele',
+    hunt: 'Vânătoarea',
+    pipes: 'Pipe-uri și redirecționări',
+    text: 'Unelte pentru text',
+    doors: 'Uși încuiate',
+    watchdog: 'Paznicul',
+  },
 };

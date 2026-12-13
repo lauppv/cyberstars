@@ -15,7 +15,7 @@ describe('courseBadges', () => {
     expect(courseBadges('trees-graphs', 8, slugs(0)).map((b) => b.level)).toEqual([0, 1]);
   });
 
-  it('stops the tiers at 40 on a course with parts, then gives a badge per part and one for all', () => {
+  it('stops the tiers at 50 on a course with parts, then gives a badge per part and one for all', () => {
     const parts = [
       { key: 'home', lessons: [...slugs(43)] },
       { key: 'crew', lessons: [...slugs(20, 'c')] },
@@ -27,6 +27,7 @@ describe('courseBadges', () => {
       ['course', 'web-dev', 2, true],
       ['course', 'web-dev', 3, true],
       ['course', 'web-dev', 4, true],
+      ['course', 'web-dev', 5, false],
       ['part', 'home', GOLD, true],
       ['part', 'crew', GOLD, false],
       ['complete', 'web-dev', LEGEND, false],

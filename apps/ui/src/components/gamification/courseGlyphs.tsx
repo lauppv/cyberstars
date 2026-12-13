@@ -103,6 +103,44 @@ const PART_GLYPHS: Record<string, ReactNode> = {
     </>
   ),
   'tidy-code': <path d="M-10 -15 H-17 V15 H-10 M10 -15 H17 V15 H10 M-8 -6 H8 M-8 1 H4 M-8 8 H8" />,
+  // Linux: what the intruder does in each part
+  inside: (
+    <>
+      <rect x="-16" y="-16" width="32" height="13" rx="2" />
+      <rect x="-16" y="3" width="32" height="13" rx="2" />
+      <path d="M-10 -9.5 H0 M-10 9.5 H0" />
+      <circle cx="10" cy="-9.5" r="1.8" fill="currentColor" stroke="none" />
+      <circle cx="10" cy="9.5" r="1.8" fill="currentColor" stroke="none" />
+    </>
+  ),
+  files: <path d="M-17 -12 H-5 L-1 -7 H17 V14 H-17 Z M-17 -2 H17" />,
+  reading: (
+    <>
+      <path d="M-18 0 C-10 -12 10 -12 18 0 C10 12 -10 12 -18 0 Z" />
+      <circle cx="0" cy="0" r="5" />
+    </>
+  ),
+  hunt: (
+    <>
+      <circle cx="-4" cy="-4" r="11" />
+      <path d="M4 4 L16 16" />
+    </>
+  ),
+  pipes: (
+    <>
+      <rect x="-18" y="-6" width="10" height="12" rx="2" />
+      <rect x="8" y="-6" width="10" height="12" rx="2" />
+      <path d="M-8 0 H6 M2 -4 L6 0 L2 4" />
+    </>
+  ),
+  text: <path d="M-16 -12 H16 M-16 -4 H8 M-16 4 H0 M-16 12 H-8 M12 -2 V14 M8 10 L12 14 L16 10" />,
+  doors: (
+    <>
+      <rect x="-13" y="-3" width="26" height="19" rx="3" />
+      <path d="M-8 -3 V-8 A8 8 0 0 1 8 -8 V-3 M0 4 V9" />
+    </>
+  ),
+  watchdog: <path d="M-18 2 H-9 L-5 -10 L1 14 L5 2 H18" />,
 };
 
 export function partGlyph(partKey: string): ReactNode {

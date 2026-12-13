@@ -2,9 +2,9 @@ import { PROJECTS, type ProjectLanguage } from './projects.js';
 
 // Badges are derived from progress, never stored, so the client and the
 // server's public profile share these rules. A course earns First Steps, then
-// one badge per 10 lessons. A course split into parts (Web Development) stops
-// those at 40, inside its first part, then earns a badge per finished part and
-// one for finishing them all. A project language earns First Project, then one
+// one badge per 10 lessons. A course split into parts (Web Development, Linux)
+// stops those at 50, then earns a badge per finished part and one for
+// finishing them all. A project language earns First Project, then one
 // badge per 3 finished projects.
 type BadgeKind = 'course' | 'part' | 'complete' | 'project';
 
@@ -23,7 +23,7 @@ export interface BadgeState extends BadgeRef {
 export const GOLD = 3;
 export const LEGEND = 6;
 export const LESSONS_PER_TIER = 10;
-const PARTS_TIER_CAP = 4;
+const PARTS_TIER_CAP = 5;
 export const PROJECTS_PER_TIER = 3;
 
 export function badgeId(b: BadgeRef): string {
