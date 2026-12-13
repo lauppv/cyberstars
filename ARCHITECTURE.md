@@ -34,7 +34,7 @@ cyberstars/
 │       ├── visuals.ts             # Puts a multi-language course's named visuals into its lessons
 │       ├── lessons/               # Courses: python (112), c (106), java (109), linux (55),
 │       │                          #   trees-graphs (12) in python/, java/, c/ plus visuals/,
-│       │                          #   web-dev (375, English + ro/) and git (56, English,
+│       │                          #   web-dev (375, English + ro/) and git (112, English,
 │       │                          #   closed to all but admins on production for now)
 │       ├── algorithms/            # Challenge sets: python (20), java (20), c (40), and
 │       │                          #   trees-graphs (40) in python/, java/, c/
