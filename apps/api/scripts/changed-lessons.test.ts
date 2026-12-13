@@ -59,7 +59,6 @@ describe('planChecks', () => {
         'packages/content/lessons/java/ro/hashmap-tests.json',
         'packages/content/algorithms/c/binary-search-c-harness.md',
         'packages/content/variants/python/string-reverse/reject-slice-in-helper.py',
-        'packages/content/lessons/linux/ls-tests.json',
       ]),
     ).toEqual([
       { name: 'python', image: 'python:3.10-slim', targets: 'python/string-reverse' },
@@ -127,6 +126,7 @@ describe('planChecks', () => {
       'c',
       'java',
       'web',
+      'linux',
     ]);
     expectShardsFit(shards);
   });
@@ -138,6 +138,7 @@ describe('planChecks', () => {
       'c',
       'java',
       'web',
+      'linux',
     ]);
     expectShardsFit(shards);
   });
@@ -159,7 +160,7 @@ describe('planChecks', () => {
 
   it('grades one lesson per language when only the planner or its workflow changed', () => {
     const shards = planChecks(['.github/workflows/lesson-tests.yml']);
-    expect(shards.map((s) => s.name)).toEqual(['python', 'c', 'java', 'web']);
+    expect(shards.map((s) => s.name)).toEqual(['python', 'c', 'java', 'web', 'linux']);
     for (const s of shards) expect(s.targets).toMatch(/^[a-z-]+\/[a-z0-9-]+:en$/);
   });
 
@@ -184,10 +185,44 @@ describe('planChecks', () => {
     expect(targetsOf(shards)).toContain('web-dev/first-page:en');
   });
 
+  it("grades a terminal lesson's changed setup, checks, solution or variant in the terminal's own image", () => {
+    expect(
+      planChecks([
+        'packages/content/lessons/linux/ro/awk-setup.json',
+        'packages/content/lessons/linux/kill-tests.json',
+        'packages/content/lessons/linux/ro/ls-solution.md',
+        'packages/content/variants/linux/grep/reject-by-hand.sh',
+        'packages/content/lessons/linux/cat.md',
+      ]),
+    ).toEqual([
+      {
+        name: 'linux',
+        image: 'cyberstars-linux-sandbox',
+        build: 'apps/api/src/runtimes/linux-sandbox',
+        targets: 'linux/awk linux/grep linux/kill linux/ls',
+      },
+    ]);
+  });
+
+  it('grades every terminal lesson, EN only, when the terminal or its image changed', () => {
+    for (const file of [
+      'apps/api/src/services/terminal-session.service.ts',
+      'apps/api/src/runtimes/linux-sandbox/Dockerfile',
+    ]) {
+      const shards = planChecks([file]);
+      expect(shards.map((s) => s.name)).toEqual(['linux']);
+      expectShardsFit(shards);
+      const targets = targetsOf(shards);
+      expect(targets).toContain('linux/awk:en');
+      expect(targets.every((t) => t.endsWith(':en'))).toBe(true);
+    }
+  });
+
   it('grades every lesson in EN and RO on a manual run', () => {
     const targets = targetsOf(planChecks([], true));
     expect(targets).toContain('python/booleans');
     expect(targets).toContain('algo-c/binary-search-c');
+    expect(targets).toContain('linux/awk');
     expect(targets.some((t) => t.includes(':'))).toBe(false);
   });
 });
