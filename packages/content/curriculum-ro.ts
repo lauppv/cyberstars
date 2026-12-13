@@ -992,6 +992,9 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'git-remote': 'git remote: unde e serverul?',
     'git-push': 'git push: îți împarți munca',
     'push-new-branch': 'Faci push la un branch nou',
+    'git-fetch': 'git fetch: vezi ce s-a schimbat pe server',
+    'git-pull': 'git pull: aduci schimbările',
+    'push-rejected': 'Când push-ul e refuzat',
   },
 };
 

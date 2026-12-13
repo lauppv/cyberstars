@@ -1,0 +1,36 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git merge-base --is-ancestor 112055c main && echo yes",
+      "expected": "yes",
+      "label": "The server's main has your commit"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git merge-base --is-ancestor f08fc8b main && echo yes",
+      "expected": "yes",
+      "label": "The server's main still has Lukas's commit"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars rev-parse main; git -C server/cyberstars.git rev-parse main) | sort -u | wc -l",
+      "expected": "1",
+      "label": "Your main and the server's are the same"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git push",
+      "pattern": "\\bgit\\s+push\\b"
+    }
+  ],
+  "forbids": [
+    {
+      "kind": "command",
+      "name": "git push --force",
+      "pattern": "\\bgit\\s+push\\b.*\\s(-f|--force)"
+    }
+  ]
+}
