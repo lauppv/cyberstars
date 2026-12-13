@@ -196,7 +196,7 @@
     "completedAlgoToday": "You've solved today's challenge.",
     "marketing": {
       "title": "Learn to code <1>for free</1>",
-      "subtitle": "<1>Python</1>, <3>Java</3>, <5>C</5>, <7>Linux</7> and <9>web development</9>, right in your browser.",
+      "subtitle": "<1>Python</1>, <3>Java</3>, <5>C</5>, <7>Linux</7>, <9>Git</9> and <11>web development</11>, right in your browser.",
       "startLearning": "Start learning",
       "noInstall": "Nothing to install",
       "signIn": "Sign in"
@@ -315,8 +315,8 @@
       "title": "What's inside",
       "courses": {
         "title": "Courses",
-        "text": "Python, Java, C, Linux and web development, from your first print to processes and threads, then Trees and Graphs in Python, Java and C.",
-        "picture": "Each course with its number of lessons: Python, Java, C, Trees and Graphs, Linux and Web Development."
+        "text": "Python, Java, C, Linux, Git and web development, from your first print to processes and threads, then Trees and Graphs in Python, Java and C.",
+        "picture": "Each course with its number of lessons: Python, Java, C, Trees and Graphs, Linux, Git and Web Development."
       },
       "algorithms": {
         "title": "Algorithm challenges",
@@ -325,8 +325,8 @@
       },
       "linux": {
         "title": "Linux terminal",
-        "text": "A real terminal right in the page, with missions to solve on a machine of your own.",
-        "picture": "A Linux terminal: pwd, ls and ls reports, each with its output."
+        "text": "A real terminal right in the page and a story: you get into the server of a bank that hides something, and you find it with grep, pipes and scripts of your own.",
+        "picture": "A terminal on the bank's server: grep counts 36 transfers to HX accounts, a pipe lists the three accounts, and a script runs."
       },
       "tutor": {
         "title": "An AI tutor",
@@ -337,6 +337,11 @@
         "title": "Web Development",
         "text": "Build a website of your own, page by page, in HTML, CSS and JavaScript, and watch it change as you type.",
         "picture": "A web lesson as the student has it: script.js on the left opening the docking bay's doors on a click, and on the right the station's home page it runs on, with the station's picture, saying Doors open."
+      },
+      "git": {
+        "title": "Git",
+        "text": "Join the team that builds CyberStars and learn Git on its code, with a live picture of what each command does to the history.",
+        "picture": "A Git lesson: git merge leaderboard-colors in the terminal, then the commit graph with the merge commit on main and the branch it brought in."
       },
       "projects": {
         "title": "Projects",
@@ -1769,9 +1774,9 @@
   },
   "seo": {
     "landingTitle": "Learn to code for free, no card needed | CyberStars",
-    "landingDescription": "Totally free: no card, no paid plan, nothing to install. Learn Python, Java, C, Linux and the web by doing: write code in your browser and test it right away.",
+    "landingDescription": "Totally free: no card, nothing to install. Learn Python, Java, C, Linux, Git and the web by doing: write code in your browser and test it right away.",
     "coursesTitle": "Free coding courses, no card needed | CyberStars",
-    "coursesDescription": "Totally free, no card: short lessons in Python, Java, C, Linux and web development. Learn by doing: write code in your browser and run it against tests.",
+    "coursesDescription": "Totally free, no card: short lessons in Python, Java, C, Linux, Git and web development. Learn by doing: write code in your browser and test it.",
     "courseTitle": "Learn {{course}} for free, no card needed | CyberStars",
     "free": "Free, no card.",
     "lessonTitle": "{{lesson}} in {{course}}: free lesson, no card | CyberStars",
@@ -1787,7 +1792,7 @@
     "projectListTitle": "Free {{language}} projects, no card | CyberStars",
     "projectTitle": "{{project}}: a free {{language}} project, no card | CyberStars",
     "home": "Home",
-    "imageAlt": "CyberStars: learn to code for free, right in your browser. Python, Java, C, Linux, HTML, CSS and JavaScript."
+    "imageAlt": "CyberStars: learn to code for free, right in your browser. Python, Java, C, Linux, Git, HTML, CSS and JavaScript."
   },
   "notFound": {
     "title": "Page not found",

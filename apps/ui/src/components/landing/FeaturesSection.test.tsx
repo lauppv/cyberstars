@@ -38,6 +38,7 @@ describe('FeaturesSection', () => {
     expect(items.map((r) => within(r).getByRole('heading', { level: 3 }).textContent)).toEqual([
       'Courses',
       'Web Development',
+      'Git',
       'Projects',
       'Algorithm challenges',
       'Linux terminal',
@@ -55,6 +56,7 @@ describe('FeaturesSection', () => {
     const pinned = Array.from(document.querySelectorAll('[data-picture]'));
     expect(pinned.map((p) => p.getAttribute('aria-hidden'))).toEqual([
       'false',
+      'true',
       'true',
       'true',
       'true',
@@ -91,11 +93,34 @@ describe('FeaturesSection', () => {
     expect(picture).toHaveTextContent('5Group Anagramshard');
   });
 
-  it('shows a Linux session in the lesson terminal prompt', () => {
+  it("shows the Linux course's story: grep, a pipe and a script on the bank's server", () => {
     renderSection();
-    const picture = parts().getByRole('img', { name: /A Linux terminal/ });
-    expect(picture).toHaveTextContent('student@sandbox:~$ pwd/home/student');
-    expect(picture).toHaveTextContent('mission.txt reports tools');
+    const row = parts().getByRole('heading', { name: 'Linux terminal' }).closest('li')!;
+    expect(row).toHaveTextContent(/server of a bank that hides something/);
+    const picture = within(row).getByRole('img', { name: /A terminal on the bank's server/ });
+    expect(picture).toHaveTextContent(
+      'student@sandbox:~/halvenor$ grep -c HX- data/ledger/transfers.log36',
+    );
+    expect(picture).toHaveTextContent("| cut -d ' ' -f 5 | sort -uHX-2208 HX-4471 HX-9035");
+    expect(picture).toHaveTextContent(
+      'student@sandbox:~/halvenor$ bash ops/tools/check-disk.shdone',
+    );
+  });
+
+  it('shows Git as Coming soon while the course is in preview, its picture a merge and the graph it draws', () => {
+    renderSection();
+    const row = parts().getByRole('heading', { name: 'Git' }).closest('li')!;
+    expect(within(row).getByText('Coming soon')).toBeDefined();
+    expect(within(row).queryByText('New')).toBeNull();
+    const picture = within(row).getByRole('img', { name: /A Git lesson: git merge/ });
+    expect(picture).toHaveTextContent(
+      "student@sandbox:~/cyberstars$ git merge leaderboard-colorsMerge made by the 'ort' strategy.",
+    );
+    expect(picture).toHaveTextContent("Merge branch 'leaderboard-colors'");
+    expect(picture).toHaveTextContent('Colour the top three');
+    expect(within(picture).getByTitle('leaderboard-colors')).toBeDefined();
+    expect(within(picture).getByText('HEAD →')).toBeDefined();
+    expect(within(picture).getByTitle('main')).toBeDefined();
   });
 
   it("shows the tutor's chat before a conversation starts, its questions leading nowhere", () => {
@@ -138,7 +163,10 @@ describe('FeaturesSection', () => {
 
   it('presents none of the preview features', () => {
     renderSection();
-    expect(screen.queryByText(/messag|connection|leaderboard/i)).toBeNull();
+    // the words only: Git's picture has a branch named leaderboard-colors
+    const words = Array.from(document.querySelectorAll('ol h3, ol li > div > p'));
+    expect(words.length).toBeGreaterThan(0);
+    for (const w of words) expect(w.textContent).not.toMatch(/messag|connection|leaderboard/i);
   });
 
   it('names neither the forum nor Laniakea', () => {
