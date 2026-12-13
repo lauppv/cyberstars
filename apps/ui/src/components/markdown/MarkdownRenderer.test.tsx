@@ -69,6 +69,28 @@ describe('MarkdownRenderer', () => {
     expect(screen.getByText('Start')).toBeInTheDocument();
   });
 
+  it('renders a ```guess fence as the guess with its pictures, loaded on demand', async () => {
+    const picture = (head: string) => ({
+      commits: [{ id: 'c1', parents: [], subject: 'Start' }],
+      branches: { main: 'c1', dev: 'c1' },
+      head,
+    });
+    const fence = JSON.stringify({
+      command: 'git switch dev',
+      answer: 0,
+      why: 'It moves HEAD.',
+      choices: [picture('dev'), picture('main'), picture('c1')],
+    });
+    render(<MarkdownRenderer content={'```guess\n' + fence + '\n```'} />);
+    expect(await screen.findAllByRole('radio')).toHaveLength(3);
+    expect(screen.getByText('git switch dev')).toBeInTheDocument();
+  });
+
+  it('leaves a ```guess fence it cannot read as a plain block', () => {
+    const { container } = render(<MarkdownRenderer content={'```guess\n{"command": 1}\n```'} />);
+    expect(container.querySelector('code')!.textContent).toContain('"command": 1');
+  });
+
   it('renders a ```css preview fence as a preview cell, loaded on demand', async () => {
     const fence = '<style>\n  /* show */\n  p { color: red; }\n  /* /show */\n</style>\n<p>Hi</p>';
     render(<MarkdownRenderer content={'```css preview\n' + fence + '\n```'} />);
