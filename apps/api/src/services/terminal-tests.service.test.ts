@@ -932,7 +932,7 @@ describe('the Git lessons’ probes', () => {
   it('run only git’s read-only commands, and no other program than plain readers', () => {
     const wrong: string[] = [];
     for (const { file, spec } of gitSpecs()) {
-      for (const check of spec.checks) {
+      for (const check of spec.checks ?? []) {
         if (check.kind !== 'command_output') continue;
         for (const words of commandsOf(check.cmd)) {
           if (!PROGRAMS.has(words[0])) wrong.push(`${file}: runs ${words[0]}`);
