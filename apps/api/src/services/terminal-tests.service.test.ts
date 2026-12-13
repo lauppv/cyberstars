@@ -486,12 +486,40 @@ describe('the head lesson', () => {
       expect((await runTerminalTests('user:1', 'sid', 'linux', 'head', lang)).status).toBe(
         'passed',
       );
-      mockGetSessionView.mockReturnValue(
-        view({ history: [`sed -n 1,5p ${log}`], printed: [shown] }),
-      );
-      expect((await runTerminalTests('user:1', 'sid', 'linux', 'head', lang)).status).toBe(
-        'failed',
-      );
+      for (const other of [
+        `sed -n 1,5p ${log}`,
+        `sed -n 1,5p ${log}; head /dev/null`,
+        `sed -n 1,5p ${log} | head`,
+        `cat ${log} && head -n 5 ${log}`,
+        `head -n 5 <(sed -n 1,5p ${log}) ${log}`,
+      ]) {
+        mockGetSessionView.mockReturnValue(view({ history: [other], printed: [shown] }));
+        expect((await runTerminalTests('user:1', 'sid', 'linux', 'head', lang)).status).toBe(
+          'failed',
+        );
+      }
+    }
+  });
+
+  it('takes head by its full path or in a subshell', async () => {
+    for (const [lang, log, shown] of [
+      [
+        'en',
+        'system.log',
+        'boot sequence started\nloading kernel\nmounting drives\nnetwork check\nlife support online',
+      ],
+      [
+        'ro',
+        'sistem.log',
+        'secventa de pornire initiata\nincarcare kernel\nmontare unitati\nverificare retea\nsuport de viata online',
+      ],
+    ] as const) {
+      for (const command of [`/usr/bin/head -n 5 ${log}`, `(head -n 5 ${log})`]) {
+        mockGetSessionView.mockReturnValue(view({ history: [command], printed: [shown] }));
+        expect((await runTerminalTests('user:1', 'sid', 'linux', 'head', lang)).status).toBe(
+          'passed',
+        );
+      }
     }
   });
 });

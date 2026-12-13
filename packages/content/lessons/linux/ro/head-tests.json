@@ -4,7 +4,8 @@
       "kind": "printed",
       "by": {
         "kind": "command",
-        "name": "head"
+        "name": "head",
+        "pattern": "^\\s*\\(?\\s*(\\S*/)?head\\s[^;&|#`$(]*sistem\\.log[^;&|#`$(]*$"
       },
       "expected": "secventa de pornire initiata\nincarcare kernel\nmontare unitati\nverificare retea\nsuport de viata online"
     }

@@ -4,7 +4,8 @@
       "kind": "printed",
       "by": {
         "kind": "command",
-        "name": "head"
+        "name": "head",
+        "pattern": "^\\s*\\(?\\s*(\\S*/)?head\\s[^;&|#`$(]*system\\.log[^;&|#`$(]*$"
       },
       "expected": "boot sequence started\nloading kernel\nmounting drives\nnetwork check\nlife support online"
     }
