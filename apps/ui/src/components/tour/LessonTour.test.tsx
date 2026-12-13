@@ -8,8 +8,17 @@ import { LessonTour } from './LessonTour';
 
 function setup(completed = false) {
   const onFinish = vi.fn();
-  const utils = render(<LessonTour userName="Ada" completed={completed} onFinish={onFinish} />);
-  return { ...utils, onFinish };
+  const onCardOpen = vi.fn();
+  const utils = render(
+    <LessonTour
+      userName="Ada"
+      completed={completed}
+      onFinish={onFinish}
+      skip={<button type="button">Skip intro</button>}
+      onCardOpen={onCardOpen}
+    />,
+  );
+  return { ...utils, onFinish, onCardOpen };
 }
 
 beforeEach(() => {
@@ -52,6 +61,22 @@ describe('LessonTour', () => {
     expect(screen.getByRole('dialog')).toHaveTextContent('Lesson complete');
     fireEvent.click(screen.getByRole('button', { name: 'Start exploring' }));
     expect(onFinish).toHaveBeenCalledTimes(1);
+  });
+
+  it('carries the skip button over the first cards and says when they close', () => {
+    sessionStorage.setItem('cyberstars.tourLanguage', 'en');
+    const { onCardOpen } = setup();
+    expect(screen.getByRole('button', { name: 'Skip intro' })).toBeInTheDocument();
+    expect(onCardOpen).toHaveBeenLastCalledWith(true);
+    fireEvent.click(screen.getByRole('button', { name: "Let's go" }));
+    expect(screen.queryByRole('button', { name: 'Skip intro' })).toBeNull();
+    expect(onCardOpen).toHaveBeenLastCalledWith(false);
+  });
+
+  it('has no skip button on the last card', () => {
+    setup(true);
+    expect(screen.getByRole('dialog')).toHaveTextContent('Lesson complete');
+    expect(screen.queryByRole('button', { name: 'Skip intro' })).toBeNull();
   });
 
   it('goes on in this visit when storage is blocked', () => {

@@ -47,6 +47,7 @@ import { ShareToForumModal } from '../components/forum/ShareToForumModal';
 import { isFeatureOff } from '@cyberstars/shared/features';
 import { SendFeedback } from '../components/support/SendFeedback';
 import { LessonTour } from '../components/tour/LessonTour';
+import { SkipTourButton } from '../components/tour/SkipTourButton';
 import { TourNotice } from '../components/tour/TourNotice';
 import { TerminalPanel } from '../components/terminal/TerminalPanel';
 import { MarkdownRenderer } from '../components/markdown/MarkdownRenderer';
@@ -64,6 +65,7 @@ import type { RunTestsResponse } from '@cyberstars/shared/tests';
 import type { TerminalTestResult } from '@cyberstars/shared/terminal';
 import { TUTOR_RUN_OUTPUT_MAX_LENGTH, type TutorLessonWork } from '@cyberstars/shared/tutor';
 import * as progressService from '../services/progressService';
+import { skipTour } from '../services/profileService';
 import * as testsService from '../services/testsService';
 import * as terminalService from '../services/terminalService';
 import { courseMeta } from '../constants/courses';
@@ -118,6 +120,9 @@ export function LessonPage() {
     !user.onboardedAt &&
     category === TOUR_LESSON.courseKey &&
     lesson === TOUR_LESSON.slug;
+  // The tour's first cards cover the page and carry the skip button themselves;
+  // once they're gone the page's own bars carry it, until the lesson is done.
+  const [tourCardOpen, setTourCardOpen] = useState(true);
 
   // A multi-language course's lessons come in each of CODE_LANGUAGES, and the
   // student switches between them here; every other course has one language.
@@ -715,6 +720,17 @@ export function LessonPage() {
   const lessonBarButton = isWeb ? null : sidebarButton;
   // and the bell last on the right of the code's bar, as the topbar has it
   const devBell = sidebarButton ? <DevModeBell /> : null;
+  // The tour lets go only once the account is read again, so a failed read
+  // shows the button's error instead of leaving it greyed out
+  const skipTourButton = (
+    <SkipTourButton
+      onSkip={async () => {
+        await skipTour();
+        if (!(await refreshUser())) throw new Error('Could not read the account again');
+      }}
+    />
+  );
+  const inlineSkip = inTour && !tourCardOpen && !lessonCompleted;
 
   // The lesson's text and the latest test run, on the left of every lesson
   const lessonColumn = (
@@ -886,6 +902,8 @@ export function LessonPage() {
   // and how its saving went
   const actions = (
     <div className="flex items-center gap-2">
+      {/* On a narrow page the tab bar above carries it */}
+      {inlineSkip && <div className="hidden @2xl:block">{skipTourButton}</div>}
       {codeSave.saved && (
         <span className="text-[var(--success)] text-[12px] font-semibold animate-pulse">
           {t('lesson.codeSaved')}
@@ -1075,6 +1093,7 @@ export function LessonPage() {
           className={`@2xl:hidden bg-[var(--glass)] ${sidebarButton ? 'pl-2' : ''}`}
           fill
           lead={sidebarButton}
+          trail={inlineSkip ? skipTourButton : null}
           tabs={[
             ...leftTabs,
             {
@@ -1323,7 +1342,13 @@ export function LessonPage() {
         />
       )}
       {inTour && user && (
-        <LessonTour userName={user.name} completed={lessonCompleted} onFinish={refreshUser} />
+        <LessonTour
+          userName={user.name}
+          completed={lessonCompleted}
+          onFinish={refreshUser}
+          skip={skipTourButton}
+          onCardOpen={setTourCardOpen}
+        />
       )}
       <TourNotice key={tourNotice} visible={tourNotice > 0} onClose={hideTourNotice} />
       {showShareModal && (

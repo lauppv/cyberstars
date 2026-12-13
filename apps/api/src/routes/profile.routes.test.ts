@@ -46,6 +46,7 @@ const mockUserRepo = {
   saveInterests: vi.fn().mockResolvedValue(undefined),
   saveCodeLanguage: vi.fn().mockResolvedValue(undefined),
   saveShowEmoji: vi.fn().mockResolvedValue(undefined),
+  markOnboarded: vi.fn().mockResolvedValue(undefined),
   getRole: vi.fn().mockResolvedValue('USER'),
   updateRole: vi.fn().mockResolvedValue(undefined),
 };
@@ -193,6 +194,19 @@ describe('PUT /api/profile/interests', () => {
       expect((await put({ interests })).status).toBe(400);
     }
     expect(mockUserRepo.saveInterests).not.toHaveBeenCalled();
+  });
+});
+
+describe('POST /api/profile/skip-tour', () => {
+  it('returns 401 without token', async () => {
+    const res = await request(app).post('/api/profile/skip-tour');
+    expect(res.status).toBe(401);
+  });
+
+  it('ends the tour without finishing its lesson', async () => {
+    const res = await request(app).post('/api/profile/skip-tour').set('Cookie', SESSION_COOKIE);
+    expect(res.status).toBe(204);
+    expect(mockUserRepo.markOnboarded).toHaveBeenCalledWith(1);
   });
 });
 

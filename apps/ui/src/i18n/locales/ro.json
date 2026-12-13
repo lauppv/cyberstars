@@ -1661,6 +1661,8 @@
   "tour": {
     "start": "Să începem",
     "finish": "Începe să explorezi",
+    "skip": "Sari peste intro",
+    "skipFailed": "Nu am putut sări peste intro. Încearcă din nou.",
     "language": {
       "title": "Select language · Selectează limba",
       "body": "Alege limba platformei. O poți schimba oricând din Setări.",

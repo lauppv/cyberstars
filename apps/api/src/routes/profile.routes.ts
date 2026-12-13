@@ -51,6 +51,7 @@ router.put(
   validateBody(saveInterestsSchema),
   profileController.saveInterests,
 );
+router.post('/skip-tour', authenticateToken, profileController.skipTour);
 router.put(
   '/code-language',
   authenticateToken,

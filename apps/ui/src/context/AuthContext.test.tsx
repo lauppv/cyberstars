@@ -16,6 +16,9 @@ vi.mock('../services/authService', () => ({
 const { AuthProvider, useAuth, wasSignedIn } = await import('./AuthContext');
 const { errorOf } = await import('../services/apiClient');
 
+// What the last refresh resolved to
+let refreshed: boolean | undefined;
+
 const ADA = { id: 1, name: 'Ada', role: 'USER' } as AuthenticatedUser;
 const GRACE = { id: 2, name: 'Grace', role: 'ADMIN' } as AuthenticatedUser;
 
@@ -43,7 +46,7 @@ function Probe() {
         signup
       </button>
       <button onClick={() => logout().catch(() => {})}>logout</button>
-      <button onClick={refreshUser}>refresh</button>
+      <button onClick={() => void refreshUser().then((ok) => (refreshed = ok))}>refresh</button>
     </div>
   );
 }
@@ -60,6 +63,7 @@ function renderProvider() {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  refreshed = undefined;
   getMe.mockResolvedValue(ADA);
   login.mockResolvedValue(undefined);
   signup.mockResolvedValue(undefined);
@@ -136,6 +140,7 @@ describe('AuthProvider actions', () => {
     fireEvent.click(screen.getByText('refresh'));
 
     await waitFor(() => expect(state()).toBe('in:Grace'));
+    await waitFor(() => expect(refreshed).toBe(true));
   });
 
   it('keeps the current user when a refresh fails', async () => {
@@ -145,7 +150,8 @@ describe('AuthProvider actions', () => {
     getMe.mockRejectedValue(new Error('offline'));
     fireEvent.click(screen.getByText('refresh'));
 
-    await waitFor(() => expect(getMe).toHaveBeenCalledTimes(2));
+    // Resolves false rather than throwing, so a caller can tell it failed
+    await waitFor(() => expect(refreshed).toBe(false));
     expect(state()).toBe('in:Ada');
   });
 });
