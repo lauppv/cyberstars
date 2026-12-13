@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C hotfix symbolic-ref --short HEAD",
+      "expected": "main",
+      "label": "~/hotfix is a worktree on main"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r main",
+      "expected": "README.md",
+      "label": "main's newest commit changes the README"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p main:README.md | grep -c 'Learn to code'",
+      "expected": "1",
+      "label": "It fixes the typo"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars symbolic-ref --short HEAD",
+      "expected": "search",
+      "label": "~/cyberstars is still on search"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --name-only HEAD",
+      "expected": "index.html",
+      "label": "Your index.html change is still there, uncommitted"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git worktree add",
+      "pattern": "\\bgit\\s+worktree\\s+add\\b"
+    }
+  ]
+}

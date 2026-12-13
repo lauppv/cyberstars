@@ -1,0 +1,26 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "git describe",
+        "pattern": "\\bgit\\s+describe\\b"
+      },
+      "expected": "v2.0-4-gdf57833",
+      "match": "contains",
+      "label": "You named commit df57833"
+    },
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "git describe",
+        "pattern": "\\bgit\\s+describe\\b"
+      },
+      "expected": "v2.0-7-g058e2f8-dirty",
+      "match": "contains",
+      "label": "You named your own build, marked dirty"
+    }
+  ]
+}

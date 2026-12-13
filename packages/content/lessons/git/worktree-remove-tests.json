@@ -1,0 +1,20 @@
+{
+  "checks": [
+    {
+      "kind": "path_absent",
+      "path": "hotfix",
+      "label": "~/hotfix is gone"
+    },
+    {
+      "kind": "path_absent",
+      "path": "cyberstars/.git/worktrees/hotfix",
+      "label": "Git no longer lists it"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%s main",
+      "expected": "Say who made the site",
+      "label": "main still has the hotfix's commit"
+    }
+  ]
+}

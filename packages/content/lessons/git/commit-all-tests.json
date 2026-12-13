@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-list --count --author=You HEAD",
+      "expected": "2",
+      "label": "You made one new commit"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
+      "expected": "index.html\nstyle.css",
+      "label": "It holds index.html and style.css"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars ls-files notes.txt | wc -l",
+      "expected": "0",
+      "label": "notes.txt is still not tracked"
+    },
+    {
+      "kind": "file_exists",
+      "path": "cyberstars/notes.txt",
+      "label": "notes.txt is still there"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git commit -a",
+      "pattern": "\\bgit\\s+commit\\b.*\\s(-[a-zA-Z]*a[a-zA-Z]*|--all)(\\s|$)"
+    }
+  ]
+}

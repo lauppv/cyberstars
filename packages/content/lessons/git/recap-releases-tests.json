@@ -1,0 +1,64 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git log -2 --format=%s release-2.1",
+      "expected": "Set the version to 2.1.1\nFix a typo in the README",
+      "label": "The server's release-2.1 ends with your two commits"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git cat-file -p release-2.1:README.md | grep -c 'Learn to code'",
+      "expected": "1",
+      "label": "The typo is fixed there"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git cat-file -p release-2.1:VERSION",
+      "expected": "2.1.1",
+      "label": "VERSION is 2.1.1 there"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git cat-file -t v2.1.1",
+      "expected": "tag",
+      "label": "The server has v2.1.1, an annotated tag"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C server/cyberstars.git rev-list -n 1 v2.1.1; git -C server/cyberstars.git rev-parse release-2.1) | sort -u | wc -l",
+      "expected": "1",
+      "label": "It is on Set the version to 2.1.1"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git for-each-ref --format='%(contents:subject)' refs/tags/v2.1.1",
+      "expected": "Release 2.1.1",
+      "label": "Its message is Release 2.1.1"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C server/cyberstars.git merge-base main release-2.1; git -C server/cyberstars.git rev-parse release-2.1) | sort -u | wc -l",
+      "expected": "1",
+      "label": "The server's main has the release's fixes"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git log --format=%s main | grep -c 'Style the footer'",
+      "expected": "1",
+      "label": "and still Camille's footer"
+    },
+    {
+      "kind": "file_exists",
+      "path": "cyberstars-2.1.1.tar.gz",
+      "label": "~/cyberstars-2.1.1.tar.gz exists"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git archive",
+      "pattern": "\\bgit\\s+archive\\b"
+    }
+  ]
+}

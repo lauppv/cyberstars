@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "kind": "path_absent",
+      "path": "cyberstars/.git/CHERRY_PICK_HEAD",
+      "label": "No cherry-pick is going on"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -2 --format=%s release-2.0",
+      "expected": "Add the year to the footer\nMark the footer with the version",
+      "label": "release-2.0 ends with Oliver's commit"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%an release-2.0",
+      "expected": "Oliver Bennett",
+      "label": "It is still by Oliver"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p release-2.0:index.html | grep -c '<footer>Made by the CyberStars team, 2026 · v2.0</footer>'",
+      "expected": "1",
+      "label": "The footer has the year and the version"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p release-2.0:index.html | grep -cE '^(<<<<<<<|=======|>>>>>>>)'",
+      "expected": "0",
+      "label": "No conflict marker is left"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git cherry-pick",
+      "pattern": "\\bgit\\s+cherry-pick\\b"
+    }
+  ]
+}

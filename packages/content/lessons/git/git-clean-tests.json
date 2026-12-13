@@ -1,0 +1,32 @@
+{
+  "checks": [
+    {
+      "kind": "path_absent",
+      "path": "cyberstars/build",
+      "label": "build/ is gone"
+    },
+    {
+      "kind": "path_absent",
+      "path": "cyberstars/debug.log",
+      "label": "debug.log is gone"
+    },
+    {
+      "kind": "path_absent",
+      "path": "cyberstars/tmp.txt",
+      "label": "tmp.txt is gone"
+    },
+    {
+      "kind": "file_contains",
+      "path": "cyberstars/style.css",
+      "text": "footer {",
+      "label": "Your footer style is still in style.css"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git clean",
+      "pattern": "\\bgit\\s+clean\\b"
+    }
+  ]
+}

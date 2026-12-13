@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short HEAD~1",
+      "expected": "5314f7f",
+      "label": "One new commit sits on the team's last"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
+      "expected": "style.css",
+      "label": "It holds only style.css"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p HEAD:style.css | grep -c 'nav a'",
+      "expected": "1",
+      "label": "It has all of the menu style"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --name-only HEAD",
+      "expected": "index.html",
+      "label": "index.html still has the menu, not committed"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --cached --name-only HEAD | wc -l",
+      "expected": "0",
+      "label": "Nothing is staged"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git reset",
+      "pattern": "\\bgit\\s+reset\\b"
+    }
+  ]
+}

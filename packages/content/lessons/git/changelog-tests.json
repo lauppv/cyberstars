@@ -1,0 +1,27 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%s",
+      "expected": "Add the changelog",
+      "label": "The newest commit is Add the changelog"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p HEAD:CHANGELOG.md",
+      "expected": "- Add dark mode\n- Add the functions lesson\n- Add margaret to the leaderboard\n- Add the variables lesson\n- Update the README\n- Add a search page\n- Add the loops lesson",
+      "label": "CHANGELOG.md lists the commits since v2.0, newest first"
+    },
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "git shortlog",
+        "pattern": "\\bgit\\s+shortlog\\b"
+      },
+      "expected": "3\tSofia Rossi",
+      "match": "contains",
+      "label": "git shortlog showed who made the most commits"
+    }
+  ]
+}

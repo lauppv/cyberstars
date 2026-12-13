@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log --format=%s main..quiz",
+      "expected": "Link the quiz\nAdd the quiz script\nAdd the quiz page",
+      "label": "quiz has its three commits, in order"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p quiz~2:quiz/index.html | grep -c '<h1>Daily Quiz</h1>'",
+      "expected": "1",
+      "label": "The page is fixed in Add the quiz page"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --name-only HEAD | wc -l",
+      "expected": "0",
+      "label": "Nothing is left uncommitted"
+    },
+    {
+      "kind": "path_absent",
+      "path": "cyberstars/.git/rebase-merge",
+      "label": "No rebase is going on"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git commit --fixup",
+      "pattern": "\\bgit\\s+commit\\b.*\\s--fixup"
+    }
+  ]
+}

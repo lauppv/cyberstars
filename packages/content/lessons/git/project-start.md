@@ -3,8 +3,9 @@ Maya: You've learned the whole toolbox, so here's your first real feature: a str
 Maya: I pushed the plan to docs/streak.md this morning. Start from the newest main, on a branch of your own, streak. Over the next lessons you'll build it, catch up with the team and ship it.
 ```
 
-This last part is one feature, from the first command to the release, the way the
-team really works. Each lesson starts where the one before ended.
+Each project in this part is one piece of work, from the first command to the end,
+the way the team really works. Within a project, each lesson starts where the one
+before ended. This first one is a feature, from an empty branch to the release.
 
 Every new piece of work starts the same way:
 

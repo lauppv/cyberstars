@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-status -r HEAD",
+      "expected": "A\tcontact.html",
+      "label": "The newest commit adds contact.html and nothing else"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars rev-parse HEAD:contact.html; git -C cyberstars rev-parse 9c25c1a:contact.html) | sort -u | wc -l",
+      "expected": "1",
+      "label": "It is the same as Oliver's version"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --name-only HEAD | wc -l",
+      "expected": "0",
+      "label": "Nothing is left to commit"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+```message
+Maya: I merged your search branch into main on the server. Thanks! Please clean up: the branch can go, on the server and on your computer. And bring your main up to date while you're at it.
+```
+
+Deleting a branch on your computer leaves the server's copy alone, and the other way
+round. A branch on the server is deleted with a push:
+
+```bash
+git push origin --delete old-branch
+```
+
+Your own branch is deleted as before, with `git branch -d`. It checks that the work is
+merged, into the branch it tracks or the one you are on. So bring `main` up to date
+first, then delete the branch from `main`:
+
+```bash
+git switch main
+git pull
+git branch -d search
+```
+
+If `-d` says the branch is "not fully merged", stop and look: it usually means `main`
+doesn't have the merge yet.
+
+---
+
+## Mission: Clean Up After the Merge
+
+Bring your `main` up to date with the server, then delete `search` on your computer
+and on the server.
+
+**Expected result**
+
+Your `main` matches the server's, with Maya's merge, and `search` exists neither on your
+computer nor on the server.

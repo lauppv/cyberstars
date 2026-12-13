@@ -1,0 +1,51 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git log -2 --format=%s release-2.1",
+      "expected": "Set the version to 2.1.1\nFix the score of margaret",
+      "label": "The server's release-2.1 ends with your two commits"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git cat-file -p release-2.1:VERSION",
+      "expected": "2.1.1",
+      "label": "VERSION is 2.1.1 there"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git cat-file -t v2.1.1",
+      "expected": "tag",
+      "label": "The server has v2.1.1, an annotated tag"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C server/cyberstars.git rev-list -n 1 v2.1.1; git -C server/cyberstars.git rev-parse release-2.1) | sort -u | wc -l",
+      "expected": "1",
+      "label": "It is on your version commit"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git for-each-ref --format='%(contents:subject)' refs/tags/v2.1.1",
+      "expected": "Release 2.1.1",
+      "label": "Its message is Release 2.1.1"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars symbolic-ref --short HEAD",
+      "expected": "profile",
+      "label": "~/cyberstars is still on profile"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --name-only HEAD",
+      "expected": "index.html",
+      "label": "with your index.html change not committed"
+    },
+    {
+      "kind": "file_exists",
+      "path": "cyberstars/profile.html",
+      "label": "and your new profile.html"
+    }
+  ]
+}

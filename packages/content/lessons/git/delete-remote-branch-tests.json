@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars rev-parse main; git -C server/cyberstars.git rev-parse main) | sort -u | wc -l",
+      "expected": "1",
+      "label": "Your main matches the server's"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars for-each-ref --format='%(refname:short)' refs/heads/search",
+      "expected": "",
+      "label": "search is gone from your computer"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git for-each-ref --format='%(refname:short)' refs/heads/search",
+      "expected": "",
+      "label": "search is gone from the server"
+    }
+  ],
+  "forbids": [
+    {
+      "kind": "command",
+      "name": "git branch -D",
+      "pattern": "\\bgit\\s+branch\\b.*\\s-D\\b"
+    }
+  ]
+}

@@ -1,9 +1,13 @@
 import { useTranslation } from 'react-i18next';
-import { GIT_TEAM, initialsOf, type Speaker } from './team';
+import { GIT_TEAM, type Speaker } from './team';
 import type { TeamMessage } from './parseMessages';
+import { TeamFace } from './TeamFace';
+import { Avatar as UserAvatar } from '../../ui/Avatar';
+import { useAuth } from '../../../context/AuthContext';
 
 // A Git lesson's ```message fence: the team's chat, each message beside its
-// sender's initials, name and role; the student's own on the right
+// sender's portrait, name and role; the student's own on the right, beside
+// their own avatar
 
 function Text({ text }: { text: string }) {
   // `code` in a message shows as code, the rest as it was written
@@ -27,13 +31,16 @@ function Text({ text }: { text: string }) {
 
 export function Avatar({ speaker, size = 32 }: { speaker: Speaker; size?: number }) {
   const { t } = useTranslation();
+  const { user } = useAuth();
+  if (speaker !== 'you') return <TeamFace teammate={speaker} size={size} />;
+  if (user) return <UserAvatar url={user.avatarUrl} userId={user.id} size={size} />;
   return (
     <span
       aria-hidden
-      style={{ width: size, height: size, fontSize: size * 0.36 }}
+      style={{ width: size, height: size, fontSize: size * 0.32 }}
       className="shrink-0 rounded-full flex items-center justify-center font-semibold bg-[var(--surface2)] text-[var(--text2)] border border-[var(--border)]"
     >
-      {speaker === 'you' ? t('gitTeam.you') : initialsOf(speaker)}
+      {t('gitTeam.you')}
     </span>
   );
 }

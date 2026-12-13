@@ -1,0 +1,43 @@
+{
+  "checks": [
+    {
+      "kind": "file_exists",
+      "path": "cyberstars-2.0.tar.gz",
+      "label": "~/cyberstars-2.0.tar.gz exists"
+    },
+    {
+      "kind": "file_exists",
+      "path": "check/cyberstars-2.0/index.html",
+      "label": "It unpacks into a folder cyberstars-2.0"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "cat check/cyberstars-2.0/VERSION",
+      "expected": "2.0.0",
+      "label": "It is version 2.0"
+    },
+    {
+      "kind": "path_absent",
+      "path": "check/cyberstars-2.0/search.html",
+      "label": "It has nothing added after v2.0"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "grep -c dark.css check/cyberstars-2.0/index.html",
+      "expected": "0",
+      "label": "It has nothing that was not committed"
+    },
+    {
+      "kind": "path_absent",
+      "path": "check/cyberstars-2.0/.git",
+      "label": "It has no .git"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git archive",
+      "pattern": "\\bgit\\s+archive\\b"
+    }
+  ]
+}
