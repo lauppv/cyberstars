@@ -4,7 +4,7 @@ Maya: Can you save it? Bring it back, put it on top of today's main and merge it
 Diego: Oh, and the page's title says "Yuor profile". Fix it inside my Add the profile page, please, not in a commit of its own.
 ```
 
-The rescue toolbox:
+This part gave you the tools that save the day. Here they are:
 
 | Command                                             | Saves you when                               |
 | --------------------------------------------------- | -------------------------------------------- |

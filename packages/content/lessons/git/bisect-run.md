@@ -3,17 +3,18 @@ Camille: The page lost its font: everything shows in Times New Roman. It was fin
 Lukas: Don't check them by hand. I left you check.sh in your home folder: it exits 0 when style.css has its font, 1 when it doesn't. Let bisect run it.
 ```
 
-In `git bisect`, you checked each commit and answered good or bad. When a script can
-tell, **git bisect run** does the answering for you: it runs the script on each commit,
-and takes exit code 0 as good and 1 as bad.
+In `git bisect`, you checked each commit yourself and answered good or bad. When a
+script can tell, **git bisect run** does the answering for you. It runs the script on
+each commit and reads its exit code, the number a program gives back when it ends: 0
+means good, 1 means bad.
 
 ```bash
 git bisect start HEAD v1.0
 git bisect run bash ~/check.sh
 ```
 
-`git bisect start` takes the bad commit and a good one at once. Then `run` goes on alone
-until it prints the first bad commit:
+`git bisect start` takes the bad commit and a good one at once. Then `run` goes on by
+itself until it prints the first bad commit:
 
 ```text
 ab6de439308bb204975203231e423d0b9dd33a1b is the first bad commit
@@ -21,9 +22,9 @@ ab6de439308bb204975203231e423d0b9dd33a1b is the first bad commit
 
 End it with `git bisect reset`, as before.
 
-The script must sit **outside** the repository, or be there in every commit: bisect
-checks out old commits, and a script added only lately would vanish halfway. That's why
-Lukas put it in your home folder.
+One thing to watch: the script must sit **outside** the repository, or be in every
+commit. Bisect takes you to old commits, and a script added only lately would vanish
+halfway. That's why Lukas put it in your home folder.
 
 ---
 

@@ -2,7 +2,8 @@
 Diego: My experiments branch is a mess of colour tests, but one commit in there is real: margaret on the leaderboard. Can you take just that one into main?
 ```
 
-Sometimes you want one commit from a branch, not the whole branch. **git cherry-pick**
+Sometimes you want one commit from a branch, not the whole branch. Like picking one
+cherry from the tree instead of taking the whole branch with it. **git cherry-pick**
 copies a single commit onto the branch you are on:
 
 ```bash
@@ -10,9 +11,9 @@ git cherry-pick a1b2c3d
 ```
 
 Git takes the change that commit made and makes a new commit with it, with the same
-message and author, on top of where you are. The original stays on its branch.
+message and author, on top of where you are. The original stays on its own branch.
 
-To find the id, list the other branch's commits: `git log` takes a branch name.
+To find the commit's id, list the other branch's commits: `git log` takes a branch name.
 
 ```bash
 git log --oneline experiments
@@ -161,8 +162,9 @@ git log --oneline experiments
 }
 ```
 
-The copy gets a new id: same change, but a different parent. A cherry-pick can have a
-conflict too, solved as always and finished with `git cherry-pick --continue`.
+The copy gets a new id: same change, but a different parent, so a different id. A
+cherry-pick can have a conflict too. You solve it as always, and finish with
+`git cherry-pick --continue`.
 
 ---
 

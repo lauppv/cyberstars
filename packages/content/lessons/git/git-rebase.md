@@ -2,9 +2,10 @@
 Oliver: Your search branch started before Sofia's and Camille's commits. Before I review it, can you move it on top of today's main? No merge commit, please.
 ```
 
-`git pull --rebase` moves your commits on top of the server's. **git rebase** does the
-same with any branch: it takes the commits of your branch since it split, and makes
-them again, one by one, on top of the branch you name.
+You know that `git pull --rebase` moves your commits on top of the server's.
+**git rebase** does the same with any branch. It takes the commits your branch made
+since it split off, and makes them again, one by one, on top of the branch you name. To
+rebase means to give something a new base, a new starting point.
 
 ```bash
 git switch search
@@ -176,17 +177,18 @@ git rebase main
 }
 ```
 
-The result reads as if you had started your work today: one straight line, easy to
-review and to merge as a fast-forward.
+The result reads as if you had started your work today, from the newest `main`: one
+straight line, easy to review, and easy to merge later as a fast-forward.
 
 ### Merge or rebase?
 
-Both bring two lines of work together. A merge keeps what really happened, with a
-merge commit. A rebase rewrites your commits into a straight line. Teams choose
-one style; many rebase their own branches before merging them.
+Both bring two lines of work together. A merge keeps what really happened, with a merge
+commit where the lines join. A rebase rewrites your commits into one straight line, as
+if the lines had never split. Teams pick one style. Many rebase their own branches
+before merging them.
 
-The rule from before still holds: rebase only commits nobody else has. A branch
-others work on too is merged, not rebased.
+The rule from before still holds: rebase only commits nobody else has. A branch other
+people work on too is merged, never rebased.
 
 ---
 

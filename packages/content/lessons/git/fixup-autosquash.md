@@ -2,27 +2,41 @@
 Oliver: Review of your quiz branch: the page's title says "Daliy Quiz". Please fix it in the commit that added the page, not in a fourth commit. I want three clean commits.
 ```
 
-`git commit --amend` fixes the **last** commit. To fix an older one, make a small commit
-that says which commit it fixes, then let a rebase fold it in.
+`git commit --amend` fixes only the **last** commit. To fix an older one, you do it in
+two steps: first make a small commit that says which commit it fixes, then let a rebase
+melt it into that commit.
 
-First, the fix, marked with **--fixup** and the commit it belongs to:
+Step one, the fix, marked with **--fixup** and the commit it belongs to:
 
 ```bash
 git commit -a --fixup=HEAD~2
 ```
 
-Git writes its message for you: `fixup! Add the quiz page`. Then an interactive rebase
-with **--autosquash** moves each `fixup!` commit right after its target and melts them
-together:
+Git writes the message for you: `fixup! Add the quiz page`, so everyone can see what it
+is for.
+
+Step two, a rebase with **-i** and **--autosquash**:
 
 ```bash
 git rebase -i --autosquash main
 ```
 
-`-i` opens the list of the commits in an editor, for you to change by hand. This terminal
-has no editor, so Git keeps the list as it wrote it, and it is already right. On your own
-computer, save the list and close the editor. `main` is where your branch starts: the
-rebase rewrites the commits after it.
+`main` is where your branch starts: the rebase makes again every commit after it. `-i`
+means "interactive": normally Git first shows you a list of those commits, one a line,
+and lets you change it by hand before it starts. Here is what that list looks like:
+
+```text
+pick 1a2b3c4 Add the quiz page
+fixup 9f8e7d6 fixup! Add the quiz page
+pick 5d6e7f8 Add the quiz script
+pick 0a1b2c3 Link the quiz from the home page
+```
+
+Each line is a commit and what to do with it: `pick` means "keep it", and `fixup` means
+"melt it into the commit above". `--autosquash` prepared the list for you: it moved the
+`fixup!` commit right under its target and marked it `fixup`. On your own computer the
+list opens in a text editor, and you save it and close the editor. This terminal has no
+editor, so Git uses the list just as it prepared it, which is already right.
 
 ```repo
 {
@@ -126,8 +140,8 @@ rebase rewrites the commits after it.
 }
 ```
 
-It rewrites history, so only on commits nobody else has, or with `--force-with-lease`
-on a branch that is yours alone.
+It rewrites history, so use it only on commits nobody else has, or with
+`--force-with-lease` on a branch that is yours alone.
 
 ---
 

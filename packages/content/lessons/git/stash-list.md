@@ -2,8 +2,8 @@
 Diego: You stashed two things last week, right? The footer links are ready now, can you bring those back? Leave the menu stashed, it's still a mess.
 ```
 
-You can stash more than once. Each stash goes on top of a pile, and **git stash
-list** shows the pile, newest first:
+You can stash more than once. Each stash goes on top of a pile, like plates in a
+cupboard: the newest is on top. **git stash list** shows the pile, newest first:
 
 ```bash
 git stash list
@@ -14,15 +14,17 @@ stash@{0}: WIP on main: 5314f7f Add a footer
 stash@{1}: WIP on main: 5314f7f Add a footer
 ```
 
-"WIP on main" says nothing about what is inside. Give each stash a message when you
-make it, and the list tells them apart:
+`stash@{0}` is the newest stash, and `stash@{1}` the one before it. The number in the
+curly brackets is its place in the pile, counted from the top, starting at 0.
+
+But look: both say "WIP on main", which tells you nothing about what is inside. So give
+each stash a message when you make it, and the list tells them apart:
 
 ```bash
 git stash push -m "new search box"
 ```
 
-`stash@{0}` is the newest, `stash@{1}` the one before. Give the name to the stash
-commands to choose one:
+To choose one stash, give its name to the stash commands:
 
 | Command                       | What it does                           |
 | ----------------------------- | -------------------------------------- |
@@ -31,8 +33,8 @@ commands to choose one:
 | `git stash pop stash@{1}`     | puts it back and takes it off the pile |
 | `git stash drop stash@{1}`    | throws it away                         |
 
-The numbers move: after `stash@{0}` leaves, the one below becomes `stash@{0}`.
-Run `git stash list` again before the next command.
+Careful, the numbers move: once `stash@{0}` leaves the pile, the one below it becomes
+`stash@{0}`. So run `git stash list` again before the next command.
 
 ---
 
