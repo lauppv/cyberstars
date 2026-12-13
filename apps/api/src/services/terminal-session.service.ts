@@ -355,7 +355,12 @@ async function startSession(
 }
 
 function keepPrinted(session: Session, at: number, output: string): void {
-  const kept = output.slice(0, PRINTED_KEPT);
+  // A slice of a longer string keeps the whole of it alive in V8, up to the
+  // 1 MB a command may print; a copy lets the rest go
+  const kept =
+    output.length > PRINTED_KEPT
+      ? Buffer.from(output.slice(0, PRINTED_KEPT), 'utf8').toString('utf8')
+      : output;
   session.printed[at] = kept;
   session.printedChars += kept.length;
   while (session.printedChars > PRINTED_KEPT_TOTAL && session.printedFrom < at) {
