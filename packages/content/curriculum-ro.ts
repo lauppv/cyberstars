@@ -975,6 +975,8 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'git-revert': 'git revert: anulezi un commit comun',
     'reset-soft': 'Îți iei înapoi ultimul commit',
     'reset-hard': 'O iei de la capăt',
+    'detached-head': 'O vizită în trecut',
+    'recap-broke-something': 'Recapitulare: bugul de vineri',
   },
 };
 

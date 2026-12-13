@@ -4309,6 +4309,20 @@ export const lessons = [
     hasCodeFile: false,
   },
   { courseKey: 'git', slug: 'reset-hard', title: 'Start Over', sortOrder: 19, hasCodeFile: false },
+  {
+    courseKey: 'git',
+    slug: 'detached-head',
+    title: 'Visit the Past',
+    sortOrder: 20,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'recap-broke-something',
+    title: 'Recap: The Friday Bug',
+    sortOrder: 21,
+    hasCodeFile: false,
+  },
 ];
 
 // A long course split into parts, by course key: each part's name and the
@@ -4858,6 +4872,8 @@ export const courseParts: Record<string, { key: string; title: string; lessons: 
         'git-revert',
         'reset-soft',
         'reset-hard',
+        'detached-head',
+        'recap-broke-something',
       ],
     },
   ],
