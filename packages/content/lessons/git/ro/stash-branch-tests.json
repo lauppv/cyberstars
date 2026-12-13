@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short menu~1",
+      "expected": "5314f7f",
+      "label": "menu pornește din Add a footer, cu un commit nou"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r menu",
+      "expected": "index.html\nstyle.css",
+      "label": "Are meniul în index.html și style.css"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p menu:index.html | grep -c '<nav>'",
+      "expected": "1",
+      "label": "Meniul e în el"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%s main",
+      "expected": "Add the loops lesson",
+      "label": "main e neschimbat"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars stash list | wc -l",
+      "expected": "0",
+      "label": "Grămada de stash-uri e goală"
+    }
+  ]
+}

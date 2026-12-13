@@ -1,0 +1,35 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -2 --format=%s main",
+      "expected": "Add margaret to the leaderboard\nAdd a footer",
+      "label": "main are commit-ul cu clasamentul chiar peste ultimul commit al echipei"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p main:leaderboard.txt | grep -c margaret",
+      "expected": "1",
+      "label": "margaret e în clasament"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p main:style.css | grep -c '#0b0f16'",
+      "expected": "1",
+      "label": "Nu a venit odată cu el niciun test de temă"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short experiments",
+      "expected": "0ccadb2",
+      "label": "experiments nu s-a schimbat"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git cherry-pick",
+      "pattern": "\\bgit\\s+cherry-pick\\b"
+    }
+  ]
+}
