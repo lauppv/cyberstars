@@ -1299,6 +1299,37 @@
       "failed": "Your files couldn't be kept after this command. The next command tries again."
     }
   },
+  "gitRepo": {
+    "title": "Repository",
+    "show": "Show the repository",
+    "hide": "Hide the repository",
+    "region": "The repository",
+    "none": "This folder isn't in a Git repository.",
+    "unreadable": "The repository couldn't be drawn this time.",
+    "noCommits": "No commits yet.",
+    "detached": "HEAD is detached: it points at a commit, not at a branch.",
+    "changed": "Changed",
+    "staged": "Staged",
+    "stashes": "Stashes",
+    "nothing": "Nothing",
+    "remote": "{{name}}, the remote",
+    "remoteEmpty": "The remote has no commits yet.",
+    "cut": {
+      "commits": "Only the newest {{count}} commits are drawn.",
+      "labels": "Only {{count}} branches and tags are shown.",
+      "files": "Only {{count}} files are listed in each place.",
+      "remote": "Only part of the remote is drawn."
+    },
+    "change": {
+      "added": "new, added",
+      "modified": "modified",
+      "deleted": "deleted",
+      "renamed": "renamed",
+      "typechange": "type changed",
+      "untracked": "new, not added yet",
+      "conflict": "in conflict"
+    }
+  },
   "gamification": {
     "firstSteps": "{{course}} First Steps",
     "firstStepsDesc": "Complete your first {{course}} lesson",

@@ -2,9 +2,10 @@ import { useState, useRef, useEffect, useCallback, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next';
 import { Eye, RotateCcw } from 'lucide-react';
 import type { TerminalLine } from '../../hooks/useTerminalSession';
-import type { TerminalTestResult } from '@cyberstars/shared/terminal';
+import type { GitRepoView, TerminalTestResult } from '@cyberstars/shared/terminal';
 import { TerminalTestResults } from './TerminalTestResults';
 import { TutorFace } from '../tutor/TutorFace';
+import { RepoPanel } from './git/RepoPanel';
 
 interface Props {
   lines: TerminalLine[];
@@ -24,6 +25,8 @@ interface Props {
   nextAfterPass?: ReactNode;
   testsError?: string | null;
   onAskTutor?: () => void;
+  // A Git lesson's repository, drawn above the terminal
+  repo?: GitRepoView;
 }
 
 export function TerminalPanel({
@@ -44,6 +47,7 @@ export function TerminalPanel({
   nextAfterPass,
   testsError,
   onAskTutor,
+  repo,
 }: Props) {
   const { t } = useTranslation();
   const [input, setInput] = useState('');
@@ -205,9 +209,11 @@ export function TerminalPanel({
         </div>
       </div>
 
+      {repo && <RepoPanel repo={repo} />}
+
       <div
         ref={scrollRef}
-        className="flex-1 overflow-y-auto p-4 font-mono text-[13px] leading-[1.6] bg-[rgba(13,17,23,0.3)]"
+        className="flex-1 min-h-0 overflow-y-auto p-4 font-mono text-[13px] leading-[1.6] bg-[rgba(13,17,23,0.3)]"
         onClick={() => inputRef.current?.focus()}
       >
         {lines.map((line, i) => (
