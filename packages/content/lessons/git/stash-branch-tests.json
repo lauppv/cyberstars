@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short menu~1",
+      "expected": "5314f7f",
+      "label": "menu starts at Add a footer, with one new commit"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r menu",
+      "expected": "index.html\nstyle.css",
+      "label": "It holds the menu in index.html and style.css"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p menu:index.html | grep -c '<nav>'",
+      "expected": "1",
+      "label": "The menu is in it"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%s main",
+      "expected": "Add the loops lesson",
+      "label": "main is unchanged"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars stash list | wc -l",
+      "expected": "0",
+      "label": "The stash pile is empty"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short search",
+      "expected": "045c07c",
+      "label": "search is back on its original commit"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short search~2",
+      "expected": "5314f7f",
+      "label": "It starts at Add a footer again"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars symbolic-ref --short HEAD",
+      "expected": "search",
+      "label": "You are on search"
+    }
+  ]
+}
