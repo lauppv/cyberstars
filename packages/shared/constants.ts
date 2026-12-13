@@ -121,7 +121,7 @@ export function codeLanguageOf(courseKey: string, picked?: string | null): strin
 // list.
 export const PART_STARTS: Readonly<Record<string, readonly number[]>> = {
   'web-dev': [1, 44, 112, 157, 207, 246, 292, 325, 359],
-  linux: [1, 8, 15, 22, 29, 36, 44, 49],
+  linux: [1, 9, 16, 25, 33, 42, 50, 60, 65, 72, 78],
   git: [1, 12, 22, 33, 43, 53],
 };
 
