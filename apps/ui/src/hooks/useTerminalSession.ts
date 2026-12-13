@@ -236,5 +236,6 @@ export function useTerminalSession(
     readFile,
     saveFile,
     isSaving,
+    inTurn,
   };
 }

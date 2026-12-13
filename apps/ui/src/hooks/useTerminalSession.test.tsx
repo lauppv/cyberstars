@@ -259,6 +259,29 @@ describe('useTerminalSession: the file panel', () => {
     expect(h.read).toHaveBeenCalledTimes(1);
   });
 
+  it('runs work given to inTurn, such as a check, after a save on its way', async () => {
+    let finish: (v: unknown) => void = () => {};
+    h.save.mockImplementationOnce(() => new Promise((resolve) => (finish = resolve)));
+    const check = vi.fn().mockResolvedValue('passed');
+    const { result } = renderHook(() => useTerminalSession('linux', 'intro'));
+    await waitFor(() => expect(result.current.isReady).toBe(true));
+
+    let saving: Promise<unknown> = Promise.resolve();
+    let checking: Promise<unknown> = Promise.resolve();
+    act(() => {
+      saving = result.current.saveFile('a', 'x', 'v1');
+      checking = result.current.inTurn(check);
+    });
+    await waitFor(() => expect(h.save).toHaveBeenCalled());
+    expect(check).not.toHaveBeenCalled();
+    await act(async () => {
+      finish({ saved: false, reason: 'changed' });
+      await saving;
+    });
+    await expect(checking).resolves.toBe('passed');
+    expect(check).toHaveBeenCalledTimes(1);
+  });
+
   it('goes on after a command that failed', async () => {
     h.exec.mockRejectedValueOnce(new Error('boom'));
     h.read.mockResolvedValue({ kind: 'gone' });

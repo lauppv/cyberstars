@@ -763,7 +763,10 @@ function ProjectTerminal({
     setChecking(true);
     setError(null);
     try {
-      const verdict = await projectsService.checkTerminal(terminal.sessionId, slug);
+      const session = terminal.sessionId;
+      // After a save or a command still on its way, so the judge reads the
+      // files they leave
+      const verdict = await terminal.inTurn(() => projectsService.checkTerminal(session, slug));
       setResult(verdict);
       onChecked(verdict.status === 'passed');
     } catch (err) {

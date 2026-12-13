@@ -160,6 +160,7 @@ export function LessonPage() {
     isTerminal ? lesson : '',
     notifyGuestRun,
   );
+  const terminalInTurn = terminal.inTurn;
   const { saveCode, progress, loadProgress } = useProgress(category);
   const saveShownCode = useCallback(
     (code: string) => saveCode(lesson, code, shownLanguage),
@@ -599,11 +600,11 @@ export function LessonPage() {
     setTerminalTestsError(null);
     try {
       const lang = i18n.language === 'ro' ? 'ro' : 'en';
-      const results = await terminalService.checkTerminalTests(
-        terminal.sessionId,
-        category,
-        lesson,
-        lang,
+      const session = terminal.sessionId;
+      // After a save or a command still on its way, so the judge reads the
+      // files they leave
+      const results = await terminalInTurn(() =>
+        terminalService.checkTerminalTests(session, category, lesson, lang),
       );
       setTerminalTestResult(results);
       setFailedRuns((n) => (results.status === 'passed' ? 0 : n + 1));
@@ -622,6 +623,7 @@ export function LessonPage() {
     isChecking,
     t,
     terminal.sessionId,
+    terminalInTurn,
     category,
     lesson,
     i18n,
