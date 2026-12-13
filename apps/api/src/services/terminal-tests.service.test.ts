@@ -470,6 +470,32 @@ describe('the printed check', () => {
   });
 });
 
+describe('the head lesson', () => {
+  it('passes on head’s five lines and fails without head, in both languages', async () => {
+    for (const [lang, log] of [
+      ['en', 'system.log'],
+      ['ro', 'sistem.log'],
+    ] as const) {
+      const dir = lang === 'ro' ? path.join(contentDir('linux'), 'ro') : contentDir('linux');
+      const solution = fs.readFileSync(path.join(dir, 'head-solution.md'), 'utf8');
+      const [, command, shown] = solution.match(/```bash\n(.*)\n```\n\n```text\n([\s\S]*)\n```/)!;
+      expect(command).toBe(`head -n 5 ${log}`);
+      expect(solution).not.toMatch(/\b(mkdir|cp)\b/);
+
+      mockGetSessionView.mockReturnValue(view({ history: [command], printed: [shown] }));
+      expect((await runTerminalTests('user:1', 'sid', 'linux', 'head', lang)).status).toBe(
+        'passed',
+      );
+      mockGetSessionView.mockReturnValue(
+        view({ history: [`sed -n 1,5p ${log}`], printed: [shown] }),
+      );
+      expect((await runTerminalTests('user:1', 'sid', 'linux', 'head', lang)).status).toBe(
+        'failed',
+      );
+    }
+  });
+});
+
 describe('what a command rule shows', () => {
   it('names a command, never a file or a word the pattern searches for', () => {
     const wrong: string[] = [];

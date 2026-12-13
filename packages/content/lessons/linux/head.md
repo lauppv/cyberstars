@@ -39,10 +39,10 @@ Like `cat`, `head` only reads. It changes nothing.
 
 ---
 
-## Mission: Check and Archive the Boot Sequence
+## Mission: Check the Boot Sequence
 
-`system.log` records everything since the last reboot, oldest first. Engineering wants the first five boot events and nothing after them, and a copy of the whole log kept as `diagnostics/boot.log`.
+`system.log` records everything since the last reboot, oldest first. Engineering wants to see the first five boot events and nothing after them.
 
 **Expected result**
 
-You see exactly five lines, the earliest of the log, and the copy in `diagnostics` reads like the original.
+You see exactly five lines, the earliest of the log.

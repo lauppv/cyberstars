@@ -1,15 +1,12 @@
 {
   "checks": [
     {
-      "kind": "files_equal",
-      "a": "system.log",
-      "b": "diagnostics/boot.log"
-    }
-  ],
-  "requires": [
-    {
-      "kind": "command",
-      "pattern": "^(?=.*\\bhead\\b)(?=.*(^|\\D)5(\\D|$))(?=.*system\\.log)"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "head"
+      },
+      "expected": "boot sequence started\nloading kernel\nmounting drives\nnetwork check\nlife support online"
     }
   ]
 }
