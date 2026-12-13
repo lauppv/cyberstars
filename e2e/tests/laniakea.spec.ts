@@ -47,13 +47,16 @@ async function openGame(page: Page, done: number) {
   return slugs;
 }
 
-// Through the intro, then First steps from the board, straight ahead of the
-// ship, landed on while still flying at it, since the ship passes through
-// planets; returns the test it opens
+// Through the intro, which greets a student with no planet yet as a cadet and
+// makes First steps the target, straight ahead of the ship; landed on while
+// still flying at it, since the ship passes through planets; returns the test
+// it opens
 async function landOnFirstSteps(page: Page, slug: string) {
+  await expect(page.getByRole('heading', { name: 'Welcome aboard, cadet.' })).toBeVisible();
   await page.getByRole('button', { name: 'Take the helm' }).click();
-  const board = page.getByRole('region', { name: 'Board' });
-  await board.getByRole('button', { name: /First steps/ }).click();
+  await expect(page.getByText('Hold W to fly to First steps, straight ahead.')).toBeVisible({
+    timeout: 30_000,
+  });
 
   // the aim card shows once the scene runs, and only then do the keys fly
   await expect(page.getByText(/Fly closer to land/)).toBeVisible({ timeout: 30_000 });
@@ -76,6 +79,8 @@ async function takeTest(page: Page, slug: string, right: (index: number) => bool
   const { questions } = await landOnFirstSteps(page, slug);
 
   const dialog = page.getByRole('dialog');
+  await expect(dialog.getByText("Planet's shields")).toBeVisible();
+  await expect(dialog.getByText('Your ship')).toBeVisible();
   for (let i = 0; ; i++) {
     const q = questions[i];
     const answer = answers.get(keyOf(q));
@@ -117,7 +122,10 @@ test('conquers First steps with every answer right', async ({ page }) => {
   await dialog.getByRole('button', { name: 'Back to the ship' }).click();
 
   const board = page.getByRole('region', { name: 'Board' });
-  await expect(board.getByRole('button', { name: /First steps.*Next recap in/ })).toBeVisible();
+  await expect(board.getByRole('button', { name: /First steps.*Can grow again in/ })).toBeVisible();
+  // the first planet makes a pilot, and the guide has nothing left to say
+  await expect(page.getByText('Pilot', { exact: true })).toBeVisible();
+  await expect(page.getByText(/Hold W to fly|close enough/)).toBeHidden();
 });
 
 test('a test with five wrong answers holds the planet for another try', async ({ page }) => {

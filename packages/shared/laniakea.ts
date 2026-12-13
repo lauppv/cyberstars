@@ -23,11 +23,53 @@ export function planetLessons(slugs: string[]): { slug: string; lessons: string[
   ];
 }
 
+// A course's chapters, which the game draws as constellations: the planets up
+// to each recap and the recap's own, named by the recap's planet. The planets
+// after the last recap close no chapter, so they are in none.
+const RECAP_PREFIX = 'recap-';
+
+export function planetChapters(planets: string[]): { slug: string; planets: string[] }[] {
+  const chapters: { slug: string; planets: string[] }[] = [];
+  let open: string[] = [];
+  for (const slug of planets) {
+    open.push(slug);
+    if (slug.startsWith(RECAP_PREFIX)) {
+      chapters.push({ slug, planets: open });
+      open = [];
+    }
+  }
+  return chapters;
+}
+
+// The ranks a student climbs by conquering planets, each with the number of
+// planets that brings it. A planet is never lost, so neither is a rank.
+const RANKS = [
+  { key: 'cadet', planets: 0 },
+  { key: 'pilot', planets: 1 },
+  { key: 'captain', planets: 5 },
+  { key: 'commander', planets: 15 },
+  { key: 'admiral', planets: 30 },
+] as const;
+
+export type Rank = (typeof RANKS)[number]['key'];
+
+// The rank `owned` planets bring, and the next one with how many planets are
+// still to conquer for it, or null at the last rank.
+export function rankOf(owned: number): { rank: Rank; next: { rank: Rank; left: number } | null } {
+  let at = 0;
+  while (at + 1 < RANKS.length && RANKS[at + 1].planets <= owned) at++;
+  const next = RANKS[at + 1];
+  return {
+    rank: RANKS[at].key,
+    next: next ? { rank: next.key, left: next.planets - owned } : null,
+  };
+}
+
 // A test: QUIZ_LENGTH questions drawn from the lesson's pool, four options
 // each. It ends as soon as QUIZ_OUT answers are wrong, since it can no longer
 // reach QUIZ_PASS right ones; otherwise every question is asked.
 export const QUIZ_LENGTH = 10;
-const QUIZ_PASS = 6;
+export const QUIZ_PASS = 6;
 export const QUIZ_OUT = QUIZ_LENGTH - QUIZ_PASS + 1;
 export const QUIZ_OPTIONS = 4;
 

@@ -1,6 +1,7 @@
 import { FOREVER_LEVEL, type LaniakeaPlanet } from '@cyberstars/shared/laniakea';
 import type { PlanetStatus } from './planetStatus';
 import type { PlanetMark } from './scene/planets';
+import type { LineKind } from './constellations';
 
 // How a planet is marked follows whose it is: one of the student's stays blue
 // even while a failed practice test holds it, and gold once kept for good.
@@ -19,4 +20,13 @@ export const MARK_COLOR: Record<PlanetMark, string> = {
   owned: '#4da3ff',
   recap: '#8fcbff',
   forever: '#ffcc55',
+};
+
+// A constellation's lines, in the sky and on the map: faint where they lead to
+// a planet still to conquer, blue between two of the student's, and bright
+// once the constellation is complete.
+export const LINE_LOOK: Record<LineKind, { color: string; opacity: number }> = {
+  path: { color: '#8f86c9', opacity: 0.3 },
+  held: { color: '#4da3ff', opacity: 0.65 },
+  complete: { color: '#dfeaff', opacity: 0.95 },
 };

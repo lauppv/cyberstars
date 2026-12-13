@@ -373,3 +373,128 @@ export function animateMarks(marks: Marks, now: number, dtN: number): void {
     marks.halo.material.opacity = 0.3 + 0.45 * pulse;
   }
 }
+
+// What a planet has grown since it was conquered: lights on its ground, which
+// turn with it, and stations in orbit, each a small body with a glow around
+// it. They are made the first time the planet has some. The stations hang
+// from `orbit`, so they can all be left undrawn from too far to see them.
+export interface Growth {
+  lights: any;
+  orbit: any;
+  stations: any[];
+}
+
+const STATION_WHITE = 0xdcecff;
+const STATION_GLOW = 0x9fd0ff;
+
+// One texture of city lights for every planet: clusters of warm dots, none
+// near the poles, where the sphere squeezes them.
+let lightsTexture: any = null;
+function cityLights(THREE: any) {
+  if (lightsTexture) return lightsTexture;
+  // its own stream, so the planet that asks first doesn't spend its own on it
+  let seed = 7;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const c = document.createElement('canvas');
+  c.width = 1024;
+  c.height = 512;
+  const ctx = c.getContext('2d')!;
+  ctx.fillStyle = '#ffd9a0';
+  for (let i = 0; i < 90; i++) {
+    const cx = rand() * 1024;
+    const cy = 80 + rand() * 352;
+    const spread = 6 + rand() * 22;
+    const dots = 14 + Math.floor(rand() * 34);
+    for (let d = 0; d < dots; d++) {
+      const a = rand() * Math.PI * 2;
+      const r = rand() * rand() * spread;
+      ctx.globalAlpha = 0.5 + rand() * 0.5;
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(a) * r * 1.6, cy + Math.sin(a) * r, 0.5 + rand() * 0.9, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  lightsTexture = new THREE.CanvasTexture(c);
+  lightsTexture.wrapS = THREE.RepeatWrapping;
+  return lightsTexture;
+}
+
+export function addGrowth(
+  THREE: any,
+  group: any,
+  planet: any,
+  radius: number,
+  count: number,
+  rand: () => number,
+): Growth {
+  const lights = new THREE.Mesh(
+    new THREE.SphereGeometry(radius * 1.012, 32, 32),
+    new THREE.MeshBasicMaterial({
+      map: cityLights(THREE),
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    }),
+  );
+  planet.add(lights);
+
+  const size = Math.max(3, radius * 0.045);
+  const body = new THREE.OctahedronGeometry(size);
+  const metal = new THREE.MeshBasicMaterial({ color: STATION_WHITE });
+  const light = new THREE.SpriteMaterial({
+    map: glow(THREE),
+    color: STATION_GLOW,
+    transparent: true,
+    opacity: 0.8,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  });
+  const orbit = new THREE.Group();
+  group.add(orbit);
+  const stations: any[] = [];
+  for (let i = 0; i < count; i++) {
+    const pivot = new THREE.Group();
+    pivot.rotation.x = (rand() - 0.5) * Math.PI * 0.9;
+    pivot.rotation.z = (rand() - 0.5) * Math.PI * 0.9;
+    const station = new THREE.Mesh(body, metal);
+    const shine = new THREE.Sprite(light);
+    shine.scale.set(size * 7, size * 7, 1);
+    station.add(shine);
+    station.userData.orbit = {
+      radius: radius * (1.25 + 0.07 * i),
+      angle: rand() * Math.PI * 2,
+      speed: (rand() < 0.5 ? -1 : 1) * (0.004 + rand() * 0.003),
+    };
+    station.visible = false;
+    pivot.add(station);
+    orbit.add(pivot);
+    stations.push(station);
+  }
+  return { lights, orbit, stations };
+}
+
+// Shows the planet's first `stations` stations, and its lights and the glow
+// around it as bright and wide as `grown`, from 0 to 1, says.
+export function setGrowth(
+  growth: Growth,
+  marks: Marks,
+  radius: number,
+  stations: number,
+  grown: number,
+): void {
+  growth.stations.forEach((station, i) => (station.visible = i < stations));
+  growth.lights.material.opacity = 0.25 + 0.6 * grown;
+  const halo = radius * (7 + 3 * grown);
+  marks.halo.scale.set(halo, halo, 1);
+}
+
+export function animateGrowth(growth: Growth, dtN: number): void {
+  for (const station of growth.stations) {
+    if (!station.visible) continue;
+    const o = station.userData.orbit;
+    o.angle += o.speed * dtN;
+    station.position.set(Math.cos(o.angle) * o.radius, 0, Math.sin(o.angle) * o.radius);
+    station.rotation.y += 0.01 * dtN;
+  }
+}

@@ -5,13 +5,20 @@ import { attachControls, type TouchParts } from './controls';
 import { createResolution } from './resolution';
 import {
   PLANET_LOOKS,
+  addGrowth,
   addMarks,
+  animateGrowth,
   animateMarks,
   makePlanet,
+  setGrowth,
   setMark,
+  type Growth,
   type Marks,
   type PlanetMark,
 } from './planets';
+import { MAX_STATIONS, growthOf } from '../growth';
+import { LINE_LOOK } from '../colors';
+import type { LineKind, StarLine } from '../constellations';
 import { REACH, hashOf, seededRandom, type PlanetSpot } from '../planetLayout';
 import type { ShipPose } from '../navMath';
 
@@ -31,8 +38,14 @@ export interface ExplorerEvents {
 
 export interface Explorer {
   setMarks: (marks: Record<string, PlanetMark>) => void;
+  // The step each of the student's planets has climbed to, which it shows.
+  setLevels: (levels: Record<string, number>) => void;
+  // The constellations' lines, each between two planets.
+  setLines: (lines: StarLine[]) => void;
   // The planet the arrow points to, or none.
   setTarget: (slug: string | null) => void;
+  // Puts the ship in front of a planet, close enough to land, facing it.
+  jumpTo: (slug: string) => void;
   // Off while the intro, the pause or a test is up: the ship drifts to a stop.
   setActive: (active: boolean) => void;
   dispose: () => void;
@@ -41,6 +54,12 @@ export interface Explorer {
 // A planet counts as aimed at within this many radians of the nose, past the
 // edge it shows.
 const AIM_CONE = 0.12;
+
+// A jump ends this share of REACH from the planet's surface.
+const JUMP_SHORT = 0.6;
+
+// A planet's stations are small, so they are drawn only from this near.
+const STATIONS_SEEN = 5000;
 
 const MAX_SPEED = 5;
 const BOOST = 3;
@@ -61,6 +80,8 @@ interface PlanetObject {
   moons: any[];
   radius: number;
   marks: Marks;
+  level: number;
+  growth: Growth | null;
 }
 
 // The arrow that floats low in front of the ship and points to the target, as
@@ -131,6 +152,8 @@ export function createExplorer(
       ...made,
       radius: spot.radius,
       marks: addMarks(THREE, made.group, spot.radius),
+      level: 0,
+      growth: null,
     };
   });
   const bySlug = new Map(planets.map((p) => [p.slug, p]));
@@ -138,6 +161,9 @@ export function createExplorer(
   const wonders = addWonders(THREE, scene, camera, placed);
   const arrow = makeArrow(THREE);
   scene.add(arrow);
+
+  // One set of line segments for each kind of line, made when first needed
+  const lineSets = new Map<LineKind, any>();
 
   const controls = attachControls(touch);
   let target: PlanetObject | null = null;
@@ -244,6 +270,11 @@ export function createExplorer(
         moon.position.z = Math.sin(o.angle) * o.radius;
       }
       animateMarks(p.marks, now, dtN);
+      if (p.growth) {
+        const near = camera.position.distanceToSquared(p.group.position) < STATIONS_SEEN ** 2;
+        p.growth.orbit.visible = near;
+        if (near) animateGrowth(p.growth, dtN);
+      }
     }
     wonders.update(now, dt, dtSec);
     updateArrow();
@@ -272,8 +303,70 @@ export function createExplorer(
         if (mark !== p.marks.mark) setMark(p.marks, mark);
       }
     },
+    setLevels(levels) {
+      for (const p of planets) {
+        const level = levels[p.slug] ?? 0;
+        if (level === p.level) continue;
+        p.level = level;
+        p.growth ??= addGrowth(
+          THREE,
+          p.group,
+          p.planet,
+          p.radius,
+          MAX_STATIONS,
+          seededRandom(hashOf(`grow:${p.slug}`)),
+        );
+        const { stations, grown } = growthOf(level);
+        setGrowth(p.growth, p.marks, p.radius, stations, grown);
+      }
+    },
+    setLines(lines) {
+      for (const kind of Object.keys(LINE_LOOK) as LineKind[]) {
+        const points: number[] = [];
+        for (const line of lines) {
+          const from = bySlug.get(line.from);
+          const to = bySlug.get(line.to);
+          if (line.kind !== kind || !from || !to) continue;
+          points.push(...from.group.position.toArray(), ...to.group.position.toArray());
+        }
+        let set = lineSets.get(kind);
+        if (!set) {
+          if (!points.length) continue;
+          set = new THREE.LineSegments(
+            new THREE.BufferGeometry(),
+            new THREE.LineBasicMaterial({
+              color: LINE_LOOK[kind].color,
+              transparent: true,
+              opacity: LINE_LOOK[kind].opacity,
+              depthWrite: false,
+            }),
+          );
+          // its ends are far apart, so it is never wholly out of sight
+          set.frustumCulled = false;
+          scene.add(set);
+          lineSets.set(kind, set);
+        }
+        set.geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+        set.visible = points.length > 0;
+      }
+    },
     setTarget(slug) {
       target = slug ? (bySlug.get(slug) ?? null) : null;
+    },
+    // the ship comes out on the side it was on, so the sky it knew stays ahead
+    jumpTo(slug) {
+      const p = bySlug.get(slug);
+      if (!p) return;
+      toPlanet.subVectors(camera.position, p.group.position);
+      if (toPlanet.lengthSq() < 1e-6) toPlanet.set(0, 0, 1);
+      toPlanet.normalize();
+      camera.position
+        .copy(p.group.position)
+        .addScaledVector(toPlanet, p.radius + REACH * JUMP_SHORT);
+      camera.lookAt(p.group.position);
+      velocity.set(0, 0, 0);
+      yawRate = 0;
+      pitchRate = 0;
     },
     // the ship flies through planets, so it stops where it is while it doesn't
     // fly: landed, paused or asked to leave

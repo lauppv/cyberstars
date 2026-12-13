@@ -106,6 +106,31 @@ describe('QuizDialog', () => {
     expect(await screen.findByText('Question 2 of 10')).toBeInTheDocument();
   });
 
+  it('breaks a shield with each right answer and takes a hit with each wrong one', async () => {
+    const right = { reply: 1, correct: true, right: 1 };
+    const wrong = { reply: 0, correct: false, right: 1 };
+    service.startQuiz.mockResolvedValue(quiz({ answers: [right, wrong, right] }));
+    open();
+    const shields = (await screen.findByText("Planet's shields")).closest('.lnk-side')!;
+    expect(shields).toHaveTextContent('2/6');
+    expect(shields.parentElement!.querySelectorAll('.lnk-right')).toHaveLength(2);
+    const ship = screen.getByText('Your ship').closest('.lnk-side')!;
+    expect(ship).toHaveTextContent('1/5');
+    expect(ship.parentElement!.querySelectorAll('.lnk-on')).toHaveLength(4);
+  });
+
+  it('shakes the two sides only while a wrong answer shows', async () => {
+    service.startQuiz.mockResolvedValue(quiz());
+    service.answerQuiz.mockResolvedValue(reply({ reply: 0, correct: false, right: 1 }));
+    open();
+    fireEvent.click(await screen.findByRole('button', { name: /a1/ }));
+    await screen.findByText('Wrong');
+    const battle = document.querySelector('.lnk-battle')!;
+    expect(battle).toHaveClass('lnk-hit');
+    fireEvent.click(screen.getByRole('button', { name: 'Next question' }));
+    expect(battle).not.toHaveClass('lnk-hit');
+  });
+
   it('ends at the fifth wrong answer and says when to try again', async () => {
     const wrong = { reply: 0, correct: false, right: 1 };
     service.startQuiz.mockResolvedValue(quiz({ answers: [wrong, wrong, wrong, wrong] }));
@@ -116,6 +141,7 @@ describe('QuizDialog', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'See the result' }));
 
     expect(screen.getByText('Not this time')).toBeInTheDocument();
+    expect(screen.getByText(/took 5 hits.*Nothing is lost/)).toBeInTheDocument();
     expect(screen.getByText('0 right, 5 wrong')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Back to the ship' }));
     expect(onClose).toHaveBeenCalledWith(expect.objectContaining({ status: 'failed' }));
@@ -130,7 +156,7 @@ describe('QuizDialog', () => {
         planet: testPlanet({ level: 1, nextRecapAt: new Date(NOW + 86400_000).toISOString() }),
       }),
       'Planet conquered',
-      'Its first recap opens in 1d 0h.',
+      'the first one opens in 1d 0h.',
     ],
     [
       'a recap',
@@ -139,8 +165,8 @@ describe('QuizDialog', () => {
         leveledUp: true,
         planet: testPlanet({ level: 3, nextRecapAt: new Date(NOW + 4 * 86400_000).toISOString() }),
       }),
-      'Recap passed',
-      'The planet climbs to step 3 of 8.',
+      'The planet grew',
+      'Step 3 of 8. A new station now orbits it. It can grow again in 4d 0h.',
     ],
     [
       'the last recap',
@@ -155,7 +181,7 @@ describe('QuizDialog', () => {
         planet: testPlanet({ level: 2, nextRecapAt: new Date(NOW + 3600_000).toISOString() }),
       }),
       'Practice done',
-      'its next recap opens in 1h 0m.',
+      'it can grow again in 1h 0m.',
     ],
     [
       'practice on a planet kept for good',

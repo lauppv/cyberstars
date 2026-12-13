@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Award, Check, X } from 'lucide-react';
+import { Award, Check, Rocket, Shield, X } from 'lucide-react';
 import {
   FOREVER_LEVEL,
   QUIZ_LENGTH,
   QUIZ_OUT,
+  QUIZ_PASS,
   type QuizAnswer,
   type QuizAnswerResult,
   type QuizQuestion,
@@ -44,9 +45,11 @@ function asShown(question: QuizQuestion, answer: QuizAnswer): string {
   return lines.filter(Boolean).join('\n');
 }
 
-// A test on a planet: one question at a time, the right answer shown as soon
-// as one is picked, over after the last question or the fifth wrong answer.
-// Leaving it halfway keeps it on the server, so it opens again where it was.
+// A test on a planet, told as a fight: one question at a time, the right
+// answer shown as soon as one is picked. A right answer breaks one of the
+// planet's shields and a wrong one hits the ship; it is over after the last
+// question or the fifth hit. Leaving it halfway keeps it on the server, so it
+// opens again where it was.
 export function QuizDialog({
   slug,
   title,
@@ -204,32 +207,51 @@ export function QuizDialog({
 
         {phase === 'asking' && view && question && (
           <>
-            <div className="lnk-progress" aria-hidden="true">
-              {view.questions.map((_, i) => (
-                <span
-                  key={i}
-                  className={
-                    answers[i]
-                      ? answers[i].correct
-                        ? 'lnk-right'
-                        : 'lnk-wrong'
-                      : i === shown
-                        ? 'lnk-now'
-                        : undefined
-                  }
-                />
-              ))}
+            <div className={`lnk-battle ${answered && !answered.correct ? 'lnk-hit' : ''}`}>
+              <div>
+                <div className="lnk-side">
+                  <span className="lnk-label inline-flex items-center gap-1">
+                    <Shield size={12} /> {t('laniakea.quiz.shields')}
+                  </span>
+                  <span className="inline-flex items-center gap-1 lnk-teal">
+                    <Check size={13} /> {right}/{QUIZ_PASS}
+                  </span>
+                </div>
+                <div className="lnk-progress" aria-hidden="true">
+                  {view.questions.map((_, i) => (
+                    <span
+                      key={i}
+                      className={
+                        answers[i]
+                          ? answers[i].correct
+                            ? 'lnk-right'
+                            : 'lnk-wrong'
+                          : i === shown
+                            ? 'lnk-now'
+                            : undefined
+                      }
+                    />
+                  ))}
+                </div>
+              </div>
+              <div>
+                <div className="lnk-side">
+                  <span className="lnk-label inline-flex items-center gap-1">
+                    <Rocket size={12} /> {t('laniakea.quiz.ship')}
+                  </span>
+                  <span className="inline-flex items-center gap-1" style={{ color: '#ff6b8a' }}>
+                    <X size={13} /> {wrong}/{QUIZ_OUT}
+                  </span>
+                </div>
+                <div className="lnk-progress lnk-hull" aria-hidden="true">
+                  {Array.from({ length: QUIZ_OUT }, (_, i) => (
+                    <span key={i} className={i < QUIZ_OUT - wrong ? 'lnk-on' : 'lnk-wrong'} />
+                  ))}
+                </div>
+              </div>
             </div>
-            <div className="flex items-center justify-between text-[12px] lnk-dim mb-2">
-              <span>{t('laniakea.quiz.question', { n: shown + 1, total: QUIZ_LENGTH })}</span>
-              <span className="inline-flex items-center gap-3">
-                <span className="inline-flex items-center gap-1 lnk-teal">
-                  <Check size={13} /> {right}
-                </span>
-                <span className="inline-flex items-center gap-1" style={{ color: '#ff6b8a' }}>
-                  <X size={13} /> {wrong}/{QUIZ_OUT}
-                </span>
-              </span>
+            <div className="text-[12px] lnk-dim mb-2">
+              {t('laniakea.quiz.question', { n: shown + 1, total: QUIZ_LENGTH })}
             </div>
             <p className="lnk-question">{withCode(question.text)}</p>
             {question.form === 'click-line' && question.code ? (
