@@ -16,13 +16,13 @@ HEAD  config  description  hooks  index  info  logs  objects  refs
 
 Părțile cele mai importante:
 
-| În `.git`     | Ce ține                                                        |
-| ------------- | -------------------------------------------------------------- |
-| `objects/`    | fiecare versiune a fiecărui fișier și fiecare commit, comprimate |
+| În `.git`     | Ce ține                                                                        |
+| ------------- | ------------------------------------------------------------------------------ |
+| `objects/`    | fiecare versiune a fiecărui fișier și fiecare commit, comprimate               |
 | `refs/heads/` | câte un fișier mic pentru fiecare branch, cu id-ul celui mai nou commit al lui |
-| `HEAD`        | branch-ul pe care ești                                         |
-| `index`       | zona de staging, ce intră în următorul commit                  |
-| `config`      | setările repository-ului ăstuia                                |
+| `HEAD`        | branch-ul pe care ești                                                         |
+| `index`       | zona de staging, ce intră în următorul commit                                  |
+| `config`      | setările repository-ului ăstuia                                                |
 
 Un branch e doar un fișier cu un id în el. Uite:
 

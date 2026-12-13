@@ -18,11 +18,11 @@ fi
 
 Bucățile de care ai nevoie pentru o regulă de lungime, în bash:
 
-| Bucată                      | Îți dă                              |
-| --------------------------- | ----------------------------------- |
-| `subject=$(head -n 1 "$1")` | primul rând, într-o variabilă       |
-| `${#subject}`               | lungimea lui, în caractere          |
-| `[ "$n" -gt 50 ]`           | adevărat când `n` e mai mare ca 50  |
+| Bucată                      | Îți dă                             |
+| --------------------------- | ---------------------------------- |
+| `subject=$(head -n 1 "$1")` | primul rând, într-o variabilă      |
+| `${#subject}`               | lungimea lui, în caractere         |
+| `[ "$n" -gt 50 ]`           | adevărat când `n` e mai mare ca 50 |
 
 Modifică `hooks/commit-msg` în panoul de fișiere. Hook-urile sunt deja pornite aici,
 așa că următorul tău commit îl rulează: fă mai întâi commit la hook, cu un mesaj

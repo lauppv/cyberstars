@@ -11,12 +11,12 @@ commit, fișierele pe care Git le ignoră, chiar și `.git`. **git archive** îm
 git archive --format=tar.gz --prefix=cyberstars-2.0/ -o ~/cyberstars-2.0.tar.gz v2.0
 ```
 
-| Parte                        | Înseamnă                                          |
-| ---------------------------- | ------------------------------------------------- |
-| `--format=tar.gz`            | un fișier tar comprimat cu gzip (merge și `zip`)  |
-| `--prefix=cyberstars-2.0/`   | fiecare fișier în folderul ăsta, terminat cu `/`  |
-| `-o ~/cyberstars-2.0.tar.gz` | unde îl scrie                                     |
-| `v2.0`                       | ce commit: un tag, un branch sau un id            |
+| Parte                        | Înseamnă                                         |
+| ---------------------------- | ------------------------------------------------ |
+| `--format=tar.gz`            | un fișier tar comprimat cu gzip (merge și `zip`) |
+| `--prefix=cyberstars-2.0/`   | fiecare fișier în folderul ăsta, terminat cu `/` |
+| `-o ~/cyberstars-2.0.tar.gz` | unde îl scrie                                    |
+| `v2.0`                       | ce commit: un tag, un branch sau un id           |
 
 Ca să despachetezi un `.tar.gz`: `tar` cu `-x` (extract), `-z` (gzip), `-f` (fișierul)
 și `-C` pentru folderul în care despachetezi, care trebuie să existe:

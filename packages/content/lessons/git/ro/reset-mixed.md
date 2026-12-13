@@ -39,10 +39,10 @@ git reset HEAD~2
 }
 ```
 
-| Comanda                   | Commit-urile | Schimbările lor                   |
-| ------------------------- | ------------ | --------------------------------- |
-| `git reset --soft HEAD~2` | luate înapoi | în staging                        |
-| `git reset HEAD~2`        | luate înapoi | în fișierele tale, nu în staging  |
+| Comanda                   | Commit-urile | Schimbările lor                  |
+| ------------------------- | ------------ | -------------------------------- |
+| `git reset --soft HEAD~2` | luate înapoi | în staging                       |
+| `git reset HEAD~2`        | luate înapoi | în fișierele tale, nu în staging |
 
 Îl folosești când vrei să împarți altfel schimbările în commit-uri. Ca orice reset,
 doar pentru commit-uri pe care nu le mai are nimeni.

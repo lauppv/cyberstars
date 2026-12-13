@@ -26,12 +26,12 @@ git clean -nd
 git clean -fd
 ```
 
-| Flag | Ce face                                              |
-| ---- | ---------------------------------------------------- |
-| `-n` | doar listează, nu șterge nimic                       |
-| `-f` | șterge                                               |
-| `-d` | ia și folderele neurmărite                           |
-| `-x` | ia și fișierele pe care le ascunde `.gitignore`      |
+| Flag | Ce face                                         |
+| ---- | ----------------------------------------------- |
+| `-n` | doar listează, nu șterge nimic                  |
+| `-f` | șterge                                          |
+| `-d` | ia și folderele neurmărite                      |
+| `-x` | ia și fișierele pe care le ascunde `.gitignore` |
 
 `git clean` nu se atinge niciodată de fișierele urmărite: schimbările tale din ele
 rămân. Rulează-l mereu întâi cu `-n`.

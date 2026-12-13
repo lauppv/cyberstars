@@ -5,11 +5,11 @@ Sofia: Reparația mea pentru greșeala de scriere era acum câteva commit-uri, c
 L-ai cunoscut pe `HEAD~1`, commit-ul dinaintea celui pe care ești. Numărul numără
 înapoi cât de departe vrei:
 
-| Nume     | Commit-ul                               |
-| -------- | --------------------------------------- |
-| `HEAD`   | cel pe care ești                        |
-| `HEAD~1` | unul înapoi                             |
-| `HEAD~3` | trei înapoi                             |
+| Nume     | Commit-ul                                  |
+| -------- | ------------------------------------------ |
+| `HEAD`   | cel pe care ești                           |
+| `HEAD~1` | unul înapoi                                |
+| `HEAD~3` | trei înapoi                                |
 | `main~2` | două înapoi de la cel mai nou de pe `main` |
 
 `^` e un alt fel de a face un pas înapoi: `HEAD^` e `HEAD~1`, iar `HEAD^^` e `HEAD~2`.

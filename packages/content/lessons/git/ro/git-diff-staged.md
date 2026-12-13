@@ -13,9 +13,9 @@ git diff --staged
 `--cached` înseamnă același lucru ca `--staged`. Amândouă compară zona de staging cu
 ultimul commit, așa că vezi exact ce o să salveze `git commit`.
 
-| Comandă             | Arată                                              |
-| ------------------- | -------------------------------------------------- |
-| `git diff`          | schimbările din folder care nu sunt în staging     |
+| Comandă             | Arată                                                 |
+| ------------------- | ----------------------------------------------------- |
+| `git diff`          | schimbările din folder care nu sunt în staging        |
 | `git diff --staged` | schimbările din staging, gata pentru următorul commit |
 
 Să te uiți înainte de commit durează o secundă și prinde multe: un rând pe care ai

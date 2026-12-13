@@ -12,10 +12,10 @@ git diff HEAD~3 HEAD
 La o schimbare mare, rândurile sunt prea multe ca să le citești. Două opțiuni le
 rezumă:
 
-| Opțiune       | Arată                                                     |
-| ------------- | --------------------------------------------------------- |
+| Opțiune       | Arată                                                        |
+| ------------- | ------------------------------------------------------------ |
 | `--stat`      | fiecare fișier, cu câte rânduri a câștigat și câte a pierdut |
-| `--name-only` | doar numele fișierelor care s-au schimbat                 |
+| `--name-only` | doar numele fișierelor care s-au schimbat                    |
 
 ```bash
 git diff --stat HEAD~2 HEAD

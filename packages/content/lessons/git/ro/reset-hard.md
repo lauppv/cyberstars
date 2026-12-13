@@ -66,11 +66,11 @@ Folderul tău devine exact commit-ul ăla. E cea mai puternică anulare din Git.
 
 Acum le știi pe toate trei:
 
-| Comanda                   | Commit-urile | Schimbările lor                   |
-| ------------------------- | ------------ | --------------------------------- |
-| `git reset --soft HEAD~2` | luate înapoi | în staging                        |
-| `git reset HEAD~2`        | luate înapoi | în fișierele tale, nu în staging  |
-| `git reset --hard HEAD~2` | luate înapoi | pierdute                          |
+| Comanda                   | Commit-urile | Schimbările lor                  |
+| ------------------------- | ------------ | -------------------------------- |
+| `git reset --soft HEAD~2` | luate înapoi | în staging                       |
+| `git reset HEAD~2`        | luate înapoi | în fișierele tale, nu în staging |
+| `git reset --hard HEAD~2` | luate înapoi | pierdute                         |
 
 ### Gândește-te de două ori
 

@@ -45,10 +45,10 @@ erau. Un fișier nou redevine neurmărit.
 
 Deci există două feluri de restore:
 
-| Comanda                       | Ce schimbă                                        |
-| ----------------------------- | ------------------------------------------------- |
-| `git restore <file>`          | fișierul din folder, înapoi la ultimul commit     |
-| `git restore --staged <file>` | doar zona de staging, fișierul rămâne cum e       |
+| Comanda                       | Ce schimbă                                    |
+| ----------------------------- | --------------------------------------------- |
+| `git restore <file>`          | fișierul din folder, înapoi la ultimul commit |
+| `git restore --staged <file>` | doar zona de staging, fișierul rămâne cum e   |
 
 `git status` le arată pe amândouă ca sugestii, așa că nu trebuie să le ții minte. Unii
 folosesc `git reset <file>` pentru a doua. Face același lucru.

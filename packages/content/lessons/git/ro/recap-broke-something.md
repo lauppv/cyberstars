@@ -7,16 +7,16 @@ Maya: Și folderul tău tmp cu experimente poate să dispară. Logurile însă n
 
 Iată trusa de unelte a părții ăsteia:
 
-| Comanda                                | Anulează                                         |
-| -------------------------------------- | ------------------------------------------------ |
-| `git restore <file>`                   | schimbările tale dintr-un fișier, nu în staging  |
-| `git restore --staged <file>`          | un fișier din zona de staging                    |
-| `git restore --source <commit> <file>` | un fișier, înapoi la orice commit                |
-| `git rm --cached <file>`               | urmărirea, păstrând fișierul                     |
-| `git clean -n` / `-fd`                 | listează / șterge fișierele neurmărite           |
-| `git revert <commit>`                  | un commit comun, cu un commit nou                |
-| `git reset --soft <commit>`            | commit-urile tale, păstrându-le schimbările      |
-| `git reset --hard <commit>`            | commit-urile tale și orice schimbare             |
+| Comanda                                | Anulează                                        |
+| -------------------------------------- | ----------------------------------------------- |
+| `git restore <file>`                   | schimbările tale dintr-un fișier, nu în staging |
+| `git restore --staged <file>`          | un fișier din zona de staging                   |
+| `git restore --source <commit> <file>` | un fișier, înapoi la orice commit               |
+| `git rm --cached <file>`               | urmărirea, păstrând fișierul                    |
+| `git clean -n` / `-fd`                 | listează / șterge fișierele neurmărite          |
+| `git revert <commit>`                  | un commit comun, cu un commit nou               |
+| `git reset --soft <commit>`            | commit-urile tale, păstrându-le schimbările     |
+| `git reset --hard <commit>`            | commit-urile tale și orice schimbare            |
 
 Iar `.gitignore` ține fișierele departe de ochii lui Git. Întrebarea-cheie e mereu: l-ai
 împărțit deja cu echipa? Dacă da, adaugi un commit care repară. Dacă e doar al tău, îl

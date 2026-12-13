@@ -6,18 +6,18 @@ Sofia: Dacă tot ești acolo: lessons/basics.md e de fapt despre variabile, așa
 
 E timpul să pui cap la cap toată prima parte. Iată ce ai învățat:
 
-| Comandă                | Ce face                                                      |
-| ---------------------- | ------------------------------------------------------------ |
-| `git status`           | arată ce s-a schimbat de la ultimul commit                   |
-| `git add <file>`       | pune o schimbare în zona de staging                          |
-| `git diff`             | arată schimbările care încă nu sunt în staging               |
-| `git diff --staged`    | arată ce va conține următorul commit                         |
-| `git commit -m "..."`  | salvează zona de staging ca un commit nou                    |
-| `git log --oneline`    | arată istoricul, câte un rând pentru fiecare commit          |
-| `git show <commit>`    | deschide un commit                                           |
+| Comandă                | Ce face                                                                   |
+| ---------------------- | ------------------------------------------------------------------------- |
+| `git status`           | arată ce s-a schimbat de la ultimul commit                                |
+| `git add <file>`       | pune o schimbare în zona de staging                                       |
+| `git diff`             | arată schimbările care încă nu sunt în staging                            |
+| `git diff --staged`    | arată ce va conține următorul commit                                      |
+| `git commit -m "..."`  | salvează zona de staging ca un commit nou                                 |
+| `git log --oneline`    | arată istoricul, câte un rând pentru fiecare commit                       |
+| `git show <commit>`    | deschide un commit                                                        |
 | `git commit -am "..."` | pune în staging orice schimbare dintr-un fișier urmărit și îi face commit |
-| `git mv <old> <new>`   | redenumește un fișier și pune redenumirea în staging         |
-| `git rm <file>`        | șterge un fișier și pune ștergerea în staging                |
+| `git mv <old> <new>`   | redenumește un fișier și pune redenumirea în staging                      |
+| `git rm <file>`        | șterge un fișier și pune ștergerea în staging                             |
 
 Ritmul e mereu același: te uiți, alegi, te uiți din nou, faci commit.
 

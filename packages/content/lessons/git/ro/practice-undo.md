@@ -6,12 +6,12 @@ Maya: Și uită-te în folderul tău înainte: ai pus din greșeală în staging
 Trei greșeli, fiecare cu altă unealtă. Întrebarea pe care ți-o pui de fiecare dată e
 **unde e greșeala**:
 
-| Unde e                                       | Unealta                       |
-| -------------------------------------------- | ----------------------------- |
-| într-un fișier, nu în staging                | `git restore <file>`          |
-| în staging                                   | `git restore --staged <file>` |
-| într-un commit pe care îl au și alții        | `git revert <commit>`         |
-| în ultimele tale commit-uri, neîmpărțite     | `git reset`                   |
+| Unde e                                   | Unealta                       |
+| ---------------------------------------- | ----------------------------- |
+| într-un fișier, nu în staging            | `git restore <file>`          |
+| în staging                               | `git restore --staged <file>` |
+| într-un commit pe care îl au și alții    | `git revert <commit>`         |
+| în ultimele tale commit-uri, neîmpărțite | `git reset`                   |
 
 Contează și ordinea: Git nu face revert cât timp ai în folder schimbări care îl
 încurcă, așa că întâi faci ordine în folderul tău. `git status` îți spune unde e
