@@ -1,12 +1,38 @@
+import { isOpenInterest, type Interest } from '@cyberstars/shared/interests';
 import { PLACEMENT_QUESTION_COUNT } from '@cyberstars/shared/placement';
 
 // The landing page's placement test (CYB-68): the student picks the courses
 // they want to learn, then answers questions only from those. The words live
 // in the locales under placement.questions.<id>; the code is the same in both
 // languages.
-export const PLACEMENT_COURSES = ['python', 'c', 'java', 'linux', 'web', 'algorithms'] as const;
+export const PLACEMENT_COURSES = [
+  'python',
+  'c',
+  'java',
+  'linux',
+  'git',
+  'web',
+  'algorithms',
+] as const;
 
 export type PlacementCourse = (typeof PLACEMENT_COURSES)[number];
+
+// The interest each one stands for: a closed course's (isOpenInterest) is left
+// off the test until it opens
+const PLACEMENT_INTERESTS: Record<PlacementCourse, Interest> = {
+  python: 'python',
+  c: 'c',
+  java: 'java',
+  linux: 'linux',
+  git: 'git',
+  web: 'web-dev',
+  algorithms: 'algorithms',
+};
+
+// The courses the intro offers
+export const OPEN_PLACEMENT_COURSES = PLACEMENT_COURSES.filter((course) =>
+  isOpenInterest(PLACEMENT_INTERESTS[course]),
+);
 
 export interface PlacementQuestion {
   id: string;
@@ -159,6 +185,26 @@ export const PLACEMENT_QUESTIONS: PlacementQuestion[] = [
     code: "$ cat sales.txt\nmon 5\ntue 3\nwed 4\n$ awk '{ sum += $2 } END { print sum }' sales.txt",
     correct: 2,
   },
+  { id: 'git1', course: 'git', correct: 0 },
+  { id: 'git2', course: 'git', correct: 1 },
+  { id: 'git3', course: 'git', correct: 3 },
+  { id: 'git4', course: 'git', correct: 1 },
+  { id: 'git5', course: 'git', correct: 2 },
+  {
+    id: 'git6',
+    course: 'git',
+    code: '$ git switch -c fix\n$ git commit -am "Fix typo"\n$ git switch main',
+    correct: 1,
+  },
+  { id: 'git7', course: 'git', code: '$ git switch main\n$ git merge fix', correct: 0 },
+  { id: 'git8', course: 'git', correct: 1 },
+  {
+    id: 'git9',
+    course: 'git',
+    code: '<<<<<<< HEAD\ntitle = "Stars"\n=======\ntitle = "CyberStars"\n>>>>>>> fix',
+    correct: 1,
+  },
+  { id: 'git10', course: 'git', correct: 3 },
   { id: 'web1', course: 'web', correct: 2 },
   { id: 'web2', course: 'web', correct: 3 },
   { id: 'web3', course: 'web', correct: 0 },
