@@ -1,48 +1,40 @@
-Some files are huge: hundreds or thousands of lines. Dumping all of that with `cat`
-floods your screen. Often you only want a quick peek at the start of a file.
+The first lines of a big file tell you what it is: the column names of a table, the
+start of a log, the title of a report. You rarely need more to know whether it is the
+file you want.
 
-The **head** command prints just the first lines of a file. By default, the
-first 10 lines:
+**head** prints the first 10 lines of a file:
 
 ```bash
-head bigfile.log
+head prices.csv
+```
+
+`-n` and a number choose how many:
+
+```bash
+head -n 3 prices.csv
 ```
 
 ```text
-line 1
-line 2
-...
-line 10
+product,price,stock
+apples,1.20,340
+bread,2.50,80
 ```
 
-### Choosing how many lines: `-n`
+`-n 3` can also be written `-3`. With several files, `head` prints a few lines of each,
+under the file's name.
 
-The `-n` option sets exactly how many lines you want:
-
-```bash
-head -n 3 bigfile.log
-```
-
-```text
-line 1
-line 2
-line 3
-```
-
-### When head is useful
-
-- Checking the header row of a data file
-- Seeing how a log file _begins_
-- Sampling a file without scrolling through all of it
-
-Like `cat`, `head` only reads. It changes nothing.
+A **CSV** file is a table written as text: one row per line, the columns split by
+commas, and usually the column names on the first line. That is why `head` is the
+first thing to try on one.
 
 ---
 
-## Mission: Check the Boot Sequence
+## Mission: What They Keep
 
-`system.log` records everything since the last reboot, oldest first. Engineering wants to see the first five boot events and nothing after them.
+You stand where Halvenor keeps its exports. The client export is hundreds of lines
+long: show only its column names and its first five clients.
 
 **Expected result**
 
-You see exactly five lines, the earliest of the log.
+Six lines are on the screen: the line with the column names, then the first five
+clients.

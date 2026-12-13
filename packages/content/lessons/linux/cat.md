@@ -1,44 +1,43 @@
-You can create and move files, but how do you see _what is inside_ one? The simplest
-tool is **cat**.
-
-The name is short for **concatenate**, but its everyday use is plain: **print a file's
-contents to the screen**.
+Settings, notes and scripts on a Linux machine are plain text files, often short.
+**cat** is the quickest way to read one: it prints the whole file on the screen.
 
 ```bash
-cat mission.txt
+cat shopping.txt
 ```
 
 ```text
-Mission: explore sector 7.
-Status: in progress.
+bread
+milk
+apples
 ```
 
-The whole file is dumped into the terminal at once.
-
-### When to use cat
-
-`cat` is perfect for short files: a few lines you want to read in one glance. For
-very long files it floods the screen; you will meet better tools (`head`, `tail`,
-`less`) for those soon.
-
-### Printing several files
-
-Give `cat` more than one file and it prints them one after another, joined together:
+Give it several files and it prints them one after the other, as one text. That is
+where its name comes from: it con**cat**enates, joins them end to end.
 
 ```bash
-cat part1.txt part2.txt
+cat monday.txt tuesday.txt
 ```
 
-That "joining" is where the name _concatenate_ comes from.
+```text
+Monday: call the bank
+Tuesday: send the report
+```
 
-Like `ls` and `pwd`, `cat` only reads. It never changes the file.
+The files come out in the order you name them.
+
+`cat` is made for short files. A file of thousands of lines runs off the top of the
+screen before you can read it; the next lessons show the tools for those.
 
 ---
 
-## Mission: Read and Archive the Briefing
+## Mission: Two Halves
 
-A new briefing has arrived in two parts: the main order in `briefing.txt` and the last-minute details in `addendum.txt`. Read the whole briefing as one text, both parts in a single command, then keep the main order for the record as `archive/briefing-old.txt`.
+You stand in the admins' hidden notes. One of their notes is split into two files, a
+first and a second half.
+
+Read both halves as one text, first half first, with a single command.
 
 **Expected result**
 
-You have read both parts one after the other, and the archived copy reads exactly like the main order.
+The whole note is on the screen, its first half above its second, printed by one
+command.

@@ -1,53 +1,46 @@
-Uneori nu vrei să _citești_ un fișier. Vrei să îl măsori. Câte linii? Câte
-cuvinte? Comanda **wc** (**word count**) îți spune.
+Câte comenzi au venit azi, câte erori s-au scris în log, cât de lung e fișierul ăsta:
+când o linie conține un singur lucru, numărul de linii răspunde la întrebare. **wc**
+(word count) face numărătoarea.
 
-Rulează un `wc` simplu pe un fișier:
+Fără opțiuni afișează trei numere, apoi numele fișierului: linii, cuvinte, bytes.
 
 ```bash
-wc echipaj.txt
+wc guests.txt
 ```
 
 ```text
- 3  3 15 echipaj.txt
+  4  9 52 guests.txt
 ```
 
-Cele trei numere sunt, în ordine:
+O opțiune păstrează un singur număr:
 
-1. linii
-2. cuvinte
-3. caractere (octeți)
-
-### Numărarea unui singur lucru
-
-Opțiunile reduc rezultatul la un singur număr:
-
-| Opțiune | Numără           |
-| ------- | ---------------- |
-| `wc -l` | doar liniile     |
-| `wc -w` | doar cuvintele   |
-| `wc -c` | doar caracterele |
+| Opțiune | Numără                                                   |
+| ------- | -------------------------------------------------------- |
+| `-l`    | linii                                                    |
+| `-w`    | cuvinte (orice între spații)                             |
+| `-c`    | bytes                                                    |
+| `-m`    | caractere (o literă ca `ș` e un caracter, dar doi bytes) |
 
 ```bash
-wc -l echipaj.txt
+wc -l guests.txt
 ```
 
 ```text
-3 echipaj.txt
+4 guests.txt
 ```
 
-### De ce este util
-
-`wc -l` este una dintre cele mai folosite comenzi pe Linux. „Câte intrări sunt în
-această listă?” „Câte erori sunt în acest log?” Numără liniile și ai răspunsul.
-Mai târziu vei alimenta ieșirea altor comenzi direct în `wc` pentru a număra
-rezultatele automat.
+Dă-i mai multe fișiere și numără fiecare fișier, apoi adaugă o linie `total`.
 
 ---
 
-## Misiune: Numără și Arhivează Inventarul
+## Misiune: Lista pe care nu o păstrează
 
-`inventar.txt` listează fiecare obiect din cală, câte unul pe linie. Intendentul vrea doar numărul de obiecte, nu cuvintele sau caracterele, iar manifestul arhivat ca `manifest/inventar-verificat.txt`. Apoi arată că și copia arhivată are tot atâtea obiecte cât originalul.
+Notița pe care ai citit-o în acest folder spune că Halvenor ține conturile liniștite
+(quiet accounts) în afara exportului de clienți. Și totuși, chiar aici e o listă cu
+ele, câte un client pe linie.
+
+Câți clienți sunt pe ea? Arată numărul de linii și nimic altceva despre fișier.
 
 **Rezultat așteptat**
 
-Știi câte obiecte sunt, iar numărătoarea copiei arhivate dă același număr.
+Pe ecran e o singură linie: numărul de linii din listă, apoi numele ei.

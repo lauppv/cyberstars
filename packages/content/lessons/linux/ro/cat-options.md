@@ -1,49 +1,39 @@
-`cat` are câteva opțiuni utile care fac citirea fișierelor mai ușoară.
+Mesajele de eroare și notițele arată adesea spre o linie: „eroare la linia 14”, „vezi
+linia 230”. Liniile numerotate te duc acolo imediat, fără să numeri.
 
-### Numerotarea liniilor: `cat -n`
-
-Opțiunea `-n` pune un număr de linie în fața fiecărei linii:
+`-n` (number) pune un număr în fața fiecărei linii:
 
 ```bash
-cat -n echipaj.txt
+cat -n poem.txt
 ```
 
 ```text
-     1	Ava
-     2	Ben
-     3	Chloe
+     1	Roses are red,
+     2	violets are blue,
+     3
+     4	this file has a gap
 ```
 
-Este foarte util când trebuie să te referi la „linia 12” dintr-un fișier sau să
-numeri cât de jos se află ceva.
+`-b` numerotează doar liniile care conțin ceva, așa că linia goală 3 de mai sus nu
+primește număr, iar ultima linie devine 3.
 
-### Lipirea fișierelor
+Încă două opțiuni ajută când un fișier arată ciudat:
 
-Știi deja că `cat` poate afișa mai multe fișiere la rând. Aceasta este adevărata sa
-superputere, **concatenarea** lor:
+| Opțiune | Face                                                                   |
+| ------- | ---------------------------------------------------------------------- |
+| `-s`    | strânge mai multe linii goale la rând într-una singură                 |
+| `-A`    | arată ce nu se vede: `$` la capătul fiecărei linii, `^I` pentru un tab |
 
-```bash
-cat antet.txt corp.txt subsol.txt
-```
-
-Cele trei fișiere sunt afișate unul după altul, de sus în jos, ca și cum ar fi un
-singur document. Combină asta cu numerotarea:
-
-```bash
-cat -n parte1.txt parte2.txt
-```
-
-Numerotarea curge continuu prin ambele fișiere.
-
-(Într-un capitol viitor vei învăța cum să _salvezi_ această ieșire combinată într-un
-fișier nou folosind redirecționarea. Deocamdată, bucură-te doar de vederea pe ecran.)
+Cu `-A` prinzi un spațiu rătăcit la capătul unei linii sau un tab acolo unde fișierul
+de configurare voia spații.
 
 ---
 
-## Misiune: Lista Echipajului
+## Misiune: Linia 137
 
-Lista echipajului s-a rupt în `echipa-a.txt` și `echipa-b.txt`. Comanda vrea un apel: toate numele din ambele echipe într-o singură listă, fiecare cu numărul lui, numărătoarea continuând de la echipa A în echipa B, fără să o ia de la capăt. Mai vor ambele fișiere păstrate împreună într-un folder nou `lista`.
+Una dintre notițele adminilor spune pe ce linie a unui fișier lung de configurare stă
+cheia conturilor HX. Citește notița, apoi arată acea linie împreună cu numărul ei.
 
 **Rezultat așteptat**
 
-Vezi o singură listă numerotată în care numerele continuă de la prima echipă la a doua, iar `lista` ține câte o copie a fiecărui fișier de echipă.
+Linia cu cheia e pe ecran, cu numărul ei în față, așa cum spunea notița.

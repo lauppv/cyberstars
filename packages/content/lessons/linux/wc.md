@@ -1,53 +1,45 @@
-Sometimes you do not want to _read_ a file. You want to measure it. How many
-lines? How many words? The **wc** command (**word count**) tells you.
+How many orders came in today, how many errors were logged, how long is this file:
+when one line holds one thing, counting lines answers the question. **wc** (word
+count) does the counting.
 
-Run plain `wc` on a file:
+With no option it prints three numbers, then the file's name: lines, words, bytes.
 
 ```bash
-wc crew.txt
+wc guests.txt
 ```
 
 ```text
- 3  3 15 crew.txt
+  4  9 52 guests.txt
 ```
 
-The three numbers are, in order:
+An option keeps one number only:
 
-1. lines
-2. words
-3. characters (bytes)
-
-### Counting just one thing
-
-Options narrow it down to a single number:
-
-| Option  | Counts          |
-| ------- | --------------- |
-| `wc -l` | lines only      |
-| `wc -w` | words only      |
-| `wc -c` | characters only |
+| Option | Counts                                                        |
+| ------ | ------------------------------------------------------------- |
+| `-l`   | lines                                                         |
+| `-w`   | words (anything between spaces)                               |
+| `-c`   | bytes                                                         |
+| `-m`   | characters (a letter like `ș` is one character but two bytes) |
 
 ```bash
-wc -l crew.txt
+wc -l guests.txt
 ```
 
 ```text
-3 crew.txt
+4 guests.txt
 ```
 
-### Why this is useful
-
-`wc -l` is one of the most-used commands on Linux. "How many entries are in this
-list?" "How many errors are in this log?" Count the lines and you have your answer.
-Later you will feed other commands' output straight into `wc` to count results
-automatically.
+Give it several files and it counts each one, then adds a `total` line.
 
 ---
 
-## Mission: Count and File the Inventory
+## Mission: The List They Don't Keep
 
-`inventory.txt` lists every item in the cargo bay, one per line. The quartermaster wants the number of items alone, not the words or characters, and the manifest filed as `manifest/inventory-checked.txt`. Then prove the filed copy holds as many items as the original.
+The note you read in this folder says Halvenor keeps the quiet accounts out of the
+client export. Yet there is a list of them right here, one client per line.
+
+How many clients are on it? Show the number of lines, and nothing else about the file.
 
 **Expected result**
 
-You know how many items there are, and counting the filed copy gives the same number.
+One line is on the screen: the number of lines in the list, then its name.

@@ -5,9 +5,9 @@
       "by": {
         "kind": "command",
         "name": "head",
-        "pattern": "^\\s*\\(?\\s*(\\S*/)?head\\s[^;&|#`$(]*system\\.log[^;&|#`$(]*$"
+        "pattern": "^(?=.*clients\\.csv)\\s*\\(?\\s*(\\S*/)?head(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
       },
-      "expected": "boot sequence started\nloading kernel\nmounting drives\nnetwork check\nlife support online"
+      "expected": "id,name,email,iban,balance,last_login\nC10001,Daniel Ferro,daniel.ferro61@mail.example,HV04491831964231,6696.03,2024-07-07\nC10002,Farid Petrov,farid.petrov31@mail.example,HV57324892448726,3679.51,2025-11-13\nC10003,Rosa Brandl,rosa.brandl26@mail.example,HV35175599624305,47521.13,2026-10-08\nC10004,Nora Costa,nora.costa99@mail.example,HV54460203369751,39404.77,2025-03-07\nC10005,Paula Thorsen,paula.thorsen89@mail.example,HV99102415643593,3035.94,2026-04-16"
     }
   ]
 }

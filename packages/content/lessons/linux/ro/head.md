@@ -1,48 +1,39 @@
-Unele fișiere sunt uriașe: sute sau mii de linii. Aruncarea tuturor cu `cat` îți
-inundă ecranul. Adesea vrei doar o privire rapidă la începutul unui fișier.
+Primele linii ale unui fișier mare îți spun ce este: numele coloanelor unui tabel,
+începutul unui log, titlul unui raport. Rareori îți trebuie mai mult ca să știi dacă e
+fișierul pe care îl vrei.
 
-Comanda **head** afișează doar primele linii ale unui fișier. În mod implicit,
-primele 10 linii:
+**head** afișează primele 10 linii ale unui fișier:
 
 ```bash
-head fisier_mare.log
+head prices.csv
+```
+
+`-n` și un număr aleg câte:
+
+```bash
+head -n 3 prices.csv
 ```
 
 ```text
-linia 1
-linia 2
-...
-linia 10
+product,price,stock
+apples,1.20,340
+bread,2.50,80
 ```
 
-### Alegerea câte linii: `-n`
+`-n 3` se poate scrie și `-3`. Cu mai multe fișiere, `head` afișează câteva linii din
+fiecare, sub numele fișierului.
 
-Opțiunea `-n` setează exact câte linii vrei:
-
-```bash
-head -n 3 fisier_mare.log
-```
-
-```text
-linia 1
-linia 2
-linia 3
-```
-
-### Când este util head
-
-- Verificarea rândului de antet al unui fișier de date
-- Vizualizarea modului în care _începe_ un fișier de log
-- Eșantionarea unui fișier fără a derula prin tot
-
-La fel ca `cat`, `head` doar citește. Nu schimbă nimic.
+Un fișier **CSV** este un tabel scris ca text: un rând pe linie, coloanele despărțite
+prin virgule și, de obicei, numele coloanelor pe prima linie. De aceea `head` e primul
+lucru pe care îl încerci pe unul.
 
 ---
 
-## Misiune: Verifică Pornirea
+## Misiune: Ce păstrează
 
-`sistem.log` ține tot ce s-a întâmplat de la ultima repornire, cele mai vechi întâi. Ingineria vrea să vadă primele cinci evenimente de pornire și nimic după ele.
+Stai acolo unde Halvenor își ține exporturile. Exportul de clienți are sute de linii:
+arată doar numele coloanelor lui și primii cinci clienți.
 
 **Rezultat așteptat**
 
-Vezi exact cinci linii, cele mai vechi din jurnal.
+Pe ecran sunt șase linii: linia cu numele coloanelor, apoi primii cinci clienți.

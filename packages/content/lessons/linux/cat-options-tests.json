@@ -1,20 +1,14 @@
 {
   "checks": [
     {
-      "kind": "files_equal",
-      "a": "team-a.txt",
-      "b": "roster/team-a.txt"
-    },
-    {
-      "kind": "files_equal",
-      "a": "team-b.txt",
-      "b": "roster/team-b.txt"
-    }
-  ],
-  "requires": [
-    {
-      "kind": "command",
-      "pattern": "^(?=.*\\bcat\\b)(?=.* -\\S*n)(?=.*team-a\\.txt)(?=.*team-b\\.txt)"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "cat",
+        "pattern": "^(?=.*\\s-\\S*n)(?=.*payments\\.conf)\\s*\\(?\\s*(\\S*/)?cat(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
+      },
+      "expected": "137\thx_transfer_key = HXK-4471-QMRT-0093",
+      "match": "contains"
     }
   ]
 }
