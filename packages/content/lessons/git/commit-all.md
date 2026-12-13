@@ -2,15 +2,15 @@
 Diego: You changed index.html and style.css for the footer links, right? Commit both together. And leave notes.txt alone, that's just your notes.
 ```
 
-When every change you made to the files Git already tracks belongs in the next
-commit, `git add` for each file is a lot of typing. **git commit -a** stages every
-change to tracked files and commits them, in one step:
+Sometimes every change you made belongs in the next commit. Typing `git add` for each
+file is then a lot of work. **git commit -a** does both steps at once: it stages every
+change to the files Git already tracks, and commits them. The `a` is for "all".
 
 ```bash
 git commit -a -m "Link the about and contact pages"
 ```
 
-The two flags join up as `-am`:
+Two short options can be joined into one: `-a -m` becomes `-am`.
 
 ```bash
 git commit -am "Link the about and contact pages"
@@ -49,10 +49,10 @@ git commit -am "Link the about and contact pages"
 
 Two things to keep in mind:
 
-- `-a` never adds a **new** file. Git doesn't track it yet, so a new file always needs
-  `git add` first. Here that is handy: your notes stay out.
-- `-a` takes **every** change to tracked files. Run `git status` first, so nothing goes
-  in by accident.
+- `-a` never takes a **new** file. Git doesn't track it yet, so a new file always needs
+  its own `git add` first. Here that is handy: your notes stay out;
+- `-a` takes **every** change to the files Git tracks, also the ones you forgot about.
+  Run `git status` first, so nothing goes in by accident.
 
 ---
 

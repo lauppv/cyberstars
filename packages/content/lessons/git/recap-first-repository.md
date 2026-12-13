@@ -4,7 +4,8 @@ Sofia: First the new lesson, "Add the loops lesson". Then the typo, "Fix a typo 
 Sofia: While you're in there: lessons/basics.md is really about variables, so it should be lessons/variables.md. And lessons/draft.md can go, it's an old draft. One commit each, please.
 ```
 
-Time to put the whole first part together. Here is what you have learned:
+That's the end of the first part. Well done! Here is everything you've learned, in one
+table:
 
 | Command                | What it does                                      |
 | ---------------------- | ------------------------------------------------- |
@@ -19,7 +20,14 @@ Time to put the whole first part together. Here is what you have learned:
 | `git mv <old> <new>`   | renames a file and stages the rename              |
 | `git rm <file>`        | deletes a file and stages the deletion            |
 
-The rhythm is always the same: look, choose, look again, commit.
+In the table, a word in `<...>` is a place for you to fill in: `<file>` means the name
+of a file, like `git add index.html`.
+
+Every day you'll use these commands in the same rhythm: **look** (`git status`,
+`git diff`), **choose** (`git add`), **look again** (`git diff --staged`), and
+**commit**.
+
+Before you start Sofia's work, guess what the first commit will hold:
 
 ```guess
 {

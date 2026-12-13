@@ -2,11 +2,11 @@
 Maya: One more thing before your next commit. Last month someone wrote "stuff" and "fix" as messages and nobody could tell what changed. Please keep ours readable.
 ```
 
-A commit message is a note to your team, and to yourself in six months. `git log
---oneline` shows only its first line, the **subject**, so the subject has to say what
-the commit does on its own.
+A commit message is a note to your team, and to yourself in six months, when you won't
+remember why you changed something. `git log --oneline` shows only its first line,
+called the **subject**. So the subject has to say what the commit does, on its own.
 
-Teams almost everywhere follow the same few rules for it:
+Teams all over the world follow the same few rules for it:
 
 | Rule                                  | Good                            | Not like this                                                              |
 | ------------------------------------- | ------------------------------- | -------------------------------------------------------------------------- |
@@ -16,12 +16,14 @@ Teams almost everywhere follow the same few rules for it:
 | no full stop at the end               | `Make the title bigger`         | `Make the title bigger.`                                                   |
 | one change, one commit                | two commits, one per change     | `Fix footer and add margaret`                                              |
 
-"As an order" means the way you would finish the sentence _If applied, this commit
-will..._: _...Add the about page_. So `Add`, `Fix`, `Remove`, `Make`, not `Added` or
-`Adding`.
+"As an order" sounds strange at first. Here is a trick: the subject should finish the
+sentence _If applied, this commit will..._. "If applied, this commit will _Add the about
+page_" works. "If applied, this commit will _Added the about page_" doesn't. So write
+`Add`, `Fix`, `Remove`, `Make`, never `Added` or `Adding`.
 
-When you need to explain more, leave an empty line after the subject and write as
-much as you like. `git commit -m` takes a second `-m` for that:
+Sometimes one line is not enough to explain why you made a change. Then leave an empty
+line after the subject and write as much as you need. This longer part is called the
+**body**. With `git commit -m`, a second `-m` gives the body:
 
 ```bash
 git commit -m "Sort the leaderboard by score" -m "Players were listed in sign-up order."

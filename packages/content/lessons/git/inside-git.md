@@ -1,10 +1,10 @@
 ```message
-Lukas: Before you commit anything, have a look inside the .git folder. Once you know where Git keeps things, the rest of the course makes a lot more sense.
+Lukas: You've made your first commits. Want to see where Git keeps them? Have a look inside the .git folder. Once you know that, the rest of the course makes a lot more sense.
 ```
 
-`git init` made a hidden folder, `.git`. That folder **is** the repository: every
-commit, every branch and the whole history live inside it. The files around it are
-only the version you are working on.
+In the `git init` lesson, Git made a hidden folder called `.git`. That folder **is** the
+repository: every commit and the whole history live inside it. The files around it are
+only the version you are working on right now. Let's open it:
 
 ```bash
 ls .git
@@ -14,17 +14,18 @@ ls .git
 HEAD  config  description  hooks  index  info  logs  objects  refs
 ```
 
-The parts that matter most:
+You don't need to know every name. These are the ones that matter:
 
-| In `.git`     | What it holds                                                  |
-| ------------- | -------------------------------------------------------------- |
-| `objects/`    | every version of every file, and every commit, compressed      |
-| `refs/heads/` | one small file per branch, holding the id of its newest commit |
-| `HEAD`        | which branch you are on                                        |
-| `index`       | the staging area, what goes into the next commit               |
-| `config`      | this repository's settings                                     |
+| In `.git`     | What it holds                                         |
+| ------------- | ----------------------------------------------------- |
+| `objects/`    | every commit, and every version of every file, packed |
+| `refs/heads/` | one small file for each branch, like `main`           |
+| `HEAD`        | where you are now                                     |
+| `index`       | the staging area, the box for the next commit         |
+| `config`      | this repository's settings                            |
 
-A branch is only a file with an id in it. Look:
+Now let's follow the trail, like a detective. First question: where are you? Ask
+`HEAD`. (`cat` prints a file, as in the Linux course.)
 
 ```bash
 cat .git/HEAD
@@ -34,7 +35,8 @@ cat .git/HEAD
 ref: refs/heads/main
 ```
 
-HEAD says "you are on `main`". And `main` is a file too:
+It means: "you are on `main`, go and look in the file `refs/heads/main`". So let's look
+there:
 
 ```bash
 cat .git/refs/heads/main
@@ -44,10 +46,14 @@ cat .git/refs/heads/main
 5314f7f20ee366191908174abcd59d3c08dd8ae0
 ```
 
-That long id is the newest commit of `main`. The short ids you see in `git log
---oneline` are its first seven characters.
+Just one line: a full commit id. That is all a branch like `main` is: a small file that
+holds the id of its newest commit. When you make a commit, Git writes the new id into
+this file, and that is how the `main` label in the panel moves up. And the short id in
+the panel is the first seven characters of this one.
 
-Git can show you what is in a commit object too:
+Last question: what is inside that commit? `git cat-file -p` prints what Git keeps in
+one of its objects. It is like `cat`, but for Git's own files, and `-p` asks it to print
+it nicely:
 
 ```bash
 git cat-file -p HEAD
@@ -62,10 +68,21 @@ committer Diego Herrera <diego@example.com> 1772799000 +0000
 Add a footer
 ```
 
-A commit points at a **tree** (the folder as it was), at its **parent** (the commit
-before it), and has an author and a message. That chain of parents is the history.
+Line by line:
 
-Never edit the files in `.git` by hand: Git's commands do it for you, safely.
+- `tree` is the id of the folder as it was in this commit: the list of its files and
+  their versions;
+- `parent` is the id of the commit before this one. You met parents in the
+  `git commit` lesson: each commit points back to the one before it, and that chain is
+  the history;
+- `author` is who wrote the change, and `committer` who made the commit. Usually it is
+  the same person. The long number is the date, written as the number of seconds since
+  1 January 1970: computers like to count time this way;
+- after the empty line comes the message.
+
+So now you've seen it: a commit is a short text, a branch is a file with an id in it,
+and HEAD is a file that says where you are. Still, never edit these files by hand.
+Git's commands do it for you, safely.
 
 ---
 

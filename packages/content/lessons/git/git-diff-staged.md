@@ -2,29 +2,33 @@
 Diego: I staged a link to the about page in index.html. Can you check it and commit it? Leave the style alone, Camille is still on it.
 ```
 
-`git diff` shows what changed but is not staged. Once a change is staged, it leaves
-`git diff`. To see what the next commit will hold, ask for the staged changes:
+In the last lesson you saw that once a change is staged, it leaves `git diff`. So how
+do you check what is in the box before you close it? You ask for the staged changes:
 
 ```bash
 git diff --staged
 ```
 
-`--cached` means the same as `--staged`. Both compare the staging area with the last
-commit, so you see exactly what `git commit` is going to save.
+It shows the changes the same way `git diff` does, with the same `-` and `+` lines, but
+only for what is staged: exactly what the next `git commit` will save. `--cached` means
+the same as `--staged`. ("Cache" is another old name for the staging area. Git has had
+a few.)
 
 | Command             | Shows                                     |
 | ------------------- | ----------------------------------------- |
 | `git diff`          | changes in the folder, not staged         |
 | `git diff --staged` | changes staged, ready for the next commit |
 
-Looking before you commit takes a second and catches a lot: a line you forgot to
-remove, a test you did not mean to keep, a file staged by mistake.
+Looking before you commit takes a few seconds and catches a lot: a line you forgot to
+remove, a test you didn't mean to keep, a file that went in by mistake.
 
-### Commit only what is staged
+### Only what is staged
 
-`git commit -m` takes only the staging area, so a change you did not stage stays in
-the folder, out of the commit. (`git commit -a` would stage every changed file
-first. That is the one to avoid here.)
+`git commit -m` takes only what is staged. A change you didn't stage stays in your
+folder, out of the commit. That is exactly what you need here: Diego's link goes in,
+Camille's style stays out. (There is also `git commit -a`, which first stages every
+changed file. It would take Camille's work too, so don't use it here. You'll meet it in
+the next lesson.)
 
 ---
 

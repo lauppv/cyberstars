@@ -2,25 +2,28 @@
 Oliver: The leaderboard comes from the database now, so leaderboard.txt is dead. Please delete it from the repository, in a commit of its own.
 ```
 
-Deleting a file you track is a change like any other: it has to be committed, or the
-file stays in the repository. **git rm** deletes the file and stages the deletion in
-one step:
+Deleting a file that Git tracks is a change like any other: it has to go into a commit.
+If it doesn't, the file is gone from your folder but still in the project for everyone
+else. **git rm** deletes the file and stages the deletion, in one step. "rm" is short
+for remove.
 
 ```bash
 git rm old-page.html
 git commit -m "Remove the old page"
 ```
 
-If you delete it another way (`rm`, a file manager), `git status` shows it as
-`deleted:` but not staged. `git add old-page.html` (yes, `add`, for a file that is
-gone) or `git rm old-page.html` stages the deletion then.
+If you delete the file another way, with `rm` or in a file manager, `git status` shows
+it as `deleted:`, but not staged. In the panel it is a `D` under Changed. You can still
+stage the deletion, with `git rm old-page.html` or with `git add old-page.html`. Yes,
+`add`, for a file that is gone: you are putting the change "this file was deleted" in
+the box.
 
-The file is gone from the folder and from the next commits, never from the history:
-`git show` on an older commit still has it, and you could bring it back, as a later
-part shows.
+Is the file gone from the history too? No. It disappears from your folder and from the
+commits that come after. The older commits still have it: `git show` on one of them
+still finds it, and a later part shows how to bring it back. Git doesn't forget.
 
-`git rm --cached` is a different tool: it stops tracking a file but keeps it in the
-folder. It comes later too.
+`git rm --cached` is something else: it stops tracking a file but keeps it in your
+folder. It comes later in the course.
 
 ---
 
