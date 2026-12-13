@@ -1341,6 +1341,7 @@
     "projectTierDesc": "Complete {{count}} {{language}} projects",
     "partDesc": "Complete every lesson of {{part}}",
     "complete": "Station Complete",
+    "courseComplete": "{{course}} Complete",
     "completeDesc": "Complete every part of {{course}}",
     "bronze": "Bronze",
     "silver": "Silver",

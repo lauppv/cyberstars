@@ -33,6 +33,9 @@ describe('badgeLabel', () => {
     expect(badgeLabel(t, { kind: 'complete', key: 'web-dev', level: 6 }, 'Web')).toBe(
       'gamification.complete',
     );
+    expect(badgeLabel(t, { kind: 'complete', key: 'linux', level: 6 }, 'Linux')).toBe(
+      `gamification.courseComplete ${JSON.stringify({ course: 'Linux' })}`,
+    );
   });
 });
 
