@@ -300,6 +300,24 @@ git push -q origin main`,
     expect(result.output.trim().endsWith('0')).toBe(true);
   });
 
+  itDocker('starts each command in the setup’s folder, with the setup’s author', async () => {
+    mockExistsSync.mockReturnValue(true);
+    mockReadFileSync.mockReturnValue(
+      JSON.stringify({
+        ...repoSetup,
+        commands: [
+          'git init -q',
+          'cd /tmp && export GIT_AUTHOR_NAME=Maria',
+          'pwd > where.txt && git add where.txt && git commit -qm where',
+        ],
+      }),
+    );
+    const { sessionId } = await createSession('linux', 'test', 'user:1');
+    sessionsToClean.push(sessionId);
+    const result = await execCommand(sessionId, 'cat where.txt; git log --format=%an', 'user:1');
+    expect(result.output).toBe('/home/student/app\nCyberStars');
+  });
+
   itDocker('lets the student make a repository in the home folder', async () => {
     mockExistsSync.mockReturnValue(false);
     const { sessionId } = await createSession('linux', 'test', 'user:1');
