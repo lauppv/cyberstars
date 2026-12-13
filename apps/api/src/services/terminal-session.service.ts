@@ -23,7 +23,11 @@ import { dockerExec, killLeftovers, SANDBOX_KEEPALIVE } from '@cyberstars-framew
 import { sandbox, SANDBOX_LABEL } from './sandbox.js';
 import { readGitState } from './git-state.js';
 import { listFiles, readFile, writeFile } from './terminal-files.js';
-import * as projectsRepo from '../repositories/projects.repository.js';
+
+// Loaded only when a signed-in student's project keeps its files: the
+// repository brings the database's settings with it, and check:tests starts
+// lesson sessions without them
+const projectsRepo = () => import('../repositories/projects.repository.js');
 
 const IMAGE = 'cyberstars-linux-sandbox';
 const IDLE_TTL = 15 * 60 * 1000;
@@ -224,15 +228,16 @@ export async function createProjectSession(
   if (keeper) {
     // From now on this session keeps the files, and a save of an older one
     // still on its way lands before they are read or deleted
+    const repo = await projectsRepo();
     const key = keptKey(keeper.userId, slug, shownIn);
     claim = {};
     keepers.set(key, claim);
     try {
       await saving.get(key);
-      if (keeper.fresh) await projectsRepo.deleteTerminal(keeper.userId, slug, shownIn);
+      if (keeper.fresh) await repo.deleteTerminal(keeper.userId, slug, shownIn);
       // A failed read stops here: a session started from the project's own
       // files would write over the kept ones with its first command
-      else kept = await projectsRepo.findTerminal(keeper.userId, slug, shownIn);
+      else kept = await repo.findTerminal(keeper.userId, slug, shownIn);
     } catch (err) {
       if (keepers.get(key) === claim) keepers.delete(key);
       throw err;
@@ -759,11 +764,12 @@ function keptHistory(history: string[]): string[] {
 async function keepFiles(session: Session, packed: Packed): Promise<NotKept | undefined> {
   if (!packed || session.keeperId === undefined || !session.project) return undefined;
   if ('notKept' in packed) return packed.notKept;
+  const repo = await projectsRepo();
   // A newer session may have started while the files were packed
   const key = keptKey(session.keeperId, session.project, langOf(session));
   if (keepers.get(key) !== session.keepClaim) return 'elsewhere';
   try {
-    const save = projectsRepo.saveTerminal(session.keeperId, session.project, langOf(session), {
+    const save = repo.saveTerminal(session.keeperId, session.project, langOf(session), {
       files: packed.files,
       cwd: session.cwd,
       history: keptHistory(session.history),
