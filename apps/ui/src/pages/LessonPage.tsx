@@ -55,9 +55,7 @@ import { Segmented } from '../components/ui/Segmented';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner';
 import { ResizeHandle } from '../components/ui/ResizeHandle';
 import { useResizeSplit } from '../hooks/useResizeSplit';
-import { useDevMode } from '../hooks/useDevMode';
-import { useDevModeHint } from '../hooks/useDevModeHint';
-import { DevModeHint } from '../components/web/DevModeHint';
+import { devTutorRoom, useDevMode } from '../hooks/useDevMode';
 import { useSubmissions } from '../hooks/useSubmissions';
 import { setRunWait, withRunWait } from '../hooks/useRunWait';
 import type { LessonMeta, RunLesson } from '@cyberstars/shared/lesson';
@@ -230,19 +228,14 @@ export function LessonPage() {
     max: 80,
     containerRef: workspaceRef,
   });
-  // Dev mode has splits of its own, kept on the device: the statement narrow
-  // on the left, the output low under the code
-  const devModeChoice = useDevMode();
-  // Only a lesson with an editor has the button, so only there can it be left
-  const devMode = devModeChoice.on && !isTerminal;
-  // A web lesson recommends dev mode once a session, until the student says
-  // not to again
-  const devModeHint = useDevModeHint();
+  // Dev mode, the layout of every wide window, has splits of its own, kept on
+  // the device: the statement narrow on the left, the output low under the
+  // code. Linux lessons keep the plain layout
+  const devMode = useDevMode() && !isTerminal;
   // Dev mode's window holds the whole screen, so its sidebar floats over the
   // lesson: opened to go somewhere else, not to keep beside the code
   const sidebar = useSidebar();
   useFloatingSidebar(devMode);
-  const devModeHintShown = isWeb && devModeChoice.available && !devMode && devModeHint.open;
   const devHSplit = useResizeSplit({
     axis: 'x',
     initial: 25,
@@ -935,27 +928,6 @@ export function LessonPage() {
           <LayoutPanelLeft size={14} aria-hidden="true" />
         </button>
       )}
-      {devModeChoice.available && (
-        <div className="relative">
-          <button
-            type="button"
-            data-track="dev-mode"
-            onClick={() => {
-              setMenuOpen(false);
-              if (devModeHintShown) devModeHint.close();
-              devModeChoice.toggle();
-            }}
-            aria-pressed={devMode}
-            // One look on and off: only its words tell which it is
-            className="flex h-8 px-3 items-center rounded-[var(--radius-sm)] text-[12px] font-semibold transition cursor-pointer border border-[var(--border)] bg-[var(--surface)] text-[var(--accent)] hover:border-[var(--accent)]"
-          >
-            {t(devMode ? 'lesson.devModeOn' : 'lesson.devModeOff')}
-          </button>
-          {devModeHintShown && (
-            <DevModeHint onClose={devModeHint.close} onCloseForGood={devModeHint.closeForGood} />
-          )}
-        </div>
-      )}
       <div className="relative" ref={menuRef}>
         <button
           onClick={() => setMenuOpen((v) => !v)}
@@ -1086,17 +1058,9 @@ export function LessonPage() {
     </div>
   );
 
-  // Dev mode's window leaves the tutor's panel its room on the right, as the
-  // shell does with the sidebar closed; its history goes beside it from lg up
-  const devTutorRoom = tutor?.open
-    ? tutor.historyOpen
-      ? 'right-[400px] lg:right-[640px]'
-      : 'right-[400px]'
-    : 'right-0';
-
   return (
     <div
-      className={`${devMode ? `fixed inset-y-0 left-0 ${devTutorRoom} z-[60] @container bg-[var(--page-bg)]` : 'h-screen bg-transparent'} flex flex-col text-[var(--text)] overflow-hidden`}
+      className={`${devMode ? `fixed inset-y-0 left-0 ${devTutorRoom(tutor)} z-[60] @container bg-[var(--page-bg)]` : 'h-screen bg-transparent'} flex flex-col text-[var(--text)] overflow-hidden`}
     >
       {/* A new account held on the tour lesson gets no way off it: no topbar
           here and no sidebar in the shell */}
