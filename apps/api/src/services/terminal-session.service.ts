@@ -102,6 +102,9 @@ interface SessionLesson {
 
 const sessions = new Map<string, Session>();
 const executing = new Set<string>();
+// The tutor's file reads still running, per session: the judge waits for them
+// before its probes, since it must have the session to itself
+const tutorReads = new Map<string, Set<Promise<unknown>>>();
 
 // A student's project is kept by its newest session alone: one open in two
 // tabs, or the one Reset closed, would otherwise write its older files over
@@ -846,8 +849,9 @@ export interface TutorTerminalView {
 // nothing, like one that is gone. The file is read only while nothing else
 // holds the session, and the read doesn't hold it: a command the student
 // types meanwhile runs as usual, and if its cleanup stops the read, the tutor
-// answers without the file. On a busy server the read waits a moment for a
-// slot, not in the line with runs, and the tutor answers without the file.
+// answers without the file. The check judges only after the read ends. On a
+// busy server the read waits a moment for a slot, not in the line with runs,
+// and the tutor answers without the file.
 const TUTOR_FILE_SLOT_WAIT_MS = 2_000;
 
 export async function tutorTerminalView(
@@ -872,13 +876,23 @@ export async function tutorTerminalView(
       signal: AbortSignal.timeout(TUTOR_FILE_SLOT_WAIT_MS),
     });
     try {
-      const read = await readFile(session.containerId, filePath);
-      if (read.kind === 'text') view.file = { path: filePath, content: read.content };
+      // The session may have been taken while the read waited for its slot
+      if (executing.has(sessionId)) return view;
+      const read = readFile(session.containerId, filePath);
+      const reads = tutorReads.get(sessionId) ?? new Set();
+      tutorReads.set(sessionId, reads.add(read));
+      try {
+        const file = await read;
+        if (file.kind === 'text') view.file = { path: filePath, content: file.content };
+      } finally {
+        reads.delete(read);
+        if (reads.size === 0 && tutorReads.get(sessionId) === reads) tutorReads.delete(sessionId);
+      }
     } finally {
       releaseSlot();
     }
   } catch {
-    /* a busy server: the tutor answers without the file */
+    /* a busy server, or the read failed: the tutor answers without the file */
   }
   return view;
 }
@@ -1013,6 +1027,7 @@ export async function judgeSession<T>(
   executing.add(sessionId);
   try {
     session.lastActivity = Date.now();
+    await Promise.allSettled(tutorReads.get(sessionId) ?? []);
     try {
       await killLeftoversBut(session.containerId, session.keep);
     } catch {

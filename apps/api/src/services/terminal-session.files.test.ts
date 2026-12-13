@@ -52,6 +52,7 @@ const {
   readSessionFile,
   saveSessionFile,
   tutorTerminalView,
+  judgeSession,
   destroyAllSessions,
 } = await import('./terminal-session.service.js');
 const { sandbox } = await import('./sandbox.js');
@@ -335,4 +336,29 @@ describe('what the tutor gets of a lesson’s session (#734)', () => {
     }
   });
 
+  it('doesn’t read once a command took the session while the read waited for its slot', async () => {
+    const { sessionId } = await createSession('git', 'test', 'user:1');
+    const held = await takeAllSlots();
+    const view = tutorTerminalView(sessionId, 'user:1', GIT, 'a.txt');
+    const running = execCommand(sessionId, 'ls', 'user:1');
+    held.forEach((release) => release());
+    expect(await view).toEqual({ repo: REPO });
+    expect(files.readFile).not.toHaveBeenCalled();
+    await running;
+  });
+
+  it('lets the check judge only after the tutor’s read ends', async () => {
+    const { sessionId } = await createSession('git', 'test', 'user:1');
+    let read: (v: unknown) => void = () => {};
+    files.readFile.mockImplementationOnce(() => new Promise((resolve) => (read = resolve)));
+    const view = tutorTerminalView(sessionId, 'user:1', GIT, 'a.txt');
+    await vi.waitFor(() => expect(files.readFile).toHaveBeenCalled());
+    const judge = vi.fn(async () => 'passed');
+    const judged = judgeSession(sessionId, 'user:1', judge);
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(judge).not.toHaveBeenCalled();
+    read({ kind: 'text', content: 'x', version: '1:1' });
+    expect(await judged).toBe('passed');
+    expect(await view).toMatchObject({ file: { path: 'a.txt', content: 'x' } });
+  });
 });
