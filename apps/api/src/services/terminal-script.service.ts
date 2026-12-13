@@ -46,13 +46,15 @@ const WRITE_CASE = [
 // folder; `timeout` kills it, and its stderr goes nowhere, so anything on the
 // exec's own stderr is docker's. Its stdout goes to a file beside the folder,
 // read once it ended: a job it left running holds that file, not the exec's
-// stdout, which docker would wait on. One byte past the limit is read, so a
-// run past it shows
+// stdout, which docker would wait on. The exec prints the file's size on a
+// line first, then the file only when it is within the limit
 const RUN_CASE = [
   'o="$PWD.out"',
   'timeout -s KILL "$0" bash "$@" > "$o" 2>/dev/null',
   's=$?',
-  `head -c ${OUTPUT_MAX + 1} -- "$o"`,
+  'n=$(wc -c < "$o") || exit 1',
+  'echo "$n"',
+  `[ "$n" -gt ${OUTPUT_MAX} ] || cat -- "$o" || exit 1`,
   'exit $s',
 ].join('\n');
 
@@ -156,15 +158,21 @@ async function writeAndRun(
       ],
       ms + 2_000,
       scriptCase.stdin ?? '',
-      OUTPUT_MAX,
+      OUTPUT_MAX + 64,
     );
   } catch {
-    // Out of time or past the output limit: the case gets no answer
-    return null;
+    // `timeout` ends the script in time and the output is read only within
+    // its limit, so this is docker failing to start, or too slow
+    throw failed();
   }
   // The script's own stderr goes nowhere, so this is docker failing
   if (answer.stderr.trim()) throw failed();
-  // Killed: `timeout` stopped it at the limit (or it sent itself a KILL)
+  // Killed: `timeout` stopped it at the limit, or the script sent a KILL to
+  // itself or to everything of the student's, the exec's own shell too
   if (answer.status === KILLED) return null;
-  return { stdout: answer.stdout, status: answer.status };
+  const newline = answer.stdout.indexOf('\n');
+  const size = Number(answer.stdout.slice(0, newline));
+  if (newline < 0 || !Number.isInteger(size)) throw failed();
+  if (size > OUTPUT_MAX) return null;
+  return { stdout: answer.stdout.slice(newline + 1), status: answer.status };
 }

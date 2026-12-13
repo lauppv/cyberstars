@@ -145,6 +145,16 @@ describe('a script check’s cases, in a real sandbox', () => {
   );
 
   itDocker(
+    'gives no answer, not an error, for a script that kills everything of the student’s',
+    async () => {
+      const id = await sessionWith('echo hi; kill -9 -1');
+      expect(await run(id, [{ name: 'all', expected: '' }])).toEqual([null]);
+      expect(await caseFolders(id)).toBe('0');
+    },
+    20_000,
+  );
+
+  itDocker(
     'starts no case once the check’s time is spent',
     async () => {
       const id = await sessionWith('while :; do :; done');
