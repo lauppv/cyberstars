@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git log -2 --format=%an profile-page",
+      "expected": "You\nDiego Herrera",
+      "label": "profile-page de pe server are commit-ul tău peste cel al lui Diego"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git cat-file -p profile-page:profile.html | grep -c '<p>Your progress, your badges.</p>'",
+      "expected": "1",
+      "label": "Adaugă rândul în profile.html"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --abbrev-ref profile-page@{upstream}",
+      "expected": "origin/profile-page",
+      "label": "profile-page al tău urmărește origin/profile-page"
+    }
+  ]
+}

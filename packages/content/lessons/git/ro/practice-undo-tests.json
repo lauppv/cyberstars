@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%s",
+      "expected": "Revert \"Change the leaderboard format\"",
+      "label": "Cel mai nou commit îl anulează pe al lui Oliver"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p HEAD:leaderboard.txt | grep -c grace",
+      "expected": "1",
+      "label": "grace e din nou în clasament"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log --format=%H -- secrets.txt | wc -l",
+      "expected": "0",
+      "label": "secrets.txt n-a ajuns niciodată într-un commit"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars ls-files secrets.txt | wc -l",
+      "expected": "0",
+      "label": "secrets.txt nu e în staging"
+    },
+    {
+      "kind": "file_exists",
+      "path": "cyberstars/secrets.txt",
+      "label": "secrets.txt e tot în folderul tău"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --name-only HEAD -- README.md | wc -l",
+      "expected": "0",
+      "label": "README.md e ca în ultimul commit"
+    }
+  ]
+}

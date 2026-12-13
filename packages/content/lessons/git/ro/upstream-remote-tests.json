@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars remote get-url upstream",
+      "expected": "/home/student/server/cyberstars.git",
+      "label": "upstream arată spre repository-ul echipei"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars remote get-url origin",
+      "expected": "/home/student/server/you/cyberstars.git",
+      "label": "origin e tot fork-ul tău"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars rev-parse main; git -C server/cyberstars.git rev-parse main) | sort -u | wc -l",
+      "expected": "1",
+      "label": "main-ul tău e la fel cu cel al echipei"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C server/you/cyberstars.git rev-parse main; git -C server/cyberstars.git rev-parse main) | sort -u | wc -l",
+      "expected": "1",
+      "label": "main de pe fork-ul tău e la fel cu cel al echipei"
+    }
+  ]
+}

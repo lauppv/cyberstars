@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log --format=%s main..quiz",
+      "expected": "Link the quiz\nAdd the quiz script\nAdd the quiz page",
+      "label": "quiz are cele trei commit-uri ale lui, în ordine"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p quiz~2:quiz/index.html | grep -c '<h1>Daily Quiz</h1>'",
+      "expected": "1",
+      "label": "Pagina e reparată în Add the quiz page"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --name-only HEAD | wc -l",
+      "expected": "0",
+      "label": "Nu a rămas nimic fără commit"
+    },
+    {
+      "kind": "path_absent",
+      "path": "cyberstars/.git/rebase-merge",
+      "label": "Nu e niciun rebase în desfășurare"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git commit --fixup",
+      "pattern": "\\bgit\\s+commit\\b.*\\s--fixup"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log --format=%s main..quiz",
+      "expected": "Link the quiz\nAdd the quiz script\nAdd the quiz page",
+      "label": "quiz are cele trei commit-uri ale lui, în ordine"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p quiz~2:quiz/index.html | grep -c '<h1>Daily Quiz</h1>'",
+      "expected": "1",
+      "label": "Add the quiz page are Daily Quiz"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p quiz~1:quiz/quiz.js | grep -c console.log",
+      "expected": "0",
+      "label": "Add the quiz script nu are console.log"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --name-only HEAD | wc -l",
+      "expected": "0",
+      "label": "Nu a rămas nimic fără commit"
+    },
+    {
+      "kind": "path_absent",
+      "path": "cyberstars/.git/rebase-merge",
+      "label": "Nu e niciun rebase în desfășurare"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git cat-file -p quiz~2:quiz/index.html | grep -c Daliy",
+      "expected": "1",
+      "label": "Încă nu ai dat push"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git commit --fixup",
+      "pattern": "\\bgit\\s+commit\\b.*\\s--fixup"
+    }
+  ]
+}

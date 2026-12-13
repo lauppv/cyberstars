@@ -1,0 +1,16 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short main",
+      "expected": "2e8340b",
+      "label": "main-ul tău e pe cel mai nou commit de pe server"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-list --merges --count main",
+      "expected": "0",
+      "label": "Nu a fost nevoie de niciun commit de merge"
+    }
+  ]
+}

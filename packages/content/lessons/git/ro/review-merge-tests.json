@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git log -1 --format=%s main",
+      "expected": "Merge the daily quiz",
+      "label": "main de pe server se termină cu merge-ul tău"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git log -1 --format=%s main^1",
+      "expected": "Style the footer",
+      "label": "E făcut pe cel mai nou commit al Camillei"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git log -1 --format=%s main^2",
+      "expected": "Link the quiz",
+      "label": "și îți unește quiz-ul"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars for-each-ref --format='%(refname:short)' refs/heads/quiz",
+      "expected": "",
+      "label": "quiz nu mai e pe calculatorul tău"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git for-each-ref --format='%(refname:short)' refs/heads/quiz",
+      "expected": "",
+      "label": "quiz nu mai e pe server"
+    }
+  ],
+  "forbids": [
+    {
+      "kind": "command",
+      "name": "git branch -D",
+      "pattern": "\\bgit\\s+branch\\b.*\\s-D\\b"
+    }
+  ]
+}

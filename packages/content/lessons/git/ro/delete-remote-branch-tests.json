@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars rev-parse main; git -C server/cyberstars.git rev-parse main) | sort -u | wc -l",
+      "expected": "1",
+      "label": "main-ul tău e la fel cu cel de pe server"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars for-each-ref --format='%(refname:short)' refs/heads/search",
+      "expected": "",
+      "label": "search nu mai e pe calculatorul tău"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git for-each-ref --format='%(refname:short)' refs/heads/search",
+      "expected": "",
+      "label": "search nu mai e pe server"
+    }
+  ],
+  "forbids": [
+    {
+      "kind": "command",
+      "name": "git branch -D",
+      "pattern": "\\bgit\\s+branch\\b.*\\s-D\\b"
+    }
+  ]
+}

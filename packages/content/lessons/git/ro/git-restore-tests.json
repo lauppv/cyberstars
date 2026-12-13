@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "grep -c ff00ff cyberstars/style.css",
+      "expected": "0",
+      "label": "Nu mai e nimic roz în style.css"
+    },
+    {
+      "kind": "file_contains",
+      "path": "cyberstars/style.css",
+      "text": "background: #0b0f16;",
+      "label": "style.css e cum era în ultimul commit"
+    },
+    {
+      "kind": "file_contains",
+      "path": "cyberstars/index.html",
+      "text": "<a href=\"about.html\">",
+      "label": "Linkul tău e tot în index.html"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git restore",
+      "pattern": "\\bgit\\s+(restore|checkout)\\b"
+    }
+  ]
+}

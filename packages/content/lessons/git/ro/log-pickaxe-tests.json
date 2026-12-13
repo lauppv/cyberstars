@@ -1,0 +1,15 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "git log -S",
+        "pattern": "\\bgit\\s+log\\b.*\\s(-S|-G)"
+      },
+      "expected": "Author: Lukas Weber <lukas@example.com>\nDate:   Tue Mar 17 11:15:00 2026 +0000",
+      "match": "contains",
+      "label": "git log a găsit commit-ul care l-a adăugat, cu autorul și data lui"
+    }
+  ]
+}

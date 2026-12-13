@@ -1,0 +1,32 @@
+{
+  "checks": [
+    {
+      "kind": "path_absent",
+      "path": "cyberstars/build",
+      "label": "build/ a dispărut"
+    },
+    {
+      "kind": "path_absent",
+      "path": "cyberstars/debug.log",
+      "label": "debug.log a dispărut"
+    },
+    {
+      "kind": "path_absent",
+      "path": "cyberstars/tmp.txt",
+      "label": "tmp.txt a dispărut"
+    },
+    {
+      "kind": "file_contains",
+      "path": "cyberstars/style.css",
+      "text": "footer {",
+      "label": "Stilul tău pentru footer e tot în style.css"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git clean",
+      "pattern": "\\bgit\\s+clean\\b"
+    }
+  ]
+}

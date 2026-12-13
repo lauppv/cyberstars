@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -4 --format=%s",
+      "expected": "Remove the old draft\nRename the basics lesson\nFix a typo in the print lesson\nAdd the loops lesson",
+      "label": "Cele mai noi patru commit-uri au mesajele cerute de Sofia, în ordinea ei"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -4 --format=%an",
+      "expected": "You\nYou\nYou\nYou",
+      "label": "Le-ai făcut pe toate patru"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD~3",
+      "expected": "lessons/loops.md",
+      "label": "Primul conține doar lecția nouă"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD~2",
+      "expected": "lessons/print.md",
+      "label": "Al doilea conține doar reparația greșelii de scriere"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-status --find-renames -r HEAD~1",
+      "expected": "R100\tlessons/basics.md\tlessons/variables.md",
+      "label": "Al treilea doar redenumește basics.md în variables.md"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-status -r HEAD",
+      "expected": "D\tlessons/draft.md",
+      "label": "Al patrulea doar șterge draft.md"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --name-only HEAD",
+      "expected": "",
+      "label": "Nu a rămas nimic fără commit"
+    }
+  ]
+}

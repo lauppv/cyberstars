@@ -1,0 +1,15 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "git diff",
+        "pattern": "\\bgit\\s+diff\\b"
+      },
+      "expected": "-  background: #0b0f16;\n+  background: #10151f;\n-  font-size: 48px;\n+  font-size: 56px;",
+      "match": "contains",
+      "label": "git diff a arătat cele două schimbări ale Camillei din style.css"
+    }
+  ]
+}

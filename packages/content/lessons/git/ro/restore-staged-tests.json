@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --cached --name-only HEAD",
+      "expected": "index.html",
+      "label": "Doar index.html e în staging"
+    },
+    {
+      "kind": "file_exists",
+      "path": "cyberstars/notes.txt",
+      "label": "notes.txt e tot în folder"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-list --count HEAD",
+      "expected": "6",
+      "label": "Nu s-a făcut niciun commit"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git restore --staged",
+      "pattern": "\\bgit\\s+(restore\\b.*--staged|reset)\\b"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short dark-mode",
+      "expected": "5314f7f",
+      "label": "dark-mode e pe commit-ul pe care erai"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars symbolic-ref --short HEAD",
+      "expected": "main",
+      "label": "Ești tot pe main"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git branch",
+      "pattern": "\\bgit\\s+branch\\s+\\S"
+    }
+  ]
+}

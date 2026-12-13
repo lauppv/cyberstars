@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "git show",
+        "pattern": "\\bgit\\s+(show|log)\\b"
+      },
+      "expected": "Author: Sofia Rossi <sofia@example.com>\nFix a typo in the loops lesson",
+      "match": "contains",
+      "label": "Ai deschis commit-ul care e cu patru înaintea celui mai nou"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "a name counted from HEAD",
+      "pattern": "\\b(HEAD|main)(~4|\\^\\^\\^\\^)"
+    }
+  ]
+}

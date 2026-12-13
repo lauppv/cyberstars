@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short main",
+      "expected": "42dc52c",
+      "label": "main-ul tău are planul Mayei"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars symbolic-ref --short HEAD",
+      "expected": "streak",
+      "label": "Ești pe streak"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short streak",
+      "expected": "42dc52c",
+      "label": "streak pornește din cel mai nou main"
+    }
+  ]
+}

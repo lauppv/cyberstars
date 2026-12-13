@@ -1,0 +1,26 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "cat",
+        "pattern": "\\bcat\\b.*\\.git/HEAD\\b"
+      },
+      "expected": "ref: refs/heads/main",
+      "match": "contains",
+      "label": "Ai citit pe ce branch e HEAD"
+    },
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "cat",
+        "pattern": "\\bcat\\b.*\\.git/refs/heads/main\\b"
+      },
+      "expected": "5314f7f20ee366191908174abcd59d3c08dd8ae0",
+      "match": "contains",
+      "label": "Ai citit id-ul celui mai nou commit de pe branch"
+    }
+  ]
+}

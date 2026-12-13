@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%an",
+      "expected": "You",
+      "label": "Ai făcut un commit nou"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
+      "expected": "index.html",
+      "label": "Schimbă index.html și nimic altceva"
+    },
+    {
+      "kind": "file_contains",
+      "path": "cyberstars/style.css",
+      "text": "font-size: 56px;",
+      "label": "Schimbările Camillei sunt încă în style.css"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git diff --staged",
+      "pattern": "\\bgit\\s+diff\\b.*\\s--(staged|cached)\\b"
+    }
+  ]
+}

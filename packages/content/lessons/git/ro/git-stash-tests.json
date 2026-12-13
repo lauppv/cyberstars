@@ -1,0 +1,35 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%s",
+      "expected": "Fix a typo in the README",
+      "label": "Cel mai nou commit se numește Fix a typo in the README"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p HEAD:README.md | grep -c 'Learn to code'",
+      "expected": "1",
+      "label": "Repară greșeala"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
+      "expected": "README.md",
+      "label": "Schimbă doar README.md"
+    },
+    {
+      "kind": "file_contains",
+      "path": "cyberstars/index.html",
+      "text": "<nav>Home | Lessons | About</nav>",
+      "label": "Meniul tău e înapoi în index.html"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git stash",
+      "pattern": "\\bgit\\s+stash\\b"
+    }
+  ]
+}

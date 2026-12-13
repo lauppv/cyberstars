@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "cat cyberstars/.git/config | grep -c 'hooksPath = hooks'",
+      "expected": "1",
+      "label": "Hook-urile echipei sunt pornite în repository-ul ăsta"
+    },
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "git commit",
+        "pattern": "\\bgit\\s+commit\\b"
+      },
+      "expected": "No console.log in commits, please",
+      "match": "contains",
+      "label": "Hook-ul a refuzat un commit cu un console.log"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
+      "expected": "quiz/index.html\nquiz/quiz.js",
+      "label": "Cel mai nou commit are quiz-ul"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p HEAD:quiz/quiz.js | grep -c console.log",
+      "expected": "0",
+      "label": "fără niciun console.log"
+    }
+  ],
+  "forbids": [
+    {
+      "kind": "command",
+      "name": "git commit --no-verify",
+      "pattern": "\\bgit\\s+commit\\b.*\\s(--no-verify|-n)\\b"
+    }
+  ]
+}

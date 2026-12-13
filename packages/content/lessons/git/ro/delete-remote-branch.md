@@ -1,0 +1,35 @@
+```message
+Maya: Am făcut merge la branch-ul tău search în main, pe server. Mersi! Te rog să faci curat: branch-ul poate să plece, și de pe server, și de pe calculatorul tău. Și, dacă tot ești acolo, adu-ți main-ul la zi.
+```
+
+Când ștergi un branch pe calculatorul tău, copia de pe server rămâne neatinsă, și
+invers. Un branch de pe server se șterge cu un push:
+
+```bash
+git push origin --delete old-branch
+```
+
+Branch-ul tău îl ștergi ca înainte, cu `git branch -d`. Comanda verifică dacă munca a
+intrat prin merge, în branch-ul pe care îl urmărește sau în cel pe care ești. Așa că
+adu întâi `main` la zi, apoi șterge branch-ul din `main`:
+
+```bash
+git switch main
+git pull
+git branch -d search
+```
+
+Dacă `-d` spune că branch-ul e "not fully merged", oprește-te și uită-te: de obicei
+înseamnă că `main` nu are încă merge-ul.
+
+---
+
+## Misiune: Faci curat după merge
+
+Adu-ți `main` la zi cu serverul, apoi șterge `search` de pe calculatorul tău și de pe
+server.
+
+**Rezultat așteptat**
+
+`main` al tău e la fel cu cel de pe server, cu merge-ul Mayei, iar `search` nu mai
+există nici pe calculatorul tău, nici pe server.

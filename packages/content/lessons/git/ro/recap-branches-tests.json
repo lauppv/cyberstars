@@ -1,0 +1,82 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log --format=%s main | grep -c '^Add dark mode$'",
+      "expected": "1",
+      "label": "main are commit-ul Add dark mode"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars ls-tree --name-only main dark.css",
+      "expected": "dark.css",
+      "label": "dark.css e în el"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%s main",
+      "expected": "Add the dark mode toggle",
+      "label": "Cel mai nou commit din main e Add the dark mode toggle"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-list --parents -n 1 main | wc -w",
+      "expected": "2",
+      "label": "E un singur commit, nu un merge"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars ls-tree --name-only main toggle.js",
+      "expected": "toggle.js",
+      "label": "Are toggle.js, fișierul lui Diego"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p main:index.html | grep -c -e 'browser, for free.</p>' -e '<button id=\"dark\">'",
+      "expected": "2",
+      "label": "Pagina are rândul Mayei și butonul lui Diego"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p main:index.html | grep -cE '^(<<<<<<<|=======|>>>>>>>)'",
+      "expected": "0",
+      "label": "Nu a mai rămas niciun marcaj de conflict"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars for-each-ref --format='%(refname:short)' refs/heads",
+      "expected": "main",
+      "label": "dark-mode și toggle sunt șterse"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -t v1.1",
+      "expected": "tag",
+      "label": "v1.1 e un tag adnotat"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse 'v1.1^{commit}' main | sort -u | wc -l",
+      "expected": "1",
+      "label": "v1.1 e pe cel mai nou commit din main"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars symbolic-ref --short HEAD",
+      "expected": "main",
+      "label": "Ești pe main"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "a new branch",
+      "pattern": "\\bgit\\s+(switch\\s+(-c|--create)|checkout\\s+-b|branch)\\s+dark-mode\\b"
+    },
+    {
+      "kind": "command",
+      "name": "git merge",
+      "pattern": "\\bgit\\s+merge\\b"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "kind": "path_absent",
+      "path": "cyberstars/.git/rebase-merge",
+      "label": "Nu e niciun rebase în desfășurare"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars rev-parse main; git -C cyberstars merge-base main title) | sort -u | wc -l",
+      "expected": "1",
+      "label": "title pornește din cel mai nou commit din main"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log --format=%s main..title",
+      "expected": "Rename the site to CyberStars Academy",
+      "label": "Commit-ul tău e deasupra lui"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p title:index.html | grep -c '<h1>CyberStars Academy</h1>'",
+      "expected": "1",
+      "label": "Titlul tău e în el"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p title:index.html | grep -cE '^(<<<<<<<|=======|>>>>>>>)'",
+      "expected": "0",
+      "label": "Nu a mai rămas niciun marcaj de conflict"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git rebase",
+      "pattern": "\\bgit\\s+rebase\\b"
+    }
+  ]
+}

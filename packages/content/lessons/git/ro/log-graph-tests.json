@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "git log",
+        "pattern": "\\bgit\\s+log\\b"
+      },
+      "expected": "| * 96e2751 Load the dark style\n| * 14c44b7 Add a dark style",
+      "match": "contains",
+      "label": "git log a desenat branch-ul dark-mode al Camillei lângă main"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git log --graph --all",
+      "pattern": "\\bgit\\s+log\\b(?=.*\\s--graph\\b)(?=.*\\s--all\\b)"
+    }
+  ]
+}

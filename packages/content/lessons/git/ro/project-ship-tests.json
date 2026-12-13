@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git log -3 --format=%s main",
+      "expected": "Show the streak on the home page\nAdd the streak counter\nMake the footer smaller",
+      "label": "main de pe server se termină cu cele două commit-uri ale tale"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git rev-list --merges --count main",
+      "expected": "0",
+      "label": "Nu s-a făcut niciun commit de merge"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C server/cyberstars.git rev-parse 'v2.1^{commit}'; git -C server/cyberstars.git rev-parse main) | sort -u | wc -l",
+      "expected": "1",
+      "label": "Serverul are tag-ul v2.1 pe ele"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git cat-file -t v2.1",
+      "expected": "tag",
+      "label": "v2.1 e un tag adnotat"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars for-each-ref --format='%(refname:short)' refs/heads/streak refs/remotes/origin/streak",
+      "expected": "",
+      "label": "streak e șters de pe calculatorul tău"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C server/cyberstars.git for-each-ref --format='%(refname:short)' refs/heads/streak",
+      "expected": "",
+      "label": "streak nu e pe server"
+    }
+  ]
+}

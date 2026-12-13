@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "git -C quiz rev-parse --show-toplevel",
+      "expected": "/home/student/quiz",
+      "label": "quiz e un repo separat"
+    },
+    {
+      "kind": "file_contains",
+      "path": "quiz/quiz.js",
+      "text": "What does print() do?",
+      "label": "quiz.js al Camillei e cum l-a lăsat ea"
+    },
+    {
+      "kind": "file_contains",
+      "path": "quiz/index.html",
+      "text": "<h1>Daily Quiz</h1>",
+      "label": "index.html al Camillei e cum l-a lăsat ea"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git init",
+      "pattern": "\\bgit\\s+init\\b"
+    }
+  ]
+}
