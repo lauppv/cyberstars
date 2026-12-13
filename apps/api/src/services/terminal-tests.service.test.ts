@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterAll } from 'vitest';
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
+import { execFileSync } from 'child_process';
 import type { TerminalTestsSpec } from '@cyberstars/shared/terminal';
 
 const { mockDockerExec, mockGetSessionView } = vi.hoisted(() => ({
@@ -33,6 +35,7 @@ const {
   ruleLabel,
   checkMessage,
   probedFile,
+  PROBE_GIT,
 } = await import('./terminal-tests.service.js');
 const { contentDir } = await import('./paths.js');
 const { PROJECTS_DIR } = await import('@cyberstars/content/paths');
@@ -786,5 +789,59 @@ describe('a lesson check on a project session', () => {
     await expect(runTerminalTests('user:1', 'sid', 'linux', 'cd')).rejects.toThrow(
       'Session not found',
     );
+  });
+});
+
+// The probes' git, on the host's git: a repository whose settings would run
+// programs of the student's on a read runs none of them under PROBE_GIT
+describe.skipIf(!fs.existsSync('/usr/bin/git'))('the probes’ git', () => {
+  function trapped() {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'probe-git-'));
+    const marks = path.join(dir, 'marks');
+    const trap = path.join(dir, 'trap.sh');
+    fs.writeFileSync(trap, `#!/bin/sh\necho ran >> ${marks}\nexit 1\n`, { mode: 0o755 });
+    const git = (...args: string[]) =>
+      execFileSync('/usr/bin/git', ['-C', path.join(dir, 'repo'), ...args], {
+        env: { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' },
+      });
+    execFileSync('/usr/bin/git', ['init', '-q', path.join(dir, 'repo')]);
+    fs.writeFileSync(path.join(dir, 'repo', 'a.txt'), 'a\n');
+    git('add', 'a.txt');
+    git('-c', 'user.name=A', '-c', 'user.email=a@example.com', 'commit', '-q', '-m', 'one');
+    for (const [key, value] of [
+      ['core.fsmonitor', trap],
+      ['log.showSignature', 'true'],
+      ['gpg.program', trap],
+      ['core.pager', trap],
+      ['core.hooksPath', dir],
+    ]) {
+      git('config', key, value);
+    }
+    return { dir, marks };
+  }
+
+  const probe = (dir: string, command: string) =>
+    execFileSync('bash', ['-c', `${PROBE_GIT}\ncd ${dir} && ${command}`], {
+      env: { PATH: process.env.PATH, HOME: dir, GIT_CONFIG_NOSYSTEM: '1' },
+      encoding: 'utf8',
+    });
+
+  it('runs no program of the repository’s settings on a read', () => {
+    const { dir, marks } = trapped();
+    // The trap works: git without the probe's settings runs it
+    execFileSync('bash', ['-c', `cd ${dir} && git -C repo status --porcelain || true`], {
+      env: { PATH: process.env.PATH, HOME: dir, GIT_CONFIG_NOSYSTEM: '1' },
+    });
+    expect(fs.existsSync(marks)).toBe(true);
+    fs.rmSync(marks);
+
+    const out = probe(
+      dir,
+      'git -C repo log --format=%s; git -C repo rev-parse HEAD; git -C repo ls-files; git -C repo status --porcelain',
+    );
+    expect(out).toContain('one');
+    expect(out).toContain('a.txt');
+    expect(fs.existsSync(marks)).toBe(false);
+    fs.rmSync(dir, { recursive: true, force: true });
   });
 });

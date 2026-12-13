@@ -25,6 +25,23 @@ import type {
 const HOME = '/home/student';
 const CHECK_TIMEOUT_MS = 12_000;
 
+// The `git` a check's probe runs: a Git lesson's checks read the student's
+// repository, whose settings are the student's too. Some of them name a
+// program git would run, and a program of theirs running among the probes
+// could read the rest of the script, secrets and all. So the probes' git
+// turns off every setting that runs one on a read: the file monitor
+// (core.fsmonitor), signatures (log.showSignature and the gpg programs), hooks,
+// a pager and any transport. Diff drivers and clean filters can't be turned
+// off by name, so the probes stick to the commands that never run them
+// (`git-lessons.test.ts` keeps them to that list). Locks are left alone, so a
+// check changes nothing.
+export const PROBE_GIT =
+  'git() { GIT_OPTIONAL_LOCKS=0 GIT_TERMINAL_PROMPT=0 /usr/bin/git ' +
+  '-c core.fsmonitor=false -c core.untrackedCache=false -c core.hooksPath=/dev/null ' +
+  '-c core.pager=cat -c log.showSignature=false -c gpg.program=/usr/bin/false ' +
+  '-c gpg.ssh.program=/usr/bin/false -c gpg.x509.program=/usr/bin/false ' +
+  '-c protocol.allow=never "$@"; }';
+
 // Same ro/-subfolder fallback as terminal -setup.json / lesson markdown. A RO
 // lesson with translated filenames ships ro/<slug>-tests.json whose paths match
 // the RO -setup.json; English-only lessons need only the EN file.
@@ -264,7 +281,7 @@ async function judge(session: SessionView, spec: TerminalTestsSpec): Promise<Ter
   // student's runs beside the probes (`judgeSession`).
   const secret = crypto.randomBytes(16).toString('hex');
   const containerIndexes: number[] = [];
-  const scriptLines: string[] = [`cd ${shq(HOME)} 2>/dev/null || true`];
+  const scriptLines: string[] = [`cd ${shq(HOME)} 2>/dev/null || true`, PROBE_GIT];
   checks.forEach((check, i) => {
     if (check.kind === 'cwd_is') {
       const passed = session.cwd.replace(/\/+$/, '') === abs(check.path).replace(/\/+$/, '');
