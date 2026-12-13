@@ -2,9 +2,9 @@
 Lukas: Next hook: hooks/commit-msg already refuses "wip" as a message. Can you add one more rule to it? A first line over 50 characters gets refused, with the message Subject over 50 characters. Commit it, then commit the leaderboard change to try it.
 ```
 
-`commit-msg` runs once the message is written, before the commit is made. Git gives it
-one argument, `$1`: the path of a file holding the message. Lukas's rule reads its first
-line:
+The `commit-msg` hook runs once the message is written, just before the commit is made.
+Git gives it one argument, `$1`: the path of a file that holds the message. Lukas's rule
+reads the first line of that file:
 
 ```bash
 #!/bin/bash
@@ -16,7 +16,11 @@ if [ "$(head -n 1 "$1")" = "wip" ]; then
 fi
 ```
 
-The pieces you need for a length rule, in bash:
+`head -n 1 "$1"` prints the first line of the message file, and `$( ... )` puts what it
+prints into the comparison. If that first line is exactly `wip`, the hook refuses the
+commit.
+
+Your rule needs three more pieces of bash:
 
 | Piece                       | Gives                            |
 | --------------------------- | -------------------------------- |
@@ -24,9 +28,9 @@ The pieces you need for a length rule, in bash:
 | `${#subject}`               | its length in characters         |
 | `[ "$n" -gt 50 ]`           | true when `n` is greater than 50 |
 
-Edit `hooks/commit-msg` in the file panel. The hooks are already on here, so your next
-commit runs it: commit the hook itself first, with a short message, and the rule checks
-its own commit.
+(`-gt` is short for "greater than".) Edit `hooks/commit-msg` in the file panel. The
+hooks are already turned on here, so your next commit runs it: commit the hook itself
+first, with a short message, and the rule checks its own commit.
 
 ---
 

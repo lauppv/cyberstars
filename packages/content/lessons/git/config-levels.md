@@ -2,7 +2,8 @@
 Maya: For CyberStars commits, please use your team address, you@cyberstars.example. But only in this repository: your other projects should keep your own address.
 ```
 
-Git reads its settings from three places, each more precise than the last:
+Remember `--global` from the `git config` lesson? It is one of three levels. Git reads
+its settings from three places, each one closer to your project than the last:
 
 | Level  | Flag                   | File             | Applies to                 |
 | ------ | ---------------------- | ---------------- | -------------------------- |
@@ -10,21 +11,22 @@ Git reads its settings from three places, each more precise than the last:
 | global | `--global`             | `~/.gitconfig`   | all your repositories      |
 | local  | `--local` (or no flag) | `.git/config`    | this repository only       |
 
-When a setting is in several places, the most precise one wins: local over global over
-system. So you set your name once, globally, and change only what differs in the one
-repository that needs it:
+When the same setting is in several places, the closest one wins: local over global,
+global over system. It's like rules at home, at school and in the country: the most
+specific rule is the one that counts here. So you set your name once, globally, and
+change only what is different in the one repository that needs it:
 
 ```bash
 git config --local user.email work@example.com
 ```
 
-To see each setting and the file it comes from:
+To see every setting and the file it comes from:
 
 ```bash
 git config --list --show-origin
 ```
 
-And to read one: `git config user.email` gives the one that wins here,
+And to read one: `git config user.email` gives the one that wins here, and
 `git config --global user.email` the global one.
 
 ---

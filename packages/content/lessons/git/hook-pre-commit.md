@@ -2,8 +2,12 @@
 Lukas: Twice last month a console.log slipped into a commit. So I wrote a hook that refuses it, it's in hooks/pre-commit. Turn it on in your repository, then commit your quiz page. It still has a console.log, you'll see.
 ```
 
-A **hook** is a script Git runs at a moment of its work. `pre-commit` runs before every
-commit: when it ends with an error (exit code other than 0), Git doesn't commit.
+A **hook** is a script that Git runs at a certain moment of its work, on its own, like
+an alarm that goes off at a set time. The `pre-commit` hook runs just before every
+commit ("pre" means before). If the script ends with an error, Git doesn't make the
+commit. So a hook can stop mistakes before they get into the history.
+
+Here is Lukas's hook:
 
 ```bash
 #!/bin/bash
@@ -14,16 +18,25 @@ if git diff --cached | grep -q '^+.*console\.log'; then
 fi
 ```
 
-Git looks for hooks in `.git/hooks`, but that folder isn't committed, so it can't be
-shared. Teams keep their hooks in the repository instead, here in `hooks/`, and tell Git
-to look there, in each clone:
+Line by line:
+
+- `#!/bin/bash` says the file is a bash script, like the ones in the Linux course;
+- the line with `#` is a comment for people to read;
+- `git diff --cached` prints what is staged, and `grep -q` looks in it, quietly, for an
+  added line (`^+`) that has `console.log` in it;
+- if it finds one, the script prints a message and ends with `exit 1`. Any exit code
+  other than 0 means "something is wrong", so Git stops the commit.
+
+Git looks for hooks in `.git/hooks`. But that folder is never committed, so a hook there
+can't be shared with the team. So teams keep their hooks in the repository itself, here
+in a folder called `hooks/`, and tell Git to look there, once in each clone:
 
 ```bash
 git config core.hooksPath hooks
 ```
 
-A hook must be executable. Lukas committed it that way; with your own, run
-`chmod +x hooks/pre-commit`.
+A hook must be executable, allowed to run as a program. Lukas committed it that way.
+For a hook of your own, run `chmod +x hooks/pre-commit`.
 
 A hook is a safety net, not a wall: `git commit --no-verify` skips it, for the rare
 time you really mean it.
