@@ -185,6 +185,8 @@ const RO: Record<string, string> = {
   'Command failed': 'Comanda a eșuat',
   'Could not check your work, please try again':
     'Nu am putut verifica ce ai făcut, încearcă din nou',
+  'Could not get the terminal ready for the check, please try again':
+    'Nu am putut pregăti terminalul pentru verificare, încearcă din nou',
   'No such conversation': 'Conversația nu există',
   'Work needs a lesson': 'Codul se trimite doar dintr-o lecție',
   'The code is too long for its lesson': 'Codul e prea lung pentru lecția asta',
