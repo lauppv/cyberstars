@@ -113,6 +113,11 @@ export function LaniakeaPage() {
     return out;
   }, [state, markClock]);
 
+  const levels = useMemo(
+    () => Object.fromEntries((state?.planets ?? []).map((p) => [p.slug, p.level])),
+    [state],
+  );
+
   const unlocked = state?.unlocked ?? false;
   useEffect(() => {
     if (!unlocked || !spots.length || !mount.current) return;
@@ -149,6 +154,7 @@ export function LaniakeaPage() {
   }, [unlocked, spots, isTouch, feeds]);
 
   useEffect(() => engine.current?.setMarks(marks), [marks, engineReady]);
+  useEffect(() => engine.current?.setLevels(levels), [levels, engineReady]);
   useEffect(() => engine.current?.setTarget(target), [target, engineReady]);
   const flying = started && !paused && !leaving && !quizSlug;
   useEffect(() => engine.current?.setActive(flying), [flying, engineReady]);

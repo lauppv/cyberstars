@@ -13,6 +13,7 @@ const h = vi.hoisted(() => ({
   loadThree: vi.fn(),
   engine: {
     setMarks: vi.fn(),
+    setLevels: vi.fn(),
     setTarget: vi.fn(),
     setActive: vi.fn(),
     dispose: vi.fn(),
@@ -164,6 +165,7 @@ describe('LaniakeaPage', () => {
         for: 'none',
       }),
     );
+    expect(h.engine.setLevels).toHaveBeenLastCalledWith({ print: 0, lists: 2, for: 0 });
     expect(h.engine.setActive).toHaveBeenLastCalledWith(true);
   });
 

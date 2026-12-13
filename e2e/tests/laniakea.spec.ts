@@ -117,7 +117,7 @@ test('conquers First steps with every answer right', async ({ page }) => {
   await dialog.getByRole('button', { name: 'Back to the ship' }).click();
 
   const board = page.getByRole('region', { name: 'Board' });
-  await expect(board.getByRole('button', { name: /First steps.*Next recap in/ })).toBeVisible();
+  await expect(board.getByRole('button', { name: /First steps.*Can grow again in/ })).toBeVisible();
 });
 
 test('a test with five wrong answers holds the planet for another try', async ({ page }) => {

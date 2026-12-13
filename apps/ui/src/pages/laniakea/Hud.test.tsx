@@ -60,9 +60,9 @@ describe('ShipBoard', () => {
   it('lists the reachable planets, what is open now first, with their countdowns', () => {
     board();
     expect(rows()).toEqual([
-      'If/ElseRecap open',
+      'If/ElseReady to grow',
       'Variables (Strings)Ready to conquer',
-      'PrintNext recap in 1h 0m',
+      'PrintCan grow again in 1h 0m',
     ]);
     expect(screen.getByText('1 more planet waits for its lesson')).toBeInTheDocument();
   });
@@ -99,7 +99,7 @@ describe('ShipBoard', () => {
 
   it('says which lessons a planet covers beside its name', () => {
     board({ covers: new Map([['print', 'Lessons 1–6']]) });
-    expect(rows()).toContain('Print · Lessons 1–6Next recap in 1h 0m');
+    expect(rows()).toContain('Print · Lessons 1–6Can grow again in 1h 0m');
   });
 
   it('says how to fill an empty board', () => {
@@ -274,7 +274,7 @@ describe('ShipStats', () => {
     );
     expect(screen.getByText('Planets').nextSibling).toHaveTextContent('2/3');
     expect(screen.getByText('For good').nextSibling).toHaveTextContent('1');
-    expect(screen.getByText('Recaps open').nextSibling).toHaveTextContent('1');
+    expect(screen.getByText('Ready to grow').nextSibling).toHaveTextContent('1');
   });
 
   it('shows the speed', () => {

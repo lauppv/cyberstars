@@ -156,7 +156,7 @@ describe('QuizDialog', () => {
         planet: testPlanet({ level: 1, nextRecapAt: new Date(NOW + 86400_000).toISOString() }),
       }),
       'Planet conquered',
-      'Its first recap opens in 1d 0h.',
+      'the first one opens in 1d 0h.',
     ],
     [
       'a recap',
@@ -165,8 +165,8 @@ describe('QuizDialog', () => {
         leveledUp: true,
         planet: testPlanet({ level: 3, nextRecapAt: new Date(NOW + 4 * 86400_000).toISOString() }),
       }),
-      'Recap passed',
-      'The planet climbs to step 3 of 8.',
+      'The planet grew',
+      'Step 3 of 8. A new station now orbits it. It can grow again in 4d 0h.',
     ],
     [
       'the last recap',
@@ -181,7 +181,7 @@ describe('QuizDialog', () => {
         planet: testPlanet({ level: 2, nextRecapAt: new Date(NOW + 3600_000).toISOString() }),
       }),
       'Practice done',
-      'its next recap opens in 1h 0m.',
+      'it can grow again in 1h 0m.',
     ],
     [
       'practice on a planet kept for good',

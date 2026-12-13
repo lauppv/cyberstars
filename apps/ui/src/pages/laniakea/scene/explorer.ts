@@ -5,13 +5,18 @@ import { attachControls, type TouchParts } from './controls';
 import { createResolution } from './resolution';
 import {
   PLANET_LOOKS,
+  addGrowth,
   addMarks,
+  animateGrowth,
   animateMarks,
   makePlanet,
+  setGrowth,
   setMark,
+  type Growth,
   type Marks,
   type PlanetMark,
 } from './planets';
+import { MAX_STATIONS, growthOf } from '../growth';
 import { REACH, hashOf, seededRandom, type PlanetSpot } from '../planetLayout';
 import type { ShipPose } from '../navMath';
 
@@ -31,6 +36,8 @@ export interface ExplorerEvents {
 
 export interface Explorer {
   setMarks: (marks: Record<string, PlanetMark>) => void;
+  // The step each of the student's planets has climbed to, which it shows.
+  setLevels: (levels: Record<string, number>) => void;
   // The planet the arrow points to, or none.
   setTarget: (slug: string | null) => void;
   // Off while the intro, the pause or a test is up: the ship drifts to a stop.
@@ -41,6 +48,9 @@ export interface Explorer {
 // A planet counts as aimed at within this many radians of the nose, past the
 // edge it shows.
 const AIM_CONE = 0.12;
+
+// A planet's stations are small, so they are drawn only from this near.
+const STATIONS_SEEN = 5000;
 
 const MAX_SPEED = 5;
 const BOOST = 3;
@@ -61,6 +71,8 @@ interface PlanetObject {
   moons: any[];
   radius: number;
   marks: Marks;
+  level: number;
+  growth: Growth | null;
 }
 
 // The arrow that floats low in front of the ship and points to the target, as
@@ -131,6 +143,8 @@ export function createExplorer(
       ...made,
       radius: spot.radius,
       marks: addMarks(THREE, made.group, spot.radius),
+      level: 0,
+      growth: null,
     };
   });
   const bySlug = new Map(planets.map((p) => [p.slug, p]));
@@ -244,6 +258,11 @@ export function createExplorer(
         moon.position.z = Math.sin(o.angle) * o.radius;
       }
       animateMarks(p.marks, now, dtN);
+      if (p.growth) {
+        const near = camera.position.distanceToSquared(p.group.position) < STATIONS_SEEN ** 2;
+        p.growth.orbit.visible = near;
+        if (near) animateGrowth(p.growth, dtN);
+      }
     }
     wonders.update(now, dt, dtSec);
     updateArrow();
@@ -270,6 +289,23 @@ export function createExplorer(
       for (const p of planets) {
         const mark = marks[p.slug] ?? 'none';
         if (mark !== p.marks.mark) setMark(p.marks, mark);
+      }
+    },
+    setLevels(levels) {
+      for (const p of planets) {
+        const level = levels[p.slug] ?? 0;
+        if (level === p.level) continue;
+        p.level = level;
+        p.growth ??= addGrowth(
+          THREE,
+          p.group,
+          p.planet,
+          p.radius,
+          MAX_STATIONS,
+          seededRandom(hashOf(`grow:${p.slug}`)),
+        );
+        const { stations, grown } = growthOf(level);
+        setGrowth(p.growth, p.marks, p.radius, stations, grown);
       }
     },
     setTarget(slug) {
