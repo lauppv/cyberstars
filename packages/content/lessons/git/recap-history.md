@@ -3,14 +3,16 @@ Maya: I need three answers for my monthly report, and you're the history expert 
 Maya: First, what Diego committed since 12 March. Second, every fix to the leaderboard file. Third, which files changed in the last five commits.
 ```
 
-Reading the history is mostly asking it the right question:
+You can now ask the history almost any question. Here is which filter answers which
+question:
 
-- **who** with `--author`, **when** with `--since` and `--until`, **why** with `--grep`;
+- **who** with `--author`, **when** with `--since` and `--until`, **why** with
+  `--grep`;
 - **where** with a path after `--`, and `--follow` through a rename;
 - **what** with `-S`, `git grep`, `git show <commit>:<file>` and `git diff`;
 - **which commits** with names like `HEAD~3` and ranges like `A..B`.
 
-Filters combine, and every one of them works with `--oneline`.
+Filters combine with each other, and every one of them works with `--oneline`.
 
 ---
 

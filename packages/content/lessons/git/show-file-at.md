@@ -2,24 +2,27 @@
 Maya: Before I wrote "for free" on the home page, what did it say exactly? I'd like the whole old file, not a diff.
 ```
 
-`git show` can also print a **file as it was** in a commit. Put the commit, a colon and
-the path:
+Sometimes you don't want to see what changed, but a whole file as it was back then.
+`git show` can do that too: write the commit, a colon `:` and the file's path.
 
 ```bash
 git show HEAD~2:style.css
 ```
 
-The path starts at the repository's top folder, whatever folder you are in. Nothing
-changes in your folder: Git only prints the old version. To save it, send it to a
-file:
+Read it as "the file `style.css`, as it was in the commit `HEAD~2`".
+
+The path always starts at the repository's top folder, whatever folder you are in. And
+nothing changes in your folder: Git only prints the old version on the screen. To keep
+it, send it into a file with `>`, as in the Linux course:
 
 ```bash
 git show HEAD~2:style.css > old-style.css
 ```
 
-To find the commit to use, `git log` with the file's path helps: the commit before the
-one that changed it still has the old version. And `<commit>~1:` reads the commit
-before any commit you name.
+How do you find the right commit? `git log` with the file's path lists the commits that
+changed it, and the commit **before** a change still has the old version. `~1` reads
+the commit before any commit you name: `4f1c2d9~1:index.html` is `index.html` just
+before the commit `4f1c2d9`.
 
 ---
 
