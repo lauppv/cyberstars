@@ -24,6 +24,8 @@ interface Props {
   nextAfterPass?: ReactNode;
   testsError?: string | null;
   onAskTutor?: () => void;
+  // Last on the right of the bar, after the ⋯ menu (dev mode's bell)
+  trailing?: ReactNode;
 }
 
 export function TerminalPanel({
@@ -44,6 +46,7 @@ export function TerminalPanel({
   nextAfterPass,
   testsError,
   onAskTutor,
+  trailing,
 }: Props) {
   const { t } = useTranslation();
   const [input, setInput] = useState('');
@@ -202,6 +205,7 @@ export function TerminalPanel({
               </div>
             )}
           </div>
+          {trailing}
         </div>
       </div>
 

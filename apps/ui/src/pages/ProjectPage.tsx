@@ -13,7 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { Check, ChevronDown, ChevronRight, LayoutPanelLeft, RotateCcw, Save } from 'lucide-react';
 import { Topbar } from '../components/layout/Topbar';
 import { useFloatingSidebar, useSidebar } from '../components/layout/AppShell';
-import { DevModeNav } from '../components/layout/DevModeNav';
+import { DevModeBell, DevModeNav } from '../components/layout/DevModeNav';
 import { LessonHeading } from '../components/ui/LessonHeading';
 import { ProgressBar } from '../components/sets/ProgressBar';
 import { LoadError } from '../components/ui/LoadError';
@@ -348,6 +348,8 @@ function ProjectView({
   useFloatingSidebar(devMode);
   const sidebar = useSidebar();
   const nav = devMode && sidebar ? <DevModeNav /> : null;
+  // and the bell last on the right of the code's bar, as the topbar has it
+  const devBell = nav ? <DevModeBell /> : null;
   const devHSplit = useResizeSplit({
     axis: 'x',
     initial: 25,
@@ -587,6 +589,7 @@ function ProjectView({
                 onChecked={passed}
                 passLine={passLine}
                 onAskTutor={askTutor}
+                trailing={devBell}
               />
             ) : (
               <>
@@ -622,6 +625,7 @@ function ProjectView({
                       onSave={projectCode.save}
                       onReset={() => projectCode.change('')}
                     />
+                    {devBell}
                   </div>
                 </div>
                 {projectCode.loadFailed && (
@@ -735,6 +739,7 @@ function ProjectTerminal({
   onChecked,
   passLine,
   onAskTutor,
+  trailing,
 }: {
   slug: string;
   lang: 'en' | 'ro';
@@ -743,6 +748,7 @@ function ProjectTerminal({
   onChecked: (passed: boolean) => void;
   passLine: ReactNode;
   onAskTutor?: () => void;
+  trailing?: ReactNode;
 }) {
   const { t } = useTranslation();
   // A command counts for the guest's sign-up nudge like a lesson's, as one that went well
@@ -788,6 +794,7 @@ function ProjectTerminal({
       nextAfterPass={passLine}
       testsError={error}
       onAskTutor={onAskTutor}
+      trailing={trailing}
     />
   );
 }
