@@ -51,6 +51,7 @@ const {
   execCommand,
   readSessionFile,
   saveSessionFile,
+  tutorTerminalView,
   destroyAllSessions,
 } = await import('./terminal-session.service.js');
 
@@ -208,5 +209,108 @@ describe('a session with the file panel', () => {
       saved: true,
       notKept: 'failed',
     });
+  });
+});
+
+describe('what the tutor gets of a lesson’s session (#734)', () => {
+  const GIT = { courseKey: 'git', lessonSlug: 'test' };
+  const DRAWN = {
+    kind: 'repo',
+    head: { branch: 'main', commit: 'a'.repeat(40) },
+    commits: [{ id: 'a'.repeat(40), parents: [], subject: 'First' }],
+    labels: [{ name: 'main', kind: 'branch', commit: 'a'.repeat(40) }],
+    staged: [],
+    changed: [{ path: 'a.txt', change: 'conflict' }],
+    stashes: 0,
+  };
+
+  it('gives the repository the student has on screen and the saved file', async () => {
+    gitState.readGitState.mockResolvedValue(DRAWN);
+    const { sessionId } = await createSession('git', 'test', 'user:1');
+    gitState.readGitState.mockClear();
+
+    expect(await tutorTerminalView(sessionId, 'user:1', GIT, 'a.txt')).toEqual({
+      repo: DRAWN,
+      file: { path: 'a.txt', content: 'hi\n' },
+    });
+    // The picture is the last one read, not a new read
+    expect(gitState.readGitState).not.toHaveBeenCalled();
+    expect(files.readFile).toHaveBeenCalledWith(`container-${container}`, 'a.txt');
+  });
+
+  it('follows the picture as commands and saves change it', async () => {
+    const { sessionId } = await createSession('git', 'test', 'user:1');
+    expect(await tutorTerminalView(sessionId, 'user:1', GIT)).toEqual({ repo: REPO });
+    gitState.readGitState.mockResolvedValue(DRAWN);
+    await execCommand(sessionId, 'git status', 'user:1');
+    expect(await tutorTerminalView(sessionId, 'user:1', GIT)).toEqual({ repo: DRAWN });
+    gitState.readGitState.mockResolvedValue({ kind: 'unreadable' });
+    await saveSessionFile(sessionId, 'user:1', 'a.txt', 'x', '1:1');
+    expect(await tutorTerminalView(sessionId, 'user:1', GIT)).toEqual({
+      repo: { kind: 'unreadable' },
+    });
+  });
+
+  it('gives nothing of another owner’s session, another lesson’s or one that’s gone', async () => {
+    const { sessionId } = await createSession('git', 'test', 'user:1');
+    files.readFile.mockClear();
+    for (const [id, owner, lesson] of [
+      [sessionId, 'user:2', GIT],
+      [sessionId, 'guest:x', GIT],
+      [sessionId, 'user:1', { courseKey: 'git', lessonSlug: 'other' }],
+      [sessionId, 'user:1', { courseKey: 'linux', lessonSlug: 'test' }],
+      ['no-such-session', 'user:1', GIT],
+    ] as const) {
+      expect(await tutorTerminalView(id, owner, lesson, 'a.txt')).toEqual({});
+    }
+    expect(files.readFile).not.toHaveBeenCalled();
+  });
+
+  it('gives no repository outside Git and no file without the panel', async () => {
+    const linux = await createSession('linux', 'test', 'user:1');
+    expect(
+      await tutorTerminalView(linux.sessionId, 'user:1', {
+        courseKey: 'linux',
+        lessonSlug: 'test',
+      }),
+    ).toEqual({});
+    setup.json = JSON.stringify({ cwd: '/home/student', dirs: [], files: [] });
+    const git = await createSession('git', 'test', 'user:1');
+    files.readFile.mockClear();
+    expect(await tutorTerminalView(git.sessionId, 'user:1', GIT, 'a.txt')).toEqual({ repo: REPO });
+    expect(files.readFile).not.toHaveBeenCalled();
+  });
+
+  it('leaves out a file that isn’t text, and doesn’t read one while a command runs', async () => {
+    const { sessionId } = await createSession('git', 'test', 'user:1');
+    files.readFile.mockResolvedValueOnce({ kind: 'binary' });
+    expect(await tutorTerminalView(sessionId, 'user:1', GIT, 'a.txt')).toEqual({ repo: REPO });
+
+    files.readFile.mockClear();
+    let finish: (out: string) => void = () => {};
+    dockerExec.mockImplementationOnce(() => new Promise<string>((resolve) => (finish = resolve)));
+    const running = execCommand(sessionId, 'sleep 1', 'user:1');
+    await vi.waitFor(() =>
+      expect(dockerExec).toHaveBeenCalledWith(
+        expect.arrayContaining(['bash', '-s']),
+        expect.anything(),
+        expect.anything(),
+      ),
+    );
+    expect(await tutorTerminalView(sessionId, 'user:1', GIT, 'a.txt')).toEqual({ repo: REPO });
+    expect(files.readFile).not.toHaveBeenCalled();
+    finish('');
+    await running;
+  });
+
+  it('doesn’t hold the session: a command typed during the read runs', async () => {
+    const { sessionId } = await createSession('git', 'test', 'user:1');
+    let read: (v: unknown) => void = () => {};
+    files.readFile.mockImplementationOnce(() => new Promise((resolve) => (read = resolve)));
+    const view = tutorTerminalView(sessionId, 'user:1', GIT, 'a.txt');
+    await vi.waitFor(() => expect(files.readFile).toHaveBeenCalled());
+    await expect(execCommand(sessionId, 'ls', 'user:1')).resolves.toHaveProperty('output');
+    read({ kind: 'text', content: 'x', version: '1:1' });
+    expect(await view).toMatchObject({ file: { path: 'a.txt', content: 'x' } });
   });
 });

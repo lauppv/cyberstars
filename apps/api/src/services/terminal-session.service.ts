@@ -85,6 +85,9 @@ interface Session {
   keepClaim?: object;
   // A Git lesson's: every answer carries the repository's picture
   git?: boolean;
+  // That picture as the last read left it, the one on the student's screen,
+  // which the tutor gets too
+  repo?: GitRepoView;
   // One with a file panel: every answer carries the home folder's files
   filePanel?: boolean;
 }
@@ -658,6 +661,7 @@ function stopLeftovers(session: Session): Promise<void> {
 async function readRepo(session: Session, cwd: string): Promise<GitRepoView> {
   const repo = await readGitState(session.containerId, cwd);
   await stopLeftovers(session);
+  session.repo = repo;
   return repo;
 }
 
@@ -827,6 +831,51 @@ export async function saveSessionFile(
   } finally {
     executing.delete(sessionId);
   }
+}
+
+// What the tutor gets of a lesson's terminal (#734), read from the student's
+// own session: a Git lesson's repository as the student has it on screen, and
+// the file open in the panel as it is saved. The browser only names the
+// session and the file; what they hold never comes from it.
+export interface TutorTerminalView {
+  repo?: GitRepoView;
+  file?: { path: string; content: string };
+}
+
+// A session that isn't the owner's, or was started for another lesson, gives
+// nothing, like one that is gone. The file is read only while nothing else
+// holds the session, and the read doesn't hold it: a command the student
+// types meanwhile runs as usual, and if its cleanup stops the read, the tutor
+// answers without the file.
+export async function tutorTerminalView(
+  sessionId: string,
+  ownerKey: string,
+  lesson: { courseKey: string; lessonSlug: string },
+  filePath?: string,
+): Promise<TutorTerminalView> {
+  const session = sessions.get(sessionId);
+  if (!session || session.ownerKey !== ownerKey) return {};
+  if (
+    session.lesson?.courseKey !== lesson.courseKey ||
+    session.lesson.lessonSlug !== lesson.lessonSlug
+  ) {
+    return {};
+  }
+  const view: TutorTerminalView = {};
+  if (session.git && session.repo) view.repo = session.repo;
+  if (filePath === undefined || !session.filePanel || executing.has(sessionId)) return view;
+  try {
+    const releaseSlot = await sandbox.acquireSlot();
+    try {
+      const read = await readFile(session.containerId, filePath);
+      if (read.kind === 'text') view.file = { path: filePath, content: read.content };
+    } finally {
+      releaseSlot();
+    }
+  } catch {
+    /* a busy server: the tutor answers without the file */
+  }
+  return view;
 }
 
 type NotKept = NonNullable<TerminalExecResult['notKept']>;
