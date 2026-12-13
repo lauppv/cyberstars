@@ -41,5 +41,12 @@
       "expected": "0",
       "label": "The stash pile is empty"
     }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git stash -u",
+      "pattern": "\\bgit\\s+stash\\b.*\\s(-[a-zA-Z]*[ua][a-zA-Z]*|--include-untracked|--all)(\\s|$)"
+    }
   ]
 }
