@@ -97,7 +97,8 @@ const components: Components = {
     if (guess && 'guess' in guess) {
       return (
         <Suspense fallback={<div className="my-4 panel rounded min-h-[300px]" />}>
-          <GuessBlock guess={guess.guess} />
+          {/* Keyed by its source, so a pick never carries over to the next lesson's guess */}
+          <GuessBlock key={String(children)} guess={guess.guess} />
         </Suspense>
       );
     }
