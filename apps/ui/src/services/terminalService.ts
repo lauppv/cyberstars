@@ -51,6 +51,11 @@ export function saveTerminalFile(
   });
 }
 
+// Says the file panel's editor is in use, so the idle sandbox isn't taken
+export function touchTerminalSession(sessionId: string) {
+  return api.post<void>(`/api/terminal/session/${sessionId}/touch`, {});
+}
+
 export function destroyTerminalSession(sessionId: string) {
   return api.delete<{ ok: boolean }>(`/api/terminal/session/${sessionId}`);
 }

@@ -40,6 +40,8 @@ interface Props {
   files: TerminalFilesView;
   onRead: ReadFile;
   onSave: SaveFile;
+  // Called as the student types in the editor
+  onEdit?: () => void;
   // The pane's split with the terminal under it (`useResizeSplit`): the
   // panel's height as a percentage, and the divider under it that drags it
   split?: { size: number; dragging: boolean; onPointerDown: (e: React.PointerEvent) => void };
@@ -48,7 +50,7 @@ interface Props {
 const iconButton =
   'flex items-center gap-1.5 px-2 py-1 rounded-[var(--radius-sm)] text-[12px] font-semibold bg-transparent border border-[var(--border)] text-[var(--text2)] hover:text-[var(--text)] hover:bg-[var(--surface)] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition';
 
-export function FilePanel({ files, onRead, onSave, split }: Props) {
+export function FilePanel({ files, onRead, onSave, onEdit, split }: Props) {
   const { t } = useTranslation();
   const [folded, setFolded] = useState(readFolded);
   const [closedFolders, setClosedFolders] = useState<Set<string>>(() => new Set());
@@ -230,7 +232,10 @@ export function FilePanel({ files, onRead, onSave, split }: Props) {
       <div className="flex-1 min-h-0 overflow-auto">
         <CodeEditor
           value={file.draft}
-          onChange={file.edit}
+          onChange={(text) => {
+            file.edit(text);
+            onEdit?.();
+          }}
           onSave={notice ? undefined : file.save}
           language={editorLanguage(opened.path)}
           fontSize="13px"

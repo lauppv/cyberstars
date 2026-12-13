@@ -816,6 +816,16 @@ export function getSessionView(sessionId: string, ownerKey: string): SessionView
   };
 }
 
+// The file panel's editor while the student types in it: work the server
+// doesn't see, so it says it is there, or the idle GC would take the session
+// (and the files the editor is about to save) from under it. A session that
+// is gone, or someone else's, is "not found".
+export function touchSession(sessionId: string, ownerKey: string): void {
+  const session = sessions.get(sessionId);
+  if (!session || session.ownerKey !== ownerKey) throw new AppError(404, 'Session not found');
+  session.lastActivity = Date.now();
+}
+
 export async function destroySession(sessionId: string, ownerKey?: string): Promise<void> {
   const session = sessions.get(sessionId);
   if (!session) return;

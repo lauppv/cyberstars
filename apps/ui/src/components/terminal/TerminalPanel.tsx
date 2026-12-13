@@ -44,6 +44,8 @@ interface Props {
     sessionId: string | null;
     onRead: ReadFile;
     onSave: SaveFile;
+    // Called as the student types, to keep the session alive
+    onEdit?: () => void;
   };
 }
 
@@ -251,6 +253,7 @@ export function TerminalPanel({
             files={filePanel.files}
             onRead={filePanel.onRead}
             onSave={filePanel.onSave}
+            onEdit={filePanel.onEdit}
             split={filesSplit}
           />
         )}

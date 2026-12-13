@@ -1183,6 +1183,7 @@ export function LessonPage() {
                       sessionId: terminal.sessionId,
                       onRead: terminal.readFile,
                       onSave: terminal.saveFile,
+                      onEdit: terminal.keepAlive,
                     }}
                     isReady={terminal.isReady}
                     isExecuting={terminal.isExecuting}

@@ -10,11 +10,13 @@ process.env.DB_PASSWORD = 'test';
 const mockCreateSession = vi.fn();
 const mockExecCommand = vi.fn();
 const mockDestroySession = vi.fn();
+const mockTouchSession = vi.fn();
 
 vi.mock('../services/terminal-session.service.js', () => ({
   createSession: (...args: unknown[]) => mockCreateSession(...args),
   execCommand: (...args: unknown[]) => mockExecCommand(...args),
   destroySession: (...args: unknown[]) => mockDestroySession(...args),
+  touchSession: (...args: unknown[]) => mockTouchSession(...args),
 }));
 
 const mockRunTerminalTests = vi.fn();
@@ -47,7 +49,11 @@ function mockReq(overrides: Partial<Request> = {}): Request {
 }
 
 function mockRes(): Response {
-  const res = { json: vi.fn().mockReturnThis(), status: vi.fn().mockReturnThis() };
+  const res = {
+    json: vi.fn().mockReturnThis(),
+    status: vi.fn().mockReturnThis(),
+    end: vi.fn().mockReturnThis(),
+  };
   return res as unknown as Response;
 }
 
@@ -200,6 +206,32 @@ describe('destroy', () => {
     await ctrl.destroy(req, res, next);
     expect(next).toHaveBeenCalledWith(expect.any(Error));
     expect((next.mock.calls[0][0] as Error).message).toBe('Docker failed');
+  });
+});
+
+describe('touch', () => {
+  const id = '550e8400-e29b-41d4-a716-446655440000';
+
+  it('touches the owner’s session and answers 204', () => {
+    const res = mockRes();
+    const next = vi.fn();
+    ctrl.touch(mockReq({ params: { sessionId: id } }), res, next);
+    expect(mockTouchSession).toHaveBeenCalledWith(id, 'user:1');
+    expect(res.status).toHaveBeenCalledWith(204);
+    expect(next).not.toHaveBeenCalled();
+  });
+
+  it('is a 400 for an id that is no UUID, and passes the service’s 404 on', () => {
+    const next = vi.fn();
+    ctrl.touch(mockReq({ params: { sessionId: 'nope' } }), mockRes(), next);
+    expect((next.mock.calls[0][0] as AppError).statusCode).toBe(400);
+
+    mockTouchSession.mockImplementationOnce(() => {
+      throw new AppError(404, 'Session not found');
+    });
+    const gone = vi.fn();
+    ctrl.touch(mockReq({ params: { sessionId: id } }), mockRes(), gone);
+    expect((gone.mock.calls[0][0] as AppError).statusCode).toBe(404);
   });
 });
 

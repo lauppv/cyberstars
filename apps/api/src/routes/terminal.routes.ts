@@ -19,6 +19,7 @@ import {
   checkProject,
   readFile,
   saveFile,
+  touch,
   destroy,
 } from '../controllers/terminal.controller.js';
 
@@ -101,6 +102,8 @@ export function ownerLimiter(limit: number) {
 // never takes a command's turn
 const fileReadLimiter = ownerLimiter(60);
 const fileSaveLimiter = ownerLimiter(30);
+// The editor says it is in use at most once a minute per tab
+const touchLimiter = ownerLimiter(20);
 
 const router = Router();
 
@@ -159,6 +162,14 @@ router.post(
   fileSaveLimiter,
   validateBody(fileSaveSchema),
   saveFile,
+);
+router.post(
+  '/session/:sessionId/touch',
+  optionalAuth,
+  requireOwner,
+  guestIpLimiter(60),
+  touchLimiter,
+  touch,
 );
 router.delete('/session/:sessionId', optionalAuth, requireOwner, destroy);
 

@@ -8,6 +8,7 @@ const h = vi.hoisted(() => ({
   destroy: vi.fn(),
   read: vi.fn(),
   save: vi.fn(),
+  touch: vi.fn(),
 }));
 
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ i18n: { language: 'en' } }) }));
@@ -18,6 +19,7 @@ vi.mock('../services/terminalService', () => ({
   destroyTerminalSession: (...a: unknown[]) => h.destroy(...a),
   readTerminalFile: (...a: unknown[]) => h.read(...a),
   saveTerminalFile: (...a: unknown[]) => h.save(...a),
+  touchTerminalSession: (...a: unknown[]) => h.touch(...a),
 }));
 
 import { useTerminalSession } from './useTerminalSession';
@@ -28,6 +30,7 @@ beforeEach(() => {
   h.createProject.mockResolvedValue({ sessionId: 'p1', cwd: '/home/student/downloads' });
   h.exec.mockResolvedValue({ output: 'hello', cwd: '/home/student' });
   h.destroy.mockResolvedValue(undefined);
+  h.touch.mockResolvedValue(undefined);
 });
 
 describe('useTerminalSession', () => {
@@ -280,6 +283,20 @@ describe('useTerminalSession: the file panel', () => {
     });
     await expect(checking).resolves.toBe('passed');
     expect(check).toHaveBeenCalledTimes(1);
+  });
+
+  it('tells the server the editor is in use at most once a minute', async () => {
+    const { result } = renderHook(() => useTerminalSession('linux', 'intro'));
+    await waitFor(() => expect(result.current.isReady).toBe(true));
+    const now = vi.spyOn(Date, 'now').mockReturnValue(1_000_000);
+    result.current.keepAlive();
+    result.current.keepAlive();
+    expect(h.touch).toHaveBeenCalledTimes(1);
+    expect(h.touch).toHaveBeenCalledWith('s1');
+    now.mockReturnValue(1_000_000 + 60_000);
+    result.current.keepAlive();
+    expect(h.touch).toHaveBeenCalledTimes(2);
+    now.mockRestore();
   });
 
   it('goes on after a command that failed', async () => {

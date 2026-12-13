@@ -127,6 +127,21 @@ export async function saveFile(req: Request, res: Response, next: NextFunction) 
   }
 }
 
+// Keeps the session alive while its file panel's editor is in use
+export function touch(req: Request, res: Response, next: NextFunction) {
+  try {
+    const { sessionId } = destroySchema.parse({ sessionId: req.params.sessionId });
+    sessionService.touchSession(sessionId, resolveOwnerKey(req)!);
+    res.status(204).end();
+  } catch (err) {
+    if (err instanceof ZodError) {
+      next(new AppError(400, 'Invalid session ID'));
+    } else {
+      next(err);
+    }
+  }
+}
+
 export async function destroy(req: Request, res: Response, next: NextFunction) {
   try {
     const { sessionId } = destroySchema.parse({ sessionId: req.params.sessionId });

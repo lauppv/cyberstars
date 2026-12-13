@@ -8,6 +8,7 @@ import {
   destroyTerminalSession,
   readTerminalFile,
   saveTerminalFile,
+  touchTerminalSession,
 } from '../services/terminalService';
 import {
   MAX_KEPT_FILES_BYTES,
@@ -18,6 +19,10 @@ import {
   type TerminalFilesView,
 } from '@cyberstars/shared/terminal';
 import { setRunWait, withRunWait } from './useRunWait';
+
+// How often typing in the file panel's editor tells the server the session is
+// in use: well inside the 15 minutes an idle session is kept
+const KEEP_ALIVE_MS = 60_000;
 
 export interface TerminalLine {
   type: 'input' | 'output' | 'system';
@@ -212,6 +217,17 @@ export function useTerminalSession(
     },
     [noteNotKept, inTurn],
   );
+  // Typing in the file panel's editor reaches the server only on a save, so
+  // it says it is in use at most once a minute, or the idle sandbox, with the
+  // files the editor is about to save, would go
+  const touchedRef = useRef(0);
+  const keepAlive = useCallback(() => {
+    const session = sessionRef.current;
+    const now = Date.now();
+    if (!session || now - touchedRef.current < KEEP_ALIVE_MS) return;
+    touchedRef.current = now;
+    touchTerminalSession(session).catch(() => {});
+  }, []);
   useEffect(() => () => setRunWait(runner, null), [runner]);
 
   const reset = useCallback(async () => {
@@ -237,5 +253,6 @@ export function useTerminalSession(
     saveFile,
     isSaving,
     inTurn,
+    keepAlive,
   };
 }
