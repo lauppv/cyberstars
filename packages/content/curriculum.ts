@@ -4189,8 +4189,48 @@ export const lessons = [
     sortOrder: 375,
   },
   { courseKey: 'git', slug: 'meet-git', title: 'Your First Day', sortOrder: 1, hasCodeFile: false },
-  { courseKey: 'git', slug: 'git-config', title: 'git config: Who You Are', sortOrder: 2, hasCodeFile: false },
-  { courseKey: 'git', slug: 'git-init', title: 'git init: A New Repository', sortOrder: 3, hasCodeFile: false },
+  {
+    courseKey: 'git',
+    slug: 'git-config',
+    title: 'git config: Who You Are',
+    sortOrder: 2,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'git-init',
+    title: 'git init: A New Repository',
+    sortOrder: 3,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'git-status',
+    title: 'git status: What Git Sees',
+    sortOrder: 4,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'git-add',
+    title: 'git add: Choose What Goes In',
+    sortOrder: 5,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'git-commit',
+    title: 'git commit: Save a Snapshot',
+    sortOrder: 6,
+    hasCodeFile: false,
+  },
+  {
+    courseKey: 'git',
+    slug: 'git-log',
+    title: 'git log: Read the History',
+    sortOrder: 7,
+    hasCodeFile: false,
+  },
 ];
 
 // A long course split into parts, by course key: each part's name and the
@@ -4711,7 +4751,19 @@ export const courseParts: Record<string, { key: string; title: string; lessons: 
     },
   ],
   git: [
-    { key: 'first-repository', title: 'Your First Repository', lessons: ['meet-git', 'git-config', 'git-init'] },
+    {
+      key: 'first-repository',
+      title: 'Your First Repository',
+      lessons: [
+        'meet-git',
+        'git-config',
+        'git-init',
+        'git-status',
+        'git-add',
+        'git-commit',
+        'git-log',
+      ],
+    },
   ],
 };
 

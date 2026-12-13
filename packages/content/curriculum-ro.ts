@@ -959,6 +959,10 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'meet-git': 'Prima ta zi',
     'git-config': 'git config: cine ești',
     'git-init': 'git init: un repo nou',
+    'git-status': 'git status: ce vede Git',
+    'git-add': 'git add: alegi ce intră',
+    'git-commit': 'git commit: salvezi o versiune',
+    'git-log': 'git log: citești istoricul',
   },
 };
 
