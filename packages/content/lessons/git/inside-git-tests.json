@@ -8,6 +8,7 @@
         "pattern": "\\bcat\\b.*\\.git/HEAD\\b"
       },
       "expected": "ref: refs/heads/main",
+      "match": "contains",
       "label": "You read which branch HEAD is on"
     },
     {
@@ -18,6 +19,7 @@
         "pattern": "\\bcat\\b.*\\.git/refs/heads/main\\b"
       },
       "expected": "5314f7f20ee366191908174abcd59d3c08dd8ae0",
+      "match": "contains",
       "label": "You read the id of the branch's newest commit"
     }
   ]
