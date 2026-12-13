@@ -19,8 +19,12 @@
 // its solution's bash block one by one, then runs the lesson's checks; it
 // passes only if every check and every requires rule passes and no forbids
 // rule matches. A fresh session, with no command typed, must fail them: a
-// lesson already done when it opens is a bug. Its variants are .sh files, one
-// command a line. In Romanian it is graded where it has its own ro/ setup or
+// lesson already done when it opens is a bug. A block whose info string names
+// a file after its language (```bash tools/find-keys.sh) is that file's text,
+// saved where it comes as the file panel's editor saves it, into a file the
+// commands before it made: how a script lesson's solution writes its script.
+// Its variants are .sh files, one command a line, or .md files read as a
+// solution is. In Romanian it is graded where it has its own ro/ setup or
 // tests, with the Romanian solution.
 //
 // A multi-language course is graded in each language, its target naming one
@@ -53,6 +57,8 @@ import {
   destroyAllSessions,
   destroySession,
   execCommand,
+  readSessionFile,
+  saveSessionFile,
 } from '../src/services/terminal-session.service.js';
 import { runTerminalTests } from '../src/services/terminal-tests.service.js';
 
@@ -99,27 +105,63 @@ function commandLines(text: string): string[] {
   return text.split('\n').filter((line) => line.trim() !== '');
 }
 
-// A terminal lesson's solution: its bash block, from ro/ when it has one there
-function solutionCommands(dir: string, slug: string): string[] {
+// What a terminal solution or variant does, in order: a command typed, or a
+// file's text saved through the file panel's editor
+type TerminalStep = { command: string } | { file: string; content: string };
+
+// The steps of a solution or variant in markdown: each line of a ```bash
+// block a command, a block naming a file its text; other blocks (the output
+// a solution shows) are passed over
+function markdownSteps(md: string): TerminalStep[] {
+  const steps: TerminalStep[] = [];
+  for (const [, info, body] of md.matchAll(/^```([^\n]*)\n([\s\S]*?)^```$/gm)) {
+    const [lang, file] = info.trim().split(/\s+/);
+    if (file) steps.push({ file, content: body });
+    else if (lang === 'bash') steps.push(...commandLines(body).map((command) => ({ command })));
+  }
+  return steps;
+}
+
+// A terminal lesson's solution, from ro/ when it has one there
+function solutionSteps(dir: string, slug: string): TerminalStep[] {
   const own = path.join(dir, `${slug}-solution.md`);
   const file = fs.existsSync(own) ? own : path.join(path.dirname(dir), `${slug}-solution.md`);
-  const bash = fs.readFileSync(file, 'utf8').match(/```bash\n([\s\S]*?)```/);
-  if (!bash) throw new Error(`${file} has no bash block`);
-  return commandLines(bash[1]);
+  const steps = markdownSteps(fs.readFileSync(file, 'utf8'));
+  if (!steps.length) throw new Error(`${file} has no bash block`);
+  return steps;
+}
+
+// A variant: a .md file read as a solution is, else a command a line
+function variantSteps(file: string): TerminalStep[] {
+  const text = fs.readFileSync(file, 'utf8');
+  if (file.endsWith('.md')) return markdownSteps(text);
+  return commandLines(text).map((command) => ({ command }));
+}
+
+// Saves a file as the file panel's editor does: over the version it opened,
+// so the file must be there already, made by a command before it
+async function saveAsEditor(sessionId: string, owner: string, file: string, content: string) {
+  const opened = await readSessionFile(sessionId, owner, file);
+  if (opened.kind !== 'text') throw new Error(`the editor can't open ${file}: ${opened.kind}`);
+  const saved = await saveSessionFile(sessionId, owner, file, content, opened.version);
+  if (!saved.saved) throw new Error(`the editor couldn't save ${file}: ${saved.reason}`);
 }
 
 // Starts a session for the lesson as a student's starts, types the commands
-// into it one by one and runs the lesson's checks
+// into it and saves the files one by one, then runs the lesson's checks
 async function gradeTerminal(
   courseKey: string,
   slug: string,
-  commands: string[],
+  steps: TerminalStep[],
   lang: string,
 ): Promise<TerminalTestResult> {
   const owner = `check:${courseKey}:${process.pid}`;
   const { sessionId } = await createSession(courseKey, slug, owner, lang);
   try {
-    for (const command of commands) await execCommand(sessionId, command, owner);
+    for (const step of steps) {
+      if ('command' in step) await execCommand(sessionId, step.command, owner);
+      else await saveAsEditor(sessionId, owner, step.file, step.content);
+    }
     // Judged in the language the session started in
     return await runTerminalTests(owner, sessionId, courseKey, slug);
   } finally {
@@ -149,7 +191,7 @@ async function checkTerminalLesson(
   let result: TerminalTestResult;
   let fresh: TerminalTestResult;
   try {
-    result = await gradeTerminal(courseKey, slug, solutionCommands(dir, slug), lang);
+    result = await gradeTerminal(courseKey, slug, solutionSteps(dir, slug), lang);
     fresh = await gradeTerminal(courseKey, slug, [], lang);
   } catch (err) {
     console.log(`FAIL  ${label}  ${err instanceof Error ? err.message : String(err)}`);
@@ -173,12 +215,7 @@ async function checkTerminalLesson(
     const shouldPass = name.startsWith('accept-');
     let variant: TerminalTestResult;
     try {
-      variant = await gradeTerminal(
-        courseKey,
-        slug,
-        commandLines(fs.readFileSync(file, 'utf8')),
-        lang,
-      );
+      variant = await gradeTerminal(courseKey, slug, variantSteps(file), lang);
     } catch (err) {
       wrong++;
       console.log(

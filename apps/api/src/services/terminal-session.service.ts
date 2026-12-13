@@ -624,7 +624,7 @@ const START_TIME = (pid: string) => `sed 's/.*) //' /proc/${pid}/stat 2>/dev/nul
 // ends, but in the session of the `docker exec` that started it, and no
 // process can join PID 1's. Rejects when docker fails or runs out of time
 // too, as something of the student's may still run.
-function killLeftoversBut(containerId: string, keep: string[]): Promise<void> {
+export function killLeftoversBut(containerId: string, keep: string[]): Promise<void> {
   // Sets `left` to the student's processes but PID 1, this shell and the
   // spared ones, reading the state, parent, session and start time from
   // /proc/<pid>/stat (fields 3, 4, 6 and 22, counted after the name, see
@@ -930,6 +930,9 @@ export interface SessionView {
   lesson?: SessionLesson;
   project?: string;
   projectLang?: ProjectLang;
+  // The setup's programs, which the judge spares too when it stops what a
+  // script it ran left behind
+  keep: string[];
 }
 
 function langOf(session: Session): ProjectLang {
@@ -986,6 +989,7 @@ function viewOf(session: Session): SessionView {
     lesson: session.lesson && { ...session.lesson },
     project: session.project,
     projectLang: session.projectLang,
+    keep: [...session.keep],
   };
 }
 

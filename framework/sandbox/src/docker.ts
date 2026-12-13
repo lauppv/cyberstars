@@ -27,6 +27,28 @@ export function dockerExec(args: string[], timeout = 10_000, stdin?: string): Pr
   });
 }
 
+// One `docker` CLI call whose exit status is part of the answer: resolves
+// with stdout, stderr and the status whatever the status is, and rejects only
+// when docker couldn't be started, ran out of time, or stdout went past
+// `maxBuffer` (the process is killed then).
+export function dockerRun(
+  args: string[],
+  timeout: number,
+  stdin = '',
+  maxBuffer = 1024 * 1024,
+): Promise<{ stdout: string; stderr: string; status: number }> {
+  return new Promise((resolve, reject) => {
+    const proc = execFile('docker', args, { maxBuffer, timeout }, (err, stdout, stderr) => {
+      if (!err) resolve({ stdout, stderr, status: 0 });
+      else if (typeof err.code === 'number' && !err.killed) {
+        resolve({ stdout, stderr, status: err.code });
+      } else reject(new Error(stderr || err.message));
+    });
+    proc.stdin?.on('error', () => {});
+    proc.stdin?.end(stdin);
+  });
+}
+
 // Stops everything left running in a sandbox once a run or a command is over,
 // like a program's own `&` children, so they can't keep the CPU busy while
 // the sandbox sits idle. `kill -9 -1` reaches every process but PID 1 and the
