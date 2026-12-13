@@ -6,7 +6,9 @@ import { killLeftoversBut, type SessionView } from './terminal-session.service.j
 import { sandbox } from './sandbox.js';
 
 // The terminal judge's `script` check (#711): it runs the student's script
-// itself, on inputs they never saw. Each case is a run of its own in the
+// itself, on inputs the page never shows them (the script runs as the
+// student, so it could copy them into the home folder; a student who can
+// write that can write the tool). Each case is a run of its own in the
 // sandbox, never inside the batch of state probes, and what the run printed
 // and how it ended come back to the server, which alone decides the verdict
 // (terminal-tests.service). Everything here runs as the student.
