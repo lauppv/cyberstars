@@ -1,53 +1,41 @@
-Linux separates command output into two streams:
-
-- **stdout** (stream 1): normal output (what you usually see).
-- **stderr** (stream 2): error messages.
-
-When you use `>`, only stdout is redirected. Errors still appear on screen:
+A command has two ways to print: **standard output**, for its answer, and **standard
+error**, for its complaints. Both reach the screen, so they look the same, but `>` only
+catches the first:
 
 ```bash
-ls real.txt fake.txt > output.txt
+ls notes.txt ghost.txt > list.txt
 ```
 
 ```text
-ls: cannot access 'fake.txt': No such file or directory
+ls: cannot access 'ghost.txt': No such file or directory
 ```
 
-The listing of `real.txt` went into `output.txt`, but the error stayed on screen.
+`notes.txt` went into the file; the complaint still came to the screen.
 
-### Redirecting errors with `2>`
+Each way out has a number: `1` is the output, `2` the errors. `2>` sends the errors
+somewhere:
 
-```bash
-ls real.txt fake.txt 2> errors.txt
-```
+| Written          | Does                                             |
+| ---------------- | ------------------------------------------------ |
+| `2> errors.txt`  | errors into a file                               |
+| `2>> errors.txt` | errors added to a file                           |
+| `2> /dev/null`   | errors thrown away                               |
+| `> all.txt 2>&1` | output into a file, and errors to the same place |
 
-Now errors go into `errors.txt`, and normal output prints to screen.
+`/dev/null` is a special file that swallows everything written to it.
 
-### Discarding errors with `/dev/null`
-
-`/dev/null` is a black hole: anything sent there disappears:
-
-```bash
-ls real.txt fake.txt 2> /dev/null
-```
-
-Only the success output remains; errors vanish silently.
-
-### Combining both streams with `2>&1`
-
-```bash
-ls real.txt fake.txt > all.txt 2>&1
-```
-
-This sends both stdout and stderr into `all.txt`. The `2>&1` means "send stream 2
-wherever stream 1 is going."
+Throw errors away only when you know what they say. Saved, they are often a clue.
 
 ---
 
-## Mission: Ghost File Investigation
+## Mission: The Locked Rooms
 
-Station sensors flagged a reference to `ghost.txt`, a file that may no longer exist. Check `report.txt` and `ghost.txt` in a single listing. What the listing finds stays on screen; any error goes to `logs/errors.log` instead, and never to the screen.
+Run a search for every `.key` file in Halvenor's folders. Some folders are locked to
+you, and `find` complains about each one. Keep the screen for the answer: the paths of
+the keys only. Send the complaints into `~/.cache-sync/notes/locked.txt`: that is the
+list of rooms to open later.
 
 **Expected result**
 
-Only `report.txt` shows on screen, and `logs/errors.log` holds the complaint about `ghost.txt`.
+The screen shows only the paths of the `.key` files `find` could reach, and
+`.cache-sync/notes/locked.txt` holds the complaints about the locked folders.

@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "tr",
+        "pattern": "^(?=.*\\btr\\s)(?=.*note\\.txt)[^>;&]*$"
+      },
+      "expected": "Meet at the archive on Friday. Bring the HX list. -- O.P."
+    },
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "base64",
+        "pattern": "^(?=.*\\bbase64\\s)(?=.*(-d|--decode))(?=.*pin\\.txt)[^>;&]*$"
+      },
+      "expected": "The vault password changes on the first Monday of each month."
+    }
+  ]
+}

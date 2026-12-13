@@ -1,47 +1,44 @@
-În loc de litere, poți seta permisiunile cu un **număr octal de trei cifre**. Fiecare
-cifră reprezintă un grup (user, group, others) și este suma dintre:
+Adminii scriu rar litere. Scriu trei cifre, câte una pentru fiecare grupă: utilizatorul,
+grupul, ceilalți. Fiecare cifră își adună drepturile:
 
-| Permisiune   | Valoare |
-| ------------ | ------- |
-| Citire (r)   | 4       |
-| Scriere (w)  | 2       |
-| Execuție (x) | 1       |
-| Niciuna      | 0       |
+| Drept       | Valoare |
+| ----------- | ------- |
+| `r` citire  | 4       |
+| `w` scriere | 2       |
+| `x` rulare  | 1       |
 
-### Numere uzuale de permisiuni
+Așa că `7` înseamnă `rwx` (4+2+1), `6` înseamnă `rw-` (4+2), `5` înseamnă `r-x` (4+1), `4`
+înseamnă `r--`, iar `0` nimic.
 
-| Număr | Semnificație                        | Șir          |
-| ----- | ----------------------------------- | ------------ |
-| `755` | owner: rwx, group: r-x, others: r-x | `-rwxr-xr-x` |
-| `644` | owner: rw-, group: r--, others: r-- | `-rw-r--r--` |
-| `700` | owner: rwx, group: ---, others: --- | `-rwx------` |
-| `600` | owner: rw-, group: ---, others: --- | `-rw-------` |
-
-### Folosirea lui chmod cu numere
+| Număr | Litere      | Folosit pentru                                                      |
+| ----- | ----------- | ------------------------------------------------------------------- |
+| `755` | `rwxr-xr-x` | un script sau folder pe care îl pot folosi toți, doar tu îl schimbi |
+| `644` | `rw-r--r--` | un fișier pe care îl poate citi oricine                             |
+| `700` | `rwx------` | un folder sau script privat                                         |
+| `600` | `rw-------` | un fișier privat: parole, chei                                      |
 
 ```bash
-chmod 755 script.sh
-chmod 644 citeste-ma.txt
+chmod 600 secrets.txt
 ```
 
-Forma numerică setează toate permisiunile deodată: nu există „adaugă" sau „elimină", înlocuiești întregul set.
+Spre deosebire de `u+x`, un număr pune **toate** drepturile deodată: ce era înainte e
+înlocuit.
 
-### Când folosești fiecare formă?
-
-- **Simbolic** (`u+x`): când vrei să schimbi un singur lucru fără să afectezi restul.
-- **Numeric** (`755`): când știi exact care trebuie să fie permisiunile finale.
+`stat -c %a fișier` afișează drepturile unui fișier ca număr.
 
 ---
 
-## Misiune: Securizează Scriptul Propulsorului
+## Misiune: Închide-ți ascunzătoarea
 
-`control_motor.sh` pornește propulsorul principal și vine cu `citeste-ma.txt`. Securitatea stației stabilește accesul fiecărui fișier dintr-un singur pas, pentru toate cele trei grupuri deodată:
+Deocamdată `.cache-sync` e deschis pentru orice cont de pe server. Încuie-l cu numere:
 
-- `control_motor.sh`: proprietarul poate face orice, grupul îl poate citi și rula, ceilalți nimic.
-- `citeste-ma.txt`: proprietarul îl poate citi și modifica, grupul doar citi, ceilalți nimic.
-
-Apoi mută-le pe amândouă într-un folder nou `sala-motoare`.
+- folderul `.cache-sync`: totul pentru tine, nimic pentru altcineva;
+- fișierele de dovezi `hx-moves.txt` și `report.txt`: tu le citești și le schimbi, nimeni
+  altcineva nimic;
+- scriptul tău `tools/collect.sh`: tu îl citești, îl schimbi și îl rulezi, nimeni
+  altcineva nimic.
 
 **Rezultat așteptat**
 
-Ambele fișiere stau în `sala-motoare` exact cu accesul de mai sus.
+`.cache-sync` e `700`, cele două fișiere de dovezi sunt `600`, iar `collect.sh` e `700`,
+toate puse cu numere.

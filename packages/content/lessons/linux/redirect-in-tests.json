@@ -2,14 +2,15 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "cat life-support/headcount.txt",
-      "expected": "6"
+      "cmd": "cat .cache-sync/proof/hx-count.txt",
+      "expected": "71"
     }
   ],
   "requires": [
     {
       "kind": "command",
-      "pattern": "^(?=.*\\bwc\\b)(?=.*<\\s*crew\\.txt)"
+      "name": "wc",
+      "pattern": "^(?=.*<\\s*\\S*hx-moves\\.txt)(?=.*\\bwc\\s)"
     }
   ]
 }

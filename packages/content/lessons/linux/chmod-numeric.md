@@ -1,48 +1,43 @@
-Instead of letters, you can set permissions with a **three-digit octal number**. Each
-digit represents one group (user, group, others) and is the sum of:
+Admins rarely write letters. They write three digits, one for each group: the user, the
+group, others. Each digit adds up its rights:
 
-| Permission  | Value |
+| Right       | Worth |
 | ----------- | ----- |
-| Read (r)    | 4     |
-| Write (w)   | 2     |
-| Execute (x) | 1     |
-| None        | 0     |
+| `r` read    | 4     |
+| `w` write   | 2     |
+| `x` execute | 1     |
 
-### Common permission numbers
+So `7` is `rwx` (4+2+1), `6` is `rw-` (4+2), `5` is `r-x` (4+1), `4` is `r--`, and `0` is
+nothing.
 
-| Number | Meaning                             | String       |
-| ------ | ----------------------------------- | ------------ |
-| `755`  | owner: rwx, group: r-x, others: r-x | `-rwxr-xr-x` |
-| `644`  | owner: rw-, group: r--, others: r-- | `-rw-r--r--` |
-| `700`  | owner: rwx, group: ---, others: --- | `-rwx------` |
-| `600`  | owner: rw-, group: ---, others: --- | `-rw-------` |
-
-### Using chmod with numbers
+| Number | Letters     | Used for                                                 |
+| ------ | ----------- | -------------------------------------------------------- |
+| `755`  | `rwxr-xr-x` | a script or folder everyone may use, only you may change |
+| `644`  | `rw-r--r--` | a file everyone may read                                 |
+| `700`  | `rwx------` | a private folder or script                               |
+| `600`  | `rw-------` | a private file: passwords, keys                          |
 
 ```bash
-chmod 755 script.sh
-chmod 644 readme.txt
+chmod 600 secrets.txt
 ```
 
-The numeric form sets all permissions at once: there is no "add" or "remove", you
-replace the entire set.
+Unlike `u+x`, a number sets **all** the rights at once: whatever was there before is
+replaced.
 
-### When to use which form?
-
-- **Symbolic** (`u+x`): when you want to change one thing without affecting the rest.
-- **Numeric** (`755`): when you know exactly what the final permissions should be.
+`stat -c %a file` prints a file's rights as a number.
 
 ---
 
-## Mission: Lock Down the Thruster Script
+## Mission: Close Your Hideout
 
-`engine_control.sh` fires the main thruster and ships with `readme.txt`. Station security sets each file's access in a single step, all three groups at once:
+So far `.cache-sync` is open to every account on the server. Lock it with numbers:
 
-- `engine_control.sh`: the owner can do everything, the group can read and run it, others get nothing.
-- `readme.txt`: the owner can read and change it, the group can only read it, others get nothing.
-
-Then move both into a new `engine-bay` folder.
+- the `.cache-sync` folder: everything for you, nothing for anyone else;
+- the proof files `hx-moves.txt` and `report.txt`: you read and change them, nobody else
+  anything;
+- your script `tools/collect.sh`: you read, change and run it, nobody else anything.
 
 **Expected result**
 
-Both files sit in `engine-bay` with exactly the access above.
+`.cache-sync` is `700`, the two proof files are `600`, and `collect.sh` is `700`, all set
+with numbers.

@@ -1,47 +1,40 @@
-So far `grep` searched one file. But what if you do not know _which_ file contains
-the word, only that it is somewhere in a folder full of files and sub-folders?
+You rarely know which file holds what you want. So you search a whole folder, and
+every folder inside it.
 
-The `-r` option (**recursive**) tells `grep` to search **every file in a whole
-directory tree**.
+`-r` (recursive) makes `grep` go through a folder and everything under it. Each match
+comes with the file it was found in:
 
 ```bash
-grep -r "sector 7" logs
+grep -r TODO projects
 ```
 
 ```text
-logs/january.log:Mission to sector 7 approved.
-logs/old/archive.log:Sector 7 survey complete.
+projects/shop/cart.js:// TODO: check the total
+projects/blog/build.sh:# TODO: add the images
 ```
 
-Notice the output now starts with the file name of each match, then a colon, then
-the matching line. That way you know _where_ every hit came from.
+With no folder named, `grep -r` searches the folder you stand in, and the paths start
+from there.
 
-### Searching from the current folder
+Two options go well with it:
 
-A single dot `.` means "the current directory". To search everything under where you
-stand:
+| Option             | Does                                                     |
+| ------------------ | -------------------------------------------------------- |
+| `-l`               | prints only the names of the files that match, each once |
+| `--include='*.sh'` | searches only the files whose name fits the pattern      |
 
-```bash
-grep -r "error" .
-```
-
-### Combine with other options
-
-Recursive search works with the options you already know:
-
-```bash
-grep -ri "error" logs     # recursive + case-insensitive
-grep -rn "error" logs     # recursive + line numbers
-```
-
-`grep -r` is how you answer "is this word mentioned _anywhere_ in my project?".
+`-ri` together searches every folder and ignores capitals: often the first thing to
+try.
 
 ---
 
-## Mission: Failure Investigation
+## Mission: The Vault
 
-A recurring malfunction has been reported. The `logs` folder holds logs spread over several sub-folders, and the maintenance team needs every mention of `failure` in any of them, with the file each one came from. One of those failures is in the coolant pump: pull the log that reports it out as evidence, copied to `investigation/evidence.log`.
+The admins keep a vault of passwords, and somewhere among Halvenor's two hundred files
+one of them wrote the vault's password into a file. Stand in the bank's main folder and
+search all of it.
 
 **Expected result**
 
-You see every `failure` line with its file, and `investigation/evidence.log` is a copy of the log that reports the coolant pump failure.
+The line that holds the vault's password is on the screen, with the path of the file
+it is in.

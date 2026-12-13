@@ -1,40 +1,35 @@
-Ai învățat că `>` suprascrie un fișier. Când vrei să **adaugi** linii noi la sfârșit
-fără să distrugi conținutul existent, folosește `>>` (săgeată dublă).
-
-Tiparul este: `COMANDĂ >> FIȘIER`.
+`>` ia fișierul de la capăt de fiecare dată. Ca să adaugi la sfârșitul unui fișier și să
+păstrezi ce conține deja, folosește `>>`:
 
 ```bash
-echo "Intrarea 1: andocare finalizata" >> nava.log
-echo "Intrarea 2: marfa incarcata" >> nava.log
-cat nava.log
+echo "Monday: checked" >> diary.txt
+echo "Tuesday: checked" >> diary.txt
+cat diary.txt
 ```
 
 ```text
-Intrarea 1: andocare finalizata
-Intrarea 2: marfa incarcata
+Monday: checked
+Tuesday: checked
 ```
 
-Ambele linii s-au păstrat. Fiecare `>>` adaugă la final.
+Fiecare `>>` scrie după ultima linie. Dacă fișierul nu există, `>>` îl creează, ca `>`.
 
-### `>` vs `>>`
+Așa cresc logurile și așa construiești un fișier din mai multe comenzi: fiecare își
+adaugă partea.
 
-| Operator | Comportament         |
-| -------- | -------------------- |
-| `>`      | Creează / suprascrie |
-| `>>`     | Creează / adaugă     |
-
-Dacă fișierul nu există încă, ambii operatori `>` și `>>` îl vor crea. Diferența
-contează doar atunci când fișierul are deja conținut.
-
-Un tipar des întâlnit este să folosești `>` o dată ca să pornești de la zero, apoi `>>`
-ca să acumulezi date în timp, ca un jurnal de stație care crește cu fiecare tură.
+Greșeala de evitat: un singur `>` unde voiai `>>` golește fișierul. Nu există undo, așa
+că citește linia înainte să apeși Enter.
 
 ---
 
-## Misiune: Actualizarea Jurnalului de Tură
+## Misiune: Încă două luni
 
-Ofițerul de gardă care pleacă a început `misiune.log` cu secvența de lansare. Tura ta adaugă două intrări după ea, `stare: scuturi nominale` și apoi `stare: echipaj pregatit`, iar prima intrare trebuie să rămână. Apoi păstrează un backup ca `arhiva/misiune-backup.log`.
+`hx-moves.txt` conține mutările HX din noiembrie. Registrele mai vechi ale Halvenor sunt
+în `archive`: `2026-09.log` și `2026-10.log`. Adaugă liniile HX din septembrie la
+sfârșitul fișierului, apoi pe cele din octombrie, și păstrează-le pe cele din noiembrie
+unde sunt.
 
 **Rezultat așteptat**
 
-`misiune.log` ține cele trei linii de stare în ordine, iar backup-ul e identic cu el.
+`.cache-sync/proof/hx-moves.txt` conține liniile HX din noiembrie, apoi pe cele din
+septembrie, apoi pe cele din octombrie, fiecare în ordinea registrului ei.

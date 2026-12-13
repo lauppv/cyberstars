@@ -1,66 +1,45 @@
-Plain `grep` is useful, but a few options make it far smarter.
+Often you don't want the lines themselves but a fact about them: how many there are, on
+which line they sit, or every line except those. A few options answer that.
 
-### Ignore case: `grep -i`
-
-By default `grep` is case-sensitive: `Error` and `error` are different. The `-i`
-option makes the search **case-insensitive**:
-
-```bash
-grep -i error system.log
-```
-
-This matches `error`, `Error`, `ERROR`, and any mix.
-
-### Count matches: `grep -c`
-
-The `-c` option prints just the number of matching lines, not the lines
-themselves:
+| Option | Does                                                                      |
+| ------ | ------------------------------------------------------------------------- |
+| `-i`   | ignores capital and small letters: `error`, `Error` and `ERROR` all match |
+| `-c`   | prints only how many lines match                                          |
+| `-n`   | puts each line's number in front of it                                    |
+| `-v`   | turns it around: the lines that do **not** match                          |
+| `-w`   | matches whole words only: `port` no longer finds `report`                 |
 
 ```bash
-grep -c warning system.log
+grep -c error server.log
 ```
 
 ```text
-3
+14
 ```
 
-### Invert the match: `grep -v`
-
-The `-v` option flips the search: it prints lines that **do NOT** contain the word:
-
 ```bash
-grep -v info system.log
-```
-
-This hides every `info` line and shows everything else.
-
-### Show line numbers: `grep -n`
-
-The `-n` option puts the line number in front of each match:
-
-```bash
-grep -n error system.log
+grep -n "disk full" server.log
 ```
 
 ```text
-5:error: sensor 3 offline
+212:10:02 error disk full
 ```
 
-Options combine, just like with `ls`: `grep -in error system.log` is case-insensitive
-_and_ numbered.
+Options combine like any other: `grep -ic error server.log` counts the matching lines,
+whatever their capitals.
 
 ---
 
-## Mission: Shift-End Log Summary
+## Mission: Who Knocked
 
-Before handing off to the night crew, sum up `system.log` with three searches:
+Halvenor's login log, `auth.log`, has 1,200 lines. Answer two questions with it:
 
-1. How many routine `info` lines were logged? The number alone, not the lines.
-2. Everything that is not a `warning`, so the night crew sees the rest at a glance.
-3. The `warning` lines, each with its position in the file, so the crew can jump straight to them.
-
-Then file a copy of the log for the next shift as `handoff/night-brief.log`.
+1. How many lines report a failed login? The log writes it in more than one way:
+   with capitals, without, at the start of a word or in the middle.
+2. On which lines does the head of IT, user `mkessler`, appear? Show those lines with
+   their numbers.
 
 **Expected result**
 
-You see a single number, then the lines with no warning in them, then the warnings with their line numbers, and the copy waits in `handoff`.
+The count of failed-login lines is on the screen, a number alone, and so are
+`mkessler`'s lines, each with its line number in front.

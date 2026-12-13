@@ -1,43 +1,43 @@
-Every program running on a Linux system is called a **process**. Each process has a
-unique number: its **PID** (Process ID). The `ps` command shows you a snapshot of
-processes running right now.
+Every program that runs is a **process**, with a number of its own, the **PID**
+(process ID). When a server is slow, the first question is what is running on it.
 
-By itself, `ps` shows only processes attached to your current terminal session:
-
-```bash
-ps
-```
-
-```text
-  PID TTY          TIME CMD
- 1201 pts/0    00:00:00 bash
- 1245 pts/0    00:00:00 ps
-```
-
-That is usually just your shell and `ps` itself. To see all processes on the
-system, use `ps aux`:
+**ps** lists processes. Alone it shows only the ones started from your terminal. To see
+every process on the machine with its full command line:
 
 ```bash
 ps aux
 ```
 
 ```text
-USER       PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
-root         1  0.0  0.1  16956  1024 ?        Ss   08:00   0:01 /sbin/init
-student   1201  0.0  0.2  22340  2048 pts/0    S    09:12   0:00 bash
-student   1245  0.0  0.1  18432   896 pts/0    R+   09:15   0:00 ps aux
+USER   PID %CPU %MEM    VSZ   RSS TTY  STAT START TIME COMMAND
+ana      1  0.0  0.1   4200  3100 ?    Ss   09:00 0:00 /sbin/init
+ana    412  0.3  1.2  98000 24000 ?    S    09:01 0:04 /usr/bin/backup --daily
 ```
 
-The columns tell you: who owns the process, its PID, resource usage, and the
-command that started it. When the station feels sluggish, `ps aux` is your first
-diagnostic tool.
+The columns that matter most: `PID`, `%CPU` and `%MEM` (how much of the processor and
+the memory it uses), and `COMMAND`, the full command line it was started with.
+`ps -ef` is another common way to ask for the same list.
+
+To find one process without reading the whole list, **pgrep** searches them by name;
+`-a` prints each match's full command line beside its PID, and `-f` searches the whole
+command line, not only the name:
+
+```bash
+pgrep -af backup
+```
+
+```text
+412 /usr/bin/backup --daily
+```
 
 ---
 
-## Mission: Engineering Health Check
+## Mission: The Night Shift
 
-Engineering just radioed in: they need written proof that the reactor monitoring program is still running, or the bridge stops getting temperature readings. Save the reactor's line from the station's full process list, and only the reactor's, as `health-check/reactor-status.txt`, straight from the list, not typed by hand.
+Halvenor's server has been slow since last night. Show every process on it, each with
+its full command line. Then find the line of the client export job alone, by its name.
 
 **Expected result**
 
-`health-check/reactor-status.txt` holds the reactor monitor's line from the process list, with its user, its process id and its full command.
+The full list of processes, with their command lines, is on the screen, and so is the
+export job's line with its PID, found by name.

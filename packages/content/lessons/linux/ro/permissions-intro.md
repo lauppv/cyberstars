@@ -1,41 +1,44 @@
-Fiecare fișier din Linux are **permisiuni** care controlează cine îl poate citi, modifica sau executa.
-Rulează `ls -l` și uită-te la prima coloană:
+Fiecare fișier spune cine ce are voie să facă cu el. `ls -l` arată asta, în prima coloană:
 
 ```bash
 ls -l
 ```
 
 ```text
--rwxr-xr-- 1 student echipaj  4096 Jan 10 08:00 lanseaza.sh
--rw-r--r-- 1 student echipaj  2048 Jan 10 08:00 config.txt
-drwxr-x--- 2 student echipaj  4096 Jan 10 08:00 jurnale
+-rwxr-xr-x 1 ana staff 220 Mar 3 10:02 build.sh
+-rw-r----- 1 ana staff 940 Mar 3 10:05 notes.txt
+drwx------ 2 ana staff 4096 Mar 3 10:07 private
 ```
 
-Șirul de permisiuni are 10 caractere. Primul indică tipul (`-` = fișier, `d` =
-director). Restul de 9 sunt împărțite în trei grupuri de câte trei:
+Primul caracter e felul: `-` un fișier, `d` un folder, `l` un link. Apoi vin trei grupe de
+câte trei litere:
 
-| Poziții | Cine                  | Semnificație                           |
-| ------- | --------------------- | -------------------------------------- |
-| 2-4     | **u**ser (proprietar) | `rwx` = citire, scriere, execuție      |
-| 5-7     | **g**rup              | `r-x` = citire, fără scriere, execuție |
-| 8-10    | **o**thers (ceilalți) | `r--` = doar citire                    |
+| Litere           | Pentru                                             |
+| ---------------- | -------------------------------------------------- |
+| primul `rwx`     | **utilizatorul** care deține fișierul (aici `ana`) |
+| al doilea `rwx`  | **grupul** căruia îi aparține (`staff`)            |
+| al treilea `rwx` | **ceilalți**: toți ceilalți                        |
 
-O liniuță (`-`) înseamnă că permisiunea respectivă nu este acordată.
+În fiecare grupă, `r` înseamnă citire (read), `w` scriere, adică schimbare (write), `x`
+rulare (execute). Un `-` înseamnă că acel drept lipsește. Așa că `-rw-r-----` se citește:
+proprietarul poate citi și schimba fișierul, grupul poate doar să-l citească, ceilalți nu
+pot face nimic.
 
-### Ce înseamnă r, w, x?
+La un folder literele înseamnă ceva mai mult: `r` îi listează numele, `w` adaugă sau
+șterge fișiere din el, iar `x` te lasă să intri, cu `cd` sau printr-o cale.
 
-- **r** (read): vezi conținutul fișierului.
-- **w** (write): modifici sau ștergi fișierul.
-- **x** (execute): rulezi fișierul ca program/script.
-
-Pentru directoare: `r` = listezi conținutul, `w` = adaugi/ștergi fișiere, `x` = intri în el (`cd`).
+După litere vin proprietarul și grupul, mărimea, ora ultimei schimbări și numele.
 
 ---
 
-## Misiune: Auditul de Securitate
+## Misiune: Ușa deschisă
 
-Comandantul stației a ordonat un audit al permisiunilor pe stația ta de lucru. Păstrează raportul ca `raport-audit/audit.txt`: pentru fiecare fișier din directorul tău personal, tipul, permisiunile, proprietarul și mărimea lui, direct din sistem, nu scrise de mână.
+Joburile adminilor stau în `halvenor/ops/jobs`, iar notițele lor spun că unul dintre ele
+are permisiuni pe care nu le-a reparat nimeni. Uită-te la listarea lungă a acelui folder
+și găsește **scriptul pe care orice utilizator al serverului îl poate schimba**.
+Copiază-l, doar pe el, în `~/.cache-sync/proof`.
 
 **Rezultat așteptat**
 
-`raport-audit/audit.txt` listează fiecare fișier din directorul tău personal cu șirul lui de permisiuni, proprietarul și mărimea.
+Listarea lungă a folderului de joburi e pe ecran, iar singurul script pe care îl poate
+schimba oricine e copiat în `.cache-sync/proof`, singur.

@@ -1,11 +1,7 @@
 ```bash
-chmod u+x deploy.sh
-chmod o-r deploy.sh
-ls -l deploy.sh
-mkdir deploy-ready
-cp deploy.sh deploy-ready/
-```
-
-```text
--rwxr----- 1 student student 69 May 16 10:00 deploy.sh
+ls -ld hr
+chmod u+rwx hr
+ls -l hr
+chmod u+r hr/bonus-2026.txt
+cp hr/bonus-2026.txt ~/.cache-sync/proof/
 ```

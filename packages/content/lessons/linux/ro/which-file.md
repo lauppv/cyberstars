@@ -1,70 +1,43 @@
-Două comenzi mici, dar foarte utile, îți completează arsenalul de căutare:
-**which** și **file**.
+Un nume poate minți. Un fișier numit `photo.jpg` poate conține text, iar o comandă numită
+`ls` ar putea fi, în teorie, orice program. Două comenzi îți spun adevărul.
 
-### Unde se află o comandă? `which`
-
-Când scrii `ls`, Linux rulează un program stocat undeva pe disc. Comanda which
-îți spune _exact unde_ se află acel program:
+**file** se uită în interiorul unui fișier, nu la numele lui, și spune ce conține:
 
 ```bash
-which ls
+file report.pdf holiday.jpg notes
 ```
 
 ```text
-/bin/ls
+report.pdf:  PDF document, version 1.7
+holiday.jpg: JPEG image data, JFIF standard 1.01
+notes:       ASCII text
 ```
 
+**which** spune unde stă de fapt o comandă: ce program rulează când îi scrii numele.
+
 ```bash
-which grep
+which python3
 ```
 
 ```text
-/usr/bin/grep
+/usr/bin/python3
 ```
 
-E util când vrei să știi dacă o comandă este sau nu instalată: dacă `which` nu
-afișează nimic, comanda nu a fost găsită.
-
-### Ce fel de fișier este acesta? `file`
-
-Numele unui fișier nu îți spune întotdeauna ce se află în el. Comanda file
-inspectează conținutul și raportează tipul:
-
-```bash
-file notite.txt
-```
-
-```text
-notite.txt: ASCII text
-```
-
-```bash
-file photo.png
-```
-
-```text
-photo.png: PNG image data
-```
-
-`file` se uită la octeții reali, deci are dreptate chiar și când extensia lipsește
-sau este greșită.
-
-| Comandă | Întrebarea la care răspunde           |
-| ------- | ------------------------------------- |
-| `which` | „Unde este instalat acest _program_?” |
-| `file`  | „Ce _tip_ de fișier este acesta?”     |
+Majoritatea programelor stau în `/usr/bin`. Când `which` nu afișează nimic, aici nu
+există un astfel de program. `type ls` spune mai mult: dacă un nume e un program, un
+cuvânt pe care bash îl știe singur sau o scurtătură pe care a pus-o cineva.
 
 ---
 
-## Misiune: Sonda pentru Date Necunoscute
+## Misiune: Nu e o fotografie
 
-O scanare de rutină a găsit `mister.dat` în directorul tău personal. Nimeni nu știe ce ține, iar numele lui nu spune nimic.
+`halvenor/data/photos` conține pozele de la petrecerea biroului. Una dintre ele nu e deloc
+o poză: cineva a ascuns text în spatele numelui unei fotografii. Află care.
 
-1. Înainte să ai încredere în unelte, află unde e instalat programul care numără liniile.
-2. Află ce fel de date ține de fapt `mister.dat`, fără să-l deschizi.
-3. Dacă se dovedește că se poate citi, citește-l.
-4. Arhivează-l sub un nume care are sens: o copie într-un folder nou `identificat` ca `readme.txt`.
+Apoi află unde stă de fapt programul `shred`, pe care îl apelează scriptul de curățenie
+al adminilor.
 
 **Rezultat așteptat**
 
-Vezi unde stă numărătorul de linii, ce fel de fișier e `mister.dat` și mesajul lui, iar `identificat/readme.txt` e o copie a lui.
+Fișierul care conține text în loc de poză e numit pe ecran, cu ce conține de fapt, și la
+fel calea completă a lui `shred`.

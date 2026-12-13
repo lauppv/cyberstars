@@ -1,20 +1,24 @@
 {
   "checks": [
     {
-      "kind": "file_contains",
-      "path": "health-check/reactor-status.txt",
-      "text": "/usr/bin/reactor-monitor --port=7700"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "ps",
+        "pattern": "^\\s*ps\\s+(aux|-\\S*e\\S*f\\S*|-\\S*f\\S*e\\S*|ax\\S*|-\\S*A\\S*f)\\s*$"
+      },
+      "expected": "/usr/bin/halvenor-web --port=8080\n/usr/bin/halvenor-mail --queue=outbox\n/opt/halvenor/export-clients --month=2026-11",
+      "match": "ends"
     },
     {
-      "kind": "command_output",
-      "cmd": "grep -c -e life-support -e nav-computer health-check/reactor-status.txt",
-      "expected": "0"
-    }
-  ],
-  "requires": [
-    {
-      "kind": "command",
-      "pattern": "^(?=.*\\bps\\b)(?=.*>)"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "pgrep",
+        "pattern": "^\\s*pgrep\\s[^|;&<>]*export"
+      },
+      "expected": "/opt/halvenor/export-clients --month=2026-11",
+      "match": "ends"
     }
   ]
 }

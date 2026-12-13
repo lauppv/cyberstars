@@ -1,0 +1,1 @@
+grep Password app.log

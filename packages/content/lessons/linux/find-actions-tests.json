@@ -1,0 +1,26 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "ls .cache-sync/keys",
+      "expected": "export.key\ngateway.key\nhx-4471.key\nsigning.key\nssh-old.key\nvault.key"
+    },
+    {
+      "kind": "files_equal",
+      "a": "halvenor/deploy/2025/signing.key",
+      "b": ".cache-sync/keys/signing.key"
+    },
+    {
+      "kind": "files_equal",
+      "a": "halvenor/ops/tools/old/ssh-old.key",
+      "b": ".cache-sync/keys/ssh-old.key"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "find",
+      "pattern": "^\\s*find\\s.*-exec\\s"
+    }
+  ]
+}

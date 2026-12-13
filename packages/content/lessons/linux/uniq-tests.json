@@ -2,14 +2,15 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "awk '{print $2, $1}' security/access-tally.txt",
-      "expected": "Voss 4\nTanaka 3\nChen 2"
+      "cmd": "cat .cache-sync/proof/senders-tally.txt",
+      "expected": "      9 C10234\n      7 C10871\n      6 C10045\n      4 C10530\n      3 C10302\n      2 C10999\n      1 C10118"
     }
   ],
   "requires": [
     {
       "kind": "command",
-      "pattern": "^(?=.*\\buniq\\b)(?=.* -\\S*c)"
+      "name": "uniq",
+      "pattern": "\\|\\s*uniq\\s+(-\\S+\\s+)*-\\S*c"
     }
   ]
 }

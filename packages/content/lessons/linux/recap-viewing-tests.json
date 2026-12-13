@@ -1,20 +1,31 @@
 {
-  "requires": [
+  "checks": [
     {
-      "kind": "command",
-      "pattern": "^(?=.*\\bcat\\b)(?=.*summary\\.log)"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "cat",
+        "pattern": "^\\s*(\\S*/)?(cat|head)\\s[^;&|#`$()<>]*hx-accounts\\.csv[^;&|#`$()<>]*$"
+      },
+      "expected": "account,opened,owner,bank\nHX-4471,2023-03-02,Corvel Trading,Nordbank\nHX-2208,2023-03-02,Corvel Trading,Nordbank\nHX-9035,2024-01-15,Pryce Family Trust,Island Bank"
     },
     {
-      "kind": "command",
-      "pattern": "^(?=.*\\bhead\\b)(?=.*(^|\\D)3(\\D|$))(?=.*events\\.log)"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "tail",
+        "pattern": "^(?=.*transfers\\.log)\\s*\\(?\\s*(\\S*/)?tail(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
+      },
+      "expected": "2026-12-22 02:55 moved 13.32 EUR to HX-4471\n2026-12-22 02:56 moved 24.83 EUR to HX-4471\n2026-12-22 02:57 moved 18.80 EUR to HX-4471\n2026-12-22 02:58 moved 23.77 EUR to HX-2208\n2026-12-22 02:59 moved 23.15 EUR to HX-2208"
     },
     {
-      "kind": "command",
-      "pattern": "^(?=.*\\btail\\b)(?=.*(^|\\D)3(\\D|$))(?=.*events\\.log)"
-    },
-    {
-      "kind": "command",
-      "pattern": "^(?=.*\\bwc\\b)(?=.* -\\S*l)(?=.*errors\\.log)"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "wc",
+        "pattern": "^(?=.*\\s-\\S*l)\\s*\\(?\\s*(\\S*/)?wc(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
+      },
+      "expected": "1214 moves-2026.txt"
     }
   ]
 }

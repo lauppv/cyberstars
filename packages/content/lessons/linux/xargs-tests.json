@@ -1,0 +1,14 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "xargs",
+        "pattern": "^(?=.*\\bfind\\s)(?=.*\\|\\s*xargs\\s+(-\\S+\\s+)*grep\\s)(?=.*HX-9035)[^>;&]*$"
+      },
+      "expected": "backups/weekly/payouts-2026-w44.csv\ndata/exports/payouts-nov.csv\nreports/trust-review.csv",
+      "match": "paths"
+    }
+  ]
+}

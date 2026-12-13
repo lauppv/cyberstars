@@ -1,0 +1,9 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "test -L .cache-sync/pay.conf && readlink -f .cache-sync/pay.conf",
+      "expected": "/home/student/halvenor/app/config/payments.conf"
+    }
+  ]
+}

@@ -1,41 +1,44 @@
-Every file on Linux has **permissions** that control who can read, write, or execute it.
-Run `ls -l` and look at the first column:
+Every file says who may do what with it. `ls -l` shows it, in the first column:
 
 ```bash
 ls -l
 ```
 
 ```text
--rwxr-xr-- 1 student crew  4096 Jan 10 08:00 launch.sh
--rw-r--r-- 1 student crew  2048 Jan 10 08:00 config.txt
-drwxr-x--- 2 student crew  4096 Jan 10 08:00 logs
+-rwxr-xr-x 1 ana staff 220 Mar 3 10:02 build.sh
+-rw-r----- 1 ana staff 940 Mar 3 10:05 notes.txt
+drwx------ 2 ana staff 4096 Mar 3 10:07 private
 ```
 
-The permission string has 10 characters. The first is the type (`-` = file, `d` =
-directory). The remaining 9 split into three groups of three:
+The first character is the kind: `-` a file, `d` a folder, `l` a link. Then come three
+groups of three letters:
 
-| Positions | Who              | Meaning                         |
-| --------- | ---------------- | ------------------------------- |
-| 2-4       | **u**ser (owner) | `rwx` = read, write, execute    |
-| 5-7       | **g**roup        | `r-x` = read, no write, execute |
-| 8-10      | **o**thers       | `r--` = read only               |
+| Letters      | For                                         |
+| ------------ | ------------------------------------------- |
+| first `rwx`  | the **user** who owns the file (`ana` here) |
+| second `rwx` | the **group** it belongs to (`staff`)       |
+| third `rwx`  | **others**: everyone else                   |
 
-A dash (`-`) means that permission is not granted.
+In each group, `r` is read, `w` write (change), `x` execute (run). A `-` means that
+right is missing. So `-rw-r-----` reads: the owner may read and change it, the group may
+only read it, others may do nothing.
 
-### What do r, w, x mean?
+For a folder the letters mean a little more: `r` lists its names, `w` adds or removes
+files in it, and `x` lets you go in, with `cd` or through a path.
 
-- **r** (read): view the file's contents.
-- **w** (write): modify or delete the file.
-- **x** (execute): run the file as a program/script.
-
-For directories: `r` = list contents, `w` = add/remove files, `x` = enter (`cd`).
+After the letters come the owner and the group, the size, the time of the last change
+and the name.
 
 ---
 
-## Mission: Security Audit
+## Mission: The Open Door
 
-The station commander has ordered a permissions audit of your workstation. File the record as `audit-report/audit.txt`: for every file in your home directory, its type, its permissions, its owner and its size, straight from the system, not typed by hand.
+The admins' jobs live in `halvenor/ops/jobs`, and their notes say one of them has
+permissions nobody fixed. Look at the long listing of that folder and find the
+**script that every user on the server may change**. Copy it, and only it, into
+`~/.cache-sync/proof`.
 
 **Expected result**
 
-`audit-report/audit.txt` lists every file in your home directory with its permission string, owner and size.
+The long listing of the jobs folder is on the screen, and the one script everyone may
+change is copied into `.cache-sync/proof`, alone.

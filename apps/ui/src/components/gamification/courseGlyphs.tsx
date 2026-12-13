@@ -151,7 +151,20 @@ const PART_GLYPHS: Record<string, ReactNode> = {
       <path d="M-8 -3 V-8 A8 8 0 0 1 8 -8 V-3 M0 4 V9" />
     </>
   ),
+  'first-tool': (
+    <>
+      <rect x="-15" y="-15" width="30" height="30" rx="3" />
+      <path d="M-8 -6 L-3 -1 L-8 4 M0 5 H8" />
+    </>
+  ),
   watchdog: <path d="M-18 2 H-9 L-5 -10 L1 14 L5 2 H18" />,
+  archives: <path d="M-18 -14 H18 V-7 H-18 Z M-16 -7 V14 H16 V-7 M-5 -1 H5" />,
+  toolkit: (
+    <>
+      <rect x="-17" y="-5" width="34" height="19" rx="2" />
+      <path d="M-7 -5 V-11 H7 V-5 M-17 4 H17" />
+    </>
+  ),
   // Git: what the student does to the history in each part
   'first-repository': (
     <>

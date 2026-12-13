@@ -1,49 +1,42 @@
-When a file is no longer needed, the **rm** command (**remove**) deletes it.
+Temporary files pile up: drafts, copies, half-done exports. **rm** (remove) deletes
+them:
 
 ```bash
-rm old-notes.txt
+rm draft.txt
 ```
 
-The file is gone immediately. Run `ls` to confirm it disappeared.
-
-### A serious warning
-
-There is **no recycle bin** in the terminal. `rm` does not move files to trash. It
-**destroys them permanently**. There is no "undo".
-
-So before you press Enter, always read your command twice. A good habit is to `ls`
-first and make sure you are deleting exactly what you mean to.
-
-### Deleting several files
-
-`rm` accepts multiple names:
+Name several and it deletes them all:
 
 ```bash
-rm log1.txt log2.txt log3.txt
+rm a.txt b.txt old/c.txt
 ```
 
-### Asking before each delete: `rm -i`
+There is no bin in the terminal. A file deleted with `rm` is gone, and nothing on the
+machine brings it back. So you look before you delete:
 
-The `-i` option (**interactive**) makes `rm` ask for confirmation before removing each
-file:
+1. `ls` the folder and read the names.
+2. Then `rm` exactly those files.
 
-```bash
-rm -i important.txt
-```
+Two options make it safer:
 
-```text
-rm: remove regular file 'important.txt'?
-```
+| Option | Does                                                          |
+| ------ | ------------------------------------------------------------- |
+| `-i`   | asks before each file; `y` deletes it, anything else keeps it |
+| `-v`   | says each file it deletes                                     |
 
-You type `y` to confirm or `n` to cancel. For beginners, `rm -i` is a safe habit when
-deleting anything you are unsure about.
+`rm` refuses a folder; the next lesson shows how folders go.
 
 ---
 
-## Mission: Purge Junk Data
+## Mission: Clear the Leftovers
 
-A maintenance scan flagged junk cluttering your home directory. Only the mission file matters, and there is no undo for deleting, so first put a copy of it in a new `keep` folder. Then clear out every other file in your home directory.
+Your folder has leftovers from earlier: two drafts in `notes`, and a copy of the
+admins' to-do list in `proof` that you no longer need.
+
+Delete those three files. Keep everything else, your own `todo.txt` and the cache files
+included.
 
 **Expected result**
 
-Your home directory holds the mission file and `keep` with its copy, and nothing else.
+The two drafts and the copy of the to-do list are gone, and the rest of
+`.cache-sync` is still there.

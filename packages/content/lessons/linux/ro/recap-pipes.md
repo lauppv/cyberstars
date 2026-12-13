@@ -1,22 +1,34 @@
-Capitolul 5 a fost despre unde ajunge ce afișează o comandă: într-un fișier, la sfârșitul unuia, departe de ecran sau direct în comanda următoare.
+Unde merge rezultatul, într-un singur tabel:
 
-Cu ele poți construi un raport întreg din date brute fără să scrii tu vreo linie din el. Fiecare comandă face un singur lucru; să le legi e partea ta.
+| Scris              | Face                                             |
+| ------------------ | ------------------------------------------------ |
+| `cmd > fișier`     | rezultatul într-un fișier, golit întâi           |
+| `cmd >> fișier`    | rezultatul adăugat la sfârșitul unui fișier      |
+| `cmd < fișier`     | fișierul ca intrare a comenzii                   |
+| `cmd1 \| cmd2`     | rezultatul primei ca intrare a celei de-a doua   |
+| `cmd 2> fișier`    | erorile într-un fișier; `2> /dev/null` le aruncă |
+| `... \| xargs cmd` | liniile ca argumente ale unei comenzi            |
+
+Un raport înseamnă multe comenzi mici care adaugă la un fișier: `>` pentru prima linie,
+`>>` pentru fiecare linie de după.
 
 ---
 
-## Misiune: Raportul de Telemetrie
+## Misiune: Raportul
 
-Puntea de inginerie a descărcat telemetria brută în `telemetrie.raw`: linii `OK`, `WARN` și `ERR`, toate amestecate. Inginerul-șef vrea `raport.txt`, așezat exact așa:
+Construiește raportul pe noiembrie în `~/.cache-sync/proof/report.txt`, așezat exact așa:
 
 ```text
-RAPORT TELEMETRIE
-(fiecare linie WARN, în ordine alfabetică)
-(fiecare linie ERR, în ordine alfabetică)
--- sfarsit de raport --
+HX REPORT, NOVEMBER
+moves: (câte transferuri din noiembrie au mers într-un cont HX)
+(fiecare transfer din noiembrie în HX-9035, în ordinea timpului)
+-- end --
 ```
 
-Titlul și linia de final le scrii tu; toate celelalte linii vin direct din telemetrie, niciodată scrise de mână.
+Prima și ultima linie le scrii tu. Numărul și transferurile vin din registru, niciodată
+scrise de mână.
 
 **Rezultat așteptat**
 
-`raport.txt` începe cu titlul, listează avertismentele și apoi erorile, fiecare grup sortat, și se termină cu linia de final.
+`.cache-sync/proof/report.txt` are titlul, numărul mutărilor HX, transferurile HX-9035 în
+ordinea timpului și linia de final.

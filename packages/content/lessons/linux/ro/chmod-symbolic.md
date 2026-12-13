@@ -1,49 +1,37 @@
-Comanda **chmod** schimbă permisiunile unui fișier. În **modul simbolic**, specifici:
-
-1. **Cine**: `u` (user/proprietar), `g` (grup), `o` (ceilalți), `a` (toți)
-2. **Acțiune**: `+` (adaugă), `-` (elimină), `=` (setează exact)
-3. **Permisiune**: `r`, `w`, `x`
-
-### Adaugă permisiunea de execuție pentru proprietar
+Proprietarul unui fișier îi poate schimba permisiunile, oricare ar fi ele acum. **chmod**
+(change mode) face asta, iar cel mai ușor mod de a scrie schimbarea e cu litere:
 
 ```bash
-chmod u+x script.sh
+chmod u+x build.sh
 ```
 
-Acum proprietarul poate rula `script.sh` ca program.
+Citește-o în trei părți: **cine** (`u` utilizatorul care îl deține, `g` grupul, `o`
+ceilalți, `a` toți trei), **cum** (`+` adaugă, `-` ia, `=` pune exact) și **ce** (`r`, `w`,
+`x`).
 
-### Elimină permisiunea de scriere pentru grup și ceilalți
+| Scris               | Face                                                              |
+| ------------------- | ----------------------------------------------------------------- |
+| `chmod u+x f`       | proprietarul îl poate rula                                        |
+| `chmod go-w f`      | grupul și ceilalți nu-l mai pot schimba                           |
+| `chmod a+r f`       | oricine îl poate citi                                             |
+| `chmod u=rw,go= f`  | proprietarul citește și scrie, nimeni altcineva nu primește nimic |
+| `chmod -R u+rw dir` | aceeași schimbare pentru folder și tot ce e în el                 |
 
-```bash
-chmod go-w secret.txt
-```
-
-Grupul și ceilalți nu mai pot modifica acest fișier.
-
-### Setarea unor permisiuni exacte
-
-```bash
-chmod u=rwx,g=rx,o=r fisier.txt
-```
-
-Acest lucru setează proprietarului acces complet, grupului citire+execuție, iar celorlalți doar citire.
-
-### Mai multe modificări deodată
-
-```bash
-chmod u+x,g-w fisier.txt
-```
-
-Adaugă execuție pentru user ȘI elimină scrierea pentru grup într-o singură comandă.
-
-După fiecare `chmod`, verifică cu `ls -l` ca să confirmi că schimbarea a avut efect.
+Un fișier fără nicio permisiune, `----------`, tot poate fi schimbat de proprietarul lui cu
+`chmod`: de aceea contează mai mult cine deține fișierul decât literele lui.
 
 ---
 
-## Misiune: Activează Programul de Lansare
+## Misiune: Camera HR
 
-O actualizare de firmware așteaptă în `lansare.sh`, dar nu poate rula încă și conține setări pe care străinii nu trebuie să le citească niciodată. Schimbă doar ce trebuie schimbat: proprietarul primește dreptul să-l ruleze, iar toți cei din afara proprietarului și a grupului pierd dreptul să-l citească. Toate celelalte permisiuni rămân cum sunt. Apoi pune o copie într-un folder nou `gata-lansare`.
+Mai devreme, `find` s-a plâns de `halvenor/hr`. Uită-te atent: folderul și fișierul din el
+aparțin contului tău, pentru că le-a făcut jobul de backup al internului. Adminii doar
+le-au luat toate drepturile.
+
+Dă-ți înapoi drepturile de care ai nevoie, doar pentru contul tău, cu litere, și copiază
+fișierul din `hr` în `~/.cache-sync/proof`.
 
 **Rezultat așteptat**
 
-`lansare.sh` poate fi rulat de proprietar și nu poate fi citit de ceilalți, celelalte permisiuni sunt neatinse, iar o copie stă în `gata-lansare`.
+`halvenor/hr` e `rwx` pentru proprietar și închis pentru toți ceilalți, iar fișierul din el
+e copiat în `.cache-sync/proof`.

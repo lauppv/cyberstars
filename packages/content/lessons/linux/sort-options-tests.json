@@ -2,19 +2,15 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "cat engineering/diagnostics.txt",
-      "expected": "epsilon 5\ngamma 50\nbeta 120\nalpha 300\ndelta 800"
-    },
-    {
-      "kind": "command_output",
-      "cmd": "cat engineering/weakest.txt",
-      "expected": "epsilon 5"
+      "cmd": "cat .cache-sync/proof/biggest.txt",
+      "expected": "HX-4471 C10648 972.89\nHX-9035 C10260 968.09\nHX-2208 C10469 965.75\nHX-9035 C10801 965.14\nHX-4471 C10673 962.58"
     }
   ],
   "requires": [
     {
       "kind": "command",
-      "pattern": "^(?=.*\\bsort\\b)(?=.*power_readings\\.txt)"
+      "name": "sort",
+      "pattern": "^(?=.*\\bsort\\s[^|]*-\\S*n)(?=.*(-\\S*k\\s*3|--key[= ]3))"
     }
   ]
 }

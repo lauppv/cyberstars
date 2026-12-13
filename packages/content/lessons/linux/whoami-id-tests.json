@@ -1,29 +1,22 @@
 {
   "checks": [
     {
-      "kind": "command_output",
-      "cmd": "head -n 1 id-check/identity.txt",
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "whoami",
+        "pattern": "^\\s*\\(?\\s*(\\S*/)?whoami(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
+      },
       "expected": "student"
     },
     {
-      "kind": "file_contains",
-      "path": "id-check/identity.txt",
-      "text": "groups="
-    },
-    {
-      "kind": "file_mode",
-      "path": "classified.doc",
-      "mode": "600"
-    }
-  ],
-  "requires": [
-    {
-      "kind": "command",
-      "pattern": "^(?=.*\\bwhoami\\b)(?=.*>)"
-    },
-    {
-      "kind": "command",
-      "pattern": "^(?=.*\\bid\\b)(?=.*>>)"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "id",
+        "pattern": "^\\s*\\(?\\s*(\\S*/)?id(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
+      },
+      "expected": "uid=1000(student) gid=1000(student) groups=1000(student)"
     }
   ]
 }

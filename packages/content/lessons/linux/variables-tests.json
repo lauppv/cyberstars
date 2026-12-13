@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "kind": "script",
+      "path": ".cache-sync/tools/peek.sh",
+      "cases": [
+        {
+          "name": "A log of nine lines",
+          "files": [
+            {
+              "path": "access.log",
+              "content": "2026-11-19 fail job 789\n2026-11-08 ok job 698\n2026-11-26 warn job 873\n2026-11-17 ok job 770\n2026-11-21 warn job 470\n2026-11-13 warn job 774\n2026-11-03 ok job 484\n2026-11-07 ok job 739\n2026-11-09 ok job 660\n"
+            },
+            {
+              "path": "app.log",
+              "content": "start\n"
+            }
+          ],
+          "expected": "== access.log\n2026-11-19 fail job 789\n2026-11-09 ok job 660"
+        },
+        {
+          "name": "A log of three lines",
+          "files": [
+            {
+              "path": "access.log",
+              "content": "2026-11-28 ok job 288\n2026-11-16 ok job 737\n2026-11-08 fail job 626\n"
+            }
+          ],
+          "expected": "== access.log\n2026-11-28 ok job 288\n2026-11-08 fail job 626"
+        }
+      ]
+    },
+    {
+      "kind": "command_output",
+      "cmd": "[ \"$(grep -o 'access\\.log' .cache-sync/tools/peek.sh | wc -l)\" = 1 ] && grep -c '\\$' .cache-sync/tools/peek.sh | grep -qv '^0$' && echo once",
+      "expected": "once"
+    }
+  ]
+}

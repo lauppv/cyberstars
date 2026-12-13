@@ -1,47 +1,40 @@
-Opusul lui `head` este **tail**. Acesta afișează ultimele linii ale unui fișier.
+Un log crește la capăt: fiecare eveniment nou este o nouă ultimă linie. Așa că atunci
+când ceva se strică, cele mai noi evenimente sunt ultimele linii, iar **tail** este
+prima comandă pe care o scriu oamenii.
 
-În mod implicit, `tail` arată ultimele 10 linii:
-
-```bash
-tail fisier_mare.log
-```
-
-### Alegerea câte linii: `-n`
-
-Exact ca la `head`, opțiunea `-n` stabilește numărul:
+`tail` afișează ultimele 10 linii ale unui fișier, iar `-n` alege câte:
 
 ```bash
-tail -n 3 fisier_mare.log
+tail -n 3 orders.log
 ```
 
 ```text
-linia 98
-linia 99
-linia 100
+10:42 order 5521 paid
+10:44 order 5522 paid
+10:45 order 5523 cancelled
 ```
 
-### De ce contează sfârșitul unui fișier
+Încă două moduri de a-l folosi:
 
-Fișierele de log cresc prin adăugarea de linii noi la final. Așadar, _cele mai
-recente_ evenimente sunt mereu la sfârșit. Când tocmai s-a întâmplat ceva rău,
-răspunsul este aproape întotdeauna în ultimele câteva linii:
+| Comandă            | Face                                                                                  |
+| ------------------ | ------------------------------------------------------------------------------------- |
+| `tail -n +20 file` | afișează de la linia 20 până la capăt                                                 |
+| `tail -f file`     | ține fișierul deschis și afișează fiecare linie nouă când e scrisă; Ctrl+C îl oprește |
 
-```bash
-tail -n 5 eroare.log
-```
+Cu `tail -f` adminii urmăresc un server în timp real. Îi trebuie un ecran care rămâne
+deschis, așa că nu se potrivește cu terminalul de aici.
 
-`head` îți arată cum _a început_ un fișier; `tail` îți arată _cele mai recente_
-noutăți. Împreună îți permit să eșantionezi un fișier mare de la ambele capete fără
-să citești mijlocul.
-
-`tail`, la fel ca `head`, doar citește. Nu modifică niciodată fișierul.
+O linie din logul de acces al unui server web spune cine a cerut (o adresă), când, ce
+pagină și ce a răspuns serverul: `200` înseamnă OK, `403` interzis, `404` negăsit.
 
 ---
 
-## Misiune: Eșantionează și Arhivează Alerta
+## Misiune: A observat cineva?
 
-Ceva a declanșat o alertă. Înainte să completezi raportul de incident, eșantionează `sistem.log` de la ambele capete: cele trei linii cu care a început după pornire și cele mai recente patru linii, care au dus la alertă. Apoi păstrează o copie a jurnalului ca `alerte/incident.log`.
+Contul stagiarului a tot cerut pagini de pe site-ul băncii. Arată ultimele 20 de linii
+din logul de acces al serverului web, cele mai noi evenimente, și vezi dacă serverul
+l-a lăsat să intre.
 
 **Rezultat așteptat**
 
-Vezi primele trei linii, apoi ultimele patru, iar copia din `alerte` spune ce spune originalul.
+Pe ecran sunt ultimele 20 de linii ale logului de acces și nimic altceva.

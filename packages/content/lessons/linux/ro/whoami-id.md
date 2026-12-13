@@ -1,54 +1,42 @@
-Înainte să schimbi proprietarul unui fișier, trebuie să știi cine ești în sistem. Două comenzi îți spun asta:
+Permisiunile sunt mereu despre **cine** întreabă. Înainte să te întrebi de ce o ușă e
+închisă, verifică ce cont folosești.
 
-### `whoami`: numele tău de utilizator
+**whoami** afișează numele tău de utilizator:
 
 ```bash
 whoami
 ```
 
 ```text
-student
+ana
 ```
 
-Simplu și direct: afișează doar numele tău de login.
-
-### `id`: detaliile complete ale identității
+**id** spune mai mult: numărul tău de utilizator (uid), grupul tău principal (gid) și
+fiecare grup din care faci parte.
 
 ```bash
 id
 ```
 
 ```text
-uid=1000(student) gid=1000(echipaj) groups=1000(echipaj),27(sudo)
+uid=1001(ana) gid=1001(ana) groups=1001(ana),27(sudo),100(users)
 ```
 
-Afișează ID-ul de utilizator (uid), grupul principal (gid) și toate grupurile din care faci parte. Grupurile determină ce permisiuni de „group" se aplică pentru tine.
+Un grup le dă membrilor lui cele trei litere din mijloc ale lui `ls -l`. Dacă faci parte
+dintr-un grup ca `sudo` sau `wheel`, de obicei poți rula comenzi ca **root**, utilizatorul
+care poate face orice, cu `sudo` în față: acela e contul pe care îl vrea orice atacator.
 
-### Proprietatea în `ls -l`
-
-```bash
-ls -l misiune.txt
-```
-
-```text
--rw-r--r-- 1 student echipaj 512 Jan 10 08:00 misiune.txt
-```
-
-Cele două nume de după numărul de legături sunt **proprietarul** (`student`) și **grupul** (`echipaj`). Coloana proprietarului determină pentru cine se aplică permisiunile de „user".
-
-### De ce contează
-
-Dacă nu ești proprietarul unui fișier și nu faci parte din grupul lui, ți se aplică permisiunile de „others". Cunoașterea propriei identități te ajută să prezici ce poți și ce nu poți face.
+`groups` afișează doar grupurile. `ls -ld folder` arată permisiunile folderului însuși, în
+loc să listeze ce e în el.
 
 ---
 
-## Misiune: Verificarea Identității
+## Misiune: Al cui e contul acesta?
 
-În directorul tău personal a apărut un document clasificat. Protocolul stației: notezi cine ești înainte să-l atingi, apoi îl securizezi.
-
-1. Scrie jurnalul `verificare-id/identitate.txt`: numele tău de utilizator singur pe prima linie, apoi identitatea ta completă cu grupurile.
-2. Fă `clasificat.doc` să poată fi citit și scris doar de proprietar, fără niciun acces pentru altcineva.
+Înainte să mergi mai departe, fii sigur ce poate face acest cont. Arată-ți numele de
+utilizator, apoi fiecare număr și grup pe care îl are contul tău.
 
 **Rezultat așteptat**
 
-`verificare-id/identitate.txt` începe cu numele tău de utilizator și continuă cu id-urile tale de utilizator și de grup, iar doar tu poți deschide `clasificat.doc`.
+Numele tău de utilizator e pe ecran, la fel și linia întreagă pe care o afișează `id`
+pentru contul tău.

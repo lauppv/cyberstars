@@ -1,19 +1,14 @@
 {
   "checks": [
     {
-      "kind": "files_equal",
-      "a": "manual.txt",
-      "b": "manuals/manual-archive.txt"
-    }
-  ],
-  "requires": [
-    {
-      "kind": "command",
-      "pattern": "^(?=.*\\bcat\\b)(?=.*manual\\.txt)"
-    },
-    {
-      "kind": "command",
-      "pattern": "^(?=.*\\bwc\\b)(?=.* -\\S*l)(?=.*manual\\.txt)"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "less",
+        "pattern": "^(?=.*handbook)\\s*\\(?\\s*(\\S*/)?less(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
+      },
+      "expected": "Fridays: never restart the payments server between 01:30 and 03:00.",
+      "match": "ends"
     }
   ]
 }

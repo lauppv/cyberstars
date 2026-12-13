@@ -1,20 +1,24 @@
 {
   "checks": [
     {
-      "kind": "command_output",
-      "cmd": "wc -l < memory-report/top-offender.txt",
-      "expected": "2"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "top",
+        "pattern": "^(?=.*\\btop\\s)(?=.*\\s-\\S*b)(?=.*%MEM)[^;&<>]*$"
+      },
+      "expected": "COMMAND",
+      "match": "ends"
     },
     {
-      "kind": "command_output",
-      "cmd": "tail -n 1 memory-report/top-offender.txt | awk '{print $11, $12}'",
-      "expected": "/usr/bin/reactor-monitor --port=7700"
-    }
-  ],
-  "requires": [
-    {
-      "kind": "command",
-      "pattern": "^(?=.*\\bps\\b)(?=.*sort)(?=.*>)"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "head",
+        "pattern": "^(?=.*\\bps\\s)(?=.*--sort[= ]-(%?mem|rss))[^;&<>]*\\|\\s*head\\s+(-n\\s*2|-2)\\s*$"
+      },
+      "expected": "COMMAND\n/opt/halvenor/export-clients --month=2026-11",
+      "match": "ends"
     }
   ]
 }

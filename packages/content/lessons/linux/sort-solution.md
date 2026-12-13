@@ -1,10 +1,4 @@
 ```bash
-mkdir cargo-bay
-sort -r supplies.txt > cargo-bay/unload-order.txt
-head -n 1 cargo-bay/unload-order.txt > cargo-bay/first.txt
-cat cargo-bay/first.txt
-```
-
-```text
-water filters
+sort access-list.txt > ~/.cache-sync/proof/staff-sorted.txt
+sort -r access-list.txt | head -n 1
 ```

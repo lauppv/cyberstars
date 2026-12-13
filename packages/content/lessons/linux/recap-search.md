@@ -1,18 +1,33 @@
-Chapter 4 was about finding things: lines inside files, files inside folders, programs on the system.
+Searching, in one table:
 
-A search for the wrong kind of thing finds nothing, so before each step ask yourself what you are looking for.
+| Command                                   | Finds                                                         |
+| ----------------------------------------- | ------------------------------------------------------------- |
+| `grep word file`                          | lines that hold a word                                        |
+| `grep -i`, `-c`, `-n`, `-v`, `-w`         | any case, a count, line numbers, the other lines, whole words |
+| `grep -r word folder`                     | lines in every file under a folder, with their paths          |
+| `grep -E 'pattern'`                       | lines that hold text of a shape                               |
+| `find folder -name 'pattern'`             | files by name                                                 |
+| `find ... -type f -newermt ... -size ...` | files by kind, date, size                                     |
+| `find ... -exec cmd {} \;`                | does something to each file found                             |
+| `file`, `which`                           | what a file really is, where a command lives                  |
+
+One search often leads to the next: a line names a file, the file's name leads to its
+folder, the file holds the answer.
 
 ---
 
-## Mission: Rescue Signal Trace
+## Mission: The Backup Key
 
-A faint distress signal is coming from somewhere inside the `station` directory. Command needs you to trace it:
+The admins moved the payments backup key out of the config before the audit. One of
+their files says what kind of file it went into; finding it takes three searches, each
+leading to the next:
 
-1. Locate the file called `distress.log`, wherever it sits in the `station` tree.
-2. Find every line that mentions `SOS` in any file under `station`, with the file each one came from. Not every SOS is real: one is an old test signal.
-3. Hand the real call to the rescue team: copy the log that holds the real SOS to `rescue/signal.log`.
-4. The rescue team wants to run the same search on their own machine: show them where the program you searched the text with is installed.
+1. Search Halvenor's folders for what the admins wrote about the backup key.
+2. Find the file it points to.
+3. Show the key's line inside it: a key of the full shape (`HXK-`, four digits, four
+   capital letters, four digits).
 
 **Expected result**
 
-You know where `distress.log` is and which SOS is real, `rescue/signal.log` is a copy of the log with the real call, and you see the path of the search program.
+The path of the file that holds the key is on the screen, found by its name, and so is
+the line with the key, alone.

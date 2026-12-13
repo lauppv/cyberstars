@@ -1,0 +1,20 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "ls",
+        "pattern": "^\\s*\\(?\\s*(\\S*/)?ls(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
+      },
+      "expected": "app.conf, db.conf, mail.conf, payments.conf"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "man",
+      "pattern": "(^|[|;&]\\s*)man\\s+(1\\s+)?ls\\b|\\bls\\b[^|;&]*--help"
+    }
+  ]
+}

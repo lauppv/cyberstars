@@ -1,43 +1,38 @@
-A log file can have thousands of lines. You rarely want all of them. You want the
-lines that mention a particular word. The **grep** command finds them for you.
-
-`grep` searches a file and prints only the lines that contain your search text.
-
-The pattern is: `grep WORD FILE`.
+One word in a file of thousands of lines: this is the search every Linux user types
+every day. **grep** prints only the lines that hold the text you ask for.
 
 ```bash
-grep error system.log
+grep error server.log
 ```
 
 ```text
-error: sensor 3 offline
-error: low coolant
+10:02 error disk full
+11:40 error mail server down
 ```
 
-Every line that contains `error` is printed; every other line is hidden.
+Every line with `error` in it is printed; every other line is left out. The text can
+be anywhere in the line, inside a longer word too: `grep port` also finds `report`.
 
-### Searching for a phrase
-
-If your search text contains spaces, wrap it in quotes:
+If the text has spaces, put it in quotes:
 
 ```bash
-grep "low coolant" system.log
+grep "disk full" server.log
 ```
 
-### When nothing matches
+When no line holds it, `grep` prints nothing and the prompt comes back. That isn't an
+error: it means "not found".
 
-If no line matches, `grep` simply prints nothing and returns you to the prompt. That
-is not an error. It means "not found".
-
-`grep` is one of the most powerful everyday tools on Linux. "Where is this word
-mentioned?" `grep` answers it instantly.
+`grep` tells capital letters from small ones: `grep Error` doesn't find `error`. The
+next lesson shows how to ignore that.
 
 ---
 
-## Mission: Warning Scan
+## Mission: Lying Around
 
-The station commander wants a quick briefing from this shift's event log, `system.log`: every line that is a `warning`, and, in a second search, everything the log says about the sensors. File a copy of the log for the record as `scan/shift.log`.
+Admins write more into their logs than they should. Halvenor's application log has
+1,500 lines: show only the ones that mention a password.
 
 **Expected result**
 
-You see only the warning lines, then only the lines about sensors, and the copy in `scan` reads like the original.
+Only the lines of the application log that mention `password` are on the screen, all
+of them.

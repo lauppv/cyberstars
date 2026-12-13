@@ -2,15 +2,15 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "cat bridge/briefing.txt",
-      "expected": "alert: breach sector 8\nalert: fire deck 2"
+      "cmd": "cat .cache-sync/proof/pryce-last.txt",
+      "expected": "2026-11-25 22:38 C10737 -> HX-9035 35.25 EUR\n2026-11-28 16:09 C10255 -> HX-9035 17.25 EUR\n2026-11-28 17:24 C10931 -> HX-9035 31.50 EUR"
     }
   ],
   "requires": [
     {
       "kind": "command",
       "name": "sort",
-      "pattern": "^(?=.*events\\.log)(?=.*\\balert\\b)(?=.*\\|\\s*sort\\b)(?=.*\\|\\s*head\\b)(?=.*>)"
+      "pattern": "^(?=.*HX-9035)(?=.*(^|\\|)\\s*sort\\b)(?=.*\\|)(?=.*\\|\\s*tail\\b)(?=.*>\\s*\\S*pryce-last\\.txt)"
     }
   ]
 }

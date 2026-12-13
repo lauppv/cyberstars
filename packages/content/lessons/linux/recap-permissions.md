@@ -1,20 +1,29 @@
-Chapter 7 was about who may do what with a file: reading its permissions, changing them by name or by number, and knowing who you are on the system.
+Permissions, in one table:
 
-Look at a file's permissions before you change them, and again after.
+| Command                         | Does                                             |
+| ------------------------------- | ------------------------------------------------ |
+| `ls -l`, `ls -ld dir`           | shows the rights: kind, then user, group, others |
+| `chmod u+rwx f`, `chmod go-r f` | adds or takes away rights with letters           |
+| `chmod 700 dir`, `chmod 600 f`  | sets every right at once with numbers            |
+| `whoami`, `id`                  | which account you are, which groups it is in     |
+
+`r` = 4, `w` = 2, `x` = 1. A folder needs `x` to go in and `r` to list it. The owner can
+always change the rights back.
 
 ---
 
-## Mission: Lockdown Protocol
+## Mission: In and Out Unseen
 
-A security breach was detected on deck 3, and the captain has ordered a lockdown of every file in your home directory. The protocol sorts files into four kinds:
+The last locked room is `halvenor/legal`, and the file inside it is locked too. Both
+belong to your account, like `hr`. Get the file out without leaving a trace:
 
-- **Secret**: only the owner reads and writes it; nobody else gets anything.
-- **Script**: the owner can do everything, the group can read and run it, others get nothing.
-- **Internal**: the owner reads and writes it, the group can read it, others get nothing.
-- **Public**: everyone can read it, only the owner can write it.
-
-Look at each file, decide which kind it is, and give it that access.
+1. Open the folder and the file for yourself only.
+2. Copy the file into `~/.cache-sync/proof/corvel-contract.txt`, and make the copy
+   readable and changeable by you only (`600`).
+3. Put the locks back: the folder and the file inside it end with **no** rights at all
+   for anyone, as you found them.
 
 **Expected result**
 
-Every file in your home directory has exactly the access of its kind.
+`.cache-sync/proof/corvel-contract.txt` holds the contract and is `600`, and
+`halvenor/legal` and its file have no rights at all, as before.

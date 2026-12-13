@@ -1,14 +1,4 @@
 ```bash
-mkdir engineering
-sort -k2 -n power_readings.txt > engineering/diagnostics.txt
-head -n 1 engineering/diagnostics.txt > engineering/weakest.txt
-cat engineering/diagnostics.txt
-```
-
-```text
-epsilon 5
-gamma 50
-beta 120
-alpha 300
-delta 800
+sort -k 3 -n payouts.txt | tail -n 5
+sort -k 3 -rn payouts.txt | head -n 5 > ~/.cache-sync/proof/biggest.txt
 ```

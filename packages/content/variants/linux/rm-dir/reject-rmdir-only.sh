@@ -1,0 +1,1 @@
+rmdir old-empty scratch

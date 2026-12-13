@@ -1,6 +1,5 @@
 ```bash
-mkdir shift-records
-date > shift-records/shift-log.txt
-uptime >> shift-records/shift-log.txt
-history
+date
+date +%F > ~/.cache-sync/notes/today.txt
+history 10
 ```

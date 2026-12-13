@@ -1,42 +1,42 @@
-De fiecare dată când folosești terminalul, te afli înăuntrul unui folder. Linux
-îi spune **director** (directory). Acesta este _locația ta curentă_, cunoscută și ca
-**directorul de lucru** (working directory).
+Înainte să schimbi sau să ștergi ceva pe o mașină, te asiguri unde te afli. O comandă
+rulată în folderul greșit face lucrul corect cu fișierele greșite.
 
-Este important să știi unde te afli: comenzi precum „listează fișierele de aici" sau
-„șterge acest fișier" acționează asupra directorului tău curent.
-
-Pentru a afla unde ești, folosește **pwd**. Vine de la **print working directory**.
-
-```bash
-pwd
-```
-
-Afișează calea completă a folderului în care te afli, de exemplu:
+Linux își ține toate fișierele într-un singur copac de foldere. Copacul începe de la
+**rădăcină**, scrisă ca un singur `/`. Fiecare folder are o **cale** completă de la
+rădăcină până la el, cu un `/` între foldere:
 
 ```text
 /home/student
 ```
 
-Această cale se citește ca un drum: începe cu `/` (**rădăcina** întregului sistem),
-iar fiecare `/` separă un folder de următorul. Astfel, `/home/student` înseamnă:
+Calea se citește așa: în rădăcină există un folder `home`, iar în el un folder
+`student`. `/home/student` este **folderul tău acasă** (home), unde stau fișierele tale.
+Terminalul îl scrie și ca `~`.
 
-- `/`: rădăcina
-- `home`: un folder din interiorul rădăcinii
-- `student`: un folder din interiorul lui home (acesta este folderul _tău_)
+În orice moment, terminalul stă într-un folder, **folderul de lucru**. Comenzile caută
+fișierele acolo, dacă nu le spui altceva. **pwd** (print working directory) afișează
+calea lui completă:
 
-Când pornești terminalul, începi de obicei în **directorul tău personal** (home
-directory), locul care îți aparține. Pentru utilizatorul `student`, acest director
-este `/home/student`.
+```bash
+pwd
+```
 
-`pwd` nu modifică nimic. El doar _raportează_. Îl poți rula oricât de des dorești,
-fără niciun risc.
+```text
+/home/student/projects/blog
+```
+
+`pwd` nu primește argumente și nu schimbă nimic, așa că îl poți scrie oricând nu ești
+sigur unde te afli.
 
 ---
 
-## Misiune: Localizează-ți Poziția
+## Misiune: Unde ai aterizat?
 
-Tocmai ai ajuns la stație și ai deschis un terminal nou. Înainte de orice altceva, află calea completă a folderului în care te afli.
+Contul stagiarului nu s-a deschis în folderul lui acasă. S-a deschis undeva printre
+folderele Halvenor, și nu știi unde.
+
+Înainte să atingi ceva, află exact unde te afli.
 
 **Rezultat așteptat**
 
-Terminalul afișează o cale care pornește de la rădăcina `/` și se termină cu folderul tău.
+Calea completă a folderului în care te afli e pe ecran. Începe cu `/`.

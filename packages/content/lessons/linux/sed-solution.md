@@ -1,13 +1,5 @@
 ```bash
-mkdir records
-sed 's/FAIL/PASS (retest)/' report.txt > records/report-clean.txt
-cat records/report-clean.txt
-```
-
-```text
-Test 1: PASS
-Test 2: PASS (retest)
-Test 3: PASS
-Test 4: PASS (retest)
-Test 5: PASS (retest)
+head -n 3 victims.csv
+sed 's/[^,]*@/***@/' victims.csv > ~/.cache-sync/proof/victims-safe.csv
+head -n 3 ~/.cache-sync/proof/victims-safe.csv
 ```

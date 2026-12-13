@@ -1,0 +1,13 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "diff",
+        "pattern": "^(?=.*payments\\.conf\\.bak)(?=.*(^|[\\s/])payments\\.conf(\\s|$))\\s*\\(?\\s*(\\S*/)?diff(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
+      },
+      "expected": "137c137\n< hx_transfer_key = HXK-4471-QMRT-0093\n---\n> hx_transfer_key = (moved, ask OP)\n158c158\n< statements_region = 824\n---\n> statements_region = off\n189d188\n< partners_contact = it-team"
+    }
+  ]
+}

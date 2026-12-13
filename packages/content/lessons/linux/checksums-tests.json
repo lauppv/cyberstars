@@ -1,0 +1,27 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "sha256sum",
+        "pattern": "^\\s*sha256sum\\s+(-c|--check)\\s+\\S*SHA256SUMS\\s*$"
+      },
+      "expected": "db-2026-11-28.sql: OK\ndb-2026-11-29.sql: FAILED\ndb-2026-11-30.sql: OK\nsha256sum: WARNING: 1 computed checksum did NOT match"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "cd .cache-sync/out && sha256sum -c proof.tar.gz.sha256",
+      "expected": "proof.tar.gz: OK"
+    },
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "sha256sum",
+        "pattern": "^\\s*sha256sum\\s+(-c|--check)\\s+\\S*proof\\.tar\\.gz\\.sha256\\s*$"
+      },
+      "expected": "proof.tar.gz: OK"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "checks": [
+    {
+      "kind": "script",
+      "path": ".cache-sync/tools/peek.sh",
+      "cases": [
+        {
+          "name": "mail.log",
+          "files": [
+            {
+              "path": "mail.log",
+              "content": "2026-11-28 ok job 481\n2026-11-19 fail job 490\n2026-11-01 warn job 743\n2026-11-20 fail job 530\n2026-11-05 fail job 850\n2026-11-11 warn job 587\n2026-11-16 warn job 139\n"
+            },
+            {
+              "path": "payments.log",
+              "content": "2026-11-27 warn job 376\n2026-11-23 fail job 688\n2026-11-10 warn job 356\n2026-11-22 ok job 277\n2026-11-03 warn job 777\n2026-11-17 ok job 930\n2026-11-18 ok job 444\n2026-11-01 warn job 624\n2026-11-25 fail job 967\n2026-11-22 warn job 213\n2026-11-15 warn job 153\n"
+            },
+            {
+              "path": "access.log",
+              "content": "2026-11-13 ok job 521\n2026-11-07 warn job 886\n2026-11-01 fail job 515\n2026-11-19 warn job 324\n2026-11-18 warn job 710\n"
+            }
+          ],
+          "expected": "== mail.log\n2026-11-28 ok job 481\n2026-11-16 warn job 139",
+          "args": ["mail.log"]
+        },
+        {
+          "name": "payments.log",
+          "files": [
+            {
+              "path": "mail.log",
+              "content": "2026-11-28 ok job 481\n2026-11-19 fail job 490\n2026-11-01 warn job 743\n2026-11-20 fail job 530\n2026-11-05 fail job 850\n2026-11-11 warn job 587\n2026-11-16 warn job 139\n"
+            },
+            {
+              "path": "payments.log",
+              "content": "2026-11-27 warn job 376\n2026-11-23 fail job 688\n2026-11-10 warn job 356\n2026-11-22 ok job 277\n2026-11-03 warn job 777\n2026-11-17 ok job 930\n2026-11-18 ok job 444\n2026-11-01 warn job 624\n2026-11-25 fail job 967\n2026-11-22 warn job 213\n2026-11-15 warn job 153\n"
+            },
+            {
+              "path": "access.log",
+              "content": "2026-11-13 ok job 521\n2026-11-07 warn job 886\n2026-11-01 fail job 515\n2026-11-19 warn job 324\n2026-11-18 warn job 710\n"
+            }
+          ],
+          "expected": "== payments.log\n2026-11-27 warn job 376\n2026-11-15 warn job 153",
+          "args": ["payments.log"]
+        },
+        {
+          "name": "A log in a folder",
+          "files": [
+            {
+              "path": "old/2025.log",
+              "content": "2026-11-08 ok job 293\n2026-11-24 warn job 987\n2026-11-08 ok job 624\n2026-11-02 warn job 232\n"
+            }
+          ],
+          "expected": "== old/2025.log\n2026-11-08 ok job 293\n2026-11-02 warn job 232",
+          "args": ["old/2025.log"]
+        }
+      ]
+    }
+  ]
+}

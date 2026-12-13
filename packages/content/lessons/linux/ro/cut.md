@@ -1,49 +1,45 @@
-Comanda **cut** extrage porțiuni din fiecare linie: coloane specifice sau poziții de
-caractere. Este perfectă pentru date structurate, cum ar fi CSV-uri sau fișiere separate prin două puncte.
+Un fișier CSV, un log, lista utilizatorilor sistemului: multe fișiere sunt coloane
+despărțite de un caracter. **cut** păstrează doar coloanele pe care le ceri.
 
-### Decupare după delimitator și câmp cu `-d` și `-f`
-
-```bash
-cut -d: -f1 lista_echipaj.txt
-```
-
-Aceasta împarte fiecare linie după `:` și afișează doar câmpul 1. Pentru o linie precum
-`Voss:Commander:Deck1`, rezultatul este `Voss`.
-
-Poți selecta mai multe câmpuri:
+`-d` spune ce desparte coloanele (delimitatorul), `-f` pe care le păstrezi (câmpurile):
 
 ```bash
-cut -d: -f1,3 lista_echipaj.txt
+cut -d ',' -f 2 people.csv
 ```
 
-Output: `Voss:Deck1` (câmpurile 1 și 3).
-
-### Decupare după poziția caracterelor cu `-c`
-
-```bash
-cut -c1-4 coduri.txt
+```text
+name
+Ana Pop
+Dan Ilie
 ```
 
-Această comandă afișează caracterele de la 1 la 4 din fiecare linie, util pentru date
-cu lățime fixă.
+| Scris    | Păstrează                                                 |
+| -------- | --------------------------------------------------------- |
+| `-f 2`   | a doua coloană                                            |
+| `-f 1,3` | prima și a treia                                          |
+| `-f 2-4` | de la a doua la a patra                                   |
+| `-c 1-5` | primele cinci caractere de pe fiecare linie, fără coloane |
 
-### Într-un pipeline
+Fără `-d`, `cut` desparte după Tab. Și desparte după **un singur** caracter: două spații
+la rând fac o coloană goală între ele, așa că pentru text aliniat cu multe spații `awk`
+(peste două lecții) e unealta mai bună.
 
-```bash
-cat date.csv | cut -d, -f2
-```
-
-Extrage a doua coloană separată prin virgulă dintr-un flux CSV.
+Linux își ține utilizatorii în `/etc/passwd`, câte unul pe linie, coloanele despărțite de
+`:`. Prima coloană e numele utilizatorului.
 
 ---
 
-## Misiune: Lista Rapidă din Manifest
+## Misiune: Cine locuiește aici, cine a fost păgubit
 
-Naveta de aprovizionare andochează în câteva minute. Uită-te cum e așezat `manifest.csv`, apoi fă două liste pentru ofițerul de punte într-un folder nou `birou-punte`:
+Două liste:
 
-- `lista-articole.txt` doar cu numele articolelor, câte unul pe linie;
-- `destinatii.txt` cu fiecare articol și locul unde merge, așa cum le scrie manifestul, dar fără cantități.
+1. Arată pe ecran numele fiecărui utilizator de pe acest server, din `/etc/passwd`, câte
+   unul pe linie.
+2. `data/exports/victims.csv` listează clienții care au pierdut bani. Jurnalistul are
+   nevoie doar de numele și emailurile lor. Salvează acele două coloane, cu tot cu linia
+   de titlu, în `~/.cache-sync/proof/contacts.csv`.
 
 **Rezultat așteptat**
 
-`birou-punte/lista-articole.txt` ține doar numele articolelor, iar `birou-punte/destinatii.txt` articolele cu destinațiile lor, fără nimic între ele.
+Numele utilizatorilor serverului sunt pe ecran, câte unul pe linie, iar
+`.cache-sync/proof/contacts.csv` conține coloanele `name,email` din lista victimelor.

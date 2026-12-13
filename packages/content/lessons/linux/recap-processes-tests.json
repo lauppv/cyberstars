@@ -2,41 +2,35 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "head -n 1 inspection.txt | grep -c ' 20[0-9][0-9]$'",
-      "expected": "1"
-    },
-    {
-      "kind": "file_contains",
-      "path": "inspection.txt",
-      "text": "/usr/bin/reactor-monitor --port=7700"
-    },
-    {
-      "kind": "file_contains",
-      "path": "inspection.txt",
-      "text": "/usr/sbin/life-support"
+      "cmd": "[ \"$(head -n 1 .cache-sync/notes/health.txt)\" = \"$(date +%F)\" ] && echo same",
+      "expected": "same"
     },
     {
       "kind": "command_output",
-      "cmd": "tail -n 1 inspection.txt | grep -c '^[0-9.,]*[KMG][[:space:]]*logs/\\?$'",
+      "cmd": "sed '1d;$d' .cache-sync/notes/health.txt | grep -c -e '[0-9] /usr/bin/halvenor-web --port=8080$' -e '[0-9] /usr/bin/halvenor-mail --queue=outbox$' -e '[0-9] /opt/halvenor/export-clients --month=2026-11$'",
+      "expected": "3"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "sed '1d;$d' .cache-sync/notes/health.txt | wc -l",
+      "expected": "3"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "tail -n 1 .cache-sync/notes/health.txt | grep -c ' /home/student$'",
       "expected": "1"
     }
   ],
   "requires": [
     {
       "kind": "command",
-      "name": "df"
+      "name": "date",
+      "pattern": "^(?=.*\\bdate\\b.*>)"
     },
     {
       "kind": "command",
-      "pattern": "^(?=.*\\bdate\\b)(?=.*>)"
-    },
-    {
-      "kind": "command",
-      "pattern": "^(?=.*\\bps\\b)(?=.*>>)"
-    },
-    {
-      "kind": "command",
-      "pattern": "^(?=.*\\bdu\\b)(?=.*logs)(?=.*>>)"
+      "name": "df",
+      "pattern": "^(?=.*\\bdf\\b.*>)"
     }
   ]
 }

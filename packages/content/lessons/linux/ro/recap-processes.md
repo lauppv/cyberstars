@@ -1,19 +1,29 @@
-Capitolul 8 a fost despre sistemul însuși: ce programe rulează, cum oprești unul, cât disc e folosit și când s-au întâmplat lucrurile.
+Grija pentru o mașină, într-un singur tabel:
 
-Când ceva merge prost pe o mașină reală, de aici începi să cauți.
+| Comandă                                      | Face                                                |
+| -------------------------------------------- | --------------------------------------------------- |
+| `ps aux`, `pgrep -af nume`                   | ce rulează, cu liniile de comandă complete          |
+| `top -b -n 1 -o %MEM`, `ps aux --sort=-%mem` | cine folosește cel mai mult                         |
+| `kill PID`, `kill -9 PID`                    | cere unui proces să se oprească, îl încheie imediat |
+| `df -h`, `du -sh *`                          | spațiul liber, ce îl ocupă                          |
+| `date +%F`, `history`                        | când și ce ai făcut                                 |
+
+O notă de sănătate le pune una lângă alta, ca următorul om să vadă mașina cum ai văzut-o
+tu.
 
 ---
 
-## Misiune: Inspecția Stării Sistemelor
+## Misiune: Nota de sănătate
 
-Stația se apropie de un câmp de resturi, iar căpitanul vrea o verificare a sistemelor înregistrată înainte de intrare. Verifică cât spațiu pe disc mai are stația, apoi scrie `inspectie.txt`:
+Scrie `~/.cache-sync/notes/health.txt` din trei părți, fiecare dintr-o comandă:
 
-1. data și ora inspecției, pe prima linie;
-2. liniile de proces ale monitorului reactorului și ale suportului vital, ca dovadă că amândouă rulează;
-3. cât spațiu ocupă folderul `jurnale`, în total și ușor de citit, pe ultima linie.
-
-Fiecare linie vine direct din sistem, nu scrisă de mână.
+1. Prima ei linie: data de azi ca `YYYY-MM-DD`.
+2. Apoi linia fiecărui proces Halvenor, cu PID-ul și linia de comandă completă (liniile
+   lor de comandă conțin toate `halvenor`).
+3. La final, linia pe care o afișează `df -h` pentru discul folderului tău, fără numele
+   coloanelor.
 
 **Rezultat așteptat**
 
-`inspectie.txt` începe cu ora, arată că monitorul reactorului și suportul vital rulează și se termină cu mărimea lui `jurnale`.
+`health.txt` începe cu data de azi, listează fiecare proces Halvenor cu linia lui de
+comandă și se termină cu linia `df -h` a discului folderului tău.

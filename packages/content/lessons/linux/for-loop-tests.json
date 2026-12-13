@@ -1,0 +1,103 @@
+{
+  "checks": [
+    {
+      "kind": "script",
+      "path": ".cache-sync/tools/sizes.sh",
+      "cases": [
+        {
+          "name": "Three logs and a note",
+          "files": [
+            {
+              "path": "logs/app.log",
+              "content": "2026-11-20 ok job 750\n2026-11-18 ok job 448\n2026-11-04 fail job 264\n"
+            },
+            {
+              "path": "logs/mail.log",
+              "content": "2026-11-23 warn job 976\n2026-11-11 warn job 864\n2026-11-06 warn job 659\n2026-11-08 fail job 294\n2026-11-22 ok job 156\n2026-11-03 warn job 164\n2026-11-03 ok job 316\n2026-11-05 fail job 768\n"
+            },
+            {
+              "path": "logs/web.log",
+              "content": "2026-11-22 fail job 720\n2026-11-21 warn job 218\n2026-11-06 ok job 261\n2026-11-15 ok job 553\n2026-11-17 fail job 150\n"
+            },
+            {
+              "path": "logs/readme.txt",
+              "content": "x\n"
+            }
+          ],
+          "expected": "logs/app.log: 3 lines\nlogs/mail.log: 8 lines\nlogs/web.log: 5 lines",
+          "args": ["logs"]
+        },
+        {
+          "name": "No logs at all",
+          "files": [
+            {
+              "path": "empty/readme.txt",
+              "content": "nothing here\n"
+            },
+            {
+              "path": "empty/old.csv",
+              "content": "a,b\n"
+            }
+          ],
+          "expected": "",
+          "args": ["empty"]
+        },
+        {
+          "name": "Twelve logs",
+          "files": [
+            {
+              "path": "many/job-01.log",
+              "content": "2026-11-16 ok job 612\n"
+            },
+            {
+              "path": "many/job-02.log",
+              "content": "2026-11-21 warn job 547\n2026-11-08 fail job 291\n"
+            },
+            {
+              "path": "many/job-03.log",
+              "content": "2026-11-04 warn job 344\n2026-11-16 ok job 218\n2026-11-21 warn job 617\n"
+            },
+            {
+              "path": "many/job-04.log",
+              "content": "2026-11-17 fail job 449\n2026-11-21 ok job 468\n2026-11-13 ok job 869\n2026-11-01 ok job 124\n"
+            },
+            {
+              "path": "many/job-05.log",
+              "content": "2026-11-16 warn job 532\n2026-11-14 fail job 249\n2026-11-04 ok job 522\n2026-11-10 warn job 829\n2026-11-04 ok job 756\n"
+            },
+            {
+              "path": "many/job-06.log",
+              "content": "2026-11-18 fail job 144\n2026-11-04 warn job 678\n2026-11-07 warn job 791\n2026-11-09 warn job 832\n2026-11-27 ok job 118\n2026-11-20 ok job 926\n"
+            },
+            {
+              "path": "many/job-07.log",
+              "content": "2026-11-17 fail job 426\n2026-11-11 ok job 466\n2026-11-10 warn job 808\n2026-11-24 warn job 650\n2026-11-02 fail job 908\n2026-11-12 fail job 931\n2026-11-14 warn job 489\n"
+            },
+            {
+              "path": "many/job-08.log",
+              "content": "2026-11-12 ok job 321\n2026-11-03 ok job 663\n2026-11-12 ok job 626\n2026-11-23 fail job 809\n2026-11-14 warn job 278\n2026-11-28 fail job 225\n2026-11-06 ok job 845\n2026-11-19 warn job 275\n"
+            },
+            {
+              "path": "many/job-09.log",
+              "content": "2026-11-04 fail job 796\n2026-11-02 warn job 971\n2026-11-16 fail job 606\n2026-11-07 fail job 837\n2026-11-11 warn job 288\n2026-11-08 warn job 743\n2026-11-21 fail job 124\n2026-11-07 fail job 995\n2026-11-18 ok job 942\n"
+            },
+            {
+              "path": "many/job-10.log",
+              "content": "2026-11-16 ok job 297\n2026-11-04 warn job 788\n2026-11-16 warn job 672\n2026-11-17 ok job 195\n2026-11-18 fail job 998\n2026-11-06 fail job 519\n2026-11-14 fail job 135\n2026-11-21 fail job 685\n2026-11-02 fail job 501\n2026-11-01 warn job 732\n"
+            },
+            {
+              "path": "many/job-11.log",
+              "content": "2026-11-04 fail job 630\n2026-11-16 ok job 556\n2026-11-23 ok job 263\n2026-11-12 warn job 520\n2026-11-20 fail job 863\n2026-11-09 ok job 381\n2026-11-13 ok job 733\n2026-11-26 warn job 741\n2026-11-07 warn job 233\n2026-11-01 fail job 893\n2026-11-25 ok job 246\n"
+            },
+            {
+              "path": "many/job-12.log",
+              "content": "2026-11-21 fail job 347\n2026-11-13 ok job 420\n2026-11-09 warn job 921\n2026-11-05 ok job 476\n2026-11-26 warn job 528\n2026-11-27 warn job 181\n2026-11-12 warn job 230\n2026-11-22 ok job 565\n2026-11-15 fail job 185\n2026-11-27 warn job 611\n2026-11-12 fail job 159\n2026-11-24 ok job 187\n"
+            }
+          ],
+          "expected": "many/job-01.log: 1 lines\nmany/job-02.log: 2 lines\nmany/job-03.log: 3 lines\nmany/job-04.log: 4 lines\nmany/job-05.log: 5 lines\nmany/job-06.log: 6 lines\nmany/job-07.log: 7 lines\nmany/job-08.log: 8 lines\nmany/job-09.log: 9 lines\nmany/job-10.log: 10 lines\nmany/job-11.log: 11 lines\nmany/job-12.log: 12 lines",
+          "args": ["many"]
+        }
+      ]
+    }
+  ]
+}

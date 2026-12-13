@@ -1,60 +1,54 @@
-Plain `ls` gives you a quick list, but it hides some things and leaves out useful
-details. Commands often accept **options**: extra flags starting with a `-` that
-change how they behave.
+Some files don't show up in a plain `ls`: settings files often have a name that starts
+with a dot, and those are **hidden**. And when something goes wrong, the first question
+is which file changed last.
 
-### Show hidden files: `ls -a`
+Most commands take **options**: a `-` and a letter that changes what the command does.
 
-Files whose names start with a dot (`.`) are **hidden**. Plain `ls` does not show
-them. The `-a` option (**all**) reveals them:
+`-a` (all) also lists the hidden names:
 
 ```bash
 ls -a
 ```
 
 ```text
-.  ..  .secret.txt  crew.txt  mission.txt
+.
+..
+.settings
+notes.txt
 ```
 
-You will also see `.` (the current directory) and `..` (the parent directory). More
-on those in the next lesson.
+`.` is the folder itself and `..` the one above it; every folder has both.
 
-### Show details: `ls -l`
-
-The `-l` option (**long** format) prints one item per line with extra information:
+`-l` (long) gives one line per name, with more facts:
 
 ```bash
 ls -l
 ```
 
 ```text
--rw-r--r-- 1 student student   24 May 16 10:00 crew.txt
-drwxr-xr-x 2 student student 4096 May 16 10:00 reports
+total 8
+drwxr-xr-x 2 student student 4096 Nov 12 09:30 photos
+-rw-r--r-- 1 student student  120 Nov 14 18:02 notes.txt
 ```
 
-The very first character tells you the type:
+The first letter says what it is: `d` for a folder, `-` for a file. Then come the
+permissions, the owner, the size in bytes, and the date and time of the last change.
 
-- `-` means a file
-- `d` means a directory
+`-t` (time) sorts by that time, newest first. `-r` (reverse) turns any order around.
+`-h` (human) writes sizes as `4.0K` or `2.3M` instead of bytes, next to `-l`.
 
-So now you can finally tell files and folders apart. (The other columns, permissions,
-size, date, are covered in later chapters.)
-
-### Combine options: `ls -la`
-
-Options can be combined into one. `ls -la` means "long format and show all":
-
-```bash
-ls -la
-```
-
-You can write it as `ls -la`, `ls -al`, or `ls -l -a`: all the same.
+Options can be written apart or together: `ls -l -a` and `ls -la` are the same.
 
 ---
 
-## Mission: Uncover Hidden Files
+## Mission: What They Hide
 
-Station security says a file is hiding in your home directory, where a plain listing doesn't show it. They want a single command that lists your home directory with every item, the hidden ones too, and tells the files from the folders. Then they want the same details for what is inside `reports`, without you going in.
+The admins hide the files they don't want seen by starting the name with a dot. One of
+those is in `ops`: find its name.
+
+Then find which file in the logs folder was written last.
 
 **Expected result**
 
-You can name the hidden file, say which entries are folders, and give the size of the file kept in `reports`.
+The name of the hidden file in `ops` is on the screen, and the logs are listed with the
+one written last first.

@@ -1,7 +1,24 @@
 {
-  "requires": [
-    { "kind": "command", "pattern": "ls\\b.*-\\S*a" },
-    { "kind": "command", "pattern": "ls\\b.*-\\S*l" },
-    { "kind": "command", "pattern": "ls\\b.*reports" }
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "ls",
+        "pattern": "^(?=.*\\s-\\S*[aA])\\s*\\(?\\s*(\\S*/)?ls(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
+      },
+      "expected": ".vault-hint",
+      "match": "ends"
+    },
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "ls",
+        "pattern": "^(?=.*\\s-\\S*t)\\s*\\(?\\s*(\\S*/)?ls(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
+      },
+      "expected": "payments.log",
+      "match": "ends"
+    }
   ]
 }

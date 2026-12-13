@@ -1,28 +1,26 @@
-Congratulations, cadet. You have learned navigation, file management, searching,
-pipelines, text processing, permissions, and system tools. Now it is time to prove
-yourself.
+This project asks for everything since the start of the course: finding your way,
+files, search, pipes, text tools and processes, on one messy night.
 
-The station's Mission Control directory is a mess. A previous officer left files
-scattered across the wrong folders, permissions broken, and no summary report. Your
-commanding officer needs the directory organized and a final report generated
-before the next shift starts.
+Plan before you type: look first (`ps`, `ls`, `du`), act second (`kill`, `rm`), write the
+note last. Check each step before the next.
 
 ---
 
-## Mission: Mission Control Overhaul
+## Mission: The Night Shift
 
-A previous shift officer left Mission Control in chaos: everything dumped in `inbox/`, nothing sorted, the security settings open to anyone, and no report for command. The captain wants it fixed before the next crew rotation. Nobody will tell you how; you have the tools.
+Last night's two export jobs, `export-clients` and `export-cards`, both hung. Clean up
+after them:
 
-The captain's orders:
-
-- Logs belong in `logs/` and configuration files in `config/`. The officer's personal notes stay in `inbox/`, alone.
-- `reports/critical-issues.txt`: every `CRITICAL` line from all the logs, each with the log it came from.
-- `reports/sorted-config.txt`: every setting from all the configuration files, in one alphabetical list.
-- `config/security.conf` holds access credentials: only its owner may read or change it, and nobody else gets anything.
-- `reports/mission-summary.txt`: the current date and time on the first line, `STATUS: COMPLETE` on the second.
-
-Everything in the reports comes straight from the files and the system, not typed by hand, except the status line.
+1. Stop both export jobs. One of them doesn't answer a polite request. The web server
+   must keep running.
+2. Each job left `.part` files in `halvenor/data/exports/tmp`. Delete every `.part` file
+   there, and nothing else.
+3. Their log is `halvenor/app/logs/export.log`. Save each different error message in it
+   once, sorted A to Z, into `~/.cache-sync/notes/night-shift.txt`: only the message,
+   the words after `ERROR `, without the date and time.
 
 **Expected result**
 
-`inbox/` holds only the notes, every log and configuration file is in its folder, `security.conf` is locked to its owner, and the three reports say what the captain asked for. The station is counting on you, cadet.
+No export job is running and the web server is. `halvenor/data/exports/tmp` has no
+`.part` files left and keeps everything else. `night-shift.txt` lists each error message
+of the log once, A to Z.

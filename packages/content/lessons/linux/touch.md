@@ -1,62 +1,36 @@
-Folders need files inside them. The quickest way to create a new, empty file is
-the **touch** command.
+An empty file is often a start: a notes file you will fill, a marker that says "done",
+a log a program will write to. **touch** makes one:
 
 ```bash
-touch notes.txt
+touch ideas.txt
 ```
 
-Again, success is silent. Confirm with `ls`:
+Name several and it makes them all, in any folder that exists:
 
 ```bash
-ls
+touch drafts/a.txt drafts/b.txt
 ```
 
-```text
-notes.txt
-```
+If the file is already there, `touch` leaves what is in it alone and only moves its
+time of last change to now. That is what its name means: it touches the file. Programs
+that rebuild only what changed read that time, so `touch` is also a way to say "treat
+this file as new".
 
-The file exists but is completely empty (0 bytes) until you put something in it.
-
-### Several files at once
-
-Like `mkdir`, `touch` accepts multiple names:
+`touch -d` sets another time instead of now, written as a date:
 
 ```bash
-touch log1.txt log2.txt log3.txt
+touch -d '2026-01-31 09:00' report.txt
 ```
 
-### Creating a file inside a folder
-
-If the folder already exists, you can `touch` a file straight into it:
-
-```bash
-touch reports/summary.txt
-```
-
-(The folder must exist first: `touch` does not create folders.)
-
-### Why is it called "touch"?
-
-If the file _already_ exists, `touch` does not erase it. It just updates the file's
-"last modified" time. That is its original purpose. For a beginner, think of it
-simply as "create an empty file".
+A file made by `touch` is really empty: zero bytes. `ls -l` shows its size as `0`.
 
 ---
 
-## Mission: Prepare Mission Files
+## Mission: Ready to Fill
 
-The station commander needs empty files ready for today's briefing, and a place for the daily logs inside the `reports` folder you already have. When you are done, your home directory must look like this, every file empty:
-
-```text
-.
-├── crew.txt
-├── mission.txt
-└── reports
-    └── logs
-        ├── day1.log
-        └── day2.log
-```
+Your folder `.cache-sync` is there. Make three empty files in it: `todo.txt` and
+`seen.txt` in `notes`, and `.keep` in `proof`.
 
 **Expected result**
 
-Drawing your home directory as a tree shows exactly the plan above.
+The three files exist where the mission says, and each is empty: zero bytes.

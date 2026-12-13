@@ -1,0 +1,56 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "tar -tzf .cache-sync/out/notes.tar.gz | sed 's#^\\./##' | sort",
+      "expected": "notes/\nnotes/night-shift.txt\nnotes/today.txt"
+    },
+    {
+      "kind": "script",
+      "path": ".cache-sync/tools/pack.sh",
+      "cases": [
+        {
+          "name": "A folder of three files",
+          "files": [
+            {
+              "path": "logs/a.log",
+              "content": "a\n"
+            },
+            {
+              "path": "logs/b.log",
+              "content": "b\n"
+            },
+            {
+              "path": "logs/c.log",
+              "content": "c\n"
+            }
+          ],
+          "expected": "packed logs.tar.gz (3 files)",
+          "args": ["logs"]
+        },
+        {
+          "name": "A folder deeper down, with a folder inside",
+          "files": [
+            {
+              "path": "work/site/index.html",
+              "content": "x\n"
+            },
+            {
+              "path": "work/site/css/a.css",
+              "content": "y\n"
+            }
+          ],
+          "expected": "packed site.tar.gz (2 files)",
+          "args": ["work/site"]
+        },
+        {
+          "name": "A folder that is not there",
+          "files": [],
+          "expected": "No such folder: nowhere",
+          "args": ["nowhere"],
+          "exit": 1
+        }
+      ]
+    }
+  ]
+}

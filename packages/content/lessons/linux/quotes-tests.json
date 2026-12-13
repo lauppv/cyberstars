@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "cat",
+        "pattern": "^\\s*cat\\s[^|;&<>]*Q4"
+      },
+      "expected": "Q4 report, final\nHX transfers: 480 EUR in November\nApproved: O. Pryce"
+    },
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "echo",
+        "pattern": "^\\s*echo\\s"
+      },
+      "expected": "Total: $480 moved to HX"
+    }
+  ]
+}

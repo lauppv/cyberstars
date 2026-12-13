@@ -1,0 +1,43 @@
+{
+  "checks": [
+    {
+      "kind": "script",
+      "path": ".cache-sync/tools/scan-logins.sh",
+      "cases": [
+        {
+          "name": "Four addresses",
+          "files": [
+            {
+              "path": "auth.log",
+              "content": "Nov 30 01:01:00 sshd: Failed login for admin from 203.0.113.77\nNov 30 01:04:00 sshd: Failed login for admin from 203.0.113.77\nNov 30 01:07:00 sshd: Failed login for admin from 203.0.113.77\nNov 30 01:10:00 sshd: Failed login for admin from 198.51.100.4\nNov 30 01:13:00 sshd: Failed login for admin from 192.0.2.50\nNov 30 01:16:00 sshd: Failed login for admin from 192.0.2.50\nNov 30 02:01:00 sshd: session opened for mkessler from 10.0.0.3\nNov 30 02:04:00 sshd: session opened for mkessler from 10.0.0.6\nNov 30 01:02:00 sshd: Failed login for admin from 203.0.113.77\nNov 30 01:05:00 sshd: Failed login for admin from 203.0.113.77\nNov 30 01:08:00 sshd: Failed login for admin from 198.51.100.4\nNov 30 01:11:00 sshd: Failed login for admin from 203.0.113.9\nNov 30 01:14:00 sshd: Failed login for admin from 192.0.2.50\nNov 30 01:17:00 sshd: Failed login for admin from 192.0.2.50\nNov 30 02:02:00 sshd: session opened for mkessler from 10.0.0.4\nNov 30 02:05:00 sshd: session opened for mkessler from 10.0.0.7\nNov 30 01:03:00 sshd: Failed login for admin from 203.0.113.77\nNov 30 01:06:00 sshd: Failed login for admin from 203.0.113.77\nNov 30 01:09:00 sshd: Failed login for admin from 198.51.100.4\nNov 30 01:12:00 sshd: Failed login for admin from 203.0.113.9\nNov 30 01:15:00 sshd: Failed login for admin from 192.0.2.50\nNov 30 02:00:00 sshd: session opened for mkessler from 10.0.0.2\nNov 30 02:03:00 sshd: session opened for mkessler from 10.0.0.5\n"
+            }
+          ],
+          "expected": "7 203.0.113.77\n5 192.0.2.50\n3 198.51.100.4",
+          "args": ["auth.log"]
+        },
+        {
+          "name": "Another night",
+          "files": [
+            {
+              "path": "logs/auth-1129.log",
+              "content": "Nov 30 01:01:00 sshd: Failed login for admin from 198.51.100.23\nNov 30 01:04:00 sshd: Failed login for admin from 198.51.100.23\nNov 30 02:01:00 sshd: session opened for mkessler from 10.0.0.3\nNov 30 01:02:00 sshd: Failed login for admin from 198.51.100.23\nNov 30 01:05:00 sshd: Failed login for admin from 203.0.113.1\nNov 30 02:02:00 sshd: session opened for mkessler from 10.0.0.4\nNov 30 01:03:00 sshd: Failed login for admin from 198.51.100.23\nNov 30 02:00:00 sshd: session opened for mkessler from 10.0.0.2\n"
+            }
+          ],
+          "expected": "4 198.51.100.23",
+          "args": ["logs/auth-1129.log"]
+        },
+        {
+          "name": "A quiet night",
+          "files": [
+            {
+              "path": "quiet.log",
+              "content": "Nov 30 01:01:00 sshd: Failed login for admin from 192.0.2.8\nNov 30 02:01:00 sshd: session opened for mkessler from 10.0.0.3\nNov 30 02:04:00 sshd: session opened for mkessler from 10.0.0.6\nNov 30 02:07:00 sshd: session opened for mkessler from 10.0.0.9\nNov 30 01:02:00 sshd: Failed login for admin from 192.0.2.8\nNov 30 02:02:00 sshd: session opened for mkessler from 10.0.0.4\nNov 30 02:05:00 sshd: session opened for mkessler from 10.0.0.7\nNov 30 02:08:00 sshd: session opened for mkessler from 10.0.0.10\nNov 30 02:00:00 sshd: session opened for mkessler from 10.0.0.2\nNov 30 02:03:00 sshd: session opened for mkessler from 10.0.0.5\nNov 30 02:06:00 sshd: session opened for mkessler from 10.0.0.8\n"
+            }
+          ],
+          "expected": "",
+          "args": ["quiet.log"]
+        }
+      ]
+    }
+  ]
+}

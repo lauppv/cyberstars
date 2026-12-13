@@ -1,39 +1,35 @@
-Output redirection (`>`, `>>`) controls where output goes. Input redirection (`<`)
-controls where input comes from.
-
-The pattern is: `COMMAND < FILE`.
-
-Some commands read from **standard input** (stdin), the keyboard by default. With `<`
-you can feed them a file instead:
+Many commands read what you type when they get no file name: `wc` waits for you to type
+lines, and Ctrl+D tells it you are done. That place a command reads from is its
+**input**. `<` fills it from a file:
 
 ```bash
-wc -l < manifest.txt
+wc -l < notes.txt
 ```
 
 ```text
-5
+42
 ```
 
-Here `wc -l` counts lines. Instead of typing lines on the keyboard, it reads them from
-`manifest.txt`. Note that the filename is not shown in the output. That is the
-subtle difference from `wc -l manifest.txt` (which prints the name alongside the
-count).
+Compare it with `wc -l notes.txt`, which prints `42 notes.txt`. Through `<`, `wc` gets
+only the lines, never the file's name, so the number comes alone. That matters when the
+answer goes into another file or into a sentence.
 
-### When is `<` useful?
+`<` and `>` work on the same line: the input comes from one file, the output goes to
+another.
 
-Many commands accept filenames as arguments directly, so `<` is not always required. It
-becomes valuable when:
-
-- A program only reads stdin (no filename argument).
-- You want to hide the filename from the output.
-- You are combining `<` with `>` in one command: `sort < unsorted.txt > sorted.txt`.
+```bash
+wc -l < notes.txt > count.txt
+```
 
 ---
 
-## Mission: Crew Headcount
+## Mission: The Number Alone
 
-Life support needs an exact headcount to calibrate the oxygen. The crew manifest is `crew.txt`, one name per line. Save the count to `life-support/headcount.txt`: the number alone, with no file name beside it, made by a command that reads the manifest as its input.
+The report you are building needs one number: how many HX moves `hx-moves.txt` holds.
+Save it to `~/.cache-sync/proof/hx-count.txt`, the number alone, with no file name
+beside it, made by `wc` reading the file as its input.
 
 **Expected result**
 
-`life-support/headcount.txt` holds a single number and nothing else.
+`.cache-sync/proof/hx-count.txt` holds the number of lines of `hx-moves.txt`, and
+nothing else.

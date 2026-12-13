@@ -1,52 +1,44 @@
-Knowing when things happen matters on a space station. The `date` command prints
-the current date and time:
+Every note about an incident starts with when it happened. **date** prints the date and
+time:
 
 ```bash
 date
 ```
 
 ```text
-Mon Mar 17 14:32:01 UTC 2157
+Mon Nov 30 09:14:02 UTC 2026
 ```
 
-The `uptime` command tells you how long the system has been running since its last
-boot:
+After a `+`, you choose the layout yourself, with codes that start with `%`:
+
+| Code           | Prints                             |
+| -------------- | ---------------------------------- |
+| `%Y` `%m` `%d` | year, month, day: `2026` `11` `30` |
+| `%H:%M`        | hours and minutes                  |
+| `%F`           | the whole date as `2026-11-30`     |
+| `%A`           | the day's name                     |
 
 ```bash
-uptime
+date +%F
 ```
 
-```text
- 14:32:01 up 42 days,  3:17,  1 user,  load average: 0.12, 0.08, 0.05
-```
+`2026-11-30` sorts correctly as text, which is why it is the layout to use in file
+names.
 
-This station has been online for 42 days without a reboot. Impressive stability.
-
-### Recalling past commands
-
-The `history` command shows every command you have typed in the current session (and
-often previous ones):
-
-```bash
-history
-```
-
-```text
-    1  ls
-    2  cd logs
-    3  grep error system.log
-    4  history
-```
-
-To run a previous command again, press the up arrow: each press brings back the one
-before, ready to edit or run with Enter. This saves time when repeating complex commands.
+**history** lists the commands you typed in this terminal, numbered. `history 5` shows
+only the last five. `!42` runs command number 42 again, and `!!` the last one: handy, but
+read what it will run first.
 
 ---
 
-## Mission: Log the Timestamp
+## Mission: Write It Down
 
-Station protocol requires a written shift log at the start of every watch. Write `shift-records/shift-log.txt` with the current date and time on its first line and how long the station has been running on its second. Then review the numbered list of commands you typed this session.
+Start the night's notes:
+
+1. Save today's date, in the `YYYY-MM-DD` layout, into `~/.cache-sync/notes/today.txt`.
+2. Look back at the last ten commands you typed.
 
 **Expected result**
 
-`shift-records/shift-log.txt` has two lines, the timestamp and then the station's uptime, and you have seen your numbered commands.
+`.cache-sync/notes/today.txt` holds today's date as `YYYY-MM-DD`, made by `date`, and your
+last ten commands were on the screen.

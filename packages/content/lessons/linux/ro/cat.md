@@ -1,44 +1,44 @@
-Poți să creezi și să muți fișiere, dar cum vezi _ce se află înăuntrul_ unuia? Cea
-mai simplă unealtă este **cat**.
-
-Numele vine prescurtat de la **concatenate**, dar utilizarea de zi cu zi este simplă:
-**afișează conținutul unui fișier pe ecran**.
+Setările, notițele și scripturile de pe o mașină Linux sunt fișiere text simple, adesea
+scurte. **cat** este cel mai rapid mod de a citi unul: afișează tot fișierul pe ecran.
 
 ```bash
-cat misiune.txt
+cat shopping.txt
 ```
 
 ```text
-Misiune: exploreaza sectorul 7.
-Stare: in desfasurare.
+bread
+milk
+apples
 ```
 
-Tot fișierul este aruncat în terminal dintr-odată.
-
-### Când să folosești cat
-
-`cat` este perfect pentru fișiere scurte: câteva linii pe care vrei să le citești
-dintr-o privire. Pentru fișiere foarte lungi inundă ecranul; vei întâlni curând unelte
-mai potrivite (`head`, `tail`, `less`) pentru astfel de situații.
-
-### Afișarea mai multor fișiere
-
-Dă-i lui `cat` mai multe fișiere și le va afișa unul după altul, lipite împreună:
+Dă-i mai multe fișiere și le afișează unul după altul, ca un singur text. De aici îi
+vine numele: le con**cat**enează, le leagă cap la cap.
 
 ```bash
-cat parte1.txt parte2.txt
+cat monday.txt tuesday.txt
 ```
 
-Această „lipire” este motivul pentru care comanda se numește _concatenate_.
+```text
+Monday: call the bank
+Tuesday: send the report
+```
 
-La fel ca `ls` și `pwd`, `cat` doar citește. Nu modifică niciodată fișierul.
+Fișierele apar în ordinea în care le numești.
+
+`cat` e făcut pentru fișiere scurte. Un fișier de mii de linii fuge peste marginea de
+sus a ecranului înainte să-l poți citi; lecțiile următoare arată uneltele pentru astfel
+de fișiere.
 
 ---
 
-## Misiune: Citește și Arhivează Instructajul
+## Misiune: Două jumătăți
 
-A sosit un instructaj nou în două părți: ordinul principal în `instructaj.txt` și detaliile de ultim moment în `anexa.txt`. Citește tot instructajul ca un singur text, ambele părți într-o singură comandă, apoi păstrează ordinul principal pentru registru ca `arhiva/instructaj-vechi.txt`.
+Stai în notițele ascunse ale adminilor. Una dintre notițele lor e împărțită în două
+fișiere, o primă și o a doua jumătate.
+
+Citește ambele jumătăți ca un singur text, prima jumătate întâi, cu o singură comandă.
 
 **Rezultat așteptat**
 
-Ai citit ambele părți una după alta, iar copia arhivată spune exact ce spune ordinul principal.
+Toată notița e pe ecran, prima jumătate deasupra celei de-a doua, afișată de o singură
+comandă.

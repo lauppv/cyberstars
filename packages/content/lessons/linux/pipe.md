@@ -1,45 +1,39 @@
-The **pipe** (`|`) is one of Linux's most powerful ideas. It takes the output of one
-command and feeds it directly as input to another command, no intermediate file needed.
-
-The pattern is: `COMMAND1 | COMMAND2`.
+Saving output in a file just to read it with the next command is slow. A **pipe**, `|`,
+hands what one command prints straight to the next one as its input:
 
 ```bash
-cat system.log | grep error
+ls | wc -l
 ```
 
 ```text
-error: sensor 3 offline
-error: low coolant
+12
 ```
 
-Here `cat` outputs the file, and `grep` receives that output and filters it. The pipe
-connects them in real time.
+`ls` prints the names, `wc -l` counts the lines it gets: twelve files here. Nothing is
+saved anywhere.
 
-### Why not just `grep error system.log`?
-
-Both work! But pipes shine when you chain commands that cannot take a filename as an
-argument, or when you build longer chains (next lesson). The pipe makes every command
-composable: each one does one small job, and you snap them together like modules on the
-station.
-
-### Another example
+The command on the right reads from the pipe the way it would read through `<`, so it
+needs no file name:
 
 ```bash
-ls /usr/bin | wc -l
+grep error server.log | head -n 3
 ```
 
-This counts how many programs are in `/usr/bin`: `ls` lists them, `wc -l` counts the
-lines.
+That prints the first three error lines, however many errors there are.
+
+This is the idea at the heart of Linux: small tools that each do one thing, joined by
+pipes into the tool you need right now.
 
 ---
 
-## Mission: Distress Signal Filter
+## Mission: One Account
 
-The comms officer flagged `transmissions.log`: routine chatter mixed with distress calls, the lines starting with `mayday`. In a new `command-center` folder, command wants:
+Two questions about the November ledger, each answered by one line with a pipe:
 
-- `distress.txt` with every distress call;
-- `count.txt` with how many there are, the number alone, made in one line straight from the log, without saving the calls anywhere first.
+1. How many transfers went to `HX-4471`? A number alone.
+2. What are the first five lines that go to any HX account?
 
 **Expected result**
 
-`command-center/distress.txt` holds only the mayday lines, and `command-center/count.txt` holds just their number.
+The number of transfers to `HX-4471` is on the screen, counted by `wc` from a pipe, and
+so are the first five HX lines of the ledger.

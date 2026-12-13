@@ -1,58 +1,34 @@
-`find -name` potrivește după nume. Dar `find` poate filtra și după alte proprietăți,
-cel mai util după tip și după dimensiune.
+Ce fișiere s-au schimbat azi-noapte? Care sunt mari? Care dintre aceste nume sunt
+foldere? `find` poate filtra după mult mai mult decât numele, iar filtrele se adună.
 
-### Filtrare după tip: `-type`
+| Filtru                    | Păstrează                                                |
+| ------------------------- | -------------------------------------------------------- |
+| `-type f`, `-type d`      | fișiere, foldere                                         |
+| `-size +1M`, `-size -10k` | mai mari de 1 MB, mai mici de 10 KB                      |
+| `-mtime -2`               | schimbate în ultimele două zile                          |
+| `-newermt '2026-03-01'`   | schimbate după acea dată și oră                          |
+| `! -newermt '2026-03-02'` | `!` întoarce un filtru: **nu** au fost schimbate după ea |
 
-Opțiunea `-type` spune dacă vrei fișiere sau directoare:
-
-| Condiție  | Potrivește        |
-| --------- | ----------------- |
-| `-type f` | fișiere obișnuite |
-| `-type d` | directoare        |
-
-```bash
-find . -type d
-```
-
-Asta listează fiecare folder de sub `.`. Ca să găsești doar fișiere:
+Filtrele scrise unul după altul trebuie să fie toate adevărate:
 
 ```bash
-find . -type f -name "*.log"
+find logs -type f -newermt '2026-03-01' ! -newermt '2026-03-02'
 ```
 
-Se citește așa: sub `.`, găsește lucrurile care sunt fișiere _și_ al căror nume
-se termină în `.log`. Mai multe condiții se listează pur și simplu una după alta:
-`find` cere ca toate să se potrivească.
+Asta păstrează fișierele din `logs` schimbate pe 1 martie, de la miezul nopții la miezul
+nopții. După dată poate urma o oră: `'2026-03-01 18:00'`.
 
-### Filtrare după dimensiune: `-size`
-
-Opțiunea `-size` potrivește fișiere după cât de mari sunt:
-
-| Exemplu     | Potrivește             |
-| ----------- | ---------------------- |
-| `-size +1k` | mai mari de 1 kilobyte |
-| `-size -1k` | mai mici de 1 kilobyte |
-| `-size +1M` | mai mari de 1 megabyte |
-
-Un `+` înseamnă „mai mare decât”, un `-` înseamnă „mai mic decât”. Litera este
-unitatea (`k`, `M`, `G`).
-
-```bash
-find . -type f -size +1k
-```
-
-Asta găsește fiecare fișier mai mare de 1 KB.
+`ls -l` arată ora ultimei schimbări a unui fișier, iar `touch -d` poate pune una: așa
+verifici ce va găsi un filtru de dată.
 
 ---
 
-## Misiune: Scanarea Directoarelor Stației
+## Misiune: Vinerea trecută, noaptea
 
-Inginerul-șef reorganizează folderul `statie` și are nevoie mai întâi de o privire de ansamblu:
-
-1. Fiecare folder din `statie` și nimic din ce e fișier.
-2. Fiecare notiță text din `statie`, fișierele care se termină în `.txt`, oriunde ar sta.
-3. Toate aceste notițe adunate într-un folder nou `index-txt`, fiecare cu numele ei.
+Jobul de vineri a rulat în noaptea de 27 noiembrie 2026 și ceva de pe acest server s-a
+schimbat odată cu el. Stai în folderul principal al Halvenor și listează fiecare fișier
+schimbat pe 27 noiembrie, de la miezul nopții la miezul nopții.
 
 **Rezultat așteptat**
 
-Vezi căile folderelor, apoi căile notițelor text, iar `index-txt` ține o copie a fiecărei notițe.
+Pe ecran sunt căile exact ale fișierelor schimbate pe 27 noiembrie 2026.

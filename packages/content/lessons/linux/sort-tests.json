@@ -2,19 +2,17 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "cat cargo-bay/unload-order.txt",
-      "expected": "water filters\nration packs\noxygen tanks\nmedkits\nbatteries\nammo crates"
+      "cmd": "cat .cache-sync/proof/staff-sorted.txt",
+      "expected": "Anna Thorsen\nBruno Grau\nCedric Lund\nClara Thorsen\nDaniel Grau\nFarid Keller\nFelix Brandt\nFiona Engel\nHanna Iversen\nHugo Ulrich\nIvan Falk\nKira Carvalho\nLucia Vidal\nMarta Kessler\nNils Sauer\nNina Hale\nNora Yilmaz\nOwen Pryce\nTom Baker"
     },
     {
-      "kind": "command_output",
-      "cmd": "cat cargo-bay/first.txt",
-      "expected": "water filters"
-    }
-  ],
-  "requires": [
-    {
-      "kind": "command",
-      "pattern": "^(?=.*\\bsort\\b)(?=.* -\\S*r)(?=.*supplies\\.txt)"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "sort",
+        "pattern": "^(?=.*\\bsort\\b)(?=.*(access-list|staff-sorted))[^>;&]*\\|\\s*(head|tail)(\\s[^|;&<>]*)?$"
+      },
+      "expected": "Tom Baker"
     }
   ]
 }

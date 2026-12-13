@@ -1,17 +1,27 @@
-Capitolul 3 a fost despre citirea fișierelor fără să le schimbi: un fișier întreg, începutul lui, sfârșitul lui, mărimea lui.
+Cinci moduri de a citi un fișier, fiecare pentru cazul lui:
 
-Fiecare întrebare din misiunea asta are nevoie de unul dintre ele. Să alegi care e exercițiul.
+| Comandă          | Când                                               |
+| ---------------- | -------------------------------------------------- |
+| `cat file`       | un fișier scurt, sau mai multe legate într-un text |
+| `cat -n file`    | când contează numărul liniei                       |
+| `head -n N file` | ce este un fișier: primele lui linii               |
+| `tail -n N file` | ce s-a întâmplat ultima dată: ultimele lui linii   |
+| `wc -l file`     | câte linii, deci câte lucruri                      |
+| `less file`      | un fișier lung, citit câte un ecran pe rând        |
 
 ---
 
-## Misiune: Triajul Jurnalelor
+## Misiune: Prima dovadă
 
-Echipajul anterior a evacuat în grabă și a lăsat trei jurnale în urmă. Înainte să se mute cineva înapoi, comanda vrea răspunsuri:
+Lângă notițe există un folder `finance` pe care Owen Pryce, directorul financiar, îl
+ține pentru el. Trei dintre fișierele lui formează prima ta dovadă:
 
-- Ce spune scurtul `rezumat.log`? Citește-l tot.
-- Cum a început ziua din `evenimente.log` și cum s-a terminat? Câte trei evenimente de la fiecare capăt, nimic din mijloc.
-- Câte erori s-au înregistrat în `erori.log`, câte una pe linie? Numărul, nu erorile.
+1. Tabelul conturilor HX: numele coloanelor lui și conturile din el.
+2. Logul banilor mutați: cele mai noi cinci mutări.
+3. Lista tuturor mutărilor făcute anul acesta, câte una pe linie: câte sunt.
 
 **Rezultat așteptat**
 
-Poți răspunde la toate trei întrebările din ce ai văzut.
+Pe ecran sunt trei răspunsuri, fiecare din fișierul lui: numele coloanelor tabelului HX
+cu cele trei conturi, cele mai noi cinci mutări și numărul mutărilor de anul acesta, cu
+numele listei.

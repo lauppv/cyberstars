@@ -1,70 +1,56 @@
-Te poți deplasa prin stație. Acum este momentul să construiești. Prima cărămidă
-de construcție este un nou director (folder).
-
-Comanda **mkdir** (**make directory**) creează un folder. Dă-i numele pe care îl
-dorești:
+Orice treabă începe cu folderele ei: unul pentru cod, unul pentru date, unul pentru
+rezultate. **mkdir** (make directory) le creează.
 
 ```bash
-mkdir rapoarte
+mkdir reports
 ```
 
-Nimic nu este afișat când reușește: Linux tace când totul merge bine. Rulează `ls`
-pentru a confirma că folderul a apărut:
+Numește mai multe și le creează pe toate:
 
 ```bash
-ls
+mkdir drafts photos music
+```
+
+O cale creează un folder în altul, dar numai dacă cel de deasupra există deja:
+
+```bash
+mkdir trip/photos
 ```
 
 ```text
-rapoarte
+mkdir: cannot create directory 'trip/photos': No such file or directory
 ```
 
-### Crearea mai multor foldere simultan
-
-`mkdir` acceptă mai multe nume:
+`-p` (parents) creează toate folderele care lipsesc pe drum și nu spune nimic când
+folderul există deja:
 
 ```bash
-mkdir jurnale date backupuri
+mkdir -p trip/photos/day-1
 ```
 
-Astfel creezi trei foldere dintr-o singură comandă.
-
-### Foldere imbricate: `mkdir -p`
-
-Ce faci dacă vrei un folder _în interiorul_ unui alt folder care nu există încă?
-Asta eșuează:
+Shell-ul poate și să scrie o listă pentru tine, cu **acolade**: `trip/{photos,maps}`
+devine `trip/photos trip/maps` înainte ca `mkdir` să vadă ceva, așa că asta le creează
+pe amândouă:
 
 ```bash
-mkdir proiecte/website
+mkdir -p trip/{photos,maps}
 ```
 
-```text
-mkdir: cannot create directory 'proiecte/website': No such file or directory
-```
+Fără spații între acolade, altfel shell-ul le citește ca pe cuvinte separate.
 
-Opțiunea `-p` (**parents**) îi spune lui `mkdir` să creeze fiecare folder lipsă de pe
-parcurs:
-
-```bash
-mkdir -p proiecte/website
-```
-
-Acum există atât `proiecte`, cât și `proiecte/website`.
+Un nume care începe cu punct creează un folder ascuns, ca orice nume ascuns: un `ls`
+simplu nu îl arată.
 
 ---
 
-## Misiune: Construiește un Spațiu de Lucru
+## Misiune: Un loc al tău
 
-Misiunea care urmează are nevoie de folderele ei, iar intendentul a desenat planul. Directorul tău personal e gol: construiește în el structura asta.
+Până acum doar te-ai uitat. De aici înainte vei strânge ce găsești și îți trebuie un
+loc pe acest server, sub un nume la care nimeni nu se uită de două ori.
 
-```text
-misiune
-├── backupuri
-├── date
-└── jurnale
-    └── ziua1
-```
+În folderul tău acasă, creează un folder ascuns `.cache-sync` cu trei foldere în el:
+`notes`, `proof` și `tools`. Folosește cât mai puține comenzi.
 
 **Rezultat așteptat**
 
-Desenat ca arbore, folderul `misiune` arată exact ca planul de mai sus.
+`.cache-sync` există în folderul tău acasă, iar în el `notes`, `proof` și `tools`.

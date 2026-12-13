@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "kind": "script",
+      "path": ".cache-sync/tools/check.sh",
+      "cases": [
+        {
+          "name": "A real folder",
+          "files": [
+            {
+              "path": "logs/a.log",
+              "content": "x\n"
+            },
+            {
+              "path": "logs/b.log",
+              "content": "y\n"
+            }
+          ],
+          "expected": "a.log\nb.log",
+          "args": ["logs"]
+        },
+        {
+          "name": "A folder that is not there",
+          "files": [
+            {
+              "path": "logs/a.log",
+              "content": "x\n"
+            }
+          ],
+          "expected": "No such folder: backups",
+          "args": ["backups"],
+          "exit": 1
+        },
+        {
+          "name": "A file, not a folder",
+          "files": [
+            {
+              "path": "notes.txt",
+              "content": "x\n"
+            }
+          ],
+          "expected": "No such folder: notes.txt",
+          "args": ["notes.txt"],
+          "exit": 1
+        }
+      ]
+    }
+  ]
+}

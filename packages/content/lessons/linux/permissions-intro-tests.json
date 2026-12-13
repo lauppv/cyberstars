@@ -1,20 +1,24 @@
 {
   "checks": [
     {
-      "kind": "file_contains",
-      "path": "audit-report/audit.txt",
-      "text": "diagnostics.sh"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "ls",
+        "pattern": "^(?=.*\\s-\\S*l)\\s*ls\\s[^|;&<>]*$"
+      },
+      "expected": "backup-db.sh\ncleanup.sh\nfriday-job.sh\nmail-report.sh\nnotes.txt\nschedule.txt",
+      "match": "ends"
     },
     {
-      "kind": "file_contains",
-      "path": "audit-report/audit.txt",
-      "text": "-rw-r--r--"
-    }
-  ],
-  "requires": [
+      "kind": "command_output",
+      "cmd": "ls .cache-sync/proof",
+      "expected": "cleanup.sh"
+    },
     {
-      "kind": "command",
-      "pattern": "^(?=.*\\bls\\b)(?=.* -\\S*l)(?=.*>)"
+      "kind": "files_equal",
+      "a": "halvenor/ops/jobs/cleanup.sh",
+      "b": ".cache-sync/proof/cleanup.sh"
     }
   ]
 }

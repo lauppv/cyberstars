@@ -1,16 +1,6 @@
 ```bash
-mkdir backups
-cp mission.txt backups
-cp -r reports backups
-tree backups
-```
-
-```text
-backups
-├── mission.txt
-└── reports
-    ├── january.log
-    └── february.log
-
-1 directory, 3 files
+cd halvenor/backups/old/.notes
+cp lantern-part1.txt lantern-part2.txt ~/.cache-sync/proof/
+cp -r finance ~/.cache-sync/proof/
+ls -R ~/.cache-sync/proof
 ```

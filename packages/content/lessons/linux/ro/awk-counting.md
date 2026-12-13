@@ -1,40 +1,44 @@
-Pe lângă afișarea câmpurilor, awk poate să calculeze. Poți folosi variabile,
-tipare și blocuri speciale precum `END` ca să produci rezumate.
+`awk` poate ține numere de la o linie la alta, ceea ce îl face un calculator pentru
+coloane.
 
-### Adunarea unei coloane
-
-```bash
-awk '{sum += $2} END {print sum}' citiri.txt
-```
-
-Aceasta adună fiecare valoare din coloana 2 și afișează totalul după ce toate
-liniile sunt procesate. Blocul `END` rulează o singură dată, după ultima linie.
-
-### Numărarea liniilor care se potrivesc cu un tipar
+O variabilă nu trebuie pregătită: pornește de la 0. `+=` adună la ea. Iar un bloc
+`END { }` rulează o singură dată, după ultima linie:
 
 ```bash
-awk '/error/ {count++} END {print count}' jurnal.txt
+awk '{total += $2} END {print total}' sales.txt
 ```
 
-`/error/` este un tipar: doar liniile care conțin "error" declanșează acțiunea. La
-final, afișăm câte s-au potrivit.
+```text
+1250
+```
 
-### Combinarea tiparului cu calculul
+Fiecare linie își adună a doua coloană la `total`; la sfârșit, `total` e afișat.
+
+O variabilă poate ține și mai multe numere, câte unul pe nume, scrisă `sum[nume]`. Asta
+numără sau adună pe grupe, iar `for (k in sum)` trece prin nume la sfârșit:
 
 ```bash
-awk '$3 > 100 {print $1, $3}' date.txt
+awk '{sum[$1] += $2} END {for (k in sum) print k, sum[k]}' sales.txt
 ```
 
-Aceasta afișează câmpurile 1 și 3 doar pentru liniile în care câmpul 3 este mai
-mare decât 100. Tiparele awk pot fi regex (`/word/`) sau condiții
-(`$2 == "alpha"`).
+```text
+Ana 700
+Dan 550
+```
+
+Numele ies într-o ordine oarecare; adaugă `| sort` dacă îți trebuie una.
 
 ---
 
-## Misiune: Raportul Greutății Mărfii
+## Misiune: Cât
 
-Stația se apropie de o manevră de asistență gravitațională, iar pilotul are nevoie de masa mărfii. `greutate_marfa.txt` listează fiecare obiect cu greutatea lui. Într-un folder nou `punte-zbor`, salvează greutatea totală a mărfii, doar numărul, ca `greutate-totala.txt`, și fiecare obiect mai greu de 100 cu greutatea lui ca `grele.txt`.
+Două numere pentru raport, ambele din transferurile registrului pe noiembrie în conturi
+HX (suma e a șasea coloană):
+
+1. Suma totală mutată în conturi HX, un număr singur.
+2. Totalul pentru fiecare cont HX: o linie pe cont, contul și totalul lui.
 
 **Rezultat așteptat**
 
-`punte-zbor/greutate-totala.txt` ține un singur număr, iar `punte-zbor/grele.txt` doar obiectele de peste 100, fiecare cu greutatea lui.
+Ecranul arată totalul mutat în conturi HX în noiembrie și totalul fiecăruia dintre cele
+trei conturi HX, fiecare calculat de `awk`.

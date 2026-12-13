@@ -1,38 +1,34 @@
-Redirecționarea ieșirii (`>`, `>>`) controlează unde merge rezultatul.
-Redirecționarea intrării (`<`) controlează de unde vine intrarea.
-
-Tiparul este: `COMANDĂ < FIȘIER`.
-
-Unele comenzi citesc din **intrarea standard** (stdin): implicit, tastatura. Cu `<` le
-poți alimenta dintr-un fișier:
+Multe comenzi citesc ce scrii tu când nu primesc un nume de fișier: `wc` așteaptă să
+scrii linii, iar Ctrl+D îi spune că ai terminat. Locul din care citește o comandă este
+**intrarea** ei (input). `<` o umple dintr-un fișier:
 
 ```bash
-wc -l < manifest.txt
+wc -l < notes.txt
 ```
 
 ```text
-5
+42
 ```
 
-Aici `wc -l` numără liniile. În loc să tastezi linii la tastatură, le citește din
-`manifest.txt`. Observă că numele fișierului nu apare în rezultat. Aceasta este
-diferența subtilă față de `wc -l manifest.txt` (care afișează numele lângă numărătoare).
+Compar-o cu `wc -l notes.txt`, care afișează `42 notes.txt`. Prin `<`, `wc` primește doar
+liniile, niciodată numele fișierului, așa că numărul vine singur. Asta contează când
+răspunsul merge într-un alt fișier sau într-o propoziție.
 
-### Când este util `<`?
+`<` și `>` merg pe aceeași linie: intrarea vine dintr-un fișier, rezultatul merge în altul.
 
-Multe comenzi acceptă direct numele fișierelor ca argumente, deci `<` nu este mereu
-necesar. Devine valoros atunci când:
-
-- Un program citește doar din stdin (nu acceptă nume de fișier ca argument).
-- Vrei să ascunzi numele fișierului din rezultat.
-- Combini `<` cu `>` într-o singură comandă: `sort < nesortat.txt > sortat.txt`.
+```bash
+wc -l < notes.txt > count.txt
+```
 
 ---
 
-## Misiune: Numărătoarea Echipajului
+## Misiune: Numărul singur
 
-Suportul vital are nevoie de numărul exact de oameni ca să calibreze oxigenul. Manifestul echipajului e `echipaj.txt`, câte un nume pe linie. Salvează numărul în `suport-viata/numar-echipaj.txt`: doar numărul, fără numele fișierului lângă el, făcut de o comandă care citește manifestul ca intrare.
+Raportul pe care îl construiești are nevoie de un număr: câte mutări HX conține
+`hx-moves.txt`. Salvează-l în `~/.cache-sync/proof/hx-count.txt`, numărul singur, fără
+numele fișierului lângă el, făcut de `wc` care citește fișierul ca intrare.
 
 **Rezultat așteptat**
 
-`suport-viata/numar-echipaj.txt` ține un singur număr și nimic altceva.
+`.cache-sync/proof/hx-count.txt` conține numărul de linii din `hx-moves.txt` și nimic
+altceva.

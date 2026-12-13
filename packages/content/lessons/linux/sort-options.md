@@ -1,51 +1,38 @@
-Plain `sort` treats everything as text. The number `9` sorts after `80` because `9`
-comes after `8` alphabetically. To sort by actual numeric value, use `-n`:
+Plain `sort` compares text, character by character, which goes wrong with numbers:
+`100` comes before `9`, because `1` comes before `9`. And it compares whole lines,
+while you often care about one column.
+
+| Option   | Does                                                    |
+| -------- | ------------------------------------------------------- |
+| `-n`     | compares numbers as numbers: `9` before `100`           |
+| `-k 3`   | sorts by the third column (columns are split by spaces) |
+| `-t ','` | the columns are split by commas instead, as in a CSV    |
+| `-u`     | keeps only one of each line                             |
+| `-h`     | understands sizes like `4K`, `2M`, `1G`                 |
+
+They combine: `sort -t ',' -k 2 -n` sorts a CSV by its second column, as numbers.
 
 ```bash
-sort -n scores.txt
+sort -k 2 -n scores.txt
 ```
 
 ```text
-5
-12
-80
-103
+Ana 9
+Dan 41
+Ion 100
 ```
 
-Without `-n` the order would be `103, 12, 5, 80` (text sorting).
-
-### Sorting by a specific column with `-k`
-
-Many data files have columns separated by spaces. Use `-k` to sort by a particular
-column number:
-
-```bash
-sort -k2 roster.txt
-```
-
-This sorts by the second column. Combine with `-n` to sort numerically by that
-column:
-
-```bash
-sort -k2 -n roster.txt
-```
-
-### Specifying a delimiter with `-t`
-
-If columns are separated by something other than whitespace (like a colon), tell sort:
-
-```bash
-sort -t: -k3 -n data.txt
-```
-
-This uses `:` as the delimiter and sorts by column 3 numerically.
+With `-r`, the biggest number comes first.
 
 ---
 
-## Mission: Power Grid Diagnostics
+## Mission: The Biggest Moves
 
-Engineering detected fluctuations in the power grid. `power_readings.txt` lists each sector with its power level. To act on the weakest sector first, they want, in a new `engineering` folder, every reading ordered from the lowest power to the highest as `diagnostics.txt`, and the weakest sector's line alone as `weakest.txt`.
+`payouts.txt` holds 60 payouts to HX accounts: the account, the client it came from,
+and the amount, split by spaces. Save the **five largest** payouts, the largest first,
+into `~/.cache-sync/proof/biggest.txt`.
 
 **Expected result**
 
-`engineering/diagnostics.txt` lists the sectors by rising power level, and `engineering/weakest.txt` holds only the weakest one.
+`.cache-sync/proof/biggest.txt` holds the five payouts with the biggest amounts, from the
+biggest down.

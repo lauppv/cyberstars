@@ -1,0 +1,20 @@
+{
+  "checks": [
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "lt",
+        "pattern": "^\\s*lt\\s*$"
+      },
+      "expected": "report.txt\ncorvel-contract.txt\nbonus-2026.txt\nhx-moves.txt"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "alias",
+      "pattern": "^\\s*alias\\s+lt="
+    }
+  ]
+}

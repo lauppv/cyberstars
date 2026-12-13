@@ -1,54 +1,36 @@
-So far, every command has printed its output to the screen. But what if you need to
-save that output? The **`>`** operator sends (redirects) a command's output **into a
-file** instead of displaying it.
-
-The pattern is: `COMMAND > FILE`.
+Everything a command prints goes to the screen, and the screen forgets. `>` sends it
+into a file instead:
 
 ```bash
-echo "Reactor online" > status.txt
+ls photos > list.txt
 ```
 
-```text
+Nothing shows on the screen; `list.txt` now holds what `ls` would have printed. Look
+with `cat list.txt`.
 
-```
-
-Nothing appeared on screen: the text went into `status.txt` instead. You can verify
-with `cat`:
+This works with any command that prints: `grep`, `head`, `find`, `echo`.
 
 ```bash
-cat status.txt
+echo "checked on Monday" > note.txt
 ```
 
-```text
-Reactor online
-```
+Two things to know:
 
-### Warning: `>` overwrites!
+- If the file isn't there, `>` makes it. The folder it goes into must exist.
+- If the file is there, `>` **empties it first**, without asking. Whatever it held is
+  gone. The next lesson shows how to add to a file instead.
 
-If the file already exists, `>` **replaces** its contents entirely. Think of it as
-"create or overwrite."
-
-```bash
-echo "Reactor offline" > status.txt
-cat status.txt
-```
-
-```text
-Reactor offline
-```
-
-The old content is gone. When you need to keep existing content, you will use `>>`
-(next lesson).
-
-Any command that produces output can be redirected: `ls`, `grep`, `cat`, `date`,
-anything.
+The spaces around `>` are optional: `ls>list.txt` works too, but is harder to read.
 
 ---
 
-## Mission: Critical Alert Extraction
+## Mission: Keep It
 
-The sensor array logs its readings to `sensors.log`. The chief engineer wants them split into a `report` folder: `alerts.txt` with every `critical` reading for the repair crew, and `healthy.txt` with every `ok` one. Both files come straight from the log, not typed by hand.
+Halvenor's November ledger, `transfers.log`, has 320 transfers. The ones that matter
+go to an HX account. Save every line that holds `HX-` into
+`~/.cache-sync/proof/hx-moves.txt`, straight from the ledger.
 
 **Expected result**
 
-`report/alerts.txt` holds only the critical readings and `report/healthy.txt` only the healthy ones, in the log's order.
+`.cache-sync/proof/hx-moves.txt` holds every HX line of the November ledger, in the
+ledger's order, and nothing else.

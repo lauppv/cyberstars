@@ -1,17 +1,7 @@
 ```bash
-echo "TELEMETRY REPORT" > report.txt
-grep WARN telemetry.raw | sort >> report.txt
-grep ERR telemetry.raw | sort >> report.txt
-echo "-- end of report --" >> report.txt
-cat report.txt
-```
-
-```text
-TELEMETRY REPORT
-WARN: antenna misaligned
-WARN: coolant pressure dropping
-WARN: fuel cell B low
-ERR: backup power offline
-ERR: gyroscope fault
--- end of report --
+echo "HX REPORT, NOVEMBER" > ~/.cache-sync/proof/report.txt
+echo "moves: $(grep HX- transfers.log | wc -l)" >> ~/.cache-sync/proof/report.txt
+grep HX-9035 transfers.log | sort >> ~/.cache-sync/proof/report.txt
+echo "-- end --" >> ~/.cache-sync/proof/report.txt
+cat ~/.cache-sync/proof/report.txt
 ```

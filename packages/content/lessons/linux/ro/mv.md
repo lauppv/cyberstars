@@ -1,65 +1,50 @@
-Comanda **mv** (**move**) îndeplinește două sarcini cu o singură unealtă: **mută**
-fișierele într-un alt folder și le **redenumește**. Același tipar ca la `cp`: `mv
-SURSĂ DESTINAȚIE`.
+Pentru Linux, să redenumești un fișier și să-l muți sunt același lucru: fișierul
+primește o cale nouă. **mv** (move) le face pe amândouă și cu el fișierele primesc nume
+ordonate în locuri ordonate.
 
-### Redenumirea unui fișier
-
-Dacă destinația este pur și simplu un nume nou, fișierul este redenumit pe loc:
+Redenumești un fișier în același folder:
 
 ```bash
-mv ciorna.txt final.txt
+mv draft.txt final.txt
 ```
 
-`ciorna.txt` a dispărut; `final.txt` îi conține acum conținutul. Spre deosebire de
-`cp`, nu rămâne nicio copie în plus: `mv` _mută_, nu duplică.
-
-### Mutarea unui fișier într-un folder
-
-Dacă destinația este un folder existent, fișierul este mutat în interiorul lui,
-păstrându-și numele:
+Îl muți într-un folder, cu numele lui:
 
 ```bash
-mv final.txt rapoarte
+mv final.txt reports/
 ```
 
-Acum fișierul se află la `rapoarte/final.txt`.
-
-### Mutare și redenumire dintr-o singură mișcare
-
-Poți face ambele într-o singură comandă: să muți într-un folder _și_ să dai un nume
-nou:
+Muți și redenumești dintr-o mișcare:
 
 ```bash
-mv notite.txt arhiva/notite-2026.txt
+mv reports/final.txt archive/report-2026.txt
 ```
 
-### Mutarea folderelor
-
-`mv` gestionează directoarele fără nicio opțiune specială (spre deosebire de `cp`,
-care are nevoie de `-r`):
+Spre deosebire de `cp`, `mv` mută foldere fără nicio opțiune, cu tot ce au în ele:
 
 ```bash
-mv numevechi numenou
+mv photos old-photos
 ```
 
-La fel ca `cp`, `mv` suprascrie un fișier destinație existent fără avertizare, deci
-alege-ți numele cu grijă.
+Ca `cp`, scrie peste un fișier cu același nume fără să întrebe; `-i` întreabă înainte,
+iar `-n` (no clobber) nu scrie niciodată peste nimic.
+
+După `mv`, numele vechi a dispărut: există tot un singur fișier, sub numele nou.
 
 ---
 
-## Misiune: Mutarea Fișierelor
+## Misiune: Nume care nu bat la ochi
 
-Sistemul de arhivare al stației se reorganizează. Uită-te ce ține directorul tău personal, apoi lasă-l așa, fără să copiezi nimic: fiecare fișier trebuie să fie originalul, mutat.
+Oricine îți listează folderul ar observa nume ca `lantern-part1.txt` sau `finance`. În
+`.cache-sync/proof`, dă-le nume care arată ca memoria cache a unui program:
 
-```text
-.
-└── registre
-    ├── notite-2026.txt
-    └── raport.txt
-```
-
-`registre` e vechiul folder `arhiva` sub noul lui nume, `raport.txt` e ciorna terminată, iar `notite-2026.txt` sunt notițele răzlețe.
+| Acum                | Devine           |
+| ------------------- | ---------------- |
+| `lantern-part1.txt` | `cache-0001.tmp` |
+| `lantern-part2.txt` | `cache-0002.tmp` |
+| folderul `finance`  | folderul `blobs` |
 
 **Rezultat așteptat**
 
-Directorul tău personal ține doar `registre`, cu cele două fișiere de mai sus în el, și niciunul dintre numele vechi nu mai există.
+`.cache-sync/proof` conține `cache-0001.tmp`, `cache-0002.tmp` și folderul `blobs`, cu
+același conținut ca înainte, iar numele vechi au dispărut.

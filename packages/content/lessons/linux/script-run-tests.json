@@ -1,0 +1,64 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "test -x .cache-sync/tools/look.sh && head -n 1 .cache-sync/tools/look.sh | grep -cE '^#! ?(/usr)?/bin/(env )?bash$'",
+      "expected": "1"
+    },
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "look.sh",
+        "pattern": "^\\s*(~|/|\\.\\.?/)\\S*look\\.sh\\s*$"
+      },
+      "expected": "access.log\napp.log\nerror.log\nmail.log\npayments.log\n198.51.100.19 - - [30/Nov/2026:23:59:40 +0000] \"GET /api/cards HTTP/1.1\" 200 733\n198.51.100.19 - - [30/Nov/2026:23:59:52 +0000] \"GET /logout HTTP/1.1\" 302 0\n203.0.113.77 - intern [30/Nov/2026:23:59:58 +0000] \"GET /account HTTP/1.1\" 200 412"
+    },
+    {
+      "kind": "script",
+      "path": ".cache-sync/tools/look.sh",
+      "cases": [
+        {
+          "name": "A logs folder with four files",
+          "files": [
+            {
+              "path": "access.log",
+              "content": "2026-11-05 ok job 914\n2026-11-01 fail job 994\n2026-11-12 ok job 232\n2026-11-28 warn job 724\n2026-11-23 fail job 288\n2026-11-07 fail job 664\n"
+            },
+            {
+              "path": "app.log",
+              "content": "start\n"
+            },
+            {
+              "path": "error.log",
+              "content": "none\n"
+            },
+            {
+              "path": "mail.log",
+              "content": "sent 4\n"
+            }
+          ],
+          "expected": "access.log\napp.log\nerror.log\nmail.log\n2026-11-28 warn job 724\n2026-11-23 fail job 288\n2026-11-07 fail job 664"
+        },
+        {
+          "name": "Another server's logs",
+          "files": [
+            {
+              "path": "access.log",
+              "content": "2026-11-21 ok job 664\n2026-11-12 fail job 941\n2026-11-01 fail job 793\n2026-11-20 fail job 986\n2026-11-07 fail job 667\n2026-11-22 warn job 646\n2026-11-04 ok job 183\n2026-11-20 warn job 693\n2026-11-12 warn job 125\n2026-11-25 fail job 485\n2026-11-18 warn job 337\n2026-11-12 fail job 339\n2026-11-11 warn job 998\n2026-11-19 ok job 223\n"
+            },
+            {
+              "path": "debug.log",
+              "content": "x\n"
+            },
+            {
+              "path": "notes.txt",
+              "content": "hi\n"
+            }
+          ],
+          "expected": "access.log\ndebug.log\nnotes.txt\n2026-11-12 fail job 339\n2026-11-11 warn job 998\n2026-11-19 ok job 223"
+        }
+      ]
+    }
+  ]
+}

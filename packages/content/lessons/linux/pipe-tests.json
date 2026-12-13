@@ -1,21 +1,22 @@
 {
   "checks": [
     {
-      "kind": "command_output",
-      "cmd": "cat command-center/distress.txt",
-      "expected": "mayday: engine failure pod 9\nmayday: oxygen leak sector 4\nmayday: collision warning asteroid belt"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "wc",
+        "pattern": "^(?=.*HX-4471)(?=.*\\|).*(^|\\|)\\s*(\\S*/)?wc(\\s[^;&|#`$()]*)?\\s*$"
+      },
+      "expected": "11"
     },
     {
-      "kind": "command_output",
-      "cmd": "cat command-center/count.txt",
-      "expected": "3"
-    }
-  ],
-  "requires": [
-    {
-      "kind": "command",
-      "name": "wc",
-      "pattern": "^(?=.*transmissions\\.log)(?=.*mayday)(?=.*\\|\\s*wc\\b)"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "head",
+        "pattern": "^(?=.*HX-)(?=.*\\|).*(^|\\|)\\s*(\\S*/)?head(\\s[^;&|#`$()]*)?\\s*$"
+      },
+      "expected": "2026-11-18 07:36 C10232 -> HX-4471 30.50 EUR\n2026-11-08 21:17 C10247 -> HX-9035 21.25 EUR\n2026-11-12 23:21 C10047 -> HX-4471 32.25 EUR\n2026-11-09 06:41 C10729 -> HX-4471 29.25 EUR\n2026-11-23 03:48 C10186 -> HX-2208 12.50 EUR"
     }
   ]
 }

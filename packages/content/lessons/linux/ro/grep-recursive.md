@@ -1,50 +1,39 @@
-Până acum, `grep` a căutat într-un singur fișier. Dar ce te faci dacă nu știi
-_în care_ fișier se află cuvântul, știi doar că este undeva într-un folder plin de
-fișiere și sub-foldere?
+Rareori știi ce fișier conține ce cauți. Așa că cauți într-un folder întreg și în
+fiecare folder din el.
 
-Opțiunea `-r` (**recursivă**) îi spune lui `grep` să caute în **fiecare fișier
-dintr-un întreg arbore de directoare**.
+`-r` (recursive) îl face pe `grep` să treacă printr-un folder și tot ce e sub el. Fiecare
+potrivire vine cu fișierul în care a fost găsită:
 
 ```bash
-grep -r "sector 7" jurnale
+grep -r TODO projects
 ```
 
 ```text
-jurnale/ianuarie.log:Misiune spre sectorul 7 aprobata.
-jurnale/vechi/arhiva.log:Recunoastere sector 7 finalizata.
+projects/shop/cart.js:// TODO: check the total
+projects/blog/build.sh:# TODO: add the images
 ```
 
-Observă că ieșirea începe acum cu numele fișierului pentru fiecare potrivire,
-apoi două puncte, apoi linia care s-a potrivit. Astfel știi _de unde_ provine
-fiecare rezultat.
+Fără un folder numit, `grep -r` caută în folderul în care stai, iar căile pornesc de
+acolo.
 
-### Căutarea din folderul curent
+Două opțiuni merg bine cu el:
 
-Un singur punct `.` înseamnă „directorul curent”. Ca să cauți peste tot sub locul
-unde te afli:
+| Opțiune            | Face                                                              |
+| ------------------ | ----------------------------------------------------------------- |
+| `-l`               | afișează doar numele fișierelor care se potrivesc, fiecare o dată |
+| `--include='*.sh'` | caută doar în fișierele al căror nume se potrivește cu modelul    |
 
-```bash
-grep -r "error" .
-```
-
-### Combinarea cu alte opțiuni
-
-Căutarea recursivă funcționează împreună cu opțiunile pe care le știi deja:
-
-```bash
-grep -ri "error" jurnale     # recursiva + insensibila la majuscule
-grep -rn "error" jurnale     # recursiva + cu numere de linie
-```
-
-`grep -r` este modul în care răspunzi la întrebarea „este menționat acest cuvânt
-_undeva_ în proiectul meu?”.
+`-ri` împreună caută în toate folderele și nu ține cont de literele mari: adesea primul
+lucru de încercat.
 
 ---
 
-## Misiune: Investigarea Defecțiunii
+## Misiune: Seiful
 
-S-a raportat o defecțiune care revine. Folderul `jurnale` ține jurnale împrăștiate prin mai multe subfoldere, iar echipa de mentenanță are nevoie de fiecare apariție a cuvântului `failure` din oricare dintre ele, cu fișierul din care vine. Una dintre defecțiuni e la pompa de răcire (`coolant pump`): scoate jurnalul care o raportează ca dovadă, copiat în `investigatie/dovada.log`.
+Adminii țin un seif (vault) de parole, iar undeva printre cele două sute de fișiere ale
+Halvenor unul dintre ei a scris parola seifului într-un fișier. Stai în folderul
+principal al băncii și caută în tot.
 
 **Rezultat așteptat**
 
-Vezi fiecare linie `failure` cu fișierul ei, iar `investigatie/dovada.log` e o copie a jurnalului care raportează defecțiunea pompei de răcire.
+Linia care conține parola seifului e pe ecran, cu calea fișierului în care se află.

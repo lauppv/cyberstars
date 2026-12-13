@@ -1,37 +1,56 @@
 {
-  "cwd": "/home/student",
-  "files": [
-    {
-      "path": "inbox/reactor.log",
-      "content": "[OK] Reactor temperature 350K\n[WARN] Coolant pressure dropping\n[CRITICAL] Reactor overheating - immediate action required\n[OK] Reactor stabilized after manual override\n"
-    },
-    {
-      "path": "inbox/navigation.log",
-      "content": "[OK] Course heading 270.5\n[OK] Speed 12000 km/s\n[WARN] Asteroid field in 48h\n[CRITICAL] Navigation array misalignment detected\n"
-    },
-    {
-      "path": "inbox/comms.log",
-      "content": "[OK] Signal strength nominal\n[OK] Relay network connected\n[WARN] Minor static on channel 4\n"
-    },
-    {
-      "path": "inbox/security.conf",
-      "content": "firewall=enabled\nauth_method=biometric\naccess_level=restricted\nencryption=AES256\n"
-    },
-    {
-      "path": "inbox/network.conf",
-      "content": "gateway=10.0.0.1\ndns=10.0.0.2\nbandwidth=1000Mbps\nprotocol=TCP\n"
-    },
-    {
-      "path": "inbox/life-support.conf",
-      "content": "oxygen_target=21%\ntemperature=22C\nhumidity=45%\nco2_scrubber=active\n"
-    },
-    {
-      "path": "inbox/old-notes.txt",
-      "content": "Remember to check airlock seals on Thursday\nTODO: Update crew manifest\n"
-    },
-    { "path": "logs/.gitkeep", "content": "" },
-    { "path": "config/.gitkeep", "content": "" },
-    { "path": "reports/.gitkeep", "content": "" }
+  "cwd": "/home/student/halvenor",
+  "files": [],
+  "dirs": ["halvenor"],
+  "commands": [
+    "mkdir -p /home/student/halvenor && printf %s 'Halvenor - online banking\nYour money, safe with us.\n\nThis server runs the bank'\"'\"'s website and its nightly jobs.\nQuestions: it@halvenor.example\n' > /home/student/halvenor/README.txt",
+    "mkdir -p /home/student/halvenor/app/releases/2026-11-28 && printf %s '4.12.0\n' > /home/student/halvenor/app/releases/2026-11-28/VERSION",
+    "mkdir -p /home/student/halvenor/app/releases/2026-11-28 && printf %s 'Faster statements page.\nFixed the login timeout.\n' > /home/student/halvenor/app/releases/2026-11-28/notes.txt",
+    "mkdir -p /home/student/halvenor/app/releases/2026-10-31 && printf %s '4.11.2\n' > /home/student/halvenor/app/releases/2026-10-31/VERSION",
+    "mkdir -p /home/student/halvenor/data/exports && printf %s 'id,name,email,iban,balance,last_login\n' > /home/student/halvenor/data/exports/clients.csv",
+    "mkdir -p /home/student/halvenor/data/statements && printf %s 'Monthly statements, one file per client.\n' > /home/student/halvenor/data/statements/README.txt",
+    "mkdir -p /home/student/halvenor/backups/daily && printf %s 'backup ok\n' > /home/student/halvenor/backups/daily/2026-11-30.txt",
+    "mkdir -p /home/student/halvenor/backups/weekly && printf %s 'backup ok\n' > /home/student/halvenor/backups/weekly/2026-w48.txt",
+    "mkdir -p /home/student/halvenor/backups/old/2025 && printf %s 'clients-2025.csv\ntransfers-2025.csv\n' > /home/student/halvenor/backups/old/2025/archive-list.txt",
+    "mkdir -p /home/student/halvenor/backups/old/.notes && printf %s 'Move the payment key before the audit.\n' > /home/student/halvenor/backups/old/.notes/todo.txt",
+    "mkdir -p /home/student/halvenor/backups/old/.notes && printf %s 'Dec: Felix\nJan: Marta\n' > /home/student/halvenor/backups/old/.notes/oncall.txt",
+    "mkdir -p /home/student/halvenor/ops && printf %s 'Halvenor IT handbook\n' > /home/student/halvenor/ops/handbook.txt",
+    "mkdir -p /home/student/halvenor/ops && printf %s 'The vault password is the old one with the year at the end.\n' > /home/student/halvenor/ops/.vault-hint",
+    "mkdir -p /home/student/halvenor/app/config && printf %s 'name = halvenor-web\nport = 8080\nworkers = 4\nlog_dir = /srv/halvenor/app/logs\n' > /home/student/halvenor/app/config/app.conf",
+    "mkdir -p /home/student/halvenor/app/config && printf %s 'host = 10.0.4.12\nport = 5432\nname = halvenor\nuser = web\n' > /home/student/halvenor/app/config/db.conf",
+    "mkdir -p /home/student/halvenor/app/config && printf %s 'server = mail.halvenor.example\nport = 587\nfrom = no-reply@halvenor.example\n' > /home/student/halvenor/app/config/mail.conf",
+    "mkdir -p /home/student/halvenor/app/config && printf %s 'gateway = pay.halvenor.example\nretries = 3\ntimeout = 30\n' > /home/student/halvenor/app/config/payments.conf",
+    "mkdir -p /home/student/halvenor/app/logs && printf %s 'access.log started\n' > /home/student/halvenor/app/logs/access.log",
+    "mkdir -p /home/student/halvenor/app/logs && printf %s 'app.log started\n' > /home/student/halvenor/app/logs/app.log",
+    "mkdir -p /home/student/halvenor/app/logs && printf %s 'error.log started\n' > /home/student/halvenor/app/logs/error.log",
+    "mkdir -p /home/student/halvenor/app/logs && printf %s 'mail.log started\n' > /home/student/halvenor/app/logs/mail.log",
+    "mkdir -p /home/student/halvenor/app/logs && printf %s 'payments.log started\n' > /home/student/halvenor/app/logs/payments.log",
+    "mkdir -p /home/student/halvenor/ops/tools && printf %s '#!/bin/bash\n# check-disk.sh\necho done\n' > /home/student/halvenor/ops/tools/check-disk.sh",
+    "mkdir -p /home/student/halvenor/ops/tools && printf %s '#!/bin/bash\n# rotate-logs.sh\necho done\n' > /home/student/halvenor/ops/tools/rotate-logs.sh",
+    "mkdir -p /home/student/halvenor/ops/tools && printf %s '#!/bin/bash\n# sync-backups.sh\necho done\n' > /home/student/halvenor/ops/tools/sync-backups.sh",
+    "mkdir -p /home/student/halvenor/backups/weekly/.trash",
+    "mkdir -p /home/student/.cache-sync/notes /home/student/.cache-sync/proof /home/student/.cache-sync/tools",
+    "mkdir -p /home/student/halvenor/data/exports/tmp",
+    "mkdir -p /home/student/halvenor/data/exports/tmp && printf %s 'temporary files of the export jobs\n' > /home/student/halvenor/data/exports/tmp/README.txt",
+    "mkdir -p /home/student/halvenor/data/exports/tmp && printf %s '{\"version\": 2}\n' > /home/student/halvenor/data/exports/tmp/keep-schema.json",
+    "head -c 900K /dev/zero > /home/student/halvenor/data/exports/tmp/clients-2026-11.part",
+    "head -c 700K /dev/zero > /home/student/halvenor/data/exports/tmp/cards-2026-11.part",
+    "head -c 300K /dev/zero > /home/student/halvenor/data/exports/tmp/cards-2026-11-retry.part",
+    "mkdir -p /home/student/halvenor/app/logs && printf %s '2026-11-29 23:00:02 INFO export-clients started\n2026-11-29 23:00:03 INFO export-cards started\n2026-11-29 23:14:40 ERROR database lock timeout\n2026-11-29 23:15:10 WARN retrying\n2026-11-29 23:29:41 ERROR database lock timeout\n2026-11-29 23:44:12 ERROR disk almost full\n2026-11-30 00:01:55 ERROR database lock timeout\n2026-11-30 00:30:02 ERROR disk almost full\n2026-11-30 01:02:17 ERROR mail server not answering\n2026-11-30 01:05:00 WARN retrying\n' > /home/student/halvenor/app/logs/export.log"
   ],
-  "dirs": ["inbox", "logs", "config", "reports"]
+  "processes": [
+    {
+      "cmd": "/usr/bin/halvenor-web --port=8080",
+      "memoryMb": 4
+    },
+    {
+      "cmd": "/opt/halvenor/export-clients --month=2026-11",
+      "memoryMb": 8,
+      "stubborn": true
+    },
+    {
+      "cmd": "/opt/halvenor/export-cards --month=2026-11",
+      "memoryMb": 6
+    }
+  ]
 }

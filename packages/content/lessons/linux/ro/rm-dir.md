@@ -1,61 +1,41 @@
-Ștergerea folderelor necesită puțin mai multă grijă decât ștergerea fișierelor.
-Ai două unelte la dispoziție.
+Un folder întreg poate pleca dintr-o singură comandă, și tocmai de aceea oamenii au
+grijă cu ea.
 
-### Foldere goale: `rmdir`
-
-Comanda **rmdir** (**remove directory**) șterge un folder, dar **doar dacă este
-gol**:
+**rmdir** (remove directory) șterge un folder doar dacă e gol. Dacă a rămas ceva în el,
+refuză:
 
 ```bash
-rmdir folder-vechi
-```
-
-Dacă folderul mai conține ceva, `rmdir` refuză:
-
-```bash
-rmdir rapoarte
+rmdir old-drafts
 ```
 
 ```text
-rmdir: failed to remove 'rapoarte': Directory not empty
+rmdir: failed to remove 'old-drafts': Directory not empty
 ```
 
-Acest refuz este o măsură de siguranță: te împiedică să ștergi fișiere din
-greșeală.
+Asta îl face pe `rmdir` cel sigur: nu poate lua nimic cu el.
 
-### Foldere cu conținut: `rm -r`
-
-Pentru a șterge un folder _și tot ce se află în el_, folosește `rm` cu opțiunea `-r`
-(**recursive**):
+Un folder cu fișiere în el pleacă cu `rm -r` (recursive): folderul și tot ce e sub el,
+la orice adâncime.
 
 ```bash
-rm -r rapoarte
+rm -r old-project
 ```
 
-Astfel se șterge `rapoarte`, fiecare fișier din el, fiecare subfolder și conținutul
-lor, totul permanent.
-
-### Manevrează cu grijă
-
-`rm -r` este puternic și periculos. Șterge arbori întregi fără confirmare și fără
-posibilitate de recuperare. Întotdeauna rulează `ls` pe folder mai întâi, ca să fii
-sigur ce conține.
-
-| Comandă | Folosește-o pentru                         |
-| ------- | ------------------------------------------ |
-| `rmdir` | un folder gol (sigur)                      |
-| `rm -r` | un folder cu conținut (puternic, atenție!) |
+`rm -rf` adaugă `-f` (force): nicio întrebare, nicio plângere despre un fișier care nu
+există. E cea mai periculoasă comandă pe care o scriu majoritatea oamenilor, pentru că o
+cale greșită șterge copacul greșit. Citește calea de două ori înainte să apeși Enter și
+preferă `rm -ri` când nu ești sigur: întreabă despre fiecare fișier.
 
 ---
 
-## Misiune: Dezafectează Compartimentele Vechi
+## Misiune: Două foldere în plus
 
-Două compartimente de depozitare se dezafectează: `compartiment-gol`, golit deja, și `date-vechi`, care mai ține jurnale rămase. Uită-te ce e acolo înainte să ștergi ceva.
+`.cache-sync` are două foldere de care nu mai ai nevoie: `old-empty`, care nu conține
+nimic, și `scratch`, care e plin de fișiere de test.
 
-1. Jurnalul `a.log` din `date-vechi` trebuie să supraviețuiască: păstrează o copie a lui într-un folder nou `arhiva`.
-2. Șterge compartimentul gol cu comanda care refuză să șteargă un folder în care mai e ceva, ca o greșeală să nu coste date.
-3. Șterge `date-vechi` cu tot ce mai e în el.
+Șterge-le pe amândouă. Păstrează `notes`, `proof` și `tools`.
 
 **Rezultat așteptat**
 
-Ambele compartimente au dispărut, `a.log` supraviețuiește în `arhiva`, iar folderul `misiune` e neatins.
+`old-empty` și `scratch` au dispărut, iar `notes`, `proof` și `tools` sunt tot în
+`.cache-sync`.

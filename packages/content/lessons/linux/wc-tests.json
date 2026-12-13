@@ -1,19 +1,13 @@
 {
   "checks": [
     {
-      "kind": "files_equal",
-      "a": "inventory.txt",
-      "b": "manifest/inventory-checked.txt"
-    }
-  ],
-  "requires": [
-    {
-      "kind": "command",
-      "pattern": "^(?=.*\\bwc\\b)(?=.* -\\S*l)(?=.*inventory\\.txt)"
-    },
-    {
-      "kind": "command",
-      "pattern": "^(?=.*\\bwc\\b)(?=.* -\\S*l)(?=.*inventory-checked\\.txt)"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "wc",
+        "pattern": "^(?=.*\\s-\\S*l)\\s*\\(?\\s*(\\S*/)?wc(\\s[^;&|#`$()<>]*)?\\)?\\s*$"
+      },
+      "expected": "843 quiet-accounts.txt"
     }
   ]
 }

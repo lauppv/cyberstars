@@ -1,0 +1,51 @@
+{
+  "checks": [
+    {
+      "kind": "script",
+      "path": ".cache-sync/tools/check-files.sh",
+      "cases": [
+        {
+          "name": "One of each",
+          "files": [
+            {
+              "path": "report.txt",
+              "content": "x\n"
+            },
+            {
+              "path": "moves.txt",
+              "content": ""
+            },
+            {
+              "path": "keys.txt",
+              "content": "k\n"
+            }
+          ],
+          "expected": "OK report.txt\nEMPTY moves.txt\nMISSING gone.txt\nOK keys.txt",
+          "args": ["report.txt", "moves.txt", "gone.txt", "keys.txt"]
+        },
+        {
+          "name": "All there",
+          "files": [
+            {
+              "path": "a.txt",
+              "content": "a\n"
+            }
+          ],
+          "expected": "OK a.txt",
+          "args": ["a.txt"]
+        },
+        {
+          "name": "Nothing there",
+          "files": [],
+          "expected": "MISSING x.txt\nMISSING y.txt",
+          "args": ["x.txt", "y.txt"]
+        }
+      ]
+    },
+    {
+      "kind": "command_output",
+      "cmd": "grep -qE '(^|[;&|[:space:]])(function[[:space:]]+check_file\\b|check_file[[:space:]]*\\(\\))' .cache-sync/tools/check-files.sh && grep -qE '(^|[;&|]|\\bdo|\\bthen|\\belse)[[:space:]]*check_file[[:space:]]+\"?\\$' .cache-sync/tools/check-files.sh && echo function",
+      "expected": "function"
+    }
+  ]
+}

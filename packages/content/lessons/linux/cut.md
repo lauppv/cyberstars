@@ -1,48 +1,46 @@
-The **cut** command extracts portions of each line: specific columns or character
-positions. It is perfect for structured data like CSVs or colon-separated files.
+A CSV file, a log, the system's list of users: many files are columns split by one
+character. **cut** keeps only the columns you ask for.
 
-### Cutting by delimiter and field with `-d` and `-f`
-
-```bash
-cut -d: -f1 crew_roster.txt
-```
-
-This splits each line on `:` and prints only field 1. Given a line like
-`Voss:Commander:Deck1`, it outputs `Voss`.
-
-You can select multiple fields:
+`-d` says what splits the columns (the delimiter), `-f` which ones to keep (the
+fields):
 
 ```bash
-cut -d: -f1,3 crew_roster.txt
+cut -d ',' -f 2 people.csv
 ```
 
-Output: `Voss:Deck1` (fields 1 and 3).
-
-### Cutting by character position with `-c`
-
-```bash
-cut -c1-4 codes.txt
+```text
+name
+Ana Pop
+Dan Ilie
 ```
 
-This prints characters 1 through 4 of each line, useful for fixed-width data.
+| Written  | Keeps                                                     |
+| -------- | --------------------------------------------------------- |
+| `-f 2`   | the second column                                         |
+| `-f 1,3` | the first and the third                                   |
+| `-f 2-4` | the second to the fourth                                  |
+| `-c 1-5` | the first five characters of each line, no columns needed |
 
-### In a pipeline
+Without `-d`, `cut` splits on Tab. And it splits on **one** character: two spaces in a
+row make an empty column between them, so for text lined up with many spaces, `awk`
+(two lessons on) is the better tool.
 
-```bash
-cat data.csv | cut -d, -f2
-```
-
-Extracts the second comma-separated column from a CSV stream.
+Linux keeps its users in `/etc/passwd`, one per line, columns split by `:`. The first
+column is the user's name.
 
 ---
 
-## Mission: Cargo Manifest Quick-List
+## Mission: Who Lives Here, Who Was Hurt
 
-The supply shuttle docks in minutes. Look at how `manifest.csv` is laid out, then make two lists for the deck officer in a new `deck-office` folder:
+Two lists:
 
-- `item-list.txt` with only the item names, one per line;
-- `destinations.txt` with each item and where it goes, as the manifest writes them, but without the quantities.
+1. Show on the screen the names of every user on this server, from `/etc/passwd`, one
+   per line.
+2. `data/exports/victims.csv` lists the clients who lost money. The journalist only
+   needs their names and emails. Save those two columns, header line included, into
+   `~/.cache-sync/proof/contacts.csv`.
 
 **Expected result**
 
-`deck-office/item-list.txt` holds the item names alone, and `deck-office/destinations.txt` the items with their destinations, nothing in between.
+The server's user names are on the screen, one per line, and
+`.cache-sync/proof/contacts.csv` holds the `name,email` columns of the victims list.

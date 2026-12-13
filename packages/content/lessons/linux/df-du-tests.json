@@ -1,29 +1,33 @@
 {
   "checks": [
     {
-      "kind": "command_output",
-      "cmd": "wc -l < audit/storage-report.txt",
-      "expected": "1"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "df",
+        "pattern": "^\\s*df\\s+(-\\S*h\\S*)(\\s[^|;&<>]*)?$"
+      },
+      "expected": "/home/student",
+      "match": "ends"
+    },
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "du",
+        "pattern": "^(?=.*\\bdu\\s)(?=.*\\s-\\S*s)(?=.*data)[^;&<>]*$"
+      },
+      "expected": "exports\nledger\nstatements",
+      "match": "ends"
+    },
+    {
+      "kind": "path_absent",
+      "path": "halvenor/data/exports/tmp/clients-2026-11.part"
     },
     {
       "kind": "command_output",
-      "cmd": "grep -c '^[0-9.,]*[KMG]' audit/storage-report.txt",
-      "expected": "1"
-    },
-    {
-      "kind": "file_contains",
-      "path": "audit/storage-report.txt",
-      "text": "cargo-bay"
-    }
-  ],
-  "requires": [
-    {
-      "kind": "command",
-      "name": "df"
-    },
-    {
-      "kind": "command",
-      "pattern": "^(?=.*\\bdu\\b)(?=.*cargo-bay)(?=.*>)"
+      "cmd": "ls halvenor/data/exports halvenor/data/exports/tmp",
+      "expected": "halvenor/data/exports:\nclients-2026-10.csv\nclients.csv\ntmp\n\nhalvenor/data/exports/tmp:\nREADME.txt"
     }
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "checks": [
+    {
+      "kind": "command_output",
+      "cmd": "tar -tf .cache-sync/out/proof.tar | sed 's#^\\./##' | sort",
+      "expected": "proof/\nproof/bonus-2026.txt\nproof/corvel-contract.txt\nproof/hx-moves.txt\nproof/report.txt"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "tar",
+      "pattern": "^\\s*tar\\s+-?\\S*t\\S*f"
+    }
+  ]
+}

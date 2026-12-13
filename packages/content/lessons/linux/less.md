@@ -1,44 +1,37 @@
-`cat` shows a whole file at once; `head` and `tail` show the ends. But what if you
-want to scroll through a long file at your own pace, up and down?
-
-That is the job of **less**.
+A long file doesn't fit on a screen, and `cat` sends most of it past before you can
+read it. **less** shows a file one screen at a time, and lets you move around and
+search in it. `man` shows its pages the same way.
 
 ```bash
-less bigfile.log
+less report.txt
 ```
 
-`less` opens the file in a viewer. It does not dump everything. It shows one
-screenful and waits for you. Inside the viewer you can:
+Inside `less` these keys move you around:
 
-| Key            | Action                        |
-| -------------- | ----------------------------- |
-| `Space` or `f` | next page                     |
-| `b`            | previous page                 |
-| arrow keys     | line up / down                |
-| `/word`        | search forwards for _word_    |
-| `q`            | quit and return to the prompt |
+| Key                | Does                        |
+| ------------------ | --------------------------- |
+| Space or `f`       | next screen                 |
+| `b`                | screen back                 |
+| ↓ and ↑            | one line down or up         |
+| `g` and `G`        | start and end of the file   |
+| `/word` then Enter | searches for `word` forward |
+| `n` and `N`        | next and previous match     |
+| `q`                | quits                       |
 
-The most important key is **`q`**: that is how you leave `less` and get your shell
-back.
+`less -N` numbers the lines, like `cat -n`.
 
-### Why "less"?
-
-There was an older tool called `more` that could only page forwards. `less` does
-everything `more` does _and_ lets you scroll backwards, hence the joke name:
-"less is more".
-
-`less` never changes the file. It is a pure viewer.
-
-> In this training sandbox the scrolling viewer is limited, so practise the _idea_
-> with `cat`, but on a real Linux system, reach for `less` whenever a file is too
-> long for one screen.
+The terminal here has no screen to page on, so `less` prints the whole file at once,
+as `cat` does, and you scroll up to read it. On your own computer it pages, and that is
+the reason it exists.
 
 ---
 
-## Mission: Review and Archive the Operations Manual
+## Mission: The Handbook
 
-The operations manual in `manual.txt` has been updated. On a real system you would page through it; this sandbox's pager is limited, so read it in one go with a command from earlier lessons. Find out how many lines long it is, then archive it as `manuals/manual-archive.txt`.
+The admins keep a long handbook in `ops`. Read it with the tool made for long files,
+and find what it says about Fridays.
 
 **Expected result**
 
-You have read the whole manual, you know its number of lines, and the archived copy reads like the original.
+The handbook was shown by the tool made for long files, and you know what it says
+about Fridays.
