@@ -1,46 +1,39 @@
-**Pipe-ul** (`|`) este una dintre cele mai puternice idei din Linux. Ia rezultatul unei
-comenzi și îl trimite direct ca intrare către o altă comandă, fără să fie nevoie de
-niciun fișier intermediar.
-
-Tiparul este: `COMANDĂ1 | COMANDĂ2`.
+Să salvezi rezultatul într-un fișier doar ca să-l citești cu comanda următoare e încet.
+Un **pipe**, `|`, îi dă ce afișează o comandă direct următoarei, ca intrare:
 
 ```bash
-cat sistem.log | grep error
+ls | wc -l
 ```
 
 ```text
-error: sensor 3 offline
-error: low coolant
+12
 ```
 
-Aici `cat` afișează fișierul, iar `grep` primește acel rezultat și îl filtrează. Pipe-ul
-le conectează în timp real.
+`ls` afișează numele, `wc -l` numără liniile primite: aici sunt douăsprezece fișiere. Nu
+se salvează nimic nicăieri.
 
-### De ce nu doar `grep error sistem.log`?
-
-Ambele funcționează! Dar pipe-urile strălucesc atunci când înlănțui comenzi care nu
-pot accepta un nume de fișier ca argument sau când construiești lanțuri mai lungi
-(lecția următoare). Pipe-ul face fiecare comandă combinabilă: fiecare face o singură
-treabă mică, iar tu le îmbini ca pe modulele unei stații.
-
-### Alt exemplu
+Comanda din dreapta citește din pipe cum ar citi prin `<`, așa că nu are nevoie de un nume
+de fișier:
 
 ```bash
-ls /usr/bin | wc -l
+grep error server.log | head -n 3
 ```
 
-Asta numără câte programe sunt în `/usr/bin`: `ls` le listează, `wc -l` numără
-liniile.
+Asta afișează primele trei linii cu erori, oricâte erori ar fi.
+
+Asta e ideea din inima Linux-ului: unelte mici, fiecare făcând un singur lucru, unite prin
+pipe-uri în unealta de care ai nevoie acum.
 
 ---
 
-## Misiune: Filtrul de Semnale de Pericol
+## Misiune: Un singur cont
 
-Ofițerul de comunicații a semnalat `transmisii.log`: discuții de rutină amestecate cu apeluri de pericol, liniile care încep cu `mayday`. Într-un folder nou `centru-comanda`, comanda vrea:
+Două întrebări despre registrul pe noiembrie, fiecare cu răspuns dat de o linie cu un pipe:
 
-- `pericol.txt` cu fiecare apel de pericol;
-- `numar.txt` cu câte sunt, doar numărul, făcut într-o singură linie direct din jurnal, fără să salvezi apelurile undeva mai întâi.
+1. Câte transferuri au mers în `HX-4471`? Un număr singur.
+2. Care sunt primele cinci linii care merg într-un cont HX, oricare?
 
 **Rezultat așteptat**
 
-`centru-comanda/pericol.txt` ține doar liniile mayday, iar `centru-comanda/numar.txt` ține doar numărul lor.
+Numărul transferurilor în `HX-4471` e pe ecran, numărat de `wc` dintr-un pipe, și la fel
+primele cinci linii HX din registru.

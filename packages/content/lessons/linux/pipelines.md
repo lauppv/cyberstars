@@ -1,49 +1,34 @@
-A single pipe is useful. A **pipeline** of three or more commands is where Linux really
-shines. Each command does one job and passes its result to the next.
+A pipe can join as many commands as you need. Each one takes what the one before it
+printed, changes it, and hands it on:
 
 ```bash
-cat access.log | grep "denied" | wc -l
+grep error server.log | sort | head -n 3
 ```
 
-```text
-3
-```
+Read it left to right: the error lines, put in order, the first three of them.
 
-This pipeline: (1) reads the file, (2) keeps only "denied" lines, (3) counts them.
+**sort** puts lines in order, alphabetically by default. Lines that start with a date
+written as `2026-11-03 14:05` end up in time order, since the biggest part of the date
+comes first. The next part shows more of `sort`.
 
-### Sorting inside a pipeline
+The end of a pipeline can go into a file with `>`, like any command:
 
 ```bash
-cat names.txt | sort | head -3
+grep error server.log | sort | head -n 3 > first-errors.txt
 ```
 
-This outputs the first 3 names in alphabetical order: `sort` reorders, `head` trims.
-
-### Building step by step
-
-The best way to build a pipeline is **incrementally**:
-
-1. Start with the data source: `cat file`
-2. Add one command, check the output.
-3. Add the next command, check again.
-
-If something goes wrong, remove the last pipe and inspect the intermediate output.
-
-### Common pipeline commands
-
-| Command         | Role in a pipeline      |
-| --------------- | ----------------------- |
-| `grep`          | Filter lines            |
-| `sort`          | Reorder lines           |
-| `wc -l`         | Count lines             |
-| `head` / `tail` | Take first/last N lines |
+Build a pipeline one step at a time: run the first command, look, add `|` and the next,
+look again. When the screen shows what you want, add the `>`.
 
 ---
 
-## Mission: Priority Alert Briefing
+## Mission: The Last Three
 
-The bridge crew needs a briefing from today's `events.log`: only the `alert` lines, in alphabetical order, and only the first two of them. Save it as `bridge/briefing.txt`, made in one line straight from the log, with nothing saved in between.
+Halvenor's ledger is written by two servers and merged, so it isn't in time order. Owen
+Pryce's family trust is `HX-9035`. Save the **last three** moves into it, by time, into
+`~/.cache-sync/proof/pryce-last.txt`, made by one line straight from the ledger.
 
 **Expected result**
 
-`bridge/briefing.txt` holds two alert lines, the first two in alphabetical order.
+`.cache-sync/proof/pryce-last.txt` holds the three latest transfers into `HX-9035`, in
+time order.

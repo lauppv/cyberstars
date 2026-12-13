@@ -1,19 +1,19 @@
 {
   "checks": [
     {
-      "kind": "file_contains",
-      "path": "logs/errors.log",
-      "text": "No such file"
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "name": "find",
+        "pattern": "^(?=.*\\.key)(?=.*2>\\s*\\S*locked\\.txt)\\s*find\\s[^|]*$"
+      },
+      "expected": "app/config/gateway.key\ndata/exports/export.key\nops/tools/signing.key",
+      "match": "paths"
     },
     {
-      "kind": "dir_exists",
-      "path": "logs"
-    }
-  ],
-  "requires": [
-    {
-      "kind": "command",
-      "pattern": "^(?=.*\\bls\\b)(?=.*report\\.txt)(?=.*ghost\\.txt)(?=.*2>)"
+      "kind": "command_output",
+      "cmd": "grep -c 'Permission denied' .cache-sync/notes/locked.txt",
+      "expected": "2"
     }
   ]
 }

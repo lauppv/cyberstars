@@ -1,40 +1,34 @@
-You learned that `>` overwrites a file. When you want to **add** new lines at the end
-without destroying existing content, use `>>` (double arrow).
-
-The pattern is: `COMMAND >> FILE`.
+`>` starts the file over every time. To add to the end of a file and keep what it
+already holds, use `>>`:
 
 ```bash
-echo "Entry 1: docking complete" >> ship.log
-echo "Entry 2: cargo loaded" >> ship.log
-cat ship.log
+echo "Monday: checked" >> diary.txt
+echo "Tuesday: checked" >> diary.txt
+cat diary.txt
 ```
 
 ```text
-Entry 1: docking complete
-Entry 2: cargo loaded
+Monday: checked
+Tuesday: checked
 ```
 
-Both lines are preserved. Each `>>` appends to the bottom.
+Each `>>` writes after the last line. If the file isn't there, `>>` makes it, like `>`.
 
-### `>` vs `>>`
+This is how logs grow, and how you build one file from many commands: each one adds
+its part.
 
-| Operator | Behavior           |
-| -------- | ------------------ |
-| `>`      | Create / overwrite |
-| `>>`     | Create / append    |
-
-If the file does not exist yet, both `>` and `>>` will create it. The difference
-only matters when the file already has content.
-
-A common pattern is to use `>` once to start fresh, then `>>` to accumulate more data
-over time, like a station log that grows with each shift.
+The one mistake to avoid: a single `>` where you meant `>>` empties the file. There is
+no undo, so read the line before you press Enter.
 
 ---
 
-## Mission: Shift Log Update
+## Mission: Two More Months
 
-The outgoing watch officer started `mission.log` with the launch sequence. Your shift adds two entries after it, `status: shields nominal` and then `status: crew ready`, and the first entry must survive. Then file a backup as `archive/mission-backup.log`.
+`hx-moves.txt` holds November's HX moves. Halvenor's older ledgers are in `archive`:
+`2026-09.log` and `2026-10.log`. Add the HX lines of September to the end of the file,
+then those of October, and keep November's where they are.
 
 **Expected result**
 
-`mission.log` holds the three status lines in order, and the backup is identical to it.
+`.cache-sync/proof/hx-moves.txt` holds November's HX lines, then September's, then
+October's, each in its ledger's order.

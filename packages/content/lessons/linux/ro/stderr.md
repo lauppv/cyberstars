@@ -1,53 +1,40 @@
-Linux separă rezultatul unei comenzi în două fluxuri:
-
-- **stdout** (fluxul 1): rezultatul normal (ce vezi de obicei).
-- **stderr** (fluxul 2): mesajele de eroare.
-
-Când folosești `>`, se redirecționează doar stdout. Erorile tot apar pe ecran:
+O comandă are două căi prin care afișează: **ieșirea standard** (standard output), pentru
+răspunsul ei, și **eroarea standard** (standard error), pentru plângeri. Ambele ajung pe
+ecran, așa că arată la fel, dar `>` o prinde doar pe prima:
 
 ```bash
-ls real.txt fals.txt > iesire.txt
+ls notes.txt ghost.txt > list.txt
 ```
 
 ```text
-ls: cannot access 'fals.txt': No such file or directory
+ls: cannot access 'ghost.txt': No such file or directory
 ```
 
-Listarea pentru `real.txt` a ajuns în `iesire.txt`, dar eroarea a rămas pe ecran.
+`notes.txt` a ajuns în fișier; plângerea tot a venit pe ecran.
 
-### Redirecționarea erorilor cu `2>`
+Fiecare cale are un număr: `1` e ieșirea, `2` erorile. `2>` trimite erorile undeva:
 
-```bash
-ls real.txt fals.txt 2> erori.txt
-```
+| Scris            | Face                                               |
+| ---------------- | -------------------------------------------------- |
+| `2> errors.txt`  | erorile într-un fișier                             |
+| `2>> errors.txt` | erorile adăugate la un fișier                      |
+| `2> /dev/null`   | erorile aruncate                                   |
+| `> all.txt 2>&1` | ieșirea într-un fișier, iar erorile în același loc |
 
-Acum erorile merg în `erori.txt`, iar rezultatul normal se afișează pe ecran.
+`/dev/null` e un fișier special care înghite tot ce i se scrie.
 
-### Aruncarea erorilor în `/dev/null`
-
-`/dev/null` este o gaură neagră: orice trimiți acolo dispare:
-
-```bash
-ls real.txt fals.txt 2> /dev/null
-```
-
-Rămâne doar rezultatul reușit; erorile dispar în tăcere.
-
-### Combinarea ambelor fluxuri cu `2>&1`
-
-```bash
-ls real.txt fals.txt > tot.txt 2>&1
-```
-
-Asta trimite ambele fluxuri, stdout și stderr, în `tot.txt`. `2>&1` înseamnă „trimite
-fluxul 2 acolo unde merge fluxul 1".
+Aruncă erorile doar când știi ce spun. Salvate, sunt adesea un indiciu.
 
 ---
 
-## Misiune: Investigarea Fișierului Fantomă
+## Misiune: Camerele încuiate
 
-Senzorii stației au semnalat o referință la `fantoma.txt`, un fișier care poate nu mai există. Verifică `raport.txt` și `fantoma.txt` într-o singură listare. Ce găsește listarea rămâne pe ecran; orice eroare merge în schimb în `jurnale/erori.log` și niciodată pe ecran.
+Rulează o căutare pentru fiecare fișier `.key` din folderele Halvenor. Unele foldere îți
+sunt încuiate, iar `find` se plânge de fiecare. Păstrează ecranul pentru răspuns: doar
+căile cheilor. Trimite plângerile în `~/.cache-sync/notes/locked.txt`: aceea e lista
+camerelor de deschis mai târziu.
 
 **Rezultat așteptat**
 
-Pe ecran apare doar `raport.txt`, iar `jurnale/erori.log` ține plângerea despre `fantoma.txt`.
+Ecranul arată doar căile fișierelor `.key` la care a ajuns `find`, iar
+`.cache-sync/notes/locked.txt` conține plângerile despre folderele încuiate.

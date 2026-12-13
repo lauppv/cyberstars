@@ -1,15 +1,5 @@
 ```bash
-echo "status: shields nominal" >> mission.log
-echo "status: crew ready" >> mission.log
-wc -l mission.log
-mkdir archive
-cp mission.log archive/mission-backup.log
-cat mission.log
-```
-
-```text
-3 mission.log
-status: launch sequence initiated
-status: shields nominal
-status: crew ready
+grep HX- archive/2026-09.log >> ~/.cache-sync/proof/hx-moves.txt
+grep HX- archive/2026-10.log >> ~/.cache-sync/proof/hx-moves.txt
+wc -l ~/.cache-sync/proof/hx-moves.txt
 ```

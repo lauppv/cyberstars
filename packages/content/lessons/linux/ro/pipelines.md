@@ -1,52 +1,35 @@
-Un singur pipe este util. Un **pipeline** de trei sau mai multe comenzi este însă locul
-în care Linux strălucește cu adevărat. Fiecare comandă face o treabă și pasează
-rezultatul mai departe.
+Un pipe poate uni oricâte comenzi îți trebuie. Fiecare ia ce a afișat cea dinainte, îl
+schimbă și îl dă mai departe:
 
 ```bash
-cat acces.log | grep "denied" | wc -l
+grep error server.log | sort | head -n 3
 ```
 
-```text
-3
-```
+Citește de la stânga la dreapta: liniile cu erori, puse în ordine, primele trei dintre ele.
 
-Acest pipeline: (1) citește fișierul, (2) păstrează doar liniile cu „denied", (3) le
-numără.
+**sort** pune liniile în ordine, implicit alfabetic. Liniile care încep cu o dată scrisă
+`2026-11-03 14:05` ajung în ordinea timpului, pentru că partea cea mai mare a datei vine
+prima. Partea următoare arată mai mult din `sort`.
 
-### Sortare într-un pipeline
+Capătul unui pipeline poate merge într-un fișier cu `>`, ca la orice comandă:
 
 ```bash
-cat nume.txt | sort | head -3
+grep error server.log | sort | head -n 3 > first-errors.txt
 ```
 
-Acest pipeline afișează primele 3 nume în ordine alfabetică: `sort` le reordonează,
-`head` le scurtează.
-
-### Construire pas cu pas
-
-Cel mai bun mod de a construi un pipeline este **incremental**:
-
-1. Pornește de la sursa datelor: `cat fișier`
-2. Adaugă o comandă, verifică rezultatul.
-3. Adaugă următoarea comandă, verifică din nou.
-
-Dacă ceva nu merge, scoate ultimul pipe și inspectează rezultatul intermediar.
-
-### Comenzi des întâlnite în pipeline-uri
-
-| Comandă         | Rol în pipeline             |
-| --------------- | --------------------------- |
-| `grep`          | Filtrează linii             |
-| `sort`          | Reordonează linii           |
-| `wc -l`         | Numără linii                |
-| `head` / `tail` | Ia primele/ultimele N linii |
+Construiește un pipeline pas cu pas: rulează prima comandă, uită-te, adaugă `|` și
+următoarea, uită-te din nou. Când ecranul arată ce vrei, adaugă `>`.
 
 ---
 
-## Misiune: Briefing cu Alertele Prioritare
+## Misiune: Ultimele trei
 
-Echipajul de pe punte are nevoie de un briefing din `evenimente.log` de azi: doar liniile `alert`, în ordine alfabetică, și doar primele două dintre ele. Salvează-l ca `punte/briefing.txt`, făcut într-o singură linie direct din jurnal, fără nimic salvat între pași.
+Registrul Halvenor e scris de două servere și unit, așa că nu e în ordinea timpului.
+Fondul familiei lui Owen Pryce este `HX-9035`. Salvează **ultimele trei** mutări în el,
+după timp, în `~/.cache-sync/proof/pryce-last.txt`, făcut de o singură linie direct din
+registru.
 
 **Rezultat așteptat**
 
-`punte/briefing.txt` ține două linii de alertă, primele două în ordine alfabetică.
+`.cache-sync/proof/pryce-last.txt` conține cele mai recente trei transferuri în `HX-9035`,
+în ordinea timpului.

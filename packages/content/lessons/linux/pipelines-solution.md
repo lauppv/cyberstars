@@ -1,10 +1,5 @@
 ```bash
-mkdir bridge
-grep alert events.log | sort | head -n 2 > bridge/briefing.txt
-cat bridge/briefing.txt
-```
-
-```text
-alert: breach sector 8
-alert: fire deck 2
+grep HX-9035 transfers.log | sort
+grep HX-9035 transfers.log | sort | tail -n 3 > ~/.cache-sync/proof/pryce-last.txt
+cat ~/.cache-sync/proof/pryce-last.txt
 ```
