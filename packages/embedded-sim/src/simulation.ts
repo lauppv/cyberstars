@@ -51,6 +51,7 @@ export interface Report {
   serial: string;
   serialTruncated: boolean;
   rover: {
+    /** A point every 100 ms it moved in, the last one where it stands when the report is taken */
     path: PathPoint[];
     /** Metres driven, forward and back */
     distance: number;
@@ -63,6 +64,9 @@ const round = (value: number, places: number) => {
   const scale = 10 ** places;
   return Math.round(value * scale) / scale;
 };
+
+/** Two points with the same key put the rover in the same place */
+const pointKey = (point: PathPoint) => `${point.x},${point.z},${point.heading}`;
 
 export class Simulation {
   readonly board: Board;
@@ -130,6 +134,10 @@ export class Simulation {
   report(): Report {
     const { rover } = this;
     const crash = this.events.find((event) => event.kind === 'crash');
+    const path = [...this.path];
+    // Where it stands now, unless the last point already says it
+    const now = this.pointAt(this.steps * WORLD_STEP);
+    if (pointKey(now) !== this.lastPoint) path.push(now);
     const pins: Report['pins'] = [];
     for (let pin = 0; pin < PIN_COUNT; pin++) {
       const entries = this.board.pins[pin].entries();
@@ -143,7 +151,7 @@ export class Simulation {
       serial: this.serial,
       serialTruncated: this.serialTruncated,
       rover: {
-        path: [...this.path],
+        path,
         distance: round(rover.distance, 3),
         crash: crash
           ? { at: crash.at, x: round(rover.x, 3), z: round(rover.z, 3), rock: crash.rock }
@@ -181,15 +189,19 @@ export class Simulation {
     return Math.min(1, (high - history[0]) / ((history.length - 1) * WORLD_STEP));
   }
 
-  private notePoint(at: number): void {
+  private pointAt(at: number): PathPoint {
     const { rover } = this;
-    const point = {
+    return {
       at,
       x: round(rover.x, 3),
       z: round(rover.z, 3),
       heading: round((rover.heading * 180) / Math.PI, 1),
     };
-    const key = `${point.x},${point.z},${point.heading}`;
+  }
+
+  private notePoint(at: number): void {
+    const point = this.pointAt(at);
+    const key = pointKey(point);
     if (key === this.lastPoint) return;
     this.lastPoint = key;
     this.path.push(point);

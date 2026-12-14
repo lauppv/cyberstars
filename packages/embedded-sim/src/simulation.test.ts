@@ -68,6 +68,13 @@ describe('Simulation', () => {
     expect(seconds(last.at)).toBeLessThan(2.1);
   });
 
+  it('ends the path where the rover stands, between two of its 100 ms points', () => {
+    const report = simulate(sketch('drive'), parseScenario({ seconds: 1.05, devices: ['motors'] }));
+    const last = report.rover.path.at(-1)!;
+    expect(seconds(last.at)).toBeGreaterThan(1.04);
+    expect(last.z).toBeCloseTo(report.rover.distance, 3);
+  });
+
   it('leaves the rover still without motors wired', () => {
     const report = simulate(sketch('drive'), parseScenario({ seconds: 0.3, devices: ['led'] }));
     expect(report.rover.path).toEqual([{ at: 0, x: 0, z: 0, heading: 0 }]);
