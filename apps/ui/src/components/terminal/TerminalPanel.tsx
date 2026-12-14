@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback, type ReactNode } from 'react';
+import { useState, useRef, useEffect, useCallback, useId, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Eye, RotateCcw } from 'lucide-react';
 import type { TerminalLine } from '../../hooks/useTerminalSession';
@@ -44,6 +44,9 @@ interface Props {
   // Sized by what it holds, up to 90% of the window, and only then scrolled
   // (a playground without files), instead of filling its parent
   fit?: boolean;
+  // The file panel's name to the leave guard, so the one who closes it can
+  // ask about its unsaved changes (a playground); its own one when not given
+  guard?: string;
   // The file panel's files and how to open and save one, when the session
   // has a file panel (#700)
   filePanel?: {
@@ -81,9 +84,12 @@ export function TerminalPanel({
   label,
   repoFoldKey,
   fit = false,
+  guard,
   filePanel,
 }: Props) {
   const { t } = useTranslation();
+  const ownGuard = useId();
+  const guardKey = guard ?? ownGuard;
   const [input, setInput] = useState('');
   const [history, setHistory] = useState<string[]>([]);
   const [historyIdx, setHistoryIdx] = useState(-1);
@@ -241,8 +247,8 @@ export function TerminalPanel({
                   role="menuitem"
                   onClick={() => {
                     setMenuOpen(false);
-                    // A new session: the file panel's unsaved changes go
-                    if (!confirmLeave()) return;
+                    // A new session: this file panel's unsaved changes go
+                    if (!confirmLeave(guardKey)) return;
                     onReset();
                   }}
                   className="w-full flex items-center gap-2.5 text-left px-4 py-2.5 text-[13px] text-[var(--text)] hover:bg-[var(--surface)] transition cursor-pointer bg-transparent border-none"
@@ -271,6 +277,7 @@ export function TerminalPanel({
             onEdit={filePanel.onEdit}
             onOpenChange={filePanel.onOpenChange}
             split={filesSplit}
+            guard={guardKey}
           />
         )}
 

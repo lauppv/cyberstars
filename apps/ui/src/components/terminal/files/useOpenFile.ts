@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import type {
   TerminalFileRead,
   TerminalFileSave,
@@ -51,7 +51,16 @@ const failure = (err: unknown): FileMessage => ({
   text: err instanceof Error ? err.message : String(err),
 });
 
-export function useOpenFile(files: TerminalFilesView | undefined, read: ReadFile, save: SaveFile) {
+// `guard` names the panel to the leave guard, so its Reset or a playground's
+// close asks only about its own file
+export function useOpenFile(
+  files: TerminalFilesView | undefined,
+  read: ReadFile,
+  save: SaveFile,
+  guard?: string,
+) {
+  const ownGuard = useId();
+  const holder = guard ?? ownGuard;
   const [opened, setOpened] = useState<OpenedFile | null>(null);
   const [draft, setDraft] = useState('');
   const [notice, setNotice] = useState<FileNotice | null>(null);
@@ -266,19 +275,21 @@ export function useOpenFile(files: TerminalFilesView | undefined, read: ReadFile
   const unsavedPath = dirty && opened ? opened.path : null;
   useEffect(() => {
     if (unsavedPath === null) return;
-    holdUnsaved(unsavedPath);
+    holdUnsaved(holder, unsavedPath);
     const stay = (e: BeforeUnloadEvent) => e.preventDefault();
+    // Each panel asks about its own file; once one is taken back the click is
+    // prevented and the next panel's listener lets it be
     const leave = (e: MouseEvent) => {
-      if (leavesPage(e) && !confirmLeave()) e.preventDefault();
+      if (leavesPage(e) && !confirmLeave(holder)) e.preventDefault();
     };
     window.addEventListener('beforeunload', stay);
     document.addEventListener('click', leave, true);
     return () => {
-      holdUnsaved(null);
+      holdUnsaved(holder, null);
       window.removeEventListener('beforeunload', stay);
       document.removeEventListener('click', leave, true);
     };
-  }, [unsavedPath]);
+  }, [unsavedPath, holder]);
 
   return {
     opened,

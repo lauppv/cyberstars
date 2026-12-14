@@ -48,6 +48,8 @@ interface Props {
   // The pane's split with the terminal under it (`useResizeSplit`): the
   // panel's height as a percentage, and the divider under it that drags it
   split?: { size: number; dragging: boolean; onPointerDown: (e: React.PointerEvent) => void };
+  // The panel's name to the leave guard (`useOpenFile`)
+  guard?: string;
 }
 
 const iconButton =
@@ -58,11 +60,11 @@ export interface OpenFileState {
   unsaved: boolean;
 }
 
-export function FilePanel({ files, onRead, onSave, onEdit, onOpenChange, split }: Props) {
+export function FilePanel({ files, onRead, onSave, onEdit, onOpenChange, split, guard }: Props) {
   const { t } = useTranslation();
   const [folded, setFolded] = useState(readFolded);
   const [closedFolders, setClosedFolders] = useState<Set<string>>(() => new Set());
-  const file = useOpenFile(files, onRead, onSave);
+  const file = useOpenFile(files, onRead, onSave, guard);
   const { opened, notice } = file;
   const openPath = opened?.path ?? null;
   const { dirty } = file;

@@ -330,4 +330,29 @@ describe('useOpenFile', () => {
     link.remove();
     confirm.mockRestore();
   });
+
+  it('keeps guarding one panel when the other one beside it saves or closes', async () => {
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+    const panel = async (guard: string) => {
+      read.mockResolvedValueOnce({ kind: 'text', content: 'one\n', version: '1:1' });
+      const hook = renderHook(() => useOpenFile(listing(['a.txt', '1:1']), read, save, guard));
+      await act(async () => {
+        await hook.result.current.open('a.txt');
+      });
+      return hook;
+    };
+    const mission = await panel('mission');
+    const play = await panel('play');
+    act(() => play.result.current.edit('two\n'));
+    act(() => mission.result.current.edit('two\n'));
+    act(() => mission.result.current.close());
+
+    expect(confirmLeave('mission')).toBe(true);
+    expect(confirm).not.toHaveBeenCalled();
+    expect(confirmLeave('play')).toBe(false);
+    expect(confirmLeave()).toBe(false);
+    act(() => play.result.current.close());
+    expect(confirmLeave()).toBe(true);
+    confirm.mockRestore();
+  });
 });
