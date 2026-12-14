@@ -17,8 +17,10 @@ export const HALF_LENGTH = 0.45;
 /** Seconds a motor takes to get about two thirds of the way to a new speed */
 export const MOTOR_LAG = 0.18;
 /**
- * The fastest the rover may touch a rock with its front and only press the
- * bumper, in metres a second, a third of full speed; faster, it crashes
+ * The fastest the rover's front may close on a rock and only press the
+ * bumper, in metres a second, a third of full speed; faster, it crashes.
+ * Turning on the spot, the front's corners close fast though the rover
+ * itself stands.
  */
 export const BUMP_SPEED = 0.3;
 /**
@@ -105,8 +107,9 @@ export class Rover {
     }
     const hit = this.rockAt(x, z, heading);
     if (hit !== null) {
+      const closing = this.closingOn(this.rocks[hit.rock]);
       this.left = this.right = 0;
-      if (this.bumper && hit.front && speed >= 0 && speed <= BUMP_SPEED) {
+      if (this.bumper && hit.front && closing <= BUMP_SPEED) {
         const first = this.touching === null;
         this.touching = hit.rock;
         return first ? 'bump' : null;
@@ -134,6 +137,22 @@ export class Rover {
       }
     }
     return null;
+  }
+
+  /**
+   * How fast the body's point nearest the rock moves toward it, in metres a
+   * second: the rover's speed and its turning both
+   */
+  private closingOn(rock: Rock): number {
+    const { across, along } = bodyFrame(rock, this.x, this.z, this.heading);
+    const nearAcross = Math.max(-HALF_WIDTH, Math.min(HALF_WIDTH, across));
+    const nearAlong = Math.max(-HALF_LENGTH, Math.min(HALF_LENGTH, along));
+    const apart = Math.hypot(across - nearAcross, along - nearAlong);
+    if (apart === 0) return Infinity;
+    const turn = (this.right - this.left) / TRACK;
+    const speedAcross = turn * nearAlong;
+    const speedAlong = (this.left + this.right) / 2 - turn * nearAcross;
+    return (speedAcross * (across - nearAcross) + speedAlong * (along - nearAlong)) / apart;
   }
 
   /** Metres between the rock and the body standing there, below 0 where they overlap */

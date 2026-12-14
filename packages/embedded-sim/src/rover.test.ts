@@ -70,6 +70,14 @@ describe('Rover', () => {
       expect(meet(side, 0.3, -0.3)).toBe('crash');
     });
 
+    it('crashes into a rock ahead its front corner swings into fast, turning on the spot', () => {
+      const close = { x: 0, z: 0.8, r: 0.25 };
+      // At full turn the corner closes at over 1 m/s, though the rover itself stands
+      expect(meet(new Rover(start, [close], true), -1, 1)).toBe('crash');
+      // A slow turn only presses the bumper
+      expect(meet(new Rover(start, [close], true), -0.2, 0.2)).toBe('bump');
+    });
+
     it('crashes into the slow rock too without one', () => {
       const slow = (BUMP_SPEED / MAX_SPEED) * 0.9;
       expect(meet(new Rover(start, [ahead]), slow, slow)).toBe('crash');
