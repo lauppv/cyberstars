@@ -1,6 +1,6 @@
 import { Children, Fragment, isValidElement, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, GalleryHorizontal, LayoutGrid } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SetSlotContext } from './setSlot';
 
@@ -13,7 +13,8 @@ const GLIDE =
 // over the outer 30% on either side, each over a wallpaper of its own code.
 // The row is a loop: past the last set comes the first. With `remember` the
 // set in front is kept in this browser, so the student comes back to the
-// course they left, not to the first one
+// course they left, not to the first one. A button over the row shows the
+// sets instead as the cards they were before, all at once
 export function SetGrid({ children, remember }: { children: ReactNode; remember?: string }) {
   const { t } = useTranslation();
   const cards = Children.toArray(children);
@@ -31,6 +32,17 @@ export function SetGrid({ children, remember }: { children: ReactNode; remember?
   // side they come from, then the row turns
   const [move, setMove] = useState<{ to: number; dir: 1 | -1 } | null>(null);
   const swipe = useRef<{ x: number; moved: boolean } | null>(null);
+  // Cards or the three zones, one choice for every page, kept in this browser
+  const [view, setView] = useState<SetView>(readView);
+  const toggle = (
+    <ViewToggle
+      view={view}
+      onChange={(next) => {
+        setView(next);
+        saveView(next);
+      }}
+    />
+  );
   const total = cards.length;
   const wrap = (i: number) => ((i % total) + total) % total;
   const go = (i: number) => {
@@ -52,9 +64,22 @@ export function SetGrid({ children, remember }: { children: ReactNode; remember?
     saveFront(storageKey, keys[next]);
   };
 
+  // The cards as they were before the three zones: one column, two once the
+  // page has the room, each card drawn as a card outside the zones
+  if (view === 'grid')
+    return (
+      <div className="max-w-[1040px] mx-auto px-4 sm:px-7 pt-8 pb-16">
+        <div className="flex justify-end mb-4">{toggle}</div>
+        <div data-testid="set-cards" className="grid grid-cols-1 @2xl:grid-cols-2 gap-4">
+          {cards}
+        </div>
+      </div>
+    );
+
   return (
     // The whole window under the topbar (3rem), from top to bottom
     <div className="relative h-[calc(100dvh-3rem)] min-h-[520px]">
+      <div className="absolute top-4 right-4 sm:right-7 z-30">{toggle}</div>
       <div
         className="absolute inset-0 overflow-hidden touch-pan-y"
         onPointerDown={(e) => (swipe.current = { x: e.clientX, moved: false })}
@@ -184,6 +209,44 @@ export function SetGrid({ children, remember }: { children: ReactNode; remember?
       )}
     </div>
   );
+}
+
+type SetView = 'zones' | 'grid';
+const VIEW_KEY = 'cyberstars.setView';
+
+// The icon shows the view a click goes to; its name says it in words
+function ViewToggle({ view, onChange }: { view: SetView; onChange: (view: SetView) => void }) {
+  const { t } = useTranslation();
+  const toGrid = view === 'zones';
+  const label = t(toGrid ? 'common.setViewGrid' : 'common.setViewZones');
+  const Icon = toGrid ? LayoutGrid : GalleryHorizontal;
+  return (
+    <button
+      type="button"
+      onClick={() => onChange(toGrid ? 'grid' : 'zones')}
+      aria-label={label}
+      title={label}
+      className="flex items-center justify-center p-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg2)] text-[var(--text2)] hover:text-[var(--text)] hover:border-[var(--text3)] cursor-pointer transition-colors"
+    >
+      <Icon size={18} aria-hidden="true" />
+    </button>
+  );
+}
+
+function readView(): SetView {
+  try {
+    return localStorage.getItem(VIEW_KEY) === 'grid' ? 'grid' : 'zones';
+  } catch {
+    return 'zones';
+  }
+}
+
+function saveView(view: SetView) {
+  try {
+    localStorage.setItem(VIEW_KEY, view);
+  } catch {
+    // Not kept, this visit still shows it
+  }
 }
 
 // How far set i is from the front, the short way round the loop

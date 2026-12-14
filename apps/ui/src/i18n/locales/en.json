@@ -428,7 +428,9 @@
     "retry": "Try again",
     "previous": "Previous",
     "next": "Next",
-    "position": "{{n}} of {{total}}"
+    "position": "{{n}} of {{total}}",
+    "setViewGrid": "Show all as cards",
+    "setViewZones": "Show one at a time"
   },
   "leaderboard": {
     "you": "You",
