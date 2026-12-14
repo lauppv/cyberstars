@@ -1571,6 +1571,7 @@
     "failed": "Failed",
     "timeout": "Your program took too long (10 s limit)",
     "webTimeout": "Your page didn't respond in time: a loop that never ends, perhaps?",
+    "embeddedTimeout": "The judge ran out of time on this test before the run was through. Press Run Tests again in a moment.",
     "runtimeError": "Your program crashed",
     "input": "Input",
     "expected": "Expected output",

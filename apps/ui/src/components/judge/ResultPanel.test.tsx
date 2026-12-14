@@ -463,6 +463,60 @@ describe('ResultPanel', () => {
     expect(screen.getByText('Test 1: The page is in English')).toBeInTheDocument();
   });
 
+  it("says why an embedded lesson's test failed in the check's own words", () => {
+    render(
+      <ResultPanel
+        showRuntime={false}
+        embedded
+        results={{
+          ...base,
+          total: 3,
+          passedCount: 1,
+          cases: [
+            { index: 0, visible: false, passed: true },
+            {
+              index: 1,
+              name: 'The LED blinks',
+              visible: true,
+              passed: false,
+              embedded: {
+                kind: 'check',
+                label: 'The LED blinks once a second',
+                expected: 'HIGH every 1 s',
+                found: 'never HIGH',
+              },
+            },
+          ],
+        }}
+      />,
+    );
+    expect(screen.getByRole('heading', { name: 'Not as asked yet' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Test 2: The LED blinks' })).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'The LED blinks once a second. Expected: HIGH every 1 s. Found: never HIGH.',
+      ),
+    ).toBeInTheDocument();
+    // A hidden case that passed has nothing to open on
+    fireEvent.click(screen.getByRole('button', { name: 'Passed tests (1)' }));
+    expect(screen.getByText('Test 1 (hidden)')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Test 1 (hidden)' })).not.toBeInTheDocument();
+  });
+
+  it("puts an embedded lesson's timeout on the judge's time, not the program's", () => {
+    render(
+      <ResultPanel
+        showRuntime={false}
+        embedded
+        results={{
+          ...base,
+          cases: [{ index: 0, name: 'Drives', visible: true, passed: false, error: 'timeout' }],
+        }}
+      />,
+    );
+    expect(screen.getByText(/judge ran out of time/)).toBeInTheDocument();
+  });
+
   it('tells a stuck page and a page out of memory apart', () => {
     const failed = (extra: object) => ({
       ...base,

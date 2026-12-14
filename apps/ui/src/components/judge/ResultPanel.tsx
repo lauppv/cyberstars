@@ -10,14 +10,17 @@ import { Runtime } from './Runtime';
 // `showRuntime`: only algorithm lessons are about speed; a course lesson only
 // has to work, so it gets no timings. `next` leads on to the next lesson, shown
 // under a pass only: a student who just passed most likely wants to move on.
+// `embedded`: an Embedded Programming lesson's verdict (see FailedCase).
 export function ResultPanel({
   results,
   showRuntime,
   next,
+  embedded,
 }: {
   results: RunTestsResponse;
   showRuntime: boolean;
   next?: ReactNode;
+  embedded?: boolean;
 }) {
   const failedCase = results.cases.find((c) => !c.passed) ?? null;
 
@@ -32,7 +35,9 @@ export function ResultPanel({
         total={results.total}
       />
       {results.status === 'passed' && next}
-      {failedCase && <FailedCase result={failedCase} comparator={results.comparator} />}
+      {failedCase && (
+        <FailedCase result={failedCase} comparator={results.comparator} embedded={embedded} />
+      )}
       <PassedCases cases={results.cases} />
       {showRuntime && <Runtime runtimeMs={results.runtimeMs} referenceMs={results.referenceMs} />}
     </div>

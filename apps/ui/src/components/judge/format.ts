@@ -73,6 +73,8 @@ export function verdictOf(run: {
     if (failed.error === 'timeout') return 'timeLimit';
     // A web lesson's page, checked in a browser rather than by its output
     if (failed.web) return failed.web.kind === 'memory' ? 'memoryLimit' : 'pageMismatch';
+    // An embedded lesson's run, checked on what its pins and rover did
+    if (failed.embedded) return 'pageMismatch';
     if (failed.error) return 'runtimeError';
     return 'wrongAnswer';
   }

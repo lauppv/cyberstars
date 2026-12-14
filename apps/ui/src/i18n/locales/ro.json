@@ -1627,6 +1627,7 @@
     "failed": "Picat",
     "timeout": "Programul tău a durat prea mult (limită 10 s)",
     "webTimeout": "Pagina ta n-a răspuns la timp: poate o buclă care nu se mai termină?",
+    "embeddedTimeout": "Testul a rămas fără timp înainte ca rularea să se termine. Apasă din nou Rulează testele peste câteva clipe.",
     "runtimeError": "Programul s-a oprit cu o eroare",
     "input": "Date de intrare",
     "expected": "Rezultat așteptat",
