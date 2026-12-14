@@ -34,7 +34,7 @@ afterAll(() => {
 
 describe('the simulation worker', () => {
   it('plays the run in frames as time passes, holds it while paused, and stops at its end', () => {
-    send({ type: 'start', hex, scenario: parseScenario({ seconds: 0.5, devices: ['motors'] }) });
+    send({ type: 'start', hex, scenario: parseScenario({ seconds: 0.2, devices: ['motors'] }) });
     expect(frames()).toHaveLength(1);
     expect(frames()[0].seconds).toBe(0);
 
