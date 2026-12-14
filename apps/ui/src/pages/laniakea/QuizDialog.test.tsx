@@ -303,7 +303,8 @@ describe('QuizDialog typed questions', () => {
     open();
     const field = await screen.findByLabelText('Type what it prints');
     expect(field.tagName).toBe('TEXTAREA');
-    expect(field).toHaveFocus();
+    // the focus effect runs after the field shows, so wait for it
+    await waitFor(() => expect(field).toHaveFocus());
     expect(field).toHaveAttribute('autocapitalize', 'off');
     expect(screen.queryByRole('button', { name: /a1/ })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Check' })).toBeDisabled();
