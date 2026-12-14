@@ -14,7 +14,21 @@ Acolo îți stă în cale și ar putea intra din greșeală în următorul commi
 git stash -u
 ```
 
-Acum folderul e curat cu adevărat, exact ca în ultimul commit. Iar `git stash pop` aduce
+Încearcă în locul de joacă. În repo-ul lui de exerciții, `colours.css` are o culoare
+nouă, iar `contact.html` e un fișier nou. Un `git stash` simplu lasă fișierul nou în
+urmă: `git stash`, apoi `git status --short`, arată încă `?? contact.html`. Adu culoarea
+înapoi cu `git stash pop`, apoi încearcă `git stash -u`:
+
+```playground
+new-file
+```
+
+```text
+Saved working directory and index state WIP on main: 017afad Add a lesson about loops
+```
+
+Acum folderul e curat cu adevărat, exact ca în ultimul commit: `git status` spune
+"nothing to commit, working tree clean". Iar `git stash pop` aduce
 totul înapoi, inclusiv fișierele noi, tot neurmărite.
 
 | Comandă        | Pune deoparte                          |
@@ -23,7 +37,7 @@ totul înapoi, inclusiv fișierele noi, tot neurmărite.
 | `git stash -u` | pe acelea, plus fișierele noi          |
 | `git stash -a` | pe acelea, plus chiar și cele ignorate |
 
-Îi poți da și un nume, cum ai învățat: `git stash -u -m "search page"`.
+Îi poți da și un nume, cum ai învățat: `git stash -u -m "contact page"`.
 
 ---
 

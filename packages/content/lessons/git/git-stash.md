@@ -12,12 +12,19 @@ back to cooking.
 something that is not ready to commit, and you need a clean folder for a few minutes,
 for an urgent fix for example. `git stash` puts your changes aside:
 
+Try it in the playground. In its practice repository, a search box on the home page is
+half done:
+
+```playground
+half-done
+```
+
 ```bash
 git stash
 ```
 
 ```text
-Saved working directory and index state WIP on main: 5314f7f Add a footer
+Saved working directory and index state WIP on main: 017afad Add a lesson about loops
 ```
 
 Let's read Git's answer:
@@ -25,8 +32,8 @@ Let's read Git's answer:
 - "working directory" is Git's long name for your work folder, and "index" is an
   older name for the staging area. So Git saved what was in both;
 - `WIP` stands for "work in progress": work that is not finished yet;
-- `on main: 5314f7f Add a footer` says where you were: on `main`, on top of the commit
-  `5314f7f`.
+- `on main: 017afad Add a lesson about loops` says where you were: on `main`, on top of the commit
+  `017afad`.
 
 Your changes leave the folder and go to a safe place, the **stash**. The folder is
 clean again, exactly as in the last commit. Look at the panel: Changed says "Nothing",
@@ -45,44 +52,44 @@ goes back to 0.
 {
   "steps": [
     {
-      "caption": "Your half-done menu is in the folder. The README fix needs a clean start.",
+      "caption": "A half-done search box is in the folder. An urgent fix needs a clean start.",
       "folder": [
-        "index.html"
+        "home.html"
       ],
       "staged": [],
       "history": [
-        "Update the README"
+        "Add a lesson about loops"
       ]
     },
     {
-      "caption": "git stash puts the menu aside. The folder is clean.",
+      "caption": "git stash puts the search box aside. The folder is clean.",
       "command": "git stash",
       "folder": [],
       "staged": [],
       "history": [
-        "Update the README"
+        "Add a lesson about loops"
       ]
     },
     {
-      "caption": "You fix the typo and commit it on its own.",
-      "command": "git commit -m \"Fix a typo in the README\"",
+      "caption": "You make the fix and commit it on its own.",
+      "command": "git commit -am \"Fix the scores\"",
       "folder": [],
       "staged": [],
       "history": [
-        "Fix a typo in the README",
-        "Update the README"
+        "Fix the scores",
+        "Add a lesson about loops"
       ]
     },
     {
-      "caption": "git stash pop brings the menu back, on top of the new commit.",
+      "caption": "git stash pop brings the search box back, on top of the new commit.",
       "command": "git stash pop",
       "folder": [
-        "index.html"
+        "home.html"
       ],
       "staged": [],
       "history": [
-        "Fix a typo in the README",
-        "Update the README"
+        "Fix the scores",
+        "Add a lesson about loops"
       ]
     }
   ]
