@@ -9,6 +9,8 @@ import type { Rock, Scenario } from './scenario.js';
 export const MAX_SPEED = 0.9;
 /** Metres between the left and the right wheels */
 export const TRACK = 0.88;
+/** A wheel's radius in metres: the wheel counters count its turns, the scene draws it */
+export const WHEEL_RADIUS = 0.13;
 /** Half the body's width and length with its wheels, for crashes, in metres */
 export const HALF_WIDTH = 0.47;
 export const HALF_LENGTH = 0.45;

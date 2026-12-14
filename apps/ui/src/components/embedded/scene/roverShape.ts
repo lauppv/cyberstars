@@ -1,4 +1,4 @@
-import { HALF_LENGTH, HALF_WIDTH, TRACK } from '@cyberstars/embedded-sim/rover';
+import { HALF_LENGTH, HALF_WIDTH, TRACK, WHEEL_RADIUS } from '@cyberstars/embedded-sim/rover';
 import type { Device } from '@cyberstars/embedded-sim/scenario';
 
 // What the 3D view of the rover (#754) draws and where, worked out without
@@ -7,8 +7,8 @@ import type { Device } from '@cyberstars/embedded-sim/scenario';
 // point of the ground goes to (x, 0, -z): seen from above with north up, east
 // is on the right in both the scene and the map (RoverMap).
 
-/** A wheel's radius and width, in metres */
-export const WHEEL_RADIUS = 0.13;
+export { WHEEL_RADIUS };
+/** A wheel's width, in metres */
 export const WHEEL_WIDTH = 0.1;
 
 /** A part of the rover the scene can draw */

@@ -12,6 +12,7 @@ import { parseHex } from './hex.js';
 import type { PinEntry } from './pin-trace.js';
 import { seededStream } from './random.js';
 import { Rover, placeRocks } from './rover.js';
+import { WheelCounters } from './wheels.js';
 import type { Scenario } from './scenario.js';
 import { CLOCK_HZ, PIN, PIN_COUNT } from './wiring.js';
 
@@ -86,6 +87,8 @@ export class Simulation {
   readonly distanceSensor: DistanceSensor | null;
   /** The light and temperature sensors and the battery's divider the scenario wires */
   readonly analog: AnalogSensors;
+  /** The wheel counters, when the scenario wires them */
+  readonly wheels: WheelCounters | null;
   /** The cycle the run ends at */
   readonly end: number;
   private readonly budget = { left: PIN_ENTRIES_MAX, truncated: false };
@@ -173,6 +176,9 @@ export class Simulation {
         .map(([, sensor]) => sensor),
       seededStream(scenario.seed, 'analog'),
     );
+    this.wheels = scenario.devices.includes('wheelCounters')
+      ? new WheelCounters(this.board, this.rover, scenario.wheelPulses)
+      : null;
     this.board.onOutput = (pin, level, cycle) => {
       if (pin === PIN.DISTANCE_TRIG) this.distanceSensor?.trig(level, cycle);
     };
@@ -239,6 +245,7 @@ export class Simulation {
     const at = this.steps * WORLD_STEP;
     this.analog.update(at / CLOCK_HZ);
     if (this.scenario.devices.includes('motors')) this.driveMotors(at);
+    this.wheels?.schedule(at, WORLD_STEP);
     if (this.steps % PATH_EVERY === 0) this.notePoint(at);
   }
 
