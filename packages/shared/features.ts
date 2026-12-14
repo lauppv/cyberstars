@@ -9,6 +9,7 @@ export type FeatureKey =
   | 'tutorChat'
   | 'webDevelopment'
   | 'gitCourse'
+  | 'embeddedCourse'
   | 'projects'
   | 'forum';
 
@@ -31,6 +32,9 @@ export const PREVIEW_FEATURES: PreviewFlags<FeatureKey> = {
   // admins and the founder only, and it is listed nowhere else
   // (isClosedCourse)
   gitCourse: true,
+  // The Embedded Programming course (#750): on production its build route
+  // answers admins and the founder only, until the course launches
+  embeddedCourse: true,
   projects: false,
   forum: false,
 };
