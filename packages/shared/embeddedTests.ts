@@ -157,3 +157,29 @@ export interface EmbeddedFailure {
   /** 'ro' when the spec it came from is Romanian */
   lang?: 'ro';
 }
+
+/**
+ * Why a case failed, in words of the spec's language: a visible check's own
+ * label with what it wanted and what the run did, a hidden one only that it
+ * failed, and a run too busy to read that its pins changed too often
+ */
+export function embeddedFailureText(
+  f: EmbeddedFailure,
+  lang: 'en' | 'ro' = f.lang ?? 'en',
+): string {
+  const ro = lang === 'ro';
+  if (f.kind === 'busy') {
+    return ro
+      ? 'Pinii s-au schimbat prea des ca testul să-i poată urmări până la capăt. Lasă puțin timp între două schimbări.'
+      : 'The pins changed too often for the test to follow them to the end. Leave a little time between two changes.';
+  }
+  if (f.hidden) {
+    return ro
+      ? 'Un test ascuns a picat. Lumea lui rămâne secretă, așa că mai citește o dată ce cere misiunea.'
+      : 'A hidden test failed. Its world stays secret, so read again what the mission asks.';
+  }
+  const label = (f.label ?? '').replace(/[.\s]+$/, '');
+  return ro
+    ? `${label}. Așteptat: ${f.expected ?? ''}. Găsit: ${f.found ?? ''}.`
+    : `${label}. Expected: ${f.expected ?? ''}. Found: ${f.found ?? ''}.`;
+}
