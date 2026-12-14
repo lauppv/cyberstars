@@ -13,6 +13,10 @@ describe('languageOf', () => {
     expect(getRuntime('web-dev')?.image).toBe('cyberstars-web-sandbox');
   });
 
+  it('builds an embedded sketch in its own sandbox', () => {
+    expect(getRuntime('embedded')?.image).toBe('cyberstars-embedded-sandbox');
+  });
+
   it('keeps a language as it is, in lower case', () => {
     expect(languageOf('java')).toBe('java');
     expect(languageOf('Python')).toBe('python');
@@ -45,11 +49,12 @@ describe('getRuntime', () => {
 });
 
 describe('isEditorLanguage', () => {
-  it('lets the editor run code in every language but the web judge sandbox', () => {
+  it('lets the editor run code in every language but the web judge and embedded sandboxes', () => {
     expect(isEditorLanguage('python')).toBe(true);
     expect(isEditorLanguage('java')).toBe(true);
     expect(isEditorLanguage('c')).toBe(true);
     expect(isEditorLanguage('web')).toBe(false);
+    expect(isEditorLanguage('embedded')).toBe(false);
     expect(isEditorLanguage('ruby')).toBe(false);
   });
 });

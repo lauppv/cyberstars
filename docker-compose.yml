@@ -24,7 +24,8 @@ services:
         docker pull python:3.10-slim &&
         docker pull eclipse-temurin:21-jdk-alpine &&
         docker build -t cyberstars-linux-sandbox /context &&
-        docker build -t cyberstars-web-sandbox /web-context
+        docker build -t cyberstars-web-sandbox /web-context &&
+        docker build -t cyberstars-embedded-sandbox /embedded-context
       "
     environment:
       - DOCKER_HOST=${DOCKER_HOST:-unix:///var/run/docker.sock}
@@ -32,6 +33,7 @@ services:
       - ${DOCKER_SOCK:-/var/run/docker.sock}:/var/run/docker.sock
       - ./apps/api/src/runtimes/linux-sandbox:/context
       - ./apps/api/src/runtimes/web-sandbox:/web-context
+      - ./apps/api/src/runtimes/embedded-sandbox:/embedded-context
 
   app:
     build: .

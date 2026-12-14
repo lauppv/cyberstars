@@ -544,12 +544,14 @@ function runnerPayload(
 
 // Reserves the owner's container for the length of `work`. Anything that
 // breaks it (stuck exec, bad container state) drops the container, so the
-// next attempt starts clean.
-async function withContainer<T>(
+// next attempt starts clean, and answers `failure`. An embedded build
+// (embedded-build.ts) takes the container the same way.
+export async function withContainer<T>(
   ownerKey: string,
   language: string,
   guestIp: string | undefined,
   work: (containerId: string) => Promise<T>,
+  failure = 'Test run failed, please try again',
 ): Promise<T> {
   let containerId: string;
   try {
@@ -568,7 +570,7 @@ async function withContainer<T>(
     return await work(containerId);
   } catch (err) {
     keep = false;
-    throw err instanceof AppError ? err : new AppError(500, 'Test run failed, please try again');
+    throw err instanceof AppError ? err : new AppError(500, failure);
   } finally {
     if (keep) {
       // Nothing the program started outlives the run

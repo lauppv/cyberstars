@@ -78,6 +78,18 @@ describe('localizeServerMessage', () => {
     expect(localizeServerMessage('Something new', 'ro')).toBe('Something new');
   });
 
+  it("says a sketch's build errors in Romanian, numbers kept", () => {
+    expect(
+      localizeServerMessage('The program is 40000 bytes, and the chip holds 32256', 'ro'),
+    ).toBe('Programul are 40000 octeți, iar cipul are loc pentru 32256');
+    expect(localizeServerMessage('The sketch needs a loop() function', 'ro')).toBe(
+      'Sketch-ul are nevoie de o funcție loop()',
+    );
+    expect(localizeServerMessage('blink is used but never defined', 'ro')).toBe(
+      'blink e folosit, dar nu e definit nicăieri',
+    );
+  });
+
   it('names a refill time as a day and an hour, not a raw date', () => {
     const iso = '2026-10-17T14:00:00.000Z';
     expect(localizeServerMessage(`Limit reached. It refills at ${iso}`, 'ro')).toMatch(

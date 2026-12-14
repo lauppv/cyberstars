@@ -77,6 +77,7 @@ const {
   parseTokenCookie,
   tryStartRun,
   endRun,
+  startCodeRun,
   handleConnection,
   handlePresenceConnection,
   attachRunWebSocket,
@@ -256,6 +257,46 @@ describe('tryStartRun / endRun', () => {
 
   it('endRun is a harmless no-op for a key with no active runs', () => {
     expect(() => endRun('user:never-started')).not.toThrow();
+  });
+});
+
+describe('startCodeRun', () => {
+  // An embedded build goes through it too, so a build and an editor run share
+  // the owner's 10 a minute
+  it('counts against the same window as editor runs, and gives the place back on end', () => {
+    const key = 'user:1005';
+    for (let i = 0; i < 9; i++) {
+      expect(tryStartRun(key).ok).toBe(true);
+      endRun(key);
+    }
+    const gate = startCodeRun(key, false, undefined);
+    expect(gate.ok).toBe(true);
+    if (gate.ok) gate.end();
+    expect(startCodeRun(key, false, undefined)).toMatchObject({ ok: false, reason: 'rate' });
+  });
+
+  it("spends a guest's budget and refuses once it is gone", () => {
+    const key = `guest:${gid('budget-build')}`;
+    for (let i = 0; i < GUEST_RUN_BUDGET; i++) recordGuestRun(key);
+    expect(startCodeRun(key, true, '10.0.0.9')).toMatchObject({
+      ok: false,
+      reason: 'budget',
+      message: expect.stringContaining(`${GUEST_RUN_BUDGET} free runs`),
+    });
+  });
+
+  it("holds a guest's run against their network too", () => {
+    const key = `guest:${gid('network-build')}`;
+    const gate = startCodeRun(key, true, '10.0.0.10');
+    expect(gate.ok).toBe(true);
+    // The network's place is taken while the run goes (10 at once by default)
+    // and handed back with it
+    const network = 'guest-ip:10.0.0.10';
+    const limits = { maxActive: 10, perWindow: 60 };
+    for (let i = 0; i < 9; i++) expect(tryStartRun(network, Date.now(), limits).ok).toBe(true);
+    expect(tryStartRun(network, Date.now(), limits)).toEqual({ ok: false, active: true });
+    if (gate.ok) gate.end();
+    expect(tryStartRun(network, Date.now(), limits).ok).toBe(true);
   });
 });
 
