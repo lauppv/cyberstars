@@ -97,7 +97,7 @@ function Film({
         </span>
         <span className="flex-1 h-px bg-[var(--border)] overflow-hidden" aria-hidden="true">
           <span
-            className={`algo-progress block h-full bg-gradient-to-r from-[var(--accent)] to-[#a99cf5] ${
+            className={`algo-progress block h-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent-light)] ${
               step === 0 ? '!transition-none' : ''
             }`}
             style={{ width: `${(step / Math.max(1, frames - 1)) * 100}%` }}

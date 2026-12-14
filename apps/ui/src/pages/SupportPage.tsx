@@ -285,7 +285,7 @@ function TicketRow({
         <span className="text-[12px] font-semibold">{t(`support.types.${ticket.type}`)}</span>
         <span className="flex items-center gap-1.5">
           {fresh && (
-            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--accent)] text-white">
+            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--accent)] text-[var(--on-accent)]">
               {t('support.newActivity')}
             </span>
           )}
@@ -522,8 +522,8 @@ function MessageBubble({
       <div
         className="max-w-[85%] px-3 py-2 rounded-lg text-[13px] leading-relaxed whitespace-pre-wrap"
         style={{
-          background: isOwn ? 'rgba(108,92,231,0.18)' : 'rgba(255,255,255,0.05)',
-          border: `1px solid ${isOwn ? 'rgba(108,92,231,0.3)' : 'var(--border)'}`,
+          background: isOwn ? 'rgba(123,173,219,0.18)' : 'rgba(255,255,255,0.05)',
+          border: `1px solid ${isOwn ? 'rgba(123,173,219,0.3)' : 'var(--border)'}`,
         }}
       >
         {message}

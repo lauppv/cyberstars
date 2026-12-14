@@ -50,10 +50,13 @@ function diagnosticsOf(doc: EditorView['state']['doc'], problems: readonly Edito
 
 const transparentBg = EditorView.theme({
   '&': { backgroundColor: 'transparent' },
-  '.cm-gutters': { backgroundColor: 'transparent', borderRight: '1px solid rgba(108,92,231,0.15)' },
+  '.cm-gutters': {
+    backgroundColor: 'transparent',
+    borderRight: '1px solid rgba(123,173,219,0.15)',
+  },
   '.cm-content': { backgroundColor: 'transparent' },
   '.cm-line': { backgroundColor: 'transparent' },
-  '.cm-activeLine': { backgroundColor: 'rgba(108,92,231,0.08)' },
+  '.cm-activeLine': { backgroundColor: 'rgba(123,173,219,0.08)' },
   '.cm-activeLineGutter': { backgroundColor: 'transparent' },
 });
 

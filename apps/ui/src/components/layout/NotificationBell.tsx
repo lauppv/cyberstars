@@ -58,7 +58,7 @@ export function NotificationBell() {
         aria-expanded={open}
       >
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-[15px] h-[15px] px-1 rounded-full bg-[var(--accent)] text-white text-[9px] font-semibold leading-[15px] text-center tabular-nums">
+          <span className="absolute -top-1 -right-1 min-w-[15px] h-[15px] px-1 rounded-full bg-[var(--accent)] text-[var(--on-accent)] text-[9px] font-semibold leading-[15px] text-center tabular-nums">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}

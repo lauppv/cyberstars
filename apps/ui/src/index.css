@@ -12,32 +12,46 @@
    for raw colours, so a change of palette is a change made here */
 
 :root {
-  --accent: #6c5ce7;
+  /* Graphite and muted blue: a dark, slightly blue grey ground, near-white
+     text and one muted blue accent kept to small areas (a bar, a link, a
+     count, the logo) */
+  --accent: #7baddb;
+  /* Text on a solid accent, success or error fill (a count, a ticked box):
+     those are light, so the words on them are dark */
+  --on-accent: #101419;
+  /* A lighter blue for words on an accent tint (a lit node, a highlighted
+     cell) and for the far end of an accent gradient */
+  --accent-light: #afd2f3;
+  /* Buttons are grey pills, not accent blocks (.btn-primary) */
+  --btn-bg: #32363a;
+  --btn-bg-hover: #393e42;
   /* Decorative bloom around lit elements, kept off so every glow across the
      app (badges, toasts, hero marks, forum cards) stays quiet */
   --accent-glow: transparent;
-  --focus-ring: rgba(108, 92, 231, 0.35);
-  --bg: #0b0b0e;
-  --bg2: #121216;
-  --bg3: #17171c;
-  --surface: #16161b;
-  --surface2: #1e1e24;
-  --border: #26262e;
+  --focus-ring: rgba(123, 173, 219, 0.35);
+  --bg: #101419;
+  --bg2: #12171b;
+  --bg3: #151a1f;
+  --surface: #1b2025;
+  --surface2: #21262b;
+  --border: #373b3f;
   /* Three-step text hierarchy: primary, secondary, muted. Secondary and muted
      carry most of the body copy; keeping them a step down from --text is what
      makes a dense page read as calm rather than shouted. */
-  --text: #e8e8ec;
-  --text2: #b2b2bd;
-  --text3: #7c7c88;
-  --success: #3ba776;
-  --output: #5183b8;
-  --warning: #c08a2e;
-  --error: #c25c5c;
+  --text: #e6e8ea;
+  --text2: #adb1b6;
+  --text3: #8a8f95;
+  --success: #8bb98c;
+  /* Steel blue, greyer than the accent: Run's tint beside Run
+     Tests' grey pill, and inline code */
+  --output: #9bbcd5;
+  --warning: #d2b27c;
+  --error: #d18882;
   /* A failed test's diff: what the student's output is missing (on the
      expected output) and what it has wrong or extra. Backgrounds, so a missing
      space or comma still shows. */
-  --diff-missing: rgba(59, 167, 118, 0.32);
-  --diff-wrong: rgba(194, 92, 92, 0.4);
+  --diff-missing: rgba(139, 185, 140, 0.3);
+  --diff-wrong: rgba(209, 136, 130, 0.35);
   /* If a font file can't load, text still shows in a close system font. Code
      never lands on plain monospace, which Safari on macOS draws as Courier. */
   --font: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -48,23 +62,23 @@
      draws != as ≠, -> as an arrow and <= as ≤. Text keeps its own. */
   --mono-features: 'liga' 0, 'calt' 0;
   /* Three corners: --radius-lg for cards, drawers and windows, --radius for
-     panels and rows, --radius-sm for buttons, inputs and small chips */
+     panels and rows, --radius-sm for inputs and small chips (buttons are pills) */
   --radius-lg: 12px;
   --radius: 8px;
   --radius-sm: 6px;
   /* The panel surface: every card and container in the app (see .panel). */
-  --panel-bg: #16161b;
-  --panel-border: #26262e;
+  --panel-bg: #1b2025;
+  --panel-border: #373b3f;
   /* Tint sitting on top of a panel: inputs, message bubbles, output headers. */
-  --glass: #1e1e24;
+  --glass: #21262b;
   /* Floating surfaces that must stay readable over whatever they cover. */
-  --popover: #1e1e24;
+  --popover: #21262b;
   /* Sticky app chrome (the topbar). */
-  --chrome: #0b0b0e;
-  --page-bg: #0b0b0e;
-  /* The landing page's purple: a wash for its bands and glows. */
-  --accent-wash: rgba(108, 92, 231, 0.16);
-  --accent-glow-strong: rgba(108, 92, 231, 0.32);
+  --chrome: #101419;
+  --page-bg: #101419;
+  /* The landing page's blue: a faint wash for its bands and glows. */
+  --accent-wash: rgba(123, 173, 219, 0.08);
+  --accent-glow-strong: rgba(123, 173, 219, 0.16);
   /* Charts: the student's own series in the accent, the context it is read
      against (the reference solution) in a recessive gray that still clears
      3:1 on --panel-bg. */
@@ -96,7 +110,7 @@ body {
 }
 
 /* Landing page colour, the way a band of colour fades in and out on
-   vio-fotografie and kenvo-site: from the page into a purple wash and back,
+   vio-fotografie and kenvo-site: from the page into a blue wash and back,
    so a section stands out without a hard edge. */
 .landing-wash {
   background: linear-gradient(
@@ -109,7 +123,7 @@ body {
 .landing-glow {
   background: radial-gradient(ellipse 70% 60% at 70% 40%, var(--accent-wash), transparent 70%);
 }
-/* Messages and the Tutor panel: the landing's purple light, kept faint and
+/* Messages and the Tutor panel: the landing's blue light, kept faint and
    up in a corner, so the bubbles below read as they do on plain --bg2. Set
    on the scroll box itself, where it stays put while the messages scroll. */
 .chat-glow {
@@ -117,7 +131,7 @@ body {
     radial-gradient(ellipse 90% 55% at 85% 0%, var(--accent-wash), transparent 70%), var(--bg2);
 }
 /* A card that is itself the link, with no button of its own: the Almanac's
-   purple light round it on hover. --glow gives it another colour (a course's) */
+   blue light round it on hover. --glow gives it another colour (a course's) */
 .card-glow {
   cursor: pointer;
   transition:
@@ -139,14 +153,14 @@ body {
   );
 }
 .landing-gradient-text {
-  background: linear-gradient(180deg, var(--text) 10%, #a99cf5 90%);
+  background: linear-gradient(180deg, var(--text) 10%, var(--accent-light) 90%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 /* The landing page's algorithm films (AlgorithmLoops). Each plays on a stage:
-   a faint dot grid under a soft purple light. The lesson drawings change
+   a faint dot grid under a soft blue light. The lesson drawings change
    colour at once, which suits a step taken by a click; a film running on
    its own glides instead: a box or a node takes its new colour over the
    move, and what is looked at or done glows. Positions keep their own
@@ -154,7 +168,7 @@ body {
    out of the SVG's transitions. Unlayered, so it wins over the utilities. */
 .algo-stage {
   background:
-    radial-gradient(ellipse 60% 55% at 50% 50%, rgba(108, 92, 231, 0.14), transparent 70%),
+    radial-gradient(ellipse 60% 55% at 50% 50%, rgba(123, 173, 219, 0.14), transparent 70%),
     radial-gradient(circle, rgba(255, 255, 255, 0.07) 1px, transparent 1.2px) 0 0 / 18px 18px;
 }
 .algo-films div[data-box],
@@ -173,11 +187,11 @@ body {
 }
 .algo-films div[data-state='compared'] {
   box-shadow:
-    0 0 0 3px rgba(108, 92, 231, 0.18),
-    0 8px 22px -6px rgba(108, 92, 231, 0.75);
+    0 0 0 3px rgba(123, 173, 219, 0.18),
+    0 8px 22px -6px rgba(123, 173, 219, 0.75);
 }
 .algo-films div[data-state='sorted'] {
-  box-shadow: 0 6px 18px -8px rgba(59, 167, 118, 0.8);
+  box-shadow: 0 6px 18px -8px rgba(139, 185, 140, 0.8);
 }
 .algo-films svg circle,
 .algo-films svg rect,
@@ -192,13 +206,13 @@ body {
 }
 .algo-films svg [data-state='focused'],
 .algo-films svg [data-state='seen'] {
-  filter: drop-shadow(0 0 6px rgba(108, 92, 231, 0.75));
+  filter: drop-shadow(0 0 6px rgba(123, 173, 219, 0.75));
 }
 .algo-films svg [data-state='done'] {
-  filter: drop-shadow(0 0 5px rgba(59, 167, 118, 0.6));
+  filter: drop-shadow(0 0 5px rgba(139, 185, 140, 0.6));
 }
 .algo-films svg [data-lit] {
-  filter: drop-shadow(0 0 3px rgba(108, 92, 231, 0.8));
+  filter: drop-shadow(0 0 3px rgba(123, 173, 219, 0.8));
 }
 /* The thin line under a film's name that fills as it plays, round after round */
 .algo-progress {
@@ -313,7 +327,7 @@ body {
   font-family: var(--mono);
   font-size: 13px;
   background: var(--surface2);
-  color: #b3a4ff;
+  color: var(--output);
   padding: 2px 6px;
   border-radius: 4px;
 }
@@ -428,7 +442,7 @@ body {
 .tutor-answer code:not(pre code) {
   font-size: 12px;
   background: var(--surface2);
-  color: #b3a4ff;
+  color: var(--output);
   padding: 1px 5px;
   border-radius: 4px;
 }
@@ -509,7 +523,7 @@ body {
   color: #98c379;
 }
 
-/* The tutor's status line while it works: a soft purple light runs through the
+/* The tutor's status line while it works: a soft blue light runs through the
    letters. With reduced motion the words stand still in a dimmer colour. */
 @keyframes glimmer {
   from {
@@ -520,7 +534,12 @@ body {
   }
 }
 .animate-glimmer {
-  background-image: linear-gradient(90deg, var(--text3) 20%, #b3a4ff 50%, var(--text3) 80%);
+  background-image: linear-gradient(
+    90deg,
+    var(--text3) 20%,
+    var(--accent-light) 50%,
+    var(--text3) 80%
+  );
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -565,7 +584,7 @@ body {
   background-color: transparent !important;
 }
 .cm-editor .cm-activeLine {
-  background-color: rgba(108, 92, 231, 0.08) !important;
+  background-color: rgba(123, 173, 219, 0.08) !important;
 }
 
 @keyframes fade-in-up {
@@ -688,13 +707,19 @@ body {
   animation: spin 1.1s linear infinite;
 }
 /* The empty conversation's mark (TutorHero): a soft light of the accent and
-   the landing page's lavender standing still behind it (no animated
+   its lighter blue standing still behind it (no animated
    backgrounds), and a thin arc circling it */
 .tutor-aura {
   position: absolute;
   inset: -16px;
   border-radius: 9999px;
-  background: conic-gradient(from 0deg, var(--accent), #a99cf5, transparent 55%, var(--accent));
+  background: conic-gradient(
+    from 0deg,
+    var(--accent),
+    var(--accent-light),
+    transparent 55%,
+    var(--accent)
+  );
   filter: blur(18px);
   opacity: 0.35;
 }
@@ -702,7 +727,7 @@ body {
   position: absolute;
   inset: -5px;
   border-radius: 9999px;
-  background: conic-gradient(from 90deg, transparent 0 45%, #a99cf5 75%, var(--accent));
+  background: conic-gradient(from 90deg, transparent 0 45%, var(--accent-light) 75%, var(--accent));
   -webkit-mask: radial-gradient(
     farthest-side,
     transparent calc(100% - 1.5px),
@@ -717,7 +742,7 @@ body {
   height: 1em;
   margin-left: 2px;
   vertical-align: -2px;
-  background: #a99cf5;
+  background: var(--accent-light);
 }
 @keyframes caret-blink {
   50% {
@@ -844,16 +869,16 @@ body {
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
   }
 
-  /* ===== Buttons: one shape for every action. .btn-primary for the page's
-     main action, .btn-secondary beside it; .btn-sm and .btn-lg change only the
-     size ===== */
+  /* ===== Buttons: one shape for every action, a pill. .btn-primary for the
+     page's main action, a grey fill with no border, .btn-secondary beside it;
+     .btn-sm and .btn-lg change only the size ===== */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
     padding: 8px 16px;
-    border-radius: var(--radius-sm);
+    border-radius: 9999px;
     font-size: 13px;
     font-weight: 600;
     line-height: 1.25;
@@ -880,12 +905,13 @@ body {
     font-size: 14px;
   }
   .btn-primary {
-    background: var(--accent);
-    border: 1px solid var(--accent);
-    color: #fff;
+    background: var(--btn-bg);
+    border: 1px solid var(--btn-bg);
+    color: var(--text);
   }
   .btn-primary:not(:disabled):hover {
-    filter: brightness(1.1);
+    background: var(--btn-bg-hover);
+    border-color: var(--btn-bg-hover);
   }
   .btn-secondary {
     background: transparent;
@@ -902,7 +928,7 @@ body {
      small) ===== */
   .select {
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237c7c88' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a8f95' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 10px center;
     background-size: 12px;

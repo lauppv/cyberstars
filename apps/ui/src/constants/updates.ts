@@ -58,7 +58,7 @@ export const UPDATES: readonly Update[] = [
   {
     date: '2026-12-06',
     icon: TutorFace,
-    color: '#6C5CE7',
+    color: '#7baddb',
     title: {
       en: 'Copy code from the Tutor',
       ro: 'Copiezi codul de la Tutor',

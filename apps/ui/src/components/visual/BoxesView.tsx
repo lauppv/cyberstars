@@ -199,7 +199,7 @@ export function BoxesView({
     const opacity = was(b) && is(b) ? 1 : was(b) ? 1 - pOut : pIn;
     const focused = to.focus.includes(def.id);
     const k = def.cells.length;
-    const text = focused ? '#cdc6ff' : 'var(--text)';
+    const text = focused ? '#afd2f3' : 'var(--text)';
     // What a cell shows, fading from the old to the new when it changes
     const contents = (c: number) => {
       const old = from.cells[b][c];
@@ -227,7 +227,7 @@ export function BoxesView({
           rx={6}
           strokeWidth={focused ? 2 : 1}
           style={{
-            fill: focused ? 'rgba(108,92,231,0.25)' : 'var(--glass)',
+            fill: focused ? 'rgba(123,173,219,0.25)' : 'var(--glass)',
             stroke: focused ? 'var(--accent)' : 'var(--border)',
           }}
         />

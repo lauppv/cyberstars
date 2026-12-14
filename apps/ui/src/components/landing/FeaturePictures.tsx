@@ -106,7 +106,7 @@ export function AlgorithmsPicture() {
                 className="w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold flex-shrink-0"
                 style={{
                   background: solved ? 'var(--success)' : d.bg,
-                  color: solved ? '#fff' : d.text,
+                  color: solved ? 'var(--on-accent)' : d.text,
                 }}
               >
                 {solved ? '✓' : i + 1}
@@ -171,7 +171,7 @@ export function ProjectsPicture() {
             <span
               className={`shrink-0 w-4 h-4 rounded-[4px] border flex items-center justify-center ${
                 i < PROJECT_DONE
-                  ? 'bg-[var(--success)] border-[var(--success)] text-white'
+                  ? 'bg-[var(--success)] border-[var(--success)] text-[var(--on-accent)]'
                   : 'border-[var(--text3)]'
               }`}
             >

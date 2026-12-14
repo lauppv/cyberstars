@@ -154,7 +154,7 @@ export function GraphView({
               textAnchor="middle"
               dominantBaseline="central"
               fontSize={10}
-              style={{ fill: lit ? '#cdc6ff' : 'var(--text2)' }}
+              style={{ fill: lit ? '#afd2f3' : 'var(--text2)' }}
             >
               {label}
             </text>

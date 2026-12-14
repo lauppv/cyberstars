@@ -23,7 +23,7 @@ export function Tag({ x, y, text }: { x: number; y: number; text: string }) {
         textAnchor="middle"
         dominantBaseline="central"
         fontSize={10}
-        style={{ fill: '#cdc6ff' }}
+        style={{ fill: '#afd2f3' }}
       >
         {text}
       </text>
@@ -57,7 +57,7 @@ export function Rows({ rows, count }: { rows: Row[]; count: number }) {
                 data-lit={row.lit?.includes(i) || undefined}
                 className={`min-w-[1.9em] px-1.5 py-0.5 text-center rounded-[var(--radius-sm)] border ${
                   row.lit?.includes(i)
-                    ? 'bg-[rgba(108,92,231,0.25)] border-[var(--accent)] text-[#cdc6ff]'
+                    ? 'bg-[rgba(123,173,219,0.25)] border-[var(--accent)] text-[#afd2f3]'
                     : 'bg-[var(--glass)] border-[var(--border)] text-[var(--text)]'
                 }`}
               >

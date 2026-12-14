@@ -299,7 +299,7 @@ export function HomePage() {
                         />
                       );
                     }
-                    const color = CAT_COLORS[a.cat] ?? '#6C5CE7';
+                    const color = CAT_COLORS[a.cat] ?? 'var(--accent)';
                     return (
                       <button
                         key={i}

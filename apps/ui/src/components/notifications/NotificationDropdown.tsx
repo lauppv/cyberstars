@@ -61,7 +61,7 @@ export function NotificationItem({ n, onClick }: { n: NotificationDTO; onClick: 
       {windowed && (
         // The whole row opens it, this just says there's more than two lines to read.
         // One width for View and Vote, so the buttons line up down the list
-        <span className="flex-shrink-0 self-center w-[4.5rem] py-1 text-center rounded-[var(--radius-sm)] bg-[var(--accent)] text-white text-[11px] font-semibold">
+        <span className="flex-shrink-0 self-center w-[4.5rem] py-1 text-center rounded-[var(--radius-sm)] bg-[var(--accent)] text-[var(--on-accent)] text-[11px] font-semibold">
           {poll ? t('notif.vote') : t('notif.view')}
         </span>
       )}

@@ -43,7 +43,7 @@ export function SetRow({
       <span
         className={`relative z-[1] w-[26px] h-[26px] rounded-full flex items-center justify-center text-[11px] font-semibold flex-shrink-0 border-2 border-[var(--bg2)] transition-all ${
           done
-            ? 'bg-[var(--success)] text-white set-row-done'
+            ? 'bg-[var(--success)] text-[var(--on-accent)] set-row-done'
             : next
               ? 'bg-[var(--bg2)] text-[var(--accent)] border-[var(--accent)] ch-next-pulse'
               : dc

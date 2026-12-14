@@ -149,7 +149,7 @@ export function ConversationList({
                     {preview}
                   </span>
                   {unread && (
-                    <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--accent)] text-white text-[10px] font-bold leading-[18px] text-center tabular-nums flex-shrink-0">
+                    <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--accent)] text-[var(--on-accent)] text-[10px] font-bold leading-[18px] text-center tabular-nums flex-shrink-0">
                       {c.unreadCount > 9 ? '9+' : c.unreadCount}
                     </span>
                   )}

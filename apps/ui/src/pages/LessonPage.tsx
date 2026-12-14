@@ -1421,7 +1421,7 @@ export function LessonPage() {
                               <span title={t('tests.comingSoon')} className="inline-flex">
                                 <button
                                   disabled
-                                  className="px-4 py-1.5 rounded-[var(--radius-sm)] bg-[var(--accent)] text-white font-semibold text-[13px] flex items-center gap-1.5 opacity-60 cursor-not-allowed"
+                                  className="px-4 py-1.5 rounded-full bg-[var(--btn-bg)] text-[var(--text)] font-semibold text-[13px] flex items-center gap-1.5 opacity-60 cursor-not-allowed"
                                 >
                                   {t('tests.run')}
                                 </button>
