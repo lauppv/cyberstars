@@ -202,10 +202,15 @@ describe('the checks on a pin', () => {
     });
   });
 
-  it('reads no pin of a run whose pins changed too often to follow', () => {
+  it('reads no pin that changed too often to follow, but the others still', () => {
     const noisy = run('noisy', { seconds: 3.5, devices: ['motors'] });
     expect(noisy.pinsTruncated).toBe(true);
     expect(miss({ kind: 'level', pin: 8, at: 3.2, level: 0, label }, noisy)).toBe('busy');
+    expect(miss({ kind: 'neverHigh', pin: 9, while: { pin: 8, level: 1 }, label }, noisy)).toBe(
+      'busy',
+    );
+    // Pin 4 went HIGH in setup, before pin 8 spent the run's entries
+    expect(miss({ kind: 'level', pin: 4, at: 3.2, level: 1, label }, noisy)).toBeNull();
     expect(miss({ kind: 'noCrash', label }, noisy)).toBeNull();
   });
 });

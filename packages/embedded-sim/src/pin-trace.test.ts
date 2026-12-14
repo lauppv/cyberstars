@@ -71,6 +71,8 @@ describe('PinTrace', () => {
     for (const at of [10, 25, 90]) trace.set(trace.level === 1 ? 0 : 1, at);
     other.set(1, 100);
     expect(b.truncated).toBe(true);
+    expect(trace.truncated).toBe(false);
+    expect(other.truncated).toBe(true);
     expect(other.entries()).toEqual([]);
     expect(other.level).toBe(1);
   });

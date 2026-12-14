@@ -74,6 +74,11 @@ export class PinTrace {
     if (level === 1) this.findStretch();
   }
 
+  /** The pin had to drop an entry: what it did after its last one is lost */
+  get truncated(): boolean {
+    return this.full;
+  }
+
   /** Cycles the pin spent high from the start of the run to `cycle` */
   highCycles(cycle: number): number {
     return this.highBefore + (this.level === 1 ? cycle - this.lastChange : 0);

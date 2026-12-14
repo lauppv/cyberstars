@@ -151,13 +151,18 @@ function closestTo(report: Report, x: number, z: number): number {
   return best;
 }
 
-const PIN_CHECKS = new Set(['level', 'blink', 'duty', 'neverHigh']);
+/** The check reads a pin that stopped recording, so its trace is missing a part */
+function readsCutPin(check: EmbeddedCheck, report: Report): boolean {
+  if (!('pin' in check)) return false;
+  const cut = (pin: number) => report.pins.some((p) => p.pin === pin && p.truncated);
+  return cut(check.pin) || (check.kind === 'neverHigh' && !!check.while && cut(check.while.pin));
+}
 
 /** A check against a report: null when it holds, else what it wanted and found, or 'busy' */
 export function missOf(check: EmbeddedCheck, report: Report, lang: Lang): Miss | 'busy' | null {
   const w = WORDS[lang];
   const t = (cycles: number) => time(cycles, report.clockHz, lang);
-  if (PIN_CHECKS.has(check.kind) && report.pinsTruncated) return 'busy';
+  if (readsCutPin(check, report)) return 'busy';
 
   switch (check.kind) {
     case 'level': {
