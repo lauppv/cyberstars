@@ -8,7 +8,7 @@ const ASK_EVERY_MS = 3000;
 // The look of deploy/maintenance.html, which a reload during a deploy gets
 // instead of the app: same sky, orbit and type, so both read as one page.
 // Change one, change the other
-const SKY = 'radial-gradient(ellipse at 50% 50%, #1a0d3d 0%, #0a0518 55%, #000 100%)';
+const SKY = 'radial-gradient(ellipse at 50% 50%, #1b2025 0%, #101419 55%, #000 100%)';
 const TYPE = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
 
 // The maintenance page, over the app instead of in its place: reading carries on
