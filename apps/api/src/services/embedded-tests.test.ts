@@ -52,7 +52,7 @@ vi.mock('./web-tests.js', async (importOriginal) => ({
   localizedSpecFile: (...args: unknown[]) => mockSpecFile(...args),
 }));
 
-const { judgeEmbeddedCase, missOf, runEmbeddedLessonTests, buildErrorText } =
+const { judgeEmbeddedCase, missOf, runEmbeddedLessonTests, buildErrorText, lastNumber } =
   await import('./embedded-tests.js');
 const { runLessonTests } = await import('./lesson-tests.service.js');
 
@@ -234,6 +234,42 @@ describe('the serial check', () => {
       expected: 'hi',
       found: '(nothing)',
     });
+  });
+});
+
+describe('the number check', { timeout: 60_000 }, () => {
+  it('reads the last number printed', () => {
+    expect(lastNumber('113\r\n112\r\n')).toBe(112);
+    expect(lastNumber('temp: -3.5 C')).toBe(-3.5);
+    expect(lastNumber('left 12 right 14')).toBe(14);
+    expect(lastNumber('no numbers')).toBeNull();
+  });
+
+  it('takes a noisy sensor’s reading within its margin', () => {
+    // analog: A0, A1 and A2 every 100 ms; the battery's 8.2 V halved is 839 of 1023, ± its noise
+    const battery = run('analog', { seconds: 0.3, devices: ['battery'] });
+    const near839 = expect.stringMatching(/^(838|839|840)$/);
+    const check = { kind: 'number', value: 839, within: 2, label } as const;
+    expect(miss(check, battery)).toBeNull();
+    expect(miss({ ...check, value: 700 }, battery)).toEqual({
+      expected: 'a number within 2 of 700',
+      found: near839,
+    });
+    expect(miss({ ...check, value: 700 }, battery, 'ro')).toEqual({
+      expected: 'un număr la cel mult 2 de 700',
+      found: near839,
+    });
+    expect(miss(check)).toEqual({ expected: 'a number within 2 of 839', found: 'no number' });
+  });
+
+  it('compares a distance the sketch counted with the one the rover drove', () => {
+    // count-isr: the two wheels' pulses after 3 s at full speed, 20 a turn of a 0.13 m wheel
+    const counted = run('count-isr', { seconds: 4.2, devices: ['motors', 'wheelCounters'] });
+    const perMetre = 20 / (2 * Math.PI * 0.13);
+    expect(miss({ kind: 'number', perMetre, within: 1, label }, counted)).toBeNull();
+    expect(
+      miss({ kind: 'number', perMetre: perMetre * 2, within: 1, label }, counted),
+    ).toMatchObject({ expected: expect.stringMatching(/^a number within 1 of /) });
   });
 });
 

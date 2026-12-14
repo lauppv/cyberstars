@@ -93,6 +93,8 @@ const WORDS = {
     crash: (when: string) => `hit a rock at ${when}`,
     facing: (degrees: string) => `facing ${degrees}°`,
     nothing: '(nothing)',
+    printed: (target: string, within: string) => `a number within ${within} of ${target}`,
+    noNumber: 'no number',
   },
   ro: {
     at: (what: string, when: string) => `${what} la ${when}`,
@@ -115,6 +117,8 @@ const WORDS = {
     crash: (when: string) => `a lovit o stâncă la ${when}`,
     facing: (degrees: string) => `orientat spre ${degrees}°`,
     nothing: '(nimic)',
+    printed: (target: string, within: string) => `un număr la cel mult ${within} de ${target}`,
+    noNumber: 'niciun număr',
   },
 } satisfies Record<Lang, Record<string, unknown>>;
 
@@ -150,6 +154,12 @@ function closestTo(report: Report, x: number, z: number): number {
     best = Math.min(best, Math.hypot(a.x + t * dx - x, a.z + t * dz - z));
   }
   return best;
+}
+
+/** The last number in what the sketch printed, or null when it printed none */
+export function lastNumber(serial: string): number | null {
+  const numbers = serial.match(/-?\d+(?:\.\d+)?/g);
+  return numbers ? Number(numbers[numbers.length - 1]) : null;
 }
 
 /** The check reads a pin that stopped recording, so its trace is missing a part */
@@ -256,6 +266,15 @@ export function missOf(check: EmbeddedCheck, report: Report, lang: Lang): Miss |
     case 'serial': {
       if (compareOutputs(check.output, report.serial, check.comparator ?? 'trimmed')) return null;
       return { expected: check.output, found: report.serial || w.nothing };
+    }
+
+    case 'number': {
+      const target = check.value ?? report.rover.distance * (check.perMetre ?? 1);
+      const expected = w.printed(number(target, lang), number(check.within, lang));
+      const found = lastNumber(report.serial);
+      if (found === null) return { expected, found: w.noNumber };
+      if (Math.abs(found - target) <= check.within) return null;
+      return { expected, found: number(found, lang) };
     }
 
     case 'distance': {

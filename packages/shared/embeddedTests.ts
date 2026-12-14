@@ -67,6 +67,19 @@ interface SerialCheck extends CheckBase {
   comparator?: TestComparator;
 }
 
+/**
+ * The last number the sketch printed over serial is `value`, or the metres
+ * the rover drove times `perMetre` (100 for centimetres counted from the
+ * wheels), within `within` either way: for a sensor's reading, which has
+ * noise, or a distance the sketch worked out
+ */
+interface NumberCheck extends CheckBase {
+  kind: 'number';
+  value?: number;
+  perMetre?: number;
+  within: number;
+}
+
 /** Metres the rover drove, forward and back */
 interface DistanceCheck extends CheckBase {
   kind: 'distance';
@@ -100,6 +113,7 @@ export type EmbeddedCheck =
   | DutyCheck
   | NeverHighCheck
   | SerialCheck
+  | NumberCheck
   | DistanceCheck
   | ReachCheck
   | NoCrashCheck
@@ -113,6 +127,7 @@ export const EMBEDDED_CHECK_KINDS: readonly EmbeddedCheckKind[] = [
   'duty',
   'neverHigh',
   'serial',
+  'number',
   'distance',
   'reach',
   'noCrash',
