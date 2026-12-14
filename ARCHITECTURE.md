@@ -4,7 +4,7 @@ CyberStars is a split-screen coding education platform with a React frontend, Ex
 
 ## Project structure
 
-The repo is one npm workspace: two apps, two packages they share, and the App Framework's packages.
+The repo is one npm workspace: two apps, three packages they share, and the App Framework's packages.
 
 ```
 cyberstars/
@@ -28,6 +28,8 @@ cyberstars/
 │
 ├── packages/
 │   ├── shared/                    # @cyberstars/shared: types and rules both apps import
+│   ├── embedded-sim/              # @cyberstars/embedded-sim: the emulated chip and the rover's
+│   │                              #   world, for the page and the judge alike (no DOM)
 │   └── content/                   # @cyberstars/content
 │       ├── curriculum.ts          # Every course and its lessons, in order
 │       ├── paths.ts               # courseDir: a course key (and language) to its folder
@@ -330,6 +332,34 @@ Code runs in Docker on the server: `python:3.10-slim`, `gcc:16.1.0` and `eclipse
 - **Cleanup**: a timeout or an abandoned run destroys the container; a normal exit kills what the program left behind and keeps it. The server removes every labelled sandbox when it starts.
 
 To add a language, describe it as a `LanguageRuntime` (the package ships Python, Java and C in `framework/sandbox/src/languages/`) and add it to `LANGUAGES` in `apps/api/src/runtimes/registry.ts`, where `languageOf` also maps a course key to its language (`algo-java` to `java`).
+
+### The Embedded Programming simulation
+
+`packages/embedded-sim` runs a built sketch: the page runs it to show the student what their code does, the judge to grade it, so both run the same code and get the same result. It has no React, three.js or DOM, and its tests run in Node alone (the `embedded-sim` Vitest project).
+
+- **The chip** (`board.ts`): an ATmega328P as on an Arduino Uno, emulated by `avr8js` (MIT) with its timers, USART, ADC, SPI, TWI, EEPROM and watchdog, loaded from the build's Intel hex (`hex.ts`). The emulator takes `SLEEP` for a no-op, so while the chip sleeps (SE set) the board jumps the clock from one clock event to the next until an interrupt wakes it.
+- **The world** (`rover.ts`): two motors, each a direction pin and a PWM speed pin, which reach a new speed over `MOTOR_LAG`; the rover a rectangle that turns when its sides differ; rocks as circles, and touching one stops it for good. A motor's speed is its pin's duty over the last 20 ms.
+- **Time** (`simulation.ts`): the world steps every millisecond of the chip's clock, never the wall clock, and anything random (`placeRocks`) comes from the scenario's seed, so the same hex and scenario give the same report byte for byte however the run is cut into steps. On a development machine it runs about 4 times faster than the real 16 MHz chip.
+- **Scenarios** (`scenario.ts`, `parseScenario`): the run's length (at most 60 s), seed, start, rocks (placed and random), the devices wired and pins driven from outside at given times. A lesson's public scenario and the judge's hidden ones share the shape.
+- **The report**: each pin's levels over time, a repeating signal (PWM, a sensor pinged on a beat) folded into stretches of a period and a high time (`pin-trace.ts`); the serial output; the rover's path (a point every 100 ms it moved), distance and crash; and the world's events. Every time is a chip cycle. Pins share 2,000 entries and serial keeps 8 KB, each flagged when cut, so a report stays under `REPORT_MAX_BYTES` (256 KB).
+
+One wiring for the whole course (`wiring.ts`), so a pin means the same thing in every lesson:
+
+| Pin        | Wired to                                             |
+| ---------- | ---------------------------------------------------- |
+| 0, 1       | serial to and from base                              |
+| 2, 3       | wheel counters, left and right (external interrupts) |
+| 4, 7       | motor direction, left and right                      |
+| 5, 6       | motor speed, left and right (PWM)                    |
+| 8          | bumper switch                                        |
+| 9, 10      | distance sensor, TRIG and ECHO                       |
+| 12         | button                                               |
+| 13         | LED                                                  |
+| A0, A1, A2 | light, temperature, battery voltage                  |
+| A3         | line sensor                                          |
+| A4, A5     | gyroscope (I2C)                                      |
+
+The motors and the LED are simulated today; the other devices hold their pins for #758 and #759. The test sketches' hex files are committed; `packages/embedded-sim/test/build-sketches.sh` rebuilds them with the build endpoint's image.
 
 ## Lesson format
 

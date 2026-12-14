@@ -1,0 +1,137 @@
+// Real sketches, built by the build endpoint's image (test/build-sketches.sh),
+// run on the emulated chip in the rover's world.
+
+import { readFileSync } from 'node:fs';
+import { describe, it, expect } from 'vitest';
+import type { PinEntry } from './pin-trace.js';
+import { MAX_SPEED, TRACK } from './rover.js';
+import { parseScenario } from './scenario.js';
+import { Simulation, simulate, type Report } from './simulation.js';
+import { CLOCK_HZ, PIN } from './wiring.js';
+
+const sketch = (name: string) =>
+  readFileSync(new URL(`../test/sketches/${name}.hex`, import.meta.url), 'utf8');
+
+const pinEntries = (report: Report, pin: number): PinEntry[] =>
+  report.pins.find((p) => p.pin === pin)?.entries ?? [];
+
+const seconds = (cycles: number) => cycles / CLOCK_HZ;
+
+describe('Simulation', () => {
+  it('drives forward into the rock in front and stops there', () => {
+    const report = simulate(
+      sketch('drive'),
+      parseScenario({ seconds: 2, devices: ['motors', 'led'], rocks: [{ x: 0, z: 1.6, r: 0.4 }] }),
+    );
+    expect(report.rover.crash).toMatchObject({ x: 0, rock: 0 });
+    // The body's front (0.45 m ahead of its middle) stops at the rock's edge
+    expect(report.rover.crash!.z).toBeCloseTo(1.6 - 0.4 - 0.45, 1);
+    expect(seconds(report.rover.crash!.at)).toBeGreaterThan(0.8);
+    expect(report.events).toEqual([{ at: report.rover.crash!.at, kind: 'crash', rock: 0 }]);
+    expect(report.rover.path.at(-1)).toMatchObject({ z: report.rover.crash!.z, heading: 0 });
+    // PWM on 5 and 6 is one stretch each: timer 0's period, duty 200/256
+    for (const pin of [PIN.MOTOR_SPEED_LEFT, PIN.MOTOR_SPEED_RIGHT]) {
+      expect(pinEntries(report, pin)).toEqual([
+        expect.objectContaining({ period: 16384, high: 12800 }),
+      ]);
+    }
+    const [led] = pinEntries(report, PIN.LED);
+    expect(led).toMatchObject({ period: expect.closeTo(CLOCK_HZ / 2, -4) });
+  });
+
+  it('turns as the two PWM speeds say', () => {
+    const simulation = new Simulation(
+      sketch('turn'),
+      parseScenario({ seconds: 1.6, devices: ['motors'] }),
+    );
+    simulation.runFor(0.8);
+    const before = simulation.rover.heading;
+    simulation.runFor(0.5);
+    expect(simulation.done).toBe(false);
+    // Duty 80/256 on the left and 200/256 on the right
+    const expected = (((200 / 256 - 80 / 256) * MAX_SPEED) / TRACK) * 0.5;
+    expect(simulation.rover.heading - before).toBeCloseTo(expected, 2);
+    simulation.runFor(5);
+    expect(simulation.done).toBe(true);
+    // It stops on the first instruction that reaches the end
+    expect(simulation.cycle - 1.6 * CLOCK_HZ).toBeGreaterThanOrEqual(0);
+    expect(simulation.cycle - 1.6 * CLOCK_HZ).toBeLessThan(5);
+    expect(simulation.report().serial).toBe('L80 R200\r\n');
+  });
+
+  it('backs up while the direction pins are low, and stops with the PWM', () => {
+    const report = simulate(sketch('back'), parseScenario({ seconds: 2.2, devices: ['motors'] }));
+    const last = report.rover.path.at(-1)!;
+    expect(last.z).toBeLessThan(-0.3);
+    expect(last.x).toBe(0);
+    expect(report.rover.distance).toBeCloseTo(-last.z, 2);
+    expect(seconds(last.at)).toBeLessThan(2.1);
+  });
+
+  it('ends the path where the rover stands, between two of its 100 ms points', () => {
+    const report = simulate(sketch('drive'), parseScenario({ seconds: 1.05, devices: ['motors'] }));
+    const last = report.rover.path.at(-1)!;
+    expect(seconds(last.at)).toBeGreaterThan(1.04);
+    expect(last.z).toBeCloseTo(report.rover.distance, 3);
+  });
+
+  it('leaves the rover still without motors wired', () => {
+    const report = simulate(sketch('drive'), parseScenario({ seconds: 0.3, devices: ['led'] }));
+    expect(report.rover.path).toEqual([{ at: 0, x: 0, z: 0, heading: 0 }]);
+  });
+
+  it('drives a pin from outside when the scenario says, and the program reads it', () => {
+    const report = simulate(
+      sketch('mirror'),
+      parseScenario({
+        seconds: 0.4,
+        events: [
+          { at: 0.1, pin: PIN.BUTTON, level: 1 },
+          { at: 0.3, pin: PIN.BUTTON, level: 0 },
+        ],
+      }),
+    );
+    expect(pinEntries(report, PIN.BUTTON)).toEqual([
+      { at: 0.1 * CLOCK_HZ, level: 1 },
+      { at: 0.3 * CLOCK_HZ, level: 0 },
+    ]);
+    const led = pinEntries(report, PIN.LED) as { at: number; level: 0 | 1 }[];
+    expect(led.map((e) => e.level)).toEqual([1, 0]);
+    // The core's digitalRead and digitalWrite take a few microseconds each
+    expect(seconds(led[0].at) - 0.1).toBeLessThan(50e-6);
+    expect(seconds(led[1].at) - 0.3).toBeLessThan(50e-6);
+  });
+
+  it('takes events at the same time in the order the scenario lists them, the last one winning', () => {
+    const simulation = new Simulation(
+      sketch('mirror'),
+      parseScenario({
+        seconds: 0.2,
+        events: [
+          { at: 0.1, pin: PIN.BUTTON, level: 1 },
+          { at: 0.1, pin: PIN.BUTTON, level: 0 },
+        ],
+      }),
+    );
+    simulation.runUntil(simulation.end);
+    expect(simulation.board.level(PIN.BUTTON)).toBe(0);
+  });
+
+  it('reads an input with its pull-up on high until the world drives it low', () => {
+    const report = simulate(
+      sketch('pullup'),
+      parseScenario({ seconds: 0.2, events: [{ at: 0.1, pin: PIN.BUTTON, level: 0 }] }),
+    );
+    const led = pinEntries(report, PIN.LED) as { at: number; level: 0 | 1 }[];
+    expect(led.map((e) => e.level)).toEqual([1, 0]);
+    expect(seconds(led[0].at)).toBeLessThan(0.01);
+    expect(seconds(led[1].at) - 0.1).toBeLessThan(50e-6);
+  });
+
+  it('sleeps until the timer wakes it, keeping time', () => {
+    const report = simulate(sketch('sleep'), parseScenario({ seconds: 2.2 }));
+    expect(report.serial).toBe('1\r\n2\r\n3\r\n4\r\n');
+    const led = pinEntries(report, PIN.LED) as { at: number }[];
+    expect(led.map((e) => Math.round(seconds(e.at) * 100) / 100)).toEqual([0.5, 1, 1.5, 2]);
+  });
+});
