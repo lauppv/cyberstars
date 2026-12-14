@@ -363,6 +363,8 @@ One wiring for the whole course (`wiring.ts`), so a pin means the same thing in 
 
 `WIRES` in `wiring.ts` gives each wired pin its part, the name printed by the part's own pin (the board's RX meets the computer's TX) and the way its signal goes; the lessons' wiring pictures check against it, and the parts keep one colour each wherever the course draws them (`apps/ui/src/components/embedded/look.ts`). The motors and the LED are simulated today; the other devices hold their pins for #758 and #759. The test sketches' hex files are committed; `packages/embedded-sim/test/build-sketches.sh` rebuilds them with the build endpoint's image.
 
+On the page (#753) a lesson's Run plays the sketch in a Web Worker (`apps/ui/src/components/embedded/simulation.worker.ts`), off the thread that draws the page: on a laptop the emulator costs about a quarter of every frame, and more on a phone. The worker plays `LiveRun` (`live.ts`) in steps of real time with at most 10 ms of CPU a 16 ms tick, and posts a frame of pins, motors, serial text and the rover; a sketch that needs more plays slower rather than freezing the tab. `LiveRunner` (`liveRun.ts`) builds the sketch on the server, starts and ends the worker and keeps what the page shows, and the board, the serial monitor and the map from above each read it on their own, so a frame redraws them and not the page. The world a lesson's Run plays in is its `<slug>-setup.json`, which `gen:content` checks and publishes next to the lesson; the judge's worlds stay in its tests on the server.
+
 ## Lesson format
 
 A lesson is `<slug>.md` (the text, with runnable code blocks) and `<slug>-code.md` (the starter) in `packages/content/lessons/<course>/`, with an optional Romanian copy in `ro/`.
