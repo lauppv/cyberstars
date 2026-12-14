@@ -9,11 +9,18 @@ lucrezi pe două branch-uri deodată, poți da repository-ului un al doilea fold
 **worktree**, cu alt branch în el. E ca și cum ai avea un al doilea birou, ca să nu fie
 nevoie să-l strângi pe primul.
 
-```bash
-git worktree add ../hotfix main
+Încearcă în locul de joacă. În repo-ul lui de exerciții ești pe un branch `lists`, cu
+schimbări încă fără commit:
+
+```playground
+busy-branch
 ```
 
-`../hotfix` e un folder nou lângă `cyberstars` (`..` înseamnă „folderul de deasupra”), cu
+```bash
+git worktree add ../practice-fix main
+```
+
+`../practice-fix` e un folder nou lângă `practice` (`..` înseamnă „folderul de deasupra”), cu
 `main` în el. Ambele foldere împart un singur repository: un commit făcut într-unul e
 imediat în istoricul celuilalt. Te muți între ele cu `cd`, și nu trebuie să pui nimic
 deoparte sau să faci commit la muncă pe jumătate.
@@ -23,8 +30,8 @@ git worktree list
 ```
 
 ```text
-/home/student/cyberstars  6459836 [search]
-/home/student/hotfix      6de386e [main]
+/home/student/practice      4917e06 [lists]
+/home/student/practice-fix  017afad [main]
 ```
 
 Fiecare rând e un folder, commit-ul pe care e și branch-ul lui, între paranteze

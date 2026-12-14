@@ -4,8 +4,15 @@ Maya: Thanks for the hotfix! You can close that second folder now, it's done its
 
 When the work in a worktree is committed, remove the worktree:
 
+Try it in the playground. Its practice repository has a second folder,
+`~/practice-fix`, a worktree on `main`, and `git worktree list` shows both:
+
+```playground
+second-folder
+```
+
 ```bash
-git worktree remove ../hotfix
+git worktree remove ../practice-fix
 ```
 
 It deletes the folder and Git's note about it. The commits stay, of course: they are in
@@ -17,7 +24,11 @@ Don't just delete the folder with `rm -r`: Git would still think the worktree ex
 keep `main` "taken" by it. If that happens, `git worktree prune` clears out the notes of
 folders that are gone.
 
-`git worktree list` shows what is left.
+`git worktree list` shows what is left, here one line:
+
+```text
+/home/student/practice  4917e06 [lists]
+```
 
 ---
 
