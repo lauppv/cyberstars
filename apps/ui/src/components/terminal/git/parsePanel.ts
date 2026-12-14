@@ -15,7 +15,7 @@ import { parsePicture } from './parseGuess';
 // the lesson explains them. A panel that doesn't read gets a reason, which
 // the content check prints and the lesson shows the fence as plain text for.
 
-export const PANEL_PARTS = [
+const PANEL_PARTS = [
   'title',
   'graph',
   'id',
@@ -26,9 +26,9 @@ export const PANEL_PARTS = [
   'staged',
   'stashes',
 ] as const;
-export type PanelPart = (typeof PANEL_PARTS)[number];
+type PanelPart = (typeof PANEL_PARTS)[number];
 
-export interface PanelMark {
+interface PanelMark {
   part: PanelPart;
   text: string;
 }

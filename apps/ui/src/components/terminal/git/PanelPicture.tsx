@@ -11,7 +11,7 @@ import type { Panel } from './parsePanel';
 // found by their `data-mark` (RepoPanel, CommitGraph) and measured again when
 // the panel's size changes.
 
-export const MARK_COLOURS = [
+const MARK_COLOURS = [
   '#F59E0B',
   '#38BDF8',
   '#F472B6',

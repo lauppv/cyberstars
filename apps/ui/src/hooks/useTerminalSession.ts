@@ -141,7 +141,9 @@ export function useTerminalSession(
 
   useEffect(() => {
     if (!courseKey || !lessonSlug) return;
-    init();
+    // Starting the session is what the effect is for: init clears the old one's
+    // lines before it asks the server
+    init(); // eslint-disable-line react-hooks/set-state-in-effect
     return () => {
       if (sessionRef.current) {
         destroyTerminalSession(sessionRef.current).catch(() => {});
