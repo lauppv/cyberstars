@@ -47,3 +47,17 @@ export async function resetDB() {
     data: { name: 'Sentinel', email: 'sentinel@test.local', password: 'x', role: 'ADMIN' },
   });
 }
+
+// A lesson the curriculum doesn't have yet, so the server takes its
+// completion and saved code, as for a course still being written
+export async function addLesson(courseKey: string, slug: string, title: string) {
+  await prisma.lesson.upsert({
+    where: { courseKey_slug: { courseKey, slug } },
+    create: { courseKey, slug, title, sortOrder: 1 },
+    update: {},
+  });
+}
+
+export async function removeLesson(courseKey: string, slug: string) {
+  await prisma.lesson.deleteMany({ where: { courseKey, slug } });
+}
