@@ -8,15 +8,21 @@ test files. **git clean** deletes them.
 
 It deletes for good, with no way back, not even with Git. That is why it refuses to run
 without a flag. First, look with `-n`, a "dry run": it only lists what it would delete,
-like a rehearsal before the real show.
+like a rehearsal before the real show. Try it in the playground: its practice
+repository has a log, a scratch file and a `cache` folder lying around, and a new
+colour in `colours.css`:
+
+```playground
+leftovers
+```
 
 ```bash
 git clean -n
 ```
 
 ```text
-Would remove debug.log
-Would remove tmp.txt
+Would remove scratch.txt
+Would remove server.log
 ```
 
 Folders Git doesn't track need `-d` too. When the list looks right, `-f` ("force")
@@ -26,6 +32,15 @@ really deletes:
 git clean -nd
 git clean -fd
 ```
+
+```text
+Removing cache/
+Removing scratch.txt
+Removing server.log
+```
+
+After it, `git status` in the playground lists only `colours.css`: the change to a
+tracked file stays.
 
 | Flag | Does                                                    |
 | ---- | ------------------------------------------------------- |

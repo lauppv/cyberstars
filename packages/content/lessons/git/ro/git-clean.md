@@ -8,15 +8,21 @@ tale, ca rezultatul unui build, loguri și fișiere de test. **git clean** le ș
 
 Le șterge definitiv, fără cale de întoarcere, nici măcar cu Git. De aceea refuză să
 ruleze fără o opțiune. Întâi uită-te cu `-n`, o „repetiție” (dry run): doar arată ce ar
-șterge, ca o repetiție înainte de spectacol.
+șterge, ca o repetiție înainte de spectacol. Încearcă în locul de joacă: repo-ul lui de exerciții
+are un log, un fișier de ciornă și un folder `cache` aruncate prin el, plus o culoare
+nouă în `colours.css`:
+
+```playground
+leftovers
+```
 
 ```bash
 git clean -n
 ```
 
 ```text
-Would remove debug.log
-Would remove tmp.txt
+Would remove scratch.txt
+Would remove server.log
 ```
 
 Folderele pe care Git nu le urmărește au nevoie și de `-d`. Când lista arată bine, `-f`
@@ -26,6 +32,15 @@ Folderele pe care Git nu le urmărește au nevoie și de `-d`. Când lista arat�
 git clean -nd
 git clean -fd
 ```
+
+```text
+Removing cache/
+Removing scratch.txt
+Removing server.log
+```
+
+După el, `git status` în locul de joacă arată doar `colours.css`: schimbarea dintr-un
+fișier urmărit rămâne.
 
 | Opțiune | Ce face                                                               |
 | ------- | --------------------------------------------------------------------- |
