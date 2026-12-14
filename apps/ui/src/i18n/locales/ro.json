@@ -1450,6 +1450,36 @@
       "es": "Spania"
     }
   },
+  "embeddedBlocks": {
+    "wiringTitle": "Legăturile",
+    "board": "Arduino Uno",
+    "wire": {
+      "out": "Pinul {{pin}} → {{label}} ({{part}})",
+      "in": "Pinul {{pin}} ← {{label}} ({{part}})",
+      "both": "Pinul {{pin}} ↔ {{label}} ({{part}})"
+    },
+    "parts": {
+      "computer": "Calculator (USB)",
+      "wheelCounterLeft": "Contor roată stânga",
+      "wheelCounterRight": "Contor roată dreapta",
+      "motorLeft": "Motor stânga",
+      "motorRight": "Motor dreapta",
+      "bumper": "Bară de protecție",
+      "distanceSensor": "Senzor de distanță",
+      "button": "Buton",
+      "led": "LED",
+      "lightSensor": "Senzor de lumină",
+      "temperatureSensor": "Senzor de temperatură",
+      "battery": "Baterie",
+      "lineSensor": "Senzor de linie",
+      "gyro": "Giroscop"
+    },
+    "signalTitle": "Semnale în timp",
+    "previous": "Înapoi",
+    "next": "Înainte",
+    "step": "{{at}} / {{of}}",
+    "foundInTitle": "Unde se folosește"
+  },
   "gitRepo": {
     "title": "Repository",
     "show": "Arată repository-ul",

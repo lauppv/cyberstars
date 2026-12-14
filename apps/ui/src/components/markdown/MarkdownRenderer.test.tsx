@@ -117,6 +117,17 @@ describe('MarkdownRenderer', () => {
     ]);
   });
 
+  it('renders an embedded lesson’s wiring, loaded on demand', async () => {
+    render(<MarkdownRenderer content={'```wiring\n9 -> TRIG\n10 <- ECHO\n```'} />);
+    expect(await screen.findByText('The wiring')).toBeInTheDocument();
+    expect(screen.getByText('Distance sensor')).toBeInTheDocument();
+  });
+
+  it('leaves wiring it cannot read as a plain block', () => {
+    const { container } = render(<MarkdownRenderer content={'```wiring\n11 -> OUT\n```'} />);
+    expect(container.querySelector('code.language-wiring')).toHaveTextContent('11 -> OUT');
+  });
+
   it('renders a ```css preview fence as a preview cell, loaded on demand', async () => {
     const fence = '<style>\n  /* show */\n  p { color: red; }\n  /* /show */\n</style>\n<p>Hi</p>';
     render(<MarkdownRenderer content={'```css preview\n' + fence + '\n```'} />);

@@ -1398,6 +1398,36 @@
       "es": "Spain"
     }
   },
+  "embeddedBlocks": {
+    "wiringTitle": "The wiring",
+    "board": "Arduino Uno",
+    "wire": {
+      "out": "Pin {{pin}} → {{label}} ({{part}})",
+      "in": "Pin {{pin}} ← {{label}} ({{part}})",
+      "both": "Pin {{pin}} ↔ {{label}} ({{part}})"
+    },
+    "parts": {
+      "computer": "Computer (USB)",
+      "wheelCounterLeft": "Left wheel counter",
+      "wheelCounterRight": "Right wheel counter",
+      "motorLeft": "Left motor",
+      "motorRight": "Right motor",
+      "bumper": "Bumper",
+      "distanceSensor": "Distance sensor",
+      "button": "Button",
+      "led": "LED",
+      "lightSensor": "Light sensor",
+      "temperatureSensor": "Temperature sensor",
+      "battery": "Battery",
+      "lineSensor": "Line sensor",
+      "gyro": "Gyroscope"
+    },
+    "signalTitle": "Signals over time",
+    "previous": "Previous",
+    "next": "Next",
+    "step": "{{at}} / {{of}}",
+    "foundInTitle": "Where you find this"
+  },
   "gitRepo": {
     "title": "Repository",
     "show": "Show the repository",
