@@ -165,6 +165,11 @@ const RO: Record<string, string> = {
   'Invalid submission id': 'Încercare invalidă',
   'Submission not found': 'Încercarea nu există',
   'Solution not found': 'Soluția nu există',
+  // Embedded: a sketch's build
+  'The sketch did not build': 'Sketch-ul nu s-a compilat',
+  'A file the sketch includes does not compile': 'Un fișier inclus de sketch nu se compilează',
+  'The file included here does not compile': 'Fișierul inclus aici nu se compilează',
+  'The build failed, please try again': 'Compilarea n-a mers, încearcă din nou',
   // Laniakea
   'Planet not found': 'Planeta nu există',
   'Laniakea is still locked': 'Laniakea e încă închisă',
@@ -239,6 +244,27 @@ const RO_SHAPES: [RegExp, (...parts: string[]) => string][] = [
     /^This animated picture is too long\. Pick one with at most (\d+) frames\.$/,
     (n) => `Poza animată e prea lungă. Alege una cu cel mult ${n} cadre.`,
   ],
+  [
+    /^The program is (\d+) bytes, and the chip holds (\d+)$/,
+    (n, max) => `Programul are ${n} octeți, iar cipul are loc pentru ${max}`,
+  ],
+  [
+    /^The program is too big for the chip, which holds (\d+) bytes of program$/,
+    (max) => `Programul e prea mare pentru cip, care are loc pentru ${max} octeți de program`,
+  ],
+  [
+    /^The variables take (\d+) bytes of memory, and the chip has (\d+)$/,
+    (n, max) => `Variabilele ocupă ${n} octeți de memorie, iar cipul are ${max}`,
+  ],
+  [
+    /^The variables take more memory than the chip has \((\d+) bytes\)$/,
+    (max) => `Variabilele ocupă mai multă memorie decât are cipul (${max} octeți)`,
+  ],
+  [
+    /^The sketch needs a (\w+)\(\) function$/,
+    (name) => `Sketch-ul are nevoie de o funcție ${name}()`,
+  ],
+  [/^(\S+) is used but never defined$/, (name) => `${name} e folosit, dar nu e definit nicăieri`],
 ];
 
 // A spent limit names its refill time as an ISO date; any page shows it as a
