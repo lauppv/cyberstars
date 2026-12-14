@@ -304,7 +304,12 @@ function CourseCard({
       badge={badge?.text ?? t('common.xpTotal', { xp: c.totalXp })}
       badgeTone={badge?.tone}
       description={c.desc}
-      count={{ n: c.lessonCount, noun: t('courses.lessons', { count: c.lessonCount }) }}
+      // A course registered before its lessons are written shows no count
+      count={
+        c.lessonCount > 0
+          ? { n: c.lessonCount, noun: t('courses.lessons', { count: c.lessonCount }) }
+          : undefined
+      }
       progress={
         c.progress > 0
           ? { pct: c.progress, label: t('courses.percentComplete', { pct: c.progress }) }
