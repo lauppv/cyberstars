@@ -385,6 +385,8 @@ export function LessonPage() {
     clearOutput();
     liveRunner.clear();
     setTimeout(() => {
+      // Another lesson may have no rover: a phone left on it goes to the code
+      setActiveTab((tab) => (tab === 'rover' ? 'workspace' : tab));
       setShowToast(false);
       setSolution(null);
       setOptimisticCompleted(null);
