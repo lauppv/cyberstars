@@ -1,6 +1,11 @@
 import fs from 'fs';
 import path from 'path';
-import { WEB_COURSE_KEYS, codeLanguageOf, isMultiLanguage } from '@cyberstars/shared/constants';
+import {
+  EMBEDDED_COURSE_KEYS,
+  WEB_COURSE_KEYS,
+  codeLanguageOf,
+  isMultiLanguage,
+} from '@cyberstars/shared/constants';
 import { contentDir } from './paths.js';
 import { dockerExec, dockerConverse, killLeftovers } from '@cyberstars-framework/sandbox/docker';
 import { sandbox } from './sandbox.js';
@@ -14,6 +19,7 @@ import { getReference, putReference, referenceKey } from './reference-cache.js';
 import { readHarness, studentHarness, studentLines, wrapCode, type Harness } from './harness.js';
 import { findProject } from '@cyberstars/shared/projects';
 import { projectLang } from '@cyberstars/shared/projects-ro';
+import { runEmbeddedLessonTests } from './embedded-tests.js';
 import { runWebLessonTests } from './web-tests.js';
 import { PROJECTS_DIR } from '@cyberstars/content/paths';
 import type {
@@ -388,6 +394,18 @@ export async function runLessonTests(
   // A web lesson's site is graded in a browser (web-tests.ts)
   if (WEB_COURSE_KEYS.includes(courseKey)) {
     return runWebLessonTests(ownerKey, courseKey, lessonSlug, userCode, lang, guestIp, waitKey);
+  }
+  // An embedded lesson's sketch is graded on what it did in the simulation (embedded-tests.ts)
+  if ((EMBEDDED_COURSE_KEYS as readonly string[]).includes(courseKey)) {
+    return runEmbeddedLessonTests(
+      ownerKey,
+      courseKey,
+      lessonSlug,
+      userCode,
+      lang,
+      guestIp,
+      waitKey,
+    );
   }
   const spec = loadTestsSpec(courseKey, lessonSlug, lang, language);
   if (!spec) throw new AppError(404, 'This lesson has no tests');
