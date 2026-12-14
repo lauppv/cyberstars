@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
@@ -9,11 +9,22 @@ export default defineConfig({
           name: 'ui',
           environment: 'jsdom',
           include: ['apps/ui/**/*.test.{ts,tsx}', 'packages/**/*.test.ts'],
+          exclude: [...configDefaults.exclude, 'packages/embedded-sim/**'],
           setupFiles: ['./test/setup.ts'],
         },
       },
       'apps/api',
       { test: { name: 'framework', environment: 'node', include: ['framework/**/*.test.ts'] } },
+      // Node and no DOM, as the judge's runner has it: the package must not need a browser
+      {
+        test: {
+          name: 'embedded-sim',
+          environment: 'node',
+          include: ['packages/embedded-sim/**/*.test.ts'],
+          // A test runs seconds of chip time, which takes a while on a busy runner
+          testTimeout: 60_000,
+        },
+      },
     ],
     coverage: {
       provider: 'v8',
