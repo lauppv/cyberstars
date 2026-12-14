@@ -74,7 +74,7 @@ arată acum, cu fiecare parte încercuită:
     { "part": "message", "text": "Mesajul commit-ului: ce a făcut commit-ul. Diego a adăugat un subsol (footer)." },
     { "part": "head", "text": "`HEAD →` arată unde ești **tu** acum: pe cel mai nou commit al lui `main`." },
     { "part": "branch", "text": "`main` e numele liniei de istoric pe care lucrează echipa. Stă mereu pe cel mai nou commit al acelei linii. Mai târziu o să-ți faci propriile linii." },
-    { "part": "changed", "text": "**Modificate** și **În staging** arată munca ce nu e încă într-un commit. Azi amândouă spun Nimic, pentru că nimeni n-a schimbat vreun fișier de la ultimul commit. Le umpli în lecțiile următoare." },
+    { "part": "work", "text": "**Modificate** și **În staging** arată munca ce nu e încă într-un commit. Azi amândouă spun Nimic, pentru că nimeni n-a schimbat vreun fișier de la ultimul commit. Le umpli în lecțiile următoare." },
     { "part": "stashes", "text": "**Stash-uri** numără munca pe care o pui deoparte pentru mai târziu. Rămâne 0 multă vreme: afli despre el spre finalul cursului." }
   ]
 }

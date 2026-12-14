@@ -84,8 +84,8 @@ export function RepoPanel({
 }
 
 // The panel's parts carry `data-mark`, which a lesson's drawn panel
-// (```panel, PanelPicture) circles: title, graph, id, message, head, branch,
-// changed, staged and stashes
+// (```panel, PanelPicture) frames: title, graph, id, message, head, branch,
+// changed, staged and stashes (`work` frames changed and staged together)
 export function RepoBody({ repo }: { repo: GitRepoView }) {
   const { t } = useTranslation();
   if (repo.kind === 'none') return <Note>{t('gitRepo.none')}</Note>;

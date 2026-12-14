@@ -74,7 +74,7 @@ is, as it looks right now, with each part circled:
     { "part": "message", "text": "The commit's message: what the commit did. Diego added a footer." },
     { "part": "head", "text": "`HEAD →` shows where **you** are right now: on the newest commit of `main`." },
     { "part": "branch", "text": "`main` is the name of the line of history the team works on. It always sits on the newest commit of that line. Later you'll make lines of your own." },
-    { "part": "changed", "text": "**Changed** and **Staged** list work that is not in a commit yet. Today both say Nothing, because nobody changed a file since the last commit. You'll fill them in the next lessons." },
+    { "part": "work", "text": "**Changed** and **Staged** list work that is not in a commit yet. Today both say Nothing, because nobody changed a file since the last commit. You'll fill them in the next lessons." },
     { "part": "stashes", "text": "**Stashes** counts work you put aside for later. It stays at 0 for a long time: you'll learn about it near the end of the course." }
   ]
 }

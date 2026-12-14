@@ -32,6 +32,9 @@ interface Frame {
 
 const FRAME_ROOM = 4;
 
+// A part framed with others: the frame goes round all of them
+const SPANS: Record<string, string[]> = { work: ['changed', 'staged'] };
+
 export function PanelPicture({ panel }: { panel: Panel }) {
   const { t } = useTranslation();
   const boxRef = useRef<HTMLDivElement>(null);
@@ -46,15 +49,19 @@ export function PanelPicture({ panel }: { panel: Panel }) {
       setSize({ width: at.width, height: at.height });
       setFrames(
         panel.marks.map(({ part }) => {
-          const el = box.querySelector(`[data-mark="${part}"]`);
-          if (!el) return null;
-          const r = el.getBoundingClientRect();
-          if (r.width === 0 && r.height === 0) return null;
+          const rects = (SPANS[part] ?? [part])
+            .map((name) => box.querySelector(`[data-mark="${name}"]`)?.getBoundingClientRect())
+            .filter((r): r is DOMRect => !!r && (r.width > 0 || r.height > 0));
+          if (!rects.length) return null;
+          const left = Math.min(...rects.map((r) => r.left));
+          const top = Math.min(...rects.map((r) => r.top));
+          const right = Math.max(...rects.map((r) => r.right));
+          const bottom = Math.max(...rects.map((r) => r.bottom));
           return {
-            x: r.left - at.left - FRAME_ROOM,
-            y: r.top - at.top - FRAME_ROOM,
-            width: r.width + 2 * FRAME_ROOM,
-            height: r.height + 2 * FRAME_ROOM,
+            x: left - at.left - FRAME_ROOM,
+            y: top - at.top - FRAME_ROOM,
+            width: right - left + 2 * FRAME_ROOM,
+            height: bottom - top + 2 * FRAME_ROOM,
           };
         }),
       );

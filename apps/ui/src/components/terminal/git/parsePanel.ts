@@ -24,6 +24,8 @@ const PANEL_PARTS = [
   'branch',
   'changed',
   'staged',
+  // Changed and Staged in one frame, for words about both
+  'work',
   'stashes',
 ] as const;
 type PanelPart = (typeof PANEL_PARTS)[number];
