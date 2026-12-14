@@ -34,7 +34,7 @@ const PATH_STEP = 0.02;
  * student stopped it; failed: it didn't compile (`errors`); error: the build
  * couldn't be asked for, or the hex couldn't be read (`message`)
  */
-export type RunStatus =
+type RunStatus =
   | 'idle'
   | 'building'
   | 'running'
