@@ -77,7 +77,11 @@ describe('the simulation worker', () => {
     const last = frames().at(-1)!;
     expect(last.pressed).toBe(true);
     expect(last.levels[12]).toBe(0);
-    expect(frames().map((f) => f.serial).join('')).toContain('1');
+    expect(
+      frames()
+        .map((f) => f.serial)
+        .join(''),
+    ).toContain('1');
   });
 
   it('says so when the hex is not one', () => {

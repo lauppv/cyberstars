@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { describe, it, expect, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
 import type { Frame } from '@cyberstars/embedded-sim/live';
 import { PIN } from '@cyberstars/embedded-sim/wiring';
 import { LiveBoard } from './LiveBoard';
@@ -101,5 +101,66 @@ describe('LiveBoard', () => {
   it('says so when nothing is wired', () => {
     render(<LiveBoard devices={[]} frame={null} />);
     expect(screen.getByText('Nothing is wired to the board in this lesson.')).toBeInTheDocument();
+  });
+
+  it('says a pin floats instead of a level', () => {
+    const floating = frame({});
+    floating.floating[PIN.BUTTON] = true;
+    const { container } = render(<LiveBoard devices={['button']} frame={floating} />);
+    expect(container.querySelector('[data-reading]')).toHaveTextContent('floats');
+  });
+
+  it('presses the button while the mouse or a key holds it, and shows it pressed', () => {
+    const onPress = vi.fn();
+    const { rerender } = render(
+      <LiveBoard devices={['button']} frame={frame({})} onPress={onPress} />,
+    );
+    const button = screen.getByRole('button', { name: 'Press the button' });
+    expect(button).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.pointerDown(button, { button: 0, pointerId: 1 });
+    fireEvent.pointerUp(button, { pointerId: 1 });
+    fireEvent.keyDown(button, { key: ' ' });
+    fireEvent.keyDown(button, { key: ' ', repeat: true });
+    fireEvent.keyUp(button, { key: ' ' });
+    expect(onPress.mock.calls.map(([down]) => down)).toEqual([true, false, true, false]);
+    rerender(
+      <LiveBoard
+        devices={['button']}
+        frame={{ ...frame({ [PIN.BUTTON]: { level: 0 } }), pressed: true }}
+        onPress={onPress}
+      />,
+    );
+    expect(button).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('leaves the button off while no run goes', () => {
+    render(<LiveBoard devices={['button']} frame={null} />);
+    expect(screen.getByRole('button', { name: 'Press the button' })).toBeDisabled();
+  });
+
+  it('says what the bumper, the distance sensor and the analog sensors read', () => {
+    const now = {
+      ...frame({}),
+      analog: { light: 3, battery: 4.1 },
+      ping: { seconds: 0.9, from: { x: 0, z: 0.47 }, hit: { x: 0, z: 1.6 }, distance: 1.13 },
+      rover: { ...frame({}).rover, bumping: true },
+    };
+    const { container, rerender } = render(
+      <LiveBoard devices={['bumper', 'distanceSensor', 'lightSensor', 'battery']} frame={now} />,
+    );
+    expect(container.querySelector('[data-bumper]')).toHaveTextContent('Touching a rock');
+    expect(container.querySelector('[data-distance]')).toHaveTextContent('113 cm away');
+    expect(container.querySelector('[data-analog="light"]')).toHaveTextContent('3.00 V · 614');
+    expect(container.querySelector('[data-analog="battery"]')).toHaveTextContent('4.10 V · 839');
+    rerender(
+      <LiveBoard
+        devices={['bumper', 'distanceSensor']}
+        frame={{ ...now, ping: { ...now.ping, hit: null, distance: null }, rover: frame({}).rover }}
+      />,
+    );
+    expect(container.querySelector('[data-bumper]')).toHaveTextContent('Free');
+    expect(container.querySelector('[data-distance]')).toHaveTextContent('Nothing within 4 m');
+    rerender(<LiveBoard devices={['distanceSensor']} frame={null} />);
+    expect(container.querySelector('[data-distance]')).toHaveTextContent('No ping yet');
   });
 });

@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { Frame } from '@cyberstars/embedded-sim/live';
 import { parseScenario } from '@cyberstars/embedded-sim/scenario';
-import { LiveRunner, type RunWorker } from './liveRun';
+import { LiveRunner, type RunWorker, type ToWorker } from './liveRun';
 import { RoverPanel } from './RoverPanel';
 
 function frame(change: Partial<Frame> = {}): Frame {
@@ -34,13 +34,15 @@ function frame(change: Partial<Frame> = {}): Frame {
 
 function setup() {
   let worker: RunWorker | null = null;
+  const sent: ToWorker[] = [];
   const runner = new LiveRunner({
     build: async () => ({ hex: ':00' }),
-    createWorker: () => (worker = { postMessage: () => {}, onmessage: null, terminate: () => {} }),
+    createWorker: () =>
+      (worker = { postMessage: (m) => sent.push(m), onmessage: null, terminate: () => {} }),
   });
   const send = (f: Frame) =>
     act(() => worker!.onmessage!({ data: { type: 'frame', frame: f } } as MessageEvent));
-  return { runner, send };
+  return { runner, send, sent };
 }
 
 describe('RoverPanel', () => {
@@ -112,5 +114,20 @@ describe('RoverPanel', () => {
 
     act(() => runner.stop());
     expect(screen.getByText('Stopped at 2.0 s')).toBeInTheDocument();
+  });
+
+  it('lets the board’s button be pressed only while the run goes', async () => {
+    const { runner, sent } = setup();
+    render(
+      <RoverPanel runner={runner} scenario={parseScenario({ seconds: 5, devices: ['button'] })} />,
+    );
+    const button = screen.getByRole('button', { name: 'Press the button' });
+    expect(button).toBeDisabled();
+    await act(() => runner.run('x', parseScenario({ seconds: 5, devices: ['button'] })));
+    expect(button).toBeEnabled();
+    fireEvent.keyDown(button, { key: 'Enter' });
+    expect(sent.at(-1)).toEqual({ type: 'press', down: true });
+    act(() => runner.stop());
+    expect(button).toBeDisabled();
   });
 });

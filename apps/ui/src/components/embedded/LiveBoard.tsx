@@ -1,8 +1,9 @@
 import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
+import { adcValue } from '@cyberstars/embedded-sim/analog';
 import type { Frame } from '@cyberstars/embedded-sim/live';
-import type { Device } from '@cyberstars/embedded-sim/scenario';
+import type { Device, Sensor } from '@cyberstars/embedded-sim/scenario';
 import { PIN } from '@cyberstars/embedded-sim/wiring';
 import { byPart, type WiringLine } from './parseWiring';
 import { wiresOf } from './deviceWires';
@@ -12,8 +13,11 @@ import { BOARD, PART_COLOR } from './look';
 // lesson's world wires, each with a wire to its part, drawn as the lesson's
 // ```wiring pictures are, in the same colours. A pin that is high lights up
 // with its wire, a pin under PWM shows its duty, the LED glows as brightly as
-// its pin is high, and a motor says its speed and way. Before a run, or with
-// no frame yet, every pin is low.
+// its pin is high, and a motor says its speed and way. The button can be
+// pressed with the mouse or the keyboard while the run goes, the bumper says
+// whether it touches a rock, the distance sensor its last reading, and an
+// analog sensor its voltage and the number analogRead gives for it. A pin
+// that floats says so. Before a run, or with no frame yet, every pin is low.
 
 const ROW = 36;
 const GAP = 8;
@@ -25,19 +29,29 @@ const PWM_HIGH = 0.98;
 interface PinsNow {
   level: (pin: number) => 0 | 1;
   duty: (pin: number) => number;
+  floats: (pin: number) => boolean;
 }
 
 function pinsOf(frame: Frame | null): PinsNow {
   return {
     level: (pin) => frame?.levels[pin] ?? 0,
     duty: (pin) => frame?.duty[pin] ?? 0,
+    floats: (pin) => frame?.floating[pin] ?? false,
   };
 }
 
+/** The analog sensor a part is */
+const SENSOR_OF: Partial<Record<WiringLine['part'], Sensor>> = {
+  lightSensor: 'light',
+  temperatureSensor: 'temperature',
+  battery: 'battery',
+};
+
 const isPwm = (duty: number) => duty > PWM_LOW && duty < PWM_HIGH;
 
-/** A pin's reading in a few characters: HIGH, LOW, or its duty under PWM */
-function reading(pins: PinsNow, pin: number): string {
+/** A pin's reading in a few characters: HIGH, LOW, its duty under PWM, or that it floats */
+function reading(pins: PinsNow, pin: number, t: TFunction): string {
+  if (pins.floats(pin)) return t('embeddedRun.floating');
   const duty = pins.duty(pin);
   if (isPwm(duty)) return `${Math.round(duty * 100)}%`;
   return pins.level(pin) === 1 ? 'HIGH' : 'LOW';
@@ -58,16 +72,108 @@ function motorState(pins: PinsNow, dir: number, speed: number, t: TFunction): st
   });
 }
 
+/** The button on the board: held down while the mouse or a key holds it, as long as the run goes */
+function PushButton({
+  pressed,
+  color,
+  onPress,
+}: {
+  pressed: boolean;
+  color: string;
+  onPress?: (down: boolean) => void;
+}) {
+  const { t } = useTranslation();
+  const up = () => onPress?.(false);
+  return (
+    <button
+      type="button"
+      data-push-button
+      aria-label={t('embeddedRun.pressButton')}
+      title={t('embeddedRun.pressButton')}
+      aria-pressed={pressed}
+      disabled={!onPress}
+      className="ml-auto mr-2 w-6 h-6 shrink-0 rounded-full grid place-items-center touch-none select-none disabled:opacity-50 disabled:cursor-default cursor-pointer"
+      style={{ border: `1.5px solid ${color}`, background: 'var(--surface2)' }}
+      onPointerDown={(event) => {
+        if (event.button !== 0) return;
+        event.currentTarget.setPointerCapture?.(event.pointerId);
+        onPress?.(true);
+      }}
+      onPointerUp={up}
+      onPointerCancel={up}
+      onLostPointerCapture={up}
+      onKeyDown={(event) => {
+        if ((event.key === ' ' || event.key === 'Enter') && !event.repeat) {
+          event.preventDefault();
+          onPress?.(true);
+        }
+      }}
+      onKeyUp={(event) => {
+        if (event.key === ' ' || event.key === 'Enter') up();
+      }}
+      onBlur={up}
+    >
+      <span
+        aria-hidden
+        className="block rounded-full transition-transform"
+        style={{
+          width: 14,
+          height: 14,
+          background: color,
+          transform: pressed ? 'scale(0.75)' : 'none',
+          opacity: pressed ? 1 : 0.7,
+        }}
+      />
+    </button>
+  );
+}
+
 function PartState({
   part,
   pins,
   color,
+  frame,
+  onPress,
 }: {
   part: WiringLine['part'];
   pins: PinsNow;
   color: string;
+  frame: Frame | null;
+  onPress?: (down: boolean) => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const note = (text: string, data: Record<string, string> = {}) => (
+    <span className="text-[11px] text-[var(--text2)] whitespace-nowrap tabular-nums" {...data}>
+      {text}
+    </span>
+  );
+  if (part === 'button') {
+    return <PushButton pressed={frame?.pressed ?? false} color={color} onPress={onPress} />;
+  }
+  if (part === 'bumper') {
+    const touching = frame?.rover.bumping ?? false;
+    return note(t(touching ? 'embeddedRun.bumperTouching' : 'embeddedRun.bumperFree'), {
+      'data-bumper': touching ? 'touching' : 'free',
+    });
+  }
+  if (part === 'distanceSensor') {
+    const ping = frame?.ping;
+    const text = !ping
+      ? t('embeddedRun.distanceQuiet')
+      : ping.distance === null
+        ? t('embeddedRun.distanceNothing')
+        : t('embeddedRun.distanceCm', { cm: Math.round(ping.distance * 100) });
+    return note(text, { 'data-distance': '' });
+  }
+  const sensor = SENSOR_OF[part];
+  if (sensor) {
+    const volts = frame?.analog[sensor] ?? 0;
+    const shown = new Intl.NumberFormat(i18n.language, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(volts);
+    return note(`${shown} V · ${adcValue(volts)}`, { 'data-analog': sensor });
+  }
   if (part === 'led') {
     const glow = strength(pins, PIN.LED);
     return (
@@ -96,7 +202,16 @@ function PartState({
   return null;
 }
 
-export function LiveBoard({ devices, frame }: { devices: readonly Device[]; frame: Frame | null }) {
+export function LiveBoard({
+  devices,
+  frame,
+  onPress,
+}: {
+  devices: readonly Device[];
+  frame: Frame | null;
+  /** Presses the button or lets it go; left out while no run goes, which leaves the button off */
+  onPress?: (down: boolean) => void;
+}) {
   const { t } = useTranslation();
   const pins = pinsOf(frame);
   const groups = byPart(wiresOf(devices));
@@ -179,7 +294,7 @@ export function LiveBoard({ devices, frame }: { devices: readonly Device[]; fram
                           data-reading
                           className="absolute inset-x-0 -top-0.5 text-center font-mono text-[10px] leading-none text-[var(--text2)]"
                         >
-                          {reading(pins, wire.pin)}
+                          {reading(pins, wire.pin, t)}
                         </span>
                       </div>
                     </Fragment>
@@ -209,7 +324,13 @@ export function LiveBoard({ devices, frame }: { devices: readonly Device[]; fram
                   </div>
                   <span className="flex flex-col justify-center min-w-0 flex-1 leading-tight text-[var(--text)]">
                     <span className="truncate">{t(`embeddedBlocks.parts.${group.part}`)}</span>
-                    <PartState part={group.part} pins={pins} color={color} />
+                    <PartState
+                      part={group.part}
+                      pins={pins}
+                      color={color}
+                      frame={frame}
+                      onPress={onPress}
+                    />
                   </span>
                 </div>
               </Fragment>
