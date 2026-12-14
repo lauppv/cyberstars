@@ -24,6 +24,10 @@ export function parseHex(hex: string): Uint16Array {
     const address = (record[1] << 8) | record[2];
     const type = record[3];
     const data = record.subarray(4, 4 + length);
+    if (type > 0x05) throw new Error(`Hex line ${index + 1}: unknown record type`);
+    if ((type === 0x02 || type === 0x04) && length !== 2) {
+      throw new Error(`Hex line ${index + 1}: an address record without its 2 bytes`);
+    }
     if (type === 0x00) {
       if (base + address + length > FLASH_BYTES)
         throw new Error(`Hex line ${index + 1}: past the flash`);

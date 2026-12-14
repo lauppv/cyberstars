@@ -33,6 +33,9 @@ describe('parseHex', () => {
     expect(() => parseHex([record(4, 0, [0x00, 0x01]), record(0, 0, [1]), END].join('\n'))).toThrow(
       'past the flash',
     );
+    expect(() => parseHex([':00000004FC', END].join('\n'))).toThrow('without its 2 bytes');
+    expect(() => parseHex([record(2, 0, [0x01]), END].join('\n'))).toThrow('without its 2 bytes');
+    expect(() => parseHex([record(6, 0, []), END].join('\n'))).toThrow('unknown record type');
   });
 
   it('ignores a start address record', () => {
