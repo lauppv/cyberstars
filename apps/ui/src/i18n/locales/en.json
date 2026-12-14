@@ -1398,6 +1398,35 @@
       "es": "Spain"
     }
   },
+  "embeddedRun": {
+    "board": "The board",
+    "nothingWired": "Nothing is wired to the board in this lesson.",
+    "pin": "Pin",
+    "motorStopped": "Stopped",
+    "motorForward": "Forward {{speed}}%",
+    "motorBackward": "Backward {{speed}}%",
+    "serial": "Serial monitor",
+    "serialCut": "Only the newest lines are kept",
+    "serialEmpty": "What your sketch prints with Serial shows up here.",
+    "buildFailed": "Your sketch didn't compile",
+    "errorLine": "Line {{line}}: ",
+    "map": "The rover",
+    "mapLabel": "The rover seen from above, at x {{x}} m, z {{z}} m",
+    "crashed": "It hit a rock",
+    "status": {
+      "idle": "Press Run to start the board.",
+      "building": "Compiling your sketch…",
+      "running": "{{time}} s of {{total}} s",
+      "paused": "Paused while the tab is in the background",
+      "done": "The run is over: {{total}} s went by.",
+      "stopped": "Stopped at {{time}} s",
+      "failed": "The sketch didn't compile, so nothing runs.",
+      "error": "The run didn't start."
+    },
+    "slow": "Slow motion: this device can't keep up with real time",
+    "tabRover": "Rover",
+    "worldFailed": "This lesson's world didn't load, so Run can't start yet."
+  },
   "embeddedBlocks": {
     "wiringTitle": "The wiring",
     "board": "Arduino Uno",
@@ -1571,6 +1600,7 @@
     "failed": "Failed",
     "timeout": "Your program took too long (10 s limit)",
     "webTimeout": "Your page didn't respond in time: a loop that never ends, perhaps?",
+    "embeddedTimeout": "The judge ran out of time on this test before the run was through. Press Run Tests again in a moment.",
     "runtimeError": "Your program crashed",
     "input": "Input",
     "expected": "Expected output",

@@ -82,6 +82,11 @@ export class Simulation {
   private readonly highs: { left: number[]; right: number[] } = { left: [0], right: [0] };
   private steps = 0;
   private lastPoint = '';
+  /**
+   * Hears every character the sketch prints, past the report's cap too: the
+   * page's serial monitor shows the newest, where the report keeps the first
+   */
+  onSerial: ((char: string) => void) | null = null;
 
   constructor(
     program: string | Uint16Array,
@@ -92,8 +97,10 @@ export class Simulation {
     this.end = Math.round(scenario.seconds * CLOCK_HZ);
     const { cpu, usart } = this.board;
     usart.onByteTransmit = (byte) => {
-      if (this.serial.length < SERIAL_MAX) this.serial += String.fromCharCode(byte);
+      const char = String.fromCharCode(byte);
+      if (this.serial.length < SERIAL_MAX) this.serial += char;
       else this.serialTruncated = true;
+      this.onSerial?.(char);
     };
     const worldStep = () => {
       this.stepWorld();

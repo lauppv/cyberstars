@@ -1,0 +1,162 @@
+import fs from 'fs';
+import path from 'path';
+import type { Page } from '@playwright/test';
+import { test, expect } from '../fixtures/test.js';
+import { addLesson, removeLesson } from '../helpers/db.js';
+
+// An Embedded Programming lesson's workspace (#753), with the real build in
+// cyberstars-embedded-sandbox: Run builds the sketch on the server and plays
+// it on the page's emulated board, Stop halts it, a compile error marks its
+// line, and Run Tests completes the lesson. The course has no lessons yet
+// (#760), so the test gives it one: in the curriculum and the lesson's files
+// the page reads, its row the server checks a completion against, and its
+// tests on disk, which the judge reads on every run.
+
+const COURSE = 'embedded';
+const SLUG = 'e2e-blink';
+const DIR = path.join(import.meta.dirname, '../../packages/content/lessons/embedded');
+const TESTS = path.join(DIR, `${SLUG}-tests.json`);
+
+const STARTER = 'void setup() {\n}\n\nvoid loop() {\n}\n';
+const BLINK = [
+  'void setup() {',
+  '  Serial.begin(9600);',
+  '  Serial.println("LED ready");',
+  '  pinMode(13, OUTPUT);',
+  '}',
+  '',
+  'void loop() {',
+  '  digitalWrite(13, HIGH);',
+  '  delay(300);',
+  '  digitalWrite(13, LOW);',
+  '  delay(300);',
+  '}',
+].join('\n');
+const SPEC = {
+  cases: [
+    {
+      name: 'The LED blinks',
+      visible: true,
+      scenario: { seconds: 3, devices: ['led'] },
+      checks: [
+        { kind: 'blink', pin: 13, period: 0.6, high: 0.3, label: 'The LED blinks every 0.6 s' },
+      ],
+    },
+  ],
+};
+
+let madeDir = false;
+test.beforeAll(() => {
+  madeDir = !fs.existsSync(DIR);
+  fs.mkdirSync(DIR, { recursive: true });
+  fs.writeFileSync(TESTS, JSON.stringify(SPEC));
+});
+test.afterAll(async () => {
+  fs.rmSync(TESTS, { force: true });
+  if (madeDir) fs.rmdirSync(DIR);
+  await removeLesson(COURSE, SLUG);
+});
+
+// The lesson in the curriculum and its files, as gen:content would publish them
+async function giveTheCourseALesson(page: Page) {
+  await addLesson(COURSE, SLUG, 'Blink');
+  await page.route('**/curriculum.json', async (route) => {
+    const res = await route.fetch();
+    const courses = (await res.json()) as { key: string; lessons: unknown[] }[];
+    for (const course of courses) {
+      if (course.key === COURSE) {
+        course.lessons = [{ slug: SLUG, title: 'Blink', sortOrder: 1, hasTests: true }];
+      }
+    }
+    await route.fulfill({ response: res, json: courses });
+  });
+  const files: Record<string, { body: string; contentType: string }> = {
+    [`${SLUG}.md`]: {
+      body: '# Blink\n\nMake the LED on pin 13 blink.\n',
+      contentType: 'text/markdown',
+    },
+    [`${SLUG}-code.md`]: { body: STARTER, contentType: 'text/markdown' },
+    [`${SLUG}-setup.json`]: {
+      body: JSON.stringify({ seconds: 20, devices: ['led'] }),
+      contentType: 'application/json',
+    },
+  };
+  await page.route(`**/lessons/${COURSE}/**`, (route) => {
+    const file = files[path.basename(new URL(route.request().url()).pathname)];
+    return file ? route.fulfill({ status: 200, ...file }) : route.fulfill({ status: 404 });
+  });
+}
+
+async function writeCode(page: Page, code: string) {
+  const editor = page.locator('[data-testid="editor"] .cm-content');
+  // The lesson's code is in before anything is typed over it
+  await expect(editor).toContainText('void loop()', { timeout: 10_000 });
+  await editor.click();
+  await page.keyboard.press('ControlOrMeta+a');
+  await page.keyboard.press('Delete');
+  await page.keyboard.insertText(code);
+  await expect(editor).toContainText(code.split('\n')[1].trim());
+}
+
+test('Run builds a blink sketch and the board shows pin 13 blink; Stop halts it, Run again starts clean', async ({
+  authedPage: page,
+}) => {
+  await giveTheCourseALesson(page);
+  await page.goto(`/lesson/${COURSE}/${SLUG}`);
+  await expect(page.getByTestId('lesson')).toContainText('Make the LED on pin 13 blink.');
+  const board = page.locator('[data-live-board]');
+  await expect(board.locator('[data-pin]')).toHaveCount(1);
+  const pin13 = board.locator('[data-pin="13"]');
+  await expect(pin13).toHaveAttribute('data-level', '0');
+
+  await writeCode(page, BLINK);
+  await page.getByRole('button', { name: /Run$/ }).click();
+  // The LED goes on and off as the sketch says
+  await expect(pin13).toHaveAttribute('data-level', '1', { timeout: 30_000 });
+  await expect(pin13).toHaveAttribute('data-level', '0', { timeout: 5_000 });
+  await expect(pin13).toHaveAttribute('data-level', '1', { timeout: 5_000 });
+  await expect(page.locator('[data-serial]')).toHaveText('LED ready\n');
+  await expect(page.locator('[data-run-status]')).toHaveAttribute('data-run-status', 'running');
+
+  await page.getByRole('button', { name: /Stop/ }).click();
+  await expect(page.locator('[data-run-status]')).toHaveAttribute('data-run-status', 'stopped');
+  const stoppedAt = await page.locator('[data-run-status]').textContent();
+  await page.waitForTimeout(1000);
+  await expect(page.locator('[data-run-status]')).toHaveText(stoppedAt!);
+
+  // Run again: from the start, pins low and the monitor empty until it prints
+  await page.getByRole('button', { name: /Run$/ }).click();
+  await expect(page.locator('[data-run-status]')).toContainText(/^0\.\d s of 20\.0 s/, {
+    timeout: 30_000,
+  });
+  await expect(page.locator('[data-serial]')).toHaveText('LED ready\n');
+});
+
+test('a compile error marks its line, and Run Tests completes the lesson on a pass', async ({
+  authedPage: page,
+}) => {
+  await giveTheCourseALesson(page);
+  await page.goto(`/lesson/${COURSE}/${SLUG}`);
+  await expect(page.locator('[data-live-board]')).toBeVisible({ timeout: 10_000 });
+
+  await writeCode(page, BLINK.replace('pinMode(13, OUTPUT);', 'pinMode(13 OUTPUT);'));
+  await page.getByRole('button', { name: /Run$/ }).click();
+  await expect(
+    page.getByRole('alert').filter({ hasText: "Your sketch didn't compile" }),
+  ).toContainText('Line 4:', { timeout: 30_000 });
+  await expect(page.locator('[data-testid="editor"] .cm-lintRange-error')).toHaveText(
+    'pinMode(13 OUTPUT);',
+  );
+
+  await writeCode(page, BLINK);
+  await page.getByRole('button', { name: 'Run Tests' }).click();
+  await expect(page.getByRole('heading', { name: 'Accepted' })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByTestId('lesson')).toContainText('Completed');
+
+  // The passing code was saved, and comes back after a reload
+  await page.reload();
+  await expect(page.locator('[data-testid="editor"] .cm-content')).toContainText(
+    'digitalWrite(13, HIGH);',
+    { timeout: 10_000 },
+  );
+});

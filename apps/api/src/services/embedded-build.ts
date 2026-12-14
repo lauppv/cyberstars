@@ -7,6 +7,7 @@ import { inLine } from './run-waits.js';
 import { withContainer } from './lesson-tests.service.js';
 import { EMBEDDED_LANGUAGE } from '../runtimes/registry.js';
 import { startCodeRun } from './ws-run.js';
+import type { BuildError, BuildResult } from '@cyberstars/shared/embeddedBuild';
 
 // Builds a student's sketch for the Embedded Programming course (#750): the
 // owner's container in the embedded sandbox compiles it with avr-gcc against
@@ -28,15 +29,6 @@ const WRITE_TIMEOUT_MS = 10_000;
 
 // Room for the messages of a sketch with many mistakes, and no more
 const MAX_ERRORS = 20;
-
-export interface BuildError {
-  // Where in the student's own text, when the compiler said
-  line?: number;
-  column?: number;
-  message: string;
-}
-
-export type BuildResult = { hex: string } | { errors: BuildError[] };
 
 // The function a declarator names, past the `*`s of a returned pointer
 function functionDeclarator(declarator: Node): Node | null {

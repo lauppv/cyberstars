@@ -1,0 +1,211 @@
+import type { BuildError, BuildResult } from '@cyberstars/shared/embeddedBuild';
+import type { Frame } from '@cyberstars/embedded-sim/live';
+import type { Scenario } from '@cyberstars/embedded-sim/scenario';
+
+// An embedded lesson's Run as the page holds it (#753): the sketch built on
+// the server, then played frame by frame in a worker (simulation.worker.ts),
+// and what the board, the map and the serial monitor show, kept in a store
+// they each read, so a frame redraws them and not the page around them.
+
+export type ToWorker =
+  | { type: 'start'; hex: string; scenario: Scenario }
+  | { type: 'pause' }
+  | { type: 'resume' };
+
+export type FromWorker = { type: 'frame'; frame: Frame } | { type: 'error'; message: string };
+
+/** What a worker must do for the run: enough of a Worker to fake in a test */
+export interface RunWorker {
+  postMessage(message: ToWorker): void;
+  onmessage: ((event: MessageEvent<FromWorker>) => void) | null;
+  terminate(): void;
+}
+
+/** Characters of serial output the monitor keeps: the newest, so a sketch printing forever doesn't freeze the page */
+export const SERIAL_KEEP = 16 * 1024;
+/** Points of the rover's path the map keeps, the newest */
+export const PATH_KEEP = 3000;
+/** A new point of the path once the rover moved this far, in metres */
+const PATH_STEP = 0.02;
+
+/**
+ * idle: nothing run yet; building: the server compiles it; running; paused:
+ * the tab is in the background; done: the world's time is up; stopped: the
+ * student stopped it; failed: it didn't compile (`errors`); error: the build
+ * couldn't be asked for, or the hex couldn't be read (`message`)
+ */
+type RunStatus =
+  | 'idle'
+  | 'building'
+  | 'running'
+  | 'paused'
+  | 'done'
+  | 'stopped'
+  | 'failed'
+  | 'error';
+
+export interface LiveState {
+  status: RunStatus;
+  /** The run's last frame; null before one comes, so the board shows every pin low */
+  frame: Frame | null;
+  serial: string;
+  /** The monitor dropped the oldest of what was printed */
+  serialCut: boolean;
+  path: { x: number; z: number }[];
+  errors: BuildError[];
+  message: string | null;
+}
+
+const EMPTY: LiveState = {
+  status: 'idle',
+  frame: null,
+  serial: '',
+  serialCut: false,
+  path: [],
+  errors: [],
+  message: null,
+};
+
+export class LiveRunner {
+  private state: LiveState = EMPTY;
+  private readonly listeners = new Set<() => void>();
+  private worker: RunWorker | null = null;
+  /** Bumped by every Run and Stop, so an answer for an older run is dropped */
+  private generation = 0;
+  private hidden = false;
+  /** What the last Run was asked to play, for a Try again */
+  private last: { code: string; scenario: Scenario } | null = null;
+
+  constructor(
+    private readonly deps: {
+      build: (code: string) => Promise<BuildResult>;
+      createWorker: () => RunWorker;
+    },
+  ) {}
+
+  subscribe = (listener: () => void): (() => void) => {
+    this.listeners.add(listener);
+    return () => this.listeners.delete(listener);
+  };
+
+  getState = (): LiveState => this.state;
+
+  /** Builds the sketch and plays it from the start in `scenario`, whatever ran before */
+  async run(code: string, scenario: Scenario): Promise<void> {
+    this.last = { code, scenario };
+    const generation = ++this.generation;
+    this.endWorker();
+    this.set({ ...EMPTY, status: 'building' });
+    let result: BuildResult;
+    try {
+      result = await this.deps.build(code);
+    } catch (err) {
+      if (generation === this.generation) {
+        this.set({ status: 'error', message: (err as Error).message });
+      }
+      return;
+    }
+    if (generation !== this.generation) return;
+    if ('errors' in result) {
+      this.set({ status: 'failed', errors: result.errors });
+      return;
+    }
+    const worker = this.deps.createWorker();
+    this.worker = worker;
+    worker.onmessage = ({ data }) => {
+      if (this.worker !== worker) return;
+      if (data.type === 'error') {
+        this.endWorker();
+        this.set({ status: 'error', message: data.message });
+      } else {
+        this.take(data.frame);
+      }
+    };
+    worker.postMessage({ type: 'start', hex: result.hex, scenario });
+    if (this.hidden) worker.postMessage({ type: 'pause' });
+    this.set({ status: this.hidden ? 'paused' : 'running' });
+  }
+
+  /** Runs the last sketch again, as a busy server's Try again does */
+  retry(): Promise<void> {
+    return this.last ? this.run(this.last.code, this.last.scenario) : Promise.resolve();
+  }
+
+  /** Halts the run where it is, its last frame still shown */
+  stop(): void {
+    const { status } = this.state;
+    if (status !== 'building' && status !== 'running' && status !== 'paused') return;
+    this.generation++;
+    this.endWorker();
+    this.set({ status: 'stopped' });
+  }
+
+  /** The tab went to the background or came back: a run there waits for it */
+  setHidden(hidden: boolean): void {
+    this.hidden = hidden;
+    const { status } = this.state;
+    if (!this.worker || (status !== 'running' && status !== 'paused')) return;
+    this.worker.postMessage({ type: hidden ? 'pause' : 'resume' });
+    this.set({ status: hidden ? 'paused' : 'running' });
+  }
+
+  /** Another lesson opened: the run ends and the board starts over, all pins low */
+  clear(): void {
+    this.generation++;
+    this.endWorker();
+    this.set(EMPTY);
+  }
+
+  /** The page is leaving: the run goes with it */
+  dispose(): void {
+    this.generation++;
+    this.endWorker();
+  }
+
+  private take(frame: Frame): void {
+    const { state } = this;
+    let serial = state.serial + frame.serial;
+    let serialCut = state.serialCut;
+    if (serial.length > SERIAL_KEEP) {
+      serial = serial.slice(-SERIAL_KEEP);
+      serialCut = true;
+    }
+    let path = state.path;
+    const at = path.at(-1);
+    const { x, z } = frame.rover;
+    if (!at || Math.hypot(x - at.x, z - at.z) >= PATH_STEP) {
+      path = [...path.slice(-(PATH_KEEP - 1)), { x, z }];
+    }
+    if (frame.done) this.endWorker();
+    this.set({
+      frame,
+      serial,
+      serialCut,
+      path,
+      ...(frame.done && { status: 'done' as const }),
+    });
+  }
+
+  private endWorker(): void {
+    if (!this.worker) return;
+    this.worker.onmessage = null;
+    this.worker.terminate();
+    this.worker = null;
+  }
+
+  private set(change: Partial<LiveState>): void {
+    this.state = { ...this.state, ...change };
+    for (const listener of this.listeners) listener();
+  }
+}
+
+/** What the run said, for the tutor: the compiler's errors, why it didn't start, or what it printed */
+export function runOutputOf(state: LiveState): string {
+  if (state.status === 'failed') {
+    return state.errors
+      .map((error) => (error.line ? `line ${error.line}: ${error.message}` : error.message))
+      .join('\n');
+  }
+  if (state.status === 'error') return state.message ?? '';
+  return state.serial;
+}

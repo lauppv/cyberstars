@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { parseScenario } from './scenario.js';
+import { DEVICE_PINS, DEVICES, parseScenario } from './scenario.js';
+import { WIRES } from './wiring.js';
 
 describe('parseScenario', () => {
   it('fills what a scenario leaves out', () => {
@@ -50,5 +51,17 @@ describe('parseScenario', () => {
     [{ seconds: 5, events: [{ at: 1, pin: 12, level: 2 }] }, 'events[0].level'],
   ])('refuses %j', (input, message) => {
     expect(() => parseScenario(input)).toThrow(message);
+  });
+});
+
+describe('DEVICE_PINS', () => {
+  it('wires every device to pins the rover’s wiring has, none shared', () => {
+    const pins = DEVICES.flatMap((device) => DEVICE_PINS[device]);
+    expect(pins.every((pin) => WIRES[pin] !== undefined)).toBe(true);
+    expect(new Set(pins).size).toBe(pins.length);
+    expect(DEVICE_PINS.led.map((pin) => WIRES[pin].part)).toEqual(['led']);
+    expect(new Set(DEVICE_PINS.motors.map((pin) => WIRES[pin].part))).toEqual(
+      new Set(['motorLeft', 'motorRight']),
+    );
   });
 });

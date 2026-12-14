@@ -29,6 +29,8 @@ interface SubmissionsPanelProps {
   onLoadCode: (code: string, language: CodeLanguage) => void;
   // A web lesson's attempt is a site, shown file by file
   web?: boolean;
+  // An Embedded Programming lesson's attempt (see FailedCase)
+  embedded?: boolean;
 }
 
 // The signed-in student's attempts on this lesson: a list, newest first, and
@@ -41,6 +43,7 @@ export function SubmissionsPanel({
   onRetry,
   onLoadCode,
   web = false,
+  embedded = false,
 }: SubmissionsPanelProps) {
   const { t } = useTranslation();
   const [openId, setOpenId] = useState<number | null>(null);
@@ -59,6 +62,7 @@ export function SubmissionsPanel({
         onBack={() => setOpenId(null)}
         onLoadCode={onLoadCode}
         web={web}
+        embedded={embedded}
       />
     );
   }
@@ -155,12 +159,14 @@ function SubmissionView({
   onBack,
   onLoadCode,
   web,
+  embedded,
 }: {
   id: number;
   showRuntime: boolean;
   onBack: () => void;
   onLoadCode: (code: string, language: CodeLanguage) => void;
   web: boolean;
+  embedded: boolean;
 }) {
   const { t } = useTranslation();
   const [detail, setDetail] = useState<SubmissionDetail | null>(null);
@@ -201,7 +207,11 @@ function SubmissionView({
             total={detail.total}
           />
           {detail.failedCase && (
-            <FailedCase result={detail.failedCase} comparator={detail.comparator} />
+            <FailedCase
+              result={detail.failedCase}
+              comparator={detail.comparator}
+              embedded={embedded}
+            />
           )}
           {showRuntime && <Runtime runtimeMs={detail.runtimeMs} referenceMs={detail.referenceMs} />}
           <section className="flex flex-col gap-3">

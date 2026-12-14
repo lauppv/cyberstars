@@ -56,6 +56,11 @@ import type { OpenFileState } from '../components/terminal/files/FilePanel';
 import { MarkdownRenderer } from '../components/markdown/MarkdownRenderer';
 import { TerminalRuns } from '../components/terminal/git/TerminalRuns';
 import { PreviewCourseContext } from '../components/web/previewCell';
+import { EmbeddedOutput } from '../components/embedded/EmbeddedOutput';
+import { RoverPanel } from '../components/embedded/RoverPanel';
+import { runOutputOf } from '../components/embedded/liveRun';
+import { useLessonWorld } from '../components/embedded/useLessonWorld';
+import { useLive, useLiveRunner } from '../components/embedded/useLiveRun';
 import { VisualSteps } from '../components/visual/VisualSteps';
 import { Segmented } from '../components/ui/Segmented';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner';
@@ -76,6 +81,7 @@ import { courseMeta } from '../constants/courses';
 import {
   TERMINAL_COURSE_KEYS,
   ALGO_COURSE_KEYS,
+  EMBEDDED_COURSE_KEYS,
   MAIN_COURSE_KEYS,
   WEB_COURSE_KEYS,
   TOUR_LESSON,
@@ -117,6 +123,9 @@ export function LessonPage() {
   // A web lesson's code is a site of several files (packages/shared/webFiles.ts),
   // kept as one text like any lesson's code and edited in its own IDE
   const isWeb = WEB_COURSE_KEYS.includes(category);
+  // An Embedded Programming lesson's sketch is built on the server and played
+  // on the page, on an emulated board in the lesson's world (#753)
+  const isEmbedded = (EMBEDDED_COURSE_KEYS as readonly string[]).includes(category);
   const isAlgo = (ALGO_COURSE_KEYS as readonly string[]).includes(category);
   const isMainCourse = (MAIN_COURSE_KEYS as readonly string[]).includes(category);
   const inTour =
@@ -165,6 +174,24 @@ export function LessonPage() {
     notifyGuestRun,
   );
   const terminalInTurn = terminal.inTurn;
+  const liveRunner = useLiveRunner();
+  const liveStatus = useLive(liveRunner, (s) => s.status);
+  const liveRunning =
+    liveStatus === 'building' || liveStatus === 'running' || liveStatus === 'paused';
+  const buildErrors = useLive(liveRunner, (s) => s.errors);
+  // The lines a build failed on, marked in the editor
+  const editorProblems = useMemo(
+    () =>
+      buildErrors.flatMap((error) =>
+        error.line ? [{ line: error.line, message: error.message }] : [],
+      ),
+    [buildErrors],
+  );
+  const lessonWorld = useLessonWorld(isEmbedded ? category : '', lesson);
+  // A guest's run counts once it plays, as an editor run's does when it ends
+  useEffect(() => {
+    if (liveStatus === 'running') notifyGuestRun();
+  }, [liveStatus, notifyGuestRun]);
   // The lesson a ```playground in its text asks its sandbox for
   const playgroundLesson = useMemo(
     () => (isTerminal ? { courseKey: category, lessonSlug: lesson } : null),
@@ -192,7 +219,8 @@ export function LessonPage() {
   const [userCode, setUserCode] = useState('');
   // What a web lesson's console holds, for the tutor
   const [webConsole, setWebConsole] = useState('');
-  const [activeTab, setActiveTab] = useState<'lesson' | 'workspace'>('lesson');
+  // On a phone: the lesson side, the code, or an embedded lesson's rover
+  const [activeTab, setActiveTab] = useState<'lesson' | 'workspace' | 'rover'>('lesson');
   const [leftView, setLeftView] = useState<LeftView>('lesson');
   const [showToast, setShowToast] = useState(false);
   // `tutor` when the lesson finished the whole course: the tutor cheers it.
@@ -229,6 +257,8 @@ export function LessonPage() {
   const lessonScrollRef = useRef(0);
   const bandRef = useRef<HTMLDivElement>(null);
   const workspaceRef = useRef<HTMLDivElement>(null);
+  // An embedded lesson's code and rover, side by side
+  const embeddedBandRef = useRef<HTMLDivElement>(null);
 
   const hSplit = useResizeSplit({
     axis: 'x',
@@ -268,6 +298,23 @@ export function LessonPage() {
     containerRef: workspaceRef,
     storageKey: 'cyberstars.devMode.code',
   });
+  // The code's share of an embedded lesson's code and rover
+  const codeSplit = useResizeSplit({
+    axis: 'x',
+    initial: 55,
+    min: 30,
+    max: 75,
+    containerRef: embeddedBandRef,
+  });
+  const devCodeSplit = useResizeSplit({
+    axis: 'x',
+    initial: 55,
+    min: 30,
+    max: 75,
+    containerRef: embeddedBandRef,
+    storageKey: 'cyberstars.devMode.embeddedCode',
+  });
+  const codeSplitShown = devMode ? devCodeSplit : codeSplit;
   const hSplitShown = devMode ? devHSplit : hSplit;
   const vSplitShown = devMode ? devVSplit : vSplit;
   const loadedLessonRef = useRef('');
@@ -336,7 +383,10 @@ export function LessonPage() {
     justMarkedRef.current = false;
     draftsRef.current.clear();
     clearOutput();
+    liveRunner.clear();
     setTimeout(() => {
+      // Another lesson may have no rover: a phone left on it goes to the code
+      setActiveTab((tab) => (tab === 'rover' ? 'workspace' : tab));
       setShowToast(false);
       setSolution(null);
       setOptimisticCompleted(null);
@@ -348,7 +398,7 @@ export function LessonPage() {
       setTerminalTestResult(null);
       setTerminalTestsError(null);
     }, 0);
-  }, [lesson, clearOutput]);
+  }, [lesson, clearOutput, liveRunner]);
 
   useEffect(() => {
     if (isLoggedIn && category && lesson) {
@@ -454,12 +504,19 @@ export function LessonPage() {
   const enterTutorLesson = tutor?.enterLesson;
   useEffect(() => {
     if (!enterTutorLesson) return;
+    // An embedded lesson's run prints many times a second, so it is read when the message goes
+    const embedded = (EMBEDDED_COURSE_KEYS as readonly string[]).includes(category);
     return enterTutorLesson({ courseKey: category, lessonSlug: lesson }, () => {
-      const work = tutorWork.current;
+      const work = embedded
+        ? {
+            ...tutorWork.current,
+            runOutput: runOutputOf(liveRunner.getState()).slice(-TUTOR_RUN_OUTPUT_MAX_LENGTH),
+          }
+        : tutorWork.current;
       const openFile = tutorOpenFile.current;
       return work.sessionId && openFile ? { ...work, openFile } : work;
     });
-  }, [enterTutorLesson, category, lesson]);
+  }, [enterTutorLesson, category, lesson, liveRunner]);
 
   useEffect(() => {
     if (lessonCompleted && justMarkedRef.current) {
@@ -518,10 +575,33 @@ export function LessonPage() {
   );
 
   const handleRun = useCallback(() => {
+    if (isEmbedded) {
+      const world = lessonWorld.world;
+      if (liveRunning || !world) return;
+      setTestsError(null);
+      // A phone goes from the code to the rover once the sketch plays
+      void liveRunner.run(userCode, world).then(() => {
+        const status = liveRunner.getState().status;
+        if (status === 'running' || status === 'paused') {
+          setActiveTab((tab) => (tab === 'workspace' ? 'rover' : tab));
+        }
+      });
+      return;
+    }
     if (isRunning) return;
     setTestsError(null);
     execute(userCode, editorLanguage, runLesson);
-  }, [isRunning, execute, userCode, editorLanguage, runLesson]);
+  }, [
+    isEmbedded,
+    lessonWorld.world,
+    liveRunning,
+    liveRunner,
+    isRunning,
+    execute,
+    userCode,
+    editorLanguage,
+    runLesson,
+  ]);
 
   // The language's code stays as it was, here and, for a signed-in student,
   // saved, so it is there after a reload too. A run's output and verdict were
@@ -555,7 +635,8 @@ export function LessonPage() {
   // with tests have no manual Mark Complete). Guests see the verdict but have
   // no progress to persist.
   const handleRunTests = useCallback(async () => {
-    if (isTesting || isRunning) return;
+    // An embedded build and the judge take the same sandbox
+    if (isTesting || isRunning || liveStatus === 'building') return;
     setIsTesting(true);
     setTestsError(null);
     try {
@@ -596,6 +677,7 @@ export function LessonPage() {
     isTesting,
     t,
     isRunning,
+    liveStatus,
     category,
     lesson,
     userCode,
@@ -882,7 +964,12 @@ export function LessonPage() {
       </div>
       {view === 'result' && testResults && (
         <div data-testid="result" className="flex-1 min-h-0 overflow-y-auto">
-          <ResultPanel results={testResults} showRuntime={isAlgo} next={nextAfterPass} />
+          <ResultPanel
+            results={testResults}
+            showRuntime={isAlgo}
+            next={nextAfterPass}
+            embedded={isEmbedded}
+          />
         </div>
       )}
       {view === 'submissions' && (
@@ -895,6 +982,7 @@ export function LessonPage() {
             onRetry={submissions.retry}
             onLoadCode={loadSubmissionCode}
             web={isWeb}
+            embedded={isEmbedded}
           />
         </div>
       )}
@@ -956,6 +1044,7 @@ export function LessonPage() {
           onClick={() => {
             devHSplit.reset();
             devVSplit.reset();
+            devCodeSplit.reset();
           }}
           aria-label={t('lesson.devModeReset')}
           title={t('lesson.devModeReset')}
@@ -1078,6 +1167,22 @@ export function LessonPage() {
       </button>
     </div>
   );
+  // An embedded lesson's world didn't load: Run waits for it
+  const worldAlert = isEmbedded && lessonWorld.failed && (
+    <div
+      role="alert"
+      className="shrink-0 flex items-center gap-3 px-4 py-2 border-b border-[var(--border)] bg-[var(--glass)] text-[12px] text-[var(--error)]"
+    >
+      <span className="flex-1 min-w-0">{t('embeddedRun.worldFailed')}</span>
+      <button
+        type="button"
+        onClick={lessonWorld.retry}
+        className="shrink-0 px-3 py-1 rounded-[var(--radius-sm)] border border-[var(--border)] bg-transparent text-[var(--text)] font-semibold hover:bg-[var(--surface)] transition cursor-pointer"
+      >
+        {t('lesson.savedCodeRetry')}
+      </button>
+    </div>
+  );
   const savedCodeAlert = savedCodeUnknown && (
     <div
       role="alert"
@@ -1129,11 +1234,12 @@ export function LessonPage() {
               key: 'workspace' as const,
               label: isTerminal ? t('lesson.tabTerminal') : t('lesson.tabCode'),
             },
+            ...(isEmbedded ? [{ key: 'rover' as const, label: t('embeddedRun.tabRover') }] : []),
           ]}
-          active={activeTab === 'workspace' ? 'workspace' : view}
+          active={activeTab === 'lesson' ? view : activeTab}
           onSelect={(key) => {
-            if (key === 'workspace') {
-              setActiveTab('workspace');
+            if (key === 'workspace' || key === 'rover') {
+              setActiveTab(key);
             } else {
               setActiveTab('lesson');
               setLeftView(key);
@@ -1239,87 +1345,139 @@ export function LessonPage() {
                   />
                 </div>
               ) : (
+                // An embedded lesson's code and rover share the right side; any
+                // other lesson's code has it alone, as if this box weren't there
                 <div
-                  className={`${activeTab === 'workspace' ? 'flex' : 'hidden'} @2xl:flex flex-1 min-w-0 flex-col bg-[var(--panel-bg)] overflow-hidden`}
+                  ref={embeddedBandRef}
+                  style={{ '--code': `${codeSplitShown.size}%` } as CSSProperties}
+                  // Below 1024px of page the rover goes under the code, where three
+                  // columns would leave each too narrow
+                  className={
+                    isEmbedded
+                      ? 'flex flex-col @5xl:flex-row flex-1 min-w-0 min-h-0 overflow-hidden'
+                      : 'contents'
+                  }
                 >
-                  <div className="flex items-center justify-between px-4 py-2.5 bg-[rgba(30,30,40,0.3)] border-b border-[var(--border)]">
-                    <div className="flex items-center gap-2 text-[12px] font-semibold text-[var(--text2)]">
-                      <span
-                        className="inline-block w-2 h-2 rounded-full"
-                        style={{ background: courseMeta(editorLanguage).color }}
-                      />
-                      {courseMeta(editorLanguage).langLabel}
-                    </div>
-                    {actions}
-                  </div>
-
-                  <div ref={workspaceRef} className="flex-1 min-h-0 flex flex-col">
-                    {savedCodeAlert}
-                    <div
-                      data-testid="editor"
-                      className="shrink-0 overflow-auto bg-[rgba(13,17,23,0.3)] max-h-[60%] @2xl:max-h-none @2xl:h-[var(--vsplit)]"
-                      style={{ '--vsplit': `${vSplitShown.size}%` } as CSSProperties}
-                    >
-                      <CodeEditor
-                        value={userCode}
-                        onChange={setUserCode}
-                        language={editorLanguage}
-                        fontSize="16px"
-                        onRun={handleRun}
-                      />
-                    </div>
-
-                    <ResizeHandle
-                      axis="y"
-                      className="hidden @2xl:block"
-                      onPointerDown={vSplitShown.onPointerDown}
-                      dragging={vSplitShown.dragging}
-                    />
-
-                    {/* In dev mode the output sits low, so Run and Run Tests stand
-                    one above the other beside it rather than above it */}
-                    <div
-                      className={`flex-1 min-h-0 p-3 border-t border-[var(--border)] bg-[var(--glass)] flex ${devMode ? 'flex-row gap-3' : 'flex-col'}`}
-                    >
-                      <div
-                        className={`flex gap-2 ${devMode ? 'flex-col items-stretch shrink-0 max-w-[160px]' : 'mb-3 items-center flex-wrap'}`}
-                      >
-                        <RunButton onClick={handleRun} isRunning={isRunning} onStop={stopRun} />
-                        {hasTests ? (
-                          <RunTestsButton
-                            onClick={handleRunTests}
-                            isTesting={isTesting}
-                            disabled={isRunning}
-                          />
-                        ) : (
-                          isMainCourse && (
-                            <span title={t('tests.comingSoon')} className="inline-flex">
-                              <button
-                                disabled
-                                className="px-4 py-1.5 rounded-full bg-[var(--btn-bg)] text-[var(--text)] font-semibold text-[13px] flex items-center gap-1.5 opacity-60 cursor-not-allowed"
-                              >
-                                {t('tests.run')}
-                              </button>
-                            </span>
-                          )
-                        )}
-                        {testsError && (
-                          <span className="text-[var(--error)] text-[12px] font-semibold">
-                            {testsError}
-                          </span>
-                        )}
+                  <div
+                    className={`${activeTab === 'workspace' ? 'flex' : 'hidden'} @2xl:flex ${isEmbedded ? 'w-full flex-1 min-h-0 @5xl:w-[var(--code)] @5xl:flex-none' : 'flex-1'} min-w-0 flex-col bg-[var(--panel-bg)] overflow-hidden`}
+                  >
+                    <div className="flex items-center justify-between px-4 py-2.5 bg-[rgba(30,30,40,0.3)] border-b border-[var(--border)]">
+                      <div className="flex items-center gap-2 text-[12px] font-semibold text-[var(--text2)]">
+                        <span
+                          className="inline-block w-2 h-2 rounded-full"
+                          style={{ background: courseMeta(editorLanguage).color }}
+                        />
+                        {courseMeta(editorLanguage).langLabel}
                       </div>
+                      {actions}
+                    </div>
 
-                      <div className="flex-1 min-w-0 min-h-0 flex flex-col">
-                        <CodeOutput
-                          output={output}
-                          isRunning={isRunning}
-                          onInput={sendInput}
-                          fillHeight
+                    <div ref={workspaceRef} className="flex-1 min-h-0 flex flex-col">
+                      {worldAlert}
+                      {savedCodeAlert}
+                      <div
+                        data-testid="editor"
+                        className="shrink-0 overflow-auto bg-[rgba(13,17,23,0.3)] max-h-[60%] @2xl:max-h-none @2xl:h-[var(--vsplit)]"
+                        style={{ '--vsplit': `${vSplitShown.size}%` } as CSSProperties}
+                      >
+                        <CodeEditor
+                          value={userCode}
+                          onChange={setUserCode}
+                          language={editorLanguage}
+                          fontSize="16px"
+                          onRun={handleRun}
+                          problems={isEmbedded ? editorProblems : undefined}
                         />
                       </div>
+
+                      <ResizeHandle
+                        axis="y"
+                        className="hidden @2xl:block"
+                        onPointerDown={vSplitShown.onPointerDown}
+                        dragging={vSplitShown.dragging}
+                      />
+
+                      {/* In dev mode the output sits low, so Run and Run Tests stand
+                    one above the other beside it rather than above it */}
+                      <div
+                        className={`flex-1 min-h-0 p-3 border-t border-[var(--border)] bg-[var(--glass)] flex ${devMode ? 'flex-row gap-3' : 'flex-col'}`}
+                      >
+                        <div
+                          className={`flex gap-2 ${devMode ? 'flex-col items-stretch shrink-0 max-w-[160px]' : 'mb-3 items-center flex-wrap'}`}
+                        >
+                          <RunButton
+                            onClick={handleRun}
+                            isRunning={isEmbedded ? liveRunning : isRunning}
+                            onStop={isEmbedded ? () => liveRunner.stop() : stopRun}
+                          />
+                          {hasTests ? (
+                            <RunTestsButton
+                              onClick={handleRunTests}
+                              isTesting={isTesting}
+                              disabled={isEmbedded ? liveStatus === 'building' : isRunning}
+                            />
+                          ) : (
+                            isMainCourse && (
+                              <span title={t('tests.comingSoon')} className="inline-flex">
+                                <button
+                                  disabled
+                                  className="px-4 py-1.5 rounded-full bg-[var(--btn-bg)] text-[var(--text)] font-semibold text-[13px] flex items-center gap-1.5 opacity-60 cursor-not-allowed"
+                                >
+                                  {t('tests.run')}
+                                </button>
+                              </span>
+                            )
+                          )}
+                          {testsError && (
+                            <span className="text-[var(--error)] text-[12px] font-semibold">
+                              {testsError}
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="flex-1 min-w-0 min-h-0 flex flex-col">
+                          {isEmbedded ? (
+                            <EmbeddedOutput runner={liveRunner} />
+                          ) : (
+                            <CodeOutput
+                              output={output}
+                              isRunning={isRunning}
+                              onInput={sendInput}
+                              fillHeight
+                            />
+                          )}
+                        </div>
+                      </div>
                     </div>
                   </div>
+                  {isEmbedded && (
+                    <>
+                      <ResizeHandle
+                        axis="x"
+                        className="hidden @5xl:block"
+                        onPointerDown={codeSplitShown.onPointerDown}
+                        dragging={codeSplitShown.dragging}
+                      />
+                      <div
+                        data-testid="rover"
+                        className={`${activeTab === 'rover' ? 'flex' : 'hidden'} @2xl:flex flex-1 min-w-0 min-h-0 @2xl:@max-5xl:flex-none @2xl:@max-5xl:h-[45%] @2xl:@max-5xl:border-t @2xl:@max-5xl:border-[var(--border)] flex-col bg-[var(--panel-bg)] overflow-hidden`}
+                      >
+                        {/* A phone's tab already says Rover */}
+                        <div className="hidden @2xl:flex items-center h-[53px] shrink-0 px-4 bg-[rgba(30,30,40,0.3)] border-b border-[var(--border)] text-[12px] font-semibold text-[var(--text2)]">
+                          {t('embeddedRun.tabRover')}
+                        </div>
+                        {lessonWorld.world ? (
+                          <RoverPanel runner={liveRunner} scenario={lessonWorld.world} />
+                        ) : (
+                          !lessonWorld.failed && (
+                            <div className="flex-1 flex items-center justify-center">
+                              <LoadingSpinner />
+                            </div>
+                          )
+                        )}
+                      </div>
+                    </>
+                  )}
                 </div>
               )}
             </>

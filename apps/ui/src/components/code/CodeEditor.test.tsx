@@ -16,6 +16,7 @@ describe('CodeEditor language extensions', () => {
     'c',
     'cpp',
     'algo-c',
+    'embedded',
     'java',
     'algo-java',
     'html',
@@ -66,5 +67,37 @@ describe('CodeEditor save keybinding', () => {
     content.dispatchEvent(event);
     expect(onSave).toHaveBeenCalledTimes(1);
     expect(event.defaultPrevented).toBe(true);
+  });
+});
+
+describe('CodeEditor problems', () => {
+  const code = 'void setup() {\n  pinMode(13 OUTPUT);\n}\n';
+
+  it('marks the lines it is given, and keeps them as the page renders again', () => {
+    const problems = [{ line: 2, message: "expected ')' before 'OUTPUT'" }];
+    const { container, rerender } = render(
+      <CodeEditor value={code} language="embedded" problems={problems} />,
+    );
+    const marked = () => [...container.querySelectorAll('.cm-lintRange-error')];
+    expect(
+      marked()
+        .map((el) => el.textContent)
+        .join(''),
+    ).toBe('pinMode(13 OUTPUT);');
+    rerender(<CodeEditor value={code} language="embedded" problems={problems} onRun={() => {}} />);
+    expect(marked()).toHaveLength(1);
+    rerender(<CodeEditor value={code} language="embedded" problems={[]} />);
+    expect(marked()).toHaveLength(0);
+  });
+
+  it('marks the last line for a line past the end', () => {
+    const { container } = render(
+      <CodeEditor
+        value={code.trimEnd()}
+        language="embedded"
+        problems={[{ line: 99, message: 'x' }]}
+      />,
+    );
+    expect(container.querySelector('.cm-lintRange-error')?.textContent).toBe('}');
   });
 });
