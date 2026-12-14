@@ -4,15 +4,15 @@ import type { TFunction } from 'i18next';
 import type { ActivityKind } from '@cyberstars/shared/profile';
 import { localDateStr, type DayCounts } from './heatmap-utils';
 
-// Six blue-grey steps, from an empty day to the brightest. Index 0 is a day
+// Six blue steps, from an empty day to the brightest. Index 0 is a day
 // without activity, 1–5 are increasing activity.
 const HEATMAP_COLORS = [
   'rgba(120,128,136,0.25)',
-  '#2e404b',
-  '#4b616f',
-  '#6a8496',
-  '#91acbe',
-  '#c0d4e3',
+  '#293f54',
+  '#41617e',
+  '#5e84a8',
+  '#7eadd8',
+  '#b2d5f7',
 ];
 
 // The order a day's tooltip names them in
@@ -29,7 +29,7 @@ interface HeatmapDay {
 }
 
 // Like GitHub, the steps follow the student's own busiest day in the period
-// rather than fixed counts: the brightest blue-grey is that day, whether it had
+// rather than fixed counts: the brightest blue is that day, whether it had
 // 6 lessons or 100, and every other day gets its share of it
 function countToLevel(count: number, max: number): number {
   if (count === 0) return 0;
