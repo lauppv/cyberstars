@@ -2,7 +2,14 @@ import { describe, it, expect, vi } from 'vitest';
 import type { Frame } from '@cyberstars/embedded-sim/live';
 import { parseScenario } from '@cyberstars/embedded-sim/scenario';
 import type { BuildResult } from '@cyberstars/shared/embeddedBuild';
-import { LiveRunner, PATH_KEEP, SERIAL_KEEP, type RunWorker, type ToWorker } from './liveRun';
+import {
+  LiveRunner,
+  PATH_KEEP,
+  SERIAL_KEEP,
+  runOutputOf,
+  type RunWorker,
+  type ToWorker,
+} from './liveRun';
 
 const scenario = parseScenario({ seconds: 5, devices: ['led'] });
 
@@ -173,5 +180,37 @@ describe('LiveRunner', () => {
     workers[0].onmessage?.({ data: { type: 'error', message: 'Bad hex' } } as MessageEvent);
     expect(runner.getState()).toMatchObject({ status: 'error', message: 'Bad hex' });
     expect(workers[0].terminated).toBe(true);
+  });
+});
+
+describe('LiveRunner.clear', () => {
+  it('ends the run and starts the board over for another lesson', async () => {
+    const { runner, workers } = setup();
+    await runner.run('x', scenario);
+    workers[0].send(frame({ seconds: 1, serial: 'hi' }));
+    runner.clear();
+    expect(workers[0].terminated).toBe(true);
+    expect(runner.getState()).toMatchObject({ status: 'idle', frame: null, serial: '' });
+  });
+});
+
+describe('runOutputOf', () => {
+  it('gives the tutor what the run said', async () => {
+    const { runner, workers } = setup();
+    await runner.run('x', scenario);
+    workers[0].send(frame({ serial: 'LED on\n' }));
+    expect(runOutputOf(runner.getState())).toBe('LED on\n');
+
+    const failed = setup(async () => ({
+      errors: [{ line: 3, message: "expected ';'" }, { message: 'no loop()' }],
+    }));
+    await failed.runner.run('x', scenario);
+    expect(runOutputOf(failed.runner.getState())).toBe("line 3: expected ';'\nno loop()");
+
+    const refused = setup(async () => {
+      throw new Error('Too many runs');
+    });
+    await refused.runner.run('x', scenario);
+    expect(runOutputOf(refused.runner.getState())).toBe('Too many runs');
   });
 });

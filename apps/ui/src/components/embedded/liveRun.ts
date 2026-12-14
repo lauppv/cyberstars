@@ -149,6 +149,13 @@ export class LiveRunner {
     this.set({ status: hidden ? 'paused' : 'running' });
   }
 
+  /** Another lesson opened: the run ends and the board starts over, all pins low */
+  clear(): void {
+    this.generation++;
+    this.endWorker();
+    this.set(EMPTY);
+  }
+
   /** The page is leaving: the run goes with it */
   dispose(): void {
     this.generation++;
@@ -190,4 +197,15 @@ export class LiveRunner {
     this.state = { ...this.state, ...change };
     for (const listener of this.listeners) listener();
   }
+}
+
+/** What the run said, for the tutor: the compiler's errors, why it didn't start, or what it printed */
+export function runOutputOf(state: LiveState): string {
+  if (state.status === 'failed') {
+    return state.errors
+      .map((error) => (error.line ? `line ${error.line}: ${error.message}` : error.message))
+      .join('\n');
+  }
+  if (state.status === 'error') return state.message ?? '';
+  return state.serial;
 }
