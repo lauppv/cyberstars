@@ -55,9 +55,9 @@ export function WiringPicture({ wires }: { wires: WiringLine[] }) {
       <div
         aria-hidden
         data-wiring
-        className="grid text-[13px]"
+        className="grid text-[13px] max-w-[560px]"
         style={{
-          gridTemplateColumns: '76px minmax(32px, 1fr) minmax(0, 1.6fr)',
+          gridTemplateColumns: '92px minmax(32px, 1fr) minmax(0, 1.6fr)',
           gridTemplateRows: rows.join(' '),
         }}
       >
