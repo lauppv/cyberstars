@@ -6,7 +6,7 @@ import { describe, it, expect } from 'vitest';
 import type { PinEntry } from './pin-trace.js';
 import { MAX_SPEED, TRACK } from './rover.js';
 import { parseScenario } from './scenario.js';
-import { SERIAL_MAX, Simulation, simulate, type Report } from './simulation.js';
+import { SERIAL_MAX, SERIAL_TAIL, Simulation, simulate, type Report } from './simulation.js';
 import { CLOCK_HZ, PIN } from './wiring.js';
 
 const sketch = (name: string) =>
@@ -199,6 +199,9 @@ describe('Simulation', () => {
     expect(report.serialTruncated).toBe(true);
     expect(heard.length).toBeGreaterThan(SERIAL_MAX);
     expect(heard.startsWith(report.serial)).toBe(true);
+    // The tail is the newest, not the report's first
+    expect(report.serialTail).toHaveLength(SERIAL_TAIL);
+    expect(heard.endsWith(report.serialTail)).toBe(true);
   });
 
   it('sleeps until the timer wakes it, keeping time', () => {

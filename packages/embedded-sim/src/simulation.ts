@@ -28,6 +28,8 @@ export const PIN_ENTRIES_MAX = 2000;
 export const WORLD_ENTRIES_MAX = 2000;
 /** Characters of serial output a report keeps */
 export const SERIAL_MAX = 8 * 1024;
+/** Characters of the newest serial output a report keeps besides, past the cap too */
+export const SERIAL_TAIL = 256;
 /** What a report of the longest run may weigh as JSON, at most */
 export const REPORT_MAX_BYTES = 256 * 1024;
 
@@ -60,6 +62,8 @@ export interface Report {
   pinsTruncated: boolean;
   serial: string;
   serialTruncated: boolean;
+  /** The last SERIAL_TAIL characters printed, for a check that reads the newest value */
+  serialTail: string;
   rover: {
     /** A point every 100 ms it moved in, the last one where it stands when the report is taken */
     path: PathPoint[];
@@ -95,6 +99,7 @@ export class Simulation {
   private readonly worldBudget = { left: WORLD_ENTRIES_MAX, truncated: false };
   private serial = '';
   private serialTruncated = false;
+  private serialTail = '';
   private readonly path: PathPoint[] = [];
   private readonly events: WorldEvent[] = [];
   /** The motors' speed pins' high cycles at each of the last world steps */
@@ -128,6 +133,9 @@ export class Simulation {
       const char = String.fromCharCode(byte);
       if (this.serial.length < SERIAL_MAX) this.serial += char;
       else this.serialTruncated = true;
+      this.serialTail += char;
+      if (this.serialTail.length > 2 * SERIAL_TAIL)
+        this.serialTail = this.serialTail.slice(-SERIAL_TAIL);
       this.onSerial?.(char);
     };
     const worldStep = () => {
@@ -229,6 +237,7 @@ export class Simulation {
       pinsTruncated: this.budget.truncated || this.worldBudget.truncated,
       serial: this.serial,
       serialTruncated: this.serialTruncated,
+      serialTail: this.serialTail.slice(-SERIAL_TAIL),
       rover: {
         path,
         distance: round(rover.distance, 3),

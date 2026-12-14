@@ -271,7 +271,8 @@ export function missOf(check: EmbeddedCheck, report: Report, lang: Lang): Miss |
     case 'number': {
       const target = check.value ?? report.rover.distance * (check.perMetre ?? 1);
       const expected = w.printed(number(target, lang), number(check.within, lang));
-      const found = lastNumber(report.serial);
+      // The tail, so a sketch printing past the report's cap is read at its end
+      const found = lastNumber(report.serialTail);
       if (found === null) return { expected, found: w.noNumber };
       if (Math.abs(found - target) <= check.within) return null;
       return { expected, found: number(found, lang) };

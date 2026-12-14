@@ -262,6 +262,16 @@ describe('the number check', { timeout: 60_000 }, () => {
     expect(miss(check)).toEqual({ expected: 'a number within 2 of 839', found: 'no number' });
   });
 
+  it('reads the newest number of a sketch that printed past the report’s cap', () => {
+    const report: Report = {
+      ...drive,
+      serial: '12\r\n'.repeat(100),
+      serialTruncated: true,
+      serialTail: '838\r\n839\r\n',
+    };
+    expect(miss({ kind: 'number', value: 839, within: 2, label }, report)).toBeNull();
+  });
+
   it('compares a distance the sketch counted with the one the rover drove', () => {
     // count-isr: the two wheels' pulses after 3 s at full speed, 20 a turn of a 0.13 m wheel
     const counted = run('count-isr', { seconds: 4.2, devices: ['motors', 'wheelCounters'] });
