@@ -21,7 +21,8 @@ import type {
 } from '@cyberstars/shared/embeddedTests';
 import type { RunTestsResponse, TestCaseResult } from '@cyberstars/shared/tests';
 import { EMBEDDED_LANGUAGE } from '../runtimes/registry.js';
-import { compileIn, prepareSketch, type BuildError } from './embedded-build.js';
+import type { BuildError } from '@cyberstars/shared/embeddedBuild';
+import { compileIn, prepareSketch } from './embedded-build.js';
 import { embeddedRunnerSource } from './embedded-runner.js';
 import { acquireJudgeSlot } from './judge-queue.js';
 import { compareOutputs } from './lesson-tests.service.js';
