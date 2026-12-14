@@ -11,3 +11,13 @@ export function seededRandom(seed: number): () => number {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+
+/**
+ * A sequence of its own for one part of the run (a floating pin, a sensor's
+ * noise): what one part draws doesn't shift what another gets
+ */
+export function seededStream(seed: number, stream: string): () => number {
+  let hash = seed | 0;
+  for (let i = 0; i < stream.length; i++) hash = Math.imul(hash ^ stream.charCodeAt(i), 0x5bd1e995);
+  return seededRandom(hash ^ (hash >>> 13));
+}

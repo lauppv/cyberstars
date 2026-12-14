@@ -86,6 +86,8 @@ describe('Simulation', () => {
       parseScenario({
         seconds: 0.4,
         events: [
+          // Driven from the start, so it never floats
+          { at: 0, pin: PIN.BUTTON, level: 0 },
           { at: 0.1, pin: PIN.BUTTON, level: 1 },
           { at: 0.3, pin: PIN.BUTTON, level: 0 },
         ],
@@ -126,6 +128,42 @@ describe('Simulation', () => {
     expect(led.map((e) => e.level)).toEqual([1, 0]);
     expect(seconds(led[0].at)).toBeLessThan(0.01);
     expect(seconds(led[1].at) - 0.1).toBeLessThan(50e-6);
+  });
+
+  it('reads noise on an input nothing drives and no pull-up holds, the same for the same seed', () => {
+    const ledOf = (seed: number) =>
+      pinEntries(simulate(sketch('mirror'), parseScenario({ seconds: 0.3, seed })), PIN.LED);
+    const led = ledOf(1);
+    // About one change every 1.5 ms, held by the pin a random time up to 3 ms
+    expect(led.length).toBeGreaterThan(100);
+    expect(led.length).toBeLessThan(400);
+    expect(ledOf(1)).toEqual(led);
+    expect(ledOf(2)).not.toEqual(led);
+    // The pin's own trace shows no level on it
+    const report = simulate(sketch('mirror'), parseScenario({ seconds: 0.3 }));
+    expect(pinEntries(report, PIN.BUTTON)).toEqual([]);
+  });
+
+  it('floats again when the world lets go, unless the pull-up holds it', () => {
+    const run = (name: string) => {
+      const simulation = new Simulation(sketch(name), parseScenario({ seconds: 0.4 }));
+      simulation.runFor(0.05);
+      simulation.board.drive(PIN.BUTTON, 0);
+      simulation.runFor(0.1);
+      simulation.board.release(PIN.BUTTON);
+      const changesBefore = simulation.report().pins.find((p) => p.pin === PIN.LED)!.entries.length;
+      simulation.runFor(0.1);
+      const changesAfter = simulation.report().pins.find((p) => p.pin === PIN.LED)!.entries.length;
+      return { simulation, changesBefore, changesAfter };
+    };
+    const floating = run('mirror');
+    expect(floating.simulation.board.floats(PIN.BUTTON)).toBe(true);
+    expect(floating.changesAfter - floating.changesBefore).toBeGreaterThan(20);
+    const held = run('pullup');
+    expect(held.simulation.board.floats(PIN.BUTTON)).toBe(false);
+    expect(held.simulation.board.level(PIN.BUTTON)).toBe(1);
+    expect(held.simulation.board.level(PIN.LED)).toBe(1);
+    expect(held.changesAfter - held.changesBefore).toBe(1);
   });
 
   it('tells a listener every character printed, past the cap the report keeps', () => {

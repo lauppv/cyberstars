@@ -7,6 +7,7 @@
 import { Board } from './board.js';
 import { parseHex } from './hex.js';
 import type { PinEntry } from './pin-trace.js';
+import { seededStream } from './random.js';
 import { Rover, placeRocks } from './rover.js';
 import type { Scenario } from './scenario.js';
 import { CLOCK_HZ, PIN, PIN_COUNT } from './wiring.js';
@@ -99,6 +100,7 @@ export class Simulation {
       typeof program === 'string' ? parseHex(program) : program,
       this.budget,
       this.worldBudget,
+      seededStream(scenario.seed, 'floating'),
     );
     this.rover = new Rover(scenario.start, placeRocks(scenario));
     this.end = Math.round(scenario.seconds * CLOCK_HZ);

@@ -5,7 +5,12 @@ import { PIN } from './wiring.js';
 const board = (program: number[] = []) => {
   const words = new Uint16Array(0x4000);
   words.set(program);
-  return new Board(words, { left: 100, truncated: false });
+  return new Board(
+    words,
+    { left: 100, truncated: false },
+    { left: 100, truncated: false },
+    Math.random,
+  );
 };
 
 describe('Board', () => {
@@ -39,9 +44,10 @@ describe('Board', () => {
     const chip = { left: 100, truncated: false };
     const world = { left: 10, truncated: false };
     const words = new Uint16Array(0x4000);
-    const b = new Board(words, chip, world);
+    const b = new Board(words, chip, world, Math.random);
     // A part that keeps answering, faster than a stretch can fold
-    for (let i = 0; i < 40; i++) b.drive(PIN.DISTANCE_ECHO, (i % 2) as 0 | 1, i * 1000 + i * i * 37);
+    for (let i = 0; i < 40; i++)
+      b.drive(PIN.DISTANCE_ECHO, (i % 2) as 0 | 1, i * 1000 + i * i * 37);
     expect(world).toEqual({ left: 0, truncated: true });
     expect(chip).toEqual({ left: 100, truncated: false });
     expect(b.pins[PIN.DISTANCE_ECHO].truncated).toBe(true);

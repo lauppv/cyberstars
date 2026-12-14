@@ -185,6 +185,8 @@ describe('the checks on a pin', { timeout: 60_000 }, () => {
     const mirror = run('mirror', {
       seconds: 2,
       events: [
+        // Driven from the start, so it never floats
+        { at: 0, pin: 12, level: 0 },
         { at: 0.5, pin: 12, level: 1 },
         { at: 0.8, pin: 12, level: 0 },
       ],

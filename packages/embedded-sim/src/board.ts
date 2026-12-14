@@ -46,6 +46,8 @@ const SLEEP = 0x9588;
 const SMCR = 0x53;
 /** The ATmega328P's SRAM, 2 KB, so the data space ends at RAMEND 0x8FF as on the chip */
 export const SRAM_BYTES = 0x800;
+/** A floating pin holds what it picked up for a random time up to this many cycles (3 ms) */
+const FLOAT_HOLD_MAX = CLOCK_HZ * 0.003;
 
 /** The next clock event the CPU has queued; avr8js keeps it private */
 interface ClockEvents {
@@ -68,6 +70,8 @@ export class Board {
   private readonly driven = new Int8Array(PIN_COUNT).fill(-1);
   /** Between a SLEEP and the interrupt that ends it */
   private asleep = false;
+  /** The cycle each floating pin picks up a new level at */
+  private readonly floatUntil = new Float64Array(PIN_COUNT);
 
   /**
    * `budget` is for the pins the chip drives, `worldBudget` for the pins a
@@ -75,7 +79,13 @@ export class Board {
    * all run long spends only its own, so it can't leave the LED or the
    * motors' pins unrecorded
    */
-  constructor(program: Uint16Array, budget: EntryBudget, worldBudget: EntryBudget = budget) {
+  constructor(
+    program: Uint16Array,
+    budget: EntryBudget,
+    worldBudget: EntryBudget,
+    /** What a floating pin reads comes from it: the run's seeded random, so a run is the same everywhere */
+    private readonly random: () => number,
+  ) {
     const cpu = new CPU(program, SRAM_BYTES);
     this.cpu = cpu;
     this.ports = {
@@ -96,12 +106,32 @@ export class Board {
     );
     for (const port of ['B', 'C', 'D'] as const) {
       this.ports[port].addListener(() => this.readPort(port));
+      const address = this.ports[port].portConfig.PIN;
+      cpu.readHooks[address] = () => {
+        this.pickUpNoise(port);
+        return cpu.data[address];
+      };
     }
   }
 
   /** The pin's level: what the chip drives on an output, what the world drives on an input */
   level(pin: number): 0 | 1 {
     return this.pins[pin].level;
+  }
+
+  /**
+   * An input nothing drives and no pull-up holds: it reads whatever it picks
+   * up, high or low by chance. Its trace stays low, since no level is on it.
+   */
+  floats(pin: number): boolean {
+    const { port, bit } = pinPort(pin);
+    const mask = 1 << bit;
+    const { DDR, PORT } = this.ports[port].portConfig;
+    return (
+      this.driven[pin] < 0 &&
+      (this.cpu.data[DDR] & mask) === 0 &&
+      (this.cpu.data[PORT] & mask) === 0
+    );
   }
 
   /** Whether the program made the pin an output */
@@ -118,6 +148,18 @@ export class Board {
   drive(pin: number, level: 0 | 1, cycle = this.cpu.cycles): void {
     const { port, bit } = pinPort(pin);
     this.driven[pin] = level;
+    this.ports[port].setPin(bit, level === 1);
+    if (!this.isOutput(pin)) this.pins[pin].set(level, cycle);
+  }
+
+  /**
+   * The world lets go of the pin, as a switch that opens: it reads its
+   * pull-up if the program set one, and floats if not
+   */
+  release(pin: number, cycle = this.cpu.cycles): void {
+    const { port, bit } = pinPort(pin);
+    this.driven[pin] = -1;
+    const level = this.floats(pin) ? 0 : 1;
     this.ports[port].setPin(bit, level === 1);
     if (!this.isOutput(pin)) this.pins[pin].set(level, cycle);
   }
@@ -152,6 +194,18 @@ export class Board {
     return !this.cpu.interruptsEnabled && this.cpu.nextInterrupt >= 0;
   }
 
+  /** Before the chip reads a port: each floating pin's level, picked up anew once its time is up */
+  private pickUpNoise(port: Port): void {
+    const io = this.ports[port];
+    const now = this.cpu.cycles;
+    for (let bit = 0; bit < 8; bit++) {
+      const pin = portPin(port, bit);
+      if (pin === null || !this.floats(pin) || now < this.floatUntil[pin]) continue;
+      this.floatUntil[pin] = now + 1 + Math.floor(this.random() * FLOAT_HOLD_MAX);
+      io.setPin(bit, this.random() < 0.5);
+    }
+  }
+
   /** A port's pins after the chip wrote it */
   private readPort(port: Port): void {
     const io = this.ports[port];
@@ -166,9 +220,12 @@ export class Board {
         level = io.pinState(bit) === PinState.High ? 1 : 0;
       } else if (this.driven[pin] >= 0) {
         level = this.driven[pin] as 0 | 1;
+      } else if (io.pinState(bit) === PinState.InputPullUp) {
+        level = 1;
+        io.setPin(bit, true);
       } else {
-        level = io.pinState(bit) === PinState.InputPullUp ? 1 : 0;
-        io.setPin(bit, level === 1);
+        // Floating: the chip reads what it picks up (pickUpNoise), the trace shows no level
+        level = 0;
       }
       this.pins[pin].set(level, this.cpu.cycles);
     }
