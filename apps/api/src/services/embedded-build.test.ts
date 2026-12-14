@@ -124,6 +124,36 @@ describe('parseBuildErrors', () => {
     expect(JSON.stringify(errors)).not.toMatch(/root|passwd/);
   });
 
+  it("puts a header's error on the sketch line that used its macro or template", () => {
+    // What avr-gcc 5.4 says for `Serial.print(F(name))` with `name` a char*
+    const header = '/usr/share/arduino/hardware/arduino/avr/cores/arduino/WString.h';
+    const stderr = [
+      'In file included from /usr/share/arduino/hardware/arduino/avr/cores/arduino/Arduino.h:28:0,',
+      '                 from sketch.cpp:1:',
+      "sketch.ino: In function 'void setup()':",
+      `${header}:38:74: error: initializer fails to determine size of '__c'`,
+      "sketch.ino:5:16: note: in expansion of macro 'F'",
+      `${header}:38:74: error: array must be initialized with a brace-enclosed initializer`,
+      "sketch.ino:5:16: note: in expansion of macro 'F'",
+      'sketch.ino:3:28:   required from here',
+    ].join('\n');
+    expect(parseBuildErrors(stderr)).toEqual([
+      { line: 5, column: 16, message: 'This line does not compile' },
+    ]);
+  });
+
+  it("forgets an earlier include's line when a new chain starts", () => {
+    const stderr = [
+      'In file included from sketch.ino:1:0:',
+      "/usr/share/arduino/EEPROM.h:130:31: note:   initializing argument 2 of 'get'",
+      'In file included from sketch.cpp:1:0:',
+      '/usr/share/arduino/Arduino.h:92:22: error: something inside',
+    ].join('\n');
+    expect(parseBuildErrors(stderr)).toEqual([
+      { message: 'A file the sketch includes does not compile' },
+    ]);
+  });
+
   it('goes back to the sketch line an include came through', () => {
     const stderr = [
       'In file included from /usr/share/arduino/x.h:2:0,',

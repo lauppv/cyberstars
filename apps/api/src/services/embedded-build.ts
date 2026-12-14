@@ -103,6 +103,9 @@ const COMPILER_ERROR = /^(.+?):(\d+):(\d+): (?:fatal )?error: (.*)$/;
 // "In file included from sketch.ino:3:0:" ahead of the errors in that file,
 // "                 from sketch.ino:3:" when it came through other files
 const INCLUDED_FROM = /^(?:In file included from|\s+from) (.+?):(\d+)/;
+// The sketch's line behind an error gcc places in a header: where the sketch
+// used the header's macro, or its template
+const USED_AT = /^sketch\.ino:(\d+):(\d+):\s+(?:note:\s+)?(?:in expansion of macro|required from)/;
 // The linker's "...: undefined reference to `name'"
 const UNDEFINED = /undefined reference to `([^']+)'/;
 // The linker's word for a program past the chip's flash or memory
@@ -144,28 +147,54 @@ export function parseBuildErrors(stderr: string): BuildError[] {
   const size = /^SIZE (\d+) (\d+)$/m.exec(stderr);
   if (size) return sizeMessage(Number(size[1]), Number(size[2]));
 
-  // The sketch's line an included file's error goes back to
+  // The sketch's line the current file's include chain goes back to
   let includedAt: number | null = null;
+  // An error in a file the sketch included: a header of the core complaining
+  // about how the sketch used it, or some other file. It waits for the notes
+  // under it, which may name the sketch's line that used the header
+  let inHeader = false;
+  const endHeaderError = () => {
+    if (!inHeader) return;
+    inHeader = false;
+    add(
+      includedAt === null
+        ? { message: 'A file the sketch includes does not compile' }
+        : { line: includedAt, message: 'The file included here does not compile' },
+    );
+  };
+
   for (const line of stderr.split('\n')) {
     const included = INCLUDED_FROM.exec(line);
     if (included) {
+      // A new chain is a new file, which the last one's line is not for
+      if (line.startsWith('In file')) {
+        endHeaderError();
+        includedAt = null;
+      }
       if (included[1] === SKETCH) includedAt = Number(included[2]);
+      continue;
+    }
+    const usedAt = USED_AT.exec(line);
+    if (usedAt) {
+      if (inHeader) {
+        inHeader = false;
+        add({
+          line: Number(usedAt[1]),
+          column: Number(usedAt[2]),
+          message: 'This line does not compile',
+        });
+      }
       continue;
     }
     const compiler = COMPILER_ERROR.exec(line);
     if (compiler) {
+      endHeaderError();
       const [, file, row, column, message] = compiler;
       if (file === SKETCH) {
         add({ line: Number(row), column: Number(column), message });
         includedAt = null;
       } else {
-        // An error in a file the sketch included: a header of the core
-        // complaining about how the sketch used it, or some other file
-        add(
-          includedAt === null
-            ? { message: 'A file the sketch includes does not compile' }
-            : { line: includedAt, message: 'The file included here does not compile' },
-        );
+        inHeader = true;
       }
       continue;
     }
@@ -188,6 +217,7 @@ export function parseBuildErrors(stderr: string): BuildError[] {
       });
     }
   }
+  endHeaderError();
   if (errors.length === 0) add({ message: 'The sketch did not build' });
   return errors.slice(0, MAX_ERRORS);
 }

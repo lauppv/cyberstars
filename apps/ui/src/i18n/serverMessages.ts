@@ -169,6 +169,7 @@ const RO: Record<string, string> = {
   'The sketch did not build': 'Sketch-ul nu s-a compilat',
   'A file the sketch includes does not compile': 'Un fișier inclus de sketch nu se compilează',
   'The file included here does not compile': 'Fișierul inclus aici nu se compilează',
+  'This line does not compile': 'Linia aceasta nu se compilează',
   'The build failed, please try again': 'Compilarea n-a mers, încearcă din nou',
   // Laniakea
   'Planet not found': 'Planeta nu există',
