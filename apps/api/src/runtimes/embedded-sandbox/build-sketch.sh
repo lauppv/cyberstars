@@ -38,8 +38,11 @@ fi
 
 cd /work
 # No caret lines: they would quote the source a message points at, which for
-# an #include of another file is that file
-avr-g++ $CXXFLAGS -fno-diagnostics-show-caret -fdiagnostics-color=never \
+# an #include of another file is that file. No warnings, and no more errors
+# than the student is shown (MAX_ERRORS in embedded-build.ts): a sketch with a
+# mistake on every line would otherwise write megabytes, past what the API
+# reads of a build's messages
+avr-g++ $CXXFLAGS -w -fmax-errors=20 -fno-diagnostics-show-caret -fdiagnostics-color=never \
   -c sketch.cpp -o sketch.o || exit 1
 avr-gcc -Os -mmcu=atmega328p -Wl,--gc-sections sketch.o /opt/embedded/core.a -lm \
   -o sketch.elf || exit 1
