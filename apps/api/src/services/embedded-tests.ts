@@ -1,0 +1,468 @@
+import fs from 'fs';
+import { dockerConverse, dockerExec, killLeftovers } from '@cyberstars-framework/sandbox/docker';
+import { AppError } from '@cyberstars-framework/server-kit/errors';
+import { parseScenario, type Scenario } from '@cyberstars/embedded-sim/scenario';
+import type { Report } from '@cyberstars/embedded-sim/simulation';
+import {
+  firstHigh,
+  highTime,
+  intervalsAt,
+  levelAt,
+  pulsesOf,
+  risesIn,
+  type Pulses,
+} from '@cyberstars/embedded-sim/signal';
+import { pinName } from '@cyberstars/embedded-sim/wiring';
+import type {
+  EmbeddedCheck,
+  EmbeddedFailure,
+  EmbeddedTestCase,
+  EmbeddedTestsSpec,
+} from '@cyberstars/shared/embeddedTests';
+import type { RunTestsResponse, TestCaseResult } from '@cyberstars/shared/tests';
+import { EMBEDDED_LANGUAGE } from '../runtimes/registry.js';
+import { compileIn, prepareSketch, type BuildError } from './embedded-build.js';
+import { embeddedRunnerSource } from './embedded-runner.js';
+import { acquireJudgeSlot } from './judge-queue.js';
+import { compareOutputs } from './lesson-tests.service.js';
+import { inLine } from './run-waits.js';
+import { sandbox } from './sandbox.js';
+import { localizedSpecFile } from './web-tests.js';
+
+// The embedded judge (#752). An Embedded Programming lesson's Run Tests builds
+// the student's sketch in the owner's embedded sandbox, and the trusted runner
+// (lesson-tests.runner.embedded.ts) plays each case's scenario on the
+// emulated chip and prints what the run did. The verdict is decided HERE,
+// from the report, so no check enters the sandbox, as with the other judges:
+// cases run in lockstep and the run stops at the first one that fails.
+
+const WRITE_TIMEOUT_MS = 10_000;
+// Node's start and reading the hex, before the first case
+const BASE_TIMEOUT_MS = 10_000;
+// The cases share this, counted from the runner's header
+const BUDGET_MS = 40_000;
+// The longest one case may take, past which the runner is stuck
+const CASE_BUDGET_MS = 30_000;
+// The default tolerances of a blink's timing (a share of its period) and of a duty
+const BLINK_WITHIN = 0.02;
+const DUTY_WITHIN = 0.03;
+// The most stretches a `while` pin may spend at its level, walked one by one
+const WHILE_INTERVALS_MAX = 10_000;
+// Seconds a sketch has to answer a change of the `while` pin: a loop reads it,
+// then writes its own pin
+const REACTION = 0.01;
+
+type Lang = 'en' | 'ro';
+
+// ── Words ───────────────────────────────────────────────────────────────────
+
+const number = (value: number, lang: Lang, digits = 2) =>
+  new Intl.NumberFormat(lang === 'ro' ? 'ro-RO' : 'en-US', {
+    maximumFractionDigits: digits,
+  }).format(value);
+
+/** Cycles of `report`'s clock as a time a student reads: 0.25 s, 1.5 s */
+const time = (cycles: number, clockHz: number, lang: Lang) =>
+  `${number(cycles / clockHz, lang, 3)} s`;
+
+const level = (value: 0 | 1) => (value === 1 ? 'HIGH' : 'LOW');
+
+const WORDS = {
+  en: {
+    at: (what: string, when: string) => `${what} at ${when}`,
+    every: (when: string) => `HIGH every ${when}`,
+    highFor: (when: string) => `HIGH for ${when} each time`,
+    highForFound: (when: string) => `HIGH for ${when}`,
+    never: 'never HIGH',
+    once: 'HIGH only once',
+    share: (percent: string) => `HIGH ${percent}% of the time`,
+    whilePin: (pin: string, value: string) => ` while pin ${pin} is ${value}`,
+    atLeast: (metres: string) => `at least ${metres} m`,
+    atMost: (metres: string) => `at most ${metres} m`,
+    between: (min: string, max: string) => `${min} m to ${max} m`,
+    metres: (metres: string) => `${metres} m`,
+    near: (within: string, x: string, z: string) => `within ${within} m of (${x}, ${z})`,
+    closest: (metres: string) => `${metres} m away at the closest`,
+    noCrash: 'no crash',
+    crash: (when: string) => `hit a rock at ${when}`,
+    facing: (degrees: string) => `facing ${degrees}°`,
+    nothing: '(nothing)',
+  },
+  ro: {
+    at: (what: string, when: string) => `${what} la ${when}`,
+    every: (when: string) => `HIGH la fiecare ${when}`,
+    highFor: (when: string) => `HIGH câte ${when} de fiecare dată`,
+    highForFound: (when: string) => `HIGH câte ${when}`,
+    never: 'niciodată HIGH',
+    once: 'HIGH o singură dată',
+    share: (percent: string) => `HIGH ${percent}% din timp`,
+    whilePin: (pin: string, value: string) => ` cât timp pinul ${pin} e ${value}`,
+    atLeast: (metres: string) => `cel puțin ${metres} m`,
+    atMost: (metres: string) => `cel mult ${metres} m`,
+    between: (min: string, max: string) => `între ${min} m și ${max} m`,
+    metres: (metres: string) => `${metres} m`,
+    near: (within: string, x: string, z: string) => `la cel mult ${within} m de (${x}, ${z})`,
+    closest: (metres: string) => `${metres} m cel mai aproape`,
+    noCrash: 'nicio lovitură',
+    crash: (when: string) => `a lovit o stâncă la ${when}`,
+    facing: (degrees: string) => `orientat spre ${degrees}°`,
+    nothing: '(nimic)',
+  },
+} satisfies Record<Lang, Record<string, unknown>>;
+
+// ── Judging a report ───────────────────────────────────────────────────────
+
+/** What a check that failed says: what it wanted and what the run did */
+type Miss = { expected: string; found: string };
+
+/** The cycles a check's window spans: from `from` (0) up to `to` (the run's end) */
+function span(check: { from?: number; to?: number }, report: Report): [number, number] {
+  const from = Math.round((check.from ?? 0) * report.clockHz);
+  const to = check.to === undefined ? report.cycles : Math.round(check.to * report.clockHz);
+  return [from, Math.min(to, report.cycles)];
+}
+
+function pinPulses(report: Report, pin: number): Pulses[] {
+  const entries = report.pins.find((p) => p.pin === pin)?.entries ?? [];
+  return pulsesOf(entries, report.cycles);
+}
+
+/** The rover's least distance to a point, along its path */
+function closestTo(report: Report, x: number, z: number): number {
+  const path = report.rover.path;
+  let best = Infinity;
+  for (let i = 0; i < path.length; i++) {
+    const a = path[i];
+    const b = path[i + 1] ?? a;
+    const dx = b.x - a.x;
+    const dz = b.z - a.z;
+    const length = dx * dx + dz * dz;
+    const t =
+      length === 0 ? 0 : Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / length));
+    best = Math.min(best, Math.hypot(a.x + t * dx - x, a.z + t * dz - z));
+  }
+  return best;
+}
+
+const PIN_CHECKS = new Set(['level', 'blink', 'duty', 'neverHigh']);
+
+/** A check against a report: null when it holds, else what it wanted and found, or 'busy' */
+export function missOf(check: EmbeddedCheck, report: Report, lang: Lang): Miss | 'busy' | null {
+  const w = WORDS[lang];
+  const t = (cycles: number) => time(cycles, report.clockHz, lang);
+  if (PIN_CHECKS.has(check.kind) && report.pinsTruncated) return 'busy';
+
+  switch (check.kind) {
+    case 'level': {
+      const at = Math.round(check.at * report.clockHz);
+      const found = levelAt(pinPulses(report, check.pin), at);
+      if (found === check.level) return null;
+      return { expected: w.at(level(check.level), t(at)), found: level(found) };
+    }
+
+    case 'blink': {
+      const pulses = pinPulses(report, check.pin);
+      const [from, to] = span(check, report);
+      const period = Math.round(check.period * report.clockHz);
+      const slack = (check.within ?? BLINK_WITHIN) * period;
+      const expected =
+        check.high === undefined
+          ? w.every(t(period))
+          : `${w.every(t(period))}, ${w.highFor(t(Math.round(check.high * report.clockHz)))}`;
+      const runs = risesIn(pulses, from, to);
+      const rises = runs.reduce((sum, run) => sum + run.count, 0);
+      if (rises < 2) return { expected, found: rises === 0 ? w.never : w.once };
+      // Every gap between two rises: those inside a run, and those between runs
+      const gaps = runs.flatMap((run, i) => {
+        const next = runs[i + 1];
+        const between = next ? [next.first - (run.first + (run.count - 1) * run.period)] : [];
+        return run.count > 1 ? [run.period, ...between] : between;
+      });
+      const worst = gaps.reduce((a, b) => (Math.abs(b - period) > Math.abs(a - period) ? b : a));
+      if (Math.abs(worst - period) > slack) return { expected, found: w.every(t(worst)) };
+      if (check.high !== undefined) {
+        const high = Math.round(check.high * report.clockHz);
+        // Pulses that rose in the window and fell before the run's end
+        const off = pulses.find(
+          (p) =>
+            p.start >= from &&
+            p.start < to &&
+            p.start + p.high < report.cycles &&
+            Math.abs(p.high - high) > slack,
+        );
+        if (off) return { expected, found: w.highForFound(t(off.high)) };
+      }
+      return null;
+    }
+
+    case 'duty': {
+      const [from, to] = span(check, report);
+      if (to <= from) return null;
+      const share = highTime(pinPulses(report, check.pin), from, to) / (to - from);
+      if (Math.abs(share - check.duty) <= (check.within ?? DUTY_WITHIN)) return null;
+      return {
+        expected: w.share(number(check.duty * 100, lang, 0)),
+        found: w.share(number(share * 100, lang, 0)),
+      };
+    }
+
+    case 'neverHigh': {
+      const pulses = pinPulses(report, check.pin);
+      const [from, to] = span(check, report);
+      const expected = check.while
+        ? `${w.never}${w.whilePin(pinName(check.while.pin), level(check.while.level))}`
+        : w.never;
+      const spans = check.while
+        ? intervalsAt(
+            pinPulses(report, check.while.pin),
+            check.while.level,
+            from,
+            to,
+            WHILE_INTERVALS_MAX,
+          )
+        : [[from, to] as [number, number]];
+      if (spans === null) return 'busy';
+      const reaction = check.while ? Math.round((check.reaction ?? REACTION) * report.clockHz) : 0;
+      for (const [start, end] of spans) {
+        // A span that starts the run has nothing to react to
+        const at = firstHigh(pulses, start === from ? start : start + reaction, end);
+        if (at !== null) return { expected, found: w.at('HIGH', t(at)) };
+      }
+      return null;
+    }
+
+    case 'serial': {
+      if (compareOutputs(check.output, report.serial, check.comparator ?? 'trimmed')) return null;
+      return { expected: check.output, found: report.serial || w.nothing };
+    }
+
+    case 'distance': {
+      const { distance } = report.rover;
+      if (
+        (check.min === undefined || distance >= check.min) &&
+        (check.max === undefined || distance <= check.max)
+      ) {
+        return null;
+      }
+      const expected =
+        check.min !== undefined && check.max !== undefined
+          ? w.between(number(check.min, lang), number(check.max, lang))
+          : check.min !== undefined
+            ? w.atLeast(number(check.min, lang))
+            : w.atMost(number(check.max!, lang));
+      return { expected, found: w.metres(number(distance, lang)) };
+    }
+
+    case 'reach': {
+      const closest = closestTo(report, check.x, check.z);
+      if (closest <= check.within) return null;
+      return {
+        expected: w.near(number(check.within, lang), number(check.x, lang), number(check.z, lang)),
+        found: w.closest(number(closest, lang)),
+      };
+    }
+
+    case 'noCrash': {
+      const { crash } = report.rover;
+      if (!crash) return null;
+      return { expected: w.noCrash, found: w.crash(t(crash.at)) };
+    }
+
+    case 'heading': {
+      const last = report.rover.path[report.rover.path.length - 1];
+      const heading = last?.heading ?? 0;
+      const off = Math.abs(((((heading - check.degrees) % 360) + 540) % 360) - 180);
+      if (off <= check.within) return null;
+      return {
+        expected: `${w.facing(number(check.degrees, lang, 0))} (±${number(check.within, lang, 0)}°)`,
+        found: w.facing(number(((heading % 360) + 360) % 360, lang, 0)),
+      };
+    }
+  }
+}
+
+function caseBase(testCase: EmbeddedTestCase, index: number): TestCaseResult {
+  const visible = testCase.visible ?? false;
+  // A hidden case's name may say what its scenario holds, so it shows none
+  return { index, visible, passed: false, ...(visible ? { name: testCase.name } : {}) };
+}
+
+// `lang`: the spec's, whose labels a failure carries; a Romanian one says so
+export function judgeEmbeddedCase(
+  testCase: EmbeddedTestCase,
+  index: number,
+  report: Report,
+  lang: Lang = 'en',
+): TestCaseResult {
+  const base = caseBase(testCase, index);
+  for (const check of testCase.checks) {
+    const miss = missOf(check, report, lang);
+    if (miss === null) continue;
+    // A hidden case says only that it failed
+    const failure: EmbeddedFailure = !base.visible
+      ? { kind: miss === 'busy' ? 'busy' : 'check', hidden: true }
+      : miss === 'busy'
+        ? { kind: 'busy' }
+        : { kind: 'check', label: check.label, ...miss };
+    return { ...base, embedded: lang === 'ro' ? { ...failure, lang } : failure };
+  }
+  return { ...base, passed: true };
+}
+
+// ── The run ─────────────────────────────────────────────────────────────────
+
+function failRun(): never {
+  throw new AppError(500, 'Test run failed, please try again');
+}
+
+/** The compiler's errors as the page shows a compile error: one per line, with its line */
+export function buildErrorText(errors: BuildError[], lang: Lang): string {
+  const line = lang === 'ro' ? 'linia' : 'line';
+  return errors.map((e) => (e.line ? `${line} ${e.line}: ${e.message}` : e.message)).join('\n');
+}
+
+function respond(spec: EmbeddedTestsSpec, cases: TestCaseResult[]): RunTestsResponse {
+  const passedCount = cases.filter((c) => c.passed).length;
+  return {
+    status: passedCount === spec.cases.length ? 'passed' : 'failed',
+    comparator: 'exact',
+    structureFailures: [],
+    cases,
+    total: spec.cases.length,
+    passedCount,
+  };
+}
+
+export async function runEmbeddedLessonTests(
+  ownerKey: string,
+  courseKey: string,
+  lessonSlug: string,
+  code: string,
+  lang?: string,
+  guestIp?: string,
+  waitKey: string | null = null,
+): Promise<RunTestsResponse> {
+  const found = localizedSpecFile(courseKey, lessonSlug, lang);
+  if (!found) throw new AppError(404, 'This lesson has no tests');
+  const spec = JSON.parse(fs.readFileSync(found.file, 'utf8')) as EmbeddedTestsSpec;
+  // validate:tests read every scenario already; one that doesn't read is ours to fix
+  let scenarios: Scenario[];
+  try {
+    scenarios = spec.cases.map((c) => parseScenario(c.scenario));
+  } catch (err) {
+    console.error(`[embedded-tests] ${courseKey}/${lessonSlug}:`, err);
+    failRun();
+  }
+  const source = await prepareSketch(code);
+
+  if (sandbox.isRunning(ownerKey)) throw new AppError(409, 'A run is already in progress');
+  const releaseSlot = await inLine(waitKey, (onWait) => acquireJudgeSlot({ onWait }));
+  try {
+    const releaseSandbox = await inLine(waitKey, (onWait) => sandbox.acquireSlot({ onWait }));
+    try {
+      return await runInContainer(ownerKey, guestIp, spec, found.lang, scenarios, source, lang);
+    } finally {
+      releaseSandbox();
+    }
+  } finally {
+    releaseSlot();
+  }
+}
+
+async function runInContainer(
+  ownerKey: string,
+  guestIp: string | undefined,
+  spec: EmbeddedTestsSpec,
+  specLang: Lang,
+  scenarios: Scenario[],
+  source: string,
+  // The page's, which the compiler's errors are told in
+  lang?: string,
+): Promise<RunTestsResponse> {
+  let containerId: string;
+  try {
+    containerId = await sandbox.acquireForRun(ownerKey, EMBEDDED_LANGUAGE, guestIp);
+  } catch (err) {
+    if (err instanceof AppError) throw err;
+    if (err instanceof Error && err.message === 'A run is already in progress') {
+      throw new AppError(409, 'A run is already in progress');
+    }
+    throw new AppError(500, 'Could not start the runner. Please try again.');
+  }
+
+  // A runner past its time is killed with the exec, but what it started in
+  // the container isn't, so the container goes
+  let keep = true;
+  try {
+    const build = await compileIn(containerId, source);
+    if ('errors' in build) {
+      return {
+        ...respond(spec, []),
+        syntaxError: buildErrorText(build.errors, lang === 'ro' ? 'ro' : 'en'),
+      };
+    }
+    await dockerExec(
+      ['exec', '-i', containerId, 'sh', '-c', 'cat > /work/_runner.cjs'],
+      WRITE_TIMEOUT_MS,
+      embeddedRunnerSource(),
+    );
+    await dockerExec(
+      ['exec', '-i', containerId, 'sh', '-c', 'cat > /work/_payload.json'],
+      WRITE_TIMEOUT_MS,
+      JSON.stringify({ hex: build.hex, cases: scenarios }),
+    );
+
+    let ready = false;
+    let deadline = Infinity;
+    const cases: TestCaseResult[] = [];
+    try {
+      await dockerConverse(
+        ['exec', '-i', containerId, 'node', '/work/_runner.cjs', '/work/_payload.json'],
+        BASE_TIMEOUT_MS + BUDGET_MS + CASE_BUDGET_MS,
+        (line) => {
+          const message = JSON.parse(line) as { ready?: true; error?: string; report?: Report };
+          if (!ready) {
+            if (!message.ready) {
+              console.error('[embedded-tests] the runner did not start:', message.error);
+              failRun();
+            }
+            ready = true;
+            deadline = Date.now() + BUDGET_MS;
+            return null;
+          }
+          const index = cases.length;
+          if (index >= spec.cases.length || !message.report) failRun();
+          const result = judgeEmbeddedCase(spec.cases[index], index, message.report, specLang);
+          cases.push(result);
+          if (!result.passed) return 'stop';
+          if (index + 1 < spec.cases.length && Date.now() > deadline) {
+            cases.push({ ...caseBase(spec.cases[index + 1], index + 1), error: 'timeout' });
+            return 'stop';
+          }
+          return 'next';
+        },
+      );
+    } catch (err) {
+      // A case that never came back: the server too slow for the lesson's
+      // scenarios, which the student is told as a time out
+      if (!(err instanceof Error && err.message === 'timed out') || !ready) throw err;
+      keep = false;
+      const index = cases.length;
+      if (index < spec.cases.length) {
+        cases.push({ ...caseBase(spec.cases[index], index), error: 'timeout' });
+      }
+      return respond(spec, cases);
+    }
+    if (!ready) failRun();
+    if (cases.length < spec.cases.length && cases.every((c) => c.passed)) failRun();
+    return respond(spec, cases);
+  } catch (err) {
+    keep = false;
+    throw err instanceof AppError ? err : new AppError(500, 'Test run failed, please try again');
+  } finally {
+    if (keep) {
+      await killLeftovers(containerId);
+      sandbox.releaseAfterRun(ownerKey);
+    } else void sandbox.destroyOwner(ownerKey);
+  }
+}
