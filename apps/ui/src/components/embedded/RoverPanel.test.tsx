@@ -1,0 +1,75 @@
+import { describe, it, expect } from 'vitest';
+import { act, render, screen } from '@testing-library/react';
+import type { Frame } from '@cyberstars/embedded-sim/live';
+import { parseScenario } from '@cyberstars/embedded-sim/scenario';
+import { LiveRunner, type RunWorker } from './liveRun';
+import { RoverPanel } from './RoverPanel';
+
+function frame(change: Partial<Frame> = {}): Frame {
+  return {
+    seconds: 0,
+    levels: new Array(20).fill(0),
+    duty: new Array(20).fill(0),
+    outputs: new Array(20).fill(false),
+    serial: '',
+    rover: { x: 0, z: 0, heading: 0, crashed: false },
+    pace: 1,
+    done: false,
+    ...change,
+  };
+}
+
+function setup() {
+  let worker: RunWorker | null = null;
+  const runner = new LiveRunner({
+    build: async () => ({ hex: ':00' }),
+    createWorker: () => (worker = { postMessage: () => {}, onmessage: null, terminate: () => {} }),
+  });
+  const send = (f: Frame) =>
+    act(() => worker!.onmessage!({ data: { type: 'frame', frame: f } } as MessageEvent));
+  return { runner, send };
+}
+
+describe('RoverPanel', () => {
+  it('shows a lesson with only an LED its board alone', () => {
+    const { runner } = setup();
+    const { container } = render(
+      <RoverPanel runner={runner} scenario={parseScenario({ seconds: 5, devices: ['led'] })} />,
+    );
+    expect(screen.getByText('Press Run to start the board.')).toBeInTheDocument();
+    expect(container.querySelector('[data-live-board]')).not.toBeNull();
+    expect(container.querySelector('[data-rover-map]')).toBeNull();
+  });
+
+  it('follows the run: its time, slow motion, the rover on the map and a crash', async () => {
+    const { runner, send } = setup();
+    const scenario = parseScenario({
+      seconds: 10,
+      devices: ['motors'],
+      rocks: [
+        { x: 0, z: 3, r: 0.5 },
+        { x: 40, z: 40, r: 1 },
+      ],
+    });
+    const { container } = render(<RoverPanel runner={runner} scenario={scenario} />);
+    expect(container.querySelectorAll('[data-rock]')).toHaveLength(1);
+    await act(() => runner.run('x', scenario));
+
+    send(frame({ seconds: 1.26, rover: { x: 0, z: 1.2, heading: 0, crashed: false } }));
+    expect(screen.getByText('1.3 s of 10.0 s')).toBeInTheDocument();
+    expect(container.querySelector('[data-rover]')).toHaveAttribute(
+      'transform',
+      'translate(0 -1.2) rotate(0)',
+    );
+
+    send(frame({ seconds: 1.4, pace: 0.5 }));
+    expect(screen.getByText(/Slow motion/)).toBeInTheDocument();
+
+    send(frame({ seconds: 2, rover: { x: 0, z: 2.05, heading: 0, crashed: true } }));
+    expect(screen.getByRole('status')).toHaveTextContent('It hit a rock');
+    expect(screen.queryByText(/Slow motion/)).not.toBeInTheDocument();
+
+    act(() => runner.stop());
+    expect(screen.getByText('Stopped at 2.0 s')).toBeInTheDocument();
+  });
+});
