@@ -46,11 +46,16 @@ interface DutyCheck extends CheckBase {
   within?: number;
 }
 
-/** The pin never goes high from `from` up to `to`; with `while`, never while that pin is at that level */
+/**
+ * The pin never goes high from `from` up to `to`; with `while`, never while
+ * that pin is at that level, past the first `reaction` seconds (0.01 by
+ * default) the sketch has to see the change and answer it
+ */
 interface NeverHighCheck extends CheckBase {
   kind: 'neverHigh';
   pin: number;
   while?: { pin: number; level: 0 | 1 };
+  reaction?: number;
   from?: number;
   to?: number;
 }
