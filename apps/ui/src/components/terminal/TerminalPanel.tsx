@@ -292,7 +292,7 @@ export function TerminalPanel({
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
                 data-plain
-                className="flex-1 bg-transparent border-none outline-none text-[var(--text)] font-mono text-[13px] caret-[var(--accent)]"
+                className="flex-1 min-w-0 bg-transparent border-none outline-none text-[var(--text)] font-mono text-[13px] caret-[var(--accent)]"
                 spellCheck={false}
                 autoComplete="off"
               />
