@@ -162,9 +162,9 @@ export function createRoverScene(
     dune.rotation.y = -angle;
     horizon.add(dune);
   }
-  const rockMaterial = new THREE.MeshLambertMaterial({ color: ROCK, flatShading: true });
   if (!coarse) {
     // Distant boulders, the first to go where the device is slow
+    const rockMaterial = new THREE.MeshLambertMaterial({ color: ROCK, flatShading: true });
     const boulder = rockGeometry(THREE, 3);
     for (let i = 0; i < 40; i++) {
       const angle = random() * Math.PI * 2;
@@ -181,7 +181,9 @@ export function createRoverScene(
   // The scenario's rocks, exactly where and as big as the simulation has them
   const rocks = placeRocks(scenario);
   const rockShape = rockGeometry(THREE, scenario.seed);
-  const rockMeshes = new THREE.InstancedMesh(rockShape, rockMaterial, Math.max(rocks.length, 1));
+  // White, since each rock's own colour multiplies the material's
+  const lessonRockMaterial = new THREE.MeshLambertMaterial({ color: 0xffffff, flatShading: true });
+  const rockMeshes = new THREE.InstancedMesh(rockShape, lessonRockMaterial, Math.max(rocks.length, 1));
   rockMeshes.count = rocks.length;
   rockMeshes.castShadow = rockMeshes.receiveShadow = true;
   const place = new THREE.Object3D();
