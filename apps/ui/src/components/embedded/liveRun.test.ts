@@ -37,7 +37,6 @@ class FakeWorker implements RunWorker {
 
 function setup(build: (code: string) => Promise<BuildResult> = async () => ({ hex: ':00' })) {
   const workers: FakeWorker[] = [];
-  const onStarted = vi.fn();
   const runner = new LiveRunner({
     build,
     createWorker: () => {
@@ -45,22 +44,20 @@ function setup(build: (code: string) => Promise<BuildResult> = async () => ({ he
       workers.push(worker);
       return worker;
     },
-    onStarted,
   });
-  return { runner, workers, onStarted };
+  return { runner, workers };
 }
 
 describe('LiveRunner', () => {
   it('builds the sketch, starts it in the lesson’s world and shows its frames', async () => {
     const build = vi.fn(async () => ({ hex: ':00000001FF' }));
-    const { runner, workers, onStarted } = setup(build);
+    const { runner, workers } = setup(build);
     const seen: string[] = [];
     runner.subscribe(() => seen.push(runner.getState().status));
     await runner.run('void setup() {}', scenario);
     expect(build).toHaveBeenCalledWith('void setup() {}');
     expect(seen.slice(0, 2)).toEqual(['building', 'running']);
     expect(workers[0].sent).toEqual([{ type: 'start', hex: ':00000001FF', scenario }]);
-    expect(onStarted).toHaveBeenCalledTimes(1);
 
     const levels = new Array(20).fill(0);
     levels[13] = 1;
@@ -114,6 +111,17 @@ describe('LiveRunner', () => {
     });
     await again;
     expect(workers).toHaveLength(2);
+  });
+
+  it('runs the last sketch again on a Try again', async () => {
+    const build = vi.fn(async () => ({ hex: ':00' }));
+    const { runner, workers } = setup(build);
+    await runner.retry();
+    expect(build).not.toHaveBeenCalled();
+    await runner.run('blink', scenario);
+    await runner.retry();
+    expect(build.mock.calls).toEqual([['blink'], ['blink']]);
+    expect(workers[1].sent[0]).toMatchObject({ type: 'start', scenario });
   });
 
   it('drops a build that comes back after Stop', async () => {

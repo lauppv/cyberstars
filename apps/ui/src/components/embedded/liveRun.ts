@@ -73,13 +73,13 @@ export class LiveRunner {
   /** Bumped by every Run and Stop, so an answer for an older run is dropped */
   private generation = 0;
   private hidden = false;
+  /** What the last Run was asked to play, for a Try again */
+  private last: { code: string; scenario: Scenario } | null = null;
 
   constructor(
     private readonly deps: {
       build: (code: string) => Promise<BuildResult>;
       createWorker: () => RunWorker;
-      /** Called once a run starts playing: the guest's run counts */
-      onStarted?: () => void;
     },
   ) {}
 
@@ -92,6 +92,7 @@ export class LiveRunner {
 
   /** Builds the sketch and plays it from the start in `scenario`, whatever ran before */
   async run(code: string, scenario: Scenario): Promise<void> {
+    this.last = { code, scenario };
     const generation = ++this.generation;
     this.endWorker();
     this.set({ ...EMPTY, status: 'building' });
@@ -123,7 +124,11 @@ export class LiveRunner {
     worker.postMessage({ type: 'start', hex: result.hex, scenario });
     if (this.hidden) worker.postMessage({ type: 'pause' });
     this.set({ status: this.hidden ? 'paused' : 'running' });
-    this.deps.onStarted?.();
+  }
+
+  /** Runs the last sketch again, as a busy server's Try again does */
+  retry(): Promise<void> {
+    return this.last ? this.run(this.last.code, this.last.scenario) : Promise.resolve();
   }
 
   /** Halts the run where it is, its last frame still shown */
