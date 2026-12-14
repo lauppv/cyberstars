@@ -38,6 +38,28 @@ git config core.hooksPath hooks
 A hook must be executable, allowed to run as a program. Lukas committed it that way.
 For a hook of your own, run `chmod +x hooks/pre-commit`.
 
+Try a hook in the playground. Its practice repository keeps one in `hooks/pre-commit`
+that refuses an added line with `TODO` in it, and `lessons/lists.md` still has one. Turn
+the hooks on, then try to commit it:
+
+```playground
+todo-hook
+```
+
+```bash
+git config core.hooksPath hooks
+git add lessons
+git commit -m "Add a lesson about lists"
+```
+
+```text
+Finish the TODO first, please
+```
+
+The hook printed its message, and Git made no commit: `git status --short` still shows
+`A  lessons/lists.md`, staged and waiting. Take the `TODO` line out, `git add` the file
+again, and the commit goes through.
+
 A hook is a safety net, not a wall: `git commit --no-verify` skips it, for the rare
 time you really mean it.
 

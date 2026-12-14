@@ -20,6 +20,16 @@ fi
 prints into the comparison. If that first line is exactly `wip`, the hook refuses the
 commit.
 
+Try a hook like Lukas's in the playground. Its practice repository has a
+`hooks/commit-msg` that refuses the message `fix`, and the hooks are on. `scores.txt`
+has a change: run `git commit -am fix`, and the hook answers
+`Say what you fixed, please` and stops the commit. `git commit -am "Add kim to the scores"`
+goes through.
+
+```playground
+fix-hook
+```
+
 Your rule needs three more pieces of bash:
 
 | Piece                       | Gives                            |

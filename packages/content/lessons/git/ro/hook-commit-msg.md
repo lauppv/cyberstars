@@ -19,6 +19,16 @@ fi
 `head -n 1 "$1"` afișează primul rând al fișierului cu mesajul, iar `$( ... )` pune ce
 afișează în comparație. Dacă primul rând e exact `wip`, hook-ul refuză commit-ul.
 
+Încearcă în locul de joacă un hook ca al lui Lukas. Repo-ul lui de exerciții are un
+`hooks/commit-msg` care refuză mesajul `fix`, iar hook-urile sunt pornite. `scores.txt`
+are o schimbare: rulează `git commit -am fix`, iar hook-ul răspunde
+`Say what you fixed, please` și oprește commit-ul. `git commit -am "Add kim to the scores"`
+trece.
+
+```playground
+fix-hook
+```
+
 Regula ta are nevoie de încă trei bucăți de bash:
 
 | Bucata                      | Dă                                    |

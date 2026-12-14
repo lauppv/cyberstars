@@ -16,8 +16,25 @@ has spaces:
 git config --global alias.last "log -1 --stat"
 ```
 
-Now `git last` shows your newest commit with its files. With `--global`, an alias works
-in every repository. Here are some that many people use:
+Now `git last` shows your newest commit with its files. Try both in the playground; in
+its practice repository the newest commit is Oliver's:
+
+```playground
+practice
+```
+
+```text
+commit 017afad00a318ce8e2b54bf933d391fbc3753202
+Author: Oliver Bennett <oliver@example.com>
+Date:   Thu Feb 5 15:45:00 2026 +0000
+
+    Add a lesson about loops
+
+ lessons/loops.md | 3 +++
+ 1 file changed, 3 insertions(+)
+```
+
+With `--global`, an alias works in every repository. Here are some that many people use:
 
 | Alias         | Runs                   |
 | ------------- | ---------------------- |
