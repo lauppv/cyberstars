@@ -2,6 +2,7 @@ import { Fragment, type CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { byPart, type WiringLine } from './parseWiring';
 import { BOARD, PART_COLOR } from './look';
+import { wireInWords } from './wireInWords';
 
 // An embedded lesson's ```wiring fence: the board with only the pins the
 // lesson talks about, a wire from each to its part, the arrow showing the
@@ -10,15 +11,6 @@ import { BOARD, PART_COLOR } from './look';
 
 const ROW = 36;
 const GAP = 8;
-
-// What the picture says, for a screen reader and the static page: "Pin 9 → TRIG (distance sensor)"
-export function wireInWords(wire: WiringLine, t: (key: string, values?: object) => string): string {
-  return t(`embeddedBlocks.wire.${wire.direction}`, {
-    pin: wire.name,
-    label: wire.label,
-    part: t(`embeddedBlocks.parts.${wire.part}`),
-  });
-}
 
 function Arrowhead({ side, color }: { side: 'left' | 'right'; color: string }) {
   return (

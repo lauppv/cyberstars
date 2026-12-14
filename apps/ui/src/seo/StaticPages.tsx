@@ -15,7 +15,7 @@ import { parsePanel } from '../components/terminal/git/parsePanel';
 import { parseMessages } from '../components/terminal/git/parseMessages';
 import { GIT_TEAM, type Speaker } from '../components/terminal/git/team';
 import { parseWiring } from '../components/embedded/parseWiring';
-import { wireInWords } from '../components/embedded/WiringPicture';
+import { wireInWords } from '../components/embedded/wireInWords';
 import { parseSignal, type SignalFrame } from '../components/embedded/parseSignal';
 import { parseFoundIn } from '../components/embedded/parseFoundIn';
 import { twinPath } from '../i18n';
