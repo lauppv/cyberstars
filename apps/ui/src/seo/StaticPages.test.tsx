@@ -237,3 +237,19 @@ describe("the static pages of the Git course's fences (#737)", () => {
     expect(left).toEqual([]);
   });
 });
+
+describe("the static pages of the Embedded course's fences (#756)", () => {
+  it('draws the wiring as its wires, the parts named in the page language', () => {
+    const fence = '```wiring\n9 -> TRIG\n10 <- ECHO\n```';
+    expect(gitLesson(fence)).toContain(
+      '<ul><li>Pin 9 → TRIG (Distance sensor)</li><li>Pin 10 ← ECHO (Distance sensor)</li></ul>',
+    );
+    expect(gitLesson(fence, 'ro')).toContain('<li>Pinul 9 → TRIG (Senzor de distanță)</li>');
+  });
+
+  it('keeps a fence that does not read a plain code block', () => {
+    expect(gitLesson('```wiring\n11 -> OUT\n```')).toContain(
+      '<pre><code class="language-wiring">11 -&gt; OUT\n</code></pre>',
+    );
+  });
+});

@@ -14,6 +14,8 @@ import { parseGuess } from '../components/terminal/git/parseGuess';
 import { parsePanel } from '../components/terminal/git/parsePanel';
 import { parseMessages } from '../components/terminal/git/parseMessages';
 import { GIT_TEAM, type Speaker } from '../components/terminal/git/team';
+import { parseWiring } from '../components/embedded/parseWiring';
+import { wireInWords } from '../components/embedded/WiringPicture';
 import { twinPath } from '../i18n';
 import type { Link, Page } from './pages';
 
@@ -141,12 +143,32 @@ function gitFence(lang: string, source: string, lng: string): ReactNode | null {
   return null;
 }
 
-// A lesson's code blocks stay plain, but for the Git course's own fences
+// An embedded lesson's own fences (#756), in words the same way: the wiring
+// as a list of its wires
+function embeddedFence(lang: string, source: string, lng: string): ReactNode | null {
+  const t = i18n.getFixedT(lng);
+  if (lang === 'wiring') {
+    const read = parseWiring(source);
+    if (!('wires' in read)) return null;
+    return (
+      <ul>
+        {read.wires.map((wire) => (
+          <li key={wire.pin}>{wireInWords(wire, t)}</li>
+        ))}
+      </ul>
+    );
+  }
+  return null;
+}
+
+// A lesson's code blocks stay plain, but for the Git and Embedded courses' own fences
 function lessonBlocks(lng: string): Components {
   return {
     pre({ children, node: _node, ...rest }) {
       const fence = fenceOf(children);
-      const drawn = fence ? gitFence(fence.lang, fence.source, lng) : null;
+      const drawn = fence
+        ? (gitFence(fence.lang, fence.source, lng) ?? embeddedFence(fence.lang, fence.source, lng))
+        : null;
       return drawn ?? <pre {...rest}>{children}</pre>;
     },
   };
