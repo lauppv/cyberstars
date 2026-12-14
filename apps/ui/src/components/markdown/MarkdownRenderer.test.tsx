@@ -184,7 +184,7 @@ describe('MarkdownRenderer', () => {
         .filter((box) => box.style.borderWidth === '2px')
         .map((box) => {
           const index = Number(box.nextElementSibling!.textContent);
-          return box.style.borderColor === 'rgb(59, 167, 118)' ? `${index}:green` : index;
+          return box.style.borderColor === 'rgb(139, 185, 140)' ? `${index}:green` : index;
         });
     };
 

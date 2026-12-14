@@ -190,7 +190,7 @@ body {
     0 8px 22px -6px rgba(197, 170, 123, 0.75);
 }
 .algo-films div[data-state='sorted'] {
-  box-shadow: 0 6px 18px -8px rgba(59, 167, 118, 0.8);
+  box-shadow: 0 6px 18px -8px rgba(139, 185, 140, 0.8);
 }
 .algo-films svg circle,
 .algo-films svg rect,
@@ -208,7 +208,7 @@ body {
   filter: drop-shadow(0 0 6px rgba(197, 170, 123, 0.75));
 }
 .algo-films svg [data-state='done'] {
-  filter: drop-shadow(0 0 5px rgba(59, 167, 118, 0.6));
+  filter: drop-shadow(0 0 5px rgba(139, 185, 140, 0.6));
 }
 .algo-films svg [data-lit] {
   filter: drop-shadow(0 0 3px rgba(197, 170, 123, 0.8));

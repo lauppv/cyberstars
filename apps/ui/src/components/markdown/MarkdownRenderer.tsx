@@ -84,7 +84,7 @@ const components: Components = {
   },
   th({ children }) {
     return (
-      <th className="border border-[var(--border)] bg-[rgba(108,92,231,0.12)] px-4 py-2 text-left font-semibold">
+      <th className="border border-[var(--border)] bg-[rgba(197,170,123,0.12)] px-4 py-2 text-left font-semibold">
         {children}
       </th>
     );
@@ -110,7 +110,7 @@ const components: Components = {
     if (!isInline && lang === 'strindex') {
       const lines = String(children).replace(/\n$/, '').split('\n');
       const text = lines[0] ?? '';
-      // A position lights purple, or green with :green ("^ 0 1:green"). Anything else, the
+      // A position lights brass, or green with :green ("^ 0 1:green"). Anything else, the
       // empty piece a space after the caret leaves included, lights nothing
       const highlight: number[] = [];
       const green: number[] = [];
