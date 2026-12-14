@@ -54,6 +54,8 @@ const INTERNAL = new Set([
   // a tutor tool's answer, read by the model only
   'Projects are not open yet',
   'No such project',
+  // the embedded runner's start-up failure, logged and answered as a 500
+  'the hex did not read',
 ]);
 
 describe('localizeServerMessage', () => {
