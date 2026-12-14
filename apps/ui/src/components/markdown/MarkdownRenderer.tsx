@@ -11,6 +11,7 @@ import { parseFilm } from '../terminal/git/parseFilm';
 import { parseMessages } from '../terminal/git/parseMessages';
 import { parsePanel } from '../terminal/git/parsePanel';
 import { parseWiring } from '../embedded/parseWiring';
+import { parseSignal } from '../embedded/parseSignal';
 import { PLAYGROUND_NAME, PLAYGROUND_NAME_MAX } from '@cyberstars/shared/terminal';
 import type { Components } from 'react-markdown';
 import { CODE_LANGUAGES } from '@cyberstars/shared/constants';
@@ -57,9 +58,12 @@ const Playground = lazy(() =>
   import('../terminal/playground/Playground').then((m) => ({ default: m.Playground })),
 );
 
-// An embedded lesson's wiring picture (```wiring), the same way
+// An embedded lesson's wiring picture (```wiring) and signals (```signal), the same way
 const WiringPicture = lazy(() =>
   import('../embedded/WiringPicture').then((m) => ({ default: m.WiringPicture })),
+);
+const SignalFilm = lazy(() =>
+  import('../embedded/SignalFilm').then((m) => ({ default: m.SignalFilm })),
 );
 
 const components: Components = {
@@ -180,6 +184,16 @@ const components: Components = {
         return (
           <Suspense fallback={<div className="my-4 panel rounded min-h-[120px]" />}>
             <WiringPicture wires={read.wires} />
+          </Suspense>
+        );
+      }
+    }
+    if (!isInline && lang === 'signal') {
+      const read = parseSignal(String(children));
+      if ('signal' in read) {
+        return (
+          <Suspense fallback={<div className="my-4 panel rounded min-h-[160px]" />}>
+            <SignalFilm key={String(children)} signal={read.signal} />
           </Suspense>
         );
       }

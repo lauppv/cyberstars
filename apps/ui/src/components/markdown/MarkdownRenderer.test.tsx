@@ -128,6 +128,17 @@ describe('MarkdownRenderer', () => {
     expect(container.querySelector('code.language-wiring')).toHaveTextContent('11 -> OUT');
   });
 
+  it('renders an embedded lesson’s signals, loaded on demand', async () => {
+    render(<MarkdownRenderer content={'```signal\nLED: HIGH [1s], LOW 1s\n```'} />);
+    expect(await screen.findByText('Signals over time')).toBeInTheDocument();
+    expect(screen.getByText('1 s')).toBeInTheDocument();
+  });
+
+  it('leaves signals it cannot read as a plain block', () => {
+    const { container } = render(<MarkdownRenderer content={'```signal\nLED: HIGH\n```'} />);
+    expect(container.querySelector('code.language-signal')).toHaveTextContent('LED: HIGH');
+  });
+
   it('renders a ```css preview fence as a preview cell, loaded on demand', async () => {
     const fence = '<style>\n  /* show */\n  p { color: red; }\n  /* /show */\n</style>\n<p>Hi</p>';
     render(<MarkdownRenderer content={'```css preview\n' + fence + '\n```'} />);
