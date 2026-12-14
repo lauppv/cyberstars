@@ -49,8 +49,9 @@ const CASE_BUDGET_MS = 20_000;
 const PAGE_HEAP_MB = 128;
 
 // The lesson's spec in the student's language when it has one: its labels
-// are in that language, and so is what a failed check says
-function webSpecFile(
+// are in that language, and so is what a failed check says. The embedded
+// judge finds its spec the same way
+export function localizedSpecFile(
   courseKey: string,
   lessonSlug: string,
   lang?: string,
@@ -67,7 +68,7 @@ export function loadWebTestsSpec(
   lessonSlug: string,
   lang?: string,
 ): WebTestsSpec | null {
-  const found = webSpecFile(courseKey, lessonSlug, lang);
+  const found = localizedSpecFile(courseKey, lessonSlug, lang);
   return found ? (JSON.parse(fs.readFileSync(found.file, 'utf8')) as WebTestsSpec) : null;
 }
 
@@ -692,7 +693,7 @@ export async function runWebLessonTests(
   guestIp?: string,
   waitKey: string | null = null,
 ): Promise<RunTestsResponse> {
-  const found = webSpecFile(courseKey, lessonSlug, lang);
+  const found = localizedSpecFile(courseKey, lessonSlug, lang);
   if (!found) throw new AppError(404, 'This lesson has no tests');
   const spec = JSON.parse(fs.readFileSync(found.file, 'utf8')) as WebTestsSpec;
   const files = siteFiles(courseKey, code);

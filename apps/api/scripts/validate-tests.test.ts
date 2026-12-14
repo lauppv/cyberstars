@@ -10,11 +10,13 @@ import {
   auditKinds,
   auditHarness,
   auditWebSpec,
+  auditEmbeddedSpec,
   MAX_CASES,
   MAX_WEB_CASES,
   sameButWords,
 } from './validate-tests.js';
 import type { WebTestsSpec } from '@cyberstars/shared/webTests';
+import type { EmbeddedTestsSpec } from '@cyberstars/shared/embeddedTests';
 
 // The corpus regression: if anyone edits a -tests.json / -solution.md so an
 // inject key no longer resolves, or drops a RO tests file for an injection
@@ -588,5 +590,83 @@ describe('sameButWords', () => {
     const base = write(english);
     fs.rmSync(path.join(base, 'page-tests.json'));
     expect(sameButWords(base, path.join(base, 'ro'), 'page')).toMatch(/no English tests file/);
+  });
+});
+
+describe('auditEmbeddedSpec', () => {
+  const blink = { kind: 'blink', pin: 13, period: 1, label: 'The LED blinks' };
+  const audit = (cases: object[]) => auditEmbeddedSpec({ cases } as unknown as EmbeddedTestsSpec);
+  const one = (check: object, scenario: object = { seconds: 5, devices: ['motors', 'led'] }) =>
+    audit([{ name: 'A case', visible: true, scenario, checks: [check] }]);
+
+  it('passes a spec the judge reads', () => {
+    expect(
+      audit([
+        { name: 'Blinks', visible: true, scenario: { seconds: 3 }, checks: [blink] },
+        {
+          name: 'Drives',
+          scenario: { seconds: 10, devices: ['motors'], randomRocks: { count: 5, within: 10 } },
+          checks: [
+            { kind: 'noCrash', label: 'No crash' },
+            { kind: 'distance', min: 2, label: 'Two metres' },
+            { kind: 'neverHigh', pin: 5, while: { pin: 8, level: 1 }, label: 'Stops' },
+            { kind: 'serial', output: 'GO', comparator: 'exact', label: 'Says GO' },
+          ],
+        },
+      ]),
+    ).toEqual([]);
+  });
+
+  it('refuses an unknown check, a key a check does not take and a check with no label', () => {
+    expect(one({ kind: 'glows', pin: 13, label: 'x' })).toEqual(['case 0: unknown check "glows"']);
+    expect(one({ ...blink, colour: 'red' })).toEqual(['case 0: blink: unknown key "colour"']);
+    expect(one({ ...blink, label: ' ' })).toEqual(['case 0: blink: no label']);
+  });
+
+  it('refuses a pin the board does not have', () => {
+    expect(one({ ...blink, pin: 20 })).toEqual([
+      'case 0: blink: pin 20 is not a pin of the board (0-19)',
+    ]);
+    expect(one({ kind: 'neverHigh', pin: 5, while: { pin: -1, level: 1 }, label: 'x' })).toEqual([
+      'case 0: neverHigh: while.pin -1 is not a pin of the board (0-19)',
+    ]);
+  });
+
+  it('refuses a moment outside the run and checks that miss what they need', () => {
+    expect(one({ kind: 'level', pin: 13, at: 6, level: 1, label: 'x' })).toEqual([
+      'case 0: level: at must be a moment of the run (0 to 5 s)',
+    ]);
+    expect(one({ ...blink, from: 3, to: 2 })).toEqual(['case 0: blink: from must come before to']);
+    expect(one({ ...blink, high: 2 })).toEqual([
+      'case 0: blink: high must be shorter than the period',
+    ]);
+    expect(one({ kind: 'distance', label: 'x' })).toEqual([
+      'case 0: distance: needs a min, a max or both',
+    ]);
+    expect(one({ kind: 'noCrash', label: 'x' }, { seconds: 5 })).toEqual([
+      "case 0: noCrash: the rover's checks need the scenario's motors",
+    ]);
+  });
+
+  it('refuses a scenario that does not read, two cases of one name and no checks', () => {
+    expect(
+      audit([
+        { name: 'A', scenario: { seconds: 5, devices: ['laser'] }, checks: [blink] },
+        { name: 'A', scenario: { seconds: 5 }, checks: [] },
+      ]),
+    ).toEqual([
+      'case 0: devices[0] must be one of motors, led',
+      'case 1: another case is named "A"',
+      'case 1: no checks',
+    ]);
+    expect(audit([])).toEqual(['no cases']);
+  });
+
+  it('refuses a case or a lesson over its time', () => {
+    expect(one(blink, { seconds: 21 })).toEqual(["case 0: 21 s is past a case's 20 s"]);
+    const long = { name: 'x', scenario: { seconds: 15 }, checks: [blink] };
+    expect(audit([long, { ...long, name: 'y' }, { ...long, name: 'z' }])).toEqual([
+      "the cases run 45 s together, past a lesson's 30 s",
+    ]);
   });
 });

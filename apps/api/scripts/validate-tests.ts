@@ -13,7 +13,11 @@
 //   3. A web lesson's tests (CYB-110) have the shape the web judge reads, and
 //      every page a case opens is in the lesson's site: a step the runner
 //      doesn't know would be judged as passed or break the run.
-//   4. Hidden parts: a challenge's <slug>-harness.md wraps the student's
+//   4. An embedded lesson's tests (#752) have the shape the embedded judge
+//      reads: every scenario reads, every check is one it knows with what it
+//      needs, on a pin the board has, inside its case's time, and the cases
+//      keep to the time a lesson may take.
+//   5. Hidden parts: a challenge's <slug>-harness.md wraps the student's
 //      function, so structure rules and injection would see the hidden code
 //      too (a required loop found in the input reading): a lesson with one has
 //      neither. Its solution is only the function, so it must define the one
@@ -34,9 +38,18 @@ import { defines, readHarness, type Harness } from '../src/services/harness.js';
 import type { LessonTestsSpec } from '@cyberstars/shared/tests';
 import {
   CODE_LANGUAGES,
+  EMBEDDED_COURSE_KEYS,
   MULTI_LANGUAGE_COURSE_KEYS,
   WEB_COURSE_KEYS,
 } from '@cyberstars/shared/constants';
+import {
+  EMBEDDED_CASE_SECONDS_MAX,
+  EMBEDDED_CHECK_KINDS,
+  EMBEDDED_LESSON_SECONDS_MAX,
+  type EmbeddedTestsSpec,
+} from '@cyberstars/shared/embeddedTests';
+import { ScenarioError, parseScenario, type Scenario } from '@cyberstars/embedded-sim/scenario';
+import { PIN_COUNT } from '@cyberstars/embedded-sim/wiring';
 import { isValidWebPath, parseWebFiles } from '@cyberstars/shared/webFiles';
 import {
   WEB_ACTION_KEYS,
@@ -944,6 +957,227 @@ function checkWebCourses(problems: Problem[]): void {
   }
 }
 
+// ── Embedded lessons (#752) ─────────────────────────────────────────────────
+
+// The keys each kind of check takes, besides `kind` and `label`
+const EMBEDDED_CHECK_KEYS: Record<string, string[]> = {
+  level: ['pin', 'at', 'level'],
+  blink: ['pin', 'period', 'high', 'from', 'to', 'within'],
+  duty: ['pin', 'duty', 'from', 'to', 'within'],
+  neverHigh: ['pin', 'while', 'reaction', 'from', 'to'],
+  serial: ['output', 'comparator'],
+  distance: ['min', 'max'],
+  reach: ['x', 'z', 'within'],
+  noCrash: [],
+  heading: ['degrees', 'within'],
+};
+const EMBEDDED_ROVER_CHECKS = new Set(['distance', 'reach', 'noCrash', 'heading']);
+const COMPARATORS = new Set(['exact', 'trimmed', 'masked', 'unordered']);
+
+const isNumber = (value: unknown): value is number =>
+  typeof value === 'number' && Number.isFinite(value);
+
+// What is wrong with one check of a case whose scenario is `scenario`
+function auditEmbeddedCheck(check: Record<string, unknown>, scenario: Scenario | null): string[] {
+  const problems: string[] = [];
+  const kind = check.kind as string;
+  if (!(EMBEDDED_CHECK_KINDS as readonly string[]).includes(kind)) {
+    return [`unknown check "${String(kind)}"`];
+  }
+  if (typeof check.label !== 'string' || !check.label.trim()) problems.push(`${kind}: no label`);
+  const allowed = new Set(['kind', 'label', ...EMBEDDED_CHECK_KEYS[kind]]);
+  for (const key of Object.keys(check)) {
+    if (!allowed.has(key)) problems.push(`${kind}: unknown key "${key}"`);
+  }
+  const pin = (value: unknown, where: string) => {
+    if (!Number.isInteger(value) || (value as number) < 0 || (value as number) >= PIN_COUNT) {
+      problems.push(
+        `${kind}: ${where} ${String(value)} is not a pin of the board (0-${PIN_COUNT - 1})`,
+      );
+    }
+  };
+  const seconds = scenario?.seconds ?? Infinity;
+  const moment = (key: string, required = false) => {
+    const value = check[key];
+    if (value === undefined && !required) return;
+    if (!isNumber(value) || value < 0 || value > seconds) {
+      problems.push(`${kind}: ${key} must be a moment of the run (0 to ${seconds} s)`);
+    }
+  };
+  const positive = (key: string, required = true) => {
+    const value = check[key];
+    if (value === undefined && !required) return;
+    if (!isNumber(value) || value <= 0) problems.push(`${kind}: ${key} must be a number above 0`);
+  };
+
+  if (EMBEDDED_CHECK_KEYS[kind].includes('pin')) pin(check.pin, 'pin');
+  for (const key of ['at', 'from', 'to']) {
+    if (EMBEDDED_CHECK_KEYS[kind].includes(key)) moment(key, key === 'at');
+  }
+  if (isNumber(check.from) && isNumber(check.to) && check.from >= check.to) {
+    problems.push(`${kind}: from must come before to`);
+  }
+  switch (kind) {
+    case 'level':
+      if (check.level !== 0 && check.level !== 1) problems.push('level: level must be 0 or 1');
+      break;
+    case 'blink':
+      positive('period');
+      positive('high', false);
+      positive('within', false);
+      if (isNumber(check.high) && isNumber(check.period) && check.high >= check.period) {
+        problems.push('blink: high must be shorter than the period');
+      }
+      break;
+    case 'duty':
+      if (!isNumber(check.duty) || check.duty < 0 || check.duty > 1) {
+        problems.push('duty: duty must be a share from 0 to 1');
+      }
+      positive('within', false);
+      break;
+    case 'neverHigh': {
+      positive('reaction', false);
+      const cond = check.while as Record<string, unknown> | undefined;
+      if (cond !== undefined) {
+        if (typeof cond !== 'object' || cond === null)
+          problems.push('neverHigh: while must be an object');
+        else {
+          pin(cond.pin, 'while.pin');
+          if (cond.level !== 0 && cond.level !== 1)
+            problems.push('neverHigh: while.level must be 0 or 1');
+          if (Object.keys(cond).some((key) => key !== 'pin' && key !== 'level')) {
+            problems.push('neverHigh: while takes only pin and level');
+          }
+        }
+      }
+      break;
+    }
+    case 'serial':
+      if (typeof check.output !== 'string') problems.push('serial: no output');
+      if (check.comparator !== undefined && !COMPARATORS.has(check.comparator as string)) {
+        problems.push(`serial: unknown comparator "${String(check.comparator)}"`);
+      }
+      break;
+    case 'distance':
+      if (check.min === undefined && check.max === undefined) {
+        problems.push('distance: needs a min, a max or both');
+      }
+      for (const key of ['min', 'max']) {
+        if (check[key] !== undefined && (!isNumber(check[key]) || (check[key] as number) < 0)) {
+          problems.push(`distance: ${key} must be metres, 0 or more`);
+        }
+      }
+      if (isNumber(check.min) && isNumber(check.max) && check.min > check.max) {
+        problems.push('distance: min is more than max');
+      }
+      break;
+    case 'reach':
+      if (!isNumber(check.x) || !isNumber(check.z)) problems.push('reach: needs x and z');
+      positive('within');
+      break;
+    case 'heading':
+      if (!isNumber(check.degrees)) problems.push('heading: needs degrees');
+      if (!isNumber(check.within) || check.within <= 0 || check.within > 180) {
+        problems.push('heading: within must be from 0 to 180 degrees');
+      }
+      break;
+  }
+  if (EMBEDDED_ROVER_CHECKS.has(kind) && scenario && !scenario.devices.includes('motors')) {
+    problems.push(`${kind}: the rover's checks need the scenario's motors`);
+  }
+  return problems;
+}
+
+// Pure checker: what is wrong with an embedded lesson's tests file
+export function auditEmbeddedSpec(spec: EmbeddedTestsSpec): string[] {
+  const messages: string[] = [];
+  const cases = Array.isArray(spec.cases) ? spec.cases : [];
+  if (cases.length === 0) messages.push('no cases');
+  const names = new Set<string>();
+  let total = 0;
+  for (const [i, testCase] of cases.entries()) {
+    const at = `case ${i}`;
+    const name = typeof testCase.name === 'string' ? testCase.name.trim() : '';
+    if (!name) messages.push(`${at}: no name`);
+    else if (names.has(name)) messages.push(`${at}: another case is named "${name}"`);
+    names.add(name);
+    if (testCase.visible !== undefined && typeof testCase.visible !== 'boolean') {
+      messages.push(`${at}: visible must be true or false`);
+    }
+    const extra = Object.keys(testCase).find(
+      (key) => !['name', 'visible', 'scenario', 'checks'].includes(key),
+    );
+    if (extra) messages.push(`${at}: unknown key "${extra}"`);
+    let scenario: Scenario | null = null;
+    try {
+      scenario = parseScenario(testCase.scenario);
+    } catch (err) {
+      if (!(err instanceof ScenarioError)) throw err;
+      messages.push(`${at}: ${err.message}`);
+    }
+    if (scenario) {
+      total += scenario.seconds;
+      if (scenario.seconds > EMBEDDED_CASE_SECONDS_MAX) {
+        messages.push(
+          `${at}: ${scenario.seconds} s is past a case's ${EMBEDDED_CASE_SECONDS_MAX} s`,
+        );
+      }
+    }
+    const checks = Array.isArray(testCase.checks) ? testCase.checks : [];
+    if (checks.length === 0) messages.push(`${at}: no checks`);
+    for (const check of checks) {
+      for (const problem of auditEmbeddedCheck(
+        check as unknown as Record<string, unknown>,
+        scenario,
+      )) {
+        messages.push(`${at}: ${problem}`);
+      }
+    }
+  }
+  if (total > EMBEDDED_LESSON_SECONDS_MAX) {
+    messages.push(
+      `the cases run ${total} s together, past a lesson's ${EMBEDDED_LESSON_SECONDS_MAX} s`,
+    );
+  }
+  return messages;
+}
+
+// Every embedded course's tested lessons: a solution, the spec's shape, and
+// a RO spec, on its own RO solution or with only the English one's words changed
+function checkEmbeddedCourses(problems: Problem[]): void {
+  for (const courseKey of EMBEDDED_COURSE_KEYS) {
+    const baseDir = contentDir(courseKey);
+    const roDir = path.join(baseDir, 'ro');
+    for (const [dir, where] of [
+      [baseDir, ''],
+      [roDir, 'ro/'],
+    ] as const) {
+      for (const slug of listTestedSlugs(dir)) {
+        const own = path.join(dir, `${slug}-solution.md`);
+        const english = where === 'ro/' && !fs.existsSync(own);
+        if (english) {
+          const message = sameButWords(baseDir, roDir, slug);
+          if (message) problems.push({ courseKey, slug, message: `ro/${slug}: ${message}` });
+        }
+        if (!fs.existsSync(english ? path.join(baseDir, `${slug}-solution.md`) : own)) {
+          problems.push({
+            courseKey,
+            slug,
+            message: `${where}${slug}: tests file has no solution`,
+          });
+          continue;
+        }
+        const spec = JSON.parse(
+          fs.readFileSync(path.join(dir, `${slug}${TESTS_SUFFIX}`), 'utf8'),
+        ) as EmbeddedTestsSpec;
+        for (const message of auditEmbeddedSpec(spec)) {
+          problems.push({ courseKey, slug, message: `${where}${slug}: ${message}` });
+        }
+      }
+    }
+  }
+}
+
 export async function collectProblems(): Promise<Problem[]> {
   const problems: Problem[] = [];
 
@@ -1013,6 +1247,7 @@ export async function collectProblems(): Promise<Problem[]> {
   }
 
   checkWebCourses(problems);
+  checkEmbeddedCourses(problems);
   return problems;
 }
 
@@ -1020,7 +1255,7 @@ export async function collectProblems(): Promise<Problem[]> {
 async function main(): Promise<void> {
   const problems = await collectProblems();
   if (problems.length === 0) {
-    const count = CODE_JUDGE_COURSES.length + WEB_COURSE_KEYS.length;
+    const count = CODE_JUDGE_COURSES.length + WEB_COURSE_KEYS.length + EMBEDDED_COURSE_KEYS.length;
     console.log(
       `validate-tests: OK, all inject keys resolve and locales are paired (${count} courses).`,
     );

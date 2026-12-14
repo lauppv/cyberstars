@@ -7,8 +7,9 @@
 /**
  * A level the pin took at a cycle, or a stretch where it repeated: high at
  * `from + k * period` for `high` cycles, up to `to`, its last edge, which left
- * it at `ends` until the next entry (`period` and `high` are rounded means, so
- * they can't say it over a long stretch). A pin starts low at cycle 0.
+ * it at `ends` until the next entry. `period` is the exact mean, not rounded,
+ * so `from + k * period` lands on the stretch's last rise however long it is;
+ * `high` is a rounded mean. A pin starts low at cycle 0.
  */
 export type PinEntry =
   | { at: number; level: 0 | 1 }
@@ -74,6 +75,11 @@ export class PinTrace {
     if (level === 1) this.findStretch();
   }
 
+  /** The pin had to drop an entry: what it did after its last one is lost */
+  get truncated(): boolean {
+    return this.full;
+  }
+
   /** Cycles the pin spent high from the start of the run to `cycle` */
   highCycles(cycle: number): number {
     return this.highBefore + (this.level === 1 ? cycle - this.lastChange : 0);
@@ -87,7 +93,7 @@ export class PinTrace {
         : {
             from: entry.from,
             to: entry.to,
-            period: Math.round(entry.periodSum / entry.periods),
+            period: entry.periodSum / entry.periods,
             high: Math.round(entry.highSum / entry.highs),
             ends: entry.to === entry.lastRise ? 1 : 0,
           },

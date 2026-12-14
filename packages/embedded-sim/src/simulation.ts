@@ -44,8 +44,8 @@ export interface Report {
   clockHz: number;
   /** The cycle the run stopped at */
   cycles: number;
-  /** Every pin that changed, in pin order */
-  pins: { pin: number; entries: PinEntry[] }[];
+  /** Every pin that changed, in pin order; `truncated` on one that stopped recording */
+  pins: { pin: number; entries: PinEntry[]; truncated?: true }[];
   /** A pin stopped recording because the run spent its entries */
   pinsTruncated: boolean;
   serial: string;
@@ -140,8 +140,11 @@ export class Simulation {
     if (pointKey(now) !== this.lastPoint) path.push(now);
     const pins: Report['pins'] = [];
     for (let pin = 0; pin < PIN_COUNT; pin++) {
-      const entries = this.board.pins[pin].entries();
-      if (entries.length) pins.push({ pin, entries });
+      const trace = this.board.pins[pin];
+      const entries = trace.entries();
+      // A pin cut off before its first entry still changed
+      if (trace.truncated) pins.push({ pin, entries, truncated: true });
+      else if (entries.length) pins.push({ pin, entries });
     }
     return {
       clockHz: CLOCK_HZ,
