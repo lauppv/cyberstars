@@ -288,3 +288,42 @@ test('the board’s button presses under the mouse, and the distance sensor says
   await expect(pin12).toHaveAttribute('data-level', '1');
   await expect(page.locator('[data-serial]')).toHaveText('pressed\n');
 });
+
+// Timer 0's PWM on pin 5 at analogWrite(5, 64): high 65 of every 256 counts
+const PWM = [
+  'void setup() {',
+  '  pinMode(4, OUTPUT);',
+  '  digitalWrite(4, HIGH);',
+  '  analogWrite(5, 64);',
+  '}',
+  '',
+  'void loop() {',
+  '}',
+].join('\n');
+
+test('the scope holds the PWM on pin 5 still and reads its duty', async ({ authedPage: page }) => {
+  await giveTheCourseALesson(page, {
+    seconds: 20,
+    devices: ['motors'],
+    scope: {
+      pins: [5],
+      trigger: { pin: 5, edge: 'rise' },
+      span: 0.005,
+      readings: [{ kind: 'duty', pin: 5 }],
+    },
+  });
+  await page.goto(`/lesson/${COURSE}/${SLUG}`);
+  const scope = page.locator('[data-scope]');
+  await expect(scope).toContainText('Press Run to see the signals.');
+  await expect(scope.locator('[data-span]')).toHaveText('5 ms wide');
+
+  await writeCode(page, PWM);
+  await page.getByRole('button', { name: /Run$/ }).click();
+  await expect(scope.locator('[data-readings]')).toHaveText('5 SPEED is HIGH 25% of the time', {
+    timeout: 30_000,
+  });
+  await scope.getByRole('button', { name: 'Show less time' }).click();
+  await expect(scope.locator('[data-span]')).toHaveText('2 ms wide');
+  await expect(scope.locator('[data-readings]')).toHaveText('5 SPEED is HIGH 25% of the time');
+  await scope.screenshot({ path: process.env.SCOPE_SHOT ?? test.info().outputPath('scope.png') });
+});
