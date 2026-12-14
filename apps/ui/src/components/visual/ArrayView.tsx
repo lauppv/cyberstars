@@ -115,7 +115,7 @@ export function ArrayView({
                 sorted
                   ? 'border-2 border-[var(--success)] bg-[rgba(139,185,140,0.25)] text-[#dcecdc]'
                   : compared
-                    ? 'border-2 border-[var(--accent)] bg-[rgba(197,170,123,0.25)] text-[#e3caa2]'
+                    ? 'border-2 border-[var(--accent)] bg-[rgba(154,181,200,0.25)] text-[#c7dbe8]'
                     : 'border border-[var(--border)] bg-[var(--glass)] text-[var(--text)]'
               }`}
               style={{ width: boxWidth, transform: at(pos), fontSize }}

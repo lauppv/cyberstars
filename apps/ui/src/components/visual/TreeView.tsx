@@ -99,7 +99,7 @@ export function TreeView({
 
   const onPath = (place: number) => to.path.includes(place);
   const litEdge = (place: number) => onPath(place) && onPath(parentOf(place));
-  // A node being looked at is brass, one already dealt with green
+  // A node being looked at is blue-grey, one already dealt with green
   const stateOf = (place: number) =>
     to.focus.includes(place) || onPath(place)
       ? 'focused'
