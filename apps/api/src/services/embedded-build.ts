@@ -224,6 +224,25 @@ export function parseBuildErrors(stderr: string): BuildError[] {
   return errors.slice(0, MAX_ERRORS);
 }
 
+// Compiles a sketch `prepareSketch` made, in a container of the embedded
+// sandbox the caller holds: the hex, or the errors the student may see. The
+// judge (embedded-tests.ts) builds this way too, in the container it runs in.
+export async function compileIn(containerId: string, source: string): Promise<BuildResult> {
+  // Nothing of an earlier run stays for the compiler to find
+  await dockerExec(
+    ['exec', '-i', containerId, 'sh', '-c', 'rm -rf /work/* && cat > /work/sketch.cpp'],
+    WRITE_TIMEOUT_MS,
+    source,
+  );
+  const { stdout, stderr, status } = await dockerRun(
+    ['exec', containerId, 'build-sketch'],
+    BUILD_TIMEOUT_MS,
+  );
+  if (status === 0 && stdout.startsWith(':')) return { hex: stdout };
+  if (status === 1 || status === 2) return { errors: parseBuildErrors(stderr) };
+  throw new Error(`build-sketch exited with ${status}: ${stderr.slice(0, 200)}`);
+}
+
 // Builds `code` in the owner's container. It counts as a code run, since
 // the program then runs in the browser: the editor's limits and a guest's
 // budget (startCodeRun), the same line for a busy sandbox, one run at a time
@@ -248,21 +267,7 @@ export async function buildSketch(
         ownerKey,
         EMBEDDED_LANGUAGE,
         guestIp,
-        async (containerId) => {
-          // Nothing of an earlier run stays for the compiler to find
-          await dockerExec(
-            ['exec', '-i', containerId, 'sh', '-c', 'rm -rf /work/* && cat > /work/sketch.cpp'],
-            WRITE_TIMEOUT_MS,
-            source,
-          );
-          const { stdout, stderr, status } = await dockerRun(
-            ['exec', containerId, 'build-sketch'],
-            BUILD_TIMEOUT_MS,
-          );
-          if (status === 0 && stdout.startsWith(':')) return { hex: stdout };
-          if (status === 1 || status === 2) return { errors: parseBuildErrors(stderr) };
-          throw new Error(`build-sketch exited with ${status}: ${stderr.slice(0, 200)}`);
-        },
+        (containerId) => compileIn(containerId, source),
         'The build failed, please try again',
       );
     } finally {
