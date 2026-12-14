@@ -48,8 +48,14 @@ export function PassedCases({ cases }: { cases: TestCaseResult[] }) {
       <Disclosure title={t('tests.passedCases', { count: passed.length })} strong>
         <ul className="flex flex-col gap-1 list-none m-0 p-0">
           {passed.map((c) =>
-            // A web lesson's case has no input or output to open on, only what it looked at
-            c.name ? (
+            // A web or embedded lesson's case has no input or output to open
+            // on, only what it looked at; a hidden embedded one not even a name
+            c.name ||
+            (!c.load &&
+              !c.inject &&
+              c.stdin === undefined &&
+              c.expected === undefined &&
+              c.actual === undefined) ? (
               <li
                 key={c.index}
                 className="flex items-center gap-1.5 py-1 text-[13px] text-[var(--text2)]"
