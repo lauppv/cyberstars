@@ -1,6 +1,7 @@
 import type { Prisma } from '@prisma/client';
 import { prisma } from '../config/db.js';
 import { BOT_EMAIL_ENDINGS, PEOPLE } from './user.repository.js';
+import { TOUR_LESSON } from '@cyberstars/shared/constants';
 import type { AdminUserStats, AdminProgressStats, AdminTutorStats } from '@cyberstars/shared/admin';
 
 function daysAgo(days: number): Date {
@@ -36,44 +37,53 @@ export async function userStats(): Promise<AdminUserStats> {
   };
 }
 
+// The tour lesson is left out: every new account is held on it, so it would
+// top every list and count everyone as having started Python.
+const NOT_TOUR: Prisma.UserLessonProgressWhereInput = {
+  NOT: { courseKey: TOUR_LESSON.courseKey, lessonSlug: TOUR_LESSON.slug },
+};
+
 export async function progressStats(): Promise<AdminProgressStats> {
-  const where = { completed: true, user: PEOPLE };
-  const [totalCompletions, courseUserGroups, lessonGroups] = await Promise.all([
-    prisma.userLessonProgress.count({ where }),
-    prisma.userLessonProgress.groupBy({ by: ['courseKey', 'userId'], where }),
+  // Opening a lesson leaves a row (trackAccess), completing it marks the row
+  const opened = { user: PEOPLE, ...NOT_TOUR };
+  const completed = { ...opened, completed: true };
+  const [totalCompletions, openers, finishers, completionCounts, lessonGroups] = await Promise.all([
+    prisma.userLessonProgress.count({ where: completed }),
+    prisma.userLessonProgress.groupBy({ by: ['courseKey', 'userId'], where: opened }),
+    prisma.userLessonProgress.groupBy({ by: ['courseKey', 'userId'], where: completed }),
+    prisma.userLessonProgress.groupBy({
+      by: ['courseKey'],
+      where: completed,
+      _count: { _all: true },
+    }),
     prisma.userLessonProgress.groupBy({
       by: ['courseKey', 'lessonSlug'],
-      where,
+      where: completed,
       _count: { _all: true },
       orderBy: { _count: { lessonSlug: 'desc' } },
       take: 10,
     }),
   ]);
 
-  // groupBy on [courseKey, userId] yields one row per (course, user), so the
-  // number of rows for a course is its distinct-learner count.
-  const learnersByCourse = new Map<string, Set<number>>();
-  for (const g of courseUserGroups) {
-    const learners = learnersByCourse.get(g.courseKey) ?? new Set<number>();
-    learners.add(g.userId);
-    learnersByCourse.set(g.courseKey, learners);
-  }
+  // groupBy on [courseKey, userId] yields one row per (course, student), so a
+  // course's rows are its distinct students.
+  const perCourse = (rows: { courseKey: string }[]) => {
+    const counts = new Map<string, number>();
+    for (const r of rows) counts.set(r.courseKey, (counts.get(r.courseKey) ?? 0) + 1);
+    return counts;
+  };
+  const opens = perCourse(openers);
+  const learners = perCourse(finishers);
+  const completions = new Map(completionCounts.map((c) => [c.courseKey, c._count._all]));
 
-  // Completions per course need a separate aggregate (the query above requested
-  // no _count).
-  const completionCounts = await prisma.userLessonProgress.groupBy({
-    by: ['courseKey'],
-    where,
-    _count: { _all: true },
-  });
-
-  const byCourse = completionCounts
-    .map((c) => ({
-      courseKey: c.courseKey,
-      completions: c._count._all,
-      learners: learnersByCourse.get(c.courseKey)?.size ?? 0,
+  const byCourse = [...opens.keys()]
+    .map((courseKey) => ({
+      courseKey,
+      opened: opens.get(courseKey) ?? 0,
+      learners: learners.get(courseKey) ?? 0,
+      completions: completions.get(courseKey) ?? 0,
     }))
-    .sort((a, b) => b.completions - a.completions);
+    .sort((a, b) => b.opened - a.opened || b.completions - a.completions);
 
   const topLessons = lessonGroups.map((g) => ({
     courseKey: g.courseKey,
