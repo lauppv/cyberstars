@@ -55,11 +55,18 @@ export const GIT_COURSE_KEY = 'git';
 // preview (packages/shared/webFiles.ts) instead of one file of code.
 export const WEB_COURSE_KEYS: readonly string[] = ['web-dev'];
 
+// The Embedded Programming course: C built for a small chip (#750) that drives
+// a rover on Mars, emulated in the student's browser. A kind of its own,
+// neither the editor's code courses nor the terminal's
+export const EMBEDDED_COURSE_KEY = 'embedded';
+export const EMBEDDED_COURSE_KEYS = [EMBEDDED_COURSE_KEY] as const;
+
 // The feature a course waits on while it is in preview (PREVIEW_FEATURES):
-// the web courses on Web Development, Git on its own
+// the web courses on Web Development, Git and Embedded Programming on their own
 const COURSE_FEATURES: Record<string, FeatureKey> = {
   ...Object.fromEntries(WEB_COURSE_KEYS.map((key) => [key, 'webDevelopment' as const])),
   [GIT_COURSE_KEY]: 'gitCourse',
+  [EMBEDDED_COURSE_KEY]: 'embeddedCourse',
 };
 
 export function courseFeature(courseKey: string): FeatureKey | null {
@@ -79,6 +86,7 @@ export const LISTED_COURSE_KEYS: readonly string[] = [
   ...MAIN_COURSE_KEYS,
   ...TERMINAL_COURSE_KEYS,
   ...WEB_COURSE_KEYS,
+  ...EMBEDDED_COURSE_KEYS,
 ].filter((key) => !isClosedCourse(key));
 
 // The lesson every new account is walked through before the rest of the app

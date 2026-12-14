@@ -20,6 +20,7 @@ import {
   MAIN_COURSE_KEYS,
   TERMINAL_COURSE_KEYS,
   WEB_COURSE_KEYS,
+  EMBEDDED_COURSE_KEYS,
   CODE_LANGUAGES,
   isBeta,
   isMultiLanguage,
@@ -146,11 +147,17 @@ export function CoursesPage() {
   }, [serverCourses, progressMap, t]);
 
   // The cards shown: the web courses inside Web Development, else the others.
-  // A course waiting on its own feature (Git) shows to everyone, Coming soon
-  // and dimmed while in preview, but opens only for those the feature lets in
+  // A course waiting on its own feature (Git, Embedded Programming) shows to
+  // everyone, Coming soon and dimmed while in preview, but opens only for
+  // those the feature lets in
   const role = user?.role;
   const allCourses = useMemo(
-    () => courseData(inWeb ? WEB_COURSE_KEYS : [...MAIN_COURSE_KEYS, ...TERMINAL_COURSE_KEYS]),
+    () =>
+      courseData(
+        inWeb
+          ? WEB_COURSE_KEYS
+          : [...MAIN_COURSE_KEYS, ...TERMINAL_COURSE_KEYS, ...EMBEDDED_COURSE_KEYS],
+      ),
     [courseData, inWeb],
   );
   const opens = (key: string) => {
@@ -297,7 +304,12 @@ function CourseCard({
       badge={badge?.text ?? t('common.xpTotal', { xp: c.totalXp })}
       badgeTone={badge?.tone}
       description={c.desc}
-      count={{ n: c.lessonCount, noun: t('courses.lessons', { count: c.lessonCount }) }}
+      // A course registered before its lessons are written shows no count
+      count={
+        c.lessonCount > 0
+          ? { n: c.lessonCount, noun: t('courses.lessons', { count: c.lessonCount }) }
+          : undefined
+      }
       progress={
         c.progress > 0
           ? { pct: c.progress, label: t('courses.percentComplete', { pct: c.progress }) }

@@ -43,6 +43,14 @@ const GLYPHS: Record<string, ReactNode> = {
       <circle cx="12" cy="18" r="3.4" fill="currentColor" stroke="none" />
     </>
   ),
+  // A chip with three pins on each side, its first pin marked
+  embedded: (
+    <>
+      <rect x="-11" y="-15" width="22" height="30" rx="2" />
+      <path d="M-11 -8 H-18 M-11 0 H-18 M-11 8 H-18 M11 -8 H18 M11 0 H18 M11 8 H18" />
+      <circle cx="-5" cy="-9" r="2.2" fill="currentColor" stroke="none" />
+    </>
+  ),
   'trees-graphs': (
     <>
       <circle cx="0" cy="-12" r="5" />

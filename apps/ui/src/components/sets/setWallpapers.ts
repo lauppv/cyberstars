@@ -137,6 +137,39 @@ git rebase main
 git tag v1.0.0
 git fetch --prune origin
 git restore notes.md`,
+  embedded: `const uint8_t LED = 13;
+const uint8_t TRIG = 7;
+const uint8_t ECHO = 8;
+
+volatile uint16_t ticks = 0;
+
+void countTick() {
+  ticks++;
+}
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  pinMode(TRIG, OUTPUT);
+  pinMode(ECHO, INPUT);
+  attachInterrupt(digitalPinToInterrupt(2), countTick, RISING);
+  Serial.begin(9600);
+}
+
+void loop() {
+  digitalWrite(TRIG, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG, LOW);
+  uint16_t cm = pulseIn(ECHO, HIGH) / 58;
+
+  if (cm < 30) {
+    analogWrite(5, 0);
+    digitalWrite(LED, HIGH);
+  } else {
+    analogWrite(5, 180);
+    digitalWrite(LED, LOW);
+  }
+  Serial.println(cm);
+}`,
   web: `<!doctype html>
 <html lang="en">
 <head>

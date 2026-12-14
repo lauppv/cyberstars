@@ -23,6 +23,7 @@ const LANGUAGE_META: Record<string, CourseMeta> = {
   c: { icon: '⚙️', color: '#A8B9CC', label: 'C', langLabel: 'C' },
   linux: { icon: '🐧', color: '#FCC624', label: 'Linux', langLabel: 'Bash' },
   git: { icon: '🌿', color: '#F05032', label: 'Git', langLabel: 'Git' },
+  embedded: { icon: '🤖', color: '#14B8A6', label: 'Embedded Programming', langLabel: 'C' },
   // Taught in Python, Java and C, so its editor shows the one picked instead.
   'trees-graphs': {
     icon: '🌳',

@@ -154,6 +154,7 @@ export function SetCard({
         <div className="flex items-center gap-3.5 mb-3.5">
           <CourseMark courseKey={setKey} />
           <div className="flex-1 min-w-0">
+            {/* A long title (Embedded Programming on a phone) wraps to two lines */}
             <h2 className="m-0 text-base font-bold mb-0.5 flex items-center gap-2 tracking-[-0.2px]">
               {onOpen ? (
                 // The drawer from the keyboard too, where the card's own button is Continue
@@ -163,12 +164,12 @@ export function SetCard({
                     e.stopPropagation();
                     onOpen();
                   }}
-                  className="truncate p-0 bg-transparent border-0 text-inherit [font:inherit] text-left cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-[var(--course)]"
+                  className="min-w-0 line-clamp-2 text-balance p-0 bg-transparent border-0 text-inherit [font:inherit] text-left cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-[var(--course)]"
                 >
                   {title}
                 </button>
               ) : (
-                <span className="truncate">{title}</span>
+                <span className="min-w-0 line-clamp-2 text-balance">{title}</span>
               )}
               {beta && <BetaBadge hint={betaHint} />}
             </h2>

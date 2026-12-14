@@ -561,7 +561,8 @@
       "trees-graphs": "The structures behind folders, maps and networks, taught in Python, Java or C: every lesson comes in all three, and you can switch language on any of them.",
       "web": "Build web pages from scratch: structure them with HTML, style them with CSS, then bring them to life with JavaScript.",
       "web-dev": "Build a website of your own, page by page: write each page in HTML, style it with CSS, then bring it to life with JavaScript, and see it change as you type.",
-      "git": "Join the team that builds CyberStars and learn Git on its code: save your work in commits, undo mistakes, build on branches, work with teammates and rescue lost work, in a real terminal with a live picture of the history."
+      "git": "Join the team that builds CyberStars and learn Git on its code: save your work in commits, undo mistakes, build on branches, work with teammates and rescue lost work, in a real terminal with a live picture of the history.",
+      "embedded": "Write C for a small chip and drive a rover on Mars, right in your browser: blink its lights, turn its motors, read its sensors, answer signals from base and save its battery. You should already know a little C, since this course teaches what a chip needs."
     },
     "names": {
       "python": "Python",
@@ -575,7 +576,8 @@
       "algo-trees-graphs": "Trees and Graphs Algorithms",
       "web": "Web Development",
       "web-dev": "Web Development",
-      "git": "Git"
+      "git": "Git",
+      "embedded": "Embedded Programming"
     }
   },
   "projects": {
