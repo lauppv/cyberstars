@@ -12,7 +12,7 @@ function frame(change: Partial<Frame> = {}): Frame {
     duty: new Array(20).fill(0),
     outputs: new Array(20).fill(false),
     serial: '',
-    rover: { x: 0, z: 0, heading: 0, crashed: false },
+    rover: { x: 0, z: 0, heading: 0, left: 0, right: 0, crashed: false, crashedInto: null },
     pace: 1,
     done: false,
     ...change,
@@ -55,7 +55,12 @@ describe('RoverPanel', () => {
     expect(container.querySelectorAll('[data-rock]')).toHaveLength(1);
     await act(() => runner.run('x', scenario));
 
-    send(frame({ seconds: 1.26, rover: { x: 0, z: 1.2, heading: 0, crashed: false } }));
+    send(
+      frame({
+        seconds: 1.26,
+        rover: { x: 0, z: 1.2, heading: 0, left: 0, right: 0, crashed: false, crashedInto: null },
+      }),
+    );
     expect(screen.getByText('1.3 s of 10.0 s')).toBeInTheDocument();
     expect(container.querySelector('[data-rover]')).toHaveAttribute(
       'transform',
@@ -65,7 +70,12 @@ describe('RoverPanel', () => {
     send(frame({ seconds: 1.4, pace: 0.5 }));
     expect(screen.getByText(/Slow motion/)).toBeInTheDocument();
 
-    send(frame({ seconds: 2, rover: { x: 0, z: 2.05, heading: 0, crashed: true } }));
+    send(
+      frame({
+        seconds: 2,
+        rover: { x: 0, z: 2.05, heading: 0, left: 0, right: 0, crashed: true, crashedInto: 0 },
+      }),
+    );
     expect(screen.getByRole('status')).toHaveTextContent('It hit a rock');
     expect(screen.queryByText(/Slow motion/)).not.toBeInTheDocument();
 

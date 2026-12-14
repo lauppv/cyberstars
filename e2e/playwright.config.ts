@@ -20,7 +20,12 @@ export default defineConfig({
     },
     {
       name: 'docker',
-      use: { ...devices['Desktop Chrome'] },
+      use: {
+        ...devices['Desktop Chrome'],
+        // WebGL for the embedded rover's 3D scene (#754) on the CPU: without a
+        // GPU the headless shell's default path can lose the context at once
+        launchOptions: { args: ['--use-angle=swiftshader'] },
+      },
       testMatch: /\/code-.*\.spec\.ts$/,
     },
   ],

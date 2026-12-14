@@ -42,6 +42,29 @@ describe('LiveRun', () => {
     expect(last.rover.crashed).toBe(false);
   });
 
+  it("says each side's speed, and which rock the rover hit", () => {
+    const turning = new LiveRun(sketch('turn'), parseScenario({ seconds: 5, devices: ['motors'] }));
+    const rover = playFor(turning, 1).at(-1)!.rover;
+    // A second is over five times the motors' lag, so each side is near its target
+    expect(rover.left).toBeCloseTo((80 / 255) * 0.9, 1);
+    expect(rover.right).toBeCloseTo((200 / 255) * 0.9, 1);
+    expect(rover.crashedInto).toBeNull();
+
+    const crashing = new LiveRun(
+      sketch('drive'),
+      parseScenario({
+        seconds: 5,
+        devices: ['motors'],
+        rocks: [
+          { x: 30, z: 30, r: 1 },
+          { x: 0, z: 1.6, r: 0.4 },
+        ],
+      }),
+    );
+    const last = playFor(crashing, 3).at(-1)!.rover;
+    expect(last).toMatchObject({ crashed: true, crashedInto: 1, left: 0, right: 0 });
+  });
+
   it('hands over what was printed once, in the frame it was printed in', () => {
     const run = new LiveRun(sketch('sleep'), parseScenario({ seconds: 2.2 }));
     const frames = playFor(run, 3);

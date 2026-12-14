@@ -58,7 +58,7 @@ test.afterAll(async () => {
 });
 
 // The lesson in the curriculum and its files, as gen:content would publish them
-async function giveTheCourseALesson(page: Page) {
+async function giveTheCourseALesson(page: Page, setup: object = { seconds: 20, devices: ['led'] }) {
   await addLesson(COURSE, SLUG, 'Blink');
   await page.route('**/curriculum.json', async (route) => {
     const res = await route.fetch();
@@ -77,7 +77,7 @@ async function giveTheCourseALesson(page: Page) {
     },
     [`${SLUG}-code.md`]: { body: STARTER, contentType: 'text/markdown' },
     [`${SLUG}-setup.json`]: {
-      body: JSON.stringify({ seconds: 20, devices: ['led'] }),
+      body: JSON.stringify(setup),
       contentType: 'application/json',
     },
   };
@@ -159,4 +159,73 @@ test('a compile error marks its line, and Run Tests completes the lesson on a pa
     'digitalWrite(13, HIGH);',
     { timeout: 10_000 },
   );
+});
+
+// Both sides forward, a rock 3 m ahead: the rover drives into it
+const DRIVE = [
+  'void setup() {',
+  '  pinMode(4, OUTPUT);',
+  '  pinMode(7, OUTPUT);',
+  '  pinMode(13, OUTPUT);',
+  '  digitalWrite(4, HIGH);',
+  '  digitalWrite(7, HIGH);',
+  '  digitalWrite(13, HIGH);',
+  '  analogWrite(5, 255);',
+  '  analogWrite(6, 255);',
+  '}',
+  '',
+  'void loop() {',
+  '}',
+].join('\n');
+const ROCK_AHEAD = {
+  seconds: 20,
+  devices: ['motors', 'led'],
+  rocks: [{ x: 0, z: 3, r: 0.5 }],
+};
+
+test('the rover drives in 3D and the scene says which rock it hit', async ({
+  authedPage: page,
+}) => {
+  await giveTheCourseALesson(page, ROCK_AHEAD);
+  await page.goto(`/lesson/${COURSE}/${SLUG}`);
+  await expect(page.locator('[data-rover-scene="ready"] canvas')).toBeVisible({
+    timeout: 15_000,
+  });
+  await expect(page.locator('[data-rover-map]')).toHaveCount(0);
+
+  await writeCode(page, DRIVE);
+  await page.getByRole('button', { name: /Run$/ }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'It hit the rock' })).toHaveText(
+    'It hit the rock at x 0.0 m, z 3.0 m',
+    { timeout: 30_000 },
+  );
+});
+
+test('without WebGL the map stands in for the scene, and Run still drives the rover', async ({
+  authedPage: page,
+}) => {
+  // As a browser with WebGL turned off: no context to draw in
+  await page.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      kind: string,
+      ...rest: unknown[]
+    ) {
+      if (kind.includes('webgl')) return null;
+      return (getContext as (...a: unknown[]) => unknown).call(this, kind, ...rest);
+    } as typeof getContext;
+  });
+  await giveTheCourseALesson(page, ROCK_AHEAD);
+  await page.goto(`/lesson/${COURSE}/${SLUG}`);
+  const map = page.locator('[data-rover-map]');
+  await expect(map).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('[data-rover-scene]')).toHaveCount(0);
+
+  await writeCode(page, DRIVE);
+  await page.getByRole('button', { name: /Run$/ }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'It hit a rock' })).toBeVisible({
+    timeout: 30_000,
+  });
+  await expect(map).not.toHaveAttribute('aria-label', /z 0\.0 m/);
 });

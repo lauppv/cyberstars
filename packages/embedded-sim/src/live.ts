@@ -24,8 +24,20 @@ export interface Frame {
   outputs: boolean[];
   /** What the sketch printed during the frame */
   serial: string;
-  /** Metres; heading in degrees, 0 faces +z and 90 faces +x */
-  rover: { x: number; z: number; heading: number; crashed: boolean };
+  /**
+   * Metres; heading in degrees, 0 faces +z and 90 faces +x; each side's
+   * speed in metres a second, negative backwards; the rock it hit, by its
+   * place in placeRocks(scenario), or null
+   */
+  rover: {
+    x: number;
+    z: number;
+    heading: number;
+    left: number;
+    right: number;
+    crashed: boolean;
+    crashedInto: number | null;
+  };
   /** Simulated time over wall time for this frame: 1 keeps up, below 1 is slow motion */
   pace: number;
   /** The scenario's time is up */
@@ -95,7 +107,10 @@ export class LiveRun {
         x: rover.x,
         z: rover.z,
         heading: (rover.heading * 180) / Math.PI,
+        left: rover.left,
+        right: rover.right,
         crashed: rover.crashedInto !== null,
+        crashedInto: rover.crashedInto,
       },
       pace,
       done: this.simulation.done,

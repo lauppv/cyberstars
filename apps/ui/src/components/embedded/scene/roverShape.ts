@@ -1,0 +1,103 @@
+import { HALF_LENGTH, HALF_WIDTH, TRACK } from '@cyberstars/embedded-sim/rover';
+import type { Device } from '@cyberstars/embedded-sim/scenario';
+
+// What the 3D view of the rover (#754) draws and where, worked out without
+// three.js, so it can be tested without a GPU. The simulation's ground is
+// x to the east and z to the north; the scene's is three.js's, y up, so a
+// point of the ground goes to (x, 0, -z): seen from above with north up, east
+// is on the right in both the scene and the map (RoverMap).
+
+/** A wheel's radius and width, in metres */
+export const WHEEL_RADIUS = 0.13;
+export const WHEEL_WIDTH = 0.1;
+
+/** A part of the rover the scene can draw */
+export type RoverPart = 'body' | 'wheels' | 'mast' | 'led';
+
+/**
+ * The parts a lesson's setup draws: the rover itself always, and a part
+ * wired to the board only when the setup wires it. The devices of #758 and
+ * #759 add theirs here.
+ */
+export function partsFor(devices: readonly Device[]): RoverPart[] {
+  const parts: RoverPart[] = ['body', 'wheels', 'mast'];
+  if (devices.includes('led')) parts.push('led');
+  return parts;
+}
+
+/**
+ * Where the six wheels sit on the rover, in its own frame (x to its right,
+ * z backwards, three.js's way, so it faces -z): three on each side, inside
+ * the box the simulation crashes, so a rover that looks clear of a rock is
+ */
+export function wheelPlaces(): { side: 'left' | 'right'; x: number; z: number }[] {
+  const x = HALF_WIDTH - WHEEL_WIDTH / 2;
+  const z = HALF_LENGTH - WHEEL_RADIUS;
+  return (['left', 'right'] as const).flatMap((side) =>
+    [-z, 0, z].map((along) => ({ side, x: side === 'left' ? -x : x, z: along })),
+  );
+}
+
+/** A point of the simulation's ground in the scene */
+export function toScene(x: number, z: number): [number, number, number] {
+  return [x, 0, -z];
+}
+
+/** The rover's turn about the scene's y axis for a heading in degrees */
+export function yawOf(heading: number): number {
+  return (-heading * Math.PI) / 180;
+}
+
+/** How far behind and above the rover the camera starts, in metres */
+const HOME_BACK = 3.4;
+const HOME_UP = 1.5;
+/** The point it looks at, this high over the rover's middle */
+const LOOK_UP = 0.5;
+
+/** Where the camera stands and looks at the start of a run: behind the rover, a little above it */
+export function cameraHome(rover: { x: number; z: number; heading: number }): {
+  position: [number, number, number];
+  target: [number, number, number];
+} {
+  const h = (rover.heading * Math.PI) / 180;
+  // The rover faces (sin h, cos h) on the ground: the camera stands the other way
+  const [x, , z] = toScene(rover.x - Math.sin(h) * HOME_BACK, rover.z - Math.cos(h) * HOME_BACK);
+  const target = toScene(rover.x, rover.z);
+  return { position: [x, HOME_UP, z], target: [target[0], LOOK_UP, target[2]] };
+}
+
+/** Half a tread's width on the ground, in metres */
+const TREAD_HALF = 0.04;
+
+/**
+ * The two tracks the wheels leave along the path (each side's wheels share
+ * one): for each point a pair of corners, its left and its right edge, as
+ * x, z of the scene, written into `out` from its start (two sides, four
+ * corners a point, two numbers a corner). Answers how many points it wrote.
+ */
+export function treadCorners(path: readonly { x: number; z: number }[], out: Float32Array): number {
+  const n = Math.min(path.length, Math.floor(out.length / 8));
+  if (n < 2) return 0;
+  for (let i = 0; i < n; i++) {
+    // The way the path goes here, from the points on each side of it
+    const a = path[Math.max(0, i - 1)];
+    const b = path[Math.min(n - 1, i + 1)];
+    const dx = b.x - a.x;
+    const dz = b.z - a.z;
+    const length = Math.hypot(dx, dz) || 1;
+    // Across the path, to its right: (dz, -dx) on the ground
+    const ax = dz / length;
+    const az = -dx / length;
+    const { x, z } = path[i];
+    for (let side = 0; side < 2; side++) {
+      const centre = (side === 0 ? -1 : 1) * (TRACK / 2);
+      const base = side * n * 4 + i * 4;
+      for (let edge = 0; edge < 2; edge++) {
+        const off = centre + (edge === 0 ? -TREAD_HALF : TREAD_HALF);
+        out[base + edge * 2] = x + ax * off;
+        out[base + edge * 2 + 1] = -(z + az * off);
+      }
+    }
+  }
+  return n;
+}
