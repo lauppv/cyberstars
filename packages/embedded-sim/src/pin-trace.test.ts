@@ -28,9 +28,21 @@ describe('PinTrace', () => {
     const trace = new PinTrace(b);
     square(trace, 1000, 16384, 12800, 200);
     expect(trace.entries()).toEqual([
-      { from: 1000, to: 1000 + 199 * 16384 + 12800, period: 16384, high: 12800 },
+      { from: 1000, to: 1000 + 199 * 16384 + 12800, period: 16384, high: 12800, ends: 0 },
     ]);
     expect(b.left).toBe(99);
+  });
+
+  it('says the level a stretch leaves the pin at, which its rounded period cannot', () => {
+    const trace = new PinTrace(budget());
+    // A period of 1000.5 cycles on average, ending on a rise
+    for (let k = 0; k < 16000; k++) {
+      trace.set(1, Math.round(k * 1000.5));
+      if (k < 15999) trace.set(0, Math.round(k * 1000.5) + 300);
+    }
+    expect(trace.entries()).toEqual([
+      expect.objectContaining({ to: Math.round(15999 * 1000.5), ends: 1 }),
+    ]);
   });
 
   it('starts a new stretch when the duty changes', () => {

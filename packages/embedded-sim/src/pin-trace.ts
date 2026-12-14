@@ -6,13 +6,13 @@
 
 /**
  * A level the pin took at a cycle, or a stretch where it repeated: high at
- * `from + k * period` for `high` cycles, up to `to`, its last edge. After a
- * stretch the pin stays at the level of that edge until the next entry. A pin
- * starts low at cycle 0.
+ * `from + k * period` for `high` cycles, up to `to`, its last edge, which left
+ * it at `ends` until the next entry (`period` and `high` are rounded means, so
+ * they can't say it over a long stretch). A pin starts low at cycle 0.
  */
 export type PinEntry =
   | { at: number; level: 0 | 1 }
-  | { from: number; to: number; period: number; high: number };
+  | { from: number; to: number; period: number; high: number; ends: 0 | 1 };
 
 /** How many cycles of a period may differ from a stretch's and still be in it */
 function tolerance(cycles: number): number {
@@ -89,6 +89,7 @@ export class PinTrace {
             to: entry.to,
             period: Math.round(entry.periodSum / entry.periods),
             high: Math.round(entry.highSum / entry.highs),
+            ends: entry.to === entry.lastRise ? 1 : 0,
           },
     );
   }
