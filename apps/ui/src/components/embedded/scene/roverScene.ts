@@ -1,0 +1,470 @@
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import type { Frame } from '@cyberstars/embedded-sim/live';
+import { placeRocks } from '@cyberstars/embedded-sim/rover';
+import type { Scenario } from '@cyberstars/embedded-sim/scenario';
+import { PATH_KEEP } from '../liveRun';
+import { createResolution } from '../../../pages/laniakea/scene/resolution';
+import { seededRandom } from '@cyberstars/embedded-sim/random';
+import {
+  WHEEL_RADIUS,
+  WHEEL_WIDTH,
+  cameraHome,
+  partsFor,
+  toScene,
+  treadCorners,
+  wheelPlaces,
+  yawOf,
+} from './roverShape';
+
+// The rover and Mars in 3D (#754), drawn from the simulation's frames: the
+// scene never moves the rover by itself. It draws a frame only when something
+// changed (the rover, its wheels, the LED, the camera, the window's size, a
+// crash's shake), so a stopped run with a still camera costs nothing.
+// Loaded only on an embedded lesson, with three.js (loadThree).
+
+type Three = typeof import('three');
+
+export interface RoverScene {
+  /** The run as it stands: its last frame (null before one) and the path the map draws too */
+  show: (frame: Frame | null, path: readonly { x: number; z: number }[]) => void;
+  /** Puts the camera back behind the rover, as at the start of a run */
+  resetCamera: () => void;
+  dispose: () => void;
+}
+
+const SKY = 0xd8a47f;
+const SAND = 0xb8714a;
+const TREAD = 0x6e3b22;
+const ROCK = 0x7c5446;
+const BODY = 0xe7e2da;
+const DARK = 0x2b2b30;
+const ACCENT = 0x14b8a6;
+const LED_OFF = 0x2a0d0d;
+const LED_ON = 0xff4b4b;
+const HIT = 0xef4444;
+
+/** How long a crash shakes the view, in ms, and how far at its start, in metres */
+const SHAKE_MS = 650;
+const SHAKE = 0.12;
+/** Metres the dunes stand from the rover, on the horizon */
+const DUNES_FROM = 170;
+
+/** Sand with specks, so the ground shows it moves under the rover */
+function sandTexture(THREE: Three): InstanceType<Three['CanvasTexture']> {
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const g = canvas.getContext('2d')!;
+  g.fillStyle = '#b8714a';
+  g.fillRect(0, 0, size, size);
+  const random = seededRandom(7);
+  for (let i = 0; i < 2600; i++) {
+    const shade = random() < 0.5 ? 0 : 255;
+    g.fillStyle = `rgba(${shade},${shade * 0.8},${shade * 0.6},${0.03 + random() * 0.07})`;
+    const r = 0.6 + random() * 2.4;
+    g.fillRect(random() * size, random() * size, r, r);
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+/** A rock of radius 1 that never pokes past it: a lumpy ball pressed flat */
+function rockGeometry(THREE: Three, seed: number) {
+  const geometry = new THREE.IcosahedronGeometry(1, 1);
+  const random = seededRandom(seed);
+  const position = geometry.attributes.position;
+  // Each corner is pulled in by its own amount, the same one wherever it repeats
+  const pulls = new Map<string, number>();
+  for (let i = 0; i < position.count; i++) {
+    const x = position.getX(i);
+    const y = position.getY(i);
+    const z = position.getZ(i);
+    const key = `${x.toFixed(3)},${y.toFixed(3)},${z.toFixed(3)}`;
+    let pull = pulls.get(key);
+    if (pull === undefined) pulls.set(key, (pull = 0.72 + random() * 0.28));
+    position.setXYZ(i, x * pull, y * pull * 0.62, z * pull);
+  }
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+export function createRoverScene(
+  THREE: Three,
+  mount: HTMLElement,
+  scenario: Scenario,
+  events: { onLost: () => void },
+): RoverScene {
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  // Throws without WebGL, and the page keeps the map
+  const renderer = new THREE.WebGLRenderer({ antialias: !coarse, powerPreference: 'low-power' });
+  const resolution = createResolution(devicePixelRatio);
+  renderer.setPixelRatio(resolution.ratio);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.domElement.style.display = 'block';
+  renderer.domElement.style.width = '100%';
+  renderer.domElement.style.height = '100%';
+  renderer.domElement.style.touchAction = 'none';
+  mount.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(SKY);
+  scene.fog = new THREE.Fog(SKY, 28, DUNES_FROM + 40);
+
+  const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 600);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enablePan = false;
+  controls.minDistance = 1.4;
+  controls.maxDistance = 30;
+  // Never under the ground
+  controls.maxPolarAngle = Math.PI * 0.47;
+
+  // Light: the sky and one sun, whose shadows follow the rover
+  scene.add(new THREE.HemisphereLight(0xffe3c8, 0x5a2e1a, 1.1));
+  const sun = new THREE.DirectionalLight(0xfff1de, 2.2);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(coarse ? 512 : 1024, coarse ? 512 : 1024);
+  const shade = sun.shadow.camera;
+  shade.left = shade.bottom = -9;
+  shade.right = shade.top = 9;
+  shade.near = 1;
+  shade.far = 40;
+  sun.shadow.bias = -0.0008;
+  scene.add(sun, sun.target);
+  const SUN_FROM = new THREE.Vector3(-8, 14, 6);
+
+  // The ground: flat where the rover drives, far beyond where it can go
+  const sand = sandTexture(THREE);
+  sand.repeat.set(1000, 1000);
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(2400, 2400),
+    new THREE.MeshLambertMaterial({ color: 0xffffff, map: sand }),
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  // The horizon: dunes and boulders that stay far off whichever way the rover
+  // goes, so nothing the rover could drive into is only scenery
+  const horizon = new THREE.Group();
+  const duneMaterial = new THREE.MeshLambertMaterial({ color: 0xa65f3b });
+  const duneShape = new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2);
+  const random = seededRandom(scenario.seed + 11);
+  for (let i = 0; i < 26; i++) {
+    const angle = (i / 26) * Math.PI * 2 + random() * 0.2;
+    const dune = new THREE.Mesh(duneShape, duneMaterial);
+    const from = DUNES_FROM + random() * 30;
+    dune.position.set(Math.cos(angle) * from, 0, Math.sin(angle) * from);
+    dune.scale.set(30 + random() * 40, 6 + random() * 12, 18 + random() * 20);
+    dune.rotation.y = -angle;
+    horizon.add(dune);
+  }
+  const rockMaterial = new THREE.MeshLambertMaterial({ color: ROCK, flatShading: true });
+  if (!coarse) {
+    // Distant boulders, the first to go where the device is slow
+    const boulder = rockGeometry(THREE, 3);
+    for (let i = 0; i < 40; i++) {
+      const angle = random() * Math.PI * 2;
+      const from = 90 + random() * 70;
+      const mesh = new THREE.Mesh(boulder, rockMaterial);
+      mesh.position.set(Math.cos(angle) * from, 0, Math.sin(angle) * from);
+      mesh.scale.setScalar(1 + random() * 3);
+      mesh.rotation.y = random() * 6;
+      horizon.add(mesh);
+    }
+  }
+  scene.add(horizon);
+
+  // The scenario's rocks, exactly where and as big as the simulation has them
+  const rocks = placeRocks(scenario);
+  const rockShape = rockGeometry(THREE, scenario.seed);
+  const rockMeshes = new THREE.InstancedMesh(rockShape, rockMaterial, Math.max(rocks.length, 1));
+  rockMeshes.count = rocks.length;
+  rockMeshes.castShadow = rockMeshes.receiveShadow = true;
+  const place = new THREE.Object3D();
+  const rockTurn = seededRandom(scenario.seed + 5);
+  rocks.forEach((rock, i) => {
+    place.position.set(...toScene(rock.x, rock.z));
+    place.rotation.y = rockTurn() * Math.PI * 2;
+    place.scale.setScalar(rock.r);
+    place.updateMatrix();
+    rockMeshes.setMatrixAt(i, place.matrix);
+    rockMeshes.setColorAt(i, new THREE.Color(ROCK));
+  });
+  scene.add(rockMeshes);
+
+  // Where a crash happened: a ring round the rock
+  const hitRing = new THREE.Mesh(
+    new THREE.RingGeometry(1.08, 1.22, 48),
+    new THREE.MeshBasicMaterial({ color: HIT, transparent: true, opacity: 0.9 }),
+  );
+  hitRing.rotation.x = -Math.PI / 2;
+  hitRing.position.y = 0.01;
+  hitRing.visible = false;
+  scene.add(hitRing);
+
+  // The tracks: a strip of ground under each side's wheels, along the path
+  const corners = new Float32Array(PATH_KEEP * 8);
+  const treadPositions = new Float32Array(PATH_KEEP * 4 * 3);
+  const treadIndex: number[] = [];
+  const treadGeometry = new THREE.BufferGeometry();
+  treadGeometry.setAttribute('position', new THREE.BufferAttribute(treadPositions, 3));
+  const treads = new THREE.Mesh(
+    treadGeometry,
+    new THREE.MeshBasicMaterial({
+      color: TREAD,
+      transparent: true,
+      opacity: 0.45,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    }),
+  );
+  treads.frustumCulled = false;
+  treads.renderOrder = 1;
+  scene.add(treads);
+  let treadPath: readonly { x: number; z: number }[] | null = null;
+
+  // The rover, our own: a deck on six wheels, a mast with its camera head and,
+  // when the lesson wires it, the LED on an antenna
+  const parts = partsFor(scenario.devices);
+  const rover = new THREE.Group();
+  const bodyMaterial = new THREE.MeshLambertMaterial({ color: BODY });
+  const darkMaterial = new THREE.MeshLambertMaterial({ color: DARK });
+  const accentMaterial = new THREE.MeshLambertMaterial({ color: ACCENT });
+  const shadowed = (mesh: InstanceType<Three['Mesh']>) => {
+    mesh.castShadow = true;
+    return mesh;
+  };
+  const body = shadowed(new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.2, 0.74), bodyMaterial));
+  body.position.y = 0.3;
+  const deck = shadowed(new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.03, 0.5), darkMaterial));
+  deck.position.set(0, 0.415, 0.08);
+  const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.61, 0.04, 0.2), accentMaterial);
+  stripe.position.set(0, 0.3, -0.28);
+  rover.add(body, deck, stripe);
+
+  const wheels: { side: 'left' | 'right'; mesh: InstanceType<Three['Group']> }[] = [];
+  const tyre = new THREE.CylinderGeometry(WHEEL_RADIUS, WHEEL_RADIUS, WHEEL_WIDTH, 12);
+  tyre.rotateZ(Math.PI / 2);
+  const tyreMaterial = new THREE.MeshLambertMaterial({ color: DARK, flatShading: true });
+  const hub = new THREE.BoxGeometry(WHEEL_WIDTH + 0.01, 0.05, WHEEL_RADIUS * 1.6);
+  for (const spot of wheelPlaces()) {
+    const wheel = new THREE.Group();
+    wheel.add(shadowed(new THREE.Mesh(tyre, tyreMaterial)));
+    // A bar across the hub, so a turning wheel shows it turns
+    wheel.add(new THREE.Mesh(hub, accentMaterial));
+    wheel.position.set(spot.x, WHEEL_RADIUS, spot.z);
+    rover.add(wheel);
+    wheels.push({ side: spot.side, mesh: wheel });
+    // Its leg up to the body
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.16, 0.05), darkMaterial);
+    leg.position.set(spot.x * 0.86, WHEEL_RADIUS + 0.09, spot.z);
+    rover.add(leg);
+  }
+
+  const mast = shadowed(
+    new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.42), darkMaterial),
+  );
+  mast.position.set(0.18, 0.61, -0.25);
+  const head = shadowed(new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.09, 0.1), bodyMaterial));
+  head.position.set(0.18, 0.85, -0.25);
+  const eye = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.04, 0.02), accentMaterial);
+  eye.position.set(0.18, 0.85, -0.305);
+  rover.add(mast, head, eye);
+
+  const ledMaterial = new THREE.MeshBasicMaterial({ color: LED_OFF });
+  if (parts.includes('led')) {
+    const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.4), darkMaterial);
+    antenna.position.set(-0.2, 0.62, 0.26);
+    const led = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 8), ledMaterial);
+    led.position.set(-0.2, 0.84, 0.26);
+    rover.add(antenna, led);
+  }
+  scene.add(rover);
+
+  // What was drawn last, so a frame that changes nothing draws nothing
+  let lastSeconds = 0;
+  let turnLeft = 0;
+  let turnRight = 0;
+  let ledGlow = -1;
+  let crashed: number | null = null;
+  let shakeFrom = 0;
+  const pose = { x: scenario.start.x, z: scenario.start.z, heading: scenario.start.heading };
+
+  let rafId = 0;
+  let lastDraw = 0;
+  let destroyed = false;
+  const offset = new THREE.Vector3();
+  const draw = (now: number) => {
+    rafId = 0;
+    if (destroyed) return;
+    const coarser = lastDraw ? resolution.frame(now - lastDraw) : null;
+    lastDraw = now;
+    if (coarser !== null) renderer.setPixelRatio(coarser);
+    const shaking = crashed !== null && now - shakeFrom < SHAKE_MS;
+    if (shaking) {
+      const left = SHAKE * (1 - (now - shakeFrom) / SHAKE_MS);
+      offset.set((Math.random() - 0.5) * left, (Math.random() - 0.5) * left, 0);
+      camera.position.add(offset);
+    }
+    renderer.render(scene, camera);
+    if (shaking) {
+      camera.position.sub(offset);
+      redraw();
+    }
+  };
+  const redraw = () => {
+    if (!rafId && !destroyed) rafId = requestAnimationFrame(draw);
+  };
+  controls.addEventListener('change', redraw);
+
+  const resize = () => {
+    const width = mount.clientWidth;
+    const height = mount.clientHeight;
+    if (!width || !height) return;
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    redraw();
+  };
+  const watcher = new ResizeObserver(resize);
+  watcher.observe(mount);
+
+  const lost = (event: Event) => {
+    event.preventDefault();
+    events.onLost();
+  };
+  renderer.domElement.addEventListener('webglcontextlost', lost);
+
+  const placeRover = () => {
+    const [x, , z] = toScene(pose.x, pose.z);
+    rover.position.set(x, 0, z);
+    rover.rotation.y = yawOf(pose.heading);
+    sun.position.set(x + SUN_FROM.x, SUN_FROM.y, z + SUN_FROM.z);
+    sun.target.position.set(x, 0, z);
+    horizon.position.set(x, 0, z);
+  };
+
+  const resetCamera = () => {
+    const home = cameraHome(pose);
+    camera.position.set(...home.position);
+    controls.target.set(...home.target);
+    controls.update();
+    redraw();
+  };
+
+  const showTreads = (path: readonly { x: number; z: number }[]) => {
+    if (path === treadPath) return false;
+    treadPath = path;
+    const n = treadCorners(path, corners);
+    // Each side's strip: two corners a point, two triangles between two points
+    for (let side = 0; side < 2; side++) {
+      for (let i = 0; i < n; i++) {
+        for (let edge = 0; edge < 2; edge++) {
+          const c = side * n * 4 + i * 4 + edge * 2;
+          const v = (side * n * 2 + i * 2 + edge) * 3;
+          treadPositions[v] = corners[c];
+          treadPositions[v + 1] = 0.004;
+          treadPositions[v + 2] = corners[c + 1];
+        }
+      }
+    }
+    treadIndex.length = 0;
+    for (let side = 0; side < 2; side++) {
+      for (let i = 0; i + 1 < n; i++) {
+        const a = side * n * 2 + i * 2;
+        treadIndex.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+      }
+    }
+    treadGeometry.setIndex(treadIndex);
+    treadGeometry.attributes.position.needsUpdate = true;
+    return true;
+  };
+
+  const show: RoverScene['show'] = (frame, path) => {
+    let changed = showTreads(path);
+    const next = frame?.rover ?? { ...scenario.start, left: 0, right: 0, crashedInto: null };
+    const dx = toScene(next.x, next.z)[0] - toScene(pose.x, pose.z)[0];
+    const dz = toScene(next.x, next.z)[2] - toScene(pose.x, pose.z)[2];
+    if (dx || dz || next.heading !== pose.heading) {
+      // The camera keeps its angle and follows the rover
+      camera.position.x += dx;
+      camera.position.z += dz;
+      controls.target.x += dx;
+      controls.target.z += dz;
+      pose.x = next.x;
+      pose.z = next.z;
+      pose.heading = next.heading;
+      placeRover();
+      controls.update();
+      changed = true;
+    }
+    // The wheels turn by how far each side went since the last frame
+    const seconds = frame?.seconds ?? 0;
+    const dt = Math.max(0, seconds - lastSeconds);
+    lastSeconds = seconds;
+    if (next.left || next.right) {
+      turnLeft -= (next.left * dt) / WHEEL_RADIUS;
+      turnRight -= (next.right * dt) / WHEEL_RADIUS;
+      for (const wheel of wheels) {
+        wheel.mesh.rotation.x = wheel.side === 'left' ? turnLeft : turnRight;
+      }
+      changed = true;
+    }
+    if (parts.includes('led')) {
+      // Lit as much of the frame as pin 13 was high, so PWM dims it
+      const glow = frame ? Math.round((frame.duty[13] ?? 0) * 20) / 20 : 0;
+      if (glow !== ledGlow) {
+        ledGlow = glow;
+        ledMaterial.color.set(LED_OFF).lerp(new THREE.Color(LED_ON), glow);
+        changed = true;
+      }
+    }
+    if (next.crashedInto !== crashed) {
+      if (crashed !== null) rockMeshes.setColorAt(crashed, new THREE.Color(ROCK));
+      crashed = next.crashedInto;
+      const rock = crashed === null ? null : rocks[crashed];
+      hitRing.visible = !!rock;
+      if (rock && crashed !== null) {
+        rockMeshes.setColorAt(crashed, new THREE.Color(0xa8483a));
+        hitRing.position.set(...toScene(rock.x, rock.z));
+        hitRing.position.y = 0.01;
+        hitRing.scale.setScalar(rock.r);
+        shakeFrom = performance.now();
+      }
+      rockMeshes.instanceColor!.needsUpdate = true;
+      changed = true;
+    }
+    if (changed) redraw();
+  };
+
+  placeRover();
+  resize();
+  resetCamera();
+
+  return {
+    show,
+    resetCamera,
+    dispose() {
+      destroyed = true;
+      cancelAnimationFrame(rafId);
+      watcher.disconnect();
+      controls.dispose();
+      renderer.domElement.removeEventListener('webglcontextlost', lost);
+      scene.traverse((object) => {
+        const mesh = object as InstanceType<Three['Mesh']>;
+        mesh.geometry?.dispose();
+        const material = mesh.material;
+        if (Array.isArray(material)) material.forEach((m) => m.dispose());
+        else material?.dispose();
+      });
+      sand.dispose();
+      renderer.dispose();
+      renderer.forceContextLoss();
+      renderer.domElement.remove();
+    },
+  };
+}
