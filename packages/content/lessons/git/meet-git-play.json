@@ -2,9 +2,7 @@
   "practice-log": {
     "cwd": "/home/student/practice",
     "files": [],
-    "dirs": [
-      "practice"
-    ],
+    "dirs": ["practice"],
     "commands": [
       "git config --global user.name 'You'",
       "git config --global user.email you@example.com",
