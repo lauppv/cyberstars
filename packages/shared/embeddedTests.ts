@@ -1,0 +1,150 @@
+// An Embedded Programming lesson's tests (#752): what the student's sketch has
+// to make happen, checked on what the simulation reported. Like any lesson's
+// `<slug>-tests.json` the file stays on the server; the judge's runner gets
+// only the scenarios, never a check.
+
+import type { TestComparator } from './tests.js';
+
+// Times in a check are seconds of the chip's own clock from the start of the
+// run, as in a scenario; a pin is numbered as a sketch numbers it, 0-19.
+
+interface CheckBase {
+  /** What the student reads when the check fails, in the spec's language ("The LED blinks once a second") */
+  label: string;
+}
+
+/** The pin's level at a moment */
+interface LevelCheck extends CheckBase {
+  kind: 'level';
+  pin: number;
+  at: number;
+  level: 0 | 1;
+}
+
+/**
+ * The pin rises every `period` seconds from `from` up to `to`, each rise
+ * within `within` of it (a share of the period, 2% by default), and when
+ * `high` is set stays high that long each time, within the same share.
+ */
+interface BlinkCheck extends CheckBase {
+  kind: 'blink';
+  pin: number;
+  period: number;
+  high?: number;
+  from?: number;
+  to?: number;
+  within?: number;
+}
+
+/** The share of the time from `from` up to `to` the pin spent high, `duty` ± `within` (0.03 by default) */
+interface DutyCheck extends CheckBase {
+  kind: 'duty';
+  pin: number;
+  duty: number;
+  from?: number;
+  to?: number;
+  within?: number;
+}
+
+/** The pin never goes high from `from` up to `to`; with `while`, never while that pin is at that level */
+interface NeverHighCheck extends CheckBase {
+  kind: 'neverHigh';
+  pin: number;
+  while?: { pin: number; level: 0 | 1 };
+  from?: number;
+  to?: number;
+}
+
+/** What the sketch printed over serial, compared as a code lesson compares its output ('trimmed' by default) */
+interface SerialCheck extends CheckBase {
+  kind: 'serial';
+  output: string;
+  comparator?: TestComparator;
+}
+
+/** Metres the rover drove, forward and back */
+interface DistanceCheck extends CheckBase {
+  kind: 'distance';
+  min?: number;
+  max?: number;
+}
+
+/** The rover came within `within` metres of a place at some moment */
+interface ReachCheck extends CheckBase {
+  kind: 'reach';
+  x: number;
+  z: number;
+  within: number;
+}
+
+/** The rover ran into nothing */
+interface NoCrashCheck extends CheckBase {
+  kind: 'noCrash';
+}
+
+/** The rover faces `degrees` at the end of the run (0 faces +z, 90 faces +x), within `within` degrees */
+interface HeadingCheck extends CheckBase {
+  kind: 'heading';
+  degrees: number;
+  within: number;
+}
+
+export type EmbeddedCheck =
+  | LevelCheck
+  | BlinkCheck
+  | DutyCheck
+  | NeverHighCheck
+  | SerialCheck
+  | DistanceCheck
+  | ReachCheck
+  | NoCrashCheck
+  | HeadingCheck;
+
+export type EmbeddedCheckKind = EmbeddedCheck['kind'];
+
+export const EMBEDDED_CHECK_KINDS: readonly EmbeddedCheckKind[] = [
+  'level',
+  'blink',
+  'duty',
+  'neverHigh',
+  'serial',
+  'distance',
+  'reach',
+  'noCrash',
+  'heading',
+];
+
+export interface EmbeddedTestCase {
+  /** What the case is about, shown on the result */
+  name: string;
+  /** A visible case says what was expected; a hidden one, a scenario the page never shows, only that it failed */
+  visible?: boolean;
+  /** The scenario the case runs, as `parseScenario` (embedded-sim) reads it */
+  scenario: Record<string, unknown>;
+  checks: EmbeddedCheck[];
+}
+
+export interface EmbeddedTestsSpec {
+  cases: EmbeddedTestCase[];
+}
+
+/** The most simulated seconds one case may run */
+export const EMBEDDED_CASE_SECONDS_MAX = 30;
+/** The most simulated seconds a lesson's cases may run together */
+export const EMBEDDED_LESSON_SECONDS_MAX = 60;
+
+/**
+ * Why an embedded case failed. A visible case's carries the check's `label`
+ * and what was expected and found, in short words of the spec's language; a
+ * hidden case's only `hidden`. `busy` is a run whose pins changed too often
+ * to follow to the end, which no check can be read on.
+ */
+export interface EmbeddedFailure {
+  kind: 'check' | 'busy';
+  label?: string;
+  expected?: string;
+  found?: string;
+  hidden?: true;
+  /** 'ro' when the spec it came from is Romanian */
+  lang?: 'ro';
+}

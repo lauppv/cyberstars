@@ -3,6 +3,7 @@
 // shipping a <slug>-tests.json next to its markdown (server-side only; the
 // static-content generator does not copy it into public/).
 import type { CodeLanguage } from './constants.js';
+import type { EmbeddedFailure } from './embeddedTests.js';
 import type { WebFailure } from './webTests.js';
 
 // 'masked' ignores integer runs (nondeterministic PIDs); 'unordered' compares
@@ -215,6 +216,8 @@ export interface TestCaseResult {
   name?: string;
   /** Why a web lesson's case failed; a timeout is `error: 'timeout'` as elsewhere. */
   web?: WebFailure;
+  /** Why an Embedded Programming lesson's case failed (#752); a timeout is `error: 'timeout'`. */
+  embedded?: EmbeddedFailure;
   inject?: Record<string, InjectValue | InjectValue[]>;
   /** stdin fed to the program, shown on failed visible cases so the student can debug. */
   stdin?: string;
