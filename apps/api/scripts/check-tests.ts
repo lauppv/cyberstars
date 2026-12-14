@@ -54,6 +54,7 @@ import { runLessonTests } from '../src/services/lesson-tests.service.js';
 import { sandbox } from '../src/services/sandbox.js';
 import {
   createSession,
+  createPlaygroundSession,
   destroyAllSessions,
   destroySession,
   execCommand,
@@ -209,7 +210,24 @@ async function checkTerminalLesson(
   console.log(`ok    ${label}  ${result.checks.length} checks  ${secs}s`);
   if (lang !== 'en') return 0;
 
+  // Its playgrounds, the same in every language, start as a student's do: a
+  // setup command that fails stops one
   let wrong = 0;
+  for (const name of playgroundsOf(dir, slug)) {
+    const owner = `check:${courseKey}:${process.pid}`;
+    try {
+      const { sessionId, repo } = await createPlaygroundSession(courseKey, slug, name, owner);
+      await destroySession(sessionId, owner);
+      if (repo?.kind === 'unreadable') throw new Error('its repository could not be read');
+      console.log(`  ok    playground ${name}`);
+    } catch (err) {
+      wrong++;
+      console.log(
+        `  FAIL  playground ${name}  ${err instanceof Error ? err.message : String(err)}`,
+      );
+    }
+  }
+
   for (const file of variantsOf(target, slug)) {
     const name = path.basename(file);
     const shouldPass = name.startsWith('accept-');
@@ -234,6 +252,12 @@ async function checkTerminalLesson(
     );
   }
   return wrong;
+}
+
+// The names of a terminal lesson's playgrounds (<slug>-play.json)
+function playgroundsOf(dir: string, slug: string): string[] {
+  const file = path.join(dir, `${slug}-play.json`);
+  return fs.existsSync(file) ? Object.keys(JSON.parse(fs.readFileSync(file, 'utf8'))) : [];
 }
 
 interface Target {
