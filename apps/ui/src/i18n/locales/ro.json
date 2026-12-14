@@ -1450,6 +1450,35 @@
       "es": "Spania"
     }
   },
+  "embeddedRun": {
+    "board": "Placa",
+    "nothingWired": "În lecția asta nu e nimic legat la placă.",
+    "pin": "Pinul",
+    "motorStopped": "Oprit",
+    "motorForward": "Înainte {{speed}}%",
+    "motorBackward": "Înapoi {{speed}}%",
+    "serial": "Monitorul serial",
+    "serialCut": "Se păstrează doar ultimele rânduri",
+    "serialEmpty": "Ce afișează programul tău cu Serial apare aici.",
+    "buildFailed": "Programul tău nu s-a compilat",
+    "errorLine": "Linia {{line}}: ",
+    "map": "Roverul",
+    "mapLabel": "Roverul văzut de sus, la x {{x}} m, z {{z}} m",
+    "crashed": "A lovit o stâncă",
+    "status": {
+      "idle": "Apasă Rulează ca să pornești placa.",
+      "building": "Se compilează programul…",
+      "running": "{{time}} s din {{total}} s",
+      "paused": "Pe pauză cât timp tabul e în fundal",
+      "done": "Rularea s-a terminat: au trecut {{total}} s.",
+      "stopped": "Oprit la {{time}} s",
+      "failed": "Programul nu s-a compilat, așa că nu rulează nimic.",
+      "error": "Rularea n-a pornit."
+    },
+    "slow": "Cu încetinitorul: dispozitivul ăsta nu ține pasul cu timpul real",
+    "tabRover": "Rover",
+    "worldFailed": "Lumea lecției nu s-a încărcat, așa că Rulează nu poate porni încă."
+  },
   "embeddedBlocks": {
     "wiringTitle": "Legăturile",
     "board": "Arduino Uno",
