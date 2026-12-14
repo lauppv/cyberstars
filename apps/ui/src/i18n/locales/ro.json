@@ -1489,6 +1489,24 @@
     "tabRover": "Rover",
     "worldFailed": "Lumea lecției nu s-a încărcat, așa că Rulează nu poate porni încă."
   },
+  "embeddedScope": {
+    "title": "Osciloscop",
+    "zoomIn": "Arată mai puțin timp",
+    "zoomOut": "Arată mai mult timp",
+    "width": "{{time}} pe lățime",
+    "idle": "Apasă Rulează ca să vezi semnalele.",
+    "waitingRise": "Se așteaptă ca {{pin}} să treacă pe HIGH",
+    "waitingFall": "Se așteaptă ca {{pin}} să treacă pe LOW",
+    "duty": "{{pin}} stă pe HIGH {{percent}}% din timp",
+    "dutyNone": "{{pin}}: încă nu se vede destul din semnal",
+    "period": "{{pin}} se repetă la fiecare {{time}}",
+    "periodNone": "{{pin}}: încă nu s-a văzut o repetare",
+    "pulse": "Ultimul puls de pe {{pin}} a durat {{time}}",
+    "pulseNone": "{{pin}}: încă niciun puls întreg",
+    "echo": "Ecoul de pe {{pin}} a durat {{time}}: stânca e la {{cm}} cm",
+    "echoNothing": "Ecoul de pe {{pin}} a durat {{time}}: nimic în 4 m",
+    "echoNone": "Încă niciun ecou pe {{pin}}"
+  },
   "embeddedBlocks": {
     "wiringTitle": "Legăturile",
     "board": "Arduino Uno",

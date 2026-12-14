@@ -1437,6 +1437,24 @@
     "tabRover": "Rover",
     "worldFailed": "This lesson's world didn't load, so Run can't start yet."
   },
+  "embeddedScope": {
+    "title": "Scope",
+    "zoomIn": "Show less time",
+    "zoomOut": "Show more time",
+    "width": "{{time}} wide",
+    "idle": "Press Run to see the signals.",
+    "waitingRise": "Waiting for {{pin}} to go HIGH",
+    "waitingFall": "Waiting for {{pin}} to go LOW",
+    "duty": "{{pin}} is HIGH {{percent}}% of the time",
+    "dutyNone": "{{pin}}: not enough of the signal yet",
+    "period": "{{pin}} repeats every {{time}}",
+    "periodNone": "{{pin}}: no repeat seen yet",
+    "pulse": "The last pulse on {{pin}} lasted {{time}}",
+    "pulseNone": "{{pin}}: no whole pulse yet",
+    "echo": "The echo on {{pin}} lasted {{time}}: the rock is {{cm}} cm away",
+    "echoNothing": "The echo on {{pin}} lasted {{time}}: nothing within 4 m",
+    "echoNone": "No echo on {{pin}} yet"
+  },
   "embeddedBlocks": {
     "wiringTitle": "The wiring",
     "board": "Arduino Uno",
