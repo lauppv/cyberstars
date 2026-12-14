@@ -14,8 +14,17 @@ const GLIDE =
 // The row is a loop: past the last set comes the first. With `remember` the
 // set in front is kept in this browser, so the student comes back to the
 // course they left, not to the first one. A button over the row shows the
-// sets instead as the cards they were before, all at once
-export function SetGrid({ children, remember }: { children: ReactNode; remember?: string }) {
+// sets instead as the cards they were before, all at once; a `notice` (a
+// load error) stands in the same row, left of it, so neither covers the other
+export function SetGrid({
+  children,
+  remember,
+  notice,
+}: {
+  children: ReactNode;
+  remember?: string;
+  notice?: ReactNode;
+}) {
   const { t } = useTranslation();
   const cards = Children.toArray(children);
   const keys = cards.map((card) => (isValidElement(card) ? String(card.key) : ''));
@@ -34,14 +43,20 @@ export function SetGrid({ children, remember }: { children: ReactNode; remember?
   const swipe = useRef<{ x: number; moved: boolean } | null>(null);
   // Cards or the three zones, one choice for every page, kept in this browser
   const [view, setView] = useState<SetView>(readView);
-  const toggle = (
-    <ViewToggle
-      view={view}
-      onChange={(next) => {
-        setView(next);
-        saveView(next);
-      }}
-    />
+  // The same elements in both views, so a switch keeps the focus on the button
+  const bar = (className: string) => (
+    <div className={`flex items-start justify-end gap-2 ${className}`}>
+      {notice ? <div className="flex-1 min-w-0 pointer-events-auto">{notice}</div> : null}
+      <div className="shrink-0 pointer-events-auto">
+        <ViewToggle
+          view={view}
+          onChange={(next) => {
+            setView(next);
+            saveView(next);
+          }}
+        />
+      </div>
+    </div>
   );
   const total = cards.length;
   const wrap = (i: number) => ((i % total) + total) % total;
@@ -69,7 +84,7 @@ export function SetGrid({ children, remember }: { children: ReactNode; remember?
   if (view === 'grid')
     return (
       <div className="max-w-[1040px] mx-auto px-4 sm:px-7 pt-8 pb-16">
-        <div className="flex justify-end mb-4">{toggle}</div>
+        {bar('mb-4')}
         <div data-testid="set-cards" className="grid grid-cols-1 @2xl:grid-cols-2 gap-4">
           {cards}
         </div>
@@ -79,7 +94,9 @@ export function SetGrid({ children, remember }: { children: ReactNode; remember?
   return (
     // The whole window under the topbar (3rem), from top to bottom
     <div className="relative h-[calc(100dvh-3rem)] min-h-[520px]">
-      <div className="absolute top-4 right-4 sm:right-7 z-30">{toggle}</div>
+      {/* Over the top of the row, so the row still fits the window; only the
+          notice and the button take clicks, not the room between them */}
+      {bar('absolute top-4 inset-x-4 sm:inset-x-7 z-30 pointer-events-none')}
       <div
         className="absolute inset-0 overflow-hidden touch-pan-y"
         onPointerDown={(e) => (swipe.current = { x: e.clientX, moved: false })}

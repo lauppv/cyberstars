@@ -202,6 +202,22 @@ describe('SetGrid', () => {
       expect(front()).toBe(2);
     });
 
+    it('shows a notice in the button row, above the cards, in both views', () => {
+      render(
+        <SetGrid notice={<div role="alert">Failed</div>}>
+          <div key="a">A</div>
+          <div key="b">B</div>
+        </SetGrid>,
+      );
+      const toggle = screen.getByRole('button', { name: 'Show all as cards' });
+      const row = () => screen.getByRole('alert').parentElement!.parentElement!;
+      expect(row()).toContainElement(toggle);
+      fireEvent.click(toggle);
+      expect(row()).toContainElement(toggle);
+      // In flow before the cards, not laid over them
+      expect(row().nextElementSibling).toBe(screen.getByTestId('set-cards'));
+    });
+
     it('keeps the focus on the button across a switch', () => {
       render(<Grid />);
       const button = screen.getByRole('button', { name: 'Show all as cards' });
