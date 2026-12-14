@@ -19,7 +19,6 @@ import { getReference, putReference, referenceKey } from './reference-cache.js';
 import { readHarness, studentHarness, studentLines, wrapCode, type Harness } from './harness.js';
 import { findProject } from '@cyberstars/shared/projects';
 import { projectLang } from '@cyberstars/shared/projects-ro';
-import { runEmbeddedLessonTests } from './embedded-tests.js';
 import { runWebLessonTests } from './web-tests.js';
 import { PROJECTS_DIR } from '@cyberstars/content/paths';
 import type {
@@ -397,6 +396,9 @@ export async function runLessonTests(
   }
   // An embedded lesson's sketch is graded on what it did in the simulation (embedded-tests.ts)
   if ((EMBEDDED_COURSE_KEYS as readonly string[]).includes(courseKey)) {
+    // Loaded here, not at the top: embedded-build.ts pulls in ws-run.ts and the
+    // config, which needs DB settings that check-tests in CI doesn't have
+    const { runEmbeddedLessonTests } = await import('./embedded-tests.js');
     return runEmbeddedLessonTests(
       ownerKey,
       courseKey,
