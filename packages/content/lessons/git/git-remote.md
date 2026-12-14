@@ -9,17 +9,24 @@ each server it talks to a short name, like a contact in your phone. These are ca
 
 `git remote -v` lists them, with their addresses (`-v` is for "verbose", saying more):
 
+Here it is in the playground, in a copy cloned from the practice server:
+
+```playground
+cloned
+```
+
 ```bash
 git remote -v
 ```
 
 ```text
-origin  https://github.com/example/shop.git (fetch)
-origin  https://github.com/example/shop.git (push)
+origin	/home/student/server/practice.git (fetch)
+origin	/home/student/server/practice.git (push)
 ```
 
 Each remote is listed twice: once for getting commits from it (fetch) and once for
-sending commits to it (push). Usually both are the same address.
+sending commits to it (push). Usually both are the same address. Here it is a folder, `~/server/practice.git`, the
+way your home folder writes it in full.
 
 To add a remote, give it a name and an address:
 

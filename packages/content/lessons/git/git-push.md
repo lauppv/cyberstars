@@ -5,17 +5,24 @@ Maya: Your about page looks great. Send it to the server so we all get it!
 Your commits stay on your computer until you send them. Nobody else can see them yet.
 **git push** sends the commits of your branch to the server:
 
+Try it in the playground. In its copy of the practice repository, your commit "Add the
+contact page" isn't on the server yet:
+
+```playground
+ahead
+```
+
 ```bash
 git push
 ```
 
 ```text
-To https://github.com/example/shop.git
-   5314f7f..112055c  main -> main
+To /home/student/server/practice.git
+   017afad..61728fc  main -> main
 ```
 
 Let's read it: `main -> main` means your `main` went to the server's `main`, and
-`5314f7f..112055c` says the server's `main` moved from the first commit to the second.
+`017afad..61728fc` says the server's `main` moved from the first commit to the second.
 
 ### origin/main
 

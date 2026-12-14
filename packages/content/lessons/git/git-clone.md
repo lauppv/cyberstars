@@ -27,15 +27,28 @@ team's server is a folder in your home, `~/server/cyberstars.git`, and Git talks
 the same way:
 
 ```bash
-git clone ~/server/shop.git
+git clone ~/server/practice.git
 ```
 
-A repository whose name ends in `.git` is a **bare** repository: it has the history,
+Try it in the playground. Its server folder holds a practice repository,
+`~/server/practice.git`:
+
+```playground
+server
+```
+
+```text
+Cloning into 'practice'...
+done.
+```
+
+`ls practice` then lists its files. A repository whose name ends in `.git` is a
+**bare** repository: it has the history,
 but no work folder, because nobody works on the server itself. The folder Git makes
 for your copy drops the `.git` from the name.
 
 You can give the folder another name as a second argument:
-`git clone ~/server/shop.git my-shop`.
+`git clone ~/server/practice.git my-practice`.
 
 ---
 
