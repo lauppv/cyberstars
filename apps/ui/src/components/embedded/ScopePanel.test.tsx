@@ -107,6 +107,10 @@ describe('ScopePanel', () => {
     await start();
     send(frame({ cycle: 1000, pins: [{ pin: 5, edges: [] }] }));
     expect(screen.getByText('Waiting for 5 SPEED to go HIGH')).toBeInTheDocument();
+    act(() => runner.stop());
+    expect(screen.queryByText(/Waiting/)).toBeNull();
+    await start();
+    send(frame({ cycle: 1000, pins: [{ pin: 5, edges: [] }] }));
     // One rise, then the line held low long enough for its whole picture to play
     send(frame({ cycle: 10 * PERIOD, pins: [{ pin: 5, edges: [PERIOD, 1, PERIOD + 100, 0] }] }));
     expect(screen.queryByText(/Waiting/)).toBeNull();

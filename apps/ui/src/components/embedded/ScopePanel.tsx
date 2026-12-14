@@ -120,6 +120,7 @@ export function ScopePanel({ runner, setup }: { runner: LiveRunner; setup: Scope
   const span = SCOPE_SPANS[step];
   const cycle = useLive(runner, (s) => s.scopeCycle);
   const idle = useLive(runner, (s) => s.status === 'idle');
+  const going = useLive(runner, (s) => s.status === 'running' || s.status === 'paused');
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [width, setWidth] = useState(FALLBACK_WIDTH);
@@ -149,7 +150,8 @@ export function ScopePanel({ runner, setup }: { runner: LiveRunner; setup: Scope
     draw(canvas.current, picture, setup.pins, width);
   });
 
-  const waiting = !idle && cycle > 0 && !picture && setup.trigger;
+  // Only while the run goes: a stopped one shows its grid, with nothing more to wait for
+  const waiting = going && !picture && setup.trigger;
   return (
     <figure data-scope className="m-0 flex flex-col gap-2 font-sans">
       <div className="flex items-center gap-2">
@@ -195,7 +197,7 @@ export function ScopePanel({ runner, setup }: { runner: LiveRunner; setup: Scope
             </span>
           ))}
         </div>
-        <div ref={box} className="relative flex-1 min-w-0">
+        <div ref={box} className="relative flex-1 min-w-0 overflow-hidden">
           <canvas ref={canvas} className="block" aria-hidden />
           {(idle || waiting) && (
             <p className="absolute inset-0 m-0 flex items-center justify-center text-center text-[12px] text-[var(--text3)]">
