@@ -17,7 +17,7 @@ function frame(pins: Record<number, { level?: 0 | 1; duty?: number }>): Frame {
     duty,
     outputs: new Array(20).fill(true),
     serial: '',
-    rover: { x: 0, z: 0, heading: 0, crashed: false },
+    rover: { x: 0, z: 0, heading: 0, left: 0, right: 0, crashed: false, crashedInto: null },
     pace: 1,
     done: false,
   };

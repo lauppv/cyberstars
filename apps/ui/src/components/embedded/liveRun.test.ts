@@ -20,7 +20,7 @@ function frame(change: Partial<Frame> = {}): Frame {
     duty: new Array(20).fill(0),
     outputs: new Array(20).fill(false),
     serial: '',
-    rover: { x: 0, z: 0, heading: 0, crashed: false },
+    rover: { x: 0, z: 0, heading: 0, left: 0, right: 0, crashed: false, crashedInto: null },
     pace: 1,
     done: false,
     ...change,
@@ -100,7 +100,11 @@ describe('LiveRunner', () => {
     const { runner, workers } = setup();
     await runner.run('x', scenario);
     workers[0].send(
-      frame({ seconds: 2, serial: 'hello', rover: { x: 0, z: 1, heading: 0, crashed: false } }),
+      frame({
+        seconds: 2,
+        serial: 'hello',
+        rover: { x: 0, z: 1, heading: 0, left: 0, right: 0, crashed: false, crashedInto: null },
+      }),
     );
     runner.stop();
     expect(runner.getState()).toMatchObject({ status: 'stopped', serial: 'hello' });
@@ -167,7 +171,11 @@ describe('LiveRunner', () => {
     expect(runner.getState().serialCut).toBe(true);
 
     for (let i = 0; i < PATH_KEEP + 10; i++) {
-      workers[0].send(frame({ rover: { x: i, z: 0, heading: 90, crashed: false } }));
+      workers[0].send(
+        frame({
+          rover: { x: i, z: 0, heading: 90, left: 0, right: 0, crashed: false, crashedInto: null },
+        }),
+      );
     }
     const { path } = runner.getState();
     expect(path).toHaveLength(PATH_KEEP);
