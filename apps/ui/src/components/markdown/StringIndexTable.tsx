@@ -6,10 +6,10 @@ interface StringIndexTableProps {
 
 // The green matches --success, the colour of the :green[...] text that points at the box
 const ACCENT = {
-  border: '#9ab5c8',
-  background: 'rgba(154,181,200,0.25)',
-  char: '#c7dbe8',
-  label: '#9ab5c8',
+  border: '#7baddb',
+  background: 'rgba(123,173,219,0.25)',
+  char: '#afd2f3',
+  label: '#7baddb',
 };
 const GREEN = {
   border: '#8bb98c',
@@ -47,7 +47,7 @@ export function StringIndexTable({ text, highlight, green = [] }: StringIndexTab
                   justifyContent: 'center',
                   fontSize: '18px',
                   borderRadius: '6px',
-                  border: tone ? `2px solid ${tone.border}` : '1px solid rgba(154,181,200,0.3)',
+                  border: tone ? `2px solid ${tone.border}` : '1px solid rgba(123,173,219,0.3)',
                   background: tone ? tone.background : 'rgba(17,24,32,0.6)',
                   color: tone ? tone.char : '#e6e9ef',
                 }}
