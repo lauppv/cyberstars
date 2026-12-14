@@ -85,6 +85,13 @@ export const LISTED_COURSE_KEYS: readonly string[] = [
 // opens up. Passing its tests is what ends the tour (progress.service).
 export const TOUR_LESSON = { courseKey: 'python', slug: 'print' } as const;
 
+// Where a new account is held until it passes the tour lesson's tests.
+export const TOUR_PATH = `/lesson/${TOUR_LESSON.courseKey}/${TOUR_LESSON.slug}`;
+
+export function isTourLesson(courseKey: string | undefined, lessonSlug: string | undefined) {
+  return courseKey === TOUR_LESSON.courseKey && lessonSlug === TOUR_LESSON.slug;
+}
+
 // Forum categories where only moderators and admins may start threads or reply.
 export const RESTRICTED_FORUM_CATEGORIES = new Set(['announcements']);
 

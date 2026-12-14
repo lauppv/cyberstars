@@ -84,78 +84,93 @@ describe('userStats', () => {
 });
 
 describe('progressStats', () => {
-  it('derives per-course completions and distinct learners', async () => {
-    mockPrisma.userLessonProgress.count.mockResolvedValueOnce(5); // totalCompletions
-    mockPrisma.userLessonProgress.groupBy
-      .mockResolvedValueOnce([
-        // courseUserGroups: one row per (course, user)
+  const groupBy = mockPrisma.userLessonProgress.groupBy;
+  // The order progressStats asks in: openers, finishers, completions per
+  // course, top lessons
+  function answer(
+    openers: object[],
+    finishers: object[] = [],
+    perCourse: object[] = [],
+    top: object[] = [],
+  ) {
+    groupBy
+      .mockResolvedValueOnce(openers)
+      .mockResolvedValueOnce(finishers)
+      .mockResolvedValueOnce(perCourse)
+      .mockResolvedValueOnce(top);
+  }
+
+  it('counts per course who opened it, who completed a lesson and how many lessons', async () => {
+    mockPrisma.userLessonProgress.count.mockResolvedValueOnce(5);
+    answer(
+      [
+        { courseKey: 'python', userId: 1 },
+        { courseKey: 'python', userId: 2 },
+        { courseKey: 'python', userId: 3 },
+        { courseKey: 'c', userId: 1 },
+        { courseKey: 'git', userId: 4 },
+      ],
+      [
         { courseKey: 'python', userId: 1 },
         { courseKey: 'python', userId: 2 },
         { courseKey: 'c', userId: 1 },
-      ])
-      .mockResolvedValueOnce([
-        // lessonGroups: top lessons
-        { courseKey: 'python', lessonSlug: 'intro', _count: { _all: 4 } },
-      ])
-      .mockResolvedValueOnce([
-        // completionCounts: per course
+      ],
+      [
         { courseKey: 'python', _count: { _all: 4 } },
         { courseKey: 'c', _count: { _all: 1 } },
-      ]);
+      ],
+      [{ courseKey: 'python', lessonSlug: 'intro', _count: { _all: 4 } }],
+    );
 
     const result = await repo.progressStats();
 
     expect(result.totalCompletions).toBe(5);
     expect(result.byCourse).toEqual([
-      { courseKey: 'python', completions: 4, learners: 2 },
-      { courseKey: 'c', completions: 1, learners: 1 },
+      { courseKey: 'python', opened: 3, learners: 2, completions: 4 },
+      { courseKey: 'c', opened: 1, learners: 1, completions: 1 },
+      { courseKey: 'git', opened: 1, learners: 0, completions: 0 },
     ]);
     expect(result.topLessons).toEqual([
       { courseKey: 'python', lessonSlug: 'intro', completions: 4 },
     ]);
   });
 
-  it("counts students' completions only", async () => {
+  it("counts students' lessons only, never the tour lesson", async () => {
     mockPrisma.userLessonProgress.count.mockResolvedValueOnce(0);
-    mockPrisma.userLessonProgress.groupBy.mockResolvedValue([]);
+    groupBy.mockResolvedValue([]);
 
     await repo.progressStats();
 
-    const where = { completed: true, user: PEOPLE };
-    expect(mockPrisma.userLessonProgress.count).toHaveBeenCalledWith({ where });
-    for (const [arg] of mockPrisma.userLessonProgress.groupBy.mock.calls) {
-      expect(arg.where).toEqual(where);
-    }
+    const opened = { user: PEOPLE, NOT: { courseKey: 'python', lessonSlug: 'print' } };
+    const completed = { ...opened, completed: true };
+    expect(mockPrisma.userLessonProgress.count).toHaveBeenCalledWith({ where: completed });
+    expect(groupBy.mock.calls.map(([arg]) => arg.where)).toEqual([
+      opened,
+      completed,
+      completed,
+      completed,
+    ]);
   });
 
-  it('sorts courses by completions descending', async () => {
+  it('puts the course opened by the most students first, completions breaking a tie', async () => {
     mockPrisma.userLessonProgress.count.mockResolvedValueOnce(0);
-    mockPrisma.userLessonProgress.groupBy
-      .mockResolvedValueOnce([
+    answer(
+      [
         { courseKey: 'a', userId: 1 },
         { courseKey: 'b', userId: 1 },
-      ])
-      .mockResolvedValueOnce([])
-      .mockResolvedValueOnce([
+        { courseKey: 'c', userId: 1 },
+        { courseKey: 'c', userId: 2 },
+      ],
+      [],
+      [
         { courseKey: 'a', _count: { _all: 1 } },
         { courseKey: 'b', _count: { _all: 9 } },
-      ]);
+      ],
+    );
 
     const result = await repo.progressStats();
 
-    expect(result.byCourse.map((c) => c.courseKey)).toEqual(['b', 'a']);
-  });
-
-  it('reports zero learners for a course with completions but no learner rows', async () => {
-    mockPrisma.userLessonProgress.count.mockResolvedValueOnce(0);
-    mockPrisma.userLessonProgress.groupBy
-      .mockResolvedValueOnce([])
-      .mockResolvedValueOnce([])
-      .mockResolvedValueOnce([{ courseKey: 'python', _count: { _all: 2 } }]);
-
-    const result = await repo.progressStats();
-
-    expect(result.byCourse).toEqual([{ courseKey: 'python', completions: 2, learners: 0 }]);
+    expect(result.byCourse.map((c) => c.courseKey)).toEqual(['c', 'b', 'a']);
   });
 });
 

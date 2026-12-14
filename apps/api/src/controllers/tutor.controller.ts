@@ -13,6 +13,7 @@ import * as conversations from '../services/tutor-conversations.service.js';
 import * as userRepo from '../repositories/user.repository.js';
 import * as usage from '../services/usage.service.js';
 import { isAdmin } from '@cyberstars/shared/auth';
+import { isTourLesson } from '@cyberstars/shared/constants';
 import { readStudent } from '../services/tutor-student.service.js';
 import { config } from '../config/index.js';
 import { tutorConversationParamsSchema, tutorPageQuerySchema } from '../schemas/tutor.schema.js';
@@ -101,7 +102,8 @@ export async function chat(req: Request, res: Response, next: NextFunction) {
   // longest answer costs, or the last one left.
   let held: usage.UsageHold | null = null;
   // Whether the message counts on the admin page: only real students' do, no
-  // moderators, admins, founder or bots.
+  // moderators, admins, founder or bots, and none sent from the tour lesson,
+  // where every new account is held.
   let counts = false;
 
   // Gives back what the message didn't cost. A storage failure only costs the
@@ -141,7 +143,10 @@ export async function chat(req: Request, res: Response, next: NextFunction) {
     // The role decides which pages the tutor may point to, read fresh like
     // every other role check.
     const role = await userRepo.getRole(userId);
-    counts = role === 'USER' && !(await userRepo.isBot(userId));
+    counts =
+      role === 'USER' &&
+      !isTourLesson(lesson?.courseKey, lesson?.lessonSlug) &&
+      !(await userRepo.isBot(userId));
     const about = await readStudent(userId);
     held = await usage.hold(userId, 'tutorMessage', isAdmin(role), 2);
     const answer = askTutor({
