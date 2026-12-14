@@ -32,6 +32,15 @@ export interface TerminalSetup {
   filePanel?: boolean;
 }
 
+// A playground in a lesson's text: a sandbox of its own, with its own
+// prepared files, to try a command on before the mission, never judged. A
+// lesson's playgrounds sit beside it in `<slug>-play.json`, one setup per
+// name, shared by every language (the Git course's repositories are English
+// everywhere). The name is what the lesson's ```playground fence holds.
+export const PLAYGROUND_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export const PLAYGROUND_NAME_MAX = 40;
+export type PlaygroundSetups = Record<string, TerminalSetup>;
+
 export interface TerminalSessionInfo {
   sessionId: string;
   cwd: string;

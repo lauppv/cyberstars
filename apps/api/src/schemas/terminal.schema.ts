@@ -1,12 +1,18 @@
 import { z } from 'zod';
-import { FILE_PANEL_LIMITS } from '@cyberstars/shared/terminal';
+import {
+  FILE_PANEL_LIMITS,
+  PLAYGROUND_NAME,
+  PLAYGROUND_NAME_MAX,
+} from '@cyberstars/shared/terminal';
 
-// A lesson's sandbox, or a Linux project's (`project` is its slug)
+// A lesson's sandbox, one of its playgrounds (`playground` is its name), or
+// a Linux project's (`project` is its slug)
 export const createSessionSchema = z.union([
   z.object({
     courseKey: z.string().min(1),
     lessonSlug: z.string().min(1),
     lang: z.enum(['en', 'ro']).optional(),
+    playground: z.string().max(PLAYGROUND_NAME_MAX).regex(PLAYGROUND_NAME).optional(),
   }),
   // `fresh`: start over from the project's own files, forgetting the kept ones.
   // `lang` is the page's language, whose files it starts with when the project
