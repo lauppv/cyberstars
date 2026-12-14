@@ -3,7 +3,11 @@ Lukas: Și ce fișiere o să schimbe următorul deploy? Doar numele, ca să ști
 ```
 
 `git diff` poate compara și două commit-uri. Arată ce s-a schimbat pe drumul de la
-primul la al doilea:
+primul la al doilea. Încearcă în locul de joacă, pe repo-ul de exerciții:
+
+```playground
+history
+```
 
 ```bash
 git diff HEAD~3 HEAD
@@ -22,17 +26,17 @@ git diff --stat HEAD~2 HEAD
 ```
 
 ```text
- README.md  | 2 ++
- index.html | 2 +-
- style.css  | 4 ++++
- 3 files changed, 7 insertions(+), 1 deletion(-)
+ README.md | 2 +-
+ home.html | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 ```
 
 Numărul de după fiecare fișier spune câte dintre rândurile lui s-au schimbat, iar
 semnele `+` și `-` arată câte dintre ele au fost adăugate și câte șterse:
-`index.html | 2 +-` înseamnă un rând adăugat și unul șters. Ultimul rând adună totul.
+`home.html | 2 +-` înseamnă un rând adăugat și unul șters. Fiecare dintre cele două
+commit-uri a schimbat un rând. Ultimul rând adună totul.
 
-Adaugă o cale ca să compari doar anumite fișiere: `git diff HEAD~3 HEAD -- style.css`.
+Adaugă o cale ca să compari doar anumite fișiere: `git diff HEAD~3 HEAD -- README.md`.
 
 ---
 

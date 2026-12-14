@@ -8,19 +8,34 @@ commits you can reach from B, but not from A". To reach a commit means to get to
 walking back from parent to parent. In a straight history, it simply means "everything
 after A, up to and including B".
 
+Try it in the playground, on the practice repository:
+
+```playground
+history
+```
+
 ```bash
 git log --oneline HEAD~3..HEAD
 ```
 
 ```text
-4396105 Update the README
-463c462 Add dark mode
-d9be63c Fix the footer colour
+a9fe825 Say who to ask for help
+1e596ca Fix the hello line
+36b2078 Add a lesson about lists
 ```
 
 The commit on the left is left out, and the one on the right is in. If you leave out
-the right side, Git uses HEAD: `4382e73..` means `4382e73..HEAD`, "everything after
-`4382e73`, up to where I am".
+the right side, Git uses HEAD: `36b2078..` means `36b2078..HEAD`, "everything after
+`36b2078`, up to where I am":
+
+```bash
+git log --oneline 36b2078..
+```
+
+```text
+a9fe825 Say who to ask for help
+1e596ca Fix the hello line
+```
 
 Ranges answer questions like "what's new since the last release?". With branches,
 later in the course, they'll also answer "what does this branch have that `main`

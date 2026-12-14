@@ -6,13 +6,20 @@ Diego: Vreau să redenumesc clasa dark în night. Ce fișiere folosesc dark?
 cursul de Linux, dar mai rapid, și nu intră niciodată în `.git` sau în fișierele pe care
 Git le ignoră.
 
+Încearcă în locul de joacă, pe repo-ul de exerciții:
+
+```playground
+history
+```
+
 ```bash
-git grep -n dark
+git grep -n Practice
 ```
 
 ```text
-index.html:7:<body class="dark">
-style.css:14:body.dark {
+README.md:1:# Practice
+home.html:4:  <title>Practice</title>
+home.html:7:  <h1>Practice</h1>
 ```
 
 Fiecare rând dă fișierul, numărul rândului și rândul propriu-zis. `-n` adaugă numerele
@@ -22,8 +29,15 @@ Caută în fișierele tale așa cum sunt acum, fie că sunt într-un commit, fie
 Poate căuta și într-un commit mai vechi: dă commit-ul după text.
 
 ```bash
-git grep -n footer HEAD~5
+git grep -n orange HEAD~5
 ```
+
+```text
+HEAD~5:colours.css:2:  color: orange;
+```
+
+Azi titlul e teal, așa că `git grep orange` singur nu găsește nimic. Cu cinci commit-uri
+în urmă era încă orange.
 
 ---
 
