@@ -5,6 +5,7 @@
 // the run is cut into steps; a slow device only shows it in slow motion.
 
 import { Board } from './board.js';
+import { Button } from './button.js';
 import { parseHex } from './hex.js';
 import type { PinEntry } from './pin-trace.js';
 import { seededStream } from './random.js';
@@ -74,6 +75,8 @@ const pointKey = (point: PathPoint) => `${point.x},${point.z},${point.heading}`;
 export class Simulation {
   readonly board: Board;
   readonly rover: Rover;
+  /** The button, when the scenario wires it */
+  readonly button: Button | null;
   /** The cycle the run ends at */
   readonly end: number;
   private readonly budget = { left: PIN_ENTRIES_MAX, truncated: false };
@@ -121,6 +124,19 @@ export class Simulation {
     for (const event of [...scenario.events].reverse()) {
       const at = Math.round(event.at * CLOCK_HZ);
       cpu.addClockEvent(() => this.board.drive(event.pin, event.level, at), at - cpu.cycles);
+    }
+    this.button = scenario.devices.includes('button')
+      ? new Button(this.board, seededStream(scenario.seed, 'button'), scenario.bounce)
+      : null;
+    for (const press of scenario.presses) {
+      for (const [seconds, down] of [
+        [press.at, true],
+        [press.at + press.for, false],
+      ] as const) {
+        const at = Math.round(seconds * CLOCK_HZ);
+        if (at > this.end) continue;
+        cpu.addClockEvent(() => this.button!.set(down, at), at - cpu.cycles);
+      }
     }
     this.notePoint(0);
   }
