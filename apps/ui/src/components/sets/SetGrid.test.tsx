@@ -202,6 +202,18 @@ describe('SetGrid', () => {
       expect(front()).toBe(2);
     });
 
+    it('keeps the focus on the button across a switch', () => {
+      render(<Grid />);
+      const button = screen.getByRole('button', { name: 'Show all as cards' });
+      button.focus();
+      fireEvent.click(button);
+      expect(document.activeElement).toBe(button);
+      expect(button).toHaveAccessibleName('Show one at a time');
+      fireEvent.click(button);
+      expect(document.activeElement).toBe(button);
+      expect(button).toHaveAccessibleName('Show all as cards');
+    });
+
     it('keeps the choice for every row in this browser', () => {
       const first = render(<Grid remember="courses" />);
       toCards();
