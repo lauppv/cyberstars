@@ -6,7 +6,7 @@ import { describe, it, expect } from 'vitest';
 import type { PinEntry } from './pin-trace.js';
 import { MAX_SPEED, TRACK } from './rover.js';
 import { parseScenario } from './scenario.js';
-import { Simulation, simulate, type Report } from './simulation.js';
+import { SERIAL_MAX, Simulation, simulate, type Report } from './simulation.js';
 import { CLOCK_HZ, PIN } from './wiring.js';
 
 const sketch = (name: string) =>
@@ -126,6 +126,17 @@ describe('Simulation', () => {
     expect(led.map((e) => e.level)).toEqual([1, 0]);
     expect(seconds(led[0].at)).toBeLessThan(0.01);
     expect(seconds(led[1].at) - 0.1).toBeLessThan(50e-6);
+  });
+
+  it('tells a listener every character printed, past the cap the report keeps', () => {
+    const simulation = new Simulation(sketch('noisy'), parseScenario({ seconds: 2 }));
+    let heard = '';
+    simulation.onSerial = (char) => (heard += char);
+    simulation.runUntil(simulation.end);
+    const report = simulation.report();
+    expect(report.serialTruncated).toBe(true);
+    expect(heard.length).toBeGreaterThan(SERIAL_MAX);
+    expect(heard.startsWith(report.serial)).toBe(true);
   });
 
   it('sleeps until the timer wakes it, keeping time', () => {
