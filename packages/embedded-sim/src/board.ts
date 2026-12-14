@@ -70,6 +70,8 @@ export class Board {
   private readonly driven = new Int8Array(PIN_COUNT).fill(-1);
   /** Between a SLEEP and the interrupt that ends it */
   private asleep = false;
+  /** Hears each level the chip puts on a pin it drives, with the cycle: a part listening to that wire */
+  onOutput: ((pin: number, level: 0 | 1, cycle: number) => void) | null = null;
   /** The cycle each floating pin picks up a new level at */
   private readonly floatUntil = new Float64Array(PIN_COUNT);
 
@@ -218,6 +220,7 @@ export class Board {
       if (out) {
         // pinState says High or Low for an output, a timer's PWM included
         level = io.pinState(bit) === PinState.High ? 1 : 0;
+        if (level !== this.pins[pin].level) this.onOutput?.(pin, level, this.cpu.cycles);
       } else if (this.driven[pin] >= 0) {
         level = this.driven[pin] as 0 | 1;
       } else if (io.pinState(bit) === PinState.InputPullUp) {

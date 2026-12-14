@@ -6,6 +6,7 @@
 
 import { Board } from './board.js';
 import { Button } from './button.js';
+import { DistanceSensor } from './distance.js';
 import { parseHex } from './hex.js';
 import type { PinEntry } from './pin-trace.js';
 import { seededStream } from './random.js';
@@ -80,6 +81,8 @@ export class Simulation {
   readonly rover: Rover;
   /** The button, when the scenario wires it */
   readonly button: Button | null;
+  /** The distance sensor, when the scenario wires it */
+  readonly distanceSensor: DistanceSensor | null;
   /** The cycle the run ends at */
   readonly end: number;
   private readonly budget = { left: PIN_ENTRIES_MAX, truncated: false };
@@ -145,6 +148,17 @@ export class Simulation {
         cpu.addClockEvent(() => this.button!.set(down, at), at - cpu.cycles);
       }
     }
+    this.distanceSensor = scenario.devices.includes('distanceSensor')
+      ? new DistanceSensor(
+          this.board,
+          this.rover,
+          seededStream(scenario.seed, 'distance'),
+          scenario.beam,
+        )
+      : null;
+    this.board.onOutput = (pin, level, cycle) => {
+      if (pin === PIN.DISTANCE_TRIG) this.distanceSensor?.trig(level, cycle);
+    };
     this.notePoint(0);
   }
 
