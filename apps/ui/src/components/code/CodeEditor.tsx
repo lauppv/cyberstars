@@ -26,11 +26,11 @@ const transparentBg = EditorView.theme({
   '&': { backgroundColor: 'transparent' },
   '.cm-gutters': {
     backgroundColor: 'transparent',
-    borderRight: '1px solid rgba(197,170,123,0.15)',
+    borderRight: '1px solid rgba(154,181,200,0.15)',
   },
   '.cm-content': { backgroundColor: 'transparent' },
   '.cm-line': { backgroundColor: 'transparent' },
-  '.cm-activeLine': { backgroundColor: 'rgba(197,170,123,0.08)' },
+  '.cm-activeLine': { backgroundColor: 'rgba(154,181,200,0.08)' },
   '.cm-activeLineGutter': { backgroundColor: 'transparent' },
 });
 

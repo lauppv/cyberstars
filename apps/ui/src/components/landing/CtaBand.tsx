@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Reveal } from './Reveal';
 
 // The last ask before the footer: a headline and one big button to the
-// placement test, over a band of brass that runs the full width. Worded
+// placement test, over a band of blue-grey that runs the full width. Worded
 // unlike the hero, so the page doesn't close on the line it opened with.
 export function CtaBand() {
   const { t } = useTranslation();
