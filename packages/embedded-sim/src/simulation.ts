@@ -17,8 +17,10 @@ export const WORLD_STEP = CLOCK_HZ / 1000;
 const DUTY_WINDOW = 20;
 /** The rover's path keeps a point every this many world steps it moved in */
 const PATH_EVERY = 100;
-/** Edges kept for all pins of a run together, past which a pin stops recording */
+/** Edges kept for the pins the chip drives, together, past which a pin stops recording */
 export const PIN_ENTRIES_MAX = 2000;
+/** And as many again for the pins the parts drive into the board */
+export const WORLD_ENTRIES_MAX = 2000;
 /** Characters of serial output a report keeps */
 export const SERIAL_MAX = 8 * 1024;
 /** What a report of the longest run may weigh as JSON, at most */
@@ -46,7 +48,7 @@ export interface Report {
   cycles: number;
   /** Every pin that changed, in pin order; `truncated` on one that stopped recording */
   pins: { pin: number; entries: PinEntry[]; truncated?: true }[];
-  /** A pin stopped recording because the run spent its entries */
+  /** A pin stopped recording because the run spent its entries, the chip's or the world's */
   pinsTruncated: boolean;
   serial: string;
   serialTruncated: boolean;
@@ -74,6 +76,7 @@ export class Simulation {
   /** The cycle the run ends at */
   readonly end: number;
   private readonly budget = { left: PIN_ENTRIES_MAX, truncated: false };
+  private readonly worldBudget = { left: WORLD_ENTRIES_MAX, truncated: false };
   private serial = '';
   private serialTruncated = false;
   private readonly path: PathPoint[] = [];
@@ -92,7 +95,11 @@ export class Simulation {
     program: string | Uint16Array,
     readonly scenario: Scenario,
   ) {
-    this.board = new Board(typeof program === 'string' ? parseHex(program) : program, this.budget);
+    this.board = new Board(
+      typeof program === 'string' ? parseHex(program) : program,
+      this.budget,
+      this.worldBudget,
+    );
     this.rover = new Rover(scenario.start, placeRocks(scenario));
     this.end = Math.round(scenario.seconds * CLOCK_HZ);
     const { cpu, usart } = this.board;
@@ -157,7 +164,7 @@ export class Simulation {
       clockHz: CLOCK_HZ,
       cycles: this.cycle,
       pins,
-      pinsTruncated: this.budget.truncated,
+      pinsTruncated: this.budget.truncated || this.worldBudget.truncated,
       serial: this.serial,
       serialTruncated: this.serialTruncated,
       rover: {

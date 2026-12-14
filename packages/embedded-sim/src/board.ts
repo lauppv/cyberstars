@@ -31,7 +31,7 @@ import {
   watchdogConfig,
 } from 'avr8js';
 import { PinTrace, type EntryBudget } from './pin-trace.js';
-import { CLOCK_HZ, PIN_COUNT, pinPort, portPin, type Port } from './wiring.js';
+import { CLOCK_HZ, PIN_COUNT, WIRES, pinPort, portPin, type Port } from './wiring.js';
 
 /**
  * Read once: avr8js's CommonJS build hands its exports out through getters,
@@ -69,7 +69,13 @@ export class Board {
   /** Between a SLEEP and the interrupt that ends it */
   private asleep = false;
 
-  constructor(program: Uint16Array, budget: EntryBudget) {
+  /**
+   * `budget` is for the pins the chip drives, `worldBudget` for the pins a
+   * part drives into the board (the wires that come in): a sensor answering
+   * all run long spends only its own, so it can't leave the LED or the
+   * motors' pins unrecorded
+   */
+  constructor(program: Uint16Array, budget: EntryBudget, worldBudget: EntryBudget = budget) {
     const cpu = new CPU(program, SRAM_BYTES);
     this.cpu = cpu;
     this.ports = {
@@ -84,7 +90,10 @@ export class Board {
     new AVRSPI(cpu, spiConfig, CLOCK_HZ);
     new AVREEPROM(cpu, new EEPROMMemoryBackend(1024), eepromConfig);
     new AVRWatchdog(cpu, watchdogConfig, new AVRClock(cpu, CLOCK_HZ, clockConfig));
-    this.pins = Array.from({ length: PIN_COUNT }, () => new PinTrace(budget));
+    this.pins = Array.from(
+      { length: PIN_COUNT },
+      (_, pin) => new PinTrace(WIRES[pin]?.direction === 'in' ? worldBudget : budget),
+    );
     for (const port of ['B', 'C', 'D'] as const) {
       this.ports[port].addListener(() => this.readPort(port));
     }

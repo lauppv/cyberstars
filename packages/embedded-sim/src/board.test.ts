@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { Board } from './board.js';
+import { PIN } from './wiring.js';
 
 const board = (program: number[] = []) => {
   const words = new Uint16Array(0x4000);
@@ -32,5 +33,18 @@ describe('Board', () => {
     chip.step(1e6);
     expect(chip.cpu.pc).toBe(4);
     expect(chip.cpu.cycles - cycles).toBe(1);
+  });
+
+  it('records the pins the parts drive on their own budget, leaving the chip its own', () => {
+    const chip = { left: 100, truncated: false };
+    const world = { left: 10, truncated: false };
+    const words = new Uint16Array(0x4000);
+    const b = new Board(words, chip, world);
+    // A part that keeps answering, faster than a stretch can fold
+    for (let i = 0; i < 40; i++) b.drive(PIN.DISTANCE_ECHO, (i % 2) as 0 | 1, i * 1000 + i * i * 37);
+    expect(world).toEqual({ left: 0, truncated: true });
+    expect(chip).toEqual({ left: 100, truncated: false });
+    expect(b.pins[PIN.DISTANCE_ECHO].truncated).toBe(true);
+    expect(b.pins[PIN.LED].truncated).toBe(false);
   });
 });
