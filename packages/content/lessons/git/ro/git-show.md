@@ -7,16 +7,44 @@ dintre ele, ca atunci când deschizi cartea la o pagină. Arată id-ul, autorul,
 mesajul commit-ului, apoi ce a schimbat, cu aceleași rânduri cu `-` și `+` ca la
 `git diff`.
 
-Fără nimic după el, deschide cel mai nou commit:
+Încearcă în locul de joacă, pe repo-ul de exerciții. Fără nimic după el, `git show`
+deschide cel mai nou commit:
+
+```playground
+practice
+```
 
 ```bash
 git show
 ```
 
-Dă-i un id, scurt sau întreg, ca să deschidă orice alt commit:
+```text
+commit 017afad00a318ce8e2b54bf933d391fbc3753202
+Author: Oliver Bennett <oliver@example.com>
+Date:   Thu Feb 5 15:45:00 2026 +0000
+
+    Add a lesson about loops
+
+diff --git a/lessons/loops.md b/lessons/loops.md
+new file mode 100644
+index 0000000..70db10f
+--- /dev/null
++++ b/lessons/loops.md
+@@ -0,0 +1,3 @@
++# Loops
++
++A for loop repeats code.
+```
+
+Partea de sus e commit-ul, cum îl arată `git log`. Partea de jos e diff-ul lui:
+`lessons/loops.md` e un fișier nou (`new file mode`, și `/dev/null` ca versiune veche,
+adică „nimic”), iar toate cele trei rânduri ale lui sunt adăugate.
+
+Dă-i un id, scurt sau întreg, ca să deschidă orice alt commit. `git show 018aa37`
+deschide commit-ul Sofiei, care a adăugat `colours.css`:
 
 ```bash
-git show 4f1c2d9
+git show 018aa37
 ```
 
 ### Numărând înapoi
@@ -27,10 +55,12 @@ cel mai nou commit. Adaugă `~` și un număr ca să mergi înapoi: `HEAD~1` e u
 înainte de HEAD, iar `HEAD~2` e cu două commit-uri înainte.
 
 ```bash
-git show HEAD~1
+git show HEAD~2
 ```
 
-Deci „commit-ul de dinaintea ultimului” e mereu `HEAD~1`, oricare i-ar fi id-ul.
+În locul de joacă, `HEAD~2` e `bea0828`, commit-ul care a adăugat scorurile, iar
+`HEAD~1` e cel dintre ele. Deci „commit-ul de dinaintea ultimului” e mereu `HEAD~1`,
+oricare i-ar fi id-ul.
 
 ---
 

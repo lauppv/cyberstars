@@ -6,20 +6,31 @@ Pentru Git, mutarea sau redenumirea unui fișier înseamnă două schimbări: fi
 șters dintr-un loc și adăugat în altul. **git mv** le face pe amândouă deodată și le
 pune în staging. „mv” vine de la „move” (a muta).
 
+Iată cum ai muta `scores.txt` din repo-ul de exerciții într-un folder nou, `data`.
+Încearcă în locul de joacă:
+
+```playground
+practice
+```
+
 ```bash
-mkdir -p docs
-git mv notes.md docs/notes.md
+mkdir -p data
+git mv scores.txt data/scores.txt
+git status
 ```
 
 `git mv` nu face foldere, așa că `mkdir -p` face întâi folderul nou. Apoi `git status`
 arată o redenumire, gata de commit:
 
 ```text
+On branch main
 Changes to be committed:
-        renamed:    notes.md -> docs/notes.md
+  (use "git restore --staged <file>..." to unstage)
+	renamed:    scores.txt -> data/scores.txt
 ```
 
-În panou, fișierul apare la În staging cu un `R`, de la „renamed” (redenumit).
+În panoul locului de joacă, fișierul apare la În staging cu un `R`, de la „renamed”
+(redenumit).
 
 Ai putea muta fișierul și altfel, cu comanda `mv` sau dintr-un manager de fișiere, și
 apoi să dai `git add` și numelui vechi, și celui nou. Git vede că e același conținut și

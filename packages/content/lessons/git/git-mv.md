@@ -6,20 +6,30 @@ For Git, moving or renaming a file is two changes: the file is removed from one 
 and added in another. **git mv** does both at once, and stages them. "mv" is short for
 move.
 
+Here is how you would move `scores.txt` of the practice repository into a new folder,
+`data`. Try it in the playground:
+
+```playground
+practice
+```
+
 ```bash
-mkdir -p docs
-git mv notes.md docs/notes.md
+mkdir -p data
+git mv scores.txt data/scores.txt
+git status
 ```
 
 `git mv` doesn't make folders, so `mkdir -p` makes the new folder first. Then
 `git status` shows one rename, ready to commit:
 
 ```text
+On branch main
 Changes to be committed:
-        renamed:    notes.md -> docs/notes.md
+  (use "git restore --staged <file>..." to unstage)
+	renamed:    scores.txt -> data/scores.txt
 ```
 
-In the panel, the file shows under Staged with an `R`, for "renamed".
+In the playground's panel, the file shows under Staged with an `R`, for "renamed".
 
 You could also move the file another way, with the `mv` command or in a file manager,
 and then `git add` both the old name and the new one. Git sees that the content is the
