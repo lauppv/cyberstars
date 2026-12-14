@@ -9,13 +9,21 @@ any more, and old names only make the list longer. Delete a branch with `-d`:
 git branch -d search
 ```
 
-Only the label goes. The commits stay, because `main` has them.
+Only the label goes. The commits stay, because `main` has them. Try it in the
+playground: in its practice repository, `search` is merged into `main`, and Git answers
+`Deleted branch search (was 2266b82).`, the id the label sat on.
+
+```playground
+branches
+```
 
 `-d` is careful: it refuses to delete a branch whose commits no other branch has,
-because those commits would be lost:
+because those commits would be lost. In the playground, Camille's `try-red` was never
+merged, so `git branch -d try-red` gets:
 
 ```text
-error: The branch 'search' is not fully merged.
+error: The branch 'try-red' is not fully merged.
+If you are sure you want to delete it, run 'git branch -D try-red'.
 ```
 
 So `-d` is safe to try: on a merged branch it deletes, on an unmerged one it says no.

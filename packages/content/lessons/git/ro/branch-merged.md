@@ -11,14 +11,22 @@ fiecare, îl poți întreba pe Git care e care:
 | `git branch --merged`    | ale căror commit-uri sunt toate în branch-ul pe care ești |
 | `git branch --no-merged` | care mai au commit-uri pe care el nu le are               |
 
+Încearcă-le pe amândouă în locul de joacă. Repo-ul lui de exerciții are patru branch-uri:
+
+```playground
+branches
+```
+
 ```bash
 git branch --no-merged
 ```
 
 ```text
-  profile
-  search
+  try-red
 ```
+
+Doar `try-red` al Camillei mai ține muncă pe care `main` n-o are. `git branch --merged`
+arată chiar `main`, `scores-table` și `search`.
 
 Un branch din lista `--merged` e sigur de șters cu `-d`: toată munca lui e în `main`.
 Exact asta verifică `-d` înainte să șteargă.
