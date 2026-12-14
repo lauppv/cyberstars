@@ -19,8 +19,21 @@ function frame(change: Partial<Frame> = {}): Frame {
     levels: new Array(20).fill(0),
     duty: new Array(20).fill(0),
     outputs: new Array(20).fill(false),
+    floating: new Array(20).fill(false),
+    analog: {},
+    pressed: false,
+    ping: null,
     serial: '',
-    rover: { x: 0, z: 0, heading: 0, left: 0, right: 0, crashed: false, crashedInto: null },
+    rover: {
+      x: 0,
+      z: 0,
+      heading: 0,
+      left: 0,
+      right: 0,
+      crashed: false,
+      crashedInto: null,
+      bumping: false,
+    },
     pace: 1,
     done: false,
     ...change,
@@ -103,7 +116,16 @@ describe('LiveRunner', () => {
       frame({
         seconds: 2,
         serial: 'hello',
-        rover: { x: 0, z: 1, heading: 0, left: 0, right: 0, crashed: false, crashedInto: null },
+        rover: {
+          x: 0,
+          z: 1,
+          heading: 0,
+          left: 0,
+          right: 0,
+          crashed: false,
+          crashedInto: null,
+          bumping: false,
+        },
       }),
     );
     runner.stop();
@@ -162,6 +184,23 @@ describe('LiveRunner', () => {
     expect(runner.getState().status).toBe('paused');
   });
 
+  it('hands the board’s button to the run while it runs, and only then', async () => {
+    const { runner, workers } = setup();
+    runner.press(true);
+    await runner.run('x', scenario);
+    runner.press(true);
+    runner.press(false);
+    expect(workers[0].sent.slice(1)).toEqual([
+      { type: 'press', down: true },
+      { type: 'press', down: false },
+    ]);
+    runner.setHidden(true);
+    runner.press(true);
+    runner.stop();
+    runner.press(true);
+    expect(workers[0].sent.slice(3)).toEqual([{ type: 'pause' }]);
+  });
+
   it('keeps the newest of what was printed and of the path', async () => {
     const { runner, workers } = setup();
     await runner.run('x', scenario);
@@ -173,7 +212,16 @@ describe('LiveRunner', () => {
     for (let i = 0; i < PATH_KEEP + 10; i++) {
       workers[0].send(
         frame({
-          rover: { x: i, z: 0, heading: 90, left: 0, right: 0, crashed: false, crashedInto: null },
+          rover: {
+            x: i,
+            z: 0,
+            heading: 90,
+            left: 0,
+            right: 0,
+            crashed: false,
+            crashedInto: null,
+            bumping: false,
+          },
         }),
       );
     }

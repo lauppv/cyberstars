@@ -11,8 +11,21 @@ function frame(change: Partial<Frame> = {}): Frame {
     levels: new Array(20).fill(0),
     duty: new Array(20).fill(0),
     outputs: new Array(20).fill(false),
+    floating: new Array(20).fill(false),
+    analog: {},
+    pressed: false,
+    ping: null,
     serial: '',
-    rover: { x: 0, z: 0, heading: 0, left: 0, right: 0, crashed: false, crashedInto: null },
+    rover: {
+      x: 0,
+      z: 0,
+      heading: 0,
+      left: 0,
+      right: 0,
+      crashed: false,
+      crashedInto: null,
+      bumping: false,
+    },
     pace: 1,
     done: false,
     ...change,
@@ -58,7 +71,16 @@ describe('RoverPanel', () => {
     send(
       frame({
         seconds: 1.26,
-        rover: { x: 0, z: 1.2, heading: 0, left: 0, right: 0, crashed: false, crashedInto: null },
+        rover: {
+          x: 0,
+          z: 1.2,
+          heading: 0,
+          left: 0,
+          right: 0,
+          crashed: false,
+          crashedInto: null,
+          bumping: false,
+        },
       }),
     );
     expect(screen.getByText('1.3 s of 10.0 s')).toBeInTheDocument();
@@ -73,7 +95,16 @@ describe('RoverPanel', () => {
     send(
       frame({
         seconds: 2,
-        rover: { x: 0, z: 2.05, heading: 0, left: 0, right: 0, crashed: true, crashedInto: 0 },
+        rover: {
+          x: 0,
+          z: 2.05,
+          heading: 0,
+          left: 0,
+          right: 0,
+          crashed: true,
+          crashedInto: 0,
+          bumping: false,
+        },
       }),
     );
     expect(screen.getByRole('status')).toHaveTextContent('It hit a rock');

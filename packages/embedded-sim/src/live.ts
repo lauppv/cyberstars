@@ -4,7 +4,7 @@
 // can; when it can't, the run goes slower and never skips ahead, so a slow
 // device shows the same run in slow motion, as the judge's report would.
 
-import type { Scenario } from './scenario.js';
+import type { Scenario, Sensor } from './scenario.js';
 import { Simulation } from './simulation.js';
 import { CLOCK_HZ, PIN_COUNT } from './wiring.js';
 
@@ -22,6 +22,21 @@ export interface Frame {
   duty: number[];
   /** Which pins the program has made outputs */
   outputs: boolean[];
+  /** Which pins float: inputs nothing drives and no pull-up holds, which read noise */
+  floating: boolean[];
+  /** The voltage on each wired analog sensor's pin, before the noise */
+  analog: Partial<Record<Sensor, number>>;
+  /** The button is held down */
+  pressed: boolean;
+  /**
+   * The distance sensor's last sound: the simulated second it went out, from
+   * where, and where it met a rock (null for nothing in range), in metres
+   */
+  ping: {
+    seconds: number;
+    from: { x: number; z: number };
+    hit: { x: number; z: number } | null;
+  } | null;
   /** What the sketch printed during the frame */
   serial: string;
   /**
@@ -37,6 +52,8 @@ export interface Frame {
     right: number;
     crashed: boolean;
     crashedInto: number | null;
+    /** Its bumper is pressed against a rock */
+    bumping: boolean;
   };
   /** Simulated time over wall time for this frame: 1 keeps up, below 1 is slow motion */
   pace: number;
@@ -61,6 +78,11 @@ export class LiveRun {
     return this.simulation.done;
   }
 
+  /** The student pressed the button on the page, or let it go */
+  press(down: boolean): void {
+    this.simulation.button?.set(down);
+  }
+
   /**
    * Plays `wallMs` of real time, at most FRAME_MAX_MS, spending no more than
    * `budgetMs` of `now()`'s time on it, and answers the frame: the run reaches
@@ -80,28 +102,35 @@ export class LiveRun {
 
   /** How the run stands now, from the end of the last frame */
   frame(pace = 1): Frame {
-    const { board, rover } = this.simulation;
+    const { board, rover, distanceSensor } = this.simulation;
     const cycle = this.simulation.cycle;
     const span = cycle - this.lastCycle;
     const levels: (0 | 1)[] = [];
     const duty: number[] = [];
     const outputs: boolean[] = [];
+    const floating: boolean[] = [];
     for (let pin = 0; pin < PIN_COUNT; pin++) {
       const level = board.level(pin);
       const high = board.pins[pin].highCycles(cycle);
       levels.push(level);
       duty.push(span > 0 ? Math.min(1, (high - this.lastHigh[pin]) / span) : level);
       outputs.push(board.isOutput(pin));
+      floating.push(board.floats(pin));
       this.lastHigh[pin] = high;
     }
     this.lastCycle = cycle;
     const serial = this.serial;
     this.serial = '';
+    const ping = distanceSensor?.ping;
     return {
       seconds: cycle / CLOCK_HZ,
       levels,
       duty,
       outputs,
+      floating,
+      analog: { ...this.simulation.analog.volts },
+      pressed: this.simulation.button?.pressed ?? false,
+      ping: ping ? { seconds: ping.at / CLOCK_HZ, from: ping.from, hit: ping.hit } : null,
       serial,
       rover: {
         x: rover.x,
@@ -111,6 +140,7 @@ export class LiveRun {
         right: rover.right,
         crashed: rover.crashedInto !== null,
         crashedInto: rover.crashedInto,
+        bumping: rover.touching !== null,
       },
       pace,
       done: this.simulation.done,

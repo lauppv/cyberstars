@@ -10,7 +10,8 @@ import type { Scenario } from '@cyberstars/embedded-sim/scenario';
 export type ToWorker =
   | { type: 'start'; hex: string; scenario: Scenario }
   | { type: 'pause' }
-  | { type: 'resume' };
+  | { type: 'resume' }
+  | { type: 'press'; down: boolean };
 
 export type FromWorker = { type: 'frame'; frame: Frame } | { type: 'error'; message: string };
 
@@ -138,6 +139,11 @@ export class LiveRunner {
     this.generation++;
     this.endWorker();
     this.set({ status: 'stopped' });
+  }
+
+  /** The student pressed the board's button or let it go: the run going on hears it */
+  press(down: boolean): void {
+    if (this.state.status === 'running') this.worker?.postMessage({ type: 'press', down });
   }
 
   /** The tab went to the background or came back: a run there waits for it */

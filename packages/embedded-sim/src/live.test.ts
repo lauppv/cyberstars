@@ -87,4 +87,33 @@ describe('LiveRun', () => {
     const run = new LiveRun(sketch('drive'), parseScenario({ seconds: 5 }));
     expect(run.play(5000, 1000, still).seconds).toBeCloseTo(FRAME_MAX_MS / 1000, 6);
   });
+
+  it('shows the parts: a floating pin, the sensors’ voltages, the button, the last ping, the bumper', () => {
+    const run = new LiveRun(
+      sketch('ping'),
+      parseScenario({
+        seconds: 2,
+        devices: ['distanceSensor', 'button', 'lightSensor', 'battery'],
+        rocks: [{ x: 0, z: 2, r: 0.4 }],
+        bounce: false,
+      }),
+    );
+    let last = playFor(run, 0.2).at(-1)!;
+    expect(last.floating[PIN.BUTTON]).toBe(true);
+    expect(last.floating[PIN.DISTANCE_ECHO]).toBe(false);
+    expect(last.analog).toEqual({ light: 3, battery: 4.1 });
+    expect(last.ping!.seconds).toBeGreaterThan(0.05);
+    expect(last.ping!.hit!.z).toBeCloseTo(1.6, 2);
+    expect(last.pressed).toBe(false);
+    expect(last.rover.bumping).toBe(false);
+    run.press(true);
+    last = playFor(run, 0.25).at(-1)!;
+    expect(last.pressed).toBe(true);
+    expect(last.levels[PIN.BUTTON]).toBe(0);
+    expect(last.floating[PIN.BUTTON]).toBe(false);
+    run.press(false);
+    last = playFor(run, 0.3).at(-1)!;
+    expect(last.pressed).toBe(false);
+    expect(last.floating[PIN.BUTTON]).toBe(true);
+  });
 });

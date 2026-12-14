@@ -18,8 +18,21 @@ function frame(change: Partial<Frame> = {}): Frame {
     levels: new Array(20).fill(0),
     duty: new Array(20).fill(0),
     outputs: new Array(20).fill(false),
+    floating: new Array(20).fill(false),
+    analog: {},
+    pressed: false,
+    ping: null,
     serial: '',
-    rover: { x: 0, z: 0, heading: 0, left: 0, right: 0, crashed: false, crashedInto: null },
+    rover: {
+      x: 0,
+      z: 0,
+      heading: 0,
+      left: 0,
+      right: 0,
+      crashed: false,
+      crashedInto: null,
+      bumping: false,
+    },
     pace: 1,
     done: false,
     ...change,
@@ -95,7 +108,11 @@ describe('RoverView', () => {
       const { runner, send } = setup();
       render(<RoverView runner={runner} scenario={scenario} />);
       await act(() => runner.run('x', scenario));
-      send(frame({ rover: { ...frame().rover, z: 2.05, crashed: true, crashedInto: 0 } }));
+      send(
+        frame({
+          rover: { ...frame().rover, z: 2.05, crashed: true, crashedInto: 0, bumping: false },
+        }),
+      );
       expect(screen.getByRole('status')).toHaveTextContent('It hit the rock at x 0.0 m, z 3.0 m');
 
       await act(() => runner.run('x', scenario));
