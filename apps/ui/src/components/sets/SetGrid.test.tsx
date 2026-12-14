@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
+import { useContext } from 'react';
 import { SetGrid } from './SetGrid';
+import { SetSlotContext } from './setSlot';
 
 function Grid({
   onOpen = () => {},
@@ -156,5 +158,62 @@ describe('SetGrid', () => {
 
     render(<Grid />);
     expect(front()).toBe(0);
+  });
+
+  describe('as cards', () => {
+    const toCards = () =>
+      fireEvent.click(screen.getByRole('button', { name: 'Show all as cards' }));
+    // A set that says where it stands, as SetCard reads it
+    function Slotted({ name }: { name: string }) {
+      const slot = useContext(SetSlotContext);
+      return <div>{`${name}:${slot ?? 'card'}`}</div>;
+    }
+
+    it('shows every set at once, each as a plain card, with no row controls', () => {
+      render(
+        <SetGrid>
+          {['Python', 'C', 'Java'].map((name) => (
+            <Slotted key={name} name={name} />
+          ))}
+        </SetGrid>,
+      );
+      toCards();
+      expect(screen.queryAllByTestId('set-slot')).toHaveLength(0);
+      expect(screen.getByTestId('set-cards').children).toHaveLength(3);
+      ['Python', 'C', 'Java'].forEach((name) =>
+        expect(screen.getByText(`${name}:card`)).toBeInTheDocument(),
+      );
+      expect(screen.queryByRole('button', { name: 'Next' })).toBeNull();
+    });
+
+    it('opens a set from its card', () => {
+      const onOpen = vi.fn();
+      render(<Grid onOpen={onOpen} />);
+      toCards();
+      fireEvent.click(screen.getByRole('button', { name: 'Java' }));
+      expect(onOpen).toHaveBeenCalledWith('Java');
+    });
+
+    it('goes back to the row on the set left in front', () => {
+      render(<Grid />);
+      fireEvent.click(screen.getByRole('button', { name: '3 of 3' }));
+      toCards();
+      fireEvent.click(screen.getByRole('button', { name: 'Show one at a time' }));
+      expect(front()).toBe(2);
+    });
+
+    it('keeps the choice for every row in this browser', () => {
+      const first = render(<Grid remember="courses" />);
+      toCards();
+      first.unmount();
+
+      const other = render(<Grid remember="projects" />);
+      expect(screen.getByTestId('set-cards')).toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: 'Show one at a time' }));
+      other.unmount();
+
+      render(<Grid remember="courses" />);
+      expect(slots()).toHaveLength(3);
+    });
   });
 });
