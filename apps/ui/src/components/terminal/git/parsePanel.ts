@@ -3,7 +3,7 @@ import { isCaption, isRecord } from '../../visual/checks';
 import { parsePicture } from './parseGuess';
 
 // A lesson's drawn Repository panel (```panel): the real panel, with a
-// repository the fence describes, and its parts circled in colours, each
+// repository the fence describes, and its parts framed in colours, each
 // colour's words under it, so the lesson explains the panel on the left
 // instead of sending the student to look at the right.
 //

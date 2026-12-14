@@ -5,7 +5,7 @@ import { RepoBody } from './RepoPanel';
 import type { Panel } from './parsePanel';
 
 // A lesson's drawn Repository panel (```panel): the panel the terminal has,
-// drawn with the lesson's repository, and over it a ring of its own colour
+// drawn with the lesson's repository, and over it a frame of its own colour
 // round each part the lesson explains, numbered, as if drawn on a picture of
 // it, with each part's words under it in the same colour. The parts are
 // found by their `data-mark` (RepoPanel, CommitGraph) and measured again when
@@ -22,17 +22,20 @@ const MARK_COLOURS = [
   '#F87171',
 ];
 
-interface Ring {
-  cx: number;
-  cy: number;
-  rx: number;
-  ry: number;
+// A frame round a part: its box with a little room on each side
+interface Frame {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
 }
+
+const FRAME_ROOM = 4;
 
 export function PanelPicture({ panel }: { panel: Panel }) {
   const { t } = useTranslation();
   const boxRef = useRef<HTMLDivElement>(null);
-  const [rings, setRings] = useState<(Ring | null)[]>([]);
+  const [frames, setFrames] = useState<(Frame | null)[]>([]);
   const [size, setSize] = useState({ width: 0, height: 0 });
 
   useLayoutEffect(() => {
@@ -41,17 +44,17 @@ export function PanelPicture({ panel }: { panel: Panel }) {
     const measure = () => {
       const at = box.getBoundingClientRect();
       setSize({ width: at.width, height: at.height });
-      setRings(
+      setFrames(
         panel.marks.map(({ part }) => {
           const el = box.querySelector(`[data-mark="${part}"]`);
           if (!el) return null;
           const r = el.getBoundingClientRect();
           if (r.width === 0 && r.height === 0) return null;
           return {
-            cx: r.left - at.left + r.width / 2,
-            cy: r.top - at.top + r.height / 2,
-            rx: r.width / 2 + 8,
-            ry: r.height / 2 + 6,
+            x: r.left - at.left - FRAME_ROOM,
+            y: r.top - at.top - FRAME_ROOM,
+            width: r.width + 2 * FRAME_ROOM,
+            height: r.height + 2 * FRAME_ROOM,
           };
         }),
       );
@@ -91,25 +94,23 @@ export function PanelPicture({ panel }: { panel: Panel }) {
           width={size.width}
           height={size.height}
         >
-          {rings.map((ring, i) => {
-            if (!ring) return null;
+          {frames.map((frame, i) => {
+            if (!frame) return null;
             const colour = MARK_COLOURS[i % MARK_COLOURS.length];
-            // The number sits on the ring's upper right, where a hand would write it
-            const bx = ring.cx + ring.rx * Math.cos(-Math.PI / 4);
-            const by = ring.cy + ring.ry * Math.sin(-Math.PI / 4);
+            // The number sits on the frame's top right corner
+            const bx = frame.x + frame.width;
+            const by = frame.y;
             return (
               <g key={panel.marks[i].part}>
-                <ellipse
-                  cx={ring.cx}
-                  cy={ring.cy}
-                  rx={ring.rx}
-                  ry={ring.ry}
+                <rect
+                  x={frame.x}
+                  y={frame.y}
+                  width={frame.width}
+                  height={frame.height}
+                  rx={6}
                   fill="none"
                   stroke={colour}
                   strokeWidth={2}
-                  strokeLinecap="round"
-                  strokeDasharray={`${Math.PI * (ring.rx + ring.ry) * 0.97} 9999`}
-                  transform={`rotate(-3 ${ring.cx} ${ring.cy})`}
                 />
                 <circle cx={bx} cy={by} r={9} fill={colour} />
                 <text
