@@ -27,10 +27,10 @@ import { readPin } from './parseWiring';
 // a reason, which the content check prints and the lesson shows the fence
 // as plain text for.
 
-export type Level = 0 | 1;
+type Level = 0 | 1;
 
 /** A level from start to end, in microseconds from the left of the picture */
-export interface SignalSegment {
+interface SignalSegment {
   level: Level;
   start: number;
   end: number;
@@ -38,7 +38,7 @@ export interface SignalSegment {
   label?: string;
 }
 
-export interface SignalLine {
+interface SignalLine {
   name: string;
   segments: SignalSegment[];
   /** The line in words, for a screen reader and the static page: "LOW 100 µs, HIGH 10 µs, LOW" */
@@ -71,8 +71,8 @@ const LINES_MAX = 4;
 const STEPS_MAX = 12;
 const REPEAT_MAX = 50;
 const SEGMENTS_MAX = 200;
-export const CAPTION_MAX = 280;
-export const STEP_MAX = 140;
+const CAPTION_MAX = 280;
+const STEP_MAX = 140;
 
 interface Piece {
   level: Level;
