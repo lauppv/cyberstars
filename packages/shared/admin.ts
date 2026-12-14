@@ -17,10 +17,13 @@ export interface AdminTutorStats {
   promptsLast30Days: number;
 }
 
+// The tour lesson (TOUR_LESSON) counts nowhere in the progress: every new
+// account is held on it.
 interface AdminCourseProgress {
   courseKey: string;
-  completions: number;
-  learners: number; // distinct users with a completion in this course
+  opened: number; // students who opened at least one of its lessons
+  learners: number; // of them, those who completed at least one
+  completions: number; // lessons of it completed, all students together
 }
 
 interface AdminLessonStat {

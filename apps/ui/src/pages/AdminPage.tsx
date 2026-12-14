@@ -222,8 +222,9 @@ export function AdminPage() {
                           <li key={c.courseKey} className="flex justify-between gap-2">
                             <span className="text-[var(--text2)]">{courseTitle(c.courseKey)}</span>
                             <span className="text-[var(--text3)] tabular-nums">
-                              {c.completions} {t('admin.completions', { count: c.completions })} ·{' '}
-                              {c.learners} {t('admin.learners', { count: c.learners })}
+                              {c.opened} {t('admin.opened', { count: c.opened })} · {c.learners}{' '}
+                              {t('admin.learners', { count: c.learners })} · {c.completions}{' '}
+                              {t('admin.completions', { count: c.completions })}
                             </span>
                           </li>
                         ))}

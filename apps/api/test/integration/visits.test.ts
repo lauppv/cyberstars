@@ -250,6 +250,32 @@ describe('Visitor counts', () => {
     expect(totals.body.clicks).toEqual([{ key: 'start-learning', visitors: 1, views: 1 }]);
   });
 
+  it("leaves the new accounts' views of the tour lesson out of the pages, never a guest's", async () => {
+    await visit(agent(), { path: '/ro/lesson/python/print', active: true });
+    const { agent: student } = await createAuthenticatedAgent();
+    await visit(student, { path: '/lesson/python/print' });
+    await visit(student, { path: '/ro/lesson/python/print' });
+
+    const res = await (await admin()).get('/api/admin/visits').expect(200);
+    expect(res.body.pages).toEqual([{ key: '/lesson/python/print', visitors: 1, views: 1 }]);
+    expect(res.body.auth).toEqual(
+      expect.arrayContaining([{ key: 'signedIn', visitors: 1, views: 2 }]),
+    );
+  });
+
+  it("keeps a guest's clicks on the tour lesson's page, which guests aren't held on", async () => {
+    const guest = agent();
+    await visit(guest, { path: '/lesson/python/print', active: true });
+    await guest
+      .post('/api/visits/steps')
+      .set('User-Agent', BROWSER)
+      .send({ steps: [{ kind: 'click', target: 'run' }] })
+      .expect(204);
+
+    const res = await (await admin()).get('/api/admin/visits').expect(200);
+    expect(res.body.clicks).toEqual([{ key: 'run', visitors: 1, views: 1 }]);
+  });
+
   it('lines up how far guests got in the placement test', async () => {
     const steps = (...targets: string[]) => targets.map((target) => ({ kind: 'click', target }));
     const quitter = agent();

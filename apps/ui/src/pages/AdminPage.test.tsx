@@ -135,6 +135,21 @@ describe('AdminPage', () => {
     expect(screen.queryByText('Active (with progress)')).not.toBeInTheDocument();
   });
 
+  it('says per course how many opened it, finished a lesson and how many lessons', async () => {
+    getStats.mockResolvedValue({
+      ...stats,
+      progress: {
+        totalCompletions: 7,
+        byCourse: [{ courseKey: 'web-dev', opened: 12, learners: 1, completions: 7 }],
+        topLessons: [],
+      },
+    });
+    renderPage();
+    expect(
+      await screen.findByText('12 opened · 1 finished a lesson · 7 completions'),
+    ).toBeInTheDocument();
+  });
+
   it('lists no runtime in the code execution column when none is running', async () => {
     getStats.mockResolvedValue({ ...stats, codeExec: { ...stats.codeExec, perLanguage: {} } });
     renderPage();

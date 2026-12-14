@@ -266,7 +266,7 @@ describe('Tutor conversations', () => {
     expect(await prisma.tutorConversation.count({ where: { userId } })).toBe(50);
   });
 
-  it("counts a student's messages for the admin page, past a deleted conversation, never a moderator's, an admin's or a bot's", async () => {
+  it("counts a student's messages for the admin page, past a deleted conversation, never a moderator's, an admin's, a bot's or one from the tour", async () => {
     const { agent: student } = await createAuthenticatedAgent();
     const { agent: admin, email } = await createAuthenticatedAgent();
     await prisma.user.update({ where: { id: await userIdFor(email) }, data: { role: 'ADMIN' } });
@@ -282,6 +282,8 @@ describe('Tutor conversations', () => {
     await ask(admin, {}).expect(200);
     await ask(moderator, {}).expect(200);
     await ask(bot, {}).expect(200);
+    // The tour lesson, where every new account is held, counts nowhere
+    await ask(student, { lesson: { courseKey: 'python', lessonSlug: 'print' } }).expect(200);
     await student.delete(`/api/tutor/conversations/${conversationOf(first)}`).expect(204);
 
     clearCache();

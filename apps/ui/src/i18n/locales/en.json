@@ -112,8 +112,10 @@
     "placementProgress": "placement test {{n}}/{{total}}",
     "completions_one": "completion",
     "completions_other": "completions",
-    "learners_one": "learner",
-    "learners_other": "learners",
+    "opened_one": "opened",
+    "opened_other": "opened",
+    "learners_one": "finished a lesson",
+    "learners_other": "finished a lesson",
     "notices": {
       "label": "Announcements and polls",
       "announcements": "Announcements",

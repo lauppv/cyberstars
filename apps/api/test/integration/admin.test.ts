@@ -99,7 +99,7 @@ describe('Admin stats', () => {
     expect(res.body.users.emailVerified).toBe(2);
   });
 
-  it("counts students' completed lessons only", async () => {
+  it("counts students' lessons only", async () => {
     const a = await admin();
     const student = await userIdFor((await createAuthenticatedAgent()).email);
     const bot = await userIdFor((await createAuthenticatedAgent({ email: 'x@fake.com' })).email);
@@ -109,15 +109,48 @@ describe('Admin stats', () => {
       data: [student, bot, staff].map((userId) => ({
         userId,
         courseKey: 'python',
-        lessonSlug: 'print',
+        lessonSlug: 'variables',
         completed: true,
       })),
     });
     const res = await a.get('/api/admin/stats').expect(200);
     expect(res.body.progress.totalCompletions).toBe(1);
     expect(res.body.progress.byCourse).toEqual([
-      { courseKey: 'python', completions: 1, learners: 1 },
+      { courseKey: 'python', opened: 1, learners: 1, completions: 1 },
     ]);
+  });
+
+  it('counts who opened each course, most opened first, and leaves the tour lesson out', async () => {
+    const a = await admin();
+    const ids: number[] = [];
+    for (let i = 0; i < 3; i++) ids.push(await userIdFor((await createAuthenticatedAgent()).email));
+    const [first, second, third] = ids;
+    await prisma.userLessonProgress.createMany({
+      data: [
+        // Everyone passed the tour, which counts nowhere
+        ...ids.map((userId) => ({
+          userId,
+          courseKey: 'python',
+          lessonSlug: 'print',
+          completed: true,
+        })),
+        // Web Development opened by two, one of them finished a lesson
+        { userId: first, courseKey: 'web-dev', lessonSlug: 'a', completed: true },
+        { userId: first, courseKey: 'web-dev', lessonSlug: 'b' },
+        { userId: second, courseKey: 'web-dev', lessonSlug: 'a' },
+        // Python past the tour opened by one, nothing finished
+        { userId: third, courseKey: 'python', lessonSlug: 'variables' },
+      ],
+    });
+    const res = await a.get('/api/admin/stats').expect(200);
+    expect(res.body.progress).toEqual({
+      totalCompletions: 1,
+      byCourse: [
+        { courseKey: 'web-dev', opened: 2, learners: 1, completions: 1 },
+        { courseKey: 'python', opened: 1, learners: 0, completions: 0 },
+      ],
+      topLessons: [{ courseKey: 'web-dev', lessonSlug: 'a', completions: 1 }],
+    });
   });
 
   it('counts the students signed in online, no one else', async () => {
