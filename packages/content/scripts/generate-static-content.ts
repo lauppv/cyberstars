@@ -24,11 +24,17 @@
 // The output is generated, not committed.
 import fs from 'fs';
 import path from 'path';
-import { CODE_LANGUAGES, WEB_COURSE_KEYS, isMultiLanguage } from '@cyberstars/shared/constants';
+import {
+  CODE_LANGUAGES,
+  EMBEDDED_COURSE_KEYS,
+  WEB_COURSE_KEYS,
+  isMultiLanguage,
+} from '@cyberstars/shared/constants';
 import { isAssetPath } from '@cyberstars/shared/webFiles';
 import { courseParts, courses, lessons } from '../curriculum.js';
 import { lessonTitlesRo, partTitlesRo } from '../curriculum-ro.js';
 import { courseDir, PROJECTS_DIR } from '../paths.js';
+import { readEmbeddedSetup } from '../embeddedSetups.js';
 import { PROJECTS } from '@cyberstars/shared/projects';
 import { visualFiller } from '../visuals.js';
 
@@ -117,7 +123,7 @@ const LOCALE_DIRS = ['ro'];
 
 // Copy every *.md from srcDir into destDir. Only *.md is exposed: linux
 // -setup.json files stay server-side (the terminal sandbox reads them on session
-// create), and locale subdirectories are handled separately below. -solution.md
+// create; an embedded lesson's is copied below, for its Run), and locale subdirectories are handled separately below. -solution.md
 // stays server-side too: guests must not read solutions, and signed-in students
 // get them through the metered reveal endpoint. So does -harness.md, the part
 // of a challenge's program the student doesn't see, which only the server runs.
@@ -171,6 +177,7 @@ function copyAssets(srcDir: string, destDir: string): number {
 fs.rmSync(LESSONS_OUT, { recursive: true, force: true });
 let copied = 0;
 let assets = 0;
+let setups = 0;
 for (const course of curriculum) {
   const folders = isMultiLanguage(course.key)
     ? CODE_LANGUAGES.map((language) => ({
@@ -187,6 +194,22 @@ for (const course of curriculum) {
         path.join(dest, locale),
         language ? visualFiller(course.key, language, locale) : undefined,
       );
+    }
+  }
+  // An embedded lesson's world, which its Run plays in the browser; a broken
+  // or missing one stops the build
+  if ((EMBEDDED_COURSE_KEYS as readonly string[]).includes(course.key)) {
+    for (const { slug } of course.lessons) {
+      const setup = readEmbeddedSetup(course.key, slug);
+      if ('error' in setup) {
+        broken.push(`lessons/${course.key}/${slug}-setup.json: ${setup.error}`);
+        continue;
+      }
+      fs.writeFileSync(
+        path.join(LESSONS_OUT, course.key, `${slug}-setup.json`),
+        JSON.stringify(setup.scenario) + '\n',
+      );
+      setups++;
     }
   }
   if (WEB_COURSE_KEYS.includes(course.key)) {
@@ -225,5 +248,5 @@ if (broken.length) {
 }
 
 console.log(
-  `Generated public/curriculum.json (${curriculum.length} courses) and copied ${copied} markdown files and ${assets} images to public/lessons/ and ${projectFiles} to public/projects/.`,
+  `Generated public/curriculum.json (${curriculum.length} courses) and copied ${copied} markdown files, ${setups} embedded setups and ${assets} images to public/lessons/ and ${projectFiles} to public/projects/.`,
 );
