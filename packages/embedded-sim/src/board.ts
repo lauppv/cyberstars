@@ -44,6 +44,8 @@ const runInstruction = avrInstruction;
 const SLEEP = 0x9588;
 /** SMCR, whose bit 0 (SE) lets SLEEP sleep */
 const SMCR = 0x53;
+/** The ATmega328P's SRAM, 2 KB, so the data space ends at RAMEND 0x8FF as on the chip */
+export const SRAM_BYTES = 0x800;
 
 /** The next clock event the CPU has queued; avr8js keeps it private */
 interface ClockEvents {
@@ -68,7 +70,7 @@ export class Board {
   private asleep = false;
 
   constructor(program: Uint16Array, budget: EntryBudget) {
-    const cpu = new CPU(program);
+    const cpu = new CPU(program, SRAM_BYTES);
     this.cpu = cpu;
     this.ports = {
       B: new AVRIOPort(cpu, portBConfig),
