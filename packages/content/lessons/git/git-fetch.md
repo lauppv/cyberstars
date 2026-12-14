@@ -6,13 +6,20 @@ Your teammates push while you work, so the server gets ahead of you. **git fetch
 downloads what is new on the server, without changing anything of yours. To fetch means
 to go and get something.
 
+Try it in the playground. On its practice server, Oliver and Sofia pushed a commit each
+since its copy was cloned:
+
+```playground
+behind
+```
+
 ```bash
 git fetch
 ```
 
 ```text
-From https://github.com/example/shop
-   5314f7f..2e8340b  main       -> origin/main
+From /home/student/server/practice
+   017afad..b142eef  main       -> origin/main
 ```
 
 Only the photos move: `origin/main` now shows where the server's `main` is. Your own
@@ -129,6 +136,11 @@ Now you can look at the new commits before you take them:
 
 ```bash
 git log --oneline main..origin/main
+```
+
+```text
+b142eef Fix the heading colour
+5e6f661 Add a lesson about lists
 ```
 
 You know ranges: `main..origin/main` means "the commits `origin/main` has and `main`

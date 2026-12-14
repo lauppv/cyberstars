@@ -6,13 +6,20 @@ Colegii tăi fac push în timp ce tu lucrezi, așa că serverul ajunge înaintea
 **git fetch** descarcă ce e nou pe server, fără să schimbe nimic din ce e al tău.
 „Fetch” înseamnă a merge să aduci ceva.
 
+Încearcă în locul de joacă. Pe serverul lui de exerciții, Oliver și Sofia au făcut push
+la câte un commit de când a fost clonată copia:
+
+```playground
+behind
+```
+
 ```bash
 git fetch
 ```
 
 ```text
-From https://github.com/example/shop
-   5314f7f..2e8340b  main       -> origin/main
+From /home/student/server/practice
+   017afad..b142eef  main       -> origin/main
 ```
 
 Se mută doar fotografiile: `origin/main` arată acum unde e `main`-ul serverului.
@@ -129,6 +136,11 @@ Acum te poți uita la commit-urile noi înainte să le iei:
 
 ```bash
 git log --oneline main..origin/main
+```
+
+```text
+b142eef Fix the heading colour
+5e6f661 Add a lesson about lists
 ```
 
 Cunoști intervalele: `main..origin/main` înseamnă „commit-urile pe care le are

@@ -16,6 +16,25 @@ Când nu ai commit-uri ale tale pe care serverul să nu le aibă, merge-ul e un
 fast-forward: `main`-ul tău urcă pur și simplu la `origin/main`, iar acum ai exact ce are
 serverul.
 
+Încearcă în locul de joacă. Pe serverul lui de exerciții, Oliver și Sofia au făcut push
+la câte un commit de când a fost clonată copia. Rulează `git pull`: întâi vin rândurile
+fetch-ului, apoi ale merge-ului:
+
+```playground
+behind
+```
+
+```text
+From /home/student/server/practice
+   017afad..b142eef  main       -> origin/main
+Updating 017afad..b142eef
+Fast-forward
+ colours.css      | 2 +-
+ lessons/lists.md | 3 +++
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+ create mode 100644 lessons/lists.md
+```
+
 ```repo
 {
   "steps": [
@@ -27,12 +46,12 @@ serverul.
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Add a lesson about loops"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Say hello on the home page"
         }
       ],
       "branches": {
@@ -52,26 +71,26 @@ serverul.
           "parents": [
             "c2"
           ],
-          "subject": "Add the variables lesson"
+          "subject": "Fix the heading colour"
         },
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Add margaret to the leaderboard"
+          "subject": "Add a lesson about lists"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Add a lesson about loops"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Say hello on the home page"
         }
       ],
       "branches": {
@@ -91,26 +110,26 @@ serverul.
           "parents": [
             "c2"
           ],
-          "subject": "Add the variables lesson"
+          "subject": "Fix the heading colour"
         },
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Add margaret to the leaderboard"
+          "subject": "Add a lesson about lists"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Add a lesson about loops"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Say hello on the home page"
         }
       ],
       "branches": {
