@@ -1,6 +1,6 @@
 import { Children, Fragment, isValidElement, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, GalleryHorizontal, LayoutGrid } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SetSlotContext } from './setSlot';
 
@@ -13,8 +13,18 @@ const GLIDE =
 // over the outer 30% on either side, each over a wallpaper of its own code.
 // The row is a loop: past the last set comes the first. With `remember` the
 // set in front is kept in this browser, so the student comes back to the
-// course they left, not to the first one
-export function SetGrid({ children, remember }: { children: ReactNode; remember?: string }) {
+// course they left, not to the first one. A button over the row shows the
+// sets instead as the cards they were before, all at once; a `notice` (a
+// load error) stands in the same row, left of it, so neither covers the other
+export function SetGrid({
+  children,
+  remember,
+  notice,
+}: {
+  children: ReactNode;
+  remember?: string;
+  notice?: ReactNode;
+}) {
   const { t } = useTranslation();
   const cards = Children.toArray(children);
   const keys = cards.map((card) => (isValidElement(card) ? String(card.key) : ''));
@@ -31,6 +41,23 @@ export function SetGrid({ children, remember }: { children: ReactNode; remember?
   // side they come from, then the row turns
   const [move, setMove] = useState<{ to: number; dir: 1 | -1 } | null>(null);
   const swipe = useRef<{ x: number; moved: boolean } | null>(null);
+  // Cards or the three zones, one choice for every page, kept in this browser
+  const [view, setView] = useState<SetView>(readView);
+  // The same elements in both views, so a switch keeps the focus on the button
+  const bar = (className: string) => (
+    <div className={`flex items-start justify-end gap-2 ${className}`}>
+      {notice ? <div className="flex-1 min-w-0 pointer-events-auto">{notice}</div> : null}
+      <div className="shrink-0 pointer-events-auto">
+        <ViewToggle
+          view={view}
+          onChange={(next) => {
+            setView(next);
+            saveView(next);
+          }}
+        />
+      </div>
+    </div>
+  );
   const total = cards.length;
   const wrap = (i: number) => ((i % total) + total) % total;
   const go = (i: number) => {
@@ -52,9 +79,24 @@ export function SetGrid({ children, remember }: { children: ReactNode; remember?
     saveFront(storageKey, keys[next]);
   };
 
+  // The cards as they were before the three zones: one column, two once the
+  // page has the room, each card drawn as a card outside the zones
+  if (view === 'grid')
+    return (
+      <div className="max-w-[1040px] mx-auto px-4 sm:px-7 pt-8 pb-16">
+        {bar('mb-4')}
+        <div data-testid="set-cards" className="grid grid-cols-1 @2xl:grid-cols-2 gap-4">
+          {cards}
+        </div>
+      </div>
+    );
+
   return (
     // The whole window under the topbar (3rem), from top to bottom
     <div className="relative h-[calc(100dvh-3rem)] min-h-[520px]">
+      {/* Over the top of the row, so the row still fits the window; only the
+          notice and the button take clicks, not the room between them */}
+      {bar('absolute top-4 inset-x-4 sm:inset-x-7 z-30 pointer-events-none')}
       <div
         className="absolute inset-0 overflow-hidden touch-pan-y"
         onPointerDown={(e) => (swipe.current = { x: e.clientX, moved: false })}
@@ -184,6 +226,44 @@ export function SetGrid({ children, remember }: { children: ReactNode; remember?
       )}
     </div>
   );
+}
+
+type SetView = 'zones' | 'grid';
+const VIEW_KEY = 'cyberstars.setView';
+
+// The icon shows the view a click goes to; its name says it in words
+function ViewToggle({ view, onChange }: { view: SetView; onChange: (view: SetView) => void }) {
+  const { t } = useTranslation();
+  const toGrid = view === 'zones';
+  const label = t(toGrid ? 'common.setViewGrid' : 'common.setViewZones');
+  const Icon = toGrid ? LayoutGrid : GalleryHorizontal;
+  return (
+    <button
+      type="button"
+      onClick={() => onChange(toGrid ? 'grid' : 'zones')}
+      aria-label={label}
+      title={label}
+      className="flex items-center justify-center p-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg2)] text-[var(--text2)] hover:text-[var(--text)] hover:border-[var(--text3)] cursor-pointer transition-colors"
+    >
+      <Icon size={18} aria-hidden="true" />
+    </button>
+  );
+}
+
+function readView(): SetView {
+  try {
+    return localStorage.getItem(VIEW_KEY) === 'grid' ? 'grid' : 'zones';
+  } catch {
+    return 'zones';
+  }
+}
+
+function saveView(view: SetView) {
+  try {
+    localStorage.setItem(VIEW_KEY, view);
+  } catch {
+    // Not kept, this visit still shows it
+  }
 }
 
 // How far set i is from the front, the short way round the loop

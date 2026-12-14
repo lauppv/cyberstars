@@ -455,7 +455,9 @@
     "retry": "Încearcă din nou",
     "previous": "Anterior",
     "next": "Următor",
-    "position": "{{n}} din {{total}}"
+    "position": "{{n}} din {{total}}",
+    "setViewGrid": "Arată toate ca carduri",
+    "setViewZones": "Arată câte unul"
   },
   "leaderboard": {
     "you": "Tu",
