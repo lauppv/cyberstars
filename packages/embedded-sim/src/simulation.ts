@@ -4,6 +4,7 @@
 // scenario give the same report on a phone, a laptop and the server, however
 // the run is cut into steps; a slow device only shows it in slow motion.
 
+import { AnalogSensors } from './analog.js';
 import { Board } from './board.js';
 import { Button } from './button.js';
 import { DistanceSensor } from './distance.js';
@@ -83,6 +84,8 @@ export class Simulation {
   readonly button: Button | null;
   /** The distance sensor, when the scenario wires it */
   readonly distanceSensor: DistanceSensor | null;
+  /** The light and temperature sensors and the battery's divider the scenario wires */
+  readonly analog: AnalogSensors;
   /** The cycle the run ends at */
   readonly end: number;
   private readonly budget = { left: PIN_ENTRIES_MAX, truncated: false };
@@ -156,6 +159,20 @@ export class Simulation {
           scenario.beam,
         )
       : null;
+    this.analog = new AnalogSensors(
+      this.board,
+      scenario,
+      (
+        [
+          ['lightSensor', 'light'],
+          ['temperatureSensor', 'temperature'],
+          ['battery', 'battery'],
+        ] as const
+      )
+        .filter(([device]) => scenario.devices.includes(device))
+        .map(([, sensor]) => sensor),
+      seededStream(scenario.seed, 'analog'),
+    );
     this.board.onOutput = (pin, level, cycle) => {
       if (pin === PIN.DISTANCE_TRIG) this.distanceSensor?.trig(level, cycle);
     };
@@ -220,6 +237,7 @@ export class Simulation {
   private stepWorld(): void {
     this.steps++;
     const at = this.steps * WORLD_STEP;
+    this.analog.update(at / CLOCK_HZ);
     if (this.scenario.devices.includes('motors')) this.driveMotors(at);
     if (this.steps % PATH_EVERY === 0) this.notePoint(at);
   }
