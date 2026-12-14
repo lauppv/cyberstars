@@ -14,6 +14,31 @@ only for what is staged: exactly what the next `git commit` will save. `--cached
 the same as `--staged`. ("Cache" is another old name for the staging area. Git has had
 a few.)
 
+Try both in the playground. In its practice repository a new line in `scores.txt` is
+staged, and a new colour in `colours.css` is not:
+
+```playground
+staged-and-not
+```
+
+```bash
+git diff --staged
+```
+
+```text
+diff --git a/scores.txt b/scores.txt
+index f4b85b4..e6676dc 100644
+--- a/scores.txt
++++ b/scores.txt
+@@ -1,2 +1,3 @@
+ 1. sam 300
+ 2. alex 250
++3. kim 200
+```
+
+Only `scores.txt`, the staged one. A plain `git diff` there shows only `colours.css`,
+the one that isn't staged. Together they show every change:
+
 | Command             | Shows                                     |
 | ------------------- | ----------------------------------------- |
 | `git diff`          | changes in the folder, not staged         |

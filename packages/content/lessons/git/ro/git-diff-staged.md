@@ -14,6 +14,31 @@ pentru ce e în staging: exact ce va salva următorul `git commit`. `--cached` �
 același lucru ca `--staged`. („Cache” e un alt nume vechi al zonei de staging. Git a
 avut câteva.)
 
+Încearcă-le pe amândouă în locul de joacă. În repo-ul lui de exerciții, un rând nou din
+`scores.txt` e în staging, iar o culoare nouă din `colours.css` nu e:
+
+```playground
+staged-and-not
+```
+
+```bash
+git diff --staged
+```
+
+```text
+diff --git a/scores.txt b/scores.txt
+index f4b85b4..e6676dc 100644
+--- a/scores.txt
++++ b/scores.txt
+@@ -1,2 +1,3 @@
+ 1. sam 300
+ 2. alex 250
++3. kim 200
+```
+
+Doar `scores.txt`, cel din staging. Un `git diff` simplu arată acolo doar `colours.css`,
+cel care nu e în staging. Împreună arată toate schimbările:
+
 | Comandă             | Arată                                             |
 | ------------------- | ------------------------------------------------- |
 | `git diff`          | schimbările din folder, care nu sunt în staging   |

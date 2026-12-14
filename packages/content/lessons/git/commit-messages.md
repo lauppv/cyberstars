@@ -26,8 +26,30 @@ line after the subject and write as much as you need. This longer part is called
 **body**. With `git commit -m`, a second `-m` gives the body:
 
 ```bash
-git commit -m "Sort the leaderboard by score" -m "Players were listed in sign-up order."
+git commit -m "Sort the scores by points" -m "Alex has more points than Sam now."
 ```
+
+Try it in the playground. A change to `scores.txt` already waits in the staging area of
+the practice repository. Make the commit with a subject and a body, then look at it with
+`git log -1`, which shows only the newest commit:
+
+```playground
+scores-staged
+```
+
+```text
+commit 5783d623089cee21828fd8d81fcf7d1fb0c7c643
+Author: You <you@example.com>
+Date:   Mon Dec 14 07:36:25 2026 +0000
+
+    Sort the scores by points
+
+    Alex has more points than Sam now.
+```
+
+The subject comes first, then the empty line, then the body. Your id and date are
+different, since you made the commit at another moment. `git log --oneline` would show
+only the subject.
 
 ---
 
