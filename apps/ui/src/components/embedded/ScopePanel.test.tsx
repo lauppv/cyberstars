@@ -188,4 +188,19 @@ describe('RoverPanel and the scope', () => {
     const again = render(<RoverPanel runner={runner} scenario={scoped} />);
     expect(again.container.querySelector('[data-scope]')).not.toBeNull();
   });
+
+  it('starts another lesson’s scope on its own width', async () => {
+    const first = parseScenario({ seconds: 5, scope: { pins: [13], span: 1 } });
+    const { runner } = await started(first);
+    const { rerender } = render(<RoverPanel runner={runner} scenario={first} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Show more time' }));
+    expect(screen.getByText('2 s wide')).toBeInTheDocument();
+    rerender(
+      <RoverPanel
+        runner={runner}
+        scenario={parseScenario({ seconds: 5, scope: { pins: [5], span: 0.005 } })}
+      />,
+    );
+    expect(screen.getByText('5 ms wide')).toBeInTheDocument();
+  });
 });

@@ -55,7 +55,10 @@ export function RoverPanel({ runner, scenario }: { runner: LiveRunner; scenario:
         frame={frame}
         onPress={running ? (down) => runner.press(down) : undefined}
       />
-      {scenario.scope && <ScopePanel runner={runner} setup={scenario.scope} />}
+      {scenario.scope && (
+        // Another lesson's scope starts on its own width, not the one picked here
+        <ScopePanel key={JSON.stringify(scenario.scope)} runner={runner} setup={scenario.scope} />
+      )}
       {scenario.devices.includes('motors') && <RoverView runner={runner} scenario={scenario} />}
     </div>
   );
