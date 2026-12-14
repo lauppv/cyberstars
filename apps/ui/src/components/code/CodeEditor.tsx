@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import CodeMirror from '@uiw/react-codemirror';
 import { oneDark } from '@uiw/react-codemirror';
 import { cpp } from '@codemirror/lang-cpp';
@@ -7,6 +8,7 @@ import { html } from '@codemirror/lang-html';
 import { css } from '@codemirror/lang-css';
 import { javascript } from '@codemirror/lang-javascript';
 import { indentUnit } from '@codemirror/language';
+import { lintGutter, linter, setDiagnostics, type Diagnostic } from '@codemirror/lint';
 import { EditorView, keymap } from '@codemirror/view';
 import { Prec, type Extension } from '@codemirror/state';
 
@@ -20,6 +22,30 @@ interface CodeEditorProps {
   // Ctrl+S (Cmd+S on a Mac) calls it rather than the browser's own save
   onSave?: () => void;
   readOnly?: boolean;
+  /**
+   * Lines to mark as wrong, numbered from 1, each with what is wrong: an
+   * embedded lesson's compile errors. A line past the end marks the last one.
+   */
+  problems?: readonly EditorProblem[];
+}
+
+export interface EditorProblem {
+  line: number;
+  message: string;
+}
+
+/** The problems as CodeMirror's diagnostics, each over its line's text */
+function diagnosticsOf(doc: EditorView['state']['doc'], problems: readonly EditorProblem[]) {
+  return problems.map((problem): Diagnostic => {
+    const line = doc.line(Math.min(Math.max(problem.line, 1), doc.lines));
+    const indent = line.text.length - line.text.trimStart().length;
+    return {
+      from: line.from + Math.min(indent, line.length),
+      to: line.to,
+      severity: 'error',
+      message: problem.message,
+    };
+  });
 }
 
 const transparentBg = EditorView.theme({
@@ -50,9 +76,11 @@ function getExtensions(language: string): Extension[] {
     case 'py':
     case 'algo-python':
       return [...base, python()];
+    // An Embedded Programming sketch is C with the Arduino IDE's C++ around it
     case 'c':
     case 'cpp':
     case 'algo-c':
+    case 'embedded':
       return [...base, cpp()];
     case 'java':
     case 'algo-java':
@@ -80,8 +108,20 @@ export function CodeEditor({
   onRun,
   onSave,
   readOnly = false,
+  problems,
 }: CodeEditorProps) {
+  const viewRef = useRef<EditorView | null>(null);
+  const marks = problems !== undefined;
+  // Marked again whenever the list changes; edits after it move the marks along
+  useEffect(() => {
+    const view = viewRef.current;
+    if (!view || !problems) return;
+    view.dispatch(setDiagnostics(view.state, diagnosticsOf(view.state.doc, problems)));
+  }, [problems]);
   const extensions = getExtensions(language);
+  // A linter with no source of its own holds the marks in the configuration,
+  // so they outlive the editor taking new extensions as the page renders
+  if (marks) extensions.push(linter(null), lintGutter());
   if (onRun) {
     extensions.push(
       Prec.highest(
@@ -124,6 +164,12 @@ export function CodeEditor({
       style={{ fontSize }}
       readOnly={readOnly}
       editable={!readOnly}
+      onCreateEditor={(view) => {
+        viewRef.current = view;
+        if (problems?.length) {
+          view.dispatch(setDiagnostics(view.state, diagnosticsOf(view.state.doc, problems)));
+        }
+      }}
       basicSetup={
         readOnly ? { lineNumbers: true, foldGutter: false, highlightActiveLine: false } : undefined
       }
