@@ -151,6 +151,8 @@ export class LiveRunner {
     this.hidden = hidden;
     const { status } = this.state;
     if (!this.worker || (status !== 'running' && status !== 'paused')) return;
+    // The button can't be let go while the run waits, so it is let go now
+    if (hidden && status === 'running') this.worker.postMessage({ type: 'press', down: false });
     this.worker.postMessage({ type: hidden ? 'pause' : 'resume' });
     this.set({ status: hidden ? 'paused' : 'running' });
   }

@@ -175,7 +175,11 @@ describe('LiveRunner', () => {
     expect(runner.getState().status).toBe('paused');
     runner.setHidden(false);
     expect(runner.getState().status).toBe('running');
-    expect(workers[0].sent.slice(1)).toEqual([{ type: 'pause' }, { type: 'resume' }]);
+    expect(workers[0].sent.slice(1)).toEqual([
+      { type: 'press', down: false },
+      { type: 'pause' },
+      { type: 'resume' },
+    ]);
 
     // A run started while hidden waits for the tab to come back
     runner.setHidden(true);
@@ -194,11 +198,18 @@ describe('LiveRunner', () => {
       { type: 'press', down: true },
       { type: 'press', down: false },
     ]);
-    runner.setHidden(true);
+    // Held as the tab goes to the background, it is let go: its release
+    // would come while the run waits, and be lost
     runner.press(true);
+    runner.setHidden(true);
+    runner.press(false);
     runner.stop();
     runner.press(true);
-    expect(workers[0].sent.slice(3)).toEqual([{ type: 'pause' }]);
+    expect(workers[0].sent.slice(3)).toEqual([
+      { type: 'press', down: true },
+      { type: 'press', down: false },
+      { type: 'pause' },
+    ]);
   });
 
   it('keeps the newest of what was printed and of the path', async () => {
