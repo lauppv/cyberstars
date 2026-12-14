@@ -162,7 +162,9 @@ export function missOf(check: EmbeddedCheck, report: Report, lang: Lang): Miss |
   switch (check.kind) {
     case 'level': {
       const at = Math.round(check.at * report.clockHz);
-      const found = levelAt(pinPulses(report, check.pin), at);
+      // A check at the run's end reads the pin as the run left it: the cycle
+      // the run stopped at is past the last one it ran
+      const found = levelAt(pinPulses(report, check.pin), Math.min(at, report.cycles - 1));
       if (found === check.level) return null;
       return { expected: w.at(level(check.level), t(at)), found: level(found) };
     }

@@ -115,6 +115,12 @@ describe('the checks on a pin', () => {
     });
   });
 
+  it('reads a pin still high at the very end of the run as HIGH', () => {
+    const end = 3 * drive.clockHz;
+    const on = pinsReport([{ at: 1000, level: 1 }], end);
+    expect(miss({ kind: 'level', pin: 13, at: 3, level: 1, label }, on)).toBeNull();
+  });
+
   it('fails a blink that starts late or stops early', () => {
     const at = (s: number) => Math.round(s * drive.clockHz);
     // Twice a second, then dark from 1.5 s of a 3 s run
