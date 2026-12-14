@@ -15,6 +15,8 @@ export default defineConfig({
       },
       'apps/api',
       { test: { name: 'framework', environment: 'node', include: ['framework/**/*.test.ts'] } },
+      // The repo's own files, such as the Dockerfile
+      { test: { name: 'repo', environment: 'node', include: ['test/**/*.test.ts'] } },
       // Node and no DOM, as the judge's runner has it: the package must not need a browser
       {
         test: {

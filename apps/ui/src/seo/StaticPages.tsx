@@ -14,6 +14,10 @@ import { parseGuess } from '../components/terminal/git/parseGuess';
 import { parsePanel } from '../components/terminal/git/parsePanel';
 import { parseMessages } from '../components/terminal/git/parseMessages';
 import { GIT_TEAM, type Speaker } from '../components/terminal/git/team';
+import { parseWiring } from '../components/embedded/parseWiring';
+import { wireInWords } from '../components/embedded/wireInWords';
+import { parseSignal, type SignalFrame } from '../components/embedded/parseSignal';
+import { parseFoundIn } from '../components/embedded/parseFoundIn';
 import { twinPath } from '../i18n';
 import type { Link, Page } from './pages';
 
@@ -141,12 +145,91 @@ function gitFence(lang: string, source: string, lng: string): ReactNode | null {
   return null;
 }
 
-// A lesson's code blocks stay plain, but for the Git course's own fences
+const signalLines = (frame: SignalFrame) => (
+  <ul>
+    {frame.lines.map((line) => (
+      <li key={line.name}>
+        <code>{line.name}</code>: {line.words}
+      </li>
+    ))}
+  </ul>
+);
+
+// An embedded lesson's own fences (#756), in words the same way: the wiring
+// as a list of its wires, signals as their caption and each line's levels,
+// step by step when they have steps, and the card that ends the lesson as
+// its title, words and uses
+function embeddedFence(lang: string, source: string, lng: string): ReactNode | null {
+  const t = i18n.getFixedT(lng);
+  if (lang === 'wiring') {
+    const read = parseWiring(source);
+    if (!('wires' in read)) return null;
+    return (
+      <ul>
+        {read.wires.map((wire) => (
+          <li key={wire.pin}>{wireInWords(wire, t)}</li>
+        ))}
+      </ul>
+    );
+  }
+  if (lang === 'signal') {
+    const read = parseSignal(source);
+    if (!('signal' in read)) return null;
+    const { caption, frames } = read.signal;
+    return (
+      <>
+        {caption && (
+          <p>
+            <Words text={caption} />
+          </p>
+        )}
+        {frames.length === 1 ? (
+          signalLines(frames[0])
+        ) : (
+          <ol>
+            {frames.map((frame, i) => (
+              <li key={i}>
+                <Words text={frame.caption ?? ''} />
+                {signalLines(frame)}
+              </li>
+            ))}
+          </ol>
+        )}
+      </>
+    );
+  }
+  if (lang === 'found-in') {
+    const read = parseFoundIn(source);
+    if (!('foundIn' in read)) return null;
+    return (
+      <>
+        <p>
+          <strong>{t('embeddedBlocks.foundInTitle')}</strong>
+        </p>
+        <p>
+          <Words text={read.foundIn.text} />
+        </p>
+        <ul>
+          {read.foundIn.uses.map((use) => (
+            <li key={use.icon}>
+              <Words text={use.text} />
+            </li>
+          ))}
+        </ul>
+      </>
+    );
+  }
+  return null;
+}
+
+// A lesson's code blocks stay plain, but for the Git and Embedded courses' own fences
 function lessonBlocks(lng: string): Components {
   return {
     pre({ children, node: _node, ...rest }) {
       const fence = fenceOf(children);
-      const drawn = fence ? gitFence(fence.lang, fence.source, lng) : null;
+      const drawn = fence
+        ? (gitFence(fence.lang, fence.source, lng) ?? embeddedFence(fence.lang, fence.source, lng))
+        : null;
       return drawn ?? <pre {...rest}>{children}</pre>;
     },
   };

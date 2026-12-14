@@ -117,6 +117,41 @@ describe('MarkdownRenderer', () => {
     ]);
   });
 
+  it('renders an embedded lesson’s wiring, loaded on demand', async () => {
+    render(<MarkdownRenderer content={'```wiring\n9 -> TRIG\n10 <- ECHO\n```'} />);
+    expect(await screen.findByText('The wiring')).toBeInTheDocument();
+    expect(screen.getByText('Distance sensor')).toBeInTheDocument();
+  });
+
+  it('leaves wiring it cannot read as a plain block', () => {
+    const { container } = render(<MarkdownRenderer content={'```wiring\n11 -> OUT\n```'} />);
+    expect(container.querySelector('code.language-wiring')).toHaveTextContent('11 -> OUT');
+  });
+
+  it('renders an embedded lesson’s signals, loaded on demand', async () => {
+    render(<MarkdownRenderer content={'```signal\nLED: HIGH [1s], LOW 1s\n```'} />);
+    expect(await screen.findByText('Signals over time')).toBeInTheDocument();
+    expect(screen.getByText('1 s')).toBeInTheDocument();
+  });
+
+  it('leaves signals it cannot read as a plain block', () => {
+    const { container } = render(<MarkdownRenderer content={'```signal\nLED: HIGH\n```'} />);
+    expect(container.querySelector('code.language-signal')).toHaveTextContent('LED: HIGH');
+  });
+
+  it('renders the card that ends an embedded lesson, loaded on demand', async () => {
+    render(
+      <MarkdownRenderer content={'```found-in\nIn machines.\n- car: Parking sensors.\n```'} />,
+    );
+    expect(await screen.findByText('Where you find this')).toBeInTheDocument();
+    expect(screen.getByText('Parking sensors.')).toBeInTheDocument();
+  });
+
+  it('leaves a card it cannot read as a plain block', () => {
+    const { container } = render(<MarkdownRenderer content={'```found-in\nIn machines.\n```'} />);
+    expect(container.querySelector('code.language-found-in')).toHaveTextContent('In machines.');
+  });
+
   it('renders a ```css preview fence as a preview cell, loaded on demand', async () => {
     const fence = '<style>\n  /* show */\n  p { color: red; }\n  /* /show */\n</style>\n<p>Hi</p>';
     render(<MarkdownRenderer content={'```css preview\n' + fence + '\n```'} />);

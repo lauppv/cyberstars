@@ -237,3 +237,49 @@ describe("the static pages of the Git course's fences (#737)", () => {
     expect(left).toEqual([]);
   });
 });
+
+describe("the static pages of the Embedded course's fences (#756)", () => {
+  it('draws the wiring as its wires, the parts named in the page language', () => {
+    const fence = '```wiring\n9 -> TRIG\n10 <- ECHO\n```';
+    expect(gitLesson(fence)).toContain(
+      '<ul><li>Pin 9 → TRIG (Distance sensor)</li><li>Pin 10 ← ECHO (Distance sensor)</li></ul>',
+    );
+    expect(gitLesson(fence, 'ro')).toContain('<li>Pinul 9 → TRIG (Senzor de distanță)</li>');
+  });
+
+  it('draws signals as their caption and each line in words, step by step', () => {
+    expect(
+      gitLesson(
+        '```signal\ncaption: Uses `pulseIn`.\nTRIG: LOW 100us, HIGH [10us], LOW 890us\n```',
+      ),
+    ).toContain(
+      '<p>Uses <code>pulseIn</code>.</p><ul><li><code>TRIG</code>: LOW 100 µs, HIGH 10 µs, LOW 890 µs</li></ul>',
+    );
+    expect(
+      gitLesson('```signal\nstep: Slow.\nA: (HIGH 1ms, LOW 3ms) x2\nstep: Fast.\nA: HIGH 8ms\n```'),
+    ).toContain(
+      '<ol><li>Slow.<ul><li><code>A</code>: (HIGH 1 ms, LOW 3 ms) × 2</li></ul></li><li>Fast.<ul><li><code>A</code>: HIGH 8 ms</li></ul></li></ol>',
+    );
+  });
+
+  it('draws the card that ends the lesson as its title, words and uses, in the page language', () => {
+    const fence =
+      '```found-in\nIn machines.\n- car: Parking sensors.\n- drone: Keeps its height.\n```';
+    expect(gitLesson(fence)).toContain(
+      '<p><strong>Where you find this</strong></p><p>In machines.</p><ul><li>Parking sensors.</li><li>Keeps its height.</li></ul>',
+    );
+    expect(gitLesson(fence, 'ro')).toContain('<p><strong>Unde se folosește</strong></p>');
+  });
+
+  it('keeps a fence that does not read a plain code block', () => {
+    expect(gitLesson('```wiring\n11 -> OUT\n```')).toContain(
+      '<pre><code class="language-wiring">11 -&gt; OUT\n</code></pre>',
+    );
+    expect(gitLesson('```signal\nLED: HIGH\n```')).toContain(
+      '<pre><code class="language-signal">LED: HIGH\n</code></pre>',
+    );
+    expect(gitLesson('```found-in\nIn machines.\n```')).toContain(
+      '<pre><code class="language-found-in">In machines.\n</code></pre>',
+    );
+  });
+});

@@ -10,6 +10,9 @@ import { parseGuess } from '../terminal/git/parseGuess';
 import { parseFilm } from '../terminal/git/parseFilm';
 import { parseMessages } from '../terminal/git/parseMessages';
 import { parsePanel } from '../terminal/git/parsePanel';
+import { parseWiring } from '../embedded/parseWiring';
+import { parseSignal } from '../embedded/parseSignal';
+import { parseFoundIn } from '../embedded/parseFoundIn';
 import { PLAYGROUND_NAME, PLAYGROUND_NAME_MAX } from '@cyberstars/shared/terminal';
 import type { Components } from 'react-markdown';
 import { CODE_LANGUAGES } from '@cyberstars/shared/constants';
@@ -56,6 +59,18 @@ const Playground = lazy(() =>
   import('../terminal/playground/Playground').then((m) => ({ default: m.Playground })),
 );
 
+// An embedded lesson's wiring picture (```wiring), signals (```signal) and the
+// card that ends it (```found-in), the same way
+const WiringPicture = lazy(() =>
+  import('../embedded/WiringPicture').then((m) => ({ default: m.WiringPicture })),
+);
+const SignalFilm = lazy(() =>
+  import('../embedded/SignalFilm').then((m) => ({ default: m.SignalFilm })),
+);
+const FoundInCard = lazy(() =>
+  import('../embedded/FoundInCard').then((m) => ({ default: m.FoundInCard })),
+);
+
 const components: Components = {
   strong({ children }) {
     return <strong style={{ color: '#5aa0e0' }}>{children}</strong>;
@@ -81,7 +96,8 @@ const components: Components = {
     return <pre style={{ margin: 0, padding: 0, background: 'transparent' }}>{children}</pre>;
   },
   code({ className, children, node, ...props }) {
-    const match = /language-(\w+)/.exec(className || '');
+    // A tag may have a hyphen, as ```found-in has
+    const match = /language-([\w-]+)/.exec(className || '');
     const lang = match?.[1]?.toLowerCase();
     // Fenced blocks without a language tag (plain ```) get no className from
     // remark, same as true inline code. The only distinguishing signal is
@@ -163,6 +179,36 @@ const components: Components = {
         return (
           <Suspense fallback={<div className="my-4 panel rounded min-h-[140px]" />}>
             <Playground key={name} name={name} />
+          </Suspense>
+        );
+      }
+    }
+    if (!isInline && lang === 'wiring') {
+      const read = parseWiring(String(children));
+      if ('wires' in read) {
+        return (
+          <Suspense fallback={<div className="my-4 panel rounded min-h-[120px]" />}>
+            <WiringPicture wires={read.wires} />
+          </Suspense>
+        );
+      }
+    }
+    if (!isInline && lang === 'signal') {
+      const read = parseSignal(String(children));
+      if ('signal' in read) {
+        return (
+          <Suspense fallback={<div className="my-4 panel rounded min-h-[160px]" />}>
+            <SignalFilm key={String(children)} signal={read.signal} />
+          </Suspense>
+        );
+      }
+    }
+    if (!isInline && lang === 'found-in') {
+      const read = parseFoundIn(String(children));
+      if ('foundIn' in read) {
+        return (
+          <Suspense fallback={<div className="my-6 rounded min-h-[140px]" />}>
+            <FoundInCard foundIn={read.foundIn} />
           </Suspense>
         );
       }
