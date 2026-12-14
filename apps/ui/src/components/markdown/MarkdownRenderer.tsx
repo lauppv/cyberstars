@@ -73,7 +73,7 @@ const FoundInCard = lazy(() =>
 
 const components: Components = {
   strong({ children }) {
-    return <strong style={{ color: '#5aa0e0' }}>{children}</strong>;
+    return <strong style={{ color: 'var(--output)' }}>{children}</strong>;
   },
   table({ children }) {
     return (

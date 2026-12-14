@@ -35,12 +35,12 @@ describe('MarkdownRenderer', () => {
     expect(container.querySelector('code')).toBeNull();
   });
 
-  it('styles bold text with the accent colour', () => {
+  it('styles bold text in steel blue', () => {
     const { container } = render(<MarkdownRenderer content={'This is **bold** text'} />);
     const strong = container.querySelector('strong');
     expect(strong).not.toBeNull();
     expect(strong!.textContent).toBe('bold');
-    expect(strong!.style.color).toBe('rgb(90, 160, 224)');
+    expect(strong!.style.color).toBe('var(--output)');
   });
 
   it('renders a GFM table as a real table element', () => {
