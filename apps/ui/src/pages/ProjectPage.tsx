@@ -183,7 +183,7 @@ function Steps({
                   onClick={() => toggleCheck(step.id)}
                   className={`shrink-0 w-[18px] h-[18px] rounded-[4px] border flex items-center justify-center transition cursor-pointer disabled:cursor-not-allowed ${
                     isChecked
-                      ? 'bg-[var(--success)] border-[var(--success)] text-white'
+                      ? 'bg-[var(--success)] border-[var(--success)] text-[var(--on-accent)]'
                       : 'bg-transparent border-[var(--text3)] hover:border-[var(--accent)]'
                   } ${user && checked ? '' : 'opacity-50'}`}
                 >
@@ -679,7 +679,7 @@ function ProjectView({
                       <button
                         onClick={runTests}
                         disabled={testing || isRunning}
-                        className="px-4 py-1.5 rounded-[var(--radius-sm)] bg-[var(--accent)] text-white font-semibold text-[13px] hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed transition cursor-pointer"
+                        className="px-4 py-1.5 rounded-full bg-[var(--btn-bg)] text-[var(--text)] font-semibold text-[13px] hover:bg-[var(--btn-bg-hover)] disabled:opacity-60 disabled:cursor-not-allowed transition cursor-pointer"
                       >
                         {testing ? t('tests.running') : t('tests.run')}
                       </button>

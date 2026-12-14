@@ -562,7 +562,7 @@ export default function WebWorkspace({
                         onClick={() => togglePane(pane)}
                         className={`px-3 py-1 text-[12px] font-semibold border-0 transition first:border-r first:border-[var(--border)] cursor-pointer disabled:cursor-default ${
                           on
-                            ? 'bg-[var(--accent)] text-white'
+                            ? 'bg-[var(--btn-bg)] text-[var(--text)]'
                             : 'bg-transparent text-[var(--text3)] hover:text-[var(--text)]'
                         }`}
                       >

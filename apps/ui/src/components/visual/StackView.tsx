@@ -23,7 +23,7 @@ function stateOf(frame: StackFrame, id: string): NodeState {
 const PILL: CSSProperties = {
   background: 'var(--bg2)',
   border: `1px solid ${LIT}`,
-  color: '#cdc6ff',
+  color: '#afd2f3',
 };
 
 function Card({

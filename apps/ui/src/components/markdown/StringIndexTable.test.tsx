@@ -20,8 +20,8 @@ describe('StringIndexTable', () => {
   it('applies highlighted styling to indices present in highlight', () => {
     const { container } = render(<StringIndexTable text="abc" highlight={[1]} />);
     const charBoxes = container.querySelectorAll(':scope > div > div > div > div:first-child');
-    expect((charBoxes[1] as HTMLElement).style.border).toBe('2px solid rgb(108, 92, 231)');
-    expect((charBoxes[0] as HTMLElement).style.border).toBe('1px solid rgba(108, 92, 231, 0.3)');
+    expect((charBoxes[1] as HTMLElement).style.border).toBe('2px solid rgb(123, 173, 219)');
+    expect((charBoxes[0] as HTMLElement).style.border).toBe('1px solid rgba(123, 173, 219, 0.3)');
   });
 
   it('leaves non-highlighted indices with the default styling', () => {
@@ -39,18 +39,18 @@ describe('StringIndexTable', () => {
     const { container } = render(<StringIndexTable text="abc" highlight={[0]} />);
     const charBoxes = container.querySelectorAll(':scope > div > div > div > div:first-child');
     const indexLabels = container.querySelectorAll(':scope > div > div > div > div:last-child');
-    expect((charBoxes[0] as HTMLElement).style.background).toBe('rgba(108, 92, 231, 0.25)');
-    expect((charBoxes[0] as HTMLElement).style.color).toBe('rgb(205, 198, 255)');
-    expect((indexLabels[0] as HTMLElement).style.color).toBe('rgb(154, 140, 255)');
+    expect((charBoxes[0] as HTMLElement).style.background).toBe('rgba(123, 173, 219, 0.25)');
+    expect((charBoxes[0] as HTMLElement).style.color).toBe('rgb(175, 210, 243)');
+    expect((indexLabels[0] as HTMLElement).style.color).toBe('rgb(123, 173, 219)');
   });
 
   it('draws a green index in green, box and label', () => {
     const { container } = render(<StringIndexTable text="abc" highlight={[0]} green={[1]} />);
     const charBoxes = container.querySelectorAll(':scope > div > div > div > div:first-child');
     const indexLabels = container.querySelectorAll(':scope > div > div > div > div:last-child');
-    expect((charBoxes[1] as HTMLElement).style.border).toBe('2px solid rgb(59, 167, 118)');
-    expect((charBoxes[1] as HTMLElement).style.background).toBe('rgba(59, 167, 118, 0.25)');
-    expect((indexLabels[1] as HTMLElement).style.color).toBe('rgb(59, 167, 118)');
-    expect((charBoxes[0] as HTMLElement).style.border).toBe('2px solid rgb(108, 92, 231)');
+    expect((charBoxes[1] as HTMLElement).style.border).toBe('2px solid rgb(139, 185, 140)');
+    expect((charBoxes[1] as HTMLElement).style.background).toBe('rgba(139, 185, 140, 0.25)');
+    expect((indexLabels[1] as HTMLElement).style.color).toBe('rgb(139, 185, 140)');
+    expect((charBoxes[0] as HTMLElement).style.border).toBe('2px solid rgb(123, 173, 219)');
   });
 });

@@ -3,7 +3,7 @@ import { LESSONS_PER_TIER, PROJECTS_PER_TIER, type BadgeRef } from '@cyberstars/
 
 // Frame metal per badge level: 0 First Steps, then Bronze, Silver, Gold, Platinum, Diamond, Legend
 export const TIERS = [
-  { dark: '#4a3db8', mid: '#6c5ce7', light: '#b7aefc' },
+  { dark: '#3e505c', mid: '#798fa0', light: '#cfdde7' },
   { dark: '#6e4322', mid: '#c27c45', light: '#f2c194' },
   { dark: '#6b717c', mid: '#c3c8d0', light: '#ffffff' },
   { dark: '#8f6410', mid: '#e8b23a', light: '#fff0b3' },

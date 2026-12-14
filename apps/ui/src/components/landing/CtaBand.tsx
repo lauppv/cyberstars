@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Reveal } from './Reveal';
 
 // The last ask before the footer: a headline and one big button to the
-// placement test, over a band of purple that runs the full width. Worded
+// placement test, over a band of blue that runs the full width. Worded
 // unlike the hero, so the page doesn't close on the line it opened with.
 export function CtaBand() {
   const { t } = useTranslation();
@@ -19,7 +19,7 @@ export function CtaBand() {
           type="button"
           data-track="test-me"
           onClick={() => navigate('/placement')}
-          className="px-10 py-4 rounded-[var(--radius-sm)] bg-[var(--accent)] text-white text-base font-semibold hover:brightness-110 transition cursor-pointer"
+          className="px-10 py-4 rounded-full bg-[var(--btn-bg)] text-[var(--text)] text-base font-semibold hover:bg-[var(--btn-bg-hover)] transition cursor-pointer"
         >
           {t('landing.cta.final.button')}
         </button>

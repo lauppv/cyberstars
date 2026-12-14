@@ -5,17 +5,17 @@ interface StringIndexTableProps {
 }
 
 // The green matches --success, the colour of the :green[...] text that points at the box
-const PURPLE = {
-  border: '#6C5CE7',
-  background: 'rgba(108,92,231,0.25)',
-  char: '#cdc6ff',
-  label: '#9a8cff',
+const ACCENT = {
+  border: '#7baddb',
+  background: 'rgba(123,173,219,0.25)',
+  char: '#afd2f3',
+  label: '#7baddb',
 };
 const GREEN = {
-  border: '#3ba776',
-  background: 'rgba(59,167,118,0.25)',
-  char: '#c4f0da',
-  label: '#3ba776',
+  border: '#8bb98c',
+  background: 'rgba(139,185,140,0.25)',
+  char: '#dcecdc',
+  label: '#8bb98c',
 };
 
 export function StringIndexTable({ text, highlight, green = [] }: StringIndexTableProps) {
@@ -27,7 +27,7 @@ export function StringIndexTable({ text, highlight, green = [] }: StringIndexTab
     <div style={{ overflowX: 'auto', margin: '16px 0' }}>
       <div style={{ display: 'inline-flex', gap: '6px' }}>
         {chars.map((ch, i) => {
-          const tone = greened.has(i) ? GREEN : highlighted.has(i) ? PURPLE : null;
+          const tone = greened.has(i) ? GREEN : highlighted.has(i) ? ACCENT : null;
           return (
             <div
               key={i}
@@ -47,7 +47,7 @@ export function StringIndexTable({ text, highlight, green = [] }: StringIndexTab
                   justifyContent: 'center',
                   fontSize: '18px',
                   borderRadius: '6px',
-                  border: tone ? `2px solid ${tone.border}` : '1px solid rgba(108,92,231,0.3)',
+                  border: tone ? `2px solid ${tone.border}` : '1px solid rgba(123,173,219,0.3)',
                   background: tone ? tone.background : 'rgba(17,24,32,0.6)',
                   color: tone ? tone.char : '#e6e9ef',
                 }}

@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { CROWNS, VIOLET, type CrownShape } from './crowns';
+import { CROWNS, STEEL, type CrownShape } from './crowns';
 import { metalGradient } from './metalGradient';
 
 // Drawn in a 32x32 box, every crown standing on the same band from y 23 to 28.2
@@ -86,7 +86,7 @@ function gem(x: number, y: number, r: number) {
   return `M${x} ${y - r} L${(x + r * 0.72).toFixed(2)} ${y} L${x} ${y + r} L${(x - r * 0.72).toFixed(2)} ${y} Z`;
 }
 
-// The orb with its cross on the left of the crown, the sceptre with its violet stone on the right
+// The orb with its cross on the left of the crown, the sceptre with its steel blue stone on the right
 function Regalia({ metal, stone, edge }: { metal: string; stone: string; edge: string }) {
   const [ox, oy, r] = [-3.6, 25.8, 4];
   const sx = 35;
@@ -104,7 +104,7 @@ function Regalia({ metal, stone, edge }: { metal: string; stone: string; edge: s
         stroke={edge}
         strokeWidth="0.8"
       />
-      <circle cx={ox} cy={oy} r="1.3" fill={stone} stroke={VIOLET.dark} strokeWidth="0.4" />
+      <circle cx={ox} cy={oy} r="1.3" fill={stone} stroke={STEEL.dark} strokeWidth="0.4" />
 
       <rect
         x={sx - 0.95}
@@ -123,7 +123,7 @@ function Regalia({ metal, stone, edge }: { metal: string; stone: string; edge: s
         strokeLinecap="round"
       />
       <circle cx={sx} cy="30.9" r="1.3" fill={metal} stroke={edge} strokeWidth="0.5" />
-      <circle cx={sx} cy="6.4" r="2.6" fill={stone} stroke={VIOLET.dark} strokeWidth="0.6" />
+      <circle cx={sx} cy="6.4" r="2.6" fill={stone} stroke={STEEL.dark} strokeWidth="0.6" />
       <path
         d={`M${sx} 1.2 V3.4 M${sx - 1.1} 2.2 H${sx + 1.1}`}
         stroke={metal}
@@ -158,10 +158,10 @@ export function RankCrown({ rank }: { rank: number }) {
     >
       <defs>
         {metalGradient(`${id}m`, metal)}
-        {metalGradient(`${id}v`, VIOLET)}
+        {metalGradient(`${id}v`, STEEL)}
         <radialGradient id={`${id}h`}>
-          <stop offset="0.35" stopColor={VIOLET.mid} stopOpacity="0.75" />
-          <stop offset="1" stopColor={VIOLET.mid} stopOpacity="0" />
+          <stop offset="0.35" stopColor={STEEL.mid} stopOpacity="0.75" />
+          <stop offset="1" stopColor={STEEL.mid} stopOpacity="0" />
         </radialGradient>
       </defs>
 
@@ -184,24 +184,24 @@ export function RankCrown({ rank }: { rank: number }) {
         width="24"
         height="5.2"
         rx="1.8"
-        fill={crown.violetBand ? V : M}
+        fill={crown.steelBand ? V : M}
         stroke={metal.dark}
         strokeWidth="1"
       />
 
-      {/* The middle spire wears its big violet stone */}
+      {/* The middle spire wears its big steel blue stone */}
       {gemAt && (
         <g>
           <path
             d={gem(gemAt.x, gemAt.y, gemR)}
             fill={V}
-            stroke={VIOLET.dark}
+            stroke={STEEL.dark}
             strokeWidth="0.7"
             strokeLinejoin="round"
           />
           <path
             d={`M${gemAt.x} ${gemAt.y - gemR} V${gemAt.y + gemR}`}
-            stroke={VIOLET.light}
+            stroke={STEEL.light}
             strokeWidth="0.5"
             opacity="0.9"
           />
@@ -214,8 +214,8 @@ export function RankCrown({ rank }: { rank: number }) {
             cx={x}
             cy={tops[i]}
             r="2.1"
-            fill={crown.violetTips ? V : M}
-            stroke={crown.violetTips ? VIOLET.dark : metal.dark}
+            fill={crown.steelTips ? V : M}
+            stroke={crown.steelTips ? STEEL.dark : metal.dark}
             strokeWidth="0.6"
           />
         ),

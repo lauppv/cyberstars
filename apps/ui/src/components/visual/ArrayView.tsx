@@ -113,9 +113,9 @@ export function ArrayView({
                 out ? 'opacity-30' : ''
               } ${
                 sorted
-                  ? 'border-2 border-[var(--success)] bg-[rgba(59,167,118,0.25)] text-[#c4f0da]'
+                  ? 'border-2 border-[var(--success)] bg-[rgba(139,185,140,0.25)] text-[#dcecdc]'
                   : compared
-                    ? 'border-2 border-[var(--accent)] bg-[rgba(108,92,231,0.25)] text-[#cdc6ff]'
+                    ? 'border-2 border-[var(--accent)] bg-[rgba(123,173,219,0.25)] text-[#afd2f3]'
                     : 'border border-[var(--border)] bg-[var(--glass)] text-[var(--text)]'
               }`}
               style={{ width: boxWidth, transform: at(pos), fontSize }}

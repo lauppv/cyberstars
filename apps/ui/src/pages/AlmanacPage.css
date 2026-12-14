@@ -56,9 +56,9 @@
 
 .topic-filter-btn.active {
   padding: 0 14px 0 11px;
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
+  color: var(--text);
 }
 
 .topic-filter-menu {
@@ -116,7 +116,7 @@
 
 .almanac-hero:hover {
   border-color: var(--accent);
-  box-shadow: 0 16px 60px rgba(108, 92, 231, 0.2);
+  box-shadow: 0 16px 60px rgba(123, 173, 219, 0.2);
 }
 
 .hero-content {
@@ -404,8 +404,8 @@
 .factcard {
   position: relative;
   padding: 22px;
-  background: linear-gradient(135deg, rgba(108, 92, 231, 0.15) 0%, rgba(255, 107, 107, 0.08) 100%);
-  border: 1px solid rgba(108, 92, 231, 0.25);
+  background: linear-gradient(135deg, rgba(123, 173, 219, 0.15) 0%, rgba(255, 107, 107, 0.08) 100%);
+  border: 1px solid rgba(123, 173, 219, 0.25);
 }
 
 .factcard::after {
@@ -475,9 +475,9 @@
 }
 
 .card-arrow:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
+  color: var(--text);
 }
 
 .card-counter {
@@ -589,7 +589,7 @@
   background: linear-gradient(
     135deg,
     color-mix(in srgb, var(--success) 8%, transparent) 0%,
-    rgba(108, 92, 231, 0.06) 100%
+    rgba(123, 173, 219, 0.06) 100%
   );
   border: 1px solid color-mix(in srgb, var(--success) 18%, transparent);
 }
@@ -704,8 +704,8 @@
 }
 
 .story-close:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--btn-bg-hover);
+  border-color: var(--btn-bg-hover);
   transform: scale(1.08);
 }
 
@@ -859,9 +859,9 @@
 }
 
 .pg-btn.pg-active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
+  color: var(--text);
   box-shadow: 0 4px 16px var(--accent-glow);
 }
 

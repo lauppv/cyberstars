@@ -28,7 +28,7 @@ export function Segmented<T extends string>({
             aria-pressed={active}
             className={`px-3 py-1 text-[12px] font-semibold cursor-pointer border-none transition ${
               active
-                ? 'bg-[var(--accent)] text-white'
+                ? 'bg-[var(--btn-bg)] text-[var(--text)]'
                 : 'bg-transparent text-[var(--text3)] hover:text-[var(--text)]'
             }`}
           >

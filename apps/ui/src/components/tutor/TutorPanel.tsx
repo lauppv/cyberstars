@@ -480,7 +480,7 @@ export function TutorPanel() {
             disabled={!draft.trim() || busy || limited}
             title={t('tutor.send')}
             aria-label={t('tutor.send')}
-            className="absolute right-1.5 bottom-1.5 w-7 h-7 flex items-center justify-center rounded-full bg-[var(--accent)] text-white border-none hover:brightness-110 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            className="absolute right-1.5 bottom-1.5 w-7 h-7 flex items-center justify-center rounded-full bg-[var(--btn-bg)] text-[var(--text)] border-none hover:bg-[var(--btn-bg-hover)] transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <ArrowUp size={16} strokeWidth={2} />
           </button>

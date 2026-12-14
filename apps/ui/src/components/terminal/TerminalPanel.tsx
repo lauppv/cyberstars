@@ -189,11 +189,11 @@ export function TerminalPanel({
             <button
               onClick={onRunTests}
               disabled={isChecking || !isReady}
-              className="px-3 py-1.5 rounded-[var(--radius-sm)] bg-[var(--accent)] text-white font-semibold text-[12px] flex items-center gap-1.5 hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed transition cursor-pointer"
+              className="px-3 py-1.5 rounded-full bg-[var(--btn-bg)] text-[var(--text)] font-semibold text-[12px] flex items-center gap-1.5 hover:bg-[var(--btn-bg-hover)] disabled:opacity-60 disabled:cursor-not-allowed transition cursor-pointer"
             >
               {isChecking ? (
                 <>
-                  <span className="inline-block w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  <span className="inline-block w-3 h-3 border-2 border-[var(--text)] border-t-transparent rounded-full animate-spin" />
                   {t('tests.running')}
                 </>
               ) : (

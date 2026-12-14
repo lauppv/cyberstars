@@ -42,7 +42,7 @@ describe('RankCrown', () => {
       expect(SHAPE_ORDER.indexOf(above.shape)).toBeGreaterThanOrEqual(
         SHAPE_ORDER.indexOf(below.shape),
       );
-      for (const flag of ['violetBand', 'violetTips', 'regalia', 'coronation'] as const) {
+      for (const flag of ['steelBand', 'steelTips', 'regalia', 'coronation'] as const) {
         if (below[flag]) expect(above[flag]).toBe(true);
       }
     }
@@ -92,7 +92,7 @@ describe('RankCrown', () => {
     }
   });
 
-  it('sets stones and details in the brand violet from place 8 up', () => {
+  it('sets stones and details in steel blue from place 8 up', () => {
     for (let place = 1; place <= CROWNS.length; place++) {
       expect(gradientFills(place, 'v'), `place ${place}`).toBe(place <= 8);
     }

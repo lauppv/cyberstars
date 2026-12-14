@@ -66,7 +66,7 @@ export function InterestsPage() {
                   <span
                     className={`flex-shrink-0 grid place-items-center w-5 h-5 rounded border ${
                       on
-                        ? 'border-[var(--accent)] bg-[var(--accent)] text-white'
+                        ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)]'
                         : 'border-[var(--text3)]'
                     }`}
                   >

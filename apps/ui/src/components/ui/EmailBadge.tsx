@@ -20,7 +20,7 @@ export function EmailBadge({ confirmed, size = 22 }: EmailBadgeProps) {
       title={label}
       data-testid={confirmed ? 'email-badge-confirmed' : 'email-badge-unconfirmed'}
       style={{ width: size, height: size }}
-      className={`absolute -right-0.5 -bottom-0.5 z-10 flex items-center justify-center rounded-full border-2 border-[var(--panel-bg)] text-white ${
+      className={`absolute -right-0.5 -bottom-0.5 z-10 flex items-center justify-center rounded-full border-2 border-[var(--panel-bg)] text-[var(--on-accent)] ${
         confirmed ? 'bg-[var(--success)]' : 'bg-[var(--error)]'
       }`}
     >
