@@ -103,11 +103,15 @@ describe('LiveBoard', () => {
     expect(screen.getByText('Nothing is wired to the board in this lesson.')).toBeInTheDocument();
   });
 
-  it('says a pin floats instead of a level', () => {
+  it('says a wire that comes in floats instead of a level, and not one that goes out', () => {
     const floating = frame({});
     floating.floating[PIN.BUTTON] = true;
-    const { container } = render(<LiveBoard devices={['button']} frame={floating} />);
-    expect(container.querySelector('[data-reading]')).toHaveTextContent('floats');
+    floating.floating[PIN.LED] = true;
+    const { container } = render(<LiveBoard devices={['button', 'led']} frame={floating} />);
+    expect([...container.querySelectorAll('[data-reading]')].map((r) => r.textContent)).toEqual([
+      'floats',
+      'LOW',
+    ]);
   });
 
   it('presses the button while the mouse or a key holds it, and shows it pressed', () => {

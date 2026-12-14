@@ -49,9 +49,14 @@ const SENSOR_OF: Partial<Record<WiringLine['part'], Sensor>> = {
 
 const isPwm = (duty: number) => duty > PWM_LOW && duty < PWM_HIGH;
 
-/** A pin's reading in a few characters: HIGH, LOW, its duty under PWM, or that it floats */
-function reading(pins: PinsNow, pin: number, t: TFunction): string {
-  if (pins.floats(pin)) return t('embeddedRun.floating');
+/**
+ * A wire's reading in a few characters: HIGH, LOW, its duty under PWM, or,
+ * on a wire that comes in, that its pin floats (one that goes out to a part
+ * isn't read, so how its pin floats says nothing)
+ */
+function reading(pins: PinsNow, wire: WiringLine, t: TFunction): string {
+  const { pin } = wire;
+  if (wire.direction === 'in' && pins.floats(pin)) return t('embeddedRun.floating');
   const duty = pins.duty(pin);
   if (isPwm(duty)) return `${Math.round(duty * 100)}%`;
   return pins.level(pin) === 1 ? 'HIGH' : 'LOW';
@@ -92,7 +97,7 @@ function PushButton({
       title={t('embeddedRun.pressButton')}
       aria-pressed={pressed}
       disabled={!onPress}
-      className="ml-auto mr-2 w-6 h-6 shrink-0 rounded-full grid place-items-center touch-none select-none disabled:opacity-50 disabled:cursor-default cursor-pointer"
+      className="mr-2 w-6 h-6 shrink-0 rounded-full grid place-items-center touch-none select-none disabled:opacity-50 disabled:cursor-default cursor-pointer"
       style={{ border: `1.5px solid ${color}`, background: 'var(--surface2)' }}
       onPointerDown={(event) => {
         if (event.button !== 0) return;
@@ -133,13 +138,11 @@ function PartState({
   pins,
   color,
   frame,
-  onPress,
 }: {
   part: WiringLine['part'];
   pins: PinsNow;
   color: string;
   frame: Frame | null;
-  onPress?: (down: boolean) => void;
 }) {
   const { t, i18n } = useTranslation();
   const note = (text: string, data: Record<string, string> = {}) => (
@@ -147,9 +150,6 @@ function PartState({
       {text}
     </span>
   );
-  if (part === 'button') {
-    return <PushButton pressed={frame?.pressed ?? false} color={color} onPress={onPress} />;
-  }
   if (part === 'bumper') {
     const touching = frame?.rover.bumping ?? false;
     return note(t(touching ? 'embeddedRun.bumperTouching' : 'embeddedRun.bumperFree'), {
@@ -294,7 +294,7 @@ export function LiveBoard({
                           data-reading
                           className="absolute inset-x-0 -top-0.5 text-center font-mono text-[10px] leading-none text-[var(--text2)]"
                         >
-                          {reading(pins, wire.pin, t)}
+                          {reading(pins, wire, t)}
                         </span>
                       </div>
                     </Fragment>
@@ -324,14 +324,11 @@ export function LiveBoard({
                   </div>
                   <span className="flex flex-col justify-center min-w-0 flex-1 leading-tight text-[var(--text)]">
                     <span className="truncate">{t(`embeddedBlocks.parts.${group.part}`)}</span>
-                    <PartState
-                      part={group.part}
-                      pins={pins}
-                      color={color}
-                      frame={frame}
-                      onPress={onPress}
-                    />
+                    <PartState part={group.part} pins={pins} color={color} frame={frame} />
                   </span>
+                  {group.part === 'button' && (
+                    <PushButton pressed={frame?.pressed ?? false} color={color} onPress={onPress} />
+                  )}
                 </div>
               </Fragment>
             );
