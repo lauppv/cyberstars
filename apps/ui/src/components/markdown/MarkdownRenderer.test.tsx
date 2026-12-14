@@ -139,6 +139,19 @@ describe('MarkdownRenderer', () => {
     expect(container.querySelector('code.language-signal')).toHaveTextContent('LED: HIGH');
   });
 
+  it('renders the card that ends an embedded lesson, loaded on demand', async () => {
+    render(
+      <MarkdownRenderer content={'```found-in\nIn machines.\n- car: Parking sensors.\n```'} />,
+    );
+    expect(await screen.findByText('Where you find this')).toBeInTheDocument();
+    expect(screen.getByText('Parking sensors.')).toBeInTheDocument();
+  });
+
+  it('leaves a card it cannot read as a plain block', () => {
+    const { container } = render(<MarkdownRenderer content={'```found-in\nIn machines.\n```'} />);
+    expect(container.querySelector('code.language-found-in')).toHaveTextContent('In machines.');
+  });
+
   it('renders a ```css preview fence as a preview cell, loaded on demand', async () => {
     const fence = '<style>\n  /* show */\n  p { color: red; }\n  /* /show */\n</style>\n<p>Hi</p>';
     render(<MarkdownRenderer content={'```css preview\n' + fence + '\n```'} />);
