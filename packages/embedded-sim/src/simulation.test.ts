@@ -95,6 +95,21 @@ describe('Simulation', () => {
     expect(seconds(led[1].at) - 0.3).toBeLessThan(50e-6);
   });
 
+  it('takes events at the same time in the order the scenario lists them, the last one winning', () => {
+    const simulation = new Simulation(
+      sketch('mirror'),
+      parseScenario({
+        seconds: 0.2,
+        events: [
+          { at: 0.1, pin: PIN.BUTTON, level: 1 },
+          { at: 0.1, pin: PIN.BUTTON, level: 0 },
+        ],
+      }),
+    );
+    simulation.runUntil(simulation.end);
+    expect(simulation.board.level(PIN.BUTTON)).toBe(0);
+  });
+
   it('reads an input with its pull-up on high until the world drives it low', () => {
     const report = simulate(
       sketch('pullup'),

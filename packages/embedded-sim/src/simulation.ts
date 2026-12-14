@@ -96,7 +96,9 @@ export class Simulation {
       cpu.addClockEvent(worldStep, (this.steps + 1) * WORLD_STEP - cpu.cycles);
     };
     cpu.addClockEvent(worldStep, WORLD_STEP);
-    for (const event of scenario.events) {
+    // avr8js puts a clock event before those already due at the same cycle, so
+    // adding them last first keeps the scenario's order: of two at once, the later wins
+    for (const event of [...scenario.events].reverse()) {
       const at = Math.round(event.at * CLOCK_HZ);
       cpu.addClockEvent(() => this.board.drive(event.pin, event.level, at), at - cpu.cycles);
     }
