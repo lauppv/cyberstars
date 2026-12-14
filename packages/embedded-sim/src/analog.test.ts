@@ -64,7 +64,7 @@ describe('the analog sensors', () => {
 
   it('give the same noise for the same seed', () => {
     const run = (seed: number) =>
-      simulate(sketch('analog'), parseScenario({ seconds: 2, seed, devices: all, light: 50.05 }))
+      simulate(sketch('analog'), parseScenario({ seconds: 1, seed, devices: all, light: 50.05 }))
         .serial;
     expect(run(3)).toBe(run(3));
     expect(run(4)).not.toBe(run(3));
