@@ -4,6 +4,7 @@ import i18next from 'i18next';
 import {
   createTerminalSession,
   createProjectTerminalSession,
+  createPlaygroundSession,
   execTerminalCommand,
   destroyTerminalSession,
   readTerminalFile,
@@ -18,6 +19,7 @@ import {
   type TerminalFileSave,
   type TerminalFilesView,
 } from '@cyberstars/shared/terminal';
+import { ApiClientError } from '../services/apiClient';
 import { setRunWait, withRunWait } from './useRunWait';
 
 // How often typing in the file panel's editor tells the server the session is
@@ -36,12 +38,15 @@ export interface TerminalLine {
 // names, in the language `shownIn` gives (the one the page shows the project
 // in) or else the site's. Another language starts another session, with that
 // language's files; the other one's kept files stay for when it comes back.
+// With `kind` 'playground', the lesson's playground `playground` names, the
+// same in every language.
 export function useTerminalSession(
   courseKey: string,
   lessonSlug: string,
   onCommandRun?: () => void,
-  kind: 'lesson' | 'project' = 'lesson',
+  kind: 'lesson' | 'project' | 'playground' = 'lesson',
   shownIn?: 'en' | 'ro',
+  playground = '',
 ) {
   const { i18n } = useTranslation();
   const lang = shownIn ?? (i18n.language === 'ro' ? 'ro' : 'en');
@@ -59,7 +64,7 @@ export function useTerminalSession(
   const savingRef = useRef(false);
   // The commands run in this lesson, for its guesses (#702): kept across a
   // Reset or another language, and none for another lesson
-  const runsKey = `${kind}:${courseKey}/${lessonSlug}`;
+  const runsKey = `${kind}:${courseKey}/${lessonSlug}:${playground}`;
   const [ran, setRan] = useState<{ key: string; commands: readonly string[] }>({
     key: runsKey,
     commands: NO_RUNS,
@@ -108,7 +113,9 @@ export function useTerminalSession(
         const info =
           kind === 'project'
             ? await createProjectTerminalSession(lessonSlug, lang, fresh)
-            : await createTerminalSession(courseKey, lessonSlug, lang);
+            : kind === 'playground'
+              ? await createPlaygroundSession(courseKey, lessonSlug, playground)
+              : await createTerminalSession(courseKey, lessonSlug, lang);
         setSessionId(info.sessionId);
         sessionRef.current = info.sessionId;
         setCwd(info.cwd);
@@ -129,7 +136,7 @@ export function useTerminalSession(
         ]);
       }
     },
-    [courseKey, lessonSlug, lang, kind],
+    [courseKey, lessonSlug, lang, kind, playground],
   );
 
   useEffect(() => {
@@ -174,18 +181,19 @@ export function useTerminalSession(
         onCommandRunRef.current?.();
       } catch (e: unknown) {
         if (left()) return;
-        setLines((prev) => [
-          ...prev,
-          {
-            type: 'output',
-            text: e instanceof Error ? e.message : i18next.t('common.somethingWrong'),
-          },
-        ]);
+        // A playground left idle is closed sooner than a lesson's terminal
+        const text =
+          kind === 'playground' && e instanceof ApiClientError && e.status === 404
+            ? i18next.t('playground.closed')
+            : e instanceof Error
+              ? e.message
+              : i18next.t('common.somethingWrong');
+        setLines((prev) => [...prev, { type: 'output', text }]);
       } finally {
         setIsExecuting(false);
       }
     },
-    [isExecuting, cwd, runner, noteNotKept, inTurn, runsKey],
+    [isExecuting, cwd, runner, noteNotKept, inTurn, runsKey, kind],
   );
   useEffect(() => {
     executeRef.current = execute;

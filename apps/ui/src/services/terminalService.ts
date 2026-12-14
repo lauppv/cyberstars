@@ -11,6 +11,16 @@ export function createTerminalSession(courseKey: string, lessonSlug: string, lan
   return api.post<TerminalSessionInfo>('/api/terminal/session', { courseKey, lessonSlug, lang });
 }
 
+// One of a lesson's playgrounds (`name`, from its ```playground fence): a
+// sandbox of its own, the same in every language, that nothing judges
+export function createPlaygroundSession(courseKey: string, lessonSlug: string, name: string) {
+  return api.post<TerminalSessionInfo>('/api/terminal/session', {
+    courseKey,
+    lessonSlug,
+    playground: name,
+  });
+}
+
 // A Linux project's sandbox in `lang`: where a signed-in student left it in
 // that language, or with `fresh` the project's own files again, forgetting the
 // ones kept in that language

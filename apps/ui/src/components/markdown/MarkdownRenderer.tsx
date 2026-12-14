@@ -9,6 +9,7 @@ import { parseVisual } from '../visual/parseVisual';
 import { parseGuess } from '../terminal/git/parseGuess';
 import { parseFilm } from '../terminal/git/parseFilm';
 import { parseMessages } from '../terminal/git/parseMessages';
+import { PLAYGROUND_NAME, PLAYGROUND_NAME_MAX } from '@cyberstars/shared/terminal';
 import type { Components } from 'react-markdown';
 import { CODE_LANGUAGES } from '@cyberstars/shared/constants';
 
@@ -43,6 +44,11 @@ const TeamChat = lazy(() =>
 );
 const TeamCard = lazy(() =>
   import('../terminal/git/TeamCard').then((m) => ({ default: m.TeamCard })),
+);
+
+// A terminal lesson's playground (```playground), the same way
+const Playground = lazy(() =>
+  import('../terminal/playground/Playground').then((m) => ({ default: m.Playground })),
 );
 
 const components: Components = {
@@ -132,6 +138,16 @@ const components: Components = {
         return (
           <Suspense fallback={<div className="my-4 min-h-[60px]" />}>
             <TeamChat messages={read.messages} />
+          </Suspense>
+        );
+      }
+    }
+    if (!isInline && lang === 'playground') {
+      const name = String(children).trim();
+      if (name.length <= PLAYGROUND_NAME_MAX && PLAYGROUND_NAME.test(name)) {
+        return (
+          <Suspense fallback={<div className="my-4 panel rounded min-h-[140px]" />}>
+            <Playground key={name} name={name} />
           </Suspense>
         );
       }

@@ -150,6 +150,7 @@ const RO: Record<string, string> = {
   'Invalid course': 'Curs invalid',
   'Invalid language': 'Limbaj invalid',
   'Lesson not found': 'Lecția nu există',
+  'Playground not found': 'Locul de joacă nu există',
   'No such lesson': 'Lecția nu există',
   'Code saved': 'Codul a fost salvat',
   'Access tracked': 'Vizita a fost înregistrată',

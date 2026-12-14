@@ -37,6 +37,10 @@ interface Props {
   trailing?: ReactNode;
   // A Git lesson's repository, drawn above the terminal
   repo?: GitRepoView;
+  // The bar's name (Terminal) and where the repository's fold is kept, for a
+  // playground in the lesson's text
+  label?: string;
+  repoFoldKey?: string;
   // The file panel's files and how to open and save one, when the session
   // has a file panel (#700)
   filePanel?: {
@@ -71,6 +75,8 @@ export function TerminalPanel({
   onAskTutor,
   trailing,
   repo,
+  label,
+  repoFoldKey,
   filePanel,
 }: Props) {
   const { t } = useTranslation();
@@ -158,7 +164,7 @@ export function TerminalPanel({
       <div className="flex items-center justify-between px-4 py-2.5 bg-[rgba(30,30,40,0.3)] border-b border-[var(--border)]">
         <div className="flex items-center gap-2 text-[12px] font-semibold text-[var(--text2)]">
           <span className="inline-block w-2 h-2 rounded-full bg-[#FCC624]" />
-          {t('terminal.label')}
+          {label ?? t('terminal.label')}
         </div>
         <div className="flex items-center gap-2">
           {lessonCompleted && (
@@ -247,7 +253,7 @@ export function TerminalPanel({
         </div>
       </div>
 
-      {repo && <RepoPanel repo={repo} />}
+      {repo && <RepoPanel repo={repo} foldKey={repoFoldKey} />}
       <div ref={splitRef} className="flex-1 min-h-0 flex flex-col">
         {filePanel?.files && (
           <FilePanel

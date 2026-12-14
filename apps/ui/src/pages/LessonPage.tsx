@@ -50,6 +50,7 @@ import { LessonTour } from '../components/tour/LessonTour';
 import { SkipTourButton } from '../components/tour/SkipTourButton';
 import { TourNotice } from '../components/tour/TourNotice';
 import { TerminalPanel } from '../components/terminal/TerminalPanel';
+import { PlaygroundLesson } from '../components/terminal/playground/PlaygroundLesson';
 import { confirmLeave } from '../components/terminal/files/leaveGuard';
 import type { OpenFileState } from '../components/terminal/files/FilePanel';
 import { MarkdownRenderer } from '../components/markdown/MarkdownRenderer';
@@ -164,6 +165,11 @@ export function LessonPage() {
     notifyGuestRun,
   );
   const terminalInTurn = terminal.inTurn;
+  // The lesson a ```playground in its text asks its sandbox for
+  const playgroundLesson = useMemo(
+    () => (isTerminal ? { courseKey: category, lessonSlug: lesson } : null),
+    [isTerminal, category, lesson],
+  );
   const { saveCode, progress, loadProgress } = useProgress(category);
   const saveShownCode = useCallback(
     (code: string) => saveCode(lesson, code, shownLanguage),
@@ -814,7 +820,9 @@ export function LessonPage() {
             <VisualSteps.Provider value={visualSteps}>
               <PreviewCourseContext.Provider value={category}>
                 <TerminalRuns.Provider value={isTerminal ? terminal.runs : null}>
-                  <MarkdownRenderer content={content} />
+                  <PlaygroundLesson.Provider value={playgroundLesson}>
+                    <MarkdownRenderer content={content} />
+                  </PlaygroundLesson.Provider>
                 </TerminalRuns.Provider>
               </PreviewCourseContext.Provider>
             </VisualSteps.Provider>

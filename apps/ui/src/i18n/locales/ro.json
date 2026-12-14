@@ -1474,6 +1474,19 @@
       "conflict": "în conflict"
     }
   },
+  "playground": {
+    "title": "Loc de joacă",
+    "intro": "Un repo mic, doar al lui, pe care să încerci comenzile din lecție. Ce faci aici nu contează pentru misiune, iar terminalul din dreapta rămâne cum e.",
+    "start": "Pornește locul de joacă",
+    "close": "Închide locul de joacă",
+    "closed": "Locul de joacă s-a închis, pentru că n-a fost folosit o vreme. Deschide meniul ⋯ și apasă Resetează ca să-l pornești din nou.",
+    "onPage": "Pe pagina lecției, aici e un loc de joacă unde poți încerca singur.",
+    "outside": "Locul de joacă merge pe pagina lecției."
+  },
+  "gitPanel": {
+    "region": "Panoul Repository, cu părțile lui încercuite",
+    "part": "Partea {{n}}"
+  },
   "terminalFiles": {
     "title": "Fișiere",
     "region": "Fișierele din folderul tău",

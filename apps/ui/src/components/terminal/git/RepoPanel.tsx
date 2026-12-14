@@ -14,21 +14,22 @@ import { uniqueKeys } from './uniqueKey';
 
 const FOLDED_KEY = 'cyberstars.gitRepo.folded';
 
-function readFolded(): boolean {
+function readFolded(key: string): boolean {
   try {
-    return localStorage.getItem(FOLDED_KEY) === '1';
+    return localStorage.getItem(key) === '1';
   } catch {
     return false;
   }
 }
 
-export function RepoPanel({ repo }: { repo: GitRepoView }) {
+// `foldKey`: where the fold is kept, a playground's apart from the lesson's
+export function RepoPanel({ repo, foldKey = FOLDED_KEY }: { repo: GitRepoView; foldKey?: string }) {
   const { t } = useTranslation();
-  const [folded, setFolded] = useState(readFolded);
+  const [folded, setFolded] = useState(() => readFolded(foldKey));
   const toggle = () => {
     setFolded((was) => {
       try {
-        localStorage.setItem(FOLDED_KEY, was ? '0' : '1');
+        localStorage.setItem(foldKey, was ? '0' : '1');
       } catch {
         /* the choice just isn't kept */
       }
@@ -46,6 +47,7 @@ export function RepoPanel({ repo }: { repo: GitRepoView }) {
         onClick={toggle}
         aria-expanded={!folded}
         aria-label={folded ? t('gitRepo.show') : t('gitRepo.hide')}
+        data-mark="title"
         className="flex items-center gap-2 px-4 py-1.5 text-left text-[12px] font-semibold text-[var(--text2)] hover:text-[var(--text)] bg-transparent border-none cursor-pointer"
       >
         <GitBranch size={14} strokeWidth={1.75} className="text-[var(--text3)]" />
@@ -71,7 +73,10 @@ export function RepoPanel({ repo }: { repo: GitRepoView }) {
   );
 }
 
-function RepoBody({ repo }: { repo: GitRepoView }) {
+// The panel's parts carry `data-mark`, which a lesson's drawn panel
+// (```panel, PanelPicture) circles: title, graph, id, message, head, branch,
+// changed, staged and stashes
+export function RepoBody({ repo }: { repo: GitRepoView }) {
   const { t } = useTranslation();
   if (repo.kind === 'none') return <Note>{t('gitRepo.none')}</Note>;
   if (repo.kind === 'unreadable') return <Note>{t('gitRepo.unreadable')}</Note>;
@@ -90,9 +95,19 @@ function RepoBody({ repo }: { repo: GitRepoView }) {
       )}
 
       <div className="grid grid-cols-[1fr_1fr_auto] gap-3">
-        <Place title={t('gitRepo.changed')} files={repo.changed} tone="var(--error)" />
-        <Place title={t('gitRepo.staged')} files={repo.staged} tone="var(--success)" />
-        <div className="min-w-0">
+        <Place
+          title={t('gitRepo.changed')}
+          files={repo.changed}
+          tone="var(--error)"
+          mark="changed"
+        />
+        <Place
+          title={t('gitRepo.staged')}
+          files={repo.staged}
+          tone="var(--success)"
+          mark="staged"
+        />
+        <div className="min-w-0" data-mark="stashes">
           <PlaceTitle>{t('gitRepo.stashes')}</PlaceTitle>
           <span className="text-[12px] text-[var(--text)]">{repo.stashes}</span>
         </div>
@@ -100,7 +115,10 @@ function RepoBody({ repo }: { repo: GitRepoView }) {
       {repo.cut?.files && <Note>{t('gitRepo.cut.files', { count: GIT_VIEW_LIMITS.files })}</Note>}
 
       {repo.remote && (
-        <div className="rounded-[var(--radius)] border border-[var(--border)] px-3 py-2">
+        <div
+          className="rounded-[var(--radius)] border border-[var(--border)] px-3 py-2"
+          data-mark="remote"
+        >
           <PlaceTitle>{t('gitRepo.remote', { name: repo.remote.name })}</PlaceTitle>
           {repo.remote.commits.length ? (
             <CommitGraph commits={repo.remote.commits} labels={repo.remote.labels} compact />
@@ -124,11 +142,21 @@ const MARKS: Record<GitFile['change'], string> = {
   conflict: 'U',
 };
 
-function Place({ title, files, tone }: { title: string; files: GitFile[]; tone: string }) {
+function Place({
+  title,
+  files,
+  tone,
+  mark,
+}: {
+  title: string;
+  files: GitFile[];
+  tone: string;
+  mark: string;
+}) {
   const { t } = useTranslation();
   const keyOf = uniqueKeys();
   return (
-    <div className="min-w-0">
+    <div className="min-w-0" data-mark={mark}>
       <PlaceTitle>{title}</PlaceTitle>
       {files.length === 0 ? (
         <span className="text-[12px] text-[var(--text3)]">{t('gitRepo.nothing')}</span>

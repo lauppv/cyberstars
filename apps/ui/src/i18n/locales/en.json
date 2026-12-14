@@ -1423,6 +1423,19 @@
       "conflict": "in conflict"
     }
   },
+  "playground": {
+    "title": "Playground",
+    "intro": "A small repository of its own, to try the commands of this lesson on. Nothing you do here counts for the mission, and the terminal on the right stays as it is.",
+    "start": "Start the playground",
+    "close": "Close the playground",
+    "closed": "This playground closed after a while without use. Open the ⋯ menu and press Reset to start it again.",
+    "onPage": "On the lesson page, a playground here lets you try this yourself.",
+    "outside": "This playground works on the lesson page."
+  },
+  "gitPanel": {
+    "region": "The Repository panel, with its parts circled",
+    "part": "Part {{n}}"
+  },
   "terminalFiles": {
     "title": "Files",
     "region": "The files of your home folder",
