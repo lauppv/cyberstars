@@ -21,6 +21,10 @@ describe('contentDir', () => {
     expect(contentDir('linux')).toContain('packages/content/lessons/linux');
   });
 
+  it('knows the Embedded Programming course, closed or not', () => {
+    expect(contentDir('embedded')).toMatch(/packages\/content\/lessons\/embedded$/);
+  });
+
   it('rejects path traversal attempts via courseKey', () => {
     expect(() => contentDir('../../etc')).toThrow(AppError);
     expect(() => contentDir('..')).toThrow(AppError);

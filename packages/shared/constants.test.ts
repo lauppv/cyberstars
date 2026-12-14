@@ -12,6 +12,8 @@ import {
   WEB_COURSE_KEYS,
   LISTED_COURSE_KEYS,
   GIT_COURSE_KEY,
+  EMBEDDED_COURSE_KEY,
+  EMBEDDED_COURSE_KEYS,
   courseFeature,
   isClosedCourse,
   xpForLesson,
@@ -223,6 +225,21 @@ describe('the Git course', () => {
   it('leaves the web courses waiting on Web Development, and no other course on a feature', () => {
     for (const key of WEB_COURSE_KEYS) expect(courseFeature(key)).toBe('webDevelopment');
     for (const key of [...ALL_COURSE_KEYS, 'linux']) expect(courseFeature(key)).toBeNull();
+  });
+});
+
+describe('the Embedded Programming course', () => {
+  it('is a course of its own kind, apart from the others', () => {
+    expect(EMBEDDED_COURSE_KEYS).toEqual([EMBEDDED_COURSE_KEY]);
+    expect([...ALL_COURSE_KEYS, ...TERMINAL_COURSE_KEYS, ...WEB_COURSE_KEYS]).not.toContain(
+      EMBEDDED_COURSE_KEY,
+    );
+  });
+
+  it('is closed and listed nowhere while it is in preview', () => {
+    expect(courseFeature(EMBEDDED_COURSE_KEY)).toBe('embeddedCourse');
+    expect(isClosedCourse(EMBEDDED_COURSE_KEY)).toBe(PREVIEW_FEATURES.embeddedCourse);
+    expect(LISTED_COURSE_KEYS.includes(EMBEDDED_COURSE_KEY)).toBe(!PREVIEW_FEATURES.embeddedCourse);
   });
 });
 

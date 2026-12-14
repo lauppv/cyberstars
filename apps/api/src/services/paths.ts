@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import {
   ALL_COURSE_KEYS,
+  EMBEDDED_COURSE_KEYS,
   TERMINAL_COURSE_KEYS,
   WEB_COURSE_KEYS,
   isCodeLanguage,
@@ -9,11 +10,12 @@ import {
 import { courseDir } from '@cyberstars/content/paths';
 import { AppError } from '@cyberstars-framework/server-kit/errors';
 
-// A closed web course is still a real one: its lessons open by their address
+// A closed course is still a real one: its lessons open by their address
 const VALID_COURSE_KEYS = new Set<string>([
   ...ALL_COURSE_KEYS,
   ...TERMINAL_COURSE_KEYS,
   ...WEB_COURSE_KEYS,
+  ...EMBEDDED_COURSE_KEYS,
 ]);
 
 // Single source of truth for "is this a real course key", used by content path
