@@ -22,9 +22,11 @@ describe('the Uno’s pins on the chip', () => {
 
 describe('the rover’s wires', () => {
   it('give every pin of the wiring a wire, and no other pin', () => {
-    expect(Object.keys(WIRES).map(Number).sort((a, b) => a - b)).toEqual(
-      Object.values(PIN).sort((a, b) => a - b),
-    );
+    expect(
+      Object.keys(WIRES)
+        .map(Number)
+        .sort((a, b) => a - b),
+    ).toEqual(Object.values(PIN).sort((a, b) => a - b));
   });
 
   it('name the part’s own pin', () => {
