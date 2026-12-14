@@ -1,6 +1,7 @@
 import { Prisma } from '@prisma/client';
 import { prisma } from '../config/db.js';
 import { BOT_EMAIL_ENDINGS } from './user.repository.js';
+import { TOUR_PATH } from '@cyberstars/shared/constants';
 import type { VisitCount, VisitStep } from '@cyberstars/shared/visits';
 
 export interface PageVisitRow {
@@ -167,11 +168,18 @@ export function newAccountsSince(from: Date): Promise<{ day: Date; count: number
 }
 
 // The buttons guests pressed since `from`: in how many visits, and how often.
+// A click is on the visit's last page before it, and those on the tour lesson
+// are left out: every new account is held there, so they'd top the list.
 export function topClicksSince(from: Date, limit: number): Promise<VisitCount[]> {
   return prisma.$queryRaw<VisitCount[]>(Prisma.sql`
     SELECT s.target AS key, COUNT(DISTINCT s.visit_id)::int AS visitors, COUNT(*)::int AS views
     FROM visit_steps s JOIN guest_visits v ON v.id = s.visit_id
     WHERE v.day >= ${from} AND v.active AND s.kind = 'click'
+      AND COALESCE((
+        SELECT p.target FROM visit_steps p
+        WHERE p.visit_id = s.visit_id AND p.kind = 'page' AND p.id < s.id
+        ORDER BY p.id DESC LIMIT 1
+      ), '') NOT IN (${TOUR_PATH}, ${'/ro' + TOUR_PATH})
     GROUP BY s.target
     ORDER BY views DESC, key
     LIMIT ${limit}

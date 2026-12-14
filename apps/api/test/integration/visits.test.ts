@@ -250,6 +250,29 @@ describe('Visitor counts', () => {
     expect(totals.body.clicks).toEqual([{ key: 'start-learning', visitors: 1, views: 1 }]);
   });
 
+  it("leaves out the buttons pressed on the tour lesson's page", async () => {
+    const guest = agent();
+    await visit(guest, { path: '/lesson/python/print', active: true });
+    await guest
+      .post('/api/visits/steps')
+      .set('User-Agent', BROWSER)
+      .send({ steps: [{ kind: 'click', target: 'run' }] })
+      .expect(204);
+    await visit(guest, {
+      path: '/lesson/python/input',
+      steps: [{ kind: 'click', target: 'next-lesson' }],
+    });
+    await guest
+      .post('/api/visits/steps')
+      .set('User-Agent', BROWSER)
+      .send({ steps: [{ kind: 'click', target: 'run' }] })
+      .expect(204);
+
+    const res = await (await admin()).get('/api/admin/visits').expect(200);
+    expect(res.body.clicks).toEqual([{ key: 'run', visitors: 1, views: 1 }]);
+    expect(res.body.pages).toEqual([{ key: '/lesson/python/input', visitors: 1, views: 1 }]);
+  });
+
   it('lines up how far guests got in the placement test', async () => {
     const steps = (...targets: string[]) => targets.map((target) => ({ kind: 'click', target }));
     const quitter = agent();
