@@ -15,11 +15,24 @@ server, numită **fork**. Atunci sunt două remote-uri:
 „Upstream” înseamnă în susul râului, de unde vine apa: proiectul original.
 
 Clona ta știe doar de `origin`. Adaugă repository-ul echipei sub numele `upstream`, cu
-**git remote add**:
+**git remote add**. Încearcă în locul de joacă: acolo, `~/server/my-practice.git` e
+fork-ul tău al repo-ului de exerciții, `~/server/practice.git`, iar copia ta a fost
+clonată din fork:
 
 ```bash
-git remote add upstream /home/student/server/cyberstars.git
+git remote add upstream /home/student/server/practice.git
 git remote -v
+```
+
+```playground
+fork
+```
+
+```text
+origin	/home/student/server/my-practice.git (fetch)
+origin	/home/student/server/my-practice.git (push)
+upstream	/home/student/server/practice.git (fetch)
+upstream	/home/student/server/practice.git (push)
 ```
 
 Apoi dă-i fetch, iar branch-urile lui apar ca `upstream/main` și așa mai departe. Să le
@@ -29,6 +42,9 @@ aduci la tine e un merge (sau un rebase), ca la `origin`:
 git fetch upstream
 git merge upstream/main
 ```
+
+În locul de joacă, Oliver a făcut push la o lecție despre liste în repo-ul de exerciții
+după ce a fost făcut fork-ul, așa că merge-ul o aduce ca fast-forward.
 
 Iar push-ul îl faci în fork-ul tău, ca de obicei. Pe GitHub și alte site-uri, „fork” și
 „upstream” merg exact așa: site-ul doar ține ambele repository-uri pentru tine.

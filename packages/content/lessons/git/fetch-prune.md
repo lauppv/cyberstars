@@ -6,16 +6,22 @@ Lukas: I deleted dark-mode and old-test on the server, they were done. But I bet
 branch deleted on the server stays in your list as an old photo, `origin/old-branch`,
 forever:
 
+Try it in the playground. On its practice server, the branches `old-menu` and
+`try-red` were deleted after its copy was cloned:
+
+```playground
+deleted-on-server
+```
+
 ```bash
 git branch -r
 ```
 
 ```text
   origin/HEAD -> origin/main
-  origin/dark-mode
   origin/main
-  origin/old-test
-  origin/profile-page
+  origin/old-menu
+  origin/try-red
 ```
 
 (`-r` lists only the remote-tracking branches, the photos.)
@@ -28,9 +34,9 @@ git fetch --prune
 ```
 
 ```text
-From /home/student/server/cyberstars
- - [deleted]         (none)     -> origin/dark-mode
- - [deleted]         (none)     -> origin/old-test
+From /home/student/server/practice
+ - [deleted]         (none)     -> origin/old-menu
+ - [deleted]         (none)     -> origin/try-red
 ```
 
 It only touches the `origin/...` photos, never your own branches. Many people make it

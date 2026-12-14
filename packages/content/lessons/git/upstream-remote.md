@@ -15,11 +15,24 @@ there are two remotes:
 "Upstream" means up the river, where the water comes from: the original project.
 
 Your clone knows only `origin`. Add the team's repository under the name `upstream`,
-with **git remote add**:
+with **git remote add**. Try it in the playground: there, `~/server/my-practice.git` is
+your fork of the practice repository, `~/server/practice.git`, and your copy was cloned
+from the fork:
 
 ```bash
-git remote add upstream /home/student/server/cyberstars.git
+git remote add upstream /home/student/server/practice.git
 git remote -v
+```
+
+```playground
+fork
+```
+
+```text
+origin	/home/student/server/my-practice.git (fetch)
+origin	/home/student/server/my-practice.git (push)
+upstream	/home/student/server/practice.git (fetch)
+upstream	/home/student/server/practice.git (push)
 ```
 
 Then fetch it, and its branches appear as `upstream/main` and so on. Bringing them in
@@ -29,6 +42,9 @@ is a merge (or a rebase), as with `origin`:
 git fetch upstream
 git merge upstream/main
 ```
+
+In the playground, Oliver pushed a lesson about lists to the practice repository after
+the fork was made, so the merge brings it in as a fast-forward.
 
 And you push to your fork as usual. On GitHub and other sites, "fork" and "upstream"
 work exactly like this: the site just keeps both repositories for you.
