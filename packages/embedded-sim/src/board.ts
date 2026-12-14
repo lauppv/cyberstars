@@ -61,11 +61,11 @@ export class Board {
   readonly pins: PinTrace[];
   private readonly ports: Record<Port, AVRIOPort>;
   /**
-   * What the world drives on each pin, for when the chip reads it. Nothing
-   * models the pull-ups (avr8js doesn't either): a device a pull-up would keep
-   * high, a released button, drives 1 itself
+   * What the world drives on each pin, for when the chip reads it, or -1 while
+   * it drives nothing: then an input reads its pull-up, high when the program
+   * set its PORT bit (avr8js doesn't model the pull-ups) and low otherwise
    */
-  private readonly driven = new Uint8Array(PIN_COUNT);
+  private readonly driven = new Int8Array(PIN_COUNT).fill(-1);
   /** Between a SLEEP and the interrupt that ends it */
   private asleep = false;
 
@@ -151,9 +151,17 @@ export class Board {
       const pin = portPin(port, bit);
       if (pin === null) continue;
       const out = (ddr & (1 << bit)) !== 0;
-      // pinState says High or Low for an output, a timer's PWM included
-      const level = out ? (io.pinState(bit) === PinState.High ? 1 : 0) : this.driven[pin];
-      this.pins[pin].set(level as 0 | 1, this.cpu.cycles);
+      let level: 0 | 1;
+      if (out) {
+        // pinState says High or Low for an output, a timer's PWM included
+        level = io.pinState(bit) === PinState.High ? 1 : 0;
+      } else if (this.driven[pin] >= 0) {
+        level = this.driven[pin] as 0 | 1;
+      } else {
+        level = io.pinState(bit) === PinState.InputPullUp ? 1 : 0;
+        io.setPin(bit, level === 1);
+      }
+      this.pins[pin].set(level, this.cpu.cycles);
     }
   }
 }

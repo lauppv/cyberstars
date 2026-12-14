@@ -95,6 +95,17 @@ describe('Simulation', () => {
     expect(seconds(led[1].at) - 0.3).toBeLessThan(50e-6);
   });
 
+  it('reads an input with its pull-up on high until the world drives it low', () => {
+    const report = simulate(
+      sketch('pullup'),
+      parseScenario({ seconds: 0.2, events: [{ at: 0.1, pin: PIN.BUTTON, level: 0 }] }),
+    );
+    const led = pinEntries(report, PIN.LED) as { at: number; level: 0 | 1 }[];
+    expect(led.map((e) => e.level)).toEqual([1, 0]);
+    expect(seconds(led[0].at)).toBeLessThan(0.01);
+    expect(seconds(led[1].at) - 0.1).toBeLessThan(50e-6);
+  });
+
   it('sleeps until the timer wakes it, keeping time', () => {
     const report = simulate(sketch('sleep'), parseScenario({ seconds: 2.2 }));
     expect(report.serial).toBe('1\r\n2\r\n3\r\n4\r\n');
