@@ -663,10 +663,10 @@ describe('auditEmbeddedSpec', () => {
   });
 
   it('refuses a case or a lesson over its time', () => {
-    expect(one(blink, { seconds: 31 })).toEqual(["case 0: 31 s is past a case's 30 s"]);
-    const long = { name: 'x', scenario: { seconds: 25 }, checks: [blink] };
+    expect(one(blink, { seconds: 21 })).toEqual(["case 0: 21 s is past a case's 20 s"]);
+    const long = { name: 'x', scenario: { seconds: 15 }, checks: [blink] };
     expect(audit([long, { ...long, name: 'y' }, { ...long, name: 'z' }])).toEqual([
-      "the cases run 75 s together, past a lesson's 60 s",
+      "the cases run 45 s together, past a lesson's 30 s",
     ]);
   });
 });

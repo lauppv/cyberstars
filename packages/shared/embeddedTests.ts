@@ -133,10 +133,14 @@ export interface EmbeddedTestsSpec {
   cases: EmbeddedTestCase[];
 }
 
+// A run costs about half a second of the judge's time a simulated second:
+// under the sandbox's half a CPU the emulator ran a busy sketch at 2x real
+// time (a 12th-gen Intel laptop, 2026-12-14), so a lesson at the cap waits
+// about 15 s, 7.5 s of CPU. A sketch that sleeps in its waits runs faster.
 /** The most simulated seconds one case may run */
-export const EMBEDDED_CASE_SECONDS_MAX = 30;
+export const EMBEDDED_CASE_SECONDS_MAX = 20;
 /** The most simulated seconds a lesson's cases may run together */
-export const EMBEDDED_LESSON_SECONDS_MAX = 60;
+export const EMBEDDED_LESSON_SECONDS_MAX = 30;
 
 /**
  * Why an embedded case failed. A visible case's carries the check's `label`

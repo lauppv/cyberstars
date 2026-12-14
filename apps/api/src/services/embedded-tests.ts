@@ -39,9 +39,12 @@ import { localizedSpecFile } from './web-tests.js';
 const WRITE_TIMEOUT_MS = 10_000;
 // Node's start and reading the hex, before the first case
 const BASE_TIMEOUT_MS = 10_000;
-// The cases share this, counted from the runner's header
-const BUDGET_MS = 40_000;
-// The longest one case may take, past which the runner is stuck
+// The cases share this, counted from the runner's header: a lesson at its 30
+// simulated seconds took 15 s under the sandbox's caps (embeddedTests.ts), and
+// a server may be slower
+const BUDGET_MS = 45_000;
+// The longest one case may take, past which the runner is stuck: a case at
+// its 20 simulated seconds took 10 s
 const CASE_BUDGET_MS = 30_000;
 // The default tolerances of a blink's timing (a share of its period) and of a duty
 const BLINK_WITHIN = 0.02;
