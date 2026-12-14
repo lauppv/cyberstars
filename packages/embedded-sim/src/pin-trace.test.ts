@@ -33,7 +33,7 @@ describe('PinTrace', () => {
     expect(b.left).toBe(99);
   });
 
-  it('says the level a stretch leaves the pin at, which its rounded period cannot', () => {
+  it('says the level a stretch leaves the pin at, and its exact mean period', () => {
     const trace = new PinTrace(budget());
     // A period of 1000.5 cycles on average, ending on a rise
     for (let k = 0; k < 16000; k++) {
@@ -43,6 +43,7 @@ describe('PinTrace', () => {
     expect(trace.entries()).toEqual([
       expect.objectContaining({ to: Math.round(15999 * 1000.5), ends: 1 }),
     ]);
+    expect((trace.entries()[0] as { period: number }).period).toBeCloseTo(1000.5, 1);
   });
 
   it('starts a new stretch when the duty changes', () => {

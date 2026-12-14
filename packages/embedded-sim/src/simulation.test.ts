@@ -32,7 +32,7 @@ describe('Simulation', () => {
     // PWM on 5 and 6 is one stretch each: timer 0's period, duty 200/256
     for (const pin of [PIN.MOTOR_SPEED_LEFT, PIN.MOTOR_SPEED_RIGHT]) {
       expect(pinEntries(report, pin)).toEqual([
-        expect.objectContaining({ period: 16384, high: 12800 }),
+        expect.objectContaining({ period: expect.closeTo(16384, 0), high: 12800 }),
       ]);
     }
     const [led] = pinEntries(report, PIN.LED);

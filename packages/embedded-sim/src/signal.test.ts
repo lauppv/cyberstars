@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
-import type { PinEntry } from './pin-trace.js';
+import { PinTrace, type PinEntry } from './pin-trace.js';
 import { parseScenario } from './scenario.js';
 import { firstHigh, highTime, intervalsAt, levelAt, pulsesOf, risesIn } from './signal.js';
 import { simulate } from './simulation.js';
@@ -37,6 +37,23 @@ describe('pulsesOf', () => {
       { start: 100, period: 100, high: 30, count: 3 },
       { start: 400, period: 0, high: 70, count: 1 },
     ]);
+  });
+
+  it('keeps a long stretch whose period is not a whole cycle in step to its last rise', () => {
+    // A 1 kHz blink of 16000.4 cycles on average for 20000 periods, ending on a rise
+    const trace = new PinTrace({ left: 100, truncated: false });
+    for (let k = 0; k <= 20_000; k++) {
+      trace.set(1, Math.round(k * 16_000.4));
+      if (k < 20_000) trace.set(0, Math.round(k * 16_000.4) + 8000);
+    }
+    const end = Math.round(20_000 * 16_000.4) + 100;
+    const runs = risesIn(pulsesOf(trace.entries(), end), 0, end);
+    expect(runs.reduce((sum, run) => sum + run.count, 0)).toBe(20_001);
+    const [closed, last] = runs;
+    expect(last.first - (closed.first + (closed.count - 1) * closed.period)).toBeCloseTo(
+      16_000.4,
+      0,
+    );
   });
 });
 
