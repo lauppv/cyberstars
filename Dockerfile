@@ -10,6 +10,7 @@ COPY apps/api/package.json ./apps/api/
 COPY apps/ui/package.json ./apps/ui/
 COPY packages/content/package.json ./packages/content/
 COPY packages/shared/package.json ./packages/shared/
+COPY packages/embedded-sim/package.json ./packages/embedded-sim/
 COPY framework/server-kit/package.json ./framework/server-kit/
 COPY framework/sandbox/package.json ./framework/sandbox/
 COPY framework/auth/package.json ./framework/auth/
