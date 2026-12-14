@@ -17,6 +17,7 @@ import { GIT_TEAM, type Speaker } from '../components/terminal/git/team';
 import { parseWiring } from '../components/embedded/parseWiring';
 import { wireInWords } from '../components/embedded/WiringPicture';
 import { parseSignal, type SignalFrame } from '../components/embedded/parseSignal';
+import { parseFoundIn } from '../components/embedded/parseFoundIn';
 import { twinPath } from '../i18n';
 import type { Link, Page } from './pages';
 
@@ -156,7 +157,8 @@ const signalLines = (frame: SignalFrame) => (
 
 // An embedded lesson's own fences (#756), in words the same way: the wiring
 // as a list of its wires, signals as their caption and each line's levels,
-// step by step when they have steps
+// step by step when they have steps, and the card that ends the lesson as
+// its title, words and uses
 function embeddedFence(lang: string, source: string, lng: string): ReactNode | null {
   const t = i18n.getFixedT(lng);
   if (lang === 'wiring') {
@@ -193,6 +195,27 @@ function embeddedFence(lang: string, source: string, lng: string): ReactNode | n
             ))}
           </ol>
         )}
+      </>
+    );
+  }
+  if (lang === 'found-in') {
+    const read = parseFoundIn(source);
+    if (!('foundIn' in read)) return null;
+    return (
+      <>
+        <p>
+          <strong>{t('embeddedBlocks.foundInTitle')}</strong>
+        </p>
+        <p>
+          <Words text={read.foundIn.text} />
+        </p>
+        <ul>
+          {read.foundIn.uses.map((use) => (
+            <li key={use.icon}>
+              <Words text={use.text} />
+            </li>
+          ))}
+        </ul>
       </>
     );
   }

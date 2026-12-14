@@ -262,9 +262,24 @@ describe("the static pages of the Embedded course's fences (#756)", () => {
     );
   });
 
+  it('draws the card that ends the lesson as its title, words and uses, in the page language', () => {
+    const fence =
+      '```found-in\nIn machines.\n- car: Parking sensors.\n- drone: Keeps its height.\n```';
+    expect(gitLesson(fence)).toContain(
+      '<p><strong>Where you find this</strong></p><p>In machines.</p><ul><li>Parking sensors.</li><li>Keeps its height.</li></ul>',
+    );
+    expect(gitLesson(fence, 'ro')).toContain('<p><strong>Unde se folosește</strong></p>');
+  });
+
   it('keeps a fence that does not read a plain code block', () => {
     expect(gitLesson('```wiring\n11 -> OUT\n```')).toContain(
       '<pre><code class="language-wiring">11 -&gt; OUT\n</code></pre>',
+    );
+    expect(gitLesson('```signal\nLED: HIGH\n```')).toContain(
+      '<pre><code class="language-signal">LED: HIGH\n</code></pre>',
+    );
+    expect(gitLesson('```found-in\nIn machines.\n```')).toContain(
+      '<pre><code class="language-found-in">In machines.\n</code></pre>',
     );
   });
 });
