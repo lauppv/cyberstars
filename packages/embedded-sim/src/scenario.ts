@@ -3,16 +3,33 @@
 // lesson's public scenario and the judge's hidden ones have this one shape.
 
 import { HALF_LENGTH, HALF_WIDTH } from './rover.js';
-import { PIN, PIN_COUNT } from './wiring.js';
+import { PIN, PIN_COUNT, WIRES, pinName } from './wiring.js';
 
-/** The devices a scenario can wire; the rest of the course's come with #758 and #759 */
-export const DEVICES = ['motors', 'led'] as const;
+/** The devices a scenario can wire; the gyroscope, the line sensor and the rest come with #759 */
+export const DEVICES = [
+  'motors',
+  'led',
+  'button',
+  'bumper',
+  'distanceSensor',
+  'lightSensor',
+  'temperatureSensor',
+  'battery',
+  'wheelCounters',
+] as const;
 export type Device = (typeof DEVICES)[number];
 
 /** The pins a device is wired to, which the page's board draws for it */
 export const DEVICE_PINS: Readonly<Record<Device, readonly number[]>> = {
   motors: [PIN.MOTOR_DIR_LEFT, PIN.MOTOR_SPEED_LEFT, PIN.MOTOR_SPEED_RIGHT, PIN.MOTOR_DIR_RIGHT],
   led: [PIN.LED],
+  button: [PIN.BUTTON],
+  bumper: [PIN.BUMPER],
+  distanceSensor: [PIN.DISTANCE_TRIG, PIN.DISTANCE_ECHO],
+  lightSensor: [PIN.LIGHT],
+  temperatureSensor: [PIN.TEMPERATURE],
+  battery: [PIN.BATTERY],
+  wheelCounters: [PIN.WHEEL_COUNTER_LEFT, PIN.WHEEL_COUNTER_RIGHT],
 };
 
 /** The longest run, in simulated seconds */
@@ -21,6 +38,47 @@ export const MAX_SECONDS = 60;
 export const MAX_ROCKS = 1000;
 /** The most events from outside a scenario may hold */
 export const MAX_EVENTS = 200;
+/** The most presses of the button a scenario may hold */
+export const MAX_PRESSES = 100;
+/** The most points a sensor's curve may hold */
+export const MAX_POINTS = 50;
+
+/**
+ * What an analog sensor measures, and the range a scenario may set it in:
+ * light in percent of full sun, temperature in °C (the TMP36's range), the
+ * battery's voltage before the divider halves it
+ */
+export const SENSOR_RANGES = {
+  light: { min: 0, max: 100 },
+  temperature: { min: -40, max: 125 },
+  battery: { min: 0, max: 9 },
+} as const;
+export type Sensor = keyof typeof SENSOR_RANGES;
+
+/** What each sensor reads when the scenario doesn't say: a clear day, a cold one on Mars, a full battery */
+export const SENSOR_DEFAULTS: Readonly<Record<Sensor, number>> = {
+  light: 60,
+  temperature: -20,
+  battery: 8.2,
+};
+
+/** A sensor's value over the run: straight lines between the points, the first and last held before and after */
+export type Curve = { at: number; value: number }[];
+
+/** The value a curve has at `seconds` */
+export function valueAt(curve: Curve, seconds: number): number {
+  if (seconds <= curve[0].at) return curve[0].value;
+  for (let i = 1; i < curve.length; i++) {
+    const b = curve[i];
+    if (seconds <= b.at) {
+      const a = curve[i - 1];
+      return b.at === a.at
+        ? b.value
+        : a.value + ((b.value - a.value) * (seconds - a.at)) / (b.at - a.at);
+    }
+  }
+  return curve[curve.length - 1].value;
+}
 
 /** A rock: a circle on the ground, in metres */
 export interface Rock {
@@ -36,6 +94,12 @@ export interface ScenarioEvent {
   level: 0 | 1;
 }
 
+/** The button held down at `at` seconds for `for` seconds */
+export interface Press {
+  at: number;
+  for: number;
+}
+
 export interface Scenario {
   /** How long the run lasts, in simulated seconds */
   seconds: number;
@@ -48,6 +112,16 @@ export interface Scenario {
   randomRocks: { count: number; within: number } | null;
   devices: Device[];
   events: ScenarioEvent[];
+  presses: Press[];
+  /** A press and a release bounce before they settle; off for the lessons before debouncing */
+  bounce: boolean;
+  /** The distance sensor's beam: as wide as the rover up close, or the narrow cone of a real one */
+  beam: 'wide' | 'narrow';
+  light: Curve;
+  temperature: Curve;
+  battery: Curve;
+  /** The wheel counters' pulses for one turn of a wheel */
+  wheelPulses: number;
 }
 
 export class ScenarioError extends Error {}
@@ -93,7 +167,22 @@ export function parseScenario(input: unknown): Scenario {
   const obj = fields(input, 'The scenario');
   onlyKeys(
     obj,
-    ['seconds', 'seed', 'start', 'rocks', 'randomRocks', 'devices', 'events'],
+    [
+      'seconds',
+      'seed',
+      'start',
+      'rocks',
+      'randomRocks',
+      'devices',
+      'events',
+      'presses',
+      'bounce',
+      'beam',
+      'light',
+      'temperature',
+      'battery',
+      'wheelPulses',
+    ],
     'The scenario',
   );
   const seconds = number(obj.seconds, 'seconds', 0.001, MAX_SECONDS);
@@ -144,15 +233,94 @@ export function parseScenario(input: unknown): Scenario {
   });
   if (new Set(devices).size !== devices.length) throw new ScenarioError('devices names one twice');
 
+  // A part wired in drives its own pins; an event there would fight it
+  const partPins = new Set(
+    devices.flatMap((device) => DEVICE_PINS[device]).filter((pin) => WIRES[pin].direction === 'in'),
+  );
   const events = list(obj.events ?? [], 'events', MAX_EVENTS).map((value, i) => {
     const event = fields(value, `events[${i}]`);
     onlyKeys(event, ['at', 'pin', 'level'], `events[${i}]`);
+    const pin = integer(event.pin, `events[${i}].pin`, 0, PIN_COUNT - 1);
+    if (partPins.has(pin)) {
+      const hint = pin === PIN.BUTTON ? ': press it with presses' : '';
+      throw new ScenarioError(
+        `events[${i}].pin: pin ${pinName(pin)} is driven by the ${WIRES[pin].part} wired in${hint}`,
+      );
+    }
     return {
       at: number(event.at, `events[${i}].at`, 0, seconds),
-      pin: integer(event.pin, `events[${i}].pin`, 0, PIN_COUNT - 1),
+      pin,
       level: integer(event.level, `events[${i}].level`, 0, 1) as 0 | 1,
     };
   });
 
-  return { seconds, seed, start, rocks, randomRocks, devices, events };
+  let lastRelease = -1;
+  const presses = list(obj.presses ?? [], 'presses', MAX_PRESSES).map((value, i) => {
+    const press = fields(value, `presses[${i}]`);
+    onlyKeys(press, ['at', 'for'], `presses[${i}]`);
+    const at = number(press.at, `presses[${i}].at`, 0, seconds);
+    const held = number(press.for, `presses[${i}].for`, 0.01, seconds);
+    if (at <= lastRelease)
+      throw new ScenarioError(`presses[${i}] starts before the one before it ends`);
+    lastRelease = at + held;
+    return { at, for: held };
+  });
+  if (presses.length && !devices.includes('button')) {
+    throw new ScenarioError('presses needs the button in devices');
+  }
+
+  const bounce = obj.bounce === undefined ? true : boolean(obj.bounce, 'bounce');
+  if (obj.beam !== undefined && obj.beam !== 'wide' && obj.beam !== 'narrow') {
+    throw new ScenarioError('beam must be "wide" or "narrow"');
+  }
+  const beam = (obj.beam as Scenario['beam'] | undefined) ?? 'wide';
+  const light = curve(obj.light, 'light', seconds);
+  const temperature = curve(obj.temperature, 'temperature', seconds);
+  const battery = curve(obj.battery, 'battery', seconds);
+  const wheelPulses =
+    obj.wheelPulses === undefined ? 20 : integer(obj.wheelPulses, 'wheelPulses', 1, 60);
+
+  return {
+    seconds,
+    seed,
+    start,
+    rocks,
+    randomRocks,
+    devices,
+    events,
+    presses,
+    bounce,
+    beam,
+    light,
+    temperature,
+    battery,
+    wheelPulses,
+  };
+}
+
+function boolean(value: unknown, where: string): boolean {
+  if (typeof value !== 'boolean') throw new ScenarioError(`${where} must be true or false`);
+  return value;
+}
+
+/** A sensor's curve: one number for all the run, or points in time order; the sensor's default when left out */
+function curve(value: unknown, sensor: Sensor, seconds: number): Curve {
+  const { min, max } = SENSOR_RANGES[sensor];
+  if (value === undefined) return [{ at: 0, value: SENSOR_DEFAULTS[sensor] }];
+  if (typeof value === 'number') return [{ at: 0, value: number(value, sensor, min, max) }];
+  const points = list(value, sensor, MAX_POINTS).map((item, i) => {
+    const point = fields(item, `${sensor}[${i}]`);
+    onlyKeys(point, ['at', 'value'], `${sensor}[${i}]`);
+    return {
+      at: number(point.at, `${sensor}[${i}].at`, 0, seconds),
+      value: number(point.value, `${sensor}[${i}].value`, min, max),
+    };
+  });
+  if (!points.length) throw new ScenarioError(`${sensor} has no point`);
+  points.forEach((point, i) => {
+    if (i > 0 && point.at < points[i - 1].at) {
+      throw new ScenarioError(`${sensor}[${i}] comes before the point before it`);
+    }
+  });
+  return points;
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { DEVICE_PINS, DEVICES, parseScenario } from './scenario.js';
+import { DEVICE_PINS, DEVICES, parseScenario, valueAt } from './scenario.js';
 import { WIRES } from './wiring.js';
 
 describe('parseScenario', () => {
@@ -12,6 +12,13 @@ describe('parseScenario', () => {
       randomRocks: null,
       devices: [],
       events: [],
+      presses: [],
+      bounce: true,
+      beam: 'wide',
+      light: [{ at: 0, value: 60 }],
+      temperature: [{ at: 0, value: -20 }],
+      battery: [{ at: 0, value: 8.2 }],
+      wheelPulses: 20,
     });
   });
 
@@ -22,10 +29,32 @@ describe('parseScenario', () => {
       start: { x: 1, z: -2, heading: 90 },
       rocks: [{ x: 0, z: 4, r: 0.8 }],
       randomRocks: { count: 50, within: 40 },
-      devices: ['motors', 'led'],
-      events: [{ at: 2, pin: 12, level: 0 }],
+      devices: ['motors', 'led', 'button', 'lightSensor'],
+      events: [{ at: 2, pin: 11, level: 0 }],
+      presses: [
+        { at: 1, for: 0.5 },
+        { at: 2, for: 0.2 },
+      ],
+      bounce: false,
+      beam: 'narrow' as const,
+      light: [
+        { at: 0, value: 80 },
+        { at: 20, value: 5 },
+      ],
+      temperature: [{ at: 0, value: 21 }],
+      battery: [
+        { at: 0, value: 8.4 },
+        { at: 30, value: 6.4 },
+      ],
+      wheelPulses: 12,
     };
     expect(parseScenario(scenario)).toEqual(scenario);
+  });
+
+  it('takes one number for a sensor that stays the same all run', () => {
+    expect(parseScenario({ seconds: 5, temperature: 30 }).temperature).toEqual([
+      { at: 0, value: 30 },
+    ]);
   });
 
   it.each([
@@ -43,12 +72,49 @@ describe('parseScenario', () => {
       'rocks[0] is on the rover',
     ],
     [{ seconds: 5, randomRocks: { count: 0, within: 10 } }, 'randomRocks.count'],
-    [{ seconds: 5, devices: ['laser'] }, 'devices[0] must be one of motors, led'],
+    [{ seconds: 5, devices: ['laser'] }, 'devices[0] must be one of motors, led, button'],
     [{ seconds: 5, devices: ['led', 'led'] }, 'devices names one twice'],
-    [{ seconds: 5, devices: ['led', 'motors', 'led'] }, 'devices holds more than 2'],
+    [{ seconds: 5, devices: [...DEVICES, 'led'] }, `devices holds more than ${DEVICES.length}`],
     [{ seconds: 5, events: [{ at: 6, pin: 12, level: 0 }] }, 'events[0].at'],
     [{ seconds: 5, events: [{ at: 1, pin: 20, level: 0 }] }, 'events[0].pin'],
     [{ seconds: 5, events: [{ at: 1, pin: 12, level: 2 }] }, 'events[0].level'],
+    [
+      { seconds: 5, devices: ['button'], events: [{ at: 1, pin: 12, level: 0 }] },
+      'pin 12 is driven by the button wired in: press it with presses',
+    ],
+    [
+      { seconds: 5, devices: ['lightSensor'], events: [{ at: 1, pin: 14, level: 0 }] },
+      'pin A0 is driven by the lightSensor',
+    ],
+    [{ seconds: 5, presses: [{ at: 1, for: 0.1 }] }, 'presses needs the button in devices'],
+    [{ seconds: 5, devices: ['button'], presses: [{ at: 1 }] }, 'presses[0].for'],
+    [
+      {
+        seconds: 5,
+        devices: ['button'],
+        presses: [
+          { at: 1, for: 1 },
+          { at: 1.5, for: 1 },
+        ],
+      },
+      'presses[1] starts before the one before it ends',
+    ],
+    [{ seconds: 5, bounce: 'no' }, 'bounce must be true or false'],
+    [{ seconds: 5, beam: 'laser' }, 'beam must be "wide" or "narrow"'],
+    [{ seconds: 5, light: 120 }, 'light must be a number from 0 to 100'],
+    [{ seconds: 5, temperature: [] }, 'temperature has no point'],
+    [{ seconds: 5, battery: [{ at: 0, value: 12 }] }, 'battery[0].value'],
+    [
+      {
+        seconds: 5,
+        light: [
+          { at: 2, value: 1 },
+          { at: 1, value: 2 },
+        ],
+      },
+      'light[1] comes before the point before it',
+    ],
+    [{ seconds: 5, wheelPulses: 0 }, 'wheelPulses must be a number from 1 to 60'],
   ])('refuses %j', (input, message) => {
     expect(() => parseScenario(input)).toThrow(message);
   });
@@ -63,5 +129,26 @@ describe('DEVICE_PINS', () => {
     expect(new Set(DEVICE_PINS.motors.map((pin) => WIRES[pin].part))).toEqual(
       new Set(['motorLeft', 'motorRight']),
     );
+  });
+});
+
+describe('valueAt', () => {
+  const curve = [
+    { at: 1, value: 10 },
+    { at: 3, value: 30 },
+    { at: 3, value: 0 },
+    { at: 5, value: 20 },
+  ];
+
+  it('holds the first value before it and the last after, with straight lines between', () => {
+    expect(valueAt(curve, 0)).toBe(10);
+    expect(valueAt(curve, 2)).toBe(20);
+    expect(valueAt(curve, 4)).toBe(10);
+    expect(valueAt(curve, 9)).toBe(20);
+  });
+
+  it('jumps where two points share a moment', () => {
+    expect(valueAt(curve, 3)).toBe(30);
+    expect(valueAt(curve, 3.001)).toBeCloseTo(0.01, 5);
   });
 });
