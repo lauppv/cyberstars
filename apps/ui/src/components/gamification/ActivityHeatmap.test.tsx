@@ -4,7 +4,7 @@ import { ActivityHeatmap } from './ActivityHeatmap';
 import { localDateStr } from './heatmap-utils';
 
 // The step a day's cell is painted with, from the first to the brightest
-const STEPS = ['#483b24', '#6e5a39', '#957c53', '#bfa375', '#e6cda5'];
+const STEPS = ['#2e404b', '#4b616f', '#6a8496', '#91acbe', '#c0d4e3'];
 
 function daysAgo(n: number): string {
   const d = new Date();
