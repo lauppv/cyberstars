@@ -67,6 +67,30 @@ describe('TerminalPanel prompt', () => {
     expect(input).toHaveFocus();
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
+
+  it('keeps text selected with the mouse, so it can be copied', () => {
+    render(panel(false, [...ran, { type: 'output', text: 'notes.txt' }]));
+    const output = screen.getByText('notes.txt');
+    const input = screen.getByRole('textbox');
+    input.blur();
+
+    window.getSelection()!.selectAllChildren(output);
+    fireEvent.click(output);
+
+    expect(input).not.toHaveFocus();
+    expect(window.getSelection()!.toString()).toBe('notes.txt');
+  });
+
+  it('puts a plain click on the prompt', () => {
+    render(panel(false, [...ran, { type: 'output', text: 'notes.txt' }]));
+    const input = screen.getByRole('textbox');
+    input.blur();
+
+    window.getSelection()!.removeAllRanges();
+    fireEvent.click(screen.getByText('notes.txt'));
+
+    expect(input).toHaveFocus();
+  });
 });
 
 describe('TerminalPanel file panel', () => {

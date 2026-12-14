@@ -265,7 +265,11 @@ export function TerminalPanel({
           ref={scrollRef}
           // Beside the files the terminal keeps room for its prompt
           className={`flex-1 ${filePanel?.files ? 'min-h-[6rem]' : 'min-h-0'} overflow-y-auto p-4 font-mono text-[13px] leading-[1.6] bg-[rgba(13,17,23,0.3)]`}
-          onClick={() => inputRef.current?.focus()}
+          // A click that ends a mouse selection keeps it, so Ctrl+C can copy it
+          onClick={() => {
+            if (window.getSelection()?.toString()) return;
+            inputRef.current?.focus();
+          }}
         >
           {lines.map((line, i) => (
             <div key={i} className={lineClass(line.type)}>
