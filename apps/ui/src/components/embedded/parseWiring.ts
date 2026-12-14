@@ -38,7 +38,7 @@ const ARROW_OF: Record<WireDirection, string> = { out: '->', in: '<-', both: '<-
 const WIRES_MAX = 8;
 
 // A pin as a sketch may write it, or why it isn't one
-function readPin(written: string): number | string {
+export function readPin(written: string): number | string {
   const analog = /^A(\d)$/.exec(written);
   if (analog) {
     const pin = 14 + Number(analog[1]);
