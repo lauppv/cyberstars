@@ -91,4 +91,13 @@ describe('the analog sensors', () => {
     expect(simulation.board.level(PIN.TEMPERATURE)).toBe(0);
     expect(simulation.analog.volts).toEqual({ light: 3, temperature: 0.3 });
   });
+
+  it('changes the digital level only when the voltage itself crosses the middle, not with its noise', () => {
+    const report = simulate(
+      sketch('analog'),
+      parseScenario({ seconds: 1, devices: ['lightSensor'], light: 50 }),
+    );
+    expect(report.pins.find((p) => p.pin === PIN.LIGHT)).toBeUndefined();
+    expect(report.pinsTruncated).toBe(false);
+  });
 });

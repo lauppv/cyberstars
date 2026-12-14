@@ -56,8 +56,9 @@ export class AnalogSensors {
       const pin = SENSOR_PINS[sensor];
       const noisy = Math.max(0, Math.min(AREF, v + (this.random() * 2 - 1) * NOISE));
       this.board.adc.channelValues[pin - PIN.LIGHT] = noisy;
-      // Read as a digital pin, it is high above half the supply
-      this.board.drive(pin, noisy > AREF / 2 ? 1 : 0);
+      // Read as a digital pin, it is high above half the supply; the voltage
+      // without its noise decides, or one held near the middle would flip every step
+      this.board.drive(pin, v > AREF / 2 ? 1 : 0);
     }
   }
 }
