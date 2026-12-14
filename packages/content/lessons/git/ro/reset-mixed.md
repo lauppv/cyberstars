@@ -14,29 +14,46 @@ git reset HEAD~2
 Asta ia înapoi cele mai noi două commit-uri. `main` se mută înapoi cu două commit-uri,
 iar tot ce au schimbat ele te așteaptă în folder.
 
+Încearcă în locul de joacă. Repo-ul lui de exerciții se termină cu două commit-uri
+numite "wip" și "more wip", care au schimbat `colours.css` și `home.html`.
+`git reset HEAD~2` răspunde cu ce a lăsat în fișierele tale:
+
+```playground
+wip
+```
+
+```text
+Unstaged changes after reset:
+M	colours.css
+M	home.html
+```
+
+`M` vine de la „modified” (modificat). `git status` le arată acum pe amândouă la
+"Changes not staged for commit".
+
 ```places
 {
   "steps": [
     {
-      "caption": "Două commit-uri încâlcite peste cele ale echipei.",
+      "caption": "Două commit-uri încâlcite deasupra.",
       "folder": [],
       "staged": [],
       "history": [
         "more wip",
         "wip",
-        "Add a footer"
+        "Add a lesson about loops"
       ]
     },
     {
       "caption": "Schimbările lor sunt înapoi în folder, nimic în staging. Alegi din nou ce intră.",
       "command": "git reset HEAD~2",
       "folder": [
-        "index.html",
-        "style.css"
+        "colours.css",
+        "home.html"
       ],
       "staged": [],
       "history": [
-        "Add a footer"
+        "Add a lesson about loops"
       ]
     }
   ]

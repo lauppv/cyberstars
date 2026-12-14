@@ -8,20 +8,30 @@ să pui un tag în alt loc, îl ștergi și îl faci din nou, pe commit-ul pe ca
 commit-ul (sau un branch, pentru cel mai nou commit al lui) imediat după numele
 tag-ului:
 
+Încearcă în locul de joacă. În repo-ul lui de exerciții, `v0.2` stă pe cel mai nou
+commit al lui `main`, `Add a lesson about lists`, iar locul lui e pe
+`Set the version to 0.2.0` al lui `release-0.2`:
+
+```playground
+wrong-tag
+```
+
 ```bash
-git tag -d v2.1
-git tag -a v2.1 release-2.1 -m "Release 2.1"
+git tag -d v0.2
+git tag -a v0.2 release-0.2 -m "Release 0.2"
 ```
 
 Ține minte: `git push` trimite branch-uri, niciodată tag-uri. Dă push unui tag după
 nume, sau tuturor tag-urilor tale cu `--tags`:
 
 ```bash
-git push origin v2.1
+git push origin v0.2
 git push --tags
 ```
 
-`git log --oneline -1 v2.1` arată pe ce commit stă un tag.
+`git log --oneline -1 v0.2` arată pe ce commit stă un tag. În locul de joacă spune
+`74c1652 Add a lesson about lists` înainte de reparație și
+`6c843ab Set the version to 0.2.0` după ea.
 
 Odată ce un tag e pe server, nu-l mai muta: colegii tăi l-au putut aduce deja, iar Git
 nu actualizează un tag pe care îl au. Fă în schimb o versiune nouă, `v2.1.1`. Un tag

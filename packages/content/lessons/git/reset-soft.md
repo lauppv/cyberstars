@@ -24,6 +24,25 @@ After it, two things are true:
 - every change from that commit is in the staging area. In the panel you see its files
   under Staged.
 
+Try it in the playground. In its practice repository, your last commit, "Add the
+contact page and green colours", does two things at once. Take it back with
+`git reset --soft HEAD~1`, then run `git status`:
+
+```playground
+two-in-one
+```
+
+```text
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   colours.css
+	new file:   contact.html
+```
+
+Both changes wait in the box, and `git log --oneline -1` shows
+`017afad Add a lesson about loops` on top again.
+
 ```guess
 {
   "command": "git reset --soft HEAD~1",

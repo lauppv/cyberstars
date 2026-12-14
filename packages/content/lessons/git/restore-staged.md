@@ -12,6 +12,27 @@ git restore --staged todo.txt
 The file leaves the staging area, and that's all. Its changes stay in your folder,
 exactly as they were: nothing is lost. A new file goes back to being untracked.
 
+Try it in the playground. In its practice repository, `git add .` staged a new colour
+in `colours.css` and someone's `todo.txt`. Take `todo.txt` out, then run `git status`:
+
+```playground
+todo-staged
+```
+
+```text
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   colours.css
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	todo.txt
+```
+
+`colours.css` is still staged, and `todo.txt` is back under "Untracked files", with its
+text unchanged.
+
 ```places
 {
   "steps": [
@@ -19,24 +40,24 @@ exactly as they were: nothing is lost. A new file goes back to being untracked.
       "caption": "git add . staged both files.",
       "folder": [],
       "staged": [
-        "index.html",
-        "notes.txt"
+        "colours.css",
+        "todo.txt"
       ],
       "history": [
-        "Add a footer"
+        "Add a lesson about loops"
       ]
     },
     {
-      "caption": "notes.txt leaves the staging area and is back in the folder only. index.html stays staged.",
-      "command": "git restore --staged notes.txt",
+      "caption": "todo.txt leaves the staging area and is back in the folder only. colours.css stays staged.",
+      "command": "git restore --staged todo.txt",
       "folder": [
-        "notes.txt"
+        "todo.txt"
       ],
       "staged": [
-        "index.html"
+        "colours.css"
       ],
       "history": [
-        "Add a footer"
+        "Add a lesson about loops"
       ]
     }
   ]

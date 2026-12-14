@@ -26,6 +26,14 @@ git tag -a v2.3 -m "Faster search"
 `git tag` fără niciun nume arată toate tag-urile. `git show v2.3` deschide unul: întâi
 mesajul tag-ului, apoi commit-ul pe care stă.
 
+Încearcă-le în locul de joacă, pe repo-ul de exerciții. Pune un tag adnotat pe cel mai
+nou commit al lui, arată tag-urile și deschide-l cu `git show`: primele rânduri spun
+`tag v2.3` și `Tagger: You <you@example.com>`, apoi vine mesajul tău.
+
+```playground
+history
+```
+
 ---
 
 ## Misiune: Versiunea 1.0

@@ -16,8 +16,26 @@ ghilimele când are spații:
 git config --global alias.last "log -1 --stat"
 ```
 
-Acum `git last` arată cel mai nou commit al tău, cu fișierele lui. Cu `--global`, un
-alias merge în fiecare repository. Iată câteva pe care le folosesc mulți:
+Acum `git last` arată cel mai nou commit al tău, cu fișierele lui. Încearcă-le pe
+amândouă în locul de joacă; în repo-ul lui de exerciții, cel mai nou commit e al lui
+Oliver:
+
+```playground
+practice
+```
+
+```text
+commit 017afad00a318ce8e2b54bf933d391fbc3753202
+Author: Oliver Bennett <oliver@example.com>
+Date:   Thu Feb 5 15:45:00 2026 +0000
+
+    Add a lesson about loops
+
+ lessons/loops.md | 3 +++
+ 1 file changed, 3 insertions(+)
+```
+
+Cu `--global`, un alias merge în fiecare repository. Iată câteva pe care le folosesc mulți:
 
 | Alias         | Rulează                |
 | ------------- | ---------------------- |

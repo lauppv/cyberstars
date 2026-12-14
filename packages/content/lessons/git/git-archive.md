@@ -7,26 +7,45 @@ To let people download a version, you pack it into one file. Packing the folder 
 would take what is in it right now: your changes not committed, files Git ignores, and
 `.git` itself. **git archive** packs a commit instead, exactly as it was committed:
 
+Try it in the playground. Its practice repository has the tag `v0.1`, on its third
+commit:
+
+```playground
+tagged
+```
+
 ```bash
-git archive --format=tar.gz --prefix=cyberstars-2.0/ -o ~/cyberstars-2.0.tar.gz v2.0
+git archive --format=tar.gz --prefix=practice-0.1/ -o ~/practice-0.1.tar.gz v0.1
 ```
 
 It is a long command, so here it is piece by piece:
 
-| Part                         | Means                                        |
-| ---------------------------- | -------------------------------------------- |
-| `--format=tar.gz`            | a gzipped tar file (`zip` works too)         |
-| `--prefix=cyberstars-2.0/`   | every file inside that folder, ending in `/` |
-| `-o ~/cyberstars-2.0.tar.gz` | where to write it                            |
-| `v2.0`                       | which commit: a tag, a branch or an id       |
+| Part                       | Means                                        |
+| -------------------------- | -------------------------------------------- |
+| `--format=tar.gz`          | a gzipped tar file (`zip` works too)         |
+| `--prefix=practice-0.1/`   | every file inside that folder, ending in `/` |
+| `-o ~/practice-0.1.tar.gz` | where to write it                            |
+| `v0.1`                     | which commit: a tag, a branch or an id       |
 
 A `.tar.gz` file is many files packed together (tar) and then made smaller (gzip), like
 a zip file. To unpack it, use `tar` with `-x` (extract), `-z` (gzip), `-f` (the file),
 and `-C` for the folder to unpack into, which must exist:
 
 ```bash
-mkdir ~/check
-tar -xzf ~/cyberstars-2.0.tar.gz -C ~/check
+mkdir ~/unpacked
+tar -xzf ~/practice-0.1.tar.gz -C ~/unpacked
+```
+
+`ls -a ~/unpacked/practice-0.1` then shows only what the tag's commit holds, and no
+`.git`:
+
+```text
+.
+..
+README.md
+colours.css
+home.html
+scores.txt
 ```
 
 ---

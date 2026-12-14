@@ -16,48 +16,49 @@ Așa că o schimbare trece prin trei locuri:
 2. **zona de staging**, cutia. Pui o schimbare acolo cu **git add**;
 3. **istoricul**. Cutia ajunge acolo cu `git commit`, în lecția următoare.
 
-Uită-te cum se mută cele două fișiere:
+Uită-te cum se mută două fișiere, într-un repo de exerciții unde pagina de contact e
+gata, iar culorile noi nu:
 
 ```places
 {
   "steps": [
     {
-      "caption": "Ai scris about.html și ai schimbat style.css. Ambele schimbări sunt doar în folderul tău de lucru.",
+      "caption": "În repo-ul de exerciții, contact.html e o pagină nouă, iar colours.css are culori noi. Ambele schimbări sunt doar în folderul de lucru.",
       "folder": [
-        "about.html",
-        "style.css"
+        "colours.css",
+        "contact.html"
       ],
       "staged": [],
       "history": [
-        "Add a footer",
-        "Make the title bigger"
+        "Say hello on the home page",
+        "Add the scores"
       ]
     },
     {
-      "caption": "git add pune about.html în zona de staging. style.css rămâne unde era.",
-      "command": "git add about.html",
+      "caption": "git add pune contact.html în zona de staging. colours.css rămâne unde era.",
+      "command": "git add contact.html",
       "folder": [
-        "style.css"
+        "colours.css"
       ],
       "staged": [
-        "about.html"
+        "contact.html"
       ],
       "history": [
-        "Add a footer",
-        "Make the title bigger"
+        "Say hello on the home page",
+        "Add the scores"
       ]
     },
     {
       "caption": "Următorul commit ia doar ce e în zona de staging.",
-      "command": "git commit -m \"Add the about page\"",
+      "command": "git commit -m \"Add the contact page\"",
       "folder": [
-        "style.css"
+        "colours.css"
       ],
       "staged": [],
       "history": [
-        "Add the about page",
-        "Add a footer",
-        "Make the title bigger"
+        "Add the contact page",
+        "Say hello on the home page",
+        "Add the scores"
       ]
     }
   ]
@@ -74,9 +75,34 @@ Mai există și `git add .`, unde punctul înseamnă „folderul ăsta”. Ia to
 din folderul în care ești și din toate folderele din el. E rapid, dar ia tot, chiar și
 ce nu voiai să pui în commit. Când nu ești sigur, numește fișierele unul câte unul.
 
-După `git add`, `git status` arată fișierul sub un titlu nou, "Changes to be committed":
-fișierul e **în staging**, e în cutie. În panou trece de la Modificate la În staging. Un
-fișier nou apare acolo cu un `A`, de la „added” (adăugat).
+Încearcă în locul de joacă, pe același repo de exerciții: pune `contact.html` în cutie,
+doar pe el, apoi întreabă-l pe `git status`:
+
+```playground
+two-changes
+```
+
+```bash
+git add contact.html
+git status
+```
+
+```text
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	new file:   contact.html
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   colours.css
+```
+
+`git status` arată `contact.html` sub un titlu nou, "Changes to be committed": fișierul
+e **în staging**, e în cutie. `colours.css` rămâne la "Changes not staged". În panoul
+locului de joacă, `contact.html` a trecut de la Modificate la În staging. Un fișier nou
+apare acolo cu un `A`, de la „added” (adăugat).
 
 Un lucru îi surprinde pe toți la început. Dacă schimbi din nou un fișier după
 `git add`, schimbarea nouă nu e în cutie. Git a pus fișierul în cutie așa cum era în

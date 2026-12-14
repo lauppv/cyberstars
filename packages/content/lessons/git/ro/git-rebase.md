@@ -9,8 +9,18 @@ branch-ului pe care îl numești. „Rebase” înseamnă a da ceva o bază nou�
 pornire nou.
 
 ```bash
-git switch search
+git switch lists
 git rebase main
+```
+
+Încearcă în locul de joacă. În repo-ul lui de exerciții ești pe `lists`, care a pornit
+înaintea celor mai noi commit-uri ale Sofiei și ale lui Diego de pe `main`.
+`git rebase main` răspunde `Successfully rebased and updated refs/heads/lists.`, iar
+`git log --oneline --graph --all -4` desenează apoi o singură linie dreaptă, cu lecția ta
+deasupra:
+
+```playground
+behind-branch
 ```
 
 ```guess

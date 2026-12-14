@@ -5,13 +5,23 @@ Lukas: Deloc, sunt eu, am făcut push acum un minut la o schimbare în README. D
 
 Iată ce s-a întâmplat. `main`-ul serverului s-a mutat de când ai dat ultima oară pull:
 are un commit pe care tu nu-l ai. Dacă push-ul tău ar trece, `main`-ul serverului ar sări
-la commit-ul tău, iar commit-ul lui Lukas s-ar pierde. Așa că Git refuză:
+la commit-ul tău, iar commit-ul lui Lukas s-ar pierde. Așa că Git refuză. Încearcă în
+locul de joacă: în repo-ul lui de exerciții ai făcut commit la o pagină de contact, iar
+Lukas a făcut push la o schimbare în README după ce ai clonat. Rulează `git push`:
+
+```playground
+rejected
+```
 
 ```text
+To /home/student/server/practice.git
  ! [rejected]        main -> main (fetch first)
-error: failed to push some refs
+error: failed to push some refs to '/home/student/server/practice.git'
 hint: Updates were rejected because the remote contains work that you do
-hint: not have locally.
+hint: not have locally. This is usually caused by another repository pushing
+hint: to the same ref. You may want to first integrate the remote changes
+hint: (e.g., 'git pull ...') before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 ```
 
 „Rejected” înseamnă refuzat, iar „refs” e cuvântul lui Git pentru numele de branch-uri
@@ -26,6 +36,9 @@ tău are ambele commit-uri, iar push-ul trece.
 git pull
 git push
 ```
+
+În locul de joacă, `git pull` răspunde `Merge made by the 'ort' strategy.`, iar al doilea
+`git push` trece.
 
 ```guess
 {

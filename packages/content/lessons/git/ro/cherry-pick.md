@@ -7,7 +7,7 @@ singură cireașă din pom, în loc să rupi toată creanga. **git cherry-pick**
 singur commit pe branch-ul pe care ești:
 
 ```bash
-git cherry-pick a1b2c3d
+git cherry-pick a964b71
 ```
 
 Git ia schimbarea pe care a făcut-o commit-ul acela și face cu ea un commit nou, cu
@@ -18,8 +18,24 @@ Ca să găsești id-ul commit-ului, arată commit-urile celuilalt branch: `git l
 numele unui branch.
 
 ```bash
-git log --oneline experiments
+git log --oneline tests
 ```
+
+Încearcă în locul de joacă. În repo-ul lui de exerciții, branch-ul `tests` al lui Diego
+ține două teste de culori și un singur commit adevărat:
+
+```playground
+tests-branch
+```
+
+```text
+eb8b3e9 Try a blue heading
+a964b71 Add kim to the scores
+3f2dd18 Try a red heading
+```
+
+Pe `main`, `git cherry-pick a964b71` răspunde cu copia, id-ul ei nou și Diego ca autor,
+iar `git log --oneline -2` arată `Add kim to the scores` deasupra lui `main`.
 
 ```guess
 {

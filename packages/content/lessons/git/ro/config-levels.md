@@ -27,8 +27,27 @@ Ca să vezi fiecare setare și fișierul din care vine:
 git config --list --show-origin
 ```
 
+Încearcă în locul de joacă, în repo-ul lui de exerciții. Iată primele rânduri, câte unul
+din fiecare nivel:
+
+```playground
+practice
+```
+
+```text
+file:/etc/gitconfig	safe.directory=*
+file:/etc/gitconfig	init.defaultbranch=main
+file:/etc/gitconfig	core.editor=true
+file:/home/student/.gitconfig	user.name=You
+file:/home/student/.gitconfig	user.email=you@example.com
+file:/home/student/.gitconfig	pull.rebase=false
+file:.git/config	core.repositoryformatversion=0
+```
+
 Iar ca să citești una: `git config user.email` o dă pe cea care câștigă aici, iar
-`git config --global user.email` pe cea globală.
+`git config --global user.email` pe cea globală. În locul de joacă, după
+`git config --local user.email work@example.com`, prima spune `work@example.com`, iar a
+doua tot `you@example.com`.
 
 ---
 

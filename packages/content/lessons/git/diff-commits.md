@@ -3,7 +3,11 @@ Lukas: And which files will the next deploy change? Only the names, so I know wh
 ```
 
 `git diff` can also compare two commits. It shows what changed on the way from the
-first one to the second:
+first one to the second. Try it in the playground, on the practice repository:
+
+```playground
+history
+```
 
 ```bash
 git diff HEAD~3 HEAD
@@ -22,17 +26,16 @@ git diff --stat HEAD~2 HEAD
 ```
 
 ```text
- README.md  | 2 ++
- index.html | 2 +-
- style.css  | 4 ++++
- 3 files changed, 7 insertions(+), 1 deletion(-)
+ README.md | 2 +-
+ home.html | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 ```
 
 The number after each file is how many of its lines changed, and the `+` and `-` signs
-show how many of them were added and removed: `index.html | 2 +-` is one line added
-and one removed. The last line adds it all up.
+show how many of them were added and removed: `home.html | 2 +-` is one line added
+and one removed. Each of those two commits changed one line. The last line adds it all up.
 
-Add a path to compare only some files: `git diff HEAD~3 HEAD -- style.css`.
+Add a path to compare only some files: `git diff HEAD~3 HEAD -- README.md`.
 
 ---
 

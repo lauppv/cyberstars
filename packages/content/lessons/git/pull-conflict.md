@@ -13,18 +13,24 @@ changed the same lines. You solve it exactly like a conflict between branches:
 4. `git push`, so the server gets the fixed version too.
 
 In the markers, `HEAD` is your side. The other side is the server's, named by the long
-id of the commit Git fetched:
+id of the commit Git fetched. Try it in the playground: in its practice repository you added lee
+as third in `scores.txt`, and Diego pushed kim as third on the same line. Run
+`git pull`, then `cat scores.txt`:
+
+```playground
+same-line
+```
 
 ```text
 <<<<<<< HEAD
-4. alan 870
+3. lee 150
 =======
-4. margaret 905
->>>>>>> 2dfbe19730005ba5797a9fdf1469a5a1d3b75009
+3. kim 200
+>>>>>>> 66ed1fddb76240b31e7d96b630ce38bc7ec2b594
 ```
 
-Here neither side is right on its own: the answer needs both lines, in a new order and
-with new numbers. That's normal. You solve a conflict by thinking about what the file
+Here neither side is right on its own: kim has more points, so the file should end
+with `3. kim 200` and then `4. lee 150`, both lines with a new order and new numbers. That's normal. You solve a conflict by thinking about what the file
 should say, not only by picking a side.
 
 ---

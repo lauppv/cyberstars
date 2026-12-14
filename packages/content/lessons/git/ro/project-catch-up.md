@@ -22,7 +22,7 @@ git rebase origin/main
 {
   "steps": [
     {
-      "caption": "Cele două commit-uri ale tale pornesc din planul Mayei. Commit-ul Camillei e nou pe server.",
+      "caption": "Cele două commit-uri ale tale pornesc din Add a lesson about loops. Commit-ul Sofiei e nou pe server.",
       "command": "git fetch",
       "commits": [
         {
@@ -30,39 +30,39 @@ git rebase origin/main
           "parents": [
             "c1"
           ],
-          "subject": "Make the footer smaller"
+          "subject": "Fix the heading colour"
         },
         {
           "id": "s2",
           "parents": [
             "s1"
           ],
-          "subject": "Show the streak on the home page"
+          "subject": "Add an example list"
         },
         {
           "id": "s1",
           "parents": [
             "c1"
           ],
-          "subject": "Add the streak counter"
+          "subject": "Add a lesson about lists"
         },
         {
           "id": "c1",
           "parents": [],
-          "subject": "Plan the streak counter"
+          "subject": "Add a lesson about loops"
         }
       ],
       "branches": {
         "main": "c1",
-        "streak": "s2"
+        "lists": "s2"
       },
-      "head": "streak",
+      "head": "lists",
       "remotes": {
         "origin/main": "c3"
       }
     },
     {
-      "caption": "Commit-urile tale sunt făcute din nou peste al Camillei. O singură linie dreaptă.",
+      "caption": "Commit-urile tale sunt făcute din nou peste al Sofiei. O singură linie dreaptă.",
       "command": "git rebase origin/main",
       "commits": [
         {
@@ -70,33 +70,33 @@ git rebase origin/main
           "parents": [
             "s3"
           ],
-          "subject": "Show the streak on the home page"
+          "subject": "Add an example list"
         },
         {
           "id": "s3",
           "parents": [
             "c3"
           ],
-          "subject": "Add the streak counter"
+          "subject": "Add a lesson about lists"
         },
         {
           "id": "c3",
           "parents": [
             "c1"
           ],
-          "subject": "Make the footer smaller"
+          "subject": "Fix the heading colour"
         },
         {
           "id": "c1",
           "parents": [],
-          "subject": "Plan the streak counter"
+          "subject": "Add a lesson about loops"
         }
       ],
       "branches": {
         "main": "c1",
-        "streak": "s4"
+        "lists": "s4"
       },
-      "head": "streak",
+      "head": "lists",
       "remotes": {
         "origin/main": "c3"
       }
@@ -104,6 +104,21 @@ git rebase origin/main
   ]
 }
 ```
+
+Încearcă în locul de joacă. În repo-ul lui de exerciții, branch-ul tău `lists` are două
+commit-uri, iar Sofia a făcut între timp push la o reparație pe `main`:
+
+```playground
+behind-lists
+```
+
+```text
+From /home/student/server/practice
+   017afad..21320f5  main       -> origin/main
+```
+
+Asta e `git fetch`. Apoi `git rebase origin/main` răspunde
+`Successfully rebased and updated refs/heads/lists.`
 
 Branch-ul tău nu e încă pe server, așa că rebase-ul e sigur: nimeni altcineva nu are
 commit-urile astea.

@@ -8,23 +8,32 @@ script can tell, **git bisect run** does the answering for you. It runs the scri
 each commit and reads its exit code, the number a program gives back when it ends: 0
 means good, 1 means bad.
 
+Try it in the playground. It holds the practice repository of the last lesson, whose
+heading lost its colour, and a script in the home folder, `~/colour-check.sh`, with one
+line: `grep -q "color:" colours.css`. `grep -q` prints nothing and only gives back 0
+when it finds the text, 1 when it doesn't.
+
+```playground
+broken-colour
+```
+
 ```bash
-git bisect start HEAD v1.0
-git bisect run bash ~/check.sh
+git bisect start HEAD v0.1
+git bisect run bash ~/colour-check.sh
 ```
 
 `git bisect start` takes the bad commit and a good one at once. Then `run` goes on by
 itself until it prints the first bad commit:
 
 ```text
-ab6de439308bb204975203231e423d0b9dd33a1b is the first bad commit
+8e50c969097818547d3b628fd1e289bde8e3c6ff is the first bad commit
 ```
 
 End it with `git bisect reset`, as before.
 
 One thing to watch: the script must sit **outside** the repository, or be in every
 commit. Bisect takes you to old commits, and a script added only lately would vanish
-halfway. That's why Lukas put it in your home folder.
+halfway. That's why the playground's script, and Lukas's, sit in your home folder.
 
 ---
 

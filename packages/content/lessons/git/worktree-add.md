@@ -9,11 +9,18 @@ two branches at once, you can give the repository a second folder, a **worktree*
 another branch in it. It's like having a second desk, so you don't have to clear the
 first one.
 
-```bash
-git worktree add ../hotfix main
+Try it in the playground. In its practice repository you are on a branch `lists`, with
+changes not committed yet:
+
+```playground
+busy-branch
 ```
 
-`../hotfix` is a new folder next to `cyberstars` (`..` means "the folder above"), with
+```bash
+git worktree add ../practice-fix main
+```
+
+`../practice-fix` is a new folder next to `practice` (`..` means "the folder above"), with
 `main` in it. Both folders share one repository: a commit made in one is in the other's
 history at once. You `cd` between them, and nothing has to be stashed or committed
 half-done.
@@ -23,8 +30,8 @@ git worktree list
 ```
 
 ```text
-/home/student/cyberstars  6459836 [search]
-/home/student/hotfix      6de386e [main]
+/home/student/practice      4917e06 [lists]
+/home/student/practice-fix  017afad [main]
 ```
 
 Each line is a folder, the commit it is on, and its branch in square brackets.

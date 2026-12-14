@@ -12,6 +12,28 @@ git restore --staged todo.txt
 Fișierul iese din zona de staging, și atât. Schimbările lui rămân în folderul tău,
 exact cum erau: nu se pierde nimic. Un fișier nou redevine neurmărit (untracked).
 
+Încearcă în locul de joacă. În repo-ul lui de exerciții, `git add .` a pus în staging o
+culoare nouă din `colours.css` și un `todo.txt` al cuiva. Scoate-l pe `todo.txt`, apoi
+rulează `git status`:
+
+```playground
+todo-staged
+```
+
+```text
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   colours.css
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	todo.txt
+```
+
+`colours.css` e tot în staging, iar `todo.txt` e din nou la "Untracked files", cu textul
+neschimbat.
+
 ```places
 {
   "steps": [
@@ -19,24 +41,24 @@ exact cum erau: nu se pierde nimic. Un fișier nou redevine neurmărit (untracke
       "caption": "git add . a pus ambele fișiere în staging.",
       "folder": [],
       "staged": [
-        "index.html",
-        "notes.txt"
+        "colours.css",
+        "todo.txt"
       ],
       "history": [
-        "Add a footer"
+        "Add a lesson about loops"
       ]
     },
     {
-      "caption": "notes.txt iese din zona de staging și e din nou doar în folder. index.html rămâne în staging.",
-      "command": "git restore --staged notes.txt",
+      "caption": "todo.txt iese din zona de staging și e din nou doar în folder. colours.css rămâne în staging.",
+      "command": "git restore --staged todo.txt",
       "folder": [
-        "notes.txt"
+        "todo.txt"
       ],
       "staged": [
-        "index.html"
+        "colours.css"
       ],
       "history": [
-        "Add a footer"
+        "Add a lesson about loops"
       ]
     }
   ]

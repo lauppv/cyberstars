@@ -11,7 +11,7 @@ added is removed, and what it removed comes back. Like writing "Correction: ..."
 diary instead of tearing out the page.
 
 ```bash
-git revert 4f1c2d9
+git revert 670c6ab
 ```
 
 The old commit stays in the history, and the new one undoes it. Everyone can see what
@@ -20,6 +20,17 @@ happened and why. Nothing is rewritten.
 Git writes the new commit's message for you: `Revert "..."`, with the old message
 inside the quotes. Normally it would open a text editor so you could change it. This
 terminal has no editor, so add `--no-edit`, which means "keep Git's message as it is".
+
+Try it in the playground. In its practice repository, `670c6ab Fix the heading colour`
+made the heading teal. Undo it with `git revert --no-edit 670c6ab`, then look:
+
+```playground
+history
+```
+
+`git log --oneline -3` now starts with `Revert "Fix the heading colour"`, a new commit
+on top, and `cat colours.css` shows the heading orange again. `670c6ab` is still in the
+history, a few lines down.
 
 ```guess
 {

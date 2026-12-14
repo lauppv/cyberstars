@@ -8,12 +8,20 @@ commit-uri. Care l-a stricat? **git bisect** îl găsește pentru tine, cum ai g
 două, așa că până și 1.000 de commit-uri iau doar vreo 10 pași. „Bisect” înseamnă a
 tăia în două.
 
+Încearcă în locul de joacă. În repo-ul lui de exerciții, titlul și-a pierdut culoarea:
+`colours.css` scrie `colr` unde ar trebui să scrie `color`. Era bine la tag-ul `v0.1`,
+iar de atunci sunt șapte commit-uri:
+
+```playground
+broken-colour
+```
+
 Îl pornești și îi spui un commit stricat (bad) și unul bun (good):
 
 ```bash
 git bisect start
 git bisect bad
-git bisect good v1.0
+git bisect good v0.1
 ```
 
 `git bisect bad` fără id înseamnă „commit-ul pe care sunt acum e stricat”. Apoi Git te
@@ -21,16 +29,20 @@ duce la un commit din mijloc și îți așteaptă răspunsul:
 
 ```text
 Bisecting: 3 revisions left to test after this (roughly 2 steps)
-[32bb3b7...] Say that it is free
+[36b20780cd473ba61a159293ca47d411cb93e037] Add a lesson about lists
 ```
 
 („Revisions” e alt cuvânt pentru commit-uri.) Uită-te la problemă acolo, aici cu
-`grep '<title>' index.html`, și răspunde `git bisect good` sau `git bisect bad`. Git
+`grep color colours.css`, și răspunde `git bisect good` sau `git bisect bad`: când grep
+găsește `color: teal;` commit-ul e bun, iar când nu afișează nimic e stricat. Git
 sare la următorul mijloc, și tot așa, până spune:
 
 ```text
-0624d814e190f99d7edf9a76e60e41feb11fb0a7 is the first bad commit
+8e50c969097818547d3b628fd1e289bde8e3c6ff is the first bad commit
 ```
+
+Aici e `Make the heading bold` al Sofiei, iar Git îl arată sub rândul acela, ca
+`git show --stat`.
 
 Apoi încheie căutarea, care te duce înapoi de unde ai pornit:
 

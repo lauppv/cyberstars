@@ -6,20 +6,28 @@ Lukas: Someone put our server's login, deploy@cyberstars.example, somewhere in t
 looking for? Then search the **changes** themselves, with `-S`. It keeps the commits
 that added or removed the text you give, in any file:
 
+Try it in the playground, on the practice repository:
+
+```playground
+history
+```
+
 ```bash
-git log -S "Learn to code"
+git log -S "Try anything"
 ```
 
 ```text
-commit 33eed72...
-Author: Maya Thompson <maya@example.com>
-Date:   Mon Mar 2 11:15:00 2026 +0000
+commit d118989b1f8b9ead2f7da36aaf49c521b6f1164a
+Author: Camille Laurent <camille@example.com>
+Date:   Thu Feb 5 10:20:00 2026 +0000
 
-    Start the CyberStars site
+    Say hello on the home page
 ```
 
-Here Git found the commit where "Learn to code" first appeared: Maya's very first
-commit.
+Here Git found the commit where "Try anything" first appeared on the home page,
+Camille's. Later she changed that line to "Try anything here, nothing breaks.", but the
+words "Try anything" stayed, so `-S` doesn't list that commit: it looks for changes in
+how many times the text is there. `git log -S "nothing breaks"` finds the later one.
 
 People call `-S` the **pickaxe**, after the tool miners dig with: it digs through every
 change ever made. It answers questions like "when did this line appear?" or "when did

@@ -26,8 +26,27 @@ To see every setting and the file it comes from:
 git config --list --show-origin
 ```
 
+Try it in the playground, in its practice repository. Here are its first lines, one
+from each level:
+
+```playground
+practice
+```
+
+```text
+file:/etc/gitconfig	safe.directory=*
+file:/etc/gitconfig	init.defaultbranch=main
+file:/etc/gitconfig	core.editor=true
+file:/home/student/.gitconfig	user.name=You
+file:/home/student/.gitconfig	user.email=you@example.com
+file:/home/student/.gitconfig	pull.rebase=false
+file:.git/config	core.repositoryformatversion=0
+```
+
 And to read one: `git config user.email` gives the one that wins here, and
-`git config --global user.email` the global one.
+`git config --global user.email` the global one. In the playground, after
+`git config --local user.email work@example.com`, the first says `work@example.com`
+and the second still `you@example.com`.
 
 ---
 

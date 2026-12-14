@@ -13,18 +13,25 @@ ați schimbat aceleași rânduri. Îl rezolvi exact ca pe un conflict între bra
 4. `git push`, ca serverul să primească și el versiunea reparată.
 
 În marcaje, `HEAD` e partea ta. Cealaltă parte e a serverului, numită după id-ul lung al
-commit-ului pe care l-a adus Git:
+commit-ului pe care l-a adus Git. Încearcă în locul de joacă: în repo-ul lui de exerciții
+ai adăugat-o pe lee a treia în `scores.txt`, iar Diego a făcut push cu kim a treia, pe
+același rând. Rulează `git pull`, apoi `cat scores.txt`:
+
+```playground
+same-line
+```
 
 ```text
 <<<<<<< HEAD
-4. alan 870
+3. lee 150
 =======
-4. margaret 905
->>>>>>> 2dfbe19730005ba5797a9fdf1469a5a1d3b75009
+3. kim 200
+>>>>>>> 66ed1fddb76240b31e7d96b630ce38bc7ec2b594
 ```
 
-Aici nicio parte nu e bună singură: răspunsul are nevoie de ambele rânduri, într-o
-ordine nouă și cu numere noi. E normal. Un conflict îl rezolvi gândindu-te ce trebuie să
+Aici nicio parte nu e bună singură: kim are mai multe puncte, așa că fișierul ar trebui
+să se termine cu `3. kim 200` și apoi `4. lee 150`, ambele rânduri într-o ordine nouă și
+cu numere noi. E normal. Un conflict îl rezolvi gândindu-te ce trebuie să
 spună fișierul, nu doar alegând o parte.
 
 ---

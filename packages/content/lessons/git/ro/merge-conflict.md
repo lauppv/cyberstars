@@ -7,9 +7,17 @@ Maya: Am vorbit despre asta: câștigă titlul Camillei. Fă merge și păstreaz
 Și dacă ambele branch-uri au schimbat **aceleași rânduri**? Atunci Git nu poate ști ce
 versiune vrei. Se oprește în mijlocul merge-ului și îți spune:
 
+Încearcă în locul de joacă. În repo-ul lui de exerciții, Camille a schimbat titlul paginii
+principale în "Hello there" pe un branch, `greeting`, iar Diego a schimbat același rând
+în "Welcome!" pe `main`. Pe `main`, rulează `git merge greeting`:
+
+```playground
+two-titles
+```
+
 ```text
-Auto-merging index.html
-CONFLICT (content): Merge conflict in index.html
+Auto-merging home.html
+CONFLICT (content): Merge conflict in home.html
 Automatic merge failed; fix conflicts and then commit the result.
 ```
 
@@ -18,7 +26,8 @@ să decizi tu, pentru că e proiectul tău, nu al lui Git.
 
 ### În fișier
 
-Git scrie ambele versiuni în fișier, între niște rânduri-marcaj:
+Git scrie ambele versiuni în fișier, între niște rânduri-marcaj. `cat home.html` în
+locul de joacă le arată:
 
 ```text
 <<<<<<< HEAD
@@ -43,15 +52,15 @@ Spune-i lui Git că ai rezolvat conflictul punând fișierul în staging, apoi f
 Git are deja pregătit un mesaj pentru commit-ul de merge, iar `--no-edit` îl păstrează:
 
 ```bash
-git add index.html
+git add home.html
 git commit --no-edit
 ```
 
 `git status` arată fiecare fișier încă în conflict la "Unmerged paths", așa că e mereu
 clar ce mai e de făcut.
 
-Când vrei o parte întreagă, există o scurtătură: `git checkout --ours index.html` ia
-versiunea fișierului de pe branch-ul tău, iar `git checkout --theirs index.html` pe cea
+Când vrei o parte întreagă, există o scurtătură: `git checkout --ours home.html` ia
+versiunea fișierului de pe branch-ul tău, iar `git checkout --theirs home.html` pe cea
 de pe celălalt branch.
 
 ---

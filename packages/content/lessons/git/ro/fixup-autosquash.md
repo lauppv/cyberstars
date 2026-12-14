@@ -6,13 +6,22 @@ Oliver: Review la branch-ul tău quiz: titlul paginii spune "Daliy Quiz". Te rog
 în doi pași: întâi faci un commit mic care spune ce commit repară, apoi lași un rebase
 să-l topească în commit-ul acela.
 
-Pasul unu, reparația, marcată cu **--fixup** și commit-ul căruia îi aparține:
+Încearcă în locul de joacă. În repo-ul lui de exerciții, branch-ul tău `lists` are trei
+commit-uri, iar primul a scris titlul lecției "Lsits". Reparația e deja în fișier, încă
+fără commit:
+
+```playground
+old-typo
+```
+
+Pasul unu, reparația, marcată cu **--fixup** și commit-ul căruia îi aparține, aici cu
+două înaintea celui mai nou:
 
 ```bash
 git commit -a --fixup=HEAD~2
 ```
 
-Git scrie mesajul pentru tine: `fixup! Add the quiz page`, ca toată lumea să vadă la ce
+Git scrie mesajul pentru tine: `fixup! Add a lesson about lists`, ca toată lumea să vadă la ce
 folosește.
 
 Pasul doi, un rebase cu **-i** și **--autosquash**:
@@ -24,13 +33,13 @@ git rebase -i --autosquash main
 `main` e locul de unde pornește branch-ul tău: rebase-ul face din nou fiecare commit de
 după el. `-i` înseamnă „interactiv”: de obicei Git îți arată întâi o listă cu acele
 commit-uri, câte unul pe rând, și te lasă s-o schimbi de mână înainte să înceapă. Iată
-cum arată lista:
+cum arată lista în locul de joacă (id-ul commit-ului tău fixup e altul):
 
 ```text
-pick 1a2b3c4 Add the quiz page
-fixup 9f8e7d6 fixup! Add the quiz page
-pick 5d6e7f8 Add the quiz script
-pick 0a1b2c3 Link the quiz
+pick 1831c7b Add a lesson about lists
+fixup 60d9542 fixup! Add a lesson about lists
+pick 66c2a44 Add an example list
+pick 6be8f88 Link the lists lesson
 ```
 
 Fiecare rând e un commit și ce să facă cu el: `pick` înseamnă „păstrează-l”, iar `fixup`
@@ -44,7 +53,7 @@ deja bună.
 {
   "steps": [
     {
-      "caption": "Un commit fixup deasupra, care țintește Add the quiz page.",
+      "caption": "Un commit fixup deasupra, care țintește Add a lesson about lists.",
       "command": "git commit -a --fixup=HEAD~2",
       "commits": [
         {
@@ -52,47 +61,47 @@ deja bună.
           "parents": [
             "q3"
           ],
-          "subject": "fixup! Add the quiz page"
+          "subject": "fixup! Add a lesson about lists"
         },
         {
           "id": "q3",
           "parents": [
             "q2"
           ],
-          "subject": "Link the quiz"
+          "subject": "Link the lists lesson"
         },
         {
           "id": "q2",
           "parents": [
             "q1"
           ],
-          "subject": "Add the quiz script"
+          "subject": "Add an example list"
         },
         {
           "id": "q1",
           "parents": [
             "c1"
           ],
-          "subject": "Add the quiz page"
+          "subject": "Add a lesson about lists"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Add a lesson about loops"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Say hello on the home page"
         }
       ],
       "branches": {
-        "quiz": "f1",
+        "lists": "f1",
         "main": "c1"
       },
-      "head": "quiz"
+      "head": "lists"
     },
     {
       "caption": "Din nou trei commit-uri, cu fix-ul în primul. Toate trei au id-uri noi.",
@@ -103,44 +112,48 @@ deja bună.
           "parents": [
             "q5"
           ],
-          "subject": "Link the quiz"
+          "subject": "Link the lists lesson"
         },
         {
           "id": "q5",
           "parents": [
             "q4"
           ],
-          "subject": "Add the quiz script"
+          "subject": "Add an example list"
         },
         {
           "id": "q4",
           "parents": [
             "c1"
           ],
-          "subject": "Add the quiz page"
+          "subject": "Add a lesson about lists"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Add a lesson about loops"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Say hello on the home page"
         }
       ],
       "branches": {
-        "quiz": "q6",
+        "lists": "q6",
         "main": "c1"
       },
-      "head": "quiz"
+      "head": "lists"
     }
   ]
 }
 ```
+
+Rebase-ul răspunde `Successfully rebased and updated refs/heads/lists.`, iar
+`git log --oneline -4` arată din nou trei commit-uri deasupra lui `main`, cu titlul
+reparat în primul.
 
 Rescrie istoricul, așa că folosește-l doar pe commit-uri pe care nu le mai are nimeni,
 sau cu `--force-with-lease` pe un branch care e numai al tău.

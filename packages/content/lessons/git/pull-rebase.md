@@ -15,33 +15,33 @@ behind them.
 {
   "steps": [
     {
-      "caption": "Your commit and Oliver's both start from Add a footer.",
+      "caption": "Your commit and Lukas's both start from Add a lesson about loops.",
       "commits": [
         {
           "id": "c3",
           "parents": [
             "c1"
           ],
-          "subject": "Add margaret to the leaderboard"
+          "subject": "Say who to ask for help"
         },
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Add the about page"
+          "subject": "Add the contact page"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Add a lesson about loops"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Say hello on the home page"
         }
       ],
       "branches": {
@@ -53,7 +53,7 @@ behind them.
       }
     },
     {
-      "caption": "Your commit is made again on top of Oliver's. The history is one straight line.",
+      "caption": "Your commit is made again on top of Lukas's. The history is one straight line.",
       "command": "git pull --rebase",
       "commits": [
         {
@@ -61,26 +61,26 @@ behind them.
           "parents": [
             "c3"
           ],
-          "subject": "Add the about page"
+          "subject": "Add the contact page"
         },
         {
           "id": "c3",
           "parents": [
             "c1"
           ],
-          "subject": "Add margaret to the leaderboard"
+          "subject": "Say who to ask for help"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Add a lesson about loops"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Say hello on the home page"
         }
       ],
       "branches": {
@@ -94,6 +94,24 @@ behind them.
   ]
 }
 ```
+
+Try it in the playground. In its practice repository, as in the last lesson, you
+committed a contact page and Lukas pushed a README change. This time run
+`git pull --rebase`:
+
+```playground
+diverged
+```
+
+```text
+From /home/student/server/practice
+   017afad..8b6cc2b  main       -> origin/main
+Rebasing (1/1)
+Successfully rebased and updated refs/heads/main.
+```
+
+`git log --oneline -3` then shows Lukas's `8b6cc2b Say who to ask for help` with your
+`Add the contact page` right on top, and no merge commit.
 
 Your commit gets a new id, because its parent changed (remember: the id is calculated
 from everything in the commit, the parent too). But it holds the same change and the

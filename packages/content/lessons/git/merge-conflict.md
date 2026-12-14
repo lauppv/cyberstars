@@ -7,9 +7,17 @@ Maya: We talked about it: Camille's title wins. Merge it, and keep CyberStars Ac
 What if both branches changed the **same lines**? Then Git can't know which version you
 want. It stops in the middle of the merge and tells you:
 
+Try it in the playground. In its practice repository, Camille changed the home page's
+title to "Hello there" on a branch, `greeting`, and Diego changed the same line to
+"Welcome!" on `main`. On `main`, run `git merge greeting`:
+
+```playground
+two-titles
+```
+
 ```text
-Auto-merging index.html
-CONFLICT (content): Merge conflict in index.html
+Auto-merging home.html
+CONFLICT (content): Merge conflict in home.html
 Automatic merge failed; fix conflicts and then commit the result.
 ```
 
@@ -18,7 +26,8 @@ decide, because it is your project, not Git's.
 
 ### Inside the file
 
-Git writes both versions into the file, between marker lines:
+Git writes both versions into the file, between marker lines. `cat home.html` in the
+playground shows them:
 
 ```text
 <<<<<<< HEAD
@@ -43,15 +52,15 @@ Tell Git the conflict is solved by staging the file, then commit. Git already ha
 message ready for the merge commit, and `--no-edit` keeps it:
 
 ```bash
-git add index.html
+git add home.html
 git commit --no-edit
 ```
 
 `git status` lists every file still in conflict under "Unmerged paths", so it's always
 clear what is left to do.
 
-When you want one side whole, there is a shortcut: `git checkout --ours index.html`
-takes your branch's version of the file, and `git checkout --theirs index.html` the
+When you want one side whole, there is a shortcut: `git checkout --ours home.html`
+takes your branch's version of the file, and `git checkout --theirs home.html` the
 other branch's.
 
 ---

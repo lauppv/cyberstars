@@ -22,11 +22,33 @@ așa că `HEAD~2` nu e același commit înainte și după prima reparație. Așa
 commit-ul după id-ul lui din `git log --oneline`, sau după mesaj, cu `:/` și începutul
 subiectului:
 
-```bash
-git commit -a --fixup=":/Add the quiz page"
+Încearcă în locul de joacă. În repo-ul lui de exerciții, branch-ul tău `lists` are trei
+commit-uri, cu două greșeli: primul a scris titlul "Lsits", iar al doilea a lăsat un
+`# TODO` după exemplu. Repară titlul cu `sed -i 's/Lsits/Lists/' lessons/lists.md`, apoi:
+
+```playground
+two-comments
 ```
 
-Fă ambele reparații, apoi un singur rebase le topește pe amândouă.
+```bash
+git commit -a --fixup=":/Add a lesson about lists"
+```
+
+Apoi scoate `  # TODO` (`sed -i 's/  # TODO//' lessons/lists.md`) și pune-l în commit cu
+`--fixup=":/Add an example list"`. Acum `git log --oneline -5` arată ambele fixup-uri
+deasupra:
+
+```text
+b7377ef fixup! Add an example list
+547ee6c fixup! Add a lesson about lists
+0b752e4 Link the lists lesson
+23abfea Add an example list
+1831c7b Add a lesson about lists
+```
+
+Fă ambele reparații, apoi un singur rebase le topește pe amândouă:
+`git rebase -i --autosquash main` lasă din nou trei commit-uri, fiecare reparat unde
+trebuie.
 
 ---
 

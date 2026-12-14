@@ -21,7 +21,7 @@ git rebase origin/main
 {
   "steps": [
     {
-      "caption": "Your two commits start from Maya's plan. Camille's commit is new on the server.",
+      "caption": "Your two commits start from Add a lesson about loops. Sofia's commit is new on the server.",
       "command": "git fetch",
       "commits": [
         {
@@ -29,39 +29,39 @@ git rebase origin/main
           "parents": [
             "c1"
           ],
-          "subject": "Make the footer smaller"
+          "subject": "Fix the heading colour"
         },
         {
           "id": "s2",
           "parents": [
             "s1"
           ],
-          "subject": "Show the streak on the home page"
+          "subject": "Add an example list"
         },
         {
           "id": "s1",
           "parents": [
             "c1"
           ],
-          "subject": "Add the streak counter"
+          "subject": "Add a lesson about lists"
         },
         {
           "id": "c1",
           "parents": [],
-          "subject": "Plan the streak counter"
+          "subject": "Add a lesson about loops"
         }
       ],
       "branches": {
         "main": "c1",
-        "streak": "s2"
+        "lists": "s2"
       },
-      "head": "streak",
+      "head": "lists",
       "remotes": {
         "origin/main": "c3"
       }
     },
     {
-      "caption": "Your commits are made again on top of Camille's. One straight line.",
+      "caption": "Your commits are made again on top of Sofia's. One straight line.",
       "command": "git rebase origin/main",
       "commits": [
         {
@@ -69,33 +69,33 @@ git rebase origin/main
           "parents": [
             "s3"
           ],
-          "subject": "Show the streak on the home page"
+          "subject": "Add an example list"
         },
         {
           "id": "s3",
           "parents": [
             "c3"
           ],
-          "subject": "Add the streak counter"
+          "subject": "Add a lesson about lists"
         },
         {
           "id": "c3",
           "parents": [
             "c1"
           ],
-          "subject": "Make the footer smaller"
+          "subject": "Fix the heading colour"
         },
         {
           "id": "c1",
           "parents": [],
-          "subject": "Plan the streak counter"
+          "subject": "Add a lesson about loops"
         }
       ],
       "branches": {
         "main": "c1",
-        "streak": "s4"
+        "lists": "s4"
       },
-      "head": "streak",
+      "head": "lists",
       "remotes": {
         "origin/main": "c3"
       }
@@ -103,6 +103,21 @@ git rebase origin/main
   ]
 }
 ```
+
+Try it in the playground. In its practice repository your branch `lists` has two
+commits, and Sofia pushed a fix to `main` since:
+
+```playground
+behind-lists
+```
+
+```text
+From /home/student/server/practice
+   017afad..21320f5  main       -> origin/main
+```
+
+That is `git fetch`. Then `git rebase origin/main` answers
+`Successfully rebased and updated refs/heads/lists.`
 
 Your branch isn't on the server yet, so rebasing it is safe: nobody else has these
 commits.

@@ -9,36 +9,51 @@ back and **throws everything away**: the commits you leave behind, the staging a
 and every change in your files.
 
 ```bash
-git reset --hard 4f1c2d9
+git reset --hard 017afad
 ```
 
 Your folder becomes exactly that commit, as if nothing had happened after it. It is the
 strongest undo Git has.
 
+Try it in the playground. In its practice repository you tried lime in two commits,
+"Try lime" and "Make it bigger", and changed `home.html` without committing. Throw it
+all away:
+
+```playground
+gone-wrong
+```
+
+```text
+HEAD is now at 017afad Add a lesson about loops
+```
+
+`git status` then says "nothing to commit, working tree clean", and `git log` ends
+with `017afad` again.
+
 ```repo
 {
   "steps": [
     {
-      "caption": "Your two menu commits sit on top of the team's last commit.",
+      "caption": "Your two lime commits sit on top of the last good one.",
       "commits": [
         {
           "id": "c3",
           "parents": [
             "c2"
           ],
-          "subject": "Try a bigger menu"
+          "subject": "Make it bigger"
         },
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Try a new menu"
+          "subject": "Try lime"
         },
         {
           "id": "c1",
           "parents": [],
-          "subject": "Add a footer"
+          "subject": "Add a lesson about loops"
         }
       ],
       "branches": {
@@ -47,13 +62,13 @@ strongest undo Git has.
       "head": "main"
     },
     {
-      "caption": "main jumps back to the team's commit. The two commits and your uncommitted change are gone.",
-      "command": "git reset --hard HEAD~2",
+      "caption": "main jumps back to the good commit. The two commits and your uncommitted change are gone.",
+      "command": "git reset --hard 017afad",
       "commits": [
         {
           "id": "c1",
           "parents": [],
-          "subject": "Add a footer"
+          "subject": "Add a lesson about loops"
         }
       ],
       "branches": {

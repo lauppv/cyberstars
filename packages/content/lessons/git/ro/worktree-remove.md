@@ -4,8 +4,15 @@ Maya: Mersi pentru hotfix! Acum poți închide al doilea folder, și-a făcut tr
 
 Când munca dintr-un worktree e în commit-uri, scoate worktree-ul:
 
+Încearcă în locul de joacă. Repo-ul lui de exerciții are un al doilea folder,
+`~/practice-fix`, un worktree pe `main`, iar `git worktree list` le arată pe amândouă:
+
+```playground
+second-folder
+```
+
 ```bash
-git worktree remove ../hotfix
+git worktree remove ../practice-fix
 ```
 
 Șterge folderul și notița lui Git despre el. Commit-urile rămân, desigur: sunt în
@@ -16,7 +23,11 @@ Nu șterge pur și simplu folderul cu `rm -r`: Git ar crede în continuare că w
 există și ar ține `main` „ocupat” de el. Dacă se întâmplă, `git worktree prune` curăță
 notițele folderelor care nu mai există.
 
-`git worktree list` arată ce a rămas.
+`git worktree list` arată ce a rămas, aici un singur rând:
+
+```text
+/home/student/practice  4917e06 [lists]
+```
 
 ---
 

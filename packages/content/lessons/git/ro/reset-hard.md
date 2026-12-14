@@ -9,36 +9,51 @@ mută înapoi și **aruncă tot**: commit-urile pe care le lași în urmă, zona
 orice schimbare din fișierele tale.
 
 ```bash
-git reset --hard 4f1c2d9
+git reset --hard 017afad
 ```
 
 Folderul tău devine exact commit-ul acela, ca și cum nimic nu s-ar fi întâmplat după el.
 E cea mai puternică anulare pe care o are Git.
 
+Încearcă în locul de joacă. În repo-ul lui de exerciții ai încercat lime în două
+commit-uri, "Try lime" și "Make it bigger", și ai schimbat `home.html` fără commit.
+Aruncă totul:
+
+```playground
+gone-wrong
+```
+
+```text
+HEAD is now at 017afad Add a lesson about loops
+```
+
+Apoi `git status` spune "nothing to commit, working tree clean", iar `git log` se
+termină din nou cu `017afad`.
+
 ```repo
 {
   "steps": [
     {
-      "caption": "Cele două commit-uri ale tale cu meniul stau peste ultimul commit al echipei.",
+      "caption": "Cele două commit-uri ale tale cu lime stau peste ultimul bun.",
       "commits": [
         {
           "id": "c3",
           "parents": [
             "c2"
           ],
-          "subject": "Try a bigger menu"
+          "subject": "Make it bigger"
         },
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Try a new menu"
+          "subject": "Try lime"
         },
         {
           "id": "c1",
           "parents": [],
-          "subject": "Add a footer"
+          "subject": "Add a lesson about loops"
         }
       ],
       "branches": {
@@ -47,13 +62,13 @@ E cea mai puternică anulare pe care o are Git.
       "head": "main"
     },
     {
-      "caption": "main sare înapoi la commit-ul echipei. Cele două commit-uri și schimbarea fără commit au dispărut.",
-      "command": "git reset --hard HEAD~2",
+      "caption": "main sare înapoi la commit-ul bun. Cele două commit-uri și schimbarea fără commit au dispărut.",
+      "command": "git reset --hard 017afad",
       "commits": [
         {
           "id": "c1",
           "parents": [],
-          "subject": "Add a footer"
+          "subject": "Add a lesson about loops"
         }
       ],
       "branches": {

@@ -6,6 +6,14 @@ You know that `git pull --rebase` puts your commits on top of the server's. On y
 branch, pulling the server's `main` with `--rebase` moves your branch's commits on top
 of the newest `main`:
 
+Try it in the playground. In its practice repository, your branch `lists` is already on
+the server, and Sofia pushed a fix to `main` since. On `lists`, run
+`git pull --rebase origin main`, then a plain `git push`:
+
+```playground
+old-base
+```
+
 ```bash
 git pull --rebase origin main
 ```
@@ -14,7 +22,7 @@ But this branch was already pushed, and its commits have new ids now. The server
 has the old ones, so a plain push is refused:
 
 ```text
- ! [rejected]        search -> search (non-fast-forward)
+ ! [rejected]        lists -> lists (non-fast-forward)
 ```
 
 "Non-fast-forward" means the server's branch can't simply slide forward to yours.
@@ -27,6 +35,9 @@ last saw it. So you never wipe out a commit a teammate pushed in the meantime.
 ```bash
 git push --force-with-lease
 ```
+
+In the playground it answers with a `+` and `(forced update)`: the server's `lists` was
+replaced by yours.
 
 Never force-push `main`, or any branch other people work on.
 

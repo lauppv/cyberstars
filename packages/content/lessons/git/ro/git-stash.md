@@ -11,12 +11,19 @@ pe jumătate gătită. Dai tigaia deoparte, deschizi ușa, apoi te întorci la g
 gata de commit și ai nevoie de un folder curat pentru câteva minute, de exemplu pentru o
 reparație urgentă. `git stash` îți pune schimbările deoparte:
 
+Încearcă în locul de joacă. În repo-ul lui de exerciții, o casetă de căutare pe pagina
+principală e gata pe jumătate:
+
+```playground
+half-done
+```
+
 ```bash
 git stash
 ```
 
 ```text
-Saved working directory and index state WIP on main: 5314f7f Add a footer
+Saved working directory and index state WIP on main: 017afad Add a lesson about loops
 ```
 
 Hai să citim răspunsul lui Git:
@@ -24,8 +31,8 @@ Hai să citim răspunsul lui Git:
 - „working directory” e numele lung dat de Git folderului tău de lucru, iar „index” e
   un nume mai vechi al zonei de staging. Deci Git a salvat ce era în amândouă;
 - `WIP` vine de la „work in progress”, adică muncă în desfășurare, încă neterminată;
-- `on main: 5314f7f Add a footer` spune unde erai: pe `main`, deasupra commit-ului
-  `5314f7f`.
+- `on main: 017afad Add a lesson about loops` spune unde erai: pe `main`, deasupra commit-ului
+  `017afad`.
 
 Schimbările tale pleacă din folder și ajung într-un loc sigur, **stash**-ul. Folderul e
 din nou curat, exact ca în ultimul commit. Uită-te la panou: la Modificate scrie „Nimic”,
@@ -43,44 +50,44 @@ git stash pop
 {
   "steps": [
     {
-      "caption": "Meniul tău pe jumătate gata e în folder. Fix-ul din README are nevoie de un început curat.",
+      "caption": "O casetă de căutare gata pe jumătate e în folder. O reparație urgentă are nevoie de un început curat.",
       "folder": [
-        "index.html"
+        "home.html"
       ],
       "staged": [],
       "history": [
-        "Update the README"
+        "Add a lesson about loops"
       ]
     },
     {
-      "caption": "git stash pune meniul deoparte. Folderul e curat.",
+      "caption": "git stash pune caseta de căutare deoparte. Folderul e curat.",
       "command": "git stash",
       "folder": [],
       "staged": [],
       "history": [
-        "Update the README"
+        "Add a lesson about loops"
       ]
     },
     {
-      "caption": "Repari greșeala și faci commit doar cu ea.",
-      "command": "git commit -m \"Fix a typo in the README\"",
+      "caption": "Faci reparația și îi faci commit separat.",
+      "command": "git commit -am \"Fix the scores\"",
       "folder": [],
       "staged": [],
       "history": [
-        "Fix a typo in the README",
-        "Update the README"
+        "Fix the scores",
+        "Add a lesson about loops"
       ]
     },
     {
-      "caption": "git stash pop aduce meniul înapoi, peste commit-ul nou.",
+      "caption": "git stash pop aduce caseta de căutare înapoi, peste commit-ul nou.",
       "command": "git stash pop",
       "folder": [
-        "index.html"
+        "home.html"
       ],
       "staged": [],
       "history": [
-        "Fix a typo in the README",
-        "Update the README"
+        "Fix the scores",
+        "Add a lesson about loops"
       ]
     }
   ]

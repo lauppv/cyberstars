@@ -19,6 +19,17 @@ There is a second way to step back, with `^`: `HEAD^` is the same as `HEAD~1`, a
 `HEAD^^` the same as `HEAD~2`. The two only differ on a commit with two parents, which
 you'll meet with branches. For now, `~` with a number is the clearest.
 
+Try them in the playground, on the practice repository. `git log --oneline -1 HEAD~3`
+shows the one commit three before HEAD:
+
+```playground
+history
+```
+
+```text
+72fba96 Add kim to the scores
+```
+
 Every command that takes a commit also takes these names: `git show HEAD~2`,
 `git log HEAD~5`, `git diff HEAD~3 HEAD`.
 

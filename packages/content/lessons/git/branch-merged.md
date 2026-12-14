@@ -11,14 +11,22 @@ you can ask Git which is which:
 | `git branch --merged`    | whose commits are all in the branch you are on |
 | `git branch --no-merged` | that still have commits it doesn't             |
 
+Try both in the playground. Its practice repository has four branches:
+
+```playground
+branches
+```
+
 ```bash
 git branch --no-merged
 ```
 
 ```text
-  profile
-  search
+  try-red
 ```
+
+Only Camille's `try-red` still holds work `main` lacks. `git branch --merged` lists
+`main` itself, `scores-table` and `search`.
 
 A branch in the `--merged` list is safe to delete with `-d`: all its work is in `main`.
 That is exactly what `-d` checks before it deletes.

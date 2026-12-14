@@ -20,6 +20,17 @@ Există și un al doilea fel de a merge înapoi, cu `^`: `HEAD^` e același lucr
 doi părinți, pe care îl cunoști la branch-uri. Deocamdată, `~` cu un număr e cel mai
 clar.
 
+Încearcă-le în locul de joacă, pe repo-ul de exerciții. `git log --oneline -1 HEAD~3`
+arată singurul commit aflat cu trei înainte de HEAD:
+
+```playground
+history
+```
+
+```text
+72fba96 Add kim to the scores
+```
+
 Orice comandă care primește un commit primește și numele astea: `git show HEAD~2`,
 `git log HEAD~5`, `git diff HEAD~3 HEAD`.
 

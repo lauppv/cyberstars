@@ -6,23 +6,42 @@ Sometimes you don't want to see what changed, but a whole file as it was back th
 `git show` can do that too: write the commit, a colon `:` and the file's path.
 
 ```bash
-git show HEAD~2:style.css
+git show HEAD~5:colours.css
 ```
 
-Read it as "the file `style.css`, as it was in the commit `HEAD~2`".
+Read it as "the file `colours.css`, as it was in the commit `HEAD~5`".
 
 The path always starts at the repository's top folder, whatever folder you are in. And
 nothing changes in your folder: Git only prints the old version on the screen. To keep
 it, send it into a file with `>`, as in the Linux course:
 
 ```bash
-git show HEAD~2:style.css > old-style.css
+git show HEAD~5:colours.css > old-colours.css
 ```
 
 How do you find the right commit? `git log` with the file's path lists the commits that
 changed it, and the commit **before** a change still has the old version. `~1` reads
-the commit before any commit you name: `4f1c2d9~1:index.html` is `index.html` just
-before the commit `4f1c2d9`.
+the commit before any commit you name.
+
+Try it in the playground. In its practice repository, `git log --oneline -- colours.css`
+lists `670c6ab Fix the heading colour`, so the commit just before it still has the old
+colour:
+
+```playground
+history
+```
+
+```bash
+git show 670c6ab~1:colours.css
+```
+
+```text
+h1 {
+  color: orange;
+}
+```
+
+`git show HEAD:colours.css` prints the file as it is now, with `teal`.
 
 ---
 

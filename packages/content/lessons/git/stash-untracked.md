@@ -14,7 +14,21 @@ and it could slip into the next commit by accident.
 git stash -u
 ```
 
-Now the folder is really clean, exactly as in the last commit. And `git stash pop`
+Try it in the playground. In its practice repository, `colours.css` has a new colour
+and `contact.html` is a new file. A plain `git stash` leaves the new file behind:
+`git stash`, then `git status --short`, still shows `?? contact.html`. Bring the
+colour back with `git stash pop`, then try `git stash -u`:
+
+```playground
+new-file
+```
+
+```text
+Saved working directory and index state WIP on main: 017afad Add a lesson about loops
+```
+
+Now the folder is really clean, exactly as in the last commit: `git status` says
+"nothing to commit, working tree clean". And `git stash pop`
 brings everything back, the new files included, still untracked.
 
 | Command        | Puts aside                    |
@@ -23,7 +37,7 @@ brings everything back, the new files included, still untracked.
 | `git stash -u` | those, and new files          |
 | `git stash -a` | those, and even ignored files |
 
-You can name it as well, as you learned: `git stash -u -m "search page"`.
+You can name it as well, as you learned: `git stash -u -m "contact page"`.
 
 ---
 

@@ -2,7 +2,13 @@
 Diego: Am pus linkuri în footer, pe branch-ul meu new-footer. Poți să te uiți înainte să-i fac merge?
 ```
 
-Ca să lucrezi pe un branch, sau doar ca să te uiți la el, **treci** pe el (switch):
+Ca să lucrezi pe un branch, sau doar ca să te uiți la el, **treci** pe el (switch).
+Încearcă în locul de joacă: în repo-ul lui de exerciții, Sofia a pus o casetă de căutare
+pe pagina principală, pe un branch numit `search`:
+
+```playground
+search-branch
+```
 
 ```bash
 git switch search
@@ -15,8 +21,9 @@ Switched to branch 'search'
 Se întâmplă două lucruri. HEAD se mută pe branch-ul acela: în panou, `HEAD →` sare la
 eticheta `search`. Iar Git schimbă fișierele din folderul tău ca să se potrivească cu
 cel mai nou commit al branch-ului. Un fișier pe care branch-ul l-a schimbat arată acum
-cum îl are branch-ul. Treci înapoi și arată din nou cum îl are `main`. E ca un singur
-birou pe care Git îți schimbă hârtiile.
+cum îl are branch-ul. Treci înapoi și arată din nou cum îl are `main`. În locul de joacă,
+`cat home.html` pe `search` arată `<input placeholder="Search">` al Sofiei, iar după
+`git switch main` a dispărut. E ca un singur birou pe care Git îți schimbă hârtiile.
 
 De aceea Git îți cere să pui în commit, sau deoparte, schimbările înainte să treci pe alt
 branch: ar putea fi suprascrise. Cu un `git status` curat, trecerea e mereu sigură.
@@ -25,63 +32,63 @@ branch: ar putea fi suprascrise. Cu un `git status` curat, trecerea e mereu sigu
 {
   "steps": [
     {
-      "caption": "HEAD e pe main. Commit-ul lui Diego e pe new-footer, cu un pas înainte.",
+      "caption": "HEAD e pe main. Commit-ul Sofiei e pe search, cu un pas înainte.",
       "commits": [
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Add links to the footer"
+          "subject": "Add a search box"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Add a lesson about loops"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Say hello on the home page"
         }
       ],
       "branches": {
         "main": "c1",
-        "new-footer": "c2"
+        "search": "c2"
       },
       "head": "main"
     },
     {
-      "caption": "HEAD se mută pe new-footer, iar în folder sunt acum fișierele lui Diego.",
-      "command": "git switch new-footer",
+      "caption": "HEAD se mută pe search, iar folderul are acum fișierele Sofiei.",
+      "command": "git switch search",
       "commits": [
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Add links to the footer"
+          "subject": "Add a search box"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Add a lesson about loops"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Say hello on the home page"
         }
       ],
       "branches": {
         "main": "c1",
-        "new-footer": "c2"
+        "search": "c2"
       },
-      "head": "new-footer"
+      "head": "search"
     }
   ]
 }

@@ -26,6 +26,14 @@ git tag -a v2.3 -m "Faster search"
 `git tag` with no name lists all the tags. `git show v2.3` opens one: first the tag's
 message, then the commit it sits on.
 
+Try them in the playground, on the practice repository. Put an annotated tag on its
+newest commit, list the tags, and open it with `git show`: the first lines say
+`tag v2.3` and `Tagger: You <you@example.com>`, then comes your message.
+
+```playground
+history
+```
+
 ---
 
 ## Mission: Version 1.0

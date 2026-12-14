@@ -16,8 +16,13 @@ Git împarte fișierele despre care vorbește în trei grupuri:
 - **staged** (în staging): o schimbare pe care ai ales-o pentru următorul commit. Pe
   asta o înveți în lecția următoare.
 
-Un fișier identic cu cel din ultimul commit nu apare deloc. Când nu s-a schimbat nimic,
-`git status` îți spune asta:
+Un fișier identic cu cel din ultimul commit nu apare deloc. Ce spune atunci
+`git status` când nu s-a schimbat nimic? Încearcă în repo-ul de exerciții, unde nimeni
+n-a atins vreun fișier de la ultimul commit:
+
+```playground
+clean
+```
 
 ```bash
 git status
@@ -38,17 +43,39 @@ Hai să-l citim:
 
 ### Când s-a schimbat ceva
 
-Atunci Git arată fișierele sub niște titluri:
+În al doilea repo de exerciții, cineva a schimbat culorile din `colours.css` și a făcut
+o pagină nouă, `contact.html`. Rulează și aici `git status`:
+
+```playground
+changed
+```
+
+```text
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   colours.css
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	contact.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+Acum Git arată fișierele sub niște titluri:
 
 - la "Changes not staged for commit" sunt fișierele modificate, fiecare cu `modified:`
-  în fața numelui;
-- la "Untracked files" sunt cele noi.
+  în fața numelui. `colours.css` era în ultimul commit și acum e altfel;
+- la "Untracked files" sunt cele noi. `contact.html` n-a fost niciodată într-un commit.
 
 Git mai afișează și sfaturi în paranteze, cu comenzi pe care le-ai putea rula după.
 Deocamdată le poți ignora: înveți fiecare dintre comenzile alea în lecția ei.
 
-Panoul arată același lucru, doar mai scurt. La Modificate, un fișier modificat are un
-`M` în față, iar unul neurmărit un `?`, pentru că Git încă nu-l cunoaște.
+Panoul locului de joacă arată același lucru, doar mai scurt. La Modificate, un fișier
+modificat are un `M` în față, iar unul neurmărit un `?`, pentru că Git încă nu-l
+cunoaște.
 
 `git status` doar se uită. Nu schimbă niciodată nimic, așa că îl poți rula de câte ori
 vrei. Majoritatea programatorilor îl rulează înainte și după aproape orice altă comandă

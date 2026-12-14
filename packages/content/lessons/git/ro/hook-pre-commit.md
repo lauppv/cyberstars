@@ -39,6 +39,28 @@ git config core.hooksPath hooks
 Un hook trebuie să fie executabil, adică să aibă voie să ruleze ca program. Lukas l-a
 pus în commit așa. Pentru un hook al tău, rulează `chmod +x hooks/pre-commit`.
 
+Încearcă un hook în locul de joacă. Repo-ul lui de exerciții ține unul în
+`hooks/pre-commit`, care refuză un rând adăugat cu `TODO` în el, iar `lessons/lists.md`
+mai are unul. Pornește hook-urile, apoi încearcă să-i faci commit:
+
+```playground
+todo-hook
+```
+
+```bash
+git config core.hooksPath hooks
+git add lessons
+git commit -m "Add a lesson about lists"
+```
+
+```text
+Finish the TODO first, please
+```
+
+Hook-ul și-a afișat mesajul, iar Git n-a făcut niciun commit: `git status --short` arată
+tot `A  lessons/lists.md`, în staging, așteptând. Scoate rândul cu `TODO`, dă-i din nou
+`git add` fișierului, și commit-ul trece.
+
 Un hook e o plasă de siguranță, nu un zid: `git commit --no-verify` sare peste el, pentru
 rarele dăți când chiar asta vrei.
 

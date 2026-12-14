@@ -6,20 +6,29 @@ Lukas: Cineva a pus undeva în cod login-ul serverului nostru, deploy@cyberstars
 **schimbări**, cu `-S`. Păstrează commit-urile care au adăugat sau au șters textul pe
 care îl dai, în orice fișier:
 
+Încearcă în locul de joacă, pe repo-ul de exerciții:
+
+```playground
+history
+```
+
 ```bash
-git log -S "Learn to code"
+git log -S "Try anything"
 ```
 
 ```text
-commit 33eed72...
-Author: Maya Thompson <maya@example.com>
-Date:   Mon Mar 2 11:15:00 2026 +0000
+commit d118989b1f8b9ead2f7da36aaf49c521b6f1164a
+Author: Camille Laurent <camille@example.com>
+Date:   Thu Feb 5 10:20:00 2026 +0000
 
-    Start the CyberStars site
+    Say hello on the home page
 ```
 
-Aici Git a găsit commit-ul în care a apărut prima dată „Learn to code”: chiar primul
-commit al Mayei.
+Aici Git a găsit commit-ul în care „Try anything” a apărut prima dată pe pagina
+principală, al Camillei. Mai târziu ea a schimbat rândul în „Try anything here, nothing
+breaks.”, dar cuvintele „Try anything” au rămas, așa că `-S` nu arată commit-ul ăla:
+caută schimbări în de câte ori apare textul. `git log -S "nothing breaks"` îl găsește
+pe cel de mai târziu.
 
 Lumea îi spune lui `-S` **târnăcopul** (pickaxe), după unealta cu care sapă minerii:
 sapă prin fiecare schimbare făcută vreodată. Răspunde la întrebări ca „când a apărut

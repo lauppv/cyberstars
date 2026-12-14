@@ -55,6 +55,7 @@ vi.mock('../repositories/user.repository.js', async (importOriginal) => ({
 const mockSessionService = vi.hoisted(() => ({
   createSession: vi.fn(),
   createProjectSession: vi.fn(),
+  createPlaygroundSession: vi.fn(),
   execCommand: vi.fn(),
   destroySession: vi.fn(),
   loadSetup: vi.fn(),
@@ -206,6 +207,39 @@ describe('terminal routes: owner resolution (requireOwner)', () => {
       undefined,
       undefined,
     );
+  });
+
+  it('starts a lesson’s playground when the body names one', async () => {
+    mockSessionService.createPlaygroundSession.mockResolvedValue({
+      sessionId: 'sid',
+      cwd: '/home/student/notes',
+    });
+
+    const res = await request(app)
+      .post('/api/terminal/session')
+      .set('Cookie', SESSION_COOKIE)
+      .send({ courseKey: 'git', lessonSlug: 'git-status', lang: 'ro', playground: 'clean' });
+
+    expect(res.status).toBe(200);
+    expect(mockSessionService.createPlaygroundSession).toHaveBeenCalledWith(
+      'git',
+      'git-status',
+      'clean',
+      'user:42',
+      undefined,
+    );
+    expect(mockSessionService.createSession).not.toHaveBeenCalled();
+  });
+
+  it('refuses a playground name that isn’t one', async () => {
+    for (const playground of ['../x', 'Clean', '', 'a'.repeat(41)]) {
+      const res = await request(app)
+        .post('/api/terminal/session')
+        .set('Cookie', SESSION_COOKIE)
+        .send({ courseKey: 'git', lessonSlug: 'git-status', playground });
+      expect(res.status).toBe(400);
+    }
+    expect(mockSessionService.createPlaygroundSession).not.toHaveBeenCalled();
   });
 
   it('refuses a body that names neither a lesson nor a project', async () => {

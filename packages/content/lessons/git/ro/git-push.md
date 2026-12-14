@@ -5,17 +5,24 @@ Maya: Pagina ta „Despre” arată super. Trimite-o pe server, ca s-o primim to
 Commit-urile tale rămân pe calculatorul tău până le trimiți. Nimeni altcineva nu le
 poate vedea încă. **git push** trimite commit-urile branch-ului tău pe server:
 
+Încearcă în locul de joacă. În copia lui a repo-ului de exerciții, commit-ul tău "Add
+the contact page" nu e încă pe server:
+
+```playground
+ahead
+```
+
 ```bash
 git push
 ```
 
 ```text
-To https://github.com/example/shop.git
-   5314f7f..112055c  main -> main
+To /home/student/server/practice.git
+   017afad..61728fc  main -> main
 ```
 
 Hai să-l citim: `main -> main` înseamnă că `main`-ul tău a ajuns la `main`-ul de pe
-server, iar `5314f7f..112055c` spune că `main`-ul serverului s-a mutat de la primul
+server, iar `017afad..61728fc` spune că `main`-ul serverului s-a mutat de la primul
 commit la al doilea.
 
 ### origin/main

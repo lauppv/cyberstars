@@ -7,17 +7,26 @@ Pentru șase commit-uri e în regulă. Dar proiectele adevărate au sute sau mii
 multe de citit. Așa că `git log` primește **opțiuni**: cuvinte în plus după comandă,
 care schimbă ce arată. O opțiune începe cu `-` sau `--`.
 
-Cea mai folositoare e `--oneline`. Arată fiecare commit pe un singur rând, doar cu id-ul
-scurt și mesajul:
+Încearcă-le pe fiecare în locul de joacă, pe repo-ul de exerciții. Are cinci commit-uri
+făcute de cinci oameni diferiți:
+
+```playground
+practice
+```
+
+Cea mai folositoare opțiune e `--oneline`. Arată fiecare commit pe un singur rând, doar
+cu id-ul scurt și mesajul:
 
 ```bash
 git log --oneline
 ```
 
 ```text
-4f1c2d9 Fix the login button
-a17e0b3 Add a search box
-02bc6aa Start the project
+017afad Add a lesson about loops
+d118989 Say hello on the home page
+bea0828 Add the scores
+018aa37 Add the colours
+b07ca94 Start the practice site
 ```
 
 Îți amintești id-ul scurt? Sunt primele șapte caractere ale id-ului întreg, același cod
@@ -31,14 +40,27 @@ arată trei. Există și un fel mai scurt de a-l scrie, `-3`:
 git log --oneline -2
 ```
 
+```text
+017afad Add a lesson about loops
+d118989 Say hello on the home page
+```
+
 Ca să vezi doar commit-urile unei persoane, folosește `--author`:
 
 ```bash
-git log --author=Lena
+git log --author=Sofia
+```
+
+```text
+commit 018aa3740f057657b7b3ff89e8cc3bca703f8067
+Author: Sofia Rossi <sofia@example.com>
+Date:   Tue Feb 3 14:05:00 2026 +0000
+
+    Add the colours
 ```
 
 Git caută textul ăsta în numele și emailul fiecărui autor, așa că ajunge o parte din
-nume: `Lena` o găsește pe Lena Fischer.
+nume: `Sofia` o găsește pe Sofia Rossi.
 
 Poți pune mai multe opțiuni împreună, în orice ordine: `git log --oneline -2` și
 `git log -2 --oneline` fac același lucru.

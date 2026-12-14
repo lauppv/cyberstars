@@ -14,16 +14,22 @@ git merge search
 Here is the easy case. If `main` hasn't moved since the branch started, there is
 nothing to join: the branch is simply `main` plus a few commits on top. So Git just
 moves the `main` label forward, up to the branch's newest commit. This is called a
-**fast-forward**, like the button that skips ahead in a video.
+**fast-forward**, like the button that skips ahead in a video. Try it in the
+playground: in its practice repository, Sofia's `search` branch is one commit ahead of
+`main`, and you are on `main`. Run `git merge search`:
 
-```text
-Updating 5314f7f..a1b2c3d
-Fast-forward
- index.html | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+```playground
+search-ready
 ```
 
-`Updating 5314f7f..a1b2c3d` says that `main` moved from the first commit to the second.
+```text
+Updating 017afad..2266b82
+Fast-forward
+ home.html | 1 +
+ 1 file changed, 1 insertion(+)
+```
+
+`Updating 017afad..2266b82` says that `main` moved from the first commit to the second.
 
 ```guess
 {

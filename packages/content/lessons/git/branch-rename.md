@@ -18,6 +18,18 @@ git branch -m old-name new-name
 
 Your commits stay where they were, and you stay on the branch, under its new name.
 
+Try it in the playground. In its practice repository you are on a branch called
+`serch`, with a typo. Run `git branch -m search`, then `git branch`:
+
+```playground
+typo
+```
+
+```text
+  main
+* search
+```
+
 Once a branch is shared with the team, renaming it is harder: your rename doesn't
 change the team's copy. (You'll learn how branches are shared in the next part.) So pick
 good names from the start: short, lowercase, words joined by `-`, saying what the work

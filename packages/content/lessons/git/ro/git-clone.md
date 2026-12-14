@@ -27,15 +27,28 @@ serverul echipei e un folder din folderul tău personal, `~/server/cyberstars.gi
 Git vorbește cu el la fel:
 
 ```bash
-git clone ~/server/shop.git
+git clone ~/server/practice.git
 ```
 
-Un repository al cărui nume se termină în `.git` e un repository **bare** (gol): are
+Încearcă în locul de joacă. Folderul lui de server ține un repository de exerciții,
+`~/server/practice.git`:
+
+```playground
+server
+```
+
+```text
+Cloning into 'practice'...
+done.
+```
+
+Apoi `ls practice` îi arată fișierele. Un repository al cărui nume se termină în `.git`
+e un repository **bare** (gol): are
 istoricul, dar nu are folder de lucru, pentru că nimeni nu lucrează chiar pe server.
 Folderul pe care Git îl face pentru copia ta pierde `.git` din nume.
 
 Îi poți da folderului alt nume, ca al doilea argument:
-`git clone ~/server/shop.git my-shop`.
+`git clone ~/server/practice.git my-practice`.
 
 ---
 

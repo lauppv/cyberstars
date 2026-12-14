@@ -27,8 +27,29 @@ gol după subiect și scrie cât ai nevoie. Partea asta mai lungă se numește *
 mesajului. Cu `git commit -m`, un al doilea `-m` dă corpul:
 
 ```bash
-git commit -m "Sort the leaderboard by score" -m "Players were listed in sign-up order."
+git commit -m "Sort the scores by points" -m "Alex has more points than Sam now."
 ```
+
+Încearcă în locul de joacă. O schimbare din `scores.txt` așteaptă deja în zona de
+staging a repo-ului de exerciții. Fă commit-ul cu un subiect și un corp, apoi uită-te la
+el cu `git log -1`, care arată doar cel mai nou commit:
+
+```playground
+scores-staged
+```
+
+```text
+commit 5783d623089cee21828fd8d81fcf7d1fb0c7c643
+Author: You <you@example.com>
+Date:   Mon Dec 14 07:36:25 2026 +0000
+
+    Sort the scores by points
+
+    Alex has more points than Sam now.
+```
+
+Întâi vine subiectul, apoi rândul gol, apoi corpul. Id-ul și data ta sunt altele, pentru
+că ai făcut commit-ul în alt moment. `git log --oneline` ar arăta doar subiectul.
 
 ---
 

@@ -16,48 +16,49 @@ So a change goes through three places:
 2. the **staging area**, the box. You put a change there with **git add**;
 3. the **history**. The box goes there with `git commit`, in the next lesson.
 
-Watch how the two files move:
+Watch how two files move, in a practice repository where the contact page is ready and
+the new colours are not:
 
 ```places
 {
   "steps": [
     {
-      "caption": "You wrote about.html and changed style.css. Both changes are only in your work folder.",
+      "caption": "In the practice repository, contact.html is a new page and colours.css has new colours. Both changes are only in the work folder.",
       "folder": [
-        "about.html",
-        "style.css"
+        "colours.css",
+        "contact.html"
       ],
       "staged": [],
       "history": [
-        "Add a footer",
-        "Make the title bigger"
+        "Say hello on the home page",
+        "Add the scores"
       ]
     },
     {
-      "caption": "git add puts about.html in the staging area. style.css stays where it was.",
-      "command": "git add about.html",
+      "caption": "git add puts contact.html in the staging area. colours.css stays where it was.",
+      "command": "git add contact.html",
       "folder": [
-        "style.css"
+        "colours.css"
       ],
       "staged": [
-        "about.html"
+        "contact.html"
       ],
       "history": [
-        "Add a footer",
-        "Make the title bigger"
+        "Say hello on the home page",
+        "Add the scores"
       ]
     },
     {
       "caption": "The next commit takes only what is in the staging area.",
-      "command": "git commit -m \"Add the about page\"",
+      "command": "git commit -m \"Add the contact page\"",
       "folder": [
-        "style.css"
+        "colours.css"
       ],
       "staged": [],
       "history": [
-        "Add the about page",
-        "Add a footer",
-        "Make the title bigger"
+        "Add the contact page",
+        "Say hello on the home page",
+        "Add the scores"
       ]
     }
   ]
@@ -75,9 +76,34 @@ the folder you are in, and in all the folders inside it. It's quick, but it take
 everything, also what you didn't mean to commit. When you are not sure, name the files
 one by one.
 
-After `git add`, `git status` lists the file under a new heading, "Changes to be
-committed": the file is **staged**, it is in the box. In the panel it moves from
-Changed to Staged. A new file shows there with an `A`, for "added".
+Try it in the playground, on the same practice repository: put `contact.html` in the
+box, and only it, then ask `git status`:
+
+```playground
+two-changes
+```
+
+```bash
+git add contact.html
+git status
+```
+
+```text
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	new file:   contact.html
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   colours.css
+```
+
+`git status` lists `contact.html` under a new heading, "Changes to be committed": the
+file is **staged**, it is in the box. `colours.css` stays under "Changes not staged".
+In the playground's panel, `contact.html` moved from Changed to Staged. A new file
+shows there with an `A`, for "added".
 
 One thing surprises everybody at first. If you change a file again after `git add`,
 the new change is not in the box. Git put the file in the box as it was at the moment

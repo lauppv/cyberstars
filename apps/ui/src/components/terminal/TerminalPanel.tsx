@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback, type ReactNode } from 'react';
+import { useState, useRef, useEffect, useCallback, useId, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Eye, RotateCcw } from 'lucide-react';
 import type { TerminalLine } from '../../hooks/useTerminalSession';
@@ -37,6 +37,16 @@ interface Props {
   trailing?: ReactNode;
   // A Git lesson's repository, drawn above the terminal
   repo?: GitRepoView;
+  // The bar's name (Terminal) and where the repository's fold is kept, for a
+  // playground in the lesson's text
+  label?: string;
+  repoFoldKey?: string;
+  // Sized by what it holds, up to 90% of the window, and only then scrolled
+  // (a playground without files), instead of filling its parent
+  fit?: boolean;
+  // The file panel's name to the leave guard, so the one who closes it can
+  // ask about its unsaved changes (a playground); its own one when not given
+  guard?: string;
   // The file panel's files and how to open and save one, when the session
   // has a file panel (#700)
   filePanel?: {
@@ -71,9 +81,15 @@ export function TerminalPanel({
   onAskTutor,
   trailing,
   repo,
+  label,
+  repoFoldKey,
+  fit = false,
+  guard,
   filePanel,
 }: Props) {
   const { t } = useTranslation();
+  const ownGuard = useId();
+  const guardKey = guard ?? ownGuard;
   const [input, setInput] = useState('');
   const [history, setHistory] = useState<string[]>([]);
   const [historyIdx, setHistoryIdx] = useState(-1);
@@ -154,11 +170,11 @@ export function TerminalPanel({
   const prompt = `student@sandbox:${cwd.replace('/home/student', '~')}$`;
 
   return (
-    <div className="flex flex-col h-full">
+    <div className={`flex flex-col ${fit ? 'max-h-[90vh]' : 'h-full'}`}>
       <div className="flex items-center justify-between px-4 py-2.5 bg-[rgba(30,30,40,0.3)] border-b border-[var(--border)]">
         <div className="flex items-center gap-2 text-[12px] font-semibold text-[var(--text2)]">
           <span className="inline-block w-2 h-2 rounded-full bg-[#FCC624]" />
-          {t('terminal.label')}
+          {label ?? t('terminal.label')}
         </div>
         <div className="flex items-center gap-2">
           {lessonCompleted && (
@@ -231,8 +247,8 @@ export function TerminalPanel({
                   role="menuitem"
                   onClick={() => {
                     setMenuOpen(false);
-                    // A new session: the file panel's unsaved changes go
-                    if (!confirmLeave()) return;
+                    // A new session: this file panel's unsaved changes go
+                    if (!confirmLeave(guardKey)) return;
                     onReset();
                   }}
                   className="w-full flex items-center gap-2.5 text-left px-4 py-2.5 text-[13px] text-[var(--text)] hover:bg-[var(--surface)] transition cursor-pointer bg-transparent border-none"
@@ -247,8 +263,11 @@ export function TerminalPanel({
         </div>
       </div>
 
-      {repo && <RepoPanel repo={repo} />}
-      <div ref={splitRef} className="flex-1 min-h-0 flex flex-col">
+      {repo && <RepoPanel repo={repo} foldKey={repoFoldKey} fit={fit} />}
+      <div
+        ref={splitRef}
+        className={`${fit ? 'flex-auto min-h-[10rem]' : 'flex-1 min-h-0'} flex flex-col`}
+      >
         {filePanel?.files && (
           <FilePanel
             key={filePanel.sessionId}
@@ -258,13 +277,14 @@ export function TerminalPanel({
             onEdit={filePanel.onEdit}
             onOpenChange={filePanel.onOpenChange}
             split={filesSplit}
+            guard={guardKey}
           />
         )}
 
         <div
           ref={scrollRef}
           // Beside the files the terminal keeps room for its prompt
-          className={`flex-1 ${filePanel?.files ? 'min-h-[6rem]' : 'min-h-0'} overflow-y-auto p-4 font-mono text-[13px] leading-[1.6] bg-[rgba(13,17,23,0.3)]`}
+          className={`${fit ? 'flex-auto' : 'flex-1'} ${filePanel?.files ? 'min-h-[6rem]' : 'min-h-0'} overflow-y-auto p-4 font-mono text-[13px] leading-[1.6] bg-[rgba(13,17,23,0.3)]`}
           // A click that ends a mouse selection keeps it, so Ctrl+C can copy it
           onClick={() => {
             if (window.getSelection()?.toString()) return;
@@ -290,7 +310,7 @@ export function TerminalPanel({
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
                 data-plain
-                className="flex-1 bg-transparent border-none outline-none text-[var(--text)] font-mono text-[13px] caret-[var(--accent)]"
+                className="flex-1 min-w-0 bg-transparent border-none outline-none text-[var(--text)] font-mono text-[13px] caret-[var(--accent)]"
                 spellCheck={false}
                 autoComplete="off"
               />

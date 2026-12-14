@@ -7,37 +7,53 @@ file you forgot. When the commit is still only yours, you can redo it with
 **git commit --amend**. To amend means to correct:
 
 ```bash
-git add footer.css
-git commit --amend -m "Add the footer style"
+git add lessons/index.md
+git commit --amend -m "Add a lesson about lists"
 ```
 
 Git makes a new commit in place of the last one: everything that was in it, plus what
 is staged now, with the new message. The old commit leaves the branch.
 
+Try it in the playground. In its practice repository, your last commit is called "Add a
+lesson about lsits", and `lessons/index.md` was left out of it. Run the two commands
+above. Git's answer starts with the new id and message, then counts both files:
+
+```playground
+forgot-file
+```
+
+```text
+ 2 files changed, 5 insertions(+)
+ create mode 100644 lessons/index.md
+ create mode 100644 lessons/lists.md
+```
+
+`git log --oneline -2` shows one commit on top of `Add a lesson about loops`, not two.
+
 ```repo
 {
   "steps": [
     {
-      "caption": "Your commit has a typo and misses contact.css.",
+      "caption": "Your commit has a typo and misses lessons/index.md.",
       "commits": [
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Add the contact pgae"
+          "subject": "Add a lesson about lsits"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Add a lesson about loops"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Say hello on the home page"
         }
       ],
       "branches": {
@@ -46,27 +62,27 @@ is staged now, with the new message. The old commit leaves the branch.
       "head": "main"
     },
     {
-      "caption": "--amend replaces it with a new commit. Still one commit on top of the team's.",
-      "command": "git commit --amend -m \"Add the contact page\"",
+      "caption": "--amend replaces it with a new commit. Still one commit on top.",
+      "command": "git commit --amend -m \"Add a lesson about lists\"",
       "commits": [
         {
           "id": "c3",
           "parents": [
             "c1"
           ],
-          "subject": "Add the contact page"
+          "subject": "Add a lesson about lists"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Add a lesson about loops"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Say hello on the home page"
         }
       ],
       "branches": {

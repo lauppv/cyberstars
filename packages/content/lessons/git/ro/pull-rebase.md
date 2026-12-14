@@ -15,33 +15,33 @@ stai imediat în spatele lui.
 {
   "steps": [
     {
-      "caption": "Commit-ul tău și cel al lui Oliver pornesc amândouă din Add a footer.",
+      "caption": "Commit-ul tău și cel al lui Lukas pornesc amândouă din Add a lesson about loops.",
       "commits": [
         {
           "id": "c3",
           "parents": [
             "c1"
           ],
-          "subject": "Add margaret to the leaderboard"
+          "subject": "Say who to ask for help"
         },
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Add the about page"
+          "subject": "Add the contact page"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Add a lesson about loops"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Say hello on the home page"
         }
       ],
       "branches": {
@@ -53,7 +53,7 @@ stai imediat în spatele lui.
       }
     },
     {
-      "caption": "Commit-ul tău e făcut din nou deasupra celui al lui Oliver. Istoricul e o singură linie dreaptă.",
+      "caption": "Commit-ul tău e făcut din nou deasupra celui al lui Lukas. Istoricul e o singură linie dreaptă.",
       "command": "git pull --rebase",
       "commits": [
         {
@@ -61,26 +61,26 @@ stai imediat în spatele lui.
           "parents": [
             "c3"
           ],
-          "subject": "Add the about page"
+          "subject": "Add the contact page"
         },
         {
           "id": "c3",
           "parents": [
             "c1"
           ],
-          "subject": "Add margaret to the leaderboard"
+          "subject": "Say who to ask for help"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Add a lesson about loops"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Say hello on the home page"
         }
       ],
       "branches": {
@@ -94,6 +94,24 @@ stai imediat în spatele lui.
   ]
 }
 ```
+
+Încearcă în locul de joacă. În repo-ul lui de exerciții, ca în lecția trecută, ai făcut
+commit la o pagină de contact, iar Lukas a făcut push la o schimbare în README. De data
+asta rulează `git pull --rebase`:
+
+```playground
+diverged
+```
+
+```text
+From /home/student/server/practice
+   017afad..8b6cc2b  main       -> origin/main
+Rebasing (1/1)
+Successfully rebased and updated refs/heads/main.
+```
+
+Apoi `git log --oneline -3` arată `8b6cc2b Say who to ask for help` al lui Lukas cu
+`Add the contact page` al tău chiar deasupra, și niciun commit de merge.
 
 Commit-ul tău primește un id nou, pentru că i s-a schimbat părintele (ține minte: id-ul
 e calculat din tot ce e în commit, inclusiv părintele). Dar conține aceeași schimbare și

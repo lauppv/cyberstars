@@ -3,15 +3,21 @@ Diego: You stashed two things last week, right? The footer links are ready now, 
 ```
 
 You can stash more than once. Each stash goes on top of a pile, like plates in a
-cupboard: the newest is on top. **git stash list** shows the pile, newest first:
+cupboard: the newest is on top. **git stash list** shows the pile, newest first. Try it in the
+playground, where the practice repository has two stashes, a search box and new
+colours:
 
 ```bash
 git stash list
 ```
 
+```playground
+two-stashes
+```
+
 ```text
-stash@{0}: WIP on main: 5314f7f Add a footer
-stash@{1}: WIP on main: 5314f7f Add a footer
+stash@{0}: WIP on main: 017afad Add a lesson about loops
+stash@{1}: WIP on main: 017afad Add a lesson about loops
 ```
 
 `stash@{0}` is the newest stash, and `stash@{1}` the one before it. The number in the

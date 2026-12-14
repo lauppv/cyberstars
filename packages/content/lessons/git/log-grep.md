@@ -5,12 +5,24 @@ Camille: For the monthly notes I need every fix we made. Can you find the commit
 `--grep` filters by the **message**: it keeps the commits whose message contains the
 text you give. Its name comes from `grep`, the Linux command that searches text.
 
-```bash
-git log --oneline --grep=footer
+Try it in the playground, on the practice repository:
+
+```playground
+history
 ```
 
-Capital letters matter here too: `--grep=fix` doesn't find `Fix the footer`. Add `-i`
-to ignore the difference. The `i` is for "ignore case", and the case of a letter is
+```bash
+git log --oneline --grep=lesson
+```
+
+```text
+36b2078 Add a lesson about lists
+017afad Add a lesson about loops
+```
+
+Capital letters matter here too: `--grep=fix` finds nothing there, since its fixes are
+written `Fix the heading colour` and `Fix the hello line`. Add `-i` to ignore the
+difference. The `i` is for "ignore case", and the case of a letter is
 whether it is capital or small:
 
 ```bash

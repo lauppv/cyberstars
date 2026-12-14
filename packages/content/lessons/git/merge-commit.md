@@ -11,83 +11,83 @@ river where two streams flow together.
 {
   "steps": [
     {
-      "caption": "main and leaderboard-colors split at Add a footer, and each got a commit since.",
+      "caption": "main and kim-score split at Add a lesson about loops, and each got a commit since.",
       "commits": [
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add the loops lesson"
-        },
         {
           "id": "c3",
           "parents": [
             "c1"
           ],
-          "subject": "Colour the top three"
+          "subject": "Add a lesson about lists"
+        },
+        {
+          "id": "c2",
+          "parents": [
+            "c1"
+          ],
+          "subject": "Add kim to the scores"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Add a lesson about loops"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Say hello on the home page"
         }
       ],
       "branches": {
-        "main": "c2",
-        "leaderboard-colors": "c3"
+        "main": "c3",
+        "kim-score": "c2"
       },
       "head": "main"
     },
     {
       "caption": "The merge commit has two parents and holds both changes. main moves up to it.",
-      "command": "git merge leaderboard-colors",
+      "command": "git merge kim-score",
       "commits": [
         {
           "id": "c4",
           "parents": [
-            "c2",
-            "c3"
+            "c3",
+            "c2"
           ],
-          "subject": "Merge branch 'leaderboard-colors'"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add the loops lesson"
+          "subject": "Merge branch 'kim-score'"
         },
         {
           "id": "c3",
           "parents": [
             "c1"
           ],
-          "subject": "Colour the top three"
+          "subject": "Add a lesson about lists"
+        },
+        {
+          "id": "c2",
+          "parents": [
+            "c1"
+          ],
+          "subject": "Add kim to the scores"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Add a lesson about loops"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Say hello on the home page"
         }
       ],
       "branches": {
         "main": "c4",
-        "leaderboard-colors": "c3"
+        "kim-score": "c2"
       },
       "head": "main"
     }
@@ -98,6 +98,23 @@ river where two streams flow together.
 How does Git do it? It finds the commit where the branches split, looks at what each
 side changed since then, and puts both sets of changes together. When they changed
 different files, or different parts of the same file, that just works.
+
+Try it in the playground. In its practice repository, Diego added kim to the scores on
+a branch, `kim-score`, while Oliver added a lesson on `main`. On `main`, run
+`git merge kim-score`:
+
+```playground
+two-sides
+```
+
+```text
+Merge made by the 'ort' strategy.
+ scores.txt | 1 +
+ 1 file changed, 1 insertion(+)
+```
+
+"ort" is the name of the way Git puts the changes together; you can ignore it.
+`git log --oneline --graph -4` then draws the two lines joining in the new commit.
 
 Git writes the merge commit's message itself: `Merge branch 'leaderboard-colors'`. It
 would let you change it in a text editor. This terminal has none, so it keeps its own.

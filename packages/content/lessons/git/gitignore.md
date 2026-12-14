@@ -38,6 +38,24 @@ printf '*.tmp\nbuild/\n' > .gitignore
 Then check with `git status`: what you listed is gone, and `.gitignore` shows up as a
 new file.
 
+Try it in the playground. Its practice repository has `notes.tmp`, a `build` folder
+and `secrets.txt`, and `git status` lists all three as untracked. Write a `.gitignore`
+with the three patterns above, in the file panel or with
+`printf '*.tmp\nbuild/\nsecrets.txt\n' > .gitignore`, and ask again:
+
+```playground
+to-ignore
+```
+
+```text
+On branch main
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.gitignore
+
+nothing added to commit but untracked files present (use "git add" to track)
+```
+
 ---
 
 ## Mission: Out of Sight

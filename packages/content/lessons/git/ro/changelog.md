@@ -6,12 +6,27 @@ Maya: A, și cine a lucrat cel mai mult de la 2.0? Vreau să-i mulțumesc în po
 Un **changelog** e o listă cu ce s-a schimbat în fiecare versiune, pentru oamenii care
 folosesc proiectul. Git poate scrie mare parte din ea pentru tine.
 
-Un tag e un nume pentru un commit, așa că intervalele merg și cu tag-uri: `v2.0..HEAD`
-înseamnă fiecare commit de la versiunea 2.0 încoace. Iar `--format` scrie fiecare commit
+Un tag e un nume pentru un commit, așa că intervalele merg și cu tag-uri: `v0.1..HEAD`
+înseamnă fiecare commit de la versiunea 0.1 încoace. Iar `--format` scrie fiecare commit
 cum vrei tu, aici ca element de listă:
 
+Încearcă în locul de joacă, unde repo-ul de exerciții are cinci commit-uri de la tag-ul
+lui `v0.1`:
+
+```playground
+tagged-history
+```
+
 ```bash
-git log --format='- %s' v2.0..HEAD
+git log --format='- %s' v0.1..HEAD
+```
+
+```text
+- Say who to ask for help
+- Fix the hello line
+- Add a lesson about lists
+- Add kim to the scores
+- Fix the heading colour
 ```
 
 În format, `%s` ține locul subiectului. Altele sunt `%an` (numele autorului), `%h`
@@ -22,15 +37,18 @@ Ca să numeri cine ce a scris, îl știi pe **git shortlog** din partea despre i
 Dă-i intervalul, ca să numere doar acele commit-uri:
 
 ```bash
-git shortlog -sn v2.0..HEAD
+git shortlog -sn v0.1..HEAD
 ```
 
 ```text
-     3	Sofia Rossi
-     2	Diego Herrera
-     1	Maya Thompson
+     1	Camille Laurent
+     1	Diego Herrera
+     1	Lukas Weber
      1	Oliver Bennett
+     1	Sofia Rossi
 ```
+
+Aici fiecare coleg a scris câte unul, așa că `-n` îi ordonează după nume.
 
 ---
 

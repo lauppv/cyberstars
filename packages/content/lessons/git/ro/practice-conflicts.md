@@ -4,11 +4,19 @@ Maya: Am decis la ședință: păstrăm titlul lui Diego, "CyberStars: Learn by 
 ```
 
 Un merge poate avea conflicte în mai multe fișiere deodată. Git se oprește și le arată
-pe toate:
+pe toate. În repo-ul de exerciții din locul de joacă, branch-ul `new-look` al Camillei
+și munca lui Diego de pe `main` au schimbat aceleași rânduri din două fișiere. Pe
+`main`, rulează `git merge new-look`:
+
+```playground
+two-files
+```
 
 ```text
-CONFLICT (content): Merge conflict in index.html
-CONFLICT (content): Merge conflict in style.css
+Auto-merging colours.css
+CONFLICT (content): Merge conflict in colours.css
+Auto-merging home.html
+CONFLICT (content): Merge conflict in home.html
 Automatic merge failed; fix conflicts and then commit the result.
 ```
 

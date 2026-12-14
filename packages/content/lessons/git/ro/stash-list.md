@@ -3,15 +3,21 @@ Diego: Săptămâna trecută ai pus două lucruri în stash, nu? Link-urile din 
 ```
 
 Poți face stash de mai multe ori. Fiecare stash ajunge deasupra unui teanc, ca farfuriile
-dintr-un dulap: cel mai nou e sus. **git stash list** arată teancul, cel mai nou primul:
+dintr-un dulap: cel mai nou e sus. **git stash list** arată teancul, cel mai nou primul.
+Încearcă în locul de joacă, unde repo-ul de exerciții are două stash-uri, o casetă de
+căutare și culori noi:
 
 ```bash
 git stash list
 ```
 
+```playground
+two-stashes
+```
+
 ```text
-stash@{0}: WIP on main: 5314f7f Add a footer
-stash@{1}: WIP on main: 5314f7f Add a footer
+stash@{0}: WIP on main: 017afad Add a lesson about loops
+stash@{1}: WIP on main: 017afad Add a lesson about loops
 ```
 
 `stash@{0}` e cel mai nou stash, iar `stash@{1}` cel de dinaintea lui. Numărul dintre

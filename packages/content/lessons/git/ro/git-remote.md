@@ -11,17 +11,24 @@ clonat.
 `git remote -v` le arată, cu adresele lor (`-v` vine de la „verbose”, adică spune mai
 mult):
 
+Iată-l în locul de joacă, într-o copie clonată de pe serverul de exerciții:
+
+```playground
+cloned
+```
+
 ```bash
 git remote -v
 ```
 
 ```text
-origin  https://github.com/example/shop.git (fetch)
-origin  https://github.com/example/shop.git (push)
+origin	/home/student/server/practice.git (fetch)
+origin	/home/student/server/practice.git (push)
 ```
 
 Fiecare remote apare de două ori: o dată pentru a lua commit-uri de la el (fetch) și o
-dată pentru a-i trimite commit-uri (push). De obicei ambele sunt aceeași adresă.
+dată pentru a-i trimite commit-uri (push). De obicei ambele sunt aceeași adresă. Aici e un folder, `~/server/practice.git`, scris
+întreg, cu tot cu folderul tău personal.
 
 Ca să adaugi un remote, dă-i un nume și o adresă:
 

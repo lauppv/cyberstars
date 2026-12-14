@@ -17,22 +17,29 @@ Branch-ul tău sare înapoi unde era, cu commit-urile vechi și id-urile lor vec
 
 Atenție: ORIG_HEAD se schimbă la următorul rebase, reset sau merge. Pentru mutări mai
 vechi, Git ține un jurnal cu fiecare loc în care a fost HEAD, **reflog**-ul. Îl cunoști
-cum trebuie peste câteva lecții, dar iată o privire:
+cum trebuie peste câteva lecții, dar iată o privire, în repo-ul de exerciții din locul de
+joacă, unde tocmai ți-ai mutat cu rebase branch-ul `lists` pe `main`:
 
 ```bash
 git reflog -4
 ```
 
-```text
-365ed31 HEAD@{0}: rebase (finish): returning to refs/heads/search
-365ed31 HEAD@{1}: rebase (pick): Link the search page
-82591e8 HEAD@{2}: rebase (pick): Add a search page
-c44f2e1 HEAD@{3}: rebase (start): checkout main
+```playground
+rebased
 ```
 
-Citește-l de jos în sus: rebase-ul a început, a făcut din nou fiecare commit și a
-terminat. `HEAD@{2}` înseamnă „unde era HEAD acum două mutări”. Rândul de imediat sub
-`rebase (start)` e locul în care erai înainte să înceapă rebase-ul.
+```text
+cf445ad HEAD@{0}: rebase (finish): returning to refs/heads/lists
+cf445ad HEAD@{1}: rebase (pick): Add a lesson about lists
+195d7f2 HEAD@{2}: rebase (start): checkout main
+4917e06 HEAD@{3}: checkout: moving from main to lists
+```
+
+Citește-l de jos în sus: ai trecut pe `lists`, rebase-ul a început, ți-a făcut din nou
+commit-ul și a terminat. `HEAD@{2}` înseamnă „unde era HEAD acum două mutări”. Rândul de
+imediat sub `rebase (start)`, `4917e06`, e locul în care erai înainte să înceapă
+rebase-ul. În locul de joacă, `git reset --hard ORIG_HEAD` răspunde
+`HEAD is now at 4917e06 Add a lesson about lists`: commit-ul vechi s-a întors.
 
 Ca orice `reset --hard`, asta aruncă schimbările pe care nu le-ai pus în commit, așa că
 verifică întâi `git status`.

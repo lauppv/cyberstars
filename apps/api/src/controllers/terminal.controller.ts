@@ -41,7 +41,7 @@ async function mayOpenCourse(req: Request, courseKey: string): Promise<boolean> 
 export async function createSession(req: Request, res: Response, next: NextFunction) {
   try {
     const owner = resolveOwnerKey(req)!;
-    const { project, fresh, courseKey, lessonSlug, lang } = req.body;
+    const { project, fresh, courseKey, lessonSlug, lang, playground } = req.body;
     if (!project && !(await mayOpenCourse(req, courseKey))) {
       throw new AppError(404, 'Lesson not found');
     }
@@ -53,7 +53,15 @@ export async function createSession(req: Request, res: Response, next: NextFunct
           req.user?.id ? { userId: req.user.id, fresh } : undefined,
           lang,
         )
-      : await sessionService.createSession(courseKey, lessonSlug, owner, lang, guestIpOf(req));
+      : playground
+        ? await sessionService.createPlaygroundSession(
+            courseKey,
+            lessonSlug,
+            playground,
+            owner,
+            guestIpOf(req),
+          )
+        : await sessionService.createSession(courseKey, lessonSlug, owner, lang, guestIpOf(req));
     res.json(session);
   } catch (err) {
     next(err);

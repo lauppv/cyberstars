@@ -8,8 +8,17 @@ since it split off, and makes them again, one by one, on top of the branch you n
 rebase means to give something a new base, a new starting point.
 
 ```bash
-git switch search
+git switch lists
 git rebase main
+```
+
+Try it in the playground. In its practice repository you are on `lists`, which started
+before Sofia's and Diego's newest commits on `main`. `git rebase main` answers
+`Successfully rebased and updated refs/heads/lists.`, and
+`git log --oneline --graph --all -4` then draws one straight line, your lesson on top:
+
+```playground
+behind-branch
 ```
 
 ```guess

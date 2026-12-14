@@ -10,6 +10,19 @@ dată, numește remote-ul și branch-ul:
 git push -u origin search
 ```
 
+Încearcă în locul de joacă. În copia lui a repo-ului de exerciții ești pe un branch nou,
+`search`, cu un commit pe care serverul nu-l are:
+
+```playground
+new-branch
+```
+
+```text
+To /home/student/server/practice.git
+ * [new branch]      search -> search
+branch 'search' set up to track 'origin/search'.
+```
+
 Asta face `search` pe server. `-u` (de la „upstream”, branch-ul pe care îl urmează al
 tău) îi spune lui `search` al tău să urmeze `origin/search` de acum înainte. După asta,
 un simplu `git push` pe branch-ul ăsta nu mai are nevoie de nume, și nici `git pull`, pe
@@ -22,8 +35,8 @@ următorul `git push` simplu te întreabă unde să-l trimită.
 pătrate:
 
 ```text
-  main    5314f7f [origin/main] Add a footer
-* search  a1b2c3d [origin/search] Add a search box
+  main   017afad [origin/main] Add a lesson about loops
+* search 45b0a15 [origin/search] Add a search box
 ```
 
 ---

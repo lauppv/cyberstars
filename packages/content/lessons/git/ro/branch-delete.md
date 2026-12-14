@@ -9,13 +9,21 @@ mai e necesar, iar numele vechi doar lungesc lista. Șterge un branch cu `-d`:
 git branch -d search
 ```
 
-Pleacă doar eticheta. Commit-urile rămân, pentru că le are `main`.
+Pleacă doar eticheta. Commit-urile rămân, pentru că le are `main`. Încearcă în locul de
+joacă: în repo-ul lui de exerciții, `search` e unit în `main`, iar Git răspunde
+`Deleted branch search (was 2266b82).`, id-ul pe care stătea eticheta.
+
+```playground
+branches
+```
 
 `-d` e atent: refuză să șteargă un branch ale cărui commit-uri nu le are niciun alt
-branch, pentru că acele commit-uri s-ar pierde:
+branch, pentru că acele commit-uri s-ar pierde. În locul de joacă, `try-red` al Camillei
+n-a fost unit niciodată, așa că `git branch -d try-red` primește:
 
 ```text
-error: The branch 'search' is not fully merged.
+error: The branch 'try-red' is not fully merged.
+If you are sure you want to delete it, run 'git branch -D try-red'.
 ```
 
 Așa că `-d` e sigur de încercat: pe un branch unit șterge, pe unul neunit spune nu. `-D`,

@@ -39,6 +39,24 @@ printf '*.tmp\nbuild/\n' > .gitignore
 Apoi verifică cu `git status`: ce ai scris în listă a dispărut, iar `.gitignore` apare ca
 fișier nou.
 
+Încearcă în locul de joacă. Repo-ul lui de exerciții are `notes.tmp`, un folder `build`
+și `secrets.txt`, iar `git status` le arată pe toate trei ca neurmărite. Scrie un
+`.gitignore` cu cele trei tipare de mai sus, în panoul de fișiere sau cu
+`printf '*.tmp\nbuild/\nsecrets.txt\n' > .gitignore`, și întreabă din nou:
+
+```playground
+to-ignore
+```
+
+```text
+On branch main
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.gitignore
+
+nothing added to commit but untracked files present (use "git add" to track)
+```
+
 ---
 
 ## Misiune: Nevăzute

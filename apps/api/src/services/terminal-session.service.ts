@@ -10,6 +10,8 @@ import {
   type TerminalFileSave,
   type TerminalFilesView,
   type GitRepoView,
+  type PlaygroundSetups,
+  PLAYGROUND_NAME,
 } from '@cyberstars/shared/terminal';
 import { GIT_COURSE_KEY } from '@cyberstars/shared/constants';
 import { findProject } from '@cyberstars/shared/projects';
@@ -32,12 +34,17 @@ const projectsRepo = () => import('../repositories/projects.repository.js');
 
 const IMAGE = LINUX_SANDBOX_IMAGE;
 const IDLE_TTL = 15 * 60 * 1000;
+// A playground is tried and left while the student reads on, so its sandbox
+// goes sooner; Restart starts it again
+const PLAYGROUND_IDLE_TTL = 10 * 60 * 1000;
 const EXEC_TIMEOUT = 5;
 // Each session is a live 128 MB sandbox container, so the total must be bounded
 // or a burst of /session calls OOMs the box. Mirrors the code sandbox's global cap.
 const MAX_SESSIONS = Number(process.env.TERMINAL_MAX_SESSIONS ?? 50);
 // A student or guest has a session per open terminal tab; past a few, a new
-// one closes their oldest, so a script can't pile them up.
+// one closes their oldest, so a script can't pile them up. A playground
+// closes their other playground first, and is the one to go before a
+// lesson's terminal, so trying one never takes the mission's away.
 const MAX_SESSIONS_PER_OWNER = 3;
 // A signed-in student's Linux project keeps the newest of their commands with
 // its files (MAX_KEPT_FILES_BYTES), for its checks, at most so many and so
@@ -90,6 +97,8 @@ interface Session {
   repo?: GitRepoView;
   // One with a file panel: every answer carries the home folder's files
   filePanel?: boolean;
+  // A playground's (`<slug>-play.json`): no lesson, so never judged
+  playground?: boolean;
 }
 
 // A lesson's identity as its session keeps it: the check judges this lesson,
@@ -159,7 +168,7 @@ function startGC() {
   gcTimer = setInterval(() => {
     const now = Date.now();
     for (const [id, s] of sessions) {
-      if (now - s.lastActivity > IDLE_TTL) {
+      if (now - s.lastActivity > (s.playground ? PLAYGROUND_IDLE_TTL : IDLE_TTL)) {
         destroySession(id).catch(() => {});
       }
     }
@@ -184,6 +193,20 @@ export function loadSetup(
   const filePath = path.join(base, `${lessonSlug}-setup.json`);
   if (!fs.existsSync(filePath)) return null;
   return JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+}
+
+// A lesson's playground: the setup its `<slug>-play.json` keeps under
+// `name`, the same in every language. A lesson or a name that has none is
+// "not found".
+export function loadPlayground(courseKey: string, lessonSlug: string, name: string): TerminalSetup {
+  if (!PLAYGROUND_NAME.test(lessonSlug) || !PLAYGROUND_NAME.test(name)) {
+    throw new AppError(404, 'Playground not found');
+  }
+  const filePath = path.join(contentDir(courseKey), `${lessonSlug}-play.json`);
+  if (!fs.existsSync(filePath)) throw new AppError(404, 'Playground not found');
+  const setups = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as PlaygroundSetups;
+  if (!Object.hasOwn(setups, name)) throw new AppError(404, 'Playground not found');
+  return setups[name];
 }
 
 // A Linux project's starting files sit beside its steps
@@ -211,6 +234,25 @@ export function createSession(
       git: courseKey === GIT_COURSE_KEY,
     }),
     `lesson ${courseKey}/${lessonSlug} (${lang ?? 'en'})`,
+  );
+}
+
+// A playground of a lesson's text: its own sandbox, judged by nothing, so a
+// check on it is turned away as one on another lesson's session is
+export function createPlaygroundSession(
+  courseKey: string,
+  lessonSlug: string,
+  name: string,
+  ownerKey: string,
+  guestIp?: string,
+): Promise<TerminalSessionInfo> {
+  return named(
+    startSession(loadPlayground(courseKey, lessonSlug, name), ownerKey, guestIp, {
+      git: courseKey === GIT_COURSE_KEY,
+      playground: true,
+      beside: { courseKey, lessonSlug },
+    }),
+    `playground ${courseKey}/${lessonSlug} ${name}`,
   );
 }
 
@@ -292,20 +334,49 @@ interface SessionKind {
   keepClaim?: object;
   projectLang?: ProjectLang;
   git?: boolean;
+  playground?: boolean;
+  // The lesson a playground sits in, whose terminal its room never comes from
+  beside?: Pick<SessionLesson, 'courseKey' | 'lessonSlug'>;
 }
 
 async function startSession(
   setup: TerminalSetup | null,
   ownerKey: string,
   guestIp: string | undefined,
-  { lesson, project, keeperId, kept = null, keepClaim, projectLang, git }: SessionKind,
+  {
+    lesson,
+    project,
+    keeperId,
+    kept = null,
+    keepClaim,
+    projectLang,
+    git,
+    playground,
+    beside,
+  }: SessionKind,
 ): Promise<TerminalSessionInfo> {
   let cwd = kept?.cwd ?? setup?.cwd ?? '/home/student';
   let repo: GitRepoView | undefined;
   let files: TerminalFilesView | undefined;
 
-  const owned = [...sessions].filter(([, s]) => s.ownerKey === ownerKey);
-  if (owned.length >= MAX_SESSIONS_PER_OWNER) void destroySession(owned[0][0]);
+  let owned = [...sessions].filter(([, s]) => s.ownerKey === ownerKey);
+  if (playground) {
+    for (const [id, s] of owned) if (s.playground) void destroySession(id);
+    owned = owned.filter(([, s]) => !s.playground);
+  }
+  if (owned.length >= MAX_SESSIONS_PER_OWNER) {
+    // A playground's room comes from the oldest terminal of another lesson,
+    // never from the one of the page it is on; when every one is of that
+    // lesson (the same lesson in three tabs), it starts beside them, one over
+    // the cap at most, as an owner has one playground
+    const gone = beside
+      ? owned.find(
+          ([, s]) =>
+            s.lesson?.courseKey !== beside.courseKey || s.lesson?.lessonSlug !== beside.lessonSlug,
+        )
+      : (owned.find(([, s]) => s.playground) ?? owned[0]);
+    if (gone) void destroySession(gone[0]);
+  }
   if (guestIp) makeRoomForGuest(guestIp);
   // Bound total live containers before spinning up another one.
   if (sessions.size >= MAX_SESSIONS) evictLruIdleSession(ownerKey);
@@ -332,6 +403,7 @@ async function startSession(
     keepClaim,
     git,
     filePanel: setup?.filePanel === true,
+    playground,
   };
   sessions.set(sessionId, session);
   executing.add(sessionId);

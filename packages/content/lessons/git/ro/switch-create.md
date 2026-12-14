@@ -15,6 +15,20 @@ Schimbările tale care nu sunt în commit vin cu tine, așa că poți începe un
 
 Commit-urile pe care le faci acum merg pe branch-ul nou. `main` rămâne unde era.
 
+Încearcă în locul de joacă. În repo-ul lui de exerciții ai început o casetă de căutare
+pe pagina principală, încă pe `main` și fără commit:
+
+```playground
+started
+```
+
+```text
+Switched to a new branch 'search'
+```
+
+Asta răspunde `git switch -c search`. `git status --short` arată încă ` M home.html`:
+schimbarea ta a venit cu tine pe branch-ul nou.
+
 ```guess
 {
   "command": "git switch -c contact-page",

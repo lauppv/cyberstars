@@ -5,13 +5,23 @@ Lukas: Nope, that's me, I pushed a README change a minute ago. Pull first, then 
 
 Here is what happened. The server's `main` moved since you last pulled: it has a commit
 you don't have. If your push went through, the server's `main` would jump to your
-commit, and Lukas's commit would be lost. So Git refuses:
+commit, and Lukas's commit would be lost. So Git refuses. Try it in the playground: in
+its practice repository, you committed a contact page, and Lukas pushed a change to
+the README after you cloned. Run `git push`:
+
+```playground
+rejected
+```
 
 ```text
+To /home/student/server/practice.git
  ! [rejected]        main -> main (fetch first)
-error: failed to push some refs
+error: failed to push some refs to '/home/student/server/practice.git'
 hint: Updates were rejected because the remote contains work that you do
-hint: not have locally.
+hint: not have locally. This is usually caused by another repository pushing
+hint: to the same ref. You may want to first integrate the remote changes
+hint: (e.g., 'git pull ...') before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 ```
 
 "Rejected" means refused, and "refs" is Git's word for branch and tag names. The hint
@@ -26,6 +36,9 @@ and the push goes through.
 git pull
 git push
 ```
+
+In the playground, `git pull` answers `Merge made by the 'ort' strategy.`, and the
+second `git push` goes through.
 
 ```guess
 {

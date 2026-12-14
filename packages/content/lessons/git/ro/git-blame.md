@@ -3,28 +3,33 @@ Lukas: Cineva a pus un punct la sfârșitul footer-ului, și Maya zice că nu-ș
 ```
 
 **git blame** arată, pentru fiecare rând al unui fișier, ultimul commit care l-a
-schimbat:
+schimbat. Încearcă în locul de joacă, pe culorile repo-ului de exerciții:
+
+```playground
+history
+```
 
 ```bash
-git blame menu.css
+git blame colours.css
 ```
 
 ```text
-^02bc6aa (Lena Fischer 2026-01-12 09:20:00 +0000 1) nav {
-a17e0b31 (Tom Becker   2026-02-03 15:02:00 +0000 2)   color: gold;
-^02bc6aa (Lena Fischer 2026-01-12 09:20:00 +0000 3) }
+018aa374 (Sofia Rossi 2026-02-03 14:05:00 +0000 1) h1 {
+670c6aba (Sofia Rossi 2026-02-06 12:10:00 +0000 2)   color: teal;
+018aa374 (Sofia Rossi 2026-02-03 14:05:00 +0000 3) }
 ```
 
 Fiecare rând începe cu id-ul scurt al commit-ului, apoi, în paranteze, autorul, data și
 numărul rândului, iar după paranteze rândul propriu-zis. Un `^` în fața id-ului înseamnă
-că rândul vine din primul commit.
+că rândul vine din primul commit: `git blame home.html` în locul de joacă începe
+majoritatea rândurilor cu `^b07ca94`, primul commit al lui Lukas.
 
 Numele („blame” înseamnă a da vina) sună dur, dar nu e despre a da vina pe cineva.
 Răspunde la întrebarea „de ce e rândul ăsta așa?”: cu id-ul, `git show` deschide
 commit-ul și mesajul lui, care ar trebui să spună de ce.
 
-Pentru un fișier lung, `-L` arată doar câteva rânduri: `git blame -L 10,12 menu.css`
-arată rândurile de la 10 la 12.
+Pentru un fișier lung, `-L` arată doar câteva rânduri: `git blame -L 7,8 home.html`
+arată rândurile 7 și 8.
 
 ---
 

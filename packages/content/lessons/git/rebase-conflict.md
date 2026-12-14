@@ -3,11 +3,18 @@ Maya: Diego made the title louder on main, and your branch renames it. When you 
 ```
 
 A rebase makes your commits again one by one, so a conflict can stop it at any of them.
-Git tells you which commit it couldn't make again:
+Git tells you which commit it couldn't make again. Try it in the playground: in its
+practice repository your branch `greeting` says "Hello there" in the home page's title,
+and Diego made the same title louder on `main`. On `greeting`, run `git rebase main`.
+Among Git's hints, these two lines say what happened:
+
+```playground
+clash
+```
 
 ```text
-CONFLICT (content): Merge conflict in index.html
-error: could not apply 4b0841d... Rename the site
+CONFLICT (content): Merge conflict in home.html
+error: could not apply 902c121... Say hello there
 ```
 
 You solve it as always: fix the file, remove the markers, and `git add` it. Then,

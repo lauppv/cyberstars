@@ -9,13 +9,35 @@ is already in a commit stays tracked, even if you add its name to `.gitignore`.
 To stop tracking it, remove it from the repository but not from your folder:
 
 ```bash
-git rm --cached secrets.txt
+git rm --cached api-key.txt
 ```
 
 `--cached` means "only from the staging area". Without it, `git rm` would delete the
 file from your folder too. The removal is staged, so the next commit takes the file out
 of the project. Add its name to `.gitignore` in the same commit, so it can't come back
 by accident.
+
+Try it in the playground. In its practice repository, Lukas committed `api-key.txt` by
+mistake. Stop tracking it and run `git status`:
+
+```playground
+tracked-key
+```
+
+```text
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	deleted:    api-key.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	api-key.txt
+```
+
+The same file twice: deleted from the project in the staging area, and still in your
+folder, untracked. `ls` still lists it. Once `.gitignore` names it, the second part
+goes away.
 
 ### The old commits still have it
 

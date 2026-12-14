@@ -4,14 +4,31 @@ Lukas: Ai văzut un istoric plin de commit-uri. Vrei să vezi unde le ține Git?
 
 În lecția despre `git init`, Git a făcut un folder ascuns numit `.git`. Folderul ăsta
 **este** repository-ul: fiecare commit și tot istoricul stau în el. Fișierele din jur
-sunt doar versiunea la care lucrezi acum. Hai să-l deschidem:
+sunt doar versiunea la care lucrezi acum.
+
+Hai să deschidem unul, în repo-ul de exerciții din locul de joacă. Toate comenzile din
+lecția asta merg acolo, iar repo-ul echipei din dreapta rămâne pentru misiune:
+
+```playground
+practice
+```
 
 ```bash
 ls .git
 ```
 
 ```text
-HEAD  config  description  hooks  index  info  logs  objects  refs
+COMMIT_EDITMSG
+HEAD
+branches
+config
+description
+hooks
+index
+info
+logs
+objects
+refs
 ```
 
 Nu trebuie să știi fiecare nume. Astea sunt cele care contează:
@@ -43,13 +60,13 @@ cat .git/refs/heads/main
 ```
 
 ```text
-5314f7f20ee366191908174abcd59d3c08dd8ae0
+bea0828d63e9cb6dc121e7bbd1ac274d67250ddf
 ```
 
 Un singur rând: un id întreg de commit. Asta e tot ce e un branch ca `main`: un fișier
 mic care ține id-ul celui mai nou commit al lui. Când faci un commit, Git scrie id-ul
-nou în fișierul ăsta, și așa urcă eticheta `main` în panou. Iar id-ul scurt din panou
-sunt primele șapte caractere din ăsta.
+nou în fișierul ăsta, și așa urcă eticheta `main` în panou. Iar id-ul scurt din panoul
+locului de joacă, `bea0828`, sunt primele șapte caractere din ăsta.
 
 Ultima întrebare: ce e în commit-ul ăla? `git cat-file -p` afișează ce ține Git într-unul
 dintre obiectele lui. E ca `cat`, dar pentru fișierele lui Git, iar `-p` îi cere să-l
@@ -60,12 +77,12 @@ git cat-file -p HEAD
 ```
 
 ```text
-tree 038f6b3004ef7887d20acf7286613e1855842ca1
-parent 962bf63092559fda84d0d6ff1b9e906dc0cc9b82
-author Diego Herrera <diego@example.com> 1772799000 +0000
-committer Diego Herrera <diego@example.com> 1772799000 +0000
+tree 88e7bef89f975f12f5b41d07bc4ebdce4183c9fa
+parent 018aa3740f057657b7b3ff89e8cc3bca703f8067
+author Diego Herrera <diego@example.com> 1770222600 +0000
+committer Diego Herrera <diego@example.com> 1770222600 +0000
 
-Add a footer
+Add the scores
 ```
 
 Rând cu rând:

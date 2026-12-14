@@ -9,22 +9,36 @@ opțiuni îl transformă într-o hartă a întregului repository:
 - `--graph` desenează liniile istoricului lângă commit-uri, cu `|`, `/` și `\`;
 - `--oneline` păstrează un commit pe rând, ca desenul să încapă pe ecran.
 
+Iată-le pe repo-ul de exerciții din locul de joacă:
+
 ```bash
 git log --graph --oneline --all
 ```
 
+```playground
+branches
+```
+
 ```text
-*   e1f2a3b Merge branch 'login'
+*   247b010 Merge branch 'scores-table'
 |\
-| * c4d5e6f Add the login form
-* | 7a8b9c0 Fix the menu
+| * e6ea7ad Add kim to the scores
+* | 2266b82 Add a search box
 |/
-* 0d1e2f3 Start the project
+| * 533c931 Try a red heading
+|/
+* 017afad Add a lesson about loops
+* d118989 Say hello on the home page
+* bea0828 Add the scores
+* 018aa37 Add the colours
+* b07ca94 Start the practice site
 ```
 
 Hai să-l citim de jos în sus, cum a crescut istoricul. Fiecare `*` e un commit. După
-`Start the project`, linia se desparte în două: o parte a primit `Fix the menu`, cealaltă
-`Add the login form`. Sus, cele două linii se unesc din nou în commit-ul de merge. E
+`Add a lesson about loops`, linia se desparte în trei. `Try a red heading` e pe un
+branch al lui și nu se unește cu nimic. Celelalte două părți au primit
+`Add a search box` și `Add kim to the scores`, iar sus se unesc din nou în commit-ul de
+merge. Fără `--all`, titlul roșu al Camillei n-ar apărea deloc. E
 același desen ca graful din panou, făcut din litere.
 
 Adaugă `--decorate` ca să vezi numele branch-urilor lângă commit-urile lor.

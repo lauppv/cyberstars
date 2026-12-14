@@ -6,16 +6,29 @@ Lukas: Pentru notele de release îmi trebuie primul motto al site-ului, din READ
 proiectul exact cum era atunci. Dă-i commit-ul cu `--detach`:
 
 ```bash
-git switch --detach 02bc6aa
+git switch --detach b07ca94
 ```
 
 Folderul tău conține acum fișierele din commit-ul acela. Le poți citi, rula, te poți
 uita în jur, ca la o vizită la muzeul propriului proiect. (Comanda mai veche
-`git checkout 02bc6aa` face același lucru.)
+`git checkout b07ca94` face același lucru.)
+
+Încearcă în locul de joacă. `b07ca94` e primul commit al repo-ului lui de exerciții:
+
+```playground
+history
+```
+
+```text
+HEAD is now at b07ca94 Start the practice site
+```
+
+Acolo, `cat README.md` arată primele cuvinte ale README-ului, `A place to try Git.`,
+fără rândul despre Lukas, venit mai târziu.
 
 ```guess
 {
-  "command": "git switch --detach 33eed72",
+  "command": "git switch --detach HEAD~2",
   "answer": 2,
   "why": "Când vizitezi un commit, se mută doar HEAD. main rămâne unde era, așa că nu se pierde nimic și te poți întoarce.",
   "choices": [

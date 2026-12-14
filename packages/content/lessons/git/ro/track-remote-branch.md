@@ -3,9 +3,16 @@ Diego: Am făcut push la branch-ul meu profile-page pe server. Poți să adaugi 
 ```
 
 O clonă primește fiecare branch al serverului, dar doar ca **branch-uri de urmărire**,
-de exemplu `origin/profile-page`: o fotografie a branch-ului de pe server. Te poți uita
+de exemplu `origin/search`: o fotografie a branch-ului de pe server. Te poți uita
 la o fotografie, dar nu poți face commit-uri pe ea. `git branch -a` arată toate
 branch-urile, ale tale și fotografiile (`-a` vine de la „all”, toate):
+
+Încearcă în locul de joacă. Pe serverul lui de exerciții, Sofia a făcut push la un branch
+numit `search`, iar copia de acolo a fost clonată după asta:
+
+```playground
+server-branch
+```
 
 ```bash
 git branch -a
@@ -15,28 +22,28 @@ git branch -a
 * main
   remotes/origin/HEAD -> origin/main
   remotes/origin/main
-  remotes/origin/profile-page
+  remotes/origin/search
 ```
 
 Cele care încep cu `remotes/` sunt fotografiile. `origin/HEAD -> origin/main` spune doar
 care e branch-ul principal al serverului. Îl poți ignora.
 
 Ca să lucrezi pe branch-ul serverului, treci pe el după numele simplu, fără `origin/`.
-Git vede că nu ai încă un `profile-page` al tău, dar există un `origin/profile-page`,
+Git vede că nu ai încă un `search` al tău, dar există un `origin/search`,
 așa că îți face unul care îl **urmărește** (tracks):
 
 ```bash
-git switch profile-page
+git switch search
 ```
 
 ```text
-Switched to a new branch 'profile-page'
-branch 'profile-page' set up to track 'origin/profile-page'.
+Switched to a new branch 'search'
+branch 'search' set up to track 'origin/search'.
 ```
 
 „Urmărește” înseamnă că cele două sunt în pereche, ca doi colegi de bancă: `git status`
 le compară, iar `git pull` și `git push` simple pe branch-ul ăsta merg la
-`origin/profile-page`, fără să-l numești.
+`origin/search`, fără să-l numești.
 
 `git branch -vv` arată fiecare branch cu cel pe care îl urmărește, și cu cât e înainte
 sau în urmă.

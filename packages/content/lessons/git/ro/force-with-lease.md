@@ -6,6 +6,14 @@ Oliver: Branch-ul tău search e pe server, dar a pornit înainte de lecția Sofi
 propriul tău branch, un pull al `main`-ului de pe server cu `--rebase` îți mută
 commit-urile branch-ului deasupra celui mai nou `main`:
 
+Încearcă în locul de joacă. În repo-ul lui de exerciții, branch-ul tău `lists` e deja pe
+server, iar Sofia a făcut între timp push la o reparație pe `main`. Pe `lists`, rulează
+`git pull --rebase origin main`, apoi un `git push` simplu:
+
+```playground
+old-base
+```
+
 ```bash
 git pull --rebase origin main
 ```
@@ -14,7 +22,7 @@ Dar branch-ul ăsta era deja pe server, iar commit-urile lui au acum id-uri noi.
 le are încă pe cele vechi, așa că un push simplu e refuzat:
 
 ```text
- ! [rejected]        search -> search (non-fast-forward)
+ ! [rejected]        lists -> lists (non-fast-forward)
 ```
 
 „Non-fast-forward” înseamnă că branch-ul de pe server nu poate pur și simplu să înainteze
@@ -28,6 +36,9 @@ dată. Așa nu ștergi niciodată un commit pe care l-a trimis între timp un co
 ```bash
 git push --force-with-lease
 ```
+
+În locul de joacă răspunde cu un `+` și `(forced update)`: `lists` de pe server a fost
+înlocuit cu al tău.
 
 Nu forța niciodată push-ul pe `main` sau pe vreun branch pe care lucrează și alții.
 

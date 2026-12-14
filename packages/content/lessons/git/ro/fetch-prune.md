@@ -6,16 +6,22 @@ Lukas: Am șters dark-mode și old-test de pe server, erau terminate. Dar pun pa
 că un branch șters pe server rămâne în lista ta ca o fotografie veche,
 `origin/old-branch`, pentru totdeauna:
 
+Încearcă în locul de joacă. Pe serverul lui de exerciții, branch-urile `old-menu` și
+`try-red` au fost șterse după ce a fost clonată copia:
+
+```playground
+deleted-on-server
+```
+
 ```bash
 git branch -r
 ```
 
 ```text
   origin/HEAD -> origin/main
-  origin/dark-mode
   origin/main
-  origin/old-test
-  origin/profile-page
+  origin/old-menu
+  origin/try-red
 ```
 
 (`-r` arată doar branch-urile de urmărire, fotografiile.)
@@ -28,9 +34,9 @@ git fetch --prune
 ```
 
 ```text
-From /home/student/server/cyberstars
- - [deleted]         (none)     -> origin/dark-mode
- - [deleted]         (none)     -> origin/old-test
+From /home/student/server/practice
+ - [deleted]         (none)     -> origin/old-menu
+ - [deleted]         (none)     -> origin/try-red
 ```
 
 Atinge doar fotografiile `origin/...`, niciodată branch-urile tale. Mulți îl fac

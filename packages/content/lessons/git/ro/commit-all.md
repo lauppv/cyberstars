@@ -8,51 +8,70 @@ deodată: pune în staging fiecare schimbare din fișierele pe care Git le urmă
 și le pune în commit. `a` vine de la „all” (tot).
 
 ```bash
-git commit -a -m "Link the about and contact pages"
+git commit -a -m "Make the home page green"
 ```
 
 Două opțiuni scurte se pot lipi într-una: `-a -m` devine `-am`.
 
 ```bash
-git commit -am "Link the about and contact pages"
+git commit -am "Make the home page green"
 ```
+
+Iată ce face, într-un repo de exerciții unde s-au schimbat două fișiere urmărite, iar un
+fișier nou, `todo.txt`, ține notițele cuiva:
 
 ```places
 {
   "steps": [
     {
-      "caption": "Două fișiere urmărite s-au schimbat, iar notes.txt e nou.",
+      "caption": "S-au schimbat două fișiere urmărite, iar todo.txt e nou.",
       "folder": [
-        "index.html",
-        "style.css",
-        "notes.txt"
+        "colours.css",
+        "home.html",
+        "todo.txt"
       ],
       "staged": [],
       "history": [
-        "Add the about page"
+        "Add a lesson about loops"
       ]
     },
     {
       "caption": "-a ia doar schimbările din fișierele urmărite. Fișierul nou rămâne unde e.",
-      "command": "git commit -am \"Link the about and contact pages\"",
+      "command": "git commit -am \"Make the home page green\"",
       "folder": [
-        "notes.txt"
+        "todo.txt"
       ],
       "staged": [],
       "history": [
-        "Link the about and contact pages",
-        "Add the about page"
+        "Make the home page green",
+        "Add a lesson about loops"
       ]
     }
   ]
 }
 ```
 
+Încearcă în locul de joacă, pe repo-ul acela de exerciții. Rulează întâi `git status`,
+apoi commit-ul, apoi din nou `git status`:
+
+```playground
+two-and-new
+```
+
+```text
+[main 236b33b] Make the home page green
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+```
+
+Ambele fișiere schimbate au intrat în commit, iar ultimul `git status` arată încă
+`todo.txt` la "Untracked files". Id-ul tău e altul, pentru că ai făcut commit-ul în alt
+moment.
+
 Două lucruri de ținut minte:
 
 - `-a` nu ia niciodată un fișier **nou**. Git nu-l urmărește încă, așa că un fișier nou
-  are mereu nevoie întâi de propriul `git add`. Aici asta te ajută: notițele tale rămân
-  pe dinafară;
+  are mereu nevoie întâi de propriul `git add`. Asta te ajută când fișierul nou sunt
+  doar niște notițe;
 - `-a` ia **fiecare** schimbare din fișierele urmărite de Git, chiar și pe cele pe care
   le-ai uitat. Rulează întâi `git status`, ca să nu intre nimic din greșeală.
 

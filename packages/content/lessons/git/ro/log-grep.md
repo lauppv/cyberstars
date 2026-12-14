@@ -5,12 +5,24 @@ Camille: Pentru notițele lunare am nevoie de fiecare reparație pe care am făc
 `--grep` filtrează după **mesaj**: păstrează commit-urile al căror mesaj conține textul
 pe care îl dai. Numele vine de la `grep`, comanda din Linux care caută în text.
 
-```bash
-git log --oneline --grep=footer
+Încearcă în locul de joacă, pe repo-ul de exerciții:
+
+```playground
+history
 ```
 
-Și aici contează literele mari: `--grep=fix` nu găsește `Fix the footer`. Adaugă `-i`
-ca să nu mai conteze. `i` vine de la „ignore case”, adică „nu ține cont dacă literele
+```bash
+git log --oneline --grep=lesson
+```
+
+```text
+36b2078 Add a lesson about lists
+017afad Add a lesson about loops
+```
+
+Și aici contează literele mari: `--grep=fix` nu găsește nimic acolo, pentru că
+reparațiile lui sunt scrise `Fix the heading colour` și `Fix the hello line`. Adaugă
+`-i` ca să nu mai conteze. `i` vine de la „ignore case”, adică „nu ține cont dacă literele
 sunt mari sau mici”:
 
 ```bash

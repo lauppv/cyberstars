@@ -2,7 +2,13 @@
 Diego: I put links in the footer, on my branch new-footer. Can you have a look before I merge it?
 ```
 
-To work on a branch, or just to look at it, you **switch** to it:
+To work on a branch, or just to look at it, you **switch** to it. Try it in the
+playground: in its practice repository, Sofia put a search box on the home page, on a
+branch called `search`:
+
+```playground
+search-branch
+```
 
 ```bash
 git switch search
@@ -15,8 +21,9 @@ Switched to branch 'search'
 Two things happen. HEAD moves to that branch: in the panel, `HEAD →` jumps to the
 `search` label. And Git changes the files in your folder to match the branch's newest
 commit. A file the branch changed now looks the way the branch has it. Switch back, and
-it looks the way `main` has it again. It's like having one desk where Git swaps the
-papers for you.
+it looks the way `main` has it again. In the playground, `cat home.html` on `search`
+shows Sofia's `<input placeholder="Search">`, and after `git switch main` it is gone.
+It's like having one desk where Git swaps the papers for you.
 
 That is why Git asks you to commit, or put aside, your changes before switching: they
 could be overwritten. With a clean `git status`, switching is always safe.
@@ -25,63 +32,63 @@ could be overwritten. With a clean `git status`, switching is always safe.
 {
   "steps": [
     {
-      "caption": "HEAD is on main. Diego's commit is on new-footer, one step ahead.",
+      "caption": "HEAD is on main. Sofia's commit is on search, one step ahead.",
       "commits": [
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Add links to the footer"
+          "subject": "Add a search box"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Add a lesson about loops"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Say hello on the home page"
         }
       ],
       "branches": {
         "main": "c1",
-        "new-footer": "c2"
+        "search": "c2"
       },
       "head": "main"
     },
     {
-      "caption": "HEAD moves to new-footer, and the folder now has Diego's files.",
-      "command": "git switch new-footer",
+      "caption": "HEAD moves to search, and the folder now has Sofia's files.",
+      "command": "git switch search",
       "commits": [
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Add links to the footer"
+          "subject": "Add a search box"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Add a lesson about loops"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Say hello on the home page"
         }
       ],
       "branches": {
         "main": "c1",
-        "new-footer": "c2"
+        "search": "c2"
       },
-      "head": "new-footer"
+      "head": "search"
     }
   ]
 }

@@ -204,6 +204,11 @@ describe('planChecks', () => {
     ]);
   });
 
+  it('grades a terminal lesson whose playgrounds changed, which starts them', () => {
+    const targets = targetsOf(planChecks(['packages/content/lessons/git/git-status-play.json']));
+    expect(targets).toEqual(['git/git-status']);
+  });
+
   it('grades every terminal lesson, EN only, when the terminal or its image changed', () => {
     for (const file of [
       'apps/api/src/services/terminal-session.service.ts',

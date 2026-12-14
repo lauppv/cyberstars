@@ -8,27 +8,36 @@ because no branch shows them any more. But Git keeps them for a while, and it re
 everywhere HEAD has been. That record is the **reflog**, short for "reference log": a
 diary of where you went.
 
+Try it in the playground. In its practice repository, you made two commits on a branch
+called `lists`, went back to `main`, and deleted `lists` with `-D`. Here are the first
+five lines of its reflog (the rest is the practice repository's older commits):
+
 ```bash
 git reflog
 ```
 
+```playground
+deleted-branch
+```
+
 ```text
-5314f7f HEAD@{0}: checkout: moving from search to main
-e94c8c9 HEAD@{1}: commit: Add search results
-fe00fbf HEAD@{2}: commit: Add a search box
-5314f7f HEAD@{3}: checkout: moving from main to search
+017afad HEAD@{0}: checkout: moving from lists to main
+f16ba9a HEAD@{1}: commit: Add an example list
+4917e06 HEAD@{2}: commit: Add a lesson about lists
+017afad HEAD@{3}: checkout: moving from main to lists
+017afad HEAD@{4}: commit: Add a lesson about loops
 ```
 
 Each line is one move of HEAD, newest first: a commit, a switch, a reset. The id at the
 start is where HEAD was after that move, and `HEAD@{1}` means "one move ago". Read this
-one from the bottom up: you switched to `search`, made two commits, and switched back
-to `main`.
+one from the bottom up: you switched to `lists`, made two commits, and switched back
+to `main`. Deleting a branch doesn't move HEAD, so it has no line of its own.
 
 To save lost work, find the last commit of it in the list, and give it a name again by
 making a branch on it:
 
 ```bash
-git branch search e94c8c9
+git branch lists f16ba9a
 ```
 
 The branch is back, with every commit under it.

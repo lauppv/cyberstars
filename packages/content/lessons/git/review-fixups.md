@@ -21,11 +21,33 @@ learned. With two fixups, mind one thing: each new commit moves `HEAD`, so `HEAD
 not the same commit before and after the first fixup. So name the commit by its id from
 `git log --oneline`, or by its message, with `:/` and the start of its subject:
 
-```bash
-git commit -a --fixup=":/Add the quiz page"
+Try it in the playground. In its practice repository your branch `lists` has three
+commits, with two mistakes: the first wrote the title as "Lsits", and the second left a
+`# TODO` after the example. Fix the title with `sed -i 's/Lsits/Lists/' lessons/lists.md`,
+then:
+
+```playground
+two-comments
 ```
 
-Make both fixups, then one rebase melts them both in.
+```bash
+git commit -a --fixup=":/Add a lesson about lists"
+```
+
+Then take out the `  # TODO` (`sed -i 's/  # TODO//' lessons/lists.md`) and commit it
+with `--fixup=":/Add an example list"`. `git log --oneline -5` now shows both fixups on
+top:
+
+```text
+b7377ef fixup! Add an example list
+547ee6c fixup! Add a lesson about lists
+0b752e4 Link the lists lesson
+23abfea Add an example list
+1831c7b Add a lesson about lists
+```
+
+Make both fixups, then one rebase melts them both in: `git rebase -i --autosquash main`
+leaves three commits again, each fixed where it belongs.
 
 ---
 

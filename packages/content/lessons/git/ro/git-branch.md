@@ -29,7 +29,13 @@ git branch
   search
 ```
 
-În panou, eticheta nouă apare lângă `main`, pe același punct.
+Încearcă-le pe amândouă în locul de joacă, pe repo-ul de exerciții:
+
+```playground
+history
+```
+
+În panoul lui, eticheta nouă apare lângă `main`, pe același punct.
 
 ```repo
 {

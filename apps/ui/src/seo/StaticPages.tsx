@@ -11,6 +11,7 @@ import remarkDirective from 'remark-directive';
 import { remarkGreen } from '../components/markdown/remarkGreen';
 import { parseFilm } from '../components/terminal/git/parseFilm';
 import { parseGuess } from '../components/terminal/git/parseGuess';
+import { parsePanel } from '../components/terminal/git/parsePanel';
 import { parseMessages } from '../components/terminal/git/parseMessages';
 import { GIT_TEAM, type Speaker } from '../components/terminal/git/team';
 import { twinPath } from '../i18n';
@@ -55,8 +56,9 @@ function fenceOf(children: ReactNode): { lang: string; source: string } | null {
 
 // A Git lesson's own fences (#737), which the app draws, in the words a
 // crawler can read instead of their JSON: a film as its steps' captions, a
-// guess as its command and why, the team's chat as a quote and the team as
-// its names and roles. A fence the app's parsers can't read stays a code
+// guess as its command and why, the team's chat as a quote, the team as
+// its names and roles, a drawn panel as its marks' words and a playground as
+// a line saying the lesson page has one. A fence the app's parsers can't read stays a code
 // block, as every other fence does.
 function gitFence(lang: string, source: string, lng: string): ReactNode | null {
   const t = i18n.getFixedT(lng);
@@ -108,6 +110,22 @@ function gitFence(lang: string, source: string, lng: string): ReactNode | null {
         ))}
       </blockquote>
     );
+  }
+  if (lang === 'panel') {
+    const read = parsePanel(source);
+    if (!('panel' in read)) return null;
+    return (
+      <ol>
+        {read.panel.marks.map((mark) => (
+          <li key={mark.part}>
+            <Words text={mark.text.replace(/\*\*/g, '')} />
+          </li>
+        ))}
+      </ol>
+    );
+  }
+  if (lang === 'playground') {
+    return <p>{t('playground.onPage')}</p>;
   }
   if (lang === 'team') {
     return (

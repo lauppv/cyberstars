@@ -6,7 +6,19 @@ Deleting a branch on your computer leaves the server's copy alone, and the other
 round. A branch on the server is deleted with a push:
 
 ```bash
-git push origin --delete old-branch
+git push origin --delete scores-table
+```
+
+Try it in the playground. In its practice repository, your branch `scores-table` is on
+the server, and Maya merged it into the server's `main`:
+
+```playground
+merged-on-server
+```
+
+```text
+To /home/student/server/practice.git
+ - [deleted]         scores-table
 ```
 
 Your own branch is deleted as before, with `git branch -d`. Remember, `-d` checks that
@@ -16,9 +28,10 @@ bring `main` up to date first, then delete the branch from `main`:
 ```bash
 git switch main
 git pull
-git branch -d search
+git branch -d scores-table
 ```
 
+After the pull, `git branch -d scores-table` answers `Deleted branch scores-table`.
 If `-d` says the branch is "not fully merged", stop and look: it usually means your
 `main` doesn't have the merge yet.
 

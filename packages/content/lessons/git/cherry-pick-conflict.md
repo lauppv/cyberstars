@@ -3,11 +3,18 @@ Lukas: The release-2.0 branch needs Oliver's footer fix from main, the one that 
 ```
 
 A cherry-pick puts a commit's change on top of another branch. When that branch changed
-the same lines, it stops with a conflict, just like a merge:
+the same lines, it stops with a conflict, just like a merge. Try it in the playground:
+in its practice repository, Lukas put the version in the home page's hello line on a
+`release` branch, and Camille fixed the same line on `main`. On `release`, run
+`git cherry-pick main`. Among Git's hints, these two lines say what happened:
+
+```playground
+release
+```
 
 ```text
-CONFLICT (content): Merge conflict in index.html
-error: could not apply 6a4b918... Add the year to the footer
+CONFLICT (content): Merge conflict in home.html
+error: could not apply 1ab2460... Fix the hello line
 ```
 
 You know the rest: fix the file, remove the markers, `git add` it. Then, as with a
@@ -21,7 +28,16 @@ It makes the commit, with the original message and author. If you change your mi
 `git cherry-pick --abort` puts the branch back as it was.
 
 The markers' sides: `HEAD` is the branch you are on, here the release branch, and the
-other side is the commit you are picking.
+other side is the commit you are picking. In the playground, `cat home.html` shows
+them:
+
+```text
+<<<<<<< HEAD
+  <p>Try anything here. v1.0</p>
+=======
+  <p>Try anything here, nothing breaks.</p>
+>>>>>>> 1ab2460 (Fix the hello line)
+```
 
 ---
 

@@ -15,15 +15,21 @@ Iată cazul ușor. Dacă `main` nu s-a mișcat de când a pornit branch-ul, n-ai
 branch-ul e pur și simplu `main` plus câteva commit-uri deasupra. Așa că Git doar mută
 eticheta `main` înainte, până la cel mai nou commit al branch-ului. Asta se numește
 **fast-forward** (derulare înainte), ca butonul care sare înainte într-un video.
+Încearcă în locul de joacă: în repo-ul lui de exerciții, branch-ul `search` al Sofiei e
+cu un commit înaintea lui `main`, iar tu ești pe `main`. Rulează `git merge search`:
 
-```text
-Updating 5314f7f..a1b2c3d
-Fast-forward
- index.html | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+```playground
+search-ready
 ```
 
-`Updating 5314f7f..a1b2c3d` spune că `main` s-a mutat de la primul commit la al doilea.
+```text
+Updating 017afad..2266b82
+Fast-forward
+ home.html | 1 +
+ 1 file changed, 1 insertion(+)
+```
+
+`Updating 017afad..2266b82` spune că `main` s-a mutat de la primul commit la al doilea.
 
 ```guess
 {

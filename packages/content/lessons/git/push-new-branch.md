@@ -10,6 +10,19 @@ time, name the remote and the branch:
 git push -u origin search
 ```
 
+Try it in the playground. In its copy of the practice repository you are on a new
+branch, `search`, with one commit the server doesn't have:
+
+```playground
+new-branch
+```
+
+```text
+To /home/student/server/practice.git
+ * [new branch]      search -> search
+branch 'search' set up to track 'origin/search'.
+```
+
 This makes `search` on the server. `-u` (for "upstream", the branch yours follows)
 tells your `search` to follow `origin/search` from now on. After that, plain `git push`
 on this branch needs no names, and neither does `git pull`, which you'll meet in a few
@@ -21,8 +34,8 @@ next plain `git push` asks you where to send it.
 `git branch -vv` shows which branch each of yours follows, in square brackets:
 
 ```text
-  main    5314f7f [origin/main] Add a footer
-* search  a1b2c3d [origin/search] Add a search box
+  main   017afad [origin/main] Add a lesson about loops
+* search 45b0a15 [origin/search] Add a search box
 ```
 
 ---

@@ -342,6 +342,26 @@ body {
 .lesson-body li {
   margin-bottom: 0.5em;
 }
+/* A playground or a drawn panel in a lesson's text is the app's own UI, so the
+   text's spacing, lists and line breaks stay out of it, and the <pre> a fence
+   comes in its monospace and its kept spaces */
+.lesson-body .lesson-embed {
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: normal;
+  word-break: normal;
+}
+.lesson-body .lesson-embed p,
+.lesson-body .lesson-embed ul,
+.lesson-body .lesson-embed ol,
+.lesson-body .lesson-embed li {
+  margin: 0;
+}
+.lesson-body .lesson-embed ul,
+.lesson-body .lesson-embed ol {
+  list-style: none;
+}
 .lesson-body table {
   width: 100%;
   border-collapse: collapse;

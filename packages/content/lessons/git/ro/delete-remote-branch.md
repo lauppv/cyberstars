@@ -6,7 +6,19 @@ Dacă ștergi un branch pe calculatorul tău, copia de pe server rămâne, și i
 branch de pe server se șterge cu un push:
 
 ```bash
-git push origin --delete old-branch
+git push origin --delete scores-table
+```
+
+Încearcă în locul de joacă. În repo-ul lui de exerciții, branch-ul tău `scores-table` e
+pe server, iar Maya l-a unit în `main`-ul serverului:
+
+```playground
+merged-on-server
+```
+
+```text
+To /home/student/server/practice.git
+ - [deleted]         scores-table
 ```
 
 Branch-ul tău se șterge ca înainte, cu `git branch -d`. Ține minte, `-d` verifică dacă
@@ -16,10 +28,11 @@ adu întâi `main` la zi, apoi șterge branch-ul de pe `main`:
 ```bash
 git switch main
 git pull
-git branch -d search
+git branch -d scores-table
 ```
 
-Dacă `-d` spune că branch-ul e "not fully merged", oprește-te și uită-te: de obicei
+După pull, `git branch -d scores-table` răspunde `Deleted branch scores-table`. Dacă
+`-d` spune că branch-ul e "not fully merged", oprește-te și uită-te: de obicei
 înseamnă că `main`-ul tău nu are încă merge-ul.
 
 ---

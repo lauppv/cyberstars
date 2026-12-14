@@ -135,9 +135,10 @@ export const SELF_FILES = [
 // packages/content/variants/trees-graphs/c/trees/reject-no-struct.c -> trees-graphs/c/trees.
 const LESSON_FILE =
   /^packages\/content\/(lessons|algorithms)\/(python|c|java|web-dev)\/(?:ro\/)?([^/]+)-(?:tests\.json|solution\.md|harness\.md)$/;
-// packages/content/lessons/linux/ro/awk-setup.json -> linux/awk
+// packages/content/lessons/linux/ro/awk-setup.json -> linux/awk (its
+// playgrounds' git/git-status-play.json -> git/git-status too)
 const TERMINAL_LESSON_FILE = new RegExp(
-  `^packages/content/lessons/(${TERMINAL_COURSE_KEYS.join('|')})/(?:ro/)?([^/]+)-(?:tests\\.json|solution\\.md|setup\\.json)$`,
+  `^packages/content/lessons/(${TERMINAL_COURSE_KEYS.join('|')})/(?:ro/)?([^/]+)-(?:tests\\.json|solution\\.md|setup\\.json|play\\.json)$`,
 );
 const VARIANT_FILE = /^packages\/content\/variants\/([^/]+)\/([^/]+)\/[^/]+$/;
 const MULTI_LESSON_FILE =

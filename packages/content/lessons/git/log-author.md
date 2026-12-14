@@ -5,29 +5,36 @@ Maya: Oliver's review is tomorrow and I'd like to see everything he committed. C
 The team's history has grown: eighteen commits by six people. Reading all of it to find
 one person's work takes a while. Luckily, `git log` can **filter** the history: show
 only the commits that match what you ask for, like a sieve that keeps only what you
-want. The first filter is the author:
+want.
+
+Try each filter in the playground. Its practice repository has ten commits by five
+people:
+
+```playground
+history
+```
+
+The first filter is the author:
 
 ```bash
-git log --author=Camille
+git log --author=Sofia
 ```
 
 `--author` keeps the commits whose author's name or email contains that text. So
-`Camille`, `Laurent` (her family name) and `camille@example.com` all find her commits.
-Careful with capital letters, because they matter: `camille` with a small `c` doesn't
+`Sofia`, `Rossi` (her family name) and `sofia@example.com` all find her commits.
+Careful with capital letters, because they matter: `sofia` with a small `s` doesn't
 match her name, only her email, which is written in small letters.
 
 Filters mix with the other options of `git log`. With `--oneline`, you get one line per
 commit:
 
 ```bash
-git log --oneline --author=Camille
+git log --oneline --author=Sofia
 ```
 
 ```text
-d9be63c Fix the footer colour
-db5db8e Style the footer
-962bf63 Make the title bigger
-e359ce6 Add the page style
+670c6ab Fix the heading colour
+018aa37 Add the colours
 ```
 
 ---
