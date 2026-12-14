@@ -24,10 +24,13 @@ interface CodeEditorProps {
 
 const transparentBg = EditorView.theme({
   '&': { backgroundColor: 'transparent' },
-  '.cm-gutters': { backgroundColor: 'transparent', borderRight: '1px solid rgba(108,92,231,0.15)' },
+  '.cm-gutters': {
+    backgroundColor: 'transparent',
+    borderRight: '1px solid rgba(197,170,123,0.15)',
+  },
   '.cm-content': { backgroundColor: 'transparent' },
   '.cm-line': { backgroundColor: 'transparent' },
-  '.cm-activeLine': { backgroundColor: 'rgba(108,92,231,0.08)' },
+  '.cm-activeLine': { backgroundColor: 'rgba(197,170,123,0.08)' },
   '.cm-activeLineGutter': { backgroundColor: 'transparent' },
 });
 
