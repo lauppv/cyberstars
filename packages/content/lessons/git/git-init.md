@@ -4,21 +4,34 @@ up.
 
 A folder on your computer is just a folder. Git doesn't watch it until you ask. To turn
 a folder into a repository, you use **git init**. "Init" is short for initialize: to
-set something up so it can start. Run it inside the folder:
+set something up so it can start. You run it inside the folder.
+
+Try it first on a folder of your own. In the playground below there is a folder called
+`notes`, with two small files and no repository yet. Go into it and set it up:
 
 ```bash
-cd quiz
+cd notes
 git init
 ```
 
-```text
-Initialized empty Git repository in /home/student/quiz/.git/
+```playground
+notes
 ```
 
-What happened? Git made a new folder inside `quiz`, called `.git`. Its name starts with
-a dot, so it is hidden: a plain `ls` doesn't show it, but `ls -a` does. This hidden
-folder is where Git keeps everything: every commit, every setting, the whole history of
-the project. Your own files stay exactly where they were.
+Git answers:
+
+```text
+Initialized empty Git repository in /home/student/notes/.git/
+```
+
+What happened? Git made a new folder inside `notes`, called `.git`. Its name starts
+with a dot, so it is hidden: a plain `ls` doesn't show it, but `ls -a` does. Try both
+in the playground. This hidden folder is where Git keeps everything: every commit,
+every setting, the whole history of the project. Your own files stay exactly where they
+were.
+
+Look at the playground's panel too. Before `git init` it said the folder isn't in a Git
+repository. After it, the panel says there are no commits yet.
 
 Never change anything inside `.git` by hand. Git's commands do that for you, safely.
 You'll have a look inside it a few lessons from now.
@@ -34,8 +47,8 @@ in your home folder, for example, Git would watch everything in there as one big
 project, all your projects mixed together. If that ever happens by mistake, don't
 panic: delete the `.git` folder it made, and nothing else is lost.
 
-A shortcut: `git init quiz` does the same as `cd quiz` and then `git init`. You give it
-the folder's name, and it sets up that folder, without moving you into it.
+A shortcut: `git init notes` does the same as `cd notes` and then `git init`. You give
+it the folder's name, and it sets up that folder, without moving you into it.
 
 ---
 

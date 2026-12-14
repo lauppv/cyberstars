@@ -1,6 +1,11 @@
-Welcome to the team. You are the newest developer at CyberStars, the site where
-people learn to code. From today you work on the site itself, together with six
-teammates.
+Welcome to the team! In this course you play a role: you are the newest developer
+on a small team that builds CyberStars, the site where people learn to code. The team,
+its repository and its history are made up for practice. Nothing you do here changes
+the real site, so you can try anything without fear. Everything else is real: the
+commands are the ones real teams type every day, and the terminal on the right runs
+real Git.
+
+Meet your six teammates:
 
 ```team
 
@@ -10,15 +15,20 @@ teammates.
 Maya: Hi, and welcome! Before you change anything, have a look at the project's history. It tells you who built what.
 ```
 
-### Why do we need Git?
+### Why does the team need Git?
 
-Imagine you write a school project with five friends, all in the same document. One
-friend deletes a page by mistake. Another one changes the title, and now nobody
-remembers what it was before. Who changed what? How do you get the old page back?
+Six people work on CyberStars at the same time: the pages, the colours, the lessons,
+the leaderboard. Think of a normal week. On Monday Camille changes the colours in
+`style.css`. On Tuesday Oliver fixes the leaderboard, in a file Camille also touched.
+On Wednesday someone deletes a lesson by mistake, and on Thursday the title of the home
+page is different, and nobody remembers what it said before.
 
-Programmers have this problem every day, with hundreds of files. So they use a
-program that remembers every version of the project for them. That program is
-**Git**.
+Who changed what, and why? How does the team get the lost lesson back? And how do two
+people change the same file without wiping out each other's work? Without help, they
+would ask in the chat and hope someone kept a copy.
+
+So the team uses a program that remembers every version of the project for them. That
+program is **Git**.
 
 ### Commits: pictures of the project
 
@@ -42,63 +52,74 @@ terminal on this page is already open inside the team's repository, `cyberstars`
 ### The panel above the terminal
 
 Above the terminal, at the top right of the page, is the **Repository** panel. It
-draws the history for you, and it changes after every command you run. Let's read it
-from top to bottom.
+draws the team's history for you, and it changes after every command you run. Here it
+is, as it looks right now, with each part circled:
 
-**The graph.** Each dot is a commit. The newest commit is at the top and the oldest at
-the bottom. The line between two dots shows which commit came after which. Next to
-each dot you see:
+```panel
+{
+  "commits": [
+    { "id": "5314f7f", "parents": ["962bf63"], "subject": "Add a footer" },
+    { "id": "962bf63", "parents": ["98e6287"], "subject": "Make the title bigger" },
+    { "id": "98e6287", "parents": ["12e3964"], "subject": "Add the first Python lesson" },
+    { "id": "12e3964", "parents": ["e359ce6"], "subject": "Add the leaderboard" },
+    { "id": "e359ce6", "parents": ["33eed72"], "subject": "Add the page style" },
+    { "id": "33eed72", "parents": [], "subject": "Start the CyberStars site" }
+  ],
+  "branches": { "main": "5314f7f" },
+  "head": "main",
+  "marks": [
+    { "part": "title", "text": "The panel's name. Click it to fold the panel away when you need more room for the terminal, and click again to open it." },
+    { "part": "graph", "text": "The history as a graph. Each dot is a commit: the newest at the top, the oldest at the bottom. The line shows which commit came after which." },
+    { "part": "id", "text": "The commit's **id**, its name: seven letters and digits, like `5314f7f`. You'll look at it closely in a moment." },
+    { "part": "message", "text": "The commit's message: what the commit did. Diego added a footer." },
+    { "part": "head", "text": "`HEAD →` shows where **you** are right now: on the newest commit of `main`." },
+    { "part": "branch", "text": "`main` is the name of the line of history the team works on. It always sits on the newest commit of that line. Later you'll make lines of your own." },
+    { "part": "changed", "text": "**Changed** and **Staged** list work that is not in a commit yet. Today both say Nothing, because nobody changed a file since the last commit. You'll fill them in the next lessons." },
+    { "part": "stashes", "text": "**Stashes** counts work you put aside for later. It stays at 0 for a long time: you'll learn about it near the end of the course." }
+  ]
+}
+```
 
-- a short code of seven letters and digits, like `5314f7f`. This is the commit's
-  **id**, its name. We'll look at it closely in a moment;
-- the commit's message, like `Add a footer`.
-
-**The labels.** Next to the top dot there are two small labels:
-
-- `main` is the name of the line of history the team works on. It always sits on the
-  newest commit of that line. Later in the course you'll make lines of your own;
-- `HEAD →` shows where **you** are right now. Here you are on `main`.
-
-**Changed and Staged.** Under the graph there are two lists of files. They show work
-that is not in a commit yet. Today both say "Nothing", because nobody has changed a
-file since the last commit. In the next lessons they fill up, and each file gets a
-letter in front of it, like `M` for "modified". You'll learn each letter when you
-first need it.
-
-**Stashes.** A number that stays at 0 for a long time. It counts work you put aside
-for later. You'll learn about it near the end of the course.
-
-You don't have to remember all of this now. Come back to this lesson whenever a part
-of the panel is not clear. And if you need more room, click the panel's title to fold
-it.
+You don't have to remember all of this now. Come back to this lesson whenever a part of
+the panel is not clear.
 
 ### Reading the history
 
 The panel shows a short version of the history. The terminal can show all of it. To
-ask Git for it, type:
+ask Git for it, you type:
 
 ```bash
 git log
 ```
 
-Every Git command looks like this: first the word `git`, then the name of the
-command. Git answers with the list of commits, newest first. Here is the first one:
+Every Git command looks like this: first the word `git`, then the name of the command.
+Git answers with the list of commits, newest first.
+
+Before you try it on the team's repository, try it on a small one. Maya made you a
+practice repository, `practice`, with three commits. Nothing you do there counts for
+the mission, and the terminal on the right stays as it is. Start the playground and
+type `git log`:
+
+```playground
+practice-log
+```
+
+The first commit it lists is this one:
 
 ```text
-commit 5314f7f20ee366191908174abcd59d3c08dd8ae0
+commit bea0828d63e9cb6dc121e7bbd1ac274d67250ddf
 Author: Diego Herrera <diego@example.com>
-Date:   Fri Mar 6 12:10:00 2026 +0000
+Date:   Wed Feb 4 16:30:00 2026 +0000
 
-    Add a footer
+    Add the scores
 ```
 
 Let's read it line by line:
 
-- `commit 5314f7f20ee3...` is the commit's id, written in full;
+- `commit bea0828d63e9...` is the commit's id, written in full;
 - `Author` is the person who made it, with their email;
 - `Date` is when they made it. The `+0000` at the end is the time zone;
-- the line that starts further to the right is the **message**. Diego added a footer
-  to the page.
+- the line that starts further to the right is the **message**. Diego added the scores.
 
 ### The commit's id
 
@@ -117,9 +138,9 @@ called **hexadecimal**, or "hex". Don't worry, you never calculate anything your
 Git does it for you.
 
 Nobody wants to type 40 characters, so we usually use only the first seven, the
-**short id**. They are almost always enough for Git to know which commit you mean.
-That is the code you saw in the panel: `5314f7f` is the start of
-`5314f7f20ee366191908174abcd59d3c08dd8ae0`.
+**short id**. They are almost always enough for Git to know which commit you mean. In
+the playground, `git log` printed `bea0828d63e9...` in full, and the playground's
+panel shows only `bea0828`.
 
 ---
 

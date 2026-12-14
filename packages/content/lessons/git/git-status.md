@@ -16,8 +16,13 @@ Git puts the files it talks about in three groups:
 - **staged**: a change you picked for the next commit. You'll learn this one in the
   next lesson.
 
-A file that is the same as in the last commit isn't listed at all. When nothing
-changed, `git status` says so:
+A file that is the same as in the last commit isn't listed at all. So what does
+`git status` say when nothing changed? Try it in the practice repository, where nobody
+has touched a file since the last commit:
+
+```playground
+clean
+```
 
 ```bash
 git status
@@ -38,17 +43,39 @@ Let's read it:
 
 ### When something changed
 
-Then Git lists the files under headings:
+In this second practice repository, someone changed the colours in `colours.css` and
+made a new page, `contact.html`. Run `git status` here too:
+
+```playground
+changed
+```
+
+```text
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   colours.css
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	contact.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+Now Git lists the files under headings:
 
 - under "Changes not staged for commit" are the modified files, each with `modified:`
-  in front of its name;
-- under "Untracked files" are the new ones.
+  in front of its name. `colours.css` was in the last commit and is different now;
+- under "Untracked files" are the new ones. `contact.html` was never in a commit.
 
 Git also prints hints in brackets, with commands you could run next. You can ignore
 them for now: you'll learn each of those commands in its own lesson.
 
-The panel shows the same thing, only shorter. Under Changed, a modified file has an `M`
-in front of it, and an untracked file a `?`, because Git doesn't know it yet.
+The playground's panel shows the same thing, only shorter. Under Changed, a modified
+file has an `M` in front of it, and an untracked file a `?`, because Git doesn't know
+it yet.
 
 `git status` only looks. It never changes anything, so you can run it as often as you
 like. Most programmers run it before and after almost every other Git command, the way

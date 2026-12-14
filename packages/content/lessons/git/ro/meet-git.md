@@ -1,6 +1,11 @@
-Bine ai venit în echipă. Ești cel mai nou programator de la CyberStars, site-ul pe
-care oamenii învață să programeze. De azi lucrezi chiar la site, alături de șase
-colegi.
+Bine ai venit în echipă! În cursul ăsta joci un rol: ești cel mai nou programator
+dintr-o echipă mică ce construiește CyberStars, site-ul pe care oamenii învață să
+programeze. Echipa, repo-ul ei și istoricul sunt inventate pentru exercițiu. Nimic din
+ce faci aici nu schimbă site-ul adevărat, așa că poți încerca orice fără teamă. Restul
+e adevărat: comenzile sunt cele pe care echipele reale le scriu în fiecare zi, iar
+terminalul din dreapta rulează Git de-adevăratelea.
+
+Fă cunoștință cu cei șase colegi ai tăi:
 
 ```team
 
@@ -10,15 +15,20 @@ colegi.
 Maya: Salut și bine ai venit! Înainte să schimbi ceva, aruncă o privire prin istoricul proiectului. Îți spune cine ce a construit.
 ```
 
-### De ce avem nevoie de Git?
+### De ce are echipa nevoie de Git?
 
-Imaginează-ți că scrii un proiect pentru școală cu cinci prieteni, toți în același
-document. Un prieten șterge din greșeală o pagină. Altul schimbă titlul, și acum nimeni
-nu-și mai amintește cum era înainte. Cine ce a schimbat? Cum recuperezi pagina veche?
+Șase oameni lucrează la CyberStars în același timp: la pagini, la culori, la lecții, la
+clasament. Gândește-te la o săptămână obișnuită. Luni, Camille schimbă culorile din
+`style.css`. Marți, Oliver repară clasamentul, într-un fișier pe care l-a atins și
+Camille. Miercuri, cineva șterge din greșeală o lecție, iar joi titlul paginii
+principale e altul și nimeni nu-și mai amintește ce scria înainte.
 
-Programatorii au problema asta în fiecare zi, cu sute de fișiere. Așa că folosesc un
-program care ține minte pentru ei fiecare versiune a proiectului. Programul acesta e
-**Git**.
+Cine ce a schimbat, și de ce? Cum recuperează echipa lecția pierdută? Și cum schimbă
+doi oameni același fișier fără să-și strice unul altuia munca? Fără ajutor, ar întreba
+pe chat și ar spera că cineva a păstrat o copie.
+
+Așa că echipa folosește un program care ține minte pentru ea fiecare versiune a
+proiectului. Programul acesta e **Git**.
 
 ### Commit-urile: poze ale proiectului
 
@@ -42,62 +52,73 @@ de pe pagina asta e deja deschis în repo-ul echipei, `cyberstars`.
 ### Panoul de deasupra terminalului
 
 Deasupra terminalului, în dreapta sus a paginii, e panoul **Repository**. Îți desenează
-istoricul și se schimbă după fiecare comandă pe care o rulezi. Hai să-l citim de sus în
-jos.
+istoricul echipei și se schimbă după fiecare comandă pe care o rulezi. Iată-l, exact cum
+arată acum, cu fiecare parte încercuită:
 
-**Graful.** Fiecare punct e un commit. Cel mai nou commit e sus, iar cel mai vechi jos.
-Linia dintre două puncte arată care commit a venit după care. Lângă fiecare punct vezi:
-
-- un cod scurt de șapte litere și cifre, de exemplu `5314f7f`. Acesta e **id-ul**
-  commit-ului, numele lui. Ne uităm la el imediat;
-- mesajul commit-ului, de exemplu `Add a footer`.
-
-**Etichetele.** Lângă punctul de sus sunt două etichete mici:
-
-- `main` e numele liniei de istoric pe care lucrează echipa. Stă mereu pe cel mai nou
-  commit al acelei linii. Mai târziu în curs o să-ți faci propriile linii;
-- `HEAD →` arată unde ești **tu** acum. Aici ești pe `main`.
-
-**Modificate și În staging.** Sub graf sunt două liste de fișiere. Ele arată munca care
-nu e încă într-un commit. Azi amândouă spun „Nimic”, pentru că nimeni n-a schimbat
-vreun fișier de la ultimul commit. În lecțiile următoare se umplu, iar fiecare fișier
-primește în față o literă, de exemplu `M` de la „modified” (modificat). Înveți fiecare
-literă atunci când ai nevoie de ea prima oară.
-
-**Stash-uri.** Un număr care rămâne 0 multă vreme. Numără munca pe care o pui deoparte
-pentru mai târziu. Afli despre el spre finalul cursului.
+```panel
+{
+  "commits": [
+    { "id": "5314f7f", "parents": ["962bf63"], "subject": "Add a footer" },
+    { "id": "962bf63", "parents": ["98e6287"], "subject": "Make the title bigger" },
+    { "id": "98e6287", "parents": ["12e3964"], "subject": "Add the first Python lesson" },
+    { "id": "12e3964", "parents": ["e359ce6"], "subject": "Add the leaderboard" },
+    { "id": "e359ce6", "parents": ["33eed72"], "subject": "Add the page style" },
+    { "id": "33eed72", "parents": [], "subject": "Start the CyberStars site" }
+  ],
+  "branches": { "main": "5314f7f" },
+  "head": "main",
+  "marks": [
+    { "part": "title", "text": "Numele panoului. Apasă pe el ca să strângi panoul când ai nevoie de mai mult loc pentru terminal, și apasă din nou ca să-l deschizi." },
+    { "part": "graph", "text": "Istoricul, desenat ca un graf. Fiecare punct e un commit: cel mai nou sus, cel mai vechi jos. Linia arată care commit a venit după care." },
+    { "part": "id", "text": "**Id-ul** commit-ului, numele lui: șapte litere și cifre, de exemplu `5314f7f`. Ne uităm la el imediat." },
+    { "part": "message", "text": "Mesajul commit-ului: ce a făcut commit-ul. Diego a adăugat un subsol (footer)." },
+    { "part": "head", "text": "`HEAD →` arată unde ești **tu** acum: pe cel mai nou commit al lui `main`." },
+    { "part": "branch", "text": "`main` e numele liniei de istoric pe care lucrează echipa. Stă mereu pe cel mai nou commit al acelei linii. Mai târziu o să-ți faci propriile linii." },
+    { "part": "changed", "text": "**Modificate** și **În staging** arată munca ce nu e încă într-un commit. Azi amândouă spun Nimic, pentru că nimeni n-a schimbat vreun fișier de la ultimul commit. Le umpli în lecțiile următoare." },
+    { "part": "stashes", "text": "**Stash-uri** numără munca pe care o pui deoparte pentru mai târziu. Rămâne 0 multă vreme: afli despre el spre finalul cursului." }
+  ]
+}
+```
 
 Nu trebuie să ții minte toate astea acum. Întoarce-te la lecția asta oricând nu e clară
-o parte din panou. Iar dacă ai nevoie de mai mult loc, apasă pe titlul panoului ca să-l
-strângi.
+o parte din panou.
 
 ### Cum citești istoricul
 
 Panoul arată o variantă scurtă a istoricului. Terminalul îl poate arăta pe tot. Ca să-l
-ceri de la Git, scrie:
+ceri de la Git, scrii:
 
 ```bash
 git log
 ```
 
 Fiecare comandă Git arată așa: întâi cuvântul `git`, apoi numele comenzii. Git îți
-răspunde cu lista de commit-uri, cel mai nou primul. Iată primul:
+răspunde cu lista de commit-uri, cel mai nou primul.
+
+Înainte s-o încerci pe repo-ul echipei, încearc-o pe unul mic. Maya ți-a făcut un repo
+de exerciții, `practice`, cu trei commit-uri. Ce faci acolo nu contează pentru misiune,
+iar terminalul din dreapta rămâne cum e. Pornește locul de joacă și scrie `git log`:
+
+```playground
+practice-log
+```
+
+Primul commit din listă e acesta:
 
 ```text
-commit 5314f7f20ee366191908174abcd59d3c08dd8ae0
+commit bea0828d63e9cb6dc121e7bbd1ac274d67250ddf
 Author: Diego Herrera <diego@example.com>
-Date:   Fri Mar 6 12:10:00 2026 +0000
+Date:   Wed Feb 4 16:30:00 2026 +0000
 
-    Add a footer
+    Add the scores
 ```
 
 Hai să-l citim rând cu rând:
 
-- `commit 5314f7f20ee3...` e id-ul commit-ului, scris întreg;
+- `commit bea0828d63e9...` e id-ul commit-ului, scris întreg;
 - `Author` e persoana care l-a făcut, cu emailul ei;
 - `Date` e momentul în care l-a făcut. `+0000` de la final e fusul orar;
-- rândul care începe mai la dreapta e **mesajul**. Diego a adăugat un subsol (footer)
-  paginii.
+- rândul care începe mai la dreapta e **mesajul**. Diego a adăugat scorurile.
 
 ### Id-ul commit-ului
 
@@ -116,9 +137,9 @@ numește **hexazecimal**, pe scurt „hex”. Nu-ți face griji, nu calculezi ni
 tu: Git face asta pentru tine.
 
 Nimeni nu vrea să scrie 40 de caractere, așa că de obicei folosim doar primele șapte,
-**id-ul scurt**. Aproape mereu îi ajung lui Git ca să știe la ce commit te referi. Ăsta
-e codul pe care l-ai văzut în panou: `5314f7f` e începutul lui
-`5314f7f20ee366191908174abcd59d3c08dd8ae0`.
+**id-ul scurt**. Aproape mereu îi ajung lui Git ca să știe la ce commit te referi. În
+locul de joacă, `git log` a scris `bea0828d63e9...` întreg, iar panoul locului de joacă
+arată doar `bea0828`.
 
 ---
 

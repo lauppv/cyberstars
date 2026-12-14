@@ -3,21 +3,33 @@ Camille face un mic quiz zilnic pentru site. I-a pus fișierele într-un folder 
 
 Un folder de pe calculator e doar un folder. Git nu-l urmărește până nu-i ceri. Ca să
 transformi un folder în repository, folosești **git init**. „Init” vine de la
-inițializare: să pregătești ceva ca să poată porni. Rulează-l în folder:
+inițializare: să pregătești ceva ca să poată porni. Îl rulezi în folder.
+
+Încearcă întâi pe un folder al tău. În locul de joacă de mai jos e un folder numit
+`notes`, cu două fișiere mici și fără repository. Intră în el și pregătește-l:
 
 ```bash
-cd quiz
+cd notes
 git init
 ```
 
-```text
-Initialized empty Git repository in /home/student/quiz/.git/
+```playground
+notes
 ```
 
-Ce s-a întâmplat? Git a făcut un folder nou în `quiz`, numit `.git`. Numele lui începe
-cu un punct, deci e ascuns: un `ls` simplu nu-l arată, dar `ls -a` da. În folderul
-ascuns ăsta ține Git totul: fiecare commit, fiecare setare, tot istoricul proiectului.
-Fișierele tale rămân exact unde erau.
+Git îți răspunde:
+
+```text
+Initialized empty Git repository in /home/student/notes/.git/
+```
+
+Ce s-a întâmplat? Git a făcut un folder nou în `notes`, numit `.git`. Numele lui începe
+cu un punct, deci e ascuns: un `ls` simplu nu-l arată, dar `ls -a` da. Încearcă-le pe
+amândouă în locul de joacă. În folderul ascuns ăsta ține Git totul: fiecare commit,
+fiecare setare, tot istoricul proiectului. Fișierele tale rămân exact unde erau.
+
+Uită-te și la panoul locului de joacă. Înainte de `git init` spunea că folderul nu e
+într-un repository Git. După, panoul spune că nu există încă niciun commit.
 
 Nu schimba niciodată nimic de mână în `.git`. Comenzile lui Git fac asta pentru tine, în
 siguranță. Arunci o privire înăuntru peste câteva lecții.
@@ -34,7 +46,7 @@ singur proiect mare, cu toate proiectele tale amestecate. Dacă se întâmplă v
 greșeală, fără panică: șterge folderul `.git` pe care l-a făcut, și nu se pierde nimic
 altceva.
 
-O scurtătură: `git init quiz` face același lucru ca `cd quiz` urmat de `git init`. Îi
+O scurtătură: `git init notes` face același lucru ca `cd notes` urmat de `git init`. Îi
 dai numele folderului și îl pregătește pe acela, fără să te mute în el.
 
 ---

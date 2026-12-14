@@ -1,0 +1,15 @@
+{
+  "notes": {
+    "cwd": "/home/student",
+    "files": [],
+    "dirs": [],
+    "commands": [
+      "git config --global user.name 'You'",
+      "git config --global user.email you@example.com",
+      "git config --global pull.rebase false",
+      "mkdir -p '/home/student/notes'",
+      "printf %s 'Buy milk\n' > '/home/student/notes/todo.txt'",
+      "printf %s 'Call Sam\n' > '/home/student/notes/calls.txt'"
+    ]
+  }
+}
