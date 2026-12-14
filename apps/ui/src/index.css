@@ -12,32 +12,45 @@
    for raw colours, so a change of palette is a change made here */
 
 :root {
-  --accent: #6c5ce7;
+  /* Graphite and brass: a dark, slightly blue grey ground, near-white text and
+     one muted brass accent kept to small areas (a bar, a link, a count) */
+  --accent: #c5aa7b;
+  /* Text on a solid accent fill (a count, a ticked box): brass is light, so
+     the words on it are dark */
+  --on-accent: #101419;
+  /* A lighter brass for words on an accent tint (a lit node, a highlighted
+     cell) and for the far end of an accent gradient */
+  --accent-light: #e3caa2;
+  /* Buttons are grey pills, not accent blocks (.btn-primary) */
+  --btn-bg: #32363a;
+  --btn-bg-hover: #393e42;
   /* Decorative bloom around lit elements, kept off so every glow across the
      app (badges, toasts, hero marks, forum cards) stays quiet */
   --accent-glow: transparent;
-  --focus-ring: rgba(108, 92, 231, 0.35);
-  --bg: #0b0b0e;
-  --bg2: #121216;
-  --bg3: #17171c;
-  --surface: #16161b;
-  --surface2: #1e1e24;
-  --border: #26262e;
+  --focus-ring: rgba(197, 170, 123, 0.35);
+  --bg: #101419;
+  --bg2: #12171b;
+  --bg3: #151a1f;
+  --surface: #1b2025;
+  --surface2: #21262b;
+  --border: #373b3f;
   /* Three-step text hierarchy: primary, secondary, muted. Secondary and muted
      carry most of the body copy; keeping them a step down from --text is what
      makes a dense page read as calm rather than shouted. */
-  --text: #e8e8ec;
-  --text2: #b2b2bd;
-  --text3: #7c7c88;
-  --success: #3ba776;
-  --output: #5183b8;
-  --warning: #c08a2e;
-  --error: #c25c5c;
+  --text: #e6e8ea;
+  --text2: #adb1b6;
+  --text3: #8a8f95;
+  --success: #8bb98c;
+  /* Steel blue: Run, a step below Run Tests, and the second colour beside
+     the brass */
+  --output: #9bbcd5;
+  --warning: #d2b27c;
+  --error: #d18882;
   /* A failed test's diff: what the student's output is missing (on the
      expected output) and what it has wrong or extra. Backgrounds, so a missing
      space or comma still shows. */
-  --diff-missing: rgba(59, 167, 118, 0.32);
-  --diff-wrong: rgba(194, 92, 92, 0.4);
+  --diff-missing: rgba(139, 185, 140, 0.3);
+  --diff-wrong: rgba(209, 136, 130, 0.35);
   /* If a font file can't load, text still shows in a close system font. Code
      never lands on plain monospace, which Safari on macOS draws as Courier. */
   --font: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -53,18 +66,18 @@
   --radius: 8px;
   --radius-sm: 6px;
   /* The panel surface: every card and container in the app (see .panel). */
-  --panel-bg: #16161b;
-  --panel-border: #26262e;
+  --panel-bg: #1b2025;
+  --panel-border: #373b3f;
   /* Tint sitting on top of a panel: inputs, message bubbles, output headers. */
-  --glass: #1e1e24;
+  --glass: #21262b;
   /* Floating surfaces that must stay readable over whatever they cover. */
-  --popover: #1e1e24;
+  --popover: #21262b;
   /* Sticky app chrome (the topbar). */
-  --chrome: #0b0b0e;
-  --page-bg: #0b0b0e;
-  /* The landing page's purple: a wash for its bands and glows. */
-  --accent-wash: rgba(108, 92, 231, 0.16);
-  --accent-glow-strong: rgba(108, 92, 231, 0.32);
+  --chrome: #101419;
+  --page-bg: #101419;
+  /* The landing page's brass: a faint wash for its bands and glows. */
+  --accent-wash: rgba(197, 170, 123, 0.08);
+  --accent-glow-strong: rgba(197, 170, 123, 0.16);
   /* Charts: the student's own series in the accent, the context it is read
      against (the reference solution) in a recessive gray that still clears
      3:1 on --panel-bg. */
@@ -902,7 +915,7 @@ body {
      small) ===== */
   .select {
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237c7c88' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a8f95' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 10px center;
     background-size: 12px;
