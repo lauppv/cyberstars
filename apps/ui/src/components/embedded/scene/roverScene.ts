@@ -46,6 +46,8 @@ const HIT = 0xef4444;
 /** How long a crash shakes the view, in ms, and how far at its start, in metres */
 const SHAKE_MS = 650;
 const SHAKE = 0.12;
+// Asked for within half a 60 Hz frame of the last draw: drawing back to back
+const SOON_MS = 8;
 /** Metres the dunes stand from the rover, on the horizon */
 const DUNES_FROM = 170;
 
@@ -297,13 +299,18 @@ export function createRoverScene(
   const pose = { x: scenario.start.x, z: scenario.start.z, heading: scenario.start.heading };
 
   let rafId = 0;
+  // A draw only times a frame when it was asked for right after the last one
+  // ended: else the gap is the scene waiting for a change, not a slow device
   let lastDraw = 0;
+  let lastDrawEnd = 0;
+  let askedAt = 0;
   let destroyed = false;
   const offset = new THREE.Vector3();
   const draw = (now: number) => {
     rafId = 0;
     if (destroyed) return;
-    const coarser = lastDraw ? resolution.frame(now - lastDraw) : null;
+    const backToBack = lastDraw && askedAt - lastDrawEnd < SOON_MS;
+    const coarser = backToBack ? resolution.frame(now - lastDraw) : null;
     lastDraw = now;
     if (coarser !== null) renderer.setPixelRatio(coarser);
     const shaking = crashed !== null && now - shakeFrom < SHAKE_MS;
@@ -313,13 +320,16 @@ export function createRoverScene(
       camera.position.add(offset);
     }
     renderer.render(scene, camera);
+    lastDrawEnd = performance.now();
     if (shaking) {
       camera.position.sub(offset);
       redraw();
     }
   };
   const redraw = () => {
-    if (!rafId && !destroyed) rafId = requestAnimationFrame(draw);
+    if (rafId || destroyed) return;
+    askedAt = performance.now();
+    rafId = requestAnimationFrame(draw);
   };
   controls.addEventListener('change', redraw);
 
