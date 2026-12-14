@@ -1348,10 +1348,16 @@ export function LessonPage() {
                 <div
                   ref={embeddedBandRef}
                   style={{ '--code': `${codeSplitShown.size}%` } as CSSProperties}
-                  className={isEmbedded ? 'flex flex-1 min-w-0 overflow-hidden' : 'contents'}
+                  // Below 1024px of page the rover goes under the code, where three
+                  // columns would leave each too narrow
+                  className={
+                    isEmbedded
+                      ? 'flex flex-col @5xl:flex-row flex-1 min-w-0 min-h-0 overflow-hidden'
+                      : 'contents'
+                  }
                 >
                   <div
-                    className={`${activeTab === 'workspace' ? 'flex' : 'hidden'} @2xl:flex ${isEmbedded ? 'w-full @2xl:w-[var(--code)] @2xl:flex-none' : 'flex-1'} min-w-0 flex-col bg-[var(--panel-bg)] overflow-hidden`}
+                    className={`${activeTab === 'workspace' ? 'flex' : 'hidden'} @2xl:flex ${isEmbedded ? 'w-full flex-1 min-h-0 @5xl:w-[var(--code)] @5xl:flex-none' : 'flex-1'} min-w-0 flex-col bg-[var(--panel-bg)] overflow-hidden`}
                   >
                     <div className="flex items-center justify-between px-4 py-2.5 bg-[rgba(30,30,40,0.3)] border-b border-[var(--border)]">
                       <div className="flex items-center gap-2 text-[12px] font-semibold text-[var(--text2)]">
@@ -1446,15 +1452,16 @@ export function LessonPage() {
                     <>
                       <ResizeHandle
                         axis="x"
-                        className="hidden @2xl:block"
+                        className="hidden @5xl:block"
                         onPointerDown={codeSplitShown.onPointerDown}
                         dragging={codeSplitShown.dragging}
                       />
                       <div
                         data-testid="rover"
-                        className={`${activeTab === 'rover' ? 'flex' : 'hidden'} @2xl:flex flex-1 min-w-0 flex-col bg-[var(--panel-bg)] overflow-hidden`}
+                        className={`${activeTab === 'rover' ? 'flex' : 'hidden'} @2xl:flex flex-1 min-w-0 min-h-0 @2xl:@max-5xl:flex-none @2xl:@max-5xl:h-[45%] @2xl:@max-5xl:border-t @2xl:@max-5xl:border-[var(--border)] flex-col bg-[var(--panel-bg)] overflow-hidden`}
                       >
-                        <div className="flex items-center h-[53px] shrink-0 px-4 bg-[rgba(30,30,40,0.3)] border-b border-[var(--border)] text-[12px] font-semibold text-[var(--text2)]">
+                        {/* A phone's tab already says Rover */}
+                        <div className="hidden @2xl:flex items-center h-[53px] shrink-0 px-4 bg-[rgba(30,30,40,0.3)] border-b border-[var(--border)] text-[12px] font-semibold text-[var(--text2)]">
                           {t('embeddedRun.tabRover')}
                         </div>
                         {lessonWorld.world ? (
