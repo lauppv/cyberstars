@@ -185,7 +185,11 @@ export function createRoverScene(
   const rockShape = rockGeometry(THREE, scenario.seed);
   // White, since each rock's own colour multiplies the material's
   const lessonRockMaterial = new THREE.MeshLambertMaterial({ color: 0xffffff, flatShading: true });
-  const rockMeshes = new THREE.InstancedMesh(rockShape, lessonRockMaterial, Math.max(rocks.length, 1));
+  const rockMeshes = new THREE.InstancedMesh(
+    rockShape,
+    lessonRockMaterial,
+    Math.max(rocks.length, 1),
+  );
   rockMeshes.count = rocks.length;
   rockMeshes.castShadow = rockMeshes.receiveShadow = true;
   const place = new THREE.Object3D();
