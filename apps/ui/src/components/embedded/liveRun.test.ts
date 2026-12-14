@@ -1,0 +1,169 @@
+import { describe, it, expect, vi } from 'vitest';
+import type { Frame } from '@cyberstars/embedded-sim/live';
+import { parseScenario } from '@cyberstars/embedded-sim/scenario';
+import type { BuildResult } from '@cyberstars/shared/embeddedBuild';
+import { LiveRunner, PATH_KEEP, SERIAL_KEEP, type RunWorker, type ToWorker } from './liveRun';
+
+const scenario = parseScenario({ seconds: 5, devices: ['led'] });
+
+function frame(change: Partial<Frame> = {}): Frame {
+  return {
+    seconds: 0,
+    levels: new Array(20).fill(0),
+    duty: new Array(20).fill(0),
+    outputs: new Array(20).fill(false),
+    serial: '',
+    rover: { x: 0, z: 0, heading: 0, crashed: false },
+    pace: 1,
+    done: false,
+    ...change,
+  };
+}
+
+class FakeWorker implements RunWorker {
+  sent: ToWorker[] = [];
+  terminated = false;
+  onmessage: RunWorker['onmessage'] = null;
+  postMessage(message: ToWorker) {
+    this.sent.push(message);
+  }
+  terminate() {
+    this.terminated = true;
+  }
+  send(f: Frame) {
+    this.onmessage?.({ data: { type: 'frame', frame: f } } as MessageEvent);
+  }
+}
+
+function setup(build: (code: string) => Promise<BuildResult> = async () => ({ hex: ':00' })) {
+  const workers: FakeWorker[] = [];
+  const onStarted = vi.fn();
+  const runner = new LiveRunner({
+    build,
+    createWorker: () => {
+      const worker = new FakeWorker();
+      workers.push(worker);
+      return worker;
+    },
+    onStarted,
+  });
+  return { runner, workers, onStarted };
+}
+
+describe('LiveRunner', () => {
+  it('builds the sketch, starts it in the lesson’s world and shows its frames', async () => {
+    const build = vi.fn(async () => ({ hex: ':00000001FF' }));
+    const { runner, workers, onStarted } = setup(build);
+    const seen: string[] = [];
+    runner.subscribe(() => seen.push(runner.getState().status));
+    await runner.run('void setup() {}', scenario);
+    expect(build).toHaveBeenCalledWith('void setup() {}');
+    expect(seen.slice(0, 2)).toEqual(['building', 'running']);
+    expect(workers[0].sent).toEqual([{ type: 'start', hex: ':00000001FF', scenario }]);
+    expect(onStarted).toHaveBeenCalledTimes(1);
+
+    const levels = new Array(20).fill(0);
+    levels[13] = 1;
+    workers[0].send(frame({ seconds: 0.5, levels, serial: 'on\n' }));
+    workers[0].send(frame({ seconds: 1, serial: 'off\n', done: true }));
+    const state = runner.getState();
+    expect(state.frame?.seconds).toBe(1);
+    expect(state.serial).toBe('on\noff\n');
+    expect(state.status).toBe('done');
+    expect(workers[0].terminated).toBe(true);
+  });
+
+  it('shows the compiler’s errors and plays nothing when the sketch doesn’t build', async () => {
+    const errors = [{ line: 2, message: "expected ';'" }];
+    const { runner, workers } = setup(async () => ({ errors }));
+    await runner.run('x', scenario);
+    expect(runner.getState()).toMatchObject({ status: 'failed', errors });
+    expect(workers).toHaveLength(0);
+  });
+
+  it('says why when the build couldn’t be asked for', async () => {
+    const { runner } = setup(async () => {
+      throw new Error('Too many runs, wait a minute');
+    });
+    await runner.run('x', scenario);
+    expect(runner.getState()).toMatchObject({
+      status: 'error',
+      message: 'Too many runs, wait a minute',
+    });
+  });
+
+  it('stops where it is, and a Run again starts clean', async () => {
+    const { runner, workers } = setup();
+    await runner.run('x', scenario);
+    workers[0].send(
+      frame({ seconds: 2, serial: 'hello', rover: { x: 0, z: 1, heading: 0, crashed: false } }),
+    );
+    runner.stop();
+    expect(runner.getState()).toMatchObject({ status: 'stopped', serial: 'hello' });
+    expect(workers[0].terminated).toBe(true);
+    // A frame the old worker had on its way is dropped
+    workers[0].send(frame({ seconds: 3 }));
+    expect(runner.getState().frame?.seconds).toBe(2);
+
+    const again = runner.run('x', scenario);
+    expect(runner.getState()).toMatchObject({
+      status: 'building',
+      frame: null,
+      serial: '',
+      path: [],
+    });
+    await again;
+    expect(workers).toHaveLength(2);
+  });
+
+  it('drops a build that comes back after Stop', async () => {
+    let finish: (result: BuildResult) => void = () => {};
+    const { runner, workers } = setup(() => new Promise((resolve) => (finish = resolve)));
+    const run = runner.run('x', scenario);
+    runner.stop();
+    finish({ hex: ':00' });
+    await run;
+    expect(runner.getState().status).toBe('stopped');
+    expect(workers).toHaveLength(0);
+  });
+
+  it('pauses while the tab is in the background', async () => {
+    const { runner, workers } = setup();
+    await runner.run('x', scenario);
+    runner.setHidden(true);
+    expect(runner.getState().status).toBe('paused');
+    runner.setHidden(false);
+    expect(runner.getState().status).toBe('running');
+    expect(workers[0].sent.slice(1)).toEqual([{ type: 'pause' }, { type: 'resume' }]);
+
+    // A run started while hidden waits for the tab to come back
+    runner.setHidden(true);
+    await runner.run('x', scenario);
+    expect(workers[1].sent.at(-1)).toEqual({ type: 'pause' });
+    expect(runner.getState().status).toBe('paused');
+  });
+
+  it('keeps the newest of what was printed and of the path', async () => {
+    const { runner, workers } = setup();
+    await runner.run('x', scenario);
+    const line = 'x'.repeat(1000) + '\n';
+    for (let i = 0; i < 20; i++) workers[0].send(frame({ serial: line }));
+    expect(runner.getState().serial).toHaveLength(SERIAL_KEEP);
+    expect(runner.getState().serialCut).toBe(true);
+
+    for (let i = 0; i < PATH_KEEP + 10; i++) {
+      workers[0].send(frame({ rover: { x: i, z: 0, heading: 90, crashed: false } }));
+    }
+    const { path } = runner.getState();
+    expect(path).toHaveLength(PATH_KEEP);
+    expect(path.at(-1)).toEqual({ x: PATH_KEEP + 9, z: 0 });
+  });
+
+  it('says a hex the simulation can’t read went wrong', async () => {
+    const { runner, workers } = setup();
+    await runner.run('x', scenario);
+    workers[0].onmessage?.({ data: { type: 'error', message: 'Bad hex' } } as MessageEvent);
+    expect(runner.getState()).toMatchObject({ status: 'error', message: 'Bad hex' });
+    expect(workers[0].terminated).toBe(true);
+  });
+});
