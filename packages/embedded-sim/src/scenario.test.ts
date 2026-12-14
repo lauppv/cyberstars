@@ -36,6 +36,11 @@ describe('parseScenario', () => {
     [{ seconds: 5, start: { y: 1 } }, 'start has an unknown field "y"'],
     [{ seconds: 5, rocks: {} }, 'rocks must be a list'],
     [{ seconds: 5, rocks: [{ x: 0, z: 0 }] }, 'rocks[0].r must be a number'],
+    [{ seconds: 5, rocks: [{ x: 0, z: 0.5, r: 0.3 }] }, 'rocks[0] is on the rover at its start'],
+    [
+      { seconds: 5, start: { x: 10, z: 0 }, rocks: [{ x: 10.9, z: 0, r: 0.3 }] },
+      'rocks[0] is on the rover',
+    ],
     [{ seconds: 5, randomRocks: { count: 0, within: 10 } }, 'randomRocks.count'],
     [{ seconds: 5, devices: ['laser'] }, 'devices[0] must be one of motors, led'],
     [{ seconds: 5, devices: ['led', 'led'] }, 'devices names one twice'],

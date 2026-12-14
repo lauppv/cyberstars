@@ -2,6 +2,7 @@
 // are wired, what happens from outside and when, and how long it lasts. A
 // lesson's public scenario and the judge's hidden ones have this one shape.
 
+import { HALF_LENGTH, HALF_WIDTH } from './rover.js';
 import { PIN_COUNT } from './wiring.js';
 
 /** The devices a scenario can wire; the rest of the course's come with #758 and #759 */
@@ -106,11 +107,17 @@ export function parseScenario(input: unknown): Scenario {
   const rocks = list(obj.rocks ?? [], 'rocks', MAX_ROCKS).map((value, i) => {
     const rock = fields(value, `rocks[${i}]`);
     onlyKeys(rock, ['x', 'z', 'r'], `rocks[${i}]`);
-    return {
+    const placed = {
       x: number(rock.x, `rocks[${i}].x`, -WORLD, WORLD),
       z: number(rock.z, `rocks[${i}].z`, -WORLD, WORLD),
       r: number(rock.r, `rocks[${i}].r`, 0.05, 10),
     };
+    // Whatever its heading, the rover at the start would stand in it and crash without moving
+    const reach = Math.hypot(HALF_WIDTH, HALF_LENGTH) + placed.r;
+    if (Math.hypot(placed.x - start.x, placed.z - start.z) < reach) {
+      throw new ScenarioError(`rocks[${i}] is on the rover at its start`);
+    }
+    return placed;
   });
 
   let randomRocks: Scenario['randomRocks'] = null;
