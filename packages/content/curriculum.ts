@@ -81,6 +81,13 @@ export const courses = [
       'Join the team that builds CyberStars and learn Git on its code: save your work in commits, undo mistakes, build on branches, work with teammates and rescue lost work, in a real terminal with a live picture of the history.',
     sortOrder: 11,
   },
+  {
+    key: 'embedded',
+    title: 'Embedded Programming',
+    description:
+      'Write C for a small chip and drive a rover on Mars, right in your browser: blink its lights, turn its motors, read its sensors, answer signals from base and save its battery. You should already know a little C, since this course teaches what a chip needs.',
+    sortOrder: 12,
+  },
 ];
 
 export const lessons = [
