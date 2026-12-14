@@ -26,6 +26,25 @@ După ea, două lucruri sunt adevărate:
 - fiecare schimbare din commit-ul acela e în zona de staging. În panou îi vezi
   fișierele la În staging.
 
+Încearcă în locul de joacă. În repo-ul lui de exerciții, ultimul tău commit, "Add the
+contact page and green colours", face două lucruri deodată. Ia-l înapoi cu
+`git reset --soft HEAD~1`, apoi rulează `git status`:
+
+```playground
+two-in-one
+```
+
+```text
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   colours.css
+	new file:   contact.html
+```
+
+Ambele schimbări așteaptă în cutie, iar `git log --oneline -1` arată din nou
+`017afad Add a lesson about loops` deasupra.
+
 ```guess
 {
   "command": "git reset --soft HEAD~1",

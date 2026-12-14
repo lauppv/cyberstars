@@ -6,16 +6,29 @@ Lukas: For the release notes I need the site's very first motto, from the README
 can see the project exactly as it was back then. Give it the commit with `--detach`:
 
 ```bash
-git switch --detach 02bc6aa
+git switch --detach b07ca94
 ```
 
 Your folder now holds the files of that commit. You can read them, run them, look
 around, like a visit to a museum of your own project. (The older command
-`git checkout 02bc6aa` does the same.)
+`git checkout b07ca94` does the same.)
+
+Try it in the playground. `b07ca94` is the first commit of its practice repository:
+
+```playground
+history
+```
+
+```text
+HEAD is now at b07ca94 Start the practice site
+```
+
+There, `cat README.md` shows the README's first words, `A place to try Git.`, without
+the line about Lukas that came later.
 
 ```guess
 {
-  "command": "git switch --detach 33eed72",
+  "command": "git switch --detach HEAD~2",
   "answer": 2,
   "why": "Visiting a commit moves only HEAD. main stays where it was, so nothing is lost and you can come back.",
   "choices": [

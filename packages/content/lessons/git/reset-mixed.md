@@ -14,29 +14,46 @@ git reset HEAD~2
 This takes back the two newest commits. `main` moves back two commits, and everything
 they changed is waiting in your folder.
 
+Try it in the playground. Its practice repository ends with two commits called "wip"
+and "more wip", which changed `colours.css` and `home.html`. `git reset HEAD~2` answers
+with what it left in your files:
+
+```playground
+wip
+```
+
+```text
+Unstaged changes after reset:
+M	colours.css
+M	home.html
+```
+
+`M` is for modified. `git status` now lists both under "Changes not staged for
+commit".
+
 ```places
 {
   "steps": [
     {
-      "caption": "Two messy commits on top of the team's.",
+      "caption": "Two messy commits on top.",
       "folder": [],
       "staged": [],
       "history": [
         "more wip",
         "wip",
-        "Add a footer"
+        "Add a lesson about loops"
       ]
     },
     {
       "caption": "Their changes are back in the folder, nothing staged. You choose again what goes in.",
       "command": "git reset HEAD~2",
       "folder": [
-        "index.html",
-        "style.css"
+        "colours.css",
+        "home.html"
       ],
       "staged": [],
       "history": [
-        "Add a footer"
+        "Add a lesson about loops"
       ]
     }
   ]
