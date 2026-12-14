@@ -33,7 +33,7 @@ test('a sketch with a helper below loop builds into a hex file', async ({ authed
   expect(body.hex).toMatch(/:00000001FF\s*$/);
 });
 
-test("a mistake on line 7 is named on line 7, and an #include of the server's files shows none of them", async ({
+test("a mistake on line 7 is named on line 7, and no error quotes a file of the server's", async ({
   authedPage: page,
 }) => {
   const mistake = await build(

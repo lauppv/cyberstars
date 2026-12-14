@@ -132,8 +132,10 @@ function sizeMessage(flash: number | null, ram: number | null): BuildError[] {
 
 // The compiler's and the linker's messages as the student may see them:
 // errors only, on the lines of their own text. Nothing names a path of the
-// sandbox, and nothing quotes a file the sketch included, so an #include of
-// some file of the container shows only that it doesn't compile.
+// sandbox, and no error quotes a file the sketch included. That keeps such a
+// file out of the errors only: one that compiles, inside an array's braces
+// say, ends up in the hex like the rest of the program, so the image holds
+// nothing a student may not read.
 export function parseBuildErrors(stderr: string): BuildError[] {
   const errors: BuildError[] = [];
   const seen = new Set<string>();
