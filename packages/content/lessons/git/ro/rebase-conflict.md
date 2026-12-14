@@ -3,11 +3,19 @@ Maya: Diego a făcut titlul mai mare pe main, iar branch-ul tău îl redenumeșt
 ```
 
 Un rebase îți face din nou commit-urile unul câte unul, așa că un conflict îl poate opri
-la oricare dintre ele. Git îți spune ce commit n-a putut face din nou:
+la oricare dintre ele. Git îți spune ce commit n-a putut face din nou. Încearcă în locul de
+joacă: în repo-ul lui de exerciții, branch-ul tău `greeting` scrie "Hello there" în
+titlul paginii principale, iar Diego a făcut același titlu mai apăsat pe `main`. Pe
+`greeting`, rulează `git rebase main`. Printre sfaturile lui Git, rândurile astea două
+spun ce s-a întâmplat:
+
+```playground
+clash
+```
 
 ```text
-CONFLICT (content): Merge conflict in index.html
-error: could not apply 4b0841d... Rename the site
+CONFLICT (content): Merge conflict in home.html
+error: could not apply 902c121... Say hello there
 ```
 
 Îl rezolvi ca de obicei: repari fișierul, ștergi marcajele și îi dai `git add`. Apoi, în

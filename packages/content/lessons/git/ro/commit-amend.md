@@ -7,37 +7,55 @@ un fișier uitat. Cât timp commit-ul e doar al tău, îl poți reface cu
 **git commit --amend**. „Amend” înseamnă a corecta:
 
 ```bash
-git add footer.css
-git commit --amend -m "Add the footer style"
+git add lessons/index.md
+git commit --amend -m "Add a lesson about lists"
 ```
 
 Git face un commit nou în locul ultimului: tot ce era în el, plus ce e acum în staging,
 cu mesajul nou. Commit-ul vechi pleacă de pe branch.
 
+Încearcă în locul de joacă. În repo-ul lui de exerciții, ultimul tău commit se numește
+"Add a lesson about lsits", iar `lessons/index.md` a rămas pe dinafară. Rulează cele
+două comenzi de mai sus. Răspunsul lui Git începe cu id-ul nou și mesajul, apoi numără
+ambele fișiere:
+
+```playground
+forgot-file
+```
+
+```text
+ 2 files changed, 5 insertions(+)
+ create mode 100644 lessons/index.md
+ create mode 100644 lessons/lists.md
+```
+
+`git log --oneline -2` arată un singur commit deasupra lui `Add a lesson about loops`,
+nu două.
+
 ```repo
 {
   "steps": [
     {
-      "caption": "Commit-ul tău are o greșeală de scriere și îi lipsește contact.css.",
+      "caption": "Commit-ul tău are o greșeală de scriere și îi lipsește lessons/index.md.",
       "commits": [
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Add the contact pgae"
+          "subject": "Add a lesson about lsits"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Add a lesson about loops"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Say hello on the home page"
         }
       ],
       "branches": {
@@ -46,27 +64,27 @@ cu mesajul nou. Commit-ul vechi pleacă de pe branch.
       "head": "main"
     },
     {
-      "caption": "--amend îl înlocuiește cu un commit nou. Tot un singur commit peste cele ale echipei.",
-      "command": "git commit --amend -m \"Add the contact page\"",
+      "caption": "--amend îl înlocuiește cu un commit nou. Tot un singur commit deasupra.",
+      "command": "git commit --amend -m \"Add a lesson about lists\"",
       "commits": [
         {
           "id": "c3",
           "parents": [
             "c1"
           ],
-          "subject": "Add the contact page"
+          "subject": "Add a lesson about lists"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Add a lesson about loops"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Say hello on the home page"
         }
       ],
       "branches": {
