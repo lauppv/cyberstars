@@ -18,6 +18,18 @@ git branch -m old-name new-name
 
 Commit-urile rămân unde erau, iar tu rămâi pe branch, sub numele lui nou.
 
+Încearcă în locul de joacă. În repo-ul lui de exerciții ești pe un branch numit `serch`,
+cu o greșeală de scriere. Rulează `git branch -m search`, apoi `git branch`:
+
+```playground
+typo
+```
+
+```text
+  main
+* search
+```
+
 Odată ce un branch e împărțit cu echipa, redenumirea e mai grea: redenumirea ta nu
 schimbă copia echipei. (Înveți cum se împart branch-urile în partea următoare.) Așa că
 alege nume bune de la început: scurte, cu litere mici, cuvinte legate cu `-`, care spun

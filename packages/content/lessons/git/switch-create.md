@@ -15,6 +15,20 @@ after you began the work.
 
 The commits you make now go on the new branch. `main` stays where it was.
 
+Try it in the playground. In its practice repository you began a search box on the
+home page, still on `main` and not committed:
+
+```playground
+started
+```
+
+```text
+Switched to a new branch 'search'
+```
+
+That is what `git switch -c search` answers. `git status --short` still shows
+` M home.html`: your change came along to the new branch.
+
 ```guess
 {
   "command": "git switch -c contact-page",

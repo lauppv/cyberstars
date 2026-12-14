@@ -28,7 +28,13 @@ git branch
   search
 ```
 
-In the panel, the new label appears next to `main`, on the same dot.
+Try both in the playground, on the practice repository:
+
+```playground
+history
+```
+
+In its panel, the new label appears next to `main`, on the same dot.
 
 ```repo
 {
