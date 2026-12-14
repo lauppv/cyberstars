@@ -8,26 +8,45 @@ Ca oamenii să poată descărca o versiune, o împachetezi într-un singur fiși
 în commit, fișierele pe care Git le ignoră și chiar `.git`. **git archive** împachetează
 în schimb un commit, exact cum a fost pus în commit:
 
+Încearcă în locul de joacă. Repo-ul lui de exerciții are tag-ul `v0.1`, pe al treilea
+commit:
+
+```playground
+tagged
+```
+
 ```bash
-git archive --format=tar.gz --prefix=cyberstars-2.0/ -o ~/cyberstars-2.0.tar.gz v2.0
+git archive --format=tar.gz --prefix=practice-0.1/ -o ~/practice-0.1.tar.gz v0.1
 ```
 
 E o comandă lungă, așa că iat-o bucată cu bucată:
 
-| Bucata                       | Înseamnă                                         |
-| ---------------------------- | ------------------------------------------------ |
-| `--format=tar.gz`            | un fișier tar comprimat cu gzip (merge și `zip`) |
-| `--prefix=cyberstars-2.0/`   | fiecare fișier în folderul ăsta, terminat cu `/` |
-| `-o ~/cyberstars-2.0.tar.gz` | unde să-l scrie                                  |
-| `v2.0`                       | ce commit: un tag, un branch sau un id           |
+| Bucata                     | Înseamnă                                         |
+| -------------------------- | ------------------------------------------------ |
+| `--format=tar.gz`          | un fișier tar comprimat cu gzip (merge și `zip`) |
+| `--prefix=practice-0.1/`   | fiecare fișier în folderul ăsta, terminat cu `/` |
+| `-o ~/practice-0.1.tar.gz` | unde să-l scrie                                  |
+| `v0.1`                     | ce commit: un tag, un branch sau un id           |
 
 Un fișier `.tar.gz` înseamnă multe fișiere puse laolaltă (tar) și apoi micșorate (gzip),
 ca o arhivă zip. Ca să-l despachetezi, folosește `tar` cu `-x` (extrage), `-z` (gzip),
 `-f` (fișierul) și `-C` pentru folderul în care despachetezi, care trebuie să existe:
 
 ```bash
-mkdir ~/check
-tar -xzf ~/cyberstars-2.0.tar.gz -C ~/check
+mkdir ~/unpacked
+tar -xzf ~/practice-0.1.tar.gz -C ~/unpacked
+```
+
+`ls -a ~/unpacked/practice-0.1` arată apoi doar ce are commit-ul tag-ului, și niciun
+`.git`:
+
+```text
+.
+..
+README.md
+colours.css
+home.html
+scores.txt
 ```
 
 ---

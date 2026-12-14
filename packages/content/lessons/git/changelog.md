@@ -6,12 +6,27 @@ Maya: Oh, and who did the most work since 2.0? I want to thank them in the relea
 A **changelog** is a list of what changed in each version, for the people who use the
 project. Git can write most of it for you.
 
-A tag is a name for a commit, so ranges work with tags too: `v2.0..HEAD` is every commit
-since version 2.0. And `--format` writes each commit the way you want, here as a list
+A tag is a name for a commit, so ranges work with tags too: `v0.1..HEAD` is every commit
+since version 0.1. And `--format` writes each commit the way you want, here as a list
 item:
 
+Try it in the playground, where the practice repository has five commits since its tag
+`v0.1`:
+
+```playground
+tagged-history
+```
+
 ```bash
-git log --format='- %s' v2.0..HEAD
+git log --format='- %s' v0.1..HEAD
+```
+
+```text
+- Say who to ask for help
+- Fix the hello line
+- Add a lesson about lists
+- Add kim to the scores
+- Fix the heading colour
 ```
 
 In the format, `%s` stands for the subject. Others are `%an` (the author's name), `%h`
@@ -22,15 +37,18 @@ To count who wrote what, you know **git shortlog** from the history part. Give i
 range, so it counts only those commits:
 
 ```bash
-git shortlog -sn v2.0..HEAD
+git shortlog -sn v0.1..HEAD
 ```
 
 ```text
-     3	Sofia Rossi
-     2	Diego Herrera
-     1	Maya Thompson
+     1	Camille Laurent
+     1	Diego Herrera
+     1	Lukas Weber
      1	Oliver Bennett
+     1	Sofia Rossi
 ```
+
+Here every teammate wrote one, so `-n` sorts them by name.
 
 ---
 
