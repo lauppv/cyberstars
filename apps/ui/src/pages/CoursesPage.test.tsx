@@ -113,6 +113,14 @@ const gitCourse = {
   lessons: [{ slug: 'meet-git', title: 'Meet Git', sortOrder: 1 }],
 };
 
+// Registered before its lessons are written
+const embeddedCourse = {
+  key: 'embedded',
+  title: 'Embedded Programming',
+  description: 'Drive a rover on Mars',
+  lessons: [],
+};
+
 const webCourse = {
   key: 'web-dev',
   title: 'Web Development',
@@ -280,6 +288,40 @@ describe('CoursesPage', () => {
       expect(screen.getByRole('link', { name: /Meet Git/ })).toBeInTheDocument();
     } finally {
       PREVIEW_FEATURES.gitCourse = original;
+      signedInAs();
+    }
+  });
+
+  it('in preview shows Embedded Programming as coming soon to everyone in production, opening for admins and the founder only', () => {
+    expect(PREVIEW_FEATURES.embeddedCourse).toBe(true);
+    vi.stubEnv('PROD', true);
+    mockUseCurriculum.mockReturnValue({
+      courses: [pythonCourse, gitCourse, embeddedCourse],
+      isLoading: false,
+      refresh: vi.fn(),
+    });
+    try {
+      for (const role of [undefined, 'USER', 'MODERATOR', 'ADMIN', 'FOUNDER'] as const) {
+        signedInAs(role);
+        mockNavigate.mockClear();
+        const opens = role === 'ADMIN' || role === 'FOUNDER';
+        const { unmount } = renderPage();
+        const card = setCard('Embedded Programming');
+        expect(within(card).getByText('Coming soon')).toBeInTheDocument();
+        const title = within(card).queryByRole('button', {
+          name: 'Embedded Programming',
+          hidden: true,
+        });
+        expect(title !== null).toBe(opens);
+        if (title) fireEvent.click(title);
+        expect(mockNavigate).toHaveBeenCalledTimes(opens ? 1 : 0);
+        unmount();
+
+        const inside = renderPage('/courses/embedded');
+        expect(screen.queryByRole('dialog') !== null).toBe(opens);
+        inside.unmount();
+      }
+    } finally {
       signedInAs();
     }
   });
