@@ -8,8 +8,15 @@ lansată, cea care pleacă la oamenii care folosesc site-ul, are nevoie de o cop
 pe loc, în care intră doar reparații. Copia asta e un **branch de versiune** (release
 branch), făcut din `main` când se hotărăște versiunea:
 
+Încearcă în locul de joacă. Repo-ul lui de exerciții e pe un server, ca al echipei, iar
+fișierul lui `VERSION` spune `0.1.0`. Fă un branch de versiune pentru versiunea 0.2:
+
+```playground
+versioned
+```
+
 ```bash
-git switch -c release-2.1 main
+git switch -c release-0.2 main
 ```
 
 `main` de la final spune de unde pornește branch-ul nou.
@@ -18,69 +25,69 @@ git switch -c release-2.1 main
 {
   "steps": [
     {
-      "caption": "Versiunea 2.1 s-a decis: ce e acum pe main.",
+      "caption": "Versiunea 0.2 s-a decis: ce e acum pe main.",
       "commits": [
         {
-          "id": "c9",
+          "id": "c2",
           "parents": [
-            "c8"
+            "c1"
           ],
-          "subject": "Add dark mode"
+          "subject": "Set the version to 0.1.0"
         },
         {
-          "id": "c8",
+          "id": "c1",
           "parents": [
-            "c7"
+            "c0"
           ],
-          "subject": "Add the loops lesson"
+          "subject": "Add a lesson about loops"
         },
         {
-          "id": "c7",
+          "id": "c0",
           "parents": [],
-          "subject": "Set the version to 2.0.0"
+          "subject": "Say hello on the home page"
         }
       ],
       "branches": {
-        "main": "c9"
+        "main": "c2"
       },
       "head": "main"
     },
     {
       "caption": "Branch-ul de release pornește de acolo și primește doar ce-i trebuie release-ului.",
-      "command": "git commit -am \"Set the version to 2.1.0\"",
+      "command": "git commit -am \"Set the version to 0.2.0\"",
       "commits": [
         {
           "id": "r1",
           "parents": [
-            "c9"
+            "c2"
           ],
-          "subject": "Set the version to 2.1.0"
+          "subject": "Set the version to 0.2.0"
         },
         {
-          "id": "c9",
+          "id": "c2",
           "parents": [
-            "c8"
+            "c1"
           ],
-          "subject": "Add dark mode"
+          "subject": "Set the version to 0.1.0"
         },
         {
-          "id": "c8",
+          "id": "c1",
           "parents": [
-            "c7"
+            "c0"
           ],
-          "subject": "Add the loops lesson"
+          "subject": "Add a lesson about loops"
         },
         {
-          "id": "c7",
+          "id": "c0",
           "parents": [],
-          "subject": "Set the version to 2.0.0"
+          "subject": "Say hello on the home page"
         }
       ],
       "branches": {
-        "main": "c9",
-        "release-2.1": "r1"
+        "main": "c2",
+        "release-0.2": "r1"
       },
-      "head": "release-2.1"
+      "head": "release-0.2"
     }
   ]
 }
@@ -93,6 +100,17 @@ Multe proiecte își țin numărul versiunii într-un fișier, aici `VERSION`. N
 versiune au trei părți, `MAJOR.MINOR.PATCH`: prima crește la schimbări mari, a doua la
 funcții noi, iar ultima la reparații. `2.1.0` e prima lansare a lui 2.1, iar reparațiile
 ei vor fi `2.1.1`, `2.1.2` și așa mai departe.
+
+În locul de joacă, pune versiunea pe branch-ul de versiune și dă push branch-ului, cum ai
+învățat:
+
+```bash
+echo 0.2.0 > VERSION
+git commit -am "Set the version to 0.2.0"
+git push -u origin release-0.2
+```
+
+Push-ul răspunde `* [new branch]      release-0.2 -> release-0.2`.
 
 ---
 
