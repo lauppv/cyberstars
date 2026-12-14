@@ -177,8 +177,11 @@ function layFrame(
     }
     const segments: SignalSegment[] = [];
     let at = 0;
-    for (const piece of pieces) {
-      const end = piece.length === null ? length : at + piece.length;
+    for (const [j, piece] of pieces.entries()) {
+      // A closed line's sum can be a hair off the frame's (0.1 + 0.2), so
+      // its last level ends exactly where the frame does
+      const last = j === pieces.length - 1;
+      const end = piece.length === null || last ? length : at + piece.length;
       segments.push({
         level: piece.level,
         start: at,

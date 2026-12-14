@@ -31,6 +31,12 @@ describe('parseSignal', () => {
     ]);
   });
 
+  it('ends every closed line exactly where the frame does, whatever floating point adds', () => {
+    const read = signal('A: HIGH 0.1us, LOW 0.2us\nB: HIGH 0.3us');
+    const ends = read.frames[0].lines.map((l) => l.segments[l.segments.length - 1].end);
+    expect(ends).toEqual([read.length, read.length]);
+  });
+
   it('plays a group its times, writing its lengths on the first time only', () => {
     const [line] = signal('SPEED: (HIGH [0.5ms], LOW 1.5ms) x3').frames[0].lines;
     expect(line.words).toBe('(HIGH 0.5 ms, LOW 1.5 ms) × 3');
