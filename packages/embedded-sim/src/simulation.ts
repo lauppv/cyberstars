@@ -1,0 +1,202 @@
+// A run: the board and the rover's world stepping together on the chip's own
+// clock, never the wall clock. The world moves every millisecond of chip time
+// and everything random comes from the scenario's seed, so the same hex and
+// scenario give the same report on a phone, a laptop and the server, however
+// the run is cut into steps; a slow device only shows it in slow motion.
+
+import { Board } from './board.js';
+import { parseHex } from './hex.js';
+import type { PinEntry } from './pin-trace.js';
+import { Rover, placeRocks } from './rover.js';
+import type { Scenario } from './scenario.js';
+import { CLOCK_HZ, PIN, PIN_COUNT } from './wiring.js';
+
+/** Cycles between two steps of the world: a millisecond */
+export const WORLD_STEP = CLOCK_HZ / 1000;
+/** A motor's speed is the duty of its PWM pin over the last this many world steps */
+const DUTY_WINDOW = 20;
+/** The rover's path keeps a point every this many world steps it moved in */
+const PATH_EVERY = 100;
+/** Edges kept for all pins of a run together, past which a pin stops recording */
+export const PIN_ENTRIES_MAX = 2000;
+/** Characters of serial output a report keeps */
+export const SERIAL_MAX = 8 * 1024;
+/** What a report of the longest run may weigh as JSON, at most */
+export const REPORT_MAX_BYTES = 256 * 1024;
+
+/** Where the rover was at a cycle: metres, heading in degrees */
+export interface PathPoint {
+  at: number;
+  x: number;
+  z: number;
+  heading: number;
+}
+
+/** Something the world did: today the rover running into a rock, by its place in `placeRocks`' list */
+export interface WorldEvent {
+  at: number;
+  kind: 'crash';
+  rock: number;
+}
+
+/** What a run did, for the judge and the page alike; every time is a cycle of the chip's clock */
+export interface Report {
+  clockHz: number;
+  /** The cycle the run stopped at */
+  cycles: number;
+  /** Every pin that changed, in pin order */
+  pins: { pin: number; entries: PinEntry[] }[];
+  /** A pin stopped recording because the run spent its entries */
+  pinsTruncated: boolean;
+  serial: string;
+  serialTruncated: boolean;
+  rover: {
+    path: PathPoint[];
+    /** Metres driven, forward and back */
+    distance: number;
+    crash: { at: number; x: number; z: number; rock: number } | null;
+  };
+  events: WorldEvent[];
+}
+
+const round = (value: number, places: number) => {
+  const scale = 10 ** places;
+  return Math.round(value * scale) / scale;
+};
+
+export class Simulation {
+  readonly board: Board;
+  readonly rover: Rover;
+  /** The cycle the run ends at */
+  readonly end: number;
+  private readonly budget = { left: PIN_ENTRIES_MAX, truncated: false };
+  private serial = '';
+  private serialTruncated = false;
+  private readonly path: PathPoint[] = [];
+  private readonly events: WorldEvent[] = [];
+  /** The motors' speed pins' high cycles at each of the last world steps */
+  private readonly highs: { left: number[]; right: number[] } = { left: [0], right: [0] };
+  private steps = 0;
+  private lastPoint = '';
+
+  constructor(
+    program: string | Uint16Array,
+    readonly scenario: Scenario,
+  ) {
+    this.board = new Board(typeof program === 'string' ? parseHex(program) : program, this.budget);
+    this.rover = new Rover(scenario.start, placeRocks(scenario));
+    this.end = Math.round(scenario.seconds * CLOCK_HZ);
+    const { cpu, usart } = this.board;
+    usart.onByteTransmit = (byte) => {
+      if (this.serial.length < SERIAL_MAX) this.serial += String.fromCharCode(byte);
+      else this.serialTruncated = true;
+    };
+    const worldStep = () => {
+      this.stepWorld();
+      cpu.addClockEvent(worldStep, (this.steps + 1) * WORLD_STEP - cpu.cycles);
+    };
+    cpu.addClockEvent(worldStep, WORLD_STEP);
+    for (const event of scenario.events) {
+      const at = Math.round(event.at * CLOCK_HZ);
+      cpu.addClockEvent(() => this.board.drive(event.pin, event.level, at), at - cpu.cycles);
+    }
+    this.notePoint(0);
+  }
+
+  /** The cycle the run has reached */
+  get cycle(): number {
+    return this.board.cpu.cycles;
+  }
+
+  get done(): boolean {
+    return this.cycle >= this.end;
+  }
+
+  /** Runs on to the first instruction that reaches `cycle`, or the scenario's end if that comes first */
+  runUntil(cycle: number): void {
+    const limit = Math.min(cycle, this.end);
+    const { board } = this;
+    while (board.cpu.cycles < limit) board.step(limit);
+  }
+
+  /** Runs `seconds` of chip time on */
+  runFor(seconds: number): void {
+    this.runUntil(this.cycle + Math.round(seconds * CLOCK_HZ));
+  }
+
+  /** What the run did so far; the run going on doesn't change a report already taken */
+  report(): Report {
+    const { rover } = this;
+    const crash = this.events.find((event) => event.kind === 'crash');
+    const pins: Report['pins'] = [];
+    for (let pin = 0; pin < PIN_COUNT; pin++) {
+      const entries = this.board.pins[pin].entries();
+      if (entries.length) pins.push({ pin, entries });
+    }
+    return {
+      clockHz: CLOCK_HZ,
+      cycles: this.cycle,
+      pins,
+      pinsTruncated: this.budget.truncated,
+      serial: this.serial,
+      serialTruncated: this.serialTruncated,
+      rover: {
+        path: [...this.path],
+        distance: round(rover.distance, 3),
+        crash: crash
+          ? { at: crash.at, x: round(rover.x, 3), z: round(rover.z, 3), rock: crash.rock }
+          : null,
+      },
+      events: [...this.events],
+    };
+  }
+
+  private stepWorld(): void {
+    this.steps++;
+    const at = this.steps * WORLD_STEP;
+    if (this.scenario.devices.includes('motors')) this.driveMotors(at);
+    if (this.steps % PATH_EVERY === 0) this.notePoint(at);
+  }
+
+  private driveMotors(at: number): void {
+    const { board, rover } = this;
+    const now = board.cpu.cycles;
+    const left = this.duty(this.highs.left, board.pins[PIN.MOTOR_SPEED_LEFT].highCycles(now));
+    const right = this.duty(this.highs.right, board.pins[PIN.MOTOR_SPEED_RIGHT].highCycles(now));
+    const forwardLeft = board.level(PIN.MOTOR_DIR_LEFT) === 1 ? 1 : -1;
+    const forwardRight = board.level(PIN.MOTOR_DIR_RIGHT) === 1 ? 1 : -1;
+    if (rover.step(1 / 1000, forwardLeft * left, forwardRight * right)) {
+      this.events.push({ at, kind: 'crash', rock: rover.crashedInto! });
+      this.notePoint(at);
+    }
+  }
+
+  /** The share of the last world steps a speed pin spent high, from its high cycles now */
+  private duty(history: number[], high: number): number {
+    history.push(high);
+    if (history.length > DUTY_WINDOW + 1) history.shift();
+    // The steps come a few cycles apart from their mark, so a pin high all along can read past 1
+    return Math.min(1, (high - history[0]) / ((history.length - 1) * WORLD_STEP));
+  }
+
+  private notePoint(at: number): void {
+    const { rover } = this;
+    const point = {
+      at,
+      x: round(rover.x, 3),
+      z: round(rover.z, 3),
+      heading: round((rover.heading * 180) / Math.PI, 1),
+    };
+    const key = `${point.x},${point.z},${point.heading}`;
+    if (key === this.lastPoint) return;
+    this.lastPoint = key;
+    this.path.push(point);
+  }
+}
+
+/** Runs a whole scenario and reports it */
+export function simulate(program: string | Uint16Array, scenario: Scenario): Report {
+  const simulation = new Simulation(program, scenario);
+  simulation.runUntil(simulation.end);
+  return simulation.report();
+}
