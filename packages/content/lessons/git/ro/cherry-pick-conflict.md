@@ -3,11 +3,19 @@ Lukas: Branch-ul release-2.0 are nevoie de fix-ul lui Oliver de pe main pentru f
 ```
 
 Un cherry-pick pune schimbarea unui commit deasupra altui branch. Când branch-ul acela a
-schimbat aceleași rânduri, se oprește cu un conflict, exact ca un merge:
+schimbat aceleași rânduri, se oprește cu un conflict, exact ca un merge. Încearcă în
+locul de joacă: în repo-ul lui de exerciții, Lukas a pus versiunea în rândul de salut al
+paginii principale pe un branch `release`, iar Camille a reparat același rând pe `main`.
+Pe `release`, rulează `git cherry-pick main`. Printre sfaturile lui Git, rândurile astea
+două spun ce s-a întâmplat:
+
+```playground
+release
+```
 
 ```text
-CONFLICT (content): Merge conflict in index.html
-error: could not apply 6a4b918... Add the year to the footer
+CONFLICT (content): Merge conflict in home.html
+error: could not apply 1ab2460... Fix the hello line
 ```
 
 Știi restul: repari fișierul, ștergi marcajele, îi dai `git add`. Apoi, ca la un rebase,
@@ -21,7 +29,16 @@ Face commit-ul, cu mesajul și autorul originale. Dacă te răzgândești,
 `git cherry-pick --abort` pune branch-ul înapoi cum era.
 
 Părțile din marcaje: `HEAD` e branch-ul pe care ești, aici branch-ul versiunii, iar
-cealaltă parte e commit-ul pe care îl culegi.
+cealaltă parte e commit-ul pe care îl culegi. În locul de joacă, `cat home.html` le
+arată:
+
+```text
+<<<<<<< HEAD
+  <p>Try anything here. v1.0</p>
+=======
+  <p>Try anything here, nothing breaks.</p>
+>>>>>>> 1ab2460 (Fix the hello line)
+```
 
 ---
 
