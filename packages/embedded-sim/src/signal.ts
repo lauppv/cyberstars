@@ -139,3 +139,21 @@ export function intervalsAt(
   if (at < to) lows.push([at, to]);
   return lows.length > max ? null : lows;
 }
+
+/** The first cycle from `from` up to `to` the pin is high at, or null when it stays low */
+export function firstHigh(pulses: readonly Pulses[], from: number, to: number): number | null {
+  for (const p of pulses) {
+    if (p.start >= to) break;
+    if (fallOfLast(p) <= from) continue;
+    // The pulse `from` falls in or after, and the one after it, since `from`
+    // may come after the first's fall
+    const k = p.count === 1 ? 0 : Math.max(0, Math.floor((from - p.start) / p.period));
+    for (let i = k; i < Math.min(p.count, k + 2); i++) {
+      const start = p.start + i * p.period;
+      if (start + p.high <= from) continue;
+      const at = Math.max(start, from);
+      return at < to ? at : null;
+    }
+  }
+  return null;
+}

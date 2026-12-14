@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import type { PinEntry } from './pin-trace.js';
 import { parseScenario } from './scenario.js';
-import { highTime, intervalsAt, levelAt, pulsesOf, risesIn } from './signal.js';
+import { firstHigh, highTime, intervalsAt, levelAt, pulsesOf, risesIn } from './signal.js';
 import { simulate } from './simulation.js';
 import { CLOCK_HZ, PIN } from './wiring.js';
 
@@ -75,6 +75,14 @@ describe('reading pulses', () => {
     ]);
     expect(risesIn(fast, 10, 21)).toEqual([{ first: 12, period: 4, count: 3 }]);
     expect(risesIn(blink, 450, 999)).toEqual([]);
+  });
+
+  it('finds the first moment the pin is high in a window', () => {
+    expect(firstHigh(blink, 0, 2000)).toBe(100);
+    expect(firstHigh(blink, 115, 2000)).toBe(115);
+    expect(firstHigh(blink, 130, 2000)).toBe(200);
+    expect(firstHigh(blink, 430, 999)).toBeNull();
+    expect(firstHigh(fast, 3_000_001, 4_000_000)).toBe(3_000_004);
   });
 
   it('lists the stretches at a level, and refuses a pin that changed past the cap', () => {
