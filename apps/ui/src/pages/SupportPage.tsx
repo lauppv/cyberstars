@@ -285,7 +285,7 @@ function TicketRow({
         <span className="text-[12px] font-semibold">{t(`support.types.${ticket.type}`)}</span>
         <span className="flex items-center gap-1.5">
           {fresh && (
-            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--accent)] text-white">
+            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--accent)] text-[var(--on-accent)]">
               {t('support.newActivity')}
             </span>
           )}

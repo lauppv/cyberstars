@@ -15,8 +15,8 @@
   /* Graphite and brass: a dark, slightly blue grey ground, near-white text and
      one muted brass accent kept to small areas (a bar, a link, a count) */
   --accent: #c5aa7b;
-  /* Text on a solid accent fill (a count, a ticked box): brass is light, so
-     the words on it are dark */
+  /* Text on a solid accent, success or error fill (a count, a ticked box):
+     those are light, so the words on them are dark */
   --on-accent: #101419;
   /* A lighter brass for words on an accent tint (a lit node, a highlighted
      cell) and for the far end of an accent gradient */

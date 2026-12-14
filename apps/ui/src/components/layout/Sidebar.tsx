@@ -121,7 +121,7 @@ function NavItem({
       {tag}
       {badge != null && badge > 0 && (
         <span
-          className={`${tag ? '' : 'ml-auto'} min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--accent)] text-white text-[10px] font-semibold leading-[18px] text-center tabular-nums`}
+          className={`${tag ? '' : 'ml-auto'} min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--accent)] text-[var(--on-accent)] text-[10px] font-semibold leading-[18px] text-center tabular-nums`}
         >
           {badge > 9 ? '9+' : badge}
         </span>

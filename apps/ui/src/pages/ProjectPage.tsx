@@ -183,7 +183,7 @@ function Steps({
                   onClick={() => toggleCheck(step.id)}
                   className={`shrink-0 w-[18px] h-[18px] rounded-[4px] border flex items-center justify-center transition cursor-pointer disabled:cursor-not-allowed ${
                     isChecked
-                      ? 'bg-[var(--success)] border-[var(--success)] text-white'
+                      ? 'bg-[var(--success)] border-[var(--success)] text-[var(--on-accent)]'
                       : 'bg-transparent border-[var(--text3)] hover:border-[var(--accent)]'
                   } ${user && checked ? '' : 'opacity-50'}`}
                 >
