@@ -61,7 +61,7 @@
      draws != as ≠, -> as an arrow and <= as ≤. Text keeps its own. */
   --mono-features: 'liga' 0, 'calt' 0;
   /* Three corners: --radius-lg for cards, drawers and windows, --radius for
-     panels and rows, --radius-sm for buttons, inputs and small chips */
+     panels and rows, --radius-sm for inputs and small chips (buttons are pills) */
   --radius-lg: 12px;
   --radius: 8px;
   --radius-sm: 6px;
