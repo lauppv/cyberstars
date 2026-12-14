@@ -3,11 +3,17 @@
 // lesson's public scenario and the judge's hidden ones have this one shape.
 
 import { HALF_LENGTH, HALF_WIDTH } from './rover.js';
-import { PIN_COUNT } from './wiring.js';
+import { PIN, PIN_COUNT } from './wiring.js';
 
 /** The devices a scenario can wire; the rest of the course's come with #758 and #759 */
 export const DEVICES = ['motors', 'led'] as const;
 export type Device = (typeof DEVICES)[number];
+
+/** The pins a device is wired to, which the page's board draws for it */
+export const DEVICE_PINS: Readonly<Record<Device, readonly number[]>> = {
+  motors: [PIN.MOTOR_DIR_LEFT, PIN.MOTOR_SPEED_LEFT, PIN.MOTOR_SPEED_RIGHT, PIN.MOTOR_DIR_RIGHT],
+  led: [PIN.LED],
+};
 
 /** The longest run, in simulated seconds */
 export const MAX_SECONDS = 60;
