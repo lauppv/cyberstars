@@ -142,7 +142,13 @@ describe('LiveBoard', () => {
     const now = {
       ...frame({}),
       analog: { light: 3, battery: 4.1 },
-      ping: { seconds: 0.9, from: { x: 0, z: 0.47 }, hit: { x: 0, z: 1.6 }, distance: 1.13 },
+      ping: {
+        seconds: 0.9,
+        from: { x: 0, z: 0.47 },
+        heading: 0,
+        hit: { x: 0, z: 1.6 },
+        distance: 1.13,
+      },
       rover: { ...frame({}).rover, bumping: true },
     };
     const { container, rerender } = render(

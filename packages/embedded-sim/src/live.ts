@@ -30,12 +30,13 @@ export interface Frame {
   pressed: boolean;
   /**
    * The distance sensor's last sound: the simulated second it went out, from
-   * where, where it met a rock and how far that was (null for nothing in
-   * range), in metres
+   * where and which way (degrees, as the rover's heading), where it met a
+   * rock and how far that was (null for nothing in range), in metres
    */
   ping: {
     seconds: number;
     from: { x: number; z: number };
+    heading: number;
     hit: { x: number; z: number } | null;
     distance: number | null;
   } | null;
@@ -133,7 +134,13 @@ export class LiveRun {
       analog: { ...this.simulation.analog.volts },
       pressed: this.simulation.button?.pressed ?? false,
       ping: ping
-        ? { seconds: ping.at / CLOCK_HZ, from: ping.from, hit: ping.hit, distance: ping.distance }
+        ? {
+            seconds: ping.at / CLOCK_HZ,
+            from: ping.from,
+            heading: (ping.heading * 180) / Math.PI,
+            hit: ping.hit,
+            distance: ping.distance,
+          }
         : null,
       serial,
       rover: {

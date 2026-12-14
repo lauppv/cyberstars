@@ -32,6 +32,8 @@ export interface Ping {
   /** The cycle it went out at */
   at: number;
   from: { x: number; z: number };
+  /** The way the sensor faced, in radians, 0 facing +z */
+  heading: number;
   hit: { x: number; z: number } | null;
   /** Metres to the rock, before the noise */
   distance: number | null;
@@ -87,8 +89,15 @@ export class DistanceSensor {
     const fz = Math.cos(rover.heading);
     const from = { x: rover.x + fx * SENSOR_AHEAD, z: rover.z + fz * SENSOR_AHEAD };
     const best = nearestOnRays(from, rover.heading, rover.rocks, this.beam);
-    if (best > SENSOR_RANGE) return { at, from, hit: null, distance: null };
-    return { at, from, hit: { x: from.x + fx * best, z: from.z + fz * best }, distance: best };
+    const { heading } = rover;
+    if (best > SENSOR_RANGE) return { at, from, heading, hit: null, distance: null };
+    return {
+      at,
+      from,
+      heading,
+      hit: { x: from.x + fx * best, z: from.z + fz * best },
+      distance: best,
+    };
   }
 }
 

@@ -3,6 +3,7 @@ import { HALF_LENGTH, HALF_WIDTH, TRACK } from '@cyberstars/embedded-sim/rover';
 import {
   WHEEL_RADIUS,
   WHEEL_WIDTH,
+  beamOf,
   cameraHome,
   partsFor,
   toScene,
@@ -16,6 +17,44 @@ describe('partsFor', () => {
     expect(partsFor(['motors'])).toEqual(['body', 'wheels', 'mast']);
     expect(partsFor([])).toEqual(['body', 'wheels', 'mast']);
     expect(partsFor(['motors', 'led'])).toEqual(['body', 'wheels', 'mast', 'led']);
+  });
+
+  it('draws each part of #758 the setup wires, and nothing for the motors', () => {
+    expect(partsFor(['wheelCounters', 'motors', 'distanceSensor', 'bumper'])).toEqual([
+      'body',
+      'wheels',
+      'mast',
+      'bumper',
+      'distanceSensor',
+      'wheelCounters',
+    ]);
+    expect(partsFor(['button', 'lightSensor', 'temperatureSensor', 'battery'])).toEqual([
+      'body',
+      'wheels',
+      'mast',
+      'button',
+      'lightSensor',
+      'temperatureSensor',
+      'battery',
+    ]);
+  });
+});
+
+describe('beamOf', () => {
+  const ping = {
+    seconds: 1,
+    from: { x: 1, z: 2 },
+    heading: 90,
+    hit: { x: 2.5, z: 2 },
+    distance: 1.5,
+  };
+
+  it('starts the beam at the sensor, facing as the rover did, as long as the way to the rock', () => {
+    expect(beamOf(ping)).toEqual({ from: toScene(1, 2), yaw: yawOf(90), length: 1.5 });
+  });
+
+  it('reaches as far as the sensor hears when it met nothing', () => {
+    expect(beamOf({ ...ping, hit: null, distance: null }).length).toBe(4);
   });
 });
 
