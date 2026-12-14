@@ -127,17 +127,20 @@ export class Board {
       cpu.cycles = Math.max(cpu.cycles, Math.min(next, limit));
       cpu.tick();
       // Woken by an interrupt it took, or, with interrupts off, by one waiting
-      if (cpu.pc !== before || (!cpu.interruptsEnabled && cpu.nextInterrupt >= 0)) {
-        this.asleep = false;
-      }
+      if (cpu.pc !== before || this.interruptWaiting()) this.asleep = false;
       return;
     }
     const sleeps = cpu.progMem[cpu.pc] === SLEEP && (cpu.data[SMCR] & 1) !== 0;
     runInstruction(cpu);
     const after = cpu.pc;
     cpu.tick();
-    // An interrupt already waiting wakes it at once
-    if (sleeps && cpu.pc === after) this.asleep = true;
+    // An interrupt already waiting wakes it at once, taken or, with interrupts off, not
+    if (sleeps && cpu.pc === after && !this.interruptWaiting()) this.asleep = true;
+  }
+
+  /** An interrupt is flagged and enabled while interrupts are off: it wakes the chip without being taken */
+  private interruptWaiting(): boolean {
+    return !this.cpu.interruptsEnabled && this.cpu.nextInterrupt >= 0;
   }
 
   /** A port's pins after the chip wrote it */
