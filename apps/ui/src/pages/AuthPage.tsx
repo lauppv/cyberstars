@@ -163,7 +163,7 @@ export function AuthPage() {
                         aria-pressed={mode === tab}
                         className={`flex-1 py-2 text-[13px] font-semibold cursor-pointer border-none transition ${
                           mode === tab
-                            ? 'bg-[var(--accent)] text-white'
+                            ? 'bg-[var(--btn-bg)] text-[var(--text)]'
                             : 'bg-transparent text-[var(--text3)] hover:text-[var(--text)]'
                         }`}
                       >

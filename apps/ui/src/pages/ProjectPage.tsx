@@ -679,7 +679,7 @@ function ProjectView({
                       <button
                         onClick={runTests}
                         disabled={testing || isRunning}
-                        className="px-4 py-1.5 rounded-[var(--radius-sm)] bg-[var(--accent)] text-white font-semibold text-[13px] hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed transition cursor-pointer"
+                        className="px-4 py-1.5 rounded-full bg-[var(--btn-bg)] text-[var(--text)] font-semibold text-[13px] hover:bg-[var(--btn-bg-hover)] disabled:opacity-60 disabled:cursor-not-allowed transition cursor-pointer"
                       >
                         {testing ? t('tests.running') : t('tests.run')}
                       </button>

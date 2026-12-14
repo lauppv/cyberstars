@@ -56,9 +56,9 @@
 
 .topic-filter-btn.active {
   padding: 0 14px 0 11px;
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
+  color: var(--text);
 }
 
 .topic-filter-menu {
@@ -475,9 +475,9 @@
 }
 
 .card-arrow:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
+  color: var(--text);
 }
 
 .card-counter {
@@ -704,8 +704,8 @@
 }
 
 .story-close:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--btn-bg-hover);
+  border-color: var(--btn-bg-hover);
   transform: scale(1.08);
 }
 
@@ -859,9 +859,9 @@
 }
 
 .pg-btn.pg-active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
+  color: var(--text);
   box-shadow: 0 4px 16px var(--accent-glow);
 }
 

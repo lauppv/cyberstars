@@ -857,16 +857,16 @@ body {
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
   }
 
-  /* ===== Buttons: one shape for every action. .btn-primary for the page's
-     main action, .btn-secondary beside it; .btn-sm and .btn-lg change only the
-     size ===== */
+  /* ===== Buttons: one shape for every action, a pill. .btn-primary for the
+     page's main action, a grey fill with no border, .btn-secondary beside it;
+     .btn-sm and .btn-lg change only the size ===== */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
     padding: 8px 16px;
-    border-radius: var(--radius-sm);
+    border-radius: 9999px;
     font-size: 13px;
     font-weight: 600;
     line-height: 1.25;
@@ -893,12 +893,13 @@ body {
     font-size: 14px;
   }
   .btn-primary {
-    background: var(--accent);
-    border: 1px solid var(--accent);
-    color: #fff;
+    background: var(--btn-bg);
+    border: 1px solid var(--btn-bg);
+    color: var(--text);
   }
   .btn-primary:not(:disabled):hover {
-    filter: brightness(1.1);
+    background: var(--btn-bg-hover);
+    border-color: var(--btn-bg-hover);
   }
   .btn-secondary {
     background: transparent;

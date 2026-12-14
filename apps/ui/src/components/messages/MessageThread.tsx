@@ -719,7 +719,7 @@ export function MessageThread({
                             m.deleted
                               ? 'bg-transparent border border-dashed border-[var(--border)] italic text-[var(--text3)]'
                               : mine
-                                ? 'bg-[var(--accent)] text-white'
+                                ? 'bg-[var(--btn-bg)] text-[var(--text)]'
                                 : 'bg-[var(--glass)] border border-[var(--border)] text-[var(--text)]'
                           }`}
                         >

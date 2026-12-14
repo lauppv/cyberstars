@@ -19,7 +19,7 @@ export function CtaBand() {
           type="button"
           data-track="test-me"
           onClick={() => navigate('/placement')}
-          className="px-10 py-4 rounded-[var(--radius-sm)] bg-[var(--accent)] text-white text-base font-semibold hover:brightness-110 transition cursor-pointer"
+          className="px-10 py-4 rounded-full bg-[var(--btn-bg)] text-[var(--text)] text-base font-semibold hover:bg-[var(--btn-bg-hover)] transition cursor-pointer"
         >
           {t('landing.cta.final.button')}
         </button>

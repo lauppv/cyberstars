@@ -23,7 +23,7 @@ export function RunButton({ onClick, isRunning, onStop, className = '', title }:
         data-track="stop-run"
         onClick={onStop}
         title={t('code.stopTitle')}
-        className={`px-[15px] py-[5px] rounded-[var(--radius-sm)] border border-[var(--error)]/40 bg-[var(--error)]/10 text-[var(--error)] font-semibold text-[13px] flex items-center gap-1.5 hover:bg-[var(--error)]/20 transition cursor-pointer ${className}`}
+        className={`px-[15px] py-[5px] rounded-full border border-[var(--error)]/40 bg-[var(--error)]/10 text-[var(--error)] font-semibold text-[13px] flex items-center gap-1.5 hover:bg-[var(--error)]/20 transition cursor-pointer ${className}`}
       >
         {t('code.stop')}
       </button>
@@ -37,7 +37,7 @@ export function RunButton({ onClick, isRunning, onStop, className = '', title }:
       onClick={onClick}
       disabled={isRunning}
       title={title ?? t('code.runTitle')}
-      className={`px-[15px] py-[5px] rounded-[var(--radius-sm)] border border-[var(--output)]/45 bg-[var(--output)]/15 text-[var(--output)] font-semibold text-[13px] flex items-center gap-1.5 hover:bg-[var(--output)]/25 disabled:opacity-60 disabled:cursor-not-allowed transition cursor-pointer ${className}`}
+      className={`px-[15px] py-[5px] rounded-full border border-[var(--output)]/45 bg-[var(--output)]/15 text-[var(--output)] font-semibold text-[13px] flex items-center gap-1.5 hover:bg-[var(--output)]/25 disabled:opacity-60 disabled:cursor-not-allowed transition cursor-pointer ${className}`}
     >
       {isRunning ? (
         <>
