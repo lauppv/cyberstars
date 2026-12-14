@@ -135,6 +135,31 @@ describe('a playground’s session', () => {
     expect(removed()).toContain('container-2');
   });
 
+  it('takes its room from another lesson’s terminal, never the page’s', async () => {
+    const page = await createSession('git', 'git-status', 'user:p');
+    const init = await createSession('git', 'git-init', 'user:p');
+    const add = await createSession('git', 'git-add', 'user:p');
+    const play = await createPlaygroundSession('git', 'git-status', 'clean', 'user:p');
+
+    expect(activeCount()).toBe(3);
+    expect(getSessionView(page.sessionId, 'user:p')).not.toBeNull();
+    expect(getSessionView(init.sessionId, 'user:p')).toBeNull();
+    expect(getSessionView(add.sessionId, 'user:p')).not.toBeNull();
+    expect(getSessionView(play.sessionId, 'user:p')).not.toBeNull();
+  });
+
+  it('starts beside three terminals of its own lesson, closing none', async () => {
+    const tabs = [
+      await createSession('git', 'git-status', 'user:p'),
+      await createSession('git', 'git-status', 'user:p'),
+      await createSession('git', 'git-status', 'user:p'),
+    ];
+    await createPlaygroundSession('git', 'git-status', 'clean', 'user:p');
+
+    expect(activeCount()).toBe(4);
+    for (const tab of tabs) expect(getSessionView(tab.sessionId, 'user:p')).not.toBeNull();
+  });
+
   it('leaves another owner’s playground alone', async () => {
     const theirs = await createPlaygroundSession('git', 'git-status', 'clean', 'user:x');
     await createPlaygroundSession('git', 'git-status', 'clean', 'user:p');

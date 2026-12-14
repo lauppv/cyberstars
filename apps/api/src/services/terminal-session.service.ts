@@ -250,6 +250,7 @@ export function createPlaygroundSession(
     startSession(loadPlayground(courseKey, lessonSlug, name), ownerKey, guestIp, {
       git: courseKey === GIT_COURSE_KEY,
       playground: true,
+      beside: { courseKey, lessonSlug },
     }),
     `playground ${courseKey}/${lessonSlug} ${name}`,
   );
@@ -334,13 +335,25 @@ interface SessionKind {
   projectLang?: ProjectLang;
   git?: boolean;
   playground?: boolean;
+  // The lesson a playground sits in, whose terminal its room never comes from
+  beside?: Pick<SessionLesson, 'courseKey' | 'lessonSlug'>;
 }
 
 async function startSession(
   setup: TerminalSetup | null,
   ownerKey: string,
   guestIp: string | undefined,
-  { lesson, project, keeperId, kept = null, keepClaim, projectLang, git, playground }: SessionKind,
+  {
+    lesson,
+    project,
+    keeperId,
+    kept = null,
+    keepClaim,
+    projectLang,
+    git,
+    playground,
+    beside,
+  }: SessionKind,
 ): Promise<TerminalSessionInfo> {
   let cwd = kept?.cwd ?? setup?.cwd ?? '/home/student';
   let repo: GitRepoView | undefined;
@@ -352,7 +365,17 @@ async function startSession(
     owned = owned.filter(([, s]) => !s.playground);
   }
   if (owned.length >= MAX_SESSIONS_PER_OWNER) {
-    void destroySession((owned.find(([, s]) => s.playground) ?? owned[0])[0]);
+    // A playground's room comes from the oldest terminal of another lesson,
+    // never from the one of the page it is on; when every one is of that
+    // lesson (the same lesson in three tabs), it starts beside them, one over
+    // the cap at most, as an owner has one playground
+    const gone = beside
+      ? owned.find(
+          ([, s]) =>
+            s.lesson?.courseKey !== beside.courseKey || s.lesson?.lessonSlug !== beside.lessonSlug,
+        )
+      : (owned.find(([, s]) => s.playground) ?? owned[0]);
+    if (gone) void destroySession(gone[0]);
   }
   if (guestIp) makeRoomForGuest(guestIp);
   // Bound total live containers before spinning up another one.
