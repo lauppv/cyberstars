@@ -6,13 +6,14 @@ import { lessons } from '@cyberstars/content/curriculum';
 import { courseDir } from '@cyberstars/content/paths';
 import { parseFilm } from './parseFilm';
 import { parseMessages } from './parseMessages';
+import { parsePanel } from './parsePanel';
 
-// Every film, chat and team card in the curriculum, read the way the lesson
+// Every film, chat, drawn panel and team card in the curriculum, read the way the lesson
 // page reads them: one the page can't read would show as plain text, so it
 // fails here first. They tell the Git course's story, so they belong in its
 // lessons only.
 
-const FENCE = /```(repo|places|message|team)\n([\s\S]*?)```/g;
+const FENCE = /```(repo|places|message|team|panel)\n([\s\S]*?)```/g;
 
 function fenceProblems(file: string, text: string, git: boolean): string[] {
   const problems: string[] = [];
@@ -25,6 +26,9 @@ function fenceProblems(file: string, text: string, git: boolean): string[] {
       if ('problem' in read) problems.push(`${which}: ${read.problem}`);
     } else if (kind === 'message') {
       const read = parseMessages(source);
+      if ('problem' in read) problems.push(`${which}: ${read.problem}`);
+    } else if (kind === 'panel') {
+      const read = parsePanel(source);
       if ('problem' in read) problems.push(`${which}: ${read.problem}`);
     } else if (source.trim()) {
       problems.push(`${which}: it takes nothing inside`);
@@ -62,6 +66,9 @@ describe('the Git lessons’ films, chats and team', () => {
     ]);
     expect(fenceProblems('a.md', '```places\n{}\n```\n', true)).toEqual([
       'a.md, a places fence: it needs a list of steps',
+    ]);
+    expect(fenceProblems('a.md', '```panel\n{}\n```\n', true)).toEqual([
+      'a.md, a panel fence: it has no commits',
     ]);
   });
 });

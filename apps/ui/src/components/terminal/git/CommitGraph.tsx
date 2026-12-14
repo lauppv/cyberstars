@@ -150,6 +150,7 @@ export function CommitGraph({ commits, labels, head, compact, picture }: Props) 
     >
       <svg
         aria-hidden
+        data-mark="graph"
         className="absolute left-0 top-0 overflow-visible"
         width={graphWidth}
         height={commits.length * row}
@@ -197,6 +198,7 @@ export function CommitGraph({ commits, labels, head, compact, picture }: Props) 
           return (
             <span
               key={c.key}
+              data-mark="head"
               title={detached ? t('gitRepo.detached') : undefined}
               className={`git-move git-new absolute left-0 top-0 h-[18px] px-1.5 rounded-[var(--radius-sm)] text-[10.5px] font-bold leading-[18px] text-center ${
                 detached ? 'bg-[var(--warning)] text-black' : 'bg-[var(--text)] text-[var(--bg)]'
@@ -225,6 +227,7 @@ export function CommitGraph({ commits, labels, head, compact, picture }: Props) 
         return (
           <span
             key={c.key}
+            data-mark={isHeadBranch ? 'branch' : undefined}
             title={label.name}
             className={`git-move git-new absolute left-0 top-0 h-[18px] px-1.5 rounded-[var(--radius-sm)] text-[10.5px] leading-[16px] truncate flex items-center gap-1 ${
               isHeadBranch ? 'font-bold' : 'font-semibold'
@@ -253,9 +256,18 @@ export function CommitGraph({ commits, labels, head, compact, picture }: Props) 
           }}
         >
           {!picture && (
-            <span className="font-mono text-[var(--text3)] shrink-0">{commit.id.slice(0, 7)}</span>
+            <span
+              className="font-mono text-[var(--text3)] shrink-0"
+              data-mark={i === 0 ? 'id' : undefined}
+            >
+              {commit.id.slice(0, 7)}
+            </span>
           )}
-          <span className="truncate text-[var(--text)]" title={commit.subject}>
+          <span
+            className="truncate text-[var(--text)]"
+            title={commit.subject}
+            data-mark={i === 0 ? 'message' : undefined}
+          >
             {commit.subject}
           </span>
           <span className="sr-only">

@@ -9,6 +9,7 @@ import { parseVisual } from '../visual/parseVisual';
 import { parseGuess } from '../terminal/git/parseGuess';
 import { parseFilm } from '../terminal/git/parseFilm';
 import { parseMessages } from '../terminal/git/parseMessages';
+import { parsePanel } from '../terminal/git/parsePanel';
 import { PLAYGROUND_NAME, PLAYGROUND_NAME_MAX } from '@cyberstars/shared/terminal';
 import type { Components } from 'react-markdown';
 import { CODE_LANGUAGES } from '@cyberstars/shared/constants';
@@ -46,7 +47,11 @@ const TeamCard = lazy(() =>
   import('../terminal/git/TeamCard').then((m) => ({ default: m.TeamCard })),
 );
 
-// A terminal lesson's playground (```playground), the same way
+// The drawn Repository panel (```panel) and a terminal lesson's playground
+// (```playground), the same way
+const PanelPicture = lazy(() =>
+  import('../terminal/git/PanelPicture').then((m) => ({ default: m.PanelPicture })),
+);
 const Playground = lazy(() =>
   import('../terminal/playground/Playground').then((m) => ({ default: m.Playground })),
 );
@@ -138,6 +143,16 @@ const components: Components = {
         return (
           <Suspense fallback={<div className="my-4 min-h-[60px]" />}>
             <TeamChat messages={read.messages} />
+          </Suspense>
+        );
+      }
+    }
+    if (!isInline && lang === 'panel') {
+      const read = parsePanel(String(children));
+      if ('panel' in read) {
+        return (
+          <Suspense fallback={<div className="my-4 panel rounded min-h-[320px]" />}>
+            <PanelPicture key={String(children)} panel={read.panel} />
           </Suspense>
         );
       }
