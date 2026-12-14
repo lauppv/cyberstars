@@ -38,19 +38,30 @@ export interface BuildError {
 
 export type BuildResult = { hex: string } | { errors: BuildError[] };
 
+// The function a declarator names, past the `*`s of a returned pointer
+function functionDeclarator(declarator: Node): Node | null {
+  let node: Node | null = declarator;
+  while (node?.type === 'pointer_declarator') node = node.childForFieldName('declarator');
+  return node?.type === 'function_declarator' ? node : null;
+}
+
 // A top-level function's prototype: its definition up to the body. The
 // declarator keeps its own line breaks, so a `//` comment between two
 // parameters still ends at its line.
 function prototypeOf(fn: Node): string | null {
   const body = fn.childForFieldName('body');
   const declarator = fn.childForFieldName('declarator');
-  // A definition tree-sitter's C grammar can't read (a C++ reference
-  // parameter, a template) gets none: the compiler has its say on it
-  if (!body || !declarator || declarator.hasError) return null;
-  const head = fn.children
-    .filter((child) => child && child.id !== body.id && child.type !== 'comment')
-    .map((child) => child!.text);
-  return `${head.join(' ')};`;
+  if (!body || !declarator) return null;
+  const head = fn.children.filter(
+    (child): child is Node => !!child && child.id !== body.id && child.type !== 'comment',
+  );
+  // Only a plain function gets one. C's grammar also reads C++ it doesn't
+  // know as a function: a namespace, a class with a base, a method defined
+  // as `Motor::go`, a reference parameter, a template. Their heads come out
+  // with no function declarator or with a mistake in them, and they get no
+  // prototype: the compiler has its say on them
+  if (!functionDeclarator(declarator) || head.some((child) => child.hasError)) return null;
+  return `${head.map((child) => child.text).join(' ')};`;
 }
 
 // The sketch the way the Arduino IDE takes it, made into C++ the compiler
@@ -65,14 +76,14 @@ export async function prepareSketch(code: string): Promise<string> {
     (node): node is Node => node?.type === 'function_definition',
   );
   const prototypes = functions
-    .map((fn) => ({ row: fn.startPosition.row, text: prototypeOf(fn) }))
-    .filter((p): p is { row: number; text: string } => p.text !== null);
+    .map((fn) => ({ fn, row: fn.startPosition.row, text: prototypeOf(fn) }))
+    .filter((p): p is { fn: Node; row: number; text: string } => p.text !== null);
 
   // The prototypes go above the first function that starts its line, below
-  // the #defines and types written above it, which they may need
-  const first = functions.find((fn) =>
-    /^\s*$/.test(lines[fn.startPosition.row].slice(0, fn.startPosition.column)),
-  );
+  // the #defines, types and classes written above it, which they may need
+  const first = prototypes
+    .map((p) => p.fn)
+    .find((fn) => /^\s*$/.test(lines[fn.startPosition.row].slice(0, fn.startPosition.column)));
   const out = ['#include <Arduino.h>', `#line 1 "${SKETCH}"`];
   if (!first || prototypes.length === 0) return [...out, code].join('\n');
 

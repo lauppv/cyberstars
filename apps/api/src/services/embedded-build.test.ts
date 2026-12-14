@@ -74,6 +74,27 @@ describe('prepareSketch', () => {
     expect(source).toContain('void setup();');
   });
 
+  it('gives none to the C++ that C reads as a function, and puts them below it', async () => {
+    const code = [
+      'namespace pins { const int LED = 13; }',
+      'class Motor { public: void go(); };',
+      'class Fast : public Motor {};',
+      'struct Slow : Motor {};',
+      'void Motor::go() {}',
+      'void drive(Motor m) { m.go(); }',
+      'void setup() {}',
+    ].join('\n');
+    const rows = (await prepareSketch(code)).split('\n');
+    for (const bad of ['namespace pins;', 'class Fast : public Motor;', 'struct Slow : Motor;'])
+      expect(rows).not.toContain(bad);
+    expect(rows.some((row) => row.includes('::') && row.endsWith(';'))).toBe(false);
+    // Below the class a prototype names
+    expect(rows.indexOf('void drive(Motor m);')).toBeGreaterThan(
+      rows.indexOf('class Motor { public: void go(); };'),
+    );
+    expect(rows).toContain('void setup();');
+  });
+
   it('leaves a sketch without functions as it is, under the include', async () => {
     const code = 'int x = 1;';
     expect(await prepareSketch(code)).toBe(`#include <Arduino.h>\n#line 1 "sketch.ino"\n${code}`);
