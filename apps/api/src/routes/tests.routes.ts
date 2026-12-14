@@ -1,6 +1,8 @@
 import { Router, type Request, type Response, type NextFunction } from 'express';
 import { limiter } from '../middleware/rateLimit.js';
 import { authenticateToken, optionalAuth } from '../middleware/auth.js';
+import { requireFeatureAccess } from '../middleware/features.js';
+import { EMBEDDED_COURSE_KEYS } from '@cyberstars/shared/constants';
 import { validateBody } from '@cyberstars-framework/server-kit/validate';
 import { runTestsSchema } from '../schemas/tests.schema.js';
 import { codeFitsCourse } from '../middleware/codeLength.js';
@@ -37,6 +39,17 @@ const historyLimiter = limiter({
   keyGenerator: (req: Request) => String(req.user!.id),
 });
 
+// An embedded lesson's Run Tests is closed on production while its course is,
+// as its builds are (embedded.routes.ts)
+const embeddedGate = requireFeatureAccess('embeddedCourse');
+function closedCourseGate(req: Request, res: Response, next: NextFunction): void {
+  if ((EMBEDDED_COURSE_KEYS as readonly string[]).includes(req.params.courseKey as string)) {
+    void embeddedGate(req, res, next);
+    return;
+  }
+  next();
+}
+
 const router = Router();
 
 // Submission history is per account: guests keep none, so both reads need a login.
@@ -51,6 +64,7 @@ router.get(
 router.post(
   '/:courseKey/:lessonSlug/run',
   optionalAuth,
+  closedCourseGate,
   requireOwner,
   guestIpLimiter(60),
   runTestsLimiter,
