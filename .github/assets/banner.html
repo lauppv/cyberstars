@@ -49,7 +49,7 @@
         text-shadow: 0 4px 30px rgba(0, 0, 0, 0.45);
       }
       .brand svg {
-        filter: drop-shadow(0 0 12px rgba(154, 181, 200, 0.45));
+        filter: drop-shadow(0 0 12px rgba(123, 173, 219, 0.45));
       }
       .tag {
         margin-top: 12px;
@@ -83,7 +83,7 @@
           <svg width="70" height="70" viewBox="0 0 64 64">
             <polygon
               points="32,4 39,24 60,24 43,37 49,58 32,46 15,58 21,37 4,24 25,24"
-              fill="#9ab5c8"
+              fill="#7baddb"
             /></svg
           >CyberStars
         </div>
@@ -150,10 +150,10 @@
       const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
       let h = `<defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0f13"/><stop offset=".45" stop-color="#121a22"/><stop offset=".75" stop-color="#1c2732"/><stop offset="1" stop-color="#2a3440"/></linearGradient>
-<radialGradient id="glow" cx="72%" cy="88%" r="45%"><stop offset="0" stop-color="#9ab5c8" stop-opacity=".35"/><stop offset=".4" stop-color="#516775" stop-opacity=".18"/><stop offset="1" stop-color="#2a3440" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow" cx="72%" cy="88%" r="45%"><stop offset="0" stop-color="#7baddb" stop-opacity=".35"/><stop offset=".4" stop-color="#476784" stop-opacity=".18"/><stop offset="1" stop-color="#2a3440" stop-opacity="0"/></radialGradient>
 <filter id="blur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="38"/></filter>
 <filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter>
-<radialGradient id="planet" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#c6dbe9"/><stop offset=".55" stop-color="#9ab5c8"/><stop offset="1" stop-color="#314553"/></radialGradient>
+<radialGradient id="planet" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#bedbf7"/><stop offset=".55" stop-color="#7baddb"/><stop offset="1" stop-color="#264561"/></radialGradient>
 <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient>
 <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26303b"/><stop offset="1" stop-color="#19212a"/></linearGradient>
 </defs>
@@ -166,7 +166,7 @@
         k = W / 1500;
       h += `<g filter="url(#blur)" opacity=".55" transform="rotate(-18 ${cx} ${cy})">
 <ellipse cx="${cx + 10 * k}" cy="${cy - 20}" rx="${620 * k}" ry="70" fill="#3f5a72"/>
-<ellipse cx="${cx + 230 * k}" cy="${cy - 35}" rx="${260 * k}" ry="45" fill="#627481" opacity=".5"/>
+<ellipse cx="${cx + 230 * k}" cy="${cy - 35}" rx="${260 * k}" ry="45" fill="#5a758e" opacity=".5"/>
 <ellipse cx="${cx - 230 * k}" cy="${cy - 5}" rx="${230 * k}" ry="40" fill="#5d7d96" opacity=".45"/></g>`;
       for (let i = 0; i < L.stars; i++) {
         const x = rnd() * W,
@@ -185,9 +185,9 @@
       L.sparkles.forEach((a) => (h += sparkle(...a)));
 
       // A ringed planet.
-      h += `<g transform="translate(${L.planet[0]} ${L.planet[1]})"><ellipse rx="92" ry="20" fill="none" stroke="#d9e7f1" stroke-opacity=".45" stroke-width="5" transform="rotate(-16)"/>
-<circle r="50" fill="url(#planet)"/><path d="M-36 -8 Q0 -16 40 -2" stroke="#fff" stroke-opacity=".12" stroke-width="6" fill="none"/><path d="M-44 14 Q0 6 46 18" stroke="#20303b" stroke-opacity=".3" stroke-width="7" fill="none"/>
-<g transform="rotate(-16)"><path d="M-92 0 A92 20 0 0 0 92 0" fill="none" stroke="#d9e7f1" stroke-opacity=".75" stroke-width="5"/></g></g>`;
+      h += `<g transform="translate(${L.planet[0]} ${L.planet[1]})"><ellipse rx="92" ry="20" fill="none" stroke="#d5e7f8" stroke-opacity=".45" stroke-width="5" transform="rotate(-16)"/>
+<circle r="50" fill="url(#planet)"/><path d="M-36 -8 Q0 -16 40 -2" stroke="#fff" stroke-opacity=".12" stroke-width="6" fill="none"/><path d="M-44 14 Q0 6 46 18" stroke="#1d3041" stroke-opacity=".3" stroke-width="7" fill="none"/>
+<g transform="rotate(-16)"><path d="M-92 0 A92 20 0 0 0 92 0" fill="none" stroke="#d5e7f8" stroke-opacity=".75" stroke-width="5"/></g></g>`;
 
       // A constellation shaped </>.
       const [ox, oy] = L.constellation;
@@ -264,7 +264,7 @@
       ].forEach((a) => (h += pine(...a)));
       const angle = (Math.atan2(oy - (ty - 60), ox - tx) * 180) / Math.PI;
       h += `<g stroke="${dark}" stroke-width="5" stroke-linecap="round"><line x1="${tx}" y1="${ty - 50}" x2="${tx - 20}" y2="${ty + 2}"/><line x1="${tx}" y1="${ty - 50}" x2="${tx + 22}" y2="${ty + 2}"/><line x1="${tx}" y1="${ty - 50}" x2="${tx + 2}" y2="${ty + 4}"/></g>
-<g transform="translate(${tx} ${ty - 52}) rotate(${angle})"><rect x="-22" y="-9" width="86" height="18" rx="4" fill="${dark}"/><rect x="60" y="-12" width="14" height="24" rx="3" fill="${dark}"/><rect x="-22" y="-9" width="86" height="18" rx="4" fill="none" stroke="#9ab5c8" stroke-opacity=".35" stroke-width="1.5"/></g>`;
+<g transform="translate(${tx} ${ty - 52}) rotate(${angle})"><rect x="-22" y="-9" width="86" height="18" rx="4" fill="${dark}"/><rect x="60" y="-12" width="14" height="24" rx="3" fill="${dark}"/><rect x="-22" y="-9" width="86" height="18" rx="4" fill="none" stroke="#7baddb" stroke-opacity=".35" stroke-width="1.5"/></g>`;
 
       scene.innerHTML = h;
     </script>
