@@ -4,6 +4,7 @@ import { Play, X } from 'lucide-react';
 import { useTerminalSession } from '../../../hooks/useTerminalSession';
 import { TerminalPanel } from '../TerminalPanel';
 import { PlaygroundLesson } from './PlaygroundLesson';
+import { confirmLeave } from '../files/leaveGuard';
 import { startOnly, stopped } from './livePlayground';
 
 // A playground in a lesson's text (```playground with its name): a small
@@ -21,8 +22,7 @@ export function Playground({ name }: { name: string }) {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   const start = () => {
-    startOnly(id, close);
-    setOpen(true);
+    if (startOnly(id, close)) setOpen(true);
   };
   useEffect(() => () => stopped(id), [id]);
 
@@ -39,7 +39,10 @@ export function Playground({ name }: { name: string }) {
           courseKey={lesson.courseKey}
           lessonSlug={lesson.lessonSlug}
           name={name}
+          guard={id}
           onClose={() => {
+            // Its sandbox goes, and the file panel's unsaved changes with it
+            if (!confirmLeave(id)) return;
             stopped(id);
             close();
           }}
@@ -65,11 +68,13 @@ function LivePlayground({
   courseKey,
   lessonSlug,
   name,
+  guard,
   onClose,
 }: {
   courseKey: string;
   lessonSlug: string;
   name: string;
+  guard: string;
   onClose: () => void;
 }) {
   const { t } = useTranslation();
@@ -88,6 +93,7 @@ function LivePlayground({
     <div className={fit ? undefined : 'h-[min(90vh,720px)]'}>
       <TerminalPanel
         fit={fit}
+        guard={guard}
         label={t('playground.title')}
         repoFoldKey={PLAYGROUND_FOLD_KEY}
         lines={session.lines}
