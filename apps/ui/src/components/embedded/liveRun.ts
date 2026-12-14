@@ -1,6 +1,7 @@
 import type { BuildError, BuildResult } from '@cyberstars/shared/embeddedBuild';
 import type { Frame } from '@cyberstars/embedded-sim/live';
 import type { Scenario } from '@cyberstars/embedded-sim/scenario';
+import { ScopeTrace } from '@cyberstars/embedded-sim/scope';
 
 // An embedded lesson's Run as the page holds it (#753): the sketch built on
 // the server, then played frame by frame in a worker (simulation.worker.ts),
@@ -53,6 +54,8 @@ export interface LiveState {
   /** The monitor dropped the oldest of what was printed */
   serialCut: boolean;
   path: { x: number; z: number }[];
+  /** The cycle the scope's pins are known up to: it moves with every frame that brings their edges */
+  scopeCycle: number;
   errors: BuildError[];
   message: string | null;
 }
@@ -63,6 +66,7 @@ const EMPTY: LiveState = {
   serial: '',
   serialCut: false,
   path: [],
+  scopeCycle: 0,
   errors: [],
   message: null,
 };
@@ -76,6 +80,8 @@ export class LiveRunner {
   private hidden = false;
   /** What the last Run was asked to play, for a Try again */
   private last: { code: string; scenario: Scenario } | null = null;
+  /** The newest edges of the scope's pins, kept here rather than in the state, since every frame adds to them */
+  private traces = new Map<number, ScopeTrace>();
 
   constructor(
     private readonly deps: {
@@ -91,11 +97,17 @@ export class LiveRunner {
 
   getState = (): LiveState => this.state;
 
+  /** The scope's pins' newest edges, up to the state's `scopeCycle` */
+  scopeTraces(): ReadonlyMap<number, ScopeTrace> {
+    return this.traces;
+  }
+
   /** Builds the sketch and plays it from the start in `scenario`, whatever ran before */
   async run(code: string, scenario: Scenario): Promise<void> {
     this.last = { code, scenario };
     const generation = ++this.generation;
     this.endWorker();
+    this.traces = new Map((scenario.scope?.pins ?? []).map((pin) => [pin, new ScopeTrace()]));
     this.set({ ...EMPTY, status: 'building' });
     let result: BuildResult;
     try {
@@ -161,6 +173,7 @@ export class LiveRunner {
   clear(): void {
     this.generation++;
     this.endWorker();
+    this.traces = new Map();
     this.set(EMPTY);
   }
 
@@ -184,12 +197,23 @@ export class LiveRunner {
     if (!at || Math.hypot(x - at.x, z - at.z) >= PATH_STEP) {
       path = [...path.slice(-(PATH_KEEP - 1)), { x, z }];
     }
+    if (frame.scope) {
+      for (const chunk of frame.scope.pins) {
+        const trace = this.traces.get(chunk.pin);
+        if (!trace) continue;
+        if (chunk.restart) trace.restart(chunk.restart.cycle, chunk.restart.level);
+        for (let i = 0; i < chunk.edges.length; i += 2) {
+          trace.push(chunk.edges[i], chunk.edges[i + 1] as 0 | 1);
+        }
+      }
+    }
     if (frame.done) this.endWorker();
     this.set({
       frame,
       serial,
       serialCut,
       path,
+      ...(frame.scope && { scopeCycle: frame.scope.cycle }),
       ...(frame.done && { status: 'done' as const }),
     });
   }
