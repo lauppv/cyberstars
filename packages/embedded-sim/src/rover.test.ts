@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { MAX_SPEED, Rover, TRACK, placeRocks } from './rover.js';
+import { BUMP_SPEED, MAX_SPEED, Rover, TRACK, placeRocks } from './rover.js';
 import { parseScenario } from './scenario.js';
 
 const start = { x: 0, z: 0, heading: 0 };
@@ -31,7 +31,57 @@ describe('Rover', () => {
     expect(rover.crashedInto).toBe(1);
     expect(rover.z).toBeLessThan(3 - 0.45 - 0.4);
     expect(rover.left).toBe(0);
-    expect(rover.step(0.001, 1, 1)).toBe(false);
+    expect(rover.step(0.001, 1, 1)).toBeNull();
+  });
+
+  describe('with a bumper', () => {
+    const ahead = { x: 0, z: 3, r: 0.5 };
+    /** Steps until it meets the rock, answering what the meeting was */
+    const meet = (rover: Rover, left: number, right: number) => {
+      for (let i = 0; i < 20_000; i++) {
+        const hit = rover.step(0.001, left, right);
+        if (hit) return hit;
+      }
+      return null;
+    };
+
+    it('presses it against a rock met slowly, and stays there pushing, without a crash', () => {
+      const slow = (BUMP_SPEED / MAX_SPEED) * 0.9;
+      const rover = new Rover(start, [ahead], true);
+      expect(meet(rover, slow, slow)).toBe('bump');
+      expect(rover.touching).toBe(0);
+      expect(rover.crashedInto).toBeNull();
+      const z = rover.z;
+      for (let i = 0; i < 500; i++) expect(rover.step(0.001, slow, slow)).toBeNull();
+      expect(rover.z).toBe(z);
+      expect(rover.touching).toBe(0);
+      // Backing away lets it go
+      for (let i = 0; i < 500; i++) rover.step(0.001, -1, -1);
+      expect(rover.touching).toBeNull();
+      expect(rover.z).toBeLessThan(z);
+    });
+
+    it('still crashes into a rock met fast, or met with its side', () => {
+      const fast = new Rover(start, [ahead], true);
+      expect(meet(fast, 1, 1)).toBe('crash');
+      expect(fast.touching).toBeNull();
+      // Turning on the spot beside a rock swings its rear right corner into it
+      const side = new Rover(start, [{ x: 0.95, z: -0.4, r: 0.4 }], true);
+      expect(meet(side, 0.3, -0.3)).toBe('crash');
+    });
+
+    it('crashes into a rock ahead its front corner swings into fast, turning on the spot', () => {
+      const close = { x: 0, z: 0.8, r: 0.25 };
+      // At full turn the corner closes at over 1 m/s, though the rover itself stands
+      expect(meet(new Rover(start, [close], true), -1, 1)).toBe('crash');
+      // A slow turn only presses the bumper
+      expect(meet(new Rover(start, [close], true), -0.2, 0.2)).toBe('bump');
+    });
+
+    it('crashes into the slow rock too without one', () => {
+      const slow = (BUMP_SPEED / MAX_SPEED) * 0.9;
+      expect(meet(new Rover(start, [ahead]), slow, slow)).toBe('crash');
+    });
   });
 });
 

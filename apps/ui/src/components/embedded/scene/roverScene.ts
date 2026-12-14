@@ -3,11 +3,13 @@ import type { Frame } from '@cyberstars/embedded-sim/live';
 import { placeRocks } from '@cyberstars/embedded-sim/rover';
 import type { Scenario } from '@cyberstars/embedded-sim/scenario';
 import { PATH_KEEP } from '../liveRun';
+import { PART_COLOR } from '../look';
 import { createResolution } from '../../../pages/laniakea/scene/resolution';
 import { seededRandom } from '@cyberstars/embedded-sim/random';
 import {
   WHEEL_RADIUS,
   WHEEL_WIDTH,
+  beamOf,
   cameraHome,
   partsFor,
   toScene,
@@ -18,8 +20,9 @@ import {
 
 // The rover and Mars in 3D (#754), drawn from the simulation's frames: the
 // scene never moves the rover by itself. It draws a frame only when something
-// changed (the rover, its wheels, the LED, the camera, the window's size, a
-// crash's shake), so a stopped run with a still camera costs nothing.
+// changed (the rover, its wheels, the LED, the button, the bumper, a ping's
+// beam fading, the camera, the window's size, a crash's shake), so a stopped
+// run with a still camera costs nothing.
 // Loaded only on an embedded lesson, with three.js (loadThree).
 
 type Three = typeof import('three');
@@ -42,6 +45,9 @@ const ACCENT = 0x14b8a6;
 const LED_OFF = 0x2a0d0d;
 const LED_ON = 0xff4b4b;
 const HIT = 0xef4444;
+
+/** How long a ping's beam shows, fading, in ms of the page's time */
+const BEAM_MS = 300;
 
 /** How long a crash shakes the view, in ms, and how far at its start, in metres */
 const SHAKE_MS = 650;
@@ -236,7 +242,7 @@ export function createRoverScene(
   let treadPath: readonly { x: number; z: number }[] | null = null;
 
   // The rover, our own: a deck on six wheels, a mast with its camera head and,
-  // when the lesson wires it, the LED on an antenna
+  // when the lesson wires them, the LED on an antenna and the parts of #758
   const parts = partsFor(scenario.devices);
   const rover = new THREE.Group();
   const bodyMaterial = new THREE.MeshLambertMaterial({ color: BODY });
@@ -265,6 +271,16 @@ export function createRoverScene(
     // A bar across the hub, so a turning wheel shows it turns
     wheel.add(new THREE.Mesh(hub, accentMaterial));
     wheel.position.set(spot.x, WHEEL_RADIUS, spot.z);
+    // The wheel counter's slotted disc, inside the middle wheel, turning with it
+    if (spot.z === 0 && parts.includes('wheelCounters')) {
+      const disc = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.075, 0.075, 0.012, 10),
+        new THREE.MeshLambertMaterial({ color: PART_COLOR.wheelCounterLeft, flatShading: true }),
+      );
+      disc.rotateZ(Math.PI / 2);
+      disc.position.x = spot.side === 'left' ? WHEEL_WIDTH / 2 + 0.01 : -WHEEL_WIDTH / 2 - 0.01;
+      wheel.add(disc);
+    }
     rover.add(wheel);
     wheels.push({ side: spot.side, mesh: wheel });
     // Its leg up to the body
@@ -291,7 +307,83 @@ export function createRoverScene(
     led.position.set(-0.2, 0.84, 0.26);
     rover.add(antenna, led);
   }
+
+  // The rover faces -z: its front is at -HALF_LENGTH
+  const partMaterial = (part: keyof typeof PART_COLOR) =>
+    new THREE.MeshLambertMaterial({ color: PART_COLOR[part] });
+  if (parts.includes('distanceSensor')) {
+    // A board with two round eyes at the front, as an HC-SR04 has
+    const board = new THREE.Mesh(
+      new THREE.BoxGeometry(0.17, 0.06, 0.015),
+      partMaterial('distanceSensor'),
+    );
+    board.position.set(0, 0.3, -0.38);
+    rover.add(board);
+    for (const x of [-0.045, 0.045]) {
+      const eye = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.03, 12), darkMaterial);
+      eye.rotateX(Math.PI / 2);
+      eye.position.set(x, 0.3, -0.4);
+      rover.add(eye);
+    }
+  }
+  const bumperMaterial = new THREE.MeshLambertMaterial({ color: DARK });
+  if (parts.includes('bumper')) {
+    // A bar low across the front, between the front wheels
+    const bar = shadowed(new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.05, 0.04), bumperMaterial));
+    bar.position.set(0, 0.17, -0.42);
+    rover.add(bar);
+  }
+  const buttonCap = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.03, 0.03, 0.03, 14),
+    partMaterial('button'),
+  );
+  if (parts.includes('button')) {
+    buttonCap.position.set(0.2, 0.445, 0.2);
+    rover.add(buttonCap);
+  }
+  if (parts.includes('lightSensor')) {
+    const dome = new THREE.Mesh(
+      new THREE.SphereGeometry(0.035, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2),
+      partMaterial('lightSensor'),
+    );
+    dome.position.set(-0.05, 0.43, -0.1);
+    rover.add(dome);
+  }
+  if (parts.includes('temperatureSensor')) {
+    const probe = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.012, 0.012, 0.1, 8),
+      partMaterial('temperatureSensor'),
+    );
+    probe.position.set(0.05, 0.48, -0.1);
+    rover.add(probe);
+  }
+  if (parts.includes('battery')) {
+    const pack = shadowed(
+      new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.06, 0.1), partMaterial('battery')),
+    );
+    pack.position.set(0, 0.46, 0.12);
+    rover.add(pack);
+  }
   scene.add(rover);
+
+  // A ping's beam: a cone from the sensor to the rock it met, and a dot where it met it
+  const beamMaterial = new THREE.MeshBasicMaterial({
+    color: PART_COLOR.distanceSensor,
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  });
+  const beamShape = new THREE.ConeGeometry(Math.tan((12 * Math.PI) / 180), 1, 24, 1, true);
+  // Its tip at the origin, its length along -z: the way the rover faces
+  beamShape.translate(0, -0.5, 0);
+  beamShape.rotateX(Math.PI / 2);
+  const beam = new THREE.Mesh(beamShape, beamMaterial);
+  beam.position.y = 0.3;
+  beam.visible = false;
+  const hitDot = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 6), beamMaterial);
+  hitDot.visible = false;
+  scene.add(beam, hitDot);
 
   // What was drawn last, so a frame that changes nothing draws nothing
   let lastSeconds = 0;
@@ -300,6 +392,11 @@ export function createRoverScene(
   let ledGlow = -1;
   let crashed: number | null = null;
   let shakeFrom = 0;
+  let pingSeconds = -1;
+  let beamFrom = -Infinity;
+  let beamHit = false;
+  let bumping = false;
+  let pressed = false;
   const pose = { x: scenario.start.x, z: scenario.start.z, heading: scenario.start.heading };
 
   let rafId = 0;
@@ -323,12 +420,14 @@ export function createRoverScene(
       offset.set((Math.random() - 0.5) * left, (Math.random() - 0.5) * left, 0);
       camera.position.add(offset);
     }
+    const fading = now - beamFrom < BEAM_MS;
+    beamMaterial.opacity = fading ? 0.45 * (1 - (now - beamFrom) / BEAM_MS) : 0;
+    beam.visible = fading;
+    hitDot.visible = fading && beamHit;
     renderer.render(scene, camera);
     lastDrawEnd = performance.now();
-    if (shaking) {
-      camera.position.sub(offset);
-      redraw();
-    }
+    if (shaking) camera.position.sub(offset);
+    if (shaking || fading) redraw();
   };
   const redraw = () => {
     if (rafId || destroyed) return;
@@ -438,6 +537,30 @@ export function createRoverScene(
         ledMaterial.color.set(LED_OFF).lerp(new THREE.Color(LED_ON), glow);
         changed = true;
       }
+    }
+    const ping = frame?.ping ?? null;
+    if (parts.includes('distanceSensor') && ping && ping.seconds !== pingSeconds) {
+      pingSeconds = ping.seconds;
+      const shape = beamOf(ping);
+      beam.position.set(shape.from[0], 0.3, shape.from[2]);
+      beam.rotation.y = shape.yaw;
+      beam.scale.set(shape.length, shape.length, shape.length);
+      beamHit = ping.hit !== null;
+      if (ping.hit) hitDot.position.set(...toScene(ping.hit.x, ping.hit.z)).setY(0.3);
+      beamFrom = performance.now();
+      changed = true;
+    }
+    const nowBumping = frame?.rover.bumping ?? false;
+    if (nowBumping !== bumping) {
+      bumping = nowBumping;
+      bumperMaterial.color.set(bumping ? PART_COLOR.bumper : DARK);
+      changed = true;
+    }
+    const nowPressed = frame?.pressed ?? false;
+    if (nowPressed !== pressed) {
+      pressed = nowPressed;
+      buttonCap.scale.y = pressed ? 0.4 : 1;
+      changed = true;
     }
     if (next.crashedInto !== crashed) {
       if (crashed !== null) rockMeshes.setColorAt(crashed, new THREE.Color(ROCK));

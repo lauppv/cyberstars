@@ -1,4 +1,6 @@
-import { HALF_LENGTH, HALF_WIDTH, TRACK } from '@cyberstars/embedded-sim/rover';
+import { SENSOR_RANGE } from '@cyberstars/embedded-sim/distance';
+import type { Frame } from '@cyberstars/embedded-sim/live';
+import { HALF_LENGTH, HALF_WIDTH, TRACK, WHEEL_RADIUS } from '@cyberstars/embedded-sim/rover';
 import type { Device } from '@cyberstars/embedded-sim/scenario';
 
 // What the 3D view of the rover (#754) draws and where, worked out without
@@ -7,22 +9,49 @@ import type { Device } from '@cyberstars/embedded-sim/scenario';
 // point of the ground goes to (x, 0, -z): seen from above with north up, east
 // is on the right in both the scene and the map (RoverMap).
 
-/** A wheel's radius and width, in metres */
-export const WHEEL_RADIUS = 0.13;
+export { WHEEL_RADIUS };
+/** A wheel's width, in metres */
 export const WHEEL_WIDTH = 0.1;
 
+/** The devices the scene draws on the rover, each its own part; the motors are in its wheels */
+const DEVICE_PARTS = [
+  'led',
+  'button',
+  'bumper',
+  'distanceSensor',
+  'lightSensor',
+  'temperatureSensor',
+  'battery',
+  'wheelCounters',
+] as const satisfies readonly Device[];
+
 /** A part of the rover the scene can draw */
-export type RoverPart = 'body' | 'wheels' | 'mast' | 'led';
+export type RoverPart = 'body' | 'wheels' | 'mast' | (typeof DEVICE_PARTS)[number];
 
 /**
  * The parts a lesson's setup draws: the rover itself always, and a part
- * wired to the board only when the setup wires it. The devices of #758 and
- * #759 add theirs here.
+ * wired to the board only when the setup wires it. The devices of #759 add
+ * theirs here.
  */
 export function partsFor(devices: readonly Device[]): RoverPart[] {
-  const parts: RoverPart[] = ['body', 'wheels', 'mast'];
-  if (devices.includes('led')) parts.push('led');
-  return parts;
+  return ['body', 'wheels', 'mast', ...DEVICE_PARTS.filter((part) => devices.includes(part))];
+}
+
+/**
+ * The distance sensor's beam for a ping, in the scene: where it starts, the
+ * way it points (as yawOf gives it) and how long it is, to the rock it met
+ * or, meeting none, as far as the sensor hears
+ */
+export function beamOf(ping: NonNullable<Frame['ping']>): {
+  from: [number, number, number];
+  yaw: number;
+  length: number;
+} {
+  return {
+    from: toScene(ping.from.x, ping.from.z),
+    yaw: yawOf(ping.heading),
+    length: ping.distance ?? SENSOR_RANGE,
+  };
 }
 
 /**

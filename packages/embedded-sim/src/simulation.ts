@@ -4,10 +4,15 @@
 // scenario give the same report on a phone, a laptop and the server, however
 // the run is cut into steps; a slow device only shows it in slow motion.
 
+import { AnalogSensors } from './analog.js';
 import { Board } from './board.js';
+import { Button } from './button.js';
+import { DistanceSensor } from './distance.js';
 import { parseHex } from './hex.js';
 import type { PinEntry } from './pin-trace.js';
+import { seededStream } from './random.js';
 import { Rover, placeRocks } from './rover.js';
+import { WheelCounters } from './wheels.js';
 import type { Scenario } from './scenario.js';
 import { CLOCK_HZ, PIN, PIN_COUNT } from './wiring.js';
 
@@ -17,10 +22,14 @@ export const WORLD_STEP = CLOCK_HZ / 1000;
 const DUTY_WINDOW = 20;
 /** The rover's path keeps a point every this many world steps it moved in */
 const PATH_EVERY = 100;
-/** Edges kept for all pins of a run together, past which a pin stops recording */
+/** Edges kept for the pins the chip drives, together, past which a pin stops recording */
 export const PIN_ENTRIES_MAX = 2000;
+/** And as many again for the pins the parts drive into the board */
+export const WORLD_ENTRIES_MAX = 2000;
 /** Characters of serial output a report keeps */
 export const SERIAL_MAX = 8 * 1024;
+/** Characters of the newest serial output a report keeps besides, past the cap too */
+export const SERIAL_TAIL = 256;
 /** What a report of the longest run may weigh as JSON, at most */
 export const REPORT_MAX_BYTES = 256 * 1024;
 
@@ -32,10 +41,13 @@ export interface PathPoint {
   heading: number;
 }
 
-/** Something the world did: today the rover running into a rock, by its place in `placeRocks`' list */
+/**
+ * Something the world did: the rover running into a rock, or touching one
+ * with its bumper; the rock by its place in `placeRocks`' list
+ */
 export interface WorldEvent {
   at: number;
-  kind: 'crash';
+  kind: 'crash' | 'bump';
   rock: number;
 }
 
@@ -46,10 +58,12 @@ export interface Report {
   cycles: number;
   /** Every pin that changed, in pin order; `truncated` on one that stopped recording */
   pins: { pin: number; entries: PinEntry[]; truncated?: true }[];
-  /** A pin stopped recording because the run spent its entries */
+  /** A pin stopped recording because the run spent its entries, the chip's or the world's */
   pinsTruncated: boolean;
   serial: string;
   serialTruncated: boolean;
+  /** The last SERIAL_TAIL characters printed, for a check that reads the newest value */
+  serialTail: string;
   rover: {
     /** A point every 100 ms it moved in, the last one where it stands when the report is taken */
     path: PathPoint[];
@@ -71,11 +85,21 @@ const pointKey = (point: PathPoint) => `${point.x},${point.z},${point.heading}`;
 export class Simulation {
   readonly board: Board;
   readonly rover: Rover;
+  /** The button, when the scenario wires it */
+  readonly button: Button | null;
+  /** The distance sensor, when the scenario wires it */
+  readonly distanceSensor: DistanceSensor | null;
+  /** The light and temperature sensors and the battery's divider the scenario wires */
+  readonly analog: AnalogSensors;
+  /** The wheel counters, when the scenario wires them */
+  readonly wheels: WheelCounters | null;
   /** The cycle the run ends at */
   readonly end: number;
   private readonly budget = { left: PIN_ENTRIES_MAX, truncated: false };
+  private readonly worldBudget = { left: WORLD_ENTRIES_MAX, truncated: false };
   private serial = '';
   private serialTruncated = false;
+  private serialTail = '';
   private readonly path: PathPoint[] = [];
   private readonly events: WorldEvent[] = [];
   /** The motors' speed pins' high cycles at each of the last world steps */
@@ -92,14 +116,26 @@ export class Simulation {
     program: string | Uint16Array,
     readonly scenario: Scenario,
   ) {
-    this.board = new Board(typeof program === 'string' ? parseHex(program) : program, this.budget);
-    this.rover = new Rover(scenario.start, placeRocks(scenario));
+    this.board = new Board(
+      typeof program === 'string' ? parseHex(program) : program,
+      this.budget,
+      this.worldBudget,
+      seededStream(scenario.seed, 'floating'),
+    );
+    this.rover = new Rover(
+      scenario.start,
+      placeRocks(scenario),
+      scenario.devices.includes('bumper'),
+    );
     this.end = Math.round(scenario.seconds * CLOCK_HZ);
     const { cpu, usart } = this.board;
     usart.onByteTransmit = (byte) => {
       const char = String.fromCharCode(byte);
       if (this.serial.length < SERIAL_MAX) this.serial += char;
       else this.serialTruncated = true;
+      this.serialTail += char;
+      if (this.serialTail.length > 2 * SERIAL_TAIL)
+        this.serialTail = this.serialTail.slice(-SERIAL_TAIL);
       this.onSerial?.(char);
     };
     const worldStep = () => {
@@ -113,6 +149,47 @@ export class Simulation {
       const at = Math.round(event.at * CLOCK_HZ);
       cpu.addClockEvent(() => this.board.drive(event.pin, event.level, at), at - cpu.cycles);
     }
+    this.button = scenario.devices.includes('button')
+      ? new Button(this.board, seededStream(scenario.seed, 'button'), scenario.bounce)
+      : null;
+    for (const press of scenario.presses) {
+      for (const [seconds, down] of [
+        [press.at, true],
+        [press.at + press.for, false],
+      ] as const) {
+        const at = Math.round(seconds * CLOCK_HZ);
+        if (at > this.end) continue;
+        cpu.addClockEvent(() => this.button!.set(down, at), at - cpu.cycles);
+      }
+    }
+    this.distanceSensor = scenario.devices.includes('distanceSensor')
+      ? new DistanceSensor(
+          this.board,
+          this.rover,
+          seededStream(scenario.seed, 'distance'),
+          scenario.beam,
+        )
+      : null;
+    this.analog = new AnalogSensors(
+      this.board,
+      scenario,
+      (
+        [
+          ['lightSensor', 'light'],
+          ['temperatureSensor', 'temperature'],
+          ['battery', 'battery'],
+        ] as const
+      )
+        .filter(([device]) => scenario.devices.includes(device))
+        .map(([, sensor]) => sensor),
+      seededStream(scenario.seed, 'analog'),
+    );
+    this.wheels = scenario.devices.includes('wheelCounters')
+      ? new WheelCounters(this.board, this.rover, scenario.wheelPulses)
+      : null;
+    this.board.onOutput = (pin, level, cycle) => {
+      if (pin === PIN.DISTANCE_TRIG) this.distanceSensor?.trig(level, cycle);
+    };
     this.notePoint(0);
   }
 
@@ -157,9 +234,10 @@ export class Simulation {
       clockHz: CLOCK_HZ,
       cycles: this.cycle,
       pins,
-      pinsTruncated: this.budget.truncated,
+      pinsTruncated: this.budget.truncated || this.worldBudget.truncated,
       serial: this.serial,
       serialTruncated: this.serialTruncated,
+      serialTail: this.serialTail.slice(-SERIAL_TAIL),
       rover: {
         path,
         distance: round(rover.distance, 3),
@@ -174,7 +252,9 @@ export class Simulation {
   private stepWorld(): void {
     this.steps++;
     const at = this.steps * WORLD_STEP;
+    this.analog.update(at / CLOCK_HZ);
     if (this.scenario.devices.includes('motors')) this.driveMotors(at);
+    this.wheels?.schedule(at, WORLD_STEP);
     if (this.steps % PATH_EVERY === 0) this.notePoint(at);
   }
 
@@ -185,9 +265,19 @@ export class Simulation {
     const right = this.duty(this.highs.right, board.pins[PIN.MOTOR_SPEED_RIGHT].highCycles(now));
     const forwardLeft = board.level(PIN.MOTOR_DIR_LEFT) === 1 ? 1 : -1;
     const forwardRight = board.level(PIN.MOTOR_DIR_RIGHT) === 1 ? 1 : -1;
-    if (rover.step(1 / 1000, forwardLeft * left, forwardRight * right)) {
+    const touched = rover.touching !== null;
+    const hit = rover.step(1 / 1000, forwardLeft * left, forwardRight * right);
+    if (hit === 'crash') {
       this.events.push({ at, kind: 'crash', rock: rover.crashedInto! });
       this.notePoint(at);
+    } else if (hit === 'bump') {
+      this.events.push({ at, kind: 'bump', rock: rover.touching! });
+      this.notePoint(at);
+    }
+    // The bumper's switch closes to ground while it touches, as the button's does
+    if (this.rover.bumper && touched !== (rover.touching !== null)) {
+      if (rover.touching !== null) board.drive(PIN.BUMPER, 0, at);
+      else board.release(PIN.BUMPER, at);
     }
   }
 

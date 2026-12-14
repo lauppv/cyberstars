@@ -229,3 +229,62 @@ test('without WebGL the map stands in for the scene, and Run still drives the ro
   });
   await expect(map).not.toHaveAttribute('aria-label', /z 0\.0 m/);
 });
+
+// The parts of #758: the board's button, pressed with the mouse, and the
+// distance sensor, pinged every 100 ms, with a rock 2 m ahead
+const PARTS = [
+  'void setup() {',
+  '  Serial.begin(115200);',
+  '  pinMode(12, INPUT_PULLUP);',
+  '  pinMode(9, OUTPUT);',
+  '  pinMode(10, INPUT);',
+  '}',
+  '',
+  'int last = HIGH;',
+  '',
+  'void loop() {',
+  '  int now = digitalRead(12);',
+  '  if (now == LOW && last == HIGH) Serial.println("pressed");',
+  '  last = now;',
+  '  digitalWrite(9, HIGH);',
+  '  delayMicroseconds(10);',
+  '  digitalWrite(9, LOW);',
+  '  pulseIn(10, HIGH);',
+  '  delay(100);',
+  '}',
+].join('\n');
+const PARTS_WORLD = {
+  seconds: 30,
+  devices: ['motors', 'button', 'distanceSensor', 'bumper', 'lightSensor', 'wheelCounters'],
+  rocks: [{ x: 0, z: 2, r: 0.4 }],
+  bounce: false,
+};
+
+test('the board’s button presses under the mouse, and the distance sensor says how far the rock is', async ({
+  authedPage: page,
+}) => {
+  await giveTheCourseALesson(page, PARTS_WORLD);
+  await page.goto(`/lesson/${COURSE}/${SLUG}`);
+  const board = page.locator('[data-live-board]');
+  const push = board.getByRole('button', { name: 'Press the button' });
+  await expect(push).toBeDisabled({ timeout: 10_000 });
+
+  await writeCode(page, PARTS);
+  await page.getByRole('button', { name: /Run$/ }).click();
+  await expect(push).toBeEnabled({ timeout: 30_000 });
+  const pin12 = board.locator('[data-pin="12"]');
+  await expect(pin12).toHaveAttribute('data-level', '1');
+  // From the sensor, 0.47 m ahead of the rover's middle, to the rock: 113 cm
+  await expect(board.locator('[data-distance]')).toHaveText(/^11[0-5] cm away$/);
+  await expect(board.locator('[data-analog="light"]')).toHaveText('3.00 V · 614');
+
+  await push.hover();
+  await page.mouse.down();
+  await expect(pin12).toHaveAttribute('data-level', '0');
+  await expect(push).toHaveAttribute('aria-pressed', 'true');
+  // Held longer than the sketch's loop, which reads the pin every 100 ms
+  await page.waitForTimeout(400);
+  await page.mouse.up();
+  await expect(pin12).toHaveAttribute('data-level', '1');
+  await expect(page.locator('[data-serial]')).toHaveText('pressed\n');
+});

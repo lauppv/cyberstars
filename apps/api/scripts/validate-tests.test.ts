@@ -611,6 +611,8 @@ describe('auditEmbeddedSpec', () => {
             { kind: 'distance', min: 2, label: 'Two metres' },
             { kind: 'neverHigh', pin: 5, while: { pin: 8, level: 1 }, label: 'Stops' },
             { kind: 'serial', output: 'GO', comparator: 'exact', label: 'Says GO' },
+            { kind: 'number', perMetre: 100, within: 5, label: 'Counts centimetres' },
+            { kind: 'number', value: 614, within: 3, label: 'Reads the light' },
           ],
         },
       ]),
@@ -646,6 +648,18 @@ describe('auditEmbeddedSpec', () => {
     expect(one({ kind: 'noCrash', label: 'x' }, { seconds: 5 })).toEqual([
       "case 0: noCrash: the rover's checks need the scenario's motors",
     ]);
+    expect(one({ kind: 'number', within: 1, label: 'x' })).toEqual([
+      'case 0: number: needs a value or a perMetre, one of them',
+    ]);
+    expect(one({ kind: 'number', value: 3, perMetre: 100, within: 1, label: 'x' })).toEqual([
+      'case 0: number: needs a value or a perMetre, one of them',
+    ]);
+    expect(one({ kind: 'number', value: 3, within: 0, label: 'x' })).toEqual([
+      'case 0: number: within must be a number above 0',
+    ]);
+    expect(one({ kind: 'number', perMetre: 100, within: 1, label: 'x' }, { seconds: 5 })).toEqual([
+      "case 0: number: perMetre needs the scenario's motors",
+    ]);
   });
 
   it('refuses a scenario that does not read, two cases of one name and no checks', () => {
@@ -655,7 +669,7 @@ describe('auditEmbeddedSpec', () => {
         { name: 'A', scenario: { seconds: 5 }, checks: [] },
       ]),
     ).toEqual([
-      'case 0: devices[0] must be one of motors, led',
+      'case 0: devices[0] must be one of motors, led, button, bumper, distanceSensor, lightSensor, temperatureSensor, battery, wheelCounters',
       'case 1: another case is named "A"',
       'case 1: no checks',
     ]);

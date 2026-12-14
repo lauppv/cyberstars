@@ -966,6 +966,7 @@ const EMBEDDED_CHECK_KEYS: Record<string, string[]> = {
   duty: ['pin', 'duty', 'from', 'to', 'within'],
   neverHigh: ['pin', 'while', 'reaction', 'from', 'to'],
   serial: ['output', 'comparator'],
+  number: ['value', 'perMetre', 'within'],
   distance: ['min', 'max'],
   reach: ['x', 'z', 'within'],
   noCrash: [],
@@ -1056,6 +1057,19 @@ function auditEmbeddedCheck(check: Record<string, unknown>, scenario: Scenario |
       if (typeof check.output !== 'string') problems.push('serial: no output');
       if (check.comparator !== undefined && !COMPARATORS.has(check.comparator as string)) {
         problems.push(`serial: unknown comparator "${String(check.comparator)}"`);
+      }
+      break;
+    case 'number':
+      if ((check.value === undefined) === (check.perMetre === undefined)) {
+        problems.push('number: needs a value or a perMetre, one of them');
+      }
+      if (check.value !== undefined && !isNumber(check.value)) {
+        problems.push('number: value must be a number');
+      }
+      positive('perMetre', false);
+      positive('within');
+      if (check.perMetre !== undefined && scenario && !scenario.devices.includes('motors')) {
+        problems.push("number: perMetre needs the scenario's motors");
       }
       break;
     case 'distance':

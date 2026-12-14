@@ -61,6 +61,29 @@ describe('the simulation worker', () => {
     expect(posted).toHaveLength(total);
   });
 
+  it('presses the button when the page says', () => {
+    const presses = readFileSync(
+      new URL('../../../../../packages/embedded-sim/test/sketches/presses.hex', import.meta.url),
+      'utf8',
+    );
+    send({
+      type: 'start',
+      hex: presses,
+      scenario: parseScenario({ seconds: 1, devices: ['button'], bounce: false }),
+    });
+    vi.advanceTimersByTime(48);
+    send({ type: 'press', down: true });
+    vi.advanceTimersByTime(48);
+    const last = frames().at(-1)!;
+    expect(last.pressed).toBe(true);
+    expect(last.levels[12]).toBe(0);
+    expect(
+      frames()
+        .map((f) => f.serial)
+        .join(''),
+    ).toContain('1');
+  });
+
   it('says so when the hex is not one', () => {
     send({ type: 'start', hex: 'not a hex', scenario: parseScenario({ seconds: 1 }) });
     expect(posted.at(-1)).toMatchObject({ type: 'error' });

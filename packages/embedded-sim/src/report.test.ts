@@ -36,6 +36,45 @@ describe('the same run everywhere', () => {
   );
 });
 
+describe('the same run everywhere, with every device of #758', () => {
+  const scenario = parseScenario({
+    seconds: 0.8,
+    seed: 5,
+    devices: [
+      'motors',
+      'button',
+      'bumper',
+      'distanceSensor',
+      'lightSensor',
+      'temperatureSensor',
+      'battery',
+      'wheelCounters',
+    ],
+    randomRocks: { count: 40, within: 10 },
+    presses: [
+      { at: 0.1, for: 0.2 },
+      { at: 0.5, for: 0.1 },
+    ],
+    light: [
+      { at: 0, value: 90 },
+      { at: 0.8, value: 10 },
+    ],
+  });
+
+  it.each(['ping', 'presses', 'analog', 'count-isr', 'mirror'])(
+    '%s gives the same report byte for byte, however it is cut',
+    (name) => {
+      const whole = JSON.stringify(simulate(sketch(name), scenario));
+      const simulation = new Simulation(sketch(name), scenario);
+      const sizes = [997, 16_000, 1, 123_457];
+      for (let i = 0; !simulation.done; i++) {
+        simulation.runUntil(simulation.cycle + sizes[i % sizes.length]);
+      }
+      expect(JSON.stringify(simulation.report())).toBe(whole);
+    },
+  );
+});
+
 describe('a report', () => {
   it('stays under its cap after 30 seconds of the worst', () => {
     const report = simulate(sketch('noisy'), parseScenario({ seconds: 30, devices: ['motors'] }));

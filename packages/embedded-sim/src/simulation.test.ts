@@ -6,7 +6,7 @@ import { describe, it, expect } from 'vitest';
 import type { PinEntry } from './pin-trace.js';
 import { MAX_SPEED, TRACK } from './rover.js';
 import { parseScenario } from './scenario.js';
-import { SERIAL_MAX, Simulation, simulate, type Report } from './simulation.js';
+import { SERIAL_MAX, SERIAL_TAIL, Simulation, simulate, type Report } from './simulation.js';
 import { CLOCK_HZ, PIN } from './wiring.js';
 
 const sketch = (name: string) =>
@@ -86,6 +86,8 @@ describe('Simulation', () => {
       parseScenario({
         seconds: 0.4,
         events: [
+          // Driven from the start, so it never floats
+          { at: 0, pin: PIN.BUTTON, level: 0 },
           { at: 0.1, pin: PIN.BUTTON, level: 1 },
           { at: 0.3, pin: PIN.BUTTON, level: 0 },
         ],
@@ -128,6 +130,66 @@ describe('Simulation', () => {
     expect(seconds(led[1].at) - 0.1).toBeLessThan(50e-6);
   });
 
+  it('reads noise on an input nothing drives and no pull-up holds, the same for the same seed', () => {
+    const ledOf = (seed: number) =>
+      pinEntries(simulate(sketch('mirror'), parseScenario({ seconds: 0.3, seed })), PIN.LED);
+    const led = ledOf(1);
+    // About one change every 1.5 ms, held by the pin a random time up to 3 ms
+    expect(led.length).toBeGreaterThan(100);
+    expect(led.length).toBeLessThan(400);
+    expect(ledOf(1)).toEqual(led);
+    expect(ledOf(2)).not.toEqual(led);
+    // The pin's own trace shows no level on it
+    const report = simulate(sketch('mirror'), parseScenario({ seconds: 0.3 }));
+    expect(pinEntries(report, PIN.BUTTON)).toEqual([]);
+  });
+
+  it('floats again when the world lets go, unless the pull-up holds it', () => {
+    const run = (name: string) => {
+      const simulation = new Simulation(sketch(name), parseScenario({ seconds: 0.4 }));
+      simulation.runFor(0.05);
+      simulation.board.drive(PIN.BUTTON, 0);
+      simulation.runFor(0.1);
+      simulation.board.release(PIN.BUTTON);
+      const changesBefore = simulation.report().pins.find((p) => p.pin === PIN.LED)!.entries.length;
+      simulation.runFor(0.1);
+      const changesAfter = simulation.report().pins.find((p) => p.pin === PIN.LED)!.entries.length;
+      return { simulation, changesBefore, changesAfter };
+    };
+    const floating = run('mirror');
+    expect(floating.simulation.board.floats(PIN.BUTTON)).toBe(true);
+    expect(floating.changesAfter - floating.changesBefore).toBeGreaterThan(20);
+    const held = run('pullup');
+    expect(held.simulation.board.floats(PIN.BUTTON)).toBe(false);
+    expect(held.simulation.board.level(PIN.BUTTON)).toBe(1);
+    expect(held.simulation.board.level(PIN.LED)).toBe(1);
+    expect(held.changesAfter - held.changesBefore).toBe(1);
+  });
+
+  it('closes the bumper on a slow touch, and opens it as the rover backs away', () => {
+    const scenario = {
+      seconds: 3,
+      devices: ['motors', 'bumper'],
+      rocks: [{ x: 0, z: 1.2, r: 0.4 }],
+    };
+    const report = simulate(sketch('creep'), parseScenario(scenario));
+    expect(report.serial).toBe('bump\r\n');
+    expect(report.rover.crash).toBeNull();
+    expect(report.events).toEqual([{ at: expect.any(Number), kind: 'bump', rock: 0 }]);
+    const [{ at }] = report.events;
+    const bumper = pinEntries(report, PIN.BUMPER) as { at: number; level: 0 | 1 }[];
+    // The pull-up, the touch, then backing away
+    expect(bumper.map((e) => e.level)).toEqual([1, 0, 1]);
+    expect(bumper[1].at).toBe(at);
+    // Clear by a centimetre, backing at a quarter of full speed after the motors turn round
+    expect(seconds(bumper[2].at - at)).toBeLessThan(0.2);
+    expect(report.rover.path.at(-1)!.z).toBeLessThan(1.2 - 0.4 - 0.45 - 0.05);
+    // Without a bumper the same touch is a crash
+    const bare = simulate(sketch('creep'), parseScenario({ ...scenario, devices: ['motors'] }));
+    expect(bare.rover.crash).toMatchObject({ rock: 0 });
+    expect(bare.serial).toBe('');
+  });
+
   it('tells a listener every character printed, past the cap the report keeps', () => {
     const simulation = new Simulation(sketch('noisy'), parseScenario({ seconds: 2 }));
     let heard = '';
@@ -137,6 +199,9 @@ describe('Simulation', () => {
     expect(report.serialTruncated).toBe(true);
     expect(heard.length).toBeGreaterThan(SERIAL_MAX);
     expect(heard.startsWith(report.serial)).toBe(true);
+    // The tail is the newest, not the report's first
+    expect(report.serialTail).toHaveLength(SERIAL_TAIL);
+    expect(heard.endsWith(report.serialTail)).toBe(true);
   });
 
   it('sleeps until the timer wakes it, keeping time', () => {

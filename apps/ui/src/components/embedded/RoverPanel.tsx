@@ -44,10 +44,15 @@ function RunLine({ runner, scenario }: { runner: LiveRunner; scenario: Scenario 
 
 export function RoverPanel({ runner, scenario }: { runner: LiveRunner; scenario: Scenario }) {
   const frame = useLive(runner, (s) => s.frame);
+  const running = useLive(runner, (s) => s.status === 'running');
   return (
     <div className="flex-1 min-h-0 overflow-y-auto px-4 py-3 flex flex-col gap-4">
       <RunLine runner={runner} scenario={scenario} />
-      <LiveBoard devices={scenario.devices} frame={frame} />
+      <LiveBoard
+        devices={scenario.devices}
+        frame={frame}
+        onPress={running ? (down) => runner.press(down) : undefined}
+      />
       {scenario.devices.includes('motors') && <RoverView runner={runner} scenario={scenario} />}
     </div>
   );
