@@ -36,10 +36,13 @@ export interface PathPoint {
   heading: number;
 }
 
-/** Something the world did: today the rover running into a rock, by its place in `placeRocks`' list */
+/**
+ * Something the world did: the rover running into a rock, or touching one
+ * with its bumper; the rock by its place in `placeRocks`' list
+ */
 export interface WorldEvent {
   at: number;
-  kind: 'crash';
+  kind: 'crash' | 'bump';
   rock: number;
 }
 
@@ -105,7 +108,11 @@ export class Simulation {
       this.worldBudget,
       seededStream(scenario.seed, 'floating'),
     );
-    this.rover = new Rover(scenario.start, placeRocks(scenario));
+    this.rover = new Rover(
+      scenario.start,
+      placeRocks(scenario),
+      scenario.devices.includes('bumper'),
+    );
     this.end = Math.round(scenario.seconds * CLOCK_HZ);
     const { cpu, usart } = this.board;
     usart.onByteTransmit = (byte) => {
@@ -210,9 +217,19 @@ export class Simulation {
     const right = this.duty(this.highs.right, board.pins[PIN.MOTOR_SPEED_RIGHT].highCycles(now));
     const forwardLeft = board.level(PIN.MOTOR_DIR_LEFT) === 1 ? 1 : -1;
     const forwardRight = board.level(PIN.MOTOR_DIR_RIGHT) === 1 ? 1 : -1;
-    if (rover.step(1 / 1000, forwardLeft * left, forwardRight * right)) {
+    const touched = rover.touching !== null;
+    const hit = rover.step(1 / 1000, forwardLeft * left, forwardRight * right);
+    if (hit === 'crash') {
       this.events.push({ at, kind: 'crash', rock: rover.crashedInto! });
       this.notePoint(at);
+    } else if (hit === 'bump') {
+      this.events.push({ at, kind: 'bump', rock: rover.touching! });
+      this.notePoint(at);
+    }
+    // The bumper's switch closes to ground while it touches, as the button's does
+    if (this.rover.bumper && touched !== (rover.touching !== null)) {
+      if (rover.touching !== null) board.drive(PIN.BUMPER, 0, at);
+      else board.release(PIN.BUMPER, at);
     }
   }
 

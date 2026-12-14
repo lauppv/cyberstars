@@ -14,6 +14,17 @@ export const HALF_WIDTH = 0.47;
 export const HALF_LENGTH = 0.45;
 /** Seconds a motor takes to get about two thirds of the way to a new speed */
 export const MOTOR_LAG = 0.18;
+/**
+ * The fastest the rover may touch a rock with its front and only press the
+ * bumper, in metres a second, a third of full speed; faster, it crashes
+ */
+export const BUMP_SPEED = 0.3;
+/**
+ * Metres a pressed bumper must leave between it and the rock to open again:
+ * pushing on, the rover would otherwise creep the hair's breadth it stopped
+ * short by, part, and touch again every step
+ */
+const BUMP_RELEASE = 0.01;
 /** Random rocks keep this far from the start, so the rover never starts in one */
 const START_CLEAR = 2.6;
 /** And this much ground between two rocks, so there is always a way between them */
@@ -51,10 +62,14 @@ export class Rover {
   distance = 0;
   /** The rock it ran into, by its place in `rocks`; it stops there */
   crashedInto: number | null = null;
+  /** The rock its bumper is pressed against, by its place in `rocks`; it can't go on, only back or away */
+  touching: number | null = null;
 
   constructor(
     start: Scenario['start'],
     readonly rocks: Rock[],
+    /** It has a bumper at its front, so a slow touch there is no crash */
+    readonly bumper = false,
   ) {
     this.x = start.x;
     this.z = start.z;
@@ -63,11 +78,11 @@ export class Rover {
 
   /**
    * Moves the rover `dt` seconds on, each side's motor pulling toward its
-   * target speed (a fraction of full speed, -1 to 1). Answers whether it
-   * crashed in this step.
+   * target speed (a fraction of full speed, -1 to 1). Answers what it ran
+   * into in this step: a crash, the bumper's first touch of a rock, or nothing.
    */
-  step(dt: number, targetLeft: number, targetRight: number): boolean {
-    if (this.crashedInto !== null) return false;
+  step(dt: number, targetLeft: number, targetRight: number): 'crash' | 'bump' | null {
+    if (this.crashedInto !== null) return null;
     const pull = 1 - Math.exp(-dt / MOTOR_LAG);
     this.left += (targetLeft * MAX_SPEED - this.left) * pull;
     this.right += (targetRight * MAX_SPEED - this.right) * pull;
@@ -75,36 +90,64 @@ export class Rover {
     const heading = this.heading + ((this.right - this.left) / TRACK) * dt;
     const x = this.x + Math.sin(heading) * speed * dt;
     const z = this.z + Math.cos(heading) * speed * dt;
+    // Pressed against a rock, it moves only away from it, and the bumper
+    // opens once it is clear by BUMP_RELEASE
+    if (this.touching !== null) {
+      const rock = this.rocks[this.touching];
+      const gap = this.gapTo(rock, x, z, heading);
+      if (gap <= this.gapTo(rock, this.x, this.z, this.heading)) {
+        this.left = this.right = 0;
+        return null;
+      }
+      if (gap > BUMP_RELEASE) this.touching = null;
+    }
     const hit = this.rockAt(x, z, heading);
     if (hit !== null) {
-      this.crashedInto = hit;
       this.left = this.right = 0;
-      return true;
+      if (this.bumper && hit.front && speed >= 0 && speed <= BUMP_SPEED) {
+        const first = this.touching === null;
+        this.touching = hit.rock;
+        return first ? 'bump' : null;
+      }
+      this.crashedInto = hit.rock;
+      this.touching = null;
+      return 'crash';
     }
     this.distance += Math.abs(speed * dt);
     this.x = x;
     this.z = z;
     this.heading = heading;
-    return false;
+    return null;
   }
 
-  /** The first rock the body would touch standing there, or null */
-  private rockAt(x: number, z: number, heading: number): number | null {
-    const sin = Math.sin(heading);
-    const cos = Math.cos(heading);
+  /** The first rock the body would touch standing there, and whether it touches the front, or null */
+  private rockAt(x: number, z: number, heading: number): { rock: number; front: boolean } | null {
     const reach = Math.hypot(HALF_WIDTH, HALF_LENGTH);
     for (let i = 0; i < this.rocks.length; i++) {
       const rock = this.rocks[i];
-      const dx = rock.x - x;
-      const dz = rock.z - z;
-      if (Math.abs(dx) > reach + rock.r || Math.abs(dz) > reach + rock.r) continue;
-      // The rock's centre in the body's frame: across, then along
-      const across = dx * cos - dz * sin;
-      const along = dx * sin + dz * cos;
-      const nearAcross = Math.max(-HALF_WIDTH, Math.min(HALF_WIDTH, across));
-      const nearAlong = Math.max(-HALF_LENGTH, Math.min(HALF_LENGTH, along));
-      if ((across - nearAcross) ** 2 + (along - nearAlong) ** 2 < rock.r * rock.r) return i;
+      if (Math.abs(rock.x - x) > reach + rock.r || Math.abs(rock.z - z) > reach + rock.r) continue;
+      if (this.gapTo(rock, x, z, heading) < 0) {
+        // Its middle ahead of the front: it meets the bumper
+        return { rock: i, front: bodyFrame(rock, x, z, heading).along > HALF_LENGTH };
+      }
     }
     return null;
   }
+
+  /** Metres between the rock and the body standing there, below 0 where they overlap */
+  private gapTo(rock: Rock, x: number, z: number, heading: number): number {
+    const { across, along } = bodyFrame(rock, x, z, heading);
+    const nearAcross = Math.max(-HALF_WIDTH, Math.min(HALF_WIDTH, across));
+    const nearAlong = Math.max(-HALF_LENGTH, Math.min(HALF_LENGTH, along));
+    return Math.hypot(across - nearAcross, along - nearAlong) - rock.r;
+  }
+}
+
+/** The rock's centre in the frame of a body standing there: across, then along */
+function bodyFrame(rock: Rock, x: number, z: number, heading: number) {
+  const dx = rock.x - x;
+  const dz = rock.z - z;
+  const sin = Math.sin(heading);
+  const cos = Math.cos(heading);
+  return { across: dx * cos - dz * sin, along: dx * sin + dz * cos };
 }
