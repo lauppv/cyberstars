@@ -125,6 +125,65 @@ function undoStartRun(key: string): void {
   if (window && window.count > 0) window.count -= 1;
 }
 
+export type CodeRunGate =
+  | { ok: true; end: () => void }
+  | { ok: false; reason: 'budget' | 'rate' | 'active' | 'network'; message: string };
+
+// Counts one code run against its owner's limits before it starts: a guest's
+// lifetime budget, the runs a minute and at once per owner, and for a guest
+// the gate of their network (`guestIp`, already a /56 for IPv6). An editor
+// run and an embedded build (embedded-build.ts) both go through it, so they
+// share the counts. `end` hands the run's place back once it's over.
+export function startCodeRun(
+  ownerKey: string,
+  isGuest: boolean,
+  guestIp: string | undefined,
+): CodeRunGate {
+  if (isGuest && guestRunsRemaining(ownerKey) <= 0) {
+    return {
+      ok: false,
+      reason: 'budget',
+      message: `You have used all ${GUEST_RUN_BUDGET} free runs. Create a free account to keep running code.`,
+    };
+  }
+  const ipKey = guestIp ? `guest-ip:${guestIp}` : null;
+  const gate = tryStartRun(ownerKey);
+  const ipGate: RunGate =
+    gate.ok && ipKey ? tryStartRun(ipKey, Date.now(), GUEST_IP_LIMITS) : { ok: true };
+  if (gate.ok && !ipGate.ok) undoStartRun(ownerKey);
+  if (!gate.ok) {
+    return 'retryAfterMs' in gate
+      ? {
+          ok: false,
+          reason: 'rate',
+          message: `Rate limit: max ${MAX_RUNS_PER_WINDOW} runs per minute. Try again in ${Math.ceil(
+            gate.retryAfterMs / 1000,
+          )}s.`,
+        }
+      : {
+          ok: false,
+          reason: 'active',
+          message: 'Too many runs in progress, wait for one to finish.',
+        };
+  }
+  if (!ipGate.ok) {
+    return {
+      ok: false,
+      reason: 'network',
+      message:
+        'Too many guest runs from your network right now. Try again in a minute, or sign in.',
+    };
+  }
+  if (isGuest) recordGuestRun(ownerKey);
+  return {
+    ok: true,
+    end: () => {
+      endRun(ownerKey);
+      if (ipKey) endRun(ipKey);
+    },
+  };
+}
+
 // Resolve who a connection belongs to. Logged-in users key by id; guests key by
 // a per-browser `guestId` cookie (so guests behind a shared IP don't collide on
 // the same container), falling back to IP when there is no valid one yet.
@@ -143,10 +202,10 @@ export function handleConnection(ws: WebSocket, req: IncomingMessage, userId: nu
   // An IPv6 holder picks any address in their block at will, so the gate keys
   // the block (/56, like the HTTP limiters) rather than the single address.
   const guestIp = isGuest ? ipKeyGenerator(extractIp(req)) : undefined;
-  const ipKey = guestIp ? `guest-ip:${guestIp}` : null;
 
   let started = false;
-  let counted = false;
+  // Hands the run's place back once it's over
+  let endCounted: (() => void) | null = null;
 
   ws.on('message', (raw) => {
     if (started) return;
@@ -165,36 +224,15 @@ export function handleConnection(ws: WebSocket, req: IncomingMessage, userId: nu
       ws.send(JSON.stringify({ type: 'exit', code: 1 }));
       return;
     }
-    if (isGuest && guestRunsRemaining(rateKey) <= 0) {
-      ws.send(
-        JSON.stringify({
-          type: 'stderr',
-          data: `You have used all ${GUEST_RUN_BUDGET} free runs. Create a free account to keep running code.\n`,
-        }),
-      );
+    const gate = startCodeRun(rateKey, isGuest, guestIp);
+    if (!gate.ok) {
+      ws.send(JSON.stringify({ type: 'stderr', data: `${gate.message}\n` }));
       ws.send(JSON.stringify({ type: 'exit', code: 1 }));
-      return;
-    }
-    const gate = tryStartRun(rateKey);
-    const ipGate: RunGate =
-      gate.ok && ipKey ? tryStartRun(ipKey, Date.now(), GUEST_IP_LIMITS) : { ok: true };
-    if (gate.ok && !ipGate.ok) undoStartRun(rateKey);
-    if (!gate.ok || !ipGate.ok) {
-      const data = !gate.ok
-        ? 'retryAfterMs' in gate
-          ? `Rate limit: max ${MAX_RUNS_PER_WINDOW} runs per minute. Try again in ${Math.ceil(
-              gate.retryAfterMs / 1000,
-            )}s.\n`
-          : 'Too many runs in progress, wait for one to finish.\n'
-        : 'Too many guest runs from your network right now. Try again in a minute, or sign in.\n';
-      ws.send(JSON.stringify({ type: 'stderr', data }));
-      ws.send(JSON.stringify({ type: 'exit', code: 1 }));
-      ws.close(4429, 'Rate limit');
+      if (gate.reason !== 'budget') ws.close(4429, 'Rate limit');
       return;
     }
     started = true;
-    counted = true;
-    if (isGuest) recordGuestRun(rateKey);
+    endCounted = gate.end;
     const program = programForRun(msg.code, msg.language, msg.lesson);
     // The page names a course or a language; the sandbox knows only languages
     const language = languageOf(msg.language);
@@ -208,10 +246,9 @@ export function handleConnection(ws: WebSocket, req: IncomingMessage, userId: nu
   });
 
   ws.on('close', () => {
-    if (counted) {
-      endRun(rateKey);
-      if (ipKey) endRun(ipKey);
-      counted = false;
+    if (endCounted) {
+      endCounted();
+      endCounted = null;
     }
   });
 }
