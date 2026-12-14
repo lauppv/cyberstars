@@ -78,6 +78,8 @@ const WORDS = {
     highForFound: (when: string) => `HIGH for ${when}`,
     never: 'never HIGH',
     once: 'HIGH only once',
+    firstAt: (when: string) => `HIGH first at ${when}`,
+    lastAt: (when: string) => `HIGH last at ${when}`,
     share: (percent: string) => `HIGH ${percent}% of the time`,
     whilePin: (pin: string, value: string) => ` while pin ${pin} is ${value}`,
     atLeast: (metres: string) => `at least ${metres} m`,
@@ -98,6 +100,8 @@ const WORDS = {
     highForFound: (when: string) => `HIGH câte ${when}`,
     never: 'niciodată HIGH',
     once: 'HIGH o singură dată',
+    firstAt: (when: string) => `HIGH prima dată la ${when}`,
+    lastAt: (when: string) => `HIGH ultima dată la ${when}`,
     share: (percent: string) => `HIGH ${percent}% din timp`,
     whilePin: (pin: string, value: string) => ` cât timp pinul ${pin} e ${value}`,
     atLeast: (metres: string) => `cel puțin ${metres} m`,
@@ -183,6 +187,12 @@ export function missOf(check: EmbeddedCheck, report: Report, lang: Lang): Miss |
       });
       const worst = gaps.reduce((a, b) => (Math.abs(b - period) > Math.abs(a - period) ? b : a));
       if (Math.abs(worst - period) > slack) return { expected, found: w.every(t(worst)) };
+      // The rises must fill the window: a blink that starts late or stops early misses one
+      const end = runs[runs.length - 1];
+      const lastRise = end.first + (end.count - 1) * end.period;
+      if (runs[0].first - from > period + slack)
+        return { expected, found: w.firstAt(t(runs[0].first)) };
+      if (to - lastRise > period + slack) return { expected, found: w.lastAt(t(lastRise)) };
       if (check.high !== undefined) {
         const high = Math.round(check.high * report.clockHz);
         // Pulses that rose in the window and fell before the run's end

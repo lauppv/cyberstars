@@ -4,6 +4,7 @@ import path from 'path';
 import { describe, it, expect, vi, beforeEach, beforeAll, afterAll } from 'vitest';
 import { parseScenario } from '@cyberstars/embedded-sim/scenario';
 import { simulate, type Report } from '@cyberstars/embedded-sim/simulation';
+import type { PinEntry } from '@cyberstars/embedded-sim/pin-trace';
 import type { EmbeddedCheck, EmbeddedTestCase } from '@cyberstars/shared/embeddedTests';
 
 const { mockDockerExec, mockConverse, mockKillLeftovers } = vi.hoisted(() => ({
@@ -65,6 +66,12 @@ const drive = run('drive', { seconds: 2, devices: ['motors', 'led'] });
 const miss = (check: EmbeddedCheck, report = drive, lang: 'en' | 'ro' = 'en') =>
   missOf(check, report, lang);
 const label = 'the check';
+/** A report of the drive run with pin 13's entries replaced, stopped at `cycles` */
+const pinsReport = (entries: PinEntry[], cycles: number): Report => ({
+  ...drive,
+  cycles,
+  pins: [{ pin: 13, entries }],
+});
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -105,6 +112,38 @@ describe('the checks on a pin', () => {
     });
     expect(miss({ kind: 'blink', pin: 9, period: 0.5, label })).toMatchObject({
       found: 'never HIGH',
+    });
+  });
+
+  it('fails a blink that starts late or stops early', () => {
+    const at = (s: number) => Math.round(s * drive.clockHz);
+    // Twice a second, then dark from 1.5 s of a 3 s run
+    const stops = pinsReport(
+      [
+        { at: at(0), level: 1 },
+        { at: at(0.5), level: 0 },
+        { at: at(1), level: 1 },
+        { at: at(1.5), level: 0 },
+      ],
+      at(3),
+    );
+    expect(miss({ kind: 'blink', pin: 13, period: 1, label }, stops)).toEqual({
+      expected: 'HIGH every 1 s',
+      found: 'HIGH last at 1 s',
+    });
+    // The same rises, but dark until 1.5 s
+    const late = pinsReport(
+      [
+        { at: at(1.5), level: 1 },
+        { at: at(2), level: 0 },
+        { at: at(2.5), level: 1 },
+        { at: at(2.9), level: 0 },
+      ],
+      at(3),
+    );
+    expect(miss({ kind: 'blink', pin: 13, period: 1, label }, late, 'ro')).toEqual({
+      expected: 'HIGH la fiecare 1 s',
+      found: 'HIGH prima dată la 1,5 s',
     });
   });
 
