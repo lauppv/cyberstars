@@ -24,6 +24,7 @@ function frame(change: Partial<Frame> = {}): Frame {
     pressed: false,
     ping: null,
     serial: '',
+    scope: null,
     rover: {
       x: 0,
       z: 0,

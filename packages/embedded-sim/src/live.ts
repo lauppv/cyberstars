@@ -5,6 +5,7 @@
 // device shows the same run in slow motion, as the judge's report would.
 
 import type { Scenario, Sensor } from './scenario.js';
+import { SCOPE_EDGES_MAX, ScopeTrace } from './scope.js';
 import { Simulation } from './simulation.js';
 import { CLOCK_HZ, PIN_COUNT } from './wiring.js';
 
@@ -43,6 +44,16 @@ export interface Frame {
   /** What the sketch printed during the frame */
   serial: string;
   /**
+   * The scope's pins' new edges since the frame before, as cycle and level
+   * pairs, and the cycle the run reached; null without a scope. `restart`
+   * says the frame held more than the scope keeps: what came before is
+   * forgotten, and the pin was at `level` from `cycle` on
+   */
+  scope: {
+    cycle: number;
+    pins: { pin: number; edges: number[]; restart?: { cycle: number; level: 0 | 1 } }[];
+  } | null;
+  /**
    * Metres; heading in degrees, 0 faces +z and 90 faces +x; each side's
    * speed in metres a second, negative backwards; the rock it hit, by its
    * place in placeRocks(scenario), or null
@@ -69,12 +80,22 @@ export class LiveRun {
   private serial = '';
   private lastCycle = 0;
   private readonly lastHigh = new Array<number>(PIN_COUNT).fill(0);
+  /** Each scope pin's edges since the last frame, the newest SCOPE_EDGES_MAX, and how many came */
+  private readonly scopeEdges = new Map<number, { trace: ScopeTrace; fresh: number }>();
 
   constructor(program: string | Uint16Array, scenario: Scenario) {
     this.simulation = new Simulation(program, scenario);
     this.simulation.onSerial = (char) => {
       this.serial += char;
     };
+    for (const pin of scenario.scope?.pins ?? []) {
+      const kept = { trace: new ScopeTrace(), fresh: 0 };
+      this.scopeEdges.set(pin, kept);
+      this.simulation.board.pins[pin].onChange = (level, cycle) => {
+        kept.trace.push(cycle, level);
+        kept.fresh++;
+      };
+    }
   }
 
   get done(): boolean {
@@ -126,6 +147,7 @@ export class LiveRun {
     this.serial = '';
     const ping = distanceSensor?.ping;
     return {
+      ...this.takeScope(cycle),
       seconds: cycle / CLOCK_HZ,
       levels,
       duty,
@@ -156,5 +178,20 @@ export class LiveRun {
       pace,
       done: this.simulation.done,
     };
+  }
+
+  /** The scope's new edges, which the frame hands over and forgets */
+  private takeScope(cycle: number): Pick<Frame, 'scope'> {
+    if (!this.scopeEdges.size) return { scope: null };
+    const pins: NonNullable<Frame['scope']>['pins'] = [];
+    for (const [pin, kept] of this.scopeEdges) {
+      pins.push(
+        kept.fresh > SCOPE_EDGES_MAX
+          ? { pin, edges: kept.trace.edges(), restart: kept.trace.first }
+          : { pin, edges: kept.trace.edges(kept.fresh) },
+      );
+      kept.fresh = 0;
+    }
+    return { scope: { cycle, pins } };
   }
 }

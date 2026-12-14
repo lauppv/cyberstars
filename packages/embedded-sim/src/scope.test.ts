@@ -1,6 +1,10 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
+import { LiveRun, type Frame } from './live.js';
+import { parseScenario } from './scenario.js';
 import {
   PRE_TRIGGER,
+  SCOPE_EDGES_MAX,
   ScopeTrace,
   readingsOf,
   sweep,
@@ -8,6 +12,9 @@ import {
   type Sweep,
 } from './scope.js';
 import { CLOCK_HZ, PIN } from './wiring.js';
+
+const sketch = (name: string) =>
+  readFileSync(new URL(`../test/sketches/${name}.hex`, import.meta.url), 'utf8');
 
 /** A trace with these edges, cycle and level pairs */
 function traceOf(edges: [number, 0 | 1][], capacity?: number): ScopeTrace {
@@ -162,5 +169,85 @@ describe('readingsOf', () => {
       )[0];
     expect(echo(58 * 120).value).toBeCloseTo(120, 6);
     expect(echo(38_000)).toMatchObject({ value: null, seconds: 0.038 });
+  });
+});
+
+/** Frames of 16 ms until `seconds` of the run have played, the traces filled from them as the page does */
+function playScope(run: LiveRun, seconds: number, pins: number[]) {
+  const traces = new Map(pins.map((pin) => [pin, new ScopeTrace()]));
+  let last: Frame | null = null;
+  while (!run.done && (last?.seconds ?? 0) < seconds) {
+    last = run.play(16, 1000, () => 0);
+    for (const chunk of last.scope!.pins) {
+      const trace = traces.get(chunk.pin)!;
+      if (chunk.restart) trace.restart(chunk.restart.cycle, chunk.restart.level);
+      for (let i = 0; i < chunk.edges.length; i += 2) {
+        trace.push(chunk.edges[i], chunk.edges[i + 1] as 0 | 1);
+      }
+    }
+  }
+  return { traces, now: last!.scope!.cycle };
+}
+
+describe('the scope on a real run', () => {
+  it("shows analogWrite(5, 200)'s duty, held on its rise", () => {
+    const scope = setup({ readings: [{ kind: 'duty', pin: PIN.MOTOR_SPEED_LEFT }] });
+    const run = new LiveRun(
+      sketch('drive'),
+      parseScenario({ seconds: 5, devices: ['motors', 'led'], scope }),
+    );
+    const { traces, now } = playScope(run, 0.5, scope.pins);
+    const picture = sweep(scope, traces, scope.span, now)!;
+    const first = picture.lines[0].segments.find((s) => s.from === picture.trigger)!;
+    expect(first.level).toBe(1);
+    // Timer 0's PWM: high 201 of every 256 counts of 64 cycles
+    expect(readingsOf(scope, picture)[0].value).toBeCloseTo(201 / 256, 2);
+  });
+
+  it('holds on the last TRIG pulse and reads the echo after it as the distance to the rock', () => {
+    const scope: ScopeSetup = {
+      pins: [PIN.DISTANCE_TRIG, PIN.DISTANCE_ECHO],
+      trigger: { pin: PIN.DISTANCE_TRIG, edge: 'rise' },
+      span: 0.02,
+      readings: [{ kind: 'distance', pin: PIN.DISTANCE_ECHO }],
+    };
+    const run = new LiveRun(
+      sketch('ping'),
+      parseScenario({
+        seconds: 5,
+        devices: ['distanceSensor'],
+        rocks: [{ x: 0, z: 1.5, r: 0.3 }],
+        scope,
+      }),
+    );
+    const { traces, now } = playScope(run, 1, scope.pins);
+    const picture = sweep(scope, traces, scope.span, now)!;
+    expect(traces.get(PIN.DISTANCE_TRIG)!.lastEdge('rise', now)).toBeGreaterThanOrEqual(
+      picture.trigger!,
+    );
+    const [reading] = readingsOf(scope, picture);
+    // The rock's near side: 1.5 m less its radius and the sensor's place at the front
+    const frontToRock = 1.5 - 0.3 - run.frame().ping!.from.z;
+    expect(reading.value! / 100).toBeCloseTo(frontToRock, 1);
+  });
+
+  it('starts the page over when a frame holds more edges than the scope keeps', () => {
+    const scope = setup({ pins: [11], trigger: null, span: 0.0001 });
+    const run = new LiveRun(sketch('toggle'), parseScenario({ seconds: 1, scope }));
+    const chunk = run.play(16, 1000, () => 0).scope!.pins[0];
+    expect(chunk.edges.length).toBe(2 * SCOPE_EDGES_MAX);
+    expect(chunk.restart!.cycle).toBeLessThan(chunk.edges[0]);
+    const { traces, now } = playScope(run, 0.05, [11]);
+    // The newest 100 µs are all there, toggling every few cycles
+    const segments = sweep(scope, traces, scope.span, now)!.lines[0].segments;
+    expect(segments[0].from).toBe(now - 0.0001 * CLOCK_HZ);
+    expect(segments.length).toBeGreaterThan(200);
+  });
+});
+
+describe('a run without a scope', () => {
+  it('sends no edges', () => {
+    const run = new LiveRun(sketch('drive'), parseScenario({ seconds: 1, devices: ['motors'] }));
+    expect(run.play(16, 1000, () => 0).scope).toBeNull();
   });
 });
