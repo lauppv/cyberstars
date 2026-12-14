@@ -2,14 +2,14 @@ import { useTranslation } from 'react-i18next';
 import type { Scenario } from '@cyberstars/embedded-sim/scenario';
 import type { LiveRunner, LiveState } from './liveRun';
 import { LiveBoard } from './LiveBoard';
-import { RoverMap } from './RoverMap';
+import { RoverView } from './RoverView';
 import { tenths } from './tenths';
 import { useLive } from './useLiveRun';
 
 // The Rover side of an embedded lesson (#753): where the run stands, the
 // board as the sketch drives it and, once the lesson's world wires the
-// motors, the map of the rover. A lesson with only an LED shows only the
-// board, so nothing distracts from it.
+// motors, the rover in 3D (#754), or the map from above where 3D can't start.
+// A lesson with only an LED shows only the board, so nothing distracts from it.
 
 /** Below this share of real time a frame shows as slow motion */
 const SLOW = 0.9;
@@ -44,14 +44,11 @@ function RunLine({ runner, scenario }: { runner: LiveRunner; scenario: Scenario 
 
 export function RoverPanel({ runner, scenario }: { runner: LiveRunner; scenario: Scenario }) {
   const frame = useLive(runner, (s) => s.frame);
-  const path = useLive(runner, (s) => s.path);
   return (
     <div className="flex-1 min-h-0 overflow-y-auto px-4 py-3 flex flex-col gap-4">
       <RunLine runner={runner} scenario={scenario} />
       <LiveBoard devices={scenario.devices} frame={frame} />
-      {scenario.devices.includes('motors') && (
-        <RoverMap scenario={scenario} frame={frame} path={path} />
-      )}
+      {scenario.devices.includes('motors') && <RoverView runner={runner} scenario={scenario} />}
     </div>
   );
 }
