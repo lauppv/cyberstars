@@ -23,7 +23,17 @@ function readFolded(key: string): boolean {
 }
 
 // `foldKey`: where the fold is kept, a playground's apart from the lesson's
-export function RepoPanel({ repo, foldKey = FOLDED_KEY }: { repo: GitRepoView; foldKey?: string }) {
+// `fit`: its terminal is sized by what it holds, so the panel's room is a
+// share of the window, not of a height it doesn't have
+export function RepoPanel({
+  repo,
+  foldKey = FOLDED_KEY,
+  fit = false,
+}: {
+  repo: GitRepoView;
+  foldKey?: string;
+  fit?: boolean;
+}) {
   const { t } = useTranslation();
   const [folded, setFolded] = useState(() => readFolded(foldKey));
   const toggle = () => {
@@ -40,7 +50,7 @@ export function RepoPanel({ repo, foldKey = FOLDED_KEY }: { repo: GitRepoView; f
   return (
     <section
       aria-label={t('gitRepo.region')}
-      className={`shrink-0 flex flex-col border-b border-[var(--border)] bg-[rgba(13,17,23,0.3)] ${folded ? '' : 'max-h-[45%]'}`}
+      className={`shrink-0 flex flex-col border-b border-[var(--border)] bg-[rgba(13,17,23,0.3)] ${folded ? '' : fit ? 'max-h-[40vh]' : 'max-h-[45%]'}`}
     >
       <button
         type="button"

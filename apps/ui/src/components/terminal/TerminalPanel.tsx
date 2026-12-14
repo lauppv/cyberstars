@@ -41,6 +41,9 @@ interface Props {
   // playground in the lesson's text
   label?: string;
   repoFoldKey?: string;
+  // Sized by what it holds, up to 90% of the window, and only then scrolled
+  // (a playground without files), instead of filling its parent
+  fit?: boolean;
   // The file panel's files and how to open and save one, when the session
   // has a file panel (#700)
   filePanel?: {
@@ -77,6 +80,7 @@ export function TerminalPanel({
   repo,
   label,
   repoFoldKey,
+  fit = false,
   filePanel,
 }: Props) {
   const { t } = useTranslation();
@@ -160,7 +164,7 @@ export function TerminalPanel({
   const prompt = `student@sandbox:${cwd.replace('/home/student', '~')}$`;
 
   return (
-    <div className="flex flex-col h-full">
+    <div className={`flex flex-col ${fit ? 'max-h-[90vh]' : 'h-full'}`}>
       <div className="flex items-center justify-between px-4 py-2.5 bg-[rgba(30,30,40,0.3)] border-b border-[var(--border)]">
         <div className="flex items-center gap-2 text-[12px] font-semibold text-[var(--text2)]">
           <span className="inline-block w-2 h-2 rounded-full bg-[#FCC624]" />
@@ -253,8 +257,11 @@ export function TerminalPanel({
         </div>
       </div>
 
-      {repo && <RepoPanel repo={repo} foldKey={repoFoldKey} />}
-      <div ref={splitRef} className="flex-1 min-h-0 flex flex-col">
+      {repo && <RepoPanel repo={repo} foldKey={repoFoldKey} fit={fit} />}
+      <div
+        ref={splitRef}
+        className={`${fit ? 'flex-auto min-h-[10rem]' : 'flex-1 min-h-0'} flex flex-col`}
+      >
         {filePanel?.files && (
           <FilePanel
             key={filePanel.sessionId}
@@ -270,7 +277,7 @@ export function TerminalPanel({
         <div
           ref={scrollRef}
           // Beside the files the terminal keeps room for its prompt
-          className={`flex-1 ${filePanel?.files ? 'min-h-[6rem]' : 'min-h-0'} overflow-y-auto p-4 font-mono text-[13px] leading-[1.6] bg-[rgba(13,17,23,0.3)]`}
+          className={`${fit ? 'flex-auto' : 'flex-1'} ${filePanel?.files ? 'min-h-[6rem]' : 'min-h-0'} overflow-y-auto p-4 font-mono text-[13px] leading-[1.6] bg-[rgba(13,17,23,0.3)]`}
           onClick={() => inputRef.current?.focus()}
         >
           {lines.map((line, i) => (

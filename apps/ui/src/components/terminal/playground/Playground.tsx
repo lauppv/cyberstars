@@ -35,17 +35,15 @@ export function Playground({ name }: { name: string }) {
       className="my-5 panel rounded-[var(--radius)] overflow-hidden lesson-embed"
     >
       {open ? (
-        <div className="h-[460px]">
-          <LivePlayground
-            courseKey={lesson.courseKey}
-            lessonSlug={lesson.lessonSlug}
-            name={name}
-            onClose={() => {
-              stopped(id);
-              close();
-            }}
-          />
-        </div>
+        <LivePlayground
+          courseKey={lesson.courseKey}
+          lessonSlug={lesson.lessonSlug}
+          name={name}
+          onClose={() => {
+            stopped(id);
+            close();
+          }}
+        />
       ) : (
         <div className="flex flex-col items-start gap-3 px-5 py-4">
           <div className="flex items-center gap-2 text-[13px] font-semibold text-[var(--text)]">
@@ -83,39 +81,45 @@ function LivePlayground({
     undefined,
     name,
   );
+  // Without files it grows with what it holds, up to 90% of the window; the
+  // file panel splits a height, so with one it takes that height
+  const fit = !session.files;
   return (
-    <TerminalPanel
-      label={t('playground.title')}
-      repoFoldKey={PLAYGROUND_FOLD_KEY}
-      lines={session.lines}
-      cwd={session.cwd}
-      isReady={session.isReady}
-      isExecuting={session.isExecuting}
-      onExecute={session.execute}
-      onReset={session.reset}
-      repo={session.repo}
-      filePanel={
-        session.files
-          ? {
-              files: session.files,
-              sessionId: session.sessionId,
-              onRead: session.readFile,
-              onSave: session.saveFile,
-              onEdit: session.keepAlive,
-            }
-          : undefined
-      }
-      trailing={
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label={t('playground.close')}
-          title={t('playground.close')}
-          className="w-8 h-8 flex items-center justify-center rounded-[var(--radius-sm)] text-[var(--text2)] hover:text-[var(--text)] hover:bg-[var(--surface)] transition cursor-pointer bg-transparent border border-[var(--border)]"
-        >
-          <X size={16} strokeWidth={1.75} />
-        </button>
-      }
-    />
+    <div className={fit ? undefined : 'h-[min(90vh,720px)]'}>
+      <TerminalPanel
+        fit={fit}
+        label={t('playground.title')}
+        repoFoldKey={PLAYGROUND_FOLD_KEY}
+        lines={session.lines}
+        cwd={session.cwd}
+        isReady={session.isReady}
+        isExecuting={session.isExecuting}
+        onExecute={session.execute}
+        onReset={session.reset}
+        repo={session.repo}
+        filePanel={
+          session.files
+            ? {
+                files: session.files,
+                sessionId: session.sessionId,
+                onRead: session.readFile,
+                onSave: session.saveFile,
+                onEdit: session.keepAlive,
+              }
+            : undefined
+        }
+        trailing={
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={t('playground.close')}
+            title={t('playground.close')}
+            className="w-8 h-8 flex items-center justify-center rounded-[var(--radius-sm)] text-[var(--text2)] hover:text-[var(--text)] hover:bg-[var(--surface)] transition cursor-pointer bg-transparent border border-[var(--border)]"
+          >
+            <X size={16} strokeWidth={1.75} />
+          </button>
+        }
+      />
+    </div>
   );
 }
