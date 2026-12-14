@@ -121,6 +121,19 @@ describe('the checks on a pin', () => {
     expect(miss({ kind: 'level', pin: 13, at: 3, level: 1, label }, on)).toBeNull();
   });
 
+  it("times the high of a blink that began before the check's window", () => {
+    const at = (s: number) => Math.round(s * drive.clockHz);
+    // Every second from 0.1 s, high 0.9 s each time: one stretch
+    const long = pinsReport(
+      [{ from: at(0.1), to: at(2.1), period: at(1), high: at(0.9), ends: 1 }],
+      at(3),
+    );
+    expect(miss({ kind: 'blink', pin: 13, period: 1, high: 0.5, from: 1, label }, long)).toEqual({
+      expected: 'HIGH every 1 s, HIGH for 0.5 s each time',
+      found: 'HIGH for 0.9 s',
+    });
+  });
+
   it('fails a blink that starts late or stops early', () => {
     const at = (s: number) => Math.round(s * drive.clockHz);
     // Twice a second, then dark from 1.5 s of a 3 s run

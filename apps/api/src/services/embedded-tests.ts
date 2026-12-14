@@ -197,10 +197,11 @@ export function missOf(check: EmbeddedCheck, report: Report, lang: Lang): Miss |
       if (to - lastRise > period + slack) return { expected, found: w.lastAt(t(lastRise)) };
       if (check.high !== undefined) {
         const high = Math.round(check.high * report.clockHz);
-        // Pulses that rose in the window and fell before the run's end
+        // Pulses that rose in the window and fell before the run's end; a
+        // stretch that began before the window still has its later rises in it
         const off = pulses.find(
           (p) =>
-            p.start >= from &&
+            p.start + (p.count - 1) * p.period >= from &&
             p.start < to &&
             p.start + p.high < report.cycles &&
             Math.abs(p.high - high) > slack,
