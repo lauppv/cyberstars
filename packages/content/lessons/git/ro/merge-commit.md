@@ -11,83 +11,83 @@ munca ambelor părți, ca un râu în care se varsă două pâraie.
 {
   "steps": [
     {
-      "caption": "main și leaderboard-colors s-au despărțit la Add a footer și fiecare a primit de atunci câte un commit.",
+      "caption": "main și kim-score s-au despărțit la Add a lesson about loops și fiecare a primit de atunci câte un commit.",
       "commits": [
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add the loops lesson"
-        },
         {
           "id": "c3",
           "parents": [
             "c1"
           ],
-          "subject": "Colour the top three"
+          "subject": "Add a lesson about lists"
+        },
+        {
+          "id": "c2",
+          "parents": [
+            "c1"
+          ],
+          "subject": "Add kim to the scores"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Add a lesson about loops"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Say hello on the home page"
         }
       ],
       "branches": {
-        "main": "c2",
-        "leaderboard-colors": "c3"
+        "main": "c3",
+        "kim-score": "c2"
       },
       "head": "main"
     },
     {
       "caption": "Commit-ul de merge are doi părinți și conține ambele schimbări. main urcă la el.",
-      "command": "git merge leaderboard-colors",
+      "command": "git merge kim-score",
       "commits": [
         {
           "id": "c4",
           "parents": [
-            "c2",
-            "c3"
+            "c3",
+            "c2"
           ],
-          "subject": "Merge branch 'leaderboard-colors'"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add the loops lesson"
+          "subject": "Merge branch 'kim-score'"
         },
         {
           "id": "c3",
           "parents": [
             "c1"
           ],
-          "subject": "Colour the top three"
+          "subject": "Add a lesson about lists"
+        },
+        {
+          "id": "c2",
+          "parents": [
+            "c1"
+          ],
+          "subject": "Add kim to the scores"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Add a lesson about loops"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Say hello on the home page"
         }
       ],
       "branches": {
         "main": "c4",
-        "leaderboard-colors": "c3"
+        "kim-score": "c2"
       },
       "head": "main"
     }
@@ -98,6 +98,24 @@ munca ambelor părți, ca un râu în care se varsă două pâraie.
 Cum face Git asta? Găsește commit-ul în care s-au despărțit branch-urile, se uită ce a
 schimbat fiecare parte de atunci și pune ambele seturi de schimbări împreună. Când au
 schimbat fișiere diferite, sau părți diferite ale aceluiași fișier, merge pur și simplu.
+
+Încearcă în locul de joacă. În repo-ul lui de exerciții, Diego a adăugat-o pe kim la
+scoruri pe un branch, `kim-score`, iar Oliver a adăugat o lecție pe `main`. Pe `main`,
+rulează `git merge kim-score`:
+
+```playground
+two-sides
+```
+
+```text
+Merge made by the 'ort' strategy.
+ scores.txt | 1 +
+ 1 file changed, 1 insertion(+)
+```
+
+„ort” e numele felului în care Git pune schimbările împreună; îl poți ignora.
+`git log --oneline --graph -4` desenează apoi cele două linii care se unesc în commit-ul
+nou.
 
 Git scrie singur mesajul commit-ului de merge: `Merge branch 'leaderboard-colors'`. Te-ar
 lăsa să-l schimbi într-un editor de text. Terminalul ăsta n-are, așa că își păstrează

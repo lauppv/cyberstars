@@ -14,7 +14,29 @@ staging area, the branch. No merge commit is made, and the conflict markers are 
 To abort means to stop something and go back.
 
 How do you know you are in the middle of a merge? `git status` says so at the top:
-"You have unmerged paths", with a hint to fix the conflicts or to abort.
+"You have unmerged paths", with a hint to fix the conflicts or to abort. Try it in the
+playground, where a merge of the practice repository's `greeting` branch stopped on a
+conflict in `home.html`:
+
+```playground
+mid-merge
+```
+
+```text
+On branch main
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   home.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+Run `git merge --abort` there, and `git status` says "nothing to commit, working tree
+clean" again.
 
 It is a good habit: when a merge goes somewhere you didn't expect, abort it, look at the
 two branches calmly, and try again.

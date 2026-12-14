@@ -4,11 +4,19 @@ Maya: Decided in the meeting: keep Diego's title, "CyberStars: Learn by Doing", 
 ```
 
 A merge can have conflicts in several files at once. Git stops and lists every one of
-them:
+them. In the playground's practice repository, Camille's `new-look` branch and Diego's
+work on `main` changed the same lines of two files. On `main`, run
+`git merge new-look`:
+
+```playground
+two-files
+```
 
 ```text
-CONFLICT (content): Merge conflict in index.html
-CONFLICT (content): Merge conflict in style.css
+Auto-merging colours.css
+CONFLICT (content): Merge conflict in colours.css
+Auto-merging home.html
+CONFLICT (content): Merge conflict in home.html
 Automatic merge failed; fix conflicts and then commit the result.
 ```
 

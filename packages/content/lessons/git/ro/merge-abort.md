@@ -15,7 +15,29 @@ staging, branch-ul. Nu se face niciun commit de merge, iar marcajele de conflict
 dispar. „Abort” înseamnă a opri ceva și a te întoarce.
 
 De unde știi că ești în mijlocul unui merge? `git status` îți spune sus: "You have
-unmerged paths", cu un sfat să rezolvi conflictele sau să renunți.
+unmerged paths", cu un sfat să rezolvi conflictele sau să renunți. Încearcă în locul de
+joacă, unde un merge al branch-ului `greeting` din repo-ul de exerciții s-a oprit la un
+conflict în `home.html`:
+
+```playground
+mid-merge
+```
+
+```text
+On branch main
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   home.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+Rulează acolo `git merge --abort`, iar `git status` spune din nou "nothing to commit,
+working tree clean".
 
 E un obicei bun: când un merge o ia într-o direcție la care nu te așteptai, renunță la
 el, uită-te liniștit la cele două branch-uri și încearcă din nou.
