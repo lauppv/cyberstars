@@ -378,30 +378,6 @@ describe('report', () => {
     expect(dto.lang).toEqual([{ key: 'ro', visitors: 2, views: 2 }]);
   });
 
-  it('leaves the tour lesson out of the pages', async () => {
-    mockRepo.totalsSince.mockResolvedValue([
-      {
-        day: day('2026-11-30'),
-        dimension: 'page',
-        key: '/lesson/python/print',
-        visitors: 9,
-        views: 30,
-      },
-      {
-        day: day('2026-11-30'),
-        dimension: 'page',
-        key: '/lesson/python/input',
-        visitors: 2,
-        views: 2,
-      },
-    ]);
-    mockRepo.newAccountsSince.mockResolvedValue([]);
-
-    const dto = await service.report(30);
-
-    expect(dto.pages).toEqual([{ key: '/lesson/python/input', visitors: 2, views: 2 }]);
-  });
-
   it('passes on the most pressed buttons', async () => {
     mockRepo.totalsSince.mockResolvedValue([]);
     mockRepo.newAccountsSince.mockResolvedValue([]);

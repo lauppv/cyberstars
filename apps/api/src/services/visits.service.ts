@@ -2,7 +2,6 @@ import crypto from 'crypto';
 import * as visitsRepo from '../repositories/visits.repository.js';
 import { VISIT_RANGES } from '@cyberstars/shared/visits';
 import { PLACEMENT_QUESTION_COUNT } from '@cyberstars/shared/placement';
-import { TOUR_PATH } from '@cyberstars/shared/constants';
 import type {
   AdminVisitsDTO,
   GuestVisitsDTO,
@@ -233,9 +232,7 @@ export async function report(range: VisitRange): Promise<AdminVisitsDTO> {
   return {
     range,
     days,
-    // Every new account is held on the tour lesson, so it would top the pages
     pages: sumByKey(rows, 'page')
-      .filter((page) => page.key !== TOUR_PATH)
       .sort((a, b) => b.views - a.views)
       .slice(0, TOP_PAGES),
     sources: sumByKey(rows, 'source')

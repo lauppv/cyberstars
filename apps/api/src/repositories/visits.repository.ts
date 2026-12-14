@@ -1,6 +1,7 @@
 import { Prisma } from '@prisma/client';
 import { prisma } from '../config/db.js';
 import { BOT_EMAIL_ENDINGS } from './user.repository.js';
+import { TOUR_PATH } from '@cyberstars/shared/constants';
 import type { VisitCount, VisitStep } from '@cyberstars/shared/visits';
 
 export interface PageVisitRow {
@@ -102,7 +103,10 @@ function totalsFrom(where: Prisma.Sql) {
       people AS (SELECT * FROM visits WHERE person)
       SELECT day, 'all' AS dimension, '' AS key, ${counts} FROM people GROUP BY day
       UNION ALL
-      SELECT day, 'page', path, ${counts} FROM people GROUP BY day, path
+      -- Every new account is held on the tour lesson, so a signed-in view of it
+      -- would top the pages; a guest's, the first Python lesson's, still counts.
+      SELECT day, 'page', path, ${counts} FROM people
+        WHERE NOT (signed_in AND path = ${TOUR_PATH}) GROUP BY day, path
       UNION ALL
       SELECT day, 'source', source, ${counts} FROM people
         WHERE source IS NOT NULL GROUP BY day, source
