@@ -8,7 +8,7 @@ face **git commit**: ia tot ce e în zona de staging și face din ele un commit 
 nouă poză a proiectului.
 
 ```bash
-git commit -m "Fix the footer link"
+git commit -m "Add the contact page"
 ```
 
 Un commit are nevoie de patru lucruri. Hai să vedem de unde ia Git fiecare:
@@ -24,19 +24,29 @@ mesajul acolo. Terminalul ăsta n-are editor de text, așa că dă mereu `-m`.
 
 ### Ce răspunde Git
 
+În locul de joacă, `contact.html` așteaptă în zona de staging a repo-ului de exerciții,
+cum l-ai lăsat în lecția trecută. Fă commit-ul acolo:
+
+```playground
+staged
+```
+
 ```text
-[main 1a2b3c4] Fix the footer link
- 1 file changed, 2 insertions(+), 1 deletion(-)
+[main 331d5b9] Add the contact page
+ 1 file changed, 2 insertions(+)
+ create mode 100644 contact.html
 ```
 
 Hai să-l citim:
 
 - `main` e linia de istoric pe care a ajuns commit-ul nou;
-- `1a2b3c4` e id-ul scurt al commit-ului nou. Git tocmai l-a calculat, din commit;
+- `331d5b9` e id-ul scurt al commit-ului nou. Git tocmai l-a calculat, din commit, cu
+  tot cu data și ora, așa că al tău e altul;
 - urmează mesajul tău;
-- al doilea rând numără ce s-a schimbat: un fișier, două rânduri adăugate (`+`) și un
-  rând șters (`-`). Când schimbi un rând, Git îl numără ca rândul vechi șters și rândul
-  nou adăugat.
+- al doilea rând numără ce s-a schimbat: un fișier, două rânduri adăugate (`+`). Când
+  schimbi un rând, Git îl numără ca rândul vechi șters (`-`) și rândul nou adăugat;
+- `create mode 100644 contact.html` spune că fișierul e nou în commit-ul ăsta. Numărul
+  e felul fișierului, unul obișnuit: îl poți ignora.
 
 ### Un mesaj bun
 

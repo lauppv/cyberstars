@@ -4,17 +4,17 @@ văzut, în lecția trecută, că Diego a adăugat subsolul. Iar când cineva ar
 despre o schimbare, știe pe cine să întrebe.
 
 I-o spui lui Git o singură dată, cu **git config**. „Config” vine de la configurare:
-setările.
+setările. Iată cum și-ar seta-o Grace, o programatoare dintr-o altă echipă:
 
 ```bash
-git config --global user.name "Ada Lovelace"
-git config --global user.email ada@example.com
+git config --global user.name "Grace Hopper"
+git config --global user.email grace@example.com
 ```
 
 Hai să luăm fiecare parte:
 
 - `user.name` e numele unei setări: numele pe care colegii tăi îl văd în istoric. Aici
-  primește valoarea `Ada Lovelace`;
+  primește valoarea `Grace Hopper`;
 - `user.email` e emailul afișat lângă numele tău. Pe un site ca GitHub, unde multe
   echipe își țin proiectele, îți leagă și commit-urile de contul tău de acolo;
 - `--global` înseamnă „pentru fiecare repository de pe calculatorul ăsta”. O setezi o
@@ -22,7 +22,7 @@ Hai să luăm fiecare parte:
   repository-ul în care ești acum.
 
 De ce ghilimelele în jurul numelui? Pentru că are un spațiu în el. Fără ghilimele,
-terminalul ar crede că `Lovelace` e un cuvânt separat. Emailul n-are spații, așa că nu
+terminalul ar crede că `Hopper` e un cuvânt separat. Emailul n-are spații, așa că nu
 are nevoie de ghilimele.
 
 ### Întrebi Git ce știe
@@ -35,7 +35,7 @@ git config --global user.name
 ```
 
 ```text
-Ada Lovelace
+Grace Hopper
 ```
 
 Dacă nu afișează nimic, setarea aceea nu există încă.
@@ -44,6 +44,20 @@ Git scrie setările astea într-un fișier din folderul tău personal, numit `.g
 Punctul de la început îl face fișier ascuns. Poți să te uiți în el cu
 `cat ~/.gitconfig`, dar schimbă-l mereu cu `git config`: așa o greșeală de scriere nu
 poate strica fișierul.
+
+Încearcă totul în locul de joacă. E un calculator pe care nimeni n-a setat încă un
+nume, așa că primul `git config --global user.name` nu afișează nimic. Setează acolo
+numele și emailul lui Grace, întreabă din nou și citește `~/.gitconfig`:
+
+```playground
+no-name
+```
+
+```text
+[user]
+	name = Grace Hopper
+	email = grace@example.com
+```
 
 ---
 

@@ -8,7 +8,7 @@ is what **git commit** does: it takes everything in the staging area and makes a
 commit from it, a new picture of the project.
 
 ```bash
-git commit -m "Fix the footer link"
+git commit -m "Add the contact page"
 ```
 
 A commit needs four things. Let's see where Git gets each one:
@@ -24,19 +24,29 @@ message there. This terminal has no text editor, so always give `-m`.
 
 ### What Git answers
 
+In the playground, `contact.html` waits in the staging area of the practice repository,
+as you left it in the last lesson. Make the commit there:
+
+```playground
+staged
+```
+
 ```text
-[main 1a2b3c4] Fix the footer link
- 1 file changed, 2 insertions(+), 1 deletion(-)
+[main 331d5b9] Add the contact page
+ 1 file changed, 2 insertions(+)
+ create mode 100644 contact.html
 ```
 
 Let's read it:
 
 - `main` is the line of history the new commit went on;
-- `1a2b3c4` is the new commit's short id. Git calculated it just now, from the commit;
+- `331d5b9` is the new commit's short id. Git calculated it just now, from the commit,
+  the date and time included, so yours is a different one;
 - then comes your message;
-- the second line counts what changed: one file, two lines added (`+`) and one line
-  removed (`-`). When you change a line, Git counts it as the old line removed and the
-  new line added.
+- the second line counts what changed: one file, two lines added (`+`). When you change
+  a line, Git counts it as the old line removed (`-`) and the new line added;
+- `create mode 100644 contact.html` says the file is new in this commit. The number is
+  the kind of file, a normal one: you can ignore it.
 
 ### A good message
 
