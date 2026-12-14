@@ -16,6 +16,7 @@ import { parseMessages } from '../components/terminal/git/parseMessages';
 import { GIT_TEAM, type Speaker } from '../components/terminal/git/team';
 import { parseWiring } from '../components/embedded/parseWiring';
 import { wireInWords } from '../components/embedded/WiringPicture';
+import { parseSignal, type SignalFrame } from '../components/embedded/parseSignal';
 import { twinPath } from '../i18n';
 import type { Link, Page } from './pages';
 
@@ -143,8 +144,19 @@ function gitFence(lang: string, source: string, lng: string): ReactNode | null {
   return null;
 }
 
+const signalLines = (frame: SignalFrame) => (
+  <ul>
+    {frame.lines.map((line) => (
+      <li key={line.name}>
+        <code>{line.name}</code>: {line.words}
+      </li>
+    ))}
+  </ul>
+);
+
 // An embedded lesson's own fences (#756), in words the same way: the wiring
-// as a list of its wires
+// as a list of its wires, signals as their caption and each line's levels,
+// step by step when they have steps
 function embeddedFence(lang: string, source: string, lng: string): ReactNode | null {
   const t = i18n.getFixedT(lng);
   if (lang === 'wiring') {
@@ -156,6 +168,32 @@ function embeddedFence(lang: string, source: string, lng: string): ReactNode | n
           <li key={wire.pin}>{wireInWords(wire, t)}</li>
         ))}
       </ul>
+    );
+  }
+  if (lang === 'signal') {
+    const read = parseSignal(source);
+    if (!('signal' in read)) return null;
+    const { caption, frames } = read.signal;
+    return (
+      <>
+        {caption && (
+          <p>
+            <Words text={caption} />
+          </p>
+        )}
+        {frames.length === 1 ? (
+          signalLines(frames[0])
+        ) : (
+          <ol>
+            {frames.map((frame, i) => (
+              <li key={i}>
+                <Words text={frame.caption ?? ''} />
+                {signalLines(frame)}
+              </li>
+            ))}
+          </ol>
+        )}
+      </>
     );
   }
   return null;

@@ -247,6 +247,21 @@ describe("the static pages of the Embedded course's fences (#756)", () => {
     expect(gitLesson(fence, 'ro')).toContain('<li>Pinul 9 → TRIG (Senzor de distanță)</li>');
   });
 
+  it('draws signals as their caption and each line in words, step by step', () => {
+    expect(
+      gitLesson(
+        '```signal\ncaption: Uses `pulseIn`.\nTRIG: LOW 100us, HIGH [10us], LOW 890us\n```',
+      ),
+    ).toContain(
+      '<p>Uses <code>pulseIn</code>.</p><ul><li><code>TRIG</code>: LOW 100 µs, HIGH 10 µs, LOW 890 µs</li></ul>',
+    );
+    expect(
+      gitLesson('```signal\nstep: Slow.\nA: (HIGH 1ms, LOW 3ms) x2\nstep: Fast.\nA: HIGH 8ms\n```'),
+    ).toContain(
+      '<ol><li>Slow.<ul><li><code>A</code>: (HIGH 1 ms, LOW 3 ms) × 2</li></ul></li><li>Fast.<ul><li><code>A</code>: HIGH 8 ms</li></ul></li></ol>',
+    );
+  });
+
   it('keeps a fence that does not read a plain code block', () => {
     expect(gitLesson('```wiring\n11 -> OUT\n```')).toContain(
       '<pre><code class="language-wiring">11 -&gt; OUT\n</code></pre>',
