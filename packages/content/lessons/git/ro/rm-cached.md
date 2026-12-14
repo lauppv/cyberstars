@@ -10,13 +10,35 @@ Lukas: Și ai grijă să nu-i mai facă nimeni commit.
 Ca să nu-l mai urmărească, scoate-l din repository, dar nu din folderul tău:
 
 ```bash
-git rm --cached secrets.txt
+git rm --cached api-key.txt
 ```
 
 `--cached` înseamnă „doar din zona de staging”. Fără el, `git rm` ar șterge fișierul și
 din folderul tău. Scoaterea e pusă în staging, așa că următorul commit scoate fișierul
 din proiect. Adaugă-i numele în `.gitignore` în același commit, ca să nu se poată
 întoarce din greșeală.
+
+Încearcă în locul de joacă. În repo-ul lui de exerciții, Lukas a pus din greșeală
+`api-key.txt` într-un commit. Nu-l mai urmări și rulează `git status`:
+
+```playground
+tracked-key
+```
+
+```text
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	deleted:    api-key.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	api-key.txt
+```
+
+Același fișier de două ori: șters din proiect în zona de staging, și încă în folderul
+tău, neurmărit. `ls` îl arată încă. Odată ce `.gitignore` îl numește, a doua parte
+dispare.
 
 ### Commit-urile vechi îl au încă
 

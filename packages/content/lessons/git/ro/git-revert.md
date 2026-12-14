@@ -11,7 +11,7 @@ adăugat e șters, iar ce a șters revine. Ca atunci când scrii „Corectare: .
 jurnal, în loc să rupi pagina.
 
 ```bash
-git revert 4f1c2d9
+git revert 670c6ab
 ```
 
 Commit-ul vechi rămâne în istoric, iar cel nou îl anulează. Toată lumea poate vedea ce
@@ -21,6 +21,17 @@ Git scrie singur mesajul commit-ului nou: `Revert "..."`, cu mesajul vechi într
 ghilimele. De obicei ar deschide un editor de text ca să-l poți schimba. Terminalul ăsta
 n-are editor, așa că adaugă `--no-edit`, care înseamnă „păstrează mesajul lui Git așa
 cum e”.
+
+Încearcă în locul de joacă. În repo-ul lui de exerciții, `670c6ab Fix the heading colour`
+a făcut titlul teal. Anulează-l cu `git revert --no-edit 670c6ab`, apoi uită-te:
+
+```playground
+history
+```
+
+`git log --oneline -3` începe acum cu `Revert "Fix the heading colour"`, un commit nou
+deasupra, iar `cat colours.css` arată din nou titlul orange. `670c6ab` e tot în istoric,
+câteva rânduri mai jos.
 
 ```guess
 {
