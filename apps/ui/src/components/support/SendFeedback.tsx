@@ -17,7 +17,7 @@ const LOOKS = {
     error: 'text-[12px] text-[var(--error)] font-semibold',
   },
   laniakea: {
-    open: 'inline-flex items-center gap-1.5 bg-transparent border-none p-0 text-[11px] lnk-dim hover:text-[#b8a6ff] cursor-pointer',
+    open: 'inline-flex items-center gap-1.5 bg-transparent border-none p-0 text-[11px] lnk-dim hover:text-[#afd2f3] cursor-pointer',
     field: 'lnk-field',
     send: 'lnk-btn lnk-btn-primary',
     cancel: 'lnk-btn',

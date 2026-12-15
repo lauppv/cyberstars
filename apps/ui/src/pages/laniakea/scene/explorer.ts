@@ -100,7 +100,7 @@ function makeArrow(THREE: any) {
   const arrow = new THREE.Mesh(
     geometry,
     new THREE.MeshBasicMaterial({
-      color: 0xa79bff,
+      color: 0xafd2f3,
       transparent: true,
       opacity: 0.95,
       depthTest: false,
