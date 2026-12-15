@@ -50,7 +50,7 @@ describe('ShipBoard', () => {
 
   it('asks for a target in purple until one is picked', () => {
     board();
-    expect(screen.getByText('Pick a planet to fly to')).toHaveClass('lnk-purple');
+    expect(screen.getByText('Pick a planet to fly to')).toHaveClass('lnk-accent');
   });
 
   it('stops asking once a planet is the target', () => {
