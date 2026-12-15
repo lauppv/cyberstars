@@ -1968,8 +1968,10 @@
       "complexity": "How can I tell how fast my code is?",
       "threads": "When should a program use threads?",
       "finish": "Help me finish {{lesson}}",
+      "resume": "Where did I leave off?",
       "next": "What will I learn in {{lesson}}?",
-      "quiz": "Quiz me on {{lesson}}"
+      "quiz": "Quiz me on {{lesson}}",
+      "use": "Where would I use what I learned in {{lesson}}?"
     },
     "placeholder": "Ask the tutor",
     "send": "Send",
