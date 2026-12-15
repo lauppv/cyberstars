@@ -18,7 +18,7 @@ export function ShipStats({ planets, now }: { planets: LaniakeaPlanet[]; now: nu
       <div className="flex items-center gap-2 text-[12px] font-semibold">
         {t('laniakea.hud.ship')} <BetaBadge hint={t('laniakea.betaHint')} />
       </div>
-      <div className="mt-1.5 text-[13px] font-semibold lnk-purple">
+      <div className="mt-1.5 text-[13px] font-semibold lnk-accent">
         {t(`laniakea.rank.${rank}`)}
       </div>
       {next && (

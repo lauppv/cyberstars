@@ -44,7 +44,7 @@ export function TargetReadout({
   return (
     <div className="lnk-hud lnk-panel lnk-bottom-center" role="status">
       {guide && (
-        <div className="mb-2 text-[13px] font-semibold lnk-purple">
+        <div className="mb-2 text-[13px] font-semibold lnk-accent">
           {surface < REACH ? guide.land : guide.fly}
         </div>
       )}
@@ -61,10 +61,10 @@ export function TargetReadout({
             {t('laniakea.hud.distance', { km: km(surface) })}
           </span>
           {ahead ? (
-            <span className="col-span-2 font-semibold lnk-purple">{t('laniakea.hud.ahead')}</span>
+            <span className="col-span-2 font-semibold lnk-accent">{t('laniakea.hud.ahead')}</span>
           ) : (
             <>
-              <span className="inline-flex items-center gap-1 font-semibold lnk-purple">
+              <span className="inline-flex items-center gap-1 font-semibold lnk-accent">
                 {Math.abs(turn) > 3 && (
                   <>
                     {turn > 0 ? <ArrowRight size={13} /> : <ArrowLeft size={13} />}
@@ -74,7 +74,7 @@ export function TargetReadout({
                   </>
                 )}
               </span>
-              <span className="inline-flex items-center gap-1 font-semibold lnk-purple">
+              <span className="inline-flex items-center gap-1 font-semibold lnk-accent">
                 {Math.abs(climb) > 3 && (
                   <>
                     {climb > 0 ? <ArrowUp size={13} /> : <ArrowDown size={13} />}

@@ -44,7 +44,7 @@
 
 .lnk-panel {
   background: rgba(6, 8, 18, 0.62);
-  border: 1px solid rgba(108, 92, 231, 0.28);
+  border: 1px solid rgba(123, 173, 219, 0.28);
   border-radius: 14px;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -56,7 +56,7 @@
 .lnk-label {
   font-size: 10px;
   letter-spacing: 0.6px;
-  color: rgba(200, 170, 255, 0.75);
+  color: rgba(175, 210, 243, 0.75);
   font-weight: 600;
 }
 .lnk-value {
@@ -77,8 +77,8 @@
 .lnk-teal {
   color: rgba(0, 214, 143, 0.9);
 }
-.lnk-purple {
-  color: #b8a6ff;
+.lnk-accent {
+  color: #afd2f3;
 }
 
 .lnk-btn {
@@ -89,7 +89,7 @@
   height: 34px;
   padding: 0 12px;
   border-radius: 10px;
-  border: 1px solid rgba(108, 92, 231, 0.45);
+  border: 1px solid rgba(123, 173, 219, 0.45);
   background: rgba(6, 8, 18, 0.62);
   color: #e8e8f0;
   font-family: var(--font);
@@ -101,20 +101,21 @@
   touch-action: manipulation;
 }
 .lnk-btn:hover {
-  background: rgba(108, 92, 231, 0.28);
+  background: rgba(123, 173, 219, 0.28);
 }
 .lnk-btn:focus-visible,
 .lnk-option:focus-visible,
 .lnk-row:focus-visible {
-  outline: 2px solid #a79bff;
+  outline: 2px solid #afd2f3;
   outline-offset: 2px;
 }
 .lnk-btn-primary {
-  background: rgba(108, 92, 231, 0.85);
-  border-color: rgba(167, 155, 255, 0.9);
+  background: rgba(123, 173, 219, 0.85);
+  border-color: rgba(175, 210, 243, 0.9);
+  color: var(--on-accent);
 }
 .lnk-btn-primary:hover {
-  background: #6c5ce7;
+  background: #7baddb;
 }
 .lnk-btn[disabled] {
   opacity: 0.5;
@@ -206,7 +207,7 @@ kbd.lnk-kbd {
 .lnk-meter > span {
   display: block;
   height: 100%;
-  background: #6c5ce7;
+  background: #7baddb;
 }
 
 /* a phone turned sideways has little height for the intro */
@@ -302,7 +303,7 @@ kbd.lnk-kbd {
   justify-content: space-between;
   gap: 8px;
   padding: 10px 12px;
-  border-bottom: 1px solid rgba(108, 92, 231, 0.2);
+  border-bottom: 1px solid rgba(123, 173, 219, 0.2);
 }
 .lnk-board-list {
   flex: 1;
@@ -326,11 +327,11 @@ kbd.lnk-kbd {
   cursor: pointer;
 }
 .lnk-row:hover {
-  background: rgba(108, 92, 231, 0.14);
+  background: rgba(123, 173, 219, 0.14);
 }
 .lnk-row[aria-pressed='true'] {
-  border-color: rgba(167, 155, 255, 0.6);
-  background: rgba(108, 92, 231, 0.18);
+  border-color: rgba(175, 210, 243, 0.6);
+  background: rgba(123, 173, 219, 0.18);
 }
 .lnk-dot {
   width: 10px;
@@ -358,7 +359,7 @@ kbd.lnk-kbd {
 .lnk-select {
   height: 28px;
   border-radius: 8px;
-  border: 1px solid rgba(108, 92, 231, 0.4);
+  border: 1px solid rgba(123, 173, 219, 0.4);
   background: rgba(6, 8, 18, 0.8);
   color: #e8e8f0;
   font-size: 11px;
@@ -411,7 +412,7 @@ kbd.lnk-kbd {
   resize: vertical;
   padding: 8px 10px;
   border-radius: 10px;
-  border: 1px solid rgba(108, 92, 231, 0.45);
+  border: 1px solid rgba(123, 173, 219, 0.45);
   background: rgba(6, 8, 18, 0.62);
   color: #e8e8f0;
   font-family: var(--font);
@@ -420,7 +421,7 @@ kbd.lnk-kbd {
   outline: none;
 }
 .lnk-field:focus {
-  border-color: #a79bff;
+  border-color: #afd2f3;
 }
 /* A test's two sides: the planet's shields, one for each question, and the
    ship's hull, a cell for each hit it can take */
@@ -469,7 +470,7 @@ kbd.lnk-kbd {
   background: #ff6b8a;
 }
 .lnk-progress > span.lnk-now {
-  background: #a79bff;
+  background: #afd2f3;
 }
 .lnk-hull > span.lnk-on {
   background: #8fcbff;
@@ -518,7 +519,7 @@ kbd.lnk-kbd {
   resize: vertical;
 }
 .lnk-typed-field:focus-visible {
-  outline: 2px solid #a79bff;
+  outline: 2px solid #afd2f3;
   outline-offset: 2px;
 }
 .lnk-typed-field.lnk-right {
@@ -556,11 +557,11 @@ kbd.lnk-kbd {
   cursor: pointer;
 }
 .lnk-line:hover:not([disabled]) {
-  border-color: rgba(167, 155, 255, 0.7);
-  background: rgba(108, 92, 231, 0.14);
+  border-color: rgba(175, 210, 243, 0.7);
+  background: rgba(123, 173, 219, 0.14);
 }
 .lnk-line:focus-visible {
-  outline: 2px solid #a79bff;
+  outline: 2px solid #afd2f3;
   outline-offset: 1px;
 }
 .lnk-line[disabled] {
@@ -611,8 +612,8 @@ kbd.lnk-kbd {
   cursor: pointer;
 }
 .lnk-option:hover:not([disabled]) {
-  border-color: rgba(167, 155, 255, 0.7);
-  background: rgba(108, 92, 231, 0.14);
+  border-color: rgba(175, 210, 243, 0.7);
+  background: rgba(123, 173, 219, 0.14);
 }
 .lnk-option[disabled] {
   cursor: default;
@@ -671,16 +672,16 @@ kbd.lnk-kbd {
   height: 52px;
   border-radius: 14px;
   background: rgba(6, 8, 18, 0.55);
-  border: 1px solid rgba(108, 92, 231, 0.4);
-  color: #cfd2ff;
+  border: 1px solid rgba(123, 173, 219, 0.4);
+  color: #e6e8ea;
   display: flex;
   align-items: center;
   justify-content: center;
   touch-action: none;
 }
 .lnk-throttle button.active {
-  background: rgba(108, 92, 231, 0.4);
-  border-color: #6c5ce7;
+  background: rgba(123, 173, 219, 0.4);
+  border-color: #7baddb;
 }
 .lnk-stick {
   position: fixed;
@@ -690,7 +691,7 @@ kbd.lnk-kbd {
   height: 124px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(6, 8, 18, 0.5), rgba(6, 8, 18, 0.32));
-  border: 1px solid rgba(108, 92, 231, 0.4);
+  border: 1px solid rgba(123, 173, 219, 0.4);
   touch-action: none;
   z-index: 20;
 }
@@ -702,7 +703,7 @@ kbd.lnk-kbd {
   height: 52px;
   border-radius: 50%;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(108, 92, 231, 0.85), rgba(108, 92, 231, 0.45));
+  background: radial-gradient(circle, rgba(123, 173, 219, 0.85), rgba(123, 173, 219, 0.45));
   border: 1px solid rgba(255, 255, 255, 0.35);
   pointer-events: none;
 }

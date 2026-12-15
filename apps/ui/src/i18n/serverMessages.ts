@@ -88,7 +88,7 @@ const RO: Record<string, string> = {
   'Content is required': 'Conținutul este obligatoriu',
   'Description is required': 'Descrierea este obligatorie',
   'Icon is required': 'Iconița este obligatorie',
-  'Color must be a hex value like #6C5CE7': 'Culoarea trebuie să fie un cod hex, ca #6C5CE7',
+  'Color must be a hex value like #7BADDB': 'Culoarea trebuie să fie un cod hex, ca #7BADDB',
   'Group is required': 'Grupul este obligatoriu',
   // messages, connections and notifications
   'Invalid conversation ID': 'Conversație invalidă',

@@ -90,7 +90,7 @@ export function ShipBoard({
         </div>
       </div>
       {listed.length > 0 && !target && (
-        <p className="m-0 px-3 pt-2.5 text-[12px] font-semibold lnk-purple">
+        <p className="m-0 px-3 pt-2.5 text-[12px] font-semibold lnk-accent">
           {t('laniakea.board.pick')}
         </p>
       )}
@@ -133,7 +133,7 @@ export function ShipBoard({
         </ul>
       )}
       {waiting > 0 && (
-        <p className="m-0 px-4 py-2 text-[11px] lnk-dim border-t border-[rgba(108,92,231,0.2)]">
+        <p className="m-0 px-4 py-2 text-[11px] lnk-dim border-t border-[rgba(123,173,219,0.2)]">
           {t('laniakea.board.waiting', { count: waiting })}
         </p>
       )}

@@ -43,7 +43,7 @@ export function StarMap({
       }
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       ctx.clearRect(0, 0, SIZE, SIZE);
-      ctx.strokeStyle = 'rgba(108, 92, 231, 0.25)';
+      ctx.strokeStyle = 'rgba(123, 173, 219, 0.25)';
       ctx.beginPath();
       ctx.arc(SIZE / 2, SIZE / 2, SIZE / 2 - 1, 0, Math.PI * 2);
       ctx.arc(SIZE / 2, SIZE / 2, SIZE / 4, 0, Math.PI * 2);
@@ -77,7 +77,7 @@ export function StarMap({
         ctx.fill();
         if (spot.slug === target) {
           ctx.globalAlpha = 1;
-          ctx.strokeStyle = '#a79bff';
+          ctx.strokeStyle = '#afd2f3';
           ctx.lineWidth = 1.5;
           ctx.beginPath();
           ctx.arc(x, y, 6, 0, Math.PI * 2);
