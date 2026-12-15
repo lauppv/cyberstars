@@ -11,9 +11,9 @@
 //   0x09-0x0A  ROLL        tenths of a degree, + right side down
 //
 // Each value is a signed 16-bit number, high byte first. A write's first
-// byte sets the register a read starts at; each byte read moves on by one,
-// past the last one reading 0xFF. A read takes all values at its start, so
-// the bytes of one read are from one moment. Only address GYRO_ADDRESS
+// byte sets the register every read after it starts at; within a read each
+// byte moves on by one, past the last one reading 0xFF. A read takes all
+// values at its start, so the bytes of one read are from one moment. Only address GYRO_ADDRESS
 // answers; any other gets no answer (a NACK), as on a real bus.
 
 import type { TWIEventHandler } from 'avr8js';
@@ -95,11 +95,13 @@ export class Gyro {
  * clock the sketch set (Wire's 100 kHz: 90 µs a byte).
  */
 export class I2CBus implements TWIEventHandler {
-  /** The register the next byte read comes from */
+  /** The register the sketch wrote last, where each read starts */
+  private register = 0;
+  /** The register the next byte of the read going on comes from */
   private pointer = 0;
   /** What a read started with; null until one starts */
   private snapshot: Uint8Array | null = null;
-  /** The bytes written since the address, so the first sets the pointer */
+  /** The bytes written since the address, so the first sets the register */
   private written = 0;
 
   constructor(
@@ -122,12 +124,13 @@ export class I2CBus implements TWIEventHandler {
     if (ack) {
       this.written = 0;
       this.snapshot = write ? null : this.gyro!.registers();
+      this.pointer = this.register;
     }
     this.after(9, () => this.board.twi.completeConnect(ack));
   }
 
   writeByte(value: number): void {
-    if (this.written++ === 0) this.pointer = value;
+    if (this.written++ === 0) this.register = value;
     this.after(9, () => this.board.twi.completeWrite(true));
   }
 

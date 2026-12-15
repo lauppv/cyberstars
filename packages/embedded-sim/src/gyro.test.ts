@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { GYRO_REGISTERS, GYRO_WHO_AM_I, Gyro } from './gyro.js';
+import type { Board } from './board.js';
+import { GYRO_ADDRESS, GYRO_REGISTERS, GYRO_WHO_AM_I, Gyro, I2CBus } from './gyro.js';
 import { Rover } from './rover.js';
 
 const word = (bytes: Uint8Array, at: number) => {
@@ -37,5 +38,42 @@ describe('Gyro', () => {
       expect(turn).toBeGreaterThanOrEqual(3);
       expect(turn).toBeLessThanOrEqual(7);
     }
+  });
+
+  it('starts every read at the register written last, so one write serves many reads', () => {
+    const rover = new Rover({ x: 0, z: 0, heading: 0 }, []);
+    rover.turnRate = Math.PI / 4;
+    rover.pitch = (5 * Math.PI) / 180;
+    const read: number[] = [];
+    // A board whose bus answers at once, keeping the bytes the chip would get
+    const board = {
+      twi: {
+        sclFrequency: 100_000,
+        completeStart() {},
+        completeStop() {},
+        completeConnect() {},
+        completeWrite() {},
+        completeRead: (value: number) => read.push(value),
+      },
+      cpu: { addClockEvent: (done: () => void) => done() },
+    } as unknown as Board;
+    const bus = new I2CBus(board, new Gyro(rover, 0, 0, Math.random));
+    bus.connectToSlave(GYRO_ADDRESS, true);
+    bus.writeByte(GYRO_REGISTERS.TURN);
+    for (let i = 0; i < 2; i++) {
+      bus.connectToSlave(GYRO_ADDRESS, false);
+      bus.readByte();
+      bus.readByte();
+    }
+    // 450 tenths of a degree a second, both times, not the pitch rate after it
+    expect(read).toEqual([0x01, 0xc2, 0x01, 0xc2]);
+    // Within one read it goes on, and past the last register reads 0xFF
+    bus.connectToSlave(GYRO_ADDRESS, true);
+    bus.writeByte(GYRO_REGISTERS.ROLL + 1);
+    bus.connectToSlave(GYRO_ADDRESS, false);
+    read.length = 0;
+    bus.readByte();
+    bus.readByte();
+    expect(read).toEqual([0, 0xff]);
   });
 });
