@@ -19,10 +19,10 @@ export type EmailLang = 'en' | 'ro';
 // A code in a card, the way both emails show it
 function codeEmail(heading: string, body: string, code: string, footer: string): string {
   return `
-      <div style="font-family:sans-serif;max-width:420px;margin:0 auto;padding:32px;background:#16161d;color:#e8e8ff;border-radius:12px">
-        <h2 style="margin:0 0 16px;color:#6C5CE7">${heading}</h2>
-        <p style="margin:0 0 24px;color:#b0b0c0">${body}</p>
-        <div style="text-align:center;padding:20px;background:#22222e;border-radius:8px;border:1px solid #6C5CE733">
+      <div style="font-family:sans-serif;max-width:420px;margin:0 auto;padding:32px;background:#101419;color:#e6e8ea;border-radius:12px">
+        <h2 style="margin:0 0 16px;color:#7baddb">${heading}</h2>
+        <p style="margin:0 0 24px;color:#adb1b6">${body}</p>
+        <div style="text-align:center;padding:20px;background:#1b2025;border-radius:8px;border:1px solid #7baddb33">
           <span style="font-size:32px;font-weight:bold;letter-spacing:8px;color:#fff">${code}</span>
         </div>
         <p style="margin:24px 0 0;font-size:13px;color:#666">${footer}</p>
@@ -82,11 +82,11 @@ export async function sendEmailChangeCode(
 // A button in a card, the way the confirmation email shows its link
 function linkEmail(heading: string, body: string, button: string, link: string, footer: string) {
   return `
-      <div style="font-family:sans-serif;max-width:420px;margin:0 auto;padding:32px;background:#16161d;color:#e8e8ff;border-radius:12px">
-        <h2 style="margin:0 0 16px;color:#6C5CE7">${heading}</h2>
-        <p style="margin:0 0 24px;color:#b0b0c0">${body}</p>
+      <div style="font-family:sans-serif;max-width:420px;margin:0 auto;padding:32px;background:#101419;color:#e6e8ea;border-radius:12px">
+        <h2 style="margin:0 0 16px;color:#7baddb">${heading}</h2>
+        <p style="margin:0 0 24px;color:#adb1b6">${body}</p>
         <div style="text-align:center">
-          <a href="${link}" style="display:inline-block;padding:12px 28px;background:#6C5CE7;color:#fff;font-weight:bold;text-decoration:none;border-radius:8px">${button}</a>
+          <a href="${link}" style="display:inline-block;padding:12px 28px;background:#7baddb;color:#101419;font-weight:bold;text-decoration:none;border-radius:8px">${button}</a>
         </div>
         <p style="margin:24px 0 0;font-size:13px;color:#888;word-break:break-all">${link}</p>
         <p style="margin:16px 0 0;font-size:13px;color:#666">${footer}</p>
