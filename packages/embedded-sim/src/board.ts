@@ -58,6 +58,41 @@ export const SRAM_BYTES = 0x800;
 /** A floating pin holds what it picked up for a random time up to this many cycles (3 ms) */
 const FLOAT_HOLD_MAX = CLOCK_HZ * 0.003;
 
+/** UCSR0A's flags: a byte received (RXC), sent (TXC), room to send (UDRE) */
+const RXC = 0x80;
+const TXC = 0x40;
+const UDRE = 0x20;
+
+/** UCSR0B's receiver enable */
+const RXEN = 0x10;
+
+/**
+ * avr8js drops a byte received but not yet read whenever the sketch writes
+ * UCSR0B with the receiver on, and the flags of UCSR0A whenever it writes
+ * that, though on the chip a byte stays until it is read and UCSR0A's flags
+ * can't be written but TXC, cleared by a 1. The Arduino core writes both with
+ * every byte it prints (turning its sending interrupt on and off), so a byte
+ * from base that came while the sketch printed was never read. This keeps them.
+ */
+function keepUsartFlags(cpu: CPU, usart: AVRUSART): void {
+  const { UCSRA, UCSRB } = usart0Config;
+  const writeA = cpu.writeHooks[UCSRA];
+  cpu.writeHooks[UCSRA] = (value, oldValue, addr, mask) => {
+    writeA(value, oldValue, addr, mask);
+    cpu.data[UCSRA] |= oldValue & (RXC | UDRE | (value & TXC ? 0 : TXC));
+    return true;
+  };
+  const received = (usart as unknown as { RXC: Parameters<CPU['setInterruptFlag']>[0] }).RXC;
+  const writeB = cpu.writeHooks[UCSRB];
+  cpu.writeHooks[UCSRB] = (value, oldValue, addr, mask) => {
+    const waiting = (cpu.data[UCSRA] & RXC) !== 0;
+    writeB(value, oldValue, addr, mask);
+    // Turning the receiver off does drop it, as on the chip
+    if (waiting && value & RXEN) cpu.setInterruptFlag(received);
+    return true;
+  };
+}
+
 /** The next clock event the CPU has queued; avr8js keeps it private */
 interface ClockEvents {
   nextClockEvent: { cycles: number } | null;
@@ -117,6 +152,7 @@ export class Board {
     };
     for (const config of [timer0Config, timer1Config, timer2Config]) new AVRTimer(cpu, config);
     this.usart = new AVRUSART(cpu, usart0Config, CLOCK_HZ);
+    keepUsartFlags(cpu, this.usart);
     this.adc = new AVRADC(cpu, adcConfig);
     this.twi = new AVRTWI(cpu, twiConfig, CLOCK_HZ);
     new AVRSPI(cpu, spiConfig, CLOCK_HZ);

@@ -226,6 +226,18 @@ describe('Simulation', () => {
     expect(report.serial).toBe('got FORWARD 2\r\ngot STOP\r\n');
   });
 
+  it('gives a sketch that reads too early only part of a line', () => {
+    const report = simulate(
+      sketch('hasty'),
+      parseScenario({ seconds: 0.5, messages: [{ at: 0.1, text: 'FORWARD 2' }] }),
+    );
+    // 10 characters at 9600 baud take about 10 ms, one each 1.04 ms: 2 ms
+    // after the first, only one more has come
+    const counts = report.serial.trim().split('\r\n').map(Number);
+    expect(counts[0]).toBe(2);
+    expect(counts.reduce((a, b) => a + b)).toBe(10);
+  });
+
   it('takes a line sent while it runs, as the serial monitor sends one', () => {
     const simulation = new Simulation(sketch('orders'), parseScenario({ seconds: 1 }));
     simulation.runFor(0.1);
