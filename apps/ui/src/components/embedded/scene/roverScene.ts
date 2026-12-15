@@ -6,11 +6,15 @@ import { PATH_KEEP } from '../liveRun';
 import { PART_COLOR } from '../look';
 import { createResolution } from '../../../pages/laniakea/scene/resolution';
 import { seededRandom } from '@cyberstars/embedded-sim/random';
+import { linePoints } from '@cyberstars/embedded-sim/line';
+import { Ground } from '@cyberstars/embedded-sim/terrain';
 import {
   WHEEL_RADIUS,
   WHEEL_WIDTH,
   beamOf,
   cameraHome,
+  hillArea,
+  lineStrip,
   partsFor,
   toScene,
   treadCorners,
@@ -19,7 +23,9 @@ import {
 } from './roverShape';
 
 // The rover and Mars in 3D (#754), drawn from the simulation's frames: the
-// scene never moves the rover by itself. It draws a frame only when something
+// scene never moves the rover by itself. The world's hills rise from the
+// ground and its line is painted on it (#759), the rover standing on them
+// tilted as the simulation has it. It draws a frame only when something
 // changed (the rover, its wheels, the LED, the button, the bumper, a ping's
 // beam fading, the camera, the window's size, a crash's shake), so a stopped
 // run with a still camera costs nothing.
@@ -45,6 +51,11 @@ const ACCENT = 0x14b8a6;
 const LED_OFF = 0x2a0d0d;
 const LED_ON = 0xff4b4b;
 const HIT = 0xef4444;
+const PAINT = 0x1d1410;
+/** How far the line and the tracks lie over the ground, in metres, so the ground never covers them */
+const OVER = 0.004;
+/** How far a rover that tipped over lies on its side or its back, in radians, past its tilt */
+const FALLEN = 1.1;
 
 /** How long a ping's beam shows, fading, in ms of the page's time */
 const BEAM_MS = 300;
@@ -155,6 +166,57 @@ export function createRoverScene(
   ground.receiveShadow = true;
   scene.add(ground);
 
+  // The hills: a grid over the square that holds them, raised as the simulation's ground is
+  const terrain = scenario.hills.length ? new Ground(scenario.hills) : null;
+  const heightAt = (x: number, z: number) => terrain?.height(x, z) ?? 0;
+  const area = hillArea(scenario.hills);
+  const textures = [sand];
+  if (area) {
+    const grid = new THREE.PlaneGeometry(area.size, area.size, area.squares, area.squares);
+    const corners = grid.attributes.position;
+    // The plane's x, y are the ground's east and north from its middle; its z
+    // becomes the height once it lies down
+    for (let i = 0; i < corners.count; i++) {
+      corners.setZ(i, heightAt(area.x + corners.getX(i), area.z + corners.getY(i)));
+    }
+    grid.computeVertexNormals();
+    const hillSand = sand.clone();
+    hillSand.repeat.set(area.size / 2.4, area.size / 2.4);
+    textures.push(hillSand);
+    const hills = new THREE.Mesh(
+      grid,
+      new THREE.MeshLambertMaterial({
+        color: 0xffffff,
+        map: hillSand,
+        polygonOffset: true,
+        polygonOffsetFactor: -1,
+      }),
+    );
+    hills.rotation.x = -Math.PI / 2;
+    hills.position.set(...toScene(area.x, area.z));
+    hills.receiveShadow = true;
+    scene.add(hills);
+  }
+
+  // The line the line sensor follows, painted on the ground
+  if (scenario.line) {
+    const strip = lineStrip(
+      linePoints(scenario.line),
+      scenario.line.width,
+      (x, z) => heightAt(x, z) + OVER,
+    );
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(strip.positions, 3));
+    geometry.setIndex(strip.index);
+    const paint = new THREE.Mesh(
+      geometry,
+      new THREE.MeshBasicMaterial({ color: PAINT, side: THREE.DoubleSide }),
+    );
+    paint.renderOrder = 1;
+    paint.receiveShadow = true;
+    scene.add(paint);
+  }
+
   // The horizon: dunes and boulders that stay far off whichever way the rover
   // goes, so nothing the rover could drive into is only scenery
   const horizon = new THREE.Group();
@@ -202,6 +264,7 @@ export function createRoverScene(
   const rockTurn = seededRandom(scenario.seed + 5);
   rocks.forEach((rock, i) => {
     place.position.set(...toScene(rock.x, rock.z));
+    place.position.y = heightAt(rock.x, rock.z);
     place.rotation.y = rockTurn() * Math.PI * 2;
     place.scale.setScalar(rock.r);
     place.updateMatrix();
@@ -364,6 +427,20 @@ export function createRoverScene(
     pack.position.set(0, 0.46, 0.12);
     rover.add(pack);
   }
+  if (parts.includes('gyro')) {
+    // A small board on the deck, at the rover's middle where it turns
+    const chip = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.015, 0.07), partMaterial('gyro'));
+    chip.position.set(-0.17, 0.435, 0.02);
+    rover.add(chip);
+  }
+  if (parts.includes('lineSensor')) {
+    // Under the nose, looking down at the ground: where its spot is
+    const eye = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.02, 0.04), partMaterial('lineSensor'));
+    eye.position.set(0, 0.13, -0.33);
+    rover.add(eye);
+  }
+  // Turned to its heading first, then tilted in its own frame
+  rover.rotation.order = 'YXZ';
   scene.add(rover);
 
   // A ping's beam: a cone from the sensor to the rock it met, and a dot where it met it
@@ -397,7 +474,15 @@ export function createRoverScene(
   let beamHit = false;
   let bumping = false;
   let pressed = false;
-  const pose = { x: scenario.start.x, z: scenario.start.z, heading: scenario.start.heading };
+  const pose = {
+    x: scenario.start.x,
+    z: scenario.start.z,
+    heading: scenario.start.heading,
+    y: heightAt(scenario.start.x, scenario.start.z),
+    pitch: 0,
+    roll: 0,
+    tipped: false,
+  };
 
   let rafId = 0;
   // A draw only times a frame when it was asked for right after the last one
@@ -456,10 +541,20 @@ export function createRoverScene(
 
   const placeRover = () => {
     const [x, , z] = toScene(pose.x, pose.z);
-    rover.position.set(x, 0, z);
+    rover.position.set(x, pose.y, z);
     rover.rotation.y = yawOf(pose.heading);
-    sun.position.set(x + SUN_FROM.x, SUN_FROM.y, z + SUN_FROM.z);
-    sun.target.position.set(x, 0, z);
+    // Nose up turns its front, -z, up; its right side, +x, down a negative turn about z
+    let pitch = (pose.pitch * Math.PI) / 180;
+    let roll = (-pose.roll * Math.PI) / 180;
+    if (pose.tipped) {
+      // Over the way it was leaning most
+      if (Math.abs(pitch) > Math.abs(roll)) pitch += Math.sign(pitch) * FALLEN;
+      else roll += Math.sign(roll) * FALLEN;
+    }
+    rover.rotation.x = pitch;
+    rover.rotation.z = roll;
+    sun.position.set(x + SUN_FROM.x, pose.y + SUN_FROM.y, z + SUN_FROM.z);
+    sun.target.position.set(x, pose.y, z);
     horizon.position.set(x, 0, z);
   };
 
@@ -467,6 +562,8 @@ export function createRoverScene(
     const home = cameraHome(pose);
     camera.position.set(...home.position);
     controls.target.set(...home.target);
+    camera.position.y += pose.y;
+    controls.target.y += pose.y;
     controls.update();
     redraw();
   };
@@ -482,7 +579,7 @@ export function createRoverScene(
           const c = side * n * 4 + i * 4 + edge * 2;
           const v = (side * n * 2 + i * 2 + edge) * 3;
           treadPositions[v] = corners[c];
-          treadPositions[v + 1] = 0.004;
+          treadPositions[v + 1] = heightAt(corners[c], -corners[c + 1]) + OVER;
           treadPositions[v + 2] = corners[c + 1];
         }
       }
@@ -501,18 +598,42 @@ export function createRoverScene(
 
   const show: RoverScene['show'] = (frame, path) => {
     let changed = showTreads(path);
-    const next = frame?.rover ?? { ...scenario.start, left: 0, right: 0, crashedInto: null };
+    const next = frame?.rover ?? {
+      ...scenario.start,
+      left: 0,
+      right: 0,
+      crashedInto: null,
+      y: heightAt(scenario.start.x, scenario.start.z),
+      pitch: 0,
+      roll: 0,
+      tipped: false,
+    };
     const dx = toScene(next.x, next.z)[0] - toScene(pose.x, pose.z)[0];
     const dz = toScene(next.x, next.z)[2] - toScene(pose.x, pose.z)[2];
-    if (dx || dz || next.heading !== pose.heading) {
+    const dy = next.y - pose.y;
+    if (
+      dx ||
+      dz ||
+      dy ||
+      next.heading !== pose.heading ||
+      next.pitch !== pose.pitch ||
+      next.roll !== pose.roll ||
+      next.tipped !== pose.tipped
+    ) {
       // The camera keeps its angle and follows the rover
       camera.position.x += dx;
+      camera.position.y += dy;
       camera.position.z += dz;
       controls.target.x += dx;
+      controls.target.y += dy;
       controls.target.z += dz;
       pose.x = next.x;
       pose.z = next.z;
       pose.heading = next.heading;
+      pose.y = next.y;
+      pose.pitch = next.pitch;
+      pose.roll = next.roll;
+      pose.tipped = next.tipped;
       placeRover();
       controls.update();
       changed = true;
@@ -542,11 +663,15 @@ export function createRoverScene(
     if (parts.includes('distanceSensor') && ping && ping.seconds !== pingSeconds) {
       pingSeconds = ping.seconds;
       const shape = beamOf(ping);
-      beam.position.set(shape.from[0], 0.3, shape.from[2]);
+      beam.position.set(shape.from[0], heightAt(ping.from.x, ping.from.z) + 0.3, shape.from[2]);
       beam.rotation.y = shape.yaw;
       beam.scale.set(shape.length, shape.length, shape.length);
       beamHit = ping.hit !== null;
-      if (ping.hit) hitDot.position.set(...toScene(ping.hit.x, ping.hit.z)).setY(0.3);
+      if (ping.hit) {
+        hitDot.position
+          .set(...toScene(ping.hit.x, ping.hit.z))
+          .setY(heightAt(ping.hit.x, ping.hit.z) + 0.3);
+      }
       beamFrom = performance.now();
       changed = true;
     }
@@ -570,7 +695,7 @@ export function createRoverScene(
       if (rock && crashed !== null) {
         rockMeshes.setColorAt(crashed, new THREE.Color(0xa8483a));
         hitRing.position.set(...toScene(rock.x, rock.z));
-        hitRing.position.y = 0.01;
+        hitRing.position.y = heightAt(rock.x, rock.z) + 0.01;
         hitRing.scale.setScalar(rock.r);
         shakeFrom = performance.now();
       }
@@ -600,7 +725,7 @@ export function createRoverScene(
         if (Array.isArray(material)) material.forEach((m) => m.dispose());
         else material?.dispose();
       });
-      sand.dispose();
+      textures.forEach((texture) => texture.dispose());
       renderer.dispose();
       renderer.forceContextLoss();
       renderer.domElement.remove();

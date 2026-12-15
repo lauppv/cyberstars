@@ -129,6 +129,14 @@ describe('RoverView', () => {
       expect(screen.getByRole('status')).toHaveTextContent('The run is over');
     });
 
+    it('says where it tipped over', async () => {
+      const { runner, send } = setup();
+      render(<RoverView runner={runner} scenario={scenario} />);
+      await act(() => runner.run('x', scenario));
+      send(frame({ rover: { ...frame().rover, x: 1.04, z: 3.96, tipped: true, roll: -31 } }));
+      expect(screen.getByRole('status')).toHaveTextContent('It tipped over at x 1.0 m, z 4.0 m');
+    });
+
     it('falls back to the map when three.js fails to load or the scene to start', async () => {
       h.loadThree.mockRejectedValue(new Error('offline'));
       const first = render(<RoverView runner={setup().runner} scenario={scenario} />);

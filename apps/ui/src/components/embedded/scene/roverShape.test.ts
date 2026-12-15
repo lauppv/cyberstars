@@ -5,6 +5,8 @@ import {
   WHEEL_WIDTH,
   beamOf,
   cameraHome,
+  hillArea,
+  lineStrip,
   partsFor,
   toScene,
   treadCorners,
@@ -119,5 +121,50 @@ describe('treadCorners', () => {
     expect(treadCorners([{ x: 0, z: 0 }], new Float32Array(64))).toBe(0);
     const long = Array.from({ length: 50 }, (_, i) => ({ x: i, z: 0 }));
     expect(treadCorners(long, new Float32Array(8 * 10))).toBe(10);
+  });
+});
+
+describe('the devices of #759', () => {
+  it('draws the gyroscope and the line sensor when the setup wires them', () => {
+    expect(partsFor(['motors', 'lineSensor', 'gyro'])).toEqual([
+      'body',
+      'wheels',
+      'mast',
+      'gyro',
+      'lineSensor',
+    ]);
+  });
+});
+
+describe('hillArea', () => {
+  it('holds every hill with a metre to spare, in squares of at least 25 cm', () => {
+    expect(hillArea([])).toBeNull();
+    expect(
+      hillArea([
+        { x: 0, z: 0, r: 2, height: 1 },
+        { x: 6, z: 1, r: 1, height: -1 },
+      ]),
+    ).toEqual({ x: 2.5, z: 0, size: 11, squares: 44 });
+    // A wide hill gets coarser squares, never more than 256 a side
+    expect(hillArea([{ x: 0, z: 0, r: 200, height: 9 }])).toMatchObject({ squares: 256 });
+  });
+});
+
+describe('lineStrip', () => {
+  it('lays the line on the ground as wide as it is, at the ground’s height', () => {
+    const { positions, index } = lineStrip(
+      [
+        { x: 0, z: 0 },
+        { x: 0, z: 1 },
+        { x: 0, z: 2 },
+      ],
+      0.1,
+      (x, z) => z / 10,
+    );
+    // Going north, its left edge is west and its right edge east; the scene's z is -north
+    [-0.05, 0, 0, 0.05, 0, 0].forEach((value, i) => expect(positions[i]).toBeCloseTo(value, 6));
+    expect(positions[13]).toBeCloseTo(0.2, 6);
+    expect(positions[14]).toBe(-2);
+    expect(index).toEqual([0, 1, 2, 1, 3, 2, 2, 3, 4, 3, 5, 4]);
   });
 });

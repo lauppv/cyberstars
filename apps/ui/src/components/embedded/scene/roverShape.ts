@@ -2,6 +2,7 @@ import { SENSOR_RANGE } from '@cyberstars/embedded-sim/distance';
 import type { Frame } from '@cyberstars/embedded-sim/live';
 import { HALF_LENGTH, HALF_WIDTH, TRACK, WHEEL_RADIUS } from '@cyberstars/embedded-sim/rover';
 import type { Device } from '@cyberstars/embedded-sim/scenario';
+import type { Hill } from '@cyberstars/embedded-sim/terrain';
 
 // What the 3D view of the rover (#754) draws and where, worked out without
 // three.js, so it can be tested without a GPU. The simulation's ground is
@@ -23,6 +24,8 @@ const DEVICE_PARTS = [
   'temperatureSensor',
   'battery',
   'wheelCounters',
+  'gyro',
+  'lineSensor',
 ] as const satisfies readonly Device[];
 
 /** A part of the rover the scene can draw */
@@ -30,8 +33,7 @@ export type RoverPart = 'body' | 'wheels' | 'mast' | (typeof DEVICE_PARTS)[numbe
 
 /**
  * The parts a lesson's setup draws: the rover itself always, and a part
- * wired to the board only when the setup wires it. The devices of #759 add
- * theirs here.
+ * wired to the board only when the setup wires it
  */
 export function partsFor(devices: readonly Device[]): RoverPart[] {
   return ['body', 'wheels', 'mast', ...DEVICE_PARTS.filter((part) => devices.includes(part))];
@@ -129,4 +131,59 @@ export function treadCorners(path: readonly { x: number; z: number }[], out: Flo
     }
   }
   return n;
+}
+
+/** The grid of ground the hills are drawn on: no finer than this many metres a square */
+const HILL_STEP = 0.25;
+/** And no more than this many squares a side */
+const HILL_SQUARES_MAX = 256;
+
+/**
+ * The square of ground that holds every hill, where the scene raises a grid
+ * over the flat ground: its middle on the simulation's ground, its side in
+ * metres and how many squares a side. Null without hills. Each hill falls
+ * to nothing at its edge, so the grid's own edge lies flat on the ground.
+ */
+export function hillArea(
+  hills: readonly Hill[],
+): { x: number; z: number; size: number; squares: number } | null {
+  if (!hills.length) return null;
+  const west = Math.min(...hills.map((h) => h.x - h.r));
+  const east = Math.max(...hills.map((h) => h.x + h.r));
+  const south = Math.min(...hills.map((h) => h.z - h.r));
+  const north = Math.max(...hills.map((h) => h.z + h.r));
+  const size = Math.max(east - west, north - south) + 2;
+  const squares = Math.min(HILL_SQUARES_MAX, Math.ceil(size / HILL_STEP));
+  return { x: (west + east) / 2, z: (south + north) / 2, size, squares };
+}
+
+/**
+ * A line on the ground as a strip `width` wide along its points: for each
+ * point its left and its right edge in the scene, x, y, z each, `height`
+ * giving the ground's height there, and the triangles between two points
+ */
+export function lineStrip(
+  points: readonly { x: number; z: number }[],
+  width: number,
+  height: (x: number, z: number) => number,
+): { positions: Float32Array; index: number[] } {
+  const n = points.length;
+  const positions = new Float32Array(n * 6);
+  const index: number[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = points[Math.max(0, i - 1)];
+    const b = points[Math.min(n - 1, i + 1)];
+    const length = Math.hypot(b.x - a.x, b.z - a.z) || 1;
+    // Across the line, to its right
+    const ax = (b.z - a.z) / length;
+    const az = -(b.x - a.x) / length;
+    for (let edge = 0; edge < 2; edge++) {
+      const off = ((edge === 0 ? -1 : 1) * width) / 2;
+      const x = points[i].x + ax * off;
+      const z = points[i].z + az * off;
+      positions.set([x, height(x, z), -z], i * 6 + edge * 3);
+    }
+    if (i + 1 < n) index.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
+  }
+  return { positions, index };
 }

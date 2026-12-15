@@ -155,6 +155,30 @@ describe('RoverPanel', () => {
     expect(screen.getByText('Stopped at 2.0 s')).toBeInTheDocument();
   });
 
+  it('shows the hills and the line on the map, and a rover that tipped over', async () => {
+    const { runner, send } = setup();
+    const scenario = parseScenario({
+      seconds: 10,
+      devices: ['motors'],
+      hills: [
+        { x: 2, z: 3, r: 4, height: 2 },
+        { x: -3, z: 0, r: 2, height: -1 },
+      ],
+      line: { width: 0.05, parts: [{ straight: 2 }, { turn: 90, radius: 1 }] },
+    });
+    const { container } = render(<RoverPanel runner={runner} scenario={scenario} />);
+    const hills = container.querySelectorAll('[data-hill]');
+    expect(hills).toHaveLength(2);
+    expect(hills[0]).toHaveAttribute('fill', '#ffffff');
+    expect(hills[1]).toHaveAttribute('fill', '#000000');
+    const line = container.querySelector('[data-line]')!;
+    expect(line).toHaveAttribute('stroke-width', '0.05');
+    expect(line.getAttribute('points')!.startsWith('0,0 0,-0.05')).toBe(true);
+    await act(() => runner.run('x', scenario));
+    send(frame({ rover: { ...frame().rover, tipped: true } }));
+    expect(screen.getByRole('status')).toHaveTextContent('It tipped over');
+  });
+
   it('lets the board’s button be pressed only while the run goes', async () => {
     const { runner, sent } = setup();
     render(
