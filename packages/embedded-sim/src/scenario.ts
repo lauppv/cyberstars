@@ -167,6 +167,13 @@ export interface Scenario {
   light: Curve;
   temperature: Curve;
   battery: Curve;
+  /**
+   * The battery as a charge that runs down (`battery.ts`): mAh when full and
+   * the share of it it starts with, 0 to 1; an empty one ends the run, and
+   * its voltage follows the charge in place of the `battery` curve. Null, the
+   * battery never runs down.
+   */
+  power: { capacity: number; charge: number } | null;
   /** The wheel counters' pulses for one turn of a wheel */
   wheelPulses: number;
   /** The gyroscope's errors, in °/s: `drift` added to the turn rate always, `noise` either way on each rate */
@@ -235,6 +242,7 @@ export function parseScenario(input: unknown): Scenario {
       'light',
       'temperature',
       'battery',
+      'power',
       'wheelPulses',
       'gyro',
       'scope',
@@ -364,6 +372,18 @@ export function parseScenario(input: unknown): Scenario {
   const light = curve(obj.light, 'light', seconds);
   const temperature = curve(obj.temperature, 'temperature', seconds);
   const battery = curve(obj.battery, 'battery', seconds);
+  let power: Scenario['power'] = null;
+  if (obj.power !== undefined && obj.power !== null) {
+    if (obj.battery !== undefined) {
+      throw new ScenarioError('battery and power both say the voltage: give one');
+    }
+    const p = fields(obj.power, 'power');
+    onlyKeys(p, ['capacity', 'charge'], 'power');
+    power = {
+      capacity: number(p.capacity, 'power.capacity', 0.0001, 10_000),
+      charge: p.charge === undefined ? 1 : number(p.charge, 'power.charge', 0.01, 1),
+    };
+  }
   const wheelPulses =
     obj.wheelPulses === undefined ? 20 : integer(obj.wheelPulses, 'wheelPulses', 1, 60);
   let gyro = { ...GYRO_DEFAULTS };
@@ -394,6 +414,7 @@ export function parseScenario(input: unknown): Scenario {
     light,
     temperature,
     battery,
+    power,
     wheelPulses,
     gyro,
     scope,

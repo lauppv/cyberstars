@@ -21,6 +21,7 @@ describe('parseScenario', () => {
       light: [{ at: 0, value: 60 }],
       temperature: [{ at: 0, value: -20 }],
       battery: [{ at: 0, value: 8.2 }],
+      power: null,
       wheelPulses: 20,
       gyro: { drift: 0.3, noise: 0.2 },
       scope: null,
@@ -61,6 +62,7 @@ describe('parseScenario', () => {
         { at: 0, value: 8.4 },
         { at: 30, value: 6.4 },
       ],
+      power: null,
       wheelPulses: 12,
       gyro: { drift: -1, noise: 0 },
       scope: {
@@ -81,6 +83,13 @@ describe('parseScenario', () => {
         line: { parts: [{ straight: 1 }] },
       }).line,
     ).toEqual({ from: { x: 2, z: 3, heading: 45 }, width: 0.1, parts: [{ straight: 1 }] });
+  });
+
+  it('starts a battery that runs down full, unless it says', () => {
+    expect(parseScenario({ seconds: 5, power: { capacity: 0.04 } }).power).toEqual({
+      capacity: 0.04,
+      charge: 1,
+    });
   });
 
   it('fills what a scope leaves out: no trigger, no reading, a trigger on rises', () => {
@@ -189,6 +198,15 @@ describe('parseScenario', () => {
     ],
     [{ seconds: 5, gyro: { drift: 20 } }, 'gyro.drift must be a number from -10 to 10'],
     [{ seconds: 5, gyro: { bias: 1 } }, 'gyro has an unknown field "bias"'],
+    [{ seconds: 5, power: { charge: 1 } }, 'power.capacity must be a number'],
+    [
+      { seconds: 5, power: { capacity: 1, charge: 0 } },
+      'power.charge must be a number from 0.01 to 1',
+    ],
+    [
+      { seconds: 5, battery: 8, power: { capacity: 1 } },
+      'battery and power both say the voltage: give one',
+    ],
     [{ seconds: 5, wheelPulses: 0 }, 'wheelPulses must be a number from 1 to 60'],
     [{ seconds: 5, scope: { pins: [], span: 1 } }, 'scope.pins names no pin'],
     [{ seconds: 5, scope: { pins: [4, 5, 6, 7, 13], span: 1 } }, 'scope.pins holds more than 4'],

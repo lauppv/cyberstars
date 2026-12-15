@@ -5,6 +5,7 @@
 // the run is cut into steps; a slow device only shows it in slow motion.
 
 import { AnalogSensors } from './analog.js';
+import { Battery, DRAW_MA, type DrawPart } from './battery.js';
 import { Board } from './board.js';
 import { Button } from './button.js';
 import { DistanceSensor } from './distance.js';
@@ -51,7 +52,7 @@ export interface PathPoint {
  */
 export type WorldEvent =
   | { at: number; kind: 'crash' | 'bump'; rock: number }
-  | { at: number; kind: 'tip' };
+  | { at: number; kind: 'tip' | 'empty' };
 
 /** What a run did, for the judge and the page alike; every time is a cycle of the chip's clock */
 export interface Report {
@@ -76,6 +77,11 @@ export interface Report {
     tipped: { at: number; x: number; z: number } | null;
   };
   events: WorldEvent[];
+  /**
+   * The battery, when the scenario's `power` makes it run down: its charge at
+   * the report, 0 to 1, the mAh drawn and the cycle it ran empty, which ended the run
+   */
+  battery: { charge: number; used: number; empty: number | null } | null;
   /** How the line sensor went along the scenario's line, when it is wired */
   line: LineProgress | null;
 }
@@ -103,8 +109,17 @@ export class Simulation {
   readonly gyro: Gyro | null;
   /** The line sensor, when the scenario wires it */
   readonly lineSensor: LineSensor | null;
-  /** The cycle the run ends at */
-  readonly end: number;
+  /** The battery, when the scenario's power makes it run down */
+  readonly battery: Battery | null;
+  /** The cycle the run ends at: the scenario's time, or earlier once the battery is empty */
+  get end(): number {
+    return this.ends;
+  }
+  private ends: number;
+  /** What the chip had slept, and the LED's high cycles, at the last world step */
+  private lastDraw = { idle: 0, deep: 0, led: 0 };
+  /** The motors' speed pins' duty over the last world steps, 0 to 1 */
+  private duties = { left: 0, right: 0 };
   private readonly budget = { left: PIN_ENTRIES_MAX, truncated: false };
   private readonly worldBudget = { left: WORLD_ENTRIES_MAX, truncated: false };
   private serial = '';
@@ -140,7 +155,10 @@ export class Simulation {
       scenario.devices.includes('bumper'),
       scenario.hills.length ? new Ground(scenario.hills) : null,
     );
-    this.end = Math.round(scenario.seconds * CLOCK_HZ);
+    this.ends = Math.round(scenario.seconds * CLOCK_HZ);
+    this.battery = scenario.power
+      ? new Battery(scenario.power.capacity, scenario.power.charge)
+      : null;
     const { cpu, usart } = this.board;
     usart.onByteTransmit = (byte) => {
       const char = String.fromCharCode(byte);
@@ -201,6 +219,7 @@ export class Simulation {
         .filter(([device]) => scenario.devices.includes(device))
         .map(([, sensor]) => sensor),
       seededStream(scenario.seed, 'analog'),
+      this.battery ? () => this.battery!.volts : null,
     );
     this.wheels = scenario.devices.includes('wheelCounters')
       ? new WheelCounters(this.board, this.rover, scenario.wheelPulses)
@@ -251,9 +270,12 @@ export class Simulation {
 
   /** Runs on to the first instruction that reaches `cycle`, or the scenario's end if that comes first */
   runUntil(cycle: number): void {
-    const limit = Math.min(cycle, this.end);
     const { board } = this;
-    while (board.cpu.cycles < limit) board.step(limit);
+    // The battery running empty brings the end nearer while it runs
+    for (let limit = Math.min(cycle, this.end); board.cpu.cycles < limit; ) {
+      board.step(limit);
+      limit = Math.min(cycle, this.end);
+    }
   }
 
   /** Runs `seconds` of chip time on */
@@ -297,6 +319,13 @@ export class Simulation {
         tipped: tipped ? { at: tipped.at, x: round(rover.x, 3), z: round(rover.z, 3) } : null,
       },
       events: [...this.events],
+      battery: this.battery
+        ? {
+            charge: round(this.battery.charge, 4),
+            used: round(this.battery.used, 6),
+            empty: this.events.find((event) => event.kind === 'empty')?.at ?? null,
+          }
+        : null,
       line: this.lineSensor?.report() ?? null,
     };
   }
@@ -309,6 +338,7 @@ export class Simulation {
     this.wheels?.schedule(at, WORLD_STEP);
     this.gyro?.update(1 / 1000);
     this.lineSensor?.update(at);
+    if (this.battery) this.drawPower(at);
     if (this.steps % PATH_EVERY === 0) this.notePoint(at);
   }
 
@@ -317,6 +347,7 @@ export class Simulation {
     const now = board.cpu.cycles;
     const left = this.duty(this.highs.left, board.pins[PIN.MOTOR_SPEED_LEFT].highCycles(now));
     const right = this.duty(this.highs.right, board.pins[PIN.MOTOR_SPEED_RIGHT].highCycles(now));
+    this.duties = { left, right };
     const forwardLeft = board.level(PIN.MOTOR_DIR_LEFT) === 1 ? 1 : -1;
     const forwardRight = board.level(PIN.MOTOR_DIR_RIGHT) === 1 ? 1 : -1;
     const touched = rover.touching !== null;
@@ -335,6 +366,43 @@ export class Simulation {
     if (this.rover.bumper && touched !== (rover.touching !== null)) {
       if (rover.touching !== null) board.drive(PIN.BUMPER, 0, at);
       else board.release(PIN.BUMPER, at);
+    }
+  }
+
+  /**
+   * What the parts drew over the world step that ends at `at`: the chip by
+   * the share of it spent awake, in idle and in deep sleep, the motors by
+   * their duty, the LED by its pin's, each wired sensor all along. An empty
+   * battery ends the run there.
+   */
+  private drawPower(at: number): void {
+    const battery = this.battery!;
+    if (battery.empty) return;
+    const { board, scenario } = this;
+    const { slept } = board;
+    const idle = (slept.idle - this.lastDraw.idle) / WORLD_STEP;
+    const deep = (slept.deep - this.lastDraw.deep) / WORLD_STEP;
+    const led = board.pins[PIN.LED].highCycles(at);
+    const lit = scenario.devices.includes('led') ? (led - this.lastDraw.led) / WORLD_STEP : 0;
+    this.lastDraw = { idle: slept.idle, deep: slept.deep, led };
+    const sensors = (
+      ['distanceSensor', 'lineSensor', 'gyro', 'lightSensor', 'temperatureSensor'] as const
+    )
+      .filter((device) => scenario.devices.includes(device))
+      .reduce((sum, device) => sum + DRAW_MA[device], 0);
+    const drawing: Record<DrawPart, number> = {
+      chip:
+        DRAW_MA.awake * Math.max(0, 1 - idle - deep) + DRAW_MA.idle * idle + DRAW_MA.deep * deep,
+      motors: scenario.devices.includes('motors')
+        ? DRAW_MA.motor * (this.duties.left + this.duties.right)
+        : 0,
+      led: DRAW_MA.led * Math.min(1, lit),
+      sensors,
+    };
+    battery.draw(drawing, 1 / 1000);
+    if (battery.empty) {
+      this.events.push({ at, kind: 'empty' });
+      this.ends = Math.min(this.ends, at);
     }
   }
 
