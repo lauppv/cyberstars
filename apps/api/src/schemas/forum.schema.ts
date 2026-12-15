@@ -25,6 +25,6 @@ export const categorySchema = z.object({
   color: z
     .string()
     .trim()
-    .regex(/^#[0-9a-fA-F]{6}$/, 'Color must be a hex value like #6C5CE7'),
+    .regex(/^#[0-9a-fA-F]{6}$/, 'Color must be a hex value like #7BADDB'),
   groupName: z.string().trim().min(1, 'Group is required').max(50),
 });
