@@ -207,8 +207,7 @@
     "dailyBonusToday": "+{{pct}}% today",
     "levelShort": "Level",
     "updates": {
-      "title": "Updates",
-      "nothing": "Nothing new in the last 7 days."
+      "title": "Updates"
     }
   },
   "landing": {

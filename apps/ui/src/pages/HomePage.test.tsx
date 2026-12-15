@@ -54,8 +54,11 @@ vi.mock('./LandingPage', () => ({
 vi.mock('../components/ui/LoadingSpinner', () => ({
   LoadingSpinner: () => <div>Loading...</div>,
 }));
-vi.mock('../components/updates/UpdatesCard', () => ({
-  UpdatesCard: () => <div>Updates card</div>,
+vi.mock('../components/updates/UpdateChips', () => ({
+  UpdateChips: () => <button>Update chip</button>,
+}));
+vi.mock('../hooks/useCodePreview', () => ({
+  useCodePreview: vi.fn(() => null),
 }));
 vi.mock('../components/notifications/DashboardNotices', () => ({
   DashboardNotices: () => <div data-testid="notices" />,
@@ -80,6 +83,9 @@ const mockUseCurriculum = vi.mocked(useCurriculum);
 
 const { useAllProgress } = await import('../context/ProgressContext');
 const mockUseAllProgress = vi.mocked(useAllProgress);
+
+const { useCodePreview } = await import('../hooks/useCodePreview');
+const mockUseCodePreview = vi.mocked(useCodePreview);
 
 const { HomePage } = await import('./HomePage');
 
@@ -156,6 +162,7 @@ beforeEach(() => {
     refresh: vi.fn(),
   });
   mockUseCurriculum.mockReturnValue({ courses: [], isLoading: false, refresh: vi.fn() });
+  mockUseCodePreview.mockReturnValue(null);
 });
 
 // The language is a global i18n singleton; reset it so the ro test can't leak.
@@ -247,7 +254,7 @@ describe('HomePage', () => {
       </MemoryRouter>,
     );
     expect(screen.queryByText('Loading...')).toBeNull();
-    const card = screen.getByText('Continue where you left off').parentElement!;
+    const card = screen.getByText('Continue where you left off').closest('.glass') as HTMLElement;
     expect(within(card).getByText('Booleans')).toBeInTheDocument();
     expect(within(card).queryByText('Intro')).toBeNull();
     expect(screen.getByRole('img', { name: 'Level 1, 40%' })).toBeInTheDocument();
@@ -335,9 +342,14 @@ describe('HomePage', () => {
       refresh: vi.fn(),
     });
     renderPage();
-    expect(screen.getByText('Recently accessed')).toBeInTheDocument();
-    // At least one of the entries renders with an "ago" timestamp string.
-    expect(screen.getAllByText(/ago$/i).length).toBeGreaterThan(0);
+    const recent = screen.getByRole('navigation', { name: 'Recently accessed' });
+    // Each entry is a link to its lesson, with how long ago it was opened
+    const links = within(recent).getAllByRole('link');
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) {
+      expect(link.getAttribute('href')).toMatch(/^\/lesson\/python\//);
+      expect(link.textContent).toMatch(/ago$/i);
+    }
   });
 
   it('lists no recent lesson of a closed course', () => {
@@ -408,7 +420,7 @@ describe('HomePage', () => {
       refresh: vi.fn(),
     });
     renderPage();
-    const recent = screen.getByText('Recently accessed').parentElement!;
+    const recent = screen.getByRole('navigation', { name: 'Recently accessed' });
     expect(within(recent).getByText('Two Sum')).toBeInTheDocument();
     expect(within(recent).getByText('Booleans')).toBeInTheDocument();
     expect(within(recent).queryByText('Intro')).not.toBeInTheDocument();
@@ -445,11 +457,59 @@ describe('HomePage', () => {
       refresh: vi.fn(),
     });
     renderPage();
-    const card = screen.getByText('Continue where you left off').closest('div')!;
-    expect(within(card).getByRole('link', { name: 'Intro' })).toHaveAttribute(
-      'href',
-      '/lesson/python/intro',
+    const card = screen.getByText('Continue where you left off').closest('.glass') as HTMLElement;
+    // One link, named by the lesson: the Continue pill is only its picture
+    const links = within(card).getAllByRole('link');
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveAccessibleName('Intro');
+    expect(links[0]).toHaveAttribute('href', '/lesson/python/intro');
+    expect(within(card).getByText('Continue')).toHaveAttribute('aria-hidden', 'true');
+    expect(within(card).getByText('0% complete')).toBeInTheDocument();
+    // Nothing is shown of the code until it is read
+    expect(card.querySelector('pre')).toBeNull();
+    expect(mockUseCodePreview).toHaveBeenCalledWith('python', 'intro');
+  });
+
+  it("shows the top of the lesson's code in the continue window", () => {
+    mockUseAuth.mockReturnValue(loggedInAuth);
+    mockUseCurriculum.mockReturnValue({
+      courses: [pythonCourse],
+      isLoading: false,
+      refresh: vi.fn(),
+    });
+    mockUseCodePreview.mockReturnValue('names = ["Ada"]\nprint(names)');
+    renderPage();
+    const code = screen
+      .getByText('Continue where you left off')
+      .closest('.glass')!
+      .querySelector('pre')!;
+    expect(code.textContent).toContain('names = ["Ada"]');
+    // A picture of the code: readers get the lesson's link, not its lines
+    expect(code.parentElement).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('opens Progress from the pane with the level, the streak, the lessons done and the badges', async () => {
+    mockUseAuth.mockReturnValue(loggedInAuth);
+    vi.mocked(getActivity).mockResolvedValueOnce({
+      streak: 4,
+      lastActiveAt: new Date().toISOString(),
+      activity: [{ at: new Date().toISOString(), kind: 'lesson' }],
+    });
+    renderPage();
+    const pane = screen.getByRole('link', { name: /Progress/ });
+    expect(pane).toHaveAttribute('href', '/progress');
+    expect(within(pane).getByText('40 / 100 XP to level 2')).toBeInTheDocument();
+    expect(within(pane).getByText('Lessons Done').parentElement).toHaveTextContent('10');
+    expect(within(pane).getByText('Badges').parentElement).toHaveTextContent('0');
+    // The streak shows a dash until the activity is in
+    expect(within(pane).getByText('Day Streak').parentElement).toHaveTextContent('-');
+    await waitFor(() =>
+      expect(within(pane).getByText('Day Streak').parentElement).toHaveTextContent('4'),
     );
+    // This week's seven days as dots, today's lit
+    const dots = pane.querySelectorAll('[aria-hidden="true"] > .rounded-full.w-2');
+    expect(dots).toHaveLength(7);
+    expect([...dots].filter((d) => d.className.includes('accent-light'))).toHaveLength(1);
   });
 
   it('shows activity heatmap when logged in', () => {
@@ -458,10 +518,10 @@ describe('HomePage', () => {
     expect(screen.getByText('Activity')).toBeDefined();
   });
 
-  it('shows a student the updates card', () => {
+  it("shows a student what's new", () => {
     mockUseAuth.mockReturnValue(loggedInAuth);
     renderPage();
-    expect(screen.getByText('Updates card')).toBeDefined();
+    expect(screen.getByText('Update chip')).toBeDefined();
   });
 
   it("opens the admins' announcements and polls on the dashboard", () => {
@@ -509,7 +569,7 @@ describe('HomePage', () => {
     const heading = await screen.findByText('Lesson of the Day');
     expect(screen.getByText('Algorithm of the Day')).toBeInTheDocument();
     // each names its course under the heading and offers the day's bonus
-    const card = heading.closest('.panel') as HTMLElement;
+    const card = heading.closest('.glass') as HTMLElement;
     expect(within(card).getByText('Python')).toBeInTheDocument();
     expect(within(card).getByText(/\+20% today/)).toBeInTheDocument();
     expect(screen.queryByText('Recommended')).toBeNull();
@@ -554,7 +614,8 @@ describe('HomePage', () => {
     const heading = await screen.findByText('Lesson of the Day');
     const card = heading.closest('a');
     expect(card).toHaveAttribute('href', '/lesson/python/intro');
-    expect(within(card!).getByText('Completed')).toBeInTheDocument();
+    expect(within(card!).getByRole('img', { name: 'Completed' })).toBeInTheDocument();
+    expect(within(card!).getByText("You've completed today's lesson.")).toBeInTheDocument();
   });
 
   it('keeps the daily section empty when the fetch fails', async () => {
