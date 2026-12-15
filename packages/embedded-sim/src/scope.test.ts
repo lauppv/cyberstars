@@ -245,6 +245,25 @@ describe('the scope on a real run', () => {
   });
 });
 
+describe('a scope on a pin high from the start', () => {
+  it("draws the light sensor's pin high, though it never changed", () => {
+    const scope = setup({
+      pins: [PIN.LIGHT],
+      trigger: null,
+      span: 0.01,
+      readings: [{ kind: 'duty', pin: PIN.LIGHT }],
+    });
+    const run = new LiveRun(
+      sketch('drive'),
+      parseScenario({ seconds: 1, devices: ['lightSensor'], light: 60, scope }),
+    );
+    const { traces, now } = playScope(run, 0.1, scope.pins);
+    const picture = sweep(scope, traces, scope.span, now)!;
+    expect(picture.lines[0].segments).toEqual([{ from: picture.from, to: now, level: 1 }]);
+    expect(readingsOf(scope, picture)[0].value).toBe(1);
+  });
+});
+
 describe('a run without a scope', () => {
   it('sends no edges', () => {
     const run = new LiveRun(sketch('drive'), parseScenario({ seconds: 1, devices: ['motors'] }));

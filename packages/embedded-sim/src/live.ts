@@ -45,9 +45,9 @@ export interface Frame {
   serial: string;
   /**
    * The scope's pins' new edges since the frame before, as cycle and level
-   * pairs, and the cycle the run reached; null without a scope. `restart`
-   * says the frame held more than the scope keeps: what came before is
-   * forgotten, and the pin was at `level` from `cycle` on
+   * pairs, and the cycle the run reached; null without a scope. `restart`,
+   * on the first frame and on one that held more than the scope keeps, says
+   * what came before is forgotten, and the pin was at `level` from `cycle` on
    */
   scope: {
     cycle: number;
@@ -82,6 +82,8 @@ export class LiveRun {
   private readonly lastHigh = new Array<number>(PIN_COUNT).fill(0);
   /** Each scope pin's edges since the last frame, the newest SCOPE_EDGES_MAX, and how many came */
   private readonly scopeEdges = new Map<number, { trace: ScopeTrace; fresh: number }>();
+  /** A frame has handed the scope over already */
+  private scopeSent = false;
 
   constructor(program: string | Uint16Array, scenario: Scenario) {
     this.simulation = new Simulation(program, scenario);
@@ -90,6 +92,8 @@ export class LiveRun {
     };
     for (const pin of scenario.scope?.pins ?? []) {
       const kept = { trace: new ScopeTrace(), fresh: 0 };
+      // A sensor's pin is driven while the simulation is made, before this hears it
+      kept.trace.restart(0, this.simulation.board.pins[pin].level);
       this.scopeEdges.set(pin, kept);
       this.simulation.board.pins[pin].onChange = (level, cycle) => {
         kept.trace.push(cycle, level);
@@ -180,18 +184,22 @@ export class LiveRun {
     };
   }
 
-  /** The scope's new edges, which the frame hands over and forgets */
+  /**
+   * The scope's new edges, which the frame hands over and forgets; the first
+   * frame starts the page's traces at each pin's level when the run began
+   */
   private takeScope(cycle: number): Pick<Frame, 'scope'> {
     if (!this.scopeEdges.size) return { scope: null };
     const pins: NonNullable<Frame['scope']>['pins'] = [];
     for (const [pin, kept] of this.scopeEdges) {
       pins.push(
-        kept.fresh > SCOPE_EDGES_MAX
+        kept.fresh > SCOPE_EDGES_MAX || !this.scopeSent
           ? { pin, edges: kept.trace.edges(), restart: kept.trace.first }
           : { pin, edges: kept.trace.edges(kept.fresh) },
       );
       kept.fresh = 0;
     }
+    this.scopeSent = true;
     return { scope: { cycle, pins } };
   }
 }
