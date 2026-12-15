@@ -15,6 +15,8 @@ const HEATMAP_COLORS = [
   '#b2d5f7',
 ];
 
+const BRIGHTEST = HEATMAP_COLORS.length - 1;
+
 // The order a day's tooltip names them in
 const KINDS: ActivityKind[] = ['lesson', 'algo', 'recap'];
 
@@ -108,12 +110,16 @@ const MIN_CELL = 10;
 const MAX_CELL = 16;
 const GAP = 3;
 
+// `dots` is the dashboard's: no panel round it, since it lies on the
+// dashboard's scene, each day a round dot and the brightest ones glowing
 export function ActivityHeatmap({
   activityCounts,
   months = 3,
+  dots = false,
 }: {
   activityCounts: Record<string, DayCounts>;
   months?: number;
+  dots?: boolean;
 }) {
   const { t, i18n } = useTranslation();
   const data = useMemo(() => buildHeatmapData(activityCounts, months), [activityCounts, months]);
@@ -129,7 +135,7 @@ export function ActivityHeatmap({
   }, [weeks]);
 
   return (
-    <div className="p-5 panel rounded-[var(--radius)]">
+    <div className={dots ? '' : 'p-5 panel rounded-[var(--radius)]'}>
       <div className="flex items-center justify-between mb-3.5">
         <h3 className="section-label">{t('home.activity')}</h3>
         <span className="text-xs text-[var(--text2)]">
@@ -196,9 +202,13 @@ export function ActivityHeatmap({
               week.map((day, di) => (
                 <div
                   key={`${wi}-${di}`}
-                  className="aspect-square rounded-[3px] transition-all hover:outline hover:outline-2 hover:outline-[var(--accent)] hover:outline-offset-1"
+                  className={`aspect-square ${dots ? 'rounded-full' : 'rounded-[3px]'} transition-all hover:outline hover:outline-2 hover:outline-[var(--accent)] hover:outline-offset-1`}
                   style={{
                     background: day.outside ? 'transparent' : HEATMAP_COLORS[day.level],
+                    boxShadow:
+                      dots && day.level === BRIGHTEST
+                        ? `0 0 8px ${HEATMAP_COLORS[BRIGHTEST]}`
+                        : undefined,
                     border: day.isFuture ? '1px dashed rgba(102,102,128,0.15)' : 'none',
                     visibility: day.outside && !day.isFuture ? 'hidden' : undefined,
                   }}
@@ -213,7 +223,11 @@ export function ActivityHeatmap({
         <span className="text-[10px] text-[var(--text3)]">{t('home.less')}</span>
         <div className="flex gap-[3px]">
           {HEATMAP_COLORS.map((c, i) => (
-            <div key={i} className="w-3 h-3 rounded-sm" style={{ background: c }} />
+            <div
+              key={i}
+              className={`w-3 h-3 ${dots ? 'rounded-full' : 'rounded-sm'}`}
+              style={{ background: c }}
+            />
           ))}
         </div>
         <span className="text-[10px] text-[var(--text3)]">{t('home.more')}</span>

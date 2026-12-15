@@ -92,4 +92,19 @@ describe('ActivityHeatmap', () => {
     expect(container.querySelectorAll('.w-3.h-3')).toHaveLength(6);
     expect(screen.getByText(/active days in the last 3 months/)).toBeInTheDocument();
   });
+
+  it('draws the days as dots without a panel on the dashboard, the brightest glowing', () => {
+    const counts = { [daysAgo(1)]: { lesson: 4 }, [daysAgo(2)]: { lesson: 1 } };
+    const { container, unmount } = render(<ActivityHeatmap activityCounts={counts} dots />);
+    expect(container.querySelector('.panel')).toBeNull();
+    expect(cell(4).className).toContain('rounded-full');
+    expect(cell(4).style.boxShadow).toContain('8px');
+    expect(cell(1).style.boxShadow).toBe('');
+    unmount();
+
+    const boxed = render(<ActivityHeatmap activityCounts={counts} />);
+    expect(boxed.container.querySelector('.panel')).not.toBeNull();
+    expect(cell(4).className).toContain('rounded-[3px]');
+    expect(cell(4).style.boxShadow).toBe('');
+  });
 });
