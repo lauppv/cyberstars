@@ -950,6 +950,50 @@ body {
     backdrop-filter: blur(4px);
     animation: fadeIn 0.2s ease;
   }
+
+  /* ===== The dashboard's glass: a pane of dark glass over the lights of its
+     scene (DashboardScene), which shows through blurred. Only the dashboard
+     wears it; every other page keeps the flat .panel ===== */
+  .glass {
+    background: linear-gradient(140deg, rgba(48, 60, 74, 0.55), rgba(20, 26, 34, 0.66));
+    backdrop-filter: blur(26px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    box-shadow:
+      var(--glass-shadow, 0 32px 80px rgba(0, 0, 0, 0.5)),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition:
+      border-color 0.3s,
+      box-shadow 0.3s;
+  }
+  /* A pane that is itself the link, with no button of its own: a blue light
+     round it on hover */
+  .glass-link {
+    cursor: pointer;
+  }
+  .glass-link:hover,
+  .glass-link:focus-visible,
+  .glass-link:has(:focus-visible) {
+    border-color: color-mix(in srgb, var(--accent) 75%, transparent);
+    box-shadow:
+      var(--glass-shadow, 0 32px 80px rgba(0, 0, 0, 0.5)),
+      0 0 48px color-mix(in srgb, var(--accent) 24%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+  /* A small pane in a row of them: a lesson opened lately, an update */
+  .glass-chip {
+    --glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    min-width: 0;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 12px;
+    color: var(--text);
+    text-decoration: none;
+  }
 }
 
 /* The faint code behind Courses, Algorithms and Projects (SetCard) */
