@@ -14,7 +14,7 @@ const forumCategories = [
     name: 'Announcements',
     description: 'Platform updates, new courses, and important news from the CyberStars team.',
     icon: '📣',
-    color: '#6C5CE7',
+    color: '#7BADDB',
     groupName: 'Community',
     sortOrder: 1,
   },

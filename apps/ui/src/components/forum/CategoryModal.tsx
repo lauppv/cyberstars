@@ -26,7 +26,7 @@ export function CategoryModal({
   const [name, setName] = useState(category?.name ?? '');
   const [description, setDescription] = useState(category?.description ?? '');
   const [icon, setIcon] = useState(category?.icon ?? '💬');
-  const [color, setColor] = useState(category?.color ?? '#6C5CE7');
+  const [color, setColor] = useState(category?.color ?? '#7BADDB');
   const [groupName, setGroupName] = useState(category?.groupName ?? groups[0] ?? '');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
