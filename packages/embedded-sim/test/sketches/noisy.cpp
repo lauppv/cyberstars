@@ -1,11 +1,21 @@
-// The worst a report meets: for its first 3 seconds two pins toggled at random
-// gaps, 8 (a wire that comes in) and 11 (one the chip drives), and random
-// bytes on serial as fast as they go, which fills every cap;
-// all along the rover driving in circles, a point of its path every step.
-// After that the chip sleeps between interrupts, so the test's 30 seconds run
-// quickly.
+// The worst a report meets: for its first second two pins toggled at uneven
+// gaps, 8 (a wire that comes in) and 11 (one the chip drives), and every byte
+// there is on serial as fast as it goes, which fills every cap; all along the
+// rover driving in circles, a point of its path every step.
+// After that the chip sleeps for good: the timer's interrupt is off, so
+// nothing wakes it, and the timer still counts, so the motors keep their
+// speed. The test's 30 seconds run quickly that way.
 #include <Arduino.h>
 #include <avr/sleep.h>
+
+// A cheap shuffle of 16 bits: random() would take most of the loop
+uint16_t seed = 1;
+uint8_t next() {
+  seed ^= seed << 7;
+  seed ^= seed >> 9;
+  seed ^= seed << 8;
+  return seed;
+}
 
 void setup() {
   Serial.begin(115200);
@@ -21,15 +31,18 @@ void setup() {
 }
 
 void loop() {
-  if (millis() > 3000) {
+  if (millis() > 1000) {
+    TIMSK0 &= ~_BV(TOIE0);
     sleep_mode();
     return;
   }
-  digitalWrite(8, HIGH);
-  digitalWrite(11, HIGH);
-  delayMicroseconds(random(2, 60));
-  digitalWrite(8, LOW);
-  digitalWrite(11, LOW);
-  delayMicroseconds(random(2, 60));
-  for (int i = 0; i < 16; i++) Serial.write((byte)random(256));
+  for (uint8_t i = 0; i < 4; i++) {
+    digitalWrite(8, HIGH);
+    digitalWrite(11, HIGH);
+    delayMicroseconds(2 + (next() & 63));
+    digitalWrite(8, LOW);
+    digitalWrite(11, LOW);
+    delayMicroseconds(2 + (next() & 63));
+  }
+  for (uint8_t i = 0; i < 16; i++) Serial.write(next());
 }
