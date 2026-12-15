@@ -226,8 +226,7 @@ export function hillGrids(
 /**
  * The part of a grid the flat ground is left open over, so a hollow shows
  * and isn't covered by flat sand: all of it but half its margin. Round that
- * edge both lie flat, the grid drawn over the ground, so no gap opens
- * between the two.
+ * edge the two overlap, both flat, so no gap opens between them.
  */
 export function groundHole(grid: HillGrid): {
   west: number;

@@ -202,13 +202,11 @@ export function createRoverScene(
   scene.add(ground);
 
   if (grids.length) {
-    // Drawn over the flat ground where the two overlap, round each grid's edge
-    const hillMaterial = new THREE.MeshLambertMaterial({
-      color: 0xffffff,
-      map: sand,
-      polygonOffset: true,
-      polygonOffsetFactor: -1,
-    });
+    // Round a grid's edge it and the flat ground overlap, both flat with the
+    // same sand, so whichever is drawn there looks the same. Neither is
+    // pulled toward the camera to win: that covered the line and the tracks
+    // on a slope seen from low
+    const hillMaterial = new THREE.MeshLambertMaterial({ color: 0xffffff, map: sand });
     for (const grid of grids) {
       const mesh = gridMesh(grid);
       const geometry = new THREE.BufferGeometry();
