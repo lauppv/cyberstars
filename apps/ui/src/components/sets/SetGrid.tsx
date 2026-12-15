@@ -11,6 +11,8 @@ const GLIDE =
 // Courses, Algorithms and Projects as three zones: the set in front fills the
 // middle 40%, the one before it and the one after it lie as faded half circles
 // over the outer 30% on either side, each over a wallpaper of its own code.
+// A page narrower than 48rem (a phone, a tablet beside the sidebar) has no
+// room for three: the set in front takes the whole width, alone.
 // The row is a loop: past the last set comes the first. With `remember` the
 // set in front is kept in this browser, so the student comes back to the
 // course they left, not to the first one. A button over the row shows the
@@ -142,7 +144,7 @@ export function SetGrid({
                 data-testid="set-slot"
                 inert={c !== 0}
                 aria-hidden={c !== 0 || undefined}
-                className={`absolute inset-y-0 left-0 right-0 md:left-[30%] md:right-[30%] ${
+                className={`absolute inset-y-0 left-0 right-0 @3xl:left-[30%] @3xl:right-[30%] ${
                   frontPlace.glide ? GLIDE : ''
                 } ${c ? 'pointer-events-none' : ''}`}
                 style={{
@@ -168,7 +170,7 @@ export function SetGrid({
                     // which would drop focus to the page
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => go(i)}
-                    className={`group absolute inset-y-0 z-10 hidden md:block w-[30%] p-0 border-0 bg-transparent cursor-pointer text-left ${glide ? GLIDE : ''} ${
+                    className={`group absolute inset-y-0 z-10 hidden @3xl:block w-[30%] p-0 border-0 bg-transparent cursor-pointer text-left ${glide ? GLIDE : ''} ${
                       slot === 'prev' ? 'left-0' : 'right-0'
                     } ${shown ? '' : 'pointer-events-none'}`}
                     style={{
