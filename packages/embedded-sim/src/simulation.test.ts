@@ -210,4 +210,20 @@ describe('Simulation', () => {
     const led = pinEntries(report, PIN.LED) as { at: number }[];
     expect(led.map((e) => Math.round(seconds(e.at) * 100) / 100)).toEqual([0.5, 1, 1.5, 2]);
   });
+
+  it('sleeps in power-down through the timer, until the watchdog wakes it', () => {
+    const simulation = new Simulation(sketch('deep-sleep'), parseScenario({ seconds: 4.5 }));
+    simulation.runUntil(simulation.end);
+    const report = simulation.report();
+    const lines = report.serial.trim().split('\r\n');
+    expect(lines.map((line) => line.split(' ')[0])).toEqual(['1', '2', '3', '4']);
+    // millis() counts only the moments awake, and a tick of its timer at each wake
+    for (const line of lines) expect(Number(line.split(' ')[1])).toBeLessThan(40);
+    const led = pinEntries(report, PIN.LED) as { at: number }[];
+    // The watchdog's "1 s" is 128K ticks of its 128 kHz clock, as on the chip
+    expect(led.map((e) => Math.round(seconds(e.at) * 100) / 100)).toEqual([1.02, 2.05, 3.07, 4.1]);
+    // Nearly all of the run is spent in deep sleep
+    expect(seconds(simulation.board.slept.deep)).toBeGreaterThan(4.4);
+    expect(simulation.board.slept.idle).toBe(0);
+  });
 });

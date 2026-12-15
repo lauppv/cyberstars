@@ -40,6 +40,37 @@ describe('Board', () => {
     expect(chip.cpu.cycles - cycles).toBe(1);
   });
 
+  it('stays in power-down through a timer interrupt, and wakes on INT0', () => {
+    // ldi r16, 5; out SMCR, r16 (SE, power-down); sleep; nop
+    const chip = board([0xe005, 0xbf03, 0x9588, 0x0000]);
+    chip.step(1e6);
+    chip.step(1e6);
+    chip.step(1e6);
+    expect(chip.sleeping).toBe('deep');
+    // Timer 0's overflow, flagged and enabled
+    chip.cpu.queueInterrupt({
+      address: 0x20,
+      flagRegister: 0x35,
+      flagMask: 1,
+      enableRegister: 0x6e,
+      enableMask: 1,
+    });
+    chip.step(1e6);
+    expect(chip.sleeping).toBe('deep');
+    expect(chip.cpu.pc).toBe(3);
+    chip.cpu.queueInterrupt({
+      address: 0x02,
+      flagRegister: 0x3c,
+      flagMask: 1,
+      enableRegister: 0x3d,
+      enableMask: 1,
+    });
+    chip.step(2e6);
+    expect(chip.sleeping).toBe(null);
+    // From the SLEEP, three cycles in, to the limit it jumped to
+    expect(chip.slept.deep).toBe(2e6 - 3);
+  });
+
   it('records the pins the parts drive on their own budget, leaving the chip its own', () => {
     const chip = { left: 100, truncated: false };
     const world = { left: 10, truncated: false };

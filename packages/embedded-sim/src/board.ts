@@ -42,8 +42,17 @@ const runInstruction = avrInstruction;
 
 /** The opcode of SLEEP */
 const SLEEP = 0x9588;
-/** SMCR, whose bit 0 (SE) lets SLEEP sleep */
+/** SMCR, whose bit 0 (SE) lets SLEEP sleep and bits 1-3 (SM) pick the sleep mode */
 const SMCR = 0x53;
+/** SREG, whose bit 7 (I) lets interrupts in */
+const SREG = 0x5f;
+/**
+ * What wakes the chip from a sleep deeper than idle, by vector address:
+ * INT0, INT1, the three pin changes and the watchdog. In those modes the
+ * chip's clocks stop, so the timers (millis among them), serial and the ADC
+ * can't wake it, as on a real ATmega328P
+ */
+const DEEP_WAKE = [0x02, 0x04, 0x06, 0x08, 0x0a, 0x0c];
 /** The ATmega328P's SRAM, 2 KB, so the data space ends at RAMEND 0x8FF as on the chip */
 export const SRAM_BYTES = 0x800;
 /** A floating pin holds what it picked up for a random time up to this many cycles (3 ms) */
@@ -52,6 +61,11 @@ const FLOAT_HOLD_MAX = CLOCK_HZ * 0.003;
 /** The next clock event the CPU has queued; avr8js keeps it private */
 interface ClockEvents {
   nextClockEvent: { cycles: number } | null;
+}
+
+/** The interrupts flagged and enabled, by vector address; private in avr8js too */
+interface PendingInterrupts {
+  pendingInterrupts: (object | null)[];
 }
 
 export class Board {
@@ -68,8 +82,14 @@ export class Board {
    * set its PORT bit (avr8js doesn't model the pull-ups) and low otherwise
    */
   private readonly driven = new Int8Array(PIN_COUNT).fill(-1);
-  /** Between a SLEEP and the interrupt that ends it */
-  private asleep = false;
+  /**
+   * Between a SLEEP and the interrupt that ends it: `idle` (sleep mode 0),
+   * which any interrupt ends, or `deep` (every other mode), which only
+   * DEEP_WAKE ends; null while awake
+   */
+  sleeping: 'idle' | 'deep' | null = null;
+  /** The cycles the chip spent in each kind of sleep so far, for the battery */
+  readonly slept = { idle: 0, deep: 0 };
   /** Hears each level the chip puts on a pin it drives, with the cycle: a part listening to that wire */
   onOutput: ((pin: number, level: 0 | 1, cycle: number) => void) | null = null;
   /** The cycle each floating pin picks up a new level at */
@@ -174,26 +194,60 @@ export class Board {
    */
   step(limit: number): void {
     const { cpu } = this;
-    if (this.asleep) {
+    if (this.sleeping === 'idle') {
       const before = cpu.pc;
-      const next = (cpu as unknown as ClockEvents).nextClockEvent?.cycles ?? Infinity;
-      cpu.cycles = Math.max(cpu.cycles, Math.min(next, limit));
+      this.sleepUntil(limit);
       cpu.tick();
       // Woken by an interrupt it took, or, with interrupts off, by one waiting
-      if (cpu.pc !== before || this.interruptWaiting()) this.asleep = false;
+      if (cpu.pc !== before || this.interruptWaiting()) this.sleeping = null;
+      return;
+    }
+    if (this.sleeping === 'deep') {
+      this.sleepUntil(limit);
+      // The clock event runs, but an interrupt that can't wake the chip stays
+      // waiting: with the I bit cleared for the tick, none is taken
+      const sreg = cpu.data[SREG];
+      cpu.data[SREG] = sreg & 0x7f;
+      cpu.tick();
+      cpu.data[SREG] = sreg;
+      if (this.deepWakeWaiting()) {
+        this.sleeping = null;
+        // It wakes into the interrupt, before the instruction after SLEEP
+        cpu.tick();
+      }
       return;
     }
     const sleeps = cpu.progMem[cpu.pc] === SLEEP && (cpu.data[SMCR] & 1) !== 0;
     runInstruction(cpu);
     const after = cpu.pc;
     cpu.tick();
-    // An interrupt already waiting wakes it at once, taken or, with interrupts off, not
-    if (sleeps && cpu.pc === after && !this.interruptWaiting()) this.asleep = true;
+    if (!sleeps || cpu.pc !== after) return;
+    if (((cpu.data[SMCR] >> 1) & 7) === 0) {
+      // An interrupt already waiting wakes it at once, taken or, with interrupts off, not
+      if (!this.interruptWaiting()) this.sleeping = 'idle';
+    } else if (!this.deepWakeWaiting()) {
+      this.sleeping = 'deep';
+    }
+  }
+
+  /** Jumps the clock to the next clock event, never past `limit`, counting the nap */
+  private sleepUntil(limit: number): void {
+    const { cpu } = this;
+    const next = (cpu as unknown as ClockEvents).nextClockEvent?.cycles ?? Infinity;
+    const to = Math.max(cpu.cycles, Math.min(next, limit));
+    this.slept[this.sleeping!] += to - cpu.cycles;
+    cpu.cycles = to;
   }
 
   /** An interrupt is flagged and enabled while interrupts are off: it wakes the chip without being taken */
   private interruptWaiting(): boolean {
     return !this.cpu.interruptsEnabled && this.cpu.nextInterrupt >= 0;
+  }
+
+  /** One of the interrupts that end a deep sleep is flagged and enabled, interrupts on or off */
+  private deepWakeWaiting(): boolean {
+    const pending = (this.cpu as unknown as PendingInterrupts).pendingInterrupts;
+    return DEEP_WAKE.some((address) => pending[address]);
   }
 
   /** Before the chip reads a port: each floating pin's level, picked up anew once its time is up */
