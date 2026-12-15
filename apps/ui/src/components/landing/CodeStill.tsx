@@ -28,10 +28,13 @@ function Line({ text }: { text: string }) {
 }
 
 // A few lines of Python as the editor shows them: numbered, in the editor's
-// colours. Too narrow a screen scrolls it sideways, as the editor would.
-export function CodeStill({ code }: { code: string }) {
+// colours. Too narrow a screen scrolls it sideways, as the editor would;
+// `clip` cuts it off there instead, for a picture nobody scrolls.
+export function CodeStill({ code, clip = false }: { code: string; clip?: boolean }) {
   return (
-    <pre className="m-0 py-3 overflow-x-auto font-mono text-[10.5px] min-[400px]:text-[11px] sm:text-[12px] leading-[1.6] text-[#abb2bf]">
+    <pre
+      className={`m-0 py-3 ${clip ? 'overflow-hidden' : 'overflow-x-auto'} font-mono text-[10.5px] min-[400px]:text-[11px] sm:text-[12px] leading-[1.6] text-[#abb2bf]`}
+    >
       {code.split('\n').map((line, i) => (
         <div key={i} className="flex">
           <span className="w-7 sm:w-9 pr-2 sm:pr-3 text-right text-[var(--text3)] select-none flex-shrink-0">
