@@ -1,6 +1,6 @@
 import type { BuildError, BuildResult } from '@cyberstars/shared/embeddedBuild';
 import type { Frame } from '@cyberstars/embedded-sim/live';
-import type { Scenario } from '@cyberstars/embedded-sim/scenario';
+import { sendable, type Scenario } from '@cyberstars/embedded-sim/scenario';
 import { ScopeTrace } from '@cyberstars/embedded-sim/scope';
 
 // An embedded lesson's Run as the page holds it (#753): the sketch built on
@@ -12,7 +12,8 @@ export type ToWorker =
   | { type: 'start'; hex: string; scenario: Scenario }
   | { type: 'pause' }
   | { type: 'resume' }
-  | { type: 'press'; down: boolean };
+  | { type: 'press'; down: boolean }
+  | { type: 'send'; text: string };
 
 export type FromWorker = { type: 'frame'; frame: Frame } | { type: 'error'; message: string };
 
@@ -156,6 +157,17 @@ export class LiveRunner {
   /** The student pressed the board's button or let it go: the run going on hears it */
   press(down: boolean): void {
     if (this.state.status === 'running') this.worker?.postMessage({ type: 'press', down });
+  }
+
+  /**
+   * The student typed a line in the serial monitor: base sends it to the run
+   * going on. False, and nothing sent, for a line a scenario couldn't send
+   * either (past 64 characters, or not printable ASCII) or with no run going.
+   */
+  send(text: string): boolean {
+    if (this.state.status !== 'running' || !this.worker || !sendable(text)) return false;
+    this.worker.postMessage({ type: 'send', text });
+    return true;
   }
 
   /** The tab went to the background or came back: a run there waits for it */

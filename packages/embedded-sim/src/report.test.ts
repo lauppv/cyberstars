@@ -75,6 +75,34 @@ describe('the same run everywhere, with every device of #758', () => {
   );
 });
 
+describe('the same run everywhere, with every device of #759', () => {
+  const scenario = parseScenario({
+    seconds: 1.2,
+    seed: 3,
+    devices: ['motors', 'gyro', 'lineSensor', 'battery', 'led'],
+    hills: [{ x: 1, z: 1, r: 3, height: 0.8 }],
+    line: { parts: [{ straight: 0.5 }, { turn: 60, radius: 0.8 }] },
+    messages: [
+      { at: 0.1, text: 'FORWARD 2' },
+      { at: 0.4, text: 'STOP' },
+    ],
+    power: { capacity: 0.004 },
+  });
+
+  it.each(['gyro', 'line-follow', 'orders', 'deep-sleep', 'night-delay'])(
+    '%s gives the same report byte for byte, however it is cut',
+    (name) => {
+      const whole = JSON.stringify(simulate(sketch(name), scenario));
+      const simulation = new Simulation(sketch(name), scenario);
+      const sizes = [997, 16_000, 1, 123_457];
+      for (let i = 0; !simulation.done; i++) {
+        simulation.runUntil(simulation.cycle + sizes[i % sizes.length]);
+      }
+      expect(JSON.stringify(simulation.report())).toBe(whole);
+    },
+  );
+});
+
 describe('a report', () => {
   it('stays under its cap after 30 seconds of the worst', () => {
     const report = simulate(sketch('noisy'), parseScenario({ seconds: 30, devices: ['motors'] }));

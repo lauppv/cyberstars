@@ -671,6 +671,36 @@ describe('auditEmbeddedSpec', () => {
     ]);
   });
 
+  it('holds the line, battery and held heading checks to what they need', () => {
+    const line = {
+      seconds: 5,
+      devices: ['motors', 'lineSensor'],
+      line: { parts: [{ straight: 2 }] },
+    };
+    expect(one({ kind: 'line', within: 0.1, label: 'x' }, line)).toEqual([]);
+    expect(one({ kind: 'line', label: 'x' })).toEqual([
+      "case 0: line: needs the scenario's lineSensor",
+    ]);
+    expect(one({ kind: 'line', within: 0, label: 'x' }, line)).toEqual([
+      'case 0: line: within must be a number above 0',
+    ]);
+    expect(one({ kind: 'line', within: 1, label: 'x' }, line)).toEqual([
+      'case 0: line: within must be below 1 m, the furthest a run tells apart',
+    ]);
+    const power = { seconds: 5, power: { capacity: 0.04 } };
+    expect(one({ kind: 'battery', min: 0.5, label: 'x' }, power)).toEqual([]);
+    expect(one({ kind: 'battery', label: 'x' })).toEqual([
+      "case 0: battery: needs the scenario's power, a battery that runs down",
+    ]);
+    expect(one({ kind: 'battery', min: 2, label: 'x' }, power)).toEqual([
+      'case 0: battery: min must be a share above 0, up to 1',
+    ]);
+    expect(one({ kind: 'heading', degrees: 0, within: 3, from: 1, to: 4, label: 'x' })).toEqual([]);
+    expect(one({ kind: 'heading', degrees: 0, within: 3, from: 4, to: 1, label: 'x' })).toEqual([
+      'case 0: heading: from must come before to',
+    ]);
+  });
+
   it('refuses a scenario that does not read, two cases of one name and no checks', () => {
     expect(
       audit([
@@ -678,7 +708,7 @@ describe('auditEmbeddedSpec', () => {
         { name: 'A', scenario: { seconds: 5 }, checks: [] },
       ]),
     ).toEqual([
-      'case 0: devices[0] must be one of motors, led, button, bumper, distanceSensor, lightSensor, temperatureSensor, battery, wheelCounters',
+      'case 0: devices[0] must be one of motors, led, button, bumper, distanceSensor, lightSensor, temperatureSensor, battery, wheelCounters, gyro, lineSensor',
       'case 1: another case is named "A"',
       'case 1: no checks',
     ]);

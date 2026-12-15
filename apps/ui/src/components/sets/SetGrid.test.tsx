@@ -110,6 +110,44 @@ describe('SetGrid', () => {
     expect(onOpen).not.toHaveBeenCalled();
   });
 
+  it('turns on the left and right arrow keys, round the loop', () => {
+    render(<Grid />);
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    expect(front()).toBe(1);
+    fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    expect(front()).toBe(2);
+    // Alt + an arrow is the browser's Back and Forward
+    fireEvent.keyDown(window, { key: 'ArrowRight', altKey: true });
+    expect(front()).toBe(2);
+  });
+
+  it('leaves the arrow keys to a field being typed in', () => {
+    render(
+      <>
+        <input aria-label="Search" />
+        <Grid />
+      </>,
+    );
+    fireEvent.keyDown(screen.getByRole('textbox', { name: 'Search' }), { key: 'ArrowRight' });
+    expect(front()).toBe(0);
+  });
+
+  it('stays still on the arrow keys under an open drawer or dialog', () => {
+    const { rerender } = render(
+      <>
+        <Grid />
+        <div role="dialog" />
+      </>,
+    );
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    expect(front()).toBe(0);
+
+    rerender(<Grid />);
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    expect(front()).toBe(1);
+  });
+
   it('shows no controls for a single card', () => {
     render(
       <SetGrid>
@@ -184,6 +222,14 @@ describe('SetGrid', () => {
         expect(screen.getByText(`${name}:card`)).toBeInTheDocument(),
       );
       expect(screen.queryByRole('button', { name: 'Next' })).toBeNull();
+    });
+
+    it('keeps the set left in front through the arrow keys', () => {
+      render(<Grid />);
+      toCards();
+      fireEvent.keyDown(window, { key: 'ArrowRight' });
+      fireEvent.click(screen.getByRole('button', { name: 'Show one at a time' }));
+      expect(front()).toBe(0);
     });
 
     it('opens a set from its card', () => {

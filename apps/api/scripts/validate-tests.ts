@@ -48,6 +48,7 @@ import {
   EMBEDDED_LESSON_SECONDS_MAX,
   type EmbeddedTestsSpec,
 } from '@cyberstars/shared/embeddedTests';
+import { WANDER_MAX } from '@cyberstars/embedded-sim/line';
 import { ScenarioError, parseScenario, type Scenario } from '@cyberstars/embedded-sim/scenario';
 import { PIN_COUNT } from '@cyberstars/embedded-sim/wiring';
 import { isValidWebPath, parseWebFiles } from '@cyberstars/shared/webFiles';
@@ -970,9 +971,11 @@ const EMBEDDED_CHECK_KEYS: Record<string, string[]> = {
   distance: ['min', 'max'],
   reach: ['x', 'z', 'within'],
   noCrash: [],
-  heading: ['degrees', 'within'],
+  heading: ['degrees', 'within', 'from', 'to'],
+  line: ['within'],
+  battery: ['min'],
 };
-const EMBEDDED_ROVER_CHECKS = new Set(['distance', 'reach', 'noCrash', 'heading']);
+const EMBEDDED_ROVER_CHECKS = new Set(['distance', 'reach', 'noCrash', 'heading', 'line']);
 const COMPARATORS = new Set(['exact', 'trimmed', 'masked', 'unordered']);
 
 const isNumber = (value: unknown): value is number =>
@@ -1093,6 +1096,24 @@ function auditEmbeddedCheck(check: Record<string, unknown>, scenario: Scenario |
       if (!isNumber(check.degrees)) problems.push('heading: needs degrees');
       if (!isNumber(check.within) || check.within <= 0 || check.within > 180) {
         problems.push('heading: within must be from 0 to 180 degrees');
+      }
+      break;
+    case 'line':
+      positive('within', false);
+      // The run notes no straying further than that, so such a bound never fails
+      if (isNumber(check.within) && check.within >= WANDER_MAX) {
+        problems.push(`line: within must be below ${WANDER_MAX} m, the furthest a run tells apart`);
+      }
+      if (scenario && !scenario.devices.includes('lineSensor')) {
+        problems.push("line: needs the scenario's lineSensor");
+      }
+      break;
+    case 'battery':
+      if (check.min !== undefined && (!isNumber(check.min) || check.min <= 0 || check.min > 1)) {
+        problems.push('battery: min must be a share above 0, up to 1');
+      }
+      if (scenario && !scenario.power) {
+        problems.push("battery: needs the scenario's power, a battery that runs down");
       }
       break;
   }

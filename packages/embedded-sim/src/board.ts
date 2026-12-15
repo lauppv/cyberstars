@@ -42,16 +42,111 @@ const runInstruction = avrInstruction;
 
 /** The opcode of SLEEP */
 const SLEEP = 0x9588;
-/** SMCR, whose bit 0 (SE) lets SLEEP sleep */
+/** SMCR, whose bit 0 (SE) lets SLEEP sleep and bits 1-3 (SM) pick the sleep mode */
 const SMCR = 0x53;
+/** SREG, whose bit 7 (I) lets interrupts in */
+const SREG = 0x5f;
+/** ADCSRA's bits that turn the ADC on (ADEN) and start a conversion (ADSC) */
+const ADEN = 0x80;
+const ADSC = 0x40;
+
+/**
+ * How the chip sleeps, for what it draws meanwhile: `idle`, only the CPU
+ * stopped; `light`, the clock still running for the ADC or timer 2 while the
+ * rest stands still; `deep`, power-down, every clock stopped
+ */
+export type Sleep = 'idle' | 'light' | 'deep';
+
+/**
+ * What wakes the chip from any sleep, by vector address: INT0, INT1, the
+ * three pin changes and the watchdog. Past idle the clock of timers 0 and 1
+ * (millis among them) and of serial stops, so they can't wake it, as on a
+ * real ATmega328P
+ */
+const PINS_AND_WATCHDOG = [0x02, 0x04, 0x06, 0x08, 0x0a, 0x0c];
+/** Timer 2's interrupts, which keeps its clock in some sleeps */
+const TIMER2 = [
+  timer2Config.compAInterrupt,
+  timer2Config.compBInterrupt,
+  timer2Config.ovfInterrupt,
+];
+
+/**
+ * The sleep modes, by SMCR's SM bits: how the chip sleeps in each and which
+ * interrupts end it (null for any). ADC noise reduction also starts a
+ * conversion as the chip falls asleep.
+ */
+const SLEEP_MODES: Record<
+  number,
+  { sleep: Sleep; wakes: readonly number[] | null; converts?: true }
+> = {
+  // Idle
+  0: { sleep: 'idle', wakes: null },
+  // ADC noise reduction
+  1: {
+    sleep: 'light',
+    wakes: [...PINS_AND_WATCHDOG, ...TIMER2, adcConfig.adcInterrupt],
+    converts: true,
+  },
+  // Power-down
+  2: { sleep: 'deep', wakes: PINS_AND_WATCHDOG },
+  // Power-save
+  3: { sleep: 'light', wakes: [...PINS_AND_WATCHDOG, ...TIMER2] },
+  // Standby: power-down with the oscillator kept running, to wake faster
+  6: { sleep: 'light', wakes: PINS_AND_WATCHDOG },
+  // Extended standby: power-save, likewise
+  7: { sleep: 'light', wakes: [...PINS_AND_WATCHDOG, ...TIMER2] },
+};
+/** SM values the chip has no mode for sleep as power-down */
+const POWER_DOWN = SLEEP_MODES[2];
 /** The ATmega328P's SRAM, 2 KB, so the data space ends at RAMEND 0x8FF as on the chip */
 export const SRAM_BYTES = 0x800;
 /** A floating pin holds what it picked up for a random time up to this many cycles (3 ms) */
 const FLOAT_HOLD_MAX = CLOCK_HZ * 0.003;
 
+/** UCSR0A's flags: a byte received (RXC), sent (TXC), room to send (UDRE) */
+const RXC = 0x80;
+const TXC = 0x40;
+const UDRE = 0x20;
+
+/** UCSR0B's receiver enable */
+const RXEN = 0x10;
+
+/**
+ * avr8js drops a byte received but not yet read whenever the sketch writes
+ * UCSR0B with the receiver on, and the flags of UCSR0A whenever it writes
+ * that, though on the chip a byte stays until it is read and UCSR0A's flags
+ * can't be written but TXC, cleared by a 1. The Arduino core writes both with
+ * every byte it prints (turning its sending interrupt on and off), so a byte
+ * from base that came while the sketch printed was never read. This keeps them.
+ */
+function keepUsartFlags(cpu: CPU, usart: AVRUSART): void {
+  const { UCSRA, UCSRB } = usart0Config;
+  const writeA = cpu.writeHooks[UCSRA];
+  cpu.writeHooks[UCSRA] = (value, oldValue, addr, mask) => {
+    writeA(value, oldValue, addr, mask);
+    cpu.data[UCSRA] |= oldValue & (RXC | UDRE | (value & TXC ? 0 : TXC));
+    return true;
+  };
+  const received = (usart as unknown as { RXC: Parameters<CPU['setInterruptFlag']>[0] }).RXC;
+  const writeB = cpu.writeHooks[UCSRB];
+  cpu.writeHooks[UCSRB] = (value, oldValue, addr, mask) => {
+    const waiting = (cpu.data[UCSRA] & RXC) !== 0;
+    writeB(value, oldValue, addr, mask);
+    // Turning the receiver off does drop it, as on the chip
+    if (waiting && value & RXEN) cpu.setInterruptFlag(received);
+    return true;
+  };
+}
+
 /** The next clock event the CPU has queued; avr8js keeps it private */
 interface ClockEvents {
   nextClockEvent: { cycles: number } | null;
+}
+
+/** The interrupts flagged and enabled, by vector address; private in avr8js too */
+interface PendingInterrupts {
+  pendingInterrupts: (object | null)[];
 }
 
 export class Board {
@@ -68,8 +163,12 @@ export class Board {
    * set its PORT bit (avr8js doesn't model the pull-ups) and low otherwise
    */
   private readonly driven = new Int8Array(PIN_COUNT).fill(-1);
-  /** Between a SLEEP and the interrupt that ends it */
-  private asleep = false;
+  /** Between a SLEEP and the interrupt that ends it, how the chip sleeps; null while awake */
+  sleeping: Sleep | null = null;
+  /** The interrupts that end the sleep it is in, when not any does */
+  private wakes: readonly number[] = PINS_AND_WATCHDOG;
+  /** The cycles the chip spent in each kind of sleep so far, for the battery */
+  readonly slept: Record<Sleep, number> = { idle: 0, light: 0, deep: 0 };
   /** Hears each level the chip puts on a pin it drives, with the cycle: a part listening to that wire */
   onOutput: ((pin: number, level: 0 | 1, cycle: number) => void) | null = null;
   /** The cycle each floating pin picks up a new level at */
@@ -97,6 +196,7 @@ export class Board {
     };
     for (const config of [timer0Config, timer1Config, timer2Config]) new AVRTimer(cpu, config);
     this.usart = new AVRUSART(cpu, usart0Config, CLOCK_HZ);
+    keepUsartFlags(cpu, this.usart);
     this.adc = new AVRADC(cpu, adcConfig);
     this.twi = new AVRTWI(cpu, twiConfig, CLOCK_HZ);
     new AVRSPI(cpu, spiConfig, CLOCK_HZ);
@@ -114,6 +214,11 @@ export class Board {
         return cpu.data[address];
       };
     }
+  }
+
+  /** The cycles a character takes on the serial line at the baud rate the sketch set; avr8js keeps it private */
+  get charCycles(): number {
+    return (this.usart as unknown as { cyclesPerChar: number }).cyclesPerChar;
   }
 
   /** The pin's level: what the chip drives on an output, what the world drives on an input */
@@ -174,26 +279,72 @@ export class Board {
    */
   step(limit: number): void {
     const { cpu } = this;
-    if (this.asleep) {
+    if (this.sleeping === 'idle') {
       const before = cpu.pc;
-      const next = (cpu as unknown as ClockEvents).nextClockEvent?.cycles ?? Infinity;
-      cpu.cycles = Math.max(cpu.cycles, Math.min(next, limit));
+      this.sleepUntil(limit);
       cpu.tick();
       // Woken by an interrupt it took, or, with interrupts off, by one waiting
-      if (cpu.pc !== before || this.interruptWaiting()) this.asleep = false;
+      if (cpu.pc !== before || this.interruptWaiting()) this.sleeping = null;
+      return;
+    }
+    if (this.sleeping !== null) {
+      this.sleepUntil(limit);
+      // The clock event runs, but an interrupt that can't wake the chip stays
+      // waiting: with the I bit cleared for the tick, none is taken
+      const sreg = cpu.data[SREG];
+      const before = cpu.pc;
+      cpu.data[SREG] = sreg & 0x7f;
+      cpu.tick();
+      if (cpu.pc !== before) {
+        // The watchdog reset the chip: it starts again awake, its I bit off as after a reset
+        this.sleeping = null;
+        return;
+      }
+      cpu.data[SREG] = sreg;
+      if (this.wakeWaiting()) {
+        this.sleeping = null;
+        // It wakes into the interrupt, before the instruction after SLEEP
+        cpu.tick();
+      }
       return;
     }
     const sleeps = cpu.progMem[cpu.pc] === SLEEP && (cpu.data[SMCR] & 1) !== 0;
     runInstruction(cpu);
     const after = cpu.pc;
     cpu.tick();
-    // An interrupt already waiting wakes it at once, taken or, with interrupts off, not
-    if (sleeps && cpu.pc === after && !this.interruptWaiting()) this.asleep = true;
+    if (!sleeps || cpu.pc !== after) return;
+    const mode = SLEEP_MODES[(cpu.data[SMCR] >> 1) & 7] ?? POWER_DOWN;
+    if (mode.wakes === null) {
+      // An interrupt already waiting wakes it at once, taken or, with interrupts off, not
+      if (!this.interruptWaiting()) this.sleeping = mode.sleep;
+      return;
+    }
+    this.wakes = mode.wakes;
+    const { ADCSRA } = adcConfig;
+    const adc = cpu.data[ADCSRA];
+    // Through its register's hook, as the sketch would start one
+    if (mode.converts && adc & ADEN && !(adc & ADSC)) cpu.writeData(ADCSRA, adc | ADSC);
+    if (!this.wakeWaiting()) this.sleeping = mode.sleep;
+  }
+
+  /** Jumps the clock to the next clock event, never past `limit`, counting the nap */
+  private sleepUntil(limit: number): void {
+    const { cpu } = this;
+    const next = (cpu as unknown as ClockEvents).nextClockEvent?.cycles ?? Infinity;
+    const to = Math.max(cpu.cycles, Math.min(next, limit));
+    this.slept[this.sleeping!] += to - cpu.cycles;
+    cpu.cycles = to;
   }
 
   /** An interrupt is flagged and enabled while interrupts are off: it wakes the chip without being taken */
   private interruptWaiting(): boolean {
     return !this.cpu.interruptsEnabled && this.cpu.nextInterrupt >= 0;
+  }
+
+  /** One of the interrupts that end the sleep it is in is flagged and enabled, interrupts on or off */
+  private wakeWaiting(): boolean {
+    const pending = (this.cpu as unknown as PendingInterrupts).pendingInterrupts;
+    return this.wakes.some((address) => pending[address]);
   }
 
   /** Before the chip reads a port: each floating pin's level, picked up anew once its time is up */

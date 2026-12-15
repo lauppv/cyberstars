@@ -1,6 +1,8 @@
 import fs from 'fs';
 import { dockerConverse, dockerExec, killLeftovers } from '@cyberstars-framework/sandbox/docker';
 import { AppError } from '@cyberstars-framework/server-kit/errors';
+import { percentLeft } from '@cyberstars/embedded-sim/battery';
+import { headingAt } from '@cyberstars/embedded-sim/path';
 import { parseScenario, type Scenario } from '@cyberstars/embedded-sim/scenario';
 import type { Report } from '@cyberstars/embedded-sim/simulation';
 import {
@@ -91,7 +93,17 @@ const WORDS = {
     closest: (metres: string) => `${metres} m away at the closest`,
     noCrash: 'no crash',
     crash: (when: string) => `hit a rock at ${when}`,
+    tipped: (when: string) => `tipped over at ${when}`,
     facing: (degrees: string) => `facing ${degrees}°`,
+    during: (from: string, to: string) => ` from ${from} to ${to}`,
+    lineEnd: 'the line followed to its end',
+    straying: (metres: string) => `, straying at most ${metres} m`,
+    saw: (seen: string, length: string) => `saw ${seen} m of ${length} m`,
+    strayed: (metres: string) => `strayed ${metres} m`,
+    lasts: 'the battery lasting the run',
+    keeps: (percent: string) => `the battery keeping at least ${percent}%`,
+    empty: (when: string) => `the battery empty at ${when}`,
+    left: (percent: string) => `${percent}% left`,
     nothing: '(nothing)',
     printed: (target: string, within: string) => `a number within ${within} of ${target}`,
     noNumber: 'no number',
@@ -115,7 +127,17 @@ const WORDS = {
     closest: (metres: string) => `${metres} m cel mai aproape`,
     noCrash: 'nicio lovitură',
     crash: (when: string) => `a lovit o stâncă la ${when}`,
+    tipped: (when: string) => `s-a răsturnat la ${when}`,
     facing: (degrees: string) => `orientat spre ${degrees}°`,
+    during: (from: string, to: string) => ` de la ${from} până la ${to}`,
+    lineEnd: 'linia urmată până la capăt',
+    straying: (metres: string) => `, abătându-se cel mult ${metres} m`,
+    saw: (seen: string, length: string) => `a văzut ${seen} m din ${length} m`,
+    strayed: (metres: string) => `s-a abătut ${metres} m`,
+    lasts: 'bateria ținând toată cursa',
+    keeps: (percent: string) => `bateria păstrând cel puțin ${percent}%`,
+    empty: (when: string) => `bateria goală la ${when}`,
+    left: (percent: string) => `${percent}% rămas`,
     nothing: '(nimic)',
     printed: (target: string, within: string) => `un număr la cel mult ${within} de ${target}`,
     noNumber: 'niciun număr',
@@ -174,10 +196,25 @@ export function missOf(check: EmbeddedCheck, report: Report, lang: Lang): Miss |
   const w = WORDS[lang];
   const t = (cycles: number) => time(cycles, report.clockHz, lang);
   if (readsCutPin(check, report)) return 'busy';
+  /**
+   * An empty battery ends the run early, and a check of what the rover does
+   * up to a moment after that (`to` in seconds, or the run's planned end)
+   * has nothing to read there: it fails, saying when the battery ran empty.
+   * `neverHigh` and `noCrash` hold for a rover that stopped, and the rest
+   * read what the run got done, so they go on as they are.
+   */
+  const cutShort = (expected: string, to: number | undefined): Miss | null => {
+    const empty = report.battery?.empty ?? null;
+    if (empty === null) return null;
+    if (to !== undefined && Math.round(to * report.clockHz) <= empty) return null;
+    return { expected, found: w.empty(t(empty)) };
+  };
 
   switch (check.kind) {
     case 'level': {
       const at = Math.round(check.at * report.clockHz);
+      const dead = cutShort(w.at(level(check.level), t(at)), check.at);
+      if (dead) return dead;
       // A check at the run's end reads the pin as the run left it: the cycle
       // the run stopped at is past the last one it ran
       const found = levelAt(pinPulses(report, check.pin), Math.min(at, report.cycles - 1));
@@ -194,6 +231,8 @@ export function missOf(check: EmbeddedCheck, report: Report, lang: Lang): Miss |
         check.high === undefined
           ? w.every(t(period))
           : `${w.every(t(period))}, ${w.highFor(t(Math.round(check.high * report.clockHz)))}`;
+      const dead = cutShort(expected, check.to);
+      if (dead) return dead;
       const runs = risesIn(pulses, from, to);
       const rises = runs.reduce((sum, run) => sum + run.count, 0);
       if (rises < 2) return { expected, found: rises === 0 ? w.never : w.once };
@@ -229,6 +268,8 @@ export function missOf(check: EmbeddedCheck, report: Report, lang: Lang): Miss |
 
     case 'duty': {
       const [from, to] = span(check, report);
+      const dead = cutShort(w.share(number(check.duty * 100, lang, 0)), check.to);
+      if (dead) return dead;
       if (to <= from) return null;
       const share = highTime(pinPulses(report, check.pin), from, to) / (to - from);
       if (Math.abs(share - check.duty) <= (check.within ?? DUTY_WITHIN)) return null;
@@ -305,20 +346,68 @@ export function missOf(check: EmbeddedCheck, report: Report, lang: Lang): Miss |
     }
 
     case 'noCrash': {
-      const { crash } = report.rover;
-      if (!crash) return null;
-      return { expected: w.noCrash, found: w.crash(t(crash.at)) };
+      const { crash, tipped } = report.rover;
+      if (crash) return { expected: w.noCrash, found: w.crash(t(crash.at)) };
+      if (tipped) return { expected: w.noCrash, found: w.tipped(t(tipped.at)) };
+      return null;
     }
 
     case 'heading': {
-      const last = report.rover.path[report.rover.path.length - 1];
-      const heading = last?.heading ?? 0;
-      const off = Math.abs(((((heading - check.degrees) % 360) + 540) % 360) - 180);
-      if (off <= check.within) return null;
+      const { path } = report.rover;
+      const off = (heading: number) =>
+        Math.abs(((((heading - check.degrees) % 360) + 540) % 360) - 180);
+      const facing = (heading: number) => w.facing(number(((heading % 360) + 360) % 360, lang, 0));
+      const expected = `${w.facing(number(check.degrees, lang, 0))} (±${number(check.within, lang, 0)}°)`;
+      if (check.from === undefined && check.to === undefined) {
+        const heading = path[path.length - 1]?.heading ?? 0;
+        if (off(heading) <= check.within) return null;
+        return { expected, found: facing(heading) };
+      }
+      // Held: the heading it had at `from`, at every point of its path up to
+      // `to`, and at `to`. The path has a point every 100 ms, so the two ends
+      // are read between points, not from the last point before them
+      const [from, to] = span(check, report);
+      const held = [
+        { at: from, heading: headingAt(path, from) },
+        ...path.filter((point) => point.at > from && point.at < to),
+        { at: to, heading: headingAt(path, to) },
+      ];
+      const during = w.during(t(from), t(to));
+      const dead = cutShort(expected + during, check.to);
+      if (dead) return dead;
+      const worst = held.find((point) => off(point.heading) > check.within);
+      if (!worst) return null;
       return {
-        expected: `${w.facing(number(check.degrees, lang, 0))} (±${number(check.within, lang, 0)}°)`,
-        found: w.facing(number(((heading % 360) + 360) % 360, lang, 0)),
+        expected: expected + during,
+        found: w.at(facing(worst.heading), t(worst.at)),
       };
+    }
+
+    case 'line': {
+      const line = report.line;
+      const expected =
+        w.lineEnd + (check.within === undefined ? '' : w.straying(number(check.within, lang)));
+      if (!line) return { expected, found: w.nothing };
+      if (line.end === null) {
+        return { expected, found: w.saw(number(line.reached, lang), number(line.length, lang)) };
+      }
+      if (check.within !== undefined && line.wander > check.within) {
+        return { expected, found: w.strayed(number(line.wander, lang)) };
+      }
+      return null;
+    }
+
+    case 'battery': {
+      const battery = report.battery;
+      const expected =
+        check.min === undefined ? w.lasts : w.keeps(number(check.min * 100, lang, 1));
+      if (!battery) return { expected, found: w.nothing };
+      if (battery.empty !== null) return { expected, found: w.empty(t(battery.empty)) };
+      if (check.min !== undefined && battery.charge < check.min) {
+        // The page's own number, rounded down, so it reads under the bound it missed
+        return { expected, found: w.left(String(percentLeft(battery.charge))) };
+      }
+      return null;
     }
   }
 }

@@ -4,6 +4,7 @@
 
 import { seededRandom } from './random.js';
 import type { Rock, Scenario } from './scenario.js';
+import type { Ground } from './terrain.js';
 
 /** Metres a second at full speed (duty 100%) */
 export const MAX_SPEED = 0.9;
@@ -29,6 +30,20 @@ export const BUMP_SPEED = 0.3;
  * short by, part, and touch again every step
  */
 const BUMP_RELEASE = 0.01;
+/**
+ * How much a slope slows the rover: going up a slope that rises this share of
+ * a metre each metre, it loses that times this share of its speed (a 15° slope,
+ * 0.27, takes 40% off), and going down it gains as much, up to half again
+ */
+export const UPHILL_DRAG = 1.5;
+/**
+ * How fast a slope across its way turns the rover downhill: radians for each
+ * metre it drives on a slope rising one metre a metre beside it, so on 15°
+ * at half speed it turns about 9° a second
+ */
+export const SIDE_DRIFT = 1.2;
+/** The tilt, either way, past which the rover tips over, in degrees */
+export const TIP_DEGREES = 30;
 /** Random rocks keep this far from the start, so the rover never starts in one */
 const START_CLEAR = 2.6;
 /** And this much ground between two rocks, so there is always a way between them */
@@ -68,16 +83,31 @@ export class Rover {
   crashedInto: number | null = null;
   /** The rock its bumper is pressed against, by its place in `rocks`; it can't go on, only back or away */
   touching: number | null = null;
+  /** It tipped over on a slope; it stops there, as after a crash */
+  tipped = false;
+  /** In radians: its nose up from level, and its right side down from level */
+  pitch = 0;
+  roll = 0;
+  /** How fast its heading grew in the last step, in radians a second: turning right */
+  turnRate = 0;
 
   constructor(
     start: Scenario['start'],
     readonly rocks: Rock[],
     /** It has a bumper at its front, so a slow touch there is no crash */
     readonly bumper = false,
+    /** The ground's hills, or none for flat ground */
+    readonly ground: Ground | null = null,
   ) {
     this.x = start.x;
     this.z = start.z;
     this.heading = (start.heading * Math.PI) / 180;
+    this.tilt();
+  }
+
+  /** It moves no more: it crashed or tipped over */
+  get stopped(): boolean {
+    return this.crashedInto !== null || this.tipped;
   }
 
   /**
@@ -85,13 +115,32 @@ export class Rover {
    * target speed (a fraction of full speed, -1 to 1). Answers what it ran
    * into in this step: a crash, the bumper's first touch of a rock, or nothing.
    */
-  step(dt: number, targetLeft: number, targetRight: number): 'crash' | 'bump' | null {
-    if (this.crashedInto !== null) return null;
+  step(dt: number, targetLeft: number, targetRight: number): 'crash' | 'bump' | 'tip' | null {
+    this.turnRate = 0;
+    if (this.stopped) return null;
+    // Standing where it leans past the limit, it goes over, moving or not
+    const limit = (TIP_DEGREES * Math.PI) / 180;
+    if (Math.abs(this.pitch) > limit || Math.abs(this.roll) > limit) {
+      this.tipped = true;
+      this.left = this.right = 0;
+      return 'tip';
+    }
     const pull = 1 - Math.exp(-dt / MOTOR_LAG);
     this.left += (targetLeft * MAX_SPEED - this.left) * pull;
     this.right += (targetRight * MAX_SPEED - this.right) * pull;
-    const speed = (this.left + this.right) / 2;
-    const heading = this.heading + ((this.right - this.left) / TRACK) * dt;
+    // Up a slope the wheels turn as fast but the rover goes slower, and across
+    // one its nose swings downhill. Standing, its motors hold it where it is.
+    const along = Math.tan(this.pitch);
+    const across = -Math.tan(this.roll);
+    const grip = Math.max(
+      0,
+      Math.min(1.5, 1 - UPHILL_DRAG * Math.sign(this.left + this.right) * along),
+    );
+    const speed = ((this.left + this.right) / 2) * grip;
+    const heading =
+      this.heading +
+      ((this.right - this.left) / TRACK) * grip * dt -
+      SIDE_DRIFT * across * Math.abs(speed) * dt;
     const x = this.x + Math.sin(heading) * speed * dt;
     const z = this.z + Math.cos(heading) * speed * dt;
     // Pressed against a rock, it moves only away from it, and the bumper
@@ -121,8 +170,21 @@ export class Rover {
     this.distance += Math.abs(speed * dt);
     this.x = x;
     this.z = z;
+    this.turnRate = (heading - this.heading) / dt;
     this.heading = heading;
+    this.tilt();
     return null;
+  }
+
+  /** Its pitch and roll from the ground where it stands, facing its heading */
+  private tilt(): void {
+    if (!this.ground) return;
+    const slope = this.ground.slope(this.x, this.z);
+    const sin = Math.sin(this.heading);
+    const cos = Math.cos(this.heading);
+    // The rise ahead of it, and to its right (the body's across, as bodyFrame)
+    this.pitch = Math.atan(slope.x * sin + slope.z * cos);
+    this.roll = -Math.atan(slope.x * cos - slope.z * sin);
   }
 
   /** The first rock the body would touch standing there, and whether it touches the front, or null */

@@ -9,16 +9,21 @@ describe('parseScenario', () => {
       seed: 1,
       start: { x: 0, z: 0, heading: 0 },
       rocks: [],
+      hills: [],
+      line: null,
       randomRocks: null,
       devices: [],
       events: [],
       presses: [],
+      messages: [],
       bounce: true,
       beam: 'wide',
       light: [{ at: 0, value: 60 }],
       temperature: [{ at: 0, value: -20 }],
       battery: [{ at: 0, value: 8.2 }],
+      power: null,
       wheelPulses: 20,
+      gyro: { drift: 0.3, noise: 0.2 },
       scope: null,
     });
   });
@@ -29,12 +34,22 @@ describe('parseScenario', () => {
       seed: 7,
       start: { x: 1, z: -2, heading: 90 },
       rocks: [{ x: 0, z: 4, r: 0.8 }],
+      hills: [{ x: 10, z: 5, r: 8, height: -2 }],
+      line: {
+        from: { x: 0, z: 1, heading: 90 },
+        width: 0.05,
+        parts: [{ straight: 3 }, { turn: -45, radius: 2 }],
+      },
       randomRocks: { count: 50, within: 40 },
       devices: ['motors', 'led', 'button', 'lightSensor'],
       events: [{ at: 2, pin: 11, level: 0 }],
       presses: [
         { at: 1, for: 0.5 },
         { at: 2, for: 0.2 },
+      ],
+      messages: [
+        { at: 3, text: 'FORWARD 2' },
+        { at: 3, text: 'STOP' },
       ],
       bounce: false,
       beam: 'narrow' as const,
@@ -47,7 +62,9 @@ describe('parseScenario', () => {
         { at: 0, value: 8.4 },
         { at: 30, value: 6.4 },
       ],
+      power: null,
       wheelPulses: 12,
+      gyro: { drift: -1, noise: 0 },
       scope: {
         pins: [9, 10],
         trigger: { pin: 9, edge: 'fall' as const },
@@ -56,6 +73,32 @@ describe('parseScenario', () => {
       },
     };
     expect(parseScenario(scenario)).toEqual(scenario);
+  });
+
+  it('reads again a scenario it has read, as the page reads a lesson’s published world', () => {
+    const read = parseScenario({ seconds: 5, devices: ['motors'] });
+    expect(parseScenario(JSON.parse(JSON.stringify(read)))).toEqual(read);
+    // A battery that runs down has no curve to clash with its power
+    const night = parseScenario({ seconds: 5, devices: ['battery'], power: { capacity: 0.04 } });
+    expect(night.battery).toBeNull();
+    expect(parseScenario(JSON.parse(JSON.stringify(night)))).toEqual(night);
+  });
+
+  it('starts a line where the rover starts, 10 cm wide, unless it says', () => {
+    expect(
+      parseScenario({
+        seconds: 5,
+        start: { x: 2, z: 3, heading: 45 },
+        line: { parts: [{ straight: 1 }] },
+      }).line,
+    ).toEqual({ from: { x: 2, z: 3, heading: 45 }, width: 0.1, parts: [{ straight: 1 }] });
+  });
+
+  it('starts a battery that runs down full, unless it says', () => {
+    expect(parseScenario({ seconds: 5, power: { capacity: 0.04 } }).power).toEqual({
+      capacity: 0.04,
+      charge: 1,
+    });
   });
 
   it('fills what a scope leaves out: no trigger, no reading, a trigger on rises', () => {
@@ -92,6 +135,20 @@ describe('parseScenario', () => {
       'rocks[0] is on the rover',
     ],
     [{ seconds: 5, randomRocks: { count: 0, within: 10 } }, 'randomRocks.count'],
+    [{ seconds: 5, hills: [{ x: 0, z: 0, r: 0.5, height: 1 }] }, 'hills[0].r must be a number'],
+    [{ seconds: 5, devices: ['lineSensor'] }, 'the lineSensor needs a line to look at'],
+    [{ seconds: 5, line: { parts: [] } }, 'line.parts has no part'],
+    [{ seconds: 5, line: { parts: [{ turn: 0, radius: 1 }] } }, 'line.parts[0].turn must not be 0'],
+    [{ seconds: 5, line: { parts: [{ turn: 90 }] } }, 'line.parts[0].radius must be a number'],
+    [
+      { seconds: 5, line: { parts: [{ straight: 1, turn: 9 }] } },
+      'line.parts[0] has an unknown field "turn"',
+    ],
+    [
+      { seconds: 5, line: { parts: [{ straight: 600 }, { straight: 600 }] } },
+      'line is longer than 1000 m',
+    ],
+    [{ seconds: 5, hills: [{ x: 0, z: 0, r: 5 }] }, 'hills[0].height must be a number'],
     [{ seconds: 5, devices: ['laser'] }, 'devices[0] must be one of motors, led, button'],
     [{ seconds: 5, devices: ['led', 'led'] }, 'devices names one twice'],
     [{ seconds: 5, devices: [...DEVICES, 'led'] }, `devices holds more than ${DEVICES.length}`],
@@ -119,6 +176,20 @@ describe('parseScenario', () => {
       },
       'presses[1] starts before the one before it ends',
     ],
+    [{ seconds: 5, messages: [{ at: 1 }] }, 'messages[0].text must be up to 64 printable ASCII'],
+    [{ seconds: 5, messages: [{ at: 1, text: 'GO\n' }] }, 'messages[0].text'],
+    [{ seconds: 5, messages: [{ at: 1, text: 'x'.repeat(65) }] }, 'messages[0].text'],
+    [{ seconds: 5, messages: [{ at: 6, text: 'GO' }] }, 'messages[0].at'],
+    [
+      {
+        seconds: 5,
+        messages: [
+          { at: 2, text: 'GO' },
+          { at: 1, text: 'STOP' },
+        ],
+      },
+      'messages[1] comes before the one before it',
+    ],
     [{ seconds: 5, bounce: 'no' }, 'bounce must be true or false'],
     [{ seconds: 5, beam: 'laser' }, 'beam must be "wide" or "narrow"'],
     [{ seconds: 5, light: 120 }, 'light must be a number from 0 to 100'],
@@ -133,6 +204,17 @@ describe('parseScenario', () => {
         ],
       },
       'light[1] comes before the point before it',
+    ],
+    [{ seconds: 5, gyro: { drift: 20 } }, 'gyro.drift must be a number from -10 to 10'],
+    [{ seconds: 5, gyro: { bias: 1 } }, 'gyro has an unknown field "bias"'],
+    [{ seconds: 5, power: { charge: 1 } }, 'power.capacity must be a number'],
+    [
+      { seconds: 5, power: { capacity: 1, charge: 0 } },
+      'power.charge must be a number from 0.01 to 1',
+    ],
+    [
+      { seconds: 5, battery: 8, power: { capacity: 1 } },
+      'battery and power both say the voltage: give one',
     ],
     [{ seconds: 5, wheelPulses: 0 }, 'wheelPulses must be a number from 1 to 60'],
     [{ seconds: 5, scope: { pins: [], span: 1 } }, 'scope.pins names no pin'],
