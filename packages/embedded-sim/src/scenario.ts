@@ -50,6 +50,10 @@ export const MAX_EVENTS = 200;
 export const MAX_PRESSES = 100;
 /** The most points a sensor's curve may hold */
 export const MAX_POINTS = 50;
+/** The most messages base may send in a scenario */
+export const MAX_MESSAGES = 50;
+/** The most characters in one message from base, the newline after it not counted */
+export const MESSAGE_MAX_CHARS = 64;
 
 /**
  * What an analog sensor measures, and the range a scenario may set it in:
@@ -102,6 +106,21 @@ export interface ScenarioEvent {
   level: 0 | 1;
 }
 
+/**
+ * A line base sends the rover over serial at `at` seconds, as the serial
+ * monitor sends what is typed in it: its characters and a newline, one by one
+ * at the baud rate the sketch set
+ */
+export interface Message {
+  at: number;
+  text: string;
+}
+
+/** Whether `text` can be sent from base: printable ASCII, at most MESSAGE_MAX_CHARS */
+export function sendable(text: string): boolean {
+  return text.length <= MESSAGE_MAX_CHARS && /^[\x20-\x7e]*$/.test(text);
+}
+
 /** The button held down at `at` seconds for `for` seconds */
 export interface Press {
   at: number;
@@ -121,6 +140,7 @@ export interface Scenario {
   devices: Device[];
   events: ScenarioEvent[];
   presses: Press[];
+  messages: Message[];
   /** A press and a release bounce before they settle; off for the lessons before debouncing */
   bounce: boolean;
   /** The distance sensor's beam: as wide as the rover up close, or the narrow cone of a real one */
@@ -186,6 +206,7 @@ export function parseScenario(input: unknown): Scenario {
       'devices',
       'events',
       'presses',
+      'messages',
       'bounce',
       'beam',
       'light',
@@ -280,6 +301,21 @@ export function parseScenario(input: unknown): Scenario {
     throw new ScenarioError('presses needs the button in devices');
   }
 
+  let lastMessage = 0;
+  const messages = list(obj.messages ?? [], 'messages', MAX_MESSAGES).map((value, i) => {
+    const message = fields(value, `messages[${i}]`);
+    onlyKeys(message, ['at', 'text'], `messages[${i}]`);
+    const at = number(message.at, `messages[${i}].at`, 0, seconds);
+    if (at < lastMessage) throw new ScenarioError(`messages[${i}] comes before the one before it`);
+    lastMessage = at;
+    if (typeof message.text !== 'string' || !sendable(message.text)) {
+      throw new ScenarioError(
+        `messages[${i}].text must be up to ${MESSAGE_MAX_CHARS} printable ASCII characters`,
+      );
+    }
+    return { at, text: message.text };
+  });
+
   const bounce = obj.bounce === undefined ? true : boolean(obj.bounce, 'bounce');
   if (obj.beam !== undefined && obj.beam !== 'wide' && obj.beam !== 'narrow') {
     throw new ScenarioError('beam must be "wide" or "narrow"');
@@ -301,6 +337,7 @@ export function parseScenario(input: unknown): Scenario {
     devices,
     events,
     presses,
+    messages,
     bounce,
     beam,
     light,

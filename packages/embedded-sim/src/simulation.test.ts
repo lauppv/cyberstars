@@ -211,6 +211,29 @@ describe('Simulation', () => {
     expect(led.map((e) => Math.round(seconds(e.at) * 100) / 100)).toEqual([0.5, 1, 1.5, 2]);
   });
 
+  it('takes lines from base at the baud rate, and loses those sent before serial is on', () => {
+    const report = simulate(
+      sketch('orders'),
+      parseScenario({
+        seconds: 1,
+        messages: [
+          { at: 0, text: 'LOST' },
+          { at: 0.2, text: 'FORWARD 2' },
+          { at: 0.5, text: 'STOP' },
+        ],
+      }),
+    );
+    expect(report.serial).toBe('got FORWARD 2\r\ngot STOP\r\n');
+  });
+
+  it('takes a line sent while it runs, as the serial monitor sends one', () => {
+    const simulation = new Simulation(sketch('orders'), parseScenario({ seconds: 1 }));
+    simulation.runFor(0.1);
+    simulation.send('LEFT');
+    simulation.runUntil(simulation.end);
+    expect(simulation.report().serial).toBe('got LEFT\r\n');
+  });
+
   it('sleeps in power-down through the timer, until the watchdog wakes it', () => {
     const simulation = new Simulation(sketch('deep-sleep'), parseScenario({ seconds: 4.5 }));
     simulation.runUntil(simulation.end);

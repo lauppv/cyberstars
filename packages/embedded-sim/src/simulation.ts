@@ -106,6 +106,8 @@ export class Simulation {
   private readonly highs: { left: number[]; right: number[] } = { left: [0], right: [0] };
   private steps = 0;
   private lastPoint = '';
+  /** The bytes base has sent that are still on their way, in order */
+  private readonly incoming: number[] = [];
   /**
    * Hears every character the sketch prints, past the report's cap too: the
    * page's serial monitor shows the newest, where the report keeps the first
@@ -138,6 +140,11 @@ export class Simulation {
         this.serialTail = this.serialTail.slice(-SERIAL_TAIL);
       this.onSerial?.(char);
     };
+    usart.onRxComplete = () => this.receive();
+    for (const message of scenario.messages) {
+      const at = Math.round(message.at * CLOCK_HZ);
+      cpu.addClockEvent(() => this.send(message.text), at - cpu.cycles);
+    }
     const worldStep = () => {
       this.stepWorld();
       cpu.addClockEvent(worldStep, (this.steps + 1) * WORLD_STEP - cpu.cycles);
@@ -191,6 +198,23 @@ export class Simulation {
       if (pin === PIN.DISTANCE_TRIG) this.distanceSensor?.trig(level, cycle);
     };
     this.notePoint(0);
+  }
+
+  /**
+   * Base sends a line over serial: its characters and a newline, each taking
+   * a character's time at the baud rate the sketch set, so a sketch that reads
+   * too early finds only part of it. Bytes that come while the sketch hasn't
+   * turned serial on are lost, as on a real board.
+   */
+  send(text: string): void {
+    for (const char of `${text}\n`) this.incoming.push(char.charCodeAt(0));
+    if (!this.board.usart.rxBusy) this.receive();
+  }
+
+  /** The next byte from base starts on the wire, once the one before has arrived */
+  private receive(): void {
+    const { usart } = this.board;
+    while (this.incoming.length && !usart.rxBusy) usart.writeByte(this.incoming.shift()!);
   }
 
   /** The cycle the run has reached */

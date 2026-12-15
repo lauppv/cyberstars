@@ -13,6 +13,7 @@ describe('parseScenario', () => {
       devices: [],
       events: [],
       presses: [],
+      messages: [],
       bounce: true,
       beam: 'wide',
       light: [{ at: 0, value: 60 }],
@@ -35,6 +36,10 @@ describe('parseScenario', () => {
       presses: [
         { at: 1, for: 0.5 },
         { at: 2, for: 0.2 },
+      ],
+      messages: [
+        { at: 3, text: 'FORWARD 2' },
+        { at: 3, text: 'STOP' },
       ],
       bounce: false,
       beam: 'narrow' as const,
@@ -118,6 +123,20 @@ describe('parseScenario', () => {
         ],
       },
       'presses[1] starts before the one before it ends',
+    ],
+    [{ seconds: 5, messages: [{ at: 1 }] }, 'messages[0].text must be up to 64 printable ASCII'],
+    [{ seconds: 5, messages: [{ at: 1, text: 'GO\n' }] }, 'messages[0].text'],
+    [{ seconds: 5, messages: [{ at: 1, text: 'x'.repeat(65) }] }, 'messages[0].text'],
+    [{ seconds: 5, messages: [{ at: 6, text: 'GO' }] }, 'messages[0].at'],
+    [
+      {
+        seconds: 5,
+        messages: [
+          { at: 2, text: 'GO' },
+          { at: 1, text: 'STOP' },
+        ],
+      },
+      'messages[1] comes before the one before it',
     ],
     [{ seconds: 5, bounce: 'no' }, 'bounce must be true or false'],
     [{ seconds: 5, beam: 'laser' }, 'beam must be "wide" or "narrow"'],
