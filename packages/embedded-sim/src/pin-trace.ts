@@ -56,12 +56,16 @@ export class PinTrace {
 
   constructor(private readonly budget: EntryBudget) {}
 
+  /** Hears every change of level, past the budget too: the page's scope keeps its own */
+  onChange: ((level: 0 | 1, cycle: number) => void) | null = null;
+
   /** The pin changed to `level` at `cycle`; the same level again is ignored */
   set(level: 0 | 1, cycle: number): void {
     if (level === this.level) return;
     if (this.level === 1) this.highBefore += cycle - this.lastChange;
     this.level = level;
     this.lastChange = cycle;
+    this.onChange?.(level, cycle);
     if (this.full) return;
     if (this.open && this.extend(this.open, level, cycle)) return;
     this.open = null;

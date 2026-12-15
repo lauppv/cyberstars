@@ -24,6 +24,7 @@ function frame(change: Partial<Frame> = {}): Frame {
     pressed: false,
     ping: null,
     serial: '',
+    scope: null,
     rover: {
       x: 0,
       z: 0,
@@ -247,6 +248,48 @@ describe('LiveRunner', () => {
     workers[0].onmessage?.({ data: { type: 'error', message: 'Bad hex' } } as MessageEvent);
     expect(runner.getState()).toMatchObject({ status: 'error', message: 'Bad hex' });
     expect(workers[0].terminated).toBe(true);
+  });
+});
+
+describe('LiveRunner scope', () => {
+  const scoped = parseScenario({
+    seconds: 5,
+    devices: ['led'],
+    scope: { pins: [13], span: 1 },
+  });
+
+  it('keeps the scope pins’ edges the frames bring, and starts them over on a restart', async () => {
+    const { runner, workers } = setup();
+    await runner.run('x', scoped);
+    workers[0].send(
+      frame({ scope: { cycle: 1000, pins: [{ pin: 13, edges: [100, 1, 400, 0] }] } }),
+    );
+    workers[0].send(frame({ scope: { cycle: 2000, pins: [{ pin: 13, edges: [1500, 1] }] } }));
+    expect(runner.getState().scopeCycle).toBe(2000);
+    expect(runner.scopeTraces().get(13)!.edges()).toEqual([100, 1, 400, 0, 1500, 1]);
+
+    workers[0].send(
+      frame({
+        scope: {
+          cycle: 9000,
+          pins: [{ pin: 13, edges: [8000, 0, 8500, 1], restart: { cycle: 7000, level: 1 } }],
+        },
+      }),
+    );
+    const trace = runner.scopeTraces().get(13)!;
+    expect(trace.first).toEqual({ cycle: 7000, level: 1 });
+    expect(trace.edges()).toEqual([8000, 0, 8500, 1]);
+  });
+
+  it('forgets the edges on a new Run and for another lesson', async () => {
+    const { runner, workers } = setup();
+    await runner.run('x', scoped);
+    workers[0].send(frame({ scope: { cycle: 1000, pins: [{ pin: 13, edges: [100, 1] }] } }));
+    await runner.run('x', scoped);
+    expect(runner.scopeTraces().get(13)!.edges()).toEqual([]);
+    expect(runner.getState().scopeCycle).toBe(0);
+    runner.clear();
+    expect(runner.scopeTraces().size).toBe(0);
   });
 });
 

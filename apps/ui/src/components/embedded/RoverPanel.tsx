@@ -3,12 +3,14 @@ import type { Scenario } from '@cyberstars/embedded-sim/scenario';
 import type { LiveRunner, LiveState } from './liveRun';
 import { LiveBoard } from './LiveBoard';
 import { RoverView } from './RoverView';
+import { ScopePanel } from './ScopePanel';
 import { tenths } from './tenths';
 import { useLive } from './useLiveRun';
 
 // The Rover side of an embedded lesson (#753): where the run stands, the
 // board as the sketch drives it and, once the lesson's world wires the
-// motors, the rover in 3D (#754), or the map from above where 3D can't start.
+// motors, the rover in 3D (#754), or the map from above where 3D can't start;
+// under the board, the scope when the world names one (#755).
 // A lesson with only an LED shows only the board, so nothing distracts from it.
 
 /** Below this share of real time a frame shows as slow motion */
@@ -53,6 +55,10 @@ export function RoverPanel({ runner, scenario }: { runner: LiveRunner; scenario:
         frame={frame}
         onPress={running ? (down) => runner.press(down) : undefined}
       />
+      {scenario.scope && (
+        // Another lesson's scope starts on its own width, not the one picked here
+        <ScopePanel key={JSON.stringify(scenario.scope)} runner={runner} setup={scenario.scope} />
+      )}
       {scenario.devices.includes('motors') && <RoverView runner={runner} scenario={scenario} />}
     </div>
   );

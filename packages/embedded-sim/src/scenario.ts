@@ -3,6 +3,14 @@
 // lesson's public scenario and the judge's hidden ones have this one shape.
 
 import { HALF_LENGTH, HALF_WIDTH } from './rover.js';
+import {
+  READING_KINDS,
+  SCOPE_CHANNELS_MAX,
+  SCOPE_READINGS_MAX,
+  SCOPE_SPANS,
+  type ReadingKind,
+  type ScopeSetup,
+} from './scope.js';
 import { PIN, PIN_COUNT, WIRES, pinName } from './wiring.js';
 
 /** The devices a scenario can wire; the gyroscope, the line sensor and the rest come with #759 */
@@ -122,6 +130,8 @@ export interface Scenario {
   battery: Curve;
   /** The wheel counters' pulses for one turn of a wheel */
   wheelPulses: number;
+  /** The scope beside the board on the lesson's page, or none; the judge doesn't read it */
+  scope: ScopeSetup | null;
 }
 
 export class ScenarioError extends Error {}
@@ -182,6 +192,7 @@ export function parseScenario(input: unknown): Scenario {
       'temperature',
       'battery',
       'wheelPulses',
+      'scope',
     ],
     'The scenario',
   );
@@ -279,6 +290,7 @@ export function parseScenario(input: unknown): Scenario {
   const battery = curve(obj.battery, 'battery', seconds);
   const wheelPulses =
     obj.wheelPulses === undefined ? 20 : integer(obj.wheelPulses, 'wheelPulses', 1, 60);
+  const scope = obj.scope === undefined || obj.scope === null ? null : scopeSetup(obj.scope);
 
   return {
     seconds,
@@ -295,7 +307,68 @@ export function parseScenario(input: unknown): Scenario {
     temperature,
     battery,
     wheelPulses,
+    scope,
   };
+}
+
+/**
+ * Pins whose signal the run doesn't keep edge by edge: the emulator moves
+ * serial and I2C bytes whole, so their wires never change level
+ */
+const NOT_ON_SCOPE: ReadonlySet<number> = new Set([PIN.RX, PIN.TX, PIN.GYRO_SDA, PIN.GYRO_SCL]);
+
+function scopeSetup(value: unknown): ScopeSetup {
+  const obj = fields(value, 'scope');
+  onlyKeys(obj, ['pins', 'trigger', 'span', 'readings'], 'scope');
+  const pins = list(obj.pins, 'scope.pins', SCOPE_CHANNELS_MAX).map((item, i) => {
+    const pin = integer(item, `scope.pins[${i}]`, 0, PIN_COUNT - 1);
+    if (NOT_ON_SCOPE.has(pin)) {
+      throw new ScenarioError(
+        `scope.pins[${i}]: pin ${pinName(pin)} carries serial or I2C, which the scope can't draw`,
+      );
+    }
+    return pin;
+  });
+  if (!pins.length) throw new ScenarioError('scope.pins names no pin');
+  if (new Set(pins).size !== pins.length) throw new ScenarioError('scope.pins names one twice');
+  const onScope = (pin: unknown, where: string) => {
+    const n = integer(pin, where, 0, PIN_COUNT - 1);
+    if (!pins.includes(n)) throw new ScenarioError(`${where} must be one of scope.pins`);
+    return n;
+  };
+
+  let trigger: ScopeSetup['trigger'] = null;
+  if (obj.trigger !== undefined && obj.trigger !== null) {
+    const t = fields(obj.trigger, 'scope.trigger');
+    onlyKeys(t, ['pin', 'edge'], 'scope.trigger');
+    if (t.edge !== undefined && t.edge !== 'rise' && t.edge !== 'fall') {
+      throw new ScenarioError('scope.trigger.edge must be "rise" or "fall"');
+    }
+    trigger = {
+      pin: onScope(t.pin, 'scope.trigger.pin'),
+      edge: (t.edge as 'rise' | 'fall' | undefined) ?? 'rise',
+    };
+  }
+
+  if (!(SCOPE_SPANS as readonly unknown[]).includes(obj.span)) {
+    throw new ScenarioError(`scope.span must be one of ${SCOPE_SPANS.join(', ')} seconds`);
+  }
+  const span = obj.span as number;
+
+  const readings = list(obj.readings ?? [], 'scope.readings', SCOPE_READINGS_MAX).map((item, i) => {
+    const reading = fields(item, `scope.readings[${i}]`);
+    onlyKeys(reading, ['kind', 'pin'], `scope.readings[${i}]`);
+    if (!READING_KINDS.includes(reading.kind as ReadingKind)) {
+      throw new ScenarioError(
+        `scope.readings[${i}].kind must be one of ${READING_KINDS.join(', ')}`,
+      );
+    }
+    return {
+      kind: reading.kind as ReadingKind,
+      pin: onScope(reading.pin, `scope.readings[${i}].pin`),
+    };
+  });
+  return { pins, trigger, span, readings };
 }
 
 function boolean(value: unknown, where: string): boolean {

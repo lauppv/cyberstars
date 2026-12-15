@@ -21,6 +21,7 @@ function frame(pins: Record<number, { level?: 0 | 1; duty?: number }>): Frame {
     pressed: false,
     ping: null,
     serial: '',
+    scope: null,
     rover: {
       x: 0,
       z: 0,

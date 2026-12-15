@@ -19,6 +19,7 @@ describe('parseScenario', () => {
       temperature: [{ at: 0, value: -20 }],
       battery: [{ at: 0, value: 8.2 }],
       wheelPulses: 20,
+      scope: null,
     });
   });
 
@@ -47,8 +48,27 @@ describe('parseScenario', () => {
         { at: 30, value: 6.4 },
       ],
       wheelPulses: 12,
+      scope: {
+        pins: [9, 10],
+        trigger: { pin: 9, edge: 'fall' as const },
+        span: 0.05,
+        readings: [{ kind: 'distance' as const, pin: 10 }],
+      },
     };
     expect(parseScenario(scenario)).toEqual(scenario);
+  });
+
+  it('fills what a scope leaves out: no trigger, no reading, a trigger on rises', () => {
+    expect(parseScenario({ seconds: 5, scope: { pins: [13], span: 1 } }).scope).toEqual({
+      pins: [13],
+      trigger: null,
+      span: 1,
+      readings: [],
+    });
+    expect(
+      parseScenario({ seconds: 5, scope: { pins: [5], span: 0.005, trigger: { pin: 5 } } }).scope
+        ?.trigger,
+    ).toEqual({ pin: 5, edge: 'rise' });
   });
 
   it('takes one number for a sensor that stays the same all run', () => {
@@ -115,6 +135,32 @@ describe('parseScenario', () => {
       'light[1] comes before the point before it',
     ],
     [{ seconds: 5, wheelPulses: 0 }, 'wheelPulses must be a number from 1 to 60'],
+    [{ seconds: 5, scope: { pins: [], span: 1 } }, 'scope.pins names no pin'],
+    [{ seconds: 5, scope: { pins: [4, 5, 6, 7, 13], span: 1 } }, 'scope.pins holds more than 4'],
+    [{ seconds: 5, scope: { pins: [5, 5], span: 1 } }, 'scope.pins names one twice'],
+    [
+      { seconds: 5, scope: { pins: [1], span: 1 } },
+      "pin 1 carries serial or I2C, which the scope can't draw",
+    ],
+    [{ seconds: 5, scope: { pins: [18], span: 1 } }, 'scope.pins[0]: pin A4 carries serial or I2C'],
+    [{ seconds: 5, scope: { pins: [5], span: 0.003 } }, 'scope.span must be one of 0.0001'],
+    [
+      { seconds: 5, scope: { pins: [5], span: 1, trigger: { pin: 6 } } },
+      'scope.trigger.pin must be one of scope.pins',
+    ],
+    [
+      { seconds: 5, scope: { pins: [5], span: 1, trigger: { pin: 5, edge: 'up' } } },
+      'scope.trigger.edge must be "rise" or "fall"',
+    ],
+    [
+      { seconds: 5, scope: { pins: [5], span: 1, readings: [{ kind: 'speed', pin: 5 }] } },
+      'scope.readings[0].kind must be one of duty, period, pulse, distance',
+    ],
+    [
+      { seconds: 5, scope: { pins: [5], span: 1, readings: [{ kind: 'duty', pin: 6 }] } },
+      'scope.readings[0].pin must be one of scope.pins',
+    ],
+    [{ seconds: 5, scope: { pins: [5], span: 1, zoom: 2 } }, 'scope has an unknown field "zoom"'],
   ])('refuses %j', (input, message) => {
     expect(() => parseScenario(input)).toThrow(message);
   });
