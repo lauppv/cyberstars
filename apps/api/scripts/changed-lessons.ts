@@ -80,7 +80,13 @@ export const SECONDS_PER_LESSON: Record<Runtime, number> = {
   java: 40,
   web: 11,
   [TERMINAL]: 3,
-  [EMBEDDED_LANGUAGE]: 20,
+  // Embedded, until a CI run says: a fixture lesson at the cap of 30 simulated
+  // seconds took 36 s locally (15 s its solution, 15 s an accept, a few each
+  // its starter and a reject, which stop at their first failed case). A
+  // lesson that runs half the cap with two variants comes to about 30 s, so
+  // the 112 lessons make 6 shards; a course all at the cap would take ~17
+  // minutes a shard, still inside the job's hour
+  [EMBEDDED_LANGUAGE]: 30,
 };
 export const SHARD_SECONDS = 600;
 
