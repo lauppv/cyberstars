@@ -387,6 +387,32 @@ describe('Simulation', () => {
     expect(simulation.report().serial).toBe('got LEFT\r\n');
   });
 
+  it('goes on with the world after the watchdog resets the chip', () => {
+    // The watchdog set to reset the chip after 16 ms, then power-down, over and
+    // over (the board test's program); r20 counts the starts
+    const program = new Uint16Array(0x4000);
+    program.set([
+      0x9543, 0xe108, 0x9300, 0x0060, 0xe008, 0x9300, 0x0060, 0xe015, 0xbf13, 0x9588, 0xcfff,
+    ]);
+    const simulation = new Simulation(
+      program,
+      parseScenario({
+        seconds: 0.5,
+        events: [{ at: 0.4, pin: 8, level: 1 }],
+        power: { capacity: 0.0001 },
+      }),
+    );
+    simulation.runUntil(simulation.end);
+    const report = simulation.report();
+    expect(simulation.board.cpu.data[20]).toBeGreaterThan(20);
+    // What the world had planned still happens, and the battery still drains:
+    // half a second of deep sleep at 0.01 mA
+    expect(pinEntries(report, 8)).toEqual([{ at: 0.4 * CLOCK_HZ, level: 1 }]);
+    const drawn = simulation.battery!.used * 3600;
+    expect(drawn).toBeGreaterThan(0.5 * 0.01 * 0.98);
+    expect(drawn).toBeLessThan(0.5 * 0.01 * 1.2);
+  });
+
   it('sleeps in power-down through the timer, until the watchdog wakes it', () => {
     const simulation = new Simulation(sketch('deep-sleep'), parseScenario({ seconds: 4.5 }));
     simulation.runUntil(simulation.end);
