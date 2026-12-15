@@ -1,8 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import i18n from 'i18next';
-import { fetchAlmanacSlugs, fetchAlmanacArticle } from '../services/almanacService';
 import { fetchDaily } from '../services/dailyService';
 import { getActivity } from '../services/profileService';
 
@@ -59,9 +58,7 @@ vi.mock('../components/updates/UpdatesCard', () => ({
   UpdatesCard: () => <div>Updates card</div>,
 }));
 vi.mock('../components/notifications/DashboardNotices', () => ({
-  DashboardNotices: ({ held }: { held?: boolean }) => (
-    <div data-testid="notices" data-held={String(!!held)} />
-  ),
+  DashboardNotices: () => <div data-testid="notices" />,
 }));
 vi.mock('../services/dailyService', () => ({
   fetchDaily: vi.fn(() => Promise.resolve(null)),
@@ -74,23 +71,6 @@ vi.mock('@cyberstars/shared/constants', async (importOriginal) => ({
 vi.mock('../services/profileService', () => ({
   getActivity: vi.fn(() => Promise.resolve({ streak: 0, lastActiveAt: null, activity: [] })),
 }));
-vi.mock('../services/almanacService', () => ({
-  fetchAlmanacSlugs: vi.fn(() => Promise.resolve(['a', 'b', 'c', 'd'])),
-  fetchAlmanacArticle: vi.fn((slug: string) =>
-    Promise.resolve({
-      slug,
-      cat: 'oss',
-      tag: 'OSS',
-      title: `Story ${slug}`,
-      excerpt: 'excerpt',
-      fullText: 'body',
-      author: 'x',
-      readTime: '5 min',
-      emoji: '🐧',
-    }),
-  ),
-}));
-
 const { useAuth, wasSignedIn } = await import('../context/AuthContext');
 const mockUseAuth = vi.mocked(useAuth);
 const mockWasSignedIn = vi.mocked(wasSignedIn);
@@ -484,56 +464,16 @@ describe('HomePage', () => {
     expect(screen.getByText('Updates card')).toBeDefined();
   });
 
-  it('shows almanac highlights when logged in', () => {
+  it("opens the admins' announcements and polls on the dashboard", () => {
     mockUseAuth.mockReturnValue(loggedInAuth);
     renderPage();
-    expect(screen.getByText('From the Almanac')).toBeDefined();
-  });
-
-  it('renders almanac highlight cards after fetch', async () => {
-    mockUseAuth.mockReturnValue(loggedInAuth);
-    renderPage();
-    expect(await screen.findAllByText(/^Story /)).toHaveLength(3);
-  });
-
-  it('requests Romanian almanac highlights when the UI language is ro', async () => {
-    mockUseAuth.mockReturnValue(loggedInAuth);
-    await i18n.changeLanguage('ro');
-    renderPage();
-    await screen.findAllByText(/^Story /);
-    expect(vi.mocked(fetchAlmanacArticle)).toHaveBeenCalledWith(expect.any(String), 'ro');
-  });
-
-  it('opens story modal when an almanac highlight is clicked', async () => {
-    mockUseAuth.mockReturnValue(loggedInAuth);
-    renderPage();
-    const cards = await screen.findAllByText(/^Story /);
-    fireEvent.click(cards[0].closest('button')!);
-    expect(await screen.findByText('✕')).toBeInTheDocument();
-  });
-
-  it("opens the admins' announcements and polls on the dashboard, after a story read there", async () => {
-    mockUseAuth.mockReturnValue(loggedInAuth);
-    renderPage();
-    expect(screen.getByTestId('notices')).toHaveAttribute('data-held', 'false');
-    const cards = await screen.findAllByText(/^Story /);
-    fireEvent.click(cards[0].closest('button')!);
-    expect(screen.getByTestId('notices')).toHaveAttribute('data-held', 'true');
-    fireEvent.click(await screen.findByText('✕'));
-    expect(screen.getByTestId('notices')).toHaveAttribute('data-held', 'false');
+    expect(screen.getByTestId('notices')).toBeInTheDocument();
   });
 
   it('opens no announcements on the landing page', () => {
     mockUseAuth.mockReturnValue(loggedOutAuth);
     renderPage();
     expect(screen.queryByTestId('notices')).toBeNull();
-  });
-
-  it('hides the almanac section when highlights fail to load', async () => {
-    mockUseAuth.mockReturnValue(loggedInAuth);
-    vi.mocked(fetchAlmanacSlugs).mockRejectedValueOnce(new Error('boom'));
-    renderPage();
-    await waitFor(() => expect(screen.queryByText('From the Almanac')).not.toBeInTheDocument());
   });
 
   it("counts the day's lessons, algorithms and recaps from the server on the heatmap", async () => {
@@ -634,24 +574,5 @@ describe('HomePage', () => {
     } as never);
     renderPage();
     expect(await screen.findByText('Ghost Lesson')).toBeInTheDocument();
-  });
-
-  it('uses the default tag color for almanac articles with an unknown tag', async () => {
-    mockUseAuth.mockReturnValue(loggedInAuth);
-    vi.mocked(fetchAlmanacArticle).mockImplementation((slug: string) =>
-      Promise.resolve({
-        slug,
-        cat: 'oss',
-        tag: null,
-        title: `Story ${slug}`,
-        excerpt: 'excerpt',
-        fullText: 'body',
-        author: 'x',
-        readTime: '5 min',
-        emoji: '🐧',
-      } as never),
-    );
-    renderPage();
-    expect(await screen.findAllByText(/^Story /)).toHaveLength(3);
   });
 });
