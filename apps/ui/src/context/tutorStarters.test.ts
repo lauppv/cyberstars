@@ -54,13 +54,7 @@ describe('pickStarters', () => {
   });
 
   it('starts a new account on the first lesson of what it picked, with questions about it', () => {
-    const progress = {
-      python: course('python', [
-        { completed: true, completedAt: daysAgo(0), lastAccessedAt: daysAgo(0) },
-        {},
-      ]),
-      linux: course('linux', [{}, {}]),
-    };
+    const progress = { python: course('python', [{}, {}]), linux: course('linux', [{}, {}]) };
     const s = student({ interests: ['linux'], progress });
     expect(keys('/', s)).toEqual([
       'tutor.start.next:linux 1',
@@ -71,42 +65,80 @@ describe('pickStarters', () => {
     expect(keys('/', s)).toEqual(keys('/', s));
   });
 
-  it('puts the unfinished lesson first, then the next one, then a lesson to be quizzed on', () => {
+  it('offers the lesson left unfinished this week, then a quiz on the one finished last and its use', () => {
     const progress = {
       python: course('python', [
-        { completed: true, completedAt: daysAgo(9), lastAccessedAt: daysAgo(9) },
+        { completed: true, completedAt: daysAgo(5), lastAccessedAt: daysAgo(5) },
         { completed: true, completedAt: daysAgo(3), lastAccessedAt: daysAgo(3) },
+        { lastAccessedAt: daysAgo(2) },
         { lastAccessedAt: daysAgo(1) },
         {},
       ]),
     };
     expect(keys('/', student({ interests: ['python'], progress }))).toEqual([
-      'tutor.start.finish:python 3',
-      'tutor.start.next:python 4',
-      'tutor.start.quiz:python 1',
+      'tutor.start.finish:python 4',
+      'tutor.start.quiz:python 2',
+      'tutor.start.use:python 2',
     ]);
   });
 
-  it('keeps the page question first and fills with questions for the level and the picks', () => {
+  it('leaves out the lessons opened more than a week ago, in any course', () => {
+    const progress = {
+      python: course('python', [
+        { completed: true, completedAt: daysAgo(20), lastAccessedAt: daysAgo(20) },
+      ]),
+      java: course('java', [{ lastAccessedAt: daysAgo(8) }]),
+      c: course('c', [{ completed: true, completedAt: daysAgo(2), lastAccessedAt: daysAgo(2) }]),
+    };
+    expect(keys('/', student({ progress }))).toEqual([
+      'tutor.start.quiz:c 1',
+      'tutor.start.use:c 1',
+    ]);
+  });
+
+  it('counts a lesson finished long ago and opened again this week', () => {
+    const progress = {
+      python: course('python', [
+        { completed: true, completedAt: daysAgo(30), lastAccessedAt: daysAgo(1) },
+      ]),
+    };
+    expect(keys('/', student({ progress }))).toEqual([
+      'tutor.start.quiz:python 1',
+      'tutor.start.use:python 1',
+    ]);
+  });
+
+  it('offers where they left off to a student away for more than a week', () => {
+    const progress = {
+      python: course('python', [
+        { completed: true, completedAt: daysAgo(9), lastAccessedAt: daysAgo(9) },
+        { lastAccessedAt: daysAgo(8) },
+      ]),
+    };
+    expect(keys('/', student({ level: 'beginner', interests: ['python'], progress }))).toEqual([
+      'tutor.start.resume',
+    ]);
+  });
+
+  it("puts the page question after the student's own, when there is room", () => {
+    const opened = { c: course('c', [{ lastAccessedAt: daysAgo(0) }, {}]) };
+    const s = student({ level: 'advanced', interests: ['c'], progress: opened });
+    expect(keys('/algorithms', s)).toEqual(['tutor.start.finish:c 1', 'tutor.start.challenge']);
+
+    const done = { completed: true, completedAt: daysAgo(1), lastAccessedAt: daysAgo(1) };
+    const progress = { c: course('c', [done, { lastAccessedAt: daysAgo(0) }]) };
+    expect(keys('/algorithms', { ...s, progress })).toEqual([
+      'tutor.start.finish:c 2',
+      'tutor.start.quiz:c 1',
+      'tutor.start.use:c 1',
+    ]);
+  });
+
+  it('keeps the page question first for a new account and fills for its level and picks', () => {
     const progress = { c: course('c', [{}, {}]) };
     expect(keys('/algorithms', student({ level: 'advanced', interests: ['c'], progress }))).toEqual(
       ['tutor.start.challenge', 'tutor.start.next:c 1', 'tutor.start.pointers'],
     );
-  });
-
-  it('goes by the courses an account from before the question has been in', () => {
-    const progress = {
-      java: course('java', [
-        { completed: true, completedAt: daysAgo(1), lastAccessedAt: daysAgo(1) },
-        {},
-      ]),
-      c: course('c', [{}, {}]),
-    };
-    expect(keys('/', student({ progress }))).toEqual([
-      'tutor.start.next:java 2',
-      'tutor.start.course',
-      'tutor.start.idea',
-    ]);
   });
 
   it('offers the Git question first to a student who picked Git, once its course is open', () => {
