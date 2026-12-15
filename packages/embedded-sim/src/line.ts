@@ -4,7 +4,7 @@
 // nose: over the line it reads high, beside it low, and on the edge in
 // between by how much of the spot the line covers, so a program can follow
 // the edge smoothly. The run also notes how far along the line the sensor
-// got, for the judge.
+// got following it, for the judge.
 
 import { AREF } from './analog.js';
 import type { Board } from './board.js';
@@ -34,6 +34,11 @@ const NOISE = 0.02;
 const STEP = 0.05;
 /** The grid that finds the parts of the line near a place, in metres a cell */
 const CELL = 1;
+/**
+ * The most of the line the sensor may skip and still be following it, in
+ * metres: a corner cut, never a part further along that passes nearby
+ */
+export const LINE_SKIP = 0.5;
 
 /** A point of the line and how far along it it is, in metres */
 interface Point {
@@ -102,9 +107,10 @@ export class LineShape {
 
   /**
    * How far a place is from the line's middle, and how far along the line
-   * its nearest point is; Infinity past a cell's width from any part of it
+   * its nearest point is; Infinity past a cell's width from any part of it.
+   * With `upTo`, of the line's first `upTo` metres only.
    */
-  nearest(x: number, z: number): { distance: number; along: number } {
+  nearest(x: number, z: number, upTo = Infinity): { distance: number; along: number } {
     let best = { distance: Infinity, along: 0 };
     const seen = new Set<number>();
     for (let dx = -1; dx <= 1; dx++) {
@@ -113,6 +119,7 @@ export class LineShape {
           if (seen.has(i)) continue;
           seen.add(i);
           const a = this.points[i];
+          if (a.along > upTo) continue;
           const b = this.points[i + 1];
           const sx = b.x - a.x;
           const sz = b.z - a.z;
@@ -145,9 +152,12 @@ export interface LineProgress {
   length: number;
   /** The cycle the sensor first saw the line, some of it under its spot, or null */
   touched: number | null;
-  /** The furthest along the line the sensor saw it, in metres */
+  /**
+   * The furthest along the line the sensor followed it, in metres: from its
+   * start on, never skipping more than LINE_SKIP of it at once
+   */
   reached: number;
-  /** The cycle it saw the line's end, or null */
+  /** The cycle it came to the line's end following it, or null */
   end: number | null;
   /** The furthest the sensor strayed from the line's middle between its first touch and the end, in metres */
   wander: number;
@@ -188,7 +198,7 @@ export class LineSensor {
   /** After each world step at `cycle`: the reading, and how far along the line the sensor got */
   update(cycle: number): void {
     const { x, z } = this.spot;
-    const { distance, along } = this.shape.nearest(x, z);
+    const { distance } = this.shape.nearest(x, z);
     const { width } = this.shape.line;
     this.volts =
       LINE_VOLTS.ground + (LINE_VOLTS.line - LINE_VOLTS.ground) * coverage(distance, width);
@@ -202,10 +212,14 @@ export class LineSensor {
     if (over && p.touched === null) p.touched = cycle;
     if (p.touched === null || p.end !== null) return;
     p.wander = Math.max(p.wander, Math.min(distance, CELL));
-    if (over) {
-      p.reached = Math.max(p.reached, along);
-      if (along >= this.shape.length - width) p.end = cycle;
-    }
+    if (!over) return;
+    // Only the line up to a little past where it has got counts: where the
+    // line comes back near itself or crosses, the part further along is
+    // under the spot too, and would carry the sensor ahead
+    const followed = this.shape.nearest(x, z, p.reached + LINE_SKIP);
+    if (followed.distance >= width / 2 + SPOT / 2) return;
+    p.reached = Math.max(p.reached, followed.along);
+    if (followed.along >= this.shape.length - width) p.end = cycle;
   }
 
   report(): LineProgress {

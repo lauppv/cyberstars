@@ -1,5 +1,15 @@
 import { describe, it, expect } from 'vitest';
-import { LineShape, SPOT, coverage, linePoints, type Line } from './line.js';
+import type { Board } from './board.js';
+import {
+  LineSensor,
+  LineShape,
+  SENSOR_AHEAD,
+  SPOT,
+  coverage,
+  linePoints,
+  type Line,
+} from './line.js';
+import { Rover } from './rover.js';
 
 const line: Line = {
   from: { x: 0, z: 0, heading: 0 },
@@ -46,5 +56,56 @@ describe('coverage', () => {
     expect(coverage(0.05, 0.1)).toBeCloseTo(0.5, 9);
     // A line narrower than the spot never covers it all
     expect(coverage(0, SPOT / 2)).toBeCloseTo(0.5, 9);
+  });
+});
+
+describe('LineSensor', () => {
+  // A loop back to 5 cm beside its own start: north 2 m, round to the south,
+  // back down and round to the west
+  const loop: Line = {
+    from: { x: 0, z: 0, heading: 0 },
+    width: 0.1,
+    parts: [
+      { straight: 2 },
+      { turn: 180, radius: 0.5 },
+      { straight: 1.5 },
+      { turn: 90, radius: 0.5 },
+      { straight: 0.45 },
+    ],
+  };
+  const sensorOver = (line: Line) => {
+    const rover = new Rover({ x: 0, z: 0, heading: 0 }, []);
+    const board = { adc: { channelValues: [] }, drive() {} } as unknown as Board;
+    const sensor = new LineSensor(board, rover, line, () => 0.5);
+    /** Puts the sensor's spot over a place, at `cycle` */
+    const look = (x: number, z: number, cycle: number) => {
+      rover.x = x;
+      rover.z = z - SENSOR_AHEAD;
+      sensor.update(cycle);
+    };
+    return { sensor, look };
+  };
+
+  it('follows the line from its start to its end', () => {
+    const { sensor, look } = sensorOver(loop);
+    const points = linePoints(loop);
+    points.forEach((point, i) => look(point.x, point.z, i + 1));
+    const progress = sensor.report();
+    // The end counts from a line's width before it
+    expect(progress.reached).toBeCloseTo(progress.length - loop.width, 1);
+    expect(progress.end).toBeGreaterThan(points.length - 5);
+    expect(progress.wander).toBe(0);
+  });
+
+  it('doesn’t take the end passing beside the start for the line followed', () => {
+    const { sensor, look } = sensorOver(loop);
+    // Between the start and the end, nearer the end
+    look(0.03, 0, 1);
+    // It has seen only where it started, ahead of the rover's middle
+    expect(sensor.report()).toMatchObject({ touched: 0, end: null, reached: SENSOR_AHEAD });
+    // Straight up the first part and no further
+    for (let i = 0; i <= 40; i++) look(0, i * 0.05, i + 2);
+    expect(sensor.report().end).toBeNull();
+    expect(sensor.report().reached).toBeCloseTo(2, 1);
   });
 });
