@@ -599,6 +599,23 @@ describe('askTutor', () => {
     expect(ro).not.toContain('ca site-uri web');
   });
 
+  it('answers where a lesson is used with everyday programs, in the general chat only', async () => {
+    tools.lessonStatement.mockReturnValue({ title: 'For loops', statement: 'Loop.' });
+    stream.mockImplementation(() => text('ok'));
+    await collect(askTutor(base));
+    await collect(askTutor({ ...base, message: 'la ce folosește lecția asta?' }));
+    await collect(
+      askTutor({
+        ...base,
+        lesson: { courseKey: 'python', lessonSlug: 'for', code: '', runOutput: '', verdict: null },
+      }),
+    );
+    const [en, ro, lesson] = stream.mock.calls.map((c) => c[0].system as string);
+    expect(en).toContain('where they would use what they learned in a lesson, read it first');
+    expect(ro).toContain('la ce folosește ce a învățat într-o lecție, citește-o întâi');
+    expect(lesson).not.toContain('where they would use what they learned');
+  });
+
   it('reads a lesson in the language the site shows it in, not the one written in', async () => {
     tools.readLesson.mockReturnValue({ title: 'For', statement: 'text' });
     stream
