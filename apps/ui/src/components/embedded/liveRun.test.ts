@@ -21,6 +21,10 @@ function frame(change: Partial<Frame> = {}): Frame {
     outputs: new Array(20).fill(false),
     floating: new Array(20).fill(false),
     analog: {},
+    line: null,
+    gyro: null,
+    battery: null,
+    asleep: null,
     pressed: false,
     ping: null,
     serial: '',
@@ -34,6 +38,10 @@ function frame(change: Partial<Frame> = {}): Frame {
       crashed: false,
       crashedInto: null,
       bumping: false,
+      tipped: false,
+      y: 0,
+      pitch: 0,
+      roll: 0,
     },
     pace: 1,
     done: false,
@@ -126,6 +134,10 @@ describe('LiveRunner', () => {
           crashed: false,
           crashedInto: null,
           bumping: false,
+          tipped: false,
+          y: 0,
+          pitch: 0,
+          roll: 0,
         },
       }),
     );
@@ -189,6 +201,18 @@ describe('LiveRunner', () => {
     expect(runner.getState().status).toBe('paused');
   });
 
+  it('sends the run a line from the serial monitor while it runs, one a scenario could send', async () => {
+    const { runner, workers } = setup();
+    expect(runner.send('GO')).toBe(false);
+    await runner.run('x', scenario);
+    expect(runner.send('FORWARD 2')).toBe(true);
+    expect(runner.send('é')).toBe(false);
+    expect(runner.send('x'.repeat(65))).toBe(false);
+    runner.stop();
+    expect(runner.send('STOP')).toBe(false);
+    expect(workers[0].sent.slice(1)).toEqual([{ type: 'send', text: 'FORWARD 2' }]);
+  });
+
   it('hands the board’s button to the run while it runs, and only then', async () => {
     const { runner, workers } = setup();
     runner.press(true);
@@ -233,6 +257,10 @@ describe('LiveRunner', () => {
             crashed: false,
             crashedInto: null,
             bumping: false,
+            tipped: false,
+            y: 0,
+            pitch: 0,
+            roll: 0,
           },
         }),
       );

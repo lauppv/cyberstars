@@ -44,6 +44,8 @@ export class AnalogSensors {
     private readonly scenario: Scenario,
     private readonly sensors: readonly Sensor[],
     private readonly random: () => number,
+    /** The battery's voltage now, when it runs down and the scenario has no curve for it */
+    private readonly batteryVolts: (() => number) | null = null,
   ) {
     this.update(0);
   }
@@ -51,7 +53,10 @@ export class AnalogSensors {
   /** Sets each sensor's voltage for `seconds` into the run, a world step's worth */
   update(seconds: number): void {
     for (const sensor of this.sensors) {
-      const v = volts(sensor, valueAt(this.scenario[sensor], seconds));
+      // A battery that runs down has no curve: its charge says its voltage
+      const curve = this.scenario[sensor];
+      const value = curve ? valueAt(curve, seconds) : this.batteryVolts!();
+      const v = volts(sensor, value);
       this.volts[sensor] = v;
       const pin = SENSOR_PINS[sensor];
       const noisy = Math.max(0, Math.min(AREF, v + (this.random() * 2 - 1) * NOISE));

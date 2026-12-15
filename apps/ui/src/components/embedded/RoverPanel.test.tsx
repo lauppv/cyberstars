@@ -13,6 +13,10 @@ function frame(change: Partial<Frame> = {}): Frame {
     outputs: new Array(20).fill(false),
     floating: new Array(20).fill(false),
     analog: {},
+    line: null,
+    gyro: null,
+    battery: null,
+    asleep: null,
     pressed: false,
     ping: null,
     serial: '',
@@ -26,6 +30,10 @@ function frame(change: Partial<Frame> = {}): Frame {
       crashed: false,
       crashedInto: null,
       bumping: false,
+      tipped: false,
+      y: 0,
+      pitch: 0,
+      roll: 0,
     },
     pace: 1,
     done: false,
@@ -57,6 +65,45 @@ describe('RoverPanel', () => {
     expect(container.querySelector('[data-rover-map]')).toBeNull();
   });
 
+  it('says the battery’s charge and draw, and when the chip sleeps', async () => {
+    const { runner, send } = setup();
+    const scenario = parseScenario({ seconds: 20, power: { capacity: 0.04 } });
+    const { container } = render(<RoverPanel runner={runner} scenario={scenario} />);
+    await act(() => runner.run('x', scenario));
+    send(
+      frame({
+        asleep: 'deep',
+        battery: { charge: 0.981, drawing: { chip: 0.01, motors: 0, led: 0, sensors: 0 } },
+      }),
+    );
+    // Rounded down, as the judge says it
+    expect(container.querySelector('[data-battery]')).toHaveTextContent('Battery 98% · 0.01 mA');
+    expect(container.querySelector('[data-asleep="deep"]')).toHaveTextContent(
+      'The chip is in deep sleep',
+    );
+    send(frame({ asleep: 'light' }));
+    expect(container.querySelector('[data-asleep="light"]')).toHaveTextContent(
+      'The chip is in light sleep',
+    );
+    send(
+      frame({ battery: { charge: 0.5, drawing: { chip: 15, motors: 400, led: 0, sensors: 3 } } }),
+    );
+    expect(container.querySelector('[data-battery]')).toHaveTextContent('Battery 50% · 418 mA');
+    expect(container.querySelector('[data-asleep]')).toBeNull();
+    // It ends the run when it runs empty, well before the 20 s
+    send(
+      frame({
+        seconds: 9.63,
+        done: true,
+        battery: { charge: 0, drawing: { chip: 15, motors: 400, led: 0, sensors: 3 } },
+      }),
+    );
+    expect(container.querySelector('[data-run-status="done"]')).toHaveTextContent(
+      'The battery ran empty at 9.6 s.',
+    );
+    expect(container.querySelector('[data-battery]')).toHaveTextContent('Battery 0% · 0 mA');
+  });
+
   it('follows the run: its time, slow motion, the rover on the map and a crash', async () => {
     const { runner, send } = setup();
     const scenario = parseScenario({
@@ -83,6 +130,10 @@ describe('RoverPanel', () => {
           crashed: false,
           crashedInto: null,
           bumping: false,
+          tipped: false,
+          y: 0,
+          pitch: 0,
+          roll: 0,
         },
       }),
     );
@@ -107,6 +158,10 @@ describe('RoverPanel', () => {
           crashed: true,
           crashedInto: 0,
           bumping: false,
+          tipped: false,
+          y: 0,
+          pitch: 0,
+          roll: 0,
         },
       }),
     );
@@ -115,6 +170,30 @@ describe('RoverPanel', () => {
 
     act(() => runner.stop());
     expect(screen.getByText('Stopped at 2.0 s')).toBeInTheDocument();
+  });
+
+  it('shows the hills and the line on the map, and a rover that tipped over', async () => {
+    const { runner, send } = setup();
+    const scenario = parseScenario({
+      seconds: 10,
+      devices: ['motors'],
+      hills: [
+        { x: 2, z: 3, r: 4, height: 2 },
+        { x: -3, z: 0, r: 2, height: -1 },
+      ],
+      line: { width: 0.05, parts: [{ straight: 2 }, { turn: 90, radius: 1 }] },
+    });
+    const { container } = render(<RoverPanel runner={runner} scenario={scenario} />);
+    const hills = container.querySelectorAll('[data-hill]');
+    expect(hills).toHaveLength(2);
+    expect(hills[0]).toHaveAttribute('fill', '#ffffff');
+    expect(hills[1]).toHaveAttribute('fill', '#000000');
+    const line = container.querySelector('[data-line]')!;
+    expect(line).toHaveAttribute('stroke-width', '0.05');
+    expect(line.getAttribute('points')!.startsWith('0,0 0,-0.05')).toBe(true);
+    await act(() => runner.run('x', scenario));
+    send(frame({ rover: { ...frame().rover, tipped: true } }));
+    expect(screen.getByRole('status')).toHaveTextContent('It tipped over');
   });
 
   it('lets the board’s button be pressed only while the run goes', async () => {

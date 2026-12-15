@@ -4,8 +4,8 @@ import { useLive } from './useLiveRun';
 
 // Under an embedded lesson's editor, where a code lesson shows its output:
 // the compiler's errors when the sketch didn't build, why a run didn't start,
-// and otherwise the serial monitor. It reads the run itself, so a frame
-// redraws it and not the page.
+// and otherwise the serial monitor, which sends the run a line while it goes.
+// It reads the run itself, so a frame redraws it and not the page.
 export function EmbeddedOutput({ runner }: { runner: LiveRunner }) {
   const status = useLive(runner, (s) => s.status);
   const errors = useLive(runner, (s) => s.errors);
@@ -20,5 +20,11 @@ export function EmbeddedOutput({ runner }: { runner: LiveRunner }) {
       </p>
     );
   }
-  return <SerialMonitor text={serial} cut={cut} />;
+  return (
+    <SerialMonitor
+      text={serial}
+      cut={cut}
+      onSend={status === 'running' ? (line) => runner.send(line) : undefined}
+    />
+  );
 }

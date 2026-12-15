@@ -18,6 +18,10 @@ function frame(pins: Record<number, { level?: 0 | 1; duty?: number }>): Frame {
     outputs: new Array(20).fill(true),
     floating: new Array(20).fill(false),
     analog: {},
+    line: null,
+    gyro: null,
+    battery: null,
+    asleep: null,
     pressed: false,
     ping: null,
     serial: '',
@@ -31,6 +35,10 @@ function frame(pins: Record<number, { level?: 0 | 1; duty?: number }>): Frame {
       crashed: false,
       crashedInto: null,
       bumping: false,
+      tipped: false,
+      y: 0,
+      pitch: 0,
+      roll: 0,
     },
     pace: 1,
     done: false,
@@ -141,6 +149,23 @@ describe('LiveBoard', () => {
   it('leaves the button off while no run goes', () => {
     render(<LiveBoard devices={['button']} frame={null} />);
     expect(screen.getByRole('button', { name: 'Press the button' })).toBeDisabled();
+  });
+
+  it('draws the gyroscope and the line sensor only when wired, with what they read', () => {
+    const now = {
+      ...frame({}),
+      line: 4.6,
+      gyro: { turn: 23.4, pitch: -0.2, roll: -15.6 },
+    };
+    const { container, rerender } = render(
+      <LiveBoard devices={['gyro', 'lineSensor']} frame={now} />,
+    );
+    expect(container.querySelector('[data-analog="line"]')).toHaveTextContent('4.60 V · 942');
+    expect(container.querySelector('[data-gyro]')).toHaveTextContent('23°/s · nose 0° · side -16°');
+    expect(container.querySelector('[data-pin="A4"]')).not.toBeNull();
+    rerender(<LiveBoard devices={['led']} frame={now} />);
+    expect(container.querySelector('[data-gyro]')).toBeNull();
+    expect(container.querySelector('[data-analog="line"]')).toBeNull();
   });
 
   it('says what the bumper, the distance sensor and the analog sensors read', () => {

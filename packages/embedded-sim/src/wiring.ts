@@ -1,6 +1,6 @@
 // The rover's wiring, the same in every lesson of the Embedded Programming
 // course: a pin means one thing from the first lesson to the last. The devices
-// that are not simulated yet only hold their pins here (#759).
+// a scenario can wire are listed in `scenario.ts` (DEVICES, DEVICE_PINS).
 
 /** The clock of the ATmega328P on an Arduino Uno */
 export const CLOCK_HZ = 16_000_000;

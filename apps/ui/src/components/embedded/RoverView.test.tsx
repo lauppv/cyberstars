@@ -20,6 +20,10 @@ function frame(change: Partial<Frame> = {}): Frame {
     outputs: new Array(20).fill(false),
     floating: new Array(20).fill(false),
     analog: {},
+    line: null,
+    gyro: null,
+    battery: null,
+    asleep: null,
     pressed: false,
     ping: null,
     serial: '',
@@ -33,6 +37,10 @@ function frame(change: Partial<Frame> = {}): Frame {
       crashed: false,
       crashedInto: null,
       bumping: false,
+      tipped: false,
+      y: 0,
+      pitch: 0,
+      roll: 0,
     },
     pace: 1,
     done: false,
@@ -119,6 +127,24 @@ describe('RoverView', () => {
       await act(() => runner.run('x', scenario));
       send(frame({ seconds: 10, done: true }));
       expect(screen.getByRole('status')).toHaveTextContent('The run is over');
+    });
+
+    it('says the battery ran empty, not that the run is over', async () => {
+      const { runner, send } = setup();
+      render(<RoverView runner={runner} scenario={scenario} />);
+      await act(() => runner.run('x', scenario));
+      const drawing = { chip: 0, motors: 0, led: 0, sensors: 0 };
+      send(frame({ seconds: 4.2, done: true, battery: { charge: 0, drawing } }));
+      expect(screen.getByRole('status')).toHaveTextContent('The battery ran empty');
+      expect(screen.getByRole('status')).not.toHaveTextContent('The run is over');
+    });
+
+    it('says where it tipped over', async () => {
+      const { runner, send } = setup();
+      render(<RoverView runner={runner} scenario={scenario} />);
+      await act(() => runner.run('x', scenario));
+      send(frame({ rover: { ...frame().rover, x: 1.04, z: 3.96, tipped: true, roll: -31 } }));
+      expect(screen.getByRole('status')).toHaveTextContent('It tipped over at x 1.0 m, z 4.0 m');
     });
 
     it('falls back to the map when three.js fails to load or the scene to start', async () => {

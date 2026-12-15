@@ -1,6 +1,15 @@
 import { describe, it, expect } from 'vitest';
-import { BUMP_SPEED, MAX_SPEED, Rover, TRACK, placeRocks } from './rover.js';
+import {
+  BUMP_SPEED,
+  MAX_SPEED,
+  Rover,
+  SIDE_DRIFT,
+  TIP_DEGREES,
+  TRACK,
+  placeRocks,
+} from './rover.js';
 import { parseScenario } from './scenario.js';
+import { Ground } from './terrain.js';
 
 const start = { x: 0, z: 0, heading: 0 };
 
@@ -32,6 +41,74 @@ describe('Rover', () => {
     expect(rover.z).toBeLessThan(3 - 0.45 - 0.4);
     expect(rover.left).toBe(0);
     expect(rover.step(0.001, 1, 1)).toBeNull();
+  });
+
+  describe('on slopes', () => {
+    // A wide hill to the east: at x = 0 its flank rises eastwards, steepest
+    // there, height * PI / 80 a metre (about 15° for 6.8 m)
+    const flank = (height: number) => new Ground([{ x: 20, z: 0, r: 40, height }]);
+
+    it('reads its pitch and roll from the ground under it', () => {
+      const slope = Math.atan((6.8 * Math.PI) / 80);
+      // Facing north, the ground rises to its right: its right side is up
+      const north = new Rover(start, [], false, flank(6.8));
+      expect(north.pitch).toBeCloseTo(0, 9);
+      expect(north.roll).toBeCloseTo(-slope, 9);
+      // Facing east, it climbs
+      const east = new Rover({ ...start, heading: 90 }, [], false, flank(6.8));
+      expect(east.pitch).toBeCloseTo(slope, 9);
+      expect(east.roll).toBeCloseTo(0, 9);
+    });
+
+    it('goes slower uphill and faster downhill at the same speed of its motors', () => {
+      const drive = (heading: number) => {
+        const rover = new Rover({ x: 0, z: 0, heading }, [], false, flank(6.8));
+        for (let i = 0; i < 1000; i++) rover.step(0.001, 0.5, 0.5);
+        return rover.distance;
+      };
+      const flat = new Rover(start, []);
+      for (let i = 0; i < 1000; i++) flat.step(0.001, 0.5, 0.5);
+      expect(drive(90)).toBeLessThan(flat.distance * 0.7);
+      expect(drive(-90)).toBeGreaterThan(flat.distance * 1.3);
+    });
+
+    it('swings its nose downhill across a slope, and turning against it holds its way', () => {
+      const rover = new Rover(start, [], false, flank(6.8));
+      for (let i = 0; i < 2000; i++) rover.step(0.001, 0.5, 0.5);
+      // Downhill is west, its left
+      expect(rover.heading).toBeLessThan(-0.15);
+      expect(rover.turnRate).toBeLessThan(0);
+      const held = new Rover(start, [], false, flank(6.8));
+      for (let i = 0; i < 2000; i++) {
+        // Turning right as fast as the slope turns it left
+        const pull =
+          (SIDE_DRIFT * Math.tan(-held.roll) * ((held.left + held.right) / 2) * TRACK) /
+          (2 * MAX_SPEED);
+        held.step(0.001, 0.5 - pull, 0.5 + pull);
+      }
+      // A tenth of what the slope turned the other: the motors lag behind the pull
+      expect(Math.abs(held.heading)).toBeLessThan(Math.abs(rover.heading) / 10);
+    });
+
+    it('stands still on a slope with its motors off', () => {
+      const rover = new Rover(start, [], false, flank(6.8));
+      for (let i = 0; i < 1000; i++) rover.step(0.001, 0, 0);
+      expect([rover.x, rover.z, rover.heading]).toEqual([0, 0, 0]);
+    });
+
+    it(`tips over past ${TIP_DEGREES}° and stops there for good`, () => {
+      // Steeper than the limit from x = 3 east
+      const rover = new Rover({ x: 0, z: 0, heading: 90 }, [], false, flank(25));
+      let hit = null;
+      for (let i = 0; i < 20000 && !hit; i++) hit = rover.step(0.001, 1, 1);
+      expect(hit).toBe('tip');
+      expect(rover.tipped).toBe(true);
+      expect(rover.stopped).toBe(true);
+      expect(rover.pitch).toBeGreaterThan((TIP_DEGREES * Math.PI) / 180);
+      const { x } = rover;
+      expect(rover.step(0.001, 1, 1)).toBeNull();
+      expect(rover.x).toBe(x);
+    });
   });
 
   describe('with a bumper', () => {

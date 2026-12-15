@@ -3,6 +3,8 @@
 // lesson's public scenario and the judge's hidden ones have this one shape.
 
 import { HALF_LENGTH, HALF_WIDTH } from './rover.js';
+import type { Line, LinePart } from './line.js';
+import type { Hill } from './terrain.js';
 import {
   READING_KINDS,
   SCOPE_CHANNELS_MAX,
@@ -13,7 +15,7 @@ import {
 } from './scope.js';
 import { PIN, PIN_COUNT, WIRES, pinName } from './wiring.js';
 
-/** The devices a scenario can wire; the gyroscope, the line sensor and the rest come with #759 */
+/** The devices a scenario can wire */
 export const DEVICES = [
   'motors',
   'led',
@@ -24,6 +26,8 @@ export const DEVICES = [
   'temperatureSensor',
   'battery',
   'wheelCounters',
+  'gyro',
+  'lineSensor',
 ] as const;
 export type Device = (typeof DEVICES)[number];
 
@@ -38,7 +42,12 @@ export const DEVICE_PINS: Readonly<Record<Device, readonly number[]>> = {
   temperatureSensor: [PIN.TEMPERATURE],
   battery: [PIN.BATTERY],
   wheelCounters: [PIN.WHEEL_COUNTER_LEFT, PIN.WHEEL_COUNTER_RIGHT],
+  gyro: [PIN.GYRO_SDA, PIN.GYRO_SCL],
+  lineSensor: [PIN.LINE],
 };
+
+/** A gyroscope's errors when the scenario doesn't say: a small drift and a little noise, as a cheap one has */
+export const GYRO_DEFAULTS = { drift: 0.3, noise: 0.2 };
 
 /** The longest run, in simulated seconds */
 export const MAX_SECONDS = 60;
@@ -50,6 +59,16 @@ export const MAX_EVENTS = 200;
 export const MAX_PRESSES = 100;
 /** The most points a sensor's curve may hold */
 export const MAX_POINTS = 50;
+/** The most parts a line may have */
+export const MAX_LINE_PARTS = 100;
+/** The longest a line may be, in metres */
+export const MAX_LINE_LENGTH = 1000;
+/** The most hills a scenario may hold */
+export const MAX_HILLS = 20;
+/** The most messages base may send in a scenario */
+export const MAX_MESSAGES = 50;
+/** The most characters in one message from base, the newline after it not counted */
+export const MESSAGE_MAX_CHARS = 64;
 
 /**
  * What an analog sensor measures, and the range a scenario may set it in:
@@ -102,6 +121,21 @@ export interface ScenarioEvent {
   level: 0 | 1;
 }
 
+/**
+ * A line base sends the rover over serial at `at` seconds, as the serial
+ * monitor sends what is typed in it: its characters and a newline, one by one
+ * at the baud rate the sketch set
+ */
+export interface Message {
+  at: number;
+  text: string;
+}
+
+/** Whether `text` can be sent from base: printable ASCII, at most MESSAGE_MAX_CHARS */
+export function sendable(text: string): boolean {
+  return text.length <= MESSAGE_MAX_CHARS && /^[\x20-\x7e]*$/.test(text);
+}
+
 /** The button held down at `at` seconds for `for` seconds */
 export interface Press {
   at: number;
@@ -116,20 +150,35 @@ export interface Scenario {
   /** In metres; heading in degrees, 0 faces +z and 90 faces +x */
   start: { x: number; z: number; heading: number };
   rocks: Rock[];
+  /** The ground's hills (`terrain.ts`); none, it is flat */
+  hills: Hill[];
+  /** The dark line painted on the ground (`line.ts`), or none */
+  line: Line | null;
   /** That many more rocks, placed by the seed, at most `within` metres from the start and clear of it */
   randomRocks: { count: number; within: number } | null;
   devices: Device[];
   events: ScenarioEvent[];
   presses: Press[];
+  messages: Message[];
   /** A press and a release bounce before they settle; off for the lessons before debouncing */
   bounce: boolean;
   /** The distance sensor's beam: as wide as the rover up close, or the narrow cone of a real one */
   beam: 'wide' | 'narrow';
   light: Curve;
   temperature: Curve;
-  battery: Curve;
+  /** The battery's voltage over the run; null when `power` says it */
+  battery: Curve | null;
+  /**
+   * The battery as a charge that runs down (`battery.ts`): mAh when full and
+   * the share of it it starts with, 0 to 1; an empty one ends the run, and
+   * its voltage follows the charge, so the scenario gives no `battery` curve.
+   * Null, the battery never runs down.
+   */
+  power: { capacity: number; charge: number } | null;
   /** The wheel counters' pulses for one turn of a wheel */
   wheelPulses: number;
+  /** The gyroscope's errors, in °/s: `drift` added to the turn rate always, `noise` either way on each rate */
+  gyro: { drift: number; noise: number };
   /** The scope beside the board on the lesson's page, or none; the judge doesn't read it */
   scope: ScopeSetup | null;
 }
@@ -182,16 +231,21 @@ export function parseScenario(input: unknown): Scenario {
       'seed',
       'start',
       'rocks',
+      'hills',
+      'line',
       'randomRocks',
       'devices',
       'events',
       'presses',
+      'messages',
       'bounce',
       'beam',
       'light',
       'temperature',
       'battery',
+      'power',
       'wheelPulses',
+      'gyro',
       'scope',
     ],
     'The scenario',
@@ -226,8 +280,21 @@ export function parseScenario(input: unknown): Scenario {
     return placed;
   });
 
+  const hills = list(obj.hills ?? [], 'hills', MAX_HILLS).map((value, i) => {
+    const hill = fields(value, `hills[${i}]`);
+    onlyKeys(hill, ['x', 'z', 'r', 'height'], `hills[${i}]`);
+    return {
+      x: number(hill.x, `hills[${i}].x`, -WORLD, WORLD),
+      z: number(hill.z, `hills[${i}].z`, -WORLD, WORLD),
+      r: number(hill.r, `hills[${i}].r`, 1, 200),
+      height: number(hill.height, `hills[${i}].height`, -50, 50),
+    };
+  });
+
+  const line = obj.line === undefined || obj.line === null ? null : lineOf(obj.line, start);
+
   let randomRocks: Scenario['randomRocks'] = null;
-  if (obj.randomRocks !== undefined) {
+  if (obj.randomRocks !== undefined && obj.randomRocks !== null) {
     const r = fields(obj.randomRocks, 'randomRocks');
     onlyKeys(r, ['count', 'within'], 'randomRocks');
     randomRocks = {
@@ -243,6 +310,9 @@ export function parseScenario(input: unknown): Scenario {
     return value as Device;
   });
   if (new Set(devices).size !== devices.length) throw new ScenarioError('devices names one twice');
+  if (devices.includes('lineSensor') && !line) {
+    throw new ScenarioError('the lineSensor needs a line to look at');
+  }
 
   // A part wired in drives its own pins; an event there would fight it
   const partPins = new Set(
@@ -280,6 +350,21 @@ export function parseScenario(input: unknown): Scenario {
     throw new ScenarioError('presses needs the button in devices');
   }
 
+  let lastMessage = 0;
+  const messages = list(obj.messages ?? [], 'messages', MAX_MESSAGES).map((value, i) => {
+    const message = fields(value, `messages[${i}]`);
+    onlyKeys(message, ['at', 'text'], `messages[${i}]`);
+    const at = number(message.at, `messages[${i}].at`, 0, seconds);
+    if (at < lastMessage) throw new ScenarioError(`messages[${i}] comes before the one before it`);
+    lastMessage = at;
+    if (typeof message.text !== 'string' || !sendable(message.text)) {
+      throw new ScenarioError(
+        `messages[${i}].text must be up to ${MESSAGE_MAX_CHARS} printable ASCII characters`,
+      );
+    }
+    return { at, text: message.text };
+  });
+
   const bounce = obj.bounce === undefined ? true : boolean(obj.bounce, 'bounce');
   if (obj.beam !== undefined && obj.beam !== 'wide' && obj.beam !== 'narrow') {
     throw new ScenarioError('beam must be "wide" or "narrow"');
@@ -287,9 +372,30 @@ export function parseScenario(input: unknown): Scenario {
   const beam = (obj.beam as Scenario['beam'] | undefined) ?? 'wide';
   const light = curve(obj.light, 'light', seconds);
   const temperature = curve(obj.temperature, 'temperature', seconds);
-  const battery = curve(obj.battery, 'battery', seconds);
+  let power: Scenario['power'] = null;
+  if (obj.power !== undefined && obj.power !== null) {
+    if (obj.battery !== undefined && obj.battery !== null) {
+      throw new ScenarioError('battery and power both say the voltage: give one');
+    }
+    const p = fields(obj.power, 'power');
+    onlyKeys(p, ['capacity', 'charge'], 'power');
+    power = {
+      capacity: number(p.capacity, 'power.capacity', 0.0001, 10_000),
+      charge: p.charge === undefined ? 1 : number(p.charge, 'power.charge', 0.01, 1),
+    };
+  }
+  const battery = power ? null : curve(obj.battery ?? undefined, 'battery', seconds);
   const wheelPulses =
     obj.wheelPulses === undefined ? 20 : integer(obj.wheelPulses, 'wheelPulses', 1, 60);
+  let gyro = { ...GYRO_DEFAULTS };
+  if (obj.gyro !== undefined) {
+    const g = fields(obj.gyro, 'gyro');
+    onlyKeys(g, ['drift', 'noise'], 'gyro');
+    gyro = {
+      drift: g.drift === undefined ? gyro.drift : number(g.drift, 'gyro.drift', -10, 10),
+      noise: g.noise === undefined ? gyro.noise : number(g.noise, 'gyro.noise', 0, 10),
+    };
+  }
   const scope = obj.scope === undefined || obj.scope === null ? null : scopeSetup(obj.scope);
 
   return {
@@ -297,16 +403,21 @@ export function parseScenario(input: unknown): Scenario {
     seed,
     start,
     rocks,
+    hills,
+    line,
     randomRocks,
     devices,
     events,
     presses,
+    messages,
     bounce,
     beam,
     light,
     temperature,
     battery,
+    power,
     wheelPulses,
+    gyro,
     scope,
   };
 }
@@ -369,6 +480,44 @@ function scopeSetup(value: unknown): ScopeSetup {
     };
   });
   return { pins, trigger, span, readings };
+}
+
+/** A line: its start (the rover's, when it doesn't say), width and parts */
+function lineOf(value: unknown, start: Scenario['start']): Line {
+  const obj = fields(value, 'line');
+  onlyKeys(obj, ['from', 'width', 'parts'], 'line');
+  let from = { ...start };
+  if (obj.from !== undefined) {
+    const f = fields(obj.from, 'line.from');
+    onlyKeys(f, ['x', 'z', 'heading'], 'line.from');
+    from = {
+      x: number(f.x, 'line.from.x', -WORLD, WORLD),
+      z: number(f.z, 'line.from.z', -WORLD, WORLD),
+      heading: f.heading === undefined ? 0 : number(f.heading, 'line.from.heading', -360, 360),
+    };
+  }
+  const width = obj.width === undefined ? 0.1 : number(obj.width, 'line.width', 0.02, 0.5);
+  let length = 0;
+  const parts = list(obj.parts, 'line.parts', MAX_LINE_PARTS).map((item, i): LinePart => {
+    const part = fields(item, `line.parts[${i}]`);
+    if ('straight' in part) {
+      onlyKeys(part, ['straight'], `line.parts[${i}]`);
+      const straight = number(part.straight, `line.parts[${i}].straight`, 0.05, MAX_LINE_LENGTH);
+      length += straight;
+      return { straight };
+    }
+    onlyKeys(part, ['turn', 'radius'], `line.parts[${i}]`);
+    const turn = number(part.turn, `line.parts[${i}].turn`, -360, 360);
+    if (turn === 0) throw new ScenarioError(`line.parts[${i}].turn must not be 0`);
+    const radius = number(part.radius, `line.parts[${i}].radius`, 0.2, 100);
+    length += (Math.abs(turn) * Math.PI * radius) / 180;
+    return { turn, radius };
+  });
+  if (!parts.length) throw new ScenarioError('line.parts has no part');
+  if (length > MAX_LINE_LENGTH) {
+    throw new ScenarioError(`line is longer than ${MAX_LINE_LENGTH} m`);
+  }
+  return { from, width, parts };
 }
 
 function boolean(value: unknown, where: string): boolean {
