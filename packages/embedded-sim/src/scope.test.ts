@@ -105,6 +105,24 @@ describe('sweep', () => {
     expect(rolling).toMatchObject({ from: 7 * period, to: 12 * period, trigger: null });
   });
 
+  it('rolls when the width is wider than the edges kept, all its triggers too new', () => {
+    // 20 ms of PWM kept as its newest 16 edges: the last 8 ms
+    const kept = new Map([[PIN.MOTOR_SPEED_LEFT, traceOf(square(0, period, period / 4, 20), 16)]]);
+    const now = 20 * period;
+    const picture = sweep(setup({}), kept, 0.01, now)!;
+    expect(picture).toMatchObject({ from: 10 * period, to: now, trigger: null });
+    // Nothing is known before the last edge dropped, the fall at 11.25 ms; the rest is the PWM
+    expect(picture.lines[0].segments[0]).toEqual({
+      from: 11.25 * period,
+      to: 12 * period,
+      level: 0,
+    });
+    expect(
+      readingsOf(setup({ readings: [{ kind: 'duty', pin: PIN.MOTOR_SPEED_LEFT }] }), picture)[0]
+        .value,
+    ).toBeCloseTo(0.25, 6);
+  });
+
   it('draws nothing past the run, before a run has filled the width', () => {
     const picture = sweep(setup({ trigger: null }), traces, 0.005, 2 * period)!;
     expect(picture.from).toBe(0);

@@ -171,7 +171,8 @@ export interface Sweep {
 /**
  * The picture at `now` for a width of `span` seconds: held on the last
  * trigger whose whole picture has played, or the last `span` for a scope
- * with no trigger; null while no trigger has come yet
+ * with no trigger; null while no trigger has come yet. A width wider than
+ * the trigger pin's kept edges, whose triggers are all too new, rolls too
  */
 export function sweep(
   setup: ScopeSetup,
@@ -180,16 +181,15 @@ export function sweep(
   now: number,
 ): Sweep | null {
   const width = Math.round(span * CLOCK_HZ);
-  let from: number;
+  let from = Math.max(0, now - width);
   let trigger: number | null = null;
   if (setup.trigger) {
     const pre = Math.round(width * PRE_TRIGGER);
     const trace = traces.get(setup.trigger.pin);
     trigger = trace?.lastEdge(setup.trigger.edge, now - (width - pre)) ?? null;
-    if (trigger === null) return null;
-    from = trigger - pre;
-  } else {
-    from = Math.max(0, now - width);
+    if (trigger !== null) from = trigger - pre;
+    // Without the edges it dropped the trace can't tell where an old enough trigger was
+    else if (!trace || trace.since === 0) return null;
   }
   const to = from + width;
   const lines = setup.pins.map((pin) => ({
