@@ -6,7 +6,6 @@ import { sandbox } from './sandbox.js';
 import { inLine } from './run-waits.js';
 import { withContainer } from './lesson-tests.service.js';
 import { EMBEDDED_LANGUAGE } from '../runtimes/registry.js';
-import { startCodeRun } from './ws-run.js';
 import type { BuildError, BuildResult } from '@cyberstars/shared/embeddedBuild';
 
 // Builds a student's sketch for the Embedded Programming course (#750): the
@@ -247,6 +246,9 @@ export async function buildSketch(
   guestIp: string | undefined,
   waitKey: string | null,
 ): Promise<BuildResult> {
+  // Loaded here, not at the top: ws-run.ts needs the app's config and its
+  // database settings, which the judge's check-tests in CI runs without
+  const { startCodeRun } = await import('./ws-run.js');
   // Refused at once rather than after waiting in line for a slot
   if (sandbox.isRunning(ownerKey)) throw new AppError(409, 'A run is already in progress');
   const gate = startCodeRun(ownerKey, isGuest, guestIp);
