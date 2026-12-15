@@ -254,6 +254,24 @@ describe('Simulation', () => {
     expect(Number(roll)).toBeCloseTo((-Math.atan((6.8 * Math.PI) / 80) * 1800) / Math.PI, -1);
   });
 
+  it('holds its heading on a side slope steering by the gyroscope, where equal sides drift', () => {
+    // The flank of a wide hill to the west, falling about 20° to the rover's right
+    const slope = parseScenario({
+      seconds: 8,
+      devices: ['motors', 'gyro'],
+      hills: [{ x: -60, z: 0, r: 120, height: 27.8 }],
+    });
+    const worst = (report: ReturnType<typeof simulate>) =>
+      Math.max(...report.rover.path.map((point) => Math.abs(point.heading)));
+    const straight = simulate(sketch('drive'), slope);
+    const held = simulate(sketch('gyro-hold'), slope);
+    // The nose swings downhill, to its right
+    expect(straight.rover.path.at(-1)!.heading).toBeGreaterThan(20);
+    expect(worst(held)).toBeLessThan(3);
+    expect(held.rover.distance).toBeGreaterThan(2);
+    expect(held.rover.tipped).toBeNull();
+  });
+
   it('leaves the bus without an answer when no gyroscope is wired', () => {
     const report = simulate(sketch('gyro'), parseScenario({ seconds: 0.2 }));
     expect(report.serial.split('\r\n')[1]).toBe('FFFFFFFF');
