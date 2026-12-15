@@ -211,6 +211,23 @@ describe('Simulation', () => {
     expect(led.map((e) => Math.round(seconds(e.at) * 100) / 100)).toEqual([0.5, 1, 1.5, 2]);
   });
 
+  it('reports the rover tipping over on a steep hill, where it stops', () => {
+    const report = simulate(
+      sketch('drive'),
+      parseScenario({
+        seconds: 8,
+        devices: ['motors'],
+        hills: [{ x: 0, z: 6, r: 4, height: 4 }],
+      }),
+    );
+    const tipped = report.rover.tipped!;
+    expect(tipped.z).toBeGreaterThan(2);
+    expect(tipped.z).toBeLessThan(6);
+    expect(report.rover.crash).toBeNull();
+    expect(report.events).toEqual([{ at: tipped.at, kind: 'tip' }]);
+    expect(report.rover.path[report.rover.path.length - 1]).toMatchObject({ z: tipped.z });
+  });
+
   it('takes lines from base at the baud rate, and loses those sent before serial is on', () => {
     const report = simulate(
       sketch('orders'),

@@ -8,10 +8,12 @@ import { AnalogSensors } from './analog.js';
 import { Board } from './board.js';
 import { Button } from './button.js';
 import { DistanceSensor } from './distance.js';
+import { Gyro, I2CBus } from './gyro.js';
 import { parseHex } from './hex.js';
 import type { PinEntry } from './pin-trace.js';
 import { seededStream } from './random.js';
 import { Rover, placeRocks } from './rover.js';
+import { Ground } from './terrain.js';
 import { WheelCounters } from './wheels.js';
 import type { Scenario } from './scenario.js';
 import { CLOCK_HZ, PIN, PIN_COUNT } from './wiring.js';
@@ -43,13 +45,12 @@ export interface PathPoint {
 
 /**
  * Something the world did: the rover running into a rock, or touching one
- * with its bumper; the rock by its place in `placeRocks`' list
+ * with its bumper, the rock by its place in `placeRocks`' list; or tipping
+ * over on a slope
  */
-export interface WorldEvent {
-  at: number;
-  kind: 'crash' | 'bump';
-  rock: number;
-}
+export type WorldEvent =
+  | { at: number; kind: 'crash' | 'bump'; rock: number }
+  | { at: number; kind: 'tip' };
 
 /** What a run did, for the judge and the page alike; every time is a cycle of the chip's clock */
 export interface Report {
@@ -70,6 +71,8 @@ export interface Report {
     /** Metres driven, forward and back */
     distance: number;
     crash: { at: number; x: number; z: number; rock: number } | null;
+    /** Where it tipped over on a slope, which ends its drive as a crash does */
+    tipped: { at: number; x: number; z: number } | null;
   };
   events: WorldEvent[];
 }
@@ -93,6 +96,8 @@ export class Simulation {
   readonly analog: AnalogSensors;
   /** The wheel counters, when the scenario wires them */
   readonly wheels: WheelCounters | null;
+  /** The gyroscope, when the scenario wires it */
+  readonly gyro: Gyro | null;
   /** The cycle the run ends at */
   readonly end: number;
   private readonly budget = { left: PIN_ENTRIES_MAX, truncated: false };
@@ -128,6 +133,7 @@ export class Simulation {
       scenario.start,
       placeRocks(scenario),
       scenario.devices.includes('bumper'),
+      scenario.hills.length ? new Ground(scenario.hills) : null,
     );
     this.end = Math.round(scenario.seconds * CLOCK_HZ);
     const { cpu, usart } = this.board;
@@ -194,6 +200,15 @@ export class Simulation {
     this.wheels = scenario.devices.includes('wheelCounters')
       ? new WheelCounters(this.board, this.rover, scenario.wheelPulses)
       : null;
+    this.gyro = scenario.devices.includes('gyro')
+      ? new Gyro(
+          this.rover,
+          scenario.gyro.drift,
+          scenario.gyro.noise,
+          seededStream(scenario.seed, 'gyro'),
+        )
+      : null;
+    new I2CBus(this.board, this.gyro);
     this.board.onOutput = (pin, level, cycle) => {
       if (pin === PIN.DISTANCE_TRIG) this.distanceSensor?.trig(level, cycle);
     };
@@ -241,7 +256,10 @@ export class Simulation {
   /** What the run did so far; the run going on doesn't change a report already taken */
   report(): Report {
     const { rover } = this;
-    const crash = this.events.find((event) => event.kind === 'crash');
+    const crash = this.events.find(
+      (event): event is Extract<WorldEvent, { rock: number }> => event.kind === 'crash',
+    );
+    const tipped = this.events.find((event) => event.kind === 'tip');
     const path = [...this.path];
     // Where it stands now, unless the last point already says it
     const now = this.pointAt(this.steps * WORLD_STEP);
@@ -268,6 +286,7 @@ export class Simulation {
         crash: crash
           ? { at: crash.at, x: round(rover.x, 3), z: round(rover.z, 3), rock: crash.rock }
           : null,
+        tipped: tipped ? { at: tipped.at, x: round(rover.x, 3), z: round(rover.z, 3) } : null,
       },
       events: [...this.events],
     };
@@ -279,6 +298,7 @@ export class Simulation {
     this.analog.update(at / CLOCK_HZ);
     if (this.scenario.devices.includes('motors')) this.driveMotors(at);
     this.wheels?.schedule(at, WORLD_STEP);
+    this.gyro?.update(1 / 1000);
     if (this.steps % PATH_EVERY === 0) this.notePoint(at);
   }
 
@@ -296,6 +316,9 @@ export class Simulation {
       this.notePoint(at);
     } else if (hit === 'bump') {
       this.events.push({ at, kind: 'bump', rock: rover.touching! });
+      this.notePoint(at);
+    } else if (hit === 'tip') {
+      this.events.push({ at, kind: 'tip' });
       this.notePoint(at);
     }
     // The bumper's switch closes to ground while it touches, as the button's does

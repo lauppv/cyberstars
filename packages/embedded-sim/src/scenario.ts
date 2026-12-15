@@ -3,6 +3,7 @@
 // lesson's public scenario and the judge's hidden ones have this one shape.
 
 import { HALF_LENGTH, HALF_WIDTH } from './rover.js';
+import type { Hill } from './terrain.js';
 import {
   READING_KINDS,
   SCOPE_CHANNELS_MAX,
@@ -50,6 +51,8 @@ export const MAX_EVENTS = 200;
 export const MAX_PRESSES = 100;
 /** The most points a sensor's curve may hold */
 export const MAX_POINTS = 50;
+/** The most hills a scenario may hold */
+export const MAX_HILLS = 20;
 /** The most messages base may send in a scenario */
 export const MAX_MESSAGES = 50;
 /** The most characters in one message from base, the newline after it not counted */
@@ -135,6 +138,8 @@ export interface Scenario {
   /** In metres; heading in degrees, 0 faces +z and 90 faces +x */
   start: { x: number; z: number; heading: number };
   rocks: Rock[];
+  /** The ground's hills (`terrain.ts`); none, it is flat */
+  hills: Hill[];
   /** That many more rocks, placed by the seed, at most `within` metres from the start and clear of it */
   randomRocks: { count: number; within: number } | null;
   devices: Device[];
@@ -202,6 +207,7 @@ export function parseScenario(input: unknown): Scenario {
       'seed',
       'start',
       'rocks',
+      'hills',
       'randomRocks',
       'devices',
       'events',
@@ -245,6 +251,17 @@ export function parseScenario(input: unknown): Scenario {
       throw new ScenarioError(`rocks[${i}] is on the rover at its start`);
     }
     return placed;
+  });
+
+  const hills = list(obj.hills ?? [], 'hills', MAX_HILLS).map((value, i) => {
+    const hill = fields(value, `hills[${i}]`);
+    onlyKeys(hill, ['x', 'z', 'r', 'height'], `hills[${i}]`);
+    return {
+      x: number(hill.x, `hills[${i}].x`, -WORLD, WORLD),
+      z: number(hill.z, `hills[${i}].z`, -WORLD, WORLD),
+      r: number(hill.r, `hills[${i}].r`, 1, 200),
+      height: number(hill.height, `hills[${i}].height`, -50, 50),
+    };
   });
 
   let randomRocks: Scenario['randomRocks'] = null;
@@ -333,6 +350,7 @@ export function parseScenario(input: unknown): Scenario {
     seed,
     start,
     rocks,
+    hills,
     randomRocks,
     devices,
     events,
