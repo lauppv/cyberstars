@@ -129,6 +129,16 @@ describe('RoverView', () => {
       expect(screen.getByRole('status')).toHaveTextContent('The run is over');
     });
 
+    it('says the battery ran empty, not that the run is over', async () => {
+      const { runner, send } = setup();
+      render(<RoverView runner={runner} scenario={scenario} />);
+      await act(() => runner.run('x', scenario));
+      const drawing = { chip: 0, motors: 0, led: 0, sensors: 0 };
+      send(frame({ seconds: 4.2, done: true, battery: { charge: 0, drawing } }));
+      expect(screen.getByRole('status')).toHaveTextContent('The battery ran empty');
+      expect(screen.getByRole('status')).not.toHaveTextContent('The run is over');
+    });
+
     it('says where it tipped over', async () => {
       const { runner, send } = setup();
       render(<RoverView runner={runner} scenario={scenario} />);

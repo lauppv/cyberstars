@@ -45,12 +45,16 @@ function RunLine({ runner, scenario }: { runner: LiveRunner; scenario: Scenario 
       mA: whole.format(s.status === 'running' ? mA : 0),
     });
   });
+  // An empty battery ends the run before its time, which is not the run going by
+  const emptied = useLive(runner, (s) => s.status === 'done' && s.frame?.battery?.charge === 0);
   const words: Record<LiveState['status'], string> = {
     idle: t('embeddedRun.status.idle'),
     building: t('embeddedRun.status.building'),
     running: t('embeddedRun.status.running', { time, total: seconds(scenario.seconds) }),
     paused: t('embeddedRun.status.paused'),
-    done: t('embeddedRun.status.done', { total: seconds(scenario.seconds) }),
+    done: emptied
+      ? t('embeddedRun.status.batteryEmpty', { time })
+      : t('embeddedRun.status.done', { total: seconds(scenario.seconds) }),
     stopped: t('embeddedRun.status.stopped', { time }),
     failed: t('embeddedRun.status.failed'),
     error: t('embeddedRun.status.error'),
@@ -60,7 +64,7 @@ function RunLine({ runner, scenario }: { runner: LiveRunner; scenario: Scenario 
       data-run-status={status}
       className="m-0 flex flex-wrap items-baseline gap-x-2 text-[12px] text-[var(--text2)] tabular-nums"
     >
-      <span>{words[status]}</span>
+      <span className={emptied ? 'text-[var(--error)]' : undefined}>{words[status]}</span>
       {slow && <span className="text-[var(--text3)]">{t('embeddedRun.slow')}</span>}
       {battery && <span data-battery>{battery}</span>}
       {asleep && (

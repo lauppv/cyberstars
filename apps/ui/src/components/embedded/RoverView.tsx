@@ -26,6 +26,7 @@ export function RoverView({ runner, scenario }: { runner: LiveRunner; scenario: 
   const rocks = useMemo(() => placeRocks(scenario), [scenario]);
   const crashedInto = useLive(runner, (s) => s.frame?.rover.crashedInto ?? null);
   const done = useLive(runner, (s) => s.status === 'done');
+  const emptied = useLive(runner, (s) => s.status === 'done' && s.frame?.battery?.charge === 0);
   // Where it tipped over, in the words the status reads, so a frame redraws it only once
   const tipped = useLive(runner, (s) => {
     const rover = s.frame?.rover;
@@ -90,6 +91,10 @@ export function RoverView({ runner, scenario }: { runner: LiveRunner; scenario: 
         ) : tipped ? (
           <span role="status" className="text-[12px] font-semibold text-[var(--error)]">
             {tipped}
+          </span>
+        ) : emptied ? (
+          <span role="status" className="text-[12px] font-semibold text-[var(--error)]">
+            {t('embeddedRun.batteryEmpty')}
           </span>
         ) : (
           done && (

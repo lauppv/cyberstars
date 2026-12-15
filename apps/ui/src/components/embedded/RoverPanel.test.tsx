@@ -90,6 +90,18 @@ describe('RoverPanel', () => {
     );
     expect(container.querySelector('[data-battery]')).toHaveTextContent('Battery 50% · 418 mA');
     expect(container.querySelector('[data-asleep]')).toBeNull();
+    // It ends the run when it runs empty, well before the 20 s
+    send(
+      frame({
+        seconds: 9.63,
+        done: true,
+        battery: { charge: 0, drawing: { chip: 15, motors: 400, led: 0, sensors: 3 } },
+      }),
+    );
+    expect(container.querySelector('[data-run-status="done"]')).toHaveTextContent(
+      'The battery ran empty at 9.6 s.',
+    );
+    expect(container.querySelector('[data-battery]')).toHaveTextContent('Battery 0% · 0 mA');
   });
 
   it('follows the run: its time, slow motion, the rover on the map and a crash', async () => {
