@@ -321,9 +321,9 @@ describe('the checks on the rover', { timeout: 60_000 }, () => {
 
   it('says when it tipped over on a hill', () => {
     const tipped = run('drive', {
-      seconds: 8,
+      seconds: 2,
       devices: ['motors'],
-      hills: [{ x: 0, z: 6, r: 4, height: 4 }],
+      hills: [{ x: 0, z: 3.5, r: 3, height: 4 }],
     });
     expect(miss({ kind: 'noCrash', label }, tipped)).toEqual({
       expected: 'no crash',
