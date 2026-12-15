@@ -14,7 +14,7 @@ import {
 } from './scope.js';
 import { PIN, PIN_COUNT, WIRES, pinName } from './wiring.js';
 
-/** The devices a scenario can wire; the gyroscope, the line sensor and the rest come with #759 */
+/** The devices a scenario can wire */
 export const DEVICES = [
   'motors',
   'led',
@@ -25,6 +25,7 @@ export const DEVICES = [
   'temperatureSensor',
   'battery',
   'wheelCounters',
+  'gyro',
 ] as const;
 export type Device = (typeof DEVICES)[number];
 
@@ -39,7 +40,11 @@ export const DEVICE_PINS: Readonly<Record<Device, readonly number[]>> = {
   temperatureSensor: [PIN.TEMPERATURE],
   battery: [PIN.BATTERY],
   wheelCounters: [PIN.WHEEL_COUNTER_LEFT, PIN.WHEEL_COUNTER_RIGHT],
+  gyro: [PIN.GYRO_SDA, PIN.GYRO_SCL],
 };
+
+/** A gyroscope's errors when the scenario doesn't say: a small drift and a little noise, as a cheap one has */
+export const GYRO_DEFAULTS = { drift: 0.3, noise: 0.2 };
 
 /** The longest run, in simulated seconds */
 export const MAX_SECONDS = 60;
@@ -155,6 +160,8 @@ export interface Scenario {
   battery: Curve;
   /** The wheel counters' pulses for one turn of a wheel */
   wheelPulses: number;
+  /** The gyroscope's errors, in °/s: `drift` added to the turn rate always, `noise` either way on each rate */
+  gyro: { drift: number; noise: number };
   /** The scope beside the board on the lesson's page, or none; the judge doesn't read it */
   scope: ScopeSetup | null;
 }
@@ -219,6 +226,7 @@ export function parseScenario(input: unknown): Scenario {
       'temperature',
       'battery',
       'wheelPulses',
+      'gyro',
       'scope',
     ],
     'The scenario',
@@ -343,6 +351,15 @@ export function parseScenario(input: unknown): Scenario {
   const battery = curve(obj.battery, 'battery', seconds);
   const wheelPulses =
     obj.wheelPulses === undefined ? 20 : integer(obj.wheelPulses, 'wheelPulses', 1, 60);
+  let gyro = { ...GYRO_DEFAULTS };
+  if (obj.gyro !== undefined) {
+    const g = fields(obj.gyro, 'gyro');
+    onlyKeys(g, ['drift', 'noise'], 'gyro');
+    gyro = {
+      drift: g.drift === undefined ? gyro.drift : number(g.drift, 'gyro.drift', -10, 10),
+      noise: g.noise === undefined ? gyro.noise : number(g.noise, 'gyro.noise', 0, 10),
+    };
+  }
   const scope = obj.scope === undefined || obj.scope === null ? null : scopeSetup(obj.scope);
 
   return {
@@ -362,6 +379,7 @@ export function parseScenario(input: unknown): Scenario {
     temperature,
     battery,
     wheelPulses,
+    gyro,
     scope,
   };
 }

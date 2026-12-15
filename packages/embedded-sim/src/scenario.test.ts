@@ -21,6 +21,7 @@ describe('parseScenario', () => {
       temperature: [{ at: 0, value: -20 }],
       battery: [{ at: 0, value: 8.2 }],
       wheelPulses: 20,
+      gyro: { drift: 0.3, noise: 0.2 },
       scope: null,
     });
   });
@@ -55,6 +56,7 @@ describe('parseScenario', () => {
         { at: 30, value: 6.4 },
       ],
       wheelPulses: 12,
+      gyro: { drift: -1, noise: 0 },
       scope: {
         pins: [9, 10],
         trigger: { pin: 9, edge: 'fall' as const },
@@ -157,6 +159,8 @@ describe('parseScenario', () => {
       },
       'light[1] comes before the point before it',
     ],
+    [{ seconds: 5, gyro: { drift: 20 } }, 'gyro.drift must be a number from -10 to 10'],
+    [{ seconds: 5, gyro: { bias: 1 } }, 'gyro has an unknown field "bias"'],
     [{ seconds: 5, wheelPulses: 0 }, 'wheelPulses must be a number from 1 to 60'],
     [{ seconds: 5, scope: { pins: [], span: 1 } }, 'scope.pins names no pin'],
     [{ seconds: 5, scope: { pins: [4, 5, 6, 7, 13], span: 1 } }, 'scope.pins holds more than 4'],

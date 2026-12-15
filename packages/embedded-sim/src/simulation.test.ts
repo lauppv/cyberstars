@@ -228,6 +228,37 @@ describe('Simulation', () => {
     expect(report.rover.path[report.rover.path.length - 1]).toMatchObject({ z: tipped.z });
   });
 
+  it('answers a sketch on the I2C bus as the gyroscope, at its address only', () => {
+    const run = (hills: object[]) =>
+      simulate(
+        sketch('gyro'),
+        parseScenario({
+          seconds: 2.5,
+          devices: ['motors', 'gyro'],
+          gyro: { drift: 0.3, noise: 0 },
+          hills,
+        }),
+      )
+        .serial.trim()
+        .split('\r\n');
+    const [missing, whoAmI, level, turn] = run([]);
+    // Wire's "no answer to the address"
+    expect(missing).toBe('2');
+    expect(whoAmI).toBe('52');
+    expect(level).toBe('0');
+    // Tenths of °/s: 0.4 of full speed between the sides, and the drift
+    const rate = ((0.4 * MAX_SPEED) / TRACK) * (180 / Math.PI) + 0.3;
+    expect(Number(turn)).toBeCloseTo(rate * 10, -1);
+    // Its right side up the flank of a hill east of it, about 15°
+    const [, , roll] = run([{ x: 20, z: 0, r: 40, height: 6.8 }]);
+    expect(Number(roll)).toBeCloseTo((-Math.atan((6.8 * Math.PI) / 80) * 1800) / Math.PI, -1);
+  });
+
+  it('leaves the bus without an answer when no gyroscope is wired', () => {
+    const report = simulate(sketch('gyro'), parseScenario({ seconds: 0.2 }));
+    expect(report.serial.split('\r\n')[1]).toBe('FFFFFFFF');
+  });
+
   it('takes lines from base at the baud rate, and loses those sent before serial is on', () => {
     const report = simulate(
       sketch('orders'),
