@@ -16,6 +16,13 @@ import { useLive } from './useLiveRun';
 /** Below this share of real time a frame shows as slow motion */
 const SLOW = 0.9;
 
+/** What the run line says of each way the chip sleeps */
+const ASLEEP = {
+  idle: 'embeddedRun.asleepIdle',
+  light: 'embeddedRun.asleepLight',
+  deep: 'embeddedRun.asleepDeep',
+} as const;
+
 function RunLine({ runner, scenario }: { runner: LiveRunner; scenario: Scenario }) {
   const { t, i18n } = useTranslation();
   const seconds = (value: number) => tenths(value, i18n.language);
@@ -57,7 +64,7 @@ function RunLine({ runner, scenario }: { runner: LiveRunner; scenario: Scenario 
       {battery && <span data-battery>{battery}</span>}
       {asleep && (
         <span data-asleep={asleep} className="text-[var(--text3)]">
-          {t(asleep === 'deep' ? 'embeddedRun.asleepDeep' : 'embeddedRun.asleepIdle')}
+          {t(ASLEEP[asleep])}
         </span>
       )}
     </p>

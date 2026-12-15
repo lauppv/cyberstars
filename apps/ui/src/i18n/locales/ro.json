@@ -1475,6 +1475,7 @@
     "gyroReading": "{{turn}}°/s · bot {{pitch}}° · lateral {{roll}}°",
     "battery": "Baterie {{percent}}% · {{mA}} mA",
     "asleepIdle": "Cipul ațipește (idle)",
+    "asleepLight": "Cipul doarme ușor",
     "asleepDeep": "Cipul doarme adânc",
     "tipped": "S-a răsturnat",
     "tippedAt": "S-a răsturnat la x {{x}} m, z {{z}} m",

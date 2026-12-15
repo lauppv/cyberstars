@@ -80,6 +80,10 @@ describe('RoverPanel', () => {
     expect(container.querySelector('[data-asleep="deep"]')).toHaveTextContent(
       'The chip is in deep sleep',
     );
+    send(frame({ asleep: 'light' }));
+    expect(container.querySelector('[data-asleep="light"]')).toHaveTextContent(
+      'The chip is in light sleep',
+    );
     send(
       frame({ battery: { charge: 0.5, drawing: { chip: 15, motors: 400, led: 0, sensors: 3 } } }),
     );

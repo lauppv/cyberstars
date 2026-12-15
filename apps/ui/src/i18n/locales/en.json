@@ -1423,6 +1423,7 @@
     "gyroReading": "{{turn}}°/s · nose {{pitch}}° · side {{roll}}°",
     "battery": "Battery {{percent}}% · {{mA}} mA",
     "asleepIdle": "The chip naps (idle)",
+    "asleepLight": "The chip is in light sleep",
     "asleepDeep": "The chip is in deep sleep",
     "tipped": "It tipped over",
     "tippedAt": "It tipped over at x {{x}} m, z {{z}} m",
