@@ -1,4 +1,13 @@
-import { Children, Fragment, isValidElement, useRef, useState, type ReactNode } from 'react';
+import {
+  Children,
+  Fragment,
+  isValidElement,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import { flushSync } from 'react-dom';
 import { ChevronLeft, ChevronRight, GalleryHorizontal, LayoutGrid } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -15,9 +24,10 @@ const GLIDE =
 // room for three: the set in front takes the whole width, alone.
 // The row is a loop: past the last set comes the first. With `remember` the
 // set in front is kept in this browser, so the student comes back to the
-// course they left, not to the first one. A button over the row shows the
-// sets instead as the cards they were before, all at once; a `notice` (a
-// load error) stands in the same row, left of it, so neither covers the other
+// course they left, not to the first one. The left and right arrow keys turn
+// the row too. A button over the row shows the sets instead as the cards they
+// were before, all at once; a `notice` (a load error) stands in the same row,
+// left of it, so neither covers the other
 export function SetGrid({
   children,
   remember,
@@ -80,6 +90,30 @@ export function SetGrid({
     setDir(turn);
     saveFront(storageKey, keys[next]);
   };
+
+  // The left and right arrow keys turn the row from anywhere on the page.
+  // The latest turn is kept aside, so the listener is set once per view
+  const turnRef = useRef((_by: 1 | -1) => {});
+  useLayoutEffect(() => {
+    turnRef.current = (by) => go(front + by);
+  });
+  const turns = view === 'zones' && total > 1;
+  useEffect(() => {
+    if (!turns) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      // Alt + an arrow is the browser's Back and Forward
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      // In a field the arrows move the caret; under a drawer or a dialog the
+      // row is not what the student is looking at
+      const at = e.target instanceof Element ? e.target : null;
+      if (at?.closest('input, textarea, select, [contenteditable]')) return;
+      if (document.querySelector('[role="dialog"]')) return;
+      turnRef.current(e.key === 'ArrowLeft' ? -1 : 1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [turns]);
 
   // The cards as they were before the three zones: one column, two once the
   // page has the room, each card drawn as a card outside the zones
