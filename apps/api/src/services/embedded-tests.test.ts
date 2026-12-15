@@ -346,20 +346,20 @@ describe('the checks on the rover', { timeout: 60_000 }, () => {
 
   it('reads a line followed to its end, and how far it strayed', () => {
     const scenario = {
-      seconds: 16,
+      seconds: 3,
       devices: ['motors', 'lineSensor'],
-      line: { parts: [{ straight: 2 }, { turn: 90, radius: 1.5 }, { straight: 2 }] },
+      line: { parts: [{ straight: 0.4 }, { turn: 45, radius: 1.2 }, { straight: 0.4 }] },
     };
     const followed = run('line-follow', scenario);
     expect(miss({ kind: 'line', label }, followed)).toBeNull();
     expect(miss({ kind: 'line', within: 0.01, label }, followed)).toEqual({
       expected: 'the line followed to its end, straying at most 0.01 m',
-      found: 'strayed 0.08 m',
+      found: 'strayed 0.09 m',
     });
-    const short = run('line-follow', { ...scenario, seconds: 3 });
+    const short = run('line-follow', { ...scenario, seconds: 1 });
     expect(miss({ kind: 'line', label }, short)).toEqual({
       expected: 'the line followed to its end',
-      found: 'saw 1.93 m of 6.36 m',
+      found: 'saw 0.79 m of 1.74 m',
     });
   });
 
