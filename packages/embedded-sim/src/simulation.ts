@@ -117,7 +117,7 @@ export class Simulation {
   }
   private ends: number;
   /** What the chip had slept, and the LED's high cycles, at the last world step */
-  private lastDraw = { idle: 0, deep: 0, led: 0 };
+  private lastDraw = { idle: 0, light: 0, deep: 0, led: 0 };
   /** The motors' speed pins' duty over the last world steps, 0 to 1 */
   private duties = { left: 0, right: 0 };
   private readonly budget = { left: PIN_ENTRIES_MAX, truncated: false };
@@ -371,7 +371,7 @@ export class Simulation {
 
   /**
    * What the parts drew over the world step that ends at `at`: the chip by
-   * the share of it spent awake, in idle and in deep sleep, the motors by
+   * the share of it spent awake and in each kind of sleep, the motors by
    * their duty, the LED by its pin's, each wired sensor all along. An empty
    * battery ends the run there.
    */
@@ -381,10 +381,11 @@ export class Simulation {
     const { board, scenario } = this;
     const { slept } = board;
     const idle = (slept.idle - this.lastDraw.idle) / WORLD_STEP;
+    const light = (slept.light - this.lastDraw.light) / WORLD_STEP;
     const deep = (slept.deep - this.lastDraw.deep) / WORLD_STEP;
     const led = board.pins[PIN.LED].highCycles(at);
     const lit = scenario.devices.includes('led') ? (led - this.lastDraw.led) / WORLD_STEP : 0;
-    this.lastDraw = { idle: slept.idle, deep: slept.deep, led };
+    this.lastDraw = { ...slept, led };
     const sensors = (
       ['distanceSensor', 'lineSensor', 'gyro', 'lightSensor', 'temperatureSensor'] as const
     )
@@ -392,7 +393,10 @@ export class Simulation {
       .reduce((sum, device) => sum + DRAW_MA[device], 0);
     const drawing: Record<DrawPart, number> = {
       chip:
-        DRAW_MA.awake * Math.max(0, 1 - idle - deep) + DRAW_MA.idle * idle + DRAW_MA.deep * deep,
+        DRAW_MA.awake * Math.max(0, 1 - idle - light - deep) +
+        DRAW_MA.idle * idle +
+        DRAW_MA.light * light +
+        DRAW_MA.deep * deep,
       motors: scenario.devices.includes('motors')
         ? DRAW_MA.motor * (this.duties.left + this.duties.right)
         : 0,

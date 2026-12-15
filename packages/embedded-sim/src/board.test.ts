@@ -71,6 +71,59 @@ describe('Board', () => {
     expect(chip.slept.deep).toBe(2e6 - 3);
   });
 
+  // Flagged and enabled, as each part's own registers would have them
+  const TIMER0_OVERFLOW = {
+    address: 0x20,
+    flagRegister: 0x35,
+    flagMask: 1,
+    enableRegister: 0x6e,
+    enableMask: 1,
+  };
+  const TIMER2_OVERFLOW = {
+    address: 0x12,
+    flagRegister: 0x37,
+    flagMask: 1,
+    enableRegister: 0x70,
+    enableMask: 1,
+  };
+  const ADC_DONE = {
+    address: 0x2a,
+    flagRegister: 0x7a,
+    flagMask: 0x10,
+    enableRegister: 0x7a,
+    enableMask: 0x08,
+  };
+
+  it.each([
+    ['ADC noise reduction', 0xe003, TIMER2_OVERFLOW],
+    ['ADC noise reduction', 0xe003, ADC_DONE],
+    ['power-save', 0xe007, TIMER2_OVERFLOW],
+    ['extended standby', 0xe00f, TIMER2_OVERFLOW],
+  ])('sleeps lightly in %s through timer 0, until what still runs wakes it', (_, mode, wake) => {
+    // ldi r16, <SE and the mode>; out SMCR, r16; sleep; nop
+    const chip = board([mode, 0xbf03, 0x9588, 0x0000]);
+    for (let i = 0; i < 3; i++) chip.step(1e6);
+    expect(chip.sleeping).toBe('light');
+    chip.cpu.queueInterrupt(TIMER0_OVERFLOW);
+    chip.step(1e6);
+    expect(chip.sleeping).toBe('light');
+    chip.cpu.queueInterrupt(wake);
+    chip.step(2e6);
+    expect(chip.sleeping).toBe(null);
+    expect(chip.slept).toEqual({ idle: 0, light: 2e6 - 3, deep: 0 });
+  });
+
+  it.each([
+    ['power-down', 0xe005, 'deep'],
+    ['standby', 0xe00d, 'light'],
+  ])('stays asleep in %s through timer 2, whose clock stops there', (_, mode, sleep) => {
+    const chip = board([mode, 0xbf03, 0x9588, 0x0000]);
+    for (let i = 0; i < 3; i++) chip.step(1e6);
+    chip.cpu.queueInterrupt(TIMER2_OVERFLOW);
+    chip.step(1e6);
+    expect(chip.sleeping).toBe(sleep);
+  });
+
   it('wakes from power-down when the watchdog resets the chip, and runs from the start', () => {
     // inc r20 (left as it was by a reset, so it counts the starts); the
     // watchdog's timed sequence, WDCE|WDE then WDE alone (reset after 16 ms);

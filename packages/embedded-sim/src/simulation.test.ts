@@ -343,6 +343,15 @@ describe('Simulation', () => {
       expect(simulation.battery!.drawing).toEqual({ chip: 0.01, motors: 0, led: 0, sensors: 3 });
     });
 
+    it('draws 1 mA in a light sleep, between idle and power-down', () => {
+      // ldi r16, <SE, standby>; out SMCR, r16; sleep; back to the sleep
+      const program = new Uint16Array(0x4000);
+      program.set([0xe00d, 0xbf03, 0x9588, 0xcffe]);
+      const simulation = new Simulation(program, night());
+      simulation.runFor(0.01);
+      expect(simulation.battery!.drawing.chip).toBe(1);
+    });
+
     it('puts the voltage of its charge on A2', () => {
       const simulation = new Simulation(
         sketch('deep-sleep'),

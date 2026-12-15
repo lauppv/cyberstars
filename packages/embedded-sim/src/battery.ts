@@ -1,17 +1,22 @@
 // The rover's battery, when a scenario gives it a `power`: a charge that goes
 // down with what draws from it, each part's current a world step at a time.
-// The chip draws far less asleep than awake, and least in a deep sleep, so a
-// program that sleeps between its readings lives through a night that one
-// waiting in `delay` doesn't. An empty battery ends the run. Its voltage, on
+// The chip draws far less asleep than awake, less the more of it sleeps and
+// next to nothing in power-down, so a program that sleeps between its readings
+// lives through a night that one waiting in `delay` doesn't. An empty battery ends the run. Its voltage, on
 // A2 through the divider (analog.ts), follows the charge.
 //
 // The currents are a real ATmega328P's and a small rover's; the battery is
 // far smaller than a real one, so a scenario's night fits the judge's time.
 
-/** What each part draws, in mA: the chip by how it spends its time, a motor at full speed, the rest while wired */
+/**
+ * What each part draws, in mA: the chip by how it spends its time (awake, or
+ * asleep as `Sleep` in board.ts tells them apart), a motor at full speed, the
+ * rest while wired
+ */
 export const DRAW_MA = {
   awake: 15,
   idle: 4,
+  light: 1,
   deep: 0.01,
   motor: 400,
   led: 15,

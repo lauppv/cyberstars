@@ -5,6 +5,7 @@
 // device shows the same run in slow motion, as the judge's report would.
 
 import type { DrawPart } from './battery.js';
+import type { Sleep } from './board.js';
 import type { Scenario, Sensor } from './scenario.js';
 import { SCOPE_EDGES_MAX, ScopeTrace } from './scope.js';
 import { Simulation } from './simulation.js';
@@ -34,8 +35,8 @@ export interface Frame {
   gyro: { turn: number; pitch: number; roll: number } | null;
   /** The battery, when it runs down: its charge, 0 to 1, and what each part draws now, in mA */
   battery: { charge: number; drawing: Record<DrawPart, number> } | null;
-  /** The chip sleeps now: `idle`, or `deep` (every other sleep mode); null while awake */
-  asleep: 'idle' | 'deep' | null;
+  /** How the chip sleeps now (`Sleep` in board.ts); null while awake */
+  asleep: Sleep | null;
   /** The button is held down */
   pressed: boolean;
   /**
