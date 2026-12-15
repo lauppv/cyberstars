@@ -87,20 +87,22 @@ export function SetCard({
               )}
             </div>
           )}
-          {/* A long title wraps to two balanced lines at most, sized from the
-          middle zone's width, never from the window's */}
-          <h2 className="m-0 max-w-full flex items-center justify-center gap-3 text-[clamp(1.75rem,9cqi,3.5rem)] leading-[1.1] font-bold tracking-[-0.02em]">
-            <CourseMark courseKey={setKey} size={40} />
+          {/* Every title on one line, at one size: small enough for the
+          longest (Embedded Programming) beside its mark, sized from the
+          middle zone's width (less the mark and the padding), never from the
+          window's */}
+          <h2 className="m-0 max-w-full flex items-center justify-center gap-3 whitespace-nowrap text-[clamp(1rem,calc((100cqi-6rem)/12),2.125rem)] leading-[1.2] font-bold tracking-[-0.02em]">
+            <CourseMark courseKey={setKey} size={36} />
             {onOpen ? (
               <button
                 type="button"
                 onClick={onOpen}
-                className="min-w-0 line-clamp-2 text-balance p-0 bg-transparent border-0 text-inherit [font:inherit] cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-[var(--course)]"
+                className="min-w-0 truncate p-0 bg-transparent border-0 text-inherit [font:inherit] cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-[var(--course)]"
               >
                 {title}
               </button>
             ) : (
-              <span className="min-w-0 line-clamp-2 text-balance">{title}</span>
+              <span className="min-w-0 truncate">{title}</span>
             )}
           </h2>
           <p className="m-0 text-[15px] leading-relaxed text-[var(--text2)] max-w-[440px]">
