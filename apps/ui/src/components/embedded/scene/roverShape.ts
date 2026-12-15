@@ -133,8 +133,17 @@ export function treadCorners(path: readonly { x: number; z: number }[], out: Flo
   return n;
 }
 
+/**
+ * How far the line and the tracks lie over the drawn ground, in metres. They
+ * are flat strips a few centimetres wide, and over a hill's top the ground
+ * folds under them from one square to the next, so they need this much room:
+ * on the tightest hill the rover can climb, a metre wide and 30 degrees
+ * steep, a strip dips 6 mm under where it was laid.
+ */
+export const OVER = 0.012;
+
 /** The grids of ground the hills are drawn on: no finer than this many metres a square */
-const HILL_STEP = 0.25;
+const HILL_STEP = 0.1;
 /** And no more than this many squares a side */
 const HILL_SQUARES_MAX = 256;
 /** The flat ground a grid keeps round its hills, in metres */
@@ -247,6 +256,35 @@ export function gridMesh(grid: HillGrid): {
     }
   }
   return { positions, uv, index };
+}
+
+/**
+ * The ground's height at a place as the scene draws it: on a grid, where its
+ * square's triangle is there, which between the corners is not quite the
+ * ground's own height; off every grid, flat. What is painted on the ground,
+ * the line and the tracks, lies on this one, or the drawn ground would cover
+ * it where a hill's foot curves up.
+ */
+export function drawnHeight(grids: readonly HillGrid[], x: number, z: number): number {
+  for (const grid of grids) {
+    const { columns, rows, heights } = grid;
+    const u = ((x - grid.west) / grid.width) * columns;
+    const v = ((z - grid.south) / grid.depth) * rows;
+    if (u < 0 || v < 0 || u > columns || v > rows) continue;
+    const i = Math.min(Math.floor(u), columns - 1);
+    const j = Math.min(Math.floor(v), rows - 1);
+    const sw = j * (columns + 1) + i;
+    const nw = sw + columns + 1;
+    const east = u - i;
+    const north = v - j;
+    // The square's two triangles, as gridMesh splits it
+    return east >= north
+      ? heights[sw] +
+          east * (heights[sw + 1] - heights[sw]) +
+          north * (heights[nw + 1] - heights[sw + 1])
+      : heights[sw] + north * (heights[nw] - heights[sw]) + east * (heights[nw + 1] - heights[nw]);
+  }
+  return 0;
 }
 
 /**

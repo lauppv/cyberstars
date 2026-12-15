@@ -6,6 +6,8 @@ import {
   WHEEL_WIDTH,
   beamOf,
   cameraHome,
+  OVER,
+  drawnHeight,
   gridMesh,
   hillGrids,
   lineStrip,
@@ -141,7 +143,7 @@ describe('the devices of #759', () => {
 describe('hillGrids', () => {
   const flat = () => 0;
 
-  it('holds hills that stand together with a metre to spare, in squares of 25 cm', () => {
+  it('holds hills that stand together with a metre to spare, in squares of 10 cm', () => {
     expect(hillGrids([], flat)).toEqual([]);
     const [grid, ...more] = hillGrids(
       [
@@ -156,10 +158,10 @@ describe('hillGrids', () => {
       south: -3,
       width: 9.5,
       depth: 6,
-      columns: 38,
-      rows: 24,
+      columns: 95,
+      rows: 60,
     });
-    expect(grid.heights).toHaveLength(39 * 25);
+    expect(grid.heights).toHaveLength(96 * 61);
   });
 
   it('gives hills far apart a grid each, so neither coarsens the other', () => {
@@ -171,7 +173,7 @@ describe('hillGrids', () => {
       flat,
     );
     expect(grids).toHaveLength(2);
-    for (const grid of grids) expect(grid).toMatchObject({ width: 6, columns: 24, rows: 24 });
+    for (const grid of grids) expect(grid).toMatchObject({ width: 6, columns: 60, rows: 60 });
     expect(grids[1].west).toBe(297);
   });
 
@@ -198,8 +200,8 @@ describe('hillGrids', () => {
     const ground = new Ground([hill]);
     const [grid] = hillGrids([hill], (x, z) => ground.height(x, z));
     const across = grid.columns + 1;
-    // The corner at the hill's middle: 12 squares east and north of the grid's corner
-    expect(grid.heights[12 * across + 12]).toBe(3);
+    // The corner at the hill's middle: 30 squares east and north of the grid's corner
+    expect(grid.heights[30 * across + 30]).toBe(3);
     for (let i = 0; i <= grid.columns; i++) {
       expect(grid.heights[i]).toBe(0);
       expect(grid.heights[grid.rows * across + i]).toBe(0);
@@ -245,6 +247,77 @@ describe('gridMesh', () => {
       // The y of (b - a) x (c - a)
       expect((bz - az) * (cx - ax) - (bx - ax) * (cz - az)).toBeGreaterThan(0);
     }
+  });
+});
+
+describe('drawnHeight', () => {
+  const grid = {
+    west: 10,
+    south: 20,
+    width: 2,
+    depth: 1,
+    columns: 2,
+    rows: 1,
+    // South row 0, 4, 0; north row 0, 2, 8
+    heights: Float32Array.from([0, 4, 0, 0, 2, 8]),
+  };
+  const at = (x: number, z: number) => drawnHeight([grid], x, z);
+
+  it('is each corner’s height at the corner, and flat off the grids', () => {
+    expect(at(10, 20)).toBe(0);
+    expect(at(11, 20)).toBe(4);
+    expect(at(11, 21)).toBe(2);
+    expect(at(12, 21)).toBe(8);
+    expect(at(9.99, 20.5)).toBe(0);
+    expect(at(11, 21.01)).toBe(0);
+    expect(drawnHeight([], 11, 20.5)).toBe(0);
+  });
+
+  it('is on the square’s triangle between corners, split south-west to north-east', () => {
+    // The first square's diagonal runs from 0 to 2: its middle is 1, not the four corners' 1.5
+    expect(at(10.5, 20.5)).toBeCloseTo(1, 9);
+    // South-east of it, the triangle with the corner at 4; north-west, the one at 0
+    expect(at(10.75, 20.25)).toBeCloseTo(2.5, 9);
+    expect(at(10.25, 20.75)).toBeCloseTo(0.5, 9);
+    expect(at(11.5, 20)).toBeCloseTo(2, 9);
+  });
+
+  it('keeps a line and a track over the ground on the tightest hill the rover can climb', () => {
+    // A metre wide and 30 degrees at its steepest, off the grid's corners
+    const hill = { x: 0.07, z: 0.03, r: 1, height: (2 * Math.tan(Math.PI / 6)) / Math.PI };
+    const ground = new Ground([hill]);
+    const grids = hillGrids([hill], (x, z) => ground.height(x, z));
+    let sunk = 0;
+    // The line's strip and a track's, across the hill every 15 degrees
+    for (const [step, width] of [
+      [0.05, 0.1],
+      [0.1, 0.08],
+    ]) {
+      for (let turn = 0; turn < Math.PI; turn += Math.PI / 12) {
+        const points = [];
+        for (let d = -1.5; d <= 1.5; d += step) {
+          points.push({
+            x: hill.x + Math.sin(turn) * d + Math.cos(turn) * 0.11,
+            z: hill.z + Math.cos(turn) * d - Math.sin(turn) * 0.11,
+          });
+        }
+        const { positions, index } = lineStrip(points, width, (x, z) => drawnHeight(grids, x, z));
+        // Each triangle of the strip against the ground under it, at 45 places
+        for (let t = 0; t < index.length; t += 3) {
+          const [a, b, c] = [0, 1, 2].map((k) => index[t + k] * 3);
+          for (let i = 0; i <= 8; i++) {
+            for (let j = 0; i + j <= 8; j++) {
+              const [wa, wb, wc] = [i / 8, j / 8, 1 - (i + j) / 8];
+              const mix = (axis: number) =>
+                wa * positions[a + axis] + wb * positions[b + axis] + wc * positions[c + axis];
+              sunk = Math.max(sunk, drawnHeight(grids, mix(0), -mix(2)) - mix(1));
+            }
+          }
+        }
+      }
+    }
+    expect(sunk).toBeGreaterThan(0.004);
+    expect(sunk).toBeLessThan(OVER * 0.75);
   });
 });
 

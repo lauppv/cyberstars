@@ -13,6 +13,8 @@ import {
   WHEEL_WIDTH,
   beamOf,
   cameraHome,
+  OVER,
+  drawnHeight,
   gridMesh,
   hillGrids,
   lineStrip,
@@ -53,8 +55,6 @@ const LED_OFF = 0x2a0d0d;
 const LED_ON = 0xff4b4b;
 const HIT = 0xef4444;
 const PAINT = 0x1d1410;
-/** How far the line and the tracks lie over the ground, in metres, so the ground never covers them */
-const OVER = 0.004;
 /** The flat ground's side, in metres, and how much of it one picture of the sand covers */
 const GROUND_SIDE = 2400;
 const SAND_TILE = 2.4;
@@ -204,7 +204,7 @@ export function createRoverScene(
     const strip = lineStrip(
       linePoints(scenario.line),
       scenario.line.width,
-      (x, z) => heightAt(x, z) + OVER,
+      (x, z) => drawnHeight(grids, x, z) + OVER,
     );
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', new THREE.BufferAttribute(strip.positions, 3));
@@ -580,7 +580,7 @@ export function createRoverScene(
           const c = side * n * 4 + i * 4 + edge * 2;
           const v = (side * n * 2 + i * 2 + edge) * 3;
           treadPositions[v] = corners[c];
-          treadPositions[v + 1] = heightAt(corners[c], -corners[c + 1]) + OVER;
+          treadPositions[v + 1] = drawnHeight(grids, corners[c], -corners[c + 1]) + OVER;
           treadPositions[v + 2] = corners[c + 1];
         }
       }
