@@ -35,6 +35,11 @@ const STEP = 0.05;
 /** The grid that finds the parts of the line near a place, in metres a cell */
 const CELL = 1;
 /**
+ * The furthest from the line the run tells apart, in metres: past it the
+ * sensor is just far, so a check's `within` has to be below it to ever fail
+ */
+export const WANDER_MAX = CELL;
+/**
  * The most of the line the sensor may skip and still be following it, in
  * metres: a corner cut, never a part further along that passes nearby
  */
@@ -211,7 +216,7 @@ export class LineSensor {
     const over = distance < width / 2 + SPOT / 2;
     if (over && p.touched === null) p.touched = cycle;
     if (p.touched === null || p.end !== null) return;
-    p.wander = Math.max(p.wander, Math.min(distance, CELL));
+    p.wander = Math.max(p.wander, Math.min(distance, WANDER_MAX));
     if (!over) return;
     // Only the line up to a little past where it has got counts: where the
     // line comes back near itself or crosses, the part further along is

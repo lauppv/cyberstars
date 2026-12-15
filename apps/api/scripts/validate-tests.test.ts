@@ -684,6 +684,9 @@ describe('auditEmbeddedSpec', () => {
     expect(one({ kind: 'line', within: 0, label: 'x' }, line)).toEqual([
       'case 0: line: within must be a number above 0',
     ]);
+    expect(one({ kind: 'line', within: 1, label: 'x' }, line)).toEqual([
+      'case 0: line: within must be below 1 m, the furthest a run tells apart',
+    ]);
     const power = { seconds: 5, power: { capacity: 0.04 } };
     expect(one({ kind: 'battery', min: 0.5, label: 'x' }, power)).toEqual([]);
     expect(one({ kind: 'battery', label: 'x' })).toEqual([

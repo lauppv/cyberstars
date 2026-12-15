@@ -114,8 +114,9 @@ interface HeadingCheck extends CheckBase {
 }
 
 /**
- * The line sensor saw the scenario's line to its end, and when `within` is
- * set never strayed more than that many metres from its middle on the way
+ * The line sensor followed the scenario's line to its end, and when `within`
+ * is set (below 1 m, the furthest a run tells apart) never strayed more than
+ * that many metres from its middle on the way
  */
 interface LineCheck extends CheckBase {
   kind: 'line';

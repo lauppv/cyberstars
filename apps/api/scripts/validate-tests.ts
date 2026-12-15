@@ -48,6 +48,7 @@ import {
   EMBEDDED_LESSON_SECONDS_MAX,
   type EmbeddedTestsSpec,
 } from '@cyberstars/shared/embeddedTests';
+import { WANDER_MAX } from '@cyberstars/embedded-sim/line';
 import { ScenarioError, parseScenario, type Scenario } from '@cyberstars/embedded-sim/scenario';
 import { PIN_COUNT } from '@cyberstars/embedded-sim/wiring';
 import { isValidWebPath, parseWebFiles } from '@cyberstars/shared/webFiles';
@@ -1099,6 +1100,10 @@ function auditEmbeddedCheck(check: Record<string, unknown>, scenario: Scenario |
       break;
     case 'line':
       positive('within', false);
+      // The run notes no straying further than that, so such a bound never fails
+      if (isNumber(check.within) && check.within >= WANDER_MAX) {
+        problems.push(`line: within must be below ${WANDER_MAX} m, the furthest a run tells apart`);
+      }
       if (scenario && !scenario.devices.includes('lineSensor')) {
         problems.push("line: needs the scenario's lineSensor");
       }
