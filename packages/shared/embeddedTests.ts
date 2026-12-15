@@ -145,6 +145,11 @@ export interface EmbeddedTestCase {
 }
 
 export interface EmbeddedTestsSpec {
+  /**
+   * A "fix it" lesson: its starter is a whole program with one bug, and its
+   * solution may change only a few of the starter's lines (check-tests)
+   */
+  fix?: boolean;
   cases: EmbeddedTestCase[];
 }
 

@@ -1105,6 +1105,11 @@ function auditEmbeddedCheck(check: Record<string, unknown>, scenario: Scenario |
 // Pure checker: what is wrong with an embedded lesson's tests file
 export function auditEmbeddedSpec(spec: EmbeddedTestsSpec): string[] {
   const messages: string[] = [];
+  const unknown = Object.keys(spec).find((key) => !['fix', 'cases'].includes(key));
+  if (unknown) messages.push(`unknown key "${unknown}"`);
+  if (spec.fix !== undefined && typeof spec.fix !== 'boolean') {
+    messages.push('fix must be true or false');
+  }
   const cases = Array.isArray(spec.cases) ? spec.cases : [];
   if (cases.length === 0) messages.push('no cases');
   const names = new Set<string>();
@@ -1181,11 +1186,24 @@ function checkEmbeddedCourses(problems: Problem[]): void {
           });
           continue;
         }
-        const spec = JSON.parse(
-          fs.readFileSync(path.join(dir, `${slug}${TESTS_SUFFIX}`), 'utf8'),
-        ) as EmbeddedTestsSpec;
+        const read = (from: string) =>
+          JSON.parse(
+            fs.readFileSync(path.join(from, `${slug}${TESTS_SUFFIX}`), 'utf8'),
+          ) as EmbeddedTestsSpec;
+        const spec = read(dir);
         for (const message of auditEmbeddedSpec(spec)) {
           problems.push({ courseKey, slug, message: `${where}${slug}: ${message}` });
+        }
+        // Whether it is a "fix it" lesson is the lesson's, in both languages
+        const englishSpec = path.join(baseDir, `${slug}${TESTS_SUFFIX}`);
+        if (where === 'ro/' && fs.existsSync(englishSpec)) {
+          if (Boolean(read(baseDir).fix) !== Boolean(spec.fix)) {
+            problems.push({
+              courseKey,
+              slug,
+              message: `ro/${slug}: fix differs from the English tests'`,
+            });
+          }
         }
       }
     }

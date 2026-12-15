@@ -599,6 +599,15 @@ describe('auditEmbeddedSpec', () => {
   const one = (check: object, scenario: object = { seconds: 5, devices: ['motors', 'led'] }) =>
     audit([{ name: 'A case', visible: true, scenario, checks: [check] }]);
 
+  it('marks a "fix it" lesson with fix, true or false, and knows no other top-level key', () => {
+    const cases = [{ name: 'Blinks', visible: true, scenario: { seconds: 3 }, checks: [blink] }];
+    const spec = (extra: object) => ({ ...extra, cases }) as unknown as EmbeddedTestsSpec;
+    expect(auditEmbeddedSpec(spec({ fix: true }))).toEqual([]);
+    expect(auditEmbeddedSpec(spec({ fix: false }))).toEqual([]);
+    expect(auditEmbeddedSpec(spec({ fix: 'yes' }))).toEqual(['fix must be true or false']);
+    expect(auditEmbeddedSpec(spec({ fixed: true }))).toEqual(['unknown key "fixed"']);
+  });
+
   it('passes a spec the judge reads', () => {
     expect(
       audit([
