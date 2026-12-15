@@ -4,6 +4,7 @@
 // can; when it can't, the run goes slower and never skips ahead, so a slow
 // device shows the same run in slow motion, as the judge's report would.
 
+import type { DrawPart } from './battery.js';
 import type { Scenario, Sensor } from './scenario.js';
 import { SCOPE_EDGES_MAX, ScopeTrace } from './scope.js';
 import { Simulation } from './simulation.js';
@@ -27,6 +28,14 @@ export interface Frame {
   floating: boolean[];
   /** The voltage on each wired analog sensor's pin, before the noise */
   analog: Partial<Record<Sensor, number>>;
+  /** The voltage on the line sensor's pin, before the noise, when it is wired */
+  line: number | null;
+  /** What the gyroscope measures, without its errors, when it is wired: °/s turning right, degrees of tilt */
+  gyro: { turn: number; pitch: number; roll: number } | null;
+  /** The battery, when it runs down: its charge, 0 to 1, and what each part draws now, in mA */
+  battery: { charge: number; drawing: Record<DrawPart, number> } | null;
+  /** The chip sleeps now: `idle`, or `deep` (every other sleep mode); null while awake */
+  asleep: 'idle' | 'deep' | null;
   /** The button is held down */
   pressed: boolean;
   /**
@@ -68,6 +77,12 @@ export interface Frame {
     crashedInto: number | null;
     /** Its bumper is pressed against a rock */
     bumping: boolean;
+    /** It tipped over on a slope */
+    tipped: boolean;
+    /** The ground's height under it, in metres, and its tilt in degrees: nose up, right side down */
+    y: number;
+    pitch: number;
+    roll: number;
   };
   /** Simulated time over wall time for this frame: 1 keeps up, below 1 is slow motion */
   pace: number;
@@ -106,6 +121,11 @@ export class LiveRun {
     return this.simulation.done;
   }
 
+  /** The student typed a line in the serial monitor: base sends it */
+  send(text: string): void {
+    this.simulation.send(text);
+  }
+
   /** The student pressed the button on the page, or let it go */
   press(down: boolean): void {
     this.simulation.button?.set(down);
@@ -130,7 +150,7 @@ export class LiveRun {
 
   /** How the run stands now, from the end of the last frame */
   frame(pace = 1): Frame {
-    const { board, rover, distanceSensor } = this.simulation;
+    const { board, rover, distanceSensor, gyro, lineSensor, battery } = this.simulation;
     const cycle = this.simulation.cycle;
     const span = cycle - this.lastCycle;
     const levels: (0 | 1)[] = [];
@@ -158,6 +178,16 @@ export class LiveRun {
       outputs,
       floating,
       analog: { ...this.simulation.analog.volts },
+      line: lineSensor ? lineSensor.volts : null,
+      gyro: gyro
+        ? {
+            turn: (rover.turnRate * 180) / Math.PI,
+            pitch: (rover.pitch * 180) / Math.PI,
+            roll: (rover.roll * 180) / Math.PI,
+          }
+        : null,
+      battery: battery ? { charge: battery.charge, drawing: { ...battery.drawing } } : null,
+      asleep: board.sleeping,
       pressed: this.simulation.button?.pressed ?? false,
       ping: ping
         ? {
@@ -178,6 +208,10 @@ export class LiveRun {
         crashed: rover.crashedInto !== null,
         crashedInto: rover.crashedInto,
         bumping: rover.touching !== null,
+        tipped: rover.tipped,
+        y: rover.ground?.height(rover.x, rover.z) ?? 0,
+        pitch: (rover.pitch * 180) / Math.PI,
+        roll: (rover.roll * 180) / Math.PI,
       },
       pace,
       done: this.simulation.done,

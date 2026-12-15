@@ -116,4 +116,42 @@ describe('LiveRun', () => {
     expect(last.pressed).toBe(false);
     expect(last.floating[PIN.BUTTON]).toBe(true);
   });
+
+  it('shows the gyroscope, the line sensor, the battery, the tilt and a deep sleep', () => {
+    const run = new LiveRun(
+      sketch('line-follow'),
+      parseScenario({
+        seconds: 5,
+        devices: ['motors', 'gyro', 'lineSensor'],
+        hills: [{ x: 20, z: 0, r: 40, height: 6.8 }],
+        line: { parts: [{ straight: 3 }] },
+        power: { capacity: 1 },
+      }),
+    );
+    const last = playFor(run, 0.5).at(-1)!;
+    expect(last.line).toBeGreaterThanOrEqual(0.4);
+    expect(last.line).toBeLessThanOrEqual(4.6);
+    expect(last.gyro!.roll).toBeCloseTo(last.rover.roll, 9);
+    expect(last.rover.roll).toBeLessThan(-10);
+    expect(last.rover.y).toBeGreaterThan(0);
+    expect(last.rover.tipped).toBe(false);
+    expect(last.battery!.charge).toBeLessThan(1);
+    expect(last.battery!.drawing.motors).toBeGreaterThan(200);
+    expect(last.asleep).toBeNull();
+
+    const sleeper = new LiveRun(sketch('deep-sleep'), parseScenario({ seconds: 5 }));
+    const frame = playFor(sleeper, 0.5).at(-1)!;
+    expect(frame.asleep).toBe('deep');
+    expect([frame.line, frame.gyro, frame.battery]).toEqual([null, null, null]);
+  });
+
+  it('sends a line typed in the serial monitor to the sketch', () => {
+    const run = new LiveRun(sketch('orders'), parseScenario({ seconds: 5 }));
+    playFor(run, 0.1);
+    run.send('LEFT');
+    const serial = playFor(run, 0.3)
+      .map((frame) => frame.serial)
+      .join('');
+    expect(serial).toBe('got LEFT\r\n');
+  });
 });
