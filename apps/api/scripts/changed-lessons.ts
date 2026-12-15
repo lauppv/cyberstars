@@ -122,7 +122,12 @@ export const RUNTIME_FILES: Record<Runtime, string[]> = {
   ],
   // A folder (ending in /) stands for every file in it but its tests
   [EMBEDDED_LANGUAGE]: [
+    'apps/api/scripts/fix-lesson.ts',
     'apps/api/src/runtimes/embedded-sandbox/',
+    'apps/api/src/services/c-analysis.ts',
+    'apps/api/src/services/wasm/tree-sitter-c.wasm',
+    'apps/api/src/services/web-tests.ts',
+    'packages/embedded-sim/package.json',
     'apps/api/src/services/embedded-build.ts',
     'apps/api/src/services/embedded-runner.ts',
     'apps/api/src/services/embedded-tests.ts',
