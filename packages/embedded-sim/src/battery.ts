@@ -73,3 +73,12 @@ export class Battery {
     this.charge = Math.max(0, this.charge - mAh / this.capacity);
   }
 }
+
+/**
+ * A charge, 0 to 1, as the whole percent the page and the judge both say is
+ * left: rounded down, so a battery just under a bound never reads as the bound
+ */
+export function percentLeft(charge: number): number {
+  // The sliver keeps a charge like 0.57, a hair under 57 once multiplied, at 57
+  return Math.max(0, Math.floor(charge * 100 + 1e-9));
+}

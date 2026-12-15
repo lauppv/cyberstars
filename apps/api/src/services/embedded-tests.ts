@@ -1,6 +1,7 @@
 import fs from 'fs';
 import { dockerConverse, dockerExec, killLeftovers } from '@cyberstars-framework/sandbox/docker';
 import { AppError } from '@cyberstars-framework/server-kit/errors';
+import { percentLeft } from '@cyberstars/embedded-sim/battery';
 import { headingAt } from '@cyberstars/embedded-sim/path';
 import { parseScenario, type Scenario } from '@cyberstars/embedded-sim/scenario';
 import type { Report } from '@cyberstars/embedded-sim/simulation';
@@ -398,12 +399,13 @@ export function missOf(check: EmbeddedCheck, report: Report, lang: Lang): Miss |
 
     case 'battery': {
       const battery = report.battery;
-      const percent = (share: number) => number(share * 100, lang, 0);
-      const expected = check.min === undefined ? w.lasts : w.keeps(percent(check.min));
+      const expected =
+        check.min === undefined ? w.lasts : w.keeps(number(check.min * 100, lang, 1));
       if (!battery) return { expected, found: w.nothing };
       if (battery.empty !== null) return { expected, found: w.empty(t(battery.empty)) };
       if (check.min !== undefined && battery.charge < check.min) {
-        return { expected, found: w.left(percent(battery.charge)) };
+        // The page's own number, rounded down, so it reads under the bound it missed
+        return { expected, found: w.left(String(percentLeft(battery.charge))) };
       }
       return null;
     }

@@ -370,7 +370,18 @@ describe('the checks on the rover', { timeout: 60_000 }, () => {
     expect(miss({ kind: 'battery', label }, asleep)).toBeNull();
     expect(miss({ kind: 'battery', min: 0.99, label }, asleep)).toEqual({
       expected: 'the battery keeping at least 99%',
-      found: `${Math.round(asleep.battery!.charge * 100)}% left`,
+      found: '98% left',
+    });
+    // A hair under the bound reads under it, as on the page, not as the bound
+    const almost: Report = { ...asleep, battery: { charge: 0.4996, used: 0, empty: null } };
+    expect(miss({ kind: 'battery', min: 0.5, label }, almost)).toEqual({
+      expected: 'the battery keeping at least 50%',
+      found: '49% left',
+    });
+    expect(miss({ kind: 'battery', min: 0.495, label }, almost, 'ro')).toBeNull();
+    expect(miss({ kind: 'battery', min: 0.505, label }, almost, 'ro')).toEqual({
+      expected: 'bateria păstrând cel puțin 50,5%',
+      found: '49% rămas',
     });
     const awake = run('night-delay', night);
     expect(miss({ kind: 'battery', label }, awake, 'ro')).toEqual({

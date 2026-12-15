@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { percentLeft } from '@cyberstars/embedded-sim/battery';
 import type { Scenario } from '@cyberstars/embedded-sim/scenario';
 import type { LiveRunner, LiveState } from './liveRun';
 import { LiveBoard } from './LiveBoard';
@@ -40,7 +41,7 @@ function RunLine({ runner, scenario }: { runner: LiveRunner; scenario: Scenario 
     const mA = Object.values(b.drawing).reduce((sum, value) => sum + value, 0);
     const whole = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: mA < 1 ? 2 : 0 });
     return t('embeddedRun.battery', {
-      percent: Math.ceil(b.charge * 100),
+      percent: percentLeft(b.charge),
       mA: whole.format(s.status === 'running' ? mA : 0),
     });
   });

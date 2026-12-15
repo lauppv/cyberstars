@@ -76,7 +76,8 @@ describe('RoverPanel', () => {
         battery: { charge: 0.981, drawing: { chip: 0.01, motors: 0, led: 0, sensors: 0 } },
       }),
     );
-    expect(container.querySelector('[data-battery]')).toHaveTextContent('Battery 99% · 0.01 mA');
+    // Rounded down, as the judge says it
+    expect(container.querySelector('[data-battery]')).toHaveTextContent('Battery 98% · 0.01 mA');
     expect(container.querySelector('[data-asleep="deep"]')).toHaveTextContent(
       'The chip is in deep sleep',
     );
