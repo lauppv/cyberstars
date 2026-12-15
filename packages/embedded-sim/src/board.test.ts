@@ -71,6 +71,20 @@ describe('Board', () => {
     expect(chip.slept.deep).toBe(2e6 - 3);
   });
 
+  it('wakes from power-down when the watchdog resets the chip, and runs from the start', () => {
+    // inc r20 (left as it was by a reset, so it counts the starts); the
+    // watchdog's timed sequence, WDCE|WDE then WDE alone (reset after 16 ms);
+    // power-down; sleep; back to the sleep
+    const chip = board([
+      0x9543, 0xe108, 0x9300, 0x0060, 0xe008, 0x9300, 0x0060, 0xe015, 0xbf13, 0x9588, 0xcfff,
+    ]);
+    const end = 16_000 * 100;
+    while (chip.cpu.cycles < end) chip.step(end);
+    // A start, then one every 16 ms
+    expect(chip.cpu.data[20]).toBeGreaterThanOrEqual(6);
+    expect(chip.slept.deep).toBeGreaterThan(end * 0.99);
+  });
+
   it('records the pins the parts drive on their own budget, leaving the chip its own', () => {
     const chip = { left: 100, truncated: false };
     const world = { left: 10, truncated: false };

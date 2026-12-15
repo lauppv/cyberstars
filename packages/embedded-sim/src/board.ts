@@ -243,8 +243,14 @@ export class Board {
       // The clock event runs, but an interrupt that can't wake the chip stays
       // waiting: with the I bit cleared for the tick, none is taken
       const sreg = cpu.data[SREG];
+      const before = cpu.pc;
       cpu.data[SREG] = sreg & 0x7f;
       cpu.tick();
+      if (cpu.pc !== before) {
+        // The watchdog reset the chip: it starts again awake, its I bit off as after a reset
+        this.sleeping = null;
+        return;
+      }
       cpu.data[SREG] = sreg;
       if (this.deepWakeWaiting()) {
         this.sleeping = null;
