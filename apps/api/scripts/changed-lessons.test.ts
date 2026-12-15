@@ -16,6 +16,14 @@ const REPO_ROOT = path.resolve(import.meta.dirname, '../../..');
 const targetsOf = (shards: ReturnType<typeof planChecks>) =>
   shards.flatMap((s) => s.targets.split(' '));
 
+// The embedded course plans lessons only once it has some (#760)
+const EMBEDDED_LESSONS = path.join(REPO_ROOT, 'packages/content/lessons/embedded');
+const withEmbedded = (runtimes: string[]) =>
+  fs.existsSync(EMBEDDED_LESSONS) &&
+  fs.readdirSync(EMBEDDED_LESSONS).some((f) => f.endsWith('-tests.json'))
+    ? [...runtimes, 'embedded']
+    : runtimes;
+
 // 'java 2/7' -> 'java', 'web' -> 'web'.
 const runtimeOf = (name: string) => name.split(' ')[0] as keyof typeof SECONDS_PER_LESSON;
 
@@ -121,25 +129,17 @@ describe('planChecks', () => {
 
   it('grades every language when the judge engine shared by all of them changed', () => {
     const shards = planChecks(['apps/api/src/services/lesson-tests.service.ts']);
-    expect([...new Set(shards.map((s) => runtimeOf(s.name)))]).toEqual([
-      'python',
-      'c',
-      'java',
-      'web',
-      'linux',
-    ]);
+    expect([...new Set(shards.map((s) => runtimeOf(s.name)))]).toEqual(
+      withEmbedded(['python', 'c', 'java', 'web', 'linux']),
+    );
     expectShardsFit(shards);
   });
 
   it("grades every language when the judge's shared types changed", () => {
     const shards = planChecks(['packages/shared/tests.ts']);
-    expect([...new Set(shards.map((s) => runtimeOf(s.name)))]).toEqual([
-      'python',
-      'c',
-      'java',
-      'web',
-      'linux',
-    ]);
+    expect([...new Set(shards.map((s) => runtimeOf(s.name)))]).toEqual(
+      withEmbedded(['python', 'c', 'java', 'web', 'linux']),
+    );
     expectShardsFit(shards);
   });
 
@@ -160,7 +160,9 @@ describe('planChecks', () => {
 
   it('grades one lesson per language when only the planner or its workflow changed', () => {
     const shards = planChecks(['.github/workflows/lesson-tests.yml']);
-    expect(shards.map((s) => s.name)).toEqual(['python', 'c', 'java', 'web', 'linux']);
+    expect(shards.map((s) => s.name)).toEqual(
+      withEmbedded(['python', 'c', 'java', 'web', 'linux']),
+    );
     for (const s of shards) expect(s.targets).toMatch(/^[a-z-]+\/[a-z0-9-]+:en$/);
   });
 
