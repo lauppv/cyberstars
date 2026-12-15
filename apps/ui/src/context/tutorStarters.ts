@@ -97,9 +97,8 @@ export interface StudentState {
 
 // What the student is learning now (CYB-69), from the lessons opened in the
 // last week: the one left unfinished, then a quiz on the one finished last
-// and what its idea is used for.
-// One away for longer is offered where they left off, and one who never
-// opened a lesson nothing.
+// and what its idea is used for. One away for longer is offered where they
+// left off, and one who never opened a lesson nothing.
 function fromProgress({ progress, now }: StudentState): TutorStarter[] {
   const opened = Object.values(progress)
     .flatMap((course) => course.lessons)
@@ -124,9 +123,9 @@ function fromProgress({ progress, now }: StudentState): TutorStarter[] {
 
 // The three questions a new general conversation offers. A student who has
 // opened a lesson gets them from that, then the one fitting the page. A new
-// account gets the page's first, then the first lesson of what it
-// picked and questions for its level and picks, the same ones for the same
-// state; one the app knows nothing about gets them at random.
+// account gets the page's first, then the first lesson of what it picked and
+// questions for its level and picks, the same ones for the same state; one
+// the app knows nothing about gets them at random.
 export function pickStarters(pathname: string, student: StudentState): TutorStarter[] {
   const fits = PAGE_STARTERS.find(([path]) => pathname.startsWith(path))?.[1];
   const picked = fits ? [fits] : [];
