@@ -166,12 +166,13 @@ export interface Scenario {
   beam: 'wide' | 'narrow';
   light: Curve;
   temperature: Curve;
-  battery: Curve;
+  /** The battery's voltage over the run; null when `power` says it */
+  battery: Curve | null;
   /**
    * The battery as a charge that runs down (`battery.ts`): mAh when full and
    * the share of it it starts with, 0 to 1; an empty one ends the run, and
-   * its voltage follows the charge in place of the `battery` curve. Null, the
-   * battery never runs down.
+   * its voltage follows the charge, so the scenario gives no `battery` curve.
+   * Null, the battery never runs down.
    */
   power: { capacity: number; charge: number } | null;
   /** The wheel counters' pulses for one turn of a wheel */
@@ -371,10 +372,9 @@ export function parseScenario(input: unknown): Scenario {
   const beam = (obj.beam as Scenario['beam'] | undefined) ?? 'wide';
   const light = curve(obj.light, 'light', seconds);
   const temperature = curve(obj.temperature, 'temperature', seconds);
-  const battery = curve(obj.battery, 'battery', seconds);
   let power: Scenario['power'] = null;
   if (obj.power !== undefined && obj.power !== null) {
-    if (obj.battery !== undefined) {
+    if (obj.battery !== undefined && obj.battery !== null) {
       throw new ScenarioError('battery and power both say the voltage: give one');
     }
     const p = fields(obj.power, 'power');
@@ -384,6 +384,7 @@ export function parseScenario(input: unknown): Scenario {
       charge: p.charge === undefined ? 1 : number(p.charge, 'power.charge', 0.01, 1),
     };
   }
+  const battery = power ? null : curve(obj.battery ?? undefined, 'battery', seconds);
   const wheelPulses =
     obj.wheelPulses === undefined ? 20 : integer(obj.wheelPulses, 'wheelPulses', 1, 60);
   let gyro = { ...GYRO_DEFAULTS };
