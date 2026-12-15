@@ -364,7 +364,8 @@ describe('the checks on the rover', { timeout: 60_000 }, () => {
   });
 
   it('reads a battery that lasted the run, and what it kept', () => {
-    const night = { seconds: 20, power: { capacity: 0.04 } };
+    // 36 mA·s: the chip awake all along empties it in 2.4 s
+    const night = { seconds: 6, power: { capacity: 0.01 } };
     const asleep = run('deep-sleep', night);
     expect(miss({ kind: 'battery', label }, asleep)).toBeNull();
     expect(miss({ kind: 'battery', min: 0.99, label }, asleep)).toEqual({
@@ -374,7 +375,7 @@ describe('the checks on the rover', { timeout: 60_000 }, () => {
     const awake = run('night-delay', night);
     expect(miss({ kind: 'battery', label }, awake, 'ro')).toEqual({
       expected: 'bateria ținând toată cursa',
-      found: expect.stringMatching(/^bateria goală la 9,\d+ s$/),
+      found: expect.stringMatching(/^bateria goală la 2,\d+ s$/),
     });
     expect(miss({ kind: 'battery', label })).toEqual({
       expected: 'the battery lasting the run',
