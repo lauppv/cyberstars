@@ -383,6 +383,42 @@ describe('the checks on the rover', { timeout: 60_000 }, () => {
     });
   });
 
+  it('fails what should go on after the battery ran empty', () => {
+    // The drive run as if planned longer, its battery empty where it stops
+    const died: Report = {
+      ...drive,
+      battery: { charge: 0, used: 0.01, empty: drive.cycles },
+    };
+    const found = 'the battery empty at 2 s';
+    expect(miss({ kind: 'blink', pin: 13, period: 0.5, label }, died)).toEqual({
+      expected: 'HIGH every 0.5 s',
+      found,
+    });
+    expect(miss({ kind: 'level', pin: 13, at: 3, level: 1, label }, died)).toEqual({
+      expected: 'HIGH at 3 s',
+      found,
+    });
+    expect(miss({ kind: 'duty', pin: 5, duty: 200 / 256, to: 5, label }, died)).toEqual({
+      expected: 'HIGH 78% of the time',
+      found,
+    });
+    expect(miss({ kind: 'heading', degrees: 0, within: 5, from: 1, label }, died, 'ro')).toEqual({
+      expected: 'orientat spre 0° (±5°) de la 1 s până la 2 s',
+      found: 'bateria goală la 2 s',
+    });
+    // What ends before it is read as ever
+    expect(miss({ kind: 'blink', pin: 13, period: 0.5, to: 1.5, label }, died)).toBeNull();
+    expect(miss({ kind: 'duty', pin: 5, duty: 200 / 256, to: 2, label }, died)).toBeNull();
+    expect(
+      miss({ kind: 'heading', degrees: 0, within: 5, from: 1, to: 2, label }, died),
+    ).toBeNull();
+    // And so is what holds for a rover that stopped, or says what it got done
+    expect(miss({ kind: 'neverHigh', pin: 12, label }, died)).toBeNull();
+    expect(miss({ kind: 'noCrash', label }, died)).toBeNull();
+    expect(miss({ kind: 'heading', degrees: 0, within: 5, label }, died)).toBeNull();
+    expect(miss({ kind: 'distance', min: 1, label }, died)).toBeNull();
+  });
+
   it("speaks the spec's language", () => {
     expect(miss({ kind: 'blink', pin: 13, period: 1, label }, drive, 'ro')).toEqual({
       expected: 'HIGH la fiecare 1 s',

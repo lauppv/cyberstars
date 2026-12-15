@@ -123,7 +123,12 @@ interface LineCheck extends CheckBase {
   within?: number;
 }
 
-/** The battery (the scenario's `power`) never ran empty, and kept at least `min` of its charge, 0 to 1 */
+/**
+ * The battery (the scenario's `power`) never ran empty, and kept at least
+ * `min` of its charge, 0 to 1. An empty battery ends the run there, and a
+ * level, blink, duty or held heading check that reaches past that moment
+ * fails too, saying when the battery ran empty.
+ */
 interface BatteryCheck extends CheckBase {
   kind: 'battery';
   min?: number;

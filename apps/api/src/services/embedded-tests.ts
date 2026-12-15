@@ -194,10 +194,25 @@ export function missOf(check: EmbeddedCheck, report: Report, lang: Lang): Miss |
   const w = WORDS[lang];
   const t = (cycles: number) => time(cycles, report.clockHz, lang);
   if (readsCutPin(check, report)) return 'busy';
+  /**
+   * An empty battery ends the run early, and a check of what the rover does
+   * up to a moment after that (`to` in seconds, or the run's planned end)
+   * has nothing to read there: it fails, saying when the battery ran empty.
+   * `neverHigh` and `noCrash` hold for a rover that stopped, and the rest
+   * read what the run got done, so they go on as they are.
+   */
+  const cutShort = (expected: string, to: number | undefined): Miss | null => {
+    const empty = report.battery?.empty ?? null;
+    if (empty === null) return null;
+    if (to !== undefined && Math.round(to * report.clockHz) <= empty) return null;
+    return { expected, found: w.empty(t(empty)) };
+  };
 
   switch (check.kind) {
     case 'level': {
       const at = Math.round(check.at * report.clockHz);
+      const dead = cutShort(w.at(level(check.level), t(at)), check.at);
+      if (dead) return dead;
       // A check at the run's end reads the pin as the run left it: the cycle
       // the run stopped at is past the last one it ran
       const found = levelAt(pinPulses(report, check.pin), Math.min(at, report.cycles - 1));
@@ -214,6 +229,8 @@ export function missOf(check: EmbeddedCheck, report: Report, lang: Lang): Miss |
         check.high === undefined
           ? w.every(t(period))
           : `${w.every(t(period))}, ${w.highFor(t(Math.round(check.high * report.clockHz)))}`;
+      const dead = cutShort(expected, check.to);
+      if (dead) return dead;
       const runs = risesIn(pulses, from, to);
       const rises = runs.reduce((sum, run) => sum + run.count, 0);
       if (rises < 2) return { expected, found: rises === 0 ? w.never : w.once };
@@ -249,6 +266,8 @@ export function missOf(check: EmbeddedCheck, report: Report, lang: Lang): Miss |
 
     case 'duty': {
       const [from, to] = span(check, report);
+      const dead = cutShort(w.share(number(check.duty * 100, lang, 0)), check.to);
+      if (dead) return dead;
       if (to <= from) return null;
       const share = highTime(pinPulses(report, check.pin), from, to) / (to - from);
       if (Math.abs(share - check.duty) <= (check.within ?? DUTY_WITHIN)) return null;
@@ -348,6 +367,8 @@ export function missOf(check: EmbeddedCheck, report: Report, lang: Lang): Miss |
       while (start + 1 < path.length && path[start + 1].at <= from) start++;
       const held = path.slice(start).filter((point) => point.at <= to);
       const during = w.during(t(from), t(to));
+      const dead = cutShort(expected + during, check.to);
+      if (dead) return dead;
       const worst = held.find((point) => off(point.heading) > check.within);
       if (!worst) return null;
       return {
