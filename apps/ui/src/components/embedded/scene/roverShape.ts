@@ -133,28 +133,120 @@ export function treadCorners(path: readonly { x: number; z: number }[], out: Flo
   return n;
 }
 
-/** The grid of ground the hills are drawn on: no finer than this many metres a square */
+/** The grids of ground the hills are drawn on: no finer than this many metres a square */
 const HILL_STEP = 0.25;
 /** And no more than this many squares a side */
 const HILL_SQUARES_MAX = 256;
+/** The flat ground a grid keeps round its hills, in metres */
+const HILL_MARGIN = 1;
 
 /**
- * The square of ground that holds every hill, where the scene raises a grid
- * over the flat ground: its middle on the simulation's ground, its side in
- * metres and how many squares a side. Null without hills. Each hill falls
- * to nothing at its edge, so the grid's own edge lies flat on the ground.
+ * A stretch of ground the scene raises as a grid over the flat ground: its
+ * west and south edges on the simulation's ground, how far it goes east
+ * (`width`) and north (`depth`), in metres, how many squares each way, and
+ * its corners' heights, row by row from the south-west corner eastwards.
  */
-export function hillArea(
+export interface HillGrid {
+  west: number;
+  south: number;
+  width: number;
+  depth: number;
+  columns: number;
+  rows: number;
+  heights: Float32Array;
+}
+
+/**
+ * The grids that hold the hills, `height` giving the ground's height at a
+ * place. Hills that touch or stand within two margins of each other share a
+ * grid; hills far apart get one each, so a far hill never coarsens the
+ * squares of the one the rover is on. Each hill falls to nothing at its edge
+ * and no grid reaches another's hills, so a grid's own edge lies flat.
+ */
+export function hillGrids(
   hills: readonly Hill[],
-): { x: number; z: number; size: number; squares: number } | null {
-  if (!hills.length) return null;
-  const west = Math.min(...hills.map((h) => h.x - h.r));
-  const east = Math.max(...hills.map((h) => h.x + h.r));
-  const south = Math.min(...hills.map((h) => h.z - h.r));
-  const north = Math.max(...hills.map((h) => h.z + h.r));
-  const size = Math.max(east - west, north - south) + 2;
-  const squares = Math.min(HILL_SQUARES_MAX, Math.ceil(size / HILL_STEP));
-  return { x: (west + east) / 2, z: (south + north) / 2, size, squares };
+  height: (x: number, z: number) => number,
+): HillGrid[] {
+  type Box = { west: number; east: number; south: number; north: number };
+  const meet = (a: Box, b: Box) =>
+    a.west < b.east && b.west < a.east && a.south < b.north && b.south < a.north;
+  const boxes: Box[] = [];
+  for (const hill of hills) {
+    let box: Box = {
+      west: hill.x - hill.r - HILL_MARGIN,
+      east: hill.x + hill.r + HILL_MARGIN,
+      south: hill.z - hill.r - HILL_MARGIN,
+      north: hill.z + hill.r + HILL_MARGIN,
+    };
+    // A box grown over one neighbour may now reach another: again until none
+    for (let i = 0; i < boxes.length; ) {
+      if (!meet(box, boxes[i])) {
+        i++;
+        continue;
+      }
+      const [other] = boxes.splice(i, 1);
+      box = {
+        west: Math.min(box.west, other.west),
+        east: Math.max(box.east, other.east),
+        south: Math.min(box.south, other.south),
+        north: Math.max(box.north, other.north),
+      };
+      i = 0;
+    }
+    boxes.push(box);
+  }
+  return boxes.map(({ west, east, south, north }) => {
+    const width = east - west;
+    const depth = north - south;
+    const step = Math.max(HILL_STEP, Math.max(width, depth) / HILL_SQUARES_MAX);
+    const columns = Math.ceil(width / step - 1e-9);
+    const rows = Math.ceil(depth / step - 1e-9);
+    const heights = new Float32Array((columns + 1) * (rows + 1));
+    for (let j = 0; j <= rows; j++) {
+      for (let i = 0; i <= columns; i++) {
+        heights[j * (columns + 1) + i] = height(
+          west + (i / columns) * width,
+          south + (j / rows) * depth,
+        );
+      }
+    }
+    return { west, south, width, depth, columns, rows, heights };
+  });
+}
+
+/**
+ * A grid as the scene draws it: each corner's place in the scene (x, y up,
+ * z), where the sand's picture falls on it (the ground's x and z in metres,
+ * so the sand runs on from one grid to the next) and its squares as two
+ * triangles each, split from the south-west corner to the north-east, facing up
+ */
+export function gridMesh(grid: HillGrid): {
+  positions: Float32Array;
+  uv: Float32Array;
+  index: Uint32Array;
+} {
+  const { west, south, width, depth, columns, rows, heights } = grid;
+  const across = columns + 1;
+  const positions = new Float32Array(heights.length * 3);
+  const uv = new Float32Array(heights.length * 2);
+  for (let j = 0; j <= rows; j++) {
+    for (let i = 0; i <= columns; i++) {
+      const corner = j * across + i;
+      const x = west + (i / columns) * width;
+      const z = south + (j / rows) * depth;
+      positions.set([x, heights[corner], -z], corner * 3);
+      uv.set([x, z], corner * 2);
+    }
+  }
+  const index = new Uint32Array(columns * rows * 6);
+  for (let j = 0; j < rows; j++) {
+    for (let i = 0; i < columns; i++) {
+      const sw = j * across + i;
+      const ne = sw + across + 1;
+      index.set([sw, sw + 1, ne, sw, ne, sw + across], (j * columns + i) * 6);
+    }
+  }
+  return { positions, uv, index };
 }
 
 /**

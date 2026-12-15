@@ -1,11 +1,13 @@
 import { describe, it, expect } from 'vitest';
 import { HALF_LENGTH, HALF_WIDTH, TRACK } from '@cyberstars/embedded-sim/rover';
+import { Ground } from '@cyberstars/embedded-sim/terrain';
 import {
   WHEEL_RADIUS,
   WHEEL_WIDTH,
   beamOf,
   cameraHome,
-  hillArea,
+  gridMesh,
+  hillGrids,
   lineStrip,
   partsFor,
   toScene,
@@ -136,17 +138,113 @@ describe('the devices of #759', () => {
   });
 });
 
-describe('hillArea', () => {
-  it('holds every hill with a metre to spare, in squares of at least 25 cm', () => {
-    expect(hillArea([])).toBeNull();
-    expect(
-      hillArea([
+describe('hillGrids', () => {
+  const flat = () => 0;
+
+  it('holds hills that stand together with a metre to spare, in squares of 25 cm', () => {
+    expect(hillGrids([], flat)).toEqual([]);
+    const [grid, ...more] = hillGrids(
+      [
         { x: 0, z: 0, r: 2, height: 1 },
-        { x: 6, z: 1, r: 1, height: -1 },
-      ]),
-    ).toEqual({ x: 2.5, z: 0, size: 11, squares: 44 });
-    // A wide hill gets coarser squares, never more than 256 a side
-    expect(hillArea([{ x: 0, z: 0, r: 200, height: 9 }])).toMatchObject({ squares: 256 });
+        { x: 4.5, z: 1, r: 1, height: -1 },
+      ],
+      flat,
+    );
+    expect(more).toEqual([]);
+    expect(grid).toMatchObject({
+      west: -3,
+      south: -3,
+      width: 9.5,
+      depth: 6,
+      columns: 38,
+      rows: 24,
+    });
+    expect(grid.heights).toHaveLength(39 * 25);
+  });
+
+  it('gives hills far apart a grid each, so neither coarsens the other', () => {
+    const grids = hillGrids(
+      [
+        { x: 0, z: 0, r: 2, height: 1 },
+        { x: 300, z: 0, r: 2, height: 1 },
+      ],
+      flat,
+    );
+    expect(grids).toHaveLength(2);
+    for (const grid of grids) expect(grid).toMatchObject({ width: 6, columns: 24, rows: 24 });
+    expect(grids[1].west).toBe(297);
+  });
+
+  it('joins a hill to two grids it stands between', () => {
+    const grids = hillGrids(
+      [
+        { x: 0, z: 0, r: 2, height: 1 },
+        { x: 12, z: 0, r: 2, height: 1 },
+        { x: 6, z: 0, r: 2.5, height: 1 },
+      ],
+      flat,
+    );
+    expect(grids).toHaveLength(1);
+    expect(grids[0]).toMatchObject({ west: -3, width: 18 });
+  });
+
+  it('gives a wide hill coarser squares, never more than 256 a side', () => {
+    const [grid] = hillGrids([{ x: 0, z: 0, r: 200, height: 9 }], flat);
+    expect(grid).toMatchObject({ columns: 256, rows: 256 });
+  });
+
+  it('takes each corner’s height from the ground, flat along its edge', () => {
+    const hill = { x: 1, z: 2, r: 2, height: 3 };
+    const ground = new Ground([hill]);
+    const [grid] = hillGrids([hill], (x, z) => ground.height(x, z));
+    const across = grid.columns + 1;
+    // The corner at the hill's middle: 12 squares east and north of the grid's corner
+    expect(grid.heights[12 * across + 12]).toBe(3);
+    for (let i = 0; i <= grid.columns; i++) {
+      expect(grid.heights[i]).toBe(0);
+      expect(grid.heights[grid.rows * across + i]).toBe(0);
+    }
+  });
+});
+
+describe('gridMesh', () => {
+  it('puts each corner in the scene and lays the sand by the ground’s metres', () => {
+    const grid = {
+      west: 10,
+      south: 20,
+      width: 1,
+      depth: 0.5,
+      columns: 2,
+      rows: 1,
+      heights: Float32Array.from([0, 1, 0, 0, 2, 0]),
+    };
+    const { positions, uv, index } = gridMesh(grid);
+    // South row, west to east, then the north row; the scene's z is -north
+    expect([...positions]).toEqual([
+      10, 0, -20, 10.5, 1, -20, 11, 0, -20, 10, 0, -20.5, 10.5, 2, -20.5, 11, 0, -20.5,
+    ]);
+    expect([...uv]).toEqual([10, 20, 10.5, 20, 11, 20, 10, 20.5, 10.5, 20.5, 11, 20.5]);
+    expect([...index]).toEqual([0, 1, 4, 0, 4, 3, 1, 2, 5, 1, 5, 4]);
+  });
+
+  it('turns every triangle to face up', () => {
+    const { positions, index } = gridMesh({
+      west: 0,
+      south: 0,
+      width: 2,
+      depth: 2,
+      columns: 2,
+      rows: 2,
+      heights: new Float32Array(9),
+    });
+    const at = (corner: number) => [positions[corner * 3], positions[corner * 3 + 2]];
+    for (let t = 0; t < index.length; t += 3) {
+      const [ax, az] = at(index[t]);
+      const [bx, bz] = at(index[t + 1]);
+      const [cx, cz] = at(index[t + 2]);
+      // The y of (b - a) x (c - a)
+      expect((bz - az) * (cx - ax) - (bx - ax) * (cz - az)).toBeGreaterThan(0);
+    }
   });
 });
 

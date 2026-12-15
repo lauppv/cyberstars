@@ -13,7 +13,8 @@ import {
   WHEEL_WIDTH,
   beamOf,
   cameraHome,
-  hillArea,
+  gridMesh,
+  hillGrids,
   lineStrip,
   partsFor,
   toScene,
@@ -54,6 +55,9 @@ const HIT = 0xef4444;
 const PAINT = 0x1d1410;
 /** How far the line and the tracks lie over the ground, in metres, so the ground never covers them */
 const OVER = 0.004;
+/** The flat ground's side, in metres, and how much of it one picture of the sand covers */
+const GROUND_SIDE = 2400;
+const SAND_TILE = 2.4;
 /** How far a rover that tipped over lies on its side or its back, in radians, past its tilt */
 const FALLEN = 1.1;
 
@@ -157,45 +161,42 @@ export function createRoverScene(
 
   // The ground: flat where the rover drives, far beyond where it can go
   const sand = sandTexture(THREE);
-  sand.repeat.set(1000, 1000);
+  sand.repeat.set(GROUND_SIDE / SAND_TILE, GROUND_SIDE / SAND_TILE);
   const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(2400, 2400),
+    new THREE.PlaneGeometry(GROUND_SIDE, GROUND_SIDE),
     new THREE.MeshLambertMaterial({ color: 0xffffff, map: sand }),
   );
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
   scene.add(ground);
 
-  // The hills: a grid over the square that holds them, raised as the simulation's ground is
+  // The hills: a grid over each group of them, raised as the simulation's ground is
   const terrain = scenario.hills.length ? new Ground(scenario.hills) : null;
   const heightAt = (x: number, z: number) => terrain?.height(x, z) ?? 0;
-  const area = hillArea(scenario.hills);
+  const grids = hillGrids(scenario.hills, heightAt);
   const textures = [sand];
-  if (area) {
-    const grid = new THREE.PlaneGeometry(area.size, area.size, area.squares, area.squares);
-    const corners = grid.attributes.position;
-    // The plane's x, y are the ground's east and north from its middle; its z
-    // becomes the height once it lies down
-    for (let i = 0; i < corners.count; i++) {
-      corners.setZ(i, heightAt(area.x + corners.getX(i), area.z + corners.getY(i)));
-    }
-    grid.computeVertexNormals();
+  if (grids.length) {
+    // The grids' own sand, laid by the ground's metres as the flat ground's is
     const hillSand = sand.clone();
-    hillSand.repeat.set(area.size / 2.4, area.size / 2.4);
+    hillSand.repeat.set(1 / SAND_TILE, 1 / SAND_TILE);
     textures.push(hillSand);
-    const hills = new THREE.Mesh(
-      grid,
-      new THREE.MeshLambertMaterial({
-        color: 0xffffff,
-        map: hillSand,
-        polygonOffset: true,
-        polygonOffsetFactor: -1,
-      }),
-    );
-    hills.rotation.x = -Math.PI / 2;
-    hills.position.set(...toScene(area.x, area.z));
-    hills.receiveShadow = true;
-    scene.add(hills);
+    const hillMaterial = new THREE.MeshLambertMaterial({
+      color: 0xffffff,
+      map: hillSand,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+    });
+    for (const grid of grids) {
+      const mesh = gridMesh(grid);
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.BufferAttribute(mesh.positions, 3));
+      geometry.setAttribute('uv', new THREE.BufferAttribute(mesh.uv, 2));
+      geometry.setIndex(new THREE.BufferAttribute(mesh.index, 1));
+      geometry.computeVertexNormals();
+      const hills = new THREE.Mesh(geometry, hillMaterial);
+      hills.receiveShadow = true;
+      scene.add(hills);
+    }
   }
 
   // The line the line sensor follows, painted on the ground
