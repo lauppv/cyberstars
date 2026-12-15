@@ -155,7 +155,17 @@ async function checkEmbeddedStarter(
     fs.readFileSync(path.join(base, `${slug}${TESTS_SUFFIX}`), 'utf8'),
   ) as EmbeddedTestsSpec;
   if (spec.fix) {
-    const changed = changedLines(starter, solution);
+    // The starter and the solution compared come from one folder, so
+    // comments translated in only one of them don't count as changed lines:
+    // ro/ when it has both, else the English pair
+    const has = (f: string) => fs.existsSync(path.join(dir, f));
+    const ownPair = has(`${slug}-code.md`) && has(`${slug}-solution.md`);
+    const changed = ownPair
+      ? changedLines(starter, solution)
+      : changedLines(
+          fs.readFileSync(path.join(base, `${slug}-code.md`), 'utf8'),
+          solutionCode(base, slug, courseKey),
+        );
     if (changed > FIX_LINES_MAX) {
       wrong++;
       console.log(
