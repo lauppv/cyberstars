@@ -224,6 +224,27 @@ export function hillGrids(
 }
 
 /**
+ * The part of a grid the flat ground is left open over, so a hollow shows
+ * and isn't covered by flat sand: all of it but half its margin. Round that
+ * edge both lie flat, the grid drawn over the ground, so no gap opens
+ * between the two.
+ */
+export function groundHole(grid: HillGrid): {
+  west: number;
+  east: number;
+  south: number;
+  north: number;
+} {
+  const inset = HILL_MARGIN / 2;
+  return {
+    west: grid.west + inset,
+    east: grid.west + grid.width - inset,
+    south: grid.south + inset,
+    north: grid.south + grid.depth - inset,
+  };
+}
+
+/**
  * A grid as the scene draws it: each corner's place in the scene (x, y up,
  * z), where the sand's picture falls on it (the ground's x and z in metres,
  * so the sand runs on from one grid to the next) and its squares as two

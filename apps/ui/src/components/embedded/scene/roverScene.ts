@@ -16,6 +16,7 @@ import {
   OVER,
   drawnHeight,
   gridMesh,
+  groundHole,
   hillGrids,
   lineStrip,
   partsFor,
@@ -55,8 +56,11 @@ const LED_OFF = 0x2a0d0d;
 const LED_ON = 0xff4b4b;
 const HIT = 0xef4444;
 const PAINT = 0x1d1410;
-/** The flat ground's side, in metres, and how much of it one picture of the sand covers */
-const GROUND_SIDE = 2400;
+/**
+ * The flat ground's side, in metres, past the furthest edge a scenario's hill
+ * can have, and how much of it one picture of the sand covers
+ */
+const GROUND_SIDE = 2600;
 const SAND_TILE = 2.4;
 /** How far a rover that tipped over lies on its side or its back, in radians, past its tilt */
 const FALLEN = 1.1;
@@ -159,30 +163,49 @@ export function createRoverScene(
   scene.add(sun, sun.target);
   const SUN_FROM = new THREE.Vector3(-8, 14, 6);
 
-  // The ground: flat where the rover drives, far beyond where it can go
+  // The hills: a grid over each group of them, raised as the simulation's ground is
+  const terrain = scenario.hills.length ? new Ground(scenario.hills) : null;
+  const heightAt = (x: number, z: number) => terrain?.height(x, z) ?? 0;
+  const grids = hillGrids(scenario.hills, heightAt);
+
+  // The ground: flat where the rover drives, far beyond where it can go, and
+  // open over each grid, or its flat sand would cover a hollow. The shape's
+  // x and y are the ground's east and north; lying down, y becomes the
+  // scene's -z. Its sand is laid by the ground's metres, as the grids' is.
   const sand = sandTexture(THREE);
-  sand.repeat.set(GROUND_SIDE / SAND_TILE, GROUND_SIDE / SAND_TILE);
+  sand.repeat.set(1 / SAND_TILE, 1 / SAND_TILE);
+  const textures = [sand];
+  const edge = GROUND_SIDE / 2;
+  const flat = new THREE.Shape()
+    .moveTo(-edge, -edge)
+    .lineTo(edge, -edge)
+    .lineTo(edge, edge)
+    .lineTo(-edge, edge)
+    .closePath();
+  for (const grid of grids) {
+    const { west, east, south, north } = groundHole(grid);
+    flat.holes.push(
+      new THREE.Path()
+        .moveTo(west, south)
+        .lineTo(west, north)
+        .lineTo(east, north)
+        .lineTo(east, south)
+        .closePath(),
+    );
+  }
   const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(GROUND_SIDE, GROUND_SIDE),
+    new THREE.ShapeGeometry(flat),
     new THREE.MeshLambertMaterial({ color: 0xffffff, map: sand }),
   );
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
   scene.add(ground);
 
-  // The hills: a grid over each group of them, raised as the simulation's ground is
-  const terrain = scenario.hills.length ? new Ground(scenario.hills) : null;
-  const heightAt = (x: number, z: number) => terrain?.height(x, z) ?? 0;
-  const grids = hillGrids(scenario.hills, heightAt);
-  const textures = [sand];
   if (grids.length) {
-    // The grids' own sand, laid by the ground's metres as the flat ground's is
-    const hillSand = sand.clone();
-    hillSand.repeat.set(1 / SAND_TILE, 1 / SAND_TILE);
-    textures.push(hillSand);
+    // Drawn over the flat ground where the two overlap, round each grid's edge
     const hillMaterial = new THREE.MeshLambertMaterial({
       color: 0xffffff,
-      map: hillSand,
+      map: sand,
       polygonOffset: true,
       polygonOffsetFactor: -1,
     });

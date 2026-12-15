@@ -9,6 +9,7 @@ import {
   OVER,
   drawnHeight,
   gridMesh,
+  groundHole,
   hillGrids,
   lineStrip,
   partsFor,
@@ -206,6 +207,25 @@ describe('hillGrids', () => {
       expect(grid.heights[i]).toBe(0);
       expect(grid.heights[grid.rows * across + i]).toBe(0);
     }
+  });
+});
+
+describe('groundHole', () => {
+  it('opens the flat ground over a grid’s hills, half a metre inside its edge', () => {
+    const hill = { x: 1, z: 2, r: 2, height: -3 };
+    const ground = new Ground([hill]);
+    const [grid] = hillGrids([hill], (x, z) => ground.height(x, z));
+    const hole = groundHole(grid);
+    expect(hole).toEqual({ west: -1.5, east: 3.5, south: -0.5, north: 4.5 });
+    // Nothing of the hollow lies under the flat ground left round it
+    const across = grid.columns + 1;
+    grid.heights.forEach((height, corner) => {
+      const x = grid.west + ((corner % across) / grid.columns) * grid.width;
+      const z = grid.south + (Math.floor(corner / across) / grid.rows) * grid.depth;
+      const inside = x > hole.west && x < hole.east && z > hole.south && z < hole.north;
+      if (!inside) expect(height).toBe(0);
+    });
+    expect(Math.min(...grid.heights)).toBe(-3);
   });
 });
 
