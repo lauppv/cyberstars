@@ -11,6 +11,9 @@
 // - A terminal lesson's setup, checks, solution or variants changed: that
 //   lesson, EN and RO; the terminal's sessions, its judge or its image
 //   changed: every terminal lesson, EN only.
+// - An embedded lesson's tests, solution, starter or variants changed: that
+//   lesson, EN and RO; its image, build, runner, judge or the simulation
+//   package changed: every embedded lesson, EN only.
 // - Only this planner or its workflow changed: one lesson per language, so
 //   the job itself is exercised without paying for a whole run.
 //
@@ -21,18 +24,30 @@
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 import {
+  EMBEDDED_COURSE_KEYS,
   MULTI_LANGUAGE_COURSE_KEYS,
   TERMINAL_COURSE_KEYS,
   WEB_COURSE_KEYS,
   isMultiLanguage,
 } from '@cyberstars/shared/constants';
 import { contentDir } from '../src/services/paths.js';
-import { LINUX_SANDBOX_IMAGE, WEB_LANGUAGE, getRuntime } from '../src/runtimes/registry.js';
+import {
+  EMBEDDED_LANGUAGE,
+  LINUX_SANDBOX_IMAGE,
+  WEB_LANGUAGE,
+  getRuntime,
+} from '../src/runtimes/registry.js';
 
 // The terminal's lessons, graded in its own sandbox rather than a language's
 const TERMINAL = 'linux';
 
-type Runtime = 'python' | 'c' | 'java' | typeof WEB_LANGUAGE | typeof TERMINAL;
+type Runtime =
+  | 'python'
+  | 'c'
+  | 'java'
+  | typeof WEB_LANGUAGE
+  | typeof TERMINAL
+  | typeof EMBEDDED_LANGUAGE;
 
 // A multi-language course counts once per language, as <course>/<language>.
 const multi = (runtime: Runtime) => MULTI_LANGUAGE_COURSE_KEYS.map((key) => `${key}/${runtime}`);
@@ -43,13 +58,15 @@ const COURSES: Record<Runtime, string[]> = {
   java: ['java', 'algo-java', ...multi('java')],
   web: [...WEB_COURSE_KEYS],
   [TERMINAL]: [...TERMINAL_COURSE_KEYS],
+  [EMBEDDED_LANGUAGE]: [...EMBEDDED_COURSE_KEYS],
 };
 
-// The web judge's image and the terminal's are the app's own: the job builds
-// them from here
+// The web judge's image, the terminal's and the embedded one are the app's
+// own: the job builds them from here
 const BUILT_IMAGES: Partial<Record<Runtime, string>> = {
   web: 'apps/api/src/runtimes/web-sandbox',
   [TERMINAL]: 'apps/api/src/runtimes/linux-sandbox',
+  [EMBEDDED_LANGUAGE]: 'apps/api/src/runtimes/embedded-sandbox',
 };
 
 // Seconds check-tests takes per lesson on a CI runner, from the slowest shard
@@ -63,6 +80,13 @@ export const SECONDS_PER_LESSON: Record<Runtime, number> = {
   java: 40,
   web: 11,
   [TERMINAL]: 3,
+  // Embedded, until a CI run says: a fixture lesson at the cap of 30 simulated
+  // seconds took 36 s locally (15 s its solution, 15 s an accept, a few each
+  // its starter and a reject, which stop at their first failed case). A
+  // lesson that runs half the cap with two variants comes to about 30 s, so
+  // the 112 lessons make 6 shards; a course all at the cap would take ~17
+  // minutes a shard, still inside the job's hour
+  [EMBEDDED_LANGUAGE]: 30,
 };
 export const SHARD_SECONDS = 600;
 
@@ -95,6 +119,22 @@ export const RUNTIME_FILES: Record<Runtime, string[]> = {
     'apps/api/src/services/terminal-files.ts',
     'apps/api/src/runtimes/linux-sandbox/Dockerfile',
     'packages/shared/terminal.ts',
+  ],
+  // A folder (ending in /) stands for every file in it but its tests
+  [EMBEDDED_LANGUAGE]: [
+    'apps/api/scripts/fix-lesson.ts',
+    'apps/api/src/runtimes/embedded-sandbox/',
+    'apps/api/src/services/c-analysis.ts',
+    'apps/api/src/services/wasm/tree-sitter-c.wasm',
+    'apps/api/src/services/web-tests.ts',
+    'packages/embedded-sim/package.json',
+    'apps/api/src/services/embedded-build.ts',
+    'apps/api/src/services/embedded-runner.ts',
+    'apps/api/src/services/embedded-tests.ts',
+    'apps/api/src/services/lesson-tests.runner.embedded.ts',
+    'packages/embedded-sim/src/',
+    'packages/shared/embeddedBuild.ts',
+    'packages/shared/embeddedTests.ts',
   ],
 };
 
@@ -140,6 +180,11 @@ const LESSON_FILE =
 const TERMINAL_LESSON_FILE = new RegExp(
   `^packages/content/lessons/(${TERMINAL_COURSE_KEYS.join('|')})/(?:ro/)?([^/]+)-(?:tests\\.json|solution\\.md|setup\\.json|play\\.json)$`,
 );
+// packages/content/lessons/embedded/ro/blink-code.md -> embedded/blink: an
+// embedded lesson's starter is graded too, since it must fail
+const EMBEDDED_LESSON_FILE = new RegExp(
+  `^packages/content/lessons/(${EMBEDDED_COURSE_KEYS.join('|')})/(?:ro/)?([^/]+)-(?:tests\\.json|solution\\.md|code\\.md)$`,
+);
 const VARIANT_FILE = /^packages\/content\/variants\/([^/]+)\/([^/]+)\/[^/]+$/;
 const MULTI_LESSON_FILE =
   /^packages\/content\/(lessons|algorithms)\/([^/]+)\/(python|c|java)\/(?:ro\/)?([^/]+)-(?:tests\.json|solution\.md|harness\.md)$/;
@@ -165,6 +210,8 @@ function changedLesson(file: string): string | null {
   if (multiVariant && isMultiLanguage(multiVariant[1])) return multiVariant.slice(1).join('/');
   const terminalLesson = TERMINAL_LESSON_FILE.exec(file);
   if (terminalLesson) return `${terminalLesson[1]}/${terminalLesson[2]}`;
+  const embeddedLesson = EMBEDDED_LESSON_FILE.exec(file);
+  if (embeddedLesson) return `${embeddedLesson[1]}/${embeddedLesson[2]}`;
   const lesson = LESSON_FILE.exec(file);
   if (lesson) {
     const [, root, lang, slug] = lesson;
@@ -180,17 +227,23 @@ function courseOf(lesson: string): string {
   return isMultiLanguage(courseKey) ? `${courseKey}/${language}` : courseKey;
 }
 
+// A course with no folder yet (one being built) has no lessons
 function lessonsOf(courseKey: string): string[] {
   const [key, language] = courseKey.split('/');
+  const dir = contentDir(key, language);
+  if (!fs.existsSync(dir)) return [];
   return fs
-    .readdirSync(contentDir(key, language))
+    .readdirSync(dir)
     .filter((f) => f.endsWith('-tests.json'))
     .map((f) => `${courseKey}/${f.slice(0, -'-tests.json'.length)}`)
     .sort();
 }
 
 export function planChecks(changed: string[], all = false): Shard[] {
-  const touched = (files: string[]) => changed.some((f) => files.includes(f));
+  const touched = (files: string[]) =>
+    changed.some((f) =>
+      files.some((w) => (w.endsWith('/') ? f.startsWith(w) && !/\.test\.[jt]s$/.test(f) : f === w)),
+    );
   const engine = touched(ENGINE_FILES);
   const self = touched(SELF_FILES);
   const shards: Shard[] = [];
@@ -202,7 +255,8 @@ export function planChecks(changed: string[], all = false): Shard[] {
     if (whole) {
       for (const lesson of courses.flatMap(lessonsOf)) targets.set(lesson, all ? null : 'en');
     } else if (self) {
-      targets.set(lessonsOf(courses[0])[0], 'en');
+      const first = lessonsOf(courses[0])[0];
+      if (first) targets.set(first, 'en');
     }
     for (const lesson of changed.map(changedLesson)) {
       if (lesson && courses.includes(courseOf(lesson))) targets.set(lesson, null);

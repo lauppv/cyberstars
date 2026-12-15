@@ -27,6 +27,15 @@
 // solution is. In Romanian it is graded where it has its own ro/ setup or
 // tests, with the Romanian solution.
 //
+// An embedded course (#757) grades the solution through the embedded judge,
+// in its sandbox image, and then the lesson's starter (<slug>-code.md), which
+// must build and fail: a mission can't be done by pressing Run Tests on the
+// untouched editor, and a "fix it" lesson's broken program is proven broken.
+// A "fix it" lesson ("fix": true in its tests) may change only a few of its
+// starter's lines (fix-lesson.ts). Its variants are sketches, .ino. Like a
+// web lesson, a Romanian one with no ro/ solution of its own is graded on
+// the English one.
+//
 // A multi-language course is graded in each language, its target naming one
 // the way its folders do: trees-graphs/java/trees. Without a language, all
 // three; its variants sit in variants/<course>/<language>/<slug>/.
@@ -37,15 +46,18 @@
 //   npx tsx apps/api/scripts/check-tests.ts c:en python/string-reverse  # a language per target
 //   npx tsx apps/api/scripts/check-tests.ts trees-graphs/c/trees        # one lesson, in C
 //   npx tsx apps/api/scripts/check-tests.ts linux/awk                   # a terminal lesson
+//   npx tsx apps/api/scripts/check-tests.ts embedded/blink              # an embedded lesson
 import fs from 'fs';
 import path from 'path';
 import {
   CODE_LANGUAGES,
+  EMBEDDED_COURSE_KEYS,
   TERMINAL_COURSE_KEYS,
   WEB_COURSE_KEYS,
   isMultiLanguage,
 } from '@cyberstars/shared/constants';
 import { webFailureText } from '@cyberstars/shared/webTests';
+import type { EmbeddedTestsSpec } from '@cyberstars/shared/embeddedTests';
 import type { RunTestsResponse } from '@cyberstars/shared/tests';
 import type { TerminalTestResult } from '@cyberstars/shared/terminal';
 import { VARIANTS_DIR } from '@cyberstars/content/paths';
@@ -62,12 +74,22 @@ import {
   saveSessionFile,
 } from '../src/services/terminal-session.service.js';
 import { runTerminalTests } from '../src/services/terminal-tests.service.js';
+import { FIX_LINES_MAX, changedLines } from './fix-lesson.js';
 
 const TESTS_SUFFIX = '-tests.json';
 const SETUP_SUFFIX = '-setup.json';
 
 const isTerminal = (courseKey: string) =>
   (TERMINAL_COURSE_KEYS as readonly string[]).includes(courseKey);
+const isEmbedded = (courseKey: string) =>
+  (EMBEDDED_COURSE_KEYS as readonly string[]).includes(courseKey);
+
+// A lesson's file from ro/ when it has one there, else the English one
+function ownOrEnglish(dir: string, file: string): string {
+  const own = path.join(dir, file);
+  const roFallback = path.basename(dir) === 'ro' && !fs.existsSync(own);
+  return roFallback ? path.join(path.dirname(dir), file) : own;
+}
 
 function solutionCode(dir: string, slug: string, courseKey: string): string {
   // A web lesson's solution is a whole site, a fenced block per file. Its
@@ -75,15 +97,85 @@ function solutionCode(dir: string, slug: string, courseKey: string): string {
   // its own it is graded on the English one (validate-tests keeps the specs
   // the same but for their words).
   if (WEB_COURSE_KEYS.includes(courseKey)) {
-    const own = path.join(dir, `${slug}-solution.md`);
-    const english = path.join(path.dirname(dir), `${slug}-solution.md`);
-    const roFallback = path.basename(dir) === 'ro' && !fs.existsSync(own);
-    return fs.readFileSync(roFallback ? english : own, 'utf8');
+    return fs.readFileSync(ownOrEnglish(dir, `${slug}-solution.md`), 'utf8');
   }
-  const md = fs.readFileSync(path.join(dir, `${slug}-solution.md`), 'utf8');
+  // An embedded lesson's sketch is the same in both languages but for its
+  // comments, so a Romanian lesson may use the English one
+  const file = isEmbedded(courseKey)
+    ? ownOrEnglish(dir, `${slug}-solution.md`)
+    : path.join(dir, `${slug}-solution.md`);
+  const md = fs.readFileSync(file, 'utf8');
   const fenced = md.match(/```[\w-]*\n([\s\S]*?)```/);
-  if (!fenced) throw new Error(`${dir}/${slug}-solution.md has no fenced block`);
+  if (!fenced) throw new Error(`${file} has no fenced block`);
   return fenced[1];
+}
+
+// Grades an embedded lesson's starter, which must build and fail, and holds a
+// "fix it" lesson's solution to a few changed lines of it. Returns how many
+// of the two came out wrong.
+async function checkEmbeddedStarter(
+  target: Target,
+  dir: string,
+  slug: string,
+  lang: string,
+  solution: string,
+): Promise<number> {
+  const { courseKey } = target;
+  const file = ownOrEnglish(dir, `${slug}-code.md`);
+  if (!fs.existsSync(file)) {
+    console.log(`  FAIL  starter  ${path.basename(file)} is missing`);
+    return 1;
+  }
+  const starter = fs.readFileSync(file, 'utf8');
+  let wrong = 0;
+  try {
+    const result = await runLessonTests(
+      `check:${courseKey}:${process.pid}`,
+      courseKey,
+      slug,
+      starter,
+      lang,
+    );
+    if (result.syntaxError) {
+      wrong++;
+      console.log(`  FAIL  starter  doesn't build: ${result.syntaxError}`);
+    } else if (result.status === 'passed' && result.passedCount === result.total) {
+      wrong++;
+      console.log('  FAIL  starter  passes its own tests');
+    } else {
+      console.log(`  ok    starter  failed (${result.passedCount}/${result.total})`);
+    }
+  } catch (err) {
+    wrong++;
+    console.log(`  FAIL  starter  run error: ${err instanceof Error ? err.message : String(err)}`);
+  }
+  // Whether it is a "fix it" lesson is the English tests' to say
+  const base = lang === 'ro' ? path.dirname(dir) : dir;
+  const spec = JSON.parse(
+    fs.readFileSync(path.join(base, `${slug}${TESTS_SUFFIX}`), 'utf8'),
+  ) as EmbeddedTestsSpec;
+  if (spec.fix) {
+    // The starter and the solution compared come from one folder, so
+    // comments translated in only one of them don't count as changed lines:
+    // ro/ when it has both, else the English pair
+    const has = (f: string) => fs.existsSync(path.join(dir, f));
+    const ownPair = has(`${slug}-code.md`) && has(`${slug}-solution.md`);
+    const changed = ownPair
+      ? changedLines(starter, solution)
+      : changedLines(
+          fs.readFileSync(path.join(base, `${slug}-code.md`), 'utf8'),
+          solutionCode(base, slug, courseKey),
+        );
+    if (changed > FIX_LINES_MAX) {
+      wrong++;
+      console.log(
+        `  FAIL  fix  the solution changes ${changed} lines of the starter, past ${FIX_LINES_MAX}`,
+      );
+    } else {
+      console.log(`  ok    fix  the solution changes ${changed} line(s) of the starter`);
+    }
+  }
+  return wrong;
 }
 
 // The lessons a folder grades: those with tests there, and in a terminal
@@ -381,11 +473,12 @@ async function main() {
         }
         const started = Date.now();
         try {
+          const solution = solutionCode(dir, slug, courseKey);
           const result = await runLessonTests(
             `check:${courseKey}:${process.pid}`,
             courseKey,
             slug,
-            solutionCode(dir, slug, courseKey),
+            solution,
             lang,
             language,
           );
@@ -396,7 +489,14 @@ async function main() {
                 ? `  (programs: ${result.runtimeMs} ms, reference ${result.referenceMs} ms)`
                 : '';
             console.log(`ok    ${label}  ${result.total} cases  ${secs}s${timing}`);
+            if (isEmbedded(courseKey)) {
+              failures += await checkEmbeddedStarter(target, dir, slug, lang, solution);
+            }
             if (lang === 'en') failures += await checkVariants(target, slug);
+            if (isEmbedded(courseKey)) {
+              const all = ((Date.now() - started) / 1000).toFixed(1);
+              console.log(`      ${label}  ${all}s with its starter and variants`);
+            }
             continue;
           }
           failures++;

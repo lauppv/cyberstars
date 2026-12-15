@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import fs from 'fs';
 import path from 'path';
 import {
@@ -15,6 +15,14 @@ const REPO_ROOT = path.resolve(import.meta.dirname, '../../..');
 
 const targetsOf = (shards: ReturnType<typeof planChecks>) =>
   shards.flatMap((s) => s.targets.split(' '));
+
+// The embedded course plans lessons only once it has some (#760)
+const EMBEDDED_LESSONS = path.join(REPO_ROOT, 'packages/content/lessons/embedded');
+const withEmbedded = (runtimes: string[]) =>
+  fs.existsSync(EMBEDDED_LESSONS) &&
+  fs.readdirSync(EMBEDDED_LESSONS).some((f) => f.endsWith('-tests.json'))
+    ? [...runtimes, 'embedded']
+    : runtimes;
 
 // 'java 2/7' -> 'java', 'web' -> 'web'.
 const runtimeOf = (name: string) => name.split(' ')[0] as keyof typeof SECONDS_PER_LESSON;
@@ -121,25 +129,17 @@ describe('planChecks', () => {
 
   it('grades every language when the judge engine shared by all of them changed', () => {
     const shards = planChecks(['apps/api/src/services/lesson-tests.service.ts']);
-    expect([...new Set(shards.map((s) => runtimeOf(s.name)))]).toEqual([
-      'python',
-      'c',
-      'java',
-      'web',
-      'linux',
-    ]);
+    expect([...new Set(shards.map((s) => runtimeOf(s.name)))]).toEqual(
+      withEmbedded(['python', 'c', 'java', 'web', 'linux']),
+    );
     expectShardsFit(shards);
   });
 
   it("grades every language when the judge's shared types changed", () => {
     const shards = planChecks(['packages/shared/tests.ts']);
-    expect([...new Set(shards.map((s) => runtimeOf(s.name)))]).toEqual([
-      'python',
-      'c',
-      'java',
-      'web',
-      'linux',
-    ]);
+    expect([...new Set(shards.map((s) => runtimeOf(s.name)))]).toEqual(
+      withEmbedded(['python', 'c', 'java', 'web', 'linux']),
+    );
     expectShardsFit(shards);
   });
 
@@ -160,7 +160,9 @@ describe('planChecks', () => {
 
   it('grades one lesson per language when only the planner or its workflow changed', () => {
     const shards = planChecks(['.github/workflows/lesson-tests.yml']);
-    expect(shards.map((s) => s.name)).toEqual(['python', 'c', 'java', 'web', 'linux']);
+    expect(shards.map((s) => s.name)).toEqual(
+      withEmbedded(['python', 'c', 'java', 'web', 'linux']),
+    );
     for (const s of shards) expect(s.targets).toMatch(/^[a-z-]+\/[a-z0-9-]+:en$/);
   });
 
@@ -221,6 +223,78 @@ describe('planChecks', () => {
       expect(targets).toContain('linux/awk:en');
       expect(targets.every((t) => t.endsWith(':en'))).toBe(true);
     }
+  });
+
+  describe('embedded', () => {
+    const EMBEDDED_DIR = path.join(REPO_ROOT, 'packages/content/lessons/embedded');
+    // The course has no lessons yet (#760): these tests give it two
+    function withLessons(slugs: string[]) {
+      const exists = fs.existsSync;
+      const readdir = fs.readdirSync;
+      vi.spyOn(fs, 'existsSync').mockImplementation((p) => (p === EMBEDDED_DIR ? true : exists(p)));
+      vi.spyOn(fs, 'readdirSync').mockImplementation(((p: fs.PathLike, ...rest: unknown[]) =>
+        p === EMBEDDED_DIR
+          ? slugs.flatMap((s) => [`${s}.md`, `${s}-tests.json`])
+          : (readdir as (...a: unknown[]) => unknown)(p, ...rest)) as typeof fs.readdirSync);
+    }
+    afterEach(() => vi.restoreAllMocks());
+
+    it('plans nothing for a course whose folder does not exist yet', () => {
+      const exists = fs.existsSync;
+      vi.spyOn(fs, 'existsSync').mockImplementation((p) =>
+        p === EMBEDDED_DIR ? false : exists(p),
+      );
+      expect(planChecks(['packages/embedded-sim/src/rover.ts'])).toEqual([]);
+      expect(planChecks(['.github/workflows/lesson-tests.yml']).map((s) => s.name)).not.toContain(
+        'embedded',
+      );
+    });
+
+    it("grades an embedded lesson's changed tests, solution, starter or variant in its image, built from the repo", () => {
+      expect(
+        planChecks([
+          'packages/content/lessons/embedded/blink-tests.json',
+          'packages/content/lessons/embedded/ro/motors-code.md',
+          'packages/content/lessons/embedded/rocks-solution.md',
+          'packages/content/variants/embedded/button/reject-no-pullup.ino',
+          'packages/content/lessons/embedded/blink.md',
+          'packages/content/lessons/embedded/blink-setup.json',
+        ]),
+      ).toEqual([
+        {
+          name: 'embedded',
+          image: 'cyberstars-embedded-sandbox',
+          build: 'apps/api/src/runtimes/embedded-sandbox',
+          targets: 'embedded/blink embedded/button embedded/motors embedded/rocks',
+        },
+      ]);
+    });
+
+    it('grades every embedded lesson, EN only, when its image, judge or simulation changed', () => {
+      withLessons(['blink', 'motors']);
+      for (const file of [
+        'apps/api/src/runtimes/embedded-sandbox/build-sketch.sh',
+        'apps/api/src/services/lesson-tests.runner.embedded.ts',
+        'packages/embedded-sim/src/rover.ts',
+        'packages/shared/embeddedTests.ts',
+      ]) {
+        const shards = planChecks([file]);
+        expect(shards.map((s) => s.name)).toEqual(['embedded']);
+        expect(targetsOf(shards)).toEqual(['embedded/blink:en', 'embedded/motors:en']);
+      }
+    });
+
+    it("leaves the embedded lessons alone when only the simulation's tests changed", () => {
+      withLessons(['blink']);
+      expect(planChecks(['packages/embedded-sim/src/rover.test.ts'])).toEqual([]);
+    });
+
+    it('splits 112 embedded lessons into shards that fit the budget', () => {
+      withLessons(Array.from({ length: 112 }, (_, i) => `lesson-${i}`));
+      const shards = planChecks(['packages/embedded-sim/src/simulation.ts']);
+      expectShardsFit(shards);
+      expect(targetsOf(shards)).toHaveLength(112);
+    });
   });
 
   it('grades every lesson in EN and RO on a manual run', () => {

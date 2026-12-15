@@ -56,6 +56,7 @@ From a fork the preview waits for a maintainer: they read the code and add the `
 - Next to the tests, keep variants in `packages/content/variants/<course>/<slug>/`: `accept-*` must pass, `reject-*` (hardcoded output, a near miss, the right output without the taught construct) must fail. Add a reject for every construct the lesson requires.
 - An algorithm challenge states its input limits (`1 <= N <= 200`), and every test case stays within them.
 - Check with `npm run validate:tests` and `npm run check:tests <course>/<slug>` (the real judge, in Docker). CI runs it on the lessons a PR changes.
+- An Embedded Programming lesson is checked the same way, in its own image: build it once (`docker build -t cyberstars-embedded-sandbox apps/api/src/runtimes/embedded-sandbox`), then `npm run check:tests embedded/<slug>`. Besides the solution and the variants (`accept-*.ino`, `reject-*.ino`), it grades the starter, which must build and fail. A "fix it" lesson has `"fix": true` in its tests, and its solution may change at most three lines of the starter.
 
 Formats (tests, hidden parts, step-by-step visuals, multi-language courses) are in [ARCHITECTURE.md](ARCHITECTURE.md#lesson-format). Copy an existing lesson when in doubt.
 
