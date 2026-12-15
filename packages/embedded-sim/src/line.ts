@@ -35,6 +35,13 @@ const STEP = 0.05;
 /** The grid that finds the parts of the line near a place, in metres a cell */
 const CELL = 1;
 /**
+ * The shares of the supply above which the chip's input reads HIGH and below
+ * which it reads LOW (the ATmega328P's V_IH and V_IL); between them it keeps
+ * the level it had
+ */
+const INPUT_HIGH = 0.6;
+const INPUT_LOW = 0.3;
+/**
  * The furthest from the line the run tells apart, in metres: past it the
  * sensor is just far, so a check's `within` has to be below it to ever fail
  */
@@ -174,6 +181,8 @@ export class LineSensor {
   readonly shape: LineShape;
   /** The voltage on A3 now, before the noise */
   volts: number = LINE_VOLTS.ground;
+  /** A3 read as a digital pin */
+  private level: 0 | 1 = 0;
   private readonly progress: LineProgress;
 
   constructor(
@@ -209,7 +218,12 @@ export class LineSensor {
       LINE_VOLTS.ground + (LINE_VOLTS.line - LINE_VOLTS.ground) * coverage(distance, width);
     const noisy = Math.max(0, Math.min(AREF, this.volts + (this.random() * 2 - 1) * NOISE));
     this.board.adc.channelValues[PIN.LINE - PIN.LIGHT] = noisy;
-    this.board.drive(PIN.LINE, this.volts > AREF / 2 ? 1 : 0);
+    // The level a digitalRead gets holds between the chip's two thresholds, as
+    // its input does: a sensor riding the line's edge would otherwise flip the
+    // pin every step and fill the report with edges nobody steered by
+    if (this.volts > AREF * INPUT_HIGH) this.level = 1;
+    else if (this.volts < AREF * INPUT_LOW) this.level = 0;
+    this.board.drive(PIN.LINE, this.level);
     const p = this.progress;
     p.last = distance;
     // It sees the line while any of it is under the spot, as on its edge

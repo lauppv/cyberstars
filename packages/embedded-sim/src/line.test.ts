@@ -75,7 +75,14 @@ describe('LineSensor', () => {
   };
   const sensorOver = (line: Line) => {
     const rover = new Rover({ x: 0, z: 0, heading: 0 }, []);
-    const board = { adc: { channelValues: [] }, drive() {} } as unknown as Board;
+    /** The level driven on A3 each time it changed */
+    const levels: number[] = [];
+    const board = {
+      adc: { channelValues: [] },
+      drive(_: number, level: number) {
+        if (levels.at(-1) !== level) levels.push(level);
+      },
+    } as unknown as Board;
     const sensor = new LineSensor(board, rover, line, () => 0.5);
     /** Puts the sensor's spot over a place, at `cycle` */
     const look = (x: number, z: number, cycle: number) => {
@@ -83,8 +90,23 @@ describe('LineSensor', () => {
       rover.z = z - SENSOR_AHEAD;
       sensor.update(cycle);
     };
-    return { sensor, look };
+    return { sensor, look, levels };
   };
+
+  it('keeps A3’s level while the spot wobbles on the line’s edge', () => {
+    const { sensor, look, levels } = sensorOver(loop);
+    // Half over the line reads 2.5 V; a millimetre either way is 2.43 and 2.57 V
+    for (let i = 0; i < 50; i++) look(0.05 + (i % 2 ? 0.001 : -0.001), 1, i + 1);
+    expect(sensor.volts).toBeCloseTo(2.43, 2);
+    // It started over the line, and half off it is not yet off
+    expect(levels).toEqual([1]);
+    // All the way off, back to the edge, then all the way on: two edges
+    look(0.2, 1, 60);
+    look(0.05, 1, 61);
+    expect(levels).toEqual([1, 0]);
+    look(0, 1, 62);
+    expect(levels).toEqual([1, 0, 1]);
+  });
 
   it('follows the line from its start to its end', () => {
     const { sensor, look } = sensorOver(loop);
