@@ -167,10 +167,13 @@ describe('Simulation', () => {
   });
 
   it('closes the bumper on a slow touch, and opens it as the rover backs away', () => {
+    // The rock as near as a scenario lets it stand, 21 cm ahead of the bumper:
+    // the touch comes after a second, and every second of this busy sketch is
+    // ten on a runner that measures coverage
     const scenario = {
-      seconds: 3,
+      seconds: 1.8,
       devices: ['motors', 'bumper'],
-      rocks: [{ x: 0, z: 1.2, r: 0.4 }],
+      rocks: [{ x: 0, z: 1.06, r: 0.4 }],
     };
     const report = simulate(sketch('creep'), parseScenario(scenario));
     expect(report.serial).toBe('bump\r\n');
@@ -183,9 +186,12 @@ describe('Simulation', () => {
     expect(bumper[1].at).toBe(at);
     // Clear by a centimetre, backing at a quarter of full speed after the motors turn round
     expect(seconds(bumper[2].at - at)).toBeLessThan(0.2);
-    expect(report.rover.path.at(-1)!.z).toBeLessThan(1.2 - 0.4 - 0.45 - 0.05);
-    // Without a bumper the same touch is a crash
-    const bare = simulate(sketch('creep'), parseScenario({ ...scenario, devices: ['motors'] }));
+    expect(report.rover.path.at(-1)!.z).toBeLessThan(1.06 - 0.4 - 0.45 - 0.05);
+    // Without a bumper the same touch is a crash, and the run can end there
+    const bare = simulate(
+      sketch('creep'),
+      parseScenario({ ...scenario, seconds: 1.2, devices: ['motors'] }),
+    );
     expect(bare.rover.crash).toMatchObject({ rock: 0 });
     expect(bare.serial).toBe('');
   });
