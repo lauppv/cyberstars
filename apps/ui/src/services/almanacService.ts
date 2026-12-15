@@ -3,7 +3,7 @@ import { withBase } from '../basePath';
 
 // The almanac is static content served as plain files from /almanac/* (by the
 // server's static files in prod, by Vite's publicDir in dev), never bundled,
-// never touching an API route. We fetch only what's viewed (the dashboard picks 3, the page lists
+// never touching an API route. We fetch only what's viewed (the page lists
 // cards and pulls a body on click) and cache each file for the session so a
 // revisit is instant. Mirrors the in-memory cache in lessonService.ts.
 const cache = new Map<string, Promise<unknown>>();
@@ -38,12 +38,6 @@ async function getLocalizedJson<T>(relPath: string, lang: string): Promise<T> {
   } catch {
     return getJson<T>(base);
   }
-}
-
-// Slugs are language-independent (translations reuse the English slug), so this
-// one stays unlocalized.
-export function fetchAlmanacSlugs(): Promise<string[]> {
-  return cached('almanac:slugs', () => getJson<string[]>('/almanac/slugs.json'));
 }
 
 export function fetchAlmanacIndex(lang = 'en'): Promise<AlmanacCard[]> {

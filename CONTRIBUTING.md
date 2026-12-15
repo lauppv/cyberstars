@@ -72,13 +72,12 @@ English is the source; Romanian is optional and can come later, since a missing 
 
 The almanac is plain JSON in `apps/ui/public/almanac/`, served as it is. The shapes are in `packages/shared/almanac.ts`.
 
-A new article touches five files, six with a Romanian text:
+A new article touches four files, five with a Romanian text:
 
 1. `articles/<slug>.json`: the whole article. The slug is the title in lowercase words joined by dashes (`the-first-computer-bug`). It is also the file name and the article's address, `/almanac/<slug>`.
 2. `index.json`: the article's card at the end of the list, with the same fields except `fullText`. The almanac list, its topic filter, the read of the day and the article's page for search engines all come from here.
-3. `slugs.json`: the slug at the end. A student's dashboard picks its three almanac reads from here.
-4. `ro/index.json`: the card again, in Romanian or copied in English. Romanian readers get this list instead of `index.json`, so a card missing here hides the article from them, even if there is no Romanian text.
-5. `ro/articles/<slug>.json` (optional): the Romanian article, with the same slug. Without it, Romanian readers get the English one.
+3. `ro/index.json`: the card again, in Romanian or copied in English. Romanian readers get this list instead of `index.json`, so a card missing here hides the article from them, even if there is no Romanian text.
+4. `ro/articles/<slug>.json` (optional): the Romanian article, with the same slug. Without it, Romanian readers get the English one.
 
 The fields:
 
