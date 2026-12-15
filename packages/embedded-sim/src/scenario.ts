@@ -293,7 +293,7 @@ export function parseScenario(input: unknown): Scenario {
   const line = obj.line === undefined || obj.line === null ? null : lineOf(obj.line, start);
 
   let randomRocks: Scenario['randomRocks'] = null;
-  if (obj.randomRocks !== undefined) {
+  if (obj.randomRocks !== undefined && obj.randomRocks !== null) {
     const r = fields(obj.randomRocks, 'randomRocks');
     onlyKeys(r, ['count', 'within'], 'randomRocks');
     randomRocks = {

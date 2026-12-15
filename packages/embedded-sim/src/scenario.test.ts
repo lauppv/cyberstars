@@ -75,6 +75,11 @@ describe('parseScenario', () => {
     expect(parseScenario(scenario)).toEqual(scenario);
   });
 
+  it('reads again a scenario it has read, as the page reads a lesson’s published world', () => {
+    const read = parseScenario({ seconds: 5, devices: ['motors'] });
+    expect(parseScenario(JSON.parse(JSON.stringify(read)))).toEqual(read);
+  });
+
   it('starts a line where the rover starts, 10 cm wide, unless it says', () => {
     expect(
       parseScenario({
