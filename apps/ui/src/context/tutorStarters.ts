@@ -96,7 +96,8 @@ export interface StudentState {
 }
 
 // What the student is learning now (CYB-69), from the lessons opened in the
-// last week: the one left unfinished, and a quiz on the one finished last.
+// last week: the one left unfinished, then a quiz on the one finished last
+// and what its idea is used for.
 // One away for longer is offered where they left off, and one who never
 // opened a lesson nothing.
 function fromProgress({ progress, now }: StudentState): TutorStarter[] {
@@ -112,7 +113,12 @@ function fromProgress({ progress, now }: StudentState): TutorStarter[] {
 
   return [
     ...(unfinished ? [{ key: 'tutor.start.finish', values: { lesson: unfinished.title } }] : []),
-    ...(done ? [{ key: 'tutor.start.quiz', values: { lesson: done.title } }] : []),
+    ...(done
+      ? [
+          { key: 'tutor.start.quiz', values: { lesson: done.title } },
+          { key: 'tutor.start.use', values: { lesson: done.title } },
+        ]
+      : []),
   ];
 }
 

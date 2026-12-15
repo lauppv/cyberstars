@@ -2026,7 +2026,8 @@
       "finish": "Ajută-mă să termin {{lesson}}",
       "resume": "Unde am rămas?",
       "next": "Ce învăț în {{lesson}}?",
-      "quiz": "Pune-mi întrebări din {{lesson}}"
+      "quiz": "Pune-mi întrebări din {{lesson}}",
+      "use": "La ce folosește ce am învățat în {{lesson}}?"
     },
     "placeholder": "Întreabă tutorul",
     "send": "Trimite",

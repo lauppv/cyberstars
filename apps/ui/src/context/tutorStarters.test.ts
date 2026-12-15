@@ -65,7 +65,7 @@ describe('pickStarters', () => {
     expect(keys('/', s)).toEqual(keys('/', s));
   });
 
-  it('offers the lesson left unfinished this week, then a quiz on the one finished last', () => {
+  it('offers the lesson left unfinished this week, then a quiz on the one finished last and its use', () => {
     const progress = {
       python: course('python', [
         { completed: true, completedAt: daysAgo(5), lastAccessedAt: daysAgo(5) },
@@ -78,6 +78,7 @@ describe('pickStarters', () => {
     expect(keys('/', student({ interests: ['python'], progress }))).toEqual([
       'tutor.start.finish:python 4',
       'tutor.start.quiz:python 2',
+      'tutor.start.use:python 2',
     ]);
   });
 
@@ -89,7 +90,10 @@ describe('pickStarters', () => {
       java: course('java', [{ lastAccessedAt: daysAgo(8) }]),
       c: course('c', [{ completed: true, completedAt: daysAgo(2), lastAccessedAt: daysAgo(2) }]),
     };
-    expect(keys('/', student({ progress }))).toEqual(['tutor.start.quiz:c 1']);
+    expect(keys('/', student({ progress }))).toEqual([
+      'tutor.start.quiz:c 1',
+      'tutor.start.use:c 1',
+    ]);
   });
 
   it('counts a lesson finished long ago and opened again this week', () => {
@@ -98,7 +102,10 @@ describe('pickStarters', () => {
         { completed: true, completedAt: daysAgo(30), lastAccessedAt: daysAgo(1) },
       ]),
     };
-    expect(keys('/', student({ progress }))).toEqual(['tutor.start.quiz:python 1']);
+    expect(keys('/', student({ progress }))).toEqual([
+      'tutor.start.quiz:python 1',
+      'tutor.start.use:python 1',
+    ]);
   });
 
   it('offers where they left off to a student away for more than a week', () => {
@@ -113,11 +120,18 @@ describe('pickStarters', () => {
     ]);
   });
 
-  it("puts the page question after the student's own", () => {
-    const progress = { c: course('c', [{ lastAccessedAt: daysAgo(0) }, {}]) };
-    expect(keys('/algorithms', student({ level: 'advanced', interests: ['c'], progress }))).toEqual(
-      ['tutor.start.finish:c 1', 'tutor.start.challenge'],
-    );
+  it("puts the page question after the student's own, when there is room", () => {
+    const opened = { c: course('c', [{ lastAccessedAt: daysAgo(0) }, {}]) };
+    const s = student({ level: 'advanced', interests: ['c'], progress: opened });
+    expect(keys('/algorithms', s)).toEqual(['tutor.start.finish:c 1', 'tutor.start.challenge']);
+
+    const done = { completed: true, completedAt: daysAgo(1), lastAccessedAt: daysAgo(1) };
+    const progress = { c: course('c', [done, { lastAccessedAt: daysAgo(0) }]) };
+    expect(keys('/algorithms', { ...s, progress })).toEqual([
+      'tutor.start.finish:c 2',
+      'tutor.start.quiz:c 1',
+      'tutor.start.use:c 1',
+    ]);
   });
 
   it('keeps the page question first for a new account and fills for its level and picks', () => {

@@ -1970,7 +1970,8 @@
       "finish": "Help me finish {{lesson}}",
       "resume": "Where did I leave off?",
       "next": "What will I learn in {{lesson}}?",
-      "quiz": "Quiz me on {{lesson}}"
+      "quiz": "Quiz me on {{lesson}}",
+      "use": "Where would I use what I learned in {{lesson}}?"
     },
     "placeholder": "Ask the tutor",
     "send": "Send",
