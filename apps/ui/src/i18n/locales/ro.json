@@ -2024,6 +2024,7 @@
       "complexity": "Cum îmi dau seama cât de rapid e codul meu?",
       "threads": "Când are nevoie un program de thread-uri?",
       "finish": "Ajută-mă să termin {{lesson}}",
+      "resume": "Unde am rămas?",
       "next": "Ce învăț în {{lesson}}?",
       "quiz": "Pune-mi întrebări din {{lesson}}"
     },
