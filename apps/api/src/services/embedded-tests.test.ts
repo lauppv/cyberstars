@@ -383,6 +383,41 @@ describe('the checks on the rover', { timeout: 60_000 }, () => {
     });
   });
 
+  it('reads a held heading at the window’s two ends, between the path’s points', () => {
+    // Stood facing north for 1.9 s, then turned 20° every 100 ms
+    const at = (seconds: number, heading: number) => ({
+      at: seconds * drive.clockHz,
+      x: 0,
+      z: 0,
+      heading,
+    });
+    const turned: Report = {
+      ...drive,
+      cycles: 2.1 * drive.clockHz,
+      rover: { ...drive.rover, path: [at(0, 0), at(2, 20), at(2.1, 40)] },
+    };
+    const held = (degrees: number, from: number, to: number): EmbeddedCheck => ({
+      kind: 'heading',
+      degrees,
+      within: 5,
+      from,
+      to,
+      label,
+    });
+    // Halfway from 20° to 40°, not the 20° of the point before
+    expect(miss(held(30, 2.05, 2.05), turned)).toBeNull();
+    expect(miss(held(0, 0.5, 1.9), turned)).toBeNull();
+    // It was turning by the window's end, though no point says so before it
+    expect(miss(held(0, 0.5, 1.95), turned)).toEqual({
+      expected: 'facing 0° (±5°) from 0.5 s to 1.95 s',
+      found: 'facing 10° at 1.95 s',
+    });
+    expect(miss(held(30, 2.05, 2.1), turned)).toEqual({
+      expected: 'facing 30° (±5°) from 2.05 s to 2.1 s',
+      found: 'facing 40° at 2.1 s',
+    });
+  });
+
   it('fails what should go on after the battery ran empty', () => {
     // The drive run as if planned longer, its battery empty where it stops
     const died: Report = {

@@ -12,6 +12,7 @@ import { DistanceSensor } from './distance.js';
 import { Gyro, I2CBus } from './gyro.js';
 import { LineSensor, type LineProgress } from './line.js';
 import { parseHex } from './hex.js';
+import { PATH_STEP, type PathPoint } from './path.js';
 import type { PinEntry } from './pin-trace.js';
 import { seededStream } from './random.js';
 import { Rover, placeRocks } from './rover.js';
@@ -25,7 +26,7 @@ export const WORLD_STEP = CLOCK_HZ / 1000;
 /** A motor's speed is the duty of its PWM pin over the last this many world steps */
 const DUTY_WINDOW = 20;
 /** The rover's path keeps a point every this many world steps it moved in */
-const PATH_EVERY = 100;
+const PATH_EVERY = PATH_STEP / WORLD_STEP;
 /** Edges kept for the pins the chip drives, together, past which a pin stops recording */
 export const PIN_ENTRIES_MAX = 2000;
 /** And as many again for the pins the parts drive into the board */
@@ -36,14 +37,6 @@ export const SERIAL_MAX = 8 * 1024;
 export const SERIAL_TAIL = 256;
 /** What a report of the longest run may weigh as JSON, at most */
 export const REPORT_MAX_BYTES = 256 * 1024;
-
-/** Where the rover was at a cycle: metres, heading in degrees */
-export interface PathPoint {
-  at: number;
-  x: number;
-  z: number;
-  heading: number;
-}
 
 /**
  * Something the world did: the rover running into a rock, or touching one

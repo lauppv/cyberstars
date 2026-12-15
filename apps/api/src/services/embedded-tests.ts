@@ -1,6 +1,7 @@
 import fs from 'fs';
 import { dockerConverse, dockerExec, killLeftovers } from '@cyberstars-framework/sandbox/docker';
 import { AppError } from '@cyberstars-framework/server-kit/errors';
+import { headingAt } from '@cyberstars/embedded-sim/path';
 import { parseScenario, type Scenario } from '@cyberstars/embedded-sim/scenario';
 import type { Report } from '@cyberstars/embedded-sim/simulation';
 import {
@@ -361,11 +362,15 @@ export function missOf(check: EmbeddedCheck, report: Report, lang: Lang): Miss |
         if (off(heading) <= check.within) return null;
         return { expected, found: facing(heading) };
       }
-      // Held: the heading it had at `from`, the last point at or before it, and every point after up to `to`
+      // Held: the heading it had at `from`, at every point of its path up to
+      // `to`, and at `to`. The path has a point every 100 ms, so the two ends
+      // are read between points, not from the last point before them
       const [from, to] = span(check, report);
-      let start = 0;
-      while (start + 1 < path.length && path[start + 1].at <= from) start++;
-      const held = path.slice(start).filter((point) => point.at <= to);
+      const held = [
+        { at: from, heading: headingAt(path, from) },
+        ...path.filter((point) => point.at > from && point.at < to),
+        { at: to, heading: headingAt(path, to) },
+      ];
       const during = w.during(t(from), t(to));
       const dead = cutShort(expected + during, check.to);
       if (dead) return dead;
@@ -373,7 +378,7 @@ export function missOf(check: EmbeddedCheck, report: Report, lang: Lang): Miss |
       if (!worst) return null;
       return {
         expected: expected + during,
-        found: w.at(facing(worst.heading), t(Math.max(worst.at, from))),
+        found: w.at(facing(worst.heading), t(worst.at)),
       };
     }
 
