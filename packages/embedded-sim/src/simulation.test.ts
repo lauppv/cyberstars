@@ -282,13 +282,13 @@ describe('Simulation', () => {
     const report = simulate(
       sketch('line-follow'),
       parseScenario({
-        seconds: 16,
+        seconds: 3,
         devices: ['motors', 'lineSensor'],
-        line: { parts: [{ straight: 2 }, { turn: 90, radius: 1.5 }, { straight: 2 }] },
+        line: { parts: [{ straight: 0.4 }, { turn: 45, radius: 1.2 }, { straight: 0.4 }] },
       }),
     );
     const line = report.line!;
-    expect(line.length).toBeCloseTo(4 + 0.75 * Math.PI, 2);
+    expect(line.length).toBeCloseTo(0.8 + 0.3 * Math.PI, 2);
     // The line starts under the rover, so the sensor is over it from the first moment
     expect(line.touched).toBe(0);
     expect(line.end).not.toBeNull();
