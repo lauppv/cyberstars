@@ -215,14 +215,15 @@ describe('Simulation', () => {
     const report = simulate(
       sketch('drive'),
       parseScenario({
-        seconds: 8,
+        seconds: 2,
         devices: ['motors'],
-        hills: [{ x: 0, z: 6, r: 4, height: 4 }],
+        // Its foot half a metre ahead, steep from the start
+        hills: [{ x: 0, z: 3.5, r: 3, height: 4 }],
       }),
     );
     const tipped = report.rover.tipped!;
-    expect(tipped.z).toBeGreaterThan(2);
-    expect(tipped.z).toBeLessThan(6);
+    expect(tipped.z).toBeGreaterThan(0.5);
+    expect(tipped.z).toBeLessThan(1);
     expect(report.rover.crash).toBeNull();
     expect(report.events).toEqual([{ at: tipped.at, kind: 'tip' }]);
     expect(report.rover.path[report.rover.path.length - 1]).toMatchObject({ z: tipped.z });
