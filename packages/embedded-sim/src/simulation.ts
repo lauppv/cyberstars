@@ -133,6 +133,8 @@ export class Simulation {
   private lastPoint = '';
   /** The bytes base has sent that are still on their way, in order */
   private readonly incoming: number[] = [];
+  /** A byte from base is on the wire now */
+  private arriving = false;
   /**
    * Hears every character the sketch prints, past the report's cap too: the
    * page's serial monitor shows the newest, where the report keeps the first
@@ -169,7 +171,6 @@ export class Simulation {
         this.serialTail = this.serialTail.slice(-SERIAL_TAIL);
       this.onSerial?.(char);
     };
-    usart.onRxComplete = () => this.receive();
     for (const message of scenario.messages) {
       const at = Math.round(message.at * CLOCK_HZ);
       cpu.addClockEvent(() => this.send(message.text), at - cpu.cycles);
@@ -246,17 +247,34 @@ export class Simulation {
    * Base sends a line over serial: its characters and a newline, each taking
    * a character's time at the baud rate the sketch set, so a sketch that reads
    * too early finds only part of it. Bytes that come while the sketch hasn't
-   * turned serial on are lost, as on a real board.
+   * turned serial on, or has turned it off again, are lost, as on a real board.
    */
   send(text: string): void {
     for (const char of `${text}\n`) this.incoming.push(char.charCodeAt(0));
-    if (!this.board.usart.rxBusy) this.receive();
+    this.receive();
   }
 
-  /** The next byte from base starts on the wire, once the one before has arrived */
+  /**
+   * The next byte from base starts on the wire, once the one before has
+   * arrived. The run times it itself: the emulator's own delayed byte says
+   * nothing when it arrives with the receiver off, and the rest would wait
+   * for a line that never comes.
+   */
   private receive(): void {
-    const { usart } = this.board;
-    while (this.incoming.length && !usart.rxBusy) usart.writeByte(this.incoming.shift()!);
+    const { board } = this;
+    const { cpu, usart } = board;
+    if (this.arriving) return;
+    // With the receiver off, what base still sends is lost
+    if (!usart.rxEnable) this.incoming.length = 0;
+    const byte = this.incoming.shift();
+    if (byte === undefined) return;
+    this.arriving = true;
+    cpu.addClockEvent(() => {
+      this.arriving = false;
+      // Lost too if the sketch turned the receiver off meanwhile
+      usart.writeByte(byte, true);
+      this.receive();
+    }, board.charCycles);
   }
 
   /** The cycle the run has reached */

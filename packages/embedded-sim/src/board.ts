@@ -216,6 +216,11 @@ export class Board {
     }
   }
 
+  /** The cycles a character takes on the serial line at the baud rate the sketch set; avr8js keeps it private */
+  get charCycles(): number {
+    return (this.usart as unknown as { cyclesPerChar: number }).cyclesPerChar;
+  }
+
   /** The pin's level: what the chip drives on an output, what the world drives on an input */
   level(pin: number): 0 | 1 {
     return this.pins[pin].level;

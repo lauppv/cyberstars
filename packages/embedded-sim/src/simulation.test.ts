@@ -396,6 +396,25 @@ describe('Simulation', () => {
     expect(simulation.report().serial).toBe('got LEFT\r\n');
   });
 
+  it('loses what base sends while the sketch has serial off, and no more', () => {
+    const simulation = new Simulation(sketch('orders'), parseScenario({ seconds: 1 }));
+    const { cpu } = simulation.board;
+    // UCSR0B, whose RXEN bit Serial.end() clears and Serial.begin() sets
+    const UCSR0B = 0xc1;
+    simulation.runFor(0.1);
+    simulation.send('FORWARD 2');
+    // Three characters in, at a little over a millisecond each
+    simulation.runFor(0.0035);
+    const on = cpu.data[UCSR0B];
+    cpu.writeData(UCSR0B, on & ~0x10);
+    simulation.runFor(0.05);
+    cpu.writeData(UCSR0B, on);
+    simulation.send('STOP');
+    simulation.runUntil(simulation.end);
+    // The rest of the first line never came, neither then nor ahead of the next
+    expect(simulation.report().serial).toBe('got FORSTOP\r\n');
+  });
+
   it('goes on with the world after the watchdog resets the chip', () => {
     // The watchdog set to reset the chip after 16 ms, then power-down, over and
     // over (the board test's program); r20 counts the starts
