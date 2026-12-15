@@ -81,7 +81,7 @@ describe('CategoryModal creation', () => {
       name: 'Rust Help',
       description: 'Borrow checker woes',
       icon: '🦀',
-      color: '#6C5CE7',
+      color: '#7BADDB',
       groupName: 'Languages',
     });
   });
