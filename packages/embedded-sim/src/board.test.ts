@@ -124,6 +124,19 @@ describe('Board', () => {
     expect(chip.sleeping).toBe(sleep);
   });
 
+  it('starts a conversion as it falls asleep in ADC noise reduction, which wakes it', () => {
+    // ldi r16, ADEN | ADIE; sts ADCSRA, r16; ldi r16, <SE, ADC noise reduction>;
+    // out SMCR, r16; sleep; nop: the sketch never sets ADSC
+    const chip = board([0xe808, 0x9300, 0x007a, 0xe003, 0xbf03, 0x9588, 0x0000]);
+    for (let i = 0; i < 5; i++) chip.step(1e6);
+    expect(chip.sleeping).toBe('light');
+    chip.step(1e6);
+    expect(chip.sleeping).toBe(null);
+    // A conversion's time, not the limit
+    expect(chip.cpu.cycles).toBeLessThan(1000);
+    expect(chip.slept.light).toBeGreaterThan(0);
+  });
+
   it('wakes from power-down when the watchdog resets the chip, and runs from the start', () => {
     // inc r20 (left as it was by a reset, so it counts the starts); the
     // watchdog's timed sequence, WDCE|WDE then WDE alone (reset after 16 ms);

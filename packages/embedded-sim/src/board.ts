@@ -46,6 +46,10 @@ const SLEEP = 0x9588;
 const SMCR = 0x53;
 /** SREG, whose bit 7 (I) lets interrupts in */
 const SREG = 0x5f;
+/** ADCSRA's bits that turn the ADC on (ADEN) and start a conversion (ADSC) */
+const ADEN = 0x80;
+const ADSC = 0x40;
+
 /**
  * How the chip sleeps, for what it draws meanwhile: `idle`, only the CPU
  * stopped; `light`, the clock still running for the ADC or timer 2 while the
@@ -69,13 +73,21 @@ const TIMER2 = [
 
 /**
  * The sleep modes, by SMCR's SM bits: how the chip sleeps in each and which
- * interrupts end it (null for any)
+ * interrupts end it (null for any). ADC noise reduction also starts a
+ * conversion as the chip falls asleep.
  */
-const SLEEP_MODES: Record<number, { sleep: Sleep; wakes: readonly number[] | null }> = {
+const SLEEP_MODES: Record<
+  number,
+  { sleep: Sleep; wakes: readonly number[] | null; converts?: true }
+> = {
   // Idle
   0: { sleep: 'idle', wakes: null },
   // ADC noise reduction
-  1: { sleep: 'light', wakes: [...PINS_AND_WATCHDOG, ...TIMER2, adcConfig.adcInterrupt] },
+  1: {
+    sleep: 'light',
+    wakes: [...PINS_AND_WATCHDOG, ...TIMER2, adcConfig.adcInterrupt],
+    converts: true,
+  },
   // Power-down
   2: { sleep: 'deep', wakes: PINS_AND_WATCHDOG },
   // Power-save
@@ -303,6 +315,10 @@ export class Board {
       return;
     }
     this.wakes = mode.wakes;
+    const { ADCSRA } = adcConfig;
+    const adc = cpu.data[ADCSRA];
+    // Through its register's hook, as the sketch would start one
+    if (mode.converts && adc & ADEN && !(adc & ADSC)) cpu.writeData(ADCSRA, adc | ADSC);
     if (!this.wakeWaiting()) this.sleeping = mode.sleep;
   }
 
