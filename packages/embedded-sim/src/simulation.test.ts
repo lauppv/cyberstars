@@ -310,32 +310,34 @@ describe('Simulation', () => {
   });
 
   describe('on a battery that runs down', () => {
-    // 144 mA·s: a chip awake all along (15 mA) lasts about 10 s
+    // 36 mA·s: a chip awake all along (15 mA) lasts 2.4 s. A night far shorter
+    // than a lesson's, since the chip awake is what a test waits for
     const night = (devices: string[] = []) =>
-      parseScenario({ seconds: 20, devices, power: { capacity: 0.04 } });
+      parseScenario({ seconds: 6, devices, power: { capacity: 0.01 } });
 
     it('lives through the night asleep in power-down, woken by the watchdog', () => {
       const report = simulate(sketch('deep-sleep'), night());
-      expect(report.cycles).toBe(20 * CLOCK_HZ);
+      expect(report.cycles).toBe(6 * CLOCK_HZ);
       expect(report.battery!.empty).toBeNull();
       expect(report.battery!.charge).toBeGreaterThan(0.95);
-      expect(report.serial.trim().split('\r\n')).toHaveLength(19);
+      expect(report.serial.trim().split('\r\n')).toHaveLength(5);
     });
 
     it('runs out waiting in delay, which ends the run there', () => {
       const report = simulate(sketch('night-delay'), night());
       const empty = report.battery!.empty!;
-      expect(seconds(empty)).toBeCloseTo(144 / 15, 1);
+      expect(seconds(empty)).toBeCloseTo(36 / 15, 1);
       expect(report.cycles - empty).toBeLessThan(100);
       expect(report.battery!.charge).toBe(0);
       expect(report.events).toEqual([{ at: empty, kind: 'empty' }]);
-      expect(report.serial.trim().split('\r\n')).toHaveLength(9);
+      expect(report.serial.trim().split('\r\n')).toHaveLength(2);
     });
 
     it('counts what the LED and the sensors draw when they are wired', () => {
       const asleep = simulate(sketch('deep-sleep'), night(['led']));
-      // The LED is lit half the time, 7.5 mA on average
-      expect(seconds(asleep.battery!.empty!)).toBeCloseTo(144 / 7.5, 0);
+      // The LED (15 mA) is lit every other 1.024 s from the first wake, so its
+      // 2.4 s of light end 0.35 s into the third lit stretch, which starts at 5.12 s
+      expect(seconds(asleep.battery!.empty!)).toBeCloseTo(5.12 + 0.35, 0);
       const simulation = new Simulation(sketch('deep-sleep'), night(['gyro']));
       simulation.runFor(1);
       expect(simulation.battery!.drawing).toEqual({ chip: 0.01, motors: 0, led: 0, sensors: 3 });
