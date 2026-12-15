@@ -319,6 +319,69 @@ describe('the checks on the rover', { timeout: 60_000 }, () => {
     });
   });
 
+  it('says when it tipped over on a hill', () => {
+    const tipped = run('drive', {
+      seconds: 8,
+      devices: ['motors'],
+      hills: [{ x: 0, z: 6, r: 4, height: 4 }],
+    });
+    expect(miss({ kind: 'noCrash', label }, tipped)).toEqual({
+      expected: 'no crash',
+      found: `tipped over at ${tipped.rover.tipped!.at / 16e6} s`,
+    });
+  });
+
+  it('reads a heading held all the time from one moment to another', () => {
+    // turn: the left side at 80/255, the right at 200/255, so it turns all along
+    const turning = run('turn', { seconds: 2, devices: ['motors'] });
+    const held = { kind: 'heading', degrees: 0, within: 2, label } as const;
+    expect(miss({ ...held, from: 0.5, to: 1.5 })).toBeNull();
+    expect(miss({ ...held, from: 0.5, to: 1.5 }, turning)).toMatchObject({
+      expected: 'facing 0° (±2°) from 0.5 s to 1.5 s',
+      found: expect.stringMatching(/^facing \d+° at 0\.5 s$/),
+    });
+    // Without from and to only the end counts, from 0 to the end with either
+    expect(miss({ ...held, from: 1.9 }, turning)).not.toBeNull();
+  });
+
+  it('reads a line followed to its end, and how far it strayed', () => {
+    const scenario = {
+      seconds: 16,
+      devices: ['motors', 'lineSensor'],
+      line: { parts: [{ straight: 2 }, { turn: 90, radius: 1.5 }, { straight: 2 }] },
+    };
+    const followed = run('line-follow', scenario);
+    expect(miss({ kind: 'line', label }, followed)).toBeNull();
+    expect(miss({ kind: 'line', within: 0.01, label }, followed)).toEqual({
+      expected: 'the line followed to its end, straying at most 0.01 m',
+      found: 'strayed 0.08 m',
+    });
+    const short = run('line-follow', { ...scenario, seconds: 3 });
+    expect(miss({ kind: 'line', label }, short)).toEqual({
+      expected: 'the line followed to its end',
+      found: 'saw 1.93 m of 6.36 m',
+    });
+  });
+
+  it('reads a battery that lasted the run, and what it kept', () => {
+    const night = { seconds: 20, power: { capacity: 0.04 } };
+    const asleep = run('deep-sleep', night);
+    expect(miss({ kind: 'battery', label }, asleep)).toBeNull();
+    expect(miss({ kind: 'battery', min: 0.99, label }, asleep)).toEqual({
+      expected: 'the battery keeping at least 99%',
+      found: `${Math.round(asleep.battery!.charge * 100)}% left`,
+    });
+    const awake = run('night-delay', night);
+    expect(miss({ kind: 'battery', label }, awake, 'ro')).toEqual({
+      expected: 'bateria ținând toată cursa',
+      found: expect.stringMatching(/^bateria goală la 9,\d+ s$/),
+    });
+    expect(miss({ kind: 'battery', label })).toEqual({
+      expected: 'the battery lasting the run',
+      found: '(nothing)',
+    });
+  });
+
   it("speaks the spec's language", () => {
     expect(miss({ kind: 'blink', pin: 13, period: 1, label }, drive, 'ro')).toEqual({
       expected: 'HIGH la fiecare 1 s',

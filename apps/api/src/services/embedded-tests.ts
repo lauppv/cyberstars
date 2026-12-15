@@ -91,7 +91,17 @@ const WORDS = {
     closest: (metres: string) => `${metres} m away at the closest`,
     noCrash: 'no crash',
     crash: (when: string) => `hit a rock at ${when}`,
+    tipped: (when: string) => `tipped over at ${when}`,
     facing: (degrees: string) => `facing ${degrees}°`,
+    during: (from: string, to: string) => ` from ${from} to ${to}`,
+    lineEnd: 'the line followed to its end',
+    straying: (metres: string) => `, straying at most ${metres} m`,
+    saw: (seen: string, length: string) => `saw ${seen} m of ${length} m`,
+    strayed: (metres: string) => `strayed ${metres} m`,
+    lasts: 'the battery lasting the run',
+    keeps: (percent: string) => `the battery keeping at least ${percent}%`,
+    empty: (when: string) => `the battery empty at ${when}`,
+    left: (percent: string) => `${percent}% left`,
     nothing: '(nothing)',
     printed: (target: string, within: string) => `a number within ${within} of ${target}`,
     noNumber: 'no number',
@@ -115,7 +125,17 @@ const WORDS = {
     closest: (metres: string) => `${metres} m cel mai aproape`,
     noCrash: 'nicio lovitură',
     crash: (when: string) => `a lovit o stâncă la ${when}`,
+    tipped: (when: string) => `s-a răsturnat la ${when}`,
     facing: (degrees: string) => `orientat spre ${degrees}°`,
+    during: (from: string, to: string) => ` de la ${from} până la ${to}`,
+    lineEnd: 'linia urmată până la capăt',
+    straying: (metres: string) => `, abătându-se cel mult ${metres} m`,
+    saw: (seen: string, length: string) => `a văzut ${seen} m din ${length} m`,
+    strayed: (metres: string) => `s-a abătut ${metres} m`,
+    lasts: 'bateria ținând toată cursa',
+    keeps: (percent: string) => `bateria păstrând cel puțin ${percent}%`,
+    empty: (when: string) => `bateria goală la ${when}`,
+    left: (percent: string) => `${percent}% rămas`,
     nothing: '(nimic)',
     printed: (target: string, within: string) => `un număr la cel mult ${within} de ${target}`,
     noNumber: 'niciun număr',
@@ -305,20 +325,61 @@ export function missOf(check: EmbeddedCheck, report: Report, lang: Lang): Miss |
     }
 
     case 'noCrash': {
-      const { crash } = report.rover;
-      if (!crash) return null;
-      return { expected: w.noCrash, found: w.crash(t(crash.at)) };
+      const { crash, tipped } = report.rover;
+      if (crash) return { expected: w.noCrash, found: w.crash(t(crash.at)) };
+      if (tipped) return { expected: w.noCrash, found: w.tipped(t(tipped.at)) };
+      return null;
     }
 
     case 'heading': {
-      const last = report.rover.path[report.rover.path.length - 1];
-      const heading = last?.heading ?? 0;
-      const off = Math.abs(((((heading - check.degrees) % 360) + 540) % 360) - 180);
-      if (off <= check.within) return null;
+      const { path } = report.rover;
+      const off = (heading: number) =>
+        Math.abs(((((heading - check.degrees) % 360) + 540) % 360) - 180);
+      const facing = (heading: number) => w.facing(number(((heading % 360) + 360) % 360, lang, 0));
+      const expected = `${w.facing(number(check.degrees, lang, 0))} (±${number(check.within, lang, 0)}°)`;
+      if (check.from === undefined && check.to === undefined) {
+        const heading = path[path.length - 1]?.heading ?? 0;
+        if (off(heading) <= check.within) return null;
+        return { expected, found: facing(heading) };
+      }
+      // Held: the heading it had at `from`, the last point at or before it, and every point after up to `to`
+      const [from, to] = span(check, report);
+      let start = 0;
+      while (start + 1 < path.length && path[start + 1].at <= from) start++;
+      const held = path.slice(start).filter((point) => point.at <= to);
+      const during = w.during(t(from), t(to));
+      const worst = held.find((point) => off(point.heading) > check.within);
+      if (!worst) return null;
       return {
-        expected: `${w.facing(number(check.degrees, lang, 0))} (±${number(check.within, lang, 0)}°)`,
-        found: w.facing(number(((heading % 360) + 360) % 360, lang, 0)),
+        expected: expected + during,
+        found: w.at(facing(worst.heading), t(Math.max(worst.at, from))),
       };
+    }
+
+    case 'line': {
+      const line = report.line;
+      const expected =
+        w.lineEnd + (check.within === undefined ? '' : w.straying(number(check.within, lang)));
+      if (!line) return { expected, found: w.nothing };
+      if (line.end === null) {
+        return { expected, found: w.saw(number(line.reached, lang), number(line.length, lang)) };
+      }
+      if (check.within !== undefined && line.wander > check.within) {
+        return { expected, found: w.strayed(number(line.wander, lang)) };
+      }
+      return null;
+    }
+
+    case 'battery': {
+      const battery = report.battery;
+      const percent = (share: number) => number(share * 100, lang, 0);
+      const expected = check.min === undefined ? w.lasts : w.keeps(percent(check.min));
+      if (!battery) return { expected, found: w.nothing };
+      if (battery.empty !== null) return { expected, found: w.empty(t(battery.empty)) };
+      if (check.min !== undefined && battery.charge < check.min) {
+        return { expected, found: w.left(percent(battery.charge)) };
+      }
+      return null;
     }
   }
 }

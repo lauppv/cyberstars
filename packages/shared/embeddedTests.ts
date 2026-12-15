@@ -95,16 +95,37 @@ interface ReachCheck extends CheckBase {
   within: number;
 }
 
-/** The rover ran into nothing */
+/** The rover ran into nothing and didn't tip over */
 interface NoCrashCheck extends CheckBase {
   kind: 'noCrash';
 }
 
-/** The rover faces `degrees` at the end of the run (0 faces +z, 90 faces +x), within `within` degrees */
+/**
+ * The rover faces `degrees` (0 faces +z, 90 faces +x), within `within`
+ * degrees: at the end of the run, or all the time from `from` up to `to`
+ * when either is set, to hold a heading
+ */
 interface HeadingCheck extends CheckBase {
   kind: 'heading';
   degrees: number;
   within: number;
+  from?: number;
+  to?: number;
+}
+
+/**
+ * The line sensor saw the scenario's line to its end, and when `within` is
+ * set never strayed more than that many metres from its middle on the way
+ */
+interface LineCheck extends CheckBase {
+  kind: 'line';
+  within?: number;
+}
+
+/** The battery (the scenario's `power`) never ran empty, and kept at least `min` of its charge, 0 to 1 */
+interface BatteryCheck extends CheckBase {
+  kind: 'battery';
+  min?: number;
 }
 
 export type EmbeddedCheck =
@@ -117,7 +138,9 @@ export type EmbeddedCheck =
   | DistanceCheck
   | ReachCheck
   | NoCrashCheck
-  | HeadingCheck;
+  | HeadingCheck
+  | LineCheck
+  | BatteryCheck;
 
 export type EmbeddedCheckKind = EmbeddedCheck['kind'];
 
@@ -132,6 +155,8 @@ export const EMBEDDED_CHECK_KINDS: readonly EmbeddedCheckKind[] = [
   'reach',
   'noCrash',
   'heading',
+  'line',
+  'battery',
 ];
 
 export interface EmbeddedTestCase {
