@@ -45,6 +45,8 @@ scope.onmessage = ({ data }) => {
     timer = undefined;
   } else if (data.type === 'press') {
     run?.press(data.down);
+  } else if (data.type === 'send') {
+    run?.send(data.text);
   } else if (data.type === 'resume' && run && !run.done && timer === undefined) {
     // The time away doesn't count: the run goes on from where it stopped
     last = performance.now();

@@ -201,6 +201,18 @@ describe('LiveRunner', () => {
     expect(runner.getState().status).toBe('paused');
   });
 
+  it('sends the run a line from the serial monitor while it runs, one a scenario could send', async () => {
+    const { runner, workers } = setup();
+    expect(runner.send('GO')).toBe(false);
+    await runner.run('x', scenario);
+    expect(runner.send('FORWARD 2')).toBe(true);
+    expect(runner.send('é')).toBe(false);
+    expect(runner.send('x'.repeat(65))).toBe(false);
+    runner.stop();
+    expect(runner.send('STOP')).toBe(false);
+    expect(workers[0].sent.slice(1)).toEqual([{ type: 'send', text: 'FORWARD 2' }]);
+  });
+
   it('hands the board’s button to the run while it runs, and only then', async () => {
     const { runner, workers } = setup();
     runner.press(true);

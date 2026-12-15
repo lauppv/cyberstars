@@ -16,8 +16,9 @@ import { BOARD, PART_COLOR } from './look';
 // its pin is high, and a motor says its speed and way. The button can be
 // pressed with the mouse or the keyboard while the run goes, the bumper says
 // whether it touches a rock, the distance sensor its last reading, and an
-// analog sensor its voltage and the number analogRead gives for it. A pin
-// that floats says so. Before a run, or with no frame yet, every pin is low.
+// analog sensor, the line sensor among them, its voltage and the number
+// analogRead gives for it, and the gyroscope how fast the rover turns and
+// how it is tilted. A pin that floats says so. Before a run, or with no frame yet, every pin is low.
 
 const ROW = 36;
 const GAP = 8;
@@ -166,13 +167,27 @@ function PartState({
     return note(text, { 'data-distance': '' });
   }
   const sensor = SENSOR_OF[part];
-  if (sensor) {
-    const volts = frame?.analog[sensor] ?? 0;
+  if (sensor || part === 'lineSensor') {
+    const volts = (sensor ? frame?.analog[sensor] : frame?.line) ?? 0;
     const shown = new Intl.NumberFormat(i18n.language, {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     }).format(volts);
-    return note(`${shown} V · ${adcValue(volts)}`, { 'data-analog': sensor });
+    return note(`${shown} V · ${adcValue(volts)}`, { 'data-analog': sensor ?? 'line' });
+  }
+  if (part === 'gyro') {
+    const whole = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 0 });
+    // Minus zero shows as 0
+    const deg = (value = 0) => whole.format(Math.round(value) || 0);
+    const gyro = frame?.gyro;
+    return note(
+      t('embeddedRun.gyroReading', {
+        turn: deg(gyro?.turn),
+        pitch: deg(gyro?.pitch),
+        roll: deg(gyro?.roll),
+      }),
+      { 'data-gyro': '' },
+    );
   }
   if (part === 'led') {
     const glow = strength(pins, PIN.LED);

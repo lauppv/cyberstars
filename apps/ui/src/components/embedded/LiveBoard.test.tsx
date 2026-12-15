@@ -151,6 +151,23 @@ describe('LiveBoard', () => {
     expect(screen.getByRole('button', { name: 'Press the button' })).toBeDisabled();
   });
 
+  it('draws the gyroscope and the line sensor only when wired, with what they read', () => {
+    const now = {
+      ...frame({}),
+      line: 4.6,
+      gyro: { turn: 23.4, pitch: -0.2, roll: -15.6 },
+    };
+    const { container, rerender } = render(
+      <LiveBoard devices={['gyro', 'lineSensor']} frame={now} />,
+    );
+    expect(container.querySelector('[data-analog="line"]')).toHaveTextContent('4.60 V · 942');
+    expect(container.querySelector('[data-gyro]')).toHaveTextContent('23°/s · nose 0° · side -16°');
+    expect(container.querySelector('[data-pin="A4"]')).not.toBeNull();
+    rerender(<LiveBoard devices={['led']} frame={now} />);
+    expect(container.querySelector('[data-gyro]')).toBeNull();
+    expect(container.querySelector('[data-analog="line"]')).toBeNull();
+  });
+
   it('says what the bumper, the distance sensor and the analog sensors read', () => {
     const now = {
       ...frame({}),

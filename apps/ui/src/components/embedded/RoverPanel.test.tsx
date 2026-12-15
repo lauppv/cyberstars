@@ -65,6 +65,28 @@ describe('RoverPanel', () => {
     expect(container.querySelector('[data-rover-map]')).toBeNull();
   });
 
+  it('says the battery’s charge and draw, and when the chip sleeps', async () => {
+    const { runner, send } = setup();
+    const scenario = parseScenario({ seconds: 20, power: { capacity: 0.04 } });
+    const { container } = render(<RoverPanel runner={runner} scenario={scenario} />);
+    await act(() => runner.run('x', scenario));
+    send(
+      frame({
+        asleep: 'deep',
+        battery: { charge: 0.981, drawing: { chip: 0.01, motors: 0, led: 0, sensors: 0 } },
+      }),
+    );
+    expect(container.querySelector('[data-battery]')).toHaveTextContent('Battery 99% · 0.01 mA');
+    expect(container.querySelector('[data-asleep="deep"]')).toHaveTextContent(
+      'The chip is in deep sleep',
+    );
+    send(
+      frame({ battery: { charge: 0.5, drawing: { chip: 15, motors: 400, led: 0, sensors: 3 } } }),
+    );
+    expect(container.querySelector('[data-battery]')).toHaveTextContent('Battery 50% · 418 mA');
+    expect(container.querySelector('[data-asleep]')).toBeNull();
+  });
+
   it('follows the run: its time, slow motion, the rover on the map and a crash', async () => {
     const { runner, send } = setup();
     const scenario = parseScenario({

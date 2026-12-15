@@ -23,6 +23,20 @@ function RunLine({ runner, scenario }: { runner: LiveRunner; scenario: Scenario 
   // A tenth at a time, so the line redraws ten times a second, not every frame
   const time = useLive(runner, (s) => seconds(s.frame?.seconds ?? 0));
   const slow = useLive(runner, (s) => s.status === 'running' && (s.frame?.pace ?? 1) < SLOW);
+  const asleep = useLive(runner, (s) =>
+    s.status === 'running' ? (s.frame?.asleep ?? null) : null,
+  );
+  // Whole percents and mA, so the line redraws when they change, not every frame
+  const battery = useLive(runner, (s) => {
+    const b = s.frame?.battery;
+    if (!b) return null;
+    const mA = Object.values(b.drawing).reduce((sum, value) => sum + value, 0);
+    const whole = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: mA < 1 ? 2 : 0 });
+    return t('embeddedRun.battery', {
+      percent: Math.ceil(b.charge * 100),
+      mA: whole.format(s.status === 'running' ? mA : 0),
+    });
+  });
   const words: Record<LiveState['status'], string> = {
     idle: t('embeddedRun.status.idle'),
     building: t('embeddedRun.status.building'),
@@ -40,6 +54,12 @@ function RunLine({ runner, scenario }: { runner: LiveRunner; scenario: Scenario 
     >
       <span>{words[status]}</span>
       {slow && <span className="text-[var(--text3)]">{t('embeddedRun.slow')}</span>}
+      {battery && <span data-battery>{battery}</span>}
+      {asleep && (
+        <span data-asleep={asleep} className="text-[var(--text3)]">
+          {t(asleep === 'deep' ? 'embeddedRun.asleepDeep' : 'embeddedRun.asleepIdle')}
+        </span>
+      )}
     </p>
   );
 }

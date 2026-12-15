@@ -45,6 +45,33 @@ describe('SerialMonitor', () => {
   });
 });
 
+describe('SerialMonitor’s line to the sketch', () => {
+  it('sends a typed line while a run goes and clears the box', () => {
+    const sent: string[] = [];
+    render(<SerialMonitor text="" cut={false} onSend={(line) => (sent.push(line), true)} />);
+    const box = screen.getByRole('textbox', { name: 'A line for your sketch' });
+    fireEvent.change(box, { target: { value: 'LEFT' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+    expect(sent).toEqual(['LEFT']);
+    expect(box).toHaveValue('');
+  });
+
+  it('keeps a line the run refused and says why', () => {
+    render(<SerialMonitor text="" cut={false} onSend={() => false} />);
+    const box = screen.getByRole('textbox', { name: 'A line for your sketch' });
+    fireEvent.change(box, { target: { value: 'ăla' } });
+    fireEvent.submit(box);
+    expect(box).toHaveValue('ăla');
+    expect(screen.getByRole('alert')).toHaveTextContent('up to 64 characters');
+  });
+
+  it('is off while no run goes', () => {
+    render(<SerialMonitor text="" cut={false} />);
+    expect(screen.getByRole('textbox', { name: 'A line for your sketch' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Send' })).toBeDisabled();
+  });
+});
+
 describe('BuildErrors', () => {
   it('lists each error on its line', () => {
     render(
