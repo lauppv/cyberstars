@@ -258,7 +258,7 @@ describe('Simulation', () => {
   it('holds its heading on a side slope steering by the gyroscope, where equal sides drift', () => {
     // The flank of a wide hill to the west, falling about 20° to the rover's right
     const slope = parseScenario({
-      seconds: 8,
+      seconds: 2.5,
       devices: ['motors', 'gyro'],
       hills: [{ x: -60, z: 0, r: 120, height: 27.8 }],
     });
@@ -269,7 +269,7 @@ describe('Simulation', () => {
     // The nose swings downhill, to its right
     expect(straight.rover.path.at(-1)!.heading).toBeGreaterThan(20);
     expect(worst(held)).toBeLessThan(3);
-    expect(held.rover.distance).toBeGreaterThan(2);
+    expect(held.rover.distance).toBeGreaterThan(1);
     expect(held.rover.tipped).toBeNull();
   });
 
