@@ -10,6 +10,7 @@ describe('parseScenario', () => {
       start: { x: 0, z: 0, heading: 0 },
       rocks: [],
       hills: [],
+      line: null,
       randomRocks: null,
       devices: [],
       events: [],
@@ -33,6 +34,11 @@ describe('parseScenario', () => {
       start: { x: 1, z: -2, heading: 90 },
       rocks: [{ x: 0, z: 4, r: 0.8 }],
       hills: [{ x: 10, z: 5, r: 8, height: -2 }],
+      line: {
+        from: { x: 0, z: 1, heading: 90 },
+        width: 0.05,
+        parts: [{ straight: 3 }, { turn: -45, radius: 2 }],
+      },
       randomRocks: { count: 50, within: 40 },
       devices: ['motors', 'led', 'button', 'lightSensor'],
       events: [{ at: 2, pin: 11, level: 0 }],
@@ -65,6 +71,16 @@ describe('parseScenario', () => {
       },
     };
     expect(parseScenario(scenario)).toEqual(scenario);
+  });
+
+  it('starts a line where the rover starts, 10 cm wide, unless it says', () => {
+    expect(
+      parseScenario({
+        seconds: 5,
+        start: { x: 2, z: 3, heading: 45 },
+        line: { parts: [{ straight: 1 }] },
+      }).line,
+    ).toEqual({ from: { x: 2, z: 3, heading: 45 }, width: 0.1, parts: [{ straight: 1 }] });
   });
 
   it('fills what a scope leaves out: no trigger, no reading, a trigger on rises', () => {
@@ -102,6 +118,18 @@ describe('parseScenario', () => {
     ],
     [{ seconds: 5, randomRocks: { count: 0, within: 10 } }, 'randomRocks.count'],
     [{ seconds: 5, hills: [{ x: 0, z: 0, r: 0.5, height: 1 }] }, 'hills[0].r must be a number'],
+    [{ seconds: 5, devices: ['lineSensor'] }, 'the lineSensor needs a line to look at'],
+    [{ seconds: 5, line: { parts: [] } }, 'line.parts has no part'],
+    [{ seconds: 5, line: { parts: [{ turn: 0, radius: 1 }] } }, 'line.parts[0].turn must not be 0'],
+    [{ seconds: 5, line: { parts: [{ turn: 90 }] } }, 'line.parts[0].radius must be a number'],
+    [
+      { seconds: 5, line: { parts: [{ straight: 1, turn: 9 }] } },
+      'line.parts[0] has an unknown field "turn"',
+    ],
+    [
+      { seconds: 5, line: { parts: [{ straight: 600 }, { straight: 600 }] } },
+      'line is longer than 1000 m',
+    ],
     [{ seconds: 5, hills: [{ x: 0, z: 0, r: 5 }] }, 'hills[0].height must be a number'],
     [{ seconds: 5, devices: ['laser'] }, 'devices[0] must be one of motors, led, button'],
     [{ seconds: 5, devices: ['led', 'led'] }, 'devices names one twice'],

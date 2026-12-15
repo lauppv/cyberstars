@@ -3,6 +3,7 @@
 // lesson's public scenario and the judge's hidden ones have this one shape.
 
 import { HALF_LENGTH, HALF_WIDTH } from './rover.js';
+import type { Line, LinePart } from './line.js';
 import type { Hill } from './terrain.js';
 import {
   READING_KINDS,
@@ -26,6 +27,7 @@ export const DEVICES = [
   'battery',
   'wheelCounters',
   'gyro',
+  'lineSensor',
 ] as const;
 export type Device = (typeof DEVICES)[number];
 
@@ -41,6 +43,7 @@ export const DEVICE_PINS: Readonly<Record<Device, readonly number[]>> = {
   battery: [PIN.BATTERY],
   wheelCounters: [PIN.WHEEL_COUNTER_LEFT, PIN.WHEEL_COUNTER_RIGHT],
   gyro: [PIN.GYRO_SDA, PIN.GYRO_SCL],
+  lineSensor: [PIN.LINE],
 };
 
 /** A gyroscope's errors when the scenario doesn't say: a small drift and a little noise, as a cheap one has */
@@ -56,6 +59,10 @@ export const MAX_EVENTS = 200;
 export const MAX_PRESSES = 100;
 /** The most points a sensor's curve may hold */
 export const MAX_POINTS = 50;
+/** The most parts a line may have */
+export const MAX_LINE_PARTS = 100;
+/** The longest a line may be, in metres */
+export const MAX_LINE_LENGTH = 1000;
 /** The most hills a scenario may hold */
 export const MAX_HILLS = 20;
 /** The most messages base may send in a scenario */
@@ -145,6 +152,8 @@ export interface Scenario {
   rocks: Rock[];
   /** The ground's hills (`terrain.ts`); none, it is flat */
   hills: Hill[];
+  /** The dark line painted on the ground (`line.ts`), or none */
+  line: Line | null;
   /** That many more rocks, placed by the seed, at most `within` metres from the start and clear of it */
   randomRocks: { count: number; within: number } | null;
   devices: Device[];
@@ -215,6 +224,7 @@ export function parseScenario(input: unknown): Scenario {
       'start',
       'rocks',
       'hills',
+      'line',
       'randomRocks',
       'devices',
       'events',
@@ -272,6 +282,8 @@ export function parseScenario(input: unknown): Scenario {
     };
   });
 
+  const line = obj.line === undefined || obj.line === null ? null : lineOf(obj.line, start);
+
   let randomRocks: Scenario['randomRocks'] = null;
   if (obj.randomRocks !== undefined) {
     const r = fields(obj.randomRocks, 'randomRocks');
@@ -289,6 +301,9 @@ export function parseScenario(input: unknown): Scenario {
     return value as Device;
   });
   if (new Set(devices).size !== devices.length) throw new ScenarioError('devices names one twice');
+  if (devices.includes('lineSensor') && !line) {
+    throw new ScenarioError('the lineSensor needs a line to look at');
+  }
 
   // A part wired in drives its own pins; an event there would fight it
   const partPins = new Set(
@@ -368,6 +383,7 @@ export function parseScenario(input: unknown): Scenario {
     start,
     rocks,
     hills,
+    line,
     randomRocks,
     devices,
     events,
@@ -442,6 +458,44 @@ function scopeSetup(value: unknown): ScopeSetup {
     };
   });
   return { pins, trigger, span, readings };
+}
+
+/** A line: its start (the rover's, when it doesn't say), width and parts */
+function lineOf(value: unknown, start: Scenario['start']): Line {
+  const obj = fields(value, 'line');
+  onlyKeys(obj, ['from', 'width', 'parts'], 'line');
+  let from = { ...start };
+  if (obj.from !== undefined) {
+    const f = fields(obj.from, 'line.from');
+    onlyKeys(f, ['x', 'z', 'heading'], 'line.from');
+    from = {
+      x: number(f.x, 'line.from.x', -WORLD, WORLD),
+      z: number(f.z, 'line.from.z', -WORLD, WORLD),
+      heading: f.heading === undefined ? 0 : number(f.heading, 'line.from.heading', -360, 360),
+    };
+  }
+  const width = obj.width === undefined ? 0.1 : number(obj.width, 'line.width', 0.02, 0.5);
+  let length = 0;
+  const parts = list(obj.parts, 'line.parts', MAX_LINE_PARTS).map((item, i): LinePart => {
+    const part = fields(item, `line.parts[${i}]`);
+    if ('straight' in part) {
+      onlyKeys(part, ['straight'], `line.parts[${i}]`);
+      const straight = number(part.straight, `line.parts[${i}].straight`, 0.05, MAX_LINE_LENGTH);
+      length += straight;
+      return { straight };
+    }
+    onlyKeys(part, ['turn', 'radius'], `line.parts[${i}]`);
+    const turn = number(part.turn, `line.parts[${i}].turn`, -360, 360);
+    if (turn === 0) throw new ScenarioError(`line.parts[${i}].turn must not be 0`);
+    const radius = number(part.radius, `line.parts[${i}].radius`, 0.2, 100);
+    length += (Math.abs(turn) * Math.PI * radius) / 180;
+    return { turn, radius };
+  });
+  if (!parts.length) throw new ScenarioError('line.parts has no part');
+  if (length > MAX_LINE_LENGTH) {
+    throw new ScenarioError(`line is longer than ${MAX_LINE_LENGTH} m`);
+  }
+  return { from, width, parts };
 }
 
 function boolean(value: unknown, where: string): boolean {

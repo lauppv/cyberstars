@@ -9,6 +9,7 @@ import { Board } from './board.js';
 import { Button } from './button.js';
 import { DistanceSensor } from './distance.js';
 import { Gyro, I2CBus } from './gyro.js';
+import { LineSensor, type LineProgress } from './line.js';
 import { parseHex } from './hex.js';
 import type { PinEntry } from './pin-trace.js';
 import { seededStream } from './random.js';
@@ -75,6 +76,8 @@ export interface Report {
     tipped: { at: number; x: number; z: number } | null;
   };
   events: WorldEvent[];
+  /** How the line sensor went along the scenario's line, when it is wired */
+  line: LineProgress | null;
 }
 
 const round = (value: number, places: number) => {
@@ -98,6 +101,8 @@ export class Simulation {
   readonly wheels: WheelCounters | null;
   /** The gyroscope, when the scenario wires it */
   readonly gyro: Gyro | null;
+  /** The line sensor, when the scenario wires it */
+  readonly lineSensor: LineSensor | null;
   /** The cycle the run ends at */
   readonly end: number;
   private readonly budget = { left: PIN_ENTRIES_MAX, truncated: false };
@@ -209,6 +214,9 @@ export class Simulation {
         )
       : null;
     new I2CBus(this.board, this.gyro);
+    this.lineSensor = scenario.devices.includes('lineSensor')
+      ? new LineSensor(this.board, this.rover, scenario.line!, seededStream(scenario.seed, 'line'))
+      : null;
     this.board.onOutput = (pin, level, cycle) => {
       if (pin === PIN.DISTANCE_TRIG) this.distanceSensor?.trig(level, cycle);
     };
@@ -289,6 +297,7 @@ export class Simulation {
         tipped: tipped ? { at: tipped.at, x: round(rover.x, 3), z: round(rover.z, 3) } : null,
       },
       events: [...this.events],
+      line: this.lineSensor?.report() ?? null,
     };
   }
 
@@ -299,6 +308,7 @@ export class Simulation {
     if (this.scenario.devices.includes('motors')) this.driveMotors(at);
     this.wheels?.schedule(at, WORLD_STEP);
     this.gyro?.update(1 / 1000);
+    this.lineSensor?.update(at);
     if (this.steps % PATH_EVERY === 0) this.notePoint(at);
   }
 

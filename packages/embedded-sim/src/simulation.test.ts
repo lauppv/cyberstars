@@ -259,6 +259,37 @@ describe('Simulation', () => {
     expect(report.serial.split('\r\n')[1]).toBe('FFFFFFFF');
   });
 
+  it('follows the line along its edge to its end, reading it on A3', () => {
+    const report = simulate(
+      sketch('line-follow'),
+      parseScenario({
+        seconds: 16,
+        devices: ['motors', 'lineSensor'],
+        line: { parts: [{ straight: 2 }, { turn: 90, radius: 1.5 }, { straight: 2 }] },
+      }),
+    );
+    const line = report.line!;
+    expect(line.length).toBeCloseTo(4 + 0.75 * Math.PI, 2);
+    // The line starts under the rover, so the sensor is over it from the first moment
+    expect(line.touched).toBe(0);
+    expect(line.end).not.toBeNull();
+    expect(line.reached).toBeGreaterThan(line.length - 0.1);
+    // On its edge: the spot's middle at most a spot from the line's edge
+    expect(line.wander).toBeLessThan(0.05 + 0.06);
+  });
+
+  it('notes a sensor that never comes over the line', () => {
+    const report = simulate(
+      sketch('drive'),
+      parseScenario({
+        seconds: 1,
+        devices: ['motors', 'lineSensor'],
+        line: { from: { x: 3, z: 0 }, parts: [{ straight: 5 }] },
+      }),
+    );
+    expect(report.line).toMatchObject({ touched: null, reached: 0, end: null, wander: 0 });
+  });
+
   it('takes lines from base at the baud rate, and loses those sent before serial is on', () => {
     const report = simulate(
       sketch('orders'),
