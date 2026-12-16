@@ -34,11 +34,11 @@ describe('Updates', () => {
     expect(await prisma.update.count()).toBe(0);
   });
 
-  it('show on the dashboard for 7 days from their day, newest first', async () => {
+  it('show on the dashboard for 14 days from their day, newest first', async () => {
     const a = await admin();
     const written: [string, number][] = [
-      ['Gone', -7],
-      ['Last day', -6],
+      ['Gone', -14],
+      ['Last day', -13],
       ['Today', 0],
       ['Today too', 0],
       ['Tomorrow', 1],

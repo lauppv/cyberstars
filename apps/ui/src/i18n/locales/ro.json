@@ -165,7 +165,9 @@
       "status": {
         "scheduled": "Programată",
         "live": "Pe dashboard",
-        "over": "A trecut de 7 zile"
+        "over_one": "A trecut de {{count}} zi",
+        "over_few": "A trecut de {{count}} zile",
+        "over_other": "A trecut de {{count}} de zile"
       },
       "icons": {
         "star": "Noutate",
@@ -286,7 +288,9 @@
     "levelShort": "Nivel",
     "updates": {
       "title": "Noutăți",
-      "nothing": "Nimic nou în ultimele 7 zile.",
+      "nothing_one": "Nimic nou în ultima zi.",
+      "nothing_few": "Nimic nou în ultimele {{count}} zile.",
+      "nothing_other": "Nimic nou în ultimele {{count}} de zile.",
       "failed": "Noutățile nu s-au putut încărca."
     }
   },

@@ -40,19 +40,19 @@ const row = (id: number, day: string) => ({
 beforeEach(() => vi.clearAllMocks());
 
 describe('listLive', () => {
-  it('asks for today and the 6 days before, and gives each one in both languages', async () => {
+  it('asks for today and the 13 days before, and gives each one in both languages', async () => {
     mockRepo.listBetween.mockResolvedValue([row(3, '2026-12-16')]);
     const list = await service.listLive(new Date('2026-12-16T10:00:00Z'));
-    expect(mockRepo.listBetween).toHaveBeenCalledWith(date('2026-12-10'), date('2026-12-16'));
+    expect(mockRepo.listBetween).toHaveBeenCalledWith(date('2026-12-03'), date('2026-12-16'));
     expect(list).toEqual([{ id: 3, ...input }]);
   });
 
   it('turns the day at midnight in Romania, not in UTC', async () => {
     mockRepo.listBetween.mockResolvedValue([]);
     await service.listLive(new Date('2026-12-16T21:59:00Z'));
-    expect(mockRepo.listBetween).toHaveBeenLastCalledWith(date('2026-12-10'), date('2026-12-16'));
+    expect(mockRepo.listBetween).toHaveBeenLastCalledWith(date('2026-12-03'), date('2026-12-16'));
     await service.listLive(new Date('2026-12-16T22:00:00Z'));
-    expect(mockRepo.listBetween).toHaveBeenLastCalledWith(date('2026-12-11'), date('2026-12-17'));
+    expect(mockRepo.listBetween).toHaveBeenLastCalledWith(date('2026-12-04'), date('2026-12-17'));
   });
 });
 
@@ -61,8 +61,8 @@ describe('listForAdmin', () => {
     mockRepo.listLatest.mockResolvedValue([
       row(4, '2026-12-17'),
       row(3, '2026-12-16'),
-      row(2, '2026-12-10'),
-      row(1, '2026-12-09'),
+      row(2, '2026-12-03'),
+      row(1, '2026-12-02'),
     ]);
     const list = await service.listForAdmin(new Date('2026-12-16T10:00:00Z'));
     expect(mockRepo.listLatest).toHaveBeenCalledWith(50);

@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getUpdates } from '../../services/updatesService';
-import type { UpdateDTO } from '@cyberstars/shared/updates';
+import { UPDATE_DAYS, type UpdateDTO } from '@cyberstars/shared/updates';
 import { UpdatesCarousel } from './UpdatesCarousel';
 
-// The dashboard's Updates: what the admins wrote in the last 7 days
+// The dashboard's Updates: what the admins wrote in the last UPDATE_DAYS days
 export function UpdatesCard() {
   const { t, i18n } = useTranslation();
   // null until they load, so "nothing new" is only ever said when it's true
@@ -25,7 +25,13 @@ export function UpdatesCard() {
     <UpdatesCarousel
       updates={updates ?? []}
       lang={i18n.language === 'ro' ? 'ro' : 'en'}
-      empty={failed ? t('home.updates.failed') : updates ? t('home.updates.nothing') : ''}
+      empty={
+        failed
+          ? t('home.updates.failed')
+          : updates
+            ? t('home.updates.nothing', { count: UPDATE_DAYS })
+            : ''
+      }
     />
   );
 }

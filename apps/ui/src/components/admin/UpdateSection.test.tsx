@@ -125,7 +125,7 @@ describe('UpdateSection', () => {
     service.getUpdates.mockResolvedValue([before(2, 'scheduled'), before(1, 'over')]);
     render(<UpdateSection />);
     expect(await screen.findByText('15 Dec · Scheduled')).toBeInTheDocument();
-    expect(screen.getByText('15 Dec · Past its 7 days')).toBeInTheDocument();
+    expect(screen.getByText('15 Dec · Past its 14 days')).toBeInTheDocument();
     type('Title in English', 'Half written');
 
     fireEvent.click(button('Edit Update 2'));

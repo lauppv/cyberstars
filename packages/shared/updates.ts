@@ -1,7 +1,7 @@
 // The dashboard's Updates: what's new on CyberStars, written from the admin page
 
 // How many days an update shows, the day it goes up among them
-export const UPDATE_DAYS = 7;
+export const UPDATE_DAYS = 14;
 export const UPDATE_TITLE_MAX_LENGTH = 80;
 export const UPDATE_TEXT_MAX_LENGTH = 1000;
 

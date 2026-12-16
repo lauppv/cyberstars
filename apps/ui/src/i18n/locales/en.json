@@ -153,7 +153,8 @@
       "status": {
         "scheduled": "Scheduled",
         "live": "On the dashboard",
-        "over": "Past its 7 days"
+        "over_one": "Past its {{count}} day",
+        "over_other": "Past its {{count}} days"
       },
       "icons": {
         "star": "News",
@@ -263,7 +264,8 @@
     "levelShort": "Level",
     "updates": {
       "title": "Updates",
-      "nothing": "Nothing new in the last 7 days.",
+      "nothing_one": "Nothing new in the last {{count}} day.",
+      "nothing_other": "Nothing new in the last {{count}} days.",
       "failed": "The updates couldn't be loaded."
     }
   },
