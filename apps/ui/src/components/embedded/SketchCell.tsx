@@ -32,7 +32,7 @@ export function SketchCell({ source, scenario }: { source: string; scenario: Sce
   const broken = status === 'failed' || status === 'error';
 
   return (
-    <div data-sketch-cell className="my-4 panel rounded p-3">
+    <div data-sketch-cell className="lesson-embed my-4 panel rounded p-3">
       <CodeEditor value={code} onChange={setCode} language="cpp" minHeight="60px" />
       <RunButton
         onClick={() => void runner.run(code, scenario)}

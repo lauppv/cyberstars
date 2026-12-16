@@ -376,6 +376,13 @@ body {
 .lesson-body .lesson-embed ol {
   list-style: none;
 }
+.lesson-body .lesson-embed h3 {
+  margin: revert-layer;
+  font-size: revert-layer;
+  font-weight: revert-layer;
+  letter-spacing: revert-layer;
+  color: revert-layer;
+}
 .lesson-body table {
   width: 100%;
   border-collapse: collapse;
