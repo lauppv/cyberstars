@@ -554,8 +554,8 @@
     "year": "1995",
     "emoji": "☕",
     "grad": "linear-gradient(135deg,#2a1a0a,#5a3a1a)",
-    "title": "Java: mulți râd de el, dar nimeni nu-l poate înlocui",
-    "excerpt": "Java a fost făcut pentru televizoare inteligente și nu a mers. Apoi a ajuns în bănci, site-uri și telefoane.",
+    "title": "Java: mulți râd de el, dar e peste tot",
+    "excerpt": "A fost făcut pentru aparate inteligente din casă și nu l-a cumpărat nimeni. Apoi a venit webul.",
     "author": "Theo",
     "authorEm": "🦝",
     "readTime": "9 min"
@@ -581,7 +581,7 @@
     "emoji": "⚡",
     "grad": "linear-gradient(135deg,#3a3a0a,#8a8a1a)",
     "title": "JavaScript a fost făcut în 10 zile și a câștigat",
-    "excerpt": "Un programator a avut zece zile să facă un limbaj nou. Azi îl folosește aproape orice site.",
+    "excerpt": "În mai 1995, un programator a avut foarte puțin timp să facă un limbaj pentru web. Azi îl folosește aproape orice site.",
     "author": "CyberBot",
     "authorEm": "🤖",
     "readTime": "7 min"
@@ -593,8 +593,8 @@
     "year": "1991",
     "emoji": "🐍",
     "grad": "linear-gradient(135deg,#1a3a2a,#2a7a4a)",
-    "title": "Python: limbajul numit după un show de comedie",
-    "excerpt": "Un programator voia să facă ceva de Crăciun. A început un limbaj nou, iar acum îl folosesc milioane de oameni.",
+    "title": "Python: limbajul cu nume de emisiune de comedie",
+    "excerpt": "Guido van Rossum căuta ceva de făcut de Crăciun, în 1989. Acum milioane de oameni scriu în limbajul lui.",
     "author": "Dna Clara",
     "authorEm": "🦄",
     "readTime": "8 min"
@@ -607,7 +607,7 @@
     "emoji": "🗄️",
     "grad": "linear-gradient(135deg,#2a1a3a,#5a3a7a)",
     "title": "SQL: cum au schimbat totul niște tabele simple",
-    "excerpt": "În 1970, un om de la IBM a avut o idee simplă: datele stau în tabele. Firma lui a așteptat prea mult.",
+    "excerpt": "În 1970, un matematician de la IBM a avut o idee: ține toate informațiile în tabele. Firma lui nu s-a grăbit să-l asculte.",
     "author": "Prof. Oliver",
     "authorEm": "📊",
     "readTime": "8 min"
@@ -1417,8 +1417,8 @@
     "year": "1961",
     "emoji": "🇷🇴",
     "grad": "linear-gradient(135deg,#1a3a2a,#2a7a4a)",
-    "title": "MECIPT-1: computerul construit de o universitate din România",
-    "excerpt": "În 1961, o echipă mică din Timișoara a pornit un computer. Îl făcuse singură, cu foarte puțini bani.",
+    "title": "MECIPT-1: computerul construit de o facultate din Timișoara",
+    "excerpt": "Făcea cam 50 de pași pe secundă, iar în cameră puteau fi peste 40 de grade. A ajutat la construirea unui baraj.",
     "author": "Dna Clara",
     "authorEm": "🦄",
     "readTime": "4 min"

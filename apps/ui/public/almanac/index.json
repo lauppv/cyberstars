@@ -554,8 +554,8 @@
     "year": "1995",
     "emoji": "☕",
     "grad": "linear-gradient(135deg,#2a1a0a,#5a3a1a)",
-    "title": "Java: many laugh at it, but nobody can replace it",
-    "excerpt": "Java was made for smart TVs, and that did not work. Then it went into banks, websites and Android phones.",
+    "title": "Java: many people laugh at it, but it is everywhere",
+    "excerpt": "It was made for smart machines in the house, and nobody bought it. Then the web came.",
     "author": "Theo",
     "authorEm": "🦝",
     "readTime": "9 min"
@@ -581,7 +581,7 @@
     "emoji": "⚡",
     "grad": "linear-gradient(135deg,#3a3a0a,#8a8a1a)",
     "title": "JavaScript was made in 10 days, and it won",
-    "excerpt": "One programmer had ten days to make a new language. Today, almost every website uses it.",
+    "excerpt": "In May 1995, one programmer had very little time to make a language for the web. Today almost every website uses it.",
     "author": "CyberBot",
     "authorEm": "🤖",
     "readTime": "7 min"
@@ -594,7 +594,7 @@
     "emoji": "🐍",
     "grad": "linear-gradient(135deg,#1a3a2a,#2a7a4a)",
     "title": "Python: the language named after a comedy show",
-    "excerpt": "A programmer wanted something to do at Christmas. He started a new language, and now millions of people use it.",
+    "excerpt": "Guido van Rossum needed something to do at Christmas in 1989. Now millions of people write in his language.",
     "author": "Ms. Clara",
     "authorEm": "🦄",
     "readTime": "8 min"
@@ -607,7 +607,7 @@
     "emoji": "🗄️",
     "grad": "linear-gradient(135deg,#2a1a3a,#5a3a7a)",
     "title": "SQL: how simple tables changed everything",
-    "excerpt": "In 1970, a man at IBM had a simple idea: keep data in tables. His own company waited too long.",
+    "excerpt": "In 1970, a mathematician at IBM had an idea: keep all the information in tables. His own company was slow to listen.",
     "author": "Prof. Oliver",
     "authorEm": "📊",
     "readTime": "8 min"
@@ -1417,8 +1417,8 @@
     "year": "1961",
     "emoji": "🇷🇴",
     "grad": "linear-gradient(135deg,#1a3a2a,#2a7a4a)",
-    "title": "MECIPT-1: the computer a Romanian university built itself",
-    "excerpt": "In 1961, a small team in Timișoara turned on a computer. They had made it themselves, with very little money.",
+    "title": "MECIPT-1: the computer that a university in Timișoara built by itself",
+    "excerpt": "It was as slow as 50 steps a second, and the room could get hotter than 40 degrees. It helped to build a dam.",
     "author": "Ms. Clara",
     "authorEm": "🦄",
     "readTime": "4 min"
