@@ -1,0 +1,73 @@
+{
+  "cases": [
+    {
+      "name": "Two visits",
+      "visible": true,
+      "scenario": {
+        "seconds": 20,
+        "devices": ["button", "led"],
+        "power": {
+          "capacity": 0.05
+        },
+        "presses": [
+          {
+            "at": 4,
+            "for": 0.2
+          },
+          {
+            "at": 12,
+            "for": 0.3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "I am fine\nI am fine",
+          "label": "One press, one answer"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 4.3,
+          "level": 1,
+          "label": "The lamp goes on"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 4.7,
+          "to": 11.9,
+          "label": "Half a second later it is dark again"
+        },
+        {
+          "kind": "battery",
+          "min": 0.7,
+          "label": "At least 70 percent of the battery is left"
+        }
+      ]
+    },
+    {
+      "name": "Nobody comes",
+      "scenario": {
+        "seconds": 10,
+        "devices": ["button", "led"],
+        "power": {
+          "capacity": 0.005
+        }
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "",
+          "label": "Dusty says nothing when nobody presses"
+        },
+        {
+          "kind": "battery",
+          "min": 0.7,
+          "label": "And uses almost nothing"
+        }
+      ]
+    }
+  ]
+}

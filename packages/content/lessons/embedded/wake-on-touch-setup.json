@@ -1,0 +1,13 @@
+{
+  "seconds": 20,
+  "devices": ["button", "led"],
+  "power": {
+    "capacity": 0.05
+  },
+  "presses": [
+    {
+      "at": 4,
+      "for": 0.2
+    }
+  ]
+}

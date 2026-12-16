@@ -1,0 +1,87 @@
+{
+  "cases": [
+    {
+      "name": "One night",
+      "visible": true,
+      "scenario": {
+        "seconds": 20,
+        "devices": ["lightSensor", "temperatureSensor", "led"],
+        "power": {
+          "capacity": 0.045
+        },
+        "temperature": -20,
+        "light": [
+          {
+            "at": 0,
+            "value": 5
+          },
+          {
+            "at": 16.2,
+            "value": 5
+          },
+          {
+            "at": 16.8,
+            "value": 70
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "-20\n-20\n-20\nGood morning",
+          "label": "Three reports in the night, and one greeting"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "to": 16,
+          "label": "The lamp is dark all night"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 19,
+          "level": 1,
+          "label": "In the morning it is on"
+        },
+        {
+          "kind": "battery",
+          "min": 0.4,
+          "label": "At least 40 percent of the battery is left"
+        }
+      ]
+    },
+    {
+      "name": "A short night",
+      "scenario": {
+        "seconds": 10,
+        "devices": ["lightSensor", "temperatureSensor", "led"],
+        "power": {
+          "capacity": 0.045
+        },
+        "temperature": -31.2,
+        "light": [
+          {
+            "at": 0,
+            "value": 5
+          },
+          {
+            "at": 7.2,
+            "value": 5
+          },
+          {
+            "at": 7.8,
+            "value": 70
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "-31\nGood morning",
+          "label": "A colder and shorter night works too"
+        }
+      ]
+    }
+  ]
+}

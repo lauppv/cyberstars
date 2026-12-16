@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "name": "Base goes quiet",
+      "visible": true,
+      "scenario": {
+        "seconds": 8,
+        "devices": [],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "12:00"
+          },
+          {
+            "at": 2,
+            "text": "12:01"
+          },
+          {
+            "at": 6,
+            "text": "12:05"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Start\nWhat time is it?\nThanks\nWhat time is it?\nThanks\nWhat time is it?\nStart\nWhat time is it?\nThanks\nWhat time is it?",
+          "label": "Dusty gets stuck, starts again, and goes on"
+        }
+      ]
+    },
+    {
+      "name": "Base answers every time",
+      "visible": true,
+      "scenario": {
+        "seconds": 8,
+        "devices": [],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "1"
+          },
+          {
+            "at": 2,
+            "text": "2"
+          },
+          {
+            "at": 3.5,
+            "text": "3"
+          },
+          {
+            "at": 5,
+            "text": "4"
+          },
+          {
+            "at": 6.5,
+            "text": "5"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Start\nWhat time is it?\nThanks\nWhat time is it?\nThanks\nWhat time is it?\nThanks\nWhat time is it?\nThanks\nWhat time is it?\nThanks\nWhat time is it?",
+          "label": "The dog stays quiet as long as all is well"
+        }
+      ]
+    }
+  ]
+}
