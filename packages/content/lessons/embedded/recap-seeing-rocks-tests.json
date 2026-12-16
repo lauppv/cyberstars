@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "name": "The field",
+      "visible": true,
+      "scenario": {
+        "seconds": 20,
+        "seed": 20,
+        "devices": ["motors", "distanceSensor"],
+        "randomRocks": {
+          "count": 35,
+          "within": 14
+        }
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty touches no rock"
+        },
+        {
+          "kind": "distance",
+          "min": 7,
+          "label": "Dusty drives at least seven metres"
+        }
+      ]
+    },
+    {
+      "name": "Another field",
+      "scenario": {
+        "seconds": 10,
+        "seed": 5,
+        "devices": ["motors", "distanceSensor"],
+        "rocks": [
+          {
+            "x": 0.1,
+            "z": 2.1,
+            "r": 0.5
+          },
+          {
+            "x": 2.1,
+            "z": 0.6,
+            "r": 0.5
+          },
+          {
+            "x": -2,
+            "z": 0.2,
+            "r": 0.4
+          }
+        ],
+        "randomRocks": {
+          "count": 35,
+          "within": 14
+        }
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty touches no rock"
+        },
+        {
+          "kind": "distance",
+          "min": 3,
+          "label": "Dusty keeps driving"
+        }
+      ]
+    }
+  ]
+}
