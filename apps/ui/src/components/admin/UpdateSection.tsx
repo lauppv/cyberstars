@@ -11,6 +11,7 @@ import {
   type UpdateInput,
 } from '@cyberstars/shared/updates';
 import * as adminService from '../../services/adminService';
+import { ApiClientError } from '../../services/apiClient';
 import { UpdateMark } from '../updates/UpdateMark';
 import { UpdatesCarousel } from '../updates/UpdatesCarousel';
 import { updateDay, updateToday } from '../updates/updateDay';
@@ -42,6 +43,9 @@ const blank = (): NewUpdate => ({
   text: { en: '', ro: '' },
 });
 
+// Another admin deleted it after this list was loaded
+const isGone = (err: unknown) => err instanceof ApiClientError && err.status === 404;
+
 // The dashboard's Updates: a new one written in both languages over the card it
 // makes, and the ones before, to change or delete
 export function UpdateSection() {
@@ -53,7 +57,7 @@ export function UpdateSection() {
   const [editing, setEditing] = useState<{ id: number; draft: UpdateInput } | null>(null);
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
-  const [error, setError] = useState<'failed' | 'deleteFailed' | null>(null);
+  const [error, setError] = useState<'failed' | 'gone' | 'deleteFailed' | null>(null);
   const [done, setDone] = useState<'published' | 'saved' | null>(null);
   // null until the list loads, so an empty one is only ever a real one
   const [list, setList] = useState<AdminUpdateDTO[] | null>(null);
@@ -106,8 +110,12 @@ export function UpdateSection() {
         setDone('published');
       }
       load();
-    } catch {
-      setError('failed');
+    } catch (err) {
+      if (editing && isGone(err)) {
+        // The form stays, so what was written can still be copied
+        setError('gone');
+        load();
+      } else setError('failed');
     } finally {
       setSaving(false);
     }
@@ -130,8 +138,9 @@ export function UpdateSection() {
       await adminService.deleteUpdate(u.id);
       // Until it has left the list, its buttons would act on one that's gone
       await load();
-    } catch {
-      setError('deleteFailed');
+    } catch (err) {
+      if (isGone(err)) await load();
+      else setError('deleteFailed');
     } finally {
       setDeleting(false);
     }

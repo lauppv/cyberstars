@@ -16,6 +16,7 @@ vi.mock('../updates/updateDay', async (original) => ({
 }));
 
 const { UpdateSection } = await import('./UpdateSection');
+const { ApiClientError } = await import('../../services/apiClient');
 
 const before = (id: number, status: AdminUpdateDTO['status'] = 'live'): AdminUpdateDTO => ({
   id,
@@ -183,6 +184,31 @@ describe('UpdateSection', () => {
     finish();
     await waitFor(() => expect(screen.queryByText('Update 1')).toBeNull());
     await waitFor(() => expect(button('Edit Update 2')).toBeEnabled());
+  });
+
+  it('takes one another admin already deleted off the list, without an error', async () => {
+    service.getUpdates.mockResolvedValueOnce([before(1)]);
+    service.deleteUpdate.mockRejectedValue(new ApiClientError(404, 'Update not found'));
+    render(<UpdateSection />);
+    await screen.findByText('Update 1');
+    fireEvent.click(button('Delete Update 1'));
+    await waitFor(() => expect(screen.queryByText('Update 1')).toBeNull());
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('says when the one being changed was deleted, and keeps what was written', async () => {
+    service.getUpdates.mockResolvedValueOnce([before(1)]);
+    service.changeUpdate.mockRejectedValue(new ApiClientError(404, 'Update not found'));
+    render(<UpdateSection />);
+    await screen.findByText('Update 1');
+    fireEvent.click(button('Edit Update 1'));
+    type('Title in English', 'Fixed');
+    fireEvent.click(button('Save'));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      "It can't be saved: this update has been deleted in the meantime.",
+    );
+    expect(await screen.findByText('No update has been written yet.')).toBeInTheDocument();
+    expect(screen.getByLabelText('Title in English')).toHaveValue('Fixed');
   });
 
   it('lists the newest 5 until asked for more, and says when the list fails', async () => {

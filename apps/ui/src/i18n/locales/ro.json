@@ -154,6 +154,7 @@
       "published": "Publicată",
       "saved": "Salvată",
       "failed": "Nu s-a putut salva. Încearcă din nou.",
+      "gone": "Nu se mai poate salva: noutatea a fost ștearsă între timp.",
       "list": "Scrise până acum",
       "none": "Încă nu s-a scris nicio noutate.",
       "listError": "Noutățile scrise până acum nu s-au putut încărca.",

@@ -142,6 +142,7 @@
       "published": "Published",
       "saved": "Saved",
       "failed": "It couldn't be saved. Try again.",
+      "gone": "It can't be saved: this update has been deleted in the meantime.",
       "list": "Written before",
       "none": "No update has been written yet.",
       "listError": "The updates written before couldn't be loaded.",
