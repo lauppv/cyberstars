@@ -292,7 +292,9 @@ export function HomePage() {
                         to={`/almanac/${a.slug}`}
                         className="no-underline text-[var(--text)] p-5 panel rounded-[var(--radius-lg)] card-glow flex flex-col"
                       >
-                        <StoryMeta card={a} />
+                        <div className="mb-1.5">
+                          <StoryMeta card={a} />
+                        </div>
                         <div className="text-sm font-bold tracking-[-0.2px] leading-tight mb-1.5 line-clamp-2">
                           {a.title}
                         </div>
