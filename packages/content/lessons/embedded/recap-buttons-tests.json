@@ -1,0 +1,138 @@
+{
+  "cases": [
+    {
+      "name": "The first drive",
+      "visible": true,
+      "scenario": {
+        "seconds": 10,
+        "devices": ["bumper", "button", "led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.2,
+            "r": 0.4
+          }
+        ],
+        "presses": [
+          {
+            "at": 1.5,
+            "for": 0.2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 1.49,
+          "label": "The wheels stand still before the press"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "to": 1.49,
+          "label": "The light is off before the press"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 2,
+          "level": 1,
+          "label": "The light is on while Dusty drives"
+        },
+        {
+          "kind": "distance",
+          "min": 1.2,
+          "label": "Dusty drives up to the rock"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty touches the rock gently"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "while": {
+            "pin": 8,
+            "level": 0
+          },
+          "reaction": 0.05,
+          "label": "The wheels stop when the bumper touches"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "while": {
+            "pin": 8,
+            "level": 0
+          },
+          "reaction": 0.05,
+          "label": "The light goes off when the bumper touches"
+        },
+        {
+          "kind": "serial",
+          "output": "Driving\nTouched a rock",
+          "label": "Base reads both lines"
+        }
+      ]
+    },
+    {
+      "name": "Another rock, another press",
+      "scenario": {
+        "seconds": 12,
+        "seed": 4,
+        "devices": ["bumper", "button", "led", "motors"],
+        "rocks": [
+          {
+            "x": -0.1,
+            "z": 3,
+            "r": 0.5
+          }
+        ],
+        "presses": [
+          {
+            "at": 0.6,
+            "for": 1.2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.8,
+          "level": 1,
+          "label": "Dusty starts at once when the button is pressed"
+        },
+        {
+          "kind": "distance",
+          "min": 1.8,
+          "label": "Dusty drives up to the rock"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty touches the rock gently"
+        },
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 11.5,
+          "level": 0,
+          "label": "Dusty stays where it is"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 11.5,
+          "level": 0,
+          "label": "The light is off at the end"
+        },
+        {
+          "kind": "serial",
+          "output": "Driving\nTouched a rock",
+          "label": "Each line comes only once"
+        }
+      ]
+    }
+  ]
+}

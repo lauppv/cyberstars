@@ -1,0 +1,78 @@
+{
+  "cases": [
+    {
+      "name": "All four answers",
+      "visible": true,
+      "scenario": {
+        "seconds": 4.7,
+        "devices": ["button"],
+        "presses": [
+          {
+            "at": 0.5,
+            "for": 1
+          },
+          {
+            "at": 2.5,
+            "for": 1
+          }
+        ],
+        "events": [
+          {
+            "at": 1.7,
+            "pin": 8,
+            "level": 0
+          },
+          {
+            "at": 3.6,
+            "pin": 8,
+            "level": 1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "4\n5\n6\n7\n4",
+          "label": "Each second has the right number"
+        }
+      ]
+    },
+    {
+      "name": "Another story",
+      "scenario": {
+        "seconds": 6.7,
+        "devices": ["button"],
+        "presses": [
+          {
+            "at": 2.4,
+            "for": 2.2
+          }
+        ],
+        "events": [
+          {
+            "at": 0,
+            "pin": 8,
+            "level": 0
+          },
+          {
+            "at": 3.5,
+            "pin": 8,
+            "level": 1
+          },
+          {
+            "at": 5.5,
+            "pin": 8,
+            "level": 0
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "6\n6\n6\n7\n5\n4\n6",
+          "label": "Each second has the right number"
+        }
+      ]
+    }
+  ]
+}

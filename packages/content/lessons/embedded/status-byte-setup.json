@@ -1,0 +1,26 @@
+{
+  "seconds": 30,
+  "devices": ["button"],
+  "events": [
+    {
+      "at": 5.5,
+      "pin": 8,
+      "level": 0
+    },
+    {
+      "at": 9.5,
+      "pin": 8,
+      "level": 1
+    },
+    {
+      "at": 15.5,
+      "pin": 8,
+      "level": 0
+    },
+    {
+      "at": 22.5,
+      "pin": 8,
+      "level": 1
+    }
+  ]
+}
