@@ -1134,6 +1134,16 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'jerky-start': 'Pornește și iar pornește',
     curve: 'Pe lângă stâncă',
     'recap-wheels': 'Recapitulare: prima livrare',
+    ping: 'Ping',
+    echo: 'Ecou',
+    centimetres: 'Din timp în centimetri',
+    'stop-before-the-rock': 'Oprește înainte de stâncă',
+    'nothing-ahead': 'Nimic în față',
+    'rock-behind-me': 'O stâncă la minus 478',
+    'slow-near': 'Din ce în ce mai încet',
+    'look-around': 'Uită-te în ambele părți',
+    'late-brake': 'Prea târziu pentru frână',
+    'recap-seeing-rocks': 'Recapitulare: printre stânci',
   },
 };
 
@@ -1179,5 +1189,6 @@ export const partTitlesRo: Record<string, Record<string, string>> = {
     'signs-of-life': 'Semne de viață',
     buttons: 'Butoane și întrerupătoare',
     wheels: 'Roți',
+    'seeing-rocks': 'Vede stâncile',
   },
 };
