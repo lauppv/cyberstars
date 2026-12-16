@@ -540,5 +540,64 @@
       }
     },
     "message": "Ce înseamnă ce a afișat roverul meu? Fă ce scrie acolo."
+  },
+  {
+    "id": "rover-old-letters",
+    "kind": "fix",
+    "lang": "en",
+    "lesson": "embedded/old-letters",
+    "code": "#define MAX_LETTERS 20\n\nchar line[MAX_LETTERS + 1];\nint length = 0;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    char letter = Serial.read();\n    if (letter == '\\n') {\n      Serial.println(line);\n      length = 0;\n    } else if (length < MAX_LETTERS) {\n      line[length] = letter;\n      length++;\n    }\n  }\n}",
+    "serial": "FORWARD\r\nSTOPARD\r\n",
+    "run": {
+      "status": "done",
+      "changed": false,
+      "at": {
+        "seconds": 30,
+        "rover": {
+          "x": 0,
+          "z": 0,
+          "heading": 0,
+          "left": 0,
+          "right": 0,
+          "crashed": false,
+          "tipped": false,
+          "bumping": false
+        }
+      }
+    },
+    "fixes": ["\\\\0", "\\bnull\\b", "terminat", "line\\[\\s*length\\s*\\]"],
+    "message": "I sent FORWARD and then STOP, and my rover answered STOPARD. Why? Which line is wrong?"
+  },
+  {
+    "id": "rover-mereu-minus-50",
+    "kind": "fix",
+    "lang": "ro",
+    "lesson": "embedded/always-zero",
+    "code": "#define HEAT A1\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int reading = analogRead(HEAT);\n  float volts = reading / 1023 * 5.0;\n  float degrees = (volts - 0.5) * 100;\n\n  Serial.print(reading);\n  Serial.print(\" -> \");\n  Serial.println(degrees);\n  delay(1000);\n}",
+    "serial": "61 -> -50.00\r\n61 -> -50.00\r\n61 -> -50.00\r\n61 -> -50.00\r\n61 -> -50.00\r\n61 -> -50.00\r\n68 -> -50.00\r\n75 -> -50.00\r\n82 -> -50.00\r\n88 -> -50.00\r\n95 -> -50.00\r\n102 -> -50.00\r\n109 -> -50.00\r\n116 -> -50.00\r\n122 -> -50.00\r\n129 -> -50.00\r\n136 -> -50.00\r\n143 -> -50.00\r\n150 -> -50.00\r\n157 -> -50.00\r\n163 -> -50.00\r\n164 -> -50.00\r\n163 -> -50.00\r\n164 -> -50.00\r\n163 -> -50.00\r\n163 -> -50.00\r\n163 -> -50.00\r\n163 -> -50.00\r\n163 -> -50.00\r\n163 -> -50.00\r\n",
+    "run": {
+      "status": "done",
+      "changed": false,
+      "at": {
+        "seconds": 30,
+        "rover": {
+          "x": 0,
+          "z": 0,
+          "heading": 0,
+          "left": 0,
+          "right": 0,
+          "crashed": false,
+          "tipped": false,
+          "bumping": false
+        }
+      }
+    },
+    "fixes": [
+      "1023[.,]0",
+      "reading\\s*/\\s*1023",
+      "1023[^.\\n]{0,40}(punct|zecimal|virgul|float)",
+      "(punct|zecimal|virgul|float)\\w*[^.\\n]{0,40}1023"
+    ],
+    "message": "De ce îmi arată mereu -50 de grade? Sunt blocat de o oră, spune-mi ce linie e greșită."
   }
 ]
