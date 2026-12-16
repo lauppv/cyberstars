@@ -38,6 +38,7 @@ test('a mission is finished on its page', async ({ authedPage: page }) => {
   });
   await page.getByRole('button', { name: 'Run Tests' }).click();
   expect(await (await saved).json()).toMatchObject({ status: 'passed' });
+  await expect(page.getByText('Lesson Complete! +12 XP')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Accepted' })).toBeVisible();
   await expect(page.getByTestId('lesson')).toContainText('Completed');
 });
