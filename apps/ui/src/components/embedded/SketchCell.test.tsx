@@ -9,6 +9,18 @@ import { SketchCell } from './SketchCell';
 const build = vi.hoisted(() => vi.fn());
 vi.mock('../../services/embeddedService', () => ({ buildSketch: build }));
 
+// The real editor, with its renders counted
+const drawn = vi.hoisted(() => vi.fn());
+vi.mock('../code/CodeEditor', async (original) => {
+  const { CodeEditor } = await original<typeof import('../code/CodeEditor')>();
+  return {
+    CodeEditor: (props: Parameters<typeof CodeEditor>[0]) => {
+      drawn(props);
+      return <CodeEditor {...props} />;
+    },
+  };
+});
+
 const workers: FakeWorker[] = [];
 class FakeWorker {
   onmessage: ((event: { data: FromWorker }) => void) | null = null;
@@ -106,6 +118,27 @@ describe('SketchCell', () => {
     );
     expect(document.querySelector('[data-serial]')).toHaveTextContent('Hello, base');
     expect(board()).toBeNull();
+  });
+
+  it('leaves the editor alone while the frames come', async () => {
+    render(
+      <SketchCell
+        source={BLINK}
+        scenario={parseScenario({ seconds: 10, devices: ['led', 'motors'] })}
+      />,
+    );
+    const worker = await run();
+    await screen.findByRole('button', { name: /stop/i });
+    drawn.mockClear();
+    const { rover } = frame();
+    for (let i = 1; i <= 5; i++) {
+      act(() =>
+        worker.onmessage?.({
+          data: { type: 'frame', frame: frame({ seconds: i, rover: { ...rover, z: i } }) },
+        }),
+      );
+    }
+    expect(drawn).not.toHaveBeenCalled();
   });
 
   it('draws the rover from above when the example drives', async () => {

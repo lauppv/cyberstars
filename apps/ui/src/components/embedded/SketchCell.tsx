@@ -5,6 +5,7 @@ import { CodeEditor } from '../code/CodeEditor';
 import { RunButton } from '../code/RunButton';
 import { EmbeddedOutput } from './EmbeddedOutput';
 import { LiveBoard } from './LiveBoard';
+import type { LiveRunner } from './liveRun';
 import { RoverMap } from './RoverMap';
 import { RunLine } from './RunLine';
 import { useLive, useLiveRunner } from './useLiveRun';
@@ -18,8 +19,6 @@ export function SketchCell({ source, scenario }: { source: string; scenario: Sce
   const [code, setCode] = useState(source);
   const runner = useLiveRunner();
   const status = useLive(runner, (s) => s.status);
-  const frame = useLive(runner, (s) => s.frame);
-  const path = useLive(runner, (s) => s.path);
   const { notifyRunComplete } = useGuestSignupPrompt();
   const going = status === 'building' || status === 'running' || status === 'paused';
 
@@ -45,16 +44,7 @@ export function SketchCell({ source, scenario }: { source: string; scenario: Sce
           {!broken && (
             <>
               <RunLine runner={runner} scenario={scenario} />
-              {scenario.devices.length > 0 && (
-                <LiveBoard
-                  devices={scenario.devices}
-                  frame={frame}
-                  onPress={status === 'running' ? (down) => runner.press(down) : undefined}
-                />
-              )}
-              {scenario.devices.includes('motors') && (
-                <RoverMap scenario={scenario} frame={frame} path={path} />
-              )}
+              <CellBoard runner={runner} scenario={scenario} />
             </>
           )}
           {(prints || broken) && (
@@ -65,5 +55,27 @@ export function SketchCell({ source, scenario }: { source: string; scenario: Sce
         </div>
       )}
     </div>
+  );
+}
+
+// The board and the map read the run's frames themselves, so a frame redraws
+// them and not the editor, which takes its whole setup again at every render
+function CellBoard({ runner, scenario }: { runner: LiveRunner; scenario: Scenario }) {
+  const frame = useLive(runner, (s) => s.frame);
+  const path = useLive(runner, (s) => s.path);
+  const running = useLive(runner, (s) => s.status === 'running');
+  return (
+    <>
+      {scenario.devices.length > 0 && (
+        <LiveBoard
+          devices={scenario.devices}
+          frame={frame}
+          onPress={running ? (down) => runner.press(down) : undefined}
+        />
+      )}
+      {scenario.devices.includes('motors') && (
+        <RoverMap scenario={scenario} frame={frame} path={path} />
+      )}
+    </>
   );
 }
