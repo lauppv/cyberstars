@@ -33,150 +33,23 @@ a964b71 Add kim to the scores
 ```
 
 On `main`, `git cherry-pick a964b71` answers with the copy, its new id and Diego as
-its author, and `git log --oneline -2` shows `Add kim to the scores` on top of `main`.
+its author. Then look at both branches:
 
-```guess
-{
-  "command": "git cherry-pick fbc9a3f",
-  "answer": 0,
-  "why": "Cherry-pick copies the one commit onto main as a new commit. The experiments branch keeps all three.",
-  "choices": [
-    {
-      "commits": [
-        {
-          "id": "m2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add margaret to the leaderboard"
-        },
-        {
-          "id": "e3",
-          "parents": [
-            "e2"
-          ],
-          "subject": "Try a blue theme"
-        },
-        {
-          "id": "e2",
-          "parents": [
-            "e1"
-          ],
-          "subject": "Add margaret to the leaderboard"
-        },
-        {
-          "id": "e1",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Try a red theme"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a footer"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Make the title bigger"
-        }
-      ],
-      "branches": {
-        "main": "m2",
-        "experiments": "e3"
-      },
-      "head": "main"
-    },
-    {
-      "commits": [
-        {
-          "id": "e3",
-          "parents": [
-            "e2"
-          ],
-          "subject": "Try a blue theme"
-        },
-        {
-          "id": "e2",
-          "parents": [
-            "e1"
-          ],
-          "subject": "Add margaret to the leaderboard"
-        },
-        {
-          "id": "e1",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Try a red theme"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a footer"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Make the title bigger"
-        }
-      ],
-      "branches": {
-        "main": "e3",
-        "experiments": "e3"
-      },
-      "head": "main"
-    },
-    {
-      "commits": [
-        {
-          "id": "e3",
-          "parents": [
-            "e2"
-          ],
-          "subject": "Try a blue theme"
-        },
-        {
-          "id": "e2",
-          "parents": [
-            "e1"
-          ],
-          "subject": "Add margaret to the leaderboard"
-        },
-        {
-          "id": "e1",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Try a red theme"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a footer"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Make the title bigger"
-        }
-      ],
-      "branches": {
-        "main": "e2",
-        "experiments": "e3"
-      },
-      "head": "main"
-    }
-  ]
-}
+```bash
+git log --oneline --graph --all --decorate -5
 ```
+
+```text
+* 4f4da44 (HEAD -> main) Add kim to the scores
+| * eb8b3e9 (tests) Try a blue heading
+| * a964b71 Add kim to the scores
+| * 3f2dd18 Try a red heading
+|/
+* 017afad Add a lesson about loops
+```
+
+`Add kim to the scores` is there twice now: the original on `tests`, which kept all three
+of its commits, and the copy on `main`.
 
 The copy gets a new id: same change, but a different parent, so a different id. A
 cherry-pick can have a conflict too. You solve it as always, and finish with
