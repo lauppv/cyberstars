@@ -1,0 +1,73 @@
+{
+  "cases": [
+    {
+      "name": "Two seconds forward",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 1.6,
+          "max": 2,
+          "label": "Dusty drives for two seconds at full speed"
+        },
+        {
+          "kind": "reach",
+          "x": 0,
+          "z": 1.8,
+          "within": 0.2,
+          "label": "Dusty goes straight ahead"
+        },
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 2,
+          "label": "Dusty still looks forward at the end"
+        },
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 2.3,
+          "level": 0,
+          "label": "The left side is stopped after two seconds"
+        },
+        {
+          "kind": "level",
+          "pin": 6,
+          "at": 2.3,
+          "level": 0,
+          "label": "The right side is stopped after two seconds"
+        }
+      ]
+    },
+    {
+      "name": "A rock a little further",
+      "scenario": {
+        "seconds": 8,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 3.1,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty stops and doesn't drive on"
+        },
+        {
+          "kind": "distance",
+          "min": 1.6,
+          "max": 2,
+          "label": "Dusty drives only once"
+        }
+      ]
+    }
+  ]
+}

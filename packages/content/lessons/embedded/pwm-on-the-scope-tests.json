@@ -1,0 +1,67 @@
+{
+  "cases": [
+    {
+      "name": "The two duties",
+      "visible": true,
+      "scenario": {
+        "seconds": 4,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.75,
+          "from": 0.1,
+          "within": 0.01,
+          "label": "The left side is HIGH 75% of the time"
+        },
+        {
+          "kind": "duty",
+          "pin": 6,
+          "duty": 0.25,
+          "from": 0.1,
+          "within": 0.01,
+          "label": "The right side is HIGH 25% of the time"
+        }
+      ]
+    },
+    {
+      "name": "The circle",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 1,
+          "level": 1,
+          "label": "The left side goes forward"
+        },
+        {
+          "kind": "level",
+          "pin": 7,
+          "at": 1,
+          "level": 1,
+          "label": "The right side goes forward"
+        },
+        {
+          "kind": "distance",
+          "min": 3.5,
+          "max": 4.5,
+          "label": "Dusty keeps driving"
+        },
+        {
+          "kind": "reach",
+          "x": 0.88,
+          "z": 0.88,
+          "within": 0.2,
+          "label": "Dusty drives in a circle to the right"
+        }
+      ]
+    }
+  ]
+}
