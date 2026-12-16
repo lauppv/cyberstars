@@ -1188,6 +1188,18 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'sixty-five-hundred': '6.500 de grade pe secundă',
     tilt: 'Nu te răsturna',
     'recap-talking': 'Recapitulare: ordine de la bază',
+    heading: 'Încotro privesc',
+    drift: 'Se întoarce stând pe loc',
+    'hold-heading': 'Ține direcția',
+    'wrong-way-round': 'Cu cât greșește, cu atât mai rău',
+    'how-strong': 'Prea slab, prea tare',
+    'last-degree': 'Ultimele grade',
+    'wound-up': 'Adunat prea mult',
+    'find-the-line': 'Găsește linia',
+    'follow-the-edge': 'Urmează marginea',
+    'smooth-line': 'Lin pe linie',
+    'sharp-bends': 'Curbe strânse',
+    'recap-course': 'Recapitulare: peste deal',
   },
 };
 
@@ -1238,5 +1250,6 @@ export const partTitlesRo: Record<string, Record<string, string>> = {
     'two-things-at-once': 'Două lucruri deodată',
     'never-miss-a-signal': 'Niciun semnal ratat',
     'talking-to-base': 'De vorbă cu baza',
+    'staying-on-course': 'Pe drumul cel bun',
   },
 };
