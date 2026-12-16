@@ -1101,6 +1101,18 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'hotfix-tag': 'Lansezi hotfix-ul',
     'hotfix-main': 'Fix-ul și pe main',
   },
+  embedded: {
+    'first-light': 'Prima lumină',
+    blink: 'Blink',
+    heartbeat: 'Bătăi de inimă',
+    'hello-base': 'Alo, baza',
+    'status-line': 'Starea, pe un rând',
+    'count-the-beats': 'Numără bătăile',
+    'dark-light': 'Lumina care nu s-a aprins',
+    'number-sizes': 'Cip mic, numere mici',
+    morse: 'Lung și scurt',
+    'recap-signs-of-life': 'Recapitulare: am aterizat',
+  },
 };
 
 // The names of a course's parts in Romanian, by course and part key, the same
@@ -1140,5 +1152,8 @@ export const partTitlesRo: Record<string, Record<string, string>> = {
     setup: 'Setup-ul tău',
     releases: 'Release-uri',
     'final-project': 'Proiecte',
+  },
+  embedded: {
+    'signs-of-life': 'Semne de viață',
   },
 };

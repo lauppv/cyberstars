@@ -5233,6 +5233,66 @@ export const lessons = [
     sortOrder: 112,
     hasCodeFile: false,
   },
+  // Embedded Programming: the rover Dusty
+  {
+    courseKey: 'embedded',
+    slug: 'first-light',
+    title: 'First Light',
+    sortOrder: 1,
+    hasCodeFile: true,
+  },
+  { courseKey: 'embedded', slug: 'blink', title: 'Blink', sortOrder: 2, hasCodeFile: true },
+  { courseKey: 'embedded', slug: 'heartbeat', title: 'Heartbeat', sortOrder: 3, hasCodeFile: true },
+  {
+    courseKey: 'embedded',
+    slug: 'hello-base',
+    title: 'Hello, Base',
+    sortOrder: 4,
+    hasCodeFile: true,
+  },
+  {
+    courseKey: 'embedded',
+    slug: 'status-line',
+    title: 'Status Line',
+    sortOrder: 5,
+    hasCodeFile: true,
+  },
+  {
+    courseKey: 'embedded',
+    slug: 'count-the-beats',
+    title: 'Count the Beats',
+    sortOrder: 6,
+    hasCodeFile: true,
+  },
+  {
+    courseKey: 'embedded',
+    slug: 'dark-light',
+    title: 'The Light That Stayed Dark',
+    sortOrder: 7,
+    hasCodeFile: true,
+  },
+  {
+    courseKey: 'embedded',
+    slug: 'number-sizes',
+    title: 'Small Chip, Small Numbers',
+    sortOrder: 8,
+    hasCodeFile: true,
+  },
+  {
+    courseKey: 'embedded',
+    slug: 'morse',
+    title: 'Long and Short',
+    sortOrder: 9,
+    hasCodeFile: true,
+  },
+  {
+    courseKey: 'embedded',
+    slug: 'recap-signs-of-life',
+    title: 'Recap: I Landed',
+    sortOrder: 10,
+    hasCodeFile: true,
+  },
+  // End of Embedded Programming
 ];
 
 // A long course split into parts, by course key: each part's name and the
@@ -5967,6 +6027,24 @@ export const courseParts: Record<string, { key: string; title: string; lessons: 
         'hotfix-worktree',
         'hotfix-tag',
         'hotfix-main',
+      ],
+    },
+  ],
+  embedded: [
+    {
+      key: 'signs-of-life',
+      title: 'Signs of Life',
+      lessons: [
+        'first-light',
+        'blink',
+        'heartbeat',
+        'hello-base',
+        'status-line',
+        'count-the-beats',
+        'dark-light',
+        'number-sizes',
+        'morse',
+        'recap-signs-of-life',
       ],
     },
   ],
