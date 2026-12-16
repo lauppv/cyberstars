@@ -65,8 +65,8 @@ bea0828d63e9cb6dc121e7bbd1ac274d67250ddf
 
 Just one line: a full commit id. That is all a branch like `main` is: a small file that
 holds the id of its newest commit. When you make a commit, Git writes the new id into
-this file, and that is how the `main` label in the panel moves up. And the short id in
-the playground's panel, `bea0828`, is the first seven characters of this one.
+this file, and that is how `main` moves up. And the short id you saw in the first lesson,
+`bea0828`, is the first seven characters of this one.
 
 Last question: what is inside that commit? `git cat-file -p` prints what Git keeps in
 one of its objects. It is like `cat`, but for Git's own files, and `-p` asks it to print

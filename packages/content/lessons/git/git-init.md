@@ -30,8 +30,8 @@ in the playground. This hidden folder is where Git keeps everything: every commi
 every setting, the whole history of the project. Your own files stay exactly where they
 were.
 
-Look at the playground's panel too. Before `git init` it said the folder isn't in a Git
-repository. After it, the panel says there are no commits yet.
+Look above the playground's terminal too. Before `git init` it said the folder isn't in a
+Git repository. After it, there is a place for the list of files.
 
 Never change anything inside `.git` by hand. Git's commands do that for you, safely.
 You'll have a look inside it a few lessons from now.

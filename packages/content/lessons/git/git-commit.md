@@ -59,18 +59,18 @@ understand:
 - one commit, one idea. Two changes that have nothing to do with each other are two
   commits.
 
-### What happens in the panel
+### What happens in the history
 
-Watch the graph when you make the commit. A new dot appears at the top: your commit.
-A line joins it to the dot below, the commit that came just before it. Git calls that
-commit its **parent**. Every commit remembers its parent, and that is how the commits
-make a chain, the history.
+You can draw the history as dots on a line, one dot for each commit, the newest at the
+top. When you make a commit, a new dot appears at the top. A line joins it to the dot
+below, the commit that came just before it. Git calls that commit its **parent**. Every
+commit remembers its parent, and that is how the commits make a chain, the history.
 
-The `main` label moves up to your new commit by itself. It always sits on the newest
-commit of its line. `HEAD →` is on `main`, so it moves up with it: you are still on
-the newest commit.
+The name `main` moves up to your new commit by itself. It always sits on the newest
+commit of its line. `HEAD` means "you are here". It is on `main`, so it moves up with
+it.
 
-Before you run the command, try to guess the new graph:
+Before you run the command in your terminal, try to guess how the history will look:
 
 ```guess
 {
@@ -177,9 +177,10 @@ Before you run the command, try to guess the new graph:
 }
 ```
 
-And the Staged list under the graph? It says "Nothing" again, because its file is now
-inside the commit. Run `git status` and it says the same thing in words: "nothing to
-commit, working tree clean".
+And the file? Before the commit, `git status` lists `about.html` under "Changes to be
+committed". After the commit it says "nothing to commit, working tree clean", because
+the file is now inside the commit. In the list above the terminal, `about.html` goes
+from "staged" to "committed".
 
 ---
 
@@ -190,5 +191,5 @@ Save the staged `about.html` in the history, with the message
 
 **Expected result**
 
-The graph has a new commit on top, made by You, and nothing is left in the staging
-area.
+Git answers with the name of your new commit, and `git status` says
+"nothing to commit, working tree clean".

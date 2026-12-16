@@ -65,8 +65,8 @@ bea0828d63e9cb6dc121e7bbd1ac274d67250ddf
 
 Un singur rând: un id întreg de commit. Asta e tot ce e un branch ca `main`: un fișier
 mic care ține id-ul celui mai nou commit al lui. Când faci un commit, Git scrie id-ul
-nou în fișierul ăsta, și așa urcă eticheta `main` în panou. Iar id-ul scurt din panoul
-locului de joacă, `bea0828`, sunt primele șapte caractere din ăsta.
+nou în fișierul ăsta, și așa urcă `main`. Iar id-ul scurt din prima lecție, `bea0828`,
+sunt primele șapte caractere din ăsta.
 
 Ultima întrebare: ce e în commit-ul ăla? `git cat-file -p` afișează ce ține Git într-unul
 dintre obiectele lui. E ca `cat`, dar pentru fișierele lui Git, iar `-p` îi cere să-l

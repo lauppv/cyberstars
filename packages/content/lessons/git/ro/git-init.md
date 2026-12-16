@@ -28,8 +28,8 @@ cu un punct, deci e ascuns: un `ls` simplu nu-l arată, dar `ls -a` da. Încearc
 amândouă în locul de joacă. În folderul ascuns ăsta ține Git totul: fiecare commit,
 fiecare setare, tot istoricul proiectului. Fișierele tale rămân exact unde erau.
 
-Uită-te și la panoul locului de joacă. Înainte de `git init` spunea că folderul nu e
-într-un repository Git. După, panoul spune că nu există încă niciun commit.
+Uită-te și deasupra terminalului din locul de joacă. Înainte de `git init` scria că
+folderul nu e într-un repository Git. După, acolo e locul listei de fișiere.
 
 Nu schimba niciodată nimic de mână în `.git`. Comenzile lui Git fac asta pentru tine, în
 siguranță. Arunci o privire înăuntru peste câteva lecții.

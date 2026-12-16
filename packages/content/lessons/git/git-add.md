@@ -102,8 +102,7 @@ Changes not staged for commit:
 
 `git status` lists `contact.html` under a new heading, "Changes to be committed": the
 file is **staged**, it is in the box. `colours.css` stays under "Changes not staged".
-In the playground's panel, `contact.html` moved from Changed to Staged. A new file
-shows there with an `A`, for "added".
+In the list of files, `contact.html` went from "untracked" to "staged".
 
 One thing surprises everybody at first. If you change a file again after `git add`,
 the new change is not in the box. Git put the file in the box as it was at the moment

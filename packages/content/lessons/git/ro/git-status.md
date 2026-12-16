@@ -35,9 +35,9 @@ nothing to commit, working tree clean
 
 Hai să-l citim:
 
-- `On branch main` spune pe ce linie de istoric ești. Cunoști eticheta `main` din panou.
-  Git numește o linie de istoric **branch** (ramură). Îți faci propriile branch-uri mai
-  târziu în curs;
+- `On branch main` spune pe ce linie de istoric ești. Git numește o linie de istoric
+  **branch** (ramură), iar `main` e numele primei linii. Îți faci propriile branch-uri
+  mai târziu în curs;
 - „working tree” e numele dat de Git folderului tău de lucru, cu fișierele așa cum sunt
   acum. „Clean” (curat) înseamnă că e exact ca ultimul commit.
 
@@ -73,9 +73,13 @@ Acum Git arată fișierele sub niște titluri:
 Git mai afișează și sfaturi în paranteze, cu comenzi pe care le-ai putea rula după.
 Deocamdată le poți ignora: înveți fiecare dintre comenzile alea în lecția ei.
 
-Panoul locului de joacă arată același lucru, doar mai scurt. La Modificate, un fișier
-modificat are un `M` în față, iar unul neurmărit un `?`, pentru că Git încă nu-l
-cunoaște.
+Uită-te acum la lista de fișiere de deasupra terminalului. Găsește acolo cele două
+fișiere: `colours.css` e „modificat, unstaged”, iar `contact.html` e
+„untracked”. La celelalte scrie „în commit”: sunt la fel ca în ultimul commit.
+
+Lista e aici doar ca să te ajute cât înveți. Pe calculatorul tău n-o s-o ai și o să
+întrebi cu `git status`. Așa că rulează întâi comanda, apoi uită-te în listă ca să vezi
+dacă ai citit bine răspunsul.
 
 `git status` doar se uită. Nu schimbă niciodată nimic, așa că îl poți rula de câte ori
 vrei. Majoritatea programatorilor îl rulează înainte și după aproape orice altă comandă
