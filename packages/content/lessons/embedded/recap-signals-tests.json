@@ -4,7 +4,7 @@
       "name": "The square",
       "visible": true,
       "scenario": {
-        "seconds": 20.5,
+        "seconds": 20,
         "devices": ["motors", "wheelCounters", "button"]
       },
       "checks": [
