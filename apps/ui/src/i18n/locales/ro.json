@@ -2535,6 +2535,7 @@
       "linux": "Linux",
       "git": "Git",
       "web-dev": "Dezvoltare web",
+      "embedded": "Programare embedded",
       "algorithms": "Algoritmi"
     },
     "options": {
@@ -2544,6 +2545,7 @@
       "linux": "Un terminal adevărat în browser: fișiere, grep, pipe-uri și permisiuni.",
       "git": "Salvezi fiecare versiune a muncii tale, te întorci în timp și lucrezi în echipă cu branch-uri.",
       "web-dev": "Construiești pagini web în browser: HTML, CSS și JavaScript, de la primul tag la un site întreg.",
+      "embedded": "Programezi un cip mic: lumini, motoare și senzori, pe un rover de pe Marte.",
       "algorithms": "Probleme de la ușor la greu în Python, Java și C, verificate de evaluator."
     },
     "continue": "Continuă",

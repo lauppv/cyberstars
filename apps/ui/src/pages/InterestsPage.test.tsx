@@ -9,8 +9,8 @@ vi.mock('../context/AuthContext', () => ({
   useAuth: () => ({ user, refreshUser }),
 }));
 
-// The courses closed in production, Git's while it waits for its launch
-const closed = vi.hoisted(() => ({ keys: new Set(['git']) }));
+// The courses closed in production, while they wait for their launch
+const closed = vi.hoisted(() => ({ keys: new Set(['git', 'embedded']) }));
 vi.mock('@cyberstars/shared/constants', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@cyberstars/shared/constants')>()),
   isClosedCourse: (courseKey: string) => closed.keys.has(courseKey),
@@ -40,7 +40,7 @@ const proceed = () => screen.getByRole('button', { name: 'Continue' });
 beforeEach(() => {
   vi.clearAllMocks();
   user = { interests: null };
-  closed.keys = new Set(['git']);
+  closed.keys = new Set(['git', 'embedded']);
 });
 
 describe('InterestsPage', () => {
@@ -88,6 +88,20 @@ describe('InterestsPage', () => {
     fireEvent.click(option('Git'));
     fireEvent.click(proceed());
     expect(saveInterests).toHaveBeenCalledWith(['git', 'web-dev']);
+    await waitFor(() => expect(refreshUser).toHaveBeenCalled());
+  });
+
+  it('offers Embedded Programming only once its course is open', async () => {
+    saveInterests.mockResolvedValue(undefined);
+    const { unmount } = renderPage();
+    expect(screen.queryByText('Embedded Programming')).not.toBeInTheDocument();
+    unmount();
+
+    closed.keys = new Set(['git']);
+    renderPage();
+    fireEvent.click(option('Embedded Programming'));
+    fireEvent.click(proceed());
+    expect(saveInterests).toHaveBeenCalledWith(['embedded']);
     await waitFor(() => expect(refreshUser).toHaveBeenCalled());
   });
 

@@ -2476,6 +2476,7 @@
       "linux": "Linux",
       "git": "Git",
       "web-dev": "Web Development",
+      "embedded": "Embedded Programming",
       "algorithms": "Algorithms"
     },
     "options": {
@@ -2485,6 +2486,7 @@
       "linux": "A real terminal in your browser: files, grep, pipes and permissions.",
       "git": "Save every version of your work, go back in time, and work in a team with branches.",
       "web-dev": "Build web pages in the browser: HTML, CSS and JavaScript, from your first tag to a whole site.",
+      "embedded": "Program a small chip: lights, motors and sensors, on a rover on Mars.",
       "algorithms": "Problems from easy to hard in Python, Java and C, checked by the judge."
     },
     "continue": "Continue",

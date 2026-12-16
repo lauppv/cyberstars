@@ -373,6 +373,7 @@ const INTEREST_NAMES: Record<Lang, Record<Interest, string>> = {
     linux: 'Linux',
     git: 'Git',
     'web-dev': 'web development',
+    embedded: 'embedded programming',
     algorithms: 'algorithm challenges',
   },
   ro: {
@@ -382,6 +383,7 @@ const INTEREST_NAMES: Record<Lang, Record<Interest, string>> = {
     linux: 'Linux',
     git: 'Git',
     'web-dev': 'dezvoltare web',
+    embedded: 'programare embedded',
     algorithms: 'probleme de algoritmi',
   },
 };
