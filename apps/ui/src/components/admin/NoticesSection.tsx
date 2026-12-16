@@ -3,17 +3,19 @@ import { useTranslation } from 'react-i18next';
 import { PanelTabs } from '../judge/PanelTabs';
 import { AnnouncementSection } from './AnnouncementSection';
 import { PollSection } from './PollSection';
+import { UpdateSection } from './UpdateSection';
 
-type Notice = 'announcements' | 'polls';
+type Notice = 'announcements' | 'polls' | 'updates';
 
-// Announcements and polls in one card, a tab each. Both stay on the page, only
-// hidden, so one half written is still there after a look at the other
+// Announcements, polls and updates in one card, a tab each. All stay on the page, only
+// hidden, so one half written is still there after a look at another
 export function NoticesSection({ className }: { className: string }) {
   const { t } = useTranslation();
   const [tab, setTab] = useState<Notice>('announcements');
   const tabs = [
     { key: 'announcements' as const, label: t('admin.notices.announcements') },
     { key: 'polls' as const, label: t('admin.notices.polls') },
+    { key: 'updates' as const, label: t('admin.notices.updates') },
   ];
   return (
     <section className={className}>
@@ -29,6 +31,9 @@ export function NoticesSection({ className }: { className: string }) {
       </div>
       <div role="tabpanel" aria-label={tabs[1].label} hidden={tab !== 'polls'}>
         <PollSection className="" />
+      </div>
+      <div role="tabpanel" aria-label={tabs[2].label} hidden={tab !== 'updates'}>
+        <UpdateSection />
       </div>
     </section>
   );

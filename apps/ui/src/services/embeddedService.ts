@@ -1,6 +1,5 @@
 import type { BuildResult } from '@cyberstars/shared/embeddedBuild';
 import { parseScenario, type Scenario } from '@cyberstars/embedded-sim/scenario';
-import { withBase } from '../basePath';
 import { api } from './apiClient';
 
 // An Embedded Programming lesson's Run (#753): the server builds the sketch,
@@ -24,7 +23,7 @@ export function fetchLessonWorld(courseKey: string, lessonSlug: string): Promise
   const hit = worlds.get(path);
   if (hit) return hit;
   const pending = (async () => {
-    const res = await fetch(withBase(path));
+    const res = await fetch(path);
     // Vite's dev server answers a missing file with the app's page
     if (!res.ok || res.headers?.get('content-type')?.includes('text/html')) {
       throw new Error(`Failed to load ${path}: ${res.status}`);

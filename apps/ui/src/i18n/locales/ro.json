@@ -128,9 +128,62 @@
     "learners_few": "au terminat o lecție",
     "learners_other": "au terminat o lecție",
     "notices": {
-      "label": "Anunțuri și sondaje",
+      "label": "Anunțuri, sondaje și noutăți",
       "announcements": "Anunțuri",
-      "polls": "Sondaje"
+      "polls": "Sondaje",
+      "updates": "Noutăți"
+    },
+    "update": {
+      "titleEn": "Titlul în engleză",
+      "titleRo": "Titlul în română",
+      "textEn": "Textul în engleză",
+      "textRo": "Textul în română",
+      "textHint": "Un rând gol începe un paragraf nou.",
+      "day": "Apare din",
+      "dayHint_one": "Rămâne pe dashboard {{count}} zi.",
+      "dayHint_few": "Rămâne pe dashboard {{count}} zile.",
+      "dayHint_other": "Rămâne pe dashboard {{count}} de zile.",
+      "icon": "Iconiță",
+      "color": "Culoare",
+      "colorN": "Culoarea {{n}}",
+      "preview": "Cum o văd elevii",
+      "publish": "Publică",
+      "save": "Salvează",
+      "saving": "Se salvează…",
+      "cancel": "Anulează",
+      "published": "Publicată",
+      "saved": "Salvată",
+      "failed": "Nu s-a putut salva. Încearcă din nou.",
+      "gone": "Nu se mai poate salva: noutatea a fost ștearsă între timp.",
+      "list": "Scrise până acum",
+      "none": "Încă nu s-a scris nicio noutate.",
+      "listError": "Noutățile scrise până acum nu s-au putut încărca.",
+      "edit": "Editează {{title}}",
+      "delete": "Șterge {{title}}",
+      "confirmDelete": "Ștergi „{{title}}”? Dispare de pe dashboardul tuturor elevilor.",
+      "deleteFailed": "Nu s-a putut șterge. Încearcă din nou.",
+      "status": {
+        "scheduled": "Programată",
+        "live": "Pe dashboard",
+        "over": "A trecut de 7 zile"
+      },
+      "icons": {
+        "star": "Noutate",
+        "course": "Lecții",
+        "challenge": "Provocări",
+        "project": "Proiecte",
+        "terminal": "Terminal",
+        "web": "Web",
+        "planet": "Laniakea",
+        "story": "Almanah",
+        "tutor": "Tutor",
+        "message": "Mesaje",
+        "search": "Căutare",
+        "look": "Aspect",
+        "trophy": "Clasament",
+        "account": "Cont",
+        "fix": "Reparație"
+      }
     },
     "announcement": {
       "title": "Anunț",
@@ -233,7 +286,8 @@
     "levelShort": "Nivel",
     "updates": {
       "title": "Noutăți",
-      "nothing": "Nimic nou în ultimele 7 zile."
+      "nothing": "Nimic nou în ultimele 7 zile.",
+      "failed": "Noutățile nu s-au putut încărca."
     }
   },
   "landing": {

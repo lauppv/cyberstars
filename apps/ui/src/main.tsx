@@ -17,15 +17,8 @@ window.addEventListener('vite:preloadError', () => {
   window.location.reload();
 });
 
-function render() {
-  createRoot(document.getElementById('root')!).render(
-    <StrictMode>
-      <App />
-    </StrictMode>,
-  );
-}
-
-// A pull request's preview answers the API in the browser (src/preview/); the
-// production build leaves the branch, and its chunk, out
-if (import.meta.env.VITE_PREVIEW === '1') void import('./preview/install').then(render);
-else render();
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);

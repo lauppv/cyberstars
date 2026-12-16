@@ -5,7 +5,6 @@ import { CodeEditor } from '../code/CodeEditor';
 import { buildPreviewPage, srcsetCandidates, type PreviewPage } from './previewDocument';
 import { PREVIEW_SOURCE } from './previewPrelude';
 import { parsePreviewCell, PreviewCourseContext, shownPart, wholePage } from './previewCell';
-import { withBase } from '../../basePath';
 import { assetUrl, loadImage } from './useWebPreview';
 
 // A preview cell of a web lesson's text (```html preview, ```css preview): the
@@ -176,7 +175,7 @@ export function WebPreviewCell({ source, language, scroll = false }: WebPreviewC
           <iframe
             key={frame.id}
             ref={frameRef}
-            src={withBase(WEB_PREVIEW_PATH)}
+            src={WEB_PREVIEW_PATH}
             // No allow-same-origin, as the lesson's own preview
             sandbox="allow-scripts allow-forms allow-modals"
             title={t('web.cell.previewTitle')}

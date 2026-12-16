@@ -9,6 +9,7 @@ beforeEach(async () => {
       "poll_voters",
       "poll_options",
       "polls",
+      "updates",
       "page_visits",
       "visit_salts",
       "visit_totals",
