@@ -26,6 +26,11 @@ const STRETCH_PERIODS = 3;
 /** The entries left to every pin of a run together */
 export interface EntryBudget {
   left: number;
+  /**
+   * Entries each pin has of its own once the shared ones are gone, so a lamp
+   * that changes now and then is still whole beside motors that change all the time
+   */
+  own?: number;
   /** Set once a pin had to drop an entry */
   truncated: boolean;
 }
@@ -53,8 +58,11 @@ export class PinTrace {
   private readonly kept: Entry[] = [];
   private open: Stretch | null = null;
   private full = false;
+  private own: number;
 
-  constructor(private readonly budget: EntryBudget) {}
+  constructor(private readonly budget: EntryBudget) {
+    this.own = budget.own ?? 0;
+  }
 
   /** Hears every change of level, past the budget too: the page's scope keeps its own */
   onChange: ((level: 0 | 1, cycle: number) => void) | null = null;
@@ -69,12 +77,13 @@ export class PinTrace {
     if (this.full) return;
     if (this.open && this.extend(this.open, level, cycle)) return;
     this.open = null;
-    if (this.budget.left === 0) {
+    if (this.budget.left > 0) this.budget.left--;
+    else if (this.own > 0) this.own--;
+    else {
       this.full = true;
       this.budget.truncated = true;
       return;
     }
-    this.budget.left--;
     this.kept.push({ at: cycle, level });
     if (level === 1) this.findStretch();
   }

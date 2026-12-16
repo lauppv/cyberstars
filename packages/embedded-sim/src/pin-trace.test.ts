@@ -78,6 +78,22 @@ describe('PinTrace', () => {
     expect(other.level).toBe(1);
   });
 
+  it('keeps a pin its own entries once another used up the shared ones', () => {
+    const b: EntryBudget = { left: 3, own: 2, truncated: false };
+    const motor = new PinTrace(b);
+    const lamp = new PinTrace(b);
+    for (const at of [10, 25, 90, 130, 300, 310]) motor.set(motor.level === 1 ? 0 : 1, at);
+    expect(motor.truncated).toBe(true);
+    expect(motor.entries()).toHaveLength(5);
+    lamp.set(1, 400);
+    lamp.set(0, 900);
+    expect(lamp.truncated).toBe(false);
+    expect(lamp.entries()).toEqual([
+      { at: 400, level: 1 },
+      { at: 900, level: 0 },
+    ]);
+  });
+
   it('counts the cycles spent high', () => {
     const trace = new PinTrace(budget());
     trace.set(1, 100);
