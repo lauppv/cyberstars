@@ -12,6 +12,7 @@ export const PLACEMENT_COURSES = [
   'linux',
   'git',
   'web',
+  'embedded',
   'algorithms',
 ] as const;
 
@@ -26,6 +27,7 @@ const PLACEMENT_INTERESTS: Record<PlacementCourse, Interest> = {
   linux: 'linux',
   git: 'git',
   web: 'web-dev',
+  embedded: 'embedded',
   algorithms: 'algorithms',
 };
 
@@ -244,6 +246,31 @@ export const PLACEMENT_QUESTIONS: PlacementQuestion[] = [
     course: 'web',
     code: 'console.log("A");\nsetTimeout(() => console.log("B"), 0);\nconsole.log("C");',
     correct: 3,
+  },
+  { id: 'emb1', course: 'embedded', correct: 1 },
+  { id: 'emb2', course: 'embedded', correct: 2 },
+  {
+    id: 'emb3',
+    course: 'embedded',
+    code: 'digitalWrite(13, HIGH);\ndelay(500);\ndigitalWrite(13, LOW);\ndelay(1500);',
+    correct: 3,
+  },
+  { id: 'emb4', course: 'embedded', correct: 0 },
+  { id: 'emb5', course: 'embedded', correct: 2 },
+  {
+    id: 'emb6',
+    course: 'embedded',
+    code: 'void loop() {\n  if (digitalRead(8) == LOW) {\n    stopWheels();\n  }\n  delay(3000);\n}',
+    correct: 1,
+  },
+  { id: 'emb7', course: 'embedded', correct: 3 },
+  { id: 'emb8', course: 'embedded', correct: 0 },
+  { id: 'emb9', course: 'embedded', correct: 2 },
+  {
+    id: 'emb10',
+    course: 'embedded',
+    code: 'int now = millis();\nSerial.println(now);',
+    correct: 1,
   },
   {
     id: 'algo1',

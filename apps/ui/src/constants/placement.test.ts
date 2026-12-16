@@ -2,8 +2,8 @@ import { describe, it, expect, vi } from 'vitest';
 import en from '../i18n/locales/en.json';
 import ro from '../i18n/locales/ro.json';
 
-// The courses closed in production, Git's while it waits for its launch
-const closed = vi.hoisted(() => ({ keys: new Set(['git']) }));
+// The courses closed in production, while they wait for their launch
+const closed = vi.hoisted(() => ({ keys: new Set(['git', 'embedded']) }));
 vi.mock('@cyberstars/shared/constants', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@cyberstars/shared/constants')>()),
   isClosedCourse: (courseKey: string) => closed.keys.has(courseKey),
@@ -49,16 +49,18 @@ describe('placement questions', () => {
 });
 
 describe('OPEN_PLACEMENT_COURSES', () => {
-  it('leaves Git off the test while its course is closed', () => {
+  it('leaves Git and Embedded Programming off the test while their courses are closed', () => {
     expect(OPEN_PLACEMENT_COURSES).toEqual(['python', 'c', 'java', 'linux', 'web', 'algorithms']);
   });
 
-  it('offers Git by itself once its course opens', async () => {
+  it('offers each by itself once its course opens', async () => {
     closed.keys = new Set();
     vi.resetModules();
     const open = await import('./placement');
     expect(open.OPEN_PLACEMENT_COURSES).toEqual(PLACEMENT_COURSES);
-    expect(open.pickQuestions(['git']).map((q) => q.course)).toEqual(Array(10).fill('git'));
+    for (const course of ['git', 'embedded'] as const) {
+      expect(open.pickQuestions([course]).map((q) => q.course)).toEqual(Array(10).fill(course));
+    }
   });
 });
 
