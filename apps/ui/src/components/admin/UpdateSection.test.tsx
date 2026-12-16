@@ -162,10 +162,27 @@ describe('UpdateSection', () => {
       "It couldn't be deleted. Try again.",
     );
 
+    await waitFor(() => expect(button('Delete Update 1')).toBeEnabled());
     service.getUpdates.mockResolvedValue([]);
     fireEvent.click(button('Delete Update 1'));
     await waitFor(() => expect(screen.queryByText('Update 1')).toBeNull());
     expect(service.deleteUpdate).toHaveBeenCalledWith(1);
+  });
+
+  it('lets no row be touched while one is being deleted', async () => {
+    service.getUpdates.mockResolvedValue([before(2), before(1)]);
+    let finish = () => {};
+    service.deleteUpdate.mockReturnValue(new Promise<void>((resolve) => (finish = resolve)));
+    render(<UpdateSection />);
+    await screen.findByText('Update 1');
+    fireEvent.click(button('Delete Update 1'));
+    expect(button('Delete Update 1')).toBeDisabled();
+    expect(button('Edit Update 1')).toBeDisabled();
+
+    service.getUpdates.mockResolvedValue([before(2)]);
+    finish();
+    await waitFor(() => expect(screen.queryByText('Update 1')).toBeNull());
+    await waitFor(() => expect(button('Edit Update 2')).toBeEnabled());
   });
 
   it('lists the newest 5 until asked for more, and says when the list fails', async () => {

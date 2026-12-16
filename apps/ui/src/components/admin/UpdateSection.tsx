@@ -52,6 +52,7 @@ export function UpdateSection() {
   // The one being changed takes the form over; what was written for a new one waits
   const [editing, setEditing] = useState<{ id: number; draft: UpdateInput } | null>(null);
   const [saving, setSaving] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<'failed' | 'deleteFailed' | null>(null);
   const [done, setDone] = useState<'published' | 'saved' | null>(null);
   // null until the list loads, so an empty one is only ever a real one
@@ -60,15 +61,17 @@ export function UpdateSection() {
   const [all, setAll] = useState(false);
   const form = useRef<HTMLFieldSetElement>(null);
 
-  const load = useCallback(() => {
-    adminService
-      .getUpdates()
-      .then((updates) => {
-        setList(updates);
-        setListFailed(false);
-      })
-      .catch(() => setListFailed(true));
-  }, []);
+  const load = useCallback(
+    () =>
+      adminService
+        .getUpdates()
+        .then((updates) => {
+          setList(updates);
+          setListFailed(false);
+        })
+        .catch(() => setListFailed(true)),
+    [],
+  );
 
   useEffect(() => {
     load();
@@ -122,11 +125,15 @@ export function UpdateSection() {
     if (!window.confirm(t('admin.update.confirmDelete', { title: u.title[pageLang] }))) return;
     setDone(null);
     setError(null);
+    setDeleting(true);
     try {
       await adminService.deleteUpdate(u.id);
-      load();
+      // Until it has left the list, its buttons would act on one that's gone
+      await load();
     } catch {
       setError('deleteFailed');
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -301,7 +308,7 @@ export function UpdateSection() {
                 {/* One at a time, so a change half made isn't lost to the next */}
                 <button
                   onClick={() => edit(u)}
-                  disabled={editing !== null || saving}
+                  disabled={editing !== null || saving || deleting}
                   aria-label={t('admin.update.edit', { title: u.title[pageLang] })}
                   className={ROW_BUTTON_CLS}
                 >
@@ -309,7 +316,7 @@ export function UpdateSection() {
                 </button>
                 <button
                   onClick={() => remove(u)}
-                  disabled={editing !== null || saving}
+                  disabled={editing !== null || saving || deleting}
                   aria-label={t('admin.update.delete', { title: u.title[pageLang] })}
                   className={ROW_BUTTON_CLS}
                 >
