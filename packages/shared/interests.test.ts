@@ -20,6 +20,11 @@ describe('isOpenInterest', () => {
     expect(INTERESTS.filter(isOpenInterest)).toContain('web-dev');
   });
 
+  it('holds back Embedded Programming while its course is closed', () => {
+    closed.keys = new Set(['embedded']);
+    expect(INTERESTS.filter(isOpenInterest)).toEqual(INTERESTS.filter((i) => i !== 'embedded'));
+  });
+
   it('keeps an interest while one of its courses is open', () => {
     closed.keys = new Set(['algo-c']);
     expect(isOpenInterest('algorithms')).toBe(true);

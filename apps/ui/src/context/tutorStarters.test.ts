@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import type { CourseProgress } from '@cyberstars/shared/progress';
 
-// The courses closed in production, Git's while it waits for its launch
-const closed = vi.hoisted(() => ({ keys: new Set(['git']) }));
+// The courses closed in production, while they wait for their launch
+const closed = vi.hoisted(() => ({ keys: new Set(['git', 'embedded']) }));
 vi.mock('@cyberstars/shared/constants', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@cyberstars/shared/constants')>()),
   isClosedCourse: (courseKey: string) => closed.keys.has(courseKey),
@@ -40,7 +40,7 @@ const keys = (pathname: string, s: StudentState) =>
 
 afterEach(() => {
   vi.restoreAllMocks();
-  closed.keys = new Set(['git']);
+  closed.keys = new Set(['git', 'embedded']);
 });
 
 describe('pickStarters', () => {
@@ -152,11 +152,29 @@ describe('pickStarters', () => {
     );
   });
 
-  it('never offers the Git question at random while its course is closed', () => {
+  it('offers the embedded question first to a student who picked it, once its course is open', () => {
+    const s = student({ interests: ['embedded'] });
+    expect(keys('/', s)).toEqual(['tutor.start.course', 'tutor.start.idea', 'tutor.start.help']);
+
+    closed.keys = new Set(['git']);
+    for (const level of [null, 'beginner', 'intermediate', 'advanced'] as const) {
+      expect(keys('/', { ...s, level })[0]).toBe('tutor.start.motor');
+    }
+    // After the course's first lesson, as for any other pick
+    const progress = { embedded: course('embedded', [{}, {}]) };
+    expect(keys('/', { ...s, progress }).slice(0, 2)).toEqual([
+      'tutor.start.next:embedded 1',
+      'tutor.start.motor',
+    ]);
+  });
+
+  it("never offers a closed course's question at random", () => {
     for (let i = 0; i < 20; i++) {
       vi.spyOn(Math, 'random').mockReturnValue(i / 20);
       for (const level of [null, 'beginner', 'intermediate', 'advanced'] as const) {
-        expect(keys('/', student({ level }))).not.toContain('tutor.start.git');
+        const offered = keys('/', student({ level }));
+        expect(offered).not.toContain('tutor.start.git');
+        expect(offered).not.toContain('tutor.start.motor');
       }
     }
   });

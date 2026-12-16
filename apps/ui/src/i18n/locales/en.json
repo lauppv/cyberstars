@@ -2024,6 +2024,7 @@
       "list": "What is a list good for?",
       "linux": "Why learn the Linux terminal?",
       "git": "Why does everyone use Git?",
+      "motor": "How does code make a motor turn?",
       "stuck": "What do I do when I'm stuck on a problem?",
       "debug": "How do I find a bug in my code?",
       "better": "How do I get better at programming?",
@@ -2091,6 +2092,7 @@
       "linux": "Linux",
       "git": "Git",
       "web": "Web Development",
+      "embedded": "Embedded Programming",
       "algorithms": "Algorithms"
     },
     "questions": {
@@ -2414,6 +2416,86 @@
         "q": "In what order do the letters show in the console?",
         "options": ["A, B, C", "B, A, C", "A, C", "A, C, B"]
       },
+      "emb1": {
+        "q": "What does pinMode(13, OUTPUT) do?",
+        "options": [
+          "Turns on the light on pin 13 and leaves it on",
+          "Lets the program switch pin 13 on and off",
+          "Reads a button on pin 13",
+          "Sends the number 13 to the computer"
+        ]
+      },
+      "emb2": {
+        "q": "How often does loop() run?",
+        "options": [
+          "Once, after setup()",
+          "Once a second",
+          "Again and again, nonstop",
+          "Only when a button is pressed"
+        ]
+      },
+      "emb3": {
+        "q": "How long does the light stay on each time?",
+        "options": ["2 seconds", "1.5 seconds", "5 seconds", "Half a second"]
+      },
+      "emb4": {
+        "q": "A button joins pin 12 to ground when you press it. Why INPUT_PULLUP and not INPUT?",
+        "options": [
+          "Otherwise the pin reads at random until you press",
+          "Otherwise the button gets too much power",
+          "Otherwise the pin can only be read once for each press",
+          "It makes the button react faster"
+        ]
+      },
+      "emb5": {
+        "q": "What comes out of pin 5 after analogWrite(5, 64)?",
+        "options": [
+          "A steady voltage, about a quarter of the full 5 volts",
+          "64 pulses, then nothing",
+          "Fast pulses, HIGH about a quarter of the time",
+          "The number 64, as text"
+        ]
+      },
+      "emb6": {
+        "q": "The bumper on pin 8 hits a rock just after delay starts, and stays pressed. When do the wheels stop?",
+        "options": [
+          "At once",
+          "After about 3 seconds",
+          "After 3 milliseconds",
+          "Never, the press is missed"
+        ]
+      },
+      "emb7": {
+        "q": "A sensor gives 2.5 volts on a 5 volt Arduino Uno. About what does analogRead return?",
+        "options": ["2", "128", "255", "512"]
+      },
+      "emb8": {
+        "q": "You press a button once, but the program counts 4 presses. What is the likely cause?",
+        "options": [
+          "The metal inside the button bounces",
+          "The pin is set as an output, not an input",
+          "The chip's clock runs too fast",
+          "The variable is full"
+        ]
+      },
+      "emb9": {
+        "q": "Which job needs an interrupt the most?",
+        "options": [
+          "Blinking a light once a second",
+          "Setting the speed of a motor",
+          "Counting short pulses while the program is busy",
+          "Sending the temperature once a minute"
+        ]
+      },
+      "emb10": {
+        "q": "On an Arduino Uno, this prints negative numbers after about 33 seconds. Why?",
+        "options": [
+          "millis() starts to count backwards",
+          "An int there only goes up to 32,767",
+          "The serial port is too slow",
+          "millis() needs a delay() before it to work"
+        ]
+      },
       "algo1": {
         "q": "What does this print?",
         "options": ["star", "rats", "s", "tar"]
@@ -2476,6 +2558,7 @@
       "linux": "Linux",
       "git": "Git",
       "web-dev": "Web Development",
+      "embedded": "Embedded Programming",
       "algorithms": "Algorithms"
     },
     "options": {
@@ -2485,6 +2568,7 @@
       "linux": "A real terminal in your browser: files, grep, pipes and permissions.",
       "git": "Save every version of your work, go back in time, and work in a team with branches.",
       "web-dev": "Build web pages in the browser: HTML, CSS and JavaScript, from your first tag to a whole site.",
+      "embedded": "Program a small chip: lights, motors and sensors, on a rover on Mars.",
       "algorithms": "Problems from easy to hard in Python, Java and C, checked by the judge."
     },
     "continue": "Continue",

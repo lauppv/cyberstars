@@ -2083,6 +2083,7 @@
       "list": "La ce folosește o listă?",
       "linux": "De ce să învăț terminalul Linux?",
       "git": "De ce folosește toată lumea Git?",
+      "motor": "Cum face codul să se învârtă un motor?",
       "stuck": "Ce fac când m-am blocat la o problemă?",
       "debug": "Cum găsesc o greșeală în codul meu?",
       "better": "Cum devin mai bun la programare?",
@@ -2150,6 +2151,7 @@
       "linux": "Linux",
       "git": "Git",
       "web": "Dezvoltare web",
+      "embedded": "Programare embedded",
       "algorithms": "Algoritmi"
     },
     "questions": {
@@ -2473,6 +2475,86 @@
         "q": "În ce ordine apar literele în consolă?",
         "options": ["A, B, C", "B, A, C", "A, C", "A, C, B"]
       },
+      "emb1": {
+        "q": "Ce face pinMode(13, OUTPUT)?",
+        "options": [
+          "Aprinde lumina de pe pinul 13 și o lasă aprinsă mereu",
+          "Lasă programul să pornească și să oprească pinul 13",
+          "Citește un buton de pe pinul 13",
+          "Trimite numărul 13 la calculator"
+        ]
+      },
+      "emb2": {
+        "q": "De câte ori rulează loop()?",
+        "options": [
+          "O dată, după setup()",
+          "O dată pe secundă",
+          "Iar și iar, fără oprire",
+          "Doar când e apăsat un buton"
+        ]
+      },
+      "emb3": {
+        "q": "Cât stă aprinsă lumina de fiecare dată?",
+        "options": ["2 secunde", "1,5 secunde", "5 secunde", "O jumătate de secundă"]
+      },
+      "emb4": {
+        "q": "Un buton leagă pinul 12 la masă când îl apeși. De ce INPUT_PULLUP și nu INPUT?",
+        "options": [
+          "Altfel pinul citește la întâmplare până apeși",
+          "Altfel butonul primește prea mult curent",
+          "Altfel pinul poate fi citit o singură dată la fiecare apăsare",
+          "Face butonul să reacționeze mai repede"
+        ]
+      },
+      "emb5": {
+        "q": "Ce iese pe pinul 5 după analogWrite(5, 64)?",
+        "options": [
+          "O tensiune constantă, cam un sfert din cei 5 volți",
+          "64 de impulsuri, apoi nimic",
+          "Impulsuri rapide, HIGH cam un sfert din timp",
+          "Numărul 64, ca text"
+        ]
+      },
+      "emb6": {
+        "q": "Bara de pe pinul 8 atinge o stâncă imediat după ce începe delay și rămâne apăsată. Când se opresc roțile?",
+        "options": [
+          "Imediat",
+          "După vreo 3 secunde",
+          "După 3 milisecunde",
+          "Niciodată, apăsarea se pierde"
+        ]
+      },
+      "emb7": {
+        "q": "Un senzor dă 2,5 volți pe un Arduino Uno de 5 volți. Cam ce întoarce analogRead?",
+        "options": ["2", "128", "255", "512"]
+      },
+      "emb8": {
+        "q": "Apeși o dată un buton, dar programul numără 4 apăsări. Care e cauza probabilă?",
+        "options": [
+          "Metalul din buton tremură",
+          "Pinul e setat ca ieșire, nu ca intrare",
+          "Ceasul cipului merge prea repede",
+          "Variabila e plină"
+        ]
+      },
+      "emb9": {
+        "q": "Care treabă are cea mai mare nevoie de o întrerupere?",
+        "options": [
+          "O lumină care clipește o dată pe secundă",
+          "Reglarea vitezei unui motor",
+          "Numărarea unor impulsuri scurte cât timp programul e ocupat",
+          "Trimiterea temperaturii o dată pe minut"
+        ]
+      },
+      "emb10": {
+        "q": "Pe un Arduino Uno, după vreo 33 de secunde apar numere negative. De ce?",
+        "options": [
+          "millis() începe să numere înapoi",
+          "Acolo un int ajunge doar până la 32.767",
+          "Portul serial e prea lent",
+          "millis() are nevoie de un delay() înainte ca să meargă"
+        ]
+      },
       "algo1": {
         "q": "Ce afișează?",
         "options": ["star", "rats", "s", "tar"]
@@ -2535,6 +2617,7 @@
       "linux": "Linux",
       "git": "Git",
       "web-dev": "Dezvoltare web",
+      "embedded": "Programare embedded",
       "algorithms": "Algoritmi"
     },
     "options": {
@@ -2544,6 +2627,7 @@
       "linux": "Un terminal adevărat în browser: fișiere, grep, pipe-uri și permisiuni.",
       "git": "Salvezi fiecare versiune a muncii tale, te întorci în timp și lucrezi în echipă cu branch-uri.",
       "web-dev": "Construiești pagini web în browser: HTML, CSS și JavaScript, de la primul tag la un site întreg.",
+      "embedded": "Programezi un cip mic: lumini, motoare și senzori, pe un rover de pe Marte.",
       "algorithms": "Probleme de la ușor la greu în Python, Java și C, verificate de evaluator."
     },
     "continue": "Continuă",
