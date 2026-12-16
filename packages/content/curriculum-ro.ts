@@ -1200,6 +1200,14 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'smooth-line': 'Lin pe linie',
     'sharp-bends': 'Curbe strânse',
     'recap-course': 'Recapitulare: peste deal',
+    'power-budget': 'Unde se duce energia',
+    nap: 'Un pui de somn',
+    'deep-sleep': 'Somn adânc',
+    'half-a-message': 'Jumătate de mesaj',
+    'wake-on-touch': 'Trezește-mă dacă ai nevoie',
+    'never-wakes': 'Nu se mai trezește',
+    watchdog: 'Dacă îngheț, repornește-mă',
+    'recap-night': 'Recapitulare: o noapte, o baterie',
   },
 };
 
@@ -1251,5 +1259,6 @@ export const partTitlesRo: Record<string, Record<string, string>> = {
     'never-miss-a-signal': 'Niciun semnal ratat',
     'talking-to-base': 'De vorbă cu baza',
     'staying-on-course': 'Pe drumul cel bun',
+    'surviving-the-night': 'O noapte întreagă',
   },
 };
