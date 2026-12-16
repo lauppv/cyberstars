@@ -1,0 +1,64 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "Straight ahead",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 2,
+          "from": 0,
+          "to": 5,
+          "label": "Dusty looks straight ahead all the time"
+        },
+        {
+          "kind": "reach",
+          "x": 0,
+          "z": 1.8,
+          "within": 0.15,
+          "label": "Dusty gets to the place ahead"
+        },
+        {
+          "kind": "distance",
+          "min": 1.65,
+          "max": 1.95,
+          "label": "Dusty drives for three seconds"
+        }
+      ]
+    },
+    {
+      "name": "And then it stops",
+      "visible": true,
+      "scenario": {
+        "seconds": 8,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 3.1,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty stops before the rock"
+        },
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 4,
+          "level": 0,
+          "label": "The wheels are stopped at the end"
+        }
+      ]
+    }
+  ]
+}
