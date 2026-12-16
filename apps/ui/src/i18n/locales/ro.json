@@ -1559,6 +1559,7 @@
     "none": "Folderul ăsta nu e într-un repository Git.",
     "unreadable": "Repository-ul n-a putut fi citit de data asta.",
     "noFiles": "Încă nu există niciun fișier.",
+    "gitFolder": "Folderul ăsta ține fișierele lui Git, așa că nu e nimic de arătat aici.",
     "detached": "HEAD e detașat: arată spre un commit, nu spre un branch.",
     "cut": "Se văd doar {{count}} de fișiere.",
     "place": {

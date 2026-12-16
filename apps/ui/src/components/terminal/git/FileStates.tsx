@@ -21,7 +21,12 @@ export function FileStates({ repo }: { repo: GitRepo }) {
   const { t } = useTranslation();
   const files = fileStates(repo);
   if (!files.length) {
-    return <p className="text-[12px] text-[var(--text3)] m-0">{t('gitRepo.noFiles')}</p>;
+    // Inside .git, or in a bare repository, there is no work folder to list
+    return (
+      <p className="text-[12px] text-[var(--text3)] m-0">
+        {t(repo.tracked ? 'gitRepo.noFiles' : 'gitRepo.gitFolder')}
+      </p>
+    );
   }
   return (
     <>

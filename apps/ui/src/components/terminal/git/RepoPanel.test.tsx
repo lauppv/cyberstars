@@ -57,6 +57,14 @@ describe('RepoPanel', () => {
     expect(screen.getByText('Only 50 files are listed.')).toBeInTheDocument();
   });
 
+  it('says that a folder of Git’s own files has none to list', () => {
+    render(<RepoPanel repo={{ ...repo, staged: [], changed: [], tracked: undefined }} />);
+    expect(
+      screen.getByText("This folder holds Git's own files, so there is nothing to list here."),
+    ).toBeInTheDocument();
+    expect(screen.queryByText('No files yet.')).toBeNull();
+  });
+
   it('says when the folder has no repository, or it couldn’t be read', () => {
     const { rerender } = render(<RepoPanel repo={{ kind: 'none' }} />);
     expect(screen.getByText("This folder isn't in a Git repository.")).toBeInTheDocument();
