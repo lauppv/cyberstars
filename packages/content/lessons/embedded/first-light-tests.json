@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "name": "The light goes on",
+      "visible": true,
+      "scenario": {
+        "seconds": 2,
+        "devices": ["led"]
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.5,
+          "level": 1,
+          "label": "The LED is on soon after the start"
+        }
+      ]
+    },
+    {
+      "name": "The light stays on",
+      "visible": true,
+      "scenario": {
+        "seconds": 6,
+        "devices": ["led"]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 0.1,
+          "within": 0.001,
+          "label": "The LED stays on all the time"
+        }
+      ]
+    }
+  ]
+}

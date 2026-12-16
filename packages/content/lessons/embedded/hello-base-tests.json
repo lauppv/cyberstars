@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "name": "The message arrives",
+      "visible": true,
+      "scenario": {
+        "seconds": 1,
+        "devices": []
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Hello, base. This is Dusty.",
+          "label": "Base reads the message"
+        }
+      ]
+    },
+    {
+      "name": "Only once",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": []
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Hello, base. This is Dusty.",
+          "label": "The message comes only once"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "cases": [
+    {
+      "name": "Two flashes a second",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["led"]
+      },
+      "checks": [
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 0.5,
+          "label": "The LED flashes twice every second"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0.5,
+          "label": "The LED is on for as long as it is off"
+        }
+      ]
+    },
+    {
+      "name": "It never stops",
+      "visible": true,
+      "scenario": {
+        "seconds": 12,
+        "devices": ["led"]
+      },
+      "checks": [
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 0.5,
+          "high": 0.25,
+          "label": "The LED goes on blinking at the same pace"
+        }
+      ]
+    }
+  ]
+}
