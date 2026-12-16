@@ -410,6 +410,18 @@ describe('Simulation', () => {
     expect(counts.reduce((a, b) => a + b)).toBe(10);
   });
 
+  it('sends nothing a sketch prints without Serial.begin, and the sketch runs on', () => {
+    const simulation = new Simulation(sketch('no-begin'), parseScenario({ seconds: 0.1 }));
+    let heard = '';
+    simulation.onSerial = (char) => (heard += char);
+    simulation.runUntil(simulation.end);
+    const report = simulation.report();
+    expect(report.serial).toBe('');
+    expect(report.serialTail).toBe('');
+    expect(heard).toBe('');
+    expect(simulation.board.level(PIN.LED)).toBe(1);
+  });
+
   it('takes a line sent while it runs, as the serial monitor sends one', () => {
     const simulation = new Simulation(sketch('orders'), parseScenario({ seconds: 1 }));
     simulation.runFor(0.1);
