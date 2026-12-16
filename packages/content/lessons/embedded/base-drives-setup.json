@@ -1,0 +1,29 @@
+{
+  "seconds": 30,
+  "devices": ["motors", "distanceSensor", "wheelCounters", "gyro"],
+  "gyro": {
+    "drift": 1.2,
+    "noise": 0.3
+  },
+  "rocks": [
+    {
+      "x": 2.6,
+      "z": 1.2,
+      "r": 0.5
+    }
+  ],
+  "messages": [
+    {
+      "at": 1.5,
+      "text": "DRIVE 120"
+    },
+    {
+      "at": 1.6,
+      "text": "TURN 90"
+    },
+    {
+      "at": 1.7,
+      "text": "DRIVE 250"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "cases": [
+    {
+      "name": "Evening on the road",
+      "visible": true,
+      "scenario": {
+        "seconds": 20,
+        "devices": ["motors", "lineSensor", "lightSensor", "led"],
+        "light": [
+          {
+            "at": 0,
+            "value": 70
+          },
+          {
+            "at": 7,
+            "value": 33
+          },
+          {
+            "at": 9,
+            "value": 25
+          },
+          {
+            "at": 10,
+            "value": 36
+          },
+          {
+            "at": 11,
+            "value": 24
+          },
+          {
+            "at": 20,
+            "value": 5
+          }
+        ],
+        "hills": [
+          {
+            "x": 2.5,
+            "z": 2,
+            "r": 2.8,
+            "height": 0.8
+          },
+          {
+            "x": -1.5,
+            "z": 5,
+            "r": 2.5,
+            "height": 0.6
+          }
+        ],
+        "line": {
+          "from": {
+            "x": -0.05,
+            "z": 0,
+            "heading": 0
+          },
+          "parts": [
+            {
+              "straight": 1.5
+            },
+            {
+              "turn": 60,
+              "radius": 1
+            },
+            {
+              "straight": 0.8
+            },
+            {
+              "turn": -80,
+              "radius": 1
+            },
+            {
+              "straight": 1.6
+            }
+          ]
+        }
+      },
+      "checks": [
+        {
+          "kind": "line",
+          "label": "Dusty follows the road to its end"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "to": 7.2,
+          "label": "By day the lamp is off"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 8.6,
+          "level": 1,
+          "label": "In the evening it goes on"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 10,
+          "level": 1,
+          "label": "A bit of light between the dust doesn't turn it off"
+        }
+      ]
+    },
+    {
+      "name": "It gets bright again",
+      "scenario": {
+        "seconds": 6,
+        "devices": ["motors", "lineSensor", "lightSensor", "led"],
+        "light": [
+          {
+            "at": 0,
+            "value": 15
+          },
+          {
+            "at": 2,
+            "value": 15
+          },
+          {
+            "at": 4,
+            "value": 60
+          }
+        ],
+        "line": {
+          "from": {
+            "x": -0.05,
+            "z": 0,
+            "heading": 0
+          },
+          "parts": [
+            {
+              "straight": 0.8
+            },
+            {
+              "turn": -40,
+              "radius": 1
+            }
+          ]
+        }
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 1,
+          "level": 1,
+          "label": "When Dusty starts in the dark, the lamp is on"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 4.5,
+          "level": 0,
+          "label": "When it's bright again, it is off"
+        },
+        {
+          "kind": "line",
+          "label": "Another road works too"
+        }
+      ]
+    }
+  ]
+}

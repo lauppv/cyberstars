@@ -1,0 +1,69 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "One round",
+      "visible": true,
+      "scenario": {
+        "seconds": 17,
+        "devices": ["motors", "wheelCounters", "distanceSensor", "led"]
+      },
+      "checks": [
+        {
+          "kind": "reach",
+          "x": 1,
+          "z": 1,
+          "within": 0.25,
+          "label": "Dusty drives the second side"
+        },
+        {
+          "kind": "reach",
+          "x": 1,
+          "z": 0,
+          "within": 0.3,
+          "label": "And the third one"
+        },
+        {
+          "kind": "reach",
+          "x": 0,
+          "z": 0,
+          "within": 0.02,
+          "label": "It starts in the corner"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 1,
+          "high": 0.5,
+          "label": "The lamp blinks all the time"
+        }
+      ]
+    },
+    {
+      "name": "Something in the way",
+      "visible": true,
+      "scenario": {
+        "seconds": 8,
+        "devices": ["motors", "wheelCounters", "distanceSensor", "led"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.5,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty doesn't drive into the rock"
+        },
+        {
+          "kind": "distance",
+          "max": 0.4,
+          "label": "Dusty waits in front of it"
+        }
+      ]
+    }
+  ]
+}
