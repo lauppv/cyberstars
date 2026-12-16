@@ -1166,6 +1166,16 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'falling-through': 'Sare un pas',
     'give-up': 'Nu aștepta la nesfârșit',
     'recap-patrol': 'Recapitulare: patrula',
+    interrupt: 'Întrerupe-mă',
+    'never-stops': 'Roverul care nu se oprește',
+    'wheel-distance': 'Cât de departe',
+    'drive-exactly': 'Exact doi metri',
+    'twice-as-far': 'De două ori mai departe',
+    'turn-by-wheels': 'Întoarcere după roți',
+    speed: 'Cât de repede',
+    registers: 'Sub capotă',
+    'pin-change': 'Orice pin poate suna',
+    'recap-signals': 'Recapitulare: drum măsurat',
   },
 };
 
@@ -1214,5 +1224,6 @@ export const partTitlesRo: Record<string, Record<string, string>> = {
     'seeing-rocks': 'Vede stâncile',
     'light-heat-battery': 'Lumină, căldură, baterie',
     'two-things-at-once': 'Două lucruri deodată',
+    'never-miss-a-signal': 'Niciun semnal ratat',
   },
 };
