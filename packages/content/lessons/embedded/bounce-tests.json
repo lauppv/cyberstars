@@ -1,0 +1,87 @@
+{
+  "cases": [
+    {
+      "name": "Five presses",
+      "visible": true,
+      "scenario": {
+        "seconds": 6,
+        "seed": 3,
+        "devices": ["button"],
+        "presses": [
+          {
+            "at": 0.5,
+            "for": 0.2
+          },
+          {
+            "at": 1.5,
+            "for": 0.2
+          },
+          {
+            "at": 2.5,
+            "for": 0.8
+          },
+          {
+            "at": 4,
+            "for": 0.1
+          },
+          {
+            "at": 5,
+            "for": 0.3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Presses: 1\nPresses: 2\nPresses: 3\nPresses: 4\nPresses: 5",
+          "label": "Every press is counted once"
+        }
+      ]
+    },
+    {
+      "name": "Fast fingers",
+      "scenario": {
+        "seconds": 5,
+        "seed": 21,
+        "devices": ["button"],
+        "presses": [
+          {
+            "at": 0.5,
+            "for": 0.1
+          },
+          {
+            "at": 0.75,
+            "for": 0.1
+          },
+          {
+            "at": 1,
+            "for": 0.12
+          },
+          {
+            "at": 1.3,
+            "for": 0.09
+          },
+          {
+            "at": 1.6,
+            "for": 0.1
+          },
+          {
+            "at": 2,
+            "for": 1.5
+          },
+          {
+            "at": 4,
+            "for": 0.1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Presses: 1\nPresses: 2\nPresses: 3\nPresses: 4\nPresses: 5\nPresses: 6\nPresses: 7",
+          "label": "Quick presses are counted too"
+        }
+      ]
+    }
+  ]
+}
