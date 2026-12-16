@@ -152,6 +152,20 @@ describe('MarkdownRenderer', () => {
     expect(container.querySelector('code.language-found-in')).toHaveTextContent('In machines.');
   });
 
+  it('renders a ```cpp run fence as a sketch to run, loaded on demand', async () => {
+    const { container } = render(
+      <MarkdownRenderer content={'```cpp run led\nvoid loop() {}\n```'} />,
+    );
+    expect(await screen.findByRole('button', { name: /run/i })).toBeInTheDocument();
+    expect(container.querySelector('[data-sketch-cell]')).toHaveTextContent('void loop() {}');
+  });
+
+  it.each(['```cpp', '```cpp run lamp'])('leaves a %s fence as a plain block', (fence) => {
+    const { container } = render(<MarkdownRenderer content={fence + '\nvoid loop() {}\n```'} />);
+    expect(container.querySelector('code')!.textContent).toBe('void loop() {}\n');
+    expect(container.querySelector('[data-sketch-cell]')).toBeNull();
+  });
+
   it('renders a ```css preview fence as a preview cell, loaded on demand', async () => {
     const fence = '<style>\n  /* show */\n  p { color: red; }\n  /* /show */\n</style>\n<p>Hi</p>';
     render(<MarkdownRenderer content={'```css preview\n' + fence + '\n```'} />);

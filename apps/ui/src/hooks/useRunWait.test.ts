@@ -142,4 +142,36 @@ describe('withRunWait', () => {
     });
     expect(result.current).toBeNull();
   });
+
+  it('stops asking, and shows nothing, once the page it ran on is left', async () => {
+    vi.useFakeTimers();
+    const { result } = renderHook(() => useRunWait());
+    mockIsRunWaiting.mockResolvedValue({ waiting: true });
+    const busy = new ApiClientError(
+      503,
+      'The server is busy right now, please try again in a moment',
+    );
+    let left = false;
+    let turnAway: () => void = () => {};
+    const run = withRunWait(
+      'tests',
+      () => new Promise<void>((_, reject) => (turnAway = () => reject(busy))),
+      () => {},
+      () => left,
+    );
+    await act(() => vi.advanceTimersByTimeAsync(1000));
+    expect(result.current).toEqual({ kind: 'waiting' });
+
+    left = true;
+    act(() => setRunWait('tests', null));
+    await act(() => vi.advanceTimersByTimeAsync(3000));
+    expect(mockIsRunWaiting).toHaveBeenCalledTimes(1);
+    expect(result.current).toBeNull();
+
+    await act(async () => {
+      turnAway();
+      await expect(run).rejects.toBe(busy);
+    });
+    expect(result.current).toBeNull();
+  });
 });

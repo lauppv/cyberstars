@@ -84,7 +84,7 @@ describe('LiveRunner', () => {
     const seen: string[] = [];
     runner.subscribe(() => seen.push(runner.getState().status));
     await runner.run('void setup() {}', scenario);
-    expect(build).toHaveBeenCalledWith('void setup() {}');
+    expect(build).toHaveBeenCalledWith('void setup() {}', expect.any(Function));
     expect(seen.slice(0, 2)).toEqual(['building', 'running']);
     expect(workers[0].sent).toEqual([{ type: 'start', hex: ':00000001FF', scenario }]);
 
@@ -166,7 +166,8 @@ describe('LiveRunner', () => {
     expect(build).not.toHaveBeenCalled();
     await runner.run('blink', scenario);
     await runner.retry();
-    expect(build.mock.calls).toEqual([['blink'], ['blink']]);
+    const again = ['blink', expect.any(Function)];
+    expect(build.mock.calls).toEqual([again, again]);
     expect(workers[1].sent[0]).toMatchObject({ type: 'start', scenario });
   });
 

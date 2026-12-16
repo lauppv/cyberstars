@@ -12,6 +12,7 @@ import { parseMessages } from '../terminal/git/parseMessages';
 import { parseWiring } from '../embedded/parseWiring';
 import { parseSignal } from '../embedded/parseSignal';
 import { parseFoundIn } from '../embedded/parseFoundIn';
+import { isSketchRun, parseSketchRun } from '../embedded/parseSketchRun';
 import { PLAYGROUND_NAME, PLAYGROUND_NAME_MAX } from '@cyberstars/shared/terminal';
 import type { Components } from 'react-markdown';
 import { CODE_LANGUAGES } from '@cyberstars/shared/constants';
@@ -64,6 +65,11 @@ const SignalFilm = lazy(() =>
 );
 const FoundInCard = lazy(() =>
   import('../embedded/FoundInCard').then((m) => ({ default: m.FoundInCard })),
+);
+
+// And its examples that run in the text (```cpp run), the same way
+const SketchCell = lazy(() =>
+  import('../embedded/SketchCell').then((m) => ({ default: m.SketchCell })),
 );
 
 const components: Components = {
@@ -222,6 +228,19 @@ const components: Components = {
           />
         </Suspense>
       );
+    }
+
+    // ```cpp run led: the sketch runs under its code, on a board with an LED
+    if (!isInline && lang === 'cpp' && isSketchRun(words)) {
+      const read = parseSketchRun(words);
+      if ('scenario' in read) {
+        const source = String(children).replace(/\n$/, '');
+        return (
+          <Suspense fallback={<div className="my-4 panel rounded min-h-[180px]" />}>
+            <SketchCell key={source} source={source} scenario={read.scenario} />
+          </Suspense>
+        );
+      }
     }
 
     if (!isInline && lang && EDITABLE_LANGS.includes(lang)) {

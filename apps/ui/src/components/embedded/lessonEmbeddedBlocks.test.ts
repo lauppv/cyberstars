@@ -7,6 +7,7 @@ import { courseDir } from '@cyberstars/content/paths';
 import { parseWiring } from './parseWiring';
 import { parseSignal } from './parseSignal';
 import { parseFoundIn } from './parseFoundIn';
+import { parseSketchRun } from './parseSketchRun';
 
 // Every wiring picture, signal and found-in card in the curriculum, read the
 // way the lesson page reads them: one the page can't read would show as
@@ -14,9 +15,16 @@ import { parseFoundIn } from './parseFoundIn';
 // the Embedded course's lessons only, a lesson ends on one card at most, and
 // a Romanian lesson draws the same pictures as its English one: the same
 // wires, the same signals with the same levels, the same pictures on its
-// card; only the captions and the card's words are translated.
+// card; only the captions and the card's words are translated. An example that
+// runs in the text (```cpp run) must name parts and settings the page knows,
+// and a Romanian lesson's runs on the same board as its English one.
 
 const FENCE = /```(wiring|signal|found-in)\n([\s\S]*?)```/g;
+
+const SKETCH_RUN = /^```cpp +(run\b.*)$/gm;
+
+const sketchRunsOf = (text: string) =>
+  [...text.matchAll(SKETCH_RUN)].map(([, line]) => line.trim());
 
 interface Fence {
   kind: string;
@@ -62,6 +70,12 @@ function fileProblems(file: string, text: string, embedded: boolean): string[] {
     const problem = problemOf(fence);
     if (problem) problems.push(`${which}: ${problem}`);
   }
+  for (const line of sketchRunsOf(text)) {
+    const which = `${file}, a "cpp ${line}" fence`;
+    if (!embedded) problems.push(`${which}: it belongs in an Embedded lesson`);
+    const read = parseSketchRun(line.split(/ +/));
+    if ('problem' in read) problems.push(`${which}: ${read.problem}`);
+  }
   if (fences.filter((f) => f.kind === 'found-in').length > 1) {
     problems.push(`${file}: it has more than one found-in card`);
   }
@@ -71,6 +85,9 @@ function fileProblems(file: string, text: string, embedded: boolean): string[] {
 function twinProblems(file: string, english: string, romanian: string): string[] {
   const en = fencesOf(english);
   const ro = fencesOf(romanian);
+  if (sketchRunsOf(english).join('\n') !== sketchRunsOf(romanian).join('\n')) {
+    return [`${file}: its examples run on other boards than the English ones`];
+  }
   if (en.map((f) => f.kind).join() !== ro.map((f) => f.kind).join()) {
     return [
       `${file}: its fences are ${ro.map((f) => f.kind).join(', ') || 'none'}, the English ones ${en.map((f) => f.kind).join(', ') || 'none'}`,
@@ -116,6 +133,12 @@ describe('the Embedded lessons’ wiring, signals and cards', () => {
     expect(fileProblems('a.md', '```found-in\nWords.\n- ufo: x\n```\n', true)).toEqual([
       "a.md, a found-in fence: ufo isn't a picture it knows (see FOUND_IN_ICONS)",
     ]);
+    expect(fileProblems('a.md', '```cpp run lamp\nvoid loop() {}\n```\n', true)).toEqual([
+      'a.md, a "cpp run lamp" fence: "lamp" isn\'t a part, a length or a setting it knows',
+    ]);
+    expect(fileProblems('a.md', '```cpp run led\nvoid loop() {}\n```\n', false)).toEqual([
+      'a.md, a "cpp run led" fence: it belongs in an Embedded lesson',
+    ]);
     const card = '```found-in\nWords.\n- car: x\n```\n';
     expect(fileProblems('a.md', card + card, true)).toEqual([
       'a.md: it has more than one found-in card',
@@ -136,6 +159,10 @@ describe('the Embedded lessons’ wiring, signals and cards', () => {
     ]);
     expect(twinProblems('ro/a.md', english, romanian.replace('- car:', '- bus:'))).toEqual([
       'ro/a.md, found-in fence 3: it draws other than the English one',
+    ]);
+    const run = '```cpp run led\nvoid loop() {}\n```\n';
+    expect(twinProblems('ro/a.md', run, run.replace('run led', 'run button'))).toEqual([
+      'ro/a.md: its examples run on other boards than the English ones',
     ]);
     expect(twinProblems('ro/a.md', english, 'Fără desene.')).toEqual([
       'ro/a.md: its fences are none, the English ones wiring, signal, found-in',
