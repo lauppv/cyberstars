@@ -94,6 +94,31 @@ describe('PinTrace', () => {
     ]);
   });
 
+  it('gives a pin back its own entries when they fold, not the others', () => {
+    const b: EntryBudget = { left: 0, own: 7, truncated: false };
+    const lamp = new PinTrace(b);
+    const motor = new PinTrace(b);
+    square(lamp, 0, 1000, 500, 4);
+    expect(lamp.entries()).toHaveLength(1);
+    expect(b.left).toBe(0);
+    for (const at of [4010, 4025, 4090, 4130, 4300, 4310, 4700, 4720]) {
+      motor.set(motor.level === 1 ? 0 : 1, at);
+    }
+    expect(motor.truncated).toBe(true);
+    lamp.set(1, 9000);
+    lamp.set(0, 9900);
+    expect(lamp.truncated).toBe(false);
+    expect(lamp.entries()).toHaveLength(3);
+  });
+
+  it('gives back to each side what a fold took from it', () => {
+    const b: EntryBudget = { left: 4, own: 3, truncated: false };
+    const trace = new PinTrace(b);
+    square(trace, 0, 1000, 500, 4);
+    expect(trace.entries()).toHaveLength(1);
+    expect(b.left).toBe(3);
+  });
+
   it('counts the cycles spent high', () => {
     const trace = new PinTrace(budget());
     trace.set(1, 100);

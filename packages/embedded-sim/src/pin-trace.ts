@@ -45,9 +45,12 @@ interface Stretch {
   highSum: number;
 }
 
-type Entry = { at: number; level: 0 | 1 } | Stretch;
+/** `own`: taken from the pin's own entries, not the shared ones */
+type Level = { at: number; level: 0 | 1; own: boolean };
 
-const isLevel = (entry: Entry | undefined): entry is { at: number; level: 0 | 1 } =>
+type Entry = Level | Stretch;
+
+const isLevel = (entry: Entry | undefined): entry is Level =>
   entry !== undefined && 'level' in entry;
 
 export class PinTrace {
@@ -77,14 +80,15 @@ export class PinTrace {
     if (this.full) return;
     if (this.open && this.extend(this.open, level, cycle)) return;
     this.open = null;
-    if (this.budget.left > 0) this.budget.left--;
+    const own = this.budget.left === 0;
+    if (!own) this.budget.left--;
     else if (this.own > 0) this.own--;
     else {
       this.full = true;
       this.budget.truncated = true;
       return;
     }
-    this.kept.push({ at: cycle, level });
+    this.kept.push({ at: cycle, level, own });
     if (level === 1) this.findStretch();
   }
 
@@ -157,7 +161,10 @@ export class PinTrace {
       highSum: highs.reduce((a, b) => a + b, 0),
     };
     this.kept.splice(-count, count, stretch);
-    this.budget.left += count - 1;
+    // Back to where they came from, or a busy pin would take this one's own
+    const own = Math.min(tail.filter((entry) => entry.own).length, count - 1);
+    this.own += own;
+    this.budget.left += count - 1 - own;
     this.open = stretch;
   }
 }
