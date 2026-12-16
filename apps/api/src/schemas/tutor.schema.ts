@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { lessons } from '@cyberstars/content/curriculum';
+import { MAX_SECONDS } from '@cyberstars/embedded-sim/scenario';
 import { TUTOR_MESSAGE_MAX_LENGTH, TUTOR_RUN_OUTPUT_MAX_LENGTH } from '@cyberstars/shared/tutor';
 import { CODE_LANGUAGES } from '@cyberstars/shared/constants';
 import { FILE_PANEL_LIMITS } from '@cyberstars/shared/terminal';
@@ -16,6 +17,33 @@ const tutorLessonSchema = z
     },
   );
 
+// What an embedded lesson's last Run did, as the page's simulation says: only
+// numbers and flags, so no words get into the prompt this way.
+const metres = z.number().min(-10_000).max(10_000);
+const tutorRunSchema = z.object({
+  status: z.enum(['building', 'running', 'paused', 'done', 'stopped', 'failed', 'error']),
+  changed: z.boolean(),
+  at: z
+    .object({
+      seconds: z
+        .number()
+        .min(0)
+        .max(MAX_SECONDS + 1),
+      rover: z.object({
+        x: metres,
+        z: metres,
+        heading: z.number().min(-1_000_000).max(1_000_000),
+        left: metres,
+        right: metres,
+        crashed: z.boolean(),
+        tipped: z.boolean(),
+        bumping: z.boolean(),
+      }),
+      battery: z.number().min(0).max(1).optional(),
+    })
+    .optional(),
+});
+
 // The student's work on the lesson, sent with each message of its conversation.
 // The code has the judge's own cap, its course's (checked with the lesson).
 const tutorWorkSchema = z.object({
@@ -27,6 +55,7 @@ const tutorWorkSchema = z.object({
     .max(30)
     .optional(),
   language: z.enum(CODE_LANGUAGES).optional(),
+  run: tutorRunSchema.optional(),
   sessionId: z.string().uuid().optional(),
   openFile: z
     .object({ path: z.string().min(1).max(FILE_PANEL_LIMITS.path), unsaved: z.boolean() })
