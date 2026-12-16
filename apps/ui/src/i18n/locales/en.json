@@ -1500,34 +1500,29 @@
     "foundInTitle": "Where you find this"
   },
   "gitRepo": {
-    "title": "Repository",
-    "show": "Show the repository",
-    "hide": "Hide the repository",
-    "region": "The repository",
+    "title": "Files",
+    "show": "Show the files",
+    "hide": "Hide the files",
+    "region": "The files of the repository",
     "none": "This folder isn't in a Git repository.",
-    "unreadable": "The repository couldn't be drawn this time.",
-    "noCommits": "No commits yet.",
+    "unreadable": "The repository couldn't be read this time.",
+    "noFiles": "No files yet.",
     "detached": "HEAD is detached: it points at a commit, not at a branch.",
-    "changed": "Changed",
-    "staged": "Staged",
-    "stashes": "Stashes",
-    "nothing": "Nothing",
-    "remote": "{{name}}, the remote",
-    "remoteEmpty": "The remote has no commits yet.",
-    "cut": {
-      "commits": "Only the newest {{count}} commits are drawn.",
-      "labels": "Only {{count}} branches and tags are shown.",
-      "files": "Only {{count}} files are listed in each place.",
-      "remote": "Only part of the remote is drawn."
+    "cut": "Only {{count}} files are listed.",
+    "place": {
+      "untracked": "untracked",
+      "unstaged": "not staged",
+      "staged": "staged",
+      "committed": "committed",
+      "unpushed": "committed, not on the remote",
+      "pushed": "on the remote",
+      "conflict": "in conflict"
     },
     "change": {
-      "added": "new, added",
       "modified": "modified",
       "deleted": "deleted",
       "renamed": "renamed",
-      "typechange": "type changed",
-      "untracked": "new, not added yet",
-      "conflict": "in conflict"
+      "typechange": "type changed"
     }
   },
   "playground": {

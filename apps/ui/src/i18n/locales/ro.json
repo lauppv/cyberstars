@@ -1552,34 +1552,29 @@
     "foundInTitle": "Unde se folosește"
   },
   "gitRepo": {
-    "title": "Repository",
-    "show": "Arată repository-ul",
-    "hide": "Ascunde repository-ul",
-    "region": "Repository-ul",
+    "title": "Fișiere",
+    "show": "Arată fișierele",
+    "hide": "Ascunde fișierele",
+    "region": "Fișierele din repository",
     "none": "Folderul ăsta nu e într-un repository Git.",
-    "unreadable": "Repository-ul n-a putut fi desenat de data asta.",
-    "noCommits": "Încă nu există niciun commit.",
+    "unreadable": "Repository-ul n-a putut fi citit de data asta.",
+    "noFiles": "Încă nu există niciun fișier.",
     "detached": "HEAD e detașat: arată spre un commit, nu spre un branch.",
-    "changed": "Modificate",
-    "staged": "În staging",
-    "stashes": "Stash-uri",
-    "nothing": "Nimic",
-    "remote": "{{name}}, remote-ul",
-    "remoteEmpty": "Remote-ul nu are încă niciun commit.",
-    "cut": {
-      "commits": "Sunt desenate doar cele mai noi {{count}} de commit-uri.",
-      "labels": "Se văd doar {{count}} de branch-uri și tag-uri.",
-      "files": "Se văd doar {{count}} de fișiere în fiecare loc.",
-      "remote": "E desenată doar o parte din remote."
+    "cut": "Se văd doar {{count}} de fișiere.",
+    "place": {
+      "untracked": "untracked",
+      "unstaged": "unstaged",
+      "staged": "staged",
+      "committed": "în commit",
+      "unpushed": "în commit, nu e pe remote",
+      "pushed": "pe remote",
+      "conflict": "în conflict"
     },
     "change": {
-      "added": "nou, adăugat",
       "modified": "modificat",
       "deleted": "șters",
       "renamed": "redenumit",
-      "typechange": "și-a schimbat tipul",
-      "untracked": "nou, încă neadăugat",
-      "conflict": "în conflict"
+      "typechange": "și-a schimbat tipul"
     }
   },
   "playground": {
