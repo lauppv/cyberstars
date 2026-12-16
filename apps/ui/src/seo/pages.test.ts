@@ -20,13 +20,10 @@ const course = (key: string, title: string, slugs: string[]): Course => ({
 const article: AlmanacArticle = {
   slug: 'ada',
   cat: 'legends',
-  tag: 'LEGENDS',
   title: 'Ada Lovelace',
   excerpt: 'The first programmer',
   fullText: 'One\n\nTwo',
-  author: 'Editorial Team',
   readTime: '3 min',
-  emoji: '',
   year: '1843',
 };
 

@@ -56,6 +56,9 @@ const ProfilePage = lazy(() =>
 const ForumPage = lazy(() => import('./pages/ForumPage').then((m) => ({ default: m.ForumPage })));
 // Switched off, the forum's addresses fall to the not-found page
 const forumOn = !isFeatureOff('forum');
+const AlmanacArticlePage = lazy(() =>
+  import('./pages/AlmanacArticlePage').then((m) => ({ default: m.AlmanacArticlePage })),
+);
 const AlmanacPage = lazy(() =>
   import('./pages/AlmanacPage').then((m) => ({ default: m.AlmanacPage })),
 );
@@ -167,7 +170,7 @@ function App() {
                                     </>
                                   )}
                                   <Route path="/almanac" element={<AlmanacPage />} />
-                                  <Route path="/almanac/:slug" element={<AlmanacPage />} />
+                                  <Route path="/almanac/:slug" element={<AlmanacArticlePage />} />
                                   <Route path="/laniakea" element={<LaniakeaPage />} />
                                   <Route path="/rules" element={<RulesPage />} />
                                   <Route path="/usage" element={<UsagePage />} />

@@ -80,13 +80,10 @@ describe('the static pages', () => {
       article: {
         slug: 'ada',
         cat: '',
-        tag: '',
         title: 'Ada',
         excerpt: '',
         fullText: 'One\n\nTwo',
-        author: '',
         readTime: '',
-        emoji: '',
       },
     });
     expect(html).toContain('<article><h1>Ada</h1><p>One</p><p>Two</p></article>');

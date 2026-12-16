@@ -16,21 +16,14 @@ interface AlmanacPhoto {
 
 export interface AlmanacArticle {
   slug: string;
+  // The topic, whose name is in the locales (almanac.categories)
   cat: string;
-  tag: string;
+  // When the story happens
+  year?: string;
   title: string;
   excerpt: string;
   fullText: string;
-  author: string;
   readTime: string;
-  emoji: string;
-  grad?: string;
-  year?: string;
-  catLabel?: string;
-  authorEm?: string;
-  authorEmoji?: string;
-  date?: string;
-  isHero?: boolean;
   photo?: AlmanacPhoto;
 }
 
@@ -38,7 +31,6 @@ export interface AlmanacArticle {
 export type AlmanacCard = Omit<AlmanacArticle, 'fullText'>;
 
 interface FunFact {
-  em: string;
   text: string;
   src: string;
 }
@@ -49,16 +41,7 @@ interface Quote {
   context?: string;
 }
 
-interface TimelineItem {
-  emoji: string;
-  year: string;
-  title: string;
-  text: string;
-  tag: string;
-}
-
 export interface AlmanacExtras {
   funFacts: FunFact[];
   quotes: Quote[];
-  timeline: TimelineItem[];
 }
