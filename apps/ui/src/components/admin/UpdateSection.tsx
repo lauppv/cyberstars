@@ -31,8 +31,11 @@ const LANGS = [
   { lang: 'ro', title: 'admin.update.titleRo', text: 'admin.update.textRo' },
 ] as const;
 
-const blank = (): UpdateInput => ({
-  day: updateToday(),
+// A new one's day is null until it's picked: today, whenever it gets published
+type NewUpdate = Omit<UpdateInput, 'day'> & { day: string | null };
+
+const blank = (): NewUpdate => ({
+  day: null,
   icon: UPDATE_ICONS[0],
   color: UPDATE_COLORS[0],
   title: { en: '', ro: '' },
@@ -71,7 +74,8 @@ export function UpdateSection() {
     load();
   }, [load]);
 
-  const draft = editing?.draft ?? fresh;
+  const dated = (): UpdateInput => ({ ...fresh, day: fresh.day ?? updateToday() });
+  const draft = editing?.draft ?? dated();
   const ready =
     draft.day !== '' &&
     LANGS.every(({ lang }) => draft.title[lang].trim() && draft.text[lang].trim());
@@ -80,9 +84,8 @@ export function UpdateSection() {
 
   const write = (change: Partial<UpdateInput>) => {
     setDone(null);
-    const next = { ...draft, ...change };
-    if (editing) setEditing({ ...editing, draft: next });
-    else setFresh(next);
+    if (editing) setEditing({ ...editing, draft: { ...editing.draft, ...change } });
+    else setFresh({ ...fresh, ...change });
   };
 
   const save = async () => {
@@ -95,7 +98,7 @@ export function UpdateSection() {
         setEditing(null);
         setDone('saved');
       } else {
-        await adminService.createUpdate(draft);
+        await adminService.createUpdate(dated());
         setFresh(blank());
         setDone('published');
       }

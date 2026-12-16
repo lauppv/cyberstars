@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { AdminUpdateDTO } from '@cyberstars/shared/updates';
 
+let today = '2026-12-16';
 const service = {
   getUpdates: vi.fn(),
   createUpdate: vi.fn(),
@@ -11,7 +12,7 @@ const service = {
 vi.mock('../../services/adminService', () => service);
 vi.mock('../updates/updateDay', async (original) => ({
   ...(await original<typeof import('../updates/updateDay')>()),
-  updateToday: () => '2026-12-16',
+  updateToday: () => today,
 }));
 
 const { UpdateSection } = await import('./UpdateSection');
@@ -39,6 +40,7 @@ function fill() {
 
 beforeEach(() => {
   vi.resetAllMocks();
+  today = '2026-12-16';
   service.getUpdates.mockResolvedValue([]);
   vi.stubGlobal(
     'ResizeObserver',
@@ -95,6 +97,17 @@ describe('UpdateSection', () => {
     expect(screen.getByLabelText('Title in English')).toHaveValue('');
     expect(screen.getByLabelText('Shows from')).toHaveValue('2026-12-16');
     expect(service.getUpdates).toHaveBeenCalledTimes(2);
+  });
+
+  it('publishes with the day it is by then when the page was left open and none was picked', async () => {
+    render(<UpdateSection />);
+    fill();
+    today = '2026-12-19';
+    fireEvent.click(button('Publish'));
+    await screen.findByRole('status');
+    expect(service.createUpdate).toHaveBeenCalledWith(
+      expect.objectContaining({ day: '2026-12-19' }),
+    );
   });
 
   it('keeps what was written when it cannot be saved', async () => {
