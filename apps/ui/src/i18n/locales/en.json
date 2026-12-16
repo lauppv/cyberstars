@@ -342,7 +342,7 @@
       },
       "git": {
         "title": "Git",
-        "text": "Join the team that builds CyberStars and learn Git on its code, with a live picture of what each command does to the history.",
+        "text": "Join the team that builds CyberStars and learn Git on its code, in a real terminal, with the commands a programmer types every day.",
         "picture": "A Git lesson: git merge leaderboard-colors in the terminal, then the commit graph with the merge commit on main and the branch it brought in."
       },
       "projects": {

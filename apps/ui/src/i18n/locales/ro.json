@@ -370,7 +370,7 @@
       },
       "git": {
         "title": "Git",
-        "text": "Intri în echipa care construiește CyberStars și înveți Git pe codul ei, cu un desen care îți arată pe loc ce face fiecare comandă cu istoricul.",
+        "text": "Intri în echipa care construiește CyberStars și înveți Git pe codul ei, într-un terminal adevărat, cu comenzile pe care un programator le scrie în fiecare zi.",
         "picture": "O lecție de Git: git merge leaderboard-colors în terminal, apoi graful commit-urilor, cu commit-ul de merge pe main și branch-ul pe care l-a adus."
       },
       "projects": {
