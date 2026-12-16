@@ -58,7 +58,7 @@ import { TerminalRuns } from '../components/terminal/git/TerminalRuns';
 import { PreviewCourseContext } from '../components/web/previewCell';
 import { EmbeddedOutput } from '../components/embedded/EmbeddedOutput';
 import { RoverPanel } from '../components/embedded/RoverPanel';
-import { runOutputOf } from '../components/embedded/liveRun';
+import { roverRunOf, runOutputOf } from '../components/embedded/liveRun';
 import { useLessonWorld } from '../components/embedded/useLessonWorld';
 import { useLive, useLiveRunner } from '../components/embedded/useLiveRun';
 import { VisualSteps } from '../components/visual/VisualSteps';
@@ -507,10 +507,12 @@ export function LessonPage() {
     // An embedded lesson's run prints many times a second, so it is read when the message goes
     const embedded = (EMBEDDED_COURSE_KEYS as readonly string[]).includes(category);
     return enterTutorLesson({ courseKey: category, lessonSlug: lesson }, () => {
+      const run = embedded ? roverRunOf(liveRunner, tutorWork.current.code) : undefined;
       const work = embedded
         ? {
             ...tutorWork.current,
             runOutput: runOutputOf(liveRunner.getState()).slice(-TUTOR_RUN_OUTPUT_MAX_LENGTH),
+            ...(run && { run }),
           }
         : tutorWork.current;
       const openFile = tutorOpenFile.current;

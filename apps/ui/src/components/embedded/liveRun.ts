@@ -2,6 +2,7 @@ import type { BuildError, BuildResult } from '@cyberstars/shared/embeddedBuild';
 import type { Frame } from '@cyberstars/embedded-sim/live';
 import { sendable, type Scenario } from '@cyberstars/embedded-sim/scenario';
 import { ScopeTrace } from '@cyberstars/embedded-sim/scope';
+import type { TutorEmbeddedRun } from '@cyberstars/shared/tutor';
 
 // An embedded lesson's Run as the page holds it (#753): the sketch built on
 // the server, then played frame by frame in a worker (simulation.worker.ts),
@@ -100,6 +101,11 @@ export class LiveRunner {
   };
 
   getState = (): LiveState => this.state;
+
+  /** The sketch the last Run was asked to play; null before one */
+  get ranCode(): string | null {
+    return this.last?.code ?? null;
+  }
 
   /** The scope's pins' newest edges, up to the state's `scopeCycle` */
   scopeTraces(): ReadonlyMap<number, ScopeTrace> {
@@ -256,4 +262,33 @@ export function runOutputOf(state: LiveState): string {
   }
   if (state.status === 'error') return state.message ?? '';
   return state.serial;
+}
+
+const hundredths = (value: number) => Math.round(value * 100) / 100;
+
+/** What the run did, for the tutor, beside `runOutputOf`; undefined before one. `code` is what the editor holds now */
+export function roverRunOf(runner: LiveRunner, code: string): TutorEmbeddedRun | undefined {
+  const { status, frame } = runner.getState();
+  if (status === 'idle') return undefined;
+  const changed = runner.ranCode !== code;
+  if (!frame) return { status, changed };
+  const { x, z, heading, left, right, crashed, tipped, bumping } = frame.rover;
+  return {
+    status,
+    changed,
+    at: {
+      seconds: hundredths(frame.seconds),
+      rover: {
+        x: hundredths(x),
+        z: hundredths(z),
+        heading: Math.round(heading),
+        left: hundredths(left),
+        right: hundredths(right),
+        crashed,
+        tipped,
+        bumping,
+      },
+      ...(frame.battery && { battery: frame.battery.charge }),
+    },
+  };
 }
