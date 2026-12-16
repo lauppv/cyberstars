@@ -1154,6 +1154,18 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'nervous-light': 'Lumina nervoasă',
     'battery-level': 'Cât a mai rămas',
     'recap-weather': 'Recapitulare: stația meteo',
+    millis: 'Ceasul cipului',
+    'blink-without-delay': 'Blink fără așteptare',
+    'two-jobs': 'Două treburi, două ceasuri',
+    'slow-clock': 'Ceasul care rămâne în urmă',
+    'button-and-blink': 'Nu rata nicio apăsare',
+    'deaf-rover': 'Roverul surd',
+    'drive-and-look': 'Condu și privește',
+    states: 'Câte un lucru pe rând',
+    'timed-states': 'Stări care se termină',
+    'falling-through': 'Sare un pas',
+    'give-up': 'Nu aștepta la nesfârșit',
+    'recap-patrol': 'Recapitulare: patrula',
   },
 };
 
@@ -1201,5 +1213,6 @@ export const partTitlesRo: Record<string, Record<string, string>> = {
     wheels: 'Roți',
     'seeing-rocks': 'Vede stâncile',
     'light-heat-battery': 'Lumină, căldură, baterie',
+    'two-things-at-once': 'Două lucruri deodată',
   },
 };
