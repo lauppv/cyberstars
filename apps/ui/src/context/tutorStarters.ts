@@ -24,6 +24,7 @@ const GENERAL_STARTERS = [
   'list',
   'linux',
   'git',
+  'motor',
   'stuck',
   'debug',
   'better',
@@ -42,6 +43,7 @@ const LEVEL_STARTERS: Record<PlacementLevel, string[]> = {
     'list',
     'linux',
     'git',
+    'motor',
     'stuck',
   ],
   intermediate: [
@@ -53,6 +55,7 @@ const LEVEL_STARTERS: Record<PlacementLevel, string[]> = {
     'list',
     'linux',
     'git',
+    'motor',
     'stuck',
     'debug',
     'better',
@@ -66,6 +69,7 @@ const LEVEL_STARTERS: Record<PlacementLevel, string[]> = {
     'complexity',
     'threads',
     'git',
+    'motor',
   ],
 };
 // The questions that belong to one thing to learn: offered first to a student
@@ -77,6 +81,7 @@ const STARTER_INTEREST: Record<string, Interest> = {
   threads: 'c',
   linux: 'linux',
   git: 'git',
+  motor: 'embedded',
   challenge: 'algorithms',
 };
 const PAGE_STARTERS: [path: string, starter: string][] = [
