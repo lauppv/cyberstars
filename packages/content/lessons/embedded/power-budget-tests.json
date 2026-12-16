@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "name": "One night",
+      "visible": true,
+      "scenario": {
+        "seconds": 20,
+        "devices": ["led"],
+        "power": {
+          "capacity": 0.2015
+        }
+      },
+      "checks": [
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 1,
+          "label": "The lamp flashes once a second"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 1,
+          "high": 0.24,
+          "within": 0.092,
+          "label": "Each flash is at least 150 ms long"
+        },
+        {
+          "kind": "battery",
+          "min": 0.5,
+          "label": "Half of the battery is left for the morning"
+        }
+      ]
+    }
+  ]
+}
