@@ -1,5 +1,9 @@
 import { configDefaults, defineConfig } from 'vitest/config';
 
+// Vitest's own 5 s is for an idle machine: under coverage on a busy CI runner a
+// correct test can pass it. A test that hangs still fails
+const TEST_TIMEOUT = 30_000;
+
 export default defineConfig({
   test: {
     // The API brings its own settings; coverage can only be set here, once for every project
@@ -11,13 +15,28 @@ export default defineConfig({
           include: ['apps/ui/**/*.test.{ts,tsx}', 'packages/**/*.test.ts'],
           exclude: [...configDefaults.exclude, 'packages/embedded-sim/**'],
           setupFiles: ['./test/setup.ts'],
+          testTimeout: TEST_TIMEOUT,
         },
       },
       'apps/api',
       'apps/api/vitest.simulator.config.ts',
-      { test: { name: 'framework', environment: 'node', include: ['framework/**/*.test.ts'] } },
+      {
+        test: {
+          name: 'framework',
+          environment: 'node',
+          include: ['framework/**/*.test.ts'],
+          testTimeout: TEST_TIMEOUT,
+        },
+      },
       // The repo's own files, such as the Dockerfile
-      { test: { name: 'repo', environment: 'node', include: ['test/**/*.test.ts'] } },
+      {
+        test: {
+          name: 'repo',
+          environment: 'node',
+          include: ['test/**/*.test.ts'],
+          testTimeout: TEST_TIMEOUT,
+        },
+      },
       // Node and no DOM, as the judge's runner has it: the package must not need a browser.
       // This project and the API's `api-simulator` run the emulator, which v8 coverage slows
       // about 15 times, so `test:coverage` leaves every `*-simulator` project out and

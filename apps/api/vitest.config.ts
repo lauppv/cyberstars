@@ -7,6 +7,8 @@ export default defineConfig({
     include: ['src/**/*.test.ts', 'scripts/**/*.test.ts'],
     // Runs in vitest.simulator.config.ts
     exclude: [...configDefaults.exclude, 'src/services/embedded-tests.test.ts'],
+    // The same as the other projects' in the root vitest.config.ts
+    testTimeout: 30_000,
     // What the config needs at import, since CI has no .env
     env: {
       DB_USER: 'test',
