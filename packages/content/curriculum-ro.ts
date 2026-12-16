@@ -1112,6 +1112,16 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'number-sizes': 'Cip mic, numere mici',
     morse: 'Lung și scurt',
     'recap-signs-of-life': 'Recapitulare: am aterizat',
+    'read-a-button': 'Apasă pentru lumină',
+    'ghost-presses': 'Apăsări fantomă',
+    'one-press': 'O apăsare, un mesaj',
+    'light-switch': 'Întrerupătorul',
+    bounce: 'Butonul care tremură',
+    'double-count': 'Numărat de două ori',
+    'long-press': 'Scurt sau lung',
+    bumper: 'Bara de protecție',
+    'status-byte': 'Opt răspunsuri într-un byte',
+    'recap-buttons': 'Recapitulare: pornire și oprire',
   },
 };
 
@@ -1155,5 +1165,6 @@ export const partTitlesRo: Record<string, Record<string, string>> = {
   },
   embedded: {
     'signs-of-life': 'Semne de viață',
+    buttons: 'Butoane și întrerupătoare',
   },
 };
