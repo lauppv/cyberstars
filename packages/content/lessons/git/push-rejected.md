@@ -40,134 +40,24 @@ git push
 In the playground, `git pull` answers `Merge made by the 'ort' strategy.`, and the
 second `git push` goes through.
 
-```guess
-{
-  "command": "git pull",
-  "answer": 2,
-  "why": "Your main and the server's each got a commit, so the pull makes a merge commit with both as parents. Nothing is pushed yet.",
-  "choices": [
-    {
-      "commits": [
-        {
-          "id": "c3",
-          "parents": [
-            "c2"
-          ],
-          "subject": "Update the README"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add the about page"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a footer"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Make the title bigger"
-        }
-      ],
-      "branches": {
-        "main": "c3"
-      },
-      "head": "main",
-      "remotes": {
-        "origin/main": "c3"
-      }
-    },
-    {
-      "commits": [
-        {
-          "id": "c3",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Update the README"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add the about page"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a footer"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Make the title bigger"
-        }
-      ],
-      "branches": {
-        "main": "c2"
-      },
-      "head": "main",
-      "remotes": {
-        "origin/main": "c3"
-      }
-    },
-    {
-      "commits": [
-        {
-          "id": "c4",
-          "parents": [
-            "c2",
-            "c3"
-          ],
-          "subject": "Merge branch 'main' of the server"
-        },
-        {
-          "id": "c3",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Update the README"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add the about page"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a footer"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Make the title bigger"
-        }
-      ],
-      "branches": {
-        "main": "c4"
-      },
-      "head": "main",
-      "remotes": {
-        "origin/main": "c3"
-      }
-    }
-  ]
-}
+Between the two, look at the history:
+
+```bash
+git log --oneline --graph --all --decorate -4
 ```
+
+```text
+*   e4dd7d6 (HEAD -> main) Merge branch 'main' of /home/student/server/practice
+|\
+| * 8b6cc2b (origin/main, origin/HEAD) Say who to ask for help
+* | 61728fc Add the contact page
+|/
+* 017afad Add a lesson about loops
+```
+
+Your commit and Lukas's start from the same place, and the merge commit on top joins
+them. `origin/main` is still on Lukas's commit, because the pull sends nothing. The
+second push moves it up to the merge commit.
 
 Git writes the merge commit's message itself: "Merge branch 'main' of ...". It is fine
 to keep it.

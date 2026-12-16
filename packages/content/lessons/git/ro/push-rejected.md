@@ -40,134 +40,24 @@ git push
 În locul de joacă, `git pull` răspunde `Merge made by the 'ort' strategy.`, iar al doilea
 `git push` trece.
 
-```guess
-{
-  "command": "git pull",
-  "answer": 2,
-  "why": "main-ul tău și cel de pe server au primit fiecare câte un commit, așa că pull-ul face un commit de merge cu amândouă ca părinți. Încă nu s-a trimis nimic cu push.",
-  "choices": [
-    {
-      "commits": [
-        {
-          "id": "c3",
-          "parents": [
-            "c2"
-          ],
-          "subject": "Update the README"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add the about page"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a footer"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Make the title bigger"
-        }
-      ],
-      "branches": {
-        "main": "c3"
-      },
-      "head": "main",
-      "remotes": {
-        "origin/main": "c3"
-      }
-    },
-    {
-      "commits": [
-        {
-          "id": "c3",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Update the README"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add the about page"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a footer"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Make the title bigger"
-        }
-      ],
-      "branches": {
-        "main": "c2"
-      },
-      "head": "main",
-      "remotes": {
-        "origin/main": "c3"
-      }
-    },
-    {
-      "commits": [
-        {
-          "id": "c4",
-          "parents": [
-            "c2",
-            "c3"
-          ],
-          "subject": "Merge branch 'main' of the server"
-        },
-        {
-          "id": "c3",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Update the README"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add the about page"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a footer"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Make the title bigger"
-        }
-      ],
-      "branches": {
-        "main": "c4"
-      },
-      "head": "main",
-      "remotes": {
-        "origin/main": "c3"
-      }
-    }
-  ]
-}
+Între cele două, uită-te la istoric:
+
+```bash
+git log --oneline --graph --all --decorate -4
 ```
+
+```text
+*   e4dd7d6 (HEAD -> main) Merge branch 'main' of /home/student/server/practice
+|\
+| * 8b6cc2b (origin/main, origin/HEAD) Say who to ask for help
+* | 61728fc Add the contact page
+|/
+* 017afad Add a lesson about loops
+```
+
+Commit-ul tău și al lui Lukas pornesc din același loc, iar commit-ul de merge de
+deasupra le unește. `origin/main` e tot pe commit-ul lui Lukas, pentru că pull-ul nu
+trimite nimic. Al doilea push îl mută pe commit-ul de merge.
 
 Git scrie singur mesajul commit-ului de merge: "Merge branch 'main' of ...". E în regulă
 să-l păstrezi.

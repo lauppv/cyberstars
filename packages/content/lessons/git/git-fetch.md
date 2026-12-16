@@ -25,111 +25,17 @@ From /home/student/server/practice
 Only the photos move: `origin/main` now shows where the server's `main` is. Your own
 `main`, your files, your staging area: all stay as they were.
 
-```guess
-{
-  "command": "git fetch",
-  "answer": 0,
-  "why": "Fetch only downloads. origin/main moves up to the new commits, and your own main stays where it was.",
-  "choices": [
-    {
-      "commits": [
-        {
-          "id": "c3",
-          "parents": [
-            "c2"
-          ],
-          "subject": "Add the variables lesson"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add margaret to the leaderboard"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a footer"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Make the title bigger"
-        }
-      ],
-      "branches": {
-        "main": "c1"
-      },
-      "head": "main",
-      "remotes": {
-        "origin/main": "c3"
-      }
-    },
-    {
-      "commits": [
-        {
-          "id": "c3",
-          "parents": [
-            "c2"
-          ],
-          "subject": "Add the variables lesson"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add margaret to the leaderboard"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a footer"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Make the title bigger"
-        }
-      ],
-      "branches": {
-        "main": "c3"
-      },
-      "head": "main",
-      "remotes": {
-        "origin/main": "c3"
-      }
-    },
-    {
-      "commits": [
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a footer"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Make the title bigger"
-        }
-      ],
-      "branches": {
-        "main": "c1"
-      },
-      "head": "main",
-      "remotes": {
-        "origin/main": "c1"
-      }
-    }
-  ]
-}
+The history shows it too. `origin/main` moved up, and your `main` is two commits below:
+
+```bash
+git log --oneline --graph --all --decorate -4
+```
+
+```text
+* b142eef (origin/main, origin/HEAD) Fix the heading colour
+* 5e6f661 Add a lesson about lists
+* 017afad (HEAD -> main) Add a lesson about loops
+* d118989 Say hello on the home page
 ```
 
 Now you can look at the new commits before you take them:
