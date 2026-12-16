@@ -2,282 +2,182 @@
   "funFacts": [
     {
       "em": "🎮",
-      "text": "Primul joc video, \"Tennis for Two\" (1958), rula pe un osciloscop analogic la un târg de știință. Creatorul l-a făcut pentru că ziua porților deschise era plictisitoare.",
-      "src": "Brookhaven Lab, 1958"
+      "text": "Unul dintre primele jocuri video a fost „Tennis for Two” (1958). Mergea pe ecranul unui aparat de laborator, pentru vizitatorii de la ziua porților deschise.",
+      "src": "Brookhaven National Laboratory, 1958"
     },
     {
       "em": "📼",
-      "text": "Dischetele erau numite \"floppy\" (flexibile) pentru că primele dischete de 8 inci se îndoiau în mână. Dischetele de 3,5\" pe care ni le amintim erau de fapt rigide.",
-      "src": "IBM, 1971"
+      "text": "Dischetele se numesc „floppy”, adică moi, pentru că discul magnetic din ele era subțire și se îndoia ușor. Da, și la cele tari, de 3,5 inchi.",
+      "src": "Wikipedia, Floppy disk"
     },
     {
       "em": "🐍",
-      "text": "Python este numit după Monty Python's Flying Circus, nu după șarpe. Guido van Rossum citea scenariile când a ales numele în 1991.",
+      "text": "Python nu e numit după șarpe. Guido van Rossum citea scenarii din emisiunea de comedie „Monty Python's Flying Circus” când avea nevoie de un nume.",
       "src": "python.org"
     },
     {
       "em": "⌨️",
-      "text": "Aranjamentul QWERTY a fost conceput în 1873 pentru a încetini dactilografii: tastele se blocau la mașinile de scris mecanice. L-am păstrat de atunci.",
-      "src": "Christopher Sholes"
+      "text": "Se spune că tastatura QWERTY a fost făcută ca să ne încetinească. Doi cercetători japonezi nu sunt de acord: cred că au modelat-o telegrafiștii, iar ei trebuiau să fie rapizi.",
+      "src": "Smithsonian Magazine, 2013"
     },
     {
       "em": "☕",
-      "text": "Java era cât pe ce să se numească \"Oak\", până când avocații au găsit un alt produs cu acel nume. Echipa a ales Java la o cafea. Literalmente.",
-      "src": "Sun Microsystems, 1995"
+      "text": "Java s-a numit întâi Oak, adică stejar, după un copac din fața biroului lui James Gosling. Numele pe care îl știm vine de la un fel de cafea.",
+      "src": "Wikipedia, Java"
     },
     {
       "em": "🦠",
-      "text": "Primul virus de calculator, \"Creeper\" (1971), doar afișa: \"I'm the creeper, catch me if you can!\". Primul antivirus, \"Reaper\", a fost creat pentru a-l vâna.",
-      "src": "ARPANET"
+      "text": "În 1971, un program numit Creeper trecea de pe un computer pe altul și scria: „I'm the creeper: catch me if you can”, adică „prinde-mă dacă poți”. Alt program, Reaper, a fost făcut ca să-l șteargă.",
+      "src": "ARPANET, 1971"
     },
     {
       "em": "🖱️",
-      "text": "Primul mouse de calculator a fost făcut din lemn (1964). Prototipul lui Doug Engelbart avea două roți perpendiculare și un singur buton.",
-      "src": "SRI International"
-    },
-    {
-      "em": "💾",
-      "text": "Pictograma de salvare (o dischetă) este acum mai veche decât majoritatea oamenilor care o folosesc. Copiii de azi nu au atins niciodată una.",
-      "src": "Adevăr universal"
-    },
-    {
-      "em": "🔑",
-      "text": "Parola 'password' este încă folosită de milioane de oameni în fiecare an. Durează mai puțin de 1 secundă să fie spartă.",
-      "src": "NordPass, 2024"
+      "text": "Primul mouse a fost o cutiuță de lemn cu două roți de metal. L-au construit Bill English și Doug Engelbart în 1964.",
+      "src": "Wikipedia, Computer mouse"
     },
     {
       "em": "🌍",
-      "text": "Peste 5,5 miliarde de oameni folosesc internetul astăzi, mai mulți decât cei care au acces la toalete curate.",
-      "src": "ITU / WHO"
-    },
-    {
-      "em": "📧",
-      "text": "Un angajat de birou obișnuit primește 121 de e-mailuri pe zi. Aproximativ 49% din tot traficul de e-mail este spam.",
-      "src": "Radicati Group"
+      "text": "În 2024, 5,5 miliarde de oameni foloseau internetul. Alte 2,6 miliarde, cam unul din trei, nu îl foloseau.",
+      "src": "ITU, 2024"
     },
     {
       "em": "🧮",
-      "text": "Cuvântul 'computer' însemna inițial o persoană care face calcule. A fost o denumire de meserie până în anii 1950.",
-      "src": "Oxford English Dictionary"
-    },
-    {
-      "em": "🏎️",
-      "text": "Un automobil modern are mai multe linii de cod (~100 de milioane) decât un Boeing 787 Dreamliner, Facebook și Marele Accelerator de Hadroni la un loc.",
-      "src": "IEEE Spectrum"
-    },
-    {
-      "em": "🐛",
-      "text": "Software-ul obișnuit are între 15 și 50 de erori la fiecare 1.000 de linii de cod. Naveta spațială a NASA avea doar 0,1 erori la 1.000 de linii.",
-      "src": "NASA / IEEE"
-    },
-    {
-      "em": "📡",
-      "text": "Toate datele din Wikipedia (doar text) ocupă aproximativ 22 GB și încap pe un stick USB ieftin.",
-      "src": "Wikipedia dumps"
+      "text": "Peste 300 de ani, un „computer” a fost un om. Era cineva a cărui meserie era să calculeze.",
+      "src": "Scris prima dată în 1613"
     },
     {
       "em": "🎵",
-      "text": "Primul MP3 codificat vreodată a fost 'Tom's Diner' de Suzanne Vega (1993). Inginerii l-au ales datorită vocii ei clare, neacompaniate.",
-      "src": "Fraunhofer Institute"
-    },
-    {
-      "em": "🔋",
-      "text": "Mineritul de Bitcoin folosește anual mai multă electricitate decât întreaga țară Argentina.",
-      "src": "Cambridge University"
-    },
-    {
-      "em": "💻",
-      "text": "Calculatorul de ghidare de pe Apollo 11 avea 74 KB de memorie. Telefonul tău are de aproximativ 80 de milioane de ori mai mult.",
-      "src": "NASA"
-    },
-    {
-      "em": "🐱",
-      "text": "Primul videoclip încărcat vreodată pe YouTube a fost 'Me at the zoo' (2005). Are 18 secunde și prezintă elefanți.",
-      "src": "YouTube"
-    },
-    {
-      "em": "📱",
-      "text": "O persoană obișnuită își atinge telefonul de 2.617 ori pe zi. Utilizatorii intensivi depășesc 5.400 de atingeri.",
-      "src": "Dscout Research"
-    },
-    {
-      "em": "🗂️",
-      "text": "Google procesează peste 8,5 miliarde de căutări pe zi, adică aproximativ 99.000 pe secundă.",
-      "src": "Internet Live Stats"
-    },
-    {
-      "em": "🧊",
-      "text": "Arctic Code Vault al GitHub stochează cod open-source pe role de film într-o mină de cărbune dezafectată din Svalbard, Norvegia. Este conceput să dureze 1.000 de ani.",
-      "src": "GitHub, 2020"
-    },
-    {
-      "em": "🎲",
-      "text": "Lumea din Minecraft are de 8 ori suprafața Pământului. Generarea procedurală folosește un singur număr seed pentru a crea totul.",
-      "src": "Mojang"
-    },
-    {
-      "em": "🖥️",
-      "text": "Primul hard disk de 1 GB (1980) cântărea 250 de kilograme, avea dimensiunea unui frigider și costa 40.000 de dolari.",
-      "src": "IBM"
+      "text": "MP3-ul a fost testat cu melodia „Tom's Diner” a Suzannei Vega. La început vocea ei suna groaznic, așa că inginerii au lucrat până a ieșit bine.",
+      "src": "Karlheinz Brandenburg"
     },
     {
       "em": "🌙",
-      "text": "Este nevoie de mai multă putere de calcul pentru a rula o singură dată un model AI modern decât a fost nevoie pentru a trimite oameni pe Lună.",
-      "src": "Estimări OpenAI"
+      "text": "Computerul care a ajutat Apollo 11 să aterizeze avea cam 4 KB de memorie pentru lucru. Programele lui, cam 72 KB, erau făcute din fire trecute prin inele mici de metal.",
+      "src": "Apollo Guidance Computer"
+    },
+    {
+      "em": "🐘",
+      "text": "Primul video de pe YouTube are 19 secunde. Unul dintre fondatori stă în fața a doi elefanți și spune că au trompe lungi.",
+      "src": "„Me at the zoo”, 2005"
+    },
+    {
+      "em": "🧊",
+      "text": "În 2020, GitHub a pus o copie a codului public într-o mină veche din Svalbard, în nordul îndepărtat al Norvegiei.",
+      "src": "GitHub, 2020"
+    },
+    {
+      "em": "⛏️",
+      "text": "O lume din Minecraft se termină la 30 de milioane de blocuri de mijloc, în fiecare direcție. Dacă un bloc are un metru, înseamnă cam de șapte ori suprafața Pământului.",
+      "src": "Minecraft"
     },
     {
       "em": "📦",
-      "text": "npm (Node Package Manager) are peste 2 milioane de pachete. Un proiect JavaScript obișnuit instalează peste 1.000 de dependențe.",
-      "src": "npm registry"
+      "text": "Registrul npm are peste 3 milioane de pachete. În 2016, cineva a scos unul minuscul, numit left-pad, iar proiecte mari din toată lumea s-au oprit.",
+      "src": "npm, 2016"
     },
     {
       "em": "🔐",
-      "text": "Cea mai costisitoare breșă de securitate cibernetică din istorie a fost Yahoo (2013): 3 miliarde de conturi compromise. A redus prețul de vânzare al companiei cu 350 de milioane de dolari.",
-      "src": "Verizon/Yahoo"
+      "text": "În 2013, cineva a intrat în Yahoo. Au fost afectate toate cele 3 miliarde de conturi, dar lumea a aflat numărul întreg abia în 2017.",
+      "src": "Yahoo, 2017"
     },
     {
       "em": "🐧",
-      "text": "Linux rulează pe 100% dintre primele 500 de supercalculatoare ale lumii. Nu 99%. Pe toate.",
-      "src": "TOP500.org"
-    },
-    {
-      "em": "⏱️",
-      "text": "Amazon a calculat că fiecare 100 ms de latență îi costă 1% din vânzări. Google a constatat că o jumătate de secundă în plus la încărcarea paginii de căutare scade traficul cu 20%.",
-      "src": "Amazon / Google"
-    },
-    {
-      "em": "🎬",
-      "text": "Întreaga trilogie Stăpânul Inelelor a necesitat 12 TB de spațiu de stocare pentru randare. Un singur cadru dura până la 48 de ore pentru a fi randat.",
-      "src": "Weta Digital"
-    },
-    {
-      "em": "🔤",
-      "text": "Există peste 700 de limbaje de programare în uz activ. Majoritatea programatorilor învață doar 3-5 în întreaga lor carieră.",
-      "src": "TIOBE / StackOverflow"
-    },
-    {
-      "em": "🌐",
-      "text": "Primul site web (info.cern.ch) este încă online. Explică ce este World Wide Web-ul.",
-      "src": "CERN, 1991"
+      "text": "Din noiembrie 2017, toate cele 500 cele mai rapide computere din lume merg cu Linux.",
+      "src": "TOP500"
     },
     {
       "em": "🧬",
-      "text": "1 gram de ADN poate stoca teoretic 215 petabytes (215 milioane de gigabytes) de date.",
-      "src": "Harvard / Nature"
+      "text": "În 2017, niște cercetători au păstrat date în ADN atât de înghesuit, încât într-un gram ar încăpea 215 milioane de gigabytes.",
+      "src": "Columbia University, 2017"
     },
     {
       "em": "🚀",
-      "text": "Racheta Falcon 9 de la SpaceX rulează Linux. Software-ul de zbor este scris în C++.",
-      "src": "SpaceX"
+      "text": "Computerele din racheta Falcon 9 de la SpaceX merg cu Linux. Programul lor e scris în C++.",
+      "src": "Wikipedia, Falcon 9"
     },
     {
-      "em": "🎯",
-      "text": "Stack Overflow are peste 24 de milioane de întrebări cu răspuns. Cea mai vizualizată întrebare este despre cum se anulează un commit Git.",
-      "src": "StackOverflow"
+      "em": "🙋",
+      "text": "Pe Stack Overflow, oamenii au pus peste 24 de milioane de întrebări și au scris cam 36 de milioane de răspunsuri. Nu ești singurul care se blochează.",
+      "src": "Stack Overflow, 2025"
     },
     {
       "em": "🔊",
-      "text": "Siri a fost dezvoltat inițial ca un proiect AI finanțat de DARPA. Apple l-a achiziționat pentru 200 de milioane de dolari în 2010.",
-      "src": "Apple / DARPA"
+      "text": "Siri a crescut dintr-un proiect de cercetare plătit de DARPA, agenția de cercetare a armatei americane.",
+      "src": "SRI și DARPA"
     },
     {
-      "em": "📊",
-      "text": "90% din datele lumii au fost create în ultimii doi ani. Generăm 2,5 trilioane de miliarde de bytes zilnic.",
-      "src": "IBM / DOMO"
-    },
-    {
-      "em": "🏠",
-      "text": "Prima cameră web a fost îndreptată spre un ibric de cafea la Universitatea Cambridge (1991). Cercetătorii o foloseau pentru a verifica dacă ibricul era gol înainte de a coborî scările.",
-      "src": "Cambridge"
+      "em": "☕",
+      "text": "Prima cameră web din lume se uita la o cafetieră. În 1991, cei de la Universitatea Cambridge voiau să știe dacă e goală înainte să meargă până acolo.",
+      "src": "Universitatea Cambridge, 1991"
     },
     {
       "em": "🕹️",
-      "text": "Game Boy-ul (1989) avea mai puțină putere de calcul decât o sonerie inteligentă modernă. S-au vândut 118 milioane de unități.",
+      "text": "Game Boy a apărut în 1989. Împreună cu Game Boy Color, Nintendo a vândut peste 118 milioane.",
       "src": "Nintendo"
     },
     {
-      "em": "🔗",
-      "text": "Cablurile submarine ale internetului însumează peste 1,3 milioane de km, suficient pentru a înconjura Pământul de 33 de ori. 97% din datele intercontinentale circulă prin ele.",
-      "src": "TeleGeography"
-    },
-    {
-      "em": "💡",
-      "text": "Laboratorul lui Thomas Edison a realizat prima înregistrare audio (1877) și totodată primul film (1891). Ambele tehnologii au fost proiecte secundare.",
-      "src": "Edison Labs"
+      "em": "🌊",
+      "text": "Mesajele tale spre alte continente nu zboară prin spațiu. Cam 99 la sută din datele dintre țări trec prin cabluri de pe fundul mării.",
+      "src": "ITU"
     },
     {
       "em": "🤖",
-      "text": "Cuvântul 'robot' provine din cuvântul ceh 'robota', care înseamnă muncă forțată. A fost inventat într-o piesă de teatru din 1920 de Karel Čapek.",
+      "text": "Cuvântul „robot” vine dintr-o piesă de teatru cehă din 1920. Autorul, Karel Čapek, a spus că ideea a fost a fratelui său, Josef. „Robota” înseamnă muncă grea, forțată.",
       "src": "R.U.R., 1920"
     },
     {
       "em": "🎨",
-      "text": "Codul de culoare hex pentru albastrul Facebook (#4267B2) a fost ales pentru că Mark Zuckerberg suferă de daltonism roșu-verde. Albastrul este culoarea pe care o vede cel mai bine.",
-      "src": "The New Yorker"
+      "text": "Facebook e albastru pentru că Mark Zuckerberg nu deosebește bine roșul de verde. „Albastrul e cea mai bogată culoare pentru mine”, a spus el.",
+      "src": "The New Yorker, 2010"
     },
     {
-      "em": "📝",
-      "text": "Codul sursă original al World Wide Web a fost scris pe un calculator NeXT. Steve Jobs a fondat NeXT după ce a fost concediat de la Apple.",
-      "src": "CERN / NeXT"
+      "em": "🖥️",
+      "text": "Primul browser și primul server web au fost scrise pe un computer NeXT, de la firma pornită de Steve Jobs după ce a plecat de la Apple.",
+      "src": "CERN"
     },
     {
-      "em": "🌊",
-      "text": "Întregul internet cântărește aproximativ 50 de grame, greutatea combinată a tuturor electronilor în mișcare care transportă date în orice moment dat.",
-      "src": "Discover Magazine"
+      "em": "🥚",
+      "text": "Atari nu voia să spună cine îi face jocurile. Așa că Warren Robinett și-a ascuns numele într-o cameră secretă din jocul Adventure. Jucătorii au găsit-o după ce el plecase.",
+      "src": "Adventure, 1980"
     },
     {
-      "em": "⚡",
-      "text": "O singură căutare Google folosește aproximativ 0,3 Wh de energie, suficient pentru a aprinde un bec de 60 W timp de 18 secunde.",
-      "src": "Google"
-    },
-    {
-      "em": "🎮",
-      "text": "Tradiția Easter egg-urilor a început în 1980, când un dezvoltator Atari și-a ascuns numele în Adventure, deoarece compania refuza să-i crediteze pe programatori.",
-      "src": "Warren Robinett"
-    },
-    {
-      "em": "🐘",
-      "text": "PHP însemna inițial 'Personal Home Page'. Creatorul său, Rasmus Lerdorf, a spus că nu a intenționat niciodată să devină un limbaj de programare real.",
+      "em": "🏠",
+      "text": "PHP însemna la început „Personal Home Page”, pagina personală. Creatorul lui, Rasmus Lerdorf, a spus că nu a avut niciodată de gând să scrie un limbaj de programare.",
       "src": "Rasmus Lerdorf"
     },
     {
-      "em": "🧪",
-      "text": "Primul nume de domeniu înregistrat vreodată a fost symbolics.com, pe 15 martie 1985. Este încă activ, ca muzeu istoric.",
-      "src": "IANA"
-    },
-    {
-      "em": "📺",
-      "text": "Motorul de recomandare al Netflix economisește companiei 1 miliard de dolari pe an prin reducerea abandonului clienților.",
-      "src": "Netflix Tech Blog"
+      "em": "🔗",
+      "text": "Prima adresă .com din lume a fost symbolics.com. A înregistrat-o o firmă de computere, pe 15 martie 1985.",
+      "src": "Symbolics, 1985"
     },
     {
       "em": "🦟",
-      "text": "Pe 9 septembrie 1947, Harvard Mark II s-a defectat. Inginerii au găsit o molie blocată în releul #70 și au lipit-o în jurnal: \"First actual case of bug being found.\" Molia se află încă la Smithsonian.",
-      "src": "Harvard Mark II logbook, 1947"
+      "text": "În 1947, o molie a intrat într-un computer de la Harvard și l-a oprit. Echipa a lipit-o în caiet și a scris: „Primul caz real în care s-a găsit un bug”, adică o gânganie.",
+      "src": "Harvard Mark II, 1947"
     },
     {
       "em": "✉️",
-      "text": "Ray Tomlinson a ales simbolul @ pentru e-mail în 1971 pur și simplu pentru că era deja pe tastatură și aproape nimeni nu îl folosea. O alegere arbitrară, acum se află în fiecare adresă de e-mail de pe Pământ.",
-      "src": "Ray Tomlinson, ARPANET 1971"
+      "text": "Ray Tomlinson a ales semnul @ pentru e-mail în 1971. Înainte nu-l folosea multă lume. Acum e în fiecare adresă de e-mail.",
+      "src": "Ray Tomlinson, 1971"
     },
     {
       "em": "0️⃣",
-      "text": "Tablourile încep la indexul 0 din cauza matematicii memoriei: address = start + index × element_size. Cu indexarea de la 0, primul element nu are nevoie de niciun offset: în anii 1950, asta economisea o scădere la fiecare accesare a unui tablou.",
-      "src": "Convenția din BCPL și C"
+      "text": "De ce încep listele din cod de la 0? Numărul spune cât mergi de la început. Primul lucru e chiar acolo, deci faci 0 pași.",
+      "src": "Martin Richards, BCPL"
     },
     {
       "em": "📧",
-      "text": "În 2002, un administrator de sistem a primit un raport de eroare: \"nu putem trimite e-mail mai departe de 500 de mile.\" Era real: un timeout de mail prost configurat de ~3 ms permitea mesajelor să ajungă doar la servere aflate în raza distanței pe care o parcurge lumina în acel timp.",
-      "src": "Trey Harris, The 500-Mile Email, 2002"
+      "text": "O universitate nu putea trimite e-mailuri la mai mult de 500 de mile, cam 800 de kilometri. Chiar era așa! Serverul aștepta un răspuns doar vreo 3 milisecunde, iar în timpul ăsta lumina nu ajunge mai departe.",
+      "src": "Trey Harris, The 500-Mile Email"
     },
     {
       "em": "📡",
-      "text": "Primul mesaj trimis prin ARPANET, strămoșul internetului, a fost \"LO\" (1969). Echipa de la UCLA voia să scrie \"LOGIN\", dar sistemul s-a blocat după două litere.",
-      "src": "Leonard Kleinrock, UCLA, 1969"
+      "text": "Primul mesaj dintre două computere din ARPANET a fost „LO” (1969). Voiau să scrie „LOGIN”, dar după două litere sistemul a căzut.",
+      "src": "UCLA, 1969"
     },
     {
       "em": "🔢",
-      "text": "Cuvântul \"bit\", de la \"binary digit\" (cifră binară), a apărut prima dată tipărit în 1948, în articolul lui Claude Shannon despre informație. Shannon a scris că i l-a sugerat colegul lui, John Tukey.",
+      "text": "Cuvântul „bit” vine de la „binary digit”, cifră binară. Claude Shannon l-a folosit în 1948 și a spus că ideea a fost a colegului său, John Tukey.",
       "src": "Claude Shannon, 1948"
     }
   ],
@@ -285,306 +185,102 @@
     {
       "text": "Vorba e ieftină. Arată-mi codul.",
       "author": "Linus Torvalds",
-      "context": "2000, Linux Kernel Mailing List"
+      "context": "Lista de discuții a kernelului Linux, 2000"
     },
     {
-      "text": "Orice prost poate scrie cod pe care un calculator îl înțelege. Programatorii buni scriu cod pe care îl înțeleg oamenii.",
+      "text": "Orice prost poate scrie cod pe care îl înțelege un computer. Programatorii buni scriu cod pe care îl înțeleg oamenii.",
       "author": "Martin Fowler",
       "context": "Refactoring, 1999"
     },
     {
-      "text": "Mai întâi, rezolvă problema. Apoi, scrie codul.",
-      "author": "John Johnson",
-      "context": ""
-    },
-    {
-      "text": "Cel mai bun mod de a prezice viitorul este să-l inventezi.",
+      "text": "Cel mai bun mod de a prezice viitorul e să-l inventezi.",
       "author": "Alan Kay",
-      "context": "1971, Xerox PARC"
+      "context": "Xerox PARC, 1971"
     },
     {
-      "text": "Simplitatea este sufletul eficienței.",
-      "author": "Austin Freeman",
-      "context": ""
+      "text": "Programele trebuie scrise ca să le citească oamenii și doar în al doilea rând ca să le execute mașinile.",
+      "author": "Harold Abelson și Gerald Sussman",
+      "context": "Structure and Interpretation of Computer Programs"
     },
     {
-      "text": "Programele trebuie scrise pentru ca oamenii să le citească și doar în mod accidental pentru ca mașinile să le execute.",
-      "author": "Harold Abelson",
-      "context": "SICP, 1985"
-    },
-    {
-      "text": "Nu e o eroare, e o funcționalitate nedocumentată.",
+      "text": "Nu e un bug, e o funcție nedocumentată.",
       "author": "Anonim",
-      "context": "Folclor de programator"
+      "context": "O glumă veche între programatori"
     },
     {
-      "text": "Cea mai periculoasă frază din limbaj este 'Așa am făcut întotdeauna'.",
-      "author": "Grace Hopper",
-      "context": ""
-    },
-    {
-      "text": "A măsura progresul programării după liniile de cod e ca a măsura progresul construcției unui avion după greutate.",
-      "author": "Bill Gates",
-      "context": ""
-    },
-    {
-      "text": "Perfecțiunea se atinge nu atunci când nu mai e nimic de adăugat, ci atunci când nu mai e nimic de eliminat.",
+      "text": "Se pare că perfecțiunea e atinsă nu când nu mai e nimic de adăugat, ci când nu mai e nimic de scos.",
       "author": "Antoine de Saint-Exupéry",
-      "context": ""
+      "context": "Pământ al oamenilor, 1939"
     },
     {
-      "text": "Calculatorul s-a născut ca să rezolve probleme care nu existau înainte.",
-      "author": "Bill Gates",
-      "context": ""
-    },
-    {
-      "text": "În teorie, nu există nicio diferență între teorie și practică. În practică, există.",
-      "author": "Yogi Berra",
-      "context": ""
-    },
-    {
-      "text": "Software-ul este ca entropia: e greu de înțeles, nu cântărește nimic și respectă a doua lege a termodinamicii (crește mereu).",
-      "author": "Norman Augustine",
-      "context": ""
-    },
-    {
-      "text": "Înainte ca software-ul să poată fi reutilizabil, trebuie mai întâi să fie utilizabil.",
-      "author": "Ralph Johnson",
-      "context": ""
-    },
-    {
-      "text": "Singurul mod de a învăța un limbaj de programare nou este scriind programe în el.",
-      "author": "Dennis Ritchie",
-      "context": ""
-    },
-    {
-      "text": "Calculatoarele sunt bune la a urma instrucțiuni, dar nu la a-ți citi gândurile.",
-      "author": "Donald Knuth",
-      "context": ""
-    },
-    {
-      "text": "Dă-i unui om un program și îl frustrezi o zi. Învață-l pe om să programeze și îl frustrezi pentru toată viața.",
-      "author": "Muhammad Waseem",
-      "context": "Înțelepciune de pe internet"
-    },
-    {
-      "text": "Un limbaj care nu îți afectează modul în care gândești despre programare nu merită cunoscut.",
+      "text": "Un limbaj care nu îți schimbă felul de a gândi despre programare nu merită învățat.",
       "author": "Alan Perlis",
       "context": "Epigrams on Programming, 1982"
     },
     {
-      "text": "Funcția unui software bun este de a face ca lucrurile complexe să pară simple.",
-      "author": "Grady Booch",
-      "context": ""
-    },
-    {
-      "text": "Una dintre cele mai productive zile ale mele a fost când am aruncat 1.000 de linii de cod.",
-      "author": "Ken Thompson",
-      "context": ""
-    },
-    {
-      "text": "Codul e ca umorul. Când trebuie să-l explici, e prost.",
-      "author": "Cory House",
-      "context": ""
-    },
-    {
-      "text": "Codul șters este cod depanat.",
-      "author": "Jeff Sickel",
-      "context": ""
-    },
-    {
-      "text": "Pe calculatorul meu funcționează.",
+      "text": "La mine pe calculator merge.",
       "author": "Orice programator",
-      "context": "Dintotdeauna"
+      "context": "De când lumea"
     },
     {
-      "text": "Dacă depanarea este procesul de eliminare a erorilor, atunci programarea trebuie să fie procesul de introducere a lor.",
-      "author": "Edsger Dijkstra",
-      "context": ""
-    },
-    {
-      "text": "Cel mai bun mesaj de eroare este cel care nu apare niciodată.",
-      "author": "Thomas Fuchs",
-      "context": ""
-    },
-    {
-      "text": "Să mergi pe apă și să dezvolți software dintr-o specificație sunt ușoare dacă ambele sunt înghețate.",
-      "author": "Edward V. Berard",
-      "context": ""
-    },
-    {
-      "text": "Programarea de azi este o cursă între inginerii software care încearcă să construiască programe tot mai mari și mai rezistente la idioți, și Universul care încearcă să producă idioți tot mai mari și mai buni.",
-      "author": "Rick Cook",
-      "context": ""
-    },
-    {
-      "text": "Scrie întotdeauna cod ca și cum cel care va ajunge să-ți întrețină codul va fi un psihopat violent care știe unde locuiești.",
-      "author": "John Woods",
-      "context": ""
-    },
-    {
-      "text": "Există doar două lucruri grele în informatică: invalidarea cache-ului și denumirea lucrurilor.",
+      "text": "În informatică sunt doar două lucruri grele: invalidarea cache-ului și găsirea numelor.",
       "author": "Phil Karlton",
-      "context": ""
+      "context": "Citat de Martin Fowler"
     },
     {
-      "text": "Orice tehnologie suficient de avansată este imposibil de distins de magie.",
+      "text": "Orice tehnologie destul de avansată nu se deosebește de magie.",
       "author": "Arthur C. Clarke",
-      "context": "Profiles of the Future, 1962"
+      "context": "Profiles of the Future, ediția din 1973"
     },
     {
-      "text": "Internetul devine piața centrală a satului global de mâine.",
-      "author": "Bill Gates",
-      "context": ""
-    },
-    {
-      "text": "Intimitatea nu este ceva la care sunt doar îndreptățit, este o condiție absolut necesară.",
+      "text": "Intimitatea nu e doar ceva la care am dreptul, e o condiție fără de care nu se poate.",
       "author": "Marlon Brando",
-      "context": ""
+      "context": "1960"
     },
     {
-      "text": "Informația este putere. Dar, ca orice putere, există cei care vor să o păstreze pentru ei înșiși.",
+      "text": "Informația e putere. Dar, ca la orice putere, unii vor s-o țină doar pentru ei.",
       "author": "Aaron Swartz",
       "context": "Guerilla Open Access Manifesto, 2008"
     },
     {
-      "text": "Putem vedea doar la mică distanță înainte, dar putem vedea destule acolo care trebuie făcute.",
+      "text": "Vedem doar puțin înainte, dar și acolo vedem destule de făcut.",
       "author": "Alan Turing",
       "context": "Computing Machinery and Intelligence, 1950"
     },
     {
-      "text": "Oamenii cred că informatica este arta geniilor, dar realitatea este opusul: doar mulți oameni care fac lucruri ce se construiesc unul peste altul.",
-      "author": "Donald Knuth",
-      "context": ""
-    },
-    {
-      "text": "Cel mai bun cod este absența totală a codului.",
+      "text": "Cel mai bun cod e codul pe care nu-l scrii.",
       "author": "Jeff Atwood",
       "context": "Coding Horror"
     },
     {
-      "text": "Mișcă-te rapid și sparge lucruri. Dacă nu spargi lucruri, nu te miști suficient de rapid.",
-      "author": "Mark Zuckerberg",
-      "context": "2009"
-    },
-    {
-      "text": "Web-ul așa cum l-am imaginat eu, încă nu l-am văzut. Viitorul este încă mult mai mare decât trecutul.",
-      "author": "Tim Berners-Lee",
-      "context": ""
-    },
-    {
-      "text": "Artiștii adevărați livrează.",
+      "text": "Artiștii adevărați termină și livrează.",
       "author": "Steve Jobs",
-      "context": "1983"
+      "context": "Către echipa Macintosh"
     },
     {
-      "text": "Toată lumea ar trebui să învețe să programeze un calculator, pentru că te învață cum să gândești.",
-      "author": "Steve Jobs",
-      "context": ""
-    },
-    {
-      "text": "Majoritatea programatorilor buni programează nu pentru că se așteaptă să fie plătiți, ci pentru că este distractiv să programezi.",
+      "text": "Cei mai mulți programatori buni nu programează pentru bani sau pentru laude, ci pentru că e distractiv.",
       "author": "Linus Torvalds",
-      "context": ""
+      "context": "First Monday, 1998"
     },
     {
-      "text": "Unix este simplu. E nevoie doar de un geniu pentru a-i înțelege simplitatea.",
-      "author": "Dennis Ritchie",
-      "context": ""
-    },
-    {
-      "text": "Controlul complexității este esența programării calculatoarelor.",
-      "author": "Brian Kernighan",
+      "text": "Esența programării e să ții complexitatea sub control.",
+      "author": "Brian Kernighan și P. J. Plauger",
       "context": "Software Tools, 1976"
     },
     {
-      "text": "Programarea este arta de a-i spune unei alte ființe umane ce vrei să facă calculatorul.",
-      "author": "Donald Knuth",
-      "context": ""
-    },
-    {
-      "text": "Java este pentru JavaScript ceea ce este mașina (car) pentru covor (carpet).",
-      "author": "Chris Heilmann",
-      "context": ""
-    },
-    {
-      "text": "Într-o cameră plină cu cei mai buni designeri de software, dacă doi sunt de acord cu același lucru, asta e majoritate.",
-      "author": "Bill Curtis",
-      "context": ""
-    },
-    {
-      "text": "Programarea nu ține de ceea ce știi, ci de ceea ce poți deduce.",
-      "author": "Chris Pine",
-      "context": "Learn to Program"
-    },
-    {
-      "text": "Cel mai mare dușman al cunoașterii nu este ignoranța, ci iluzia cunoașterii.",
-      "author": "Daniel J. Boorstin",
-      "context": ""
-    },
-    {
-      "text": "Săptămâni de programare îți pot economisi ore de planificare.",
+      "text": "Câteva săptămâni de scris cod îți pot economisi câteva ore de planificare.",
       "author": "Anonim",
-      "context": "Proverb de programator"
+      "context": "O glumă veche între programatori"
     },
     {
-      "text": "Fă-l să funcționeze, fă-l corect, fă-l rapid.",
-      "author": "Kent Beck",
-      "context": ""
-    },
-    {
-      "text": "Să adaugi oameni la un proiect software întârziat îl întârzie și mai mult.",
+      "text": "Dacă adaugi oameni la un proiect întârziat, îl întârzii și mai tare.",
       "author": "Fred Brooks",
       "context": "The Mythical Man-Month, 1975"
     },
     {
-      "text": "Există două feluri de a construi un design de software: unul este să-l faci atât de simplu încât evident nu are defecte, iar celălalt este să-l faci atât de complicat încât nu are defecte evidente.",
+      "text": "Sunt două feluri de a construi un program: unul e să-l faci atât de simplu, încât e evident că nu are greșeli, iar celălalt e să-l faci atât de complicat, încât nu are greșeli evidente.",
       "author": "Tony Hoare",
-      "context": "1980, prelegerea pentru Premiul Turing"
-    }
-  ],
-  "timeline": [
-    {
-      "year": "1969",
-      "emoji": "📡",
-      "tag": "INTERNET",
-      "title": "ARPANET trimite primul său mesaj",
-      "text": "UCLA → Stanford. Au încercat să trimită LOGIN, sistemul s-a blocat după 'LO'. Primul pachet de internet al umanității a fost o greșeală de tastare."
-    },
-    {
-      "year": "1983",
-      "emoji": "🌐",
-      "tag": "PROTOCOALE",
-      "title": "Internetul se naște într-o marți",
-      "text": "1 ianuarie 1983: ARPANET trece de la NCP la TCP/IP. Rețelele de rețele devin posibile. Vint Cerf o numește \"Flag Day\"."
-    },
-    {
-      "year": "1991",
-      "emoji": "🐧",
-      "tag": "OPEN SOURCE",
-      "title": "Linus postează pe comp.os.minix",
-      "text": "\"Hello everybody out there using minix - I'm doing a (free) operating system (just a hobby, won't be big and professional like gnu).\" Avea să devină cel mai de succes sistem de operare din istorie."
-    },
-    {
-      "year": "1995",
-      "emoji": "☕",
-      "tag": "LIMBAJE",
-      "title": "Java este lansat: \"Write Once, Run Anywhere\"",
-      "text": "Sun Microsystems lansează Java 1.0. Conceptul de JVM revoluționează modul în care livrăm software. JavaScript este creat în același an de Brendan Eich, în 10 zile."
-    },
-    {
-      "year": "2005",
-      "emoji": "🌳",
-      "tag": "UNELTE",
-      "title": "Linus scrie Git în două săptămâni",
-      "text": "După ce BitKeeper a revocat licența gratuită a kernelului Linux, Linus a construit de la zero un sistem de control al versiunilor distribuit. L-a numit după el însuși: \"I'm an egotistical bastard.\""
-    },
-    {
-      "year": "2007",
-      "emoji": "📱",
-      "tag": "PLATFORME",
-      "title": "iPhone-ul redefinește un calculator",
-      "text": "Un calculator în buzunarul tău, fără tastatură, rulând un UNIX personalizat. În mai puțin de un deceniu, mai mult cod rulează pe telefoane decât pe toate calculatoarele desktop construite vreodată."
+      "context": "Prelegerea pentru Premiul Turing, 1980"
     }
   ]
 }
