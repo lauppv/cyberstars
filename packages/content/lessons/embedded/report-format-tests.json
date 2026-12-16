@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "name": "A quiet day",
+      "visible": true,
+      "scenario": {
+        "seconds": 4.5,
+        "devices": ["lightSensor", "temperatureSensor", "button"],
+        "light": 60.01,
+        "temperature": -19.97
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "1,614,61,0\n2,614,61,0\n3,614,61,0\n4,614,61,0",
+          "label": "Every line has the same four values in the same order"
+        }
+      ]
+    },
+    {
+      "name": "With the button",
+      "visible": true,
+      "scenario": {
+        "seconds": 4.5,
+        "seed": 3,
+        "devices": ["lightSensor", "temperatureSensor", "button"],
+        "light": 20.07,
+        "temperature": 10.3,
+        "presses": [
+          {
+            "at": 1.6,
+            "for": 1.7
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "1,205,123,0\n2,205,123,1\n3,205,123,1\n4,205,123,0",
+          "label": "The last value is 1 while the button is pressed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "name": "Two lines",
+      "visible": true,
+      "scenario": {
+        "seconds": 4,
+        "devices": [],
+        "messages": [
+          {
+            "at": 1,
+            "text": "HELLO DUSTY"
+          },
+          {
+            "at": 2,
+            "text": "LIGHT ON"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "You said: HELLO DUSTY\nYou said: LIGHT ON",
+          "label": "Dusty answers each whole line"
+        }
+      ]
+    },
+    {
+      "name": "A very long line",
+      "visible": true,
+      "scenario": {
+        "seconds": 4,
+        "devices": [],
+        "messages": [
+          {
+            "at": 1,
+            "text": "THIS LINE IS MUCH TOO LONG FOR A SMALL ROVER"
+          },
+          {
+            "at": 2,
+            "text": "OK"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "You said: THIS LINE IS MUCH TO\nYou said: OK",
+          "label": "Dusty keeps the first 20 letters of a long line"
+        }
+      ]
+    },
+    {
+      "name": "Lines close together",
+      "scenario": {
+        "seconds": 4,
+        "devices": [],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "A"
+          },
+          {
+            "at": 0.52,
+            "text": "LONGER WORD"
+          },
+          {
+            "at": 0.6,
+            "text": "B"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "You said: A\nYou said: LONGER WORD\nYou said: B",
+          "label": "Short and long lines don't mix"
+        }
+      ]
+    }
+  ]
+}

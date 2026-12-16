@@ -1,0 +1,22 @@
+{
+  "seconds": 20,
+  "devices": ["motors"],
+  "messages": [
+    {
+      "at": 1,
+      "text": "F"
+    },
+    {
+      "at": 4,
+      "text": "S"
+    },
+    {
+      "at": 5,
+      "text": "B"
+    },
+    {
+      "at": 7,
+      "text": "S"
+    }
+  ]
+}
