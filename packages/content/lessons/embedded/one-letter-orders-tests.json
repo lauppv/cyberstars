@@ -1,0 +1,135 @@
+{
+  "cases": [
+    {
+      "name": "Forward, stop, back, stop",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["motors"],
+        "messages": [
+          {
+            "at": 1,
+            "text": "F"
+          },
+          {
+            "at": 4,
+            "text": "S"
+          },
+          {
+            "at": 5,
+            "text": "B"
+          },
+          {
+            "at": 7,
+            "text": "S"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 0.95,
+          "label": "Dusty waits for the first order"
+        },
+        {
+          "kind": "reach",
+          "x": 0,
+          "z": 1.06,
+          "within": 0.12,
+          "label": "F: Dusty drives forward"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 4.1,
+          "to": 4.95,
+          "label": "S: Dusty stops"
+        },
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 6,
+          "level": 0,
+          "label": "B: Dusty drives back"
+        },
+        {
+          "kind": "distance",
+          "min": 1.6,
+          "max": 1.95,
+          "label": "Dusty obeys each order until the next one"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 6,
+          "from": 7.1,
+          "label": "S: Dusty stops again"
+        }
+      ]
+    },
+    {
+      "name": "Letters it doesn't know",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors"],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "F"
+          },
+          {
+            "at": 1.5,
+            "text": "X"
+          },
+          {
+            "at": 2,
+            "text": "s"
+          },
+          {
+            "at": 2.5,
+            "text": "?"
+          },
+          {
+            "at": 3.5,
+            "text": "S"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 0.95,
+          "max": 1.2,
+          "label": "Letters that mean nothing change nothing"
+        }
+      ]
+    },
+    {
+      "name": "Two orders at once",
+      "scenario": {
+        "seconds": 4,
+        "devices": ["motors"],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "FB"
+          },
+          {
+            "at": 2.5,
+            "text": "S"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "reach",
+          "x": 0,
+          "z": -0.7,
+          "within": 0.15,
+          "label": "When two letters come together, the last one wins"
+        }
+      ]
+    }
+  ]
+}

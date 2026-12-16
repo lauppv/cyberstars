@@ -1,0 +1,58 @@
+{
+  "cases": [
+    {
+      "name": "At the end of the drive",
+      "visible": true,
+      "scenario": {
+        "seconds": 6,
+        "devices": ["motors", "wheelCounters"]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "perMetre": 100,
+          "within": 6,
+          "label": "The number is the way in centimetres"
+        },
+        {
+          "kind": "distance",
+          "min": 1.3,
+          "max": 1.6,
+          "label": "Dusty still drives its curve for three seconds"
+        }
+      ]
+    },
+    {
+      "name": "In the middle of the drive",
+      "visible": true,
+      "scenario": {
+        "seconds": 2.05,
+        "devices": ["motors", "wheelCounters"]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "perMetre": 100,
+          "within": 8,
+          "label": "Dusty reports while it drives"
+        }
+      ]
+    },
+    {
+      "name": "Discs with 40 slots",
+      "scenario": {
+        "seconds": 6,
+        "devices": ["motors", "wheelCounters"],
+        "wheelPulses": 40
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "perMetre": 200,
+          "within": 8,
+          "label": "The number comes from the pulses: twice as many slots make it twice as big"
+        }
+      ]
+    }
+  ]
+}

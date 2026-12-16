@@ -1,0 +1,4 @@
+{
+  "seconds": 20,
+  "devices": ["motors", "wheelCounters", "distanceSensor", "led"]
+}

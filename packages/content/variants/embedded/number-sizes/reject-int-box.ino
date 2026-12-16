@@ -1,0 +1,11 @@
+void setup() {
+  Serial.begin(9600);
+  long days = 203;
+  int seconds = days * 24 * 60 * 60;
+  Serial.print("Trip: ");
+  Serial.print(seconds);
+  Serial.println(" seconds");
+}
+
+void loop() {
+}

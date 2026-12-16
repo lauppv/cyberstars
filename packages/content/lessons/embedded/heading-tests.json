@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "name": "A quarter turn",
+      "visible": true,
+      "scenario": {
+        "seconds": 8,
+        "devices": ["motors", "gyro"],
+        "gyro": {
+          "drift": 0,
+          "noise": 0.2
+        }
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 90,
+          "within": 4,
+          "label": "Dusty looks to the right, 90 degrees"
+        },
+        {
+          "kind": "number",
+          "value": 90,
+          "within": 5,
+          "label": "Dusty knows its heading"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 7.5,
+          "label": "Dusty stands still at the end"
+        }
+      ]
+    }
+  ]
+}

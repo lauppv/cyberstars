@@ -7,9 +7,8 @@ import { addLesson, removeLesson } from '../helpers/db.js';
 // An Embedded Programming lesson's workspace (#753), with the real build in
 // cyberstars-embedded-sandbox: Run builds the sketch on the server and plays
 // it on the page's emulated board, Stop halts it, a compile error marks its
-// line, and Run Tests completes the lesson. The course has no lessons yet
-// (#760), so the test gives it one: in the curriculum and the lesson's files
-// the page reads, its row the server checks a completion against, and its
+// line, and Run Tests completes the lesson. The test gives the course a lesson
+// of its own: in the curriculum and the lesson's files the page reads, its row the server checks a completion against, and its
 // tests on disk, which the judge reads on every run.
 
 const COURSE = 'embedded';

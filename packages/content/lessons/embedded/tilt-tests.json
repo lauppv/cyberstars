@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "name": "A steep hill",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["motors", "gyro"],
+        "hills": [
+          {
+            "x": 0,
+            "z": 5,
+            "r": 4,
+            "height": 2.6
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty doesn't fall over"
+        },
+        {
+          "kind": "distance",
+          "min": 1.2,
+          "max": 1.9,
+          "label": "Dusty drives until it gets too steep"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 8.5,
+          "label": "Dusty stays there"
+        }
+      ]
+    },
+    {
+      "name": "A gentle hill",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["motors", "gyro"],
+        "hills": [
+          {
+            "x": 0,
+            "z": 5,
+            "r": 4.5,
+            "height": 0.55
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 2,
+          "label": "On a gentle hill Dusty drives on"
+        }
+      ]
+    },
+    {
+      "name": "A slope on the side",
+      "scenario": {
+        "seconds": 10,
+        "devices": ["motors", "gyro"],
+        "hills": [
+          {
+            "x": 3,
+            "z": 4,
+            "r": 4,
+            "height": 2.8
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty doesn't fall over sideways"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 9.5,
+          "label": "Dusty stops when it leans to the side"
+        }
+      ]
+    }
+  ]
+}

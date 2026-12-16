@@ -1,0 +1,71 @@
+{
+  "cases": [
+    {
+      "name": "Three presses",
+      "visible": true,
+      "scenario": {
+        "seconds": 6,
+        "devices": ["button"],
+        "bounce": false,
+        "presses": [
+          {
+            "at": 0.5,
+            "for": 0.1
+          },
+          {
+            "at": 1.5,
+            "for": 3
+          },
+          {
+            "at": 5,
+            "for": 0.2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Hello!\nHello!\nHello!",
+          "label": "One line for each press"
+        }
+      ]
+    },
+    {
+      "name": "The line comes when the press starts",
+      "visible": true,
+      "scenario": {
+        "seconds": 2,
+        "devices": ["button"],
+        "bounce": false,
+        "presses": [
+          {
+            "at": 0.5,
+            "for": 1.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Hello!",
+          "label": "The line comes while the button is still held"
+        }
+      ]
+    },
+    {
+      "name": "Nobody presses",
+      "scenario": {
+        "seconds": 2,
+        "devices": ["button"],
+        "bounce": false
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "",
+          "label": "No press, no line"
+        }
+      ]
+    }
+  ]
+}

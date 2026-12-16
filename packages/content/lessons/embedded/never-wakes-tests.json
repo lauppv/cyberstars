@@ -1,0 +1,61 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "One press",
+      "visible": true,
+      "scenario": {
+        "seconds": 10,
+        "devices": ["button"],
+        "power": {
+          "capacity": 0.012
+        },
+        "presses": [
+          {
+            "at": 4,
+            "for": 0.2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "I am awake",
+          "label": "The button wakes Dusty up"
+        },
+        {
+          "kind": "battery",
+          "min": 0.7,
+          "label": "Until then Dusty sleeps deeply"
+        }
+      ]
+    },
+    {
+      "name": "Two presses",
+      "scenario": {
+        "seconds": 12,
+        "devices": ["button"],
+        "power": {
+          "capacity": 0.012
+        },
+        "presses": [
+          {
+            "at": 2,
+            "for": 0.2
+          },
+          {
+            "at": 9,
+            "for": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "I am awake\nI am awake",
+          "label": "It wakes up every time"
+        }
+      ]
+    }
+  ]
+}

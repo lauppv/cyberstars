@@ -1,0 +1,39 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "A normal day on Mars",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["temperatureSensor"],
+        "temperature": -20
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": -20,
+          "within": 1,
+          "label": "Dusty reads about -20 degrees"
+        }
+      ]
+    },
+    {
+      "name": "Next to the warm motor",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["temperatureSensor"],
+        "temperature": 31
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 31,
+          "within": 1,
+          "label": "Next to the motor it is about 31 degrees"
+        }
+      ]
+    }
+  ]
+}

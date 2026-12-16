@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "name": "Two metres",
+      "visible": true,
+      "scenario": {
+        "seconds": 10,
+        "devices": ["motors", "wheelCounters"]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 1.92,
+          "max": 2.08,
+          "label": "Dusty stops two metres ahead"
+        },
+        {
+          "kind": "reach",
+          "x": 0,
+          "z": 2,
+          "within": 0.09,
+          "label": "Dusty drives straight"
+        }
+      ]
+    },
+    {
+      "name": "Discs with 30 slots",
+      "visible": true,
+      "scenario": {
+        "seconds": 10,
+        "devices": ["motors", "wheelCounters"],
+        "wheelPulses": 30
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 1.25,
+          "max": 1.45,
+          "label": "Dusty goes by the pulses: with more slots on the discs they come sooner"
+        }
+      ]
+    }
+  ]
+}

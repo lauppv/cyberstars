@@ -1,0 +1,140 @@
+{
+  "cases": [
+    {
+      "name": "Clouds in the evening",
+      "visible": true,
+      "scenario": {
+        "seconds": 10,
+        "devices": ["lightSensor", "led"],
+        "light": [
+          {
+            "at": 0,
+            "value": 60
+          },
+          {
+            "at": 2,
+            "value": 34
+          },
+          {
+            "at": 3,
+            "value": 26
+          },
+          {
+            "at": 4,
+            "value": 36
+          },
+          {
+            "at": 5,
+            "value": 27
+          },
+          {
+            "at": 6,
+            "value": 37
+          },
+          {
+            "at": 7,
+            "value": 26
+          },
+          {
+            "at": 8,
+            "value": 36
+          },
+          {
+            "at": 9,
+            "value": 20
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 0.2,
+          "to": 2.5,
+          "label": "The light is off as long as it isn't dark"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 3,
+          "level": 1,
+          "label": "The light comes on below 300"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 3,
+          "within": 0.01,
+          "label": "A gap between the clouds doesn't turn it off"
+        }
+      ]
+    },
+    {
+      "name": "Clouds in the morning",
+      "visible": true,
+      "scenario": {
+        "seconds": 10,
+        "devices": ["lightSensor", "led"],
+        "light": [
+          {
+            "at": 0,
+            "value": 15
+          },
+          {
+            "at": 2,
+            "value": 36
+          },
+          {
+            "at": 3,
+            "value": 31
+          },
+          {
+            "at": 4,
+            "value": 45
+          },
+          {
+            "at": 5,
+            "value": 33
+          },
+          {
+            "at": 6,
+            "value": 42
+          },
+          {
+            "at": 7,
+            "value": 32
+          },
+          {
+            "at": 8,
+            "value": 60
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 0.2,
+          "to": 3.4,
+          "within": 0.01,
+          "label": "The light stays on until it is clearly light"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 4,
+          "level": 0,
+          "label": "The light goes off above 400"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 4,
+          "label": "A cloud in the morning doesn't turn it on again"
+        }
+      ]
+    }
+  ]
+}

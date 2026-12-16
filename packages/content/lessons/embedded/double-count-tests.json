@@ -1,0 +1,84 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "Three presses",
+      "visible": true,
+      "scenario": {
+        "seconds": 4,
+        "seed": 5,
+        "devices": ["button"],
+        "presses": [
+          {
+            "at": 0.5,
+            "for": 0.3
+          },
+          {
+            "at": 1.5,
+            "for": 0.3
+          },
+          {
+            "at": 2.5,
+            "for": 0.3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Presses: 1\nPresses: 2\nPresses: 3",
+          "label": "Letting go of the button counts nothing"
+        }
+      ]
+    },
+    {
+      "name": "Many presses",
+      "scenario": {
+        "seconds": 6,
+        "seed": 11,
+        "devices": ["button"],
+        "presses": [
+          {
+            "at": 0.4,
+            "for": 0.1
+          },
+          {
+            "at": 0.9,
+            "for": 0.2
+          },
+          {
+            "at": 1.4,
+            "for": 0.1
+          },
+          {
+            "at": 2,
+            "for": 1
+          },
+          {
+            "at": 3.5,
+            "for": 0.1
+          },
+          {
+            "at": 4,
+            "for": 0.1
+          },
+          {
+            "at": 4.6,
+            "for": 0.6
+          },
+          {
+            "at": 5.5,
+            "for": 0.2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Presses: 1\nPresses: 2\nPresses: 3\nPresses: 4\nPresses: 5\nPresses: 6\nPresses: 7\nPresses: 8",
+          "label": "The count stays right for many presses"
+        }
+      ]
+    }
+  ]
+}

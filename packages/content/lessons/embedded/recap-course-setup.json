@@ -1,0 +1,36 @@
+{
+  "seconds": 20,
+  "devices": ["motors", "gyro", "lineSensor"],
+  "gyro": {
+    "drift": 2,
+    "noise": 0.3
+  },
+  "hills": [
+    {
+      "x": 3,
+      "z": 2,
+      "r": 3.4,
+      "height": 1
+    }
+  ],
+  "line": {
+    "from": {
+      "x": -0.05,
+      "z": 3,
+      "heading": 0
+    },
+    "width": 0.2,
+    "parts": [
+      {
+        "straight": 0.5
+      },
+      {
+        "turn": 60,
+        "radius": 1
+      },
+      {
+        "straight": 0.7
+      }
+    ]
+  }
+}

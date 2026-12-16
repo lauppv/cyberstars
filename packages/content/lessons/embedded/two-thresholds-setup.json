@@ -1,0 +1,62 @@
+{
+  "seconds": 20,
+  "devices": ["lightSensor", "led"],
+  "light": [
+    {
+      "at": 0,
+      "value": 60
+    },
+    {
+      "at": 3,
+      "value": 34
+    },
+    {
+      "at": 4,
+      "value": 27
+    },
+    {
+      "at": 5,
+      "value": 35
+    },
+    {
+      "at": 6,
+      "value": 27
+    },
+    {
+      "at": 7,
+      "value": 36
+    },
+    {
+      "at": 8,
+      "value": 26
+    },
+    {
+      "at": 9,
+      "value": 35
+    },
+    {
+      "at": 10,
+      "value": 15
+    },
+    {
+      "at": 14,
+      "value": 60
+    },
+    {
+      "at": 15,
+      "value": 35
+    },
+    {
+      "at": 16,
+      "value": 45
+    },
+    {
+      "at": 17,
+      "value": 32
+    },
+    {
+      "at": 18,
+      "value": 60
+    }
+  ]
+}

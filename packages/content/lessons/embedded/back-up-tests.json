@@ -1,0 +1,104 @@
+{
+  "cases": [
+    {
+      "name": "There",
+      "visible": true,
+      "scenario": {
+        "seconds": 1.95,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.5,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 1.15,
+          "max": 1.5,
+          "label": "Dusty drives forward for one and a half seconds"
+        },
+        {
+          "kind": "reach",
+          "x": 0,
+          "z": 1.35,
+          "within": 0.2,
+          "label": "Dusty comes close to the stone"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty doesn't touch the stone"
+        },
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 1.8,
+          "level": 0,
+          "label": "Dusty stands still for the photo"
+        }
+      ]
+    },
+    {
+      "name": "And back",
+      "visible": true,
+      "scenario": {
+        "seconds": 7,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.5,
+            "r": 0.4
+          },
+          {
+            "x": 0,
+            "z": -1.4,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 2.5,
+          "level": 0,
+          "label": "The left side goes back"
+        },
+        {
+          "kind": "level",
+          "pin": 7,
+          "at": 2.5,
+          "level": 0,
+          "label": "The right side goes back"
+        },
+        {
+          "kind": "distance",
+          "min": 2.5,
+          "max": 2.9,
+          "label": "The way back is as long as the way there"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty touches nothing on the way back"
+        },
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 3,
+          "label": "Dusty still looks forward"
+        },
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 5,
+          "level": 0,
+          "label": "Dusty stays at the start"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "cases": [
+    {
+      "name": "A rock ahead",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["motors", "distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty doesn't touch the rock"
+        },
+        {
+          "kind": "distance",
+          "min": 2.6,
+          "max": 2.95,
+          "label": "Dusty stops close to the rock, about 30 centimetres before it"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 8,
+          "label": "Dusty stands still at the end"
+        }
+      ]
+    },
+    {
+      "name": "Another rock",
+      "scenario": {
+        "seconds": 7,
+        "seed": 3,
+        "devices": ["motors", "distanceSensor"],
+        "rocks": [
+          {
+            "x": 0.1,
+            "z": 2.6,
+            "r": 0.6
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty doesn't touch the rock"
+        },
+        {
+          "kind": "distance",
+          "min": 1.1,
+          "max": 1.47,
+          "label": "Dusty stops close to the rock"
+        }
+      ]
+    },
+    {
+      "name": "A rock far away",
+      "scenario": {
+        "seconds": 12,
+        "seed": 9,
+        "devices": ["motors", "distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 6,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty doesn't touch the rock"
+        },
+        {
+          "kind": "distance",
+          "min": 4.6,
+          "max": 4.95,
+          "label": "Dusty stops close to the rock"
+        }
+      ]
+    }
+  ]
+}

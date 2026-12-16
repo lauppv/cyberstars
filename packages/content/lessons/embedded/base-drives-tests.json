@@ -1,0 +1,129 @@
+{
+  "cases": [
+    {
+      "name": "A route with a surprise",
+      "visible": true,
+      "scenario": {
+        "seconds": 18,
+        "devices": ["motors", "distanceSensor", "wheelCounters", "gyro"],
+        "gyro": {
+          "drift": 1.2,
+          "noise": 0.3
+        },
+        "rocks": [
+          {
+            "x": 2.6,
+            "z": 1.2,
+            "r": 0.5
+          }
+        ],
+        "messages": [
+          {
+            "at": 1.5,
+            "text": "DRIVE 120"
+          },
+          {
+            "at": 1.6,
+            "text": "TURN 90"
+          },
+          {
+            "at": 1.7,
+            "text": "DRIVE 250"
+          },
+          {
+            "at": 1.8,
+            "text": "JUMP"
+          },
+          {
+            "at": 1.9,
+            "text": "TURN -135"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty doesn't drive into the rock"
+        },
+        {
+          "kind": "reach",
+          "x": 0,
+          "z": 1.2,
+          "within": 0.15,
+          "label": "DRIVE 120: 1.2 metres ahead"
+        },
+        {
+          "kind": "reach",
+          "x": 1.2,
+          "z": 1.2,
+          "within": 0.25,
+          "label": "TURN 90 and DRIVE 250: to the right, up to the rock"
+        },
+        {
+          "kind": "heading",
+          "degrees": 315,
+          "within": 7,
+          "label": "TURN -135: at the end Dusty looks back to the left"
+        },
+        {
+          "kind": "serial",
+          "output": "OK\nOK\nBLOCKED\nERROR\nOK",
+          "label": "One right answer for each order"
+        }
+      ]
+    },
+    {
+      "name": "Wrong orders",
+      "scenario": {
+        "seconds": 10,
+        "seed": 5,
+        "devices": ["motors", "distanceSensor", "wheelCounters", "gyro"],
+        "gyro": {
+          "drift": -1.5,
+          "noise": 0.3
+        },
+        "messages": [
+          {
+            "at": 1.5,
+            "text": "DRIVE 301"
+          },
+          {
+            "at": 1.6,
+            "text": "TURN"
+          },
+          {
+            "at": 1.7,
+            "text": "TURN 181"
+          },
+          {
+            "at": 1.8,
+            "text": "TURN -45"
+          },
+          {
+            "at": 1.9,
+            "text": "DRIVE 60"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "ERROR\nERROR\nERROR\nOK\nOK",
+          "label": "Dusty refuses what makes no sense"
+        },
+        {
+          "kind": "heading",
+          "degrees": 315,
+          "within": 6,
+          "label": "And does what does make sense"
+        },
+        {
+          "kind": "distance",
+          "min": 0.48,
+          "max": 0.72,
+          "label": "60 centimetres, not more"
+        }
+      ]
+    }
+  ]
+}

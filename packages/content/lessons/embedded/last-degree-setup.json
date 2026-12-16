@@ -1,0 +1,16 @@
+{
+  "seconds": 18,
+  "devices": ["motors", "gyro"],
+  "gyro": {
+    "drift": 1,
+    "noise": 0.2
+  },
+  "hills": [
+    {
+      "x": 4,
+      "z": 6,
+      "r": 8,
+      "height": 2
+    }
+  ]
+}

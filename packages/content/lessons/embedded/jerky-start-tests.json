@@ -1,0 +1,63 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "The way up",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.5,
+          "from": 0.9,
+          "to": 1.1,
+          "within": 0.08,
+          "label": "The power still grows softly"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 1,
+          "from": 2.2,
+          "within": 0.02,
+          "label": "The left side reaches full power and stays there"
+        },
+        {
+          "kind": "duty",
+          "pin": 6,
+          "duty": 1,
+          "from": 2.2,
+          "within": 0.02,
+          "label": "The right side reaches full power and stays there"
+        }
+      ]
+    },
+    {
+      "name": "Much later",
+      "visible": true,
+      "scenario": {
+        "seconds": 10,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 1,
+          "from": 3,
+          "within": 0.005,
+          "label": "The power never falls back"
+        },
+        {
+          "kind": "distance",
+          "min": 7.6,
+          "label": "Dusty keeps its full speed"
+        }
+      ]
+    }
+  ]
+}

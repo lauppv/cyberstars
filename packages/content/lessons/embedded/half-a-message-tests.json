@@ -1,0 +1,37 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "Four nights",
+      "visible": true,
+      "scenario": {
+        "seconds": 3.9,
+        "devices": []
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Night 1: all is well\nNight 2: all is well\nNight 3: all is well\nNight 4: all is well",
+          "label": "Every line arrives whole"
+        }
+      ]
+    },
+    {
+      "name": "And still asleep",
+      "scenario": {
+        "seconds": 12,
+        "devices": [],
+        "power": {
+          "capacity": 0.008
+        }
+      },
+      "checks": [
+        {
+          "kind": "battery",
+          "min": 0.3,
+          "label": "Dusty still sleeps deeply between the lines"
+        }
+      ]
+    }
+  ]
+}

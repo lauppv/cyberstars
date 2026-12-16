@@ -1,0 +1,73 @@
+{
+  "cases": [
+    {
+      "name": "A rock at 63 centimetres",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.5,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 63,
+          "within": 2.5,
+          "label": "Dusty measures 63 centimetres"
+        }
+      ]
+    },
+    {
+      "name": "A far rock",
+      "scenario": {
+        "seconds": 3,
+        "seed": 8,
+        "devices": ["distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 303,
+          "within": 7,
+          "label": "A far rock is measured right too"
+        }
+      ]
+    },
+    {
+      "name": "A very near rock",
+      "scenario": {
+        "seconds": 3,
+        "seed": 2,
+        "devices": ["distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.1,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 23,
+          "within": 2.5,
+          "label": "A near rock is measured right too"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "cases": [
+    {
+      "name": "A rock ahead",
+      "visible": true,
+      "scenario": {
+        "seconds": 8,
+        "devices": ["bumper", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.2,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 1.2,
+          "label": "Dusty drives up to the rock"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty touches the rock gently"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "while": {
+            "pin": 8,
+            "level": 0
+          },
+          "reaction": 0.05,
+          "label": "The left wheels stop as soon as the bumper touches"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 6,
+          "while": {
+            "pin": 8,
+            "level": 0
+          },
+          "reaction": 0.05,
+          "label": "The right wheels stop as soon as the bumper touches"
+        }
+      ]
+    },
+    {
+      "name": "A rock further away",
+      "scenario": {
+        "seconds": 14,
+        "devices": ["bumper", "motors"],
+        "rocks": [
+          {
+            "x": 0.1,
+            "z": 3.7,
+            "r": 0.6
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 2.4,
+          "label": "Dusty drives up to the rock"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty touches the rock gently"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "while": {
+            "pin": 8,
+            "level": 0
+          },
+          "reaction": 0.05,
+          "label": "The wheels stop as soon as the bumper touches"
+        },
+        {
+          "kind": "level",
+          "pin": 6,
+          "at": 13.5,
+          "level": 0,
+          "label": "The wheels stay stopped"
+        }
+      ]
+    }
+  ]
+}

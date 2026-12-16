@@ -1,0 +1,22 @@
+{
+  "seconds": 30,
+  "devices": ["motors", "wheelCounters"],
+  "messages": [
+    {
+      "at": 1,
+      "text": "DRIVE 100"
+    },
+    {
+      "at": 1.1,
+      "text": "RIGHT"
+    },
+    {
+      "at": 1.2,
+      "text": "DRIVE 80"
+    },
+    {
+      "at": 1.3,
+      "text": "REPORT"
+    }
+  ]
+}

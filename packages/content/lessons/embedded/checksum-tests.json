@@ -1,0 +1,97 @@
+{
+  "cases": [
+    {
+      "name": "Whole messages",
+      "visible": true,
+      "scenario": {
+        "seconds": 4,
+        "devices": ["led"],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "LED ON*146"
+          },
+          {
+            "at": 2,
+            "text": "LED OFF*208"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 1.5,
+          "level": 1,
+          "label": "A whole LED ON turns on the light"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 3,
+          "level": 0,
+          "label": "A whole LED OFF turns it off"
+        },
+        {
+          "kind": "serial",
+          "output": "OK\nOK",
+          "label": "Whole messages get an OK"
+        }
+      ]
+    },
+    {
+      "name": "Damaged messages",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["led"],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "LED ON*147"
+          },
+          {
+            "at": 1,
+            "text": "LED OFF*146"
+          },
+          {
+            "at": 1.5,
+            "text": "LED ON"
+          },
+          {
+            "at": 2,
+            "text": "LEE ON*146"
+          },
+          {
+            "at": 2.5,
+            "text": "LED ON*146"
+          },
+          {
+            "at": 3,
+            "text": "LED OFF*20"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "to": 2.4,
+          "label": "Damaged messages don't change the light"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 4,
+          "level": 1,
+          "label": "A damaged LED OFF doesn't turn it off"
+        },
+        {
+          "kind": "serial",
+          "output": "DAMAGED\nDAMAGED\nDAMAGED\nDAMAGED\nOK\nDAMAGED",
+          "label": "Dusty notices every damaged message"
+        }
+      ]
+    }
+  ]
+}

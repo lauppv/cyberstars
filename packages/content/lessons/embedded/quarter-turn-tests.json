@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "name": "Turn, then drive",
+      "visible": true,
+      "scenario": {
+        "seconds": 12,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 90,
+          "within": 6,
+          "label": "Dusty turns 90 degrees to the right"
+        },
+        {
+          "kind": "reach",
+          "x": 1,
+          "z": 0,
+          "within": 0.15,
+          "label": "Dusty gets to the place one metre to the right"
+        },
+        {
+          "kind": "distance",
+          "min": 0.85,
+          "max": 1.15,
+          "label": "Dusty drives one metre"
+        }
+      ]
+    },
+    {
+      "name": "A rock behind that place",
+      "scenario": {
+        "seconds": 12,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 2.1,
+            "z": 0,
+            "r": 0.4
+          },
+          {
+            "x": 0.9,
+            "z": 1.2,
+            "r": 0.5
+          },
+          {
+            "x": 0.9,
+            "z": -1.2,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty drives straight and stops in time"
+        },
+        {
+          "kind": "reach",
+          "x": 1,
+          "z": 0,
+          "within": 0.15,
+          "label": "Dusty gets to the place one metre to the right"
+        }
+      ]
+    }
+  ]
+}

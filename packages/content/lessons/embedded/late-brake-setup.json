@@ -1,0 +1,11 @@
+{
+  "seconds": 10,
+  "devices": ["motors", "distanceSensor"],
+  "rocks": [
+    {
+      "x": 0,
+      "z": 4,
+      "r": 0.5
+    }
+  ]
+}

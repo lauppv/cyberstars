@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "name": "Half full",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["battery"],
+        "battery": 7.5
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 50,
+          "within": 2,
+          "label": "At 7.5 volts the battery is half full"
+        }
+      ]
+    },
+    {
+      "name": "Almost empty",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["battery"],
+        "battery": 6.8
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 11,
+          "within": 2,
+          "label": "At 6.8 volts about 11% is left"
+        }
+      ]
+    },
+    {
+      "name": "Just charged",
+      "scenario": {
+        "seconds": 1.5,
+        "devices": ["battery"],
+        "battery": 8.7
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Battery: 100%\nBattery: 100%",
+          "label": "It never says more than 100%"
+        }
+      ]
+    },
+    {
+      "name": "Completely empty",
+      "scenario": {
+        "seconds": 1.5,
+        "devices": ["battery"],
+        "battery": 6.2
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Battery: 0%\nBattery: 0%",
+          "label": "It never says less than 0%"
+        }
+      ]
+    }
+  ]
+}

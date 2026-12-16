@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "name": "The trip in seconds",
+      "visible": true,
+      "scenario": {
+        "seconds": 1,
+        "devices": []
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 17539200,
+          "within": 0.5,
+          "label": "The number of seconds in 203 days is right"
+        },
+        {
+          "kind": "serial",
+          "output": "Trip: 17539200 seconds",
+          "label": "Base reads it in the form Omar asked for"
+        }
+      ]
+    },
+    {
+      "name": "Sent only once",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": []
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Trip: 17539200 seconds",
+          "label": "The line comes only once"
+        }
+      ]
+    }
+  ]
+}

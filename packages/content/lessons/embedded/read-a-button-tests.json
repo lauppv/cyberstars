@@ -1,0 +1,119 @@
+{
+  "cases": [
+    {
+      "name": "One long press",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["button", "led"],
+        "bounce": false,
+        "presses": [
+          {
+            "at": 1,
+            "for": 1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0,
+          "to": 0.99,
+          "within": 0.001,
+          "label": "The LED is off before the press"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 1.05,
+          "to": 1.99,
+          "within": 0.001,
+          "label": "The LED is on while the button is held"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0,
+          "from": 2.05,
+          "within": 0.001,
+          "label": "The LED is off after the button is let go"
+        }
+      ]
+    },
+    {
+      "name": "Short presses",
+      "scenario": {
+        "seconds": 4,
+        "devices": ["button", "led"],
+        "bounce": false,
+        "presses": [
+          {
+            "at": 0.5,
+            "for": 0.1
+          },
+          {
+            "at": 0.9,
+            "for": 0.15
+          },
+          {
+            "at": 2,
+            "for": 0.08
+          },
+          {
+            "at": 3,
+            "for": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.55,
+          "level": 1,
+          "label": "The LED answers the first short press"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.8,
+          "level": 0,
+          "label": "The LED goes off between two presses"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 1,
+          "level": 1,
+          "label": "The LED answers the second press"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 2.05,
+          "level": 1,
+          "label": "The LED answers a very short press"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 3.3,
+          "level": 1,
+          "label": "The LED answers the last press"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "while": {
+            "pin": 12,
+            "level": 1
+          },
+          "reaction": 0.03,
+          "label": "The LED is never on without a press"
+        }
+      ]
+    }
+  ]
+}

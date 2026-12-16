@@ -1,0 +1,103 @@
+{
+  "cases": [
+    {
+      "name": "One heartbeat",
+      "visible": true,
+      "scenario": {
+        "seconds": 1.2,
+        "devices": ["led"]
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.05,
+          "level": 1,
+          "label": "The first flash comes at once"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.15,
+          "level": 0,
+          "label": "It is dark between the two flashes"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.25,
+          "level": 1,
+          "label": "The second flash comes after 0.2 seconds"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.35,
+          "level": 0,
+          "label": "The second flash is over after 0.3 seconds"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0,
+          "from": 0.31,
+          "to": 0.99,
+          "within": 0.001,
+          "label": "It stays dark until the second is over"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 1.05,
+          "level": 1,
+          "label": "The next heartbeat starts after one second"
+        }
+      ]
+    },
+    {
+      "name": "Heartbeat after heartbeat",
+      "visible": true,
+      "scenario": {
+        "seconds": 10,
+        "devices": ["led"]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0.2,
+          "within": 0.005,
+          "label": "The LED is on for 0.2 seconds in every second"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 8.05,
+          "level": 1,
+          "label": "The ninth heartbeat starts on time"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 8.15,
+          "level": 0,
+          "label": "The ninth heartbeat has two flashes"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 8.25,
+          "level": 1,
+          "label": "The ninth heartbeat has two flashes"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 8.6,
+          "level": 0,
+          "label": "The ninth heartbeat ends with a rest"
+        }
+      ]
+    }
+  ]
+}

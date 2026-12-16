@@ -1,0 +1,83 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "A rock ahead",
+      "visible": true,
+      "scenario": {
+        "seconds": 8,
+        "devices": ["motors", "distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty stops before the rock"
+        },
+        {
+          "kind": "distance",
+          "min": 2.4,
+          "label": "Dusty drives up to the rock"
+        }
+      ]
+    },
+    {
+      "name": "Another rock",
+      "scenario": {
+        "seconds": 6,
+        "seed": 2,
+        "devices": ["motors", "distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 3.3,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty stops before the rock"
+        },
+        {
+          "kind": "distance",
+          "min": 1.7,
+          "label": "Dusty drives up to the rock"
+        }
+      ]
+    },
+    {
+      "name": "And another one",
+      "scenario": {
+        "seconds": 8,
+        "seed": 3,
+        "devices": ["motors", "distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4.6,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty stops before the rock"
+        },
+        {
+          "kind": "distance",
+          "min": 3,
+          "label": "Dusty drives up to the rock"
+        }
+      ]
+    }
+  ]
+}

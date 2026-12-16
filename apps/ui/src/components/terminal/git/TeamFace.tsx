@@ -2,8 +2,7 @@ import { useId, type ReactNode } from 'react';
 import type { TeammateKey } from './team';
 
 // A teammate's portrait: one flat drawing each, on a faint wash of their own
-// colour, so the chat and the team card read as six different people at a
-// glance. Drawn on a 64 by 64 grid: the head's middle at (32, 30), the eyes
+// colour, so the chat and the team card read as different people at a glance. Drawn on a 64 by 64 grid: the head's middle at (32, 30), the eyes
 // on line 31, the shoulders from line 47.
 
 interface Look {
@@ -144,6 +143,47 @@ const LOOKS: Record<TeammateKey, Look> = {
         <circle cx="39" cy="16" r="4.5" />
         <circle cx="43" cy="21" r="3.8" />
       </g>
+    ),
+  },
+  ines: {
+    wash: '#EAB308',
+    skin: '#E8B98F',
+    shade: '#C99468',
+    brows: '#2A1A12',
+    shirt: '#7C3AED',
+    back: (
+      <>
+        <circle cx="32" cy="11" r="6.5" fill="#2A1A12" />
+        <path d="M18 31 C17 18 24 13 32 13 C40 13 47 18 46 31 L45 36 L19 36 Z" fill="#2A1A12" />
+      </>
+    ),
+    front: (
+      <>
+        <path
+          d="M20 27 C20 18 26 15 32 15 C38 15 44 18 44 27 C40 21 36 20 32 20 C28 20 24 21 20 27 Z"
+          fill="#2A1A12"
+        />
+        <path d="M20 23 Q32 13 44 23" fill="none" stroke="#FB923C" strokeWidth="2.6" />
+      </>
+    ),
+  },
+  omar: {
+    wash: '#F43F5E',
+    skin: '#B9794A',
+    shade: '#945B34',
+    brows: '#15100D',
+    shirt: '#0F766E',
+    front: (
+      <>
+        <path
+          d="M20 27 C19 17 25 14 32 14 C39 14 45 17 44 27 C43 23 41 21 38 21 L26 21 C23 21 21 23 20 27 Z"
+          fill="#15100D"
+        />
+        <path
+          d="M26.5 37.5 C28 35.6 36 35.6 37.5 37.5 C36.5 37 34 36.9 32 36.9 C30 36.9 27.5 37 26.5 37.5 Z"
+          fill="#15100D"
+        />
+      </>
     ),
   },
 };

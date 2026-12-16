@@ -1,0 +1,79 @@
+{
+  "cases": [
+    {
+      "name": "Seven metres in 20 seconds",
+      "visible": true,
+      "scenario": {
+        "seconds": 20,
+        "devices": ["motors", "lineSensor"],
+        "line": {
+          "from": {
+            "x": -0.05,
+            "z": 0,
+            "heading": 0
+          },
+          "parts": [
+            {
+              "straight": 1.5
+            },
+            {
+              "turn": 40,
+              "radius": 3
+            },
+            {
+              "straight": 0.5
+            },
+            {
+              "turn": -60,
+              "radius": 2.5
+            },
+            {
+              "straight": 1
+            }
+          ]
+        }
+      },
+      "checks": [
+        {
+          "kind": "line",
+          "within": 0.12,
+          "label": "Dusty gets to the end in time, close to the edge"
+        }
+      ]
+    },
+    {
+      "name": "Another road",
+      "scenario": {
+        "seconds": 10,
+        "seed": 3,
+        "devices": ["motors", "lineSensor"],
+        "line": {
+          "from": {
+            "x": -0.05,
+            "z": 0,
+            "heading": 0
+          },
+          "parts": [
+            {
+              "straight": 0.5
+            },
+            {
+              "turn": -45,
+              "radius": 2
+            },
+            {
+              "straight": 1
+            }
+          ]
+        }
+      },
+      "checks": [
+        {
+          "kind": "line",
+          "within": 0.12,
+          "label": "Another line works too"
+        }
+      ]
+    }
+  ]
+}

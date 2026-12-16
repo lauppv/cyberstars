@@ -1,0 +1,75 @@
+{
+  "cases": [
+    {
+      "name": "A hill on the right",
+      "visible": true,
+      "scenario": {
+        "seconds": 14,
+        "devices": ["motors", "gyro"],
+        "gyro": {
+          "drift": 2,
+          "noise": 0.3
+        },
+        "hills": [
+          {
+            "x": 3,
+            "z": 3,
+            "r": 3.6,
+            "height": 1.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 8,
+          "from": 0,
+          "to": 14,
+          "label": "Dusty looks straight ahead all the time"
+        },
+        {
+          "kind": "distance",
+          "min": 3.8,
+          "label": "Dusty drives past the hill"
+        }
+      ]
+    },
+    {
+      "name": "A hill on the left",
+      "visible": true,
+      "scenario": {
+        "seconds": 14,
+        "seed": 4,
+        "devices": ["motors", "gyro"],
+        "gyro": {
+          "drift": -1.5,
+          "noise": 0.3
+        },
+        "hills": [
+          {
+            "x": -3,
+            "z": 3,
+            "r": 3.6,
+            "height": 1.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 8,
+          "from": 0,
+          "to": 14,
+          "label": "A hill on the other side changes nothing"
+        },
+        {
+          "kind": "distance",
+          "min": 3.8,
+          "label": "Dusty drives past the hill"
+        }
+      ]
+    }
+  ]
+}

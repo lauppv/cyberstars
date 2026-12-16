@@ -5,9 +5,9 @@ import { test, expect } from '../fixtures/test.js';
 // The Embedded Programming course's judge (#752), through Run Tests' endpoint
 // in the real cyberstars-embedded-sandbox image: the sketch is built, its
 // scenarios played on the emulated chip, and the report judged on the server.
-// The course has no lessons yet (#760), so the test writes one lesson's tests
-// and solution into the course's folder for its run and takes them away after;
-// the server reads a lesson's tests from disk on every run.
+// The test writes a lesson of its own, its tests and solution, into the
+// course's folder for its run and takes them away after; the server reads a
+// lesson's tests from disk on every run.
 
 const DIR = path.join(import.meta.dirname, '../../packages/content/lessons/embedded');
 const SLUG = 'e2e-judge';

@@ -1,0 +1,91 @@
+{
+  "cases": [
+    {
+      "name": "In the middle of the job",
+      "visible": true,
+      "scenario": {
+        "seconds": 8,
+        "devices": ["motors", "button"],
+        "presses": [
+          {
+            "at": 1.4,
+            "for": 0.2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 1.2,
+          "level": 1,
+          "label": "Dusty drives until the press"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 1.42,
+          "label": "The left side stops at once"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 6,
+          "from": 1.42,
+          "label": "The right side stops at once"
+        },
+        {
+          "kind": "distance",
+          "min": 0.45,
+          "max": 0.7,
+          "label": "Dusty stays where it stopped"
+        },
+        {
+          "kind": "serial",
+          "output": "Job done\nJob done",
+          "label": "The long job goes on as before"
+        }
+      ]
+    },
+    {
+      "name": "Nobody presses",
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors", "button"]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 1.9,
+          "label": "Without a press Dusty drives on"
+        }
+      ]
+    },
+    {
+      "name": "Another moment",
+      "scenario": {
+        "seconds": 6,
+        "seed": 4,
+        "devices": ["motors", "button"],
+        "presses": [
+          {
+            "at": 4.1,
+            "for": 0.05
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 4.12,
+          "label": "A very short press stops Dusty too"
+        },
+        {
+          "kind": "distance",
+          "min": 1.5,
+          "label": "Dusty drives until the press"
+        }
+      ]
+    }
+  ]
+}

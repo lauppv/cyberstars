@@ -1,0 +1,38 @@
+{
+  "cases": [
+    {
+      "name": "The light",
+      "visible": true,
+      "scenario": {
+        "seconds": 8,
+        "devices": ["led"]
+      },
+      "checks": [
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 1,
+          "high": 0.5,
+          "from": 1,
+          "label": "The LED is on for half a second and off for half a second"
+        }
+      ]
+    },
+    {
+      "name": "The free time",
+      "visible": true,
+      "scenario": {
+        "seconds": 6,
+        "devices": ["led"]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 1000000,
+          "within": 999000,
+          "label": "loop() makes thousands of rounds for each blink"
+        }
+      ]
+    }
+  ]
+}

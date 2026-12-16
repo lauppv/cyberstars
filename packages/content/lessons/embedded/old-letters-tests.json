@@ -1,0 +1,66 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "A long word, then a short one",
+      "visible": true,
+      "scenario": {
+        "seconds": 4,
+        "devices": [],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "FORWARD"
+          },
+          {
+            "at": 1.5,
+            "text": "STOP"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "FORWARD\nSTOP",
+          "label": "Each answer is exactly the line that came"
+        }
+      ]
+    },
+    {
+      "name": "Shorter and shorter",
+      "scenario": {
+        "seconds": 5,
+        "devices": [],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "BATTERY LEVEL"
+          },
+          {
+            "at": 1,
+            "text": "LIGHT"
+          },
+          {
+            "at": 1.5,
+            "text": "GO"
+          },
+          {
+            "at": 2,
+            "text": "X"
+          },
+          {
+            "at": 2.5,
+            "text": "TURN RIGHT"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "BATTERY LEVEL\nLIGHT\nGO\nX\nTURN RIGHT",
+          "label": "No old letters in any answer"
+        }
+      ]
+    }
+  ]
+}

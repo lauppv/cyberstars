@@ -1,0 +1,102 @@
+{
+  "cases": [
+    {
+      "name": "The landing report",
+      "visible": true,
+      "scenario": {
+        "seconds": 1.5,
+        "devices": ["led"]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Dusty has landed\nBattery: 94%\nSignal 1",
+          "label": "Base reads the report, then the first signal"
+        }
+      ]
+    },
+    {
+      "name": "The signal's light",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["led"]
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.05,
+          "level": 1,
+          "label": "The first flash comes at once"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.15,
+          "level": 0,
+          "label": "It is dark between the flashes"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.25,
+          "level": 1,
+          "label": "The second flash comes after 0.2 seconds"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.35,
+          "level": 0,
+          "label": "It is dark between the flashes"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.45,
+          "level": 1,
+          "label": "The third flash comes after 0.4 seconds"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0,
+          "from": 0.53,
+          "to": 1.98,
+          "within": 0.001,
+          "label": "It stays dark until the two seconds are over"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 2.07,
+          "level": 1,
+          "label": "The second signal starts after two seconds"
+        }
+      ]
+    },
+    {
+      "name": "Signal after signal",
+      "visible": true,
+      "scenario": {
+        "seconds": 13,
+        "devices": ["led"]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Dusty has landed\nBattery: 94%\nSignal 1\nSignal 2\nSignal 3\nSignal 4\nSignal 5\nSignal 6\nSignal 7",
+          "label": "The report comes once and every signal has the next number"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 12.45,
+          "level": 1,
+          "label": "The seventh signal still has three flashes on time"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "cases": [
+    {
+      "name": "Half a turn",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 1.3,
+            "z": 0,
+            "r": 0.5
+          },
+          {
+            "x": -1.3,
+            "z": 0,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty doesn't touch the rocks"
+        },
+        {
+          "kind": "heading",
+          "degrees": 180,
+          "within": 10,
+          "label": "Dusty looks the other way"
+        },
+        {
+          "kind": "distance",
+          "max": 0.15,
+          "label": "Dusty stays in its place"
+        }
+      ]
+    },
+    {
+      "name": "And it stays so",
+      "visible": true,
+      "scenario": {
+        "seconds": 14,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 180,
+          "within": 10,
+          "label": "Dusty stops turning"
+        },
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 13,
+          "level": 0,
+          "label": "The left side is stopped"
+        },
+        {
+          "kind": "level",
+          "pin": 6,
+          "at": 13,
+          "level": 0,
+          "label": "The right side is stopped"
+        }
+      ]
+    }
+  ]
+}

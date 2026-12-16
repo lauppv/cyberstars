@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "name": "A curve to the right",
+      "visible": true,
+      "scenario": {
+        "seconds": 7,
+        "devices": ["motors", "wheelCounters"]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Left: 46\nRight: 23",
+          "label": "Every pulse of both wheels is counted"
+        },
+        {
+          "kind": "distance",
+          "min": 1.3,
+          "max": 1.6,
+          "label": "Dusty still drives its curve"
+        }
+      ]
+    },
+    {
+      "name": "Discs with 30 slots",
+      "scenario": {
+        "seconds": 7,
+        "devices": ["motors", "wheelCounters"],
+        "wheelPulses": 30
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Left: 69\nRight: 34",
+          "label": "With more slots on the discs there are more pulses"
+        }
+      ]
+    }
+  ]
+}

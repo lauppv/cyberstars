@@ -1,0 +1,5 @@
+{
+  "seconds": 30,
+  "devices": ["lightSensor"],
+  "light": 60
+}

@@ -1,0 +1,97 @@
+{
+  "cases": [
+    {
+      "name": "Four presses",
+      "visible": true,
+      "scenario": {
+        "seconds": 8,
+        "devices": ["button", "led"],
+        "presses": [
+          {
+            "at": 1.2,
+            "for": 0.15
+          },
+          {
+            "at": 2.6,
+            "for": 0.4
+          },
+          {
+            "at": 4.4,
+            "for": 1.2
+          },
+          {
+            "at": 6.8,
+            "for": 0.1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Presses: 1\nPresses: 2\nPresses: 3\nPresses: 4",
+          "label": "Each press is counted once"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 1,
+          "high": 0.5,
+          "from": 1.1,
+          "within": 0.03,
+          "label": "The LED keeps its beat all the time"
+        }
+      ]
+    },
+    {
+      "name": "Fast fingers",
+      "scenario": {
+        "seconds": 5,
+        "seed": 5,
+        "devices": ["button", "led"],
+        "presses": [
+          {
+            "at": 1,
+            "for": 0.06
+          },
+          {
+            "at": 1.15,
+            "for": 0.06
+          },
+          {
+            "at": 1.3,
+            "for": 0.06
+          },
+          {
+            "at": 1.45,
+            "for": 0.06
+          },
+          {
+            "at": 1.6,
+            "for": 0.06
+          },
+          {
+            "at": 3.5,
+            "for": 0.06
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 6,
+          "within": 0.1,
+          "label": "Six fast presses are six"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 1,
+          "high": 0.5,
+          "from": 1.1,
+          "within": 0.03,
+          "label": "The LED keeps its beat all the time"
+        }
+      ]
+    }
+  ]
+}

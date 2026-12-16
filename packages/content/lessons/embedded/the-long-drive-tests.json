@@ -1,0 +1,135 @@
+{
+  "cases": [
+    {
+      "name": "The long drive",
+      "visible": true,
+      "scenario": {
+        "seconds": 20,
+        "devices": ["motors", "distanceSensor", "wheelCounters", "gyro", "lineSensor"],
+        "gyro": {
+          "drift": 1.5,
+          "noise": 0.3
+        },
+        "power": {
+          "capacity": 4.5
+        },
+        "rocks": [
+          {
+            "x": 0.1,
+            "z": 1.9,
+            "r": 0.5
+          },
+          {
+            "x": 4.4,
+            "z": 3.2,
+            "r": 0.8
+          }
+        ],
+        "line": {
+          "from": {
+            "x": -2,
+            "z": 3.2,
+            "heading": 90
+          },
+          "parts": [
+            {
+              "straight": 5.6
+            }
+          ]
+        },
+        "messages": [
+          {
+            "at": 1.5,
+            "text": "GO"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 1.45,
+          "label": "Dusty waits for base"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty doesn't touch anything"
+        },
+        {
+          "kind": "reach",
+          "x": 2.65,
+          "z": 3.15,
+          "within": 0.35,
+          "label": "Dusty stands in front of the door"
+        },
+        {
+          "kind": "serial",
+          "output": "Arrived",
+          "label": "Dusty says that it has arrived"
+        },
+        {
+          "kind": "battery",
+          "min": 0.4,
+          "label": "At least 40 percent of the battery is left"
+        }
+      ]
+    },
+    {
+      "name": "Base is quiet",
+      "scenario": {
+        "seconds": 10,
+        "seed": 9,
+        "devices": ["motors", "distanceSensor", "wheelCounters", "gyro", "lineSensor"],
+        "gyro": {
+          "drift": -1.5,
+          "noise": 0.3
+        },
+        "rocks": [
+          {
+            "x": 5,
+            "z": 1.6,
+            "r": 0.8
+          }
+        ],
+        "line": {
+          "from": {
+            "x": -2,
+            "z": 1.6,
+            "heading": 90
+          },
+          "parts": [
+            {
+              "straight": 6
+            }
+          ]
+        },
+        "messages": [
+          {
+            "at": 2.5,
+            "text": "GO"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 2.45,
+          "label": "When base is late, Dusty waits"
+        },
+        {
+          "kind": "reach",
+          "x": 0.8,
+          "z": 1.52,
+          "within": 0.3,
+          "label": "A road at another place is found too"
+        },
+        {
+          "kind": "serial",
+          "output": "",
+          "label": "Dusty doesn't say Arrived too early"
+        }
+      ]
+    }
+  ]
+}

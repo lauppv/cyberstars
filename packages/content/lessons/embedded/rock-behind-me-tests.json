@@ -1,0 +1,53 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "Free ground",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors", "distanceSensor"]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 2.2,
+          "label": "Dusty drives when there is nothing ahead"
+        },
+        {
+          "kind": "number",
+          "value": 651,
+          "within": 15,
+          "label": "The number for \"nothing ahead\" is about 650, not below zero"
+        }
+      ]
+    },
+    {
+      "name": "A rock appears",
+      "visible": true,
+      "scenario": {
+        "seconds": 14,
+        "devices": ["motors", "distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 7,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty still stops before a rock"
+        },
+        {
+          "kind": "distance",
+          "min": 5.5,
+          "max": 5.97,
+          "label": "Dusty stops about 30 centimetres before the rock"
+        }
+      ]
+    }
+  ]
+}

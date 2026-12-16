@@ -31,6 +31,8 @@ const PATH_EVERY = PATH_STEP / WORLD_STEP;
 export const PIN_ENTRIES_MAX = 2000;
 /** And as many again for the pins the parts drive into the board */
 export const WORLD_ENTRIES_MAX = 2000;
+/** What each pin keeps of its own once its side's are used up */
+export const PIN_ENTRIES_OWN = 100;
 /** Characters of serial output a report keeps */
 export const SERIAL_MAX = 8 * 1024;
 /** Characters of the newest serial output a report keeps besides, past the cap too */
@@ -113,8 +115,12 @@ export class Simulation {
   private lastDraw = { idle: 0, light: 0, deep: 0, led: 0 };
   /** The motors' speed pins' duty over the last world steps, 0 to 1 */
   private duties = { left: 0, right: 0 };
-  private readonly budget = { left: PIN_ENTRIES_MAX, truncated: false };
-  private readonly worldBudget = { left: WORLD_ENTRIES_MAX, truncated: false };
+  private readonly budget = { left: PIN_ENTRIES_MAX, own: PIN_ENTRIES_OWN, truncated: false };
+  private readonly worldBudget = {
+    left: WORLD_ENTRIES_MAX,
+    own: PIN_ENTRIES_OWN,
+    truncated: false,
+  };
   private serial = '';
   private serialTruncated = false;
   private serialTail = '';

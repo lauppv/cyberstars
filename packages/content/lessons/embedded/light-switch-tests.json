@@ -1,0 +1,113 @@
+{
+  "cases": [
+    {
+      "name": "On, then off",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["button", "led"],
+        "bounce": false,
+        "presses": [
+          {
+            "at": 1,
+            "for": 0.2
+          },
+          {
+            "at": 3,
+            "for": 0.2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0,
+          "to": 0.99,
+          "within": 0.001,
+          "label": "The LED is off at the start"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 1.05,
+          "to": 2.99,
+          "within": 0.001,
+          "label": "The first press turns the LED on, and it stays on"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0,
+          "from": 3.05,
+          "within": 0.001,
+          "label": "The second press turns the LED off, and it stays off"
+        }
+      ]
+    },
+    {
+      "name": "Presses of any length",
+      "scenario": {
+        "seconds": 8,
+        "devices": ["button", "led"],
+        "bounce": false,
+        "presses": [
+          {
+            "at": 0.5,
+            "for": 2
+          },
+          {
+            "at": 3,
+            "for": 0.1
+          },
+          {
+            "at": 4,
+            "for": 1.5
+          },
+          {
+            "at": 6,
+            "for": 0.06
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 0.6,
+          "to": 2.99,
+          "within": 0.001,
+          "label": "A long press turns the LED on once"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0,
+          "from": 3.05,
+          "to": 3.99,
+          "within": 0.001,
+          "label": "The next press turns it off"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 4.05,
+          "to": 5.99,
+          "within": 0.001,
+          "label": "The third press turns it on"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0,
+          "from": 6.05,
+          "within": 0.001,
+          "label": "The fourth press turns it off"
+        }
+      ]
+    }
+  ]
+}

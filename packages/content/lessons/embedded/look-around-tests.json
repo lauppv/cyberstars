@@ -1,0 +1,100 @@
+{
+  "cases": [
+    {
+      "name": "The way out is on the right",
+      "visible": true,
+      "scenario": {
+        "seconds": 15,
+        "devices": ["motors", "distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.5,
+            "r": 0.5
+          },
+          {
+            "x": -1.7,
+            "z": 0,
+            "r": 0.5
+          },
+          {
+            "x": 3.6,
+            "z": 0.3,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty touches no rock"
+        },
+        {
+          "kind": "reach",
+          "x": 1,
+          "z": 0,
+          "within": 0.2,
+          "label": "Dusty drives out on the right"
+        },
+        {
+          "kind": "heading",
+          "degrees": 90,
+          "within": 12,
+          "label": "Dusty looks to the right at the end"
+        },
+        {
+          "kind": "distance",
+          "min": 0.8,
+          "max": 1.25,
+          "label": "Dusty drives one metre"
+        }
+      ]
+    },
+    {
+      "name": "The way out is on the left",
+      "visible": true,
+      "scenario": {
+        "seconds": 15,
+        "seed": 6,
+        "devices": ["motors", "distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.5,
+            "r": 0.5
+          },
+          {
+            "x": 1.8,
+            "z": 0,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty touches no rock"
+        },
+        {
+          "kind": "reach",
+          "x": -1,
+          "z": 0,
+          "within": 0.2,
+          "label": "Dusty drives out on the left"
+        },
+        {
+          "kind": "heading",
+          "degrees": 270,
+          "within": 12,
+          "label": "Dusty looks to the left at the end"
+        },
+        {
+          "kind": "distance",
+          "min": 0.8,
+          "max": 1.25,
+          "label": "Dusty drives one metre"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "cases": [
+    {
+      "name": "Omar presses",
+      "visible": true,
+      "scenario": {
+        "seconds": 10,
+        "devices": ["motors", "button"],
+        "presses": [
+          {
+            "at": 1.5,
+            "for": 0.2
+          },
+          {
+            "at": 7,
+            "for": 0.2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Started by hand",
+          "label": "Dusty says that it was started by hand, once"
+        },
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 2,
+          "level": 1,
+          "label": "Dusty starts at once"
+        },
+        {
+          "kind": "distance",
+          "min": 1.65,
+          "max": 1.95,
+          "label": "Dusty drives for two seconds, once"
+        }
+      ]
+    },
+    {
+      "name": "Omar is at the dentist",
+      "visible": true,
+      "scenario": {
+        "seconds": 10,
+        "seed": 2,
+        "devices": ["motors", "button"]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 4.9,
+          "label": "Dusty waits for five seconds"
+        },
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 5.5,
+          "level": 1,
+          "label": "Then it starts alone"
+        },
+        {
+          "kind": "serial",
+          "output": "Started alone",
+          "label": "Dusty says that it started alone"
+        },
+        {
+          "kind": "distance",
+          "min": 1.65,
+          "max": 1.95,
+          "label": "Dusty drives for two seconds, once"
+        }
+      ]
+    },
+    {
+      "name": "At the last moment",
+      "scenario": {
+        "seconds": 8,
+        "seed": 6,
+        "devices": ["motors", "button"],
+        "presses": [
+          {
+            "at": 4.5,
+            "for": 1.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Started by hand",
+          "label": "A press at the last moment still counts"
+        },
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 4.8,
+          "level": 1,
+          "label": "Dusty starts at once"
+        }
+      ]
+    }
+  ]
+}

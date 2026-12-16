@@ -1,0 +1,42 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "One metre",
+      "visible": true,
+      "scenario": {
+        "seconds": 6,
+        "devices": ["motors", "wheelCounters"]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 0.95,
+          "max": 1.2,
+          "label": "Dusty drives about one metre and stops"
+        },
+        {
+          "kind": "serial",
+          "output": "25",
+          "label": "Dusty sends the number of pulses"
+        }
+      ]
+    },
+    {
+      "name": "Discs with 30 slots",
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors", "wheelCounters"],
+        "wheelPulses": 30
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 0.64,
+          "max": 0.85,
+          "label": "With more slots on the discs, 25 pulses come sooner, and Dusty stops sooner"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "name": "The name tag",
+      "visible": true,
+      "scenario": {
+        "seconds": 2,
+        "devices": ["gyro"]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Gyro: 52",
+          "label": "Dusty reads the number in register 0"
+        },
+        {
+          "kind": "level",
+          "pin": 18,
+          "at": 1.8,
+          "level": 1,
+          "label": "Dusty uses the wires to the gyroscope"
+        }
+      ]
+    }
+  ]
+}

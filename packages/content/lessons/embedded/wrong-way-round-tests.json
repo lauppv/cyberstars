@@ -1,0 +1,70 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "A small bump",
+      "visible": true,
+      "scenario": {
+        "seconds": 12,
+        "devices": ["motors", "gyro"],
+        "gyro": {
+          "drift": 1.5,
+          "noise": 0.3
+        },
+        "hills": [
+          {
+            "x": 1.5,
+            "z": 2.5,
+            "r": 1.8,
+            "height": 0.3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 6,
+          "from": 0,
+          "to": 12,
+          "label": "Dusty looks straight ahead all the time"
+        },
+        {
+          "kind": "distance",
+          "min": 3,
+          "label": "Dusty drives past the bump"
+        }
+      ]
+    },
+    {
+      "name": "A hill on the left",
+      "scenario": {
+        "seconds": 14,
+        "seed": 4,
+        "devices": ["motors", "gyro"],
+        "gyro": {
+          "drift": -1.5,
+          "noise": 0.3
+        },
+        "hills": [
+          {
+            "x": -3,
+            "z": 3,
+            "r": 3.6,
+            "height": 1.2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 8,
+          "from": 0,
+          "to": 14,
+          "label": "A bigger hill changes nothing"
+        }
+      ]
+    }
+  ]
+}

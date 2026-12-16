@@ -1,0 +1,95 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "Dusk",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["lightSensor", "led"],
+        "light": [
+          {
+            "at": 0,
+            "value": 60
+          },
+          {
+            "at": 2,
+            "value": 34
+          },
+          {
+            "at": 5,
+            "value": 34
+          },
+          {
+            "at": 6,
+            "value": 20
+          },
+          {
+            "at": 7,
+            "value": 34
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 0.2,
+          "to": 5,
+          "label": "The light stays off while the reading is between the limits"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 5.9,
+          "within": 0.01,
+          "label": "Below 300 it comes on and stays on"
+        }
+      ]
+    },
+    {
+      "name": "Morning",
+      "visible": true,
+      "scenario": {
+        "seconds": 8,
+        "devices": ["lightSensor", "led"],
+        "light": [
+          {
+            "at": 0,
+            "value": 15
+          },
+          {
+            "at": 2,
+            "value": 34
+          },
+          {
+            "at": 5,
+            "value": 34
+          },
+          {
+            "at": 7,
+            "value": 60
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 0.2,
+          "to": 5,
+          "within": 0.01,
+          "label": "The light stays on while the reading is between the limits"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 6,
+          "label": "Above 400 it goes off"
+        }
+      ]
+    }
+  ]
+}

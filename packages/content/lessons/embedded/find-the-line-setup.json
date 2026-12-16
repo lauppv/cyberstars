@@ -1,0 +1,16 @@
+{
+  "seconds": 12,
+  "devices": ["motors", "lineSensor"],
+  "line": {
+    "from": {
+      "x": -2,
+      "z": 2,
+      "heading": 90
+    },
+    "parts": [
+      {
+        "straight": 4
+      }
+    ]
+  }
+}

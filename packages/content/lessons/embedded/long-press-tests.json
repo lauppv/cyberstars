@@ -1,0 +1,97 @@
+{
+  "cases": [
+    {
+      "name": "One short, one long",
+      "visible": true,
+      "scenario": {
+        "seconds": 4,
+        "seed": 2,
+        "devices": ["button"],
+        "presses": [
+          {
+            "at": 0.5,
+            "for": 0.15
+          },
+          {
+            "at": 1.5,
+            "for": 1.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Photo\nSend all",
+          "label": "A short press takes a photo, a long one sends everything"
+        }
+      ]
+    },
+    {
+      "name": "The answer comes when you let go",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "seed": 2,
+        "devices": ["button"],
+        "presses": [
+          {
+            "at": 0.5,
+            "for": 2.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "",
+          "label": "Nothing is sent while the button is still held"
+        }
+      ]
+    },
+    {
+      "name": "Many presses",
+      "scenario": {
+        "seconds": 8,
+        "seed": 9,
+        "devices": ["button"],
+        "presses": [
+          {
+            "at": 0.3,
+            "for": 0.1
+          },
+          {
+            "at": 0.8,
+            "for": 0.35
+          },
+          {
+            "at": 1.6,
+            "for": 0.7
+          },
+          {
+            "at": 2.8,
+            "for": 0.12
+          },
+          {
+            "at": 3.4,
+            "for": 2
+          },
+          {
+            "at": 6,
+            "for": 0.2
+          },
+          {
+            "at": 6.6,
+            "for": 0.8
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Photo\nPhoto\nSend all\nPhoto\nSend all\nPhoto\nSend all",
+          "label": "Every press gets its own meaning"
+        }
+      ]
+    }
+  ]
+}

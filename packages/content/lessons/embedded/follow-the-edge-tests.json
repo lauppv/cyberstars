@@ -1,0 +1,71 @@
+{
+  "cases": [
+    {
+      "name": "To the end of the line",
+      "visible": true,
+      "scenario": {
+        "seconds": 20,
+        "devices": ["motors", "lineSensor"],
+        "line": {
+          "from": {
+            "x": -0.05,
+            "z": 0,
+            "heading": 0
+          },
+          "parts": [
+            {
+              "straight": 1
+            },
+            {
+              "turn": 30,
+              "radius": 3
+            },
+            {
+              "straight": 0.3
+            },
+            {
+              "turn": -30,
+              "radius": 3
+            }
+          ]
+        }
+      },
+      "checks": [
+        {
+          "kind": "line",
+          "label": "Dusty follows the line to its end"
+        }
+      ]
+    },
+    {
+      "name": "The other way round",
+      "scenario": {
+        "seconds": 10,
+        "seed": 3,
+        "devices": ["motors", "lineSensor"],
+        "line": {
+          "from": {
+            "x": -0.05,
+            "z": 0,
+            "heading": 0
+          },
+          "parts": [
+            {
+              "straight": 0.6
+            },
+            {
+              "turn": -25,
+              "radius": 2.5
+            }
+          ]
+        }
+      },
+      "checks": [
+        {
+          "kind": "line",
+          "label": "A line that bends the other way works too"
+        }
+      ]
+    }
+  ]
+}

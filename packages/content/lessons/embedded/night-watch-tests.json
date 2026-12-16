@@ -1,0 +1,124 @@
+{
+  "cases": [
+    {
+      "name": "A cold night",
+      "visible": true,
+      "scenario": {
+        "seconds": 20,
+        "devices": ["button", "temperatureSensor", "led"],
+        "power": {
+          "capacity": 0.06
+        },
+        "presses": [
+          {
+            "at": 3.4,
+            "for": 0.3
+          },
+          {
+            "at": 16.2,
+            "for": 1.6
+          }
+        ],
+        "temperature": [
+          {
+            "at": 0,
+            "value": -15
+          },
+          {
+            "at": 5,
+            "value": -15
+          },
+          {
+            "at": 9,
+            "value": -34
+          },
+          {
+            "at": 11,
+            "value": -28
+          },
+          {
+            "at": 12,
+            "value": -28
+          },
+          {
+            "at": 14,
+            "value": -20
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Visit 1: -15\nVisit 2: -20",
+          "label": "One press, one answer, also when somebody presses for long"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "to": 8,
+          "label": "The lamp is dark as long as it isn't too cold"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 9.9,
+          "level": 1,
+          "label": "Under -30 degrees it goes on"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 11.9,
+          "level": 1,
+          "label": "At -28 it stays on"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 15,
+          "level": 0,
+          "label": "Over -25 it goes off"
+        },
+        {
+          "kind": "battery",
+          "min": 0.5,
+          "label": "At least half of the battery is left"
+        }
+      ]
+    },
+    {
+      "name": "Many visits",
+      "scenario": {
+        "seconds": 9,
+        "seed": 6,
+        "devices": ["button", "temperatureSensor", "led"],
+        "temperature": -19.97,
+        "presses": [
+          {
+            "at": 1.3,
+            "for": 0.3
+          },
+          {
+            "at": 2.4,
+            "for": 0.4
+          },
+          {
+            "at": 3.9,
+            "for": 0.3
+          },
+          {
+            "at": 7,
+            "for": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Visit 1: -20\nVisit 2: -20\nVisit 3: -20\nVisit 4: -20",
+          "label": "Dusty counts every visit"
+        }
+      ]
+    }
+  ]
+}

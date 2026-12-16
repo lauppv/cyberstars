@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "name": "A rock near Dusty",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.5,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 3650,
+          "within": 120,
+          "label": "The number is the length of the echo in microseconds"
+        }
+      ]
+    },
+    {
+      "name": "A rock far away",
+      "scenario": {
+        "seconds": 3,
+        "seed": 5,
+        "devices": ["distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 3.8,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 16400,
+          "within": 400,
+          "label": "A rock further away gives a longer echo"
+        }
+      ]
+    }
+  ]
+}

@@ -12,7 +12,7 @@ import { remarkGreen } from '../components/markdown/remarkGreen';
 import { parseFilm } from '../components/terminal/git/parseFilm';
 import { parseGuess } from '../components/terminal/git/parseGuess';
 import { parseMessages } from '../components/terminal/git/parseMessages';
-import { GIT_TEAM, type Speaker } from '../components/terminal/git/team';
+import { fullNameOf, GIT_TEAM, type Speaker } from '../components/terminal/git/team';
 import { parseWiring } from '../components/embedded/parseWiring';
 import { wireInWords } from '../components/embedded/wireInWords';
 import { parseSignal, type SignalFrame } from '../components/embedded/parseSignal';
@@ -101,9 +101,7 @@ function gitFence(lang: string, source: string, lng: string): ReactNode | null {
     const read = parseMessages(source);
     if (!('messages' in read)) return null;
     const nameOf = (speaker: Speaker) =>
-      speaker === 'you'
-        ? t('gitTeam.you')
-        : GIT_TEAM.find((m) => m.key === speaker)!.name.split(' ')[0];
+      speaker === 'you' ? t('gitTeam.you') : fullNameOf(speaker).split(' ')[0];
     return (
       <blockquote>
         {read.messages.map((message, i) => (

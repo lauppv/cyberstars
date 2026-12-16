@@ -184,10 +184,26 @@ export function lastNumber(serial: string): number | null {
   return numbers ? Number(numbers[numbers.length - 1]) : null;
 }
 
-/** The check reads a pin that stopped recording, so its trace is missing a part */
+/**
+ * The check reads a part of a pin's trace that is missing: the pin stopped
+ * recording, and what the check asks about comes after its last kept entry. A
+ * level, a duty or a pin that stays low is still known up to that entry.
+ */
 function readsCutPin(check: EmbeddedCheck, report: Report): boolean {
   if (!('pin' in check)) return false;
-  const cut = (pin: number) => report.pins.some((p) => p.pin === pin && p.truncated);
+  const until =
+    check.kind === 'level'
+      ? check.at
+      : check.kind === 'neverHigh' || check.kind === 'duty'
+        ? check.to
+        : undefined;
+  const cut = (pin: number) =>
+    report.pins.some((p) => {
+      if (p.pin !== pin || !p.truncated) return false;
+      const last = p.entries.at(-1);
+      if (until === undefined || !last) return true;
+      return Math.round(until * report.clockHz) > ('at' in last ? last.at : last.to);
+    });
   return cut(check.pin) || (check.kind === 'neverHigh' && !!check.while && cut(check.while.pin));
 }
 

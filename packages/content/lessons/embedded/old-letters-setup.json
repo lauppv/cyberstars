@@ -1,0 +1,14 @@
+{
+  "seconds": 30,
+  "devices": [],
+  "messages": [
+    {
+      "at": 1,
+      "text": "FORWARD"
+    },
+    {
+      "at": 3,
+      "text": "STOP"
+    }
+  ]
+}

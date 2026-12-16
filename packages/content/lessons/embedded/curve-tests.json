@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "name": "Round the rock",
+      "visible": true,
+      "scenario": {
+        "seconds": 14,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 1.5,
+            "z": 0,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty doesn't touch the rock"
+        },
+        {
+          "kind": "reach",
+          "x": 1.5,
+          "z": 1.5,
+          "within": 0.3,
+          "label": "Dusty goes behind the rock"
+        },
+        {
+          "kind": "reach",
+          "x": 3,
+          "z": 0,
+          "within": 0.35,
+          "label": "Dusty gets to the other side"
+        },
+        {
+          "kind": "heading",
+          "degrees": 180,
+          "within": 20,
+          "label": "Dusty looks back at the end"
+        },
+        {
+          "kind": "distance",
+          "min": 4.2,
+          "max": 5.3,
+          "label": "Dusty drives half a circle, not more"
+        }
+      ]
+    },
+    {
+      "name": "One smooth curve",
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 1.5,
+            "z": 0,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 2,
+          "level": 1,
+          "label": "The left side goes forward"
+        },
+        {
+          "kind": "level",
+          "pin": 7,
+          "at": 2,
+          "level": 1,
+          "label": "The right side goes forward"
+        },
+        {
+          "kind": "reach",
+          "x": 0.44,
+          "z": 1.06,
+          "within": 0.3,
+          "label": "Dusty is on the curve after an eighth of the circle"
+        }
+      ]
+    }
+  ]
+}

@@ -196,6 +196,8 @@ describe('LaniakeaPage', () => {
     h.getLaniakea.mockResolvedValue(state({ planets: [testPlanet()] }));
     renderPage();
     await screen.findByRole('button', { name: /Take the helm/ });
+    // The page hears keys from an effect that can run after the button shows
+    await waitFor(() => expect(h.markSeen).toHaveBeenCalled());
     key('Enter');
     await waitFor(() => expect(h.engine.setTarget).toHaveBeenLastCalledWith('print'));
   });

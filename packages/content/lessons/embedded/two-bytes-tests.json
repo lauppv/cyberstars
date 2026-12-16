@@ -1,0 +1,35 @@
+{
+  "cases": [
+    {
+      "name": "Turning to the right",
+      "visible": true,
+      "scenario": {
+        "seconds": 4,
+        "devices": ["motors", "gyro"]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 46.3,
+          "within": 1.2,
+          "label": "Dusty feels that it turns about 46 degrees in a second"
+        }
+      ]
+    },
+    {
+      "name": "At the very start",
+      "scenario": {
+        "seconds": 0.3,
+        "devices": ["motors", "gyro"]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 0.5,
+          "within": 2.5,
+          "label": "At the very start Dusty hardly turns"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "seconds": 20,
+  "devices": ["motors", "lineSensor", "lightSensor", "led"],
+  "light": [
+    {
+      "at": 0,
+      "value": 70
+    },
+    {
+      "at": 7,
+      "value": 33
+    },
+    {
+      "at": 9,
+      "value": 25
+    },
+    {
+      "at": 10,
+      "value": 36
+    },
+    {
+      "at": 11,
+      "value": 24
+    },
+    {
+      "at": 20,
+      "value": 5
+    }
+  ],
+  "hills": [
+    {
+      "x": 2.5,
+      "z": 2,
+      "r": 2.8,
+      "height": 0.8
+    },
+    {
+      "x": -1.5,
+      "z": 5,
+      "r": 2.5,
+      "height": 0.6
+    }
+  ],
+  "line": {
+    "from": {
+      "x": -0.05,
+      "z": 0,
+      "heading": 0
+    },
+    "parts": [
+      {
+        "straight": 1.5
+      },
+      {
+        "turn": 60,
+        "radius": 1
+      },
+      {
+        "straight": 0.8
+      },
+      {
+        "turn": -80,
+        "radius": 1
+      },
+      {
+        "straight": 1.6
+      }
+    ]
+  }
+}

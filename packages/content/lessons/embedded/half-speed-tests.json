@@ -1,0 +1,66 @@
+{
+  "cases": [
+    {
+      "name": "A gentle drive",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.4,
+          "from": 0.1,
+          "to": 2.9,
+          "within": 0.015,
+          "label": "The left side gets 40% of its power"
+        },
+        {
+          "kind": "duty",
+          "pin": 6,
+          "duty": 0.4,
+          "from": 0.1,
+          "to": 2.9,
+          "within": 0.015,
+          "label": "The right side gets 40% of its power"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 3.2,
+          "label": "The left side stops after three seconds"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 6,
+          "from": 3.2,
+          "label": "The right side stops after three seconds"
+        }
+      ]
+    },
+    {
+      "name": "The way it drove",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "reach",
+          "x": 0,
+          "z": 1.08,
+          "within": 0.1,
+          "label": "Dusty goes about one metre ahead"
+        },
+        {
+          "kind": "distance",
+          "max": 1.2,
+          "label": "Dusty doesn't go too far"
+        }
+      ]
+    }
+  ]
+}

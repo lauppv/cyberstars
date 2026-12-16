@@ -1,0 +1,63 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "Nobody presses",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["button", "led"]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "label": "The LED stays off when nobody presses the button"
+        }
+      ]
+    },
+    {
+      "name": "A press",
+      "visible": true,
+      "scenario": {
+        "seconds": 4,
+        "seed": 7,
+        "devices": ["button", "led"],
+        "bounce": false,
+        "presses": [
+          {
+            "at": 1,
+            "for": 1.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0,
+          "to": 0.99,
+          "within": 0.001,
+          "label": "The LED is off before the press"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 1.1,
+          "to": 2.49,
+          "within": 0.001,
+          "label": "The LED is on while the button is held"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0,
+          "from": 2.6,
+          "within": 0.001,
+          "label": "The LED is off after the button is let go"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "name": "Flash and sleep",
+      "visible": true,
+      "scenario": {
+        "seconds": 20,
+        "devices": ["led"],
+        "power": {
+          "capacity": 0.1
+        }
+      },
+      "checks": [
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 1,
+          "high": 0.1,
+          "label": "The lamp flashes once a second, for 100 ms"
+        },
+        {
+          "kind": "battery",
+          "min": 0.6,
+          "label": "At least 60 percent of the battery is left"
+        }
+      ]
+    }
+  ]
+}

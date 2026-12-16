@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "name": "Through the night",
+      "visible": true,
+      "scenario": {
+        "seconds": 19,
+        "devices": ["led"],
+        "power": {
+          "capacity": 0.02
+        }
+      },
+      "checks": [
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 1.02,
+          "high": 0.02,
+          "from": 1.5,
+          "within": 0.03,
+          "label": "The lamp flashes once a second, for 20 ms"
+        },
+        {
+          "kind": "serial",
+          "output": "5\n10\n15",
+          "label": "Dusty counts the seconds it slept"
+        },
+        {
+          "kind": "battery",
+          "min": 0.5,
+          "label": "More than half of the battery is left"
+        }
+      ]
+    }
+  ]
+}

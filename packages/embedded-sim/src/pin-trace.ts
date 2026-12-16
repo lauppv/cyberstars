@@ -26,6 +26,11 @@ const STRETCH_PERIODS = 3;
 /** The entries left to every pin of a run together */
 export interface EntryBudget {
   left: number;
+  /**
+   * Entries each pin has of its own once the shared ones are gone, so a lamp
+   * that changes now and then is still whole beside motors that change all the time
+   */
+  own?: number;
   /** Set once a pin had to drop an entry */
   truncated: boolean;
 }
@@ -40,9 +45,12 @@ interface Stretch {
   highSum: number;
 }
 
-type Entry = { at: number; level: 0 | 1 } | Stretch;
+/** `own`: taken from the pin's own entries, not the shared ones */
+type Level = { at: number; level: 0 | 1; own: boolean };
 
-const isLevel = (entry: Entry | undefined): entry is { at: number; level: 0 | 1 } =>
+type Entry = Level | Stretch;
+
+const isLevel = (entry: Entry | undefined): entry is Level =>
   entry !== undefined && 'level' in entry;
 
 export class PinTrace {
@@ -53,8 +61,11 @@ export class PinTrace {
   private readonly kept: Entry[] = [];
   private open: Stretch | null = null;
   private full = false;
+  private own: number;
 
-  constructor(private readonly budget: EntryBudget) {}
+  constructor(private readonly budget: EntryBudget) {
+    this.own = budget.own ?? 0;
+  }
 
   /** Hears every change of level, past the budget too: the page's scope keeps its own */
   onChange: ((level: 0 | 1, cycle: number) => void) | null = null;
@@ -69,13 +80,15 @@ export class PinTrace {
     if (this.full) return;
     if (this.open && this.extend(this.open, level, cycle)) return;
     this.open = null;
-    if (this.budget.left === 0) {
+    const own = this.budget.left === 0;
+    if (!own) this.budget.left--;
+    else if (this.own > 0) this.own--;
+    else {
       this.full = true;
       this.budget.truncated = true;
       return;
     }
-    this.budget.left--;
-    this.kept.push({ at: cycle, level });
+    this.kept.push({ at: cycle, level, own });
     if (level === 1) this.findStretch();
   }
 
@@ -148,7 +161,10 @@ export class PinTrace {
       highSum: highs.reduce((a, b) => a + b, 0),
     };
     this.kept.splice(-count, count, stretch);
-    this.budget.left += count - 1;
+    // Back to where they came from, or a busy pin would take this one's own
+    const own = Math.min(tail.filter((entry) => entry.own).length, count - 1);
+    this.own += own;
+    this.budget.left += count - 1 - own;
     this.open = stretch;
   }
 }
