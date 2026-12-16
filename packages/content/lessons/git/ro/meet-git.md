@@ -44,49 +44,103 @@ Un commit e ca o pagină de jurnal. Ține minte:
 - un mesaj scurt care spune ce s-a schimbat.
 
 Commit după commit, pozele formează **istoricul** proiectului, și te poți întoarce la
-oricare dintre ele.
+oricare dintre ele. Uite cum a început istoricul echipei. Fiecare punct e un commit, iar
+cel mai nou e mereu sus:
 
-Folderul de care are grijă Git se numește **repository**, pe scurt „repo”. Terminalul
-de pe pagina asta e deja deschis în repo-ul echipei, `cyberstars`.
-
-### Panoul de deasupra terminalului
-
-Deasupra terminalului, în dreapta sus a paginii, e panoul **Repository**. Îți desenează
-istoricul echipei și se schimbă după fiecare comandă pe care o rulezi. Iată-l, exact cum
-arată acum, cu fiecare parte încercuită:
-
-```panel
+```repo
 {
-  "commits": [
-    { "id": "5314f7f", "parents": ["962bf63"], "subject": "Add a footer" },
-    { "id": "962bf63", "parents": ["98e6287"], "subject": "Make the title bigger" },
-    { "id": "98e6287", "parents": ["12e3964"], "subject": "Add the first Python lesson" },
-    { "id": "12e3964", "parents": ["e359ce6"], "subject": "Add the leaderboard" },
-    { "id": "e359ce6", "parents": ["33eed72"], "subject": "Add the page style" },
-    { "id": "33eed72", "parents": [], "subject": "Start the CyberStars site" }
-  ],
-  "branches": { "main": "5314f7f" },
-  "head": "main",
-  "marks": [
-    { "part": "title", "text": "Numele panoului. Apasă pe el ca să strângi panoul când ai nevoie de mai mult loc pentru terminal, și apasă din nou ca să-l deschizi." },
-    { "part": "graph", "text": "Istoricul, desenat ca un graf. Fiecare punct e un commit: cel mai nou sus, cel mai vechi jos. Linia arată care commit a venit după care." },
-    { "part": "id", "text": "**Id-ul** commit-ului, numele lui: șapte litere și cifre, de exemplu `5314f7f`. Ne uităm la el imediat." },
-    { "part": "message", "text": "Mesajul commit-ului: ce a făcut commit-ul. Diego a adăugat un subsol (footer)." },
-    { "part": "head", "text": "`HEAD →` arată unde ești **tu** acum: pe cel mai nou commit al lui `main`." },
-    { "part": "branch", "text": "`main` e numele liniei de istoric pe care lucrează echipa. Stă mereu pe cel mai nou commit al acelei linii. Mai târziu o să-ți faci propriile linii." },
-    { "part": "work", "text": "**Modificate** și **În staging** arată munca ce nu e încă într-un commit. Azi amândouă spun Nimic, pentru că nimeni n-a schimbat vreun fișier de la ultimul commit. Le umpli în lecțiile următoare." },
-    { "part": "stashes", "text": "**Stash-uri** numără munca pe care o pui deoparte pentru mai târziu. Rămâne 0 multă vreme: afli despre el spre finalul cursului." }
+  "steps": [
+    {
+      "caption": "Maya face primul commit. Istoricul are un singur punct.",
+      "commits": [
+        {
+          "id": "33eed72",
+          "parents": [],
+          "subject": "Start the CyberStars site"
+        }
+      ],
+      "branches": {
+        "main": "33eed72"
+      },
+      "head": "main"
+    },
+    {
+      "caption": "Camille adaugă culorile. Commit-ul ei vine deasupra celui făcut de Maya, iar linia le leagă.",
+      "commits": [
+        {
+          "id": "e359ce6",
+          "parents": [
+            "33eed72"
+          ],
+          "subject": "Add the page style"
+        },
+        {
+          "id": "33eed72",
+          "parents": [],
+          "subject": "Start the CyberStars site"
+        }
+      ],
+      "branches": {
+        "main": "e359ce6"
+      },
+      "head": "main"
+    },
+    {
+      "caption": "Oliver adaugă clasamentul. Istoricul crește cu câte un punct la fiecare commit.",
+      "commits": [
+        {
+          "id": "12e3964",
+          "parents": [
+            "e359ce6"
+          ],
+          "subject": "Add the leaderboard"
+        },
+        {
+          "id": "e359ce6",
+          "parents": [
+            "33eed72"
+          ],
+          "subject": "Add the page style"
+        },
+        {
+          "id": "33eed72",
+          "parents": [],
+          "subject": "Start the CyberStars site"
+        }
+      ],
+      "branches": {
+        "main": "12e3964"
+      },
+      "head": "main"
+    }
   ]
 }
 ```
 
-Nu trebuie să ții minte toate astea acum. Întoarce-te la lecția asta oricând nu e clară
-o parte din panou.
+Două nume urcă odată cu fiecare commit nou. `main` e numele acestei linii de istoric, cea
+pe care lucrează echipa. `HEAD` înseamnă „ești aici”. O să ai nevoie de amândouă mai
+târziu în curs.
+
+Desene ca acesta vezi în primele lecții, până când commit-urile și branch-urile ți se par
+ușoare. În munca de zi cu zi nu ți le desenează nimeni: îl întrebi pe Git în terminal, și
+așa faci și aici.
+
+Folderul de care are grijă Git se numește **repository**, pe scurt „repo”. Terminalul
+de pe pagina asta e deja deschis în repo-ul echipei, `cyberstars`.
+
+### Fișierele de deasupra terminalului
+
+Deasupra terminalului e o listă cu fișierele din repository. Lângă fiecare nume scrie
+unde e fișierul acum. Azi la toate scrie „în commit”: sunt salvate în istoric și nimeni
+nu le-a schimbat de atunci. Lista se actualizează după fiecare comandă pe care o rulezi.
+Celelalte cuvinte pe care le vezi acolo le înveți în lecțiile următoare.
+
+Apasă pe cuvântul Fișiere ca să închizi lista când ai nevoie de mai mult loc, și apasă
+din nou ca s-o deschizi.
 
 ### Cum citești istoricul
 
-Panoul arată o variantă scurtă a istoricului. Terminalul îl poate arăta pe tot. Ca să-l
-ceri de la Git, scrii:
+Ca să vezi istoricul unui repository, i-l ceri lui Git. Scrii:
 
 ```bash
 git log
@@ -138,8 +192,7 @@ tu: Git face asta pentru tine.
 
 Nimeni nu vrea să scrie 40 de caractere, așa că de obicei folosim doar primele șapte,
 **id-ul scurt**. Aproape mereu îi ajung lui Git ca să știe la ce commit te referi. În
-locul de joacă, `git log` a scris `bea0828d63e9...` întreg, iar panoul locului de joacă
-arată doar `bea0828`.
+locul de joacă, `git log` a scris `bea0828d63e9...` întreg. Id-ul lui scurt e `bea0828`.
 
 ---
 
