@@ -38,7 +38,7 @@ const problemOf = (source: string) => {
 };
 
 describe('parseGuess', () => {
-  it('reads the command, the pictures as the live graph draws them and the answer', () => {
+  it('reads the command, the pictures as the page draws them and the answer', () => {
     const read = parseGuess(guess({ command: '  git merge feature ' }));
     expect('guess' in read).toBe(true);
     if (!('guess' in read)) return;
