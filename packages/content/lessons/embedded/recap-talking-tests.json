@@ -1,0 +1,144 @@
+{
+  "cases": [
+    {
+      "name": "The list of the day",
+      "visible": true,
+      "scenario": {
+        "seconds": 17,
+        "devices": ["motors", "wheelCounters"],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "DRIVE 100"
+          },
+          {
+            "at": 0.6,
+            "text": "RIGHT"
+          },
+          {
+            "at": 0.7,
+            "text": "DRIVE 80"
+          },
+          {
+            "at": 0.8,
+            "text": "JUMP"
+          },
+          {
+            "at": 0.9,
+            "text": "LEFT"
+          },
+          {
+            "at": 1,
+            "text": "REPORT"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "reach",
+          "x": 0,
+          "z": 1,
+          "within": 0.15,
+          "label": "DRIVE 100: one metre forward"
+        },
+        {
+          "kind": "reach",
+          "x": 0.8,
+          "z": 1,
+          "within": 0.25,
+          "label": "RIGHT and DRIVE 80: then 80 centimetres to the right"
+        },
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 16,
+          "label": "LEFT: at the end Dusty looks ahead again"
+        },
+        {
+          "kind": "number",
+          "perMetre": 100,
+          "within": 12,
+          "label": "REPORT: Dusty knows how far it has driven"
+        }
+      ]
+    },
+    {
+      "name": "Bad orders",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors", "wheelCounters"],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "DRIVE 500"
+          },
+          {
+            "at": 1,
+            "text": "RIGHTS"
+          },
+          {
+            "at": 1.5,
+            "text": "left"
+          },
+          {
+            "at": 2,
+            "text": "DRIVE"
+          },
+          {
+            "at": 2.5,
+            "text": "REPORT"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "ERROR\nERROR\nERROR\nERROR\nDriven: 0",
+          "label": "Bad orders get an ERROR, and the report says 0"
+        },
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 1,
+          "label": "Dusty doesn't turn"
+        },
+        {
+          "kind": "distance",
+          "max": 0.02,
+          "label": "Dusty doesn't move"
+        }
+      ]
+    },
+    {
+      "name": "OK comes at the end",
+      "scenario": {
+        "seconds": 6,
+        "devices": ["motors", "wheelCounters"],
+        "messages": [
+          {
+            "at": 0.2,
+            "text": "DRIVE 60"
+          },
+          {
+            "at": 0.3,
+            "text": "LEFT"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "OK\nOK",
+          "label": "Each good order gets an OK"
+        },
+        {
+          "kind": "heading",
+          "degrees": 270,
+          "within": 12,
+          "label": "LEFT turns to the left"
+        }
+      ]
+    }
+  ]
+}

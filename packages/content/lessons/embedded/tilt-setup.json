@@ -1,0 +1,12 @@
+{
+  "seconds": 14,
+  "devices": ["motors", "gyro"],
+  "hills": [
+    {
+      "x": 0,
+      "z": 5,
+      "r": 4,
+      "height": 2.6
+    }
+  ]
+}
