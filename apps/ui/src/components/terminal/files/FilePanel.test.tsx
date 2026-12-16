@@ -64,6 +64,7 @@ describe('FilePanel', () => {
       changed: [
         { path: 'plan.txt', change: 'modified' },
         { path: 'lost.txt', change: 'deleted' },
+        { path: 'clash.txt', change: 'conflict' },
       ],
       tracked: [{ path: 'plan.txt' }, { path: 'lost.txt' }],
       stashes: 0,
@@ -74,6 +75,8 @@ describe('FilePanel', () => {
     expect(row('plan.txt')).toHaveTextContent('modified, not staged');
     expect(row('lost.txt')).toHaveTextContent('deleted, not staged');
     expect(screen.getByRole('button', { name: 'lost.txt' })).toBeDisabled();
+    // Removed while in conflict, which Git still waits for
+    expect(row('clash.txt')).toHaveTextContent('in conflict');
     // Outside the repository: no words
     expect(row('notes.txt')?.textContent).toBe('notes.txt');
     expect(screen.getByText('search')).toBeInTheDocument();

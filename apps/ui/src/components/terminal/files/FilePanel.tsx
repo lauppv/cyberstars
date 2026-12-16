@@ -98,9 +98,14 @@ export function FilePanel({
   const { tree, gone } = useMemo(() => {
     if (files.kind !== 'files') return { tree: [], gone: new Set<string>() };
     const here = new Set(files.entries.map((e) => e.path));
-    // Deleted from the folder, and not yet from the last commit
+    // Deleted from the folder, and not yet from the last commit, or still in
+    // conflict
     const gone = [...states]
-      .filter(([path, s]) => !here.has(path) && s.some(({ change }) => change === 'deleted'))
+      .filter(
+        ([path, s]) =>
+          !here.has(path) &&
+          s.some(({ place, change }) => change === 'deleted' || place === 'conflict'),
+      )
       .map(([path]) => ({ path, kind: 'other' as const, version: '' }));
     return {
       tree: buildFileTree([...files.entries, ...gone]),
