@@ -30,8 +30,8 @@ void setup() {
   pinMode(7, OUTPUT);
   digitalWrite(4, HIGH);
   digitalWrite(7, HIGH);
-  analogWrite(5, 51);
-  analogWrite(6, 153);
+  analogWrite(5, 153);
+  analogWrite(6, 51);
   delay(2000);
   Serial.println(readWord(1));
 }

@@ -72,7 +72,7 @@ export function placeRocks(scenario: Scenario): Rock[] {
 export class Rover {
   x: number;
   z: number;
-  /** In radians, 0 faces +z; a faster right side turns it toward +x */
+  /** In radians, 0 faces +z; a faster left side turns it right, toward +x */
   heading: number;
   /** Each side's speed now, in metres a second, negative backwards */
   left = 0;
@@ -139,7 +139,7 @@ export class Rover {
     const speed = ((this.left + this.right) / 2) * grip;
     const heading =
       this.heading +
-      ((this.right - this.left) / TRACK) * grip * dt -
+      ((this.left - this.right) / TRACK) * grip * dt -
       SIDE_DRIFT * across * Math.abs(speed) * dt;
     const x = this.x + Math.sin(heading) * speed * dt;
     const z = this.z + Math.cos(heading) * speed * dt;
@@ -211,7 +211,7 @@ export class Rover {
     const nearAlong = Math.max(-HALF_LENGTH, Math.min(HALF_LENGTH, along));
     const apart = Math.hypot(across - nearAcross, along - nearAlong);
     if (apart === 0) return Infinity;
-    const turn = (this.right - this.left) / TRACK;
+    const turn = (this.left - this.right) / TRACK;
     const speedAcross = turn * nearAlong;
     const speedAlong = (this.left + this.right) / 2 - turn * nearAcross;
     return (speedAcross * (across - nearAcross) + speedAlong * (along - nearAlong)) / apart;

@@ -38,7 +38,7 @@ void loop() {
   // Tenths of °/s over 10 ms
   heading += (turnRate() - drift) / 1000.0;
   int steer = constrain(heading * 25, -75, 75);
-  analogWrite(5, BASE + steer);
-  analogWrite(6, BASE - steer);
+  analogWrite(5, BASE - steer);
+  analogWrite(6, BASE + steer);
   delay(10);
 }

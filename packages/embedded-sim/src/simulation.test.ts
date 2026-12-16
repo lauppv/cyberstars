@@ -48,8 +48,8 @@ describe('Simulation', () => {
     const before = simulation.rover.heading;
     simulation.runFor(0.5);
     expect(simulation.done).toBe(false);
-    // Duty 80/256 on the left and 200/256 on the right
-    const expected = (((200 / 256 - 80 / 256) * MAX_SPEED) / TRACK) * 0.5;
+    // Duty 80/256 on the left and 200/256 on the right: it turns left
+    const expected = (((80 / 256 - 200 / 256) * MAX_SPEED) / TRACK) * 0.5;
     expect(simulation.rover.heading - before).toBeCloseTo(expected, 2);
     simulation.runFor(5);
     expect(simulation.done).toBe(true);
@@ -128,6 +128,22 @@ describe('Simulation', () => {
     expect(led.map((e) => e.level)).toEqual([1, 0]);
     expect(seconds(led[0].at)).toBeLessThan(0.01);
     expect(seconds(led[1].at) - 0.1).toBeLessThan(50e-6);
+  });
+
+  it('leaves the LED dark on a pull-up alone, when the sketch forgot pinMode', () => {
+    const simulation = new Simulation(
+      sketch('no-pinmode'),
+      parseScenario({ seconds: 0.5, devices: ['led', 'motors'] }),
+    );
+    simulation.runFor(0.05);
+    // The pin is still an input, held high by its pull-up for the chip to read
+    expect(simulation.board.isOutput(PIN.LED)).toBe(false);
+    expect(simulation.board.floats(PIN.LED)).toBe(false);
+    simulation.runUntil(simulation.end);
+    const report = simulation.report();
+    expect(pinEntries(report, PIN.LED)).toEqual([]);
+    // A wire a part only reads is high on its pull-up
+    expect(pinEntries(report, PIN.MOTOR_DIR_LEFT).map((e) => 'level' in e && e.level)).toEqual([1]);
   });
 
   it('reads noise on an input nothing drives and no pull-up holds, the same for the same seed', () => {
@@ -392,6 +408,18 @@ describe('Simulation', () => {
     const counts = report.serial.trim().split('\r\n').map(Number);
     expect(counts[0]).toBe(2);
     expect(counts.reduce((a, b) => a + b)).toBe(10);
+  });
+
+  it('sends nothing a sketch prints without Serial.begin, and the sketch runs on', () => {
+    const simulation = new Simulation(sketch('no-begin'), parseScenario({ seconds: 0.1 }));
+    let heard = '';
+    simulation.onSerial = (char) => (heard += char);
+    simulation.runUntil(simulation.end);
+    const report = simulation.report();
+    expect(report.serial).toBe('');
+    expect(report.serialTail).toBe('');
+    expect(heard).toBe('');
+    expect(simulation.board.level(PIN.LED)).toBe(1);
   });
 
   it('takes a line sent while it runs, as the serial monitor sends one', () => {

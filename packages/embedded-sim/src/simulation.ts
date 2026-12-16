@@ -156,6 +156,9 @@ export class Simulation {
       : null;
     const { cpu, usart } = this.board;
     usart.onByteTransmit = (byte) => {
+      // With the transmitter off, before Serial.begin or after Serial.end, a
+      // byte the sketch writes never leaves the chip; the emulator reports it all the same
+      if (!usart.txEnable) return;
       const char = String.fromCharCode(byte);
       if (this.serial.length < SERIAL_MAX) this.serial += char;
       else this.serialTruncated = true;
