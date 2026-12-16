@@ -1,0 +1,14 @@
+{
+  "seconds": 18,
+  "devices": ["motors", "gyro", "button"],
+  "gyro": {
+    "drift": 1,
+    "noise": 0.2
+  },
+  "presses": [
+    {
+      "at": 8,
+      "for": 0.3
+    }
+  ]
+}

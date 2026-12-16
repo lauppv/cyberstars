@@ -1,0 +1,75 @@
+{
+  "cases": [
+    {
+      "name": "A long slope",
+      "visible": true,
+      "scenario": {
+        "seconds": 15,
+        "devices": ["motors", "gyro"],
+        "gyro": {
+          "drift": 1,
+          "noise": 0.2
+        },
+        "hills": [
+          {
+            "x": 4,
+            "z": 6,
+            "r": 8,
+            "height": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 2.3,
+          "from": 8,
+          "to": 15,
+          "label": "From 8 seconds on, Dusty looks straight ahead"
+        },
+        {
+          "kind": "distance",
+          "min": 2.8,
+          "label": "Dusty keeps driving"
+        }
+      ]
+    },
+    {
+      "name": "The slope on the other side",
+      "visible": true,
+      "scenario": {
+        "seconds": 15,
+        "seed": 6,
+        "devices": ["motors", "gyro"],
+        "gyro": {
+          "drift": -1,
+          "noise": 0.2
+        },
+        "hills": [
+          {
+            "x": -4,
+            "z": 6,
+            "r": 8,
+            "height": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 2.3,
+          "from": 8,
+          "to": 15,
+          "label": "It works on the other side of the hill too"
+        },
+        {
+          "kind": "distance",
+          "min": 2.8,
+          "label": "Dusty keeps driving"
+        }
+      ]
+    }
+  ]
+}

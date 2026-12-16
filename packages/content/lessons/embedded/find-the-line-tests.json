@@ -1,0 +1,75 @@
+{
+  "cases": [
+    {
+      "name": "A line two metres ahead",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["motors", "lineSensor"],
+        "line": {
+          "from": {
+            "x": -2,
+            "z": 2,
+            "heading": 90
+          },
+          "parts": [
+            {
+              "straight": 4
+            }
+          ]
+        }
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 1.6,
+          "max": 1.7,
+          "label": "Dusty stops with the sensor on the line"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 7,
+          "label": "Dusty stays there"
+        },
+        {
+          "kind": "serial",
+          "output": "Found it",
+          "label": "Dusty says it once"
+        }
+      ]
+    },
+    {
+      "name": "A line close by",
+      "scenario": {
+        "seconds": 6,
+        "devices": ["motors", "lineSensor"],
+        "line": {
+          "from": {
+            "x": -2,
+            "z": 1.1,
+            "heading": 90
+          },
+          "parts": [
+            {
+              "straight": 4
+            }
+          ]
+        }
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 0.7,
+          "max": 0.8,
+          "label": "Dusty finds a line at another place too"
+        },
+        {
+          "kind": "serial",
+          "output": "Found it",
+          "label": "Dusty says it once"
+        }
+      ]
+    }
+  ]
+}

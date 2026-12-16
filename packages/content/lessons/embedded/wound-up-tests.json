@@ -1,0 +1,67 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "The button comes late",
+      "visible": true,
+      "scenario": {
+        "seconds": 16,
+        "devices": ["motors", "gyro", "button"],
+        "gyro": {
+          "drift": 1,
+          "noise": 0.2
+        },
+        "presses": [
+          {
+            "at": 8,
+            "for": 0.3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 7.9,
+          "label": "Dusty waits for the button"
+        },
+        {
+          "kind": "heading",
+          "degrees": 40,
+          "within": 8,
+          "from": 11,
+          "to": 16,
+          "label": "Three seconds later Dusty looks at 40 degrees and stays there"
+        }
+      ]
+    },
+    {
+      "name": "The button comes at once",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["motors", "gyro", "button"],
+        "gyro": {
+          "drift": 1,
+          "noise": 0.2
+        },
+        "presses": [
+          {
+            "at": 1.2,
+            "for": 0.3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 40,
+          "within": 8,
+          "from": 5,
+          "to": 9,
+          "label": "Without a long wait it works as before"
+        }
+      ]
+    }
+  ]
+}

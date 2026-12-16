@@ -1,0 +1,8 @@
+{
+  "seconds": 10,
+  "devices": ["motors", "gyro"],
+  "gyro": {
+    "drift": 1.5,
+    "noise": 0.3
+  }
+}

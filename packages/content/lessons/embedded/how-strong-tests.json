@@ -1,0 +1,48 @@
+{
+  "cases": [
+    {
+      "name": "Turn and stay",
+      "visible": true,
+      "scenario": {
+        "seconds": 10,
+        "devices": ["motors", "gyro"],
+        "gyro": {
+          "drift": 1.5,
+          "noise": 0.3
+        }
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 90,
+          "within": 3.5,
+          "from": 4,
+          "to": 10,
+          "label": "From 4 seconds on, Dusty looks to the right and stays there"
+        }
+      ]
+    },
+    {
+      "name": "Another gyroscope",
+      "scenario": {
+        "seconds": 10,
+        "seed": 8,
+        "devices": ["motors", "gyro"],
+        "gyro": {
+          "drift": -2,
+          "noise": 0.3
+        }
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 90,
+          "within": 3.5,
+          "from": 4,
+          "to": 10,
+          "label": "It works with another gyroscope too"
+        }
+      ]
+    }
+  ]
+}
