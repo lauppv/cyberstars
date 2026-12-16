@@ -22,7 +22,18 @@ git commit -a --fixup=HEAD~2
 ```
 
 Git writes the message for you: `fixup! Add a lesson about lists`, so everyone can see what it
-is for.
+is for. For now it is a fourth commit on top:
+
+```bash
+git log --oneline -4
+```
+
+```text
+d41ed5b fixup! Add a lesson about lists
+6be8f88 Link the lists lesson
+66c2a44 Add an example list
+1831c7b Add a lesson about lists
+```
 
 Step two, a rebase with **-i** and **--autosquash**:
 
@@ -48,111 +59,22 @@ Each line is a commit and what to do with it: `pick` means "keep it", and `fixup
 list opens in a text editor, and you save it and close the editor. This terminal has no
 editor, so Git uses the list just as it prepared it, which is already right.
 
-```repo
-{
-  "steps": [
-    {
-      "caption": "A fixup commit on top, aimed at Add a lesson about lists.",
-      "command": "git commit -a --fixup=HEAD~2",
-      "commits": [
-        {
-          "id": "f1",
-          "parents": [
-            "q3"
-          ],
-          "subject": "fixup! Add a lesson about lists"
-        },
-        {
-          "id": "q3",
-          "parents": [
-            "q2"
-          ],
-          "subject": "Link the lists lesson"
-        },
-        {
-          "id": "q2",
-          "parents": [
-            "q1"
-          ],
-          "subject": "Add an example list"
-        },
-        {
-          "id": "q1",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add a lesson about lists"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a lesson about loops"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Say hello on the home page"
-        }
-      ],
-      "branches": {
-        "lists": "f1",
-        "main": "c1"
-      },
-      "head": "lists"
-    },
-    {
-      "caption": "Three commits again, the fix inside the first. All three have new ids.",
-      "command": "git rebase -i --autosquash main",
-      "commits": [
-        {
-          "id": "q6",
-          "parents": [
-            "q5"
-          ],
-          "subject": "Link the lists lesson"
-        },
-        {
-          "id": "q5",
-          "parents": [
-            "q4"
-          ],
-          "subject": "Add an example list"
-        },
-        {
-          "id": "q4",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add a lesson about lists"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a lesson about loops"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Say hello on the home page"
-        }
-      ],
-      "branches": {
-        "lists": "q6",
-        "main": "c1"
-      },
-      "head": "lists"
-    }
-  ]
-}
+The rebase answers `Successfully rebased and updated refs/heads/lists.`, and
+there are three commits on top of `main` again:
+
+```bash
+git log --oneline -4
 ```
 
-The rebase answers `Successfully rebased and updated refs/heads/lists.`, and
-`git log --oneline -4` shows three commits on top of `main` again, with the title fixed
-inside the first.
+```text
+30b9383 Link the lists lesson
+0273239 Add an example list
+70a464c Add a lesson about lists
+017afad Add a lesson about loops
+```
+
+The title is now fixed inside the first one. All three have new ids, because Git made
+them again.
 
 It rewrites history, so use it only on commits nobody else has, or with
 `--force-with-lease` on a branch that is yours alone.

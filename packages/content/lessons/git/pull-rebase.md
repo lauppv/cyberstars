@@ -11,107 +11,48 @@ useful.
 like letting someone go ahead of you in a queue: they step in, and you stand right
 behind them.
 
-```repo
-{
-  "steps": [
-    {
-      "caption": "Your commit and Lukas's both start from Add a lesson about loops.",
-      "commits": [
-        {
-          "id": "c3",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Say who to ask for help"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add the contact page"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a lesson about loops"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Say hello on the home page"
-        }
-      ],
-      "branches": {
-        "main": "c2"
-      },
-      "head": "main",
-      "remotes": {
-        "origin/main": "c3"
-      }
-    },
-    {
-      "caption": "Your commit is made again on top of Lukas's. The history is one straight line.",
-      "command": "git pull --rebase",
-      "commits": [
-        {
-          "id": "c4",
-          "parents": [
-            "c3"
-          ],
-          "subject": "Add the contact page"
-        },
-        {
-          "id": "c3",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Say who to ask for help"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a lesson about loops"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Say hello on the home page"
-        }
-      ],
-      "branches": {
-        "main": "c4"
-      },
-      "head": "main",
-      "remotes": {
-        "origin/main": "c3"
-      }
-    }
-  ]
-}
-```
-
 Try it in the playground. In its practice repository, as in the last lesson, you
-committed a contact page and Lukas pushed a README change. This time run
-`git pull --rebase`:
+committed a contact page and Lukas pushed a README change. Fetch first, to see the two
+lines:
 
 ```playground
 diverged
 ```
 
+```bash
+git fetch
+git log --oneline --graph --all --decorate -3
+```
+
 ```text
-From /home/student/server/practice
-   017afad..8b6cc2b  main       -> origin/main
+* 8b6cc2b (origin/main, origin/HEAD) Say who to ask for help
+| * 61728fc (HEAD -> main) Add the contact page
+|/
+* 017afad Add a lesson about loops
+```
+
+Both commits start from `017afad`. A plain pull would join them with a merge commit. Run
+`git pull --rebase` instead:
+
+```text
 Rebasing (1/1)
 Successfully rebased and updated refs/heads/main.
 ```
 
-`git log --oneline -3` then shows Lukas's `8b6cc2b Say who to ask for help` with your
-`Add the contact page` right on top, and no merge commit.
+Look at the history again:
+
+```bash
+git log --oneline --graph --all --decorate -3
+```
+
+```text
+* 933650d (HEAD -> main) Add the contact page
+* 8b6cc2b (origin/main, origin/HEAD) Say who to ask for help
+* 017afad Add a lesson about loops
+```
+
+Now it is one straight line: Lukas's commit, your commit right on top, and no merge
+commit.
 
 Your commit gets a new id, because its parent changed (remember: the id is calculated
 from everything in the commit, the parent too). But it holds the same change and the

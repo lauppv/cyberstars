@@ -13,178 +13,43 @@ git rebase main
 ```
 
 Try it in the playground. In its practice repository you are on `lists`, which started
-before Sofia's and Diego's newest commits on `main`. `git rebase main` answers
-`Successfully rebased and updated refs/heads/lists.`, and
-`git log --oneline --graph --all -4` then draws one straight line, your lesson on top:
+before Sofia's and Diego's newest commits on `main`. Look at the two lines first:
 
 ```playground
 behind-branch
 ```
 
-```guess
-{
-  "command": "git rebase main",
-  "answer": 1,
-  "why": "Rebase makes your two commits again on top of main's newest commit. main does not move, and no merge commit is made.",
-  "choices": [
-    {
-      "commits": [
-        {
-          "id": "m1",
-          "parents": [
-            "s2",
-            "c3"
-          ],
-          "subject": "Merge branch 'main' into search"
-        },
-        {
-          "id": "c3",
-          "parents": [
-            "c2"
-          ],
-          "subject": "Style the footer"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add the loops lesson"
-        },
-        {
-          "id": "s2",
-          "parents": [
-            "s1"
-          ],
-          "subject": "Link the search page"
-        },
-        {
-          "id": "s1",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add a search page"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a footer"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Make the title bigger"
-        }
-      ],
-      "branches": {
-        "main": "c3",
-        "search": "m1"
-      },
-      "head": "search"
-    },
-    {
-      "commits": [
-        {
-          "id": "s4",
-          "parents": [
-            "s3"
-          ],
-          "subject": "Link the search page"
-        },
-        {
-          "id": "s3",
-          "parents": [
-            "c3"
-          ],
-          "subject": "Add a search page"
-        },
-        {
-          "id": "c3",
-          "parents": [
-            "c2"
-          ],
-          "subject": "Style the footer"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add the loops lesson"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a footer"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Make the title bigger"
-        }
-      ],
-      "branches": {
-        "main": "c3",
-        "search": "s4"
-      },
-      "head": "search"
-    },
-    {
-      "commits": [
-        {
-          "id": "s4",
-          "parents": [
-            "s3"
-          ],
-          "subject": "Link the search page"
-        },
-        {
-          "id": "s3",
-          "parents": [
-            "c3"
-          ],
-          "subject": "Add a search page"
-        },
-        {
-          "id": "c3",
-          "parents": [
-            "c2"
-          ],
-          "subject": "Style the footer"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add the loops lesson"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a footer"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Make the title bigger"
-        }
-      ],
-      "branches": {
-        "main": "s4",
-        "search": "s4"
-      },
-      "head": "search"
-    }
-  ]
-}
+```bash
+git log --oneline --graph --all --decorate -4
 ```
+
+```text
+* 195d7f2 (main) Add kim to the scores
+* a71fcb8 Fix the heading colour
+| * 4917e06 (HEAD -> lists) Add a lesson about lists
+|/
+* 017afad Add a lesson about loops
+```
+
+Your commit and their two commits start from the same place, `017afad`, and then go
+separate ways. Now rebase, and look again:
+
+```bash
+git rebase main
+git log --oneline --graph --all --decorate -4
+```
+
+```text
+* cb1b82c (HEAD -> lists) Add a lesson about lists
+* 195d7f2 (main) Add kim to the scores
+* a71fcb8 Fix the heading colour
+* 017afad Add a lesson about loops
+```
+
+Git answers `Successfully rebased and updated refs/heads/lists.`, and the two lines are
+now one. Your commit sits on top of `main`. Look at its id: `4917e06` is gone, and the
+new one is different (yours is different from this one too). Git really made the commit
+again. `main` didn't move, and there is no merge commit.
 
 The result reads as if you had started your work today, from the newest `main`: one
 straight line, easy to review, and easy to merge later as a fast-forward.

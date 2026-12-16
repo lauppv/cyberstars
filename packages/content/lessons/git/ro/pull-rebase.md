@@ -11,107 +11,48 @@ spun nimic folositor.
 unul. E ca atunci când lași pe cineva să treacă înaintea ta la coadă: intră el, iar tu
 stai imediat în spatele lui.
 
-```repo
-{
-  "steps": [
-    {
-      "caption": "Commit-ul tău și cel al lui Lukas pornesc amândouă din Add a lesson about loops.",
-      "commits": [
-        {
-          "id": "c3",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Say who to ask for help"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add the contact page"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a lesson about loops"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Say hello on the home page"
-        }
-      ],
-      "branches": {
-        "main": "c2"
-      },
-      "head": "main",
-      "remotes": {
-        "origin/main": "c3"
-      }
-    },
-    {
-      "caption": "Commit-ul tău e făcut din nou deasupra celui al lui Lukas. Istoricul e o singură linie dreaptă.",
-      "command": "git pull --rebase",
-      "commits": [
-        {
-          "id": "c4",
-          "parents": [
-            "c3"
-          ],
-          "subject": "Add the contact page"
-        },
-        {
-          "id": "c3",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Say who to ask for help"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a lesson about loops"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Say hello on the home page"
-        }
-      ],
-      "branches": {
-        "main": "c4"
-      },
-      "head": "main",
-      "remotes": {
-        "origin/main": "c3"
-      }
-    }
-  ]
-}
-```
-
 Încearcă în locul de joacă. În repo-ul lui de exerciții, ca în lecția trecută, ai făcut
-commit la o pagină de contact, iar Lukas a făcut push la o schimbare în README. De data
-asta rulează `git pull --rebase`:
+commit la o pagină de contact, iar Lukas a făcut push la o schimbare în README. Dă întâi
+fetch, ca să vezi cele două linii:
 
 ```playground
 diverged
 ```
 
+```bash
+git fetch
+git log --oneline --graph --all --decorate -3
+```
+
 ```text
-From /home/student/server/practice
-   017afad..8b6cc2b  main       -> origin/main
+* 8b6cc2b (origin/main, origin/HEAD) Say who to ask for help
+| * 61728fc (HEAD -> main) Add the contact page
+|/
+* 017afad Add a lesson about loops
+```
+
+Ambele commit-uri pornesc din `017afad`. Un pull simplu le-ar uni cu un commit de merge.
+Rulează în schimb `git pull --rebase`:
+
+```text
 Rebasing (1/1)
 Successfully rebased and updated refs/heads/main.
 ```
 
-Apoi `git log --oneline -3` arată `8b6cc2b Say who to ask for help` al lui Lukas cu
-`Add the contact page` al tău chiar deasupra, și niciun commit de merge.
+Uită-te din nou la istoric:
+
+```bash
+git log --oneline --graph --all --decorate -3
+```
+
+```text
+* 933650d (HEAD -> main) Add the contact page
+* 8b6cc2b (origin/main, origin/HEAD) Say who to ask for help
+* 017afad Add a lesson about loops
+```
+
+Acum e o singură linie dreaptă: commit-ul lui Lukas, al tău chiar deasupra și niciun
+commit de merge.
 
 Commit-ul tău primește un id nou, pentru că i s-a schimbat părintele (ține minte: id-ul
 e calculat din tot ce e în commit, inclusiv părintele). Dar conține aceeași schimbare și

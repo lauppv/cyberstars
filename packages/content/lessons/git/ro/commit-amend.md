@@ -15,8 +15,19 @@ Git face un commit nou în locul ultimului: tot ce era în el, plus ce e acum î
 cu mesajul nou. Commit-ul vechi pleacă de pe branch.
 
 Încearcă în locul de joacă. În repo-ul lui de exerciții, ultimul tău commit se numește
-"Add a lesson about lsits", iar `lessons/index.md` a rămas pe dinafară. Rulează cele
-două comenzi de mai sus. Răspunsul lui Git începe cu id-ul nou și mesajul, apoi numără
+"Add a lesson about lsits", iar `lessons/index.md` a rămas pe dinafară. Așa arată
+istoricul lui înainte:
+
+```bash
+git log --oneline -2
+```
+
+```text
+c064b68 Add a lesson about lsits
+017afad Add a lesson about loops
+```
+
+Rulează cele două comenzi de la începutul lecției. Răspunsul lui Git începe cu id-ul nou și mesajul, apoi numără
 ambele fișiere:
 
 ```playground
@@ -29,72 +40,19 @@ forgot-file
  create mode 100644 lessons/lists.md
 ```
 
-`git log --oneline -2` arată un singur commit deasupra lui `Add a lesson about loops`,
-nu două.
+Iar istoricul după:
 
-```repo
-{
-  "steps": [
-    {
-      "caption": "Commit-ul tău are o greșeală de scriere și îi lipsește lessons/index.md.",
-      "commits": [
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add a lesson about lsits"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a lesson about loops"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Say hello on the home page"
-        }
-      ],
-      "branches": {
-        "main": "c2"
-      },
-      "head": "main"
-    },
-    {
-      "caption": "--amend îl înlocuiește cu un commit nou. Tot un singur commit deasupra.",
-      "command": "git commit --amend -m \"Add a lesson about lists\"",
-      "commits": [
-        {
-          "id": "c3",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add a lesson about lists"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a lesson about loops"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Say hello on the home page"
-        }
-      ],
-      "branches": {
-        "main": "c3"
-      },
-      "head": "main"
-    }
-  ]
-}
+```bash
+git log --oneline -2
 ```
+
+```text
+c7f6c77 Add a lesson about lists
+017afad Add a lesson about loops
+```
+
+Deasupra lui `Add a lesson about loops` e tot un singur commit, nu două. Mesajul lui e
+acum corect, iar id-ul e altul: e un commit nou (al tău primește id-ul lui).
 
 Fără `-m`, Git păstrează mesajul vechi. E util când lipsea doar un fișier.
 
