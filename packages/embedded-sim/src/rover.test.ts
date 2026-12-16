@@ -23,11 +23,11 @@ describe('Rover', () => {
     expect(rover.distance).toBeCloseTo(rover.z, 9);
   });
 
-  it('turns toward +x when the right side is faster, at the speed the sides say', () => {
+  it('turns right, toward +x, when the left side is faster, at the speed the sides say', () => {
     const rover = new Rover(start, []);
-    for (let i = 0; i < 2000; i++) rover.step(0.001, 0.2, 0.6);
+    for (let i = 0; i < 2000; i++) rover.step(0.001, 0.6, 0.2);
     const before = rover.heading;
-    for (let i = 0; i < 1000; i++) rover.step(0.001, 0.2, 0.6);
+    for (let i = 0; i < 1000; i++) rover.step(0.001, 0.6, 0.2);
     expect(rover.heading - before).toBeCloseTo((0.4 * MAX_SPEED) / TRACK, 2);
   });
 
@@ -84,7 +84,7 @@ describe('Rover', () => {
         const pull =
           (SIDE_DRIFT * Math.tan(-held.roll) * ((held.left + held.right) / 2) * TRACK) /
           (2 * MAX_SPEED);
-        held.step(0.001, 0.5 - pull, 0.5 + pull);
+        held.step(0.001, 0.5 + pull, 0.5 - pull);
       }
       // A tenth of what the slope turned the other: the motors lag behind the pull
       expect(Math.abs(held.heading)).toBeLessThan(Math.abs(rover.heading) / 10);
@@ -144,7 +144,7 @@ describe('Rover', () => {
       expect(fast.touching).toBeNull();
       // Turning on the spot beside a rock swings its rear right corner into it
       const side = new Rover(start, [{ x: 0.95, z: -0.4, r: 0.4 }], true);
-      expect(meet(side, 0.3, -0.3)).toBe('crash');
+      expect(meet(side, -0.3, 0.3)).toBe('crash');
     });
 
     it('crashes into a rock ahead its front corner swings into fast, turning on the spot', () => {

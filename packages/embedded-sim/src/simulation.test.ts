@@ -48,8 +48,8 @@ describe('Simulation', () => {
     const before = simulation.rover.heading;
     simulation.runFor(0.5);
     expect(simulation.done).toBe(false);
-    // Duty 80/256 on the left and 200/256 on the right
-    const expected = (((200 / 256 - 80 / 256) * MAX_SPEED) / TRACK) * 0.5;
+    // Duty 80/256 on the left and 200/256 on the right: it turns left
+    const expected = (((80 / 256 - 200 / 256) * MAX_SPEED) / TRACK) * 0.5;
     expect(simulation.rover.heading - before).toBeCloseTo(expected, 2);
     simulation.runFor(5);
     expect(simulation.done).toBe(true);

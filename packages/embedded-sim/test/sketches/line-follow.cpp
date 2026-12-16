@@ -15,7 +15,7 @@ void setup() {
 void loop() {
   int error = analogRead(A3) - 512;
   int turn = error / 5;
-  analogWrite(5, constrain(BASE + turn, 0, 255));
-  analogWrite(6, constrain(BASE - turn, 0, 255));
+  analogWrite(5, constrain(BASE - turn, 0, 255));
+  analogWrite(6, constrain(BASE + turn, 0, 255));
   delay(5);
 }
