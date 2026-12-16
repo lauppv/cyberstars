@@ -216,6 +216,63 @@ const PART_GLYPHS: Record<string, ReactNode> = {
     </>
   ),
   'final-project': <path d="M-10 17 V-16 H12 L6 -9 L12 -2 H-10" />,
+  // Embedded Programming: what the rover learns in each part
+  'signs-of-life': (
+    <>
+      <path d="M-6 8 V5 C-15 -2 -11 -16 0 -16 C11 -16 15 -2 6 5 V8 Z M-5 13 H5" />
+    </>
+  ),
+  buttons: (
+    <>
+      <path d="M-17 13 H17 M-12 13 V5 H12 V13 M-6 5 V0 H6 V5 M0 -17 V-6 M-4 -10 L0 -6 L4 -10" />
+    </>
+  ),
+  wheels: (
+    <>
+      <circle cx="0" cy="0" r="16" />
+      <circle cx="0" cy="0" r="5" />
+      <path d="M0 -16 V-5 M0 5 V16 M-16 0 H-5 M5 0 H16" />
+    </>
+  ),
+  'seeing-rocks': (
+    <>
+      <path d="M-17 -6 V6 M-11 -7 A10 10 0 0 1 -11 7 M-5 -12 A17 17 0 0 1 -5 12" />
+      <path d="M6 12 L9 0 L15 -2 L19 12 Z" />
+    </>
+  ),
+  'light-heat-battery': (
+    <>
+      <rect x="-17" y="-9" width="30" height="18" rx="3" />
+      <path d="M17 -3 V3 M0 -6 L-5 1 H1 L-4 7" />
+    </>
+  ),
+  'two-things-at-once': (
+    <>
+      <path d="M-17 -8 H13 M8 -13 L13 -8 L8 -3 M-17 8 H13 M8 3 L13 8 L8 13" />
+    </>
+  ),
+  'never-miss-a-signal': <path d="M-18 8 H-10 V-9 H-2 V8 H6 V-9 H14 V8 H18 M2 16 L6 12 L10 16" />,
+  'talking-to-base': (
+    <>
+      <path d="M-17 -14 H6 V1 H-7 L-12 6 V1 H-17 Z M11 -5 H17 V10 H13 V15 L8 10 H-2 V6" />
+    </>
+  ),
+  'staying-on-course': (
+    <>
+      <circle cx="0" cy="0" r="16" />
+      <path d="M0 -10 L5 8 L0 4 L-5 8 Z" />
+    </>
+  ),
+  'surviving-the-night': (
+    <path d="M6 -16 A16 16 0 1 0 16 8 A13 13 0 0 1 6 -16 Z M10 -8 H16 L10 0 H16" />
+  ),
+  'the-long-drive': (
+    <>
+      <path d="M-14 15 C-14 2 10 8 10 -5" />
+      <path d="M10 -5 V-17 L18 -13 L10 -9" />
+      <circle cx="-14" cy="15" r="2.5" fill="currentColor" stroke="none" />
+    </>
+  ),
 };
 
 export function partGlyph(partKey: string): ReactNode {
