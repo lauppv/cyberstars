@@ -299,11 +299,7 @@ export function buildPreviewPage({ files, page, images, prelude }: PreviewOption
     page,
     files: Object.fromEntries(text),
     scripts: scriptNames,
-    practiceApi: {
-      url: PRACTICE_API_URL,
-      path: PRACTICE_API_PATH,
-      ...(import.meta.env.VITE_PREVIEW === '1' && { target: PRACTICE_API_URL }),
-    },
+    practiceApi: { url: PRACTICE_API_URL, path: PRACTICE_API_PATH },
   };
   const head = doc.head;
   const first = doc.createElement('script');
