@@ -31,14 +31,14 @@ describe('UpdatesCard', () => {
     ]);
     render(<UpdatesCard />);
     expect(screen.getByText('Updates')).toBeInTheDocument();
-    expect(screen.queryByText('Nothing new in the last 7 days.')).toBeNull();
+    expect(screen.queryByText('Nothing new in the last 14 days.')).toBeNull();
     expect(await screen.findByText('Now 87 lessons.')).toBeInTheDocument();
   });
 
   it('says there is nothing new only when there is nothing', async () => {
     getUpdates.mockResolvedValue([]);
     render(<UpdatesCard />);
-    expect(await screen.findByText('Nothing new in the last 7 days.')).toBeInTheDocument();
+    expect(await screen.findByText('Nothing new in the last 14 days.')).toBeInTheDocument();
   });
 
   it('says so when they could not be loaded', async () => {

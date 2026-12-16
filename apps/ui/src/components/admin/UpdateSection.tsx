@@ -311,7 +311,8 @@ export function UpdateSection() {
                     {u.title[pageLang]}
                   </span>
                   <span className="block mt-0.5 text-[11px] text-[var(--text3)]">
-                    {updateDay(u.day, pageLang)} · {t(`admin.update.status.${u.status}`)}
+                    {updateDay(u.day, pageLang)} ·{' '}
+                    {t(`admin.update.status.${u.status}`, { count: UPDATE_DAYS })}
                   </span>
                 </span>
                 {/* One at a time, so a change half made isn't lost to the next */}
