@@ -1,0 +1,10 @@
+{
+  "seconds": 30,
+  "devices": ["motors", "wheelCounters"],
+  "messages": [
+    {
+      "at": 1,
+      "text": "DRIVE 120"
+    }
+  ]
+}

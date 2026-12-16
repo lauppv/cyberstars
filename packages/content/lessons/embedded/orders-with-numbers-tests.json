@@ -1,0 +1,89 @@
+{
+  "cases": [
+    {
+      "name": "DRIVE 120",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["motors", "wheelCounters"],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "DRIVE 120"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 0.45,
+          "label": "Dusty waits for the order"
+        },
+        {
+          "kind": "distance",
+          "min": 1.08,
+          "max": 1.32,
+          "label": "Dusty drives 1.2 metres"
+        },
+        {
+          "kind": "serial",
+          "output": "Done",
+          "label": "Dusty says when it has finished"
+        }
+      ]
+    },
+    {
+      "name": "Two orders",
+      "visible": true,
+      "scenario": {
+        "seconds": 12,
+        "devices": ["motors", "wheelCounters"],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "DRIVE 50"
+          },
+          {
+            "at": 1,
+            "text": "DRIVE 80"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 1.15,
+          "max": 1.5,
+          "label": "Both orders are driven, 50 and 80 centimetres"
+        },
+        {
+          "kind": "serial",
+          "output": "Done\nDone",
+          "label": "Dusty says twice that it has finished"
+        }
+      ]
+    },
+    {
+      "name": "A short drive",
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors", "wheelCounters"],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "DRIVE 30"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 0.2,
+          "max": 0.42,
+          "label": "Dusty drives 30 centimetres"
+        }
+      ]
+    }
+  ]
+}

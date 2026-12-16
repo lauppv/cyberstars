@@ -1,0 +1,18 @@
+{
+  "seconds": 30,
+  "devices": ["led"],
+  "messages": [
+    {
+      "at": 1,
+      "text": "LED ON*146"
+    },
+    {
+      "at": 3,
+      "text": "LED OFF*146"
+    },
+    {
+      "at": 5,
+      "text": "LED OFF*208"
+    }
+  ]
+}
