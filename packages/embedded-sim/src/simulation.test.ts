@@ -130,6 +130,22 @@ describe('Simulation', () => {
     expect(seconds(led[1].at) - 0.1).toBeLessThan(50e-6);
   });
 
+  it('leaves the LED dark on a pull-up alone, when the sketch forgot pinMode', () => {
+    const simulation = new Simulation(
+      sketch('no-pinmode'),
+      parseScenario({ seconds: 0.5, devices: ['led', 'motors'] }),
+    );
+    simulation.runFor(0.05);
+    // The pin is still an input, held high by its pull-up for the chip to read
+    expect(simulation.board.isOutput(PIN.LED)).toBe(false);
+    expect(simulation.board.floats(PIN.LED)).toBe(false);
+    simulation.runUntil(simulation.end);
+    const report = simulation.report();
+    expect(pinEntries(report, PIN.LED)).toEqual([]);
+    // A wire a part only reads is high on its pull-up
+    expect(pinEntries(report, PIN.MOTOR_DIR_LEFT).map((e) => 'level' in e && e.level)).toEqual([1]);
+  });
+
   it('reads noise on an input nothing drives and no pull-up holds, the same for the same seed', () => {
     const ledOf = (seed: number) =>
       pinEntries(simulate(sketch('mirror'), parseScenario({ seconds: 0.3, seed })), PIN.LED);

@@ -31,7 +31,7 @@ import {
   watchdogConfig,
 } from 'avr8js';
 import { PinTrace, type EntryBudget } from './pin-trace.js';
-import { CLOCK_HZ, PIN_COUNT, WIRES, pinPort, portPin, type Port } from './wiring.js';
+import { CLOCK_HZ, PIN, PIN_COUNT, WIRES, pinPort, portPin, type Port } from './wiring.js';
 
 /**
  * Read once: avr8js's CommonJS build hands its exports out through getters,
@@ -375,7 +375,10 @@ export class Board {
       } else if (this.driven[pin] >= 0) {
         level = this.driven[pin] as 0 | 1;
       } else if (io.pinState(bit) === PinState.InputPullUp) {
-        level = 1;
+        // A part that reads the wire reads a pull-up as high. The LED takes its
+        // current from the pin, and the pull-up's 20 to 50 kΩ let through about
+        // a hundredth of it: it stays dark, its trace low
+        level = pin === PIN.LED ? 0 : 1;
         io.setPin(bit, true);
       } else {
         // Floating: the chip reads what it picks up (pickUpNoise), the trace shows no level
