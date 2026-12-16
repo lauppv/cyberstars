@@ -1,0 +1,52 @@
+{
+  "cases": [
+    {
+      "name": "The slow part",
+      "visible": true,
+      "scenario": {
+        "seconds": 3.5,
+        "devices": ["motors", "wheelCounters"]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 35,
+          "within": 4.5,
+          "label": "With a power of 100 Dusty goes about 35 cm/s"
+        }
+      ]
+    },
+    {
+      "name": "The fast part",
+      "visible": true,
+      "scenario": {
+        "seconds": 8.5,
+        "devices": ["motors", "wheelCounters"]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 70.6,
+          "within": 5,
+          "label": "With a power of 200 Dusty goes about 70 cm/s"
+        }
+      ]
+    },
+    {
+      "name": "Discs with 40 slots",
+      "scenario": {
+        "seconds": 3.5,
+        "devices": ["motors", "wheelCounters"],
+        "wheelPulses": 40
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 70.6,
+          "within": 5,
+          "label": "The speed comes from the pulses: twice as many slots make it twice as big"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "seconds": 16,
+  "devices": ["motors", "wheelCounters"]
+}

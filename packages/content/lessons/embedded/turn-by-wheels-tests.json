@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "name": "The letter U",
+      "visible": true,
+      "scenario": {
+        "seconds": 16,
+        "devices": ["motors", "wheelCounters"]
+      },
+      "checks": [
+        {
+          "kind": "reach",
+          "x": 0,
+          "z": 1,
+          "within": 0.15,
+          "label": "Dusty gets to the first corner"
+        },
+        {
+          "kind": "reach",
+          "x": 1,
+          "z": 1,
+          "within": 0.25,
+          "label": "Dusty gets to the second corner"
+        },
+        {
+          "kind": "heading",
+          "degrees": 180,
+          "within": 14,
+          "label": "Dusty looks back at the end"
+        },
+        {
+          "kind": "distance",
+          "min": 1.8,
+          "max": 2.25,
+          "label": "Both lines are one metre long"
+        }
+      ]
+    },
+    {
+      "name": "Discs with 30 slots",
+      "scenario": {
+        "seconds": 12,
+        "devices": ["motors", "wheelCounters"],
+        "wheelPulses": 30
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 1.15,
+          "max": 1.55,
+          "label": "Dusty goes by the pulses: with more slots on the discs they come sooner"
+        }
+      ]
+    }
+  ]
+}
