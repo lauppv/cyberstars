@@ -1492,6 +1492,98 @@ describe('askTutor: a lesson chat', () => {
     expect(work).not.toContain('Station Log”');
   });
 
+  describe('on an Embedded Programming lesson (#761)', () => {
+    const sketch = 'void setup() {}\nvoid loop() {}';
+    const embedded = {
+      courseKey: 'embedded',
+      lessonSlug: 'round-in-circles',
+      code: sketch,
+      runOutput: '',
+      verdict: null,
+      run: {
+        status: 'done' as const,
+        changed: false,
+        at: {
+          seconds: 6,
+          rover: {
+            x: 0,
+            z: 0,
+            heading: 234,
+            left: 0,
+            right: 0,
+            crashed: false,
+            tipped: false,
+            bumping: false,
+          },
+        },
+      },
+    };
+    const page = '/lesson/embedded/round-in-circles';
+    const verdict = (failedCase: object) => ({
+      ...failedVerdict,
+      code: sketch,
+      language: 'embedded' as never,
+      failedCase: { index: 0, passed: false, ...failedCase } as never,
+    });
+
+    it('sends the sketch as C++ and what the rover did, never that nothing ran', async () => {
+      const { system, turn } = await lastTurn({ ...ask, page, lesson: embedded });
+      const work = turn.parts[0].text as string;
+      expect(work).toContain(`\`\`\`cpp\n${sketch}\n\`\`\``);
+      expect(work).toContain('On the whole it turned 234° to the right since the start.');
+      expect(work).toContain('It printed nothing over serial.');
+      expect(work).not.toContain('They have not run the code');
+      expect(system).toContain('what the rover did in their last Run');
+      expect(system).toContain("pin 4: the left side's motor, DIR");
+      expect(system).toContain('never say which lines to compare');
+    });
+
+    it('says the check that failed in a test the student sees', async () => {
+      const failed = verdict({
+        visible: true,
+        name: 'Straight ahead',
+        embedded: {
+          kind: 'check',
+          label: 'Dusty looks straight ahead all the time',
+          expected: 'facing 0°',
+          found: 'facing 6° at 0.2 s',
+        },
+      });
+      const { turn } = await lastTurn({ ...ask, page, lesson: { ...embedded, verdict: failed } });
+      expect(turn.parts[0].text).toContain(
+        'Test 1: Straight ahead failed.\nWhat it says:\n```\nDusty looks straight ahead all the time. Expected: facing 0°. Found: facing 6° at 0.2 s.\n```',
+      );
+    });
+
+    it('says of a hidden test only that it failed', async () => {
+      const failed = verdict({ visible: false, embedded: { kind: 'check', hidden: true } });
+      const { turn } = await lastTurn({ ...ask, page, lesson: { ...embedded, verdict: failed } });
+      const work = turn.parts[0].text as string;
+      expect(work).toContain('Test 1 (hidden) failed.\nWhat it says:\n```\nA hidden test failed.');
+      expect(work).not.toContain('Expected:');
+    });
+
+    it('writes it all in Romanian too', async () => {
+      const { system, turn } = await lastTurn({
+        ...ask,
+        message: 'de ce se învârte roverul meu?',
+        page,
+        lesson: embedded,
+      });
+      expect(turn.parts[0].text).toContain('Per total s-a rotit 234° la dreapta de la start.');
+      expect(system).toContain('ce a făcut roverul la ultima rulare');
+      expect(system).toContain('Aceasta e o lecție de reparat');
+    });
+
+    it('keeps the rules in the general chat on the page, and off any other lesson', async () => {
+      const system = async (at: string) => (await lastTurn({ ...ask, page: at })).system;
+      expect(await system(page)).toContain('never say which lines to compare');
+      expect(await system('/lesson/embedded/blink')).toContain('pin 13: the LED');
+      expect(await system('/lesson/c/pointers')).not.toContain('rover');
+      expect((await lastTurn({ ...ask, lesson })).system).not.toContain('rover');
+    });
+  });
+
   it('refuses a lesson it cannot read before calling the model', async () => {
     tools.lessonStatement.mockReturnValue(null);
 
