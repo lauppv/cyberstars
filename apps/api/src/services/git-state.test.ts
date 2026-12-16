@@ -54,7 +54,74 @@ describe('reading a repository', () => {
       labels: [],
       staged: [],
       changed: [],
+      tracked: [],
       stashes: 0,
+    });
+  });
+
+  it('lists every file it looks after, from the repository’s top, without a remote', () => {
+    sh(
+      `cd r && mkdir sub && echo 1 > a && echo 2 > sub/b && git add . && git commit -qm one &&
+       echo 3 > a && echo 4 > new && echo 5 > c && git add c`,
+    );
+    const { view } = read(path.join(home, 'r/sub'));
+    expect(view.kind === 'repo' && view.tracked).toEqual([
+      { path: 'a' },
+      { path: 'c' },
+      { path: 'sub/b' },
+    ]);
+  });
+
+  it('lists a file in conflict once', () => {
+    sh(
+      `cd r && echo a > f && git add f && git commit -qm one && git switch -qc other &&
+       echo b > f && git commit -qam b && git switch -q main && echo c > f && git commit -qam c &&
+       (git merge other >/dev/null || true)`,
+    );
+    const { view } = read();
+    expect(view.kind === 'repo' && view.tracked).toEqual([{ path: 'f' }]);
+  });
+
+  describe('with a remote', () => {
+    const pushed = () => {
+      const { view } = read();
+      if (view.kind !== 'repo') throw new Error(view.kind);
+      return Object.fromEntries((view.tracked ?? []).map((f) => [f.path, f.pushed]));
+    };
+    beforeEach(() => {
+      sh('git init -q --bare -b main origin.git');
+      sh('cd r && git remote add origin ../origin.git && echo 1 > a && echo 1 > b && git add .');
+      sh('cd r && git commit -qm one');
+    });
+
+    it('has nothing on it before the first push', () => {
+      expect(pushed()).toEqual({ a: false, b: false });
+    });
+
+    it('tells a commit not pushed yet from one that is', () => {
+      sh('cd r && git push -qu origin main && echo 2 > b && git commit -qam two');
+      expect(pushed()).toEqual({ a: true, b: false });
+      sh('cd r && git push -q');
+      expect(pushed()).toEqual({ a: true, b: true });
+    });
+
+    it('compares a new branch with the remote’s own', () => {
+      sh('cd r && git push -qu origin main && git switch -qc idea && echo 1 > c && git add c');
+      sh('cd r && git commit -qm idea');
+      expect(pushed()).toEqual({ a: true, b: true, c: false });
+      // Pushed without -u, so with no upstream
+      sh('cd r && git push -q origin idea');
+      expect(pushed()).toEqual({ a: true, b: true, c: true });
+    });
+
+    it('takes a teammate’s newer commits for the remote’s, not the student’s', () => {
+      sh('cd r && git push -qu origin main');
+      sh(
+        `git clone -q origin.git mate && cd mate && echo 9 > a && git commit -qam mate &&
+         git push -q origin main`,
+      );
+      sh('cd r && echo 2 > b && git commit -qam two && git fetch -q');
+      expect(pushed()).toEqual({ a: true, b: false });
     });
   });
 
@@ -213,6 +280,24 @@ describe('parseGitState', () => {
       labels: [{ name: '<img src=x onerror=alert(1)>' }],
       commits: [{ subject: '<script>alert(1)</script>' }],
     });
+  });
+
+  it('takes a tracked path that looks like a section as a path', () => {
+    const raw = ['repo', '\x01tracked', ' a', ' \x01status', '\x01unpushed', ' a'].join('\0');
+    expect(parseGitState(raw)).toMatchObject({
+      tracked: [
+        { path: 'a', pushed: false },
+        { path: '\x01status', pushed: true },
+      ],
+    });
+  });
+
+  it('says where in the home folder the repository is, and only there', () => {
+    const at = (top: string) => parseGitState(['repo', '\x01top', top].join('\0'));
+    expect(at('/home/student/notes')).toMatchObject({ root: 'notes' });
+    expect(at('/home/student')).toMatchObject({ root: '' });
+    expect(at('/tmp/notes')).not.toHaveProperty('root');
+    expect(at('/home/student2')).not.toHaveProperty('root');
   });
 
   it('takes a path that looks like a section as a path', () => {
