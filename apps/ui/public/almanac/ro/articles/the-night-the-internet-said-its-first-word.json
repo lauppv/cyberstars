@@ -1,16 +1,10 @@
 {
   "slug": "the-night-the-internet-said-its-first-word",
   "cat": "history",
-  "tag": "ISTORIE",
   "year": "1969",
-  "emoji": "📞",
-  "grad": "linear-gradient(135deg,#1a1a40,#3a1f70)",
   "title": "Noaptea în care internetul a spus primul cuvânt",
   "excerpt": "Un student voia să scrie „login”. După două litere, celălalt computer s-a blocat.",
-  "fullText": "Azi, telefonul tău vorbește cu un computer de la capătul lumii în mai puțin de o secundă. Dar a existat și o primă dată. Era 29 octombrie 1969, la zece și jumătate seara, în Los Angeles.\n\nPe atunci, computerele erau mașini mari și nu vorbeau între ele. La Washington, un om pe nume Robert Taylor avea problema asta chiar în biroul lui. Avea trei terminale, adică aparate cu tastatură care te leagă la un computer. Fiecare mergea la alt computer, din alt oraș. S-a gândit: de ce îmi trebuie trei? De ce nu unul singur, pentru toate?\n\nLucra la ARPA, o parte a ministerului american al apărării care plătea pentru tehnologii noi. Așa că ARPA a plătit o rețea care să lege computerele între ele. Se numea ARPANET.\n\nPrimul computer era la UCLA, o universitate din Los Angeles. Al doilea era la un centru de cercetare numit SRI, lângă San Francisco, la peste 500 de kilometri.\n\nÎn seara aceea, la computerul din Los Angeles stătea Charley Kline, student și programator. La celălalt era Bill Duvall. Charley voia să intre de la el în al doilea computer. Pentru asta trebuia să scrie cuvântul „login”.\n\nA scris L. A scris O. Apoi computerul de la SRI s-a blocat.\n\nAșa că primul mesaj din această rețea a fost „lo”. În engleza veche, „lo” înseamnă „privește!”. A fost doar o întâmplare, dar multora le place povestea.\n\nBill a găsit problema și a schimbat ceva la mașina lui. După vreo oră, Charley a încercat din nou. De data asta a mers.\n\nPână pe 5 decembrie 1969, în rețea erau patru computere. Celelalte două erau în Santa Barbara, în California, și în Utah. Rețeaua a crescut încet, an după an. În 1971, oamenii au început să trimită emailuri prin ea. Pe 1 ianuarie 1983 a trecut la reguli noi pentru trimiterea datelor, numite TCP/IP. Le folosim și azi.\n\nARPANET a fost închisă în 1990. Ajunsese doar o parte din ceva mult mai mare, o rețea făcută din multe rețele. Îi spunem internet.\n\nNimeni nu știa în noaptea aceea cât de important va fi. Doi oameni au încercat ceva, s-a stricat după două litere și au reparat. Dacă scrii programe, cunoști bine sentimentul ăsta.",
-  "author": "CyberBot",
-  "authorEm": "🤖",
-  "readTime": "5 min",
+  "readTime": "2 min",
   "photo": {
     "src": "/almanac/photos/imp-front-panel.webp",
     "alt": "Panoul frontal al Interface Message Processor de la UCLA, de pe care a plecat primul mesaj",
@@ -18,5 +12,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:Interface_Message_Processor_Front_Panel.jpg",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-  }
+  },
+  "fullText": "Azi, telefonul tău vorbește cu un computer de la capătul lumii în mai puțin de o secundă. Dar a existat și o primă dată. Era 29 octombrie 1969, la zece și jumătate seara, în Los Angeles.\n\nPe atunci, computerele erau mașini mari și nu vorbeau între ele. La Washington, un om pe nume Robert Taylor avea problema asta chiar în biroul lui. Avea trei terminale, adică aparate cu tastatură care te leagă la un computer. Fiecare mergea la alt computer, din alt oraș. S-a gândit: de ce îmi trebuie trei? De ce nu unul singur, pentru toate?\n\nLucra la ARPA, o parte a ministerului american al apărării care plătea pentru tehnologii noi. Așa că ARPA a plătit o rețea care să lege computerele între ele. Se numea ARPANET.\n\nPrimul computer era la UCLA, o universitate din Los Angeles. Al doilea era la un centru de cercetare numit SRI, lângă San Francisco, la peste 500 de kilometri.\n\nÎn seara aceea, la computerul din Los Angeles stătea Charley Kline, student și programator. La celălalt era Bill Duvall. Charley voia să intre de la el în al doilea computer. Pentru asta trebuia să scrie cuvântul „login”.\n\nA scris L. A scris O. Apoi computerul de la SRI s-a blocat.\n\nAșa că primul mesaj din această rețea a fost „lo”. În engleza veche, „lo” înseamnă „privește!”. A fost doar o întâmplare, dar multora le place povestea.\n\nBill a găsit problema și a schimbat ceva la mașina lui. După vreo oră, Charley a încercat din nou. De data asta a mers.\n\nPână pe 5 decembrie 1969, în rețea erau patru computere. Celelalte două erau în Santa Barbara, în California, și în Utah. Rețeaua a crescut încet, an după an. În 1971, oamenii au început să trimită emailuri prin ea. Pe 1 ianuarie 1983 a trecut la reguli noi pentru trimiterea datelor, numite TCP/IP. Le folosim și azi.\n\nARPANET a fost închisă în 1990. Ajunsese doar o parte din ceva mult mai mare, o rețea făcută din multe rețele. Îi spunem internet.\n\nNimeni nu știa în noaptea aceea cât de important va fi. Doi oameni au încercat ceva, s-a stricat după două litere și au reparat. Dacă scrii programe, cunoști bine sentimentul ăsta."
 }

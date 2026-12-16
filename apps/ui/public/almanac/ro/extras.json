@@ -1,182 +1,146 @@
 {
   "funFacts": [
     {
-      "em": "🎮",
       "text": "Unul dintre primele jocuri video a fost „Tennis for Two” (1958). Mergea pe ecranul unui aparat de laborator, pentru vizitatorii de la ziua porților deschise.",
       "src": "Brookhaven National Laboratory, 1958"
     },
     {
-      "em": "📼",
       "text": "Dischetele se numesc „floppy”, adică moi, pentru că discul magnetic din ele era subțire și se îndoia ușor. Da, și la cele tari, de 3,5 inchi.",
       "src": "Wikipedia, Floppy disk"
     },
     {
-      "em": "🐍",
       "text": "Python nu e numit după șarpe. Guido van Rossum citea scenarii din emisiunea de comedie „Monty Python's Flying Circus” când avea nevoie de un nume.",
       "src": "python.org"
     },
     {
-      "em": "⌨️",
       "text": "Se spune că tastatura QWERTY a fost făcută ca să ne încetinească. Doi cercetători japonezi nu sunt de acord: cred că au modelat-o telegrafiștii, iar ei trebuiau să fie rapizi.",
       "src": "Smithsonian Magazine, 2013"
     },
     {
-      "em": "☕",
       "text": "Java s-a numit întâi Oak, adică stejar, după un copac din fața biroului lui James Gosling. Numele pe care îl știm vine de la un fel de cafea.",
       "src": "Wikipedia, Java"
     },
     {
-      "em": "🦠",
       "text": "În 1971, un program numit Creeper trecea de pe un computer pe altul și scria: „I'm the creeper: catch me if you can”, adică „prinde-mă dacă poți”. Alt program, Reaper, a fost făcut ca să-l șteargă.",
       "src": "ARPANET, 1971"
     },
     {
-      "em": "🖱️",
       "text": "Primul mouse a fost o cutiuță de lemn cu două roți de metal. L-au construit Bill English și Doug Engelbart în 1964.",
       "src": "Wikipedia, Computer mouse"
     },
     {
-      "em": "🌍",
       "text": "În 2024, 5,5 miliarde de oameni foloseau internetul. Alte 2,6 miliarde, cam unul din trei, nu îl foloseau.",
       "src": "ITU, 2024"
     },
     {
-      "em": "🧮",
       "text": "Peste 300 de ani, un „computer” a fost un om. Era cineva a cărui meserie era să calculeze.",
       "src": "Scris prima dată în 1613"
     },
     {
-      "em": "🎵",
       "text": "MP3-ul a fost testat cu melodia „Tom's Diner” a Suzannei Vega. La început vocea ei suna groaznic, așa că inginerii au lucrat până a ieșit bine.",
       "src": "Karlheinz Brandenburg"
     },
     {
-      "em": "🌙",
       "text": "Computerul care a ajutat Apollo 11 să aterizeze avea cam 4 KB de memorie pentru lucru. Programele lui, cam 72 KB, erau făcute din fire trecute prin inele mici de metal.",
       "src": "Apollo Guidance Computer"
     },
     {
-      "em": "🐘",
       "text": "Primul video de pe YouTube are 19 secunde. Unul dintre fondatori stă în fața a doi elefanți și spune că au trompe lungi.",
       "src": "„Me at the zoo”, 2005"
     },
     {
-      "em": "🧊",
       "text": "În 2020, GitHub a pus o copie a codului public într-o mină veche din Svalbard, în nordul îndepărtat al Norvegiei.",
       "src": "GitHub, 2020"
     },
     {
-      "em": "⛏️",
       "text": "O lume din Minecraft se termină la 30 de milioane de blocuri de mijloc, în fiecare direcție. Dacă un bloc are un metru, înseamnă cam de șapte ori suprafața Pământului.",
       "src": "Minecraft"
     },
     {
-      "em": "📦",
       "text": "Registrul npm are peste 3 milioane de pachete. În 2016, cineva a scos unul minuscul, numit left-pad, iar proiecte mari din toată lumea s-au oprit.",
       "src": "npm, 2016"
     },
     {
-      "em": "🔐",
       "text": "În 2013, cineva a intrat în Yahoo. Au fost afectate toate cele 3 miliarde de conturi, dar lumea a aflat numărul întreg abia în 2017.",
       "src": "Yahoo, 2017"
     },
     {
-      "em": "🐧",
       "text": "Din noiembrie 2017, toate cele 500 cele mai rapide computere din lume merg cu Linux.",
       "src": "TOP500"
     },
     {
-      "em": "🧬",
       "text": "În 2017, niște cercetători au păstrat date în ADN atât de înghesuit, încât într-un gram ar încăpea 215 milioane de gigabytes.",
       "src": "Columbia University, 2017"
     },
     {
-      "em": "🚀",
       "text": "Computerele din racheta Falcon 9 de la SpaceX merg cu Linux. Programul lor e scris în C++.",
       "src": "Wikipedia, Falcon 9"
     },
     {
-      "em": "🙋",
       "text": "Pe Stack Overflow, oamenii au pus peste 24 de milioane de întrebări și au scris cam 36 de milioane de răspunsuri. Nu ești singurul care se blochează.",
       "src": "Stack Overflow, 2025"
     },
     {
-      "em": "🔊",
       "text": "Siri a crescut dintr-un proiect de cercetare plătit de DARPA, agenția de cercetare a armatei americane.",
       "src": "SRI și DARPA"
     },
     {
-      "em": "☕",
       "text": "Prima cameră web din lume se uita la o cafetieră. În 1991, cei de la Universitatea Cambridge voiau să știe dacă e goală înainte să meargă până acolo.",
       "src": "Universitatea Cambridge, 1991"
     },
     {
-      "em": "🕹️",
       "text": "Game Boy a apărut în 1989. Împreună cu Game Boy Color, Nintendo a vândut peste 118 milioane.",
       "src": "Nintendo"
     },
     {
-      "em": "🌊",
       "text": "Mesajele tale spre alte continente nu zboară prin spațiu. Cam 99 la sută din datele dintre țări trec prin cabluri de pe fundul mării.",
       "src": "ITU"
     },
     {
-      "em": "🤖",
       "text": "Cuvântul „robot” vine dintr-o piesă de teatru cehă din 1920. Autorul, Karel Čapek, a spus că ideea a fost a fratelui său, Josef. „Robota” înseamnă muncă grea, forțată.",
       "src": "R.U.R., 1920"
     },
     {
-      "em": "🎨",
       "text": "Facebook e albastru pentru că Mark Zuckerberg nu deosebește bine roșul de verde. „Albastrul e cea mai bogată culoare pentru mine”, a spus el.",
       "src": "The New Yorker, 2010"
     },
     {
-      "em": "🖥️",
       "text": "Primul browser și primul server web au fost scrise pe un computer NeXT, de la firma pornită de Steve Jobs după ce a plecat de la Apple.",
       "src": "CERN"
     },
     {
-      "em": "🥚",
       "text": "Atari nu voia să spună cine îi face jocurile. Așa că Warren Robinett și-a ascuns numele într-o cameră secretă din jocul Adventure. Jucătorii au găsit-o după ce el plecase.",
       "src": "Adventure, 1980"
     },
     {
-      "em": "🏠",
       "text": "PHP însemna la început „Personal Home Page”, pagina personală. Creatorul lui, Rasmus Lerdorf, a spus că nu a avut niciodată de gând să scrie un limbaj de programare.",
       "src": "Rasmus Lerdorf"
     },
     {
-      "em": "🔗",
       "text": "Prima adresă .com din lume a fost symbolics.com. A înregistrat-o o firmă de computere, pe 15 martie 1985.",
       "src": "Symbolics, 1985"
     },
     {
-      "em": "🦟",
       "text": "În 1947, o molie a intrat într-un computer de la Harvard și l-a oprit. Echipa a lipit-o în caiet și a scris: „Primul caz real în care s-a găsit un bug”, adică o gânganie.",
       "src": "Harvard Mark II, 1947"
     },
     {
-      "em": "✉️",
       "text": "Ray Tomlinson a ales semnul @ pentru e-mail în 1971. Înainte nu-l folosea multă lume. Acum e în fiecare adresă de e-mail.",
       "src": "Ray Tomlinson, 1971"
     },
     {
-      "em": "0️⃣",
       "text": "De ce încep listele din cod de la 0? Numărul spune cât mergi de la început. Primul lucru e chiar acolo, deci faci 0 pași.",
       "src": "Martin Richards, BCPL"
     },
     {
-      "em": "📧",
       "text": "O universitate nu putea trimite e-mailuri la mai mult de 500 de mile, cam 800 de kilometri. Chiar era așa! Serverul aștepta un răspuns doar vreo 3 milisecunde, iar în timpul ăsta lumina nu ajunge mai departe.",
       "src": "Trey Harris, The 500-Mile Email"
     },
     {
-      "em": "📡",
       "text": "Primul mesaj dintre două computere din ARPANET a fost „LO” (1969). Voiau să scrie „LOGIN”, dar după două litere sistemul a căzut.",
       "src": "UCLA, 1969"
     },
     {
-      "em": "🔢",
       "text": "Cuvântul „bit” vine de la „binary digit”, cifră binară. Claude Shannon l-a folosit în 1948 și a spus că ideea a fost a colegului său, John Tukey.",
       "src": "Claude Shannon, 1948"
     }

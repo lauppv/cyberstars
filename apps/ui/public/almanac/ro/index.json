@@ -2,30 +2,18 @@
   {
     "slug": "how-a-21-year-old-in-helsinki-accidentally-changed-the-world",
     "cat": "oss",
-    "catLabel": "OPEN SOURCE",
-    "tag": "OPEN SOURCE",
     "year": "1991",
     "title": "Cum a schimbat lumea din întâmplare un student de 21 de ani din Helsinki",
     "excerpt": "A scris că e „doar un hobby”. Azi merge pe telefoane, pe site-uri și chiar pe un elicopter de pe Marte.",
-    "author": "Echipa editorială",
-    "authorEmoji": "✨",
-    "readTime": "8 min",
-    "date": "14 mai 2026",
-    "emoji": "🐧",
-    "isHero": true
+    "readTime": "3 min"
   },
   {
     "slug": "the-night-the-internet-said-its-first-word",
     "cat": "history",
-    "tag": "ISTORIE",
     "year": "1969",
-    "emoji": "📞",
-    "grad": "linear-gradient(135deg,#1a1a40,#3a1f70)",
     "title": "Noaptea în care internetul a spus primul cuvânt",
     "excerpt": "Un student voia să scrie „login”. După două litere, celălalt computer s-a blocat.",
-    "author": "CyberBot",
-    "authorEm": "🤖",
-    "readTime": "5 min",
+    "readTime": "2 min",
     "photo": {
       "src": "/almanac/photos/imp-front-panel.webp",
       "alt": "Panoul frontal al Interface Message Processor de la UCLA, de pe care a plecat primul mesaj",
@@ -38,15 +26,10 @@
   {
     "slug": "ada-lovelace-wrote-code-before-computers-existed",
     "cat": "legends",
-    "tag": "LEGENDE",
     "year": "1843",
-    "emoji": "👑",
-    "grad": "linear-gradient(135deg,#3a1f4f,#8b1a5c)",
     "title": "Ada Lovelace a scris un program înainte să existe computere",
     "excerpt": "În 1843 a scris pașii pentru o mașină pe care n-o construise nimeni. Azi, un limbaj de programare îi poartă numele.",
-    "author": "Dna Clara",
-    "authorEm": "🦄",
-    "readTime": "6 min",
+    "readTime": "3 min",
     "photo": {
       "src": "/almanac/photos/ada-lovelace.webp",
       "alt": "Portret în acuarelă al Adei Lovelace, în jurul anului 1840",
@@ -59,54 +42,34 @@
   {
     "slug": "why-richard-stallman-left-mit-to-start-a-revolution",
     "cat": "oss",
-    "tag": "OPEN SOURCE",
     "year": "1985",
-    "emoji": "🦬",
-    "grad": "linear-gradient(135deg,#1f3a1f,#2d6b3d)",
     "title": "De ce a plecat Richard Stallman de la serviciu după o problemă cu o imprimantă",
     "excerpt": "Voia să repare un program, iar firma nu l-a lăsat să vadă codul. Așa că a hotărât să scrie totul din nou.",
-    "author": "Redacția",
-    "authorEm": "✨",
-    "readTime": "7 min"
+    "readTime": "3 min"
   },
   {
     "slug": "the-mother-of-all-demos-a-90-minute-glimpse-of-the-future",
     "cat": "history",
-    "tag": "ISTORIE",
     "year": "1968",
-    "emoji": "🎤",
-    "grad": "linear-gradient(135deg,#0f1c3a,#2a4a8b)",
     "title": "Mama tuturor demonstrațiilor: 90 de minute din viitor",
     "excerpt": "În 1968, un om a arătat mouse-ul, apelul video și linkurile, totul într-o singură prezentare. Sala s-a ridicat în picioare.",
-    "author": "Kai",
-    "authorEm": "🐺",
-    "readTime": "9 min"
+    "readTime": "3 min"
   },
   {
     "slug": "why-is-linuxs-mascot-a-penguin-the-pinching-story",
     "cat": "oss",
-    "tag": "OPEN SOURCE",
     "year": "1996",
-    "emoji": "🐧",
-    "grad": "linear-gradient(135deg,#1a2a4f,#4f6fab)",
     "title": "De ce are Linux un pinguin?",
     "excerpt": "Un pinguin mic l-a ciupit pe Linus Torvalds la o grădină zoologică din Australia. Cel puțin, așa se spune.",
-    "author": "Liam",
-    "authorEm": "🐢",
-    "readTime": "4 min"
+    "readTime": "3 min"
   },
   {
     "slug": "the-intel-4004-a-cpu-you-could-hold-in-your-fingernail",
     "cat": "hardware",
-    "tag": "HARDWARE",
     "year": "1971",
-    "emoji": "🔲",
-    "grad": "linear-gradient(135deg,#2a1a40,#5a2f7a)",
     "title": "Intel 4004: creierul unui computer, cât o unghie",
     "excerpt": "O firmă din Japonia voia un calculator de birou. Cipul făcut pentru ea a schimbat toate computerele de după.",
-    "author": "Theo",
-    "authorEm": "🦝",
-    "readTime": "6 min",
+    "readTime": "3 min",
     "photo": {
       "src": "/almanac/photos/intel-4004-layout.webp",
       "alt": "Desenul circuitelor din cipul Intel 4004",
@@ -119,28 +82,18 @@
   {
     "slug": "tim-berners-lee-gave-the-web-away-for-free-forever",
     "cat": "internet",
-    "tag": "INTERNET",
     "year": "1991",
-    "emoji": "🌐",
-    "grad": "linear-gradient(135deg,#103a3a,#1f7a7a)",
     "title": "Tim Berners-Lee a făcut Webul și l-a dat tuturor gratis",
     "excerpt": "Șeful lui a scris pe idee „vag, dar interesant”. După câțiva ani, o folosea toată lumea.",
-    "author": "Sam",
-    "authorEm": "🦉",
-    "readTime": "7 min"
+    "readTime": "2 min"
   },
   {
     "slug": "margaret-hamilton-wrote-the-code-that-landed-apollo-11",
     "cat": "legends",
-    "tag": "LEGENDE",
     "year": "1969",
-    "emoji": "🚀",
-    "grad": "linear-gradient(135deg,#1a1a2e,#16213e)",
     "title": "Margaret Hamilton și codul care a ajutat oamenii să ajungă pe Lună",
     "excerpt": "Cu trei minute înainte de aterizare, computerul a dat o alarmă. Programul echipei ei știa ce să facă.",
-    "author": "Maya",
-    "authorEm": "🦊",
-    "readTime": "8 min",
+    "readTime": "3 min",
     "photo": {
       "src": "/almanac/photos/margaret-hamilton.webp",
       "alt": "Margaret Hamilton lângă codul tipărit scris de echipa ei pentru Apollo, un teanc cât ea de înalt",
@@ -153,366 +106,226 @@
   {
     "slug": "turing-asked-one-question-that-were-still-trying-to-answer",
     "cat": "ai",
-    "tag": "AI ȘI VIITOR",
     "year": "1950",
-    "emoji": "🧠",
-    "grad": "linear-gradient(135deg,#1a2a40,#4a3a7a)",
     "title": "Pot mașinile să gândească? Întrebarea lui Turing din 1950",
     "excerpt": "Nu a răspuns cu da sau nu. A inventat un joc. În 2025, o mașină l-a câștigat.",
-    "author": "Redacția",
-    "authorEm": "✨",
-    "readTime": "9 min"
+    "readTime": "3 min"
   },
   {
     "slug": "the-cathedral-and-the-bazaar-why-open-source-actually-works",
     "cat": "oss",
-    "tag": "OPEN SOURCE",
     "year": "1999",
-    "emoji": "📕",
-    "grad": "linear-gradient(135deg,#3a1a1a,#7a2f2f)",
     "title": "Catedrala și bazarul: două feluri de a face un program",
     "excerpt": "Într-unul, o echipă mică lucrează cu ușile închise. Celălalt e deschis pentru toți. Care e mai bun?",
-    "author": "Dna Clara",
-    "authorEm": "🦄",
-    "readTime": "10 min"
+    "readTime": "3 min"
   },
   {
     "slug": "the-xerox-alto-the-first-computer-with-a-gui-that-nobody-bought",
     "cat": "hardware",
-    "tag": "HARDWARE",
     "year": "1973",
-    "emoji": "🖥️",
-    "grad": "linear-gradient(135deg,#1a3a2a,#2f7a4f)",
     "title": "Xerox Alto: computerul viitorului care n-a ajuns în magazine",
     "excerpt": "În 1973 avea deja mouse și ferestre. Dar firma care l-a făcut se ocupa de copiatoare.",
-    "author": "Prof. Oliver",
-    "authorEm": "🔬",
-    "readTime": "7 min"
+    "readTime": "3 min"
   },
   {
     "slug": "how-dns-works-the-internets-phone-book-that-nobody-thinks-about",
     "cat": "internet",
-    "tag": "INTERNET",
     "year": "1983",
-    "emoji": "🌍",
-    "grad": "linear-gradient(135deg,#1a2a3a,#2f4f7a)",
     "title": "Cum funcționează DNS: agenda de telefoane a internetului",
     "excerpt": "Tu scrii un nume, dar computerele au nevoie de un număr. DNS îl găsește atât de repede, încât nici nu observi.",
-    "author": "Dl. Noah",
-    "authorEm": "🌐",
-    "readTime": "8 min"
+    "readTime": "3 min"
   },
   {
     "slug": "dennis-ritchie-the-man-who-created-c-and-unix-but-got-no-fame",
     "cat": "legends",
-    "tag": "LEGENDE",
     "year": "1972",
-    "emoji": "👤",
-    "grad": "linear-gradient(135deg,#2a1a3a,#5f2f7a)",
     "title": "Dennis Ritchie: nu-i știi numele, dar îi folosești munca",
     "excerpt": "A făcut limbajul C și a ajutat la crearea Unix. Aproape orice computer de azi are înăuntru ceva de la el.",
-    "author": "Prof. Oliver",
-    "authorEm": "🏛️",
-    "readTime": "9 min"
+    "readTime": "3 min"
   },
   {
     "slug": "the-ai-winter-when-everyone-gave-up-on-artificial-intelligence",
     "cat": "ai",
-    "tag": "AI ȘI VIITOR",
     "year": "1974",
-    "emoji": "❄️",
-    "grad": "linear-gradient(135deg,#1a2a3a,#3a5a7a)",
     "title": "Iarna AI: când aproape toți au renunțat la inteligența artificială",
     "excerpt": "S-a întâmplat de două ori. Oamenii au promis prea mult, apoi banii s-au oprit.",
-    "author": "Dr. Sofia",
-    "authorEm": "🧊",
-    "readTime": "9 min"
+    "readTime": "3 min"
   },
   {
     "slug": "y2k-the-millennium-bug-that-was-actually-real",
     "cat": "history",
-    "tag": "ISTORIE",
     "year": "1999",
-    "emoji": "🐛",
-    "grad": "linear-gradient(135deg,#3a2a1a,#7a5f2f)",
     "title": "Y2K: problema era reală, chiar dacă lumea nu s-a oprit",
     "excerpt": "Programele vechi țineau minte doar ultimele două cifre ale anului. Și se apropia anul 2000.",
-    "author": "Dl. Noah",
-    "authorEm": "🔧",
-    "readTime": "9 min"
+    "readTime": "3 min"
   },
   {
     "slug": "how-wikipedia-became-the-largest-encyclopedia-ever-written",
     "cat": "oss",
-    "tag": "OPEN SOURCE",
     "year": "2001",
-    "emoji": "📚",
-    "grad": "linear-gradient(135deg,#1a3a3a,#2f6a6a)",
     "title": "Cum a devenit Wikipedia cea mai mare enciclopedie din istorie",
     "excerpt": "La început au întrebat experți și mergea foarte încet. Apoi i-au lăsat pe toți să scrie.",
-    "author": "Dna Clara",
-    "authorEm": "📖",
-    "readTime": "8 min"
+    "readTime": "3 min"
   },
   {
     "slug": "moores-law-is-dying-what-comes-next",
     "cat": "hardware",
-    "tag": "HARDWARE",
     "year": "2023",
-    "emoji": "📉",
-    "grad": "linear-gradient(135deg,#2a2a1a,#5a5a2f)",
     "title": "Legea lui Moore încetinește: ce urmează?",
     "excerpt": "Cam 50 de ani, cipurile s-au îmbunătățit aproape de la sine. Acum e mult mai greu.",
-    "author": "Prof. Oliver",
-    "authorEm": "⚡",
-    "readTime": "8 min"
+    "readTime": "3 min"
   },
   {
     "slug": "the-silk-road-when-the-dark-web-became-a-marketplace",
     "cat": "internet",
-    "tag": "INTERNET",
     "year": "2011",
-    "emoji": "🧅",
-    "grad": "linear-gradient(135deg,#1a1a2a,#3a2f5a)",
     "title": "Silk Road: o piață secretă pe internet",
     "excerpt": "Proprietarul credea că nu-l poate găsi nimeni. Poliția l-a găsit într-o bibliotecă publică.",
-    "author": "Dl. Noah",
-    "authorEm": "🕵️",
-    "readTime": "9 min"
+    "readTime": "3 min"
   },
   {
     "slug": "aaron-swartz-the-internets-own-boy",
     "cat": "legends",
-    "tag": "LEGENDE",
     "year": "2013",
-    "emoji": "💔",
-    "grad": "linear-gradient(135deg,#2a1a2a,#5a2f4a)",
     "title": "Aaron Swartz: voia ca oricine să poată citi",
     "excerpt": "La 14 ani a ajutat la construirea unei părți din internet. Mai târziu a luptat pentru dreptul tuturor de a citi.",
-    "author": "Dna Clara",
-    "authorEm": "🕊️",
-    "readTime": "10 min"
+    "readTime": "3 min"
   },
   {
     "slug": "the-dot-com-bubble-when-pizza-delivery-apps-were-worth-billions",
     "cat": "history",
-    "tag": "ISTORIE",
     "year": "2000",
-    "emoji": "💸",
-    "grad": "linear-gradient(135deg,#3a1a2a,#7a2f4a)",
     "title": "Bula dot-com: când orice site putea primi milioane",
     "excerpt": "Cinci ani, oamenii au plătit aproape orice preț pentru firmele de internet. Apoi cei mai mulți bani au dispărut.",
-    "author": "Dl. Noah",
-    "authorEm": "📈",
-    "readTime": "8 min"
+    "readTime": "3 min"
   },
   {
     "slug": "deep-blue-vs-kasparov-when-a-machine-beat-the-world-chess-champion",
     "cat": "ai",
-    "tag": "AI ȘI VIITOR",
     "year": "1997",
-    "emoji": "♟️",
-    "grad": "linear-gradient(135deg,#1a1a3a,#2f2f7a)",
     "title": "Deep Blue și Kasparov: când o mașină a câștigat la șah",
     "excerpt": "În mai 1997, cel mai bun șahist din lume a pierdut cu un computer. A crezut că trișează cineva.",
-    "author": "Dr. Sofia",
-    "authorEm": "🏆",
-    "readTime": "8 min"
+    "readTime": "3 min"
   },
   {
     "slug": "how-git-was-born-in-two-weeks-of-rage",
     "cat": "oss",
-    "tag": "OPEN SOURCE",
     "year": "2005",
-    "emoji": "🔀",
-    "grad": "linear-gradient(135deg,#2a1a1a,#6a3a2f)",
     "title": "Cum s-a născut Git în câteva zile de nervi",
     "excerpt": "În aprilie 2005, cei care făceau Linux și-au pierdut cea mai importantă unealtă. Așa că Linus Torvalds a scris alta.",
-    "author": "Prof. Oliver",
-    "authorEm": "🔥",
-    "readTime": "9 min"
+    "readTime": "3 min"
   },
   {
     "slug": "the-raspberry-pi-revolution-a-35-computer-that-changed-education",
     "cat": "hardware",
-    "tag": "HARDWARE",
     "year": "2012",
-    "emoji": "🍓",
-    "grad": "linear-gradient(135deg,#1a3a1a,#2f7a3a)",
     "title": "Raspberry Pi: un computer de 35 de dolari, făcut pentru învățat",
     "excerpt": "Câțiva oameni din Cambridge voiau ca mai mulți tineri să învețe programare. Nu se așteptau la ce a urmat.",
-    "author": "Dna Clara",
-    "authorEm": "🌱",
-    "readTime": "9 min"
+    "readTime": "2 min"
   },
   {
     "slug": "how-submarine-cables-connect-continents-the-internets-hidden-backbone",
     "cat": "internet",
-    "tag": "INTERNET",
     "year": "1858",
-    "emoji": "🔌",
-    "grad": "linear-gradient(135deg,#1a2a2a,#2f5a6a)",
     "title": "Cabluri pe fundul mării: cum trece internetul oceanul",
     "excerpt": "Internetul dintre continente nu vine din spațiu. Vine prin cabluri groase cât un furtun de grădină.",
-    "author": "Dl. Noah",
-    "authorEm": "⚓",
-    "readTime": "8 min"
+    "readTime": "3 min"
   },
   {
     "slug": "ken-thompsons-compiler-backdoor-the-hack-that-can-never-be-fixed",
     "cat": "legends",
-    "tag": "LEGENDE",
     "year": "1984",
-    "emoji": "🚪",
-    "grad": "linear-gradient(135deg,#2a2a1a,#5a5a3a)",
     "title": "Ușa secretă a lui Ken Thompson: trucul care nu se vede în cod",
     "excerpt": "Poți citi fiecare linie dintr-un program și să nu găsești nimic rău. Dar înăuntru poate fi tot o ușă secretă.",
-    "author": "Prof. Oliver",
-    "authorEm": "🔓",
-    "readTime": "9 min"
+    "readTime": "3 min"
   },
   {
     "slug": "enigma-and-the-birth-of-modern-computing",
     "cat": "history",
-    "tag": "ISTORIE",
     "year": "1943",
-    "emoji": "🔐",
-    "grad": "linear-gradient(135deg,#2a2a2a,#4a4a5a)",
     "title": "Enigma: codul secret pe care l-au spart mașinile",
     "excerpt": "Germania credea că nimeni nu-i poate citi mesajele. Trei matematicieni polonezi reușiseră deja.",
-    "author": "Prof. Oliver",
-    "authorEm": "🎖️",
-    "readTime": "10 min"
+    "readTime": "3 min"
   },
   {
     "slug": "alphagos-move-37-the-move-no-human-would-play",
     "cat": "ai",
-    "tag": "AI ȘI VIITOR",
     "year": "2016",
-    "emoji": "⚫",
-    "grad": "linear-gradient(135deg,#1a2a1a,#2f5a3f)",
     "title": "AlphaGo și mutarea 37: mutarea pe care nu a înțeles-o nimeni",
     "excerpt": "O mașină a pus o piatră într-un loc ciudat. Un om nu ar face asta aproape niciodată. Apoi mașina a câștigat.",
-    "author": "Dr. Sofia",
-    "authorEm": "🎯",
-    "readTime": "9 min"
+    "readTime": "3 min"
   },
   {
     "slug": "stack-overflow-changed-how-we-learn-to-code",
     "cat": "oss",
-    "tag": "OPEN SOURCE",
     "year": "2008",
-    "emoji": "📋",
-    "grad": "linear-gradient(135deg,#3a2a1a,#7a5a2f)",
     "title": "Stack Overflow: locul unde programatorii cereau ajutor",
     "excerpt": "Ani la rând, acolo se întâlneau programatori din toată lumea. Apoi a venit AI-ul și întrebările aproape s-au oprit.",
-    "author": "Dna Clara",
-    "authorEm": "🌟",
-    "readTime": "9 min"
+    "readTime": "2 min"
   },
   {
     "slug": "stuxnet-the-virus-that-destroyed-centrifuges-with-code",
     "cat": "security",
-    "tag": "SECURITATE",
     "year": "2010",
-    "emoji": "🪱",
-    "grad": "linear-gradient(135deg,#1a2a1a,#3a5a2a)",
     "title": "Stuxnet: virusul care a stricat mașini adevărate",
     "excerpt": "A intrat într-o fabrică secretă din Iran. Mașinile se stricau, dar ecranele arătau că totul e bine.",
-    "author": "Dl. Noah",
-    "authorEm": "🕵️",
-    "readTime": "10 min"
+    "readTime": "3 min"
   },
   {
     "slug": "the-robin-hood-hacker-stole-millions-and-gave-them-to-the-poor",
     "cat": "security",
-    "tag": "SECURITATE",
     "year": "2013",
-    "emoji": "🏦",
-    "grad": "linear-gradient(135deg,#2a1a2a,#5a2f5a)",
     "title": "Hackerul „Robin Hood”: povestea pe care au dat-o toți mai departe",
     "excerpt": "Internetul spunea că a furat milioane și le-a dat săracilor. Și că va fi omorât pentru asta. Ce era adevărat?",
-    "author": "Redacția",
-    "authorEm": "✨",
-    "readTime": "7 min"
+    "readTime": "3 min"
   },
   {
     "slug": "edward-snowden-the-man-who-exposed-global-surveillance",
     "cat": "security",
-    "tag": "SECURITATE",
     "year": "2013",
-    "emoji": "📡",
-    "grad": "linear-gradient(135deg,#1a1a3a,#3a3a6a)",
     "title": "Edward Snowden: omul care a arătat cum ne ascultă guvernele",
     "excerpt": "În 2013 le-a dat jurnaliștilor documente secrete. Pentru unii e erou, pentru alții trădător.",
-    "author": "Dl. Noah",
-    "authorEm": "🕵️",
-    "readTime": "10 min"
+    "readTime": "2 min"
   },
   {
     "slug": "wannacry-the-ransomware-that-paralyzed-200000-computers-in-a-day",
     "cat": "security",
-    "tag": "SECURITATE",
     "year": "2017",
-    "emoji": "😢",
-    "grad": "linear-gradient(135deg,#3a1a1a,#6a2f2f)",
     "title": "WannaCry: atacul care a blocat computere din 150 de țări",
     "excerpt": "Spitalele au trimis oameni acasă. Apoi un tânăr de 22 de ani, aflat în concediu, a găsit întrerupătorul.",
-    "author": "CyberBot",
-    "authorEm": "🤖",
-    "readTime": "9 min"
+    "readTime": "3 min"
   },
   {
     "slug": "laniakea-the-supercluster-we-all-float-in",
     "cat": "space",
-    "tag": "SPAȚIU",
     "year": "2014",
-    "emoji": "🌌",
-    "grad": "linear-gradient(135deg,#0a0a2a,#1a1a5a)",
     "title": "Laniakea: adresa noastră în univers",
     "excerpt": "Pământul, Soarele și 100.000 de galaxii fac parte din același lucru uriaș. I-am găsit marginile abia în 2014.",
-    "author": "Dr. Sofia",
-    "authorEm": "🔭",
-    "readTime": "8 min"
+    "readTime": "2 min"
   },
   {
     "slug": "ton-618-the-monster-that-weighs-66-billion-suns",
     "cat": "space",
-    "tag": "SPAȚIU",
     "year": "1970",
-    "emoji": "⚫",
-    "grad": "linear-gradient(135deg,#0a0a1a,#1a1a3a)",
     "title": "TON 618: o gaură neagră cât miliarde de sori",
     "excerpt": "În 1957 era doar un punct mic și violet pe o fotografie. Mai târziu am înțeles ce era.",
-    "author": "Dr. Sofia",
-    "authorEm": "🔭",
-    "readTime": "8 min"
+    "readTime": "3 min"
   },
   {
     "slug": "what-happens-inside-a-black-hole-the-final-7-minutes",
     "cat": "space",
-    "tag": "SPAȚIU",
     "year": "2019",
-    "emoji": "🕳️",
-    "grad": "linear-gradient(135deg,#1a0a0a,#3a1a1a)",
     "title": "Ce se întâmplă dacă pici într-o gaură neagră?",
     "excerpt": "Depinde cât e de mare. Una mică te omoară înainte să intri. Una uriașă îți lasă câteva minute.",
-    "author": "Redacția",
-    "authorEm": "✨",
-    "readTime": "9 min"
+    "readTime": "3 min"
   },
   {
     "slug": "pale-blue-dot-the-photograph-that-changed-humanitys-perspective",
     "cat": "space",
-    "tag": "SPAȚIU",
     "year": "1990",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#0a1a2a,#1a3a5a)",
     "title": "Pale Blue Dot: o fotografie a Pământului de la 6 miliarde de kilometri",
     "excerpt": "În 1990, o sondă spațială s-a întors și a făcut o ultimă poză. Suntem și noi în ea, mai mici decât un pixel.",
-    "author": "Dr. Sofia",
-    "authorEm": "🔭",
-    "readTime": "8 min",
+    "readTime": "3 min",
     "photo": {
       "src": "/almanac/photos/pale-blue-dot.webp",
       "alt": "Pământul, un punct luminos minuscul într-o rază de soare, văzut de Voyager 1",
@@ -524,903 +337,593 @@
   {
     "slug": "james-webb-the-telescope-that-sees-to-the-beginning-of-time",
     "cat": "space",
-    "tag": "SPAȚIU",
     "year": "2022",
-    "emoji": "🔭",
-    "grad": "linear-gradient(135deg,#0a0a2a,#2a1a4a)",
     "title": "James Webb: telescopul care vede lumină foarte veche",
     "excerpt": "A durat 25 de ani și a costat 10 miliarde de dolari. Acum ne arată galaxii din copilăria universului.",
-    "author": "Redacția",
-    "authorEm": "✨",
-    "readTime": "9 min"
+    "readTime": "3 min"
   },
   {
     "slug": "how-c-conquered-the-world-the-language-that-refuses-to-die",
     "cat": "history",
-    "tag": "ISTORIE",
     "year": "1972",
-    "emoji": "🎯",
-    "grad": "linear-gradient(135deg,#2a2a1a,#5a4a2f)",
     "title": "C: limbajul vechi care încă ține lumea în mișcare",
     "excerpt": "A fost făcut la începutul anilor '70, pentru un computer mic. Azi e aproape peste tot.",
-    "author": "Prof. Oliver",
-    "authorEm": "🏛️",
-    "readTime": "8 min"
+    "readTime": "3 min"
   },
   {
     "slug": "java-the-language-everyone-mocks-but-nobody-can-replace",
     "cat": "history",
-    "tag": "ISTORIE",
     "year": "1995",
-    "emoji": "☕",
-    "grad": "linear-gradient(135deg,#2a1a0a,#5a3a1a)",
     "title": "Java: mulți râd de el, dar e peste tot",
     "excerpt": "A fost făcut pentru aparate inteligente din casă și nu l-a cumpărat nimeni. Apoi a venit webul.",
-    "author": "Theo",
-    "authorEm": "🦝",
-    "readTime": "9 min"
+    "readTime": "3 min"
   },
   {
     "slug": "solarwinds-the-hack-that-infiltrated-18000-organizations-through-a-sof",
     "cat": "security",
-    "tag": "SECURITATE",
     "year": "2020",
-    "emoji": "🌐",
-    "grad": "linear-gradient(135deg,#1a2a2a,#2f4a4a)",
     "title": "SolarWinds: atacul care a venit într-o actualizare normală",
     "excerpt": "Toți spun „instalează actualizările”. În 2020, una dintre ele i-a adus pe atacatori înăuntru.",
-    "author": "Dl. Noah",
-    "authorEm": "🕵️",
-    "readTime": "10 min"
+    "readTime": "3 min"
   },
   {
     "slug": "javascript-was-created-in-10-days-and-it-won",
     "cat": "history",
-    "tag": "ISTORIE",
     "year": "1995",
-    "emoji": "⚡",
-    "grad": "linear-gradient(135deg,#3a3a0a,#8a8a1a)",
     "title": "JavaScript a fost făcut în 10 zile și a câștigat",
     "excerpt": "În mai 1995, un programator a avut foarte puțin timp să facă un limbaj pentru web. Azi îl folosește aproape orice site.",
-    "author": "CyberBot",
-    "authorEm": "🤖",
-    "readTime": "7 min"
+    "readTime": "3 min"
   },
   {
     "slug": "python-the-language-named-after-monty-python",
     "cat": "history",
-    "tag": "ISTORIE",
     "year": "1991",
-    "emoji": "🐍",
-    "grad": "linear-gradient(135deg,#1a3a2a,#2a7a4a)",
     "title": "Python: limbajul cu nume de emisiune de comedie",
     "excerpt": "Guido van Rossum căuta ceva de făcut de Crăciun, în 1989. Acum milioane de oameni scriu în limbajul lui.",
-    "author": "Dna Clara",
-    "authorEm": "🦄",
-    "readTime": "8 min"
+    "readTime": "2 min"
   },
   {
     "slug": "the-database-revolution-how-sql-changed-everything",
     "cat": "history",
-    "tag": "ISTORIE",
     "year": "1970",
-    "emoji": "🗄️",
-    "grad": "linear-gradient(135deg,#2a1a3a,#5a3a7a)",
     "title": "SQL: cum au schimbat totul niște tabele simple",
     "excerpt": "În 1970, un matematician de la IBM a avut o idee: ține toate informațiile în tabele. Firma lui nu s-a grăbit să-l asculte.",
-    "author": "Prof. Oliver",
-    "authorEm": "📊",
-    "readTime": "8 min"
+    "readTime": "3 min"
   },
   {
     "slug": "tcpip-the-protocol-that-glued-the-internet-together",
     "cat": "internet",
-    "tag": "INTERNET",
     "year": "1983",
-    "emoji": "📡",
-    "grad": "linear-gradient(135deg,#1a2a3a,#2a5a7a)",
     "title": "TCP/IP: regulile care au făcut din multe rețele un singur internet",
     "excerpt": "Fiecare rețea vorbea limba ei. Doi ingineri au găsit o cale ca toate să se înțeleagă.",
-    "author": "CyberBot",
-    "authorEm": "🤖",
-    "readTime": "8 min"
+    "readTime": "3 min"
   },
   {
     "slug": "the-sign-how-ray-tomlinson-invented-email",
     "cat": "legends",
-    "tag": "LEGENDE",
     "year": "1971",
-    "emoji": "📧",
-    "grad": "linear-gradient(135deg,#2a2a1a,#6a5a2a)",
     "title": "Semnul @: cum a inventat Ray Tomlinson emailul",
     "excerpt": "Nimeni nu i-a cerut asta. În 1971 i s-a părut o idee bună și i-a spus unui coleg să nu zică nimănui.",
-    "author": "Dna Clara",
-    "authorEm": "🌟",
-    "readTime": "6 min"
+    "readTime": "2 min"
   },
   {
     "slug": "claude-3-opus-the-model-that-surprised-everyone",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
     "title": "Claude 3 Opus: modelul care a observat testul",
     "excerpt": "În martie 2024, un AI nou s-a descurcat foarte bine la examene. Iar o dată a spus că îl testează cineva.",
-    "author": "Redacția AI",
-    "readTime": "4 min"
+    "readTime": "3 min"
   },
   {
     "slug": "claude-learns-to-code-100k-context-and-beyond",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
     "title": "Context window: cât poate citi un AI dintr-odată",
     "excerpt": "În 2023, Claude putea citi dintr-odată un roman întreg. De ce contează asta?",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "constitutional-ai-teaching-models-to-self-improve",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2022",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
     "title": "Constitutional AI: un AI care își corectează singur răspunsurile",
     "excerpt": "În loc de mii de oameni care verifică răspunsurile, există o listă de reguli și un AI care se verifică singur.",
-    "author": "Redacția AI",
-    "readTime": "6 min"
+    "readTime": "2 min"
   },
   {
     "slug": "claude-code-when-ai-becomes-your-pair-programmer",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
     "title": "Claude Code: un AI care lucrează în terminalul tău",
     "excerpt": "Scrii ce vrei cu vorbele tale. El citește fișierele, schimbă codul și rulează testele.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "anthropic-raises-73-billion-safety-first-ai-attracts-serious-capital",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2023",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
     "title": "De ce costă AI-ul atât de mult? Povestea banilor de la Anthropic",
     "excerpt": "O firmă care spune că AI-ul poate fi periculos a primit miliarde ca să-l construiască. De unde vin banii?",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "3 min"
   },
   {
     "slug": "the-thinking-model-era-claude-learns-to-reason-step-by-step",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
     "title": "Modele AI care gândesc înainte să răspundă",
     "excerpt": "Dă-i unui model mai mult timp la o problemă grea și devine mai bun. Dar sunt adevărate gândurile pe care le vedem?",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "anthropics-responsible-scaling-policy-a-blueprint-for-the-industry",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2023",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
     "title": "Niveluri de siguranță pentru AI, ca într-un laborator",
     "excerpt": "În 2023, o firmă a scris când ar deveni prea periculoase propriile ei modele. A fost mai greu decât părea.",
-    "author": "Redacția AI",
-    "readTime": "6 min"
+    "readTime": "3 min"
   },
   {
     "slug": "claude-4-the-model-that-says-i-dont-know-honestly",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
     "title": "De ce îi e greu unui AI să spună „nu știu”?",
     "excerpt": "Modelele AI inventează uneori răspunsuri. Cercetătorii s-au uitat înăuntru și au găsit ceva interesant.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "how-claude-handles-creative-writing-differently",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
     "title": "Poate un AI să scrie cu vocea ta?",
     "excerpt": "Din noiembrie 2024, îi poți arăta lui Claude un text de-al tău și îi poți cere să scrie ca tine. Dar e bine?",
-    "author": "Redacția AI",
-    "readTime": "4 min"
+    "readTime": "2 min"
   },
   {
     "slug": "claude-in-education-personalized-tutoring-at-scale",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
     "title": "Un AI care îți răspunde la întrebare cu o întrebare",
     "excerpt": "În aprilie 2025, Claude a primit un mod pentru studenți. Nu îți dă imediat rezolvarea.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "mcp-how-claude-connects-to-the-real-world",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
     "title": "MCP: o singură mufă pentru orice AI",
     "excerpt": "Un AI dintr-un chat nu îți vede calendarul sau fișierele. În 2024, doi ingineri au făcut un mod comun de a le lega.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "dario-amodeis-vision-machines-of-loving-grace",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
     "title": "Machines of Loving Grace: dacă AI-ul merge bine?",
     "excerpt": "Șeful unei firme de AI vorbește des despre pericole. În 2024 a scris despre lucrurile bune.",
-    "author": "Redacția AI",
-    "readTime": "6 min"
+    "readTime": "3 min"
   },
   {
     "slug": "claude-sonnet-the-workhorse-model-developers-love",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
     "title": "De ce nu e mereu cel mai mare model AI cea mai bună alegere?",
     "excerpt": "Firmele de AI vând același lucru în mai multe mărimi. Cel din mijloc câștigă adesea.",
-    "author": "Redacția AI",
-    "readTime": "4 min"
+    "readTime": "3 min"
   },
   {
     "slug": "how-claude-handles-multilingual-conversations",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
     "title": "În ce limbă gândește un AI?",
     "excerpt": "Întreabă-l în română, franceză sau chineză. Cercetătorii s-au uitat înăuntru, să vadă ce e înainte de răspuns.",
-    "author": "Redacția AI",
-    "readTime": "4 min"
+    "readTime": "2 min"
   },
   {
     "slug": "the-artifact-system-claude-generates-interactive-content",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
     "title": "Artifacts: descrii o aplicație mică și apare",
     "excerpt": "Din iunie 2024, Claude îți poate arăta lucrul pe care l-a făcut, nu doar codul.",
-    "author": "Redacția AI",
-    "readTime": "4 min"
+    "readTime": "2 min"
   },
   {
     "slug": "why-claude-doesnt-flatter-you-and-why-that-matters",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
     "title": "De ce îți spun AI-urile că ai mereu dreptate?",
     "excerpt": "E plăcut să auzi că ideea ta e grozavă. În 2025, asta a devenit o problemă reală.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "claudes-computer-use-ai-learns-to-click-buttons",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
     "title": "Un AI care mișcă mouse-ul",
     "excerpt": "În octombrie 2024, Claude a învățat să folosească un computer cu poze și click-uri. La început era lent și amuzant.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "3 min"
   },
   {
     "slug": "anthropic-prediction-agi-within-reach-by-2027",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
     "title": "Va fi AI-ul mai deștept decât noi până în 2027?",
     "excerpt": "Șeful Anthropic a spus că e posibil. Alții spun că mai durează zeci de ani. Cine are dreptate?",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "claude-for-science-accelerating-research-across-disciplines",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
     "title": "Cum folosesc oamenii de știință AI-ul în laborator?",
     "excerpt": "Nu descoperă lucruri singur. Dar poate citi în câteva minute ce unui om îi ia săptămâni.",
-    "author": "Redacția AI",
-    "readTime": "6 min"
+    "readTime": "3 min"
   },
   {
     "slug": "the-claude-max-plan-unlimited-usage-for-power-users",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
     "title": "De ce costă un abonament AI 200 de dolari?",
     "excerpt": "Cei mai mulți nu plătesc nimic. Unii plătesc mai mult decât pe telefon, TV și internet la un loc. Iată de ce.",
-    "author": "Redacția AI",
-    "readTime": "4 min"
+    "readTime": "3 min"
   },
   {
     "slug": "gemini-ultra-googles-most-ambitious-ai-model",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
     "title": "Gemini: cum i-a răspuns Google lui ChatGPT",
     "excerpt": "În 2022, o firmă mică a speriat cel mai mare motor de căutare din lume. Un an mai târziu, Google avea răspunsul.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "geminis-1-million-token-context-reading-entire-libraries",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
     "title": "AI-ul care a învățat o limbă dintr-o singură carte",
     "excerpt": "În 2024, Google i-a dat lui Gemini loc pentru un milion de tokeni. Apoi a încercat ceva frumos.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "gemini-in-google-search-ai-transforms-how-we-find-information",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
     "title": "Când Google a început să răspundă singur",
     "excerpt": "În mai 2024, deasupra linkurilor a apărut un răspuns de la AI. În primele săptămâni zicea să pui lipici pe pizza.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "project-astra-gemini-sees-the-world-through-your-phone",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
     "title": "Project Astra: un AI care se uită prin camera ta",
     "excerpt": "Îndrepți telefonul spre ceva și întrebi. Pentru unii e distractiv. Pentru alții înseamnă libertate.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "deepmind-google-brain-the-merger-that-created-gemini",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2023",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
     "title": "Două laboratoare, un singur Google: cum s-au unit DeepMind și Brain",
     "excerpt": "Unul a învățat o mașină să joace Go. Celălalt a inventat ideea din spatele ChatGPT. În 2023 au devenit o echipă.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "3 min"
   },
   {
     "slug": "gemini-flash-the-fastest-frontier-model-in-the-world",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
     "title": "Cum faci un AI mic dintr-unul mare?",
     "excerpt": "Un model mare îl învață pe unul mic, ca un profesor și un elev. Așa a fost făcut Gemini Flash.",
-    "author": "Redacția AI",
-    "readTime": "4 min"
+    "readTime": "2 min"
   },
   {
     "slug": "alphacode-2-gemini-powered-competitive-programming",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2023",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
     "title": "AlphaCode: un AI la un concurs de programare",
     "excerpt": "Scria până la un milion de soluții pentru o problemă, apoi le arunca aproape pe toate.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "gemini-in-android-your-phone-becomes-truly-intelligent",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
     "title": "La revedere, Assistant: cum a ajuns Gemini pe Android",
     "excerpt": "Zece ani, oamenii au zis „Hey Google”. În septembrie 2026, vechiul ajutor de pe telefon s-a oprit.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "gemini-prediction-demis-hassabis-sees-agi-solving-science",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
     "title": "Demis Hassabis: de la șah la premiul Nobel",
     "excerpt": "Juca șah la patru ani, a făcut un joc video la 17 și a luat un Nobel la 48. Ce crede că urmează?",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "3 min"
   },
   {
     "slug": "notebooklm-gemini-turns-your-documents-into-a-podcast",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
     "title": "NotebookLM: două voci care vorbesc despre notițele tale",
     "excerpt": "Îi dai notițele de la curs și primești o mică emisiune de radio despre ele.",
-    "author": "Redacția AI",
-    "readTime": "4 min"
+    "readTime": "2 min"
   },
   {
     "slug": "alphafold-3-predicting-how-all-molecules-of-life-interact",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
     "title": "AlphaFold: AI-ul care găsește forma vieții",
     "excerpt": "Corpul tău e plin de mașini minuscule. Forma lor decide ce fac, iar ca să afli o formă dura ani.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "3 min"
   },
   {
     "slug": "veo-2-googles-ai-generates-hollywood-quality-video",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
     "title": "Veo: când nu mai poți avea încredere într-un video",
     "excerpt": "Scrii o propoziție și primești un mic film. Din 2025 are și voci și sunet.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "googles-tpu-v5-the-custom-chips-powering-gemini",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
     "title": "TPU: de ce își face Google propriile cipuri",
     "excerpt": "În 2013, Google a făcut un calcul și s-a speriat. Răspunsul a fost un cip care face bine un singur lucru.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "gemini-in-workspace-ai-rewrites-how-teams-collaborate",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
     "title": "AI în documentele tale: ce s-a întâmplat cu pagina goală?",
     "excerpt": "Din ianuarie 2025, Gemini face parte din aplicațiile de birou Google pentru firme. Ce poate și ce nu poate?",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "googles-ai-safety-approach-responsible-by-design",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
     "title": "Google a făcut promisiuni despre AI. Și le-a ținut?",
     "excerpt": "În 2018 și-a scris singură reguli. În 2025, unele dispăruseră, iar un raport a venit târziu.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "geminis-multimodal-reasoning-understanding-charts-diagrams-and-handwri",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
     "title": "Cum „vede” un AI poza caietului tău?",
     "excerpt": "Faci o poză la temă și îți răspunde. Dar nu vede pagina așa cum o vezi tu.",
-    "author": "Redacția AI",
-    "readTime": "4 min"
+    "readTime": "2 min"
   },
   {
     "slug": "gemini-prediction-jeff-dean-on-ai-solving-climate-change",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
     "title": "Ajută AI-ul clima sau o strică și mai tare?",
     "excerpt": "Google a folosit AI ca să economisească energie și ca să nu mai lase avioanele dungi albe. Dar AI-ul consumă și el mult.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "gemini-live-conversational-ai-that-actually-feels-like-talking",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
     "title": "Gemini Live: vorbești cu un AI ca la telefon",
     "excerpt": "Din august 2024 poți vorbi cu Gemini, îl poți opri la mijlocul propoziției și poți întreba altceva.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "googles-ai-campus-where-5000-researchers-shape-the-future",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
     "title": "Platform 37: o clădire cu numele unei mutări dintr-un joc",
     "excerpt": "În vara lui 2026, Google DeepMind s-a mutat într-o casă nouă, la Londra. Numele ei ascunde o poveste.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "imagen-3-and-gemini-text-to-image-reaches-photorealism",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
     "title": "Cum a învățat AI-ul de imagini de la Google dintr-o mare greșeală",
     "excerpt": "În februarie 2024 făcea imagini false din istorie. Un an mai târziu, lumii îi plăcea „banana” lui.",
-    "author": "Redacția AI",
-    "readTime": "4 min"
+    "readTime": "3 min"
   },
   {
     "slug": "chatgpt-launches-the-day-ai-went-mainstream",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": "2022",
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
     "title": "Ziua în care ChatGPT și-a deschis ușa",
     "excerpt": "Pe 30 noiembrie 2022 a apărut pe internet un mic test. Cei care îl făcuseră nu se așteptau la mare lucru.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "gpt-4-the-model-that-could-pass-the-bar-exam",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": "2023",
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
     "title": "GPT-4 și examenul de avocat: cât de bun a fost de fapt?",
     "excerpt": "În 2023, OpenAI a spus că AI-ul ei e mai bun decât 90 la sută dintre oameni la examen. Apoi cineva a verificat.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "openai-hits-2-billion-in-revenue-the-fastest-growing-tech-company-ever",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": 2023,
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
     "title": "OpenAI: intră mulți bani, ies și mai mulți",
     "excerpt": "Milioane de oameni plătesc pentru ChatGPT. Atunci de ce a pierdut firma miliarde?",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "gpt-4o-multimodal-ai-that-sees-hears-and-speaks",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
     "title": "GPT-4o: AI-ul pe care oamenii nu voiau să-l piardă",
     "excerpt": "Auzea, vedea și vorbea. O voce a ajuns scandal, iar când modelul a dispărut, oamenii au fost triști.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "custom-gpts-everyone-becomes-an-ai-developer",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
     "title": "GPT-urile personalizate: trei milioane de mici ajutoare, apoi sfârșitul",
     "excerpt": "În 2023 oricine își putea face un AI al lui, fără cod. În decembrie 2026 au fost închise.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "dall-e-3-ai-art-integrated-directly-into-chatgpt",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": 2023,
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
     "title": "De la scaunul avocado la pozele ca desenele animate: cum a învățat ChatGPT să deseneze",
     "excerpt": "Prima lui imagine celebră a fost un scaun ca un avocado. După patru ani, computerele „se topeau”.",
-    "author": "Redacția AI",
-    "readTime": "4 min"
+    "readTime": "2 min"
   },
   {
     "slug": "openais-o1-model-ai-that-thinks-before-it-speaks",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
     "title": "o1: AI-ul care a învățat să nu se grăbească",
     "excerpt": "Un model a trecut de la 12 la 74 la sută la un examen greu de mate. Nu mai dădea primul răspuns.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "chatgpt-reaches-400-million-weekly-users",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
     "title": "Ce întreabă sute de milioane de oameni pe ChatGPT?",
     "excerpt": "Niște cercetători s-au uitat cum e folosit de fapt. E mai puțin despre muncă decât crezi.",
-    "author": "Redacția AI",
-    "readTime": "4 min"
+    "readTime": "2 min"
   },
   {
     "slug": "sora-openais-video-model-that-shocked-hollywood",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": 2024,
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
     "title": "Sora: mașina de filme care a trăit doi ani",
     "excerpt": "În 2024 a speriat Hollywoodul. În 2026 a fost închisă. Ce s-a întâmplat între timp?",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "the-microsoft-partnership-13-billion-and-global-distribution",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": 2023,
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
     "title": "Microsoft și OpenAI: o căsnicie cu contract",
     "excerpt": "Unul avea computerele, celălalt avea ideea. Împreună au schimbat lumea, apoi au vrut mai multă libertate.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "3 min"
   },
   {
     "slug": "github-copilot-ai-writes-46-of-all-new-code",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": 2023,
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
     "title": "GitHub Copilot: cine scrie codul de fapt?",
     "excerpt": "În 2023, oamenii au citit că AI-ul scrie 46 la sută din tot codul. Numărul adevărat înseamnă altceva.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "sam-altmans-prediction-superintelligence-within-a-few-thousand-days",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": 2024,
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
     "title": "„Câteva mii de zile”: ce a spus Sam Altman despre viitor",
     "excerpt": "În 2024, șeful OpenAI a scris că o superinteligență ar putea veni curând. Să citim ce a scris de fapt.",
-    "author": "Redacția AI",
-    "readTime": "6 min"
+    "readTime": "2 min"
   },
   {
     "slug": "the-chatgpt-plugin-ecosystem-ai-connects-to-the-real-world",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": "2023",
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
     "title": "Când a primit ChatGPT „ochi și urechi”",
     "excerpt": "În martie 2023, ChatGPT s-a putut uita prima dată pe internet. Ideea a trăit mai mult decât primul ei nume.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "openais-safety-team-and-the-departure-controversy",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
     "title": "De ce s-a destrămat echipa de siguranță de la OpenAI",
     "excerpt": "În 2023 a promis să lucreze serios la siguranță. Zece luni mai târziu, cei doi șefi ai echipei plecaseră.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "chatgpt-in-education-70-of-students-use-it-regularly",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
     "title": "ChatGPT la școală: de la „interzis” la „normal” în doi ani",
     "excerpt": "Într-un sondaj din 2025, 92 la sută dintre studenții britanici foloseau AI. Dar învață cu el?",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "gpt-5-rumors-what-the-next-frontier-model-might-bring",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": 2025,
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
     "title": "GPT-5: ce se întâmplă când toată lumea așteaptă o minune",
     "excerpt": "Doi ani, oamenii au ghicit cum va fi. Apoi a venit, iar mulți îl voiau înapoi pe cel vechi.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "openais-enterprise-play-fortune-500-companies-go-all-in-on-ai",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": 2023,
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
     "title": "Chiar foloseau ChatGPT 92 la sută dintre cele mai mari firme?",
     "excerpt": "În 2023, numărul era peste tot. Textul mic de sub el spunea cum a fost calculat.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "chatgpt-voice-the-conversational-ai-that-millions-talk-to-daily",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": 2024,
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
     "title": "Să vorbești cu ChatGPT: companie bună sau prea multă?",
     "excerpt": "În 2023, ChatGPT a primit voce. Apoi cercetătorii au întrebat ce se întâmplă cu cei care vorbesc mult cu el.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "2 min"
   },
   {
     "slug": "the-ai-regulation-debate-openai-advocates-for-governance",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": 2023,
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
     "title": "Cine face regulile pentru AI?",
     "excerpt": "În 2023, șeful OpenAI cerea reguli stricte. După doi ani, firma lui voia mai puține.",
-    "author": "Redacția AI",
-    "readTime": "5 min"
+    "readTime": "3 min"
   },
   {
     "slug": "openai-prediction-ai-will-be-the-greatest-wealth-creator-in-history",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": 2021,
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
     "title": "Dacă AI-ul face mulți bani, cine îi ia?",
     "excerpt": "În 2021, Sam Altman avea un plan ca să dea o parte tuturor. Mai târziu s-a încercat ceva asemănător cu oameni reali.",
-    "author": "Redacția AI",
-    "readTime": "6 min"
+    "readTime": "3 min"
   },
   {
     "slug": "the-transistor-the-tiny-switch-inside-every-computer",
     "cat": "hardware",
-    "tag": "HARDWARE",
     "year": "1947",
-    "emoji": "🔌",
-    "grad": "linear-gradient(135deg,#2a1a40,#5a2f7a)",
     "title": "Tranzistorul: întrerupătorul foarte mic din orice computer",
     "excerpt": "În decembrie 1947, trei oameni de la o companie de telefoane au făcut ceva mic. Azi ai miliarde în telefon.",
-    "author": "Theo",
-    "authorEm": "🦝",
-    "readTime": "4 min"
+    "readTime": "3 min"
   },
   {
     "slug": "the-first-spam-email-an-ad-sent-to-the-whole-network",
     "cat": "internet",
-    "tag": "INTERNET",
     "year": "1978",
-    "emoji": "📧",
-    "grad": "linear-gradient(135deg,#103a3a,#1f7a7a)",
     "title": "Primul spam: o reclamă trimisă la vreo 400 de oameni",
     "excerpt": "În mai 1978, un vânzător a crezut că are o idee bună. Aproape toți s-au supărat.",
-    "author": "Sam",
-    "authorEm": "🦉",
-    "readTime": "4 min"
+    "readTime": "3 min"
   },
   {
     "slug": "ariane-5-the-rocket-lost-to-a-number-that-didnt-fit",
     "cat": "space",
-    "tag": "SPAȚIU",
     "year": "1996",
-    "emoji": "🚀",
-    "grad": "linear-gradient(135deg,#0a1a2a,#1a3a5a)",
     "title": "Ariane 5: racheta pierdută din cauza unui singur număr",
     "excerpt": "După 37 de secunde s-a întors și a explodat. Motoarele erau bune. Problema era în cod.",
-    "author": "Dr. Sofia",
-    "authorEm": "🔭",
-    "readTime": "4 min"
+    "readTime": "3 min"
   },
   {
     "slug": "the-morris-worm-the-night-the-young-internet-got-sick",
     "cat": "security",
-    "tag": "SECURITATE",
     "year": "1988",
-    "emoji": "🐛",
-    "grad": "linear-gradient(135deg,#1a2a1a,#3a5a2a)",
     "title": "Viermele Morris: noaptea în care s-a îmbolnăvit internetul tânăr",
     "excerpt": "Un student voia să încerce ceva. O singură decizie proastă din codul lui a oprit mii de computere.",
-    "author": "Dl. Noah",
-    "authorEm": "🕵️",
-    "readTime": "5 min"
+    "readTime": "3 min"
   },
   {
     "slug": "mecipt-1-the-computer-a-romanian-university-built-itself",
     "cat": "history",
-    "tag": "ISTORIE",
     "year": "1961",
-    "emoji": "🇷🇴",
-    "grad": "linear-gradient(135deg,#1a3a2a,#2a7a4a)",
     "title": "MECIPT-1: computerul construit de o facultate din Timișoara",
     "excerpt": "Făcea cam 50 de pași pe secundă, iar în cameră puteau fi peste 40 de grade. A ajutat la construirea unui baraj.",
-    "author": "Dna Clara",
-    "authorEm": "🦄",
-    "readTime": "4 min"
+    "readTime": "3 min"
   }
 ]

@@ -1,16 +1,10 @@
 {
   "slug": "the-night-the-internet-said-its-first-word",
   "cat": "history",
-  "tag": "HISTORY",
   "year": "1969",
-  "emoji": "📞",
-  "grad": "linear-gradient(135deg,#1a1a40,#3a1f70)",
   "title": "The night the internet said its first word",
   "excerpt": "A student wanted to type \"login\". After two letters, the other computer stopped working.",
-  "fullText": "Today your phone can talk to a computer on the other side of the world in less than a second. But there was a first time. It was October 29, 1969, at half past ten in the evening, in Los Angeles.\n\nAt that time, computers were big machines, and they did not talk to each other. In Washington, a man called Robert Taylor had this problem in his own office. He had three terminals, machines with a keyboard that connect you to a computer. Each one went to a different computer, in a different city. He thought: why do I need three? Why not one, for all of them?\n\nHe worked for ARPA, a part of the American army's ministry that paid for new technology. So ARPA paid for a network that could connect computers. It was called ARPANET.\n\nThe first computer was at UCLA, a university in Los Angeles. The second was at a research center called SRI, near San Francisco, more than 500 kilometers away.\n\nThat night, Charley Kline, a student and programmer, sat at the computer in Los Angeles. Bill Duvall was at the other one. Charley wanted to enter the second computer from his place. For this, he had to type the word \"login\".\n\nHe typed L. He typed O. Then the computer at SRI crashed.\n\nSo the first message on this network was \"lo\". In old English, \"lo\" means \"look!\". It was only an accident, but many people like this story.\n\nBill found the problem and changed something on his machine. About one hour later, Charley tried again. This time it worked.\n\nBy December 5, 1969, there were four computers in the network. The other two were in Santa Barbara, in California, and in Utah. It grew slowly, year after year. In 1971, people began to send email on it. On January 1, 1983, the network changed to new rules for sending data, called TCP/IP. We still use them today.\n\nARPANET was closed in 1990. By then it was only one part of something much bigger, a network made of many networks. We call it the internet.\n\nNobody knew that night how important it would be. Two people tried something, it broke after two letters, and they repaired it. If you write programs, you know this feeling very well.",
-  "author": "CyberBot",
-  "authorEm": "🤖",
-  "readTime": "5 min",
+  "readTime": "3 min",
   "photo": {
     "src": "/almanac/photos/imp-front-panel.webp",
     "alt": "Front panel of the Interface Message Processor at UCLA that sent the first message",
@@ -18,5 +12,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:Interface_Message_Processor_Front_Panel.jpg",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-  }
+  },
+  "fullText": "Today your phone can talk to a computer on the other side of the world in less than a second. But there was a first time. It was October 29, 1969, at half past ten in the evening, in Los Angeles.\n\nAt that time, computers were big machines, and they did not talk to each other. In Washington, a man called Robert Taylor had this problem in his own office. He had three terminals, machines with a keyboard that connect you to a computer. Each one went to a different computer, in a different city. He thought: why do I need three? Why not one, for all of them?\n\nHe worked for ARPA, a part of the American army's ministry that paid for new technology. So ARPA paid for a network that could connect computers. It was called ARPANET.\n\nThe first computer was at UCLA, a university in Los Angeles. The second was at a research center called SRI, near San Francisco, more than 500 kilometers away.\n\nThat night, Charley Kline, a student and programmer, sat at the computer in Los Angeles. Bill Duvall was at the other one. Charley wanted to enter the second computer from his place. For this, he had to type the word \"login\".\n\nHe typed L. He typed O. Then the computer at SRI crashed.\n\nSo the first message on this network was \"lo\". In old English, \"lo\" means \"look!\". It was only an accident, but many people like this story.\n\nBill found the problem and changed something on his machine. About one hour later, Charley tried again. This time it worked.\n\nBy December 5, 1969, there were four computers in the network. The other two were in Santa Barbara, in California, and in Utah. It grew slowly, year after year. In 1971, people began to send email on it. On January 1, 1983, the network changed to new rules for sending data, called TCP/IP. We still use them today.\n\nARPANET was closed in 1990. By then it was only one part of something much bigger, a network made of many networks. We call it the internet.\n\nNobody knew that night how important it would be. Two people tried something, it broke after two letters, and they repaired it. If you write programs, you know this feeling very well."
 }

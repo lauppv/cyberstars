@@ -1,16 +1,10 @@
 {
   "slug": "the-intel-4004-a-cpu-you-could-hold-in-your-fingernail",
   "cat": "hardware",
-  "tag": "HARDWARE",
   "year": "1971",
-  "emoji": "🔲",
-  "grad": "linear-gradient(135deg,#2a1a40,#5a2f7a)",
   "title": "The Intel 4004: a computer brain as small as a fingernail",
   "excerpt": "A company in Japan wanted a calculator. The chip made for it changed every computer that came after.",
-  "fullText": "A CPU is the brain of a computer. It reads the program and does what the program says, one small step after another. Before 1971, this brain was made of many parts. Then Intel put all of it on one small piece of silicon. Its name was the 4004.\n\nIt started with a calculator. In 1969, a company from Japan called Busicom asked Intel to make chips for its new calculators. A chip is a small piece of silicon with many electronic parts on it. Busicom wanted seven different chips.\n\nAt Intel, an engineer called Marcian Hoff had a simpler idea. Don't build a machine that can only be a calculator. Build a small general one that can follow a program. Then write a program that makes it a calculator. With this idea, four chips were enough. One of them was the CPU.\n\nBusicom liked it. But somebody still had to make the chip, and that was very hard. In April 1970, a new engineer started the work: Federico Faggin. Masatoshi Shima, from Busicom, helped him. In January 1971 the chip worked, with only two small problems.\n\nHow small was it? About 12 square millimeters, as small as a fingernail. Inside there were 2,300 transistors. A transistor is a very small switch, on or off. Faggin put his initials, F.F., on the chip itself, like a painter signs a painting.\n\nThere was one more problem. The contract said that the design belonged to Busicom. Intel could not sell the chip to other people. But Busicom wanted a lower price. So in May 1971 they made a deal. Intel gave back 60,000 dollars, the money that Busicom had paid for the work. And now Intel could sell the chip to others, but not for calculators.\n\nOn November 15, 1971, the 4004 was in an advertisement in a newspaper about electronics. One chip cost 60 dollars.\n\nIt could do about 92,000 simple steps in one second. This was a lot then. Today it is very little. In 2024, Apple made the M4 chip for its tablets and laptops. It has 28 billion transistors. This is about 12 million times more than the 4004.\n\nBut the idea is still the same. One small chip can follow any program you give it. That is why such chips can work in a phone, in a car or in a washing machine.",
-  "author": "Theo",
-  "authorEm": "🦝",
-  "readTime": "6 min",
+  "readTime": "3 min",
   "photo": {
     "src": "/almanac/photos/intel-4004-layout.webp",
     "alt": "Drawing of the Intel 4004 chip layout",
@@ -18,5 +12,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:Intel_4004_Chip_Layout_(29983532570).jpg",
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
-  }
+  },
+  "fullText": "A CPU is the brain of a computer. It reads the program and does what the program says, one small step after another. Before 1971, this brain was made of many parts. Then Intel put all of it on one small piece of silicon. Its name was the 4004.\n\nIt started with a calculator. In 1969, a company from Japan called Busicom asked Intel to make chips for its new calculators. A chip is a small piece of silicon with many electronic parts on it. Busicom wanted seven different chips.\n\nAt Intel, an engineer called Marcian Hoff had a simpler idea. Don't build a machine that can only be a calculator. Build a small general one that can follow a program. Then write a program that makes it a calculator. With this idea, four chips were enough. One of them was the CPU.\n\nBusicom liked it. But somebody still had to make the chip, and that was very hard. In April 1970, a new engineer started the work: Federico Faggin. Masatoshi Shima, from Busicom, helped him. In January 1971 the chip worked, with only two small problems.\n\nHow small was it? About 12 square millimeters, as small as a fingernail. Inside there were 2,300 transistors. A transistor is a very small switch, on or off. Faggin put his initials, F.F., on the chip itself, like a painter signs a painting.\n\nThere was one more problem. The contract said that the design belonged to Busicom. Intel could not sell the chip to other people. But Busicom wanted a lower price. So in May 1971 they made a deal. Intel gave back 60,000 dollars, the money that Busicom had paid for the work. And now Intel could sell the chip to others, but not for calculators.\n\nOn November 15, 1971, the 4004 was in an advertisement in a newspaper about electronics. One chip cost 60 dollars.\n\nIt could do about 92,000 simple steps in one second. This was a lot then. Today it is very little. In 2024, Apple made the M4 chip for its tablets and laptops. It has 28 billion transistors. This is about 12 million times more than the 4004.\n\nBut the idea is still the same. One small chip can follow any program you give it. That is why such chips can work in a phone, in a car or in a washing machine."
 }

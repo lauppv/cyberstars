@@ -1,182 +1,146 @@
 {
   "funFacts": [
     {
-      "em": "🎮",
       "text": "One of the first video games was \"Tennis for Two\" (1958). It ran on the screen of a laboratory instrument, for visitors at an open day.",
       "src": "Brookhaven National Laboratory, 1958"
     },
     {
-      "em": "📼",
       "text": "Floppy disks got their name because the magnetic disk inside was thin and easy to bend. Yes, also in the hard 3.5-inch ones.",
       "src": "Wikipedia, Floppy disk"
     },
     {
-      "em": "🐍",
       "text": "Python is not named after the snake. Guido van Rossum was reading scripts from the comedy show \"Monty Python's Flying Circus\" when he needed a name.",
       "src": "python.org"
     },
     {
-      "em": "⌨️",
       "text": "People say that the QWERTY keyboard was made to slow us down. Two Japanese researchers disagree: they think that telegraph operators shaped it, and they had to be fast.",
       "src": "Smithsonian Magazine, 2013"
     },
     {
-      "em": "☕",
       "text": "Java was first called Oak, after a tree in front of James Gosling's office. The name that we know comes from a kind of coffee.",
       "src": "Wikipedia, Java"
     },
     {
-      "em": "🦠",
       "text": "In 1971, a program called Creeper moved from computer to computer and wrote: \"I'm the creeper: catch me if you can\". Another program, Reaper, was made to delete it.",
       "src": "ARPANET, 1971"
     },
     {
-      "em": "🖱️",
       "text": "The first computer mouse was a small wooden box with two metal wheels. Bill English and Doug Engelbart built it in 1964.",
       "src": "Wikipedia, Computer mouse"
     },
     {
-      "em": "🌍",
       "text": "In 2024, 5.5 billion people used the internet. Another 2.6 billion, about one in three, did not.",
       "src": "ITU, 2024"
     },
     {
-      "em": "🧮",
       "text": "For more than 300 years, a \"computer\" was a person. It was somebody whose job was to calculate.",
       "src": "First written in 1613"
     },
     {
-      "em": "🎵",
       "text": "MP3 was tested with the song \"Tom's Diner\" by Suzanne Vega. At first her voice sounded horrible, so the engineers kept working until it was good.",
       "src": "Karlheinz Brandenburg"
     },
     {
-      "em": "🌙",
       "text": "The computer that helped Apollo 11 to land had about 4 KB of memory for its work. Its programs, about 72 KB, were made of wires pulled through small metal rings.",
       "src": "Apollo Guidance Computer"
     },
     {
-      "em": "🐘",
       "text": "The first video on YouTube is 19 seconds long. One of the founders stands in front of two elephants and says that their trunks are long.",
       "src": "\"Me at the zoo\", 2005"
     },
     {
-      "em": "🧊",
       "text": "In 2020, GitHub put a copy of its public code in an old mine in Svalbard, in the far north of Norway.",
       "src": "GitHub, 2020"
     },
     {
-      "em": "⛏️",
       "text": "A Minecraft world ends 30 million blocks from the middle, in every direction. If a block is one meter, that is about seven times the surface of the Earth.",
       "src": "Minecraft"
     },
     {
-      "em": "📦",
       "text": "The npm registry has more than 3 million packages. In 2016, somebody removed a tiny one called left-pad, and big projects around the world stopped working.",
       "src": "npm, 2016"
     },
     {
-      "em": "🔐",
       "text": "In 2013, somebody broke into Yahoo. All 3 billion accounts were affected, but the world learned the whole number only in 2017.",
       "src": "Yahoo, 2017"
     },
     {
-      "em": "🐧",
       "text": "Since November 2017, all of the 500 fastest computers in the world run Linux.",
       "src": "TOP500"
     },
     {
-      "em": "🧬",
       "text": "In 2017, researchers stored data in DNA so tightly that one gram could hold 215 million gigabytes.",
       "src": "Columbia University, 2017"
     },
     {
-      "em": "🚀",
       "text": "The computers in SpaceX's Falcon 9 rocket run Linux. Their program is written in C++.",
       "src": "Wikipedia, Falcon 9"
     },
     {
-      "em": "🙋",
       "text": "On Stack Overflow, people have asked more than 24 million questions and written about 36 million answers. You are not the only one who is stuck.",
       "src": "Stack Overflow, 2025"
     },
     {
-      "em": "🔊",
       "text": "Siri grew out of a research project that was paid for by the American army's research agency, DARPA.",
       "src": "SRI and DARPA"
     },
     {
-      "em": "☕",
       "text": "The first webcam in the world looked at a coffee pot. In 1991, people at the University of Cambridge wanted to know if it was empty before they walked there.",
       "src": "University of Cambridge, 1991"
     },
     {
-      "em": "🕹️",
       "text": "The Game Boy came out in 1989. Together with the Game Boy Color, Nintendo sold more than 118 million of them.",
       "src": "Nintendo"
     },
     {
-      "em": "🌊",
       "text": "Your messages to other continents do not fly through space. About 99 percent of the data between countries goes through cables on the bottom of the sea.",
       "src": "ITU"
     },
     {
-      "em": "🤖",
       "text": "The word \"robot\" comes from a Czech play from 1920. Its author, Karel Čapek, said that his brother Josef had the idea. \"Robota\" means hard, forced work.",
       "src": "R.U.R., 1920"
     },
     {
-      "em": "🎨",
       "text": "Facebook is blue because Mark Zuckerberg can't see red and green well. \"Blue is the richest color for me\", he said.",
       "src": "The New Yorker, 2010"
     },
     {
-      "em": "🖥️",
       "text": "The first web browser and the first web server were written on a NeXT computer, from the company that Steve Jobs started after he left Apple.",
       "src": "CERN"
     },
     {
-      "em": "🥚",
       "text": "Atari did not want to say who made its games. So Warren Robinett hid his name in a secret room in the game Adventure. Players found it after he had left.",
       "src": "Adventure, 1980"
     },
     {
-      "em": "🏠",
       "text": "PHP first meant \"Personal Home Page\". Its creator, Rasmus Lerdorf, said: \"There was never any intent to write a programming language.\"",
       "src": "Rasmus Lerdorf"
     },
     {
-      "em": "🔗",
       "text": "The first .com address in the world was symbolics.com. A computer company registered it on March 15, 1985.",
       "src": "Symbolics, 1985"
     },
     {
-      "em": "🦟",
       "text": "In 1947, a moth got into a computer at Harvard and stopped it. The team stuck it in the notebook and wrote: \"First actual case of bug being found.\"",
       "src": "Harvard Mark II, 1947"
     },
     {
-      "em": "✉️",
       "text": "Ray Tomlinson chose the @ for e-mail in 1971. Not many people used that sign before. Now it is in every e-mail address.",
       "src": "Ray Tomlinson, 1971"
     },
     {
-      "em": "0️⃣",
       "text": "Why do lists in code start at 0? The number says how far to go from the beginning. The first thing is right there, so you go 0 steps.",
       "src": "Martin Richards, BCPL"
     },
     {
-      "em": "📧",
       "text": "A university once could not send e-mail farther than 500 miles. It was true! The server waited only about 3 milliseconds for an answer, and light can't go farther in that time.",
       "src": "Trey Harris, The 500-Mile Email"
     },
     {
-      "em": "📡",
       "text": "The first message between two computers on the ARPANET was \"LO\" (1969). They wanted to write \"LOGIN\", but after two letters the system crashed.",
       "src": "UCLA, 1969"
     },
     {
-      "em": "🔢",
       "text": "The word \"bit\" is short for \"binary digit\". Claude Shannon used it in 1948 and said that his colleague John Tukey had the idea.",
       "src": "Claude Shannon, 1948"
     }
