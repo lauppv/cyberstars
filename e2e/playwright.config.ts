@@ -33,7 +33,8 @@ export default defineConfig({
     command: 'dotenv -e .env.test -- npm run dev',
     url: 'http://localhost:5173',
     reuseExistingServer: !process.env.CI,
-    timeout: 30_000,
+    // Up in about 10 s on CI, but a busy runner once took over 30
+    timeout: 120_000,
     env: { NODE_ENV: 'test' },
   },
 });
