@@ -36,8 +36,12 @@ Let's read Git's answer:
   `017afad`.
 
 Your changes leave the folder and go to a safe place, the **stash**. The folder is
-clean again, exactly as in the last commit. Look at the panel: Changed says "Nothing",
-and the number under Stashes went from 0 to 1.
+clean again, exactly as in the last commit. In the list of files, nothing is "modified"
+any more. To see what you put aside, run `git stash list`:
+
+```text
+stash@{0}: WIP on main: 017afad Add a lesson about loops
+```
 
 Now do what you need to do. When you are done, bring your work back:
 
@@ -45,8 +49,8 @@ Now do what you need to do. When you are done, bring your work back:
 git stash pop
 ```
 
-`pop` puts the changes back in the folder and takes them out of the stash. Stashes
-goes back to 0.
+`pop` puts the changes back in the folder and takes them out of the stash.
+`home.html` is "modified, not staged" again, and `git stash list` prints nothing.
 
 ```places
 {

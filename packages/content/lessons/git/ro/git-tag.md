@@ -10,8 +10,8 @@ pentru totdeauna, de exemplu versiunea pe care ai lansat-o în lume. Asta e un *
 git tag v2.3
 ```
 
-Asta pune tag-ul `v2.3` pe commit-ul pe care ești. Nu se mută niciodată. În panou, un tag
-apare lângă commit-ul lui cu o mică iconiță de etichetă.
+Asta pune tag-ul `v2.3` pe commit-ul pe care ești. Nu se mută niciodată.
+`git log --decorate` îl arată lângă commit-ul lui, ca `tag: v2.3`.
 
 Un tag ca ăsta e doar un nume. Un tag **adnotat** mai ține minte cine l-a făcut, când și
 un mesaj, ca un commit. A adnota înseamnă a adăuga notițe. Versiunile lansate folosesc

@@ -39,7 +39,8 @@ Let's read it from the bottom up, like the history grew. Each `*` is a commit. A
 branch of its own and joins nothing. The other two sides got `Add a search box` and
 `Add kim to the scores`, and at the top they join again in the merge commit. Without
 `--all`, Camille's red heading wouldn't be there at all. It is
-the same picture as the graph in the panel, drawn with letters.
+the same kind of picture as the drawings in these lessons, made with letters. From now on
+you'll use it instead of them, as programmers do every day.
 
 Add `--decorate` to see the branch names next to their commits.
 

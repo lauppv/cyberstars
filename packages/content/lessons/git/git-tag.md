@@ -10,8 +10,8 @@ sticky label you put on one page of the diary.
 git tag v2.3
 ```
 
-This puts the tag `v2.3` on the commit you are on. It never moves. In the panel, a tag
-shows next to its commit with a small tag icon.
+This puts the tag `v2.3` on the commit you are on. It never moves. `git log --decorate`
+shows it next to its commit, as `tag: v2.3`.
 
 A tag like that is only a name. An **annotated** tag also keeps who made it, when, and
 a message, like a commit does. To annotate means to add notes. Releases use annotated
