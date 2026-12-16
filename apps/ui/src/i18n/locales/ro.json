@@ -2478,7 +2478,7 @@
       "emb1": {
         "q": "Ce face pinMode(13, OUTPUT)?",
         "options": [
-          "Aprinde lumina de pe pinul 13",
+          "Aprinde lumina de pe pinul 13 și o lasă aprinsă mereu",
           "Lasă programul să pornească și să oprească pinul 13",
           "Citește un buton de pe pinul 13",
           "Trimite numărul 13 la calculator"
@@ -2489,7 +2489,7 @@
         "options": [
           "O dată, după setup()",
           "O dată pe secundă",
-          "Iar și iar, până se oprește curentul",
+          "Iar și iar, fără oprire",
           "Doar când e apăsat un buton"
         ]
       },
@@ -2500,16 +2500,16 @@
       "emb4": {
         "q": "Un buton leagă pinul 12 la masă când îl apeși. De ce INPUT_PULLUP și nu INPUT?",
         "options": [
-          "Altfel pinul citește la întâmplare cât timp nu apasă nimeni",
+          "Altfel pinul citește la întâmplare până apeși",
           "Altfel butonul primește prea mult curent",
-          "Altfel pinul poate fi citit o singură dată",
+          "Altfel pinul poate fi citit o singură dată la fiecare apăsare",
           "Face butonul să reacționeze mai repede"
         ]
       },
       "emb5": {
         "q": "Ce iese pe pinul 5 după analogWrite(5, 64)?",
         "options": [
-          "2,5 volți, constant",
+          "O tensiune constantă, cam un sfert din cei 5 volți",
           "64 de impulsuri, apoi nimic",
           "Impulsuri rapide, HIGH cam un sfert din timp",
           "Numărul 64, ca text"
@@ -2517,7 +2517,12 @@
       },
       "emb6": {
         "q": "Bara de pe pinul 8 atinge o stâncă imediat după ce începe delay și rămâne apăsată. Când se opresc roțile?",
-        "options": ["Imediat", "După vreo 3 secunde", "După 3 milisecunde", "Niciodată"]
+        "options": [
+          "Imediat",
+          "După vreo 3 secunde",
+          "După 3 milisecunde",
+          "Niciodată, apăsarea se pierde"
+        ]
       },
       "emb7": {
         "q": "Un senzor dă 2,5 volți pe un Arduino Uno de 5 volți. Cam ce întoarce analogRead?",
@@ -2527,7 +2532,7 @@
         "q": "Apeși o dată un buton, dar programul numără 4 apăsări. Care e cauza probabilă?",
         "options": [
           "Metalul din buton tremură",
-          "Pinul e setat ca ieșire",
+          "Pinul e setat ca ieșire, nu ca intrare",
           "Ceasul cipului merge prea repede",
           "Variabila e plină"
         ]
@@ -2547,7 +2552,7 @@
           "millis() începe să numere înapoi",
           "Acolo un int ajunge doar până la 32.767",
           "Portul serial e prea lent",
-          "millis() are nevoie de un delay înainte"
+          "millis() are nevoie de un delay() înainte ca să meargă"
         ]
       },
       "algo1": {
