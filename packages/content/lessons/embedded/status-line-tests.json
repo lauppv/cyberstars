@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "name": "The report",
+      "visible": true,
+      "scenario": {
+        "seconds": 1,
+        "devices": []
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Battery: 87%, temperature: -12 C, wheels: 6",
+          "label": "Base reads the report on one line"
+        }
+      ]
+    },
+    {
+      "name": "One report only",
+      "visible": true,
+      "scenario": {
+        "seconds": 4,
+        "devices": []
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Battery: 87%, temperature: -12 C, wheels: 6",
+          "label": "The report comes only once"
+        }
+      ]
+    }
+  ]
+}

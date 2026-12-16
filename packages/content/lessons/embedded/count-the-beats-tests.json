@@ -1,0 +1,47 @@
+{
+  "cases": [
+    {
+      "name": "The first four beats",
+      "visible": true,
+      "scenario": {
+        "seconds": 3.6,
+        "devices": ["led"]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Beat 1\nBeat 2\nBeat 3\nBeat 4",
+          "label": "Every beat has the next number"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 1,
+          "high": 0.2,
+          "label": "The LED flashes once a second for 0.2 seconds"
+        }
+      ]
+    },
+    {
+      "name": "It goes on counting",
+      "visible": true,
+      "scenario": {
+        "seconds": 11.6,
+        "devices": ["led"]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Beat 1\nBeat 2\nBeat 3\nBeat 4\nBeat 5\nBeat 6\nBeat 7\nBeat 8\nBeat 9\nBeat 10\nBeat 11\nBeat 12",
+          "label": "The count goes past ten"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 1,
+          "label": "The LED keeps its pace"
+        }
+      ]
+    }
+  ]
+}

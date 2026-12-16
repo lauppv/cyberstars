@@ -1,0 +1,44 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "The light blinks",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["led"]
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.5,
+          "level": 1,
+          "label": "The LED is on in the first second"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 2,
+          "high": 1,
+          "label": "The LED is on for a second and off for a second"
+        }
+      ]
+    },
+    {
+      "name": "The messages are still there",
+      "visible": true,
+      "scenario": {
+        "seconds": 3.5,
+        "devices": ["led"]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Slow blink started\nLight on\nLight off\nLight on\nLight off",
+          "label": "The messages say what the light does"
+        }
+      ]
+    }
+  ]
+}
