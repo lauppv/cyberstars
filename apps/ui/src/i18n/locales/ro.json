@@ -1591,10 +1591,6 @@
     "onPage": "Pe pagina lecției, aici e un loc de joacă unde poți încerca singur.",
     "outside": "Locul de joacă merge pe pagina lecției."
   },
-  "gitPanel": {
-    "region": "Panoul Repository, cu părțile lui încercuite",
-    "part": "Partea {{n}}"
-  },
   "terminalFiles": {
     "title": "Fișiere",
     "region": "Fișierele din folderul tău",

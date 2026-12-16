@@ -1539,10 +1539,6 @@
     "onPage": "On the lesson page, a playground here lets you try this yourself.",
     "outside": "This playground works on the lesson page."
   },
-  "gitPanel": {
-    "region": "The Repository panel, with its parts circled",
-    "part": "Part {{n}}"
-  },
   "terminalFiles": {
     "title": "Files",
     "region": "The files of your home folder",
