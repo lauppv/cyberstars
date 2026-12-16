@@ -1,14 +1,17 @@
 {
   "slug": "the-mother-of-all-demos-a-90-minute-glimpse-of-the-future",
   "cat": "history",
-  "tag": "HISTORY",
   "year": "1968",
-  "emoji": "🎤",
-  "grad": "linear-gradient(135deg,#0f1c3a,#2a4a8b)",
-  "title": "The Mother of All Demos: a 90-minute glimpse of the future",
-  "excerpt": "In 1968, Douglas Engelbart demoed the mouse, hypertext, video conferencing, real-time collaborative editing and windows, 16 years before the Mac. Most of the audience walked out confused.",
-  "fullText": "On December 9, 1968, at the Fall Joint Computer Conference in San Francisco, Douglas Engelbart and his team from the Stanford Research Institute gave a live demonstration that would later be called \"The Mother of All Demos.\"\n\nFor 90 minutes, Engelbart showed technologies that wouldn't become mainstream for decades:\n\nThe computer mouse: a wooden block with two wheels that translated hand movement into cursor movement on screen. Nobody had seen anything like it.\n\nHypertext links: clickable text that jumped to related information. This was 1968, 23 years before the World Wide Web.\n\nReal-time collaborative editing: two people editing the same document simultaneously, with changes appearing on both screens in real time. Google Docs wouldn't offer this until 2006.\n\nVideo conferencing: Engelbart talked to a colleague at the lab 30 miles away, their faces visible on screen. Zoom wouldn't exist for another 43 years.\n\nWindowed interfaces: multiple documents visible in separate areas of the screen. The Macintosh wouldn't ship until 1984.\n\nThe demo was technically stunning. Engelbart sat on stage with a custom keyboard, the mouse, and a large projected display, while his team operated the equipment back at the lab. The signal traveled over a dedicated microwave link.\n\nBut the audience's reaction was mixed. Many were amazed. Others walked out confused: the concepts were so far ahead of their time that people literally couldn't process what they were seeing. Some thought it was faked.\n\nEngelbart's lab, the Augmentation Research Center, was eventually defunded. His researchers scattered to Xerox PARC and other labs, carrying his ideas with them. Those ideas became the foundation of personal computing.\n\nEngelbart spent the rest of his life largely unrecognized by the mainstream. He received the National Medal of Technology in 2000, but by then the world had moved on. He died in 2013, aged 88.",
-  "author": "Kai",
-  "authorEm": "🐺",
-  "readTime": "9 min"
+  "title": "The Mother of All Demos: 90 minutes from the future",
+  "excerpt": "In 1968, one man showed the mouse, video calls and links, all in one show. People stood up to clap.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/first-mouse.webp",
+    "alt": "The first computer mouse, a small wooden box",
+    "credit": "SRI International",
+    "source": "https://commons.wikimedia.org/wiki/File:SRI_Computer_Mouse.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "fullText": "On December 9, 1968, about 1,000 computer experts sat in a big hall in San Francisco. On the stage there was one man at a desk. The screen was more than six meters tall. His name was Douglas Engelbart.\n\nHe talked for 90 minutes, and he showed how he worked on his computer. Today it looks like a normal day at the office. But in 1968 almost nobody had seen anything like it.\n\nHe moved a small box on his desk, and a point moved on the screen. This was the mouse. The first one was made of wood, with two metal wheels. He selected words, moved them and changed the size of windows. He clicked on a word and jumped to another text. Today we call this a link. He also talked with a colleague who was in another city, and they could see each other on the screen. They even worked on the same text at the same time.\n\nWhere did these ideas come from? After the Second World War, Engelbart was a young man in the American Navy. He worked with radar in the Philippines. There he read an article by a scientist, Vannevar Bush, about a machine that could help people to think. He never forgot it. He wanted computers to make people smarter, not to take their place.\n\nIn the 1960s he had a lab near San Francisco, where he built his system together with a team. An engineer from the team, Bill English, built the first mouse with him.\n\nThe demo was not easy to make. The computer was not in the hall. It was in the lab, in another town. The team had to send the picture and the data between the two places live. Bill English was the one who kept everything working.\n\nAt the end, the people in the hall stood up and clapped.\n\nBut the lab did not become rich or famous. In the 1970s, many people from the team left. Some of them went to a Xerox lab called PARC. There they helped to make the Alto, a computer for one person, with a mouse and windows. Later, Apple learned from the Alto for the Macintosh.\n\nMuch later, people started to call this show \"The Mother of All Demos\". In 1997, Engelbart got the Turing Award, the most important prize for computer science.\n\nYou can watch the whole demo on the internet today. And maybe you will click on it with a mouse."
 }

@@ -1,13 +1,17 @@
 {
   "slug": "the-ai-regulation-debate-openai-advocates-for-governance",
-  "cat": "chatgpt",
-  "tag": "CHATGPT",
+  "cat": "ai",
   "year": 2023,
-  "emoji": "🟢",
-  "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
-  "title": "The AI regulation debate: OpenAI advocates for governance",
-  "excerpt": "In 2023, OpenAI publicly called for AI regulation, including licenses for the most powerful models. Two years later, its tone had changed.",
-  "fullText": "In a move that surprised many, OpenAI became one of the most vocal advocates for AI regulation. On May 16, 2023, Sam Altman testified before the US Senate and said that \"regulatory intervention by governments will be critical\" for increasingly powerful models.\n\nHe suggested three main ideas: a new government agency that would license the most capable AI models, safety tests that a model had to pass before release, and independent audits. A week later, OpenAI's leaders published \"Governance of superintelligence\", calling for an international body for the most powerful AI systems, similar to the International Atomic Energy Agency (IAEA) for nuclear power.\n\nCritics accused OpenAI of regulatory capture, advocating for rules that would entrench large players while keeping smaller competitors out. Supporters argued that some form of governance was inevitable and it was better to have technically literate voices shaping it.\n\nGovernments moved too. In October 2023, President Biden signed an executive order on AI safety. The EU AI Act, passed in 2024, became the first broad AI law. China had its own rules.\n\nThen the mood changed. In January 2025, the new US administration revoked Biden's order. In March 2025, OpenAI asked the US government for lighter rules, and for federal rules that would override the growing number of state AI laws, arguing that America had to move fast to stay ahead of China.\n\nThe question never went away: how to make rules careful enough to prevent harm without slowing useful progress. OpenAI's own answer had shifted with the times.",
-  "author": "AI Desk",
-  "readTime": "5 min"
+  "title": "Who makes the rules for AI?",
+  "excerpt": "In 2023 the head of OpenAI asked for strict rules. Two years later, his company wanted fewer of them.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/ai-talks-london.webp",
+    "alt": "The heads of DeepMind, Anthropic and OpenAI with the British prime minister, May 2023",
+    "credit": "UK Prime Minister",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Prime_Minister_meets_with_AI_developers.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "fullText": "Normally, the head of a company doesn't go to the government and say, \"Please, control us.\" But on May 16, 2023, something like that happened. Sam Altman, the head of OpenAI, sat in front of American senators and said that AI needs rules.\n\nHe had some ideas. Whoever builds a very strong AI should need permission, a bit like a driving licence. The AI should pass safety tests before people can use it. And people from outside the company should check it. A few days later, OpenAI wrote about an international office for the strongest AI. It would be like the one that checks nuclear power in the world.\n\nSome people said: good, finally. Others were suspicious. If the rules are difficult and expensive, a big company can follow them, but a small one can't. So rules can also protect the big ones from new rivals. Both can be true at the same time.\n\nThen the world moved on. In October 2023, President Biden signed an order about safe AI. In January 2025, a few hours after he became president, Donald Trump took it back. In March 2025, OpenAI sent its wishes to the new government. Now it wrote about the freedom to build and about the race with China. It said that too many different laws in the American states would be a problem.\n\nEurope went another way. Its law, the AI Act, has been there since August 2024. It asks: how dangerous is it? A filter for spam is not dangerous, so there are no special rules. An AI that decides who gets a job can do a lot of damage, so it has strict rules. And some things are forbidden, for example giving every citizen points for his behavior. In the summer of 2026, Europe gave the companies more time for a part of the strict rules.\n\nIt is easy to say that rules are bad, or that companies are bad. But think about cars. Nobody wants to forbid them, and nobody wants to drive in a city without traffic lights. Most of the rules came after accidents. With AI, we are still looking for the place where the traffic lights should stand.\n\nAnd here you also have a voice. If an AI makes a decision about you, for a loan or a job, you can ask: how was this decided, and can a person look at it?"
 }

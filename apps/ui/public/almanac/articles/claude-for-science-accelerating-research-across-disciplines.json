@@ -1,13 +1,17 @@
 {
   "slug": "claude-for-science-accelerating-research-across-disciplines",
-  "cat": "claude",
-  "tag": "CLAUDE",
+  "cat": "ai",
   "year": "2025",
-  "emoji": "🟣",
-  "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
-  "title": "Claude for science: accelerating research across disciplines",
-  "excerpt": "From protein folding to materials science, researchers are using Claude to read papers faster, generate hypotheses, and design experiments.",
-  "fullText": "Scientists generate more papers than any human can read. Around 3 million scientific articles are published every year. No researcher can stay current with their own sub-field, let alone adjacent ones where breakthrough connections might lurk.\n\nClaude's long context window and scientific understanding made it uniquely valuable for research. Scientists could feed it dozens of papers and ask: \"What are the contradictions between these studies? What hypotheses haven't been tested?\"\n\nIn drug discovery, researchers used Claude to analyze molecular structures, predict interactions, and suggest modifications. In materials science, it helped design new alloys by reasoning about atomic properties. In climate science, it synthesized data from hundreds of monitoring stations into actionable insights.\n\nThe model's honesty was particularly valuable here. In science, being wrong is expensive. A model that says \"I'm uncertain about this prediction; here's why\" is infinitely more useful than one that confidently states an incorrect molecular structure.\n\nResearchers reported that their biggest productivity gain wasn't in any single task, but in the connections Claude helped them see between disparate fields. The cross-pollination of ideas, the thing humans are worst at because we can't read enough, became AI's superpower.",
-  "author": "AI Desk",
-  "readTime": "6 min"
+  "title": "How do scientists use AI in a laboratory?",
+  "excerpt": "It does not discover things alone. But it can read in minutes what takes a person weeks.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/dna-laboratory.webp",
+    "alt": "A researcher works with DNA",
+    "credit": "Oak Ridge National Laboratory",
+    "source": "https://commons.wikimedia.org/wiki/File:DNA_biochemistry_(5912370383).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "fullText": "Imagine that you have a library with millions of scientific papers, and every day somebody brings new ones. You want to know something about one gene. Maybe the answer is there, on page seven of a paper that you will never open.\n\nThis is a real problem for biologists today. Machines make more data than people can read. So some laboratories began to use AI, and Claude is one of these tools. In October 2025, Anthropic made a version for them, which can connect to their databases. Here are two stories, as the company tells them.\n\nAt Stanford University there is a system called Biomni. It has hundreds of tools for biology in one place, and Claude chooses which one to use. Scientists gave it more than 450 files. They came from sensors on the bodies of 30 people and showed their sugar, temperature and movement. A person would need about three weeks for this. The system needed 35 minutes.\n\nAt MIT, the biologist Iain Cheeseman studies what genes do. His team turns off thousands of genes, one by one, in human cells, and takes photos. Then somebody has to understand what the groups of genes have in common. He knows about 5,000 genes by heart, and still it took him hundreds of hours. A student, Matteo Di Bernardo, built a helper with Claude that works in the same way. They called it MozzareLLM, like the cheese. Cheeseman says that it often sees things that he had missed. It also says how sure it is, and for him this is very important.\n\nIs everything perfect? No. The scientists say it themselves. For rare diseases, the AI first worked in a different way than doctors do. An expert had to explain every step. And a nice idea from a computer is only an idea. Somebody still has to go to the laboratory and check it with real cells.\n\nRemember also that these stories come from the company that sells the tool. It is normal that it shows its best examples.\n\nSo AI does not replace the scientist. It is more like an assistant who has read everything, never gets tired and is sometimes wrong. The good question still has to come from a person. And in science, the good question is often the hardest part."
 }

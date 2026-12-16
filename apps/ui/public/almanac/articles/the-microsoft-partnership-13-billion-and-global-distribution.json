@@ -1,13 +1,17 @@
 {
   "slug": "the-microsoft-partnership-13-billion-and-global-distribution",
-  "cat": "chatgpt",
-  "tag": "CHATGPT",
+  "cat": "ai",
   "year": 2023,
-  "emoji": "🟢",
-  "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
-  "title": "The Microsoft partnership: $13 billion and global distribution",
-  "excerpt": "Microsoft's investment gave OpenAI massive compute resources and distribution through Windows, Office, and Azure. In 2025, the two rewrote the deal.",
-  "fullText": "Microsoft's cumulative investment in OpenAI, reaching $13 billion by 2023, wasn't just financial. It was a strategic distribution deal that put OpenAI's models into Microsoft 365, Windows, Azure, and GitHub.\n\nCopilot in Windows gave every PC user an AI assistant. Copilot in Office transformed Word, Excel, PowerPoint, and Outlook. GitHub Copilot changed how millions of developers write code. Azure OpenAI Service let enterprises deploy GPT-4 in their own infrastructure.\n\nFor OpenAI, the partnership solved their two biggest problems: compute (Azure's GPU clusters for training) and distribution (reaching billions of users through Microsoft's existing products).\n\nFor Microsoft, it represented a once-in-a-generation opportunity to leapfrog Google in the AI race. After years of being dismissed as \"the cloud and Office company,\" Microsoft suddenly became the most exciting company in tech.\n\nThe financial structure was unusual: Microsoft invested in exchange for a significant share of OpenAI's profits, but OpenAI maintained its capped-profit structure and ultimate non-profit governance. On October 28, 2025, that changed: OpenAI's business became OpenAI Group PBC, still controlled by the nonprofit. Microsoft got a stake of about 27%, worth around $135 billion, and kept rights to OpenAI's models through 2032. In return, it lost its first right to provide OpenAI's computing power, while OpenAI promised to buy $250 billion of Azure services.\n\nThe partnership proved that in AI, distribution is as important as capability. Having the best model matters less if you can't get it into people's hands. Microsoft could do that better than anyone.",
-  "author": "AI Desk",
-  "readTime": "5 min"
+  "title": "Microsoft and OpenAI: a marriage with a contract",
+  "excerpt": "One had the computers, the other had the idea. Together they changed the world, and then they wanted more freedom.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/microsoft-redmond.webp",
+    "alt": "A Microsoft building in Redmond, 2016",
+    "credit": "Coolcaesar",
+    "source": "https://commons.wikimedia.org/wiki/File:Building92microsoft.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "fullText": "In 2019, OpenAI had very smart people and a big problem. To make a good AI, you need thousands of expensive computers, month after month. OpenAI had started as a nonprofit organization, which means that it did not exist to earn money. But who gives such a sum as a gift?\n\nMicrosoft had a lot of computers. They were standing in huge buildings and were rented to other companies. This business is called Azure. Microsoft was also looking for something new, because in search Google was much stronger.\n\nSo they found each other. In July 2019, Microsoft gave one billion dollars. OpenAI used Microsoft's computers, and Microsoft could put OpenAI's models in its products. Then came ChatGPT, and in January 2023 Microsoft promised about ten billion more. Altogether it was more than 13 billion.\n\nYou have probably seen the result. The button \"Copilot\" in Windows, in Word and in Excel uses this technology. A small company with a good idea reached, in a few months, people who had never heard its name.\n\nBut it was not always easy. In November 2023, OpenAI's board suddenly fired its head, Sam Altman. Microsoft immediately said that he could come to work there, together with his team. After five days he was back at OpenAI. Everybody saw how much the two needed each other, and also how dangerous that is.\n\nIn October 2025 they wrote a new contract. Microsoft got about 27 percent of the company, worth around 135 billion dollars. OpenAI promised to buy computing power for 250 billion. There was even a sentence for the day when somebody says, \"We have built an AI as smart as a human.\" Then a group of independent experts has to check it. In April 2026 they changed the contract again. Now OpenAI can also use computers from others, if Microsoft does not have enough.\n\nIs this bad? Not at all. People who work together change. A contract from 2019 can't know what happens in 2026.\n\nIf you start something with a friend, a small shop or an app, talk about the unpleasant things at the beginning, while you still like each other. Who pays? Who decides? What happens if one of you wants to leave? Write it down. A good contract doesn't destroy a friendship. Often it saves it."
 }

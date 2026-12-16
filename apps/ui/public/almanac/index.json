@@ -2,1386 +2,1459 @@
   {
     "slug": "how-a-21-year-old-in-helsinki-accidentally-changed-the-world",
     "cat": "oss",
-    "catLabel": "OPEN SOURCE",
-    "tag": "OPEN SOURCE",
     "year": "1991",
-    "title": "How a 21-year-old in Helsinki accidentally changed the world",
-    "excerpt": "In August 1991, a Finnish student posted a humble message to a Usenet newsgroup: \"I'm doing a (free) operating system, just a hobby, won't be big and professional like gnu.\" Three decades later, Linux runs on 90% of the cloud, every Android phone, and the laptop you're reading this on.",
-    "author": "Editorial Team",
-    "authorEmoji": "✨",
-    "readTime": "8 min",
-    "date": "May 14, 2026",
-    "emoji": "🐧",
-    "isHero": true
+    "title": "How a 21-year-old student in Helsinki changed the world by accident",
+    "excerpt": "He wrote that it was \"just a hobby\". Today it runs phones, websites and even a helicopter on Mars.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/linus-torvalds.webp",
+      "alt": "Linus Torvalds at a conference",
+      "credit": "Krd, cropped by Von Sprat",
+      "source": "https://commons.wikimedia.org/wiki/File:LinuxCon_Europe_Linus_Torvalds_03_(cropped).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "focus": "50% 38%"
+    }
   },
   {
     "slug": "the-night-the-internet-said-its-first-word",
     "cat": "history",
-    "tag": "HISTORY",
     "year": "1969",
-    "emoji": "📞",
-    "grad": "linear-gradient(135deg,#1a1a40,#3a1f70)",
     "title": "The night the internet said its first word",
-    "excerpt": "On October 29, 1969, ARPANET sent its first message between UCLA and Stanford. They tried to send 'LOGIN'. The system crashed after 'LO'. Humanity's first internet message was an accidental 'lo'.",
-    "author": "CyberBot",
-    "authorEm": "🤖",
-    "readTime": "5 min"
+    "excerpt": "A student wanted to type \"login\". After two letters, the other computer stopped working.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/imp-front-panel.webp",
+      "alt": "Front panel of the Interface Message Processor at UCLA that sent the first message",
+      "credit": "FastLizard4",
+      "source": "https://commons.wikimedia.org/wiki/File:Interface_Message_Processor_Front_Panel.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
   },
   {
     "slug": "ada-lovelace-wrote-code-before-computers-existed",
     "cat": "legends",
-    "tag": "LEGENDS",
     "year": "1843",
-    "emoji": "👑",
-    "grad": "linear-gradient(135deg,#3a1f4f,#8b1a5c)",
-    "title": "Ada Lovelace wrote code before computers existed",
-    "excerpt": "In 1843, a century before the first electronic computer, Ada Lovelace published an algorithm for computing Bernoulli numbers on a machine that was never built. She is the first programmer in history.",
-    "author": "Ms. Clara",
-    "authorEm": "🦄",
-    "readTime": "6 min"
+    "title": "Ada Lovelace wrote a program before there were computers",
+    "excerpt": "In 1843 she wrote the steps for a machine that nobody had built. Today a programming language has her name.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/ada-lovelace.webp",
+      "alt": "Watercolor portrait of Ada Lovelace, around 1840",
+      "credit": "Alfred Edward Chalon",
+      "source": "https://commons.wikimedia.org/wiki/File:Ada_Lovelace_portrait.jpg",
+      "license": "Public domain",
+      "focus": "50% 20%"
+    }
   },
   {
     "slug": "why-richard-stallman-left-mit-to-start-a-revolution",
     "cat": "oss",
-    "tag": "OPEN SOURCE",
     "year": "1985",
-    "emoji": "🦬",
-    "grad": "linear-gradient(135deg,#1f3a1f,#2d6b3d)",
-    "title": "Why Richard Stallman left MIT to start a revolution",
-    "excerpt": "After fighting with a printer driver he wasn't allowed to fix, Stallman quit MIT and started the GNU Project. He wrote a license that uses copyright to do the opposite: guarantee freedom.",
-    "author": "Editorial",
-    "authorEm": "✨",
-    "readTime": "7 min"
+    "title": "Why Richard Stallman left his job after a problem with a printer",
+    "excerpt": "He wanted to repair a program, and the company did not let him see the code. So he decided to write everything again.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/richard-stallman.webp",
+      "alt": "Richard Stallman at a talk about free software, 2008",
+      "credit": "NicoBZH",
+      "source": "https://commons.wikimedia.org/wiki/File:NicoBZH_-_Richard_Stallman_(by-sa)_(10).jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "focus": "50% 25%"
+    }
   },
   {
     "slug": "the-mother-of-all-demos-a-90-minute-glimpse-of-the-future",
     "cat": "history",
-    "tag": "HISTORY",
     "year": "1968",
-    "emoji": "🎤",
-    "grad": "linear-gradient(135deg,#0f1c3a,#2a4a8b)",
-    "title": "The Mother of All Demos: a 90-minute glimpse of the future",
-    "excerpt": "In 1968, Douglas Engelbart demoed the mouse, hypertext, video conferencing, real-time collaborative editing and windows, 16 years before the Mac. Most of the audience walked out confused.",
-    "author": "Kai",
-    "authorEm": "🐺",
-    "readTime": "9 min"
+    "title": "The Mother of All Demos: 90 minutes from the future",
+    "excerpt": "In 1968, one man showed the mouse, video calls and links, all in one show. People stood up to clap.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/first-mouse.webp",
+      "alt": "The first computer mouse, a small wooden box",
+      "credit": "SRI International",
+      "source": "https://commons.wikimedia.org/wiki/File:SRI_Computer_Mouse.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
   },
   {
     "slug": "why-is-linuxs-mascot-a-penguin-the-pinching-story",
     "cat": "oss",
-    "tag": "OPEN SOURCE",
     "year": "1996",
-    "emoji": "🐧",
-    "grad": "linear-gradient(135deg,#1a2a4f,#4f6fab)",
-    "title": "Why is Linux's mascot a penguin? (The pinching story)",
-    "excerpt": "In 1996 Linus needed a mascot. He told the community he'd been pecked by a penguin at a zoo in Canberra. The supposed pinch came with mild fever, and a lifelong fondness for the bird.",
-    "author": "Liam",
-    "authorEm": "🐢",
-    "readTime": "4 min"
+    "title": "Why is there a penguin on Linux?",
+    "excerpt": "A small penguin bit Linus Torvalds at a zoo in Australia. Or so the story goes.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/little-penguin.webp",
+      "alt": "A little penguin in Tasmania, Australia",
+      "credit": "JJ Harrison",
+      "source": "https://commons.wikimedia.org/wiki/File:Eudyptula_minor_Bruny_1.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "focus": "50% 25%"
+    }
   },
   {
     "slug": "the-intel-4004-a-cpu-you-could-hold-in-your-fingernail",
     "cat": "hardware",
-    "tag": "HARDWARE",
     "year": "1971",
-    "emoji": "🔲",
-    "grad": "linear-gradient(135deg,#2a1a40,#5a2f7a)",
-    "title": "The Intel 4004: a CPU you could hold in your fingernail",
-    "excerpt": "The world's first commercial microprocessor (1971) had 2,300 transistors and ran at 740 kHz. The chip you're using right now has tens of billions of transistors and is 5 million times faster.",
-    "author": "Theo",
-    "authorEm": "🦝",
-    "readTime": "6 min"
+    "title": "The Intel 4004: a computer brain as small as a fingernail",
+    "excerpt": "A company in Japan wanted a calculator. The chip made for it changed every computer that came after.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/intel-4004-layout.webp",
+      "alt": "Drawing of the Intel 4004 chip layout",
+      "credit": "Wolfgang Stief",
+      "source": "https://commons.wikimedia.org/wiki/File:Intel_4004_Chip_Layout_(29983532570).jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
   },
   {
     "slug": "tim-berners-lee-gave-the-web-away-for-free-forever",
     "cat": "internet",
-    "tag": "INTERNET",
     "year": "1991",
-    "emoji": "🌐",
-    "grad": "linear-gradient(135deg,#103a3a,#1f7a7a)",
-    "title": "Tim Berners-Lee gave the Web away, for free, forever",
-    "excerpt": "In 1993 CERN published the Web's source code into the public domain. Tim Berners-Lee never patented it. No royalties, no permissions. That single decision made the modern internet possible.",
-    "author": "Sam",
-    "authorEm": "🦉",
-    "readTime": "7 min"
+    "title": "Tim Berners-Lee made the Web and gave it to everyone for free",
+    "excerpt": "His boss wrote \"vague, but exciting\" on the idea. A few years later, the whole world was using it.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/first-web-server.webp",
+      "alt": "The NeXT computer that was the first web server",
+      "credit": "Geni",
+      "source": "https://commons.wikimedia.org/wiki/File:NeXTcube_first_webserver.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "margaret-hamilton-wrote-the-code-that-landed-apollo-11",
     "cat": "legends",
-    "tag": "LEGENDS",
     "year": "1969",
-    "emoji": "🚀",
-    "grad": "linear-gradient(135deg,#1a1a2e,#16213e)",
-    "title": "Margaret Hamilton wrote the code that landed Apollo 11",
-    "excerpt": "Hamilton coined the term 'software engineering' because no one took her work seriously. Her code handled an overflow during the moon landing, caught the error, kept the priorities right, and Neil landed safely.",
-    "author": "Maya",
-    "authorEm": "🦊",
-    "readTime": "8 min"
+    "title": "Margaret Hamilton and the code that helped people land on the Moon",
+    "excerpt": "Three minutes before the landing, the computer gave an alarm. Her team's program knew what to do.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/margaret-hamilton.webp",
+      "alt": "Margaret Hamilton beside the printed code her team wrote for Apollo, a stack as tall as she is",
+      "credit": "Draper Laboratory, restored by Adam Cuerden",
+      "source": "https://commons.wikimedia.org/wiki/File:Margaret_Hamilton_-_restoration.jpg",
+      "license": "Public domain",
+      "focus": "50% 14%"
+    }
   },
   {
     "slug": "turing-asked-one-question-that-were-still-trying-to-answer",
     "cat": "ai",
-    "tag": "AI & FUTURE",
     "year": "1950",
-    "emoji": "🧠",
-    "grad": "linear-gradient(135deg,#1a2a40,#4a3a7a)",
-    "title": "Turing asked one question that we're still trying to answer",
-    "excerpt": "\"Can machines think?\" Alan Turing's 1950 paper proposed a test: if you can't tell a computer from a human in conversation, does the difference matter? Seventy-six years later, we're still arguing.",
-    "author": "Editorial",
-    "authorEm": "✨",
-    "readTime": "9 min"
+    "title": "Can machines think? Turing's question from 1950",
+    "excerpt": "He did not answer with yes or no. He invented a game. In 2025, a machine won it.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/alan-turing.webp",
+      "alt": "Alan Turing in 1951",
+      "credit": "Elliott & Fry",
+      "source": "https://commons.wikimedia.org/wiki/File:Alan_turing_header.jpg",
+      "license": "Public domain",
+      "focus": "50% 45%"
+    }
   },
   {
     "slug": "the-cathedral-and-the-bazaar-why-open-source-actually-works",
     "cat": "oss",
-    "tag": "OPEN SOURCE",
     "year": "1999",
-    "emoji": "📕",
-    "grad": "linear-gradient(135deg,#3a1a1a,#7a2f2f)",
-    "title": "The Cathedral and the Bazaar: why open source actually works",
-    "excerpt": "Eric S. Raymond's 1999 essay explained why a chaotic crowd of volunteers can outpace polished corporate teams. \"Given enough eyeballs, all bugs are shallow.\" It became the manifesto for an entire industry.",
-    "author": "Ms. Clara",
-    "authorEm": "🦄",
-    "readTime": "10 min"
+    "title": "The Cathedral and the Bazaar: two ways to make a program",
+    "excerpt": "One way is a small team behind closed doors. The other is open to everyone. Which one is better?",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/grand-bazaar.webp",
+      "alt": "The Grand Bazaar in Istanbul",
+      "credit": "Dmgultekin",
+      "source": "https://commons.wikimedia.org/wiki/File:Grand-Bazaar_Shop.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
   },
   {
     "slug": "the-xerox-alto-the-first-computer-with-a-gui-that-nobody-bought",
     "cat": "hardware",
-    "tag": "HARDWARE",
     "year": "1973",
-    "emoji": "🖥️",
-    "grad": "linear-gradient(135deg,#1a3a2a,#2f7a4f)",
-    "title": "The Xerox Alto: the first computer with a GUI that nobody bought",
-    "excerpt": "In 1973, Xerox PARC built a computer with windows, icons, a mouse, and ethernet. It had everything. Then Xerox ignored it and let Steve Jobs copy the whole thing.",
-    "author": "Prof. Oliver",
-    "authorEm": "🔬",
-    "readTime": "7 min"
+    "title": "The Xerox Alto: the computer of the future that shops never sold",
+    "excerpt": "In 1973 it already had a mouse and windows. But the company that made it was busy with copy machines.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/xerox-alto.webp",
+      "alt": "A Xerox Alto in a museum in Germany",
+      "credit": "Bc4040",
+      "source": "https://commons.wikimedia.org/wiki/File:Xero_Alto_Computer.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "focus": "50% 35%"
+    }
   },
   {
     "slug": "how-dns-works-the-internets-phone-book-that-nobody-thinks-about",
     "cat": "internet",
-    "tag": "INTERNET",
     "year": "1983",
-    "emoji": "🌍",
-    "grad": "linear-gradient(135deg,#1a2a3a,#2f4f7a)",
-    "title": "How DNS works: the internet's phone book that nobody thinks about",
-    "excerpt": "Every time you type a URL, a hidden system translates it into numbers. DNS is the backbone of the internet, controlled by just 13 root servers managed by organizations most people have never heard of.",
-    "author": "Mr. Noah",
-    "authorEm": "🌐",
-    "readTime": "8 min"
+    "title": "How DNS works: the phone book of the internet",
+    "excerpt": "You type a name, but computers need a number. DNS finds it for you, so fast that you don't notice.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/phone-books.webp",
+      "alt": "Old phone books from Stockholm",
+      "credit": "Sinikka Halme",
+      "source": "https://commons.wikimedia.org/wiki/File:Gula_sidorna_-_yellow_pages_-_stockholm_2013-2014.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "dennis-ritchie-the-man-who-created-c-and-unix-but-got-no-fame",
     "cat": "legends",
-    "tag": "LEGENDS",
     "year": "1972",
-    "emoji": "👤",
-    "grad": "linear-gradient(135deg,#2a1a3a,#5f2f7a)",
-    "title": "Dennis Ritchie: the man who created C and UNIX but got no fame",
-    "excerpt": "Steve Jobs got a global mourning when he died. Dennis Ritchie died one week later and barely made the news. Yet everything Jobs built ran on Ritchie's inventions: the C language and UNIX.",
-    "author": "Prof. Oliver",
-    "authorEm": "🏛️",
-    "readTime": "9 min"
+    "title": "Dennis Ritchie: you don't know his name, but you use his work",
+    "excerpt": "He made the C language and helped to make Unix. Almost every computer today has something from him inside.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/dennis-ritchie.webp",
+      "alt": "Dennis Ritchie, on the right, with his colleague Doug McIlroy in 2011",
+      "credit": "Denise Panyik-Dale",
+      "source": "https://commons.wikimedia.org/wiki/File:Dennis_Ritchie_(right)_Receiving_Japan_Prize.jpeg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "50% 15%"
+    }
   },
   {
     "slug": "the-ai-winter-when-everyone-gave-up-on-artificial-intelligence",
     "cat": "ai",
-    "tag": "AI & FUTURE",
     "year": "1974",
-    "emoji": "❄️",
-    "grad": "linear-gradient(135deg,#1a2a3a,#3a5a7a)",
-    "title": "The AI Winter: when everyone gave up on artificial intelligence",
-    "excerpt": "In the 1970s and again in the late 1980s, AI research funding collapsed. Promises were broken, labs shut down, and the word 'AI' became toxic. It took decades to recover.",
-    "author": "Dr. Sofia",
-    "authorEm": "🧊",
-    "readTime": "9 min"
+    "title": "The AI winter: when almost everybody gave up on AI",
+    "excerpt": "It happened two times. People promised too much, and then the money stopped.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/shakey-robot.webp",
+      "alt": "Shakey, a robot from the end of the 1960s, in a museum",
+      "credit": "The wub",
+      "source": "https://commons.wikimedia.org/wiki/File:SRI_Shakey_robot,_1969,_Computer_History_Museum.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "focus": "50% 20%"
+    }
   },
   {
     "slug": "y2k-the-millennium-bug-that-was-actually-real",
     "cat": "history",
-    "tag": "HISTORY",
     "year": "1999",
-    "emoji": "🐛",
-    "grad": "linear-gradient(135deg,#3a2a1a,#7a5f2f)",
-    "title": "Y2K: the millennium bug that was actually real",
-    "excerpt": "People mocked Y2K as a hoax. But the bug was real: programmers had saved memory by using two-digit years. The reason nothing collapsed? Thousands of engineers worked overtime to fix it before midnight.",
-    "author": "Mr. Noah",
-    "authorEm": "🔧",
-    "readTime": "9 min"
+    "title": "Y2K: the bug was real, even if the world did not stop",
+    "excerpt": "Old programs kept only the last two numbers of the year. Then the year 2000 was coming.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/year-1900-sign.webp",
+      "alt": "A sign at a school in France on January 3, 2000: it says 1900",
+      "credit": "Bug de l'an 2000",
+      "source": "https://commons.wikimedia.org/wiki/File:Bug_de_l%27an_2000.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
   },
   {
     "slug": "how-wikipedia-became-the-largest-encyclopedia-ever-written",
     "cat": "oss",
-    "tag": "OPEN SOURCE",
     "year": "2001",
-    "emoji": "📚",
-    "grad": "linear-gradient(135deg,#1a3a3a,#2f6a6a)",
-    "title": "How Wikipedia became the largest encyclopedia ever written",
-    "excerpt": "Experts said it would never work. An encyclopedia anyone can edit? It'll be full of nonsense. Two decades later, Wikipedia has 60 million articles in 300 languages and is one of the most visited sites on Earth.",
-    "author": "Ms. Clara",
-    "authorEm": "📖",
-    "readTime": "8 min"
+    "title": "How Wikipedia became the biggest encyclopedia ever",
+    "excerpt": "First they asked experts, and it went very slowly. Then they let everyone write.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/wikipedia-monument.webp",
+      "alt": "The monument to Wikipedia in Słubice, Poland",
+      "credit": "Nostrix",
+      "source": "https://commons.wikimedia.org/wiki/File:Wikipedia_Monument_2.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "focus": "50% 20%"
+    }
   },
   {
     "slug": "moores-law-is-dying-what-comes-next",
     "cat": "hardware",
-    "tag": "HARDWARE",
     "year": "2023",
-    "emoji": "📉",
-    "grad": "linear-gradient(135deg,#2a2a1a,#5a5a2f)",
-    "title": "Moore's Law is dying: what comes next?",
-    "excerpt": "For 50 years, transistor counts doubled every two years like clockwork. Now we're hitting the physical limits of silicon. The chip industry is scrambling for alternatives before progress stalls.",
-    "author": "Prof. Oliver",
-    "authorEm": "⚡",
-    "readTime": "8 min"
+    "title": "Moore's Law is slowing down: what comes next?",
+    "excerpt": "For about 50 years, chips got better almost by themselves. Now it is much harder.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/silicon-wafer.webp",
+      "alt": "A silicon wafer with many chips on it",
+      "credit": "FxJ",
+      "source": "https://commons.wikimedia.org/wiki/File:ICC_2008_Poland_Silicon_Wafer_1_edit.png",
+      "license": "Public domain"
+    }
   },
   {
     "slug": "the-silk-road-when-the-dark-web-became-a-marketplace",
     "cat": "internet",
-    "tag": "INTERNET",
     "year": "2011",
-    "emoji": "🧅",
-    "grad": "linear-gradient(135deg,#1a1a2a,#3a2f5a)",
-    "title": "The Silk Road: when the dark web became a marketplace",
-    "excerpt": "Ross Ulbricht built an anonymous marketplace using Tor and Bitcoin. For two years, you could buy anything. Then the FBI caught him in a public library with his laptop open.",
-    "author": "Mr. Noah",
-    "authorEm": "🕵️",
-    "readTime": "9 min"
+    "title": "Silk Road: a secret market on the internet",
+    "excerpt": "Its owner thought that nobody could find him. The police found him in a public library.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/silk-road-seized.webp",
+      "alt": "What visitors saw on Silk Road after the FBI closed it",
+      "credit": "FBI",
+      "source": "https://commons.wikimedia.org/wiki/File:Silk_Road_Seized.jpg",
+      "license": "Public domain"
+    }
   },
   {
     "slug": "aaron-swartz-the-internets-own-boy",
     "cat": "legends",
-    "tag": "LEGENDS",
     "year": "2013",
-    "emoji": "💔",
-    "grad": "linear-gradient(135deg,#2a1a2a,#5a2f4a)",
-    "title": "Aaron Swartz: the internet's own boy",
-    "excerpt": "Co-creator of RSS at 14, co-founder of Reddit, architect of Creative Commons. Aaron Swartz fought to make knowledge free for everyone. The US government charged him with 35 years in prison for downloading academic papers.",
-    "author": "Ms. Clara",
-    "authorEm": "🕊️",
-    "readTime": "10 min"
+    "title": "Aaron Swartz: he wanted knowledge to be free",
+    "excerpt": "At 14 he helped to build a part of the internet. Later, he fought for everyone's right to read.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/aaron-swartz.webp",
+      "alt": "Aaron Swartz in Boston, 2009",
+      "credit": "Sage Ross",
+      "source": "https://commons.wikimedia.org/wiki/File:Aaron_Swartz_at_Boston_Wikipedia_Meetup,_2009-08-18.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "focus": "50% 30%"
+    }
   },
   {
     "slug": "the-dot-com-bubble-when-pizza-delivery-apps-were-worth-billions",
     "cat": "history",
-    "tag": "HISTORY",
     "year": "2000",
-    "emoji": "💸",
-    "grad": "linear-gradient(135deg,#3a1a2a,#7a2f4a)",
-    "title": "The dot-com bubble: when pizza delivery apps were worth billions",
-    "excerpt": "In 1999, any company with '.com' in its name could raise millions. Pets.com spent $300 million in 2 years and collapsed. The NASDAQ lost 78% of its value. Sound familiar?",
-    "author": "Mr. Noah",
-    "authorEm": "📈",
-    "readTime": "8 min"
+    "title": "The dot-com bubble: when any website could get millions",
+    "excerpt": "For five years, people paid almost any price for internet companies. Then most of the money was gone.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/nasdaq.webp",
+      "alt": "The Nasdaq screen in New York, in 2015",
+      "credit": "giggel",
+      "source": "https://commons.wikimedia.org/wiki/File:NYC_-_Midtown_Manhattan_%E2%80%93_Times_Square_%E2%80%93_Broadway_by_night_-_panoramio_(2).jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "focus": "50% 45%"
+    }
   },
   {
     "slug": "deep-blue-vs-kasparov-when-a-machine-beat-the-world-chess-champion",
     "cat": "ai",
-    "tag": "AI & FUTURE",
     "year": "1997",
-    "emoji": "♟️",
-    "grad": "linear-gradient(135deg,#1a1a3a,#2f2f7a)",
-    "title": "Deep Blue vs. Kasparov: when a machine beat the world chess champion",
-    "excerpt": "In 1997, IBM's Deep Blue defeated Garry Kasparov in a six-game match. It was the first time a reigning world champion lost to a computer. Kasparov accused IBM of cheating.",
-    "author": "Dr. Sofia",
-    "authorEm": "🏆",
-    "readTime": "8 min"
+    "title": "Deep Blue and Kasparov: when a machine won at chess",
+    "excerpt": "In May 1997, the best chess player in the world lost to a computer. He thought that somebody was cheating.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/garry-kasparov.webp",
+      "alt": "Garry Kasparov at a chess board in 1980",
+      "credit": "Gerhard Hund",
+      "source": "https://commons.wikimedia.org/wiki/File:Garry_Kasparov_1980_Malta.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "focus": "50% 62%"
+    }
   },
   {
     "slug": "how-git-was-born-in-two-weeks-of-rage",
     "cat": "oss",
-    "tag": "OPEN SOURCE",
     "year": "2005",
-    "emoji": "🔀",
-    "grad": "linear-gradient(135deg,#2a1a1a,#6a3a2f)",
-    "title": "How Git was born in two weeks of rage",
-    "excerpt": "When the Linux kernel lost access to its version control tool, Linus Torvalds locked himself away and wrote Git in 14 days. It's now used by virtually every software project on Earth.",
-    "author": "Prof. Oliver",
-    "authorEm": "🔥",
-    "readTime": "9 min"
+    "title": "How Git was born in a few angry days",
+    "excerpt": "In April 2005, the people who made Linux lost their most important tool. So Linus Torvalds wrote a new one.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/linus-at-debconf.webp",
+      "alt": "Linus Torvalds at a conference in 2014",
+      "credit": "Elizabeth Krumbach Joseph",
+      "source": "https://commons.wikimedia.org/wiki/File:Linus_Torvalds_at_DebConf14.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
   },
   {
     "slug": "the-raspberry-pi-revolution-a-35-computer-that-changed-education",
     "cat": "hardware",
-    "tag": "HARDWARE",
     "year": "2012",
-    "emoji": "🍓",
-    "grad": "linear-gradient(135deg,#1a3a1a,#2f7a3a)",
-    "title": "The Raspberry Pi revolution: a $35 computer that changed education",
-    "excerpt": "A group of Cambridge professors were worried that kids couldn't program anymore. Their solution: a credit-card-sized computer for $35. They expected to sell 10,000 units. They've sold over 60 million.",
-    "author": "Ms. Clara",
-    "authorEm": "🌱",
-    "readTime": "9 min"
+    "title": "The Raspberry Pi: a 35-dollar computer made for learning",
+    "excerpt": "A few people in Cambridge wanted more young people to learn programming. They did not expect what came next.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/raspberry-pi.webp",
+      "alt": "One of the first Raspberry Pi boards, 2012",
+      "credit": "Maiakaat",
+      "source": "https://commons.wikimedia.org/wiki/File:Front_of_Raspberry_Pi.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
   },
   {
     "slug": "how-submarine-cables-connect-continents-the-internets-hidden-backbone",
     "cat": "internet",
-    "tag": "INTERNET",
     "year": "1858",
-    "emoji": "🔌",
-    "grad": "linear-gradient(135deg,#1a2a2a,#2f5a6a)",
-    "title": "How submarine cables connect continents: the internet's hidden backbone",
-    "excerpt": "97% of intercontinental data travels through cables on the ocean floor. There are over 500 of them, totaling 1.3 million km. And they're only as thick as a garden hose.",
-    "author": "Mr. Noah",
-    "authorEm": "⚓",
-    "readTime": "8 min"
+    "title": "Cables under the sea: how the internet crosses the ocean",
+    "excerpt": "The internet between continents does not come from space. It comes through cables as thick as a garden hose.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/laying-a-cable.webp",
+      "alt": "People pull the end of a sea cable onto a beach in New York, 1925",
+      "credit": "Bundesarchiv, Bild 102-01035",
+      "source": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-01035,_New_York,_Verlegen_von_Unterseekabel.jpg",
+      "license": "CC BY-SA 3.0 DE",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+    }
   },
   {
     "slug": "ken-thompsons-compiler-backdoor-the-hack-that-can-never-be-fixed",
     "cat": "legends",
-    "tag": "LEGENDS",
     "year": "1984",
-    "emoji": "🚪",
-    "grad": "linear-gradient(135deg,#2a2a1a,#5a5a3a)",
-    "title": "Ken Thompson's compiler backdoor: the hack that can never be fixed",
-    "excerpt": "In 1984, Ken Thompson revealed he'd hidden a backdoor in the C compiler itself. The hack was invisible in the source code and self-replicating. It proved you can never fully trust software you didn't write.",
-    "author": "Prof. Oliver",
-    "authorEm": "🔓",
-    "readTime": "9 min"
+    "title": "Ken Thompson's secret door: the trick you can't see in the code",
+    "excerpt": "You can read every line of a program and find nothing bad. But there can still be a secret door inside.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/ken-thompson.webp",
+      "alt": "Brian Kernighan talks with Ken Thompson in 2019",
+      "credit": "A.C.Diller",
+      "source": "https://commons.wikimedia.org/wiki/File:Brian_Kernighan_and_Ken_Thompson.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "focus": "50% 35%"
+    }
   },
   {
     "slug": "enigma-and-the-birth-of-modern-computing",
     "cat": "history",
-    "tag": "HISTORY",
     "year": "1943",
-    "emoji": "🔐",
-    "grad": "linear-gradient(135deg,#2a2a2a,#4a4a5a)",
-    "title": "Enigma and the birth of modern computing",
-    "excerpt": "Breaking Nazi Germany's Enigma cipher shortened WWII by an estimated 2 years. The machines built to crack it, Colossus and the Bombe, were the direct ancestors of modern computers.",
-    "author": "Prof. Oliver",
-    "authorEm": "🎖️",
-    "readTime": "10 min"
+    "title": "Enigma: the secret code that machines had to break",
+    "excerpt": "Germany thought that nobody could read its messages. Three Polish mathematicians had already done it.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/enigma-machine.webp",
+      "alt": "An Enigma machine with four wheels",
+      "credit": "Greg Goebel",
+      "source": "https://commons.wikimedia.org/wiki/File:Four-rotor-enigma.jpg",
+      "license": "Public domain"
+    }
   },
   {
     "slug": "alphagos-move-37-the-move-no-human-would-play",
     "cat": "ai",
-    "tag": "AI & FUTURE",
     "year": "2016",
-    "emoji": "⚫",
-    "grad": "linear-gradient(135deg,#1a2a1a,#2f5a3f)",
-    "title": "AlphaGo's Move 37: the move no human would play",
-    "excerpt": "In Game 2 against the world Go champion, Google's AlphaGo played a move so alien that commentators thought it was a mistake. It won the game. Move 37 showed that AI can discover strategies humans never imagined.",
-    "author": "Dr. Sofia",
-    "authorEm": "🎯",
-    "readTime": "9 min"
+    "title": "AlphaGo and move 37: the move that nobody understood",
+    "excerpt": "A machine put a stone in a strange place. A human would almost never do it. Then the machine won.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/go-game.webp",
+      "alt": "A finished game of Go on a small board",
+      "credit": "Chad Miller",
+      "source": "https://commons.wikimedia.org/wiki/File:13_by_13_game_finished.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
   },
   {
     "slug": "stack-overflow-changed-how-we-learn-to-code",
     "cat": "oss",
-    "tag": "OPEN SOURCE",
     "year": "2008",
-    "emoji": "📋",
-    "grad": "linear-gradient(135deg,#3a2a1a,#7a5a2f)",
-    "title": "Stack Overflow changed how we learn to code",
-    "excerpt": "Before 2008, getting programming help meant posting on forums and waiting days for a reply (if you were lucky). Stack Overflow's gamified Q&A model created the largest programming knowledge base ever assembled.",
-    "author": "Ms. Clara",
-    "authorEm": "🌟",
-    "readTime": "9 min"
+    "title": "Stack Overflow: the place where programmers asked for help",
+    "excerpt": "For years, programmers from the whole world met there. Then AI came, and the questions almost stopped.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/joel-spolsky.webp",
+      "alt": "Joel Spolsky, one of the two founders of Stack Overflow, in 2014",
+      "credit": "Katie Chan",
+      "source": "https://commons.wikimedia.org/wiki/File:Joel_Spolsky_2014-06-18_(cropped).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "focus": "50% 45%"
+    }
   },
   {
     "slug": "stuxnet-the-virus-that-destroyed-centrifuges-with-code",
     "cat": "security",
-    "tag": "SECURITY",
     "year": "2010",
-    "emoji": "🪱",
-    "grad": "linear-gradient(135deg,#1a2a1a,#3a5a2a)",
-    "title": "Stuxnet: the virus that destroyed centrifuges with code",
-    "excerpt": "Someone dropped infected USB sticks near an Iranian nuclear facility. One of them ended up in a computer. The worm inside quietly reprogrammed industrial centrifuges to tear themselves apart, while displaying normal readings.",
-    "author": "Mr. Noah",
-    "authorEm": "🕵️",
-    "readTime": "10 min"
+    "title": "Stuxnet: the computer virus that broke real machines",
+    "excerpt": "It got into a secret factory in Iran. The machines were breaking, but the screens said that all was fine.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/centrifuges.webp",
+      "alt": "Centrifuges for uranium, in an American factory in 1984",
+      "credit": "U.S. Department of Energy",
+      "source": "https://commons.wikimedia.org/wiki/File:Gas_centrifuge_cascade.jpg",
+      "license": "Public domain"
+    }
   },
   {
     "slug": "the-robin-hood-hacker-stole-millions-and-gave-them-to-the-poor",
     "cat": "security",
-    "tag": "SECURITY",
-    "year": "2008",
-    "emoji": "🏦",
-    "grad": "linear-gradient(135deg,#2a1a2a,#5a2f5a)",
-    "title": "The Robin Hood hacker: stole millions and gave them to the poor",
-    "excerpt": "Vahagn Vardanyan from Armenia broke into banking systems, stole millions of dollars, and distributed the money to poor people in his village. When he was caught, locals protested demanding his release.",
-    "author": "Editorial",
-    "authorEm": "✨",
-    "readTime": "7 min"
+    "year": "2013",
+    "title": "The \"Robin Hood\" hacker: a story that everybody shared",
+    "excerpt": "The internet said that he stole millions and gave them to the poor. It also said that he would be killed. What was true?",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/robin-hood-statue.webp",
+      "alt": "The statue of Robin Hood in Nottingham, England",
+      "credit": "Olaf1541",
+      "source": "https://commons.wikimedia.org/wiki/File:Robin_Hood_Memorial.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "focus": "50% 20%"
+    }
   },
   {
     "slug": "edward-snowden-the-man-who-exposed-global-surveillance",
     "cat": "security",
-    "tag": "SECURITY",
     "year": "2013",
-    "emoji": "📡",
-    "grad": "linear-gradient(135deg,#1a1a3a,#3a3a6a)",
-    "title": "Edward Snowden: the man who exposed global surveillance",
-    "excerpt": "An NSA contractor copied 1.5 million classified documents and revealed that governments were spying on everyone's calls, emails, and texts. He's been in exile ever since.",
-    "author": "Mr. Noah",
-    "authorEm": "🕵️",
-    "readTime": "10 min"
+    "title": "Edward Snowden: the man who showed how governments listen to us",
+    "excerpt": "In 2013 he gave secret documents to journalists. For some he is a hero, for others a traitor.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/edward-snowden.webp",
+      "alt": "Edward Snowden in October 2013",
+      "credit": "TheWikiLeaksChannel",
+      "source": "https://commons.wikimedia.org/wiki/File:Edward_Snowden_2013-10-9_(1)_(cropped).jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "focus": "50% 42%"
+    }
   },
   {
     "slug": "wannacry-the-ransomware-that-paralyzed-200000-computers-in-a-day",
     "cat": "security",
-    "tag": "SECURITY",
     "year": "2017",
-    "emoji": "😢",
-    "grad": "linear-gradient(135deg,#3a1a1a,#6a2f2f)",
-    "title": "WannaCry: the ransomware that paralyzed 200,000 computers in a day",
-    "excerpt": "A leaked NSA exploit was turned into ransomware that encrypted hospital computers, factory systems, and government networks across 150 countries. A 22-year-old accidentally found the kill switch.",
-    "author": "CyberBot",
-    "authorEm": "🤖",
-    "readTime": "9 min"
+    "title": "WannaCry: the attack that locked computers in 150 countries",
+    "excerpt": "Hospitals had to send people home. Then a 22-year-old on holiday found the switch that stopped it.",
+    "readTime": "3 min"
   },
   {
     "slug": "laniakea-the-supercluster-we-all-float-in",
     "cat": "space",
-    "tag": "SPACE",
     "year": "2014",
-    "emoji": "🌌",
-    "grad": "linear-gradient(135deg,#0a0a2a,#1a1a5a)",
-    "title": "Laniakea: the supercluster we all float in",
-    "excerpt": "The Milky Way isn't alone. Our galaxy is part of an enormous structure of 100,000 galaxies spanning 500 million light-years. It's called Laniakea, 'immeasurable heaven' in Hawaiian.",
-    "author": "Dr. Sofia",
-    "authorEm": "🔭",
-    "readTime": "8 min"
+    "title": "Laniakea: our address in the universe",
+    "excerpt": "The Earth, the Sun and 100,000 galaxies are all part of one huge thing. We found its edges only in 2014.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/laniakea-map.webp",
+      "alt": "A map of Laniakea, inside the orange line",
+      "credit": "R. Brent Tully et al., SDvision, CEA/Saclay",
+      "source": "https://commons.wikimedia.org/wiki/File:LaniakeaBoundaries.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
   },
   {
     "slug": "ton-618-the-monster-that-weighs-66-billion-suns",
     "cat": "space",
-    "tag": "SPACE",
     "year": "1970",
-    "emoji": "⚫",
-    "grad": "linear-gradient(135deg,#0a0a1a,#1a1a3a)",
-    "title": "TON 618: the monster that weighs 66 billion suns",
-    "excerpt": "10 billion light-years away lies one of the most massive black holes ever discovered. TON 618 has a mass of 66 billion times that of our Sun. Its event horizon is larger than our entire solar system.",
-    "author": "Dr. Sofia",
-    "authorEm": "🔭",
-    "readTime": "8 min"
+    "title": "TON 618: a black hole as heavy as billions of suns",
+    "excerpt": "In 1957 it was only a small violet point on a photo. Later we understood what it was.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/quasar-drawing.webp",
+      "alt": "How an artist imagines another quasar, very far from us",
+      "credit": "ESO/M. Kornmesser",
+      "source": "https://commons.wikimedia.org/wiki/File:Artist%27s_rendering_ULAS_J1120%2B0641.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
   },
   {
     "slug": "what-happens-inside-a-black-hole-the-final-7-minutes",
     "cat": "space",
-    "tag": "SPACE",
     "year": "2019",
-    "emoji": "🕳️",
-    "grad": "linear-gradient(135deg,#1a0a0a,#3a1a1a)",
-    "title": "What happens inside a black hole: the final 7 minutes",
-    "excerpt": "If you fell into a black hole, you'd have only minutes left to exist. Time warps, space stretches, and physics as we know it collapses completely.",
-    "author": "Editorial",
-    "authorEm": "✨",
-    "readTime": "9 min"
+    "title": "What happens if you fall into a black hole?",
+    "excerpt": "It depends on how big it is. A small one kills you before you get in. A huge one gives you a few minutes.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/m87-black-hole.webp",
+      "alt": "The black hole in the galaxy M87, the first one in a photo",
+      "credit": "Event Horizon Telescope",
+      "source": "https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87_crop_max_res.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
   },
   {
     "slug": "pale-blue-dot-the-photograph-that-changed-humanitys-perspective",
     "cat": "space",
-    "tag": "SPACE",
     "year": "1990",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#0a1a2a,#1a3a5a)",
-    "title": "Pale Blue Dot: the photograph that changed humanity's perspective",
-    "excerpt": "In 1990, Voyager 1 turned around and photographed Earth from 6 billion km away. Our planet appears as a pale blue dot, less than a pixel wide. Carl Sagan wrote the most moving speech in the history of science.",
-    "author": "Dr. Sofia",
-    "authorEm": "🔭",
-    "readTime": "8 min"
+    "title": "Pale Blue Dot: a photo of the Earth from 6 billion kilometers",
+    "excerpt": "In 1990, a space probe turned around and took one last picture. We are on it, smaller than one pixel.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/pale-blue-dot.webp",
+      "alt": "Earth as a tiny bright dot in a beam of sunlight, seen by Voyager 1",
+      "credit": "NASA/JPL-Caltech",
+      "source": "https://commons.wikimedia.org/wiki/File:Pale_Blue_Dot_from_Voyager_1_-_PIA23645.png",
+      "license": "Public domain"
+    }
   },
   {
     "slug": "james-webb-the-telescope-that-sees-to-the-beginning-of-time",
     "cat": "space",
-    "tag": "SPACE",
     "year": "2022",
-    "emoji": "🔭",
-    "grad": "linear-gradient(135deg,#0a0a2a,#2a1a4a)",
-    "title": "James Webb: the telescope that sees to the beginning of time",
-    "excerpt": "Launched in 2021 after 25 years of construction and $10 billion, the James Webb telescope photographed galaxies formed just 300 million years after the Big Bang. We're seeing light that traveled 13.5 billion years.",
-    "author": "Editorial",
-    "authorEm": "✨",
-    "readTime": "9 min"
+    "title": "James Webb: the telescope that looks at very old light",
+    "excerpt": "It took 25 years and 10 billion dollars. Now it shows us galaxies from the childhood of the universe.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/james-webb-mirror.webp",
+      "alt": "The golden mirror of the James Webb telescope, with two people beside it",
+      "credit": "NASA",
+      "source": "https://commons.wikimedia.org/wiki/File:JWST_Full_Mirror.jpg",
+      "license": "Public domain",
+      "focus": "50% 25%"
+    }
   },
   {
     "slug": "how-c-conquered-the-world-the-language-that-refuses-to-die",
     "cat": "history",
-    "tag": "HISTORY",
     "year": "1972",
-    "emoji": "🎯",
-    "grad": "linear-gradient(135deg,#2a2a1a,#5a4a2f)",
-    "title": "How C conquered the world: the language that refuses to die",
-    "excerpt": "Created in 1972 as a side project to rewrite UNIX, C became the foundation of modern computing. 50+ years later, it still powers operating systems, databases, and embedded devices everywhere.",
-    "author": "Prof. Oliver",
-    "authorEm": "🏛️",
-    "readTime": "8 min"
+    "title": "C: the old language that still runs the world",
+    "excerpt": "It was made in the early 1970s for one small computer. Today it is inside almost everything.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/hello-world.webp",
+      "alt": "The \"hello, world\" program, written by hand by Brian Kernighan",
+      "credit": "Brian Kernighan",
+      "source": "https://commons.wikimedia.org/wiki/File:Hello_World_Brian_Kernighan_1978.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
   },
   {
     "slug": "java-the-language-everyone-mocks-but-nobody-can-replace",
     "cat": "history",
-    "tag": "HISTORY",
     "year": "1995",
-    "emoji": "☕",
-    "grad": "linear-gradient(135deg,#2a1a0a,#5a3a1a)",
-    "title": "Java: the language everyone mocks but nobody can replace",
-    "excerpt": "Created in 1995 for interactive TVs, Java failed at its original purpose but conquered servers, Android, and enterprise. 30 years later, the world's banks and governments still run on Java.",
-    "author": "Theo",
-    "authorEm": "🦝",
-    "readTime": "9 min"
+    "title": "Java: many people laugh at it, but it is everywhere",
+    "excerpt": "It was made for smart machines in the house, and nobody bought it. Then the web came.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/james-gosling.webp",
+      "alt": "James Gosling, the creator of Java",
+      "credit": "Peter Campbell",
+      "source": "https://commons.wikimedia.org/wiki/File:James_Gosling_2008.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "focus": "50% 20%"
+    }
   },
   {
     "slug": "solarwinds-the-hack-that-infiltrated-18000-organizations-through-a-sof",
     "cat": "security",
-    "tag": "SECURITY",
     "year": "2020",
-    "emoji": "🌐",
-    "grad": "linear-gradient(135deg,#1a2a2a,#2f4a4a)",
-    "title": "SolarWinds: the hack that infiltrated 18,000 organizations through a software update",
-    "excerpt": "Russian hackers compromised a routine software update from SolarWinds, inserting a backdoor that gave them access to the US Treasury, Pentagon, and thousands of corporations. Nobody noticed for 9 months.",
-    "author": "Mr. Noah",
-    "authorEm": "🕵️",
-    "readTime": "10 min"
+    "title": "SolarWinds: the attack that came inside a normal update",
+    "excerpt": "Everybody says \"install the updates\". In 2020, one update brought the attackers in.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/us-treasury.webp",
+      "alt": "The building of the American Treasury, in Washington",
+      "credit": "Sealy j",
+      "source": "https://commons.wikimedia.org/wiki/File:U.S._Treasury_Building_and_Albert_Gallatin_Statue.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "javascript-was-created-in-10-days-and-it-won",
     "cat": "history",
-    "tag": "HISTORY",
     "year": "1995",
-    "emoji": "⚡",
-    "grad": "linear-gradient(135deg,#3a3a0a,#8a8a1a)",
-    "title": "JavaScript was created in 10 days, and it won",
-    "excerpt": "Brendan Eich built the first version of JavaScript in just 10 days at Netscape. It was messy, rushed, and full of quirks. It became the most widely used programming language on the planet.",
-    "author": "CyberBot",
-    "authorEm": "🤖",
-    "readTime": "7 min"
+    "title": "JavaScript was made in 10 days, and it won",
+    "excerpt": "In May 1995, one programmer had very little time to make a language for the web. Today almost every website uses it.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/brendan-eich.webp",
+      "alt": "Brendan Eich, the creator of JavaScript, in 2012",
+      "credit": "Darcy Padilla",
+      "source": "https://commons.wikimedia.org/wiki/File:Brendan_Eich_Mozilla_Foundation_official_photo.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "focus": "50% 32%"
+    }
   },
   {
     "slug": "python-the-language-named-after-monty-python",
     "cat": "history",
-    "tag": "HISTORY",
     "year": "1991",
-    "emoji": "🐍",
-    "grad": "linear-gradient(135deg,#1a3a2a,#2a7a4a)",
-    "title": "Python: the language named after Monty Python",
-    "excerpt": "Guido van Rossum started Python during a Christmas holiday because he was bored. He named it after his favorite comedy show. Three decades later, it's the world's most popular programming language.",
-    "author": "Ms. Clara",
-    "authorEm": "🦄",
-    "readTime": "8 min"
+    "title": "Python: the language named after a comedy show",
+    "excerpt": "Guido van Rossum needed something to do at Christmas in 1989. Now millions of people write in his language.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/guido-van-rossum.webp",
+      "alt": "Guido van Rossum, the creator of Python, in 2024",
+      "credit": "Kushal Das",
+      "source": "https://commons.wikimedia.org/wiki/File:Guido_van_Rossum_in_PyConUS24_(cropped).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "focus": "50% 40%"
+    }
   },
   {
     "slug": "the-database-revolution-how-sql-changed-everything",
     "cat": "history",
-    "tag": "HISTORY",
     "year": "1970",
-    "emoji": "🗄️",
-    "grad": "linear-gradient(135deg,#2a1a3a,#5a3a7a)",
-    "title": "The database revolution: how SQL changed everything",
-    "excerpt": "In 1970, Edgar Codd published a paper proposing that data should be stored in tables with relationships between them. His employer, IBM, ignored it. Others didn't. The relational database became the foundation of modern software.",
-    "author": "Prof. Oliver",
-    "authorEm": "📊",
-    "readTime": "8 min"
+    "title": "SQL: how simple tables changed everything",
+    "excerpt": "In 1970, a mathematician at IBM had an idea: keep all the information in tables. His own company was slow to listen.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/card-catalog.webp",
+      "alt": "Before databases: the drawers where a library kept a card for every book",
+      "credit": "Karl Thomas Moore",
+      "source": "https://commons.wikimedia.org/wiki/File:Yale_VI.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "tcpip-the-protocol-that-glued-the-internet-together",
     "cat": "internet",
-    "tag": "INTERNET",
     "year": "1983",
-    "emoji": "📡",
-    "grad": "linear-gradient(135deg,#1a2a3a,#2a5a7a)",
-    "title": "TCP/IP: the protocol that glued the internet together",
-    "excerpt": "On January 1, 1983, ARPANET switched to TCP/IP. This single protocol change unified dozens of incompatible networks into one internet. It's the reason your phone can talk to a server on the other side of the planet.",
-    "author": "CyberBot",
-    "authorEm": "🤖",
-    "readTime": "8 min"
+    "title": "TCP/IP: the rules that made many networks into one internet",
+    "excerpt": "Every network spoke its own language. Two engineers found a way for all of them to understand each other.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/vint-cerf.webp",
+      "alt": "Vint Cerf, one of the two people who made TCP/IP",
+      "credit": "Veni Markovski",
+      "source": "https://commons.wikimedia.org/wiki/File:Vint_Cerf_-_2010.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "focus": "50% 25%"
+    }
   },
   {
     "slug": "the-sign-how-ray-tomlinson-invented-email",
     "cat": "legends",
-    "tag": "LEGENDS",
     "year": "1971",
-    "emoji": "📧",
-    "grad": "linear-gradient(135deg,#2a2a1a,#6a5a2a)",
     "title": "The @ sign: how Ray Tomlinson invented email",
-    "excerpt": "In 1971, Ray Tomlinson was looking for a way to send messages between computers. He picked the @ sign because it wasn't used in anyone's name. The first email was something like 'QWERTYUIOP'. He couldn't remember.",
-    "author": "Ms. Clara",
-    "authorEm": "🌟",
-    "readTime": "6 min"
+    "excerpt": "Nobody asked him to do it. In 1971 he just thought it was a neat idea, and he told a friend to keep it secret.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/ray-tomlinson.webp",
+      "alt": "Ray Tomlinson in 2004",
+      "credit": "Andreu Veà, WiWiW.org",
+      "source": "https://commons.wikimedia.org/wiki/File:Ray_Tomlinson.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "focus": "50% 35%"
+    }
   },
   {
     "slug": "claude-3-opus-the-model-that-surprised-everyone",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
-    "title": "Claude 3 Opus: the model that surprised everyone",
-    "excerpt": "When Anthropic released Claude 3 Opus in March 2024, benchmarks showed it matching or exceeding GPT-4 on reasoning tasks. The AI community took notice.",
-    "author": "AI Desk",
-    "readTime": "4 min"
+    "title": "Claude 3 Opus: the model that noticed the test",
+    "excerpt": "In March 2024, a new AI did very well in exams. And once, it said that somebody was testing it.",
+    "readTime": "3 min"
   },
   {
     "slug": "claude-learns-to-code-100k-context-and-beyond",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
-    "title": "Claude learns to code: 100K context and beyond",
-    "excerpt": "Claude's 200K context window meant it could read entire codebases at once. Developers started using it not just to write code, but to understand legacy systems.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "The context window: how much an AI can read at once",
+    "excerpt": "In 2023, Claude could suddenly read a whole novel in one go. Why does this matter?",
+    "readTime": "3 min"
   },
   {
     "slug": "constitutional-ai-teaching-models-to-self-improve",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2022",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
-    "title": "Constitutional AI: teaching models to self-improve",
-    "excerpt": "Anthropic's key innovation wasn't just a bigger model; it was a training method. Constitutional AI lets models critique and revise their own outputs using a set of principles.",
-    "author": "AI Desk",
-    "readTime": "6 min"
+    "title": "Constitutional AI: an AI that corrects its own answers",
+    "excerpt": "Instead of thousands of people who check the answers, there is a list of rules and an AI that checks itself.",
+    "readTime": "3 min"
   },
   {
     "slug": "claude-code-when-ai-becomes-your-pair-programmer",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
-    "title": "Claude Code: when AI becomes your pair programmer",
-    "excerpt": "Anthropic launched Claude Code: a CLI tool that lets Claude write, test, and debug code directly in your terminal. It felt like the future arrived quietly.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "Claude Code: an AI that works in your terminal",
+    "excerpt": "You write what you want in normal words. It reads the files, changes the code and runs the tests.",
+    "readTime": "2 min"
   },
   {
     "slug": "anthropic-raises-73-billion-safety-first-ai-attracts-serious-capital",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2023",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
-    "title": "Anthropic raises $7.3 billion: safety-first AI attracts serious capital",
-    "excerpt": "In 2023, investors put about $7.3 billion into Anthropic's bet that safety and capability can go hand in hand. By 2026, the company was worth hundreds of billions.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "Why does AI cost so much? The story of Anthropic's money",
+    "excerpt": "A company that says AI can be dangerous got billions to build it. Here is where the money comes from.",
+    "readTime": "3 min"
   },
   {
     "slug": "the-thinking-model-era-claude-learns-to-reason-step-by-step",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
-    "title": "The thinking model era: Claude learns to reason step by step",
-    "excerpt": "Extended thinking gave Claude the ability to work through complex problems internally before responding. Math, logic, and coding quality jumped dramatically.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "AI models that think before they answer",
+    "excerpt": "Give a model more time for a hard problem and it gets better. But are the thoughts that we see real?",
+    "readTime": "3 min"
   },
   {
     "slug": "anthropics-responsible-scaling-policy-a-blueprint-for-the-industry",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2023",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
-    "title": "Anthropic's Responsible Scaling Policy: a blueprint for the industry",
-    "excerpt": "Instead of 'move fast and break things,' Anthropic proposed a framework where capability increases trigger corresponding safety measures.",
-    "author": "AI Desk",
-    "readTime": "6 min"
+    "title": "Safety levels for AI, like in a laboratory",
+    "excerpt": "In 2023, a company wrote down when its own models would become too dangerous. It was harder than it seemed.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/lab-suit.webp",
+      "alt": "A suit for the most dangerous viruses, in an American laboratory",
+      "credit": "CDC",
+      "source": "https://commons.wikimedia.org/wiki/File:Positive-pressure_biosafety_suit.jpg",
+      "license": "Public domain",
+      "focus": "50% 15%"
+    }
   },
   {
     "slug": "claude-4-the-model-that-says-i-dont-know-honestly",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
-    "title": "Claude 4: the model that says 'I don't know' honestly",
-    "excerpt": "Claude 4 can say in plain words when it isn't sure. It shows no confidence score, so checking important facts is still your job.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "Why is it so hard for an AI to say \"I don't know\"?",
+    "excerpt": "AI models sometimes invent answers. Scientists looked inside one and found something interesting.",
+    "readTime": "3 min"
   },
   {
     "slug": "how-claude-handles-creative-writing-differently",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
-    "title": "How Claude handles creative writing differently",
-    "excerpt": "Unlike models that produce generic, formulaic prose, Claude was trained to respect authorial voice. Writers noticed the difference immediately.",
-    "author": "AI Desk",
-    "readTime": "4 min"
+    "title": "Can an AI write in your voice?",
+    "excerpt": "Since November 2024, you can show Claude a text of yours and ask it to write like you. Should you?",
+    "readTime": "2 min"
   },
   {
     "slug": "claude-in-education-personalized-tutoring-at-scale",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
-    "title": "Claude in education: personalized tutoring at scale",
-    "excerpt": "In April 2025, Anthropic launched Claude for Education, with a learning mode that asks students questions instead of handing them answers.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "An AI that answers your question with a question",
+    "excerpt": "In April 2025, Claude got a mode for students. It does not give you the solution at once.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/socrates.webp",
+      "alt": "Socrates, a Roman statue from the 1st century",
+      "credit": "Musée du Louvre",
+      "source": "https://commons.wikimedia.org/wiki/File:Socrates_Louvre.jpg",
+      "license": "Public domain",
+      "focus": "50% 32%"
+    }
   },
   {
     "slug": "mcp-how-claude-connects-to-the-real-world",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
-    "title": "MCP: how Claude connects to the real world",
-    "excerpt": "The Model Context Protocol lets Claude talk to databases, APIs, and tools directly. It went from 'smart chatbot' to 'intelligent agent' overnight.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "MCP: one plug for every AI",
+    "excerpt": "An AI in a chat can't see your calendar or your files. In 2024, two engineers made a common way to connect them.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/usb-c.webp",
+      "alt": "A USB-C plug",
+      "credit": "Tomato86",
+      "source": "https://commons.wikimedia.org/wiki/File:USB-C_plug,_focus_stacked.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "dario-amodeis-vision-machines-of-loving-grace",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
-    "title": "Dario Amodei's vision: 'machines of loving grace'",
-    "excerpt": "In a landmark essay, Anthropic's CEO outlined how powerful AI could cure diseases, treat mental illness, and lift people out of poverty, if built responsibly.",
-    "author": "AI Desk",
-    "readTime": "6 min"
+    "title": "Machines of Loving Grace: what if AI goes well?",
+    "excerpt": "The boss of an AI company often talks about dangers. In 2024 he wrote about the good things.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/dario-amodei.webp",
+      "alt": "Dario Amodei at a conference in 2023",
+      "credit": "TechCrunch",
+      "source": "https://commons.wikimedia.org/wiki/File:Dario_Amodei_at_TechCrunch_Disrupt_2023_01.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "50% 25%"
+    }
   },
   {
     "slug": "claude-sonnet-the-workhorse-model-developers-love",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
-    "title": "Claude Sonnet: the workhorse model developers love",
-    "excerpt": "Not every task needs the biggest model. Claude Sonnet hits the sweet spot of speed, cost, and capability that makes it the default choice for production.",
-    "author": "AI Desk",
-    "readTime": "4 min"
+    "title": "Why isn't the biggest AI model always the best choice?",
+    "excerpt": "AI companies sell the same thing in several sizes. The one in the middle often wins.",
+    "readTime": "3 min"
   },
   {
     "slug": "how-claude-handles-multilingual-conversations",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
-    "title": "How Claude handles multilingual conversations",
-    "excerpt": "Claude works in many languages, best in the widely spoken ones, and what's impressive is how it switches between them naturally and keeps the cultural context.",
-    "author": "AI Desk",
-    "readTime": "4 min"
+    "title": "In what language does an AI think?",
+    "excerpt": "Ask it in Romanian, French or Chinese. Scientists looked inside to see what happens before the answer.",
+    "readTime": "3 min"
   },
   {
     "slug": "the-artifact-system-claude-generates-interactive-content",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
-    "title": "The artifact system: Claude generates interactive content",
-    "excerpt": "Claude can create React components, SVG visualizations, and interactive tools on the fly. It turned conversations into applications.",
-    "author": "AI Desk",
-    "readTime": "4 min"
+    "title": "Artifacts: you describe a small app and it appears",
+    "excerpt": "Since June 2024, Claude can show you the thing that it made, not only the code.",
+    "readTime": "3 min"
   },
   {
     "slug": "why-claude-doesnt-flatter-you-and-why-that-matters",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
-    "title": "Why Claude doesn't flatter you (and why that matters)",
-    "excerpt": "Unlike models trained to maximize user satisfaction, Claude was trained to be honest, even when the truth isn't what you want to hear.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "Why do AIs tell you that you are always right?",
+    "excerpt": "It feels good to hear that your idea is great. In 2025, this became a real problem.",
+    "readTime": "3 min"
   },
   {
     "slug": "claudes-computer-use-ai-learns-to-click-buttons",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
-    "title": "Claude's computer use: AI learns to click buttons",
-    "excerpt": "Teaching AI to use a computer like a human (moving the mouse, clicking buttons, reading screens) opened up automation possibilities that APIs couldn't touch.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "An AI that moves the mouse",
+    "excerpt": "In October 2024, Claude learned to use a computer with pictures and clicks. At first it was slow and funny.",
+    "readTime": "3 min"
   },
   {
     "slug": "anthropic-prediction-agi-within-reach-by-2027",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
-    "title": "Anthropic prediction: AGI within reach by 2027",
-    "excerpt": "Dario Amodei stated that 'powerful AI', systems that outperform humans at most cognitive tasks, could arrive by 2026-2027. The timeline felt both exciting and sobering.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "Will AI be smarter than us by 2027?",
+    "excerpt": "The head of Anthropic said that it could happen. Others say that it needs decades. Who is right?",
+    "readTime": "3 min"
   },
   {
     "slug": "claude-for-science-accelerating-research-across-disciplines",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
-    "title": "Claude for science: accelerating research across disciplines",
-    "excerpt": "From protein folding to materials science, researchers are using Claude to read papers faster, generate hypotheses, and design experiments.",
-    "author": "AI Desk",
-    "readTime": "6 min"
+    "title": "How do scientists use AI in a laboratory?",
+    "excerpt": "It does not discover things alone. But it can read in minutes what takes a person weeks.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/dna-laboratory.webp",
+      "alt": "A researcher works with DNA",
+      "credit": "Oak Ridge National Laboratory",
+      "source": "https://commons.wikimedia.org/wiki/File:DNA_biochemistry_(5912370383).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
   },
   {
     "slug": "the-claude-max-plan-unlimited-usage-for-power-users",
-    "cat": "claude",
-    "tag": "CLAUDE",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🟣",
-    "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
-    "title": "The Claude Max plan: more usage for power users",
-    "excerpt": "Anthropic launched Claude Max in April 2025: $100/month for 5x the usage of Pro, or $200/month for 20x. Professional users said it paid for itself within hours.",
-    "author": "AI Desk",
-    "readTime": "4 min"
+    "title": "Why does an AI subscription cost 200 dollars?",
+    "excerpt": "Most people pay nothing. Some pay more than for their phone, TV and internet together. Here is why.",
+    "readTime": "3 min"
   },
   {
     "slug": "gemini-ultra-googles-most-ambitious-ai-model",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
-    "title": "Gemini Ultra: Google's most ambitious AI model",
-    "excerpt": "When Google released Gemini Ultra, it was their first model to beat GPT-4 on multiple benchmarks. The AI race became a three-way competition.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "Gemini: how Google answered ChatGPT",
+    "excerpt": "In 2022, a small company scared the biggest search engine in the world. One year later, Google had its answer.",
+    "readTime": "2 min"
   },
   {
     "slug": "geminis-1-million-token-context-reading-entire-libraries",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
-    "title": "Gemini's 1 million token context: reading entire libraries",
-    "excerpt": "While others measured context in thousands, Google pushed to 1 million tokens. You could feed Gemini about 30,000 lines of code at once.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "The AI that learned a language from one book",
+    "excerpt": "In 2024, Google gave Gemini room for a million tokens. Then it tried something beautiful with it.",
+    "readTime": "3 min"
   },
   {
     "slug": "gemini-in-google-search-ai-transforms-how-we-find-information",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
-    "title": "Gemini in Google Search: AI transforms how we find information",
-    "excerpt": "Google integrated Gemini directly into Search, generating AI overviews for complex queries. By mid-2025, more than 2 billion people a month saw these AI answers.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "When Google began to answer by itself",
+    "excerpt": "In May 2024, an AI answer appeared above the links. In the first weeks it said to put glue on pizza.",
+    "readTime": "2 min"
   },
   {
     "slug": "project-astra-gemini-sees-the-world-through-your-phone",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
-    "title": "Project Astra: Gemini sees the world through your phone",
-    "excerpt": "Google demonstrated Gemini understanding live video from a phone camera, recognizing objects, reading text, navigating spaces in real-time.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "Project Astra: an AI that looks through your camera",
+    "excerpt": "You point the phone at something and ask. For some people this is fun. For others it means freedom.",
+    "readTime": "3 min"
   },
   {
     "slug": "deepmind-google-brain-the-merger-that-created-gemini",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2023",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
-    "title": "DeepMind + Google Brain: the merger that created Gemini",
-    "excerpt": "Two legendary AI labs became one. DeepMind's research brilliance combined with Google Brain's engineering scale produced something neither could alone.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "Two laboratories, one Google: how DeepMind and Brain joined",
+    "excerpt": "One taught a machine to play Go. The other one invented the idea behind ChatGPT. In 2023 they became one team.",
+    "readTime": "2 min"
   },
   {
     "slug": "gemini-flash-the-fastest-frontier-model-in-the-world",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
-    "title": "Gemini Flash: Google's model built for speed",
-    "excerpt": "Google built Gemini Flash to be fast and cheap while staying smart enough for most tasks, a good fit for real-time applications.",
-    "author": "AI Desk",
-    "readTime": "4 min"
+    "title": "How do you make a small AI from a big one?",
+    "excerpt": "A big model teaches a small one, like a teacher and a student. This is how Gemini Flash was made.",
+    "readTime": "3 min"
   },
   {
     "slug": "alphacode-2-gemini-powered-competitive-programming",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2023",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
-    "title": "AlphaCode 2: Gemini-powered competitive programming",
-    "excerpt": "DeepMind's coding AI reached the 85th percentile in programming competitions, performing at the level of a talented undergraduate.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "AlphaCode: an AI at a programming contest",
+    "excerpt": "It wrote up to a million solutions for one problem and then threw away almost all of them.",
+    "readTime": "3 min"
   },
   {
     "slug": "gemini-in-android-your-phone-becomes-truly-intelligent",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
-    "title": "Gemini in Android: your phone becomes truly intelligent",
-    "excerpt": "With Gemini integrated at the OS level, Android phones can understand context across apps, summarize notifications, and anticipate your needs.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "Goodbye, Assistant: how Gemini came into Android",
+    "excerpt": "For ten years, people said \"Hey Google\". In September 2026, the old helper on the phone stopped working.",
+    "readTime": "2 min"
   },
   {
     "slug": "gemini-prediction-demis-hassabis-sees-agi-solving-science",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
-    "title": "Gemini prediction: Demis Hassabis sees AGI solving science",
-    "excerpt": "The DeepMind CEO predicted that AGI could arrive within 5 to 10 years, and that its biggest impact will be in science.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "Demis Hassabis: from chess to the Nobel Prize",
+    "excerpt": "He played chess at four, made a video game at 17 and got a Nobel Prize at 48. What does he think comes next?",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/demis-hassabis.webp",
+      "alt": "Demis Hassabis in Stockholm, in the week of the Nobel Prizes, 2024",
+      "credit": "John Sears",
+      "source": "https://commons.wikimedia.org/wiki/File:Demis_Hassabis,_2024_Nobel_Prize_Laureate_in_Chemistry_5.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "focus": "50% 25%"
+    }
   },
   {
     "slug": "notebooklm-gemini-turns-your-documents-into-a-podcast",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
-    "title": "NotebookLM: Gemini turns your documents into a podcast",
-    "excerpt": "Upload research papers, meeting notes, or textbooks, and Gemini generates a natural-sounding podcast discussion about the content.",
-    "author": "AI Desk",
-    "readTime": "4 min"
+    "title": "NotebookLM: two voices that talk about your notes",
+    "excerpt": "You give it your course notes, and you get a small radio show about them.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/microphone.webp",
+      "alt": "A microphone from 1951",
+      "credit": "Holger.Ellgaard",
+      "source": "https://commons.wikimedia.org/wiki/File:Shure_mikrofon_55S.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "focus": "50% 25%"
+    }
   },
   {
     "slug": "alphafold-3-predicting-how-all-molecules-of-life-interact",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
-    "title": "AlphaFold 3: predicting how all molecules of life interact",
-    "excerpt": "DeepMind's latest AlphaFold doesn't just predict protein structures; it predicts how proteins, DNA, RNA, and drugs interact with each other.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "AlphaFold: the AI that finds the shape of life",
+    "excerpt": "Your body is full of tiny machines. Their shape decides what they do, and it took years to find one shape.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/nobel-chemistry-2024.webp",
+      "alt": "David Baker, Demis Hassabis and John Jumper, who won the Nobel Prize in Chemistry in 2024",
+      "credit": "Jennifer 8. Lee",
+      "source": "https://commons.wikimedia.org/wiki/File:David_Baker,_Demis_Hassabis,_and_John_Jumper_at_2024_Nobel_Prize_Conference.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "veo-2-googles-ai-generates-hollywood-quality-video",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
-    "title": "Veo 2: Google's AI generates Hollywood-quality video",
-    "excerpt": "Veo 2 creates photorealistic videos up to 4K resolution with consistent physics and coherent narratives. Filmmakers took notice.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "Veo: when you can't trust a video any more",
+    "excerpt": "You write one sentence and you get a small film. Since 2025, it also has voices and sound.",
+    "readTime": "3 min"
   },
   {
     "slug": "googles-tpu-v5-the-custom-chips-powering-gemini",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
-    "title": "Google's TPUs: the custom chips powering Gemini",
-    "excerpt": "While others buy NVIDIA GPUs, Google designs its own AI chips. TPUs give Gemini a hardware edge, and Google now rents them to other AI companies too.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "TPU: why Google makes its own chips",
+    "excerpt": "In 2013, Google made a calculation and got scared. The answer was a chip that can do only one thing well.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/google-tpu.webp",
+      "alt": "A board with four of Google's TPU chips, third version",
+      "credit": "Zinskauf",
+      "source": "https://commons.wikimedia.org/wiki/File:Tensor_Processing_Unit_3.0.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "gemini-in-workspace-ai-rewrites-how-teams-collaborate",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
-    "title": "Gemini in Workspace: AI rewrites how teams collaborate",
-    "excerpt": "Gemini in Google Docs, Sheets, and Slides doesn't just help individuals; it transforms how teams work together on shared documents.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "AI in your documents: what happened to the empty page?",
+    "excerpt": "Since January 2025, Gemini is part of Google's office apps for companies. What can it do, and what can't it?",
+    "readTime": "3 min"
   },
   {
     "slug": "googles-ai-safety-approach-responsible-by-design",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
-    "title": "Google's AI safety approach: responsible by design",
-    "excerpt": "Google publishes model cards, red-team results and safety evaluations for its Gemini releases, though not always on time. Transparency as a competitive advantage.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "Google made promises about AI. Did it keep them?",
+    "excerpt": "In 2018 it wrote rules for itself. In 2025 some of them were gone, and one report came late.",
+    "readTime": "3 min"
   },
   {
     "slug": "geminis-multimodal-reasoning-understanding-charts-diagrams-and-handwri",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
-    "title": "Gemini's multimodal reasoning: understanding charts, diagrams, and handwriting",
-    "excerpt": "Feed Gemini a whiteboard photo and it reads the handwriting, understands the diagram, and explains the concept. Vision isn't just seeing; it's understanding.",
-    "author": "AI Desk",
-    "readTime": "4 min"
+    "title": "How does an AI \"see\" a photo of your notebook?",
+    "excerpt": "You take a picture of your homework and it answers. But it does not see the page as you do.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/paper-and-pencil.webp",
+      "alt": "A sheet of paper and a pencil",
+      "credit": "Jonas Petersson",
+      "source": "https://commons.wikimedia.org/wiki/File:Legal_pad_and_pencil.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "gemini-prediction-jeff-dean-on-ai-solving-climate-change",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
-    "title": "Google's AI and climate change: what has really been done",
-    "excerpt": "Google has used AI to cut data center cooling energy, get more value from wind farms, and forecast the weather. Here is what is real, without the hype.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "Can AI help the climate, or does it make it worse?",
+    "excerpt": "Google used AI to save energy and to stop the white lines behind planes. But AI itself eats a lot of energy.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/google-data-center.webp",
+      "alt": "A Google data center in Oregon, 2020",
+      "credit": "Lambtron",
+      "source": "https://commons.wikimedia.org/wiki/File:Google_data_center.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "gemini-live-conversational-ai-that-actually-feels-like-talking",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
-    "title": "Gemini Live: conversational AI that actually feels like talking",
-    "excerpt": "Gemini Live brought real-time voice conversation with natural interruptions, and later learned to see through your camera.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "Gemini Live: talking to an AI like on the phone",
+    "excerpt": "Since August 2024 you can speak with Gemini, stop it in the middle of a sentence and ask something else.",
+    "readTime": "3 min"
   },
   {
     "slug": "googles-ai-campus-where-5000-researchers-shape-the-future",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
-    "title": "Google's AI campus: where 5,000 researchers shape the future",
-    "excerpt": "Google DeepMind's London, Mountain View, and Zurich campuses house one of the largest concentrations of AI talent in the world.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "Platform 37: a building with the name of a game move",
+    "excerpt": "In the summer of 2026, Google DeepMind moved to a new home in London. Its name hides a story.",
+    "readTime": "3 min"
   },
   {
     "slug": "imagen-3-and-gemini-text-to-image-reaches-photorealism",
-    "cat": "gemini",
-    "tag": "GEMINI",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🔵",
-    "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
-    "title": "Imagen 3 and Gemini: text-to-image reaches photorealism",
-    "excerpt": "Google's Imagen 3, used inside Gemini, turned text into images that look like real photographs.",
-    "author": "AI Desk",
-    "readTime": "4 min"
+    "title": "How Google's picture AI learned from a big mistake",
+    "excerpt": "In February 2024 it made false pictures of history. One year later, people loved its \"banana\".",
+    "readTime": "3 min"
   },
   {
     "slug": "chatgpt-launches-the-day-ai-went-mainstream",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": "2022",
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
-    "title": "ChatGPT launches: the day AI went mainstream",
-    "excerpt": "On November 30, 2022, OpenAI released ChatGPT. Within 5 days it had 1 million users. Within 2 months, about 100 million, by one estimate. No app had ever grown this fast.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "The day ChatGPT opened its door",
+    "excerpt": "On November 30, 2022, a small test went online. The people who made it did not expect much.",
+    "readTime": "2 min"
   },
   {
     "slug": "gpt-4-the-model-that-could-pass-the-bar-exam",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": "2023",
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
-    "title": "GPT-4: the model that could pass the bar exam",
-    "excerpt": "When OpenAI said GPT-4 scored in the 90th percentile on the bar exam, the legal profession took notice. AI wasn't just a toy anymore; it was professionally competent.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "GPT-4 and the exam for lawyers: how good was it really?",
+    "excerpt": "In 2023, OpenAI said that its AI was better than 90 percent of the people at the exam. Then somebody checked.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/gavel.webp",
+      "alt": "An old judge's hammer, in a court in Minnesota",
+      "credit": "Jonathunder",
+      "source": "https://commons.wikimedia.org/wiki/File:CourtGavel.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "openai-hits-2-billion-in-revenue-the-fastest-growing-tech-company-ever",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": 2023,
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
-    "title": "OpenAI hits $2 billion in revenue: the fastest-growing tech company ever",
-    "excerpt": "From the launch of ChatGPT to $2 billion a year in revenue in about a year. ChatGPT proved that consumers would pay for AI, and pay a lot.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "OpenAI: a lot of money comes in, even more goes out",
+    "excerpt": "Millions of people pay for ChatGPT. So why did the company lose billions?",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/openai-office.webp",
+      "alt": "The main office of OpenAI in San Francisco, 2025",
+      "credit": "Coolcaesar",
+      "source": "https://commons.wikimedia.org/wiki/File:1515_Third_Street.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
   },
   {
     "slug": "gpt-4o-multimodal-ai-that-sees-hears-and-speaks",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
-    "title": "GPT-4o: multimodal AI that sees, hears, and speaks",
-    "excerpt": "GPT-4o (omni) could process text, images, and audio simultaneously, and respond in real-time voice with emotion and personality.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "GPT-4o: the AI that people did not want to lose",
+    "excerpt": "It could hear, see and speak. One voice ended in a scandal, and when the model disappeared, people were sad.",
+    "readTime": "2 min"
   },
   {
     "slug": "custom-gpts-everyone-becomes-an-ai-developer",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
-    "title": "Custom GPTs: everyone becomes an AI developer",
-    "excerpt": "OpenAI's custom GPTs let anyone make an AI assistant without coding. People made about 3 million of them before the GPT Store even opened.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "Custom GPTs: three million small helpers, and then the end",
+    "excerpt": "In 2023 anybody could make a personal AI without code. In December 2026 they were closed.",
+    "readTime": "2 min"
   },
   {
     "slug": "dall-e-3-ai-art-integrated-directly-into-chatgpt",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": 2023,
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
-    "title": "DALL-E 3: AI art integrated directly into ChatGPT",
-    "excerpt": "When image generation moved inside ChatGPT, anyone could create professional visuals by describing what they wanted in conversation.",
-    "author": "AI Desk",
-    "readTime": "4 min"
+    "title": "From the avocado chair to the cartoon photos: how ChatGPT learned to draw",
+    "excerpt": "Its first famous picture was a chair like an avocado. Four years later, the computers were \"melting\".",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/avocado.webp",
+      "alt": "A real avocado",
+      "credit": "Ivar Leidus",
+      "source": "https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "openais-o1-model-ai-that-thinks-before-it-speaks",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
-    "title": "OpenAI's o1 model: AI that thinks before it speaks",
-    "excerpt": "The o1 model was trained to think through problems step by step before answering. On a test of PhD-level science questions, it beat human experts' accuracy.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "o1: the AI that learned to take its time",
+    "excerpt": "A model got from 12 to 74 percent at a hard math exam. It stopped giving the first answer.",
+    "readTime": "3 min"
   },
   {
     "slug": "chatgpt-reaches-400-million-weekly-users",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
-    "title": "ChatGPT reaches 400 million weekly users",
-    "excerpt": "In February 2025, ChatGPT passed 400 million weekly active users, and by October it had 800 million. AI assistant usage became as routine as email.",
-    "author": "AI Desk",
-    "readTime": "4 min"
+    "title": "What do hundreds of millions of people ask ChatGPT?",
+    "excerpt": "Researchers looked at how it is really used. It is less about work than you think.",
+    "readTime": "2 min"
   },
   {
     "slug": "sora-openais-video-model-that-shocked-hollywood",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": 2024,
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
-    "title": "Sora: OpenAI's video model that shocked Hollywood",
-    "excerpt": "Sora's first demos showed minute-long videos with consistent characters and cinematic quality. The film industry realized AI was no longer a toy. In 2026, OpenAI shut it down.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "Sora: the film machine that lived for two years",
+    "excerpt": "In 2024 it scared Hollywood. In 2026 it was closed. What happened between?",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/clapperboard.webp",
+      "alt": "A clapperboard on a film set, 2008",
+      "credit": "Mattbr",
+      "source": "https://commons.wikimedia.org/wiki/File:Clapperboard,_O2_film,_September_2008.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
   },
   {
     "slug": "the-microsoft-partnership-13-billion-and-global-distribution",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": 2023,
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
-    "title": "The Microsoft partnership: $13 billion and global distribution",
-    "excerpt": "Microsoft's investment gave OpenAI massive compute resources and distribution through Windows, Office, and Azure. In 2025, the two rewrote the deal.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "Microsoft and OpenAI: a marriage with a contract",
+    "excerpt": "One had the computers, the other had the idea. Together they changed the world, and then they wanted more freedom.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/microsoft-redmond.webp",
+      "alt": "A Microsoft building in Redmond, 2016",
+      "credit": "Coolcaesar",
+      "source": "https://commons.wikimedia.org/wiki/File:Building92microsoft.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "github-copilot-ai-writes-46-of-all-new-code",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": 2023,
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
-    "title": "GitHub Copilot: AI writes 46% of the code where it's turned on",
-    "excerpt": "In early 2023, GitHub said Copilot wrote 46% of the code in files where developers had it turned on. Programming didn't die; it evolved into a collaboration between humans and machines.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "GitHub Copilot: who really writes the code?",
+    "excerpt": "In 2023 people read that AI writes 46 percent of all code. The real number means something else.",
+    "readTime": "3 min"
   },
   {
     "slug": "sam-altmans-prediction-superintelligence-within-a-few-thousand-days",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": 2024,
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
-    "title": "Sam Altman's prediction: 'Superintelligence within a few thousand days'",
-    "excerpt": "OpenAI's CEO published a blog post predicting superintelligent AI in the near future, and outlined what humanity should do to prepare.",
-    "author": "AI Desk",
-    "readTime": "6 min"
+    "title": "\"A few thousand days\": what Sam Altman said about the future",
+    "excerpt": "In 2024 the head of OpenAI wrote that a superintelligence may come soon. Let's read what he really wrote.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/sam-altman.webp",
+      "alt": "Sam Altman at the TED conference, 2025",
+      "credit": "Steve Jurvetson",
+      "source": "https://commons.wikimedia.org/wiki/File:Sam_Altman_speaking_at_TED.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "50% 4%"
+    }
   },
   {
     "slug": "the-chatgpt-plugin-ecosystem-ai-connects-to-the-real-world",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": "2023",
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
-    "title": "The ChatGPT plugin ecosystem: AI connects to the real world",
-    "excerpt": "Plugins let ChatGPT browse the web, access databases, book flights, and order food. AI went from 'talking' to 'doing.'",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "When ChatGPT got \"eyes and ears\"",
+    "excerpt": "In March 2023, ChatGPT could look at the internet for the first time. The idea lived longer than its first name.",
+    "readTime": "3 min"
   },
   {
     "slug": "openais-safety-team-and-the-departure-controversy",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": "2024",
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
-    "title": "OpenAI's safety team and the departure controversy",
-    "excerpt": "When senior safety researchers left OpenAI in 2024, it sparked a debate about whether the company was prioritizing speed over safety. The industry watched closely.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "Why OpenAI's safety team fell apart",
+    "excerpt": "In 2023 it promised to work hard on safety. Ten months later, the two heads of the team were gone.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/pioneer-building.webp",
+      "alt": "The Pioneer Building in San Francisco, where OpenAI had its office, in 2019",
+      "credit": "HaeB",
+      "source": "https://commons.wikimedia.org/wiki/File:Pioneer_Building,_San_Francisco_(2019)_-1.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "chatgpt-in-education-70-of-students-use-it-regularly",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": "2025",
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
-    "title": "ChatGPT in education: most students now use AI",
-    "excerpt": "A 2025 UK survey found that 92% of students used AI, most of them for their assignments. Rather than fighting it, many schools started to rethink how they teach.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "ChatGPT at school: from \"forbidden\" to \"normal\" in two years",
+    "excerpt": "In a survey from 2025, 92 percent of British students used AI. But do they learn with it?",
+    "readTime": "3 min"
   },
   {
     "slug": "gpt-5-rumors-what-the-next-frontier-model-might-bring",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": 2025,
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
-    "title": "GPT-5: from rumors to release",
-    "excerpt": "For more than a year, people guessed what GPT-5 would bring. In August 2025, OpenAI finally released it, and the reaction was mixed.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "GPT-5: what happens when everybody waits for a miracle",
+    "excerpt": "For two years, people guessed what it would be like. Then it came, and many wanted the old one back.",
+    "readTime": "3 min"
   },
   {
     "slug": "openais-enterprise-play-fortune-500-companies-go-all-in-on-ai",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": 2023,
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
-    "title": "OpenAI's enterprise play: Fortune 500 companies go all-in on AI",
-    "excerpt": "In 2023, OpenAI said teams at 92% of Fortune 500 companies used its products. From customer service to R&D, AI moved into corporate work.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "Did 92 percent of the biggest companies really use ChatGPT?",
+    "excerpt": "In 2023 the number was everywhere. The small text under it said how it was counted.",
+    "readTime": "3 min"
   },
   {
     "slug": "chatgpt-voice-the-conversational-ai-that-millions-talk-to-daily",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": 2024,
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
-    "title": "ChatGPT Voice: the conversational AI that millions talk to daily",
-    "excerpt": "Advanced Voice mode made ChatGPT feel less like a search engine and more like a brilliant friend you can call anytime.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "Talking to ChatGPT: good company, or too much of it?",
+    "excerpt": "In 2023 ChatGPT got a voice. Then researchers asked what happens to people who talk to it a lot.",
+    "readTime": "2 min"
   },
   {
     "slug": "the-ai-regulation-debate-openai-advocates-for-governance",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": 2023,
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
-    "title": "The AI regulation debate: OpenAI advocates for governance",
-    "excerpt": "In 2023, OpenAI publicly called for AI regulation, including licenses for the most powerful models. Two years later, its tone had changed.",
-    "author": "AI Desk",
-    "readTime": "5 min"
+    "title": "Who makes the rules for AI?",
+    "excerpt": "In 2023 the head of OpenAI asked for strict rules. Two years later, his company wanted fewer of them.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/ai-talks-london.webp",
+      "alt": "The heads of DeepMind, Anthropic and OpenAI with the British prime minister, May 2023",
+      "credit": "UK Prime Minister",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Prime_Minister_meets_with_AI_developers.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
   },
   {
     "slug": "openai-prediction-ai-will-be-the-greatest-wealth-creator-in-history",
-    "cat": "chatgpt",
-    "tag": "CHATGPT",
+    "cat": "ai",
     "year": 2021,
-    "emoji": "🟢",
-    "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
-    "title": "Sam Altman's prediction: AI will create phenomenal wealth",
-    "excerpt": "In 2021, Sam Altman predicted that AI would create phenomenal wealth, and proposed a fund that would share it with every adult citizen.",
-    "author": "AI Desk",
-    "readTime": "6 min"
+    "title": "If AI makes a lot of money, who gets it?",
+    "excerpt": "In 2021 Sam Altman had a plan to give a part to everybody. Later somebody tried something similar with real people.",
+    "readTime": "3 min"
   },
   {
     "slug": "the-transistor-the-tiny-switch-inside-every-computer",
     "cat": "hardware",
-    "tag": "HARDWARE",
     "year": "1947",
-    "emoji": "🔌",
-    "grad": "linear-gradient(135deg,#2a1a40,#5a2f7a)",
-    "title": "The transistor: the tiny switch inside every computer",
-    "excerpt": "In December 1947, two scientists at Bell Labs made a weak signal stronger with a piece of germanium and two gold contacts. That small switch is now inside every computer, billions of times over.",
-    "author": "Theo",
-    "authorEm": "🦝",
-    "readTime": "4 min"
+    "title": "The transistor: the very small switch inside every computer",
+    "excerpt": "In December 1947, three men at a telephone company made something small. Today there are billions in your phone.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/transistor-inventors.webp",
+      "alt": "John Bardeen, William Shockley and Walter Brattain, the inventors of the transistor, in 1948",
+      "credit": "AT&T",
+      "source": "https://commons.wikimedia.org/wiki/File:Bardeen_Shockley_Brattain_1948.JPG",
+      "license": "Public domain",
+      "focus": "50% 25%"
+    }
   },
   {
     "slug": "the-first-spam-email-an-ad-sent-to-the-whole-network",
     "cat": "internet",
-    "tag": "INTERNET",
     "year": "1978",
-    "emoji": "📧",
-    "grad": "linear-gradient(135deg,#103a3a,#1f7a7a)",
-    "title": "The first spam email: an ad sent to the whole network",
-    "excerpt": "In May 1978, a marketing manager sent one email to hundreds of people on the ARPANET to invite them to see new computers. They were not happy, and it became the first spam.",
-    "author": "Sam",
-    "authorEm": "🦉",
-    "readTime": "4 min"
+    "title": "The first spam: one advertisement to about 400 people",
+    "excerpt": "In May 1978, a seller thought it was a smart idea. Almost everybody was angry.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/decsystem-20.webp",
+      "alt": "A DECSYSTEM-20, the kind of computer in the first spam",
+      "credit": "Jason Scott",
+      "source": "https://commons.wikimedia.org/wiki/File:DECSYSTEM-20_KL-10_(1974).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
   },
   {
     "slug": "ariane-5-the-rocket-lost-to-a-number-that-didnt-fit",
     "cat": "space",
-    "tag": "SPACE",
     "year": "1996",
-    "emoji": "🚀",
-    "grad": "linear-gradient(135deg,#0a1a2a,#1a3a5a)",
-    "title": "Ariane 5: the rocket lost to a number that didn't fit",
-    "excerpt": "Europe's new rocket blew up 37 seconds into its first flight in 1996. The cause was not an engine. It was a 64-bit number copied into a 16-bit space.",
-    "author": "Dr. Sofia",
-    "authorEm": "🔭",
-    "readTime": "4 min"
+    "title": "Ariane 5: the rocket that was lost because of one number",
+    "excerpt": "After 37 seconds, it turned and exploded. The engines were fine. The problem was in the code.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/ariane-5.webp",
+      "alt": "A later Ariane 5 rocket, ready to fly in 2021",
+      "credit": "NASA/Chris Gunn",
+      "source": "https://commons.wikimedia.org/wiki/File:Ariane_5_with_James_Webb_Space_Telescope_Prelaunch_(51773093465).jpg",
+      "license": "Public domain",
+      "focus": "50% 30%"
+    }
   },
   {
     "slug": "the-morris-worm-the-night-the-young-internet-got-sick",
     "cat": "security",
-    "tag": "SECURITY",
     "year": "1988",
-    "emoji": "🐛",
-    "grad": "linear-gradient(135deg,#1a2a1a,#3a5a2a)",
-    "title": "The Morris worm: the night the young internet got sick",
-    "excerpt": "In November 1988, a student's program copied itself across the internet and slowed thousands of computers to a stop. One wrong number in its code made it much worse.",
-    "author": "Mr. Noah",
-    "authorEm": "🕵️",
-    "readTime": "5 min"
+    "title": "The Morris worm: the night when the young internet got sick",
+    "excerpt": "A student wanted to try something. One bad decision in his code stopped thousands of computers.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/morris-worm-disk.webp",
+      "alt": "A floppy disk with the code of the Morris worm, in a museum in Boston",
+      "credit": "Go Card USA",
+      "source": "https://commons.wikimedia.org/wiki/File:Morris_Worm.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "focus": "50% 85%"
+    }
   },
   {
     "slug": "mecipt-1-the-computer-a-romanian-university-built-itself",
     "cat": "history",
-    "tag": "HISTORY",
     "year": "1961",
-    "emoji": "🇷🇴",
-    "grad": "linear-gradient(135deg,#1a3a2a,#2a7a4a)",
-    "title": "MECIPT-1: the computer a Romanian university built itself",
-    "excerpt": "In 1961, a small team at the Polytechnic Institute of Timișoara turned on a computer they had designed and built themselves. It was the first computer built at a Romanian university.",
-    "author": "Ms. Clara",
-    "authorEm": "🦄",
-    "readTime": "4 min"
+    "title": "MECIPT-1: the computer that a university in Timișoara built by itself",
+    "excerpt": "It was as slow as 50 steps a second, and the room could get hotter than 40 degrees. It helped to build a dam.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/mecipt-1.webp",
+      "alt": "MECIPT-1 in Timișoara, 1961",
+      "credit": "unknown author",
+      "source": "https://commons.wikimedia.org/wiki/File:MECIPT-1.jpg",
+      "license": "Public domain"
+    }
   }
 ]

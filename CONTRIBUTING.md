@@ -76,17 +76,16 @@ A new article touches five files, six with a Romanian text:
 
 The fields:
 
-- `cat`: the topic, one of `history`, `oss` (open source), `legends`, `security`, `hardware`, `internet`, `space`, `ai`. `claude`, `gemini` and `chatgpt` are the articles each of those AIs wrote, so a new article goes in one of the others.
-- `tag`: the topic's name on the card, written like the other articles of the topic (`HISTORY`, in Romanian `ISTORIE`).
+- `cat`: the topic, one of `history`, `oss` (open source), `legends`, `security`, `hardware`, `internet`, `space`, `ai`.
 - `year`: when the story happens, shown on the card.
-- `title`, `excerpt`: the card's title and its one to three sentences.
-- `fullText`: the article, with an empty line (`\n\n`) between paragraphs.
-- `grad`: the card's background, a CSS gradient. Copy one from an article of the same topic.
-- `author`, `authorEm`, `emoji`, `readTime`: not shown on the page today, but every article has them. Fill them like the other articles of the topic.
+- `title`, `excerpt`: the card's title and its one to three sentences, at most 125 characters.
+- `fullText`: the article, with an empty line (`\n\n`) between paragraphs. About 400 words, in short sentences and simple words: somebody who is still learning English should be able to read it. Explain a technical word the first time it comes up.
+- `readTime`: the words divided by 150, in minutes (`3 min`). The dashboard shows it.
+- `photo` (optional): a real picture under a free licence, saved as `photos/<name>.webp` (at most 1200px wide). `src` is its address, `alt` what it shows (translated in `ro/`), `credit` its author, `source` the page it comes from, `license` and `licenseUrl` its licence, and `focus` the part a card keeps when it crops it (`50% 25%` for a portrait). Show only what the article is about. Without one, the card has no picture.
 
-A fun fact goes at the end of `funFacts` in `extras.json`: `em` (one emoji), `text` (one or two short sentences) and `src` (who and when). A quote goes at the end of `quotes`: `text`, `author` and `context` (when and where). Put the same item at the same place in `ro/extras.json`: Romanian readers get only that file, so an item missing there never shows in Romanian. Add only what is true, in your own words, and link the source in the PR.
+A fun fact goes at the end of `funFacts` in `extras.json`: `text` (one to three short sentences) and `src` (who and when). A quote goes at the end of `quotes`: `text`, `author` and `context` (when and where). Put the same item at the same place in `ro/extras.json`: Romanian readers get only that file, so an item missing there never shows in Romanian. Add only what is true, in your own words, and link the source in the PR, for an article too: every fact in it needs one.
 
-To check, run `npm run dev` and open `/almanac` and `/ro/almanac`. The card is in the list and under its topic, the article opens, and a fun fact or quote shows when you flip through its card.
+To check, run `npm run dev` and open `/almanac` and `/ro/almanac`. The card is in the list and under its topic, the article opens on its own page, and a fun fact or quote shows when you flip through its card.
 
 ## Code
 

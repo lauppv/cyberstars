@@ -1,16 +1,14 @@
-import { useState, useEffect } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { useState, useEffect, useLayoutEffect } from 'react';
+import type { ReactNode } from 'react';
+import { Link, useLocation, useNavigationType, useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Topbar } from '../components/layout/Topbar';
-import { LoadingSpinner } from '../components/ui/LoadingSpinner';
-import { StoryModal } from './StoryModal';
+import { PageContainer, PageLoading } from '../components/layout/PageContainer';
 import { AlmanacTopicFilter } from './AlmanacTopicFilter';
-import {
-  fetchAlmanacIndex,
-  fetchAlmanacExtras,
-  fetchAlmanacArticle,
-} from '../services/almanacService';
-import type { AlmanacArticle, AlmanacCard, AlmanacExtras } from '@cyberstars/shared/almanac';
+import { StoryMeta } from './StoryMeta';
+import { fetchAlmanacIndex, fetchAlmanacExtras } from '../services/almanacService';
+import type { AlmanacCard, AlmanacExtras } from '@cyberstars/shared/almanac';
 import { dateKey } from '@cyberstars/shared/constants';
 import './AlmanacPage.css';
 
@@ -35,9 +33,6 @@ const TOPICS = [
   'internet',
   'space',
   'ai',
-  'claude',
-  'gemini',
-  'chatgpt',
 ] as const;
 
 function Pagination({
@@ -96,20 +91,52 @@ function Pagination({
   );
 }
 
+// Each card goes to the shorter column so far, one with a picture standing
+// about twice as tall as one without
+function inColumns(cards: AlmanacCard[]) {
+  const columns = [0, 1].map(() => ({ height: 0, cards: [] as [AlmanacCard, number][] }));
+  cards.forEach((card, i) => {
+    const column = columns[columns[1].height < columns[0].height ? 1 : 0];
+    column.cards.push([card, i]);
+    column.height += card.photo ? 2 : 1;
+  });
+  return columns;
+}
+
+function StoryPhoto({ card, eager = false }: { card: AlmanacCard; eager?: boolean }) {
+  if (!card.photo) return null;
+  return (
+    <img
+      className="story-photo"
+      src={card.photo.src}
+      alt=""
+      loading={eager ? 'eager' : 'lazy'}
+      style={{ objectPosition: card.photo.focus }}
+    />
+  );
+}
+
+// How far down the list was when the reader left it, and which topic and page
+// it showed
+let leftAt: { list: string; y: number } | null = null;
+
 export function AlmanacPage() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language === 'ro' ? 'ro' : 'en';
-  // An open article is its own address, /almanac/<slug>, so it can be shared
-  // and indexed, and the back button closes it
-  const { slug } = useParams<{ slug?: string }>();
-  const navigate = useNavigate();
-  const [filter, setFilter] = useState('all');
+  // The topic and the page are in the address, so the way back from an article
+  // leads to the same place in the list
+  const [params, setParams] = useSearchParams();
+  const { search, state } = useLocation();
+  // Only a way back (the browser's, or an article's own links) returns to the
+  // card; the Almanac opened anew starts at its top
+  const goesBack = useNavigationType() === 'POP' || !!(state as { back?: boolean } | null)?.back;
+  const [returnTo] = useState(() => (goesBack && leftAt?.list === search ? leftAt.y : null));
+  const asked = params.get('topic') ?? 'all';
+  const filter = (TOPICS as readonly string[]).includes(asked) ? asked : 'all';
   // A pick moves the filter between the read of the day and the list's head
   const [topicPicked, setTopicPicked] = useState(false);
-  const [page, setPage] = useState(1);
   const [factIdx, setFactIdx] = useState(0);
   const [quoteIdx, setQuoteIdx] = useState(0);
-  const [loadedStory, setLoadedStory] = useState<AlmanacArticle | null>(null);
   const [cards, setCards] = useState<AlmanacCard[] | null>(null);
   const [extras, setExtras] = useState<AlmanacExtras | null>(null);
 
@@ -119,49 +146,48 @@ export function AlmanacPage() {
       .catch(() => setCards([]));
     fetchAlmanacExtras(lang)
       .then(setExtras)
-      .catch(() => setExtras({ funFacts: [], quotes: [], timeline: [] }));
+      .catch(() => setExtras({ funFacts: [], quotes: [] }));
   }, [lang]);
 
+  useLayoutEffect(
+    () => () => {
+      leftAt = { list: search, y: window.scrollY };
+    },
+    [search],
+  );
+
+  // The page is tall enough to scroll only once the cards are on it
+  const ready = !!cards && !!extras;
+  useLayoutEffect(() => {
+    if (ready && returnTo !== null) window.scrollTo(0, returnTo);
+  }, [ready, returnTo]);
+
+  const show = (topic: string, p: number) => {
+    const next = new URLSearchParams();
+    if (topic !== 'all') next.set('topic', topic);
+    if (p > 1) next.set('page', String(p));
+    setParams(next);
+  };
+
   const handlePage = (p: number) => {
-    setPage(p);
+    show(filter, p);
     document
       .querySelector('.almanac-articles')
       ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  useEffect(() => {
-    if (!slug) return;
-    let current = true;
-    fetchAlmanacArticle(slug, lang)
-      .then((story) => current && setLoadedStory(story))
-      .catch(() => current && setLoadedStory(null));
-    return () => {
-      current = false;
-    };
-  }, [slug, lang]);
-  // Only the article the address names: one loaded for an earlier address stays shut
-  const openStory = slug && loadedStory?.slug === slug ? loadedStory : null;
-
-  const openArticle = (articleSlug: string) => navigate(`/almanac/${articleSlug}`);
-
-  if (!cards || !extras) {
-    return (
-      <>
-        <Topbar />
-        <main className="almanac-page">
-          <div className="flex items-center justify-center py-20">
-            <LoadingSpinner />
-          </div>
-        </main>
-      </>
-    );
-  }
+  if (!cards || !extras) return <PageLoading />;
 
   const PER_PAGE = 10;
-  const featured = filter === 'all' && cards.length ? cards[dailyIndex(cards.length)] : null;
-  const listCards = featured ? cards.filter((c) => c.slug !== featured.slug) : cards;
-  const filtered = filter === 'all' ? listCards : cards.filter((a) => a.cat === filter);
+  // The read of the day has the large picture, so it is picked among those with one
+  const pictured = cards.filter((c) => c.photo);
+  const picks = pictured.length ? pictured : cards;
+  const featured = filter === 'all' && picks.length ? picks[dailyIndex(picks.length)] : null;
+  const filtered = featured
+    ? cards.filter((c) => c.slug !== featured.slug)
+    : cards.filter((c) => filter === 'all' || c.cat === filter);
   const totalPages = Math.ceil(filtered.length / PER_PAGE);
+  const page = Math.min(Math.max(1, Math.floor(Number(params.get('page'))) || 1), totalPages || 1);
   const paginated = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
   const fact = extras.funFacts[factIdx];
   const quote = extras.quotes[quoteIdx];
@@ -177,31 +203,50 @@ export function AlmanacPage() {
       topics={TOPICS}
       value={filter}
       onChange={(topic) => {
-        setFilter(topic);
-        setPage(1);
+        show(topic, 1);
         setTopicPicked(true);
       }}
       focusOnMount={topicPicked}
     />
   );
 
+  const card = (a: AlmanacCard, i: number) => (
+    // In a narrow room the two columns become one, back in the list's own order
+    <article className="almanac-article panel card-glow" key={a.slug} style={{ order: i }}>
+      <StoryPhoto card={a} />
+      <div className="article-body">
+        <StoryMeta card={a} />
+        <h3 className="article-title">
+          <Link className="story-link" to={`/almanac/${a.slug}`} state={{ list: search }}>
+            {a.title}
+          </Link>
+        </h3>
+        <p className="article-excerpt">{a.excerpt}</p>
+      </div>
+    </article>
+  );
+
   return (
     <>
       <Topbar />
-      <main className="almanac-page">
+      <PageContainer>
         {featured && (
           <div className="almanac-hero-wrap">
-            <article className="almanac-hero" onClick={() => openArticle(featured.slug)}>
+            <article className="almanac-hero panel card-glow">
+              <StoryPhoto card={featured} eager />
               <div className="hero-content">
-                <div className="hero-cat">
-                  {t('almanac.featured')}
-                  {featured.catLabel && <span> · {featured.catLabel}</span>}
-                </div>
-                <h2 className="hero-title">{featured.title}</h2>
+                <div className="hero-cat">{t('almanac.featured')}</div>
+                <h2 className="hero-title">
+                  <Link
+                    className="story-link"
+                    to={`/almanac/${featured.slug}`}
+                    state={{ list: search }}
+                  >
+                    {featured.title}
+                  </Link>
+                </h2>
                 <p className="hero-excerpt">{featured.excerpt}</p>
-                <div className="hero-meta">
-                  <span>{featured.date}</span>
-                </div>
+                <StoryMeta card={featured} />
               </div>
             </article>
             {/* Beside the read of the day, outside the card that opens it */}
@@ -230,19 +275,13 @@ export function AlmanacPage() {
                 )}
               </div>
             </div>
+            {/* Two columns that each run on their own, so a card with a picture
+                leaves no hole beside it */}
             <div className="almanac-articles">
-              {paginated.map((a, i) => (
-                <article className="almanac-article" key={i} onClick={() => openArticle(a.slug)}>
-                  <div className="article-art">
-                    <div className="article-art-grad" style={{ background: a.grad }} />
-                    <span className="article-art-tag">{a.tag}</span>
-                    <span className="article-art-year">{a.year}</span>
-                  </div>
-                  <div className="article-body">
-                    <h3 className="article-title">{a.title}</h3>
-                    <p className="article-excerpt">{a.excerpt}</p>
-                  </div>
-                </article>
+              {inColumns(paginated).map((column, side) => (
+                <div className="article-column" key={side}>
+                  {column.cards.map(([a, i]) => card(a, i))}
+                </div>
               ))}
             </div>
             {totalPages > 1 && (
@@ -251,68 +290,69 @@ export function AlmanacPage() {
           </div>
 
           <aside className="almanac-sidebar">
-            <div className="side-card factcard">
-              <div className="card-head">
-                <h3>{t('almanac.funFact')}</h3>
-                <div className="card-arrows">
-                  <button
-                    className="card-arrow"
-                    onClick={prevFact}
-                    aria-label={t('almanac.prevFact')}
-                  >
-                    ‹
-                  </button>
-                  <button
-                    className="card-arrow"
-                    onClick={nextFact}
-                    aria-label={t('almanac.nextFact')}
-                  >
-                    ›
-                  </button>
-                </div>
-              </div>
-              <div className="fact-text">{fact?.text}</div>
-              <div className="fact-source">{fact?.src}</div>
-              <div className="card-counter">
-                {factIdx + 1} / {extras.funFacts.length}
-              </div>
-            </div>
-
-            <div className="side-card quote-card">
-              <div className="card-head">
-                <h3>{t('almanac.quotes')}</h3>
-                <div className="card-arrows">
-                  <button
-                    className="card-arrow"
-                    onClick={prevQuote}
-                    aria-label={t('almanac.prevQuote')}
-                  >
-                    ‹
-                  </button>
-                  <button
-                    className="card-arrow"
-                    onClick={nextQuote}
-                    aria-label={t('almanac.nextQuote')}
-                  >
-                    ›
-                  </button>
-                </div>
-              </div>
-              <div className="quote-mark">&ldquo;</div>
-              <div className="quote-text">{quote?.text}</div>
-              <div className="quote-author">
-                - <strong>{quote?.author}</strong>
-                {quote?.context && <> &middot; {quote.context}</>}
-              </div>
-              <div className="card-counter">
-                {quoteIdx + 1} / {extras.quotes.length}
-              </div>
-            </div>
+            <SideCard
+              title={t('almanac.funFact')}
+              prev={t('almanac.prevFact')}
+              next={t('almanac.nextFact')}
+              onPrev={prevFact}
+              onNext={nextFact}
+              count={`${factIdx + 1} / ${extras.funFacts.length}`}
+            >
+              <p className="side-text">{fact?.text}</p>
+              <p className="side-source">{fact?.src}</p>
+            </SideCard>
+            <SideCard
+              title={t('almanac.quotes')}
+              prev={t('almanac.prevQuote')}
+              next={t('almanac.nextQuote')}
+              onPrev={prevQuote}
+              onNext={nextQuote}
+              count={`${quoteIdx + 1} / ${extras.quotes.length}`}
+            >
+              <blockquote className="side-text">{quote?.text}</blockquote>
+              <p className="side-source">
+                <strong>{quote?.author}</strong>
+                {quote?.context && <> · {quote.context}</>}
+              </p>
+            </SideCard>
           </aside>
         </div>
-      </main>
-
-      {openStory && <StoryModal story={openStory} onClose={() => navigate('/almanac')} />}
+      </PageContainer>
     </>
+  );
+}
+
+// One fact or quote at a time, with the arrows and the count in its head
+function SideCard({
+  title,
+  prev,
+  next,
+  onPrev,
+  onNext,
+  count,
+  children,
+}: {
+  title: string;
+  prev: string;
+  next: string;
+  onPrev: () => void;
+  onNext: () => void;
+  count: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="side-card panel">
+      <div className="card-head">
+        <h3>{title}</h3>
+        <span className="card-counter">{count}</span>
+        <button className="card-arrow" onClick={onPrev} aria-label={prev}>
+          <ChevronLeft size={15} aria-hidden="true" />
+        </button>
+        <button className="card-arrow" onClick={onNext} aria-label={next}>
+          <ChevronRight size={15} aria-hidden="true" />
+        </button>
+      </div>
+      {children}
+    </section>
   );
 }

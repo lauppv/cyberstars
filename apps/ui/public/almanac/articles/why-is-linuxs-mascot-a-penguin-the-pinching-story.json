@@ -1,14 +1,18 @@
 {
   "slug": "why-is-linuxs-mascot-a-penguin-the-pinching-story",
   "cat": "oss",
-  "tag": "OPEN SOURCE",
   "year": "1996",
-  "emoji": "🐧",
-  "grad": "linear-gradient(135deg,#1a2a4f,#4f6fab)",
-  "title": "Why is Linux's mascot a penguin? (The pinching story)",
-  "excerpt": "In 1996 Linus needed a mascot. He told the community he'd been pecked by a penguin at a zoo in Canberra. The supposed pinch came with mild fever, and a lifelong fondness for the bird.",
-  "fullText": "In 1996, the Linux community decided it needed a mascot. The project was gaining serious momentum, and a recognizable logo would help.\n\nSuggestions poured in: eagles, sharks, foxes, all the usual tech-mascot suspects. Then Linus Torvalds chimed in with an unusual preference: he wanted a penguin.\n\nHis reasoning? During a visit to the National Zoo & Aquarium in Canberra, Australia, he'd been nipped by a little penguin (Eudyptula minor, the world's smallest penguin species). The bite wasn't serious, but Linus joked that it gave him \"penguinitis\": a made-up condition causing an irrational fondness for the birds.\n\nHe described his ideal mascot: a penguin that looked \"happy and satisfied, like it had just eaten a whole herring.\" Not fierce, not corporate. Just content.\n\nLarry Ewing, a developer, created the image using GIMP (the GNU Image Manipulation Program; open source, of course). The result was Tux: a slightly pudgy, friendly-looking penguin sitting with a satisfied expression.\n\nThe name \"Tux\" has multiple claimed origins: some say it stands for \"Torvalds UniX,\" others that it refers to the penguin's tuxedo-like coloring.\n\nTux became one of the most recognized mascots in technology. Unlike corporate logos designed by branding agencies, Tux was born from a personal anecdote, created with free software, and belongs to no one. It's the perfect mascot for Linux: informal, community-driven, and a little bit weird.",
-  "author": "Liam",
-  "authorEm": "🐢",
-  "readTime": "4 min"
+  "title": "Why is there a penguin on Linux?",
+  "excerpt": "A small penguin bit Linus Torvalds at a zoo in Australia. Or so the story goes.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/little-penguin.webp",
+    "alt": "A little penguin in Tasmania, Australia",
+    "credit": "JJ Harrison",
+    "source": "https://commons.wikimedia.org/wiki/File:Eudyptula_minor_Bruny_1.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "focus": "50% 25%"
+  },
+  "fullText": "Many companies choose a strong animal for their logo: a lion, an eagle, a horse. Linux has a fat penguin who sits down and looks happy. His name is Tux.\n\nLinux is an operating system, the main program of a computer. Linus Torvalds started it in 1991. In 1996, the people who worked on it wanted a logo, and they started to send ideas.\n\nLinus told them that he liked penguins. He also told them a story. In 1993 he was in Australia and visited a zoo in Canberra. There, a little penguin bit him. It was a fairy penguin, the smallest type in the world, only about as tall as a ruler from school. Linus joked that he got an illness from it, \"penguinitis\".\n\nIs the story true? Later, in a book, Linus said that he did not really remember how the penguin was chosen. But his wife, Tove, said that the zoo story was probably right. And the zoo in Canberra once had a sign about the \"original Tux\".\n\nLinus had a clear idea about the drawing. He wanted something fun and nice, not something serious. A penguin, a little fat, who sits down after a great meal.\n\nLarry Ewing, from a university in Texas, made the drawing that they chose. He made it on his computer with GIMP, a free program for pictures. So the mascot of a free system was made with a free program. Ewing let everyone use and change the picture. They only have to say who made it and with which program.\n\nA man called James Hughes found the name. He took letters from \"Torvalds\" and \"UniX\". But \"tux\" is also short for \"tuxedo\", the black and white suit that men wear at big parties. And a penguin looks exactly like a man in a tuxedo.\n\nThere was even another animal for a short time. In 2009, a conference in Australia used Tuz, a Tasmanian devil with a fake penguin beak. The Tasmanian devil is a small wild animal from Australia, and it is in danger. They wanted people to know about it and help.\n\nToday you can find Tux in many places: on laptops, on T-shirts, in games. He does not look strong or dangerous. But he sits on the fastest computers in the world, and he looks like he has just eaten well."
 }

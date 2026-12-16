@@ -80,16 +80,36 @@ describe('the static pages', () => {
       article: {
         slug: 'ada',
         cat: '',
-        tag: '',
         title: 'Ada',
         excerpt: '',
         fullText: 'One\n\nTwo',
-        author: '',
         readTime: '',
-        emoji: '',
       },
     });
     expect(html).toContain('<article><h1>Ada</h1><p>One</p><p>Two</p></article>');
+  });
+
+  it("draws an article's photo with its author and licence", () => {
+    const html = draw({
+      kind: 'article',
+      article: {
+        slug: 'ada',
+        cat: 'legends',
+        title: 'Ada',
+        excerpt: '',
+        fullText: 'One',
+        readTime: '',
+        photo: {
+          src: '/almanac/photos/ada.webp',
+          alt: 'Ada at her desk',
+          credit: 'Ana Pop',
+          source: 'https://example.org/ada',
+          license: 'Public domain',
+        },
+      },
+    });
+    expect(html).toContain('<img src="/almanac/photos/ada.webp" alt="Ada at her desk"/>');
+    expect(html).toContain('<a href="https://example.org/ada">Ana Pop</a>, Public domain');
   });
 
   it('draws a project with its steps and the projects beside it', () => {

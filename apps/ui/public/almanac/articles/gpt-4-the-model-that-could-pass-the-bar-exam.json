@@ -1,13 +1,17 @@
 {
   "slug": "gpt-4-the-model-that-could-pass-the-bar-exam",
-  "cat": "chatgpt",
-  "tag": "CHATGPT",
+  "cat": "ai",
   "year": "2023",
-  "emoji": "🟢",
-  "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
-  "title": "GPT-4: the model that could pass the bar exam",
-  "excerpt": "When OpenAI said GPT-4 scored in the 90th percentile on the bar exam, the legal profession took notice. AI wasn't just a toy anymore; it was professionally competent.",
-  "fullText": "In March 2023, OpenAI released GPT-4, a model so capable that its benchmark scores read like a top student's transcript. Bar exam: 90th percentile, by OpenAI's own numbers (later studies put it lower). SAT reading and writing: 93rd percentile (89th in math). GRE Verbal: 99th percentile.\n\nThese weren't just numbers. They represented genuine reasoning ability: understanding complex legal scenarios, analyzing evidence, constructing arguments, and applying precedent. The kinds of cognitive tasks that defined professional competence.\n\nFor the legal profession, the implications were seismic. If an AI could pass the bar exam, what did that mean for junior lawyers? For legal research? For access to justice for people who couldn't afford attorneys?\n\nBut GPT-4's impact went far beyond any single profession. It was the first model that felt genuinely useful for complex, multi-step reasoning tasks. Write a business plan. Design a software architecture. Analyze a scientific paper. Plan a project.\n\nThe model also introduced multimodal capabilities: it could understand images, not just text, although image input reached ChatGPT users only in September 2023. Upload a photo of a math problem and it would solve it. Screenshot an error message and it would diagnose the issue.\n\nGPT-4 didn't just improve on GPT-3.5; it qualitatively changed what people believed AI could do. The question shifted from \"Can AI be useful?\" to \"What can't AI do?\"",
-  "author": "AI Desk",
-  "readTime": "5 min"
+  "title": "GPT-4 and the exam for lawyers: how good was it really?",
+  "excerpt": "In 2023, OpenAI said that its AI was better than 90 percent of the people at the exam. Then somebody checked.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/gavel.webp",
+    "alt": "An old judge's hammer, in a court in Minnesota",
+    "credit": "Jonathunder",
+    "source": "https://commons.wikimedia.org/wiki/File:CourtGavel.JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "fullText": "In the United States, if you want to become a lawyer, you have to pass a very difficult exam. People learn for it for months. It is called the bar exam.\n\nOn March 14, 2023, OpenAI showed GPT-4, a new model for ChatGPT. The company said that it had passed a test like this exam, with a result in the top 10 percent. The model before it had been in the bottom 10 percent. The news went around the world.\n\nEric Martínez, a student at the university MIT, wanted to know more. Top 10 percent of whom? He looked at the numbers and found something interesting. The comparison was with people who took the exam in February. Many of them had already failed once and were trying again. That is not a fair group.\n\nHe compared it with everybody who takes the exam. Now GPT-4 was better than 69 percent, not 90. Compared with the people who take it for the first time, it was about in the middle. And in the part where you have to write long texts, like a real lawyer, it was among the weakest.\n\nWas GPT-4 bad? No. To pass such an exam is still very impressive for a program. It could also look at a picture and say what is in it. An app called Be My Eyes used it to help blind people. Duolingo used it to explain mistakes in a foreign language.\n\nBut it also invented things. OpenAI wrote this itself: the model is \"not fully reliable\", and you should be very careful when something is important.\n\nThere is also another question. An exam shows that you know the rules. A lawyer does more than that. She listens to a person who is afraid. She asks what really happened. And if she makes a mistake, she has to answer for it.\n\nRemember Martínez's question, because it is useful everywhere. When somebody says \"better than 90 percent\", ask: 90 percent of whom? When an advertisement says \"two times faster\", ask: faster than what? A number without a comparison says very little. And checking a big claim does not mean that you are against it. It only means that you want to know."
 }

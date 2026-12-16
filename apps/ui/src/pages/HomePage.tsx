@@ -23,7 +23,7 @@ import {
   xpForLesson,
   dailyBonusXp,
 } from '@cyberstars/shared/constants';
-import { StoryModal } from './StoryModal';
+import { StoryMeta } from './StoryMeta';
 import { UpdatesCard } from '../components/updates/UpdatesCard';
 import { DashboardNotices } from '../components/notifications/DashboardNotices';
 import { LandingPage } from './LandingPage';
@@ -40,18 +40,6 @@ const HEATMAP_MONTHS = 12;
 // A row's grid by the cards it holds, so a card that isn't there (no lesson
 // to continue, the daily picks not loaded) leaves no empty column
 const ROW_COLS = ['', '', '@3xl:grid-cols-2', '@3xl:grid-cols-3'];
-
-// By an article's category, the same in both languages; its tag is translated
-const CAT_COLORS: Record<string, string> = {
-  oss: '#00D68F',
-  legends: '#a855f7',
-  hardware: '#FFAA00',
-  history: '#3b82f6',
-  internet: '#06b6d4',
-  security: '#ef4444',
-  ai: '#8b5cf6',
-  space: '#6366f1',
-};
 
 function seededPick<T>(items: T[], count: number, seed: number): T[] {
   const indices = items.map((_, i) => i);
@@ -77,7 +65,6 @@ export function HomePage() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language === 'ro' ? 'ro' : 'en';
   const { isLoggedIn, isLoading, user } = useAuth();
-  const [almanacStory, setAlmanacStory] = useState<AlmanacArticle | null>(null);
   const [almanacHighlights, setAlmanacHighlights] = useState<AlmanacArticle[] | null>(null);
   const [daily, setDaily] = useState<DailyResponse | null>(null);
   const [activityCounts, setActivityCounts] = useState<Record<string, DayCounts>>({});
@@ -299,16 +286,14 @@ export function HomePage() {
                         />
                       );
                     }
-                    const color = CAT_COLORS[a.cat] ?? 'var(--accent)';
                     return (
-                      <button
-                        key={i}
-                        onClick={() => setAlmanacStory(a)}
-                        className="text-left p-5 panel rounded-[var(--radius-lg)] card-glow flex flex-col"
+                      <Link
+                        key={a.slug}
+                        to={`/almanac/${a.slug}`}
+                        className="no-underline text-[var(--text)] p-5 panel rounded-[var(--radius-lg)] card-glow flex flex-col"
                       >
-                        <div className="flex items-center gap-1.5 text-[9px] font-semibold tracking-[0.8px] mb-2">
-                          <div className="w-1.5 h-1.5 rounded-full" style={{ background: color }} />
-                          <span style={{ color }}>{a.tag}</span>
+                        <div className="mb-1.5">
+                          <StoryMeta card={a} />
                         </div>
                         <div className="text-sm font-bold tracking-[-0.2px] leading-tight mb-1.5 line-clamp-2">
                           {a.title}
@@ -325,7 +310,7 @@ export function HomePage() {
                             <ArrowRight size={11} aria-hidden="true" />
                           </span>
                         </div>
-                      </button>
+                      </Link>
                     );
                   })}
                 </div>
@@ -334,9 +319,7 @@ export function HomePage() {
           </div>
         </PageContainer>
 
-        {almanacStory && <StoryModal story={almanacStory} onClose={() => setAlmanacStory(null)} />}
-        {/* The admins' announcements and polls, once a story read here is closed */}
-        <DashboardNotices held={!!almanacStory} />
+        <DashboardNotices />
       </div>
     );
   }

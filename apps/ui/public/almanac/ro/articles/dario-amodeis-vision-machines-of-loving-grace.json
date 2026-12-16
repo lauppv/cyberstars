@@ -1,13 +1,18 @@
 {
   "slug": "dario-amodeis-vision-machines-of-loving-grace",
-  "cat": "claude",
-  "tag": "CLAUDE",
+  "cat": "ai",
   "year": "2024",
-  "emoji": "🟣",
-  "grad": "linear-gradient(135deg,#2d1a4f,#6C5CE7)",
-  "title": "Viziunea lui Dario Amodei: „mașini ale grației iubitoare”",
-  "excerpt": "Într-un eseu de referință, CEO-ul Anthropic a schițat cum AI-ul puternic ar putea vindeca boli, trata bolile mintale și scoate oamenii din sărăcie, dacă este construit responsabil.",
-  "fullText": "În octombrie 2024, Dario Amodei a publicat „Machines of Loving Grace”, un eseu detaliat care îi schița viziunea optimistă asupra impactului AI-ului asupra lumii.\n\nTitlul, împrumutat dintr-un poem de Richard Brautigan, dădea tonul: nu era nici science-fiction distopic, nici tehno-utopism naiv. Era un argument atent, bazat pe dovezi, despre cum AI-ul ar putea rezolva cele mai mari probleme ale umanității.\n\nÎn biologie: AI-ul ar putea comprima 50-100 de ani de progres medical în 5-10 ani, ar putea proiecta proteine care nu există în natură și ne-ar putea ajuta să înțelegem bolile la un nivel molecular pe care în prezent nu îl putem atinge.\n\nÎn creier: AI-ul ne-ar putea ajuta să înțelegem și să tratăm boli mintale precum depresia și schizofrenia.\n\nÎn inegalitate: AI-ul ar putea oferi educație și servicii medicale de clasă mondială tuturor, nu doar celor înstăriți. Ar putea ajuta guvernele să conceapă politici mai bune și să facă cunoștințele experte accesibile universal. Eseul vorbește și despre pace și guvernare, și despre cum și-ar putea găsi oamenii munca și sensul într-o astfel de lume.\n\nForța eseului venea din sinceritatea sa cu privire la condițiile prealabile. Aceste beneficii s-ar materializa doar dacă AI-ul ar fi construit în siguranță, implementat responsabil și guvernat bine. Amodei a scris că riscurile sunt singurul lucru care stă între noi și acest viitor bun, de aceea Anthropic se ocupă atât de mult de ele.\n\nA fost o articulare convingătoare a motivului pentru care dezvoltarea AI-ului cu siguranța pe primul loc nu era doar etică, ci strategic necesară pentru ca viitorul pozitiv să se întâmple.",
-  "author": "Redacția AI",
-  "readTime": "6 min"
+  "title": "Machines of Loving Grace: dacă AI-ul merge bine?",
+  "excerpt": "Șeful unei firme de AI vorbește des despre pericole. În 2024 a scris despre lucrurile bune.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/dario-amodei.webp",
+    "alt": "Dario Amodei la o conferință din 2023",
+    "credit": "TechCrunch",
+    "source": "https://commons.wikimedia.org/wiki/File:Dario_Amodei_at_TechCrunch_Disrupt_2023_01.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "focus": "50% 25%"
+  },
+  "fullText": "În 1967, poetul american Richard Brautigan a scris o poezie scurtă. În ea, oamenii, animalele și computerele trăiesc împreună în pace, iar mașinile au grijă de noi. Unora li se pare frumoasă. Alții cred că râdea de ideea asta. Nimeni nu e complet sigur.\n\nÎn octombrie 2024, Dario Amodei a luat din poezie titlul eseului său: „Machines of Loving Grace”, adică „Mașini pline de grijă și iubire”. Amodei conduce firma de AI Anthropic. Înainte de AI a lucrat în biologie și a studiat creierul. Vorbește des despre pericolele AI-ului. De data asta a pus altă întrebare. Dacă totul merge bine, ce putem câștiga?\n\nÎntâi explică ce vrea să spună. Imaginează-ți un AI mai deștept decât un câștigător de Nobel în cele mai multe domenii. Acum imaginează-ți milioane de copii ale lui, care lucrează în același timp. El îi spune „o țară de genii într-un datacenter”, o clădire plină de computere.\n\nApoi scrie despre cinci lucruri. Primul e sănătatea. Crede că biologia ar putea face în 5-10 ani progresul pe care oamenii l-ar face în 50-100. Asta ar putea însemna medicamente pentru aproape toate infecțiile și pentru cele mai multe feluri de cancer. Al doilea e mintea: ajutor mai bun pentru depresie și alte probleme. Al treilea e sărăcia. Vor primi și țările sărace aceste lucruri? Spune că nu e sigur și că oamenii trebuie să muncească pentru asta. Al patrulea e pacea și democrația. Al cincilea e munca și sensul. Ce vom face toată ziua, dacă mașinile fac cea mai mare parte din muncă? Aici recunoaște că nu are un răspuns clar.\n\nSpune și de ce lucrurile nu pot merge oricât de repede vrem. Celulele cresc în ritmul lor. Testele cu pacienți durează ani. Unii oameni nu au încredere în medicamente noi. Un geniu nu poate schimba toate astea cu un gând.\n\nAr trebui să-l credem? E bine să ne amintim că el vinde AI, deci un viitor frumos e bun și pentru firma lui. Chiar el spune că multe dintre presupuneri vor fi probabil greșite. Iar pericolele rămân. Scrie că ele sunt singurul lucru dintre noi și un viitor bun.\n\nDar e ceva util în felul ăsta de text. E ușor să spui de ce ți-e frică. E mai greu, și tot important, să spui la ce speri."
 }

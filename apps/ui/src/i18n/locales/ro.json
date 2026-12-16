@@ -1086,11 +1086,11 @@
       "hardware": "Hardware",
       "internet": "Internet",
       "space": "Spațiu",
-      "ai": "AI și viitor",
-      "claude": "Claude",
-      "gemini": "Gemini",
-      "chatgpt": "ChatGPT"
+      "ai": "AI"
     },
+    "back": "Înapoi la Almanah",
+    "photo": "Foto",
+    "notFound": "Articolul acesta nu este în Almanah.",
     "filter": "Filtrează după subiect",
     "filterOn": "Filtrează după subiect: {{topic}}",
     "featured": "Lectura zilei",

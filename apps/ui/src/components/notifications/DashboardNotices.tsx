@@ -16,9 +16,9 @@ const primary = 'btn btn-primary';
 // dashboard one at a time, oldest first: on arrival there, and at once when one
 // comes in while the student is on it. Each one on screen is read. Closing the
 // window marks the whole set shown, so it never opens with them again and the
-// ones skipped wait unread in the bell. `held` keeps it shut while another
-// window is open on the dashboard, and so does one opened from the bell.
-export function DashboardNotices({ held = false }: { held?: boolean }) {
+// ones skipped wait unread in the bell. One opened from the bell
+// keeps it shut.
+export function DashboardNotices() {
   const { t } = useTranslation();
   const { enabled, noteRead, bellWindow } = useNotifications();
   const [notices, setNotices] = useState<NotificationDTO[]>([]);
@@ -61,7 +61,7 @@ export function DashboardNotices({ held = false }: { held?: boolean }) {
   );
   useUserSocketFrames(onFrame);
 
-  const open = notices.length > 0 && !held && !bellWindow;
+  const open = notices.length > 0 && !bellWindow;
   const current = open ? notices[at] : undefined;
 
   useEffect(() => {

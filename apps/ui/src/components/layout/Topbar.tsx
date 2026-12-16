@@ -7,7 +7,7 @@ import { useSidebar } from './AppShell';
 import { isFeatureOff, type FeatureKey } from '@cyberstars/shared/features';
 
 interface TopbarProps {
-  breadcrumb?: { course?: string; lesson?: string; courseHref?: string };
+  breadcrumb?: { course?: string; lesson?: string; courseHref?: string; courseState?: unknown };
   showSidebarToggle?: boolean;
   sidebarOpen?: boolean;
   onSidebarToggle?: () => void;
@@ -88,6 +88,7 @@ export function Topbar({
             {breadcrumb.course && (
               <Link
                 to={breadcrumb.courseHref ?? '/courses'}
+                state={breadcrumb.courseState}
                 className="hidden sm:inline text-[var(--text2)] hover:text-[var(--text)] no-underline transition whitespace-nowrap"
               >
                 {breadcrumb.course}

@@ -1,14 +1,18 @@
 {
   "slug": "the-robin-hood-hacker-stole-millions-and-gave-them-to-the-poor",
   "cat": "security",
-  "tag": "SECURITY",
-  "year": "2008",
-  "emoji": "🏦",
-  "grad": "linear-gradient(135deg,#2a1a2a,#5a2f5a)",
-  "title": "The Robin Hood hacker: stole millions and gave them to the poor",
-  "excerpt": "Vahagn Vardanyan from Armenia broke into banking systems, stole millions of dollars, and distributed the money to poor people in his village. When he was caught, locals protested demanding his release.",
-  "fullText": "In the 2000s, a young programmer from Armenia named Vahagn Vardanyan began exploiting vulnerabilities in international banking systems. Using hacking techniques, he managed to access accounts and transfer large sums of money: an estimated several million dollars from Western banks.\n\nBut Vardanyan didn't buy luxury cars or mansions. He did something unexpected: he distributed the money to poor people in his community. He paid medical bills, bought food, helped families repair their homes. For the locals, he was a hero, a digital Robin Hood.\n\nHis story attracted international attention. American and European authorities collaborated with Armenian ones to identify and arrest him. When he was caught, hundreds of people from his community took to the streets demanding his release. To them, the man who had stolen from foreign banks was the only person who had offered them real help.\n\nThe trial was heavily covered by media. Defense lawyers argued that Vardanyan had acted out of humanitarian motives, not greed. Prosecutors emphasized that regardless of where the money went, unauthorized access to computer systems and theft remain crimes.\n\nVardanyan was sentenced to years in prison. His case generated a broad debate about the ethics of hacking, global economic inequality, and the limits of law in the digital age.\n\nThe story raises uncomfortable questions: if a banking system is vulnerable, who is more culpable: the one who exploits the vulnerability or the one who left it open? If stolen money reaches people in need, does that change the nature of the crime?\n\nThe legal answer is clear: theft is theft, regardless of intent. But the moral answer is more complicated, and that's why Vardanyan's story continues to fascinate: a modern Robin Hood in a digital world.",
-  "author": "Editorial",
-  "authorEm": "✨",
-  "readTime": "7 min"
+  "year": "2013",
+  "title": "The \"Robin Hood\" hacker: a story that everybody shared",
+  "excerpt": "The internet said that he stole millions and gave them to the poor. It also said that he would be killed. What was true?",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/robin-hood-statue.webp",
+    "alt": "The statue of Robin Hood in Nottingham, England",
+    "credit": "Olaf1541",
+    "source": "https://commons.wikimedia.org/wiki/File:Robin_Hood_Memorial.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "focus": "50% 20%"
+  },
+  "fullText": "Robin Hood is a hero from old English stories. He takes money from the rich and gives it to the poor. In 2013, many people on the internet thought that they had found a new one. His name was Hamza Bendelladj, and he was a young man from Algeria.\n\nOn January 7, 2013, he was at the airport in Bangkok, in Thailand, on his way to Egypt with his family. The police arrested him, because the American FBI was looking for him. When journalists took photos, he was smiling, even with handcuffs on. The newspapers called him \"the smiling hacker\".\n\nWhat did he do? He helped to sell SpyEye, a program that steals from bank accounts. It got into your computer without your knowledge. When you wrote your password for the bank, it read every letter. Then the thief could take the money. It could even show you a false number on the screen, so you thought that your money was still there. He once sold a copy for 8,500 dollars. The buyer was a police agent.\n\nHe was sent to the United States. In 2015 he said in court that he was guilty. In 2016 he got 15 years in prison. A Russian programmer, Aleksandr Panin, who made SpyEye, got nine and a half years. The American government said that the program caused damage of almost one billion dollars.\n\nWhile he was waiting for the court, a story traveled around the world. It said that he had attacked 217 banks and sent 280 million dollars to Palestine. And now he would be killed for this. Thousands of people shared it.\n\nThe last part was false. The American ambassador in Algeria wrote that people are not killed for computer crimes. And the money? The papers from the court don't say anything about gifts to poor people. Nobody has shown any proof. Maybe he gave something, maybe not. We don't know.\n\nAnd who lost money? Not only rich banks. The program was also in the computers of normal people, at home.\n\nLater he left prison and went back to Algeria. Some people there still see him as a hero.\n\nWhy did so many believe the story? Because it is beautiful. We like it when a thief has a good heart. So when a story is so nice that you want to share it at once, stop for one minute. Ask: who says this, and how do they know?"
 }

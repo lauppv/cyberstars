@@ -1,14 +1,16 @@
 {
   "slug": "mecipt-1-the-computer-a-romanian-university-built-itself",
   "cat": "history",
-  "tag": "HISTORY",
   "year": "1961",
-  "emoji": "🇷🇴",
-  "grad": "linear-gradient(135deg,#1a3a2a,#2a7a4a)",
-  "title": "MECIPT-1: the computer a Romanian university built itself",
-  "excerpt": "In 1961, a small team at the Polytechnic Institute of Timișoara turned on a computer they had designed and built themselves. It was the first computer built at a Romanian university.",
-  "fullText": "In the 1950s, computers were rare and very expensive. Only a few countries in the world were building them.\n\nAt the Polytechnic Institute of Timișoara, a small team decided to build one themselves. Iosif Kaufmann and Wilhelm Löwenfeld started the design in 1956. In 1961, a young engineer, Vasile Baltac, joined them. They worked for years, with few parts and very little money.\n\nOn March 25, 1961, their machine started working: MECIPT-1, the Electronic Computing Machine of the Polytechnic Institute of Timișoara. It was the first computer built at a Romanian university. The first computer in Romania had come a few years earlier: CIFA-1, built in 1957 in Bucharest by Victor Toma's team at the Institute of Atomic Physics.\n\nMECIPT-1 was built with vacuum tubes, which looked like small light bulbs. Its memory was a magnetic drum, a metal cylinder that turned fast and kept data as tiny magnetic spots. It could hold 1,024 numbers. The phone in your pocket holds millions of times more.\n\nIn May 1962, MECIPT-1 also translated a sentence from English into Romanian. A programmer, Erika Domokos, wrote the program, with a dictionary of only 60 to 70 words. It was a very early try at machine translation, the same idea that translation apps use today.\n\nThe students who learned on MECIPT-1 built the next versions and taught the next students. Today, Timișoara is still one of the big cities for computer science in Romania.",
-  "author": "Ms. Clara",
-  "authorEm": "🦄",
-  "readTime": "4 min"
+  "title": "MECIPT-1: the computer that a university in Timișoara built by itself",
+  "excerpt": "It was as slow as 50 steps a second, and the room could get hotter than 40 degrees. It helped to build a dam.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/mecipt-1.webp",
+    "alt": "MECIPT-1 in Timișoara, 1961",
+    "credit": "unknown author",
+    "source": "https://commons.wikimedia.org/wiki/File:MECIPT-1.jpg",
+    "license": "Public domain"
+  },
+  "fullText": "In the 1950s, you could not go to a shop in Romania and buy a computer. If you wanted one, you had to build it. And this is what a few people in Timișoara did.\n\nIosif Kaufmann and Wilhelm Löwenfeld worked at the Polytechnic Institute of Timișoara. In 1955 they started to read everything they could find about computers. There was not much. In 1956 they began to design their own. The name was MECIPT, from the Romanian words for \"Electronic Computing Machine of the Polytechnic Institute of Timișoara\".\n\nThey built it in an old high school building, where the faculty was at that time. They had to find the parts everywhere. Löwenfeld went to Moscow and Leningrad and came back with documents and parts. The memory came from Hungary. It was a metal drum that turned 50 times every second, and it was not new. A professor there gave it to them for free.\n\nIn 1961 the machine started to work. It was the second electronic computer in Romania, after CIFA-1, made near Bucharest in 1957. And it was the first one made at a Romanian university.\n\nIt had 2,000 vacuum tubes, electronic parts that look like small light bulbs, and 30 kilometers of wire. It could do about 50 to 70 operations in one second. Its whole memory was about 4 kilobytes. A short email today can be bigger.\n\nYou gave it programs on paper tape with small holes. The paper broke quickly. So the team made a deal with the beer factory in the city. They helped the factory with its machines, and they got stronger tape, with plastic inside. The results came out on a normal typewriter, where small parts pushed the keys.\n\nThe machine used so much electricity that the room got very hot. On warm days it could be more than 40 degrees. So in summer they worked at night.\n\nBut it did real work. It made calculations for the concrete of the Vidraru dam, a dam in Argeș that is 166 meters tall. It also helped to plan the new roof of the big round hall in Bucharest that is now called Romexpo. And students learned on it. One of them, Vasile Baltac, joined the team while he was still a student.\n\nIn 1965 the team had a second one, MECIPT-2, with transistors. MECIPT-1 was used until 1974.\n\nYou can see some of its parts today, at the Banat Museum in Timișoara."
 }

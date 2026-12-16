@@ -1,14 +1,16 @@
 {
   "slug": "mecipt-1-the-computer-a-romanian-university-built-itself",
   "cat": "history",
-  "tag": "ISTORIE",
   "year": "1961",
-  "emoji": "🇷🇴",
-  "grad": "linear-gradient(135deg,#1a3a2a,#2a7a4a)",
-  "title": "MECIPT-1: calculatorul pe care o universitate românească l-a construit singură",
-  "excerpt": "În 1961, o echipă mică de la Institutul Politehnic din Timișoara a pornit un calculator proiectat și construit de ea. A fost primul calculator construit într-o universitate din România.",
-  "fullText": "În anii 1950, calculatoarele erau rare și foarte scumpe. Doar câteva țări din lume le construiau.\n\nLa Institutul Politehnic din Timișoara, o echipă mică a hotărât să construiască unul singură. Iosif Kaufmann și Wilhelm Löwenfeld au început proiectul în 1956. În 1961, li s-a alăturat un inginer tânăr, Vasile Baltac. Au muncit ani la rând, cu puține piese și cu foarte puțini bani.\n\nPe 25 martie 1961, mașina lor a început să lucreze: MECIPT-1, Mașina Electronică de Calcul a Institutului Politehnic Timișoara. A fost primul calculator construit într-o universitate din România. Primul calculator din România apăruse cu câțiva ani înainte: CIFA-1, construit în 1957 la București de echipa lui Victor Toma, la Institutul de Fizică Atomică.\n\nMECIPT-1 era construit cu tuburi electronice, care arătau ca niște becuri mici. Memoria lui era un tambur magnetic, un cilindru de metal care se rotea repede și ținea datele ca mici pete magnetice. Putea ține 1.024 de numere. Telefonul din buzunarul tău ține de milioane de ori mai mult.\n\nÎn mai 1962, MECIPT-1 a tradus și o propoziție din engleză în română. Programul a fost scris de o programatoare, Erika Domokos, cu un dicționar de doar 60-70 de cuvinte. A fost o încercare foarte timpurie de traducere automată, aceeași idee pe care o folosesc azi aplicațiile de traducere.\n\nStudenții care au învățat pe MECIPT-1 au construit versiunile următoare și i-au învățat pe studenții de după ei. Azi, Timișoara este încă unul dintre marile orașe ale informaticii din România.",
-  "author": "Dna Clara",
-  "authorEm": "🦄",
-  "readTime": "4 min"
+  "title": "MECIPT-1: computerul construit de o facultate din Timișoara",
+  "excerpt": "Făcea cam 50 de pași pe secundă, iar în cameră puteau fi peste 40 de grade. A ajutat la construirea unui baraj.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/mecipt-1.webp",
+    "alt": "MECIPT-1 la Timișoara, 1961",
+    "credit": "autor necunoscut",
+    "source": "https://commons.wikimedia.org/wiki/File:MECIPT-1.jpg",
+    "license": "Domeniu public"
+  },
+  "fullText": "În anii '50 nu puteai intra într-un magazin din România să cumperi un computer. Dacă voiai unul, trebuia să-l construiești. Exact asta au făcut câțiva oameni din Timișoara.\n\nIosif Kaufmann și Wilhelm Löwenfeld lucrau la Institutul Politehnic din Timișoara. În 1955 au început să citească tot ce găseau despre computere. Nu era mult. În 1956 au început să-l proiecteze pe al lor. Numele, MECIPT, vine de la Mașina Electronică de Calcul a Institutului Politehnic Timișoara.\n\nL-au construit în clădirea Liceului Piarist, unde era facultatea pe atunci. Piesele trebuiau căutate peste tot. Löwenfeld a mers la Moscova și la Leningrad și s-a întors cu documente și piese. Memoria a venit din Ungaria. Era un tambur de metal care se învârtea de 50 de ori pe secundă și nu era nou. Un profesor de acolo le-a dat-o gratis.\n\nÎn 1961, mașina a pornit. Era al doilea computer electronic din România, după CIFA-1, făcut lângă București în 1957. Și era primul făcut la o universitate din România.\n\nAvea 2.000 de tuburi electronice, piese care seamănă cu niște becuri mici, și 30 de kilometri de fire. Putea face cam 50-70 de operații pe secundă. Toată memoria avea cam 4 kiloocteți. Azi, un email scurt poate fi mai mare.\n\nProgramele i le dădeai pe bandă de hârtie cu găuri mici. Hârtia se strica repede. Așa că echipa s-a înțeles cu fabrica de bere din oraș. Îi ajutau pe cei de acolo cu mașinile lor și primeau o bandă mai rezistentă, cu plastic înăuntru. Rezultatele ieșeau la o mașină de scris obișnuită, la care niște piese mici apăsau tastele.\n\nMașina consuma atât de mult curent, încât camera se încingea. În zilele calde puteau fi peste 40 de grade. De aceea, vara se lucra noaptea.\n\nDar făcea treabă adevărată. A făcut calcule pentru betonul de la barajul Vidraru, un baraj de 166 de metri înălțime, din Argeș. A ajutat și la proiectul noii cupole de la pavilionul mare din București, numit azi Romexpo. Iar studenții au învățat pe ea. Unul dintre ei, Vasile Baltac, a intrat în echipă când era încă student.\n\nÎn 1965, echipa avea deja a doua mașină, MECIPT-2, cu tranzistori. MECIPT-1 a fost folosită până în 1974.\n\nCâteva dintre piesele ei se pot vedea și azi, la Muzeul Banatului din Timișoara."
 }

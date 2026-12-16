@@ -1,8 +1,7 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router';
+import { describe, it, expect, vi, afterEach } from 'vitest';
+import { render, screen, fireEvent, within } from '@testing-library/react';
+import { Link, MemoryRouter, Route, Routes } from 'react-router';
 import i18n from 'i18next';
-import type { AlmanacArticle } from '@cyberstars/shared/almanac';
 
 vi.mock('../context/AuthContext', () => ({
   useAuth: () => ({ user: null, logout: vi.fn() }),
@@ -34,40 +33,37 @@ const { MOCK_INDEX, MOCK_EXTRAS } = vi.hoisted(() => {
   const hero = {
     slug: 'hero-story',
     cat: 'oss',
-    catLabel: 'OPEN SOURCE',
-    tag: 'OPEN SOURCE',
     title: 'Hero Story',
     excerpt: 'Hero excerpt',
-    emoji: '🐧',
-    date: 'May 2026',
     readTime: '8 min',
-    author: 'Team',
-    isHero: true,
+    photo: {
+      src: '/almanac/photos/hero.webp',
+      alt: 'A penguin on a rock',
+      credit: 'Ana Pop',
+      source: 'https://example.org/penguin',
+      license: 'CC BY 4.0',
+      licenseUrl: 'https://example.org/by',
+    },
   };
   const articles = Array.from({ length: 65 }, (_, i) => ({
     slug: `art-${i}`,
     cat: i === 0 ? 'security' : 'history',
-    tag: i === 0 ? 'SECURITY' : 'HISTORY',
     year: `${1990 + i}`,
-    emoji: '📦',
-    grad: 'linear-gradient(135deg,#111,#222)',
     title: `Article ${i}`,
     excerpt: `Excerpt ${i}`,
     readTime: '5 min',
-    author: 'Bot',
   }));
   return {
     MOCK_INDEX: [hero, ...articles],
     MOCK_EXTRAS: {
       funFacts: [
-        { em: '🎲', text: 'Fact one', src: 'Src1' },
-        { em: '🎯', text: 'Fact two', src: 'Src2' },
+        { text: 'Fact one', src: 'Src1' },
+        { text: 'Fact two', src: 'Src2' },
       ],
       quotes: [
         { text: 'Quote one', author: 'Author1' },
         { text: 'Quote two', author: 'Author2', context: 'ctx' },
       ],
-      timeline: [{ emoji: '⏳', year: '1990', title: 'Moment', text: 'Timeline text', tag: 'TAG' }],
     },
   };
 });
@@ -83,53 +79,46 @@ vi.mock('../services/almanacService', () => ({
   ),
 }));
 
-// jsdom has no scrollIntoView; handlePage calls it on page change.
+// jsdom has neither: a page of the list scrolls to its top, an article to its own
 Element.prototype.scrollIntoView = vi.fn();
+window.scrollTo = vi.fn();
 
 import { AlmanacPage } from './AlmanacPage';
-import { StoryModal } from './StoryModal';
+import { AlmanacArticlePage } from './AlmanacArticlePage';
 import {
   fetchAlmanacIndex,
   fetchAlmanacExtras,
   fetchAlmanacArticle,
 } from '../services/almanacService';
 
-function renderWithRouter(ui: React.ReactElement, path = '/almanac') {
+function renderAt(path = '/almanac') {
   return render(
     <MemoryRouter initialEntries={[path]}>
       <Routes>
-        <Route path="/almanac" element={ui} />
-        <Route path="/almanac/:slug" element={ui} />
+        <Route path="/almanac" element={<AlmanacPage />} />
+        <Route path="/almanac/:slug" element={<AlmanacArticlePage />} />
       </Routes>
     </MemoryRouter>,
   );
 }
 
 describe('AlmanacPage', () => {
-  // The featured read is a deterministic per-day pick; pin the date so it lands
-  // on the first card (index 0) and the article list/pagination stay stable.
-  // Only Date is faked so testing-library's async polling keeps real timers.
-  beforeEach(() => {
-    vi.useFakeTimers({ toFake: ['Date'] });
-    vi.setSystemTime(new Date(2026, 3, 14, 12, 0, 0));
-  });
-
   // The language is a global i18n singleton; reset it so the ro test can't leak.
   afterEach(async () => {
-    vi.useRealTimers();
+    vi.unstubAllGlobals();
     await i18n.changeLanguage('en');
   });
 
   it('requests Romanian content when the UI language is ro', async () => {
     await i18n.changeLanguage('ro');
-    renderWithRouter(<AlmanacPage />);
+    renderAt();
     await screen.findByText('Article 0');
     expect(vi.mocked(fetchAlmanacIndex)).toHaveBeenCalledWith('ro');
     expect(vi.mocked(fetchAlmanacExtras)).toHaveBeenCalledWith('ro');
   });
 
   it('opens on the read of the day, with only a filter button for the topics', async () => {
-    renderWithRouter(<AlmanacPage />);
+    renderAt();
     const button = await screen.findByRole('button', { name: 'Filter by topic' });
     expect(button).toHaveAttribute('aria-expanded', 'false');
     expect(screen.getByText('Read of the day')).toBeInTheDocument();
@@ -138,35 +127,26 @@ describe('AlmanacPage', () => {
   });
 
   it('renders the featured read on "all" filter', async () => {
-    renderWithRouter(<AlmanacPage />);
+    renderAt();
     expect(await screen.findByText('Read of the day')).toBeInTheDocument();
   });
 
   it('renders without crashing when the data fails to load', async () => {
     vi.mocked(fetchAlmanacIndex).mockRejectedValueOnce(new Error('boom'));
     vi.mocked(fetchAlmanacExtras).mockRejectedValueOnce(new Error('boom'));
-    renderWithRouter(<AlmanacPage />);
+    renderAt();
     expect(await screen.findByRole('button', { name: 'Filter by topic' })).toBeInTheDocument();
     expect(screen.queryByText('Read of the day')).not.toBeInTheDocument();
   });
 
   it('renders fun facts and quotes sidebar', async () => {
-    renderWithRouter(<AlmanacPage />);
+    renderAt();
     expect(await screen.findByText(/Fun Fact/)).toBeInTheDocument();
     expect(screen.getByText(/Quotes/)).toBeInTheDocument();
   });
 
-  it('leaves the emoji from the data off the page', async () => {
-    renderWithRouter(<AlmanacPage />);
-    await screen.findByText('Read of the day');
-    // featured, card and fun fact emoji all come from the data
-    for (const em of ['🐧', '📦', '🎲']) {
-      expect(screen.queryByText(em)).not.toBeInTheDocument();
-    }
-  });
-
   it('filters by a topic in two clicks, and gets back to All', async () => {
-    renderWithRouter(<AlmanacPage />);
+    renderAt();
     fireEvent.click(await screen.findByRole('button', { name: 'Filter by topic' }));
     const items = screen.getAllByRole('menuitemradio');
     expect(items.map((item) => item.textContent)).toEqual([
@@ -178,10 +158,7 @@ describe('AlmanacPage', () => {
       'Hardware',
       'Internet',
       'Space',
-      'AI & Future',
-      'Claude',
-      'Gemini',
-      'ChatGPT',
+      'AI',
     ]);
     expect(screen.getByRole('menuitemradio', { name: 'All' })).toHaveAttribute(
       'aria-checked',
@@ -207,7 +184,7 @@ describe('AlmanacPage', () => {
   });
 
   it('works the menu with the keyboard', async () => {
-    renderWithRouter(<AlmanacPage />);
+    renderAt();
     const button = await screen.findByRole('button', { name: 'Filter by topic' });
     fireEvent.keyDown(button, { key: 'ArrowDown' });
     const all = screen.getByRole('menuitemradio', { name: 'All' });
@@ -216,18 +193,18 @@ describe('AlmanacPage', () => {
     expect(screen.getByRole('menuitemradio', { name: 'History' })).toHaveFocus();
     fireEvent.keyDown(document.activeElement!, { key: 'ArrowUp' });
     fireEvent.keyDown(document.activeElement!, { key: 'ArrowUp' });
-    expect(screen.getByRole('menuitemradio', { name: 'ChatGPT' })).toHaveFocus();
+    expect(screen.getByRole('menuitemradio', { name: 'AI' })).toHaveFocus();
     fireEvent.keyDown(document.activeElement!, { key: 'Home' });
     expect(all).toHaveFocus();
     fireEvent.keyDown(document.activeElement!, { key: 'End' });
-    expect(screen.getByRole('menuitemradio', { name: 'ChatGPT' })).toHaveFocus();
+    expect(screen.getByRole('menuitemradio', { name: 'AI' })).toHaveFocus();
     fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
     expect(screen.queryByRole('menu')).not.toBeInTheDocument();
     expect(button).toHaveFocus();
   });
 
   it('closes the menu on a click outside it', async () => {
-    renderWithRouter(<AlmanacPage />);
+    renderAt();
     fireEvent.click(await screen.findByRole('button', { name: 'Filter by topic' }));
     expect(screen.getByRole('menu')).toBeInTheDocument();
     fireEvent.mouseDown(screen.getByText('Latest reads'));
@@ -235,7 +212,7 @@ describe('AlmanacPage', () => {
   });
 
   it('paginates articles', async () => {
-    renderWithRouter(<AlmanacPage />);
+    renderAt();
     await screen.findByText('Read of the day');
     expect(screen.getByText('Article 0')).toBeInTheDocument();
     expect(screen.queryByText('Article 10')).not.toBeInTheDocument();
@@ -248,7 +225,7 @@ describe('AlmanacPage', () => {
   });
 
   it('navigates fun facts with arrows', async () => {
-    renderWithRouter(<AlmanacPage />);
+    renderAt();
     const nextBtn = await screen.findByLabelText('Next fun fact');
     const prevBtn = screen.getByLabelText('Previous fun fact');
     const counterBefore = screen.getAllByText(/\/ /)[0].textContent;
@@ -259,102 +236,106 @@ describe('AlmanacPage', () => {
   });
 
   it('navigates quotes with arrows', async () => {
-    renderWithRouter(<AlmanacPage />);
+    renderAt();
     const nextBtn = await screen.findByLabelText('Next quote');
     fireEvent.click(nextBtn);
     fireEvent.click(screen.getByLabelText('Previous quote'));
   });
 
-  it('opens story modal when an article is clicked', async () => {
-    renderWithRouter(<AlmanacPage />);
-    await screen.findByText('Read of the day');
-    const articles = document.querySelectorAll('.almanac-article');
-    expect(articles.length).toBeGreaterThan(0);
-    fireEvent.click(articles[0]);
-    expect(await screen.findByText('✕')).toBeInTheDocument();
+  it('picks the read of the day among the articles with a photo', async () => {
+    renderAt();
+    const hero = (await screen.findByText('Read of the day')).closest('.almanac-hero')!;
+    expect(hero).toHaveTextContent('Hero Story');
+    expect(hero.querySelector('img')).toHaveAttribute('src', '/almanac/photos/hero.webp');
   });
 
-  it('opens story modal when the featured read is clicked', async () => {
-    renderWithRouter(<AlmanacPage />);
-    const featured = await screen.findByText('Read of the day');
-    fireEvent.click(featured.closest('.almanac-hero')!);
-    expect(await screen.findByText('✕')).toBeInTheDocument();
+  it('opens on the topic and the page in the address', async () => {
+    renderAt('/almanac?topic=history&page=2');
+    expect(await screen.findByText('Article 11')).toBeInTheDocument();
+    expect(screen.queryByText('Article 1')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Filter by topic: History' })).toBeInTheDocument();
   });
 
-  it('opens an article from its own address and closes it back to the list', async () => {
-    renderWithRouter(<AlmanacPage />, `/almanac/${MOCK_INDEX[0].slug}`);
-    fireEvent.click(await screen.findByText('✕'));
-    await waitFor(() => expect(screen.queryByText('✕')).toBeNull());
+  it('opens on everything when the address names no such topic or page', async () => {
+    renderAt('/almanac?topic=nothing&page=99');
+    expect(await screen.findByText('Read of the day')).toBeInTheDocument();
+    expect(screen.getByText('Article 64')).toBeInTheDocument();
   });
 
-  it('opens nothing for an article that does not exist', async () => {
-    vi.mocked(fetchAlmanacArticle).mockRejectedValueOnce(new Error('404'));
-    renderWithRouter(<AlmanacPage />, '/almanac/no-such-article');
-    await screen.findByText('Read of the day');
-    expect(screen.queryByText('✕')).toBeNull();
+  it('leads to an article and back to the same place in the list', async () => {
+    renderAt('/almanac?topic=history&page=2');
+    fireEvent.click(await screen.findByRole('link', { name: 'Article 11' }));
+    expect(await screen.findByText('Body A')).toBeInTheDocument();
+    expect(screen.getByText('Body B')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('link', { name: 'Back to the Almanac' }));
+    expect(await screen.findByText('Article 11')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Filter by topic: History' })).toBeInTheDocument();
+  });
+
+  it.each(['Back to the Almanac', 'Almanac'])(
+    'comes back through "%s" to the card the reader left',
+    async (link) => {
+      renderAt('/almanac?topic=history&page=2');
+      const card = await screen.findByRole('link', { name: 'Article 11' });
+      vi.stubGlobal('scrollY', 700);
+      fireEvent.click(card);
+      await screen.findByText('Body A');
+      vi.mocked(window.scrollTo).mockClear();
+      fireEvent.click(
+        within(screen.getByRole(link === 'Almanac' ? 'banner' : 'main')).getByRole('link', {
+          name: link,
+        }),
+      );
+      await screen.findByText('Article 11');
+      expect(window.scrollTo).toHaveBeenCalledExactlyOnceWith(0, 700);
+    },
+  );
+
+  it('starts at the top when the Almanac is opened anew', async () => {
+    const { unmount } = renderAt();
+    await screen.findByText('Article 0');
+    vi.stubGlobal('scrollY', 700);
+    unmount();
+    vi.mocked(window.scrollTo).mockClear();
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Routes>
+          <Route path="/" element={<Link to="/almanac">Open</Link>} />
+          <Route path="/almanac" element={<AlmanacPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('link', { name: 'Open' }));
+    await screen.findByText('Article 0');
+    expect(window.scrollTo).not.toHaveBeenCalled();
   });
 });
 
-describe('StoryModal', () => {
-  const story: AlmanacArticle = {
-    slug: 'test-story',
-    cat: 'test',
-    emoji: '🧪',
-    tag: 'TEST',
-    year: '2024',
-    grad: 'linear-gradient(135deg,#000,#333)',
-    title: 'Test Story',
-    excerpt: 'A test',
-    fullText: 'First paragraph\n\nSecond paragraph',
-    author: 'Tester',
-    readTime: '3 min',
-  };
-
-  it('renders story content', () => {
-    render(<StoryModal story={story} onClose={vi.fn()} />);
-    expect(screen.getByText('Test Story')).toBeInTheDocument();
-    expect(screen.getByText('First paragraph')).toBeInTheDocument();
-    expect(screen.getByText('Second paragraph')).toBeInTheDocument();
-    expect(screen.getByText('TEST')).toBeInTheDocument();
-    expect(screen.getByText('2024')).toBeInTheDocument();
-    expect(screen.queryByText('🧪')).not.toBeInTheDocument();
+describe('AlmanacArticlePage', () => {
+  it('shows the photo with its author and licence', async () => {
+    renderAt('/almanac/hero-story');
+    expect(await screen.findByRole('heading', { name: 'Hero Story' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'A penguin on a rock' })).toHaveAttribute(
+      'src',
+      '/almanac/photos/hero.webp',
+    );
+    expect(screen.getByRole('link', { name: 'Ana Pop' })).toHaveAttribute(
+      'href',
+      'https://example.org/penguin',
+    );
+    expect(screen.getByRole('link', { name: 'CC BY 4.0' })).toHaveAttribute(
+      'href',
+      'https://example.org/by',
+    );
   });
 
-  it('calls onClose when close button is clicked', () => {
-    const onClose = vi.fn();
-    render(<StoryModal story={story} onClose={onClose} />);
-    fireEvent.click(screen.getByText('✕'));
-    expect(onClose).toHaveBeenCalled();
-  });
-
-  it('calls onClose when overlay is clicked', () => {
-    const onClose = vi.fn();
-    render(<StoryModal story={story} onClose={onClose} />);
-    const overlay = document.querySelector('.story-overlay')!;
-    fireEvent.mouseDown(overlay);
-    expect(onClose).toHaveBeenCalled();
-  });
-
-  it('does not call onClose when modal content is clicked', () => {
-    const onClose = vi.fn();
-    render(<StoryModal story={story} onClose={onClose} />);
-    const modal = document.querySelector('.story-modal')!;
-    fireEvent.mouseDown(modal);
-    expect(onClose).not.toHaveBeenCalled();
-  });
-
-  it('calls onClose on Escape key', () => {
-    const onClose = vi.fn();
-    render(<StoryModal story={story} onClose={onClose} />);
-    fireEvent.keyDown(document, { key: 'Escape' });
-    expect(onClose).toHaveBeenCalled();
-  });
-
-  it('ignores other keys', () => {
-    const onClose = vi.fn();
-    render(<StoryModal story={story} onClose={onClose} />);
-    fireEvent.keyDown(document, { key: 'Enter' });
-    fireEvent.keyDown(document, { key: 'a' });
-    expect(onClose).not.toHaveBeenCalled();
+  it('says so when there is no such article', async () => {
+    vi.mocked(fetchAlmanacArticle).mockRejectedValueOnce(new Error('404'));
+    renderAt('/almanac/no-such-article');
+    expect(await screen.findByText('This article is not in the Almanac.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Back to the Almanac' })).toHaveAttribute(
+      'href',
+      '/almanac',
+    );
   });
 });

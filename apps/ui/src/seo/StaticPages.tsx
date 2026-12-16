@@ -301,6 +301,15 @@ function Content({ page }: { page: Page }): ReactNode {
         <article>
           <h1>{view.article.title}</h1>
           {view.article.year && <p>{view.article.year}</p>}
+          {view.article.photo && (
+            <figure>
+              <img src={view.article.photo.src} alt={view.article.photo.alt} />
+              <figcaption>
+                <a href={view.article.photo.source}>{view.article.photo.credit}</a>
+                {`, ${view.article.photo.license}`}
+              </figcaption>
+            </figure>
+          )}
           {view.article.fullText.split('\n\n').map((paragraph, i) => (
             <p key={i}>{paragraph}</p>
           ))}

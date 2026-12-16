@@ -1,14 +1,18 @@
 {
   "slug": "the-dot-com-bubble-when-pizza-delivery-apps-were-worth-billions",
   "cat": "history",
-  "tag": "HISTORY",
   "year": "2000",
-  "emoji": "💸",
-  "grad": "linear-gradient(135deg,#3a1a2a,#7a2f4a)",
-  "title": "The dot-com bubble: when pizza delivery apps were worth billions",
-  "excerpt": "In 1999, any company with '.com' in its name could raise millions. Pets.com spent $300 million in 2 years and collapsed. The NASDAQ lost 78% of its value. Sound familiar?",
-  "fullText": "In the late 1990s, the internet was new, exciting, and nobody really understood how to make money from it. This combination created one of the largest speculative bubbles in financial history.\n\nThe logic went like this: the internet will change everything, so internet companies will be worth everything. Investors poured money into any startup with a website and a dream. Revenue? Profits? Irrelevant. All that mattered was \"eyeballs\" and \"mindshare.\"\n\nThe poster child was Pets.com, an online pet supply store. It had a famous sock puppet mascot, a Super Bowl ad, and a $300 million valuation. It burned through its cash in 268 days after its IPO and shut down. Its assets were liquidated for $5.8 million.\n\nBut Pets.com was just one of thousands. Webvan (online grocery delivery) burned $800 million. Boo.com (fashion retail) spent $188 million in 18 months. Kozmo.com delivered snacks by bike messenger for free, with no delivery fee and no minimum order. They all failed.\n\nThe NASDAQ Composite Index rose from about 1,000 in 1995 to over 5,000 in March 2000. Then it crashed. By October 2002, it had fallen to 1,114, a 78% decline. Trillions of dollars in wealth evaporated. Many investors lost their life savings.\n\nHere's the ironic part: the dot-com visionaries were right about everything except timing. Online grocery delivery? We have Instacart. Pet supplies online? Chewy is worth billions. Same-day delivery? Amazon does it. Fashion e-commerce? It's a trillion-dollar industry. The ideas were sound; they were just 15 years too early.\n\nThe infrastructure wasn't ready. In 1999, most Americans had dial-up internet. Bandwidth was expensive. Payment processing was clunky. Logistics networks weren't built for e-commerce. The companies that survived (Amazon, eBay, Google) were the ones that could bleed money long enough for the infrastructure to catch up.\n\nThe dot-com bubble taught Silicon Valley a lesson it seems to periodically forget: being right about the future doesn't mean you'll survive long enough to see it.",
-  "author": "Mr. Noah",
-  "authorEm": "📈",
-  "readTime": "8 min"
+  "title": "The dot-com bubble: when any website could get millions",
+  "excerpt": "For five years, people paid almost any price for internet companies. Then most of the money was gone.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/nasdaq.webp",
+    "alt": "The Nasdaq screen in New York, in 2015",
+    "credit": "giggel",
+    "source": "https://commons.wikimedia.org/wiki/File:NYC_-_Midtown_Manhattan_%E2%80%93_Times_Square_%E2%80%93_Broadway_by_night_-_panoramio_(2).jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "focus": "50% 45%"
+  },
+  "fullText": "In the late 1990s, more and more people got the internet at home. Everybody talked about it. And many people thought: if I put my money in an internet company today, I will be rich tomorrow.\n\nThe names of these companies often ended in \".com\". In English, you say \"dot com\". So this time is called the dot-com years.\n\nHere is how it worked. A company sells small parts of itself, called shares. If many people want the shares, the price goes up. Between 1995 and March 2000, prices on the Nasdaq became about seven times bigger. The Nasdaq is the market where many technology companies are.\n\nMany of these companies had no profit. Some had almost no customers. But people said that this was not important. \"Get large or get lost\" was the rule. First you grow, then you think about money.\n\nPets.com sold food and toys for animals on the internet. In its first months, it earned 619,000 dollars. In the same time, it paid almost 12 million for advertisements. Its star was a dog made from a sock, and people loved it. But they did not buy enough. In February 2000, one share cost 11 dollars. In November of the same year, the company closed, and a share cost 19 cents.\n\nWebvan brought food from the shop to your home. It ordered warehouses for one billion dollars before it had enough customers. It closed in 2001. Kozmo promised to bring you films and snacks in one hour, and you did not pay for the delivery. It closed in 2001 too.\n\nThe top was on March 10, 2000. After that, the prices went down, and down, and down. By October 2002, the Nasdaq had lost 78 percent. Many companies closed, and many people lost money and jobs. When something grows and grows and then suddenly breaks, people call it a bubble.\n\nNot all the companies died. Amazon lost a big part of its value too, but it continued. So did eBay. Today, Amazon is one of the biggest companies in the world.\n\nIt took 15 years until the Nasdaq was again above 5,000 points, as in March 2000. That happened in 2015.\n\nLook at the ideas again. Food that comes to your home. Films and snacks in one hour. Food for your dog, ordered online. Today all of them are normal. The ideas were not bad. They came too early, and the companies spent much more than they earned."
 }

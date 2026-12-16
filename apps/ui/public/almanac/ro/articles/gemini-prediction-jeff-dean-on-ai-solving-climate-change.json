@@ -1,13 +1,17 @@
 {
   "slug": "gemini-prediction-jeff-dean-on-ai-solving-climate-change",
-  "cat": "gemini",
-  "tag": "GEMINI",
+  "cat": "ai",
   "year": "2025",
-  "emoji": "🔵",
-  "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
-  "title": "AI-ul Google și schimbările climatice: ce s-a făcut cu adevărat",
-  "excerpt": "Google a folosit AI ca să reducă energia de răcire a centrelor de date, să scoată mai mult din fermele eoliene și să prezică vremea. Iată ce e real, fără exagerări.",
-  "fullText": "Jeff Dean este cercetătorul-șef de la Google, iar Google lucrează de ani buni la AI pentru climă. Poți citi în numele lui predicții îndrăznețe, precum „în 5 ani, AI va fi instrumentul principal pentru soluțiile climatice”. Nu am găsit nicio sursă pentru ele, așa că iată ce a făcut Google cu adevărat.\n\nÎn 2016, un sistem DeepMind a redus cu până la 40% energia folosită pentru răcirea centrelor de date Google. Prezicea temperaturile cu aproximativ o oră înainte, așa că răcirea nu lucra mai mult decât era nevoie.\n\nÎn 2019, DeepMind a aplicat învățarea automată la 700 de megawați din fermele eoliene ale Google din SUA. Prezicând energia vântului cu 36 de ore înainte, a făcut ca acea energie să valoreze cu aproximativ 20% mai mult, pentru că putea fi promisă rețelei din timp.\n\nAI-ul Google este folosit și pentru vreme. În 2023, GraphCast, de la Google DeepMind, a făcut prognoze meteo pe 10 zile care au întrecut principalul sistem tradițional la majoritatea măsurătorilor.\n\nNimic din toate acestea nu rezolvă singur schimbările climatice. Dar arată ce fel de ajutor dă AI-ul azi: economii mici, măsurabile, în sisteme care merg în fiecare zi. Promisiunile mai mari, precum AI care proiectează baterii noi, sunt încă cercetare, nu rezultate.",
-  "author": "Redacția AI",
-  "readTime": "5 min"
+  "title": "Ajută AI-ul clima sau o strică și mai tare?",
+  "excerpt": "Google a folosit AI ca să economisească energie și ca să nu mai lase avioanele dungi albe. Dar AI-ul consumă și el mult.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/google-data-center.webp",
+    "alt": "Un centru de date Google din Oregon, 2020",
+    "credit": "Lambtron",
+    "source": "https://commons.wikimedia.org/wiki/File:Google_data_center.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "fullText": "Uneori citești că AI-ul va salva clima. Alteori citești că o va distruge. Să vedem ce s-a întâmplat cu adevărat.\n\nÎntâi, veștile bune. Google are clădiri uriașe pline de computere, iar computerele se încing. Răcirea lor costă mult curent. În 2016, laboratorul DeepMind a lăsat un AI să învețe cum se controlează răcirea. Energia pentru răcire a scăzut cu până la 40 la sută.\n\nApoi vântul. Un parc eolian e greu de planificat, pentru că nimeni nu știe exact când va bate vântul. În 2018, DeepMind a început să-l prezică cu 36 de ore înainte, pentru parcuri eoliene din Statele Unite. Dacă poți promite energia cu o zi înainte, ea valorează mai mult. Valoarea a crescut cu vreo 20 la sută.\n\nA treia poveste e despre avioane. Știi dungile albe pe care le lasă pe cer. Ele țin căldura aproape de Pământ, ca o pătură. Sunt o mare parte din răul pe care îl fac avioanele climei. În 2023, Google și American Airlines au făcut un test. Un AI spunea la ce înălțime vor apărea astfel de dungi. La 70 de zboruri, piloții au mers puțin mai sus sau mai jos. Au fost cu 54 la sută mai puține dungi.\n\nAI-ul ajută și la vreme. Programul GraphCast face o prognoză pe zece zile în mai puțin de un minut. În 2023 a spus cu vreo nouă zile înainte că uraganul Lee va ajunge în Nova Scotia, în Canada. Zilele acelea pot salva vieți.\n\nȘi acum veștile proaste. În 2024, Google a spus că propria poluare crescuse cu 48 la sută în cinci ani. Unul dintre motivele principale era curentul pentru centrele de date, iar AI-ul are nevoie de multe. Deci aceeași firmă economisește energie într-un loc și consumă mult mai multă în altul.\n\nPe internet poți găsi preziceri mari cu numele lui Jeff Dean, ani la rând omul de știință principal al Google. De exemplu, că AI-ul va rezolva problema climei în cinci ani. Am căutat sursa și nu am găsit-o. Așa că nu o repetăm ca pe ceva adevărat.\n\nAI-ul nu poate salva singur clima. Îi poate ajuta pe oamenii care vor deja să facă ceva. Restul sunt decizii, iar pe acelea le luăm noi."
 }

@@ -24,13 +24,11 @@ describe('almanacService', () => {
 
   it('fetches the index and extras', async () => {
     const fetchMock = vi.fn((url: string) =>
-      jsonResponse(
-        url.includes('index') ? [{ slug: 'x' }] : { funFacts: [], quotes: [], timeline: [] },
-      ),
+      jsonResponse(url.includes('index') ? [{ slug: 'x' }] : { funFacts: [], quotes: [] }),
     );
     vi.stubGlobal('fetch', fetchMock);
     expect(await fetchAlmanacIndex()).toEqual([{ slug: 'x' }]);
-    expect(await fetchAlmanacExtras()).toEqual({ funFacts: [], quotes: [], timeline: [] });
+    expect(await fetchAlmanacExtras()).toEqual({ funFacts: [], quotes: [] });
   });
 
   it('caches an article so it is only fetched once', async () => {
@@ -76,9 +74,7 @@ describe('almanacService', () => {
 
   it('fetches the ro index and extras from the /ro/ subfolder', async () => {
     const fetchMock = vi.fn((url: string) =>
-      jsonResponse(
-        url.includes('index') ? [{ slug: 'ro-x' }] : { funFacts: [], quotes: [], timeline: [] },
-      ),
+      jsonResponse(url.includes('index') ? [{ slug: 'ro-x' }] : { funFacts: [], quotes: [] }),
     );
     vi.stubGlobal('fetch', fetchMock);
     await fetchAlmanacIndex('ro');

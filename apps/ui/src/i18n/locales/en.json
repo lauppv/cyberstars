@@ -1038,11 +1038,11 @@
       "hardware": "Hardware",
       "internet": "Internet",
       "space": "Space",
-      "ai": "AI & Future",
-      "claude": "Claude",
-      "gemini": "Gemini",
-      "chatgpt": "ChatGPT"
+      "ai": "AI"
     },
+    "back": "Back to the Almanac",
+    "photo": "Photo",
+    "notFound": "This article is not in the Almanac.",
     "filter": "Filter by topic",
     "filterOn": "Filter by topic: {{topic}}",
     "featured": "Read of the day",

@@ -1,13 +1,17 @@
 {
   "slug": "the-microsoft-partnership-13-billion-and-global-distribution",
-  "cat": "chatgpt",
-  "tag": "CHATGPT",
+  "cat": "ai",
   "year": 2023,
-  "emoji": "🟢",
-  "grad": "linear-gradient(135deg,#1a3f2f,#10a37f)",
-  "title": "Parteneriatul cu Microsoft: 13 miliarde de dolari și distribuție globală",
-  "excerpt": "Investiția Microsoft i-a oferit OpenAI resurse masive de calcul și distribuție prin Windows, Office și Azure. În 2025, cele două și-au rescris înțelegerea.",
-  "fullText": "Investiția cumulată a Microsoft în OpenAI, ajungând la 13 miliarde de dolari până în 2023, nu a fost doar financiară. A fost o înțelegere strategică de distribuție care a pus modelele OpenAI în Microsoft 365, Windows, Azure și GitHub.\n\nCopilot în Windows a oferit fiecărui utilizator de PC un asistent AI. Copilot în Office a transformat Word, Excel, PowerPoint și Outlook. GitHub Copilot a schimbat modul în care milioane de dezvoltatori scriu cod. Azure OpenAI Service a permis întreprinderilor să implementeze GPT-4 în propria infrastructură.\n\nPentru OpenAI, parteneriatul a rezolvat cele mai mari două probleme ale lor: puterea de calcul (clusterele GPU ale Azure pentru antrenament) și distribuția (atingerea a miliarde de utilizatori prin produsele existente ale Microsoft).\n\nPentru Microsoft, a reprezentat o oportunitate unică într-o generație de a-l depăși pe Google în cursa AI. După ani în care a fost catalogată drept „compania de cloud și Office”, Microsoft a devenit dintr-odată cea mai interesantă companie din tehnologie.\n\nStructura financiară era neobișnuită: Microsoft a investit în schimbul unei cote semnificative din profiturile OpenAI, dar OpenAI și-a menținut structura cu profit plafonat și guvernanța finală non-profit. Pe 28 octombrie 2025, asta s-a schimbat: afacerea OpenAI a devenit OpenAI Group PBC, controlată în continuare de organizația non-profit. Microsoft a primit o participație de circa 27%, în valoare de aproximativ 135 de miliarde de dolari, și și-a păstrat drepturile asupra modelelor OpenAI până în 2032. În schimb, a pierdut dreptul de a fi primul ales pentru puterea de calcul a OpenAI, iar OpenAI a promis să cumpere servicii Azure de 250 de miliarde de dolari.\n\nParteneriatul a demonstrat că, în AI, distribuția este la fel de importantă ca și capabilitatea. A avea cel mai bun model contează mai puțin dacă nu îl poți pune în mâinile oamenilor. Microsoft putea face asta mai bine decât oricine.",
-  "author": "Redacția AI",
-  "readTime": "5 min"
+  "title": "Microsoft și OpenAI: o căsnicie cu contract",
+  "excerpt": "Unul avea computerele, celălalt avea ideea. Împreună au schimbat lumea, apoi au vrut mai multă libertate.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/microsoft-redmond.webp",
+    "alt": "O clădire Microsoft din Redmond, 2016",
+    "credit": "Coolcaesar",
+    "source": "https://commons.wikimedia.org/wiki/File:Building92microsoft.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "fullText": "În 2019, OpenAI avea oameni foarte deștepți și o problemă mare. Ca să faci un AI bun îți trebuie mii de computere scumpe, lună de lună. OpenAI pornise ca organizație nonprofit, adică nu exista ca să câștige bani. Dar cine dă o asemenea sumă cadou?\n\nMicrosoft avea foarte multe computere. Stăteau în clădiri uriașe și erau închiriate altor firme. Afacerea asta se numește Azure. Microsoft căuta și ceva nou, pentru că la căutare Google era mult mai puternic.\n\nAșa s-au găsit. În iulie 2019, Microsoft a dat un miliard de dolari. OpenAI folosea computerele Microsoft, iar Microsoft putea pune modelele OpenAI în produsele ei. Apoi a venit ChatGPT, iar în ianuarie 2023 Microsoft a promis încă vreo zece miliarde. Cu totul au fost peste 13 miliarde.\n\nRezultatul l-ai văzut probabil. Butonul „Copilot” din Windows, din Word și din Excel folosește tehnologia asta. O firmă mică, cu o idee bună, a ajuns în câteva luni la oameni care nu-i auziseră niciodată numele.\n\nDar nu a fost mereu ușor. În noiembrie 2023, consiliul OpenAI l-a dat afară brusc pe șef, Sam Altman. Microsoft a spus imediat că poate veni să lucreze la ei, împreună cu echipa. După cinci zile era înapoi la OpenAI. Toți au văzut cât de mult au nevoie cele două una de alta și cât de periculos e asta.\n\nÎn octombrie 2025 au scris un contract nou. Microsoft a primit cam 27 la sută din firmă, în valoare de vreo 135 de miliarde de dolari. OpenAI a promis să cumpere putere de calcul de 250 de miliarde. Era chiar și o propoziție pentru ziua când cineva zice: „Am construit un AI la fel de deștept ca un om.” Atunci trebuie să verifice un grup de experți independenți. În aprilie 2026 au schimbat iar contractul. Acum OpenAI poate folosi și computere de la alții, dacă Microsoft nu are destule.\n\nE rău? Deloc. Oamenii care lucrează împreună se schimbă. Un contract din 2019 nu poate ști ce se întâmplă în 2026.\n\nDacă pornești ceva cu un prieten, un mic magazin sau o aplicație, vorbiți la început despre lucrurile neplăcute, cât încă vă place unul de altul. Cine plătește? Cine decide? Ce se întâmplă dacă unul vrea să plece? Scrieți. Un contract bun nu strică o prietenie. De multe ori o salvează."
 }

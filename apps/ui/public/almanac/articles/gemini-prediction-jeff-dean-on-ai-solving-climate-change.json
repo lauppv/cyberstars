@@ -1,13 +1,17 @@
 {
   "slug": "gemini-prediction-jeff-dean-on-ai-solving-climate-change",
-  "cat": "gemini",
-  "tag": "GEMINI",
+  "cat": "ai",
   "year": "2025",
-  "emoji": "🔵",
-  "grad": "linear-gradient(135deg,#1a2f4f,#4285F4)",
-  "title": "Google's AI and climate change: what has really been done",
-  "excerpt": "Google has used AI to cut data center cooling energy, get more value from wind farms, and forecast the weather. Here is what is real, without the hype.",
-  "fullText": "Jeff Dean is Google's chief scientist, and Google has worked on AI for the climate for years. You may read bold predictions in his name, like \"within 5 years, AI will be the main tool for climate solutions\". We found no source for them, so here is what Google has actually done.\n\nIn 2016, a DeepMind system cut the energy used to cool Google's data centers by up to 40%. It predicted temperatures about an hour ahead, so the cooling didn't work harder than needed.\n\nIn 2019, DeepMind applied machine learning to 700 megawatts of Google's wind farms in the US. By predicting wind power 36 hours ahead, it made that energy worth about 20% more, because it could be promised to the grid in advance.\n\nGoogle's AI is also used for the weather. In 2023, GraphCast, from Google DeepMind, made 10-day weather forecasts that beat the main traditional system on most measures.\n\nNone of this fixes climate change on its own. But it shows the kind of help AI gives today: small, measurable savings in systems that run every day. Bigger promises, like AI designing new batteries, are still research, not results.",
-  "author": "AI Desk",
-  "readTime": "5 min"
+  "title": "Can AI help the climate, or does it make it worse?",
+  "excerpt": "Google used AI to save energy and to stop the white lines behind planes. But AI itself eats a lot of energy.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/google-data-center.webp",
+    "alt": "A Google data center in Oregon, 2020",
+    "credit": "Lambtron",
+    "source": "https://commons.wikimedia.org/wiki/File:Google_data_center.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "fullText": "Sometimes you read that AI will save the climate. Sometimes you read that it will destroy it. Let's look at what really happened.\n\nFirst, the good news. Google has huge buildings full of computers, and computers get hot. Cooling them costs a lot of electricity. In 2016, the laboratory DeepMind let an AI learn how to control the cooling. The energy for cooling went down by up to 40 percent.\n\nThen the wind. A wind farm is difficult to plan, because nobody knows exactly when the wind will blow. In 2018, DeepMind began to predict it 36 hours before, for wind farms in the United States. If you can promise the energy one day before, it is worth more. The value went up by about 20 percent.\n\nThe third story is about planes. You know the white lines behind them in the sky. They keep heat near the Earth, like a blanket. They are a big part of the damage that planes do to the climate. In 2023, Google and American Airlines did a test. An AI said at what height such lines would appear. On 70 flights, the pilots went a little higher or lower. There were 54 percent fewer lines.\n\nAI also helps with the weather. The program GraphCast makes a forecast for ten days in less than one minute. In 2023, it said about nine days before that Hurricane Lee would come to Nova Scotia, in Canada. Those days can save lives.\n\nAnd now the bad news. In 2024, Google said that its own pollution had grown by 48 percent in five years. One of the main reasons was the electricity for data centers, and AI needs a lot of them. So the same company saves energy in one place and uses much more in another.\n\nYou may find big predictions on the internet with the name of Jeff Dean, who was Google's chief scientist for years. For example, that AI will solve the climate problem in five years. We looked for the source of this one and did not find it. So we don't repeat it as true.\n\nAI can't save the climate alone. It can help people who already want to do something. The rest are decisions, and those are made by us."
 }
