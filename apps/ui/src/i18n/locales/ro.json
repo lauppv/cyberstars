@@ -233,7 +233,8 @@
     "levelShort": "Nivel",
     "updates": {
       "title": "Noutăți",
-      "nothing": "Nimic nou în ultimele 7 zile."
+      "nothing": "Nimic nou în ultimele 7 zile.",
+      "failed": "Noutățile nu s-au putut încărca."
     }
   },
   "landing": {

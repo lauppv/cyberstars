@@ -211,7 +211,8 @@
     "levelShort": "Level",
     "updates": {
       "title": "Updates",
-      "nothing": "Nothing new in the last 7 days."
+      "nothing": "Nothing new in the last 7 days.",
+      "failed": "The updates couldn't be loaded."
     }
   },
   "landing": {
