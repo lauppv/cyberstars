@@ -22,7 +22,7 @@
     "emoji": "📞",
     "grad": "linear-gradient(135deg,#1a1a40,#3a1f70)",
     "title": "The night the internet said its first word",
-    "excerpt": "In 1969, two computers tried to talk for the first time. They stopped after only two letters.",
+    "excerpt": "A student wanted to type \"login\". After two letters, the other computer stopped working.",
     "author": "CyberBot",
     "authorEm": "🤖",
     "readTime": "5 min",
@@ -77,7 +77,7 @@
     "emoji": "🎤",
     "grad": "linear-gradient(135deg,#0f1c3a,#2a4a8b)",
     "title": "The Mother of All Demos: 90 minutes from the future",
-    "excerpt": "In 1968, one man showed the mouse, links and video calls, all in one afternoon. Many people did not believe it.",
+    "excerpt": "In 1968, one man showed the mouse, video calls and links, all in one show. People stood up to clap.",
     "author": "Kai",
     "authorEm": "🐺",
     "readTime": "9 min"
@@ -235,8 +235,8 @@
     "year": "1999",
     "emoji": "🐛",
     "grad": "linear-gradient(135deg,#3a2a1a,#7a5f2f)",
-    "title": "Y2K: the bug that was real, even if nothing broke",
-    "excerpt": "Old programs wrote years with two digits. So what happens when 99 becomes 00? The whole world was afraid.",
+    "title": "Y2K: the bug was real, even if the world did not stop",
+    "excerpt": "Old programs kept only the last two numbers of the year. Then the year 2000 was coming.",
     "author": "Mr. Noah",
     "authorEm": "🔧",
     "readTime": "9 min"
@@ -301,7 +301,7 @@
     "emoji": "💸",
     "grad": "linear-gradient(135deg,#3a1a2a,#7a2f4a)",
     "title": "The dot-com bubble: when any website could get millions",
-    "excerpt": "In 1999, a good name with .com at the end was enough to get rich. One year later, the money was gone.",
+    "excerpt": "For five years, people paid almost any price for internet companies. Then most of the money was gone.",
     "author": "Mr. Noah",
     "authorEm": "📈",
     "readTime": "8 min"
@@ -379,7 +379,7 @@
     "emoji": "🔐",
     "grad": "linear-gradient(135deg,#2a2a2a,#4a4a5a)",
     "title": "Enigma: the secret code that machines had to break",
-    "excerpt": "In World War II, Germany sent secret messages every day. To read them, Britain built some of the first computers.",
+    "excerpt": "Germany thought that nobody could read its messages. Three Polish mathematicians had already done it.",
     "author": "Prof. Oliver",
     "authorEm": "🎖️",
     "readTime": "10 min"
@@ -542,7 +542,7 @@
     "emoji": "🎯",
     "grad": "linear-gradient(135deg,#2a2a1a,#5a4a2f)",
     "title": "C: the old language that still runs the world",
-    "excerpt": "C is more than 50 years old. It is still inside your phone, your car and maybe even your washing machine.",
+    "excerpt": "It was made in the early 1970s for one small computer. Today it is inside almost everything.",
     "author": "Prof. Oliver",
     "authorEm": "🏛️",
     "readTime": "8 min"

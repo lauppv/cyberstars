@@ -22,7 +22,7 @@
     "emoji": "📞",
     "grad": "linear-gradient(135deg,#1a1a40,#3a1f70)",
     "title": "Noaptea în care internetul a spus primul cuvânt",
-    "excerpt": "În 1969, două computere au încercat să vorbească pentru prima dată. S-au oprit după doar două litere.",
+    "excerpt": "Un student voia să scrie „login”. După două litere, celălalt computer s-a blocat.",
     "author": "CyberBot",
     "authorEm": "🤖",
     "readTime": "5 min",
@@ -77,7 +77,7 @@
     "emoji": "🎤",
     "grad": "linear-gradient(135deg,#0f1c3a,#2a4a8b)",
     "title": "Mama tuturor demonstrațiilor: 90 de minute din viitor",
-    "excerpt": "În 1968, un om a arătat mouse-ul, linkurile și apelurile video, în aceeași după-amiază. Mulți nu l-au crezut.",
+    "excerpt": "În 1968, un om a arătat mouse-ul, apelul video și linkurile, totul într-o singură prezentare. Sala s-a ridicat în picioare.",
     "author": "Kai",
     "authorEm": "🐺",
     "readTime": "9 min"
@@ -235,8 +235,8 @@
     "year": "1999",
     "emoji": "🐛",
     "grad": "linear-gradient(135deg,#3a2a1a,#7a5f2f)",
-    "title": "Y2K: problema a fost reală, chiar dacă nu s-a stricat nimic",
-    "excerpt": "Programele vechi scriau anii cu două cifre. Ce se întâmplă când 99 devine 00? Toată lumea se temea.",
+    "title": "Y2K: problema era reală, chiar dacă lumea nu s-a oprit",
+    "excerpt": "Programele vechi țineau minte doar ultimele două cifre ale anului. Și se apropia anul 2000.",
     "author": "Dl. Noah",
     "authorEm": "🔧",
     "readTime": "9 min"
@@ -301,7 +301,7 @@
     "emoji": "💸",
     "grad": "linear-gradient(135deg,#3a1a2a,#7a2f4a)",
     "title": "Bula dot-com: când orice site putea primi milioane",
-    "excerpt": "În 1999, un nume bun cu .com la final era destul ca să te îmbogățești. După un an, banii dispăruseră.",
+    "excerpt": "Cinci ani, oamenii au plătit aproape orice preț pentru firmele de internet. Apoi cei mai mulți bani au dispărut.",
     "author": "Dl. Noah",
     "authorEm": "📈",
     "readTime": "8 min"
@@ -379,7 +379,7 @@
     "emoji": "🔐",
     "grad": "linear-gradient(135deg,#2a2a2a,#4a4a5a)",
     "title": "Enigma: codul secret pe care l-au spart mașinile",
-    "excerpt": "În al Doilea Război Mondial, Germania trimitea zilnic mesaje secrete. Britanicii au construit mașini ca să le citească.",
+    "excerpt": "Germania credea că nimeni nu-i poate citi mesajele. Trei matematicieni polonezi reușiseră deja.",
     "author": "Prof. Oliver",
     "authorEm": "🎖️",
     "readTime": "10 min"
@@ -541,8 +541,8 @@
     "year": "1972",
     "emoji": "🎯",
     "grad": "linear-gradient(135deg,#2a2a1a,#5a4a2f)",
-    "title": "C: limbajul bătrân care încă mișcă lumea",
-    "excerpt": "C are peste 50 de ani. E încă în telefonul tău, în mașină și poate chiar în mașina de spălat.",
+    "title": "C: limbajul vechi care încă ține lumea în mișcare",
+    "excerpt": "A fost făcut la începutul anilor '70, pentru un computer mic. Azi e aproape peste tot.",
     "author": "Prof. Oliver",
     "authorEm": "🏛️",
     "readTime": "8 min"
