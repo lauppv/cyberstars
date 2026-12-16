@@ -1176,6 +1176,18 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     registers: 'Sub capotă',
     'pin-change': 'Orice pin poate suna',
     'recap-signals': 'Recapitulare: drum măsurat',
+    'report-format': 'Un raport pentru calculator',
+    'one-letter-orders': 'Ordine de o literă',
+    'whole-lines': 'Așteaptă tot rândul',
+    'old-letters': 'Litere vechi',
+    'orders-with-numbers': 'DRIVE 120',
+    'bad-orders': 'Nu înțeleg',
+    checksum: 'A ajuns întreg?',
+    'i2c-hello': 'Două fire, multe piese',
+    'two-bytes': 'Doi bytes, un număr',
+    'sixty-five-hundred': '6.500 de grade pe secundă',
+    tilt: 'Nu te răsturna',
+    'recap-talking': 'Recapitulare: ordine de la bază',
   },
 };
 
@@ -1225,5 +1237,6 @@ export const partTitlesRo: Record<string, Record<string, string>> = {
     'light-heat-battery': 'Lumină, căldură, baterie',
     'two-things-at-once': 'Două lucruri deodată',
     'never-miss-a-signal': 'Niciun semnal ratat',
+    'talking-to-base': 'De vorbă cu baza',
   },
 };
