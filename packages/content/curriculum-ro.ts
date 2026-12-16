@@ -1122,6 +1122,18 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     bumper: 'Bara de protecție',
     'status-byte': 'Opt răspunsuri într-un byte',
     'recap-buttons': 'Recapitulare: pornire și oprire',
+    'first-move': 'Prima mișcare',
+    'back-up': 'Dus-întors',
+    'half-speed': 'Nu așa repede',
+    'pwm-on-the-scope': 'Ce vede motorul',
+    'turn-on-the-spot': 'Întoarcere pe loc',
+    'quarter-turn': 'Un sfert de tură',
+    'round-in-circles': 'În cerc',
+    'drive-function': 'O singură funcție de condus',
+    'soft-start': 'Pornire lină',
+    'jerky-start': 'Pornește și iar pornește',
+    curve: 'Pe lângă stâncă',
+    'recap-wheels': 'Recapitulare: prima livrare',
   },
 };
 
@@ -1166,5 +1178,6 @@ export const partTitlesRo: Record<string, Record<string, string>> = {
   embedded: {
     'signs-of-life': 'Semne de viață',
     buttons: 'Butoane și întrerupătoare',
+    wheels: 'Roți',
   },
 };
