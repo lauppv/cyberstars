@@ -1144,6 +1144,16 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'look-around': 'Uită-te în ambele părți',
     'late-brake': 'Prea târziu pentru frână',
     'recap-seeing-rocks': 'Recapitulare: printre stânci',
+    'analog-read': 'Între pornit și oprit',
+    volts: 'Câți volți',
+    temperature: 'Cât de frig e',
+    'always-zero': 'Mereu zero',
+    average: 'Întreabă de zece ori',
+    headlight: 'Faruri la apus',
+    'two-thresholds': 'Două praguri, mai multă liniște',
+    'nervous-light': 'Lumina nervoasă',
+    'battery-level': 'Cât a mai rămas',
+    'recap-weather': 'Recapitulare: stația meteo',
   },
 };
 
@@ -1190,5 +1200,6 @@ export const partTitlesRo: Record<string, Record<string, string>> = {
     buttons: 'Butoane și întrerupătoare',
     wheels: 'Roți',
     'seeing-rocks': 'Vede stâncile',
+    'light-heat-battery': 'Lumină, căldură, baterie',
   },
 };
