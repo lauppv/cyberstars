@@ -167,6 +167,13 @@ export function TerminalPanel({
     [history, historyIdx],
   );
 
+  // One list of files, not two: the file panel's, when it is there and the
+  // repository is in the folder it lists
+  const repoInFiles =
+    filePanel?.files?.kind === 'files' && repo?.kind === 'repo' && repo.root !== undefined
+      ? repo
+      : undefined;
+
   const prompt = `student@sandbox:${cwd.replace('/home/student', '~')}$`;
 
   return (
@@ -263,7 +270,7 @@ export function TerminalPanel({
         </div>
       </div>
 
-      {repo && <RepoPanel repo={repo} foldKey={repoFoldKey} fit={fit} />}
+      {repo && !repoInFiles && <RepoPanel repo={repo} foldKey={repoFoldKey} fit={fit} />}
       <div
         ref={splitRef}
         className={`${fit ? 'flex-auto min-h-[10rem]' : 'flex-1 min-h-0'} flex flex-col`}
@@ -272,6 +279,7 @@ export function TerminalPanel({
           <FilePanel
             key={filePanel.sessionId}
             files={filePanel.files}
+            repo={repoInFiles}
             onRead={filePanel.onRead}
             onSave={filePanel.onSave}
             onEdit={filePanel.onEdit}

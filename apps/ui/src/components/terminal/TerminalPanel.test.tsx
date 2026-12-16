@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeAll, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
+import type { GitRepo, TerminalFilesView } from '@cyberstars/shared/terminal';
 import { TerminalPanel } from './TerminalPanel';
 import type { TerminalLine } from '../../hooks/useTerminalSession';
 
@@ -94,7 +95,7 @@ describe('TerminalPanel prompt', () => {
 });
 
 describe('TerminalPanel file panel', () => {
-  const panel = (files?: { kind: 'unreadable' }) => (
+  const panel = (files?: TerminalFilesView, repo?: GitRepo) => (
     <TerminalPanel
       lines={[]}
       cwd="/home/student"
@@ -102,12 +103,40 @@ describe('TerminalPanel file panel', () => {
       isExecuting={false}
       onExecute={vi.fn()}
       onReset={vi.fn()}
+      repo={repo}
       filePanel={{ files, sessionId: 's1', onRead: vi.fn(), onSave: vi.fn() }}
     />
   );
 
   beforeEach(() => {
     localStorage.clear();
+  });
+
+  it('has one list of files: the file panel’s, when the repository is in it', () => {
+    const repo: GitRepo = {
+      kind: 'repo',
+      head: { branch: 'main' },
+      commits: [],
+      labels: [],
+      staged: [{ path: 'a.txt', change: 'modified' }],
+      changed: [],
+      tracked: [{ path: 'a.txt' }],
+      stashes: 0,
+      root: 'notes',
+    };
+    const files: TerminalFilesView = {
+      kind: 'files',
+      entries: [{ path: 'notes/a.txt', kind: 'file', version: '1:1' }],
+    };
+    const { rerender } = render(panel(files, repo));
+    expect(screen.queryByRole('region', { name: 'The files of the repository' })).toBeNull();
+    expect(screen.getByText('staged')).toBeInTheDocument();
+
+    // A repository outside the home folder, and a session without the panel
+    rerender(panel(files, { ...repo, root: undefined }));
+    expect(screen.getByRole('region', { name: 'The files of the repository' })).toBeInTheDocument();
+    rerender(panel(undefined, repo));
+    expect(screen.getByRole('region', { name: 'The files of the repository' })).toBeInTheDocument();
   });
 
   it('shows no files when the session has no file panel', () => {
