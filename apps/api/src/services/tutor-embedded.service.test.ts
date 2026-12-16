@@ -134,6 +134,18 @@ describe('describeRun', () => {
     expect(said({ status: 'building', changed: false })).toContain('still compiling');
   });
 
+  it('says a run stopped while it compiled, not that it still compiles', () => {
+    const run: TutorEmbeddedRun = { status: 'stopped', changed: false };
+    expect(said(run)).toBe('They stopped their last Run before the sketch started.');
+    expect(describeRun(run, null, circles, 'ro')).toEqual([
+      'Și-a oprit ultima rulare înainte să pornească programul.',
+    ]);
+    expect(said({ ...run, changed: true })).toContain('The code has changed since that Run');
+    expect(said({ ...spun, status: 'stopped' })).toContain(
+      'They stopped their last Run at 6 s of 6 s.',
+    );
+  });
+
   it('writes it all in Romanian too', () => {
     const text = describeRun(
       withRover({ heading: -90, left: 0.6, right: 0, x: 1.5 }),

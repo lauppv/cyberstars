@@ -116,6 +116,7 @@ const RUN_LABELS = {
   en: {
     none: 'They have not pressed Run since opening the lesson.',
     building: 'They pressed Run, and the sketch is still compiling.',
+    stoppedEarly: 'They stopped their last Run before the sketch started.',
     notBuilt: 'Their last Run did not compile:',
     notStarted: 'Their last Run did not start:',
     going: (at: string, total: string) => `Their Run is going, at ${at} s of ${total} s.`,
@@ -145,6 +146,7 @@ const RUN_LABELS = {
   ro: {
     none: 'Nu a apăsat Rulează de când a deschis lecția.',
     building: 'A apăsat Rulează, iar programul încă se compilează.',
+    stoppedEarly: 'Și-a oprit ultima rulare înainte să pornească programul.',
     notBuilt: 'Ultima lui rulare nu s-a compilat:',
     notStarted: 'Ultima lui rulare nu a pornit:',
     going: (at: string, total: string) => `Rularea lui merge acum, la ${at} s din ${total} s.`,
@@ -228,6 +230,8 @@ export function describeRun(
       ...changed,
     ];
   }
+  // Stop works while the sketch compiles too, so a stopped run may have no frame
+  if (run.status === 'stopped' && !run.at) return [l.stoppedEarly, ...changed];
   if (run.status === 'building' || !run.at) return [l.building, ...changed];
   const { seconds, rover, battery } = run.at;
   const at = round(seconds, 1);
