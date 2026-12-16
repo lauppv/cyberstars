@@ -1,0 +1,137 @@
+{
+  "cases": [
+    {
+      "name": "Nobody presses",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["motors", "distanceSensor", "button", "led"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "max": 0.02,
+          "label": "Dusty doesn't move before the press"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "label": "The LED is off while it waits"
+        }
+      ]
+    },
+    {
+      "name": "The whole trip",
+      "visible": true,
+      "scenario": {
+        "seconds": 14,
+        "devices": ["motors", "distanceSensor", "button", "led"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4,
+            "r": 0.5
+          }
+        ],
+        "presses": [
+          {
+            "at": 2,
+            "for": 0.2
+          },
+          {
+            "at": 10,
+            "for": 0.2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 1.9,
+          "label": "Dusty waits for the press"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "to": 4,
+          "label": "The LED is off while Dusty drives"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty doesn't touch the rock"
+        },
+        {
+          "kind": "distance",
+          "min": 2.4,
+          "max": 2.85,
+          "label": "Dusty arrives at the rock"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 9,
+          "level": 1,
+          "label": "The LED comes on when Dusty has arrived"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 9,
+          "label": "A second press changes nothing"
+        }
+      ]
+    },
+    {
+      "name": "The rock rolls away",
+      "scenario": {
+        "seconds": 8,
+        "seed": 2,
+        "devices": ["motors", "distanceSensor", "button", "led"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.2,
+            "r": 0.5
+          }
+        ],
+        "presses": [
+          {
+            "at": 0.5,
+            "for": 0.1
+          },
+          {
+            "at": 5,
+            "for": 1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty doesn't touch a nearer rock"
+        },
+        {
+          "kind": "distance",
+          "min": 0.65,
+          "max": 1.05,
+          "label": "Dusty arrives at a nearer rock"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 7.5,
+          "level": 1,
+          "label": "The LED stays on"
+        }
+      ]
+    }
+  ]
+}

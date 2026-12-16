@@ -1,0 +1,90 @@
+{
+  "cases": [
+    {
+      "name": "Up to the rock",
+      "visible": true,
+      "scenario": {
+        "seconds": 10,
+        "devices": ["motors", "distanceSensor", "led"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty doesn't touch the rock"
+        },
+        {
+          "kind": "distance",
+          "min": 2.55,
+          "max": 2.97,
+          "label": "Dusty stops close to the rock"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 0.5,
+          "high": 0.25,
+          "from": 0.6,
+          "within": 0.18,
+          "label": "The LED blinks all the time"
+        }
+      ]
+    },
+    {
+      "name": "Nothing ahead",
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors", "distanceSensor", "led"]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 2.2,
+          "label": "On free ground Dusty drives on"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 0.5,
+          "high": 0.25,
+          "from": 0.6,
+          "within": 0.18,
+          "label": "The LED blinks on free ground too"
+        }
+      ]
+    },
+    {
+      "name": "Another rock",
+      "scenario": {
+        "seconds": 7,
+        "seed": 5,
+        "devices": ["motors", "distanceSensor", "led"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.5,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty doesn't touch the rock"
+        },
+        {
+          "kind": "distance",
+          "min": 1.05,
+          "max": 1.47,
+          "label": "Dusty stops close to the rock"
+        }
+      ]
+    }
+  ]
+}

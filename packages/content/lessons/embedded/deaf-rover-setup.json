@@ -1,0 +1,4 @@
+{
+  "seconds": 25,
+  "devices": ["button", "led"]
+}
