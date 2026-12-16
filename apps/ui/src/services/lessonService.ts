@@ -2,7 +2,6 @@ import i18next from 'i18next';
 import type { LessonContent, Course, LessonMeta } from '@cyberstars/shared/lesson';
 import type { CodeLanguage } from '@cyberstars/shared/constants';
 import { courseTitle } from '../constants/courses';
-import { withBase } from '../basePath';
 
 // Lesson content, starter code and the curriculum are static for the lifetime of
 // a deploy: generated into public/ at build time (scripts/generate-static-content.ts)
@@ -25,7 +24,7 @@ function cached<T>(key: string, fetcher: () => Promise<T>): Promise<T> {
 }
 
 async function getText(path: string): Promise<string> {
-  const res = await fetch(withBase(path));
+  const res = await fetch(path);
   if (!res.ok) throw new Error(`Failed to load ${path}: ${res.status}`);
   // Vite's dev server answers a missing static file with the SPA index.html
   // (200, text/html) instead of a 404, so a missing translation can't be
@@ -39,7 +38,7 @@ async function getText(path: string): Promise<string> {
 }
 
 async function getJson<T>(path: string): Promise<T> {
-  const res = await fetch(withBase(path));
+  const res = await fetch(path);
   if (!res.ok) throw new Error(`Failed to load ${path}: ${res.status}`);
   return res.json() as Promise<T>;
 }

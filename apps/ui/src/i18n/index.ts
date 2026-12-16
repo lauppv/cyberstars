@@ -2,7 +2,6 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import en from './locales/en.json';
 import ro from './locales/ro.json';
-import { appPath, withBase } from '../basePath';
 
 export const SUPPORTED_LANGS = ['en', 'ro'] as const;
 export type Lang = (typeof SUPPORTED_LANGS)[number];
@@ -33,7 +32,7 @@ function initialLang(): Lang {
     // localStorage unavailable (private mode), nothing to clear
   }
   // The build's pre-render runs in Node, with no address to read
-  return typeof window === 'undefined' ? 'en' : langFromPath(appPath(window.location.pathname));
+  return typeof window === 'undefined' ? 'en' : langFromPath(window.location.pathname);
 }
 
 i18n.use(initReactI18next).init({
@@ -66,8 +65,7 @@ i18n.on('languageChanged', (lng) => {
 // then the browser moves to the same page on the other language's address
 export function switchLanguage(lng: Lang): void {
   i18n.changeLanguage(lng);
-  const { search, hash } = window.location;
-  const pathname = appPath(window.location.pathname);
+  const { pathname, search, hash } = window.location;
   if (langFromPath(pathname) !== lng)
-    window.location.assign(withBase(twinPath(pathname, lng)) + search + hash);
+    window.location.assign(twinPath(pathname, lng) + search + hash);
 }

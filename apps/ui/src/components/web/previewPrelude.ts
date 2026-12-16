@@ -251,8 +251,6 @@ export function previewPrelude(config: PreludeConfig): void {
   // The path of the site a request names, or null for another site. A URL
   // or a Request was made against the preview's own address, which isn't
   // the page's: a path in it is first the page's folder's, then the site's.
-  // The preview's file may sit in a folder (a pull request's preview on
-  // GitHub Pages), which a path made from its address starts with.
   const requested = (target: unknown): string | null => {
     if (typeof target === 'string') return resolve(target);
     const href =
@@ -260,12 +258,8 @@ export function previewPrelude(config: PreludeConfig): void {
     if (href === null) return null;
     const url = new URL(href);
     if (url.origin !== new URL(window.location.href).origin) return null;
-    const folder = window.location.pathname.replace(/[^/]*$/, '');
-    const path = url.pathname.startsWith(folder)
-      ? url.pathname.slice(folder.length)
-      : url.pathname.slice(1);
-    const near = resolve(path);
-    return near !== null && config.files[near] !== undefined ? near : resolve(`/${path}`);
+    const near = resolve(url.pathname.slice(1));
+    return near !== null && config.files[near] !== undefined ? near : resolve(url.pathname);
   };
   // What the site answers a request with, or null when it's for another site
   const answer = (target: unknown) => {

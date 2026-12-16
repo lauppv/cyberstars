@@ -165,20 +165,6 @@ describe('previewPrelude', () => {
     expect(realFetch).toHaveBeenCalledWith(far, undefined);
   });
 
-  it('answers a URL or a Request made from a preview served in a folder', async () => {
-    const top = window.location.pathname;
-    window.history.replaceState(null, '', '/cyberstars/pr-preview/pr-12/web-preview.html');
-    try {
-      const here = window.location.href;
-      expect(await (await fetch(new URL('crew.html', here))).text()).toBe('<p></p>');
-      expect(await (await fetch(new Request(new URL('crew.html', here)))).text()).toBe('<p></p>');
-      expect(await (await fetch(new URL('data/crew.json', here))).json()).toEqual(['Ana']);
-      expect((await fetch(new URL('nope.json', here))).status).toBe(404);
-    } finally {
-      window.history.replaceState(null, '', top);
-    }
-  });
-
   it("sends the practice API's address, as written or the IDE's, to the IDE's own API", async () => {
     realFetch.mockClear();
     await fetch('https://cyberstars.app/api/practice/starships');
