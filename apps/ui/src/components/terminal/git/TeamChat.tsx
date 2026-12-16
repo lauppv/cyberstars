@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next';
-import { GIT_TEAM, type Speaker } from './team';
+import { fullNameOf, type Speaker } from './team';
 import type { TeamMessage } from './parseMessages';
 import { TeamFace } from './TeamFace';
 import { Avatar as UserAvatar } from '../../ui/Avatar';
 import { useAuth } from '../../../context/AuthContext';
 
-// A Git lesson's ```message fence: the team's chat, each message beside its
-// sender's portrait, name and role; the student's own on the right, beside
+// A ```message fence: the Git course's team or the Embedded course's people at
+// base, each message beside its sender's portrait, name and role; the student's own on the right, beside
 // their own avatar
 
 function Text({ text }: { text: string }) {
@@ -64,7 +64,7 @@ export function TeamChat({ messages }: { messages: TeamMessage[] }) {
             <div className={`flex flex-col gap-1 min-w-0 max-w-[85%] ${you ? 'items-end' : ''}`}>
               <p className="text-[12.5px] text-[var(--text3)]">
                 <span className="font-semibold text-[var(--text2)]">
-                  {you ? t('gitTeam.you') : GIT_TEAM.find((m) => m.key === message.from)!.name}
+                  {message.from === 'you' ? t('gitTeam.you') : fullNameOf(message.from)}
                 </span>
                 {!you && <> · {t(`gitTeam.roles.${message.from}`)}</>}
               </p>
