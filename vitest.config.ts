@@ -23,8 +23,9 @@ export default defineConfig({
           name: 'embedded-sim',
           environment: 'node',
           include: ['packages/embedded-sim/**/*.test.ts'],
-          // A test runs seconds of chip time, which takes a while on a busy runner
-          testTimeout: 60_000,
+          // A test runs seconds of chip time, about 12 times slower under v8 coverage,
+          // which is close to a minute on a busy runner
+          testTimeout: 180_000,
         },
       },
     ],
