@@ -11,17 +11,13 @@
 // ever shows that HTML on the landing page, to a visitor, where the app draws
 // the same page. Elsewhere, and for a browser that last saw a signed-in student
 // (AuthContext keeps the key), it's hidden before the first paint.
-//
-// A pull request's preview serves the site from a folder, the one this script
-// sits in; on cyberstars.app that is the top, an empty string.
 try {
-  var base = document.currentScript.src.replace(/^[a-z]+:\/\/[^/]+/, '').replace(/\/boot\.js$/, '');
-  var path = location.pathname.slice(base.length) || '/';
+  var path = location.pathname;
   var onRo = path === '/ro' || path.indexOf('/ro/') === 0;
   if (location.hash.indexOf('#/') === 0) {
-    location.replace(base + location.hash.slice(1));
+    location.replace(location.hash.slice(1));
   } else if (!onRo && localStorage.getItem('cyberstars.lang.v2') === 'ro') {
-    location.replace(base + '/ro' + (path === '/' ? '' : path) + location.search + location.hash);
+    location.replace('/ro' + (path === '/' ? '' : path) + location.search + location.hash);
   }
   var landing = path === '/' || path === '/ro';
   if (!landing || localStorage.getItem('cyberstars.student') !== null) {

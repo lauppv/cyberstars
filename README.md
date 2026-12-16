@@ -44,7 +44,7 @@ You need Node.js 24+, PostgreSQL 14+ and Docker. The setup is one block of comma
 
 One npm workspace: the app in `apps/ui`, the API in `apps/api`, shared types in `packages/shared` and the lessons in `packages/content`. [ARCHITECTURE.md](ARCHITECTURE.md) has the full breakdown, the API endpoints and the database schema.
 
-Every pull request runs format, lint, typecheck, the tests with coverage, audit, dead code, integration, both Playwright suites and the build ([`ci.yml`](.github/workflows/ci.yml)), and grades the lessons it changed through the real judge ([`lesson-tests.yml`](.github/workflows/lesson-tests.yml)). Its site goes up as a preview on GitHub Pages ([`pr-preview.yml`](.github/workflows/pr-preview.yml)), linked in a comment on the pull request, with the API answered in the browser so nothing reaches production.
+Every pull request runs format, lint, typecheck, the tests with coverage, audit, dead code, integration, both Playwright suites and the build ([`ci.yml`](.github/workflows/ci.yml)), and grades the lessons it changed through the real judge ([`lesson-tests.yml`](.github/workflows/lesson-tests.yml)).
 
 ## Contributing
 

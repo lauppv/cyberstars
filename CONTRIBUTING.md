@@ -35,12 +35,6 @@ npm run dev                   # migrates, seeds, serves the app on :5173 and the
 
 [ARCHITECTURE.md](ARCHITECTURE.md) has the full picture.
 
-## Your pull request's preview
-
-A pull request gets its site as a preview on GitHub Pages, linked in a comment on it, to click through without running anything. It is the app alone: an account made there lives only in your browser, and running code, the tutor and messages need the real server, so they say they aren't available.
-
-From a fork the preview waits for a maintainer: they read the code and add the `preview` label. Every new push takes the label off until they have read what changed.
-
 ## Report a problem
 
 [Open an issue](https://github.com/lauppv/cyberstars/issues/new/choose) and pick a form: a bug, a problem in a lesson, or an idea. Security issues go through [SECURITY.md](SECURITY.md), never a public issue.

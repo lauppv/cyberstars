@@ -1,5 +1,4 @@
 import type { AlmanacArticle, AlmanacCard, AlmanacExtras } from '@cyberstars/shared/almanac';
-import { withBase } from '../basePath';
 
 // The almanac is static content served as plain files from /almanac/* (by the
 // server's static files in prod, by Vite's publicDir in dev), never bundled,
@@ -20,7 +19,7 @@ function cached<T>(key: string, fetcher: () => Promise<T>): Promise<T> {
 }
 
 async function getJson<T>(path: string): Promise<T> {
-  const res = await fetch(withBase(path));
+  const res = await fetch(path);
   if (!res.ok) throw new Error(`Failed to load ${path}: ${res.status}`);
   return res.json() as Promise<T>;
 }
