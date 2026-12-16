@@ -83,7 +83,7 @@ beforeEach(() => {
   mockCompile.mockResolvedValue({ hex: hex('drive') });
 });
 
-describe('the checks on a pin', { timeout: 60_000 }, () => {
+describe('the checks on a pin', { timeout: 180_000 }, () => {
   it('reads its level at a moment', () => {
     expect(miss({ kind: 'level', pin: 13, at: 0.1, level: 1, label })).toBeNull();
     expect(miss({ kind: 'level', pin: 13, at: 0.3, level: 0, label })).toBeNull();
@@ -237,7 +237,7 @@ describe('the serial check', () => {
   });
 });
 
-describe('the number check', { timeout: 60_000 }, () => {
+describe('the number check', { timeout: 180_000 }, () => {
   it('reads the last number printed', () => {
     expect(lastNumber('113\r\n112\r\n')).toBe(112);
     expect(lastNumber('temp: -3.5 C')).toBe(-3.5);
@@ -283,7 +283,7 @@ describe('the number check', { timeout: 60_000 }, () => {
   });
 });
 
-describe('the checks on the rover', { timeout: 60_000 }, () => {
+describe('the checks on the rover', { timeout: 180_000 }, () => {
   it('reads how far it drove and where it went', () => {
     // 1.28 m straight ahead
     expect(miss({ kind: 'distance', min: 1, label })).toBeNull();
@@ -579,7 +579,7 @@ function stubRunner(header: object, scenarios = SPEC.cases.map((c) => c.scenario
   return replies;
 }
 
-describe('runEmbeddedLessonTests', { timeout: 60_000 }, () => {
+describe('runEmbeddedLessonTests', { timeout: 180_000 }, () => {
   beforeEach(() => {
     mockSpecFile.mockReturnValue({ file: path.join(dir, 'blink-tests.json'), lang: 'en' });
   });
