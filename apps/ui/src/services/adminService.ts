@@ -1,6 +1,7 @@
 import { api } from './apiClient';
 import type { AdminStatsDTO, AnnouncementDTO, AnnouncementSentDTO } from '@cyberstars/shared/admin';
 import type { PollResultsDTO, PollSentDTO } from '@cyberstars/shared/polls';
+import type { AdminUpdateDTO, UpdateInput } from '@cyberstars/shared/updates';
 import type { UserRole } from '@cyberstars/shared/auth';
 
 export function getStats(force = false) {
@@ -21,6 +22,22 @@ export function getPolls() {
 
 export function sendPoll(question: string, options: string[], other: boolean) {
   return api.post<PollSentDTO>('/api/admin/polls', { question, options, other });
+}
+
+export function getUpdates() {
+  return api.get<AdminUpdateDTO[]>('/api/admin/updates');
+}
+
+export function createUpdate(update: UpdateInput) {
+  return api.post<void>('/api/admin/updates', update);
+}
+
+export function changeUpdate(id: number, update: UpdateInput) {
+  return api.put<void>(`/api/admin/updates/${id}`, update);
+}
+
+export function deleteUpdate(id: number) {
+  return api.delete<void>(`/api/admin/updates/${id}`);
 }
 
 export function updateUserRole(userId: number, role: UserRole) {
