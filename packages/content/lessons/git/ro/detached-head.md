@@ -106,9 +106,9 @@ fără rândul despre Lukas, venit mai târziu.
 ### HEAD detașat
 
 Git îți spune că ești în starea „detached HEAD” (HEAD detașat). Sună înfricoșător, dar
-înseamnă doar că HEAD e pe un commit, nu pe un branch. În panou, eticheta se face
-galbenă și scrie doar `HEAD`, fără săgeata spre un branch. Ține mouse-ul pe ea și îți
-spune același lucru.
+înseamnă doar că HEAD e pe un commit, nu pe un branch. Deasupra
+terminalului, lângă cuvântul Fișiere, numele branch-ului a dispărut. Scrie `detached HEAD`,
+cu galben.
 
 De ce contează? Dacă ai face un commit acum, niciun branch n-ar urca la el. Odată ce
 pleci, ar fi greu de găsit din nou. Așa că uită-te, dar nu face commit-uri aici.

@@ -35,7 +35,8 @@ git branch
 history
 ```
 
-În panoul lui, eticheta nouă apare lângă `main`, pe același punct.
+În fișierele tale nu s-a schimbat nimic: un branch e doar un nume. Uite ce s-a întâmplat
+în istoric. Numele nou stă lângă `main`, pe același commit:
 
 ```repo
 {

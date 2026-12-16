@@ -23,8 +23,8 @@ schimbările”.
 După ea, două lucruri sunt adevărate:
 
 - ultimul commit a dispărut din istoric, iar `main` stă pe commit-ul de dinaintea lui;
-- fiecare schimbare din commit-ul acela e în zona de staging. În panou îi vezi
-  fișierele la În staging.
+- fiecare schimbare din commit-ul acela e în zona de staging. În lista de
+  fișiere, la fișierele lui scrie „staged”.
 
 Încearcă în locul de joacă. În repo-ul lui de exerciții, ultimul tău commit, "Add the
 contact page and green colours", face două lucruri deodată. Ia-l înapoi cu

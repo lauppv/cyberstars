@@ -18,8 +18,8 @@ git switch search
 Switched to branch 'search'
 ```
 
-Se întâmplă două lucruri. HEAD se mută pe branch-ul acela: în panou, `HEAD →` sare la
-eticheta `search`. Iar Git schimbă fișierele din folderul tău ca să se potrivească cu
+Se întâmplă două lucruri. HEAD se mută pe branch-ul acela: lângă cuvântul Fișiere, deasupra
+terminalului, scrie acum `search`. Iar Git schimbă fișierele din folderul tău ca să se potrivească cu
 cel mai nou commit al branch-ului. Un fișier pe care branch-ul l-a schimbat arată acum
 cum îl are branch-ul. Treci înapoi și arată din nou cum îl are `main`. În locul de joacă,
 `cat home.html` pe `search` arată `<input placeholder="Search">` al Sofiei, iar după

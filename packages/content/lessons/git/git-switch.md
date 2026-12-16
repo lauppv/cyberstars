@@ -18,8 +18,8 @@ git switch search
 Switched to branch 'search'
 ```
 
-Two things happen. HEAD moves to that branch: in the panel, `HEAD →` jumps to the
-`search` label. And Git changes the files in your folder to match the branch's newest
+Two things happen. HEAD moves to that branch: `search` is now the name next to
+the word Files, above the terminal. And Git changes the files in your folder to match the branch's newest
 commit. A file the branch changed now looks the way the branch has it. Switch back, and
 it looks the way `main` has it again. In the playground, `cat home.html` on `search`
 shows Sofia's `<input placeholder="Search">`, and after `git switch main` it is gone.
