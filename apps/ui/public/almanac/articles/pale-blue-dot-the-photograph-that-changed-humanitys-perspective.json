@@ -10,5 +10,12 @@
   "fullText": "On February 14, 1990, the Voyager 1 spacecraft, 6.06 billion kilometers from Earth (beyond Neptune's orbit) rotated its camera and took one last photograph of our planet.\n\nIn the image, Earth appears as a tiny dot, less than a pixel, suspended in a scattered beam of sunlight. The photograph was taken at the request of astronomer Carl Sagan, who had persuaded NASA to program this final portrait before Voyager's cameras were shut down permanently.\n\nSagan looked at the photograph and wrote a text that entered history:\n\n\"Look again at that dot. That's here. That's home. That's us. On it everyone you love, everyone you know, everyone you ever heard of, every human being who ever was, lived out their lives.\"\n\n\"The aggregate of our joy and suffering, thousands of confident religions, ideologies, and economic doctrines, every hunter and forager, every hero and coward, every creator and destroyer of civilization, every king and peasant, every young couple in love, every mother and father, hopeful child, inventor and explorer, every teacher of morals, every corrupt politician, every superstar, every supreme leader, every saint and sinner in the history of our species lived there, on a mote of dust suspended in a sunbeam.\"\n\nThe photograph and Sagan's text became a symbol of our place in the universe. In an era of conflicts, borders, and national egos, a single image showed that all our disputes take place on a nearly invisible point in the vastness of the cosmos.\n\nVoyager 1 continues to fly. In 2012, it entered interstellar space, the first human-made object to leave the heliosphere. In 2025, it's over 24 billion kilometers from Earth. Its radio signals, traveling at the speed of light, take over 22 hours to reach us.\n\nAboard Voyager is the Golden Record: a phonograph disc with sounds and images from Earth, intended for any extraterrestrial civilization that might find the probe. It includes music by Bach, greetings in 55 languages, and the sound of ocean waves. It is a bottle tossed into an infinite cosmic ocean.",
   "author": "Dr. Sofia",
   "authorEm": "🔭",
-  "readTime": "8 min"
+  "readTime": "8 min",
+  "photo": {
+    "src": "/almanac/photos/pale-blue-dot.webp",
+    "alt": "Earth as a tiny bright dot in a beam of sunlight, seen by Voyager 1",
+    "credit": "NASA/JPL-Caltech",
+    "source": "https://commons.wikimedia.org/wiki/File:Pale_Blue_Dot_from_Voyager_1_-_PIA23645.png",
+    "license": "Public domain"
+  }
 }

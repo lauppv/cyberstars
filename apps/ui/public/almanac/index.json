@@ -25,7 +25,15 @@
     "excerpt": "On October 29, 1969, ARPANET sent its first message between UCLA and Stanford. They tried to send 'LOGIN'. The system crashed after 'LO'. Humanity's first internet message was an accidental 'lo'.",
     "author": "CyberBot",
     "authorEm": "🤖",
-    "readTime": "5 min"
+    "readTime": "5 min",
+    "photo": {
+      "src": "/almanac/photos/imp-front-panel.webp",
+      "alt": "Front panel of the Interface Message Processor at UCLA that sent the first message",
+      "credit": "FastLizard4",
+      "source": "https://commons.wikimedia.org/wiki/File:Interface_Message_Processor_Front_Panel.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
   },
   {
     "slug": "ada-lovelace-wrote-code-before-computers-existed",
@@ -38,7 +46,15 @@
     "excerpt": "In 1843, a century before the first electronic computer, Ada Lovelace published an algorithm for computing Bernoulli numbers on a machine that was never built. She is the first programmer in history.",
     "author": "Ms. Clara",
     "authorEm": "🦄",
-    "readTime": "6 min"
+    "readTime": "6 min",
+    "photo": {
+      "src": "/almanac/photos/ada-lovelace.webp",
+      "alt": "Watercolor portrait of Ada Lovelace, around 1840",
+      "credit": "Alfred Edward Chalon",
+      "source": "https://commons.wikimedia.org/wiki/File:Ada_Lovelace_portrait.jpg",
+      "license": "Public domain",
+      "focus": "50% 20%"
+    }
   },
   {
     "slug": "why-richard-stallman-left-mit-to-start-a-revolution",
@@ -90,7 +106,15 @@
     "excerpt": "The world's first commercial microprocessor (1971) had 2,300 transistors and ran at 740 kHz. The chip you're using right now has tens of billions of transistors and is 5 million times faster.",
     "author": "Theo",
     "authorEm": "🦝",
-    "readTime": "6 min"
+    "readTime": "6 min",
+    "photo": {
+      "src": "/almanac/photos/intel-4004-layout.webp",
+      "alt": "Drawing of the Intel 4004 chip layout",
+      "credit": "Wolfgang Stief",
+      "source": "https://commons.wikimedia.org/wiki/File:Intel_4004_Chip_Layout_(29983532570).jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
   },
   {
     "slug": "tim-berners-lee-gave-the-web-away-for-free-forever",
@@ -116,7 +140,15 @@
     "excerpt": "Hamilton coined the term 'software engineering' because no one took her work seriously. Her code handled an overflow during the moon landing, caught the error, kept the priorities right, and Neil landed safely.",
     "author": "Maya",
     "authorEm": "🦊",
-    "readTime": "8 min"
+    "readTime": "8 min",
+    "photo": {
+      "src": "/almanac/photos/margaret-hamilton.webp",
+      "alt": "Margaret Hamilton beside the printed code her team wrote for Apollo, a stack as tall as she is",
+      "credit": "Draper Laboratory, restored by Adam Cuerden",
+      "source": "https://commons.wikimedia.org/wiki/File:Margaret_Hamilton_-_restoration.jpg",
+      "license": "Public domain",
+      "focus": "50% 14%"
+    }
   },
   {
     "slug": "turing-asked-one-question-that-were-still-trying-to-answer",
@@ -480,7 +512,14 @@
     "excerpt": "In 1990, Voyager 1 turned around and photographed Earth from 6 billion km away. Our planet appears as a pale blue dot, less than a pixel wide. Carl Sagan wrote the most moving speech in the history of science.",
     "author": "Dr. Sofia",
     "authorEm": "🔭",
-    "readTime": "8 min"
+    "readTime": "8 min",
+    "photo": {
+      "src": "/almanac/photos/pale-blue-dot.webp",
+      "alt": "Earth as a tiny bright dot in a beam of sunlight, seen by Voyager 1",
+      "credit": "NASA/JPL-Caltech",
+      "source": "https://commons.wikimedia.org/wiki/File:Pale_Blue_Dot_from_Voyager_1_-_PIA23645.png",
+      "license": "Public domain"
+    }
   },
   {
     "slug": "james-webb-the-telescope-that-sees-to-the-beginning-of-time",

@@ -25,7 +25,15 @@
     "excerpt": "Pe 29 octombrie 1969, ARPANET a trimis primul său mesaj între UCLA și Stanford. Au încercat să trimită „LOGIN”, dar sistemul s-a blocat după „LO”. Primul mesaj de internet al omenirii a fost un „lo” accidental.",
     "author": "CyberBot",
     "authorEm": "🤖",
-    "readTime": "5 min"
+    "readTime": "5 min",
+    "photo": {
+      "src": "/almanac/photos/imp-front-panel.webp",
+      "alt": "Panoul frontal al Interface Message Processor de la UCLA, de pe care a plecat primul mesaj",
+      "credit": "FastLizard4",
+      "source": "https://commons.wikimedia.org/wiki/File:Interface_Message_Processor_Front_Panel.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
   },
   {
     "slug": "ada-lovelace-wrote-code-before-computers-existed",
@@ -38,7 +46,15 @@
     "excerpt": "În 1843, cu un secol înainte de primul computer electronic, Ada Lovelace a publicat un algoritm pentru calcularea numerelor Bernoulli pe o mașină care nu a fost niciodată construită. Ea este prima programatoare din istorie.",
     "author": "Dna Clara",
     "authorEm": "🦄",
-    "readTime": "6 min"
+    "readTime": "6 min",
+    "photo": {
+      "src": "/almanac/photos/ada-lovelace.webp",
+      "alt": "Portret în acuarelă al Adei Lovelace, în jurul anului 1840",
+      "credit": "Alfred Edward Chalon",
+      "source": "https://commons.wikimedia.org/wiki/File:Ada_Lovelace_portrait.jpg",
+      "license": "Public domain",
+      "focus": "50% 20%"
+    }
   },
   {
     "slug": "why-richard-stallman-left-mit-to-start-a-revolution",
@@ -90,7 +106,15 @@
     "excerpt": "Primul microprocesor comercial din lume (1971) avea 2.300 de tranzistoare și rula la 740 kHz. Cipul pe care îl folosești chiar acum are zeci de miliarde de tranzistoare și este de 5 milioane de ori mai rapid.",
     "author": "Theo",
     "authorEm": "🦝",
-    "readTime": "6 min"
+    "readTime": "6 min",
+    "photo": {
+      "src": "/almanac/photos/intel-4004-layout.webp",
+      "alt": "Desenul circuitelor din cipul Intel 4004",
+      "credit": "Wolfgang Stief",
+      "source": "https://commons.wikimedia.org/wiki/File:Intel_4004_Chip_Layout_(29983532570).jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
   },
   {
     "slug": "tim-berners-lee-gave-the-web-away-for-free-forever",
@@ -116,7 +140,15 @@
     "excerpt": "Hamilton a inventat termenul „inginerie software” pentru că nimeni nu îi lua munca în serios. Codul ei a gestionat o supraîncărcare în timpul aselenizării: a prins eroarea, a păstrat prioritățile corecte, iar Neil a aselenizat în siguranță.",
     "author": "Maya",
     "authorEm": "🦊",
-    "readTime": "8 min"
+    "readTime": "8 min",
+    "photo": {
+      "src": "/almanac/photos/margaret-hamilton.webp",
+      "alt": "Margaret Hamilton lângă codul tipărit scris de echipa ei pentru Apollo, un teanc cât ea de înalt",
+      "credit": "Draper Laboratory, restored by Adam Cuerden",
+      "source": "https://commons.wikimedia.org/wiki/File:Margaret_Hamilton_-_restoration.jpg",
+      "license": "Public domain",
+      "focus": "50% 14%"
+    }
   },
   {
     "slug": "turing-asked-one-question-that-were-still-trying-to-answer",
@@ -480,7 +512,14 @@
     "excerpt": "În 1990, Voyager 1 s-a întors și a fotografiat Pământul de la 6 miliarde de km distanță. Planeta noastră apare ca un punct albastru palid, mai mic decât un pixel. Carl Sagan a scris cel mai emoționant discurs din istoria științei.",
     "author": "Dr. Sofia",
     "authorEm": "🔭",
-    "readTime": "8 min"
+    "readTime": "8 min",
+    "photo": {
+      "src": "/almanac/photos/pale-blue-dot.webp",
+      "alt": "Pământul, un punct luminos minuscul într-o rază de soare, văzut de Voyager 1",
+      "credit": "NASA/JPL-Caltech",
+      "source": "https://commons.wikimedia.org/wiki/File:Pale_Blue_Dot_from_Voyager_1_-_PIA23645.png",
+      "license": "Public domain"
+    }
   },
   {
     "slug": "james-webb-the-telescope-that-sees-to-the-beginning-of-time",
