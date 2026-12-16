@@ -65,6 +65,37 @@ describe('embeddedRules', () => {
     expect(fixRule(undefined, 'en')).toEqual([]);
   });
 
+  it('sends a "fix it" lesson to where its bug shows: the rover, the board or the serial monitor', () => {
+    const rule = (slug: string, lang: 'en' | 'ro' = 'en') =>
+      fixRule(embeddedLesson('embedded', slug), lang).join('\n');
+    expect(rule('round-in-circles')).toContain('one side of the rover');
+    // Parts but no motors
+    for (const slug of ['dark-light', 'always-zero']) {
+      expect(rule(slug)).toContain('The rover does not drive in this lesson');
+      expect(rule(slug)).toContain('the board beside the code');
+      expect(rule(slug)).not.toContain('side of the rover');
+    }
+    // Nothing wired
+    for (const slug of ['old-letters', 'half-a-message']) {
+      expect(rule(slug)).toContain('Nothing is wired to the board');
+      expect(rule(slug)).not.toMatch(/\bpin\b|side of the rover|board beside/);
+      expect(rule(slug, 'ro')).toContain('nu e nimic legat la placă');
+      expect(rule(slug, 'ro')).not.toMatch(/pinul|fiecare pin|parte a roverului/);
+    }
+    expect(rule('dark-light', 'ro')).toContain('În lecția aceasta roverul nu merge');
+  });
+
+  it('keeps the place of the bug from the student wherever it shows', () => {
+    const fixes = lessons
+      .filter((l) => l.courseKey === 'embedded')
+      .map((l) => embeddedLesson('embedded', l.slug))
+      .filter((l) => l!.fix);
+    for (const lesson of fixes) {
+      expect(fixRule(lesson, 'en').join('\n')).toContain('never say which lines to compare');
+      expect(fixRule(lesson, 'ro').join('\n')).toContain('nu spune ce linii să compare');
+    }
+  });
+
   it('gives nothing of the judge: no scenario, check or label', () => {
     const all = (['en', 'ro'] as const)
       .flatMap((lang) => [...embeddedRules(circles, lang), ...fixRule(circles, lang)])

@@ -159,12 +159,12 @@ const STILL_STUCK: Record<Lang, { place: string; fix: string }> = {
   ro: {
     place:
       'Dacă e tot blocat, strânge locul (linia, apoi partea din ea), dar schimbarea o găsește el.',
-    fix: 'Dacă e tot blocat, dă-i încă un lucru de urmărit pe placă sau la rover, dar locul greșelii din program îl găsește el.',
+    fix: 'Dacă e tot blocat, dă-i încă un lucru de urmărit în rularea lui, dar locul greșelii din program îl găsește el.',
   },
   en: {
     place:
       'If they are still stuck, narrow down the place (the line, then the part of it), but leave the change itself to them.',
-    fix: 'If they are still stuck, give them one more thing to watch on the board or the rover, but leave the place of the bug in the program to them.',
+    fix: 'If they are still stuck, give them one more thing to watch in their run, but leave the place of the bug in the program to them.',
   },
 };
 
