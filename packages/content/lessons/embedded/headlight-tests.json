@@ -1,0 +1,98 @@
+{
+  "cases": [
+    {
+      "name": "One day and one night",
+      "visible": true,
+      "scenario": {
+        "seconds": 14,
+        "devices": ["lightSensor", "led"],
+        "light": [
+          {
+            "at": 0,
+            "value": 70
+          },
+          {
+            "at": 2,
+            "value": 70
+          },
+          {
+            "at": 5,
+            "value": 10
+          },
+          {
+            "at": 9,
+            "value": 10
+          },
+          {
+            "at": 12,
+            "value": 70
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 0.2,
+          "to": 3.8,
+          "label": "The light is off during the day"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 4.4,
+          "level": 1,
+          "label": "The light comes on when it gets dark"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 4.5,
+          "to": 9.6,
+          "within": 0.02,
+          "label": "The light stays on all night"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 10.4,
+          "label": "The light goes off in the morning"
+        }
+      ]
+    },
+    {
+      "name": "Just on this side of the line",
+      "scenario": {
+        "seconds": 2,
+        "devices": ["lightSensor", "led"],
+        "light": 30.5
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 0.2,
+          "label": "At 312 it isn't dark yet"
+        }
+      ]
+    },
+    {
+      "name": "Just on the other side",
+      "scenario": {
+        "seconds": 2,
+        "devices": ["lightSensor", "led"],
+        "light": 28
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 1.5,
+          "level": 1,
+          "label": "At 287 it is dark"
+        }
+      ]
+    }
+  ]
+}
