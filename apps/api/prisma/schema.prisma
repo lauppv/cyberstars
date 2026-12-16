@@ -517,6 +517,22 @@ model AnnouncementOpener {
   @@map("announcement_openers")
 }
 
+// What's new on CyberStars, written by an admin in both languages. The
+// dashboard shows each one for UPDATE_DAYS days from its day
+model Update {
+  id        Int      @id @default(autoincrement())
+  day       DateTime @db.Date
+  icon      String // one of UPDATE_ICONS
+  color     String // one of UPDATE_COLORS
+  titleEn   String   @map("title_en")
+  titleRo   String   @map("title_ro")
+  textEn    String   @map("text_en")
+  textRo    String   @map("text_ro")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("updates")
+}
+
 // A poll an admin sent to every bell. Votes are anonymous: poll_voters keeps
 // who voted, only so no one votes twice, and each option just counts its
 // votes, so nothing says who picked what. voters is a count of its own, so it
