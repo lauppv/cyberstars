@@ -57,21 +57,27 @@ const ASK_EVERY_MS = 1000;
 // Run Tests and terminal commands answer only once they're done, so while one
 // hasn't, the page asks the server every second whether it's waiting in a line,
 // until it has had its slot. A run turned away by a busy server leaves `retry`
-// on the notice.
+// on the notice. Once `left` says the page it ran on is gone, it asks no more
+// and leaves nothing there.
 export async function withRunWait<T>(
   runner: string,
   send: (runId: string) => Promise<T>,
   retry: () => void,
+  left: () => boolean = () => false,
 ): Promise<T> {
   const runId = crypto.randomUUID();
   let done = false;
   let waited = false;
   let timer: ReturnType<typeof setTimeout> | undefined;
+  const show = (wait: RunWait | null) => {
+    if (!left()) setRunWait(runner, wait);
+  };
   const ask = async () => {
+    if (left()) return;
     try {
       const { waiting } = await isRunWaiting(runId);
       if (done) return;
-      setRunWait(runner, waiting ? { kind: 'waiting' } : null);
+      show(waiting ? { kind: 'waiting' } : null);
       // Past the lines it doesn't wait again
       if (waited && !waiting) return;
       waited ||= waiting;
@@ -80,14 +86,14 @@ export async function withRunWait<T>(
     }
     if (!done) timer = setTimeout(ask, ASK_EVERY_MS);
   };
-  setRunWait(runner, null);
+  show(null);
   timer = setTimeout(ask, ASK_EVERY_MS);
   try {
     const result = await send(runId);
-    setRunWait(runner, null);
+    show(null);
     return result;
   } catch (err) {
-    setRunWait(runner, isBusy(err) ? { kind: 'busy', retry } : null);
+    show(isBusy(err) ? { kind: 'busy', retry } : null);
     throw err;
   } finally {
     done = true;

@@ -78,6 +78,8 @@ export class LiveRunner {
   private worker: RunWorker | null = null;
   /** Bumped by every Run and Stop, so an answer for an older run is dropped */
   private generation = 0;
+  /** The newest run going when the page was left: a build up to it has nobody to tell */
+  private leftAt = 0;
   private hidden = false;
   /** What the last Run was asked to play, for a Try again */
   private last: { code: string; scenario: Scenario } | null = null;
@@ -86,7 +88,8 @@ export class LiveRunner {
 
   constructor(
     private readonly deps: {
-      build: (code: string) => Promise<BuildResult>;
+      /** `left` says whether the page was left since, so a build still waiting shows nothing */
+      build: (code: string, left: () => boolean) => Promise<BuildResult>;
       createWorker: () => RunWorker;
     },
   ) {}
@@ -112,7 +115,7 @@ export class LiveRunner {
     this.set({ ...EMPTY, status: 'building' });
     let result: BuildResult;
     try {
-      result = await this.deps.build(code);
+      result = await this.deps.build(code, () => generation <= this.leftAt);
     } catch (err) {
       if (generation === this.generation) {
         this.set({ status: 'error', message: (err as Error).message });
@@ -191,6 +194,7 @@ export class LiveRunner {
 
   /** The page is leaving: the run goes with it */
   dispose(): void {
+    this.leftAt = this.generation;
     this.generation++;
     this.endWorker();
   }

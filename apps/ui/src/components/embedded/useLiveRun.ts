@@ -6,17 +6,19 @@ import { LiveRunner, type LiveState } from './liveRun';
 // The page's live runner for an embedded lesson (#753). Its build waits in
 // the sandbox's line like any run, so the notice bottom right shows while
 // every sandbox is busy, with Try again after one turned it away. The run
-// pauses while the tab is in the background and ends with the page.
+// pauses while the tab is in the background and ends with the page, and a build
+// still waiting then leaves no notice behind.
 
 export function useLiveRunner(): LiveRunner {
   const runnerId = useId();
   const [runner] = useState(() => {
     const created: LiveRunner = new LiveRunner({
-      build: (code) =>
+      build: (code, left) =>
         withRunWait(
           runnerId,
           (runId) => buildSketch(code, runId),
           () => void created.retry(),
+          left,
         ),
       createWorker: () =>
         new Worker(new URL('./simulation.worker.ts', import.meta.url), { type: 'module' }),
