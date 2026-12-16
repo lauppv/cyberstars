@@ -417,8 +417,9 @@
   user-select: none;
 }
 
-/* ===== Responsive ===== */
-@media (max-width: 900px) {
+/* ===== Responsive: by the room the shell leaves the page, not by the window,
+   since the sidebar and the tutor's panel take part of it ===== */
+@container (max-width: 900px) {
   .almanac-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -428,7 +429,7 @@
   }
 }
 
-@media (max-width: 639px) {
+@container (max-width: 639px) {
   .almanac-hero {
     flex-direction: column;
   }

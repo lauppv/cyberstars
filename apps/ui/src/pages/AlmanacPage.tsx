@@ -190,7 +190,7 @@ export function AlmanacPage() {
   );
 
   const card = (a: AlmanacCard, i: number) => (
-    // On a phone the two columns become one, back in the list's own order
+    // In a narrow room the two columns become one, back in the list's own order
     <article className="almanac-article panel card-glow" key={a.slug} style={{ order: i }}>
       <StoryPhoto card={a} />
       <div className="article-body">
