@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router';
+import { render, screen, fireEvent, within } from '@testing-library/react';
+import { Link, MemoryRouter, Route, Routes } from 'react-router';
 import i18n from 'i18next';
 
 vi.mock('../context/AuthContext', () => ({
@@ -105,6 +105,7 @@ function renderAt(path = '/almanac') {
 describe('AlmanacPage', () => {
   // The language is a global i18n singleton; reset it so the ro test can't leak.
   afterEach(async () => {
+    vi.unstubAllGlobals();
     await i18n.changeLanguage('en');
   });
 
@@ -269,6 +270,44 @@ describe('AlmanacPage', () => {
     fireEvent.click(screen.getByRole('link', { name: 'Back to the Almanac' }));
     expect(await screen.findByText('Article 11')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Filter by topic: History' })).toBeInTheDocument();
+  });
+
+  it.each(['Back to the Almanac', 'Almanac'])(
+    'comes back through "%s" to the card the reader left',
+    async (link) => {
+      renderAt('/almanac?topic=history&page=2');
+      const card = await screen.findByRole('link', { name: 'Article 11' });
+      vi.stubGlobal('scrollY', 700);
+      fireEvent.click(card);
+      await screen.findByText('Body A');
+      vi.mocked(window.scrollTo).mockClear();
+      fireEvent.click(
+        within(screen.getByRole(link === 'Almanac' ? 'banner' : 'main')).getByRole('link', {
+          name: link,
+        }),
+      );
+      await screen.findByText('Article 11');
+      expect(window.scrollTo).toHaveBeenCalledExactlyOnceWith(0, 700);
+    },
+  );
+
+  it('starts at the top when the Almanac is opened anew', async () => {
+    const { unmount } = renderAt();
+    await screen.findByText('Article 0');
+    vi.stubGlobal('scrollY', 700);
+    unmount();
+    vi.mocked(window.scrollTo).mockClear();
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Routes>
+          <Route path="/" element={<Link to="/almanac">Open</Link>} />
+          <Route path="/almanac" element={<AlmanacPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole('link', { name: 'Open' }));
+    await screen.findByText('Article 0');
+    expect(window.scrollTo).not.toHaveBeenCalled();
   });
 });
 

@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useLayoutEffect } from 'react';
 import type { ReactNode } from 'react';
-import { Link, useLocation, useSearchParams } from 'react-router';
+import { Link, useLocation, useNavigationType, useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Topbar } from '../components/layout/Topbar';
@@ -116,13 +116,21 @@ function StoryPhoto({ card, eager = false }: { card: AlmanacCard; eager?: boolea
   );
 }
 
+// How far down the list was when the reader left it, and which topic and page
+// it showed
+let leftAt: { list: string; y: number } | null = null;
+
 export function AlmanacPage() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language === 'ro' ? 'ro' : 'en';
   // The topic and the page are in the address, so the way back from an article
   // leads to the same place in the list
   const [params, setParams] = useSearchParams();
-  const { search } = useLocation();
+  const { search, state } = useLocation();
+  // Only a way back (the browser's, or an article's own links) returns to the
+  // card; the Almanac opened anew starts at its top
+  const goesBack = useNavigationType() === 'POP' || !!(state as { back?: boolean } | null)?.back;
+  const [returnTo] = useState(() => (goesBack && leftAt?.list === search ? leftAt.y : null));
   const asked = params.get('topic') ?? 'all';
   const filter = (TOPICS as readonly string[]).includes(asked) ? asked : 'all';
   // A pick moves the filter between the read of the day and the list's head
@@ -140,6 +148,19 @@ export function AlmanacPage() {
       .then(setExtras)
       .catch(() => setExtras({ funFacts: [], quotes: [] }));
   }, [lang]);
+
+  useLayoutEffect(
+    () => () => {
+      leftAt = { list: search, y: window.scrollY };
+    },
+    [search],
+  );
+
+  // The page is tall enough to scroll only once the cards are on it
+  const ready = !!cards && !!extras;
+  useLayoutEffect(() => {
+    if (ready && returnTo !== null) window.scrollTo(0, returnTo);
+  }, [ready, returnTo]);
 
   const show = (topic: string, p: number) => {
     const next = new URLSearchParams();

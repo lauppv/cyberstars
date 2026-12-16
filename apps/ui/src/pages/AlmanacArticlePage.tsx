@@ -34,7 +34,7 @@ export function AlmanacArticlePage() {
 
   const { story } = loaded;
   const back = (
-    <Link className="story-back" to={`/almanac${list}`}>
+    <Link className="story-back" to={`/almanac${list}`} state={{ back: true }}>
       <ArrowLeft size={14} aria-hidden="true" />
       {t('almanac.back')}
     </Link>
@@ -58,6 +58,7 @@ export function AlmanacArticlePage() {
         breadcrumb={{
           course: t('nav.almanac'),
           courseHref: `/almanac${list}`,
+          courseState: { back: true },
           lesson: story.title,
         }}
       />
