@@ -5,6 +5,7 @@ import { describe, it, expect, vi, beforeEach, beforeAll, afterAll } from 'vites
 import { parseScenario } from '@cyberstars/embedded-sim/scenario';
 import { simulate, type Report } from '@cyberstars/embedded-sim/simulation';
 import type { PinEntry } from '@cyberstars/embedded-sim/pin-trace';
+import { CLOCK_HZ } from '@cyberstars/embedded-sim/wiring';
 import type { EmbeddedCheck, EmbeddedTestCase } from '@cyberstars/shared/embeddedTests';
 
 const { mockDockerExec, mockConverse, mockKillLeftovers } = vi.hoisted(() => ({
@@ -214,6 +215,18 @@ describe('the checks on a pin', { timeout: 180_000 }, () => {
     // Pin 4 went HIGH in setup, before pin 8 spent the run's entries
     expect(miss({ kind: 'level', pin: 4, at: 3.2, level: 1, label }, noisy)).toBeNull();
     expect(miss({ kind: 'noCrash', label }, noisy)).toBeNull();
+  });
+
+  it('reads a pin that changed too often up to where its trace stops', () => {
+    const noisy = run('noisy', { seconds: 3.5, devices: ['motors'] });
+    const pin8 = noisy.pins.find((p) => p.pin === 8)!;
+    const last = pin8.entries.at(-1)!;
+    const until = ('at' in last ? last.at : last.to) / CLOCK_HZ;
+    const high = (to: number) => miss({ kind: 'neverHigh', pin: 8, to, label }, noisy);
+    expect(pin8.truncated).toBe(true);
+    expect(high(until * 0.9)).toMatchObject({ expected: 'never HIGH' });
+    expect(high(until + 0.1)).toBe('busy');
+    expect(high(3.5)).toBe('busy');
   });
 });
 
