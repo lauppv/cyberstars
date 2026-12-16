@@ -98,6 +98,17 @@ describe('reading a repository', () => {
       expect(pushed()).toEqual({ a: false, b: false });
     });
 
+    it('knows what is on a remote just added, before the first fetch', () => {
+      const addAgain = 'git remote remove origin && git remote add origin ../origin.git';
+      sh(`cd r && git push -q origin main && ${addAgain}`);
+      expect(pushed()).toEqual({ a: true, b: true });
+      // A teammate's newer commit, which this repository doesn't have
+      sh('git clone -q -b main origin.git mate && cd mate && echo 2 > a && git commit -qam two');
+      sh('cd mate && git push -q');
+      sh('cd r && echo 2 > b && git commit -qam mine');
+      expect(pushed()).toEqual({ a: true, b: false });
+    });
+
     it('tells a commit not pushed yet from one that is', () => {
       sh('cd r && git push -qu origin main && echo 2 > b && git commit -qam two');
       expect(pushed()).toEqual({ a: true, b: false });

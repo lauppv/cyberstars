@@ -59,18 +59,35 @@ top=$(g rev-parse --show-toplevel) || {
   top=$(g rev-parse --absolute-git-dir)
   [ "$(g rev-parse --is-bare-repository)" = true ] || top=$(dirname -- "$top")
 }
-if [ -n "$remote" ]; then
-  url=$(g remote get-url "$remote")
+# Runs "$@" in the remote's folder, on its repository; nothing if it has none
+at_remote() {
   (
-    cd -- "$top" && cd -- "$(printf %s "$url" | sed 's|^file://||')" 2>/dev/null || exit 0
+    cd -- "$top" && cd -- "$(g remote get-url "$remote" | sed 's|^file://||')" 2>/dev/null || exit 0
     GIT_DIR=.; [ -d .git ] && GIT_DIR=.git
     export GIT_DIR
     g rev-parse -q --git-dir >/dev/null || exit 0
-    printf '\1remote\0%s\0' "$(printf %s "$remote" | cut -c1-${LINE_BYTES})"
-    printf '\1remoteLabels\0'; labels refs/heads refs/tags
-    printf '\1remoteCommits\0'; commits ${LIMITS.remoteCommits + 1} --branches --tags
+    "$@"
   )
-fi
+}
+remote_view() {
+  printf '\1remote\0%s\0' "$(printf %s "$remote" | cut -c1-${LINE_BYTES})"
+  printf '\1remoteLabels\0'; labels refs/heads refs/tags
+  printf '\1remoteCommits\0'; commits ${LIMITS.remoteCommits + 1} --branches --tags
+}
+remote_branches() { g for-each-ref --format='^%(objectname)' refs/heads; }
+remote_objects() { cd -- "$(g rev-parse --git-path objects)" && pwd; }
+[ -z "$remote" ] || at_remote remote_view
+# The commits of HEAD that no branch of the remote holds, as this repository
+# last saw them. A remote just added was never seen, so its own branches are
+# read, with its objects: they may be commits this repository doesn't have
+unpushed() {
+  if [ -n "$(g for-each-ref --count=1 "refs/remotes/$remote/")" ]; then
+    g rev-list HEAD --not --remotes="$remote"
+  else
+    { echo HEAD; at_remote remote_branches; } |
+      GIT_ALTERNATE_OBJECT_DIRECTORIES=$(at_remote remote_objects) g rev-list --stdin
+  fi
+}
 # A path may hold any character but NUL, so each gets a space before it, or one
 # starting with \1 would open a section
 paths() { head -z -n $1 | cut -z -c1-${LINE_BYTES} | sed -z 's/^/ /'; }
@@ -78,12 +95,11 @@ if [ "$work" = true ]; then
   printf '\1top\0%s\0' "$(printf %s "$top" | cut -c1-${LINE_BYTES})"
   printf '\1tracked\0'; g -C "$top" ls-files -z --deduplicate | paths ${LIMITS.files + 1}
   if [ -n "$remote" ]; then
-    # What only this repository has: the files changed by the commits that no
-    # branch of the remote holds, as this repository last saw them. A merge
-    # counts for the files it changed from each of its sides, not for those it
-    # brought in from one
+    # What only this repository has: the files its unpushed commits changed. A
+    # merge counts for the files it changed from each of its sides, not for
+    # those it brought in from one
     printf '\1unpushed\0'
-    g rev-list HEAD --not --remotes="$remote" |
+    unpushed |
       g diff-tree --stdin --root -r -c --name-only --no-renames --no-commit-id -z |
       sort -zu | paths ${UNPUSHED_PATHS}
   fi
