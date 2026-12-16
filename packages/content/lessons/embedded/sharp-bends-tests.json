@@ -1,0 +1,77 @@
+{
+  "cases": [
+    {
+      "name": "The corkscrew",
+      "visible": true,
+      "scenario": {
+        "seconds": 18,
+        "devices": ["motors", "lineSensor"],
+        "line": {
+          "from": {
+            "x": -0.05,
+            "z": 0,
+            "heading": 0
+          },
+          "parts": [
+            {
+              "straight": 2
+            },
+            {
+              "turn": 90,
+              "radius": 0.35
+            },
+            {
+              "straight": 1.5
+            },
+            {
+              "turn": -90,
+              "radius": 0.35
+            },
+            {
+              "straight": 2
+            }
+          ]
+        }
+      },
+      "checks": [
+        {
+          "kind": "line",
+          "label": "Dusty gets around the sharp bends and to the end in time"
+        }
+      ]
+    },
+    {
+      "name": "The other way round",
+      "scenario": {
+        "seconds": 10,
+        "seed": 3,
+        "devices": ["motors", "lineSensor"],
+        "line": {
+          "from": {
+            "x": -0.05,
+            "z": 0,
+            "heading": 0
+          },
+          "parts": [
+            {
+              "straight": 0.8
+            },
+            {
+              "turn": -90,
+              "radius": 0.35
+            },
+            {
+              "straight": 1
+            }
+          ]
+        }
+      },
+      "checks": [
+        {
+          "kind": "line",
+          "label": "A bend to the left first works too"
+        }
+      ]
+    }
+  ]
+}
