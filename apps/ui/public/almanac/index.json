@@ -123,8 +123,8 @@
     "year": "1991",
     "emoji": "🌐",
     "grad": "linear-gradient(135deg,#103a3a,#1f7a7a)",
-    "title": "Tim Berners-Lee gave the Web away, for free, forever",
-    "excerpt": "In 1993 CERN published the Web's source code into the public domain. Tim Berners-Lee never patented it. No royalties, no permissions. That single decision made the modern internet possible.",
+    "title": "Tim Berners-Lee made the Web and gave it to everyone for free",
+    "excerpt": "His boss wrote \"vague, but exciting\" on the idea. A few years later, the whole world was using it.",
     "author": "Sam",
     "authorEm": "🦉",
     "readTime": "7 min"
@@ -197,7 +197,7 @@
     "emoji": "🌍",
     "grad": "linear-gradient(135deg,#1a2a3a,#2f4f7a)",
     "title": "How DNS works: the phone book of the internet",
-    "excerpt": "You type a name, but computers need a number. DNS finds the right number for you, in less than a second.",
+    "excerpt": "You type a name, but computers need a number. DNS finds it for you, so fast that you don't notice.",
     "author": "Mr. Noah",
     "authorEm": "🌐",
     "readTime": "8 min"
@@ -274,8 +274,8 @@
     "year": "2011",
     "emoji": "🧅",
     "grad": "linear-gradient(135deg,#1a1a2a,#3a2f5a)",
-    "title": "The Silk Road: when the dark web became a marketplace",
-    "excerpt": "Ross Ulbricht built an anonymous marketplace using Tor and Bitcoin. For two years, you could buy anything. Then the FBI caught him in a public library with his laptop open.",
+    "title": "Silk Road: a secret market on the internet",
+    "excerpt": "Its owner thought that nobody could find him. The police found him in a public library.",
     "author": "Mr. Noah",
     "authorEm": "🕵️",
     "readTime": "9 min"
@@ -352,8 +352,8 @@
     "year": "1858",
     "emoji": "🔌",
     "grad": "linear-gradient(135deg,#1a2a2a,#2f5a6a)",
-    "title": "How submarine cables connect continents: the internet's hidden backbone",
-    "excerpt": "97% of intercontinental data travels through cables on the ocean floor. There are over 500 of them, totaling 1.3 million km. And they're only as thick as a garden hose.",
+    "title": "Cables under the sea: how the internet crosses the ocean",
+    "excerpt": "The internet between continents does not come from space. It comes through cables as thick as a garden hose.",
     "author": "Mr. Noah",
     "authorEm": "⚓",
     "readTime": "8 min"
@@ -619,8 +619,8 @@
     "year": "1983",
     "emoji": "📡",
     "grad": "linear-gradient(135deg,#1a2a3a,#2a5a7a)",
-    "title": "TCP/IP: the protocol that glued the internet together",
-    "excerpt": "On January 1, 1983, ARPANET switched to TCP/IP. This single protocol change unified dozens of incompatible networks into one internet. It's the reason your phone can talk to a server on the other side of the planet.",
+    "title": "TCP/IP: the rules that made many networks into one internet",
+    "excerpt": "Every network spoke its own language. Two engineers found a way for all of them to understand each other.",
     "author": "CyberBot",
     "authorEm": "🤖",
     "readTime": "8 min"
@@ -1378,8 +1378,8 @@
     "year": "1978",
     "emoji": "📧",
     "grad": "linear-gradient(135deg,#103a3a,#1f7a7a)",
-    "title": "The first spam email: an ad sent to the whole network",
-    "excerpt": "In May 1978, a marketing manager sent one email to hundreds of people on the ARPANET to invite them to see new computers. They were not happy, and it became the first spam.",
+    "title": "The first spam: one advertisement to about 400 people",
+    "excerpt": "In May 1978, a seller thought it was a smart idea. Almost everybody was angry.",
     "author": "Sam",
     "authorEm": "🦉",
     "readTime": "4 min"
