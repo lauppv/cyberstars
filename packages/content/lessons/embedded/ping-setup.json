@@ -1,0 +1,28 @@
+{
+  "seconds": 20,
+  "devices": ["distanceSensor"],
+  "rocks": [
+    {
+      "x": 0,
+      "z": 1.5,
+      "r": 0.4
+    }
+  ],
+  "scope": {
+    "pins": [9, 10],
+    "trigger": {
+      "pin": 9
+    },
+    "span": 0.01,
+    "readings": [
+      {
+        "kind": "pulse",
+        "pin": 9
+      },
+      {
+        "kind": "period",
+        "pin": 9
+      }
+    ]
+  }
+}

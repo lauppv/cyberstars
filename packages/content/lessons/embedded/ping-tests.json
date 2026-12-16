@@ -1,0 +1,59 @@
+{
+  "cases": [
+    {
+      "name": "The questions",
+      "visible": true,
+      "scenario": {
+        "seconds": 2,
+        "devices": ["distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.5,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "blink",
+          "pin": 9,
+          "period": 0.1,
+          "within": 0.03,
+          "label": "A pulse goes out on TRIG ten times a second"
+        },
+        {
+          "kind": "duty",
+          "pin": 9,
+          "duty": 0,
+          "within": 0.002,
+          "label": "The pulses on TRIG are very short"
+        }
+      ]
+    },
+    {
+      "name": "The answers",
+      "visible": true,
+      "scenario": {
+        "seconds": 4,
+        "devices": ["distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "blink",
+          "pin": 10,
+          "period": 0.1,
+          "within": 0.03,
+          "label": "The sensor understands every question and answers on ECHO"
+        }
+      ]
+    }
+  ]
+}
