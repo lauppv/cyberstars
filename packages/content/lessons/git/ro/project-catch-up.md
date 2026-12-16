@@ -18,93 +18,6 @@ git fetch
 git rebase origin/main
 ```
 
-```repo
-{
-  "steps": [
-    {
-      "caption": "Cele două commit-uri ale tale pornesc din Add a lesson about loops. Commit-ul Sofiei e nou pe server.",
-      "command": "git fetch",
-      "commits": [
-        {
-          "id": "c3",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Fix the heading colour"
-        },
-        {
-          "id": "s2",
-          "parents": [
-            "s1"
-          ],
-          "subject": "Add an example list"
-        },
-        {
-          "id": "s1",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add a lesson about lists"
-        },
-        {
-          "id": "c1",
-          "parents": [],
-          "subject": "Add a lesson about loops"
-        }
-      ],
-      "branches": {
-        "main": "c1",
-        "lists": "s2"
-      },
-      "head": "lists",
-      "remotes": {
-        "origin/main": "c3"
-      }
-    },
-    {
-      "caption": "Commit-urile tale sunt făcute din nou peste al Sofiei. O singură linie dreaptă.",
-      "command": "git rebase origin/main",
-      "commits": [
-        {
-          "id": "s4",
-          "parents": [
-            "s3"
-          ],
-          "subject": "Add an example list"
-        },
-        {
-          "id": "s3",
-          "parents": [
-            "c3"
-          ],
-          "subject": "Add a lesson about lists"
-        },
-        {
-          "id": "c3",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Fix the heading colour"
-        },
-        {
-          "id": "c1",
-          "parents": [],
-          "subject": "Add a lesson about loops"
-        }
-      ],
-      "branches": {
-        "main": "c1",
-        "lists": "s4"
-      },
-      "head": "lists",
-      "remotes": {
-        "origin/main": "c3"
-      }
-    }
-  ]
-}
-```
-
 Încearcă în locul de joacă. În repo-ul lui de exerciții, branch-ul tău `lists` are două
 commit-uri, iar Sofia a făcut între timp push la o reparație pe `main`:
 
@@ -117,8 +30,30 @@ From /home/student/server/practice
    017afad..21320f5  main       -> origin/main
 ```
 
-Asta e `git fetch`. Apoi `git rebase origin/main` răspunde
-`Successfully rebased and updated refs/heads/lists.`
+Asta e `git fetch`. Acum istoricul are două linii, a ta și a Sofiei:
+
+```bash
+git log --oneline --graph --all --decorate -4
+```
+
+```text
+* 21320f5 (origin/main, origin/HEAD) Fix the heading colour
+| * f16ba9a (HEAD -> lists) Add an example list
+| * 4917e06 Add a lesson about lists
+|/
+* 017afad (main) Add a lesson about loops
+```
+
+Apoi `git rebase origin/main` răspunde
+`Successfully rebased and updated refs/heads/lists.`, iar aceeași comandă arată o singură
+linie dreaptă, cu cele două commit-uri ale tale peste al Sofiei:
+
+```text
+* c601e61 (HEAD -> lists) Add an example list
+* 4a2c854 Add a lesson about lists
+* 21320f5 (origin/main, origin/HEAD) Fix the heading colour
+* 017afad (main) Add a lesson about loops
+```
 
 Branch-ul tău nu e încă pe server, așa că rebase-ul e sigur: nimeni altcineva nu are
 commit-urile astea.

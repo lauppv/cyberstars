@@ -1,9 +1,9 @@
 import type { Page } from '@playwright/test';
 import { test, expect } from '../fixtures/test.js';
 
-// The Git course (#703): real git in the lesson's sandbox, its repository drawn
-// beside the terminal after every command, and a conflict solved in the file
-// panel. The course is closed on production only, so a student opens it here.
+// The Git course (#703): real git in the lesson's sandbox, each file's place
+// listed above the terminal after every command, and a conflict solved in the
+// file panel. The course is closed on production only, so a student opens it here.
 
 async function run(page: Page, command: string) {
   const input = page.locator('form input').last();
@@ -11,24 +11,27 @@ async function run(page: Page, command: string) {
   await input.press('Enter');
 }
 
-const repository = (page: Page) => page.getByRole('region', { name: 'The repository' });
+test('a file goes from untracked to the remote in the list', async ({ authedPage: page }) => {
+  await page.goto('/lesson/git/git-push');
+  const list = page.getByRole('region', { name: 'The files of the repository' });
+  const row = (name: string) => list.getByRole('listitem').filter({ hasText: name });
+  // The setup's files are listed before the first command
+  await expect(row('about.html')).toContainText('committed, not on the remote', {
+    timeout: 30_000,
+  });
+  await expect(row('index.html')).toHaveText('index.htmlon the remote');
 
-test('a commit and a merge show up in the graph', async ({ authedPage: page }) => {
-  await page.goto('/lesson/git/merge-commit');
-  await expect(page.locator('form input').last()).toBeVisible({ timeout: 30_000 });
-  // The setup's history is drawn before the first command
-  await expect(repository(page).getByText('Add the loops lesson')).toBeVisible({ timeout: 15_000 });
-
-  await run(
-    page,
-    'echo "Ada" > players.txt && git add players.txt && git commit -q -m "Add the players"',
-  );
-  await expect(repository(page).getByText('Add the players')).toBeVisible({ timeout: 15_000 });
-
-  await run(page, 'git merge --no-edit leaderboard-colors');
-  await expect(repository(page).getByText("Merge branch 'leaderboard-colors'")).toBeVisible({
+  await run(page, 'echo Ada > players.txt');
+  await expect(row('players.txt')).toContainText('untracked', { timeout: 15_000 });
+  await run(page, 'git add players.txt');
+  await expect(row('players.txt')).toHaveText('players.txtstaged', { timeout: 15_000 });
+  await run(page, 'git commit -q -m "Add the players"');
+  await expect(row('players.txt')).toContainText('committed, not on the remote', {
     timeout: 15_000,
   });
+  await run(page, 'git push');
+  await expect(row('players.txt')).toHaveText('players.txton the remote', { timeout: 15_000 });
+  await expect(row('about.html')).toHaveText('about.htmlon the remote');
 });
 
 test('a merge conflict is solved in the file panel', async ({ authedPage: page }) => {
@@ -41,6 +44,7 @@ test('a merge conflict is solved in the file panel', async ({ authedPage: page }
   });
 
   const files = page.getByRole('region', { name: 'The files of your home folder' });
+  await expect(files.getByText('in conflict')).toBeVisible();
   await files.getByRole('button', { name: 'index.html', exact: true }).click();
   const editor = files.locator('.cm-content');
   await expect(editor).toContainText('<<<<<<< HEAD', { timeout: 15_000 });
@@ -56,9 +60,7 @@ test('a merge conflict is solved in the file panel', async ({ authedPage: page }
   });
 
   await run(page, 'git add index.html && git commit -q --no-edit');
-  await expect(repository(page).getByText("Merge branch 'new-title'")).toBeVisible({
-    timeout: 15_000,
-  });
+  await expect(files.getByText('in conflict')).toHaveCount(0, { timeout: 15_000 });
   // The commit holds the file as saved in the panel, with no marker left (the
   // sum keeps the typed command from matching the line it prints)
   await run(

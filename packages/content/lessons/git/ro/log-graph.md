@@ -39,7 +39,8 @@ Hai să-l citim de jos în sus, cum a crescut istoricul. Fiecare `*` e un commit
 branch al lui și nu se unește cu nimic. Celelalte două părți au primit
 `Add a search box` și `Add kim to the scores`, iar sus se unesc din nou în commit-ul de
 merge. Fără `--all`, titlul roșu al Camillei n-ar apărea deloc. E
-același desen ca graful din panou, făcut din litere.
+același fel de desen ca în lecțiile astea, făcut din litere. De acum îl folosești pe el în
+locul lor, cum fac programatorii în fiecare zi.
 
 Adaugă `--decorate` ca să vezi numele branch-urilor lângă commit-urile lor.
 

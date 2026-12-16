@@ -50,7 +50,7 @@ git show 018aa37
 ### Numărând înapoi
 
 E plictisitor să copiezi id-uri și e ușor să greșești unul. Așa că Git te lasă și să
-numeri înapoi de unde ești. Cunoști **HEAD** din panou: e locul în care ești acum, aici
+numeri înapoi de unde ești. **HEAD** e numele locului în care ești acum, aici
 cel mai nou commit. Adaugă `~` și un număr ca să mergi înapoi: `HEAD~1` e un commit
 înainte de HEAD, iar `HEAD~2` e cu două commit-uri înainte.
 

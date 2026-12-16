@@ -27,10 +27,11 @@ Changes to be committed:
 
 `git rm` răspunde întâi `rm 'scores.txt'`: fișierul a dispărut din folder. Apoi
 `git status` arată ștergerea în staging, gata pentru un commit ca
-`git commit -m "Remove the scores"`. În panoul locului de joacă e un `D` la În staging.
+`git commit -m "Remove the scores"`. În lista de fișiere scrie
+„șters, staged”.
 
 Dacă ștergi fișierul altfel, cu `rm` sau dintr-un manager de fișiere, `git status` îl
-arată ca `deleted:`, dar nu în staging. În panou e un `D` la Modificate. Poți totuși să
+arată ca `deleted:`, dar nu în staging. În listă scrie „șters, unstaged”. Poți totuși să
 pui ștergerea în staging, cu `git rm scores.txt` sau cu `git add scores.txt`. Da,
 `add`, pentru un fișier care nu mai există: pui în cutie schimbarea „fișierul ăsta a
 fost șters”.

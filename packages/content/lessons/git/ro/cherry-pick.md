@@ -34,151 +34,24 @@ a964b71 Add kim to the scores
 3f2dd18 Try a red heading
 ```
 
-Pe `main`, `git cherry-pick a964b71` răspunde cu copia, id-ul ei nou și Diego ca autor,
-iar `git log --oneline -2` arată `Add kim to the scores` deasupra lui `main`.
+Pe `main`, `git cherry-pick a964b71` răspunde cu copia, id-ul ei nou și Diego ca autor.
+Apoi uită-te la ambele branch-uri:
 
-```guess
-{
-  "command": "git cherry-pick fbc9a3f",
-  "answer": 0,
-  "why": "Cherry-pick copiază acel singur commit pe main, ca un commit nou. Branch-ul experiments le păstrează pe toate trei.",
-  "choices": [
-    {
-      "commits": [
-        {
-          "id": "m2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add margaret to the leaderboard"
-        },
-        {
-          "id": "e3",
-          "parents": [
-            "e2"
-          ],
-          "subject": "Try a blue theme"
-        },
-        {
-          "id": "e2",
-          "parents": [
-            "e1"
-          ],
-          "subject": "Add margaret to the leaderboard"
-        },
-        {
-          "id": "e1",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Try a red theme"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a footer"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Make the title bigger"
-        }
-      ],
-      "branches": {
-        "main": "m2",
-        "experiments": "e3"
-      },
-      "head": "main"
-    },
-    {
-      "commits": [
-        {
-          "id": "e3",
-          "parents": [
-            "e2"
-          ],
-          "subject": "Try a blue theme"
-        },
-        {
-          "id": "e2",
-          "parents": [
-            "e1"
-          ],
-          "subject": "Add margaret to the leaderboard"
-        },
-        {
-          "id": "e1",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Try a red theme"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a footer"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Make the title bigger"
-        }
-      ],
-      "branches": {
-        "main": "e3",
-        "experiments": "e3"
-      },
-      "head": "main"
-    },
-    {
-      "commits": [
-        {
-          "id": "e3",
-          "parents": [
-            "e2"
-          ],
-          "subject": "Try a blue theme"
-        },
-        {
-          "id": "e2",
-          "parents": [
-            "e1"
-          ],
-          "subject": "Add margaret to the leaderboard"
-        },
-        {
-          "id": "e1",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Try a red theme"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a footer"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Make the title bigger"
-        }
-      ],
-      "branches": {
-        "main": "e2",
-        "experiments": "e3"
-      },
-      "head": "main"
-    }
-  ]
-}
+```bash
+git log --oneline --graph --all --decorate -5
 ```
+
+```text
+* 4f4da44 (HEAD -> main) Add kim to the scores
+| * eb8b3e9 (tests) Try a blue heading
+| * a964b71 Add kim to the scores
+| * 3f2dd18 Try a red heading
+|/
+* 017afad Add a lesson about loops
+```
+
+`Add kim to the scores` apare acum de două ori: originalul pe `tests`, care și-a păstrat
+toate trei commit-urile, și copia pe `main`.
 
 Copia primește un id nou: aceeași schimbare, dar alt părinte, deci alt id. Și un
 cherry-pick poate avea un conflict. Îl rezolvi ca de obicei și termini cu

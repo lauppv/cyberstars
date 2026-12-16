@@ -29,8 +29,8 @@ bea0828 Add the scores
 b07ca94 Start the practice site
 ```
 
-Remember the short id? It is the first seven characters of the full id, the same code
-you see in the panel next to each dot. Git accepts it anywhere the full id works.
+Remember the short id? It is the first seven characters of the full id, the code
+you met in the first lesson. Git accepts it anywhere the full id works.
 
 To see only the newest few commits, give a number with `-n`: `git log -n 3` shows
 three. There is an even shorter way to write it, `-3`:

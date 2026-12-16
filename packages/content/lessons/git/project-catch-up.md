@@ -17,93 +17,6 @@ git fetch
 git rebase origin/main
 ```
 
-```repo
-{
-  "steps": [
-    {
-      "caption": "Your two commits start from Add a lesson about loops. Sofia's commit is new on the server.",
-      "command": "git fetch",
-      "commits": [
-        {
-          "id": "c3",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Fix the heading colour"
-        },
-        {
-          "id": "s2",
-          "parents": [
-            "s1"
-          ],
-          "subject": "Add an example list"
-        },
-        {
-          "id": "s1",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add a lesson about lists"
-        },
-        {
-          "id": "c1",
-          "parents": [],
-          "subject": "Add a lesson about loops"
-        }
-      ],
-      "branches": {
-        "main": "c1",
-        "lists": "s2"
-      },
-      "head": "lists",
-      "remotes": {
-        "origin/main": "c3"
-      }
-    },
-    {
-      "caption": "Your commits are made again on top of Sofia's. One straight line.",
-      "command": "git rebase origin/main",
-      "commits": [
-        {
-          "id": "s4",
-          "parents": [
-            "s3"
-          ],
-          "subject": "Add an example list"
-        },
-        {
-          "id": "s3",
-          "parents": [
-            "c3"
-          ],
-          "subject": "Add a lesson about lists"
-        },
-        {
-          "id": "c3",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Fix the heading colour"
-        },
-        {
-          "id": "c1",
-          "parents": [],
-          "subject": "Add a lesson about loops"
-        }
-      ],
-      "branches": {
-        "main": "c1",
-        "lists": "s4"
-      },
-      "head": "lists",
-      "remotes": {
-        "origin/main": "c3"
-      }
-    }
-  ]
-}
-```
-
 Try it in the playground. In its practice repository your branch `lists` has two
 commits, and Sofia pushed a fix to `main` since:
 
@@ -116,8 +29,30 @@ From /home/student/server/practice
    017afad..21320f5  main       -> origin/main
 ```
 
-That is `git fetch`. Then `git rebase origin/main` answers
-`Successfully rebased and updated refs/heads/lists.`
+That is `git fetch`. Now the history has two lines, yours and Sofia's:
+
+```bash
+git log --oneline --graph --all --decorate -4
+```
+
+```text
+* 21320f5 (origin/main, origin/HEAD) Fix the heading colour
+| * f16ba9a (HEAD -> lists) Add an example list
+| * 4917e06 Add a lesson about lists
+|/
+* 017afad (main) Add a lesson about loops
+```
+
+Then `git rebase origin/main` answers
+`Successfully rebased and updated refs/heads/lists.`, and the same command shows one
+straight line, your two commits on top of Sofia's:
+
+```text
+* c601e61 (HEAD -> lists) Add an example list
+* 4a2c854 Add a lesson about lists
+* 21320f5 (origin/main, origin/HEAD) Fix the heading colour
+* 017afad (main) Add a lesson about loops
+```
 
 Your branch isn't on the server yet, so rebasing it is safe: nobody else has these
 commits.

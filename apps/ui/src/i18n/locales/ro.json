@@ -424,7 +424,7 @@
       },
       "git": {
         "title": "Git",
-        "text": "Intri în echipa care construiește CyberStars și înveți Git pe codul ei, cu un desen care îți arată pe loc ce face fiecare comandă cu istoricul.",
+        "text": "Intri în echipa care construiește CyberStars și înveți Git pe codul ei, într-un terminal adevărat, cu comenzile pe care un programator le scrie în fiecare zi.",
         "picture": "O lecție de Git: git merge leaderboard-colors în terminal, apoi graful commit-urilor, cu commit-ul de merge pe main și branch-ul pe care l-a adus."
       },
       "projects": {
@@ -646,7 +646,7 @@
       "trees-graphs": "Structurile din spatele folderelor, hărților și rețelelor, predate în Python, Java sau C: fiecare lecție există în toate trei și poți schimba limbajul la oricare dintre ele.",
       "web": "Construiești pagini web de la zero: structura cu HTML, aspectul cu CSS, apoi le dai viață cu JavaScript.",
       "web-dev": "Construiești un site al tău, pagină cu pagină: scrii fiecare pagină în HTML, îi dai aspect cu CSS, apoi îi dai viață cu JavaScript și o vezi cum se schimbă pe măsură ce scrii.",
-      "git": "Intri în echipa care face CyberStars și înveți Git pe codul ei: îți salvezi munca în commituri, repari greșeli, lucrezi pe branch-uri, colaborezi cu colegii și recuperezi munca pierdută, într-un terminal adevărat, cu istoricul desenat live.",
+      "git": "Intri în echipa care face CyberStars și înveți Git pe codul ei: îți salvezi munca în commituri, repari greșeli, lucrezi pe branch-uri, colaborezi cu colegii și recuperezi munca pierdută, într-un terminal adevărat, cu comenzile pe care un programator le scrie în fiecare zi.",
       "embedded": "Scrii C pentru un cip mic și conduci un rover pe Marte, direct în browser: îi aprinzi luminile, îi pornești motoarele, îi citești senzorii, răspunzi la semnalele de la bază și îi păstrezi bateria. E bine să știi deja puțin C, pentru că aici înveți ce îi trebuie unui cip."
     },
     "lessons_few": "lecții",
@@ -1606,34 +1606,30 @@
     "foundInTitle": "Unde se folosește"
   },
   "gitRepo": {
-    "title": "Repository",
-    "show": "Arată repository-ul",
-    "hide": "Ascunde repository-ul",
-    "region": "Repository-ul",
+    "title": "Fișiere",
+    "show": "Arată fișierele",
+    "hide": "Ascunde fișierele",
+    "region": "Fișierele din repository",
     "none": "Folderul ăsta nu e într-un repository Git.",
-    "unreadable": "Repository-ul n-a putut fi desenat de data asta.",
-    "noCommits": "Încă nu există niciun commit.",
+    "unreadable": "Repository-ul n-a putut fi citit de data asta.",
+    "noFiles": "Încă nu există niciun fișier.",
+    "gitFolder": "Folderul ăsta ține fișierele lui Git, așa că nu e nimic de arătat aici.",
     "detached": "HEAD e detașat: arată spre un commit, nu spre un branch.",
-    "changed": "Modificate",
-    "staged": "În staging",
-    "stashes": "Stash-uri",
-    "nothing": "Nimic",
-    "remote": "{{name}}, remote-ul",
-    "remoteEmpty": "Remote-ul nu are încă niciun commit.",
-    "cut": {
-      "commits": "Sunt desenate doar cele mai noi {{count}} de commit-uri.",
-      "labels": "Se văd doar {{count}} de branch-uri și tag-uri.",
-      "files": "Se văd doar {{count}} de fișiere în fiecare loc.",
-      "remote": "E desenată doar o parte din remote."
+    "cut": "Se văd doar {{count}} de fișiere.",
+    "place": {
+      "untracked": "untracked",
+      "unstaged": "unstaged",
+      "staged": "staged",
+      "committed": "în commit",
+      "unpushed": "în commit, nu e pe remote",
+      "pushed": "pe remote",
+      "conflict": "în conflict"
     },
     "change": {
-      "added": "nou, adăugat",
       "modified": "modificat",
       "deleted": "șters",
       "renamed": "redenumit",
-      "typechange": "și-a schimbat tipul",
-      "untracked": "nou, încă neadăugat",
-      "conflict": "în conflict"
+      "typechange": "și-a schimbat tipul"
     }
   },
   "playground": {
@@ -1644,10 +1640,6 @@
     "closed": "Locul de joacă s-a închis, pentru că n-a fost folosit o vreme. Deschide meniul ⋯ și apasă Resetează ca să-l pornești din nou.",
     "onPage": "Pe pagina lecției, aici e un loc de joacă unde poți încerca singur.",
     "outside": "Locul de joacă merge pe pagina lecției."
-  },
-  "gitPanel": {
-    "region": "Panoul Repository, cu părțile lui încercuite",
-    "part": "Partea {{n}}"
   },
   "terminalFiles": {
     "title": "Fișiere",

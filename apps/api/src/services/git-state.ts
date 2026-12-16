@@ -12,8 +12,11 @@ import {
   type GitLabel,
   type GitRepo,
   type GitRepoView,
+  type GitTrackedFile,
 } from '@cyberstars/shared/terminal';
 import { dockerExec } from '@cyberstars-framework/sandbox/docker';
+
+const HOME = '/home/student';
 
 // Seconds the read may take in the sandbox; a few hundredths are usual
 const READ_SECONDS = 3;
@@ -24,6 +27,8 @@ const LINE_BYTES = 400;
 // Records of `git status` read, two for a rename: enough to know there are
 // more than the files shown
 const STATUS_RECORDS = 4 * LIMITS.files;
+// Paths of unpushed files read: past the files shown, since they may be others
+const UNPUSHED_PATHS = 20 * LIMITS.files;
 
 // The read, run as `bash -s -- <folder>`. Its answer is records ended by NUL,
 // first `none` or `repo`, then sections, each opened by a record of its name
@@ -48,25 +53,56 @@ head=; g rev-parse -q --verify HEAD >/dev/null && head=HEAD
 printf '\1commits\0'; commits ${LIMITS.commits + 1} --branches --tags --remotes $head
 printf '\1stashes\0%s\0' "$(g rev-list --walk-reflogs --count refs/stash || echo 0)"
 remote=$(g remote | head -n 1); g remote | grep -qx origin && remote=origin
-if [ -n "$remote" ]; then
-  url=$(g remote get-url "$remote")
-  # A remote's own folder is read from where git reads it: the working
-  # folder's top, or the repository's for a bare one (also from inside .git)
-  top=$(g rev-parse --show-toplevel) || {
-    top=$(g rev-parse --absolute-git-dir)
-    [ "$(g rev-parse --is-bare-repository)" = true ] || top=$(dirname -- "$top")
-  }
+# A remote's own folder is read from where git reads it: the working
+# folder's top, or the repository's for a bare one (also from inside .git)
+top=$(g rev-parse --show-toplevel) || {
+  top=$(g rev-parse --absolute-git-dir)
+  [ "$(g rev-parse --is-bare-repository)" = true ] || top=$(dirname -- "$top")
+}
+# Runs "$@" in the remote's folder, on its repository; nothing if it has none
+at_remote() {
   (
-    cd -- "$top" && cd -- "$(printf %s "$url" | sed 's|^file://||')" 2>/dev/null || exit 0
+    cd -- "$top" && cd -- "$(g remote get-url "$remote" | sed 's|^file://||')" 2>/dev/null || exit 0
     GIT_DIR=.; [ -d .git ] && GIT_DIR=.git
     export GIT_DIR
     g rev-parse -q --git-dir >/dev/null || exit 0
-    printf '\1remote\0%s\0' "$(printf %s "$remote" | cut -c1-${LINE_BYTES})"
-    printf '\1remoteLabels\0'; labels refs/heads refs/tags
-    printf '\1remoteCommits\0'; commits ${LIMITS.remoteCommits + 1} --branches --tags
+    "$@"
   )
-fi
+}
+remote_view() {
+  printf '\1remote\0%s\0' "$(printf %s "$remote" | cut -c1-${LINE_BYTES})"
+  printf '\1remoteLabels\0'; labels refs/heads refs/tags
+  printf '\1remoteCommits\0'; commits ${LIMITS.remoteCommits + 1} --branches --tags
+}
+remote_branches() { g for-each-ref --format='^%(objectname)' refs/heads; }
+remote_objects() { cd -- "$(g rev-parse --git-path objects)" && pwd; }
+[ -z "$remote" ] || at_remote remote_view
+# The commits of HEAD that no branch of the remote holds, as this repository
+# last saw them. A remote just added was never seen, so its own branches are
+# read, with its objects: they may be commits this repository doesn't have
+unpushed() {
+  if [ -n "$(g for-each-ref --count=1 "refs/remotes/$remote/")" ]; then
+    g rev-list HEAD --not --remotes="$remote"
+  else
+    { echo HEAD; at_remote remote_branches; } |
+      GIT_ALTERNATE_OBJECT_DIRECTORIES=$(at_remote remote_objects) g rev-list --stdin
+  fi
+}
+# A path may hold any character but NUL, so each gets a space before it, or one
+# starting with \1 would open a section
+paths() { head -z -n $1 | cut -z -c1-${LINE_BYTES} | sed -z 's/^/ /'; }
 if [ "$work" = true ]; then
+  printf '\1top\0%s\0' "$(printf %s "$top" | cut -c1-${LINE_BYTES})"
+  printf '\1tracked\0'; g -C "$top" ls-files -z --deduplicate | paths ${LIMITS.files + 1}
+  if [ -n "$remote" ]; then
+    # What only this repository has: the files its unpushed commits changed. A
+    # merge counts for the files it changed from each of its sides, not for
+    # those it brought in from one
+    printf '\1unpushed\0'
+    unpushed |
+      g diff-tree --stdin --root -r -c --name-only --no-renames --no-commit-id -z |
+      sort -zu | paths ${UNPUSHED_PATHS}
+  fi
   printf '\1status\0'
   g status --porcelain=v2 -z --untracked-files=normal --ignore-submodules=all | head -z -n ${STATUS_RECORDS} | cut -z -c1-${LINE_BYTES}
 fi
@@ -181,6 +217,22 @@ function readStatus(records: string[]): { staged: GitFile[]; changed: GitFile[];
   };
 }
 
+function readTracked(
+  paths: string[],
+  unpushed: string[] | undefined,
+): { tracked: GitTrackedFile[]; cut: boolean } {
+  const named = (records: string[]) => records.filter(Boolean).map((r) => r.slice(1));
+  const files = named(paths);
+  const own = unpushed && new Set(named(unpushed));
+  return {
+    tracked: files.slice(0, LIMITS.files).map((path) => ({
+      path: cut(path, LIMITS.path),
+      ...(own && { pushed: !own.has(path) }),
+    })),
+    cut: files.length > LIMITS.files,
+  };
+}
+
 export function parseGitState(raw: string): GitRepoView {
   const records = raw.split('\0');
   if (records[0] !== 'repo') return { kind: 'none' };
@@ -214,6 +266,12 @@ export function parseGitState(raw: string): GitRepoView {
     changed: status.changed,
     stashes: Number.parseInt(sections.get('stashes')?.[0] ?? '0', 10) || 0,
   };
+  const paths = sections.get('tracked');
+  const tracked = paths && readTracked(paths, sections.get('unpushed'));
+  if (tracked) repo.tracked = tracked.tracked;
+  const top = sections.get('top')?.[0];
+  if (top === HOME) repo.root = '';
+  else if (top?.startsWith(`${HOME}/`)) repo.root = top.slice(HOME.length + 1);
   const remoteName = sections.get('remote')?.[0];
   if (remoteName !== undefined) {
     const remoteLabels = readLabels((sections.get('remoteLabels') ?? []).join('\n'), true);
@@ -225,11 +283,12 @@ export function parseGitState(raw: string): GitRepoView {
       ...((remoteCommits.cut || remoteLabels.cut) && { cut: true }),
     };
   }
-  if (commits.cut || labels.cut || status.cut) {
+  const filesCut = status.cut || !!tracked?.cut;
+  if (commits.cut || labels.cut || filesCut) {
     repo.cut = {
       ...(commits.cut && { commits: true }),
       ...(labels.cut && { labels: true }),
-      ...(status.cut && { files: true }),
+      ...(filesCut && { files: true }),
     };
   }
   return repo;

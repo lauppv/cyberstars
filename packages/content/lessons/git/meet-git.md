@@ -44,49 +44,102 @@ A commit is like a page in a diary. It remembers:
 - a short message that says what changed.
 
 Commit after commit, these pictures make up the **history** of the project, and you
-can go back to any of them.
+can go back to any of them. Here is how the team's history started. Each dot is a commit,
+and the newest is always at the top:
 
-The folder that Git looks after is called a **repository**, or "repo" for short. The
-terminal on this page is already open inside the team's repository, `cyberstars`.
-
-### The panel above the terminal
-
-Above the terminal, at the top right of the page, is the **Repository** panel. It
-draws the team's history for you, and it changes after every command you run. Here it
-is, as it looks right now, with each part circled:
-
-```panel
+```repo
 {
-  "commits": [
-    { "id": "5314f7f", "parents": ["962bf63"], "subject": "Add a footer" },
-    { "id": "962bf63", "parents": ["98e6287"], "subject": "Make the title bigger" },
-    { "id": "98e6287", "parents": ["12e3964"], "subject": "Add the first Python lesson" },
-    { "id": "12e3964", "parents": ["e359ce6"], "subject": "Add the leaderboard" },
-    { "id": "e359ce6", "parents": ["33eed72"], "subject": "Add the page style" },
-    { "id": "33eed72", "parents": [], "subject": "Start the CyberStars site" }
-  ],
-  "branches": { "main": "5314f7f" },
-  "head": "main",
-  "marks": [
-    { "part": "title", "text": "The panel's name. Click it to fold the panel away when you need more room for the terminal, and click again to open it." },
-    { "part": "graph", "text": "The history as a graph. Each dot is a commit: the newest at the top, the oldest at the bottom. The line shows which commit came after which." },
-    { "part": "id", "text": "The commit's **id**, its name: seven letters and digits, like `5314f7f`. You'll look at it closely in a moment." },
-    { "part": "message", "text": "The commit's message: what the commit did. Diego added a footer." },
-    { "part": "head", "text": "`HEAD →` shows where **you** are right now: on the newest commit of `main`." },
-    { "part": "branch", "text": "`main` is the name of the line of history the team works on. It always sits on the newest commit of that line. Later you'll make lines of your own." },
-    { "part": "work", "text": "**Changed** and **Staged** list work that is not in a commit yet. Today both say Nothing, because nobody changed a file since the last commit. You'll fill them in the next lessons." },
-    { "part": "stashes", "text": "**Stashes** counts work you put aside for later. It stays at 0 for a long time: you'll learn about it near the end of the course." }
+  "steps": [
+    {
+      "caption": "Maya makes the first commit. The history has one dot.",
+      "commits": [
+        {
+          "id": "33eed72",
+          "parents": [],
+          "subject": "Start the CyberStars site"
+        }
+      ],
+      "branches": {
+        "main": "33eed72"
+      },
+      "head": "main"
+    },
+    {
+      "caption": "Camille adds the colours. Her commit goes on top of Maya's, and the line joins them.",
+      "commits": [
+        {
+          "id": "e359ce6",
+          "parents": [
+            "33eed72"
+          ],
+          "subject": "Add the page style"
+        },
+        {
+          "id": "33eed72",
+          "parents": [],
+          "subject": "Start the CyberStars site"
+        }
+      ],
+      "branches": {
+        "main": "e359ce6"
+      },
+      "head": "main"
+    },
+    {
+      "caption": "Oliver adds the leaderboard. The history grows by one dot with every commit.",
+      "commits": [
+        {
+          "id": "12e3964",
+          "parents": [
+            "e359ce6"
+          ],
+          "subject": "Add the leaderboard"
+        },
+        {
+          "id": "e359ce6",
+          "parents": [
+            "33eed72"
+          ],
+          "subject": "Add the page style"
+        },
+        {
+          "id": "33eed72",
+          "parents": [],
+          "subject": "Start the CyberStars site"
+        }
+      ],
+      "branches": {
+        "main": "12e3964"
+      },
+      "head": "main"
+    }
   ]
 }
 ```
 
-You don't have to remember all of this now. Come back to this lesson whenever a part of
-the panel is not clear.
+Two names move up with every new commit. `main` is the name of this line of history, the
+one the team works on. `HEAD` means "you are here". You'll need both later in the course.
+
+You'll see drawings like this one in the first lessons, until commits and branches feel
+easy. In real work nobody draws them for you: you ask Git in the terminal, and that is
+what you'll do here too.
+
+The folder that Git looks after is called a **repository**, or "repo" for short. The
+terminal on this page is already open inside the team's repository, `cyberstars`.
+
+### The files above the terminal
+
+Above the terminal is a list of the files in the repository. Next to each name it says
+where the file is now. Today every file says "committed": it is saved in the history, and
+nobody changed it since. After every command you run, the list is up to date again. In
+the next lessons you'll learn the other words you'll see there.
+
+Click the word Files to close the list when you need more room, and click again to open
+it.
 
 ### Reading the history
 
-The panel shows a short version of the history. The terminal can show all of it. To
-ask Git for it, you type:
+To see the history of a repository, you ask Git for it. You type:
 
 ```bash
 git log
@@ -139,8 +192,7 @@ Git does it for you.
 
 Nobody wants to type 40 characters, so we usually use only the first seven, the
 **short id**. They are almost always enough for Git to know which commit you mean. In
-the playground, `git log` printed `bea0828d63e9...` in full, and the playground's
-panel shows only `bea0828`.
+the playground, `git log` printed `bea0828d63e9...` in full. Its short id is `bea0828`.
 
 ---
 

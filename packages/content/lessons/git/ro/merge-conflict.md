@@ -43,8 +43,8 @@ locul de joacă le arată:
 
 Deschide fișierul, în panoul de fișiere sau în orice editor, și fă-l să spună ce
 trebuie: păstrează o parte, cealaltă parte sau un amestec din ambele. Apoi șterge cele
-trei rânduri-marcaj. Nimic altceva din fișier nu e atins. În panou, un fișier în
-conflict are un `U`, de la „unmerged” (neunit).
+trei rânduri-marcaj. Nimic altceva din fișier nu e atins. În lista de
+fișiere, la un astfel de fișier scrie „în conflict”.
 
 ### Termini merge-ul
 

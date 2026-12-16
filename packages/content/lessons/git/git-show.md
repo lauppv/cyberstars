@@ -50,7 +50,7 @@ git show 018aa37
 ### Counting back
 
 Copying ids is boring, and it's easy to get one wrong. So Git also lets you count back
-from where you are. You know **HEAD** from the panel: it is where you are now, here the
+from where you are. **HEAD** is the name for where you are now, here the
 newest commit. Add `~` and a number to go back: `HEAD~1` is one commit before HEAD, and
 `HEAD~2` is two commits before it.
 

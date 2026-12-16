@@ -27,11 +27,11 @@ Changes to be committed:
 
 `git rm` first answers `rm 'scores.txt'`: the file is gone from the folder. Then
 `git status` shows the deletion staged, ready for a commit like
-`git commit -m "Remove the scores"`. In the playground's panel it is a `D` under
-Staged.
+`git commit -m "Remove the scores"`. In the list of files it is
+"deleted, staged".
 
 If you delete the file another way, with `rm` or in a file manager, `git status` shows
-it as `deleted:`, but not staged. In the panel it is a `D` under Changed. You can still
+it as `deleted:`, but not staged. In the list it is "deleted, not staged". You can still
 stage the deletion, with `git rm scores.txt` or with `git add scores.txt`. Yes,
 `add`, for a file that is gone: you are putting the change "this file was deleted" in
 the box.

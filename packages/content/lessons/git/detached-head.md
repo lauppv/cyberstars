@@ -106,8 +106,8 @@ the line about Lukas that came later.
 ### Detached HEAD
 
 Git tells you that you are in "detached HEAD" state. It sounds scary, but it only means
-that HEAD is on a commit, not on a branch. In the panel, the label turns yellow and
-says just `HEAD`, without the arrow to a branch. Point at it and it tells you the same.
+that HEAD is on a commit, not on a branch. Above the terminal, next to the word
+Files, the name of the branch is gone. It says `detached HEAD`, in yellow.
 
 Why does it matter? If you made a commit now, no branch would move up to it. Once you
 left, it would be hard to find again. So look, but don't commit here.

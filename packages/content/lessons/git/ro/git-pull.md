@@ -35,113 +35,17 @@ Fast-forward
  create mode 100644 lessons/lists.md
 ```
 
-```repo
-{
-  "steps": [
-    {
-      "caption": "Serverul a primit două commit-uri noi. main-ul tău e în urmă.",
-      "commits": [
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a lesson about loops"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Say hello on the home page"
-        }
-      ],
-      "branches": {
-        "main": "c1"
-      },
-      "head": "main",
-      "remotes": {
-        "origin/main": "c1"
-      }
-    },
-    {
-      "caption": "Partea de fetch le aduce și mută origin/main.",
-      "command": "git fetch",
-      "commits": [
-        {
-          "id": "c3",
-          "parents": [
-            "c2"
-          ],
-          "subject": "Fix the heading colour"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add a lesson about lists"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a lesson about loops"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Say hello on the home page"
-        }
-      ],
-      "branches": {
-        "main": "c1"
-      },
-      "head": "main",
-      "remotes": {
-        "origin/main": "c3"
-      }
-    },
-    {
-      "caption": "Partea de merge face main să alunece în sus până la origin/main.",
-      "command": "git merge origin/main",
-      "commits": [
-        {
-          "id": "c3",
-          "parents": [
-            "c2"
-          ],
-          "subject": "Fix the heading colour"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add a lesson about lists"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a lesson about loops"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Say hello on the home page"
-        }
-      ],
-      "branches": {
-        "main": "c3"
-      },
-      "head": "main",
-      "remotes": {
-        "origin/main": "c3"
-      }
-    }
-  ]
-}
+Înainte de pull, `main`-ul tău era pe `017afad`, cu două commit-uri în urmă. Acum e pe
+același commit ca `origin/main`:
+
+```bash
+git log --oneline --decorate -3
+```
+
+```text
+b142eef (HEAD -> main, origin/main, origin/HEAD) Fix the heading colour
+5e6f661 Add a lesson about lists
+017afad Add a lesson about loops
 ```
 
 Un obicei bun: dă pull înainte să începi să lucrezi, și dă pull înainte să faci push. Cu

@@ -79,7 +79,6 @@ export function GitFilm({ film }: { film: Film }) {
               labels={film.steps[at].picture.labels}
               head={film.steps[at].picture.head}
               compact
-              picture
             />
           </div>
         </div>

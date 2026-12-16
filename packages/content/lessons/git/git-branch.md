@@ -34,7 +34,8 @@ Try both in the playground, on the practice repository:
 history
 ```
 
-In its panel, the new label appears next to `main`, on the same dot.
+Nothing changed in your files: a branch is only a name. Here is what happened in the
+history. The new name sits next to `main`, on the same commit:
 
 ```repo
 {

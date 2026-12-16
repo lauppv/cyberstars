@@ -9,7 +9,6 @@ import { parseVisual } from '../visual/parseVisual';
 import { parseGuess } from '../terminal/git/parseGuess';
 import { parseFilm } from '../terminal/git/parseFilm';
 import { parseMessages } from '../terminal/git/parseMessages';
-import { parsePanel } from '../terminal/git/parsePanel';
 import { parseWiring } from '../embedded/parseWiring';
 import { parseSignal } from '../embedded/parseSignal';
 import { parseFoundIn } from '../embedded/parseFoundIn';
@@ -35,7 +34,7 @@ const VisualPlayer = lazy(() =>
   import('../visual/VisualPlayer').then((m) => ({ default: m.VisualPlayer })),
 );
 
-// A Git lesson's guess (#702) and the commit graph it draws, the same way
+// A Git lesson's guess (#702) and the history it draws, the same way
 const GuessBlock = lazy(() =>
   import('../terminal/git/GuessBlock').then((m) => ({ default: m.GuessBlock })),
 );
@@ -50,11 +49,7 @@ const TeamCard = lazy(() =>
   import('../terminal/git/TeamCard').then((m) => ({ default: m.TeamCard })),
 );
 
-// The drawn Repository panel (```panel) and a terminal lesson's playground
-// (```playground), the same way
-const PanelPicture = lazy(() =>
-  import('../terminal/git/PanelPicture').then((m) => ({ default: m.PanelPicture })),
-);
+// A terminal lesson's playground (```playground), the same way
 const Playground = lazy(() =>
   import('../terminal/playground/Playground').then((m) => ({ default: m.Playground })),
 );
@@ -159,16 +154,6 @@ const components: Components = {
         return (
           <Suspense fallback={<div className="my-4 min-h-[60px]" />}>
             <TeamChat messages={read.messages} />
-          </Suspense>
-        );
-      }
-    }
-    if (!isInline && lang === 'panel') {
-      const read = parsePanel(String(children));
-      if ('panel' in read) {
-        return (
-          <Suspense fallback={<div className="my-4 panel rounded min-h-[320px]" />}>
-            <PanelPicture key={String(children)} panel={read.panel} />
           </Suspense>
         );
       }

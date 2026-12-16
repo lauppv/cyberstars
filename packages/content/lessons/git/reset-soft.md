@@ -21,8 +21,8 @@ now". So the command says: "move `main` back by one commit, and keep the changes
 After it, two things are true:
 
 - the last commit is gone from the history, and `main` sits on the commit before it;
-- every change from that commit is in the staging area. In the panel you see its files
-  under Staged.
+- every change from that commit is in the staging area. In the list of files, its
+  files say "staged".
 
 Try it in the playground. In its practice repository, your last commit, "Add the
 contact page and green colours", does two things at once. Take it back with

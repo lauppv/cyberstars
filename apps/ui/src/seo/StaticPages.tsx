@@ -11,7 +11,6 @@ import remarkDirective from 'remark-directive';
 import { remarkGreen } from '../components/markdown/remarkGreen';
 import { parseFilm } from '../components/terminal/git/parseFilm';
 import { parseGuess } from '../components/terminal/git/parseGuess';
-import { parsePanel } from '../components/terminal/git/parsePanel';
 import { parseMessages } from '../components/terminal/git/parseMessages';
 import { GIT_TEAM, type Speaker } from '../components/terminal/git/team';
 import { parseWiring } from '../components/embedded/parseWiring';
@@ -113,19 +112,6 @@ function gitFence(lang: string, source: string, lng: string): ReactNode | null {
           </p>
         ))}
       </blockquote>
-    );
-  }
-  if (lang === 'panel') {
-    const read = parsePanel(source);
-    if (!('panel' in read)) return null;
-    return (
-      <ol>
-        {read.panel.marks.map((mark) => (
-          <li key={mark.part}>
-            <Words text={mark.text.replace(/\*\*/g, '')} />
-          </li>
-        ))}
-      </ol>
     );
   }
   if (lang === 'playground') {

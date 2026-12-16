@@ -35,8 +35,12 @@ Hai să citim răspunsul lui Git:
   `017afad`.
 
 Schimbările tale pleacă din folder și ajung într-un loc sigur, **stash**-ul. Folderul e
-din nou curat, exact ca în ultimul commit. Uită-te la panou: la Modificate scrie „Nimic”,
-iar numărul de la Stash-uri a urcat de la 0 la 1.
+din nou curat, exact ca în ultimul commit. În lista de fișiere nu mai e nimic
+„modificat”. Ca să vezi ce ai pus deoparte, rulează `git stash list`:
+
+```text
+stash@{0}: WIP on main: 017afad Add a lesson about loops
+```
 
 Acum fă ce ai de făcut. Când ai terminat, adu-ți munca înapoi:
 
@@ -44,7 +48,8 @@ Acum fă ce ai de făcut. Când ai terminat, adu-ți munca înapoi:
 git stash pop
 ```
 
-`pop` pune schimbările înapoi în folder și le scoate din stash. Stash-uri revine la 0.
+`pop` pune schimbările înapoi în folder și le scoate din stash.
+`home.html` e din nou „modificat, unstaged”, iar `git stash list` nu mai afișează nimic.
 
 ```places
 {

@@ -29,8 +29,8 @@ bea0828 Add the scores
 b07ca94 Start the practice site
 ```
 
-Îți amintești id-ul scurt? Sunt primele șapte caractere ale id-ului întreg, același cod
-pe care îl vezi în panou lângă fiecare punct. Git îl acceptă oriunde merge id-ul
+Îți amintești id-ul scurt? Sunt primele șapte caractere ale id-ului întreg, codul
+din prima lecție. Git îl acceptă oriunde merge id-ul
 întreg.
 
 Ca să vezi doar cele mai noi câteva commit-uri, dă un număr cu `-n`: `git log -n 3`

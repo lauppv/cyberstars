@@ -395,7 +395,7 @@
       },
       "git": {
         "title": "Git",
-        "text": "Join the team that builds CyberStars and learn Git on its code, with a live picture of what each command does to the history.",
+        "text": "Join the team that builds CyberStars and learn Git on its code, in a real terminal, with the commands a programmer types every day.",
         "picture": "A Git lesson: git merge leaderboard-colors in the terminal, then the commit graph with the merge commit on main and the branch it brought in."
       },
       "projects": {
@@ -614,7 +614,7 @@
       "trees-graphs": "The structures behind folders, maps and networks, taught in Python, Java or C: every lesson comes in all three, and you can switch language on any of them.",
       "web": "Build web pages from scratch: structure them with HTML, style them with CSS, then bring them to life with JavaScript.",
       "web-dev": "Build a website of your own, page by page: write each page in HTML, style it with CSS, then bring it to life with JavaScript, and see it change as you type.",
-      "git": "Join the team that builds CyberStars and learn Git on its code: save your work in commits, undo mistakes, build on branches, work with teammates and rescue lost work, in a real terminal with a live picture of the history.",
+      "git": "Join the team that builds CyberStars and learn Git on its code: save your work in commits, undo mistakes, build on branches, work with teammates and rescue lost work, in a real terminal, with the commands a programmer types every day.",
       "embedded": "Write C for a small chip and drive a rover on Mars, right in your browser: blink its lights, turn its motors, read its sensors, answer signals from base and save its battery. You should already know a little C, since this course teaches what a chip needs."
     },
     "names": {
@@ -1553,34 +1553,30 @@
     "foundInTitle": "Where you find this"
   },
   "gitRepo": {
-    "title": "Repository",
-    "show": "Show the repository",
-    "hide": "Hide the repository",
-    "region": "The repository",
+    "title": "Files",
+    "show": "Show the files",
+    "hide": "Hide the files",
+    "region": "The files of the repository",
     "none": "This folder isn't in a Git repository.",
-    "unreadable": "The repository couldn't be drawn this time.",
-    "noCommits": "No commits yet.",
+    "unreadable": "The repository couldn't be read this time.",
+    "noFiles": "No files yet.",
+    "gitFolder": "This folder holds Git's own files, so there is nothing to list here.",
     "detached": "HEAD is detached: it points at a commit, not at a branch.",
-    "changed": "Changed",
-    "staged": "Staged",
-    "stashes": "Stashes",
-    "nothing": "Nothing",
-    "remote": "{{name}}, the remote",
-    "remoteEmpty": "The remote has no commits yet.",
-    "cut": {
-      "commits": "Only the newest {{count}} commits are drawn.",
-      "labels": "Only {{count}} branches and tags are shown.",
-      "files": "Only {{count}} files are listed in each place.",
-      "remote": "Only part of the remote is drawn."
+    "cut": "Only {{count}} files are listed.",
+    "place": {
+      "untracked": "untracked",
+      "unstaged": "not staged",
+      "staged": "staged",
+      "committed": "committed",
+      "unpushed": "committed, not on the remote",
+      "pushed": "on the remote",
+      "conflict": "in conflict"
     },
     "change": {
-      "added": "new, added",
       "modified": "modified",
       "deleted": "deleted",
       "renamed": "renamed",
-      "typechange": "type changed",
-      "untracked": "new, not added yet",
-      "conflict": "in conflict"
+      "typechange": "type changed"
     }
   },
   "playground": {
@@ -1591,10 +1587,6 @@
     "closed": "This playground closed after a while without use. Open the ⋯ menu and press Reset to start it again.",
     "onPage": "On the lesson page, a playground here lets you try this yourself.",
     "outside": "This playground works on the lesson page."
-  },
-  "gitPanel": {
-    "region": "The Repository panel, with its parts circled",
-    "part": "Part {{n}}"
   },
   "terminalFiles": {
     "title": "Files",

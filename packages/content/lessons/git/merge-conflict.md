@@ -43,8 +43,8 @@ playground shows them:
 
 Open the file, in the file panel or any editor, and make it say what it should: keep
 one side, the other side, or a mix of both. Then remove the three marker lines. Nothing
-else in the file is touched. In the panel, a file in conflict shows a `U`, for
-"unmerged".
+else in the file is touched. In the list of files, a file like this says "in
+conflict".
 
 ### Finishing the merge
 

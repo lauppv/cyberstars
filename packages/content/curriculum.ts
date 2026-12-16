@@ -78,7 +78,7 @@ export const courses = [
     key: 'git',
     title: 'Git',
     description:
-      'Join the team that builds CyberStars and learn Git on its code: save your work in commits, undo mistakes, build on branches, work with teammates and rescue lost work, in a real terminal with a live picture of the history.',
+      'Join the team that builds CyberStars and learn Git on its code: save your work in commits, undo mistakes, build on branches, work with teammates and rescue lost work, in a real terminal, with the commands a programmer types every day.',
     sortOrder: 11,
   },
   {

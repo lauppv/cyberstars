@@ -100,9 +100,8 @@ Changes not staged for commit:
 ```
 
 `git status` arată `contact.html` sub un titlu nou, "Changes to be committed": fișierul
-e **în staging**, e în cutie. `colours.css` rămâne la "Changes not staged". În panoul
-locului de joacă, `contact.html` a trecut de la Modificate la În staging. Un fișier nou
-apare acolo cu un `A`, de la „added” (adăugat).
+e **în staging**, e în cutie. `colours.css` rămâne la "Changes not staged". În lista
+de fișiere, `contact.html` a trecut din „untracked” în „staged”.
 
 Un lucru îi surprinde pe toți la început. Dacă schimbi din nou un fișier după
 `git add`, schimbarea nouă nu e în cutie. Git a pus fișierul în cutie așa cum era în

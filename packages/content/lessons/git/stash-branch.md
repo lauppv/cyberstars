@@ -11,85 +11,6 @@ commit, switches to it, and pops the stash there, where it fits for sure:
 git stash branch search
 ```
 
-```repo
-{
-  "steps": [
-    {
-      "caption": "Your stash was made on Say hello on the home page. main has a commit since.",
-      "commits": [
-        {
-          "id": "c3",
-          "parents": [
-            "c2"
-          ],
-          "subject": "Make the title louder"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Say hello on the home page"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add the scores"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Add the colours"
-        }
-      ],
-      "branches": {
-        "main": "c3"
-      },
-      "head": "main"
-    },
-    {
-      "caption": "The new branch starts where the stash was made, and holds its changes, not committed.",
-      "command": "git stash branch search",
-      "commits": [
-        {
-          "id": "c3",
-          "parents": [
-            "c2"
-          ],
-          "subject": "Make the title louder"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Say hello on the home page"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add the scores"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Add the colours"
-        }
-      ],
-      "branches": {
-        "main": "c3",
-        "search": "c2"
-      },
-      "head": "search"
-    }
-  ]
-}
-```
-
 Try it in the playground. In its practice repository, a stash changed the home page's
 title, and Diego made the same title louder on `main` since. `git stash pop` there
 stops on a conflict in `home.html` (and keeps the stash). `git stash branch search`
@@ -111,6 +32,22 @@ no changes added to commit (use "git add" and/or "git commit -a")
 ```
 
 The last line, `Dropped refs/stash@{0}` and an id, says the stash left the pile.
+
+Where does the new branch start? Look at the history:
+
+```bash
+git log --oneline --graph --all --decorate -3
+```
+
+```text
+* e0bd35e (main) Make the title louder
+* d118989 (HEAD -> search) Say hello on the home page
+* bea0828 Add the scores
+```
+
+`search` is on `Say hello on the home page`, the commit the stash was made on. `main` is
+one commit above it, with Diego's louder title. Your changes are in the folder, not
+committed yet.
 
 Then commit the changes there, like any work on a branch. Later the branch is merged or
 rebased like any other, and if there is a conflict, you solve it then, calmly.

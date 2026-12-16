@@ -21,78 +21,6 @@ git switch -c release-0.2 main
 
 The `main` at the end says where the new branch starts.
 
-```repo
-{
-  "steps": [
-    {
-      "caption": "Version 0.2 is decided: what's on main now.",
-      "commits": [
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Set the version to 0.1.0"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a lesson about loops"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Say hello on the home page"
-        }
-      ],
-      "branches": {
-        "main": "c2"
-      },
-      "head": "main"
-    },
-    {
-      "caption": "The release branch starts there and gets only what the release needs.",
-      "command": "git commit -am \"Set the version to 0.2.0\"",
-      "commits": [
-        {
-          "id": "r1",
-          "parents": [
-            "c2"
-          ],
-          "subject": "Set the version to 0.2.0"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Set the version to 0.1.0"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a lesson about loops"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Say hello on the home page"
-        }
-      ],
-      "branches": {
-        "main": "c2",
-        "release-0.2": "r1"
-      },
-      "head": "release-0.2"
-    }
-  ]
-}
-```
-
 `main` goes on with the work for the next version. A fix made on the release branch is
 merged back into `main` later, so it isn't lost there.
 
@@ -110,7 +38,17 @@ git commit -am "Set the version to 0.2.0"
 git push -u origin release-0.2
 ```
 
-The push answers `* [new branch]      release-0.2 -> release-0.2`.
+The push answers `* [new branch]      release-0.2 -> release-0.2`. In the history, the
+release branch is one commit above `main`, and `main` stayed where it was:
+
+```bash
+git log --oneline --graph --all --decorate -2
+```
+
+```text
+* abca0ea (HEAD -> release-0.2, origin/release-0.2) Set the version to 0.2.0
+* 19de8db (origin/main, origin/HEAD, main) Set the version to 0.1.0
+```
 
 ---
 

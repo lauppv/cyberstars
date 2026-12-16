@@ -84,7 +84,6 @@ export function GuessBlock({ guess }: { guess: Guess }) {
                   labels={picture.labels}
                   head={picture.head}
                   compact
-                  picture
                 />
               </div>
             </label>

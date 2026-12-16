@@ -25,111 +25,17 @@ From /home/student/server/practice
 Se mută doar fotografiile: `origin/main` arată acum unde e `main`-ul serverului.
 `main`-ul tău, fișierele tale, zona ta de staging: toate rămân cum erau.
 
-```guess
-{
-  "command": "git fetch",
-  "answer": 0,
-  "why": "Fetch doar descarcă. origin/main urcă la commit-urile noi, iar main-ul tău rămâne unde era.",
-  "choices": [
-    {
-      "commits": [
-        {
-          "id": "c3",
-          "parents": [
-            "c2"
-          ],
-          "subject": "Add the variables lesson"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add margaret to the leaderboard"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a footer"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Make the title bigger"
-        }
-      ],
-      "branches": {
-        "main": "c1"
-      },
-      "head": "main",
-      "remotes": {
-        "origin/main": "c3"
-      }
-    },
-    {
-      "commits": [
-        {
-          "id": "c3",
-          "parents": [
-            "c2"
-          ],
-          "subject": "Add the variables lesson"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add margaret to the leaderboard"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a footer"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Make the title bigger"
-        }
-      ],
-      "branches": {
-        "main": "c3"
-      },
-      "head": "main",
-      "remotes": {
-        "origin/main": "c3"
-      }
-    },
-    {
-      "commits": [
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a footer"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Make the title bigger"
-        }
-      ],
-      "branches": {
-        "main": "c1"
-      },
-      "head": "main",
-      "remotes": {
-        "origin/main": "c1"
-      }
-    }
-  ]
-}
+Se vede și în istoric. `origin/main` a urcat, iar `main`-ul tău e cu două commit-uri mai jos:
+
+```bash
+git log --oneline --graph --all --decorate -4
+```
+
+```text
+* b142eef (origin/main, origin/HEAD) Fix the heading colour
+* 5e6f661 Add a lesson about lists
+* 017afad (HEAD -> main) Add a lesson about loops
+* d118989 Say hello on the home page
 ```
 
 Acum te poți uita la commit-urile noi înainte să le iei:

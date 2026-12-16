@@ -272,7 +272,6 @@ export function GitPicture() {
           commits={GIT_COMMITS}
           labels={GIT_LABELS}
           head={{ branch: 'main', commit: '96aba64' }}
-          picture
         />
       </div>
     </Box>

@@ -15,8 +15,19 @@ Git makes a new commit in place of the last one: everything that was in it, plus
 is staged now, with the new message. The old commit leaves the branch.
 
 Try it in the playground. In its practice repository, your last commit is called "Add a
-lesson about lsits", and `lessons/index.md` was left out of it. Run the two commands
-above. Git's answer starts with the new id and message, then counts both files:
+lesson about lsits", and `lessons/index.md` was left out of it. This is its
+history before:
+
+```bash
+git log --oneline -2
+```
+
+```text
+c064b68 Add a lesson about lsits
+017afad Add a lesson about loops
+```
+
+Run the two commands from the top of the lesson. Git's answer starts with the new id and message, then counts both files:
 
 ```playground
 forgot-file
@@ -28,71 +39,19 @@ forgot-file
  create mode 100644 lessons/lists.md
 ```
 
-`git log --oneline -2` shows one commit on top of `Add a lesson about loops`, not two.
+And the history after:
 
-```repo
-{
-  "steps": [
-    {
-      "caption": "Your commit has a typo and misses lessons/index.md.",
-      "commits": [
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add a lesson about lsits"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a lesson about loops"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Say hello on the home page"
-        }
-      ],
-      "branches": {
-        "main": "c2"
-      },
-      "head": "main"
-    },
-    {
-      "caption": "--amend replaces it with a new commit. Still one commit on top.",
-      "command": "git commit --amend -m \"Add a lesson about lists\"",
-      "commits": [
-        {
-          "id": "c3",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add a lesson about lists"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a lesson about loops"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Say hello on the home page"
-        }
-      ],
-      "branches": {
-        "main": "c3"
-      },
-      "head": "main"
-    }
-  ]
-}
+```bash
+git log --oneline -2
 ```
+
+```text
+c7f6c77 Add a lesson about lists
+017afad Add a lesson about loops
+```
+
+There is still one commit on top of `Add a lesson about loops`, not two. Its message is
+right now, and its id is different: it is a new commit (yours gets an id of its own).
 
 Without `-m`, Git keeps the old message. That is handy when only a file was missing.
 

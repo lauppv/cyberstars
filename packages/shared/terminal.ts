@@ -146,6 +146,13 @@ export interface GitFile {
   change: 'added' | 'modified' | 'deleted' | 'renamed' | 'typechange' | 'untracked' | 'conflict';
 }
 
+// A file Git looks after. `pushed`: its last committed version is on the
+// remote too; left out when the repository has no remote.
+export interface GitTrackedFile {
+  path: string;
+  pushed?: boolean;
+}
+
 export interface GitRepo {
   kind: 'repo';
   // `branch` unless HEAD is detached; no `commit` before the first one
@@ -157,6 +164,11 @@ export interface GitRepo {
   // working folder (the student is in .git or in a bare one)
   staged: GitFile[];
   changed: GitFile[];
+  // Every file Git looks after, changed or not
+  tracked?: GitTrackedFile[];
+  // The repository's folder from the home folder ('' for the home folder
+  // itself), which its files' paths start at; left out when it is elsewhere
+  root?: string;
   stashes: number;
   // What the remote itself holds (`origin`, or else the first one), when it
   // is a folder the sandbox can read

@@ -35,113 +35,17 @@ Fast-forward
  create mode 100644 lessons/lists.md
 ```
 
-```repo
-{
-  "steps": [
-    {
-      "caption": "The server got two new commits. Your main is behind.",
-      "commits": [
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a lesson about loops"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Say hello on the home page"
-        }
-      ],
-      "branches": {
-        "main": "c1"
-      },
-      "head": "main",
-      "remotes": {
-        "origin/main": "c1"
-      }
-    },
-    {
-      "caption": "The fetch part brings them in and moves origin/main.",
-      "command": "git fetch",
-      "commits": [
-        {
-          "id": "c3",
-          "parents": [
-            "c2"
-          ],
-          "subject": "Fix the heading colour"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add a lesson about lists"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a lesson about loops"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Say hello on the home page"
-        }
-      ],
-      "branches": {
-        "main": "c1"
-      },
-      "head": "main",
-      "remotes": {
-        "origin/main": "c3"
-      }
-    },
-    {
-      "caption": "The merge part slides main up to origin/main.",
-      "command": "git merge origin/main",
-      "commits": [
-        {
-          "id": "c3",
-          "parents": [
-            "c2"
-          ],
-          "subject": "Fix the heading colour"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add a lesson about lists"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a lesson about loops"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Say hello on the home page"
-        }
-      ],
-      "branches": {
-        "main": "c3"
-      },
-      "head": "main",
-      "remotes": {
-        "origin/main": "c3"
-      }
-    }
-  ]
-}
+Before the pull, your `main` was on `017afad`, two commits behind. Now it is on the same
+commit as `origin/main`:
+
+```bash
+git log --oneline --decorate -3
+```
+
+```text
+b142eef (HEAD -> main, origin/main, origin/HEAD) Fix the heading colour
+5e6f661 Add a lesson about lists
+017afad Add a lesson about loops
 ```
 
 A good habit: pull before you start working, and pull before you push. The less your

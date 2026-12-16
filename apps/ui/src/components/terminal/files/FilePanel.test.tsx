@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
 import { EditorView } from '@codemirror/view';
-import type { TerminalFilesView } from '@cyberstars/shared/terminal';
+import type { GitRepo, TerminalFilesView } from '@cyberstars/shared/terminal';
 import { FilePanel } from './FilePanel';
 
 const read = vi.fn();
@@ -52,6 +52,34 @@ describe('FilePanel', () => {
     const names = screen.getAllByRole('listitem').map((li) => li.firstElementChild?.textContent);
     expect(names).toEqual(['app', 'plan.txt', 'link', 'notes.txt', 'pipe']);
     expect(screen.getByText('Click a file to open it here.')).toBeInTheDocument();
+  });
+
+  it('says where each file of a Git lesson is, and lists a deleted one', () => {
+    const repo: GitRepo = {
+      kind: 'repo',
+      head: { branch: 'search' },
+      commits: [],
+      labels: [],
+      staged: [],
+      changed: [
+        { path: 'plan.txt', change: 'modified' },
+        { path: 'lost.txt', change: 'deleted' },
+        { path: 'clash.txt', change: 'conflict' },
+      ],
+      tracked: [{ path: 'plan.txt' }, { path: 'lost.txt' }],
+      stashes: 0,
+      root: 'app',
+    };
+    render(<FilePanel files={FILES} repo={repo} onRead={read} onSave={save} />);
+    const row = (name: string) => screen.getByRole('button', { name }).parentElement;
+    expect(row('plan.txt')).toHaveTextContent('modified, not staged');
+    expect(row('lost.txt')).toHaveTextContent('deleted, not staged');
+    expect(screen.getByRole('button', { name: 'lost.txt' })).toBeDisabled();
+    // Removed while in conflict, which Git still waits for
+    expect(row('clash.txt')).toHaveTextContent('in conflict');
+    // Outside the repository: no words
+    expect(row('notes.txt')?.textContent).toBe('notes.txt');
+    expect(screen.getByText('search')).toBeInTheDocument();
   });
 
   it('folds a folder away and back', () => {

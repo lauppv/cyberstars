@@ -59,17 +59,18 @@ Echipa îți va citi mesajul în `git log` ani de zile, așa că trebuie să fie
 - un commit, o idee. Două schimbări care n-au legătură între ele înseamnă două
   commit-uri.
 
-### Ce se întâmplă în panou
+### Ce se întâmplă în istoric
 
-Uită-te la graf când faci commit-ul. Sus apare un punct nou: commit-ul tău. O linie îl
-leagă de punctul de dedesubt, commit-ul care a venit chiar înaintea lui. Git îl numește
+Istoricul se poate desena ca niște puncte pe o linie, câte un punct pentru fiecare
+commit, cu cel mai nou sus. Când faci un commit, apare sus un punct nou. O linie îl leagă
+de punctul de dedesubt, commit-ul care a venit chiar înaintea lui. Git îl numește
 **părintele** lui. Fiecare commit își ține minte părintele, și așa formează commit-urile
 un lanț, istoricul.
 
-Eticheta `main` urcă singură la commit-ul tău nou. Stă mereu pe cel mai nou commit al
-liniei ei. `HEAD →` e pe `main`, așa că urcă odată cu ea: ești tot pe cel mai nou commit.
+Numele `main` urcă singur la commit-ul tău nou. Stă mereu pe cel mai nou commit al liniei
+lui. `HEAD` înseamnă „ești aici”. E pe `main`, așa că urcă odată cu el.
 
-Înainte să rulezi comanda, încearcă să ghicești cum arată graful nou:
+Înainte să rulezi comanda în terminalul tău, încearcă să ghicești cum va arăta istoricul:
 
 ```guess
 {
@@ -176,9 +177,10 @@ liniei ei. `HEAD →` e pe `main`, așa că urcă odată cu ea: ești tot pe cel
 }
 ```
 
-Și lista În staging de sub graf? Spune din nou „Nimic”, pentru că fișierul ei e acum în
-commit. Rulează `git status` și îți spune același lucru în cuvinte: "nothing to commit,
-working tree clean".
+Și fișierul? Înainte de commit, `git status` arată `about.html` la "Changes to be
+committed". După commit spune "nothing to commit, working tree clean", pentru că fișierul
+e acum în commit. În lista de deasupra terminalului, `about.html` trece din „staged” în
+„în commit”.
 
 ---
 
@@ -189,5 +191,5 @@ Salvează în istoric `about.html`, care e deja în staging, cu mesajul
 
 **Rezultat așteptat**
 
-Graful are sus un commit nou, făcut de tine (autorul apare ca You), iar în zona de
-staging nu a mai rămas nimic.
+Git îți răspunde cu numele commit-ului tău nou, iar `git status` spune
+"nothing to commit, working tree clean".

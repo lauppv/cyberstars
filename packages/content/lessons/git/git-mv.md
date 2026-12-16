@@ -29,7 +29,7 @@ Changes to be committed:
 	renamed:    scores.txt -> data/scores.txt
 ```
 
-In the playground's panel, the file shows under Staged with an `R`, for "renamed".
+In the list of files, the new name says "renamed, staged".
 
 You could also move the file another way, with the `mv` command or in a file manager,
 and then `git add` both the old name and the new one. Git sees that the content is the

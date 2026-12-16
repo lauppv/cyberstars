@@ -35,9 +35,9 @@ nothing to commit, working tree clean
 
 Let's read it:
 
-- `On branch main` says which line of history you are on. You know the `main` label
-  from the panel. Git calls a line of history a **branch**. You'll make your own
-  branches later in the course;
+- `On branch main` says which line of history you are on. Git calls a line of history a
+  **branch**, and `main` is the name of the first one. You'll make your own branches
+  later in the course;
 - "working tree" is Git's name for your work folder, with your files as they are right
   now. "Clean" means it is exactly the same as the last commit.
 
@@ -73,9 +73,12 @@ Now Git lists the files under headings:
 Git also prints hints in brackets, with commands you could run next. You can ignore
 them for now: you'll learn each of those commands in its own lesson.
 
-The playground's panel shows the same thing, only shorter. Under Changed, a modified
-file has an `M` in front of it, and an untracked file a `?`, because Git doesn't know
-it yet.
+Now look at the list of files above the terminal. Find the two files there: `colours.css` is "modified, not staged" and `contact.html` is
+"untracked". The other files say "committed": they are the same as in the last commit.
+
+The list is here only to help you while you learn. On your own computer you won't have
+it, and you will ask `git status`. So run the command first, then use the list to check
+that you read the answer right.
 
 `git status` only looks. It never changes anything, so you can run it as often as you
 like. Most programmers run it before and after almost every other Git command, the way

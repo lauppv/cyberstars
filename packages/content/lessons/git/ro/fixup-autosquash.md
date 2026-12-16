@@ -22,7 +22,18 @@ git commit -a --fixup=HEAD~2
 ```
 
 Git scrie mesajul pentru tine: `fixup! Add a lesson about lists`, ca toată lumea să vadă la ce
-folosește.
+folosește. Deocamdată e un al patrulea commit, deasupra:
+
+```bash
+git log --oneline -4
+```
+
+```text
+d41ed5b fixup! Add a lesson about lists
+6be8f88 Link the lists lesson
+66c2a44 Add an example list
+1831c7b Add a lesson about lists
+```
 
 Pasul doi, un rebase cu **-i** și **--autosquash**:
 
@@ -49,111 +60,22 @@ tău, lista se deschide într-un editor de text, iar tu o salvezi și închizi e
 Terminalul ăsta n-are editor, așa că Git folosește lista exact cum a pregătit-o, și e
 deja bună.
 
-```repo
-{
-  "steps": [
-    {
-      "caption": "Un commit fixup deasupra, care țintește Add a lesson about lists.",
-      "command": "git commit -a --fixup=HEAD~2",
-      "commits": [
-        {
-          "id": "f1",
-          "parents": [
-            "q3"
-          ],
-          "subject": "fixup! Add a lesson about lists"
-        },
-        {
-          "id": "q3",
-          "parents": [
-            "q2"
-          ],
-          "subject": "Link the lists lesson"
-        },
-        {
-          "id": "q2",
-          "parents": [
-            "q1"
-          ],
-          "subject": "Add an example list"
-        },
-        {
-          "id": "q1",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add a lesson about lists"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a lesson about loops"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Say hello on the home page"
-        }
-      ],
-      "branches": {
-        "lists": "f1",
-        "main": "c1"
-      },
-      "head": "lists"
-    },
-    {
-      "caption": "Din nou trei commit-uri, cu fix-ul în primul. Toate trei au id-uri noi.",
-      "command": "git rebase -i --autosquash main",
-      "commits": [
-        {
-          "id": "q6",
-          "parents": [
-            "q5"
-          ],
-          "subject": "Link the lists lesson"
-        },
-        {
-          "id": "q5",
-          "parents": [
-            "q4"
-          ],
-          "subject": "Add an example list"
-        },
-        {
-          "id": "q4",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add a lesson about lists"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a lesson about loops"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Say hello on the home page"
-        }
-      ],
-      "branches": {
-        "lists": "q6",
-        "main": "c1"
-      },
-      "head": "lists"
-    }
-  ]
-}
+Rebase-ul răspunde `Successfully rebased and updated refs/heads/lists.`, iar
+deasupra lui `main` sunt din nou trei commit-uri:
+
+```bash
+git log --oneline -4
 ```
 
-Rebase-ul răspunde `Successfully rebased and updated refs/heads/lists.`, iar
-`git log --oneline -4` arată din nou trei commit-uri deasupra lui `main`, cu titlul
-reparat în primul.
+```text
+30b9383 Link the lists lesson
+0273239 Add an example list
+70a464c Add a lesson about lists
+017afad Add a lesson about loops
+```
+
+Titlul e acum reparat chiar în primul. Toate trei au id-uri noi, pentru că Git le-a făcut
+din nou.
 
 Rescrie istoricul, așa că folosește-l doar pe commit-uri pe care nu le mai are nimeni,
 sau cu `--force-with-lease` pe un branch care e numai al tău.

@@ -29,8 +29,7 @@ Changes to be committed:
 	renamed:    scores.txt -> data/scores.txt
 ```
 
-În panoul locului de joacă, fișierul apare la În staging cu un `R`, de la „renamed”
-(redenumit).
+În lista de fișiere, la numele nou scrie „redenumit, staged”.
 
 Ai putea muta fișierul și altfel, cu comanda `mv` sau dintr-un manager de fișiere, și
 apoi să dai `git add` și numelui vechi, și celui nou. Git vede că e același conținut și

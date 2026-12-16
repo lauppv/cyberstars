@@ -1269,7 +1269,7 @@ describe('askTutor: a lesson chat', () => {
       const text = await work(git);
       expect(text).toContain(
         [
-          'Their repository, as the picture beside their terminal shows it:',
+          'Their repository, as it is after their last command:',
           '```text',
           'HEAD: on the branch main, at ccccccc',
           'Staged: index.html (added)',
@@ -1400,7 +1400,7 @@ describe('askTutor: a lesson chat', () => {
     it('writes it all in Romanian too', async () => {
       const file = { path: 'menu.txt', content: 'Tea', unsaved: true };
       const text = await work({ ...git, file }, 'de ce s-a oprit merge-ul meu?');
-      expect(text).toContain('Repository-ul lui, cum îl arată imaginea de lângă terminal:');
+      expect(text).toContain('Repository-ul lui, așa cum e după ultima lui comandă:');
       expect(text).toContain('HEAD: pe branch-ul main, la ccccccc');
       expect(text).toContain(
         'Schimbate, nu în staging: menu.txt (conflict), notes.txt (neurmărit)',

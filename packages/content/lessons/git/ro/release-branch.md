@@ -21,78 +21,6 @@ git switch -c release-0.2 main
 
 `main` de la final spune de unde pornește branch-ul nou.
 
-```repo
-{
-  "steps": [
-    {
-      "caption": "Versiunea 0.2 s-a decis: ce e acum pe main.",
-      "commits": [
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Set the version to 0.1.0"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a lesson about loops"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Say hello on the home page"
-        }
-      ],
-      "branches": {
-        "main": "c2"
-      },
-      "head": "main"
-    },
-    {
-      "caption": "Branch-ul de release pornește de acolo și primește doar ce-i trebuie release-ului.",
-      "command": "git commit -am \"Set the version to 0.2.0\"",
-      "commits": [
-        {
-          "id": "r1",
-          "parents": [
-            "c2"
-          ],
-          "subject": "Set the version to 0.2.0"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Set the version to 0.1.0"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a lesson about loops"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Say hello on the home page"
-        }
-      ],
-      "branches": {
-        "main": "c2",
-        "release-0.2": "r1"
-      },
-      "head": "release-0.2"
-    }
-  ]
-}
-```
-
 `main` merge mai departe cu munca pentru versiunea următoare. O reparație făcută pe
 branch-ul de versiune e unită mai târziu înapoi în `main`, ca să nu se piardă acolo.
 
@@ -110,7 +38,17 @@ git commit -am "Set the version to 0.2.0"
 git push -u origin release-0.2
 ```
 
-Push-ul răspunde `* [new branch]      release-0.2 -> release-0.2`.
+Push-ul răspunde `* [new branch]      release-0.2 -> release-0.2`. În istoric, branch-ul
+de versiune e cu un commit deasupra lui `main`, iar `main` a rămas unde era:
+
+```bash
+git log --oneline --graph --all --decorate -2
+```
+
+```text
+* abca0ea (HEAD -> release-0.2, origin/release-0.2) Set the version to 0.2.0
+* 19de8db (origin/main, origin/HEAD, main) Set the version to 0.1.0
+```
 
 ---
 

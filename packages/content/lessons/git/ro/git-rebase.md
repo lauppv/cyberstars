@@ -14,179 +14,44 @@ git rebase main
 ```
 
 Încearcă în locul de joacă. În repo-ul lui de exerciții ești pe `lists`, care a pornit
-înaintea celor mai noi commit-uri ale Sofiei și ale lui Diego de pe `main`.
-`git rebase main` răspunde `Successfully rebased and updated refs/heads/lists.`, iar
-`git log --oneline --graph --all -4` desenează apoi o singură linie dreaptă, cu lecția ta
-deasupra:
+înaintea celor mai noi commit-uri ale Sofiei și ale lui Diego de pe `main`. Uită-te întâi
+la cele două linii:
 
 ```playground
 behind-branch
 ```
 
-```guess
-{
-  "command": "git rebase main",
-  "answer": 1,
-  "why": "Rebase-ul îți face din nou cele două commit-uri deasupra celui mai nou commit din main. main nu se mută și nu se face niciun commit de merge.",
-  "choices": [
-    {
-      "commits": [
-        {
-          "id": "m1",
-          "parents": [
-            "s2",
-            "c3"
-          ],
-          "subject": "Merge branch 'main' into search"
-        },
-        {
-          "id": "c3",
-          "parents": [
-            "c2"
-          ],
-          "subject": "Style the footer"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add the loops lesson"
-        },
-        {
-          "id": "s2",
-          "parents": [
-            "s1"
-          ],
-          "subject": "Link the search page"
-        },
-        {
-          "id": "s1",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add a search page"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a footer"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Make the title bigger"
-        }
-      ],
-      "branches": {
-        "main": "c3",
-        "search": "m1"
-      },
-      "head": "search"
-    },
-    {
-      "commits": [
-        {
-          "id": "s4",
-          "parents": [
-            "s3"
-          ],
-          "subject": "Link the search page"
-        },
-        {
-          "id": "s3",
-          "parents": [
-            "c3"
-          ],
-          "subject": "Add a search page"
-        },
-        {
-          "id": "c3",
-          "parents": [
-            "c2"
-          ],
-          "subject": "Style the footer"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add the loops lesson"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a footer"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Make the title bigger"
-        }
-      ],
-      "branches": {
-        "main": "c3",
-        "search": "s4"
-      },
-      "head": "search"
-    },
-    {
-      "commits": [
-        {
-          "id": "s4",
-          "parents": [
-            "s3"
-          ],
-          "subject": "Link the search page"
-        },
-        {
-          "id": "s3",
-          "parents": [
-            "c3"
-          ],
-          "subject": "Add a search page"
-        },
-        {
-          "id": "c3",
-          "parents": [
-            "c2"
-          ],
-          "subject": "Style the footer"
-        },
-        {
-          "id": "c2",
-          "parents": [
-            "c1"
-          ],
-          "subject": "Add the loops lesson"
-        },
-        {
-          "id": "c1",
-          "parents": [
-            "c0"
-          ],
-          "subject": "Add a footer"
-        },
-        {
-          "id": "c0",
-          "parents": [],
-          "subject": "Make the title bigger"
-        }
-      ],
-      "branches": {
-        "main": "s4",
-        "search": "s4"
-      },
-      "head": "search"
-    }
-  ]
-}
+```bash
+git log --oneline --graph --all --decorate -4
 ```
+
+```text
+* 195d7f2 (main) Add kim to the scores
+* a71fcb8 Fix the heading colour
+| * 4917e06 (HEAD -> lists) Add a lesson about lists
+|/
+* 017afad Add a lesson about loops
+```
+
+Commit-ul tău și cele două ale lor pornesc din același loc, `017afad`, apoi merg pe
+drumuri diferite. Acum fă rebase și uită-te din nou:
+
+```bash
+git rebase main
+git log --oneline --graph --all --decorate -4
+```
+
+```text
+* cb1b82c (HEAD -> lists) Add a lesson about lists
+* 195d7f2 (main) Add kim to the scores
+* a71fcb8 Fix the heading colour
+* 017afad Add a lesson about loops
+```
+
+Git răspunde `Successfully rebased and updated refs/heads/lists.`, iar cele două linii au
+devenit una singură. Commit-ul tău stă deasupra lui `main`. Uită-te la id-ul lui:
+`4917e06` a dispărut, iar cel nou e altul (și al tău e diferit de cel de aici). Git chiar a
+făcut commit-ul din nou. `main` nu s-a mișcat și nu există niciun commit de merge.
 
 Rezultatul se citește ca și cum ai fi început munca azi, de la cel mai nou `main`: o
 singură linie dreaptă, ușor de verificat și ușor de unit mai târziu ca fast-forward.
