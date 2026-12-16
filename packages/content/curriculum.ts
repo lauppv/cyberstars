@@ -5934,6 +5934,48 @@ export const lessons = [
     sortOrder: 106,
     hasCodeFile: true,
   },
+  {
+    courseKey: 'embedded',
+    slug: 'rock-field',
+    title: 'The Rock Field',
+    sortOrder: 107,
+    hasCodeFile: true,
+  },
+  {
+    courseKey: 'embedded',
+    slug: 'a-friends-code',
+    title: "Someone Else's Code",
+    sortOrder: 108,
+    hasCodeFile: true,
+  },
+  {
+    courseKey: 'embedded',
+    slug: 'base-drives',
+    title: 'Base at the Wheel',
+    sortOrder: 109,
+    hasCodeFile: true,
+  },
+  {
+    courseKey: 'embedded',
+    slug: 'supply-road',
+    title: 'The Supply Road',
+    sortOrder: 110,
+    hasCodeFile: true,
+  },
+  {
+    courseKey: 'embedded',
+    slug: 'night-watch',
+    title: 'Night Watch',
+    sortOrder: 111,
+    hasCodeFile: true,
+  },
+  {
+    courseKey: 'embedded',
+    slug: 'the-long-drive',
+    title: 'The Long Drive',
+    sortOrder: 112,
+    hasCodeFile: true,
+  },
   // End of Embedded Programming
 ];
 
@@ -6837,6 +6879,18 @@ export const courseParts: Record<string, { key: string; title: string; lessons: 
         'never-wakes',
         'watchdog',
         'recap-night',
+      ],
+    },
+    {
+      key: 'the-long-drive',
+      title: 'The Long Drive',
+      lessons: [
+        'rock-field',
+        'a-friends-code',
+        'base-drives',
+        'supply-road',
+        'night-watch',
+        'the-long-drive',
       ],
     },
   ],

@@ -1208,6 +1208,12 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     'never-wakes': 'Nu se mai trezește',
     watchdog: 'Dacă îngheț, repornește-mă',
     'recap-night': 'Recapitulare: o noapte, o baterie',
+    'rock-field': 'Câmpul de stânci',
+    'a-friends-code': 'Codul altcuiva',
+    'base-drives': 'Baza la volan',
+    'supply-road': 'Drumul proviziilor',
+    'night-watch': 'De gardă noaptea',
+    'the-long-drive': 'Drumul cel lung',
   },
 };
 
@@ -1260,5 +1266,6 @@ export const partTitlesRo: Record<string, Record<string, string>> = {
     'talking-to-base': 'De vorbă cu baza',
     'staying-on-course': 'Pe drumul cel bun',
     'surviving-the-night': 'O noapte întreagă',
+    'the-long-drive': 'Drumul cel lung',
   },
 };
