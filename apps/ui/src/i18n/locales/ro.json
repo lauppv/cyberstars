@@ -592,7 +592,7 @@
       "trees-graphs": "Structurile din spatele folderelor, hărților și rețelelor, predate în Python, Java sau C: fiecare lecție există în toate trei și poți schimba limbajul la oricare dintre ele.",
       "web": "Construiești pagini web de la zero: structura cu HTML, aspectul cu CSS, apoi le dai viață cu JavaScript.",
       "web-dev": "Construiești un site al tău, pagină cu pagină: scrii fiecare pagină în HTML, îi dai aspect cu CSS, apoi îi dai viață cu JavaScript și o vezi cum se schimbă pe măsură ce scrii.",
-      "git": "Intri în echipa care face CyberStars și înveți Git pe codul ei: îți salvezi munca în commituri, repari greșeli, lucrezi pe branch-uri, colaborezi cu colegii și recuperezi munca pierdută, într-un terminal adevărat, cu istoricul desenat live.",
+      "git": "Intri în echipa care face CyberStars și înveți Git pe codul ei: îți salvezi munca în commituri, repari greșeli, lucrezi pe branch-uri, colaborezi cu colegii și recuperezi munca pierdută, într-un terminal adevărat, cu comenzile pe care un programator le scrie în fiecare zi.",
       "embedded": "Scrii C pentru un cip mic și conduci un rover pe Marte, direct în browser: îi aprinzi luminile, îi pornești motoarele, îi citești senzorii, răspunzi la semnalele de la bază și îi păstrezi bateria. E bine să știi deja puțin C, pentru că aici înveți ce îi trebuie unui cip."
     },
     "lessons_few": "lecții",
