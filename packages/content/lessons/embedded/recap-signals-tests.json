@@ -1,0 +1,110 @@
+{
+  "cases": [
+    {
+      "name": "The square",
+      "visible": true,
+      "scenario": {
+        "seconds": 20.5,
+        "devices": ["motors", "wheelCounters", "button"]
+      },
+      "checks": [
+        {
+          "kind": "reach",
+          "x": 0,
+          "z": 1,
+          "within": 0.2,
+          "label": "Dusty gets to the first corner"
+        },
+        {
+          "kind": "reach",
+          "x": 1,
+          "z": 1,
+          "within": 0.25,
+          "label": "Dusty gets to the second corner"
+        },
+        {
+          "kind": "reach",
+          "x": 1,
+          "z": 0,
+          "within": 0.3,
+          "label": "Dusty gets to the third corner"
+        },
+        {
+          "kind": "distance",
+          "min": 3.6,
+          "max": 4.5,
+          "label": "The four sides are one metre each"
+        },
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 24,
+          "label": "At the end Dusty looks the way it did at the start"
+        }
+      ]
+    },
+    {
+      "name": "Emergency on a side",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "seed": 2,
+        "devices": ["motors", "wheelCounters", "button"],
+        "presses": [
+          {
+            "at": 1,
+            "for": 0.1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 0.3,
+          "max": 0.75,
+          "label": "Dusty stops when the button is pressed"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 1.02,
+          "label": "The wheels never start again"
+        },
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 2,
+          "label": "Dusty doesn't turn after the stop"
+        }
+      ]
+    },
+    {
+      "name": "Emergency in a turn",
+      "scenario": {
+        "seconds": 4.5,
+        "seed": 3,
+        "devices": ["motors", "wheelCounters", "button"],
+        "presses": [
+          {
+            "at": 3,
+            "for": 0.3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 3.02,
+          "label": "The left side stops at once and for good"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 6,
+          "from": 3.02,
+          "label": "The right side stops at once and for good"
+        }
+      ]
+    }
+  ]
+}
