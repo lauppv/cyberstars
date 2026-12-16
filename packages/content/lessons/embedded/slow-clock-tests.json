@@ -1,0 +1,35 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "Twelve seconds",
+      "visible": true,
+      "scenario": {
+        "seconds": 12.5,
+        "devices": ["lightSensor"]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 12,
+          "within": 0.1,
+          "label": "After twelve seconds Dusty has counted 12"
+        }
+      ]
+    },
+    {
+      "name": "Five seconds",
+      "scenario": {
+        "seconds": 5.5,
+        "devices": ["lightSensor"]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Second: 1\nSecond: 2\nSecond: 3\nSecond: 4\nSecond: 5",
+          "label": "After five seconds there are five lines"
+        }
+      ]
+    }
+  ]
+}

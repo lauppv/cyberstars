@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "Both at once",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["led"]
+      },
+      "checks": [
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 0.5,
+          "high": 0.25,
+          "from": 0.6,
+          "label": "The LED blinks evenly all the time"
+        },
+        {
+          "kind": "serial",
+          "output": "All is well\nAll is well\nAll is well\nAll is well",
+          "label": "In nine seconds there are four messages"
+        }
+      ]
+    },
+    {
+      "name": "Before the first message",
+      "scenario": {
+        "seconds": 1.8,
+        "devices": ["led"]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "",
+          "label": "In the first two seconds there is no message"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 0.5,
+          "high": 0.25,
+          "from": 0.6,
+          "label": "The LED blinks from the start"
+        }
+      ]
+    }
+  ]
+}
