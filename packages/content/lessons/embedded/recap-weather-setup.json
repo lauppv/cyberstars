@@ -1,0 +1,38 @@
+{
+  "seconds": 24,
+  "devices": ["lightSensor", "temperatureSensor", "battery", "led"],
+  "light": [
+    {
+      "at": 0,
+      "value": 62
+    },
+    {
+      "at": 4,
+      "value": 62
+    },
+    {
+      "at": 10,
+      "value": 10
+    }
+  ],
+  "temperature": [
+    {
+      "at": 0,
+      "value": -19
+    },
+    {
+      "at": 10,
+      "value": -35
+    }
+  ],
+  "battery": [
+    {
+      "at": 0,
+      "value": 7.9
+    },
+    {
+      "at": 20,
+      "value": 6.7
+    }
+  ]
+}

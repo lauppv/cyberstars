@@ -1,0 +1,161 @@
+{
+  "cases": [
+    {
+      "name": "A day on Mars",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["lightSensor", "temperatureSensor", "battery", "led"],
+        "light": 62,
+        "temperature": -19,
+        "battery": 7.9
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": -19,
+          "within": 1,
+          "label": "The temperature is at the end of the line"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 0.1,
+          "label": "The LED is off during the day"
+        }
+      ]
+    },
+    {
+      "name": "A cloudy evening",
+      "visible": true,
+      "scenario": {
+        "seconds": 14,
+        "devices": ["lightSensor", "temperatureSensor", "battery", "led"],
+        "light": [
+          {
+            "at": 0,
+            "value": 60
+          },
+          {
+            "at": 2,
+            "value": 35
+          },
+          {
+            "at": 5,
+            "value": 35
+          },
+          {
+            "at": 6,
+            "value": 20
+          },
+          {
+            "at": 7,
+            "value": 35
+          },
+          {
+            "at": 10,
+            "value": 35
+          },
+          {
+            "at": 11,
+            "value": 60
+          }
+        ],
+        "temperature": -30,
+        "battery": 7.6
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 0.1,
+          "to": 5.2,
+          "label": "The LED is still off between 30% and 40%"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 7.2,
+          "to": 10,
+          "within": 0.01,
+          "label": "It comes on in the dark and stays on between 30% and 40%"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 12.5,
+          "label": "It goes off when it is light again"
+        },
+        {
+          "kind": "number",
+          "value": -30,
+          "within": 1,
+          "label": "The temperature is right"
+        }
+      ]
+    },
+    {
+      "name": "The battery is low",
+      "visible": true,
+      "scenario": {
+        "seconds": 2.5,
+        "devices": ["lightSensor", "temperatureSensor", "battery", "led"],
+        "light": 10,
+        "temperature": -30,
+        "battery": 6.8
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Battery low\nBattery low\nBattery low",
+          "label": "Dusty sends only that the battery is low"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 0.1,
+          "label": "The LED is off to save power, even in the dark"
+        }
+      ]
+    },
+    {
+      "name": "The battery runs down",
+      "scenario": {
+        "seconds": 6,
+        "devices": ["lightSensor", "temperatureSensor", "battery", "led"],
+        "light": 10,
+        "temperature": -30,
+        "battery": [
+          {
+            "at": 0,
+            "value": 7.6
+          },
+          {
+            "at": 2,
+            "value": 7.6
+          },
+          {
+            "at": 3,
+            "value": 6.8
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 1.5,
+          "level": 1,
+          "label": "In the dark the LED is on"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 4.3,
+          "label": "The LED goes off when the battery gets low"
+        }
+      ]
+    }
+  ]
+}
