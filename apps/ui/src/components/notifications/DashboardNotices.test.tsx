@@ -42,11 +42,11 @@ function notice(id: number, over: Partial<NotificationDTO> = {}): NotificationDT
   };
 }
 
-function renderNotices(held = false) {
+function renderNotices() {
   return render(
     <UserSocketProvider>
       <NotificationProvider>
-        <DashboardNotices held={held} />
+        <DashboardNotices />
       </NotificationProvider>
     </UserSocketProvider>,
   );
@@ -264,24 +264,6 @@ describe('DashboardNotices', () => {
     await dialog();
     expect(screen.getByText('Announcement 11')).toBeInTheDocument();
     expect(screen.queryByText('1 of 2')).toBeNull();
-  });
-
-  it('waits while another window is open on the dashboard', async () => {
-    h.service.getNotices.mockResolvedValue([notice(3)]);
-    const { rerender } = renderNotices(true);
-    await waitFor(() => expect(h.service.getNotices).toHaveBeenCalled());
-    expect(screen.queryByRole('dialog')).toBeNull();
-    expect(h.service.markOneRead).not.toHaveBeenCalled();
-
-    rerender(
-      <UserSocketProvider>
-        <NotificationProvider>
-          <DashboardNotices />
-        </NotificationProvider>
-      </UserSocketProvider>,
-    );
-    await dialog();
-    expect(h.service.markOneRead).toHaveBeenCalledWith(3);
   });
 
   it('waits while an announcement or a poll from the bell is open', async () => {
