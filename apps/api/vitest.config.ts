@@ -1,10 +1,12 @@
-import { defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
     name: 'api',
     environment: 'node',
     include: ['src/**/*.test.ts', 'scripts/**/*.test.ts'],
+    // Runs in vitest.simulator.config.ts
+    exclude: [...configDefaults.exclude, 'src/services/embedded-tests.test.ts'],
     // What the config needs at import, since CI has no .env
     env: {
       DB_USER: 'test',
