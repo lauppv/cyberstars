@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { OFF_FEATURES } from '@cyberstars/shared/features';
 import { agent, createAuthenticatedAgent, userIdFor } from './helpers.js';
 import { prisma } from '../../src/config/db.js';
@@ -116,18 +116,27 @@ describe('Notifications flow', () => {
   });
 
   it("a reply lists the thread on the author's forum row until they open it", async () => {
-    const { a, b } = await twoUsers();
+    const { a, b, idA } = await twoUsers();
     const loops = await thread(a, 'Loops');
     const lists = await thread(a, 'Lists');
     await b.post(`/api/forum/threads/${loops}/posts`).send({ content: 'One' }).expect(201);
     await b.post(`/api/forum/threads/${lists}/posts`).send({ content: 'Two' }).expect(201);
-    await b.post(`/api/forum/threads/${loops}/posts`).send({ content: 'Three' }).expect(201);
+    await waitFor(a, (p) => p.sections.forum.length === 2, 'both threads on the forum row');
 
-    const before = await waitFor(
-      a,
-      (p) => p.sections.forum.length === 2,
-      'both threads on the forum row',
+    // A second reply to a thread already there changes its row and adds none. Wait
+    // for it: landing after the read below, it would put the thread back
+    await b.post(`/api/forum/threads/${loops}/posts`).send({ content: 'Three' }).expect(201);
+    await vi.waitFor(
+      async () => {
+        const row = await prisma.notification.findFirst({
+          where: { userId: idA, entityId: loops },
+        });
+        expect(row?.data).toMatchObject({ excerpt: 'Three' });
+      },
+      { timeout: 5_000 },
     );
+
+    const before = await page(a);
     expect(before.items).toHaveLength(0);
     expect(before.sections.forum.map((e) => e.entityId).sort()).toEqual([loops, lists].sort());
     expect(before.sections.forum.find((e) => e.entityId === loops)?.title).toBe('Loops');

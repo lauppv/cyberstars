@@ -612,7 +612,8 @@ describe('MessageThread reading place (#615)', () => {
     fireEvent.click(screen.getAllByRole('button', { name: 'Message actions' })[1]);
     fireEvent.click(screen.getByText('😎'));
     expect(await screen.findByRole('button', { pressed: false })).toBeInTheDocument();
-    expect(scroll.top()).toBe(600);
+    // the scroll is an effect, which can run after the reaction shows
+    await waitFor(() => expect(scroll.top()).toBe(600));
   });
 });
 
