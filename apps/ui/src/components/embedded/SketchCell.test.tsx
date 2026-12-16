@@ -141,6 +141,25 @@ describe('SketchCell', () => {
     expect(drawn).not.toHaveBeenCalled();
   });
 
+  it('keeps what a run printed while the code is edited', async () => {
+    render(<SketchCell source={TALK} scenario={parseScenario({ seconds: 10 })} />);
+    const worker = await run();
+    act(() =>
+      worker.onmessage?.({ data: { type: 'frame', frame: frame({ serial: 'Hello, base\n' }) } }),
+    );
+    act(() => drawn.mock.lastCall![0].onChange(BLINK));
+    expect(document.querySelector('[data-serial]')).toHaveTextContent('Hello, base');
+  });
+
+  it('shows no serial monitor for Serial typed after the run, or in a comment', async () => {
+    const source = `// No Serial here\n/* nor\n Serial here */\n${BLINK}`;
+    render(<SketchCell source={source} scenario={parseScenario({ seconds: 10 })} />);
+    await run();
+    expect(document.querySelector('[data-serial]')).toBeNull();
+    act(() => drawn.mock.lastCall![0].onChange(TALK));
+    expect(document.querySelector('[data-serial]')).toBeNull();
+  });
+
   it('draws the rover from above when the example drives', async () => {
     render(
       <SketchCell source={BLINK} scenario={parseScenario({ seconds: 10, devices: ['motors'] })} />,

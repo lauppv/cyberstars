@@ -10,6 +10,11 @@ import { RoverMap } from './RoverMap';
 import { RunLine } from './RunLine';
 import { useLive, useLiveRunner } from './useLiveRun';
 
+/** Whether the sketch talks over Serial, its comments left out */
+function usesSerial(code: string): boolean {
+  return /\bSerial\b/.test(code.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g, ''));
+}
+
 // An example in an embedded lesson's text that runs where it stands
 // (```cpp run, parseSketchRun.ts): the sketch, to change and run again, and
 // once it has run the board with the parts the example wires, the map when it
@@ -17,6 +22,8 @@ import { useLive, useLiveRunner } from './useLiveRun';
 // lesson's, and no tests: it is there to try things on.
 export function SketchCell({ source, scenario }: { source: string; scenario: Scenario }) {
   const [code, setCode] = useState(source);
+  // What the last run plays: the code can change while its output is read
+  const [played, setPlayed] = useState(source);
   const runner = useLiveRunner();
   const status = useLive(runner, (s) => s.status);
   const { notifyRunComplete } = useGuestSignupPrompt();
@@ -27,14 +34,17 @@ export function SketchCell({ source, scenario }: { source: string; scenario: Sce
     if (status === 'running') notifyRunComplete(0);
   }, [status, notifyRunComplete]);
 
-  const prints = /\bSerial\b/.test(code);
+  const prints = usesSerial(played);
   const broken = status === 'failed' || status === 'error';
 
   return (
     <div data-sketch-cell className="lesson-embed my-4 panel rounded p-3">
       <CodeEditor value={code} onChange={setCode} language="cpp" minHeight="60px" />
       <RunButton
-        onClick={() => void runner.run(code, scenario)}
+        onClick={() => {
+          setPlayed(code);
+          void runner.run(code, scenario);
+        }}
         isRunning={going}
         onStop={() => runner.stop()}
         className="mt-2"
