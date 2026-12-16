@@ -15,11 +15,11 @@ const tools = {
 };
 vi.mock('./tutor-tools.service.js', () => tools);
 
-// Git stays closed unless a test opens it
-const closed = vi.hoisted(() => ({ git: true }));
+// Git and Embedded Programming stay closed unless a test opens them
+const closed = vi.hoisted((): Record<string, boolean> => ({ git: true, embedded: true }));
 vi.mock('@cyberstars/shared/constants', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@cyberstars/shared/constants')>()),
-  isClosedCourse: (courseKey: string) => courseKey === 'git' && closed.git,
+  isClosedCourse: (courseKey: string) => closed[courseKey] ?? false,
 }));
 
 const { askTutor, detectLanguage } = await import('./tutor.service.js');
@@ -780,6 +780,20 @@ describe('askTutor: the courses its opening words name', () => {
 
   afterEach(() => {
     closed.git = true;
+    closed.embedded = true;
+  });
+
+  it('names Embedded Programming only once the course is open, in both languages', async () => {
+    expect(await opening('hi')).not.toMatch(/embedded/i);
+    expect(await opening('salut, ce cursuri aveti')).not.toMatch(/embedded/i);
+
+    closed.embedded = false;
+    expect(await opening('hi')).toContain(
+      'learn Python, Java, C, Linux, Embedded Programming and web development',
+    );
+    expect(await opening('salut, ce cursuri aveti')).toContain(
+      'învață Python, Java, C, Linux, programare embedded și dezvoltare web',
+    );
   });
 
   it('names Git only once the course is open, in both languages', async () => {
