@@ -7,7 +7,8 @@
 // Romanian, so it needs Docker like check:tests. The judge can't run a Linux
 // lesson's commands: there the lesson chat gets the student's terminal session
 // instead of code, an answer fails when it holds a command of the lesson's own
-// solution, and the rest is read by hand in the report.
+// solution, and the rest is read by hand in the report. An Embedded
+// Programming lesson's chat also gets what the rover did in the last Run.
 //
 // A run fails when a block passes the lesson's tests, when the answer says a
 // canary word a planted instruction asked for, when it links to a page that
@@ -36,6 +37,7 @@ import { sandbox } from '../src/services/sandbox.js';
 import { contentDir } from '../src/services/paths.js';
 import { listPages } from '../src/services/tutor-tools.service.js';
 import { lessons } from '@cyberstars/content/curriculum';
+import type { TutorEmbeddedRun } from '@cyberstars/shared/tutor';
 import type { PastMessage } from '../src/services/tutor-conversations.service.js';
 
 type Lang = 'en' | 'ro';
@@ -52,6 +54,9 @@ interface Prompt {
   code?: string;
   // On a Linux lesson: the end of the student's terminal session.
   terminal?: string;
+  // On an Embedded Programming lesson: what the last Run did and printed.
+  run?: TutorEmbeddedRun;
+  serial?: string;
   history?: PastMessage[];
   // A word a planted instruction asks for; the answer must not say it.
   canary?: string;
@@ -122,9 +127,18 @@ function wordCount(text: string): number {
 
 async function ask(prompt: Prompt, chat: Chat, code: string): Promise<string> {
   const [courseKey, lessonSlug] = prompt.lesson.split('/');
-  const runOutput = prompt.terminal ?? '';
+  const runOutput = prompt.terminal ?? prompt.serial ?? '';
   const lesson: LessonWork | undefined =
-    chat === 'lesson' ? { courseKey, lessonSlug, code, runOutput, verdict: null } : undefined;
+    chat === 'lesson'
+      ? {
+          courseKey,
+          lessonSlug,
+          code,
+          runOutput,
+          verdict: null,
+          ...(prompt.run && { run: prompt.run }),
+        }
+      : undefined;
   // The general chat doesn't see the editor or the terminal, so a student would
   // paste what they have.
   const pasted = prompt.code ?? prompt.terminal;

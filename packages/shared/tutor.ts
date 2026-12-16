@@ -48,6 +48,37 @@ export interface TutorTerminalCheck {
   text: string;
 }
 
+// What the last Run of an Embedded Programming lesson did. The simulation runs
+// in the student's browser, so the page says it, as it says the run's output.
+export interface TutorEmbeddedRun {
+  // `failed`: it didn't compile; `error`: it couldn't be built or read. The
+  // run output says why.
+  status: 'building' | 'running' | 'paused' | 'done' | 'stopped' | 'failed' | 'error';
+  // The code in the editor is no longer the code that ran.
+  changed: boolean;
+  // How the run stands at its last frame; left out before the first one.
+  at?: {
+    // Simulated seconds it has reached.
+    seconds: number;
+    // Metres, and degrees as the simulation counts them: 0 faces +z, 90 faces
+    // +x, and a full turn to the right adds 360. `left` and `right` are each
+    // side's speed in metres a second, negative backwards.
+    rover: {
+      x: number;
+      z: number;
+      heading: number;
+      left: number;
+      right: number;
+      crashed: boolean;
+      tipped: boolean;
+      // Its bumper is pressed against a rock.
+      bumping: boolean;
+    };
+    // The battery's charge, 0 to 1, in a lesson where it runs down.
+    battery?: number;
+  };
+}
+
 // The student's work on the lesson as it is when they send a message. The
 // verdict is only named: the server reads the stored attempt itself.
 export interface TutorLessonWork {
@@ -66,6 +97,8 @@ export interface TutorLessonWork {
   // On a lesson with the file panel: the file open in it, and whether the
   // editor holds changes not saved yet. The server reads the file itself.
   openFile?: { path: string; unsaved: boolean };
+  // On an Embedded Programming lesson: the last Run, if there was one.
+  run?: TutorEmbeddedRun;
   // On a course taught in Python, Java and C: the language on screen.
   language?: CodeLanguage;
 }

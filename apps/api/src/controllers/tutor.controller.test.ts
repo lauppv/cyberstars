@@ -324,6 +324,26 @@ describe('chat', () => {
     });
   });
 
+  it("passes on what an Embedded Programming lesson's last Run did", async () => {
+    mockTutor.askTutor.mockReturnValue(answer({ type: 'done', finish: 'blocked' }));
+    const lesson = { courseKey: 'embedded', lessonSlug: 'blink' };
+    const run = { status: 'failed', changed: false };
+
+    await chat(
+      mockReq({ lesson, work: { code: 'x', runOutput: 'line 1: no', run } }),
+      mockRes() as unknown as Response,
+      vi.fn(),
+    );
+
+    expect(mockTutor.askTutor.mock.calls[0][0].lesson).toEqual({
+      ...lesson,
+      code: 'x',
+      runOutput: 'line 1: no',
+      verdict: null,
+      run,
+    });
+  });
+
   it('passes on the language on screen of a multi-language lesson', async () => {
     mockTutor.askTutor.mockReturnValue(answer({ type: 'done', finish: 'blocked' }));
     const lesson = { courseKey: 'trees-graphs', lessonSlug: 'trees' };

@@ -71,6 +71,7 @@ async function lessonWork(
     verdict,
     ...(work?.checks && { checks: work.checks }),
     ...(work?.language && { language: work.language }),
+    ...(work?.run && { run: work.run }),
     ...(terminal.repo && { repo: terminal.repo }),
     ...(terminal.file && {
       file: { ...terminal.file, unsaved: work?.openFile?.unsaved === true },

@@ -6,6 +6,7 @@ import {
   LiveRunner,
   PATH_KEEP,
   SERIAL_KEEP,
+  roverRunOf,
   runOutputOf,
   type RunWorker,
   type ToWorker,
@@ -351,5 +352,48 @@ describe('runOutputOf', () => {
     });
     await refused.runner.run('x', scenario);
     expect(runOutputOf(refused.runner.getState())).toBe('Too many runs');
+  });
+});
+
+describe('roverRunOf', () => {
+  it('tells the tutor how the last frame stands, rounded, and whether the code changed since', async () => {
+    const { runner, workers } = setup();
+    expect(roverRunOf(runner, 'a')).toBeUndefined();
+    await runner.run('a', scenario);
+    expect(roverRunOf(runner, 'a')).toEqual({ status: 'running', changed: false });
+
+    const rover = { ...frame().rover, x: 1.23456, heading: 233.97, left: 0.5979, right: -0.5979 };
+    workers[0].send(frame({ seconds: 6.0000001, rover, done: true }));
+    expect(roverRunOf(runner, 'b')).toEqual({
+      status: 'done',
+      changed: true,
+      at: {
+        seconds: 6,
+        rover: {
+          x: 1.23,
+          z: 0,
+          heading: 234,
+          left: 0.6,
+          right: -0.6,
+          crashed: false,
+          tipped: false,
+          bumping: false,
+        },
+      },
+    });
+  });
+
+  it('brings the battery when it runs down, and a build that failed with no rover', async () => {
+    const { runner, workers } = setup();
+    await runner.run('a', scenario);
+    workers[0].send(frame({ battery: { charge: 0.4, drawing: {} as never } }));
+    expect(roverRunOf(runner, 'a')?.at?.battery).toBe(0.4);
+
+    const failed = setup(async () => ({ errors: [{ line: 1, message: 'no' }] }));
+    await failed.runner.run('a', scenario);
+    expect(roverRunOf(failed.runner, 'a')).toEqual({ status: 'failed', changed: false });
+
+    runner.clear();
+    expect(roverRunOf(runner, 'a')).toBeUndefined();
   });
 });
