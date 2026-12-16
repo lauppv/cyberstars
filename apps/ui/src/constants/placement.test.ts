@@ -46,6 +46,20 @@ describe('placement questions', () => {
       for (const course of PLACEMENT_COURSES) expect(courses[course]).toBeTruthy();
     }
   });
+
+  it('makes the right answer the longest one in at most three of the ten, so length gives nothing away', () => {
+    for (const locale of [en, ro]) {
+      const questions = locale.placement.questions as Record<string, { options: string[] }>;
+      for (const course of PLACEMENT_COURSES) {
+        const longest = PLACEMENT_QUESTIONS.filter((q) => {
+          if (q.course !== course) return false;
+          const lengths = questions[q.id].options.map((option) => option.length);
+          return lengths.every((length, i) => i === q.correct || length < lengths[q.correct]);
+        });
+        expect(longest.length, course).toBeLessThanOrEqual(3);
+      }
+    }
+  });
 });
 
 describe('OPEN_PLACEMENT_COURSES', () => {
