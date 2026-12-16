@@ -1,0 +1,63 @@
+{
+  "cases": [
+    {
+      "name": "A normal day on Mars",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["temperatureSensor"],
+        "temperature": -20
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": -20,
+          "within": 1,
+          "label": "Dusty reads about -20 degrees"
+        }
+      ]
+    },
+    {
+      "name": "A warm day",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["temperatureSensor"],
+        "temperature": 18
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 18,
+          "within": 1,
+          "label": "Dusty reads about 18 degrees"
+        }
+      ]
+    },
+    {
+      "name": "It gets colder",
+      "scenario": {
+        "seconds": 7,
+        "devices": ["temperatureSensor"],
+        "temperature": [
+          {
+            "at": 0,
+            "value": 5
+          },
+          {
+            "at": 5,
+            "value": -35
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": -35,
+          "within": 1,
+          "label": "The number follows the temperature"
+        }
+      ]
+    }
+  ]
+}

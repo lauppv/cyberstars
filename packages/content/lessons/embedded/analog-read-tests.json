@@ -1,0 +1,63 @@
+{
+  "cases": [
+    {
+      "name": "A clear day",
+      "visible": true,
+      "scenario": {
+        "seconds": 2,
+        "devices": ["lightSensor"],
+        "light": 60
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 614,
+          "within": 2,
+          "label": "On a clear day the number is about 614"
+        }
+      ]
+    },
+    {
+      "name": "Evening",
+      "visible": true,
+      "scenario": {
+        "seconds": 2,
+        "devices": ["lightSensor"],
+        "light": 15
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 153,
+          "within": 2,
+          "label": "In the evening it is about 153"
+        }
+      ]
+    },
+    {
+      "name": "The sun goes down",
+      "scenario": {
+        "seconds": 6,
+        "devices": ["lightSensor"],
+        "light": [
+          {
+            "at": 0,
+            "value": 90
+          },
+          {
+            "at": 4,
+            "value": 10
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 102,
+          "within": 3,
+          "label": "The number follows the light"
+        }
+      ]
+    }
+  ]
+}

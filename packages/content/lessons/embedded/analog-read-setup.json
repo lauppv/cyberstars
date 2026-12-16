@@ -1,0 +1,26 @@
+{
+  "seconds": 30,
+  "devices": ["lightSensor"],
+  "light": [
+    {
+      "at": 0,
+      "value": 95
+    },
+    {
+      "at": 4,
+      "value": 95
+    },
+    {
+      "at": 12,
+      "value": 4
+    },
+    {
+      "at": 18,
+      "value": 4
+    },
+    {
+      "at": 28,
+      "value": 95
+    }
+  ]
+}
