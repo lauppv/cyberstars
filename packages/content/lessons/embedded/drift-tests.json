@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "name": "It drifts to the right",
+      "visible": true,
+      "scenario": {
+        "seconds": 14,
+        "devices": ["motors", "gyro"],
+        "gyro": {
+          "drift": 5,
+          "noise": 0.5
+        }
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 7.9,
+          "label": "Dusty stands still for 8 seconds"
+        },
+        {
+          "kind": "heading",
+          "degrees": 90,
+          "within": 4,
+          "label": "Then it turns 90 degrees"
+        }
+      ]
+    },
+    {
+      "name": "It drifts to the left",
+      "scenario": {
+        "seconds": 14,
+        "seed": 5,
+        "devices": ["motors", "gyro"],
+        "gyro": {
+          "drift": -4.2,
+          "noise": 0.5
+        }
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 90,
+          "within": 4,
+          "label": "Another gyroscope drifts the other way, and Dusty still turns 90 degrees"
+        }
+      ]
+    }
+  ]
+}
