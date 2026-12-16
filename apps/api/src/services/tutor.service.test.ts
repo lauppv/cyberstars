@@ -1575,6 +1575,21 @@ describe('askTutor: a lesson chat', () => {
       expect(system).toContain('Aceasta e o lecție de reparat');
     });
 
+    it('never narrows a hint down to the line in a "fix it" lesson, and does elsewhere', async () => {
+      const line = 'narrow down the place (the line, then the part of it)';
+      const blink = { ...embedded, lessonSlug: 'blink' };
+      const inFix = (await lastTurn({ ...ask, page, lesson: embedded })).system;
+      expect(inFix).not.toContain(line);
+      // The rule closes the prompt, where the model follows it best
+      expect(inFix.split('\n').at(-1)).toContain('This is a "fix it" lesson');
+      expect((await lastTurn({ ...ask, page })).system).not.toContain(line);
+      expect((await lastTurn({ ...ask, page, lesson: blink })).system).toContain(line);
+      expect((await lastTurn({ ...ask, lesson })).system).toContain(line);
+      const ro = { ...ask, message: 'de ce nu merge?', page, lesson: embedded };
+      expect((await lastTurn(ro)).system).not.toContain('strânge locul');
+      expect((await lastTurn({ ...ro, lesson: blink })).system).toContain('strânge locul');
+    });
+
     it('keeps the rules in the general chat on the page, and off any other lesson', async () => {
       const system = async (at: string) => (await lastTurn({ ...ask, page: at })).system;
       expect(await system(page)).toContain('never say which lines to compare');
