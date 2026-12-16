@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "name": "The delivery",
+      "visible": true,
+      "scenario": {
+        "seconds": 20,
+        "devices": ["motors", "led"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4.3,
+            "r": 0.4
+          },
+          {
+            "x": 1.3,
+            "z": 1.4,
+            "r": 0.5
+          },
+          {
+            "x": 3.4,
+            "z": 3,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty touches no rock"
+        },
+        {
+          "kind": "reach",
+          "x": 2,
+          "z": 3,
+          "within": 0.3,
+          "label": "Dusty gets to the place"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 18,
+          "label": "Dusty stands still at the end"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "to": 4,
+          "label": "The light is off while Dusty drives"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0.03,
+          "within": 0.002,
+          "label": "The light flashes three times, 0.2 seconds each"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 19.5,
+          "level": 0,
+          "label": "The light is off at the end"
+        }
+      ]
+    }
+  ]
+}

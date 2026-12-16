@@ -1,0 +1,111 @@
+{
+  "cases": [
+    {
+      "name": "The way up",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.25,
+          "from": 0.4,
+          "to": 0.6,
+          "within": 0.07,
+          "label": "After half a second the power is about a quarter"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.5,
+          "from": 0.9,
+          "to": 1.1,
+          "within": 0.07,
+          "label": "After one second the power is about a half"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.75,
+          "from": 1.4,
+          "to": 1.6,
+          "within": 0.07,
+          "label": "After a second and a half it is about three quarters"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 1,
+          "from": 2.2,
+          "to": 2.8,
+          "within": 0.02,
+          "label": "After two seconds Dusty drives at full power"
+        },
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 3,
+          "label": "Dusty drives straight"
+        }
+      ]
+    },
+    {
+      "name": "The way down",
+      "visible": true,
+      "scenario": {
+        "seconds": 8,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 6,
+          "duty": 0.75,
+          "from": 3.4,
+          "to": 3.6,
+          "within": 0.08,
+          "label": "Half a second into the way down the power is about three quarters"
+        },
+        {
+          "kind": "duty",
+          "pin": 6,
+          "duty": 0.5,
+          "from": 3.9,
+          "to": 4.1,
+          "within": 0.08,
+          "label": "One second into the way down it is about a half"
+        },
+        {
+          "kind": "duty",
+          "pin": 6,
+          "duty": 0.25,
+          "from": 4.4,
+          "to": 4.6,
+          "within": 0.08,
+          "label": "A second and a half into the way down it is about a quarter"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 5.3,
+          "label": "The left side is off at the end"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 6,
+          "from": 5.3,
+          "label": "The right side is off at the end"
+        },
+        {
+          "kind": "distance",
+          "min": 2.4,
+          "max": 3,
+          "label": "The whole trip is about 2.7 metres"
+        }
+      ]
+    }
+  ]
+}
