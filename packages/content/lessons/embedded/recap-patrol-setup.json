@@ -1,0 +1,9 @@
+{
+  "seconds": 40,
+  "seed": 20,
+  "devices": ["motors", "distanceSensor", "button", "led"],
+  "randomRocks": {
+    "count": 35,
+    "within": 14
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "cases": [
+    {
+      "name": "On patrol",
+      "visible": true,
+      "scenario": {
+        "seconds": 12.5,
+        "seed": 20,
+        "devices": ["motors", "distanceSensor", "button", "led"],
+        "randomRocks": {
+          "count": 35,
+          "within": 14
+        }
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty touches no rock"
+        },
+        {
+          "kind": "distance",
+          "min": 4,
+          "label": "Dusty keeps driving"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 0.5,
+          "high": 0.25,
+          "from": 0.6,
+          "within": 0.18,
+          "label": "The LED blinks on patrol"
+        },
+        {
+          "kind": "serial",
+          "output": "Time: 2 s\nTime: 4 s\nTime: 6 s\nTime: 8 s\nTime: 10 s\nTime: 12 s",
+          "label": "A report comes every two seconds"
+        }
+      ]
+    },
+    {
+      "name": "Stop, and go on",
+      "visible": true,
+      "scenario": {
+        "seconds": 12.5,
+        "seed": 5,
+        "devices": ["motors", "distanceSensor", "button", "led"],
+        "rocks": [
+          {
+            "x": 0.1,
+            "z": 2.1,
+            "r": 0.5
+          },
+          {
+            "x": 2.1,
+            "z": 0.6,
+            "r": 0.5
+          },
+          {
+            "x": -2,
+            "z": 0.2,
+            "r": 0.4
+          }
+        ],
+        "randomRocks": {
+          "count": 35,
+          "within": 14
+        },
+        "presses": [
+          {
+            "at": 3,
+            "for": 0.2
+          },
+          {
+            "at": 7,
+            "for": 0.2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty touches no rock"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 3.2,
+          "to": 6.9,
+          "label": "After the first press the wheels are off"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 3.2,
+          "to": 6.9,
+          "label": "After the first press the LED is off"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 0.5,
+          "high": 0.25,
+          "from": 7.8,
+          "within": 0.18,
+          "label": "After the second press the patrol goes on"
+        },
+        {
+          "kind": "serial",
+          "output": "Time: 2 s\nTime: 4 s\nTime: 6 s\nTime: 8 s\nTime: 10 s\nTime: 12 s",
+          "label": "The reports come during the rest too"
+        }
+      ]
+    }
+  ]
+}

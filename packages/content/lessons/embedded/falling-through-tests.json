@@ -1,0 +1,68 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "Omar's route",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "reach",
+          "x": 0,
+          "z": 1.06,
+          "within": 0.2,
+          "label": "Dusty drives the first step, forward"
+        },
+        {
+          "kind": "heading",
+          "degrees": 90,
+          "within": 8,
+          "label": "Dusty turns to the right"
+        },
+        {
+          "kind": "reach",
+          "x": 1.1,
+          "z": 1.06,
+          "within": 0.25,
+          "label": "Dusty gets to the end of the L"
+        },
+        {
+          "kind": "distance",
+          "min": 1.95,
+          "max": 2.4,
+          "label": "Both parts of the way have the right length"
+        }
+      ]
+    },
+    {
+      "name": "And then it stops",
+      "scenario": {
+        "seconds": 12,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 2.6,
+            "z": 1.1,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty stops at the end of the route"
+        },
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 11,
+          "level": 0,
+          "label": "The wheels are off at the end"
+        }
+      ]
+    }
+  ]
+}
