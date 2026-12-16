@@ -1,0 +1,101 @@
+{
+  "cases": [
+    {
+      "name": "Up to the rock",
+      "visible": true,
+      "scenario": {
+        "seconds": 11,
+        "devices": ["motors", "distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty doesn't touch the rock"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.784,
+          "from": 0.3,
+          "to": 2,
+          "within": 0.02,
+          "label": "Far from the rock the power is 200"
+        },
+        {
+          "kind": "distance",
+          "min": 2.74,
+          "max": 2.87,
+          "label": "Dusty comes to rest about 20 centimetres before the rock"
+        }
+      ]
+    },
+    {
+      "name": "The way it slows down",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors", "distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.4,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.44,
+          "from": 1.5,
+          "to": 1.7,
+          "within": 0.08,
+          "label": "The power falls as the rock comes nearer"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.085,
+          "from": 2.5,
+          "to": 2.7,
+          "within": 0.05,
+          "label": "Near the rock the power is low"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty doesn't touch the rock"
+        }
+      ]
+    },
+    {
+      "name": "Nothing ahead",
+      "scenario": {
+        "seconds": 4,
+        "devices": ["motors", "distanceSensor"]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 6,
+          "duty": 0.784,
+          "from": 0.3,
+          "within": 0.02,
+          "label": "On free ground the power is 200"
+        },
+        {
+          "kind": "distance",
+          "min": 2.5,
+          "label": "On free ground Dusty drives on"
+        }
+      ]
+    }
+  ]
+}

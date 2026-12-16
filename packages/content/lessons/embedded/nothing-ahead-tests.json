@@ -1,0 +1,86 @@
+{
+  "cases": [
+    {
+      "name": "Nothing but sand",
+      "visible": true,
+      "scenario": {
+        "seconds": 1.9,
+        "devices": ["distanceSensor"]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Clear\nClear\nClear\nClear",
+          "label": "Dusty says that the way is clear"
+        }
+      ]
+    },
+    {
+      "name": "A rock",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.5,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 153,
+          "within": 4,
+          "label": "Dusty says how far the rock is"
+        }
+      ]
+    },
+    {
+      "name": "A rock too far to hear",
+      "scenario": {
+        "seconds": 1.9,
+        "devices": ["distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 6,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Clear\nClear\nClear\nClear",
+          "label": "A rock past 4 metres can't be heard"
+        }
+      ]
+    },
+    {
+      "name": "A rock almost too far",
+      "scenario": {
+        "seconds": 3,
+        "seed": 4,
+        "devices": ["distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4.6,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 363,
+          "within": 8,
+          "label": "A rock at more than 3 metres is still a rock"
+        }
+      ]
+    }
+  ]
+}

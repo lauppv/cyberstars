@@ -1,0 +1,17 @@
+{
+  "seconds": 12,
+  "devices": ["distanceSensor"],
+  "scope": {
+    "pins": [9, 10],
+    "trigger": {
+      "pin": 9
+    },
+    "span": 0.05,
+    "readings": [
+      {
+        "kind": "distance",
+        "pin": 10
+      }
+    ]
+  }
+}
