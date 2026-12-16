@@ -20,7 +20,7 @@ Live at [cyberstars.app](https://cyberstars.app), in English and Romanian.
 - **Seven courses**: Python (112 lessons), Java (109), C (106), Linux in a real terminal (87), Trees and Graphs (12, each lesson in all three languages), Web Development (375, a website of your own in HTML, CSS and JavaScript, with a live preview) and Git (112, in a real terminal, on the team that builds CyberStars)
 - **160 algorithm challenges** from Easy to Hard, graded against hidden tests, with your runtime next to the reference solution
 - **40 projects**: real programs in Python, C, Java and Linux, built step by step and finished by passing the judge
-- **A live commit graph**: in the Git course, every commit, branch and merge you make is drawn above the terminal after every command
+- **Git as at work**: the Git course runs in a real terminal, and a small list says where each file is after every command: not staged, staged, committed or on the remote
 - **Split-screen lessons**: the lesson on the left, a live editor on the right, and every example in the text runnable
 - **Graded, not honor-system**: a lesson counts as done only once the server's judge passes it
 - **Step-by-step visuals** of arrays, linked lists, trees, graphs and stacks, some asking you to predict the next step
