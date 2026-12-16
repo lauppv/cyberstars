@@ -78,19 +78,14 @@ if [ "$work" = true ]; then
   printf '\1top\0%s\0' "$(printf %s "$top" | cut -c1-${LINE_BYTES})"
   printf '\1tracked\0'; g -C "$top" ls-files -z --deduplicate | paths ${LIMITS.files + 1}
   if [ -n "$remote" ]; then
-    # What only this repository has: the files its own commits changed since
-    # the branch's remote one (its upstream, else the one of its name), or
-    # since the remote's main one for a new branch
+    # What only this repository has: the files changed by the commits that no
+    # branch of the remote holds, as this repository last saw them. A merge
+    # counts for the files it changed from each of its sides, not for those it
+    # brought in from one
     printf '\1unpushed\0'
-    base=$(g rev-parse -q --verify '@{u}^{commit}') ||
-      base=$(g rev-parse -q --verify "refs/remotes/$remote/$(g symbolic-ref -q --short HEAD)^{commit}") ||
-      base=$(g rev-parse -q --verify "refs/remotes/$remote/HEAD^{commit}") ||
-      base=$(g for-each-ref --count=1 --format='%(objectname)' "refs/remotes/$remote")
-    if [ -n "$base" ] && g merge-base "$base" HEAD >/dev/null; then
-      g -C "$top" diff --name-only --no-renames --no-ext-diff --no-relative -z "$base...HEAD"
-    else
-      g -C "$top" ls-tree -r --name-only -z HEAD
-    fi | paths ${UNPUSHED_PATHS}
+    g rev-list HEAD --not --remotes="$remote" |
+      g diff-tree --stdin --root -r -c --name-only --no-renames --no-commit-id -z |
+      sort -zu | paths ${UNPUSHED_PATHS}
   fi
   printf '\1status\0'
   g status --porcelain=v2 -z --untracked-files=normal --ignore-submodules=all | head -z -n ${STATUS_RECORDS} | cut -z -c1-${LINE_BYTES}

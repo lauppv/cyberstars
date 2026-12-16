@@ -123,6 +123,43 @@ describe('reading a repository', () => {
       sh('cd r && echo 2 > b && git commit -qam two && git fetch -q');
       expect(pushed()).toEqual({ a: true, b: false });
     });
+
+    it('keeps a teammate’s files on the remote after a rebase or a merge of its main', () => {
+      sh('cd r && git push -qu origin main && git switch -qc feat/search && echo 1 > search');
+      sh('cd r && git add . && git commit -qm search && git push -qu origin feat/search');
+      sh(
+        `git clone -q origin.git mate && cd mate && echo 9 > a && git commit -qam mate &&
+         git push -q origin main`,
+      );
+      sh('cd r && git fetch -q && git branch before && git rebase -q origin/main');
+      expect(pushed()).toEqual({ a: true, b: true, search: false });
+      sh('cd r && git reset -q --hard before && git merge -q --no-edit origin/main');
+      expect(pushed()).toEqual({ a: true, b: true, search: true });
+    });
+
+    it('has a conflict solved in a merge not on it yet', () => {
+      sh('cd r && git push -qu origin main');
+      sh(
+        `git clone -q origin.git mate && cd mate && echo 9 > a && echo 9 > b &&
+         git commit -qam mate && git push -q origin main`,
+      );
+      sh('cd r && git switch -qc idea && echo 2 > a && git commit -qam mine');
+      sh('cd r && git push -q origin idea && git fetch -q && (git merge origin/main || true)');
+      sh('cd r && echo 3 > a && git commit -qam solved');
+      expect(pushed()).toEqual({ a: false, b: true });
+    });
+
+    it('doesn’t take a local branch followed as an upstream for the remote', () => {
+      sh('cd r && git push -qu origin main && echo 2 > b && git commit -qam two');
+      sh('cd r && git switch -q --track -c idea main');
+      expect(pushed()).toEqual({ a: true, b: false });
+    });
+
+    it('looks at every branch of the remote, not the first by name', () => {
+      sh('cd r && git push -q origin main:about && echo 2 > b && git commit -qam two');
+      sh('cd r && git push -q origin main && git switch -qc idea');
+      expect(pushed()).toEqual({ a: true, b: true });
+    });
   });
 
   it('reads commits, merges, branches, tags and HEAD', () => {
