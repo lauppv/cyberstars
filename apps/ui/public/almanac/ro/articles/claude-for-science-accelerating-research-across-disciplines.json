@@ -5,5 +5,13 @@
   "title": "Cum folosesc oamenii de știință AI-ul în laborator?",
   "excerpt": "Nu descoperă lucruri singur. Dar poate citi în câteva minute ce unui om îi ia săptămâni.",
   "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/dna-laboratory.webp",
+    "alt": "O cercetătoare lucrează cu ADN",
+    "credit": "Oak Ridge National Laboratory",
+    "source": "https://commons.wikimedia.org/wiki/File:DNA_biochemistry_(5912370383).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
   "fullText": "Imaginează-ți că ai o bibliotecă cu milioane de lucrări științifice și că în fiecare zi cineva mai aduce altele. Vrei să afli ceva despre o genă. Poate că răspunsul e acolo, la pagina șapte a unei lucrări pe care n-o vei deschide niciodată.\n\nE o problemă reală pentru biologii de azi. Mașinile produc mai multe date decât pot citi oamenii. Așa că unele laboratoare au început să folosească AI, iar Claude e una dintre aceste unelte. În octombrie 2025, Anthropic a făcut o versiune pentru ele, care se poate lega la bazele lor de date. Iată două povești, așa cum le spune firma.\n\nLa Universitatea Stanford există un sistem numit Biomni. Are la un loc sute de unelte pentru biologie, iar Claude alege pe care s-o folosească. Cercetătorii i-au dat peste 450 de fișiere. Veneau de la senzori de pe corpul a 30 de oameni și arătau glicemia, temperatura și mișcarea. Unui om i-ar fi trebuit cam trei săptămâni. Sistemului i-au trebuit 35 de minute.\n\nLa MIT, biologul Iain Cheeseman studiază ce fac genele. Echipa lui oprește mii de gene, una câte una, în celule umane și face poze. Apoi cineva trebuie să înțeleagă ce au în comun grupurile de gene. El știe pe de rost cam 5.000 de gene și tot îi lua sute de ore. Un student, Matteo Di Bernardo, a construit cu Claude un ajutor care lucrează în același fel. I-au spus MozzareLLM, ca brânza. Cheeseman spune că vede des lucruri care lui îi scăpaseră. Spune și cât de sigur e, iar pentru el asta e foarte important.\n\nE totul perfect? Nu. O spun chiar cercetătorii. La bolile rare, AI-ul lucra la început altfel decât lucrează medicii. Un expert a trebuit să-i explice fiecare pas. Iar o idee frumoasă de la un computer e doar o idee. Cineva tot trebuie să meargă în laborator și s-o verifice pe celule adevărate.\n\nȚine minte și că poveștile astea vin de la firma care vinde unealta. E normal să-și arate cele mai bune exemple.\n\nDeci AI-ul nu îl înlocuiește pe cercetător. Seamănă mai mult cu un asistent care a citit tot, nu obosește niciodată și uneori greșește. Întrebarea bună tot de la un om trebuie să vină. Iar în știință, întrebarea bună e adesea partea cea mai grea."
 }

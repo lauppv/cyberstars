@@ -5,5 +5,14 @@
   "title": "Ken Thompson's secret door: the trick you can't see in the code",
   "excerpt": "You can read every line of a program and find nothing bad. But there can still be a secret door inside.",
   "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/ken-thompson.webp",
+    "alt": "Brian Kernighan talks with Ken Thompson in 2019",
+    "credit": "A.C.Diller",
+    "source": "https://commons.wikimedia.org/wiki/File:Brian_Kernighan_and_Ken_Thompson.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": "50% 35%"
+  },
   "fullText": "Ken Thompson is one of the people who made Unix, the system behind many computers today. In 1983, he and Dennis Ritchie got the Turing Award, the most important prize for computer science.\n\nThe people who win it give a talk. Ken said that he should really speak about Unix. But he did not want to. He said: \"I would like to present to you the cutest program I ever wrote.\" And then he showed how to hide a secret door in a computer.\n\nTo understand the trick, you need to know one thing. Programmers write code that people can read. But a computer needs another form, made of numbers. A special program changes the first form into the second. It is called a compiler.\n\nNow here is the trick, in two steps.\n\nStep one. Ken changed the compiler. When it saw the login program, the one that asks for your password, it added something small. Now the login took the right password, but also one secret password that Ken knew. So he could enter the system as any user.\n\nBut there was a problem. Anyone who read the code of the compiler would see the trick.\n\nStep two was the smart one. A compiler is a program too, so you also need a compiler to make it. Ken taught his compiler to know itself. When it made a new compiler, it secretly put both tricks inside the new one. Then he removed the tricks from the code that people read.\n\nAfter that, the code looked clean. You could read all of it and find nothing. But every new compiler still had the secret door.\n\nWhat did Ken want to say? \"You can't trust code that you did not totally create yourself.\" Reading the code is good, but it is not always enough. You also have to trust the people who made your tools. He said that the idea was not only his. He had read about it before, in a text from the American Air Force.\n\nIs this only an old story? No. In 2020, attackers got into the place where a company called SolarWinds made its program Orion. They hid bad code in the updates. Many companies and parts of the American government used Orion. They installed a normal update from a company they knew, and the attackers came in with it.\n\nSince 2006, Ken has worked at Google. There he helped to make a new language, Go.\n\nHis talk is only three pages long, and you can read it for free on the internet. It is called \"Reflections on Trusting Trust\"."
 }

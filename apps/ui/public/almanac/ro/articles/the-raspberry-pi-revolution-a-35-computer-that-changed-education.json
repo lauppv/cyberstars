@@ -5,5 +5,13 @@
   "title": "Raspberry Pi: un computer de 35 de dolari, făcut pentru învățat",
   "excerpt": "Câțiva oameni din Cambridge voiau ca mai mulți tineri să învețe programare. Nu se așteptau la ce a urmat.",
   "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/raspberry-pi.webp",
+    "alt": "Una dintre primele plăci Raspberry Pi, 2012",
+    "credit": "Maiakaat",
+    "source": "https://commons.wikimedia.org/wiki/File:Front_of_Raspberry_Pi.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
   "fullText": "Raspberry Pi e un computer adevărat, dar e cam cât un card de bancă. Vezi o placă verde cu piese mici pe ea. Nu are cutie, nici ecran, nici tastatură. Le conectezi tu.\n\nIdeea a venit de la o problemă. La Universitatea Cambridge, din Anglia, tot mai puțini studenți voiau să învețe informatică. Iar cei noi știau mai puțină programare decât cei dinaintea lor.\n\nÎn anii '80 era altfel. Exista un computer numit BBC Micro. Fusese făcut ca să-i ajute pe cei din școlile britanice să învețe despre computere.\n\nAșa că în 2008, Eben Upton și alți câțiva oameni au pornit Fundația Raspberry Pi. Voiau un computer mic și ieftin, pe care orice copil să poată încerca lucruri.\n\nA fost gata pe 29 februarie 2012 și costa 35 de dolari. Făcuseră 10.000 de bucăți. Dar l-au vrut atât de mulți oameni, încât site-urile celor două magazine au căzut. Un magazin a primit peste 100.000 de comenzi din prima zi.\n\nDe acolo a mers repede. Până în octombrie 2013 se vânduse un milion. În 2016 era deja cel mai bine vândut computer britanic din toate timpurile. Până în martie 2026 s-au vândut peste 75 de milioane.\n\nCe fac oamenii cu el? Învață Python. Fac roboți, console mici de jocuri și stații meteo. Dar nu îl cumpără doar copiii. Îl folosesc și fabricile, în mașinile lor. În pandemia de COVID-19, câteva modele mici au fost folosite în aparate care îi ajutau pe bolnavi să respire.\n\nNu totul a fost ușor. Din 2021, în lume nu mai erau destule cipuri. Multă vreme a fost greu să găsești un Raspberry Pi în magazin.\n\nComputerul e doar o parte din muncă. Fundația ajută și cu lecții și cu Code Club. Un Code Club e un grup gratuit unde copiii se întâlnesc și învață împreună să programeze.\n\nUn lucru îl face foarte bun pentru învățat. Dacă strici ceva în sistem, pui din nou sistemul pe cardul de memorie și o iei de la capăt. Așa că poți să încerci, să greșești și să încerci iar. Și cam așa învață cei mai mulți oameni să programeze."
 }

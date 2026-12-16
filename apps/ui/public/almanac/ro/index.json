@@ -5,7 +5,16 @@
     "year": "1991",
     "title": "Cum a schimbat lumea din întâmplare un student de 21 de ani din Helsinki",
     "excerpt": "A scris că e „doar un hobby”. Azi merge pe telefoane, pe site-uri și chiar pe un elicopter de pe Marte.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/linus-torvalds.webp",
+      "alt": "Linus Torvalds la o conferință",
+      "credit": "Krd, cropped by Von Sprat",
+      "source": "https://commons.wikimedia.org/wiki/File:LinuxCon_Europe_Linus_Torvalds_03_(cropped).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "focus": "50% 38%"
+    }
   },
   {
     "slug": "the-night-the-internet-said-its-first-word",
@@ -35,7 +44,7 @@
       "alt": "Portret în acuarelă al Adei Lovelace, în jurul anului 1840",
       "credit": "Alfred Edward Chalon",
       "source": "https://commons.wikimedia.org/wiki/File:Ada_Lovelace_portrait.jpg",
-      "license": "Public domain",
+      "license": "Domeniu public",
       "focus": "50% 20%"
     }
   },
@@ -45,7 +54,16 @@
     "year": "1985",
     "title": "De ce a plecat Richard Stallman de la serviciu după o problemă cu o imprimantă",
     "excerpt": "Voia să repare un program, iar firma nu l-a lăsat să vadă codul. Așa că a hotărât să scrie totul din nou.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/richard-stallman.webp",
+      "alt": "Richard Stallman la o prezentare despre software liber, 2008",
+      "credit": "NicoBZH",
+      "source": "https://commons.wikimedia.org/wiki/File:NicoBZH_-_Richard_Stallman_(by-sa)_(10).jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "focus": "50% 25%"
+    }
   },
   {
     "slug": "the-mother-of-all-demos-a-90-minute-glimpse-of-the-future",
@@ -53,7 +71,15 @@
     "year": "1968",
     "title": "Mama tuturor demonstrațiilor: 90 de minute din viitor",
     "excerpt": "În 1968, un om a arătat mouse-ul, apelul video și linkurile, totul într-o singură prezentare. Sala s-a ridicat în picioare.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/first-mouse.webp",
+      "alt": "Primul mouse, o cutiuță de lemn",
+      "credit": "SRI International",
+      "source": "https://commons.wikimedia.org/wiki/File:SRI_Computer_Mouse.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
   },
   {
     "slug": "why-is-linuxs-mascot-a-penguin-the-pinching-story",
@@ -61,7 +87,16 @@
     "year": "1996",
     "title": "De ce are Linux un pinguin?",
     "excerpt": "Un pinguin mic l-a ciupit pe Linus Torvalds la o grădină zoologică din Australia. Cel puțin, așa se spune.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/little-penguin.webp",
+      "alt": "Un pinguin mic în Tasmania, Australia",
+      "credit": "JJ Harrison",
+      "source": "https://commons.wikimedia.org/wiki/File:Eudyptula_minor_Bruny_1.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "focus": "50% 25%"
+    }
   },
   {
     "slug": "the-intel-4004-a-cpu-you-could-hold-in-your-fingernail",
@@ -85,7 +120,15 @@
     "year": "1991",
     "title": "Tim Berners-Lee a făcut Webul și l-a dat tuturor gratis",
     "excerpt": "Șeful lui a scris pe idee „vag, dar interesant”. După câțiva ani, o folosea toată lumea.",
-    "readTime": "2 min"
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/first-web-server.webp",
+      "alt": "Computerul NeXT care a fost primul server web",
+      "credit": "Geni",
+      "source": "https://commons.wikimedia.org/wiki/File:NeXTcube_first_webserver.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "margaret-hamilton-wrote-the-code-that-landed-apollo-11",
@@ -99,7 +142,7 @@
       "alt": "Margaret Hamilton lângă codul tipărit scris de echipa ei pentru Apollo, un teanc cât ea de înalt",
       "credit": "Draper Laboratory, restored by Adam Cuerden",
       "source": "https://commons.wikimedia.org/wiki/File:Margaret_Hamilton_-_restoration.jpg",
-      "license": "Public domain",
+      "license": "Domeniu public",
       "focus": "50% 14%"
     }
   },
@@ -109,7 +152,15 @@
     "year": "1950",
     "title": "Pot mașinile să gândească? Întrebarea lui Turing din 1950",
     "excerpt": "Nu a răspuns cu da sau nu. A inventat un joc. În 2025, o mașină l-a câștigat.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/alan-turing.webp",
+      "alt": "Alan Turing în 1951",
+      "credit": "Elliott & Fry",
+      "source": "https://commons.wikimedia.org/wiki/File:Alan_turing_header.jpg",
+      "license": "Domeniu public",
+      "focus": "50% 45%"
+    }
   },
   {
     "slug": "the-cathedral-and-the-bazaar-why-open-source-actually-works",
@@ -117,7 +168,15 @@
     "year": "1999",
     "title": "Catedrala și bazarul: două feluri de a face un program",
     "excerpt": "Într-unul, o echipă mică lucrează cu ușile închise. Celălalt e deschis pentru toți. Care e mai bun?",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/grand-bazaar.webp",
+      "alt": "Marele Bazar din Istanbul",
+      "credit": "Dmgultekin",
+      "source": "https://commons.wikimedia.org/wiki/File:Grand-Bazaar_Shop.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
   },
   {
     "slug": "the-xerox-alto-the-first-computer-with-a-gui-that-nobody-bought",
@@ -125,7 +184,16 @@
     "year": "1973",
     "title": "Xerox Alto: computerul viitorului care n-a ajuns în magazine",
     "excerpt": "În 1973 avea deja mouse și ferestre. Dar firma care l-a făcut se ocupa de copiatoare.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/xerox-alto.webp",
+      "alt": "Un Xerox Alto într-un muzeu din Germania",
+      "credit": "Bc4040",
+      "source": "https://commons.wikimedia.org/wiki/File:Xero_Alto_Computer.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "focus": "50% 35%"
+    }
   },
   {
     "slug": "how-dns-works-the-internets-phone-book-that-nobody-thinks-about",
@@ -133,7 +201,15 @@
     "year": "1983",
     "title": "Cum funcționează DNS: agenda de telefoane a internetului",
     "excerpt": "Tu scrii un nume, dar computerele au nevoie de un număr. DNS îl găsește atât de repede, încât nici nu observi.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/phone-books.webp",
+      "alt": "Cărți de telefon vechi din Stockholm",
+      "credit": "Sinikka Halme",
+      "source": "https://commons.wikimedia.org/wiki/File:Gula_sidorna_-_yellow_pages_-_stockholm_2013-2014.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "dennis-ritchie-the-man-who-created-c-and-unix-but-got-no-fame",
@@ -141,7 +217,16 @@
     "year": "1972",
     "title": "Dennis Ritchie: nu-i știi numele, dar îi folosești munca",
     "excerpt": "A făcut limbajul C și a ajutat la crearea Unix. Aproape orice computer de azi are înăuntru ceva de la el.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/dennis-ritchie.webp",
+      "alt": "Dennis Ritchie, în dreapta, cu colegul lui Doug McIlroy, în 2011",
+      "credit": "Denise Panyik-Dale",
+      "source": "https://commons.wikimedia.org/wiki/File:Dennis_Ritchie_(right)_Receiving_Japan_Prize.jpeg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "50% 15%"
+    }
   },
   {
     "slug": "the-ai-winter-when-everyone-gave-up-on-artificial-intelligence",
@@ -149,7 +234,16 @@
     "year": "1974",
     "title": "Iarna AI: când aproape toți au renunțat la inteligența artificială",
     "excerpt": "S-a întâmplat de două ori. Oamenii au promis prea mult, apoi banii s-au oprit.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/shakey-robot.webp",
+      "alt": "Shakey, un robot de la sfârșitul anilor 1960, într-un muzeu",
+      "credit": "The wub",
+      "source": "https://commons.wikimedia.org/wiki/File:SRI_Shakey_robot,_1969,_Computer_History_Museum.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "focus": "50% 20%"
+    }
   },
   {
     "slug": "y2k-the-millennium-bug-that-was-actually-real",
@@ -157,7 +251,15 @@
     "year": "1999",
     "title": "Y2K: problema era reală, chiar dacă lumea nu s-a oprit",
     "excerpt": "Programele vechi țineau minte doar ultimele două cifre ale anului. Și se apropia anul 2000.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/year-1900-sign.webp",
+      "alt": "Un panou de la o școală din Franța, pe 3 ianuarie 2000: scrie 1900",
+      "credit": "Bug de l'an 2000",
+      "source": "https://commons.wikimedia.org/wiki/File:Bug_de_l%27an_2000.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
   },
   {
     "slug": "how-wikipedia-became-the-largest-encyclopedia-ever-written",
@@ -165,7 +267,16 @@
     "year": "2001",
     "title": "Cum a devenit Wikipedia cea mai mare enciclopedie din istorie",
     "excerpt": "La început au întrebat experți și mergea foarte încet. Apoi i-au lăsat pe toți să scrie.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/wikipedia-monument.webp",
+      "alt": "Monumentul Wikipediei din Słubice, Polonia",
+      "credit": "Nostrix",
+      "source": "https://commons.wikimedia.org/wiki/File:Wikipedia_Monument_2.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "focus": "50% 20%"
+    }
   },
   {
     "slug": "moores-law-is-dying-what-comes-next",
@@ -173,7 +284,14 @@
     "year": "2023",
     "title": "Legea lui Moore încetinește: ce urmează?",
     "excerpt": "Cam 50 de ani, cipurile s-au îmbunătățit aproape de la sine. Acum e mult mai greu.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/silicon-wafer.webp",
+      "alt": "O placă de siliciu cu multe cipuri pe ea",
+      "credit": "FxJ",
+      "source": "https://commons.wikimedia.org/wiki/File:ICC_2008_Poland_Silicon_Wafer_1_edit.png",
+      "license": "Domeniu public"
+    }
   },
   {
     "slug": "the-silk-road-when-the-dark-web-became-a-marketplace",
@@ -181,7 +299,14 @@
     "year": "2011",
     "title": "Silk Road: o piață secretă pe internet",
     "excerpt": "Proprietarul credea că nu-l poate găsi nimeni. Poliția l-a găsit într-o bibliotecă publică.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/silk-road-seized.webp",
+      "alt": "Ce vedeau vizitatorii pe Silk Road după ce l-a închis FBI-ul",
+      "credit": "FBI",
+      "source": "https://commons.wikimedia.org/wiki/File:Silk_Road_Seized.jpg",
+      "license": "Domeniu public"
+    }
   },
   {
     "slug": "aaron-swartz-the-internets-own-boy",
@@ -189,7 +314,16 @@
     "year": "2013",
     "title": "Aaron Swartz: voia ca oricine să poată citi",
     "excerpt": "La 14 ani a ajutat la construirea unei părți din internet. Mai târziu a luptat pentru dreptul tuturor de a citi.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/aaron-swartz.webp",
+      "alt": "Aaron Swartz la Boston, 2009",
+      "credit": "Sage Ross",
+      "source": "https://commons.wikimedia.org/wiki/File:Aaron_Swartz_at_Boston_Wikipedia_Meetup,_2009-08-18.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "focus": "50% 30%"
+    }
   },
   {
     "slug": "the-dot-com-bubble-when-pizza-delivery-apps-were-worth-billions",
@@ -197,7 +331,16 @@
     "year": "2000",
     "title": "Bula dot-com: când orice site putea primi milioane",
     "excerpt": "Cinci ani, oamenii au plătit aproape orice preț pentru firmele de internet. Apoi cei mai mulți bani au dispărut.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/nasdaq.webp",
+      "alt": "Ecranul Nasdaq din New York, în 2015",
+      "credit": "giggel",
+      "source": "https://commons.wikimedia.org/wiki/File:NYC_-_Midtown_Manhattan_%E2%80%93_Times_Square_%E2%80%93_Broadway_by_night_-_panoramio_(2).jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "focus": "50% 45%"
+    }
   },
   {
     "slug": "deep-blue-vs-kasparov-when-a-machine-beat-the-world-chess-champion",
@@ -205,7 +348,16 @@
     "year": "1997",
     "title": "Deep Blue și Kasparov: când o mașină a câștigat la șah",
     "excerpt": "În mai 1997, cel mai bun șahist din lume a pierdut cu un computer. A crezut că trișează cineva.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/garry-kasparov.webp",
+      "alt": "Garry Kasparov la tabla de șah, în 1980",
+      "credit": "Gerhard Hund",
+      "source": "https://commons.wikimedia.org/wiki/File:Garry_Kasparov_1980_Malta.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "focus": "50% 62%"
+    }
   },
   {
     "slug": "how-git-was-born-in-two-weeks-of-rage",
@@ -213,7 +365,15 @@
     "year": "2005",
     "title": "Cum s-a născut Git în câteva zile de nervi",
     "excerpt": "În aprilie 2005, cei care făceau Linux și-au pierdut cea mai importantă unealtă. Așa că Linus Torvalds a scris alta.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/linus-at-debconf.webp",
+      "alt": "Linus Torvalds la o conferință din 2014",
+      "credit": "Elizabeth Krumbach Joseph",
+      "source": "https://commons.wikimedia.org/wiki/File:Linus_Torvalds_at_DebConf14.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
   },
   {
     "slug": "the-raspberry-pi-revolution-a-35-computer-that-changed-education",
@@ -221,7 +381,15 @@
     "year": "2012",
     "title": "Raspberry Pi: un computer de 35 de dolari, făcut pentru învățat",
     "excerpt": "Câțiva oameni din Cambridge voiau ca mai mulți tineri să învețe programare. Nu se așteptau la ce a urmat.",
-    "readTime": "2 min"
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/raspberry-pi.webp",
+      "alt": "Una dintre primele plăci Raspberry Pi, 2012",
+      "credit": "Maiakaat",
+      "source": "https://commons.wikimedia.org/wiki/File:Front_of_Raspberry_Pi.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
   },
   {
     "slug": "how-submarine-cables-connect-continents-the-internets-hidden-backbone",
@@ -229,7 +397,15 @@
     "year": "1858",
     "title": "Cabluri pe fundul mării: cum trece internetul oceanul",
     "excerpt": "Internetul dintre continente nu vine din spațiu. Vine prin cabluri groase cât un furtun de grădină.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/laying-a-cable.webp",
+      "alt": "Oameni trag capătul unui cablu submarin pe o plajă din New York, 1925",
+      "credit": "Bundesarchiv, Bild 102-01035",
+      "source": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-01035,_New_York,_Verlegen_von_Unterseekabel.jpg",
+      "license": "CC BY-SA 3.0 DE",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+    }
   },
   {
     "slug": "ken-thompsons-compiler-backdoor-the-hack-that-can-never-be-fixed",
@@ -237,7 +413,16 @@
     "year": "1984",
     "title": "Ușa secretă a lui Ken Thompson: trucul care nu se vede în cod",
     "excerpt": "Poți citi fiecare linie dintr-un program și să nu găsești nimic rău. Dar înăuntru poate fi tot o ușă secretă.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/ken-thompson.webp",
+      "alt": "Brian Kernighan stă de vorbă cu Ken Thompson, în 2019",
+      "credit": "A.C.Diller",
+      "source": "https://commons.wikimedia.org/wiki/File:Brian_Kernighan_and_Ken_Thompson.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "focus": "50% 35%"
+    }
   },
   {
     "slug": "enigma-and-the-birth-of-modern-computing",
@@ -245,7 +430,14 @@
     "year": "1943",
     "title": "Enigma: codul secret pe care l-au spart mașinile",
     "excerpt": "Germania credea că nimeni nu-i poate citi mesajele. Trei matematicieni polonezi reușiseră deja.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/enigma-machine.webp",
+      "alt": "O mașină Enigma cu patru roți",
+      "credit": "Greg Goebel",
+      "source": "https://commons.wikimedia.org/wiki/File:Four-rotor-enigma.jpg",
+      "license": "Domeniu public"
+    }
   },
   {
     "slug": "alphagos-move-37-the-move-no-human-would-play",
@@ -253,7 +445,15 @@
     "year": "2016",
     "title": "AlphaGo și mutarea 37: mutarea pe care nu a înțeles-o nimeni",
     "excerpt": "O mașină a pus o piatră într-un loc ciudat. Un om nu ar face asta aproape niciodată. Apoi mașina a câștigat.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/go-game.webp",
+      "alt": "Un joc de Go terminat, pe o tablă mică",
+      "credit": "Chad Miller",
+      "source": "https://commons.wikimedia.org/wiki/File:13_by_13_game_finished.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
   },
   {
     "slug": "stack-overflow-changed-how-we-learn-to-code",
@@ -261,7 +461,16 @@
     "year": "2008",
     "title": "Stack Overflow: locul unde programatorii cereau ajutor",
     "excerpt": "Ani la rând, acolo se întâlneau programatori din toată lumea. Apoi a venit AI-ul și întrebările aproape s-au oprit.",
-    "readTime": "2 min"
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/joel-spolsky.webp",
+      "alt": "Joel Spolsky, unul dintre cei doi fondatori Stack Overflow, în 2014",
+      "credit": "Katie Chan",
+      "source": "https://commons.wikimedia.org/wiki/File:Joel_Spolsky_2014-06-18_(cropped).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "focus": "50% 45%"
+    }
   },
   {
     "slug": "stuxnet-the-virus-that-destroyed-centrifuges-with-code",
@@ -269,7 +478,14 @@
     "year": "2010",
     "title": "Stuxnet: virusul care a stricat mașini adevărate",
     "excerpt": "A intrat într-o fabrică secretă din Iran. Mașinile se stricau, dar ecranele arătau că totul e bine.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/centrifuges.webp",
+      "alt": "Centrifuge pentru uraniu, într-o fabrică americană din 1984",
+      "credit": "U.S. Department of Energy",
+      "source": "https://commons.wikimedia.org/wiki/File:Gas_centrifuge_cascade.jpg",
+      "license": "Domeniu public"
+    }
   },
   {
     "slug": "the-robin-hood-hacker-stole-millions-and-gave-them-to-the-poor",
@@ -277,7 +493,16 @@
     "year": "2013",
     "title": "Hackerul „Robin Hood”: povestea pe care au dat-o toți mai departe",
     "excerpt": "Internetul spunea că a furat milioane și le-a dat săracilor. Și că va fi omorât pentru asta. Ce era adevărat?",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/robin-hood-statue.webp",
+      "alt": "Statuia lui Robin Hood din Nottingham, Anglia",
+      "credit": "Olaf1541",
+      "source": "https://commons.wikimedia.org/wiki/File:Robin_Hood_Memorial.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "focus": "50% 20%"
+    }
   },
   {
     "slug": "edward-snowden-the-man-who-exposed-global-surveillance",
@@ -285,7 +510,16 @@
     "year": "2013",
     "title": "Edward Snowden: omul care a arătat cum ne ascultă guvernele",
     "excerpt": "În 2013 le-a dat jurnaliștilor documente secrete. Pentru unii e erou, pentru alții trădător.",
-    "readTime": "2 min"
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/edward-snowden.webp",
+      "alt": "Edward Snowden în octombrie 2013",
+      "credit": "TheWikiLeaksChannel",
+      "source": "https://commons.wikimedia.org/wiki/File:Edward_Snowden_2013-10-9_(1)_(cropped).jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "focus": "50% 42%"
+    }
   },
   {
     "slug": "wannacry-the-ransomware-that-paralyzed-200000-computers-in-a-day",
@@ -301,7 +535,15 @@
     "year": "2014",
     "title": "Laniakea: adresa noastră în univers",
     "excerpt": "Pământul, Soarele și 100.000 de galaxii fac parte din același lucru uriaș. I-am găsit marginile abia în 2014.",
-    "readTime": "2 min"
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/laniakea-map.webp",
+      "alt": "O hartă cu Laniakea, în interiorul liniei portocalii",
+      "credit": "R. Brent Tully et al., SDvision, CEA/Saclay",
+      "source": "https://commons.wikimedia.org/wiki/File:LaniakeaBoundaries.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
   },
   {
     "slug": "ton-618-the-monster-that-weighs-66-billion-suns",
@@ -309,7 +551,15 @@
     "year": "1970",
     "title": "TON 618: o gaură neagră cât miliarde de sori",
     "excerpt": "În 1957 era doar un punct mic și violet pe o fotografie. Mai târziu am înțeles ce era.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/quasar-drawing.webp",
+      "alt": "Cum își imaginează un artist alt quasar, foarte departe de noi",
+      "credit": "ESO/M. Kornmesser",
+      "source": "https://commons.wikimedia.org/wiki/File:Artist%27s_rendering_ULAS_J1120%2B0641.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
   },
   {
     "slug": "what-happens-inside-a-black-hole-the-final-7-minutes",
@@ -317,7 +567,15 @@
     "year": "2019",
     "title": "Ce se întâmplă dacă pici într-o gaură neagră?",
     "excerpt": "Depinde cât e de mare. Una mică te omoară înainte să intri. Una uriașă îți lasă câteva minute.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/m87-black-hole.webp",
+      "alt": "Gaura neagră din galaxia M87, prima dintr-o fotografie",
+      "credit": "Event Horizon Telescope",
+      "source": "https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87_crop_max_res.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
   },
   {
     "slug": "pale-blue-dot-the-photograph-that-changed-humanitys-perspective",
@@ -331,7 +589,7 @@
       "alt": "Pământul, un punct luminos minuscul într-o rază de soare, văzut de Voyager 1",
       "credit": "NASA/JPL-Caltech",
       "source": "https://commons.wikimedia.org/wiki/File:Pale_Blue_Dot_from_Voyager_1_-_PIA23645.png",
-      "license": "Public domain"
+      "license": "Domeniu public"
     }
   },
   {
@@ -340,7 +598,15 @@
     "year": "2022",
     "title": "James Webb: telescopul care vede lumină foarte veche",
     "excerpt": "A durat 25 de ani și a costat 10 miliarde de dolari. Acum ne arată galaxii din copilăria universului.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/james-webb-mirror.webp",
+      "alt": "Oglinda aurie a telescopului James Webb, cu doi oameni lângă ea",
+      "credit": "NASA",
+      "source": "https://commons.wikimedia.org/wiki/File:JWST_Full_Mirror.jpg",
+      "license": "Domeniu public",
+      "focus": "50% 25%"
+    }
   },
   {
     "slug": "how-c-conquered-the-world-the-language-that-refuses-to-die",
@@ -348,7 +614,15 @@
     "year": "1972",
     "title": "C: limbajul vechi care încă ține lumea în mișcare",
     "excerpt": "A fost făcut la începutul anilor '70, pentru un computer mic. Azi e aproape peste tot.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/hello-world.webp",
+      "alt": "Programul „hello, world”, scris de mână de Brian Kernighan",
+      "credit": "Brian Kernighan",
+      "source": "https://commons.wikimedia.org/wiki/File:Hello_World_Brian_Kernighan_1978.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
   },
   {
     "slug": "java-the-language-everyone-mocks-but-nobody-can-replace",
@@ -356,7 +630,16 @@
     "year": "1995",
     "title": "Java: mulți râd de el, dar e peste tot",
     "excerpt": "A fost făcut pentru aparate inteligente din casă și nu l-a cumpărat nimeni. Apoi a venit webul.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/james-gosling.webp",
+      "alt": "James Gosling, creatorul limbajului Java",
+      "credit": "Peter Campbell",
+      "source": "https://commons.wikimedia.org/wiki/File:James_Gosling_2008.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "focus": "50% 20%"
+    }
   },
   {
     "slug": "solarwinds-the-hack-that-infiltrated-18000-organizations-through-a-sof",
@@ -364,7 +647,15 @@
     "year": "2020",
     "title": "SolarWinds: atacul care a venit într-o actualizare normală",
     "excerpt": "Toți spun „instalează actualizările”. În 2020, una dintre ele i-a adus pe atacatori înăuntru.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/us-treasury.webp",
+      "alt": "Clădirea Trezoreriei americane, la Washington",
+      "credit": "Sealy j",
+      "source": "https://commons.wikimedia.org/wiki/File:U.S._Treasury_Building_and_Albert_Gallatin_Statue.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "javascript-was-created-in-10-days-and-it-won",
@@ -372,7 +663,16 @@
     "year": "1995",
     "title": "JavaScript a fost făcut în 10 zile și a câștigat",
     "excerpt": "În mai 1995, un programator a avut foarte puțin timp să facă un limbaj pentru web. Azi îl folosește aproape orice site.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/brendan-eich.webp",
+      "alt": "Brendan Eich, creatorul JavaScript, în 2012",
+      "credit": "Darcy Padilla",
+      "source": "https://commons.wikimedia.org/wiki/File:Brendan_Eich_Mozilla_Foundation_official_photo.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "focus": "50% 32%"
+    }
   },
   {
     "slug": "python-the-language-named-after-monty-python",
@@ -380,7 +680,16 @@
     "year": "1991",
     "title": "Python: limbajul cu nume de emisiune de comedie",
     "excerpt": "Guido van Rossum căuta ceva de făcut de Crăciun, în 1989. Acum milioane de oameni scriu în limbajul lui.",
-    "readTime": "2 min"
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/guido-van-rossum.webp",
+      "alt": "Guido van Rossum, creatorul limbajului Python, în 2024",
+      "credit": "Kushal Das",
+      "source": "https://commons.wikimedia.org/wiki/File:Guido_van_Rossum_in_PyConUS24_(cropped).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "focus": "50% 40%"
+    }
   },
   {
     "slug": "the-database-revolution-how-sql-changed-everything",
@@ -388,7 +697,15 @@
     "year": "1970",
     "title": "SQL: cum au schimbat totul niște tabele simple",
     "excerpt": "În 1970, un matematician de la IBM a avut o idee: ține toate informațiile în tabele. Firma lui nu s-a grăbit să-l asculte.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/card-catalog.webp",
+      "alt": "Înainte de bazele de date: sertarele în care o bibliotecă ținea câte o fișă pentru fiecare carte",
+      "credit": "Karl Thomas Moore",
+      "source": "https://commons.wikimedia.org/wiki/File:Yale_VI.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "tcpip-the-protocol-that-glued-the-internet-together",
@@ -396,7 +713,16 @@
     "year": "1983",
     "title": "TCP/IP: regulile care au făcut din multe rețele un singur internet",
     "excerpt": "Fiecare rețea vorbea limba ei. Doi ingineri au găsit o cale ca toate să se înțeleagă.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/vint-cerf.webp",
+      "alt": "Vint Cerf, unul dintre cei doi oameni care au făcut TCP/IP",
+      "credit": "Veni Markovski",
+      "source": "https://commons.wikimedia.org/wiki/File:Vint_Cerf_-_2010.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "focus": "50% 25%"
+    }
   },
   {
     "slug": "the-sign-how-ray-tomlinson-invented-email",
@@ -404,7 +730,16 @@
     "year": "1971",
     "title": "Semnul @: cum a inventat Ray Tomlinson emailul",
     "excerpt": "Nimeni nu i-a cerut asta. În 1971 i s-a părut o idee bună și i-a spus unui coleg să nu zică nimănui.",
-    "readTime": "2 min"
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/ray-tomlinson.webp",
+      "alt": "Ray Tomlinson în 2004",
+      "credit": "Andreu Veà, WiWiW.org",
+      "source": "https://commons.wikimedia.org/wiki/File:Ray_Tomlinson.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "focus": "50% 35%"
+    }
   },
   {
     "slug": "claude-3-opus-the-model-that-surprised-everyone",
@@ -460,7 +795,15 @@
     "year": "2023",
     "title": "Niveluri de siguranță pentru AI, ca într-un laborator",
     "excerpt": "În 2023, o firmă a scris când ar deveni prea periculoase propriile ei modele. A fost mai greu decât părea.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/lab-suit.webp",
+      "alt": "Un costum pentru cei mai periculoși viruși, într-un laborator american",
+      "credit": "CDC",
+      "source": "https://commons.wikimedia.org/wiki/File:Positive-pressure_biosafety_suit.jpg",
+      "license": "Domeniu public",
+      "focus": "50% 15%"
+    }
   },
   {
     "slug": "claude-4-the-model-that-says-i-dont-know-honestly",
@@ -484,7 +827,15 @@
     "year": "2025",
     "title": "Un AI care îți răspunde la întrebare cu o întrebare",
     "excerpt": "În aprilie 2025, Claude a primit un mod pentru studenți. Nu îți dă imediat rezolvarea.",
-    "readTime": "2 min"
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/socrates.webp",
+      "alt": "Socrate, o statuie romană din secolul 1",
+      "credit": "Musée du Louvre",
+      "source": "https://commons.wikimedia.org/wiki/File:Socrates_Louvre.jpg",
+      "license": "Domeniu public",
+      "focus": "50% 32%"
+    }
   },
   {
     "slug": "mcp-how-claude-connects-to-the-real-world",
@@ -492,7 +843,15 @@
     "year": "2024",
     "title": "MCP: o singură mufă pentru orice AI",
     "excerpt": "Un AI dintr-un chat nu îți vede calendarul sau fișierele. În 2024, doi ingineri au făcut un mod comun de a le lega.",
-    "readTime": "2 min"
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/usb-c.webp",
+      "alt": "O mufă USB-C",
+      "credit": "Tomato86",
+      "source": "https://commons.wikimedia.org/wiki/File:USB-C_plug,_focus_stacked.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "dario-amodeis-vision-machines-of-loving-grace",
@@ -500,7 +859,16 @@
     "year": "2024",
     "title": "Machines of Loving Grace: dacă AI-ul merge bine?",
     "excerpt": "Șeful unei firme de AI vorbește des despre pericole. În 2024 a scris despre lucrurile bune.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/dario-amodei.webp",
+      "alt": "Dario Amodei la o conferință din 2023",
+      "credit": "TechCrunch",
+      "source": "https://commons.wikimedia.org/wiki/File:Dario_Amodei_at_TechCrunch_Disrupt_2023_01.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "50% 25%"
+    }
   },
   {
     "slug": "claude-sonnet-the-workhorse-model-developers-love",
@@ -556,7 +924,15 @@
     "year": "2025",
     "title": "Cum folosesc oamenii de știință AI-ul în laborator?",
     "excerpt": "Nu descoperă lucruri singur. Dar poate citi în câteva minute ce unui om îi ia săptămâni.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/dna-laboratory.webp",
+      "alt": "O cercetătoare lucrează cu ADN",
+      "credit": "Oak Ridge National Laboratory",
+      "source": "https://commons.wikimedia.org/wiki/File:DNA_biochemistry_(5912370383).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
   },
   {
     "slug": "the-claude-max-plan-unlimited-usage-for-power-users",
@@ -636,7 +1012,16 @@
     "year": "2025",
     "title": "Demis Hassabis: de la șah la premiul Nobel",
     "excerpt": "Juca șah la patru ani, a făcut un joc video la 17 și a luat un Nobel la 48. Ce crede că urmează?",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/demis-hassabis.webp",
+      "alt": "Demis Hassabis la Stockholm, în săptămâna premiilor Nobel, 2024",
+      "credit": "John Sears",
+      "source": "https://commons.wikimedia.org/wiki/File:Demis_Hassabis,_2024_Nobel_Prize_Laureate_in_Chemistry_5.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "focus": "50% 25%"
+    }
   },
   {
     "slug": "notebooklm-gemini-turns-your-documents-into-a-podcast",
@@ -644,7 +1029,16 @@
     "year": "2024",
     "title": "NotebookLM: două voci care vorbesc despre notițele tale",
     "excerpt": "Îi dai notițele de la curs și primești o mică emisiune de radio despre ele.",
-    "readTime": "2 min"
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/microphone.webp",
+      "alt": "Un microfon din 1951",
+      "credit": "Holger.Ellgaard",
+      "source": "https://commons.wikimedia.org/wiki/File:Shure_mikrofon_55S.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "focus": "50% 25%"
+    }
   },
   {
     "slug": "alphafold-3-predicting-how-all-molecules-of-life-interact",
@@ -652,7 +1046,15 @@
     "year": "2024",
     "title": "AlphaFold: AI-ul care găsește forma vieții",
     "excerpt": "Corpul tău e plin de mașini minuscule. Forma lor decide ce fac, iar ca să afli o formă dura ani.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/nobel-chemistry-2024.webp",
+      "alt": "David Baker, Demis Hassabis și John Jumper, care au luat Premiul Nobel pentru Chimie în 2024",
+      "credit": "Jennifer 8. Lee",
+      "source": "https://commons.wikimedia.org/wiki/File:David_Baker,_Demis_Hassabis,_and_John_Jumper_at_2024_Nobel_Prize_Conference.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "veo-2-googles-ai-generates-hollywood-quality-video",
@@ -668,7 +1070,15 @@
     "year": "2025",
     "title": "TPU: de ce își face Google propriile cipuri",
     "excerpt": "În 2013, Google a făcut un calcul și s-a speriat. Răspunsul a fost un cip care face bine un singur lucru.",
-    "readTime": "2 min"
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/google-tpu.webp",
+      "alt": "O placă cu patru cipuri TPU de la Google, a treia versiune",
+      "credit": "Zinskauf",
+      "source": "https://commons.wikimedia.org/wiki/File:Tensor_Processing_Unit_3.0.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "gemini-in-workspace-ai-rewrites-how-teams-collaborate",
@@ -692,7 +1102,15 @@
     "year": "2025",
     "title": "Cum „vede” un AI poza caietului tău?",
     "excerpt": "Faci o poză la temă și îți răspunde. Dar nu vede pagina așa cum o vezi tu.",
-    "readTime": "2 min"
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/paper-and-pencil.webp",
+      "alt": "O foaie de hârtie și un creion",
+      "credit": "Jonas Petersson",
+      "source": "https://commons.wikimedia.org/wiki/File:Legal_pad_and_pencil.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "gemini-prediction-jeff-dean-on-ai-solving-climate-change",
@@ -700,7 +1118,15 @@
     "year": "2025",
     "title": "Ajută AI-ul clima sau o strică și mai tare?",
     "excerpt": "Google a folosit AI ca să economisească energie și ca să nu mai lase avioanele dungi albe. Dar AI-ul consumă și el mult.",
-    "readTime": "2 min"
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/google-data-center.webp",
+      "alt": "Un centru de date Google din Oregon, 2020",
+      "credit": "Lambtron",
+      "source": "https://commons.wikimedia.org/wiki/File:Google_data_center.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "gemini-live-conversational-ai-that-actually-feels-like-talking",
@@ -740,7 +1166,15 @@
     "year": "2023",
     "title": "GPT-4 și examenul de avocat: cât de bun a fost de fapt?",
     "excerpt": "În 2023, OpenAI a spus că AI-ul ei e mai bun decât 90 la sută dintre oameni la examen. Apoi cineva a verificat.",
-    "readTime": "2 min"
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/gavel.webp",
+      "alt": "Ciocănelul vechi al unui judecător, la un tribunal din Minnesota",
+      "credit": "Jonathunder",
+      "source": "https://commons.wikimedia.org/wiki/File:CourtGavel.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "openai-hits-2-billion-in-revenue-the-fastest-growing-tech-company-ever",
@@ -748,7 +1182,15 @@
     "year": 2023,
     "title": "OpenAI: intră mulți bani, ies și mai mulți",
     "excerpt": "Milioane de oameni plătesc pentru ChatGPT. Atunci de ce a pierdut firma miliarde?",
-    "readTime": "2 min"
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/openai-office.webp",
+      "alt": "Sediul OpenAI din San Francisco, 2025",
+      "credit": "Coolcaesar",
+      "source": "https://commons.wikimedia.org/wiki/File:1515_Third_Street.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
   },
   {
     "slug": "gpt-4o-multimodal-ai-that-sees-hears-and-speaks",
@@ -772,7 +1214,15 @@
     "year": 2023,
     "title": "De la scaunul avocado la pozele ca desenele animate: cum a învățat ChatGPT să deseneze",
     "excerpt": "Prima lui imagine celebră a fost un scaun ca un avocado. După patru ani, computerele „se topeau”.",
-    "readTime": "2 min"
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/avocado.webp",
+      "alt": "Un avocado adevărat",
+      "credit": "Ivar Leidus",
+      "source": "https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "openais-o1-model-ai-that-thinks-before-it-speaks",
@@ -796,7 +1246,15 @@
     "year": 2024,
     "title": "Sora: mașina de filme care a trăit doi ani",
     "excerpt": "În 2024 a speriat Hollywoodul. În 2026 a fost închisă. Ce s-a întâmplat între timp?",
-    "readTime": "2 min"
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/clapperboard.webp",
+      "alt": "O clachetă la o filmare, 2008",
+      "credit": "Mattbr",
+      "source": "https://commons.wikimedia.org/wiki/File:Clapperboard,_O2_film,_September_2008.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
   },
   {
     "slug": "the-microsoft-partnership-13-billion-and-global-distribution",
@@ -804,7 +1262,15 @@
     "year": 2023,
     "title": "Microsoft și OpenAI: o căsnicie cu contract",
     "excerpt": "Unul avea computerele, celălalt avea ideea. Împreună au schimbat lumea, apoi au vrut mai multă libertate.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/microsoft-redmond.webp",
+      "alt": "O clădire Microsoft din Redmond, 2016",
+      "credit": "Coolcaesar",
+      "source": "https://commons.wikimedia.org/wiki/File:Building92microsoft.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "github-copilot-ai-writes-46-of-all-new-code",
@@ -820,7 +1286,16 @@
     "year": 2024,
     "title": "„Câteva mii de zile”: ce a spus Sam Altman despre viitor",
     "excerpt": "În 2024, șeful OpenAI a scris că o superinteligență ar putea veni curând. Să citim ce a scris de fapt.",
-    "readTime": "2 min"
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/sam-altman.webp",
+      "alt": "Sam Altman la conferința TED, 2025",
+      "credit": "Steve Jurvetson",
+      "source": "https://commons.wikimedia.org/wiki/File:Sam_Altman_speaking_at_TED.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "50% 4%"
+    }
   },
   {
     "slug": "the-chatgpt-plugin-ecosystem-ai-connects-to-the-real-world",
@@ -836,7 +1311,15 @@
     "year": "2024",
     "title": "De ce s-a destrămat echipa de siguranță de la OpenAI",
     "excerpt": "În 2023 a promis să lucreze serios la siguranță. Zece luni mai târziu, cei doi șefi ai echipei plecaseră.",
-    "readTime": "2 min"
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/pioneer-building.webp",
+      "alt": "Clădirea Pioneer din San Francisco, unde își avea OpenAI biroul, în 2019",
+      "credit": "HaeB",
+      "source": "https://commons.wikimedia.org/wiki/File:Pioneer_Building,_San_Francisco_(2019)_-1.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   },
   {
     "slug": "chatgpt-in-education-70-of-students-use-it-regularly",
@@ -876,7 +1359,15 @@
     "year": 2023,
     "title": "Cine face regulile pentru AI?",
     "excerpt": "În 2023, șeful OpenAI cerea reguli stricte. După doi ani, firma lui voia mai puține.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/ai-talks-london.webp",
+      "alt": "Șefii DeepMind, Anthropic și OpenAI cu prim-ministrul britanic, mai 2023",
+      "credit": "UK Prime Minister",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Prime_Minister_meets_with_AI_developers.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
   },
   {
     "slug": "openai-prediction-ai-will-be-the-greatest-wealth-creator-in-history",
@@ -892,7 +1383,15 @@
     "year": "1947",
     "title": "Tranzistorul: întrerupătorul foarte mic din orice computer",
     "excerpt": "În decembrie 1947, trei oameni de la o companie de telefoane au făcut ceva mic. Azi ai miliarde în telefon.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/transistor-inventors.webp",
+      "alt": "John Bardeen, William Shockley și Walter Brattain, inventatorii tranzistorului, în 1948",
+      "credit": "AT&T",
+      "source": "https://commons.wikimedia.org/wiki/File:Bardeen_Shockley_Brattain_1948.JPG",
+      "license": "Domeniu public",
+      "focus": "50% 25%"
+    }
   },
   {
     "slug": "the-first-spam-email-an-ad-sent-to-the-whole-network",
@@ -900,7 +1399,15 @@
     "year": "1978",
     "title": "Primul spam: o reclamă trimisă la vreo 400 de oameni",
     "excerpt": "În mai 1978, un vânzător a crezut că are o idee bună. Aproape toți s-au supărat.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/decsystem-20.webp",
+      "alt": "Un DECSYSTEM-20, genul de computer din primul spam",
+      "credit": "Jason Scott",
+      "source": "https://commons.wikimedia.org/wiki/File:DECSYSTEM-20_KL-10_(1974).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
   },
   {
     "slug": "ariane-5-the-rocket-lost-to-a-number-that-didnt-fit",
@@ -908,7 +1415,15 @@
     "year": "1996",
     "title": "Ariane 5: racheta pierdută din cauza unui singur număr",
     "excerpt": "După 37 de secunde s-a întors și a explodat. Motoarele erau bune. Problema era în cod.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/ariane-5.webp",
+      "alt": "O rachetă Ariane 5 de mai târziu, gata de zbor în 2021",
+      "credit": "NASA/Chris Gunn",
+      "source": "https://commons.wikimedia.org/wiki/File:Ariane_5_with_James_Webb_Space_Telescope_Prelaunch_(51773093465).jpg",
+      "license": "Domeniu public",
+      "focus": "50% 30%"
+    }
   },
   {
     "slug": "the-morris-worm-the-night-the-young-internet-got-sick",
@@ -916,7 +1431,16 @@
     "year": "1988",
     "title": "Viermele Morris: noaptea în care s-a îmbolnăvit internetul tânăr",
     "excerpt": "Un student voia să încerce ceva. O singură decizie proastă din codul lui a oprit mii de computere.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/morris-worm-disk.webp",
+      "alt": "O dischetă cu codul viermelui Morris, într-un muzeu din Boston",
+      "credit": "Go Card USA",
+      "source": "https://commons.wikimedia.org/wiki/File:Morris_Worm.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "focus": "50% 85%"
+    }
   },
   {
     "slug": "mecipt-1-the-computer-a-romanian-university-built-itself",
@@ -924,6 +1448,13 @@
     "year": "1961",
     "title": "MECIPT-1: computerul construit de o facultate din Timișoara",
     "excerpt": "Făcea cam 50 de pași pe secundă, iar în cameră puteau fi peste 40 de grade. A ajutat la construirea unui baraj.",
-    "readTime": "3 min"
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/mecipt-1.webp",
+      "alt": "MECIPT-1 la Timișoara, 1961",
+      "credit": "autor necunoscut",
+      "source": "https://commons.wikimedia.org/wiki/File:MECIPT-1.jpg",
+      "license": "Domeniu public"
+    }
   }
 ]

@@ -5,5 +5,14 @@
   "title": "NotebookLM: două voci care vorbesc despre notițele tale",
   "excerpt": "Îi dai notițele de la curs și primești o mică emisiune de radio despre ele.",
   "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/microphone.webp",
+    "alt": "Un microfon din 1951",
+    "credit": "Holger.Ellgaard",
+    "source": "https://commons.wikimedia.org/wiki/File:Shure_mikrofon_55S.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "focus": "50% 25%"
+  },
   "fullText": "Ai 40 de pagini de citit pentru mâine și ești în autobuz. Dacă ți le-ar explica doi oameni, ca la radio?\n\nÎn 2023, Google a început să lucreze la un caiet neobișnuit, împreună cu Steven Johnson, care scrie cărți despre știință. La început s-a numit Project Tailwind, apoi NotebookLM. Ideea era simplă. Chaturile AI obișnuite răspund din tot ce au învățat. Acesta răspunde din documentele tale. Pui în el notițele, un PDF sau un link și pui întrebări. Îți arată și unde a găsit răspunsul în text, ca să poți verifica.\n\nO vreme nu a vorbit multă lume despre el. Apoi, în septembrie 2024, a primit un buton numit Audio Overview. Îl apeși și aștepți câteva minute. Și auzi două voci care vorbesc despre documentele tale, ca doi oameni la radio. Explică ideile principale, găsesc legături și glumesc între ele.\n\nLa început vorbea doar engleză, iar tu nu puteai opri vocile ca să întrebi ceva.\n\nApoi a învățat mai multe. În 2025 vorbea peste 80 de limbi, iar tu puteai intra în conversație și întreba ceva vocile. Putea face și filmulețe scurte din notițele tale. Azi se numește Gemini Notebook.\n\nE bun pentru învățat? Poate fi un început bun. Când auzi o dată un subiect în cuvinte simple, e mai ușor să citești apoi despre el. Dar sunt trei lucruri de ținut minte. O spune Google de la început: vocile pot greși. Pot și să lase deoparte ceva important, pentru că aleg ce sună interesant. Iar ascultatul e ușor, dar nu înveți mult dacă doar asculți.\n\nÎncearcă așa. Ascultă emisiunea în autobuz. Acasă, citește textul. Apoi închide tot și explică cu voce tare, cu vorbele tale, ca și cum ai fi una dintre cele două voci. Locurile unde te oprești și zici „ăă...” sunt cele pe care trebuie să le recitești.\n\nȘi nu pune în el documentele private ale altora. Un caiet pe internet e tot pe internet."
 }

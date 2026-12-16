@@ -5,5 +5,14 @@
   "title": "De ce a plecat Richard Stallman de la serviciu după o problemă cu o imprimantă",
   "excerpt": "Voia să repare un program, iar firma nu l-a lăsat să vadă codul. Așa că a hotărât să scrie totul din nou.",
   "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/richard-stallman.webp",
+    "alt": "Richard Stallman la o prezentare despre software liber, 2008",
+    "credit": "NicoBZH",
+    "source": "https://commons.wikimedia.org/wiki/File:NicoBZH_-_Richard_Stallman_(by-sa)_(10).jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "focus": "50% 25%"
+  },
   "fullText": "În 1980, Laboratorul de Inteligență Artificială de la MIT, o universitate celebră de lângă Boston, a primit o imprimantă laser nouă. Era rapidă, dar avea o problemă. Era la alt etaj. Trimiteai un document, mergeai până la ea și nu știai dacă e gata.\n\nRichard Stallman era programator în laborator. La imprimanta veche găsise o soluție bună. Îi schimbase programul, așa că îți trimitea un mesaj când documentul era gata. Iar dacă imprimanta se oprea, îi anunța pe toți cei care așteptau.\n\nVoia să facă la fel și la cea nouă. Dar nu a putut. Firma care făcuse imprimanta nu dădea codul nimănui. Codul e textul pe care îl scriu programatorii. Fără el poți folosi un program, dar nu poți vedea cum merge și nu-l poți repara.\n\nÎn acei ani, multe alte firme au început să facă la fel. Înainte, programatorii își dădeau des codul unii altora, așa cum oamenii își dau rețete. Lui Stallman îi plăcea mult felul acesta de a lucra și vedea că dispare.\n\nAșa că în septembrie 1983 și-a făcut un plan. Voia să scrie un sistem de operare întreg, pe care oricine să-l poată folosi, citi, schimba și da mai departe. L-a numit GNU. La începutul lui 1984 și-a dat demisia de la MIT, ca să lucreze doar la asta.\n\nI-a spus „free software”. În engleză, „free” înseamnă două lucruri: gratis sau liber. Stallman vorbea despre al doilea. Spunea mereu: gândiți-vă la libertatea de a vorbi, nu la bere gratis.\n\nA scris singur multe unelte, de exemplu editorul de text Emacs și compilatorul GCC, care transformă codul în program. A scris și licența GPL. Ea spune că, dacă dai mai departe un program făcut din cod liber, trebuie să dai și codul tău.\n\nPână în 1991 era gata aproape tot. Lipsea doar partea din centru, kernelul. Atunci un student din Finlanda, Linus Torvalds, a scris unul: Linux. Împreună au devenit un sistem liber complet.\n\nStallman e un om cu păreri foarte puternice și nu toată lumea e de acord cu el. În 2019 a plecat de la MIT și de la propria fundație, după ce mulți s-au supărat pe unele comentarii ale lui. În 2021 s-a întors la fundație.\n\nDar ideea lui a schimbat lumea. Azi, o foarte mare parte din programele din spatele internetului e cod pe care îl poate citi oricine. Și totul a pornit, în parte, de la o imprimantă."
 }

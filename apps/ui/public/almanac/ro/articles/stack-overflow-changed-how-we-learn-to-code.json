@@ -5,5 +5,14 @@
   "title": "Stack Overflow: locul unde programatorii cereau ajutor",
   "excerpt": "Ani la rând, acolo se întâlneau programatori din toată lumea. Apoi a venit AI-ul și întrebările aproape s-au oprit.",
   "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/joel-spolsky.webp",
+    "alt": "Joel Spolsky, unul dintre cei doi fondatori Stack Overflow, în 2014",
+    "credit": "Katie Chan",
+    "source": "https://commons.wikimedia.org/wiki/File:Joel_Spolsky_2014-06-18_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": "50% 45%"
+  },
   "fullText": "Orice programator cunoaște momentul. Programul nu merge, apare un mesaj ciudat cu roșu și nu știi de ce. Copiezi mesajul și îl cauți pe internet. Mulți ani, ajungeai des pe același site: Stack Overflow.\n\nÎnainte de 2008 nu era plăcut să cauți ajutor. Răspunsurile bune erau împrăștiate pe multe site-uri, iar unele nu erau deschise pentru toți.\n\nDoi programatori, Jeff Atwood și Joel Spolsky, voiau ceva mai bun. Amândoi aveau bloguri populare. În aprilie 2008, Atwood și-a rugat cititorii să voteze un nume. A câștigat „Stack Overflow”, numele unei erori des întâlnite în programe. Site-ul s-a deschis în septembrie, în același an.\n\nRegulile erau simple. Un om pune o întrebare. Alții răspund și toți pot vota. Răspunsul cel mai bun urcă. Pentru răspunsuri bune primești puncte. Cu mai multe puncte poți face mai multe pe site. De exemplu, poți corecta textele altora.\n\nA mers foarte bine. Până în 2025, site-ul avea cam 24 de milioane de întrebări și 36 de milioane de răspunsuri, toate gratuite. Era ca o carte uriașă pe care programatorii o scriau împreună, problemă cu problemă.\n\nDar nu era mereu un loc prietenos. Celor noi le era des frică să întrebe. Dacă întrebarea nu era clară sau o mai pusese cineva, putea fi închisă. În 2018, chiar firma a scris pe blogul ei că site-ul nu e prea primitor și că trebuie să se schimbe.\n\nÎn 2021, firma Prosus, din Olanda, a cumpărat site-ul cu 1,8 miliarde de dolari.\n\nDupă un an, în noiembrie 2022, a apărut ChatGPT. Acum puteai întreba o mașină, primeai răspunsul în câteva secunde și nu-ți închidea nimeni întrebarea. În 2022, oamenii încă puneau peste 100.000 de întrebări pe lună pe Stack Overflow. Câțiva ani mai târziu mai erau doar câteva mii.\n\nE ceva ciudat aici. Programele AI au învățat mult din texte de pe internet, iar printre ele erau și răspunsuri de pe astfel de site-uri. Dacă oamenii nu mai scriu răspunsuri noi, de unde vor învăța mașinile despre problemele noi?\n\nÎncă nu știe nimeni. Dar răspunsurile vechi sunt tot acolo și tot ajută.\n\nȘi un lucru nu s-a schimbat. Dacă îți poți explica problema în cuvinte clare, ești deja aproape de răspuns. E adevărat cu oamenii și e adevărat și cu AI-ul."
 }

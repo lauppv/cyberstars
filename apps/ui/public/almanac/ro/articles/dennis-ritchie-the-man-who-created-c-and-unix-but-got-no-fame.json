@@ -5,5 +5,14 @@
   "title": "Dennis Ritchie: nu-i știi numele, dar îi folosești munca",
   "excerpt": "A făcut limbajul C și a ajutat la crearea Unix. Aproape orice computer de azi are înăuntru ceva de la el.",
   "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/dennis-ritchie.webp",
+    "alt": "Dennis Ritchie, în dreapta, cu colegul lui Doug McIlroy, în 2011",
+    "credit": "Denise Panyik-Dale",
+    "source": "https://commons.wikimedia.org/wiki/File:Dennis_Ritchie_(right)_Receiving_Japan_Prize.jpeg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "focus": "50% 15%"
+  },
   "fullText": "Pe 5 octombrie 2011 a murit Steve Jobs. Era unul dintre cei care au pornit Apple, iar numele lui era cunoscut în toată lumea.\n\nDupă o săptămână, pe 12 octombrie, un alt om a fost găsit mort în casa lui din New Jersey. Locuia singur și avea 70 de ani. Se numea Dennis Ritchie. Cei mai mulți oameni nu auziseră niciodată de el. Dar fără munca lui, computerele și telefoanele noastre ar arăta cu totul altfel.\n\nDennis s-a născut în 1941, în statul New York. Tatăl lui era om de știință la Bell Labs, un laborator celebru al unei companii de telefoane. Dennis a studiat fizica și matematica la Harvard. În 1967 a început și el să lucreze la Bell Labs.\n\nAcolo a lucrat cu Ken Thompson. Ken a găsit un computer vechi, un PDP-7. A început să scrie pentru el un sistem de operare nou. Sistemul de operare e programul principal al unui computer. Toate celelalte programe au nevoie de el. Dennis și alți colegi l-au ajutat. În 1970, un coleg i-a dat un nume: Unix. Era o glumă despre un sistem mai vechi și mai mare, numit Multics.\n\nKen a făcut și un limbaj de programare mic, numit B. Dennis a luat B și l-a tot îmbunătățit. Rezultatul a primit următoarea literă din alfabet: C. Cea mai mare parte a muncii a făcut-o în 1972.\n\nÎn 1973 au scris din nou aproape tot Unix-ul, în C. Asta a contat mult. Până atunci, un sistem de operare era scris de obicei pentru un singur tip de computer. Acum, Unix putea fi mutat mult mai ușor pe alte tipuri.\n\nÎn 1978, Dennis și Brian Kernighan au scris o carte despre C. Programatorii îi spun K&R, după primele litere ale numelor lor.\n\nUnde găsești azi munca lui? Partea principală din macOS, de la Apple, vine din Unix. Linux a luat multe idei din Unix și e în fiecare telefon cu Android. Iar dacă scrii în Python, programul care îți rulează codul e scris în mare parte în C.\n\nDennis a primit premii mari. În 1983, el și Ken au primit Premiul Turing, cel mai important premiu din informatică. În 1999 au primit o medalie de la președintele Bill Clinton.\n\nDespre limbajul lui a scris odată că C e ciudat, are defecte și e un succes uriaș.\n\nDupă moartea lui, un istoric, Paul Ceruzzi, a spus că cei mai mulți nu-i știau numele. Dar dacă ai putea să te uiți într-un computer cu microscopul, i-ai vedea munca peste tot."
 }

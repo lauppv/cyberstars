@@ -5,5 +5,13 @@
   "title": "TPU: why Google makes its own chips",
   "excerpt": "In 2013, Google made a calculation and got scared. The answer was a chip that can do only one thing well.",
   "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/google-tpu.webp",
+    "alt": "A board with four of Google's TPU chips, third version",
+    "credit": "Zinskauf",
+    "source": "https://commons.wikimedia.org/wiki/File:Tensor_Processing_Unit_3.0.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
   "fullText": "In 2013, engineers at Google looked into the future, and they did not like it. AI was becoming useful. But it needed a lot of computing. They calculated that Google might need two times more data centers. A data center is a huge building full of computers. Building all of them again would cost a fortune.\n\nSo they asked: what if we make a chip only for AI?\n\nThe processor in your laptop can do everything. It opens a browser, plays music and calculates your homework. It is like a good pocket knife. But a cook who cuts vegetables all day does not use a pocket knife. He has one big, sharp knife. For AI, almost all the work is the same: multiply many numbers and add them. So a chip that does only this can be much faster.\n\nNormally, a new chip takes years. Google's team needed only 15 months. They called it TPU, Tensor Processing Unit, and in 2015 it was already working in the data centers. It was used for things like Google Translate and photos. For the world it stayed a secret until May 2016.\n\nInside, the numbers go through the chip in waves, from one small calculator to the next one. The engineers compared it with the heart, which pumps the blood in waves. In their tests it was 15 to 30 times faster than the normal chips of that time, and it used much less electricity for the same work.\n\nSince then, a new one comes almost every year or two. The seventh, called Ironwood, came in 2025. More than 9,000 of them can work together like one machine, and they are cooled with water. In April 2026 came the eighth, for the first time as two different chips.\n\nGoogle does not keep them only for itself. It rents them. In October 2025, the company Anthropic said that it would use up to one million of them for its AI, Claude. This is interesting, because Claude and Google's Gemini are rivals.\n\nBut do you remember the beginning? The chip was made so that they would not need so many new buildings. Today Google still builds many new data centers. When something becomes cheaper and faster, people don't use less of it. They find new things to do with it."
 }

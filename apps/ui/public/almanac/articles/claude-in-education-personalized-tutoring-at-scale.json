@@ -5,5 +5,13 @@
   "title": "An AI that answers your question with a question",
   "excerpt": "In April 2025, Claude got a mode for students. It does not give you the solution at once.",
   "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/socrates.webp",
+    "alt": "Socrates, a Roman statue from the 1st century",
+    "credit": "Musée du Louvre",
+    "source": "https://commons.wikimedia.org/wiki/File:Socrates_Louvre.jpg",
+    "license": "Public domain",
+    "focus": "50% 32%"
+  },
   "fullText": "It is late, and your homework is for tomorrow. You write the problem into an AI, and in five seconds you have the answer. You copy it and go to sleep. The next day, at the test, the paper is in front of you and your head is empty.\n\nTeachers all over the world have this problem. In April 2025, Anthropic launched Claude for Education, made for universities. It has something called Learning mode. When it is on, Claude does not give you the solution at once. It asks: \"How would you start?\" or \"Why do you think that this is true?\" It helps you with small steps, until you get there yourself.\n\nThis is an old idea. In ancient Greece, the philosopher Socrates taught people by asking them questions.\n\nThree universities gave it to all their students from the beginning. They were Northeastern and Champlain in the United States, and the London School of Economics.\n\nHow do students really use AI? Anthropic looked at a large number of conversations, without names. Students of computer science used it the most. In the United States, only about 5 percent of students learn this. But more than a third of the conversations were theirs. In almost half of the conversations, students wanted the answer directly, without much discussion. This worried the company too. If the machine does the difficult thinking, what is left for you?\n\nLater they looked at teachers. Most often, teachers used it to prepare lessons. Some also used it to give grades, and almost half of those let the AI do most of that work. The teachers themselves said that it was not very good at this.\n\nSo is AI good or bad for school? The studies don't agree yet. Some say that it can be a good tutor. Others say that students think less when they use it.\n\nThe difference is in how you use it. Here is a simple rule. If you close the window, can you explain it to a friend? If yes, you learned something. If not, you only copied.\n\nYou can also try this with any AI, for free. Write: \"Don't give me the answer. Ask me questions until I find it.\" It takes longer, and it is a bit annoying. But at the test, you will remember it."
 }

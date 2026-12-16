@@ -5,5 +5,13 @@
   "title": "The Cathedral and the Bazaar: two ways to make a program",
   "excerpt": "One way is a small team behind closed doors. The other is open to everyone. Which one is better?",
   "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/grand-bazaar.webp",
+    "alt": "The Grand Bazaar in Istanbul",
+    "credit": "Dmgultekin",
+    "source": "https://commons.wikimedia.org/wiki/File:Grand-Bazaar_Shop.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
   "fullText": "How do you build a cathedral? A small group of experts has a plan. They work for a long time, and people see the result only when it is ready.\n\nHow does a bazaar work? A bazaar is a big open market. Everybody comes with something, everybody talks at the same time. It looks like chaos. But somehow, people find what they need.\n\nIn 1997, the American programmer Eric Raymond used these two pictures to talk about software. He gave a talk at a Linux conference in Germany. The name was \"The Cathedral and the Bazaar\". In 1999 it became a book.\n\nRaymond had a question. How can Linux be so good? Thousands of people write it. They live in different countries, and most of them have never met. By the old rules, it should be a disaster.\n\nIn the old way, only a few people see the code before it is ready. They look for mistakes for months. In the Linux way, new versions come out very often, and everybody can read them. If something is broken, somebody in the world sees it fast. And often another person knows how to repair it.\n\nRaymond tried this himself. He had a small program for email, called fetchmail. He put out new versions often, he listened to the people who used it, and he thanked them. The program became better and better.\n\nFrom this he wrote some rules. One of them says that every good program starts because a programmer needs it. Another one is very famous: \"Given enough eyeballs, all bugs are shallow.\" In simple words: if enough people look at the code, every mistake is easy for somebody. He called it Linus's Law.\n\nIn January 1998, the company Netscape decided to give away the code of its browser. People there said that Raymond's text helped them to decide. From that code came Mozilla, and later the browser Firefox. In the same year, people started to use a new name for this way of working: open source.\n\nWas he right about everything? No. Code that everybody can read is not always code that somebody reads. In 2014, programmers found Heartbleed, a serious mistake in a free program that protected a big part of the web. It had been there for about two years, and few people worked on that program.\n\nSo open code is a good start. But it needs people who really look."
 }

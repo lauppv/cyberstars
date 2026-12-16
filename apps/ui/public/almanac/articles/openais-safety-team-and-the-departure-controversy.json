@@ -5,5 +5,13 @@
   "title": "Why OpenAI's safety team fell apart",
   "excerpt": "In 2023 it promised to work hard on safety. Ten months later, the two heads of the team were gone.",
   "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/pioneer-building.webp",
+    "alt": "The Pioneer Building in San Francisco, where OpenAI had its office, in 2019",
+    "credit": "HaeB",
+    "source": "https://commons.wikimedia.org/wiki/File:Pioneer_Building,_San_Francisco_(2019)_-1.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
   "fullText": "In July 2023, OpenAI made a serious promise. It said that one day there may be an AI that is much smarter than we are. How can we be sure that it still does what is good for us? A new team had four years to find an answer. For this, the company promised 20 percent of its computers.\n\nTwo well-known researchers led the team. Ilya Sutskever was one of the people who had started OpenAI. Jan Leike had worked on AI safety for years.\n\nIn November of the same year, there was a big fight. The board fired Sam Altman, the head of the company. It said that it had lost its trust in him. Sutskever was one of the people on that board. Almost all the employees wrote that they would leave if Altman did not come back. Sutskever signed too, and he said that he was sorry. Five days later, Altman was back.\n\nIn May 2024, Sutskever and Leike left on the same day. Leike then wrote in public why. Safety, he said, had \"taken a backseat to shiny products\". This means: nice new things came first, and safety came after. The team was closed. Later, employees told journalists that the team had never received 20 percent of the computers, but only one or two.\n\nOpenAI answered that it had still a lot to do, and that it takes safety seriously. It made a new committee for it. At first Altman himself was in it. In September 2024 he left, and it became independent, with a university professor as its head. Sutskever started his own company. The word \"safe\" is in its name.\n\nWho was right? From outside, it is hard to say. But we can understand the problem, because it exists everywhere. A new product brings applause today. Safety is invisible when it works. Nobody writes, \"Thank you that nothing happened.\"\n\nYou see it in small teams as well. \"We will write the tests later.\" \"We will make the backup next week.\" And then something more interesting comes.\n\nWhat helps is simple. Write down a promise together with a number and a date, and give it to somebody who is allowed to say \"stop\". Then look every month at whether you keep it. A promise without this is only a nice sentence."
 }

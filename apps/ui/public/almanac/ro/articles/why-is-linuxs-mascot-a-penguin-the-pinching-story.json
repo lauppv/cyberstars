@@ -5,5 +5,14 @@
   "title": "De ce are Linux un pinguin?",
   "excerpt": "Un pinguin mic l-a ciupit pe Linus Torvalds la o grădină zoologică din Australia. Cel puțin, așa se spune.",
   "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/little-penguin.webp",
+    "alt": "Un pinguin mic în Tasmania, Australia",
+    "credit": "JJ Harrison",
+    "source": "https://commons.wikimedia.org/wiki/File:Eudyptula_minor_Bruny_1.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "focus": "50% 25%"
+  },
   "fullText": "Multe firme își aleg pentru logo un animal puternic: un leu, un vultur, un cal. Linux are un pinguin gras, care stă jos și pare fericit. Îl cheamă Tux.\n\nLinux e un sistem de operare, adică programul principal al unui computer. L-a început Linus Torvalds în 1991. În 1996, cei care lucrau la el voiau un logo și au început să trimită idei.\n\nLinus le-a spus că îi plac pinguinii. Le-a povestit și ceva. În 1993 a fost în Australia și a vizitat o grădină zoologică din Canberra. Acolo l-a ciupit un pinguin mic. Era din cea mai mică specie din lume, cam cât o riglă de la școală. Linus a glumit că a luat de la el o boală, „pinguinita”.\n\nE adevărată povestea? Mai târziu, într-o carte, Linus a spus că nu prea își amintește cum a fost ales pinguinul. Dar soția lui, Tove, zice că povestea cu grădina zoologică e probabil adevărată. Iar grădina din Canberra a avut odată un panou despre „primul Tux”.\n\nLinus știa clar cum trebuie să arate desenul. Voia ceva vesel și simpatic, nu ceva serios. Un pinguin puțin gras, care stă jos după o masă grozavă.\n\nDesenul ales a fost făcut de Larry Ewing, de la o universitate din Texas. L-a făcut pe computer, cu GIMP, un program gratuit pentru imagini. Așa că mascota unui sistem liber a fost făcută cu un program liber. Ewing îi lasă pe toți să folosească și să schimbe imaginea. Trebuie doar să spună cine a făcut-o și cu ce program.\n\nNumele l-a găsit James Hughes. A luat litere din „Torvalds” și „UniX”. Dar „tux” e și prescurtarea de la „tuxedo”, adică smoching, costumul negru cu alb de la petrecerile mari. Iar un pinguin arată exact ca un om în smoching.\n\nPentru scurt timp a existat și alt animal. În 2009, o conferință din Australia l-a folosit pe Tuz, un diavol tasmanian cu un cioc fals de pinguin. Diavolul tasmanian e un animal sălbatic mic din Australia și e în pericol. Organizatorii voiau ca oamenii să afle de el și să ajute.\n\nAzi îl găsești pe Tux în multe locuri: pe laptopuri, pe tricouri, în jocuri. Nu pare nici puternic, nici periculos. Dar stă pe cele mai rapide computere din lume și arată de parcă tocmai a mâncat bine."
 }

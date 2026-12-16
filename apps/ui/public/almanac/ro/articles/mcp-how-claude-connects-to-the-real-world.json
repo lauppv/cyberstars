@@ -5,5 +5,13 @@
   "title": "MCP: o singură mufă pentru orice AI",
   "excerpt": "Un AI dintr-un chat nu îți vede calendarul sau fișierele. În 2024, doi ingineri au făcut un mod comun de a le lega.",
   "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/usb-c.webp",
+    "alt": "O mufă USB-C",
+    "credit": "Tomato86",
+    "source": "https://commons.wikimedia.org/wiki/File:USB-C_plug,_focus_stacked.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
   "fullText": "Mai ții minte când fiecare telefon avea alt încărcător? Mergeai la un prieten, aveai bateria goală, iar încărcătorul lui nu se potrivea. Apoi a venit USB-C, o singură formă pentru aproape orice.\n\nAI-ul avea aceeași problemă. Un chat poate fi foarte deștept, dar nu știe nimic despre ziua ta. Nu îți vede calendarul, fișierele sau baza de date. Ca să-l legi de ele, un programator trebuia să scrie cod special. O bucată de cod pentru calendar, alta pentru fișiere. Și dacă schimbai AI-ul, trebuia scris totul din nou.\n\nLa Anthropic, doi ingineri, David Soria Parra și Justin Spahr-Summers, au lucrat la o soluție. În noiembrie 2024, firma a făcut-o publică. Se numește MCP, Model Context Protocol. Un protocol e un set de reguli despre cum vorbesc două programe între ele. Documentația îl compară cu USB-C.\n\nCum merge? Pe o parte e aplicația cu AI. Pe cealaltă e un program mic, numit server MCP. El îi spune AI-ului: „Pot face lucrurile astea. Pot căuta un fișier. Pot să-l citesc.” Când ceri ceva, AI-ul alege unealta potrivită și îi cere serverului să o folosească. Dacă scrii un singur server pentru programul tău, îl poate folosi orice AI care știe MCP.\n\nPartea importantă e că era open source. Îl putea folosi oricine, chiar și concurența. Și l-a folosit. OpenAI și Google, doi mari rivali, îl folosesc și ei. La sfârșitul lui 2025 erau peste 10.000 de servere publice. În decembrie 2025, Anthropic a dat MCP unei fundații care face parte din Linux Foundation. Deci acum nu mai e al unei singure firme.\n\nDar există un pericol. Un AI îți poate citi e-mailurile și poate trimite mesaje. Ce se întâmplă când un e-mail are un ordin ascuns pentru el? Cercetătorii au arătat că atacatorii pot ascunde instrucțiuni în locuri pe care AI-ul le citește, iar tu nu le vezi. Unele servere aveau și bug-uri.\n\nAșa că ai grijă, ca la orice program pe care îl instalezi. Folosește servere de la oameni în care ai încredere. Dă acces doar la ce trebuie. Dacă are doar de citit, nu-l lăsa să scrie.\n\nMarile idei din informatică nu înseamnă mereu o mașină mai deșteaptă. Uneori e doar o mufă care se potrivește peste tot."
 }

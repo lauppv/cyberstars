@@ -5,5 +5,14 @@
   "title": "TCP/IP: regulile care au făcut din multe rețele un singur internet",
   "excerpt": "Fiecare rețea vorbea limba ei. Doi ingineri au găsit o cale ca toate să se înțeleagă.",
   "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/vint-cerf.webp",
+    "alt": "Vint Cerf, unul dintre cei doi oameni care au făcut TCP/IP",
+    "credit": "Veni Markovski",
+    "source": "https://commons.wikimedia.org/wiki/File:Vint_Cerf_-_2010.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "focus": "50% 25%"
+  },
   "fullText": "La începutul anilor '70 existau deja câteva rețele de computere. Una folosea linii de telefon. Una folosea radioul. Una folosea sateliți. Fiecare avea regulile ei, așa că un computer dintr-o rețea nu putea vorbi cu unul din alta.\n\nBob Kahn lucra pentru partea din guvernul american care plătea aceste rețele. Voia să le lege între ele. În primăvara lui 1973 a început să lucreze cu Vint Cerf, care era la Universitatea Stanford. În mai 1974 și-au publicat ideea.\n\nE ușor de înțeles dacă te gândești la poștă. Să zicem că vrei să-i trimiți unui prieten o carte întreagă, dar poșta primește doar plicuri mici. Așa că tai cartea în pagini. Pui fiecare pagină într-un plic, cu adresa și un număr. Plicurile pot merge pe drumuri diferite. Unele ajung târziu, altele se pierd. Prietenul tău le pune în ordine și îți cere să le trimiți din nou pe cele care lipsesc.\n\nAsta e TCP/IP. Plicurile mici se numesc pachete. IP e partea cu adresa, care duce fiecare pachet la computerul potrivit. TCP e partea care le pune în ordine și cere din nou ce lipsește.\n\nCea mai bună idee e ce au lăsat pe dinafară. Rețeaua din mijloc nu trebuie să înțeleagă nimic. Nu știe dacă trimiți o scrisoare, un cântec sau un film. Doar duce pachete. De aceea oamenii au putut inventa mai târziu Webul, apelurile video și jocurile online, fără ca cineva să schimbe rețeaua.\n\nÎn noiembrie 1977 au făcut un test mare. Datele au călătorit între trei rețele, din Statele Unite, Marea Britanie și Norvegia. A mers.\n\nApoi a venit partea grea: trebuia să se schimbe toată lumea. Cei care conduceau ARPANET, cea mai importantă rețea de atunci, au ales o zi: 1 ianuarie 1983. După ziua aceea, computerele cu regulile vechi nu mai puteau vorbi în rețea. Mulți îi spun ziua de naștere a internetului.\n\nÎn 2004, Cerf și Kahn au câștigat Premiul Turing, cel mai important premiu din informatică. Iar în 2005 au primit Medalia Prezidențială a Libertății.\n\nUn lucru era prea mic în planul lor. E loc doar pentru vreo 4,3 miliarde de adrese, iar lumea are nevoie de mai multe. Așa că există o versiune mai nouă, IPv6, cu mai multe adrese decât am putea folosi vreodată. Schimbarea merge încet. Dar ideea din 1974 funcționează și azi, de fiecare dată când deschizi o pagină."
 }

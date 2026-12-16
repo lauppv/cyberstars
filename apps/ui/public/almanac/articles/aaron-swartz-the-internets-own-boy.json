@@ -5,5 +5,14 @@
   "title": "Aaron Swartz: he wanted knowledge to be free",
   "excerpt": "At 14 he helped to build a part of the internet. Later, he fought for everyone's right to read.",
   "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/aaron-swartz.webp",
+    "alt": "Aaron Swartz in Boston, 2009",
+    "credit": "Sage Ross",
+    "source": "https://commons.wikimedia.org/wiki/File:Aaron_Swartz_at_Boston_Wikipedia_Meetup,_2009-08-18.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "focus": "50% 30%"
+  },
   "fullText": "Aaron Swartz was born in 1986, near Chicago. He loved computers very early. When he was only 14, he worked with a group of adults on RSS. RSS is a simple way to get the news from many websites in one place. Podcasts use it too.\n\nHe went to Stanford, a famous university, but he left after one year. He wanted to build things. He made web.py, a tool for making websites with Python. In 2005, his small company joined with another one, Reddit, and he became one of its owners. One year later, a big company bought Reddit.\n\nBut Aaron cared more about another question. Who can read what people know?\n\nIn the United States, anyone can read the papers from the courts. But you had to pay for every page. In 2008, Aaron used a free test in some libraries and downloaded about 2.7 million of these papers. He gave them to a group that put them online for everyone. The police of the whole country, the FBI, looked at what he did. They found that the papers were public, and nothing happened to him.\n\nIn 2010, he did something bigger. Scientists write articles about their work. Many of these articles were in an online library called JSTOR, and you could not read them for free. Aaron put a laptop in a small room at MIT, a university near Boston. The laptop downloaded about 4.8 million articles.\n\nIn January 2011, he was arrested. JSTOR made peace with him, and he gave the articles back. But the lawyers of the American government did not stop. They said that he broke the law on computers. In the worst case, he could get up to 50 years in prison. They offered him six months if he said that he was guilty. He said no.\n\nMIT decided not to take a side. His family had asked the university to speak for him.\n\nOn January 11, 2013, before the trial, Aaron ended his own life. He was 26 years old.\n\nMany people were very sad, and also angry. They thought that the punishment he could get was much too big. Many scientists put their own articles on the internet for free, to remember him. In the same year, he got a place in the Internet Hall of Fame. In 2014, a film about him came out. Its name is \"The Internet's Own Boy\".\n\nPeople still don't agree about what he did with JSTOR. But his question is still important. When people learn something new, who should be able to read it?"
 }

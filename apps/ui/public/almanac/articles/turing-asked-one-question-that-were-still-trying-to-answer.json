@@ -5,5 +5,13 @@
   "title": "Can machines think? Turing's question from 1950",
   "excerpt": "He did not answer with yes or no. He invented a game. In 2025, a machine won it.",
   "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/alan-turing.webp",
+    "alt": "Alan Turing in 1951",
+    "credit": "Elliott & Fry",
+    "source": "https://commons.wikimedia.org/wiki/File:Alan_turing_header.jpg",
+    "license": "Public domain",
+    "focus": "50% 45%"
+  },
   "fullText": "In 1950, most people had never seen a computer. There were only a few in the world, and each one filled a room. But the British mathematician Alan Turing was already asking: \"Can machines think?\"\n\nTuring knew a lot about this. In the Second World War he had helped to break German secret codes with machines. And years before that, he had written about what a computer can do, when nobody had one.\n\nThe problem with his question is the word \"think\". What does it mean? People can talk about it for a hundred years and not agree. So Turing changed the question and made a game.\n\nA person, the judge, sits alone in a room and writes messages to two others. One is a human. One is a machine. The judge can ask anything: do you like poems? How much is 34,957 plus 70,764? At the end, the judge has to say which one is the human. If the machine can trick people often enough, then, for Turing, it makes sense to say that it thinks. He called it the imitation game. Today we call it the Turing test.\n\nHe thought that in about 50 years, a computer would trick 30 percent of people after five minutes of questions.\n\nHe also answered people who did not agree. Ada Lovelace had written in 1843 that a machine can only do what we tell it. Turing answered that machines often surprised him. And he had another idea: don't try to build the mind of an adult. Build the mind of a child, and teach it.\n\nIn 1966, a simple program called ELIZA already made some people feel that it understood them. It mostly turned their sentences into questions.\n\nIn 2025, scientists did the test with a modern AI, GPT-4.5. It was told to play the part of a person. In 73 percent of the games, people said that it was the human. This was more often than for the real humans.\n\nSo, do machines think now? Not everybody says yes. The philosopher John Searle gave an example in 1980. A man sits in a room with a big book of rules. He gets questions in Chinese, follows the rules and gives good answers in Chinese. But he does not understand one word. Maybe the machine is like this man.\n\nTuring died in 1954, at 41. He never saw any of this. But we are still playing his game, and we still don't agree about the answer."
 }

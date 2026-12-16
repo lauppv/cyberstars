@@ -5,5 +5,13 @@
   "title": "De la scaunul avocado la pozele ca desenele animate: cum a învățat ChatGPT să deseneze",
   "excerpt": "Prima lui imagine celebră a fost un scaun ca un avocado. După patru ani, computerele „se topeau”.",
   "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/avocado.webp",
+    "alt": "Un avocado adevărat",
+    "credit": "Ivar Leidus",
+    "source": "https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
   "fullText": "În ianuarie 2021, OpenAI a arătat niște imagini ciudate. Una era un fotoliu în formă de avocado. Nu îl desenase nimeni. Îl făcuse un program, dintr-o singură propoziție. Se numea DALL-E. Numele vine din alte două: pictorul Salvador Dalí și robotul cel mic din filmul WALL-E.\n\nPrimele imagini erau mici și nu prea clare. În 2022 a venit DALL-E 2, mult mai bun, dar cu probleme amuzante. Dacă cereai „un cal care călărește un astronaut”, îți arăta un astronaut călare pe un cal. Mai încurca și culorile, de exemplu la o carte roșie și o vază galbenă.\n\nÎn octombrie 2023, DALL-E 3 a intrat în ChatGPT. Acum nu mai trebuia să știi cuvinte speciale. Scriai ce vrei, ca unui prieten, iar ChatGPT scria el descrierea lungă pentru programul de imagini. Dacă nu-ți plăcea, ziceai: „Fă-o mai întunecată și scoate pălăria.” Putea și să scrie mai bine cuvinte scurte în imagine, deși tot cu greșeli.\n\nNu toți artiștii erau mulțumiți. Programul învățase din imagini de pe internet și nimeni nu îi întrebase pe cei care le făcuseră. OpenAI a schimbat câteva lucruri. DALL-E 3 refuza să copieze stilul unui artist în viață. Iar artiștii puteau cere ca imaginile lor să nu fie folosite la modelele viitoare.\n\nÎn martie 2025, ChatGPT a primit un sistem nou de imagini, iar vremea lui DALL-E s-a încheiat. Oamenii au descoperit că poate transforma pozele de familie în imagini ca desenele animate de la Studio Ghibli, din Japonia. Toată lumea voia una. Sam Altman, șeful OpenAI, a scris că „se topesc” computerele. În prima săptămână s-au făcut peste 700 de milioane de imagini. Dar mulți artiști și-au amintit că Hayao Miyazaki, omul din spatele acelor filme, vorbise foarte urât despre arta făcută de AI.\n\nE o diferență pe care nu trebuie s-o uităm. Acum faci o imagine în câteva secunde. Ca să ai o idee durează tot cât înainte. Iar când un om desenează ani întregi, nu vezi doar imaginea. Vezi și anii.\n\nDeci joacă-te cu el, pentru o felicitare sau o glumă. Iar dacă ai nevoie de o imagine pentru ceva important, cere-o unui om care desenează și plătește-l."
 }

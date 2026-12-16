@@ -5,5 +5,14 @@
   "title": "JavaScript was made in 10 days, and it won",
   "excerpt": "In May 1995, one programmer had very little time to make a language for the web. Today almost every website uses it.",
   "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/brendan-eich.webp",
+    "alt": "Brendan Eich, the creator of JavaScript, in 2012",
+    "credit": "Darcy Padilla",
+    "source": "https://commons.wikimedia.org/wiki/File:Brendan_Eich_Mozilla_Foundation_official_photo.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "focus": "50% 32%"
+  },
   "fullText": "In 1995, web pages were like pages in a book. You could read them, but you could not do much more. The company Netscape made a very popular browser, the program that opens websites. It wanted pages that could do something when you click.\n\nSo Netscape asked Brendan Eich to make a small programming language for the browser. He wanted to use a language called Scheme. But his bosses wanted something that looked like Java, because Java was the new star of that year. And they wanted it fast, for the next version of the browser.\n\nIn May 1995, Eich wrote the first version in ten days.\n\nThe name changed a few times. At first it was Mocha. In September it became LiveScript. In December it was JavaScript. The two languages, Java and JavaScript, look a little similar, but they are different languages. The name was mostly a way to use the success of Java.\n\nWhen you make something so quickly, some mistakes stay in it. JavaScript has strange parts. For example, \"2\" + 1 gives \"21\", but \"2\" - 1 gives 1. In the first case it puts two texts together, and in the second it makes a calculation. There are many jokes about this. But these parts cannot be removed, because millions of old websites need them.\n\nIn 1997, the language got official rules, so that all browsers could understand it in the same way. But for years, each browser still did things a little differently, and programmers suffered.\n\nThen people found out how much it can do. In 2005, they learned how to bring new information into a page without loading the whole page again. This is how a map can move under your mouse. In 2009, Ryan Dahl made Node.js, and JavaScript could work outside the browser too, on servers. A server is a computer that sends you the pages.\n\nIn 2025, about 99 percent of all websites used JavaScript. No other language works directly in every browser in the same way.\n\nBrendan Eich later helped to start Mozilla, the organization behind Firefox, and then another browser, Brave.\n\nSo a language made in ten days became one of the most used in the world. It did not win because it was perfect. It won because it was already there, in every browser, when people needed it. And then thousands of people worked for years to make it better."
 }

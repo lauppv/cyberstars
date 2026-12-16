@@ -5,5 +5,14 @@
   "title": "Viermele Morris: noaptea în care s-a îmbolnăvit internetul tânăr",
   "excerpt": "Un student voia să încerce ceva. O singură decizie proastă din codul lui a oprit mii de computere.",
   "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/morris-worm-disk.webp",
+    "alt": "O dischetă cu codul viermelui Morris, într-un muzeu din Boston",
+    "credit": "Go Card USA",
+    "source": "https://commons.wikimedia.org/wiki/File:Morris_Worm.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "focus": "50% 85%"
+  },
   "fullText": "În seara de 2 noiembrie 1988, computerele din universitățile americane au început să meargă încet. Apoi foarte încet. Apoi s-au oprit. Cei care aveau grijă de ele le-au închis și le-au pornit din nou. După câteva minute era la fel.\n\nPe atunci, internetul era mic. Erau conectate cam 60.000 de computere, cele mai multe la universități, centre de cercetare și armată. Oamenii se cunoșteau între ei și multe uși erau deschise.\n\nProblema venea de la un program de un fel nou. Era un vierme. Un virus are nevoie ca cineva să deschidă un fișier. Un vierme călătorește singur, de la un computer la altul. Știa câteva găuri din sistem și încerca și parole simple.\n\nNu ștergea nimic și nu fura nimic. Atunci de ce se opreau computerele? Din cauza unei singure decizii. Când ajungea pe un computer, viermele întreba: sunt deja aici? Dacă răspunsul era da, de obicei pleca. Dar autorul se temea de un truc. Oamenii își puteau învăța computerele să răspundă mereu da. Așa că a scris: o dată din șapte, rămâi oricum. A fost prea mult. În scurt timp erau multe copii pe același computer și îi foloseau toată puterea.\n\nNumărul care se spune de obicei e 6.000 de computere bolnave, 10 la sută din internet. Dar a fost doar o presupunere. Nu le-a numărat nimeni cu adevărat. Programatori de la mai multe universități au lucrat zi și noapte ca să-l înțeleagă și să-l oprească.\n\nCine a făcut-o? Robert Tappan Morris, student la Universitatea Cornell. Avea 22 de ani. Tatăl lui era un expert celebru în securitate informatică. Un prieten a spus că Robert voia doar să vadă dacă se poate. Pornise viermele de la altă universitate, MIT, ca să nu se gândească nimeni la Cornell.\n\nA fost primul om găsit vinovat după o lege americană nouă împotriva infracțiunilor informatice. Nu a mers la închisoare. A primit trei ani de supraveghere, 400 de ore de muncă în folosul comunității și o amendă de vreo 10.000 de dolari.\n\nDupă aceea, guvernul a plătit o echipă, CERT, care ajută când are loc un atac. Azi multe țări au o astfel de echipă.\n\nȘi Morris? A ajutat la pornirea Y Combinator, care dă bani unor firme noi. Și a devenit profesor, la MIT, chiar universitatea de unde își pornise viermele."
 }

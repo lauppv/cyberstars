@@ -5,5 +5,14 @@
   "title": "Java: many people laugh at it, but it is everywhere",
   "excerpt": "It was made for smart machines in the house, and nobody bought it. Then the web came.",
   "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/james-gosling.webp",
+    "alt": "James Gosling, the creator of Java",
+    "credit": "Peter Campbell",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Gosling_2008.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": "50% 20%"
+  },
   "fullText": "In 1991, three engineers at Sun Microsystems, a computer company in California, started a new project. Their names were James Gosling, Mike Sheridan and Patrick Naughton. They did not think about websites. They thought about televisions and other machines in the house that could be smart and talk to each other.\n\nThere was a problem. Every machine had a different chip inside. A program made for one did not work on another. Nobody wanted to write the same program ten times.\n\nGosling had a good answer. Don't make the program for a real machine. Make it for a machine that does not exist, an imaginary one. Then, for every real machine, write one small program that plays the part of the imaginary one. It is called the Java Virtual Machine, or JVM. Now you write your program once, and it works everywhere. Sun even had a slogan: \"Write once, run anywhere.\"\n\nThe language needed a name too. The first one was Oak, like the tree outside Gosling's office. In the end they chose Java, a type of coffee from Indonesia.\n\nIn 1992, the team showed a small computer that you could hold in your hand. Later they tried to sell the idea to cable television companies. The companies said no. Then the web became popular, with many different computers on one network. It was exactly the place where \"run anywhere\" was useful. Java came out in May 1995, and people liked it very fast.\n\nSo why do people laugh at it? Because you have to write a lot. In Python, one short line can print \"hello\" on the screen. In older versions of Java, you need a few lines, with words like public, static and void. People also say that it needs more memory than some other languages.\n\nBut Java has something that big companies love. It finds many mistakes before the program starts. It also cleans the memory by itself. And old programs usually continue to work on new versions. So a bank can use the same code for many years.\n\nMany Android apps were written in Java. The first version of the game Minecraft was too. In 2010, the company Oracle bought Sun, and now it takes care of Java.\n\nIn 2022, Java was the third most used language on GitHub, the site where programmers keep their code. Not bad for a language that nobody wanted to buy at first.\n\nIf you learn Java, you learn to be careful and to keep your code in order. This helps you in every other language."
 }

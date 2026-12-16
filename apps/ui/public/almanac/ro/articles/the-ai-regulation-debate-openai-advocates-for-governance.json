@@ -5,5 +5,13 @@
   "title": "Cine face regulile pentru AI?",
   "excerpt": "În 2023, șeful OpenAI cerea reguli stricte. După doi ani, firma lui voia mai puține.",
   "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/ai-talks-london.webp",
+    "alt": "Șefii DeepMind, Anthropic și OpenAI cu prim-ministrul britanic, mai 2023",
+    "credit": "UK Prime Minister",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Prime_Minister_meets_with_AI_developers.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
   "fullText": "De obicei, șeful unei firme nu se duce la guvern să zică: „Vă rog, controlați-ne.” Dar pe 16 mai 2023 s-a întâmplat ceva de felul ăsta. Sam Altman, șeful OpenAI, a stat în fața senatorilor americani și a spus că AI-ul are nevoie de reguli.\n\nAvea câteva idei. Cine construiește un AI foarte puternic să aibă nevoie de voie, cam ca la permisul de conducere. AI-ul să treacă teste de siguranță înainte să-l folosească oamenii. Și să-l verifice oameni din afara firmei. După câteva zile, OpenAI a scris despre un birou internațional pentru cel mai puternic AI. Ar fi ca acela care verifică energia nucleară în lume.\n\nUnii au zis: bine, în sfârșit. Alții au fost bănuitori. Dacă regulile sunt grele și scumpe, o firmă mare le poate respecta, dar una mică nu. Deci regulile îi pot și apăra pe cei mari de rivali noi. Pot fi adevărate amândouă în același timp.\n\nApoi lumea a mers mai departe. În octombrie 2023, președintele Biden a semnat un ordin despre AI sigur. În ianuarie 2025, la câteva ore după ce a devenit președinte, Donald Trump l-a anulat. În martie 2025, OpenAI și-a trimis dorințele noului guvern. Acum scria despre libertatea de a construi și despre cursa cu China. Spunea că prea multe legi diferite în statele americane ar fi o problemă.\n\nEuropa a luat-o pe alt drum. Legea ei, AI Act, există din august 2024. Ea întreabă: cât de periculos e? Un filtru de spam nu e periculos, deci nu are reguli speciale. Un AI care hotărăște cine primește un loc de muncă poate face mult rău, deci are reguli stricte. Iar unele lucruri sunt interzise, de exemplu să dai fiecărui cetățean puncte pentru cum se poartă. În vara lui 2026, Europa le-a dat firmelor mai mult timp pentru o parte din regulile stricte.\n\nE ușor să spui că regulile sunt rele sau că firmele sunt rele. Dar gândește-te la mașini. Nimeni nu vrea să le interzică și nimeni nu vrea să conducă într-un oraș fără semafoare. Cele mai multe reguli au venit după accidente. La AI încă mai căutăm unde să punem semafoarele.\n\nȘi aici ai și tu un cuvânt de spus. Dacă un AI ia o decizie despre tine, la un credit sau la un loc de muncă, poți întreba: cum s-a hotărât și se poate uita și un om?"
 }

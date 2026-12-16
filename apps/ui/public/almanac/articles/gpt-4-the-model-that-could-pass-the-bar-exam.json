@@ -5,5 +5,13 @@
   "title": "GPT-4 and the exam for lawyers: how good was it really?",
   "excerpt": "In 2023, OpenAI said that its AI was better than 90 percent of the people at the exam. Then somebody checked.",
   "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/gavel.webp",
+    "alt": "An old judge's hammer, in a court in Minnesota",
+    "credit": "Jonathunder",
+    "source": "https://commons.wikimedia.org/wiki/File:CourtGavel.JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
   "fullText": "In the United States, if you want to become a lawyer, you have to pass a very difficult exam. People learn for it for months. It is called the bar exam.\n\nOn March 14, 2023, OpenAI showed GPT-4, a new model for ChatGPT. The company said that it had passed a test like this exam, with a result in the top 10 percent. The model before it had been in the bottom 10 percent. The news went around the world.\n\nEric Martínez, a student at the university MIT, wanted to know more. Top 10 percent of whom? He looked at the numbers and found something interesting. The comparison was with people who took the exam in February. Many of them had already failed once and were trying again. That is not a fair group.\n\nHe compared it with everybody who takes the exam. Now GPT-4 was better than 69 percent, not 90. Compared with the people who take it for the first time, it was about in the middle. And in the part where you have to write long texts, like a real lawyer, it was among the weakest.\n\nWas GPT-4 bad? No. To pass such an exam is still very impressive for a program. It could also look at a picture and say what is in it. An app called Be My Eyes used it to help blind people. Duolingo used it to explain mistakes in a foreign language.\n\nBut it also invented things. OpenAI wrote this itself: the model is \"not fully reliable\", and you should be very careful when something is important.\n\nThere is also another question. An exam shows that you know the rules. A lawyer does more than that. She listens to a person who is afraid. She asks what really happened. And if she makes a mistake, she has to answer for it.\n\nRemember Martínez's question, because it is useful everywhere. When somebody says \"better than 90 percent\", ask: 90 percent of whom? When an advertisement says \"two times faster\", ask: faster than what? A number without a comparison says very little. And checking a big claim does not mean that you are against it. It only means that you want to know."
 }

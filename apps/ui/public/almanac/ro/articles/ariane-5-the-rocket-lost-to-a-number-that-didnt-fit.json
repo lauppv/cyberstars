@@ -5,5 +5,13 @@
   "title": "Ariane 5: racheta pierdută din cauza unui singur număr",
   "excerpt": "După 37 de secunde s-a întors și a explodat. Motoarele erau bune. Problema era în cod.",
   "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/ariane-5.webp",
+    "alt": "O rachetă Ariane 5 de mai târziu, gata de zbor în 2021",
+    "credit": "NASA/Chris Gunn",
+    "source": "https://commons.wikimedia.org/wiki/File:Ariane_5_with_James_Webb_Space_Telescope_Prelaunch_(51773093465).jpg",
+    "license": "Domeniu public",
+    "focus": "50% 30%"
+  },
   "fullText": "Pe 4 iunie 1996, oamenii din Kourou, în America de Sud, se uitau la cer. O rachetă europeană nouă, Ariane 5, zbura pentru prima dată. Avea la bord patru sateliți. Din fericire, niciun om.\n\nPornirea a fost perfectă. Apoi, după 37 de secunde, racheta s-a întors brusc într-o parte. A început să se rupă și s-a distrus singură, așa cum trebuie să facă atunci când ceva merge prost. S-au pierdut peste 370 de milioane de dolari în mai puțin de un minut.\n\nCe s-a întâmplat? Un grup de experți a căutat răspunsul și l-a găsit în iulie. Era un singur număr.\n\nO rachetă are un computer care știe unde se află și cum se mișcă. Programatorii nu au scris totul de la zero. Au luat o parte din cod de la racheta mai veche, Ariane 4. Acolo mersese mereu bine.\n\nÎntr-un computer, fiecare număr primește un loc cu mărime fixă. Locul mic din povestea asta putea ține doar numere până la 32.767. Codul lua un număr legat de viteză dintr-un loc mare și îl punea în cel mic. La Ariane 4, numărul nu era niciodată prea mare. Dar Ariane 5 era mai rapidă. Numărul a devenit prea mare și nu a mai încăput.\n\nComputerul nu a știut ce să facă, așa că s-a oprit. Exista și un al doilea, pentru siguranță. Dar avea același cod, așa că se oprise din același motiv, chiar înainte. Apoi primul a trimis un mesaj de eroare. Computerul principal al rachetei a crezut că mesajul conține date adevărate de zbor. A „corectat” direcția și racheta s-a întors brusc.\n\nȘi acum partea cea mai tristă. Bucata asta de cod era necesară doar înainte de pornire. În timpul zborului nu făcea nimic util. Mergea în continuare pentru că la Ariane 4 nu o oprise nimeni.\n\nNimeni nu testase partea asta cu numerele rachetei noi. Experții au spus-o clar: un program nu e bun doar pentru că a mers înainte. A mers în alt loc, cu alte numere.\n\nDupă aceea, Ariane 5 a fost reparată și a devenit una dintre cele mai bune rachete din lume. La un moment dat a avut 82 de zboruri bune la rând. În decembrie 2021 a dus în spațiu telescopul James Webb.\n\nDacă scrii cod, amintește-ți de povestea asta când copiezi ceva care „a mers mereu”. Întreabă-te: ce știa despre lume atunci? Mai e adevărat și acum?"
 }

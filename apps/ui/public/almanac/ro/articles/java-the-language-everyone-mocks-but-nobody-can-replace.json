@@ -5,5 +5,14 @@
   "title": "Java: mulți râd de el, dar e peste tot",
   "excerpt": "A fost făcut pentru aparate inteligente din casă și nu l-a cumpărat nimeni. Apoi a venit webul.",
   "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/james-gosling.webp",
+    "alt": "James Gosling, creatorul limbajului Java",
+    "credit": "Peter Campbell",
+    "source": "https://commons.wikimedia.org/wiki/File:James_Gosling_2008.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": "50% 20%"
+  },
   "fullText": "În 1991, trei ingineri de la Sun Microsystems, o firmă de computere din California, au început un proiect nou. Se numeau James Gosling, Mike Sheridan și Patrick Naughton. Nu se gândeau la site-uri. Se gândeau la televizoare și la alte aparate din casă, care să fie inteligente și să vorbească între ele.\n\nEra o problemă. Fiecare aparat avea alt cip. Un program făcut pentru unul nu mergea pe altul. Nimeni nu voia să scrie același program de zece ori.\n\nGosling a avut un răspuns bun. Nu face programul pentru o mașină adevărată. Fă-l pentru una care nu există, una imaginară. Apoi, pentru fiecare mașină adevărată, scrie un singur program mic care joacă rolul celei imaginare. Se numește Java Virtual Machine, pe scurt JVM. Acum scrii programul o dată și merge peste tot. Sun avea chiar un slogan: „Write once, run anywhere”, adică scrii o dată, rulezi oriunde.\n\nȘi limbajul avea nevoie de un nume. Primul a fost Oak, adică stejar, ca stejarul de lângă biroul lui Gosling. Până la urmă au ales Java, un fel de cafea din Indonezia.\n\nÎn 1992, echipa a arătat un computer mic, pe care îl puteai ține în mână. Mai târziu a încercat să vândă ideea firmelor de televiziune prin cablu. Acestea au refuzat. Apoi webul a devenit popular, cu multe computere diferite în aceeași rețea. Era exact locul potrivit pentru un limbaj care merge oriunde. Java a apărut în mai 1995, iar oamenilor le-a plăcut foarte repede.\n\nAtunci de ce râd oamenii de el? Pentru că trebuie să scrii mult. În Python, o linie scurtă poate afișa „hello” pe ecran. În versiunile mai vechi de Java îți trebuie câteva linii, cu cuvinte ca public, static și void. Oamenii mai spun și că folosește mai multă memorie decât alte limbaje.\n\nDar Java are ceva ce le place mult firmelor mari. Găsește multe greșeli înainte să pornească programul. Își curăță singur memoria. Iar programele vechi merg de obicei și pe versiunile noi. Așa că o bancă poate folosi același cod mulți ani.\n\nMulte aplicații de Android au fost scrise în Java. La fel și prima versiune a jocului Minecraft. În 2010, firma Oracle a cumpărat Sun, iar acum ea se ocupă de Java.\n\nÎn 2022, Java era al treilea cel mai folosit limbaj de pe GitHub, site-ul unde programatorii își țin codul. Nu e rău pentru un limbaj pe care la început nu voia nimeni să-l cumpere.\n\nDacă înveți Java, înveți să fii atent și să ții codul în ordine. Asta te ajută în orice alt limbaj."
 }

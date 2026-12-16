@@ -5,5 +5,13 @@
   "title": "Catedrala și bazarul: două feluri de a face un program",
   "excerpt": "Într-unul, o echipă mică lucrează cu ușile închise. Celălalt e deschis pentru toți. Care e mai bun?",
   "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/grand-bazaar.webp",
+    "alt": "Marele Bazar din Istanbul",
+    "credit": "Dmgultekin",
+    "source": "https://commons.wikimedia.org/wiki/File:Grand-Bazaar_Shop.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
   "fullText": "Cum se construiește o catedrală? Un grup mic de experți are un plan. Lucrează mult timp, iar oamenii văd rezultatul abia când e gata.\n\nCum merge un bazar? Bazarul e o piață mare, deschisă. Fiecare vine cu ceva, toți vorbesc în același timp. Pare un haos. Dar cumva, oamenii găsesc ce le trebuie.\n\nÎn 1997, programatorul american Eric Raymond a folosit aceste două imagini ca să vorbească despre software. A ținut o prezentare la o conferință Linux din Germania. Se numea „Catedrala și bazarul”. În 1999 a devenit carte.\n\nRaymond avea o întrebare. Cum poate fi Linux atât de bun? Îl scriu mii de oameni. Trăiesc în țări diferite, iar cei mai mulți nu s-au întâlnit niciodată. După regulile vechi, ar trebui să fie un dezastru.\n\nÎn felul vechi, doar câțiva oameni văd codul înainte să fie gata. Caută greșeli luni întregi. În felul Linux, versiunile noi apar foarte des și le poate citi oricine. Dacă e ceva stricat, cineva din lume vede repede. Și deseori altcineva știe cum se repară.\n\nRaymond a încercat și el. Avea un program mic pentru email, numit fetchmail. Scotea des versiuni noi, îi asculta pe cei care îl foloseau și le mulțumea. Programul a devenit din ce în ce mai bun.\n\nDe aici a scris câteva reguli. Una spune că orice program bun începe pentru că un programator are nevoie de el. Alta e foarte cunoscută. Pe scurt: dacă se uită destui oameni la cod, orice greșeală e ușoară pentru cineva. I-a spus Legea lui Linus.\n\nÎn ianuarie 1998, firma Netscape a hotărât să dea tuturor codul browserului ei. Cei de acolo au spus că textul lui Raymond i-a ajutat să se hotărască. Din codul acela a apărut Mozilla, iar mai târziu browserul Firefox. În același an, oamenii au început să folosească un nume nou pentru acest fel de a lucra: open source.\n\nA avut dreptate în toate? Nu. Un cod pe care îl poate citi oricine nu e mereu un cod pe care îl citește cineva. În 2014, programatorii au găsit Heartbleed, o greșeală gravă într-un program gratuit care proteja o mare parte din web. Era acolo de vreo doi ani, iar la acel program lucrau puțini oameni.\n\nDeci codul deschis e un început bun. Dar are nevoie de oameni care chiar se uită."
 }

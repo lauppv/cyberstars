@@ -5,5 +5,14 @@
   "title": "The Xerox Alto: the computer of the future that shops never sold",
   "excerpt": "In 1973 it already had a mouse and windows. But the company that made it was busy with copy machines.",
   "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/xerox-alto.webp",
+    "alt": "A Xerox Alto in a museum in Germany",
+    "credit": "Bc4040",
+    "source": "https://commons.wikimedia.org/wiki/File:Xero_Alto_Computer.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "focus": "50% 35%"
+  },
   "fullText": "Look at your computer. You have a mouse, windows and small pictures on the screen. You click, and something happens. Somebody had to make the first computer like this. It was the Xerox Alto, and it was ready on March 1, 1973.\n\nXerox was a big company that made copy machines. In 1970 it opened a research center in Palo Alto, California, called PARC. The computer got its name from this town. The people there had a simple question: how will people work in the office of the future?\n\nBefore the Alto, most people never touched a computer. It was a big machine, and many people shared it. You typed commands, and you got text back. The Alto was different. It was made for one person. Its screen stood tall, like a sheet of paper, and it could show pictures, not only letters.\n\nThe Alto could do things that feel normal today. You could write a text and see on the screen how it would look on paper. You could draw. You could send email to a colleague. You could even play a game with other people in the building, because the computers were connected with cables. This connection was called Ethernet. We still use it today.\n\nSo why don't you know its name? Because Xerox did not sell it in shops. It made about 2,000 of them. About 1,000 were used inside Xerox, and about 500 in universities.\n\nIn 1979, Steve Jobs from Apple came to visit. Apple had a deal with Xerox. Xerox could buy a part of Apple, and the people from Apple could see what PARC had made. They came twice, and they understood very fast how important it was.\n\nIn 1981, Xerox finally sold a computer with the same ideas, the Star. But a full office system could cost 100,000 dollars, and few companies bought it.\n\nIn January 1984, Apple started to sell the Macintosh. It had a mouse and windows, and it cost 2,495 dollars. This was still a lot, but it was much less. After that, computers with windows slowly became normal.\n\nDid Apple steal the idea? Not really. There was a deal. And the people from Xerox had also learned from others. The mouse, for example, came from Douglas Engelbart and his team.\n\nA good idea is only the first step. After that, somebody has to bring it to people, at a price they can pay."
 }

@@ -5,5 +5,13 @@
   "title": "OpenAI: a lot of money comes in, even more goes out",
   "excerpt": "Millions of people pay for ChatGPT. So why did the company lose billions?",
   "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/openai-office.webp",
+    "alt": "The main office of OpenAI in San Francisco, 2025",
+    "credit": "Coolcaesar",
+    "source": "https://commons.wikimedia.org/wiki/File:1515_Third_Street.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
   "fullText": "Imagine a bakery. Every day there is a long line in front of it. The bread is famous. But the flour and the electricity cost more than the money that people pay. The more bread it sells, the more it spends. Is this a good bakery?\n\nOpenAI, the company behind ChatGPT, was in a situation like this for years.\n\nFirst, the money that comes in. In the first year after ChatGPT, the company says, it was one billion dollars. In 2024 it was 3.7 billion. In March 2026, OpenAI said that it gets 2 billion dollars every month. A part comes from people who pay for ChatGPT every month. Another part comes from companies that use the AI in their own programs.\n\nNow the money that goes out. CNBC wrote that the company would lose about 5 billion dollars in 2024. In 2025, the loss from its normal work was about 21 billion, according to numbers published in June 2026.\n\nWhy is it so expensive? When you send a message, a very strong computer works for you somewhere. This costs a little each time. With a normal program it is different. Once it is written, one more user costs almost nothing. With AI, every question costs something, also from people who don't pay. And most people don't pay. On top of that, the company trains new models, builds data centers and pays its researchers very well.\n\nWho pays for the difference? Investors, people and companies that give money now because they hope to get more later. In March 2026 they gave 122 billion dollars. At that moment, the company was valued at 852 billion. Some people think this is normal, because Amazon also lost money for years before it became so big. Others are afraid that it is a bubble, as with the internet companies around the year 2000. Nobody knows yet who is right.\n\nIt is useful to know two words. Revenue is all the money that comes in. Profit is what remains after you have paid everything. A title in a newspaper often shows only the first one, because it is bigger and sounds better.\n\nIt is the same at home. It is not important only how much you earn. It is also important what is left at the end of the month."
 }

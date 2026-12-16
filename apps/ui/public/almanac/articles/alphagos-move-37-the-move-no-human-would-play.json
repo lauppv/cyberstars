@@ -5,5 +5,13 @@
   "title": "AlphaGo and move 37: the move that nobody understood",
   "excerpt": "A machine put a stone in a strange place. A human would almost never do it. Then the machine won.",
   "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/go-game.webp",
+    "alt": "A finished game of Go on a small board",
+    "credit": "Chad Miller",
+    "source": "https://commons.wikimedia.org/wiki/File:13_by_13_game_finished.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
   "fullText": "Go is a very old game from China. The rules are simple. Two players put black and white stones on a board, and each one tries to take more space. But the number of possible positions is bigger than the number of atoms in the universe that we know. So a computer cannot calculate everything, as it did in chess. For years, experts thought that machines would need a long time to win at Go.\n\nIn London, a company called DeepMind, which belongs to Google, tried something else. Their program, AlphaGo, first looked at many games played by people. Then it played against itself, millions of times, and it learned from every game.\n\nIn March 2016, in Seoul, South Korea, it played against Lee Sedol, one of the best players in the world. He had won 18 world titles. Before the match, he was sure that he would win. More than 200 million people watched.\n\nAlphaGo won the first game. In the second one, it put stone number 37 in a place where no professional would put it. The experts who explained the game were surprised. One of them called the move creative and unique. Others said that AlphaGo's moves often looked like mistakes at first, and only later made sense.\n\nLater, the team looked inside the program. AlphaGo knew that a human would play this move only one time in 10,000. But it thought that it was good. And it was right. AlphaGo won that game too.\n\nThen came game four. Lee Sedol was losing the match, 3 to 0. And he found a move that was just as surprising, move 78. The machine had not expected it, and it began to make mistakes. Lee won. People called it \"God's touch\". It was the only game that he won. The final result was 4 to 1.\n\nOne year later, a new version, AlphaGo Zero, learned without any human games. It knew only the rules. After three days it was better than the version that had played against Lee.\n\nIn 2019, Lee Sedol stopped playing as a professional. He said that even if he became number one, there was something that he could not beat.\n\nBut other players study AlphaGo's games and try new ideas. A machine found something that people had not seen in thousands of years. And after that, people learned from it."
 }

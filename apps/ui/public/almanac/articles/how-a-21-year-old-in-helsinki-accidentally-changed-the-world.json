@@ -5,5 +5,14 @@
   "title": "How a 21-year-old student in Helsinki changed the world by accident",
   "excerpt": "He wrote that it was \"just a hobby\". Today it runs phones, websites and even a helicopter on Mars.",
   "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/linus-torvalds.webp",
+    "alt": "Linus Torvalds at a conference",
+    "credit": "Krd, cropped by Von Sprat",
+    "source": "https://commons.wikimedia.org/wiki/File:LinuxCon_Europe_Linus_Torvalds_03_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": "50% 38%"
+  },
   "fullText": "In 1991, Linus Torvalds was a student at the University of Helsinki, in Finland. He had a new computer at home, and he wanted an operating system for it. An operating system is the main program of a computer. All the other programs need it.\n\nHe already knew a small system called MINIX. A professor had made it for his students, to help them learn. But Linus wanted more from his new computer than MINIX could give him. So he started to write his own.\n\nOn August 25, 1991, he wrote a message to other people who used MINIX. He said: \"I'm doing a (free) operating system (just a hobby, won't be big and professional like gnu)\". And he asked them what they liked and what they did not like.\n\nPeople answered. They tried the program, found mistakes and sent him repairs. Linus put the good ones in. Step by step, the system became better.\n\nHe wanted to call it Freax, from \"free\", \"freak\" and the letter X. But the man who put the files on the university's server, Ari Lemmke, did not like the name. He put them in a folder called Linux, without asking. The name stayed.\n\nIn 1992, Linus made an important decision. He gave Linux a license called GPL. It says that anyone can use the code, change it and share it. But if you share your version, you must also share your code. So everybody's work comes back to everybody.\n\nAt that time, another group, the GNU project, had almost a whole free system. Only the central part, the kernel, was missing. And Linux was exactly that: a kernel. Together they made a complete system that anyone could use for free.\n\nWhere is it today? Every Android phone has Linux inside. So do many televisions and cars. Since 2017, all the 500 fastest computers in the world have used it. In 2021, NASA's small helicopter Ingenuity flew on Mars, and it used Linux too.\n\nIs it still a hobby? Not for everybody. By 2015, more than 80 percent of the people who wrote the Linux kernel were paid for this work.\n\nLinus still leads the project. He did not know what would happen when he wrote that message. He made something that he needed, he showed it to other people, and he let them help."
 }

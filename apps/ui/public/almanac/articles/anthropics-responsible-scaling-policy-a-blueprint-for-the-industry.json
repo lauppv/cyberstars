@@ -5,5 +5,13 @@
   "title": "Safety levels for AI, like in a laboratory",
   "excerpt": "In 2023, a company wrote down when its own models would become too dangerous. It was harder than it seemed.",
   "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/lab-suit.webp",
+    "alt": "A suit for the most dangerous viruses, in an American laboratory",
+    "credit": "CDC",
+    "source": "https://commons.wikimedia.org/wiki/File:Positive-pressure_biosafety_suit.jpg",
+    "license": "Public domain",
+    "focus": "50% 15%"
+  },
   "fullText": "In a laboratory with viruses, not all rooms are the same. For a simple cold, gloves are enough. For a very dangerous virus you need special suits, closed doors and guards. The more dangerous the thing is, the stronger the protection. This is called a biosafety level.\n\nIn September 2023, the AI company Anthropic took this idea and used it for AI. It wrote a plan called the Responsible Scaling Policy. The plan says: before a model becomes stronger, the protection must become stronger too.\n\nThere are levels, called ASL. Level 1 is for something that can't do serious harm, for example a program that plays chess. Level 2 is for the models from 2023. They could say dangerous things, but nothing that you could not find in other places. Level 3 is for a model that could really help somebody make a very dangerous weapon.\n\nHow do you find the level? You test the model. Experts ask it dangerous questions and see how much it really helps.\n\nIn May 2025, the company turned on level 3 for the first time, for a model called Claude Opus 4. It said that it was not sure that the model was so dangerous. But it also could not say that it was not. So it chose to be careful. It made it harder to steal the model, and it added filters against questions about weapons.\n\nDid the plan work? In February 2026, the company wrote a new version and was open about the problems. Some things had worked. The plan pushed the teams to build protection in time. Other things had not. The levels were not clear enough. The tests gave answers like \"maybe\". And the company had hoped that all the others, and governments too, would follow the same rules. That did not happen as much as it wanted.\n\nIt also said that the strongest protection is too hard for one company alone. So the new plan has goals that one company can reach, and it has reports that everybody can read. It also says what the whole industry should do together.\n\nSome people don't like this. They say that a company should not write its own rules and then change them when they are hard. They want laws. Others say that written rules are better than no rules at all.\n\nWhat do you think? Who should decide when an AI is too dangerous?"
 }

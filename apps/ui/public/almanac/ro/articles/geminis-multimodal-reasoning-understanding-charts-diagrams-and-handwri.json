@@ -5,5 +5,13 @@
   "title": "Cum „vede” un AI poza caietului tău?",
   "excerpt": "Faci o poză la temă și îți răspunde. Dar nu vede pagina așa cum o vezi tu.",
   "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/paper-and-pencil.webp",
+    "alt": "O foaie de hârtie și un creion",
+    "credit": "Jonas Petersson",
+    "source": "https://commons.wikimedia.org/wiki/File:Legal_pad_and_pencil.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
   "fullText": "Te uiți la o poză cu prietenul tău. În mai puțin de o secundă știi cine e, unde e și că râde. Pentru un computer, aceeași poză e doar o listă lungă de numere. Fiecare număr spune cât roșu, verde și albastru e într-un punct mic.\n\nCum ajungi de la numere la „râde”? Ani la rând, inginerii au făcut câte un program pentru fiecare problemă. Unul citea litere tipărite. Altul găsea fețe. Al treilea răspundea la întrebări despre un text. Dacă le voiai pe toate la un loc, trebuia să le legi între ele.\n\nÎn decembrie 2023, Google a arătat Gemini, construit altfel. A învățat din text, imagini, sunet și video în același timp, de la început. Imaginea e tăiată în pătrățele. Fiecare pătrățel devine o bucată, ca un cuvânt. Apoi modelul citește împreună bucăți de imagine și bucăți de text, ca și cum ar fi o singură propoziție lungă.\n\nAșa că poți face o poză și întreba despre ea. Ce știe să facă bine? Poate citi scris de mână, chiar dacă nu e frumos. Poate lua numerele de pe un bon și le poate pune într-un tabel. Se poate uita la un grafic și îți poate spune în ce an coboară linia. Se poate uita și la un desen de pe o tablă și îți poate spune ce arată.\n\nDar nu vede ca tine. Chiar Google scrie despre două puncte slabe. Când numără multe lucruri, numărul poate fi doar aproximativ. Iar la scrisul de mână poate inventa cuvinte care nu sunt acolo. Un 7 mic care seamănă cu un 1 poate schimba tot rezultatul.\n\nCâteva lucruri ajută. Fă poza în lumină bună, dreaptă și clară. Arată doar partea importantă. Întreabă întâi: „Ce citești aici?” și verifică. Abia apoi pune întrebarea ta.\n\nExistă și un mod bun de a-l folosi la școală. Nu trimite poza exercițiului gol. Rezolvă-l tu pe hârtie, apoi trimite rezolvarea ta. Întreabă: „Unde am făcut prima greșeală? Nu-mi spune răspunsul.” Atunci nu mai e copiat. E ca un profesor care se uită peste umărul tău."
 }

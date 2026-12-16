@@ -5,5 +5,13 @@
   "title": "Niveluri de siguranță pentru AI, ca într-un laborator",
   "excerpt": "În 2023, o firmă a scris când ar deveni prea periculoase propriile ei modele. A fost mai greu decât părea.",
   "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/lab-suit.webp",
+    "alt": "Un costum pentru cei mai periculoși viruși, într-un laborator american",
+    "credit": "CDC",
+    "source": "https://commons.wikimedia.org/wiki/File:Positive-pressure_biosafety_suit.jpg",
+    "license": "Domeniu public",
+    "focus": "50% 15%"
+  },
   "fullText": "Într-un laborator cu viruși, nu toate camerele sunt la fel. Pentru o simplă răceală ajung mănușile. Pentru un virus foarte periculos ai nevoie de costume speciale, uși închise și pază. Cu cât e mai periculos lucrul, cu atât e mai puternică protecția. Asta se numește nivel de biosiguranță.\n\nÎn septembrie 2023, firma Anthropic a luat ideea și a folosit-o pentru AI. A scris un plan numit Responsible Scaling Policy. Planul spune: înainte ca un model să devină mai puternic, trebuie să devină mai puternică și protecția.\n\nExistă niveluri, numite ASL. Nivelul 1 e pentru ceva care nu poate face rău serios, de exemplu un program care joacă șah. Nivelul 2 e pentru modelele din 2023. Puteau spune lucruri periculoase, dar nimic ce nu găseai și în altă parte. Nivelul 3 e pentru un model care chiar ar putea ajuta pe cineva să facă o armă foarte periculoasă.\n\nCum afli nivelul? Testezi modelul. Experții îi pun întrebări periculoase și văd cât de mult ajută cu adevărat.\n\nÎn mai 2025, firma a pornit pentru prima dată nivelul 3, la un model numit Claude Opus 4. A spus că nu e sigură că modelul e atât de periculos. Dar nici nu putea spune că nu e. Așa că a ales să fie prudentă. A făcut modelul mai greu de furat și a adăugat filtre împotriva întrebărilor despre arme.\n\nA mers planul? În februarie 2026, firma a scris o versiune nouă și a vorbit deschis despre probleme. Unele lucruri merseseră. Planul a împins echipele să construiască protecția la timp. Altele nu merseseră. Nivelurile nu erau destul de clare. Testele dădeau răspunsuri de felul „poate”. Iar firma sperase că toți ceilalți, și guvernele, vor urma aceleași reguli. Asta nu s-a întâmplat atât cât și-ar fi dorit.\n\nA mai spus că protecția cea mai puternică e prea grea pentru o singură firmă. Așa că planul nou are țeluri la care o singură firmă poate ajunge și rapoarte pe care le poate citi oricine. Spune și ce ar trebui să facă împreună toată industria.\n\nUnora nu le place. Spun că o firmă nu ar trebui să-și scrie singură regulile și apoi să le schimbe când sunt grele. Vor legi. Alții spun că e mai bine cu reguli scrise decât fără niciuna.\n\nTu ce crezi? Cine ar trebui să decidă când un AI e prea periculos?"
 }
