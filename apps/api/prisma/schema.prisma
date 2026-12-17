@@ -36,8 +36,6 @@ enum TicketStatus {
 }
 
 enum NotificationType {
-  FORUM_REPLY
-  FORUM_SOLUTION
   SUPPORT_TICKET_NEW
   SUPPORT_REPLY
   SUPPORT_STATUS
@@ -132,9 +130,6 @@ model User {
 
   progress           UserLessonProgress[]
   savedCode          UserSavedCode[]
-  threads            ForumThread[]
-  posts              ForumPost[]
-  reactions          ForumReaction[]
   tickets            SupportTicket[]
   supportMessages    SupportMessage[]
   dailyPicks         DailyPick[]
@@ -757,93 +752,6 @@ model UserSavedCode {
   @@unique([userId, courseKey, lessonSlug, language])
   @@index([userId])
   @@map("user_saved_code")
-}
-
-model ForumCategory {
-  id          Int      @id @default(autoincrement())
-  slug        String   @unique @db.VarChar(50)
-  name        String   @db.VarChar(100)
-  description String
-  icon        String   @db.VarChar(10)
-  color       String   @db.VarChar(20)
-  groupName   String   @map("group_name") @db.VarChar(50)
-  sortOrder   Int      @default(0) @map("sort_order")
-  createdAt   DateTime @default(now()) @map("created_at")
-
-  threads ForumThread[]
-
-  @@map("forum_categories")
-}
-
-model ForumThread {
-  id         Int      @id @default(autoincrement())
-  categoryId Int      @map("category_id")
-  authorId   Int      @map("author_id")
-  title      String   @db.VarChar(255)
-  pinned     Boolean  @default(false)
-  locked     Boolean  @default(false)
-  solved     Boolean  @default(false)
-  views      Int      @default(0)
-  createdAt  DateTime @default(now()) @map("created_at")
-  updatedAt  DateTime @default(now()) @updatedAt @map("updated_at")
-
-  category ForumCategory     @relation(fields: [categoryId], references: [id], onDelete: Cascade)
-  author   User              @relation(fields: [authorId], references: [id], onDelete: Cascade)
-  posts    ForumPost[]
-  viewLogs ForumThreadView[]
-
-  @@index([categoryId])
-  @@index([authorId])
-  @@index([updatedAt])
-  @@map("forum_threads")
-}
-
-model ForumThreadView {
-  id        Int      @id @default(autoincrement())
-  threadId  Int      @map("thread_id")
-  viewerKey String   @map("viewer_key") @db.VarChar(80)
-  viewedAt  DateTime @default(now()) @map("viewed_at")
-
-  thread ForumThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
-
-  @@unique([threadId, viewerKey])
-  @@index([threadId])
-  @@map("forum_thread_views")
-}
-
-model ForumPost {
-  id            Int      @id @default(autoincrement())
-  threadId      Int      @map("thread_id")
-  authorId      Int      @map("author_id")
-  content       String
-  solution      Boolean  @default(false)
-  createdAt     DateTime @default(now()) @map("created_at")
-  updatedAt     DateTime @default(now()) @updatedAt @map("updated_at")
-  editedByName  String?  @map("edited_by_name") @db.VarChar(100)
-  deleted       Boolean  @default(false)
-  deletedByName String?  @map("deleted_by_name") @db.VarChar(100)
-
-  thread    ForumThread     @relation(fields: [threadId], references: [id], onDelete: Cascade)
-  author    User            @relation(fields: [authorId], references: [id], onDelete: Cascade)
-  reactions ForumReaction[]
-
-  @@index([threadId])
-  @@index([authorId])
-  @@map("forum_posts")
-}
-
-model ForumReaction {
-  id     Int    @id @default(autoincrement())
-  postId Int    @map("post_id")
-  userId Int    @map("user_id")
-  emoji  String @db.VarChar(10)
-
-  post ForumPost @relation(fields: [postId], references: [id], onDelete: Cascade)
-  user User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@unique([postId, userId, emoji])
-  @@index([postId])
-  @@map("forum_reactions")
 }
 
 // One page a visitor saw today. The visitor is a hash of their IP and browser
