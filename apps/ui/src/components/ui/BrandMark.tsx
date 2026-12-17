@@ -1,23 +1,55 @@
-import { WORDMARK_BOX, WORDMARK_LETTERS, WORDMARK_PATH, WORDMARK_RATIO } from './wordmark';
+import { useId } from 'react';
+import {
+  WORDMARK_BOX,
+  WORDMARK_CURSOR,
+  WORDMARK_LETTERS,
+  WORDMARK_NAME,
+  WORDMARK_NAME_X,
+  WORDMARK_PROMPT,
+  WORDMARK_RATIO,
+} from './wordmark';
 
-// The CyberStars logo: the accent star from favicon.svg and the wordmark beside it, in the
-// text's colour. Size is the star's height in px, and the letters stand as tall; the y's tail
-// hangs below them and takes no room, so the logo centres on the letters. The wordmark's
-// <title> names the logo, so a link around it reads "CyberStars".
-export function BrandMark({ size = 24 }: { size?: number }) {
-  const height = size / WORDMARK_LETTERS;
+// The CyberStars logo: the wordmark alone, a terminal's ">CyberStars_": the name fades from the
+// text's colour into the accent, the prompt and the cursor are a softer accent. The star stands
+// alone where a small mark is wanted (the favicon), as freeCodeCamp's flame does. Its size is
+// --mark, the height of the tallest letters (C and S); the y's tail and the cursor hang below
+// them and take no room, so the logo centres on the letters. A className sets --mark per width
+// (`[--mark:14px] sm:[--mark:24px]`), else it is 24px. Its <title> names the logo, so a link
+// around it reads "CyberStars".
+export function BrandMark({ className = '[--mark:24px]' }: { className?: string }) {
+  // Two logos can share a page (the landing's header and footer), each with its own fade
+  const fade = useId();
+  const height = `calc(var(--mark) / ${WORDMARK_LETTERS})`;
   return (
-    <span className="flex items-start gap-2 flex-shrink-0" style={{ marginBottom: size - height }}>
-      <svg width={(size * 57) / 55} height={size} viewBox="3.5 3.5 57 55" aria-hidden>
-        <polygon
-          points="32,4 39,24 60,24 43,37 49,58 32,46 15,58 21,37 4,24 25,24"
-          fill="var(--accent)"
-        />
-      </svg>
-      <svg width={height * WORDMARK_RATIO} height={height} viewBox={WORDMARK_BOX} role="img">
-        <title>CyberStars</title>
-        <path d={WORDMARK_PATH} fill="currentColor" fillRule="evenodd" />
-      </svg>
-    </span>
+    <svg
+      className={`flex-shrink-0 ${className}`}
+      style={{
+        width: `calc(${height} * ${WORDMARK_RATIO})`,
+        height,
+        marginBottom: `calc(var(--mark) - ${height})`,
+      }}
+      viewBox={WORDMARK_BOX}
+      role="img"
+    >
+      <title>CyberStars</title>
+      <defs>
+        <linearGradient
+          id={fade}
+          gradientUnits="userSpaceOnUse"
+          x1={WORDMARK_NAME_X[0]}
+          x2={WORDMARK_NAME_X[1]}
+          y1="0"
+          y2="0"
+        >
+          <stop offset="0" stopColor="currentColor" />
+          <stop offset="1" style={{ stopColor: 'var(--accent)' }} />
+        </linearGradient>
+      </defs>
+      <g fill="var(--accent)" opacity="0.7">
+        <path d={WORDMARK_PROMPT} />
+        <path d={WORDMARK_CURSOR} />
+      </g>
+      <path d={WORDMARK_NAME} fill={`url(#${fade})`} />
+    </svg>
   );
 }

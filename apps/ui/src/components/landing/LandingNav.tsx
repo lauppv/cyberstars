@@ -27,7 +27,7 @@ export function LandingNav({ signIn = true }: { signIn?: boolean }) {
     <header className="sticky top-0 z-30 bg-[var(--chrome)] border-b border-[var(--border)]">
       <nav className="max-w-[1120px] mx-auto h-14 px-4 sm:px-6 flex items-center gap-6">
         <Link to="/" className="flex items-center text-[var(--text)] no-underline">
-          <BrandMark />
+          <BrandMark className="[--mark:14px] sm:[--mark:24px]" />
         </Link>
 
         <div className="ml-auto flex items-center gap-3">

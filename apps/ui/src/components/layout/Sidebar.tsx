@@ -352,7 +352,7 @@ export function Sidebar({
           onClick={onNavigate}
           className="flex items-center no-underline text-[var(--text)]"
         >
-          <BrandMark size={20} />
+          <BrandMark className="[--mark:16px]" />
         </Link>
         <a
           href={SOURCE_URL}
