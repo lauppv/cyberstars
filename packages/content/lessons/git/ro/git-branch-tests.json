@@ -3,14 +3,20 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars rev-parse --short dark-mode",
-      "expected": "188bc68",
-      "label": "dark-mode e pe commit-ul pe care erai"
+      "expected": "bc206ea",
+      "label": "dark-mode pornește de la ultimul commit al Camillei"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars symbolic-ref --short HEAD",
       "expected": "main",
-      "label": "Ești tot pe main"
+      "label": "Ești pe main"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short main",
+      "expected": "7fac2db",
+      "label": "main nu s-a mișcat"
     }
   ],
   "requires": [

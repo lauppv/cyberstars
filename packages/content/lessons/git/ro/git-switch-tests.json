@@ -1,28 +1,27 @@
 {
   "checks": [
     {
-      "kind": "command_output",
-      "cmd": "git -C cyberstars symbolic-ref --short HEAD",
-      "expected": "edit-file2",
-      "label": "Ești pe edit-file2"
-    },
-    {
       "kind": "printed",
       "by": {
         "kind": "command",
-        "name": "cat",
         "pattern": "\\b(cat|head|tail|grep)\\b"
       },
       "expected": "two, with links",
       "match": "contains",
-      "label": "Ai citit linkurile lui Diego"
+      "label": "Ai afișat file2 de pe branch-ul lui Diego"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars symbolic-ref --short HEAD",
+      "expected": "main",
+      "label": "Ești pe main"
     }
   ],
   "requires": [
     {
       "kind": "command",
       "name": "git switch",
-      "pattern": "\\bgit\\s+(switch|checkout)\\b"
+      "pattern": "\\bgit\\s+(switch|checkout)\\b.*\\btry-file2\\b"
     }
   ]
 }

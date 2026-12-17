@@ -1,5 +1,5 @@
 ```message
-Diego: I put links in file2, on my branch edit-file2. Can you have a look before I merge it?
+Diego: I put links in one of the files, on a branch of mine. Can you have a look before I merge it? I forgot what I called the branch... Camille has one that looks like it, careful.
 ```
 
 To work on a branch, or just to look at it, you **switch** to it. Try it in the
@@ -101,8 +101,8 @@ many other things too. `git switch` does only this, so it is harder to get wrong
 
 ## Mission: Diego's Links
 
-Switch to Diego's branch `edit-file2` and look at his links in `file2`.
+Find Diego's branch, switch to it and print the file with his links. Then come back to `main`.
 
 **Expected result**
 
-HEAD is on `edit-file2`, and the `file2` you printed says `two, with links`.
+You printed Diego's links from his branch, and HEAD is back on `main`.

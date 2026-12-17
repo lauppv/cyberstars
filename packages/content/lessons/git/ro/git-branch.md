@@ -1,5 +1,5 @@
 ```message
-Camille: Vreau să încerc un dark mode pentru site, dar o să dureze o săptămână, iar main trebuie să meargă în continuare. Poți face un branch numit dark-mode pentru asta?
+Camille: Vreau să încerc un dark mode pentru site, dar main trebuie să meargă în continuare. Poți să-mi faci un branch, dark-mode? Pornește-l de la ultimul meu commit, te rog: ce a venit după el nu e încă pregătit pentru dark mode.
 ```
 
 Până acum, fiecare commit a mers pe o singură linie, `main`. Dar o echipă adevărată
@@ -89,6 +89,12 @@ history
 }
 ```
 
+Un branch poate porni și mai din urmă. Pune un commit după nume, un id sau un loc ca
+`HEAD~2`, iar eticheta ajunge pe acel commit: `git branch old-look HEAD~2`.
+
+Un branch poate porni și mai din urmă. Pune un commit după nume, un id sau un loc ca
+`HEAD~2`, iar eticheta ajunge pe acel commit: `git branch old-look HEAD~2`.
+
 Numele de branch-uri sunt scurte și spun ce muncă e: `search`, `fix-login`,
 `new-footer`. Pune cratime între cuvinte, niciodată spații.
 
@@ -96,8 +102,8 @@ Numele de branch-uri sunt scurte și spun ce muncă e: `search`, `fix-login`,
 
 ## Misiune: O linie pentru dark mode
 
-Fă un branch numit `dark-mode` pe commit-ul pe care ești acum. Rămâi pe `main`.
+Fă un branch `dark-mode` care pornește de la ultimul commit al Camillei. Rămâi pe `main`.
 
 **Rezultat așteptat**
 
-`git branch` arată `dark-mode` și `main`, cu `*` la `main`.
+`dark-mode` stă pe commit-ul Camillei, iar tu ești tot pe `main`, care nu s-a mișcat.
