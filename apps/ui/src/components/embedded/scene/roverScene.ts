@@ -52,8 +52,8 @@ const ROCK = 0x7c5446;
 const BODY = 0xe7e2da;
 const DARK = 0x2b2b30;
 const ACCENT = 0x14b8a6;
-const LED_OFF = 0x2a0d0d;
-const LED_ON = 0xff4b4b;
+const LED_OFF = 0x0d2a14;
+const LED_ON = 0x4ade80;
 const HIT = 0xef4444;
 const PAINT = 0x1d1410;
 /**
