@@ -8,7 +8,7 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars diff --name-only",
+      "cmd": "git -C cyberstars diff-index --name-only HEAD",
       "expected": "file1",
       "label": "Doar file1 mai e schimbat"
     },

@@ -14,7 +14,7 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars diff --name-only HEAD~2 HEAD",
+      "cmd": "git -C cyberstars diff-tree -r --name-only HEAD~2 HEAD",
       "expected": "file1\nfile4",
       "label": "Together they hold file1 and file4"
     },
@@ -26,7 +26,7 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars status --porcelain | wc -l",
+      "cmd": "(git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard) | wc -l",
       "expected": "0",
       "label": "Everything is committed"
     }

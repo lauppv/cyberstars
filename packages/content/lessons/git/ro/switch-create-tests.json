@@ -2,13 +2,13 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars diff --name-only main add-file4",
+      "cmd": "git -C cyberstars diff-tree -r --name-only main add-file4",
       "expected": "file4",
       "label": "add-file4 are doar file4"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars diff --name-only main add-file5",
+      "cmd": "git -C cyberstars diff-tree -r --name-only main add-file5",
       "expected": "file5",
       "label": "add-file5 are doar file5"
     },

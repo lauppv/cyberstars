@@ -14,7 +14,7 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars show main:file5 | grep -c debug",
+      "cmd": "git -C cyberstars cat-file -p main:file5 | grep -c debug",
       "expected": "0",
       "label": "No debug line came along"
     },

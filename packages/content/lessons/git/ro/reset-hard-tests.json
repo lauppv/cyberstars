@@ -8,7 +8,7 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars status --porcelain | wc -l",
+      "cmd": "(git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard) | wc -l",
       "expected": "0",
       "label": "Nu a rămas nimic în folder"
     }

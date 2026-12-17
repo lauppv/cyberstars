@@ -14,25 +14,25 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars show main:file1 | wc -l",
+      "cmd": "git -C cyberstars cat-file -p main:file1 | wc -l",
       "expected": "1",
       "label": "file1 is one line"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars show main:file1 | grep -cE '^One\\b.*\\bblue\\b'",
+      "cmd": "git -C cyberstars cat-file -p main:file1 | grep -cE '^One\\b.*\\bblue\\b'",
       "expected": "1",
       "label": "file1 has both changes: a capital One, and blue"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars show main:file1 | grep -cE '^(<<<<<<<|=======|>>>>>>>)'",
+      "cmd": "git -C cyberstars cat-file -p main:file1 | grep -cE '^(<<<<<<<|=======|>>>>>>>)'",
       "expected": "0",
       "label": "No conflict markers are left"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars status --porcelain | wc -l",
+      "cmd": "(git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard) | wc -l",
       "expected": "0",
       "label": "Everything is committed"
     }

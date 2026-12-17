@@ -26,7 +26,7 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars stash list | wc -l; git -C cyberstars stash show --name-only",
+      "cmd": "git -C cyberstars stash list | wc -l; git -C cyberstars diff-tree -r --name-only refs/stash^1 refs/stash",
       "expected": "1\nindex.html",
       "label": "A rămas doar celălalt stash"
     }

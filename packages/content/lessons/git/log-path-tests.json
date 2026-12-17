@@ -2,13 +2,13 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars show HEAD:file2",
+      "cmd": "git -C cyberstars cat-file -p HEAD:file2",
       "expected": "two, in blue",
       "label": "file2 is back as it was before the dark"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars show HEAD:file1",
+      "cmd": "git -C cyberstars cat-file -p HEAD:file1",
       "expected": "one, for free, dark",
       "label": "file1 is still dark"
     },
@@ -20,7 +20,7 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars status --porcelain | wc -l",
+      "cmd": "(git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard) | wc -l",
       "expected": "0",
       "label": "Everything is committed"
     }

@@ -8,13 +8,13 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars show main:leaderboard.txt | grep -c margaret",
+      "cmd": "git -C cyberstars cat-file -p main:leaderboard.txt | grep -c margaret",
       "expected": "1",
       "label": "margaret is on the leaderboard"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars diff --name-only 5314f7f main",
+      "cmd": "git -C cyberstars diff-tree -r --name-only 5314f7f main",
       "expected": "leaderboard.txt",
       "label": "No theme test came along"
     },

@@ -2,7 +2,7 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars show HEAD:file3 | grep -c three",
+      "cmd": "git -C cyberstars cat-file -p HEAD:file3 | grep -c three",
       "expected": "1",
       "label": "file3 are din nou cuvântul three"
     },
@@ -31,7 +31,7 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars diff --name-only HEAD -- file1 | wc -l",
+      "cmd": "git -C cyberstars diff-index --name-only HEAD -- file1 | wc -l",
       "expected": "0",
       "label": "Greșelile tale din file1 au dispărut"
     }

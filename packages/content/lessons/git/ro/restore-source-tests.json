@@ -2,13 +2,13 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars show HEAD:file3",
+      "cmd": "git -C cyberstars cat-file -p HEAD:file3",
       "expected": "three, longer",
       "label": "file3 e înapoi cum era înainte de amestecătură"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars diff --name-only HEAD~1 HEAD",
+      "cmd": "git -C cyberstars diff-tree -r --name-only HEAD~1 HEAD",
       "expected": "file3",
       "label": "Commit-ul tău schimbă doar file3"
     },
@@ -20,7 +20,7 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars status --porcelain | wc -l",
+      "cmd": "(git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard) | wc -l",
       "expected": "0",
       "label": "Totul e salvat într-un commit"
     }

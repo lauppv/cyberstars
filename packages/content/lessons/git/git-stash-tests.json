@@ -2,7 +2,7 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars show main:README.md | grep -c 'Learn to code'",
+      "cmd": "git -C cyberstars cat-file -p main:README.md | grep -c 'Learn to code'",
       "expected": "1",
       "label": "main's README says Learn"
     },

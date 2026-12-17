@@ -14,25 +14,25 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars show main:file1 | wc -l",
+      "cmd": "git -C cyberstars cat-file -p main:file1 | wc -l",
       "expected": "1",
       "label": "file1 are un singur rând"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars show main:file1 | grep -cE '^One\\b.*\\bblue\\b'",
+      "cmd": "git -C cyberstars cat-file -p main:file1 | grep -cE '^One\\b.*\\bblue\\b'",
       "expected": "1",
       "label": "file1 are ambele schimbări: One cu literă mare, și blue"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars show main:file1 | grep -cE '^(<<<<<<<|=======|>>>>>>>)'",
+      "cmd": "git -C cyberstars cat-file -p main:file1 | grep -cE '^(<<<<<<<|=======|>>>>>>>)'",
       "expected": "0",
       "label": "Nu a rămas niciun marcaj de conflict"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars status --porcelain | wc -l",
+      "cmd": "(git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard) | wc -l",
       "expected": "0",
       "label": "Totul e salvat într-un commit"
     }

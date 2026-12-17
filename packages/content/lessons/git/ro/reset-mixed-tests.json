@@ -14,14 +14,14 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars show HEAD:file4",
+      "cmd": "git -C cyberstars cat-file -p HEAD:file4",
       "expected": "four, finished",
       "label": "file4 e cel terminat"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars status --porcelain",
-      "expected": " M file1",
+      "cmd": "(git -C cyberstars diff-index --cached --name-only HEAD; git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard)",
+      "expected": "file1",
       "label": "file1 își păstrează schimbarea, nepusă în staging"
     }
   ],

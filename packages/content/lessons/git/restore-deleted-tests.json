@@ -8,13 +8,13 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars show HEAD:file4",
+      "cmd": "git -C cyberstars cat-file -p HEAD:file4",
       "expected": "four, by Oliver",
       "label": "file4 is Oliver's version"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars status --porcelain | wc -l",
+      "cmd": "(git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard) | wc -l",
       "expected": "0",
       "label": "Everything is committed"
     }

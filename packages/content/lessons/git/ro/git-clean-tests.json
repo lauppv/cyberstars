@@ -18,8 +18,8 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars status --porcelain",
-      "expected": " M file2",
+      "cmd": "(git -C cyberstars diff-index --cached --name-only HEAD; git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard)",
+      "expected": "file2",
       "label": "A rămas doar schimbarea ta din file2, fără commit"
     }
   ],

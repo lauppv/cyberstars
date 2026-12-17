@@ -2,19 +2,19 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars show HEAD:file6 | grep -c 'team@cyberstars\\.dev'",
+      "cmd": "git -C cyberstars cat-file -p HEAD:file6 | grep -c 'team@cyberstars\\.dev'",
       "expected": "1",
       "label": "Adresa lui Lukas e acum team@cyberstars.dev"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars show HEAD:file6 | grep -c 'deploy@'",
+      "cmd": "git -C cyberstars cat-file -p HEAD:file6 | grep -c 'deploy@'",
       "expected": "0",
       "label": "Adresa greșită a dispărut"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars diff --name-only 64a4207 HEAD",
+      "cmd": "git -C cyberstars diff-tree -r --name-only 64a4207 HEAD",
       "expected": "file6",
       "label": "Nimic altceva nu s-a schimbat: celelalte adrese sunt cum erau"
     },
@@ -26,7 +26,7 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars status --porcelain | wc -l",
+      "cmd": "(git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard) | wc -l",
       "expected": "0",
       "label": "Totul e salvat într-un commit"
     }
