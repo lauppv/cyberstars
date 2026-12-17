@@ -1,3 +1,4 @@
-git checkout 9a58065
-cat file1
-git checkout main
+git log --oneline -- file3
+git checkout -q e1d8dbf
+cat file3
+git checkout -q main

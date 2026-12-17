@@ -2,21 +2,21 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log -1 --format=%s",
-      "expected": "Revert \"Change the format of file3\"",
-      "label": "Cel mai nou commit îl anulează pe al lui Oliver"
-    },
-    {
-      "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p HEAD:file3 | grep -c three",
+      "cmd": "git -C cyberstars show HEAD:file3 | grep -c three",
       "expected": "1",
       "label": "file3 are din nou cuvântul three"
     },
     {
       "kind": "command_output",
+      "cmd": "git -C cyberstars merge-base --is-ancestor e602148 HEAD && echo kept",
+      "expected": "kept",
+      "label": "Toate commit-urile vechi sunt încă în istoric"
+    },
+    {
+      "kind": "command_output",
       "cmd": "git -C cyberstars log --format=%H -- secrets.txt | wc -l",
       "expected": "0",
-      "label": "secrets.txt n-a ajuns niciodată într-un commit"
+      "label": "secrets.txt n-a intrat în niciun commit"
     },
     {
       "kind": "command_output",
@@ -27,13 +27,13 @@
     {
       "kind": "file_exists",
       "path": "cyberstars/secrets.txt",
-      "label": "secrets.txt e tot în folderul tău"
+      "label": "secrets.txt e tot în folder"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars diff-index --name-only HEAD -- file1 | wc -l",
+      "cmd": "git -C cyberstars diff --name-only HEAD -- file1 | wc -l",
       "expected": "0",
-      "label": "file1 e ca în ultimul commit"
+      "label": "Greșelile tale din file1 au dispărut"
     }
   ]
 }

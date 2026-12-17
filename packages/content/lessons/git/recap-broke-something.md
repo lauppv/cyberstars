@@ -1,5 +1,5 @@
 ```message
-Maya: It's Friday afternoon and file3 lost half its line. Diego's "Make file3 shorter" commit did it, and it's already on the server.
+Maya: It's Friday afternoon and file3 lost half its line. Someone's commit did it, and it's already on the server.
 Maya: Before you fix it: your test edits in file1 must go, and the server's debug.log keeps showing up. Make Git ignore log files for good.
 Lukas: Sorry, that's me: I committed server.log by mistake on Monday. Git should stop tracking it, but I need the file to stay on disk.
 Maya: And your tmp folder of experiments can go too. Not the logs, though: Lukas reads them.
@@ -26,14 +26,8 @@ rewrite it.
 
 ## Mission: The Friday Bug
 
-1. Throw away your changes to `file1`.
-2. Undo Diego's commit, without changing the history the team already has.
-3. Make Git ignore every log file, stop tracking `server.log` while keeping the file,
-   and commit that.
-4. Delete the folder `tmp` and everything in it, keeping the log files on disk.
+Sort out everything Maya and Lukas asked for, each in the right way, without changing the history the team already has.
 
 **Expected result**
 
-`file3` has its whole line again in your newest commits, Git ignores
-`debug.log` and `server.log`, which are both still on disk, `tmp` is gone, and
-`git status` says the working tree is clean.
+`file3` has its whole line again in your newest commits, Git ignores `debug.log` and `server.log`, which are both still on disk, `tmp` is gone, and `git status` says the working tree is clean.

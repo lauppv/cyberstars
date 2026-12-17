@@ -2,15 +2,15 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log -1 --format=%s",
-      "expected": "Revert \"Change the format of file3\"",
-      "label": "The newest commit undoes Oliver's"
+      "cmd": "git -C cyberstars show HEAD:file3 | grep -c three",
+      "expected": "1",
+      "label": "file3 has the word three again"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p HEAD:file3 | grep -c three",
-      "expected": "1",
-      "label": "file3 has the word three again"
+      "cmd": "git -C cyberstars merge-base --is-ancestor e602148 HEAD && echo kept",
+      "expected": "kept",
+      "label": "Every old commit is still in the history"
     },
     {
       "kind": "command_output",
@@ -31,9 +31,9 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars diff-index --name-only HEAD -- file1 | wc -l",
+      "cmd": "git -C cyberstars diff --name-only HEAD -- file1 | wc -l",
       "expected": "0",
-      "label": "file1 is as in the last commit"
+      "label": "Your typos in file1 are gone"
     }
   ]
 }

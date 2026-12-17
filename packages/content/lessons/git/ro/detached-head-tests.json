@@ -4,12 +4,11 @@
       "kind": "printed",
       "by": {
         "kind": "command",
-        "name": "cat",
         "pattern": "\\b(cat|head|tail)\\b"
       },
-      "expected": "one",
+      "expected": "three",
       "match": "contains",
-      "label": "Ai citit primul rând din file1"
+      "label": "Ai afișat file3 așa cum l-a scris prima dată Oliver"
     },
     {
       "kind": "command_output",

@@ -4,12 +4,11 @@
       "kind": "printed",
       "by": {
         "kind": "command",
-        "name": "cat",
         "pattern": "\\b(cat|head|tail)\\b"
       },
-      "expected": "one",
+      "expected": "three",
       "match": "contains",
-      "label": "You read the first line of file1"
+      "label": "You printed file3 as Oliver first wrote it"
     },
     {
       "kind": "command_output",

@@ -1,6 +1,6 @@
 ```message
-Oliver: Dimineață proastă. Commit-ul meu "Change the format of file3" a scos cuvântul three din file3 și e deja împărțit cu echipa, așa că te rog anulează-l pe calea sigură.
-Maya: Și uită-te în folderul tău înainte: ai pus din greșeală în staging un secrets.txt, iar file1 are două greșeli de scriere.
+Oliver: Dimineață proastă. Unul dintre commit-urile mele a tăiat un cuvânt din file3, și e deja împărțit cu toată lumea, deci te rog anulează-l pe calea sigură.
+Maya: Și uită-te în folderul tău înainte: ai ceva în staging care nu trebuie să ajungă niciodată în commit, și ai lăsat greșeli de scriere pe undeva.
 ```
 
 Trei greșeli, și fiecare are nevoie de altă unealtă. Ca s-o alegi pe cea potrivită,
@@ -24,12 +24,8 @@ Păstrează fișierul, dar în afara lui Git.
 
 ## Misiune: Trei greșeli
 
-1. Scoate `secrets.txt` din următorul commit și păstrează fișierul.
-2. Anulează greșelile de scriere din `file1`.
-3. Anulează commit-ul lui Oliver, `Change the format of file3`, care e deja la echipă.
+Găsește și repară toate cele trei probleme, fiecare în felul potrivit locului unde e: commit-ul împărțit al lui Oliver, fișierul pus din greșeală în staging (rămâne pe disc) și greșelile tale de scriere.
 
 **Rezultat așteptat**
 
-Un commit nou care îl anulează pe al lui Oliver, așa că `file3` are din nou cuvântul three;
-`secrets.txt` e tot în folderul tău, dar n-a intrat niciodată într-un commit;
-`file1` e ca în ultimul commit.
+`file3` își are cuvântul înapoi într-un commit nou și toate commit-urile vechi sunt încă în istoric; fișierul pus din greșeală e tot în folder, dar n-a ajuns în niciun commit; greșelile tale de scriere au dispărut.
