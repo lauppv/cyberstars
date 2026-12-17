@@ -144,7 +144,8 @@ describe('RoverPanel', () => {
       'translate(0 -1.2) rotate(0)',
     );
 
-    send(frame({ seconds: 1.4, pace: 0.5 }));
+    // A second of frames below real time
+    for (let i = 0; i < 60; i++) send(frame({ seconds: 1.4, pace: 0.5 }));
     expect(screen.getByText(/Slow motion/)).toBeInTheDocument();
 
     send(
@@ -167,10 +168,12 @@ describe('RoverPanel', () => {
       }),
     );
     expect(screen.getByRole('status')).toHaveTextContent('It hit a rock');
-    expect(screen.queryByText(/Slow motion/)).not.toBeInTheDocument();
+    // One frame that keeps up doesn't hide it: it waits, so it doesn't blink
+    expect(screen.getByText(/Slow motion/)).toBeInTheDocument();
 
     act(() => runner.stop());
     expect(screen.getByText('Stopped at 2.0 s')).toBeInTheDocument();
+    expect(screen.queryByText(/Slow motion/)).not.toBeInTheDocument();
   });
 
   it('shows the hills and the line on the map, and a rover that tipped over', async () => {

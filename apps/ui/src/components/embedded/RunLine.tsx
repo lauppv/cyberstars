@@ -9,9 +9,6 @@ import { useLive } from './useLiveRun';
 // chip's sleep go, or why it ended. The lesson's panel and an example's cell
 // both show it.
 
-/** Below this share of real time a frame shows as slow motion */
-const SLOW = 0.9;
-
 /** What the run line says of each way the chip sleeps */
 const ASLEEP = {
   idle: 'embeddedRun.asleepIdle',
@@ -25,7 +22,7 @@ export function RunLine({ runner, scenario }: { runner: LiveRunner; scenario: Sc
   const status = useLive(runner, (s) => s.status);
   // A tenth at a time, so the line redraws ten times a second, not every frame
   const time = useLive(runner, (s) => seconds(s.frame?.seconds ?? 0));
-  const slow = useLive(runner, (s) => s.status === 'running' && (s.frame?.pace ?? 1) < SLOW);
+  const slow = useLive(runner, (s) => s.status === 'running' && s.slow);
   const asleep = useLive(runner, (s) =>
     s.status === 'running' ? (s.frame?.asleep ?? null) : null,
   );

@@ -30,6 +30,13 @@ export const SERIAL_KEEP = 16 * 1024;
 /** Points of the rover's path the map keeps, the newest */
 export const PATH_KEEP = 3000;
 /** A new point of the path once the rover moved this far, in metres */
+/** Below this share of real time the run counts as slow motion */
+const SLOW = 0.9;
+/** The frames whose pace is averaged, about a second of them (one every 16 ms): one frame's alone jumps around */
+const PACE_FRAMES = 60;
+/** The frames slow motion stays shown after the run keeps up again, about 2 s, so it doesn't blink */
+const SLOW_HOLD = 120;
+
 const PATH_STEP = 0.02;
 
 /**
@@ -52,6 +59,8 @@ export interface LiveState {
   status: RunStatus;
   /** The run's last frame; null before one comes, so the board shows every pin low */
   frame: Frame | null;
+  /** The run hasn't kept up with real time lately: the pace averaged over a second, held a while */
+  slow: boolean;
   serial: string;
   /** The monitor dropped the oldest of what was printed */
   serialCut: boolean;
@@ -65,6 +74,7 @@ export interface LiveState {
 const EMPTY: LiveState = {
   status: 'idle',
   frame: null,
+  slow: false,
   serial: '',
   serialCut: false,
   path: [],
@@ -86,6 +96,10 @@ export class LiveRunner {
   private last: { code: string; scenario: Scenario } | null = null;
   /** The newest edges of the scope's pins, kept here rather than in the state, since every frame adds to them */
   private traces = new Map<number, ScopeTrace>();
+  /** The last PACE_FRAMES frames' pace, for `slow` */
+  private paces: number[] = [];
+  /** Frames since the averaged pace was last below SLOW */
+  private sinceSlow = 0;
 
   constructor(
     private readonly deps: {
@@ -118,6 +132,7 @@ export class LiveRunner {
     const generation = ++this.generation;
     this.endWorker();
     this.traces = new Map((scenario.scope?.pins ?? []).map((pin) => [pin, new ScopeTrace()]));
+    this.paces = [];
     this.set({ ...EMPTY, status: 'building' });
     let result: BuildResult;
     try {
@@ -232,12 +247,30 @@ export class LiveRunner {
     if (frame.done) this.endWorker();
     this.set({
       frame,
+      slow: this.slowAfter(frame),
       serial,
       serialCut,
       path,
       ...(frame.scope && { scopeCycle: frame.scope.cycle }),
       ...(frame.done && { status: 'done' as const }),
     });
+  }
+
+  /**
+   * Whether slow motion shows after `frame`: once a second of frames is in, it
+   * comes when their averaged pace drops, and goes SLOW_HOLD frames after it recovers
+   */
+  private slowAfter(frame: Frame): boolean {
+    this.paces.push(frame.pace);
+    if (this.paces.length > PACE_FRAMES) this.paces.shift();
+    if (this.paces.length < PACE_FRAMES) return false;
+    const average = this.paces.reduce((sum, pace) => sum + pace, 0) / PACE_FRAMES;
+    if (average < SLOW) {
+      this.sinceSlow = 0;
+      return true;
+    }
+    this.sinceSlow++;
+    return this.state.slow && this.sinceSlow < SLOW_HOLD;
   }
 
   private endWorker(): void {
