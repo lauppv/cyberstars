@@ -70,6 +70,39 @@ describe('slotQueue', () => {
   });
 });
 
+describe('tally', () => {
+  it('gives the most slots held at once since the last call, then starts from those held now', async () => {
+    const first = await acquire({}, 3);
+    const second = await acquire({}, 3);
+    const third = await acquire({}, 3);
+    third();
+    second();
+    expect(queue.tally().peak).toBe(3);
+    // Only the one still held counts toward the next peak
+    expect(queue.tally().peak).toBe(1);
+    first();
+    expect(queue.tally().peak).toBe(1);
+    expect(queue.tally().peak).toBe(0);
+  });
+
+  it('counts the work turned away as busy, but not work that left the line itself', async () => {
+    vi.useFakeTimers();
+    const held = await acquire();
+    const leaving = new AbortController();
+    const gone = acquire({ signal: leaving.signal });
+    leaving.abort(new Error('left'));
+    await expect(gone).rejects.toThrow('left');
+    const first = acquire();
+    const second = acquire();
+    vi.advanceTimersByTime(1000);
+    await expect(first).rejects.toThrow('busy');
+    await expect(second).rejects.toThrow('busy');
+    expect(queue.tally().turnedAway).toBe(2);
+    expect(queue.tally().turnedAway).toBe(0);
+    held();
+  });
+});
+
 describe('stopping work to make room', () => {
   // A held slot whose work can be stopped; stop() frees it like the work would
   async function stoppable(max: number, stopsAt = 0) {
