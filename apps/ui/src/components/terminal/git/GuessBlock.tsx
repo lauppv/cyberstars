@@ -53,11 +53,15 @@ export function GuessBlock({ guess }: { guess: Guess }) {
               : isPicked
                 ? 'border-[var(--accent)]'
                 : 'border-[var(--border)]';
+          // relative: the hidden radio is placed inside its own picture.
+          // Without it, it sat on the dev mode's fixed shell, far below, and
+          // focusing it on a click scrolled that overflow-hidden shell away,
+          // leaving a black screen.
           return (
             <label
               key={i}
               data-choice={i}
-              className={`flex flex-col gap-2 px-2.5 py-2 rounded-[var(--radius)] border-2 ${border} bg-[var(--panel-bg)] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[var(--accent)] ${revealed ? '' : 'cursor-pointer hover:border-[var(--accent)]'}`}
+              className={`relative flex flex-col gap-2 px-2.5 py-2 rounded-[var(--radius)] border-2 ${border} bg-[var(--panel-bg)] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[var(--accent)] ${revealed ? '' : 'cursor-pointer hover:border-[var(--accent)]'}`}
             >
               <span className="flex items-center gap-2 text-[13px] font-semibold text-[var(--text2)]">
                 <input
