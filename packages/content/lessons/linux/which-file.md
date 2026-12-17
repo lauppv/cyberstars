@@ -3,29 +3,42 @@ in theory, be any program. Two commands tell you the truth.
 
 **file** looks inside a file, not at its name, and says what it holds:
 
+Try it in the practice folder below:
+
+```playground
+truth
+```
+
 ```bash
 file report.pdf holiday.jpg notes
 ```
 
 ```text
 report.pdf:  PDF document, version 1.7
-holiday.jpg: JPEG image data, JFIF standard 1.01
+holiday.jpg: JPEG image data, JFIF standard 1.01, aspect ratio, density 1x1, segment length 16
 notes:       ASCII text
 ```
+
+Each name, then what is really in it. `notes` has no ending at all, and `file` still
+knows it is text.
 
 **which** says where a command really lives: which program runs when you type its
 name.
 
+```playground
+where
+```
+
 ```bash
-which python3
+which ls
 ```
 
 ```text
-/usr/bin/python3
+/usr/bin/ls
 ```
 
 Most programs live in `/usr/bin`. When `which` prints nothing, there is no such
-program here. `type ls` says more: whether a name is a program, a word bash knows
+program here: try `which python3`, since this machine has no Python. `type ls` says more: whether a name is a program, a word bash knows
 itself, or a shortcut someone set up.
 
 ---
