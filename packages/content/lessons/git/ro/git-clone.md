@@ -1,5 +1,5 @@
 ```message
-Lukas: Bun venit în setup-ul adevărat! Până acum ai avut propria ta copie a proiectului. De azi o împărțim toți prin serverul nostru. Mai întâi, ia-ți copia de pe server: e la ~/server/cyberstars.git.
+Lukas: Bine ai venit la treaba adevărată! Până acum ai avut propria copie a proiectului. De azi îl împărțim toți prin serverul nostru, în ~/server. Atenție, acolo e încă și site-ul de anul trecut: nu-l mai folosește nimeni.
 ```
 
 Până acum, repository-ul a stat doar pe calculatorul tău. O echipă adevărată ține o
@@ -54,10 +54,8 @@ Folderul pe care Git îl face pentru copia ta pierde `.git` din nume.
 
 ## Misiune: Copia ta
 
-Clonează repository-ul echipei din `~/server/cyberstars.git` într-un folder numit
-`cyberstars`, în folderul tău home.
+Fă-ți propria copie a repository-ului pe care echipa îl folosește azi, în folderul tău home.
 
 **Rezultat așteptat**
 
-`cyberstars` are fișierele echipei, iar `git log` acolo arată cele șase commit-uri ale
-lor.
+Un folder `cyberstars` are fișierele echipei, iar `git log` acolo arată cele șase commit-uri ale lor.

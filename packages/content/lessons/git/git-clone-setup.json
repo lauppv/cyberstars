@@ -29,6 +29,12 @@
     "GIT_AUTHOR_NAME='Diego Herrera' GIT_AUTHOR_EMAIL=diego@example.com GIT_AUTHOR_DATE=2026-03-06T12:10:00+0000 GIT_COMMITTER_NAME='Diego Herrera' GIT_COMMITTER_EMAIL=diego@example.com GIT_COMMITTER_DATE=2026-03-06T12:10:00+0000 git -C '/home/student/.team' commit -q -m 'Add a footer'",
     "git init -q --bare '/home/student/server/cyberstars.git'",
     "git -C '/home/student/.team' push -q '/home/student/server/cyberstars.git' main",
+    "git init -q '/home/student/.old'",
+    "printf %s '<h1>CyberStars 2025</h1>\n' > '/home/student/.old/index.html'",
+    "git -C '/home/student/.old' add -A",
+    "GIT_AUTHOR_NAME='Maya Thompson' GIT_AUTHOR_EMAIL=maya@example.com GIT_AUTHOR_DATE=2025-03-03T11:15:00+0000 GIT_COMMITTER_NAME='Maya Thompson' GIT_COMMITTER_EMAIL=maya@example.com GIT_COMMITTER_DATE=2025-03-03T11:15:00+0000 git -C '/home/student/.old' commit -q -m 'Start the old site'",
+    "git clone -q --bare '/home/student/.old' '/home/student/server/cyberstars-2025.git'",
+    "rm -rf '/home/student/.old'",
     "rm -rf '/home/student/.team'"
   ]
 }

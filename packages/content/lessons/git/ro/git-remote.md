@@ -1,5 +1,5 @@
 ```message
-Lukas: Am mutat serverul aseară și copia ta a uitat unde e. Poți s-o conectezi din nou? Numește-l origin, cum face toată lumea. E la ~/server/cyberstars.git.
+Lukas: Am mutat serverul azi-noapte, acum e în ~/server. Copia ta îl caută încă în locul vechi, deci fetch și push nu vor merge. Poți să repari asta? Păstrează numele origin, ca toată lumea.
 ```
 
 Să scrii de fiecare dată adresa întreagă a unui server ar fi obositor. Așa că
@@ -44,11 +44,10 @@ obicei, dar unul atât de puternic încât fiecare ghid și fiecare coleg se aș
 
 ---
 
-## Misiune: Din nou conectat
+## Misiune: Din nou în legătură
 
-Conectează repository-ul tău `cyberstars` la serverul echipei, la
-`~/server/cyberstars.git`, sub numele `origin`.
+Fă ca repository-ul tău `cyberstars` să vorbească din nou cu serverul echipei, sub numele `origin`.
 
 **Rezultat așteptat**
 
-`git remote -v` arată `origin` cu adresa serverului, pentru fetch și pentru push.
+`git remote -v` arată `origin` cu adresa nouă a serverului, și e singurul remote.

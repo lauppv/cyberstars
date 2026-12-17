@@ -1,5 +1,5 @@
 ```message
-Lukas: I moved the server last night, and your copy forgot where it is. Can you connect it again? Call it origin, like everyone else does. It's at ~/server/cyberstars.git.
+Lukas: I moved the server last night, it's in ~/server now. Your copy still looks for it in the old place, so fetch and push will fail. Can you fix that? Keep the name origin, like everyone else.
 ```
 
 Typing a server's full address every time would be tiring. So your repository gives
@@ -44,9 +44,8 @@ changes its address.
 
 ## Mission: Back in Touch
 
-Connect your `cyberstars` repository to the team's server at
-`~/server/cyberstars.git`, under the name `origin`.
+Make your `cyberstars` repository talk to the team's server again, under the name `origin`.
 
 **Expected result**
 
-`git remote -v` lists `origin` with the server's address, for fetch and push.
+`git remote -v` lists `origin` with the server's new address, and it is the only remote.

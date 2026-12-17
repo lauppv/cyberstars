@@ -4,14 +4,20 @@
       "kind": "command_output",
       "cmd": "git -C cyberstars remote get-url origin",
       "expected": "/home/student/server/cyberstars.git",
-      "label": "origin e serverul echipei"
+      "label": "origin are adresa nouă a serverului"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars remote | wc -l",
+      "expected": "1",
+      "label": "E un singur remote"
     }
   ],
   "requires": [
     {
       "kind": "command",
-      "name": "git remote add",
-      "pattern": "\\bgit\\s+remote\\s+add\\b"
+      "name": "git remote",
+      "pattern": "\\bgit\\s+remote\\s+(add|set-url)\\b"
     }
   ]
 }
