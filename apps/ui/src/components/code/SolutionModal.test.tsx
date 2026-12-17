@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, act } from '@testing-library/react';
+import { EditorView } from '@codemirror/view';
 
 const execute = vi.fn();
 
@@ -70,6 +71,19 @@ describe('SolutionModal', () => {
     await copy(screen.getByRole('button', { name: 'Copy code' }));
     expect(writeText).toHaveBeenCalledWith('print(1)');
     expect(screen.getByRole('button', { name: 'Copied' })).toBeInTheDocument();
+  });
+
+  it('copies the cell as the student changed it, even after the modal renders again', async () => {
+    const { rerender } = render(
+      <SolutionModal solution={'```py\nprint(1)\n```\n'} language="python" onClose={() => {}} />,
+    );
+    const view = EditorView.findFromDOM(document.querySelector('.cm-editor') as HTMLElement)!;
+    act(() => view.dispatch({ changes: { from: 6, to: 7, insert: '2' } }));
+    rerender(
+      <SolutionModal solution={'```py\nprint(1)\n```\n'} language="python" onClose={() => {}} />,
+    );
+    await copy(screen.getByRole('button', { name: 'Copy code' }));
+    expect(writeText).toHaveBeenCalledWith('print(2)');
   });
 
   it('colours a Linux solution read-only, each block with its file name and its own copy button', async () => {

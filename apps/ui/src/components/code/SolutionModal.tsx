@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { RunLesson } from '@cyberstars/shared/lesson';
 import { extensionOf, parseWebFiles } from '@cyberstars/shared/webFiles';
@@ -11,8 +11,12 @@ import { CopyButton } from './CopyButton';
 import { RunLessonContext } from './runLesson';
 
 // A block of the solution with a copy button: code in a language the lessons
-// run is a cell with Run, any other is coloured and read-only
+// run is a cell with Run, any other is coloured and read-only. The button
+// copies the cell as the student has changed it, not the solution it started as.
 function SolutionCode({ code, lang, name }: { code: string; lang: string; name: string }) {
+  // The cell's code, and the solution it started from: a new solution gives a
+  // new cell, so an edit of the old one no longer counts
+  const edited = useRef({ from: code, text: code });
   return (
     <section>
       {name && (
@@ -20,14 +24,19 @@ function SolutionCode({ code, lang, name }: { code: string; lang: string; name: 
       )}
       <div className="code-copy-host [&>*]:my-0">
         {EDITABLE_LANGS.includes(lang) ? (
-          <CodeCell key={code} initialCode={code} language={lang} />
+          <CodeCell
+            key={code}
+            initialCode={code}
+            language={lang}
+            onChange={(next) => (edited.current = { from: code, text: next })}
+          />
         ) : (
           // As tall as the copy button needs, so a one-line block holds it
           <div className="border border-[var(--border)] rounded-[var(--radius-sm)] overflow-hidden bg-[rgba(13,17,23,0.3)]">
             <CodeEditor value={code} language={lang} fontSize="13px" minHeight="38px" readOnly />
           </div>
         )}
-        <CopyButton text={() => code} />
+        <CopyButton text={() => (edited.current.from === code ? edited.current.text : code)} />
       </div>
     </section>
   );
