@@ -1,15 +1,41 @@
 {
   "checks": [
     {
-      "kind": "printed",
-      "by": {
-        "kind": "command",
-        "name": "git log",
-        "pattern": "\\bgit\\s+log\\b"
-      },
-      "expected": "94183a9 Fix the order in file3\n9c2bb12 Change file3 again\ne1d8dbf Add file3",
-      "match": "exact",
-      "label": "git log a afișat commit-urile lui Oliver, și doar pe ale lui"
+      "kind": "command_output",
+      "cmd": "git -C cyberstars show HEAD:file6 | grep -c 'team@cyberstars\\.dev'",
+      "expected": "1",
+      "label": "Adresa lui Lukas e acum team@cyberstars.dev"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars show HEAD:file6 | grep -c 'deploy@'",
+      "expected": "0",
+      "label": "Adresa greșită a dispărut"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff --name-only 64a4207 HEAD",
+      "expected": "file6",
+      "label": "Nimic altceva nu s-a schimbat: celelalte adrese sunt cum erau"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%an",
+      "expected": "You",
+      "label": "Reparația e commit-ul tău"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars status --porcelain | wc -l",
+      "expected": "0",
+      "label": "Totul e salvat într-un commit"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git log --author",
+      "pattern": "\\bgit\\s+log\\b.*--author\\b"
     }
   ]
 }
