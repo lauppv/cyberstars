@@ -5,6 +5,7 @@ import { attachRunWebSocket } from './services/ws-run.js';
 import { scheduleRollUp } from './services/visits.service.js';
 import { scheduleRecapBell } from './services/laniakea-recaps.service.js';
 import { scheduleSessionSweep } from './services/auth.js';
+import { scheduleServerHealth } from './services/server-health.service.js';
 import { removeStraySandboxes } from '@cyberstars-framework/sandbox/docker';
 import { sandbox, SANDBOX_LABEL } from './services/sandbox.js';
 
@@ -25,6 +26,7 @@ const wss = attachRunWebSocket(server);
 scheduleRollUp();
 scheduleRecapBell();
 scheduleSessionSweep();
+scheduleServerHealth();
 
 function shutdown() {
   console.log('Shutting down, cleaning up containers...');
