@@ -9,11 +9,8 @@ import { servePages } from './middleware/pages.js';
 import { securityHeaders } from './middleware/securityHeaders.js';
 import { serveStatic } from './middleware/static.js';
 import { auth } from './services/auth.js';
-import { requireFeatureAccess } from './middleware/features.js';
-import { optionalAuth } from './middleware/auth.js';
 import progressRoutes from './routes/progress.routes.js';
 import lessonsRoutes from './routes/lessons.routes.js';
-import forumRoutes from './routes/forum.routes.js';
 import terminalRoutes from './routes/terminal.routes.js';
 import supportRoutes from './routes/support.routes.js';
 import profileRoutes from './routes/profile.routes.js';
@@ -44,7 +41,7 @@ export const app = express();
 // In production the app sits behind a single nginx reverse proxy
 // (443 -> localhost:8080), so every request's socket address is 127.0.0.1.
 // Trust exactly one proxy hop so `req.ip` (and thus the IP-keyed rate limiters
-// for auth/password/forum) resolves to the real client from X-Forwarded-For
+// for auth/password) resolves to the real client from X-Forwarded-For
 // instead of collapsing all users into one shared bucket. Off in dev/test,
 // where there is no proxy and the header must not be trusted.
 /* v8 ignore next -- isProduction is fixed at module load; only the dev/test branch runs under tests. */
@@ -77,10 +74,6 @@ app.use((req, res, next) => {
 app.use('/auth', auth.router);
 app.use('/api/progress', progressRoutes);
 app.use('/api/lessons', lessonsRoutes);
-// Answers 404 while the forum is switched off (OFF_FEATURES), before any of
-// its routes asks for an account, so a guest gets the same answer. optionalAuth
-// first, so the gate knows an admin if the forum is ever put in preview.
-app.use('/api/forum', optionalAuth, requireFeatureAccess('forum'), forumRoutes);
 app.use('/api/terminal', terminalRoutes);
 app.use('/api/support', supportRoutes);
 app.use('/api/profile', profileRoutes);
@@ -113,7 +106,7 @@ app.get('/api/time', (_req, res) => {
 // Serve uploaded files
 app.use('/uploads', express.static(UPLOADS_DIR));
 
-// Pages: only extensionless paths (lessons, courses, profile, forum, etc.), each
+// Pages: only extensionless paths (lessons, courses, profile, etc.), each
 // its pre-rendered page, the app, or a 404. Paths with a file extension (e.g.
 // /lessons/*.md, /assets/*.js) go to the static files below and 404 when
 // missing (not return index.html) so the client can detect missing

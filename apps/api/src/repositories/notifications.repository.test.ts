@@ -123,7 +123,7 @@ describe('countUnread', () => {
 
 describe('listUnreadSections', () => {
   it("lists the sidebar's unread rows newest first, with only what they show", async () => {
-    const rows = [{ type: 'FORUM_REPLY', entityId: 5, data: { title: 'T' } }];
+    const rows = [{ type: 'SUPPORT_REPLY', entityId: 5, data: { title: 'T' } }];
     mockPrisma.notification.findMany.mockResolvedValue(rows);
     expect(await repo.listUnreadSections(10)).toEqual(rows);
     expect(mockPrisma.notification.findMany).toHaveBeenCalledWith({
@@ -132,8 +132,6 @@ describe('listUnreadSections', () => {
         readAt: null,
         type: {
           in: [
-            'FORUM_REPLY',
-            'FORUM_SOLUTION',
             'SUPPORT_TICKET_NEW',
             'SUPPORT_REPLY',
             'SUPPORT_STATUS',
@@ -152,11 +150,11 @@ describe('listUnreadSections', () => {
 describe('findUnreadFor', () => {
   it('finds an unread row for the same type + entity', async () => {
     mockPrisma.notification.findFirst.mockResolvedValue({ id: 7 });
-    const row = await repo.findUnreadFor(10, 'FORUM_REPLY', 5);
+    const row = await repo.findUnreadFor(10, 'LANIAKEA_RECAP', 0);
     expect(row).toEqual({ id: 7 });
     expect(mockPrisma.notification.findFirst).toHaveBeenCalledWith(
       expect.objectContaining({
-        where: { userId: 10, type: 'FORUM_REPLY', entityId: 5, readAt: null },
+        where: { userId: 10, type: 'LANIAKEA_RECAP', entityId: 0, readAt: null },
       }),
     );
   });
@@ -168,7 +166,7 @@ describe('create', () => {
     await repo.create({
       userId: 10,
       actorId: 2,
-      type: 'FORUM_REPLY',
+      type: 'SUPPORT_REPLY',
       entityId: 5,
       data: { title: 'T' },
     });
@@ -187,39 +185,13 @@ describe('create', () => {
   });
 });
 
-describe('clearExcerpt', () => {
-  it('drops the excerpt and postId keys from every row snapshotted from the post', async () => {
-    mockPrisma.notification.findMany.mockResolvedValue([
-      { id: 4, data: { title: 'T', excerpt: 'gone', postId: 42, count: 2 } },
-    ]);
-    mockPrisma.notification.updateMany.mockResolvedValue({ count: 1 });
-
-    await repo.clearExcerpt('FORUM_REPLY', 5, 42);
-
-    expect(mockPrisma.notification.findMany).toHaveBeenCalledWith({
-      where: { type: 'FORUM_REPLY', entityId: 5, data: { path: ['postId'], equals: 42 } },
-      select: { id: true, data: true },
-    });
-    expect(mockPrisma.notification.updateMany).toHaveBeenCalledWith({
-      where: { id: 4 },
-      data: { data: { title: 'T', count: 2 } },
-    });
-  });
-
-  it('is a no-op when no row matches', async () => {
-    mockPrisma.notification.findMany.mockResolvedValue([]);
-    await repo.clearExcerpt('FORUM_REPLY', 5, 42);
-    expect(mockPrisma.notification.updateMany).not.toHaveBeenCalled();
-  });
-});
-
 describe('collapse', () => {
   it('replaces the stale row with a fresh one (new id) in a transaction', async () => {
     const existing = {
       id: 9,
       userId: 10,
       actorId: 2,
-      type: 'FORUM_REPLY',
+      type: 'SUPPORT_REPLY',
       entityId: 5,
       data: { title: 'T', count: 1 },
       readAt: null,
@@ -239,7 +211,7 @@ describe('collapse', () => {
     expect(arg.data).toEqual({
       userId: 10,
       actorId: 3,
-      type: 'FORUM_REPLY',
+      type: 'SUPPORT_REPLY',
       entityId: 5,
       data: { title: 'T', count: 2 },
     });
@@ -265,13 +237,13 @@ describe('markReadUpTo', () => {
 });
 
 describe('markSectionRead', () => {
-  it("marks one thread's unread rows of the section's types", async () => {
+  it("marks one ticket's unread rows of the section's types", async () => {
     mockPrisma.notification.updateMany.mockResolvedValue({ count: 2 });
-    expect(await repo.markSectionRead(10, ['FORUM_REPLY', 'FORUM_SOLUTION'], 7)).toBe(2);
+    expect(await repo.markSectionRead(10, ['SUPPORT_REPLY', 'SUPPORT_STATUS'], 7)).toBe(2);
     expect(mockPrisma.notification.updateMany).toHaveBeenCalledWith({
       where: {
         userId: 10,
-        type: { in: ['FORUM_REPLY', 'FORUM_SOLUTION'] },
+        type: { in: ['SUPPORT_REPLY', 'SUPPORT_STATUS'] },
         readAt: null,
         entityId: 7,
       },

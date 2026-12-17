@@ -3,7 +3,7 @@ import * as visitsService from '../services/visits.service.js';
 import * as userRepo from '../repositories/user.repository.js';
 import { VISIT_RANGES } from '@cyberstars/shared/visits';
 
-// Only students' visits and guests' count: a moderator's, an admin's or a test
+// Only students' visits and guests' count: an admin's, the founder's or a test
 // account's (the admin page, testing a lesson) would only blur what strangers do.
 async function notCounted(req: Request): Promise<boolean> {
   return req.user !== undefined && !(await userRepo.isPerson(req.user.id));

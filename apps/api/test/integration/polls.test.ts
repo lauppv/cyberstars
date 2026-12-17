@@ -200,15 +200,15 @@ describe('Voting in a poll', () => {
   });
 
   it("lets an account that isn't a student open it and vote once, counting neither", async () => {
-    const { agent: mod, email } = await createAuthenticatedAgent();
+    const { agent: staff, email } = await createAuthenticatedAgent();
     await prisma.user.update({
       where: { id: await userIdFor(email) },
-      data: { role: 'MODERATOR' },
+      data: { role: 'ADMIN' },
     });
     const { agent: bot } = await createAuthenticatedAgent({ email: 'z@fake.com' });
     const { agent: ana } = await createAuthenticatedAgent();
     const { admin: a, poll } = await sendPoll(['Rust', 'Go']);
-    for (const who of [mod, bot]) {
+    for (const who of [staff, bot]) {
       await who.get(`/api/polls/${poll.id}`).expect(200);
       await who
         .post(`/api/polls/${poll.id}/vote`)

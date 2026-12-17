@@ -6,8 +6,8 @@
 //   ```
 //
 // The starter (<slug>-code.md), the reference (<slug>-solution.md), the
-// student's saved code, the tutor's view of the work and a forum post all use
-// it, so a site is saved, reset and shared like any lesson's code. An image,
+// student's saved code and the tutor's view of the work all use it, so a site
+// is saved and reset like any lesson's code. An image,
 // a video or a sound is a block with the `image`, `video` or `audio` language
 // and nothing in it: it names a file of the course's `assets/` folder,
 // read-only in the lesson.

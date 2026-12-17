@@ -53,7 +53,7 @@ describe('servePages', () => {
     }
   });
 
-  it("answers 404 for the forum's pages while it is switched off", async () => {
+  it("answers 404 for the forum's old pages", async () => {
     for (const address of ['/forum', '/forum/c/help-python', '/forum/t/42', '/ro/forum']) {
       const res = await request(app).get(address);
       expect(res.status, address).toBe(404);

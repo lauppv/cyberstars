@@ -2,7 +2,7 @@ import type { CodeLanguage } from './constants.js';
 import type { Interest } from './interests.js';
 import type { PlacementLevel } from './placement.js';
 
-export type UserRole = 'USER' | 'MODERATOR' | 'ADMIN' | 'FOUNDER';
+export type UserRole = 'USER' | 'ADMIN' | 'FOUNDER';
 
 // Admin-level privilege. FOUNDER is a superset of ADMIN, so every admin-gated
 // check must accept both. Use this instead of `role === 'ADMIN'` everywhere a
@@ -11,20 +11,10 @@ export function isAdmin(role: UserRole | undefined | null): boolean {
   return role === 'ADMIN' || role === 'FOUNDER';
 }
 
-// The team: moderators, admins and the founder. A student can't block them, so
-// a word from the team about the rules always gets through.
+// The team: the admins and the founder. A student can't block them, so a word
+// from the team about the rules always gets through.
 export function isStaff(role: UserRole | undefined | null): boolean {
-  return role === 'MODERATOR' || isAdmin(role);
-}
-
-// The roles an actor may give another account, empty when they can't change
-// it: the founder gives any role but founder, a plain admin only User or
-// Moderator and never to an admin, and nobody touches the founder. The server
-// checks the same (admin.controller.ts updateUserRole).
-export function assignableRoles(actor: UserRole | undefined | null, target: UserRole): UserRole[] {
-  if (!isAdmin(actor) || target === 'FOUNDER') return [];
-  if (actor === 'FOUNDER') return ['USER', 'MODERATOR', 'ADMIN'];
-  return target === 'ADMIN' ? [] : ['USER', 'MODERATOR'];
+  return isAdmin(role);
 }
 
 export interface AuthenticatedUser {

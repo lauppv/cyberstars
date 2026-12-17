@@ -48,13 +48,13 @@ Locust runs in Docker (`locust.Dockerfile`), so nothing is installed on this
 machine. With no user types it mixes them all by their weights; `STEP=1` adds
 users in steps (`step.py`) to find where the box stops keeping up.
 
-| User type                            | What it does                                                                               |
-| ------------------------------------ | ------------------------------------------------------------------------------------------ |
-| `Visitor`                            | A first visit, nothing cached: the landing page or a pre-rendered lesson page, every file  |
-| `Student`                            | Signs up, opens the app, then opens lessons from inside it, reading each for 20–60 s       |
-| `Community`                          | The forum's categories, a category's threads, a thread; the leaderboard and their own rank |
-| `RunPython`, `RunJava`, `RunC`       | Run over `/ws/run` on the `for` lesson, the lesson page open so the container stays warm   |
-| `TestsPython`, `TestsJava`, `TestsC` | Run Tests with the solution, on a lesson with one case and on one with many (50, 20, 49)   |
+| User type                            | What it does                                                                              |
+| ------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `Visitor`                            | A first visit, nothing cached: the landing page or a pre-rendered lesson page, every file |
+| `Student`                            | Signs up, opens the app, then opens lessons from inside it, reading each for 20–60 s      |
+| `Community`                          | The leaderboard and their own rank                                                        |
+| `RunPython`, `RunJava`, `RunC`       | Run over `/ws/run` on the `for` lesson, the lesson page open so the container stays warm  |
+| `TestsPython`, `TestsJava`, `TestsC` | Run Tests with the solution, on a lesson with one case and on one with many (50, 20, 49)  |
 
 Each simulated user comes from its own address, sent as `X-Forwarded-For`,
 which the app reads in production mode as it does behind nginx. Real students

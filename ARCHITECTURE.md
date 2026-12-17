@@ -77,7 +77,7 @@ Separate deploys don't need separate repos: workspaces already give each part it
 
 ## API endpoints
 
-Auth is a session kept on the server, its random token in an httpOnly cookie (`__Host-session` in production). In the tables, **Yes** is a signed-in student, **Owner** a student or a guest (keyed `guest:<id>` by the per-browser `guestId` cookie, which must be the UUID the server handed out), **Staff** a moderator or admin, **Admin** an admin or the founder. Roles are always read from the database, never from the session. The auth package (`framework/auth`) does it; the app creates it once with its user and session stores, roles, session lifetimes and sign-up form (`apps/api/src/services/auth.ts`).
+Auth is a session kept on the server, its random token in an httpOnly cookie (`__Host-session` in production). In the tables, **Yes** is a signed-in student, **Owner** a student or a guest (keyed `guest:<id>` by the per-browser `guestId` cookie, which must be the UUID the server handed out), **Admin** an admin or the founder. The roles are Founder, Admin and User; nothing in the app changes one, only the database on the server. Roles are always read from the database, never from the session. The auth package (`framework/auth`) does it; the app creates it once with its user and session stores, roles, session lifetimes and sign-up form (`apps/api/src/services/auth.ts`).
 
 ### Auth
 
@@ -180,27 +180,6 @@ Open to everyone since 2026-11-15, in English and Romanian: a run and the code c
 | PUT    | `/api/projects/:language/:slug/code`      | Yes   | Save it (`{ code, writer, seq, lang }`, a tab's late save dropped), answers `updatedAt`               |
 | GET    | `/api/projects/completions`               | Yes   | The projects the student finished                                                                     |
 
-### Forum
-
-While the forum is switched off (`OFF_FEATURES` in `packages/shared/features.ts`), every route here answers 404.
-
-| Method | Endpoint                              | Auth  | Description             |
-| ------ | ------------------------------------- | ----- | ----------------------- |
-| GET    | `/api/forum/categories`               | Yes   | List categories         |
-| POST   | `/api/forum/categories`               | Staff | Create a category       |
-| PUT    | `/api/forum/categories/:slug`         | Staff | Edit a category         |
-| DELETE | `/api/forum/categories/:slug`         | Staff | Delete a category       |
-| GET    | `/api/forum/categories/:slug/threads` | Yes   | A category's threads    |
-| GET    | `/api/forum/threads/:id`              | Yes   | A thread with its posts |
-| POST   | `/api/forum/threads`                  | Yes   | Start a thread          |
-| POST   | `/api/forum/threads/:id/posts`        | Yes   | Reply                   |
-| DELETE | `/api/forum/threads/:id`              | Yes   | Delete (owner or admin) |
-| POST   | `/api/forum/posts/:id/reactions`      | Yes   | Toggle a reaction       |
-| POST   | `/api/forum/posts/:id/solution`       | Yes   | Mark the solution       |
-| PUT    | `/api/forum/posts/:id`                | Yes   | Edit a post             |
-| DELETE | `/api/forum/posts/:id`                | Yes   | Soft-delete a post      |
-| PUT    | `/api/forum/users/:id/role`           | Admin | Change a user's role    |
-
 ### Support
 
 | Method | Endpoint                            | Auth  | Description                      |
@@ -245,11 +224,11 @@ While the forum is switched off (`OFF_FEATURES` in `packages/shared/features.ts`
 | PUT    | `/api/blocks/:userId`                    | Yes  | Block someone                           |
 | DELETE | `/api/blocks/:userId`                    | Yes  | Unblock                                 |
 
-The actor never gets their own notification, and repeat replies, reactions or Laniakea recap counts collapse into one unread row. An official announcement from the admin page lands in every bell but the sender's, and opens in a window over the page; the admin page says how many accounts clicked it in the bell, never who, and Mark all read doesn't count. So does a poll, where each student ticks one or more options and votes once; who voted is kept only so no one votes twice, never what they picked, and only the admin page shows the counts. A poll can end on an Other where the student writes their own answer, kept without their name; it reaches the admins' bells and lists under the poll on the admin page. The dashboard also opens the announcements and polls a student hasn't read in a window, one at a time and oldest first, on arrival there or at once when one comes in while they are on it; closing it marks them all shown, so it never opens with them again, and the bell keeps any skipped.
+The actor never gets their own notification, and repeat Laniakea recap counts collapse into one unread row. An official announcement from the admin page lands in every bell but the sender's, and opens in a window over the page; the admin page says how many accounts clicked it in the bell, never who, and Mark all read doesn't count. So does a poll, where each student ticks one or more options and votes once; who voted is kept only so no one votes twice, never what they picked, and only the admin page shows the counts. A poll can end on an Other where the student writes their own answer, kept without their name; it reaches the admins' bells and lists under the poll on the admin page. The dashboard also opens the announcements and polls a student hasn't read in a window, one at a time and oldest first, on arrival there or at once when one comes in while they are on it; closing it marks them all shown, so it never opens with them again, and the bell keeps any skipped.
 
 In a conversation the other person sees when someone is typing; the signal is never saved, and it doesn't reach someone who blocked them or deleted the conversation. Messages are grouped by day, and one person's messages a few minutes apart sit together under one time.
 
-A student can block someone from a conversation or a profile, but not someone of the team (a moderator, an admin or the founder), so a word about the rules always gets through. A block either way stops messages, edits, new reactions and connection requests between the two (a reaction left before it can still be taken back), and ends their connection or pending request; a block and a request between the same two take turns, so neither slips past the other. The one who blocked no longer sees the conversation, live or in the inbox, and can't edit or delete in it, until they unblock in Settings; the blocked one isn't told: a send just fails with words that don't say who blocked whom. Reporting a received message opens a rule-violation support ticket for the admins with a copy of the message, so a later edit or delete doesn't change it; reports and the support form share one limit of new tickets, and an admin who sent the reported message isn't told of it.
+A student can block someone from a conversation or a profile, but not someone of the team (an admin or the founder), so a word about the rules always gets through. A block either way stops messages, edits, new reactions and connection requests between the two (a reaction left before it can still be taken back), and ends their connection or pending request; a block and a request between the same two take turns, so neither slips past the other. The one who blocked no longer sees the conversation, live or in the inbox, and can't edit or delete in it, until they unblock in Settings; the blocked one isn't told: a send just fails with words that don't say who blocked whom. Reporting a received message opens a rule-violation support ticket for the admins with a copy of the message, so a later edit or delete doesn't change it; reports and the support form share one limit of new tickets, and an admin who sent the reported message isn't told of it.
 
 ### Profile, leaderboard and public profiles
 
@@ -314,7 +293,6 @@ Defined in [`apps/api/prisma/schema.prisma`](apps/api/prisma/schema.prisma), cam
 
 - **User**, **Session**, **Curriculum**, **Lesson**: accounts, signed-in browsers (the SHA-256 of each token's secret, never the secret), courses and lesson metadata (the content stays in files)
 - **UserLessonProgress**, **UserSavedCode**, **LessonSubmission**, **DailyPick**: completion, saved code, judge attempts (the newest 20 per lesson) and the daily picks
-- **ForumCategory**, **ForumThread**, **ForumPost**, **ForumReaction**, **ForumThreadView**: the forum
 - **ProjectStepCheck**, **ProjectCompletion**, **ProjectCode**, **ProjectTerminal**: the project steps a student ticked, the projects their tests passed, their code for each Python, C or Java project, and their files and commands in each Linux project's terminal, apart for each language
 - **SupportTicket**, **SupportMessage**, **Notification**, **Announcement**, **AnnouncementOpener**, **Poll**, **PollOption**, **PollVoter**, **PollViewer**, **PollAnswer**: support, the bell, and the announcements and polls sent (an opener, a voter and a viewer are kept only so each account counts once)
 - **Conversation**, **DirectMessage**, **DmReaction**, **Connection**, **UserBlock**: messages, connections and blocks

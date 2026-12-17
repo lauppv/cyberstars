@@ -1,7 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
-import { OFF_FEATURES } from '@cyberstars/shared/features';
 
 let auth: { user: object | null; isLoading: boolean } = { user: null, isLoading: false };
 
@@ -75,23 +74,5 @@ describe('GuestGate', () => {
     auth = { user: {}, isLoading: false };
     renderAt('/messages');
     expect(screen.getByText('messages')).toBeInTheDocument();
-  });
-
-  it('shows a guest the not-found page of the forum while it is switched off', () => {
-    expect(OFF_FEATURES.forum).toBe(true);
-    auth = { user: null, isLoading: false };
-    renderAt('/forum/t/7');
-    expect(screen.getByText('not found')).toBeInTheDocument();
-  });
-
-  it('asks a guest to sign in for the forum while it is on', () => {
-    OFF_FEATURES.forum = false;
-    try {
-      auth = { user: null, isLoading: false };
-      renderAt('/forum/t/7');
-      expect(screen.getByText('sign in from /forum/t/7')).toBeInTheDocument();
-    } finally {
-      OFF_FEATURES.forum = true;
-    }
   });
 });

@@ -42,16 +42,15 @@ const SECTION_OF = new Map<NotificationType, NotificationSection>(
 );
 
 // Folds the unread sidebar rows, newest first, into what each row shows. A
-// thread or ticket is listed once however many of its rows are unread
+// ticket is listed once however many of its rows are unread
 function toSections(rows: repo.UnreadSectionRow[]): UnreadSections {
-  const sections: UnreadSections = { forum: [], support: [], connections: 0, laniakea: 0 };
+  const sections: UnreadSections = { support: [], connections: 0, laniakea: 0 };
   for (const row of rows) {
     const data = (row.data as NotificationData | null) ?? {};
     const section = SECTION_OF.get(row.type);
-    if (section === 'forum' || section === 'support') {
-      const list = sections[section];
-      if (!list.some((e) => e.entityId === row.entityId)) {
-        list.push({ entityId: row.entityId, title: data.title ?? '' });
+    if (section === 'support') {
+      if (!sections.support.some((e) => e.entityId === row.entityId)) {
+        sections.support.push({ entityId: row.entityId, title: data.title ?? '' });
       }
     } else if (section === 'connections') {
       sections.connections++;
@@ -169,23 +168,6 @@ export async function noteOpen(userId: number, notificationId: number): Promise<
   if (await isPerson(userId)) await repo.noteOpen(userId, notificationId);
 }
 
-// Redaction hook for source-entity soft-deletes (forum post delete): drop the
-// snapshotted excerpt from matching notifications, keyed by the snapshotted
-// postId (content-based matching would miss posts edited after the snapshot).
-// Fire-and-forget like notify; cleanup must never fail the delete that
-// triggered it.
-export async function redactExcerpt(
-  type: NotificationType,
-  entityId: number,
-  postId: number,
-): Promise<void> {
-  try {
-    await repo.clearExcerpt(type, entityId, postId);
-  } catch (err) {
-    console.error('[notifications] redactExcerpt failed:', err);
-  }
-}
-
 export async function getPage(
   userId: number,
   take: number,
@@ -240,7 +222,7 @@ export async function markOneRead(userId: number, id: number): Promise<void> {
   if (count > 0) await pushUnreadCount(userId);
 }
 
-// The person is on a sidebar row's page, or on one thread or ticket of it, so
+// The person is on a sidebar row's page, or on one ticket of it, so
 // its notifications are read. Pushes the counts only when something changed
 export async function markSectionRead(
   userId: number,

@@ -33,8 +33,8 @@ describe('blocks.service block', () => {
     expect(mockRepo.block).not.toHaveBeenCalled();
   });
 
-  it('refuses blocking a moderator, an admin or the founder', async () => {
-    for (const role of ['MODERATOR', 'ADMIN', 'FOUNDER']) {
+  it('refuses blocking an admin or the founder', async () => {
+    for (const role of ['ADMIN', 'FOUNDER']) {
       mockUserRepo.findById.mockResolvedValue({ id: 2, role });
       await expect(block(1, 2)).rejects.toMatchObject({ statusCode: 403 });
     }

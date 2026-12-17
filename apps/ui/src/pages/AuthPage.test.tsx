@@ -1,7 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
-import { OFF_FEATURES } from '@cyberstars/shared/features';
 
 const login = vi.fn().mockResolvedValue(undefined);
 const signup = vi.fn().mockResolvedValue(undefined);
@@ -39,7 +38,7 @@ function logInFrom(state?: { from: string }) {
       <Routes>
         <Route path="/getstarted" element={<AuthPage />} />
         <Route path="/" element={<span>home</span>} />
-        <Route path="/forum/t/:threadId" element={<span>thread</span>} />
+        <Route path="/u/:userId" element={<span>profile</span>} />
       </Routes>
     </MemoryRouter>,
   );
@@ -54,8 +53,8 @@ function logInFrom(state?: { from: string }) {
 
 describe('AuthPage', () => {
   it('goes back to the page a guest was sent away from', async () => {
-    logInFrom({ from: '/forum/t/7' });
-    await waitFor(() => expect(screen.getByText('thread')).toBeInTheDocument());
+    logInFrom({ from: '/u/7' });
+    await waitFor(() => expect(screen.getByText('profile')).toBeInTheDocument());
   });
 
   it('opens the home page after a plain sign in', async () => {
@@ -81,26 +80,5 @@ describe('AuthPage', () => {
     signUp();
     await waitFor(() => expect(screen.getByText('tour')).toBeInTheDocument());
     expect(signup).toHaveBeenLastCalledWith(expect.objectContaining({ placementScore: undefined }));
-  });
-
-  it('names the forum in the sign-up subtitle only while it is on', () => {
-    const subtitle = () => {
-      const { unmount } = render(
-        <MemoryRouter initialEntries={[{ pathname: '/getstarted', state: { mode: 'signup' } }]}>
-          <AuthPage />
-        </MemoryRouter>,
-      );
-      const text = screen.getByText(/An account saves your progress/).textContent;
-      unmount();
-      return text;
-    };
-    expect(OFF_FEATURES.forum).toBe(true);
-    expect(subtitle()).not.toMatch(/forum/);
-    OFF_FEATURES.forum = false;
-    try {
-      expect(subtitle()).toMatch(/forum/);
-    } finally {
-      OFF_FEATURES.forum = true;
-    }
   });
 });
