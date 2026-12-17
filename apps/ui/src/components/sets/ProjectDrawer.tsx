@@ -7,7 +7,7 @@ import { type DifficultyFilter } from '../../constants/difficulty';
 import { DifficultyFilters } from '../ui/DifficultyFilters';
 import { EmptyState } from '../ui/EmptyState';
 import { LoadError } from '../ui/LoadError';
-import type { LanguageProjects } from './projectSets';
+import { useProjectSets, type LanguageProjects } from './projectSets';
 import { SetDrawer } from './SetDrawer';
 import { SetRow } from './SetRow';
 
@@ -83,5 +83,31 @@ export function ProjectDrawer({
         </div>
       )}
     </SetDrawer>
+  );
+}
+
+// The drawer a project's contents button opens: its language's projects, read
+// when it opens, with the project it was opened on shaded
+export function ProjectContents({
+  language,
+  current,
+  onClose,
+}: {
+  language: string;
+  current: string;
+  onClose: () => void;
+}) {
+  const { byLanguage, tracked, failed, retry } = useProjectSets(true);
+  const set = byLanguage.find((l) => l.language === language);
+  if (!set) return null;
+  return (
+    <ProjectDrawer
+      set={set}
+      tracked={tracked}
+      failed={failed}
+      current={current}
+      onRetry={retry}
+      onClose={onClose}
+    />
   );
 }
