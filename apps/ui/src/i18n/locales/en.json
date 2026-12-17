@@ -400,6 +400,11 @@
         "text": "Join the team that builds CyberStars and learn Git on its code, in a real terminal, with the commands a programmer types every day.",
         "picture": "A Git lesson: git merge leaderboard-colors in the terminal, then the commit graph with the merge commit on main and the branch it brought in."
       },
+      "embedded": {
+        "title": "Embedded Programming",
+        "text": "Write C for an Arduino and drive a rover on Mars with it: its motors, its sensors and its lights, on the Arduino's own chip, running in your browser.",
+        "picture": "An embedded lesson: a sketch that asks the distance sensor in every round and lights the LED when something is nearer than one metre, and the rover on Mars, its sensor pinging the rock ahead."
+      },
       "projects": {
         "title": "Projects",
         "text": "Build real programs step by step: a league table, a text adventure and more, in Python, C, Java and Linux. Tests tell you when it all works.",

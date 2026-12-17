@@ -431,6 +431,11 @@
         "text": "Intri în echipa care construiește CyberStars și înveți Git pe codul ei, într-un terminal adevărat, cu comenzile pe care un programator le scrie în fiecare zi.",
         "picture": "O lecție de Git: git merge leaderboard-colors în terminal, apoi graful commit-urilor, cu commit-ul de merge pe main și branch-ul pe care l-a adus."
       },
+      "embedded": {
+        "title": "Programare embedded",
+        "text": "Scrii C pentru un Arduino și conduci cu el un rover pe Marte: motoarele, senzorii și luminile lui, pe chiar cipul Arduino-ului, care rulează în browser.",
+        "picture": "O lecție embedded: un sketch care întreabă senzorul de distanță la fiecare tură și aprinde LED-ul când ceva e mai aproape de un metru, și roverul pe Marte, cu senzorul îndreptat spre stânca din față."
+      },
       "projects": {
         "title": "Proiecte",
         "text": "Construiești programe adevărate, pas cu pas: un clasament de fotbal, un joc de aventură în text și altele, în Python, C, Java și Linux. Testele îți spun când merge totul.",
