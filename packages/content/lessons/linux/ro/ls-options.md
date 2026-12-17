@@ -7,6 +7,12 @@ comanda.
 
 `-a` (all) listează și numele ascunse:
 
+Scrie întâi `ls` în folderul de exercițiu de mai jos, apoi `ls -a`, și compară:
+
+```playground
+all
+```
+
 ```bash
 ls -a
 ```
@@ -16,27 +22,36 @@ ls -a
 ..
 .settings
 notes.txt
+photos
 ```
 
-`.` este folderul însuși, iar `..` cel de deasupra lui; orice folder le are pe amândouă.
+`ls` singur a arătat două nume; `ls -a` arată încă trei. `.settings` este un fișier
+ascuns. `.` este folderul însuși, iar `..` cel de deasupra lui; orice folder le are pe
+amândouă.
 
 `-l` (long) dă câte o linie pentru fiecare nume, cu mai multe detalii:
+
+```playground
+long
+```
 
 ```bash
 ls -l
 ```
 
 ```text
-total 8
-drwxr-xr-x 2 student student 4096 Nov 12 09:30 photos
--rw-r--r-- 1 student student  120 Nov 14 18:02 notes.txt
+total 4
+-rw-r--r-- 1 student student 20 Nov 12  2025 notes.txt
+drwxr-xr-x 2 student student 60 Nov 14  2025 photos
 ```
 
 Prima literă spune ce este: `d` pentru folder, `-` pentru fișier. Urmează permisiunile,
-proprietarul, mărimea în bytes, apoi data și ora ultimei schimbări.
+proprietarul, mărimea în bytes, apoi data ultimei schimbări. Pentru o schimbare din
+ultimele șase luni, `ls` scrie ora; pentru una mai veche, ca acestea, scrie anul.
 
-`-t` (time) sortează după acea oră, cel mai nou primul. `-r` (reverse) întoarce orice
+`-t` (time) sortează după acea dată, cel mai nou primul. `-r` (reverse) întoarce orice
 ordine. `-h` (human) scrie mărimile ca `4.0K` sau `2.3M` în loc de bytes, lângă `-l`.
+Încearcă `ls -lt` aici: acum `photos` vine primul, pentru că s-a schimbat ultimul.
 
 Opțiunile pot fi scrise separat sau împreună: `ls -l -a` și `ls -la` sunt același lucru.
 

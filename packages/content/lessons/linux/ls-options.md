@@ -6,6 +6,12 @@ Most commands take **options**: a `-` and a letter that changes what the command
 
 `-a` (all) also lists the hidden names:
 
+Type `ls` first in the practice folder below, then `ls -a`, and compare:
+
+```playground
+all
+```
+
 ```bash
 ls -a
 ```
@@ -15,27 +21,36 @@ ls -a
 ..
 .settings
 notes.txt
+photos
 ```
 
-`.` is the folder itself and `..` the one above it; every folder has both.
+`ls` alone showed two names; `ls -a` shows three more. `.settings` is a hidden file. `.`
+is the folder itself and `..` the one above it; every folder has both.
 
 `-l` (long) gives one line per name, with more facts:
+
+```playground
+long
+```
 
 ```bash
 ls -l
 ```
 
 ```text
-total 8
-drwxr-xr-x 2 student student 4096 Nov 12 09:30 photos
--rw-r--r-- 1 student student  120 Nov 14 18:02 notes.txt
+total 4
+-rw-r--r-- 1 student student 20 Nov 12  2025 notes.txt
+drwxr-xr-x 2 student student 60 Nov 14  2025 photos
 ```
 
 The first letter says what it is: `d` for a folder, `-` for a file. Then come the
-permissions, the owner, the size in bytes, and the date and time of the last change.
+permissions, the owner, the size in bytes, and the date of the last change. For a
+change in the last six months `ls` writes the time; for an older one, like these, it
+writes the year.
 
-`-t` (time) sorts by that time, newest first. `-r` (reverse) turns any order around.
-`-h` (human) writes sizes as `4.0K` or `2.3M` instead of bytes, next to `-l`.
+`-t` (time) sorts by that date, newest first. `-r` (reverse) turns any order around.
+`-h` (human) writes sizes as `4.0K` or `2.3M` instead of bytes, next to `-l`. Try
+`ls -lt` here: `photos` comes first now, because it changed last.
 
 Options can be written apart or together: `ls -l -a` and `ls -la` are the same.
 
