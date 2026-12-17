@@ -22,7 +22,18 @@ less report.txt
 
 Terminalul de aici nu are un ecran pe care să dea pagini, așa că `less` afișează tot
 fișierul deodată, ca `cat`, iar tu urci ca să-l citești. Pe calculatorul tău dă
-paginile, și de asta există.
+paginile, și de asta există. Încearcă pe un raport de 60 de linii:
+
+```playground
+read
+```
+
+```bash
+less report.txt
+```
+
+Toate cele 60 de linii vin deodată. Urcă la început: prima linie este
+`Line 1: the shop was busy`.
 
 ---
 
