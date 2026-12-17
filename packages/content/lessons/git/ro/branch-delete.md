@@ -1,5 +1,5 @@
 ```message
-Lukas: Avem prea multe branch-uri vechi. Le poți șterge pe cele cărora li s-a făcut deja merge în main? Experimentul lui Diego nu e unit, pe ăla lasă-l.
+Lukas: Avem prea multe branch-uri vechi. Poți să le ștergi pe cele care au intrat deja în main? Doar pe ele: un branch cu muncă ce nu e încă în main trebuie să rămână.
 ```
 
 Odată ce un branch e unit, commit-urile lui fac parte din `main`. Numele branch-ului nu
@@ -35,9 +35,8 @@ Nu poți șterge branch-ul pe care ești. Treci întâi pe altul.
 
 ## Misiune: Curățenie de primăvară
 
-Șterge toate branch-urile care sunt deja unite în `main`. Păstrează `experiment` al
-lui Diego.
+Șterge fiecare branch a cărui muncă e deja în `main` și păstrează-le pe toate celelalte.
 
 **Rezultat așteptat**
 
-`git branch` arată doar `experiment` și `main`.
+`git branch` arată doar `main` și branch-ul a cărui muncă n-a intrat încă.

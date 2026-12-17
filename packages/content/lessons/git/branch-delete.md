@@ -1,5 +1,5 @@
 ```message
-Lukas: We have too many old branches. Can you delete the ones already merged into main? Diego's experiment is not merged, leave that one.
+Lukas: We have too many old branches. Can you delete the ones already merged into main? Only those: a branch with work that isn't in main yet has to stay.
 ```
 
 Once a branch is merged, its commits are part of `main`. The branch's name isn't needed
@@ -36,8 +36,8 @@ You can't delete the branch you are on. Switch to another one first.
 
 ## Mission: Spring Cleaning
 
-Delete every branch that is already merged into `main`. Keep Diego's `experiment`.
+Delete every branch whose work is already in `main`, and keep every other branch.
 
 **Expected result**
 
-`git branch` lists only `experiment` and `main`.
+`git branch` lists only `main` and the branch whose work isn't merged.
