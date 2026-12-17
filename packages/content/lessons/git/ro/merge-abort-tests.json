@@ -8,14 +8,14 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars rev-parse --short HEAD",
-      "expected": "89e5b56",
+      "expected": "e5c9f7c",
       "label": "main e pe commit-ul lui Diego"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-index --name-only HEAD",
       "expected": "",
-      "label": "index.html e cum era înainte de merge"
+      "label": "file1 e cum era înainte de merge"
     }
   ],
   "requires": [

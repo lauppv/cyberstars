@@ -1,5 +1,5 @@
 ```message
-Oliver: Culoarea mea aurie pentru primii trei e pe leaderboard-colors. Între timp, Sofia a adăugat o lecție pe main. Îmi poți face merge la branch în main?
+Oliver: file5 al meu e pe add-file5. Între timp, Sofia a adăugat file4 pe main. Îmi poți face merge la branch în main?
 ```
 
 Acum cazul mai greu. Când **ambele** branch-uri au primit commit-uri noi de când s-au
@@ -11,44 +11,44 @@ munca ambelor părți, ca un râu în care se varsă două pâraie.
 {
   "steps": [
     {
-      "caption": "main și kim-score s-au despărțit la Add a lesson about loops și fiecare a primit de atunci câte un commit.",
+      "caption": "main și add-note4 s-au despărțit la Change note2 și fiecare a primit de atunci câte un commit.",
       "commits": [
         {
           "id": "c3",
           "parents": [
             "c1"
           ],
-          "subject": "Add a lesson about lists"
+          "subject": "Add note5"
         },
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Add kim to the scores"
+          "subject": "Add note4"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a lesson about loops"
+          "subject": "Change note2"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Say hello on the home page"
+          "subject": "Change note1"
         }
       ],
       "branches": {
         "main": "c3",
-        "kim-score": "c2"
+        "add-note4": "c2"
       },
       "head": "main"
     },
     {
       "caption": "Commit-ul de merge are doi părinți și conține ambele schimbări. main urcă la el.",
-      "command": "git merge kim-score",
+      "command": "git merge add-note4",
       "commits": [
         {
           "id": "c4",
@@ -56,38 +56,38 @@ munca ambelor părți, ca un râu în care se varsă două pâraie.
             "c3",
             "c2"
           ],
-          "subject": "Merge branch 'kim-score'"
+          "subject": "Merge branch 'add-note4'"
         },
         {
           "id": "c3",
           "parents": [
             "c1"
           ],
-          "subject": "Add a lesson about lists"
+          "subject": "Add note5"
         },
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Add kim to the scores"
+          "subject": "Add note4"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a lesson about loops"
+          "subject": "Change note2"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Say hello on the home page"
+          "subject": "Change note1"
         }
       ],
       "branches": {
         "main": "c4",
-        "kim-score": "c2"
+        "add-note4": "c2"
       },
       "head": "main"
     }
@@ -99,9 +99,9 @@ Cum face Git asta? Găsește commit-ul în care s-au despărțit branch-urile, s
 schimbat fiecare parte de atunci și pune ambele seturi de schimbări împreună. Când au
 schimbat fișiere diferite, sau părți diferite ale aceluiași fișier, merge pur și simplu.
 
-Încearcă în locul de joacă. În repo-ul lui de exerciții, Diego a adăugat-o pe kim la
-scoruri pe un branch, `kim-score`, iar Oliver a adăugat o lecție pe `main`. Pe `main`,
-rulează `git merge kim-score`:
+Încearcă în locul de joacă. În repo-ul lui de exerciții, Diego a adăugat `note4` pe un
+branch, `add-note4`, iar Oliver a adăugat `note5` pe `main`. Pe `main`,
+rulează `git merge add-note4`:
 
 ```playground
 two-sides
@@ -109,21 +109,22 @@ two-sides
 
 ```text
 Merge made by the 'ort' strategy.
- scores.txt | 1 +
+ note4 | 1 +
  1 file changed, 1 insertion(+)
+ create mode 100644 note4
 ```
 
 „ort” e numele felului în care Git pune schimbările împreună; îl poți ignora.
 `git log --oneline --graph -4` desenează apoi cele două linii care se unesc în commit-ul
 nou.
 
-Git scrie singur mesajul commit-ului de merge: `Merge branch 'leaderboard-colors'`. Te-ar
+Git scrie singur mesajul commit-ului de merge: `Merge branch 'add-file5'`. Te-ar
 lăsa să-l schimbi într-un editor de text. Terminalul ăsta n-are, așa că își păstrează
 mesajul lui.
 
 ```guess
 {
-  "command": "git merge leaderboard-colors",
+  "command": "git merge add-file5",
   "answer": 2,
   "why": "Ambele părți s-au mișcat, așa că Git face un commit nou cu doi părinți. Branch-ul căruia îi faci merge nu se mișcă.",
   "choices": [
@@ -134,31 +135,31 @@ mesajul lui.
           "parents": [
             "c2"
           ],
-          "subject": "Colour the top three"
+          "subject": "Add file5"
         },
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Add the loops lesson"
+          "subject": "Add file4"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Change file2"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Change file3"
         }
       ],
       "branches": {
         "main": "c3",
-        "leaderboard-colors": "c3"
+        "add-file5": "c3"
       },
       "head": "main"
     },
@@ -170,38 +171,38 @@ mesajul lui.
             "c2",
             "c3"
           ],
-          "subject": "Merge branch 'leaderboard-colors'"
+          "subject": "Merge branch 'add-file5'"
         },
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Add the loops lesson"
+          "subject": "Add file4"
         },
         {
           "id": "c3",
           "parents": [
             "c1"
           ],
-          "subject": "Colour the top three"
+          "subject": "Add file5"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Change file2"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Change file3"
         }
       ],
       "branches": {
         "main": "c2",
-        "leaderboard-colors": "c4"
+        "add-file5": "c4"
       },
       "head": "main"
     },
@@ -213,38 +214,38 @@ mesajul lui.
             "c2",
             "c3"
           ],
-          "subject": "Merge branch 'leaderboard-colors'"
+          "subject": "Merge branch 'add-file5'"
         },
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Add the loops lesson"
+          "subject": "Add file4"
         },
         {
           "id": "c3",
           "parents": [
             "c1"
           ],
-          "subject": "Colour the top three"
+          "subject": "Add file5"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Change file2"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Change file3"
         }
       ],
       "branches": {
         "main": "c4",
-        "leaderboard-colors": "c3"
+        "add-file5": "c3"
       },
       "head": "main"
     }
@@ -254,11 +255,11 @@ mesajul lui.
 
 ---
 
-## Misiune: Aur pentru primii trei
+## Misiune: file5 intră în main
 
-Fă merge la `leaderboard-colors` al lui Oliver în `main`.
+Fă merge la `add-file5` al lui Oliver în `main`.
 
 **Rezultat așteptat**
 
-Cel mai nou commit de pe `main` e un commit de merge, cu lecția Sofiei și culoarea lui
-Oliver ca cei doi părinți ai lui.
+Cel mai nou commit de pe `main` e un commit de merge, cu `Add file4` al Sofiei și
+`Add file5` al lui Oliver ca cei doi părinți ai lui.

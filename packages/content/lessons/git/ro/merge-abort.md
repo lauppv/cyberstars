@@ -1,5 +1,5 @@
 ```message
-Maya: Stai! Nu termina merge-ul ăla. Camille și Diego încă discută despre titlu. Pune main înapoi cum era înainte de merge, îl facem mâine.
+Maya: Stai! Nu termina merge-ul ăla. Camille și Diego încă discută despre file1. Pune main înapoi cum era înainte de merge, îl facem mâine.
 ```
 
 Ai început un merge, ai dat de un conflict, iar acum nu mai vrei să continui. Poate nu
@@ -17,7 +17,7 @@ dispar. „Abort” înseamnă a opri ceva și a te întoarce.
 De unde știi că ești în mijlocul unui merge? `git status` îți spune sus: "You have
 unmerged paths", cu un sfat să rezolvi conflictele sau să renunți. Încearcă în locul de
 joacă, unde un merge al branch-ului `greeting` din repo-ul de exerciții s-a oprit la un
-conflict în `home.html`:
+conflict în `note1`:
 
 ```playground
 mid-merge
@@ -31,7 +31,7 @@ You have unmerged paths.
 
 Unmerged paths:
   (use "git add <file>..." to mark resolution)
-	both modified:   home.html
+	both modified:   note1
 
 no changes added to commit (use "git add" and/or "git commit -a")
 ```
@@ -46,8 +46,8 @@ el, uită-te liniștit la cele două branch-uri și încearcă din nou.
 
 ## Misiune: Nu azi
 
-Un merge al lui `new-title` e făcut pe jumătate, cu un conflict în `index.html`. Renunță
-la el.
+Un merge al lui `edit-file1` e făcut pe jumătate, cu un conflict în `file1`. Renunță la
+el.
 
 **Rezultat așteptat**
 

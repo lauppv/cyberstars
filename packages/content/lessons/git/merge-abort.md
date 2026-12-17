@@ -1,5 +1,5 @@
 ```message
-Maya: Stop! Don't finish that merge. Camille and Diego are still talking about the title. Put main back as it was before the merge, we'll do it tomorrow.
+Maya: Stop! Don't finish that merge. Camille and Diego are still talking about file1. Put main back as it was before the merge, we'll do it tomorrow.
 ```
 
 You started a merge, got a conflict, and now you don't want to go on. Maybe you don't
@@ -16,7 +16,7 @@ To abort means to stop something and go back.
 How do you know you are in the middle of a merge? `git status` says so at the top:
 "You have unmerged paths", with a hint to fix the conflicts or to abort. Try it in the
 playground, where a merge of the practice repository's `greeting` branch stopped on a
-conflict in `home.html`:
+conflict in `note1`:
 
 ```playground
 mid-merge
@@ -30,7 +30,7 @@ You have unmerged paths.
 
 Unmerged paths:
   (use "git add <file>..." to mark resolution)
-	both modified:   home.html
+	both modified:   note1
 
 no changes added to commit (use "git add" and/or "git commit -a")
 ```
@@ -45,7 +45,7 @@ two branches calmly, and try again.
 
 ## Mission: Not Today
 
-A merge of `new-title` is half done, with a conflict in `index.html`. Back out of it.
+A merge of `edit-file1` is half done, with a conflict in `file1`. Back out of it.
 
 **Expected result**
 

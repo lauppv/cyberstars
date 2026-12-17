@@ -1,6 +1,6 @@
 ```message
-Camille: My new-colours branch clashes with Diego's work on main, in two files this time.
-Maya: Decided in the meeting: keep Diego's title, "CyberStars: Learn by Doing", but Camille's background colour, #101826. Can you merge it like that?
+Camille: My branch camille-edits clashes with Diego's work on main, in two files this time.
+Maya: Decided in the meeting: keep Diego's file1, but Camille's file2. Can you merge it like that?
 ```
 
 A merge can have conflicts in several files at once. Git stops and lists every one of
@@ -13,17 +13,17 @@ two-files
 ```
 
 ```text
-Auto-merging colours.css
-CONFLICT (content): Merge conflict in colours.css
-Auto-merging home.html
-CONFLICT (content): Merge conflict in home.html
+Auto-merging note1
+CONFLICT (content): Merge conflict in note1
+Auto-merging note2
+CONFLICT (content): Merge conflict in note2
 Automatic merge failed; fix conflicts and then commit the result.
 ```
 
 You solve each file on its own, and you commit the merge only once all of them are
 solved. For each file, you can:
 
-- edit it in the file panel, keeping what you want and removing the markers;
+- write the line you want with `echo "..." > <file>`, which also takes away the markers;
 - or take one side whole: `git checkout --ours <file>` keeps the branch you are on, and
   `git checkout --theirs <file>` the branch coming in.
 
@@ -34,10 +34,10 @@ you always know what is left. When none is left, `git commit` finishes the merge
 
 ## Mission: Two Files, Two Choices
 
-Merge `new-colours` into `main`. In `index.html`, keep Diego's title from `main`; in
-`style.css`, keep Camille's background colour from `new-colours`.
+Merge `camille-edits` into `main`. In `file1`, keep Diego's line from `main`; in `file2`,
+keep Camille's line from `camille-edits`.
 
 **Expected result**
 
-A merge commit on `main` whose `index.html` has `<h1>CyberStars: Learn by Doing</h1>`,
-whose `style.css` has `background: #101826;`, and no conflict markers anywhere.
+A merge commit on `main` whose `file1` says `one, by Diego`, whose `file2` says
+`two, by Camille`, and no conflict markers anywhere.
