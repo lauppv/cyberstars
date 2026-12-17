@@ -7,7 +7,13 @@ click nu poate.
 Linia pe care scrii se numește **prompt**. Scrii o comandă, apeși Enter, iar răspunsul
 apare sub ea. Apoi un prompt nou așteaptă comanda următoare.
 
-Prima comandă este **echo**. Ea afișează înapoi cuvintele pe care i le dai:
+Prima comandă este **echo**. Ea afișează înapoi cuvintele pe care i le dai. Mai jos ai
+un terminal de exercițiu, doar pentru încercări: pornește-l, scrie comanda și apasă
+Enter.
+
+```playground
+echo
+```
 
 ```bash
 echo Good morning
@@ -17,9 +23,16 @@ echo Good morning
 Good morning
 ```
 
+Prima linie e ce ai scris, a doua e răspunsul. Schimbă cuvintele și rulează din nou:
+`echo` afișează orice îi dai.
+
 Cuvintele de după comandă sunt **argumentele** ei. `echo` le afișează așa cum sunt, cu
 un spațiu între ele. Ca să păstrezi mai multe spații, sau semne pe care terminalul le
 citește în felul lui, pune cuvintele între ghilimele:
+
+```playground
+quotes
+```
 
 ```bash
 echo "Two   spaces   stay"
@@ -29,8 +42,11 @@ echo "Two   spaces   stay"
 Two   spaces   stay
 ```
 
+Acum rulează fără ghilimele, `echo Two   spaces   stay`: răspunsul este
+`Two spaces stay`, cu un singur spațiu între cuvinte.
+
 Pentru Linux, literele mari și cele mici sunt diferite: `echo` merge, `Echo` și `ECHO`
-nu merg.
+nu merg. Încearcă `Echo Good morning`: terminalul răspunde `command not found`.
 
 ### Un cuvânt înainte să începi
 
