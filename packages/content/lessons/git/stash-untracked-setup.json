@@ -32,6 +32,5 @@
     "GIT_AUTHOR_NAME='Maya Thompson' GIT_AUTHOR_EMAIL=maya@example.com GIT_AUTHOR_DATE=2026-03-09T09:40:00+0000 GIT_COMMITTER_NAME='Maya Thompson' GIT_COMMITTER_EMAIL=maya@example.com GIT_COMMITTER_DATE=2026-03-09T09:40:00+0000 git -C '/home/student/cyberstars' commit -q -m 'Update the README'",
     "printf %s 'body {\n  background: #0b0f16;\n  color: #e8ecf3;\n  font-family: sans-serif;\n}\n\nh1 {\n  font-size: 48px;\n}\n\n.gold {\n  color: #f5c518;\n}\n' > '/home/student/cyberstars/style.css'",
     "printf %s '<!DOCTYPE html>\n<html>\n<head>\n  <title>Search</title>\n</head>\n<body>\n  <h1>Search the lessons</h1>\n</body>\n</html>\n' > '/home/student/cyberstars/search.html'"
-  ],
-  "filePanel": true
+  ]
 }

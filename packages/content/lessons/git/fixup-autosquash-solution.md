@@ -1,5 +1,6 @@
 ```bash
-sed -i 's/Daliy/Daily/' quiz/index.html
+cat quiz/index.html
+echo "<h1>Daily Quiz</h1>" > quiz/index.html
 git log --oneline -4
 git commit -a --fixup=HEAD~2
 git rebase -i --autosquash main

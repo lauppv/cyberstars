@@ -1,5 +1,5 @@
 ```message
-Maya: The README says "Lern to code" again! Please fix it right now, in its own commit, "Fix a typo in the README".
+Maya: The README says "Lern to code" again! My last commit brought the typo back, it was right before it. Please fix it right now, in its own commit, "Fix a typo in the README".
 You: I'm halfway through the search page, and the gold colours in style.css...
 Maya: Stash it all. The new search.html too, or it'll sit in the way.
 ```

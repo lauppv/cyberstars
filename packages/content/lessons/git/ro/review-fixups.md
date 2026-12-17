@@ -1,7 +1,7 @@
 ```message
 Oliver: Am făcut review la branch-ul tău quiz. Două lucruri:
 Oliver: 1. Titlul paginii zice "Daliy Quiz". Repară-l în Add the quiz page.
-Oliver: 2. quiz.js mai are un rând cu console.log. Scoate-l în Add the quiz script.
+Oliver: 2. quiz.js mai are un console.log. Scoate-l în Add the quiz script.
 Oliver: Păstrează cele trei commit-uri, fiecare reparat acolo unde îi e locul, ca istoricul să se citească bine. Nu da încă push: îți spun eu când.
 ```
 
@@ -55,6 +55,7 @@ trebuie.
 ## Misiune: Două comentarii de review
 
 Rezolvă ambele comentarii ale lui Oliver în commit-urile cărora le aparțin. Nu da push.
+Ambele fișiere au un singur rând, așa că `echo` le poate scrie din nou.
 
 **Rezultat așteptat**
 

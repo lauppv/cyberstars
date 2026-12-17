@@ -1,7 +1,7 @@
 ```message
 Oliver: I reviewed your quiz branch. Two things:
 Oliver: 1. The page's title says "Daliy Quiz". Fix it in Add the quiz page.
-Oliver: 2. quiz.js still has a console.log line. Take it out in Add the quiz script.
+Oliver: 2. quiz.js still has a console.log. Take it out in Add the quiz script.
 Oliver: Keep the three commits, each fixed where it belongs, so the history reads well. Don't push yet: I'll tell you when.
 ```
 
@@ -53,7 +53,8 @@ leaves three commits again, each fixed where it belongs.
 
 ## Mission: Two Review Comments
 
-Fix both of Oliver's comments inside the commits they belong to. Don't push.
+Fix both of Oliver's comments inside the commits they belong to. Don't push. Both files
+have one line, so `echo` can write each again.
 
 **Expected result**
 

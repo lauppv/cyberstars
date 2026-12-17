@@ -1,5 +1,5 @@
 ```message
-Maya: README-ul scrie iar "Lern to code"! Te rog repară-l chiar acum, într-un commit separat, "Fix a typo in the README".
+Maya: README-ul scrie iar "Lern to code"! Ultimul meu commit a adus greșeala înapoi, înainte de el era bine. Te rog repară-l chiar acum, într-un commit separat, "Fix a typo in the README".
 You: Sunt la jumătatea paginii de căutare, iar culorile aurii din style.css...
 Maya: Pune totul în stash. Și search.html cel nou, altfel o să-ți stea în cale.
 ```
