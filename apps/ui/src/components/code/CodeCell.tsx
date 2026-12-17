@@ -11,6 +11,8 @@ import { useRoomBelow } from '../../hooks/useRoomBelow';
 interface CodeCellProps {
   initialCode: string;
   language: string;
+  /** Hears the code each time the student changes it */
+  onChange?: (code: string) => void;
 }
 
 // The output starts this tall, then grows with what the program prints down to
@@ -26,7 +28,7 @@ const LANG_MAP: Record<string, string> = {
   java: 'java',
 };
 
-export function CodeCell({ initialCode, language }: CodeCellProps) {
+export function CodeCell({ initialCode, language, onChange }: CodeCellProps) {
   const lang = LANG_MAP[language.toLowerCase()] || language.toLowerCase();
   const [code, setCode] = useState(initialCode);
   const { notifyRunComplete } = useGuestSignupPrompt();
@@ -39,7 +41,15 @@ export function CodeCell({ initialCode, language }: CodeCellProps) {
 
   return (
     <div className="my-4 panel rounded p-3">
-      <CodeEditor value={code} onChange={setCode} language={lang} minHeight="60px" />
+      <CodeEditor
+        value={code}
+        onChange={(next) => {
+          setCode(next);
+          onChange?.(next);
+        }}
+        language={lang}
+        minHeight="60px"
+      />
       <RunButton
         onClick={() => execute(code, lang, runLesson ?? undefined)}
         isRunning={isRunning}
