@@ -1,7 +1,7 @@
 ```message
 Maya: The README on the live site says "Lern to code" again. Fix it on main, now, please!
 You: I'm in the middle of the search page on my branch...
-Maya: Don't stash it this time. Open main in a second folder, a worktree, and leave your branch as it is.
+Maya: Don't stash it this time, and don't touch your branch. Use a second folder, ~/hotfix.
 ```
 
 A repository normally has one work folder, with one branch in it at a time. To work on
@@ -43,10 +43,8 @@ a second folder while another folder already has it.
 
 ## Mission: Fix main Without Leaving Your Branch
 
-Open `main` in a new worktree at `~/hotfix`. There, fix `Lern` to `Learn` in `README.md`
-and commit it on `main`. Your search work in `~/cyberstars` must stay as it is.
+Fix `Lern` to `Learn` in `README.md` on `main`, working in `~/hotfix`. Your search work in `~/cyberstars` must stay exactly as it is.
 
 **Expected result**
 
-`~/hotfix` is a worktree on `main`, whose newest commit fixes the README; `~/cyberstars`
-is still on `search` with your change to `index.html` uncommitted.
+`~/hotfix` is a worktree on `main`, whose newest commit fixes the README; `~/cyberstars` is still on `search` with your change to `index.html` uncommitted.

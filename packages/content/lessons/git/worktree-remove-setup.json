@@ -1,7 +1,9 @@
 {
   "cwd": "/home/student/cyberstars",
   "files": [],
-  "dirs": ["cyberstars"],
+  "dirs": [
+    "cyberstars"
+  ],
   "commands": [
     "git config --global user.name 'You'",
     "git config --global user.email you@example.com",
@@ -34,6 +36,8 @@
     "git -C '/home/student/cyberstars' worktree add -q '/home/student/hotfix' main",
     "printf %s '# CyberStars\n\nLearn to code in your browser, for free.\n\nMade by a team of seven.\n' > '/home/student/hotfix/README.md'",
     "git -C '/home/student/hotfix' add -A",
-    "GIT_AUTHOR_NAME='You' GIT_AUTHOR_EMAIL=you@example.com GIT_AUTHOR_DATE=2026-03-10T11:15:00+0000 GIT_COMMITTER_NAME='You' GIT_COMMITTER_EMAIL=you@example.com GIT_COMMITTER_DATE=2026-03-10T11:15:00+0000 git -C '/home/student/hotfix' commit -q -m 'Say who made the site'"
+    "GIT_AUTHOR_NAME='You' GIT_AUTHOR_EMAIL=you@example.com GIT_AUTHOR_DATE=2026-03-10T11:15:00+0000 GIT_COMMITTER_NAME='You' GIT_COMMITTER_EMAIL=you@example.com GIT_COMMITTER_DATE=2026-03-10T11:15:00+0000 git -C '/home/student/hotfix' commit -q -m 'Say who made the site'",
+    "git -C '/home/student/cyberstars' worktree add -q -b leaderboard-v2 /home/student/review",
+    "printf %s 'notes for Oliver\n' > /home/student/review/notes.txt"
   ]
 }

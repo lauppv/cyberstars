@@ -15,6 +15,16 @@
       "cmd": "git -C cyberstars log -1 --format=%s main",
       "expected": "Say who made the site",
       "label": "main are încă commit-ul hotfix-ului"
+    },
+    {
+      "kind": "dir_exists",
+      "path": "review",
+      "label": "~/review al lui Oliver e tot acolo"
+    },
+    {
+      "kind": "file_exists",
+      "path": "review/notes.txt",
+      "label": "Și notițele din el"
     }
   ]
 }

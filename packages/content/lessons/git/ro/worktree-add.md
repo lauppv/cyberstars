@@ -1,7 +1,7 @@
 ```message
-Maya: README-ul de pe site-ul live zice iar "Lern to code". Repară-l pe main, acum, te rog!
+Maya: README-ul de pe site-ul live scrie iar "Lern to code". Repară-l pe main, acum, te rog!
 You: Sunt în mijlocul paginii de căutare, pe branch-ul meu...
-Maya: De data asta nu-i da stash. Deschide main într-un al doilea folder, un worktree, și lasă-ți branch-ul cum e.
+Maya: De data asta nu pune nimic deoparte și nu te atinge de branch-ul tău. Folosește un al doilea folder, ~/hotfix.
 ```
 
 De obicei, un repository are un singur folder de lucru, cu un singur branch în el. Ca să
@@ -42,13 +42,10 @@ Un branch poate fi deschis într-un singur worktree odată. Așa că Git refuză
 
 ---
 
-## Misiune: Repari main fără să-ți lași branch-ul
+## Misiune: Repari main fără să-ți părăsești branch-ul
 
-Deschide `main` într-un worktree nou, în `~/hotfix`. Acolo, repară `Lern` în `Learn` în
-`README.md` și fă commit pe `main`. Munca ta la căutare din `~/cyberstars` trebuie să
-rămână cum e.
+Repară `Lern` în `Learn` în `README.md` pe `main`, lucrând în `~/hotfix`. Munca ta la căutare din `~/cyberstars` trebuie să rămână exact cum e.
 
 **Rezultat așteptat**
 
-`~/hotfix` e un worktree pe `main`, iar cel mai nou commit al lui repară README-ul;
-`~/cyberstars` e tot pe `search`, cu schimbarea ta din `index.html` fără commit.
+`~/hotfix` e un worktree pe `main`, al cărui cel mai nou commit repară README-ul; `~/cyberstars` e tot pe `search`, cu schimbarea ta din `index.html` fără commit.
