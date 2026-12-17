@@ -830,3 +830,26 @@ model VisitStep {
   @@index([visitId])
   @@map("visit_steps")
 }
+
+// How the server did in one minute, written by the API itself (CYB-148): the
+// whole machine's CPU, memory and disk in use (percent), its 1-minute load,
+// how long the API's event loop stalled (ms), the most sandboxes busy at once
+// and the runs turned away as busy. cpu is null on the API's first minute,
+// disk when the disk can't be read. A minute with no row is one the API wasn't
+// running. started_at is when the API that wrote it started, so restarts show.
+// Kept SERVER_KEEP_DAYS days.
+model ServerMinute {
+  minute     DateTime @id @db.Timestamptz(0)
+  cpu        Float?   @db.Real
+  memory     Float    @db.Real
+  load       Float    @db.Real
+  disk       Float?   @db.Real
+  lagP99Ms   Float    @map("lag_p99_ms") @db.Real
+  lagMaxMs   Float    @map("lag_max_ms") @db.Real
+  busyPeak   Int      @map("busy_peak")
+  turnedAway Int      @map("turned_away")
+  startedAt  DateTime @map("started_at") @db.Timestamptz(3)
+
+  @@index([startedAt])
+  @@map("server_minutes")
+}
