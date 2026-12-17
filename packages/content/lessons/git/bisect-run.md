@@ -1,6 +1,6 @@
 ```message
 Camille: The page lost its font: everything shows in Times New Roman. It was fine at v1.0, and there are eleven commits since.
-Lukas: Don't check them by hand. I left you check.sh in your home folder: it exits 0 when style.css has its font, 1 when it doesn't. Let bisect run it.
+Lukas: Don't check them by hand. Write a little script that exits 0 when style.css still has its font-family line, 1 when it doesn't, and let bisect run it.
 ```
 
 In `git bisect`, you checked each commit yourself and answered good or bad. When a
@@ -33,14 +33,13 @@ End it with `git bisect reset`, as before.
 
 One thing to watch: the script must sit **outside** the repository, or be in every
 commit. Bisect takes you to old commits, and a script added only lately would vanish
-halfway. That's why the playground's script, and Lukas's, sit in your home folder.
+halfway. That's why the playground's script sits in your home folder, and yours should too.
 
 ---
 
 ## Mission: Let the Script Find It
 
-Use bisect with Lukas's `~/check.sh` to find the commit that lost the font, then end the
-bisect.
+Write a check script of your own in your home folder, use it with bisect to find the commit that lost the font, then end the bisect. Your home folder doesn't run scripts directly, so run yours with `bash`.
 
 **Expected result**
 
