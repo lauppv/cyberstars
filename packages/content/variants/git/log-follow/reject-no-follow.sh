@@ -1,1 +1,1 @@
-git log --oneline -- folder1/file4
+git log -p -- folder1/file4

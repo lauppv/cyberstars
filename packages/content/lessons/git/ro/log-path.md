@@ -1,5 +1,5 @@
 ```message
-Camille: file2 s-a schimbat mult din martie. Ce commit-uri au atins file2? Doar pe alea.
+Camille: file2 e dark acum, și eu n-am cerut asta! Poți să-l pui cum era chiar înainte să devină dark? Pe file1 lasă-l, acolo dark e bine.
 ```
 
 Ca să vezi istoricul unui singur fișier sau folder, dă-i lui `git log` calea lui, după
@@ -32,10 +32,10 @@ combină: `git log --author=Camille -- note1` arată commit-urile Camillei în `
 
 ---
 
-## Misiune: Istoria lui file2
+## Misiune: file2 înainte de dark
 
-Afișează commit-urile care au schimbat `file2`, fiecare pe un rând.
+Găsește commit-ul care a făcut `file2` dark și pune `file2` cum era chiar înainte de el. Fă commit cu schimbarea. `file1` rămâne cum e.
 
 **Rezultat așteptat**
 
-Fiecare commit care a schimbat `file2`, cel mai nou primul, fiecare pe un rând.
+Commit-ul tău nou schimbă doar `file2`, înapoi la ce scria înainte de dark.

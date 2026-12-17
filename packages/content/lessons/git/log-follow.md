@@ -1,5 +1,5 @@
 ```message
-Sofia: I made file4 weeks ago, but git log says its history starts with the move to folder1. Where did the rest go?
+Sofia: What was the very first line I wrote in file4, before it moved into folder1? It had a typo, I think, and I'd like the exact words for a funny slide.
 ```
 
 A path filter follows one name. But when a file was renamed, the commits from before
@@ -43,11 +43,10 @@ the first part.
 
 ---
 
-## Mission: The Whole Story of file4
+## Mission: Sofia's First Line
 
-List every commit of `folder1/file4`'s history, from before its move too, one line
-each.
+Show the change of the commit that first made `file4`, before it was moved.
 
 **Expected result**
 
-The commits of `file4`, newest first, the one that first added it included.
+Git showed the line that commit added to `file4`.

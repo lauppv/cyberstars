@@ -1,5 +1,5 @@
 ```message
-Sofia: Am făcut file4 acum câteva săptămâni, dar git log zice că istoria lui începe cu mutarea în folder1. Unde a dispărut restul?
+Sofia: Care a fost primul rând pe care l-am scris în file4, înainte să fie mutat în folder1? Cred că avea o greșeală, și aș vrea cuvintele exacte pentru un slide amuzant.
 ```
 
 Un filtru pe cale urmărește un singur nume. Dar când un fișier a fost redenumit,
@@ -43,12 +43,10 @@ cum ai făcut în prima parte.
 
 ---
 
-## Misiune: Toată povestea lui file4
+## Misiune: Primul rând al Sofiei
 
-Afișează fiecare commit din istoria lui `folder1/file4`, inclusiv pe cele de dinainte
-de mutare, fiecare pe un rând.
+Arată schimbarea commit-ului care a făcut prima dată `file4`, înainte să fie mutat.
 
 **Rezultat așteptat**
 
-Commit-urile lui `file4`, cel mai nou primul, inclusiv cel care l-a adăugat prima
-dată.
+Git a arătat rândul pe care l-a adăugat acel commit în `file4`.

@@ -1,5 +1,5 @@
 ```message
-Sofia: My typo fix was a few commits ago, the fourth one before the newest I think. Can you open it without hunting for its id?
+Sofia: My typo fix was a few commits ago, I don't remember how many. Can you open it without copying its id? I'd like to see who made it and what it changed.
 ```
 
 You met `HEAD~1` in the `git show` lesson: the commit one before where you are. The
@@ -35,10 +35,9 @@ Every command that takes a commit also takes these names: `git show HEAD~2`,
 
 ---
 
-## Mission: Four Back
+## Mission: Count Back
 
-Open the commit four before the newest, by its place in the history, not its id, so
-that you see its author and what it changed.
+Open Sofia's typo fix by its place counted from the newest commit, not by its id, so that you see its author and what it changed.
 
 **Expected result**
 
