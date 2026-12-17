@@ -3,12 +3,34 @@ import { useTranslation } from 'react-i18next';
 import type { RunLesson } from '@cyberstars/shared/lesson';
 import { extensionOf, parseWebFiles } from '@cyberstars/shared/webFiles';
 import { MarkdownRenderer } from '../markdown/MarkdownRenderer';
+import { EDITABLE_LANGS } from './editableLangs';
+import { solutionParts } from './solutionParts';
+import { CodeCell } from './CodeCell';
 import { CodeEditor } from './CodeEditor';
+import { CopyButton } from './CopyButton';
 import { RunLessonContext } from './runLesson';
 
-function extractCodeFromSolution(solution: string): string {
-  const match = solution.match(/```[^\n]*\n([\s\S]*?)\n?```/);
-  return match ? match[1] : solution;
+// A block of the solution with a copy button: code in a language the lessons
+// run is a cell with Run, any other is coloured and read-only
+function SolutionCode({ code, lang, name }: { code: string; lang: string; name: string }) {
+  return (
+    <section>
+      {name && (
+        <h3 className="m-0 mb-2 text-[13px] font-mono font-semibold text-[var(--text2)]">{name}</h3>
+      )}
+      <div className="code-copy-host [&>*]:my-0">
+        {EDITABLE_LANGS.includes(lang) ? (
+          <CodeCell key={code} initialCode={code} language={lang} />
+        ) : (
+          // As tall as the copy button needs, so a one-line block holds it
+          <div className="border border-[var(--border)] rounded-[var(--radius-sm)] overflow-hidden bg-[rgba(13,17,23,0.3)]">
+            <CodeEditor value={code} language={lang} fontSize="13px" minHeight="38px" readOnly />
+          </div>
+        )}
+        <CopyButton text={() => code} />
+      </div>
+    </section>
+  );
 }
 
 export function SolutionModal({
@@ -40,7 +62,9 @@ export function SolutionModal({
   }, [onClose]);
 
   const canCompare = typeof currentCode === 'string';
-  const solutionCode = extractCodeFromSolution(solution);
+  const parts = solutionParts(solution);
+  const firstCode = parts.find((part) => 'code' in part);
+  const solutionCode = firstCode && 'code' in firstCode ? firstCode.code : solution;
   const userCode = currentCode ?? '';
   const editorLang = language ?? '';
 
@@ -99,8 +123,9 @@ export function SolutionModal({
               <div className="px-4 py-2 section-label border-b border-[var(--border)] bg-[rgba(30,30,40,0.3)]">
                 {t('lesson.solutionTitle')}
               </div>
-              <div className="bg-[rgba(13,17,23,0.3)]">
+              <div className="code-copy-host bg-[rgba(13,17,23,0.3)]">
                 <CodeEditor value={solutionCode} language={editorLang} fontSize="13px" readOnly />
+                <CopyButton text={() => solutionCode} />
               </div>
             </div>
           </div>
@@ -113,21 +138,30 @@ export function SolutionModal({
                   <h3 className="m-0 mb-2 text-[13px] font-mono font-semibold text-[var(--text2)]">
                     {file.path}
                   </h3>
-                  <div className="border border-[var(--border)] rounded-[var(--radius-sm)] overflow-hidden bg-[rgba(13,17,23,0.3)]">
+                  <div className="code-copy-host border border-[var(--border)] rounded-[var(--radius-sm)] overflow-hidden bg-[rgba(13,17,23,0.3)]">
                     <CodeEditor
                       value={file.content}
                       language={extensionOf(file.path)}
                       fontSize="13px"
                       readOnly
                     />
+                    <CopyButton text={() => file.content} />
                   </div>
                 </section>
               ))}
           </div>
         ) : (
-          <div className="px-6 py-4 lesson-body">
+          <div className="px-6 py-4 flex flex-col gap-4">
             <RunLessonContext.Provider value={runLesson}>
-              <MarkdownRenderer content={solution} />
+              {parts.map((part, i) =>
+                'code' in part ? (
+                  <SolutionCode key={i} {...part} />
+                ) : (
+                  <div key={i} className="lesson-body">
+                    <MarkdownRenderer content={part.text} />
+                  </div>
+                ),
+              )}
             </RunLessonContext.Provider>
           </div>
         )}

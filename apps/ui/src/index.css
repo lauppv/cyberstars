@@ -472,6 +472,9 @@ body {
 .tutor-code pre {
   padding-right: 40px;
 }
+.code-copy-host .cm-content {
+  padding-right: 36px;
+}
 .code-copy {
   position: absolute;
   top: 6px;
