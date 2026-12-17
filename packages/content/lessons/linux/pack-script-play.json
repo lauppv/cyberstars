@@ -1,0 +1,24 @@
+{
+  "paths": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  },
+  "pack": {
+    "cwd": "/home/student",
+    "files": [],
+    "dirs": [],
+    "commands": [
+      "mkdir -p /home/student",
+      "mkdir -p /home/student/pictures/photos && printf %s 'jpg\n' > /home/student/pictures/photos/beach.jpg",
+      "mkdir -p /home/student/pictures/photos && printf %s 'jpg\n' > /home/student/pictures/photos/mountains.jpg",
+      "mkdir -p /home/student && printf %s 'name=$(basename \"$1\")\ntar -czf \"$name.tar.gz\" -C \"$(dirname \"$1\")\" \"$name\"\n' > /home/student/pack.sh",
+      "find /home/student/pack.sh /home/student/pictures -exec touch -h -d '2026-03-02 09:00' {} +"
+    ],
+    "filePanel": true
+  }
+}
