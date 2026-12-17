@@ -31,6 +31,12 @@
     },
     {
       "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p HEAD:file1",
+      "expected": "one, longer",
+      "label": "No typo of yours went into a commit"
+    },
+    {
+      "kind": "command_output",
       "cmd": "git -C cyberstars diff-index --name-only HEAD -- file1 | wc -l",
       "expected": "0",
       "label": "Your typos in file1 are gone"

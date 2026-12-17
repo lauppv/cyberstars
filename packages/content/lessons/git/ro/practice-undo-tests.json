@@ -31,6 +31,12 @@
     },
     {
       "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p HEAD:file1",
+      "expected": "one, longer",
+      "label": "Nicio greșeală de tipar n-a intrat într-un commit"
+    },
+    {
+      "kind": "command_output",
       "cmd": "git -C cyberstars diff-index --name-only HEAD -- file1 | wc -l",
       "expected": "0",
       "label": "Greșelile tale din file1 au dispărut"
