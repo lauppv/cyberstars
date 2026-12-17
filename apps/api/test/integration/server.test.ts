@@ -173,6 +173,9 @@ describe('saving a minute', () => {
 
   it('measures the machine: shares between 0 and 100, the CPU from the second reading on', async () => {
     await serverHealth.measure(at(11, 0));
+    // /proc/stat counts in 10 ms ticks: right away the CPU time may not have
+    // moved yet, and then there is no share to give
+    await new Promise((r) => setTimeout(r, 100));
     const second = await serverHealth.measure(at(11, 1));
     expect(second.cpu).toBeGreaterThanOrEqual(0);
     expect(second.cpu).toBeLessThanOrEqual(100);
