@@ -1,0 +1,23 @@
+{
+  "disk": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  },
+  "usage": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "cd /home/student/practice && mkdir -p photos/2024 photos/2025",
+      "cd /home/student/practice && head -c 307200 /dev/zero > photos/2024/album.jpg",
+      "cd /home/student/practice && head -c 122880 /dev/zero > photos/2025/album.jpg",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}

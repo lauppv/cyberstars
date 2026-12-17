@@ -4,14 +4,23 @@ date îngheață. Două comenzi găsesc spațiul.
 **df** (disk free) arată fiecare disc: mărimea lui, cât e folosit, cât a rămas și unde e
 montat. `-h` scrie mărimile pentru oameni, în K, M și G:
 
+Încearcă în terminalul de exercițiu de mai jos:
+
+```playground
+disk
+```
+
 ```bash
 df -h ~
 ```
 
 ```text
-Filesystem  Size  Used Avail Use% Mounted on
-tmpfs        16M  9.1M  7.0M  57% /home/student
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs            16M     0   16M   0% /home/student
 ```
+
+Folderul tău acasă e aici un disc mic, de 16 MB, încă gol. Creează un fișier și
+rulează din nou: `Used` crește.
 
 Dacă primește o cale, `df` arată doar discul pe care e acea cale.
 
@@ -19,14 +28,21 @@ Dacă primește o cale, `df` arată doar discul pe care e acea cale.
 total pentru fiecare nume, în loc de fiecare folder din el, iar `-h` îl face din nou ușor
 de citit:
 
+```playground
+usage
+```
+
 ```bash
 du -sh photos/*
 ```
 
 ```text
-1.2G    photos/2024
-340M    photos/2025
+300K	photos/2024
+120K	photos/2025
 ```
+
+Două foldere cu poze, fiecare cu totalul lui. Apoi `du -sh * | sort -h` dă aici o
+singură linie, `420K photos`, pentru că `photos` e singurul nume din folder.
 
 `du -sh * | sort -h` pune cel mai mare la final: cel mai rapid mod de a afla ce umple un
 disc.
