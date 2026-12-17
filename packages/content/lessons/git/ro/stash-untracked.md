@@ -47,6 +47,9 @@ Pune deoparte toată munca ta, inclusiv `search.html` cel nou, ca în următorul
 intre doar fix-ul. Schimbă `Lern` în `Learn` în `README.md` și fă commit doar cu asta,
 cu mesajul `Fix a typo in the README`. Apoi adu-ți înapoi toată munca.
 
+`README.md` are mai multe rânduri, așa că nu-l scrie din nou cu `echo`: Maya zice că era
+bine chiar înainte de ultimul ei commit, așa că ia fișierul de acolo.
+
 **Rezultat așteptat**
 
 Cel mai nou commit repară doar README-ul; `search.html` și culorile tale din

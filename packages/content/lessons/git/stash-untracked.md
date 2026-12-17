@@ -47,6 +47,9 @@ Put away all your work, the new `search.html` included, so nothing but the fix g
 the next commit. Fix `Lern` to `Learn` in `README.md` and commit only that, with the
 message `Fix a typo in the README`. Then bring all your work back.
 
+`README.md` has more than one line, so don't write it again with `echo`: Maya says it was
+right before her last commit, so take the file back from there.
+
 **Expected result**
 
 The newest commit fixes the README alone; `search.html` and your colours in `style.css`
