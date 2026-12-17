@@ -15,7 +15,7 @@ release
 
 ```text
 CONFLICT (content): Merge conflict in home.html
-error: could not apply 1ab2460... Fix the hello line
+error: could not apply b4d1002... Fix the hello line
 ```
 
 Știi restul: faci fișierul să spună ce trebuie, fără marcaje, și îi dai `git add`. Un
@@ -35,10 +35,10 @@ arată:
 
 ```text
 <<<<<<< HEAD
-  <p>Try anything here. v1.0</p>
+<h1>Practice</h1> <p>Try anything here. v1.0</p>
 =======
-  <p>Try anything here, nothing breaks.</p>
->>>>>>> 1ab2460 (Fix the hello line)
+<h1>Practice</h1> <p>Try anything here, nothing breaks.</p>
+>>>>>>> b4d1002 (Fix the hello line)
 ```
 
 ---
