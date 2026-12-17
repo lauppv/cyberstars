@@ -1,5 +1,7 @@
 ```message
-Oliver: file5 al meu e pe add-file5. Între timp, Sofia a adăugat file4 pe main. Îmi poți face merge la branch în main?
+Oliver: file5 al meu e pe branch-ul meu.
+Camille: Și file6 al meu, pe al meu.
+Maya: M-am uitat la amândouă, sunt bune. Adu-le pe amândouă în main. Apropo, Sofia a adăugat între timp file4 pe main.
 ```
 
 Acum cazul mai greu. Când **ambele** branch-uri au primit commit-uri noi de când s-au
@@ -255,11 +257,10 @@ mesajul lui.
 
 ---
 
-## Misiune: file5 intră în main
+## Misiune: Două branch-uri intră în main
 
-Fă merge la `add-file5` al lui Oliver în `main`.
+Fă merge la branch-urile lui Oliver și al Camillei în `main`.
 
 **Rezultat așteptat**
 
-Cel mai nou commit de pe `main` e un commit de merge, cu `Add file4` al Sofiei și
-`Add file5` al lui Oliver ca cei doi părinți ai lui.
+`main` are munca ambelor branch-uri, cu commit-uri de merge, și `file4` al Sofiei.

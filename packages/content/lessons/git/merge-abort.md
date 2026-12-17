@@ -1,5 +1,5 @@
 ```message
-Maya: Stop! Don't finish that merge. Camille and Diego are still talking about file1. Put main back as it was before the merge, we'll do it tomorrow.
+Maya: Stop! Whatever you started there, don't finish it. Camille and Diego are still talking about file1. Put main back exactly as it was, we'll do it tomorrow.
 ```
 
 You started a merge, got a conflict, and now you don't want to go on. Maybe you don't
@@ -45,9 +45,8 @@ two branches calmly, and try again.
 
 ## Mission: Not Today
 
-A merge of `edit-file1` is half done, with a conflict in `file1`. Back out of it.
+Something is half done in your repository. Find out what, and back out of it.
 
 **Expected result**
 
-`git status` says the working tree is clean, and `main` is on Diego's commit, as it
-was before the merge.
+`git status` says the working tree is clean, and `main` is on the same commit as before.

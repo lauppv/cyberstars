@@ -1,5 +1,7 @@
 ```message
-Oliver: My file5 is on add-file5. Sofia added file4 on main in the meantime. Can you merge my branch into main?
+Oliver: My file5 is on my branch.
+Camille: And my file6 on mine.
+Maya: I've looked at both, they're good. Bring them both into main. Sofia added file4 on main in the meantime, by the way.
 ```
 
 Now the harder case. When **both** branches got new commits since they split, Git can't
@@ -253,11 +255,10 @@ would let you change it in a text editor. This terminal has none, so it keeps it
 
 ---
 
-## Mission: file5 Joins main
+## Mission: Two Branches Join main
 
-Merge Oliver's `add-file5` into `main`.
+Merge Oliver's and Camille's branches into `main`.
 
 **Expected result**
 
-The newest commit on `main` is a merge commit, with Sofia's `Add file4` and
-Oliver's `Add file5` as its two parents.
+`main` has both branches' work, with merge commits, and Sofia's `file4` too.

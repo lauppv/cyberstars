@@ -2,15 +2,21 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars rev-parse --short main",
-      "expected": "2ac57bf",
-      "label": "main e pe commit-ul Sofiei"
+      "cmd": "git -C cyberstars log -1 --format=%s main",
+      "expected": "Fix file3",
+      "label": "main e pe reparația Sofiei"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars rev-list --merges --count main",
       "expected": "0",
       "label": "Nu s-a făcut niciun commit de merge"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars merge-base --is-ancestor try-file3 main || echo out",
+      "expected": "out",
+      "label": "Experimentul nu e în main"
     }
   ],
   "requires": [
