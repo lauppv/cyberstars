@@ -11,7 +11,7 @@ export interface ConversationParticipant {
 
 // Raw per-user reaction rows; the client groups by emoji and derives `active`
 // from its own user id, so the same payload works for both participants (no
-// per-viewer shaping server-side, unlike the forum's grouped DTO).
+// per-viewer shaping server-side).
 export interface MessageReactionDTO {
   emoji: string;
   userId: number;
