@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import '../i18n';
 import type { Course } from '@cyberstars/shared/lesson';
 import type { AlmanacArticle } from '@cyberstars/shared/almanac';
@@ -230,5 +230,41 @@ describe('summary', () => {
 
   it('is empty when there is no prose', () => {
     expect(summary('```c\nint x;\n```')).toBe('');
+  });
+});
+
+// The pages with the Embedded Programming course open or closed: the shared
+// flags are read once, when the course lists are made, so each case loads
+// them again with the flag set
+async function pagesWithEmbedded(open: boolean) {
+  vi.resetModules();
+  vi.doMock('@cyberstars/shared/features', async (original) => {
+    const real = await original<typeof import('@cyberstars/shared/features')>();
+    return { ...real, PREVIEW_FEATURES: { ...real.PREVIEW_FEATURES, embeddedCourse: !open } };
+  });
+  await import('../i18n');
+  const fresh = await import('./pages');
+  vi.doUnmock('@cyberstars/shared/features');
+  const built = fresh.buildPages({
+    ...source,
+    courses: [...source.courses, course('embedded', 'Embedded Programming', ['blink'])],
+  });
+  return built.map((p) => p.path);
+}
+
+describe('the Embedded Programming course in the pre-rendered pages (#763)', () => {
+  it('has no page while the course is closed', async () => {
+    const paths = await pagesWithEmbedded(false);
+    expect(paths).not.toContain('/courses/embedded');
+    expect(paths).not.toContain('/lesson/embedded/blink');
+    expect(paths).toContain('/courses/python');
+  });
+
+  it('has its course page and its lessons, in both languages, once it is open', async () => {
+    const paths = await pagesWithEmbedded(true);
+    for (const path of ['/courses/embedded', '/lesson/embedded/blink']) {
+      expect(paths).toContain(path);
+      expect(paths).toContain(`/ro${path}`);
+    }
   });
 });
