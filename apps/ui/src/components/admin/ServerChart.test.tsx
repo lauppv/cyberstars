@@ -91,4 +91,13 @@ describe('serverTicks', () => {
     const labels = serverTicks(week, 30, 1200, 'en-GB').map((l) => l.label);
     expect(labels).toEqual(['10 Dec', '11 Dec', '12 Dec', '13 Dec', '14 Dec', '15 Dec', '16 Dec']);
   });
+
+  it('names each day at its first point when no point falls on midnight', () => {
+    // 2-hour points from 01:00, as in Romania in summer (UTC+3, even UTC hours)
+    const start = new Date(2026, 6, 1, 1, 0).getTime();
+    const month = Array.from({ length: 36 }, (_, i) => ({ t: start + i * 2 * 60 * 60 * 1000 }));
+    const ticks = serverTicks(month, 120, 1200, 'en-GB');
+    expect(ticks.map((l) => l.label)).toEqual(['2 Jul', '3 Jul']);
+    expect(ticks.map((l) => new Date(month[l.i].t).getHours())).toEqual([1, 1]);
+  });
 });
