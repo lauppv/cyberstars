@@ -27,11 +27,28 @@ care shell-ul își ține comenzile, nu în folderul în care ești, și nu e g�
 mai târziu schimbă asta). Orice cale merge: și `~/tools/hello.sh` sau
 `../tools/hello.sh`.
 
-Fără `+x`, răspunsul e cinstit:
+Fără `+x`, răspunsul e cinstit: `Permission denied`.
+
+Încearcă totul în folderul de exercițiu de mai jos, unde `hello.sh` are shebang, dar încă
+nu are `x`. Rulează întâi `./hello.sh` și citește răspunsul, apoi:
+
+```playground
+run
+```
+
+```bash
+chmod +x hello.sh
+./hello.sh
+```
 
 ```text
-bash: ./hello.sh: Permission denied
+Files here:
+hello.sh
+notes.txt
 ```
+
+`chmod` n-a afișat nimic, iar acum scriptul rulează după calea lui. Scrie doar
+`hello.sh`, fără `./`: `command not found`.
 
 `ls -l` arată schimbarea: `-rw-r--r--` devine `-rwxr-xr-x`, câte un `x` pentru fiecare
 fel de utilizator. Partea Uși încuiate explică acele litere.

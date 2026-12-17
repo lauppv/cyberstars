@@ -28,11 +28,28 @@ places the shell keeps its commands, not in the folder you are in, and isn't fou
 later lesson changes that). Any path works: `~/tools/hello.sh` or
 `../tools/hello.sh` too.
 
-Without `+x` the answer is honest:
+Without `+x` the answer is honest: `Permission denied`.
+
+Try it all in the practice folder below, where `hello.sh` has its shebang but no `x`
+yet. Run `./hello.sh` first and read the answer, then:
+
+```playground
+run
+```
+
+```bash
+chmod +x hello.sh
+./hello.sh
+```
 
 ```text
-bash: ./hello.sh: Permission denied
+Files here:
+hello.sh
+notes.txt
 ```
+
+`chmod` printed nothing, and now the script runs by its path. Type `hello.sh` alone,
+without `./`: `command not found`.
 
 `ls -l` shows the change: `-rw-r--r--` becomes `-rwxr-xr-x`, an `x` for each kind of
 user. The Locked Doors part explains those letters.
