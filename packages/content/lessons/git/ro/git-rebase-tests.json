@@ -21,8 +21,26 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars rev-parse --short main",
-      "expected": "c44f2e1",
+      "expected": "400acba",
       "label": "main nu s-a mutat"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars rev-parse main; git -C cyberstars merge-base main links) | sort -u | wc -l",
+      "expected": "1",
+      "label": "links pornește de la cel mai nou main"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log --format=%s main..links",
+      "expected": "Point to the lessons in the README",
+      "label": "links își are încă commit-ul"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-list --merges --count links",
+      "expected": "0",
+      "label": "links n-are niciun commit de merge"
     }
   ],
   "requires": [

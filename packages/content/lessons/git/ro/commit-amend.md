@@ -1,5 +1,5 @@
 ```message
-Camille: Ultimul tău commit zice "pgae" și nu are contact.css, așa că pagina n-are stil. Încă nu i-ai dat push, nu? Atunci repară pur și simplu commit-ul ăla.
+Camille: Ultimul tău commit are o greșeală de scriere în mesaj și îi lipsește un fișier, așa că pagina de contact n-are stil. Nu i-ai dat încă push, nu? Atunci repară doar commit-ul ăla.
 ```
 
 Ai făcut un commit și imediat după ai văzut greșeala: o greșeală de scriere în mesaj sau
@@ -64,10 +64,8 @@ trimis pe server.
 
 ## Misiune: Repară ultimul commit
 
-Repară-ți ultimul commit: mesajul lui trebuie să fie `Add the contact page` și
-trebuie să conțină și `contact.css`. Trebuie să rămână un singur commit.
+Repară-ți ultimul commit: un mesaj fără greșeală și toate fișierele de care are nevoie pagina de contact. Trebuie să rămână un singur commit.
 
 **Rezultat așteptat**
 
-`git log` arată `Add the contact page` chiar deasupra lui `Add a footer`, cu
-`contact.html` și `contact.css`.
+`git log` arată un singur commit cu pagina de contact, chiar peste `Add a footer`, cu un mesaj corect și ambele fișiere ale paginii.
