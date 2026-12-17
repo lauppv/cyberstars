@@ -1,0 +1,25 @@
+{
+  "sum": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s '%PDF-1.4 the yearly report\n' > /home/student/practice/report.pdf",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  },
+  "check": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s '%PDF-1.4 the yearly report\n' > /home/student/practice/report.pdf",
+      "mkdir -p /home/student/practice && printf %s '%PDF-1.4 the slides\n' > /home/student/practice/slides.pdf",
+      "cd /home/student/practice && sha256sum *.pdf > SHA256SUMS",
+      "cd /home/student/practice && echo \"one more line\" >> slides.pdf",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}

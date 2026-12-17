@@ -3,16 +3,32 @@ control** (checksum) e un număr lung calculat din fiecare octet al unui fișier
 singur octet și numărul e complet altul. Doi oameni care primesc același număr au același
 fișier.
 
+Încearcă în folderul de exercițiu de mai jos:
+
+```playground
+sum
+```
+
 ```bash
 sha256sum report.pdf
 ```
 
 ```text
-9f2c4e...a71b  report.pdf
+d3172505f1f62a5c94f5a58947cea465adcf29b6a9e1644a2e6a37d1df682d8f  report.pdf
 ```
+
+64 de semne, apoi numele. Rulează din nou: același număr. Adaugă un caracter în fișier,
+`echo x >> report.pdf`, și rulează încă o dată: un număr complet diferit.
 
 Salvezi liniile într-un fișier, îl trimiți cu fișierele, iar cealaltă parte le verifică pe
 toate cu `-c`:
+
+În folderul de exercițiu de mai jos, `SHA256SUMS` a fost făcut deja, iar apoi s-a adăugat
+o linie în `slides.pdf`. Rulează doar a doua linie, verificarea:
+
+```playground
+check
+```
 
 ```bash
 sha256sum *.pdf > SHA256SUMS
@@ -27,6 +43,7 @@ sha256sum: WARNING: 1 computed checksum did NOT match
 
 `OK` înseamnă că fișierul e exact cel din care s-a făcut suma; `FAILED` înseamnă că nu e.
 Descărcările Linux-ului însuși vin cu un astfel de fișier, din același motiv.
+`cat SHA256SUMS` arată cele două linii pe care le-a citit verificarea.
 
 ---
 
