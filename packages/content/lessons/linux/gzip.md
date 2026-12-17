@@ -1,9 +1,20 @@
 `tar` puts files together but doesn't make them smaller. **gzip** does: text often
 shrinks to a tenth of its size.
 
+In the practice folder below, `big.log` has 400 lines, 10,400 bytes; `ls -l` shows it.
+Then:
+
+```playground
+compress
+```
+
 ```bash
 gzip big.log
 ```
+
+`ls -l` shows `big.log.gz` alone, 258 bytes: the same lines repeat, so they pack very
+small. `zcat big.log.gz | head -n 2` reads its first lines, and `gunzip big.log.gz`
+brings `big.log` back.
 
 `big.log` is **replaced** by `big.log.gz`. `gunzip big.log.gz` (or `gzip -d`) brings it
 back. `-k` keeps the original beside the compressed one.
@@ -20,10 +31,17 @@ usual tools:
 `tar` and `gzip` are used together so often that `tar` can do both: `z` compresses the
 archive as it is made, and unpacks it again.
 
+```playground
+tar
+```
+
 ```bash
 tar -czf photos.tar.gz photos
 tar -xzf photos.tar.gz
 ```
+
+Run the first line, then `ls`: `photos.tar.gz` is there. `tar -tzf photos.tar.gz` lists
+it, with a `z` for the compression.
 
 A `.tar.gz` (or `.tgz`) is the usual way to share a folder on Linux.
 
