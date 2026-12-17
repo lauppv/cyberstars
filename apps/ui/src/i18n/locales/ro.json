@@ -227,6 +227,31 @@
       "historyError": "Sondajele trimise până acum nu s-au putut încărca.",
       "voters": "Au votat {{voters}} din {{recipients}}",
       "ignored": "Văzut, fără vot: {{ignored}} · Nedeschis încă: {{unopened}}"
+    },
+    "server": {
+      "title": "Server",
+      "hint": "Măsurat de API o dată pe minut. Fiecare punct arată cel mai rău minut din el.",
+      "range24": "24 de ore",
+      "range168": "7 zile",
+      "range720": "30 de zile",
+      "cpu": "CPU folosit (%)",
+      "memory": "Memorie folosită (%)",
+      "load_one": "Load pe 1 minut (1 nucleu)",
+      "load_few": "Load pe 1 minut ({{count}} nuclee)",
+      "load_other": "Load pe 1 minut ({{count}} de nuclee)",
+      "disk": "Disc folosit (%)",
+      "stall": "Cel mai lung blocaj al API-ului (ms)",
+      "busy": "Sandboxuri ocupate, din {{max}}",
+      "turnedAway": "Rulări refuzate, server ocupat",
+      "cpuHigh": "CPU peste {{percent}}% minim {{minutes}} min",
+      "stalls": "Blocaje ale API-ului de {{seconds}} s sau mai mult",
+      "downMinutes": "Minute cu API-ul oprit",
+      "starts": "Porniri ale API-ului",
+      "turnedAwayCount": "Rulări refuzate",
+      "busyPeak": "Maxim sandboxuri ocupate",
+      "startsHint": "Linia punctată arată când a pornit API-ul (un deploy sau un restart).",
+      "noneYet": "Nimic măsurat încă. API-ul scrie primul minut la cam un minut după ce pornește.",
+      "notMeasured": "Nemăsurat"
     }
   },
   "lang": {
