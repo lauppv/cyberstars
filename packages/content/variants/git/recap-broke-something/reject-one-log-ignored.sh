@@ -1,4 +1,4 @@
-git restore index.html
+git restore file1
 git revert --no-edit HEAD
 printf 'debug.log\n' > .gitignore
 git rm -q --cached server.log

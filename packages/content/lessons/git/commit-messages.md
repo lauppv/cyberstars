@@ -26,10 +26,10 @@ line after the subject and write as much as you need. This longer part is called
 **body**. With `git commit -m`, a second `-m` gives the body:
 
 ```bash
-git commit -m "Sort the scores by points" -m "Alex has more points than Sam now."
+git commit -m "Say when to water the plants" -m "Once a week is enough for them."
 ```
 
-Try it in the playground. A change to `scores.txt` already waits in the staging area of
+Try it in the playground. A change to `note3` already waits in the staging area of
 the practice repository. Make the commit with a subject and a body, then look at it with
 `git log -1`, which shows only the newest commit:
 
@@ -42,9 +42,9 @@ commit 5783d623089cee21828fd8d81fcf7d1fb0c7c643
 Author: You <you@example.com>
 Date:   Mon Dec 14 07:36:25 2026 +0000
 
-    Sort the scores by points
+    Say when to water the plants
 
-    Alex has more points than Sam now.
+    Once a week is enough for them.
 ```
 
 The subject comes first, then the empty line, then the body. Your id and date are
@@ -55,9 +55,8 @@ only the subject.
 
 ## Mission: Two Clear Commits
 
-You have two unrelated changes: a footer style in `style.css` and a new player in
-`leaderboard.txt`. Commit them as two commits, one per file, each with a message that
-follows the rules above.
+You have two unrelated changes, one in `file1` and one in `file3`. Commit them as two
+commits, one per file, each with a message that follows the rules above.
 
 **Expected result**
 

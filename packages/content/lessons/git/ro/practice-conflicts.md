@@ -1,6 +1,6 @@
 ```message
-Camille: Branch-ul meu new-colours se bate cap în cap cu munca lui Diego de pe main, de data asta în două fișiere.
-Maya: Am decis la ședință: păstrăm titlul lui Diego, "CyberStars: Learn by Doing", dar culoarea de fundal a Camillei, #101826. Poți face merge așa?
+Camille: Branch-ul meu camille-edits se bate cap în cap cu munca lui Diego de pe main, de data asta în două fișiere.
+Maya: Am decis la ședință: păstrăm file1 al lui Diego, dar file2 al Camillei. Poți face merge așa?
 ```
 
 Un merge poate avea conflicte în mai multe fișiere deodată. Git se oprește și le arată
@@ -13,17 +13,17 @@ two-files
 ```
 
 ```text
-Auto-merging colours.css
-CONFLICT (content): Merge conflict in colours.css
-Auto-merging home.html
-CONFLICT (content): Merge conflict in home.html
+Auto-merging note1
+CONFLICT (content): Merge conflict in note1
+Auto-merging note2
+CONFLICT (content): Merge conflict in note2
 Automatic merge failed; fix conflicts and then commit the result.
 ```
 
 Rezolvi fiecare fișier separat, și faci commit-ul de merge doar după ce le-ai rezolvat
 pe toate. Pentru fiecare fișier poți:
 
-- să-l editezi în panoul de fișiere, păstrând ce vrei și ștergând marcajele;
+- să scrii rândul pe care îl vrei cu `echo "..." > <file>`, care ia și marcajele;
 - sau să iei o parte întreagă: `git checkout --ours <file>` păstrează branch-ul pe care
   ești, iar `git checkout --theirs <file>` branch-ul care vine.
 
@@ -35,11 +35,10 @@ merge-ul.
 
 ## Misiune: Două fișiere, două alegeri
 
-Fă merge la `new-colours` în `main`. În `index.html` păstrează titlul lui Diego, de pe
-`main`; în `style.css` păstrează culoarea de fundal a Camillei, de pe `new-colours`.
+Fă merge la `camille-edits` în `main`. În `file1` păstrează rândul lui Diego, de pe
+`main`; în `file2` păstrează rândul Camillei, de pe `camille-edits`.
 
 **Rezultat așteptat**
 
-Un commit de merge pe `main`, în care `index.html` are
-`<h1>CyberStars: Learn by Doing</h1>`, `style.css` are `background: #101826;` și nu e
-niciun marcaj de conflict nicăieri.
+Un commit de merge pe `main`, în care `file1` spune `one, by Diego`, `file2` spune
+`two, by Camille` și nu e niciun marcaj de conflict nicăieri.

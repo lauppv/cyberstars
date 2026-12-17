@@ -30,13 +30,12 @@
     "git init -q --bare '/home/student/server/cyberstars.git'",
     "git -C '/home/student/.team' push -q '/home/student/server/cyberstars.git' main",
     "git -C '/home/student/.team' switch -q -c profile-page main",
-    "printf %s '<!DOCTYPE html>\n<html>\n<head>\n  <title>Profile</title>\n</head>\n<body>\n  <h1>Your profile</h1>\n</body>\n</html>\n' > '/home/student/.team/profile.html'",
+    "printf %s '<h1>Your profile</h1>\n' > '/home/student/.team/profile.html'",
     "git -C '/home/student/.team' add -A",
     "GIT_AUTHOR_NAME='Diego Herrera' GIT_AUTHOR_EMAIL=diego@example.com GIT_AUTHOR_DATE=2026-03-09T09:40:00+0000 GIT_COMMITTER_NAME='Diego Herrera' GIT_COMMITTER_EMAIL=diego@example.com GIT_COMMITTER_DATE=2026-03-09T09:40:00+0000 git -C '/home/student/.team' commit -q -m 'Add the profile page'",
     "git -C '/home/student/.team' push -q '/home/student/server/cyberstars.git' profile-page",
     "git -C '/home/student/.team' switch -q main",
     "git clone -q '/home/student/server/cyberstars.git' '/home/student/cyberstars'",
     "rm -rf '/home/student/.team'"
-  ],
-  "filePanel": true
+  ]
 }

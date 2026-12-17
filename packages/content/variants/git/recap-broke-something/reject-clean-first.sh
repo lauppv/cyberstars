@@ -1,4 +1,4 @@
-git restore index.html
+git restore file1
 git revert --no-edit HEAD
 git clean -fd
 printf '*.log\n' > .gitignore

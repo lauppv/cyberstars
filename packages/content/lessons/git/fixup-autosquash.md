@@ -84,7 +84,7 @@ It rewrites history, so use it only on commits nobody else has, or with
 ## Mission: Fix It Where It Belongs
 
 Fix `Daliy` to `Daily` in `quiz/index.html` inside the commit `Add the quiz page`, so the
-branch still has its three commits.
+branch still has its three commits. The page is one line, so `echo` can write it again.
 
 **Expected result**
 

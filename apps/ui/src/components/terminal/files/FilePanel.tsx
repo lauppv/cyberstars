@@ -11,15 +11,9 @@ import {
   Link2,
   Save,
 } from 'lucide-react';
-import {
-  FILE_PANEL_LIMITS,
-  type GitRepo,
-  type TerminalFilesView,
-} from '@cyberstars/shared/terminal';
+import { FILE_PANEL_LIMITS, type TerminalFilesView } from '@cyberstars/shared/terminal';
 import { CodeEditor } from '../../code/CodeEditor';
 import { ResizeHandle } from '../../ui/ResizeHandle';
-import { BranchName, FilesCut, StateWords } from '../git/FileStates';
-import { filesInHome } from '../git/filePlaces';
 import { buildFileTree, editorLanguage, type FileNode } from './fileTree';
 import { useOpenFile, type FileMessage, type ReadFile, type SaveFile } from './useOpenFile';
 
@@ -29,8 +23,7 @@ import { useOpenFile, type FileMessage, type ReadFile, type SaveFile } from './u
 // sandbox. New files, folders and deletes stay the terminal's. The panel
 // folds away, the choice kept on the device; in a narrow pane the list and the
 // editor take turns. A new session (Reset, another lesson) gets a new panel,
-// with nothing open. In a Git lesson each file of the repository has where it
-// is now beside its name (`repo`), and a deleted one Git still knows is listed.
+// with nothing open.
 
 const FOLDED_KEY = 'cyberstars.terminalFiles.folded';
 const SIZE_KB = FILE_PANEL_LIMITS.fileBytes / 1024;
@@ -45,8 +38,6 @@ function readFolded(): boolean {
 
 interface Props {
   files: TerminalFilesView;
-  // A Git lesson's repository, when it is in the home folder
-  repo?: GitRepo;
   onRead: ReadFile;
   onSave: SaveFile;
   // Called as the student types in the editor
@@ -69,16 +60,7 @@ export interface OpenFileState {
   unsaved: boolean;
 }
 
-export function FilePanel({
-  files,
-  repo,
-  onRead,
-  onSave,
-  onEdit,
-  onOpenChange,
-  split,
-  guard,
-}: Props) {
+export function FilePanel({ files, onRead, onSave, onEdit, onOpenChange, split, guard }: Props) {
   const { t } = useTranslation();
   const [folded, setFolded] = useState(readFolded);
   const [closedFolders, setClosedFolders] = useState<Set<string>>(() => new Set());
@@ -91,27 +73,7 @@ export function FilePanel({
     onOpenChange(openPath === null ? null : { path: openPath, unsaved: dirty });
     return () => onOpenChange(null);
   }, [onOpenChange, openPath, dirty]);
-  const states = useMemo(
-    () => new Map(repo ? filesInHome(repo).map((f) => [f.path, f.states]) : []),
-    [repo],
-  );
-  const { tree, gone } = useMemo(() => {
-    if (files.kind !== 'files') return { tree: [], gone: new Set<string>() };
-    const here = new Set(files.entries.map((e) => e.path));
-    // Deleted from the folder, and not yet from the last commit, or still in
-    // conflict
-    const gone = [...states]
-      .filter(
-        ([path, s]) =>
-          !here.has(path) &&
-          s.some(({ place, change }) => change === 'deleted' || place === 'conflict'),
-      )
-      .map(([path]) => ({ path, kind: 'other' as const, version: '' }));
-    return {
-      tree: buildFileTree([...files.entries, ...gone]),
-      gone: new Set(gone.map((e) => e.path)),
-    };
-  }, [files, states]);
+  const tree = useMemo(() => (files.kind === 'files' ? buildFileTree(files.entries) : []), [files]);
 
   const toggle = () => {
     setFolded((was) => {
@@ -133,17 +95,6 @@ export function FilePanel({
   const say = (message: FileMessage) =>
     'text' in message ? message.text : t(message.key, { name: message.path, size: SIZE_KB });
 
-  const wordsOf = (path: string) => {
-    const own = states.get(path);
-    return (
-      own && (
-        <span className="shrink-0 pr-3 text-[12px]">
-          <StateWords states={own} />
-        </span>
-      )
-    );
-  };
-
   const row = (node: FileNode, depth: number) => {
     const pad = { paddingLeft: 8 + depth * 12 };
     if (node.kind === 'folder') {
@@ -151,29 +102,26 @@ export function FilePanel({
       const Chevron = closed ? ChevronRight : ChevronDown;
       return (
         <li key={node.path}>
-          <div className="flex items-center hover:bg-[var(--glass)]">
-            <button
-              type="button"
-              aria-expanded={!closed}
-              onClick={() =>
-                setClosedFolders((was) => {
-                  const next = new Set(was);
-                  if (closed) next.delete(node.path);
-                  else next.add(node.path);
-                  return next;
-                })
-              }
-              style={pad}
-              className="flex-1 min-w-0 flex items-center gap-1.5 py-1 pr-2 text-left text-[12px] font-mono text-[var(--text2)] bg-transparent border-none cursor-pointer"
-            >
-              <Chevron size={12} aria-hidden="true" className="shrink-0 text-[var(--text3)]" />
-              <Folder size={13} aria-hidden="true" className="shrink-0 text-[var(--text3)]" />
-              <span className="truncate" title={node.path}>
-                {node.name}
-              </span>
-            </button>
-            {wordsOf(node.path)}
-          </div>
+          <button
+            type="button"
+            aria-expanded={!closed}
+            onClick={() =>
+              setClosedFolders((was) => {
+                const next = new Set(was);
+                if (closed) next.delete(node.path);
+                else next.add(node.path);
+                return next;
+              })
+            }
+            style={pad}
+            className="w-full flex items-center gap-1.5 py-1 pr-2 text-left text-[12px] font-mono text-[var(--text2)] hover:bg-[var(--glass)] bg-transparent border-none cursor-pointer"
+          >
+            <Chevron size={12} aria-hidden="true" className="shrink-0 text-[var(--text3)]" />
+            <Folder size={13} aria-hidden="true" className="shrink-0 text-[var(--text3)]" />
+            <span className="truncate" title={node.path}>
+              {node.name}
+            </span>
+          </button>
           {!closed && node.children.length > 0 && (
             <ul className="list-none m-0 p-0">{node.children.map((c) => row(c, depth + 1))}</ul>
           )}
@@ -185,22 +133,17 @@ export function FilePanel({
     const Icon =
       node.kind === 'link' ? Link2 : editorLanguage(node.path) === 'text' ? FileText : FileCode;
     return (
-      <li
-        key={node.path}
-        className={`flex items-center ${isOpen ? 'bg-[var(--surface)]' : openable ? 'hover:bg-[var(--glass)]' : ''}`}
-      >
+      <li key={node.path}>
         <button
           type="button"
           disabled={!openable}
           title={
-            openable || gone.has(node.path)
-              ? node.path
-              : t(`terminalFiles.notOpenable.${node.kind}`, { name: node.path })
+            openable ? node.path : t(`terminalFiles.notOpenable.${node.kind}`, { name: node.path })
           }
           aria-current={isOpen ? 'true' : undefined}
           onClick={() => pick(node.path)}
           style={{ paddingLeft: pad.paddingLeft + 18 }}
-          className={`flex-1 min-w-0 flex items-center gap-1.5 py-1 pr-2 text-left text-[12px] font-mono border-none bg-transparent ${isOpen ? 'text-[var(--text)]' : 'text-[var(--text2)]'} ${openable ? 'cursor-pointer' : 'cursor-default opacity-60'}`}
+          className={`w-full flex items-center gap-1.5 py-1 pr-2 text-left text-[12px] font-mono border-none ${isOpen ? 'bg-[var(--surface)] text-[var(--text)]' : 'bg-transparent text-[var(--text2)] hover:bg-[var(--glass)]'} ${openable ? 'cursor-pointer' : 'cursor-default opacity-60'}`}
         >
           <Icon size={13} aria-hidden="true" className="shrink-0 text-[var(--text3)]" />
           <span className="truncate">{node.name}</span>
@@ -212,7 +155,6 @@ export function FilePanel({
             />
           )}
         </button>
-        {wordsOf(node.path)}
       </li>
     );
   };
@@ -227,11 +169,6 @@ export function FilePanel({
       {tree.length > 0 && <ul className="list-none m-0 p-0">{tree.map((n) => row(n, 0))}</ul>}
       {files.kind === 'files' && files.cut && (
         <Note>{t('terminalFiles.cut', { count: FILE_PANEL_LIMITS.entries })}</Note>
-      )}
-      {repo?.cut?.files && (
-        <div className="px-3">
-          <FilesCut repo={repo} />
-        </div>
       )}
     </nav>
   );
@@ -348,7 +285,6 @@ export function FilePanel({
         >
           <FolderOpen size={14} strokeWidth={1.75} className="text-[var(--text3)]" />
           {t('terminalFiles.title')}
-          {repo && <BranchName repo={repo} />}
           {opened && (
             <span className="font-mono font-normal text-[var(--text3)] truncate">
               {opened.path}
@@ -367,9 +303,7 @@ export function FilePanel({
                 {say(file.message)}
               </p>
             )}
-            <div
-              className={`flex-1 min-h-0 grid grid-cols-1 grid-rows-[minmax(0,1fr)] ${repo ? '@lg:grid-cols-[min(22rem,50%)_minmax(0,1fr)]' : '@lg:grid-cols-[11rem_minmax(0,1fr)]'} border-t border-[var(--border)]`}
-            >
+            <div className="flex-1 min-h-0 grid grid-cols-1 grid-rows-[minmax(0,1fr)] @lg:grid-cols-[11rem_minmax(0,1fr)] border-t border-[var(--border)]">
               {list}
               {editor}
             </div>

@@ -1,4 +1,4 @@
 ```bash
-git rm leaderboard.txt
-git commit -m "Remove the leaderboard file"
+git rm file3
+git commit -m "Remove file3"
 ```

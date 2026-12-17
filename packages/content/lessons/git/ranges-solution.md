@@ -1,4 +1,4 @@
 ```bash
-git log --oneline --grep=deploy
-git log --oneline 4382e73..HEAD
+git log --oneline --grep=file6
+git log --oneline 7a43f7b..HEAD
 ```

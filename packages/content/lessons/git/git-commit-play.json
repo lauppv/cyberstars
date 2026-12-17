@@ -8,22 +8,21 @@
       "git config --global user.email you@example.com",
       "git config --global pull.rebase false",
       "git init -q '/home/student/practice'",
-      "printf %s '# Practice\n\nA place to try Git.\n' > '/home/student/practice/README.md'",
-      "printf %s '<!DOCTYPE html>\n<html>\n<head>\n  <title>Practice</title>\n</head>\n<body>\n  <h1>Practice</h1>\n</body>\n</html>\n' > '/home/student/practice/home.html'",
+      "printf %s 'buy milk\n' > '/home/student/practice/note1'",
       "git -C '/home/student/practice' add -A",
-      "GIT_AUTHOR_NAME='Lukas Weber' GIT_AUTHOR_EMAIL=lukas@example.com GIT_AUTHOR_DATE=2026-02-02T11:15:00+0000 GIT_COMMITTER_NAME='Lukas Weber' GIT_COMMITTER_EMAIL=lukas@example.com GIT_COMMITTER_DATE=2026-02-02T11:15:00+0000 git -C '/home/student/practice' commit -q -m 'Start the practice site'",
-      "printf %s 'h1 {\n  color: orange;\n}\n' > '/home/student/practice/colours.css'",
+      "GIT_AUTHOR_NAME='Lukas Weber' GIT_AUTHOR_EMAIL=lukas@example.com GIT_AUTHOR_DATE=2026-02-02T11:15:00+0000 GIT_COMMITTER_NAME='Lukas Weber' GIT_COMMITTER_EMAIL=lukas@example.com GIT_COMMITTER_DATE=2026-02-02T11:15:00+0000 git -C '/home/student/practice' commit -q -m 'Add note1'",
+      "printf %s 'call Sam\n' > '/home/student/practice/note2'",
       "git -C '/home/student/practice' add -A",
-      "GIT_AUTHOR_NAME='Sofia Rossi' GIT_AUTHOR_EMAIL=sofia@example.com GIT_AUTHOR_DATE=2026-02-03T14:05:00+0000 GIT_COMMITTER_NAME='Sofia Rossi' GIT_COMMITTER_EMAIL=sofia@example.com GIT_COMMITTER_DATE=2026-02-03T14:05:00+0000 git -C '/home/student/practice' commit -q -m 'Add the colours'",
-      "printf %s '1. sam 300\n2. alex 250\n' > '/home/student/practice/scores.txt'",
+      "GIT_AUTHOR_NAME='Sofia Rossi' GIT_AUTHOR_EMAIL=sofia@example.com GIT_AUTHOR_DATE=2026-02-03T14:05:00+0000 GIT_COMMITTER_NAME='Sofia Rossi' GIT_COMMITTER_EMAIL=sofia@example.com GIT_COMMITTER_DATE=2026-02-03T14:05:00+0000 git -C '/home/student/practice' commit -q -m 'Add note2'",
+      "printf %s 'water the plants\n' > '/home/student/practice/note3'",
       "git -C '/home/student/practice' add -A",
-      "GIT_AUTHOR_NAME='Diego Herrera' GIT_AUTHOR_EMAIL=diego@example.com GIT_AUTHOR_DATE=2026-02-04T16:30:00+0000 GIT_COMMITTER_NAME='Diego Herrera' GIT_COMMITTER_EMAIL=diego@example.com GIT_COMMITTER_DATE=2026-02-04T16:30:00+0000 git -C '/home/student/practice' commit -q -m 'Add the scores'",
-      "printf %s '<!DOCTYPE html>\n<html>\n<head>\n  <title>Practice</title>\n</head>\n<body>\n  <h1>Practice</h1>\n  <p>Try anything here.</p>\n</body>\n</html>\n' > '/home/student/practice/home.html'",
+      "GIT_AUTHOR_NAME='Diego Herrera' GIT_AUTHOR_EMAIL=diego@example.com GIT_AUTHOR_DATE=2026-02-04T16:30:00+0000 GIT_COMMITTER_NAME='Diego Herrera' GIT_COMMITTER_EMAIL=diego@example.com GIT_COMMITTER_DATE=2026-02-04T16:30:00+0000 git -C '/home/student/practice' commit -q -m 'Add note3'",
+      "printf %s 'buy milk and bread\n' > '/home/student/practice/note1'",
       "git -C '/home/student/practice' add -A",
-      "GIT_AUTHOR_NAME='Camille Laurent' GIT_AUTHOR_EMAIL=camille@example.com GIT_AUTHOR_DATE=2026-02-05T10:20:00+0000 GIT_COMMITTER_NAME='Camille Laurent' GIT_COMMITTER_EMAIL=camille@example.com GIT_COMMITTER_DATE=2026-02-05T10:20:00+0000 git -C '/home/student/practice' commit -q -m 'Say hello on the home page'",
-      "printf %s 'h1 {\n  color: green;\n}\n' > '/home/student/practice/colours.css'",
-      "printf %s '<h1>Contact</h1>\n<p>Write to us.</p>\n' > '/home/student/practice/contact.html'",
-      "git -C '/home/student/practice' add contact.html"
+      "GIT_AUTHOR_NAME='Camille Laurent' GIT_AUTHOR_EMAIL=camille@example.com GIT_AUTHOR_DATE=2026-02-05T10:20:00+0000 GIT_COMMITTER_NAME='Camille Laurent' GIT_COMMITTER_EMAIL=camille@example.com GIT_COMMITTER_DATE=2026-02-05T10:20:00+0000 git -C '/home/student/practice' commit -q -m 'Change note1'",
+      "printf %s 'call Sam, not ready\n' > '/home/student/practice/note2'",
+      "printf %s 'pay the rent\n' > '/home/student/practice/note4'",
+      "git -C '/home/student/practice' add note4"
     ]
   }
 }

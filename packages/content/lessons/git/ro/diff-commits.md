@@ -26,23 +26,23 @@ git diff --stat HEAD~2 HEAD
 ```
 
 ```text
- README.md | 2 +-
- home.html | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ note1 | 2 +-
+ note4 | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 ```
 
 Numărul de după fiecare fișier spune câte dintre rândurile lui s-au schimbat, iar
 semnele `+` și `-` arată câte dintre ele au fost adăugate și câte șterse:
-`home.html | 2 +-` înseamnă un rând adăugat și unul șters. Fiecare dintre cele două
-commit-uri a schimbat un rând. Ultimul rând adună totul.
+`note1 | 2 +-` înseamnă un rând adăugat și unul șters, iar `note4 | 1 +` un rând
+adăugat, pentru că `note4` e nou. Ultimul rând adună totul.
 
-Adaugă o cale ca să compari doar anumite fișiere: `git diff HEAD~3 HEAD -- README.md`.
+Adaugă o cale ca să compari doar anumite fișiere: `git diff HEAD~3 HEAD -- note1`.
 
 ---
 
 ## Misiune: Ce o să schimbe deploy-ul
 
-Afișează doar numele fișierelor care s-au schimbat între `Add the deploy script` și
+Afișează doar numele fișierelor care s-au schimbat între `Add file6` și
 cel mai nou commit.
 
 **Rezultat așteptat**

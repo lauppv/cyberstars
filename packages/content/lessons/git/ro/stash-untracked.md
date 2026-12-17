@@ -1,5 +1,5 @@
 ```message
-Maya: README-ul scrie iar "Lern to code"! Te rog repară-l chiar acum, într-un commit separat, "Fix a typo in the README".
+Maya: README-ul scrie iar "Lern to code"! Ultimul meu commit a adus greșeala înapoi, înainte de el era bine. Te rog repară-l chiar acum, într-un commit separat, "Fix a typo in the README".
 You: Sunt la jumătatea paginii de căutare, iar culorile aurii din style.css...
 Maya: Pune totul în stash. Și search.html cel nou, altfel o să-ți stea în cale.
 ```
@@ -46,6 +46,9 @@ totul înapoi, inclusiv fișierele noi, tot neurmărite.
 Pune deoparte toată munca ta, inclusiv `search.html` cel nou, ca în următorul commit să
 intre doar fix-ul. Schimbă `Lern` în `Learn` în `README.md` și fă commit doar cu asta,
 cu mesajul `Fix a typo in the README`. Apoi adu-ți înapoi toată munca.
+
+`README.md` are mai multe rânduri, așa că nu-l scrie din nou cu `echo`: Maya zice că era
+bine chiar înainte de ultimul ei commit, așa că ia fișierul de acolo.
 
 **Rezultat așteptat**
 

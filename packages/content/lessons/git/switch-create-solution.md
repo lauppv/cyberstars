@@ -1,5 +1,5 @@
 ```bash
-git switch -c contact-page
-git add contact.html
-git commit -m "Add the contact page"
+git switch -c add-file4
+git add file4
+git commit -m "Add file4"
 ```

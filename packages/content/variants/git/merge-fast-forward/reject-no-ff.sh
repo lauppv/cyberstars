@@ -1,1 +1,1 @@
-git merge --no-ff --no-edit fix-typo
+git merge --no-ff --no-edit fix-file3

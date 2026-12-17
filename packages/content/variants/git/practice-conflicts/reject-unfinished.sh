@@ -1,3 +1,3 @@
-git merge new-colours
-git checkout --ours index.html
-git add index.html
+git merge camille-edits
+git checkout --ours file1
+git add file1

@@ -1,5 +1,5 @@
 ```message
-Lukas: Branch-ul release-2.0 are nevoie de fix-ul lui Oliver de pe main pentru footer, cel care adaugă anul. Dar eu am pus versiunea în același footer pe branch-ul de release, așa că o să se bată cap în cap. Păstrează-le pe amândouă: "Made by the CyberStars team, 2026 · v2.0".
+Lukas: Branch-ul release-2.0 are nevoie de fix-ul lui Oliver de pe main pentru footer, cel care adaugă anul. Dar eu am pus versiunea în același footer pe branch-ul de release, așa că o să se bată cap în cap. Păstrează-le pe amândouă: în footer.html să scrie "Made by the CyberStars team, 2026 · v2.0".
 ```
 
 Un cherry-pick pune schimbarea unui commit deasupra altui branch. Când branch-ul acela a
@@ -15,11 +15,12 @@ release
 
 ```text
 CONFLICT (content): Merge conflict in home.html
-error: could not apply 1ab2460... Fix the hello line
+error: could not apply b4d1002... Fix the hello line
 ```
 
-Știi restul: repari fișierul, ștergi marcajele, îi dai `git add`. Apoi, ca la un rebase,
-îi spui să continue:
+Știi restul: faci fișierul să spună ce trebuie, fără marcaje, și îi dai `git add`. Un
+fișier de un rând îl scrii din nou întreg, cu `echo "rândul" > fișier`. Apoi, ca la un
+rebase, îi spui să continue:
 
 ```bash
 git cherry-pick --continue
@@ -34,10 +35,10 @@ arată:
 
 ```text
 <<<<<<< HEAD
-  <p>Try anything here. v1.0</p>
+<h1>Practice</h1> <p>Try anything here. v1.0</p>
 =======
-  <p>Try anything here, nothing breaks.</p>
->>>>>>> 1ab2460 (Fix the hello line)
+<h1>Practice</h1> <p>Try anything here, nothing breaks.</p>
+>>>>>>> b4d1002 (Fix the hello line)
 ```
 
 ---
@@ -45,9 +46,9 @@ arată:
 ## Misiune: Fix-ul pe release
 
 Pe `release-2.0`, fă cherry-pick la commit-ul lui Oliver `Add the year to the footer`
-de pe `main` și fă footer-ul să spună `Made by the CyberStars team, 2026 · v2.0`.
+de pe `main` și fă `footer.html` să spună `Made by the CyberStars team, 2026 · v2.0`.
 
 **Rezultat așteptat**
 
-`release-2.0` se termină cu commit-ul lui Oliver, iar footer-ul lui e
-`<footer>Made by the CyberStars team, 2026 · v2.0</footer>`, fără marcaje.
+`release-2.0` se termină cu commit-ul lui Oliver, iar în `footer.html` scrie
+`Made by the CyberStars team, 2026 · v2.0`, fără marcaje.

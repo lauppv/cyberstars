@@ -7,7 +7,7 @@
         "name": "git log",
         "pattern": "\\bgit\\s+log\\b"
       },
-      "expected": "dbe81cb Fix the leaderboard order\n714a55a Add margaret to the leaderboard\n12e3964 Add the leaderboard",
+      "expected": "94183a9 Fix the order in file3\n9c2bb12 Change file3 again\ne1d8dbf Add file3",
       "match": "exact",
       "label": "git log listed Oliver's commits, and only his"
     }

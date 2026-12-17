@@ -3,13 +3,13 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-index --cached --name-only HEAD",
-      "expected": "index.html",
-      "label": "Doar index.html e în staging"
+      "expected": "file1",
+      "label": "Doar file1 e în staging"
     },
     {
       "kind": "file_exists",
-      "path": "cyberstars/notes.txt",
-      "label": "notes.txt e tot în folder"
+      "path": "cyberstars/file5",
+      "label": "file5 e tot în folder"
     },
     {
       "kind": "command_output",

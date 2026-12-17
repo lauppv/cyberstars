@@ -1,7 +1,7 @@
 ```message
-Maya: E vineri după-amiază și clasamentul a pierdut un rând. Commit-ul lui Diego, "Speed up the leaderboard", e de vină și e deja pe server.
-Maya: Înainte să-l repari: modificările tale de test din index.html trebuie să dispară, iar debug.log de la server tot apare. Fă ca Git să ignore definitiv fișierele de log.
-Lukas: Scuze, eu sunt de vină: marți am făcut din greșeală commit la server.log. Git ar trebui să nu-l mai urmărească, dar am nevoie ca fișierul să rămână pe disc.
+Maya: E vineri după-amiază și file3 și-a pierdut jumătate din rând. Commit-ul lui Diego, "Make file3 shorter", e de vină și e deja pe server.
+Maya: Înainte să-l repari: modificările tale de test din file1 trebuie să dispară, iar debug.log de la server tot apare. Fă ca Git să ignore definitiv fișierele de log.
+Lukas: Scuze, eu sunt de vină: luni am făcut din greșeală commit la server.log. Git ar trebui să nu-l mai urmărească, dar am nevoie ca fișierul să rămână pe disc.
 Maya: Și folderul tău tmp cu experimente poate să dispară. Logurile însă nu: Lukas le citește.
 ```
 
@@ -26,7 +26,7 @@ e doar al tău, îl poți rescrie.
 
 ## Misiune: Bug-ul de vineri
 
-1. Aruncă schimbările tale din `index.html`.
+1. Aruncă schimbările tale din `file1`.
 2. Anulează commit-ul lui Diego, fără să schimbi istoricul pe care echipa îl are deja.
 3. Fă ca Git să ignore toate fișierele de log și să nu mai urmărească `server.log`, dar
    păstrează fișierul. Apoi fă commit la asta.
@@ -34,6 +34,6 @@ e doar al tău, îl poți rescrie.
 
 **Rezultat așteptat**
 
-Clasamentul are din nou cele trei rânduri în cele mai noi commit-uri ale tale, Git
+`file3` are din nou tot rândul în cele mai noi commit-uri ale tale, Git
 ignoră `debug.log` și `server.log`, care sunt amândouă tot pe disc, `tmp` a dispărut,
 iar `git status` spune că folderul de lucru e curat.

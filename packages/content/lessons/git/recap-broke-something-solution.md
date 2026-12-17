@@ -1,5 +1,5 @@
 ```bash
-git restore index.html
+git restore file1
 git revert --no-edit HEAD
 printf '*.log\n' > .gitignore
 git rm --cached server.log

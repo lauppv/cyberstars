@@ -8,21 +8,15 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p main:index.html | grep -c '<h1>CyberStars Academy</h1>'",
-      "expected": "1",
-      "label": "The merged index.html has Camille's title"
+      "cmd": "git -C cyberstars cat-file -p main:file1",
+      "expected": "one, as Camille wrote it",
+      "label": "The merged file1 has Camille's line, and nothing else"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p main:index.html | grep -cE '^(<<<<<<<|=======|>>>>>>>)'",
-      "expected": "0",
-      "label": "No conflict marker is left in it"
-    },
-    {
-      "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p main:index.html | grep -c '<footer>'",
-      "expected": "1",
-      "label": "The rest of the page is still there"
+      "cmd": "git -C cyberstars cat-file -p main:file2",
+      "expected": "two",
+      "label": "The other files are still there"
     }
   ]
 }

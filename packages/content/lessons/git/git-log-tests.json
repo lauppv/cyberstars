@@ -7,7 +7,7 @@
         "name": "git log",
         "pattern": "\\bgit\\s+log\\b"
       },
-      "expected": "962bf63 Make the title bigger\ne359ce6 Add the page style",
+      "expected": "bc206ea Change file2\n6c045cc Add file2",
       "label": "git log showed Camille's commits, one line each, and nothing else"
     }
   ]

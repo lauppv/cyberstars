@@ -1,21 +1,21 @@
 ```message
-Sofia: More lessons are coming, and not only Python ones. Can you move lessons/print.md into a folder of its own, lessons/python? And commit it, so everyone gets the new layout.
+Sofia: The repository is getting bigger. Can you move file3 into a new folder, folder1? And commit it, so everyone gets the new layout.
 ```
 
 For Git, moving or renaming a file is two changes: the file is removed from one place
 and added in another. **git mv** does both at once, and stages them. "mv" is short for
 move.
 
-Here is how you would move `scores.txt` of the practice repository into a new folder,
-`data`. Try it in the playground:
+Here is how you would move `note3` of the practice repository into a new folder, `done`.
+Try it in the playground:
 
 ```playground
 practice
 ```
 
 ```bash
-mkdir -p data
-git mv scores.txt data/scores.txt
+mkdir -p done
+git mv note3 done/note3
 git status
 ```
 
@@ -26,10 +26,8 @@ git status
 On branch main
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
-	renamed:    scores.txt -> data/scores.txt
+	renamed:    note3 -> done/note3
 ```
-
-In the list of files, the new name says "renamed, staged".
 
 You could also move the file another way, with the `mv` command or in a file manager,
 and then `git add` both the old name and the new one. Git sees that the content is the
@@ -41,11 +39,10 @@ Why does it matter? Because then Git knows it is the same file with a new name, 
 
 ---
 
-## Mission: A Folder for Python
+## Mission: A New Folder
 
-Move `lessons/print.md` to `lessons/python/print.md` and commit the move.
+Move `file3` to `folder1/file3` and commit the move.
 
 **Expected result**
 
-The newest commit renames `lessons/print.md` to `lessons/python/print.md`, and nothing
-is left to commit.
+The newest commit renames `file3` to `folder1/file3`, and nothing is left to commit.

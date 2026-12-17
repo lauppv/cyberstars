@@ -1,4 +1,4 @@
 ```bash
-git add about.html
+git add file4
 git status
 ```

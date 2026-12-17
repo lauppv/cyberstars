@@ -3,20 +3,20 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars for-each-ref --format='%(refname:short)' refs/heads",
-      "expected": "main\nprofile\nsearch",
+      "expected": "edit-file1\nedit-file2\nmain",
       "label": "Only main and the unmerged branches are left"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log -1 --format=%s search",
-      "expected": "Add a search page",
-      "label": "search still has its work"
+      "cmd": "git -C cyberstars log -1 --format=%s edit-file1",
+      "expected": "Change file1 on edit-file1",
+      "label": "edit-file1 still has its work"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log -1 --format=%s profile",
-      "expected": "Add the profile page",
-      "label": "profile still has its work"
+      "cmd": "git -C cyberstars log -1 --format=%s edit-file2",
+      "expected": "Change file2 on edit-file2",
+      "label": "edit-file2 still has its work"
     }
   ]
 }

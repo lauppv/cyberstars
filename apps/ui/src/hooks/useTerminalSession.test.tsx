@@ -115,37 +115,29 @@ describe('useTerminalSession', () => {
   });
 
   it('drops an answer that comes after the lesson changed', async () => {
-    const repoA = {
-      kind: 'repo',
-      head: {},
-      commits: [],
-      labels: [],
-      staged: [],
-      changed: [],
-      stashes: 1,
-    };
-    const repoB = { ...repoA, stashes: 2 };
-    h.create.mockResolvedValueOnce({ sessionId: 'a', cwd: '/home/student', repo: repoA });
+    const filesA = { kind: 'files', entries: [{ path: 'a', kind: 'file', version: '1:1' }] };
+    const filesB = { kind: 'files', entries: [{ path: 'b', kind: 'file', version: '1:1' }] };
+    h.create.mockResolvedValueOnce({ sessionId: 'a', cwd: '/home/student', files: filesA });
     let answer!: (r: unknown) => void;
     h.exec.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
     const { result, rerender } = renderHook(({ slug }) => useTerminalSession('git', slug), {
       initialProps: { slug: 'a' },
     });
-    await waitFor(() => expect(result.current.repo).toEqual(repoA));
+    await waitFor(() => expect(result.current.files).toEqual(filesA));
 
     let pending!: Promise<void>;
     act(() => {
       pending = result.current.execute('git log');
     });
-    h.create.mockResolvedValueOnce({ sessionId: 'b', cwd: '/home/student', repo: repoB });
+    h.create.mockResolvedValueOnce({ sessionId: 'b', cwd: '/home/student', files: filesB });
     rerender({ slug: 'b' });
-    await waitFor(() => expect(result.current.repo).toEqual(repoB));
+    await waitFor(() => expect(result.current.files).toEqual(filesB));
 
     await act(async () => {
-      answer({ output: 'from a', cwd: '/tmp', repo: repoA });
+      answer({ output: 'from a', cwd: '/tmp', files: filesA });
       await pending;
     });
-    expect(result.current.repo).toEqual(repoB);
+    expect(result.current.files).toEqual(filesB);
     expect(result.current.cwd).toBe('/home/student');
     expect(result.current.lines.map((l) => l.text)).not.toContain('from a');
     expect(result.current.isExecuting).toBe(false);
@@ -177,13 +169,12 @@ describe('useTerminalSession: the file panel', () => {
     expect(result.current.files).toEqual(listed('a', '2:2'));
   });
 
-  it('opens and saves in the session, the save bringing the files and the repository', async () => {
+  it('opens and saves in the session, the save bringing the files', async () => {
     h.read.mockResolvedValue({ kind: 'text', content: 'hi', version: '2:1' });
     h.save.mockResolvedValue({
       saved: true,
       version: '3:2',
       files: listed('a', '3:2'),
-      repo: { kind: 'none' },
     });
     const { result } = renderHook(() => useTerminalSession('linux', 'intro'));
     await waitFor(() => expect(result.current.isReady).toBe(true));
@@ -201,7 +192,6 @@ describe('useTerminalSession: the file panel', () => {
     });
     expect(h.save).toHaveBeenCalledWith('s1', 'a', 'new', '2:1');
     expect(result.current.files).toEqual(listed('a', '3:2'));
-    expect(result.current.repo).toEqual({ kind: 'none' });
     expect(result.current.isSaving).toBe(false);
   });
 

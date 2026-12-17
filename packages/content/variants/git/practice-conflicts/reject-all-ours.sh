@@ -1,4 +1,4 @@
-git merge new-colours
-git checkout --ours index.html style.css
+git merge camille-edits
+git checkout --ours file1 file2
 git add .
 git commit --no-edit

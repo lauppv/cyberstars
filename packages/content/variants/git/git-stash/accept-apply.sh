@@ -1,4 +1,4 @@
 git stash push
-printf '# CyberStars\n\nLearn to code in your browser, for free.\n' > README.md
+echo "Learn to code in your browser, for free." > README.md
 git commit -am "Fix a typo in the README"
 git stash apply

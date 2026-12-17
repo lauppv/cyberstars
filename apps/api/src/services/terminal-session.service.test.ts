@@ -56,6 +56,7 @@ const {
   activeCount,
   readSessionFile,
   saveSessionFile,
+  tutorTerminalView,
 } = await import('./terminal-session.service.js');
 const { MAX_KEPT_FILES_BYTES, FILE_PANEL_LIMITS } = await import('@cyberstars/shared/terminal');
 
@@ -632,6 +633,9 @@ git push -q origin main`,
 });
 
 describe('a Git lesson’s repository', () => {
+  // Read for the tutor only: no answer to the browser carries it
+  const repoOf = async (sessionId: string, courseKey = 'git') =>
+    (await tutorTerminalView(sessionId, 'user:1', { courseKey, lessonSlug: 'test' })).repo;
   const gitSetup = {
     cwd: '/home/student/app',
     dirs: ['app'],
@@ -639,12 +643,13 @@ describe('a Git lesson’s repository', () => {
     commands: ['git init -q', 'git add notes.txt && git commit -qm "First notes"'],
   };
 
-  itDocker('comes with the session’s start and every command, as they left it', async () => {
+  itDocker('is read after the session’s start and every command, as they left it', async () => {
     mockExistsSync.mockReturnValue(true);
     mockReadFileSync.mockReturnValue(JSON.stringify(gitSetup));
     const info = await createSession('git', 'test', 'user:1');
     sessionsToClean.push(info.sessionId);
-    expect(info.repo).toMatchObject({
+    expect(info).not.toHaveProperty('repo');
+    expect(await repoOf(info.sessionId)).toMatchObject({
       kind: 'repo',
       head: { branch: 'main' },
       commits: [{ subject: 'First notes', parents: [] }],
@@ -656,17 +661,18 @@ describe('a Git lesson’s repository', () => {
       'echo v2 > notes.txt && git add notes.txt',
       'user:1',
     );
-    expect(staged.repo).toMatchObject({
+    expect(staged).not.toHaveProperty('repo');
+    expect(await repoOf(info.sessionId)).toMatchObject({
       staged: [{ path: 'notes.txt', change: 'modified' }],
       changed: [],
     });
 
-    const committed = await execCommand(
+    await execCommand(
       info.sessionId,
       'git -c user.name=S -c user.email=s@x commit -qm "<b>v2</b>" && git switch -qc idea',
       'user:1',
     );
-    expect(committed.repo).toMatchObject({
+    expect(await repoOf(info.sessionId)).toMatchObject({
       head: { branch: 'idea' },
       staged: [],
       commits: [{ subject: '<b>v2</b>' }, { subject: 'First notes' }],
@@ -676,8 +682,8 @@ describe('a Git lesson’s repository', () => {
     const history = await execCommand(info.sessionId, 'history', 'user:1');
     expect(history.output).not.toContain('for-each-ref');
 
-    const away = await execCommand(info.sessionId, 'cd ..', 'user:1');
-    expect(away.repo).toEqual({ kind: 'none' });
+    await execCommand(info.sessionId, 'cd ..', 'user:1');
+    expect(await repoOf(info.sessionId)).toEqual({ kind: 'none' });
   });
 
   itDocker('isn’t slowed by the student’s own git settings', async () => {
@@ -686,13 +692,15 @@ describe('a Git lesson’s repository', () => {
     const { sessionId } = await createSession('git', 'test', 'user:1');
     sessionsToClean.push(sessionId);
     const started = Date.now();
-    const result = await execCommand(
+    await execCommand(
       sessionId,
       "git config core.fsmonitor 'sleep 30' && echo v2 > notes.txt",
       'user:1',
     );
     expect(Date.now() - started).toBeLessThan(5000);
-    expect(result.repo).toMatchObject({ changed: [{ path: 'notes.txt', change: 'modified' }] });
+    expect(await repoOf(sessionId)).toMatchObject({
+      changed: [{ path: 'notes.txt', change: 'modified' }],
+    });
   });
 
   itDocker('stops what the student’s git filters start during the read', async () => {
@@ -715,8 +723,8 @@ describe('a Git lesson’s repository', () => {
     mockReadFileSync.mockReturnValue(JSON.stringify(gitSetup));
     const info = await createSession('linux', 'test', 'user:1');
     sessionsToClean.push(info.sessionId);
-    expect(info.repo).toBeUndefined();
-    expect((await execCommand(info.sessionId, 'git status', 'user:1')).repo).toBeUndefined();
+    await execCommand(info.sessionId, 'git status', 'user:1');
+    expect(await repoOf(info.sessionId, 'linux')).toBeUndefined();
   });
 });
 
@@ -998,7 +1006,6 @@ describe('the file panel', () => {
       'user:1',
     );
     expect(merged.output).toContain('CONFLICT');
-    expect(merged.repo).toMatchObject({ changed: [{ path: 'plan.txt', change: 'conflict' }] });
 
     const opened = await readSessionFile(info.sessionId, 'user:1', 'app/plan.txt');
     expect(opened).toMatchObject({ kind: 'text' });
@@ -1011,8 +1018,7 @@ describe('the file panel', () => {
       'start\nmain\nidea\n',
       opened.version,
     );
-    // The repository's picture comes with the save, as with a command
-    expect(saved).toMatchObject({ saved: true, repo: { kind: 'repo' } });
+    expect(saved).toMatchObject({ saved: true });
 
     const done = await execCommand(
       info.sessionId,

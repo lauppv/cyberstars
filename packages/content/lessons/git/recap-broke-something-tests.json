@@ -2,19 +2,19 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p HEAD:leaderboard.txt",
-      "expected": "1. ada 1200\n2. linus 1150\n3. grace 990",
-      "label": "The leaderboard has its three rows again"
+      "cmd": "git -C cyberstars cat-file -p HEAD:file3",
+      "expected": "three, longer",
+      "label": "file3 has its whole line again"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log --format=%s -3 | grep -c '^Revert \"Speed up the leaderboard\"$'",
+      "cmd": "git -C cyberstars log --format=%s -3 | grep -c '^Revert \"Make file3 shorter\"$'",
       "expected": "1",
       "label": "A new commit undoes Diego's change"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log --format=%s | grep -c '^Speed up the leaderboard$'",
+      "cmd": "git -C cyberstars log --format=%s | grep -c '^Make file3 shorter$'",
       "expected": "1",
       "label": "Diego's commit is still in the history"
     },
@@ -55,7 +55,7 @@
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-index --name-only HEAD",
       "expected": "",
-      "label": "index.html and everything else is committed or restored"
+      "label": "file1 and everything else is committed or restored"
     }
   ],
   "forbids": [

@@ -1,7 +1,7 @@
 ```message
-Sofia: Am scris o lecție nouă, lessons/loops.md, și am reparat o greșeală de scriere în lessons/print.md. Le poți face commit în locul meu? Două commit-uri, te rog, sunt două lucruri diferite.
-Sofia: Întâi lecția nouă, "Add the loops lesson". Apoi greșeala, "Fix a typo in the print lesson".
-Sofia: Dacă tot ești acolo: lessons/basics.md e de fapt despre variabile, așa că ar trebui să fie lessons/variables.md. Iar lessons/draft.md poate pleca, e o ciornă veche. Câte un commit pentru fiecare, te rog.
+Sofia: Am făcut un fișier nou, file6, și am reparat rândul din file2. Le poți face commit în locul meu? Două commit-uri, te rog, sunt două lucruri diferite.
+Sofia: Întâi fișierul nou, "Add file6". Apoi reparația, "Fix the line in file2".
+Sofia: Dacă tot ești acolo: file4 ar trebui să se numească file7. Iar file5 poate pleca, e o ciornă veche. Câte un commit pentru fiecare, te rog.
 ```
 
 Asta e finalul primei părți. Bravo! Iată tot ce ai învățat, într-un singur tabel:
@@ -20,7 +20,7 @@ Asta e finalul primei părți. Bravo! Iată tot ce ai învățat, într-un singu
 | `git rm <file>`        | șterge un fișier și pune ștergerea în staging                        |
 
 În tabel, un cuvânt între `<...>` e un loc pe care îl completezi tu: `<file>` înseamnă
-numele unui fișier, de exemplu `git add index.html`.
+numele unui fișier, de exemplu `git add file1`.
 
 În fiecare zi vei folosi comenzile astea în același ritm: **te uiți** (`git status`,
 `git diff`), **alegi** (`git add`), **te uiți din nou** (`git diff --staged`) și **faci
@@ -30,9 +30,9 @@ commit-ul**.
 
 ```guess
 {
-  "command": "git commit -m \"Add the loops lesson\"",
+  "command": "git commit -m \"Add file6\"",
   "answer": 2,
-  "why": "Intră doar fișierul din staging, așa că primul commit conține doar loops.md. Greșeala reparată e încă în folder și așteaptă al doilea commit.",
+  "why": "Intră doar fișierul din staging, așa că primul commit conține doar file6. Reparația din file2 e încă în folder și așteaptă al doilea commit.",
   "choices": [
     {
       "commits": [
@@ -41,33 +41,33 @@ commit-ul**.
           "parents": [
             "c4"
           ],
-          "subject": "Fix a typo in the print lesson"
+          "subject": "Fix the line in file2"
         },
         {
           "id": "c4",
           "parents": [
             "c3"
           ],
-          "subject": "Add the loops lesson"
+          "subject": "Add file6"
         },
         {
           "id": "c3",
           "parents": [
             "c2"
           ],
-          "subject": "Add a footer"
+          "subject": "Add file5"
         },
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Make the title bigger"
+          "subject": "Add file4"
         },
         {
           "id": "c1",
           "parents": [],
-          "subject": "Explain print"
+          "subject": "Change file2"
         }
       ],
       "branches": {
@@ -82,19 +82,19 @@ commit-ul**.
           "parents": [
             "c2"
           ],
-          "subject": "Add a footer"
+          "subject": "Add file5"
         },
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Make the title bigger"
+          "subject": "Add file4"
         },
         {
           "id": "c1",
           "parents": [],
-          "subject": "Explain print"
+          "subject": "Change file2"
         }
       ],
       "branches": {
@@ -109,26 +109,26 @@ commit-ul**.
           "parents": [
             "c3"
           ],
-          "subject": "Add the loops lesson"
+          "subject": "Add file6"
         },
         {
           "id": "c3",
           "parents": [
             "c2"
           ],
-          "subject": "Add a footer"
+          "subject": "Add file5"
         },
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Make the title bigger"
+          "subject": "Add file4"
         },
         {
           "id": "c1",
           "parents": [],
-          "subject": "Explain print"
+          "subject": "Change file2"
         }
       ],
       "branches": {
@@ -146,11 +146,10 @@ commit-ul**.
 
 Fă commit la munca Sofiei în patru commit-uri, în ordinea asta:
 
-1. noul `lessons/loops.md`, cu mesajul `Add the loops lesson`;
-2. reparația din `lessons/print.md`, cu mesajul `Fix a typo in the print lesson`;
-3. `lessons/basics.md` redenumit în `lessons/variables.md`, cu mesajul
-   `Rename the basics lesson`;
-4. `lessons/draft.md` șters, cu mesajul `Remove the old draft`.
+1. noul `file6`, cu mesajul `Add file6`;
+2. reparația din `file2`, cu mesajul `Fix the line in file2`;
+3. `file4` redenumit în `file7`, cu mesajul `Rename file4 to file7`;
+4. `file5` șters, cu mesajul `Remove file5`.
 
 **Rezultat așteptat**
 

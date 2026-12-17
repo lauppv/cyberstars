@@ -1,7 +1,7 @@
 ```bash
-git log --oneline leaderboard.txt
-git restore --source HEAD~2 leaderboard.txt
+git log --oneline file3
+git restore --source HEAD~2 file3
 git diff
-git add leaderboard.txt
-git commit -m "Bring back the leaderboard scores"
+git add file3
+git commit -m "Bring back the old file3"
 ```

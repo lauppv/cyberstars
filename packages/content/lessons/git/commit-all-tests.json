@@ -9,19 +9,19 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
-      "expected": "index.html\nstyle.css",
-      "label": "It holds index.html and style.css"
+      "expected": "file1\nfile2",
+      "label": "It holds file1 and file2"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars ls-files notes.txt | wc -l",
+      "cmd": "git -C cyberstars ls-files file5 | wc -l",
       "expected": "0",
-      "label": "notes.txt is still not tracked"
+      "label": "file5 is still not tracked"
     },
     {
       "kind": "file_exists",
-      "path": "cyberstars/notes.txt",
-      "label": "notes.txt is still there"
+      "path": "cyberstars/file5",
+      "label": "file5 is still there"
     }
   ],
   "requires": [

@@ -1439,31 +1439,7 @@
     "foundInTitle": "Where you find this"
   },
   "gitRepo": {
-    "title": "Files",
-    "show": "Show the files",
-    "hide": "Hide the files",
-    "region": "The files of the repository",
-    "none": "This folder isn't in a Git repository.",
-    "unreadable": "The repository couldn't be read this time.",
-    "noFiles": "No files yet.",
-    "gitFolder": "This folder holds Git's own files, so there is nothing to list here.",
-    "detached": "HEAD is detached: it points at a commit, not at a branch.",
-    "cut": "Only {{count}} files are listed.",
-    "place": {
-      "untracked": "untracked",
-      "unstaged": "not staged",
-      "staged": "staged",
-      "committed": "committed",
-      "unpushed": "committed, not on the remote",
-      "pushed": "on the remote",
-      "conflict": "in conflict"
-    },
-    "change": {
-      "modified": "modified",
-      "deleted": "deleted",
-      "renamed": "renamed",
-      "typechange": "type changed"
-    }
+    "detached": "HEAD is detached: it points at a commit, not at a branch."
   },
   "playground": {
     "title": "Playground",

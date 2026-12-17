@@ -3,12 +3,12 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-tree --no-commit-id --name-status -r HEAD",
-      "expected": "A\tcontact.html",
-      "label": "Cel mai nou commit adaugă contact.html și nimic altceva"
+      "expected": "A\tfile4",
+      "label": "Cel mai nou commit adaugă file4 și nimic altceva"
     },
     {
       "kind": "command_output",
-      "cmd": "(git -C cyberstars rev-parse HEAD:contact.html; git -C cyberstars rev-parse 9c25c1a:contact.html) | sort -u | wc -l",
+      "cmd": "(git -C cyberstars rev-parse HEAD:file4; git -C cyberstars rev-parse 080b47d:file4) | sort -u | wc -l",
       "expected": "1",
       "label": "E la fel ca versiunea lui Oliver"
     },

@@ -1,5 +1,5 @@
 ```message
-Maya: Your quiz branch works, but "js" and "remove console.log oops" don't belong in main's history. Bring the quiz into main as one clean commit, "Add the daily quiz".
+Maya: Your new-files branch works, but "more" and "remove debug oops" don't belong in main's history. Bring it into main as one clean commit, "Add file4 and file5".
 ```
 
 A merge brings in every commit of a branch, the ones with good messages and the ones
@@ -8,15 +8,15 @@ commit. **git merge --squash** does that. To squash means to press things flat: 
 everything the branch changed, stages it, and lets you commit it as one new commit.
 
 ```bash
-git merge --squash lists
-git commit -m "Add a lesson about lists"
+git merge --squash add-note4
+git commit -m "Add note4"
 ```
 
 ```repo
 {
   "steps": [
     {
-      "caption": "Your lists branch has three messy commits on top of main.",
+      "caption": "Your add-note4 branch has three messy commits on top of main.",
       "commits": [
         {
           "id": "q3",
@@ -44,30 +44,30 @@ git commit -m "Add a lesson about lists"
           "parents": [
             "c0"
           ],
-          "subject": "Add a lesson about loops"
+          "subject": "Change note2"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Say hello on the home page"
+          "subject": "Change note1"
         }
       ],
       "branches": {
         "main": "c1",
-        "lists": "q3"
+        "add-note4": "q3"
       },
       "head": "main"
     },
     {
-      "caption": "Squash stages what the three changed, and one commit takes it all. lists keeps its own commits.",
-      "command": "git commit -m \"Add a lesson about lists\"",
+      "caption": "Squash stages what the three changed, and one commit takes it all. add-note4 keeps its own commits.",
+      "command": "git commit -m \"Add note4\"",
       "commits": [
         {
           "id": "s1",
           "parents": [
             "c1"
           ],
-          "subject": "Add a lesson about lists"
+          "subject": "Add note4"
         },
         {
           "id": "q3",
@@ -95,17 +95,17 @@ git commit -m "Add a lesson about lists"
           "parents": [
             "c0"
           ],
-          "subject": "Add a lesson about loops"
+          "subject": "Change note2"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Say hello on the home page"
+          "subject": "Change note1"
         }
       ],
       "branches": {
         "main": "s1",
-        "lists": "q3"
+        "add-note4": "q3"
       },
       "head": "main"
     }
@@ -113,30 +113,30 @@ git commit -m "Add a lesson about lists"
 }
 ```
 
-Try it in the playground. In its practice repository, your branch `lists` holds a new
-lesson in three commits called "wip", "more" and "typo oops". On `main`, run
-`git merge --squash lists`:
+Try it in the playground. In its practice repository, your branch `add-note4` holds a new
+note in three commits called "wip", "more" and "typo oops". On `main`, run
+`git merge --squash add-note4`:
 
 ```playground
 messy-branch
 ```
 
 ```text
-Updating 017afad..906b095
+Updating 2580377..f71c1a1
 Fast-forward
 Squash commit -- not updating HEAD
- lessons/lists.md | 3 +++
- 1 file changed, 3 insertions(+)
- create mode 100644 lessons/lists.md
+ note4 | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 note4
 ```
 
-"not updating HEAD" means no commit was made yet: the lesson waits in the staging area.
+"not updating HEAD" means no commit was made yet: `note4` waits in the staging area.
 Your `git commit` makes it one commit, and `git log --oneline -2` shows it on top of
 `main`.
 
 Many teams merge this way: one feature, one commit on `main`. There is a price, though.
 Git no longer sees the branch as merged, because none of its own commits are on `main`.
-So when you later delete the branch with `git branch -d lists`, Git refuses, to protect
+So when you later delete the branch with `git branch -d add-note4`, Git refuses, to protect
 work it thinks is unmerged. Once you are sure, `-D` deletes it anyway. You'll learn more
 about deleting branches in the next lesson.
 
@@ -144,10 +144,10 @@ about deleting branches in the next lesson.
 
 ## Mission: One Clean Commit
 
-Bring everything from `quiz` into `main` as a single commit with the message
-`Add the daily quiz`, without a merge commit.
+Bring everything from `new-files` into `main` as a single commit with the message
+`Add file4 and file5`, without a merge commit.
 
 **Expected result**
 
-`main` has one new commit on top of Sofia's, holding the quiz page and its script, and
-no merge commit.
+`main` has one new commit on top of Sofia's, holding `file4` and `file5`, and no merge
+commit.

@@ -1,6 +1,6 @@
 ```message
-Camille: Stilul meu întunecat e gata, e dark.css. Te ocupi tu de tot? Branch separat, dark-mode, un commit "Add dark mode", apoi în main.
-Diego: Iar branch-ul meu toggle are butonul care îl pornește. Trei commit-uri, dar e un singur feature: adu-l în main ca un singur commit, "Add the dark mode toggle". Atenție, Maya a schimbat azi-dimineață rândul de chiar deasupra butonului meu. Le vrem pe amândouă.
+Camille: file4 al meu e gata. Te ocupi tu de tot? Branch separat, add-file4, un commit "Add file4", apoi în main.
+Diego: Iar branch-ul meu edit-file1 are file5 și un rând nou în file1. Trei commit-uri, dar e o singură treabă: adu-l în main ca un singur commit, "Add file5 and change file1". Atenție, Maya a schimbat azi-dimineață file1 pe main. Vrem să fim amândoi în el: "one, by Maya and Diego".
 Lukas: Și după ce intră tot, fă curat printre branch-uri și pune tag-ul v1.1 pe main.
 ```
 
@@ -23,17 +23,17 @@ apoi ștergi branch-ul.
 
 ---
 
-## Misiune: Dark mode
+## Misiune: Două branch-uri intră
 
-1. Fă commit la `dark.css` cu mesajul `Add dark mode`, pe un branch nou `dark-mode`.
+1. Fă commit la `file4` cu mesajul `Add file4`, pe un branch nou `add-file4`.
 2. Adu-l în `main`.
-3. Adu `toggle`, branch-ul lui Diego, în `main` ca un singur commit,
-   `Add the dark mode toggle`, și păstrează și rândul Mayei, și butonul lui Diego.
-4. Șterge `dark-mode` și `toggle`.
+3. Adu `edit-file1`, branch-ul lui Diego, în `main` ca un singur commit,
+   `Add file5 and change file1`, cu `file1` în care scrie `one, by Maya and Diego`.
+4. Șterge `add-file4` și `edit-file1`.
 5. Pune pe `main` un tag adnotat `v1.1`, cu orice mesaj.
 
 **Rezultat așteptat**
 
-`main` are commit-ul `Add dark mode`, apoi `Add the dark mode toggle` ca un singur
-commit, cu tag-ul `v1.1`; pagina spune `for free` și are butonul, iar singurul branch
-rămas e `main`.
+`main` are commit-ul `Add file4`, apoi `Add file5 and change file1` ca un singur commit,
+cu tag-ul `v1.1`; în `file1` scrie `one, by Maya and Diego`, iar singurul branch rămas e
+`main`.

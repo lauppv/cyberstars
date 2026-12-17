@@ -26,7 +26,7 @@ git branch --no-merged
 ```
 
 Doar `try-red` al Camillei mai ține muncă pe care `main` n-o are. `git branch --merged`
-arată chiar `main`, `scores-table` și `search`.
+arată chiar `main`, `add-note4` și `edit-note2`.
 
 Un branch din lista `--merged` e sigur de șters cu `-d`: toată munca lui e în `main`.
 Exact asta verifică `-d` înainte să șteargă.

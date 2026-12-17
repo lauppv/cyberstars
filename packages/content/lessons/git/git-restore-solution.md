@@ -1,5 +1,5 @@
 ```bash
-git diff style.css
-git restore style.css
+git diff file2
+git restore file2
 git status
 ```

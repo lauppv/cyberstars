@@ -7,7 +7,7 @@
         "name": "git grep",
         "pattern": "\\bgit\\s+grep\\b"
       },
-      "expected": "index.html\nstyle.css",
+      "expected": "file1\nfile2",
       "match": "exact",
       "label": "git grep listed the files that contain dark, by name only"
     }

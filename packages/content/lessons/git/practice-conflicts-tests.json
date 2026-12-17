@@ -19,19 +19,19 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p HEAD:index.html | grep -c '<h1>CyberStars: Learn by Doing</h1>'",
+      "cmd": "git -C cyberstars cat-file -p HEAD:file1 | grep -cx 'one, by Diego'",
       "expected": "1",
-      "label": "index.html keeps Diego's title"
+      "label": "file1 keeps Diego's line"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p HEAD:style.css | grep -c 'background: #101826;'",
+      "cmd": "git -C cyberstars cat-file -p HEAD:file2 | grep -cx 'two, by Camille'",
       "expected": "1",
-      "label": "style.css keeps Camille's background"
+      "label": "file2 keeps Camille's line"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p HEAD:index.html | grep -cE '^(<<<<<<<|=======|>>>>>>>)'; git -C cyberstars cat-file -p HEAD:style.css | grep -cE '^(<<<<<<<|=======|>>>>>>>)'",
+      "cmd": "git -C cyberstars cat-file -p HEAD:file1 | grep -cE '^(<<<<<<<|=======|>>>>>>>)'; git -C cyberstars cat-file -p HEAD:file2 | grep -cE '^(<<<<<<<|=======|>>>>>>>)'",
       "expected": "0\n0",
       "label": "No conflict marker is left"
     }

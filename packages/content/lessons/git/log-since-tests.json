@@ -7,7 +7,7 @@
         "name": "git log",
         "pattern": "\\bgit\\s+log\\b"
       },
-      "expected": "4396105 Update the README\n463c462 Add dark mode\nd9be63c Fix the footer colour\n4382e73 Add the deploy script\nc57a387 Fix a typo in the loops lesson",
+      "expected": "48620a9 Change file5\nc210ac5 Make file1 and file2 dark\ndac0de2 Fix the colour in file2\n7a43f7b Add file6\ndd12808 Fix a typo in file4",
       "match": "exact",
       "label": "git log listed the commits since the weekend, and only them"
     }

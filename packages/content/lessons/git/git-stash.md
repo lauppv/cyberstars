@@ -36,8 +36,8 @@ Let's read Git's answer:
   `017afad`.
 
 Your changes leave the folder and go to a safe place, the **stash**. The folder is
-clean again, exactly as in the last commit. In the list of files, nothing is "modified"
-any more. To see what you put aside, run `git stash list`:
+clean again, exactly as in the last commit: `git status` says `nothing to commit,
+working tree clean`. To see what you put aside, run `git stash list`:
 
 ```text
 stash@{0}: WIP on main: 017afad Add a lesson about loops
@@ -49,8 +49,8 @@ Now do what you need to do. When you are done, bring your work back:
 git stash pop
 ```
 
-`pop` puts the changes back in the folder and takes them out of the stash.
-`home.html` is "modified, not staged" again, and `git stash list` prints nothing.
+`pop` puts the changes back in the folder and takes them out of the stash. `git status`
+shows `modified:   home.html` again, and `git stash list` prints nothing.
 
 ```places
 {
@@ -110,6 +110,8 @@ file that Git has never saved stays in the folder. Add `-u` to put those aside t
 
 Put your menu work aside, fix `Lern` to `Learn` in `README.md` and commit only that
 fix, with the message `Fix a typo in the README`. Then bring your menu work back.
+
+`README.md` is one line long, so write it again with `echo`, as in a merge conflict.
 
 **Expected result**
 

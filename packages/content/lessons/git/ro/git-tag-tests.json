@@ -9,7 +9,7 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars rev-parse --short 'v1.0^{commit}'",
-      "expected": "5314f7f",
+      "expected": "bc206ea",
       "label": "E pe cel mai nou commit de pe main"
     },
     {

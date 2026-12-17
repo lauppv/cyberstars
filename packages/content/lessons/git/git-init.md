@@ -7,7 +7,8 @@ a folder into a repository, you use **git init**. "Init" is short for initialize
 set something up so it can start. You run it inside the folder.
 
 Try it first on a folder of your own. In the playground below there is a folder called
-`notes`, with two small files and no repository yet. Go into it and set it up:
+`notes`, with two small files, `note1` and `note2`, and no repository yet. Go into it
+and set it up:
 
 ```bash
 cd notes
@@ -30,8 +31,24 @@ in the playground. This hidden folder is where Git keeps everything: every commi
 every setting, the whole history of the project. Your own files stay exactly where they
 were.
 
-Look above the playground's terminal too. Before `git init` it said the folder isn't in a
-Git repository. After it, there is a place for the list of files.
+Now ask Git how the folder looks, with `git status`. Before `git init`, Git only says
+this is `not a git repository`. After it, Git answers:
+
+```text
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	note1
+	note2
+
+nothing added to commit but untracked files present (use "git add" to track)
+```
+
+Git sees both files now, but it doesn't look after them yet. You'll learn to read this
+answer in the next lesson.
 
 Never change anything inside `.git` by hand. Git's commands do that for you, safely.
 You'll have a look inside it a few lessons from now.
@@ -59,4 +76,4 @@ they are.
 
 **Expected result**
 
-`quiz` has its own `.git` folder, next to Camille's two files.
+`quiz` has its own `.git` folder, next to Camille's two files, `file1` and `file2`.

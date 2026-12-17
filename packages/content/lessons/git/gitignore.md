@@ -28,20 +28,20 @@ the same files.
 
 ### Making the file
 
-You can write it in the file panel next to the terminal, or with the terminal itself.
-`printf` writes text into a file, and `\n` starts a new line:
+You write it from the terminal. `printf` writes text into a file, and `\n` starts a new
+line:
 
 ```bash
 printf '*.tmp\nbuild/\n' > .gitignore
 ```
 
-Then check with `git status`: what you listed is gone, and `.gitignore` shows up as a
-new file.
+`cat .gitignore` shows what you wrote. Then check with `git status`: what you listed is
+gone, and `.gitignore` shows up as a new file.
 
 Try it in the playground. Its practice repository has `notes.tmp`, a `build` folder
 and `secrets.txt`, and `git status` lists all three as untracked. Write a `.gitignore`
-with the three patterns above, in the file panel or with
-`printf '*.tmp\nbuild/\nsecrets.txt\n' > .gitignore`, and ask again:
+with the three patterns above, with `printf '*.tmp\nbuild/\nsecrets.txt\n' > .gitignore`,
+and ask again:
 
 ```playground
 to-ignore

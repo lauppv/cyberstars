@@ -1,5 +1,5 @@
 ```message
-Maya: Noua culoare a titlului pusă de Diego e aceeași cu fundalul, nimeni nu poate citi titlul! Commit-ul e deja pe server și îl are toată lumea. Te rog anulează-l, dar nu te atinge de istoric.
+Maya: Diego a scris file2 cu cerneală invizibilă, nimeni nu-l poate citi! Commit-ul e deja pe server și îl are toată lumea. Te rog anulează-l, dar nu te atinge de istoric.
 ```
 
 Unele commit-uri sunt deja împărțite cu ceilalți: toată echipa le are, iar peste ele
@@ -11,7 +11,7 @@ adăugat e șters, iar ce a șters revine. Ca atunci când scrii „Corectare: .
 jurnal, în loc să rupi pagina.
 
 ```bash
-git revert 670c6ab
+git revert 7093d0b
 ```
 
 Commit-ul vechi rămâne în istoric, iar cel nou îl anulează. Toată lumea poate vedea ce
@@ -22,15 +22,15 @@ ghilimele. De obicei ar deschide un editor de text ca să-l poți schimba. Termi
 n-are editor, așa că adaugă `--no-edit`, care înseamnă „păstrează mesajul lui Git așa
 cum e”.
 
-Încearcă în locul de joacă. În repo-ul lui de exerciții, `670c6ab Fix the heading colour`
-a făcut titlul teal. Anulează-l cu `git revert --no-edit 670c6ab`, apoi uită-te:
+Încearcă în locul de joacă. În repo-ul lui de exerciții, `7093d0b Fix note3`
+a adăugat `on Monday` în `note3`. Anulează-l cu `git revert --no-edit 7093d0b`, apoi uită-te:
 
 ```playground
 history
 ```
 
-`git log --oneline -3` începe acum cu `Revert "Fix the heading colour"`, un commit nou
-deasupra, iar `cat colours.css` arată din nou titlul orange. `670c6ab` e tot în istoric,
+`git log --oneline -3` începe acum cu `Revert "Fix note3"`, un commit nou
+deasupra, iar `cat note3` arată din nou `water the plants`. `7093d0b` e tot în istoric,
 câteva rânduri mai jos.
 
 ```guess
@@ -46,12 +46,12 @@ câteva rânduri mai jos.
           "parents": [
             "c0"
           ],
-          "subject": "Add the loops lesson"
+          "subject": "Add file4"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Add a footer"
+          "subject": "Change file2"
         }
       ],
       "branches": {
@@ -66,26 +66,26 @@ câteva rânduri mai jos.
           "parents": [
             "c2"
           ],
-          "subject": "Revert \"Change the title colour\""
+          "subject": "Revert \"Change file2 to invisible ink\""
         },
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Add the loops lesson"
+          "subject": "Add file4"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Change the title colour"
+          "subject": "Change file2 to invisible ink"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Add a footer"
+          "subject": "Change file2"
         }
       ],
       "branches": {
@@ -100,19 +100,19 @@ câteva rânduri mai jos.
           "parents": [
             "c1"
           ],
-          "subject": "Revert \"Change the title colour\""
+          "subject": "Revert \"Change file2 to invisible ink\""
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Change the title colour"
+          "subject": "Change file2 to invisible ink"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Add a footer"
+          "subject": "Change file2"
         }
       ],
       "branches": {
@@ -129,12 +129,12 @@ celui mai nou, ajunge `HEAD~1`.
 
 ---
 
-## Misiune: Anulezi culoarea
+## Misiune: Anulezi cerneala invizibilă
 
 Anulează commit-ul lui Diego cu un commit nou. Toate commit-urile care sunt deja în
 istoric trebuie să rămână unde sunt.
 
 **Rezultat așteptat**
 
-Cel mai nou commit e `Revert "Change the title colour"`, iar cel dinaintea lui e tot
+Cel mai nou commit e `Revert "Change file2 to invisible ink"`, iar cel dinaintea lui e tot
 al Sofiei.

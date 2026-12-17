@@ -1,4 +1,4 @@
-mkdir -p lessons/python
-cp lessons/print.md lessons/python/print.md
+mkdir -p folder1
+cp file3 folder1/file3
 git add -A
-git commit -m "Copy print"
+git commit -m "Copy file3"

@@ -3,26 +3,26 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars rev-parse --short HEAD~1",
-      "expected": "5314f7f",
+      "expected": "bc206ea",
       "label": "Un commit nou stă peste ultimul commit al echipei"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
-      "expected": "style.css",
-      "label": "Conține doar style.css"
+      "expected": "file4",
+      "label": "Conține doar file4"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p HEAD:style.css | grep -c 'nav a'",
+      "cmd": "git -C cyberstars cat-file -p HEAD:file4 | grep -c finished",
       "expected": "1",
-      "label": "Are tot stilul meniului"
+      "label": "Are file4 terminat"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-index --name-only HEAD",
-      "expected": "index.html",
-      "label": "index.html are încă meniul, fără commit"
+      "expected": "file1",
+      "label": "file1 are încă schimbarea ta, fără commit"
     },
     {
       "kind": "command_output",

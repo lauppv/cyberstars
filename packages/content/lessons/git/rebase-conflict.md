@@ -14,11 +14,12 @@ clash
 
 ```text
 CONFLICT (content): Merge conflict in home.html
-error: could not apply 902c121... Say hello there
+error: could not apply 37807cb... Say hello there
 ```
 
-You solve it as always: fix the file, remove the markers, and `git add` it. Then,
-instead of committing, tell the rebase to go on:
+You solve it as always: make the file say what it should, with no markers, and
+`git add` it. `home.html` is one line long, so you can write it again whole with `echo`.
+Then, instead of committing, tell the rebase to go on:
 
 ```bash
 git rebase --continue

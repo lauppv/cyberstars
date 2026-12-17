@@ -26,22 +26,23 @@ git diff --stat HEAD~2 HEAD
 ```
 
 ```text
- README.md | 2 +-
- home.html | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ note1 | 2 +-
+ note4 | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 ```
 
 The number after each file is how many of its lines changed, and the `+` and `-` signs
-show how many of them were added and removed: `home.html | 2 +-` is one line added
-and one removed. Each of those two commits changed one line. The last line adds it all up.
+show how many of them were added and removed: `note1 | 2 +-` is one line added and one
+removed, and `note4 | 1 +` is one line added, since `note4` is new. The last line adds
+it all up.
 
-Add a path to compare only some files: `git diff HEAD~3 HEAD -- README.md`.
+Add a path to compare only some files: `git diff HEAD~3 HEAD -- note1`.
 
 ---
 
 ## Mission: What the Deploy Will Change
 
-List only the names of the files that changed between `Add the deploy script` and the
+List only the names of the files that changed between `Add file6` and the
 newest commit.
 
 **Expected result**

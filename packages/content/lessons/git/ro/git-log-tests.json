@@ -7,7 +7,7 @@
         "name": "git log",
         "pattern": "\\bgit\\s+log\\b"
       },
-      "expected": "962bf63 Make the title bigger\ne359ce6 Add the page style",
+      "expected": "bc206ea Change file2\n6c045cc Add file2",
       "label": "git log a arătat commit-urile Camillei, fiecare pe un rând, și nimic altceva"
     }
   ]

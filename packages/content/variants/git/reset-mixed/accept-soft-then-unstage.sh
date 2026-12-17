@@ -1,3 +1,3 @@
 git reset --soft HEAD~2
-git restore --staged index.html
-git commit -m "Style the menu"
+git restore --staged file1
+git commit -m "Add file4"

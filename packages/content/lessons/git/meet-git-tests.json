@@ -9,7 +9,7 @@
       },
       "expected": "Author: Maya Thompson <maya@example.com>\nAuthor: Oliver Bennett <oliver@example.com>",
       "match": "contains",
-      "label": "git log showed who started the site and who added the leaderboard"
+      "label": "git log showed who added file1 and who added file3"
     }
   ]
 }

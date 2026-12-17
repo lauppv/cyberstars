@@ -1,6 +1,6 @@
 ```message
 Maya: I need three answers for my monthly report, and you're the history expert now.
-Maya: First, what Diego committed since 12 March. Second, every fix to the leaderboard file. Third, which files changed in the last five commits.
+Maya: First, what Diego committed since 12 March. Second, every fix to file3. Third, which files changed in the last five commits.
 ```
 
 You can now ask the history almost any question. Here is which filter answers which
@@ -21,8 +21,7 @@ Filters combine with each other, and every one of them works with `--oneline`.
 Answer Maya's three questions, each with one command:
 
 1. Diego's commits since 12 March 2026, one line each.
-2. The commits that changed `leaderboard.txt` and whose message contains `Fix`, one
-   line each.
+2. The commits that changed `file3` and whose message contains `Fix`, one line each.
 3. The names of the files that changed between the commit five before the newest and
    the newest.
 

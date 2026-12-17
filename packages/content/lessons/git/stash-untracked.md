@@ -1,5 +1,5 @@
 ```message
-Maya: The README says "Lern to code" again! Please fix it right now, in its own commit, "Fix a typo in the README".
+Maya: The README says "Lern to code" again! My last commit brought the typo back, it was right before it. Please fix it right now, in its own commit, "Fix a typo in the README".
 You: I'm halfway through the search page, and the gold colours in style.css...
 Maya: Stash it all. The new search.html too, or it'll sit in the way.
 ```
@@ -46,6 +46,9 @@ You can name it as well, as you learned: `git stash -u -m "contact page"`.
 Put away all your work, the new `search.html` included, so nothing but the fix goes into
 the next commit. Fix `Lern` to `Learn` in `README.md` and commit only that, with the
 message `Fix a typo in the README`. Then bring all your work back.
+
+`README.md` has more than one line, so don't write it again with `echo`: Maya says it was
+right before her last commit, so take the file back from there.
 
 **Expected result**
 

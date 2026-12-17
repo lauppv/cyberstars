@@ -1,5 +1,5 @@
 ```message
-Lukas: Site-ul live rulează codul din "Add the deploy script", ăla e ultimul pe care l-am pus live. Ce commit-uri s-au mai făcut de atunci? Alea pleacă data viitoare.
+Lukas: Site-ul live rulează codul din "Add file6", ăla e ultimul pe care l-am pus live. Ce commit-uri s-au mai făcut de atunci? Alea pleacă data viitoare.
 ```
 
 Lukas vrea să știe ce s-a pus în commit-uri după un anumit commit. Pentru întrebări ca
@@ -19,22 +19,22 @@ git log --oneline HEAD~3..HEAD
 ```
 
 ```text
-a9fe825 Say who to ask for help
-1e596ca Fix the hello line
-36b2078 Add a lesson about lists
+6a5ac56 Add note4
+7b1c3d6 Fix note1
+14fb2b9 Add lists/list2
 ```
 
 Commit-ul din stânga rămâne pe dinafară, iar cel din dreapta e inclus. Dacă lași partea
-dreaptă goală, Git folosește HEAD: `36b2078..` înseamnă `36b2078..HEAD`, „tot ce e după
-`36b2078`, până unde sunt eu”:
+dreaptă goală, Git folosește HEAD: `14fb2b9..` înseamnă `14fb2b9..HEAD`, „tot ce e după
+`14fb2b9`, până unde sunt eu”:
 
 ```bash
-git log --oneline 36b2078..
+git log --oneline 14fb2b9..
 ```
 
 ```text
-a9fe825 Say who to ask for help
-1e596ca Fix the hello line
+6a5ac56 Add note4
+7b1c3d6 Fix note1
 ```
 
 Intervalele răspund la întrebări ca „ce e nou de la ultima versiune?”. Cu branch-urile,
@@ -44,7 +44,7 @@ mai târziu în curs, vor răspunde și la „ce are branch-ul ăsta și `main` 
 
 ## Misiune: Ce pleacă data viitoare
 
-Afișează commit-urile făcute după `Add the deploy script`, până la cel mai nou, fiecare
+Afișează commit-urile făcute după `Add file6`, până la cel mai nou, fiecare
 pe un rând.
 
 **Rezultat așteptat**

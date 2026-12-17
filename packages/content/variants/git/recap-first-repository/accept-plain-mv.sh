@@ -1,8 +1,8 @@
-git add lessons/loops.md
-git commit -m "Add the loops lesson"
-git commit -am "Fix a typo in the print lesson"
-mv lessons/basics.md lessons/variables.md
-git add lessons
-git commit -m "Rename the basics lesson"
-rm lessons/draft.md
-git commit -am "Remove the old draft"
+git add file6
+git commit -m "Add file6"
+git commit -am "Fix the line in file2"
+mv file4 file7
+git add -A
+git commit -m "Rename file4 to file7"
+rm file5
+git commit -am "Remove file5"

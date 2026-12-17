@@ -26,7 +26,7 @@ git branch --no-merged
 ```
 
 Only Camille's `try-red` still holds work `main` lacks. `git branch --merged` lists
-`main` itself, `scores-table` and `search`.
+`main` itself, `add-note4` and `edit-note2`.
 
 A branch in the `--merged` list is safe to delete with `-d`: all its work is in `main`.
 That is exactly what `-d` checks before it deletes.

@@ -20,26 +20,25 @@ branches
 ```
 
 ```text
-*   247b010 Merge branch 'scores-table'
+*   d507ccb Merge branch 'edit-note2'
 |\
-| * e6ea7ad Add kim to the scores
-* | 2266b82 Add a search box
+| * 073d492 Change note2 on edit-note2
+* | 38ebfd2 Add note4
 |/
-| * 533c931 Try a red heading
+| * d3ef7fb Try red paint
 |/
-* 017afad Add a lesson about loops
-* d118989 Say hello on the home page
-* bea0828 Add the scores
-* 018aa37 Add the colours
-* b07ca94 Start the practice site
+* 2580377 Change note2
+* f988d98 Change note1
+* 14c016b Add note3
+* a9aeef2 Add note2
+* 8a1abf7 Add note1
 ```
 
 Hai să-l citim de jos în sus, cum a crescut istoricul. Fiecare `*` e un commit. După
-`Add a lesson about loops`, linia se desparte în trei. `Try a red heading` e pe un
-branch al lui și nu se unește cu nimic. Celelalte două părți au primit
-`Add a search box` și `Add kim to the scores`, iar sus se unesc din nou în commit-ul de
-merge. Fără `--all`, titlul roșu al Camillei n-ar apărea deloc. E
-același fel de desen ca în lecțiile astea, făcut din litere. De acum îl folosești pe el în
+`Change note2`, linia se desparte în trei. `Try red paint` e pe un branch al lui și nu
+se unește cu nimic. Celelalte două părți au primit `Add note4` și
+`Change note2 on edit-note2`, iar sus se unesc din nou în commit-ul de merge. Fără
+`--all`, vopseaua roșie a Camillei n-ar apărea deloc. E același fel de desen ca în lecțiile astea, făcut din litere. De acum îl folosești pe el în
 locul lor, cum fac programatorii în fiecare zi.
 
 Adaugă `--decorate` ca să vezi numele branch-urilor lângă commit-urile lor.
@@ -53,5 +52,4 @@ fiecare commit.
 
 **Rezultat așteptat**
 
-Vezi cele două commit-uri cu stilul întunecat ale Camillei pe o linie separată, lângă
-`main`.
+Vezi cele două commit-uri ale Camillei pe `file4` pe o linie separată, lângă `main`.

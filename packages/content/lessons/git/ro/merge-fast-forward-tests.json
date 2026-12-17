@@ -3,7 +3,7 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars rev-parse --short main",
-      "expected": "f40297b",
+      "expected": "2ac57bf",
       "label": "main e pe commit-ul Sofiei"
     },
     {

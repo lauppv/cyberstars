@@ -1,4 +1,4 @@
 ```bash
 git status
-git commit -am "Style and link the footer"
+git commit -am "Link file1 and file2"
 ```

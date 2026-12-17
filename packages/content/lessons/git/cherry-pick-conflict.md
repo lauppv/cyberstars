@@ -1,5 +1,5 @@
 ```message
-Lukas: The release-2.0 branch needs Oliver's footer fix from main, the one that adds the year. But I put the version in the same footer on the release branch, so it'll clash. Keep both: "Made by the CyberStars team, 2026 · v2.0".
+Lukas: The release-2.0 branch needs Oliver's footer fix from main, the one that adds the year. But I put the version in the same footer on the release branch, so it'll clash. Keep both: footer.html should say "Made by the CyberStars team, 2026 · v2.0".
 ```
 
 A cherry-pick puts a commit's change on top of another branch. When that branch changed
@@ -14,10 +14,11 @@ release
 
 ```text
 CONFLICT (content): Merge conflict in home.html
-error: could not apply 1ab2460... Fix the hello line
+error: could not apply b4d1002... Fix the hello line
 ```
 
-You know the rest: fix the file, remove the markers, `git add` it. Then, as with a
+You know the rest: make the file say what it should, with no markers, and `git add` it.
+A file of one line you write again whole, with `echo "the line" > file`. Then, as with a
 rebase, tell it to go on:
 
 ```bash
@@ -33,10 +34,10 @@ them:
 
 ```text
 <<<<<<< HEAD
-  <p>Try anything here. v1.0</p>
+<h1>Practice</h1> <p>Try anything here. v1.0</p>
 =======
-  <p>Try anything here, nothing breaks.</p>
->>>>>>> 1ab2460 (Fix the hello line)
+<h1>Practice</h1> <p>Try anything here, nothing breaks.</p>
+>>>>>>> b4d1002 (Fix the hello line)
 ```
 
 ---
@@ -44,9 +45,9 @@ them:
 ## Mission: The Fix on the Release
 
 On `release-2.0`, cherry-pick Oliver's commit `Add the year to the footer` from `main`,
-and make the footer read `Made by the CyberStars team, 2026 · v2.0`.
+and make `footer.html` say `Made by the CyberStars team, 2026 · v2.0`.
 
 **Expected result**
 
-`release-2.0` ends with Oliver's commit, and its footer is
-`<footer>Made by the CyberStars team, 2026 · v2.0</footer>`, with no markers.
+`release-2.0` ends with Oliver's commit, and its `footer.html` is
+`Made by the CyberStars team, 2026 · v2.0`, with no markers.

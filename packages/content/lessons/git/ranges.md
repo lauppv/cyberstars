@@ -1,5 +1,5 @@
 ```message
-Lukas: The live site runs the code of "Add the deploy script", that's the last one I deployed. What has been committed since? That's what goes out next.
+Lukas: The live site runs the code of "Add file6", that's the last one I deployed. What has been committed since? That's what goes out next.
 ```
 
 Lukas wants to know what was committed since a certain commit. For questions like this,
@@ -19,22 +19,22 @@ git log --oneline HEAD~3..HEAD
 ```
 
 ```text
-a9fe825 Say who to ask for help
-1e596ca Fix the hello line
-36b2078 Add a lesson about lists
+6a5ac56 Add note4
+7b1c3d6 Fix note1
+14fb2b9 Add lists/list2
 ```
 
 The commit on the left is left out, and the one on the right is in. If you leave out
-the right side, Git uses HEAD: `36b2078..` means `36b2078..HEAD`, "everything after
-`36b2078`, up to where I am":
+the right side, Git uses HEAD: `14fb2b9..` means `14fb2b9..HEAD`, "everything after
+`14fb2b9`, up to where I am":
 
 ```bash
-git log --oneline 36b2078..
+git log --oneline 14fb2b9..
 ```
 
 ```text
-a9fe825 Say who to ask for help
-1e596ca Fix the hello line
+6a5ac56 Add note4
+7b1c3d6 Fix note1
 ```
 
 Ranges answer questions like "what's new since the last release?". With branches,
@@ -45,7 +45,7 @@ doesn't?".
 
 ## Mission: What Goes Out Next
 
-List the commits made after `Add the deploy script`, up to the newest, one line each.
+List the commits made after `Add file6`, up to the newest, one line each.
 
 **Expected result**
 

@@ -18,7 +18,7 @@
         "name": "cat",
         "pattern": "\\bcat\\b.*\\.git/refs/heads/main\\b"
       },
-      "expected": "5314f7f20ee366191908174abcd59d3c08dd8ae0",
+      "expected": "bc206eaee9982e04dd64db7ab5aeda64384fd64c",
       "match": "contains",
       "label": "You read the id of the branch's newest commit"
     }

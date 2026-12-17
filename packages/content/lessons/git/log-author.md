@@ -33,8 +33,8 @@ git log --oneline --author=Sofia
 ```
 
 ```text
-670c6ab Fix the heading colour
-018aa37 Add the colours
+7093d0b Fix note3
+a9aeef2 Add note2
 ```
 
 ---

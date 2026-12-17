@@ -9,12 +9,10 @@ import { startOnly, stopped } from './livePlayground';
 import { courseMeta } from '../../../constants/courses';
 
 // A playground in a lesson's text (```playground with its name): a small
-// terminal, with a practice folder (in Git, a repository) and, when its setup
-// has one, the file panel, on a sandbox of its own that nothing judges. It starts only when
-// the student asks, so a lesson read without trying costs no sandbox, and its
-// sandbox goes when it closes or the page does.
-
-const PLAYGROUND_FOLD_KEY = 'cyberstars.playground.repoFolded';
+// terminal in a practice folder (in Git, a repository) and, when its setup
+// has one, the file panel, on a sandbox of its own that nothing judges. It
+// starts only when the student asks, so a lesson read without trying costs no
+// sandbox, and its sandbox goes when it closes or the page does.
 
 export function Playground({ name }: { name: string }) {
   const { t } = useTranslation();
@@ -101,14 +99,12 @@ function LivePlayground({
         fit={fit}
         guard={guard}
         label={t('playground.title')}
-        repoFoldKey={PLAYGROUND_FOLD_KEY}
         lines={session.lines}
         cwd={session.cwd}
         isReady={session.isReady}
         isExecuting={session.isExecuting}
         onExecute={session.execute}
         onReset={session.reset}
-        repo={session.repo}
         filePanel={
           session.files
             ? {

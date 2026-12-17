@@ -13,7 +13,6 @@ import {
 } from '../services/terminalService';
 import {
   MAX_KEPT_FILES_BYTES,
-  type GitRepoView,
   type TerminalExecResult,
   type TerminalFileRead,
   type TerminalFileSave,
@@ -55,8 +54,6 @@ export function useTerminalSession(
   const [lines, setLines] = useState<TerminalLine[]>([]);
   const [isReady, setIsReady] = useState(false);
   const [isExecuting, setIsExecuting] = useState(false);
-  // A Git lesson's repository, as the last answer drew it
-  const [repo, setRepo] = useState<GitRepoView | undefined>(undefined);
   // The home folder's files, when the session has a file panel (#700)
   const [files, setFiles] = useState<TerminalFilesView | undefined>(undefined);
   // A file panel's save on its way
@@ -109,7 +106,6 @@ export function useTerminalSession(
       const start = ++startRef.current;
       setIsReady(false);
       setLines([]);
-      setRepo(undefined);
       setFiles(undefined);
       // A new session doesn't wait for what the old one still has on its way
       turnRef.current = Promise.resolve();
@@ -128,7 +124,6 @@ export function useTerminalSession(
         setSessionId(info.sessionId);
         sessionRef.current = info.sessionId;
         setCwd(info.cwd);
-        setRepo(info.repo);
         setFiles(info.files);
         if (info.intro) {
           setLines([{ type: 'system', text: info.intro }]);
@@ -173,7 +168,7 @@ export function useTerminalSession(
       setLines((prev) => [...prev, { type: 'input', text: command, prompt: snap }]);
       const session = sessionRef.current;
       // An answer for a session left since (another lesson, Reset) is dropped,
-      // so it can't draw over the new one's terminal and repository
+      // so it can't draw over the new one's terminal
       const left = () => session !== sessionRef.current;
       try {
         const result = await withRunWait(
@@ -187,7 +182,6 @@ export function useTerminalSession(
         }
         noteNotKept(result.notKept);
         setCwd(result.cwd);
-        if (result.repo) setRepo(result.repo);
         if (result.files) setFiles(result.files);
         setRan((prev) => ({
           key: runsKey,
@@ -226,8 +220,8 @@ export function useTerminalSession(
     [inTurn],
   );
 
-  // A save answers like a command: the files, a Git lesson's repository and
-  // whether a project kept its files come with it
+  // A save answers like a command: the files and whether a project kept its
+  // files come with it
   const saveFile = useCallback(
     async (
       path: string,
@@ -243,7 +237,6 @@ export function useTerminalSession(
         if (session !== sessionRef.current) return null;
         if (result.saved) {
           setFiles(result.files);
-          if (result.repo) setRepo(result.repo);
           noteNotKept(result.notKept);
         }
         return result;
@@ -284,7 +277,6 @@ export function useTerminalSession(
     isExecuting,
     execute,
     reset,
-    repo,
     runs,
     files,
     readFile,

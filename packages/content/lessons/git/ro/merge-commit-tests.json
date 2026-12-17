@@ -9,7 +9,7 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars log -1 --format='%p' main",
-      "expected": "86de972 ef465a9",
+      "expected": "fa045f2 2d8d5d2",
       "label": "Părinții lui sunt commit-ul Sofiei și al lui Oliver"
     },
     {

@@ -60,12 +60,12 @@ cat .git/refs/heads/main
 ```
 
 ```text
-bea0828d63e9cb6dc121e7bbd1ac274d67250ddf
+14c016bb2e58e489d7fbe0e848286d5b58b4a3ae
 ```
 
 Un singur rând: un id întreg de commit. Asta e tot ce e un branch ca `main`: un fișier
 mic care ține id-ul celui mai nou commit al lui. Când faci un commit, Git scrie id-ul
-nou în fișierul ăsta, și așa urcă `main`. Iar id-ul scurt din prima lecție, `bea0828`,
+nou în fișierul ăsta, și așa urcă `main`. Iar id-ul scurt din prima lecție, `14c016b`,
 sunt primele șapte caractere din ăsta.
 
 Ultima întrebare: ce e în commit-ul ăla? `git cat-file -p` afișează ce ține Git într-unul
@@ -77,12 +77,12 @@ git cat-file -p HEAD
 ```
 
 ```text
-tree 88e7bef89f975f12f5b41d07bc4ebdce4183c9fa
-parent 018aa3740f057657b7b3ff89e8cc3bca703f8067
+tree 632ea3d9648bd07238db3fd808f9a2f9d9e29309
+parent a9aeef29646843933132a0e24943871e1c5d61a9
 author Diego Herrera <diego@example.com> 1770222600 +0000
 committer Diego Herrera <diego@example.com> 1770222600 +0000
 
-Add the scores
+Add note3
 ```
 
 Rând cu rând:

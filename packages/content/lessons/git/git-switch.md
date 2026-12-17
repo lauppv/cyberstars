@@ -1,29 +1,29 @@
 ```message
-Diego: I put links in the footer, on my branch new-footer. Can you have a look before I merge it?
+Diego: I put links in file2, on my branch edit-file2. Can you have a look before I merge it?
 ```
 
 To work on a branch, or just to look at it, you **switch** to it. Try it in the
-playground: in its practice repository, Sofia put a search box on the home page, on a
-branch called `search`:
+playground: in its practice repository, Sofia added `note4` on a branch called
+`add-note4`:
 
 ```playground
 search-branch
 ```
 
 ```bash
-git switch search
+git switch add-note4
 ```
 
 ```text
-Switched to branch 'search'
+Switched to branch 'add-note4'
 ```
 
-Two things happen. HEAD moves to that branch: `search` is now the name next to
-the word Files, above the terminal. And Git changes the files in your folder to match the branch's newest
-commit. A file the branch changed now looks the way the branch has it. Switch back, and
-it looks the way `main` has it again. In the playground, `cat home.html` on `search`
-shows Sofia's `<input placeholder="Search">`, and after `git switch main` it is gone.
-It's like having one desk where Git swaps the papers for you.
+Two things happen. HEAD moves to that branch: `git status` now starts with
+`On branch add-note4`. And Git changes the files in your folder to match the branch's
+newest commit. A file the branch changed now looks the way the branch has it. Switch
+back, and it looks the way `main` has it again. In the playground, `ls` on `add-note4`
+lists Sofia's `note4` too, and after `git switch main` it is gone. It's like having one
+desk where Git swaps the papers for you.
 
 That is why Git asks you to commit, or put aside, your changes before switching: they
 could be overwritten. With a clean `git status`, switching is always safe.
@@ -32,78 +32,77 @@ could be overwritten. With a clean `git status`, switching is always safe.
 {
   "steps": [
     {
-      "caption": "HEAD is on main. Sofia's commit is on search, one step ahead.",
+      "caption": "HEAD is on main. Sofia's commit is on add-note4, one step ahead.",
       "commits": [
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Add a search box"
+          "subject": "Add note4"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a lesson about loops"
+          "subject": "Change note2"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Say hello on the home page"
+          "subject": "Change note1"
         }
       ],
       "branches": {
         "main": "c1",
-        "search": "c2"
+        "add-note4": "c2"
       },
       "head": "main"
     },
     {
-      "caption": "HEAD moves to search, and the folder now has Sofia's files.",
-      "command": "git switch search",
+      "caption": "HEAD moves to add-note4, and the folder now has Sofia's files.",
+      "command": "git switch add-note4",
       "commits": [
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Add a search box"
+          "subject": "Add note4"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a lesson about loops"
+          "subject": "Change note2"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Say hello on the home page"
+          "subject": "Change note1"
         }
       ],
       "branches": {
         "main": "c1",
-        "search": "c2"
+        "add-note4": "c2"
       },
-      "head": "search"
+      "head": "add-note4"
     }
   ]
 }
 ```
 
-In older guides you'll see `git checkout search`. It does the same, but `checkout` does
+In older guides you'll see `git checkout add-note4`. It does the same, but `checkout` does
 many other things too. `git switch` does only this, so it is harder to get wrong.
 
 ---
 
-## Mission: Diego's Footer
+## Mission: Diego's Links
 
-Switch to Diego's branch `new-footer` and look at his footer in `index.html`.
+Switch to Diego's branch `edit-file2` and look at his links in `file2`.
 
 **Expected result**
 
-HEAD is on `new-footer`, and the footer you printed has the links to the about and
-contact pages.
+HEAD is on `edit-file2`, and the `file2` you printed says `two, with links`.

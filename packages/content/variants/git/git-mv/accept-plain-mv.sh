@@ -1,4 +1,4 @@
-mkdir lessons/python
-mv lessons/print.md lessons/python/
+mkdir folder1
+mv file3 folder1/
 git add -A
-git commit -m "Move the Python lessons"
+git commit -m "Move file3"

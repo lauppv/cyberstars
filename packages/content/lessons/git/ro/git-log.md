@@ -1,5 +1,5 @@
 ```message
-Oliver: Salut, o întrebare rapidă. Camille a făcut două commit-uri legate de stil și am nevoie de id-urile lor pentru un raport de bug. Mi le poți găsi?
+Oliver: Salut, o întrebare rapidă. Camille a făcut două commit-uri pe file2 și am nevoie de id-urile lor pentru un raport de bug. Mi le poți găsi?
 ```
 
 În prima lecție ai cunoscut **git log**: afișează fiecare commit, cel mai nou primul.
@@ -22,11 +22,11 @@ git log --oneline
 ```
 
 ```text
-017afad Add a lesson about loops
-d118989 Say hello on the home page
-bea0828 Add the scores
-018aa37 Add the colours
-b07ca94 Start the practice site
+2580377 Change note2
+f988d98 Change note1
+14c016b Add note3
+a9aeef2 Add note2
+8a1abf7 Add note1
 ```
 
 Îți amintești id-ul scurt? Sunt primele șapte caractere ale id-ului întreg, codul
@@ -41,8 +41,8 @@ git log --oneline -2
 ```
 
 ```text
-017afad Add a lesson about loops
-d118989 Say hello on the home page
+2580377 Change note2
+f988d98 Change note1
 ```
 
 Ca să vezi doar commit-urile unei persoane, folosește `--author`:
@@ -52,11 +52,11 @@ git log --author=Sofia
 ```
 
 ```text
-commit 018aa3740f057657b7b3ff89e8cc3bca703f8067
+commit a9aeef29646843933132a0e24943871e1c5d61a9
 Author: Sofia Rossi <sofia@example.com>
 Date:   Tue Feb 3 14:05:00 2026 +0000
 
-    Add the colours
+    Add note2
 ```
 
 Git caută textul ăsta în numele și emailul fiecărui autor, așa că ajunge o parte din

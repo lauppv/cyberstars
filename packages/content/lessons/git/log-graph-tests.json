@@ -7,9 +7,9 @@
         "name": "git log",
         "pattern": "\\bgit\\s+log\\b"
       },
-      "expected": "| * 96e2751 Load the dark style\n| * 14c44b7 Add a dark style",
+      "expected": "| * 013287f Change file4\n| * a909939 Add file4",
       "match": "contains",
-      "label": "git log drew Camille's dark-mode branch beside main"
+      "label": "git log drew Camille's add-file4 branch beside main"
     }
   ],
   "requires": [

@@ -196,11 +196,12 @@ describe('a session with the file panel', () => {
     expect(await execCommand(sessionId, 'ls', 'user:1')).toHaveProperty('files');
   });
 
-  it('draws a Git lesson’s repository again after a save', async () => {
+  it('reads a Git lesson’s repository again after a save, for the tutor only', async () => {
     const { sessionId } = await createSession('git', 'test', 'user:1');
     gitState.readGitState.mockClear();
     const saved = await saveSessionFile(sessionId, 'user:1', 'a.txt', 'x', '1:1');
-    expect(saved).toMatchObject({ saved: true, repo: REPO });
+    expect(saved).toMatchObject({ saved: true });
+    expect(saved).not.toHaveProperty('repo');
     expect(gitState.readGitState).toHaveBeenCalledWith(`container-${container}`, '/home/student');
   });
 

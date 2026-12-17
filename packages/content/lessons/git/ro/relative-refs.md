@@ -28,7 +28,7 @@ history
 ```
 
 ```text
-72fba96 Add kim to the scores
+241de17 Add lists/list1
 ```
 
 Orice comandă care primește un commit primește și numele astea: `git show HEAD~2`,

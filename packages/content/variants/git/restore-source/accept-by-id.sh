@@ -1,4 +1,4 @@
 git log --oneline
-git restore --source 5314f7f leaderboard.txt
-git add leaderboard.txt
-git commit -m "Restore the leaderboard"
+git restore --source bc206ea file3
+git add file3
+git commit -m "Restore file3"

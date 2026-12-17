@@ -24,8 +24,7 @@ Your branch is ahead of 'origin/main' by 1 commit.
 nothing to commit, working tree clean
 ```
 
-"Ahead by 1 commit" means you have one commit the server doesn't have. In the list above
-the terminal, `contact.html` says "committed, not on the remote". Now send it:
+"Ahead by 1 commit" means you have one commit the server doesn't have. Now send it:
 
 ```bash
 git push
@@ -39,8 +38,8 @@ To /home/student/server/practice.git
 Let's read it: `main -> main` means your `main` went to the server's `main`, and
 `017afad..61728fc` says the server's `main` moved from the first commit to the second.
 
-In the list, `contact.html` is now "on the remote", like all the other files. Run
-`git status` again and it says "Your branch is up to date with 'origin/main'."
+Run `git status` again and it says "Your branch is up to date with 'origin/main'.": the
+server has everything you have.
 
 ### origin/main
 

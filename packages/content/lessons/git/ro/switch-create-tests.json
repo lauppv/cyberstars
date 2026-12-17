@@ -3,25 +3,25 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars symbolic-ref --short HEAD",
-      "expected": "contact-page",
-      "label": "Ești pe contact-page"
+      "expected": "add-file4",
+      "label": "Ești pe add-file4"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log -1 --format=%s contact-page",
-      "expected": "Add the contact page",
-      "label": "Cel mai nou commit al lui e Add the contact page"
+      "cmd": "git -C cyberstars log -1 --format=%s add-file4",
+      "expected": "Add file4",
+      "label": "Cel mai nou commit al lui e Add file4"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars ls-tree --name-only contact-page contact.html",
-      "expected": "contact.html",
-      "label": "contact.html e în el"
+      "cmd": "git -C cyberstars ls-tree --name-only add-file4 file4",
+      "expected": "file4",
+      "label": "file4 e în el"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars rev-parse --short main",
-      "expected": "5314f7f",
+      "expected": "bc206ea",
       "label": "main nu s-a mișcat"
     }
   ]

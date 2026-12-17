@@ -1,2 +1,2 @@
-git switch --detach 33eed72
-cat README.md
+git switch --detach 9a58065
+cat file1

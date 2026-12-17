@@ -1,5 +1,5 @@
 ```message
-Camille: Your last two commits are called "wip" and "more wip", and they mix the menu's style with the menu itself. Can you redo them? I'd like the style in a commit of its own first. The menu in index.html isn't ready yet, keep it out for now.
+Camille: Your last two commits are called "wip" and "more wip", and they mix file4 with file1. Can you redo them? I'd like file4 in a commit of its own first. The change to file1 isn't ready yet, keep it out for now.
 ```
 
 You know one kind of `git reset`: `--soft` takes commits back and keeps their changes
@@ -15,7 +15,7 @@ This takes back the two newest commits. `main` moves back two commits, and every
 they changed is waiting in your folder.
 
 Try it in the playground. Its practice repository ends with two commits called "wip"
-and "more wip", which changed `colours.css` and `home.html`. `git reset HEAD~2` answers
+and "more wip", which changed `note1` and `note2`. `git reset HEAD~2` answers
 with what it left in your files:
 
 ```playground
@@ -24,8 +24,8 @@ wip
 
 ```text
 Unstaged changes after reset:
-M	colours.css
-M	home.html
+M	note1
+M	note2
 ```
 
 `M` is for modified. `git status` now lists both under "Changes not staged for
@@ -41,19 +41,19 @@ commit".
       "history": [
         "more wip",
         "wip",
-        "Add a lesson about loops"
+        "Change note2"
       ]
     },
     {
       "caption": "Their changes are back in the folder, nothing staged. You choose again what goes in.",
       "command": "git reset HEAD~2",
       "folder": [
-        "colours.css",
-        "home.html"
+        "note1",
+        "note2"
       ],
       "staged": [],
       "history": [
-        "Add a lesson about loops"
+        "Change note2"
       ]
     }
   ]
@@ -70,13 +70,13 @@ reset, only for commits nobody else has.
 
 ---
 
-## Mission: Redo the Menu Commits
+## Mission: Redo the wip Commits
 
 Take back your two `wip` commits, keeping their changes. Then commit only the change to
-`style.css`, with a good message, and leave the change to `index.html` uncommitted and
+`file4`, with a good message, and leave the change to `file1` uncommitted and
 unstaged.
 
 **Expected result**
 
-One new commit on top of the team's, holding only `style.css`; `index.html` still has
-the menu, not staged.
+One new commit on top of the team's, holding only `file4`; `file1` still has your
+change, not staged.

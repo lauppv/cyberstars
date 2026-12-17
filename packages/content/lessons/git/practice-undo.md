@@ -1,6 +1,6 @@
 ```message
-Oliver: Bad morning. My commit "Change the leaderboard format" dropped grace from the leaderboard, and it's already shared, so please undo it the safe way.
-Maya: And look at your own folder before you do: you staged a secrets.txt by accident, and README.md has two typos.
+Oliver: Bad morning. My commit "Change the format of file3" cut the word three out of file3, and it's already shared, so please undo it the safe way.
+Maya: And look at your own folder before you do: you staged a secrets.txt by accident, and file1 has two typos.
 ```
 
 Three mistakes, and each one needs a different tool. To choose the right one, ask
@@ -24,10 +24,10 @@ of Git.
 ## Mission: Three Mistakes
 
 1. Take `secrets.txt` out of the next commit, and keep the file.
-2. Undo your typos in `README.md`.
-3. Undo Oliver's shared commit `Change the leaderboard format`.
+2. Undo your typos in `file1`.
+3. Undo Oliver's shared commit `Change the format of file3`.
 
 **Expected result**
 
-A new commit that undoes Oliver's, so the leaderboard has grace again; `secrets.txt`
-still in your folder but never committed; `README.md` as in the last commit.
+A new commit that undoes Oliver's, so `file3` has the word three again; `secrets.txt`
+still in your folder but never committed; `file1` as in the last commit.

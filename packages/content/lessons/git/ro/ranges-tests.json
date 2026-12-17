@@ -7,7 +7,7 @@
         "name": "git log",
         "pattern": "\\bgit\\s+log\\b"
       },
-      "expected": "4396105 Update the README\n463c462 Add dark mode\nd9be63c Fix the footer colour",
+      "expected": "48620a9 Change file5\nc210ac5 Make file1 and file2 dark\ndac0de2 Fix the colour in file2",
       "match": "exact",
       "label": "git log a afișat commit-urile de după deploy, și doar pe ele"
     }

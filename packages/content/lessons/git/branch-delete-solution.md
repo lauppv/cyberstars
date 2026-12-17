@@ -1,5 +1,5 @@
 ```bash
 git branch --merged
-git branch -d old-footer fix-typo
+git branch -d add-file4 fix-file3
 git branch
 ```

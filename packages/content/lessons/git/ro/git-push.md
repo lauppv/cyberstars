@@ -24,9 +24,7 @@ Your branch is ahead of 'origin/main' by 1 commit.
 nothing to commit, working tree clean
 ```
 
-"Ahead by 1 commit" înseamnă că ai un commit pe care serverul nu-l are. În lista de
-deasupra terminalului, la `contact.html` scrie „în commit, nu e pe remote”. Acum
-trimite-l:
+"Ahead by 1 commit" înseamnă că ai un commit pe care serverul nu-l are. Acum trimite-l:
 
 ```bash
 git push
@@ -41,8 +39,8 @@ Hai să-l citim: `main -> main` înseamnă că `main`-ul tău a ajuns la `main`-
 server, iar `017afad..61728fc` spune că `main`-ul serverului s-a mutat de la primul
 commit la al doilea.
 
-În listă, `contact.html` e acum „pe remote”, ca toate celelalte fișiere. Rulează din nou
-`git status` și îți spune "Your branch is up to date with 'origin/main'."
+Rulează din nou `git status` și îți spune "Your branch is up to date with 'origin/main'.":
+serverul are tot ce ai și tu.
 
 ### origin/main
 

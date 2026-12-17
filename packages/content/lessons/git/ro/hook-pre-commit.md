@@ -58,7 +58,8 @@ Finish the TODO first, please
 ```
 
 Hook-ul și-a afișat mesajul, iar Git n-a făcut niciun commit: `git status --short` arată
-tot `A  lessons/lists.md`, în staging, așteptând. Scoate rândul cu `TODO`, dă-i din nou
+tot `A  lessons/lists.md`, în staging, așteptând. Scoate rândul cu `TODO`
+(`sed -i '/TODO/d' lessons/lists.md` șterge fiecare rând cu `TODO`), dă-i din nou
 `git add` fișierului, și commit-ul trece.
 
 Un hook e o plasă de siguranță, nu un zid: `git commit --no-verify` sare peste el, pentru
@@ -69,7 +70,9 @@ rarele dăți când chiar asta vrei.
 ## Misiune: Hook-ul la lucru
 
 Pornește hook-urile echipei în repository-ul ăsta. Apoi fă commit la pagina de quiz din
-`quiz/`: când hook-ul o refuză, scoate rândul cu `console.log` și fă din nou commit.
+`quiz/`: când hook-ul o refuză, scoate `console.log` și fă din nou commit. `quiz.js` are
+un singur rând: `cat quiz/quiz.js` ți-l arată, iar `echo` îl poate scrie din nou fără
+partea care trebuie să plece.
 
 **Rezultat așteptat**
 

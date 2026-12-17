@@ -2,21 +2,21 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "grep -c ff00ff cyberstars/style.css",
+      "cmd": "grep -c pink cyberstars/file2",
       "expected": "0",
-      "label": "style.css has no pink left"
+      "label": "file2 has no pink left"
     },
     {
       "kind": "file_contains",
-      "path": "cyberstars/style.css",
-      "text": "background: #0b0f16;",
-      "label": "style.css is as it was in the last commit"
+      "path": "cyberstars/file2",
+      "text": "two, longer",
+      "label": "file2 is as it was in the last commit"
     },
     {
       "kind": "file_contains",
-      "path": "cyberstars/index.html",
-      "text": "<a href=\"about.html\">",
-      "label": "Your link is still in index.html"
+      "path": "cyberstars/file1",
+      "text": "one, with a link",
+      "label": "Your link is still in file1"
     }
   ],
   "requires": [

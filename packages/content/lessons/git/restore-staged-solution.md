@@ -1,4 +1,4 @@
 ```bash
-git restore --staged notes.txt
+git restore --staged file5
 git status
 ```

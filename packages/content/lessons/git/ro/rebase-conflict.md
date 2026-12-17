@@ -15,11 +15,12 @@ clash
 
 ```text
 CONFLICT (content): Merge conflict in home.html
-error: could not apply 902c121... Say hello there
+error: could not apply 37807cb... Say hello there
 ```
 
-Îl rezolvi ca de obicei: repari fișierul, ștergi marcajele și îi dai `git add`. Apoi, în
-loc să faci commit, îi spui rebase-ului să continue:
+Îl rezolvi ca de obicei: faci fișierul să spună ce trebuie, fără marcaje, și îi dai
+`git add`. `home.html` are un singur rând, așa că îl poți scrie din nou întreg, cu `echo`.
+Apoi, în loc să faci commit, îi spui rebase-ului să continue:
 
 ```bash
 git rebase --continue

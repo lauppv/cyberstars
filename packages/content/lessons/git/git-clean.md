@@ -1,5 +1,5 @@
 ```message
-Lukas: Your folder is full of leftovers: a build folder, a log, a tmp file. git status is unreadable. Clear out everything Git doesn't track, but keep your footer change in style.css!
+Lukas: Your folder is full of leftovers: file4, file5 and folder1. git status is unreadable. Clear out everything Git doesn't track, but keep your change in file2!
 ```
 
 `git restore` brings back files that Git tracks. Files Git has never tracked are a
@@ -9,8 +9,8 @@ test files. **git clean** deletes them.
 It deletes for good, with no way back, not even with Git. That is why it refuses to run
 without a flag. First, look with `-n`, a "dry run": it only lists what it would delete,
 like a rehearsal before the real show. Try it in the playground: its practice
-repository has a log, a scratch file and a `cache` folder lying around, and a new
-colour in `colours.css`:
+repository has two old files, `note4` and `note5`, and an `old` folder lying around, and
+a change to `note1`:
 
 ```playground
 leftovers
@@ -21,8 +21,8 @@ git clean -n
 ```
 
 ```text
-Would remove scratch.txt
-Would remove server.log
+Would remove note4
+Would remove note5
 ```
 
 Folders Git doesn't track need `-d` too. When the list looks right, `-f` ("force")
@@ -34,12 +34,12 @@ git clean -fd
 ```
 
 ```text
-Removing cache/
-Removing scratch.txt
-Removing server.log
+Removing note4
+Removing note5
+Removing old/
 ```
 
-After it, `git status` in the playground lists only `colours.css`: the change to a
+After it, `git status` in the playground lists only `note1`: the change to a
 tracked file stays.
 
 | Flag | Does                                                    |
@@ -56,9 +56,9 @@ with `-n` first.
 
 ## Mission: Clear the Leftovers
 
-Delete every untracked file and folder, and keep your change to `style.css`.
+Delete every untracked file and folder, and keep your change to `file2`.
 
 **Expected result**
 
-`build/`, `debug.log` and `tmp.txt` are gone, and `style.css` still has your footer
-style, not committed.
+`file4`, `file5` and `folder1/` are gone, and `file2` still has your change, not
+committed.

@@ -1,2 +1,2 @@
 git add -A
-git commit -m "Style and link the footer"
+git commit -m "Link file1 and file2"

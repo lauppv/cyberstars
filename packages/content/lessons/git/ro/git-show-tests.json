@@ -7,9 +7,9 @@
         "name": "git show",
         "pattern": "\\bgit\\s+show\\b"
       },
-      "expected": "Author: Oliver Bennett <oliver@example.com>\n-3. grace 990\n+3. grace 1090",
+      "expected": "Author: Oliver Bennett <oliver@example.com>\n-three, longer\n+three, much longer",
       "match": "contains",
-      "label": "git show a deschis commit-ul care a schimbat clasamentul"
+      "label": "git show a deschis commit-ul care a schimbat file3"
     }
   ]
 }

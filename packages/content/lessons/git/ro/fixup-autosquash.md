@@ -85,7 +85,8 @@ sau cu `--force-with-lease` pe un branch care e numai al tău.
 ## Misiune: Repari unde trebuie
 
 Schimbă `Daliy` în `Daily` în `quiz/index.html` chiar în commit-ul `Add the quiz page`,
-ca branch-ul să aibă tot cele trei commit-uri ale lui.
+ca branch-ul să aibă tot cele trei commit-uri ale lui. Pagina are un singur rând, așa că
+`echo` o poate scrie din nou.
 
 **Rezultat așteptat**
 

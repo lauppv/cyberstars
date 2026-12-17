@@ -12,16 +12,16 @@ history
 ```
 
 ```bash
-git log --oneline --grep=lesson
+git log --oneline --grep=lists
 ```
 
 ```text
-36b2078 Add a lesson about lists
-017afad Add a lesson about loops
+14fb2b9 Add lists/list2
+241de17 Add lists/list1
 ```
 
 Capital letters matter here too: `--grep=fix` finds nothing there, since its fixes are
-written `Fix the heading colour` and `Fix the hello line`. Add `-i` to ignore the
+written `Fix note3` and `Fix note1`. Add `-i` to ignore the
 difference. The `i` is for "ignore case", and the case of a letter is
 whether it is capital or small:
 

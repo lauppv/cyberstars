@@ -5,11 +5,11 @@
       "by": {
         "kind": "command",
         "name": "git show",
-        "pattern": "\\bgit\\s+show\\s+\\S+:(\\./)?index\\.html\\b"
+        "pattern": "\\bgit\\s+show\\s+\\S+:(\\./)?file1\\b"
       },
-      "expected": "<p>Learn to code in your browser.</p>\n<footer>Made by the CyberStars team</footer>",
+      "expected": "one, longer",
       "match": "contains",
-      "label": "git show a afișat index.html așa cum era înainte de \"Say that it is free\""
+      "label": "git show a afișat file1 așa cum era înainte de \"Say that file1 is free\""
     }
   ]
 }

@@ -12,16 +12,16 @@ history
 ```
 
 ```bash
-git log --oneline --grep=lesson
+git log --oneline --grep=lists
 ```
 
 ```text
-36b2078 Add a lesson about lists
-017afad Add a lesson about loops
+14fb2b9 Add lists/list2
+241de17 Add lists/list1
 ```
 
 Și aici contează literele mari: `--grep=fix` nu găsește nimic acolo, pentru că
-reparațiile lui sunt scrise `Fix the heading colour` și `Fix the hello line`. Adaugă
+reparațiile lui sunt scrise `Fix note3` și `Fix note1`. Adaugă
 `-i` ca să nu mai conteze. `i` vine de la „ignore case”, adică „nu ține cont dacă literele
 sunt mari sau mici”:
 

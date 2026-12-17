@@ -1,6 +1,6 @@
 ```message
-Camille: My dark style is done, it's dark.css. Can you do the whole thing? Its own branch, dark-mode, a commit "Add dark mode", then into main.
-Diego: And my toggle branch has the button that switches it on. Three commits, but it's one feature: bring it into main as a single commit, "Add the dark mode toggle". Careful, Maya changed the line right above my button this morning. We want both.
+Camille: My file4 is done. Can you do the whole thing? Its own branch, add-file4, a commit "Add file4", then into main.
+Diego: And my branch edit-file1 has file5 and a new line in file1. Three commits, but it's one piece of work: bring it into main as a single commit, "Add file5 and change file1". Careful, Maya changed file1 on main this morning. We want both of us in it: "one, by Maya and Diego".
 Lukas: And once it's all in, clean up the branches and tag main as v1.1.
 ```
 
@@ -23,17 +23,16 @@ then delete the branch.
 
 ---
 
-## Mission: Dark Mode
+## Mission: Two Branches In
 
-1. Commit `dark.css` with the message `Add dark mode`, on a new branch `dark-mode`.
+1. Commit `file4` with the message `Add file4`, on a new branch `add-file4`.
 2. Bring it into `main`.
-3. Bring Diego's `toggle` into `main` as one commit, `Add the dark mode toggle`, keeping
-   both Maya's line and Diego's button.
-4. Delete `dark-mode` and `toggle`.
+3. Bring Diego's `edit-file1` into `main` as one commit, `Add file5 and change file1`,
+   with `file1` saying `one, by Maya and Diego`.
+4. Delete `add-file4` and `edit-file1`.
 5. Put an annotated tag `v1.1` on `main`, with any message.
 
 **Expected result**
 
-`main` has the commit `Add dark mode`, then `Add the dark mode toggle` as a single commit
-with the tag `v1.1`; the page says `for free` and has the button, and only `main` is
-left.
+`main` has the commit `Add file4`, then `Add file5 and change file1` as a single commit
+with the tag `v1.1`; `file1` says `one, by Maya and Diego`, and only `main` is left.

@@ -1,4 +1,4 @@
-git add leaderboard.txt
-git commit -m "Add margaret to the leaderboard" -m "She joined on Monday."
-git add style.css
-git commit -m "Give the footer its own style"
+git add file3
+git commit -m "Change the line in file3" -m "Maya asked for it on Monday."
+git add file1
+git commit -m "Change the line in file1"

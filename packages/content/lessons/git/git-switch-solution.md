@@ -1,4 +1,4 @@
 ```bash
-git switch new-footer
-cat index.html
+git switch edit-file2
+cat file2
 ```

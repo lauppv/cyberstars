@@ -6,12 +6,12 @@ Once a branch is merged, its commits are part of `main`. The branch's name isn't
 any more, and old names only make the list longer. Delete a branch with `-d`:
 
 ```bash
-git branch -d search
+git branch -d add-note4
 ```
 
 Only the label goes. The commits stay, because `main` has them. Try it in the
-playground: in its practice repository, `search` is merged into `main`, and Git answers
-`Deleted branch search (was 2266b82).`, the id the label sat on.
+playground: in its practice repository, `add-note4` is merged into `main`, and Git answers
+`Deleted branch add-note4 (was 38ebfd2).`, the id the label sat on.
 
 ```playground
 branches

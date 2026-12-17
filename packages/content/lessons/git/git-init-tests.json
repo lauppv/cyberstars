@@ -8,15 +8,15 @@
     },
     {
       "kind": "file_contains",
-      "path": "quiz/quiz.js",
-      "text": "What does print() do?",
-      "label": "Camille's quiz.js is as she left it"
+      "path": "quiz/file1",
+      "text": "question one",
+      "label": "Camille's file1 is as she left it"
     },
     {
       "kind": "file_contains",
-      "path": "quiz/index.html",
-      "text": "<h1>Daily Quiz</h1>",
-      "label": "Camille's index.html is as she left it"
+      "path": "quiz/file2",
+      "text": "question two",
+      "label": "Camille's file2 is as she left it"
     }
   ],
   "requires": [

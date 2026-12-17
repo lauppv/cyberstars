@@ -8,7 +8,7 @@ A pull is a fetch and a merge, so it can have a conflict too, when you and a tea
 changed the same lines. You solve it exactly like a conflict between branches:
 
 1. `git pull` stops and names the file in conflict;
-2. open the file, make it say what it should, and remove the markers;
+2. make the file say what it should, with no markers left;
 3. `git add` the file, then `git commit --no-edit` to finish the merge;
 4. `git push`, so the server gets the fixed version too.
 
@@ -30,8 +30,11 @@ same-line
 ```
 
 Here neither side is right on its own: kim has more points, so the file should end
-with `3. kim 200` and then `4. lee 150`, both lines with a new order and new numbers. That's normal. You solve a conflict by thinking about what the file
-should say, not only by picking a side.
+with `3. kim 200` and then `4. lee 150`. That's normal. You solve a conflict by thinking
+about what the file should say, not only by picking a side. From the terminal it takes
+two steps: `git checkout --theirs scores.txt` keeps Diego's side, which already has kim
+third, and `echo "4. lee 150" >> scores.txt` adds lee at the end. One `>` would replace
+the whole file, and `>>` adds a line under the others. `cat scores.txt` shows the result.
 
 ---
 

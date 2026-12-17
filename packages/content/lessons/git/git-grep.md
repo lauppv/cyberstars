@@ -1,5 +1,5 @@
 ```message
-Diego: I want to rename the dark class to night. Which files use dark at all?
+Diego: I want to change dark to night everywhere. Which files have dark in them?
 ```
 
 **git grep** searches for a text in the files Git tracks. It is like `grep -r` from the
@@ -12,13 +12,14 @@ history
 ```
 
 ```bash
-git grep -n Practice
+git grep -n and
 ```
 
 ```text
-README.md:1:# Practice
-home.html:4:  <title>Practice</title>
-home.html:7:  <h1>Practice</h1>
+lists/list1:1:apples and pears
+lists/list2:1:pens and paper
+note1:1:buy milk, bread and eggs
+note2:1:call Sam and Alex
 ```
 
 Each line gives the file, the line number and the line itself. `-n` adds the line
@@ -28,15 +29,15 @@ searches your files as they are now, whether they are in a commit or not.
 It can search an older commit too: give the commit after the text.
 
 ```bash
-git grep -n orange HEAD~5
+git grep -n "milk and bread" HEAD~5
 ```
 
 ```text
-HEAD~5:colours.css:2:  color: orange;
+HEAD~5:note1:1:buy milk and bread
 ```
 
-Today the heading is teal, so `git grep orange` alone finds nothing. Five commits back,
-it was still orange.
+Today `note1` says `buy milk, bread and eggs`, so `git grep "milk and bread"` alone finds
+nothing. Five commits back, it still said that.
 
 ---
 
@@ -46,4 +47,4 @@ List the names of the files Git tracks that contain `dark`, and only their names
 
 **Expected result**
 
-The files that use `dark`, one a line.
+The files that have `dark` in them, one a line.

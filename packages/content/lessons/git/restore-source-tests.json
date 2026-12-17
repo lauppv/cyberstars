@@ -2,9 +2,9 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p HEAD:leaderboard.txt",
-      "expected": "1. ada 1200\n2. linus 1150\n3. grace 990",
-      "label": "The leaderboard in your newest commit is as it was before Diego's change"
+      "cmd": "git -C cyberstars cat-file -p HEAD:file3",
+      "expected": "three, longer",
+      "label": "file3 in your newest commit is as it was before Diego's change"
     },
     {
       "kind": "command_output",
@@ -14,9 +14,9 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p HEAD:style.css | grep -c footer",
+      "cmd": "git -C cyberstars cat-file -p HEAD:file2 | grep -c footer",
       "expected": "1",
-      "label": "Camille's footer style is still there"
+      "label": "Camille's change to file2 is still there"
     }
   ],
   "requires": [

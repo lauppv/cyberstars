@@ -1,2 +1,2 @@
 git diff --cached
-git commit -m "Add a link to the about page"
+git commit -m "Fix the line in file1"

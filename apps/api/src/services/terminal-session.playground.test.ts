@@ -104,10 +104,9 @@ describe('loadPlayground', () => {
 });
 
 describe('a playground’s session', () => {
-  it('starts from its setup, with the repository’s picture, and names no lesson', async () => {
+  it('starts from its setup and names no lesson', async () => {
     const info = await createPlaygroundSession('git', 'git-status', 'clean', 'user:p');
     expect(info.cwd).toBe('/home/student/notes');
-    expect(info.repo).toBeDefined();
     expect(getSessionView(info.sessionId, 'user:p')?.lesson).toBeUndefined();
   });
 

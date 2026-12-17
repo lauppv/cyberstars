@@ -19,13 +19,13 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p release-2.0:index.html | grep -c '<footer>Made by the CyberStars team, 2026 · v2.0</footer>'",
-      "expected": "1",
+      "cmd": "git -C cyberstars cat-file -p release-2.0:footer.html",
+      "expected": "Made by the CyberStars team, 2026 · v2.0",
       "label": "The footer has the year and the version"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p release-2.0:index.html | grep -cE '^(<<<<<<<|=======|>>>>>>>)'",
+      "cmd": "git -C cyberstars cat-file -p release-2.0:footer.html | grep -cE '^(<<<<<<<|=======|>>>>>>>)'",
       "expected": "0",
       "label": "No conflict marker is left"
     }

@@ -3,8 +3,8 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars log -1 --format=%s",
-      "expected": "Add the about page",
-      "label": "Cel mai nou commit se numește Add the about page"
+      "expected": "Add file4",
+      "label": "Cel mai nou commit se numește Add file4"
     },
     {
       "kind": "command_output",
@@ -14,9 +14,9 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars ls-tree --name-only HEAD about.html",
-      "expected": "about.html",
-      "label": "about.html e în el"
+      "cmd": "git -C cyberstars ls-tree --name-only HEAD file4",
+      "expected": "file4",
+      "label": "file4 e în el"
     },
     {
       "kind": "command_output",

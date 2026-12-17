@@ -1,5 +1,5 @@
 ```message
-Diego: You changed index.html and style.css for the footer links, right? Commit both together. And leave notes.txt alone, that's just your notes.
+Diego: You changed file1 and file2 for the links, right? Commit both together. And leave file5 alone, that's just your notes.
 ```
 
 Sometimes every change you made belongs in the next commit. Typing `git add` for each
@@ -7,43 +7,43 @@ file is then a lot of work. **git commit -a** does both steps at once: it stages
 change to the files Git already tracks, and commits them. The `a` is for "all".
 
 ```bash
-git commit -a -m "Make the home page green"
+git commit -a -m "Change two notes"
 ```
 
 Two short options can be joined into one: `-a -m` becomes `-am`.
 
 ```bash
-git commit -am "Make the home page green"
+git commit -am "Change two notes"
 ```
 
 Here is what it does, in a practice repository where two tracked files changed and a
-new file, `todo.txt`, holds someone's notes:
+new file, `note4`, holds someone's notes:
 
 ```places
 {
   "steps": [
     {
-      "caption": "Two tracked files changed, and todo.txt is new.",
+      "caption": "Two tracked files changed, and note4 is new.",
       "folder": [
-        "colours.css",
-        "home.html",
-        "todo.txt"
+        "note1",
+        "note2",
+        "note4"
       ],
       "staged": [],
       "history": [
-        "Add a lesson about loops"
+        "Change note2"
       ]
     },
     {
       "caption": "-a takes the changes to tracked files only. The new file stays where it is.",
-      "command": "git commit -am \"Make the home page green\"",
+      "command": "git commit -am \"Change two notes\"",
       "folder": [
-        "todo.txt"
+        "note4"
       ],
       "staged": [],
       "history": [
-        "Make the home page green",
-        "Add a lesson about loops"
+        "Change two notes",
+        "Change note2"
       ]
     }
   ]
@@ -58,12 +58,12 @@ two-and-new
 ```
 
 ```text
-[main 236b33b] Make the home page green
+[main 785e0d9] Change two notes
  2 files changed, 2 insertions(+), 2 deletions(-)
 ```
 
 Both changed files went into the commit, and the last `git status` still lists
-`todo.txt` under "Untracked files". Your id is a different one, since your commit was
+`note4` under "Untracked files". Your id is a different one, since your commit was
 made at another moment.
 
 Two things to keep in mind:
@@ -77,10 +77,10 @@ Two things to keep in mind:
 
 ## Mission: Both at Once
 
-Commit your changes to `index.html` and `style.css` in one commit, in one command,
-without `git add`. `notes.txt` must stay out of Git.
+Commit your changes to `file1` and `file2` in one commit, in one command, without
+`git add`. `file5` must stay out of Git.
 
 **Expected result**
 
-The newest commit holds `index.html` and `style.css`, and `notes.txt` is still a file
+The newest commit holds `file1` and `file2`, and `file5` is still a file
 Git doesn't track.

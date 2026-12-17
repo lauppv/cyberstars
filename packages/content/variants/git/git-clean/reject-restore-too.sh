@@ -1,2 +1,2 @@
 git clean -fd
-git restore style.css
+git restore file2

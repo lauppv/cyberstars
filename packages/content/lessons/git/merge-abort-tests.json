@@ -8,14 +8,14 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars rev-parse --short HEAD",
-      "expected": "89e5b56",
+      "expected": "e5c9f7c",
       "label": "main is on Diego's commit"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-index --name-only HEAD",
       "expected": "",
-      "label": "index.html is as it was before the merge"
+      "label": "file1 is as it was before the merge"
     }
   ],
   "requires": [

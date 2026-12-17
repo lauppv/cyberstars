@@ -13,22 +13,21 @@ history
 ```
 
 ```bash
-git log -S "Try anything"
+git log -S "bread"
 ```
 
 ```text
-commit d118989b1f8b9ead2f7da36aaf49c521b6f1164a
+commit f988d9836edd01bbc65d3726f12044c376a98886
 Author: Camille Laurent <camille@example.com>
 Date:   Thu Feb 5 10:20:00 2026 +0000
 
-    Say hello on the home page
+    Change note1
 ```
 
-Aici Git a găsit commit-ul în care „Try anything” a apărut prima dată pe pagina
-principală, al Camillei. Mai târziu ea a schimbat rândul în „Try anything here, nothing
-breaks.”, dar cuvintele „Try anything” au rămas, așa că `-S` nu arată commit-ul ăla:
-caută schimbări în de câte ori apare textul. `git log -S "nothing breaks"` îl găsește
-pe cel de mai târziu.
+Aici Git a găsit commit-ul în care „bread” a apărut prima dată în `note1`, al Camillei.
+Mai târziu ea a schimbat rândul în „buy milk, bread and eggs”, dar cuvântul „bread” a
+rămas, așa că `-S` nu arată commit-ul ăla: caută schimbări în de câte ori apare
+textul. `git log -S "eggs"` îl găsește pe cel de mai târziu.
 
 Lumea îi spune lui `-S` **târnăcopul** (pickaxe), după unealta cu care sapă minerii:
 sapă prin fiecare schimbare făcută vreodată. Răspunde la întrebări ca „când a apărut

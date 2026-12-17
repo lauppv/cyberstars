@@ -3,8 +3,8 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-index --cached --name-only HEAD",
-      "expected": "about.html",
-      "label": "about.html, and only it, is staged"
+      "expected": "file4",
+      "label": "file4, and only it, is staged"
     },
     {
       "kind": "command_output",

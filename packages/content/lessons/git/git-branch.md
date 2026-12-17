@@ -48,12 +48,12 @@ history. The new name sits next to `main`, on the same commit:
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Change note1"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Add note3"
         }
       ],
       "branches": {
@@ -70,12 +70,12 @@ history. The new name sits next to `main`, on the same commit:
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Change note1"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Add note3"
         }
       ],
       "branches": {

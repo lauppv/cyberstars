@@ -1,37 +1,37 @@
 ```message
-Maya: You wrote the contact page, nice. Put it on a branch of its own, contact-page, and commit it there. "Add the contact page", please. Main stays as it is until we've looked at it.
+Maya: You made file4, nice. Put it on a branch of its own, add-file4, and commit it there. "Add file4", please. Main stays as it is until we've looked at it.
 ```
 
 Making a branch and switching to it usually go together, so `git switch` can do both
 at once with `-c`, for "create":
 
 ```bash
-git switch -c search
+git switch -c edit-note1
 ```
 
-This makes `search` on the commit you are on and moves HEAD to it, in one step. Your
+This makes `edit-note1` on the commit you are on and moves HEAD to it, in one step. Your
 changes that are not committed come along with you, so you can start a branch even
 after you began the work.
 
 The commits you make now go on the new branch. `main` stays where it was.
 
-Try it in the playground. In its practice repository you began a search box on the
-home page, still on `main` and not committed:
+Try it in the playground. In its practice repository you began a change to `note1`,
+still on `main` and not committed:
 
 ```playground
 started
 ```
 
 ```text
-Switched to a new branch 'search'
+Switched to a new branch 'edit-note1'
 ```
 
-That is what `git switch -c search` answers. `git status --short` still shows
-` M home.html`: your change came along to the new branch.
+That is what `git switch -c edit-note1` answers. `git status --short` still shows
+` M note1`: your change came along to the new branch.
 
 ```guess
 {
-  "command": "git switch -c contact-page",
+  "command": "git switch -c add-file4",
   "answer": 1,
   "why": "A new branch starts on the commit you are on, and -c also moves HEAD onto it. No commit is made yet.",
   "choices": [
@@ -42,26 +42,26 @@ That is what `git switch -c search` answers. `git status --short` still shows
           "parents": [
             "c1"
           ],
-          "subject": "Add the contact page"
+          "subject": "Add file4"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Change file2"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Change file3"
         }
       ],
       "branches": {
         "main": "c1",
-        "contact-page": "c2"
+        "add-file4": "c2"
       },
-      "head": "contact-page"
+      "head": "add-file4"
     },
     {
       "commits": [
@@ -70,19 +70,19 @@ That is what `git switch -c search` answers. `git status --short` still shows
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Change file2"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Change file3"
         }
       ],
       "branches": {
         "main": "c1",
-        "contact-page": "c1"
+        "add-file4": "c1"
       },
-      "head": "contact-page"
+      "head": "add-file4"
     },
     {
       "commits": [
@@ -91,17 +91,17 @@ That is what `git switch -c search` answers. `git status --short` still shows
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Change file2"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Change file3"
         }
       ],
       "branches": {
         "main": "c1",
-        "contact-page": "c1"
+        "add-file4": "c1"
       },
       "head": "main"
     }
@@ -109,16 +109,16 @@ That is what `git switch -c search` answers. `git status --short` still shows
 }
 ```
 
-`git checkout -b search` is the older way to say the same thing.
+`git checkout -b edit-note1` is the older way to say the same thing.
 
 ---
 
-## Mission: The Contact Page on Its Own Line
+## Mission: file4 on Its Own Line
 
-Make a branch `contact-page` and commit `contact.html` on it, with the message
-`Add the contact page`. `main` must not move.
+Make a branch `add-file4` and commit `file4` on it, with the message
+`Add file4`. `main` must not move.
 
 **Expected result**
 
-HEAD is on `contact-page`, one commit ahead of `main`, and that commit holds
-`contact.html`.
+HEAD is on `add-file4`, one commit ahead of `main`, and that commit holds
+`file4`.

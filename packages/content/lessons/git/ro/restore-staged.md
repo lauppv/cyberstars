@@ -1,19 +1,19 @@
 ```message
-Maya: Văd notes.txt în zona ta de staging. Sunt notițele tale, nu? Nu au ce căuta în proiect. Scoate-le din commit, dar nu le șterge.
+Maya: Văd file5 în zona ta de staging. Sunt notițele tale, nu? Nu au ce căuta în proiect. Scoate-le din commit, dar nu le șterge.
 ```
 
 `git add .` e rapid, și uneori pune în cutie un fișier pe care nu-l voiai acolo. Nicio
 problemă: înainte de commit, îl poți scoate înapoi din zona de staging.
 
 ```bash
-git restore --staged todo.txt
+git restore --staged note4
 ```
 
 Fișierul iese din zona de staging, și atât. Schimbările lui rămân în folderul tău,
 exact cum erau: nu se pierde nimic. Un fișier nou redevine neurmărit (untracked).
 
 Încearcă în locul de joacă. În repo-ul lui de exerciții, `git add .` a pus în staging o
-culoare nouă din `colours.css` și un `todo.txt` al cuiva. Scoate-l pe `todo.txt`, apoi
+schimbare din `note1` și un `note4` nou al cuiva. Scoate-l pe `note4`, apoi
 rulează `git status`:
 
 ```playground
@@ -24,14 +24,14 @@ todo-staged
 On branch main
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
-	modified:   colours.css
+	modified:   note1
 
 Untracked files:
   (use "git add <file>..." to include in what will be committed)
-	todo.txt
+	note4
 ```
 
-`colours.css` e tot în staging, iar `todo.txt` e din nou la "Untracked files", cu textul
+`note1` e tot în staging, iar `note4` e din nou la "Untracked files", cu textul
 neschimbat.
 
 ```places
@@ -41,24 +41,24 @@ neschimbat.
       "caption": "git add . a pus ambele fișiere în staging.",
       "folder": [],
       "staged": [
-        "colours.css",
-        "todo.txt"
+        "note1",
+        "note4"
       ],
       "history": [
-        "Add a lesson about loops"
+        "Change note2"
       ]
     },
     {
-      "caption": "todo.txt iese din zona de staging și e din nou doar în folder. colours.css rămâne în staging.",
-      "command": "git restore --staged todo.txt",
+      "caption": "note4 iese din zona de staging și e din nou doar în folder. note1 rămâne în staging.",
+      "command": "git restore --staged note4",
       "folder": [
-        "todo.txt"
+        "note4"
       ],
       "staged": [
-        "colours.css"
+        "note1"
       ],
       "history": [
-        "Add a lesson about loops"
+        "Change note2"
       ]
     }
   ]
@@ -79,10 +79,10 @@ Unii folosesc `git reset <file>` pentru a doua. Face același lucru.
 
 ## Misiune: Notițele tale rămân ale tale
 
-Scoate `notes.txt` din zona de staging. Trebuie să rămână în folder, iar schimbarea
-din `index.html` trebuie să rămână în staging.
+Scoate `file5` din zona de staging. Trebuie să rămână în folder, iar schimbarea
+din `file1` trebuie să rămână în staging.
 
 **Rezultat așteptat**
 
-Doar `index.html` e la "Changes to be committed", iar `notes.txt` a revenit la
+Doar `file1` e la "Changes to be committed", iar `file5` a revenit la
 "Untracked files".

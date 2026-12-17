@@ -1,5 +1,5 @@
 ```message
-Camille: Ultimele tale două commit-uri se numesc "wip" și "more wip" și amestecă stilul meniului cu meniul în sine. Le poți reface? Aș vrea întâi stilul, într-un commit separat. Meniul din index.html nu e gata încă, lasă-l deoparte deocamdată.
+Camille: Ultimele tale două commit-uri se numesc "wip" și "more wip" și amestecă file4 cu file1. Le poți reface? Aș vrea întâi file4, într-un commit separat. Schimbarea din file1 nu e gata încă, las-o deoparte deocamdată.
 ```
 
 Cunoști un fel de `git reset`: `--soft` ia commit-urile înapoi și le păstrează
@@ -15,7 +15,7 @@ Asta ia înapoi cele mai noi două commit-uri. `main` se mută înapoi cu două 
 iar tot ce au schimbat ele te așteaptă în folder.
 
 Încearcă în locul de joacă. Repo-ul lui de exerciții se termină cu două commit-uri
-numite "wip" și "more wip", care au schimbat `colours.css` și `home.html`.
+numite "wip" și "more wip", care au schimbat `note1` și `note2`.
 `git reset HEAD~2` răspunde cu ce a lăsat în fișierele tale:
 
 ```playground
@@ -24,8 +24,8 @@ wip
 
 ```text
 Unstaged changes after reset:
-M	colours.css
-M	home.html
+M	note1
+M	note2
 ```
 
 `M` vine de la „modified” (modificat). `git status` le arată acum pe amândouă la
@@ -41,19 +41,19 @@ M	home.html
       "history": [
         "more wip",
         "wip",
-        "Add a lesson about loops"
+        "Change note2"
       ]
     },
     {
       "caption": "Schimbările lor sunt înapoi în folder, nimic în staging. Alegi din nou ce intră.",
       "command": "git reset HEAD~2",
       "folder": [
-        "colours.css",
-        "home.html"
+        "note1",
+        "note2"
       ],
       "staged": [],
       "history": [
-        "Add a lesson about loops"
+        "Change note2"
       ]
     }
   ]
@@ -70,13 +70,13 @@ pentru commit-uri pe care nu le mai are nimeni.
 
 ---
 
-## Misiune: Refaci commit-urile meniului
+## Misiune: Refaci commit-urile wip
 
 Ia înapoi cele două commit-uri `wip` și păstrează-le schimbările. Apoi fă commit doar
-la schimbarea din `style.css`, cu un mesaj bun, iar schimbarea din `index.html` las-o
+la schimbarea din `file4`, cu un mesaj bun, iar schimbarea din `file1` las-o
 fără commit și în afara zonei de staging.
 
 **Rezultat așteptat**
 
-Un commit nou peste cele ale echipei, care conține doar `style.css`; `index.html` are
-încă meniul, care nu e în staging.
+Un commit nou peste cele ale echipei, care conține doar `file4`; `file1` are încă
+schimbarea ta, care nu e în staging.

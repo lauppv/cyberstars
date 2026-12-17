@@ -1,7 +1,8 @@
 ```bash
 git stash -u
 git status
-sed -i 's/Lern to code/Learn to code/' README.md
+git restore --source=HEAD~1 README.md
+git diff
 git commit -am "Fix a typo in the README"
 git stash pop
 ```

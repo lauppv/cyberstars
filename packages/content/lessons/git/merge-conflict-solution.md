@@ -1,6 +1,6 @@
 ```bash
-git merge new-title
-git checkout --theirs index.html
-git add index.html
+git merge edit-file1
+echo "one, as Camille wrote it" > file1
+git add file1
 git commit --no-edit
 ```

@@ -1,12 +1,12 @@
 ```message
-Sofia: Vin mai multe lecții, și nu doar de Python. Poți muta lessons/print.md într-un folder separat, lessons/python? Și fă-i commit, ca toată lumea să primească noua structură.
+Sofia: Repo-ul se tot mărește. Poți muta file3 într-un folder nou, folder1? Și fă-i commit, ca toată lumea să primească noua structură.
 ```
 
 Pentru Git, mutarea sau redenumirea unui fișier înseamnă două schimbări: fișierul e
 șters dintr-un loc și adăugat în altul. **git mv** le face pe amândouă deodată și le
 pune în staging. „mv” vine de la „move” (a muta).
 
-Iată cum ai muta `scores.txt` din repo-ul de exerciții într-un folder nou, `data`.
+Iată cum ai muta `note3` din repo-ul de exerciții într-un folder nou, `done`.
 Încearcă în locul de joacă:
 
 ```playground
@@ -14,8 +14,8 @@ practice
 ```
 
 ```bash
-mkdir -p data
-git mv scores.txt data/scores.txt
+mkdir -p done
+git mv note3 done/note3
 git status
 ```
 
@@ -26,10 +26,8 @@ arată o redenumire, gata de commit:
 On branch main
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
-	renamed:    scores.txt -> data/scores.txt
+	renamed:    note3 -> done/note3
 ```
-
-În lista de fișiere, la numele nou scrie „redenumit, staged”.
 
 Ai putea muta fișierul și altfel, cu comanda `mv` sau dintr-un manager de fișiere, și
 apoi să dai `git add` și numelui vechi, și celui nou. Git vede că e același conținut și
@@ -42,11 +40,11 @@ De ce contează? Pentru că atunci Git știe că e același fișier cu un nume n
 
 ---
 
-## Misiune: Un folder pentru Python
+## Misiune: Un folder nou
 
-Mută `lessons/print.md` în `lessons/python/print.md` și fă commit la mutare.
+Mută `file3` în `folder1/file3` și fă commit la mutare.
 
 **Rezultat așteptat**
 
-Cel mai nou commit redenumește `lessons/print.md` în `lessons/python/print.md` și nu
+Cel mai nou commit redenumește `file3` în `folder1/file3` și nu
 mai e nimic de pus în commit.

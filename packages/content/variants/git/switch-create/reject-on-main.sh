@@ -1,3 +1,3 @@
-git add contact.html
-git commit -m "Add the contact page"
-git branch contact-page
+git add file4
+git commit -m "Add file4"
+git branch add-file4

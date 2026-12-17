@@ -1,4 +1,4 @@
 ```bash
-git merge fix-typo
+git merge fix-file3
 git log --oneline -2
 ```

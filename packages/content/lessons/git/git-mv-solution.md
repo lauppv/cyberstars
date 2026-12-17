@@ -1,6 +1,6 @@
 ```bash
-mkdir -p lessons/python
-git mv lessons/print.md lessons/python/print.md
+mkdir -p folder1
+git mv file3 folder1/file3
 git status
-git commit -m "Move the Python lessons to their own folder"
+git commit -m "Move file3 into folder1"
 ```
