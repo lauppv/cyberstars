@@ -1,7 +1,9 @@
 {
   "cwd": "/home/student/cyberstars",
   "files": [],
-  "dirs": ["cyberstars"],
+  "dirs": [
+    "cyberstars"
+  ],
   "commands": [
     "git config --global user.name 'You'",
     "git config --global user.email you@example.com",
@@ -27,7 +29,7 @@
     "GIT_AUTHOR_NAME='Camille Laurent' GIT_AUTHOR_EMAIL=camille@example.com GIT_AUTHOR_DATE=2026-03-06T12:10:00+0000 GIT_COMMITTER_NAME='Camille Laurent' GIT_COMMITTER_EMAIL=camille@example.com GIT_COMMITTER_DATE=2026-03-06T12:10:00+0000 git -C '/home/student/cyberstars' commit -q -m 'Change file2'",
     "printf %s 'two, with a footer\n' > '/home/student/cyberstars/file2'",
     "printf %s 'four\n' > '/home/student/cyberstars/file4'",
-    "printf %s 'five\n' > '/home/student/cyberstars/file5'",
+    "printf %s 'five, the real one\n' > '/home/student/cyberstars/file5'",
     "mkdir -p '/home/student/cyberstars/folder1' && printf %s 'six\n' > '/home/student/cyberstars/folder1/file6'"
   ]
 }

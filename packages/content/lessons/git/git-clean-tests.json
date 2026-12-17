@@ -1,9 +1,10 @@
 {
   "checks": [
     {
-      "kind": "path_absent",
-      "path": "cyberstars/folder1",
-      "label": "folder1/ is gone"
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
+      "expected": "file5",
+      "label": "The newest commit adds only file5"
     },
     {
       "kind": "path_absent",
@@ -12,14 +13,14 @@
     },
     {
       "kind": "path_absent",
-      "path": "cyberstars/file5",
-      "label": "file5 is gone"
+      "path": "cyberstars/folder1",
+      "label": "folder1 is gone"
     },
     {
-      "kind": "file_contains",
-      "path": "cyberstars/file2",
-      "text": "two, with a footer",
-      "label": "Your change is still in file2"
+      "kind": "command_output",
+      "cmd": "git -C cyberstars status --porcelain",
+      "expected": " M file2",
+      "label": "Only your change to file2 is left, not committed"
     }
   ],
   "requires": [

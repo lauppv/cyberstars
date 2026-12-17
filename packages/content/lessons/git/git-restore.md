@@ -1,5 +1,5 @@
 ```message
-Camille: Oops. I made file2 all pink by mistake. Can you put it back as it was? Keep your link in file1, that one is good.
+Camille: Oops. I tried a pink theme in your folder and forgot to undo it. Every pink change has to go! Keep your link, though, that one is good.
 ```
 
 Everyone breaks things, even the best programmers. The good news: with Git, almost
@@ -50,11 +50,10 @@ In older guides you'll also see `git checkout -- note1`. It does the same thing,
 
 ---
 
-## Mission: Not Pink
+## Mission: No More Pink
 
-Put `file2` back as it was in the last commit. Your link in `file1` must
-stay.
+Throw away every pink change in your folder. Your own change, the link, must stay.
 
 **Expected result**
 
-`git status` lists only `file1` as changed.
+`git status` lists only your file with the link as changed.
