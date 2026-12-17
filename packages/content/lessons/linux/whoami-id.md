@@ -3,24 +3,39 @@ check which account you are using.
 
 **whoami** prints your user name:
 
+Try it in the practice terminal below:
+
+```playground
+who
+```
+
 ```bash
 whoami
 ```
 
 ```text
-ana
+student
 ```
+
+The practice terminal runs as `student`, the same as the terminal of your missions.
 
 **id** says more: your user number (uid), your main group (gid), and every group you
 belong to.
+
+```playground
+groups
+```
 
 ```bash
 id
 ```
 
 ```text
-uid=1001(ana) gid=1001(ana) groups=1001(ana),27(sudo),100(users)
+uid=1000(student) gid=1000(student) groups=1000(student)
 ```
+
+Here `student` is in one group only, its own. On a work computer you will often see
+more, like `27(sudo)` or `100(users)`.
 
 A group gives its members the middle three letters of `ls -l`. Being in a group like
 `sudo` or `wheel` usually means you may run commands as **root**, the user who may do

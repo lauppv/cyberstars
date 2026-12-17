@@ -3,24 +3,39 @@ Permisiunile sunt mereu despre **cine** întreabă. Înainte să te întrebi de 
 
 **whoami** afișează numele tău de utilizator:
 
+Încearcă în terminalul de exercițiu de mai jos:
+
+```playground
+who
+```
+
 ```bash
 whoami
 ```
 
 ```text
-ana
+student
 ```
+
+Terminalul de exercițiu rulează ca `student`, la fel ca terminalul misiunilor tale.
 
 **id** spune mai mult: numărul tău de utilizator (uid), grupul tău principal (gid) și
 fiecare grup din care faci parte.
+
+```playground
+groups
+```
 
 ```bash
 id
 ```
 
 ```text
-uid=1001(ana) gid=1001(ana) groups=1001(ana),27(sudo),100(users)
+uid=1000(student) gid=1000(student) groups=1000(student)
 ```
+
+Aici `student` e într-un singur grup, al lui. Pe un calculator de la muncă vei vedea
+adesea mai multe, ca `27(sudo)` sau `100(users)`.
 
 Un grup le dă membrilor lui cele trei litere din mijloc ale lui `ls -l`. Dacă faci parte
 dintr-un grup ca `sudo` sau `wheel`, de obicei poți rula comenzi ca **root**, utilizatorul
