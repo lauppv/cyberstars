@@ -1,0 +1,14 @@
+{
+  "watch": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s 'Call the bank on Monday.\n' > '/home/student/practice/my notes.txt'",
+      "mkdir -p /home/student/practice && printf %s 'name=$1\necho \"Showing $name\"\ncat $name\n' > /home/student/practice/show.sh",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ],
+    "filePanel": true
+  }
+}

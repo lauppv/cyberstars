@@ -9,6 +9,30 @@ completate, înainte s-o ruleze, marcată cu `+`. Vezi exact unde a greșit.
 `cp "$f" "$2"` nu. Cele mai multe greșeli din scripturi sunt o pereche de ghilimele care
 lipsește.
 
+Vezi ambele obiceiuri în folderul de exercițiu de mai jos. `show.sh` își pune primul
+argument în `name`, apoi rulează `cat $name`, fără ghilimele:
+
+```playground
+watch
+```
+
+```bash
+bash -x show.sh "my notes.txt"
+```
+
+```text
++ name='my notes.txt'
++ echo 'Showing my notes.txt'
+Showing my notes.txt
++ cat my notes.txt
+cat: my: No such file or directory
+cat: notes.txt: No such file or directory
+```
+
+Liniile cu `+` arată fiecare linie așa cum a rulat-o bash: `name` ține tot numele, dar
+linia cu `cat` a primit două cuvinte, `my` și `notes.txt`. Deschide `show.sh` în panoul de
+fișiere, scrie `cat "$name"`, salvează și rulează din nou: notița e afișată.
+
 **Verifică înainte să acționezi.** Un `if [ ! -d "$1" ]` sus, cu un mesaj clar și `exit 1`,
 e mai bun decât o duzină de erori mai jos.
 
