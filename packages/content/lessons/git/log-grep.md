@@ -1,5 +1,5 @@
 ```message
-Camille: For the monthly notes I need every fix we made. Can you find the commits whose message says Fix?
+Camille: For the monthly notes: one of our fixes was about a typo. What exactly did that commit change? I need the line before and after.
 ```
 
 `--grep` filters by the **message**: it keeps the commits whose message contains the
@@ -37,10 +37,10 @@ the commits that match all of them.
 
 ---
 
-## Mission: Every Fix
+## Mission: The Typo Fix
 
-List the commits whose message contains `Fix`, one line each.
+Find the commit whose message talks about a typo, and show what it changed.
 
 **Expected result**
 
-Every commit with `Fix` in its message, newest first, one line each.
+Git showed that commit's change: the line it took out and the line it put in.

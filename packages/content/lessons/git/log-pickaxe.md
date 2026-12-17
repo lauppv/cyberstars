@@ -1,5 +1,5 @@
 ```message
-Lukas: Someone put our server's login, deploy@cyberstars.example, somewhere in the code. I don't know which file. Who added it, and when?
+Maya: file1 doesn't say "for free" any more! Who took it out, and when? Then please put it back, without losing anything else in that line.
 ```
 
 `--grep` searches the messages. But what if the message doesn't mention what you are
@@ -38,11 +38,10 @@ line itself. The `p` is for "patch", another word for a change.
 
 ---
 
-## Mission: Who Added the Login?
+## Mission: Where Did "For Free" Go?
 
-Find the commit that added `deploy@cyberstars.example` to the code, with its author
-and its date.
+Find the commit that took `for free` out of `file1`. Put the words back exactly where they were, keep the rest of the line, and commit it.
 
 **Expected result**
 
-`git log` shows the one commit that added it, with its author and date.
+Your new commit gives `file1` its `for free` back, in the same place, and changes nothing else.

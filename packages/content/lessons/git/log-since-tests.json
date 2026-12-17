@@ -4,12 +4,11 @@
       "kind": "printed",
       "by": {
         "kind": "command",
-        "name": "git log",
         "pattern": "\\bgit\\s+log\\b"
       },
-      "expected": "48620a9 Change file5\nc210ac5 Make file1 and file2 dark\ndac0de2 Fix the colour in file2\n7a43f7b Add file6\ndd12808 Fix a typo in file4",
+      "expected": "dac0de2 Fix the colour in file2",
       "match": "exact",
-      "label": "git log listed the commits since the weekend, and only them"
+      "label": "git log listed Camille's commits since Lukas left, and only those"
     }
   ]
 }

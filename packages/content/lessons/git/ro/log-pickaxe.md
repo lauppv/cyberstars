@@ -1,5 +1,5 @@
 ```message
-Lukas: Cineva a pus undeva în cod login-ul serverului nostru, deploy@cyberstars.example. Nu știu în ce fișier. Cine l-a adăugat și când?
+Maya: file1 nu mai scrie "for free"! Cine l-a scos și când? Apoi pune-l la loc, te rog, fără să pierzi nimic altceva din rândul ăla.
 ```
 
 `--grep` caută în mesaje. Dar dacă mesajul nu pomenește ce cauți? Atunci caută chiar în
@@ -39,11 +39,10 @@ așa că vezi chiar rândul. `p` vine de la „patch”, alt cuvânt pentru o sc
 
 ---
 
-## Misiune: Cine a adăugat login-ul?
+## Misiune: Unde a dispărut "for free"?
 
-Găsește commit-ul care a adăugat `deploy@cyberstars.example` în cod, cu autorul și
-data lui.
+Găsește commit-ul care a scos `for free` din `file1`. Pune cuvintele exact unde erau, păstrează restul rândului și fă commit.
 
 **Rezultat așteptat**
 
-`git log` arată singurul commit care l-a adăugat, cu autorul și data lui.
+Commit-ul tău nou îi dă lui `file1` înapoi `for free`, în același loc, și nu schimbă nimic altceva.

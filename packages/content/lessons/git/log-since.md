@@ -1,5 +1,5 @@
 ```message
-Lukas: I was away last week. What happened since the weekend? Just the list, please.
+Lukas: I left on Friday 13 March, after work. Did Camille change anything while I was away? Only her commits, please.
 ```
 
 Sometimes you don't want one person's work, but a period of time: "what happened last
@@ -39,11 +39,10 @@ Both commits of 10 February, whatever time it is.
 
 ---
 
-## Mission: Since the Weekend
+## Mission: While Lukas Was Away
 
-The weekend was Saturday 14 and Sunday 15 March 2026. List every commit made since
-then, one line each.
+List Camille's commits made after Lukas left, one line each, and nobody else's.
 
 **Expected result**
 
-The commits from Monday 16 March on, newest first, one line each.
+Only Camille's commits from the weekend of 14 March on, newest first, one line each.

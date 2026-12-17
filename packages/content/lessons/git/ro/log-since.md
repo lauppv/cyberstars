@@ -1,5 +1,5 @@
 ```message
-Lukas: Am lipsit săptămâna trecută. Ce s-a întâmplat de la weekend încoace? Doar lista, te rog.
+Lukas: Am plecat vineri, 13 martie, după program. A schimbat Camille ceva cât am lipsit? Doar commit-urile ei, te rog.
 ```
 
 Uneori nu vrei munca unei persoane, ci o perioadă de timp: „ce s-a întâmplat săptămâna
@@ -39,11 +39,10 @@ Ambele commit-uri din 10 februarie, oricât ar fi ceasul.
 
 ---
 
-## Misiune: De la weekend încoace
+## Misiune: Cât a lipsit Lukas
 
-Weekendul a fost sâmbătă 14 și duminică 15 martie 2026. Afișează fiecare commit
-făcut de atunci, fiecare pe un rând.
+Afișează commit-urile Camillei făcute după ce a plecat Lukas, fiecare pe un rând, și niciunul al altcuiva.
 
 **Rezultat așteptat**
 
-Commit-urile de luni 16 martie încoace, cel mai nou primul, fiecare pe un rând.
+Doar commit-urile Camillei din weekendul de 14 martie încoace, cel mai nou primul, fiecare pe un rând.
