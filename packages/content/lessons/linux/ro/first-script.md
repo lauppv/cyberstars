@@ -11,19 +11,47 @@ ls
 
 rulează cu **bash**, programul care îți citește comenzile și în acest terminal:
 
+Folderul de exercițiu de mai jos are deja acel `hello.sh`; panoul lui de fișiere îl arată. Rulează-l:
+
+```playground
+hello
+```
+
 ```bash
 bash hello.sh
 ```
 
 ```text
 Files here:
+hello.sh
 notes.txt
 photos
 ```
 
+Prima linie e `echo`-ul, restul e ce a găsit `ls`, inclusiv scriptul însuși. Deschide
+`hello.sh` în panoul de fișiere, adaugă la final o linie `pwd`, salvează și rulează-l din
+nou.
+
 Scriptul rulează în folderul din care îl pornești, nu în folderul în care e salvat. Așa
 că `bash ~/tools/hello.sh` rulat în `photos` listează `photos`. Asta face un script util:
-îl scrii o dată, îl rulezi oriunde.
+îl scrii o dată, îl rulezi oriunde. Terminalul ăsta de exercițiu stă în `photos`, iar
+scriptul e în `~/tools`:
+
+```playground
+anywhere
+```
+
+```bash
+bash ~/tools/hello.sh
+```
+
+```text
+Files here:
+beach.jpg
+mountains.jpg
+```
+
+Pozele din `photos`, unde stai, nu ce conține `tools`.
 
 Terminația `.sh` e doar un obicei care le spune oamenilor că e un script de shell; bash
 nu are nevoie de ea.

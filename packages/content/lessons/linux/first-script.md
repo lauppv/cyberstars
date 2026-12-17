@@ -10,19 +10,46 @@ ls
 
 runs with **bash**, the program that reads your commands in this terminal too:
 
+The practice folder below already holds that `hello.sh`; its file panel shows it. Run it:
+
+```playground
+hello
+```
+
 ```bash
 bash hello.sh
 ```
 
 ```text
 Files here:
+hello.sh
 notes.txt
 photos
 ```
 
+The first line is the `echo`, the rest is what `ls` found, the script itself included.
+Open `hello.sh` in the file panel, add a line `pwd` at the end, save, and run it again.
+
 The script runs in the folder you start it from, not in the folder where it is saved.
 So `bash ~/tools/hello.sh` run inside `photos` lists `photos`. That is what makes a
-script useful: write it once, run it anywhere.
+script useful: write it once, run it anywhere. This practice terminal stands in
+`photos`, and the script is in `~/tools`:
+
+```playground
+anywhere
+```
+
+```bash
+bash ~/tools/hello.sh
+```
+
+```text
+Files here:
+beach.jpg
+mountains.jpg
+```
+
+The pictures of `photos`, where you stand, not the contents of `tools`.
 
 The `.sh` ending is only a habit that tells people it is a shell script; bash doesn't
 need it.
