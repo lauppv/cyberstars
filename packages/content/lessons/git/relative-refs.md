@@ -27,7 +27,7 @@ history
 ```
 
 ```text
-72fba96 Add kim to the scores
+241de17 Add lists/list1
 ```
 
 Every command that takes a commit also takes these names: `git show HEAD~2`,

@@ -1,22 +1,22 @@
 ```message
-Maya: Înainte să scriu "for free" pe pagina principală, ce scria acolo exact? Aș vrea tot fișierul vechi, nu un diff.
+Maya: Înainte să scriu "for free" în file1, ce scria acolo exact? Aș vrea tot fișierul vechi, nu un diff.
 ```
 
 Uneori nu vrei să vezi ce s-a schimbat, ci un fișier întreg așa cum era atunci.
 `git show` poate și asta: scrie commit-ul, două puncte `:` și calea fișierului.
 
 ```bash
-git show HEAD~5:colours.css
+git show HEAD~5:note1
 ```
 
-Citește-l ca „fișierul `colours.css`, așa cum era în commit-ul `HEAD~5`”.
+Citește-l ca „fișierul `note1`, așa cum era în commit-ul `HEAD~5`”.
 
 Calea pornește mereu din folderul de sus al repository-ului, oricare ar fi folderul în
 care ești. Și nu se schimbă nimic în folderul tău: Git doar afișează versiunea veche pe
 ecran. Ca s-o păstrezi, trimite-o într-un fișier cu `>`, ca în cursul de Linux:
 
 ```bash
-git show HEAD~5:colours.css > old-colours.css
+git show HEAD~5:note1 > old-note1
 ```
 
 Cum găsești commit-ul potrivit? `git log` cu calea fișierului arată commit-urile care
@@ -24,32 +24,30 @@ l-au schimbat, iar commit-ul **de dinaintea** unei schimbări are încă versiun
 `~1` citește commit-ul de dinaintea oricărui commit pe care îl numești.
 
 Încearcă în locul de joacă. În repo-ul lui de exerciții,
-`git log --oneline -- colours.css` arată `670c6ab Fix the heading colour`, așa că
-commit-ul chiar dinaintea lui are încă culoarea veche:
+`git log --oneline -- note3` arată `7093d0b Fix note3`, așa că commit-ul chiar dinaintea
+lui are încă rândul vechi:
 
 ```playground
 history
 ```
 
 ```bash
-git show 670c6ab~1:colours.css
+git show 7093d0b~1:note3
 ```
 
 ```text
-h1 {
-  color: orange;
-}
+water the plants
 ```
 
-`git show HEAD:colours.css` afișează fișierul cum e acum, cu `teal`.
+`git show HEAD:note3` afișează fișierul cum e acum, cu `on Monday`.
 
 ---
 
-## Misiune: Pagina principală înainte de "for free"
+## Misiune: file1 înainte de "for free"
 
-Afișează tot `index.html` așa cum era chiar înainte de commit-ul Mayei
-`Say that it is free`.
+Afișează tot `file1` așa cum era chiar înainte de commit-ul Mayei
+`Say that file1 is free`.
 
 **Rezultat așteptat**
 
-Vechiul `index.html`, al cărui text spune `Learn to code in your browser.`
+Vechiul `file1`, în care scrie `one, longer`.

@@ -1,4 +1,4 @@
 ```bash
-git log --oneline -- index.html
-git show c05c80c~1:index.html
+git log --oneline -- file1
+git show 15cf7e6~1:file1
 ```

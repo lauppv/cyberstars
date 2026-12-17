@@ -1,1 +1,1 @@
-git show HEAD:index.html
+git show HEAD:file1
