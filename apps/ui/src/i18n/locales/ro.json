@@ -1612,31 +1612,7 @@
     "foundInTitle": "Unde se folosește"
   },
   "gitRepo": {
-    "title": "Fișiere",
-    "show": "Arată fișierele",
-    "hide": "Ascunde fișierele",
-    "region": "Fișierele din repository",
-    "none": "Folderul ăsta nu e într-un repository Git.",
-    "unreadable": "Repository-ul n-a putut fi citit de data asta.",
-    "noFiles": "Încă nu există niciun fișier.",
-    "gitFolder": "Folderul ăsta ține fișierele lui Git, așa că nu e nimic de arătat aici.",
-    "detached": "HEAD e detașat: arată spre un commit, nu spre un branch.",
-    "cut": "Se văd doar {{count}} de fișiere.",
-    "place": {
-      "untracked": "untracked",
-      "unstaged": "unstaged",
-      "staged": "staged",
-      "committed": "în commit",
-      "unpushed": "în commit, nu e pe remote",
-      "pushed": "pe remote",
-      "conflict": "în conflict"
-    },
-    "change": {
-      "modified": "modificat",
-      "deleted": "șters",
-      "renamed": "redenumit",
-      "typechange": "și-a schimbat tipul"
-    }
+    "detached": "HEAD e detașat: arată spre un commit, nu spre un branch."
   },
   "playground": {
     "title": "Loc de joacă",
