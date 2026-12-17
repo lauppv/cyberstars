@@ -350,10 +350,9 @@ export function Sidebar({
         <Link
           to="/"
           onClick={onNavigate}
-          className="flex items-center gap-2 no-underline text-[var(--text)]"
+          className="flex items-center no-underline text-[var(--text)]"
         >
-          <BrandMark />
-          <span className="font-semibold text-[14px] tracking-[-0.2px]">CyberStars</span>
+          <BrandMark size={20} />
         </Link>
         <a
           href={SOURCE_URL}

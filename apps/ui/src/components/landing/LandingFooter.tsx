@@ -28,9 +28,8 @@ export function LandingFooter() {
   return (
     <footer className="border-t border-[var(--border)]">
       <div className="max-w-[1120px] mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
-        <Link to="/" className="flex items-center gap-2 text-[var(--text)] no-underline">
+        <Link to="/" className="flex items-center text-[var(--text)] no-underline">
           <BrandMark size={20} />
-          <span className="font-semibold text-[14px]">CyberStars</span>
         </Link>
         <nav
           aria-label={t('landing.footer.label')}
