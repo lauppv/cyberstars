@@ -1,5 +1,5 @@
 ```message
-Maya: Small thing: your last commit does two things at once, the contact page and the footer fix. Can you split it in two? It's only on your computer, so it's fine to redo it.
+Maya: Small thing: your last commit does two things at once, the new file4 and the fix in file1. Can you split it in two? It's only on your computer, so it's fine to redo it.
 ```
 
 `git revert` fixes a commit by adding a new commit on top. That is the safe way when
@@ -21,11 +21,10 @@ now". So the command says: "move `main` back by one commit, and keep the changes
 After it, two things are true:
 
 - the last commit is gone from the history, and `main` sits on the commit before it;
-- every change from that commit is in the staging area. In the list of files, its
-  files say "staged".
+- every change from that commit is in the staging area.
 
-Try it in the playground. In its practice repository, your last commit, "Add the
-contact page and green colours", does two things at once. Take it back with
+Try it in the playground. In its practice repository, your last commit, "Add note4
+and change note1", does two things at once. Take it back with
 `git reset --soft HEAD~1`, then run `git status`:
 
 ```playground
@@ -36,12 +35,12 @@ two-in-one
 On branch main
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
-	modified:   colours.css
-	new file:   contact.html
+	modified:   note1
+	new file:   note4
 ```
 
 Both changes wait in the box, and `git log --oneline -1` shows
-`017afad Add a lesson about loops` on top again.
+`2580377 Change note2` on top again.
 
 ```guess
 {
@@ -56,12 +55,12 @@ Both changes wait in the box, and `git log --oneline -1` shows
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Change file2"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Change file3"
         }
       ],
       "branches": {
@@ -76,19 +75,19 @@ Both changes wait in the box, and `git log --oneline -1` shows
           "parents": [
             "c1"
           ],
-          "subject": "Add the contact page and fix the footer"
+          "subject": "Add file4 and fix file1"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Change file2"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Change file3"
         }
       ],
       "branches": {
@@ -101,7 +100,7 @@ Both changes wait in the box, and `git log --oneline -1` shows
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Change file3"
         }
       ],
       "branches": {
@@ -134,8 +133,8 @@ them back together becomes a mess. So remember:
 
 Take back your last commit and make it again as two commits, in this order:
 
-1. `contact.html`, with the message `Add the contact page`;
-2. the footer fix in `index.html`, with the message `Fix the footer`.
+1. `file4`, with the message `Add file4`;
+2. the fix in `file1`, with the message `Fix file1`.
 
 **Expected result**
 

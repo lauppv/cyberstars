@@ -3,20 +3,20 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars log -3 --format=%s",
-      "expected": "Fix the footer\nAdd the contact page\nAdd a footer",
+      "expected": "Fix file1\nAdd file4\nChange file2",
       "label": "Cele două commit-uri ale tale stau peste ultimul commit al echipei, în ordine"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD~1",
-      "expected": "contact.html",
-      "label": "Primul conține doar pagina de contact"
+      "expected": "file4",
+      "label": "Primul conține doar file4"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
-      "expected": "index.html",
-      "label": "Al doilea conține doar reparația din footer"
+      "expected": "file1",
+      "label": "Al doilea conține doar reparația din file1"
     }
   ],
   "requires": [

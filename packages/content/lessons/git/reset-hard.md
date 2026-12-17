@@ -1,5 +1,5 @@
 ```message
-Camille: How's the new menu going?
+Camille: How's file4 going?
 You: Badly. Two commits and a change I didn't even commit, and it looks worse every time.
 Camille: Then throw it all away and start fresh from the team's last commit. It happens to all of us.
 ```
@@ -9,14 +9,14 @@ back and **throws everything away**: the commits you leave behind, the staging a
 and every change in your files.
 
 ```bash
-git reset --hard 017afad
+git reset --hard 2580377
 ```
 
 Your folder becomes exactly that commit, as if nothing had happened after it. It is the
 strongest undo Git has.
 
-Try it in the playground. In its practice repository you tried lime in two commits,
-"Try lime" and "Make it bigger", and changed `home.html` without committing. Throw it
+Try it in the playground. In its practice repository you tried pink in two commits,
+"Try pink" and "Make it bigger", and changed `note2` without committing. Throw it
 all away:
 
 ```playground
@@ -24,17 +24,17 @@ gone-wrong
 ```
 
 ```text
-HEAD is now at 017afad Add a lesson about loops
+HEAD is now at 2580377 Change note2
 ```
 
-`git status` then says "nothing to commit, working tree clean", and `git log` ends
-with `017afad` again.
+`git status` then says "nothing to commit, working tree clean", and `git log` starts
+with `2580377` again.
 
 ```repo
 {
   "steps": [
     {
-      "caption": "Your two lime commits sit on top of the last good one.",
+      "caption": "Your two pink commits sit on top of the last good one.",
       "commits": [
         {
           "id": "c3",
@@ -48,12 +48,12 @@ with `017afad` again.
           "parents": [
             "c1"
           ],
-          "subject": "Try lime"
+          "subject": "Try pink"
         },
         {
           "id": "c1",
           "parents": [],
-          "subject": "Add a lesson about loops"
+          "subject": "Change note2"
         }
       ],
       "branches": {
@@ -63,12 +63,12 @@ with `017afad` again.
     },
     {
       "caption": "main jumps back to the good commit. The two commits and your uncommitted change are gone.",
-      "command": "git reset --hard 017afad",
+      "command": "git reset --hard 2580377",
       "commits": [
         {
           "id": "c1",
           "parents": [],
-          "subject": "Add a lesson about loops"
+          "subject": "Change note2"
         }
       ],
       "branches": {
@@ -100,9 +100,9 @@ Untracked files are not touched: `git reset` only works on files Git tracks.
 
 ## Mission: Start Fresh
 
-Throw away both menu commits and your uncommitted change. Your `main` must end on the
-team's last commit, `Add a footer`.
+Throw away both commits on file4 and your uncommitted change. Your `main` must end on the
+team's last commit, `Change file2`.
 
 **Expected result**
 
-`git log` starts at `Add a footer`, and `git status` says the working tree is clean.
+`git log` starts at `Change file2`, and `git status` says the working tree is clean.

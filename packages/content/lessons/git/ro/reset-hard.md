@@ -1,5 +1,5 @@
 ```message
-Camille: Cum merge cu meniul nou?
+Camille: Cum merge cu file4?
 You: Prost. Două commit-uri și o schimbare căreia nici nu i-am făcut commit, și arată tot mai rău.
 Camille: Atunci aruncă tot și ia-o de la capăt de la ultimul commit al echipei. Ni se întâmplă tuturor.
 ```
@@ -9,14 +9,14 @@ mută înapoi și **aruncă tot**: commit-urile pe care le lași în urmă, zona
 orice schimbare din fișierele tale.
 
 ```bash
-git reset --hard 017afad
+git reset --hard 2580377
 ```
 
 Folderul tău devine exact commit-ul acela, ca și cum nimic nu s-ar fi întâmplat după el.
 E cea mai puternică anulare pe care o are Git.
 
-Încearcă în locul de joacă. În repo-ul lui de exerciții ai încercat lime în două
-commit-uri, "Try lime" și "Make it bigger", și ai schimbat `home.html` fără commit.
+Încearcă în locul de joacă. În repo-ul lui de exerciții ai încercat roz în două
+commit-uri, "Try pink" și "Make it bigger", și ai schimbat `note2` fără commit.
 Aruncă totul:
 
 ```playground
@@ -24,17 +24,17 @@ gone-wrong
 ```
 
 ```text
-HEAD is now at 017afad Add a lesson about loops
+HEAD is now at 2580377 Change note2
 ```
 
-Apoi `git status` spune "nothing to commit, working tree clean", iar `git log` se
-termină din nou cu `017afad`.
+Apoi `git status` spune "nothing to commit, working tree clean", iar `git log` începe
+din nou cu `2580377`.
 
 ```repo
 {
   "steps": [
     {
-      "caption": "Cele două commit-uri ale tale cu lime stau peste ultimul bun.",
+      "caption": "Cele două commit-uri ale tale cu roz stau peste ultimul bun.",
       "commits": [
         {
           "id": "c3",
@@ -48,12 +48,12 @@ termină din nou cu `017afad`.
           "parents": [
             "c1"
           ],
-          "subject": "Try lime"
+          "subject": "Try pink"
         },
         {
           "id": "c1",
           "parents": [],
-          "subject": "Add a lesson about loops"
+          "subject": "Change note2"
         }
       ],
       "branches": {
@@ -63,12 +63,12 @@ termină din nou cu `017afad`.
     },
     {
       "caption": "main sare înapoi la commit-ul bun. Cele două commit-uri și schimbarea fără commit au dispărut.",
-      "command": "git reset --hard 017afad",
+      "command": "git reset --hard 2580377",
       "commits": [
         {
           "id": "c1",
           "parents": [],
-          "subject": "Add a lesson about loops"
+          "subject": "Change note2"
         }
       ],
       "branches": {
@@ -102,9 +102,9 @@ le urmărește.
 
 ## Misiune: O iei de la capăt
 
-Aruncă ambele commit-uri cu meniul și schimbarea fără commit. `main` trebuie să
-ajungă pe ultimul commit al echipei, `Add a footer`.
+Aruncă ambele commit-uri cu file4 și schimbarea fără commit. `main` trebuie să
+ajungă pe ultimul commit al echipei, `Change file2`.
 
 **Rezultat așteptat**
 
-`git log` începe cu `Add a footer`, iar `git status` spune că folderul de lucru e curat.
+`git log` începe cu `Change file2`, iar `git status` spune că folderul de lucru e curat.

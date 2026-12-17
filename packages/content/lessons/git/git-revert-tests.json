@@ -3,13 +3,13 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars log -1 --format=%s",
-      "expected": "Revert \"Change the title colour\"",
-      "label": "The newest commit undoes the title colour"
+      "expected": "Revert \"Change file2 to invisible ink\"",
+      "label": "The newest commit undoes the invisible ink"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars log -2 --format=%s | tail -n 1",
-      "expected": "Add the loops lesson",
+      "expected": "Add file4",
       "label": "Sofia's commit is still there, right before it"
     },
     {

@@ -1,5 +1,5 @@
 git reset HEAD~1
-git add contact.html
-git commit -m "Add the contact page"
-git add index.html
-git commit -m "Fix the footer"
+git add file4
+git commit -m "Add file4"
+git add file1
+git commit -m "Fix file1"

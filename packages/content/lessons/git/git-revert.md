@@ -1,5 +1,5 @@
 ```message
-Maya: Diego's new title colour is the same as the background, nobody can read the title! The commit is already on the server and everyone has it. Please undo it, but don't touch the history.
+Maya: Diego wrote file2 in invisible ink, nobody can read it! The commit is already on the server and everyone has it. Please undo it, but don't touch the history.
 ```
 
 Some commits are already shared: the whole team has them, and other work sits on top of
@@ -11,7 +11,7 @@ added is removed, and what it removed comes back. Like writing "Correction: ..."
 diary instead of tearing out the page.
 
 ```bash
-git revert 670c6ab
+git revert 7093d0b
 ```
 
 The old commit stays in the history, and the new one undoes it. Everyone can see what
@@ -21,15 +21,15 @@ Git writes the new commit's message for you: `Revert "..."`, with the old messag
 inside the quotes. Normally it would open a text editor so you could change it. This
 terminal has no editor, so add `--no-edit`, which means "keep Git's message as it is".
 
-Try it in the playground. In its practice repository, `670c6ab Fix the heading colour`
-made the heading teal. Undo it with `git revert --no-edit 670c6ab`, then look:
+Try it in the playground. In its practice repository, `7093d0b Fix note3` added
+`on Monday` to `note3`. Undo it with `git revert --no-edit 7093d0b`, then look:
 
 ```playground
 history
 ```
 
-`git log --oneline -3` now starts with `Revert "Fix the heading colour"`, a new commit
-on top, and `cat colours.css` shows the heading orange again. `670c6ab` is still in the
+`git log --oneline -3` now starts with `Revert "Fix note3"`, a new commit
+on top, and `cat note3` shows `water the plants` again. `7093d0b` is still in the
 history, a few lines down.
 
 ```guess
@@ -45,12 +45,12 @@ history, a few lines down.
           "parents": [
             "c0"
           ],
-          "subject": "Add the loops lesson"
+          "subject": "Add file4"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Add a footer"
+          "subject": "Change file2"
         }
       ],
       "branches": {
@@ -65,26 +65,26 @@ history, a few lines down.
           "parents": [
             "c2"
           ],
-          "subject": "Revert \"Change the title colour\""
+          "subject": "Revert \"Change file2 to invisible ink\""
         },
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Add the loops lesson"
+          "subject": "Add file4"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Change the title colour"
+          "subject": "Change file2 to invisible ink"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Add a footer"
+          "subject": "Change file2"
         }
       ],
       "branches": {
@@ -99,19 +99,19 @@ history, a few lines down.
           "parents": [
             "c1"
           ],
-          "subject": "Revert \"Change the title colour\""
+          "subject": "Revert \"Change file2 to invisible ink\""
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Change the title colour"
+          "subject": "Change file2 to invisible ink"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Add a footer"
+          "subject": "Change file2"
         }
       ],
       "branches": {
@@ -128,12 +128,12 @@ before the newest, `HEAD~1` is enough.
 
 ---
 
-## Mission: Undo the Colour
+## Mission: Undo the Invisible Ink
 
 Undo Diego's commit with a new commit. Every commit already in the history must stay
 where it is.
 
 **Expected result**
 
-The newest commit is `Revert "Change the title colour"`, and the commit before it is
+The newest commit is `Revert "Change file2 to invisible ink"`, and the commit before it is
 still Sofia's.

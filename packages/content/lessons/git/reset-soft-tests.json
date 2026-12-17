@@ -3,20 +3,20 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars log -3 --format=%s",
-      "expected": "Fix the footer\nAdd the contact page\nAdd a footer",
+      "expected": "Fix file1\nAdd file4\nChange file2",
       "label": "Your two commits sit on top of the team's last commit, in order"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD~1",
-      "expected": "contact.html",
-      "label": "The first one holds only the contact page"
+      "expected": "file4",
+      "label": "The first one holds only file4"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
-      "expected": "index.html",
-      "label": "The second one holds only the footer fix"
+      "expected": "file1",
+      "label": "The second one holds only the fix in file1"
     }
   ],
   "requires": [

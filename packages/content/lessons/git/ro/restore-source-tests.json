@@ -2,8 +2,8 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p HEAD:leaderboard.txt",
-      "expected": "1. ada 1200\n2. linus 1150\n3. grace 990",
+      "cmd": "git -C cyberstars cat-file -p HEAD:file3",
+      "expected": "three, longer",
       "label": "Clasamentul din cel mai nou commit al tău e cum era înainte de schimbarea lui Diego"
     },
     {
@@ -14,7 +14,7 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p HEAD:style.css | grep -c footer",
+      "cmd": "git -C cyberstars cat-file -p HEAD:file2 | grep -c footer",
       "expected": "1",
       "label": "Stilul Camillei pentru footer e tot acolo"
     }

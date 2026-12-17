@@ -1,5 +1,5 @@
 ```message
-Maya: Un lucru mic: ultimul tău commit face două lucruri deodată, pagina de contact și reparația din footer. Îl poți împărți în două? E doar pe calculatorul tău, așa că e în regulă să-l refaci.
+Maya: Un lucru mic: ultimul tău commit face două lucruri deodată, noul file4 și reparația din file1. Îl poți împărți în două? E doar pe calculatorul tău, așa că e în regulă să-l refaci.
 ```
 
 `git revert` repară un commit adăugând un commit nou deasupra. E calea sigură când
@@ -23,11 +23,10 @@ schimbările”.
 După ea, două lucruri sunt adevărate:
 
 - ultimul commit a dispărut din istoric, iar `main` stă pe commit-ul de dinaintea lui;
-- fiecare schimbare din commit-ul acela e în zona de staging. În lista de
-  fișiere, la fișierele lui scrie „staged”.
+- fiecare schimbare din commit-ul acela e în zona de staging.
 
-Încearcă în locul de joacă. În repo-ul lui de exerciții, ultimul tău commit, "Add the
-contact page and green colours", face două lucruri deodată. Ia-l înapoi cu
+Încearcă în locul de joacă. În repo-ul lui de exerciții, ultimul tău commit, "Add note4
+and change note1", face două lucruri deodată. Ia-l înapoi cu
 `git reset --soft HEAD~1`, apoi rulează `git status`:
 
 ```playground
@@ -38,12 +37,12 @@ two-in-one
 On branch main
 Changes to be committed:
   (use "git restore --staged <file>..." to unstage)
-	modified:   colours.css
-	new file:   contact.html
+	modified:   note1
+	new file:   note4
 ```
 
 Ambele schimbări așteaptă în cutie, iar `git log --oneline -1` arată din nou
-`017afad Add a lesson about loops` deasupra.
+`2580377 Change note2` deasupra.
 
 ```guess
 {
@@ -58,12 +57,12 @@ Ambele schimbări așteaptă în cutie, iar `git log --oneline -1` arată din no
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Change file2"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Change file3"
         }
       ],
       "branches": {
@@ -78,19 +77,19 @@ Ambele schimbări așteaptă în cutie, iar `git log --oneline -1` arată din no
           "parents": [
             "c1"
           ],
-          "subject": "Add the contact page and fix the footer"
+          "subject": "Add file4 and fix file1"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Change file2"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Change file3"
         }
       ],
       "branches": {
@@ -103,7 +102,7 @@ Ambele schimbări așteaptă în cutie, iar `git log --oneline -1` arată din no
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Change file3"
         }
       ],
       "branches": {
@@ -135,8 +134,8 @@ seamănă, iar să le pui din nou laolaltă devine o încurcătură. Așa că ț
 
 Ia-ți înapoi ultimul commit și refă-l ca două commit-uri, în ordinea asta:
 
-1. `contact.html`, cu mesajul `Add the contact page`;
-2. reparația din footer, în `index.html`, cu mesajul `Fix the footer`.
+1. `file4`, cu mesajul `Add file4`;
+2. reparația din `file1`, cu mesajul `Fix file1`.
 
 **Rezultat așteptat**
 
