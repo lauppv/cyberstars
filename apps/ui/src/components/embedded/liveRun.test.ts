@@ -100,6 +100,37 @@ describe('LiveRunner', () => {
     expect(workers[0].terminated).toBe(true);
   });
 
+  it('shows slow motion only while the pace stays low, not for one slow frame', async () => {
+    const { runner, workers } = setup();
+    await runner.run('x', scenario);
+    const play = (from: number, to: number, pace: (seconds: number) => number) => {
+      for (let tick = Math.round(from * 60); tick < Math.round(to * 60); tick++) {
+        workers[0].send(frame({ seconds: tick / 60, pace: pace(tick / 60) }));
+      }
+    };
+    // Every few frames one runs out of its budget: the average still keeps up
+    play(0, 2, (seconds) => (Math.round(seconds * 60) % 8 === 0 ? 0.5 : 1));
+    expect(runner.getState().slow).toBe(false);
+
+    // Steadily below real time
+    const seen: boolean[] = [];
+    runner.subscribe(() => seen.push(runner.getState().slow));
+    play(2, 4, () => 0.7);
+    expect(runner.getState().slow).toBe(true);
+
+    // It stays a while after the run keeps up again, without blinking
+    play(4, 5, () => 1);
+    expect(runner.getState().slow).toBe(true);
+    play(5, 7, () => 1);
+    expect(runner.getState().slow).toBe(false);
+    let changes = 0;
+    for (let i = 1; i < seen.length; i++) if (seen[i] !== seen[i - 1]) changes++;
+    expect(changes).toBe(2);
+
+    await runner.run('x', scenario);
+    expect(runner.getState().slow).toBe(false);
+  });
+
   it('shows the compiler’s errors and plays nothing when the sketch doesn’t build', async () => {
     const errors = [{ line: 2, message: "expected ';'" }];
     const { runner, workers } = setup(async () => ({ errors }));
