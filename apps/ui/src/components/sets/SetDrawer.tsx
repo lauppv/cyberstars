@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { X } from 'lucide-react';
 import { courseMeta, courseWash } from '../../constants/courses';
@@ -92,7 +93,9 @@ export function SetDrawer({
     // Once per set: opening another one moves the focus to it
   }, [setKey]);
 
-  return (
+  // On the body: the lesson's full-window layer is its own z-[60] stack, under
+  // the tutor's panel, and the drawer opened inside it would sit beneath that
+  return createPortal(
     <>
       <div className="fixed inset-0 overlay z-[100]" onClick={onClose} />
       <div
@@ -150,6 +153,7 @@ export function SetDrawer({
           {children}
         </div>
       </div>
-    </>
+    </>,
+    document.body,
   );
 }
