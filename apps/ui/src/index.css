@@ -802,6 +802,11 @@ body {
   transform: translateX(-6px);
   animation: rowIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+/* The row the drawer was opened from: a tint and an accent bar on its left */
+.set-row-current {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
 .set-row-done {
   box-shadow:
     0 0 0 2px var(--bg2),

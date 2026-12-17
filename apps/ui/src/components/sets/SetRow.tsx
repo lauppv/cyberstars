@@ -10,7 +10,8 @@ export interface SetRowProps {
   done: boolean;
   // The next one to do in a course: its number ringed in the accent
   next?: boolean;
-  // The lesson, challenge or project the drawer was opened from: shaded
+  // The lesson, challenge or project the drawer was opened from: an accent
+  // bar on its left and a tint
   current?: boolean;
   // A challenge's or a project's difficulty: its number in that colour and a pill
   difficulty?: Difficulty;
@@ -41,7 +42,7 @@ export function SetRow({
     <Link
       to={to}
       aria-current={current ? 'page' : undefined}
-      className={`set-row relative flex items-center gap-3 px-3 py-2.5 rounded-[var(--radius-sm)] hover:bg-[var(--surface)] transition text-[var(--text)] no-underline group ${next ? 'ch-is-next' : ''} ${current ? 'bg-[var(--surface)]' : ''}`}
+      className={`set-row relative flex items-center gap-3 px-3 py-2.5 rounded-[var(--radius-sm)] hover:bg-[var(--surface)] transition text-[var(--text)] no-underline group ${next ? 'ch-is-next' : ''} ${current ? 'set-row-current' : ''}`}
       style={{ animationDelay: `${0.05 + Math.min(order, 20) * 0.04}s` }}
     >
       <span
