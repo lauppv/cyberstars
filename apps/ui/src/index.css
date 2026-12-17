@@ -466,13 +466,13 @@ body {
 
 /* A code block's copy button sits in its top right corner, over room the
    block keeps free so a long first line scrolls under nothing */
-.tutor-code {
+.code-copy-host {
   position: relative;
 }
 .tutor-code pre {
   padding-right: 40px;
 }
-.tutor-copy {
+.code-copy {
   position: absolute;
   top: 6px;
   right: 6px;
@@ -487,17 +487,17 @@ body {
   cursor: pointer;
   transition: color 0.15s;
 }
-.tutor-copy:hover {
+.code-copy:hover {
   color: var(--text);
 }
-.tutor-copy:focus-visible {
+.code-copy:focus-visible {
   outline: none;
   box-shadow: 0 0 0 3px var(--focus-ring);
 }
-.tutor-copy.tutor-copy-copied {
+.code-copy.code-copy-copied {
   color: var(--success);
 }
-.tutor-copy.tutor-copy-failed {
+.code-copy.code-copy-failed {
   color: var(--error);
 }
 
