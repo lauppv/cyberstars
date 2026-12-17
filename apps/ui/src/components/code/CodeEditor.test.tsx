@@ -24,6 +24,9 @@ describe('CodeEditor language extensions', () => {
     'js',
     'javascript',
     'json',
+    'bash',
+    'sh',
+    'shell',
     'ScReAmInG', // unknown → default branch, also covers toLowerCase()
   ];
 
@@ -33,6 +36,13 @@ describe('CodeEditor language extensions', () => {
       expect(container.querySelector('.cm-editor')).not.toBeNull();
     });
   }
+
+  it('colours a shell command, where a language it does not know stays plain', () => {
+    const shell = render(<CodeEditor value={'echo "hi"'} language="bash" readOnly />);
+    expect(shell.container.querySelectorAll('.cm-line span').length).toBeGreaterThan(0);
+    const plain = render(<CodeEditor value={'echo "hi"'} language="text" readOnly />);
+    expect(plain.container.querySelectorAll('.cm-line span')).toHaveLength(0);
+  });
 });
 
 describe('CodeEditor run keybinding', () => {

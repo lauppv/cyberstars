@@ -7,7 +7,8 @@ import { java } from '@codemirror/lang-java';
 import { html } from '@codemirror/lang-html';
 import { css } from '@codemirror/lang-css';
 import { javascript } from '@codemirror/lang-javascript';
-import { indentUnit } from '@codemirror/language';
+import { indentUnit, StreamLanguage } from '@codemirror/language';
+import { shell } from '@codemirror/legacy-modes/mode/shell';
 import { lintGutter, linter, setDiagnostics, type Diagnostic } from '@codemirror/lint';
 import { EditorView, keymap } from '@codemirror/view';
 import { Prec, type Extension } from '@codemirror/state';
@@ -97,6 +98,11 @@ function getExtensions(language: string): Extension[] {
     case 'javascript':
     case 'json':
       return [...base, javascript()];
+    // The Linux and Git courses' commands and scripts
+    case 'bash':
+    case 'sh':
+    case 'shell':
+      return [...base, StreamLanguage.define(shell)];
     default:
       return base;
   }
