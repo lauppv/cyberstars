@@ -7,7 +7,7 @@
         "name": "git diff",
         "pattern": "\\bgit\\s+diff\\b"
       },
-      "expected": "README.md\nindex.html\nstyle.css",
+      "expected": "file1\nfile2\nfile5",
       "match": "exact",
       "label": "git diff listed the files changed since the deploy, by name only"
     }

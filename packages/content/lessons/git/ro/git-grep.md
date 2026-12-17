@@ -1,5 +1,5 @@
 ```message
-Diego: Vreau să redenumesc clasa dark în night. Ce fișiere folosesc dark?
+Diego: Vreau să schimb dark în night peste tot. În ce fișiere apare dark?
 ```
 
 **git grep** caută un text în fișierele pe care le urmărește Git. E ca `grep -r` din
@@ -13,13 +13,14 @@ history
 ```
 
 ```bash
-git grep -n Practice
+git grep -n and
 ```
 
 ```text
-README.md:1:# Practice
-home.html:4:  <title>Practice</title>
-home.html:7:  <h1>Practice</h1>
+lists/list1:1:apples and pears
+lists/list2:1:pens and paper
+note1:1:buy milk, bread and eggs
+note2:1:call Sam and Alex
 ```
 
 Fiecare rând dă fișierul, numărul rândului și rândul propriu-zis. `-n` adaugă numerele
@@ -29,15 +30,15 @@ Caută în fișierele tale așa cum sunt acum, fie că sunt într-un commit, fie
 Poate căuta și într-un commit mai vechi: dă commit-ul după text.
 
 ```bash
-git grep -n orange HEAD~5
+git grep -n "milk and bread" HEAD~5
 ```
 
 ```text
-HEAD~5:colours.css:2:  color: orange;
+HEAD~5:note1:1:buy milk and bread
 ```
 
-Azi titlul e teal, așa că `git grep orange` singur nu găsește nimic. Cu cinci commit-uri
-în urmă era încă orange.
+Azi în `note1` scrie `buy milk, bread and eggs`, așa că `git grep "milk and bread"`
+singur nu găsește nimic. Cu cinci commit-uri în urmă încă scria asta.
 
 ---
 
@@ -47,4 +48,4 @@ Afișează numele fișierelor urmărite de Git care conțin `dark`, și doar num
 
 **Rezultat așteptat**
 
-Fișierele care folosesc `dark`, fiecare pe un rând.
+Fișierele în care apare `dark`, fiecare pe un rând.

@@ -7,7 +7,7 @@
         "name": "git log",
         "pattern": "\\bgit\\s+log\\b"
       },
-      "expected": "463c462 Add dark mode\ne38f9ea Add a search box",
+      "expected": "c210ac5 Make file1 and file2 dark\n0ad47dd Add file5",
       "match": "exact",
       "label": "Diego's commits since 12 March"
     },
@@ -18,9 +18,9 @@
         "name": "git log",
         "pattern": "\\bgit\\s+log\\b"
       },
-      "expected": "dbe81cb Fix the leaderboard order",
+      "expected": "94183a9 Fix the order in file3",
       "match": "exact",
-      "label": "The leaderboard's fixes"
+      "label": "The fixes to file3"
     },
     {
       "kind": "printed",
@@ -29,7 +29,7 @@
         "name": "git diff",
         "pattern": "\\bgit\\s+diff\\b"
       },
-      "expected": "README.md\ndeploy.sh\nindex.html\nlessons/python/loops.md\nstyle.css",
+      "expected": "file1\nfile2\nfile5\nfile6\nfolder1/file4",
       "match": "exact",
       "label": "The files changed in the last five commits"
     }
