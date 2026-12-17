@@ -1,6 +1,12 @@
 A list in no order is hard to read and harder to compare. **sort** prints the lines of
 a file in order, alphabetically by default:
 
+Try it in the practice folder below:
+
+```playground
+order
+```
+
 ```bash
 sort fruits.txt
 ```
@@ -11,12 +17,22 @@ banana
 cherry
 ```
 
+`cat fruits.txt` shows the file as it is written: banana, cherry, apple. Try
+`sort -r fruits.txt` too, from the table below.
+
 The file itself doesn't change: `sort` only prints. Save the order with `>`, or with
 `-o`:
+
+```playground
+save
+```
 
 ```bash
 sort fruits.txt > fruits-sorted.txt
 ```
+
+`cat fruits-sorted.txt` shows the sorted list, and `cat fruits.txt` the old order,
+untouched.
 
 Options for the order:
 
