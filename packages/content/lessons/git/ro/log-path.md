@@ -1,5 +1,5 @@
 ```message
-Camille: Stilul paginii s-a schimbat mult din martie. Ce commit-uri au atins style.css? Doar pe alea.
+Camille: file2 s-a schimbat mult din martie. Ce commit-uri au atins file2? Doar pe alea.
 ```
 
 Ca să vezi istoricul unui singur fișier sau folder, dă-i lui `git log` calea lui, după
@@ -12,31 +12,30 @@ history
 ```
 
 ```bash
-git log --oneline -- lessons
+git log --oneline -- lists
 ```
 
 ```text
-36b2078 Add a lesson about lists
-017afad Add a lesson about loops
+14fb2b9 Add lists/list2
+241de17 Add lists/list1
 ```
 
 Din cele zece commit-uri ale lui, Git le păstrează doar pe cele două care au schimbat
-ceva în `lessons`.
+ceva în `lists`.
 
 La ce folosește `--`? Înseamnă „tot ce urmează e o cale, nu o opțiune sau numele unui
 branch”. De cele mai multe ori Git ar ghici și fără el, dar cu `--` comanda înseamnă
 mereu același lucru, chiar și când un fișier are același nume ca un branch.
 
-Merg și mai multe căi: `git log -- home.html colours.css`. Iar celelalte opțiuni se
-combină: `git log --author=Camille -- home.html` arată commit-urile Camillei în pagina
-principală.
+Merg și mai multe căi: `git log -- note1 note2`. Iar celelalte opțiuni se
+combină: `git log --author=Camille -- note1` arată commit-urile Camillei în `note1`.
 
 ---
 
-## Misiune: Istoria stilului
+## Misiune: Istoria lui file2
 
-Afișează commit-urile care au schimbat `style.css`, fiecare pe un rând.
+Afișează commit-urile care au schimbat `file2`, fiecare pe un rând.
 
 **Rezultat așteptat**
 
-Fiecare commit care a schimbat `style.css`, cel mai nou primul, fiecare pe un rând.
+Fiecare commit care a schimbat `file2`, cel mai nou primul, fiecare pe un rând.

@@ -31,8 +31,8 @@ git log --oneline --since="2026-02-10 00:00" --until="2026-02-11 00:00"
 ```
 
 ```text
-1e596ca Fix the hello line
-36b2078 Add a lesson about lists
+7b1c3d6 Fix note1
+14fb2b9 Add lists/list2
 ```
 
 Both commits of 10 February, whatever time it is.

@@ -7,7 +7,7 @@
         "name": "git log",
         "pattern": "\\bgit\\s+log\\b"
       },
-      "expected": "d9be63c Fix the footer colour\nc57a387 Fix a typo in the loops lesson\ndbe81cb Fix the leaderboard order",
+      "expected": "dac0de2 Fix the colour in file2\ndd12808 Fix a typo in file4\n94183a9 Fix the order in file3",
       "match": "exact",
       "label": "git log listed the fixes, and only them"
     }
