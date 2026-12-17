@@ -235,9 +235,11 @@ export function LessonPage() {
   const [optimisticCompleted, setOptimisticCompleted] = useState<boolean | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   // The set's drawer over the lesson, open for the lesson it was opened on, so
-  // a row that goes to another lesson leaves it closed there
+  // a row that goes to another lesson leaves it closed there, and forgotten
+  // once the lesson changes, so coming back doesn't open it again
   const [contentsFor, setContentsFor] = useState<string | null>(null);
   const contentsOpen = contentsFor === `${category}/${lesson}`;
+  if (contentsFor !== null && !contentsOpen) setContentsFor(null);
   const [testResults, setTestResults] = useState<RunTestsResponse | null>(null);
   // Failed Run Tests in a row on this lesson; at three the tutor offers help,
   // until the student closes it or the lesson changes.
