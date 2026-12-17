@@ -12,6 +12,12 @@ când pe tine te interesează adesea o singură coloană.
 
 Se combină: `sort -t ',' -k 2 -n` sortează un CSV după a doua coloană, ca numere.
 
+Încearcă în folderul de exercițiu de mai jos:
+
+```playground
+numbers
+```
+
 ```bash
 sort -k 2 -n scores.txt
 ```
@@ -21,6 +27,9 @@ Ana 9
 Dan 41
 Ion 100
 ```
+
+Acum lasă deoparte `-n`, `sort -k 2 scores.txt`: `Ion 100` vine primul, pentru că,
+ca text, `1` vine înaintea lui `4` și `9`.
 
 Cu `-r`, cel mai mare număr vine primul.
 
