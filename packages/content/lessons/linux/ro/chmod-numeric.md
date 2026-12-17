@@ -17,9 +17,19 @@ Așa că `7` înseamnă `rwx` (4+2+1), `6` înseamnă `rw-` (4+2), `5` înseamn�
 | `700` | `rwx------` | un folder sau script privat                                         |
 | `600` | `rw-------` | un fișier privat: parole, chei                                      |
 
+În folderul de exercițiu de mai jos, `ls -l secrets.txt` arată `-rw-r--r--`: oricine îl
+poate citi. Apoi:
+
+```playground
+number
+```
+
 ```bash
 chmod 600 secrets.txt
 ```
+
+`ls -l secrets.txt` arată acum `-rw-------`, iar `stat -c %a secrets.txt` afișează `600`.
+Înainte de schimbare afișa `644`.
 
 Spre deosebire de `u+x`, un număr pune **toate** drepturile deodată: ce era înainte e
 înlocuit.

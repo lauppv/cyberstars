@@ -17,9 +17,19 @@ nothing.
 | `700`  | `rwx------` | a private folder or script                               |
 | `600`  | `rw-------` | a private file: passwords, keys                          |
 
+In the practice folder below, `ls -l secrets.txt` shows `-rw-r--r--`: anyone may read
+it. Then:
+
+```playground
+number
+```
+
 ```bash
 chmod 600 secrets.txt
 ```
+
+`ls -l secrets.txt` now shows `-rw-------`, and `stat -c %a secrets.txt` prints `600`.
+Before the change it printed `644`.
 
 Unlike `u+x`, a number sets **all** the rights at once: whatever was there before is
 replaced.
