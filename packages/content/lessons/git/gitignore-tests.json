@@ -2,7 +2,7 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars check-ignore -q debug.log && git -C cyberstars check-ignore -q logs/server.log && echo yes",
+      "cmd": "git -C cyberstars check-ignore -q debug.log && git -C cyberstars check-ignore -q logs/server.log && git -C cyberstars check-ignore -q logs/other.log && echo yes",
       "expected": "yes",
       "label": "Git ignores every log file"
     },
@@ -14,15 +14,21 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars ls-tree --name-only HEAD .gitignore",
-      "expected": ".gitignore",
-      "label": ".gitignore is committed"
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
+      "expected": ".gitignore\nfile4",
+      "label": "Your commit holds .gitignore and file4"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars ls-files debug.log logs .env",
-      "expected": "",
-      "label": "No log file or .env is in the repository"
+      "cmd": "git -C cyberstars ls-files debug.log logs .env | wc -l",
+      "expected": "0",
+      "label": "No log file and no .env was committed"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars status --porcelain | wc -l",
+      "expected": "0",
+      "label": "Everything is committed"
     }
   ]
 }

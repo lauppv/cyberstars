@@ -1,5 +1,5 @@
 ```message
-Lukas: The server writes log files in the project, and .env holds the database password. None of them must ever be committed. Can you make Git stop showing them?
+Lukas: The server writes its log files in the project, and .env holds the database password. git status shows them all the time. Make Git stop showing them, for good. Your file4 is real work, though: that one goes in.
 ```
 
 Some files live in the project folder but must never go into the history: logs your
@@ -60,10 +60,8 @@ nothing added to commit but untracked files present (use "git add" to track)
 
 ## Mission: Out of Sight
 
-Make Git ignore every log file of the project, wherever it is, and `.env`. Commit
-your `.gitignore`.
+Make Git ignore every file the server made, now and in the future, and commit your rules together with `file4`.
 
 **Expected result**
 
-`git status` says the working tree is clean, and your new commit holds `.gitignore`
-and nothing else.
+`git status` says the working tree is clean, and your new commit holds your rules and `file4`, but no log file and no `.env`.
