@@ -39,6 +39,5 @@
     "printf %s 'const days = Number(localStorage.getItem(\"streak\") || 0);\ndocument.getElementById(\"streak\").textContent = days + \" days in a row\";\n' > '/home/student/cyberstars/streak.js'",
     "printf %s '<!DOCTYPE html>\n<html>\n<head>\n  <title>CyberStars</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <h1>CyberStars</h1>\n  <p>Learn to code in your browser.</p>\n  <p id=\"streak\"></p>\n  <script src=\"streak.js\"></script>\n  <footer>Made by the CyberStars team</footer>\n</body>\n</html>\n' > '/home/student/cyberstars/index.html'",
     "rm -rf '/home/student/.team'"
-  ],
-  "filePanel": true
+  ]
 }

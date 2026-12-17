@@ -8,7 +8,7 @@ Un pull e un fetch și un merge, așa că poate avea și el un conflict, când t
 ați schimbat aceleași rânduri. Îl rezolvi exact ca pe un conflict între branch-uri:
 
 1. `git pull` se oprește și numește fișierul în conflict;
-2. deschide fișierul, fă-l să spună ce trebuie și șterge marcajele;
+2. fă fișierul să spună ce trebuie, fără niciun marcaj rămas;
 3. dă `git add` fișierului, apoi `git commit --no-edit` ca să termini merge-ul;
 4. `git push`, ca serverul să primească și el versiunea reparată.
 
@@ -30,9 +30,12 @@ same-line
 ```
 
 Aici nicio parte nu e bună singură: kim are mai multe puncte, așa că fișierul ar trebui
-să se termine cu `3. kim 200` și apoi `4. lee 150`, ambele rânduri într-o ordine nouă și
-cu numere noi. E normal. Un conflict îl rezolvi gândindu-te ce trebuie să
-spună fișierul, nu doar alegând o parte.
+să se termine cu `3. kim 200` și apoi `4. lee 150`. E normal. Un conflict îl rezolvi
+gândindu-te ce trebuie să spună fișierul, nu doar alegând o parte. Din terminal ai nevoie
+de doi pași: `git checkout --theirs scores.txt` păstrează partea lui Diego, care îl are
+deja pe kim al treilea, iar `echo "4. lee 150" >> scores.txt` îl adaugă pe lee la final.
+Un singur `>` ar înlocui tot fișierul, iar `>>` adaugă un rând sub celelalte.
+`cat scores.txt` îți arată rezultatul.
 
 ---
 
