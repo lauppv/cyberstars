@@ -14,9 +14,29 @@ A **relative path** doesn't start with `/`. It starts from the working folder:
 | `../../music` | `music`, two levels up                     |
 
 So if you stand in `/home/student/projects`, then `ls ../photos` lists
-`/home/student/photos`, and you stay where you are.
+`/home/student/photos`, and you stay where you are. The practice terminal below stands
+in `/home/student/projects`:
+
+```playground
+relative
+```
+
+```bash
+ls ../photos
+```
+
+```text
+beach.jpg
+```
+
+That is what `photos` holds, next to `projects`. Type `pwd` after it: you are still in
+`projects`.
 
 **tree** draws a folder and everything under it:
+
+```playground
+tree
+```
 
 ```bash
 tree projects
@@ -24,17 +44,22 @@ tree projects
 
 ```text
 projects
-├── blog
-│   ├── drafts
-│   └── index.html
-└── shop
-    └── prices.txt
+|-- blog
+|   |-- drafts
+|   `-- index.html
+`-- shop
+    `-- prices.txt
 
-3 directories, 2 files
+4 directories, 2 files
 ```
 
-`tree -L 1` stops after one level, `tree -L 2` after two: useful on a big folder. `tree
--d` draws only the folders.
+Each step to the right is one level down: `drafts` and `index.html` are in `blog`. The
+count at the end takes `projects` too, so four folders. On your own computer the lines
+may be drawn with other signs, but the shape is the same.
+
+`tree -L 1` stops after one level, `tree -L 2` after two: useful on a big folder.
+`tree -d` draws only the folders. Try `tree -L 1 projects` here: only `blog` and `shop`
+are left.
 
 ---
 
