@@ -48,6 +48,18 @@ describe('createSandbox', () => {
     held();
   });
 
+  it('tallies the most sandboxes busy at once and the runs turned away', async () => {
+    vi.useFakeTimers();
+    const sandbox = createSandbox(OPTIONS);
+    const held = await sandbox.acquireSlot();
+    const waiting = sandbox.acquireSlot();
+    vi.advanceTimersByTime(1000);
+    await expect(waiting).rejects.toMatchObject({ statusCode: 503 });
+    held();
+    expect(sandbox.tallySlots()).toEqual({ peak: 1, turnedAway: 1 });
+    expect(sandbox.tallySlots()).toEqual({ peak: 0, turnedAway: 0 });
+  });
+
   it('stops work that can be stopped after stopAfterMs, while someone waits', async () => {
     vi.useFakeTimers();
     const sandbox = createSandbox({ ...OPTIONS, queueTimeoutMs: 60_000 });

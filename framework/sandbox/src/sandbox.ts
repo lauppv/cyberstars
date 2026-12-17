@@ -43,7 +43,15 @@ export function createSandbox(options: SandboxOptions) {
     return { busySlots: busy.inUse(), maxBusySlots: options.maxBusy };
   }
 
-  return { ...pool, acquireSlot, slots, run: liveRun({ pool, acquireSlot }) };
+  return {
+    ...pool,
+    acquireSlot,
+    slots,
+    // The most sandboxes busy at once and the runs turned away as busy since
+    // the last call (slots.ts)
+    tallySlots: busy.tally,
+    run: liveRun({ pool, acquireSlot }),
+  };
 }
 
 export type Sandbox = ReturnType<typeof createSandbox>;
