@@ -4,13 +4,22 @@ count) does the counting.
 
 With no option it prints three numbers, then the file's name: lines, words, bytes.
 
+Try it in the practice folder below:
+
+```playground
+count
+```
+
 ```bash
 wc guests.txt
 ```
 
 ```text
-  4  9 52 guests.txt
+ 4  9 48 guests.txt
 ```
+
+Four lines, nine words, 48 bytes. Type `cat guests.txt` to check: four names, one per
+line.
 
 An option keeps one number only:
 
@@ -21,6 +30,10 @@ An option keeps one number only:
 | `-c`   | bytes                                                         |
 | `-m`   | characters (a letter like `ș` is one character but two bytes) |
 
+```playground
+lines
+```
+
 ```bash
 wc -l guests.txt
 ```
@@ -29,7 +42,14 @@ wc -l guests.txt
 4 guests.txt
 ```
 
-Give it several files and it counts each one, then adds a `total` line.
+Give it several files and it counts each one, then adds a `total` line. Try
+`wc -l guests.txt helpers.txt` here:
+
+```text
+ 4 guests.txt
+ 2 helpers.txt
+ 6 total
+```
 
 ---
 
