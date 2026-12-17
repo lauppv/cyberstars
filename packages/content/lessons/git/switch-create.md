@@ -1,5 +1,5 @@
 ```message
-Maya: You made file4, nice. Put it on a branch of its own, add-file4, and commit it there. "Add file4", please. Main stays as it is until we've looked at it.
+Maya: You made file4 and file5, nice! Each one on a branch of its own, please, so we can look at them one by one: add-file4 and add-file5. Main stays as it is until we've looked.
 ```
 
 Making a branch and switching to it usually go together, so `git switch` can do both
@@ -113,12 +113,10 @@ That is what `git switch -c edit-note1` answers. `git status --short` still show
 
 ---
 
-## Mission: file4 on Its Own Line
+## Mission: One File, One Branch
 
-Make a branch `add-file4` and commit `file4` on it, with the message
-`Add file4`. `main` must not move.
+Commit `file4` on a new branch `add-file4`, and `file5` on a new branch `add-file5`, each with a message of your own. `main` must not move.
 
 **Expected result**
 
-HEAD is on `add-file4`, one commit ahead of `main`, and that commit holds
-`file4`.
+`add-file4` and `add-file5` each have one commit on top of `main`, holding only their own file; `main` hasn't moved.

@@ -1,7 +1,9 @@
 {
   "cwd": "/home/student/cyberstars",
   "files": [],
-  "dirs": ["cyberstars"],
+  "dirs": [
+    "cyberstars"
+  ],
   "commands": [
     "git config --global user.name 'You'",
     "git config --global user.email you@example.com",
@@ -25,9 +27,14 @@
     "printf %s 'two, longer\n' > '/home/student/cyberstars/file2'",
     "git -C '/home/student/cyberstars' add -A",
     "GIT_AUTHOR_NAME='Camille Laurent' GIT_AUTHOR_EMAIL=camille@example.com GIT_AUTHOR_DATE=2026-03-06T12:10:00+0000 GIT_COMMITTER_NAME='Camille Laurent' GIT_COMMITTER_EMAIL=camille@example.com GIT_COMMITTER_DATE=2026-03-06T12:10:00+0000 git -C '/home/student/cyberstars' commit -q -m 'Change file2'",
+    "git -C '/home/student/cyberstars' switch -q -c fix-flie3",
+    "printf %s 'three, fixed\n' > '/home/student/cyberstars/file3'",
+    "git -C '/home/student/cyberstars' add -A",
+    "GIT_AUTHOR_NAME='You' GIT_AUTHOR_EMAIL=you@example.com GIT_AUTHOR_DATE=2026-03-09T09:40:00+0000 GIT_COMMITTER_NAME='You' GIT_COMMITTER_EMAIL=you@example.com GIT_COMMITTER_DATE=2026-03-09T09:40:00+0000 git -C '/home/student/cyberstars' commit -q -m 'Fix file3'",
+    "git -C '/home/student/cyberstars' switch -q main",
     "git -C '/home/student/cyberstars' switch -q -c add-flie4",
     "printf %s 'four\n' > '/home/student/cyberstars/file4'",
     "git -C '/home/student/cyberstars' add -A",
-    "GIT_AUTHOR_NAME='You' GIT_AUTHOR_EMAIL=you@example.com GIT_AUTHOR_DATE=2026-03-09T09:40:00+0000 GIT_COMMITTER_NAME='You' GIT_COMMITTER_EMAIL=you@example.com GIT_COMMITTER_DATE=2026-03-09T09:40:00+0000 git -C '/home/student/cyberstars' commit -q -m 'Add file4'"
+    "GIT_AUTHOR_NAME='You' GIT_AUTHOR_EMAIL=you@example.com GIT_AUTHOR_DATE=2026-03-10T11:15:00+0000 GIT_COMMITTER_NAME='You' GIT_COMMITTER_EMAIL=you@example.com GIT_COMMITTER_DATE=2026-03-10T11:15:00+0000 git -C '/home/student/cyberstars' commit -q -m 'Add file4'"
   ]
 }

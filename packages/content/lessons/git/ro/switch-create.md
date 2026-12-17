@@ -1,5 +1,5 @@
 ```message
-Maya: Ai făcut file4, super. Pune-o pe un branch separat, add-file4, și fă-i commit acolo. "Add file4", te rog. main rămâne cum e până ne uităm pe ea.
+Maya: Ai făcut file4 și file5, super! Fiecare pe un branch doar al lui, te rog, ca să ne uităm la ele pe rând: add-file4 și add-file5. main rămâne cum e până ne uităm.
 ```
 
 De obicei, să faci un branch și să treci pe el merg împreună, așa că `git switch` le
@@ -113,12 +113,10 @@ schimbarea ta a venit cu tine pe branch-ul nou.
 
 ---
 
-## Misiune: file4 pe linia lui
+## Misiune: Un fișier, un branch
 
-Fă un branch `add-file4` și fă commit la `file4` pe el, cu mesajul
-`Add file4`. `main` nu trebuie să se miște.
+Fă commit cu `file4` pe un branch nou `add-file4` și cu `file5` pe un branch nou `add-file5`, fiecare cu un mesaj ales de tine. `main` nu trebuie să se miște.
 
 **Rezultat așteptat**
 
-HEAD e pe `add-file4`, cu un commit înaintea lui `main`, iar commit-ul ăla conține
-`file4`.
+`add-file4` și `add-file5` au câte un commit peste `main`, fiecare doar cu fișierul lui; `main` nu s-a mișcat.
