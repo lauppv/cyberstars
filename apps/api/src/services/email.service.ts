@@ -16,10 +16,35 @@ async function send(to: string, subject: string, html: string, dev: string): Pro
 
 export type EmailLang = 'en' | 'ro';
 
+// The logo at the top of every email, as the site draws it: ">CyberStars_".
+// Mail apps don't show SVG or gradient text, so it is bold text in Inter where the reader has it,
+// the name fading from white into the accent a letter at a time, the prompt and the cursor a
+// dimmer accent.
+function fade(text: string, from: number[], to: number[]): string {
+  return [...text]
+    .map((letter, i) => {
+      const t = i / (text.length - 1);
+      const hex = from
+        .map((c, k) =>
+          Math.round(c + (to[k] - c) * t)
+            .toString(16)
+            .padStart(2, '0'),
+        )
+        .join('');
+      return `<span style="color:#${hex}">${letter}</span>`;
+    })
+    .join('');
+}
+
+const LOGO = `
+        <div style="margin:0 0 24px;font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:22px;font-weight:bold;letter-spacing:-0.3px;white-space:nowrap">
+          <span style="color:#5b7fa1">&gt;</span>${fade('CyberStars', [255, 255, 255], [123, 173, 219])}<span style="color:#5b7fa1">_</span>
+        </div>`;
+
 // A code in a card, the way both emails show it
 function codeEmail(heading: string, body: string, code: string, footer: string): string {
   return `
-      <div style="font-family:sans-serif;max-width:420px;margin:0 auto;padding:32px;background:#101419;color:#e6e8ea;border-radius:12px">
+      <div style="font-family:sans-serif;max-width:420px;margin:0 auto;padding:32px;background:#101419;color:#e6e8ea;border-radius:12px">${LOGO}
         <h2 style="margin:0 0 16px;color:#7baddb">${heading}</h2>
         <p style="margin:0 0 24px;color:#adb1b6">${body}</p>
         <div style="text-align:center;padding:20px;background:#1b2025;border-radius:8px;border:1px solid #7baddb33">
@@ -82,7 +107,7 @@ export async function sendEmailChangeCode(
 // A button in a card, the way the confirmation email shows its link
 function linkEmail(heading: string, body: string, button: string, link: string, footer: string) {
   return `
-      <div style="font-family:sans-serif;max-width:420px;margin:0 auto;padding:32px;background:#101419;color:#e6e8ea;border-radius:12px">
+      <div style="font-family:sans-serif;max-width:420px;margin:0 auto;padding:32px;background:#101419;color:#e6e8ea;border-radius:12px">${LOGO}
         <h2 style="margin:0 0 16px;color:#7baddb">${heading}</h2>
         <p style="margin:0 0 24px;color:#adb1b6">${body}</p>
         <div style="text-align:center">
