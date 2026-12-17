@@ -74,8 +74,8 @@ mkdir -p trip/{photos,maps}
 `ls trip` shows `maps` and `photos`. One command, two folders.
 
 No spaces inside the braces, or the shell reads them as separate words. Try
-`mkdir -p trip/{a, b}` in the same practice folder: `ls` shows two odd folders, `{a,`
-and `b}`.
+`mkdir -p trip/{a, b}` in the same practice folder: the shell splits it into `trip/{a,`
+and `b}`. `ls` shows an odd folder `b}` next to `trip`, and `ls trip` shows `{a,`.
 
 A name that starts with a dot makes a hidden folder, like every hidden name: plain `ls`
 won't show it.

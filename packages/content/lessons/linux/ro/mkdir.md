@@ -75,8 +75,8 @@ mkdir -p trip/{photos,maps}
 `ls trip` arată `maps` și `photos`. O comandă, două foldere.
 
 Fără spații între acolade, altfel shell-ul le citește ca pe cuvinte separate. Încearcă
-`mkdir -p trip/{a, b}` în același folder de exercițiu: `ls` arată două foldere ciudate,
-`{a,` și `b}`.
+`mkdir -p trip/{a, b}` în același folder de exercițiu: shell-ul o împarte în `trip/{a,`
+și `b}`. `ls` arată un folder ciudat `b}` lângă `trip`, iar `ls trip` arată `{a,`.
 
 Un nume care începe cu punct creează un folder ascuns, ca orice nume ascuns: un `ls`
 simplu nu îl arată.
