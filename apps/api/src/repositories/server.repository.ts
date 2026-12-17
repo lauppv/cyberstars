@@ -39,7 +39,7 @@ export function deleteBefore(before: Date) {
   return prisma.serverMinute.deleteMany({ where: { minute: { lt: before } } });
 }
 
-export interface BucketRow {
+interface BucketRow {
   t: Date;
   cpu: number | null;
   memory: number | null;
@@ -66,7 +66,7 @@ export function buckets(from: Date, bucketMinutes: number): Promise<BucketRow[]>
   `;
 }
 
-export interface Totals {
+interface Totals {
   minutes: number;
   stalls: number;
   turnedAway: number;

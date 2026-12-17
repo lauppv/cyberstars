@@ -38,7 +38,7 @@ export interface ServerPoint {
 // event loop stall of STALL_MS or more. downMinutes: the minutes since the
 // first one measured with no row, when the API wasn't running (a deploy
 // included). starts: the times the API started.
-export interface ServerCounters {
+interface ServerCounters {
   cpuHigh: number;
   stalls: number;
   downMinutes: number;

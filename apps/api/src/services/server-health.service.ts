@@ -19,7 +19,7 @@ import { tallyJudge } from './judge-queue.js';
 
 const MINUTE_MS = 60 * 1000;
 const HOUR_MS = 60 * MINUTE_MS;
-export const SERVER_KEEP_DAYS = 30;
+const SERVER_KEEP_DAYS = 30;
 
 // When this API started, written with every minute so a restart shows
 const startedAt = new Date();
