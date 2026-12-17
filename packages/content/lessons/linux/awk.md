@@ -5,6 +5,12 @@ of spaces, and does what you tell it with them.
 The columns are `$1`, `$2`, `$3`...; `$0` is the whole line, `NF` the number of
 columns.
 
+Try it in the practice folder below:
+
+```playground
+columns
+```
+
 ```bash
 awk '{print $2, $1}' names.txt
 ```
@@ -14,14 +20,29 @@ Pop Ana
 Ilie Dan
 ```
 
+`cat names.txt` shows how the file lines up its names, with a different number of
+spaces on each line; `awk` didn't mind.
+
 The program goes in single quotes, so the shell leaves the `$` alone. Between `{ }` is
 what happens on every line; the comma in `print` puts a space between the columns.
 
 A condition in front of `{ }` picks the lines first:
 
+```playground
+condition
+```
+
 ```bash
 awk '$3 > 100 {print $1}' scores.txt
 ```
+
+```text
+Ana
+Ion
+```
+
+`cat scores.txt` shows three lines: Ana has 120, Dan 80 and Ion 150, so Dan is left
+out.
 
 `-F` sets what splits the columns, as `-d` does for `cut`: `awk -F ',' '{print $2}'
 people.csv`.
