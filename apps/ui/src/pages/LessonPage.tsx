@@ -1311,7 +1311,6 @@ export function LessonPage() {
                   <TerminalPanel
                     lines={terminal.lines}
                     cwd={terminal.cwd}
-                    repo={terminal.repo}
                     filePanel={{
                       files: terminal.files,
                       sessionId: terminal.sessionId,

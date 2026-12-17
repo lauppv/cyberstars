@@ -2,14 +2,9 @@ import { useState, useRef, useEffect, useCallback, useId, type ReactNode } from 
 import { useTranslation } from 'react-i18next';
 import { Eye, RotateCcw } from 'lucide-react';
 import type { TerminalLine } from '../../hooks/useTerminalSession';
-import type {
-  GitRepoView,
-  TerminalFilesView,
-  TerminalTestResult,
-} from '@cyberstars/shared/terminal';
+import type { TerminalFilesView, TerminalTestResult } from '@cyberstars/shared/terminal';
 import { TerminalTestResults } from './TerminalTestResults';
 import { TutorFace } from '../tutor/TutorFace';
-import { RepoPanel } from './git/RepoPanel';
 import { FilePanel, type OpenFileState } from './files/FilePanel';
 import type { ReadFile, SaveFile } from './files/useOpenFile';
 import { confirmLeave } from './files/leaveGuard';
@@ -35,12 +30,8 @@ interface Props {
   onAskTutor?: () => void;
   // Last on the right of the bar, after the ⋯ menu (dev mode's bell)
   trailing?: ReactNode;
-  // A Git lesson's repository, drawn above the terminal
-  repo?: GitRepoView;
-  // The bar's name (Terminal) and where the repository's fold is kept, for a
-  // playground in the lesson's text
+  // The bar's name (Terminal), for a playground in the lesson's text
   label?: string;
-  repoFoldKey?: string;
   // Sized by what it holds, up to 90% of the window, and only then scrolled
   // (a playground without files), instead of filling its parent
   fit?: boolean;
@@ -80,9 +71,7 @@ export function TerminalPanel({
   testsError,
   onAskTutor,
   trailing,
-  repo,
   label,
-  repoFoldKey,
   fit = false,
   guard,
   filePanel,
@@ -97,8 +86,7 @@ export function TerminalPanel({
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
-  // The file panel and the terminal share what the repository leaves, split
-  // by a divider, the height kept on the device
+  // The file panel and the terminal share the pane, split by a divider, the height kept on the device
   const splitRef = useRef<HTMLDivElement>(null);
   const filesSplit = useResizeSplit({
     axis: 'y',
@@ -166,13 +154,6 @@ export function TerminalPanel({
     },
     [history, historyIdx],
   );
-
-  // One list of files, not two: the file panel's, when it is there and the
-  // repository is in the folder it lists
-  const repoInFiles =
-    filePanel?.files?.kind === 'files' && repo?.kind === 'repo' && repo.root !== undefined
-      ? repo
-      : undefined;
 
   const prompt = `student@sandbox:${cwd.replace('/home/student', '~')}$`;
 
@@ -270,7 +251,6 @@ export function TerminalPanel({
         </div>
       </div>
 
-      {repo && !repoInFiles && <RepoPanel repo={repo} foldKey={repoFoldKey} fit={fit} />}
       <div
         ref={splitRef}
         className={`${fit ? 'flex-auto min-h-[10rem]' : 'flex-1 min-h-0'} flex flex-col`}
@@ -279,7 +259,6 @@ export function TerminalPanel({
           <FilePanel
             key={filePanel.sessionId}
             files={filePanel.files}
-            repo={repoInFiles}
             onRead={filePanel.onRead}
             onSave={filePanel.onSave}
             onEdit={filePanel.onEdit}
