@@ -1,5 +1,6 @@
 ```message
-Diego: Branch-ul meu experiments e un amestec de teste de culori, dar un commit de acolo e adevărat: margaret în clasament. Poți să-l iei doar pe ăla în main?
+Oliver: Margaret lipsește din clasament pe main.
+Diego: Am reparat asta pe experiments, undeva printre testele mele de temă... Mesajele commit-urilor mele n-au fost prea clare.
 ```
 
 Uneori vrei un singur commit de pe un branch, nu tot branch-ul. Ca atunci când culegi o
@@ -59,12 +60,11 @@ cherry-pick poate avea un conflict. Îl rezolvi ca de obicei și termini cu
 
 ---
 
-## Misiune: Doar pe ăla
+## Misiune: Găsește reparația
 
-Adu în `main` commit-ul lui Diego `Add margaret to the leaderboard` și nimic altceva
-din `experiments`.
+Adu în `main` doar commit-ul care o adaugă pe margaret.
 
 **Rezultat așteptat**
 
-`main` are deasupra acel singur commit nou, iar `style.css` de pe main nu are niciunul
-dintre testele de temă.
+`main` are un singur commit nou, margaret e în clasament, iar `style.css` a rămas
+neschimbat.
