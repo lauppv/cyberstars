@@ -1,17 +1,37 @@
-Far away, on the dusty ground of Mars, a small rover has just landed. Its name is Dusty.
-It has six wheels, a few sensors, a battery, and a brain the size of a fingernail. And
-right now it does nothing at all, because nobody has told it what to do.
-
-That is your job. Meet the two people who work with you at base:
+Far away on Mars, a small rover has just landed. Its name is Dusty. It has six wheels, a few
+sensors, a battery and a brain the size of a fingernail. Right now it does nothing at all,
+because nobody has told it what to do.
 
 ```message
-Ines: Hi! I'm Ines, I built Dusty's electronics. Tell me when something doesn't light up.
-Omar: And I'm Omar. I plan where Dusty goes. But first we need to know that it survived the landing. Can you give us a sign?
+Ines: Hi! I'm Ines, I built Dusty's electronics.
+Omar: And I'm Omar. I plan where Dusty goes. Look at the map: Dusty came down in the wrong place. Our station is on the other side of a rocky field.
+Ines: Dusty can't get there alone. Somebody has to write the program that drives it. That's you.
 ```
 
-In this course you write the program that runs on Dusty. You should already know a
-little C: variables, `if`, loops and functions. If those words are new, take the C
-course first, then come back. Dusty will wait.
+### The mission of this course
+
+By the last lesson, Dusty drives all the way to the station on its own. It crosses the field,
+goes around the rocks, follows the road and stops in front of the door. Nobody steers it from
+base: every move comes from your program.
+
+To get there, you teach Dusty one thing at a time:
+
+1. **Signs of Life**: tell base it's alive, with its lamp and with messages.
+2. **Buttons and Switches**: feel a touch on its bumper.
+3. **Wheels**: drive forward and back, slower and faster.
+4. **Seeing Rocks**: measure how far away the next rock is.
+5. **Light, Heat, Battery**: read the world around it.
+6. **Doing Two Things at Once**: drive and watch at the same time.
+7. **Never Miss a Signal**: count every turn of its wheels.
+8. **Talking to Base**: send reports and take orders.
+9. **Staying on Course**: keep its direction and follow a road.
+10. **Surviving the Night**: save the battery until the sun comes back.
+11. **The Long Drive**: the whole trip, from where it landed to the door.
+
+But first, base doesn't even know if Dusty survived the landing. That's your first job.
+
+You should already know a little C: variables, `if`, loops and functions. If those words are
+new, take the C course first, then come back. Dusty will wait.
 
 ### A very small computer
 
@@ -25,7 +45,7 @@ light, a motor, a sensor. Your program can put electricity on a pin or take it a
 That is how code moves things in the real world.
 
 Dusty's chip sits on a board called Arduino Uno, which you can buy in a shop. The same
-code would run on it. On Dusty, a small light is wired to pin 13:
+code would run on it. On top of Dusty's antenna there is a small lamp, wired to pin 13:
 
 ```wiring
 13 -> +
