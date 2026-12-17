@@ -1,6 +1,6 @@
 ```message
 Camille: How's file4 going?
-You: Badly. Two commits and a change I didn't even commit, and it looks worse every time.
+You: Badly. Some commits and a change I didn't even commit, and it looks worse every time.
 Camille: Then throw it all away and start fresh from the team's last commit. It happens to all of us.
 ```
 
@@ -100,9 +100,8 @@ Untracked files are not touched: `git reset` only works on files Git tracks.
 
 ## Mission: Start Fresh
 
-Throw away both commits on file4 and your uncommitted change. Your `main` must end on the
-team's last commit, `Change file2`.
+Throw away all your work on `file4`, the commits and the change not committed. Your `main` must end on the team's last commit.
 
 **Expected result**
 
-`git log` starts at `Change file2`, and `git status` says the working tree is clean.
+`git log` starts at the team's last commit, and `git status` says the working tree is clean.

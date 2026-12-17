@@ -1,7 +1,7 @@
 ```message
 Camille: Cum merge cu file4?
-You: Prost. Două commit-uri și o schimbare căreia nici nu i-am făcut commit, și arată tot mai rău.
-Camille: Atunci aruncă tot și ia-o de la capăt de la ultimul commit al echipei. Ni se întâmplă tuturor.
+You: Prost. Câteva commit-uri și o schimbare la care nici n-am făcut commit, și arată tot mai rău.
+Camille: Atunci aruncă tot și începe din nou de la ultimul commit al echipei. Ni se întâmplă tuturor.
 ```
 
 `git reset --soft` mută `main` înapoi și păstrează schimbările. `git reset --hard` îl
@@ -100,11 +100,10 @@ le urmărește.
 
 ---
 
-## Misiune: O iei de la capăt
+## Misiune: O luăm de la capăt
 
-Aruncă ambele commit-uri cu file4 și schimbarea fără commit. `main` trebuie să
-ajungă pe ultimul commit al echipei, `Change file2`.
+Aruncă toată munca ta la `file4`, commit-urile și schimbarea fără commit. `main`-ul tău trebuie să se termine la ultimul commit al echipei.
 
 **Rezultat așteptat**
 
-`git log` începe cu `Change file2`, iar `git status` spune că folderul de lucru e curat.
+`git log` începe cu ultimul commit al echipei, iar `git status` spune că working tree-ul e curat.

@@ -4,13 +4,13 @@
       "kind": "command_output",
       "cmd": "git -C cyberstars rev-parse --short HEAD",
       "expected": "bc206ea",
-      "label": "main is back on Change file2"
+      "label": "main is on the team's last commit"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars diff-index --name-only HEAD",
-      "expected": "",
-      "label": "No change is left in the files"
+      "cmd": "git -C cyberstars status --porcelain | wc -l",
+      "expected": "0",
+      "label": "Nothing is left in the folder"
     }
   ],
   "requires": [
