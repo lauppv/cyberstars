@@ -4,19 +4,19 @@
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-tree --no-commit-id --name-status -r HEAD",
       "expected": "A\tfile4",
-      "label": "Cel mai nou commit adaugă file4 și nimic altceva"
+      "label": "Cel mai nou commit adaugă file4 înapoi"
     },
     {
       "kind": "command_output",
-      "cmd": "(git -C cyberstars rev-parse HEAD:file4; git -C cyberstars rev-parse 080b47d:file4) | sort -u | wc -l",
-      "expected": "1",
-      "label": "E la fel ca versiunea lui Oliver"
+      "cmd": "git -C cyberstars show HEAD:file4",
+      "expected": "four, by Oliver",
+      "label": "file4 e versiunea lui Oliver"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars diff-index --name-only HEAD | wc -l",
+      "cmd": "git -C cyberstars status --porcelain | wc -l",
       "expected": "0",
-      "label": "Nu a mai rămas nimic de pus în commit"
+      "label": "Totul e salvat într-un commit"
     }
   ]
 }

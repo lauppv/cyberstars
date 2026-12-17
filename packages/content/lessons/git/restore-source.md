@@ -1,5 +1,5 @@
 ```message
-Oliver: Diego changed file3 and now it's all mixed up. Camille committed after him, so we can't just drop the last commit. Can you bring file3 back as it was before Diego's change?
+Oliver: file3 is all mixed up since last week, someone changed it. Two people committed after that, so we can't just drop the last commit. Can you bring file3 back as it was before?
 ```
 
 `git restore` takes a file back to the last commit. But what if the file broke a few
@@ -57,10 +57,8 @@ The good version is in the commit **before** the one that broke the file.
 
 ## Mission: The Old file3
 
-Bring `file3` back to how it was before Diego's change, and commit it. Camille's change
-to `file2` must stay.
+Bring `file3` back to how it was before it got mixed up, and commit it. Every other file stays as it is now.
 
 **Expected result**
 
-Your new commit has `file3` as it was before Diego's commit, and `file2` still has
-Camille's footer.
+Your new commit has `file3` as it was before the mix-up, and the other files keep the team's newest changes.

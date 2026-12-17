@@ -4,19 +4,19 @@
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-tree --no-commit-id --name-status -r HEAD",
       "expected": "A\tfile4",
-      "label": "The newest commit adds file4 and nothing else"
+      "label": "The newest commit adds file4 back"
     },
     {
       "kind": "command_output",
-      "cmd": "(git -C cyberstars rev-parse HEAD:file4; git -C cyberstars rev-parse 080b47d:file4) | sort -u | wc -l",
-      "expected": "1",
-      "label": "It is the same as Oliver's version"
+      "cmd": "git -C cyberstars show HEAD:file4",
+      "expected": "four, by Oliver",
+      "label": "file4 is Oliver's version"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars diff-index --name-only HEAD | wc -l",
+      "cmd": "git -C cyberstars status --porcelain | wc -l",
       "expected": "0",
-      "label": "Nothing is left to commit"
+      "label": "Everything is committed"
     }
   ]
 }

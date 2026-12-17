@@ -1,5 +1,5 @@
 ```message
-Maya: Diego a șters file4 săptămâna trecută, dar încă avem nevoie de el! Poți să-l aduci înapoi, exact cum l-a scris Oliver, și să-i faci commit?
+Maya: Aveam un file4, l-a scris Oliver. Cineva l-a șters săptămâna trecută, și încă avem nevoie de el! Poți să-l aduci înapoi, exact cum era, și să faci commit?
 ```
 
 Un fișier șters într-un commit dispare din folderul tău și din commit-urile de după. Dar
@@ -40,10 +40,10 @@ commit: `git status --short` îl arată ca `?? note2`.
 
 ---
 
-## Misiune: file4 se întoarce
+## Misiune: file4, întoarce-te
 
-Adu `file4` înapoi exact cum era înainte să fie șters și fă-i commit.
+Adu `file4` înapoi exact cum era înainte să fie șters și fă commit.
 
 **Rezultat așteptat**
 
-Cel mai nou commit adaugă înapoi `file4`, la fel ca versiunea lui Oliver.
+Cel mai nou commit adaugă `file4` înapoi, la fel ca versiunea lui Oliver.
