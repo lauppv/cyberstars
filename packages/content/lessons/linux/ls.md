@@ -1,7 +1,12 @@
 On a machine you don't know, the first thing anyone types is a look around. **ls**
 (list) shows what a folder holds.
 
-With no argument, `ls` lists the folder you are in:
+With no argument, `ls` lists the folder you are in. Below is a practice folder, just
+for trying: start it, type `ls` and press Enter.
+
+```playground
+list
+```
 
 ```bash
 ls
@@ -11,9 +16,17 @@ ls
 notes.txt
 photos
 report.pdf
+videos
 ```
 
+Four names, one per line: what this folder holds. `ls` only looked: nothing changed, and
+you are still in the same place.
+
 Give it a folder and it lists that one instead, without taking you there:
+
+```playground
+list-folder
+```
 
 ```bash
 ls photos
@@ -24,8 +37,22 @@ beach.jpg
 mountains.jpg
 ```
 
-You can name several folders at once: `ls photos videos` lists each one under its own
-name.
+These are the two pictures inside `photos`. Type `pwd` after it: you are still in
+`practice`, not in `photos`.
+
+You can name several folders at once. Try `ls photos videos` in the same practice
+folder:
+
+```text
+photos:
+beach.jpg
+mountains.jpg
+
+videos:
+trip.mp4
+```
+
+Each folder gets its own heading, its name and a colon, with its files under it.
 
 `ls` sorts the names in order, capital letters before small ones. Here the terminal
 prints one name per line; on your own computer `ls` puts them side by side in columns,

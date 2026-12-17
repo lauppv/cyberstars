@@ -9,12 +9,27 @@ liniile în afară de acestea. Câteva opțiuni răspund la asta.
 | `-v`    | întoarce căutarea: liniile care **nu** se potrivesc                                   |
 | `-w`    | doar cuvinte întregi: `port` nu mai găsește `report`                                  |
 
+Folderul de exercițiu de mai jos are un log mic, `server.log`, cu 14 linii. Scrie întâi
+`cat server.log` dacă vrei să-l vezi tot, apoi numără liniile care conțin `error`:
+
+```playground
+count
+```
+
 ```bash
 grep -c error server.log
 ```
 
 ```text
-14
+4
+```
+
+Doar un număr: patru linii conțin `error` scris cu litere mici. Una dintre ele este
+`09:52 info terror.png uploaded`, pentru că `error` stă în interiorul cuvântului `terror`.
+Încearcă `grep -wc error server.log`: cu `-w` linia asta nu mai contează și primești `3`.
+
+```playground
+numbers
 ```
 
 ```bash
@@ -22,11 +37,29 @@ grep -n "disk full" server.log
 ```
 
 ```text
-212:10:02 error disk full
+11:09:44 error disk full
 ```
+
+`11:` din față este numărul liniei: `disk full` e pe linia 11 din log. Ce urmează,
+`09:44 error disk full`, este linia însăși.
 
 Opțiunile se combină ca oricare altele: `grep -ic error server.log` numără liniile care
 se potrivesc, oricum ar fi scrise literele.
+
+```playground
+combine
+```
+
+```bash
+grep -ic error server.log
+```
+
+```text
+6
+```
+
+Acum sunt șase, nu patru: `-i` ia și `Error`, și `ERROR`. Rulează
+`grep -in error server.log` ca să vezi cele șase linii, fiecare cu numărul ei în față.
 
 ---
 

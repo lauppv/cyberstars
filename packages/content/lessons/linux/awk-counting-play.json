@@ -1,0 +1,22 @@
+{
+  "total": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s 'Ana 300\nDan 250\nAna 400\nDan 300\n' > /home/student/practice/sales.txt",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  },
+  "groups": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s 'Ana 300\nDan 250\nAna 400\nDan 300\n' > /home/student/practice/sales.txt",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}

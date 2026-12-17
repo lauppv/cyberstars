@@ -2,9 +2,26 @@ Un folder cu multe fișiere e greu de trimis, de copiat sau de păstrat. **tar**
 fișiere și foldere într-un singur fișier, o **arhivă**, păstrându-le numele, folderele și
 permisiunile.
 
+Încearcă în folderul de exercițiu de mai jos:
+
+```playground
+pack
+```
+
 ```bash
 tar -cf photos.tar photos
 ```
+
+`tar` nu afișează nimic; `ls` arată `photos.tar` lângă `photos`. Apoi `tar -tf photos.tar`
+listează ce a intrat:
+
+```text
+photos/
+photos/mountains.jpg
+photos/beach.jpg
+```
+
+Folderul, apoi cele două fișiere ale lui.
 
 Literele de după `-` spun ce să facă:
 
@@ -20,9 +37,19 @@ Numele intră în arhivă cum le-ai scris. `tar -cf a.tar photos` păstrează `p
 parte și să păstrezi totuși numele scurte, `-C dir` îl face pe `tar` să lucreze întâi din
 interiorul lui `dir`:
 
+Terminalul ăsta de exercițiu stă în folderul tău acasă, cu pozele în
+`~/pictures/photos`:
+
+```playground
+from
+```
+
 ```bash
 tar -cf ~/backup/photos.tar -C ~/pictures photos
 ```
+
+`tar -tf backup/photos.tar` arată nume scurte, care încep de la `photos/`, nu de la
+`home/student/pictures/photos/`.
 
 `tar -tf photos.tar` listează arhiva, fără să despacheteze nimic.
 

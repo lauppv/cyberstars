@@ -5,7 +5,6 @@
     "courses": "Courses",
     "algorithms": "Algorithms",
     "projects": "Projects",
-    "forum": "Forum",
     "leaderboard": "Leaderboard",
     "messages": "Messages",
     "almanac": "Almanac",
@@ -251,7 +250,7 @@
     "completedAlgoToday": "You've solved today's challenge.",
     "marketing": {
       "title": "Learn to code <1>for free</1>",
-      "subtitle": "<1>Python</1>, <3>Java</3>, <5>C</5>, <7>Linux</7>, <9>Git</9> and <11>web development</11>, right in your browser.",
+      "subtitle": "<1>Python</1>, <3>Java</3>, <5>C</5>, <7>Linux</7>, <9>Git</9>, <11>web development</11> and <13>embedded programming</13>, right in your browser.",
       "startLearning": "Start learning",
       "noInstall": "Nothing to install",
       "signIn": "Sign in"
@@ -372,7 +371,7 @@
       "title": "What's inside",
       "courses": {
         "title": "Courses",
-        "text": "Python, Java, C, Linux, Git and web development, from your first print to processes and threads, then Trees and Graphs in Python, Java and C.",
+        "text": "Python, Java, C, Linux, Git, web development and embedded programming, from your first print to processes and threads, then Trees and Graphs in Python, Java and C.",
         "picture": "Each course with its number of lessons: Python, Java, C, Trees and Graphs, Linux, Git and Web Development."
       },
       "algorithms": {
@@ -399,6 +398,11 @@
         "title": "Git",
         "text": "Join the team that builds CyberStars and learn Git on its code, in a real terminal, with the commands a programmer types every day.",
         "picture": "A Git lesson: git merge leaderboard-colors in the terminal, then the commit graph with the merge commit on main and the branch it brought in."
+      },
+      "embedded": {
+        "title": "Embedded Programming",
+        "text": "Write C for an Arduino and drive a rover on Mars with it: its motors, its sensors and its lights, on the Arduino's own chip, running in your browser.",
+        "picture": "An embedded lesson: a sketch that asks the distance sensor in every round and lights the LED when something is nearer than one metre, and the rover on Mars, its sensor pinging the rock ahead."
       },
       "projects": {
         "title": "Projects",
@@ -723,8 +727,7 @@
       },
       "signup": {
         "title": "Create your account",
-        "subtitle": "An account saves your progress and opens the AI tutor.",
-        "subtitleForum": "An account saves your progress and opens the forum and the AI tutor."
+        "subtitle": "An account saves your progress and opens the AI tutor."
       }
     },
     "backToLogin": "← Back to sign in",
@@ -872,161 +875,16 @@
     "lessonSubject": "Lesson feedback: {{title}} ({{path}})",
     "questionSubject": "Laniakea question: {{planet}} ({{path}})"
   },
-  "forum": {
-    "time": {
-      "justNow": "just now",
-      "minAgo": "{{count}}m ago",
-      "hourAgo": "{{count}}h ago",
-      "dayAgo": "{{count}}d ago"
-    },
-    "share": {
-      "title": "Share to forum",
-      "threadTitle": "Title",
-      "threadTitlePlaceholder": "Describe your code or question",
-      "category": "Category",
-      "attachedCode": "Attached code",
-      "description": "Description (optional)",
-      "descriptionPlaceholder": "Add context, ask a question, or explain what you tried",
-      "cancel": "Cancel",
-      "post": "Post",
-      "posting": "Posting...",
-      "loadError": "Could not load categories.",
-      "postError": "Could not post to the forum. Try again."
-    },
-    "roles": {
-      "FOUNDER": "Founder",
-      "ADMIN": "Admin",
-      "MODERATOR": "Moderator",
-      "USER": "User"
-    },
-    "groups": {
-      "Community": "Community",
-      "Help & Support": "Help & Support",
-      "Show & Tell": "Show & Tell",
-      "Off-Topic": "Off-Topic"
-    },
-    "categories": {
-      "announcements": {
-        "name": "Announcements",
-        "desc": "Platform updates, new courses, and important news from the CyberStars team."
-      },
-      "introductions": {
-        "name": "Introductions",
-        "desc": "New to CyberStars? Say hi and meet other coders around your level."
-      },
-      "help-python": {
-        "name": "Python Help",
-        "desc": "Stuck on a lesson or a project? Ask questions, share errors, and get unstuck."
-      },
-      "help-java": {
-        "name": "Java Help",
-        "desc": "Classes, inheritance, streams, and that one NullPointerException that won't go away."
-      },
-      "help-c": {
-        "name": "C Programming Help",
-        "desc": "Pointers, segfaults, malloc: the dark arts. Bring your gdb output, leave with answers."
-      },
-      "showcase": {
-        "name": "Show Your Project",
-        "desc": "Built something cool? Share it here, even tiny scripts. Reactions encouraged."
-      },
-      "challenges": {
-        "name": "Challenges & Contests",
-        "desc": "Weekly puzzles, tournament threads, leaderboards. Compare solutions after the deadline."
-      },
-      "lounge": {
-        "name": "The Lounge",
-        "desc": "Talk about anything: games, school, that weird dream you had. Be kind."
-      }
-    },
-    "loadCategoriesError": "Failed to load forum categories.",
-    "loadingForum": "Loading forum...",
-    "newThread": "+ New Thread",
-    "newCategory": "+ New Category",
-    "editCategoryTitle": "Edit category",
-    "deleteCategoryTitle": "Delete category",
-    "confirmDeleteCategory": "Delete this category and ALL its threads? This cannot be undone.",
-    "categoryModal": {
-      "createTitle": "New category",
-      "editTitle": "Edit category",
-      "name": "Name",
-      "namePlaceholder": "e.g. Python Help",
-      "description": "Description",
-      "descriptionPlaceholder": "What is this category about?",
-      "icon": "Icon",
-      "iconPlaceholder": "💬",
-      "color": "Color",
-      "group": "Group",
-      "groupPlaceholder": "e.g. Help & Support",
-      "cancel": "Cancel",
-      "create": "Create",
-      "save": "Save",
-      "saving": "Saving...",
-      "error": "Could not save the category. Try again."
-    },
-    "stats": {
-      "threads": "Threads",
-      "posts": "Posts",
-      "categories": "Categories"
-    },
-    "by": "by",
-    "loadThreadsError": "Failed to load threads.",
-    "loadThreadError": "Failed to load thread.",
-    "loadingThreads": "Loading threads...",
-    "crumbForum": "Forum",
-    "crumbError": "Error",
-    "breadcrumbLabel": "Forum navigation",
-    "backTo": "Back to {{name}}",
-    "categoryNotFound": "Category not found.",
-    "restrictedThreads": "Only moderators and admins can start threads in this category.",
-    "threadTitlePlaceholder": "Thread title...",
-    "composerPlaceholder": "Write your post... Markdown supported.",
-    "cancel": "Cancel",
-    "posting": "Posting...",
-    "createThread": "Create Thread",
-    "noThreads": "No threads yet",
-    "solved": "✓ Solved",
-    "loadingThread": "Loading thread...",
-    "threadNotFound": "Thread not found.",
-    "startedBy": "started by",
-    "postReply": "Post a reply",
-    "replyPlaceholder": "Type your reply...",
-    "markdownSupported": "Markdown supported",
-    "postReplyBtn": "Post Reply",
-    "restrictedReply": "Only moderators and admins can reply in this category.",
-    "locked": "This thread is locked. No new replies.",
-    "deletedBy": "This post was deleted by",
-    "changeRole": "Change this member's role",
-    "editedBy": "edited by {{name}}",
-    "solutionBanner": "Marked as solution: this answer solved the question",
-    "save": "Save",
-    "addReaction": "Add reaction",
-    "markSolution": "✓ Mark as solution",
-    "unmarkSolution": "✕ Unmark solution",
-    "edit": "✎ Edit",
-    "confirmDeleteThread": "Delete this entire thread?",
-    "confirmDeletePost": "Delete this post?",
-    "pinnedBadge": "Pinned",
-    "lockedBadge": "Locked",
-    "deleteThread": "Delete thread",
-    "delete": "Delete",
-    "actionError": "Something went wrong. Please try again.",
-    "threadsLower_one": "thread",
-    "threadsLower_other": "threads",
-    "bannerThreads_one": "thread",
-    "bannerThreads_other": "threads",
-    "replies_one": "reply",
-    "replies_other": "replies",
-    "views_one": "view",
-    "views_other": "views",
-    "postsLower_one": "post",
-    "postsLower_other": "posts",
-    "viewsLower_one": "view",
-    "viewsLower_other": "views",
-    "postsCount_one": "{{count}} post",
-    "postsCount_other": "{{count}} posts",
-    "noThreadsHint": "Be the first to post.",
-    "news": "New for you"
+  "timeAgo": {
+    "justNow": "just now",
+    "minAgo": "{{count}}m ago",
+    "hourAgo": "{{count}}h ago",
+    "dayAgo": "{{count}}d ago"
+  },
+  "roles": {
+    "FOUNDER": "Founder",
+    "ADMIN": "Admin",
+    "USER": "User"
   },
   "almanac": {
     "categories": {
@@ -1075,6 +933,7 @@
     "tabResult": "Result",
     "tabSubmissions": "Submissions",
     "panelTabs": "Lesson panel",
+    "contents": "Contents",
     "codeLanguage": "Programming language",
     "lessonNofM": "Lesson {{n}} of {{total}}",
     "algoNofM": "Algorithm {{n}} of {{total}}",
@@ -1092,7 +951,6 @@
     "confirmResetOwnSite": "Reset the site to your version that passed the lesson before? Your current files will be lost.",
     "confirmResetCourseSite": "Reset the site to the course's version? Your current files will be lost.",
     "save": "Save",
-    "shareToForum": "Share to forum",
     "codeSaved": "Code saved!",
     "savedCodeLoadFailed": "Your saved code couldn't be loaded, so the editor shows the lesson's starting code.",
     "savedCodeRetry": "Try again",
@@ -1561,7 +1419,8 @@
   },
   "playground": {
     "title": "Playground",
-    "intro": "A small repository of its own, to try the commands of this lesson on. Nothing you do here counts for the mission, and the terminal on the right stays as it is.",
+    "intro": "A small folder of its own, to try the commands of this lesson on. Nothing you do here counts for the mission, and the terminal on the right stays as it is.",
+    "introRepo": "A small repository of its own, to try the commands of this lesson on. Nothing you do here counts for the mission, and the terminal on the right stays as it is.",
     "start": "Start the playground",
     "close": "Close the playground",
     "closed": "This playground closed after a while without use. Open the ⋯ menu and press Reset to start it again.",
@@ -1850,7 +1709,6 @@
     }
   },
   "publicProfile": {
-    "role": "Role",
     "notFound": "This explorer could not be found.",
     "error": "Could not load this profile.",
     "rank": "Rank #{{n}}",
@@ -1920,9 +1778,9 @@
   },
   "seo": {
     "landingTitle": "Learn to code for free, no card needed | CyberStars",
-    "landingDescription": "Totally free: no card, nothing to install. Learn Python, Java, C, Linux, Git and the web by doing: write code in your browser and test it right away.",
+    "landingDescription": "Totally free: no card, nothing to install. Learn Python, Java, C, Linux, Git, the web and embedded by doing: write code in your browser and test it.",
     "coursesTitle": "Free coding courses, no card needed | CyberStars",
-    "coursesDescription": "Totally free, no card: short lessons in Python, Java, C, Linux, Git and web development. Learn by doing: write code in your browser and test it.",
+    "coursesDescription": "Totally free, no card: short lessons in Python, Java, C, Linux, Git, web and embedded. Learn by doing: write code in your browser and test it.",
     "courseTitle": "Learn {{course}} for free, no card needed | CyberStars",
     "free": "Free, no card.",
     "lessonTitle": "{{lesson}} in {{course}}: free lesson, no card | CyberStars",
@@ -2557,7 +2415,6 @@
       "progress": "Save your progress and pick up where you left off",
       "runs": "Run code without limits",
       "people": "Message and connect with other people",
-      "forum": "Post and reply on the forum",
       "xp": "Earn XP and badges, and climb the leaderboard"
     },
     "later": "Maybe later",

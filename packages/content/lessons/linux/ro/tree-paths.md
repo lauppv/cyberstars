@@ -15,9 +15,29 @@ O **cale relativă** nu începe cu `/`. Pornește din folderul de lucru:
 | `../../music` | `music`, două niveluri mai sus                |
 
 Deci dacă stai în `/home/student/projects`, atunci `ls ../photos` listează
-`/home/student/photos`, iar tu rămâi unde ești.
+`/home/student/photos`, iar tu rămâi unde ești. Terminalul de exercițiu de mai jos stă
+în `/home/student/projects`:
+
+```playground
+relative
+```
+
+```bash
+ls ../photos
+```
+
+```text
+beach.jpg
+```
+
+Asta conține `photos`, de lângă `projects`. Scrie `pwd` după aceea: ești tot în
+`projects`.
 
 **tree** desenează un folder și tot ce e sub el:
+
+```playground
+tree
+```
 
 ```bash
 tree projects
@@ -25,17 +45,22 @@ tree projects
 
 ```text
 projects
-├── blog
-│   ├── drafts
-│   └── index.html
-└── shop
-    └── prices.txt
+|-- blog
+|   |-- drafts
+|   `-- index.html
+`-- shop
+    `-- prices.txt
 
-3 directories, 2 files
+4 directories, 2 files
 ```
 
+Fiecare pas spre dreapta e un nivel mai jos: `drafts` și `index.html` sunt în `blog`.
+Numărătoarea de la final ia și `projects`, deci patru foldere. Pe calculatorul tău,
+liniile pot fi desenate cu alte semne, dar forma e aceeași.
+
 `tree -L 1` se oprește după un nivel, `tree -L 2` după două: util la un folder mare.
-`tree -d` desenează doar folderele.
+`tree -d` desenează doar folderele. Încearcă `tree -L 1 projects` aici: rămân doar
+`blog` și `shop`.
 
 ---
 

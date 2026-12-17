@@ -1,0 +1,12 @@
+{
+  "read": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s 'Line 1: the shop was busy\nLine 2: the shop was busy\nLine 3: the shop was busy\nLine 4: the shop was busy\nLine 5: the shop was busy\nLine 6: the shop was busy\nLine 7: the shop ran out of bread\nLine 8: the shop was busy\nLine 9: the shop was busy\nLine 10: the shop was busy\nLine 11: the shop was busy\nLine 12: the shop was busy\nLine 13: the shop was busy\nLine 14: the shop ran out of bread\nLine 15: the shop was busy\nLine 16: the shop was busy\nLine 17: the shop was busy\nLine 18: the shop was busy\nLine 19: the shop was busy\nLine 20: the shop was busy\nLine 21: the shop ran out of bread\nLine 22: the shop was busy\nLine 23: the shop was busy\nLine 24: the shop was busy\nLine 25: the shop was busy\nLine 26: the shop was busy\nLine 27: the shop was busy\nLine 28: the shop ran out of bread\nLine 29: the shop was busy\nLine 30: the shop was busy\nLine 31: the shop was busy\nLine 32: the shop was busy\nLine 33: the shop was busy\nLine 34: the shop was busy\nLine 35: the shop ran out of bread\nLine 36: the shop was busy\nLine 37: the shop was busy\nLine 38: the shop was busy\nLine 39: the shop was busy\nLine 40: the shop was busy\nLine 41: the shop was busy\nLine 42: the shop ran out of bread\nLine 43: the shop was busy\nLine 44: the shop was busy\nLine 45: the shop was busy\nLine 46: the shop was busy\nLine 47: the shop was busy\nLine 48: the shop was busy\nLine 49: the shop ran out of bread\nLine 50: the shop was busy\nLine 51: the shop was busy\nLine 52: the shop was busy\nLine 53: the shop was busy\nLine 54: the shop was busy\nLine 55: the shop was busy\nLine 56: the shop ran out of bread\nLine 57: the shop was busy\nLine 58: the shop was busy\nLine 59: the shop was busy\nLine 60: the shop was busy\n' > /home/student/practice/report.txt",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}

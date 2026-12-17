@@ -15,7 +15,6 @@ import {
   LogIn,
   LogOut,
   Mail,
-  MessagesSquare,
   Orbit,
   ScrollText,
   Settings,
@@ -39,7 +38,7 @@ import { useAllProgress } from '../../context/ProgressContext';
 import { FIRST_STEPS_LESSONS, LANIAKEA_COURSE } from '@cyberstars/shared/laniakea';
 import { firstSteps } from '../laniakea/firstSteps';
 import { isAdmin } from '@cyberstars/shared/auth';
-import { canAccessFeature, isFeatureOff, PREVIEW_FEATURES } from '@cyberstars/shared/features';
+import { canAccessFeature, PREVIEW_FEATURES } from '@cyberstars/shared/features';
 import { NEW_TONE, isMarkedNew } from '../../constants/newMarks';
 
 // "wide" is a sidebar that was left open, unfolded only where there is room
@@ -351,10 +350,9 @@ export function Sidebar({
         <Link
           to="/"
           onClick={onNavigate}
-          className="flex items-center gap-2 no-underline text-[var(--text)]"
+          className="flex items-center no-underline text-[var(--text)]"
         >
-          <BrandMark />
-          <span className="font-semibold text-[14px] tracking-[-0.2px]">CyberStars</span>
+          <BrandMark size={20} />
         </Link>
         <a
           href={SOURCE_URL}
@@ -433,16 +431,6 @@ export function Sidebar({
 
         {user && (
           <Section>
-            {/* Switched off, the forum leaves no row behind, not even a locked one */}
-            {!isFeatureOff('forum') && (
-              <NavItem
-                to="/forum"
-                icon={MessagesSquare}
-                label={t('nav.forum')}
-                badge={sections.forum.length}
-                onNavigate={onNavigate}
-              />
-            )}
             {messagesEnabled ? (
               <NavItem
                 to="/messages"

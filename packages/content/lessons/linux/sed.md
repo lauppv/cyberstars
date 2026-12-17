@@ -3,12 +3,25 @@ editor) changes text as it passes through, line by line.
 
 Its most used command is `s` (substitute): `s/old/new/`.
 
+Try it in the practice folder below:
+
+```playground
+swap
+```
+
 ```bash
 sed 's/cat/dog/' pets.txt
 ```
 
-That replaces the first `cat` on each line with `dog` and prints the result. The file
-itself stays as it was.
+```text
+my dog and your cat
+the dog sleeps
+no pets here
+```
+
+That replaces the first `cat` on each line with `dog` and prints the result: the first
+line still has `your cat`. The file itself stays as it was; `cat pets.txt` shows it.
+Add `g` from the table below, `sed 's/cat/dog/g' pets.txt`, and both cats change.
 
 | Written       | Does                                                 |
 | ------------- | ---------------------------------------------------- |
@@ -22,8 +35,18 @@ The `old` part is a pattern, like `grep -E`'s with fewer signs. One more sign is
 here: `[^,]` is any one character that is **not** a comma, so `[^,]*` is a run of
 characters up to the next comma.
 
+```playground
+column
+```
+
 ```bash
 sed 's/[^,]*,/X,/' people.csv
+```
+
+```text
+X,name,city
+X,Ana Pop,Cluj
+X,Dan Ilie,Iasi
 ```
 
 replaces each line's first column with `X`.

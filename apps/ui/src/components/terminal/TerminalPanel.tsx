@@ -113,10 +113,35 @@ export function TerminalPanel({
     };
   }, [menuOpen]);
 
+  // Whether the student is reading the end of the output: a terminal that was
+  // there stays there when the window, or the column it sits in, changes size
+  const atEndRef = useRef(true);
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+      atEndRef.current = true;
     }
+  }, [lines]);
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const onScroll = () => {
+      atEndRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 4;
+    };
+    const keepEnd = () => {
+      if (atEndRef.current) el.scrollTop = el.scrollHeight;
+    };
+    // Its own size, and its lines' height as they wrap again on a new width.
+    // The browser doesn't move the scroll for the lines (no scroll anchoring),
+    // so a scroll is the student's, or the end coming closer
+    const observer = new ResizeObserver(keepEnd);
+    observer.observe(el);
+    for (const child of el.children) observer.observe(child);
+    el.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      el.removeEventListener('scroll', onScroll);
+    };
   }, [lines]);
 
   useEffect(() => {
@@ -271,7 +296,7 @@ export function TerminalPanel({
         <div
           ref={scrollRef}
           // Beside the files the terminal keeps room for its prompt
-          className={`${fit ? 'flex-auto' : 'flex-1'} ${filePanel?.files ? 'min-h-[6rem]' : 'min-h-0'} overflow-y-auto p-4 font-mono text-[13px] leading-[1.6] bg-[rgba(13,17,23,0.3)]`}
+          className={`${fit ? 'flex-auto' : 'flex-1'} ${filePanel?.files ? 'min-h-[6rem]' : 'min-h-0'} overflow-y-auto [overflow-anchor:none] p-4 font-mono text-[13px] leading-[1.6] bg-[rgba(13,17,23,0.3)]`}
           // A click that ends a mouse selection keeps it, so Ctrl+C can copy it
           onClick={() => {
             if (window.getSelection()?.toString()) return;
@@ -289,7 +314,9 @@ export function TerminalPanel({
 
           {/* As in a real shell, the next prompt comes after the command's output */}
           {isReady && !isExecuting && (
-            <form onSubmit={handleSubmitCmd} className="flex items-center">
+            // In a narrow column the input wraps under a long prompt instead of
+            // shrinking to nothing
+            <form onSubmit={handleSubmitCmd} className="flex flex-wrap items-center">
               <span className="text-[#7EE787] shrink-0">{prompt}&nbsp;</span>
               <input
                 ref={inputRef}
@@ -297,7 +324,7 @@ export function TerminalPanel({
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
                 data-plain
-                className="flex-1 min-w-0 bg-transparent border-none outline-none text-[var(--text)] font-mono text-[13px] caret-[var(--accent)]"
+                className="flex-1 min-w-[12ch] bg-transparent border-none outline-none text-[var(--text)] font-mono text-[13px] caret-[var(--accent)]"
                 spellCheck={false}
                 autoComplete="off"
               />

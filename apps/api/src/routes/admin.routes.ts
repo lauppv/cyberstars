@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { authenticateToken, requireAdmin } from '../middleware/auth.js';
 import { validateBody } from '@cyberstars-framework/server-kit/validate';
-import { announcementSchema, pollSchema, updateUserRoleSchema } from '../schemas/admin.schema.js';
+import { announcementSchema, pollSchema } from '../schemas/admin.schema.js';
 import { updateSchema } from '../schemas/updates.schema.js';
 import * as adminController from '../controllers/admin.controller.js';
 import { getGuestVisits, getVisits } from '../controllers/visits.controller.js';
@@ -43,12 +43,5 @@ router.put(
   changeUpdate,
 );
 router.delete('/updates/:id', authenticateToken, requireAdmin, deleteUpdate);
-router.put(
-  '/users/:userId/role',
-  authenticateToken,
-  requireAdmin,
-  validateBody(updateUserRoleSchema),
-  adminController.updateUserRole,
-);
 
 export default router;

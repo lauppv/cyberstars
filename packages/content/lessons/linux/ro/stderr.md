@@ -2,6 +2,12 @@ O comandă are două căi prin care afișează: **ieșirea standard** (standard 
 răspunsul ei, și **eroarea standard** (standard error), pentru plângeri. Ambele ajung pe
 ecran, așa că arată la fel, dar `>` o prinde doar pe prima:
 
+Încearcă în folderul de exercițiu de mai jos:
+
+```playground
+errors
+```
+
 ```bash
 ls notes.txt ghost.txt > list.txt
 ```
@@ -10,7 +16,8 @@ ls notes.txt ghost.txt > list.txt
 ls: cannot access 'ghost.txt': No such file or directory
 ```
 
-`notes.txt` a ajuns în fișier; plângerea tot a venit pe ecran.
+`notes.txt` a ajuns în fișier; plângerea tot a venit pe ecran. `cat list.txt` afișează
+doar `notes.txt`.
 
 Fiecare cale are un număr: `1` e ieșirea, `2` erorile. `2>` trimite erorile undeva:
 
@@ -21,7 +28,9 @@ Fiecare cale are un număr: `1` e ieșirea, `2` erorile. `2>` trimite erorile un
 | `2> /dev/null`   | erorile aruncate                                   |
 | `> all.txt 2>&1` | ieșirea într-un fișier, iar erorile în același loc |
 
-`/dev/null` e un fișier special care înghite tot ce i se scrie.
+`/dev/null` e un fișier special care înghite tot ce i se scrie. Încearcă tabelul în
+folderul de exercițiu: `ls notes.txt ghost.txt 2> /dev/null` afișează doar `notes.txt`,
+iar după `ls notes.txt ghost.txt > all.txt 2>&1`, `cat all.txt` arată ambele linii.
 
 Aruncă erorile doar când știi ce spun. Salvate, sunt adesea un indiciu.
 

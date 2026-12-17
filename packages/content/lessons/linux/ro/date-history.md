@@ -1,6 +1,12 @@
 Orice notiță despre un incident începe cu momentul în care s-a întâmplat. **date** afișează
 data și ora:
 
+Încearcă în terminalul de exercițiu de mai jos:
+
+```playground
+date
+```
+
 ```bash
 date
 ```
@@ -8,6 +14,9 @@ date
 ```text
 Mon Nov 30 09:14:02 UTC 2026
 ```
+
+Răspunsul tău e data și ora la care îl rulezi, în UTC, fusul orar pe care îl folosesc
+serverele.
 
 După un `+` îți alegi singur forma, cu coduri care încep cu `%`:
 
@@ -18,9 +27,16 @@ După un `+` îți alegi singur forma, cu coduri care încep cu `%`:
 | `%F`           | toată data ca `2026-11-30`         |
 | `%A`           | numele zilei                       |
 
+```playground
+layout
+```
+
 ```bash
 date +%F
 ```
+
+Afișează data de azi în acea formă. Încearcă și `date +%A` și `date +%H:%M`, apoi
+`history`: fiecare comandă pe care ai scris-o aici, numerotată.
 
 `2026-11-30` se sortează corect ca text, de aceea e forma de folosit în numele de fișiere.
 

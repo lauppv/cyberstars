@@ -349,7 +349,7 @@ describe('askTutor', () => {
       expect(system).toContain('now and then end with a short question');
       expect(system).toContain('An exclamation mark is fine only when');
       expect(system).toContain('like the Almanac');
-      // The forum is switched off (OFF_FEATURES), so it isn't named
+      // The forum is gone, so it isn't named
       expect(system).not.toMatch(/forum/i);
       expect(system).toContain('look it up with list_pages before you answer');
       expect(system).toContain('in at most two short paragraphs');

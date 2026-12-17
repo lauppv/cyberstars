@@ -302,7 +302,7 @@ describe('TutorPanel', () => {
       within(screen.getByText(/Ask about a lesson/).parentElement!)
         .getAllByRole('button')
         .map((b) => b.textContent);
-    renderTutor('/forum');
+    renderTutor('/leaderboard');
     await openPanel();
     await screen.findByText(/Ask about a lesson/);
     expect(starters()).toEqual([
@@ -328,7 +328,7 @@ describe('TutorPanel', () => {
       within(screen.getByText(/Ask about a lesson/).parentElement!)
         .getAllByRole('button')
         .map((b) => b.textContent);
-    renderTutor('/forum');
+    renderTutor('/leaderboard');
     await openPanel();
     await screen.findByText(/Ask about a lesson/);
     expect(starters()).toEqual([
@@ -371,7 +371,7 @@ describe('TutorPanel', () => {
       },
     };
     answer();
-    renderTutor('/forum');
+    renderTutor('/leaderboard');
     await openPanel();
     fireEvent.click(await screen.findByRole('button', { name: 'Help me finish For loops' }));
     expect(h.streamChat.mock.calls[0][0]).toMatchObject({ message: 'Help me finish For loops' });

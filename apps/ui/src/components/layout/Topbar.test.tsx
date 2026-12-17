@@ -1,7 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import { OFF_FEATURES } from '@cyberstars/shared/features';
 
 const mockNavigate = vi.fn();
 let mockLocation = { pathname: '/' };
@@ -65,24 +64,6 @@ describe('Topbar', () => {
     mockLocation = { pathname: '/projects/python' };
     renderTopbar();
     expect(screen.getByText('Projects')).toBeInTheDocument();
-  });
-
-  it('leaves the forum unnamed while it is switched off', () => {
-    expect(OFF_FEATURES.forum).toBe(true);
-    mockLocation = { pathname: '/forum/t/12' };
-    const { container } = renderTopbar();
-    expect(container.querySelector('header span')).toBeNull();
-  });
-
-  it('names the forum while it is on', () => {
-    OFF_FEATURES.forum = false;
-    try {
-      mockLocation = { pathname: '/forum/t/12' };
-      renderTopbar();
-      expect(screen.getByText('Forum')).toBeInTheDocument();
-    } finally {
-      OFF_FEATURES.forum = true;
-    }
   });
 
   it('shows no title on a route it does not know', () => {

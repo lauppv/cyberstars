@@ -1,0 +1,23 @@
+{
+  "names": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  },
+  "files": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice/photos && printf %s 'jpg\n' > /home/student/practice/photos/beach.jpg",
+      "mkdir -p /home/student/practice/photos && printf %s 'jpg\n' > /home/student/practice/photos/mountains.jpg",
+      "mkdir -p /home/student/practice/photos && printf %s 'x\n' > /home/student/practice/photos/notes.txt",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}

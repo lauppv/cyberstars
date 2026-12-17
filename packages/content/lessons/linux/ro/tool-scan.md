@@ -11,7 +11,30 @@ Bucățile:
 - `awk '$1 >= 3 {print $1, $2}'` le păstrează doar pe cele numărate de cel puțin trei ori
   și le afișează fără spațiile de la început ale lui `uniq`.
 
-Rulează fiecare bucată pe un log adevărat înainte s-o adaugi pe următoarea.
+Rulează fiecare bucată pe un log adevărat înainte s-o adaugi pe următoarea. Folderul de
+exercițiu de mai jos are un `login.log` mic pentru asta; iată primele două bucăți
+împreună:
+
+```playground
+pieces
+```
+
+```bash
+grep 'Failed login' login.log | awk '{print $NF}'
+```
+
+```text
+10.0.0.7
+10.0.0.7
+10.0.0.12
+10.0.0.7
+10.0.0.12
+10.0.0.12
+10.0.0.30
+```
+
+Șapte încercări eșuate, adresa fiecăreia. Adaugă următoarele bucăți una câte una și
+urmărește cum se schimbă lista.
 
 ---
 

@@ -1,11 +1,25 @@
 A long command you type every day deserves a short name. **alias** gives it one:
 
+Try it in the practice folder below:
+
+```playground
+alias
+```
+
 ```bash
 alias ll='ls -l'
 ```
 
 Now `ll` runs `ls -l`, and anything you type after it is added: `ll photos` runs
-`ls -l photos`.
+`ls -l photos`:
+
+```text
+total 4
+-rw-r--r-- 1 student student 4 Mar  2  2026 beach.jpg
+```
+
+Try the table on it: `type ll` says ``ll is aliased to `ls -l'``, and after `unalias ll`,
+`ll`is`command not found` again.
 
 | Command      | Does                                                       |
 | ------------ | ---------------------------------------------------------- |

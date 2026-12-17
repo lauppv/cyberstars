@@ -10,7 +10,24 @@ awk -v who="$2" '$1 == who {print $2}' scores.txt
 
 `-v who="$2"` makes an `awk` variable `who` from the script's second argument, and
 `$1 == who` keeps only the lines whose first column is exactly that, not lines where it
-merely appears.
+merely appears. Outside a script there is no `$2`, so in the practice folder below give
+the name yourself:
+
+```playground
+pick
+```
+
+```bash
+awk -v who="Ana" '$1 == who {print $2}' scores.txt
+```
+
+```text
+9
+30
+```
+
+Ana's two scores. `grep Ana scores.txt` also finds `Anamaria 12`, which `$1 == who` left
+out.
 
 ---
 

@@ -1,0 +1,14 @@
+{
+  "pass": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s 'note 0\nnote 1\nnote 2\nnote 3\nnote 4\nnote 5\nnote 6\nnote 7\nnote 8\nnote 9\nnote 10\nnote 11\n' > /home/student/practice/notes.txt",
+      "mkdir -p /home/student/practice/old && printf %s 'todo 0\ntodo 1\ntodo 2\ntodo 3\ntodo 4\ntodo 5\ntodo 6\ntodo 7\ntodo 8\ntodo 9\ntodo 10\ntodo 11\ntodo 12\ntodo 13\ntodo 14\ntodo 15\ntodo 16\ntodo 17\ntodo 18\ntodo 19\ntodo 20\ntodo 21\ntodo 22\ntodo 23\ntodo 24\ntodo 25\ntodo 26\ntodo 27\ntodo 28\ntodo 29\ntodo 30\ntodo 31\ntodo 32\ntodo 33\ntodo 34\ntodo 35\ntodo 36\ntodo 37\ntodo 38\ntodo 39\n' > /home/student/practice/old/todo.txt",
+      "mkdir -p /home/student/practice/photos && printf %s 'jpg\n' > /home/student/practice/photos/beach.jpg",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}

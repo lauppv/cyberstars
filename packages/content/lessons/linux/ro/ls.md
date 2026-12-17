@@ -1,7 +1,12 @@
 Pe o mașină pe care nu o cunoști, primul lucru pe care îl scrie oricine este o privire
 în jur. **ls** (list) arată ce conține un folder.
 
-Fără argument, `ls` listează folderul în care te afli:
+Fără argument, `ls` listează folderul în care te afli. Mai jos ai un folder de
+exercițiu, doar pentru încercări: pornește-l, scrie `ls` și apasă Enter.
+
+```playground
+list
+```
 
 ```bash
 ls
@@ -11,9 +16,17 @@ ls
 notes.txt
 photos
 report.pdf
+videos
 ```
 
+Patru nume, câte unul pe linie: ce conține folderul. `ls` doar s-a uitat: nu s-a schimbat
+nimic și ești tot în același loc.
+
 Dă-i un folder și îl listează pe acela, fără să te ducă acolo:
+
+```playground
+list-folder
+```
 
 ```bash
 ls photos
@@ -24,8 +37,22 @@ beach.jpg
 mountains.jpg
 ```
 
-Poți numi mai multe foldere deodată: `ls photos videos` le listează pe fiecare sub
-numele lui.
+Acestea sunt cele două poze din `photos`. Scrie `pwd` după aceea: ești tot în `practice`,
+nu în `photos`.
+
+Poți numi mai multe foldere deodată. Încearcă `ls photos videos` în același folder de
+exercițiu:
+
+```text
+photos:
+beach.jpg
+mountains.jpg
+
+videos:
+trip.mp4
+```
+
+Fiecare folder primește titlul lui, numele urmat de două puncte, cu fișierele dedesubt.
 
 `ls` pune numele în ordine, literele mari înaintea celor mici. Aici terminalul afișează
 câte un nume pe linie; pe calculatorul tău, `ls` le pune unul lângă altul, pe coloane,

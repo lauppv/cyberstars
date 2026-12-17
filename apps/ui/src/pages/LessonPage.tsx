@@ -11,7 +11,7 @@ import {
   type CSSProperties,
 } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Eye, LayoutPanelLeft, RotateCcw, Save, Share2 } from 'lucide-react';
+import { Eye, LayoutPanelLeft, RotateCcw, Save } from 'lucide-react';
 import { Link, useParams, useNavigate } from 'react-router';
 import { useLesson } from '../hooks/useLesson';
 import { useCodeSave } from '../hooks/useCodeSave';
@@ -27,6 +27,8 @@ import { useTutor, type TutorLessonStage } from '../context/TutorContext';
 import { xpForLesson } from '@cyberstars/shared/constants';
 import { Topbar } from '../components/layout/Topbar';
 import { DevModeBell, DevModeNav } from '../components/layout/DevModeNav';
+import { ContentsButton } from '../components/sets/ContentsButton';
+import { LessonContents } from '../components/sets/LessonContents';
 import { useFloatingSidebar, useSidebar } from '../components/layout/AppShell';
 import { LessonHeading } from '../components/ui/LessonHeading';
 import type { Difficulty } from '../constants/difficulty';
@@ -43,8 +45,6 @@ import { SubmissionsPanel } from '../components/judge/SubmissionsPanel';
 import { SolutionModal } from '../components/code/SolutionModal';
 import { RunTestsButton } from '../components/judge/RunTestsButton';
 import { SolutionConfirmModal } from '../components/code/SolutionConfirmModal';
-import { ShareToForumModal } from '../components/forum/ShareToForumModal';
-import { isFeatureOff } from '@cyberstars/shared/features';
 import { SendFeedback } from '../components/support/SendFeedback';
 import { LessonTour } from '../components/tour/LessonTour';
 import { SkipTourButton } from '../components/tour/SkipTourButton';
@@ -155,7 +155,7 @@ export function LessonPage() {
     isLoading,
     language: shownLanguage,
   } = useLesson(category, lesson, multiLanguage ? pickedLanguage : undefined);
-  // What the editor, a run and the forum go by: the course key on a course
+  // What the editor and a run go by: the course key on a course
   // with one language, the language on screen on a multi-language one.
   const editorLanguage = shownLanguage ?? category;
   const { notifyRunComplete } = useGuestSignupPrompt();
@@ -229,9 +229,14 @@ export function LessonPage() {
   const [confirmSolution, setConfirmSolution] = useState(false);
   // Counts the verdicts come back, so a web lesson's workspace shows its lesson side
   const [verdictShown, setVerdictShown] = useState(0);
-  const [showShareModal, setShowShareModal] = useState(false);
   const [optimisticCompleted, setOptimisticCompleted] = useState<boolean | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  // The set's drawer over the lesson, open for the lesson it was opened on, so
+  // a row that goes to another lesson leaves it closed there, and forgotten
+  // once the lesson changes, so coming back doesn't open it again
+  const [contentsFor, setContentsFor] = useState<string | null>(null);
+  const contentsOpen = contentsFor === `${category}/${lesson}`;
+  if (contentsFor !== null && !contentsOpen) setContentsFor(null);
   const [testResults, setTestResults] = useState<RunTestsResponse | null>(null);
   // Failed Run Tests in a row on this lesson; at three the tutor offers help,
   // until the student closes it or the lesson changes.
@@ -825,8 +830,21 @@ export function LessonPage() {
   // Dev mode's sidebar button, first on the left, before the lesson's tabs
   const sidebarButton =
     devMode && sidebar && !inTour ? <DevModeNav onOpen={() => setMenuOpen(false)} /> : null;
-  // A web lesson puts it in its own bar
-  const lessonBarButton = isWeb ? null : sidebarButton;
+  // and the set's contents right after the tabs, on every lesson but the
+  // tour's, which holds a new account on it
+  const contentsButton =
+    course && !inTour ? (
+      <ContentsButton
+        open={contentsOpen}
+        onOpen={() => {
+          setMenuOpen(false);
+          setContentsFor(`${category}/${lesson}`);
+        }}
+      />
+    ) : null;
+  // A web lesson puts them in its own bar
+  const lessonLead = isWeb ? null : sidebarButton;
+  const lessonAfter = isWeb ? null : contentsButton;
   // and the bell last on the right of the code's bar, as the topbar has it
   const devBell = sidebarButton ? <DevModeBell /> : null;
   // The tour lets go only once the account is read again, so a failed read
@@ -844,14 +862,15 @@ export function LessonPage() {
   // The lesson's text and the latest test run, on the left of every lesson
   const lessonColumn = (
     <>
-      {(leftTabs.length > 1 || lessonBarButton) && (
+      {(leftTabs.length > 1 || lessonLead || lessonAfter) && (
         <PanelTabs
           aria-label={t('lesson.panelTabs')}
           className="hidden @2xl:flex shrink-0 px-3"
           tabs={leftTabs}
           active={view}
           onSelect={setLeftView}
-          lead={lessonBarButton}
+          lead={lessonLead}
+          after={lessonAfter}
         />
       )}
       <div
@@ -1017,7 +1036,7 @@ export function LessonPage() {
             code: starterCode,
           },
         ];
-  // What the lesson's code can do (save, solution, forum, reset, the tutor)
+  // What the lesson's code can do (save, solution, reset, the tutor)
   // and how its saving went
   const actions = (
     <div className="flex items-center gap-2">
@@ -1114,19 +1133,6 @@ export function LessonPage() {
               >
                 <Save size={16} strokeWidth={1.75} className="text-[var(--text3)]" />
                 {t('lesson.save')}
-              </button>
-            )}
-            {isLoggedIn && !isFeatureOff('forum') && userCode.trim().length > 0 && (
-              <button
-                role="menuitem"
-                onClick={() => {
-                  setMenuOpen(false);
-                  setShowShareModal(true);
-                }}
-                className="w-full flex items-center gap-2.5 text-left px-4 py-2.5 text-[13px] text-[var(--text)] hover:bg-[var(--surface)] transition cursor-pointer bg-transparent border-none"
-              >
-                <Share2 size={16} strokeWidth={1.75} className="text-[var(--text3)]" />
-                {t('lesson.shareToForum')}
               </button>
             )}
             {resetTargets.map((target) => (
@@ -1229,6 +1235,7 @@ export function LessonPage() {
           className={`@2xl:hidden bg-[var(--glass)] ${sidebarButton ? 'pl-2' : ''}`}
           fill
           lead={sidebarButton}
+          after={contentsButton}
           trail={inlineSkip ? skipTourButton : null}
           tabs={[
             ...leftTabs,
@@ -1269,7 +1276,8 @@ export function LessonPage() {
                 onConsole={setWebConsole}
                 lesson={lessonColumn}
                 actions={actions}
-                sidebarButton={sidebarButton}
+                barButtons={sidebarButton}
+                contentsButton={contentsButton}
                 banner={
                   <>
                     {startAlert}
@@ -1546,15 +1554,15 @@ export function LessonPage() {
           onCardOpen={setTourCardOpen}
         />
       )}
-      <TourNotice key={tourNotice} visible={tourNotice > 0} onClose={hideTourNotice} />
-      {showShareModal && (
-        <ShareToForumModal
-          code={userCode}
-          language={editorLanguage}
-          lessonTitle={title}
-          onClose={() => setShowShareModal(false)}
+      {contentsOpen && course && (
+        <LessonContents
+          course={course}
+          progress={progress ?? undefined}
+          current={lesson}
+          onClose={() => setContentsFor(null)}
         />
       )}
+      <TourNotice key={tourNotice} visible={tourNotice > 0} onClose={hideTourNotice} />
     </div>
   );
 }

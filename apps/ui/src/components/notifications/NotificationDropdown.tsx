@@ -8,12 +8,12 @@ import type { NotificationDTO } from '@cyberstars/shared/notifications';
 function timeAgo(iso: string): string {
   const diff = Date.now() - new Date(iso).getTime();
   const mins = Math.floor(diff / 60000);
-  if (mins < 1) return i18next.t('forum.time.justNow');
-  if (mins < 60) return i18next.t('forum.time.minAgo', { count: mins });
+  if (mins < 1) return i18next.t('timeAgo.justNow');
+  if (mins < 60) return i18next.t('timeAgo.minAgo', { count: mins });
   const hrs = Math.floor(mins / 60);
-  if (hrs < 24) return i18next.t('forum.time.hourAgo', { count: hrs });
+  if (hrs < 24) return i18next.t('timeAgo.hourAgo', { count: hrs });
   const days = Math.floor(hrs / 24);
-  if (days < 30) return i18next.t('forum.time.dayAgo', { count: days });
+  if (days < 30) return i18next.t('timeAgo.dayAgo', { count: days });
   return new Date(iso).toLocaleDateString(i18next.language);
 }
 

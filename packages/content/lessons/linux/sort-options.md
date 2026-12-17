@@ -12,6 +12,12 @@ while you often care about one column.
 
 They combine: `sort -t ',' -k 2 -n` sorts a CSV by its second column, as numbers.
 
+Try it in the practice folder below:
+
+```playground
+numbers
+```
+
 ```bash
 sort -k 2 -n scores.txt
 ```
@@ -21,6 +27,9 @@ Ana 9
 Dan 41
 Ion 100
 ```
+
+Now leave out `-n`, `sort -k 2 scores.txt`: `Ion 100` comes first, because as text
+`1` comes before `4` and `9`.
 
 With `-r`, the biggest number comes first.
 

@@ -1,18 +1,38 @@
 Everything a command prints goes to the screen, and the screen forgets. `>` sends it
 into a file instead:
 
+Try it in the practice folder below:
+
+```playground
+save
+```
+
 ```bash
 ls photos > list.txt
 ```
 
 Nothing shows on the screen; `list.txt` now holds what `ls` would have printed. Look
-with `cat list.txt`.
+with `cat list.txt`:
+
+```text
+beach.jpg
+mountains.jpg
+```
+
+Type `ls` too: `list.txt` is new, next to `photos`.
 
 This works with any command that prints: `grep`, `head`, `find`, `echo`.
+
+```playground
+echo
+```
 
 ```bash
 echo "checked on Monday" > note.txt
 ```
+
+`cat note.txt` prints `checked on Monday`. Now run
+`echo "checked on Tuesday" > note.txt` and `cat note.txt` again: only Tuesday is left.
 
 Two things to know:
 

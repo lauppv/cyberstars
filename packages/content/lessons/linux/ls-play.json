@@ -1,0 +1,30 @@
+{
+  "list": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s 'Buy milk.\nCall Ana.\n' > /home/student/practice/notes.txt",
+      "mkdir -p /home/student/practice && printf %s '%PDF-1.4 (practice)\n' > /home/student/practice/report.pdf",
+      "mkdir -p /home/student/practice/photos && printf %s 'jpg\n' > /home/student/practice/photos/beach.jpg",
+      "mkdir -p /home/student/practice/photos && printf %s 'jpg\n' > /home/student/practice/photos/mountains.jpg",
+      "mkdir -p /home/student/practice/videos && printf %s 'mp4\n' > /home/student/practice/videos/trip.mp4",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  },
+  "list-folder": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s 'Buy milk.\nCall Ana.\n' > /home/student/practice/notes.txt",
+      "mkdir -p /home/student/practice && printf %s '%PDF-1.4 (practice)\n' > /home/student/practice/report.pdf",
+      "mkdir -p /home/student/practice/photos && printf %s 'jpg\n' > /home/student/practice/photos/beach.jpg",
+      "mkdir -p /home/student/practice/photos && printf %s 'jpg\n' > /home/student/practice/photos/mountains.jpg",
+      "mkdir -p /home/student/practice/videos && printf %s 'mp4\n' > /home/student/practice/videos/trip.mp4",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}

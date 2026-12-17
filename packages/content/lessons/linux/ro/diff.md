@@ -1,6 +1,12 @@
 Două versiuni ale unui fișier, de sute de linii fiecare, și undeva câteva diferă. **diff**
 găsește acele linii pentru tine:
 
+Încearcă în folderul de exercițiu de mai jos:
+
+```playground
+compare
+```
+
 ```bash
 diff old.txt new.txt
 ```
@@ -26,6 +32,10 @@ Când `diff` nu afișează nimic, fișierele sunt la fel.
 | `-u`    | așezarea „unificată”, cu `-` și `+` și câteva linii în jurul fiecărei schimbări, cea folosită la code review |
 | `-q`    | spune doar dacă fișierele diferă                                                                             |
 | `-r`    | compară două foldere, fișier cu fișier                                                                       |
+
+Încearcă `diff -q old.txt new.txt` pe aceleași două fișiere: `Files old.txt and new.txt differ`.
+Apoi `diff -u old.txt new.txt`: liniile schimbate primesc `-` și `+`, cu liniile din jurul
+lor.
 
 ---
 

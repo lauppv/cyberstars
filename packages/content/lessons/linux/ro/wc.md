@@ -4,13 +4,22 @@ când o linie conține un singur lucru, numărul de linii răspunde la întrebar
 
 Fără opțiuni afișează trei numere, apoi numele fișierului: linii, cuvinte, bytes.
 
+Încearcă în folderul de exercițiu de mai jos:
+
+```playground
+count
+```
+
 ```bash
 wc guests.txt
 ```
 
 ```text
-  4  9 52 guests.txt
+ 4  9 48 guests.txt
 ```
+
+Patru linii, nouă cuvinte, 48 de bytes. Scrie `cat guests.txt` ca să verifici: patru
+nume, câte unul pe linie.
 
 O opțiune păstrează un singur număr:
 
@@ -21,6 +30,10 @@ O opțiune păstrează un singur număr:
 | `-c`    | bytes                                                    |
 | `-m`    | caractere (o literă ca `ș` e un caracter, dar doi bytes) |
 
+```playground
+lines
+```
+
 ```bash
 wc -l guests.txt
 ```
@@ -29,7 +42,14 @@ wc -l guests.txt
 4 guests.txt
 ```
 
-Dă-i mai multe fișiere și numără fiecare fișier, apoi adaugă o linie `total`.
+Dă-i mai multe fișiere și numără fiecare fișier, apoi adaugă o linie `total`. Încearcă
+`wc -l guests.txt helpers.txt` aici:
+
+```text
+ 4 guests.txt
+ 2 helpers.txt
+ 6 total
+```
 
 ---
 

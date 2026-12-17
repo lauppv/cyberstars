@@ -2,6 +2,12 @@
 **uniq** răspunde la ea, cu o capcană: vede doar repetările care stau **una lângă alta**.
 Așa că aproape mereu vine după `sort`:
 
+Încearcă în folderul de exercițiu de mai jos:
+
+```playground
+once
+```
+
 ```bash
 sort visits.txt | uniq
 ```
@@ -11,6 +17,9 @@ Ana
 Dan
 Ion
 ```
+
+Încearcă `uniq visits.txt` fără `sort`: nu pleacă nimic, pentru că niciun nume din
+fișier nu stă chiar sub el însuși.
 
 Fiecare nume o dată. Opțiunile:
 
@@ -23,6 +32,10 @@ Fiecare nume o dată. Opțiunile:
 Pipeline-ul pe care orice utilizator de Linux îl știe pe de rost numără, apoi pune cel
 mai mare număr deasupra:
 
+```playground
+count
+```
+
 ```bash
 sort visits.txt | uniq -c | sort -rn
 ```
@@ -32,6 +45,9 @@ sort visits.txt | uniq -c | sort -rn
       3 Ion
       1 Dan
 ```
+
+`uniq -c` a numărat fiecare nume, iar `sort -rn` a pus cel mai mare număr deasupra.
+Ana a venit de cinci ori.
 
 ---
 

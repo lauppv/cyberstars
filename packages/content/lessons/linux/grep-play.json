@@ -1,0 +1,22 @@
+{
+  "search": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s '09:58 info backup started\n10:02 error disk full\n10:15 info report sent to Ana\n10:30 Error in the payments page\n11:05 info backup done\n11:40 error mail server down\n' > /home/student/practice/server.log",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  },
+  "phrase": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s '09:58 info backup started\n10:02 error disk full\n10:15 info report sent to Ana\n10:30 Error in the payments page\n11:05 info backup done\n11:40 error mail server down\n' > /home/student/practice/server.log",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}

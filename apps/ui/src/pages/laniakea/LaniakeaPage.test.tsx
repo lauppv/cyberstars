@@ -33,7 +33,7 @@ vi.mock('../../services/laniakeaService', () => ({
 vi.mock('./scene/loadThree', () => ({ loadThree: h.loadThree }));
 vi.mock('../../context/NotificationContext', () => ({
   useNotifications: () => ({
-    sections: { forum: [], support: [], connections: 0, laniakea: 0 },
+    sections: { support: [], connections: 0, laniakea: 0 },
     clearSection: vi.fn(),
   }),
 }));

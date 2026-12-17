@@ -1,6 +1,12 @@
 O listă fără nicio ordine se citește greu și se compară și mai greu. **sort** afișează
 liniile unui fișier în ordine, implicit alfabetic:
 
+Încearcă în folderul de exercițiu de mai jos:
+
+```playground
+order
+```
+
 ```bash
 sort fruits.txt
 ```
@@ -11,11 +17,21 @@ banana
 cherry
 ```
 
+`cat fruits.txt` arată fișierul așa cum e scris: banana, cherry, apple. Încearcă și
+`sort -r fruits.txt`, din tabelul de mai jos.
+
 Fișierul în sine nu se schimbă: `sort` doar afișează. Salvezi ordinea cu `>` sau cu `-o`:
+
+```playground
+save
+```
 
 ```bash
 sort fruits.txt > fruits-sorted.txt
 ```
+
+`cat fruits-sorted.txt` arată lista sortată, iar `cat fruits.txt` ordinea veche,
+neatinsă.
 
 Opțiuni pentru ordine:
 

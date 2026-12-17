@@ -8,6 +8,30 @@ before running it, marked with `+`. You see exactly where it went wrong.
 **Quote every variable.** `cp $f $2` breaks on `my notes.txt`; `cp "$f" "$2"` doesn't.
 Most script bugs are a missing pair of quotes.
 
+See both habits in the practice folder below. `show.sh` puts its first argument in
+`name`, then runs `cat $name`, without quotes:
+
+```playground
+watch
+```
+
+```bash
+bash -x show.sh "my notes.txt"
+```
+
+```text
++ name='my notes.txt'
++ echo 'Showing my notes.txt'
+Showing my notes.txt
++ cat my notes.txt
+cat: my: No such file or directory
+cat: notes.txt: No such file or directory
+```
+
+The `+` lines show each line as bash ran it: `name` holds the whole name, but the `cat`
+line got two words, `my` and `notes.txt`. Open `show.sh` in the file panel, write
+`cat "$name"`, save, and run it again: the note is printed.
+
 **Check before you act.** An `if [ ! -d "$1" ]` at the top, with a clear message and
 `exit 1`, beats a dozen errors further down.
 

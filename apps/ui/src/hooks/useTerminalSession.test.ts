@@ -161,6 +161,34 @@ describe('useTerminalSession', () => {
     expect(mockCreate).toHaveBeenCalled();
   });
 
+  it('keeps a start that answers late out of the terminal: its error, or its session', async () => {
+    let failFirst: (e: Error) => void = () => {};
+    mockCreate.mockImplementationOnce(() => new Promise((_, reject) => (failFirst = reject)));
+    const { result } = renderHook(() => useTerminalSession('linux', 'ls-basics'));
+    // A newer start (React's second mount in development, a quick Reset)
+    mockCreate.mockResolvedValueOnce({ sessionId: 's2', cwd: '/home/student', intro: 'Welcome' });
+    await act(async () => {
+      await result.current.reset();
+    });
+    await act(async () => failFirst(new Error('Session not found')));
+    expect(result.current.sessionId).toBe('s2');
+    expect(result.current.lines).toEqual([{ type: 'system', text: 'Welcome' }]);
+
+    let answerFirst: (info: { sessionId: string; cwd: string }) => void = () => {};
+    mockCreate.mockImplementationOnce(() => new Promise((resolve) => (answerFirst = resolve)));
+    mockCreate.mockResolvedValueOnce({ sessionId: 's4', cwd: '/home/student' });
+    await act(async () => {
+      void result.current.reset();
+    });
+    await act(async () => {
+      await result.current.reset();
+    });
+    await act(async () => answerFirst({ sessionId: 's3', cwd: '/tmp' }));
+    expect(result.current.sessionId).toBe('s4');
+    expect(result.current.cwd).toBe('/home/student');
+    expect(mockDestroy).toHaveBeenCalledWith('s3');
+  });
+
   it('destroys the session on unmount', async () => {
     const { result, unmount } = renderHook(() => useTerminalSession('linux', 'ls-basics'));
     await waitFor(() => expect(result.current.isReady).toBe(true));

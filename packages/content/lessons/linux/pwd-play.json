@@ -1,0 +1,13 @@
+{
+  "where": {
+    "cwd": "/home/student/projects/blog",
+    "files": [],
+    "dirs": ["projects/blog"],
+    "commands": [
+      "mkdir -p /home/student",
+      "mkdir -p /home/student/projects/blog",
+      "mkdir -p /home/student/photos",
+      "find /home/student/photos /home/student/projects -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}

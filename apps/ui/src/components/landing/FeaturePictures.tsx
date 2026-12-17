@@ -459,3 +459,87 @@ export function WebPicture() {
     </Box>
   );
 }
+
+// An embedded lesson's C coloured as the editor's oneDark colours it:
+// keywords purple, numbers orange, a function's name blue, the rest plain
+const C_TOKEN = /\b(long|void|int|if|else|return)\b|\b(\d+)\b|([A-Za-z_]\w*)(?=\()|(\s+|.)/g;
+
+function CLine({ text }: { text: string }) {
+  return (
+    <>
+      {[...text.matchAll(C_TOKEN)].map((m, i) => {
+        const tone = m[1] ? '#c678dd' : m[2] ? '#d19a66' : m[3] ? '#61afef' : null;
+        return tone ? (
+          <span key={i} style={{ color: tone }}>
+            {m[0]}
+          </span>
+        ) : (
+          m[0]
+        );
+      })}
+    </>
+  );
+}
+
+// The lesson text's own example (embedded/stop-before-the-rock), no mission's
+// solution: the distance sensor asked in every round of the loop
+const SKETCH = `long distance() {
+  digitalWrite(TRIG, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG, LOW);
+  return pulseIn(ECHO, HIGH) / 58;
+}
+
+void loop() {
+  if (distance() < 100) {
+    digitalWrite(LED, HIGH);
+  } else {
+    digitalWrite(LED, LOW);
+  }
+  delay(50);
+}`;
+
+// An embedded lesson as the student has it: the sketch on the left and on the
+// right the rover on Mars, its distance sensor pinging the rock ahead. The
+// rover is a still of the course's own 3D scene (#754), taken from a run of
+// that lesson, so the landing page loads no three.js; its width and height
+// are written, so the page doesn't move while it loads. Side by side where
+// the picture has room, one under the other on a phone, like Web Development's.
+export function EmbeddedPicture() {
+  const { t } = useTranslation();
+  return (
+    <Box label={t('landing.features.embedded.picture')} height="min-h-[220px]">
+      <div className="@container">
+        <div className="flex flex-col @2xl:flex-row gap-3">
+          <div className={`${panel} @2xl:flex-1`}>
+            <div className={`${panelHead} px-2.5`}>sketch.ino</div>
+            <pre className="m-0 py-2.5 flex-1 overflow-hidden font-mono text-[10.5px] min-[400px]:text-[11px] leading-[1.7] text-[#abb2bf] bg-[rgba(13,17,23,0.3)]">
+              {SKETCH.split('\n').map((line, i) => (
+                <div key={i} className="flex">
+                  <span className="w-7 pr-2 text-right text-[var(--text3)] select-none flex-shrink-0">
+                    {i + 1}
+                  </span>
+                  <span className="whitespace-pre">
+                    <CLine text={line} />
+                  </span>
+                </div>
+              ))}
+            </pre>
+          </div>
+          <div className={`${panel} @2xl:flex-[1.4] @2xl:self-center`}>
+            <div className={`${panelHead} px-2.5`}>{t('embeddedRun.tabRover')}</div>
+            <img
+              src="/landing/embedded-rover.webp"
+              alt=""
+              width={960}
+              height={540}
+              loading="lazy"
+              decoding="async"
+              className="block w-full h-auto"
+            />
+          </div>
+        </div>
+      </div>
+    </Box>
+  );
+}

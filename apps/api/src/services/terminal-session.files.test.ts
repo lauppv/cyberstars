@@ -149,6 +149,7 @@ describe('a session with the file panel', () => {
         expect.arrayContaining(['bash', '-s']),
         expect.anything(),
         expect.anything(),
+        { keepIndent: true },
       ),
     );
     await expect(readSessionFile(sessionId, 'user:1', 'a.txt')).rejects.toMatchObject({
@@ -304,6 +305,7 @@ describe('what the tutor gets of a lesson’s session (#734)', () => {
         expect.arrayContaining(['bash', '-s']),
         expect.anything(),
         expect.anything(),
+        { keepIndent: true },
       ),
     );
     expect(await tutorTerminalView(sessionId, 'user:1', GIT, 'a.txt')).toEqual({ repo: REPO });

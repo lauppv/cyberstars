@@ -1,0 +1,28 @@
+{
+  "relative": {
+    "cwd": "/home/student/projects",
+    "files": [],
+    "dirs": ["projects"],
+    "commands": [
+      "mkdir -p /home/student",
+      "mkdir -p /home/student/projects/blog/drafts",
+      "mkdir -p /home/student/projects/blog && printf %s '<h1>My blog</h1>\n' > /home/student/projects/blog/index.html",
+      "mkdir -p /home/student/projects/shop && printf %s 'apples 3\n' > /home/student/projects/shop/prices.txt",
+      "mkdir -p /home/student/photos && printf %s 'jpg\n' > /home/student/photos/beach.jpg",
+      "find /home/student/photos /home/student/projects -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  },
+  "tree": {
+    "cwd": "/home/student",
+    "files": [],
+    "dirs": [],
+    "commands": [
+      "mkdir -p /home/student",
+      "mkdir -p /home/student/projects/blog/drafts",
+      "mkdir -p /home/student/projects/blog && printf %s '<h1>My blog</h1>\n' > /home/student/projects/blog/index.html",
+      "mkdir -p /home/student/projects/shop && printf %s 'apples 3\n' > /home/student/projects/shop/prices.txt",
+      "mkdir -p /home/student/photos && printf %s 'jpg\n' > /home/student/photos/beach.jpg",
+      "find /home/student/photos /home/student/projects -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}

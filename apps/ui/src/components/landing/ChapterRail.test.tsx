@@ -48,7 +48,7 @@ describe('currentChapter', () => {
   });
 
   it("names a part of What's inside only once its picture is on screen", () => {
-    scrollTo(6700);
+    scrollTo(7700);
     expect(currentChapter(ids, 1000)).toBe('feature-linux');
     document.getElementById('feature-linux')!.setAttribute('data-waiting', '');
     expect(currentChapter(ids, 1000)).toBe('feature-algorithms');
@@ -80,7 +80,7 @@ describe('ChapterRail', () => {
   });
 
   it("looks again when the picture of What's inside changes, without a scroll", () => {
-    scrollTo(6700);
+    scrollTo(7700);
     document.getElementById('feature-linux')!.setAttribute('data-waiting', '');
     const { container } = render(<ChapterRail />);
     expect(container.querySelector('[aria-current]')).toHaveTextContent('Algorithm challenges');

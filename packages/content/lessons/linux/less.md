@@ -22,7 +22,18 @@ Inside `less` these keys move you around:
 
 The terminal here has no screen to page on, so `less` prints the whole file at once,
 as `cat` does, and you scroll up to read it. On your own computer it pages, and that is
-the reason it exists.
+the reason it exists. Try it on a report of 60 lines:
+
+```playground
+read
+```
+
+```bash
+less report.txt
+```
+
+All 60 lines come at once. Scroll up to the start: the first line is
+`Line 1: the shop was busy`.
 
 ---
 

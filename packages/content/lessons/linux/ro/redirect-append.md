@@ -1,6 +1,12 @@
 `>` ia fișierul de la capăt de fiecare dată. Ca să adaugi la sfârșitul unui fișier și să
 păstrezi ce conține deja, folosește `>>`:
 
+Încearcă cele trei linii una câte una în folderul de exercițiu de mai jos:
+
+```playground
+append
+```
+
 ```bash
 echo "Monday: checked" >> diary.txt
 echo "Tuesday: checked" >> diary.txt
@@ -11,6 +17,9 @@ cat diary.txt
 Monday: checked
 Tuesday: checked
 ```
+
+Ambele linii sunt acolo, în ordinea în care le-ai scris. Rulează din nou linia de marți
+și `cat diary.txt`: o a treia linie, încă o dată `Tuesday: checked`.
 
 Fiecare `>>` scrie după ultima linie. Dacă fișierul nu există, `>>` îl creează, ca `>`.
 

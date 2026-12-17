@@ -1,0 +1,13 @@
+{
+  "number": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s 'wifi: hunter2\n' > /home/student/practice/secrets.txt",
+      "chmod 644 /home/student/practice/secrets.txt",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}

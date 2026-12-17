@@ -1,0 +1,19 @@
+{
+  "dates": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice/logs && printf %s 'a\n' > /home/student/practice/logs/a.log",
+      "mkdir -p /home/student/practice/logs && printf %s 'b\n' > /home/student/practice/logs/b.log",
+      "mkdir -p /home/student/practice/logs && printf %s 'c\n' > /home/student/practice/logs/c.log",
+      "mkdir -p /home/student/practice/logs && printf %s 'd\n' > /home/student/practice/logs/d.log",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +",
+      "touch -h -d '2026-02-28 23:00' /home/student/practice/logs/a.log",
+      "touch -h -d '2026-03-01 09:00' /home/student/practice/logs/b.log",
+      "touch -h -d '2026-03-01 18:30' /home/student/practice/logs/c.log",
+      "touch -h -d '2026-03-02 00:30' /home/student/practice/logs/d.log"
+    ]
+  }
+}

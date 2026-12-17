@@ -3,12 +3,26 @@ editor) schimbă textul pe măsură ce trece prin el, linie cu linie.
 
 Cea mai folosită comandă a lui e `s` (substitute): `s/vechi/nou/`.
 
+Încearcă în folderul de exercițiu de mai jos:
+
+```playground
+swap
+```
+
 ```bash
 sed 's/cat/dog/' pets.txt
 ```
 
-Asta înlocuiește primul `cat` de pe fiecare linie cu `dog` și afișează rezultatul.
-Fișierul în sine rămâne cum era.
+```text
+my dog and your cat
+the dog sleeps
+no pets here
+```
+
+Asta înlocuiește primul `cat` de pe fiecare linie cu `dog` și afișează rezultatul: prima
+linie are încă `your cat`. Fișierul în sine rămâne cum era; `cat pets.txt` îl arată.
+Adaugă `g` din tabelul de mai jos, `sed 's/cat/dog/g' pets.txt`, și se schimbă ambele
+`cat`.
 
 | Scris           | Face                                                     |
 | --------------- | -------------------------------------------------------- |
@@ -22,8 +36,18 @@ Partea `vechi` e un model, ca al lui `grep -E`, cu mai puține semne. Încă un 
 aici: `[^,]` înseamnă orice caracter care **nu** e virgulă, așa că `[^,]*` e un șir de
 caractere până la următoarea virgulă.
 
+```playground
+column
+```
+
 ```bash
 sed 's/[^,]*,/X,/' people.csv
+```
+
+```text
+X,name,city
+X,Ana Pop,Cluj
+X,Dan Ilie,Iasi
 ```
 
 înlocuiește prima coloană a fiecărei linii cu `X`.

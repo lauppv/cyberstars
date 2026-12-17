@@ -17,6 +17,12 @@ At any moment the terminal stands in one folder, the **working folder**. Command
 for files there unless you say otherwise. **pwd** (print working directory) prints its
 full path:
 
+Try it in the practice terminal below:
+
+```playground
+where
+```
+
 ```bash
 pwd
 ```
@@ -24,6 +30,10 @@ pwd
 ```text
 /home/student/projects/blog
 ```
+
+This practice terminal stands in `blog`, inside `projects`, inside your home folder. Now
+type `cd` and press Enter, then `pwd` again: it prints `/home/student`, your home folder.
+You will learn `cd` in a few lessons.
 
 `pwd` takes no arguments and changes nothing, so you can type it whenever you are not
 sure where you are.

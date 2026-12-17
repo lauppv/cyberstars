@@ -1,0 +1,19 @@
+{
+  "patterns": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s 'x\n' > /home/student/practice/beach.jpg",
+      "mkdir -p /home/student/practice && printf %s 'x\n' > /home/student/practice/mountains.jpg",
+      "mkdir -p /home/student/practice && printf %s 'x\n' > /home/student/practice/sunset.jpg",
+      "mkdir -p /home/student/practice && printf %s 'x\n' > /home/student/practice/.secret.jpg",
+      "mkdir -p /home/student/practice && printf %s 'x\n' > /home/student/practice/notes.txt",
+      "mkdir -p /home/student/practice && printf %s 'x\n' > /home/student/practice/report-1.txt",
+      "mkdir -p /home/student/practice && printf %s 'x\n' > /home/student/practice/report-2.txt",
+      "mkdir -p /home/student/practice && printf %s 'x\n' > /home/student/practice/report-3.txt",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}

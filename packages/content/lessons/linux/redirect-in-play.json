@@ -1,0 +1,22 @@
+{
+  "input": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s 'Note 1\nNote 2\nNote 3\nNote 4\nNote 5\nNote 6\nNote 7\nNote 8\nNote 9\nNote 10\nNote 11\nNote 12\nNote 13\nNote 14\nNote 15\nNote 16\nNote 17\nNote 18\nNote 19\nNote 20\nNote 21\nNote 22\nNote 23\nNote 24\nNote 25\nNote 26\nNote 27\nNote 28\nNote 29\nNote 30\nNote 31\nNote 32\nNote 33\nNote 34\nNote 35\nNote 36\nNote 37\nNote 38\nNote 39\nNote 40\nNote 41\nNote 42\n' > /home/student/practice/notes.txt",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  },
+  "both": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s 'Note 1\nNote 2\nNote 3\nNote 4\nNote 5\nNote 6\nNote 7\nNote 8\nNote 9\nNote 10\nNote 11\nNote 12\nNote 13\nNote 14\nNote 15\nNote 16\nNote 17\nNote 18\nNote 19\nNote 20\nNote 21\nNote 22\nNote 23\nNote 24\nNote 25\nNote 26\nNote 27\nNote 28\nNote 29\nNote 30\nNote 31\nNote 32\nNote 33\nNote 34\nNote 35\nNote 36\nNote 37\nNote 38\nNote 39\nNote 40\nNote 41\nNote 42\n' > /home/student/practice/notes.txt",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}

@@ -780,6 +780,7 @@ export async function execCommand(
           ['exec', '-i', session.containerId, 'timeout', String(EXEC_TIMEOUT), 'bash', '-s'],
           (EXEC_TIMEOUT + 2) * 1000,
           script + '\n',
+          { keepIndent: true },
         );
         printed = output;
       } catch (e: unknown) {

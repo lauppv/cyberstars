@@ -1,0 +1,16 @@
+{
+  "search": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice/projects/shop && printf %s 'let total = 0;\n// TODO: check the total\n' > /home/student/practice/projects/shop/cart.js",
+      "mkdir -p /home/student/practice/projects/shop && printf %s 'apples 3\n' > /home/student/practice/projects/shop/prices.txt",
+      "mkdir -p /home/student/practice/projects/blog && printf %s '#!/bin/bash\n# TODO: add the images\necho built\n' > /home/student/practice/projects/blog/build.sh",
+      "mkdir -p /home/student/practice/projects/blog && printf %s '<h1>My blog</h1>\n' > /home/student/practice/projects/blog/index.html",
+      "mkdir -p /home/student/practice/projects/blog && printf %s 'todo: write a post\n' > /home/student/practice/projects/blog/notes.txt",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}

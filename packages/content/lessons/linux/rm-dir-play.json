@@ -1,0 +1,26 @@
+{
+  "rmdir": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice/empty",
+      "mkdir -p /home/student/practice/old-drafts && printf %s 'plan\n' > /home/student/practice/old-drafts/plan.txt",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  },
+  "recursive": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice/old-project && printf %s '# Old\n' > /home/student/practice/old-project/README.md",
+      "mkdir -p /home/student/practice/old-project/src && printf %s 'echo hi\n' > /home/student/practice/old-project/src/main.sh",
+      "mkdir -p /home/student/practice/old-project/src/lib && printf %s 'echo util\n' > /home/student/practice/old-project/src/lib/util.sh",
+      "mkdir -p /home/student/practice && printf %s 'keep me\n' > /home/student/practice/notes.txt",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}

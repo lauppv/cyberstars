@@ -1,0 +1,22 @@
+{
+  "pipeline": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s '2026-11-03 14:05 error disk full\n2026-11-01 09:12 info backup done\n2026-11-02 18:40 error mail server down\n2026-11-01 07:30 error login timeout\n2026-11-03 08:00 info backup done\n2026-11-02 11:15 error page not found\n' > /home/student/practice/server.log",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  },
+  "save": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s '2026-11-03 14:05 error disk full\n2026-11-01 09:12 info backup done\n2026-11-02 18:40 error mail server down\n2026-11-01 07:30 error login timeout\n2026-11-03 08:00 info backup done\n2026-11-02 11:15 error page not found\n' > /home/student/practice/server.log",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}

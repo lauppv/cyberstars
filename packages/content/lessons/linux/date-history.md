@@ -1,6 +1,12 @@
 Every note about an incident starts with when it happened. **date** prints the date and
 time:
 
+Try it in the practice terminal below:
+
+```playground
+date
+```
+
 ```bash
 date
 ```
@@ -8,6 +14,8 @@ date
 ```text
 Mon Nov 30 09:14:02 UTC 2026
 ```
+
+Your answer is the date and time you run it, in UTC, the time zone servers use.
 
 After a `+`, you choose the layout yourself, with codes that start with `%`:
 
@@ -18,9 +26,16 @@ After a `+`, you choose the layout yourself, with codes that start with `%`:
 | `%F`           | the whole date as `2026-11-30`     |
 | `%A`           | the day's name                     |
 
+```playground
+layout
+```
+
 ```bash
 date +%F
 ```
+
+It prints today's date in that layout. Try `date +%A` and `date +%H:%M` too, then
+`history`: every command you typed here, numbered.
 
 `2026-11-30` sorts correctly as text, which is why it is the layout to use in file
 names.

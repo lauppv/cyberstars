@@ -17,7 +17,7 @@ const { PEOPLE } = await import('./user.repository.js');
 beforeEach(() => vi.clearAllMocks());
 
 describe('userStats', () => {
-  it('counts all accounts but moderators in total, per role and verified, students only in the new ones', async () => {
+  it('counts every account in total, per role and verified, students only in the new ones', async () => {
     vi.useFakeTimers({ now: new Date('2026-11-15T12:00:00Z') });
     mockPrisma.user.count
       .mockResolvedValueOnce(17) // total
@@ -40,7 +40,7 @@ describe('userStats', () => {
       newLast30Days: 6,
     });
     expect(mockPrisma.user.count.mock.calls).toEqual([
-      [{ where: { role: { in: ['FOUNDER', 'ADMIN', 'USER'] } } }],
+      [],
       [{ where: PEOPLE }],
       [{ where: { ...PEOPLE, createdAt: { gte: new Date('2026-11-08T12:00:00Z') } } }],
       [{ where: { ...PEOPLE, createdAt: { gte: new Date('2026-10-16T12:00:00Z') } } }],
@@ -58,18 +58,11 @@ describe('userStats', () => {
           },
         },
       ],
-      [
-        {
-          where: {
-            role: { in: ['FOUNDER', 'ADMIN', 'USER'] },
-            emailConfirmedAt: { not: null },
-          },
-        },
-      ],
+      [{ where: { emailConfirmedAt: { not: null } } }],
     ]);
   });
 
-  it('leaves out moderators, admins, the founder and the test accounts', () => {
+  it('leaves out the admins, the founder and the test accounts', () => {
     expect(PEOPLE).toEqual({
       role: 'USER',
       NOT: {
