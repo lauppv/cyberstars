@@ -3,7 +3,7 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars log -4 --format=%s",
-      "expected": "Remove the old draft\nRename the basics lesson\nFix a typo in the print lesson\nAdd the loops lesson",
+      "expected": "Remove file5\nRename file4 to file7\nFix the line in file2\nAdd file6",
       "label": "The four newest commits have the messages Sofia asked for, in her order"
     },
     {
@@ -15,26 +15,26 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD~3",
-      "expected": "lessons/loops.md",
-      "label": "The first one holds only the new lesson"
+      "expected": "file6",
+      "label": "The first one holds only file6"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD~2",
-      "expected": "lessons/print.md",
-      "label": "The second one holds only the typo fix"
+      "expected": "file2",
+      "label": "The second one holds only the change in file2"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-tree --no-commit-id --name-status --find-renames -r HEAD~1",
-      "expected": "R100\tlessons/basics.md\tlessons/variables.md",
-      "label": "The third one only renames basics.md to variables.md"
+      "expected": "R100\tfile4\tfile7",
+      "label": "The third one only renames file4 to file7"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-tree --no-commit-id --name-status -r HEAD",
-      "expected": "D\tlessons/draft.md",
-      "label": "The fourth one only deletes draft.md"
+      "expected": "D\tfile5",
+      "label": "The fourth one only deletes file5"
     },
     {
       "kind": "command_output",

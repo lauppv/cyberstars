@@ -1,2 +1,2 @@
-mkdir -p lessons/python
-git mv lessons/print.md lessons/python/print.md
+mkdir -p folder1
+git mv file3 folder1/file3

@@ -3,8 +3,8 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-tree --find-renames --no-commit-id --name-status -r HEAD",
-      "expected": "R100\tlessons/print.md\tlessons/python/print.md",
-      "label": "Cel mai nou commit redenumește lessons/print.md în lessons/python/print.md"
+      "expected": "R100\tfile3\tfolder1/file3",
+      "label": "Cel mai nou commit redenumește file3 în folder1/file3"
     },
     {
       "kind": "command_output",
@@ -14,7 +14,7 @@
     },
     {
       "kind": "path_absent",
-      "path": "cyberstars/lessons/print.md",
+      "path": "cyberstars/file3",
       "label": "Fișierul vechi nu mai există"
     }
   ]

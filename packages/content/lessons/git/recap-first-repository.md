@@ -1,7 +1,7 @@
 ```message
-Sofia: I wrote a new lesson, lessons/loops.md, and I fixed a typo in lessons/print.md. Can you commit them for me? Two commits please, they are two different things.
-Sofia: First the new lesson, "Add the loops lesson". Then the typo, "Fix a typo in the print lesson".
-Sofia: While you're in there: lessons/basics.md is really about variables, so it should be lessons/variables.md. And lessons/draft.md can go, it's an old draft. One commit each, please.
+Sofia: I made a new file, file6, and I fixed the line in file2. Can you commit them for me? Two commits please, they are two different things.
+Sofia: First the new file, "Add file6". Then the fix, "Fix the line in file2".
+Sofia: While you're in there: file4 should be called file7. And file5 can go, it's an old draft. One commit each, please.
 ```
 
 That's the end of the first part. Well done! Here is everything you've learned, in one
@@ -21,7 +21,7 @@ table:
 | `git rm <file>`        | deletes a file and stages the deletion            |
 
 In the table, a word in `<...>` is a place for you to fill in: `<file>` means the name
-of a file, like `git add index.html`.
+of a file, like `git add file1`.
 
 Every day you'll use these commands in the same rhythm: **look** (`git status`,
 `git diff`), **choose** (`git add`), **look again** (`git diff --staged`), and
@@ -31,9 +31,9 @@ Before you start Sofia's work, guess what the first commit will hold:
 
 ```guess
 {
-  "command": "git commit -m \"Add the loops lesson\"",
+  "command": "git commit -m \"Add file6\"",
   "answer": 2,
-  "why": "Only the staged file goes in, so this first commit holds loops.md alone. The typo fix is still in the folder, waiting for the second commit.",
+  "why": "Only the staged file goes in, so this first commit holds file6 alone. The fix in file2 is still in the folder, waiting for the second commit.",
   "choices": [
     {
       "commits": [
@@ -42,33 +42,33 @@ Before you start Sofia's work, guess what the first commit will hold:
           "parents": [
             "c4"
           ],
-          "subject": "Fix a typo in the print lesson"
+          "subject": "Fix the line in file2"
         },
         {
           "id": "c4",
           "parents": [
             "c3"
           ],
-          "subject": "Add the loops lesson"
+          "subject": "Add file6"
         },
         {
           "id": "c3",
           "parents": [
             "c2"
           ],
-          "subject": "Add a footer"
+          "subject": "Add file5"
         },
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Make the title bigger"
+          "subject": "Add file4"
         },
         {
           "id": "c1",
           "parents": [],
-          "subject": "Explain print"
+          "subject": "Change file2"
         }
       ],
       "branches": {
@@ -83,19 +83,19 @@ Before you start Sofia's work, guess what the first commit will hold:
           "parents": [
             "c2"
           ],
-          "subject": "Add a footer"
+          "subject": "Add file5"
         },
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Make the title bigger"
+          "subject": "Add file4"
         },
         {
           "id": "c1",
           "parents": [],
-          "subject": "Explain print"
+          "subject": "Change file2"
         }
       ],
       "branches": {
@@ -110,26 +110,26 @@ Before you start Sofia's work, guess what the first commit will hold:
           "parents": [
             "c3"
           ],
-          "subject": "Add the loops lesson"
+          "subject": "Add file6"
         },
         {
           "id": "c3",
           "parents": [
             "c2"
           ],
-          "subject": "Add a footer"
+          "subject": "Add file5"
         },
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Make the title bigger"
+          "subject": "Add file4"
         },
         {
           "id": "c1",
           "parents": [],
-          "subject": "Explain print"
+          "subject": "Change file2"
         }
       ],
       "branches": {
@@ -147,11 +147,10 @@ Before you start Sofia's work, guess what the first commit will hold:
 
 Commit Sofia's work as four commits, in this order:
 
-1. the new `lessons/loops.md`, with the message `Add the loops lesson`;
-2. the fix in `lessons/print.md`, with the message `Fix a typo in the print lesson`;
-3. `lessons/basics.md` renamed to `lessons/variables.md`, with the message
-   `Rename the basics lesson`;
-4. `lessons/draft.md` deleted, with the message `Remove the old draft`.
+1. the new `file6`, with the message `Add file6`;
+2. the change in `file2`, with the message `Fix the line in file2`;
+3. `file4` renamed to `file7`, with the message `Rename file4 to file7`;
+4. `file5` deleted, with the message `Remove file5`.
 
 **Expected result**
 

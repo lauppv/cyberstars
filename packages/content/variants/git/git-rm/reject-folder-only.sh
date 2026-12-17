@@ -1,1 +1,1 @@
-rm leaderboard.txt
+rm file3

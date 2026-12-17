@@ -1,4 +1,4 @@
-git mv lessons/basics.md lessons/variables.md
-git rm -q lessons/draft.md
+git mv file4 file7
+git rm -q file5
 git add .
-git commit -m "Add the loops lesson"
+git commit -m "Add file6"

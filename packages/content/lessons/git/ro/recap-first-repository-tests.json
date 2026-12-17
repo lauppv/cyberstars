@@ -3,7 +3,7 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars log -4 --format=%s",
-      "expected": "Remove the old draft\nRename the basics lesson\nFix a typo in the print lesson\nAdd the loops lesson",
+      "expected": "Remove file5\nRename file4 to file7\nFix the line in file2\nAdd file6",
       "label": "Cele mai noi patru commit-uri au mesajele cerute de Sofia, în ordinea ei"
     },
     {
@@ -15,26 +15,26 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD~3",
-      "expected": "lessons/loops.md",
-      "label": "Primul conține doar lecția nouă"
+      "expected": "file6",
+      "label": "Primul conține doar file6"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD~2",
-      "expected": "lessons/print.md",
-      "label": "Al doilea conține doar reparația greșelii de scriere"
+      "expected": "file2",
+      "label": "Al doilea conține doar schimbarea din file2"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-tree --no-commit-id --name-status --find-renames -r HEAD~1",
-      "expected": "R100\tlessons/basics.md\tlessons/variables.md",
-      "label": "Al treilea doar redenumește basics.md în variables.md"
+      "expected": "R100\tfile4\tfile7",
+      "label": "Al treilea doar redenumește file4 în file7"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-tree --no-commit-id --name-status -r HEAD",
-      "expected": "D\tlessons/draft.md",
-      "label": "Al patrulea doar șterge draft.md"
+      "expected": "D\tfile5",
+      "label": "Al patrulea doar șterge file5"
     },
     {
       "kind": "command_output",

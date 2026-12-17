@@ -1,1 +1,1 @@
-git rm leaderboard.txt
+git rm file3
