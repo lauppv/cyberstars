@@ -2,24 +2,24 @@
   "checks": [
     {
       "kind": "path_absent",
-      "path": "cyberstars/build",
-      "label": "build/ is gone"
+      "path": "cyberstars/folder1",
+      "label": "folder1/ is gone"
     },
     {
       "kind": "path_absent",
-      "path": "cyberstars/debug.log",
-      "label": "debug.log is gone"
+      "path": "cyberstars/file4",
+      "label": "file4 is gone"
     },
     {
       "kind": "path_absent",
-      "path": "cyberstars/tmp.txt",
-      "label": "tmp.txt is gone"
+      "path": "cyberstars/file5",
+      "label": "file5 is gone"
     },
     {
       "kind": "file_contains",
-      "path": "cyberstars/style.css",
-      "text": "footer {",
-      "label": "Your footer style is still in style.css"
+      "path": "cyberstars/file2",
+      "text": "two, with a footer",
+      "label": "Your change is still in file2"
     }
   ],
   "requires": [

@@ -29,19 +29,18 @@ aceleași fișiere.
 
 ### Cum faci fișierul
 
-Îl poți scrie în panoul de fișiere de lângă terminal, sau chiar din terminal. `printf`
-scrie text într-un fișier, iar `\n` începe un rând nou:
+Îl scrii din terminal. `printf` scrie text într-un fișier, iar `\n` începe un rând nou:
 
 ```bash
 printf '*.tmp\nbuild/\n' > .gitignore
 ```
 
-Apoi verifică cu `git status`: ce ai scris în listă a dispărut, iar `.gitignore` apare ca
-fișier nou.
+`cat .gitignore` arată ce ai scris. Apoi verifică cu `git status`: ce ai scris în listă
+a dispărut, iar `.gitignore` apare ca fișier nou.
 
 Încearcă în locul de joacă. Repo-ul lui de exerciții are `notes.tmp`, un folder `build`
 și `secrets.txt`, iar `git status` le arată pe toate trei ca neurmărite. Scrie un
-`.gitignore` cu cele trei tipare de mai sus, în panoul de fișiere sau cu
+`.gitignore` cu cele trei tipare de mai sus, cu
 `printf '*.tmp\nbuild/\nsecrets.txt\n' > .gitignore`, și întreabă din nou:
 
 ```playground

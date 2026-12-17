@@ -3,13 +3,13 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-index --cached --name-only HEAD",
-      "expected": "index.html",
-      "label": "Only index.html is staged"
+      "expected": "file1",
+      "label": "Only file1 is staged"
     },
     {
       "kind": "file_exists",
-      "path": "cyberstars/notes.txt",
-      "label": "notes.txt is still in the folder"
+      "path": "cyberstars/file5",
+      "label": "file5 is still in the folder"
     },
     {
       "kind": "command_output",

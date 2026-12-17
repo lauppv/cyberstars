@@ -2,24 +2,24 @@
   "checks": [
     {
       "kind": "path_absent",
-      "path": "cyberstars/build",
-      "label": "build/ a dispărut"
+      "path": "cyberstars/folder1",
+      "label": "folder1/ a dispărut"
     },
     {
       "kind": "path_absent",
-      "path": "cyberstars/debug.log",
-      "label": "debug.log a dispărut"
+      "path": "cyberstars/file4",
+      "label": "file4 a dispărut"
     },
     {
       "kind": "path_absent",
-      "path": "cyberstars/tmp.txt",
-      "label": "tmp.txt a dispărut"
+      "path": "cyberstars/file5",
+      "label": "file5 a dispărut"
     },
     {
       "kind": "file_contains",
-      "path": "cyberstars/style.css",
-      "text": "footer {",
-      "label": "Stilul tău pentru footer e tot în style.css"
+      "path": "cyberstars/file2",
+      "text": "two, with a footer",
+      "label": "Schimbarea ta e tot în file2"
     }
   ],
   "requires": [

@@ -2,21 +2,21 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "grep -c ff00ff cyberstars/style.css",
+      "cmd": "grep -c pink cyberstars/file2",
       "expected": "0",
-      "label": "Nu mai e nimic roz în style.css"
+      "label": "Nu mai e nimic roz în file2"
     },
     {
       "kind": "file_contains",
-      "path": "cyberstars/style.css",
-      "text": "background: #0b0f16;",
-      "label": "style.css e cum era în ultimul commit"
+      "path": "cyberstars/file2",
+      "text": "two, longer",
+      "label": "file2 e cum era în ultimul commit"
     },
     {
       "kind": "file_contains",
-      "path": "cyberstars/index.html",
-      "text": "<a href=\"about.html\">",
-      "label": "Linkul tău e tot în index.html"
+      "path": "cyberstars/file1",
+      "text": "one, with a link",
+      "label": "Linkul tău e tot în file1"
     }
   ],
   "requires": [

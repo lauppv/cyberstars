@@ -1,1 +1,1 @@
-git checkout -- style.css
+git checkout -- file2
