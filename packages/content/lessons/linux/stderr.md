@@ -2,6 +2,12 @@ A command has two ways to print: **standard output**, for its answer, and **stan
 error**, for its complaints. Both reach the screen, so they look the same, but `>` only
 catches the first:
 
+Try it in the practice folder below:
+
+```playground
+errors
+```
+
 ```bash
 ls notes.txt ghost.txt > list.txt
 ```
@@ -10,7 +16,8 @@ ls notes.txt ghost.txt > list.txt
 ls: cannot access 'ghost.txt': No such file or directory
 ```
 
-`notes.txt` went into the file; the complaint still came to the screen.
+`notes.txt` went into the file; the complaint still came to the screen. `cat list.txt`
+prints only `notes.txt`.
 
 Each way out has a number: `1` is the output, `2` the errors. `2>` sends the errors
 somewhere:
@@ -22,7 +29,9 @@ somewhere:
 | `2> /dev/null`   | errors thrown away                               |
 | `> all.txt 2>&1` | output into a file, and errors to the same place |
 
-`/dev/null` is a special file that swallows everything written to it.
+`/dev/null` is a special file that swallows everything written to it. Try the table in
+the practice folder: `ls notes.txt ghost.txt 2> /dev/null` prints only `notes.txt`, and
+after `ls notes.txt ghost.txt > all.txt 2>&1`, `cat all.txt` shows both lines.
 
 Throw errors away only when you know what they say. Saved, they are often a clue.
 
