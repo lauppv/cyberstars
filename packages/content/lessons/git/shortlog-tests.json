@@ -4,12 +4,21 @@
       "kind": "printed",
       "by": {
         "kind": "command",
-        "name": "git shortlog",
         "pattern": "\\bgit\\s+shortlog\\b"
       },
-      "expected": "4\tCamille Laurent\n4\tSofia Rossi\n3\tDiego Herrera\n3\tOliver Bennett\n2\tLukas Weber\n2\tMaya Thompson",
+      "expected": "     2\tDiego Herrera\n     2\tLukas Weber\n     1\tCamille Laurent\n     1\tOliver Bennett\n     1\tSofia Rossi",
       "match": "exact",
-      "label": "git shortlog counted the commits of each person, the most first"
+      "label": "git shortlog ranked the commits since 12 March"
+    },
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "pattern": "\\bgit\\s+shortlog\\b.*\\bfile3\\b"
+      },
+      "expected": "     3\tOliver Bennett\n     1\tSofia Rossi",
+      "match": "exact",
+      "label": "git shortlog ranked the commits that changed file3"
     }
   ]
 }

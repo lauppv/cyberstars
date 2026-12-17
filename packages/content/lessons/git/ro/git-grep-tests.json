@@ -1,15 +1,41 @@
 {
   "checks": [
     {
-      "kind": "printed",
-      "by": {
-        "kind": "command",
-        "name": "git grep",
-        "pattern": "\\bgit\\s+grep\\b"
-      },
-      "expected": "file1\nfile2",
-      "match": "exact",
-      "label": "git grep a afișat fișierele care conțin dark, doar după nume"
+      "kind": "command_output",
+      "cmd": "git -C cyberstars grep -c dark HEAD | wc -l",
+      "expected": "0",
+      "label": "Niciun fișier nu mai scrie dark"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars show HEAD:file1",
+      "expected": "one, for free, night",
+      "label": "file1 scrie night"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars show HEAD:file2",
+      "expected": "two, in blue, night",
+      "label": "file2 scrie night"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-list --count HEAD~1",
+      "expected": "18",
+      "label": "E un singur commit, peste cele ale echipei"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars status --porcelain | wc -l",
+      "expected": "0",
+      "label": "Totul e salvat într-un commit"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git grep",
+      "pattern": "\\bgit\\s+grep\\b"
     }
   ]
 }

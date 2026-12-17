@@ -4,34 +4,31 @@
       "kind": "printed",
       "by": {
         "kind": "command",
-        "name": "git log",
-        "pattern": "\\bgit\\s+log\\b"
+        "pattern": "\\bgit\\s+(log|show)\\b"
       },
-      "expected": "c210ac5 Make file1 and file2 dark\n0ad47dd Add file5",
-      "match": "exact",
-      "label": "Diego's commits since 12 March"
+      "expected": "Author: Diego Herrera <diego@example.com>\nDate:   Wed Mar 18 16:30:00 2026 +0000",
+      "match": "contains",
+      "label": "Git showed who brought the dark, and when"
     },
     {
       "kind": "printed",
       "by": {
         "kind": "command",
-        "name": "git log",
-        "pattern": "\\bgit\\s+log\\b"
+        "pattern": "\\bgit\\s+show\\s+\\S+:(\\./)?file3\\b"
       },
-      "expected": "94183a9 Fix the order in file3",
-      "match": "exact",
-      "label": "The fixes to file3"
+      "expected": "three, even longer",
+      "match": "contains",
+      "label": "git show printed file3 from before Oliver's last fix"
     },
     {
       "kind": "printed",
       "by": {
         "kind": "command",
-        "name": "git diff",
         "pattern": "\\bgit\\s+diff\\b"
       },
       "expected": "file1\nfile2\nfile5\nfile6\nfolder1/file4",
       "match": "exact",
-      "label": "The files changed in the last five commits"
+      "label": "git diff listed the files of the last five commits"
     }
   ]
 }

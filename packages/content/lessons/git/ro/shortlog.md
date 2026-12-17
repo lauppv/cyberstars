@@ -1,5 +1,5 @@
 ```message
-Maya: Pentru ședința echipei: câte commit-uri a făcut fiecare dintre noi? Pune-i primii pe cei care au cele mai multe.
+Maya: Două întrebări pentru ședința echipei. Cine a făcut cele mai multe commit-uri din 12 martie încoace? Și cine a schimbat cel mai des file3, de la început?
 ```
 
 **git shortlog** grupează istoricul după autor, ca să vezi cine ce commit-uri a făcut.
@@ -40,11 +40,10 @@ Citește numerele ca o imagine a istoricului, nu ca un scor.
 
 ---
 
-## Misiune: Commit-uri pe persoană
+## Misiune: Două clasamente
 
-Arată câte commit-uri a făcut fiecare persoană, cele mai multe primele.
+Arată câte commit-uri a făcut fiecare din 12 martie 2026 încoace, cel mai harnic primul. Apoi arată același clasament pentru commit-urile care au schimbat `file3`.
 
 **Rezultat așteptat**
 
-Câte un rând pentru fiecare persoană, cu numărul ei de commit-uri, cele mai multe
-primele.
+Două clasamente, câte un rând pe persoană, cu un număr, cel mai mare primul.

@@ -4,34 +4,31 @@
       "kind": "printed",
       "by": {
         "kind": "command",
-        "name": "git log",
-        "pattern": "\\bgit\\s+log\\b"
+        "pattern": "\\bgit\\s+(log|show)\\b"
       },
-      "expected": "c210ac5 Make file1 and file2 dark\n0ad47dd Add file5",
-      "match": "exact",
-      "label": "Commit-urile lui Diego de pe 12 martie încoace"
+      "expected": "Author: Diego Herrera <diego@example.com>\nDate:   Wed Mar 18 16:30:00 2026 +0000",
+      "match": "contains",
+      "label": "Git a arătat cine a adus dark, și când"
     },
     {
       "kind": "printed",
       "by": {
         "kind": "command",
-        "name": "git log",
-        "pattern": "\\bgit\\s+log\\b"
+        "pattern": "\\bgit\\s+show\\s+\\S+:(\\./)?file3\\b"
       },
-      "expected": "94183a9 Fix the order in file3",
-      "match": "exact",
-      "label": "Reparațiile lui file3"
+      "expected": "three, even longer",
+      "match": "contains",
+      "label": "git show a afișat file3 de dinainte de ultima reparație a lui Oliver"
     },
     {
       "kind": "printed",
       "by": {
         "kind": "command",
-        "name": "git diff",
         "pattern": "\\bgit\\s+diff\\b"
       },
       "expected": "file1\nfile2\nfile5\nfile6\nfolder1/file4",
       "match": "exact",
-      "label": "Fișierele schimbate în ultimele cinci commit-uri"
+      "label": "git diff a afișat fișierele din ultimele cinci commit-uri"
     }
   ]
 }
