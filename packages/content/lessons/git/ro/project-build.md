@@ -1,5 +1,5 @@
 ```message
-Oliver: Am văzut streak.js, frumos! Înainte să dai push: un commit pentru contor, unul pentru pagina principală, te rog. Review-urile sunt mult mai ușoare așa.
+Oliver: Am văzut streak.js-ul tău, super! Înainte să dai push: un commit pentru contor, apoi unul pentru pagina principală, te rog. Review-urile sunt mult mai ușoare așa.
 ```
 
 Ai scris funcția: un fișier nou, `streak.js`, care numără zilele, și două rânduri noi în
@@ -20,12 +20,8 @@ ce s-a schimbat, `git diff` pentru cum și `git diff --staged` pentru ce intră.
 
 ## Misiune: Commit cu commit
 
-Pe `streak`, fă două commit-uri, în ordinea asta:
-
-1. `streak.js`, cu mesajul `Add the streak counter`;
-2. schimbările din `index.html`, cu mesajul `Show the streak on the home page`.
+Pe `streak`, fă commit cu munca ta cum a cerut Oliver: întâi contorul, apoi pagina principală, fiecare commit cu un fișier și un mesaj care spune ce face.
 
 **Rezultat așteptat**
 
-`streak` e cu două commit-uri înaintea lui `main`, fiecare cu câte un fișier, iar
-`git status` spune că folderul de lucru e curat.
+`streak` e cu două commit-uri înaintea lui `main`, întâi contorul, fiecare cu un fișier, iar `git status` spune că working tree-ul e curat.

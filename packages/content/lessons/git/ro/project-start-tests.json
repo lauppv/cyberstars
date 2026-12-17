@@ -17,6 +17,12 @@
       "cmd": "git -C cyberstars rev-parse --short streak",
       "expected": "42dc52c",
       "label": "streak pornește din cel mai nou main"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%s about-page",
+      "expected": "Start the about page",
+      "label": "about-page are încă commit-ul tău"
     }
   ]
 }

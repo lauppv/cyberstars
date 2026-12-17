@@ -1,6 +1,6 @@
 ```message
 Maya: You've learned the whole toolbox, so here's your first real feature: a streak counter on the home page, how many days in a row a student has learned.
-Maya: I pushed the plan to docs/streak.md this morning. Start from the newest main, on a branch of your own, streak. Over the next lessons you'll build it, catch up with the team and ship it.
+Maya: I pushed the plan to docs/streak.md this morning. Start from the newest main, on a branch of your own, streak. Your about page can wait on its branch. Over the next lessons you'll build the streak, catch up with the team and ship it.
 ```
 
 Welcome to the last part. Each project here is one real piece of work, from the first
@@ -29,9 +29,8 @@ you are on, and how far it is from `origin/main`.
 
 ## Mission: A New Feature
 
-Bring Maya's plan into your `main`, then start a branch `streak` from it.
+Start a branch `streak` from the newest `main`, with Maya's plan in it. Your about page stays on its own branch.
 
 **Expected result**
 
-You are on `streak`, on the same commit as the server's `main`, `Plan the streak
-counter`.
+You are on `streak`, on the same commit as the server's `main`, `Plan the streak counter`, and `about-page` still has your commit.

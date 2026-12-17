@@ -1,7 +1,9 @@
 {
   "cwd": "/home/student/cyberstars",
   "files": [],
-  "dirs": ["cyberstars"],
+  "dirs": [
+    "cyberstars"
+  ],
   "commands": [
     "git config --global user.name 'You'",
     "git config --global user.email you@example.com",
@@ -35,6 +37,10 @@
     "git -C '/home/student/.team' add -A",
     "GIT_AUTHOR_NAME='Maya Thompson' GIT_AUTHOR_EMAIL=maya@example.com GIT_AUTHOR_DATE=2026-03-09T09:40:00+0000 GIT_COMMITTER_NAME='Maya Thompson' GIT_COMMITTER_EMAIL=maya@example.com GIT_COMMITTER_DATE=2026-03-09T09:40:00+0000 git -C '/home/student/.team' commit -q -m 'Plan the streak counter'",
     "git -C '/home/student/.team' push -q '/home/student/server/cyberstars.git' main",
-    "rm -rf '/home/student/.team'"
+    "rm -rf '/home/student/.team'",
+    "git -C '/home/student/cyberstars' switch -q -c about-page",
+    "printf %s '<h1>About us</h1>\n' > '/home/student/cyberstars/about.html'",
+    "git -C '/home/student/cyberstars' add about.html",
+    "git -C '/home/student/cyberstars' commit -q -m 'Start the about page'"
   ]
 }

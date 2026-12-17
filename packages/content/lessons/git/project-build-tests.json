@@ -2,9 +2,9 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log --format=%s main..streak",
-      "expected": "Show the streak on the home page\nAdd the streak counter",
-      "label": "streak has the two commits, in order"
+      "cmd": "git -C cyberstars rev-list --count main..streak",
+      "expected": "2",
+      "label": "streak is two commits ahead of main"
     },
     {
       "kind": "command_output",
@@ -23,6 +23,12 @@
       "cmd": "git -C cyberstars rev-parse --short main",
       "expected": "42dc52c",
       "label": "main did not move"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars status --porcelain | wc -l",
+      "expected": "0",
+      "label": "Everything is committed"
     }
   ]
 }

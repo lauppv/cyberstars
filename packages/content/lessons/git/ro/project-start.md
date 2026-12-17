@@ -1,6 +1,6 @@
 ```message
-Maya: Ai învățat toată trusa de unelte, așa că iată primul tău feature adevărat: un contor de serie pe pagina principală, câte zile la rând a învățat un student.
-Maya: Am dat push la plan azi-dimineață, în docs/streak.md. Pornește din cel mai nou main, pe un branch al tău, streak. În lecțiile următoare îl construiești, ții pasul cu echipa și îl lansezi.
+Maya: Ai învățat toată trusa de unelte, așa că iată prima ta funcționalitate adevărată: un contor de zile la rând pe pagina principală, câte zile la rând a învățat un elev.
+Maya: Am pus planul în docs/streak.md azi-dimineață. Pornește de la cel mai nou main, pe un branch al tău, streak. Pagina despre echipă poate să aștepte pe branch-ul ei. În lecțiile următoare construiești contorul, te pui la zi cu echipa și îl lansezi.
 ```
 
 Bine ai venit în ultima parte. Fiecare proiect de aici e o bucată de muncă adevărată, de
@@ -28,11 +28,10 @@ care ești și cât de departe e de `origin/main`.
 
 ---
 
-## Misiune: Un feature nou
+## Misiune: O funcționalitate nouă
 
-Adu planul Mayei în `main`-ul tău, apoi pornește din el un branch `streak`.
+Pornește un branch `streak` de la cel mai nou `main`, cu planul Mayei în el. Pagina despre echipă rămâne pe branch-ul ei.
 
 **Rezultat așteptat**
 
-Ești pe `streak`, pe același commit ca `main` de pe server, `Plan the streak
-counter`.
+Ești pe `streak`, pe același commit ca `main` de pe server, `Plan the streak counter`, iar `about-page` are încă commit-ul tău.

@@ -1,5 +1,5 @@
 ```message
-Oliver: I saw your streak.js, nice! Before you push: one commit for the counter, one for the home page, please. Reviews are much easier that way.
+Oliver: I saw your streak.js, nice! Before you push: one commit for the counter, then one for the home page, please. Reviews are much easier that way.
 ```
 
 You wrote the feature: a new file, `streak.js`, that counts the days, and two new lines
@@ -20,12 +20,8 @@ changed, `git diff` for how, and `git diff --staged` for what goes in.
 
 ## Mission: Commit by Commit
 
-On `streak`, make two commits, in this order:
-
-1. `streak.js`, with the message `Add the streak counter`;
-2. the changes in `index.html`, with the message `Show the streak on the home page`.
+On `streak`, commit your work as Oliver asked: the counter first, then the home page, each commit with one file and a message that says what it does.
 
 **Expected result**
 
-`streak` is two commits ahead of `main`, each with one file, and `git status` says the
-working tree is clean.
+`streak` is two commits ahead of `main`, the counter first, each with one file, and `git status` says the working tree is clean.

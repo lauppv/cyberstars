@@ -1,2 +1,2 @@
-git add .
-git commit -m "Add the streak counter"
+git add streak.js index.html
+git commit -m "Add the streak"
