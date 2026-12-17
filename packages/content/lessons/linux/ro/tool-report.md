@@ -10,7 +10,24 @@ awk -v who="$2" '$1 == who {print $2}' scores.txt
 
 `-v who="$2"` face o variabilă `awk` numită `who` din al doilea argument al scriptului, iar
 `$1 == who` păstrează doar liniile a căror primă coloană e exact aceea, nu liniile în care
-doar apare.
+doar apare. În afara unui script nu există `$2`, așa că în folderul de exercițiu de mai
+jos dai tu numele:
+
+```playground
+pick
+```
+
+```bash
+awk -v who="Ana" '$1 == who {print $2}' scores.txt
+```
+
+```text
+9
+30
+```
+
+Cele două scoruri ale Anei. `grep Ana scores.txt` găsește și `Anamaria 12`, pe care
+`$1 == who` l-a lăsat pe dinafară.
 
 ---
 
