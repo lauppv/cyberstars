@@ -7,9 +7,9 @@
         "name": "cat",
         "pattern": "\\b(cat|head|tail)\\b"
       },
-      "expected": "Learn to code in your browser, for free.",
+      "expected": "one",
       "match": "contains",
-      "label": "You read the first motto in README.md"
+      "label": "You read the first line of file1"
     },
     {
       "kind": "command_output",

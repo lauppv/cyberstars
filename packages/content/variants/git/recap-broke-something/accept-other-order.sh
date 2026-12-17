@@ -4,5 +4,5 @@ git commit -m "Ignore logs"
 git rm --cached -q server.log
 git commit -m "Stop tracking server.log"
 rm -r tmp
-git restore index.html
-git revert --no-edit ':/Speed up'
+git restore file1
+git revert --no-edit ':/Make file3'

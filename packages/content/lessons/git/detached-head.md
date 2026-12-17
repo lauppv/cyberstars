@@ -1,30 +1,30 @@
 ```message
-Lukas: For the release notes I need the site's very first motto, from the README of Maya's first commit. She changed it since. Can you look it up?
+Lukas: For the release notes I need the very first line of file1, from Maya's first commit. Diego changed it since. Can you look it up?
 ```
 
 `git switch` takes you to a branch. It can also take you to any single commit, so you
 can see the project exactly as it was back then. Give it the commit with `--detach`:
 
 ```bash
-git switch --detach b07ca94
+git switch --detach 8a1abf7
 ```
 
 Your folder now holds the files of that commit. You can read them, run them, look
 around, like a visit to a museum of your own project. (The older command
-`git checkout b07ca94` does the same.)
+`git checkout 8a1abf7` does the same.)
 
-Try it in the playground. `b07ca94` is the first commit of its practice repository:
+Try it in the playground. `8a1abf7` is the first commit of its practice repository:
 
 ```playground
 history
 ```
 
 ```text
-HEAD is now at b07ca94 Start the practice site
+HEAD is now at 8a1abf7 Add note1
 ```
 
-There, `cat README.md` shows the README's first words, `A place to try Git.`, without
-the line about Lukas that came later.
+There, `ls` shows only `note1`, since the other notes came later, and `cat note1` shows
+its first line, `buy milk`.
 
 ```guess
 {
@@ -39,19 +39,19 @@ the line about Lukas that came later.
           "parents": [
             "c1"
           ],
-          "subject": "Change the motto"
+          "subject": "Change file2"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Change file3"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Start the CyberStars site"
+          "subject": "Change file1"
         }
       ],
       "branches": {
@@ -64,7 +64,7 @@ the line about Lukas that came later.
         {
           "id": "c0",
           "parents": [],
-          "subject": "Start the CyberStars site"
+          "subject": "Change file1"
         }
       ],
       "branches": {
@@ -79,19 +79,19 @@ the line about Lukas that came later.
           "parents": [
             "c1"
           ],
-          "subject": "Change the motto"
+          "subject": "Change file2"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Change file3"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Start the CyberStars site"
+          "subject": "Change file1"
         }
       ],
       "branches": {
@@ -106,8 +106,8 @@ the line about Lukas that came later.
 ### Detached HEAD
 
 Git tells you that you are in "detached HEAD" state. It sounds scary, but it only means
-that HEAD is on a commit, not on a branch. Above the terminal, next to the word
-Files, the name of the branch is gone. It says `detached HEAD`, in yellow.
+that HEAD is on a commit, not on a branch. `git status` says it too, in place of the
+branch's name: `HEAD detached at 8a1abf7`.
 
 Why does it matter? If you made a commit now, no branch would move up to it. Once you
 left, it would be hard to find again. So look, but don't commit here.
@@ -118,15 +118,15 @@ To come back, switch to your branch:
 git switch main
 ```
 
-Your files are back to the newest version, and `HEAD →` is on `main` again.
+Your files are back to the newest version, and `git status` says `On branch main` again.
 
 ---
 
-## Mission: The First Motto
+## Mission: The First file1
 
-Visit the very first commit of `cyberstars`, read `README.md` there, then come back
-to `main`.
+Visit the very first commit of `cyberstars`, read `file1` there, then come back to
+`main`.
 
 **Expected result**
 
-You saw the first motto in the terminal, and HEAD is back on `main`.
+You saw the first line of `file1` in the terminal, and HEAD is back on `main`.

@@ -3,14 +3,14 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars log -1 --format=%s",
-      "expected": "Revert \"Change the leaderboard format\"",
+      "expected": "Revert \"Change the format of file3\"",
       "label": "The newest commit undoes Oliver's"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p HEAD:leaderboard.txt | grep -c grace",
+      "cmd": "git -C cyberstars cat-file -p HEAD:file3 | grep -c three",
       "expected": "1",
-      "label": "grace is back on the leaderboard"
+      "label": "file3 has the word three again"
     },
     {
       "kind": "command_output",
@@ -31,9 +31,9 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars diff-index --name-only HEAD -- README.md | wc -l",
+      "cmd": "git -C cyberstars diff-index --name-only HEAD -- file1 | wc -l",
       "expected": "0",
-      "label": "README.md is as in the last commit"
+      "label": "file1 is as in the last commit"
     }
   ]
 }

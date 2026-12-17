@@ -2,19 +2,19 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p HEAD:leaderboard.txt",
-      "expected": "1. ada 1200\n2. linus 1150\n3. grace 990",
-      "label": "Clasamentul are din nou cele trei rânduri"
+      "cmd": "git -C cyberstars cat-file -p HEAD:file3",
+      "expected": "three, longer",
+      "label": "file3 are din nou tot rândul"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log --format=%s -3 | grep -c '^Revert \"Speed up the leaderboard\"$'",
+      "cmd": "git -C cyberstars log --format=%s -3 | grep -c '^Revert \"Make file3 shorter\"$'",
       "expected": "1",
       "label": "Un commit nou anulează schimbarea lui Diego"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log --format=%s | grep -c '^Speed up the leaderboard$'",
+      "cmd": "git -C cyberstars log --format=%s | grep -c '^Make file3 shorter$'",
       "expected": "1",
       "label": "Commit-ul lui Diego e tot în istoric"
     },
@@ -55,7 +55,7 @@
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-index --name-only HEAD",
       "expected": "",
-      "label": "index.html și restul sunt fie în commit, fie restaurate"
+      "label": "file1 și restul sunt fie în commit, fie restaurate"
     }
   ],
   "forbids": [

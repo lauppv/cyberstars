@@ -1,6 +1,6 @@
 ```message
-Oliver: Dimineață proastă. Commit-ul meu "Change the leaderboard format" a scos-o pe grace din clasament și e deja împărțit cu echipa, așa că te rog anulează-l pe calea sigură.
-Maya: Și uită-te în folderul tău înainte: ai pus din greșeală în staging un secrets.txt, iar README.md are două greșeli de scriere.
+Oliver: Dimineață proastă. Commit-ul meu "Change the format of file3" a scos cuvântul three din file3 și e deja împărțit cu echipa, așa că te rog anulează-l pe calea sigură.
+Maya: Și uită-te în folderul tău înainte: ai pus din greșeală în staging un secrets.txt, iar file1 are două greșeli de scriere.
 ```
 
 Trei greșeli, și fiecare are nevoie de altă unealtă. Ca s-o alegi pe cea potrivită,
@@ -25,11 +25,11 @@ Păstrează fișierul, dar în afara lui Git.
 ## Misiune: Trei greșeli
 
 1. Scoate `secrets.txt` din următorul commit și păstrează fișierul.
-2. Anulează greșelile de scriere din `README.md`.
-3. Anulează commit-ul lui Oliver, `Change the leaderboard format`, care e deja la echipă.
+2. Anulează greșelile de scriere din `file1`.
+3. Anulează commit-ul lui Oliver, `Change the format of file3`, care e deja la echipă.
 
 **Rezultat așteptat**
 
-Un commit nou care îl anulează pe al lui Oliver, așa că grace e din nou în clasament;
+Un commit nou care îl anulează pe al lui Oliver, așa că `file3` are din nou cuvântul three;
 `secrets.txt` e tot în folderul tău, dar n-a intrat niciodată într-un commit;
-`README.md` e ca în ultimul commit.
+`file1` e ca în ultimul commit.
