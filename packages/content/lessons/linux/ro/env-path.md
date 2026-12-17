@@ -15,19 +15,38 @@ variabilă a ta o parte a mediului, ca programele pe care le pornești s-o vadă
 despărțite de `:`, iar shell-ul caută prin ele, în ordine, un program cu numele scris de
 tine.
 
+Încearcă în terminalul de exercițiu de mai jos:
+
+```playground
+path
+```
+
 ```bash
 echo "$PATH"
 ```
 
 ```text
-/usr/local/bin:/usr/bin:/bin
+/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 ```
 
+Șase foldere, căutate de la stânga la dreapta. `echo "$HOME"` afișează `/home/student`,
+iar `echo "$SHELL"` afișează `/bin/bash`.
+
 Ca să-ți rulezi scripturile după nume, adaugă folderul lor la listă, păstrând ce e acolo:
+
+În terminalul de exercițiu de mai jos, `~/bin/hello` e un script mic, gata de rulat. Scrie
+întâi `hello`: `command not found`. Apoi:
+
+```playground
+add
+```
 
 ```bash
 export PATH="$PATH:$HOME/bin"
 ```
+
+Acum `hello` afișează `Hello from my own tool`, iar `echo "$PATH"` se termină cu
+`:/home/student/bin`.
 
 Schimbarea ține până se închide terminalul. Scrisă în `~/.bashrc`, e făcută din nou în
 fiecare terminal nou.

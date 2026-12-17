@@ -14,19 +14,38 @@ yours part of the environment, so the programs you start see it too.
 **PATH** is why `ls` works without its full path: it is a list of folders split by `:`,
 and the shell looks through them in order for a program with the name you typed.
 
+Try it in the practice terminal below:
+
+```playground
+path
+```
+
 ```bash
 echo "$PATH"
 ```
 
 ```text
-/usr/local/bin:/usr/bin:/bin
+/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 ```
 
+Six folders, searched from left to right. `echo "$HOME"` prints `/home/student`, and
+`echo "$SHELL"` prints `/bin/bash`.
+
 To run your own scripts by name, add their folder to the list, keeping what is there:
+
+In the practice terminal below, `~/bin/hello` is a small script, ready to run. Type
+`hello` first: `command not found`. Then:
+
+```playground
+add
+```
 
 ```bash
 export PATH="$PATH:$HOME/bin"
 ```
+
+Now `hello` prints `Hello from my own tool`, and `echo "$PATH"` ends in
+`:/home/student/bin`.
 
 The change lasts until the terminal closes. Written into `~/.bashrc`, it is made again in
 every new terminal.
