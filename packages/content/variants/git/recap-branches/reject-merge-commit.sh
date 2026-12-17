@@ -1,11 +1,11 @@
-git switch -c dark-mode
-git add dark.css
-git commit -m "Add dark mode"
+git switch -c add-file4
+git add file4
+git commit -m "Add file4"
 git switch main
-git merge dark-mode
-git merge toggle
-sed -i '/^<<<<<<<\|^=======\|^>>>>>>>/d; /browser.<\/p>/d' index.html
-git add index.html
-git commit -m "Add the dark mode toggle"
-git branch -d dark-mode toggle
-git tag -a v1.1 -m "Dark mode"
+git merge add-file4
+git merge edit-file1
+echo "one, by Maya and Diego" > file1
+git add file1
+git commit -m "Add file5 and change file1"
+git branch -d add-file4 edit-file1
+git tag -a v1.1 -m "Version 1.1"

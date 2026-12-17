@@ -2,21 +2,21 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log --format=%s main | grep -c '^Add dark mode$'",
+      "cmd": "git -C cyberstars log --format=%s main | grep -c '^Add file4$'",
       "expected": "1",
-      "label": "main has the commit Add dark mode"
+      "label": "main has the commit Add file4"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars ls-tree --name-only main dark.css",
-      "expected": "dark.css",
-      "label": "dark.css is in it"
+      "cmd": "git -C cyberstars ls-tree --name-only main file4",
+      "expected": "file4",
+      "label": "file4 is in it"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars log -1 --format=%s main",
-      "expected": "Add the dark mode toggle",
-      "label": "main's newest commit is Add the dark mode toggle"
+      "expected": "Add file5 and change file1",
+      "label": "main's newest commit is Add file5 and change file1"
     },
     {
       "kind": "command_output",
@@ -26,19 +26,19 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars ls-tree --name-only main toggle.js",
-      "expected": "toggle.js",
-      "label": "It has Diego's toggle.js"
+      "cmd": "git -C cyberstars ls-tree --name-only main file5",
+      "expected": "file5",
+      "label": "It has Diego's file5"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p main:index.html | grep -c -e 'browser, for free.</p>' -e '<button id=\"dark\">'",
-      "expected": "2",
-      "label": "The page has Maya's line and Diego's button"
+      "cmd": "git -C cyberstars cat-file -p main:file1",
+      "expected": "one, by Maya and Diego",
+      "label": "file1 says one, by Maya and Diego"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p main:index.html | grep -cE '^(<<<<<<<|=======|>>>>>>>)'",
+      "cmd": "git -C cyberstars cat-file -p main:file1 | grep -cE '^(<<<<<<<|=======|>>>>>>>)'",
       "expected": "0",
       "label": "No conflict marker is left"
     },
@@ -46,7 +46,7 @@
       "kind": "command_output",
       "cmd": "git -C cyberstars for-each-ref --format='%(refname:short)' refs/heads",
       "expected": "main",
-      "label": "dark-mode and toggle are deleted"
+      "label": "add-file4 and edit-file1 are deleted"
     },
     {
       "kind": "command_output",
@@ -71,7 +71,7 @@
     {
       "kind": "command",
       "name": "a new branch",
-      "pattern": "\\bgit\\s+(switch\\s+(-c|--create)|checkout\\s+-b|branch)\\s+dark-mode\\b"
+      "pattern": "\\bgit\\s+(switch\\s+(-c|--create)|checkout\\s+-b|branch)\\s+add-file4\\b"
     },
     {
       "kind": "command",

@@ -44,4 +44,4 @@ Pune un tag adnotat `v1.0` pe cel mai nou commit de pe `main`, cu mesajul
 **Rezultat așteptat**
 
 `git tag` arată `v1.0`, iar `git show v1.0` arată mesajul tău și apoi commit-ul
-`Add a footer`.
+`Change file2`.

@@ -44,4 +44,4 @@ Put an annotated tag `v1.0` on the newest commit of `main`, with the message
 **Expected result**
 
 `git tag` lists `v1.0`, and `git show v1.0` shows your message and then the commit
-`Add a footer`.
+`Change file2`.
