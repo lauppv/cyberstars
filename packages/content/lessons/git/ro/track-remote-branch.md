@@ -55,6 +55,9 @@ sau în urmă.
 Adaugă rândul `<p>Your progress, your badges.</p>` în `profile.html` pe branch-ul lui
 Diego, `profile-page`, fă commit și trimite-l cu push pe același branch de pe server.
 
+`profile.html` are un singur rând, titlul. `echo "..." >> profile.html` adaugă un rând
+sub el: două `>` adaugă la final, iar unul singur ar înlocui tot fișierul.
+
 **Rezultat așteptat**
 
 `profile-page` de pe server se termină cu commit-ul tău, pus peste al lui Diego, iar

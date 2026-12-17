@@ -54,6 +54,9 @@ it is.
 Add the line `<p>Your progress, your badges.</p>` to `profile.html` on Diego's branch
 `profile-page`, commit it, and push it to that branch on the server.
 
+`profile.html` has one line, the title. `echo "..." >> profile.html` adds a line under
+it: two `>` add at the end, where one `>` would replace the whole file.
+
 **Expected result**
 
 The server's `profile-page` ends with your commit on top of Diego's, and your local

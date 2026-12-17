@@ -33,7 +33,6 @@
       "git -C '/home/student/practice' add -A",
       "GIT_AUTHOR_NAME='Camille Laurent' GIT_AUTHOR_EMAIL=camille@example.com GIT_AUTHOR_DATE=2026-02-09T09:40:00+0000 GIT_COMMITTER_NAME='Camille Laurent' GIT_COMMITTER_EMAIL=camille@example.com GIT_COMMITTER_DATE=2026-02-09T09:40:00+0000 git -C '/home/student/practice' commit -q -m 'Fix the hello line'",
       "git -C '/home/student/practice' switch -q release"
-    ],
-    "filePanel": true
+    ]
   }
 }
