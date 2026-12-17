@@ -30,14 +30,8 @@ Ritmul unei zile de lucru: pull, lucrezi, commit, din nou pull, push.
 
 ## Misiune: Ziua lansării
 
-1. Adu notele de lansare ale lui Lukas, cu commit-ul tău `Add the stats page`
-   deasupra lor și fără commit de merge, și trimite totul pe server.
-2. Pune pe commit-ul ăsta un tag adnotat `v2.0` și trimite și tag-ul pe server.
-3. Șterge `stats-draft`, de pe server și de pe calculatorul tău.
-4. Fă ca branch-urile tale remote-tracking să fie la fel cu cele de pe server.
+Fă tot ce a cerut Lukas, într-o ordine care merge.
 
 **Rezultat așteptat**
 
-`main` de pe server se termină cu commit-ul lui Lukas și apoi cu al tău, fără commit de
-merge, iar serverul are tag-ul `v2.0` pe commit-ul tău. `stats-draft` nu mai e nicăieri,
-iar `git branch -r` arată doar `origin/main` (și `origin/HEAD`).
+`main` de pe server se termină cu commit-ul lui Lukas și apoi cu al tău, fără commit de merge, iar serverul are tag-ul `v2.0` pe commit-ul tău. `stats-draft` nu mai e nicăieri, iar `git branch -r` arată doar `origin/main` (și `origin/HEAD`).

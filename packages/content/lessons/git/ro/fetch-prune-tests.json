@@ -5,6 +5,32 @@
       "cmd": "git -C cyberstars for-each-ref --format='%(refname:short)' refs/remotes/origin",
       "expected": "origin/HEAD\norigin/main\norigin/profile-page",
       "label": "Au rămas doar branch-urile de pe server"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars for-each-ref --format='%(refname:short)' refs/heads",
+      "expected": "main",
+      "label": "Pe calculatorul tău a rămas doar main"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars rev-parse main; git -C server/cyberstars.git rev-parse main) | sort -u | wc -l",
+      "expected": "1",
+      "label": "main-ul tău și cel de pe server sunt la fel"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git fetch --prune",
+      "pattern": "\\bgit\\s+(fetch|pull)\\b.*(--prune|-p\\b)|\\bgit\\s+remote\\s+prune\\b"
+    }
+  ],
+  "forbids": [
+    {
+      "kind": "command",
+      "name": "git branch -D",
+      "pattern": "\\bgit\\s+branch\\b.*\\s-D\\b"
     }
   ]
 }

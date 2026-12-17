@@ -1,5 +1,5 @@
 ```message
-Maya: I merged your search branch into main on the server. Thanks! Please clean up: the branch can go, on the server and on your computer. And bring your main up to date while you're at it.
+Maya: I merged your search branch into main on the server. Thanks! Please clean up after it: the branch can go, on the server and on your computer.
 ```
 
 Deleting a branch on your computer leaves the server's copy alone, and the other way
@@ -39,10 +39,8 @@ If `-d` says the branch is "not fully merged", stop and look: it usually means y
 
 ## Mission: Clean Up After the Merge
 
-Bring your `main` up to date with the server, then delete `search` on your computer
-and on the server.
+Clean up after Maya's merge: `search` must be gone from your computer and from the server, and your `main` must have Maya's merge.
 
 **Expected result**
 
-Your `main` matches the server's, with Maya's merge, and `search` exists neither on your
-computer nor on the server.
+Your `main` matches the server's, with Maya's merge, and `search` exists neither on your computer nor on the server.

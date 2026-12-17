@@ -1,7 +1,9 @@
 {
   "cwd": "/home/student/cyberstars",
   "files": [],
-  "dirs": ["cyberstars"],
+  "dirs": [
+    "cyberstars"
+  ],
   "commands": [
     "git config --global user.name 'You'",
     "git config --global user.email you@example.com",
@@ -48,6 +50,11 @@
     "git -C '/home/student/.team' push -q '/home/student/server/cyberstars.git' profile-page",
     "git -C '/home/student/.team' switch -q main",
     "git clone -q '/home/student/server/cyberstars.git' '/home/student/cyberstars'",
+    "git -C '/home/student/cyberstars' switch -q dark-mode",
+    "git -C '/home/student/cyberstars' switch -q main",
+    "git -C '/home/student/.team' fetch -q '/home/student/server/cyberstars.git' dark-mode:dark-mode",
+    "GIT_AUTHOR_NAME='Diego Herrera' GIT_AUTHOR_EMAIL=diego@example.com GIT_AUTHOR_DATE=2026-03-11T16:30:00+0000 GIT_COMMITTER_NAME='Diego Herrera' GIT_COMMITTER_EMAIL=diego@example.com GIT_COMMITTER_DATE=2026-03-11T16:30:00+0000 git -C '/home/student/.team' merge -q --no-ff --no-edit -m 'Merge dark mode' 'dark-mode'",
+    "git -C '/home/student/.team' push -q '/home/student/server/cyberstars.git' main",
     "git -C '/home/student/.team' push -q '/home/student/server/cyberstars.git' --delete dark-mode old-test",
     "rm -rf '/home/student/.team'"
   ]

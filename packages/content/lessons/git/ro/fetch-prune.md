@@ -1,5 +1,5 @@
 ```message
-Lukas: Am șters dark-mode și old-test de pe server, erau terminate. Dar pun pariu că git branch -r al tău încă le arată.
+Lukas: Dark mode-ul lui Diego a intrat în main, așa că am șters dark-mode de pe server, și old-test, era gata. Dar pun pariu că pe calculatorul tău apar încă, și ai chiar și propriul dark-mode, de când l-ai încercat.
 ```
 
 `git fetch` aduce commit-uri noi și branch-uri noi, dar nu șterge niciodată nimic. Așa
@@ -48,10 +48,10 @@ git config --global fetch.prune true
 
 ---
 
-## Misiune: O poză adevărată
+## Misiune: O imagine adevărată
 
-Fă ca branch-urile tale remote-tracking să fie la fel cu branch-urile de pe server.
+Fă ca lista ta cu branch-urile serverului să fie din nou adevărată și șterge branch-ul tău cu munca terminată pe server. `main`-ul tău primește și el merge-ul.
 
 **Rezultat așteptat**
 
-`git branch -r` arată doar `origin/main` și `origin/profile-page` (și `origin/HEAD`).
+`git branch -r` arată doar `origin/main` și `origin/profile-page` (și `origin/HEAD`), iar `git branch` arată doar `main`, care are merge-ul lui Diego.
