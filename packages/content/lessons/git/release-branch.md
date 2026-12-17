@@ -1,6 +1,6 @@
 ```message
 Lukas: What's on main today becomes version 2.1. I want to test it for a week, and fix only bugs on it, while Diego and Sofia keep adding things to main.
-Lukas: So make a release branch: release-2.1, from main. Set VERSION to 2.1.0 there, and push it so I can test it.
+Lukas: So I need a release branch, release-2.1, with VERSION at 2.1.0, committed as "Set the version to 2.1.0". Put it on the server so I can test it.
 ```
 
 `main` never stops: new features land on it every day. But a release, a version that
@@ -54,11 +54,8 @@ git log --oneline --graph --all --decorate -2
 
 ## Mission: Freeze 2.1
 
-Make the branch `release-2.1` from `main`. On it, set `VERSION` to `2.1.0` and commit it
-with the message `Set the version to 2.1.0`. Push the branch to the server, so it tracks
-`origin/release-2.1`.
+Make the release branch Lukas wants, with its version, and put it on the server so that your branch follows the server's.
 
 **Expected result**
 
-The server has `release-2.1`: `main`'s newest commit and your commit on top, with
-`VERSION` at `2.1.0`. The server's `main` didn't change.
+The server has `release-2.1`: `main`'s newest commit and your commit on top, with `VERSION` at `2.1.0`. The server's `main` didn't change.

@@ -54,11 +54,8 @@ Aici fiecare coleg a scris câte unul, așa că `-n` îi ordonează după nume.
 
 ## Misiune: Changelog-ul pentru 2.1
 
-Scrie `CHANGELOG.md` cu câte un rând `- <subject>` pentru fiecare commit de la `v2.0`,
-cele mai noi primele, și nimic altceva. Fă-i commit cu mesajul `Add the changelog`.
-Apoi arată cine a făcut cele mai multe commit-uri de la `v2.0`.
+Scrie `CHANGELOG.md` cu câte un rând `- <subiect>` pentru fiecare commit de la `v2.0` încoace, cel mai nou primul, și nimic altceva, și fă commit cu mesajul `Add the changelog`. Apoi află cine a făcut cele mai multe commit-uri de la `v2.0` încoace.
 
 **Rezultat așteptat**
 
-Cel mai nou commit adaugă `CHANGELOG.md` cu cele șapte rânduri, iar Git a arătat-o
-prima pe Sofia Rossi, cu 3 commit-uri.
+Cel mai nou commit adaugă changelog-ul, un rând pentru fiecare commit de la `v2.0`, iar Git a arătat cine a făcut cele mai multe commit-uri de atunci.

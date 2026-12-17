@@ -54,11 +54,8 @@ Here every teammate wrote one, so `-n` sorts them by name.
 
 ## Mission: The 2.1 Changelog
 
-Write `CHANGELOG.md` with one line `- <subject>` for each commit since `v2.0`, newest
-first, nothing else in it. Commit it with the message `Add the changelog`. Then show who
-made the most commits since `v2.0`.
+Write `CHANGELOG.md` with one line `- <subject>` for each commit since `v2.0`, newest first, nothing else in it, and commit it with the message `Add the changelog`. Then find out who made the most commits since `v2.0`.
 
 **Expected result**
 
-The newest commit adds `CHANGELOG.md` with the seven lines, and Git showed Sofia Rossi
-first, with 3 commits.
+The newest commit adds the changelog, one line per commit since `v2.0`, and Git showed who made the most commits since then.

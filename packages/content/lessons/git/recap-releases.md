@@ -1,6 +1,6 @@
 ```message
 Maya: People found a typo on 2.1: the README says "Lern to code". It's on main too.
-Lukas: Then it's 2.1.1. Fix it on the release branch, set VERSION to 2.1.1, tag it, push it all. Merge the release into main so the fix lands there too, and make me the download file.
+Lukas: Then it's 2.1.1. On the release branch: the fix as "Fix a typo in the README", then VERSION at 2.1.1 as "Set the version to 2.1.1", tagged v2.1.1 with the message "Release 2.1.1". Push it all. Then the fix goes into main too, merged, and I need the download file: ~/cyberstars-2.1.1.tar.gz, everything in a folder cyberstars-2.1.1.
 ```
 
 A patch release, a small version with only bug fixes, goes from start to download like
@@ -16,15 +16,8 @@ this:
 
 ## Mission: Version 2.1.1
 
-1. On `release-2.1`, fix `Lern` to `Learn` in `README.md`, committed as
-   `Fix a typo in the README`.
-2. Set `VERSION` to `2.1.1`, committed as `Set the version to 2.1.1`.
-3. Tag that commit `v2.1.1`, annotated, with the message `Release 2.1.1`.
-4. Push `release-2.1` and the tag.
-5. Merge `release-2.1` into `main`, and push `main`.
-6. Make `~/cyberstars-2.1.1.tar.gz` from `v2.1.1`, inside a folder `cyberstars-2.1.1`.
+Ship 2.1.1 as Lukas asked, from the release branch to the server, then bring it into `main` and make the download file.
 
 **Expected result**
 
-On the server, `release-2.1` ends with your two commits, with the annotated tag `v2.1.1`
-on the second; `main` has them, and Camille's footer too. The archive exists.
+On the server, `release-2.1` ends with your two commits, with the annotated tag `v2.1.1` on the second; `main` has them, and Camille's footer too. The archive exists.

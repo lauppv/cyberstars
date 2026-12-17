@@ -43,11 +43,10 @@ tag-urile adnotate; `--tags` le ia și pe cele simple.
 
 ---
 
-## Misiune: Dai nume build-urilor
+## Misiune: Numește build-urile
 
-Folosește `git describe` ca să-i spui lui Lukas ce versiune e commit-ul `df57833`, apoi
-numele build-ului tău de acum, marcat că are schimbări fără commit.
+Spune-i lui Lukas ce versiune e commit-ul `df57833`, în cuvinte pe care le înțeleg oamenii. Apoi dă numele build-ului tău de acum, marcat că are schimbări fără commit.
 
 **Rezultat așteptat**
 
-Git a afișat `v2.0-4-gdf57833` și `v2.0-7-g058e2f8-dirty`.
+Git a afișat ambele nume: cel pentru `df57833` și pe al build-ului tău, cu semnul pentru schimbări fără commit.

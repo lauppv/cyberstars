@@ -45,9 +45,8 @@ count; `--tags` takes the plain ones too.
 
 ## Mission: Name the Builds
 
-Use `git describe` to tell Lukas which version commit `df57833` is, and then the name of
-your own build now, marked as having uncommitted changes.
+Tell Lukas which version commit `df57833` is, in words people understand. Then give the name of your own build now, marked as having uncommitted changes.
 
 **Expected result**
 
-Git printed `v2.0-4-gdf57833` and `v2.0-7-g058e2f8-dirty`.
+Git printed both names: the one for `df57833`, and your build's, with its mark for uncommitted changes.
