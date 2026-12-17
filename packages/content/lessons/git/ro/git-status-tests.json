@@ -7,7 +7,7 @@
         "name": "git status",
         "pattern": "\\bgit\\s+status\\b"
       },
-      "expected": "modified:   style.css\nabout.html",
+      "expected": "modified:   file2\nfile4",
       "match": "contains",
       "label": "git status a arătat fișierul schimbat și pe cel nou"
     }

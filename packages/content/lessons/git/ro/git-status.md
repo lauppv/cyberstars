@@ -1,5 +1,5 @@
 ```message
-Maya: Bună dimineața! Camille ți-a lăsat ciorna ei pentru pagina „Despre” și s-a jucat cu culorile în style.css. Înainte să atingi ceva, uită-te ce vede Git.
+Maya: Bună dimineața! Camille a lucrat ieri în repo-ul nostru: a schimbat un fișier și a făcut unul nou. Înainte să atingi ceva, uită-te ce vede Git.
 ```
 
 Înainte să schimbi ceva, e bine să știi cum stau lucrurile. Git urmărește fiecare fișier
@@ -43,8 +43,8 @@ Hai să-l citim:
 
 ### Când s-a schimbat ceva
 
-În al doilea repo de exerciții, cineva a schimbat culorile din `colours.css` și a făcut
-o pagină nouă, `contact.html`. Rulează și aici `git status`:
+În al doilea repo de exerciții, cineva a schimbat `note2` și a făcut un fișier nou,
+`note4`. Rulează și aici `git status`:
 
 ```playground
 changed
@@ -55,11 +55,11 @@ On branch main
 Changes not staged for commit:
   (use "git add <file>..." to update what will be committed)
   (use "git restore <file>..." to discard changes in working directory)
-	modified:   colours.css
+	modified:   note2
 
 Untracked files:
   (use "git add <file>..." to include in what will be committed)
-	contact.html
+	note4
 
 no changes added to commit (use "git add" and/or "git commit -a")
 ```
@@ -67,19 +67,24 @@ no changes added to commit (use "git add" and/or "git commit -a")
 Acum Git arată fișierele sub niște titluri:
 
 - la "Changes not staged for commit" sunt fișierele modificate, fiecare cu `modified:`
-  în fața numelui. `colours.css` era în ultimul commit și acum e altfel;
-- la "Untracked files" sunt cele noi. `contact.html` n-a fost niciodată într-un commit.
+  în fața numelui. `note2` era în ultimul commit și acum e altfel;
+- la "Untracked files" sunt cele noi. `note4` n-a fost niciodată într-un commit.
 
 Git mai afișează și sfaturi în paranteze, cu comenzi pe care le-ai putea rula după.
 Deocamdată le poți ignora: înveți fiecare dintre comenzile alea în lecția ei.
 
-Uită-te acum la lista de fișiere de deasupra terminalului. Găsește acolo cele două
-fișiere: `colours.css` e „modificat, unstaged”, iar `contact.html` e
-„untracked”. La celelalte scrie „în commit”: sunt la fel ca în ultimul commit.
+Și `note1` și `note3`? Git nu le arată, pentru că sunt la fel ca în ultimul commit. Ca
+să vezi toate fișierele din folder, schimbate sau nu, rulează `ls`:
 
-Lista e aici doar ca să te ajute cât înveți. Pe calculatorul tău n-o s-o ai și o să
-întrebi cu `git status`. Așa că rulează întâi comanda, apoi uită-te în listă ca să vezi
-dacă ai citit bine răspunsul.
+```text
+note1
+note2
+note3
+note4
+```
+
+Deci `ls` îți arată ce fișiere sunt acolo, iar `git status` care dintre ele s-au
+schimbat.
 
 `git status` doar se uită. Nu schimbă niciodată nimic, așa că îl poți rula de câte ori
 vrei. Majoritatea programatorilor îl rulează înainte și după aproape orice altă comandă

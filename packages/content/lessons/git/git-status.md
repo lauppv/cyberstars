@@ -1,5 +1,5 @@
 ```message
-Maya: Morning! Camille left you her draft of the about page, and she was playing with the colours in style.css. Before you touch anything, have a look at what Git sees.
+Maya: Morning! Camille worked in our repository yesterday: she changed one file and made a new one. Before you touch anything, have a look at what Git sees.
 ```
 
 Before you change anything, it's good to know where things stand. Git watches every
@@ -43,8 +43,8 @@ Let's read it:
 
 ### When something changed
 
-In this second practice repository, someone changed the colours in `colours.css` and
-made a new page, `contact.html`. Run `git status` here too:
+In this second practice repository, someone changed `note2` and made a new file,
+`note4`. Run `git status` here too:
 
 ```playground
 changed
@@ -55,11 +55,11 @@ On branch main
 Changes not staged for commit:
   (use "git add <file>..." to update what will be committed)
   (use "git restore <file>..." to discard changes in working directory)
-	modified:   colours.css
+	modified:   note2
 
 Untracked files:
   (use "git add <file>..." to include in what will be committed)
-	contact.html
+	note4
 
 no changes added to commit (use "git add" and/or "git commit -a")
 ```
@@ -67,18 +67,23 @@ no changes added to commit (use "git add" and/or "git commit -a")
 Now Git lists the files under headings:
 
 - under "Changes not staged for commit" are the modified files, each with `modified:`
-  in front of its name. `colours.css` was in the last commit and is different now;
-- under "Untracked files" are the new ones. `contact.html` was never in a commit.
+  in front of its name. `note2` was in the last commit and is different now;
+- under "Untracked files" are the new ones. `note4` was never in a commit.
 
 Git also prints hints in brackets, with commands you could run next. You can ignore
 them for now: you'll learn each of those commands in its own lesson.
 
-Now look at the list of files above the terminal. Find the two files there: `colours.css` is "modified, not staged" and `contact.html` is
-"untracked". The other files say "committed": they are the same as in the last commit.
+And `note1` and `note3`? Git doesn't list them, because they are the same as in the
+last commit. To see every file in the folder, changed or not, run `ls`:
 
-The list is here only to help you while you learn. On your own computer you won't have
-it, and you will ask `git status`. So run the command first, then use the list to check
-that you read the answer right.
+```text
+note1
+note2
+note3
+note4
+```
+
+So `ls` shows which files are there, and `git status` shows which of them changed.
 
 `git status` only looks. It never changes anything, so you can run it as often as you
 like. Most programmers run it before and after almost every other Git command, the way

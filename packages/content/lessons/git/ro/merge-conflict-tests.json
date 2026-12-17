@@ -8,21 +8,15 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p main:index.html | grep -c '<h1>CyberStars Academy</h1>'",
-      "expected": "1",
-      "label": "index.html de după merge are titlul Camillei"
+      "cmd": "git -C cyberstars cat-file -p main:file1",
+      "expected": "one, as Camille wrote it",
+      "label": "file1 de după merge are rândul Camillei și nimic altceva"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p main:index.html | grep -cE '^(<<<<<<<|=======|>>>>>>>)'",
-      "expected": "0",
-      "label": "Nu a mai rămas niciun marcaj de conflict în el"
-    },
-    {
-      "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p main:index.html | grep -c '<footer>'",
-      "expected": "1",
-      "label": "Restul paginii e tot acolo"
+      "cmd": "git -C cyberstars cat-file -p main:file2",
+      "expected": "two",
+      "label": "Celelalte fișiere sunt tot acolo"
     }
   ]
 }

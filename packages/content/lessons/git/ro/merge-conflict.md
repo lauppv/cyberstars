@@ -1,23 +1,23 @@
 ```message
-Camille: Am schimbat titlul în CyberStars Academy pe new-title. Îl poți face merge în main?
-Diego: Stai, am schimbat și eu titlul, pe main! Cu majuscule.
-Maya: Am vorbit despre asta: câștigă titlul Camillei. Fă merge și păstrează CyberStars Academy.
+Camille: Am schimbat rândul din file1 pe branch-ul meu, edit-file1. Îl poți face merge în main?
+Diego: Stai, am schimbat și eu același rând, pe main!
+Maya: Am vorbit despre asta: câștigă rândul Camillei. Fă merge și păstrează versiunea ei de file1.
 ```
 
 Și dacă ambele branch-uri au schimbat **aceleași rânduri**? Atunci Git nu poate ști ce
 versiune vrei. Se oprește în mijlocul merge-ului și îți spune:
 
-Încearcă în locul de joacă. În repo-ul lui de exerciții, Camille a schimbat titlul paginii
-principale în "Hello there" pe un branch, `greeting`, iar Diego a schimbat același rând
-în "Welcome!" pe `main`. Pe `main`, rulează `git merge greeting`:
+Încearcă în locul de joacă. În repo-ul lui de exerciții, `note1` are un singur rând.
+Camille l-a schimbat în "Hello there" pe un branch, `greeting`, iar Diego a schimbat
+același rând în "Welcome!" pe `main`. Pe `main`, rulează `git merge greeting`:
 
 ```playground
 two-titles
 ```
 
 ```text
-Auto-merging home.html
-CONFLICT (content): Merge conflict in home.html
+Auto-merging note1
+CONFLICT (content): Merge conflict in note1
 Automatic merge failed; fix conflicts and then commit the result.
 ```
 
@@ -26,14 +26,14 @@ să decizi tu, pentru că e proiectul tău, nu al lui Git.
 
 ### În fișier
 
-Git scrie ambele versiuni în fișier, între niște rânduri-marcaj. `cat home.html` în
-locul de joacă le arată:
+Git scrie ambele versiuni în fișier, între niște rânduri-marcaj. `cat note1` în locul
+de joacă le arată:
 
 ```text
 <<<<<<< HEAD
-  <h1>Welcome!</h1>
+Welcome!
 =======
-  <h1>Hello there</h1>
+Hello there
 >>>>>>> greeting
 ```
 
@@ -41,10 +41,17 @@ locul de joacă le arată:
 - între `=======` și `>>>>>>> greeting` e partea pe care o aduci, aici branch-ul
   `greeting`.
 
-Deschide fișierul, în panoul de fișiere sau în orice editor, și fă-l să spună ce
-trebuie: păstrează o parte, cealaltă parte sau un amestec din ambele. Apoi șterge cele
-trei rânduri-marcaj. Nimic altceva din fișier nu e atins. În lista de
-fișiere, la un astfel de fișier scrie „în conflict”.
+Acum fă fișierul să spună ce trebuie: o parte, cealaltă parte sau un amestec din
+ambele, fără niciun rând-marcaj rămas. Fișierul are un singur rând, așa că îl poți
+scrie din nou din terminal, cu `echo`:
+
+```bash
+echo "Hello there" > note1
+```
+
+`echo` afișează textul dintre ghilimele, iar `>` îl trimite în fișier în loc de ecran.
+Ce era în fișier, cu marcaje cu tot, e înlocuit. Rulează `cat note1` ca să verifici că
+a rămas doar rândul tău.
 
 ### Termini merge-ul
 
@@ -52,24 +59,30 @@ Spune-i lui Git că ai rezolvat conflictul punând fișierul în staging, apoi f
 Git are deja pregătit un mesaj pentru commit-ul de merge, iar `--no-edit` îl păstrează:
 
 ```bash
-git add home.html
+git add note1
 git commit --no-edit
 ```
 
-`git status` arată fiecare fișier încă în conflict la "Unmerged paths", așa că e mereu
-clar ce mai e de făcut.
+Cât timp un merge e oprit, `git status` arată fiecare fișier încă în conflict la
+"Unmerged paths", așa că e mereu clar ce mai e de făcut:
 
-Când vrei o parte întreagă, există o scurtătură: `git checkout --ours home.html` ia
-versiunea fișierului de pe branch-ul tău, iar `git checkout --theirs home.html` pe cea
-de pe celălalt branch.
+```text
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   note1
+```
+
+Când vrei o parte întreagă, există o scurtătură: `git checkout --ours note1` ia
+versiunea fișierului de pe branch-ul tău, iar `git checkout --theirs note1` pe cea de
+pe celălalt branch.
 
 ---
 
-## Misiune: Un singur titlu
+## Misiune: O singură versiune
 
-Fă merge la `new-title` în `main` și păstrează titlul Camillei, `CyberStars Academy`.
+Fă merge la `edit-file1` în `main` și păstrează rândul Camillei din `file1`.
 
 **Rezultat așteptat**
 
-`main` are un commit de merge, iar `index.html` din el are
-`<h1>CyberStars Academy</h1>`, fără niciun marcaj de conflict rămas.
+`main` are un commit de merge, iar `file1` din el are doar `one, as Camille wrote it`,
+fără niciun marcaj de conflict rămas.

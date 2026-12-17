@@ -49,12 +49,12 @@ history
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Change note1"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Add note3"
         }
       ],
       "branches": {
@@ -71,12 +71,12 @@ history
           "parents": [
             "c0"
           ],
-          "subject": "Add a footer"
+          "subject": "Change note1"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Make the title bigger"
+          "subject": "Add note3"
         }
       ],
       "branches": {

@@ -8,15 +8,15 @@
     },
     {
       "kind": "file_contains",
-      "path": "quiz/quiz.js",
-      "text": "What does print() do?",
-      "label": "quiz.js al Camillei e cum l-a lăsat ea"
+      "path": "quiz/file1",
+      "text": "question one",
+      "label": "file1 al Camillei e cum l-a lăsat ea"
     },
     {
       "kind": "file_contains",
-      "path": "quiz/index.html",
-      "text": "<h1>Daily Quiz</h1>",
-      "label": "index.html al Camillei e cum l-a lăsat ea"
+      "path": "quiz/file2",
+      "text": "question two",
+      "label": "file2 al Camillei e cum l-a lăsat ea"
     }
   ],
   "requires": [

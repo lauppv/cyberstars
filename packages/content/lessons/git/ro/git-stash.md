@@ -35,8 +35,8 @@ Hai să citim răspunsul lui Git:
   `017afad`.
 
 Schimbările tale pleacă din folder și ajung într-un loc sigur, **stash**-ul. Folderul e
-din nou curat, exact ca în ultimul commit. În lista de fișiere nu mai e nimic
-„modificat”. Ca să vezi ce ai pus deoparte, rulează `git stash list`:
+din nou curat, exact ca în ultimul commit: `git status` spune `nothing to commit,
+working tree clean`. Ca să vezi ce ai pus deoparte, rulează `git stash list`:
 
 ```text
 stash@{0}: WIP on main: 017afad Add a lesson about loops
@@ -48,8 +48,8 @@ Acum fă ce ai de făcut. Când ai terminat, adu-ți munca înapoi:
 git stash pop
 ```
 
-`pop` pune schimbările înapoi în folder și le scoate din stash.
-`home.html` e din nou „modificat, unstaged”, iar `git stash list` nu mai afișează nimic.
+`pop` pune schimbările înapoi în folder și le scoate din stash. `git status` arată din
+nou `modified:   home.html`, iar `git stash list` nu mai afișează nimic.
 
 ```places
 {
@@ -110,6 +110,9 @@ pui și pe el deoparte: `git stash -u`. Îl exersezi puțin mai târziu.
 Pune deoparte munca la meniu, schimbă `Lern` în `Learn` în `README.md` și fă commit
 doar cu fix-ul ăsta, cu mesajul `Fix a typo in the README`. Apoi adu-ți înapoi munca la
 meniu.
+
+`README.md` are un singur rând, așa că scrie-l din nou cu `echo`, ca la un conflict de
+merge.
 
 **Rezultat așteptat**
 

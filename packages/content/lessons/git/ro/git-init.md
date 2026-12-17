@@ -6,7 +6,8 @@ transformi un folder în repository, folosești **git init**. „Init” vine de
 inițializare: să pregătești ceva ca să poată porni. Îl rulezi în folder.
 
 Încearcă întâi pe un folder al tău. În locul de joacă de mai jos e un folder numit
-`notes`, cu două fișiere mici și fără repository. Intră în el și pregătește-l:
+`notes`, cu două fișiere mici, `note1` și `note2`, și fără repository. Intră în el și
+pregătește-l:
 
 ```bash
 cd notes
@@ -28,8 +29,25 @@ cu un punct, deci e ascuns: un `ls` simplu nu-l arată, dar `ls -a` da. Încearc
 amândouă în locul de joacă. În folderul ascuns ăsta ține Git totul: fiecare commit,
 fiecare setare, tot istoricul proiectului. Fișierele tale rămân exact unde erau.
 
-Uită-te și deasupra terminalului din locul de joacă. Înainte de `git init` scria că
-folderul nu e într-un repository Git. După, acolo e locul listei de fișiere.
+Acum întreabă-l pe Git cum arată folderul, cu `git status`. Înainte de `git init`, Git
+spune doar că ăsta e `not a git repository` (nu e un repository Git). După, Git
+răspunde:
+
+```text
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	note1
+	note2
+
+nothing added to commit but untracked files present (use "git add" to track)
+```
+
+Acum Git vede ambele fișiere, dar încă nu are grijă de ele. Înveți să citești răspunsul
+ăsta în lecția următoare.
 
 Nu schimba niciodată nimic de mână în `.git`. Comenzile lui Git fac asta pentru tine, în
 siguranță. Arunci o privire înăuntru peste câteva lecții.
@@ -58,4 +76,5 @@ trebuie să rămână cum sunt.
 
 **Rezultat așteptat**
 
-`quiz` are propriul folder `.git`, lângă cele două fișiere ale Camillei.
+`quiz` are propriul folder `.git`, lângă cele două fișiere ale Camillei, `file1` și
+`file2`.

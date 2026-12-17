@@ -3,7 +3,7 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars rev-parse --short dark-mode",
-      "expected": "5314f7f",
+      "expected": "188bc68",
       "label": "dark-mode is on the commit you were on"
     },
     {
