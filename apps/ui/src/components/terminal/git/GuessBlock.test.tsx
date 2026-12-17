@@ -66,6 +66,13 @@ describe('GuessBlock', () => {
     expect(document.querySelector('[data-result]')).toBeNull();
   });
 
+  it('keeps each hidden radio inside its own picture, so focusing it scrolls nothing away', () => {
+    render(shown([]));
+    for (const radio of screen.getAllByRole('radio')) {
+      expect(radio.closest('label')).toHaveClass('relative');
+    }
+  });
+
   it('takes a pick, which can change until the command runs', () => {
     render(shown([]));
     fireEvent.click(choice('A'));
