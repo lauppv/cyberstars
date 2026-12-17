@@ -26,7 +26,7 @@ Live at [cyberstars.app](https://cyberstars.app), in English and Romanian.
 - **Step-by-step visuals** of arrays, linked lists, trees, graphs and stacks, some asking you to predict the next step
 - **An AI tutor** that nudges you toward the answer without handing it over
 - **Progress**: XP, levels, badges, a placement test, and Laniakea, a space game that quizzes you on what you've learned
-- **Community**: a forum, messages and notifications
+- **Community**: messages, connections and notifications
 - **Sandboxed**: your code runs in locked-down Docker containers on the server, never in your browser
 
 ## Run it locally
