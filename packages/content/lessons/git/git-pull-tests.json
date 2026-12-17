@@ -2,15 +2,21 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars rev-parse --short main",
-      "expected": "2e8340b",
-      "label": "Your main is on the server's newest commit"
+      "cmd": "(git -C cyberstars rev-parse main; git -C server/cyberstars.git rev-parse main) | sort -u | wc -l",
+      "expected": "1",
+      "label": "Your main and the server's are the same"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars rev-list --merges --count main",
       "expected": "0",
-      "label": "No merge commit was needed"
+      "label": "No merge commit was made"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short about-page",
+      "expected": "112055c",
+      "label": "about-page did not move"
     }
   ]
 }

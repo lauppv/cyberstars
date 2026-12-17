@@ -1,6 +1,6 @@
 ```message
 You: I tried to push my about page and the server said no. Did I break something?
-Lukas: Nope, that's me, I pushed a README change a minute ago. Pull first, then push again.
+Lukas: Nope. Read what it says: it tells you what happened, and what to do.
 ```
 
 Here is what happened. The server's `main` moved since you last pulled: it has a commit
@@ -70,10 +70,8 @@ avoid the merge commit, the safe way.
 
 ## Mission: Second Try
 
-Get your commit `Add the about page` onto the team's server, without losing Lukas's
-README change.
+Get your commit `Add the about page` onto the team's server, without losing anybody's work.
 
 **Expected result**
 
-The server's `main` has both your commit and Lukas's, and `git status` says your
-branch is up to date.
+The server's `main` has both your commit and Lukas's, and `git status` says your branch is up to date.

@@ -1,5 +1,5 @@
 ```message
-Oliver: OK, acum poți să-mi iei commit-urile. Adu-le în main-ul tău, ca să lucrezi pe cea mai nouă versiune.
+Oliver: Gata, acum poți lua commit-urile noastre noi. Adu-le în main-ul tău, ca următoarea treabă s-o începi de la cea mai nouă versiune. Branch-ul tău about-page poate să aștepte, lasă-l cum e.
 ```
 
 **git pull** face două lucruri la rând: un `git fetch`, apoi un merge al branch-ului de
@@ -55,9 +55,8 @@ cât copia ta se depărtează mai puțin de server, cu atât ai mai puține surp
 
 ## Misiune: La zi
 
-Adu commit-urile noi de pe server în branch-ul tău `main`.
+Adu commit-urile noi de pe server în `main`-ul tău. Branch-ul tău `about-page` rămâne cum e.
 
 **Rezultat așteptat**
 
-Branch-ul tău `main` e pe același commit ca main-ul de pe server, iar `git status`
-spune că branch-ul tău e la zi.
+`main`-ul tău e pe același commit ca cel de pe server, fără commit de merge, iar `about-page` nu s-a mișcat.

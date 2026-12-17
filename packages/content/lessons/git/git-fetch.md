@@ -1,5 +1,5 @@
 ```message
-Oliver: I pushed two commits this morning, and Sofia one of them. Have a look before you start, but don't change your main yet, you're in the middle of something.
+Oliver: I pushed a commit this morning, and Sofia pushed one too. Before you start, which files did we change? Don't change your main yet, you're in the middle of something.
 ```
 
 Your teammates push while you work, so the server gets ahead of you. **git fetch**
@@ -60,8 +60,8 @@ thing in the morning, like reading the news.
 
 ## Mission: What's New?
 
-Download the new commits from the server. Your `main` must stay where it is.
+Find out which files the server's new commits change, without moving your `main`.
 
 **Expected result**
 
-`origin/main` is on the server's newest commit, two commits ahead of your `main`.
+The names of the files the new commits change, and your `main` where it was.

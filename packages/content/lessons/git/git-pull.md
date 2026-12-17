@@ -1,5 +1,5 @@
 ```message
-Oliver: OK, now you can take my commits. Bring them into your main, so you work on the newest version.
+Oliver: OK, now you can take our new commits. Bring them into your main, so you'll start your next work from the newest version. Your about-page branch can wait, leave it as it is.
 ```
 
 **git pull** does two things in a row: a `git fetch`, then a merge of the server's
@@ -55,9 +55,8 @@ copy drifts away from the server, the fewer surprises you get.
 
 ## Mission: Up to Date
 
-Bring the server's new commits into your `main`.
+Bring the server's new commits into your `main`. Your `about-page` branch stays as it is.
 
 **Expected result**
 
-Your `main` is on the same commit as the server's, and `git status` says your branch
-is up to date.
+Your `main` is on the same commit as the server's, with no merge commit, and `about-page` didn't move.

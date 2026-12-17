@@ -1,5 +1,5 @@
 ```message
-Oliver: Am făcut push la două commit-uri azi-dimineață, unul dintre ele e al Sofiei. Aruncă o privire înainte să începi, dar nu-ți schimba încă main-ul, ești în mijlocul a ceva.
+Oliver: Am dat push la un commit azi-dimineață, și Sofia a dat push la unul. Înainte să începi: ce fișiere am schimbat? Nu-ți schimba main-ul încă, ești în mijlocul a ceva.
 ```
 
 Colegii tăi fac push în timp ce tu lucrezi, așa că serverul ajunge înaintea ta.
@@ -60,9 +60,8 @@ fetch la prima oră a dimineții, cum citești știrile.
 
 ## Misiune: Ce e nou?
 
-Descarcă commit-urile noi de pe server. Branch-ul tău `main` trebuie să rămână unde e.
+Află ce fișiere schimbă commit-urile noi de pe server, fără să-ți muți `main`-ul.
 
 **Rezultat așteptat**
 
-`origin/main` e pe cel mai nou commit de pe server, cu două commit-uri înaintea
-branch-ului tău `main`.
+Numele fișierelor pe care le schimbă commit-urile noi, iar `main`-ul tău rămâne unde era.

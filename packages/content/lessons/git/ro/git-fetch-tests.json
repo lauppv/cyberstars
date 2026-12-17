@@ -1,6 +1,16 @@
 {
   "checks": [
     {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "pattern": "\\bgit\\s+(diff|log|show)\\b"
+      },
+      "expected": "leaderboard.txt\nlessons/variables.md",
+      "match": "contains",
+      "label": "Git a afișat fișierele pe care le schimbă commit-urile noi"
+    },
+    {
       "kind": "command_output",
       "cmd": "git -C cyberstars rev-parse --short origin/main",
       "expected": "2e8340b",

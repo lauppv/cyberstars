@@ -1,6 +1,6 @@
 ```message
-You: Am încercat să fac push la pagina mea „Despre” și serverul a zis nu. Am stricat ceva?
-Lukas: Deloc, sunt eu, am făcut push acum un minut la o schimbare în README. Dă întâi pull, apoi încearcă din nou push-ul.
+You: Am încercat să dau push la pagina despre echipă și serverul a zis nu. Am stricat ceva?
+Lukas: Nu. Citește ce scrie: îți spune ce s-a întâmplat și ce să faci.
 ```
 
 Iată ce s-a întâmplat. `main`-ul serverului s-a mutat de când ai dat ultima oară pull:
@@ -70,10 +70,8 @@ următoare vezi cum eviți commit-ul de merge, pe calea sigură.
 
 ## Misiune: A doua încercare
 
-Pune commit-ul tău `Add the about page` pe serverul echipei, fără să pierzi schimbarea
-lui Lukas din README.
+Pune commit-ul tău `Add the about page` pe serverul echipei, fără să pierzi munca nimănui.
 
 **Rezultat așteptat**
 
-`main` de pe server are și commit-ul tău, și pe al lui Lukas, iar `git status` spune
-că branch-ul tău e la zi.
+`main` de pe server are și commit-ul tău, și pe al lui Lukas, iar `git status` spune că branch-ul tău e la zi.
