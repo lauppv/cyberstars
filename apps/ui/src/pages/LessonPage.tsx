@@ -830,7 +830,7 @@ export function LessonPage() {
   // Dev mode's sidebar button, first on the left, before the lesson's tabs
   const sidebarButton =
     devMode && sidebar && !inTour ? <DevModeNav onOpen={() => setMenuOpen(false)} /> : null;
-  // and the set's contents right after the tabs, on every lesson but the
+  // and the set's contents at the bar's far right, on every lesson but the
   // tour's, which holds a new account on it
   const contentsButton =
     course && !inTour ? (

@@ -505,7 +505,7 @@ function ProjectView({
             style={{ '--split': `${hSplitShown.size}%` } as CSSProperties}
             className={`${activeTab === 'project' ? 'flex' : 'hidden'} @2xl:flex w-full @2xl:w-[var(--split)] @2xl:flex-none min-w-0 flex-col bg-[var(--panel-bg)]`}
           >
-            {/* Its bar, as a lesson's: the contents button after the tab, and
+            {/* Its bar, as a lesson's: the contents button at its far right, and
                 with no topbar in dev mode the sidebar's button before it */}
             <PanelTabs
               className="hidden @2xl:flex shrink-0 px-3"

@@ -18,8 +18,8 @@ interface PanelTabsProps<K extends string> extends Omit<
   // Something on the bar before the tabs, outside the tab list (dev mode's
   // sidebar button)
   lead?: ReactNode;
-  // Something on the bar right after the tabs, outside the tab list (the
-  // set's contents button)
+  // Something at the bar's far end, outside the tab list (the set's
+  // contents button)
   after?: ReactNode;
   // Something on the bar after the tabs, at its far end (the tour's skip
   // button)
@@ -73,7 +73,7 @@ export function PanelTabs<K extends string>({
     <div className={`flex gap-1 border-b border-[var(--border)] ${className}`}>
       {lead && <div className="shrink-0 flex items-center">{lead}</div>}
       {list}
-      {after && <div className="shrink-0 flex items-center pr-2">{after}</div>}
+      {after && <div className="shrink-0 ml-auto flex items-center pr-2">{after}</div>}
       {trail && <div className="shrink-0 flex items-center pr-2">{trail}</div>}
     </div>
   );

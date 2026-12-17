@@ -48,7 +48,7 @@ interface WebWorkspaceProps {
   // The button first on the left, before Lesson and Code: dev mode's sidebar
   // button
   barButtons?: ReactNode;
-  // The lesson's contents, right after Lesson and Code
+  // The lesson's contents, at the far right of the bar
   contentsButton?: ReactNode;
   // Dev mode is on: the IDE keeps splits of its own, saved on the device
   devMode?: boolean;
@@ -584,8 +584,9 @@ export default function WebWorkspace({
                   ariaLabel={t('web.side')}
                 />
               )}
-              {contentsButton}
             </div>
+            {/* The set's contents at the bar's far end, as on every lesson */}
+            {contentsButton && <div className="hidden @2xl:flex ml-auto">{contentsButton}</div>}
             {!wide && <div className="ml-auto">{actions}</div>}
           </div>
           <div ref={panesRef} className="flex-1 min-h-0 flex">
