@@ -1,5 +1,5 @@
 ```message
-Lukas: Luna trecută a scăpat de două ori un console.log într-un commit. Așa că am scris un hook care îl refuză, e în hooks/pre-commit. Pornește-l în repository-ul tău, apoi fă commit la pagina de quiz. Încă are un console.log, o să vezi.
+Lukas: De două ori luna trecută a scăpat un console.log într-un commit. Așa că am scris un hook care îl refuză, e în hooks/. Pornește hook-urile echipei în repository-ul tău, apoi fă commit cu pagina ta de quiz.
 ```
 
 Un **hook** e un script pe care Git îl rulează singur, într-un anumit moment al muncii
@@ -67,14 +67,10 @@ rarele dăți când chiar asta vrei.
 
 ---
 
-## Misiune: Hook-ul la lucru
+## Misiune: Hook-ul la treabă
 
-Pornește hook-urile echipei în repository-ul ăsta. Apoi fă commit la pagina de quiz din
-`quiz/`: când hook-ul o refuză, scoate `console.log` și fă din nou commit. `quiz.js` are
-un singur rând: `cat quiz/quiz.js` ți-l arată, iar `echo` îl poate scrie din nou fără
-partea care trebuie să plece.
+Pornește hook-urile echipei în repository-ul ăsta, apoi pune pagina de quiz din `quiz/` într-un commit, așa cum o vrea hook-ul. `quiz.js` are un singur rând.
 
 **Rezultat așteptat**
 
-Hook-ul ți-a refuzat prima încercare cu mesajul lui, iar cel mai nou commit are quiz-ul
-fără niciun `console.log`.
+Hook-ul a refuzat o încercare cu mesajul lui, iar cel mai nou commit are quiz-ul fără niciun `console.log`.

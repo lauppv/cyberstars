@@ -1,5 +1,5 @@
 ```message
-Diego: Scrii git log --oneline --graph --all de douăzeci de ori pe zi, te-am văzut. Fă-ți un alias, ca noi toți. Al meu e git lg.
+Diego: Scrii comanda aia lungă de log de douăzeci de ori pe zi, te-am văzut: cea care desenează toate branch-urile, un rând pe commit. Fă-o din două litere, ca noi toți. A mea e git lg.
 ```
 
 Un **alias** e un nume scurt pe care îl dai unei comenzi Git pe care o folosești des, ca
@@ -50,8 +50,8 @@ Cu `--global`, un alias merge în fiecare repository. Iată câteva pe care le f
 
 ## Misiune: git lg
 
-Fă un alias global `lg` pentru `log --oneline --graph --all` și folosește-l.
+Fă un alias global `lg` pentru comanda de log la care se gândește Diego și folosește-l.
 
 **Rezultat așteptat**
 
-`git lg` arată istoricul fiecărui branch ca un graf, câte un rând pe commit.
+`git lg` arată istoricul tuturor branch-urilor ca un grafic cu un rând pe commit.

@@ -1,5 +1,5 @@
 ```message
-Maya: Pentru commit-urile CyberStars, te rog să folosești adresa de echipă, you@cyberstars.example. Dar doar în repository-ul ăsta: celelalte proiecte ale tale să rămână cu adresa ta.
+Maya: Commit-urile din proiectele tale personale arată acum adresa ta de CyberStars, you@cyberstars.example! Adresa aia e doar pentru repository-ul ăsta. În rest, ești you@example.com. Poți să rezolvi?
 ```
 
 Îți amintești de `--global` din lecția despre `git config`? E unul din trei niveluri. Git
@@ -51,13 +51,10 @@ doua tot `you@example.com`.
 
 ---
 
-## Misiune: O adresă de echipă, doar aici
+## Misiune: Adresa echipei doar aici
 
-Fă în așa fel încât commit-urile tale din repository-ul ăsta să folosească emailul
-`you@cyberstars.example`, iar toate celelalte repository-uri să rămână cu
-`you@example.com`.
+Află unde e setat acum email-ul tău și repară: `you@cyberstars.example` doar în repository-ul ăsta, `you@example.com` în toate celelalte.
 
 **Rezultat așteptat**
 
-În repository-ul ăsta, emailul tău e `you@cyberstars.example`; emailul tău global e tot
-`you@example.com`.
+În repository-ul ăsta email-ul tău e `you@cyberstars.example`; în rest e `you@example.com`.

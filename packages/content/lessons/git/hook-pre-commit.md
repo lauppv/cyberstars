@@ -1,5 +1,5 @@
 ```message
-Lukas: Twice last month a console.log slipped into a commit. So I wrote a hook that refuses it, it's in hooks/pre-commit. Turn it on in your repository, then commit your quiz page. It still has a console.log, you'll see.
+Lukas: Twice last month a console.log slipped into a commit. So I wrote a hook that refuses it, it's in hooks/. Turn the team's hooks on in your repository, then commit your quiz page.
 ```
 
 A **hook** is a script that Git runs at a certain moment of its work, on its own, like
@@ -68,12 +68,8 @@ time you really mean it.
 
 ## Mission: The Hook at Work
 
-Turn on the team's hooks in this repository. Then commit the quiz page in `quiz/`: when
-the hook refuses it, take the `console.log` out and commit again. `quiz.js` has one
-line: `cat quiz/quiz.js` shows it, and `echo` can write it again without the part that
-has to go.
+Turn on the team's hooks in this repository, then get the quiz page in `quiz/` committed, the way the hook wants it. `quiz.js` is one line long.
 
 **Expected result**
 
-The hook refused your first try with its message, and the newest commit has the quiz
-without any `console.log`.
+The hook refused a try with its message, and the newest commit has the quiz without any `console.log`.
