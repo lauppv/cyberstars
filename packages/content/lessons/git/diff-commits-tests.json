@@ -4,12 +4,21 @@
       "kind": "printed",
       "by": {
         "kind": "command",
-        "name": "git diff",
         "pattern": "\\bgit\\s+diff\\b"
       },
       "expected": "file1\nfile2\nfile5",
       "match": "exact",
-      "label": "git diff listed the files changed since the deploy, by name only"
+      "label": "git diff listed the files the deploy changes"
+    },
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "pattern": "\\bgit\\s+diff\\b.*\\bfile2\\b"
+      },
+      "expected": "-two, in red\n+two, in blue, dark",
+      "match": "contains",
+      "label": "git diff showed file2's change"
     }
   ]
 }

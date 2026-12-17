@@ -4,12 +4,11 @@
       "kind": "printed",
       "by": {
         "kind": "command",
-        "name": "git show",
-        "pattern": "\\bgit\\s+show\\s+\\S+:(\\./)?file1\\b"
+        "pattern": "\\bgit\\s+show\\s+\\S+:(\\./)?file2\\b"
       },
-      "expected": "one, longer",
+      "expected": "two, longer",
       "match": "contains",
-      "label": "git show a afișat file1 așa cum era înainte de \"Say that file1 is free\""
+      "label": "git show a afișat file2 cum era înainte de roșu"
     }
   ]
 }

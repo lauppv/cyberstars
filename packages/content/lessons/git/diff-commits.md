@@ -1,5 +1,5 @@
 ```message
-Lukas: And which files will the next deploy change? Only the names, so I know what to check.
+Lukas: And what will the next deploy change? Which files, and what exactly happens to file2? The live site still runs my deploy-address commit.
 ```
 
 `git diff` can also compare two commits. It shows what changed on the way from the
@@ -42,9 +42,8 @@ Add a path to compare only some files: `git diff HEAD~3 HEAD -- note1`.
 
 ## Mission: What the Deploy Will Change
 
-List only the names of the files that changed between `Add file6` and the
-newest commit.
+Between the live commit and the newest one, list the names of the files that changed. Then show only `file2`'s change between the same two commits.
 
 **Expected result**
 
-The names of the files the next deploy changes, one a line.
+The names of the files the next deploy changes, one a line, and then `file2`'s change on its own.

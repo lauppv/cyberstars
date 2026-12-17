@@ -4,18 +4,17 @@
       "kind": "printed",
       "by": {
         "kind": "command",
-        "name": "git log",
         "pattern": "\\bgit\\s+log\\b"
       },
       "expected": "48620a9 Change file5\nc210ac5 Make file1 and file2 dark\ndac0de2 Fix the colour in file2",
       "match": "exact",
-      "label": "git log listed the commits after the deploy, and only them"
+      "label": "git log listed the commits after the live one"
     }
   ],
   "requires": [
     {
       "kind": "command",
-      "name": "a range",
+      "name": "..",
       "pattern": "\\.\\."
     }
   ]

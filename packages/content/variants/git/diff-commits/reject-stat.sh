@@ -1,1 +1,0 @@
-git diff --stat 7a43f7b HEAD

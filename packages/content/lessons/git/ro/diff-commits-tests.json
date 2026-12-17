@@ -4,12 +4,21 @@
       "kind": "printed",
       "by": {
         "kind": "command",
-        "name": "git diff",
         "pattern": "\\bgit\\s+diff\\b"
       },
       "expected": "file1\nfile2\nfile5",
       "match": "exact",
-      "label": "git diff a afișat fișierele schimbate de la deploy, doar după nume"
+      "label": "git diff a afișat fișierele pe care le schimbă deploy-ul"
+    },
+    {
+      "kind": "printed",
+      "by": {
+        "kind": "command",
+        "pattern": "\\bgit\\s+diff\\b.*\\bfile2\\b"
+      },
+      "expected": "-two, in red\n+two, in blue, dark",
+      "match": "contains",
+      "label": "git diff a arătat schimbarea lui file2"
     }
   ]
 }
