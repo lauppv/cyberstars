@@ -251,7 +251,7 @@
     "completedAlgoToday": "You've solved today's challenge.",
     "marketing": {
       "title": "Learn to code <1>for free</1>",
-      "subtitle": "<1>Python</1>, <3>Java</3>, <5>C</5>, <7>Linux</7>, <9>Git</9> and <11>web development</11>, right in your browser.",
+      "subtitle": "<1>Python</1>, <3>Java</3>, <5>C</5>, <7>Linux</7>, <9>Git</9>, <11>web development</11> and <13>embedded programming</13>, right in your browser.",
       "startLearning": "Start learning",
       "noInstall": "Nothing to install",
       "signIn": "Sign in"
@@ -372,7 +372,7 @@
       "title": "What's inside",
       "courses": {
         "title": "Courses",
-        "text": "Python, Java, C, Linux, Git and web development, from your first print to processes and threads, then Trees and Graphs in Python, Java and C.",
+        "text": "Python, Java, C, Linux, Git, web development and embedded programming, from your first print to processes and threads, then Trees and Graphs in Python, Java and C.",
         "picture": "Each course with its number of lessons: Python, Java, C, Trees and Graphs, Linux, Git and Web Development."
       },
       "algorithms": {
@@ -399,6 +399,11 @@
         "title": "Git",
         "text": "Join the team that builds CyberStars and learn Git on its code, in a real terminal, with the commands a programmer types every day.",
         "picture": "A Git lesson: git merge leaderboard-colors in the terminal, then the commit graph with the merge commit on main and the branch it brought in."
+      },
+      "embedded": {
+        "title": "Embedded Programming",
+        "text": "Write C for an Arduino and drive a rover on Mars with it: its motors, its sensors and its lights, on the Arduino's own chip, running in your browser.",
+        "picture": "An embedded lesson: a sketch that asks the distance sensor in every round and lights the LED when something is nearer than one metre, and the rover on Mars, its sensor pinging the rock ahead."
       },
       "projects": {
         "title": "Projects",
@@ -1944,9 +1949,9 @@
   },
   "seo": {
     "landingTitle": "Learn to code for free, no card needed | CyberStars",
-    "landingDescription": "Totally free: no card, nothing to install. Learn Python, Java, C, Linux, Git and the web by doing: write code in your browser and test it right away.",
+    "landingDescription": "Totally free: no card, nothing to install. Learn Python, Java, C, Linux, Git, the web and embedded by doing: write code in your browser and test it.",
     "coursesTitle": "Free coding courses, no card needed | CyberStars",
-    "coursesDescription": "Totally free, no card: short lessons in Python, Java, C, Linux, Git and web development. Learn by doing: write code in your browser and test it.",
+    "coursesDescription": "Totally free, no card: short lessons in Python, Java, C, Linux, Git, web and embedded. Learn by doing: write code in your browser and test it.",
     "courseTitle": "Learn {{course}} for free, no card needed | CyberStars",
     "free": "Free, no card.",
     "lessonTitle": "{{lesson}} in {{course}}: free lesson, no card | CyberStars",

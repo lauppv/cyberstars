@@ -1,3 +1,5 @@
+import { statSync } from 'node:fs';
+import path from 'node:path';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
@@ -39,6 +41,7 @@ describe('FeaturesSection', () => {
       'Courses',
       'Web Development',
       'Git',
+      'Embedded Programming',
       'Projects',
       'Algorithm challenges',
       'Linux terminal',
@@ -56,6 +59,7 @@ describe('FeaturesSection', () => {
     const pinned = Array.from(document.querySelectorAll('[data-picture]'));
     expect(pinned.map((p) => p.getAttribute('aria-hidden'))).toEqual([
       'false',
+      'true',
       'true',
       'true',
       'true',
@@ -121,6 +125,27 @@ describe('FeaturesSection', () => {
     expect(within(picture).getByTitle('leaderboard-colors')).toBeDefined();
     expect(within(picture).getByText('HEAD →')).toBeDefined();
     expect(within(picture).getByTitle('main')).toBeDefined();
+  });
+
+  it("shows Embedded Programming as Coming soon while the course is in preview, its picture a lesson text's sketch and the rover", () => {
+    renderSection();
+    const row = parts().getByRole('heading', { name: 'Embedded Programming' }).closest('li')!;
+    expect(within(row).getByText('Coming soon')).toBeDefined();
+    expect(within(row).queryByText('New')).toBeNull();
+    expect(row).toHaveTextContent(/drive a rover on Mars/);
+    const picture = within(row).getByRole('img', { name: /An embedded lesson: a sketch/ });
+    expect(picture).toHaveTextContent('sketch.ino');
+    expect(picture).toHaveTextContent('return pulseIn(ECHO, HIGH) / 58;');
+    expect(picture).toHaveTextContent('if (distance() < 100) {');
+    // A still of the 3D scene, sized before it loads, so no three.js and no jump
+    const rover = picture.querySelector('img')!;
+    expect(rover).toHaveAttribute('src', '/landing/embedded-rover.webp');
+    expect(rover).toHaveAttribute('width', '960');
+    expect(rover).toHaveAttribute('height', '540');
+    expect(rover).toHaveAttribute('loading', 'lazy');
+    // The landing page grows by the still alone, which stays light
+    const file = path.join(import.meta.dirname, '../../../public/landing/embedded-rover.webp');
+    expect(statSync(file).size).toBeLessThan(20_000);
   });
 
   it("shows the tutor's chat before a conversation starts, its questions leading nowhere", () => {
