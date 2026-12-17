@@ -3,6 +3,12 @@ despărțite de un caracter. **cut** păstrează doar coloanele pe care le ceri.
 
 `-d` spune ce desparte coloanele (delimitatorul), `-f` pe care le păstrezi (câmpurile):
 
+Încearcă în folderul de exercițiu de mai jos:
+
+```playground
+columns
+```
+
 ```bash
 cut -d ',' -f 2 people.csv
 ```
@@ -12,6 +18,9 @@ name
 Ana Pop
 Dan Ilie
 ```
+
+A doua coloană a fiecărei linii, inclusiv titlul ei. Încearcă
+`cut -d ',' -f 1,3 people.csv`: `id,city`, apoi fiecare id cu orașul lui.
 
 | Scris    | Păstrează                                                 |
 | -------- | --------------------------------------------------------- |
