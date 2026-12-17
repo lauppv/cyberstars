@@ -1,0 +1,12 @@
+{
+  "last": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s '10:30 order 5510 paid\n10:31 order 5511 paid\n10:32 order 5512 paid\n10:33 order 5513 paid\n10:34 order 5514 paid\n10:35 order 5515 paid\n10:36 order 5516 paid\n10:37 order 5517 paid\n10:38 order 5518 paid\n10:39 order 5519 paid\n10:40 order 5520 paid\n10:41 order 5521 paid\n10:44 order 5522 paid\n10:45 order 5523 cancelled\n' > /home/student/practice/orders.log",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}
