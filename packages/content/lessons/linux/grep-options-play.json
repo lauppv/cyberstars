@@ -1,0 +1,32 @@
+{
+  "count": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s '09:00 info server started\n09:01 info user anna logged in\n09:03 error page not found\n09:05 info user ben logged in\n09:10 Error timeout on payments\n09:12 info backup started\n09:15 error page not found\n09:20 info backup done\n09:31 ERROR database restarted\n09:40 info user anna logged out\n09:44 error disk full\n09:45 info cleanup started\n09:47 info cleanup done\n09:52 info terror.png uploaded\n' > /home/student/practice/server.log",
+      "find /home/student/practice -mindepth 1 -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  },
+  "numbers": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s '09:00 info server started\n09:01 info user anna logged in\n09:03 error page not found\n09:05 info user ben logged in\n09:10 Error timeout on payments\n09:12 info backup started\n09:15 error page not found\n09:20 info backup done\n09:31 ERROR database restarted\n09:40 info user anna logged out\n09:44 error disk full\n09:45 info cleanup started\n09:47 info cleanup done\n09:52 info terror.png uploaded\n' > /home/student/practice/server.log",
+      "find /home/student/practice -mindepth 1 -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  },
+  "combine": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s '09:00 info server started\n09:01 info user anna logged in\n09:03 error page not found\n09:05 info user ben logged in\n09:10 Error timeout on payments\n09:12 info backup started\n09:15 error page not found\n09:20 info backup done\n09:31 ERROR database restarted\n09:40 info user anna logged out\n09:44 error disk full\n09:45 info cleanup started\n09:47 info cleanup done\n09:52 info terror.png uploaded\n' > /home/student/practice/server.log",
+      "find /home/student/practice -mindepth 1 -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}
