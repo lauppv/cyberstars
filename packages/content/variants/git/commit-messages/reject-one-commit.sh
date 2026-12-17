@@ -1,2 +1,2 @@
 git add .
-git commit -m "Style the footer and add margaret"
+git commit -m "Change file1 and file3"

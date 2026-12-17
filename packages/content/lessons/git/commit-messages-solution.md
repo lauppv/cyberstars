@@ -1,7 +1,7 @@
 ```bash
-git add style.css
-git commit -m "Style the footer"
-git add leaderboard.txt
-git commit -m "Add margaret to the leaderboard"
+git add file1
+git commit -m "Change the line in file1"
+git add file3
+git commit -m "Change the line in file3"
 git log --oneline -3
 ```

@@ -1,1 +1,1 @@
-git commit -m "Link to the about page"
+git commit -m "Fix the line in file1"

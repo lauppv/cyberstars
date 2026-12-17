@@ -7,9 +7,9 @@
         "name": "git diff",
         "pattern": "\\bgit\\s+diff\\b"
       },
-      "expected": "-  background: #0b0f16;\n+  background: #10151f;\n-  font-size: 48px;\n+  font-size: 56px;",
+      "expected": "-one, longer\n+one, changed by Camille\n-three, longer\n+three, changed by Camille",
       "match": "contains",
-      "label": "git diff showed Camille's two changes in style.css"
+      "label": "git diff showed Camille's changes in file1 and file3"
     }
   ]
 }

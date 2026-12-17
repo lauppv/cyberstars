@@ -9,14 +9,14 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
-      "expected": "index.html",
-      "label": "It changes index.html and nothing else"
+      "expected": "file1",
+      "label": "It changes file1 and nothing else"
     },
     {
       "kind": "file_contains",
-      "path": "cyberstars/style.css",
-      "text": "font-size: 56px;",
-      "label": "Camille's changes are still in style.css"
+      "path": "cyberstars/file2",
+      "text": "two, Camille is still on it",
+      "label": "Camille's changes are still in file2"
     }
   ],
   "requires": [

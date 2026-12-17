@@ -9,14 +9,14 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
-      "expected": "index.html",
-      "label": "Schimbă index.html și nimic altceva"
+      "expected": "file1",
+      "label": "Schimbă file1 și nimic altceva"
     },
     {
       "kind": "file_contains",
-      "path": "cyberstars/style.css",
-      "text": "font-size: 56px;",
-      "label": "Schimbările Camillei sunt încă în style.css"
+      "path": "cyberstars/file2",
+      "text": "two, Camille is still on it",
+      "label": "Schimbările Camillei sunt încă în file2"
     }
   ],
   "requires": [

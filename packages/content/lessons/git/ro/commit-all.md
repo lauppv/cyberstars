@@ -1,5 +1,5 @@
 ```message
-Diego: Ai schimbat index.html și style.css pentru linkurile din footer, nu? Fă-le commit pe amândouă împreună. Și lasă notes.txt în pace, alea sunt doar notițele tale.
+Diego: Ai schimbat file1 și file2 pentru linkuri, nu? Fă-le commit pe amândouă împreună. Și lasă file5 în pace, alea sunt doar notițele tale.
 ```
 
 Uneori fiecare schimbare pe care ai făcut-o își are locul în următorul commit. Să scrii
@@ -8,43 +8,43 @@ deodată: pune în staging fiecare schimbare din fișierele pe care Git le urmă
 și le pune în commit. `a` vine de la „all” (tot).
 
 ```bash
-git commit -a -m "Make the home page green"
+git commit -a -m "Change two notes"
 ```
 
 Două opțiuni scurte se pot lipi într-una: `-a -m` devine `-am`.
 
 ```bash
-git commit -am "Make the home page green"
+git commit -am "Change two notes"
 ```
 
 Iată ce face, într-un repo de exerciții unde s-au schimbat două fișiere urmărite, iar un
-fișier nou, `todo.txt`, ține notițele cuiva:
+fișier nou, `note4`, ține notițele cuiva:
 
 ```places
 {
   "steps": [
     {
-      "caption": "S-au schimbat două fișiere urmărite, iar todo.txt e nou.",
+      "caption": "S-au schimbat două fișiere urmărite, iar note4 e nou.",
       "folder": [
-        "colours.css",
-        "home.html",
-        "todo.txt"
+        "note1",
+        "note2",
+        "note4"
       ],
       "staged": [],
       "history": [
-        "Add a lesson about loops"
+        "Change note2"
       ]
     },
     {
       "caption": "-a ia doar schimbările din fișierele urmărite. Fișierul nou rămâne unde e.",
-      "command": "git commit -am \"Make the home page green\"",
+      "command": "git commit -am \"Change two notes\"",
       "folder": [
-        "todo.txt"
+        "note4"
       ],
       "staged": [],
       "history": [
-        "Make the home page green",
-        "Add a lesson about loops"
+        "Change two notes",
+        "Change note2"
       ]
     }
   ]
@@ -59,12 +59,12 @@ two-and-new
 ```
 
 ```text
-[main 236b33b] Make the home page green
+[main 785e0d9] Change two notes
  2 files changed, 2 insertions(+), 2 deletions(-)
 ```
 
 Ambele fișiere schimbate au intrat în commit, iar ultimul `git status` arată încă
-`todo.txt` la "Untracked files". Id-ul tău e altul, pentru că ai făcut commit-ul în alt
+`note4` la "Untracked files". Id-ul tău e altul, pentru că ai făcut commit-ul în alt
 moment.
 
 Două lucruri de ținut minte:
@@ -79,10 +79,10 @@ Două lucruri de ținut minte:
 
 ## Misiune: Amândouă deodată
 
-Fă commit la schimbările tale din `index.html` și `style.css` într-un singur commit,
-cu o singură comandă, fără `git add`. `notes.txt` trebuie să rămână în afara lui Git.
+Fă commit la schimbările tale din `file1` și `file2` într-un singur commit, cu o
+singură comandă, fără `git add`. `file5` trebuie să rămână în afara lui Git.
 
 **Rezultat așteptat**
 
-Cel mai nou commit conține `index.html` și `style.css`, iar `notes.txt` e tot un
+Cel mai nou commit conține `file1` și `file2`, iar `file5` e tot un
 fișier pe care Git nu-l urmărește.

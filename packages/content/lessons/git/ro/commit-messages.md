@@ -27,10 +27,10 @@ gol după subiect și scrie cât ai nevoie. Partea asta mai lungă se numește *
 mesajului. Cu `git commit -m`, un al doilea `-m` dă corpul:
 
 ```bash
-git commit -m "Sort the scores by points" -m "Alex has more points than Sam now."
+git commit -m "Say when to water the plants" -m "Once a week is enough for them."
 ```
 
-Încearcă în locul de joacă. O schimbare din `scores.txt` așteaptă deja în zona de
+Încearcă în locul de joacă. O schimbare din `note3` așteaptă deja în zona de
 staging a repo-ului de exerciții. Fă commit-ul cu un subiect și un corp, apoi uită-te la
 el cu `git log -1`, care arată doar cel mai nou commit:
 
@@ -43,9 +43,9 @@ commit 5783d623089cee21828fd8d81fcf7d1fb0c7c643
 Author: You <you@example.com>
 Date:   Mon Dec 14 07:36:25 2026 +0000
 
-    Sort the scores by points
+    Say when to water the plants
 
-    Alex has more points than Sam now.
+    Once a week is enough for them.
 ```
 
 Întâi vine subiectul, apoi rândul gol, apoi corpul. Id-ul și data ta sunt altele, pentru
@@ -55,9 +55,9 @@ că ai făcut commit-ul în alt moment. `git log --oneline` ar arăta doar subie
 
 ## Misiune: Două commit-uri clare
 
-Ai două schimbări fără legătură între ele: un stil pentru footer în `style.css` și un
-jucător nou în `leaderboard.txt`. Fă-le în două commit-uri, unul pentru fiecare
-fișier, fiecare cu un mesaj care respectă regulile de mai sus.
+Ai două schimbări fără legătură între ele, una în `file1` și una în `file3`. Fă-le în
+două commit-uri, unul pentru fiecare fișier, fiecare cu un mesaj care respectă regulile
+de mai sus.
 
 **Rezultat așteptat**
 

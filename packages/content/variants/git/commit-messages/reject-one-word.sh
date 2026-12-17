@@ -1,4 +1,4 @@
-git add style.css
-git commit -m "Footer"
-git add leaderboard.txt
-git commit -m "Margaret"
+git add file1
+git commit -m "File1"
+git add file3
+git commit -m "Changes"
