@@ -9,7 +9,7 @@ const h = vi.hoisted(() => ({
 vi.mock('../../services/laniakeaService', () => ({ markSeen: h.markSeen }));
 vi.mock('../../context/NotificationContext', () => ({
   useNotifications: () => ({
-    sections: { forum: [], support: [], connections: 0, laniakea: h.laniakea },
+    sections: { support: [], connections: 0, laniakea: h.laniakea },
     clearSection: h.clearSection,
   }),
 }));

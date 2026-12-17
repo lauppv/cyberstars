@@ -1,16 +1,6 @@
-import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
-import { OFF_FEATURES } from '@cyberstars/shared/features';
+import { describe, it, expect } from 'vitest';
 import { agent, createAuthenticatedAgent, userIdFor } from './helpers.js';
 import { prisma } from '../../src/config/db.js';
-
-// The forum's notifications, with the forum switched on as it will be again
-const forumWasOff = OFF_FEATURES.forum;
-beforeAll(() => {
-  OFF_FEATURES.forum = false;
-});
-afterAll(() => {
-  OFF_FEATURES.forum = forumWasOff;
-});
 
 type Notification = {
   id: number;
@@ -21,7 +11,6 @@ type Notification = {
 };
 
 type Sections = {
-  forum: { entityId: number; title: string }[];
   support: { entityId: number; title: string }[];
   connections: number;
   laniakea: number;
@@ -60,14 +49,6 @@ async function waitFor(
     await new Promise((r) => setTimeout(r, 20));
   }
   throw new Error(`${what} never showed`);
-}
-
-async function thread(author: ReturnType<typeof agent>, title: string): Promise<number> {
-  const res = await author
-    .post('/api/forum/threads')
-    .send({ categorySlug: 'help-python', title, content: 'Help please' })
-    .expect(201);
-  return res.body.threadId;
 }
 
 describe('Notifications flow', () => {
@@ -115,67 +96,15 @@ describe('Notifications flow', () => {
     expect((await page(b)).sections.connections).toBe(0);
   });
 
-  it("a reply lists the thread on the author's forum row until they open it", async () => {
-    const { a, b, idA } = await twoUsers();
-    const loops = await thread(a, 'Loops');
-    const lists = await thread(a, 'Lists');
-    await b.post(`/api/forum/threads/${loops}/posts`).send({ content: 'One' }).expect(201);
-    await b.post(`/api/forum/threads/${lists}/posts`).send({ content: 'Two' }).expect(201);
-    await waitFor(a, (p) => p.sections.forum.length === 2, 'both threads on the forum row');
-
-    // A second reply to a thread already there changes its row and adds none. Wait
-    // for it: landing after the read below, it would put the thread back
-    await b.post(`/api/forum/threads/${loops}/posts`).send({ content: 'Three' }).expect(201);
-    await vi.waitFor(
-      async () => {
-        const row = await prisma.notification.findFirst({
-          where: { userId: idA, entityId: loops },
-        });
-        expect(row?.data).toMatchObject({ excerpt: 'Three' });
-      },
-      { timeout: 5_000 },
-    );
-
-    const before = await page(a);
-    expect(before.items).toHaveLength(0);
-    expect(before.sections.forum.map((e) => e.entityId).sort()).toEqual([loops, lists].sort());
-    expect(before.sections.forum.find((e) => e.entityId === loops)?.title).toBe('Loops');
-
-    await a
-      .post('/api/notifications/sections/read')
-      .send({ section: 'forum', entityId: loops })
-      .expect(204);
-
-    expect((await page(a)).sections.forum).toEqual([{ entityId: lists, title: 'Lists' }]);
-  });
-
-  it('a reaction on the forum notifies no one', async () => {
-    const { a, b, idA } = await twoUsers();
-    const id = await thread(a, 'Reactions');
-    const postId = (await a.get(`/api/forum/threads/${id}`).expect(200)).body.posts[0].id;
-
-    await b.post(`/api/forum/posts/${postId}/reactions`).send({ emoji: '👍' }).expect(200);
-    // A reply after it shows the notify path ran, so the reaction's absence is real
-    await b.post(`/api/forum/threads/${id}/posts`).send({ content: 'Nice' }).expect(201);
-    await waitFor(a, (p) => p.sections.forum.length === 1, 'the reply');
-
-    const rows = await prisma.notification.findMany({ where: { userId: idA } });
-    expect(rows.map((r) => r.type)).toEqual(['FORUM_REPLY']);
-  });
-
   it("reads only the caller's own section", async () => {
-    const { a, b } = await twoUsers();
+    const { a, b, idB } = await twoUsers();
     const { agent: c } = await createAuthenticatedAgent();
-    const id = await thread(a, 'Mine');
-    await b.post(`/api/forum/threads/${id}/posts`).send({ content: 'Hi' }).expect(201);
-    await waitFor(a, (p) => p.sections.forum.length === 1, 'the reply');
+    await a.post('/api/connections').send({ addresseeId: idB }).expect(201);
+    await waitFor(b, (p) => p.sections.connections === 1, 'the request');
 
-    await c
-      .post('/api/notifications/sections/read')
-      .send({ section: 'forum', entityId: id })
-      .expect(204);
+    await c.post('/api/notifications/sections/read').send({ section: 'connections' }).expect(204);
 
-    expect((await page(a)).sections.forum).toHaveLength(1);
+    expect((await page(b)).sections.connections).toBe(1);
   });
 
   it('refuses a section that is not one (400)', async () => {
@@ -183,7 +112,7 @@ describe('Notifications flow', () => {
     await a.post('/api/notifications/sections/read').send({ section: 'bell' }).expect(400);
     await a
       .post('/api/notifications/sections/read')
-      .send({ section: 'forum', entityId: 'x' })
+      .send({ section: 'support', entityId: 'x' })
       .expect(400);
   });
 
@@ -217,7 +146,7 @@ describe('Notifications flow', () => {
 
   it('unauthenticated requests are rejected', async () => {
     await agent().get('/api/notifications').expect(401);
-    await agent().post('/api/notifications/sections/read').send({ section: 'forum' }).expect(401);
+    await agent().post('/api/notifications/sections/read').send({ section: 'support' }).expect(401);
   });
 });
 

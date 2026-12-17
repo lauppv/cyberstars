@@ -5,13 +5,13 @@ export interface ConversationParticipant {
   id: number;
   name: string;
   avatarUrl: string | null;
-  // A moderator, an admin or the founder, whom a student can't block
+  // An admin or the founder, whom a student can't block
   staff: boolean;
 }
 
 // Raw per-user reaction rows; the client groups by emoji and derives `active`
 // from its own user id, so the same payload works for both participants (no
-// per-viewer shaping server-side, unlike the forum's grouped DTO).
+// per-viewer shaping server-side).
 export interface MessageReactionDTO {
   emoji: string;
   userId: number;

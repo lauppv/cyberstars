@@ -82,8 +82,8 @@ export async function isBot(id: number): Promise<boolean> {
   return found > 0;
 }
 
-// The accounts the admin page counts: students, never moderators, admins, the
-// founder or our test accounts
+// The accounts the admin page counts: students, never admins, the founder or
+// our test accounts
 export const PEOPLE: Prisma.UserWhereInput = {
   role: 'USER',
   NOT: { OR: BOT_EMAIL_ENDINGS.map((endsWith) => ({ email: { endsWith } })) },
@@ -145,10 +145,6 @@ export async function markOnboarded(id: number): Promise<void> {
     where: { id, onboardedAt: null },
     data: { onboardedAt: new Date() },
   });
-}
-
-export async function updateRole(id: number, role: Role): Promise<void> {
-  await prisma.user.update({ where: { id }, data: { role } });
 }
 
 export async function countByRole(role: Role): Promise<number> {

@@ -11,7 +11,7 @@ import {
   type CSSProperties,
 } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Eye, LayoutPanelLeft, RotateCcw, Save, Share2 } from 'lucide-react';
+import { Eye, LayoutPanelLeft, RotateCcw, Save } from 'lucide-react';
 import { Link, useParams, useNavigate } from 'react-router';
 import { useLesson } from '../hooks/useLesson';
 import { useCodeSave } from '../hooks/useCodeSave';
@@ -43,8 +43,6 @@ import { SubmissionsPanel } from '../components/judge/SubmissionsPanel';
 import { SolutionModal } from '../components/code/SolutionModal';
 import { RunTestsButton } from '../components/judge/RunTestsButton';
 import { SolutionConfirmModal } from '../components/code/SolutionConfirmModal';
-import { ShareToForumModal } from '../components/forum/ShareToForumModal';
-import { isFeatureOff } from '@cyberstars/shared/features';
 import { SendFeedback } from '../components/support/SendFeedback';
 import { LessonTour } from '../components/tour/LessonTour';
 import { SkipTourButton } from '../components/tour/SkipTourButton';
@@ -155,7 +153,7 @@ export function LessonPage() {
     isLoading,
     language: shownLanguage,
   } = useLesson(category, lesson, multiLanguage ? pickedLanguage : undefined);
-  // What the editor, a run and the forum go by: the course key on a course
+  // What the editor and a run go by: the course key on a course
   // with one language, the language on screen on a multi-language one.
   const editorLanguage = shownLanguage ?? category;
   const { notifyRunComplete } = useGuestSignupPrompt();
@@ -229,7 +227,6 @@ export function LessonPage() {
   const [confirmSolution, setConfirmSolution] = useState(false);
   // Counts the verdicts come back, so a web lesson's workspace shows its lesson side
   const [verdictShown, setVerdictShown] = useState(0);
-  const [showShareModal, setShowShareModal] = useState(false);
   const [optimisticCompleted, setOptimisticCompleted] = useState<boolean | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [testResults, setTestResults] = useState<RunTestsResponse | null>(null);
@@ -1017,7 +1014,7 @@ export function LessonPage() {
             code: starterCode,
           },
         ];
-  // What the lesson's code can do (save, solution, forum, reset, the tutor)
+  // What the lesson's code can do (save, solution, reset, the tutor)
   // and how its saving went
   const actions = (
     <div className="flex items-center gap-2">
@@ -1114,19 +1111,6 @@ export function LessonPage() {
               >
                 <Save size={16} strokeWidth={1.75} className="text-[var(--text3)]" />
                 {t('lesson.save')}
-              </button>
-            )}
-            {isLoggedIn && !isFeatureOff('forum') && userCode.trim().length > 0 && (
-              <button
-                role="menuitem"
-                onClick={() => {
-                  setMenuOpen(false);
-                  setShowShareModal(true);
-                }}
-                className="w-full flex items-center gap-2.5 text-left px-4 py-2.5 text-[13px] text-[var(--text)] hover:bg-[var(--surface)] transition cursor-pointer bg-transparent border-none"
-              >
-                <Share2 size={16} strokeWidth={1.75} className="text-[var(--text3)]" />
-                {t('lesson.shareToForum')}
               </button>
             )}
             {resetTargets.map((target) => (
@@ -1548,14 +1532,6 @@ export function LessonPage() {
         />
       )}
       <TourNotice key={tourNotice} visible={tourNotice > 0} onClose={hideTourNotice} />
-      {showShareModal && (
-        <ShareToForumModal
-          code={userCode}
-          language={editorLanguage}
-          lessonTitle={title}
-          onClose={() => setShowShareModal(false)}
-        />
-      )}
     </div>
   );
 }

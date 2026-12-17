@@ -8,14 +8,11 @@ const h = vi.hoisted(() => ({
   canAccess: vi.fn((..._a: unknown[]) => true),
   // Launched (false) or still in preview (true)
   preview: { webDevelopment: false, projects: false } as Record<string, boolean>,
-  // Switched off for everyone
-  off: { forum: false } as Record<string, boolean>,
   auth: {
     user: null as null | { name: string; email: string; role: string; avatarUrl: string | null },
   },
   messages: { enabled: true, totalUnread: 0 },
   sections: {
-    forum: [] as { entityId: number; title: string }[],
     support: [] as { entityId: number; title: string }[],
     connections: 0,
     laniakea: 0,
@@ -45,7 +42,6 @@ vi.mock('../../hooks/useGamification', () => ({
 vi.mock('@cyberstars/shared/features', () => ({
   canAccessFeature: (...a: unknown[]) => h.canAccess(...a),
   PREVIEW_FEATURES: h.preview,
-  isFeatureOff: (feature: string) => h.off[feature] === true,
 }));
 
 import { Sidebar } from './Sidebar';
@@ -66,10 +62,9 @@ beforeEach(() => {
   h.canAccess.mockReturnValue(true);
   h.preview.webDevelopment = false;
   h.preview.projects = false;
-  h.off.forum = false;
   h.auth = { user: null };
   h.messages = { enabled: true, totalUnread: 0 };
-  h.sections = { forum: [], support: [], connections: 0, laniakea: 0 };
+  h.sections = { support: [], connections: 0, laniakea: 0 };
   h.tutor = { open: false, toggle: vi.fn() };
   h.progress = { progressMap: {}, isLoading: false };
   h.logout.mockResolvedValue(undefined);
@@ -112,19 +107,10 @@ describe('Sidebar', () => {
     expect(groups).toEqual([
       ['Dashboard', 'Courses', 'Algorithms', 'Projects', 'Progress'],
       ['Almanac', 'LaniakeaBeta', 'Leaderboard'],
-      ['Forum', 'Messages', 'Connections'],
+      ['Messages', 'Connections'],
       ['Tutor'],
     ]);
     expect(screen.queryByText('Community')).toBeNull();
-  });
-
-  it('leaves no Forum row, not even a locked one, while the forum is switched off', () => {
-    h.auth = { user: USER };
-    h.off.forum = true;
-    renderSidebar();
-    expect(screen.queryByText('Forum')).toBeNull();
-    expect(screen.getByRole('link', { name: 'Messages' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Connections' })).toBeInTheDocument();
   });
 
   it('leads a student to Laniakea, saying how many of the first Python lessons still open it', () => {
@@ -218,16 +204,11 @@ describe('Sidebar', () => {
   it('counts on each row what it has unread, never announcements or polls', () => {
     h.auth = { user: USER };
     h.sections = {
-      forum: [
-        { entityId: 7, title: 'Loops' },
-        { entityId: 8, title: 'Lists' },
-      ],
       support: [{ entityId: 3, title: 'Login' }],
       connections: 12,
       laniakea: 4,
     };
     renderSidebar();
-    expect(screen.getByRole('link', { name: /Forum/ })).toHaveTextContent(/^Forum2$/);
     expect(screen.getByRole('link', { name: /Support/ })).toHaveTextContent(/^Support1$/);
     expect(screen.getByRole('link', { name: /Connections/ })).toHaveTextContent('9+');
     expect(screen.getByRole('link', { name: /Laniakea/ })).toHaveTextContent(/4$/);
@@ -236,7 +217,6 @@ describe('Sidebar', () => {
   it('shows no count on a row with nothing unread', () => {
     h.auth = { user: USER };
     renderSidebar();
-    expect(screen.getByRole('link', { name: 'Forum' })).toHaveTextContent(/^Forum$/);
     expect(screen.getByRole('link', { name: 'Support' })).toHaveTextContent(/^Support$/);
     expect(screen.getByRole('link', { name: 'Connections' })).toHaveTextContent(/^Connections$/);
   });
