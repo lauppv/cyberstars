@@ -21,3 +21,7 @@ export function acquireJudgeSlot(
 ): Promise<() => void> {
   return judge.acquire(max, timeoutMs, { onWait });
 }
+
+// The Run Tests turned away as busy (and the most at once) since the last
+// call, for the admin page's Server section (server-health.service.ts)
+export const tallyJudge = judge.tally;

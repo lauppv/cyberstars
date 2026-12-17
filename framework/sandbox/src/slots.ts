@@ -26,10 +26,15 @@ export function slotQueue(busy: () => Error, stopAfterMs = Infinity) {
   const holders = new Set<Holder>();
   const waiting: Waiter[] = [];
   let roomTimer: ReturnType<typeof setTimeout> | null = null;
+  // Since the last tally(): the most slots held at once, and how many were
+  // turned away as busy
+  let peak = 0;
+  let turnedAway = 0;
 
   function take(holder: Holder): void {
     holder.since = Date.now();
     holders.add(holder);
+    peak = Math.max(peak, holders.size);
   }
 
   function release(holder: Holder): void {
@@ -112,7 +117,10 @@ export function slotQueue(busy: () => Error, stopAfterMs = Infinity) {
         reject(reason);
       };
       const onAbort = () => leave(signal!.reason);
-      const timer = setTimeout(() => leave(busy()), timeoutMs);
+      const timer = setTimeout(() => {
+        turnedAway++;
+        leave(busy());
+      }, timeoutMs);
       signal?.addEventListener('abort', onAbort);
       waiting.push(waiter);
       onWait?.();
@@ -120,5 +128,15 @@ export function slotQueue(busy: () => Error, stopAfterMs = Infinity) {
     });
   }
 
-  return { acquire, inUse: () => holders.size };
+  // The most slots held at once and the work turned away as busy since the
+  // last call, so a caller sampling now and then misses no peak between two
+  // looks. Starts over from the slots held now.
+  function tally(): { peak: number; turnedAway: number } {
+    const counts = { peak, turnedAway };
+    peak = holders.size;
+    turnedAway = 0;
+    return counts;
+  }
+
+  return { acquire, inUse: () => holders.size, tally };
 }

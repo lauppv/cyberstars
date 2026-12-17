@@ -7,6 +7,9 @@ vi.mock('../components/layout/Topbar', () => ({ Topbar: () => <nav>Topbar</nav> 
 vi.mock('../components/admin/VisitorsSection', () => ({
   VisitorsSection: () => null,
 }));
+vi.mock('../components/admin/ServerSection', () => ({
+  ServerSection: () => <section>Server</section>,
+}));
 vi.mock('../components/admin/NoticesSection', () => ({
   NoticesSection: () => <section>Announcements and polls</section>,
 }));
@@ -65,6 +68,18 @@ describe('AdminPage', () => {
     const users = await screen.findByText('Accounts per role');
     expect(
       users.compareDocumentPosition(screen.getByText('Announcements and polls')) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
+  it('puts the Server section after the stats, before the announcements and polls', async () => {
+    getStats.mockResolvedValue(stats);
+    renderPage();
+    const users = await screen.findByText('Accounts per role');
+    const server = screen.getByText('Server');
+    expect(users.compareDocumentPosition(server) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(
+      server.compareDocumentPosition(screen.getByText('Announcements and polls')) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
   });

@@ -212,6 +212,30 @@
       "historyError": "The polls sent before couldn't be loaded.",
       "voters": "{{voters}} of {{recipients}} voted",
       "ignored": "Seen, no vote: {{ignored}} · Not opened yet: {{unopened}}"
+    },
+    "server": {
+      "title": "Server",
+      "hint": "Measured by the API itself once a minute. Each point shows the worst minute in it.",
+      "range24": "24 hours",
+      "range168": "7 days",
+      "range720": "30 days",
+      "cpu": "CPU in use (%)",
+      "memory": "Memory in use (%)",
+      "load_one": "Load over 1 minute (1 core)",
+      "load_other": "Load over 1 minute ({{count}} cores)",
+      "disk": "Disk in use (%)",
+      "stall": "Longest API stall (ms)",
+      "busy": "Busy sandboxes, of {{max}}",
+      "turnedAway": "Runs turned away, server busy",
+      "cpuHigh": "CPU above {{percent}}% for {{minutes}}+ min",
+      "stalls": "API stalls of {{seconds}} s or more",
+      "downMinutes": "Minutes with the API down",
+      "starts": "API starts",
+      "turnedAwayCount": "Runs turned away",
+      "busyPeak": "Most sandboxes busy",
+      "startsHint": "A dashed line marks when the API started (a deploy or a restart).",
+      "noneYet": "Nothing measured yet. The API writes its first minute about a minute after it starts.",
+      "notMeasured": "Not measured"
     }
   },
   "lang": {

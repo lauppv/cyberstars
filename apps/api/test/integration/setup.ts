@@ -11,6 +11,7 @@ beforeEach(async () => {
       "polls",
       "updates",
       "page_visits",
+      "server_minutes",
       "visit_salts",
       "visit_totals",
       "visit_steps",
