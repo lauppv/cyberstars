@@ -1,6 +1,12 @@
 Two versions of a file, hundreds of lines each, and somewhere a few of them differ.
 **diff** finds those lines for you:
 
+Try it in the practice folder below:
+
+```playground
+compare
+```
+
 ```bash
 diff old.txt new.txt
 ```
@@ -26,6 +32,10 @@ When `diff` prints nothing, the files are the same.
 | `-u`   | the "unified" layout, with `-` and `+` and a few lines around each change, the one code reviews use |
 | `-q`   | only says whether the files differ                                                                  |
 | `-r`   | compares two folders, file by file                                                                  |
+
+Try `diff -q old.txt new.txt` on the same two files: `Files old.txt and new.txt differ`.
+Then `diff -u old.txt new.txt`: the changed lines get `-` and `+`, with the lines around
+them.
 
 ---
 
