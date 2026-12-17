@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, act, within } from '@testing-library/react';
 import i18n from 'i18next';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import type React from 'react';
@@ -367,6 +367,22 @@ describe('ProjectPage', () => {
     expect(screen.getByText('Alpha body')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Alpha/ }));
     expect(screen.queryByText('Alpha body')).toBeNull();
+  });
+
+  it("opens the language's projects from the contents button, this one shaded", async () => {
+    renderPage();
+    // On the phone's bar and the wide one, which CSS alone tells apart
+    const [contents] = screen.getAllByRole('button', { name: 'Contents' });
+    expect(contents).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(contents);
+    const drawer = await screen.findByRole('dialog', { name: 'Python Projects' });
+    expect(within(drawer).getByRole('link', { current: 'page' })).toHaveTextContent('Shop');
+    expect(within(drawer).getByRole('link', { name: /Bank/ })).toHaveAttribute(
+      'href',
+      '/projects/python/bank',
+    );
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 
   it('keeps a tick on the account', async () => {

@@ -933,6 +933,7 @@
     "tabResult": "Result",
     "tabSubmissions": "Submissions",
     "panelTabs": "Lesson panel",
+    "contents": "Contents",
     "codeLanguage": "Programming language",
     "lessonNofM": "Lesson {{n}} of {{total}}",
     "algoNofM": "Algorithm {{n}} of {{total}}",

@@ -1,37 +1,19 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { SearchX } from 'lucide-react';
 import { Topbar } from '../components/layout/Topbar';
-import { EmptyState } from '../components/ui/EmptyState';
 import { PageContainer, PageLoading } from '../components/layout/PageContainer';
 import { SetCard } from '../components/sets/SetCard';
-import { SetDrawer } from '../components/sets/SetDrawer';
+import { ChallengeDrawer } from '../components/sets/ChallengeDrawer';
 import { SetGrid } from '../components/sets/SetGrid';
-import { SetRow } from '../components/sets/SetRow';
 import { continueSlug } from '../components/sets/continueSlug';
-import { DifficultyFilters } from '../components/ui/DifficultyFilters';
-import { type Difficulty, type DifficultyFilter } from '../constants/difficulty';
 import { useAuth } from '../context/AuthContext';
 import { useCurriculum } from '../context/CurriculumContext';
 import { useAllProgress } from '../context/ProgressContext';
-import { courseLabel, courseTitle } from '../constants/courses';
-import {
-  ALGO_COURSE_KEYS,
-  isBeta,
-  progressPct,
-  xpForCourse,
-  xpForLesson,
-} from '@cyberstars/shared/constants';
+import { courseLabel } from '../constants/courses';
+import { ALGO_COURSE_KEYS, isBeta, progressPct, xpForCourse } from '@cyberstars/shared/constants';
 import type { Course } from '@cyberstars/shared/lesson';
-import type { CourseProgress } from '@cyberstars/shared/progress';
 import { NotFoundPage } from './NotFoundPage';
-
-function parseDifficulty(title: string): { diff: Difficulty; name: string } {
-  const m = title.match(/^(Easy|Medium|Hard)\s*·\s*(.+)$/i);
-  if (!m) return { diff: 'easy', name: title };
-  return { diff: m[1].toLowerCase() as Difficulty, name: m[2] };
-}
 
 // A challenge set's address names its language: /algorithms/python
 const langOf = (key: string) => key.replace(/^algo-/, '');
@@ -105,78 +87,5 @@ export function AlgorithmsPage() {
         />
       )}
     </div>
-  );
-}
-
-// A set's challenges with the difficulty filters over them
-function ChallengeDrawer({
-  course,
-  progress,
-  onClose,
-}: {
-  course: Course;
-  progress: CourseProgress | undefined;
-  onClose: () => void;
-}) {
-  const { t } = useTranslation();
-  const [filter, setFilter] = useState<DifficultyFilter>('all');
-
-  const challenges = useMemo(() => {
-    const solved = new Set((progress?.lessons ?? []).filter((l) => l.completed).map((l) => l.slug));
-    return course.lessons.map((l, i) => {
-      const { diff, name } = parseDifficulty(l.title);
-      return { ...l, number: i + 1, diff, name, done: solved.has(l.slug) };
-    });
-  }, [course, progress]);
-  const shown = filter === 'all' ? challenges : challenges.filter((c) => c.diff === filter);
-  const count = challenges.length;
-
-  return (
-    <SetDrawer
-      setKey={course.key}
-      title={courseTitle(course.key, t)}
-      beta={isBeta(course.key)}
-      meta={[
-        { text: t('algoList.challenges', { count }) },
-        {
-          text: t('common.xpTotal', { xp: xpForCourse(course.key, course.lessons) }),
-          accent: true,
-        },
-      ]}
-      description={t(`algorithms.desc.${course.key}`)}
-      // Counted on the server, so a solved challenge that left the set still counts
-      progress={
-        progress && progress.completed > 0
-          ? {
-              pct: progressPct(progress.completed, progress.total),
-              label: t('progress.solved', { done: progress.completed, total: progress.total }),
-            }
-          : undefined
-      }
-      label={t('algoList.challengesLabel')}
-      toolbar={<DifficultyFilters value={filter} onChange={setFilter} />}
-      onClose={onClose}
-    >
-      {shown.length === 0 ? (
-        <EmptyState icon={SearchX} title={t('algoList.noMatch')} />
-      ) : (
-        <div className="flex flex-col gap-0.5 pl-1">
-          {shown.map((c, i) => (
-            <SetRow
-              key={c.slug}
-              to={`/lesson/${course.key}/${c.slug}`}
-              number={c.number}
-              title={c.name}
-              done={c.done}
-              difficulty={c.diff}
-              trailing={
-                c.hasTests ? t('common.xpReward', { xp: xpForLesson(course.key, c, count) }) : null
-              }
-              order={i}
-            />
-          ))}
-        </div>
-      )}
-    </SetDrawer>
   );
 }

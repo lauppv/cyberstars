@@ -14,6 +14,8 @@ import { Check, ChevronDown, ChevronRight, LayoutPanelLeft, RotateCcw, Save } fr
 import { Topbar } from '../components/layout/Topbar';
 import { useFloatingSidebar, useSidebar } from '../components/layout/AppShell';
 import { DevModeBell, DevModeNav } from '../components/layout/DevModeNav';
+import { ContentsButton } from '../components/sets/ContentsButton';
+import { ProjectContents } from '../components/sets/ProjectDrawer';
 import { LessonHeading } from '../components/ui/LessonHeading';
 import { ProgressBar } from '../components/sets/ProgressBar';
 import { LoadError } from '../components/ui/LoadError';
@@ -309,6 +311,9 @@ function ProjectView({
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [activeTab, setActiveTab] = useState<'project' | 'workspace'>('project');
+  // The language's projects in the drawer over the page; another project opens
+  // a page of its own, with it closed
+  const [contentsOpen, setContentsOpen] = useState(false);
   const { user } = useAuth();
   const tutor = useTutor();
   const showPageLang = tutor?.showPageLang;
@@ -351,6 +356,13 @@ function ProjectView({
   const nav = devMode && sidebar ? <DevModeNav /> : null;
   // and the bell last on the right of the code's bar, as the topbar has it
   const devBell = nav ? <DevModeBell /> : null;
+  // The language's projects, beside the sidebar's button, as on a lesson
+  const barButtons = (
+    <div className="flex items-center gap-1.5">
+      {nav}
+      <ContentsButton open={contentsOpen} onOpen={() => setContentsOpen(true)} />
+    </div>
+  );
   const devHSplit = useResizeSplit({
     axis: 'x',
     initial: 25,
@@ -478,9 +490,9 @@ function ProjectView({
       )}
 
       <PanelTabs
-        className={`@2xl:hidden bg-[var(--glass)] ${nav ? 'pl-2' : ''}`}
+        className="@2xl:hidden bg-[var(--glass)] pl-2"
         fill
-        lead={nav}
+        lead={barButtons}
         tabs={[
           { key: 'project' as const, label: t('projects.tabProject') },
           { key: 'workspace' as const, label: t('lesson.tabCode') },
@@ -495,16 +507,15 @@ function ProjectView({
             style={{ '--split': `${hSplitShown.size}%` } as CSSProperties}
             className={`${activeTab === 'project' ? 'flex' : 'hidden'} @2xl:flex w-full @2xl:w-[var(--split)] @2xl:flex-none min-w-0 flex-col bg-[var(--panel-bg)]`}
           >
-            {/* No topbar in dev mode: the sidebar's button heads the project */}
-            {nav && (
-              <PanelTabs
-                className="hidden @2xl:flex shrink-0 px-3"
-                tabs={[{ key: 'project' as const, label: t('projects.tabProject') }]}
-                active="project"
-                onSelect={() => {}}
-                lead={nav}
-              />
-            )}
+            {/* Its bar, as a lesson's: the contents button, and with no topbar
+                in dev mode the sidebar's button before it */}
+            <PanelTabs
+              className="hidden @2xl:flex shrink-0 px-3"
+              tabs={[{ key: 'project' as const, label: t('projects.tabProject') }]}
+              active="project"
+              onSelect={() => {}}
+              lead={barButtons}
+            />
             <div className="flex-1 min-h-0 overflow-y-auto">
               <div className="px-9 py-8">
                 <LessonHeading
@@ -727,6 +738,13 @@ function ProjectView({
         badge={gamification.newBadge ?? undefined}
         onClose={gamification.dismissNewBadge}
       />
+      {contentsOpen && (
+        <ProjectContents
+          language={project.language}
+          current={project.slug}
+          onClose={() => setContentsOpen(false)}
+        />
+      )}
     </div>
   );
 }

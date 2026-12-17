@@ -45,8 +45,9 @@ interface WebWorkspaceProps {
   lesson: ReactNode;
   // The lesson's actions (save, solution, reset, the tutor, dev mode)
   actions: ReactNode;
-  // Dev mode's sidebar button, first on the left, before Lesson and Code
-  sidebarButton?: ReactNode;
+  // The buttons first on the left, before Lesson and Code: dev mode's sidebar
+  // button and the lesson's contents
+  barButtons?: ReactNode;
   // Dev mode is on: the IDE keeps splits of its own, saved on the device
   devMode?: boolean;
   // A note over the whole workspace (the saved code couldn't be loaded)
@@ -131,7 +132,7 @@ export default function WebWorkspace({
   lesson,
   actions,
   devMode = false,
-  sidebarButton,
+  barButtons,
   banner,
   runTests,
   testsError,
@@ -522,9 +523,9 @@ export default function WebWorkspace({
   return (
     <div className="flex-1 min-w-0 flex flex-col">
       <PanelTabs
-        className={`@2xl:hidden shrink-0 bg-[var(--glass)] ${sidebarButton ? 'pl-2' : ''}`}
+        className={`@2xl:hidden shrink-0 bg-[var(--glass)] ${barButtons ? 'pl-2' : ''}`}
         fill
-        lead={sidebarButton}
+        lead={barButtons}
         tabs={panelTabs}
         active={view}
         onSelect={setView}
@@ -542,7 +543,7 @@ export default function WebWorkspace({
         >
           <div className="shrink-0 h-12 flex items-center justify-between gap-2 px-3 border-b border-[var(--border)]">
             <div className="hidden @2xl:flex items-center gap-2">
-              {sidebarButton}
+              {barButtons}
               {devMode ? (
                 <div
                   role="group"
