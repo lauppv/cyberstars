@@ -1,5 +1,5 @@
 ```message
-Diego: Remember the menu you stashed last week? main has moved since, I made the title louder. If you pop it on main now it'll clash. Put it on a branch of its own instead, called menu, and commit it there.
+Diego: Remember the menu you stashed last week? main has moved since, I made the title louder: pop it on main now and it'll clash. Put it on a branch of its own, menu, starting where you were when you stashed it, and commit it there. Your other stash can stay where it is.
 ```
 
 A stash remembers the commit it was made on. If the branch moved on a lot since then,
@@ -58,9 +58,8 @@ With several stashes, name the one you want: `git stash branch search stash@{1}`
 
 ## Mission: The Menu Gets a Branch
 
-Turn your stashed menu into a branch called `menu`, and commit it there.
+Turn your stashed menu into a commit on a new branch `menu`, which starts where you were when you stashed it. Your other stash stays on the pile.
 
 **Expected result**
 
-A branch `menu`, starting at `Add a footer`, with one new commit holding the menu in
-`index.html` and `style.css`; `main` is unchanged and the stash pile is empty.
+A branch `menu`, starting at `Add a footer`, with one new commit holding the menu; `main` is unchanged and only the other stash is left.

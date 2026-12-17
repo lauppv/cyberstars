@@ -43,14 +43,8 @@ You can name it as well, as you learned: `git stash -u -m "contact page"`.
 
 ## Mission: A Clean Folder for the Fix
 
-Put away all your work, the new `search.html` included, so nothing but the fix goes into
-the next commit. Fix `Lern` to `Learn` in `README.md` and commit only that, with the
-message `Fix a typo in the README`. Then bring all your work back.
-
-`README.md` has more than one line, so don't write it again with `echo`: Maya says it was
-right before her last commit, so take the file back from there.
+Fix the README in a commit that holds nothing else, then get all your work back. `README.md` has several lines, so `echo` won't do: it was right before Maya's last commit.
 
 **Expected result**
 
-The newest commit fixes the README alone; `search.html` and your colours in `style.css`
-are back, not committed, and the stash pile is empty.
+The newest commit fixes the README alone; `search.html` and your colours in `style.css` are back, not committed, and the stash pile is empty.

@@ -14,9 +14,9 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars stash list",
-      "expected": "stash@{0}: On main: new menu",
-      "label": "În grămadă a rămas doar meniul"
+      "cmd": "git -C cyberstars stash list | wc -l; git -C cyberstars stash show --name-only",
+      "expected": "1\nstyle.css",
+      "label": "Pe grămada de stash-uri a rămas doar meniul"
     }
   ],
   "requires": [

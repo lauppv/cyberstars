@@ -26,9 +26,9 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars stash list | wc -l",
-      "expected": "0",
-      "label": "The stash pile is empty"
+      "cmd": "git -C cyberstars stash list | wc -l; git -C cyberstars stash show --name-only",
+      "expected": "1\nindex.html",
+      "label": "Only the other stash is left"
     }
   ]
 }
