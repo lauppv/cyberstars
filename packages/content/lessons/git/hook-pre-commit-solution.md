@@ -2,7 +2,8 @@
 git config core.hooksPath hooks
 git add quiz
 git commit -m "Add the daily quiz"
-sed -i '/console.log/d' quiz/quiz.js
+cat quiz/quiz.js
+echo 'alert("What does print() do?");' > quiz/quiz.js
 git add quiz
 git commit -m "Add the daily quiz"
 ```

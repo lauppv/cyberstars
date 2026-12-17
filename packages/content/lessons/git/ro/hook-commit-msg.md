@@ -37,8 +37,12 @@ Regula ta are nevoie de încă trei bucăți de bash:
 | `${#subject}`               | lungimea lui, în caractere            |
 | `[ "$n" -gt 50 ]`           | adevărat când `n` e mai mare decât 50 |
 
-(`-gt` vine de la „greater than”, mai mare decât.) Editează `hooks/commit-msg` în panoul
-de fișiere. Hook-urile sunt deja pornite aici, așa că următorul tău commit îl rulează:
+(`-gt` vine de la „greater than”, mai mare decât.) Adaugă regula ta la finalul lui
+`hooks/commit-msg` din terminal: `echo '...' >> hooks/commit-msg` adaugă un rând, iar
+regula încape pe un rând, cu `;` între comenzile ei, ca
+`if [ ... ]; then echo "..."; exit 1; fi`. Ghilimelele simple lasă `$1` și `$subject`
+așa cum sunt, ca hook-ul să le citească. `cat hooks/commit-msg` îți arată rezultatul.
+Hook-urile sunt deja pornite aici, așa că următorul tău commit îl rulează:
 pune întâi hook-ul însuși în commit, cu un mesaj scurt, iar regula își verifică propriul
 commit.
 

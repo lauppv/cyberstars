@@ -57,7 +57,8 @@ Finish the TODO first, please
 ```
 
 The hook printed its message, and Git made no commit: `git status --short` still shows
-`A  lessons/lists.md`, staged and waiting. Take the `TODO` line out, `git add` the file
+`A  lessons/lists.md`, staged and waiting. Take the `TODO` line out
+(`sed -i '/TODO/d' lessons/lists.md` deletes every line with `TODO`), `git add` the file
 again, and the commit goes through.
 
 A hook is a safety net, not a wall: `git commit --no-verify` skips it, for the rare
@@ -68,7 +69,9 @@ time you really mean it.
 ## Mission: The Hook at Work
 
 Turn on the team's hooks in this repository. Then commit the quiz page in `quiz/`: when
-the hook refuses it, take the `console.log` line out and commit again.
+the hook refuses it, take the `console.log` out and commit again. `quiz.js` has one
+line: `cat quiz/quiz.js` shows it, and `echo` can write it again without the part that
+has to go.
 
 **Expected result**
 

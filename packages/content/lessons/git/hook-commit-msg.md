@@ -38,9 +38,13 @@ Your rule needs three more pieces of bash:
 | `${#subject}`               | its length in characters         |
 | `[ "$n" -gt 50 ]`           | true when `n` is greater than 50 |
 
-(`-gt` is short for "greater than".) Edit `hooks/commit-msg` in the file panel. The
-hooks are already turned on here, so your next commit runs it: commit the hook itself
-first, with a short message, and the rule checks its own commit.
+(`-gt` is short for "greater than".) Add your rule at the end of `hooks/commit-msg` from
+the terminal: `echo '...' >> hooks/commit-msg` adds one line, and the rule can fit on one
+line, with `;` between its commands, like
+`if [ ... ]; then echo "..."; exit 1; fi`. The single quotes keep `$1` and `$subject` as
+they are, for the hook to read. `cat hooks/commit-msg` shows the result. The hooks are
+already turned on here, so your next commit runs it: commit the hook itself first, with
+a short message, and the rule checks its own commit.
 
 ---
 

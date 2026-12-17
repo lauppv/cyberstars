@@ -31,8 +31,7 @@
     "chmod +x '/home/student/cyberstars/hooks/pre-commit'",
     "git -C '/home/student/cyberstars' add -A",
     "GIT_AUTHOR_NAME='Lukas Weber' GIT_AUTHOR_EMAIL=lukas@example.com GIT_AUTHOR_DATE=2026-03-09T09:40:00+0000 GIT_COMMITTER_NAME='Lukas Weber' GIT_COMMITTER_EMAIL=lukas@example.com GIT_COMMITTER_DATE=2026-03-09T09:40:00+0000 git -C '/home/student/cyberstars' commit -q -m 'Add the team hooks'",
-    "mkdir -p '/home/student/cyberstars/quiz' && printf %s '<!DOCTYPE html>\n<html>\n<head>\n  <title>Daily Quiz</title>\n</head>\n<body>\n  <h1>Daily Quiz</h1>\n  <p id=\"question\"></p>\n  <script src=\"quiz.js\"></script>\n</body>\n</html>\n' > '/home/student/cyberstars/quiz/index.html'",
-    "mkdir -p '/home/student/cyberstars/quiz' && printf %s 'const question = \"What does print() do?\";\ndocument.getElementById(\"question\").textContent = question;\nconsole.log(\"question shown\");\n' > '/home/student/cyberstars/quiz/quiz.js'"
-  ],
-  "filePanel": true
+    "mkdir -p '/home/student/cyberstars/quiz' && printf %s '<h1>Daily Quiz</h1>\n' > '/home/student/cyberstars/quiz/index.html'",
+    "mkdir -p '/home/student/cyberstars/quiz' && printf %s 'alert(\"What does print() do?\"); console.log(\"question shown\");\n' > '/home/student/cyberstars/quiz/quiz.js'"
+  ]
 }
