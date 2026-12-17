@@ -43,7 +43,7 @@ interface WebWorkspaceProps {
   onConsole?: (text: string) => void;
   // The lesson's text and its results, which the left side shows by the code
   lesson: ReactNode;
-  // The lesson's actions (save, solution, forum, reset, the tutor, dev mode)
+  // The lesson's actions (save, solution, reset, the tutor, dev mode)
   actions: ReactNode;
   // Dev mode's sidebar button, first on the left, before Lesson and Code
   sidebarButton?: ReactNode;

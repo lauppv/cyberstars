@@ -26,7 +26,7 @@
   --btn-bg: #32363a;
   --btn-bg-hover: #393e42;
   /* Decorative bloom around lit elements, kept off so every glow across the
-     app (badges, toasts, hero marks, forum cards) stays quiet */
+     app (badges, toasts, hero marks) stays quiet */
   --accent-glow: transparent;
   --focus-ring: rgba(123, 173, 219, 0.35);
   --bg: #101419;
