@@ -1,2 +1,2 @@
-git log --oneline
-git revert --no-edit 00e9f27
+git log --oneline -- file2
+git revert --no-edit 1ec6244
