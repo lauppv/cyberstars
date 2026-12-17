@@ -4,14 +4,24 @@ every folder inside it.
 `-r` (recursive) makes `grep` go through a folder and everything under it. Each match
 comes with the file it was found in:
 
+Try it in the practice folder below:
+
+```playground
+search
+```
+
 ```bash
 grep -r TODO projects
 ```
 
 ```text
-projects/shop/cart.js:// TODO: check the total
 projects/blog/build.sh:# TODO: add the images
+projects/shop/cart.js:// TODO: check the total
 ```
+
+Two files under `projects`, each with its path in front of the line. Try the options
+below on it: `grep -rl TODO projects` prints only the two paths, and
+`grep -ri TODO projects` also finds `todo:` in `projects/blog/notes.txt`.
 
 With no folder named, `grep -r` searches the folder you stand in, and the paths start
 from there.
