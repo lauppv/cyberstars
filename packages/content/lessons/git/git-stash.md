@@ -1,7 +1,7 @@
 ```message
-Maya: Urgent! The README on the home page says "Lern to code". Can you fix it right now, in its own commit? "Fix a typo in the README".
-You: I'm in the middle of the new menu in index.html...
-Maya: Put it aside, fix the typo, then pick it up again. Don't commit a half-done menu.
+Maya: Urgent! The README says "Lern to code". Fix it on main, in its own commit, please.
+You: I'm on menu, halfway through the new menu in index.html...
+Maya: Don't commit a half-done menu.
 ```
 
 Imagine you are cooking and someone rings the doorbell. You don't throw the food away,
@@ -106,14 +106,12 @@ file that Git has never saved stays in the folder. Add `-u` to put those aside t
 
 ---
 
-## Mission: Hold That Thought
+## Mission: Typo First
 
-Put your menu work aside, fix `Lern` to `Learn` in `README.md` and commit only that
-fix, with the message `Fix a typo in the README`. Then bring your menu work back.
-
-`README.md` is one line long, so write it again with `echo`, as in a merge conflict.
+Fix the typo on `main`, in a commit of its own. Then get back to your unfinished menu.
+`README.md` is one line long.
 
 **Expected result**
 
-The newest commit fixes the README and nothing else, and your menu is back in
-`index.html`, not committed.
+`main`'s newest commit changes only `README.md`. You are back on `menu`, and
+`index.html` still has your menu, not committed.

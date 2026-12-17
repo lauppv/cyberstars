@@ -1,7 +1,7 @@
 ```message
-Maya: Urgent! README-ul de pe pagina principală scrie "Lern to code". Poți să-l repari chiar acum, într-un commit separat? "Fix a typo in the README".
-You: Sunt în mijlocul meniului nou din index.html...
-Maya: Pune-l deoparte, repară greșeala, apoi te întorci la el. Nu face commit la un meniu pe jumătate gata.
+Maya: Urgent! README-ul scrie "Lern to code". Repară-l pe main, într-un commit separat, te rog.
+You: Sunt pe menu, la jumătatea meniului nou din index.html...
+Maya: Nu face commit la un meniu pe jumătate gata.
 ```
 
 Imaginează-ți că gătești și sună cineva la ușă. Nu arunci mâncarea și nici n-o servești
@@ -105,16 +105,12 @@ pui și pe el deoparte: `git stash -u`. Îl exersezi puțin mai târziu.
 
 ---
 
-## Misiune: Ține minte unde erai
+## Misiune: Întâi greșeala
 
-Pune deoparte munca la meniu, schimbă `Lern` în `Learn` în `README.md` și fă commit
-doar cu fix-ul ăsta, cu mesajul `Fix a typo in the README`. Apoi adu-ți înapoi munca la
-meniu.
-
-`README.md` are un singur rând, așa că scrie-l din nou cu `echo`, ca la un conflict de
-merge.
+Repară greșeala pe `main`, într-un commit doar al ei. Apoi întoarce-te la meniul
+neterminat. `README.md` are un singur rând.
 
 **Rezultat așteptat**
 
-Cel mai nou commit repară README-ul și nimic altceva, iar meniul tău e înapoi în
-`index.html`, fără commit.
+Cel mai nou commit de pe `main` schimbă doar `README.md`. Ești din nou pe `menu`, iar
+`index.html` are încă meniul tău, fără commit.

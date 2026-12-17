@@ -1,3 +1,5 @@
-git stash
-printf '# CyberStars\n\nLearn to code in your browser, for free.\n' > README.md
+git restore index.html
+git switch main
+echo "Learn to code in your browser, for free." > README.md
 git commit -am "Fix a typo in the README"
+git switch menu
