@@ -1,5 +1,5 @@
 ```message
-Maya: Your about page looks great. Send it to the server so we all get it!
+Maya: Your about page looks great! Did you also add the line about it to the README? Send them both to the server so we all get them.
 ```
 
 Your commits stay on your computer until you send them. Nobody else can see them yet.
@@ -74,9 +74,8 @@ After the push, the same command shows both names on the same commit:
 
 ## Mission: Share It
 
-Send your commit `Add the about page` to the team's server.
+Get your about page and your README line onto the team's server. The README line isn't committed yet.
 
 **Expected result**
 
-The server's `main` has your commit, and `git status` says your branch is up to date
-with `origin/main`.
+The server's `main` has both your changes, and `git status` says your branch is up to date with `origin/main`, with nothing to commit.

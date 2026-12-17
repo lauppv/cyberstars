@@ -1,4 +1,5 @@
 ```bash
+git branch
 git push -u origin quiz-page
-git status
+git branch -vv
 ```

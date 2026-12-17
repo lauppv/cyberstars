@@ -1,5 +1,5 @@
 ```message
-Diego: I pushed my profile-page branch to the server. Can you add a line to profile.html on it? Something like <p>Your progress, your badges.</p> under the title. Push it to the same branch, I'll pull it.
+Diego: I just pushed my profile page to the server, on a branch of its own. Can you add a line under the title? Something like <p>Your progress, your badges.</p>. Push it to my branch, I'll pull it.
 ```
 
 A clone gets every branch of the server, but only as **remote-tracking branches**, like
@@ -51,13 +51,11 @@ it is.
 
 ## Mission: Help Diego
 
-Add the line `<p>Your progress, your badges.</p>` to `profile.html` on Diego's branch
-`profile-page`, commit it, and push it to that branch on the server.
+Add the line `<p>Your progress, your badges.</p>` under the title in Diego's `profile.html`, on his branch, commit it, and push it to his branch on the server.
 
 `profile.html` has one line, the title. `echo "..." >> profile.html` adds a line under
 it: two `>` add at the end, where one `>` would replace the whole file.
 
 **Expected result**
 
-The server's `profile-page` ends with your commit on top of Diego's, and your local
-`profile-page` tracks `origin/profile-page`.
+The server's copy of Diego's branch ends with your commit on top of his, and your local branch follows it.

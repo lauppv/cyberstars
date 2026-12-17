@@ -1,5 +1,5 @@
 ```message
-Camille: E gata pagina cu quiz-ul? Fă push la branch-ul tău ca s-o încerc, nu o vreau încă pe main.
+Camille: E gata pagina de quiz? Pune-o pe server ca s-o încerc, dar n-o vreau încă pe main. Și fă-o așa încât data viitoare să ajungă un simplu git push de pe ea.
 ```
 
 `git push` singur trimite branch-ul pe care ești la branch-ul pe care îl urmează pe
@@ -41,12 +41,10 @@ pătrate:
 
 ---
 
-## Misiune: Pagina cu quiz-ul pentru Camille
+## Misiune: Pagina de quiz pentru Camille
 
-Pune branch-ul tău `quiz-page` pe serverul echipei și fă-l să urmărească `quiz-page`
-de pe server.
+Pune branch-ul cu pagina ta de quiz pe serverul echipei și fă-l să urmărească copia lui de pe server. `main` de pe server rămâne cum e.
 
 **Rezultat așteptat**
 
-Serverul are un `quiz-page` cu commit-ul tău, iar `git status` spune că branch-ul tău
-e la zi cu `origin/quiz-page`.
+Serverul are branch-ul tău de quiz cu commit-ul tău, branch-ul tău urmărește `origin/quiz-page`, iar `main` de pe server nu s-a schimbat.
