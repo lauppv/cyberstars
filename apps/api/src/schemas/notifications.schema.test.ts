@@ -3,8 +3,8 @@ import { markSectionReadSchema } from './notifications.schema.js';
 
 describe('markSectionReadSchema', () => {
   it('takes a section, with or without the thread or ticket', () => {
-    expect(markSectionReadSchema.parse({ section: 'forum', entityId: 7 })).toEqual({
-      section: 'forum',
+    expect(markSectionReadSchema.parse({ section: 'support', entityId: 7 })).toEqual({
+      section: 'support',
       entityId: 7,
     });
     expect(markSectionReadSchema.parse({ section: 'connections' })).toEqual({

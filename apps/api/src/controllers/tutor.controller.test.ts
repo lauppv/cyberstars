@@ -632,20 +632,17 @@ describe('chat: counting messages for the admin page', () => {
     expect(mockConversations.notePrompt).not.toHaveBeenCalled();
   });
 
-  it.each(['MODERATOR', 'ADMIN', 'FOUNDER'])(
-    "does not count a message of the %s's",
-    async (role) => {
-      mockUserRepo.getRole.mockResolvedValue(role);
-      mockTutor.askTutor.mockReturnValue(
-        answer({ type: 'text', text: 'Hi.' }, { type: 'done', finish: 'complete' }),
-      );
+  it.each(['ADMIN', 'FOUNDER'])("does not count a message of the %s's", async (role) => {
+    mockUserRepo.getRole.mockResolvedValue(role);
+    mockTutor.askTutor.mockReturnValue(
+      answer({ type: 'text', text: 'Hi.' }, { type: 'done', finish: 'complete' }),
+    );
 
-      await chat(mockReq(), mockRes() as unknown as Response, vi.fn());
+    await chat(mockReq(), mockRes() as unknown as Response, vi.fn());
 
-      expect(mockConversations.notePrompt).not.toHaveBeenCalled();
-      expect(mockConversations.saveExchange).toHaveBeenCalledOnce();
-    },
-  );
+    expect(mockConversations.notePrompt).not.toHaveBeenCalled();
+    expect(mockConversations.saveExchange).toHaveBeenCalledOnce();
+  });
 
   it("does not count a bot's message", async () => {
     mockUserRepo.isBot.mockResolvedValue(true);

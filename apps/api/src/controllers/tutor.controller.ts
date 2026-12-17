@@ -103,7 +103,7 @@ export async function chat(req: Request, res: Response, next: NextFunction) {
   // longest answer costs, or the last one left.
   let held: usage.UsageHold | null = null;
   // Whether the message counts on the admin page: only real students' do, no
-  // moderators, admins, founder or bots, and none sent from the tour lesson,
+  // admins, founder or bots, and none sent from the tour lesson,
   // where every new account is held.
   let counts = false;
 

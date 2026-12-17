@@ -25,7 +25,7 @@ import { UserSocketProvider } from '../../context/UserSocketContext';
 import { NotificationProvider } from '../../context/NotificationContext';
 import { NotificationBell } from '../layout/NotificationBell';
 
-const NO_SECTIONS = { forum: [], support: [], connections: 0, laniakea: 0 };
+const NO_SECTIONS = { support: [], connections: 0, laniakea: 0 };
 
 function notif(over: Partial<NotificationDTO> = {}): NotificationDTO {
   return {

@@ -1,12 +1,8 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { isFeatureOff } from '@cyberstars/shared/features';
 
-// The forum isn't promised while it is switched off
-const BENEFITS = ['progress', 'runs', 'people', 'forum', 'xp'].filter(
-  (benefit) => benefit !== 'forum' || !isFeatureOff('forum'),
-);
+const BENEFITS = ['progress', 'runs', 'people', 'xp'];
 
 // Guest-only nudge shown after the first successful run, in the page's language
 export function GuestSignupModal({ onClose }: { onClose: () => void }) {

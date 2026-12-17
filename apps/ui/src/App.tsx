@@ -22,7 +22,6 @@ import { usePageViews } from './hooks/usePageViews';
 import { useGuestSteps } from './hooks/useGuestSteps';
 import { HomePage } from './pages/HomePage';
 import { langFromPath } from './i18n';
-import { isFeatureOff } from '@cyberstars/shared/features';
 
 // HomePage stays eager; it's the landing route, so splitting it would only add a
 // spinner to the first paint. Every other route is code-split into its own chunk,
@@ -53,9 +52,6 @@ const LessonPage = lazy(() =>
 const ProfilePage = lazy(() =>
   import('./pages/ProfilePage').then((m) => ({ default: m.ProfilePage })),
 );
-const ForumPage = lazy(() => import('./pages/ForumPage').then((m) => ({ default: m.ForumPage })));
-// Switched off, the forum's addresses fall to the not-found page
-const forumOn = !isFeatureOff('forum');
 const AlmanacArticlePage = lazy(() =>
   import('./pages/AlmanacArticlePage').then((m) => ({ default: m.AlmanacArticlePage })),
 );
@@ -159,16 +155,6 @@ function App() {
                                     element={<LessonPage />}
                                   />
                                   <Route path="/profile" element={<ProfilePage />} />
-                                  {forumOn && (
-                                    <>
-                                      <Route path="/forum" element={<ForumPage />} />
-                                      <Route
-                                        path="/forum/c/:categorySlug"
-                                        element={<ForumPage />}
-                                      />
-                                      <Route path="/forum/t/:threadId" element={<ForumPage />} />
-                                    </>
-                                  )}
                                   <Route path="/almanac" element={<AlmanacPage />} />
                                   <Route path="/almanac/:slug" element={<AlmanacArticlePage />} />
                                   <Route path="/laniakea" element={<LaniakeaPage />} />

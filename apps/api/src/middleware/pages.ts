@@ -6,7 +6,7 @@ import { isAppOnlyPath } from '@cyberstars/shared/routes';
 // Every public page is built ahead as <build>/<address>.html by the UI's
 // scripts/prerender.tsx, in English and under /ro, each with its own title and
 // content for search engines. An address the app only draws inside the app
-// (sign-in, the account, the forum) gets the app and stays out of search
+// (sign-in, the account, the messages) gets the app and stays out of search
 // results. Anything else is a real 404, so a typo or a removed lesson never
 // looks to Google like an empty page that exists.
 export function servePages(buildDir: string) {

@@ -143,7 +143,7 @@ export function AdminPage() {
                   title={t('admin.accountsPerRole')}
                   lines={[
                     ...(['USER', 'FOUNDER', 'ADMIN'] as const).map((role) => ({
-                      label: t(`forum.roles.${role}`),
+                      label: t(`roles.${role}`),
                       value: stats.users.byRole[role],
                     })),
                     { label: t('admin.bots'), value: stats.users.byRole.BOT },
@@ -159,7 +159,7 @@ export function AdminPage() {
                     },
                   ]}
                 />
-                {/* Students signed in (no moderators, admins, founder or bots) and guests */}
+                {/* Students signed in (no admins, founder or bots) and guests */}
                 <StatsColumn
                   title={t('admin.onlineNow')}
                   lines={[

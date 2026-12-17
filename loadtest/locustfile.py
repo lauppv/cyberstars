@@ -236,24 +236,10 @@ class Student(SignedIn):
 
 
 class Community(SignedIn):
-    """Reads the forum and the leaderboard."""
+    """Reads the leaderboard."""
 
     weight = 1
     wait_time = between(5, 15)
-
-    @task
-    def forum(self):
-        categories = self.call("GET", "/api/forum/categories", "/api/forum/categories")
-        if not categories.ok:
-            return
-        slug = random.choice(categories.json())["slug"]
-        threads = self.call(
-            "GET", f"/api/forum/categories/{slug}/threads", "/api/forum/categories/[slug]/threads"
-        )
-        listed = threads.json().get("threads", []) if threads.ok else []
-        if listed:
-            thread = random.choice(listed)["id"]
-            self.call("GET", f"/api/forum/threads/{thread}", "/api/forum/threads/[id]")
 
     @task
     def leaderboard(self):

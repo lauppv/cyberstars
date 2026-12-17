@@ -163,8 +163,8 @@ export function findMessage(id: number): Promise<MessageRow | null> {
   return prisma.directMessage.findUnique({ where: { id }, include: reactionsInclude });
 }
 
-// Toggle semantics like ForumReaction: same (message, user, emoji) removes,
-// otherwise adds. Returns the refreshed reaction list for the message.
+// Toggle: the same (message, user, emoji) removes, otherwise adds. Returns
+// the refreshed reaction list for the message.
 export async function toggleReaction(
   messageId: number,
   userId: number,
@@ -184,7 +184,7 @@ export async function toggleReaction(
   });
 }
 
-// Edit like ForumPost: replace the content and stamp editedAt. Scoped to the
+// Edit: replace the content and stamp editedAt. Scoped to the
 // sender and to non-deleted rows so a caller can only edit their own live
 // message. Returns the refreshed row (with reactions) or null if nothing matched.
 export async function editMessage(
@@ -200,7 +200,7 @@ export async function editMessage(
   return prisma.directMessage.findUnique({ where: { id }, include: reactionsInclude });
 }
 
-// Soft-delete like ForumPost: the row stays (thread integrity) but content is
+// Soft-delete: the row stays (thread integrity) but content is
 // blanked. Scoped to the sender so a caller can only delete their own message.
 export async function softDeleteMessage(id: number, senderId: number): Promise<MessageRow | null> {
   const res = await prisma.directMessage.updateMany({

@@ -168,7 +168,7 @@ main() {
   echo "==> Applying database migrations"
   npm run db:deploy
 
-  # Idempotent: upserts curriculum/lessons/forum categories from the seed data.
+  # Idempotent: upserts curriculum/lessons from the seed data.
   # Never touches User or UserLessonProgress, so it's safe on every deploy and
   # keeps the DB curriculum in sync with the lesson files you just pulled.
   echo "==> Seeding curriculum"

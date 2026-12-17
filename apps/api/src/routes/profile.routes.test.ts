@@ -48,7 +48,6 @@ const mockUserRepo = {
   saveShowEmoji: vi.fn().mockResolvedValue(undefined),
   markOnboarded: vi.fn().mockResolvedValue(undefined),
   getRole: vi.fn().mockResolvedValue('USER'),
-  updateRole: vi.fn().mockResolvedValue(undefined),
 };
 vi.mock('../repositories/user.repository.js', () => mockUserRepo);
 vi.mock('../repositories/curriculum.repository.js', () => ({

@@ -4,7 +4,6 @@
     "progress": "Progres",
     "courses": "Cursuri",
     "algorithms": "Algoritmi",
-    "forum": "Forum",
     "leaderboard": "Clasament",
     "messages": "Mesaje",
     "almanac": "Almanah",
@@ -765,8 +764,7 @@
       },
       "signup": {
         "title": "Creează-ți contul",
-        "subtitle": "Contul îți salvează progresul și îți deschide tutorele AI.",
-        "subtitleForum": "Contul îți salvează progresul și îți deschide forumul și tutorele AI."
+        "subtitle": "Contul îți salvează progresul și îți deschide tutorele AI."
       }
     },
     "backToLogin": "← Înapoi la conectare",
@@ -914,172 +912,20 @@
     "lessonSubject": "Feedback lecție: {{title}} ({{path}})",
     "questionSubject": "Întrebare Laniakea: {{planet}} ({{path}})"
   },
-  "forum": {
-    "time": {
-      "justNow": "chiar acum",
-      "minAgo": "acum {{count}} min",
-      "hourAgo_one": "acum o oră",
-      "hourAgo_few": "acum {{count}} ore",
-      "hourAgo_other": "acum {{count}} de ore",
-      "dayAgo_one": "acum o zi",
-      "dayAgo_few": "acum {{count}} zile",
-      "dayAgo_other": "acum {{count}} de zile"
-    },
-    "share": {
-      "title": "Partajează pe forum",
-      "threadTitle": "Titlu",
-      "threadTitlePlaceholder": "Descrie codul sau întrebarea ta",
-      "category": "Categorie",
-      "attachedCode": "Cod atașat",
-      "description": "Descriere (opțional)",
-      "descriptionPlaceholder": "Adaugă context, pune o întrebare sau explică ce ai încercat",
-      "cancel": "Anulează",
-      "post": "Publică",
-      "posting": "Se publică...",
-      "loadError": "Nu s-au putut încărca categoriile.",
-      "postError": "Nu s-a putut publica pe forum. Încearcă din nou."
-    },
-    "roles": {
-      "FOUNDER": "Fondator",
-      "ADMIN": "Admin",
-      "MODERATOR": "Moderator",
-      "USER": "Utilizator"
-    },
-    "groups": {
-      "Community": "Comunitate",
-      "Help & Support": "Ajutor și suport",
-      "Show & Tell": "Proiectele voastre",
-      "Off-Topic": "Diverse"
-    },
-    "categories": {
-      "announcements": {
-        "name": "Anunțuri",
-        "desc": "Actualizări ale platformei, cursuri noi și știri importante de la echipa CyberStars."
-      },
-      "introductions": {
-        "name": "Prezentări",
-        "desc": "Ești nou pe CyberStars? Salută și cunoaște alți programatori de nivelul tău."
-      },
-      "help-python": {
-        "name": "Ajutor Python",
-        "desc": "Blocat la o lecție sau un proiect? Pune întrebări, arată erorile și primește ajutor."
-      },
-      "help-java": {
-        "name": "Ajutor Java",
-        "desc": "Clase, moștenire, stream-uri și acel NullPointerException care nu vrea să dispară."
-      },
-      "help-c": {
-        "name": "Ajutor programare C",
-        "desc": "Pointeri, segfault-uri, malloc: artele întunecate. Adu ce afișează gdb și pleacă cu răspunsuri."
-      },
-      "showcase": {
-        "name": "Arată-ți proiectul",
-        "desc": "Ai construit ceva mișto? Împărtășește aici, chiar și scripturi mici. Reacțiile sunt încurajate."
-      },
-      "challenges": {
-        "name": "Provocări și concursuri",
-        "desc": "Puzzle-uri săptămânale, discuții de turneu, clasamente. Compară soluțiile după termenul limită."
-      },
-      "lounge": {
-        "name": "Off-topic",
-        "desc": "Vorbește despre orice: jocuri, școală, visul ciudat pe care l-ai avut. Fii amabil."
-      }
-    },
-    "loadCategoriesError": "Nu s-au putut încărca categoriile forumului.",
-    "loadingForum": "Se încarcă forumul...",
-    "newThread": "+ Discuție nouă",
-    "newCategory": "+ Categorie nouă",
-    "editCategoryTitle": "Editează categoria",
-    "deleteCategoryTitle": "Șterge categoria",
-    "confirmDeleteCategory": "Ștergi această categorie și TOATE discuțiile ei? Acțiunea e ireversibilă.",
-    "categoryModal": {
-      "createTitle": "Categorie nouă",
-      "editTitle": "Editează categoria",
-      "name": "Nume",
-      "namePlaceholder": "ex. Ajutor Python",
-      "description": "Descriere",
-      "descriptionPlaceholder": "Despre ce este această categorie?",
-      "icon": "Iconiță",
-      "iconPlaceholder": "💬",
-      "color": "Culoare",
-      "group": "Grup",
-      "groupPlaceholder": "ex. Ajutor și suport",
-      "cancel": "Anulează",
-      "create": "Creează",
-      "save": "Salvează",
-      "saving": "Se salvează...",
-      "error": "Categoria nu a putut fi salvată. Încearcă din nou."
-    },
-    "stats": {
-      "threads": "Discuții",
-      "posts": "Postări",
-      "categories": "Categorii"
-    },
-    "by": "de",
-    "loadThreadsError": "Nu s-au putut încărca discuțiile.",
-    "loadThreadError": "Nu s-a putut încărca discuția.",
-    "loadingThreads": "Se încarcă discuțiile...",
-    "crumbForum": "Forum",
-    "crumbError": "Eroare",
-    "breadcrumbLabel": "Navigare în forum",
-    "backTo": "Înapoi la {{name}}",
-    "categoryNotFound": "Categoria nu a fost găsită.",
-    "restrictedThreads": "Doar moderatorii și administratorii pot începe discuții în această categorie.",
-    "threadTitlePlaceholder": "Titlul discuției...",
-    "composerPlaceholder": "Scrie postarea ta... Markdown acceptat.",
-    "cancel": "Anulează",
-    "posting": "Se postează...",
-    "createThread": "Creează discuția",
-    "noThreads": "Încă nu există discuții",
-    "solved": "✓ Rezolvată",
-    "loadingThread": "Se încarcă discuția...",
-    "threadNotFound": "Discuția nu a fost găsită.",
-    "startedBy": "începută de",
-    "postReply": "Postează un răspuns",
-    "replyPlaceholder": "Scrie răspunsul tău...",
-    "markdownSupported": "Markdown acceptat",
-    "postReplyBtn": "Postează răspunsul",
-    "restrictedReply": "Doar moderatorii și administratorii pot răspunde în această categorie.",
-    "locked": "Această discuție este blocată. Fără răspunsuri noi.",
-    "deletedBy": "Această postare a fost ștearsă de",
-    "changeRole": "Schimbă rolul acestui membru",
-    "editedBy": "editat de {{name}}",
-    "solutionBanner": "Marcat ca soluție: acest răspuns a rezolvat întrebarea",
-    "save": "Salvează",
-    "addReaction": "Adaugă reacție",
-    "markSolution": "✓ Marchează ca soluție",
-    "unmarkSolution": "✕ Anulează soluția",
-    "edit": "✎ Editează",
-    "confirmDeleteThread": "Ștergi întreaga discuție?",
-    "confirmDeletePost": "Ștergi această postare?",
-    "pinnedBadge": "Fixată",
-    "lockedBadge": "Blocată",
-    "deleteThread": "Șterge discuția",
-    "delete": "Șterge",
-    "actionError": "Ceva n-a mers. Încearcă din nou.",
-    "threadsLower_one": "discuție",
-    "threadsLower_few": "discuții",
-    "threadsLower_other": "de discuții",
-    "bannerThreads_one": "discuție",
-    "bannerThreads_few": "discuții",
-    "bannerThreads_other": "de discuții",
-    "replies_one": "răspuns",
-    "replies_few": "răspunsuri",
-    "replies_other": "de răspunsuri",
-    "views_one": "vizualizare",
-    "views_few": "vizualizări",
-    "views_other": "de vizualizări",
-    "postsLower_one": "postare",
-    "postsLower_few": "postări",
-    "postsLower_other": "de postări",
-    "viewsLower_one": "vizualizare",
-    "viewsLower_few": "vizualizări",
-    "viewsLower_other": "de vizualizări",
-    "postsCount_one": "{{count}} postare",
-    "postsCount_few": "{{count}} postări",
-    "postsCount_other": "{{count}} de postări",
-    "noThreadsHint": "Fii primul care postează.",
-    "news": "Noutăți pentru tine"
+  "timeAgo": {
+    "justNow": "chiar acum",
+    "minAgo": "acum {{count}} min",
+    "hourAgo_one": "acum o oră",
+    "hourAgo_few": "acum {{count}} ore",
+    "hourAgo_other": "acum {{count}} de ore",
+    "dayAgo_one": "acum o zi",
+    "dayAgo_few": "acum {{count}} zile",
+    "dayAgo_other": "acum {{count}} de zile"
+  },
+  "roles": {
+    "FOUNDER": "Fondator",
+    "ADMIN": "Admin",
+    "USER": "Utilizator"
   },
   "almanac": {
     "categories": {
@@ -1147,7 +993,6 @@
     "confirmResetOwnSite": "Resetezi site-ul la versiunea ta care a trecut lecția de dinainte? Fișierele actuale se vor pierde.",
     "confirmResetCourseSite": "Resetezi site-ul la versiunea cursului? Fișierele actuale se vor pierde.",
     "save": "Salvează",
-    "shareToForum": "Partajează pe forum",
     "codeSaved": "Cod salvat!",
     "savedCodeLoadFailed": "Codul tău salvat nu s-a putut încărca, așa că editorul arată codul de început al lecției.",
     "savedCodeRetry": "Încearcă din nou",
@@ -1939,7 +1784,6 @@
     }
   },
   "publicProfile": {
-    "role": "Rol",
     "notFound": "Acest explorator nu a putut fi găsit.",
     "error": "Nu am putut încărca acest profil.",
     "rank": "Locul {{n}}",
@@ -2646,7 +2490,6 @@
       "progress": "Îți salvezi progresul și continui de unde ai rămas",
       "runs": "Rulezi cod fără limite",
       "people": "Vorbești și te conectezi cu alți oameni",
-      "forum": "Scrii și răspunzi pe forum",
       "xp": "Câștigi XP și insigne și urci în clasament"
     },
     "later": "Poate mai târziu",

@@ -14,7 +14,7 @@ const notif = vi.hoisted(() => ({
 }));
 vi.mock('../context/NotificationContext', () => ({
   useNotifications: () => ({
-    sections: { forum: [], support: notif.support, connections: 0, laniakea: 0 },
+    sections: { support: notif.support, connections: 0, laniakea: 0 },
     markSectionRead: notif.markSectionRead,
   }),
 }));

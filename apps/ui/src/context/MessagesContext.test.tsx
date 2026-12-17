@@ -206,7 +206,7 @@ describe('MessagesContext', () => {
       type: 'unread-count',
       payload: {
         unreadCount: 5,
-        sections: { forum: [], support: [], connections: 0, laniakea: 0 },
+        sections: { support: [], connections: 0, laniakea: 0 },
       },
     });
     await waitFor(() => expect(screen.getByTestId('unread')).toHaveTextContent('2'));

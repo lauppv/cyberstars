@@ -1,12 +1,10 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import { OFF_FEATURES } from '@cyberstars/shared/features';
 import { GuestSignupModal } from './GuestSignupModal';
 
 describe('GuestSignupModal', () => {
-  it("doesn't promise the forum while it is switched off", () => {
-    expect(OFF_FEATURES.forum).toBe(true);
+  it('promises four things, never the forum', () => {
     render(
       <MemoryRouter>
         <GuestSignupModal onClose={() => {}} />

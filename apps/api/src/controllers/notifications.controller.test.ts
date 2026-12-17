@@ -23,7 +23,7 @@ const {
   noteOpen,
 } = await import('./notifications.controller.js');
 
-const NO_SECTIONS = { forum: [], support: [], connections: 0, laniakea: 0 };
+const NO_SECTIONS = { support: [], connections: 0, laniakea: 0 };
 
 function mockReq(overrides: Partial<Request> = {}): Request {
   return { params: {}, body: {}, query: {}, user: { id: 10 }, ...overrides } as unknown as Request;
@@ -146,8 +146,8 @@ describe('markSectionRead', () => {
   it('reads one thread of a section and answers 204', async () => {
     mockService.markSectionRead.mockResolvedValue(undefined);
     const res = mockRes();
-    await markSectionRead(mockReq({ body: { section: 'forum', entityId: 7 } }), res, vi.fn());
-    expect(mockService.markSectionRead).toHaveBeenCalledWith(10, 'forum', 7);
+    await markSectionRead(mockReq({ body: { section: 'support', entityId: 7 } }), res, vi.fn());
+    expect(mockService.markSectionRead).toHaveBeenCalledWith(10, 'support', 7);
     expect(res.status).toHaveBeenCalledWith(204);
     expect(res.end).toHaveBeenCalled();
   });

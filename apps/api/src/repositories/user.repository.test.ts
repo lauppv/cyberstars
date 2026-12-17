@@ -270,17 +270,6 @@ describe('markOnboarded', () => {
   });
 });
 
-describe('updateRole', () => {
-  it('updates the role', async () => {
-    mockPrisma.user.update.mockResolvedValue({});
-    await repo.updateRole(2, 'ADMIN');
-    expect(mockPrisma.user.update).toHaveBeenCalledWith({
-      where: { id: 2 },
-      data: { role: 'ADMIN' },
-    });
-  });
-});
-
 describe('countByRole', () => {
   it('counts users with the given role', async () => {
     mockPrisma.user.count.mockResolvedValue(3);

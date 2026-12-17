@@ -22,7 +22,7 @@ describe('Blocks', () => {
 
   it('refuses blocking someone of the team', async () => {
     const { a, idB } = await twoUsers();
-    await prisma.user.update({ where: { id: idB }, data: { role: 'MODERATOR' } });
+    await prisma.user.update({ where: { id: idB }, data: { role: 'ADMIN' } });
     await a.put(`/api/blocks/${idB}`).expect(403);
     const profile = await a.get(`/api/users/${idB}/profile`).expect(200);
     expect(profile.body.staff).toBe(true);

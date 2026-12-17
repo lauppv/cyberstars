@@ -100,9 +100,6 @@ export function isTourLesson(courseKey: string | undefined, lessonSlug: string |
   return courseKey === TOUR_LESSON.courseKey && lessonSlug === TOUR_LESSON.slug;
 }
 
-// Forum categories where only moderators and admins may start threads or reply.
-export const RESTRICTED_FORUM_CATEGORIES = new Set(['announcements']);
-
 export function baseLanguage(key: string): string {
   return key.startsWith('algo-') ? key.slice(5) : key;
 }

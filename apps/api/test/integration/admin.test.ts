@@ -61,20 +61,18 @@ describe('Admin stats', () => {
     expect(typeof body.generatedAt).toBe('string');
   });
 
-  it('counts students only in the new accounts, everyone but moderators in total and per role', async () => {
+  it('counts students only in the new accounts, everyone in total and per role', async () => {
     const a = await admin();
-    for (const role of ['MODERATOR', 'FOUNDER'] as const) {
-      const id = await userIdFor((await createAuthenticatedAgent()).email);
-      await prisma.user.update({ where: { id }, data: { role } });
-    }
+    const founder = await userIdFor((await createAuthenticatedAgent()).email);
+    await prisma.user.update({ where: { id: founder }, data: { role: 'FOUNDER' } });
     await createAuthenticatedAgent({ email: 'kaizen@fake.com' });
     await createAuthenticatedAgent({ email: 'aym@proton.fake.com' });
     await createAuthenticatedAgent({ email: 'hogs@bots.cyberstars.app' });
     await createAuthenticatedAgent();
     const res = await a.get('/api/admin/stats').expect(200);
-    // Of the sentinel ADMIN, the promoted admin, a moderator, the founder, 3
-    // bots and 1 real student, the new ones count only the student; total and
-    // byRole count them all but the moderator
+    // Of the sentinel ADMIN, the promoted admin, the founder, 3 bots and 1
+    // real student, the new ones count only the student; total and byRole
+    // count them all
     expect(res.body.users).toEqual({
       total: 7,
       byRole: { FOUNDER: 1, ADMIN: 2, USER: 1, BOT: 3 },
@@ -84,19 +82,19 @@ describe('Admin stats', () => {
     });
   });
 
-  it('counts the verified emails of every account but the moderators', async () => {
+  it('counts the verified emails of every account', async () => {
     const a = await admin();
     const student = await userIdFor((await createAuthenticatedAgent()).email);
     const bot = await userIdFor((await createAuthenticatedAgent({ email: 'v@fake.com' })).email);
-    const moderator = await userIdFor((await createAuthenticatedAgent()).email);
+    const other = await userIdFor((await createAuthenticatedAgent()).email);
     await createAuthenticatedAgent(); // not verified
-    await prisma.user.update({ where: { id: moderator }, data: { role: 'MODERATOR' } });
+    await prisma.user.update({ where: { id: other }, data: { role: 'ADMIN' } });
     await prisma.user.updateMany({
-      where: { id: { in: [student, bot, moderator] } },
+      where: { id: { in: [student, bot, other] } },
       data: { emailConfirmedAt: new Date() },
     });
     const res = await a.get('/api/admin/stats').expect(200);
-    expect(res.body.users.emailVerified).toBe(2);
+    expect(res.body.users.emailVerified).toBe(3);
   });
 
   it("counts students' lessons only", async () => {
@@ -104,7 +102,7 @@ describe('Admin stats', () => {
     const student = await userIdFor((await createAuthenticatedAgent()).email);
     const bot = await userIdFor((await createAuthenticatedAgent({ email: 'x@fake.com' })).email);
     const staff = await userIdFor((await createAuthenticatedAgent()).email);
-    await prisma.user.update({ where: { id: staff }, data: { role: 'MODERATOR' } });
+    await prisma.user.update({ where: { id: staff }, data: { role: 'ADMIN' } });
     await prisma.userLessonProgress.createMany({
       data: [student, bot, staff].map((userId) => ({
         userId,
@@ -195,15 +193,6 @@ describe('Admin announcements', () => {
     expect(await prisma.notification.count()).toBe(0);
   });
 
-  it('a MODERATOR is forbidden too, only admins and the founder send one', async () => {
-    const { agent: mod, email } = await createAuthenticatedAgent();
-    await prisma.user.update({
-      where: { id: await userIdFor(email) },
-      data: { role: 'MODERATOR' },
-    });
-    await mod.post('/api/admin/announcements').send({ text: 'Hi' }).expect(403);
-  });
-
   it("lands in every bell but the sender's, the text trimmed", async () => {
     const { agent: user, email } = await createAuthenticatedAgent();
     const a = await admin();
@@ -235,18 +224,18 @@ describe('Admin announcements', () => {
 
   it('counts students only among those who got it and who clicked it', async () => {
     const { agent: ana } = await createAuthenticatedAgent();
-    const { agent: mod, email } = await createAuthenticatedAgent();
+    const { agent: other, email } = await createAuthenticatedAgent();
     await prisma.user.update({
       where: { id: await userIdFor(email) },
-      data: { role: 'MODERATOR' },
+      data: { role: 'ADMIN' },
     });
     const { agent: bot } = await createAuthenticatedAgent({ email: 'w@fake.com' });
     const a = await admin();
-    // Ana, the moderator, the bot and the sentinel ADMIN get it, only Ana counts
+    // Ana, the other admin, the bot and the sentinel ADMIN get it, only Ana counts
     const res = await a.post('/api/admin/announcements').send({ text: 'Hi' }).expect(201);
     expect(res.body).toEqual({ sent: 1 });
     expect(await prisma.notification.count()).toBe(4);
-    for (const who of [ana, mod, bot]) {
+    for (const who of [ana, other, bot]) {
       const { body } = await who.get('/api/notifications').expect(200);
       await who.post(`/api/notifications/${body.items[0].id}/opened`).expect(204);
     }
