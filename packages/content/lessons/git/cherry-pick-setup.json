@@ -1,9 +1,7 @@
 {
   "cwd": "/home/student/cyberstars",
   "files": [],
-  "dirs": [
-    "cyberstars"
-  ],
+  "dirs": ["cyberstars"],
   "commands": [
     "git config --global user.name 'You'",
     "git config --global user.email you@example.com",
