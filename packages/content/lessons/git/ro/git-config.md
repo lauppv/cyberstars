@@ -1,6 +1,6 @@
 Mâine îți faci primul commit. Înainte de asta, Git trebuie să știe cine ești. De ce?
 Pentru că fiecare commit poartă numele și emailul persoanei care l-a făcut. Așa ai
-văzut, în lecția trecută, că Diego a adăugat subsolul. Iar când cineva are o întrebare
+văzut, în lecția trecută, că Camille a schimbat `file2`. Iar când cineva are o întrebare
 despre o schimbare, știe pe cine să întrebe.
 
 I-o spui lui Git o singură dată, cu **git config**. „Config” vine de la configurare:

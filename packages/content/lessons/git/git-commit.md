@@ -1,14 +1,14 @@
 ```message
-Camille: Thanks! about.html is staged. Can you make the commit? Call it "Add the about page", that is how we name things here.
+Camille: Thanks! file4 is staged. Can you make the commit? Call it "Add file4", that is how we name things here.
 ```
 
-In the last lesson you put `about.html` in the staging area, the box of things that go
+In the last lesson you put `file4` in the staging area, the box of things that go
 into the next commit. Now it is time to close the box and save it in the history. This
 is what **git commit** does: it takes everything in the staging area and makes a new
 commit from it, a new picture of the project.
 
 ```bash
-git commit -m "Add the contact page"
+git commit -m "Add note4"
 ```
 
 A commit needs four things. Let's see where Git gets each one:
@@ -24,7 +24,7 @@ message there. This terminal has no text editor, so always give `-m`.
 
 ### What Git answers
 
-In the playground, `contact.html` waits in the staging area of the practice repository,
+In the playground, `note4` waits in the staging area of the practice repository,
 as you left it in the last lesson. Make the commit there:
 
 ```playground
@@ -32,9 +32,9 @@ staged
 ```
 
 ```text
-[main 331d5b9] Add the contact page
- 1 file changed, 2 insertions(+)
- create mode 100644 contact.html
+[main 331d5b9] Add note4
+ 1 file changed, 1 insertion(+)
+ create mode 100644 note4
 ```
 
 Let's read it:
@@ -43,9 +43,9 @@ Let's read it:
 - `331d5b9` is the new commit's short id. Git calculated it just now, from the commit,
   the date and time included, so yours is a different one;
 - then comes your message;
-- the second line counts what changed: one file, two lines added (`+`). When you change
+- the second line counts what changed: one file, one line added (`+`). When you change
   a line, Git counts it as the old line removed (`-`) and the new line added;
-- `create mode 100644 contact.html` says the file is new in this commit. The number is
+- `create mode 100644 note4` says the file is new in this commit. The number is
   the kind of file, a normal one: you can ignore it.
 
 ### A good message
@@ -53,7 +53,7 @@ Let's read it:
 The team will read your message in `git log` for years, so it should be easy to
 understand:
 
-- say what the commit does, starting with a verb: "Add the about page", "Fix the
+- say what the commit does, starting with a verb: "Add the contact page", "Fix the
   footer link". Not "changes" or "stuff", which tell nobody anything;
 - keep it short: one line, about 50 characters at most;
 - one commit, one idea. Two changes that have nothing to do with each other are two
@@ -74,7 +74,7 @@ Before you run the command in your terminal, try to guess how the history will l
 
 ```guess
 {
-  "command": "git commit -m \"Add the about page\"",
+  "command": "git commit -m \"Add file4\"",
   "answer": 0,
   "why": "A commit is a new dot on top of the one before it, and main moves up to it. HEAD stays on main, so it comes along.",
   "choices": [
@@ -85,26 +85,26 @@ Before you run the command in your terminal, try to guess how the history will l
           "parents": [
             "c3"
           ],
-          "subject": "Add the about page"
+          "subject": "Add file4"
         },
         {
           "id": "c3",
           "parents": [
             "c2"
           ],
-          "subject": "Add a footer"
+          "subject": "Change file2"
         },
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Make the title bigger"
+          "subject": "Change file3"
         },
         {
           "id": "c1",
           "parents": [],
-          "subject": "Add the first Python lesson"
+          "subject": "Change file1"
         }
       ],
       "branches": {
@@ -119,19 +119,19 @@ Before you run the command in your terminal, try to guess how the history will l
           "parents": [
             "c2"
           ],
-          "subject": "Add a footer"
+          "subject": "Change file2"
         },
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Make the title bigger"
+          "subject": "Change file3"
         },
         {
           "id": "c1",
           "parents": [],
-          "subject": "Add the first Python lesson"
+          "subject": "Change file1"
         }
       ],
       "branches": {
@@ -146,26 +146,26 @@ Before you run the command in your terminal, try to guess how the history will l
           "parents": [
             "c3"
           ],
-          "subject": "Add the about page"
+          "subject": "Add file4"
         },
         {
           "id": "c3",
           "parents": [
             "c2"
           ],
-          "subject": "Add a footer"
+          "subject": "Change file2"
         },
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Make the title bigger"
+          "subject": "Change file3"
         },
         {
           "id": "c1",
           "parents": [],
-          "subject": "Add the first Python lesson"
+          "subject": "Change file1"
         }
       ],
       "branches": {
@@ -177,17 +177,15 @@ Before you run the command in your terminal, try to guess how the history will l
 }
 ```
 
-And the file? Before the commit, `git status` lists `about.html` under "Changes to be
+And the file? Before the commit, `git status` lists `file4` under "Changes to be
 committed". After the commit it says "nothing to commit, working tree clean", because
-the file is now inside the commit. In the list above the terminal, `about.html` goes
-from "staged" to "committed".
+the file is now inside the commit.
 
 ---
 
 ## Mission: Your First Commit
 
-Save the staged `about.html` in the history, with the message
-`Add the about page`.
+Save the staged `file4` in the history, with the message `Add file4`.
 
 **Expected result**
 

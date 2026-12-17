@@ -60,13 +60,13 @@ cat .git/refs/heads/main
 ```
 
 ```text
-bea0828d63e9cb6dc121e7bbd1ac274d67250ddf
+14c016bb2e58e489d7fbe0e848286d5b58b4a3ae
 ```
 
 Just one line: a full commit id. That is all a branch like `main` is: a small file that
 holds the id of its newest commit. When you make a commit, Git writes the new id into
 this file, and that is how `main` moves up. And the short id you saw in the first lesson,
-`bea0828`, is the first seven characters of this one.
+`14c016b`, is the first seven characters of this one.
 
 Last question: what is inside that commit? `git cat-file -p` prints what Git keeps in
 one of its objects. It is like `cat`, but for Git's own files, and `-p` asks it to print
@@ -77,12 +77,12 @@ git cat-file -p HEAD
 ```
 
 ```text
-tree 88e7bef89f975f12f5b41d07bc4ebdce4183c9fa
-parent 018aa3740f057657b7b3ff89e8cc3bca703f8067
+tree 632ea3d9648bd07238db3fd808f9a2f9d9e29309
+parent a9aeef29646843933132a0e24943871e1c5d61a9
 author Diego Herrera <diego@example.com> 1770222600 +0000
 committer Diego Herrera <diego@example.com> 1770222600 +0000
 
-Add the scores
+Add note3
 ```
 
 Line by line:

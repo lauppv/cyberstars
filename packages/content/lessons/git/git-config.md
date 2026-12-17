@@ -1,6 +1,6 @@
 Tomorrow you make your first commit. Before that, Git needs to know who you are. Why?
 Because every commit carries the name and the email of the person who made it. That is
-how you saw, in the last lesson, that Diego added the footer. And when someone has a
+how you saw, in the last lesson, that Camille changed `file2`. And when someone has a
 question about a change, they know who to ask.
 
 You tell Git once, with **git config**. "Config" is short for configuration: the

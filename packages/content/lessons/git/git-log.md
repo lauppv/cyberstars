@@ -1,5 +1,5 @@
 ```message
-Oliver: Hey, quick question. Camille made two commits about the style, and I need their ids for a bug report. Can you find them?
+Oliver: Hey, quick question. Camille made two commits on file2, and I need their ids for a bug report. Can you find them?
 ```
 
 In the first lesson you met **git log**: it prints every commit, newest first. That's
@@ -22,11 +22,11 @@ git log --oneline
 ```
 
 ```text
-017afad Add a lesson about loops
-d118989 Say hello on the home page
-bea0828 Add the scores
-018aa37 Add the colours
-b07ca94 Start the practice site
+2580377 Change note2
+f988d98 Change note1
+14c016b Add note3
+a9aeef2 Add note2
+8a1abf7 Add note1
 ```
 
 Remember the short id? It is the first seven characters of the full id, the code
@@ -40,8 +40,8 @@ git log --oneline -2
 ```
 
 ```text
-017afad Add a lesson about loops
-d118989 Say hello on the home page
+2580377 Change note2
+f988d98 Change note1
 ```
 
 To see only one person's commits, use `--author`:
@@ -51,11 +51,11 @@ git log --author=Sofia
 ```
 
 ```text
-commit 018aa3740f057657b7b3ff89e8cc3bca703f8067
+commit a9aeef29646843933132a0e24943871e1c5d61a9
 Author: Sofia Rossi <sofia@example.com>
 Date:   Tue Feb 3 14:05:00 2026 +0000
 
-    Add the colours
+    Add note2
 ```
 
 Git looks for that text in each author's name and email, so a part of the name is

@@ -18,8 +18,8 @@ Maya: Salut și bine ai venit! Înainte să schimbi ceva, aruncă o privire prin
 ### De ce are echipa nevoie de Git?
 
 Șase oameni lucrează la CyberStars în același timp: la pagini, la culori, la lecții, la
-clasament. Gândește-te la o săptămână obișnuită. Luni, Camille schimbă culorile din
-`style.css`. Marți, Oliver repară clasamentul, într-un fișier pe care l-a atins și
+clasament. Gândește-te la o săptămână obișnuită. Luni, Camille schimbă culorile
+site-ului. Marți, Oliver repară clasamentul, într-un fișier pe care l-a atins și
 Camille. Miercuri, cineva șterge din greșeală o lecție, iar joi titlul paginii
 principale e altul și nimeni nu-și mai amintește ce scria înainte.
 
@@ -54,62 +54,62 @@ cel mai nou e mereu sus:
       "caption": "Maya face primul commit. Istoricul are un singur punct.",
       "commits": [
         {
-          "id": "33eed72",
+          "id": "9a58065",
           "parents": [],
-          "subject": "Start the CyberStars site"
+          "subject": "Add file1"
         }
       ],
       "branches": {
-        "main": "33eed72"
+        "main": "9a58065"
       },
       "head": "main"
     },
     {
-      "caption": "Camille adaugă culorile. Commit-ul ei vine deasupra celui făcut de Maya, iar linia le leagă.",
+      "caption": "Camille adaugă file2. Commit-ul ei vine deasupra celui făcut de Maya, iar linia le leagă.",
       "commits": [
         {
-          "id": "e359ce6",
+          "id": "6c045cc",
           "parents": [
-            "33eed72"
+            "9a58065"
           ],
-          "subject": "Add the page style"
+          "subject": "Add file2"
         },
         {
-          "id": "33eed72",
+          "id": "9a58065",
           "parents": [],
-          "subject": "Start the CyberStars site"
+          "subject": "Add file1"
         }
       ],
       "branches": {
-        "main": "e359ce6"
+        "main": "6c045cc"
       },
       "head": "main"
     },
     {
-      "caption": "Oliver adaugă clasamentul. Istoricul crește cu câte un punct la fiecare commit.",
+      "caption": "Oliver adaugă file3. Istoricul crește cu câte un punct la fiecare commit.",
       "commits": [
         {
-          "id": "12e3964",
+          "id": "e1d8dbf",
           "parents": [
-            "e359ce6"
+            "6c045cc"
           ],
-          "subject": "Add the leaderboard"
+          "subject": "Add file3"
         },
         {
-          "id": "e359ce6",
+          "id": "6c045cc",
           "parents": [
-            "33eed72"
+            "9a58065"
           ],
-          "subject": "Add the page style"
+          "subject": "Add file2"
         },
         {
-          "id": "33eed72",
+          "id": "9a58065",
           "parents": [],
-          "subject": "Start the CyberStars site"
+          "subject": "Add file1"
         }
       ],
       "branches": {
-        "main": "12e3964"
+        "main": "e1d8dbf"
       },
       "head": "main"
     }
@@ -128,15 +128,19 @@ așa faci și aici.
 Folderul de care are grijă Git se numește **repository**, pe scurt „repo”. Terminalul
 de pe pagina asta e deja deschis în repo-ul echipei, `cyberstars`.
 
-### Fișierele de deasupra terminalului
+### Fișierele din repository
 
-Deasupra terminalului e o listă cu fișierele din repository. Lângă fiecare nume scrie
-unde e fișierul acum. Azi la toate scrie „în commit”: sunt salvate în istoric și nimeni
-nu le-a schimbat de atunci. Lista se actualizează după fiecare comandă pe care o rulezi.
-Celelalte cuvinte pe care le vezi acolo le înveți în lecțiile următoare.
+Pe pagina asta ai doar terminalul, ca programatorii la muncă. Ca să vezi ce fișiere
+sunt în repository, scrie `ls`:
 
-Apasă pe cuvântul Fișiere ca să închizi lista când ai nevoie de mai mult loc, și apasă
-din nou ca s-o deschizi.
+```text
+file1
+file2
+file3
+```
+
+Au nume simple intenționat, ca să urmărești ușor ce face Git cu fiecare. Ca să vezi ce
+e într-un fișier, folosește `cat`: `cat file1` afișează singurul lui rând.
 
 ### Cum citești istoricul
 
@@ -150,7 +154,8 @@ Fiecare comandă Git arată așa: întâi cuvântul `git`, apoi numele comenzii.
 răspunde cu lista de commit-uri, cel mai nou primul.
 
 Înainte s-o încerci pe repo-ul echipei, încearc-o pe unul mic. Maya ți-a făcut un repo
-de exerciții, `practice`, cu trei commit-uri. Ce faci acolo nu contează pentru misiune,
+de exerciții, `practice`, cu trei commit-uri și trei fișiere: `note1`, `note2` și
+`note3`. Ce faci acolo nu contează pentru misiune,
 iar terminalul din dreapta rămâne cum e. Pornește locul de joacă și scrie `git log`:
 
 ```playground
@@ -160,19 +165,19 @@ practice-log
 Primul commit din listă e acesta:
 
 ```text
-commit bea0828d63e9cb6dc121e7bbd1ac274d67250ddf
+commit 14c016bb2e58e489d7fbe0e848286d5b58b4a3ae
 Author: Diego Herrera <diego@example.com>
 Date:   Wed Feb 4 16:30:00 2026 +0000
 
-    Add the scores
+    Add note3
 ```
 
 Hai să-l citim rând cu rând:
 
-- `commit bea0828d63e9...` e id-ul commit-ului, scris întreg;
+- `commit 14c016bb2e58...` e id-ul commit-ului, scris întreg;
 - `Author` e persoana care l-a făcut, cu emailul ei;
 - `Date` e momentul în care l-a făcut. `+0000` de la final e fusul orar;
-- rândul care începe mai la dreapta e **mesajul**. Diego a adăugat scorurile.
+- rândul care începe mai la dreapta e **mesajul**. Diego a adăugat `note3`.
 
 ### Id-ul commit-ului
 
@@ -183,7 +188,7 @@ complet diferit. Programatorii numesc un cod făcut așa **hash**. Funcționeaz�
 amprentă: aparține unui singur commit.
 
 De aceea echipa folosește id-urile ca să vorbească despre un commit anume: „Te uiți la
-5314f7f?”
+bc206ea?”
 
 Id-ul întreg are 40 de caractere și folosește doar cifrele de la `0` la `9` și literele
 de la `a` la `f`. Felul ăsta de a scrie numere, cu 16 simboluri în loc de 10, se
@@ -192,14 +197,14 @@ tu: Git face asta pentru tine.
 
 Nimeni nu vrea să scrie 40 de caractere, așa că de obicei folosim doar primele șapte,
 **id-ul scurt**. Aproape mereu îi ajung lui Git ca să știe la ce commit te referi. În
-locul de joacă, `git log` a scris `bea0828d63e9...` întreg. Id-ul lui scurt e `bea0828`.
+locul de joacă, `git log` a scris `14c016bb2e58...` întreg. Id-ul lui scurt e `14c016b`.
 
 ---
 
 ## Misiune: Cunoaște echipa
 
 Înainte să schimbi ceva, cunoaște proiectul. Afișează tot istoricul din `cyberstars`
-și află cine a pornit site-ul și cine a adăugat clasamentul (leaderboard).
+și află cine a adăugat `file1` și cine a adăugat `file3`.
 
 **Rezultat așteptat**
 

@@ -9,7 +9,7 @@
       },
       "expected": "Author: Maya Thompson <maya@example.com>\nAuthor: Oliver Bennett <oliver@example.com>",
       "match": "contains",
-      "label": "git log a arătat cine a pornit site-ul și cine a adăugat clasamentul"
+      "label": "git log a arătat cine a adăugat file1 și cine a adăugat file3"
     }
   ]
 }
