@@ -69,7 +69,6 @@ export async function getPublicProfile(
     blockedByMe:
       viewerId !== null && !isSelf && (await blocksService.isBlockedBy(viewerId, targetId)),
     staff: isStaff(user.role),
-    role: user.role,
   };
 
   const needStats = isSelf || user.showStats;

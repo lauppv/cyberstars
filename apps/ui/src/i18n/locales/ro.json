@@ -1779,7 +1779,6 @@
     }
   },
   "publicProfile": {
-    "role": "Rol",
     "notFound": "Acest explorator nu a putut fi găsit.",
     "error": "Nu am putut încărca acest profil.",
     "rank": "Locul {{n}}",

@@ -9,9 +9,7 @@ import { useAuth } from '../context/AuthContext';
 import { Topbar } from '../components/layout/Topbar';
 import { PageContainer } from '../components/layout/PageContainer';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner';
-import { Segmented } from '../components/ui/Segmented';
 import { canAccessFeature } from '@cyberstars/shared/features';
-import { assignableRoles, isStaff, type UserRole } from '@cyberstars/shared/auth';
 import { useCurriculum } from '../context/CurriculumContext';
 import { ActivityHeatmap } from '../components/gamification/ActivityHeatmap';
 import { bucketByLocalDay } from '../components/gamification/heatmap-utils';
@@ -21,7 +19,6 @@ import { courseTitle } from '../constants/courses';
 import * as userService from '../services/userService';
 import * as connectionsService from '../services/connectionsService';
 import * as blocksService from '../services/blocksService';
-import * as adminService from '../services/adminService';
 import { BlockDialog } from '../components/messages/ConfirmDialog';
 import { useMessages } from '../context/MessagesContext';
 import { ApiClientError } from '../services/apiClient';
@@ -137,7 +134,6 @@ export function PublicProfilePage() {
   const [blockedByMe, setBlockedByMe] = useState(false);
   const [confirmingBlock, setConfirmingBlock] = useState(false);
   const [unblocking, setUnblocking] = useState(false);
-  const [changingRole, setChangingRole] = useState(false);
 
   // Client-side guard is UX only; the API is server-authoritative.
   useEffect(() => {
@@ -233,24 +229,6 @@ export function PublicProfilePage() {
       );
     } finally {
       setUnblocking(false);
-    }
-  };
-
-  // An admin changes someone's role here; the server checks it again
-  const roles = profile && !profile.isSelf ? assignableRoles(user?.role, profile.role) : [];
-  const changeRole = async (role: UserRole) => {
-    if (!profile || changingRole || role === profile.role) return;
-    setChangingRole(true);
-    setActionError(null);
-    try {
-      await adminService.updateUserRole(profile.userId, role);
-      setProfile({ ...profile, role, staff: isStaff(role) });
-    } catch (err) {
-      setActionError(
-        err instanceof Error && err.message ? err.message : t('common.somethingWrong'),
-      );
-    } finally {
-      setChangingRole(false);
     }
   };
 
@@ -442,22 +420,6 @@ export function PublicProfilePage() {
                     </button>
                   ))}
                 </div>
-              </div>
-            )}
-
-            {/* Role: only for an admin, who may change it */}
-            {roles.length > 0 && (
-              <div className="py-4 border-b border-[var(--border)] flex items-center justify-between gap-3">
-                <span className="text-[11px] text-[var(--text3)] tracking-[0.5px] uppercase">
-                  {t('publicProfile.role')}
-                </span>
-                <Segmented
-                  value={profile.role}
-                  options={roles}
-                  onChange={changeRole}
-                  optionLabel={(r) => t(`roles.${r}`)}
-                  ariaLabel={t('publicProfile.role')}
-                />
               </div>
             )}
 

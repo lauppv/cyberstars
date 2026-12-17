@@ -63,11 +63,6 @@ const RO: Record<string, string> = {
   'Pending email change cancelled': 'Schimbarea de email a fost anulată',
   'Invalid user ID': 'Utilizator invalid',
   'Invalid user id': 'Utilizator invalid',
-  // roles
-  'Only admins can change roles': 'Doar adminii pot schimba rolurile',
-  'You cannot change your own role': 'Nu îți poți schimba propriul rol',
-  'The founder cannot be modified': 'Fondatorul nu poate fi modificat',
-  'Only the founder can manage admins': 'Doar fondatorul poate gestiona adminii',
   // messages, connections and notifications
   'Invalid conversation ID': 'Conversație invalidă',
   'Invalid message ID': 'Mesaj invalid',
