@@ -830,8 +830,8 @@ export function LessonPage() {
   // Dev mode's sidebar button, first on the left, before the lesson's tabs
   const sidebarButton =
     devMode && sidebar && !inTour ? <DevModeNav onOpen={() => setMenuOpen(false)} /> : null;
-  // and the set's contents beside it, on every lesson but the tour's, which
-  // holds a new account on it
+  // and the set's contents right after the tabs, on every lesson but the
+  // tour's, which holds a new account on it
   const contentsButton =
     course && !inTour ? (
       <ContentsButton
@@ -842,15 +842,9 @@ export function LessonPage() {
         }}
       />
     ) : null;
-  const barButtons =
-    sidebarButton || contentsButton ? (
-      <div className="flex items-center gap-1.5">
-        {sidebarButton}
-        {contentsButton}
-      </div>
-    ) : null;
   // A web lesson puts them in its own bar
-  const lessonBarButton = isWeb ? null : barButtons;
+  const lessonLead = isWeb ? null : sidebarButton;
+  const lessonAfter = isWeb ? null : contentsButton;
   // and the bell last on the right of the code's bar, as the topbar has it
   const devBell = sidebarButton ? <DevModeBell /> : null;
   // The tour lets go only once the account is read again, so a failed read
@@ -868,14 +862,15 @@ export function LessonPage() {
   // The lesson's text and the latest test run, on the left of every lesson
   const lessonColumn = (
     <>
-      {(leftTabs.length > 1 || lessonBarButton) && (
+      {(leftTabs.length > 1 || lessonLead || lessonAfter) && (
         <PanelTabs
           aria-label={t('lesson.panelTabs')}
           className="hidden @2xl:flex shrink-0 px-3"
           tabs={leftTabs}
           active={view}
           onSelect={setLeftView}
-          lead={lessonBarButton}
+          lead={lessonLead}
+          after={lessonAfter}
         />
       )}
       <div
@@ -1237,9 +1232,10 @@ export function LessonPage() {
           panels are tabs that take the full width */}
       {!isWeb && (
         <PanelTabs
-          className={`@2xl:hidden bg-[var(--glass)] ${barButtons ? 'pl-2' : ''}`}
+          className={`@2xl:hidden bg-[var(--glass)] ${sidebarButton ? 'pl-2' : ''}`}
           fill
-          lead={barButtons}
+          lead={sidebarButton}
+          after={contentsButton}
           trail={inlineSkip ? skipTourButton : null}
           tabs={[
             ...leftTabs,
@@ -1280,7 +1276,8 @@ export function LessonPage() {
                 onConsole={setWebConsole}
                 lesson={lessonColumn}
                 actions={actions}
-                barButtons={barButtons}
+                barButtons={sidebarButton}
+                contentsButton={contentsButton}
                 banner={
                   <>
                     {startAlert}

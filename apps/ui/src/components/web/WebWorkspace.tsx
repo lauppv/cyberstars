@@ -45,9 +45,11 @@ interface WebWorkspaceProps {
   lesson: ReactNode;
   // The lesson's actions (save, solution, reset, the tutor, dev mode)
   actions: ReactNode;
-  // The buttons first on the left, before Lesson and Code: dev mode's sidebar
-  // button and the lesson's contents
+  // The button first on the left, before Lesson and Code: dev mode's sidebar
+  // button
   barButtons?: ReactNode;
+  // The lesson's contents, right after Lesson and Code
+  contentsButton?: ReactNode;
   // Dev mode is on: the IDE keeps splits of its own, saved on the device
   devMode?: boolean;
   // A note over the whole workspace (the saved code couldn't be loaded)
@@ -133,6 +135,7 @@ export default function WebWorkspace({
   actions,
   devMode = false,
   barButtons,
+  contentsButton,
   banner,
   runTests,
   testsError,
@@ -526,6 +529,7 @@ export default function WebWorkspace({
         className={`@2xl:hidden shrink-0 bg-[var(--glass)] ${barButtons ? 'pl-2' : ''}`}
         fill
         lead={barButtons}
+        after={contentsButton}
         tabs={panelTabs}
         active={view}
         onSelect={setView}
@@ -580,6 +584,7 @@ export default function WebWorkspace({
                   ariaLabel={t('web.side')}
                 />
               )}
+              {contentsButton}
             </div>
             {!wide && <div className="ml-auto">{actions}</div>}
           </div>
