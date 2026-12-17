@@ -900,7 +900,7 @@ export async function saveSessionFile(
 }
 
 // What the tutor gets of a lesson's terminal (#734), read from the student's
-// own session: a Git lesson's repository as the student has it on screen, and
+// own session: a Git lesson's repository as the student has it now, and
 // the file open in the panel as it is saved. The browser only names the
 // session and the file; what they hold never comes from it.
 export interface TutorTerminalView {

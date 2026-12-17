@@ -8,8 +8,9 @@ import { confirmLeave } from '../files/leaveGuard';
 import { startOnly, stopped } from './livePlayground';
 
 // A playground in a lesson's text (```playground with its name): a small
-// terminal and, when its setup has one, the file panel, on a sandbox of its own that nothing judges. It starts only when
-// the student asks, so a lesson read without trying costs no sandbox, and its
+// terminal and, when its setup has one, the file panel, on a sandbox of its
+// own that nothing judges. It starts only when the student asks, so a lesson
+// read without trying costs no sandbox, and its
 // sandbox goes when it closes or the page does.
 
 export function Playground({ name }: { name: string }) {
