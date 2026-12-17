@@ -1,6 +1,13 @@
 Când un script face aceiași câțiva pași în mai multe locuri, dă-le acelor pași un nume: o
 **funcție**. O scrii o dată, sus, și o chemi ca pe orice comandă.
 
+În folderul de exercițiu de mai jos, aceste linii sunt în `greet.sh`; rulează
+`bash greet.sh`:
+
+```playground
+greet
+```
+
 ```bash
 greet() {
   echo "Hello, $1"
@@ -14,6 +21,9 @@ greet Dan
 Hello, Ana
 Hello, Dan
 ```
+
+Deschide `greet.sh` în panoul de fișiere, adaugă la final o linie `greet Ioana`, salvează
+și rulează din nou: o a treia linie.
 
 Într-o funcție, `$1`, `$2` și `$#` sunt argumentele funcției, nu ale scriptului.
 `local nume=valoare` ține o variabilă în interiorul funcției, ca să nu schimbe una cu
