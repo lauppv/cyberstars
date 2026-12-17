@@ -1,0 +1,32 @@
+{
+  "count-files": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s '09:00 info server started\n09:01 info user anna logged in\n09:03 error page not found\n09:05 info user ben logged in\n09:10 Error timeout on payments\n09:12 info backup started\n09:15 error page not found\n09:20 info backup done\n09:31 ERROR database restarted\n09:40 info user anna logged out\n09:44 error disk full\n09:45 info cleanup started\n09:47 info cleanup done\n09:52 info terror.png uploaded\n' > /home/student/practice/server.log",
+      "mkdir -p /home/student/practice && printf %s 'Buy milk.\n' > /home/student/practice/notes.txt",
+      "mkdir -p /home/student/practice && printf %s 'Clean the desk.\n' > /home/student/practice/todo.txt",
+      "mkdir -p /home/student/practice && printf %s '%PDF-1.4 (practice)\n' > /home/student/practice/report.pdf",
+      "mkdir -p /home/student/practice/photos && printf %s 'jpg\n' > /home/student/practice/photos/beach.jpg",
+      "mkdir -p /home/student/practice/videos && printf %s 'mp4\n' > /home/student/practice/videos/trip.mp4",
+      "find /home/student/practice -mindepth 1 -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  },
+  "first-errors": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s '09:00 info server started\n09:01 info user anna logged in\n09:03 error page not found\n09:05 info user ben logged in\n09:10 Error timeout on payments\n09:12 info backup started\n09:15 error page not found\n09:20 info backup done\n09:31 ERROR database restarted\n09:40 info user anna logged out\n09:44 error disk full\n09:45 info cleanup started\n09:47 info cleanup done\n09:52 info terror.png uploaded\n' > /home/student/practice/server.log",
+      "mkdir -p /home/student/practice && printf %s 'Buy milk.\n' > /home/student/practice/notes.txt",
+      "mkdir -p /home/student/practice && printf %s 'Clean the desk.\n' > /home/student/practice/todo.txt",
+      "mkdir -p /home/student/practice && printf %s '%PDF-1.4 (practice)\n' > /home/student/practice/report.pdf",
+      "mkdir -p /home/student/practice/photos && printf %s 'jpg\n' > /home/student/practice/photos/beach.jpg",
+      "mkdir -p /home/student/practice/videos && printf %s 'mp4\n' > /home/student/practice/videos/trip.mp4",
+      "find /home/student/practice -mindepth 1 -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}
