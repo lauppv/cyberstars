@@ -1,5 +1,5 @@
 ```message
-Maya: I see file5 in your staging area. Those are your own notes, right? They don't belong in the project. Take them out of the commit, but don't delete them.
+Maya: You've staged three files. One of them is your private notes, right? They don't belong in the project. Commit the rest, and keep your notes on your computer.
 ```
 
 `git add .` is quick, and sometimes it puts a file in the box that you didn't want
@@ -78,10 +78,8 @@ people use `git reset <file>` for the second one. It does the same.
 
 ## Mission: Your Notes Stay Yours
 
-Take `file5` out of the staging area. It must stay in the folder, and the change
-in `file1` must stay staged.
+Commit what you staged, with a message of your own, but not your private notes. The notes must stay in your folder.
 
 **Expected result**
 
-Only `file1` is under "Changes to be committed", and `file5` is back under
-"Untracked files".
+Your new commit has the two project files; the notes are still in your folder, untracked.

@@ -26,6 +26,7 @@
     "git -C '/home/student/cyberstars' add -A",
     "GIT_AUTHOR_NAME='Camille Laurent' GIT_AUTHOR_EMAIL=camille@example.com GIT_AUTHOR_DATE=2026-03-06T12:10:00+0000 GIT_COMMITTER_NAME='Camille Laurent' GIT_COMMITTER_EMAIL=camille@example.com GIT_COMMITTER_DATE=2026-03-06T12:10:00+0000 git -C '/home/student/cyberstars' commit -q -m 'Change file2'",
     "printf %s 'one, with a link\n' > '/home/student/cyberstars/file1'",
-    "printf %s 'two, all pink\n' > '/home/student/cyberstars/file2'"
+    "printf %s 'two, all pink\n' > '/home/student/cyberstars/file2'",
+    "printf %s 'three, pink too\n' > '/home/student/cyberstars/file3'"
   ]
 }

@@ -4,18 +4,17 @@
       "kind": "printed",
       "by": {
         "kind": "command",
-        "name": "git show",
         "pattern": "\\bgit\\s+(show|log)\\b"
       },
       "expected": "Author: Sofia Rossi <sofia@example.com>\nFix a typo in file4",
       "match": "contains",
-      "label": "You opened the commit four before the newest"
+      "label": "Git showed Sofia's typo fix, with its author"
     }
   ],
   "requires": [
     {
       "kind": "command",
-      "name": "a name counted from HEAD",
+      "name": "HEAD~",
       "pattern": "\\b(HEAD|main)(~4|\\^\\^\\^\\^)"
     }
   ]

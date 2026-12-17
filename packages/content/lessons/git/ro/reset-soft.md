@@ -1,5 +1,5 @@
 ```message
-Maya: Un lucru mic: ultimul tău commit face două lucruri deodată, noul file4 și reparația din file1. Îl poți împărți în două? E doar pe calculatorul tău, așa că e în regulă să-l refaci.
+Maya: Un mic lucru: ultimul tău commit face două lucruri deodată, file4 cel nou și reparația din file1. Poți să-l împarți? O idee pe commit. E doar pe calculatorul tău, deci e în regulă să-l refaci.
 ```
 
 `git revert` repară un commit adăugând un commit nou deasupra. E calea sigură când
@@ -132,12 +132,8 @@ seamănă, iar să le pui din nou laolaltă devine o încurcătură. Așa că ț
 
 ## Misiune: O idee, un commit
 
-Ia-ți înapoi ultimul commit și refă-l ca două commit-uri, în ordinea asta:
-
-1. `file4`, cu mesajul `Add file4`;
-2. reparația din `file1`, cu mesajul `Fix file1`.
+Înlocuiește ultimul tău commit cu două commit-uri, câte unul pe fișier, fiecare cu un mesaj care spune ce face.
 
 **Rezultat așteptat**
 
-Cele mai noi două commit-uri sunt ale tale, fiecare cu un fișier, iar commit-ul vechi
-a dispărut din istoric.
+Două commit-uri noi ale tale peste cele ale echipei, fiecare cu un fișier, iar commit-ul vechi a dispărut din istoric.

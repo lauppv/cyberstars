@@ -1,5 +1,5 @@
 ```message
-Oliver: Branch-ul tău search a pornit înainte de commit-urile Sofiei și ale Camillei. Înainte să-i fac review, poți să-l muți peste main-ul de azi? Fără commit de merge, te rog.
+Oliver: Ambele tale branch-uri au pornit înainte de commit-urile Sofiei și ale Camillei. Înainte să mă uit la ele, poți să le pui peste main-ul de azi? Fără commit-uri de merge, te rog.
 ```
 
 Știi că `git pull --rebase` îți mută commit-urile deasupra celor de pe server.
@@ -70,9 +70,8 @@ branch pe care lucrează și alții se unește cu merge, niciodată cu rebase.
 
 ## Misiune: Peste main
 
-Mută branch-ul tău `search` deasupra celui mai nou `main`, fără commit de merge.
+Mută ambele tale branch-uri peste cel mai nou `main`, fără commit-uri de merge. `main` rămâne cum e.
 
 **Rezultat așteptat**
 
-`git log --oneline --graph --all` arată cele două commit-uri ale tale de search chiar
-deasupra lui `Style the footer`, într-o singură linie dreaptă.
+Fiecare branch al tău pornește de la `Style the footer`, în linie dreaptă, cu commit-urile lui deasupra.

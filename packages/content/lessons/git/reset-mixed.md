@@ -1,5 +1,5 @@
 ```message
-Camille: Your last two commits are called "wip" and "more wip", and they mix file4 with file1. Can you redo them? I'd like file4 in a commit of its own first. The change to file1 isn't ready yet, keep it out for now.
+Camille: Your wip commits mix file4 with file1. Can you redo them? I'd like the finished file4 in one commit of its own, with a real message. file1 isn't ready yet: keep its change out of the history, in your folder.
 ```
 
 You know one kind of `git reset`: `--soft` takes commits back and keeps their changes
@@ -72,11 +72,8 @@ reset, only for commits nobody else has.
 
 ## Mission: Redo the wip Commits
 
-Take back your two `wip` commits, keeping their changes. Then commit only the change to
-`file4`, with a good message, and leave the change to `file1` uncommitted and
-unstaged.
+Replace all your `wip` commits with one commit that holds only the finished `file4`. Keep the change to `file1` in your folder, not committed and not staged.
 
 **Expected result**
 
-One new commit on top of the team's, holding only `file4`; `file1` still has your
-change, not staged.
+One new commit on top of the team's, holding only `file4`; `file1` still has your change, not staged.

@@ -1,5 +1,5 @@
 ```message
-Lukas: Ai folderul plin de resturi: file4, file5 și folder1. git status nu se mai poate citi. Curăță tot ce Git nu urmărește, dar păstrează-ți schimbarea din file2!
+Lukas: Folderul tău e plin de resturi de la testele de ieri: git status nu se mai poate citi. Doar file5 e muncă adevărată, Maya îl vrea în proiect. Tot ce nu urmărește Git poate să dispară. Și nu pierde schimbarea din file2, încă nu e gata de commit.
 ```
 
 `git restore` aduce înapoi fișiere pe care Git le urmărește. Fișierele pe care Git nu
@@ -54,11 +54,10 @@ rămân. Rulează-l mereu întâi cu `-n`.
 
 ---
 
-## Misiune: Faci curat
+## Misiune: Fă curat
 
-Șterge toate fișierele și folderele neurmărite și păstrează-ți schimbarea din `file2`.
+Fă commit doar cu `file5`. Apoi șterge toate celelalte fișiere și foldere neurmărite. Schimbarea ta din `file2` rămâne, fără commit.
 
 **Rezultat așteptat**
 
-`file4`, `file5` și `folder1/` au dispărut, iar `file2` are încă schimbarea ta, fără
-commit.
+Cel mai nou commit adaugă doar `file5`; resturile au dispărut, iar `git status` arată ca schimbat doar `file2`.

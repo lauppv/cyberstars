@@ -33,6 +33,7 @@
     "printf %s '<!DOCTYPE html>\n<html>\n<head>\n  <title>About CyberStars</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <h1>About us</h1>\n  <p>Six people who love code, and now you.</p>\n</body>\n</html>\n' > '/home/student/cyberstars/about.html'",
     "git -C '/home/student/cyberstars' add -A",
     "GIT_AUTHOR_NAME='You' GIT_AUTHOR_EMAIL=you@example.com GIT_AUTHOR_DATE=2026-03-09T09:40:00+0000 GIT_COMMITTER_NAME='You' GIT_COMMITTER_EMAIL=you@example.com GIT_COMMITTER_DATE=2026-03-09T09:40:00+0000 git -C '/home/student/cyberstars' commit -q -m 'Add the about page'",
+    "printf %s '# CyberStars\n\nLearn to code in your browser, for free.\n\nRead about the team on the about page.\n' > '/home/student/cyberstars/README.md'",
     "rm -rf '/home/student/.team'"
   ]
 }

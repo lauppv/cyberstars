@@ -1,5 +1,5 @@
 ```message
-Maya: There's a lot going on in the repo this week. Before standup, can you get a picture of every branch at once?
+Maya: There's a lot going on in the repo this week. Before standup: which branches have work that isn't in main yet, and how many commits does each have?
 ```
 
 `git log` normally shows the history of the branch you are on, and nothing else. Three
@@ -47,8 +47,8 @@ Add `--decorate` to see the branch names next to their commits.
 
 ## Mission: The Big Picture
 
-Show the history of every branch at once, drawn as a graph, one line per commit.
+Get a picture of every branch at once, so you can answer Maya: which branches have work that `main` doesn't have, and how much.
 
 **Expected result**
 
-You see Camille's two commits on `file4` on a line of their own, beside `main`.
+You see Camille's two commits on `file4` on a line of their own, beside `main`, and Oliver's one.

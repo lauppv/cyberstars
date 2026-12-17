@@ -1,6 +1,6 @@
 ```message
-Camille: My branch camille-edits clashes with Diego's work on main, in two files this time.
-Maya: Decided in the meeting: keep Diego's file1, but Camille's file2. Can you merge it like that?
+Camille: My branch camille-edits clashes with Diego's work on main, in two files.
+Maya: Decided in the meeting: for each file, whoever changed it last wins. Can you merge it like that?
 ```
 
 A merge can have conflicts in several files at once. Git stops and lists every one of
@@ -32,12 +32,10 @@ you always know what is left. When none is left, `git commit` finishes the merge
 
 ---
 
-## Mission: Two Files, Two Choices
+## Mission: The Last Change Wins
 
-Merge `camille-edits` into `main`. In `file1`, keep Diego's line from `main`; in `file2`,
-keep Camille's line from `camille-edits`.
+Merge `camille-edits` into `main`. In each file with a conflict, keep the side whose commit to that file is the newest.
 
 **Expected result**
 
-A merge commit on `main` whose `file1` says `one, by Diego`, whose `file2` says
-`two, by Camille`, and no conflict markers anywhere.
+A merge commit on `main`, each file with the newest change's line, and no conflict markers anywhere.

@@ -25,14 +25,8 @@ then delete the branch.
 
 ## Mission: Two Branches In
 
-1. Commit `file4` with the message `Add file4`, on a new branch `add-file4`.
-2. Bring it into `main`.
-3. Bring Diego's `edit-file1` into `main` as one commit, `Add file5 and change file1`,
-   with `file1` saying `one, by Maya and Diego`.
-4. Delete `add-file4` and `edit-file1`.
-5. Put an annotated tag `v1.1` on `main`, with any message.
+Do everything Camille, Diego and Lukas asked, in an order that works.
 
 **Expected result**
 
-`main` has the commit `Add file4`, then `Add file5 and change file1` as a single commit
-with the tag `v1.1`; `file1` says `one, by Maya and Diego`, and only `main` is left.
+`main` has the commit `Add file4`, then `Add file5 and change file1` as a single commit with the tag `v1.1`; `file1` says `one, by Maya and Diego`, and only `main` is left.

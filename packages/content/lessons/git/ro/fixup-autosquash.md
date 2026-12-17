@@ -1,5 +1,5 @@
 ```message
-Oliver: Review la branch-ul tău quiz: titlul paginii spune "Daliy Quiz". Te rog repară-l în commit-ul care a adăugat pagina, nu într-un al patrulea commit. Vreau trei commit-uri curate.
+Oliver: Review la branch-ul tău quiz: titlul paginii de quiz are o greșeală de scriere. Te rog repar-o în commit-ul care a adăugat pagina, nu într-un al patrulea commit. Vreau trei commit-uri curate.
 ```
 
 `git commit --amend` repară doar **ultimul** commit. Ca să repari unul mai vechi, o faci
@@ -82,13 +82,10 @@ sau cu `--force-with-lease` pe un branch care e numai al tău.
 
 ---
 
-## Misiune: Repari unde trebuie
+## Misiune: Repar-o unde îi e locul
 
-Schimbă `Daliy` în `Daily` în `quiz/index.html` chiar în commit-ul `Add the quiz page`,
-ca branch-ul să aibă tot cele trei commit-uri ale lui. Pagina are un singur rând, așa că
-`echo` o poate scrie din nou.
+Repară greșeala din titlul paginii de quiz în commit-ul care a adăugat pagina, ca branch-ul să aibă tot trei commit-uri. Pagina are un rând, deci `echo` o poate scrie din nou.
 
 **Rezultat așteptat**
 
-`quiz` are trei commit-uri deasupra lui `main`, cu aceleași mesaje, în aceeași ordine,
-iar primul are deja `Daily Quiz`.
+`quiz` are trei commit-uri peste `main`, cu aceleași mesaje în aceeași ordine, iar pagina e corectă din primul ei commit.

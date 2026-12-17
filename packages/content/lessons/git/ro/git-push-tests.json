@@ -2,15 +2,27 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C server/cyberstars.git log -1 --format=%s main",
-      "expected": "Add the about page",
-      "label": "main-ul serverului are commit-ul tău"
+      "cmd": "git -C server/cyberstars.git log --format=%s main | grep -c \"Add the about page\"",
+      "expected": "1",
+      "label": "Serverul are pagina ta despre echipă"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars rev-parse --short origin/main",
-      "expected": "112055c",
-      "label": "origin/main știe de el"
+      "cmd": "git -C server/cyberstars.git cat-file -p main:README.md | grep -c \"about page\"",
+      "expected": "1",
+      "label": "Serverul are rândul tău din README"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars rev-parse main; git -C server/cyberstars.git rev-parse main) | sort -u | wc -l",
+      "expected": "1",
+      "label": "main-ul tău și cel de pe server sunt la fel"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard) | wc -l",
+      "expected": "0",
+      "label": "Nu a rămas nimic de pus în commit"
     }
   ],
   "requires": [

@@ -1,5 +1,5 @@
 ```message
-Maya: Branch-ul tău new-files funcționează, dar "more" și "remove debug oops" n-au ce căuta în istoricul lui main. Adu-l în main ca un singur commit curat, "Add file4 and file5".
+Maya: Branch-ul tău new-files merge, dar commit-uri ca "more" și "remove debug oops" n-au ce căuta în istoricul lui main. Adu-l în main ca un singur commit curat, cu un mesaj care spune ce face.
 ```
 
 Un merge aduce fiecare commit al unui branch, și pe cele cu mesaje bune, și pe cele cu
@@ -144,10 +144,8 @@ oricum. Afli mai multe despre ștergerea branch-urilor în lecția următoare.
 
 ## Misiune: Un singur commit curat
 
-Adu tot ce e pe `new-files` în `main` ca un singur commit, cu mesajul
-`Add file4 and file5`, fără commit de merge.
+Adu tot ce e pe `new-files` în `main` ca un singur commit cu un mesaj bun, fără commit de merge.
 
 **Rezultat așteptat**
 
-`main` are un commit nou peste cel al Sofiei, care conține `file4` și `file5`, și niciun
-commit de merge.
+`main` are un commit nou peste al Sofiei, cu `file4` și `file5`, fără rândul de debug, și niciun commit de merge.

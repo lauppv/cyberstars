@@ -30,14 +30,8 @@ The rhythm of a working day: pull, work, commit, pull again, push.
 
 ## Mission: Release Day
 
-1. Bring in Lukas's release notes, with your commit `Add the stats page` on top of
-   them and no merge commit, and send it to the server.
-2. Put an annotated tag `v2.0` on that commit, and send the tag to the server too.
-3. Delete `stats-draft`, on the server and on your computer.
-4. Make your remote-tracking branches match the server's.
+Do everything Lukas asked, in an order that works.
 
 **Expected result**
 
-The server's `main` ends with Lukas's commit and then yours, with no merge commit, and
-the server has the tag `v2.0` on your commit. `stats-draft` is gone everywhere, and
-`git branch -r` lists only `origin/main` (and `origin/HEAD`).
+The server's `main` ends with Lukas's commit and then yours, with no merge commit, and the server has the tag `v2.0` on your commit. `stats-draft` is gone everywhere, and `git branch -r` lists only `origin/main` (and `origin/HEAD`).

@@ -9,4 +9,5 @@ git bisect bad
 grep '<title>' index.html
 git bisect good
 git bisect reset
+git revert --no-edit 0624d81
 ```

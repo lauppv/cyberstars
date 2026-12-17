@@ -2,21 +2,33 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log -3 --format=%s",
-      "expected": "Fix file1\nAdd file4\nChange file2",
-      "label": "Cele două commit-uri ale tale stau peste ultimul commit al echipei, în ordine"
+      "cmd": "git -C cyberstars rev-parse --short HEAD~2",
+      "expected": "bc206ea",
+      "label": "Două commit-uri stau chiar peste ultimul al echipei"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD~1",
-      "expected": "file4",
-      "label": "Primul conține doar file4"
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD | wc -l; git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD~1 | wc -l",
+      "expected": "1\n1",
+      "label": "Fiecare are câte un fișier"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
-      "expected": "file1",
-      "label": "Al doilea conține doar reparația din file1"
+      "cmd": "git -C cyberstars diff-tree -r --name-only HEAD~2 HEAD",
+      "expected": "file1\nfile4",
+      "label": "Împreună au file1 și file4"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -2 --format=%s | grep -c 'Add file4 and fix file1'",
+      "expected": "0",
+      "label": "Commit-ul vechi, amestecat, a dispărut"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard) | wc -l",
+      "expected": "0",
+      "label": "Totul e salvat într-un commit"
     }
   ],
   "requires": [

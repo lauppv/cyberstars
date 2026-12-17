@@ -2,9 +2,9 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log -2 --format=%s main",
-      "expected": "Add file4 and file5\nAdd file6",
-      "label": "Add file4 and file5 sits on Sofia's commit"
+      "cmd": "git -C cyberstars log -1 --format=%s main~1",
+      "expected": "Add file6",
+      "label": "One new commit sits on Sofia's"
     },
     {
       "kind": "command_output",
@@ -16,7 +16,13 @@
       "kind": "command_output",
       "cmd": "git -C cyberstars cat-file -p main:file5 | grep -c debug",
       "expected": "0",
-      "label": "file5 is the branch's final version"
+      "label": "No debug line came along"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%s main | grep -cxE 'file4|more|remove debug oops'",
+      "expected": "0",
+      "label": "Its message is a new one"
     },
     {
       "kind": "command_output",

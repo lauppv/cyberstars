@@ -1,5 +1,5 @@
 ```message
-Oliver: Diego a schimbat file3 și acum e totul încurcat. Camille a făcut commit după el, așa că nu putem pur și simplu scoate ultimul commit. Poți aduce file3 înapoi cum era înainte de schimbarea lui Diego?
+Oliver: file3 e tot amestecat de săptămâna trecută, cineva l-a schimbat. După aia au mai făcut commit două persoane, deci nu putem doar să scoatem ultimul commit. Poți să aduci file3 înapoi cum era înainte?
 ```
 
 `git restore` aduce un fișier înapoi la ultimul commit. Dar dacă fișierul s-a stricat cu
@@ -58,10 +58,8 @@ Versiunea bună e în commit-ul **de dinaintea** celui care a stricat fișierul.
 
 ## Misiune: Vechiul file3
 
-Adu `file3` înapoi cum era înainte de schimbarea lui Diego și fă-i commit. Schimbarea
-Camillei din `file2` trebuie să rămână.
+Adu `file3` înapoi cum era înainte să fie amestecat și fă commit. Toate celelalte fișiere rămân cum sunt acum.
 
 **Rezultat așteptat**
 
-Commit-ul tău nou are `file3` cum era înainte de commit-ul lui Diego, iar `file2` are
-încă footer-ul Camillei.
+Commit-ul tău nou are `file3` cum era înainte de amestecătură, iar celelalte fișiere păstrează cele mai noi schimbări ale echipei.

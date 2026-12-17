@@ -30,7 +30,7 @@
     "git init -q --bare '/home/student/server/cyberstars.git'",
     "git -C '/home/student/.team' push -q '/home/student/server/cyberstars.git' main",
     "git clone -q '/home/student/server/cyberstars.git' '/home/student/cyberstars'",
-    "git -C '/home/student/cyberstars' remote remove origin",
+    "git -C '/home/student/cyberstars' remote set-url origin '/home/student/old-server/cyberstars.git'",
     "rm -rf '/home/student/.team'"
   ]
 }

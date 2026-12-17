@@ -1,6 +1,6 @@
 ```message
-Camille: Pagina și-a pierdut fontul: totul apare în Times New Roman. La v1.0 era bine, și de atunci au fost unsprezece commit-uri.
-Lukas: Nu le verifica de mână. Ți-am lăsat check.sh în folderul home: iese cu 0 când style.css are fontul și cu 1 când nu. Lasă bisect să-l ruleze.
+Camille: Pagina și-a pierdut fontul: totul apare în Times New Roman. La v1.0 era bine, iar de atunci sunt unsprezece commit-uri.
+Lukas: Nu le verifica de mână. Scrie un mic script care iese cu 0 când style.css are încă rândul cu font-family, cu 1 când nu-l are, și lasă bisect să-l ruleze.
 ```
 
 La `git bisect`, ai verificat singur fiecare commit și ai răspuns good sau bad. Când un
@@ -33,16 +33,15 @@ singur până afișează primul commit stricat:
 
 Un lucru de urmărit: scriptul trebuie să stea **în afara** repository-ului, sau să fie în
 fiecare commit. Bisect te duce la commit-uri vechi, iar un script adăugat abia de curând
-ar dispărea la jumătatea drumului. De aceea scriptul din locul de joacă, și cel al lui Lukas, stau în folderul tău
-personal.
+ar dispărea la jumătatea drumului. De aceea scriptul din locul de joacă stă în folderul tău personal, și al tău
+la fel.
 
 ---
 
 ## Misiune: Lasă scriptul să-l găsească
 
-Folosește bisect cu `~/check.sh` de la Lukas ca să găsești commit-ul care a pierdut
-fontul, apoi încheie bisect-ul.
+Scrie-ți propriul script de verificare în folderul home, folosește-l cu bisect ca să găsești commit-ul care a pierdut fontul, apoi încheie bisect-ul. Folderul home nu rulează scripturi direct, deci rulează-l pe al tău cu `bash`.
 
 **Rezultat așteptat**
 
-Git îți spune care e primul commit stricat, iar tu ești din nou pe `main`.
+Git numește primul commit rău, iar tu ești din nou pe `main`.

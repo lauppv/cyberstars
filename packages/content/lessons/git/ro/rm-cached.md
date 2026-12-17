@@ -1,6 +1,6 @@
 ```message
-Diego: Of. Săptămâna trecută am făcut commit la config.local și în el e parola mea de la baza de date. Îl poți scoate din proiect? Am nevoie în continuare de fișier pe calculatorul meu.
-Lukas: Și ai grijă să nu-i mai facă nimeni commit.
+Diego: Of. Unul dintre fișierele pe care le-am pus în commit săptămâna trecută are parola mea de la baza de date, și nu mai știu care. Poți să-l scoți din proiect? Am nevoie de el pe calculatorul meu.
+Lukas: Și ai grijă să nu-l mai pună nimeni în commit.
 ```
 
 `.gitignore` are o capcană: merge doar pentru fișierele pe care Git nu le urmărește
@@ -50,12 +50,10 @@ văzută deja.
 
 ---
 
-## Misiune: Rămâne la tine
+## Misiune: Rămâne local
 
-Scoate `config.local` din proiect, dar lasă-l în folderul tău. Fă ca Git să-l ignore de
-acum înainte și fă commit la ambele schimbări.
+Găsește fișierul cu parola lui Diego. Scoate-l din proiect, dar lasă-l în folder, fă ca Git să-l ignore de acum înainte și fă commit cu ambele schimbări. Celelalte fișiere ale lui Diego rămân în proiect.
 
 **Rezultat așteptat**
 
-`config.local` e tot în folder, commit-ul tău nou îl scoate din proiect, iar
-`git status` spune că folderul de lucru e curat.
+Fișierul cu parola e tot în folder, dar nu mai e în proiect, Git îl ignoră, iar `git status` spune că working tree-ul e curat.

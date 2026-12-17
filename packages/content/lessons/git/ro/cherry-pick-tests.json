@@ -2,9 +2,9 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log -2 --format=%s main",
-      "expected": "Add margaret to the leaderboard\nAdd a footer",
-      "label": "main are commit-ul cu clasamentul chiar peste ultimul commit al echipei"
+      "cmd": "git -C cyberstars rev-parse --short main~1",
+      "expected": "5314f7f",
+      "label": "main are un singur commit nou, chiar peste ultimul commit al echipei"
     },
     {
       "kind": "command_output",
@@ -14,14 +14,14 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p main:style.css | grep -c '#0b0f16'",
-      "expected": "1",
-      "label": "Nu a venit odată cu el niciun test de temă"
+      "cmd": "git -C cyberstars diff-tree -r --name-only 5314f7f main",
+      "expected": "leaderboard.txt",
+      "label": "Niciun test de temă n-a venit cu el"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars rev-parse --short experiments",
-      "expected": "0ccadb2",
+      "expected": "e4c11b8",
       "label": "experiments nu s-a schimbat"
     }
   ],

@@ -1,5 +1,5 @@
 ```message
-Sofia: Reparația mea pentru file3 e pe fix-file3, iar Maya a zis că e bună. O poți aduce în main?
+Sofia: Mersi că te-ai uitat peste reparația mea! Maya zice că e bună. Poți să aduci în main branch-ul pe care ești acum? Celălalt branch al meu e doar un experiment, lasă-l.
 ```
 
 Când munca de pe un branch e gata, o aduci în alt branch cu **git merge**. „Merge”
@@ -139,10 +139,10 @@ După merge, ambele etichete stau pe același commit. Branch-ul rămâne acolo p
 
 ---
 
-## Misiune: Aduci reparația
+## Misiune: Adu reparația
 
-Adu `fix-file3` al Sofiei în `main`.
+Adu în `main` branch-ul pe care ești. Experimentul Sofiei rămâne pe dinafară.
 
 **Rezultat așteptat**
 
-`main` e pe commit-ul Sofiei și nu s-a făcut niciun commit de merge.
+`main` e pe reparația Sofiei, nu s-a făcut niciun commit de merge, iar experimentul ei nu e în `main`.

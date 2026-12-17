@@ -27,13 +27,10 @@ echipă!
 
 ---
 
-## Misiune: Lansează-l
+## Misiune: Lansează
 
-1. Adu `streak` în `main`, fără commit de merge, și dă push la `main`.
-2. Pune pe el un tag adnotat `v2.1`, cu orice mesaj, și dă push la tag.
-3. Șterge `streak`, pe calculatorul tău și pe server, dacă e acolo.
+Fă ce au cerut Maya și Lukas: contorul în `main` fără commit de merge, pe server, cu tag-ul `v2.1` (adnotat, orice mesaj), și niciun branch `streak` rămas nicăieri.
 
 **Rezultat așteptat**
 
-`main` de pe server se termină cu cele două commit-uri ale tale pentru streak, serverul
-are tag-ul `v2.1` pe ele și nu a mai rămas nicăieri niciun branch `streak`.
+`main` de pe server se termină cu cele două commit-uri ale tale cu contorul, serverul are tag-ul `v2.1` pe ele, și nu a rămas niciun branch `streak` nicăieri.

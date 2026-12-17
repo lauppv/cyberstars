@@ -1,6 +1,6 @@
 ```message
-Lukas: Your tag v2.1 is on main's newest commit, Add dark mode. It should be on the release branch, on Set the version to 2.1.0. Good thing you haven't pushed it yet.
-Lukas: Put it right, with the message Release 2.1, and send it to the server.
+Lukas: Your tag v2.1 is on the wrong commit. A release tag belongs on the release branch, on its version commit. Good thing you haven't pushed it yet.
+Lukas: Put it right, annotated with the message Release 2.1, and send it to the server.
 ```
 
 A tag never moves on its own, and `git tag` refuses a name that is already taken. So to
@@ -40,10 +40,8 @@ by mistake is deleted on the server like a branch: `git push origin --delete v2.
 
 ## Mission: The Right Commit
 
-Put the tag `v2.1` on the newest commit of `release-2.1`, as an annotated tag with the
-message `Release 2.1`, and send it to the server.
+Move the tag `v2.1` to where it belongs, as an annotated tag with the message `Release 2.1`, and send it to the server.
 
 **Expected result**
 
-The server has the annotated tag `v2.1` on `Set the version to 2.1.0`, with the message
-`Release 2.1`.
+The server has the annotated tag `v2.1` on the release branch's version commit, with the message `Release 2.1`.

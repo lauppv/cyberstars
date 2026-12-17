@@ -1,5 +1,5 @@
 ```message
-Lukas: Site-ul live rulează codul din "Add file6", ăla e ultimul pe care l-am pus live. Ce commit-uri s-au mai făcut de atunci? Alea pleacă data viitoare.
+Lukas: Site-ul live rulează commit-ul în care am adăugat adresa de deploy. Ce s-a mai făcut de atunci? Asta pleacă la următorul deploy.
 ```
 
 Lukas vrea să știe ce s-a pus în commit-uri după un anumit commit. Pentru întrebări ca
@@ -44,9 +44,8 @@ mai târziu în curs, vor răspunde și la „ce are branch-ul ăsta și `main` 
 
 ## Misiune: Ce pleacă data viitoare
 
-Afișează commit-urile făcute după `Add file6`, până la cel mai nou, fiecare
-pe un rând.
+Găsește commit-ul care a adăugat adresa de deploy și afișează toate commit-urile făcute după el, până la cel mai nou, fiecare pe un rând.
 
 **Rezultat așteptat**
 
-Commit-urile de după ultimul deploy, cel mai nou primul, fără commit-ul de deploy.
+Commit-urile de după cel live, cel mai nou primul, fără commit-ul live.

@@ -2,26 +2,32 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars ls-files config.local",
-      "expected": "",
-      "label": "config.local is no longer in the project"
+      "cmd": "git -C cyberstars ls-files config.local | wc -l",
+      "expected": "0",
+      "label": "The password file is out of the project"
     },
     {
       "kind": "file_exists",
       "path": "cyberstars/config.local",
-      "label": "config.local is still in your folder"
+      "label": "It is still in the folder"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars check-ignore -q config.local && echo yes",
       "expected": "yes",
-      "label": "Git ignores config.local"
+      "label": "Git ignores it"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars ls-tree --name-only HEAD .gitignore",
-      "expected": ".gitignore",
-      "label": ".gitignore is committed"
+      "cmd": "git -C cyberstars ls-files file5",
+      "expected": "file5",
+      "label": "Diego's file5 is still in the project"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard) | wc -l",
+      "expected": "0",
+      "label": "Everything is committed"
     }
   ],
   "requires": [

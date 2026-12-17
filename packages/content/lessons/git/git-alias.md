@@ -1,5 +1,5 @@
 ```message
-Diego: You type git log --oneline --graph --all twenty times a day, I've seen you. Make it an alias, like the rest of us. Mine is git lg.
+Diego: You type that long log command twenty times a day, I've seen you: the one that draws every branch, one line per commit. Make it two letters, like the rest of us. Mine is git lg.
 ```
 
 An **alias** is a short name you give to a Git command you use often, like a nickname.
@@ -49,7 +49,7 @@ With `--global`, an alias works in every repository. Here are some that many peo
 
 ## Mission: git lg
 
-Make a global alias `lg` for `log --oneline --graph --all`, and use it.
+Make a global alias `lg` for the log command Diego means, and use it.
 
 **Expected result**
 

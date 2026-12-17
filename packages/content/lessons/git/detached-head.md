@@ -1,5 +1,5 @@
 ```message
-Lukas: For the release notes I need the very first line of file1, from Maya's first commit. Diego changed it since. Can you look it up?
+Lukas: For the release notes I need the exact first words of file3, from when Oliver first made it. People have changed it since. Can you look it up?
 ```
 
 `git switch` takes you to a branch. It can also take you to any single commit, so you
@@ -122,11 +122,10 @@ Your files are back to the newest version, and `git status` says `On branch main
 
 ---
 
-## Mission: The First file1
+## Mission: The First file3
 
-Visit the very first commit of `cyberstars`, read `file1` there, then come back to
-`main`.
+Visit the commit where Oliver made `file3`, read `file3` there, then come back to `main`.
 
 **Expected result**
 
-You saw the first line of `file1` in the terminal, and HEAD is back on `main`.
+You saw `file3`'s first words in the terminal, and HEAD is back on `main`.

@@ -1,5 +1,5 @@
 ```message
-Diego: Săptămâna trecută ai pus două lucruri în stash, nu? Link-urile din footer sunt gata acum, poți să le aduci înapoi? Lasă meniul în stash, încă e un haos.
+Diego: Ai pus deoparte două lucruri săptămâna trecută, nu? Link-urile din footer sunt gata acum, poți să le aduci înapoi? Meniul lasă-l deoparte, încă e un haos.
 ```
 
 Poți face stash de mai multe ori. Fiecare stash ajunge deasupra unui teanc, ca farfuriile
@@ -46,9 +46,8 @@ Atenție, numerele se mută: odată ce `stash@{0}` pleacă din teanc, cel de sub
 
 ## Misiune: Doar footer-ul
 
-Adu înapoi în folder link-urile din footer și scoate-le din grămada de stash-uri.
-Meniul trebuie să rămână în stash.
+Adu link-urile din footer înapoi în folder și scoate-le din grămada de stash-uri. Meniul trebuie să rămână deoparte.
 
 **Rezultat așteptat**
 
-`index.html` are link-urile din footer, iar `git stash list` arată doar meniul.
+`index.html` are link-urile din footer, iar grămada de stash-uri are doar meniul.

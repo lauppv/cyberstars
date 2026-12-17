@@ -2,15 +2,21 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars rev-parse --short main",
-      "expected": "2e8340b",
-      "label": "main-ul tău e pe cel mai nou commit de pe server"
+      "cmd": "(git -C cyberstars rev-parse main; git -C server/cyberstars.git rev-parse main) | sort -u | wc -l",
+      "expected": "1",
+      "label": "main-ul tău și cel de pe server sunt la fel"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars rev-list --merges --count main",
       "expected": "0",
-      "label": "Nu a fost nevoie de niciun commit de merge"
+      "label": "Nu s-a făcut niciun commit de merge"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short about-page",
+      "expected": "112055c",
+      "label": "about-page nu s-a mișcat"
     }
   ]
 }

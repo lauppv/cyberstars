@@ -3,14 +3,20 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars rev-parse --short dark-mode",
-      "expected": "188bc68",
-      "label": "dark-mode is on the commit you were on"
+      "expected": "bc206ea",
+      "label": "dark-mode starts on Camille's last commit"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars symbolic-ref --short HEAD",
       "expected": "main",
-      "label": "You are still on main"
+      "label": "You are on main"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short main",
+      "expected": "7fac2db",
+      "label": "main did not move"
     }
   ],
   "requires": [

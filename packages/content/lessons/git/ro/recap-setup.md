@@ -1,6 +1,6 @@
 ```message
-Lukas: Repository nou, aceleași obiceiuri. Configurează-l cum îți place înainte să începi.
-Oliver: Și când ești gata, mi-ar plăcea un review la branch-ul meu leaderboard-v2. Deschide-l într-un folder doar al lui, ca main-ul tău să rămână pe loc.
+Lukas: Repository nou, aceleași obiceiuri: pornește hook-urile echipei, sunt în hooks/. Și fă-ți aliasul unstage pe care îl are toată lumea, git unstage, pentru restore --staged. Ai pus secrets.txt în staging din greșeală: încearcă-l pe el.
+Oliver: Și când ești gata, mi-ar plăcea un review la branch-ul meu leaderboard-v2. Deschide-l într-un folder doar al lui, ~/review, ca main-ul tău să rămână pe loc.
 ```
 
 Partea asta a fost despre cum faci Git-ul să fie al tău. Pe scurt:
@@ -16,13 +16,8 @@ Partea asta a fost despre cum faci Git-ul să fie al tău. Pe scurt:
 
 ## Misiune: Gata de lucru
 
-1. Pornește hook-urile echipei, din `hooks/`, pentru repository-ul ăsta.
-2. Fă un alias global `unstage` pentru `restore --staged` și folosește-l ca să scoți
-   `secrets.txt` din următorul commit.
-3. Deschide branch-ul lui Oliver, `leaderboard-v2`, într-un worktree în `~/review`, iar
-   aici rămâi pe `main`.
+Pregătește repository-ul cum a cerut Lukas și deschide branch-ul lui Oliver pentru review, cum a cerut el.
 
 **Rezultat așteptat**
 
-Hook-urile sunt pornite, `git unstage` există și a scos `secrets.txt` din următorul
-commit (fișierul e tot acolo), iar `~/review` e un worktree pe `leaderboard-v2`.
+Hook-urile sunt pornite, `git unstage` există și a scos `secrets.txt` din următorul commit (fișierul e tot acolo), iar `~/review` e un worktree pe `leaderboard-v2`, în timp ce tu ești tot pe `main` aici.

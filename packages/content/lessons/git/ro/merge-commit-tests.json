@@ -2,21 +2,27 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars rev-list --parents -n 1 main | wc -w",
-      "expected": "3",
-      "label": "Cel mai nou commit de pe main are doi părinți"
+      "cmd": "git -C cyberstars merge-base --is-ancestor add-file5 main && git -C cyberstars merge-base --is-ancestor add-file6 main && echo both",
+      "expected": "both",
+      "label": "Ambele branch-uri sunt în main"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log -1 --format='%p' main",
-      "expected": "fa045f2 2d8d5d2",
-      "label": "Părinții lui sunt commit-ul Sofiei și al lui Oliver"
+      "cmd": "git -C cyberstars ls-tree --name-only main file4 file5 file6",
+      "expected": "file4\nfile5\nfile6",
+      "label": "main are file4, file5 și file6"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars symbolic-ref --short HEAD",
       "expected": "main",
       "label": "Ești pe main"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard) | wc -l",
+      "expected": "0",
+      "label": "Totul e salvat într-un commit"
     }
   ],
   "requires": [

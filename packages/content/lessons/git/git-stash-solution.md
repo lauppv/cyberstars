@@ -1,7 +1,9 @@
 ```bash
+git switch main
 git stash
+git switch main
 echo "Learn to code in your browser, for free." > README.md
-git add README.md
-git commit -m "Fix a typo in the README"
+git commit -am "Fix a typo in the README"
+git switch menu
 git stash pop
 ```

@@ -1,5 +1,5 @@
 ```message
-Sofia: My fix for file3 is on fix-file3, and Maya said it's good. Can you bring it into main?
+Sofia: Thanks for reviewing my fix! Maya says it's good. Can you bring the branch you're on into main? My other branch is just an experiment, leave it.
 ```
 
 When the work on a branch is done, you bring it into another branch with **git merge**.
@@ -141,8 +141,8 @@ you delete it.
 
 ## Mission: Bring In the Fix
 
-Bring Sofia's `fix-file3` into `main`.
+Bring the branch you are on into `main`. Sofia's experiment stays out.
 
 **Expected result**
 
-`main` is on Sofia's commit, and no merge commit was made.
+`main` is on Sofia's fix, no merge commit was made, and her experiment is not in `main`.

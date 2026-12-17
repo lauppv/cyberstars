@@ -1,5 +1,5 @@
 ```message
-Maya: Small thing: your last commit does two things at once, the new file4 and the fix in file1. Can you split it in two? It's only on your computer, so it's fine to redo it.
+Maya: Small thing: your last commit does two things at once, the new file4 and the fix in file1. Can you split it? One idea per commit. It's only on your computer, so it's fine to redo it.
 ```
 
 `git revert` fixes a commit by adding a new commit on top. That is the safe way when
@@ -131,12 +131,8 @@ them back together becomes a mess. So remember:
 
 ## Mission: One Idea, One Commit
 
-Take back your last commit and make it again as two commits, in this order:
-
-1. `file4`, with the message `Add file4`;
-2. the fix in `file1`, with the message `Fix file1`.
+Replace your last commit with two commits, one per file, each with a message that says what it does.
 
 **Expected result**
 
-The two newest commits are yours, each with one file, and the old commit is gone
-from the history.
+Two new commits of yours on top of the team's, each with one file, and the old commit is gone from the history.

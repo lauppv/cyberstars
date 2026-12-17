@@ -1,5 +1,5 @@
 ```message
-Sofia: Reparația mea pentru greșeala de scriere era acum câteva commit-uri, cred că al patrulea înainte de cel mai nou. Îl poți deschide fără să-i cauți id-ul?
+Sofia: Reparația mea de typo a fost acum câteva commit-uri, nu mai știu câte. Poți s-o deschizi fără să copiezi id-ul? Vreau să văd cine a făcut-o și ce a schimbat.
 ```
 
 Ai cunoscut `HEAD~1` în lecția despre `git show`: commit-ul de dinaintea celui pe care
@@ -36,11 +36,10 @@ Orice comandă care primește un commit primește și numele astea: `git show HE
 
 ---
 
-## Misiune: Patru înapoi
+## Misiune: Numără înapoi
 
-Deschide commit-ul care e cu patru înaintea celui mai nou, după locul lui în istoric,
-nu după id, ca să-i vezi autorul și ce a schimbat.
+Deschide reparația de typo a Sofiei după locul ei numărat de la cel mai nou commit, nu după id, ca să vezi autorul și ce a schimbat.
 
 **Rezultat așteptat**
 
-`git show` deschide reparația Sofiei pentru greșeala de scriere, cu autorul ei.
+`git show` deschide reparația de typo a Sofiei, cu autorul ei.

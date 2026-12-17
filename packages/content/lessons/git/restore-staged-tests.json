@@ -2,20 +2,26 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars diff-index --cached --name-only HEAD",
-      "expected": "file1",
-      "label": "Only file1 is staged"
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
+      "expected": "file1\nfile4",
+      "label": "Your commit holds file1 and file4"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short HEAD~1",
+      "expected": "bc206ea",
+      "label": "It is one commit, on top of the team's"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars ls-files file5 | wc -l",
+      "expected": "0",
+      "label": "Your notes were never committed"
     },
     {
       "kind": "file_exists",
       "path": "cyberstars/file5",
-      "label": "file5 is still in the folder"
-    },
-    {
-      "kind": "command_output",
-      "cmd": "git -C cyberstars rev-list --count HEAD",
-      "expected": "6",
-      "label": "No commit was made"
+      "label": "Your notes are still in your folder"
     }
   ],
   "requires": [

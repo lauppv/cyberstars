@@ -17,6 +17,12 @@
       "cmd": "git -C cyberstars rev-parse --short streak",
       "expected": "42dc52c",
       "label": "streak starts from the newest main"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%s about-page",
+      "expected": "Start the about page",
+      "label": "about-page still has your commit"
     }
   ]
 }

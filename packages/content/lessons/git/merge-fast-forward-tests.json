@@ -2,15 +2,21 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars rev-parse --short main",
-      "expected": "2ac57bf",
-      "label": "main is on Sofia's commit"
+      "cmd": "git -C cyberstars log -1 --format=%s main",
+      "expected": "Fix file3",
+      "label": "main is on Sofia's fix"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars rev-list --merges --count main",
       "expected": "0",
       "label": "No merge commit was made"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars merge-base --is-ancestor try-file3 main || echo out",
+      "expected": "out",
+      "label": "The experiment is not in main"
     }
   ],
   "requires": [

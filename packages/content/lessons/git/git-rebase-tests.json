@@ -21,8 +21,26 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars rev-parse --short main",
-      "expected": "c44f2e1",
+      "expected": "400acba",
       "label": "main did not move"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars rev-parse main; git -C cyberstars merge-base main links) | sort -u | wc -l",
+      "expected": "1",
+      "label": "links starts on the newest main"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log --format=%s main..links",
+      "expected": "Point to the lessons in the README",
+      "label": "links still has its commit"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-list --merges --count links",
+      "expected": "0",
+      "label": "links has no merge commit"
     }
   ],
   "requires": [

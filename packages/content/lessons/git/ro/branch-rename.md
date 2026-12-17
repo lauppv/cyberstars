@@ -1,5 +1,5 @@
 ```message
-Oliver: Branch-ul tău se numește add-flie4. Cu o greșeală de scriere, o să ne bântuie pe vecie în istoricul de pe server. Redenumește-l înainte să-i dai push undeva.
+Oliver: Două dintre branch-urile tale au o greșeală de scriere în nume, și o să ne bântuie pe server pentru totdeauna. Redenumește-le înainte să le trimiți undeva.
 ```
 
 Numele unui branch e doar o etichetă pe un commit, așa că redenumirea lui nu schimbă
@@ -37,10 +37,10 @@ ce muncă e, de exemplu `add-file4` sau `fix-footer-link`.
 
 ---
 
-## Misiune: Repari numele
+## Misiune: Repară numele
 
-Redenumește branch-ul tău `add-flie4` în `add-file4`.
+Găsește cele două branch-uri ale tale cu greșeli în nume și redenumește-le cum ar trebui să fie.
 
 **Rezultat așteptat**
 
-Ești pe `add-file4`, cu commit-ul tău pe el, iar `add-flie4` nu mai există.
+`git branch` arată `add-file4`, `fix-file3` și `main`, fiecare branch cu commit-ul lui, și n-a mai rămas niciun nume greșit.

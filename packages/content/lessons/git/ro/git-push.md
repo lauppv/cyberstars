@@ -1,5 +1,5 @@
 ```message
-Maya: Pagina ta „Despre” arată super. Trimite-o pe server, ca s-o primim toți!
+Maya: Pagina ta despre echipă arată super! Ai adăugat și rândul despre ea în README? Trimite-le pe amândouă pe server, ca să le avem toți.
 ```
 
 Commit-urile tale rămân pe calculatorul tău până le trimiți. Nimeni altcineva nu le
@@ -74,11 +74,10 @@ push-ul. După push, aceeași comandă arată ambele nume pe același commit:
 
 ---
 
-## Misiune: Împarte-o cu echipa
+## Misiune: Împarte-o
 
-Trimite commit-ul tău `Add the about page` pe serverul echipei.
+Pune pe serverul echipei pagina ta despre echipă și rândul tău din README. Rândul din README nu e încă în commit.
 
 **Rezultat așteptat**
 
-`main` de pe server are commit-ul tău, iar `git status` spune că branch-ul tău e la zi
-cu `origin/main`.
+`main` de pe server are ambele schimbări ale tale, iar `git status` spune că branch-ul tău e la zi cu `origin/main`, fără nimic de pus în commit.

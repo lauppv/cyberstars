@@ -1,15 +1,41 @@
 {
   "checks": [
     {
-      "kind": "printed",
-      "by": {
-        "kind": "command",
-        "name": "git grep",
-        "pattern": "\\bgit\\s+grep\\b"
-      },
-      "expected": "file1\nfile2",
-      "match": "exact",
-      "label": "git grep listed the files that contain dark, by name only"
+      "kind": "command_output",
+      "cmd": "git -C cyberstars ls-tree -r HEAD | cut -f1 | cut -d' ' -f3 | git -C cyberstars cat-file --batch | grep -c dark",
+      "expected": "0",
+      "label": "No file says dark any more"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p HEAD:file1",
+      "expected": "one, for free, night",
+      "label": "file1 says night"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p HEAD:file2",
+      "expected": "two, in blue, night",
+      "label": "file2 says night"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-list --count HEAD~1",
+      "expected": "18",
+      "label": "It is one commit, on top of the team's"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard) | wc -l",
+      "expected": "0",
+      "label": "Everything is committed"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git grep",
+      "pattern": "\\bgit\\s+grep\\b"
     }
   ]
 }

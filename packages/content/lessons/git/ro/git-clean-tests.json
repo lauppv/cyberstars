@@ -1,9 +1,10 @@
 {
   "checks": [
     {
-      "kind": "path_absent",
-      "path": "cyberstars/folder1",
-      "label": "folder1/ a dispărut"
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
+      "expected": "file5",
+      "label": "Cel mai nou commit adaugă doar file5"
     },
     {
       "kind": "path_absent",
@@ -12,14 +13,14 @@
     },
     {
       "kind": "path_absent",
-      "path": "cyberstars/file5",
-      "label": "file5 a dispărut"
+      "path": "cyberstars/folder1",
+      "label": "folder1 a dispărut"
     },
     {
-      "kind": "file_contains",
-      "path": "cyberstars/file2",
-      "text": "two, with a footer",
-      "label": "Schimbarea ta e tot în file2"
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars diff-index --cached --name-only HEAD; git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard)",
+      "expected": "file2",
+      "label": "A rămas doar schimbarea ta din file2, fără commit"
     }
   ],
   "requires": [

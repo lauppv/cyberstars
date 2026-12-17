@@ -1,5 +1,5 @@
 ```message
-Camille: Pentru notițele lunare am nevoie de fiecare reparație pe care am făcut-o. Poți găsi commit-urile al căror mesaj conține Fix?
+Camille: Pentru notele lunare: una dintre reparații a fost pentru o greșeală de scriere (typo). Ce a schimbat exact commit-ul ăla? Am nevoie de rândul dinainte și de cel de după.
 ```
 
 `--grep` filtrează după **mesaj**: păstrează commit-urile al căror mesaj conține textul
@@ -37,10 +37,10 @@ păstrează doar commit-urile care se potrivesc cu toate.
 
 ---
 
-## Misiune: Toate reparațiile
+## Misiune: Reparația de typo
 
-Afișează commit-urile al căror mesaj conține `Fix`, fiecare pe un rând.
+Găsește commit-ul al cărui mesaj vorbește despre un typo și arată ce a schimbat.
 
 **Rezultat așteptat**
 
-Fiecare commit cu `Fix` în mesaj, cel mai nou primul, fiecare pe un rând.
+Git a arătat schimbarea acelui commit: rândul scos și rândul pus în loc.

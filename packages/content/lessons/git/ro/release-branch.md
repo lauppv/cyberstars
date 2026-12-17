@@ -1,6 +1,6 @@
 ```message
-Lukas: Ce e azi pe main devine versiunea 2.1. Vreau s-o testez o săptămână și să repar pe ea doar bug-uri, cât timp Diego și Sofia adaugă în continuare lucruri pe main.
-Lukas: Așa că fă un branch de release: release-2.1, din main. Pune acolo VERSION la 2.1.0 și dă-i push, ca s-o pot testa.
+Lukas: Ce e azi pe main devine versiunea 2.1. Vreau s-o testez o săptămână și să repar pe ea doar bug-uri, în timp ce Diego și Sofia adaugă în continuare lucruri pe main.
+Lukas: Deci am nevoie de un branch de lansare, release-2.1, cu VERSION la 2.1.0, în commit-ul "Set the version to 2.1.0". Pune-l pe server ca să-l pot testa.
 ```
 
 `main` nu stă niciodată pe loc: în fiecare zi ajung pe el funcții noi. Dar o versiune
@@ -54,11 +54,8 @@ git log --oneline --graph --all --decorate -2
 
 ## Misiune: Îngheți 2.1
 
-Fă branch-ul `release-2.1` din `main`. Pe el, pune `VERSION` la `2.1.0` și fă commit cu
-mesajul `Set the version to 2.1.0`. Dă push la branch pe server, ca să urmărească
-`origin/release-2.1`.
+Fă branch-ul de lansare pe care îl vrea Lukas, cu versiunea lui, și pune-l pe server, astfel încât branch-ul tău să-l urmărească pe cel de pe server.
 
 **Rezultat așteptat**
 
-Serverul are `release-2.1`: cel mai nou commit de pe `main` și commit-ul tău deasupra,
-cu `VERSION` la `2.1.0`. `main` de pe server nu s-a schimbat.
+Serverul are `release-2.1`: cel mai nou commit de pe `main` și commit-ul tău deasupra, cu `VERSION` la `2.1.0`. `main` de pe server nu s-a schimbat.

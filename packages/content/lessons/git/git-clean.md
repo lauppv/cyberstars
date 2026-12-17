@@ -1,5 +1,5 @@
 ```message
-Lukas: Your folder is full of leftovers: file4, file5 and folder1. git status is unreadable. Clear out everything Git doesn't track, but keep your change in file2!
+Lukas: Your folder is full of leftovers from yesterday's tests: git status is unreadable. Only file5 is real work, Maya wants it in the project. Everything else Git doesn't track can go. And don't lose your change in file2, it isn't ready to commit.
 ```
 
 `git restore` brings back files that Git tracks. Files Git has never tracked are a
@@ -56,9 +56,8 @@ with `-n` first.
 
 ## Mission: Clear the Leftovers
 
-Delete every untracked file and folder, and keep your change to `file2`.
+Commit `file5`, on its own. Then delete every other untracked file and folder. Your change to `file2` stays, not committed.
 
 **Expected result**
 
-`file4`, `file5` and `folder1/` are gone, and `file2` still has your change, not
-committed.
+The newest commit adds only `file5`; the leftovers are gone, and `git status` lists only `file2` as changed.

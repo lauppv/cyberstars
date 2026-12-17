@@ -4,26 +4,25 @@
       "kind": "command_output",
       "cmd": "git -C cyberstars cat-file -p HEAD:file3",
       "expected": "three, longer",
-      "label": "file3 in your newest commit is as it was before Diego's change"
+      "label": "file3 is back as it was before the mix-up"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree -r --name-only HEAD~1 HEAD",
+      "expected": "file3",
+      "label": "Your commit changes only file3"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars log -1 --format=%an",
       "expected": "You",
-      "label": "You made a new commit"
+      "label": "The fix is your commit"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p HEAD:file2 | grep -c footer",
-      "expected": "1",
-      "label": "Camille's change to file2 is still there"
-    }
-  ],
-  "requires": [
-    {
-      "kind": "command",
-      "name": "git restore",
-      "pattern": "\\bgit\\s+(restore|checkout)\\b"
+      "cmd": "(git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard) | wc -l",
+      "expected": "0",
+      "label": "Everything is committed"
     }
   ]
 }

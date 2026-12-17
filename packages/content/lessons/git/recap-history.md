@@ -1,6 +1,6 @@
 ```message
 Maya: I need three answers for my monthly report, and you're the history expert now.
-Maya: First, what Diego committed since 12 March. Second, every fix to file3. Third, which files changed in the last five commits.
+Maya: Who made our files dark, and when? What did file3 say right before Oliver's last fix? And which files changed in the last five commits?
 ```
 
 You can now ask the history almost any question. Here is which filter answers which
@@ -18,14 +18,8 @@ Filters combine with each other, and every one of them works with `--oneline`.
 
 ## Mission: Maya's Report
 
-Answer Maya's three questions, each with one command:
-
-1. Diego's commits since 12 March 2026, one line each.
-2. The commits that changed `file3` and whose message contains `Fix`, one line each.
-3. The names of the files that changed between the commit five before the newest and
-   the newest.
+Answer Maya's three questions from the history, one by one.
 
 **Expected result**
 
-Three answers on the screen: two lists of commits, one line each, and a list of file
-names.
+Three answers on the screen: the commit that brought the dark with its author and date, the old `file3`, and a list of file names.

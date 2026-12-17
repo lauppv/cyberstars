@@ -1,5 +1,5 @@
 ```message
-Lukas: Pentru notele de release îmi trebuie primul rând din file1, din primul commit al Mayei. Diego l-a schimbat între timp. Poți să te uiți?
+Lukas: Pentru notele de lansare am nevoie de primele cuvinte exacte din file3, de când l-a făcut Oliver. Între timp l-au mai schimbat alții. Poți să te uiți?
 ```
 
 `git switch` te duce pe un branch. Te poate duce și la orice commit anume, ca să vezi
@@ -123,11 +123,10 @@ Fișierele tale revin la cea mai nouă versiune, iar `git status` spune din nou
 
 ---
 
-## Misiune: Primul file1
+## Misiune: Primul file3
 
-Vizitează primul commit din `cyberstars`, citește acolo `file1`, apoi întoarce-te pe
-`main`.
+Mergi la commit-ul în care Oliver a făcut `file3`, citește `file3` acolo, apoi întoarce-te pe `main`.
 
 **Rezultat așteptat**
 
-Ai văzut primul rând din `file1` în terminal, iar HEAD e din nou pe `main`.
+Ai văzut în terminal primele cuvinte din `file3`, iar HEAD e din nou pe `main`.

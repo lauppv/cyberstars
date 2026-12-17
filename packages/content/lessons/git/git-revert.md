@@ -1,5 +1,5 @@
 ```message
-Maya: Diego wrote file2 in invisible ink, nobody can read it! The commit is already on the server and everyone has it. Please undo it, but don't touch the history.
+Maya: Someone wrote file2 in invisible ink, nobody can read it! Everyone already has those commits, so please don't take any commit out of the history.
 ```
 
 Some commits are already shared: the whole team has them, and other work sits on top of
@@ -45,12 +45,12 @@ history, a few lines down.
           "parents": [
             "c0"
           ],
-          "subject": "Add file4"
+          "subject": "Add note4"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Change file2"
+          "subject": "Add note2"
         }
       ],
       "branches": {
@@ -65,26 +65,26 @@ history, a few lines down.
           "parents": [
             "c2"
           ],
-          "subject": "Revert \"Change file2 to invisible ink\""
+          "subject": "Revert \"Change note2 to pink\""
         },
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Add file4"
+          "subject": "Add note4"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Change file2 to invisible ink"
+          "subject": "Change note2 to pink"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Change file2"
+          "subject": "Add note2"
         }
       ],
       "branches": {
@@ -99,19 +99,19 @@ history, a few lines down.
           "parents": [
             "c1"
           ],
-          "subject": "Revert \"Change file2 to invisible ink\""
+          "subject": "Revert \"Change note2 to pink\""
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Change file2 to invisible ink"
+          "subject": "Change note2 to pink"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Change file2"
+          "subject": "Add note2"
         }
       ],
       "branches": {
@@ -128,12 +128,12 @@ before the newest, `HEAD~1` is enough.
 
 ---
 
-## Mission: Undo the Invisible Ink
+## Mission: Readable Again
 
-Undo Diego's commit with a new commit. Every commit already in the history must stay
-where it is.
+Make `file2` read as it did before the invisible ink. Leave every commit in the history,
+and add on top.
 
 **Expected result**
 
-The newest commit is `Revert "Change file2 to invisible ink"`, and the commit before it is
-still Sofia's.
+`file2` is readable again, every old commit is still in the history, and `git status` says
+"nothing to commit, working tree clean".

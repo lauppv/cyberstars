@@ -21,6 +21,24 @@
       "cmd": "git -C cyberstars symbolic-ref --short HEAD",
       "expected": "main",
       "label": "You are back on main"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p HEAD:index.html | grep -c '<title>CyberStars</title>'",
+      "expected": "1",
+      "label": "The title says CyberStars again"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars merge-base --is-ancestor 07ad81d HEAD && echo kept",
+      "expected": "kept",
+      "label": "Every old commit is still in the history"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard) | wc -l",
+      "expected": "0",
+      "label": "Everything is committed"
     }
   ]
 }

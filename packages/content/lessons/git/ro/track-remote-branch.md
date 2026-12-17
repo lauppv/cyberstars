@@ -1,5 +1,5 @@
 ```message
-Diego: Am făcut push la branch-ul meu profile-page pe server. Poți să adaugi pe el un rând în profile.html? Ceva de genul <p>Your progress, your badges.</p> sub titlu. Fă push pe același branch, iar eu îl iau cu pull.
+Diego: Tocmai am dat push la pagina de profil pe server, pe un branch doar al ei. Poți să adaugi un rând sub titlu? Ceva de genul <p>Your progress, your badges.</p>. Dă push pe branch-ul meu, îl iau eu cu pull.
 ```
 
 O clonă primește fiecare branch al serverului, dar doar ca **branch-uri de urmărire**,
@@ -50,15 +50,13 @@ sau în urmă.
 
 ---
 
-## Misiune: Îl ajuți pe Diego
+## Misiune: Ajută-l pe Diego
 
-Adaugă rândul `<p>Your progress, your badges.</p>` în `profile.html` pe branch-ul lui
-Diego, `profile-page`, fă commit și trimite-l cu push pe același branch de pe server.
+Adaugă rândul `<p>Your progress, your badges.</p>` sub titlu în `profile.html` al lui Diego, pe branch-ul lui, fă commit și dă push pe branch-ul lui de pe server.
 
-`profile.html` are un singur rând, titlul. `echo "..." >> profile.html` adaugă un rând
-sub el: două `>` adaugă la final, iar unul singur ar înlocui tot fișierul.
+`profile.html` are un rând, titlul. `echo "..." >> profile.html` adaugă un rând sub el:
+două `>` adaugă la sfârșit, pe când un singur `>` ar înlocui tot fișierul.
 
 **Rezultat așteptat**
 
-`profile-page` de pe server se termină cu commit-ul tău, pus peste al lui Diego, iar
-`profile-page` local urmărește `origin/profile-page`.
+Copia de pe server a branch-ului lui Diego se termină cu commit-ul tău peste al lui, iar branch-ul tău local o urmărește.

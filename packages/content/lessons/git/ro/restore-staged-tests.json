@@ -2,20 +2,26 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars diff-index --cached --name-only HEAD",
-      "expected": "file1",
-      "label": "Doar file1 e în staging"
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
+      "expected": "file1\nfile4",
+      "label": "Commit-ul tău are file1 și file4"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short HEAD~1",
+      "expected": "bc206ea",
+      "label": "E un singur commit, peste cele ale echipei"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars ls-files file5 | wc -l",
+      "expected": "0",
+      "label": "Notițele tale n-au intrat în niciun commit"
     },
     {
       "kind": "file_exists",
       "path": "cyberstars/file5",
-      "label": "file5 e tot în folder"
-    },
-    {
-      "kind": "command_output",
-      "cmd": "git -C cyberstars rev-list --count HEAD",
-      "expected": "6",
-      "label": "Nu s-a făcut niciun commit"
+      "label": "Notițele tale sunt tot în folder"
     }
   ],
   "requires": [

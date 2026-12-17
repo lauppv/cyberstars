@@ -2,9 +2,9 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log --format=%s main..streak",
-      "expected": "Show the streak on the home page\nAdd the streak counter",
-      "label": "streak are cele două commit-uri, în ordine"
+      "cmd": "git -C cyberstars rev-list --count main..streak",
+      "expected": "2",
+      "label": "streak e cu două commit-uri înaintea lui main"
     },
     {
       "kind": "command_output",
@@ -23,6 +23,12 @@
       "cmd": "git -C cyberstars rev-parse --short main",
       "expected": "42dc52c",
       "label": "main nu s-a mișcat"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard) | wc -l",
+      "expected": "0",
+      "label": "Totul e salvat într-un commit"
     }
   ]
 }

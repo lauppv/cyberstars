@@ -2,26 +2,32 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars ls-files config.local",
-      "expected": "",
-      "label": "config.local nu mai e în proiect"
+      "cmd": "git -C cyberstars ls-files config.local | wc -l",
+      "expected": "0",
+      "label": "Fișierul cu parola a ieșit din proiect"
     },
     {
       "kind": "file_exists",
       "path": "cyberstars/config.local",
-      "label": "config.local e tot în folderul tău"
+      "label": "E tot în folder"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars check-ignore -q config.local && echo yes",
       "expected": "yes",
-      "label": "Git ignoră config.local"
+      "label": "Git îl ignoră"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars ls-tree --name-only HEAD .gitignore",
-      "expected": ".gitignore",
-      "label": "Ai făcut commit la .gitignore"
+      "cmd": "git -C cyberstars ls-files file5",
+      "expected": "file5",
+      "label": "file5 al lui Diego e tot în proiect"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard) | wc -l",
+      "expected": "0",
+      "label": "Totul e salvat într-un commit"
     }
   ],
   "requires": [

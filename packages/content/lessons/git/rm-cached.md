@@ -1,5 +1,5 @@
 ```message
-Diego: Uh oh. I committed config.local last week, and it has my database password in it. Can you get it out of the project? I still need the file on my computer.
+Diego: Uh oh. One of the files I committed last week has my database password in it, and I don't remember which. Can you get it out of the project? I still need it on my computer.
 Lukas: And make sure nobody commits it again.
 ```
 
@@ -50,10 +50,8 @@ a big job for the whole team, and the password may already have been seen.
 
 ## Mission: Keep It Local
 
-Take `config.local` out of the project, but leave it in your folder. Make Git ignore
-it from now on, and commit both changes.
+Find the file with Diego's password. Take it out of the project, but leave it in the folder, make Git ignore it from now on, and commit both changes. Diego's other files stay in the project.
 
 **Expected result**
 
-`config.local` is still in the folder, your new commit removes it from the project,
-and `git status` says the working tree is clean.
+The password file is still in the folder, but no longer in the project, Git ignores it, and `git status` says the working tree is clean.

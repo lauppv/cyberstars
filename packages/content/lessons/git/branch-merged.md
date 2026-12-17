@@ -1,5 +1,5 @@
 ```message
-Lukas: git branch shows six branches in your repo. Some were merged long ago. Can you clean up the ones that are merged, and only those? I don't want to lose anything.
+Lukas: git branch shows six branches in your repo. Some were merged into main long ago. Can you clean up those, and only those? I don't want to lose anything. You're still on edit-file2 from this morning, by the way.
 ```
 
 After a while, a repository collects branches. Some are merged and only clutter the
@@ -38,9 +38,8 @@ a branch was for.
 
 ## Mission: Clean Up
 
-On `main`, delete every branch already merged into `main`, and keep every branch that
-isn't.
+Delete every branch already merged into `main`, keep every branch that isn't, and end on `main`.
 
 **Expected result**
 
-`git branch` lists only `main` and the branches whose work isn't merged yet.
+`git branch` lists only `main` and the branches whose work isn't in `main` yet, and you are on `main`.

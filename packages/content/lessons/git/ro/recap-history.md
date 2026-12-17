@@ -1,6 +1,6 @@
 ```message
-Maya: Am nevoie de trei răspunsuri pentru raportul meu lunar, iar tu ești acum expertul în istoric.
-Maya: Unu, ce a pus Diego în commit-uri de pe 12 martie încoace. Doi, fiecare reparație a lui file3. Trei, ce fișiere s-au schimbat în ultimele cinci commit-uri.
+Maya: Am nevoie de trei răspunsuri pentru raportul lunar, iar tu ești acum expertul în istoric.
+Maya: Cine a făcut fișierele noastre dark, și când? Ce scria file3 chiar înainte de ultima reparație a lui Oliver? Și ce fișiere s-au schimbat în ultimele cinci commit-uri?
 ```
 
 Acum poți pune istoricului aproape orice întrebare. Iată ce filtru răspunde la ce
@@ -17,15 +17,8 @@ Filtrele se combină între ele, și fiecare merge cu `--oneline`.
 
 ## Misiune: Raportul Mayei
 
-Răspunde la cele trei întrebări ale Mayei, fiecare cu o singură comandă:
-
-1. Commit-urile lui Diego de pe 12 martie 2026 încoace, fiecare pe un rând.
-2. Commit-urile care au schimbat `file3` și al căror mesaj conține `Fix`, fiecare pe
-   un rând.
-3. Numele fișierelor care s-au schimbat între commit-ul cu cinci înaintea celui mai
-   nou și cel mai nou.
+Răspunde la cele trei întrebări ale Mayei din istoric, pe rând.
 
 **Rezultat așteptat**
 
-Trei răspunsuri pe ecran: două liste de commit-uri, fiecare pe un rând, și o listă de
-nume de fișiere.
+Trei răspunsuri pe ecran: commit-ul care a adus dark, cu autorul și data lui, vechiul `file3` și o listă de nume de fișiere.

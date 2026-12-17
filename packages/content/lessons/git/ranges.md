@@ -1,5 +1,5 @@
 ```message
-Lukas: The live site runs the code of "Add file6", that's the last one I deployed. What has been committed since? That's what goes out next.
+Lukas: The live site runs the commit where I added our deploy address. What has been committed since? That's what goes out next.
 ```
 
 Lukas wants to know what was committed since a certain commit. For questions like this,
@@ -45,8 +45,8 @@ doesn't?".
 
 ## Mission: What Goes Out Next
 
-List the commits made after `Add file6`, up to the newest, one line each.
+Find the commit that added the deploy address, and list every commit made after it, up to the newest, one line each.
 
 **Expected result**
 
-The commits after the last deploy, newest first, without the deploy commit itself.
+The commits after the live one, newest first, without the live commit itself.

@@ -1,5 +1,5 @@
 ```message
-Maya: Diego a scris file2 cu cerneală invizibilă, nimeni nu-l poate citi! Commit-ul e deja pe server și îl are toată lumea. Te rog anulează-l, dar nu te atinge de istoric.
+Maya: Cineva a scris file2 cu cerneală invizibilă, nimeni nu-l poate citi! Toată lumea are deja commit-urile alea, așa că te rog nu scoate niciun commit din istoric.
 ```
 
 Unele commit-uri sunt deja împărțite cu ceilalți: toată echipa le are, iar peste ele
@@ -46,12 +46,12 @@ câteva rânduri mai jos.
           "parents": [
             "c0"
           ],
-          "subject": "Add file4"
+          "subject": "Add note4"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Change file2"
+          "subject": "Add note2"
         }
       ],
       "branches": {
@@ -66,26 +66,26 @@ câteva rânduri mai jos.
           "parents": [
             "c2"
           ],
-          "subject": "Revert \"Change file2 to invisible ink\""
+          "subject": "Revert \"Change note2 to pink\""
         },
         {
           "id": "c2",
           "parents": [
             "c1"
           ],
-          "subject": "Add file4"
+          "subject": "Add note4"
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Change file2 to invisible ink"
+          "subject": "Change note2 to pink"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Change file2"
+          "subject": "Add note2"
         }
       ],
       "branches": {
@@ -100,19 +100,19 @@ câteva rânduri mai jos.
           "parents": [
             "c1"
           ],
-          "subject": "Revert \"Change file2 to invisible ink\""
+          "subject": "Revert \"Change note2 to pink\""
         },
         {
           "id": "c1",
           "parents": [
             "c0"
           ],
-          "subject": "Change file2 to invisible ink"
+          "subject": "Change note2 to pink"
         },
         {
           "id": "c0",
           "parents": [],
-          "subject": "Change file2"
+          "subject": "Add note2"
         }
       ],
       "branches": {
@@ -129,12 +129,12 @@ celui mai nou, ajunge `HEAD~1`.
 
 ---
 
-## Misiune: Anulezi cerneala invizibilă
+## Misiune: Din nou lizibil
 
-Anulează commit-ul lui Diego cu un commit nou. Toate commit-urile care sunt deja în
-istoric trebuie să rămână unde sunt.
+Fă ca `file2` să arate cum era înainte de cerneala invizibilă. Lasă toate commit-urile
+în istoric și adaugă deasupra.
 
 **Rezultat așteptat**
 
-Cel mai nou commit e `Revert "Change file2 to invisible ink"`, iar cel dinaintea lui e tot
-al Sofiei.
+`file2` se poate citi din nou, toate commit-urile vechi sunt încă în istoric, iar
+`git status` spune "nothing to commit, working tree clean".

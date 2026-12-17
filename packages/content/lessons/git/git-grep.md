@@ -1,5 +1,5 @@
 ```message
-Diego: I want to change dark to night everywhere. Which files have dark in them?
+Diego: I want to change dark to night everywhere in the project. Can you do it? One commit for all of it.
 ```
 
 **git grep** searches for a text in the files Git tracks. It is like `grep -r` from the
@@ -41,10 +41,10 @@ nothing. Five commits back, it still said that.
 
 ---
 
-## Mission: Where Is dark?
+## Mission: From Dark to Night
 
-List the names of the files Git tracks that contain `dark`, and only their names.
+Change every `dark` in the files Git tracks to `night`, and commit it all in one commit.
 
 **Expected result**
 
-The files that have `dark` in them, one a line.
+No tracked file says `dark` any more, each said `night` in its place, and `git status` says the working tree is clean.

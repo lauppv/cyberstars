@@ -1,5 +1,5 @@
 ```message
-Lukas: E zi de lansare! Ce e acum pe main e versiunea 1.0. O poți marca, ca s-o găsim mereu? Un tag adnotat, v1.0, cu mesajul "First release".
+Lukas: Zi de lansare! Versiunea 1.0 e tot ce e până la ultimul commit al Camillei. Commit-ul lui Diego de după el nu e încă testat, deci nu intră. Poți s-o marchezi? Un tag adnotat, v1.0, cu mesajul "First release".
 ```
 
 Un branch urcă cu fiecare commit. Dar uneori vrei un nume care să stea pe un commit
@@ -26,6 +26,12 @@ git tag -a v2.3 -m "Faster search"
 `git tag` fără niciun nume arată toate tag-urile. `git show v2.3` deschide unul: întâi
 mesajul tag-ului, apoi commit-ul pe care stă.
 
+Un tag poate merge și pe un commit mai vechi: pune commit-ul după nume,
+`git tag -a v2.2 HEAD~3 -m "Search"`.
+
+Un tag poate merge și pe un commit mai vechi: pune commit-ul după nume,
+`git tag -a v2.2 HEAD~3 -m "Search"`.
+
 Încearcă-le în locul de joacă, pe repo-ul de exerciții. Pune un tag adnotat pe cel mai
 nou commit al lui, arată tag-urile și deschide-l cu `git show`: primele rânduri spun
 `tag v2.3` și `Tagger: You <you@example.com>`, apoi vine mesajul tău.
@@ -38,10 +44,8 @@ history
 
 ## Misiune: Versiunea 1.0
 
-Pune un tag adnotat `v1.0` pe cel mai nou commit de pe `main`, cu mesajul
-`First release`.
+Pune un tag adnotat `v1.0` cu mesajul `First release` pe ultimul commit care face parte din lansare.
 
 **Rezultat așteptat**
 
-`git tag` arată `v1.0`, iar `git show v1.0` arată mesajul tău și apoi commit-ul
-`Change file2`.
+`git show v1.0` arată mesajul tău și apoi commit-ul Camillei `Change file2`.

@@ -1,5 +1,5 @@
 ```message
-Lukas: Și ce fișiere o să schimbe următorul deploy? Doar numele, ca să știu ce să verific.
+Lukas: Și ce va schimba următorul deploy? Ce fișiere, și ce se întâmplă exact cu file2? Site-ul live rulează tot commit-ul meu cu adresa de deploy.
 ```
 
 `git diff` poate compara și două commit-uri. Arată ce s-a schimbat pe drumul de la
@@ -40,11 +40,10 @@ Adaugă o cale ca să compari doar anumite fișiere: `git diff HEAD~3 HEAD -- no
 
 ---
 
-## Misiune: Ce o să schimbe deploy-ul
+## Misiune: Ce schimbă deploy-ul
 
-Afișează doar numele fișierelor care s-au schimbat între `Add file6` și
-cel mai nou commit.
+Între commit-ul live și cel mai nou, afișează numele fișierelor care s-au schimbat. Apoi arată doar schimbarea lui `file2` între aceleași două commit-uri.
 
 **Rezultat așteptat**
 
-Numele fișierelor pe care le schimbă următorul deploy, fiecare pe un rând.
+Numele fișierelor pe care le schimbă următorul deploy, câte unul pe rând, apoi doar schimbarea lui `file2`.

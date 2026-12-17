@@ -1,5 +1,5 @@
 ```message
-Lukas: Someone put a full stop at the end of the footer, and Maya says it doesn't belong there. Who wrote that line? I'd like to ask them why.
+Lukas: Someone put a full stop at the end of the footer, and Maya says it doesn't belong there. Who wrote that line? I'd like to ask them why. Then please take it out.
 ```
 
 **git blame** shows, for every line of a file, the last commit that changed it. Try it in the playground, on the practice
@@ -35,9 +35,8 @@ For a long file, `-L` shows only some lines: `git blame -L 7,8 home.html` shows 
 
 ## Mission: Who Wrote the Footer?
 
-Show who last changed each line of `index.html`.
+Find out who last changed the footer line of `index.html`, then take the full stop out of it in a commit of your own. The rest of the page stays as it is.
 
 **Expected result**
 
-Every line of `index.html` with its commit and author. The footer line names the
-person Lukas is looking for.
+Git showed you who wrote the footer line, and your newest commit takes out its full stop and changes nothing else.

@@ -17,6 +17,18 @@
       "cmd": "git -C cyberstars log -1 --format=%s edit-file2",
       "expected": "Change file2 on edit-file2",
       "label": "edit-file2 still has its work"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars symbolic-ref --short HEAD",
+      "expected": "main",
+      "label": "You are on main"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars symbolic-ref --short HEAD",
+      "expected": "main",
+      "label": "You are on main"
     }
   ]
 }

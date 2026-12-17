@@ -1,5 +1,5 @@
 ```message
-Maya: Înainte să scriu "for free" în file1, ce scria acolo exact? Aș vrea tot fișierul vechi, nu un diff.
+Camille: Ce scria file2 chiar înainte să devină roșu? Tot fișierul, te rog, nu un diff. Vreau să-l compar cu notițele mele.
 ```
 
 Uneori nu vrei să vezi ce s-a schimbat, ci un fișier întreg așa cum era atunci.
@@ -43,11 +43,10 @@ water the plants
 
 ---
 
-## Misiune: file1 înainte de "for free"
+## Misiune: file2 înainte de roșu
 
-Afișează tot `file1` așa cum era chiar înainte de commit-ul Mayei
-`Say that file1 is free`.
+Afișează tot `file2` cum era chiar înainte de commit-ul care l-a făcut roșu.
 
 **Rezultat așteptat**
 
-Vechiul `file1`, în care scrie `one, longer`.
+Vechiul `file2`, de dinainte de roșu, afișat întreg.

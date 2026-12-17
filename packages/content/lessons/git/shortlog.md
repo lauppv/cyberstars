@@ -1,5 +1,5 @@
 ```message
-Maya: For the team meeting: how many commits has each of us made? Most first.
+Maya: Two questions for the team meeting. Who made the most commits since 12 March? And who has changed file3 the most, ever?
 ```
 
 **git shortlog** groups the history by author, so you see who made which commits. With
@@ -40,10 +40,10 @@ numbers as a picture of the history, not as a score.
 
 ---
 
-## Mission: Commits per Person
+## Mission: Two Rankings
 
-Show how many commits each person made, the most first.
+Show how many commits each person made since 12 March 2026, the most first. Then show the same ranking for the commits that changed `file3`.
 
 **Expected result**
 
-One line per person with their number of commits, the most first.
+Two rankings, one line per person with a number, the most first.

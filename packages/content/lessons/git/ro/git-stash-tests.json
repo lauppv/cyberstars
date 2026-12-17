@@ -2,34 +2,39 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log -1 --format=%s",
-      "expected": "Fix a typo in the README",
-      "label": "Cel mai nou commit se numește Fix a typo in the README"
-    },
-    {
-      "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p HEAD:README.md | grep -c 'Learn to code'",
+      "cmd": "git -C cyberstars cat-file -p main:README.md | grep -c 'Learn to code'",
       "expected": "1",
-      "label": "Repară greșeala"
+      "label": "README-ul de pe main scrie Learn"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
+      "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r main",
       "expected": "README.md",
-      "label": "Schimbă doar README.md"
+      "label": "Cel mai nou commit de pe main schimbă doar README.md"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short main~1",
+      "expected": "9826a26",
+      "label": "Stă chiar peste ultimul commit al lui Diego"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars branch --show-current",
+      "expected": "menu",
+      "label": "Ești din nou pe menu"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars rev-parse --short menu",
+      "expected": "5314f7f",
+      "label": "Meniul pe jumătate gata nu e în niciun commit"
     },
     {
       "kind": "file_contains",
       "path": "cyberstars/index.html",
       "text": "<nav>Home | Lessons | About</nav>",
       "label": "Meniul tău e înapoi în index.html"
-    }
-  ],
-  "requires": [
-    {
-      "kind": "command",
-      "name": "git stash",
-      "pattern": "\\bgit\\s+stash\\b"
     }
   ]
 }

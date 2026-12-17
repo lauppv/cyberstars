@@ -1,4 +1,6 @@
 ```bash
+git branch
 git merge add-file5
-git log --oneline --graph -4
+git merge add-file6
+git log --oneline --graph -6
 ```

@@ -2,15 +2,15 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "grep -c pink cyberstars/file2",
+      "cmd": "grep -l pink cyberstars/file* | wc -l",
       "expected": "0",
-      "label": "file2 has no pink left"
+      "label": "No file is pink any more"
     },
     {
-      "kind": "file_contains",
-      "path": "cyberstars/file2",
-      "text": "two, longer",
-      "label": "file2 is as it was in the last commit"
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-index --name-only HEAD",
+      "expected": "file1",
+      "label": "Only file1 is still changed"
     },
     {
       "kind": "file_contains",

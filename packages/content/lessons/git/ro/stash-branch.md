@@ -1,5 +1,5 @@
 ```message
-Diego: Mai ții minte meniul pe care l-ai pus în stash săptămâna trecută? main s-a mutat de atunci, am făcut titlul mai mare. Dacă îi dai pop acum pe main, o să se bată cap în cap. Pune-l mai bine pe un branch separat, numit menu, și fă commit acolo.
+Diego: Îți amintești meniul pus deoparte săptămâna trecută? main s-a mutat între timp, am făcut titlul mai mare: dacă îl scoți acum pe main, o să se ciocnească. Pune-l pe un branch doar al lui, menu, care pornește de unde erai când l-ai pus deoparte, și fă commit acolo. Celălalt stash al tău poate să rămână unde e.
 ```
 
 Un stash ține minte commit-ul pe care a fost făcut. Dacă de atunci branch-ul a mers mult
@@ -59,9 +59,8 @@ Cu mai multe stash-uri, numește-l pe cel pe care îl vrei: `git stash branch se
 
 ## Misiune: Meniul primește un branch
 
-Transformă meniul din stash într-un branch numit `menu` și fă commit cu el acolo.
+Transformă meniul pus deoparte într-un commit pe un branch nou `menu`, care pornește de unde erai când l-ai pus deoparte. Celălalt stash rămâne pe grămadă.
 
 **Rezultat așteptat**
 
-Un branch `menu`, care pornește din `Add a footer`, cu un commit nou care are meniul în
-`index.html` și `style.css`; `main` e neschimbat, iar grămada de stash-uri e goală.
+Un branch `menu`, care pornește de la `Add a footer`, cu un commit nou ce are meniul; `main` e neschimbat și a rămas doar celălalt stash.

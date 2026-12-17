@@ -46,9 +46,8 @@ Careful, the numbers move: once `stash@{0}` leaves the pile, the one below it be
 
 ## Mission: Only the Footer
 
-Bring back the footer links into your folder, and take them off the stash pile. The
-menu must stay stashed.
+Bring the footer links back into your folder, and take them off the stash pile. The menu must stay stashed.
 
 **Expected result**
 
-`index.html` has the footer links, and `git stash list` shows only the menu.
+`index.html` has the footer links, and the stash pile holds only the menu.

@@ -1,5 +1,5 @@
 ```message
-Lukas: Serverul scrie fișiere de log în proiect, iar .env conține parola bazei de date. Niciunul nu trebuie să ajungă vreodată într-un commit. Poți face ca Git să nu le mai arate?
+Lukas: Serverul își scrie fișierele de log în proiect, iar .env are parola bazei de date. git status le arată mereu. Fă ca Git să nu le mai arate, definitiv. file4 al tău e muncă adevărată, totuși: ăla intră în proiect.
 ```
 
 Unele fișiere stau în folderul proiectului, dar nu trebuie să ajungă niciodată în
@@ -58,12 +58,10 @@ nothing added to commit but untracked files present (use "git add" to track)
 
 ---
 
-## Misiune: Nevăzute
+## Misiune: Să nu se mai vadă
 
-Fă ca Git să ignore toate fișierele de log ale proiectului, oriunde ar fi, și `.env`.
-Fă commit la `.gitignore`.
+Fă ca Git să ignore fiecare fișier făcut de server, acum și pe viitor, și fă commit cu regulile tale împreună cu `file4`.
 
 **Rezultat așteptat**
 
-`git status` spune că folderul de lucru e curat, iar commit-ul tău nou conține
-`.gitignore` și nimic altceva.
+`git status` spune că working tree-ul e curat, iar commit-ul tău nou are regulile tale și `file4`, dar niciun fișier de log și niciun `.env`.

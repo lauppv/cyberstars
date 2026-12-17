@@ -1,5 +1,5 @@
 ```message
-Camille: I want to try a dark mode for the site, but it will take a week and main must keep working. Can you make a branch called dark-mode for it?
+Camille: I want to try a dark mode for the site, but main must keep working. Can you make me a branch, dark-mode? Start it on my last commit, please: what came after it isn't ready for a dark mode yet.
 ```
 
 Until now, every commit went on one line, `main`. But a real team works on many things
@@ -88,6 +88,12 @@ history. The new name sits next to `main`, on the same commit:
 }
 ```
 
+A branch can also start further back. Put a commit after the name, an id or a place
+like `HEAD~2`, and the label goes on that commit instead: `git branch old-look HEAD~2`.
+
+A branch can also start further back. Put a commit after the name, an id or a place
+like `HEAD~2`, and the label goes on that commit instead: `git branch old-look HEAD~2`.
+
 Branch names are short and say what the work is: `search`, `fix-login`, `new-footer`.
 Use dashes between the words, never spaces.
 
@@ -95,8 +101,8 @@ Use dashes between the words, never spaces.
 
 ## Mission: A Line for Dark Mode
 
-Make a branch called `dark-mode` on the commit you are on now. Stay on `main`.
+Make a branch `dark-mode` that starts on Camille's last commit. Stay on `main`.
 
 **Expected result**
 
-`git branch` lists `dark-mode` and `main`, with the `*` on `main`.
+`dark-mode` sits on Camille's commit, and you are still on `main`, which hasn't moved.

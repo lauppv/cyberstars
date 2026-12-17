@@ -1,5 +1,5 @@
 ```message
-Maya: Am făcut merge la branch-ul tău search în main, pe server. Mersi! Te rog să faci curat: branch-ul poate să plece, și de pe server, și de pe calculatorul tău. Și, dacă tot ești acolo, adu-ți main-ul la zi.
+Maya: Am făcut merge la branch-ul tău search în main, pe server. Mersi! Te rog fă curat după el: branch-ul poate să dispară, de pe server și de pe calculatorul tău.
 ```
 
 Dacă ștergi un branch pe calculatorul tău, copia de pe server rămâne, și invers. Un
@@ -37,12 +37,10 @@ După pull, `git branch -d scores-table` răspunde `Deleted branch scores-table`
 
 ---
 
-## Misiune: Faci curat după merge
+## Misiune: Curățenie după merge
 
-Adu-ți `main` la zi cu serverul, apoi șterge `search` de pe calculatorul tău și de pe
-server.
+Fă curat după merge-ul Mayei: `search` trebuie să dispară de pe calculatorul tău și de pe server, iar `main`-ul tău trebuie să aibă merge-ul Mayei.
 
 **Rezultat așteptat**
 
-`main` al tău e la fel cu cel de pe server, cu merge-ul Mayei, iar `search` nu mai
-există nici pe calculatorul tău, nici pe server.
+`main`-ul tău e la fel cu cel de pe server, cu merge-ul Mayei, iar `search` nu mai există nici pe calculatorul tău, nici pe server.

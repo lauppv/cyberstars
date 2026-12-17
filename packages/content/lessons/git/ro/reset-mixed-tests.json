@@ -4,31 +4,25 @@
       "kind": "command_output",
       "cmd": "git -C cyberstars rev-parse --short HEAD~1",
       "expected": "bc206ea",
-      "label": "Un commit nou stă peste ultimul commit al echipei"
+      "label": "Un singur commit stă chiar peste ultimul al echipei"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
       "expected": "file4",
-      "label": "Conține doar file4"
+      "label": "Are doar file4"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p HEAD:file4 | grep -c finished",
-      "expected": "1",
-      "label": "Are file4 terminat"
+      "cmd": "git -C cyberstars cat-file -p HEAD:file4",
+      "expected": "four, finished",
+      "label": "file4 e cel terminat"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars diff-index --name-only HEAD",
+      "cmd": "(git -C cyberstars diff-index --cached --name-only HEAD; git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard)",
       "expected": "file1",
-      "label": "file1 are încă schimbarea ta, fără commit"
-    },
-    {
-      "kind": "command_output",
-      "cmd": "git -C cyberstars diff-index --cached --name-only HEAD | wc -l",
-      "expected": "0",
-      "label": "Nimic nu e în staging"
+      "label": "file1 își păstrează schimbarea, nepusă în staging"
     }
   ],
   "requires": [

@@ -1,5 +1,5 @@
 ```message
-Camille: Tab-ul din browser zice "CyberStar", fără s! La v1.0 era bine, și de atunci au fost șapte commit-uri. Poți găsi care l-a stricat?
+Camille: Tab-ul din browser scrie "CyberStar", fără s! La v1.0 era bine, iar de atunci sunt șapte commit-uri. Poți să afli care l-a stricat și să-l anulezi? E deja pe server, deci pe calea sigură.
 ```
 
 Știi că ceva mergea la un commit și e stricat la unul mai nou, dar între ele sunt multe
@@ -52,11 +52,10 @@ git bisect reset
 
 ---
 
-## Misiune: S-ul lipsă
+## Misiune: S-ul care lipsește
 
-Folosește bisect ca să găsești commit-ul care a schimbat titlul în `CyberStar`, apoi
-încheie bisect-ul.
+Folosește bisect ca să găsești commit-ul care a făcut titlul `CyberStar`, încheie bisect-ul și anulează acel commit fără să schimbi istoricul.
 
 **Rezultat așteptat**
 
-Git îți spune care e primul commit stricat, iar tu ești din nou pe `main`.
+Git a numit primul commit rău, ești din nou pe `main`, iar un commit nou îl anulează pe cel rău, așa că titlul scrie din nou `CyberStars`.

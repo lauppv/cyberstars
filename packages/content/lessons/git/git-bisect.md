@@ -1,5 +1,5 @@
 ```message
-Camille: The browser tab says "CyberStar" without the s! It was fine at v1.0, and there are seven commits since. Can you find which one broke it?
+Camille: The browser tab says "CyberStar" without the s! It was fine at v1.0, and there are seven commits since. Can you find which one broke it, and undo it? It's already on the server, so the safe way.
 ```
 
 You know something worked at one commit and is broken at a later one, but there are
@@ -54,9 +54,8 @@ git bisect reset
 
 ## Mission: The Missing S
 
-Use bisect to find the commit that turned the title into `CyberStar`, then end the
-bisect.
+Use bisect to find the commit that turned the title into `CyberStar`, end the bisect, and undo that commit without changing the history.
 
 **Expected result**
 
-Git names the first bad commit, and you are back on `main`.
+Git named the first bad commit, you are back on `main`, and a new commit undoes the bad one, so the title says `CyberStars` again.

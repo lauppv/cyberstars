@@ -21,15 +21,8 @@ This part gave you the tools that save the day. Here they are:
 
 ## Mission: The Lost Weekend
 
-1. Put your gold colours aside.
-2. Bring back Diego's branch `weekend`.
-3. Fix `Yuor` to `Your` in `profile.html`, inside Diego's commit `Add the profile page`.
-4. Move the branch on top of `main`.
-5. Bring it into `main`, without a merge commit, and delete `weekend`.
-6. Bring your gold colours back.
+Do everything Diego and Maya asked, in an order that works, without losing anything.
 
 **Expected result**
 
-`main` ends with Diego's two commits on top of Sofia's, the first one with
-`Your profile`, no merge commit and no branch `weekend`; your gold colours are back in
-`style.css`, not committed.
+`main` ends with Diego's two commits on top of Sofia's, the first one with `Your profile`, no merge commit and no branch `weekend`; your gold colours are back in `style.css`, not committed.

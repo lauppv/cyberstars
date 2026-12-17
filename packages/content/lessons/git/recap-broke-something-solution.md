@@ -1,5 +1,7 @@
 ```bash
+git status
 git restore file1
+git log -p -2 -- file3
 git revert --no-edit HEAD
 printf '*.log\n' > .gitignore
 git rm --cached server.log

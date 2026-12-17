@@ -1,5 +1,5 @@
 ```message
-Camille: Hopa. Am făcut din greșeală file2 tot roz. Poți să-l pui înapoi cum era? Lasă linkul tău din file1, ăla e bun.
+Camille: Ups. Am încercat o temă roz în folderul tău și am uitat s-o scot. Toate schimbările roz trebuie să dispară! Link-ul tău păstrează-l, ăla e bun.
 ```
 
 Toată lumea strică lucruri, chiar și cei mai buni programatori. Vestea bună: cu Git,
@@ -52,11 +52,10 @@ din `file1`, așa că numește fișierul.
 
 ---
 
-## Misiune: Fără roz
+## Misiune: Gata cu rozul
 
-Pune `file2` înapoi cum era în ultimul commit. Linkul tău din `file1` trebuie
-să rămână.
+Aruncă toate schimbările roz din folderul tău. Schimbarea ta, link-ul, trebuie să rămână.
 
 **Rezultat așteptat**
 
-`git status` arată doar `file1` ca fișier schimbat.
+`git status` arată ca schimbat doar fișierul tău cu link-ul.

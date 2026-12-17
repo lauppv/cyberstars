@@ -15,6 +15,16 @@
       "cmd": "git -C cyberstars log -1 --format=%s main",
       "expected": "Say who made the site",
       "label": "main still has the hotfix's commit"
+    },
+    {
+      "kind": "dir_exists",
+      "path": "review",
+      "label": "Oliver's ~/review is still there"
+    },
+    {
+      "kind": "file_exists",
+      "path": "review/notes.txt",
+      "label": "His notes in it too"
     }
   ]
 }

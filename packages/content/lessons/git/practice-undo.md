@@ -1,6 +1,6 @@
 ```message
-Oliver: Bad morning. My commit "Change the format of file3" cut the word three out of file3, and it's already shared, so please undo it the safe way.
-Maya: And look at your own folder before you do: you staged a secrets.txt by accident, and file1 has two typos.
+Oliver: Bad morning. One of my commits cut a word out of file3, and it's already shared, so please undo it the safe way.
+Maya: And look at your own folder before you do: something is staged that must never be committed, and you left typos somewhere.
 ```
 
 Three mistakes, and each one needs a different tool. To choose the right one, ask
@@ -23,11 +23,8 @@ of Git.
 
 ## Mission: Three Mistakes
 
-1. Take `secrets.txt` out of the next commit, and keep the file.
-2. Undo your typos in `file1`.
-3. Undo Oliver's shared commit `Change the format of file3`.
+Find and fix all three problems, each the right way for where it is: Oliver's shared commit, the file staged by mistake (it stays on disk), and your typos.
 
 **Expected result**
 
-A new commit that undoes Oliver's, so `file3` has the word three again; `secrets.txt`
-still in your folder but never committed; `file1` as in the last commit.
+`file3` has its word back in a new commit and every old commit is still in the history; the file staged by mistake is still in your folder but never committed; your typos are gone.

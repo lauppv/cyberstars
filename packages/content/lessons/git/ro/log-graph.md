@@ -1,5 +1,5 @@
 ```message
-Maya: Se întâmplă multe în repo săptămâna asta. Înainte de standup, poți să-ți faci o imagine cu toate branch-urile deodată?
+Maya: E multă treabă în repo săptămâna asta. Înainte de standup: care branch-uri au muncă ce nu e încă în main, și câte commit-uri are fiecare?
 ```
 
 De obicei, `git log` arată istoricul branch-ului pe care ești și nimic altceva. Trei
@@ -47,9 +47,8 @@ Adaugă `--decorate` ca să vezi numele branch-urilor lângă commit-urile lor.
 
 ## Misiune: Imaginea de ansamblu
 
-Arată istoricul tuturor branch-urilor deodată, desenat ca un graf, câte un rând pentru
-fiecare commit.
+Fă-ți o imagine a tuturor branch-urilor deodată, ca să-i poți răspunde Mayei: ce branch-uri au muncă pe care `main` n-o are, și câtă.
 
 **Rezultat așteptat**
 
-Vezi cele două commit-uri ale Camillei pe `file4` pe o linie separată, lângă `main`.
+Vezi cele două commit-uri ale Camillei pe `file4`, pe o linie a lor, lângă `main`, și pe cel al lui Oliver.

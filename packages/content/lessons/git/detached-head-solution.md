@@ -1,6 +1,6 @@
 ```bash
-git log --oneline
-git switch --detach 9a58065
-cat file1
+git log --oneline --author=Oliver
+git switch --detach e1d8dbf
+cat file3
 git switch main
 ```

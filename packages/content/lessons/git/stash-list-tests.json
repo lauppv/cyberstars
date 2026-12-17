@@ -14,9 +14,9 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars stash list",
-      "expected": "stash@{0}: On main: new menu",
-      "label": "Only the menu is left on the pile"
+      "cmd": "git -C cyberstars stash list | wc -l; git -C cyberstars diff-tree -r --name-only refs/stash^1 refs/stash",
+      "expected": "1\nstyle.css",
+      "label": "Only the menu is left on the stash pile"
     }
   ],
   "requires": [

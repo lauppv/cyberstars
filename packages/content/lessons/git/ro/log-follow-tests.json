@@ -4,12 +4,18 @@
       "kind": "printed",
       "by": {
         "kind": "command",
-        "name": "git log",
-        "pattern": "\\bgit\\s+log\\b"
+        "pattern": "\\bgit\\s+(show|log)\\b"
       },
-      "expected": "dd12808 Fix a typo in file4\n31ac9c8 Move file4 into folder1\nc76900c Add file4",
-      "match": "exact",
-      "label": "git log a afișat toată istoria lui file4"
+      "expected": "+fuor",
+      "match": "contains",
+      "label": "Git a arătat rândul cu care a început file4"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git log --follow",
+      "pattern": "\\bgit\\s+log\\b.*--follow"
     }
   ]
 }

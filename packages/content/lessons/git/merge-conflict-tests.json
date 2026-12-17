@@ -2,21 +2,39 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars rev-list --parents -n 1 main | wc -w",
-      "expected": "3",
-      "label": "main has a merge commit"
+      "cmd": "git -C cyberstars branch --show-current",
+      "expected": "main",
+      "label": "You are on main"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p main:file1",
-      "expected": "one, as Camille wrote it",
-      "label": "The merged file1 has Camille's line, and nothing else"
+      "cmd": "git -C cyberstars merge-base --is-ancestor capital-one main && git -C cyberstars merge-base --is-ancestor blue-one main && echo both",
+      "expected": "both",
+      "label": "Both branches are merged into main"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p main:file2",
-      "expected": "two",
-      "label": "The other files are still there"
+      "cmd": "git -C cyberstars cat-file -p main:file1 | wc -l",
+      "expected": "1",
+      "label": "file1 is one line"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p main:file1 | grep -cE '^One\\b.*\\bblue\\b'",
+      "expected": "1",
+      "label": "file1 has both changes: a capital One, and blue"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p main:file1 | grep -cE '^(<<<<<<<|=======|>>>>>>>)'",
+      "expected": "0",
+      "label": "No conflict markers are left"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard) | wc -l",
+      "expected": "0",
+      "label": "Everything is committed"
     }
   ]
 }

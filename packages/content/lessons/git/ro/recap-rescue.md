@@ -21,15 +21,8 @@ Partea asta ți-a dat uneltele care salvează ziua. Iată-le:
 
 ## Misiune: Weekendul pierdut
 
-1. Pune-ți deoparte culorile aurii.
-2. Adu înapoi branch-ul lui Diego, `weekend`.
-3. Repară `Yuor` în `Your` în `profile.html`, chiar în commit-ul lui Diego `Add the profile page`.
-4. Mută branch-ul peste `main`.
-5. Adu-l în `main` fără commit de merge și șterge `weekend`.
-6. Adu-ți înapoi culorile aurii.
+Fă tot ce au cerut Diego și Maya, într-o ordine care merge, fără să pierzi nimic.
 
 **Rezultat așteptat**
 
-`main` se termină cu cele două commit-uri ale lui Diego peste ale Sofiei, primul cu
-`Your profile`, fără commit de merge și fără branch-ul `weekend`; culorile tale aurii
-sunt din nou în `style.css`, fără commit.
+`main` se termină cu cele două commit-uri ale lui Diego peste al Sofiei, primul cu `Your profile`, fără commit de merge și fără branch-ul `weekend`; culorile tale aurii sunt înapoi în `style.css`, fără commit.

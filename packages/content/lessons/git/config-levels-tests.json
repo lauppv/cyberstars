@@ -10,7 +10,7 @@
       "kind": "command_output",
       "cmd": "git config --global --get user.email",
       "expected": "you@example.com",
-      "label": "Your global address is unchanged"
+      "label": "Your global address is you@example.com"
     }
   ]
 }

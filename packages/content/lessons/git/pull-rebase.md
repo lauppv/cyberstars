@@ -1,5 +1,5 @@
 ```message
-Maya: Small request: we like a straight history on main, without "Merge branch 'main' of..." commits everywhere. Next time you pull, rebase instead.
+Maya: Wait, don't push that! Your pull made a "Merge branch 'main' of..." commit. We like a straight history on main: your commit on top of Oliver's. Redo it, then push.
 ```
 
 When your `main` and the server's both moved, a plain pull makes a merge commit. That is
@@ -68,10 +68,8 @@ to type it.
 
 ## Mission: A Straight Line
 
-Bring in Oliver's commit without a merge commit, your commit on top of his, and send
-the result to the server.
+Get rid of your merge commit, bring in Oliver's commit with yours on top of it, and send the result to the server.
 
 **Expected result**
 
-The server's `main` ends with Oliver's commit and then yours, and no merge commit was
-made.
+The server's `main` ends with Oliver's commit and then yours, and has no merge commit.

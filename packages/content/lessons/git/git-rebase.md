@@ -1,5 +1,5 @@
 ```message
-Oliver: Your search branch started before Sofia's and Camille's commits. Before I review it, can you move it on top of today's main? No merge commit, please.
+Oliver: Both your branches started before Sofia's and Camille's commits. Before I review them, can you put them on top of today's main? No merge commits, please.
 ```
 
 You know that `git pull --rebase` moves your commits on top of the server's.
@@ -68,9 +68,8 @@ people work on too is merged, never rebased.
 
 ## Mission: On Top of Main
 
-Move your `search` branch on top of the newest `main`, without a merge commit.
+Move both your branches on top of the newest `main`, without merge commits. `main` stays as it is.
 
 **Expected result**
 
-`git log --oneline --graph --all` shows your two search commits right on top of
-`Style the footer`, in one straight line.
+Each of your branches starts at `Style the footer`, in a straight line, with its own commits on top.

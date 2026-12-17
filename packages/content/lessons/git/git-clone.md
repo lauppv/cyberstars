@@ -1,5 +1,5 @@
 ```message
-Lukas: Welcome to the real setup! Until now you had your own copy of the project. From today we all share it through our server. First, get your copy from the server: it's at ~/server/cyberstars.git.
+Lukas: Welcome to the real setup! Until now you had your own copy of the project. From today we all share it through our server, in ~/server. Careful, last year's site is still there too: nobody uses it any more.
 ```
 
 So far, the repository lived only on your computer. A real team keeps one shared copy
@@ -54,9 +54,8 @@ You can give the folder another name as a second argument:
 
 ## Mission: Your Own Copy
 
-Clone the team's repository from `~/server/cyberstars.git` into a folder called
-`cyberstars` in your home folder.
+Get your own copy of the repository the team uses today, in your home folder.
 
 **Expected result**
 
-`cyberstars` holds the team's files, and `git log` there shows their six commits.
+A folder `cyberstars` holds the team's files, and `git log` there shows their six commits.

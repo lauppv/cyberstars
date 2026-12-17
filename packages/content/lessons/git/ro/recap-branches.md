@@ -25,15 +25,8 @@ apoi ștergi branch-ul.
 
 ## Misiune: Două branch-uri intră
 
-1. Fă commit la `file4` cu mesajul `Add file4`, pe un branch nou `add-file4`.
-2. Adu-l în `main`.
-3. Adu `edit-file1`, branch-ul lui Diego, în `main` ca un singur commit,
-   `Add file5 and change file1`, cu `file1` în care scrie `one, by Maya and Diego`.
-4. Șterge `add-file4` și `edit-file1`.
-5. Pune pe `main` un tag adnotat `v1.1`, cu orice mesaj.
+Fă tot ce au cerut Camille, Diego și Lukas, într-o ordine care merge.
 
 **Rezultat așteptat**
 
-`main` are commit-ul `Add file4`, apoi `Add file5 and change file1` ca un singur commit,
-cu tag-ul `v1.1`; în `file1` scrie `one, by Maya and Diego`, iar singurul branch rămas e
-`main`.
+`main` are commit-ul `Add file4`, apoi `Add file5 and change file1` ca un singur commit, cu tag-ul `v1.1`; `file1` scrie `one, by Maya and Diego`, și a rămas doar `main`.

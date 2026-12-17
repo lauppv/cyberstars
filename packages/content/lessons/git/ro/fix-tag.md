@@ -1,6 +1,6 @@
 ```message
-Lukas: Tag-ul tău v2.1 e pe cel mai nou commit de pe main, Add dark mode. Trebuia să fie pe branch-ul de release, pe Set the version to 2.1.0. Noroc că încă nu i-ai dat push.
-Lukas: Pune-l unde trebuie, cu mesajul Release 2.1, și trimite-l pe server.
+Lukas: Tag-ul tău v2.1 e pe commit-ul greșit. Un tag de lansare stă pe branch-ul de lansare, pe commit-ul cu versiunea. Noroc că nu i-ai dat încă push.
+Lukas: Pune-l unde trebuie, adnotat, cu mesajul Release 2.1, și trimite-l pe server.
 ```
 
 Un tag nu se mută niciodată singur, iar `git tag` refuză un nume deja luat. Așa că, ca
@@ -41,10 +41,8 @@ trimis din greșeală se șterge de pe server ca un branch: `git push origin --d
 
 ## Misiune: Commit-ul potrivit
 
-Pune tag-ul `v2.1` pe cel mai nou commit de pe `release-2.1`, ca tag adnotat cu mesajul
-`Release 2.1`, și trimite-l pe server.
+Mută tag-ul `v2.1` unde îi e locul, ca tag adnotat cu mesajul `Release 2.1`, și trimite-l pe server.
 
 **Rezultat așteptat**
 
-Serverul are tag-ul adnotat `v2.1` pe `Set the version to 2.1.0`, cu mesajul
-`Release 2.1`.
+Serverul are tag-ul adnotat `v2.1` pe commit-ul cu versiunea de pe branch-ul de lansare, cu mesajul `Release 2.1`.

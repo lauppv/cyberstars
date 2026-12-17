@@ -1,5 +1,5 @@
 ```message
-Diego: Vreau să schimb dark în night peste tot. În ce fișiere apare dark?
+Diego: Vreau să schimb dark în night peste tot în proiect. Poți s-o faci tu? Un singur commit pentru tot.
 ```
 
 **git grep** caută un text în fișierele pe care le urmărește Git. E ca `grep -r` din
@@ -42,10 +42,10 @@ singur nu găsește nimic. Cu cinci commit-uri în urmă încă scria asta.
 
 ---
 
-## Misiune: Unde e dark?
+## Misiune: Din dark în night
 
-Afișează numele fișierelor urmărite de Git care conțin `dark`, și doar numele lor.
+Schimbă fiecare `dark` din fișierele urmărite de Git în `night` și fă commit cu tot, într-un singur commit.
 
 **Rezultat așteptat**
 
-Fișierele în care apare `dark`, fiecare pe un rând.
+Niciun fișier urmărit nu mai scrie `dark`, fiecare are `night` în locul lui, iar `git status` spune că working tree-ul e curat.

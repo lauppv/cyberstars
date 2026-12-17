@@ -2,21 +2,27 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log -2 --format=%s main",
-      "expected": "Add file4 and file5\nAdd file6",
-      "label": "Add file4 and file5 stă pe commit-ul Sofiei"
+      "cmd": "git -C cyberstars log -1 --format=%s main~1",
+      "expected": "Add file6",
+      "label": "Un singur commit nou stă peste al Sofiei"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r main",
       "expected": "file4\nfile5",
-      "label": "Conține file4 și file5"
+      "label": "Are file4 și file5"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars cat-file -p main:file5 | grep -c debug",
       "expected": "0",
-      "label": "file5 e versiunea finală de pe branch"
+      "label": "Rândul de debug n-a venit cu el"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%s main | grep -cxE 'file4|more|remove debug oops'",
+      "expected": "0",
+      "label": "Mesajul lui e unul nou"
     },
     {
       "kind": "command_output",

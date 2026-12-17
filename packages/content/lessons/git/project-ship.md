@@ -28,11 +28,8 @@ pull, branch, commit, catch up, ship, clean up. Welcome to the team.
 
 ## Mission: Ship It
 
-1. Bring `streak` into `main`, without a merge commit, and push `main`.
-2. Put an annotated tag `v2.1` on it, with any message, and push the tag.
-3. Delete `streak`, on your computer and on the server, if it is there.
+Do what Maya and Lukas asked: the streak into `main` without a merge commit, on the server, tagged `v2.1` (annotated, any message), and no `streak` branch left anywhere.
 
 **Expected result**
 
-The server's `main` ends with your two streak commits, the server has the tag `v2.1`
-on them, and no branch `streak` is left anywhere.
+The server's `main` ends with your two streak commits, the server has the tag `v2.1` on them, and no branch `streak` is left anywhere.

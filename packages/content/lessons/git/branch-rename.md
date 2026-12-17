@@ -1,5 +1,5 @@
 ```message
-Oliver: Your branch is called add-flie4. With a typo, it'll haunt us forever in the history of the server. Rename it before you push it anywhere.
+Oliver: Two of your branches have a typo in their name, and it'll haunt us forever on the server. Rename them before you push them anywhere.
 ```
 
 A branch's name is only a label on a commit, so renaming it changes nothing in the
@@ -37,10 +37,10 @@ is, like `add-file4` or `fix-footer-link`.
 
 ---
 
-## Mission: Fix the Name
+## Mission: Fix the Names
 
-Rename your branch `add-flie4` to `add-file4`.
+Find your two branches with a typo in the name and rename them to what they should be.
 
 **Expected result**
 
-You are on `add-file4`, with your commit on it, and `add-flie4` no longer exists.
+`git branch` lists `add-file4`, `fix-file3` and `main`, each branch with its commit, and no name with a typo is left.

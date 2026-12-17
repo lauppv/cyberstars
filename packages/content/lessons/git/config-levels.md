@@ -1,5 +1,5 @@
 ```message
-Maya: For CyberStars commits, please use your team address, you@cyberstars.example. But only in this repository: your other projects should keep your own address.
+Maya: Your commits on your own projects now show your CyberStars address, you@cyberstars.example! That address is for this repository only. Everywhere else, you are you@example.com. Can you sort it out?
 ```
 
 Remember `--global` from the `git config` lesson? It is one of three levels. Git reads
@@ -52,10 +52,8 @@ and the second still `you@example.com`.
 
 ## Mission: A Team Address Here Only
 
-Make your commits in this repository use the email `you@cyberstars.example`, and keep
-`you@example.com` for every other repository.
+Find where your email is set now, and fix it: `you@cyberstars.example` in this repository only, `you@example.com` for every other one.
 
 **Expected result**
 
-In this repository, your email is `you@cyberstars.example`; your global email is still
-`you@example.com`.
+In this repository your email is `you@cyberstars.example`; everywhere else it is `you@example.com`.

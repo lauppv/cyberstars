@@ -4,26 +4,25 @@
       "kind": "command_output",
       "cmd": "git -C cyberstars cat-file -p HEAD:file3",
       "expected": "three, longer",
-      "label": "Clasamentul din cel mai nou commit al tău e cum era înainte de schimbarea lui Diego"
+      "label": "file3 e înapoi cum era înainte de amestecătură"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree -r --name-only HEAD~1 HEAD",
+      "expected": "file3",
+      "label": "Commit-ul tău schimbă doar file3"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars log -1 --format=%an",
       "expected": "You",
-      "label": "Ai făcut un commit nou"
+      "label": "Reparația e commit-ul tău"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p HEAD:file2 | grep -c footer",
-      "expected": "1",
-      "label": "Stilul Camillei pentru footer e tot acolo"
-    }
-  ],
-  "requires": [
-    {
-      "kind": "command",
-      "name": "git restore",
-      "pattern": "\\bgit\\s+(restore|checkout)\\b"
+      "cmd": "(git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard) | wc -l",
+      "expected": "0",
+      "label": "Totul e salvat într-un commit"
     }
   ]
 }

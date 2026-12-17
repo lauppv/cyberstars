@@ -19,9 +19,9 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p title:index.html | grep -c '<h1>CyberStars Academy</h1>'",
+      "cmd": "git -C cyberstars cat-file -p title:index.html | grep -c '<h1>CYBERSTARS ACADEMY</h1>'",
       "expected": "1",
-      "label": "Your title is in it"
+      "label": "The title is CYBERSTARS ACADEMY"
     },
     {
       "kind": "command_output",

@@ -1,15 +1,35 @@
 {
   "checks": [
     {
-      "kind": "printed",
-      "by": {
-        "kind": "command",
-        "name": "git log -S",
-        "pattern": "\\bgit\\s+log\\b.*\\s(-S|-G)"
-      },
-      "expected": "Author: Lukas Weber <lukas@example.com>\nDate:   Tue Mar 17 11:15:00 2026 +0000",
-      "match": "contains",
-      "label": "git log found the commit that added it, with its author and date"
+      "kind": "command_output",
+      "cmd": "git -C cyberstars cat-file -p HEAD:file1",
+      "expected": "one, for free, dark",
+      "label": "file1 says \"for free\" again, in its place"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff-tree -r --name-only HEAD~1 HEAD",
+      "expected": "file1",
+      "label": "Your commit changes only file1"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%an",
+      "expected": "You",
+      "label": "The fix is your commit"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard) | wc -l",
+      "expected": "0",
+      "label": "Everything is committed"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git log -S",
+      "pattern": "\\bgit\\s+log\\b.*\\s-[SG]"
     }
   ]
 }

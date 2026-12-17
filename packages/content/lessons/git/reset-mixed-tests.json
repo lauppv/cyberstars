@@ -4,7 +4,7 @@
       "kind": "command_output",
       "cmd": "git -C cyberstars rev-parse --short HEAD~1",
       "expected": "bc206ea",
-      "label": "One new commit sits on the team's last"
+      "label": "One commit sits right on the team's last one"
     },
     {
       "kind": "command_output",
@@ -14,21 +14,15 @@
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p HEAD:file4 | grep -c finished",
-      "expected": "1",
-      "label": "It has the finished file4"
+      "cmd": "git -C cyberstars cat-file -p HEAD:file4",
+      "expected": "four, finished",
+      "label": "file4 is the finished one"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars diff-index --name-only HEAD",
+      "cmd": "(git -C cyberstars diff-index --cached --name-only HEAD; git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard)",
       "expected": "file1",
-      "label": "file1 still has your change, not committed"
-    },
-    {
-      "kind": "command_output",
-      "cmd": "git -C cyberstars diff-index --cached --name-only HEAD | wc -l",
-      "expected": "0",
-      "label": "Nothing is staged"
+      "label": "file1 keeps your change, not staged"
     }
   ],
   "requires": [

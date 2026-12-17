@@ -1,5 +1,6 @@
 ```message
-Diego: My experiments branch is a mess of colour tests, but one commit in there is real: margaret on the leaderboard. Can you take just that one into main?
+Oliver: margaret is missing from the leaderboard on main.
+Diego: I fixed that on experiments, somewhere between my theme tests... My commit messages weren't great.
 ```
 
 Sometimes you want one commit from a branch, not the whole branch. Like picking one
@@ -57,12 +58,10 @@ cherry-pick can have a conflict too. You solve it as always, and finish with
 
 ---
 
-## Mission: Just That One
+## Mission: Find the Fix
 
-Bring Diego's commit `Add margaret to the leaderboard` into `main`, and nothing else
-from `experiments`.
+Bring only the commit that adds margaret into `main`.
 
 **Expected result**
 
-`main` has that one new commit on top, and `style.css` on main has none of the theme
-tests.
+`main` has one new commit, margaret is on the leaderboard, and `style.css` is unchanged.

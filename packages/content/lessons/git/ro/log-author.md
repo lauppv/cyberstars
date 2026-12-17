@@ -1,5 +1,5 @@
 ```message
-Maya: Mâine e review-ul lui Oliver și aș vrea să văd tot ce a pus în commit-uri. Îmi poți arăta doar commit-urile lui?
+Maya: Lukas a schimbat o adresă de email înainte de concediu și acum mesajele noastre se întorc. Ar trebui să fie team@cyberstars.dev. În ce fișier? Doar el știa.
 ```
 
 Istoricul echipei a crescut: optsprezece commit-uri făcute de șase oameni. Să-l citești
@@ -39,11 +39,12 @@ a9aeef2 Add note2
 
 ---
 
-## Misiune: Munca lui Oliver
+## Misiune: Adresa lăsată de Lukas
 
-Afișează fiecare commit făcut de Oliver, fiecare pe un rând, și niciunul al altcuiva.
+Găsește adresa scrisă de Lukas și schimb-o în `team@cyberstars.dev`. Fă commit cu
+reparația, cu un mesaj ales de tine.
 
 **Rezultat așteptat**
 
-Commit-urile lui Oliver, cel mai nou primul, fiecare pe un rând, cu id-ul scurt și
-subiectul.
+Adresa lui Lukas e acum `team@cyberstars.dev`. Celelalte adrese din repository rămân
+cum sunt.

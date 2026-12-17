@@ -2,35 +2,27 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log -1 --format=%s",
-      "expected": "Revert \"Change file2 to invisible ink\"",
-      "label": "The newest commit undoes the invisible ink"
+      "cmd": "git -C cyberstars cat-file -p HEAD:file2",
+      "expected": "two, longer",
+      "label": "file2 reads as it did before the invisible ink"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log -2 --format=%s | tail -n 1",
-      "expected": "Add file4",
-      "label": "Sofia's commit is still there, right before it"
+      "cmd": "git -C cyberstars merge-base --is-ancestor e241932 HEAD && echo kept",
+      "expected": "kept",
+      "label": "Every old commit is still in the history"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars rev-list --count HEAD",
-      "expected": "9",
-      "label": "No commit was removed"
-    }
-  ],
-  "requires": [
+      "cmd": "git -C cyberstars diff-tree -r --name-only e241932 HEAD",
+      "expected": "file2",
+      "label": "Only file2 changed"
+    },
     {
-      "kind": "command",
-      "name": "git revert",
-      "pattern": "\\bgit\\s+revert\\b"
-    }
-  ],
-  "forbids": [
-    {
-      "kind": "command",
-      "name": "git reset",
-      "pattern": "\\bgit\\s+reset\\b"
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard) | wc -l",
+      "expected": "0",
+      "label": "Everything is committed"
     }
   ]
 }

@@ -1,5 +1,5 @@
 ```message
-Lukas: Branch-ul release-2.0 are nevoie de fix-ul lui Oliver de pe main pentru footer, cel care adaugă anul. Dar eu am pus versiunea în același footer pe branch-ul de release, așa că o să se bată cap în cap. Păstrează-le pe amândouă: în footer.html să scrie "Made by the CyberStars team, 2026 · v2.0".
+Lukas: Branch-ul release-2.0 are nevoie de reparația lui Oliver la footer, de pe main, cea care adaugă anul. Dar eu am pus versiunea în același footer pe branch-ul de lansare, deci o să se ciocnească. Păstrează-le pe amândouă, anul și versiunea.
 ```
 
 Un cherry-pick pune schimbarea unui commit deasupra altui branch. Când branch-ul acela a
@@ -43,12 +43,10 @@ arată:
 
 ---
 
-## Misiune: Fix-ul pe release
+## Misiune: Reparația pe lansare
 
-Pe `release-2.0`, fă cherry-pick la commit-ul lui Oliver `Add the year to the footer`
-de pe `main` și fă `footer.html` să spună `Made by the CyberStars team, 2026 · v2.0`.
+Pe `release-2.0`, adu reparația lui Oliver la footer de pe `main`, și nimic altceva. Footer-ul trebuie să păstreze și anul, și versiunea.
 
 **Rezultat așteptat**
 
-`release-2.0` se termină cu commit-ul lui Oliver, iar în `footer.html` scrie
-`Made by the CyberStars team, 2026 · v2.0`, fără marcaje.
+`release-2.0` se termină cu commit-ul lui Oliver, iar `footer.html` din el e un singur rând cu anul și versiunea, fără marcaje.

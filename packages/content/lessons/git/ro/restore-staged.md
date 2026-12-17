@@ -1,5 +1,5 @@
 ```message
-Maya: Văd file5 în zona ta de staging. Sunt notițele tale, nu? Nu au ce căuta în proiect. Scoate-le din commit, dar nu le șterge.
+Maya: Ai pus trei fișiere în staging. Unul e cu notițele tale personale, nu? N-au ce căuta în proiect. Fă commit cu restul și păstrează notițele pe calculatorul tău.
 ```
 
 `git add .` e rapid, și uneori pune în cutie un fișier pe care nu-l voiai acolo. Nicio
@@ -79,10 +79,8 @@ Unii folosesc `git reset <file>` pentru a doua. Face același lucru.
 
 ## Misiune: Notițele tale rămân ale tale
 
-Scoate `file5` din zona de staging. Trebuie să rămână în folder, iar schimbarea
-din `file1` trebuie să rămână în staging.
+Fă commit cu ce ai pus în staging, cu un mesaj ales de tine, dar fără notițele tale personale. Notițele trebuie să rămână în folder.
 
 **Rezultat așteptat**
 
-Doar `file1` e la "Changes to be committed", iar `file5` a revenit la
-"Untracked files".
+Commit-ul tău nou are cele două fișiere ale proiectului; notițele sunt tot în folder, neurmărite (untracked).

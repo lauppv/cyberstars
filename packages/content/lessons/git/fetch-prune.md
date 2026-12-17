@@ -1,5 +1,5 @@
 ```message
-Lukas: I deleted dark-mode and old-test on the server, they were done. But I bet your git branch -r still lists them.
+Lukas: Diego's dark mode is merged into main, so I deleted dark-mode on the server, and old-test too, it was done. But I bet your computer still lists them, and you even have your own dark-mode from when you tried it.
 ```
 
 `git fetch` brings new commits and new branches, but it never removes anything. So a
@@ -50,8 +50,8 @@ git config --global fetch.prune true
 
 ## Mission: A True Picture
 
-Make your remote-tracking branches match the server's branches.
+Make your list of the server's branches true again, and delete your own branch of the work that is finished on the server. Your `main` gets the merge too.
 
 **Expected result**
 
-`git branch -r` lists only `origin/main` and `origin/profile-page` (and `origin/HEAD`).
+`git branch -r` lists only `origin/main` and `origin/profile-page` (and `origin/HEAD`), and `git branch` lists only `main`, which has Diego's merge.

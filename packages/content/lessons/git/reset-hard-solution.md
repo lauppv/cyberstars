@@ -1,5 +1,5 @@
 ```bash
-git log --oneline -3
-git reset --hard HEAD~2
+git log --oneline -5
+git reset --hard HEAD~3
 git status
 ```

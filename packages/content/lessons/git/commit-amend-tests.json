@@ -2,9 +2,21 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log -2 --format=%s",
-      "expected": "Add the contact page\nAdd a footer",
-      "label": "Add the contact page sits right on the team's last commit"
+      "cmd": "git -C cyberstars log -1 --format=%s HEAD~1",
+      "expected": "Add a footer",
+      "label": "It is still one commit, on top of Add a footer"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%s | grep -ciE 'pgae'",
+      "expected": "0",
+      "label": "The typo is gone from the message"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%s | grep -ci 'contact page'",
+      "expected": "1",
+      "label": "The message still talks about the contact page"
     },
     {
       "kind": "command_output",

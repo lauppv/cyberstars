@@ -1,5 +1,5 @@
 ```message
-Diego: Am pus linkuri în file2, pe branch-ul meu edit-file2. Poți să te uiți înainte să-i fac merge?
+Diego: Am pus link-uri într-unul dintre fișiere, pe un branch de-al meu. Poți să te uiți înainte să-l bag în main? Am uitat cum am numit branch-ul... Camille are unul care seamănă, ai grijă.
 ```
 
 Ca să lucrezi pe un branch, sau doar ca să te uiți la el, **treci** pe el (switch).
@@ -100,10 +100,10 @@ greșești.
 
 ---
 
-## Misiune: Linkurile lui Diego
+## Misiune: Link-urile lui Diego
 
-Treci pe branch-ul lui Diego, `edit-file2`, și uită-te la linkurile lui din `file2`.
+Găsește branch-ul lui Diego, mută-te pe el și afișează fișierul cu link-urile lui. Apoi întoarce-te pe `main`.
 
 **Rezultat așteptat**
 
-HEAD e pe `edit-file2`, iar în `file2` pe care l-ai afișat scrie `two, with links`.
+Ai afișat link-urile lui Diego de pe branch-ul lui, iar HEAD e din nou pe `main`.

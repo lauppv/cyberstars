@@ -1,5 +1,5 @@
 ```message
-Lukas: git branch arată șase branch-uri în repo-ul tău. Unora li s-a făcut merge demult. Le poți curăța pe cele unite, și doar pe ele? Nu vreau să pierd nimic.
+Lukas: git branch arată șase branch-uri în repo-ul tău. Unele au intrat în main de mult. Poți să le ștergi pe ele, și doar pe ele? Nu vreau să pierd nimic. Apropo, ești tot pe edit-file2, de azi-dimineață.
 ```
 
 După o vreme, un repository adună branch-uri. Unele sunt unite și doar aglomerează
@@ -36,11 +36,10 @@ era un branch.
 
 ---
 
-## Misiune: Faci curat
+## Misiune: Fă ordine
 
-Pe `main`, șterge toate branch-urile deja unite în `main` și păstrează-le pe toate
-celelalte.
+Șterge fiecare branch care a intrat deja în `main`, păstrează-le pe toate celelalte și termină pe `main`.
 
 **Rezultat așteptat**
 
-`git branch` arată doar `main` și branch-urile a căror muncă nu e încă unită.
+`git branch` arată doar `main` și branch-urile a căror muncă nu e încă în `main`, iar tu ești pe `main`.

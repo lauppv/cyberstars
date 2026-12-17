@@ -1,5 +1,5 @@
 ```message
-Maya: Diego deleted file4 last week, but we still need it! Can you bring it back, exactly as Oliver wrote it, and commit it?
+Maya: We used to have a file4, Oliver wrote it. Someone deleted it last week, and we still need it! Can you bring it back, exactly as it was, and commit it?
 ```
 
 A file deleted in a commit is gone from your folder and from the commits after it. But

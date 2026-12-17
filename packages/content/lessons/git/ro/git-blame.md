@@ -1,5 +1,5 @@
 ```message
-Lukas: Cineva a pus un punct la sfârșitul footer-ului, și Maya zice că nu-și are locul acolo. Cine a scris rândul ăla? Aș vrea să-l întreb de ce.
+Lukas: Cineva a pus un punct la sfârșitul footer-ului, iar Maya zice că n-are ce căuta acolo. Cine a scris rândul ăla? Aș vrea să-l întreb de ce. Apoi te rog scoate-l.
 ```
 
 **git blame** arată, pentru fiecare rând al unui fișier, ultimul commit care l-a
@@ -35,9 +35,8 @@ arată rândurile 7 și 8.
 
 ## Misiune: Cine a scris footer-ul?
 
-Arată cine a schimbat ultimul fiecare rând din `index.html`.
+Află cine a schimbat ultimul rândul cu footer-ul din `index.html`, apoi scoate punctul din el într-un commit al tău. Restul paginii rămâne cum e.
 
 **Rezultat așteptat**
 
-Fiecare rând din `index.html`, cu commit-ul și autorul lui. Rândul cu footer-ul îți
-dă numele persoanei pe care o caută Lukas.
+Git ți-a arătat cine a scris rândul cu footer-ul, iar cel mai nou commit al tău scoate punctul și nu schimbă nimic altceva.

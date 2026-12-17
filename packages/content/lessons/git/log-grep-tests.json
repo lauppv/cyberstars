@@ -4,12 +4,18 @@
       "kind": "printed",
       "by": {
         "kind": "command",
-        "name": "git log",
-        "pattern": "\\bgit\\s+log\\b"
+        "pattern": "\\bgit\\s+(show|log)\\b"
       },
-      "expected": "dac0de2 Fix the colour in file2\ndd12808 Fix a typo in file4\n94183a9 Fix the order in file3",
-      "match": "exact",
-      "label": "git log listed the fixes, and only them"
+      "expected": "-fuor\n+four",
+      "match": "contains",
+      "label": "Git showed the typo fix's change"
+    }
+  ],
+  "requires": [
+    {
+      "kind": "command",
+      "name": "git log --grep",
+      "pattern": "\\bgit\\s+log\\b.*--grep"
     }
   ]
 }

@@ -1,5 +1,5 @@
 ```message
-Camille: Your last commit says "pgae" and it doesn't have contact.css, so the page has no style. It's not pushed yet, right? Then just fix that commit.
+Camille: Your last commit has a typo in its message, and it's missing a file, so the contact page has no style. It's not pushed yet, right? Then just fix that commit.
 ```
 
 You made a commit, and right after you saw the mistake: a typo in the message, or a
@@ -62,10 +62,8 @@ is calculated from what the commit holds. So amend only commits you haven't push
 
 ## Mission: Fix the Last Commit
 
-Fix your last commit: its message must be `Add the contact page`, and it must hold
-`contact.css` too. It must stay one commit.
+Fix your last commit: a message without the typo, and every file the contact page needs. It must stay one commit.
 
 **Expected result**
 
-`git log` shows `Add the contact page` right on top of `Add a footer`, with
-`contact.html` and `contact.css`.
+`git log` shows one contact page commit right on top of `Add a footer`, with a correct message and both of the page's files.

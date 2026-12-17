@@ -1,5 +1,5 @@
 ```message
-Maya: Mersi pentru hotfix! Acum poți închide al doilea folder, și-a făcut treaba.
+Maya: Mersi pentru hotfix! Poți să închizi folderul acum, și-a făcut treaba. Folderul de review al lui Oliver rămâne, totuși: el n-a terminat.
 ```
 
 Când munca dintr-un worktree e în commit-uri, scoate worktree-ul:
@@ -31,11 +31,10 @@ notițele folderelor care nu mai există.
 
 ---
 
-## Misiune: Închizi folderul de hotfix
+## Misiune: Închide folderul de hotfix
 
-Șterge worktree-ul din `~/hotfix`. Commit-ul lui trebuie să rămână pe `main`.
+Închide worktree-ul făcut pentru hotfix. Commit-ul lui trebuie să rămână pe `main`, iar celălalt worktree rămâne cum e.
 
 **Rezultat așteptat**
 
-`~/hotfix` nu mai există, Git nu-l mai arată în listă, iar `main` are încă commit-ul
-făcut acolo.
+`~/hotfix` a dispărut și Git nu-l mai arată, `main` are încă commit-ul făcut acolo, iar `~/review` e tot acolo.

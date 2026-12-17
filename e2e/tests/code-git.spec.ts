@@ -40,20 +40,17 @@ test('a merge conflict is solved from the terminal', async ({ authedPage: page }
   await page.goto('/lesson/git/merge-conflict');
   await expect(page.locator('form input').last()).toBeVisible({ timeout: 30_000 });
 
-  await run(page, 'git merge edit-file1');
+  await run(page, 'git merge -q capital-one && git merge blue-one');
   await expect(page.getByText(/CONFLICT \(content\): Merge conflict in file1/)).toBeVisible({
     timeout: 15_000,
   });
 
-  await run(
-    page,
-    'echo "one, as Camille wrote it" > file1 && git add file1 && git commit -q --no-edit',
-  );
+  await run(page, 'echo "One, in blue" > file1 && git add file1 && git commit -q --no-edit');
   // The commit holds the file as written, with no marker left (the sum keeps
   // the typed command from matching the line it prints)
   await run(
     page,
-    '! git show HEAD:file1 | grep -q "<<<<<<<" && git grep -q Camille HEAD -- file1 && echo solved-in-$((1 + 1))',
+    '! git show HEAD:file1 | grep -q "<<<<<<<" && git grep -q "One, in blue" HEAD -- file1 && echo solved-in-$((1 + 1))',
   );
   await expect(page.getByText('solved-in-2', { exact: true })).toBeVisible({ timeout: 15_000 });
 });

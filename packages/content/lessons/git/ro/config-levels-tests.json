@@ -10,7 +10,7 @@
       "kind": "command_output",
       "cmd": "git config --global --get user.email",
       "expected": "you@example.com",
-      "label": "Adresa ta globală a rămas la fel"
+      "label": "Adresa ta globală e you@example.com"
     }
   ]
 }

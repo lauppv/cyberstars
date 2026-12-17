@@ -1,5 +1,5 @@
 ```message
-Camille: Is the quiz page ready? Push your branch so I can try it, I don't want it on main yet.
+Camille: Is the quiz page ready? Put it on the server so I can try it, but I don't want it on main yet. And set it up so that next time, a plain git push from it is enough.
 ```
 
 `git push` alone sends the branch you are on to the branch it follows on the server.
@@ -42,10 +42,8 @@ next plain `git push` asks you where to send it.
 
 ## Mission: The Quiz Page for Camille
 
-Put your branch `quiz-page` on the team's server, and make it follow the server's
-`quiz-page`.
+Put the branch with your quiz page on the team's server, and make it follow the server's copy of it. `main` on the server stays as it is.
 
 **Expected result**
 
-The server has a `quiz-page` with your commit, and `git status` says your branch is
-up to date with `origin/quiz-page`.
+The server has your quiz branch with your commit, your branch follows `origin/quiz-page`, and the server's `main` didn't change.

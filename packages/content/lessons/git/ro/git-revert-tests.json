@@ -2,35 +2,27 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log -1 --format=%s",
-      "expected": "Revert \"Change file2 to invisible ink\"",
-      "label": "Cel mai nou commit anulează cerneala invizibilă"
+      "cmd": "git -C cyberstars cat-file -p HEAD:file2",
+      "expected": "two, longer",
+      "label": "file2 arată cum era înainte de cerneala invizibilă"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars log -2 --format=%s | tail -n 1",
-      "expected": "Add file4",
-      "label": "Commit-ul Sofiei e tot acolo, chiar înaintea lui"
+      "cmd": "git -C cyberstars merge-base --is-ancestor e241932 HEAD && echo kept",
+      "expected": "kept",
+      "label": "Toate commit-urile vechi sunt încă în istoric"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars rev-list --count HEAD",
-      "expected": "9",
-      "label": "Nu s-a scos niciun commit"
-    }
-  ],
-  "requires": [
+      "cmd": "git -C cyberstars diff-tree -r --name-only e241932 HEAD",
+      "expected": "file2",
+      "label": "S-a schimbat doar file2"
+    },
     {
-      "kind": "command",
-      "name": "git revert",
-      "pattern": "\\bgit\\s+revert\\b"
-    }
-  ],
-  "forbids": [
-    {
-      "kind": "command",
-      "name": "git reset",
-      "pattern": "\\bgit\\s+reset\\b"
+      "kind": "command_output",
+      "cmd": "(git -C cyberstars diff-index --name-only HEAD; git -C cyberstars ls-files --others --exclude-standard) | wc -l",
+      "expected": "0",
+      "label": "Totul e salvat într-un commit"
     }
   ]
 }

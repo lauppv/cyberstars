@@ -5,6 +5,12 @@
       "cmd": "git -C cyberstars for-each-ref --format='%(refname:short)' refs/heads",
       "expected": "experiment\nmain",
       "label": "Only experiment and main are left"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%s experiment",
+      "expected": "Try file5",
+      "label": "experiment still has its work"
     }
   ],
   "requires": [
@@ -12,6 +18,13 @@
       "kind": "command",
       "name": "git branch -d",
       "pattern": "\\bgit\\s+branch\\s+(-d|--delete)\\b"
+    }
+  ],
+  "forbids": [
+    {
+      "kind": "command",
+      "name": "git branch -D",
+      "pattern": "\\bgit\\s+branch\\b.*\\s(-D|--delete\\s+--force|-df|-fd)\\b"
     }
   ]
 }

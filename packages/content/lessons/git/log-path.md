@@ -1,5 +1,5 @@
 ```message
-Camille: file2 has changed a lot since March. Which commits touched file2? Only those.
+Camille: file2 is dark now, and I never asked for that! Can you put it back as it was right before it went dark? Leave file1 alone, the dark is fine there.
 ```
 
 To see the history of just one file or folder, give its path to `git log`, after `--`:
@@ -30,10 +30,10 @@ in: `git log --author=Camille -- note1` shows Camille's commits to `note1`.
 
 ---
 
-## Mission: The History of file2
+## Mission: file2 Before the Dark
 
-List the commits that changed `file2`, one line each.
+Find the commit that made `file2` dark, and put `file2` back as it was just before it. Commit the change. `file1` stays as it is.
 
 **Expected result**
 
-Every commit that changed `file2`, newest first, one line each.
+Your new commit changes only `file2`, back to what it said before the dark.

@@ -1,5 +1,5 @@
 ```message
-Maya: Before I wrote "for free" in file1, what did it say exactly? I'd like the whole old file, not a diff.
+Camille: What did file2 say just before it turned red? The whole file, please, not a diff. I want to compare it with my notes.
 ```
 
 Sometimes you don't want to see what changed, but a whole file as it was back then.
@@ -42,10 +42,10 @@ water the plants
 
 ---
 
-## Mission: file1 Before "For Free"
+## Mission: file2 Before the Red
 
-Print the whole `file1` as it was just before Maya's commit `Say that file1 is free`.
+Print the whole `file2` as it was just before the commit that made it red.
 
 **Expected result**
 
-The old `file1`, which says `one, longer`.
+The old `file2`, from before the red, printed whole.

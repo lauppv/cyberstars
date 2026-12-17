@@ -1,5 +1,5 @@
 ```message
-Maya: Thanks for the hotfix! You can close that second folder now, it's done its job.
+Maya: Thanks for the hotfix! You can close that folder now, it's done its job. Oliver's review folder stays, though: he isn't done.
 ```
 
 When the work in a worktree is committed, remove the worktree:
@@ -34,8 +34,8 @@ folders that are gone.
 
 ## Mission: Close the Hotfix Folder
 
-Remove the worktree at `~/hotfix`. Its commit must stay on `main`.
+Close the worktree you made for the hotfix. Its commit must stay on `main`, and the other worktree stays as it is.
 
 **Expected result**
 
-`~/hotfix` is gone, Git no longer lists it, and `main` still has the commit made there.
+`~/hotfix` is gone and Git no longer lists it, `main` still has the commit made there, and `~/review` is still there.

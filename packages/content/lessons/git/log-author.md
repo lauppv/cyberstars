@@ -1,5 +1,5 @@
 ```message
-Maya: Oliver's review is tomorrow and I'd like to see everything he committed. Can you list only his commits for me?
+Maya: Lukas changed an email address before his holiday, and now our messages bounce. It should be team@cyberstars.dev. Which file? Only he knew.
 ```
 
 The team's history has grown: eighteen commits by six people. Reading all of it to find
@@ -39,10 +39,12 @@ a9aeef2 Add note2
 
 ---
 
-## Mission: Oliver's Work
+## Mission: The Address Lukas Left
 
-List every commit Oliver made, one line each, and nobody else's.
+Find the address Lukas wrote and change it to `team@cyberstars.dev`. Commit the fix,
+with a message of your own.
 
 **Expected result**
 
-Oliver's commits, newest first, one line each with its short id and subject.
+Lukas's address now reads `team@cyberstars.dev`. The other addresses in the repository
+stay as they are.
