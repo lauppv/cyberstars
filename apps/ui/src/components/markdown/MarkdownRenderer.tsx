@@ -15,13 +15,11 @@ import { parseFoundIn } from '../embedded/parseFoundIn';
 import { isSketchRun, parseSketchRun } from '../embedded/parseSketchRun';
 import { PLAYGROUND_NAME, PLAYGROUND_NAME_MAX } from '@cyberstars/shared/terminal';
 import type { Components } from 'react-markdown';
-import { CODE_LANGUAGES } from '@cyberstars/shared/constants';
+import { EDITABLE_LANGS } from '../code/editableLangs';
 
 interface MarkdownRendererProps {
   content: string;
 }
-
-const EDITABLE_LANGS = [...CODE_LANGUAGES, 'py'];
 
 // A web lesson's preview cell is its own chunk too, with CodeMirror's HTML and
 // CSS and the preview's builder
