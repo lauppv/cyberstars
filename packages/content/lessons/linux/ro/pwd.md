@@ -17,6 +17,12 @@ Terminalul îl scrie și ca `~`.
 fișierele acolo, dacă nu le spui altceva. **pwd** (print working directory) afișează
 calea lui completă:
 
+Încearcă în terminalul de exercițiu de mai jos:
+
+```playground
+where
+```
+
 ```bash
 pwd
 ```
@@ -24,6 +30,10 @@ pwd
 ```text
 /home/student/projects/blog
 ```
+
+Terminalul ăsta de exercițiu stă în `blog`, din `projects`, din folderul tău acasă. Acum
+scrie `cd` și apasă Enter, apoi iar `pwd`: afișează `/home/student`, folderul tău acasă.
+Vei învăța `cd` peste câteva lecții.
 
 `pwd` nu primește argumente și nu schimbă nimic, așa că îl poți scrie oricând nu ești
 sigur unde te afli.
