@@ -23,11 +23,24 @@ echo "and hello, $2"
 echo "($# names)"
 ```
 
+Încearcă în folderul de exercițiu de mai jos, unde `greet.sh` are acele trei linii:
+
+```playground
+greet
+```
+
+```bash
+bash greet.sh Ana Mihai
+```
+
 ```text
 Hello, Ana
 and hello, Mihai
 (2 names)
 ```
+
+Acum dă-i un singur nume, `bash greet.sh Ana`: a doua linie spune `and hello, ` fără
+nimic după, iar ultima spune `(1 names)`.
 
 Un argument care nu a fost dat e gol, nu o eroare. Pune-le între ghilimele, cum faci cu
 orice variabilă: `"$1"`.
