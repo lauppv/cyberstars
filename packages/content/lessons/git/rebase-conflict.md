@@ -1,5 +1,5 @@
 ```message
-Maya: Diego made the title louder on main, and your branch renames it. When you rebase you'll get a conflict. Keep your title, CyberStars Academy.
+Maya: Diego made the title louder on main, all capitals. Your branch renames it to CyberStars Academy, so you'll get a conflict when you rebase. We want both ideas: the new name, as loud as Diego's.
 ```
 
 A rebase makes your commits again one by one, so a conflict can stop it at any of them.
@@ -39,11 +39,10 @@ the lines between the markers, not the names on them.
 
 ---
 
-## Mission: Your Title on Top
+## Mission: Both Titles in One
 
-Move your branch `title` on top of `main`, and keep your title, `CyberStars Academy`.
+Move your branch `title` on top of `main`. The page's title must have both changes: your new name, in Diego's capitals.
 
 **Expected result**
 
-The rebase is finished, your commit sits on top of Diego's, and its `index.html` has
-`<h1>CyberStars Academy</h1>` with no conflict markers.
+The rebase is finished, your commit sits on top of Diego's, and its `index.html` has `<h1>CYBERSTARS ACADEMY</h1>` with no conflict markers.

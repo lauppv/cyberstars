@@ -1,5 +1,5 @@
 ```message
-Lukas: The release-2.0 branch needs Oliver's footer fix from main, the one that adds the year. But I put the version in the same footer on the release branch, so it'll clash. Keep both: footer.html should say "Made by the CyberStars team, 2026 · v2.0".
+Lukas: The release-2.0 branch needs Oliver's footer fix from main, the one that adds the year. But I put the version in the same footer on the release branch, so it'll clash. Keep both, the year and the version.
 ```
 
 A cherry-pick puts a commit's change on top of another branch. When that branch changed
@@ -44,10 +44,8 @@ them:
 
 ## Mission: The Fix on the Release
 
-On `release-2.0`, cherry-pick Oliver's commit `Add the year to the footer` from `main`,
-and make `footer.html` say `Made by the CyberStars team, 2026 · v2.0`.
+On `release-2.0`, bring in Oliver's footer fix from `main`, and nothing else. The footer must keep both the year and the version.
 
 **Expected result**
 
-`release-2.0` ends with Oliver's commit, and its `footer.html` is
-`Made by the CyberStars team, 2026 · v2.0`, with no markers.
+`release-2.0` ends with Oliver's commit, and its `footer.html` is one line with the year and the version, with no markers.

@@ -1,5 +1,5 @@
 ```message
-Oliver: Review of your quiz branch: the page's title says "Daliy Quiz". Please fix it in the commit that added the page, not in a fourth commit. I want three clean commits.
+Oliver: Review of your quiz branch: the quiz page's title has a typo. Please fix it in the commit that added the page, not in a fourth commit. I want three clean commits.
 ```
 
 `git commit --amend` fixes only the **last** commit. To fix an older one, you do it in
@@ -83,10 +83,8 @@ It rewrites history, so use it only on commits nobody else has, or with
 
 ## Mission: Fix It Where It Belongs
 
-Fix `Daliy` to `Daily` in `quiz/index.html` inside the commit `Add the quiz page`, so the
-branch still has its three commits. The page is one line, so `echo` can write it again.
+Fix the typo in the quiz page's title inside the commit that added the page, so the branch still has its three commits. The page is one line, so `echo` can write it again.
 
 **Expected result**
 
-`quiz` has three commits on top of `main`, the same messages in the same order, and the
-first already has `Daily Quiz`.
+`quiz` has three commits on top of `main`, the same messages in the same order, and the page is right from its first commit.

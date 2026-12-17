@@ -1,5 +1,5 @@
 ```message
-Maya: Diego a făcut titlul mai mare pe main, iar branch-ul tău îl redenumește. Când faci rebase, o să ai un conflict. Păstrează-ți titlul, CyberStars Academy.
+Maya: Diego a făcut titlul mai mare pe main, numai cu majuscule. Branch-ul tău îl redenumește în CyberStars Academy, deci o să ai un conflict la rebase. Vrem ambele idei: numele nou, la fel de mare ca al lui Diego.
 ```
 
 Un rebase îți face din nou commit-urile unul câte unul, așa că un conflict îl poate opri
@@ -40,12 +40,10 @@ parte e commit-ul tău, invers față de un merge. La fel e și cu `git checkout
 
 ---
 
-## Misiune: Titlul tău deasupra
+## Misiune: Ambele titluri într-unul
 
-Mută branch-ul tău `title` deasupra lui `main` și păstrează-ți titlul,
-`CyberStars Academy`.
+Mută branch-ul tău `title` peste `main`. Titlul paginii trebuie să aibă ambele schimbări: numele tău nou, cu majusculele lui Diego.
 
 **Rezultat așteptat**
 
-Rebase-ul e terminat, commit-ul tău stă deasupra celui al lui Diego, iar `index.html`
-din el are `<h1>CyberStars Academy</h1>`, fără marcaje de conflict.
+Rebase-ul s-a terminat, commit-ul tău stă peste al lui Diego, iar `index.html` din el are `<h1>CYBERSTARS ACADEMY</h1>`, fără marcaje de conflict.
