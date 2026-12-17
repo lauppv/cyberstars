@@ -105,6 +105,18 @@ export async function measure(minute: Date): Promise<serverRepo.MinuteRow> {
 // The start of the minute that `now` is in
 const minuteOf = (now: number) => Math.floor(now / MINUTE_MS) * MINUTE_MS;
 
+// The most minutes a late tick writes back. A longer gap is the machine
+// asleep or its clock set forward, not the API up.
+const FILL_MAX = 10;
+
+// The minutes a tick writes, oldest first: the one that just ended, and
+// before it those since the last written that a late tick skipped (a slow
+// save, a long stall), so they don't count as the API down.
+export function minutesToWrite(last: number, minute: number): number[] {
+  const skipped = Math.min(FILL_MAX, Math.max(0, (minute - last) / MINUTE_MS - 1));
+  return Array.from({ length: skipped + 1 }, (_, i) => minute - (skipped - i) * MINUTE_MS);
+}
+
 // A second into each minute, the one before it is written. Each wait is
 // counted from the clock, so the timer never drifts into skipping a minute.
 // The API's first minute is written too, from its start on.
@@ -112,15 +124,25 @@ export function scheduleServerHealth(): () => void {
   loop.enable();
   void cpuTimes().then((cpu) => (lastCpu ??= cpu));
   let timer: NodeJS.Timeout;
+  let last = minuteOf(Date.now()) - MINUTE_MS;
   const next = () => {
     const now = Date.now();
     timer = setTimeout(tick, minuteOf(now) + MINUTE_MS + 1000 - now);
     timer.unref();
   };
   const tick = () => {
-    const minute = new Date(minuteOf(Date.now()) - MINUTE_MS);
-    measure(minute)
-      .then(serverRepo.saveMinute)
+    const minute = minuteOf(Date.now()) - MINUTE_MS;
+    const minutes = minutesToWrite(last, minute);
+    last = Math.max(last, minute);
+    measure(new Date(minute))
+      .then(async (row) => {
+        // The measures span all the minutes written; the runs turned away
+        // are counted once, on the last
+        for (const m of minutes.slice(0, -1)) {
+          await serverRepo.saveMinute({ ...row, minute: new Date(m), turnedAway: 0 });
+        }
+        await serverRepo.saveMinute(row);
+      })
       .catch((err) => console.error('[server] could not save the minute:', err))
       .finally(next);
   };
