@@ -7,7 +7,7 @@
       "mkdir -p /home/student/practice",
       "mkdir -p /home/student/practice && printf %s '#!/bin/bash\necho \"Building... done.\"\n' > /home/student/practice/build.sh",
       "chmod 644 /home/student/practice/build.sh",
-      "find /home/student/practice -mindepth 1 -exec touch -h -d '2026-03-02 09:00' {} +"
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
     ]
   },
   "letters": {
@@ -18,7 +18,7 @@
       "mkdir -p /home/student/practice",
       "mkdir -p /home/student/practice && printf %s 'Plan for Monday.\n' > /home/student/practice/plan.txt",
       "chmod 666 /home/student/practice/plan.txt",
-      "find /home/student/practice -mindepth 1 -exec touch -h -d '2026-03-02 09:00' {} +"
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
     ]
   }
 }

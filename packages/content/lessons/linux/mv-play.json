@@ -8,7 +8,7 @@
       "mkdir -p /home/student/practice/reports",
       "mkdir -p /home/student/practice/archive",
       "mkdir -p /home/student/practice && printf %s 'My report, almost done.\n' > /home/student/practice/draft.txt",
-      "find /home/student/practice -mindepth 1 -exec touch -h -d '2026-03-02 09:00' {} +"
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
     ]
   },
   "into-folder": {
@@ -20,7 +20,7 @@
       "mkdir -p /home/student/practice/reports",
       "mkdir -p /home/student/practice/archive",
       "mkdir -p /home/student/practice && printf %s 'My report, almost done.\n' > /home/student/practice/final.txt",
-      "find /home/student/practice -mindepth 1 -exec touch -h -d '2026-03-02 09:00' {} +"
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
     ]
   },
   "move-rename": {
@@ -31,7 +31,7 @@
       "mkdir -p /home/student/practice",
       "mkdir -p /home/student/practice/archive",
       "mkdir -p /home/student/practice/reports && printf %s 'My report, almost done.\n' > /home/student/practice/reports/final.txt",
-      "find /home/student/practice -mindepth 1 -exec touch -h -d '2026-03-02 09:00' {} +"
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
     ]
   },
   "folder": {
@@ -42,7 +42,7 @@
       "mkdir -p /home/student/practice",
       "mkdir -p /home/student/practice/photos && printf %s 'jpg\n' > /home/student/practice/photos/beach.jpg",
       "mkdir -p /home/student/practice/photos && printf %s 'jpg\n' > /home/student/practice/photos/mountains.jpg",
-      "find /home/student/practice -mindepth 1 -exec touch -h -d '2026-03-02 09:00' {} +"
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
     ]
   }
 }

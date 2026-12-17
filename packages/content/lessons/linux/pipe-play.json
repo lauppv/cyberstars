@@ -11,7 +11,7 @@
       "mkdir -p /home/student/practice && printf %s '%PDF-1.4 (practice)\n' > /home/student/practice/report.pdf",
       "mkdir -p /home/student/practice/photos && printf %s 'jpg\n' > /home/student/practice/photos/beach.jpg",
       "mkdir -p /home/student/practice/videos && printf %s 'mp4\n' > /home/student/practice/videos/trip.mp4",
-      "find /home/student/practice -mindepth 1 -exec touch -h -d '2026-03-02 09:00' {} +"
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
     ]
   },
   "first-errors": {
@@ -26,7 +26,7 @@
       "mkdir -p /home/student/practice && printf %s '%PDF-1.4 (practice)\n' > /home/student/practice/report.pdf",
       "mkdir -p /home/student/practice/photos && printf %s 'jpg\n' > /home/student/practice/photos/beach.jpg",
       "mkdir -p /home/student/practice/videos && printf %s 'mp4\n' > /home/student/practice/videos/trip.mp4",
-      "find /home/student/practice -mindepth 1 -exec touch -h -d '2026-03-02 09:00' {} +"
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
     ]
   }
 }
