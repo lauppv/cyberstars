@@ -1,5 +1,5 @@
 ```message
-Maya: O mică rugăminte: ne place un istoric drept pe main, fără commit-uri "Merge branch 'main' of..." peste tot. Data viitoare când dai pull, fă rebase în loc de merge.
+Maya: Stai, nu da push la asta! Pull-ul tău a făcut un commit "Merge branch 'main' of...". Nouă ne place un istoric drept pe main: commit-ul tău peste al lui Oliver. Refă-l, apoi dă push.
 ```
 
 Când `main`-ul tău și al serverului s-au mutat amândouă, un pull simplu face un commit de
@@ -69,10 +69,8 @@ nu mai trebuiască să-l scrii.
 
 ## Misiune: O linie dreaptă
 
-Adu commit-ul lui Oliver fără un commit de merge, cu commit-ul tău deasupra lui, și
-trimite rezultatul pe server.
+Scapă de commit-ul tău de merge, adu commit-ul lui Oliver cu al tău deasupra și trimite rezultatul pe server.
 
 **Rezultat așteptat**
 
-`main` de pe server se termină cu commit-ul lui Oliver și apoi cu al tău, și nu s-a
-făcut niciun commit de merge.
+`main` de pe server se termină cu commit-ul lui Oliver și apoi cu al tău, și nu are niciun commit de merge.

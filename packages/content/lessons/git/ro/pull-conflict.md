@@ -1,7 +1,7 @@
 ```message
 Oliver: Am adăugat-o pe margaret în clasament, 905 puncte.
 You: Vai, eu l-am adăugat pe alan, 870, pe același rând! E în ultimul meu commit.
-Oliver: Atunci o să ai un conflict când dai pull. Păstrează-le pe amândouă, după scor: margaret a 4-a, alan al 5-lea.
+Oliver: Atunci păstrează-ne pe amândoi, ordonați după scor, ca restul clasamentului.
 ```
 
 Un pull e un fetch și un merge, așa că poate avea și el un conflict, când tu și un coleg
@@ -41,16 +41,8 @@ Un singur `>` ar înlocui tot fișierul, iar `>>` adaugă un rând sub celelalte
 
 ## Misiune: Amândoi în clasament
 
-Adu commit-ul lui Oliver, păstrează ambii jucători noi în clasament, în ordinea
-scorului, și trimite rezultatul pe server. Clasamentul trebuie să se termine așa:
-
-```text
-3. grace 990
-4. margaret 905
-5. alan 870
-```
+Adu commit-ul lui Oliver, păstrează ambii jucători noi în clasament, în ordinea corectă, și trimite rezultatul pe server.
 
 **Rezultat așteptat**
 
-`leaderboard.txt` de pe server are toți cei cinci jucători în ordinea asta, fără
-marcaje de conflict.
+`leaderboard.txt` de pe server are toți cei cinci jucători, ordonați după scor, fără marcaje de conflict.

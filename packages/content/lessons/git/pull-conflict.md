@@ -1,7 +1,7 @@
 ```message
 Oliver: I added margaret to the leaderboard, 905 points.
 You: Oh no, I added alan, 870, on the same line! It's in my last commit.
-Oliver: Then you'll get a conflict when you pull. Keep both, sorted by score: margaret 4th, alan 5th.
+Oliver: Then keep us both, sorted by score like the rest of the board.
 ```
 
 A pull is a fetch and a merge, so it can have a conflict too, when you and a teammate
@@ -40,16 +40,8 @@ the whole file, and `>>` adds a line under the others. `cat scores.txt` shows th
 
 ## Mission: Both on the Board
 
-Bring in Oliver's commit, keep both new players on the leaderboard, sorted by score,
-and send the result to the server. The leaderboard must end:
-
-```text
-3. grace 990
-4. margaret 905
-5. alan 870
-```
+Bring in Oliver's commit, keep both new players on the leaderboard in the right order, and send the result to the server.
 
 **Expected result**
 
-The server's `leaderboard.txt` has all five players in that order, with no conflict
-markers.
+The server's `leaderboard.txt` has all five players, sorted by score, with no conflict markers.
