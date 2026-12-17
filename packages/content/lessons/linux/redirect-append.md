@@ -1,6 +1,12 @@
 `>` starts the file over every time. To add to the end of a file and keep what it
 already holds, use `>>`:
 
+Try the three lines one by one in the practice folder below:
+
+```playground
+append
+```
+
 ```bash
 echo "Monday: checked" >> diary.txt
 echo "Tuesday: checked" >> diary.txt
@@ -11,6 +17,9 @@ cat diary.txt
 Monday: checked
 Tuesday: checked
 ```
+
+Both lines are there, in the order you wrote them. Run the Tuesday line again and
+`cat diary.txt`: a third line, `Tuesday: checked` once more.
 
 Each `>>` writes after the last line. If the file isn't there, `>>` makes it, like `>`.
 

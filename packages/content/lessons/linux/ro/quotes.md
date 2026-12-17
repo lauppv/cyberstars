@@ -2,6 +2,12 @@ Shell-ul desparte ce scrii după spații și dă unor semne un înțeles al lor:
 `)`, `&`, `;`. Când un nume sau un text le conține, ghilimelele îi spun shell-ului să le
 lase în pace.
 
+Folderul de exercițiu de mai jos are un singur fișier, `my notes.txt`, cu un spațiu în nume. Încearcă:
+
+```playground
+spaces
+```
+
 ```bash
 cat my notes.txt
 ```
@@ -12,12 +18,17 @@ cat: notes.txt: No such file or directory
 ```
 
 Shell-ul i-a dat lui `cat` două nume. Între ghilimele, e unul singur:
+`cat "my notes.txt"` afișează `Call the bank on Monday.`, la fel și `cat my\ notes.txt`.
 
 | Scris            | Shell-ul                                                                |
 | ---------------- | ----------------------------------------------------------------------- |
 | `"my notes.txt"` | îl păstrează un singur cuvânt, dar tot citește `$nume` și `$( )` din el |
 | `'my notes.txt'` | îl păstrează un singur cuvânt și nu schimbă **nimic** în el             |
 | `my\ notes.txt`  | `\` ia înțelesul singurului caracter de după el                         |
+
+```playground
+dollar
+```
 
 ```bash
 echo "Price: $5"

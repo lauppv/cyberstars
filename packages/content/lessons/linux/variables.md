@@ -9,6 +9,12 @@ folder=reports
 
 and read it with `$` in front of the name:
 
+Try both in the practice terminal below: `folder=reports` first, then:
+
+```playground
+var
+```
+
 ```bash
 echo "Looking in $folder"
 ls "$folder"
@@ -16,9 +22,12 @@ ls "$folder"
 
 ```text
 Looking in reports
-january.txt
 february.txt
+january.txt
 ```
+
+The terminal remembers `folder` from one line to the next. `ls` lists the folder's
+files in name order. Try `folder = reports` with spaces: `folder: command not found`.
 
 A few rules:
 

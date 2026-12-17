@@ -12,6 +12,12 @@ la `rm` ca `rm a.tmp b.tmp c.tmp`, iar `rm` nu vede niciodată `*`-ul. `echo` î
 devine un model, ceea ce e un mod bun de a-l verifica înainte să-l folosești cu `rm` sau
 `mv`:
 
+Încearcă în folderul de exercițiu de mai jos. Scrie întâi `ls` ca să vezi ce e acolo:
+
+```playground
+patterns
+```
+
 ```bash
 echo *.jpg
 ```
@@ -20,6 +26,10 @@ echo *.jpg
 beach.jpg mountains.jpg sunset.jpg
 ```
 
+Cele trei nume care se termină în `.jpg`, pe o linie, pentru că `echo` le-a primit ca
+trei cuvinte. `.secret.jpg` lipsește: e ascuns. Încearcă și `echo report-[12].txt` și
+`echo report-?.txt`, și compară.
+
 Câteva detalii:
 
 - `*` nu se potrivește cu numele ascunse: `*` singur înseamnă toate numele, mai puțin cele
@@ -27,6 +37,9 @@ Câteva detalii:
 - Un model care nu se potrivește cu nimic rămâne cum e: `ls *.xyz` cere un fișier numit
   `*.xyz` și spune că nu există.
 - Între ghilimele, un model e doar text: `ls "*.jpg"` caută exact acel nume.
+
+Încearcă `echo *.xyz` și `ls "*.jpg"` în folderul de exercițiu: primul afișează `*.xyz`,
+al doilea spune `ls: cannot access '*.jpg': No such file or directory`.
 
 ---
 

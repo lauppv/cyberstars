@@ -12,6 +12,12 @@ and `grep -E` searches for it.
 | `^` and `$` | the start and the end of the line                           |
 | `\.`        | a real dot, not "any character"                             |
 
+Try it in the practice folder below:
+
+```playground
+shape
+```
+
 ```bash
 grep -E '[0-9]{3}-[0-9]{4}' contacts.txt
 ```
@@ -21,11 +27,15 @@ Office: 555-0142
 Shop: 555-0199
 ```
 
+Three digits, a dash, four digits: two lines fit. `Old code: 55-01` has too few
+digits, so it is left out. Type `cat contacts.txt` to see every line.
+
 Always put the pattern in single quotes, so the shell leaves its signs to `grep`. And
 mind that these are not the wildcards of file names: here `*` means "the piece before,
 any number of times", and `.` means any character.
 
-`-o` prints only the part of the line that matched, not the whole line.
+`-o` prints only the part of the line that matched, not the whole line. Try
+`grep -oE '[0-9]{3}-[0-9]{4}' contacts.txt`: only `555-0142` and `555-0199`.
 
 ---
 

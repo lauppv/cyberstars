@@ -1,6 +1,12 @@
 Every command ends with a number, its **exit status**: `0` when it worked, anything else
 when it didn't. `$?` holds the last one:
 
+Try it in the practice folder below:
+
+```playground
+status
+```
+
 ```bash
 grep -q apple fruits.txt
 echo $?
@@ -9,6 +15,8 @@ echo $?
 ```text
 0
 ```
+
+`fruits.txt` holds `apple`, so `0`. Try `grep -q mango fruits.txt` and `echo $?`: `1`.
 
 `grep -q` prints nothing and only answers with its status: `0` found, `1` not found.
 
@@ -21,9 +29,19 @@ Two signs join commands by that answer:
 
 Together they make a quick yes or no:
 
+```playground
+yes-no
+```
+
 ```bash
 grep -q apple fruits.txt && echo "yes" || echo "no"
 ```
+
+```text
+yes
+```
+
+Change `apple` to `mango` and the same line prints `no`.
 
 `mkdir backup && cp notes.txt backup/` copies only if the folder was made, which is why
 scripts are full of `&&`.

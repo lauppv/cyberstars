@@ -5,11 +5,18 @@ whole site to another version.
 **ln -s** makes a **symbolic link**: a small file that holds the path of another one.
 The target comes first, then the link's name:
 
+Try it in the practice terminal below, which starts in your home folder:
+
+```playground
+link
+```
+
 ```bash
 ln -s /home/student/projects/shop/prices.txt prices
 ```
 
-Now `cat prices` reads the file deep in `projects`. `ls -l` shows where a link leads:
+`ln` prints nothing. Now `cat prices` reads the file deep in `projects`, and prints
+`apples 3` and `bread 2`. `ls -l` shows where a link leads:
 
 ```bash
 ls -l prices
@@ -19,12 +26,13 @@ ls -l prices
 lrwxrwxrwx 1 student student 38 Dec  1 10:12 prices -> /home/student/projects/shop/prices.txt
 ```
 
-The `l` at the start says it is a link. `readlink -f prices` prints the full path it
-leads to.
+The date and time are the moment you made it. The `l` at the start says it is a link.
+`readlink -f prices` prints the full path it leads to.
 
 A few things to know:
 
-- Removing the link (`rm prices`) leaves the target alone.
+- Removing the link (`rm prices`) leaves the target alone: try it, then
+  `ls projects/shop`, and `prices.txt` is still there.
 - If the target is moved or deleted, the link stays but leads nowhere: it is broken.
 - A relative target is read from the link's folder, not from where you stand, so an
   absolute target is the safer choice when you start out.

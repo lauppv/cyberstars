@@ -5,17 +5,26 @@ looking through files. They want the names as **arguments**, on their command li
 **xargs** reads lines from its input and puts them on the end of a command, as
 arguments:
 
+Try it in the practice folder below:
+
+```playground
+pass
+```
+
 ```bash
 find . -name '*.txt' | xargs wc -l
 ```
 
 ```text
-  12 ./notes.txt
-  40 ./old/todo.txt
-  52 total
+ 40 ./old/todo.txt
+ 12 ./notes.txt
+ 52 total
 ```
 
-That is the same as typing `wc -l ./notes.txt ./old/todo.txt` yourself, however long
+Run `find . -name '*.txt'` alone first: two paths, one per line. `xargs` put them both
+after `wc -l`, so one `wc` counted both and added the total.
+
+That is the same as typing `wc -l ./old/todo.txt ./notes.txt` yourself, however long
 the list.
 
 `grep -l word` prints only the names of the files that hold `word`, which makes

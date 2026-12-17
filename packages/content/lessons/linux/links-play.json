@@ -1,0 +1,12 @@
+{
+  "link": {
+    "cwd": "/home/student",
+    "files": [],
+    "dirs": [],
+    "commands": [
+      "mkdir -p /home/student",
+      "mkdir -p /home/student/projects/shop && printf %s 'apples 3\nbread 2\n' > /home/student/projects/shop/prices.txt",
+      "find /home/student/projects -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}

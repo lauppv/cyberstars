@@ -1,15 +1,33 @@
 Fișierele temporare se adună: ciorne, copii, exporturi lăsate la jumătate. **rm**
 (remove) le șterge:
 
+Încearcă în folderul de exercițiu de mai jos. Scrie întâi `ls`, apoi:
+
+```playground
+one
+```
+
 ```bash
 rm draft.txt
 ```
 
+`rm` nu afișează nimic. `ls` arată acum doar `final.txt`. Rulează din nou același
+`rm draft.txt`: `rm: cannot remove 'draft.txt': No such file or directory`, pentru că
+a dispărut.
+
 Numește mai multe și le șterge pe toate:
+
+```playground
+several
+```
 
 ```bash
 rm a.txt b.txt old/c.txt
 ```
+
+`ls` arată că au rămas `keep.txt` și `old`, iar `ls old` arată doar `d.txt`. Adaugă
+`-v` ca să vezi ce pleacă: `rm -v` afișează o linie ca `removed 'a.txt'` pentru fiecare
+fișier.
 
 În terminal nu există coș de gunoi. Un fișier șters cu `rm` a dispărut și nimic de pe
 mașină nu îl mai aduce înapoi. Așa că te uiți înainte să ștergi:

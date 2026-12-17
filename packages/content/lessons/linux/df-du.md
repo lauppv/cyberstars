@@ -4,28 +4,44 @@ commands find the space.
 **df** (disk free) shows each disk: its size, how much is used, how much is left, and
 where it is mounted. `-h` writes the sizes for humans, in K, M and G:
 
+Try it in the practice terminal below:
+
+```playground
+disk
+```
+
 ```bash
 df -h ~
 ```
 
 ```text
-Filesystem  Size  Used Avail Use% Mounted on
-tmpfs        16M  9.1M  7.0M  57% /home/student
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs            16M     0   16M   0% /home/student
 ```
+
+Your home folder here is a small disk of 16 MB, still empty. Make a file and run it
+again: `Used` grows.
 
 Given a path, `df` shows only the disk that path is on.
 
 **du** (disk usage) says how much space files and folders take. `-s` gives one total for
 each name instead of every folder inside it, and `-h` again makes it readable:
 
+```playground
+usage
+```
+
 ```bash
 du -sh photos/*
 ```
 
 ```text
-1.2G    photos/2024
-340M    photos/2025
+300K	photos/2024
+120K	photos/2025
 ```
+
+Two folders of pictures, each with its total. Then `du -sh * | sort -h` gives one line
+here, `420K photos`, since `photos` is the only name in the folder.
 
 `du -sh * | sort -h` puts the biggest last: the quickest way to find what fills a disk.
 

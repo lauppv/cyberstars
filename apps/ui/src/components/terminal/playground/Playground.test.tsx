@@ -35,6 +35,19 @@ function onLesson(children: React.ReactNode) {
 }
 
 describe('Playground', () => {
+  it('speaks of a repository in Git and of a folder elsewhere', () => {
+    const { unmount } = render(onLesson(<Playground name="clean" />));
+    expect(screen.getByText(/A small repository of its own/)).toBeTruthy();
+    unmount();
+
+    render(
+      <PlaygroundLesson.Provider value={{ courseKey: 'linux', lessonSlug: 'ls' }}>
+        <Playground name="list" />
+      </PlaygroundLesson.Provider>,
+    );
+    expect(screen.getByText(/A small folder of its own/)).toBeTruthy();
+  });
+
   it('starts no sandbox until the student asks', async () => {
     render(onLesson(<Playground name="clean" />));
     expect(h.create).not.toHaveBeenCalled();

@@ -6,8 +6,16 @@ import { execFile, spawn } from 'child_process';
 export const SANDBOX_KEEPALIVE = ['sh', '-c', 'while :; do sleep 3600; done'];
 
 // One `docker` CLI call: buffers stdout (1MB cap), rejects with stderr on
-// failure, and optionally pipes `stdin` into the process.
-export function dockerExec(args: string[], timeout = 10_000, stdin?: string): Promise<string> {
+// failure, and optionally pipes `stdin` into the process. Its stdout comes
+// back trimmed at both ends, unless `keepIndent`: then only its end is, so a
+// first line that starts with spaces (`cat -n`, `wc`, `uniq -c`) keeps them,
+// as a terminal shows what a student's command printed.
+export function dockerExec(
+  args: string[],
+  timeout = 10_000,
+  stdin?: string,
+  { keepIndent = false }: { keepIndent?: boolean } = {},
+): Promise<string> {
   return new Promise((resolve, reject) => {
     const proc = execFile(
       'docker',
@@ -15,7 +23,7 @@ export function dockerExec(args: string[], timeout = 10_000, stdin?: string): Pr
       { maxBuffer: 1024 * 1024, timeout },
       (err, stdout, stderr) => {
         if (err) reject(new Error(stderr || err.message));
-        else resolve(stdout.trim());
+        else resolve(keepIndent ? stdout.trimEnd() : stdout.trim());
       },
     );
     if (stdin != null) {

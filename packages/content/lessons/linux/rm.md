@@ -1,15 +1,31 @@
 Temporary files pile up: drafts, copies, half-done exports. **rm** (remove) deletes
 them:
 
+Try it in the practice folder below. Type `ls` first, then:
+
+```playground
+one
+```
+
 ```bash
 rm draft.txt
 ```
 
+`rm` prints nothing. `ls` shows only `final.txt` now. Run the same `rm draft.txt`
+again: `rm: cannot remove 'draft.txt': No such file or directory`, since it is gone.
+
 Name several and it deletes them all:
+
+```playground
+several
+```
 
 ```bash
 rm a.txt b.txt old/c.txt
 ```
+
+`ls` shows `keep.txt` and `old` left, and `ls old` shows only `d.txt`. Add `-v` to see
+what goes: `rm -v` prints a line like `removed 'a.txt'` for each file.
 
 There is no bin in the terminal. A file deleted with `rm` is gone, and nothing on the
 machine brings it back. So you look before you delete:

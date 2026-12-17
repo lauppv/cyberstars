@@ -1,0 +1,42 @@
+{
+  "extract": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice/photos && printf %s 'jpg\n' > /home/student/practice/photos/beach.jpg",
+      "mkdir -p /home/student/practice/photos && printf %s 'jpg\n' > /home/student/practice/photos/mountains.jpg",
+      "cd /home/student/practice && tar -cf photos.tar photos",
+      "cd /home/student/practice && rm -r photos",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  },
+  "into": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice/photos && printf %s 'jpg\n' > /home/student/practice/photos/beach.jpg",
+      "mkdir -p /home/student/practice/photos && printf %s 'jpg\n' > /home/student/practice/photos/mountains.jpg",
+      "cd /home/student/practice && tar -cf photos.tar photos",
+      "cd /home/student/practice && rm -r photos",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  },
+  "pick": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice/photos && printf %s 'jpg\n' > /home/student/practice/photos/beach.jpg",
+      "mkdir -p /home/student/practice/photos && printf %s 'jpg\n' > /home/student/practice/photos/mountains.jpg",
+      "cd /home/student/practice && tar -cf photos.tar photos",
+      "cd /home/student/practice && rm -r photos",
+      "cd /home/student/practice && mkdir unpacked",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}

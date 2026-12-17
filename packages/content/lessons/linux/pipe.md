@@ -1,25 +1,43 @@
 Saving output in a file just to read it with the next command is slow. A **pipe**, `|`,
 hands what one command prints straight to the next one as its input:
 
+Try it in the practice folder below:
+
+```playground
+count-files
+```
+
 ```bash
 ls | wc -l
 ```
 
 ```text
-12
+6
 ```
 
-`ls` prints the names, `wc -l` counts the lines it gets: twelve files here. Nothing is
-saved anywhere.
+`ls` prints the names, `wc -l` counts the lines it gets: six names here. Nothing is saved
+anywhere. Type `ls` alone to check: six names, one on each line.
 
 The command on the right reads from the pipe the way it would read through `<`, so it
 needs no file name:
+
+```playground
+first-errors
+```
 
 ```bash
 grep error server.log | head -n 3
 ```
 
-That prints the first three error lines, however many errors there are.
+```text
+09:03 error page not found
+09:15 error page not found
+09:44 error disk full
+```
+
+That prints the first three error lines, however many errors there are. Run
+`grep error server.log` alone: it prints four lines, and `head` kept only the first
+three.
 
 This is the idea at the heart of Linux: small tools that each do one thing, joined by
 pipes into the tool you need right now.

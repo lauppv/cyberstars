@@ -1,0 +1,12 @@
+{
+  "pieces": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s '09:00 Failed login for ana from 10.0.0.7\n09:01 Failed login for ana from 10.0.0.7\n09:02 Accepted login for dan from 10.0.0.9\n09:03 Failed login for root from 10.0.0.12\n09:04 Failed login for ana from 10.0.0.7\n09:05 Failed login for admin from 10.0.0.12\n09:06 Accepted login for ana from 10.0.0.7\n09:07 Failed login for root from 10.0.0.12\n09:08 Failed login for test from 10.0.0.30\n' > /home/student/practice/login.log",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}

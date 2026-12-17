@@ -10,6 +10,12 @@ folder=reports
 
 și o citești cu `$` în fața numelui:
 
+Încearcă pe amândouă în terminalul de exercițiu de mai jos: întâi `folder=reports`, apoi:
+
+```playground
+var
+```
+
 ```bash
 echo "Looking in $folder"
 ls "$folder"
@@ -17,9 +23,12 @@ ls "$folder"
 
 ```text
 Looking in reports
-january.txt
 february.txt
+january.txt
 ```
+
+Terminalul ține minte `folder` de la o linie la alta. `ls` listează fișierele folderului
+în ordinea numelor. Încearcă `folder = reports`, cu spații: `folder: command not found`.
 
 Câteva reguli:
 

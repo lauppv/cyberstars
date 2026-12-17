@@ -1,23 +1,30 @@
 Every file says who may do what with it. `ls -l` shows it, in the first column:
 
+Try it in the practice folder below:
+
+```playground
+look
+```
+
 ```bash
 ls -l
 ```
 
 ```text
--rwxr-xr-x 1 ana staff 220 Mar 3 10:02 build.sh
--rw-r----- 1 ana staff 940 Mar 3 10:05 notes.txt
-drwx------ 2 ana staff 4096 Mar 3 10:07 private
+total 8
+-rwxr-xr-x 1 student student 31 Mar  2  2026 build.sh
+-rw-r----- 1 student student 17 Mar  2  2026 notes.txt
+drwx------ 2 student student 40 Mar  2  2026 private
 ```
 
 The first character is the kind: `-` a file, `d` a folder, `l` a link. Then come three
 groups of three letters:
 
-| Letters      | For                                         |
-| ------------ | ------------------------------------------- |
-| first `rwx`  | the **user** who owns the file (`ana` here) |
-| second `rwx` | the **group** it belongs to (`staff`)       |
-| third `rwx`  | **others**: everyone else                   |
+| Letters      | For                                             |
+| ------------ | ----------------------------------------------- |
+| first `rwx`  | the **user** who owns the file (`student` here) |
+| second `rwx` | the **group** it belongs to (`student` too)     |
+| third `rwx`  | **others**: everyone else                       |
 
 In each group, `r` is read, `w` write (change), `x` execute (run). A `-` means that
 right is missing. So `-rw-r-----` reads: the owner may read and change it, the group may
@@ -27,7 +34,8 @@ For a folder the letters mean a little more: `r` lists its names, `w` adds or re
 files in it, and `x` lets you go in, with `cd` or through a path.
 
 After the letters come the owner and the group, the size, the time of the last change
-and the name.
+and the name. In the practice folder, `build.sh` may be run by everyone, only you and
+your group may read `notes.txt`, and nobody but you may go into `private`.
 
 ---
 

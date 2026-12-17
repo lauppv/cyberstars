@@ -1,0 +1,32 @@
+{
+  "all": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s 'theme=dark\n' > /home/student/practice/.settings",
+      "mkdir -p /home/student/practice && printf %s 'Buy milk.\nCall Ana.\n' > /home/student/practice/notes.txt",
+      "mkdir -p /home/student/practice/photos && printf %s 'jpg\n' > /home/student/practice/photos/beach.jpg",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +",
+      "touch -h -d '2025-11-12 09:30' /home/student/practice/notes.txt",
+      "touch -h -d '2025-11-14 18:02' /home/student/practice/photos",
+      "touch -h -d '2025-10-01 08:00' /home/student/practice/.settings"
+    ]
+  },
+  "long": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s 'theme=dark\n' > /home/student/practice/.settings",
+      "mkdir -p /home/student/practice && printf %s 'Buy milk.\nCall Ana.\n' > /home/student/practice/notes.txt",
+      "mkdir -p /home/student/practice/photos && printf %s 'jpg\n' > /home/student/practice/photos/beach.jpg",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +",
+      "touch -h -d '2025-11-12 09:30' /home/student/practice/notes.txt",
+      "touch -h -d '2025-11-14 18:02' /home/student/practice/photos",
+      "touch -h -d '2025-10-01 08:00' /home/student/practice/.settings"
+    ]
+  }
+}

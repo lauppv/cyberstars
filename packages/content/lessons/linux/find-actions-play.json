@@ -1,0 +1,39 @@
+{
+  "copy": {
+    "cwd": "/home/student",
+    "files": [],
+    "dirs": [],
+    "commands": [
+      "mkdir -p /home/student",
+      "mkdir -p /home/student/backup",
+      "mkdir -p /home/student/photos && printf %s 'jpg\n' > /home/student/photos/beach.jpg",
+      "mkdir -p /home/student/photos/2025/winter && printf %s 'jpg\n' > /home/student/photos/2025/winter/snow.jpg",
+      "mkdir -p /home/student/photos/2025 && printf %s 'x\n' > /home/student/photos/2025/notes.txt",
+      "find /home/student/backup /home/student/photos -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  },
+  "count": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice/logs && printf %s 'a\nb\nc\n' > /home/student/practice/logs/app.log",
+      "mkdir -p /home/student/practice/logs/web && printf %s 'a\nb\n' > /home/student/practice/logs/web/access.log",
+      "mkdir -p /home/student/practice/logs && printf %s 'x\n' > /home/student/practice/logs/readme.txt",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  },
+  "delete": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice/tmp && printf %s 'x\n' > /home/student/practice/tmp/a.tmp",
+      "mkdir -p /home/student/practice/tmp/cache && printf %s 'x\n' > /home/student/practice/tmp/cache/b.tmp",
+      "mkdir -p /home/student/practice/tmp && printf %s 'keep\n' > /home/student/practice/tmp/keep.txt",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}

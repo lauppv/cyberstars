@@ -1,11 +1,25 @@
 O comandă lungă pe care o scrii în fiecare zi merită un nume scurt. **alias** îi dă unul:
 
+Încearcă în folderul de exercițiu de mai jos:
+
+```playground
+alias
+```
+
 ```bash
 alias ll='ls -l'
 ```
 
 Acum `ll` rulează `ls -l`, iar orice scrii după el e adăugat: `ll photos` rulează
-`ls -l photos`.
+`ls -l photos`:
+
+```text
+total 4
+-rw-r--r-- 1 student student 4 Mar  2  2026 beach.jpg
+```
+
+Încearcă tabelul pe el: `type ll` spune ``ll is aliased to `ls -l'``, iar după `unalias ll`,
+`ll`e din nou`command not found`.
 
 | Comandă      | Face                                                           |
 | ------------ | -------------------------------------------------------------- |

@@ -10,7 +10,29 @@ The pieces:
 - `awk '$1 >= 3 {print $1, $2}'` keeps only the ones counted at least three times, and
   prints them without `uniq`'s leading spaces.
 
-Run each piece on a real log before you join the next one.
+Run each piece on a real log before you join the next one. The practice folder below
+has a small `login.log` for that; here are the first two pieces together:
+
+```playground
+pieces
+```
+
+```bash
+grep 'Failed login' login.log | awk '{print $NF}'
+```
+
+```text
+10.0.0.7
+10.0.0.7
+10.0.0.12
+10.0.0.7
+10.0.0.12
+10.0.0.12
+10.0.0.30
+```
+
+Seven failed attempts, the address of each. Add the next pieces one at a time and watch
+the list change.
 
 ---
 

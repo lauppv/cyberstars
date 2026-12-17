@@ -3,6 +3,12 @@ them up many times a day, and Linux keeps the answers on the machine itself.
 
 Most commands print a short summary of their options with `--help`:
 
+Try it in the practice terminal below:
+
+```playground
+help
+```
+
 ```bash
 mkdir --help
 ```
@@ -11,16 +17,37 @@ mkdir --help
 Usage: mkdir [OPTION]... DIRECTORY...
 Create the DIRECTORY(ies), if they do not already exist.
 
+Mandatory arguments to long options are mandatory for short options too.
   -m, --mode=MODE   set file mode (as in chmod), not a=rwx - umask
-  -p, --parents     no error if existing, make parent directories as needed
+  -p, --parents     no error if existing, make parent directories as needed,
+                    with their file modes unaffected by any -m option.
   -v, --verbose     print a message for each created directory
 ...
 ```
 
+These are its first lines. `Usage` shows how to call it, then each option gets a line:
+its short name, its long name and what it does. Find `-p`: its long name is
+`--parents`.
+
 The long version is the **manual**, opened with **man** and the command's name:
+
+```playground
+manual
+```
 
 ```bash
 man mkdir
+```
+
+```text
+MKDIR(1)                         User Commands                        MKDIR(1)
+
+NAME
+       mkdir - make directories
+
+SYNOPSIS
+       mkdir [OPTION]... DIRECTORY...
+...
 ```
 
 A manual page always has the same parts: **NAME** (one line on what it does),

@@ -1,0 +1,21 @@
+{
+  "view": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ],
+    "processes": [
+      {
+        "cmd": "/usr/bin/backup --daily",
+        "memoryMb": 4
+      },
+      {
+        "cmd": "/usr/bin/music-player --shuffle",
+        "memoryMb": 12
+      }
+    ]
+  }
+}

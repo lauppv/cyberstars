@@ -2,6 +2,12 @@
 list. **uniq** answers it, with one catch: it only sees repeats that sit **next to each
 other**. So it almost always comes after `sort`:
 
+Try it in the practice folder below:
+
+```playground
+once
+```
+
 ```bash
 sort visits.txt | uniq
 ```
@@ -11,6 +17,9 @@ Ana
 Dan
 Ion
 ```
+
+Try `uniq visits.txt` without `sort`: nothing goes, since no name in the file sits
+right under itself.
 
 Each name once. The options:
 
@@ -23,6 +32,10 @@ Each name once. The options:
 The pipeline every Linux user knows by heart counts, then puts the biggest count on
 top:
 
+```playground
+count
+```
+
 ```bash
 sort visits.txt | uniq -c | sort -rn
 ```
@@ -32,6 +45,9 @@ sort visits.txt | uniq -c | sort -rn
       3 Ion
       1 Dan
 ```
+
+`uniq -c` counted each name, and `sort -rn` put the biggest count on top. Ana came
+five times.
 
 ---
 

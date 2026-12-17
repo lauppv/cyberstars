@@ -1,0 +1,23 @@
+{
+  "count": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s 'Ana Pop\nDan Ionescu\nMaria Elena Stan\nRadu Mihai\n' > /home/student/practice/guests.txt",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  },
+  "lines": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s 'Ana Pop\nDan Ionescu\nMaria Elena Stan\nRadu Mihai\n' > /home/student/practice/guests.txt",
+      "mkdir -p /home/student/practice && printf %s 'Ioana\nVlad\n' > /home/student/practice/helpers.txt",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}

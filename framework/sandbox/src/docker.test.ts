@@ -36,6 +36,18 @@ describe('dockerExec', () => {
     expect(written.join('')).toBe('payload');
   });
 
+  it("keeps a first line's leading spaces with keepIndent, trimming only the end", async () => {
+    mockExecFile.mockImplementationOnce(
+      (_cmd: string, _args: string[], _opts: unknown, cb: ExecCallback) => {
+        setImmediate(() => cb(null, '     1\tRoses\n     2\tViolets\n\n', ''));
+        return {};
+      },
+    );
+    await expect(
+      dockerExec(['exec', 'cid', 'cat'], 1000, undefined, { keepIndent: true }),
+    ).resolves.toBe('     1\tRoses\n     2\tViolets');
+  });
+
   it('rejects with stderr, or the error message when stderr is empty', async () => {
     mockExecFile.mockImplementationOnce(
       (_cmd: string, _args: string[], _opts: unknown, cb: ExecCallback) => {

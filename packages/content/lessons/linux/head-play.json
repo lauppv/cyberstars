@@ -1,0 +1,22 @@
+{
+  "first": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s 'product,price,stock\napples,1.20,340\nbread,2.50,80\ncheese,6.90,25\neggs,3.10,120\nflour,1.80,60\ngrapes,4.20,45\nhoney,7.50,18\njuice,2.90,70\nlemons,0.60,200\nmilk,1.40,150\nnuts,5.30,33\n' > /home/student/practice/prices.csv",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  },
+  "count": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s 'product,price,stock\napples,1.20,340\nbread,2.50,80\ncheese,6.90,25\neggs,3.10,120\nflour,1.80,60\ngrapes,4.20,45\nhoney,7.50,18\njuice,2.90,70\nlemons,0.60,200\nmilk,1.40,150\nnuts,5.30,33\n' > /home/student/practice/prices.csv",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}

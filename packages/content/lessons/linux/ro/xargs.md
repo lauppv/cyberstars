@@ -4,17 +4,27 @@ afișează nume; cum i le dai?
 
 **xargs** citește linii din intrarea lui și le pune la capătul unei comenzi, ca argumente:
 
+Încearcă în folderul de exercițiu de mai jos:
+
+```playground
+pass
+```
+
 ```bash
 find . -name '*.txt' | xargs wc -l
 ```
 
 ```text
-  12 ./notes.txt
-  40 ./old/todo.txt
-  52 total
+ 40 ./old/todo.txt
+ 12 ./notes.txt
+ 52 total
 ```
 
-E la fel ca și cum ai scrie tu `wc -l ./notes.txt ./old/todo.txt`, oricât de lungă ar fi
+Rulează întâi doar `find . -name '*.txt'`: două căi, câte una pe linie. `xargs` le-a
+pus pe amândouă după `wc -l`, așa că un singur `wc` le-a numărat pe amândouă și a adăugat
+totalul.
+
+E la fel ca și cum ai scrie tu `wc -l ./old/todo.txt ./notes.txt`, oricât de lungă ar fi
 lista.
 
 `grep -l cuvânt` afișează doar numele fișierelor care conțin `cuvânt`, ceea ce face din

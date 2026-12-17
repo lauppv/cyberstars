@@ -11,9 +11,24 @@ Which files changed last night? Which ones are big? Which of these names are fol
 
 Filters written one after another must all be true:
 
+In the practice folder below, `ls -l logs` shows four logs changed from 28 February to
+2 March. Then:
+
+```playground
+dates
+```
+
 ```bash
 find logs -type f -newermt '2026-03-01' ! -newermt '2026-03-02'
 ```
+
+```text
+logs/c.log
+logs/b.log
+```
+
+`b.log` and `c.log` changed on 1 March. `a.log` is from the day before and `d.log`
+from half past midnight on 2 March, so both are left out.
 
 That keeps the files of `logs` changed on 1 March, from midnight to midnight. A time
 can follow the date: `'2026-03-01 18:00'`.

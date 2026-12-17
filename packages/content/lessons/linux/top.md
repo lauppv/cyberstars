@@ -11,9 +11,19 @@ Inside it, `M` sorts by memory, `P` by processor, and `q` quits.
 In a script, or here, the live screen is in the way. `-b` (batch) prints instead of
 redrawing, `-n 1` stops after one round, and `-o %MEM` sorts by memory:
 
+Try it in the practice terminal below:
+
+```playground
+view
+```
+
 ```bash
 top -b -n 1 -o %MEM | head -n 12
 ```
+
+The numbers change with every run. Among the processes, `music-p+` comes first: the
+music player holds the most memory, and `top` cuts long names to fit with a `+`. Try
+`ps aux --sort=-%mem | head -n 4` too: the same player on top, with its full command.
 
 The first lines are the summary, then the column names, then the processes, the one
 with the most memory first.

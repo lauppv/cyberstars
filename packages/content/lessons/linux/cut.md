@@ -4,6 +4,12 @@ character. **cut** keeps only the columns you ask for.
 `-d` says what splits the columns (the delimiter), `-f` which ones to keep (the
 fields):
 
+Try it in the practice folder below:
+
+```playground
+columns
+```
+
 ```bash
 cut -d ',' -f 2 people.csv
 ```
@@ -13,6 +19,9 @@ name
 Ana Pop
 Dan Ilie
 ```
+
+The second column of each line, its title too. Try `cut -d ',' -f 1,3 people.csv`:
+`id,city`, then each id with its city.
 
 | Written  | Keeps                                                     |
 | -------- | --------------------------------------------------------- |

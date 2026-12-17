@@ -22,11 +22,24 @@ echo "and hello, $2"
 echo "($# names)"
 ```
 
+Try it in the practice folder below, where `greet.sh` holds those three lines:
+
+```playground
+greet
+```
+
+```bash
+bash greet.sh Ana Mihai
+```
+
 ```text
 Hello, Ana
 and hello, Mihai
 (2 names)
 ```
+
+Now give it one name only, `bash greet.sh Ana`: the second line says `and hello, ` with
+nothing after it, and the last says `(1 names)`.
 
 An argument that wasn't given is empty, not an error. Quote them as you quote any
 variable: `"$1"`.

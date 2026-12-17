@@ -6,7 +6,12 @@ again tomorrow, or on a hundred machines at once. A click can't.
 The line where you type is the **prompt**. You type a command, press Enter, and the
 answer appears under it. Then a new prompt waits for the next command.
 
-The first command is **echo**. It prints back the words you give it:
+The first command is **echo**. It prints back the words you give it. Below is a
+practice terminal, just for trying: start it, type the command and press Enter.
+
+```playground
+echo
+```
 
 ```bash
 echo Good morning
@@ -16,9 +21,16 @@ echo Good morning
 Good morning
 ```
 
+The first line is what you typed, the second is the answer. Change the words and run it
+again: `echo` prints whatever you give it.
+
 The words after the command are its **arguments**. `echo` prints them as they are,
 with one space between them. To keep several spaces, or signs the terminal reads in its
 own way, put the words in quotes:
+
+```playground
+quotes
+```
 
 ```bash
 echo "Two   spaces   stay"
@@ -28,8 +40,11 @@ echo "Two   spaces   stay"
 Two   spaces   stay
 ```
 
+Now run it without the quotes, `echo Two   spaces   stay`: the answer is
+`Two spaces stay`, with one space between the words.
+
 Upper and lower case letters are different for Linux: `echo` works, `Echo` and `ECHO`
-don't.
+don't. Try `Echo Good morning`: the terminal answers `command not found`.
 
 ### A word before you start
 

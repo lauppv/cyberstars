@@ -12,6 +12,12 @@ formă, iar `grep -E` o caută.
 | `^` și `$` | începutul și sfârșitul liniei                                      |
 | `\.`       | un punct adevărat, nu „orice caracter”                             |
 
+Încearcă în folderul de exercițiu de mai jos:
+
+```playground
+shape
+```
+
 ```bash
 grep -E '[0-9]{3}-[0-9]{4}' contacts.txt
 ```
@@ -21,11 +27,16 @@ Office: 555-0142
 Shop: 555-0199
 ```
 
+Trei cifre, o liniuță, patru cifre: se potrivesc două linii. `Old code: 55-01` are prea
+puține cifre, așa că rămâne pe dinafară. Scrie `cat contacts.txt` ca să vezi toate
+liniile.
+
 Pune mereu modelul între ghilimele simple, ca shell-ul să-i lase semnele lui `grep`. Și
 ține minte că nu sunt wildcard-urile din numele de fișiere: aici `*` înseamnă „bucata
 dinainte, de oricâte ori”, iar `.` înseamnă orice caracter.
 
-`-o` afișează doar partea din linie care s-a potrivit, nu toată linia.
+`-o` afișează doar partea din linie care s-a potrivit, nu toată linia. Încearcă
+`grep -oE '[0-9]{3}-[0-9]{4}' contacts.txt`: doar `555-0142` și `555-0199`.
 
 ---
 

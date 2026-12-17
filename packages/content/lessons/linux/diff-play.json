@@ -1,0 +1,13 @@
+{
+  "compare": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice && printf %s 'name = shop\nhost = local\nport = 80\nuser = web\nlogs = on\ncache = off\ndebug = on\ntheme = blue\n' > /home/student/practice/old.txt",
+      "mkdir -p /home/student/practice && printf %s 'name = shop\nhost = local\nport = 8080\nuser = web\nlogs = on\ncache = off\ntheme = blue\n' > /home/student/practice/new.txt",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}

@@ -84,6 +84,7 @@ export function useTerminalSession(
   // and the latest execute, which its Try again calls
   const runner = useId();
   const executeRef = useRef<(command: string) => Promise<void>>(async () => {});
+  const startRef = useRef(0);
   useEffect(() => {
     onCommandRunRef.current = onCommandRun;
   }, [onCommandRun]);
@@ -102,6 +103,10 @@ export function useTerminalSession(
   const init = useCallback(
     async (fresh = false) => {
       if (!courseKey || !lessonSlug) return;
+      // Only the newest start may fill the terminal: one started before it
+      // (React mounting twice in development, a quick Reset) answers late,
+      // with a session nobody holds or the error of one the server closed
+      const start = ++startRef.current;
       setIsReady(false);
       setLines([]);
       setRepo(undefined);
@@ -116,6 +121,10 @@ export function useTerminalSession(
             : kind === 'playground'
               ? await createPlaygroundSession(courseKey, lessonSlug, playground)
               : await createTerminalSession(courseKey, lessonSlug, lang);
+        if (start !== startRef.current) {
+          destroyTerminalSession(info.sessionId).catch(() => {});
+          return;
+        }
         setSessionId(info.sessionId);
         sessionRef.current = info.sessionId;
         setCwd(info.cwd);
@@ -126,6 +135,7 @@ export function useTerminalSession(
         }
         setIsReady(true);
       } catch (e: unknown) {
+        if (start !== startRef.current) return;
         setLines([
           {
             type: 'system',
@@ -145,6 +155,9 @@ export function useTerminalSession(
     // lines before it asks the server
     init(); // eslint-disable-line react-hooks/set-state-in-effect
     return () => {
+      // A start still on its way when the terminal goes closes its session.
+      // The count is meant to have moved on: it is not a node
+      startRef.current++; // eslint-disable-line react-hooks/exhaustive-deps
       if (sessionRef.current) {
         destroyTerminalSession(sessionRef.current).catch(() => {});
         sessionRef.current = null;

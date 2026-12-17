@@ -6,10 +6,11 @@ import { TerminalPanel } from '../TerminalPanel';
 import { PlaygroundLesson } from './PlaygroundLesson';
 import { confirmLeave } from '../files/leaveGuard';
 import { startOnly, stopped } from './livePlayground';
+import { courseMeta } from '../../../constants/courses';
 
 // A playground in a lesson's text (```playground with its name): a small
-// terminal, with the repository's files and, when its setup has one, the
-// file panel, on a sandbox of its own that nothing judges. It starts only when
+// terminal, with a practice folder (in Git, a repository) and, when its setup
+// has one, the file panel, on a sandbox of its own that nothing judges. It starts only when
 // the student asks, so a lesson read without trying costs no sandbox, and its
 // sandbox goes when it closes or the page does.
 
@@ -50,10 +51,15 @@ export function Playground({ name }: { name: string }) {
       ) : (
         <div className="flex flex-col items-start gap-3 px-5 py-4">
           <div className="flex items-center gap-2 text-[13px] font-semibold text-[var(--text)]">
-            <span className="inline-block w-2 h-2 rounded-full bg-[#F05032]" />
+            <span
+              className="inline-block w-2 h-2 rounded-full"
+              style={{ background: courseMeta(lesson.courseKey).color }}
+            />
             {t('playground.title')}
           </div>
-          <p className="m-0 text-[13px] text-[var(--text2)]">{t('playground.intro')}</p>
+          <p className="m-0 text-[13px] text-[var(--text2)]">
+            {t(lesson.courseKey === 'git' ? 'playground.introRepo' : 'playground.intro')}
+          </p>
           <button type="button" onClick={start} className="btn btn-secondary btn-sm">
             <Play size={14} strokeWidth={1.75} />
             {t('playground.start')}
