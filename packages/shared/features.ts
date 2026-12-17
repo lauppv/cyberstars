@@ -1,4 +1,4 @@
-import { featureRule, type OffFlags, type PreviewFlags } from '@cyberstars-framework/access/rules';
+import { featureRule, type PreviewFlags } from '@cyberstars-framework/access/rules';
 import { isAdmin, type UserRole } from './auth.js';
 
 export type FeatureKey =
@@ -38,22 +38,11 @@ export const PREVIEW_FEATURES: PreviewFlags<FeatureKey> = {
   projects: false,
 };
 
-// Features switched off for everyone, admins and dev included: the UI shows no
-// trace of them (no locked row, no "Coming soon") and their routes answer 404.
-// The code, tables and tests stay, so turning one back on is a single edit:
-// flip its value to `false`.
-export const OFF_FEATURES: OffFlags<FeatureKey> = {};
-
-export function isFeatureOff(feature: FeatureKey): boolean {
-  return OFF_FEATURES[feature] === true;
-}
-
 // Shared access rule (the access package's, over CyberStars' features and its
 // admins and founder), used identically by the server (isProd = NODE_ENV ===
 // 'production') and the client (isProd = import.meta.env.PROD) so UI gating and
 // API gating can never disagree.
 export const canAccessFeature = featureRule<FeatureKey, UserRole>({
   preview: PREVIEW_FEATURES,
-  off: OFF_FEATURES,
   isAdmin,
 });
