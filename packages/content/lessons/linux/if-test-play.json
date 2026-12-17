@@ -1,0 +1,13 @@
+{
+  "check": {
+    "cwd": "/home/student/practice",
+    "files": [],
+    "dirs": ["practice"],
+    "commands": [
+      "mkdir -p /home/student/practice",
+      "mkdir -p /home/student/practice/photos",
+      "mkdir -p /home/student/practice && printf %s 'Buy milk.\n' > /home/student/practice/notes.txt",
+      "find /home/student/practice -exec touch -h -d '2026-03-02 09:00' {} +"
+    ]
+  }
+}
