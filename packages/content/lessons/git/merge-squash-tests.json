@@ -3,20 +3,20 @@
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars log -2 --format=%s main",
-      "expected": "Add the daily quiz\nAdd the loops lesson",
-      "label": "Add the daily quiz sits on Sofia's commit"
+      "expected": "Add file4 and file5\nAdd file6",
+      "label": "Add file4 and file5 sits on Sofia's commit"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r main",
-      "expected": "quiz/index.html\nquiz/quiz.js",
-      "label": "It holds the quiz page and its script"
+      "expected": "file4\nfile5",
+      "label": "It holds file4 and file5"
     },
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p main:quiz/quiz.js | grep -c console.log",
+      "cmd": "git -C cyberstars cat-file -p main:file5 | grep -c debug",
       "expected": "0",
-      "label": "The script is the branch's final version"
+      "label": "file5 is the branch's final version"
     },
     {
       "kind": "command_output",

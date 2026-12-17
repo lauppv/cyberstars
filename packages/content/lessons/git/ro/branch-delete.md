@@ -6,12 +6,12 @@ Odată ce un branch e unit, commit-urile lui fac parte din `main`. Numele branch
 mai e necesar, iar numele vechi doar lungesc lista. Șterge un branch cu `-d`:
 
 ```bash
-git branch -d search
+git branch -d add-note4
 ```
 
 Pleacă doar eticheta. Commit-urile rămân, pentru că le are `main`. Încearcă în locul de
-joacă: în repo-ul lui de exerciții, `search` e unit în `main`, iar Git răspunde
-`Deleted branch search (was 2266b82).`, id-ul pe care stătea eticheta.
+joacă: în repo-ul lui de exerciții, `add-note4` e unit în `main`, iar Git răspunde
+`Deleted branch add-note4 (was 38ebfd2).`, id-ul pe care stătea eticheta.
 
 ```playground
 branches

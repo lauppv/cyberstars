@@ -1,2 +1,2 @@
-git branch -d old-footer
-git branch -d fix-typo
+git branch -d add-file4
+git branch -d fix-file3

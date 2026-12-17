@@ -1,1 +1,1 @@
-git merge --no-edit quiz
+git merge --no-edit new-files
