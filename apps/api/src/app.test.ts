@@ -255,9 +255,12 @@ describe('the forum', () => {
 });
 
 describe('role change', () => {
-  it('asks for an account', async () => {
-    const res = await request(app).put('/api/admin/users/2/role').send({ role: 'MODERATOR' });
-    expect(res.status).toBe(401);
+  it('is gone: roles change only in the database', async () => {
+    const res = await request(app)
+      .put('/api/admin/users/2/role')
+      .set('Cookie', SESSION_COOKIE)
+      .send({ role: 'ADMIN' });
+    expect(res.status).toBe(404);
   });
 });
 

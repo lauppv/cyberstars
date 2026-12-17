@@ -147,10 +147,6 @@ export async function markOnboarded(id: number): Promise<void> {
   });
 }
 
-export async function updateRole(id: number, role: Role): Promise<void> {
-  await prisma.user.update({ where: { id }, data: { role } });
-}
-
 export async function countByRole(role: Role): Promise<number> {
   return prisma.user.count({ where: { role } });
 }
