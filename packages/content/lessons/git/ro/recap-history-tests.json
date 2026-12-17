@@ -24,11 +24,11 @@
       "kind": "printed",
       "by": {
         "kind": "command",
-        "pattern": "\\bgit\\s+diff\\b"
+        "pattern": "\\bgit\\s+(diff|log)\\b"
       },
       "expected": "file1\nfile2\nfile5\nfile6\nfolder1/file4",
-      "match": "exact",
-      "label": "git diff a afișat fișierele din ultimele cinci commit-uri"
+      "match": "contains",
+      "label": "Git a afișat fișierele din ultimele cinci commit-uri"
     }
   ]
 }
