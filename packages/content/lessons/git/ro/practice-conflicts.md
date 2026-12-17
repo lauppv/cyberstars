@@ -1,6 +1,6 @@
 ```message
-Camille: Branch-ul meu camille-edits se bate cap în cap cu munca lui Diego de pe main, de data asta în două fișiere.
-Maya: Am decis la ședință: păstrăm file1 al lui Diego, dar file2 al Camillei. Poți face merge așa?
+Camille: Branch-ul meu camille-edits se ciocnește cu munca lui Diego de pe main, în două fișiere.
+Maya: Am hotărât la ședință: la fiecare fișier câștigă cine l-a schimbat ultimul. Poți să faci merge așa?
 ```
 
 Un merge poate avea conflicte în mai multe fișiere deodată. Git se oprește și le arată
@@ -33,12 +33,10 @@ merge-ul.
 
 ---
 
-## Misiune: Două fișiere, două alegeri
+## Misiune: Câștigă ultima schimbare
 
-Fă merge la `camille-edits` în `main`. În `file1` păstrează rândul lui Diego, de pe
-`main`; în `file2` păstrează rândul Camillei, de pe `camille-edits`.
+Fă merge la `camille-edits` în `main`. În fiecare fișier cu conflict, păstrează partea al cărei commit pe acel fișier e cel mai nou.
 
 **Rezultat așteptat**
 
-Un commit de merge pe `main`, în care `file1` spune `one, by Diego`, `file2` spune
-`two, by Camille` și nu e niciun marcaj de conflict nicăieri.
+Un commit de merge pe `main`, fiecare fișier cu rândul celei mai noi schimbări, și niciun marcaj de conflict.

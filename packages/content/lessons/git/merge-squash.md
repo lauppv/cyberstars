@@ -1,5 +1,5 @@
 ```message
-Maya: Your new-files branch works, but "more" and "remove debug oops" don't belong in main's history. Bring it into main as one clean commit, "Add file4 and file5".
+Maya: Your new-files branch works, but commits like "more" and "remove debug oops" don't belong in main's history. Bring it into main as one clean commit, with a message that says what it does.
 ```
 
 A merge brings in every commit of a branch, the ones with good messages and the ones
@@ -144,10 +144,8 @@ about deleting branches in the next lesson.
 
 ## Mission: One Clean Commit
 
-Bring everything from `new-files` into `main` as a single commit with the message
-`Add file4 and file5`, without a merge commit.
+Bring everything from `new-files` into `main` as a single commit with a good message, without a merge commit.
 
 **Expected result**
 
-`main` has one new commit on top of Sofia's, holding `file4` and `file5`, and no merge
-commit.
+`main` has one new commit on top of Sofia's, holding `file4` and `file5`, without the debug line, and no merge commit.
