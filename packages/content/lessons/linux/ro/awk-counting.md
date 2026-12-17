@@ -4,6 +4,12 @@ coloane.
 O variabilă nu trebuie pregătită: pornește de la 0. `+=` adună la ea. Iar un bloc
 `END { }` rulează o singură dată, după ultima linie:
 
+Încearcă în folderul de exercițiu de mai jos:
+
+```playground
+total
+```
+
 ```bash
 awk '{total += $2} END {print total}' sales.txt
 ```
@@ -12,21 +18,27 @@ awk '{total += $2} END {print total}' sales.txt
 1250
 ```
 
+`cat sales.txt` arată cele patru vânzări: 300, 250, 400 și 300.
+
 Fiecare linie își adună a doua coloană la `total`; la sfârșit, `total` e afișat.
 
 O variabilă poate ține și mai multe numere, câte unul pe nume, scrisă `sum[nume]`. Asta
 numără sau adună pe grupe, iar `for (k in sum)` trece prin nume la sfârșit:
+
+```playground
+groups
+```
 
 ```bash
 awk '{sum[$1] += $2} END {for (k in sum) print k, sum[k]}' sales.txt
 ```
 
 ```text
-Ana 700
 Dan 550
+Ana 700
 ```
 
-Numele ies într-o ordine oarecare; adaugă `| sort` dacă îți trebuie una.
+Numele ies într-o ordine oarecare, aici Dan primul; adaugă `| sort` dacă îți trebuie una.
 
 ---
 

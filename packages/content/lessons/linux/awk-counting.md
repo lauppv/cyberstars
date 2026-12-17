@@ -3,6 +3,12 @@
 A variable needs no setting up: it starts at 0. `+=` adds to it. And an `END { }` block
 runs once, after the last line:
 
+Try it in the practice folder below:
+
+```playground
+total
+```
+
 ```bash
 awk '{total += $2} END {print total}' sales.txt
 ```
@@ -11,21 +17,27 @@ awk '{total += $2} END {print total}' sales.txt
 1250
 ```
 
+`cat sales.txt` shows the four sales: 300, 250, 400 and 300.
+
 Every line adds its second column to `total`; at the end, `total` is printed.
 
 A variable can also hold many numbers, one per name, written `sum[name]`. That counts
 or adds per group, and `for (k in sum)` walks over the names at the end:
+
+```playground
+groups
+```
 
 ```bash
 awk '{sum[$1] += $2} END {for (k in sum) print k, sum[k]}' sales.txt
 ```
 
 ```text
-Ana 700
 Dan 550
+Ana 700
 ```
 
-The names come out in no fixed order; add `| sort` if you need one.
+The names come out in no fixed order, here Dan first; add `| sort` if you need one.
 
 ---
 
