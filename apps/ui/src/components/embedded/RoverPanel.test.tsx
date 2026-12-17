@@ -55,14 +55,15 @@ function setup() {
 }
 
 describe('RoverPanel', () => {
-  it('shows a lesson with only an LED its board alone', () => {
+  it('shows the rover on a lesson with only an LED, its board under it', () => {
     const { runner } = setup();
     const { container } = render(
       <RoverPanel runner={runner} scenario={parseScenario({ seconds: 5, devices: ['led'] })} />,
     );
     expect(screen.getByText('Press Run to start the board.')).toBeInTheDocument();
     expect(container.querySelector('[data-live-board]')).not.toBeNull();
-    expect(container.querySelector('[data-rover-map]')).toBeNull();
+    // jsdom has no WebGL, so the map stands in for the scene
+    expect(container.querySelector('[data-rover-map]')).not.toBeNull();
   });
 
   it('says the battery’s charge and draw, and when the chip sleeps', async () => {
