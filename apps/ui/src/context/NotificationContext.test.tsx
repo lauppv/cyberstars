@@ -75,24 +75,22 @@ function Probe() {
       <button onClick={() => markOneRead(100)}>one</button>
       <button onClick={() => noteRead(100)}>note</button>
       <span data-testid="read">{items.map((n) => n.readAt ?? 'unread').join(',')}</span>
-      <span data-testid="forum">{sections.forum.map((e) => e.entityId).join(',')}</span>
       <span data-testid="support">{sections.support.map((e) => e.entityId).join(',')}</span>
       <span data-testid="connections">{sections.connections}</span>
       <span data-testid="laniakea">{sections.laniakea}</span>
-      <button onClick={() => markSectionRead('forum', 7)}>read thread</button>
+      <button onClick={() => markSectionRead('support', 3)}>read ticket</button>
       <button onClick={() => markSectionRead('connections')}>read connections</button>
       <button onClick={() => clearSection('laniakea')}>clear laniakea</button>
     </div>
   );
 }
 
-const NO_SECTIONS: UnreadSections = { forum: [], support: [], connections: 0, laniakea: 0 };
+const NO_SECTIONS: UnreadSections = { support: [], connections: 0, laniakea: 0 };
 const SOME_SECTIONS: UnreadSections = {
-  forum: [
-    { entityId: 7, title: 'Loops' },
-    { entityId: 8, title: 'Lists' },
+  support: [
+    { entityId: 3, title: 'Login' },
+    { entityId: 4, title: 'Billing' },
   ],
-  support: [{ entityId: 3, title: 'Login' }],
   connections: 2,
   laniakea: 4,
 };
@@ -150,7 +148,7 @@ describe('NotificationContext', () => {
       payload: { unreadCount: 7, sections: SOME_SECTIONS },
     });
     await waitFor(() => expect(screen.getByTestId('unread')).toHaveTextContent('7'));
-    expect(screen.getByTestId('forum')).toHaveTextContent('7,8');
+    expect(screen.getByTestId('support')).toHaveTextContent('3,4');
     expect(screen.getByTestId('connections')).toHaveTextContent('2');
   });
 
@@ -166,19 +164,18 @@ describe('NotificationContext', () => {
   it("loads the sidebar's sections with the first page", async () => {
     h.service.getNotifications.mockResolvedValue(page([], 0, SOME_SECTIONS));
     renderProvider();
-    await waitFor(() => expect(screen.getByTestId('forum')).toHaveTextContent('7,8'));
-    expect(screen.getByTestId('support')).toHaveTextContent('3');
+    await waitFor(() => expect(screen.getByTestId('support')).toHaveTextContent('3,4'));
     expect(screen.getByTestId('connections')).toHaveTextContent('2');
     expect(screen.getByTestId('laniakea')).toHaveTextContent('4');
   });
 
-  it('markSectionRead clears one thread here and tells the server', async () => {
+  it('markSectionRead clears one ticket here and tells the server', async () => {
     h.service.getNotifications.mockResolvedValue(page([], 0, SOME_SECTIONS));
     renderProvider();
-    await waitFor(() => expect(screen.getByTestId('forum')).toHaveTextContent('7,8'));
-    fireEvent.click(screen.getByText('read thread'));
-    expect(screen.getByTestId('forum')).toHaveTextContent(/^8$/);
-    expect(h.service.markSectionRead).toHaveBeenCalledWith('forum', 7);
+    await waitFor(() => expect(screen.getByTestId('support')).toHaveTextContent('3,4'));
+    fireEvent.click(screen.getByText('read ticket'));
+    expect(screen.getByTestId('support')).toHaveTextContent(/^4$/);
+    expect(h.service.markSectionRead).toHaveBeenCalledWith('support', 3);
   });
 
   it('markSectionRead clears a counted section and tells the server', async () => {
@@ -193,14 +190,14 @@ describe('NotificationContext', () => {
   it('markSectionRead tells the server even before the first page is here', async () => {
     h.service.getNotifications.mockImplementation(() => new Promise(() => {}));
     renderProvider();
-    fireEvent.click(screen.getByText('read thread'));
-    expect(h.service.markSectionRead).toHaveBeenCalledWith('forum', 7);
+    fireEvent.click(screen.getByText('read ticket'));
+    expect(h.service.markSectionRead).toHaveBeenCalledWith('support', 3);
   });
 
   it('markSectionRead does nothing while notifications are off', async () => {
     h.auth = { isLoggedIn: false, user: null };
     renderProvider();
-    fireEvent.click(screen.getByText('read thread'));
+    fireEvent.click(screen.getByText('read ticket'));
     expect(h.service.markSectionRead).not.toHaveBeenCalled();
   });
 
@@ -226,7 +223,7 @@ describe('NotificationContext', () => {
       </UserSocketProvider>,
     );
     await waitFor(() => expect(screen.getByTestId('connections')).toHaveTextContent('0'));
-    expect(screen.getByTestId('forum')).toHaveTextContent('');
+    expect(screen.getByTestId('support')).toHaveTextContent('');
   });
 
   it('ignores non-notification frames', async () => {

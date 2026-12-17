@@ -203,31 +203,6 @@ export async function collapse(
   return created;
 }
 
-// A deleted forum post's excerpt shouldn't linger in notification snapshots.
-// Rows are matched by the snapshotted postId (stable across edits), so only
-// notifications whose excerpt came from THIS post are touched. A collapsed row
-// re-snapshotted by a newer reply carries that reply's postId and keeps its
-// (still-live) excerpt. updateMany per id so a concurrent prune can't throw.
-export async function clearExcerpt(
-  type: NotificationType,
-  entityId: number,
-  postId: number,
-): Promise<void> {
-  const rows = await prisma.notification.findMany({
-    where: { type, entityId, data: { path: ['postId'], equals: postId } },
-    select: { id: true, data: true },
-  });
-  await Promise.all(
-    rows.map((row) => {
-      const { excerpt: _dropped, postId: _key, ...rest } = row.data as Record<string, unknown>;
-      return prisma.notification.updateMany({
-        where: { id: row.id },
-        data: { data: rest as Prisma.InputJsonValue },
-      });
-    }),
-  );
-}
-
 // The bell's "mark all read", so it leaves the sidebar's counts alone
 export async function markReadUpTo(userId: number, upToId: number): Promise<number> {
   const res = await prisma.notification.updateMany({
@@ -251,8 +226,8 @@ export async function markReadByEntity(
   return res.count;
 }
 
-// Mark a sidebar section read: all of it, or only what is about one thread or
-// ticket. Scoped by userId and to the section's types
+// Mark a sidebar section read: all of it, or only what is about one ticket.
+// Scoped by userId and to the section's types
 export async function markSectionRead(
   userId: number,
   types: readonly NotificationType[],

@@ -27,10 +27,10 @@ interface NotificationContextValue {
   unreadCount: number;
   // What each sidebar row has unread
   sections: UnreadSections;
-  // Shows a section read here at once, all of it or one thread or ticket; the
+  // Shows a section read here at once, all of it or one ticket; the
   // server's push brings the true counts
   clearSection: (section: NotificationSection, entityId?: number) => void;
-  // The page of a section, or one thread or ticket of it, is open: clears it
+  // The page of a section, or one ticket of it, is open: clears it
   // here and tells the server
   markSectionRead: (section: NotificationSection, entityId?: number) => void;
   loading: boolean;
@@ -173,10 +173,10 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
 
   const clearSection = useCallback((section: NotificationSection, entityId?: number) => {
     setSections((prev) => {
-      if (section === 'forum' || section === 'support') {
+      if (section === 'support') {
         const left =
-          entityId === undefined ? [] : prev[section].filter((e) => e.entityId !== entityId);
-        return left.length === prev[section].length ? prev : { ...prev, [section]: left };
+          entityId === undefined ? [] : prev.support.filter((e) => e.entityId !== entityId);
+        return left.length === prev.support.length ? prev : { ...prev, support: left };
       }
       return prev[section] === 0 ? prev : { ...prev, [section]: 0 };
     });

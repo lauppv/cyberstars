@@ -13,7 +13,6 @@ const mockRepo = {
   markReadUpTo: vi.fn(),
   markOneRead: vi.fn(),
   markReadByEntity: vi.fn(),
-  clearExcerpt: vi.fn(),
   createAnnouncement: vi.fn(),
   listAnnouncements: vi.fn(),
   noteOpen: vi.fn(),
@@ -38,13 +37,12 @@ const {
   markRead,
   markOneRead,
   markEntityRead,
-  redactExcerpt,
   getNotices,
   markShown,
   markSectionRead,
 } = await import('./notifications.service.js');
 
-const NO_SECTIONS: UnreadSections = { forum: [], support: [], connections: 0, laniakea: 0 };
+const NO_SECTIONS: UnreadSections = { support: [], connections: 0, laniakea: 0 };
 
 // The unread-count frame's payload: the bell's count and the sidebar's
 function state(unreadCount: number, sections: UnreadSections = NO_SECTIONS) {
@@ -56,7 +54,7 @@ function row(over: Partial<Record<string, unknown>> = {}) {
     id: 1,
     userId: 10,
     actorId: 2,
-    type: 'FORUM_REPLY',
+    type: 'SUPPORT_REPLY',
     entityId: 5,
     data: { title: 'Thread' },
     readAt: null,
@@ -96,19 +94,19 @@ describe('notifications.service notify', () => {
 
   it('pushes only the counts for a sidebar row, never a bell row', async () => {
     mockRepo.listUnreadSections.mockResolvedValue([
-      { type: 'FORUM_REPLY', entityId: 5, data: { title: 'Thread', count: 1 } },
+      { type: 'SUPPORT_REPLY', entityId: 5, data: { title: 'Ticket' } },
     ]);
-    await notify({ recipientIds: [10], actorId: 2, type: 'FORUM_REPLY', entityId: 5 });
+    await notify({ recipientIds: [10], actorId: 2, type: 'SUPPORT_REPLY', entityId: 5 });
     expect(mockWs.pushToUser).toHaveBeenCalledTimes(1);
     expect(mockWs.pushToUser).toHaveBeenCalledWith(10, {
       channel: 'notification',
       type: 'unread-count',
-      payload: state(3, { ...NO_SECTIONS, forum: [{ entityId: 5, title: 'Thread' }] }),
+      payload: state(3, { ...NO_SECTIONS, support: [{ entityId: 5, title: 'Ticket' }] }),
     });
   });
 
   it('excludes the actor from its own notification', async () => {
-    await notify({ recipientIds: [2, 10], actorId: 2, type: 'FORUM_REPLY', entityId: 5 });
+    await notify({ recipientIds: [2, 10], actorId: 2, type: 'SUPPORT_REPLY', entityId: 5 });
     expect(mockRepo.create).toHaveBeenCalledTimes(1);
     expect(mockRepo.create).toHaveBeenCalledWith(expect.objectContaining({ userId: 10 }));
   });
@@ -121,7 +119,7 @@ describe('notifications.service notify', () => {
   it('collapses a repeat collapsible event into a replacement of the unread row', async () => {
     const existing = row({ id: 9, data: { title: 'Thread', count: 1 } });
     mockRepo.findUnreadFor.mockResolvedValue(existing);
-    await notify({ recipientIds: [10], actorId: 2, type: 'FORUM_REPLY', entityId: 5 });
+    await notify({ recipientIds: [10], actorId: 2, type: 'LANIAKEA_RECAP', entityId: 0 });
     expect(mockRepo.create).not.toHaveBeenCalled();
     expect(mockRepo.collapse).toHaveBeenCalledWith(existing, 2, {
       title: 'Thread',
@@ -132,7 +130,7 @@ describe('notifications.service notify', () => {
   it('collapses from a bare unread row with no prior data or count', async () => {
     const existing = row({ id: 9, data: null });
     mockRepo.findUnreadFor.mockResolvedValue(existing);
-    await notify({ recipientIds: [10], actorId: 4, type: 'FORUM_REPLY', entityId: 5 });
+    await notify({ recipientIds: [10], actorId: 4, type: 'LANIAKEA_RECAP', entityId: 0 });
     expect(mockRepo.collapse).toHaveBeenCalledWith(existing, 4, { count: 2 });
   });
 
@@ -146,7 +144,7 @@ describe('notifications.service notify', () => {
   it('collapses with a null actor when the event has no actorId', async () => {
     const existing = row({ id: 9, data: { title: 'Thread', count: 1 } });
     mockRepo.findUnreadFor.mockResolvedValue(existing);
-    await notify({ recipientIds: [10], type: 'FORUM_REPLY', entityId: 5 });
+    await notify({ recipientIds: [10], type: 'LANIAKEA_RECAP', entityId: 0 });
     expect(mockRepo.collapse).toHaveBeenCalledWith(existing, null, { title: 'Thread', count: 2 });
   });
 
@@ -160,34 +158,21 @@ describe('notifications.service notify', () => {
   it('never throws when the repository fails', async () => {
     mockRepo.create.mockRejectedValue(new Error('db down'));
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    await expect(notify({ recipientIds: [10], type: 'FORUM_REPLY', entityId: 5 })).resolves.toBe(0);
+    await expect(notify({ recipientIds: [10], type: 'SUPPORT_REPLY', entityId: 5 })).resolves.toBe(
+      0,
+    );
     spy.mockRestore();
   });
 
   it('one recipient failing does not block the others', async () => {
     mockRepo.create.mockRejectedValueOnce(new Error('db down')).mockResolvedValue(row());
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    expect(await notify({ recipientIds: [10, 11], type: 'FORUM_REPLY', entityId: 5 })).toBe(1);
+    expect(await notify({ recipientIds: [10, 11], type: 'SUPPORT_REPLY', entityId: 5 })).toBe(1);
     expect(mockRepo.create).toHaveBeenCalledTimes(2);
     expect(mockWs.pushToUser).toHaveBeenCalledWith(
       11,
       expect.objectContaining({ type: 'unread-count' }),
     );
-    spy.mockRestore();
-  });
-});
-
-describe('notifications.service redactExcerpt', () => {
-  it('delegates to the repository', async () => {
-    mockRepo.clearExcerpt.mockResolvedValue(undefined);
-    await redactExcerpt('FORUM_REPLY', 5, 42);
-    expect(mockRepo.clearExcerpt).toHaveBeenCalledWith('FORUM_REPLY', 5, 42);
-  });
-
-  it('never throws (fire-and-forget)', async () => {
-    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
-    mockRepo.clearExcerpt.mockRejectedValue(new Error('db down'));
-    await expect(redactExcerpt('FORUM_REPLY', 5, 42)).resolves.toBeUndefined();
     spy.mockRestore();
   });
 });
@@ -202,7 +187,7 @@ describe('notifications.service getPage', () => {
     expect(page.unreadCount).toBe(3);
     expect(page.items[0]).toEqual({
       id: 1,
-      type: 'FORUM_REPLY',
+      type: 'SUPPORT_REPLY',
       entityId: 5,
       data: { title: 'Thread' },
       actor: { name: 'Ada', avatarUrl: '/a.png' },
@@ -227,11 +212,9 @@ describe('notifications.service unread sections', () => {
     mockRepo.list.mockResolvedValue([]);
     mockRepo.listUnreadSections.mockResolvedValue([
       { type: 'LANIAKEA_RECAP', entityId: 0, data: { count: 4 } },
-      { type: 'FORUM_SOLUTION', entityId: 7, data: { title: 'Loops' } },
       { type: 'SUPPORT_REPLY', entityId: 3, data: { title: 'Login' } },
       { type: 'CONNECTION_ACCEPTED', entityId: 12, data: null },
-      { type: 'FORUM_REPLY', entityId: 7, data: { title: 'Loops', count: 2 } },
-      { type: 'FORUM_REPLY', entityId: 2, data: { title: 'Arrays' } },
+      { type: 'SUPPORT_REPLY', entityId: 2, data: { title: 'Arrays' } },
       { type: 'SUPPORT_STATUS', entityId: 3, data: { title: 'Login' } },
       { type: 'CONNECTION_REQUEST', entityId: 11, data: null },
       { type: 'LANIAKEA_RECAP', entityId: 0, data: { count: 1 } },
@@ -239,11 +222,10 @@ describe('notifications.service unread sections', () => {
     const page = await getPage(10, 20);
     expect(mockRepo.listUnreadSections).toHaveBeenCalledWith(10);
     expect(page.sections).toEqual({
-      forum: [
-        { entityId: 7, title: 'Loops' },
+      support: [
+        { entityId: 3, title: 'Login' },
         { entityId: 2, title: 'Arrays' },
       ],
-      support: [{ entityId: 3, title: 'Login' }],
       connections: 2,
       laniakea: 4,
     });
@@ -263,8 +245,12 @@ describe('notifications.service unread sections', () => {
   it('markSectionRead reads the section by its types and pushes the counts', async () => {
     mockRepo.markSectionRead.mockResolvedValue(2);
     mockRepo.countUnread.mockResolvedValue(1);
-    await markSectionRead(10, 'forum', 7);
-    expect(mockRepo.markSectionRead).toHaveBeenCalledWith(10, ['FORUM_REPLY', 'FORUM_SOLUTION'], 7);
+    await markSectionRead(10, 'support', 7);
+    expect(mockRepo.markSectionRead).toHaveBeenCalledWith(
+      10,
+      ['SUPPORT_TICKET_NEW', 'SUPPORT_REPLY', 'SUPPORT_STATUS'],
+      7,
+    );
     expect(mockWs.pushToUser).toHaveBeenCalledWith(10, {
       channel: 'notification',
       type: 'unread-count',
