@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { VisitDay } from '@cyberstars/shared/visits';
 import { axisTicks } from './axisTicks';
 import { timeAxis } from './timeAxis';
+import { useWidth } from './useWidth';
 
 const H = 176;
 // The bottom holds two rows of dates: the days (or months) and under them the
@@ -12,23 +12,6 @@ const PAD = { top: 12, right: 16, bottom: 38, left: 30 };
 const TICK_Y = H - PAD.bottom + 16;
 const CONTEXT_Y = H - PAD.bottom + 31;
 const PLOT_H = H - PAD.top - PAD.bottom;
-
-// The chart is drawn at its real width, so the axis text stays 10px on a phone
-// instead of shrinking with a scaled viewBox.
-function useWidth(fallback: number) {
-  const ref = useRef<HTMLElement>(null);
-  const [width, setWidth] = useState(fallback);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof ResizeObserver === 'undefined') return;
-    const observer = new ResizeObserver(([entry]) => {
-      if (entry.contentRect.width) setWidth(entry.contentRect.width);
-    });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-  return [ref, width] as const;
-}
 
 // A week's day comes with its year, since the weekly ranges span a year or two.
 function shortDay(day: string, lang: string, withYear = false) {
