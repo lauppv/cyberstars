@@ -879,7 +879,6 @@
   "roles": {
     "FOUNDER": "Founder",
     "ADMIN": "Admin",
-    "MODERATOR": "Moderator",
     "USER": "User"
   },
   "almanac": {

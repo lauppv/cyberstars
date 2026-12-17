@@ -63,7 +63,7 @@ function inPreview(fn: () => void) {
   }
 }
 
-function signedInAs(role?: 'USER' | 'MODERATOR' | 'ADMIN' | 'FOUNDER') {
+function signedInAs(role?: 'USER' | 'ADMIN' | 'FOUNDER') {
   mockUseAuth.mockReturnValue(
     (role
       ? { isLoggedIn: true, isLoading: false, user: { role } }
@@ -214,7 +214,7 @@ describe('CoursesPage', () => {
         isLoading: false,
         refresh: vi.fn(),
       });
-      for (const role of [undefined, 'USER', 'MODERATOR', 'ADMIN', 'FOUNDER'] as const) {
+      for (const role of [undefined, 'USER', 'ADMIN', 'FOUNDER'] as const) {
         signedInAs(role);
         mockNavigate.mockClear();
         const opens = role === 'ADMIN' || role === 'FOUNDER';
@@ -247,7 +247,7 @@ describe('CoursesPage', () => {
         isLoading: false,
         refresh: vi.fn(),
       });
-      for (const role of [undefined, 'USER', 'MODERATOR', 'ADMIN', 'FOUNDER'] as const) {
+      for (const role of [undefined, 'USER', 'ADMIN', 'FOUNDER'] as const) {
         signedInAs(role);
         mockNavigate.mockClear();
         const opens = role === 'ADMIN' || role === 'FOUNDER';
@@ -301,7 +301,7 @@ describe('CoursesPage', () => {
       refresh: vi.fn(),
     });
     try {
-      for (const role of [undefined, 'USER', 'MODERATOR', 'ADMIN', 'FOUNDER'] as const) {
+      for (const role of [undefined, 'USER', 'ADMIN', 'FOUNDER'] as const) {
         signedInAs(role);
         mockNavigate.mockClear();
         const opens = role === 'ADMIN' || role === 'FOUNDER';

@@ -5,7 +5,7 @@ export interface ConversationParticipant {
   id: number;
   name: string;
   avatarUrl: string | null;
-  // A moderator, an admin or the founder, whom a student can't block
+  // An admin or the founder, whom a student can't block
   staff: boolean;
 }
 

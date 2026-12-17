@@ -28,7 +28,6 @@ describe('canAccessFeature', () => {
       expect(canAccessFeature(SAMPLE, 'ADMIN', true)).toBe(true);
       expect(canAccessFeature(SAMPLE, 'FOUNDER', true)).toBe(true);
       expect(canAccessFeature(SAMPLE, 'USER', true)).toBe(false);
-      expect(canAccessFeature(SAMPLE, 'MODERATOR', true)).toBe(false);
       expect(canAccessFeature(SAMPLE, undefined, true)).toBe(false);
     });
   });

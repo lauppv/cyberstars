@@ -2,7 +2,7 @@ import type { CodeLanguage } from './constants.js';
 import type { Interest } from './interests.js';
 import type { PlacementLevel } from './placement.js';
 
-export type UserRole = 'USER' | 'MODERATOR' | 'ADMIN' | 'FOUNDER';
+export type UserRole = 'USER' | 'ADMIN' | 'FOUNDER';
 
 // Admin-level privilege. FOUNDER is a superset of ADMIN, so every admin-gated
 // check must accept both. Use this instead of `role === 'ADMIN'` everywhere a
@@ -11,10 +11,10 @@ export function isAdmin(role: UserRole | undefined | null): boolean {
   return role === 'ADMIN' || role === 'FOUNDER';
 }
 
-// The team: moderators, admins and the founder. A student can't block them, so
-// a word from the team about the rules always gets through.
+// The team: the admins and the founder. A student can't block them, so a word
+// from the team about the rules always gets through.
 export function isStaff(role: UserRole | undefined | null): boolean {
-  return role === 'MODERATOR' || isAdmin(role);
+  return isAdmin(role);
 }
 
 export interface AuthenticatedUser {

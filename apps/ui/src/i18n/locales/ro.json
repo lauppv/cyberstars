@@ -920,7 +920,6 @@
   "roles": {
     "FOUNDER": "Fondator",
     "ADMIN": "Admin",
-    "MODERATOR": "Moderator",
     "USER": "Utilizator"
   },
   "almanac": {

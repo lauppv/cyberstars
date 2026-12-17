@@ -16,7 +16,7 @@ import { emailField, passwordField } from './schemas.js';
 
 // The sessions and the checks; the routes are in routes.test.ts
 
-type Role = 'USER' | 'MODERATOR' | 'ADMIN' | 'FOUNDER';
+type Role = 'USER' | 'ADMIN' | 'FOUNDER';
 
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
@@ -484,8 +484,8 @@ describe('requireAdmin', () => {
     expect(res.status).not.toHaveBeenCalled();
   });
 
-  it.each(['USER', 'MODERATOR'])('returns 403 for a %s', async (role) => {
-    store.role.mockResolvedValueOnce(role);
+  it('returns 403 for a USER', async () => {
+    store.role.mockResolvedValueOnce('USER');
     const { req, res, next } = makeAdminReq(7);
     await auth.requireAdmin(req, res, next);
     expect(res.status).toHaveBeenCalledWith(403);

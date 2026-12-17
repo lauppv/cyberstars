@@ -159,7 +159,7 @@ export function AdminPage() {
                     },
                   ]}
                 />
-                {/* Students signed in (no moderators, admins, founder or bots) and guests */}
+                {/* Students signed in (no admins, founder or bots) and guests */}
                 <StatsColumn
                   title={t('admin.onlineNow')}
                   lines={[
