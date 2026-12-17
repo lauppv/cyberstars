@@ -2,6 +2,12 @@ The shell splits what you type on spaces, and gives some signs a meaning of thei
 `$`, `*`, `(`, `)`, `&`, `;`. When a name or a text holds them, quotes tell the shell to
 leave them alone.
 
+The practice folder below holds one file, `my notes.txt`, with a space in its name. Try:
+
+```playground
+spaces
+```
+
 ```bash
 cat my notes.txt
 ```
@@ -11,13 +17,18 @@ cat: my: No such file or directory
 cat: notes.txt: No such file or directory
 ```
 
-The shell gave `cat` two names. Quoted, it is one:
+The shell gave `cat` two names. Quoted, it is one: `cat "my notes.txt"` prints
+`Call the bank on Monday.`, and so does `cat my\ notes.txt`.
 
 | Written          | The shell                                                    |
 | ---------------- | ------------------------------------------------------------ |
 | `"my notes.txt"` | keeps it one word, but still reads `$name` and `$( )` inside |
 | `'my notes.txt'` | keeps it one word and changes **nothing** inside             |
 | `my\ notes.txt`  | `\` takes away the meaning of the one character after it     |
+
+```playground
+dollar
+```
 
 ```bash
 echo "Price: $5"
