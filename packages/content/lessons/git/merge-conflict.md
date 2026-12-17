@@ -1,7 +1,7 @@
 ```message
-Camille: I changed the line in file1 on my branch, edit-file1. Can you merge it into main?
-Diego: Wait, I changed that same line too, on main!
-Maya: We talked about it: Camille's line wins. Merge it, and keep her version of file1.
+Camille: I capitalised the word in file1, on my branch capital-one.
+Diego: And I made it blue, on mine: blue-one.
+Maya: Both are good. I want both in main.
 ```
 
 What if both branches changed the **same lines**? Then Git can't know which version you
@@ -78,11 +78,11 @@ branch's.
 
 ---
 
-## Mission: One Version
+## Mission: Both Ideas
 
-Merge `edit-file1` into `main`, and keep Camille's line in `file1`.
+Merge both branches into `main`. `file1` must keep both changes, in one line.
 
 **Expected result**
 
-`main` has a merge commit, and its `file1` holds only `one, as Camille wrote it`, with
-no conflict markers left.
+Both branches are in `main`'s history, and `file1` is one line with both changes and no
+conflict markers.

@@ -1,7 +1,7 @@
 ```message
-Camille: Am schimbat rândul din file1 pe branch-ul meu, edit-file1. Îl poți face merge în main?
-Diego: Stai, am schimbat și eu același rând, pe main!
-Maya: Am vorbit despre asta: câștigă rândul Camillei. Fă merge și păstrează versiunea ei de file1.
+Camille: Am pus literă mare la cuvântul din file1, pe branch-ul meu, capital-one.
+Diego: Iar eu l-am făcut albastru, pe al meu: blue-one.
+Maya: Amândouă sunt bune. Le vreau pe amândouă în main.
 ```
 
 Și dacă ambele branch-uri au schimbat **aceleași rânduri**? Atunci Git nu poate ști ce
@@ -78,11 +78,12 @@ pe celălalt branch.
 
 ---
 
-## Misiune: O singură versiune
+## Misiune: Ambele idei
 
-Fă merge la `edit-file1` în `main` și păstrează rândul Camillei din `file1`.
+Fă merge la ambele branch-uri în `main`. `file1` trebuie să păstreze ambele schimbări,
+pe un singur rând.
 
 **Rezultat așteptat**
 
-`main` are un commit de merge, iar `file1` din el are doar `one, as Camille wrote it`,
-fără niciun marcaj de conflict rămas.
+Ambele branch-uri sunt în istoricul lui `main`, iar `file1` are un singur rând, cu ambele
+schimbări și fără marcaje de conflict.
