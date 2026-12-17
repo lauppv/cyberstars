@@ -356,12 +356,9 @@ function ProjectView({
   const nav = devMode && sidebar ? <DevModeNav /> : null;
   // and the bell last on the right of the code's bar, as the topbar has it
   const devBell = nav ? <DevModeBell /> : null;
-  // The language's projects, beside the sidebar's button, as on a lesson
-  const barButtons = (
-    <div className="flex items-center gap-1.5">
-      {nav}
-      <ContentsButton open={contentsOpen} onOpen={() => setContentsOpen(true)} />
-    </div>
+  // The language's projects, right after the bar's tabs, as on a lesson
+  const contentsButton = (
+    <ContentsButton open={contentsOpen} onOpen={() => setContentsOpen(true)} />
   );
   const devHSplit = useResizeSplit({
     axis: 'x',
@@ -490,9 +487,10 @@ function ProjectView({
       )}
 
       <PanelTabs
-        className="@2xl:hidden bg-[var(--glass)] pl-2"
+        className={`@2xl:hidden bg-[var(--glass)] ${nav ? 'pl-2' : ''}`}
         fill
-        lead={barButtons}
+        lead={nav}
+        after={contentsButton}
         tabs={[
           { key: 'project' as const, label: t('projects.tabProject') },
           { key: 'workspace' as const, label: t('lesson.tabCode') },
@@ -507,14 +505,15 @@ function ProjectView({
             style={{ '--split': `${hSplitShown.size}%` } as CSSProperties}
             className={`${activeTab === 'project' ? 'flex' : 'hidden'} @2xl:flex w-full @2xl:w-[var(--split)] @2xl:flex-none min-w-0 flex-col bg-[var(--panel-bg)]`}
           >
-            {/* Its bar, as a lesson's: the contents button, and with no topbar
-                in dev mode the sidebar's button before it */}
+            {/* Its bar, as a lesson's: the contents button after the tab, and
+                with no topbar in dev mode the sidebar's button before it */}
             <PanelTabs
               className="hidden @2xl:flex shrink-0 px-3"
               tabs={[{ key: 'project' as const, label: t('projects.tabProject') }]}
               active="project"
               onSelect={() => {}}
-              lead={barButtons}
+              lead={nav}
+              after={contentsButton}
             />
             <div className="flex-1 min-h-0 overflow-y-auto">
               <div className="px-9 py-8">

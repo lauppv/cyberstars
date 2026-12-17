@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { DIFF_COLORS, type Difficulty } from '../../constants/difficulty';
@@ -10,8 +10,8 @@ export interface SetRowProps {
   done: boolean;
   // The next one to do in a course: its number ringed in the accent
   next?: boolean;
-  // The lesson, challenge or project the drawer was opened from: shaded, and
-  // scrolled to when the drawer opens
+  // The lesson, challenge or project the drawer was opened from: an accent
+  // bar on its left and a tint
   current?: boolean;
   // A challenge's or a project's difficulty: its number in that colour and a pill
   difficulty?: Difficulty;
@@ -35,19 +35,14 @@ export function SetRow({
   order,
 }: SetRowProps) {
   const { t } = useTranslation();
-  const ref = useRef<HTMLAnchorElement>(null);
-  useEffect(() => {
-    if (current) ref.current?.scrollIntoView?.({ block: 'center' });
-  }, [current]);
   const dc = difficulty ? DIFF_COLORS[difficulty] : null;
   const markStyle: CSSProperties | undefined =
     !done && !next && dc ? { background: dc.bg, color: dc.text } : undefined;
   return (
     <Link
-      ref={ref}
       to={to}
       aria-current={current ? 'page' : undefined}
-      className={`set-row relative flex items-center gap-3 px-3 py-2.5 rounded-[var(--radius-sm)] hover:bg-[var(--surface)] transition text-[var(--text)] no-underline group ${next ? 'ch-is-next' : ''} ${current ? 'bg-[var(--surface)]' : ''}`}
+      className={`set-row relative flex items-center gap-3 px-3 py-2.5 rounded-[var(--radius-sm)] hover:bg-[var(--surface)] transition text-[var(--text)] no-underline group ${next ? 'ch-is-next' : ''} ${current ? 'set-row-current' : ''}`}
       style={{ animationDelay: `${0.05 + Math.min(order, 20) * 0.04}s` }}
     >
       <span
