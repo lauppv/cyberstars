@@ -10,6 +10,30 @@
       "expected": "f40297bf (Sofia Rossi     2026-03-09 09:40:00 +0000 10)   <footer>Made by the CyberStars team.</footer>\n9ee20d7e (Maya Thompson   2026-03-10 11:15:00 +0000  9)   <p>Learn to code in your browser, for free.</p>",
       "match": "contains",
       "label": "git blame a arătat cine a schimbat ultimul fiecare rând din index.html"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars show HEAD:index.html | grep -c 'team.</footer>'",
+      "expected": "0",
+      "label": "Punctul a dispărut"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars show HEAD:index.html | grep -c 'Made by the CyberStars team</footer>'",
+      "expected": "1",
+      "label": "În rest, footer-ul e la fel"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars diff 9ee20d7 HEAD | grep -c \"^[-+][^-+]\"",
+      "expected": "2",
+      "label": "Commit-ul tău schimbă doar rândul ăla"
+    },
+    {
+      "kind": "command_output",
+      "cmd": "git -C cyberstars status --porcelain | wc -l",
+      "expected": "0",
+      "label": "Totul e salvat într-un commit"
     }
   ]
 }
