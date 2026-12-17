@@ -1,3 +1,3 @@
-git checkout -b contact-page
-git add contact.html
-git commit -m "Add the contact page"
+git checkout -b add-file4
+git add file4
+git commit -m "Add file4"

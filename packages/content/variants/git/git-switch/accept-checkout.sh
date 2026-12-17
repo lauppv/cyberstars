@@ -1,2 +1,2 @@
-git checkout new-footer
-grep footer index.html
+git checkout edit-file2
+grep links file2
