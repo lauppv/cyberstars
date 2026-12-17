@@ -308,9 +308,8 @@ async function checkTerminalLesson(
   for (const name of playgroundsOf(dir, slug)) {
     const owner = `check:${courseKey}:${process.pid}`;
     try {
-      const { sessionId, repo } = await createPlaygroundSession(courseKey, slug, name, owner);
+      const { sessionId } = await createPlaygroundSession(courseKey, slug, name, owner);
       await destroySession(sessionId, owner);
-      if (repo?.kind === 'unreadable') throw new Error('its repository could not be read');
       console.log(`  ok    playground ${name}`);
     } catch (err) {
       wrong++;

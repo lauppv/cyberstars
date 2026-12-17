@@ -90,10 +90,9 @@ interface Session {
   keeperId?: number;
   // What makes it the session that keeps them (`keepers`)
   keepClaim?: object;
-  // A Git lesson's: every answer carries the repository's picture
+  // A Git lesson's: the repository is read after every command, for the tutor
   git?: boolean;
-  // That picture as the last read left it, the one on the student's screen,
-  // which the tutor gets too
+  // The repository as the last read left it
   repo?: GitRepoView;
   // One with a file panel: every answer carries the home folder's files
   filePanel?: boolean;
@@ -248,7 +247,6 @@ export function createPlaygroundSession(
 ): Promise<TerminalSessionInfo> {
   return named(
     startSession(loadPlayground(courseKey, lessonSlug, name), ownerKey, guestIp, {
-      git: courseKey === GIT_COURSE_KEY,
       playground: true,
       beside: { courseKey, lessonSlug },
     }),
@@ -356,7 +354,6 @@ async function startSession(
   }: SessionKind,
 ): Promise<TerminalSessionInfo> {
   let cwd = kept?.cwd ?? setup?.cwd ?? '/home/student';
-  let repo: GitRepoView | undefined;
   let files: TerminalFilesView | undefined;
 
   let owned = [...sessions].filter(([, s]) => s.ownerKey === ownerKey);
@@ -479,7 +476,7 @@ async function startSession(
       10_000,
       cwd,
     );
-    if (git) repo = await readRepo(session, cwd);
+    if (git) await readRepo(session, cwd);
     if (session.filePanel) files = await listFiles(containerId);
   } catch (err) {
     void destroySession(sessionId);
@@ -490,7 +487,7 @@ async function startSession(
 
   startGC();
 
-  return { sessionId, cwd, intro: setup?.intro, ...(repo && { repo }), ...(files && { files }) };
+  return { sessionId, cwd, intro: setup?.intro, ...(files && { files }) };
 }
 
 function keepPrinted(session: Session, at: number, output: string): void {
@@ -733,11 +730,9 @@ function stopLeftovers(session: Session): Promise<void> {
 
 // `git status` runs the clean filters the student's .gitattributes and config
 // name, so whatever they start in the background is stopped after the read too
-async function readRepo(session: Session, cwd: string): Promise<GitRepoView> {
-  const repo = await readGitState(session.containerId, cwd);
+async function readRepo(session: Session, cwd: string): Promise<void> {
+  session.repo = await readGitState(session.containerId, cwd);
   await stopLeftovers(session);
-  session.repo = repo;
-  return repo;
 }
 
 export async function execCommand(
@@ -776,7 +771,6 @@ export async function execCommand(
     let printed: string | null = null;
     let newCwd = session.cwd;
     let packed: Packed;
-    let repo: GitRepoView | undefined;
     let files: TerminalFilesView | undefined;
     try {
       try {
@@ -805,7 +799,7 @@ export async function execCommand(
       packed = await packFiles(session);
       // So is the read of a Git lesson's repository, in the folder the
       // command left the student in
-      if (session.git) repo = await readRepo(session, newCwd);
+      if (session.git) await readRepo(session, newCwd);
       // And the list of the files beside it
       if (session.filePanel) files = await listFiles(session.containerId);
     } finally {
@@ -820,7 +814,6 @@ export async function execCommand(
       output,
       cwd: newCwd,
       ...(notKept && { notKept }),
-      ...(repo && { repo }),
       ...(files && { files }),
     };
   } finally {
@@ -885,13 +878,12 @@ export async function saveSessionFile(
     let written: Awaited<ReturnType<typeof writeFile>>;
     let packed: Packed = null;
     let files: TerminalFilesView;
-    let repo: GitRepoView | undefined;
     try {
       written = await writeFile(session.containerId, path, content, expected);
       if (!written.saved) return written;
       packed = await packFiles(session);
       files = await listFiles(session.containerId);
-      if (session.git) repo = await readRepo(session, session.cwd);
+      if (session.git) await readRepo(session, session.cwd);
     } finally {
       releaseSlot();
     }
@@ -900,7 +892,6 @@ export async function saveSessionFile(
       saved: true,
       version: written.version,
       files,
-      ...(repo && { repo }),
       ...(notKept && { notKept }),
     };
   } finally {

@@ -45,8 +45,6 @@ export interface TerminalSessionInfo {
   sessionId: string;
   cwd: string;
   intro?: string;
-  // A Git lesson's repository as the session starts
-  repo?: GitRepoView;
   // The home folder's files as the session starts, when it has a file panel
   files?: TerminalFilesView;
 }
@@ -90,7 +88,7 @@ export type TerminalFileRead =
   | { kind: 'tooBig' | 'binary' | 'gone' | 'cannotOpen' };
 
 // A save: the file's new version and, as after a command, the home folder's
-// files, a Git lesson's repository and whether a project kept its files; or
+// files and whether a project kept its files; or
 // why it wasn't saved. `changed`: the file isn't the version the editor
 // started from (a command changed or removed it); `gone`: its folder isn't
 // there any more; `readOnly`: the student took away the right to write it;
@@ -100,7 +98,6 @@ export type TerminalFileSave =
       saved: true;
       version: string;
       files: TerminalFilesView;
-      repo?: GitRepoView;
       notKept?: TerminalExecResult['notKept'];
     }
   | {
@@ -110,7 +107,7 @@ export type TerminalFileSave =
 
 // ---------------------------------------------------------------------------
 // The Git course's picture of the repository the student is in, read in the
-// sandbox after every command. It all comes from the student's repository, so
+// sandbox after every command, for the tutor. It all comes from the student's repository, so
 // names, messages and paths are shown as text only, and the server cuts them
 // and their number (GIT_VIEW_LIMITS).
 // ---------------------------------------------------------------------------
@@ -192,8 +189,6 @@ export interface TerminalExecResult {
   // command: past the size kept, a file the student can't read, a newer
   // session of the project (another tab) keeping them, or the save failed
   notKept?: 'tooBig' | 'unreadable' | 'elsewhere' | 'failed';
-  // A Git lesson's repository after the command
-  repo?: GitRepoView;
   // The home folder's files after the command, when it has a file panel
   files?: TerminalFilesView;
 }
