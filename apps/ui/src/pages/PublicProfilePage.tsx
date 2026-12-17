@@ -455,7 +455,7 @@ export function PublicProfilePage() {
                   value={profile.role}
                   options={roles}
                   onChange={changeRole}
-                  optionLabel={(r) => t(`forum.roles.${r}`)}
+                  optionLabel={(r) => t(`roles.${r}`)}
                   ariaLabel={t('publicProfile.role')}
                 />
               </div>

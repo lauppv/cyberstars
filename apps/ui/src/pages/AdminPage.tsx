@@ -143,7 +143,7 @@ export function AdminPage() {
                   title={t('admin.accountsPerRole')}
                   lines={[
                     ...(['USER', 'FOUNDER', 'ADMIN'] as const).map((role) => ({
-                      label: t(`forum.roles.${role}`),
+                      label: t(`roles.${role}`),
                       value: stats.users.byRole[role],
                     })),
                     { label: t('admin.bots'), value: stats.users.byRole.BOT },

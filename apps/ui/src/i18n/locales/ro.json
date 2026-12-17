@@ -909,17 +909,23 @@
     "lessonSubject": "Feedback lecție: {{title}} ({{path}})",
     "questionSubject": "Întrebare Laniakea: {{planet}} ({{path}})"
   },
+  "timeAgo": {
+    "justNow": "chiar acum",
+    "minAgo": "acum {{count}} min",
+    "hourAgo_one": "acum o oră",
+    "hourAgo_few": "acum {{count}} ore",
+    "hourAgo_other": "acum {{count}} de ore",
+    "dayAgo_one": "acum o zi",
+    "dayAgo_few": "acum {{count}} zile",
+    "dayAgo_other": "acum {{count}} de zile"
+  },
+  "roles": {
+    "FOUNDER": "Fondator",
+    "ADMIN": "Admin",
+    "MODERATOR": "Moderator",
+    "USER": "Utilizator"
+  },
   "forum": {
-    "time": {
-      "justNow": "chiar acum",
-      "minAgo": "acum {{count}} min",
-      "hourAgo_one": "acum o oră",
-      "hourAgo_few": "acum {{count}} ore",
-      "hourAgo_other": "acum {{count}} de ore",
-      "dayAgo_one": "acum o zi",
-      "dayAgo_few": "acum {{count}} zile",
-      "dayAgo_other": "acum {{count}} de zile"
-    },
     "share": {
       "title": "Partajează pe forum",
       "threadTitle": "Titlu",
@@ -933,12 +939,6 @@
       "posting": "Se publică...",
       "loadError": "Nu s-au putut încărca categoriile.",
       "postError": "Nu s-a putut publica pe forum. Încearcă din nou."
-    },
-    "roles": {
-      "FOUNDER": "Fondator",
-      "ADMIN": "Admin",
-      "MODERATOR": "Moderator",
-      "USER": "Utilizator"
     },
     "groups": {
       "Community": "Comunitate",

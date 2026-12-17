@@ -32,12 +32,12 @@ import { Avatar } from '../components/ui/Avatar';
 function timeAgo(iso: string): string {
   const diff = Date.now() - new Date(iso).getTime();
   const mins = Math.floor(diff / 60000);
-  if (mins < 1) return i18next.t('forum.time.justNow');
-  if (mins < 60) return i18next.t('forum.time.minAgo', { count: mins });
+  if (mins < 1) return i18next.t('timeAgo.justNow');
+  if (mins < 60) return i18next.t('timeAgo.minAgo', { count: mins });
   const hrs = Math.floor(mins / 60);
-  if (hrs < 24) return i18next.t('forum.time.hourAgo', { count: hrs });
+  if (hrs < 24) return i18next.t('timeAgo.hourAgo', { count: hrs });
   const days = Math.floor(hrs / 24);
-  if (days < 30) return i18next.t('forum.time.dayAgo', { count: days });
+  if (days < 30) return i18next.t('timeAgo.dayAgo', { count: days });
   return new Date(iso).toLocaleDateString(i18next.language);
 }
 
@@ -57,7 +57,7 @@ const ROLE_CLS: Record<UserRole, string> = {
 
 function RoleBadge({ role }: { role: UserRole }) {
   const { t } = useTranslation();
-  return <span className={`role-badge ${ROLE_CLS[role]}`}>{t(`forum.roles.${role}`)}</span>;
+  return <span className={`role-badge ${ROLE_CLS[role]}`}>{t(`roles.${role}`)}</span>;
 }
 
 /** Mirror of the server-side permission rule (server is authoritative). */
@@ -906,7 +906,7 @@ function PostCard({
           >
             {roles.map((r) => (
               <option key={r} value={r}>
-                {t(`forum.roles.${r}`)}
+                {t(`roles.${r}`)}
               </option>
             ))}
           </select>

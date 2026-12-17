@@ -872,13 +872,19 @@
     "lessonSubject": "Lesson feedback: {{title}} ({{path}})",
     "questionSubject": "Laniakea question: {{planet}} ({{path}})"
   },
+  "timeAgo": {
+    "justNow": "just now",
+    "minAgo": "{{count}}m ago",
+    "hourAgo": "{{count}}h ago",
+    "dayAgo": "{{count}}d ago"
+  },
+  "roles": {
+    "FOUNDER": "Founder",
+    "ADMIN": "Admin",
+    "MODERATOR": "Moderator",
+    "USER": "User"
+  },
   "forum": {
-    "time": {
-      "justNow": "just now",
-      "minAgo": "{{count}}m ago",
-      "hourAgo": "{{count}}h ago",
-      "dayAgo": "{{count}}d ago"
-    },
     "share": {
       "title": "Share to forum",
       "threadTitle": "Title",
@@ -892,12 +898,6 @@
       "posting": "Posting...",
       "loadError": "Could not load categories.",
       "postError": "Could not post to the forum. Try again."
-    },
-    "roles": {
-      "FOUNDER": "Founder",
-      "ADMIN": "Admin",
-      "MODERATOR": "Moderator",
-      "USER": "User"
     },
     "groups": {
       "Community": "Community",
