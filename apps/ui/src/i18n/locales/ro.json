@@ -853,6 +853,10 @@
       {
         "title": "Fii tu însuți",
         "desc": "Nu te da drept alt cursant sau drept admin."
+      },
+      {
+        "title": "Joc cinstit",
+        "desc": "Un singur cont de persoană. Câștigă XP-ul și locul în clasament rezolvând lecții, nu cu conturi în plus sau scripturi."
       }
     ],
     "tutorPrivacyTitle": "Tutorul și datele tale",
