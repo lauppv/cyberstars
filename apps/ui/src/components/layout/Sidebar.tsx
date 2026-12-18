@@ -39,7 +39,7 @@ import { FIRST_STEPS_LESSONS, LANIAKEA_COURSE } from '@cyberstars/shared/laniake
 import { firstSteps } from '../laniakea/firstSteps';
 import { isAdmin } from '@cyberstars/shared/auth';
 import { canAccessFeature, PREVIEW_FEATURES } from '@cyberstars/shared/features';
-import { NEW_TONE, isMarkedNew } from '../../constants/newMarks';
+import { NEW_TONE, coursesHaveNews, isMarkedNew } from '../../constants/newMarks';
 
 // "wide" is a sidebar that was left open, unfolded only where there is room
 // for it beside the page
@@ -375,7 +375,7 @@ export function Sidebar({
             to="/courses"
             icon={BookOpen}
             label={t('nav.courses')}
-            tag={isMarkedNew('webDevelopment') ? <NewTag /> : undefined}
+            tag={coursesHaveNews() ? <NewTag /> : undefined}
             onNavigate={onNavigate}
           />
           <NavItem
