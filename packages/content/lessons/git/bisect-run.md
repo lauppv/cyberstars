@@ -11,7 +11,8 @@ means good, 1 means bad.
 Try it in the playground. It holds the practice repository of the last lesson, whose
 heading lost its colour, and a script in the home folder, `~/colour-check.sh`, with one
 line: `grep -q "color:" colours.css`. `grep -q` prints nothing and only gives back 0
-when it finds the text, 1 when it doesn't.
+when it finds the text, 1 when it doesn't. One `echo` wrote it:
+`echo 'grep -q "color:" colours.css' > ~/colour-check.sh`.
 
 ```playground
 broken-colour
