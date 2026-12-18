@@ -272,7 +272,7 @@ describe('CoursesPage', () => {
     }
   });
 
-  it('once launched shows Git like any other course', () => {
+  it('once launched shows Git like any other course, marked New', () => {
     const original = PREVIEW_FEATURES.gitCourse;
     PREVIEW_FEATURES.gitCourse = false;
     try {
@@ -285,6 +285,7 @@ describe('CoursesPage', () => {
       });
       renderPage('/courses/git');
       expect(within(setCard('Git')).queryByText('Coming soon')).toBeNull();
+      expect(within(setCard('Git')).getByText('New')).toBeInTheDocument();
       expect(screen.getByRole('link', { name: /Meet Git/ })).toBeInTheDocument();
     } finally {
       PREVIEW_FEATURES.gitCourse = original;

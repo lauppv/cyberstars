@@ -111,9 +111,10 @@ describe('FeaturesSection', () => {
     );
   });
 
-  it('shows Git without Coming soon once the course is launched, its picture a merge and the graph it draws', () => {
+  it('shows Git as New once the course is launched, its picture a merge and the graph it draws', () => {
     renderSection();
     const row = parts().getByRole('heading', { name: 'Git' }).closest('li')!;
+    expect(within(row).getByText('New')).toBeDefined();
     expect(within(row).queryByText('Coming soon')).toBeNull();
     const picture = within(row).getByRole('img', { name: /A Git lesson: git merge/ });
     expect(picture).toHaveTextContent(
