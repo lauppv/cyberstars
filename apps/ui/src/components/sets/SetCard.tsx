@@ -70,9 +70,12 @@ export function SetCard({
         {/* The title sits in the middle row, level with the side sets'
         titles on every turn: what is over it or under it (a progress bar,
         Continue) grows away from it, and only lifts it when the rest would
-        not fit over the dots (the same room on top keeps the middle) */}
+        not fit over the dots (the same room on top keeps the middle). The
+        grid starts 20dvh over the window, so its middle sits 10dvh over the
+        window's middle, as the side names do; the part over the window only
+        holds the room on top */}
         <div
-          className={`relative h-full grid grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto_1fr] justify-items-center py-14 text-center w-full max-w-[520px] px-6 ${
+          className={`relative grid grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto_1fr] justify-items-center self-start -mt-[20dvh] h-[calc(100%+20dvh)] py-14 text-center w-full max-w-[520px] px-6 ${
             dimmed ? 'opacity-70' : ''
           }`}
           style={{ '--course': color } as CSSProperties}
@@ -94,7 +97,8 @@ export function SetCard({
           middle zone's width (less the mark and the padding), never from the
           window's. New sits on its right, outside the heading's name. The
           25px over it put its middle where the side names' first line has
-          its own (their top sits on the window's middle, one 25px line) */}
+          its own (their top sits 10dvh over the window's middle, one 25px
+          line) */}
           <div className="max-w-full mt-[25px] flex items-center justify-center gap-3">
             <h2 className="m-0 min-w-0 flex items-center gap-3 whitespace-nowrap text-[clamp(1rem,calc((100cqi-6rem)/12),2.125rem)] leading-[1.2] font-bold tracking-[-0.02em]">
               <CourseMark courseKey={setKey} size={36} />
@@ -322,9 +326,10 @@ function SideSet({
         </div>
       </div>
       {/* The arrow keeps one place whatever the name's length: the name hangs
-      below the window's middle, the arrow just above it */}
+      from 10dvh over the window's middle (the front title is level with it),
+      the arrow just above it */}
       <div
-        className={`absolute top-1/2 max-w-[80%] [text-shadow:0_1px_10px_rgb(0_0_0/0.85)] ${
+        className={`absolute top-[calc(50%-10dvh)] max-w-[80%] [text-shadow:0_1px_10px_rgb(0_0_0/0.85)] ${
           prev ? 'right-[10%] text-right' : 'left-[10%]'
         }`}
       >
