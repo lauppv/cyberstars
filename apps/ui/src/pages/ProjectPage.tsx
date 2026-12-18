@@ -39,7 +39,8 @@ import { useCodeExecution } from '../hooks/useCodeExecution';
 import { useGamification } from '../hooks/useGamification';
 import { AchievementToast } from '../components/gamification/AchievementToast';
 import { useResizeSplit } from '../hooks/useResizeSplit';
-import { useDevMode, useDevTutorRoom } from '../hooks/useDevMode';
+import { useDevMode } from '../hooks/useDevMode';
+import { DevModeWindow } from '../components/layout/DevModeWindow';
 import { useTerminalSession } from '../hooks/useTerminalSession';
 import { hasDeviceCode, useProjectCode } from '../hooks/useProjectCode';
 import { courseLabel, courseMeta } from '../constants/courses';
@@ -351,7 +352,6 @@ function ProjectView({
   // Dev mode, as on a lesson: the whole window from 768px up, the sidebar
   // floating over it, and the lesson's own splits, kept on the device
   const devMode = useDevMode();
-  const devRight = useDevTutorRoom(tutor);
   useFloatingSidebar(devMode);
   const sidebar = useSidebar();
   const nav = devMode && sidebar ? <DevModeNav /> : null;
@@ -474,9 +474,10 @@ function ProjectView({
   );
 
   return (
-    <div
+    <DevModeWindow
+      on={devMode}
+      tutor={tutor}
       className={`${devMode ? 'fixed inset-y-0 left-0 z-[60] @container bg-[var(--page-bg)]' : 'h-screen bg-transparent'} flex flex-col text-[var(--text)] overflow-hidden`}
-      style={devMode ? { right: devRight } : undefined}
     >
       {!devMode && (
         <Topbar
@@ -746,7 +747,7 @@ function ProjectView({
           onClose={() => setContentsOpen(false)}
         />
       )}
-    </div>
+    </DevModeWindow>
   );
 }
 

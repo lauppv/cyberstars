@@ -79,6 +79,22 @@ export function useTutorWidth() {
   return { width: clampWidth(chosen, viewport), viewport, dragging: drag };
 }
 
+/**
+ * One value worked out from the panel's width and the window's. The caller
+ * renders again only when that value changes, so a page that needs the
+ * panel's room alone stays still while the window is resized with the
+ * panel closed. `select` must return a number, a string or a boolean.
+ */
+export function useTutorWidthValue<T extends number | string | boolean>(
+  select: (width: number, viewport: number) => T,
+): T {
+  return useSyncExternalStore(
+    subscribe,
+    () => select(clampWidth(currentWidth(), window.innerWidth), window.innerWidth),
+    () => select(TUTOR_WIDTH, WIDE),
+  );
+}
+
 /** Starts a drag of the panel's left edge; the width is kept when it ends. */
 export function dragTutorWidth(e: React.PointerEvent) {
   e.preventDefault();

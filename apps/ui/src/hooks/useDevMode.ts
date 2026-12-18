@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { tutorRoom, useTutorWidth } from '../components/tutor/tutorWidth';
+import { tutorRoom, useTutorWidthValue } from '../components/tutor/tutorWidth';
 
 // A phone has no room for three panels, so dev mode starts at a tablet
 const WIDE = '(min-width: 768px)';
@@ -34,6 +34,5 @@ export function devTutorRoom(
 
 /** How far from the right dev mode's window stops, in px, for the tutor's panel. */
 export function useDevTutorRoom(tutor: { open: boolean; historyOpen: boolean } | null): number {
-  const { width, viewport } = useTutorWidth();
-  return devTutorRoom(tutor, width, viewport);
+  return useTutorWidthValue((width, viewport) => devTutorRoom(tutor, width, viewport));
 }
