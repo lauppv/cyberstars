@@ -4,7 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useTutor } from '../../context/TutorContext';
 import { TutorPanel } from '../tutor/TutorPanel';
 import { TutorWelcomeBack } from '../tutor/TutorWelcomeBack';
-import { tutorRoom, useTutorWidth } from '../tutor/tutorWidth';
+import { tutorRoom, useTutorWidthValue } from '../tutor/tutorWidth';
 import { RunWaitNotice } from '../code/RunWaitNotice';
 import { Sidebar, type SidebarState } from './Sidebar';
 
@@ -25,6 +25,39 @@ const ROOM: Record<SidebarState, string> = {
 
 // The sidebar's width while it pushes the page aside
 const SIDEBAR_WIDTH = 240;
+
+// The page's box, pushed aside by the sidebar and the tutor's panel. Only
+// this box follows the panel's width, so a drag of its edge or a resized
+// window leaves the shell and the panel alone
+function PageRoom({
+  sidebar,
+  tutorOpen,
+  historyOpen,
+  children,
+}: {
+  sidebar: SidebarState;
+  tutorOpen: boolean;
+  historyOpen: boolean;
+  children: ReactNode;
+}) {
+  // The tutor's panel and its history push the page aside as far as they
+  // leave it room (tutorRoom); the sidebar takes its share only where it
+  // pushes the page too, from 768px
+  const push = useTutorWidthValue((width, viewport) =>
+    tutorOpen
+      ? tutorRoom(viewport, sidebar === 'closed' ? 0 : SIDEBAR_WIDTH, width, historyOpen)
+      : 0,
+  );
+  const dragging = useTutorWidthValue((_width, _viewport, drag) => drag);
+  return (
+    <div
+      className={`@container min-h-full ${dragging ? '' : 'transition-[padding] duration-200'} ${ROOM[sidebar]}`}
+      style={push ? { paddingRight: push } : undefined}
+    >
+      {children}
+    </div>
+  );
+}
 
 interface SidebarControl {
   state: SidebarState;
@@ -74,7 +107,6 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { isLoggedIn, isLoading, user } = useAuth();
   const tutor = useTutor();
   const tutorOpen = tutor?.open ?? false;
-  const tutorWidth = useTutorWidth();
   const [remembered] = useState(readRemembered);
   const [toggled, setToggled] = useState<boolean | null>(null);
   const [floating, setFloatingState] = useState(false);
@@ -149,17 +181,6 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   // A floating sidebar lies over the page, so the page keeps its room
   const room: SidebarState = floating ? 'closed' : state;
-  // The tutor's panel and its history push the page aside as far as they
-  // leave it room (tutorRoom); the sidebar takes its share only where it
-  // pushes the page too, from 768px
-  const tutorPush = tutorOpen
-    ? tutorRoom(
-        tutorWidth.viewport,
-        room === 'closed' ? 0 : SIDEBAR_WIDTH,
-        tutorWidth.width,
-        tutor?.historyOpen ?? false,
-      )
-    : 0;
 
   return (
     <SidebarContext.Provider value={{ state, toggle, setFloating }}>
@@ -181,12 +202,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         />
       )}
       <Sidebar state={state} floating={floating} onNavigate={leave} />
-      <div
-        className={`@container min-h-full ${tutorWidth.dragging ? '' : 'transition-[padding] duration-200'} ${ROOM[room]}`}
-        style={tutorPush ? { paddingRight: tutorPush } : undefined}
-      >
+      <PageRoom sidebar={room} tutorOpen={tutorOpen} historyOpen={tutor?.historyOpen ?? false}>
         {children}
-      </div>
+      </PageRoom>
       {tutorOpen && <TutorPanel />}
       <TutorWelcomeBack />
       <RunWaitNotice />

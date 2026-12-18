@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { act, fireEvent, render, renderHook } from '@testing-library/react';
 import {
   clampWidth,
@@ -82,6 +82,27 @@ describe('useTutorWidth', () => {
 });
 
 describe('dragging the edge', () => {
+  // Frames drawn only when a test says so
+  let frames: FrameRequestCallback[] = [];
+  const drawFrame = () =>
+    act(() => {
+      const due = frames;
+      frames = [];
+      due.forEach((cb) => cb(0));
+    });
+
+  beforeEach(() => {
+    frames = [];
+    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => frames.push(cb));
+    vi.stubGlobal('cancelAnimationFrame', () => {
+      frames = [];
+    });
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   it('follows the pointer from the right edge and keeps the width once it ends', () => {
     const { result } = renderHook(() => useTutorWidth());
     const { getByTestId } = render(<Edge />);
@@ -90,6 +111,7 @@ describe('dragging the edge', () => {
     act(() => {
       window.dispatchEvent(new MouseEvent('pointermove', { clientX: 780 }));
     });
+    drawFrame();
     expect(result.current.width).toBe(500);
     expect(localStorage.getItem(KEY)).toBeNull();
     act(() => {
@@ -106,6 +128,7 @@ describe('dragging the edge', () => {
     act(() => {
       window.dispatchEvent(new MouseEvent('pointermove', { clientX: 100 }));
     });
+    drawFrame();
     expect(result.current.width).toBe(640);
     act(() => {
       window.dispatchEvent(new MouseEvent('pointermove', { clientX: 1270 }));
@@ -113,6 +136,29 @@ describe('dragging the edge', () => {
     });
     expect(result.current.width).toBe(320);
     expect(localStorage.getItem(KEY)).toBe('320');
+  });
+
+  it('renders once a frame however often the pointer moves', () => {
+    let renders = 0;
+    renderHook(() => {
+      renders += 1;
+      return useTutorWidth();
+    });
+    const { getByTestId } = render(<Edge />);
+    fireEvent.pointerDown(getByTestId('edge'), { clientX: 880 });
+    const before = renders;
+    act(() => {
+      for (const x of [860, 840, 820, 800, 780]) {
+        window.dispatchEvent(new MouseEvent('pointermove', { clientX: x }));
+      }
+    });
+    expect(renders).toBe(before);
+    drawFrame();
+    expect(renders).toBe(before + 1);
+    act(() => {
+      window.dispatchEvent(new MouseEvent('pointerup'));
+    });
+    expect(localStorage.getItem(KEY)).toBe('500');
   });
 
   it('goes back to 400px and forgets the kept width on reset', () => {

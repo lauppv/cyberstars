@@ -141,13 +141,52 @@ function Answer({
   );
 }
 
+// The panel's box and its left edge. Only this box follows the width, so a
+// drag of the edge leaves the conversation inside alone: its children come
+// from TutorPanel and stay the same while the width changes
+function TutorFrame({
+  label,
+  resizeLabel,
+  onClose,
+  children,
+}: {
+  label: string;
+  resizeLabel: string;
+  onClose: () => void;
+  children: ReactNode;
+}) {
+  const { width, dragging } = useTutorWidth();
+  return (
+    <aside
+      aria-label={label}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') onClose();
+      }}
+      // Over dev mode's window (z-60), under the tour and the modals
+      className="fixed inset-y-0 right-0 z-[70] w-full md:w-[var(--tutor-w)] flex flex-col bg-[var(--bg2)] border-l border-[var(--border)]"
+      style={{ '--tutor-w': `${width}px` } as CSSProperties}
+    >
+      {/* Its left edge drags it wider or narrower, a double click puts its
+          400px back; a phone's panel covers the screen and has none */}
+      <ResizeHandle
+        axis="x"
+        onPointerDown={dragTutorWidth}
+        onDoubleClick={resetTutorWidth}
+        dragging={dragging}
+        label={resizeLabel}
+        className="hidden md:block absolute inset-y-0 -left-[3px] z-20"
+      />
+      {children}
+    </aside>
+  );
+}
+
 export function TutorPanel() {
   const { t, i18n } = useTranslation();
   const tutor = useTutor()!;
   const { messages, pending, failure } = tutor;
   const { summary, refresh } = useUsage();
   const firstName = useAuth().user?.name?.trim().split(/\s+/)[0];
-  const { width, dragging } = useTutorWidth();
   const [draft, setDraft] = useState('');
   const [noticeClosedFor, setNoticeClosedFor] = useState(closedNotice);
   // A delete or an earlier page that failed, kept with the conversation it
@@ -266,26 +305,8 @@ export function TutorPanel() {
   const onInAppLink = tutor.lesson ? null : tutor.close;
 
   return (
-    <aside
-      aria-label={t('tutor.title')}
-      onKeyDown={(e) => {
-        if (e.key === 'Escape') tutor.close();
-      }}
-      // Over dev mode's window (z-60), under the tour and the modals
-      className="fixed inset-y-0 right-0 z-[70] w-full md:w-[var(--tutor-w)] flex flex-col bg-[var(--bg2)] border-l border-[var(--border)]"
-      style={{ '--tutor-w': `${width}px` } as CSSProperties}
-    >
+    <TutorFrame label={t('tutor.title')} resizeLabel={t('tutor.resize')} onClose={tutor.close}>
       {tutor.historyOpen && <TutorHistory />}
-      {/* Its left edge drags it wider or narrower, a double click puts its
-          400px back; a phone's panel covers the screen and has none */}
-      <ResizeHandle
-        axis="x"
-        onPointerDown={dragTutorWidth}
-        onDoubleClick={resetTutorWidth}
-        dragging={dragging}
-        label={t('tutor.resize')}
-        className="hidden md:block absolute inset-y-0 -left-[3px] z-20"
-      />
       <header className="flex items-center gap-2 h-12 pl-2 pr-4 flex-shrink-0 border-b border-[var(--border)]">
         <button
           type="button"
@@ -508,6 +529,6 @@ export function TutorPanel() {
         </div>
         <p className="mt-1.5 text-[11px] text-[var(--text3)]">{t('tutor.enterHint')}</p>
       </form>
-    </aside>
+    </TutorFrame>
   );
 }

@@ -86,12 +86,12 @@ export function useTutorWidth() {
  * panel closed. `select` must return a number, a string or a boolean.
  */
 export function useTutorWidthValue<T extends number | string | boolean>(
-  select: (width: number, viewport: number) => T,
+  select: (width: number, viewport: number, dragging: boolean) => T,
 ): T {
   return useSyncExternalStore(
     subscribe,
-    () => select(clampWidth(currentWidth(), window.innerWidth), window.innerWidth),
-    () => select(TUTOR_WIDTH, WIDE),
+    () => select(clampWidth(currentWidth(), window.innerWidth), window.innerWidth, dragging),
+    () => select(TUTOR_WIDTH, WIDE, false),
   );
 }
 
@@ -107,11 +107,20 @@ export function dragTutorWidth(e: React.PointerEvent) {
   dragging = true;
   emit();
 
+  // A pointer moves more often than the screen is drawn: the width follows
+  // each move, the page renders once a frame
+  let frame = 0;
   const onMove = (ev: PointerEvent) => {
     width = clampWidth(window.innerWidth - ev.clientX, window.innerWidth);
-    emit();
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      emit();
+    });
   };
   const onUp = () => {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
     document.body.style.userSelect = prevSelect;
     document.body.style.cursor = prevCursor;
     window.removeEventListener('pointermove', onMove);
