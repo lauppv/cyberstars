@@ -113,6 +113,13 @@ const gitCourse = {
   lessons: [{ slug: 'meet-git', title: 'Meet Git', sortOrder: 1 }],
 };
 
+const linuxCourse = {
+  key: 'linux',
+  title: 'Linux',
+  description: 'Learn the terminal',
+  lessons: [{ slug: 'what-is-terminal', title: 'What Is a Terminal', sortOrder: 1 }],
+};
+
 // Registered before its lessons are written
 const embeddedCourse = {
   key: 'embedded',
@@ -272,7 +279,7 @@ describe('CoursesPage', () => {
     }
   });
 
-  it('once launched shows Git like any other course', () => {
+  it('once launched shows Git like any other course, marked New', () => {
     const original = PREVIEW_FEATURES.gitCourse;
     PREVIEW_FEATURES.gitCourse = false;
     try {
@@ -285,11 +292,23 @@ describe('CoursesPage', () => {
       });
       renderPage('/courses/git');
       expect(within(setCard('Git')).queryByText('Coming soon')).toBeNull();
+      expect(within(setCard('Git')).getByText('New')).toBeInTheDocument();
       expect(screen.getByRole('link', { name: /Meet Git/ })).toBeInTheDocument();
     } finally {
       PREVIEW_FEATURES.gitCourse = original;
       signedInAs();
     }
+  });
+
+  it('marks Linux with New lessons, and no other course', () => {
+    mockUseCurriculum.mockReturnValue({
+      courses: [pythonCourse, linuxCourse],
+      isLoading: false,
+      refresh: vi.fn(),
+    });
+    renderPage();
+    expect(within(setCard('Linux')).getByText('New lessons')).toBeInTheDocument();
+    expect(within(setCard('Python')).queryByText('New lessons')).toBeNull();
   });
 
   it('in preview shows Embedded Programming as coming soon to everyone in production, opening for admins and the founder only', () => {

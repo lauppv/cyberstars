@@ -11,7 +11,7 @@ import { useAuth } from '../context/AuthContext';
 import { useCurriculum } from '../context/CurriculumContext';
 import { useAllProgress } from '../context/ProgressContext';
 import { WEB_DEVELOPMENT, courseMeta, courseTitle } from '../constants/courses';
-import { isMarkedNew } from '../constants/newMarks';
+import { hasNewLessons, isMarkedNew } from '../constants/newMarks';
 import {
   MAIN_COURSE_KEYS,
   TERMINAL_COURSE_KEYS,
@@ -95,7 +95,8 @@ export function CoursesPage() {
     const feature = courseFeature(key);
     return !feature || canAccessFeature(feature, role, import.meta.env.PROD);
   };
-  const featureBadge = (key: string): CardBadge | undefined => {
+  const cardBadge = (key: string): CardBadge | undefined => {
+    if (hasNewLessons(key)) return { text: t('common.newLessons'), tone: 'new' };
     const feature = courseFeature(key);
     if (!feature || WEB_COURSE_KEYS.includes(key)) return undefined;
     if (PREVIEW_FEATURES[feature]) return { text: t('common.comingSoon'), tone: 'muted' };
@@ -141,7 +142,7 @@ export function CoursesPage() {
           }
         >
           {allCourses.map((c) => {
-            const badge = featureBadge(c.key);
+            const badge = cardBadge(c.key);
             return (
               <CourseCard
                 key={c.key}

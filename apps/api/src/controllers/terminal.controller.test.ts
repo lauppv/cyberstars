@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import type { Request, Response } from 'express';
 import { AppError } from '@cyberstars-framework/server-kit/errors';
+import { PREVIEW_FEATURES } from '@cyberstars/shared/features';
 
 process.env.DB_USER = 'test';
 process.env.DB_HOST = 'localhost';
@@ -78,8 +79,13 @@ describe('createSession', () => {
   });
 });
 
+// Git stands in for any course still closed (its gate is the same for each)
 describe('createSession of a closed course', () => {
   const wasProduction = config.isProduction;
+  const wasClosed = PREVIEW_FEATURES.gitCourse;
+  beforeEach(() => {
+    PREVIEW_FEATURES.gitCourse = true;
+  });
   const open = async (user: Request['user']) => {
     mockCreateSession.mockResolvedValue({ sessionId: 'abc', cwd: '/home/student' });
     const res = mockRes();
@@ -92,7 +98,10 @@ describe('createSession of a closed course', () => {
     return { res, next };
   };
 
-  afterEach(() => Object.assign(config, { isProduction: wasProduction }));
+  afterEach(() => {
+    Object.assign(config, { isProduction: wasProduction });
+    PREVIEW_FEATURES.gitCourse = wasClosed;
+  });
 
   it('starts no sandbox on production for a student or a guest, as if the lesson were not there', async () => {
     Object.assign(config, { isProduction: true });

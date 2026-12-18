@@ -162,7 +162,7 @@ An Embedded Programming lesson has no reference solution to compare with (#752):
 | POST   | `/api/terminal/check`       | Owner | Check the sandbox's state; a pass completes the lesson |
 | DELETE | `/api/terminal/session/:id` | Owner | Close the terminal                                     |
 
-A Git lesson's session also sends the repository's state with every answer (the list of files above the terminal says where each one is), and opens only for admins on production while the course is closed (404 for anyone else).
+A Git lesson's session also sends the repository's state with every answer (the list of files above the terminal says where each one is), and, while a course is closed, its sessions open only for admins on production (404 for anyone else).
 
 A Linux project opens the same terminal, with `{ project: <slug>, lang }` in the session request (the language's own files), and is checked with `POST /api/terminal/project-check` (`{ sessionId, project }`), whose pass finishes it for a student.
 
