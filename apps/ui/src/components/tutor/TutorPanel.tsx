@@ -1,4 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowUp, PanelLeft, SquarePen, Trash2, X, ArrowRight } from 'lucide-react';
 import { TUTOR_MESSAGE_MAX_LENGTH, type TutorMessage } from '@cyberstars/shared/tutor';
@@ -11,6 +18,8 @@ import { TutorHistory } from './TutorHistory';
 import { TutorHero } from './TutorHero';
 import { TutorMark, type TutorMood } from './TutorMark';
 import { TutorStatus } from './TutorStatus';
+import { dragTutorWidth, resetTutorWidth, useTutorWidth } from './tutorWidth';
+import { ResizeHandle } from '../ui/ResizeHandle';
 
 // Close enough to the bottom to count as following the conversation.
 const FOLLOW_PX = 80;
@@ -138,6 +147,7 @@ export function TutorPanel() {
   const { messages, pending, failure } = tutor;
   const { summary, refresh } = useUsage();
   const firstName = useAuth().user?.name?.trim().split(/\s+/)[0];
+  const { width, dragging } = useTutorWidth();
   const [draft, setDraft] = useState('');
   const [noticeClosedFor, setNoticeClosedFor] = useState(closedNotice);
   // A delete or an earlier page that failed, kept with the conversation it
@@ -262,9 +272,20 @@ export function TutorPanel() {
         if (e.key === 'Escape') tutor.close();
       }}
       // Over dev mode's window (z-60), under the tour and the modals
-      className="fixed inset-y-0 right-0 z-[70] w-full md:w-[400px] flex flex-col bg-[var(--bg2)] border-l border-[var(--border)]"
+      className="fixed inset-y-0 right-0 z-[70] w-full md:w-[var(--tutor-w)] flex flex-col bg-[var(--bg2)] border-l border-[var(--border)]"
+      style={{ '--tutor-w': `${width}px` } as CSSProperties}
     >
       {tutor.historyOpen && <TutorHistory />}
+      {/* Its left edge drags it wider or narrower, a double click puts its
+          400px back; a phone's panel covers the screen and has none */}
+      <ResizeHandle
+        axis="x"
+        onPointerDown={dragTutorWidth}
+        onDoubleClick={resetTutorWidth}
+        dragging={dragging}
+        label={t('tutor.resize')}
+        className="hidden md:block absolute inset-y-0 -left-[3px] z-20"
+      />
       <header className="flex items-center gap-2 h-12 pl-2 pr-4 flex-shrink-0 border-b border-[var(--border)]">
         <button
           type="button"
