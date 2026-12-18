@@ -843,10 +843,6 @@
         "desc": "Fără spam sau reclame, nici în mesaje, nici în altă parte a platformei."
       },
       {
-        "title": "Fără exploatarea bug-urilor",
-        "desc": "Dacă găsești un bug sau un exploit, raportează-l prin Suport în loc să-l folosești abuziv pentru insigne sau alte avantaje."
-      },
-      {
         "title": "Confidențialitate",
         "desc": "Nu distribui informații personale (email, număr de telefon, adresă de acasă, locul de muncă), ale tale sau ale altora, în nicio parte publică a platformei."
       },
@@ -857,6 +853,10 @@
       {
         "title": "Joc cinstit",
         "desc": "Un singur cont de persoană. Câștigă XP-ul și locul în clasament rezolvând lecții, nu cu conturi în plus sau scripturi."
+      },
+      {
+        "title": "Fără exploatarea bug-urilor",
+        "desc": "Terminalul și rularea codului sunt doar pentru învățat. Dacă găsești un bug sau un exploit, raportează-l prin Suport în loc să-l folosești pentru insigne sau alte avantaje."
       }
     ],
     "tutorPrivacyTitle": "Tutorul și datele tale",
