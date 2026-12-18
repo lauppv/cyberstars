@@ -348,7 +348,8 @@ describe('ProjectPage', () => {
     const { container } = renderPage();
     expect(await screen.findByText('Intro text')).toBeInTheDocument();
     expect(screen.queryByText('Python Projects / Shop')).toBeNull();
-    expect(container.firstElementChild).toHaveClass('fixed', 'inset-y-0', 'left-0', 'right-0');
+    expect(container.firstElementChild).toHaveClass('fixed', 'inset-y-0', 'left-0');
+    expect(container.firstElementChild).toHaveStyle({ right: '0px' });
   });
 
   it('lays the project out like a lesson, with the steps ticked and the next one open', async () => {

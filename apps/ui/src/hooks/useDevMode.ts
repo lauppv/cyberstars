@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { tutorRoom, useTutorWidthValue } from '../components/tutor/tutorWidth';
 
 // A phone has no room for three panels, so dev mode starts at a tablet
 const WIDE = '(min-width: 768px)';
@@ -20,8 +21,18 @@ export function useDevMode(): boolean {
 }
 
 // Dev mode's window leaves the tutor's panel its room on the right, as the
-// shell does with the sidebar closed; its history goes beside it from lg up
-export function devTutorRoom(tutor: { open: boolean; historyOpen: boolean } | null): string {
-  if (!tutor?.open) return 'right-0';
-  return tutor.historyOpen ? 'right-[400px] lg:right-[640px]' : 'right-[400px]';
+// shell does with the sidebar closed, and its history beside it while that
+// leaves the window about 360px; else the history lies over the window
+export function devTutorRoom(
+  tutor: { open: boolean; historyOpen: boolean } | null,
+  width: number,
+  viewport: number,
+): number {
+  if (!tutor?.open) return 0;
+  return tutorRoom(viewport, 0, width, tutor.historyOpen) || width;
+}
+
+/** How far from the right dev mode's window stops, in px, for the tutor's panel. */
+export function useDevTutorRoom(tutor: { open: boolean; historyOpen: boolean } | null): number {
+  return useTutorWidthValue((width, viewport) => devTutorRoom(tutor, width, viewport));
 }

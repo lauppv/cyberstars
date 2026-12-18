@@ -66,7 +66,8 @@ import { Segmented } from '../components/ui/Segmented';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner';
 import { ResizeHandle } from '../components/ui/ResizeHandle';
 import { useResizeSplit } from '../hooks/useResizeSplit';
-import { devTutorRoom, useDevMode } from '../hooks/useDevMode';
+import { useDevMode } from '../hooks/useDevMode';
+import { DevModeWindow } from '../components/layout/DevModeWindow';
 import { useSubmissions } from '../hooks/useSubmissions';
 import { setRunWait, withRunWait } from '../hooks/useRunWait';
 import type { LessonMeta, RunLesson } from '@cyberstars/shared/lesson';
@@ -1209,8 +1210,10 @@ export function LessonPage() {
   );
 
   return (
-    <div
-      className={`${devMode ? `fixed inset-y-0 left-0 ${devTutorRoom(tutor)} z-[60] @container bg-[var(--page-bg)]` : 'h-screen bg-transparent'} flex flex-col text-[var(--text)] overflow-hidden`}
+    <DevModeWindow
+      on={devMode}
+      tutor={tutor}
+      className={`${devMode ? 'fixed inset-y-0 left-0 z-[60] @container bg-[var(--page-bg)]' : 'h-screen bg-transparent'} flex flex-col text-[var(--text)] overflow-hidden`}
     >
       {/* A new account held on the tour lesson gets no way off it: no topbar
           here and no sidebar in the shell */}
@@ -1563,6 +1566,6 @@ export function LessonPage() {
         />
       )}
       <TourNotice key={tourNotice} visible={tourNotice > 0} onClose={hideTourNotice} />
-    </div>
+    </DevModeWindow>
   );
 }

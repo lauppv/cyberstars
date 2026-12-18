@@ -1851,6 +1851,7 @@
     "close": "Close",
     "deleteConversation": "Delete conversation",
     "newConversation": "New conversation",
+    "resize": "Drag to resize, double-click to reset",
     "history": "Conversations",
     "showHistory": "Show conversations",
     "hideHistory": "Hide conversations",

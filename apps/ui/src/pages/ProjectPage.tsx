@@ -39,7 +39,8 @@ import { useCodeExecution } from '../hooks/useCodeExecution';
 import { useGamification } from '../hooks/useGamification';
 import { AchievementToast } from '../components/gamification/AchievementToast';
 import { useResizeSplit } from '../hooks/useResizeSplit';
-import { devTutorRoom, useDevMode } from '../hooks/useDevMode';
+import { useDevMode } from '../hooks/useDevMode';
+import { DevModeWindow } from '../components/layout/DevModeWindow';
 import { useTerminalSession } from '../hooks/useTerminalSession';
 import { hasDeviceCode, useProjectCode } from '../hooks/useProjectCode';
 import { courseLabel, courseMeta } from '../constants/courses';
@@ -473,8 +474,10 @@ function ProjectView({
   );
 
   return (
-    <div
-      className={`${devMode ? `fixed inset-y-0 left-0 ${devTutorRoom(tutor)} z-[60] @container bg-[var(--page-bg)]` : 'h-screen bg-transparent'} flex flex-col text-[var(--text)] overflow-hidden`}
+    <DevModeWindow
+      on={devMode}
+      tutor={tutor}
+      className={`${devMode ? 'fixed inset-y-0 left-0 z-[60] @container bg-[var(--page-bg)]' : 'h-screen bg-transparent'} flex flex-col text-[var(--text)] overflow-hidden`}
     >
       {!devMode && (
         <Topbar
@@ -744,7 +747,7 @@ function ProjectView({
           onClose={() => setContentsOpen(false)}
         />
       )}
-    </div>
+    </DevModeWindow>
   );
 }
 
