@@ -92,8 +92,10 @@ export function SetCard({
           {/* Every title on one line, at one size: small enough for the
           longest (Embedded Programming) beside its mark, sized from the
           middle zone's width (less the mark and the padding), never from the
-          window's. New sits on its right, outside the heading's name */}
-          <div className="max-w-full flex items-center justify-center gap-3">
+          window's. New sits on its right, outside the heading's name. The
+          25px over it put its middle where the side names' first line has
+          its own (their top sits on the window's middle, one 25px line) */}
+          <div className="max-w-full mt-[25px] flex items-center justify-center gap-3">
             <h2 className="m-0 min-w-0 flex items-center gap-3 whitespace-nowrap text-[clamp(1rem,calc((100cqi-6rem)/12),2.125rem)] leading-[1.2] font-bold tracking-[-0.02em]">
               <CourseMark courseKey={setKey} size={36} />
               {onOpen ? (
