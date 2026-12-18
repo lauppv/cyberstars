@@ -412,7 +412,8 @@ export function TutorPanel() {
             >
               {t(tutor.lesson ? 'tutor.introLesson' : 'tutor.intro')}
             </p>
-            <div className="flex flex-col gap-2 w-full mt-2">
+            {/* As wide as in the panel's default 400px, however wide it is dragged */}
+            <div className="flex flex-col gap-2 w-full max-w-[368px] mt-2">
               {(tutor.lesson ? lessonStarters(tutor.stage) : tutor.starters).map((starter, i) => (
                 // The rise sits on a wrapper: its fill would hold the button at
                 // full opacity and hide that it's disabled
