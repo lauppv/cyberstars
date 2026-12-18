@@ -73,14 +73,14 @@ export function SetCard({
           }`}
           style={{ '--course': color } as CSSProperties}
         >
-          {/* Only Beta, New or Coming soon over the title: the XP and the
-          count wait in the drawer */}
-          {(beta || (badge && badgeTone !== 'accent')) && (
+          {/* Only Beta or Coming soon over the title (New sits beside it):
+          the XP and the count wait in the drawer */}
+          {(beta || (badge && badgeTone === 'muted')) && (
             <div className="flex items-center gap-2.5">
               {beta && <BetaBadge hint={betaHint} />}
-              {badge && badgeTone !== 'accent' && (
+              {badge && badgeTone === 'muted' && (
                 <span
-                  className={`text-[12px] font-semibold px-2.5 py-0.5 rounded-full border ${BADGE_TONE[badgeTone]}`}
+                  className={`text-[12px] font-semibold px-2.5 py-0.5 rounded-full border ${BADGE_TONE.muted}`}
                 >
                   {badge}
                 </span>
@@ -90,21 +90,30 @@ export function SetCard({
           {/* Every title on one line, at one size: small enough for the
           longest (Embedded Programming) beside its mark, sized from the
           middle zone's width (less the mark and the padding), never from the
-          window's */}
-          <h2 className="m-0 max-w-full flex items-center justify-center gap-3 whitespace-nowrap text-[clamp(1rem,calc((100cqi-6rem)/12),2.125rem)] leading-[1.2] font-bold tracking-[-0.02em]">
-            <CourseMark courseKey={setKey} size={36} />
-            {onOpen ? (
-              <button
-                type="button"
-                onClick={onOpen}
-                className="min-w-0 truncate p-0 bg-transparent border-0 text-inherit [font:inherit] cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-[var(--course)]"
+          window's. New sits on its right, outside the heading's name */}
+          <div className="max-w-full flex items-center justify-center gap-3">
+            <h2 className="m-0 min-w-0 flex items-center gap-3 whitespace-nowrap text-[clamp(1rem,calc((100cqi-6rem)/12),2.125rem)] leading-[1.2] font-bold tracking-[-0.02em]">
+              <CourseMark courseKey={setKey} size={36} />
+              {onOpen ? (
+                <button
+                  type="button"
+                  onClick={onOpen}
+                  className="min-w-0 truncate p-0 bg-transparent border-0 text-inherit [font:inherit] cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-[var(--course)]"
+                >
+                  {title}
+                </button>
+              ) : (
+                <span className="min-w-0 truncate">{title}</span>
+              )}
+            </h2>
+            {badge && badgeTone === 'new' && (
+              <span
+                className={`flex-shrink-0 text-[12px] font-semibold px-2.5 py-0.5 rounded-full border ${BADGE_TONE.new}`}
               >
-                {title}
-              </button>
-            ) : (
-              <span className="min-w-0 truncate">{title}</span>
+                {badge}
+              </span>
             )}
-          </h2>
+          </div>
           <p className="m-0 text-[15px] leading-relaxed text-[var(--text2)] max-w-[440px]">
             {description}
           </p>
