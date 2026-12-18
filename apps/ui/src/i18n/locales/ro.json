@@ -836,7 +836,11 @@
       },
       {
         "title": "Păstrează un ton potrivit",
-        "desc": "Fără spam sau reclame, nicăieri pe platformă."
+        "desc": "Numele, poza, descrierea și mesajele tale nu au voie să fie vulgare, violente sau jignitoare."
+      },
+      {
+        "title": "Fără spam",
+        "desc": "Fără spam sau reclame, nici în mesaje, nici în altă parte a platformei."
       },
       {
         "title": "Fără exploatarea bug-urilor",

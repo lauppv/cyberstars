@@ -798,7 +798,11 @@
       },
       {
         "title": "Keep it appropriate",
-        "desc": "No spam or advertising, anywhere on the platform."
+        "desc": "No rude, violent or offensive content in your name, picture, bio or messages."
+      },
+      {
+        "title": "No spam",
+        "desc": "No spam or advertising, in messages or anywhere else on the platform."
       },
       {
         "title": "No exploiting bugs",
