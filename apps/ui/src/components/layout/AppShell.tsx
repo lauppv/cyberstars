@@ -4,6 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useTutor } from '../../context/TutorContext';
 import { TutorPanel } from '../tutor/TutorPanel';
 import { TutorWelcomeBack } from '../tutor/TutorWelcomeBack';
+import { tutorRoom, useTutorWidth } from '../tutor/tutorWidth';
 import { RunWaitNotice } from '../code/RunWaitNotice';
 import { Sidebar, type SidebarState } from './Sidebar';
 
@@ -22,14 +23,8 @@ const ROOM: Record<SidebarState, string> = {
   closed: '',
 };
 
-// The tutor's panel (400px) and its history (240px more) push the page aside
-// like the sidebar does, as long as that leaves the page about 360px, so a
-// step later with the sidebar open. Below that they lie over the page, and on
-// a phone the panel takes the whole screen
-function tutorRoom(sidebar: SidebarState, history: boolean): string {
-  if (sidebar === 'closed') return history ? 'md:pr-[400px] lg:pr-[640px]' : 'md:pr-[400px]';
-  return history ? 'lg:pr-[400px] xl:pr-[640px]' : 'lg:pr-[400px]';
-}
+// The sidebar's width while it pushes the page aside
+const SIDEBAR_WIDTH = 240;
 
 interface SidebarControl {
   state: SidebarState;
@@ -79,6 +74,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { isLoggedIn, isLoading, user } = useAuth();
   const tutor = useTutor();
   const tutorOpen = tutor?.open ?? false;
+  const tutorWidth = useTutorWidth();
   const [remembered] = useState(readRemembered);
   const [toggled, setToggled] = useState<boolean | null>(null);
   const [floating, setFloatingState] = useState(false);
@@ -153,6 +149,17 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   // A floating sidebar lies over the page, so the page keeps its room
   const room: SidebarState = floating ? 'closed' : state;
+  // The tutor's panel and its history push the page aside as far as they
+  // leave it room (tutorRoom); the sidebar takes its share only where it
+  // pushes the page too, from 768px
+  const tutorPush = tutorOpen
+    ? tutorRoom(
+        tutorWidth.viewport,
+        room === 'closed' ? 0 : SIDEBAR_WIDTH,
+        tutorWidth.width,
+        tutor?.historyOpen ?? false,
+      )
+    : 0;
 
   return (
     <SidebarContext.Provider value={{ state, toggle, setFloating }}>
@@ -175,9 +182,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       )}
       <Sidebar state={state} floating={floating} onNavigate={leave} />
       <div
-        className={`@container min-h-full transition-[padding] duration-200 ${ROOM[room]} ${
-          tutorOpen ? tutorRoom(room, tutor?.historyOpen ?? false) : ''
-        }`}
+        className={`@container min-h-full ${tutorWidth.dragging ? '' : 'transition-[padding] duration-200'} ${ROOM[room]}`}
+        style={tutorPush ? { paddingRight: tutorPush } : undefined}
       >
         {children}
       </div>

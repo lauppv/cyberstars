@@ -32,6 +32,7 @@ vi.mock('./Sidebar', () => ({
 }));
 
 import { AppShell, useFloatingSidebar, useSidebar } from './AppShell';
+import { forgetTutorWidth } from '../tutor/tutorWidth';
 
 let wide = true;
 
@@ -79,8 +80,14 @@ function renderShell(path = '/') {
 
 const state = () => screen.getByTestId('sidebar').getAttribute('data-state');
 
+function viewport(width: number) {
+  Object.defineProperty(window, 'innerWidth', { configurable: true, value: width });
+}
+
 beforeEach(() => {
   localStorage.clear();
+  forgetTutorWidth();
+  viewport(1024);
   wide = true;
   h.auth = { isLoggedIn: true, isLoading: false };
   h.tutor = null;
@@ -93,33 +100,56 @@ describe('AppShell', () => {
     renderShell('/courses');
     expect(screen.getByRole('complementary', { name: 'Tutor' })).toBeInTheDocument();
     const page = screen.getByText(/toggle/).parentElement;
-    expect(page).toHaveClass('@container', 'lg:pr-[400px]');
-    expect(page).not.toHaveClass('xl:pr-[640px]');
+    expect(page).toHaveClass('@container');
+    expect(page).toHaveStyle({ paddingRight: '400px' });
   });
 
-  it('pushes the page further for the history, a step later with the sidebar open', () => {
+  it('pushes the page further for the history once there is room for both', () => {
     h.tutor = { open: true, historyOpen: true };
+    const { unmount } = renderShell('/courses');
+    // 1024px with the sidebar open leaves no 360px beside both
+    expect(screen.getByText(/toggle/).parentElement).toHaveStyle({ paddingRight: '400px' });
+    unmount();
+
+    viewport(1280);
     renderShell('/courses');
-    expect(screen.getByText(/toggle/).parentElement).toHaveClass('lg:pr-[400px]', 'xl:pr-[640px]');
+    expect(screen.getByText(/toggle/).parentElement).toHaveStyle({ paddingRight: '640px' });
   });
 
   it('pushes the page from 768px while the sidebar is closed', () => {
     localStorage.setItem('cyberstars.sidebar', 'closed');
+    viewport(768);
     h.tutor = { open: true };
     const { unmount } = renderShell('/courses');
-    expect(screen.getByText(/toggle/).parentElement).toHaveClass('md:pr-[400px]');
+    expect(screen.getByText(/toggle/).parentElement).toHaveStyle({ paddingRight: '400px' });
     unmount();
 
+    viewport(1024);
     h.tutor = { open: true, historyOpen: true };
     renderShell('/courses');
-    expect(screen.getByText(/toggle/).parentElement).toHaveClass('md:pr-[400px]', 'lg:pr-[640px]');
+    expect(screen.getByText(/toggle/).parentElement).toHaveStyle({ paddingRight: '640px' });
+  });
+
+  it('lays the tutor over the page when it would leave it less than 360px', () => {
+    viewport(900);
+    h.tutor = { open: true };
+    renderShell('/courses');
+    expect(screen.getByText(/toggle/).parentElement?.style.paddingRight).toBe('');
+  });
+
+  it('pushes the page as far as the width the panel was dragged to', () => {
+    localStorage.setItem('cyberstars.tutor.width', '560');
+    viewport(1440);
+    h.tutor = { open: true };
+    renderShell('/courses');
+    expect(screen.getByText(/toggle/).parentElement).toHaveStyle({ paddingRight: '560px' });
   });
 
   it('shows no tutor while its panel is closed', () => {
     h.tutor = { open: false };
     renderShell('/courses');
     expect(screen.queryByRole('complementary', { name: 'Tutor' })).toBeNull();
-    expect(screen.getByText(/toggle/).parentElement).not.toHaveClass('lg:pr-[400px]');
+    expect(screen.getByText(/toggle/).parentElement?.style.paddingRight).toBe('');
   });
 
   it('leaves the bare routes without chrome', () => {
