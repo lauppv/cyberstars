@@ -2,26 +2,21 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p HEAD:hooks/commit-msg | grep -c \"Subject over 50 characters\"",
+      "cmd": "cat cyberstars/.git/config | grep -c 'hooksPath = hooks'",
       "expected": "1",
-      "label": "Regula e în commit, în hooks/commit-msg"
+      "label": "Hook-urile echipei sunt pornite"
     },
     {
-      "kind": "printed",
-      "by": {
-        "kind": "command",
-        "name": "git commit",
-        "pattern": "\\bgit\\s+commit\\b"
-      },
-      "expected": "Subject over 50 characters",
-      "match": "contains",
-      "label": "Hook-ul tău a refuzat un subiect lung"
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%s HEAD~1",
+      "expected": "Refuse long subjects",
+      "label": "Niciun commit nou: al tău stă direct pe al lui Lukas"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
       "expected": "leaderboard.txt",
-      "label": "Cel mai nou commit are schimbarea din clasament"
+      "label": "Commit-ul tău are schimbarea din clasament"
     },
     {
       "kind": "command_output",

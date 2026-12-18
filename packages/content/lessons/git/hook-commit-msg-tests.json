@@ -2,26 +2,21 @@
   "checks": [
     {
       "kind": "command_output",
-      "cmd": "git -C cyberstars cat-file -p HEAD:hooks/commit-msg | grep -c \"Subject over 50 characters\"",
+      "cmd": "cat cyberstars/.git/config | grep -c 'hooksPath = hooks'",
       "expected": "1",
-      "label": "The rule is committed in hooks/commit-msg"
+      "label": "The team's hooks are on"
     },
     {
-      "kind": "printed",
-      "by": {
-        "kind": "command",
-        "name": "git commit",
-        "pattern": "\\bgit\\s+commit\\b"
-      },
-      "expected": "Subject over 50 characters",
-      "match": "contains",
-      "label": "Your hook refused a long subject"
+      "kind": "command_output",
+      "cmd": "git -C cyberstars log -1 --format=%s HEAD~1",
+      "expected": "Refuse long subjects",
+      "label": "No new commit: yours sits right on Lukas's"
     },
     {
       "kind": "command_output",
       "cmd": "git -C cyberstars diff-tree --no-commit-id --name-only -r HEAD",
       "expected": "leaderboard.txt",
-      "label": "The newest commit has the leaderboard change"
+      "label": "Your commit has the leaderboard change"
     },
     {
       "kind": "command_output",

@@ -38,6 +38,14 @@ parte e commit-ul tău, invers față de un merge. La fel e și cu `git checkout
 (versiunea din main) și `--theirs` (cea din commit-ul tău). Îi încurcă pe toți la
 început. Sfatul: citește rândurile dintre marcaje, nu numele de pe ele.
 
+### Un cuvânt într-un fișier mai lung
+
+`echo` scrie din nou tot fișierul, ceea ce merge la un fișier de un rând. Într-unul mai
+lung, cum e o pagină HTML, `sed` schimbă doar cuvintele pe care le numești:
+`sed -i 's/old/new/' file` pune `new` în locul primului `old` de pe fiecare rând și lasă
+restul fișierului cum era. `sed -i 's/Hello/Hi/' home.html` face din primul `Hello` de pe
+fiecare rând `Hi`.
+
 ---
 
 ## Misiune: Ambele titluri într-unul

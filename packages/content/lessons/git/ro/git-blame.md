@@ -31,6 +31,10 @@ commit-ul și mesajul lui, care ar trebui să spună de ce.
 Pentru un fișier lung, `-L` arată doar câteva rânduri: `git blame -L 7,8 home.html`
 arată rândurile 7 și 8.
 
+Ca să schimbi rândul în sine, `sed -i 's/old/new/' file` din lecțiile despre rebase face
+asta. În tiparul lui, `.` ține locul oricărui caracter, așa că un punct adevărat se scrie
+`\.`.
+
 ---
 
 ## Misiune: Cine a scris footer-ul?
