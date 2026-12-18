@@ -15,8 +15,8 @@ deschide `release-2.1` într-un al doilea folder și lucrează acolo.
 `git switch`, `git worktree add` cu numele ăsta simplu face un `release-2.1` local care
 îl urmărește.
 
-În `~/hotfix`, `leaderboard.txt` e fișierul de reparat. Lasă-l pe `sed` din cursul de
-Linux să schimbe `95` de la finalul rândului lui margaret.
+În `~/hotfix`, `leaderboard.txt` e fișierul de reparat. Lasă-l pe `sed` din lecțiile
+despre rebase să schimbe `95` de la finalul rândului lui margaret.
 
 ---
 

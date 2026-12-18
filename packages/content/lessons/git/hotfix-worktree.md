@@ -15,7 +15,7 @@ alone: open `release-2.1` in a second folder and work there.
 `git switch`, `git worktree add` with that plain name makes a local `release-2.1` that
 tracks it.
 
-In `~/hotfix`, `leaderboard.txt` is the file to fix. Let `sed` from the Linux course
+In `~/hotfix`, `leaderboard.txt` is the file to fix. Let `sed` from the rebase lessons
 change the `95` at the end of margaret's line.
 
 ---
