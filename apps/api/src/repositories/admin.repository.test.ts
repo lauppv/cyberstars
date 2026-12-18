@@ -118,11 +118,15 @@ describe('progressStats', () => {
     const result = await repo.progressStats();
 
     expect(result.totalCompletions).toBe(5);
-    expect(result.byCourse).toEqual([
+    expect(result.byCourse.slice(0, 3)).toEqual([
       { courseKey: 'python', opened: 3, learners: 2, completions: 4 },
       { courseKey: 'c', opened: 1, learners: 1, completions: 1 },
       { courseKey: 'git', opened: 1, learners: 0, completions: 0 },
     ]);
+    // The courses nobody opened follow with their zeros
+    for (const course of result.byCourse.slice(3)) {
+      expect(course).toMatchObject({ opened: 0, learners: 0, completions: 0 });
+    }
     expect(result.topLessons).toEqual([
       { courseKey: 'python', lessonSlug: 'intro', completions: 4 },
     ]);
@@ -163,7 +167,7 @@ describe('progressStats', () => {
 
     const result = await repo.progressStats();
 
-    expect(result.byCourse.map((c) => c.courseKey)).toEqual(['c', 'b', 'a']);
+    expect(result.byCourse.slice(0, 3).map((c) => c.courseKey)).toEqual(['c', 'b', 'a']);
   });
 });
 

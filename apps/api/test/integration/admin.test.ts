@@ -15,6 +15,13 @@ async function admin() {
   return a;
 }
 
+type CourseRow = { courseKey: string; opened: number; learners: number; completions: number };
+
+// Every course has a row, so a test about some courses looks at the opened ones
+function openedCourses(byCourse: CourseRow[]) {
+  return byCourse.filter((c) => c.opened > 0);
+}
+
 describe('Admin stats', () => {
   beforeEach(() => {
     // The service caches aggregates; drop it so each test recomputes fresh.
@@ -113,9 +120,24 @@ describe('Admin stats', () => {
     });
     const res = await a.get('/api/admin/stats').expect(200);
     expect(res.body.progress.totalCompletions).toBe(1);
-    expect(res.body.progress.byCourse).toEqual([
+    expect(openedCourses(res.body.progress.byCourse)).toEqual([
       { courseKey: 'python', opened: 1, learners: 1, completions: 1 },
     ]);
+  });
+
+  it('lists every course, closed ones and ones nobody opened too, after the opened ones', async () => {
+    const a = await admin();
+    const student = await userIdFor((await createAuthenticatedAgent()).email);
+    await prisma.userLessonProgress.create({
+      data: { userId: student, courseKey: 'java', lessonSlug: 'variables' },
+    });
+    const res = await a.get('/api/admin/stats').expect(200);
+    const byCourse: CourseRow[] = res.body.progress.byCourse;
+    expect(byCourse[0]).toEqual({ courseKey: 'java', opened: 1, learners: 0, completions: 0 });
+    for (const courseKey of ['git', 'embedded', 'python', 'linux', 'web-dev', 'algo-c']) {
+      expect(byCourse).toContainEqual({ courseKey, opened: 0, learners: 0, completions: 0 });
+    }
+    expect(new Set(byCourse.map((c) => c.courseKey)).size).toBe(byCourse.length);
   });
 
   it('counts who opened each course, most opened first, and leaves the tour lesson out', async () => {
@@ -143,12 +165,13 @@ describe('Admin stats', () => {
     const res = await a.get('/api/admin/stats').expect(200);
     expect(res.body.progress).toEqual({
       totalCompletions: 1,
-      byCourse: [
-        { courseKey: 'web-dev', opened: 2, learners: 1, completions: 1 },
-        { courseKey: 'python', opened: 1, learners: 0, completions: 0 },
-      ],
+      byCourse: expect.any(Array),
       topLessons: [{ courseKey: 'web-dev', lessonSlug: 'a', completions: 1 }],
     });
+    expect(openedCourses(res.body.progress.byCourse)).toEqual([
+      { courseKey: 'web-dev', opened: 2, learners: 1, completions: 1 },
+      { courseKey: 'python', opened: 1, learners: 0, completions: 0 },
+    ]);
   });
 
   it('counts the students signed in online, no one else', async () => {
