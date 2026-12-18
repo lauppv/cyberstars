@@ -37,6 +37,13 @@ commit, the opposite of a merge. The same goes for `git checkout --ours` (main's
 version) and `--theirs` (your commit's). It confuses everybody at first. The tip: read
 the lines between the markers, not the names on them.
 
+### One word in a longer file
+
+`echo` writes a whole file again, which is fine for a one-line file. In a longer one, such
+as an HTML page, `sed` changes only the words you name: `sed -i 's/old/new/' file` puts
+`new` in place of the first `old` on each line and leaves the rest of the file as it was.
+`sed -i 's/Hello/Hi/' home.html` turns every line's first `Hello` into `Hi`.
+
 ---
 
 ## Mission: Both Titles in One
