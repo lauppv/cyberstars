@@ -31,6 +31,9 @@ which should say why.
 For a long file, `-L` shows only some lines: `git blame -L 7,8 home.html` shows lines
 7 and 8.
 
+To change the line itself, `sed -i 's/old/new/' file` from the rebase lessons does it.
+In its pattern a `.` stands for any character, so a real full stop is written `\.`.
+
 ---
 
 ## Mission: Who Wrote the Footer?
