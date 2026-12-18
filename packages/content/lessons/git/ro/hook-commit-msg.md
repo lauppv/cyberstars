@@ -1,5 +1,5 @@
 ```message
-Lukas: Următorul hook: hooks/commit-msg deja refuză "wip" ca mesaj. Poți să-i mai adaugi o regulă? Un prim rând mai lung de 50 de caractere e refuzat, cu mesajul Subject over 50 characters. Fă-i commit, apoi fă commit la schimbarea din clasament ca să-l încerci.
+Lukas: Am adăugat o regulă în hooks/commit-msg: un prim rând mai lung de 50 de caractere e refuzat. Dar ultimul tău commit a trecut cu un subiect lung. Poți să afli de ce și să-l repari?
 ```
 
 Hook-ul `commit-msg` rulează după ce mesajul e scris, chiar înainte să se facă
@@ -29,7 +29,17 @@ trece.
 fix-hook
 ```
 
-Regula ta are nevoie de încă trei bucăți de bash:
+Regula nouă a lui Lukas stă în același fișier, sub prima. Nu trebuie să scrii reguli ca
+ea, doar să le citești:
+
+```bash
+# Lukas: refuses a first line over 50 characters
+subject=$(head -n 1 "$1")
+if [ "${#subject}" -gt 50 ]; then
+  echo "Subject over 50 characters"
+  exit 1
+fi
+```
 
 | Bucata                      | Dă                                    |
 | --------------------------- | ------------------------------------- |
@@ -37,25 +47,17 @@ Regula ta are nevoie de încă trei bucăți de bash:
 | `${#subject}`               | lungimea lui, în caractere            |
 | `[ "$n" -gt 50 ]`           | adevărat când `n` e mai mare decât 50 |
 
-(`-gt` vine de la „greater than”, mai mare decât.) Adaugă regula ta la finalul lui
-`hooks/commit-msg` din terminal: `echo '...' >> hooks/commit-msg` adaugă un rând, iar
-regula încape pe un rând, cu `;` între comenzile ei, ca
-`if [ ... ]; then echo "..."; exit 1; fi`. Ghilimelele simple lasă `$1` și `$subject`
-așa cum sunt, ca hook-ul să le citească. `cat hooks/commit-msg` îți arată rezultatul.
-Hook-urile sunt deja pornite aici, așa că următorul tău commit îl rulează:
-pune întâi hook-ul însuși în commit, cu un mesaj scurt, iar regula își verifică propriul
-commit.
+(`-gt` vine de la „greater than”, mai mare decât.) Dacă primul rând are mai mult de 50 de
+caractere, hook-ul afișează mesajul lui și refuză commit-ul.
 
 ---
 
-## Misiune: O regulă pentru subiectele lungi
+## Misiune: Regula care n-a rulat
 
-Adaugă în `hooks/commit-msg` o regulă care refuză un mesaj cu primul rând mai lung de
-50 de caractere și afișează `Subject over 50 characters`, apoi fă-i commit. Apoi arată
-că merge: încearcă să faci commit la schimbarea din `leaderboard.txt` cu un subiect de
-peste 50 de caractere, iar apoi fă-i commit cu unul scurt.
+Află de ce hook-ul nu ți-a oprit ultimul commit, pornește-l și dă-i commit-ului ăluia un
+subiect de cel mult 50 de caractere, fără să adaugi un commit nou.
 
 **Rezultat așteptat**
 
-Hook-ul tău a refuzat subiectul lung cu `Subject over 50 characters`, iar cel mai nou
-commit are schimbarea din clasament, cu un subiect de cel mult 50 de caractere.
+Hook-urile echipei sunt pornite, iar ultimul tău commit își păstrează schimbarea din
+clasament, acum cu un subiect de cel mult 50 de caractere, direct peste al lui Lukas.

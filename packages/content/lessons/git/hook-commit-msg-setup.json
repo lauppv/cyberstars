@@ -35,7 +35,11 @@
     "chmod +x '/home/student/cyberstars/hooks/commit-msg'",
     "git -C '/home/student/cyberstars' add -A",
     "GIT_AUTHOR_NAME='Lukas Weber' GIT_AUTHOR_EMAIL=lukas@example.com GIT_AUTHOR_DATE=2026-03-10T11:15:00+0000 GIT_COMMITTER_NAME='Lukas Weber' GIT_COMMITTER_EMAIL=lukas@example.com GIT_COMMITTER_DATE=2026-03-10T11:15:00+0000 git -C '/home/student/cyberstars' commit -q -m 'Refuse wip messages'",
-    "git -C '/home/student/cyberstars' config core.hooksPath hooks",
-    "printf %s '1. ada 1200\n2. linus 1150\n3. grace 990\n4. margaret 905\n' > '/home/student/cyberstars/leaderboard.txt'"
+    "printf %s '# Lukas: refuses a first line over 50 characters\nsubject=$(head -n 1 \"$1\")\nif [ \"${#subject}\" -gt 50 ]; then\n  echo \"Subject over 50 characters\"\n  exit 1\nfi\n' >> '/home/student/cyberstars/hooks/commit-msg'",
+    "git -C '/home/student/cyberstars' add -A",
+    "GIT_AUTHOR_NAME='Lukas Weber' GIT_AUTHOR_EMAIL=lukas@example.com GIT_AUTHOR_DATE=2026-03-11T09:30:00+0000 GIT_COMMITTER_NAME='Lukas Weber' GIT_COMMITTER_EMAIL=lukas@example.com GIT_COMMITTER_DATE=2026-03-11T09:30:00+0000 git -C '/home/student/cyberstars' commit -q -m 'Refuse long subjects'",
+    "printf %s '1. ada 1200\n2. linus 1150\n3. grace 990\n4. margaret 905\n' > '/home/student/cyberstars/leaderboard.txt'",
+    "git -C '/home/student/cyberstars' add -A",
+    "GIT_AUTHOR_NAME='You' GIT_AUTHOR_EMAIL=you@example.com GIT_AUTHOR_DATE=2026-03-11T15:20:00+0000 GIT_COMMITTER_NAME='You' GIT_COMMITTER_EMAIL=you@example.com GIT_COMMITTER_DATE=2026-03-11T15:20:00+0000 git -C '/home/student/cyberstars' commit -q -m 'Add margaret to the leaderboard so she can see her score today'"
   ]
 }

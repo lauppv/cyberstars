@@ -1,5 +1,5 @@
 ```message
-Lukas: Next hook: hooks/commit-msg already refuses "wip" as a message. Can you add one more rule to it? A first line over 50 characters gets refused, with the message Subject over 50 characters. Commit it, then commit the leaderboard change to try it.
+Lukas: I added a rule to hooks/commit-msg: a first line over 50 characters gets refused. But your last commit got through with a long subject. Can you find out why, and fix it?
 ```
 
 The `commit-msg` hook runs once the message is written, just before the commit is made.
@@ -30,7 +30,17 @@ goes through.
 fix-hook
 ```
 
-Your rule needs three more pieces of bash:
+Lukas's new rule sits in the same file, under the first one. You don't have to write
+rules like it, only read them:
+
+```bash
+# Lukas: refuses a first line over 50 characters
+subject=$(head -n 1 "$1")
+if [ "${#subject}" -gt 50 ]; then
+  echo "Subject over 50 characters"
+  exit 1
+fi
+```
 
 | Piece                       | Gives                            |
 | --------------------------- | -------------------------------- |
@@ -38,24 +48,17 @@ Your rule needs three more pieces of bash:
 | `${#subject}`               | its length in characters         |
 | `[ "$n" -gt 50 ]`           | true when `n` is greater than 50 |
 
-(`-gt` is short for "greater than".) Add your rule at the end of `hooks/commit-msg` from
-the terminal: `echo '...' >> hooks/commit-msg` adds one line, and the rule can fit on one
-line, with `;` between its commands, like
-`if [ ... ]; then echo "..."; exit 1; fi`. The single quotes keep `$1` and `$subject` as
-they are, for the hook to read. `cat hooks/commit-msg` shows the result. The hooks are
-already turned on here, so your next commit runs it: commit the hook itself first, with
-a short message, and the rule checks its own commit.
+(`-gt` is short for "greater than".) If the first line is longer than 50 characters, the
+hook prints its message and refuses the commit.
 
 ---
 
-## Mission: A Rule for Long Subjects
+## Mission: The Rule That Didn't Run
 
-Add to `hooks/commit-msg` a rule that refuses a message whose first line is longer than
-50 characters, printing `Subject over 50 characters`, and commit it. Then show it works:
-try committing the change in `leaderboard.txt` with a subject over 50 characters, and
-then commit it with a short one.
+Find out why the hook didn't stop your last commit, turn it on, and give that commit a
+subject of at most 50 characters, without adding a new commit.
 
 **Expected result**
 
-Your hook refused the long subject with `Subject over 50 characters`, and the newest
-commit has the leaderboard change with a subject of at most 50 characters.
+The team's hooks are on, and your last commit keeps its leaderboard change, now with a
+subject of at most 50 characters, right on top of Lukas's.
