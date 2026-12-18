@@ -811,6 +811,10 @@
       {
         "title": "Privacy",
         "desc": "Do not share personal information (email, phone number, home address, workplace), your own or anyone else's, in any public part of the platform."
+      },
+      {
+        "title": "Be yourself",
+        "desc": "Don't pretend to be another learner or an admin."
       }
     ],
     "tutorPrivacyTitle": "The tutor & your data",

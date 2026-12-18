@@ -849,6 +849,10 @@
       {
         "title": "Confidențialitate",
         "desc": "Nu distribui informații personale (email, număr de telefon, adresă de acasă, locul de muncă), ale tale sau ale altora, în nicio parte publică a platformei."
+      },
+      {
+        "title": "Fii tu însuți",
+        "desc": "Nu te da drept alt cursant sau drept admin."
       }
     ],
     "tutorPrivacyTitle": "Tutorul și datele tale",
