@@ -1,7 +1,13 @@
 import type { Prisma } from '@prisma/client';
 import { prisma } from '../config/db.js';
 import { BOT_EMAIL_ENDINGS, PEOPLE } from './user.repository.js';
-import { TOUR_LESSON } from '@cyberstars/shared/constants';
+import {
+  ALL_COURSE_KEYS,
+  EMBEDDED_COURSE_KEYS,
+  TERMINAL_COURSE_KEYS,
+  TOUR_LESSON,
+  WEB_COURSE_KEYS,
+} from '@cyberstars/shared/constants';
 import type { AdminUserStats, AdminProgressStats, AdminTutorStats } from '@cyberstars/shared/admin';
 
 function daysAgo(days: number): Date {
@@ -73,7 +79,16 @@ export async function progressStats(): Promise<AdminProgressStats> {
   const learners = perCourse(finishers);
   const completions = new Map(completionCounts.map((c) => [c.courseKey, c._count._all]));
 
-  const byCourse = [...opens.keys()]
+  // Every course has a row, closed ones and ones nobody opened yet too, so a
+  // course shows up with its zeros from the day it exists
+  const courseKeys = new Set<string>([
+    ...ALL_COURSE_KEYS,
+    ...TERMINAL_COURSE_KEYS,
+    ...WEB_COURSE_KEYS,
+    ...EMBEDDED_COURSE_KEYS,
+    ...opens.keys(),
+  ]);
+  const byCourse = [...courseKeys]
     .map((courseKey) => ({
       courseKey,
       opened: opens.get(courseKey) ?? 0,

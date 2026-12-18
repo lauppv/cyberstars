@@ -15,6 +15,13 @@ async function admin() {
   return a;
 }
 
+type CourseRow = { courseKey: string; opened: number; learners: number; completions: number };
+
+// Every course has a row, so a test about some courses looks at the opened ones
+function openedCourses(byCourse: CourseRow[]) {
+  return byCourse.filter((c) => c.opened > 0);
+}
+
 describe('Admin stats', () => {
   beforeEach(() => {
     // The service caches aggregates; drop it so each test recomputes fresh.
@@ -113,7 +120,7 @@ describe('Admin stats', () => {
     });
     const res = await a.get('/api/admin/stats').expect(200);
     expect(res.body.progress.totalCompletions).toBe(1);
-    expect(res.body.progress.byCourse).toEqual([
+    expect(openedCourses(res.body.progress.byCourse)).toEqual([
       { courseKey: 'python', opened: 1, learners: 1, completions: 1 },
     ]);
   });
@@ -143,12 +150,13 @@ describe('Admin stats', () => {
     const res = await a.get('/api/admin/stats').expect(200);
     expect(res.body.progress).toEqual({
       totalCompletions: 1,
-      byCourse: [
-        { courseKey: 'web-dev', opened: 2, learners: 1, completions: 1 },
-        { courseKey: 'python', opened: 1, learners: 0, completions: 0 },
-      ],
+      byCourse: expect.any(Array),
       topLessons: [{ courseKey: 'web-dev', lessonSlug: 'a', completions: 1 }],
     });
+    expect(openedCourses(res.body.progress.byCourse)).toEqual([
+      { courseKey: 'web-dev', opened: 2, learners: 1, completions: 1 },
+      { courseKey: 'python', opened: 1, learners: 0, completions: 0 },
+    ]);
   });
 
   it('counts the students signed in online, no one else', async () => {
