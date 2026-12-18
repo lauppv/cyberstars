@@ -67,31 +67,35 @@ export function SetCard({
     return (
       <div className="@container relative h-full flex items-center justify-center">
         <CodeWall setKey={setKey} />
+        {/* The title sits in the middle row, level with the side sets'
+        titles on every turn: what is over it or under it (a progress bar,
+        Continue) grows away from it, and only lifts it when the rest would
+        not fit over the dots (the same room on top keeps the middle) */}
         <div
-          className={`relative flex flex-col items-center text-center gap-4 w-full max-w-[520px] px-6 ${
+          className={`relative h-full grid grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto_1fr] justify-items-center py-14 text-center w-full max-w-[520px] px-6 ${
             dimmed ? 'opacity-70' : ''
           }`}
           style={{ '--course': color } as CSSProperties}
         >
           {/* Only Beta or Coming soon over the title (New sits beside it):
           the XP and the count wait in the drawer */}
-          {(beta || (badge && badgeTone === 'muted')) && (
-            <div className="flex items-center gap-2.5">
-              {beta && <BetaBadge hint={betaHint} />}
-              {badge && badgeTone === 'muted' && (
-                <span
-                  className={`text-[12px] font-semibold px-2.5 py-0.5 rounded-full border ${BADGE_TONE.muted}`}
-                >
-                  {badge}
-                </span>
-              )}
-            </div>
-          )}
+          <div className="self-end pb-4 flex items-center gap-2.5">
+            {beta && <BetaBadge hint={betaHint} />}
+            {badge && badgeTone === 'muted' && (
+              <span
+                className={`text-[12px] font-semibold px-2.5 py-0.5 rounded-full border ${BADGE_TONE.muted}`}
+              >
+                {badge}
+              </span>
+            )}
+          </div>
           {/* Every title on one line, at one size: small enough for the
           longest (Embedded Programming) beside its mark, sized from the
           middle zone's width (less the mark and the padding), never from the
-          window's. New sits on its right, outside the heading's name */}
-          <div className="max-w-full flex items-center justify-center gap-3">
+          window's. New sits on its right, outside the heading's name. The
+          25px over it put its middle where the side names' first line has
+          its own (their top sits on the window's middle, one 25px line) */}
+          <div className="max-w-full mt-[25px] flex items-center justify-center gap-3">
             <h2 className="m-0 min-w-0 flex items-center gap-3 whitespace-nowrap text-[clamp(1rem,calc((100cqi-6rem)/12),2.125rem)] leading-[1.2] font-bold tracking-[-0.02em]">
               <CourseMark courseKey={setKey} size={36} />
               {onOpen ? (
@@ -114,38 +118,40 @@ export function SetCard({
               </span>
             )}
           </div>
-          <p className="m-0 text-[15px] leading-relaxed text-[var(--text2)] max-w-[440px]">
-            {description}
-          </p>
-          {/* A set that doesn't open yet has no drawer: say why here */}
-          {!onOpen && (
-            <p className="m-0 text-[13px] text-[var(--text3)] max-w-[440px]">
-              {t('common.comingSoonHint')}
+          <div className="self-start pt-4 flex flex-col items-center gap-4">
+            <p className="m-0 text-[15px] leading-relaxed text-[var(--text2)] max-w-[440px]">
+              {description}
             </p>
-          )}
-          {progress && (
-            <ProgressBar
-              pct={progress.pct}
-              color={color}
-              label={progress.label}
-              className="w-full max-w-[340px] text-left"
-            />
-          )}
-          {onOpen && (
-            <div className="flex flex-wrap justify-center gap-2.5 mt-1">
-              {progress && onContinue && (
-                <button onClick={onContinue} className="btn btn-primary">
-                  {t('courses.continue')}
+            {/* A set that doesn't open yet has no drawer: say why here */}
+            {!onOpen && (
+              <p className="m-0 text-[13px] text-[var(--text3)] max-w-[440px]">
+                {t('common.comingSoonHint')}
+              </p>
+            )}
+            {progress && (
+              <ProgressBar
+                pct={progress.pct}
+                color={color}
+                label={progress.label}
+                className="w-full max-w-[340px] text-left"
+              />
+            )}
+            {onOpen && (
+              <div className="flex flex-wrap justify-center gap-2.5 mt-1">
+                {progress && onContinue && (
+                  <button onClick={onContinue} className="btn btn-primary">
+                    {t('courses.continue')}
+                  </button>
+                )}
+                <button
+                  onClick={onOpen}
+                  className={`btn ${progress && onContinue ? 'btn-secondary' : 'btn-primary'}`}
+                >
+                  {openLabel}
                 </button>
-              )}
-              <button
-                onClick={onOpen}
-                className={`btn ${progress && onContinue ? 'btn-secondary' : 'btn-primary'}`}
-              >
-                {openLabel}
-              </button>
-            </div>
-          )}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     );
