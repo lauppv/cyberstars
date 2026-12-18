@@ -8,6 +8,8 @@ const h = vi.hoisted(() => ({
   canAccess: vi.fn((..._a: unknown[]) => true),
   // Launched (false) or still in preview (true)
   preview: { webDevelopment: false, projects: false } as Record<string, boolean>,
+  // Whether a course's card on Courses says New or New lessons
+  coursesNew: false,
   auth: {
     user: null as null | { name: string; email: string; role: string; avatarUrl: string | null },
   },
@@ -44,6 +46,11 @@ vi.mock('@cyberstars/shared/features', () => ({
   PREVIEW_FEATURES: h.preview,
 }));
 
+vi.mock('../../constants/newMarks', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../constants/newMarks')>()),
+  coursesHaveNews: () => h.coursesNew,
+}));
+
 import { Sidebar } from './Sidebar';
 
 const USER = { name: 'Ada', email: 'ada@example.com', role: 'USER', avatarUrl: null };
@@ -62,6 +69,7 @@ beforeEach(() => {
   h.canAccess.mockReturnValue(true);
   h.preview.webDevelopment = false;
   h.preview.projects = false;
+  h.coursesNew = false;
   h.auth = { user: null };
   h.messages = { enabled: true, totalUnread: 0 };
   h.sections = { support: [], connections: 0, laniakea: 0 };
@@ -261,10 +269,10 @@ describe('Sidebar', () => {
     }
   });
 
-  it('leaves Courses without New while Web Development is in preview', () => {
-    h.preview.webDevelopment = true;
+  it('marks Courses New while a course on it says New or New lessons', () => {
+    h.coursesNew = true;
     renderSidebar();
-    expect(screen.getByRole('link', { name: /Courses/ })).toHaveTextContent(/^Courses$/);
+    expect(screen.getByRole('link', { name: /Courses/ })).toHaveTextContent(/^CoursesNew$/);
   });
 
   it("toggles the tutor's panel", () => {
