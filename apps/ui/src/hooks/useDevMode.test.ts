@@ -36,10 +36,18 @@ describe('useDevMode', () => {
 });
 
 describe('devTutorRoom', () => {
-  it("leaves the tutor's panel and its history their room", () => {
-    expect(devTutorRoom(null)).toBe('right-0');
-    expect(devTutorRoom({ open: false, historyOpen: true })).toBe('right-0');
-    expect(devTutorRoom({ open: true, historyOpen: false })).toBe('right-[400px]');
-    expect(devTutorRoom({ open: true, historyOpen: true })).toBe('right-[400px] lg:right-[640px]');
+  it("leaves the tutor's panel its room, and the history too while the window keeps 360px", () => {
+    expect(devTutorRoom(null, 400, 1280)).toBe(0);
+    expect(devTutorRoom({ open: false, historyOpen: true }, 400, 1280)).toBe(0);
+    expect(devTutorRoom({ open: true, historyOpen: false }, 400, 1280)).toBe(400);
+    expect(devTutorRoom({ open: true, historyOpen: true }, 400, 1024)).toBe(640);
+    expect(devTutorRoom({ open: true, historyOpen: true }, 400, 900)).toBe(400);
+  });
+
+  it('follows the width the panel was dragged to', () => {
+    expect(devTutorRoom({ open: true, historyOpen: false }, 560, 1280)).toBe(560);
+    expect(devTutorRoom({ open: true, historyOpen: true }, 560, 1280)).toBe(800);
+    // Too wide to leave the window 360px, the panel still keeps its room
+    expect(devTutorRoom({ open: true, historyOpen: false }, 400, 768)).toBe(400);
   });
 });

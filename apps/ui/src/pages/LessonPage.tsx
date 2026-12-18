@@ -66,7 +66,7 @@ import { Segmented } from '../components/ui/Segmented';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner';
 import { ResizeHandle } from '../components/ui/ResizeHandle';
 import { useResizeSplit } from '../hooks/useResizeSplit';
-import { devTutorRoom, useDevMode } from '../hooks/useDevMode';
+import { useDevMode, useDevTutorRoom } from '../hooks/useDevMode';
 import { useSubmissions } from '../hooks/useSubmissions';
 import { setRunWait, withRunWait } from '../hooks/useRunWait';
 import type { LessonMeta, RunLesson } from '@cyberstars/shared/lesson';
@@ -283,6 +283,7 @@ export function LessonPage() {
   // the device: the statement narrow on the left, the output low under the
   // code (a Linux lesson's terminal takes the whole right side)
   const devMode = useDevMode();
+  const devRight = useDevTutorRoom(tutor);
   // Dev mode's window holds the whole screen, so its sidebar floats over the
   // lesson: opened to go somewhere else, not to keep beside the code
   const sidebar = useSidebar();
@@ -1210,7 +1211,8 @@ export function LessonPage() {
 
   return (
     <div
-      className={`${devMode ? `fixed inset-y-0 left-0 ${devTutorRoom(tutor)} z-[60] @container bg-[var(--page-bg)]` : 'h-screen bg-transparent'} flex flex-col text-[var(--text)] overflow-hidden`}
+      className={`${devMode ? 'fixed inset-y-0 left-0 z-[60] @container bg-[var(--page-bg)]' : 'h-screen bg-transparent'} flex flex-col text-[var(--text)] overflow-hidden`}
+      style={devMode ? { right: devRight } : undefined}
     >
       {/* A new account held on the tour lesson gets no way off it: no topbar
           here and no sidebar in the shell */}
