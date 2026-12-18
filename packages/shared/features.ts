@@ -30,7 +30,7 @@ export const PREVIEW_FEATURES: PreviewFlags<FeatureKey> = {
   // The Git course (GIT_COURSE_KEY): while in preview its card opens for
   // admins and the founder only, and it is listed nowhere else
   // (isClosedCourse)
-  gitCourse: true,
+  gitCourse: false,
   // The Embedded Programming course (EMBEDDED_COURSE_KEY): while in preview
   // its card opens for admins and the founder only, it is listed nowhere else
   // (isClosedCourse), and its build route (#750) answers them only

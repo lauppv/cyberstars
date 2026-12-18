@@ -341,9 +341,9 @@ describe('TutorPanel', () => {
     random.mockReturnValue(0.99);
     await openPanel();
     expect(starters()).toEqual([
+      'Why does everyone use Git?',
       'When should a program use threads?',
       'How can I tell how fast my code is?',
-      'How do pointers work in C?',
     ]);
   });
 
