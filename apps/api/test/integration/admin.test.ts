@@ -125,6 +125,21 @@ describe('Admin stats', () => {
     ]);
   });
 
+  it('lists every course, closed ones and ones nobody opened too, after the opened ones', async () => {
+    const a = await admin();
+    const student = await userIdFor((await createAuthenticatedAgent()).email);
+    await prisma.userLessonProgress.create({
+      data: { userId: student, courseKey: 'java', lessonSlug: 'variables' },
+    });
+    const res = await a.get('/api/admin/stats').expect(200);
+    const byCourse: CourseRow[] = res.body.progress.byCourse;
+    expect(byCourse[0]).toEqual({ courseKey: 'java', opened: 1, learners: 0, completions: 0 });
+    for (const courseKey of ['git', 'embedded', 'python', 'linux', 'web-dev', 'algo-c']) {
+      expect(byCourse).toContainEqual({ courseKey, opened: 0, learners: 0, completions: 0 });
+    }
+    expect(new Set(byCourse.map((c) => c.courseKey)).size).toBe(byCourse.length);
+  });
+
   it('counts who opened each course, most opened first, and leaves the tour lesson out', async () => {
     const a = await admin();
     const ids: number[] = [];
