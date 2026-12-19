@@ -27,10 +27,10 @@ export interface PlanetSpot {
 // clear of the black holes, quasars and Dyson spheres (scene/wonders.ts).
 const FIRST_AHEAD = 1600;
 const DISC_CENTER: Vec3 = [0, 0, -3400];
-const DISC_RADIUS = 9000;
-const DISC_HEIGHT = 1500;
+const DISC_RADIUS = 11500;
+const DISC_HEIGHT = 1800;
 const START_CLEAR = 1500;
-const GAP = 800;
+const GAP = 1400;
 // A planet with no room after this many tries looks a little further out.
 const TRIES = 400;
 

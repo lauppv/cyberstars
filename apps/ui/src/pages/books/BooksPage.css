@@ -93,6 +93,12 @@
   min-width: 0;
 }
 
+.book-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .book-head-course {
   margin-bottom: 6px;
   font-size: 13px;

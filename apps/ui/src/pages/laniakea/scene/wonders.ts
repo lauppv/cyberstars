@@ -5,7 +5,7 @@
 // Where the black holes (each with its size), quasars and Dyson spheres sit:
 // out past the planets, so none sits inside a black hole's disk or a jet.
 export const BLACK_HOLES: [number[], number][] = [
-  [[-11500, 600, -9500], 1.0],
+  [[-12500, 600, -13000], 1.0],
   [[12000, -800, 6000], 1.4],
   [[-8500, 200, 14000], 0.7],
   [[18000, 1200, -16000], 1.1],

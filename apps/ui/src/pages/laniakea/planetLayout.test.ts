@@ -31,7 +31,7 @@ describe('layoutPlanets', () => {
     for (let i = 0; i < spots.length; i++) {
       for (let j = i + 1; j < spots.length; j++) {
         const gap = distance(spots[i].position, spots[j].position);
-        expect(gap).toBeGreaterThanOrEqual(spots[i].radius + spots[j].radius + 800);
+        expect(gap).toBeGreaterThanOrEqual(spots[i].radius + spots[j].radius + 1400);
       }
     }
     for (const s of spots.slice(1)) {
@@ -41,8 +41,8 @@ describe('layoutPlanets', () => {
 
   it('scatters them over a flat disc, not along the lessons', () => {
     for (const s of spots.slice(1)) {
-      expect(distance([s.position[0], 0, s.position[2]], [0, 0, -3400])).toBeLessThanOrEqual(9000);
-      expect(Math.abs(s.position[1])).toBeLessThanOrEqual(1500);
+      expect(distance([s.position[0], 0, s.position[2]], [0, 0, -3400])).toBeLessThanOrEqual(11500);
+      expect(Math.abs(s.position[1])).toBeLessThanOrEqual(1800);
     }
     // a lesson's planet is mostly not next to the one before it
     const steps = spots.slice(1).map((s, i) => distance(s.position, spots[i].position));

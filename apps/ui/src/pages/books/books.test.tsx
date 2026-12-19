@@ -11,6 +11,8 @@ const h = vi.hoisted(() => ({
   closed: new Set<string>(),
   books: vi.fn(),
   chapter: vi.fn(),
+  bookmark: vi.fn(),
+  saved: vi.fn(),
 }));
 
 vi.mock('../../context/AuthContext', () => ({
@@ -23,6 +25,8 @@ vi.mock('@cyberstars/shared/features', () => ({
 vi.mock('../../services/booksService', () => ({
   fetchBooks: () => h.books(),
   fetchChapter: (book: string, chapter: string) => h.chapter(book, chapter),
+  getBookmark: (book: string, signedIn: boolean) => h.bookmark(book, signedIn),
+  saveBookmark: (...args: unknown[]) => h.saved(...args),
 }));
 vi.mock('../../components/layout/Topbar', () => ({
   Topbar: ({ breadcrumb }: { breadcrumb?: { course?: string; lesson?: string } }) => (
@@ -64,13 +68,17 @@ const SHELF: BookIndex = [
   book('odd-book', 'unknown-course'),
 ];
 
+const BOOKMARK_DELAY = 1000;
+
 let where = '';
-function seeWhere(path: string) {
+let whereState: unknown = null;
+function seeWhere(path: string, state: unknown) {
   where = path;
+  whereState = state;
 }
 function Where() {
-  const { pathname, hash } = useLocation();
-  useEffect(() => seeWhere(pathname + hash), [pathname, hash]);
+  const { pathname, hash, state } = useLocation();
+  useEffect(() => seeWhere(pathname + hash, state), [pathname, hash, state]);
   return null;
 }
 
@@ -100,6 +108,8 @@ beforeEach(() => {
   h.authLoading = false;
   h.closed = new Set();
   h.books.mockReset().mockResolvedValue(SHELF);
+  h.bookmark.mockReset().mockResolvedValue(null);
+  h.saved.mockReset();
   h.chapter
     .mockReset()
     .mockImplementation((_book: string, chapter: string) =>
@@ -192,6 +202,30 @@ describe("a book's page", () => {
       'href',
       'https://licence.example',
     );
+  });
+
+  it('continues where the reader stopped, or starts from the beginning', async () => {
+    h.role = 'USER';
+    h.bookmark.mockResolvedValue({ chapter: 'two', block: 2 });
+    open('/books/py-book');
+    expect(await screen.findByRole('link', { name: 'Continue reading' })).toHaveAttribute(
+      'href',
+      '/books/py-book/two',
+    );
+    expect(screen.getByRole('link', { name: 'Start from the beginning' })).toHaveAttribute(
+      'href',
+      '/books/py-book/one',
+    );
+    expect(screen.queryByRole('link', { name: 'Start reading' })).not.toBeInTheDocument();
+    expect(h.bookmark).toHaveBeenCalledWith('py-book', true);
+  });
+
+  it('only starts a book never opened, or whose bookmarked chapter is gone', async () => {
+    h.bookmark.mockResolvedValue({ chapter: 'gone', block: 2 });
+    open('/books/py-book');
+    expect(await screen.findByRole('link', { name: 'Start reading' })).toBeInTheDocument();
+    await waitFor(() => expect(h.bookmark).toHaveBeenCalledWith('py-book', false));
+    expect(screen.queryByRole('link', { name: 'Continue reading' })).not.toBeInTheDocument();
   });
 
   it('is not there for a book that is not, or one of a course in preview', async () => {
@@ -523,6 +557,148 @@ describe('a chapter in pages', () => {
     unmount();
     open('/books/py-book/two#later');
     expect(await screen.findByText('Page 2 of 3')).toBeInTheDocument();
+  });
+
+  it('opens on the page holding the bookmarked block, from "Continue reading"', async () => {
+    h.bookmark.mockResolvedValue({ chapter: 'two', block: 3 });
+    const { unmount } = open('/books/py-book');
+    fireEvent.click(await screen.findByRole('link', { name: 'Continue reading' }));
+    expect(await screen.findByText('Page 2 of 3')).toBeInTheDocument();
+    expect(where).toBe('/books/py-book/two');
+    // Only opened, the bookmark stays as it was
+    unmount();
+    expect(h.saved).not.toHaveBeenCalled();
+  });
+
+  it('saves nothing for a chapter only opened: at a section, a block or its last page', async () => {
+    h.role = 'USER';
+    for (const [path, state] of [
+      ['/books/py-book/two#later', undefined],
+      ['/books/py-book/two', { block: 3 }],
+      ['/books/py-book/two', { page: 'last' }],
+    ] as const) {
+      const { unmount } = open(path, state);
+      await screen.findByText(/Page [23] of 3/);
+      vi.useFakeTimers();
+      try {
+        act(() => vi.advanceTimersByTime(2000));
+        // Made again for another width, the reader still hasn't moved
+        width = 400;
+        act(() => resized?.());
+        act(() => vi.advanceTimersByTime(2000));
+        fireEvent(window, new Event('pagehide'));
+        unmount();
+      } finally {
+        vi.useRealTimers();
+        width = 600;
+      }
+    }
+    expect(h.saved).not.toHaveBeenCalled();
+  });
+
+  it('reopens where the reader was after a reload, not where the chapter was opened', async () => {
+    const { unmount } = open('/books/py-book/two#later');
+    await screen.findByText('Page 2 of 3');
+    vi.useFakeTimers();
+    try {
+      fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+      act(() => vi.advanceTimersByTime(BOOKMARK_DELAY));
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(h.saved).toHaveBeenCalledWith('py-book', { chapter: 'two', block: 4 }, false, false);
+    expect(where).toBe('/books/py-book/two');
+    expect(whereState).toEqual({ block: 4 });
+    unmount();
+    // The same history entry, opened again
+    open(where, whereState);
+    expect(await screen.findByText('Page 3 of 3')).toBeInTheDocument();
+  });
+
+  it('writes the place into the history when the page goes away, not once it closed', async () => {
+    open('/books/py-book/two');
+    await screen.findByText('Page 1 of 3');
+    fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+    fireEvent(window, new Event('pagehide'));
+    expect(whereState).toEqual({ block: 2 });
+    // Left for another chapter before the place was saved: saved, and the
+    // other chapter's address kept
+    fireEvent.click(screen.getByRole('button', { name: 'Previous page' }));
+    fireEvent.click(screen.getByRole('link', { name: "three's end" }));
+    const aside = await screen.findByRole('complementary', { name: 'Three, beside the page' });
+    fireEvent.click(within(aside).getByRole('link', { name: 'Open the chapter' }));
+    await screen.findByText('Page 2 of 3');
+    expect(h.saved).toHaveBeenLastCalledWith('py-book', { chapter: 'two', block: 0 }, false, false);
+    expect(where).toBe('/books/py-book/three#later');
+  });
+
+  it('saves a section followed in the chapter, at its block', async () => {
+    const { unmount } = open('/books/py-book/two');
+    await screen.findByText('Page 1 of 3');
+    fireEvent.click(screen.getAllByRole('link', { name: 'me' })[0]);
+    expect(await screen.findByText('Page 2 of 3')).toBeInTheDocument();
+    unmount();
+    expect(h.saved).toHaveBeenCalledTimes(1);
+    expect(h.saved).toHaveBeenCalledWith('py-book', { chapter: 'two', block: 2 }, false, false);
+  });
+
+  it('saves the chapter a page turn opens, on its first or its last page', async () => {
+    const { unmount } = open('/books/py-book/two');
+    await screen.findByText('Page 1 of 3');
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    await screen.findByRole('heading', { name: 'Chapter three' });
+    await screen.findByText('Page 1 of 3');
+    expect(h.saved).toHaveBeenLastCalledWith('py-book', { chapter: 'two', block: 4 }, false, false);
+    fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    await waitFor(() => expect(where).toBe('/books/py-book/two'));
+    await screen.findByText('Page 3 of 3');
+    expect(h.saved).toHaveBeenLastCalledWith(
+      'py-book',
+      { chapter: 'three', block: 0 },
+      false,
+      false,
+    );
+    unmount();
+    expect(h.saved).toHaveBeenLastCalledWith('py-book', { chapter: 'two', block: 4 }, false, false);
+  });
+
+  it('saves the block at the top of the page once the pages stay still', async () => {
+    h.role = 'USER';
+    open('/books/py-book/two');
+    await screen.findByText('Page 1 of 3');
+    vi.useFakeTimers();
+    try {
+      fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+      act(() => vi.advanceTimersByTime(999));
+      expect(h.saved).not.toHaveBeenCalled();
+      act(() => vi.advanceTimersByTime(1));
+      expect(h.saved).toHaveBeenCalledTimes(1);
+      expect(h.saved).toHaveBeenCalledWith('py-book', { chapter: 'two', block: 4 }, true, false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('saves the place at once when the chapter closes, as a guest too', async () => {
+    const { unmount } = open('/books/py-book/two');
+    await screen.findByText('Page 1 of 3');
+    fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+    unmount();
+    expect(h.saved).toHaveBeenCalledTimes(1);
+    expect(h.saved).toHaveBeenCalledWith('py-book', { chapter: 'two', block: 2 }, false, false);
+  });
+
+  it('saves the place so it outlives the page, when the page goes away', async () => {
+    h.role = 'USER';
+    open('/books/py-book/two');
+    await screen.findByText('Page 1 of 3');
+    fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+    fireEvent(window, new Event('pagehide'));
+    expect(h.saved).toHaveBeenCalledTimes(1);
+    expect(h.saved).toHaveBeenCalledWith('py-book', { chapter: 'two', block: 2 }, true, true);
   });
 
   it('scrolls a page taller than the screen with PageDown and PageUp before turning', async () => {

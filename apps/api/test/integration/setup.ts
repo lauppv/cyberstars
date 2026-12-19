@@ -31,6 +31,7 @@ beforeEach(async () => {
       "connections",
       "support_messages",
       "support_tickets",
+      "user_bookmarks",
       "user_saved_code",
       "user_lesson_progress",
       "users"

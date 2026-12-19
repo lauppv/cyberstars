@@ -245,7 +245,7 @@ describe('LaniakeaPage', () => {
       expect(h.engine.setMarks).toHaveBeenLastCalledWith({
         print: 'open',
         lists: 'owned',
-        for: 'none',
+        for: 'locked',
       }),
     );
     expect(h.engine.setLevels).toHaveBeenLastCalledWith({ print: 0, lists: 2, for: 0 });

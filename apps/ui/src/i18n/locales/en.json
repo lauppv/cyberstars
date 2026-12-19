@@ -993,6 +993,8 @@
     "footnoteBack": "Back to the text",
     "contents": "Contents",
     "start": "Start reading",
+    "continue": "Continue reading",
+    "startOver": "Start from the beginning",
     "none": "No books yet.",
     "loadFailed": "The books could not be loaded.",
     "chapterFailed": "This chapter could not be loaded.",
@@ -1005,7 +1007,8 @@
     "nextChapter": "Next chapter",
     "aside": "{{chapter}}, beside the page",
     "openChapter": "Open the chapter",
-    "closeAside": "Close"
+    "closeAside": "Close",
+    "readMoreIn": "Read more in {{book}}"
   },
   "lesson": {
     "difficulty": {
