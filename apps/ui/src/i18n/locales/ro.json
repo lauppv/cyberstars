@@ -262,9 +262,6 @@
   "home": {
     "continueWhereLeftOff": "Continuă de unde ai rămas",
     "recentlyAccessed": "Accesate recent",
-    "fromAlmanac": "Din Almanah",
-    "readTime": "{{time}} de citit",
-    "readMore": "Citește",
     "activity": "Activitate",
     "dayTue": "Mar",
     "dayThu": "Joi",

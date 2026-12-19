@@ -246,9 +246,6 @@
   "home": {
     "continueWhereLeftOff": "Continue where you left off",
     "recentlyAccessed": "Recently accessed",
-    "fromAlmanac": "From the Almanac",
-    "readTime": "{{time}} read",
-    "readMore": "Read",
     "activity": "Activity",
     "dayTue": "Tue",
     "dayThu": "Thu",

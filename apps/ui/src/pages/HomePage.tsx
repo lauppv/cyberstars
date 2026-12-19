@@ -15,7 +15,7 @@ import { courseMeta, courseWash } from '../constants/courses';
 import { CourseMark } from '../components/ui/CourseMark';
 import { ProgressBar } from '../components/sets/ProgressBar';
 import { useGamification } from '../hooks/useGamification';
-import { ArrowRight, Award, BookCheck, Check, Flame } from 'lucide-react';
+import { Award, BookCheck, Check, Flame } from 'lucide-react';
 import {
   LISTED_COURSE_KEYS,
   isClosedCourse,
@@ -23,16 +23,11 @@ import {
   xpForLesson,
   dailyBonusXp,
 } from '@cyberstars/shared/constants';
-import { StoryMeta } from './StoryMeta';
 import { UpdatesCard } from '../components/updates/UpdatesCard';
 import { DashboardNotices } from '../components/notifications/DashboardNotices';
 import { LandingPage } from './LandingPage';
-import { fetchAlmanacSlugs, fetchAlmanacArticle } from '../services/almanacService';
-import type { AlmanacArticle } from '@cyberstars/shared/almanac';
 import { fetchDaily } from '../services/dailyService';
 import type { DailyResponse } from '@cyberstars/shared/daily';
-
-const TODAY_SEED = Math.floor(Date.now() / 86400000);
 
 // The dashboard's heatmap covers the year, which fills its row
 const HEATMAP_MONTHS = 12;
@@ -40,17 +35,6 @@ const HEATMAP_MONTHS = 12;
 // A row's grid by the cards it holds, so a card that isn't there (no lesson
 // to continue, the daily picks not loaded) leaves no empty column
 const ROW_COLS = ['', '', '@3xl:grid-cols-2', '@3xl:grid-cols-3'];
-
-function seededPick<T>(items: T[], count: number, seed: number): T[] {
-  const indices = items.map((_, i) => i);
-  let s = seed;
-  for (let i = indices.length - 1; i > 0; i--) {
-    s = (s * 1664525 + 1013904223) >>> 0;
-    const j = s % (i + 1);
-    [indices[i], indices[j]] = [indices[j], indices[i]];
-  }
-  return indices.slice(0, count).map((i) => items[i]);
-}
 
 interface ResolvedPick {
   courseKey: string;
@@ -62,10 +46,8 @@ interface ResolvedPick {
 }
 
 export function HomePage() {
-  const { t, i18n } = useTranslation();
-  const lang = i18n.language === 'ro' ? 'ro' : 'en';
+  const { t } = useTranslation();
   const { isLoggedIn, isLoading, user } = useAuth();
-  const [almanacHighlights, setAlmanacHighlights] = useState<AlmanacArticle[] | null>(null);
   const [daily, setDaily] = useState<DailyResponse | null>(null);
   const [activityCounts, setActivityCounts] = useState<Record<string, DayCounts>>({});
   const [streak, setStreak] = useState<number | null>(null);
@@ -183,24 +165,6 @@ export function HomePage() {
     };
   }, [isLoggedIn]);
 
-  useEffect(() => {
-    if (!isLoggedIn) return;
-    let cancelled = false;
-    fetchAlmanacSlugs()
-      .then((slugs) =>
-        Promise.all(seededPick(slugs, 3, TODAY_SEED).map((s) => fetchAlmanacArticle(s, lang))),
-      )
-      .then((articles) => {
-        if (!cancelled) setAlmanacHighlights(articles);
-      })
-      .catch(() => {
-        if (!cancelled) setAlmanacHighlights([]);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [isLoggedIn, lang]);
-
   // While sign-in is still being checked, a browser that last saw a student
   // gets the dashboard's spinner; anyone else gets the landing page at once,
   // the same one the pre-rendered HTML already shows
@@ -271,51 +235,6 @@ export function HomePage() {
             </div>
 
             <ActivityHeatmap activityCounts={activityCounts} months={HEATMAP_MONTHS} />
-
-            {/* ── Almanac Highlights ── */}
-            {almanacHighlights?.length !== 0 && (
-              <section>
-                <SectionHeader>{t('home.fromAlmanac')}</SectionHeader>
-                <div className="grid grid-cols-1 @xl:grid-cols-3 gap-3.5">
-                  {(almanacHighlights ?? [null, null, null]).map((a, i) => {
-                    if (!a) {
-                      return (
-                        <div
-                          key={i}
-                          className="p-5 panel rounded-[var(--radius-lg)] animate-pulse h-[168px]"
-                        />
-                      );
-                    }
-                    return (
-                      <Link
-                        key={a.slug}
-                        to={`/almanac/${a.slug}`}
-                        className="no-underline text-[var(--text)] p-5 panel rounded-[var(--radius-lg)] card-glow flex flex-col"
-                      >
-                        <div className="mb-1.5">
-                          <StoryMeta card={a} />
-                        </div>
-                        <div className="text-sm font-bold tracking-[-0.2px] leading-tight mb-1.5 line-clamp-2">
-                          {a.title}
-                        </div>
-                        <div className="text-xs text-[var(--text2)] leading-relaxed flex-1 line-clamp-3 mb-2.5">
-                          {a.excerpt}
-                        </div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-[11px] text-[var(--text3)]">
-                            {t('home.readTime', { time: a.readTime })}
-                          </span>
-                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--accent)]">
-                            {t('home.readMore')}
-                            <ArrowRight size={11} aria-hidden="true" />
-                          </span>
-                        </div>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </section>
-            )}
           </div>
         </PageContainer>
 
