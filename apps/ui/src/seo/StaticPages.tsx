@@ -141,8 +141,8 @@ const signalLines = (frame: SignalFrame) => (
 
 // An embedded lesson's own fences (#756), in words the same way: the wiring
 // as a list of its wires, signals as their caption and each line's levels,
-// step by step when they have steps, and the card that ends the lesson as
-// its title, words and uses
+// step by step when they have steps, the chip as what it shows, and the card
+// that ends the lesson as its title, words and uses
 function embeddedFence(lang: string, source: string, lng: string): ReactNode | null {
   const t = i18n.getFixedT(lng);
   if (lang === 'wiring') {
@@ -182,6 +182,7 @@ function embeddedFence(lang: string, source: string, lng: string): ReactNode | n
       </>
     );
   }
+  if (lang === 'chip') return <p>{t('embeddedBlocks.chipInWords')}</p>;
   if (lang === 'found-in') {
     const read = parseFoundIn(source);
     if (!('foundIn' in read)) return null;
