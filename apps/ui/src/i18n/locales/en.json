@@ -244,6 +244,7 @@
     "ro": "RO"
   },
   "home": {
+    "recentlyAccessed": "Recently accessed",
     "continueWhereLeftOff": "Continue where you left off",
     "activity": "Activity",
     "dayTue": "Tue",

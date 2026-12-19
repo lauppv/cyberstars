@@ -260,6 +260,7 @@
     "ro": "RO"
   },
   "home": {
+    "recentlyAccessed": "Accesate recent",
     "continueWhereLeftOff": "Continuă de unde ai rămas",
     "activity": "Activitate",
     "dayTue": "Mar",

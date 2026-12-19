@@ -14,6 +14,7 @@ import { useGamification } from '../hooks/useGamification';
 import { ArrowRight, Flame } from 'lucide-react';
 import {
   LISTED_COURSE_KEYS,
+  isClosedCourse,
   progressPct,
   xpForLesson,
   dailyBonusXp,
@@ -79,6 +80,25 @@ export function HomePage() {
     const at = pick.course.lessons.findIndex((l) => l.slug === pick.slug) + 1;
     return { ...pick, at, total: pick.course.lessons.length };
   }, [isLoggedIn, allNonAlgoCourses, progressMap]);
+
+  // The three lessons opened before the one to continue, newest first; a
+  // challenge opened last stays, since Continue only goes to a course
+  const recentLessons = useMemo(() => {
+    if (!isLoggedIn) return [];
+    const items: { courseKey: string; slug: string; title: string; lastAccessedAt: string }[] = [];
+    for (const [courseKey, p] of Object.entries(progressMap)) {
+      if (isClosedCourse(courseKey)) continue;
+      for (const l of p.lessons) {
+        if (l.lastAccessedAt) {
+          items.push({ courseKey, slug: l.slug, title: l.title, lastAccessedAt: l.lastAccessedAt });
+        }
+      }
+    }
+    items.sort((a, b) => b.lastAccessedAt.localeCompare(a.lastAccessedAt));
+    return items
+      .filter((l) => !(l.courseKey === continueTo?.course.key && l.slug === continueTo.slug))
+      .slice(0, 3);
+  }, [isLoggedIn, progressMap, continueTo]);
 
   // The lesson/algo of the day are owned by the server (persisted per user per
   // day in the daily_picks table), so each is a single locked-in item that
@@ -181,6 +201,7 @@ export function HomePage() {
                 pct={continueTo.pct}
                 at={continueTo.at}
                 total={continueTo.total}
+                recent={recentLessons}
               />
             )}
             <ActivityHeatmap
@@ -227,7 +248,7 @@ export function HomePage() {
 
 // The lesson the student opened last, alone on a tint of the accent: a ring
 // of how far along its course is (`ProgressRing`) beside the course and its
-// place in it, its title big, and Continue
+// place in it, its title big, Continue, and the three lessons opened before it
 function ContinueSide({
   courseKey,
   courseTitle,
@@ -236,6 +257,7 @@ function ContinueSide({
   pct,
   at,
   total,
+  recent,
 }: {
   courseKey: string;
   courseTitle: string;
@@ -244,6 +266,7 @@ function ContinueSide({
   pct: number;
   at: number;
   total: number;
+  recent: { courseKey: string; slug: string; title: string }[];
 }) {
   const { t } = useTranslation();
   return (
@@ -269,6 +292,23 @@ function ContinueSide({
           <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </div>
+      {recent.length > 0 && (
+        <div className="flex flex-col gap-2.5 pt-[clamp(8px,2vh,24px)]">
+          <h3 className="section-label">{t('home.recentlyAccessed')}</h3>
+          <ul className="m-0 p-0 list-none flex flex-col gap-1.5">
+            {recent.map((l) => (
+              <li key={`${l.courseKey}/${l.slug}`} className="text-[15px] truncate">
+                <Link
+                  to={`/lesson/${l.courseKey}/${l.slug}`}
+                  className="no-underline text-[var(--accent)] hover:text-[var(--accent-light)]"
+                >
+                  {l.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }
