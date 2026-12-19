@@ -56,6 +56,7 @@ const BOOK_KEYS = new Set([
   'edition',
   'course',
   'licence',
+  'codeLicence',
   'source',
   'changes',
   'math',
@@ -103,6 +104,19 @@ function readBookJson(raw: unknown, courses: CourseLessons): { book?: Book; erro
     fail('no licence with a name and a link');
   } else {
     errors.push(...unknownKeys(raw.licence, new Set(['name', 'url']), 'book.json: licence'));
+  }
+  if (raw.codeLicence !== undefined) {
+    if (
+      !isObject(raw.codeLicence) ||
+      !isText(raw.codeLicence.name) ||
+      !isWebAddress(raw.codeLicence.url)
+    ) {
+      fail('the code licence needs a name and a link');
+    } else {
+      errors.push(
+        ...unknownKeys(raw.codeLicence, new Set(['name', 'url']), 'book.json: codeLicence'),
+      );
+    }
   }
   if (!isObject(raw.source) || !isWebAddress(raw.source.url) || !isText(raw.source.version)) {
     fail('no source with a link and a version');
