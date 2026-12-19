@@ -43,7 +43,7 @@ Date:   Thu Dec 11 14:58:32 2008 -0800
     Add some blame and merge stuff
 ```
 
-In this case, say you’re interested in the commit whose hash begins with `1c002dd…`.
+In this case, say you’re interested in the commit whose hash begins with `1c002dd...`.
 You can inspect that commit with any of the following variations of `git show` (assuming the shorter versions are unambiguous):
 
 ```console
@@ -88,7 +88,7 @@ For example, as of February 2019, the Linux kernel (which is a fairly sizable pr
 ### Branch References
 
 One straightforward way to refer to a particular commit is if it’s the commit at the tip of a branch; in that case, you can simply use the branch name in any Git command that expects a reference to a commit.
-For instance, if you want to examine the last commit object on a branch, the following commands are equivalent, assuming that the `topic1` branch points to commit `ca82a6d…`:
+For instance, if you want to examine the last commit object on a branch, the following commands are equivalent, assuming that the `topic1` branch points to commit `ca82a6d...`:
 
 ```console
 $ git show ca82a6dff817ec66f44342007202690a93763949

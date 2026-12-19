@@ -258,7 +258,7 @@ Adding commits to an existing Pull Request doesn’t trigger a notification, so 
 ![Pull Request final](pictures/blink-06-final.png "Figure 95. Pull Request final")
 
 An interesting thing to notice is that if you click on the “Files Changed” tab on this Pull Request, you’ll get the “unified” diff, that is, the total aggregate difference that would be introduced to your main branch if this topic branch was merged in.
-In `git diff` terms, it basically automatically shows you `git diff master…<branch>` for the branch this Pull Request is based on.
+In `git diff` terms, it basically automatically shows you `git diff master...<branch>` for the branch this Pull Request is based on.
 See [Determining What Is Introduced](distributed-git.md#determining-what-is-introduced) for more about this type of diff.
 
 The other thing you’ll notice is that GitHub checks to see if the Pull Request merges cleanly and provides a button to do the merge for you on the server.

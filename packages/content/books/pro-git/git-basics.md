@@ -1005,7 +1005,7 @@ Changes to be committed:
     modified:   CONTRIBUTING.md
 ```
 
-Right below the “Changes to be committed” text, it says use `git reset HEAD <file>…` to unstage.
+Right below the “Changes to be committed” text, it says use `git reset HEAD <file>...` to unstage.
 So, let’s use that advice to unstage the `CONTRIBUTING.md` file:
 
 ```console
@@ -1103,7 +1103,7 @@ Changes to be committed:
 	renamed:    README.md -> README
 ```
 
-Right below the “Changes to be committed” text, it says use `git restore --staged <file>…` to unstage.
+Right below the “Changes to be committed” text, it says use `git restore --staged <file>...` to unstage.
 So, let’s use that advice to unstage the `CONTRIBUTING.md` file:
 
 ```console

@@ -150,7 +150,7 @@ We first look at the basic uses of `git diff` in [Viewing Your Staged and Unstag
 
 We use it to look for possible whitespace issues before committing with the `--check` option in [Commit Guidelines](distributed-git.md#commit-guidelines).
 
-We see how to check the differences between branches more effectively with the `git diff A…B` syntax in [Determining What Is Introduced](distributed-git.md#determining-what-is-introduced).
+We see how to check the differences between branches more effectively with the `git diff A...B` syntax in [Determining What Is Introduced](distributed-git.md#determining-what-is-introduced).
 
 We use it to filter out whitespace differences with `-b` and how to compare different stages of conflicted files with `--theirs`, `--ours` and `--base` in [Advanced Merging](git-tools.md#78-advanced-merging).
 
@@ -280,7 +280,7 @@ In [Creating a New Branch](git-branching.md#creating-a-new-branch) we use it wit
 In [Private Small Team](distributed-git.md#private-small-team) and [Commit Ranges](git-tools.md#commit-ranges) we cover the `branchA..branchB` syntax to use the `git log` command to see what commits are unique to a branch relative to another branch.
 In [Commit Ranges](git-tools.md#commit-ranges) we go through this fairly extensively.
 
-In [Merge Log](git-tools.md#merge-log) and [Triple Dot](git-tools.md#triple-dot) we cover using the `branchA…branchB` format and the `--left-right` syntax to see what is in one branch or the other but not in both.
+In [Merge Log](git-tools.md#merge-log) and [Triple Dot](git-tools.md#triple-dot) we cover using the `branchA...branchB` format and the `--left-right` syntax to see what is in one branch or the other but not in both.
 In [Merge Log](git-tools.md#merge-log) we also look at how to use the `--merge` option to help with merge conflict debugging as well as using the `--cc` option to look at merge commit conflicts in your history.
 
 In [RefLog Shortnames](git-tools.md#reflog-shortnames) we use the `-g` option to view the Git reflog through this tool instead of doing branch traversal.

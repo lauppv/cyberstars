@@ -234,6 +234,34 @@ function decode(text: string): string {
     .replace(/\u2009\u2014\u2009/g, ' \u2014 ');
 }
 
+// Every .asc file of the book, one after the other, for asWritten
+let source = '';
+
+// Asciidoctor's typographic replacements and the characters they replace
+const TYPOGRAPHIC: [glyph: string, ascii: string][] = [
+  ['\u2026', '...'],
+  ['\u2192', '->'],
+  ['\u21D2', '=>'],
+  ['\u2190', '<-'],
+  ['\u21D0', '<='],
+  ['\u2014', '--'],
+  ['\u2019', "'"],
+  ['\u00A9', '(C)'],
+  ['\u00AE', '(R)'],
+  ['\u2122', '(TM)'],
+];
+
+// Code as the book's source writes it: Asciidoctor makes `A...B` read
+// `A…B` too, which a terminal doesn't take. The source is what tells a
+// replacement from a character written so (`.setWorkTree(…)`)
+function asWritten(code: string): string {
+  if (!TYPOGRAPHIC.some(([glyph]) => code.includes(glyph))) return code;
+  const ascii = TYPOGRAPHIC.reduce((text, [glyph, to]) => text.replaceAll(glyph, to), code);
+  if (source.includes(ascii)) return ascii;
+  if (source.includes(code)) return code;
+  throw new Error(`code the source doesn't hold, as written or replaced: ${code}`);
+}
+
 // Plain text as Markdown: every character that could start markup escaped
 function escapeText(text: string): string {
   return text.replace(/[\\`*_[\]~<]/g, (c) => `\\${c}`).replace(/&(?=#?\w+;)/g, '&amp;');
@@ -264,6 +292,7 @@ function write(text: string | null | undefined, wordsOnly: boolean): string {
       // No code in the book holds a backtick: one here is two code spans
       // Asciidoctor.js read as one, unlike the Ruby Asciidoctor of git-scm.com
       if (code.includes('`')) throw new Error(`a backtick inside code: ${text}`);
+      code = asWritten(code);
       out += wordsOnly ? code : codeSpan(code);
       code = null;
     } else if (code === null && !wordsOnly) {
@@ -692,6 +721,11 @@ async function main() {
     const list = contributors(repo);
     fs.writeFileSync(path.join(repo, 'book', 'contributors.txt'), list);
     plusAsAttribute(repo);
+    source = fs
+      .readdirSync(repo, { recursive: true, encoding: 'utf8' })
+      .filter((file) => file.endsWith('.asc') && !file.startsWith('.git'))
+      .map((file) => fs.readFileSync(path.join(repo, file), 'utf8'))
+      .join('\n');
 
     const converter = new MarkdownConverter();
     ConverterFactory.register(converter, 'markdown');

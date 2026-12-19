@@ -195,7 +195,7 @@ In this environment, you can follow a workflow similar to what you might do when
 You still get the advantages of things like offline committing and vastly simpler branching and merging, but the workflow can be very similar; the main difference is that merges happen client-side rather than on the server at commit time.
 Let’s see what it might look like when two developers start to work together with a shared repository.
 The first developer, John, clones the repository, makes a change, and commits locally.
-The protocol messages have been replaced with `…` in these examples to shorten them somewhat.
+The protocol messages have been replaced with `...` in these examples to shorten them somewhat.
 
 ```console
 # John's Machine
@@ -234,7 +234,7 @@ To jessica@githost:simplegit.git
 ```
 
 The last line of the output above shows a useful return message from the push operation.
-The basic format is `<oldref>..<newref> fromref → toref`, where `oldref` means the old reference, `newref` means the new reference, `fromref` is the name of the local reference being pushed, and `toref` is the name of the remote reference being updated.
+The basic format is `<oldref>..<newref> fromref -> toref`, where `oldref` means the old reference, `newref` means the new reference, `fromref` is the name of the local reference being pushed, and `toref` is the name of the remote reference being updated.
 You’ll see similar output like this below in the discussions, so having a basic idea of the meaning will help in understanding the various states of the repositories.
 More details are available in the documentation for [git-push](https://git-scm.com/docs/git-push).
 
