@@ -25,6 +25,9 @@ export interface BookChapter {
   // The file's name without .md, and the chapter's address
   name: string;
   title: string;
+  // Its number as the book writes it (`1`, `A` for an appendix), when the
+  // book numbers it; none for a preface
+  number?: string;
   // The same chapter in the original; the book's page when the book has no
   // page per chapter
   original: string;

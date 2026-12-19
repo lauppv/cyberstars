@@ -110,9 +110,7 @@ function BookHome({ book, signedIn }: { book: Book; signedIn: boolean }) {
                 {chapters.map((chapter) => (
                   <li key={chapter.name}>
                     <Link to={`/books/${book.name}/${chapter.name}`}>
-                      <span className="book-contents-number">
-                        {book.chapters.indexOf(chapter) + 1}
-                      </span>
+                      <span className="book-contents-number">{chapter.number}</span>
                       {chapter.title}
                     </Link>
                   </li>

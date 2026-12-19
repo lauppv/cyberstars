@@ -63,7 +63,7 @@ const BOOK_KEYS = new Set([
   'chapters',
   'lessons',
 ]);
-const CHAPTER_KEYS = new Set(['name', 'title', 'original', 'part']);
+const CHAPTER_KEYS = new Set(['name', 'title', 'number', 'original', 'part']);
 const LESSON_KEYS = new Set(['lesson', 'chapter', 'section']);
 
 const isText = (value: unknown): value is string =>
@@ -130,6 +130,7 @@ function readBookJson(raw: unknown, courses: CourseLessons): { book?: Book; erro
     fail('no chapters');
   } else {
     const names = new Set<string>();
+    const numbers = new Set<string>();
     const partsDone = new Set<string>();
     let lastPart: string | undefined;
     raw.chapters.forEach((chapter: unknown, i) => {
@@ -144,6 +145,15 @@ function readBookJson(raw: unknown, courses: CourseLessons): { book?: Book; erro
         names.add(chapter.name);
       }
       if (!isText(chapter.title)) fail(`${where}: no title`);
+      if (chapter.number !== undefined) {
+        if (typeof chapter.number !== 'string' || !/^[0-9A-Z]{1,4}$/.test(chapter.number)) {
+          fail(`${where}: the number must be as the book writes it, as "1" or "A"`);
+        } else if (numbers.has(chapter.number)) {
+          fail(`${where}: number ${chapter.number} is another chapter's`);
+        } else {
+          numbers.add(chapter.number);
+        }
+      }
       if (!isWebAddress(chapter.original)) fail(`${where}: no address in the original`);
       if (chapter.part !== undefined) {
         if (!isText(chapter.part)) return fail(`${where}: the part must be a name`);

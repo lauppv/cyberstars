@@ -452,7 +452,7 @@ function ChapterReader({
                       to={`/books/${book.name}/${c.name}`}
                       aria-current={c.name === chapter.name ? 'page' : undefined}
                     >
-                      <span className="chapter-nav-number">{book.chapters.indexOf(c) + 1}</span>
+                      <span className="chapter-nav-number">{c.number}</span>
                       {c.title}
                     </Link>
                   </li>

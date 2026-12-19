@@ -17,12 +17,14 @@
     {
       "name": "counting-in-binary",
       "title": "Counting in binary",
+      "number": "1",
       "original": "https://github.com/lauppv/cyberstars/blob/main/packages/content/test-fixtures/books/sample-book/counting-in-binary.md",
       "part": "Numbers"
     },
     {
       "name": "adding-two-numbers",
       "title": "Adding two numbers",
+      "number": "2",
       "original": "https://github.com/lauppv/cyberstars/blob/main/packages/content/test-fixtures/books/sample-book/adding-two-numbers.md",
       "part": "Numbers"
     }

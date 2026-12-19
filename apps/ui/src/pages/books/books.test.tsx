@@ -62,8 +62,20 @@ function book(name: string, course: string, extra: Partial<BookIndex[number]> = 
     source: { url: 'https://source.example', version: 'commit abc' },
     changes: 'converted to web pages, text unchanged',
     chapters: [
-      { name: 'one', title: 'One', original: 'https://source.example/one', part: 'First' },
-      { name: 'two', title: 'Two', original: 'https://source.example/two', part: 'First' },
+      {
+        name: 'one',
+        title: 'One',
+        number: '1',
+        original: 'https://source.example/one',
+        part: 'First',
+      },
+      {
+        name: 'two',
+        title: 'Two',
+        number: '2',
+        original: 'https://source.example/two',
+        part: 'First',
+      },
       { name: 'three', title: 'Three', original: 'https://source.example/three' },
     ],
     lessons: [],
@@ -205,7 +217,7 @@ describe("a book's page", () => {
       within(contents)
         .getAllByRole('link')
         .map((a) => a.textContent),
-    ).toEqual(['1One', '2Two', '3Three']);
+    ).toEqual(['1One', '2Two', 'Three']);
     const sources = screen.getByRole('region', { name: 'Sources' });
     expect(within(sources).getByText('Ida')).toBeInTheDocument();
     expect(within(sources).getByRole('link', { name: 'The original book' })).toHaveAttribute(
@@ -305,7 +317,7 @@ describe('a chapter', () => {
     );
     expect(within(nav).getByText('First')).toBeInTheDocument();
     const chapters = within(nav).getAllByRole('link').slice(1);
-    expect(chapters.map((a) => a.textContent)).toEqual(['1One', '2Two', '3Three']);
+    expect(chapters.map((a) => a.textContent)).toEqual(['1One', '2Two', 'Three']);
     expect(chapters[1]).toHaveAttribute('aria-current', 'page');
     expect(chapters[0]).not.toHaveAttribute('aria-current');
     fireEvent.click(chapters[2]);

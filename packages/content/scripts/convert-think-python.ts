@@ -403,6 +403,8 @@ async function main() {
   const chapters: BookChapter[] = drafts.map((draft) => ({
     name: draft.name,
     title: draft.title,
+    // The preface is chap00, unnumbered
+    ...(draft.number ? { number: String(draft.number) } : {}),
     original: `${ONLINE}/chap${String(draft.number).padStart(2, '0')}.html`,
   }));
   const book: Book = {

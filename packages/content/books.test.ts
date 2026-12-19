@@ -276,6 +276,23 @@ describe('checkBook', () => {
     ]);
   });
 
+  it("takes a chapter's number as the book writes it, once", () => {
+    const numbered = (one: unknown, two: unknown) => ({
+      chapters: [
+        { ...BOOK_JSON.chapters[0], number: one },
+        { ...BOOK_JSON.chapters[1], number: two },
+      ],
+    });
+    expect(errorsOf({ json: numbered('1', 'A') })).toEqual([]);
+    expect(errorsOf({ json: numbered(1, 'one') })).toEqual([
+      'book.json: chapter 1: the number must be as the book writes it, as "1" or "A"',
+      'book.json: chapter 2: the number must be as the book writes it, as "1" or "A"',
+    ]);
+    expect(errorsOf({ json: numbered('2', '2') })).toEqual([
+      "book.json: chapter 2: number 2 is another chapter's",
+    ]);
+  });
+
   it('keeps the chapters of a part together', () => {
     const chapters = [
       { ...BOOK_JSON.chapters[0], part: 'A' },

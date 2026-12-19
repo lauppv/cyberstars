@@ -28,96 +28,115 @@
     {
       "name": "programming-as-a-way-of-thinking",
       "title": "Programming as a way of thinking",
+      "number": "1",
       "original": "https://allendowney.github.io/ThinkPython/chap01.html"
     },
     {
       "name": "variables-and-statements",
       "title": "Variables and Statements",
+      "number": "2",
       "original": "https://allendowney.github.io/ThinkPython/chap02.html"
     },
     {
       "name": "functions",
       "title": "Functions",
+      "number": "3",
       "original": "https://allendowney.github.io/ThinkPython/chap03.html"
     },
     {
       "name": "functions-and-interfaces",
       "title": "Functions and Interfaces",
+      "number": "4",
       "original": "https://allendowney.github.io/ThinkPython/chap04.html"
     },
     {
       "name": "conditionals-and-recursion",
       "title": "Conditionals and Recursion",
+      "number": "5",
       "original": "https://allendowney.github.io/ThinkPython/chap05.html"
     },
     {
       "name": "return-values",
       "title": "Return Values",
+      "number": "6",
       "original": "https://allendowney.github.io/ThinkPython/chap06.html"
     },
     {
       "name": "iteration-and-search",
       "title": "Iteration and Search",
+      "number": "7",
       "original": "https://allendowney.github.io/ThinkPython/chap07.html"
     },
     {
       "name": "strings-and-regular-expressions",
       "title": "Strings and Regular Expressions",
+      "number": "8",
       "original": "https://allendowney.github.io/ThinkPython/chap08.html"
     },
     {
       "name": "lists",
       "title": "Lists",
+      "number": "9",
       "original": "https://allendowney.github.io/ThinkPython/chap09.html"
     },
     {
       "name": "dictionaries",
       "title": "Dictionaries",
+      "number": "10",
       "original": "https://allendowney.github.io/ThinkPython/chap10.html"
     },
     {
       "name": "tuples",
       "title": "Tuples",
+      "number": "11",
       "original": "https://allendowney.github.io/ThinkPython/chap11.html"
     },
     {
       "name": "text-analysis-and-generation",
       "title": "Text Analysis and Generation",
+      "number": "12",
       "original": "https://allendowney.github.io/ThinkPython/chap12.html"
     },
     {
       "name": "files-and-databases",
       "title": "Files and Databases",
+      "number": "13",
       "original": "https://allendowney.github.io/ThinkPython/chap13.html"
     },
     {
       "name": "classes-and-functions",
       "title": "Classes and Functions",
+      "number": "14",
       "original": "https://allendowney.github.io/ThinkPython/chap14.html"
     },
     {
       "name": "classes-and-methods",
       "title": "Classes and Methods",
+      "number": "15",
       "original": "https://allendowney.github.io/ThinkPython/chap15.html"
     },
     {
       "name": "classes-and-objects",
       "title": "Classes and Objects",
+      "number": "16",
       "original": "https://allendowney.github.io/ThinkPython/chap16.html"
     },
     {
       "name": "inheritance",
       "title": "Inheritance",
+      "number": "17",
       "original": "https://allendowney.github.io/ThinkPython/chap17.html"
     },
     {
       "name": "python-extras",
       "title": "Python Extras",
+      "number": "18",
       "original": "https://allendowney.github.io/ThinkPython/chap18.html"
     },
     {
       "name": "final-thoughts",
       "title": "Final thoughts",
+      "number": "19",
       "original": "https://allendowney.github.io/ThinkPython/chap19.html"
     }
   ],
