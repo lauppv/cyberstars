@@ -412,14 +412,14 @@ function ProgressRing({ pct, label }: { pct: number; label: string }) {
 
 // The level as a big number beside its title, the XP toward the next one and
 // a bar of it (the XP in its tooltip, the sidebar shows it already), then the
-// days in a row, the lessons done and the badges, each after its icon, as the stats had them; the
-// whole of it opens Progress
+// days in a row, the lessons done and the badges, each after its icon, as the
+// stats had them; nothing in it is a link, Progress is in the sidebar
 function LevelBlock({ streak }: { streak: number | null }) {
   const { t } = useTranslation();
   const g = useGamification();
   const badges = g.badges.filter((b) => b.earned).length;
   return (
-    <Link to="/progress" className="flex items-center gap-6 no-underline text-[var(--text)] group">
+    <div className="flex items-center gap-6">
       <span
         className="text-[clamp(48px,8vh,72px)] font-extrabold leading-[0.9] tracking-[-0.05em]"
         aria-label={t('level.label', { n: g.xp.level })}
@@ -427,9 +427,7 @@ function LevelBlock({ streak }: { streak: number | null }) {
         {g.xp.level}
       </span>
       <span className="flex-1 min-w-0 flex flex-col gap-2">
-        <span className="text-[13px] font-semibold truncate group-hover:text-[var(--accent-light)] transition-colors">
-          {t(g.xp.titleKey)}
-        </span>
+        <span className="text-[13px] font-semibold truncate">{t(g.xp.titleKey)}</span>
         <span
           className="h-1.5 rounded-full bg-[var(--surface2)] overflow-hidden"
           title={t('home.split.xp', { xp: g.xp.xpIntoLevel, needed: g.xp.xpForLevelSpan })}
@@ -453,7 +451,7 @@ function LevelBlock({ streak }: { streak: number | null }) {
           </span>
         </span>
       </span>
-    </Link>
+    </div>
   );
 }
 
