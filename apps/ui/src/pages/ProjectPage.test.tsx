@@ -134,6 +134,25 @@ vi.mock('../components/layout/Topbar', () => ({
   ),
 }));
 vi.mock('./NotFoundPage', () => ({ NotFoundPage: () => <p>Not found</p> }));
+// ProjectDemo.test.tsx covers the demo itself
+vi.mock('../components/projects/ProjectDemo', () => ({
+  ProjectDemo: ({
+    language,
+    slug,
+    lang,
+    onClose,
+  }: {
+    language: string;
+    slug: string;
+    lang: string;
+    onClose: () => void;
+  }) => (
+    <div role="dialog" aria-label="Demo">
+      Demo of {language}/{slug} in {lang}
+      <button onClick={onClose}>Close the demo</button>
+    </div>
+  ),
+}));
 // A phone's window unless a test widens it to dev mode
 const devMode = vi.hoisted(() => ({ on: false }));
 vi.mock('../hooks/useDevMode', async (importOriginal) => ({
@@ -193,6 +212,9 @@ const box = (title: string) => screen.getByRole('checkbox', { name: `Mark "${tit
 beforeEach(() => {
   vi.clearAllMocks();
   localStorage.clear();
+  // Seen already, so the demo opens only where a test wants it to
+  for (const slug of ['shop', 'bank'])
+    localStorage.setItem(`cyberstars.projectDemo.python.${slug}`, '1');
   devMode.on = false;
   vi.mocked(canAccessFeature).mockReturnValue(true);
   signedIn();
@@ -620,6 +642,39 @@ describe('ProjectPage', () => {
       expect(screen.queryByText(/Your saved code couldn't be loaded/)).toBeNull(),
     );
     expect(projectsService.getCode).toHaveBeenCalledTimes(2);
+  });
+
+  it('opens the demo on its own the first time the project opens, then only from the ⋯ menu', async () => {
+    localStorage.removeItem('cyberstars.projectDemo.python.shop');
+    const first = renderPage();
+    expect(await screen.findByRole('dialog', { name: 'Demo' })).toHaveTextContent(
+      'Demo of python/shop in en',
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Close the demo' }));
+    expect(screen.queryByRole('dialog', { name: 'Demo' })).toBeNull();
+    first.unmount();
+
+    renderPage();
+    await screen.findByText('Intro text');
+    expect(screen.queryByRole('dialog', { name: 'Demo' })).toBeNull();
+    openMenu();
+    fireEvent.click(screen.getByRole('menuitem', { name: "See what you'll build" }));
+    expect(screen.getByRole('dialog', { name: 'Demo' })).toBeInTheDocument();
+  });
+
+  it('opens the demo in the language the project is shown in', async () => {
+    localStorage.removeItem('cyberstars.projectDemo.python.shop');
+    await i18n.changeLanguage('ro');
+    renderPage();
+    expect(await screen.findByRole('dialog', { name: 'Demo' })).toHaveTextContent(
+      'Demo of python/shop in ro',
+    );
+  });
+
+  it('opens no demo on a Linux project', async () => {
+    renderPage('/projects/linux/tidy');
+    await screen.findByText('Terminal');
+    expect(screen.queryByRole('dialog', { name: 'Demo' })).toBeNull();
   });
 
   it('opens the tutor from the ⋯ menu', async () => {

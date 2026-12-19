@@ -10,7 +10,15 @@ import {
 } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Check, ChevronDown, ChevronRight, LayoutPanelLeft, RotateCcw, Save } from 'lucide-react';
+import {
+  Check,
+  ChevronDown,
+  ChevronRight,
+  LayoutPanelLeft,
+  MonitorPlay,
+  RotateCcw,
+  Save,
+} from 'lucide-react';
 import { Topbar } from '../components/layout/Topbar';
 import { useFloatingSidebar, useSidebar } from '../components/layout/AppShell';
 import { DevModeBell, DevModeNav } from '../components/layout/DevModeNav';
@@ -30,6 +38,7 @@ import { RunButton } from '../components/code/RunButton';
 import { TerminalPanel } from '../components/terminal/TerminalPanel';
 import { confirmLeave } from '../components/terminal/files/leaveGuard';
 import { ResultPanel } from '../components/judge/ResultPanel';
+import { ProjectDemo } from '../components/projects/ProjectDemo';
 import { setRunWait, withRunWait } from '../hooks/useRunWait';
 import { useAuth } from '../context/AuthContext';
 import { useTutor } from '../context/TutorContext';
@@ -221,6 +230,30 @@ function Steps({
   );
 }
 
+// A code project's demo opens on its own the first time the project opens in
+// this browser; after that, from the editor's ⋯ menu
+function demoSeenKey(project: Project): string {
+  return `cyberstars.projectDemo.${project.language}.${project.slug}`;
+}
+
+function demoSeen(project: Project): boolean {
+  if (project.language === 'linux') return true;
+  try {
+    return localStorage.getItem(demoSeenKey(project)) !== null;
+  } catch {
+    // Storage refused: the demo is left to the menu rather than opening every time
+    return true;
+  }
+}
+
+function markDemoSeen(project: Project): void {
+  try {
+    localStorage.setItem(demoSeenKey(project), '1');
+  } catch {
+    // Nothing to keep it in
+  }
+}
+
 // Laid out like a lesson: the project on the left, the code on the right
 export function ProjectPage() {
   const { user } = useAuth();
@@ -315,6 +348,9 @@ function ProjectView({
   // The language's projects in the drawer over the page; another project opens
   // a page of its own, with it closed
   const [contentsOpen, setContentsOpen] = useState(false);
+  const [demoOpen, setDemoOpen] = useState(() => !demoSeen(project));
+  const closeDemo = useCallback(() => setDemoOpen(false), []);
+  useEffect(() => markDemoSeen(project), [project]);
   const { user } = useAuth();
   const tutor = useTutor();
   const showPageLang = tutor?.showPageLang;
@@ -640,6 +676,7 @@ function ProjectView({
                       saved={projectCode.saved}
                       saveError={projectCode.saveError}
                       onAskTutor={askTutor}
+                      onDemo={() => setDemoOpen(true)}
                       onSave={projectCode.save}
                       onReset={() => projectCode.change('')}
                     />
@@ -740,6 +777,14 @@ function ProjectView({
         badge={gamification.newBadge ?? undefined}
         onClose={gamification.dismissNewBadge}
       />
+      {demoOpen && (
+        <ProjectDemo
+          language={project.language}
+          slug={project.slug}
+          lang={lang}
+          onClose={closeDemo}
+        />
+      )}
       {contentsOpen && (
         <ProjectContents
           language={project.language}
@@ -835,12 +880,14 @@ function ProjectTerminal({
 }
 
 // The ⋯ menu over a code project's editor, a lesson's without Show Solution:
-// the whole program is the project, so its solution stays on the server
+// the whole program is the project, so its solution stays on the server. The
+// demo runs it there, for the student to see what they'll build.
 function CodeActions({
   signedIn,
   saved,
   saveError,
   onAskTutor,
+  onDemo,
   onSave,
   onReset,
 }: {
@@ -848,6 +895,7 @@ function CodeActions({
   saved: boolean;
   saveError: string | null;
   onAskTutor?: () => void;
+  onDemo: () => void;
   onSave: () => void;
   onReset: () => void;
 }) {
@@ -916,6 +964,15 @@ function CodeActions({
                 {t('lesson.askTutor')}
               </button>
             )}
+            <button
+              role="menuitem"
+              data-track="project-demo"
+              onClick={pick(onDemo)}
+              className={item}
+            >
+              <MonitorPlay size={16} strokeWidth={1.75} className="text-[var(--text3)]" />
+              {t('projects.demo.open')}
+            </button>
             {signedIn && (
               <button role="menuitem" onClick={pick(onSave)} className={item}>
                 <Save size={16} strokeWidth={1.75} className="text-[var(--text3)]" />
