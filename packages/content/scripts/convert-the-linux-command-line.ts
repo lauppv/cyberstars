@@ -322,6 +322,30 @@ class Converter {
     });
   }
 
+  // Whether an element starts on the page before another, or higher on the
+  // same page
+  precedes(a: StructElement, b: StructElement): boolean {
+    const [first, second] = [a, b].map((node) => this.glyphs(node).find((g) => g.str.trim())!);
+    return first.page < second.page || (first.page === second.page && first.y > second.y);
+  }
+
+  // A run of lists' items. LibreOffice's tree can split one of the book's
+  // lists in two and put the second's items after the first's, where the
+  // page has them among them: such lists are one again, their items in the
+  // page's order
+  listItems(lists: StructElement[]): StructElement[][] {
+    const groups: StructElement[][] = [];
+    for (const list of lists) {
+      const items = list.kids.map(element) as StructElement[];
+      const last = groups.at(-1)?.at(-1);
+      if (last && items.some((item) => this.precedes(item, last))) groups.at(-1)!.push(...items);
+      else groups.push(items);
+    }
+    return groups.map((items) =>
+      [...items].sort((a, b) => (this.precedes(a, b) ? -1 : this.precedes(b, a) ? 1 : 0)),
+    );
+  }
+
   // The pages an element is on
   pages(node: StructElement): number[] {
     return this.glyphs(node).map((g) => g.page);
@@ -576,11 +600,10 @@ class Converter {
   // A numbered list right after another takes `)` after its numbers, and a
   // bulleted list right after another `*`, so Markdown keeps them two lists,
   // as the book's tree has them
-  list(list: StructElement, after = ''): string {
+  list(items: (StructElement | undefined)[], after = ''): string {
     const outer = after.split('\n').filter((line) => /^\S/.test(line));
     const delimiter = /^\d+\. /.test(outer.at(-1) ?? '') ? ')' : '.';
     const bullet = /^- /.test(outer.at(-1) ?? '') ? '* ' : '- ';
-    const items = list.kids.map(element);
     return items
       .map((item) => {
         const [label, body] = (item?.kids ?? []).map(element);
@@ -644,7 +667,8 @@ class Converter {
       } else if (node.role === 'Table') {
         out.push(this.table(node));
       } else if (node.role === 'L') {
-        out.push(this.list(node, out.at(-1)));
+        for (const items of this.listItems(run((el) => el.role === 'L')))
+          out.push(this.list(items, out.at(-1)));
       } else if (node.role === 'BOOK Note') {
         const paragraphs = run((el) => el.role === 'BOOK Note').map((el) => this.inline(el));
         // A tip or a warning says so first
@@ -675,7 +699,7 @@ class Converter {
   // A box's paragraphs, lists and tables
   boxBlocks(nodes: StructElement[]): string[] {
     return nodes.flatMap((node) => {
-      if (node.role === 'L') return [this.list(node)];
+      if (node.role === 'L') return [this.list(node.kids.map(element))];
       const tables = findAll(node, 'Table');
       if (tables.length) {
         const words = this.inline(node);

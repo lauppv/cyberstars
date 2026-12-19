@@ -771,7 +771,6 @@ While the basic functionality of the `loan-calc` script is in place, the script 
 ## Further Reading
 
 - The *Bash Reference Manual* has a good discussion of parameter expansion: <https://www.gnu.org/software/bash/manual/bashref.html#Shell-Parameter-Expansion>
+- The *Wikipedia* has a good article describing bit operations: <https://en.wikipedia.org/wiki/Bit_operation>
 - and an article on ternary operations: <https://en.wikipedia.org/wiki/Ternary_operation>
 - as well as a description of the formula for calculating loan payments used in our `loan-calc` script: <https://en.wikipedia.org/wiki/Amortization_calculator>
-
-* The *Wikipedia* has a good article describing bit operations: <https://en.wikipedia.org/wiki/Bit_operation>

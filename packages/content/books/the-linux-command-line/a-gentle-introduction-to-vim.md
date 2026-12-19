@@ -692,7 +692,6 @@ With this basic set of skills, we can now perform most of the text editing neede
 Even with all that we have covered in this chapter, we have barely scratched the surface of what `vim` can do. Here are a couple of on-line resources you can use to continue your journey towards `vi` mastery:
 
 - *Vim, with Vigor –* A follow up to this tutorial on LinuxCommand.org that brings the reader up to an intermediate level of skill. You can find it at: <https://linuxcommand.org/lc3_adv_vimvigor.php>
+- *Learning The vi Editor* – A Wikibook from Wikipedia that offers a concise guide to `vi` and several of its work-a-likes including `vim`. It's available at: <https://en.wikibooks.org/wiki/Learning_the_vi_Editor>
 - A Wikipedia article on Bill Joy, the creator of `vi`: <https://en.wikipedia.org/wiki/Bill_Joy>
 - A Wikipedia article on Bram Moolenaar, the author of `vim`: <https://en.wikipedia.org/wiki/Bram_Moolenaar>
-
-* *Learning The vi Editor* – A Wikibook from Wikipedia that offers a concise guide to `vi` and several of its work-a-likes including `vim`. It's available at: <https://en.wikibooks.org/wiki/Learning_the_vi_Editor>
