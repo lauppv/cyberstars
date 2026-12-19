@@ -11,7 +11,8 @@ import { useCurriculum } from '../context/CurriculumContext';
 import { useAllProgress } from '../context/ProgressContext';
 import type { Course } from '@cyberstars/shared/lesson';
 import { useGamification } from '../hooks/useGamification';
-import { ArrowRight, Flame } from 'lucide-react';
+import { ArrowRight, Check, Flame } from 'lucide-react';
+import { CourseMark } from '../components/ui/CourseMark';
 import {
   LISTED_COURSE_KEYS,
   isClosedCourse,
@@ -19,7 +20,7 @@ import {
   xpForLesson,
   dailyBonusXp,
 } from '@cyberstars/shared/constants';
-import { UpdateLine } from '../components/updates/UpdateLine';
+import { UpdatesCard } from '../components/updates/UpdatesCard';
 import { DashboardNotices } from '../components/notifications/DashboardNotices';
 import { LandingPage } from './LandingPage';
 import { fetchDaily } from '../services/dailyService';
@@ -187,7 +188,8 @@ export function HomePage() {
 
         {/* Two halves, each as tall as the screen under the topbar: the
           lesson to continue on a tinted side, in its middle, over the year's
-          activity; the level,
+          activity; the level, the lesson and the algorithm of the day as cards
+          and the updates as on prod,
           what today holds and the newest update on the other. One under the
           other where the page is narrow */}
         <div className="flex-1 flex flex-col @4xl:flex-none @4xl:flex-row @4xl:h-[calc(100dvh-3rem)]">
@@ -217,19 +219,15 @@ export function HomePage() {
             <LevelBlock streak={streak} />
 
             {(lessonOfTheDay || algoOfTheDay) && (
-              <section className="flex flex-col gap-[clamp(14px,2.4vh,24px)]">
-                <h2 className="section-label">{t('home.split.forToday')}</h2>
+              <div className="grid grid-cols-1 @xl:grid-cols-2 gap-4">
                 {lessonOfTheDay && (
-                  <PickBlock
-                    heading={t('home.split.lesson', { course: lessonOfTheDay.courseTitle })}
-                    pick={lessonOfTheDay}
-                  />
+                  <PickCard heading={t('home.lessonOfTheDay')} pick={lessonOfTheDay} />
                 )}
-                {algoOfTheDay && <PickBlock heading={t('home.split.algo')} pick={algoOfTheDay} />}
-              </section>
+                {algoOfTheDay && <PickCard heading={t('home.algoOfTheDay')} pick={algoOfTheDay} />}
+              </div>
             )}
 
-            <UpdateLine />
+            <UpdatesCard framed={false} />
           </div>
         </div>
 
@@ -380,26 +378,39 @@ function LevelBlock({ streak }: { streak: number | null }) {
 
 /* ── Today ── */
 
-// The lesson or the algorithm of the day: what it is, its title big, and the
-// XP it gives today or that it's done; the whole of it opens the lesson
-function PickBlock({ heading, pick }: { heading: string; pick: ResolvedPick }) {
+// The lesson or the algorithm of the day, with no frame: what it is over its
+// course's mark, the course and the title, and the XP it gives or that it's
+// done; the whole card opens the lesson
+function PickCard({ heading, pick }: { heading: string; pick: ResolvedPick }) {
   const { t } = useTranslation();
   return (
     <Link
       to={`/lesson/${pick.courseKey}/${pick.slug}`}
-      className="group flex flex-col gap-1 no-underline text-[var(--text)]"
+      className="group flex flex-col gap-3 no-underline text-[var(--text)]"
     >
-      <span className="text-[12px] text-[var(--text3)]">{heading}</span>
-      <span className="flex justify-between items-baseline gap-4">
-        <span className="text-[18px] font-bold tracking-[-0.01em] leading-snug line-clamp-2 group-hover:text-[var(--accent-light)] transition-colors">
-          {pick.title}
-        </span>
-        <span className="text-[13px] whitespace-nowrap text-[var(--success)]">
-          {pick.completed
-            ? t('home.completed')
-            : pick.xp !== null && t('common.xpReward', { xp: pick.xp })}
+      <span className="flex items-center justify-between gap-2">
+        <h3 className="section-label">{heading}</h3>
+        {pick.completed && (
+          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[var(--success)] bg-[var(--success)]/15 px-2 py-0.5 rounded-full">
+            <Check size={11} strokeWidth={3} aria-hidden="true" />
+            {t('home.completed')}
+          </span>
+        )}
+      </span>
+      <span className="flex items-center gap-3">
+        <CourseMark courseKey={pick.courseKey} size={36} />
+        <span className="flex-1 min-w-0">
+          <span className="block text-[11px] text-[var(--text3)] truncate">{pick.courseTitle}</span>
+          <span className="block text-[15px] font-bold leading-snug line-clamp-2 group-hover:text-[var(--accent-light)] transition-colors">
+            {pick.title}
+          </span>
         </span>
       </span>
+      {!pick.completed && pick.xp !== null && (
+        <span className="text-[12px] font-semibold text-[var(--accent)]">
+          {t('common.xpReward', { xp: pick.xp })}
+        </span>
+      )}
     </Link>
   );
 }

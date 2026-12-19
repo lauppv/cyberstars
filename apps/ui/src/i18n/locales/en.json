@@ -244,6 +244,8 @@
     "ro": "RO"
   },
   "home": {
+    "lessonOfTheDay": "Lesson of the day",
+    "algoOfTheDay": "Algorithm of the day",
     "recentlyAccessed": "Recently accessed",
     "continueWhereLeftOff": "Continue where you left off",
     "activity": "Activity",
@@ -277,16 +279,16 @@
     "lastMonths_one": "the last month",
     "lastMonths_other": "the last {{count}} months",
     "split": {
-      "lesson": "Lesson · {{course}}",
-      "algo": "Algorithm",
       "position": "{{course}} · Lesson {{at}} of {{total}}",
       "xp": "{{xp}} / {{needed}} XP",
       "streak_one": "{{count}} day in a row",
-      "streak_other": "{{count}} days in a row",
-      "forToday": "For today"
+      "streak_other": "{{count}} days in a row"
     },
     "updates": {
-      "title": "Updates"
+      "title": "Updates",
+      "nothing_one": "Nothing new in the last {{count}} day.",
+      "nothing_other": "Nothing new in the last {{count}} days.",
+      "failed": "The updates couldn't be loaded."
     }
   },
   "landing": {

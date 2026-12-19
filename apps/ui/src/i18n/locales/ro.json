@@ -260,6 +260,8 @@
     "ro": "RO"
   },
   "home": {
+    "lessonOfTheDay": "Lecția zilei",
+    "algoOfTheDay": "Algoritmul zilei",
     "recentlyAccessed": "Accesate recent",
     "continueWhereLeftOff": "Continuă de unde ai rămas",
     "activity": "Activitate",
@@ -302,17 +304,18 @@
     "dayAgo_few": "acum {{count}} zile",
     "dayAgo_other": "acum {{count}} de zile",
     "split": {
-      "lesson": "Lecție · {{course}}",
-      "algo": "Algoritm",
       "position": "{{course}} · Lecția {{at}} din {{total}}",
       "xp": "{{xp}} / {{needed}} XP",
       "streak_one": "{{count}} zi la rând",
       "streak_few": "{{count}} zile la rând",
-      "streak_other": "{{count}} de zile la rând",
-      "forToday": "Pentru azi"
+      "streak_other": "{{count}} de zile la rând"
     },
     "updates": {
-      "title": "Noutăți"
+      "title": "Noutăți",
+      "nothing_one": "Nimic nou în ultima zi.",
+      "nothing_few": "Nimic nou în ultimele {{count}} zile.",
+      "nothing_other": "Nimic nou în ultimele {{count}} de zile.",
+      "failed": "Noutățile nu s-au putut încărca."
     }
   },
   "landing": {

@@ -54,8 +54,8 @@ vi.mock('./LandingPage', () => ({
 vi.mock('../components/ui/LoadingSpinner', () => ({
   LoadingSpinner: () => <div>Loading...</div>,
 }));
-vi.mock('../components/updates/UpdateLine', () => ({
-  UpdateLine: () => <div>Update line</div>,
+vi.mock('../components/updates/UpdatesCard', () => ({
+  UpdatesCard: () => <div>Updates card</div>,
 }));
 vi.mock('../components/notifications/DashboardNotices', () => ({
   DashboardNotices: () => <div data-testid="notices" />,
@@ -433,10 +433,10 @@ describe('HomePage', () => {
     expect(await screen.findByTitle(/: 2 lessons · 1 algorithm · 1 recap$/)).toBeDefined();
   });
 
-  it('shows a student the newest update', () => {
+  it('shows a student the updates card', () => {
     mockUseAuth.mockReturnValue(loggedInAuth);
     renderPage();
-    expect(screen.getByText('Update line')).toBeDefined();
+    expect(screen.getByText('Updates card')).toBeDefined();
   });
 
   it("opens the admins' announcements and polls on the dashboard", () => {
@@ -471,11 +471,11 @@ describe('HomePage', () => {
       bonusRatio: 0.2,
     } as never);
     renderPage();
-    const lesson = (await screen.findByText('Lesson · Python')).closest('a')!;
+    const lesson = (await screen.findByText('Lesson of the day')).closest('a')!;
     expect(lesson).toHaveAttribute('href', '/lesson/python/intro');
     // its XP, the day's bonus in it, with no bonus line of its own
     expect(within(lesson).getByText(/^\+\d+ XP$/)).toBeInTheDocument();
-    const algo = screen.getByText('Algorithm').closest('a')!;
+    const algo = screen.getByText('Algorithm of the day').closest('a')!;
     expect(algo).toHaveAttribute('href', '/lesson/python/booleans');
   });
 
@@ -515,7 +515,7 @@ describe('HomePage', () => {
       bonusRatio: 0,
     } as never);
     renderPage();
-    const card = (await screen.findByText('Lesson · Python')).closest('a')!;
+    const card = (await screen.findByText('Lesson of the day')).closest('a')!;
     expect(card).toHaveAttribute('href', '/lesson/python/intro');
     expect(within(card).getByText('Completed')).toBeInTheDocument();
   });
@@ -524,7 +524,7 @@ describe('HomePage', () => {
     mockUseAuth.mockReturnValue(loggedInAuth);
     vi.mocked(fetchDaily).mockRejectedValueOnce(new Error('boom'));
     renderPage();
-    await waitFor(() => expect(screen.queryByText('For today')).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByText('Lesson of the day')).not.toBeInTheDocument());
   });
 
   it('falls back to the raw course key when the daily pick course is unknown', async () => {
