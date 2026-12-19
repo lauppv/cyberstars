@@ -42,6 +42,30 @@ beforeEach(() => {
 });
 
 describe('useCodeExecution', () => {
+  it('leaves a new run alone when the socket of the one it replaced closes late', async () => {
+    const { result } = renderHook(() => useCodeExecution());
+    act(() => result.current.execute('input()', 'python'));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 10));
+    });
+    const first = wsInstances[0];
+    // A browser's socket says it closed only later, unlike this stand-in's
+    first.close = vi.fn();
+    act(() => result.current.execute('input()', 'python'));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 10));
+    });
+    expect(first.close).toHaveBeenCalledOnce();
+    act(() => {
+      first.onclose?.();
+      first.onerror?.();
+    });
+    expect(result.current.isRunning).toBe(true);
+    expect(result.current.output).toBe('');
+    act(() => result.current.sendInput('hi\n'));
+    expect(wsInstances[1].sent).toContain(JSON.stringify({ type: 'stdin', data: 'hi\n' }));
+  });
+
   it('shows the wait while the run is in line, hides it with the slot, and sends nothing again', async () => {
     const { result } = renderHook(() => ({ run: useCodeExecution(), wait: useRunWait() }));
     act(() => result.current.run.execute('code', 'python'));

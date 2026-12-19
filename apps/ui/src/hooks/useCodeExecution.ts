@@ -21,6 +21,17 @@ function appendCapped(prev: string, chunk: string): string {
   return `${i18next.t('code.outputTruncated')}\n${trimmed}`;
 }
 
+// Closes a run's socket once another run, Stop or the page has taken over: the
+// server stops its program, and its own close and error, which come later,
+// no longer touch the output or the state of the run that took its place
+function drop(ws: WebSocket): void {
+  ws.onopen = null;
+  ws.onmessage = null;
+  ws.onerror = null;
+  ws.onclose = null;
+  ws.close();
+}
+
 export function useCodeExecution(onExit?: (code: number | undefined) => void) {
   const [output, setOutput] = useState('');
   const [isRunning, setIsRunning] = useState(false);
@@ -41,7 +52,7 @@ export function useCodeExecution(onExit?: (code: number | undefined) => void) {
   const execute = useCallback(
     function execute(code: string, language: string, lesson?: RunLesson) {
       if (wsRef.current) {
-        wsRef.current.close();
+        drop(wsRef.current);
         wsRef.current = null;
       }
 
@@ -87,7 +98,7 @@ export function useCodeExecution(onExit?: (code: number | undefined) => void) {
         } else if (msg.type === 'exit') {
           setIsRunning(false);
           sendInputRef.current = null;
-          ws.close();
+          drop(ws);
           wsRef.current = null;
           onExitRef.current?.(msg.code);
         }
@@ -130,7 +141,7 @@ export function useCodeExecution(onExit?: (code: number | undefined) => void) {
   // and frees the container for the next run, once this socket closes.
   useEffect(
     () => () => {
-      wsRef.current?.close();
+      if (wsRef.current) drop(wsRef.current);
       setRunWait(runner, null);
     },
     [runner],
@@ -153,7 +164,7 @@ export function useCodeExecution(onExit?: (code: number | undefined) => void) {
     const ws = wsRef.current;
     if (!ws) return;
     wsRef.current = null;
-    ws.close();
+    drop(ws);
     sendInputRef.current = null;
     setRunWait(runner, null);
     setIsRunning(false);
@@ -168,7 +179,7 @@ export function useCodeExecution(onExit?: (code: number | undefined) => void) {
   const clearOutput = useCallback(() => {
     setOutput('');
     if (wsRef.current) {
-      wsRef.current.close();
+      drop(wsRef.current);
       wsRef.current = null;
     }
     sendInputRef.current = null;
