@@ -188,9 +188,12 @@ function unmacro(text: string, guide: Guide): string {
   out = out.replace(/\[nh\[(.+?)\]\]/gs, HYPHENATION);
   out = out.replace(/\[i\[(.+?)\](.*?)\]/gs, INDEX);
   out = out.replace(/\[is\[(.+?)\]\]/gs, INDEX);
-  const left = /\[(\w+)\[[^\]]*\]/.exec(out.replace(/```[\s\S]*?```/g, ''));
-  if (left && /^(i|is|nh|fl\w*|ix\w*|nobr)$/.test(left[1])) {
-    throw new Error(`${guide.id}: a macro is left: ${left[0]}`);
+  // Every one left, outside code: C reads `a[i[0]]` too
+  const prose = out.replace(/```[\s\S]*?```/g, '').replace(/(`+)(?:(?!\n\n)[\s\S])*?\1/g, '');
+  for (const left of prose.matchAll(/\[(\w+)\[[^\]]*\]/g)) {
+    if (/^(i|is|nh|fl\w*|ix\w*|nobr)$/.test(left[1])) {
+      throw new Error(`${guide.id}: a macro is left: ${left[0]}`);
+    }
   }
   return out;
 }
