@@ -5,7 +5,7 @@
       "visible": true,
       "scenario": {
         "seconds": 2,
-        "devices": ["gyro"]
+        "devices": ["gyro", "motors"]
       },
       "checks": [
         {
@@ -19,6 +19,31 @@
           "at": 1.8,
           "level": 1,
           "label": "Dusty uses the wires to the gyroscope"
+        },
+        {
+          "kind": "distance",
+          "min": 0.8,
+          "label": "With the right name tag, Dusty drives off"
+        }
+      ]
+    },
+    {
+      "name": "A loose wire",
+      "visible": true,
+      "scenario": {
+        "seconds": 2,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Gyro: FF",
+          "label": "Nobody answers, and Dusty says so"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "label": "Without the gyroscope, Dusty doesn't move"
         }
       ]
     }

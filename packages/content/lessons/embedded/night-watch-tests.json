@@ -5,9 +5,9 @@
       "visible": true,
       "scenario": {
         "seconds": 20,
-        "devices": ["button", "temperatureSensor", "led"],
+        "devices": ["button", "temperatureSensor", "led", "bumper", "motors"],
         "power": {
-          "capacity": 0.06
+          "capacity": 0.21
         },
         "presses": [
           {
@@ -44,9 +44,31 @@
             "at": 14,
             "value": -20
           }
+        ],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.3,
+            "r": 0.3
+          }
         ]
       },
       "checks": [
+        {
+          "kind": "distance",
+          "min": 0.4,
+          "label": "Dusty drives to its shelter"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty touches the rock gently"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 3,
+          "label": "Dusty stays parked all night"
+        },
         {
           "kind": "serial",
           "output": "Visit 1: -15\nVisit 2: -20",
@@ -81,8 +103,8 @@
         },
         {
           "kind": "battery",
-          "min": 0.5,
-          "label": "At least half of the battery is left"
+          "min": 0.1,
+          "label": "At least 10 percent of the battery is left"
         }
       ]
     },
@@ -91,24 +113,31 @@
       "scenario": {
         "seconds": 9,
         "seed": 6,
-        "devices": ["button", "temperatureSensor", "led"],
+        "devices": ["button", "temperatureSensor", "led", "bumper", "motors"],
         "temperature": -19.97,
         "presses": [
           {
-            "at": 1.3,
+            "at": 2.0,
             "for": 0.3
           },
           {
-            "at": 2.4,
+            "at": 3.0,
             "for": 0.4
           },
           {
-            "at": 3.9,
+            "at": 4.5,
             "for": 0.3
           },
           {
             "at": 7,
             "for": 0.5
+          }
+        ],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.1,
+            "r": 0.3
           }
         ]
       },

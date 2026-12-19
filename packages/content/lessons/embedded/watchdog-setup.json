@@ -1,14 +1,29 @@
 {
   "seconds": 20,
-  "devices": [],
+  "devices": ["motors"],
+  "rocks": [
+    {
+      "x": 0,
+      "z": 4.8,
+      "r": 0.4
+    }
+  ],
   "messages": [
     {
       "at": 0.5,
-      "text": "12:00"
+      "text": "yes"
     },
     {
-      "at": 2.2,
-      "text": "12:01"
+      "at": 1.6,
+      "text": "yes"
+    },
+    {
+      "at": 2.7,
+      "text": "yes"
+    },
+    {
+      "at": 9,
+      "text": "yes"
     }
   ]
 }

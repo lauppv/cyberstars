@@ -5,14 +5,45 @@
       "name": "One press",
       "visible": true,
       "scenario": {
-        "seconds": 10,
-        "devices": ["button"],
-        "power": {
-          "capacity": 0.012
-        },
+        "seconds": 7,
+        "devices": ["button", "motors"],
         "presses": [
           {
             "at": 4,
+            "for": 0.2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "I am awake",
+          "label": "The button wakes Dusty up"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 3.9,
+          "label": "Dusty waits for the button"
+        },
+        {
+          "kind": "distance",
+          "min": 0.5,
+          "label": "Then it drives off"
+        }
+      ]
+    },
+    {
+      "name": "Asleep until then",
+      "scenario": {
+        "seconds": 10,
+        "devices": ["button"],
+        "power": {
+          "capacity": 0.03
+        },
+        "presses": [
+          {
+            "at": 8,
             "for": 0.2
           }
         ]
@@ -34,10 +65,7 @@
       "name": "Two presses",
       "scenario": {
         "seconds": 12,
-        "devices": ["button"],
-        "power": {
-          "capacity": 0.012
-        },
+        "devices": ["button", "motors"],
         "presses": [
           {
             "at": 2,
@@ -54,6 +82,11 @@
           "kind": "serial",
           "output": "I am awake\nI am awake",
           "label": "It wakes up every time"
+        },
+        {
+          "kind": "distance",
+          "min": 1.0,
+          "label": "And drives off every time"
         }
       ]
     }

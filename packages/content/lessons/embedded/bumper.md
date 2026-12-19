@@ -1,5 +1,5 @@
 ```message
-Omar: I'd like to try a very short drive. But what if there is a rock in front of Dusty? It can't see yet.
+Omar: Every drive so far went where we told it to. But what if there is a rock in front of Dusty? It can't see yet.
 Ines: It can feel! There is a bumper on its nose.
 ```
 
@@ -20,9 +20,10 @@ So it needs a pull-up, and `LOW` means "I'm touching a rock".
 
 ### Wheels you can borrow
 
-Dusty's wheels need a few more pins, and you'll learn about them in the next part of the
-course. For today, two small functions are already in your program. You don't have to
-understand what is inside. You only call them:
+You know `forward()` and `stop()`. But a bumper only works if Dusty touches the rock
+slowly, and rolling slowly is something `forward()` can't do. You'll learn how in the next
+part of the course. For today, two small functions are already in your program. You don't
+have to understand what is inside. You only call them:
 
 - `driveSlowly()` makes Dusty roll forward
 - `stopWheels()` makes it stop

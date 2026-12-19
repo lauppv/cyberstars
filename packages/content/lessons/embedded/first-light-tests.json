@@ -5,7 +5,7 @@
       "visible": true,
       "scenario": {
         "seconds": 2,
-        "devices": ["led"]
+        "devices": ["led", "motors"]
       },
       "checks": [
         {
@@ -22,7 +22,7 @@
       "visible": true,
       "scenario": {
         "seconds": 6,
-        "devices": ["led"]
+        "devices": ["led", "motors"]
       },
       "checks": [
         {
@@ -32,6 +32,11 @@
           "from": 0.1,
           "within": 0.001,
           "label": "The LED stays on all the time"
+        },
+        {
+          "kind": "distance",
+          "min": 3,
+          "label": "Dusty drives away from where it landed"
         }
       ]
     }

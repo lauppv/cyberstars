@@ -1,5 +1,5 @@
 ```message
-Ines: At night I sometimes go and look if Dusty is all right. I press its button, and it should say something. But it doesn't have to wake up every second just for me.
+Ines: At night I sometimes go and look if Dusty is all right. I press its button, and it should say something, and roll one short step, so I know its wheels haven't frozen. But it doesn't have to wake up every second just for me.
 ```
 
 Waking up every second to look at a button is like getting up every minute to see if somebody
@@ -66,14 +66,23 @@ why it can be more?
 
 ## Mission: The Bell on the Door
 
-Dusty sleeps in deep sleep. When somebody presses the button, it sends `I am fine`, and turns
-on the lamp on pin 13 for half a second. Then it sleeps again. One press, one answer.
+Your program has the `drive()` function from Part 3 ready. Dusty sleeps in deep sleep. When
+somebody presses the button:
 
-After **20 seconds**, at least **70 percent** of the battery must be left.
+1. Wait **20 milliseconds** first. The button bounces, and you want to read it after it
+   has settled.
+2. If it is really down, send `I am fine`, turn on the lamp on pin 13, and roll one short
+   step: `drive(150, 150)` for half a second.
+3. Stop the wheels, turn off the lamp, and sleep again.
+
+One press, one step. A rock lies a few steps ahead. After **20 seconds**, at least **30
+percent** of the battery must be left.
 
 **Expected result**
 
-A dark rover. You press, it answers, and it's dark again.
+A dark rover. You press, it answers and rolls a step, and it's dark again. A Dusty that
+also answers when the button is let go takes two steps for each press, and soon it meets
+the rock.
 
 ```found-in
 Sleep until somebody needs you: that's how a battery lasts for years.

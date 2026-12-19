@@ -1,71 +1,56 @@
 {
   "cases": [
     {
-      "name": "Two lines",
+      "name": "Ahead and back",
       "visible": true,
       "scenario": {
         "seconds": 4,
-        "devices": [],
-        "messages": [
-          {
-            "at": 1,
-            "text": "HELLO DUSTY"
-          },
-          {
-            "at": 2,
-            "text": "LIGHT ON"
-          }
-        ]
-      },
-      "checks": [
-        {
-          "kind": "serial",
-          "output": "You said: HELLO DUSTY\nYou said: LIGHT ON",
-          "label": "Dusty answers each whole line"
-        }
-      ]
-    },
-    {
-      "name": "A very long line",
-      "visible": true,
-      "scenario": {
-        "seconds": 4,
-        "devices": [],
-        "messages": [
-          {
-            "at": 1,
-            "text": "THIS LINE IS MUCH TOO LONG FOR A SMALL ROVER"
-          },
-          {
-            "at": 2,
-            "text": "OK"
-          }
-        ]
-      },
-      "checks": [
-        {
-          "kind": "serial",
-          "output": "You said: THIS LINE IS MUCH TO\nYou said: OK",
-          "label": "Dusty keeps the first 20 letters of a long line"
-        }
-      ]
-    },
-    {
-      "name": "Lines close together",
-      "scenario": {
-        "seconds": 4,
-        "devices": [],
+        "devices": ["motors"],
         "messages": [
           {
             "at": 0.5,
-            "text": "A"
+            "text": "FFFF"
           },
           {
-            "at": 0.52,
-            "text": "LONGER WORD"
+            "at": 2,
+            "text": "BB"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Route: FFFF\nRoute: BB",
+          "label": "Dusty says each whole route back"
+        },
+        {
+          "kind": "distance",
+          "min": 0.8,
+          "max": 1.0,
+          "label": "Dusty drives four steps ahead and two back"
+        }
+      ]
+    },
+    {
+      "name": "Omar falls asleep on the F",
+      "visible": true,
+      "scenario": {
+        "seconds": 8,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4.1,
+            "r": 0.35
+          }
+        ],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
           },
           {
-            "at": 0.6,
+            "at": 1,
             "text": "B"
           }
         ]
@@ -73,7 +58,39 @@
       "checks": [
         {
           "kind": "serial",
-          "output": "You said: A\nYou said: LONGER WORD\nYou said: B",
+          "output": "Route: FFFFFFFFFFFFFFFFFFFF\nRoute: B",
+          "label": "Dusty keeps the first 20 letters of a long line"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty stops before the rock"
+        }
+      ]
+    },
+    {
+      "name": "Lines close together",
+      "scenario": {
+        "seconds": 3,
+        "devices": ["motors"],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "F"
+          },
+          {
+            "at": 0.52,
+            "text": "BB"
+          },
+          {
+            "at": 0.6,
+            "text": "X"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Route: F\nRoute: BB\nRoute: X",
           "label": "Short and long lines don't mix"
         }
       ]

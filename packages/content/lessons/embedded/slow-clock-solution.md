@@ -1,6 +1,17 @@
 ```cpp
 #define LIGHT A0
 #define STEP 100
+#define LEFT_DIR 4
+#define LEFT_SPEED 5
+#define RIGHT_DIR 7
+#define RIGHT_SPEED 6
+
+void drive(int left, int right) {
+  digitalWrite(LEFT_DIR, left > 0);
+  digitalWrite(RIGHT_DIR, right > 0);
+  analogWrite(LEFT_SPEED, constrain(abs(left), 0, 255));
+  analogWrite(RIGHT_SPEED, constrain(abs(right), 0, 255));
+}
 
 unsigned long last = 0;
 int steps = 0;
@@ -17,7 +28,12 @@ void measureLight() {
 }
 
 void setup() {
+  pinMode(LEFT_DIR, OUTPUT);
+  pinMode(LEFT_SPEED, OUTPUT);
+  pinMode(RIGHT_DIR, OUTPUT);
+  pinMode(RIGHT_SPEED, OUTPUT);
   Serial.begin(9600);
+  drive(100, 100);
 }
 
 void loop() {
@@ -32,6 +48,9 @@ void loop() {
       seconds++;
       Serial.print("Second: ");
       Serial.println(seconds);
+      if (seconds == 10) {
+        drive(0, 0);
+      }
     }
   }
 }

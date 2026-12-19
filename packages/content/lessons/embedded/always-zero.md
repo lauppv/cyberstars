@@ -1,5 +1,5 @@
 ```message
-Omar: Minus fifty at night. Minus fifty at noon. Minus fifty next to the warm motor. Either this planet is very boring, or something is broken.
+Omar: Minus fifty at night. Minus fifty at noon. Minus fifty next to the warm motor. And Dusty hasn't moved all day. It thinks its grease is frozen, and it waits for a warm moment that never comes.
 Ines: I changed one small thing in the formula. It looked nicer.
 ```
 
@@ -48,12 +48,15 @@ And if you multiply that by 5, or by a million, what do you get?
 
 ## Mission: Give Omar His Weather Back
 
-Here is the program. The formula has all the right numbers in it, and still it always
-says -50. Fix it, so that Dusty sends the real temperature. Two characters are enough.
+Here is the program. It is yours from the last lesson, with Ines's nicer formula: it
+sends the reading and the degrees, and drives when it is warmer than -30. The formula has
+all the right numbers in it, and still it always says -50. Fix it, so that Dusty sends the
+real temperature, and drives again. Two characters are enough.
 
 **Expected result**
 
-The second number on each line follows the temperature, about -20 on a normal day.
+The second number on each line follows the temperature, about -20 on a normal day, and
+Dusty drives. On a cold morning it waits, and sets off when it gets warmer.
 
 ```found-in
 A whole number divided by a bigger one gives zero, and no warning. It catches everybody once.

@@ -1,4 +1,4 @@
 {
   "seconds": 5,
-  "devices": ["gyro"]
+  "devices": ["gyro", "motors"]
 }

@@ -1,7 +1,7 @@
 {
   "seconds": 20,
-  "devices": ["led"],
+  "devices": ["led", "motors"],
   "power": {
-    "capacity": 0.02
+    "capacity": 0.8
   }
 }

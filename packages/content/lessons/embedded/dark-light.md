@@ -1,5 +1,5 @@
 ```message
-Ines: I sent Dusty a new program last night, because I wanted a slower blink. It says it is blinking. But the light is dark. The LED isn't broken, I checked it twice.
+Ines: Dusty has to back away from another rock. A rover that backs up blinks, so I sent it a new program last night, with a slower blink. Dusty backs up, and it says it is blinking. But the light is dark! The LED isn't broken, I checked it twice.
 Omar: Can you have a look? I have a meeting and no signal from Mars.
 ```
 
@@ -14,6 +14,8 @@ Don't start by changing lines to see what happens. Start with what you know:
 - Does the program run at all? Press Run. If the serial monitor shows lines, the chip is
   awake and `loop()` goes round and round.
 - Does it reach the place where the light goes on? The lines tell you that too.
+- Dusty backs up, so its wheels get their orders. Look at the wheel functions at the bottom
+  of the program. What do they do for their pins that the program never does for the light?
 - So what is left between "the program says HIGH" and "the light is on"?
 
 ### A pin has two jobs
@@ -42,13 +44,13 @@ the result. That's why engineers check the mode of a pin first when a part seems
 
 ## Mission: Bring the Light Back
 
-Find out why the light stays dark, and fix the program. You need to change or add only
-one line. Leave the messages and the times as they are.
+Find out why the light stays dark while Dusty backs up, and fix the program. You need to
+change or add only one line. Leave the messages, the times and the wheels as they are.
 
 **Expected result**
 
-The LED is on for one second and off for one second, and the messages say what the light
-is doing.
+Dusty backs away from the rock. Its LED is on for one second and off for one second, and
+the messages say what the light is doing.
 
 ```found-in
 Every chip has pins that can listen or send, and somebody has to choose.

@@ -1,9 +1,10 @@
 ```message
-Omar: A heartbeat is nice, but it can't tell me much. Is Dusty hot? Did it land on its wheels? Can it send us words?
+Omar: Great photo of the rock! But a heartbeat can't tell me much. Is Dusty hot? Did it land on its wheels? Can it send us words?
+Ines: It has a radio. But now it stands right in front of that rock, and the rock is between Dusty and our station. A radio can't talk through stone. It has to back out of the rock's shadow first.
 ```
 
-Yes, it can. A light can only be on or off. For words and numbers, Dusty has a radio, and
-the chip talks to it over two pins that you see here:
+A light can only be on or off. For words and numbers, Dusty has a radio, and the chip
+talks to it over two pins that you see here:
 
 ```wiring
 1 -> RX
@@ -53,11 +54,19 @@ And what if you put `println` in `loop()`? Try that too. You'll get the same wor
 and again, as fast as the wire can send them. Things you want to say once belong in
 `setup()`.
 
+The same goes for the wheels. A drive you want once belongs in `setup()` too. In `loop()`,
+Dusty would drive, stop for a blink of an eye, and drive again, forever.
+
 ---
 
 ## Mission: The First Words
 
-Send Dusty's first message, at 9600 baud, only once:
+First, get out of the rock's shadow: Dusty backs up for **two seconds**, then stops. You
+already know how to drive for a while: start the wheels, wait, stop them. The wheel
+functions from the first lessons are at the bottom of your program. Another rock lies a few
+metres behind Dusty, so two seconds is enough.
+
+Then send Dusty's first message, at 9600 baud, only once:
 
 ```text
 Hello, base. This is Dusty.
@@ -67,7 +76,8 @@ Every letter counts: the capital letters, the comma and the two dots.
 
 **Expected result**
 
-The serial monitor shows the message one time, on a line of its own.
+Dusty backs away from the rock and stops. The serial monitor shows the message one time,
+on a line of its own.
 
 ```found-in
 Serial is one of the oldest ways for machines to talk, and it is still everywhere.

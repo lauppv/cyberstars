@@ -6,7 +6,7 @@
       "visible": true,
       "scenario": {
         "seconds": 9,
-        "devices": ["lightSensor", "led"],
+        "devices": ["lightSensor", "led", "motors"],
         "light": [
           {
             "at": 0,
@@ -45,6 +45,20 @@
           "from": 5.9,
           "within": 0.01,
           "label": "Below 300 it comes on and stays on"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.78,
+          "from": 0.5,
+          "to": 5.5,
+          "label": "Dusty drives on calmly while the reading is between the limits"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 6.1,
+          "label": "Below 300 Dusty stops and stays parked"
         }
       ]
     },
@@ -53,7 +67,7 @@
       "visible": true,
       "scenario": {
         "seconds": 8,
-        "devices": ["lightSensor", "led"],
+        "devices": ["lightSensor", "led", "motors"],
         "light": [
           {
             "at": 0,
@@ -88,6 +102,18 @@
           "pin": 13,
           "from": 6,
           "label": "Above 400 it goes off"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 0.2,
+          "to": 5,
+          "label": "Dusty stays parked while the reading is between the limits"
+        },
+        {
+          "kind": "distance",
+          "min": 1,
+          "label": "Above 400 Dusty drives on"
         }
       ]
     }

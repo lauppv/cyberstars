@@ -1,5 +1,6 @@
 ```message
-Omar: The worst sentence in my life is "Dusty doesn't answer". Please, tell me before its battery is empty, not after.
+Omar: Last night Dusty's battery ran empty in the middle of the field. "Dusty doesn't answer" is the worst sentence in my life.
+Ines: The sun fills the battery again in the morning, but only if Dusty stops before it is empty. It has to know how full it is, and park in time.
 ```
 
 A battery doesn't count how much is left in it. But it gives a hint: its voltage falls
@@ -74,23 +75,23 @@ is fine.
 
 ---
 
-## Mission: Before It's Too Late
+## Mission: Park in Time
 
-Once a second, send how full the battery is, like this:
+Your program has the `drive()` function from Part 3 ready.
 
-```text
-Battery: 55%
-```
-
-The number is never above 100 and never below 0.
+- Once a second, send how full the battery is, like this: `Battery: 55%`. The number is
+  never above 100 and never below 0.
+- While the battery has more than 20%, drive forward with `drive(200, 200)`.
+- At 20% or less, stop the wheels. Keep sending the battery every second.
 
 **Expected result**
 
-With 8.2 volts Dusty says that the battery is almost 90% full.
+Dusty drives, and the number goes down. At 20% it stops and stays there, with some charge
+left. A program that keeps driving goes dark in the middle of the field.
 
 ```found-in
 That little number in the corner of a screen is an educated guess.
-- phone: A phone looks at the voltage and also counts what went in and out.
 - car: An electric car shows you kilometres, which is even harder to guess.
 - drone: A drone flies home by itself when the voltage gets low.
+- robot: A robot vacuum goes back to its charger before its battery is empty.
 ```

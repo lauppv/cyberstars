@@ -1,5 +1,6 @@
 ```message
-Omar: How long has Dusty been awake today? It is a simple question. Nobody here knows the answer.
+Omar: Today Dusty drives for eight seconds, to the big rock. And while it drives, I want to press its button and ask: how long have you been awake?
+Ines: If it waits with a delay of eight seconds, it can't answer. For eight seconds it hears nothing.
 ```
 
 Until now Dusty measured time in the way you count sheep: wait one second, add one. It
@@ -52,10 +53,15 @@ while. That is what you do when you cook.
 
 ---
 
-## Mission: How Long Have You Been Awake?
+## Mission: Eight Seconds to the Rock
 
-Each time somebody presses the button, send how many **whole** seconds have passed since
-the program started:
+Your program has the `drive()` function from Part 3 ready.
+
+- At the start, drive forward with `drive(150, 150)`.
+- When the chip's clock says 8000 milliseconds or more, stop the wheels. The rock is just
+  after that.
+- Each time somebody presses the button, at any moment, send how many **whole** seconds
+  have passed since the program started:
 
 ```text
 Awake: 7 s
@@ -65,8 +71,8 @@ One press gives one line. The button bounces, as always.
 
 **Expected result**
 
-Press after a while, and Dusty tells you the right time, even if nobody touched it for a
-long time before.
+Dusty drives and stops in front of the rock after eight seconds. Press while it drives, or
+long after, and Dusty tells you the right time.
 
 ```found-in
 Almost every machine has a clock that counts from the moment it was turned on.

@@ -5,7 +5,14 @@
       "visible": true,
       "scenario": {
         "seconds": 3,
-        "devices": ["led"]
+        "devices": ["led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.3,
+            "r": 0.6
+          }
+        ]
       },
       "checks": [
         {
@@ -27,7 +34,14 @@
       "visible": true,
       "scenario": {
         "seconds": 12,
-        "devices": ["led"]
+        "devices": ["led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.3,
+            "r": 0.6
+          }
+        ]
       },
       "checks": [
         {
@@ -36,6 +50,15 @@
           "period": 0.5,
           "high": 0.25,
           "label": "The LED goes on blinking at the same pace"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty doesn't run into the rock"
+        },
+        {
+          "kind": "distance",
+          "min": 3,
+          "label": "Dusty backs away from the rock"
         }
       ]
     }

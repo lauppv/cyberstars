@@ -1,5 +1,6 @@
 ```message
 Ines: The light blinks, very nice. But the button still waits 20 milliseconds for the bouncing. It's only a moment, I know. Can we get rid of this last little nap too?
+Omar: And give me back my switch from the twin: one press and Dusty drives, the next press and it stops. Now with the light blinking all the time.
 ```
 
 You cured the bouncing with patience: see a change, wait, read again. While Dusty waits,
@@ -45,7 +46,8 @@ the output is calm.
 
 For the button, 20 milliseconds are enough. And inside the `if`, when you have just
 changed your mind, you can ask: is the new state LOW? Then a press has begun, and this is
-the moment to count it.
+the moment to count it, and to switch the wheels. A `bool` remembers if Dusty drives, as
+in the switch you built for the twin: turn it over with `!`, then drive or stop.
 
 ### Everything has its place
 
@@ -57,17 +59,20 @@ two lines long. You could read it aloud to somebody who has never seen code.
 
 ## Mission: Blink and Count
 
-Two jobs at the same time:
+Your program has the `drive()` function from Part 3 ready. Two jobs at the same time:
 
 - The LED blinks: half a second on, half a second off.
 - Every press of the button is counted and sent: `Presses: 1`, `Presses: 2`, and so on.
+  At the start Dusty stands still. The first press starts it with `drive(150, 150)`, the
+  next one stops it with `drive(0, 0)`, and so on.
 
 The button bounces when it is pressed and when it is let go.
 
 **Expected result**
 
 Press as often as you like. No press is lost, none is counted twice, and the light never
-misses its beat.
+misses its beat. Press: Dusty drives. Press again, even very shortly: it stops in front of
+the rock.
 
 ```found-in
 A good machine hears you while it is busy.

@@ -1,3 +1,4 @@
+import { AREF } from '@cyberstars/embedded-sim/analog';
 import { SENSOR_RANGE } from '@cyberstars/embedded-sim/distance';
 import type { Frame } from '@cyberstars/embedded-sim/live';
 import { HALF_LENGTH, HALF_WIDTH, TRACK, WHEEL_RADIUS } from '@cyberstars/embedded-sim/rover';
@@ -336,4 +337,20 @@ export function lineStrip(
     if (i + 1 < n) index.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
   }
   return { positions, index };
+}
+
+/** Light in percent of full sun from which the scene is as bright as it gets: the simulation's clear day */
+const DAY_LIGHT = 60;
+/** The darkest the scene gets, as a share of a clear day's light, so the rover stays in sight */
+const NIGHT_FLOOR = 0.25;
+
+/**
+ * How bright the scene is, 0.25 to 1 in steps of 0.05, for the voltage on the
+ * light sensor's pin (undefined without one): a storm or a night the sensor
+ * reads darkens the sky the student sees too
+ */
+export function daylightOf(volts: number | undefined): number {
+  if (volts === undefined) return 1;
+  const share = (volts / AREF) * (100 / DAY_LIGHT);
+  return Math.round(Math.min(1, Math.max(NIGHT_FLOOR, share)) * 20) / 20;
 }

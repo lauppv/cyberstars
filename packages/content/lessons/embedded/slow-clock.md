@@ -1,11 +1,12 @@
 ```message
-Omar: Dusty counts the seconds for me, and at breakfast its clock was right. At lunch it was almost an hour behind. Is time slower on Mars?
+Omar: I measured the way to the big rock: ten seconds at power 100, and Dusty stands right in front of it. So Dusty drives by its own clock and stops when it says ten. Today it drove straight into the rock. Is time slower on Mars?
 Ines: No. I think my program is.
 ```
 
 Dusty's program counts the seconds and measures the light at the same time. It has no
 long `delay`, everything looks as you learned it. And still the clock runs late. Not once,
-but a little in every second.
+but a little in every second. When Dusty's clock said ten, it had driven for more than
+twelve, and the rock was there long before.
 
 Small mistakes that add up are hard to see. One second of testing looks fine. Ten seconds
 look almost fine. You have to let it run for a while.
@@ -42,13 +43,15 @@ steps have to follow the timetable.
 
 ## Mission: Back on Time
 
-Here is the program. Ten steps of 100 milliseconds make one second, and at each second it
-sends a line. Its clock runs late. Find the line that moves the timetable, and fix it.
-Leave the measuring of the light as it is.
+Here is the program. Dusty starts with `drive(100, 100)`. Ten steps of 100 milliseconds
+make one second, and at each second it sends a line. At second 10 it stops the wheels. Its
+clock runs late. Find the line that moves the timetable, and fix it. Leave the measuring
+of the light as it is.
 
 **Expected result**
 
-After twelve seconds, Dusty says `Second: 12`, and not `Second: 10`.
+Dusty drives for ten real seconds and stops in front of the rock. After twelve seconds it
+says `Second: 12`, and not `Second: 10`.
 
 ```found-in
 Small mistakes in a clock grow with every day.

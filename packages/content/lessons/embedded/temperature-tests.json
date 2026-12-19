@@ -5,7 +5,7 @@
       "visible": true,
       "scenario": {
         "seconds": 3,
-        "devices": ["temperatureSensor"],
+        "devices": ["temperatureSensor", "motors"],
         "temperature": -20
       },
       "checks": [
@@ -14,15 +14,60 @@
           "value": -20,
           "within": 1,
           "label": "Dusty reads about -20 degrees"
+        },
+        {
+          "kind": "distance",
+          "min": 1,
+          "label": "At -20 degrees Dusty drives"
+        }
+      ]
+    },
+    {
+      "name": "A cold morning",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["temperatureSensor", "motors"],
+        "temperature": [
+          {
+            "at": 0,
+            "value": -40
+          },
+          {
+            "at": 2,
+            "value": -40
+          },
+          {
+            "at": 8,
+            "value": -15
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 4.2,
+          "label": "Dusty waits while it is colder than -30 degrees"
+        },
+        {
+          "kind": "distance",
+          "min": 1,
+          "label": "Dusty drives once it is warmer"
+        },
+        {
+          "kind": "number",
+          "value": -15,
+          "within": 1,
+          "label": "The number follows the temperature"
         }
       ]
     },
     {
       "name": "A warm day",
-      "visible": true,
       "scenario": {
         "seconds": 3,
-        "devices": ["temperatureSensor"],
+        "devices": ["temperatureSensor", "motors"],
         "temperature": 18
       },
       "checks": [
@@ -31,31 +76,32 @@
           "value": 18,
           "within": 1,
           "label": "Dusty reads about 18 degrees"
+        },
+        {
+          "kind": "distance",
+          "min": 1,
+          "label": "On a warm day Dusty drives"
         }
       ]
     },
     {
-      "name": "It gets colder",
+      "name": "A frozen night",
       "scenario": {
-        "seconds": 7,
-        "devices": ["temperatureSensor"],
-        "temperature": [
-          {
-            "at": 0,
-            "value": 5
-          },
-          {
-            "at": 5,
-            "value": -35
-          }
-        ]
+        "seconds": 3,
+        "devices": ["temperatureSensor", "motors"],
+        "temperature": -38
       },
       "checks": [
         {
           "kind": "number",
-          "value": -35,
+          "value": -38,
           "within": 1,
-          "label": "The number follows the temperature"
+          "label": "Dusty reads about -38 degrees"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 6,
+          "label": "At -38 degrees Dusty doesn't move"
         }
       ]
     }

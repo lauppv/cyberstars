@@ -2,33 +2,35 @@
   "fix": true,
   "cases": [
     {
-      "name": "Three presses",
+      "name": "Start and stop",
       "visible": true,
       "scenario": {
-        "seconds": 4,
+        "seconds": 5,
         "seed": 5,
-        "devices": ["button"],
+        "devices": ["button", "motors"],
+        "rocks": [{ "x": 0, "z": 2.9, "r": 0.4 }],
         "presses": [
-          {
-            "at": 0.5,
-            "for": 0.3
-          },
-          {
-            "at": 1.5,
-            "for": 0.3
-          },
-          {
-            "at": 2.5,
-            "for": 0.3
-          }
+          { "at": 0.5, "for": 0.3 },
+          { "at": 2, "for": 0.3 }
         ]
       },
       "checks": [
         {
-          "kind": "serial",
-          "output": "Presses: 1\nPresses: 2\nPresses: 3",
-          "label": "Letting go of the button counts nothing"
-        }
+          "kind": "duty",
+          "pin": 5,
+          "duty": 1,
+          "from": 0.55,
+          "to": 1.95,
+          "within": 0.001,
+          "label": "Dusty drives from the first press to the second, letting go changes nothing"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 2.05,
+          "label": "The second press stops Dusty, and letting go changes nothing"
+        },
+        { "kind": "noCrash", "label": "Dusty stops in front of the rock" }
       ]
     },
     {
@@ -36,48 +38,85 @@
       "scenario": {
         "seconds": 6,
         "seed": 11,
-        "devices": ["button"],
+        "devices": ["button", "motors"],
+        "rocks": [{ "x": 0, "z": 3.6, "r": 0.4 }],
         "presses": [
-          {
-            "at": 0.4,
-            "for": 0.1
-          },
-          {
-            "at": 0.9,
-            "for": 0.2
-          },
-          {
-            "at": 1.4,
-            "for": 0.1
-          },
-          {
-            "at": 2,
-            "for": 1
-          },
-          {
-            "at": 3.5,
-            "for": 0.1
-          },
-          {
-            "at": 4,
-            "for": 0.1
-          },
-          {
-            "at": 4.6,
-            "for": 0.6
-          },
-          {
-            "at": 5.5,
-            "for": 0.2
-          }
+          { "at": 0.4, "for": 0.1 },
+          { "at": 0.9, "for": 0.2 },
+          { "at": 1.4, "for": 0.1 },
+          { "at": 2, "for": 1 },
+          { "at": 3.5, "for": 0.1 },
+          { "at": 4, "for": 0.1 },
+          { "at": 4.6, "for": 0.6 },
+          { "at": 5.5, "for": 0.2 }
         ]
       },
       "checks": [
         {
-          "kind": "serial",
-          "output": "Presses: 1\nPresses: 2\nPresses: 3\nPresses: 4\nPresses: 5\nPresses: 6\nPresses: 7\nPresses: 8",
-          "label": "The count stays right for many presses"
-        }
+          "kind": "duty",
+          "pin": 5,
+          "duty": 1,
+          "from": 0.45,
+          "to": 0.85,
+          "within": 0.001,
+          "label": "The first press starts Dusty"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0,
+          "from": 0.95,
+          "to": 1.35,
+          "within": 0.001,
+          "label": "The second press stops it"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 1,
+          "from": 1.45,
+          "to": 1.95,
+          "within": 0.001,
+          "label": "The third press starts it"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0,
+          "from": 2.05,
+          "to": 3.45,
+          "within": 0.001,
+          "label": "A long press stops it once"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 1,
+          "from": 3.55,
+          "to": 3.95,
+          "within": 0.001,
+          "label": "The fifth press starts it"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0,
+          "from": 4.05,
+          "to": 4.55,
+          "within": 0.001,
+          "label": "The sixth press stops it"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 1,
+          "from": 4.65,
+          "to": 5.45,
+          "within": 0.001,
+          "label": "The seventh press starts it"
+        },
+        { "kind": "neverHigh", "pin": 5, "from": 5.55, "label": "The last press stops it" },
+        { "kind": "noCrash", "label": "Dusty doesn't run into the rock" }
       ]
     }
   ]

@@ -1,4 +1,4 @@
 {
   "seconds": 15,
-  "devices": ["led"]
+  "devices": ["led", "motors"]
 }
