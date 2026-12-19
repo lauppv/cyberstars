@@ -237,6 +237,14 @@ describe('checkBook', () => {
       'two.md:5: the picture "a" is written by reference: write ![alt](file)',
       'pics/a.svg is not part of the book: no chapter shows it',
     ]);
+    expect(
+      errorsOf({
+        files: { 'two.md': '# Two\n\n## Loops\n\n![a][r] and [b][r]\n\n[r]: nowhere.md\n' },
+      }),
+    ).toEqual([
+      'two.md:5: the picture "a" is written by reference: write ![alt](file)',
+      'two.md:7: the link "nowhere.md" leads to no chapter of the book',
+    ]);
   });
 
   it('knows the notes and what a code block may say after its language', () => {

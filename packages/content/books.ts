@@ -244,10 +244,11 @@ function checkChapter(
   const fail = (node: Nodes, message: string) =>
     errors.push(`${chapter.name}.md:${node.position?.start.line ?? '?'}: ${message}`);
   // A picture by reference is refused on its own line, so its address isn't
-  // reported again as a link
+  // reported again as a link, unless a link by reference uses it too
   const pictureRefs = new Set<string>();
-  visit(parsed.tree, 'imageReference', (node) => {
-    pictureRefs.add(node.identifier);
+  const linkRefs = new Set<string>();
+  visit(parsed.tree, ['imageReference', 'linkReference'], (node) => {
+    (node.type === 'imageReference' ? pictureRefs : linkRefs).add(node.identifier);
   });
   visit(parsed.tree, (node, _index, parent) => {
     switch (node.type) {
@@ -279,7 +280,13 @@ function checkChapter(
       case 'definition': {
         const url = node.url;
         if (OUTSIDE_LINK.test(url)) break;
-        if (node.type === 'definition' && pictureRefs.has(node.identifier)) break;
+        if (
+          node.type === 'definition' &&
+          pictureRefs.has(node.identifier) &&
+          !linkRefs.has(node.identifier)
+        ) {
+          break;
+        }
         // Only the first # ends the file: the rest, # included, is the id
         const cut = url.indexOf('#');
         const file = cut === -1 ? url : url.slice(0, cut);
