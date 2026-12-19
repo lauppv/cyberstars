@@ -5295,7 +5295,7 @@ export const lessons = [
   {
     courseKey: 'embedded',
     slug: 'read-a-button',
-    title: 'Press for Light',
+    title: 'Hold to Drive',
     sortOrder: 11,
     hasCodeFile: true,
   },
@@ -5309,7 +5309,7 @@ export const lessons = [
   {
     courseKey: 'embedded',
     slug: 'one-press',
-    title: 'One Press, One Message',
+    title: 'One Press, One Step',
     sortOrder: 13,
     hasCodeFile: true,
   },
@@ -5536,7 +5536,7 @@ export const lessons = [
   {
     courseKey: 'embedded',
     slug: 'headlight',
-    title: 'Lights On at Dusk',
+    title: 'Wait Out the Storm',
     sortOrder: 48,
     hasCodeFile: true,
   },

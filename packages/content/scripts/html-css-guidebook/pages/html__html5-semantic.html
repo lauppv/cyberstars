@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="en-us"><head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<meta name="Description" content="The so-called semantic elements were introduced to reflect important distinctions in the meaning of content. Few of these elements have any impact whatsoever on the content's appearance, but using them helps browsers, screen-readers, and other tools understand the content they contain.">
+	<title>Semantic Elements</title>
+
+	<!-- Favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/site.webmanifest">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ffa07a">
+	<meta name="msapplication-TileColor" content="#ffa07a">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/style.css">
+
+	
+
+  </head>
+
+<body>
+	<header class="site-header">
+		
+	<a class='logo' href='/'>
+
+		<svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 416.67">
+			<title>HTML and CSS Guidebook Icon</title>
+			<path class="cls-1" d="M58.68,41.67C26.27,41.67,0,63,0,89.29S26.27,136.9,58.68,136.9H427.25V41.67Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,148.81C26.27,148.81,0,170.13,0,196.43s26.27,47.62,58.68,47.62H357.14V148.81Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,256C26.27,256,0,277.27,0,303.57s26.27,47.62,58.68,47.62H428.57V256Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,363.1C26.27,363.1,0,384.42,0,410.71s26.27,47.62,58.68,47.62H500V363.1Z" transform="translate(0 -41.67)"></path>
+		</svg>
+
+		<span>HTML &amp; CSS Guidebook</span>
+	</a>
+		
+</header>
+
+	<main>
+		<article id="app">
+
+			<header>
+
+				<h1 id="semantic-elements">Semantic Elements</h1>
+
+				<p>The so-called <em>semantic elements</em> were introduced to reflect important distinctions in the <strong>meaning</strong> of content. Few of these elements have any impact whatsoever on the content's <em>appearance</em>, but using them helps browsers, screen-readers, and other tools understand the content they contain.</p>
+
+				
+
+					<nav class="page-nav">
+						<h2 id="on-this-page">On This Page</h2>
+							
+						
+							
+							<ul class="page-nav-listing long-list">
+							
+								<li><a href="/html/html5-semantic/#header">Header</a></li>
+							
+						
+							
+								<li><a href="/html/html5-semantic/#footer">Footer</a></li>
+							
+						
+							
+								<li><a href="/html/html5-semantic/#main">Main</a></li>
+							
+						
+							
+								<li><a href="/html/html5-semantic/#article">Article</a></li>
+							
+						
+							
+								<li><a href="/html/html5-semantic/#section">Section</a></li>
+							
+						
+							
+								<li><a href="/html/html5-semantic/#aside">Aside</a></li>
+							
+						
+							
+								<li><a href="/html/html5-semantic/#nav">Nav</a></li>
+							
+						
+							
+								<li><a href="/html/html5-semantic/#figure-and-figcaption">Figure &amp; Figcaption</a></li>
+							
+						
+							
+								<li><a href="/html/html5-semantic/#video-lesson">Video Lesson</a></li>
+							
+						
+							
+								<li><a href="/html/html5-semantic/#practice-exercise">Practice Exercise</a></li>
+							
+							</ul>
+							
+						
+					</nav>
+
+				
+
+			</header>
+
+			
+<h2 id="header">Header</h2>
+
+<p>Not to be confused with <code>head</code> or headings (<code>h1</code>, <code>h2</code>, etc.), the <code>header</code> element should be used to contain introductory content for a page or <code>article</code>. It might contain things such as the title, a tagline, authorship information, etcetera.</p>
+
+<p>You may use more than one <code>header</code> per page. For instance, you may want a <code>header</code> for the page itself, and an additional header for an <code>article</code> contained on the page.</p>
+
+<p>In spite of the name, there is no requirement that a <code>header</code> be at the top of the page or article.</p>
+
+
+<h2 id="footer">Footer</h2>
+
+<p>The <code>footer</code> element should be used to contain content about the creator or creation of a page or <code>article</code>. It might contain things such as publication date, authorship information, links to related content, etcetera.</p>
+
+<p>Similar to the <code>header</code> element, you may use more than one <code>footer</code> per page. For instance, you may want a <code>footer</code> for the page itself, and an additional footer for an <code>article</code> contained on the page.</p>
+
+<p>In spite of the name, there is no requirement that a <code>footer</code> be at the bottom of the page or article.</p>
+
+
+<h2 id="main">Main</h2>
+
+<p>The <code>main</code> element represents the primary content of a page. As such, <strong>it should only be used once per page</strong>. This is the defacto target for screen-reader users who wish to skip the sort of introductory content and navigation that might, for instance, be found in the <code>header</code> of a page.</p>
+
+<p>A common pattern, though certainly <em>not required</em>, is for a site to have a common <code>header</code> on every page with things like a logo and the main <code>nav</code>, a unique <code>main</code> with the specific contents of each page, then a common <code>footer</code> on every page with things like copyright information or a company-specific navigation. I tend to think of this pattern as a sort of sandwich:</p>
+
+<figure>
+	
+	<img src="/images/semantic-burger.png" alt="The header/main/footer pattern represented by a hamburger">
+	
+	<figcaption>A common pattern is for pages to have a header, then a main, then a footer.</figcaption>
+	
+</figure>
+
+
+<h2 id="article">Article</h2>
+
+<p>The <code>article</code> element signifies content that could stand alone as a document. A good way to think of it is to ask yourself if the content would make sense if you shared it with someone who didn't know what website it came from. Examples of content that might use an article element are articles (go figure), blog posts, reviews, essays, user-submitted comments, etcetera.</p>
+
+<p>Because an article acts as an independent unit of content, it may contain most of the other semantic elements, such as <code>header</code>, <code>footer</code>, <code>section</code>, <code>aside,</code> and <code>nav</code>. It could also contain nested articles, such as when the <code>article</code> element is used for post comments.</p>
+
+<p class="big-point">To decide if an article is appropriate, ask yourself <strong>if the content would make sense completely on its own.</strong></p>
+
+<p>The <code>article</code> element should only be used for the full and actual content it represents. In other words, it should not be used for the links in a list of articles or posts.</p>
+
+
+<h2 id="section">Section</h2>
+
+<p>The <code>section</code> element is the most nonspecific of the semantic elements and represents a thematically-related section of a page, application, or <code>article</code>. It should be used only in instances where other semantic elements don’t make sense. Example uses might include, a chapter or subsection of an <code>article</code> or a distinct functional area of a page.</p>
+
+<p>The <code>section</code> element should <strong>always</strong> have a natural heading demarcating its content.</p>
+
+<p>If you simply want a container for styling or scripting purposes, a <code>div</code> should be used instead.</p>
+
+
+<h2 id="aside">Aside</h2>
+
+<p>The <code>aside</code> element should contain secondary or related content to a page or <code>article</code>. If used in an <code>article</code>, the content should be related to the <code>article</code>, such as a list of related terms or a timeline. On a page as a whole, it might include a blogroll, advertising, etcetera.</p>
+
+<p class="big-point">You can think of the <code>aside</code> element as containing <em>bonus</em> content; something extra, but not required for understanding.</p>
+
+<h2 id="nav">Nav</h2>
+
+<p>The <code>nav</code> element is relatively straightforward and should be used for sets of links that represent major navigation for a site or page. Examples might include primary site navigation, pagination links, a table of contents, or breadcrumb navigation.</p>
+
+<p>A <code>nav</code> element should always include a list (either <code>ol</code> or <code>ul</code>) to hold the links. This helps screen-reader users because the number of list items will be announced, allowing them to know how many links to expect.</p>
+
+<p><code>nav</code> is not typically used for lists of articles or posts.</p>
+
+<figure>
+
+<code-block lang="markup" code="<nav>
+	<ul>
+		<li><a href=&quot;index.html&quot;>Home</a></li>
+		<li><a href=&quot;about.html&quot;>About</a></li>
+	</ul>
+</nav>"></code-block>
+
+</figure>
+
+<h2 id="figure-and-figcaption">Figure &amp; Figcaption</h2>
+
+<p>The <code>figure</code> element is used to contain a useful image, illustration, diagram, code snippet, etcetera, that helps to explain the content in the text.</p>
+
+<p class="big-point">You might think of <code>figure</code> as a way of saying "for example...."</p>
+
+<p>It is important to remember <code>figure</code> should not be used for purely decorative or supplemental images or content. A great example would be a chart illustrating data that is referenced in a post or an image that shows key information. Things like banner images or incidental images should not use <code>figure</code>.</p>
+
+<p>It is important to note the difference between <code>figure</code> and <code>aside</code>. If the content is more generally related and not especially helpful to understanding, use <code>aside</code>. If the content is essential but its position in the flow of content isn’t important, use <code>figure</code>.</p>
+	
+<p class="big-point">It's okay to have a figure without a figcaption, but every figcaption should be inside a figure.</p>
+
+<p>The <code>figcaption</code> element can be used for a caption or legend within a <code>figure</code>. It is not required for every <code>figure</code> to contain a <code>figcaption</code>. The <code>figcaption</code> may come before or after the primary content of a <code>figure</code>. Only one <code>figcaption</code> may be used per <code>figure</code>.</p>
+
+<h2 id="video-lesson">Video Lesson</h2>
+
+<p>The following video demo is fully interactive. You can pause at any time to directly edit the code, and resume playback to restore to where you left off.</p>
+
+<div class="video-demo">
+	<iframe src="https://scrimba.com/s0p21v" title="Video Lesson" style="border:0px #ffffff none;" loading="lazy" name="scrimba-demo" scrolling="no" allowfullscreen=""></iframe>
+</div>
+
+
+<h2 id="practice-exercise">Practice Exercise</h2>
+
+<div class="lesson-quiz-container">
+  <div class="quiz-link-wrapper">
+    <a class='quiz-link' href='/quizzes/html-semantic' target='_blank'>
+      Open exercise in a new tab 
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0z" fill="none"></path><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"></path></svg>
+    </a>
+  </div>
+
+	<div class="lesson-quiz">
+		<iframe src="/quizzes/html-semantic.html" title="Practice Exercise" name="lesson-quiz" loading="lazy" scrolling="no" allowfullscreen=""></iframe>
+	</div>
+
+</div>
+
+
+			<nav class="chapter-nav">
+
+				<ol>
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="prev-chapter">
+								<div>Previous Chapter:</div>
+								<a href="/html/ids-classes/">07: IDs &amp; Classes</a>
+							</li>
+
+					
+
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="next-chapter">
+								<div>Next Chapter:</div>
+								<a href="/html/div-span/">09: Divs &amp; Spans</a>
+							</li>
+
+					
+
+				</ol>
+
+			</nav>
+
+		</article>
+	</main>
+
+	
+
+	<!--Scripts-->
+	<script src="/dependencies/compressed.js"></script>
+	<script src="/dependencies/xml.js"></script>
+	<script src="/dependencies/css.js"></script>
+	<script src="/dependencies/htmlmixed.js"></script>
+	<script src="/js/scripts-dist.js"></script>
+
+
+</body></html>

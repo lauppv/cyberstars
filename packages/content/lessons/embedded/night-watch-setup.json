@@ -1,8 +1,8 @@
 {
   "seconds": 20,
-  "devices": ["button", "temperatureSensor", "led"],
+  "devices": ["button", "temperatureSensor", "led", "bumper", "motors"],
   "power": {
-    "capacity": 0.06
+    "capacity": 0.21
   },
   "presses": [
     {
@@ -38,6 +38,13 @@
     {
       "at": 14,
       "value": -20
+    }
+  ],
+  "rocks": [
+    {
+      "x": 0,
+      "z": 1.3,
+      "r": 0.3
     }
   ]
 }

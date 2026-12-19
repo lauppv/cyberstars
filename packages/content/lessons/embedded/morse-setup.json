@@ -1,4 +1,11 @@
 {
   "seconds": 8,
-  "devices": ["led"]
+  "devices": ["led", "motors"],
+  "rocks": [
+    {
+      "x": 0,
+      "z": 4.0,
+      "r": 0.4
+    }
+  ]
 }

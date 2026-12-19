@@ -1,0 +1,123 @@
+{
+  "title": "Problem Solving with Algorithms and Data Structures using Python",
+  "authors": [
+    "Bradley N. Miller",
+    "David L. Ranum",
+    "Roman Yasinovskyy"
+  ],
+  "edition": "3",
+  "publisher": "Franklin, Beedle & Associates",
+  "course": "trees-graphs",
+  "licence": {
+    "name": "CC BY-NC-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "source": {
+    "url": "https://github.com/RunestoneInteractive/pythonds/tree/946c02ed651768bc99ea9751961fabd20bb8194d/pretext",
+    "version": "946c02ed65"
+  },
+  "changes": "converted to web pages; the programs are not runnable here, the sorting animations are left out, the self-check answers are shown under each question, and each dash is written with a comma, a full stop or brackets",
+  "math": true,
+  "chapters": [
+    {
+      "name": "preface",
+      "title": "Preface to the Interactive Editions",
+      "original": "https://runestone.academy/ns/books/published/pswadsup/front-back-matter_preface-to-the-first-and-second-editions.html"
+    },
+    {
+      "name": "introduction",
+      "title": "Introduction",
+      "number": "1",
+      "original": "https://runestone.academy/ns/books/published/pswadsup/pythonds-4.html"
+    },
+    {
+      "name": "algorithm-analysis",
+      "title": "Algorithm Analysis",
+      "number": "2",
+      "original": "https://runestone.academy/ns/books/published/pswadsup/chapter-analysis.html"
+    },
+    {
+      "name": "basic-data-structures",
+      "title": "Basic Data Structures",
+      "number": "3",
+      "original": "https://runestone.academy/ns/books/published/pswadsup/basic-data-structures.html"
+    },
+    {
+      "name": "recursion",
+      "title": "Recursion",
+      "number": "4",
+      "original": "https://runestone.academy/ns/books/published/pswadsup/pythonds-7.html"
+    },
+    {
+      "name": "searching-and-sorting",
+      "title": "Searching and Sorting",
+      "number": "5",
+      "original": "https://runestone.academy/ns/books/published/pswadsup/pythonds-8.html"
+    },
+    {
+      "name": "trees-and-tree-algorithms",
+      "title": "Trees and Tree Algorithms",
+      "number": "6",
+      "original": "https://runestone.academy/ns/books/published/pswadsup/pythonds-9.html"
+    },
+    {
+      "name": "graphs-and-graphing-algorithms",
+      "title": "Graphs and Graphing Algorithms",
+      "number": "7",
+      "original": "https://runestone.academy/ns/books/published/pswadsup/pythonds-10.html"
+    },
+    {
+      "name": "advanced-topics",
+      "title": "Advanced Topics",
+      "number": "8",
+      "original": "https://runestone.academy/ns/books/published/pswadsup/pythonds-11.html"
+    }
+  ],
+  "lessons": [
+    {
+      "lesson": "trees",
+      "chapter": "trees-and-tree-algorithms",
+      "section": "63-vocabulary-and-definitions"
+    },
+    {
+      "lesson": "tree-traversals",
+      "chapter": "trees-and-tree-algorithms",
+      "section": "68-tree-traversals"
+    },
+    {
+      "lesson": "binary-search-trees",
+      "chapter": "trees-and-tree-algorithms",
+      "section": "612-binary-search-trees"
+    },
+    {
+      "lesson": "heaps",
+      "chapter": "trees-and-tree-algorithms",
+      "section": "69-priority-queues-with-binary-heaps"
+    },
+    {
+      "lesson": "graphs",
+      "chapter": "graphs-and-graphing-algorithms",
+      "section": "75-an-adjacency-list"
+    },
+    {
+      "lesson": "breadth-first-search",
+      "chapter": "graphs-and-graphing-algorithms",
+      "section": "79-implementing-breadth-first-search"
+    },
+    {
+      "lesson": "depth-first-search",
+      "chapter": "graphs-and-graphing-algorithms",
+      "section": "715-general-depth-first-search"
+    },
+    {
+      "lesson": "topological-order",
+      "chapter": "graphs-and-graphing-algorithms",
+      "section": "717-topological-sorting"
+    },
+    {
+      "lesson": "shortest-paths",
+      "chapter": "graphs-and-graphing-algorithms",
+      "section": "720-dijkstras-algorithm"
+    }
+  ]
+}

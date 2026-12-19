@@ -1,0 +1,386 @@
+<!DOCTYPE html><html lang="en-us"><head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<meta name="Description" content="HTML forms are used to gather input from users for a variety of reasons, from e-commerce checkouts, to contact forms, to email sign-ups, and more. HTML offers a comprehensive set of field types and other related elements and attributes. What is presented here is only the most basic information.">
+	<title>Forms</title>
+
+	<!-- Favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/site.webmanifest">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ffa07a">
+	<meta name="msapplication-TileColor" content="#ffa07a">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/style.css">
+
+	
+
+  </head>
+
+<body>
+	<header class="site-header">
+		
+	<a class='logo' href='/'>
+
+		<svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 416.67">
+			<title>HTML and CSS Guidebook Icon</title>
+			<path class="cls-1" d="M58.68,41.67C26.27,41.67,0,63,0,89.29S26.27,136.9,58.68,136.9H427.25V41.67Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,148.81C26.27,148.81,0,170.13,0,196.43s26.27,47.62,58.68,47.62H357.14V148.81Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,256C26.27,256,0,277.27,0,303.57s26.27,47.62,58.68,47.62H428.57V256Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,363.1C26.27,363.1,0,384.42,0,410.71s26.27,47.62,58.68,47.62H500V363.1Z" transform="translate(0 -41.67)"></path>
+		</svg>
+
+		<span>HTML &amp; CSS Guidebook</span>
+	</a>
+		
+</header>
+
+	<main>
+		<article id="app">
+
+			<header>
+
+				<h1 id="forms">Forms</h1>
+
+				<p>HTML forms are used to gather <strong>input from users</strong> for a variety of reasons, from e-commerce checkouts, to contact forms, to email sign-ups, and more. HTML offers a comprehensive set of <strong>field types</strong> and other related elements and attributes. What is presented here is only the most basic information.</p>
+
+				
+
+					<nav class="page-nav">
+						<h2 id="on-this-page">On This Page</h2>
+							
+						
+							
+							<ul class="page-nav-listing long-list">
+							
+								<li><a href="/html/forms/#the-form-element">The Form Element</a></li>
+							
+						
+							
+								<li><a href="/html/forms/#the-input-element">The Input Element</a></li>
+							
+						
+							
+								<li><a href="/html/forms/#the-textarea-element">The Textarea Element</a></li>
+							
+						
+							
+								<li><a href="/html/forms/#select-andamp-option">Select &amp; Option</a></li>
+							
+						
+							
+								<li><a href="/html/forms/#the-name-attribute">The Name Attribute</a></li>
+							
+						
+							
+								<li><a href="/html/forms/#the-label-element">The Label Element</a></li>
+							
+						
+							
+								<li><a href="/html/forms/#submit-buttons">Submit Buttons</a></li>
+							
+						
+							
+								<li><a href="/html/forms/#additional-attributes">Additional Attributes</a></li>
+							
+						
+							
+								<li><a href="/html/forms/#video-lesson">Video Lesson</a></li>
+							
+						
+							
+								<li><a href="/html/forms/#practice-exercise">Practice Exercise</a></li>
+							
+						
+							
+								<li><a href="/html/forms/#resources">Resources</a></li>
+							
+							</ul>
+							
+						
+					</nav>
+
+				
+
+			</header>
+
+				
+<h2 id="the-form-element">The Form Element</h2>
+
+<p>All the fields and other contents of a given form should be contained in the HTML <code>form</code> element. It acts as a container for all the fields and serves to associate them together as a single group of inputs.</p>
+
+<code-block code="<form action=&quot;&quot;>
+</form>"></code-block>
+
+<h3 id="the-action-attribute">The Action Attribute</h3>
+
+<p>In the above example, notice that the form tag includes an <code>action</code> attribute. This attribute holds the file path to a script that receives and handles the data sent from the form. This file might be javascript or some other programming language, and might save the data to a database or send it as an email or use it to pay for a product. In any case, all that is important for the HTML is that the <code>action</code> attribute contains a reference to the correct file.</p>
+
+<code-block code="<form action=&quot;filename.js&quot;>
+</form>"></code-block>
+
+
+<h2 id="the-input-element">The Input Element</h2>
+
+<p>Many (but not all) form fields are created using the <code>input</code> element. This is a self-closing tag and uses attributes to determine its behavior.</p>
+
+<code-block code="<input type=&quot;text&quot;>"></code-block>
+
+<h3 id="the-type-attribute">The Type Attribute</h3>
+
+<p>The most important attribute for the <code>input</code> element is the <code>type</code> attribute, which tells it what kind of input field it should be. Some example values include:</p>
+
+<ul>
+	<li><code>text</code></li>
+	<li><code>email</code></li>
+	<li><code>url</code></li>
+	<li><code>number</code></li>
+	<li><code>password</code></li>
+	<li><code>range</code></li>
+	<li><code>file</code></li>
+	<li><code>submit</code></li>
+</ul>
+
+<pen-demo html-code="<form action=&quot;&quot;>
+
+	<label>Text</label>
+	<input type=&quot;text&quot;>
+
+	<label>Email</label>
+	<input type=&quot;email&quot;>
+
+	<label>URL</label>
+	<input type=&quot;url&quot;>
+
+	<label>Number</label>
+	<input type=&quot;number&quot;>
+
+	<label>Password</label>
+	<input type=&quot;password&quot;>
+
+	<label>Range</label>
+	<input type=&quot;range&quot;>
+
+	<label>File</label>
+	<input type=&quot;file&quot;>
+
+	<label>Submit</label>
+	<input type=&quot;submit&quot;>
+
+</form>" css-code="input {
+	display: block;
+	margin-bottom: 1rem;
+}"></pen-demo>
+
+<p class="try-this">In the above example, try filling out some of the form fields with the wrong type of content. Put numbers in the email field. Put an email in the number field. What happens when you try to submit the form?</p>
+
+
+<h2 id="the-textarea-element">The Textarea Element</h2>
+
+<p>The <code>textarea</code> element creates a large multi-line text field. It requires an opening and closing tag, and any text between the two tags will auto-fill the field.</p>
+
+<pen-demo html-code="<label>Textarea</label>
+<textarea></textarea>" css-code="textarea {
+	display: block;
+	margin-bottom: 1rem;
+}"></pen-demo>
+
+<p class="try-this">What happens when you fill in multiple lines of text into the textarea field above?</p>
+
+
+<h2 id="select-and-option">Select &amp; Option</h2>
+
+<p>The <code>select</code> element creates a drop-down select field and the <code>option</code> element, when nested inside a <code>select</code>, provides the selection options. Both elements require opening and closing tags.</p>
+
+<pen-demo html-code="<label>Select</label>
+<select>
+	<option>Option 1</option>
+	<option>Option 2</option>
+	<option>Option 3</option>
+</select>" css-code="select {
+	display: block;
+	margin-bottom: 1rem;
+}"></pen-demo>
+
+<p class="try-this">In the above example, try changing the text of the option elements. What happens when you click on the field?</p>
+
+<h3 id="the-value-attribute">The Value Attribute</h3>
+
+<p>Sometimes, you want a user to see something different for an <code>option</code> than the data that gets recorded when the form is submitted. For instance, in a selection of states, you might want the user to see them spelled out (Texas), but the actual form to send the postal code (TX). For cases like this, you can use the <code>value</code> attribute to specify what data should be sent:</p>
+
+<pen-demo html-code="<label>Select Your State</label>
+<select>
+	<option value=&quot;NH&quot;>New Hampshire</option>
+	<option value=&quot;TX&quot;>Texas</option>
+	<option value=&quot;UT&quot;>Utah</option>
+</select>" css-code="select {
+	display: block;
+	margin-bottom: 1rem;
+}"></pen-demo>
+
+<h3 id="showing-a-grayed-out-first-option">Showing a Grayed-out First Option</h3>
+
+<p>Sometimes you want the first thing to show in a <code>select</code> to be something like "Choose One". In cases like this, you can use an <code>option</code> which has the <code>disabled</code> attribute (to prevent it from being selected), the <code>hidden</code> attribute (to prevent it from showing in the dropdown), and the <code>selected</code> attribute (to make sure it shows by default):</p>
+
+<pen-demo html-code="<label>Select One</label>
+<select>
+	<option disabled hidden selected>Choose One</option>
+	<option>Option 1</option>
+	<option>Option 3</option>
+</select>" css-code="select {
+	display: block;
+	margin-bottom: 1rem;
+}"></pen-demo>
+
+<p class="try-this">In the above example, what happens when you remove the <em>disabled</em> attribute from the first option? What about when you remove the <em>hidden</em> attribute? And the <em>selected</em> attribute?</p>
+
+
+<h2 id="the-name-attribute">The Name Attribute</h2>
+
+<p>When a form is submitted, the data the user has entered is sent to be processed by whatever file is specified in the <code>action</code> attribute on the <code>form</code> element, as mentioned above. But the computer needs a way to know which specific piece of data comes from each field in the form. To provide this information, it is important to include a <code>name</code> attribute that identifies the data of each field in a form.</p>
+
+<code-block code="<input type=&quot;text&quot; name=&quot;message-subject&quot;>"></code-block>
+
+<p>The <code>name</code> attribute is similar to the <code>label</code> element discussed next in that it identifies the different form fields. But while the <code>label</code> element identifies a field for human users, the <code>name</code> attribute identifies the field for the computer that processes the submitted form.</p>
+
+<h2 id="the-label-element">The Label Element</h2>
+
+<p>You may have noticed in previous examples how the <code>label</code> element was used to identify each field. This is its purpose, but there is something missing—each label should include the <code>for</code> attribute which should match the <code>id</code> applied to its form field. This lets the browser know which label is for which field.</p>
+
+<code-block code="<label for=&quot;user-name&quot;>Your Name</label>
+<input type=&quot;text&quot; id=&quot;user-name&quot; name=&quot;user-name&quot;>"></code-block>
+
+
+<h2 id="submit-buttons">Submit Buttons</h2>
+
+<p>Submit buttons that send the data entered into all the form fields can be created in a few different ways. The resulting form submission is pretty much the same, regardless of the method used.</p>
+
+<h3 id="input-with-a-type-of-submit">Input with a Type of Submit</h3>
+
+<p>As with so many of the form fields, the <code>input</code> element can be used by specifying the corresponding <code>type</code> attribute. In this case, <code>type="submit"</code>. By default, the button text reads "submit", but that text can be changed using the <code>value</code> attribute.</p>
+
+<pen-demo html-code="<input type=&quot;submit&quot; value=&quot;Button Text&quot;>"></pen-demo>
+
+<h3 id="the-button-element">The Button Element</h3>
+
+<p>The <code>button</code> element can be used to submit a form, but can also be used to trigger javascript actions. To use it for a form, use <code>type="submit"</code> as an attribute. One of the main differences between the <code>button</code> element and <code>input</code> is that <code>button</code> is needs a separate closing tag. Whatever text is placed between the opening and closing tags is the text that is shown on the button.</p>
+
+<pen-demo html-code="<button type=&quot;submit&quot;>Button Text</button>"></pen-demo>
+
+
+<h2 id="additional-attributes">Additional Attributes</h2>
+
+<p>There are a number of attributes that can be added to form fields to control their behavior. Here, we'll only look at a few of them.</p>
+
+<h3 id="the-required-attribute">The Required Attribute</h3>
+
+<p>The <code>required</code> attribute can be added to any form field. If that field is left empty when the user attempts to submit, the browser will show an error saying the field must be filled.</p>
+
+<code-block code="<input type=&quot;text&quot; required>"></code-block>
+
+<h3 id="the-disabled-attribute">The Disabled Attribute</h3>
+
+<p>The <code>disabled</code> attribute can be added to any form field. It effectively "turns off" the functionality of that field and does not allow the user to interact with it.</p>
+
+<code-block code="<input type=&quot;text&quot; disabled>"></code-block>
+
+<h3 id="the-placeholder-attribute">The Placeholder Attribute</h3>
+
+<p>The <code>placeholder</code> attribute accepts text or another appropriate value to show as a "placeholder" to indicate where and how the user should add input.</p>
+
+<code-block code="<input type=&quot;text&quot; placeholder=&quot;Some Placeholder Text&quot;>"></code-block>
+
+<h2 id="video-lesson">Video Lesson</h2>
+
+<p>The following video demo is fully interactive. You can pause it at any time to directly edit the code, and resume playback to pickup where you left off.</p>
+
+<div class="video-demo">
+	<iframe src="https://scrimba.com/s0te9p" title="Video Lesson" style="border:0px #ffffff none;" loading="lazy" name="scrimba-demo" scrolling="no" allowfullscreen=""></iframe>
+</div>
+
+<h2 id="practice-exercise">Practice Exercise</h2>
+
+<div class="lesson-quiz-container">
+  <div class="quiz-link-wrapper">
+    <a class='quiz-link' href='/quizzes/html-forms' target='_blank'>
+      Open exercise in a new tab 
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0z" fill="none"></path><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"></path></svg>
+    </a>
+  </div>
+
+	<div class="lesson-quiz">
+		<iframe src="/quizzes/html-forms.html" title="Practice Exercise" name="lesson-quiz" loading="lazy" scrolling="no" allowfullscreen=""></iframe>
+	</div>
+
+</div>
+	
+<h2 id="resources">Resources</h2>
+	
+<ul>
+	<li><a href="https://developer.mozilla.org/en-US/docs/Learn/HTML/Forms">HTML Forms on MDN</a></li>
+	<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox">Checkbox Inputs on MDN</a></li>
+	<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/radio">Radio Button Inputs on MDN</a></li>
+	<li><a href="https://css-tricks.com/datalist-is-for-suggesting-values-without-enforcing-values/">Using Datalist for Suggesting Values for Inputs</a></li>
+</ul>
+
+
+			<nav class="chapter-nav">
+
+				<ol>
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="prev-chapter">
+								<div>Previous Chapter:</div>
+								<a href="/html/images/">10: Images</a>
+							</li>
+
+					
+
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="next-chapter">
+								<div>Next Chapter:</div>
+								<a href="/html/interactive/">12: Interactive Elements</a>
+							</li>
+
+					
+
+				</ol>
+
+			</nav>
+
+		</article>
+	</main>
+
+	
+
+	<!--Scripts-->
+	<script src="/dependencies/compressed.js"></script>
+	<script src="/dependencies/xml.js"></script>
+	<script src="/dependencies/css.js"></script>
+	<script src="/dependencies/htmlmixed.js"></script>
+	<script src="/js/scripts-dist.js"></script>
+
+
+</body></html>

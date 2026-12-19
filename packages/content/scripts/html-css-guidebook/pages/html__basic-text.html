@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="en-us"><head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<meta name="Description" content="Just as you might assign different roles to different types of text in a book or a magazine, so too HTML includes a number of different elements for identifying the roles of text content such as headings, paragraphs, lists, and more.">
+	<title>Basic HTML Text Elements</title>
+
+	<!-- Favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/site.webmanifest">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ffa07a">
+	<meta name="msapplication-TileColor" content="#ffa07a">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/style.css">
+
+	
+
+  </head>
+
+<body>
+	<header class="site-header">
+		
+	<a class='logo' href='/'>
+
+		<svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 416.67">
+			<title>HTML and CSS Guidebook Icon</title>
+			<path class="cls-1" d="M58.68,41.67C26.27,41.67,0,63,0,89.29S26.27,136.9,58.68,136.9H427.25V41.67Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,148.81C26.27,148.81,0,170.13,0,196.43s26.27,47.62,58.68,47.62H357.14V148.81Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,256C26.27,256,0,277.27,0,303.57s26.27,47.62,58.68,47.62H428.57V256Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,363.1C26.27,363.1,0,384.42,0,410.71s26.27,47.62,58.68,47.62H500V363.1Z" transform="translate(0 -41.67)"></path>
+		</svg>
+
+		<span>HTML &amp; CSS Guidebook</span>
+	</a>
+		
+</header>
+
+	<main>
+		<article id="app">
+
+			<header>
+
+				<h1 id="basic-html-text-elements">Basic HTML Text Elements</h1>
+
+				<p>Just as you might assign different roles to different types of text in a book or a magazine, so too HTML includes a number of different <strong>elements</strong> for identifying the <strong>roles</strong> of text content such as headings, paragraphs, lists, and more.</p>
+
+				
+
+					<nav class="page-nav">
+						<h2 id="on-this-page">On This Page</h2>
+							
+						
+							
+							<ul class="page-nav-listing ">
+							
+								<li><a href="/html/basic-text/#headings">Headings</a></li>
+							
+						
+							
+								<li><a href="/html/basic-text/#paragraph-and-small">Paragraph and Small</a></li>
+							
+						
+							
+								<li><a href="/html/basic-text/#strong-and-emphasis">Strong and Emphasis</a></li>
+							
+						
+							
+								<li><a href="/html/basic-text/#lists">Lists</a></li>
+							
+						
+							
+								<li><a href="/html/basic-text/#breaking-elements">Breaking Elements</a></li>
+							
+						
+							
+								<li><a href="/html/basic-text/#practice-exercise">Practice Exercise</a></li>
+							
+							</ul>
+							
+						
+					</nav>
+
+				
+
+			</header>
+
+			
+<h2 id="headings">Headings</h2>
+
+<p><strong>Headings</strong> are used as section titles in an HTML document. In general, they should describe the content that follows. There are six levels of headings (<code>h1</code> - <code>h6</code>) and they can be used hierarchically to create multiple levels sub-sections within the content. Headings are block elements by default</p>
+
+<p class="big-point">It's important to choose heading based on their meaning in the document <strong>hierarchy</strong>, rather than on the font-size. Font-size can be changed with CSS.</p>
+
+<p>In general, there should only be one <code>h1</code> per page, and it serves as the page title.</p>
+
+<pen-demo html-code="<h1>Level 1 Heading</h1>
+<h2>Level 2 Heading</h2>
+<h3>Level 3 Heading</h3>
+<h4>Level 4 Heading</h4>
+<h5>Level 5 Heading</h5>
+<h6>Level 6 Heading</h6>"></pen-demo>
+
+<p>It is important to remember that though headings have default styles, they should not be chosen based on appearance. (That's the job of CSS.) Instead, they denote the level of importance of the text as a title or sub-title.</p>
+
+
+
+<h2 id="paragraph-and-small">Paragraph and Small</h2>
+
+<h3 id="paragraphs">Paragraphs</h3>
+
+<p><strong>Paragraphs</strong> (the <code>p</code> tag) are used for blocks of text (just like in writing). Paragraphs are block elements by default.</p>
+
+<pen-demo html-code="<p>Far out in the uncharted backwaters of the unfashionable end of the western spiral arm of the Galaxy lies a small unregarded yellow sun.</p>"></pen-demo>
+
+<h3 id="small">Small</h3>
+
+<p>The <code>small</code> represents text that is less important, a side comment, copyright, or legal information.</p>
+
+<pen-demo html-code="<small>Distributed under a Creative Commons License.</small>"></pen-demo>
+
+
+<h2 id="strong-and-emphasis">Strong and Emphasis</h2>
+
+<h3 id="strong">Strong</h3>
+
+<p><code>strong</code> is an inline element used to add importance to text. By default and most commonly, it makes the text <strong>bold</strong>.</p>
+
+<pen-demo html-code="<p>Far out in the <strong>uncharted</strong> backwaters of the unfashionable end of the western spiral arm of the Galaxy lies a small unregarded yellow sun.</p>"></pen-demo>
+
+<h3 id="emphasis">Emphasis</h3>
+
+<p><code>em</code>is an inline element that adds emphasis to text. By default and most commonly, it makes the text <em>italic</em>.</p>
+
+<pen-demo html-code="<p>Far out in the <em>uncharted</em> backwaters of the unfashionable end of the western spiral arm of the Galaxy lies a small unregarded yellow sun.</p>"></pen-demo>
+
+
+<h2 id="lists">Lists</h2>
+
+<p>There are two types of basic lists—<strong>Unordered Lists</strong> and <strong>Ordered Lists</strong>. By default both are block elements.</p>
+
+<p>The <code>li</code> element represents a list item. If its parent element is an <code>ol</code> or <code>ul</code> element, then the element is an item of the parent element's list, as defined for those elements.</p>
+
+<p>Lists may be <strong>nested</strong> within lists to create a hierarchy of sub-lists.</p>
+
+<h3 id="unordered-lists-ul">Unordered Lists (ul)</h3>
+
+<p>The <code>ul</code> element represents a list of items, where the order of the items is not important — that is, where changing the order would not materially change the meaning of the list. By default, list items within an unordered lists are denoted with the bullet symbol.</p>
+
+<pen-demo html-code="<ul>
+	<li>Bananas</li>
+	<li>Apples
+		<ul>
+			<li>Granny Smith</li>
+			<li>Braeburn</li>
+		</ul>
+	</li>
+	<li>Oranges</li>
+</ul>"></pen-demo>
+
+<h3 id="ordered-lists-ol">Ordered Lists (ol)</h3>
+
+<p>The <code>ol</code> element represents a list of items, where the items have been intentionally ordered, such that changing the order would change the meaning of the list.</p>
+
+<pen-demo html-code="<ol>
+	<li>Item 1</li>
+	<li>Item 2
+		<ol>
+			<li>Sub Item 1</li>
+			<li>Sub Item 2</li>
+		</ol>
+	</li>
+	<li>Item 3</li>
+</ol>"></pen-demo>
+
+
+
+<h2 id="breaking-elements">Breaking Elements</h2>
+
+<p>While not themselves text, these self-closing elements indicate breaks in the flow of text or information. As such, they each carry a very specific meaning for the content into which they are placed.</p>
+
+<p class="big-point">It is important to only use these elements when their use applies real <strong>meaning</strong> to the document. They are <strong>not</strong> meant to be used for decorative or stylistic reasons.</p>
+
+<h3 id="horizontal-rule">Horizontal Rule</h3>
+
+<p>The <code>hr</code> element is a divider that represents a paragraph-level thematic break. The <code>hr</code> tag is self-closing and does not require a separate closing tag.</p>
+
+<p>The <code>hr</code> tag should <strong>not</strong> be used any place you want a line between content (for that you should apply a border with CSS). Rather it is important to use it only where there is a shift in topics between body-copy elements.</p>
+
+<pen-demo html-code="<p>A first paragraph with a different theme from the second.</p>
+
+<hr>
+
+<p>A second paragraph thematically different from the first.</p>"></pen-demo>
+
+<h3 id="break">Break</h3>
+
+<p>The <code>br</code> represents a return or break to a new line that is integral to the text content. The <code>br</code> tag is self-closing and does not require a separate closing tag.</p>
+
+<p>The <code>br</code> tag should <strong>not</strong> be used as a generic line-break, but only in content like poetry or mailing addresses where the line breaks could be considered a part of the text's message.</p>
+
+<pen-demo html-code="<p>You didn't know<br>
+what was in the heap. A visitor found<br>
+it to contain beggars. They sell the hollow<br>
+of their hands..</p>"></pen-demo>
+
+
+<h2 id="practice-exercise">Practice Exercise</h2>
+
+<div class="lesson-quiz-container">
+  <div class="quiz-link-wrapper">
+    <a class='quiz-link' href='/quizzes/html-text-basic' target='_blank'>
+      Open exercise in a new tab 
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0z" fill="none"></path><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"></path></svg>
+    </a>
+  </div>
+
+	<div class="lesson-quiz">
+		<iframe src="/quizzes/html-text-basic.html" title="Practice Exercise" name="lesson-quiz" loading="lazy" scrolling="no" allowfullscreen=""></iframe>
+	</div>
+
+</div>
+
+			<nav class="chapter-nav">
+
+				<ol>
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="prev-chapter">
+								<div>Previous Chapter:</div>
+								<a href="/html/skeleton-code/">04: Skeleton Code</a>
+							</li>
+
+					
+
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="next-chapter">
+								<div>Next Chapter:</div>
+								<a href="/html/links/">06: Links</a>
+							</li>
+
+					
+
+				</ol>
+
+			</nav>
+
+		</article>
+	</main>
+
+	
+
+	<!--Scripts-->
+	<script src="/dependencies/compressed.js"></script>
+	<script src="/dependencies/xml.js"></script>
+	<script src="/dependencies/css.js"></script>
+	<script src="/dependencies/htmlmixed.js"></script>
+	<script src="/js/scripts-dist.js"></script>
+
+
+</body></html>

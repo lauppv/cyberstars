@@ -1,9 +1,10 @@
 ```message
-Ines: There is a button on Dusty's back. I used it for tests here on Earth. Could you make it do something? If it works in the simulator, I'll know that the wire survived.
+Ines: There is a button on Dusty's back. I used it for tests here on Earth: Dusty drove only while I held it, so it could never run away from me. Could you make it work like that again? If it works in the simulator, I'll know that the wire survived.
 ```
 
-Until now Dusty only talked. It turned a light on, it sent words. Today it listens for
-the first time. A button is the simplest sensor there is: it is pressed, or it is not.
+Until now Dusty only talked and drove. It turned a light on, sent words and drove where
+your program told it, without looking. Today it listens for the first time. A button is
+the simplest sensor there is: it is pressed, or it is not.
 
 ```wiring
 12 <- OUT
@@ -65,17 +66,23 @@ twice a second. Press very quickly between two looks, and Dusty misses it.
 
 ---
 
-## Mission: Light on Demand
+## Mission: Hold to Drive
 
-Make the button control the light. While somebody holds the button, the LED is on. As
-soon as they let go, the LED is off.
+Make the button drive Dusty. While somebody holds the button, Dusty drives forward and
+its LED is on, so everybody can see that it moves. As soon as they let go, Dusty stops and
+the LED goes off.
 
-Should there be a `delay` in this program? Think about what happens to the light while
-the chip waits.
+The wheel functions from the first lessons are at the bottom of your program:
+`forward()` and `stop()` are all you need. A rock lies ahead. Hold the button to drive
+up to it, and let go in time.
+
+Should there be a `delay` in this program? Think about what the wheels do while the chip
+waits.
 
 **Expected result**
 
-The light follows your finger: on while you press, off when you don't.
+Dusty follows your finger: it drives with its light on while you press, and it stands
+still with its light off when you don't.
 
 ```found-in
 Buttons that work only while you hold them are all around you.

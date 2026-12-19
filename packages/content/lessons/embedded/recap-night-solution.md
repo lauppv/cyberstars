@@ -4,10 +4,22 @@
 
 #define LIGHT A0
 #define HEAT A1
+#define BUMPER 8
 #define LED 13
+#define LEFT_DIR 4
+#define LEFT_SPEED 5
+#define RIGHT_DIR 7
+#define RIGHT_SPEED 6
 
 int slept = 0;
 bool morning = false;
+
+void drive(int left, int right) {
+  digitalWrite(LEFT_DIR, left > 0);
+  digitalWrite(RIGHT_DIR, right > 0);
+  analogWrite(LEFT_SPEED, constrain(abs(left), 0, 255));
+  analogWrite(RIGHT_SPEED, constrain(abs(right), 0, 255));
+}
 
 ISR(WDT_vect) {
 }
@@ -28,8 +40,18 @@ int temperature() {
 }
 
 void setup() {
+  pinMode(LEFT_DIR, OUTPUT);
+  pinMode(LEFT_SPEED, OUTPUT);
+  pinMode(RIGHT_DIR, OUTPUT);
+  pinMode(RIGHT_SPEED, OUTPUT);
+  pinMode(BUMPER, INPUT_PULLUP);
   pinMode(LED, OUTPUT);
   Serial.begin(9600);
+
+  drive(70, 70);
+  while (digitalRead(BUMPER) == HIGH) {
+  }
+  drive(0, 0);
 }
 
 void loop() {

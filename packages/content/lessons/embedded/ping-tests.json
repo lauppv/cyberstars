@@ -5,11 +5,26 @@
       "visible": true,
       "scenario": {
         "seconds": 2,
-        "devices": ["distanceSensor"],
+        "devices": ["distanceSensor", "motors"],
         "rocks": [
           {
             "x": 0,
             "z": 1.5,
+            "r": 0.4
+          },
+          {
+            "x": 2,
+            "z": 0.5,
+            "r": 0.5
+          },
+          {
+            "x": -1.2,
+            "z": -2,
+            "r": 0.6
+          },
+          {
+            "x": 1.5,
+            "z": -1.8,
             "r": 0.4
           }
         ]
@@ -36,11 +51,26 @@
       "visible": true,
       "scenario": {
         "seconds": 4,
-        "devices": ["distanceSensor"],
+        "devices": ["distanceSensor", "motors"],
         "rocks": [
           {
             "x": 0,
-            "z": 2,
+            "z": 1.5,
+            "r": 0.4
+          },
+          {
+            "x": 2,
+            "z": 0.5,
+            "r": 0.5
+          },
+          {
+            "x": -1.2,
+            "z": -2,
+            "r": 0.6
+          },
+          {
+            "x": 1.5,
+            "z": -1.8,
             "r": 0.4
           }
         ]
@@ -52,6 +82,12 @@
           "period": 0.1,
           "within": 0.03,
           "label": "The sensor understands every question and answers on ECHO"
+        },
+        {
+          "kind": "heading",
+          "degrees": 180,
+          "within": 30,
+          "label": "Dusty turns round on the spot, looking all around"
         }
       ]
     }

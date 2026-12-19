@@ -1,18 +1,25 @@
 {
-  "seconds": 30,
-  "devices": ["led"],
+  "seconds": 12,
+  "devices": ["motors", "wheelCounters"],
+  "rocks": [
+    {
+      "x": 0,
+      "z": 1.5,
+      "r": 0.3
+    }
+  ],
   "messages": [
     {
       "at": 1,
-      "text": "LED ON*146"
+      "text": "DRIVE 20*252"
     },
     {
       "at": 3,
-      "text": "LED OFF*146"
+      "text": "DRIVE 60*252"
     },
     {
       "at": 5,
-      "text": "LED OFF*208"
+      "text": "DRIVE 40*254"
     }
   ]
 }

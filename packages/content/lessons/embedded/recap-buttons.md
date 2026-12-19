@@ -1,5 +1,5 @@
 ```message
-Omar: Today is the day of the first real drive. A short one, a slow one, but a drive!
+Omar: Today Dusty decides by itself when to stop. A short drive, a slow one, but a real one!
 Ines: I want a start button. Nobody moves before I'm out of the way.
 ```
 

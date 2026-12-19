@@ -3,10 +3,7 @@
     {
       "name": "Both at once",
       "visible": true,
-      "scenario": {
-        "seconds": 9,
-        "devices": ["led"]
-      },
+      "scenario": { "seconds": 9, "devices": ["led", "motors"] },
       "checks": [
         {
           "kind": "blink",
@@ -16,24 +13,41 @@
           "from": 0.6,
           "label": "The LED blinks evenly all the time"
         },
+        { "kind": "level", "pin": 4, "at": 1.5, "level": 1, "label": "Dusty drives forward first" },
         {
-          "kind": "serial",
-          "output": "All is well\nAll is well\nAll is well\nAll is well",
-          "label": "In nine seconds there are four messages"
-        }
+          "kind": "level",
+          "pin": 4,
+          "at": 3.5,
+          "level": 0,
+          "label": "After two seconds Dusty drives back"
+        },
+        {
+          "kind": "level",
+          "pin": 7,
+          "at": 5.5,
+          "level": 1,
+          "label": "After two more seconds Dusty drives forward again"
+        },
+        {
+          "kind": "level",
+          "pin": 7,
+          "at": 7.5,
+          "level": 0,
+          "label": "And back again, every two seconds"
+        },
+        { "kind": "distance", "min": 3, "label": "Dusty patrols all the time" }
       ]
     },
     {
-      "name": "Before the first message",
-      "scenario": {
-        "seconds": 1.8,
-        "devices": ["led"]
-      },
+      "name": "Before the first turn",
+      "scenario": { "seconds": 1.9, "devices": ["led", "motors"] },
       "checks": [
         {
-          "kind": "serial",
-          "output": "",
-          "label": "In the first two seconds there is no message"
+          "kind": "level",
+          "pin": 4,
+          "at": 1.8,
+          "level": 1,
+          "label": "In the first two seconds Dusty drives forward"
         },
         {
           "kind": "blink",

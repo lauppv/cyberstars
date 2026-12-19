@@ -62,20 +62,26 @@ Take away what you can't avoid. What's left, you may spend.
 
 ## Mission: A Lamp for the Night
 
-Ines wants to find Dusty in the dark. So its lamp on pin 13 flashes **once a second**. The
-longer each flash, the better she sees it. But she also wants **half** of the battery left for
-the morning.
+Ines wants to find Dusty in the dark. Your program has the `drive()` function from Part 3
+ready.
 
-- For this test the night takes **20 seconds**, and the battery holds **720** (current \* time,
-  in seconds).
+1. First Dusty drives to its shelter beside the big rock: **one second** at full power,
+   `drive(255, 255)`, and then it stops.
+2. Then its lamp on pin 13 flashes **once a second**, 19 times. The longer each flash, the
+   better Ines sees it. But she also wants **half** of the battery left for the morning.
+
+- For this test the night takes **20 seconds**, the drive included, and the battery holds
+  **2,400** (current \* time, in seconds).
 - The chip stays awake the whole time. Nothing else is turned on.
 
-How long may each flash be? Calculate it. Less than 150 milliseconds is too short, she won't
-see it.
+How long may each flash be? Calculate it, and don't forget the drive. Less than 150
+milliseconds is too short, Ines won't see it.
 
 **Expected result**
 
-The lamp flashes as long as it can, and at the end half of the battery is still there.
+Dusty parks beside the rock. The lamp flashes as long as it can, and at the end half of the
+battery is still there. Forget the drive in your sum, and there isn't enough left for the
+morning.
 
 ```found-in
 Everybody who builds something with a battery makes this calculation.

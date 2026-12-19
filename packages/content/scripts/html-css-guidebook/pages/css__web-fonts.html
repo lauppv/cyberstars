@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="en-us"><head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<meta name="Description" content="As we learned in the chapter about basic CSS properties, the font-family property can be used to select typefaces for a webpage based on the fonts installed on the users computer. However, the world of web fonts allows us to have far more control and wider selection of typefaces for use in our designs.">
+	<title>Web Fonts</title>
+
+	<!-- Favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/site.webmanifest">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ffa07a">
+	<meta name="msapplication-TileColor" content="#ffa07a">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/style.css">
+
+	
+
+  </head>
+
+<body>
+	<header class="site-header">
+		
+	<a class='logo' href='/'>
+
+		<svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 416.67">
+			<title>HTML and CSS Guidebook Icon</title>
+			<path class="cls-1" d="M58.68,41.67C26.27,41.67,0,63,0,89.29S26.27,136.9,58.68,136.9H427.25V41.67Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,148.81C26.27,148.81,0,170.13,0,196.43s26.27,47.62,58.68,47.62H357.14V148.81Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,256C26.27,256,0,277.27,0,303.57s26.27,47.62,58.68,47.62H428.57V256Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,363.1C26.27,363.1,0,384.42,0,410.71s26.27,47.62,58.68,47.62H500V363.1Z" transform="translate(0 -41.67)"></path>
+		</svg>
+
+		<span>HTML &amp; CSS Guidebook</span>
+	</a>
+		
+</header>
+
+	<main>
+		<article id="app">
+
+			<header>
+
+				<h1 id="web-fonts">Web Fonts</h1>
+
+				<p>As we learned in the chapter about <a href="/css/type-css.html">basic CSS properties</a>, the <code>font-family</code> property can be used to select typefaces for a webpage based on the fonts installed on the users computer. However, the world of web fonts allows us to have far more control and wider selection of typefaces for use in our designs.</p>
+
+				
+
+					<nav class="page-nav">
+						<h2 id="on-this-page">On This Page</h2>
+							
+						
+							
+							<ul class="page-nav-listing ">
+							
+								<li><a href="/css/web-fonts/#web-font-basics">Web Font Basics</a></li>
+							
+						
+							
+								<li><a href="/css/web-fonts/#web-font-services">Web Font Services</a></li>
+							
+						
+							
+								<li><a href="/css/web-fonts/#weights-and-styles">Weights &amp; Styles</a></li>
+							
+						
+							
+								<li><a href="/css/web-fonts/#practice-exercise">Practice Exercise</a></li>
+							
+						
+							
+								<li><a href="/css/web-fonts/#resource-links">Resource Links</a></li>
+							
+						
+							
+								<li><a href="/css/web-fonts/#tool-links">Tool Links</a></li>
+							
+							</ul>
+							
+						
+					</nav>
+
+				
+
+			</header>
+
+			
+<h2 id="web-font-basics">Web Font Basics</h2>
+
+<p>To recap what we've <a ref="/css/type-css.html#family">already learned</a>, typefaces can be applied to any HTML element (or other selector) using the <code>font-family</code> CSS property. A series of font options are given as a value, e.g. <code>"Times New Roman", Georgia, serif</code>. The browser looks on the user's computer to see if each font is available, from left to right. If the first font isn't installed (Times New Roman), the browser moves on to the next one (Georgia), and then on to the next, through as many font options are provided. It's standard practice to provide a generic option (serif or sans-serif) as the last in the series so that the browser can use the system default if none of the specified fonts are available.</p>
+
+<p class="big-point">Traditional use of the <code>font-family</code> property looks for fonts installed on the <strong>user's computer.</strong></p>
+
+<p>The reason the web has traditionally relied on <em>system fonts</em>—those installed on the user's computer—rather than providing custom fonts along with the other website files is that fonts are intellectual property. If a font is downloadable by the browser, it's easy for a user to keep the font without paying for it, which is both illegal and harmful to font creators. For decades, this limitation meant that only a handful of "web-safe" fonts—those commonly found pre-installed on most operating systems—could be used to style websites.</p>
+
+<h2 id="web-font-services">Web Font Services</h2>
+
+<p>Luckily for us, advances in technology and business models have created a new golden age of web typography through the advent of <em>web font services</em>. These are services that provide licensed and hosted web fonts that can be used legally and safely to style a site. Some of the most common web font services include <a href="https://fonts.google.com/">Google Fonts</a> (which has the added advantage of being completely free), <a href="https://fonts.adobe.com/">Adobe Fonts</a>, and <a href="https://www.fonts.com/">Fonts.com</a>, but there are countless others.</p>
+
+<p class="big-point">Web font services provide access to libraries of <strong>licensed typefaces</strong> for legal use on websites.</p>
+
+<p>These services provide the site developer with short snippet of <em>embed code</em> to be placed in either the site's CSS or the <code>head</code> of each HTML file. The font can then be applied normally using the <code>font-family</code> CSS property. It's still a good idea to provide fallback fonts, just in case anything goes wrong with the web font.</p>
+
+<pen-demo html-code="<p>This text uses a typeface called Bitter from Google Fonts.</p>" css-code="/*Google Fonts CSS Embed Code:*/
+@import url('https://fonts.googleapis.com/css?family=Bitter&amp;display=swap');
+				
+p {
+	font-family: Bitter, Times, serif;
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">What happens if you remove the Google Fonts embed code? Do you think the font will change?</p>
+
+<h2 id="weights-and-styles">Weights &amp; Styles</h2>
+
+<p>Not every typeface has italic styles or bold weights. Some typefaces only have a single variation, while others have several weights, from ultra-light to ultra-black, and an italic style for every weight. When choosing fonts from a webfont provider, it's important to make sure to choose typefaces that include the weights and styles you need for your design, and to mark those weights and styles for inclusion in your selection.</p>
+
+<p>The flip-side of this is that every weight and style that is downloaded by the browser from a webfont provider adds to the overall load time of the web page, and including too many typefaces with too many weights and styles can slow the loading of a page down significantly. Because of this, it's important to be judicious and only include weights and styles that are absolutely necessary to the design. Every webfont service has a different interface for choosing weights and styles, but some of the better ones include an indicator to show you how much of an impact the fonts will have on the load time of the page.</p>
+
+<p class="big-point">When selecting webfonts, choosing <strong>which</strong> weights and styles to include is super important.</p>
+
+<h3 id="fake-bold-and-fake-italic">Fake Bold and Fake Italic</h3>
+
+<p>Another factor to bear in mind is that some elements have weights or styles applied to them by the browser's default CSS, such as the bold applied to headings by default or the italics applied to the <code>em</code> element. If you load a webfont that lacks a bold style and use it on an element that is bolded by either default styles or your CSS, the browser will attempt to <em>fake</em> a bold style by simply making the available weight thicker. Similarly, if there is no italic style available for an element that is italicized by default or by your CSS, the browser will attempt to fake it by tilting the letterforms.</p>
+
+<p class="big-point"><strong>Fake bold or italic</strong> is a typographic crime and should <strong>never</strong> be allowed to happen.</p>
+
+<p>To avoid fake bold and italic, you can either ensure that the needed weights or styles are included for whatever typeface you use. Or you can manually set the weight (using <code>font-weight</code>) and / or style (using <code>font-style</code>) in the CSS to match what <em>is</em> available for the typeface.</p>
+
+<h2 id="practice-exercise">Practice Exercise</h2>
+
+<div class="lesson-quiz-container">
+  <div class="quiz-link-wrapper">
+    <a class='quiz-link' href='/quizzes/css-webfonts' target='_blank'>
+      Open exercise in a new tab 
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0z" fill="none"></path><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"></path></svg>
+    </a>
+  </div>
+
+	<div class="lesson-quiz">
+		<iframe src="/quizzes/css-webfonts.html" title="Practice Exercise" name="lesson-quiz" loading="lazy" scrolling="no" allowfullscreen=""></iframe>
+	</div>
+
+</div>
+
+
+<h2 id="resource-links">Resource Links</h2>
+
+<ul>
+	
+	<li><a href="http://typecast.com/blog/show-and-tell-a-practical-look-at-choosing-type">A Practical Look at Choosing Typefaces</a></li>
+	<li><a href="https://typ.io/">Typ.io: Webfont inspiration</a></li>
+	<li><a href="http://femmebot.github.io/google-type/">Google Font type inspiration</a></li>
+	<li><a href="https://www.canva.com/font-combinations/">Canva Font Combinations inspiration</a></li>
+
+</ul>
+
+<h2 id="tool-links">Tool Links</h2>
+
+<ul>
+	<li><a href="https://fonts.google.com/">Google Fonts: A free webfont library</a></li>
+	<li><a href="https://fonts.adobe.com/">Adobe Fonts</a></li>
+	<li><a href="https://www.fonts.com/">Fonts.com</a></li>
+</ul>
+
+			<nav class="chapter-nav">
+
+				<ol>
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="prev-chapter">
+								<div>Previous Chapter:</div>
+								<a href="/css/display/">26: The Display Property</a>
+							</li>
+
+					
+
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="next-chapter">
+								<div>Next Chapter:</div>
+								<a href="/css/position/">28: The Position Property</a>
+							</li>
+
+					
+
+				</ol>
+
+			</nav>
+
+		</article>
+	</main>
+
+	
+
+	<!--Scripts-->
+	<script src="/dependencies/compressed.js"></script>
+	<script src="/dependencies/xml.js"></script>
+	<script src="/dependencies/css.js"></script>
+	<script src="/dependencies/htmlmixed.js"></script>
+	<script src="/js/scripts-dist.js"></script>
+
+
+</body></html>

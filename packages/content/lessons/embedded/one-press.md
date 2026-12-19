@@ -1,10 +1,11 @@
 ```message
-Omar: I pressed the button once, to say hello. Dusty wrote to me that I said hello forty times.
+Ines: I'm practising on the simulator. I want Dusty to take one small step for each press of the button, so I can park it right next to a rock. I pressed once and kept my finger on the button while I looked at the screen. Dusty took five steps, right into the rock!
 ```
 
 A press is short for you and very long for a chip. While your finger is down for a
 tenth of a second, `loop()` can run a thousand times or more. And every time it looks,
-the button is pressed. Try it. Press the button once, as fast as you can:
+the button is pressed. Try it. This program writes a word every time it finds the button
+pressed. Press the button once, as fast as you can:
 
 ```cpp run button 20s
 #define BUTTON 12
@@ -16,12 +17,12 @@ void setup() {
 
 void loop() {
   if (digitalRead(BUTTON) == LOW) {
-    Serial.println("Hello!");
+    Serial.println("Pressed");
   }
 }
 ```
 
-This program asks: "**is** the button pressed?" But what Omar means is another question:
+This program asks: "**is** the button pressed?" But what Ines means is another question:
 "did somebody **just press** it?"
 
 ### Looking for the change
@@ -71,20 +72,19 @@ one. Without that line, Dusty would compare with the same old value forever.
 
 ---
 
-## Mission: Say Hello Once
+## Mission: One Press, One Step
 
-Every time somebody presses the button, send one line, at the moment the press starts:
+Every time somebody presses the button, Dusty takes one step, at the moment the press
+starts. A step is `forward()`, half a second of waiting, and `stop()`. The wheel functions
+from the first lessons are at the bottom of your program.
 
-```text
-Hello!
-```
-
-A short press gives one line, and so does a press of three seconds. Letting go says
-nothing. Use 9600 baud.
+A short press gives one step, and so does a press of three seconds. Letting go does
+nothing.
 
 **Expected result**
 
-Three presses, three lines, however long you hold the button.
+Three presses, three steps, however long you hold the button. Dusty stops in front of the
+rock.
 
 ```found-in
 Most buttons you use every day count the press, not how long you hold it.

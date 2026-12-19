@@ -1,5 +1,6 @@
 ```message
-Omar: The newspaper wants to know how long Dusty's trip to Mars took, in seconds. Dusty says: minus 24448. Did we travel back in time?
+Omar: I told Dusty to drive 7200 millimetres, to the foot of a big rock, and to work out by itself how long that takes. It said: "Driving for -9 ms". Then it never stopped, and it hit the rock!
+Ines: Minus nine milliseconds? Did it plan to arrive before it left?
 ```
 
 The program was correct. The numbers were right too. And still the answer came out
@@ -82,20 +83,31 @@ void loop() {
 
 ---
 
-## Mission: How Long Was the Trip?
+## Mission: Stop at the Rock
 
-Dusty's trip took 203 days. A day has 24 hours, an hour has 60 minutes, a minute has 60
-seconds. Let Dusty work out the number of seconds and send it once, at 9600 baud:
+The big rock is 7200 millimetres ahead, and Dusty drives 900 millimetres every second, so
+every 1000 milliseconds. How long must it drive? In milliseconds:
 
 ```text
-Trip: ... seconds
+7200 × 1000 ÷ 900
 ```
 
-with the right number in place of the dots.
+Multiply first, then divide. In whole numbers, 1000 ÷ 900 is just 1, and the rest would be
+lost.
+
+Let Dusty work it out from these three numbers, and send the answer once, at 9600 baud:
+
+```text
+Driving for ... ms
+```
+
+with the right number in place of the dots. Then drive forward for that long, and stop.
+The wheel functions from the first lessons are at the bottom of your program.
 
 **Expected result**
 
-One line with the true number of seconds. It has eight digits and no minus.
+One line with the true number of milliseconds, with no minus. Dusty drives to the foot of
+the rock and stops in front of it.
 
 ```found-in
 Numbers that are too big for their box have caused real trouble.

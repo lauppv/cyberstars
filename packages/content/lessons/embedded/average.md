@@ -1,5 +1,6 @@
 ```message
 Omar: There is dust in the air today, and Dusty's light numbers jump like a frog. 620, 380, 540. Which one should I believe?
+Ines: And Dusty jumps with them. It drives as fast as the light allows, so now it goes fast, slow, fast, like a car with a beginner at the wheel.
 ```
 
 None of them, and all of them. Each number is true, for one tiny moment. A grain of dust
@@ -55,13 +56,18 @@ second.
 
 ## Mission: A Calm Number
 
-Again and again, take **20 readings** of the light, 50 milliseconds apart, and send their
-average. Only the number, one on each line.
+Your program has the `drive()` function from Part 3 ready. Again and again:
+
+- take **20 readings** of the light, 50 milliseconds apart
+- send their average. Only the number, one on each line.
+- drive forward with the average divided by 4, the same on both sides, as in the first
+  lesson with the light sensor
 
 **Expected result**
 
 About once a second you get a number. The light jumps between 350 and 670, and still your
-numbers stay close to 512.
+numbers stay close to 512. Dusty rolls on at an even speed, half its power, whatever the
+dust does.
 
 ```found-in
 Averages are everywhere, because nothing in the real world stands still.

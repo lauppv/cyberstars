@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="en-us"><head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<meta name="Description" content="HTML stands for HyperText Markup Language. At the most fundamental level, HTML is a language that creates structure and adds meaning for the content of a webpage.">
+	<title>HTML Introduction</title>
+
+	<!-- Favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/site.webmanifest">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ffa07a">
+	<meta name="msapplication-TileColor" content="#ffa07a">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/style.css">
+
+	
+
+  </head>
+
+<body>
+	<header class="site-header">
+		
+	<a class='logo' href='/'>
+
+		<svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 416.67">
+			<title>HTML and CSS Guidebook Icon</title>
+			<path class="cls-1" d="M58.68,41.67C26.27,41.67,0,63,0,89.29S26.27,136.9,58.68,136.9H427.25V41.67Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,148.81C26.27,148.81,0,170.13,0,196.43s26.27,47.62,58.68,47.62H357.14V148.81Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,256C26.27,256,0,277.27,0,303.57s26.27,47.62,58.68,47.62H428.57V256Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,363.1C26.27,363.1,0,384.42,0,410.71s26.27,47.62,58.68,47.62H500V363.1Z" transform="translate(0 -41.67)"></path>
+		</svg>
+
+		<span>HTML &amp; CSS Guidebook</span>
+	</a>
+		
+</header>
+
+	<main>
+		<article id="app">
+
+			<header>
+
+				<h1 id="html-introduction">HTML Introduction</h1>
+
+				<p>HTML stands for <strong>HyperText Markup Language</strong>. At the most fundamental level, HTML is a language that creates <strong>structure</strong> and adds <strong>meaning</strong> for the content of a webpage.</p>
+
+				
+
+					<nav class="page-nav">
+						<h2 id="on-this-page">On This Page</h2>
+							
+						
+							
+							<ul class="page-nav-listing ">
+							
+								<li><a href="/html/html-intro/#a-language-for-content">A Language for Content</a></li>
+							
+						
+							
+								<li><a href="/html/html-intro/#elements">Elements</a></li>
+							
+						
+							
+								<li><a href="/html/html-intro/#semantics">Semantics</a></li>
+							
+						
+							
+								<li><a href="/html/html-intro/#attributes">Attributes</a></li>
+							
+						
+							
+								<li><a href="/html/html-intro/#html-files">HTML Files</a></li>
+							
+						
+							
+								<li><a href="/html/html-intro/#practice-exercise">Practice Exercise</a></li>
+							
+							</ul>
+							
+						
+					</nav>
+
+				
+
+			</header>
+
+			
+<h2 id="a-language-for-content">A Language for Content</h2>
+
+<p>Different pieces of content play different roles and have different meaning. Think of an article in a magazine. There might be a title and various subheadings; there might be lists; and there would definitely be paragraphs. And we can identify this content by type. We could even label them:</p>
+	
+<p class="big-point">HTML is a language all about <strong>content</strong> and its <strong>meaning</strong>.</p>
+
+<figure>
+	
+	<img src="/images/html-labels.png" alt="Text with labels for its parts">
+	
+	<figcaption>We can label the parts of a block of text based on the roll they play.</figcaption>
+	
+</figure>
+
+<p>That's basically what HTML does: It marks-up (that's the "M" in "HTML") content to assign it a type or role. In fact, we can use HTML to indicate the same meanings as we did above with labels:</p>
+
+<figure>
+	
+	<img src="/images/html-markup.png" alt="Text with html tags for its parts">
+	
+	<figcaption>This HTML applies the same meanings as the labels in the previous figure.</figcaption>
+	
+</figure>
+
+<p>By writing content marked up with HTML to assign correct roles, we create a document with structure and meaning for the browser to read and turn into a web page.</p>
+
+<h2 id="elements">Elements</h2>
+
+<p>The basic unit of meaning in HTML is the <strong>element</strong>. An element is a piece of content and the specific meaning it carries, as well as the code used to mark it up.</p>
+
+<p>The code that delineates an element is called <strong>tags</strong>. Many elements require two tags, an opening tag to indicate the start of an element and a closing tag to indicate its end:</p>
+
+<figure>
+	
+	<img src="/images/html-tags.png" alt="Diagram of an HTML element">
+	
+	<figcaption>An HTML element with an opening tag and a closing tag.</figcaption>
+	
+</figure>
+
+<p>For instance, a <strong>paragraph element</strong> (<code>&lt;p&gt;</code>) needs opening and closing tags to enclose the text of the paragraph:</p>
+
+<figure>
+	
+	<code-block lang="markup" code="<p>Text in a paragraph. Paragraphs are simply blocks of related text.</p>"></code-block>
+	
+	<figcaption>Note that when an element directly contains text, there is usually no line break between the tags and the text within.</figcaption>
+	
+</figure>
+
+<h3 id="nesting-elements">Nesting Elements</h3>
+
+<p>Often, elements enclose other elements to create a nested structure. We use the language of familial relationships to describe this. For instance, an element that encloses another would be called its <strong>parent</strong>, and the element that is inside the parent would be called a <strong>child</strong>. A simple example is the way an <strong>unordered list element</strong> (<code>ul</code>) serves as parent to <strong>list items</strong> (<code>li</code>):</p>
+
+<figure>
+	
+	<code-block lang="markup" code="<ul>
+	<li>Hats</li>
+	<li>Shoes</li>
+	<li>Bowties</li>
+</ul>"></code-block>
+	
+	<figcaption>It is common to use line breaks and indents to indicate nested relationships.</figcaption>
+	
+</figure>
+
+<h3 id="self-closing-elements">Self-Closing Elements</h3>
+
+<p>There are some elements that don't need a closing tag because they don't wrap around any content. These elements are called <strong>self-closing elements</strong>. For instance, the <code>&lt;br&gt;</code> (break) element, which represents a meaningful line break:</p>
+	
+<code-block lang="markup" code="<br>"></code-block>
+
+<h2 id="semantics">Semantics</h2>
+
+<p>Each element in HTML has a very specifically defined meaning. <strong>Semantics</strong> is the practice of correctly using elements for content that matches their meanings.</p>
+
+<p class="big-point">The <strong>most important</strong> thing to know about HTML is that <strong>elements should be chosen based on their meaning</strong>.</p>
+
+<p>Writing semantic code is essential for accessibility (making a site usable to people with alternative needs), search engine rankings, proper interaction with apps and extensions, and more.</p>
+
+<h2 id="attributes">Attributes</h2>
+
+<p>Sometimes you want to include a little more information about an element for the browser. <strong>Attributes</strong> are extra values attached to an element to add additional functionality or context. Some attributes are specific to certain elements, but others are more universal and can be used on any element.</p>
+
+<p>Attributes are applied to an element by placing them <em>inside</em> the element's opening tag, after the element name but before the right angle-bracket:</p>
+
+<figure>
+	
+	<img src="/images/html-attribute.png" alt="An example of a class attribute">
+	
+	<figcaption>In this example, a <code>class</code> attribute applies a name to a <code>div</code> element.</figcaption>
+	
+</figure>
+
+<p>On self-closing elements, attributes are simply placed inside the single tag:</p>
+
+<figure>
+
+	<code-block lang="markup" code="<img src=&quot;image-name.jpg&quot;>"></code-block>
+	
+	<figcaption>Here, the <code>src</code> attribute identifies an image file to be used for the <code>img</code> element.</figcaption>
+	
+</figure>
+
+<h3 id="boolean-attributes">Boolean Attributes</h3>
+
+<p>Many attributes have both a name and a value, but some need no value and need only be present to function. These are called boolean attributes:</p>
+
+<figure>
+
+	<code-block lang="markup" code="<input required>"></code-block>
+	
+	<figcaption>Here, the <code>required</code> attribute needs no value and marks the form field as required by its presence.</figcaption>
+	
+</figure>
+
+<h3 id="multiple-attributes">Multiple Attributes</h3>
+
+<p>You can place as many attributes as you need on a single element. Attributes in the same tag should be separated with a space:</p>
+
+<figure>
+
+	<code-block lang="markup" code="<input type=&quot;text&quot; name=&quot;user&quot; disabled>"></code-block>
+	
+	<figcaption>This <code>input</code> has three attributes: <code>type</code>, <code>name</code>, and <code>disabled</code>.</figcaption>
+	
+</figure>
+
+<p>There is no specific order in which attributes must be written, but a common approach is to put the most important attributes first.</p>
+
+<h2 id="html-files">HTML Files</h2>
+
+<p>HTML is typically written in <code>.html</code> files. An HTML file can have any name, so long as the <code>.html</code> file extension is present at the end. It is good practice to never use spaces or capital letters in file names on the web in order to avoid confusing browsers. In place of spaces, standard convention is to use dashes in what is amusingly referred to as "kebab-case" (get it?): <code>about-our-company.html</code></p>
+
+<p class="big-point">The <strong>home page</strong> HTML file of a site should always be named <strong>index.html</strong>.</p>
+
+<p>While an HTML file may have any name you like, it's important that the home page for a website be named index.html. This is because a browser looking at a domain name or a directory (folder) automatically looks for a file named index.html to display. If there is no file with that name, browsers simply list the files and directories present.</p>
+
+<p>There is certain code, commonly referred to as skeleton code, that is necessary in every HTML document. To learn more, see the <a href="/html/skeleton-code.html">skeleton code chapter</a>.</p>
+
+
+<h2 id="practice-exercise">Practice Exercise</h2>
+
+<div class="lesson-quiz-container">
+  <div class="quiz-link-wrapper">
+    <a class='quiz-link' href='/quizzes/html-intro' target='_blank'>
+      Open exercise in a new tab 
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0z" fill="none"></path><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"></path></svg>
+    </a>
+  </div>
+
+	<div class="lesson-quiz">
+		<iframe src="/quizzes/html-intro.html" title="Practice Exercise" name="lesson-quiz" loading="lazy" scrolling="no" allowfullscreen=""></iframe>
+	</div>
+
+</div>
+
+			<nav class="chapter-nav">
+
+				<ol>
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="prev-chapter">
+								<div>Previous Chapter:</div>
+								<a href="/introductions/what-is-a-website/">01: What is a website?</a>
+							</li>
+
+					
+
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="next-chapter">
+								<div>Next Chapter:</div>
+								<a href="/html/file-structure/">03: File Structure</a>
+							</li>
+
+					
+
+				</ol>
+
+			</nav>
+
+		</article>
+	</main>
+
+	
+
+	<!--Scripts-->
+	<script src="/dependencies/compressed.js"></script>
+	<script src="/dependencies/xml.js"></script>
+	<script src="/dependencies/css.js"></script>
+	<script src="/dependencies/htmlmixed.js"></script>
+	<script src="/js/scripts-dist.js"></script>
+
+
+</body></html>

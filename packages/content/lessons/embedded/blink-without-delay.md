@@ -1,10 +1,13 @@
 ```message
 Ines: Fifty-two lessons ago you made this light blink. Today you'll do it again, and it will look the same. But inside, everything is different.
+Omar: And today Dusty rolls up to a rock while it blinks. It must stop the moment its bumper touches.
 ```
 
 In the old program the chip turned on the light, slept for half a second, turned it off,
-slept again. It spent almost its whole life sleeping. Today it will blink in the same
-beat, and between two blinks it'll be free.
+slept again. It spent almost its whole life sleeping. And a sleeping chip doesn't feel its
+bumper. If the rock comes while it sleeps, Dusty pushes on against it, its wheels digging
+into the sand, until the chip wakes up. Today it will blink in the same beat, and between
+two blinks it'll be free.
 
 ### Look at the clock
 
@@ -46,6 +49,13 @@ For a message it's enough to do the same thing each time. A light has to change:
 on, now it must go off. So you need one more variable that remembers how the light is. And
 `!` turns it over: `!true` is `false`. You know this from the light switch.
 
+### The bumper, in every round
+
+Dusty's bumper is on pin 8, as in the second part of the course. It needs a pull-up, and
+`LOW` means "I'm touching a rock". Now that `loop()` never sleeps, you can look at it in
+every round: touching, stop the wheels. Not touching, roll on with `drive(70, 70)`, slow
+enough to touch a rock gently.
+
 ### How free is it?
 
 Let's measure it. Add one to a counter in every round. When the light goes on, look at the
@@ -56,14 +66,18 @@ round for each blink. What do you think, how many are there now?
 
 ## Mission: The Free Light
 
-Let the LED blink: half a second on, half a second off, without `delay`.
+Your program has the `drive()` function from Part 3 ready.
 
-And each time the LED **comes on**, send how many rounds `loop()` has made since the last
-time it came on. Only the number, on its own line. Use a type with a lot of room.
+- Let the LED blink: half a second on, half a second off, without `delay`.
+- Each time the LED **comes on**, send how many rounds `loop()` has made since the last
+  time it came on. Only the number, on its own line. Use a type with a lot of room.
+- Roll forward with `drive(70, 70)`, and stop the wheels as soon as the bumper touches a
+  rock.
 
 **Expected result**
 
-The light blinks as in the second lesson. And the numbers are huge.
+The light blinks as in the second lesson. Dusty rolls up to the rock and stops the moment
+it touches it, and the light goes on blinking. And the numbers are huge.
 
 ```found-in
 Between two beats, a chip can do a whole day's work.

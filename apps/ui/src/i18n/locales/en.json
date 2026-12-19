@@ -968,6 +968,7 @@
       "authors_other": "Authors",
       "illustrators_one": "Illustrator",
       "illustrators_other": "Illustrators",
+      "publisher": "Publisher",
       "licence": "Licence",
       "textLicence": "Licence of the text",
       "codeLicence": "Licence of the code",
@@ -982,6 +983,13 @@
       "IMPORTANT": "Important",
       "WARNING": "Warning",
       "CAUTION": "Caution"
+    },
+    "demo": {
+      "code": "Code",
+      "html": "HTML",
+      "css": "CSS",
+      "reset": "Reset code",
+      "page": "What users see"
     },
     "footnotes": "Footnotes",
     "footnoteBack": "Back to the text",

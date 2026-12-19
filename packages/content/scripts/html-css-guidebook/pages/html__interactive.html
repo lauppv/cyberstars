@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="en-us"><head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<meta name="Description" content="Some elements have built-in interactivity, meaning they do something when you interact with them. A common example of this is links, which respond when you hover or click, but there are some new elements that offer other kinds of interactivity.">
+	<title>Interactive Elements</title>
+
+	<!-- Favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/site.webmanifest">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ffa07a">
+	<meta name="msapplication-TileColor" content="#ffa07a">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/style.css">
+
+	
+
+  </head>
+
+<body>
+	<header class="site-header">
+		
+	<a class='logo' href='/'>
+
+		<svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 416.67">
+			<title>HTML and CSS Guidebook Icon</title>
+			<path class="cls-1" d="M58.68,41.67C26.27,41.67,0,63,0,89.29S26.27,136.9,58.68,136.9H427.25V41.67Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,148.81C26.27,148.81,0,170.13,0,196.43s26.27,47.62,58.68,47.62H357.14V148.81Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,256C26.27,256,0,277.27,0,303.57s26.27,47.62,58.68,47.62H428.57V256Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,363.1C26.27,363.1,0,384.42,0,410.71s26.27,47.62,58.68,47.62H500V363.1Z" transform="translate(0 -41.67)"></path>
+		</svg>
+
+		<span>HTML &amp; CSS Guidebook</span>
+	</a>
+		
+</header>
+
+	<main>
+		<article id="app">
+
+			<header>
+
+				<h1 id="interactive-elements">Interactive Elements</h1>
+
+				<p>Some elements have built-in interactivity, meaning they <strong>do something</strong> when you interact with them. A common example of this is links, which respond when you hover or click, but there are some new elements that offer other kinds of interactivity.</p>
+
+				
+
+					<nav class="page-nav">
+						<h2 id="on-this-page">On This Page</h2>
+							
+						
+							
+							<ul class="page-nav-listing ">
+							
+								<li><a href="/html/interactive/#details-and-summary">Details &amp; Summary</a></li>
+							
+						
+							
+								<li><a href="/html/interactive/#dialog">Dialog</a></li>
+							
+						
+							
+								<li><a href="/html/interactive/#video-lesson">Video Lesson</a></li>
+							
+						
+							
+								<li><a href="/html/interactive/#resource-links">Resource Links</a></li>
+							
+							</ul>
+							
+						
+					</nav>
+
+				
+
+			</header>
+
+			
+<h2 id="details-and-summary">Details &amp; Summary</h2>
+
+<p>Created for what is traditionally referred to as an "accordion" widget, the paired <code>details</code> and <code>summary</code> elements can be used to show a snippet introductory or "summary" content that can be expanded / toggled open to show further "detail" content. These elements are useful for scenarios like a FAQ where users need to be able to quickly scan and parse a large amount of information.</p>
+
+<pen-demo html-code="<details>
+	<summary>How much wood could a woodchuck chuck?</summary>
+
+	<p>A woodchuck would chuck as much wood as a woodchuck could chuck</p>
+
+</details>"></pen-demo>
+
+<p class="try-this">In the above example, try changing the text that shows when the element is collapsed. Try changing the text that shows when the element is opened. Try adding additional paragraph to show only when the element is opened. For a more ambitious experiment, try adding a second <code>details</code> element with its own content for closed and opened states.</p>
+
+<h2 id="dialog">Dialog</h2>
+
+<p>The new <code>dialog</code> element is for pop-up content in what would traditionally be referred to as a modal or lightbox. when open, it overlays the normal page content.</p>
+
+<p>The <code>dialog</code> element is hidden by default, but can be set to display using the <code>open</code> attribute like so: <code>&lt;dialog open&gt;</code>. The typical way to toggle a <code>dialog</code> open and closed is to use a little javascript, attaching the open event to a button or other element.</p>
+
+<pen-demo html-code="<button id=&quot;open-dialog&quot; type=&quot;button&quot;>Open Dialog</button>
+
+<dialog id=&quot;dialog-demo&quot;>
+	Dialog content!
+</dialog>
+
+<!-- This should come just before the closing body tag -->
+<script> 
+	const modal = document.getElementById(&quot;dialog-demo&quot;);
+	const open = document.getElementById(&quot;open-dialog&quot;);
+
+	open.addEventListener(&quot;click&quot;, () => {
+		modal.showModal();
+	});
+
+	modal.addEventListener(&quot;click&quot;, event => {
+		if (event.target === modal) {
+		modal.close(&quot;cancelled&quot;);
+		}
+	});
+</script>"></pen-demo>
+
+<h2 id="video-lesson">Video Lesson</h2>
+
+<p>The following video demo is fully interactive. You can pause at any time to directly edit the code, and resume playback to restore to where you left off.</p>
+
+<div class="video-demo">
+	<iframe src="https://scrimba.com/s0skf8" title="Video Lesson" style="border:0px #ffffff none;" loading="lazy" name="scrimba-demo" scrolling="no" allowfullscreen=""></iframe>
+</div>
+
+
+<h2 id="resource-links">Resource Links</h2>
+
+<ul>
+	<li><a href="https://css-tricks.com/some-hands-on-with-the-html-dialog-element/">Some Hands on with the Dialog Element</a></li>
+</ul>
+
+			<nav class="chapter-nav">
+
+				<ol>
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="prev-chapter">
+								<div>Previous Chapter:</div>
+								<a href="/html/forms/">11: Forms</a>
+							</li>
+
+					
+
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="next-chapter">
+								<div>Next Chapter:</div>
+								<a href="/css/css-intro/">13: Introduction to CSS</a>
+							</li>
+
+					
+
+				</ol>
+
+			</nav>
+
+		</article>
+	</main>
+
+	
+
+	<!--Scripts-->
+	<script src="/dependencies/compressed.js"></script>
+	<script src="/dependencies/xml.js"></script>
+	<script src="/dependencies/css.js"></script>
+	<script src="/dependencies/htmlmixed.js"></script>
+	<script src="/js/scripts-dist.js"></script>
+
+
+</body></html>

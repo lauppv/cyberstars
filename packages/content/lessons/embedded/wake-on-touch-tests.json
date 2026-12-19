@@ -5,18 +5,25 @@
       "visible": true,
       "scenario": {
         "seconds": 20,
-        "devices": ["button", "led"],
+        "devices": ["button", "led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.4,
+            "r": 0.3
+          }
+        ],
         "power": {
-          "capacity": 0.05
+          "capacity": 0.2083
         },
         "presses": [
           {
             "at": 4,
-            "for": 0.2
+            "for": 0.8
           },
           {
             "at": 12,
-            "for": 0.3
+            "for": 1.0
           }
         ]
       },
@@ -41,9 +48,20 @@
           "label": "Half a second later it is dark again"
         },
         {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 4.7,
+          "to": 11.9,
+          "label": "One press, one step"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty stays clear of the rock"
+        },
+        {
           "kind": "battery",
-          "min": 0.7,
-          "label": "At least 70 percent of the battery is left"
+          "min": 0.3,
+          "label": "At least 30 percent of the battery is left"
         }
       ]
     },
@@ -51,7 +69,14 @@
       "name": "Nobody comes",
       "scenario": {
         "seconds": 10,
-        "devices": ["button", "led"],
+        "devices": ["button", "led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.4,
+            "r": 0.3
+          }
+        ],
         "power": {
           "capacity": 0.005
         }
@@ -61,6 +86,11 @@
           "kind": "serial",
           "output": "",
           "label": "Dusty says nothing when nobody presses"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "label": "Dusty doesn't move"
         },
         {
           "kind": "battery",

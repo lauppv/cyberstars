@@ -6,91 +6,137 @@
       "scenario": {
         "seconds": 4,
         "seed": 2,
-        "devices": ["button"],
+        "devices": ["button", "motors"],
+        "rocks": [{ "x": 0, "z": 2, "r": 0.4 }],
         "presses": [
-          {
-            "at": 0.5,
-            "for": 0.15
-          },
-          {
-            "at": 1.5,
-            "for": 1.5
-          }
+          { "at": 0.5, "for": 0.15 },
+          { "at": 1.5, "for": 1.5 }
         ]
       },
       "checks": [
         {
-          "kind": "serial",
-          "output": "Photo\nSend all",
-          "label": "A short press takes a photo, a long one sends everything"
-        }
+          "kind": "level",
+          "pin": 5,
+          "at": 0.9,
+          "level": 1,
+          "label": "A short press moves Dusty when the button is let go"
+        },
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 0.9,
+          "level": 1,
+          "label": "A short press is a step forward"
+        },
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 3.25,
+          "level": 1,
+          "label": "A long press moves Dusty when the button is let go"
+        },
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 3.25,
+          "level": 0,
+          "label": "A long press is a step back"
+        },
+        {
+          "kind": "distance",
+          "min": 0.6,
+          "max": 1.1,
+          "label": "Dusty takes one step, then the other"
+        },
+        { "kind": "noCrash", "label": "Dusty doesn't run into the rock" }
       ]
     },
     {
-      "name": "The answer comes when you let go",
+      "name": "The step comes when you let go",
       "visible": true,
       "scenario": {
         "seconds": 3,
         "seed": 2,
-        "devices": ["button"],
-        "presses": [
-          {
-            "at": 0.5,
-            "for": 2.5
-          }
-        ]
+        "devices": ["button", "motors"],
+        "rocks": [{ "x": 0, "z": 2, "r": 0.4 }],
+        "presses": [{ "at": 0.5, "for": 2.5 }]
       },
       "checks": [
         {
-          "kind": "serial",
-          "output": "",
-          "label": "Nothing is sent while the button is still held"
+          "kind": "neverHigh",
+          "pin": 5,
+          "label": "Dusty doesn't move while the button is still held"
         }
       ]
     },
     {
       "name": "Many presses",
       "scenario": {
-        "seconds": 8,
+        "seconds": 8.5,
         "seed": 9,
-        "devices": ["button"],
+        "devices": ["button", "motors"],
+        "rocks": [{ "x": 0, "z": 2.3, "r": 0.4 }],
         "presses": [
-          {
-            "at": 0.3,
-            "for": 0.1
-          },
-          {
-            "at": 0.8,
-            "for": 0.35
-          },
-          {
-            "at": 1.6,
-            "for": 0.7
-          },
-          {
-            "at": 2.8,
-            "for": 0.12
-          },
-          {
-            "at": 3.4,
-            "for": 2
-          },
-          {
-            "at": 6,
-            "for": 0.2
-          },
-          {
-            "at": 6.6,
-            "for": 0.8
-          }
+          { "at": 0.3, "for": 0.1 },
+          { "at": 1.2, "for": 0.35 },
+          { "at": 2.4, "for": 0.7 },
+          { "at": 4, "for": 0.12 },
+          { "at": 5, "for": 1.5 },
+          { "at": 7.4, "for": 0.2 }
         ]
       },
       "checks": [
         {
-          "kind": "serial",
-          "output": "Photo\nPhoto\nSend all\nPhoto\nSend all\nPhoto\nSend all",
-          "label": "Every press gets its own meaning"
-        }
+          "kind": "level",
+          "pin": 4,
+          "at": 0.65,
+          "level": 1,
+          "label": "The first press is a step forward"
+        },
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 1.8,
+          "level": 1,
+          "label": "The second press is a step forward"
+        },
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 3.35,
+          "level": 0,
+          "label": "The third press is a step back"
+        },
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 4.37,
+          "level": 1,
+          "label": "The fourth press is a step forward"
+        },
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 6.75,
+          "level": 0,
+          "label": "The fifth press is a step back"
+        },
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 7.85,
+          "level": 1,
+          "label": "The last press is a step forward"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 5.05,
+          "to": 6.45,
+          "label": "Nothing moves while the button is held"
+        },
+        { "kind": "distance", "min": 2.2, "max": 3, "label": "Every press is one step" },
+        { "kind": "noCrash", "label": "Dusty doesn't run into the rock" }
       ]
     }
   ]

@@ -1,11 +1,47 @@
 {
   "cases": [
     {
+      "name": "A long drive",
+      "visible": true,
+      "scenario": {
+        "seconds": 14,
+        "devices": ["battery", "motors"],
+        "power": {
+          "capacity": 8.9,
+          "charge": 0.36
+        }
+      },
+      "checks": [
+        {
+          "kind": "battery",
+          "min": 0.12,
+          "label": "The battery never runs empty"
+        },
+        {
+          "kind": "distance",
+          "min": 4,
+          "label": "Dusty drives until the battery is low"
+        },
+        {
+          "kind": "number",
+          "value": 19,
+          "within": 2,
+          "label": "Dusty parks at 20%"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 10,
+          "label": "Dusty stays parked"
+        }
+      ]
+    },
+    {
       "name": "Half full",
       "visible": true,
       "scenario": {
         "seconds": 3,
-        "devices": ["battery"],
+        "devices": ["battery", "motors"],
         "battery": 7.5
       },
       "checks": [
@@ -22,7 +58,7 @@
       "visible": true,
       "scenario": {
         "seconds": 3,
-        "devices": ["battery"],
+        "devices": ["battery", "motors"],
         "battery": 6.8
       },
       "checks": [
@@ -38,7 +74,7 @@
       "name": "Just charged",
       "scenario": {
         "seconds": 1.5,
-        "devices": ["battery"],
+        "devices": ["battery", "motors"],
         "battery": 8.7
       },
       "checks": [
@@ -53,7 +89,7 @@
       "name": "Completely empty",
       "scenario": {
         "seconds": 1.5,
-        "devices": ["battery"],
+        "devices": ["battery", "motors"],
         "battery": 6.2
       },
       "checks": [

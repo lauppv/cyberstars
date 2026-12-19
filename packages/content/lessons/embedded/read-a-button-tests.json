@@ -4,13 +4,20 @@
       "name": "One long press",
       "visible": true,
       "scenario": {
-        "seconds": 3,
-        "devices": ["button", "led"],
+        "seconds": 4,
+        "devices": ["button", "led", "motors"],
         "bounce": false,
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.45,
+            "r": 0.4
+          }
+        ],
         "presses": [
           {
-            "at": 1,
-            "for": 1
+            "at": 0.95,
+            "for": 1.6
           }
         ]
       },
@@ -19,7 +26,7 @@
           "kind": "duty",
           "pin": 13,
           "duty": 0,
-          "to": 0.99,
+          "to": 0.94,
           "within": 0.001,
           "label": "The LED is off before the press"
         },
@@ -27,8 +34,8 @@
           "kind": "duty",
           "pin": 13,
           "duty": 1,
-          "from": 1.05,
-          "to": 1.99,
+          "from": 1.0,
+          "to": 2.54,
           "within": 0.001,
           "label": "The LED is on while the button is held"
         },
@@ -36,9 +43,62 @@
           "kind": "duty",
           "pin": 13,
           "duty": 0,
-          "from": 2.05,
+          "from": 2.6,
           "within": 0.001,
           "label": "The LED is off after the button is let go"
+        },
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 1.5,
+          "level": 1,
+          "label": "Dusty drives while the button is held"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "while": {
+            "pin": 12,
+            "level": 1
+          },
+          "reaction": 0.03,
+          "label": "Dusty stops as soon as the button is let go"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty stops in front of the rock"
+        }
+      ]
+    },
+    {
+      "name": "Nobody presses",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["button", "led", "motors"],
+        "bounce": false,
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.6,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "label": "Dusty stands still when nobody presses"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "label": "The LED stays off when nobody presses"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty doesn't run into the rock"
         }
       ]
     },
@@ -46,8 +106,15 @@
       "name": "Short presses",
       "scenario": {
         "seconds": 4,
-        "devices": ["button", "led"],
+        "devices": ["button", "led", "motors"],
         "bounce": false,
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.4,
+            "r": 0.4
+          }
+        ],
         "presses": [
           {
             "at": 0.5,
@@ -84,17 +151,17 @@
         },
         {
           "kind": "level",
-          "pin": 13,
+          "pin": 5,
           "at": 1,
           "level": 1,
-          "label": "The LED answers the second press"
+          "label": "Dusty answers the second press"
         },
         {
           "kind": "level",
-          "pin": 13,
+          "pin": 5,
           "at": 2.05,
           "level": 1,
-          "label": "The LED answers a very short press"
+          "label": "Dusty answers a very short press"
         },
         {
           "kind": "level",
@@ -112,6 +179,20 @@
           },
           "reaction": 0.03,
           "label": "The LED is never on without a press"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "while": {
+            "pin": 12,
+            "level": 1
+          },
+          "reaction": 0.03,
+          "label": "Dusty never drives without a press"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty doesn't run into the rock"
         }
       ]
     }
