@@ -280,7 +280,6 @@
     "lastMonths_other": "the last {{count}} months",
     "split": {
       "position": "{{course}} · Lesson {{at}} of {{total}}",
-      "xp": "{{xp}} / {{needed}} XP",
       "streak_one": "{{count}} day in a row",
       "streak_other": "{{count}} days in a row"
     },

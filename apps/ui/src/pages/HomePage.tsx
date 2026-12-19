@@ -10,8 +10,7 @@ import * as profileService from '../services/profileService';
 import { useCurriculum } from '../context/CurriculumContext';
 import { useAllProgress } from '../context/ProgressContext';
 import type { Course } from '@cyberstars/shared/lesson';
-import { useGamification } from '../hooks/useGamification';
-import { ArrowRight, Check, Flame } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { CourseMark } from '../components/ui/CourseMark';
 import {
   LISTED_COURSE_KEYS,
@@ -175,8 +174,8 @@ export function HomePage() {
   if (isLoading && !wasSignedIn()) return <LandingPage />;
 
   // A student's dashboard waits for their progress, so it shows up whole: no
-  // first lesson standing in for the one they left off at, no level 1 and
-  // zeros counted from nothing
+  // first lesson standing in for the one they left off at, no ring at 0%
+  // counted from nothing
   if (isLoading || (isLoggedIn && progressLoading)) {
     return <PageLoading />;
   }
@@ -188,8 +187,8 @@ export function HomePage() {
 
         {/* Two halves, each as tall as the screen under the topbar: the
           lesson to continue on a tinted side, in its middle, over the year's
-          activity; the level, the lesson and the algorithm of the day as cards
-          and the updates as on prod,
+          activity with the days in a row; the lesson and the algorithm of the day as cards
+          and the updates, each its title,
           what today holds and the newest update on the other. One under the
           other where the page is narrow */}
         <div className="flex-1 flex flex-col @4xl:flex-none @4xl:flex-row @4xl:h-[calc(100dvh-3rem)]">
@@ -210,14 +209,13 @@ export function HomePage() {
               activityCounts={activityCounts}
               months={HEATMAP_MONTHS}
               framed={false}
+              streak={streak}
             />
           </div>
 
           <div
-            className={`${HALF} @4xl:flex-[44_1_0%] justify-between @4xl:border-l border-[var(--border)]`}
+            className={`${HALF} @4xl:flex-[44_1_0%] justify-center @4xl:gap-[clamp(32px,7vh,72px)] @4xl:border-l border-[var(--border)]`}
           >
-            <LevelBlock streak={streak} />
-
             {(lessonOfTheDay || algoOfTheDay) && (
               <div className="grid grid-cols-1 @xl:grid-cols-2 gap-4">
                 {lessonOfTheDay && (
@@ -227,7 +225,7 @@ export function HomePage() {
               </div>
             )}
 
-            <UpdatesCard framed={false} />
+            <UpdatesCard brief />
           </div>
         </div>
 
@@ -340,39 +338,6 @@ function ProgressRing({ pct, label }: { pct: number; label: string }) {
         {pct}%
       </span>
     </span>
-  );
-}
-
-/* ── Where the student stands ── */
-
-// The level as a big number beside a bar of the XP toward the next one (the
-// XP in its tooltip, the sidebar shows it already) and the days in a row
-function LevelBlock({ streak }: { streak: number | null }) {
-  const { t } = useTranslation();
-  const g = useGamification();
-  return (
-    <div className="flex items-center gap-6">
-      <span
-        className="text-[clamp(48px,8vh,72px)] font-extrabold leading-[0.9] tracking-[-0.05em]"
-        aria-label={t('level.label', { n: g.xp.level })}
-      >
-        {g.xp.level}
-      </span>
-      <span className="flex-1 min-w-0 flex flex-col gap-2.5">
-        <span
-          className="h-1.5 rounded-full bg-[var(--surface2)] overflow-hidden"
-          title={t('home.split.xp', { xp: g.xp.xpIntoLevel, needed: g.xp.xpForLevelSpan })}
-        >
-          <span className="block h-full bg-[var(--accent)]" style={{ width: `${g.xp.xpPct}%` }} />
-        </span>
-        {streak !== null && (
-          <span className="flex items-center gap-1.5 text-[13px] text-[var(--text2)]">
-            <Flame size={14} className="text-[var(--accent)]" aria-hidden="true" />
-            {t('home.split.streak', { count: streak })}
-          </span>
-        )}
-      </span>
-    </div>
   );
 }
 

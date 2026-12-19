@@ -251,7 +251,7 @@ describe('HomePage', () => {
     const card = screen.getByRole('region', { name: 'Continue where you left off' });
     expect(within(card).getByRole('heading', { name: 'Booleans' })).toBeInTheDocument();
     expect(within(card).queryByText('Intro')).toBeNull();
-    expect(screen.getByLabelText('Level 1')).toBeInTheDocument();
+    expect(within(card).getByRole('img', { name: /complete$/ })).toBeInTheDocument();
   });
 
   it('shows continue where you left off section', () => {

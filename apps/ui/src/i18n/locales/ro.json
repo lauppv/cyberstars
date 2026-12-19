@@ -305,7 +305,6 @@
     "dayAgo_other": "acum {{count}} de zile",
     "split": {
       "position": "{{course}} · Lecția {{at}} din {{total}}",
-      "xp": "{{xp}} / {{needed}} XP",
       "streak_one": "{{count}} zi la rând",
       "streak_few": "{{count}} zile la rând",
       "streak_other": "{{count}} de zile la rând"
