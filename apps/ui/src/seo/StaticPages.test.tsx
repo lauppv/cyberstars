@@ -282,6 +282,13 @@ describe("the static pages of the Embedded course's fences (#756)", () => {
     );
   });
 
+  it('draws the chip as what it shows, in the page language', () => {
+    expect(gitLesson('```chip\n```')).toContain(
+      '<p>A small black chip with 14 metal legs along each long side.',
+    );
+    expect(gitLesson('```chip\n```', 'ro')).toContain('<p>Un cip mic și negru');
+  });
+
   it('draws the card that ends the lesson as its title, words and uses, in the page language', () => {
     const fence =
       '```found-in\nIn machines.\n- car: Parking sensors.\n- drone: Keeps its height.\n```';

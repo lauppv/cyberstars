@@ -123,6 +123,11 @@ describe('MarkdownRenderer', () => {
     expect(screen.getByText('Distance sensor')).toBeInTheDocument();
   });
 
+  it('renders an embedded lesson’s chip, loaded on demand', async () => {
+    render(<MarkdownRenderer content={'```chip\n```'} />);
+    expect(await screen.findByText('The chip, seen from above')).toBeInTheDocument();
+  });
+
   it('leaves wiring it cannot read as a plain block', () => {
     const { container } = render(<MarkdownRenderer content={'```wiring\n11 -> OUT\n```'} />);
     expect(container.querySelector('code.language-wiring')).toHaveTextContent('11 -> OUT');

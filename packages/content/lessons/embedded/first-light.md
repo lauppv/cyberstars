@@ -44,6 +44,10 @@ has metal legs, called **pins**, and a wire can go from each pin to something el
 light, a motor, a sensor. Your program can put electricity on a pin or take it away.
 That is how code moves things in the real world.
 
+```chip
+
+```
+
 Dusty's chip sits on a board called Arduino Uno, which you can buy in a shop. The same
 code would run on it. On top of Dusty's antenna there is a small lamp, wired to pin 13:
 
