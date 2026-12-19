@@ -12,14 +12,17 @@ import remarkParse from 'remark-parse';
 import { unified } from 'unified';
 import { visit } from 'unist-util-visit';
 import { ALGO_COURSE_KEYS } from '@cyberstars/shared/constants';
+import { assetPaths } from '@cyberstars/shared/webFiles';
 import {
   BOOK_CODE_META,
+  BOOK_DEMO_LANG,
   BOOK_NAME,
   BOOK_NOTE_KINDS,
   BOOK_PICTURE_EXTENSIONS,
   type Book,
   type BookChapter,
   type BookLessonLink,
+  parseBookDemo,
 } from '@cyberstars/shared/books';
 
 export const LICENCE_FILE = 'LICENSE.md';
@@ -255,6 +258,23 @@ function collectPictures(
     parsed.ids.add(id);
     pictures.push(path.normalize(file));
   });
+  // A live example's pictures, at the paths its page names them by
+  visit(parsed.tree, 'code', (node) => {
+    if (node.lang !== BOOK_DEMO_LANG) return;
+    const read = parseBookDemo(node.value);
+    if ('error' in read) return;
+    for (const file of assetPaths(`${read.demo.html}<style>${read.demo.css}</style>`)) {
+      const fail = (message: string) =>
+        errors.push(`${chapter.name}.md:${node.position?.start.line ?? '?'}: ${message}`);
+      if (!BOOK_PICTURE_EXTENSIONS.some((ext) => file.toLowerCase().endsWith(ext))) {
+        fail(`the demo names "${file}", not a picture the reader shows`);
+      } else if (!fs.existsSync(path.join(dir, file))) {
+        fail(`the demo's picture "${file}" is missing`);
+      } else {
+        pictures.push(path.normalize(file));
+      }
+    }
+  });
   return { errors, pictures };
 }
 
@@ -286,7 +306,11 @@ function checkChapter(
         }
         break;
       case 'code':
-        if (node.lang && /^(numbers|title=)/.test(node.lang)) {
+        if (node.lang === BOOK_DEMO_LANG) {
+          const read = parseBookDemo(node.value);
+          if ('error' in read) fail(node, read.error);
+          else if (node.meta) fail(node, 'a demo says nothing after its fence');
+        } else if (node.lang && /^(numbers|title=)/.test(node.lang)) {
           fail(node, 'a code block with line numbers or a title but no language: write `text`');
         } else if (node.meta && !BOOK_CODE_META.test(node.meta)) {
           fail(node, `a code block says "${node.meta}": only numbers, numbers=<n> and title="..."`);

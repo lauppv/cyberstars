@@ -276,6 +276,45 @@ describe('checkBook', () => {
     ]);
   });
 
+  it('reads a live example and publishes the pictures its page names', () => {
+    const demo = (json: unknown, after = '') => ({
+      'two.md': `# Two\n\n## Loops\n\n\`\`\`demo${after}\n${JSON.stringify(json)}\n\`\`\`\n`,
+    });
+    const page = {
+      html: '<img src="/images/dog.jpg" alt="A dog">',
+      css: '.box { background: url("images/tulip.gif"); }',
+      tab: 'css',
+    };
+    const dir = makeBook({
+      files: { ...demo(page), 'images/dog.jpg': 'x', 'images/tulip.gif': 'x' },
+    });
+    const { checked, errors } = checkBook(dir, COURSES);
+    expect(errors).toEqual([]);
+    expect(checked?.files).toEqual(expect.arrayContaining(['images/dog.jpg', 'images/tulip.gif']));
+    expect(errorsOf({ files: demo(page) })).toEqual([
+      'two.md:5: the demo\'s picture "images/dog.jpg" is missing',
+      'two.md:5: the demo\'s picture "images/tulip.gif" is missing',
+    ]);
+    expect(errorsOf({ files: demo({ html: '<video src="v.webm"></video>', css: '' }) })).toEqual([
+      'two.md:5: the demo names "v.webm", not a picture the reader shows',
+    ]);
+    expect(errorsOf({ files: demo({ html: '<p>x</p>' }) })).toEqual([
+      'two.md:5: a demo needs its html and its css, each a text (empty when it has none)',
+    ]);
+    expect(errorsOf({ files: demo({ html: '', css: '', js: 'x' }) })).toEqual([
+      'two.md:5: a demo has no "js": only html, css and tab',
+    ]);
+    expect(errorsOf({ files: demo({ html: '', css: '', tab: 'js' }) })).toEqual([
+      'two.md:5: a demo opens on its html or its css tab',
+    ]);
+    expect(errorsOf({ files: demo({ html: '', css: '' }, ' numbers') })).toEqual([
+      'two.md:5: a demo says nothing after its fence',
+    ]);
+    expect(
+      errorsOf({ files: { 'two.md': '# Two\n\n## Loops\n\n```demo\n<p>x</p>\n```\n' } }),
+    ).toEqual(['two.md:5: a demo holds JSON: {"html": "...", "css": "...", "tab": "css"}']);
+  });
+
   it("takes a chapter's number as the book writes it, once", () => {
     const numbered = (one: unknown, two: unknown) => ({
       chapters: [
