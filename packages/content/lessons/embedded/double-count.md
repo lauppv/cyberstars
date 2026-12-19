@@ -1,9 +1,10 @@
 ```message
-Ines: I used the waiting you told me about in a program that counts the presses, and the count is still too high! When I press the button it is right. Then I let go, and suddenly there is one press more.
+Ines: I wrote my own switch for the twin's wheels, with the waiting you told me about, and it still goes wrong! When I press the button, Dusty starts, as it should. Then I let go, and it stops by itself. It is as if it counted one press more.
 ```
 
 Read that message again, slowly. Ines tells you **when** it goes wrong, and that is half
-of the answer. The number is right when she presses. It grows when she lets go.
+of the answer. Dusty does the right thing when she presses. It changes its mind when she
+lets go.
 
 A good description of a bug is worth a lot. "It doesn't work" helps nobody. "It is right
 until I let go of the button" points at one place in the program.
@@ -43,8 +44,8 @@ You can do it by adding one line or by moving one.
 
 **Expected result**
 
-The number goes up by one when the button is pressed, and it doesn't change when the
-button is let go.
+The first press starts Dusty, and it keeps driving when the button is let go. The next
+press stops it in front of the rock, and letting go changes nothing.
 
 ```found-in
 Counting the same thing twice is an old problem, with or without buttons.
