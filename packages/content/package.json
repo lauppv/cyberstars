@@ -7,7 +7,8 @@
     "./*": "./*.ts"
   },
   "scripts": {
-    "books:think-python": "tsx scripts/convert-think-python.ts"
+    "books:think-python": "tsx scripts/convert-think-python.ts",
+    "books:think-java": "tsx scripts/convert-think-java.ts"
   },
   "dependencies": {
     "github-slugger": "^2.0.0",
