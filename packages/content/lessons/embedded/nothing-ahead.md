@@ -1,5 +1,5 @@
 ```message
-Omar: Dusty wrote that there is a rock at 651 centimetres. I looked at the photos for an hour. There is nothing there, only sand up to the sky!
+Omar: I asked Dusty to turn until it hears a rock, so I can study the rock. It didn't turn at all! It wrote that there is a rock at 651 centimetres. I looked at the photos for an hour. There is nothing there, only sand up to the sky!
 ```
 
 What does the sensor say when there is nothing to hear? You shout over an empty field,
@@ -49,16 +49,20 @@ then the sensor hears nothing, and the rock is still there.
 
 ## Mission: Rock or Nothing
 
-Twice a second, send one line:
+Omar wants a rock to study. Dusty turns on the spot until it hears one. Twice a second,
+look ahead and:
 
-- `Clear` when there is nothing within 4 metres
-- `Rock: 120 cm` when there is something, with the measured distance
+- when there is nothing within 4 metres, send `Clear` and turn with `drive(60, -60)`
+- when there is something, stop with `drive(0, 0)` and send `Rock: 120 cm`, with the
+  measured distance
 
-Send the first line right at the start. `distance()` is in your program already.
+Send the first line right at the start. `distance()` and `drive()` are in your program
+already.
 
 **Expected result**
 
-Over the empty sand Dusty writes `Clear`. In front of a rock it writes how far it is.
+Over the empty sand Dusty writes `Clear` and keeps turning. As soon as a rock is in front
+of it, it stops and writes how far the rock is.
 
 ```found-in
 A special value that means "no value" is common, and easy to forget.
