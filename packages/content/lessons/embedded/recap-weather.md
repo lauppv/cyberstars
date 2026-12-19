@@ -23,8 +23,9 @@ list of what Dusty does.
 ### The important question first
 
 In what order should the program ask? Ines said it: if the battery is low, nothing else
-matters, not even the dark. So ask that first, and do the rest only if the answer is no. Programs that save
-power, or save lives, look like this: first the question that can stop everything.
+matters, not even the dark. So ask that first, and do the rest only if the answer is no.
+Programs that save power, or save lives, look like this: first the question that can stop
+everything.
 
 ### Numbers for the battery and the light
 
