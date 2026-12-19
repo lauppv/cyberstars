@@ -525,6 +525,30 @@ describe('a chapter in pages', () => {
     expect(await screen.findByText('Page 2 of 3')).toBeInTheDocument();
   });
 
+  it('scrolls a page taller than the screen with PageDown and PageUp before turning', async () => {
+    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      return this.tagName === 'ARTICLE' ? 250 : 0;
+    });
+    open('/books/py-book/two');
+    await screen.findByText('Page 1 of 3');
+    const article = screen.getByRole('article');
+    fireEvent.keyDown(window, { key: 'PageDown' });
+    expect(article.scrollTop).toBe(90);
+    fireEvent.keyDown(window, { key: 'PageDown' });
+    expect(article.scrollTop).toBe(150);
+    expect(screen.getByText('Page 1 of 3')).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: 'PageUp' });
+    expect(article.scrollTop).toBe(60);
+    fireEvent.keyDown(window, { key: 'PageDown' });
+    fireEvent.keyDown(window, { key: 'PageDown' });
+    expect(screen.getByText('Page 2 of 3')).toBeInTheDocument();
+    expect(article.scrollTop).toBe(0);
+    fireEvent.keyDown(window, { key: 'PageUp' });
+    expect(screen.getByText('Page 1 of 3')).toBeInTheDocument();
+  });
+
   it('keeps a linked section in view when a picture above it arrives', async () => {
     // Four blocks to a page: the section starts in the middle of page 2
     block = 20;

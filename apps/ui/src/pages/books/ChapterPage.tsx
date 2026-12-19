@@ -45,6 +45,16 @@ function isTyping(target: EventTarget | null): boolean {
   );
 }
 
+// A page taller than the screen (one long block) scrolls with PageDown and
+// PageUp first, and turns only at its end; true when it scrolled
+function scrollPage(text: HTMLElement, by: 1 | -1): boolean {
+  const room = text.scrollHeight - text.clientHeight;
+  const to = Math.min(room, Math.max(0, text.scrollTop + by * text.clientHeight * 0.9));
+  if (Math.abs(to - text.scrollTop) < 1) return false;
+  text.scrollTop = to;
+  return true;
+}
+
 // A swipe over a listing or a table that scrolls sideways scrolls it instead
 function scrollsSideways(target: EventTarget | null, stop: HTMLElement): boolean {
   for (let el = target instanceof HTMLElement ? target : null; el && el !== stop; ) {
@@ -250,11 +260,14 @@ function ChapterReader({ book, index }: { book: Book; index: number }) {
       if (isTyping(e.target)) return;
       if (e.target instanceof Element && e.target.closest('.chapter-aside')) return;
       if (document.querySelector('[role="dialog"]')) return;
+      const text = textRef.current;
       if (e.key === 'ArrowRight' || e.key === 'PageDown') {
         e.preventDefault();
+        if (e.key === 'PageDown' && text && scrollPage(text, 1)) return;
         goNext();
       } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
         e.preventDefault();
+        if (e.key === 'PageUp' && text && scrollPage(text, -1)) return;
         goPrevious();
       }
     };
