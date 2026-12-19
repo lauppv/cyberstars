@@ -142,6 +142,7 @@ Tasks: 109 total,   1 running, 106 sleeping,   0 stopped,   2 zombie
 Cpu(s):  0.7%us,  1.0%sy,  0.0%ni, 98.3%id,  0.0%wa,  0.0%hi,  0.0%si
 Mem:    319496k total,   314860k used,     4636k free,    19392k buff
 Swap:   875500k total,   149128k used,   726372k free,   114676k cach
+
   PID USER      PR  NI  VIRT  RES  SHR S %CPU %MEM    TIME+  COMMAND
  6244 me        39  19 31752 3124 2188 S  6.3  1.0  16:24.42 trackerd
 11071 me        20   0  2304 1092  840 R  1.3  0.3   0:00.14 top

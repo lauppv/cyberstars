@@ -42,6 +42,7 @@ describe('markdownWords', () => {
 
   it('joins a listing line the page cut after a hyphen', () => {
     expect(markdownWords('```text\ntar --files-\n   from=-\n```')).toEqual(['tar', 'filesfrom=']);
+    expect(markdownWords('```text\nmode -rw-\n\nName: a\n```')).toEqual(['mode', 'rwName:', 'a']);
   });
 
   it('reads a numbered list with its numbers, and a bulleted one without its marks', () => {

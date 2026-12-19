@@ -428,6 +428,7 @@ If we run the command again, we will see a different result.
 ```text
 [me@linuxbox ~]$ rsync -av playground foo
 building file list ... done
+
 sent 22635 bytes  received 20 bytes  45310.00 bytes/sec
 total size is 3230  speedup is 0.14
 ```

@@ -65,6 +65,7 @@ Admittedly, we probably won’t be numbering lines that often, but we can use `n
 
 ```text
 # sed script to produce Linux distributions report
+
 1 i\
 \\:\\:\\:\
 \
@@ -87,9 +88,13 @@ Next, we’ll produce our enhanced report by combining `sort`, `sed`, and `nl`.
 ```text
 [me@linuxbox ~]$ sort -k 1,1 -k 2n distros.txt | sed -f distros-nl.s
 ed | nl
+
+
        Linux Distributions Report
+
        Name     Ver.    Released
        ----     ----    --------
+
      1  Fedora  5       2006-03-20
      2  Fedora  6       2006-10-24
      3  Fedora  7       2007-05-31
@@ -106,6 +111,9 @@ ed | nl
     14  Ubuntu  7.10    2007-10-18
     15  Ubuntu  8.04    2008-04-24
     16  Ubuntu  8.10    2008-10-30
+
+
+
        End Of Report
 ```
 
@@ -157,10 +165,12 @@ To demonstrate, we’ll need some text. Let’s lift some from the `fmt` info pa
 ```text
    `fmt' reads from the specified FILE arguments (or standard input
 if none are given), and writes to standard output.
+
    By default, blank lines, spaces between words, and indentation are
 preserved in the output; successive input lines with different
 indentation are not joined; tabs are expanded on input and introduced
 on output.
+
    `fmt' prefers breaking lines at the end of a sentence, and tries
 to avoid line breaks after the first word of a sentence or before the
 last word of a sentence.  A "sentence break" is defined as either the
@@ -179,6 +189,7 @@ We’ll copy this text into our text editor and save the file as `fmt-info.txt`.
    `fmt' reads from the specified FILE arguments
    (or standard input if
 none are given), and writes to standard output.
+
    By default, blank lines, spaces between words,
    and indentation are
 preserved in the output; successive input lines
@@ -197,11 +208,13 @@ So, `fmt` is preserving the indentation of the first line. Fortunately, `fmt` pr
    `fmt' reads from the specified FILE arguments
 (or standard input if none are given), and writes
 to standard output.
+
    By default, blank lines, spaces between words,
 and indentation are preserved in the output;
 successive input lines with different indentation
 are not joined; tabs are expanded on input and
 introduced on output.
+
    `fmt' prefers breaking lines at the end of a
 sentence, and tries to avoid line breaks after
 the first word of a sentence or before the
@@ -237,9 +250,11 @@ The `-p` option is particularly interesting. With it, we can format selected por
 ```text
 [me@linuxbox ~]$ cat > fmt-code.txt
 # This file contains code with comments.
+
 # This line is a comment.
 # Followed by another comment line.
 # And another.
+
 This, on the other hand, is a line of code.
 And another line of code.
 And another.
@@ -250,8 +265,10 @@ Our sample file contains comments that begin with the string “# ” (a # follo
 ```text
 [me@linuxbox ~]$ fmt -w 50 -p '# ' fmt-code.txt
 # This file contains code with comments.
+
 # This line is a comment. Followed by another
 # comment line. And another.
+
 This, on the other hand, is a line of code.
 And another line of code.
 And another.
@@ -267,13 +284,23 @@ We’ll demonstrate `pr` by formatting our `distros.txt` file into a series of s
 
 ```text
 [me@linuxbox ~]$ pr -l 15 -w 65 distros.txt
+
+
+
 2025-12-11 18:27                distros.txt                Page 1
+
+
+
 SUSE    10.2      12/07/2006
 Fedora  10        11/25/2008
 SUSE    11.0      06/19/2008
 Ubuntu  8.04      04/24/2008
 Fedora  8         11/08/2007
 2025-12-11 18:27                distros.txt                Page 2
+
+
+
+
 SUSE    10.3      10/04/2007
 Ubuntu  6.10      10/26/2006
 Fedora  7         05/31/2007
@@ -449,8 +476,11 @@ Compared to the man page in its normal presentation, we can begin to see a corre
 ```text
 [me@linuxbox ~]$ man ls | head
 LS(1)                     User Commands                      LS(1)
+
+
 NAME
        ls - list directory contents
+
 SYNOPSIS
        ls [OPTION]... [FILE]...
 ```
@@ -461,8 +491,12 @@ The reason this is of interest is that man pages are rendered by `groff`, using 
 [me@linuxbox ~]$ zcat /usr/share/man/man1/ls.1.gz | groff -mandoc -T
 ascii | head
 LS(1)                     User Commands                      LS(1)
+
+
+
 NAME
        ls - list directory contents
+
 SYNOPSIS
        ls [OPTION]... [FILE]...
 ```
@@ -512,6 +546,7 @@ First, we need to modify our `sed` script to add the necessary markup elements (
 
 ```text
 # sed script to produce Linux distributions report
+
 1 i\
 .TS\
 center box;\

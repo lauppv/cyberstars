@@ -226,6 +226,7 @@ You may have noticed that with other types of expansion, if we mistype a pattern
 
 ```text
 [me@linuxbox ~]$ echo $SUER
+
 [me@linuxbox ~]$
 ```
 

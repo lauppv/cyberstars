@@ -24,7 +24,9 @@ In keeping with programming tradition, we’ll create a “Hello World” progra
 
 ```text
 #!/bin/bash
+
 # This is our first script.
+
 echo 'Hello World!'
 ```
 

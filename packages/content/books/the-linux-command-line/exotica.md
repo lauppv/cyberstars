@@ -99,9 +99,11 @@ In the script that follows, we will use group commands and look at several progr
 /usr/bin/zipsplit                        root       root
 /usr/bin/zjsdecode                       root       root
 /usr/bin/zsoelim                         root       root
+
 File owners:
 daemon    :     1 file(s)
 root      :  1394 file(s)
+
 File group owners:
 crontab   :     1 file(s)
 daemon    :     1 file(s)
@@ -223,7 +225,9 @@ Process substitution is often used with loops containing `read`. Here is an exam
 
 ```text
 #!/bin/bash
+
 # pro-sub: demo of process substitution
+
 while read -r attr links owner group size date time filename; do
     cat << _EOF_
 Filename:   $filename
@@ -233,6 +237,7 @@ Group:      $group
 Modified:   $date $time
 Links:      $links
 Attributes: $attr
+
 _EOF_
 done < <(ls -l --time-style="+%F %H:%M"| tail -n +2)
 ```
@@ -250,6 +255,7 @@ Group:      me
 Modified:   2009-04-02 11:12
 Links:      1
 Attributes: -rw-r--r--
+
 Filename:   bin
 Size:       4096
 Owner:      me
@@ -257,6 +263,7 @@ Group:      me
 Modified:   2009-07-10 07:31
 Links:      2
 Attributes: drwxr-xr-x
+
 Filename:   bookmarks.html
 Size:       394213
 Owner:      me
@@ -354,19 +361,26 @@ The script works by filtering a dictionary (`/usr/share/dict/words`) according t
 
 ```text
  1  #!/bin/bash
+
  2  # eval-wordle - demonstrate eval by solving wordle puzzles
+
  3  PROGNAME=${0##*/}
  4  DICTIONARY=/usr/share/dict/words
+
  5  usage() {
  6    printf "%s\n" "Usage: ${PROGNAME} [-h|--help]"
  7    printf "%s\n" "       ${PROGNAME} regex +-char..."
  8  }
+
  9  help_message() {
 10    cat << _EOF_
 11  $PROGNAME - Wordle Helper
+
 12  $(usage)
+
 13  Options:
 14    -h, --help    Display this help message and exit.
+
 15  Arguments:
 16    The first argument must be a five character regular
 17    expression at minimum of '.....' representing five
@@ -375,29 +389,41 @@ The script works by filtering a dictionary (`/usr/share/dict/words`) according t
 20    absent from the answer. These are expressed as either
 21    +char for letters known to be present or -char for
 22    letters known to not be in the answer.
+
 23  Example:
+
 24    $PROGNAME a.... +o -v
+
 25    This means we know that the answer starts with 'a' in
 26    the first postion and also contains an 'o' but does
 27    not contain a 'v'.
+
     _EOF_
+
 28    return
 29  }
+
 30  add_plus() { # Add a letter
 31    local char="$1"
+
 32    echo " | grep $char"
 33    return
 34  }
+
 35  add_minus() { # Subtract a letter
 36    local char="$1"
+
 37    echo " | grep -v $char"
 38    return
 39  }
+
 40  # Parse command-line
+
 41  if [[ "$1" == "-h" || "$1" == "--help" ]]; then
 42    help_message
 43    exit 0
 44  fi
+
 45  if (( "${#1}" == 5 )); then
 49    known_chars="$1"
 50    shift
@@ -405,10 +431,12 @@ The script works by filtering a dictionary (`/usr/share/dict/words`) according t
 46    echo "First argument must be a 5 character regex." >&2
 47    exit 1
 51  fi
+
 52  cmd="LANG=POSIX grep '^.....$' $DICTIONARY \
 53    | grep -v '[[:punct:]]' \
 54    | grep -v '[[:upper:]]' \
 55    | grep '$known_chars'"
+
 56  while [[ -n "$1" ]]; do
 57    case "$1" in
 58      -[[:alpha:]])
@@ -424,6 +452,7 @@ The script works by filtering a dictionary (`/usr/share/dict/words`) according t
 68    esac
 69    shift
 70  done
+
 71  eval "$cmd | tee >(wc -l)"
 ```
 
@@ -453,8 +482,11 @@ Here is a simple example:
 
 ```text
 #!/bin/bash
+
 # trap-demo: simple signal handling demo
+
 trap "echo 'I am ignoring you.'" SIGINT SIGTERM
+
 for i in {1..5}; do
     echo "Iteration $i of 5"
     sleep 5
@@ -480,17 +512,22 @@ Constructing a string to form a useful sequence of commands can be awkward, so i
 
 ```text
 #!/bin/bash
+
 # trap-demo2: simple signal handling demo
+
 exit_on_signal_SIGINT () {
     echo "Script interrupted." >&2
     exit 0
 }
+
 exit_on_signal_SIGTERM () {
     echo "Script terminated." >&2
     exit 0
 }
+
 trap exit_on_signal_SIGINT SIGINT
 trap exit_on_signal_SIGTERM SIGTERM
+
 for i in {1..5}; do
     echo "Iteration $i of 5"
     sleep 5
@@ -512,10 +549,14 @@ Besides the signals that are available to all programs, the `trap` builtin also 
 
 ```text
 1  #!/bin/bash
+
 2  # trap-demo3 - demonstrate ERR and EXIT signal handling
+
 3  trap "echo \"There is an error.\"" ERR
 4  trap "echo \"The program has ended.\"" EXIT
+
 5  echox "Running..."
+
 6  read -r -p "Say something... " something
 7  echo "$something"
 ```
@@ -529,6 +570,7 @@ When we run this script, we get the following:
 ./trap-demo3: line 8: echox: command not found
 There is an error.
 Say something...
+
 The program has ended.
 ```
 
@@ -567,16 +609,22 @@ We will demonstrate the wait command first. To do this, we will need two scripts
 
 ```text
 #!/bin/bash
+
 # async-parent: Asynchronous execution demo (parent)
+
 echo "Parent: starting..."
+
 echo "Parent: launching child script..."
 async-child &
 pid=$!
 echo "Parent: child (PID= $pid) launched."
+
 echo "Parent: continuing..."
 sleep 2
+
 echo "Parent: pausing to wait for child to finish..."
 wait "$pid"
+
 echo "Parent: child is finished. Continuing..."
 echo "Parent: parent is done. Exiting."
 ```
@@ -585,7 +633,9 @@ The second is a child script.
 
 ```text
 #!/bin/bash
+
 # async-child: Asynchronous execution demo (child)
+
 echo "Child: child is running..."
 sleep 5
 echo "Child: child is done. Exiting."

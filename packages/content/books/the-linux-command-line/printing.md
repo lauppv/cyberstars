@@ -101,6 +101,8 @@ We looked at `pr` a little in the previous chapter. Now we will examine some of 
 
 ```text
 [me@linuxbox ~]$  ls /usr/bin | pr -3 -w 65 | head
+
+
 2025-02-18 14:00                                           Page 1
 [                  apturl             bsd-write
 411toppm           ar                 bsh

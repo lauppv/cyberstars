@@ -158,11 +158,14 @@ If we take a look inside a typical `.bash_profile`, it looks something like this
 
 ```text
 # .bash_profile
+
 # Get the aliases and functions
 if [ -f ~/.bashrc ]; then
         . ~/.bashrc
 fi
+
 # User specific environment and startup programs
+
 PATH=$PATH:$HOME/bin
 export PATH
 ```
@@ -249,6 +252,7 @@ Here we see that we are running two copies of `bash`. Since we didn’t put the 
 
 ```text
 [me@linuxbox ~]$ echo $foo
+
 [me@linuxbox ~]$
 ```
 
@@ -353,12 +357,24 @@ Once `nano` starts, we’ll get a screen like this:
 
 ```text
   GNU nano 8.6             File: .bashrc
+
 # .bashrc
+
 # Source global definitions
 if [ -f /etc/bashrc ]; then
         . /etc/bashrc
 fi
+
 # User specific aliases and functions
+
+
+
+
+
+
+
+
+
                           [ Read 8 lines ]
 ^G Get Help^O WriteOut^R Read Fil^Y Prev Pag^K Cut Text^C Cur Pos
 ^X Exit    ^J Justify ^W Where Is^V Next Pag^U UnCut Te^T To Spell
@@ -401,10 +417,12 @@ As we can see, many of our additions are not intuitively obvious, so it would be
 ```text
 # Change umask to make directory sharing easier
 umask 0002
+
 # Ignore duplicates in command history and increase
 # history size to 1000 lines
 export HISTCONTROL=ignoredups
 export HISTSIZE=1000
+
 # Add some helpful aliases
 alias l.='ls -d .* --color=auto'
 alias ll='ls -l --color=auto'

@@ -12,10 +12,13 @@ If we look at the `read-menu` program from Chapter 28, we see the logic used to 
 
 ```text
 #!/bin/bash
+
 # read-menu: a menu driven system information program
+
 clear
 echo "
 Please Select:
+
 1. Display System Information
 2. Display Disk Space
 3. Display Home Space Utilization
@@ -56,16 +59,20 @@ Using `case`, we can replace this logic with something simpler.
 
 ```text
 #!/bin/bash
+
 # case-menu: a menu driven system information program
+
 clear
 echo "
 Please Select:
+
 1. Display System Information
 2. Display Disk Space
 3. Display Home Space Utilization
 0. Quit
 "
 read -r -p "Enter selection [0-3] > "
+
 case "$REPLY" in
     0)  echo "Program terminated."
         exit
@@ -109,7 +116,9 @@ Here is an example of patterns at work:
 
 ```text
 #!/bin/bash
+
 read -r -p "Enter word > "
+
 case "$REPLY" in
     [[:alpha:]])  echo "is a single alphabetic character." ;;
     [ABC][0-9])   echo "is A, B, or C followed by a digit." ;;
@@ -123,10 +132,13 @@ It is also possible to combine multiple patterns using the vertical bar characte
 
 ```text
 #!/bin/bash
+
 # case-menu: a menu driven system information program
+
 clear
 echo "
 Please Select:
+
 A. Display System Information
 B. Display Disk Space
 C. Display Home Space Utilization
@@ -164,7 +176,9 @@ In versions of `bash` prior to 4.0, `case` allowed only one action to be perform
 
 ```text
 #!/bin/bash
+
 # case4-1: test a character
+
 read -r -n 1 -p "Type a character > "
 echo
 case "$REPLY" in
@@ -191,7 +205,9 @@ The script works for the most part but fails if a character matches more than on
 
 ```text
 #!/bin/bash
+
 # case4-2: test a character
+
 read -r -n 1 -p "Type a character > "
 echo
 case "$REPLY" in

@@ -65,6 +65,7 @@ Another common method of word production is command substitution.
 ```text
 #!/bin/bash
 # longest-word: find longest string in a file
+
 while [[ -n "$1" ]]; do
     if [[ -r "$1" ]]; then
         max_word=
@@ -90,7 +91,9 @@ If the optional `in words` portion of the `for` command is omitted, `for` defaul
 
 ```text
 #!/bin/bash
+
 # longest-word2: find longest string in a file
+
 for i; do
     if [[ -r "$i" ]]; then
         max_word=
@@ -136,7 +139,9 @@ Here is a typical application:
 
 ```text
 #!/bin/bash
+
 # simple_counter: demo of C style for command
+
 for (( i=0; i<5; i=i+1 )); do
     echo $i
 done
@@ -182,8 +187,10 @@ Next, we will rewrite it to provide more detail for each user’s home directory
 
 ```text
 report_home_space () {
+
     local format="%8s%10s%10s\n"
     local i dir_list total_files total_dirs total_size user_name
+
     if [[ "$(id -u)" -eq 0 ]]; then
         dir_list=/home/*
         user_name="All Users"
@@ -191,11 +198,15 @@ report_home_space () {
         dir_list="$HOME"
         user_name="$USER"
     fi
+
     echo "<h2>Home Space Utilization ($user_name)</h2>"
+
     for i in $dir_list; do
+
         total_files="$(find "$i" -type f | wc -l)"
         total_dirs="$(find "$i" -type d | wc -l)"
         total_size="$(du -sh "$i" | cut -f 1)"
+
         echo "<H3>$i</H3>"
         echo "<pre>"
         printf "$format" "Dirs" "Files" "Size"

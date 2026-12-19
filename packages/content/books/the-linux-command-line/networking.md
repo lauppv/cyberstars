@@ -58,6 +58,7 @@ ttl=43 time=106 ms
 ttl=43 time=105 ms
 64 bytes from vhost.sourceforge.net (66.35.250.210): icmp_seq=6
 ttl=43 time=107 ms
+
 --- linuxcommand.org ping statistics ---
 6 packets transmitted, 6 received, 0% packet loss, time 6010ms
 rtt min/avg/max/mdev = 105.647/107.052/108.118/0.824 ms
@@ -268,7 +269,9 @@ Resolving linuxcommand.org... 66.35.250.210
 Connecting to linuxcommand.org|66.35.250.210|:80... connected.
 HTTP request sent, awaiting response... 200 OK
 Length: unspecified [text/html]
+
     [ <=>                                 ] 3,120         --.--K/s
+
 11:02:51 (161.75 MB/s) - `index.php' saved [3120]
 ```
 

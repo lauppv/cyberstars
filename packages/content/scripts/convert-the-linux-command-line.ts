@@ -293,6 +293,8 @@ const SOFT_HYPHEN = '\u00ad';
 // How far apart two lines' letters are at least, up and down: less is a
 // letter raised or lowered on its line
 const LINE = 4;
+// How far apart two lines of a listing are, in points
+const CODE_LINE = 13.05;
 
 // The text of an even page starts 72pt from its left edge, an odd page's
 // 108pt (`readText` checks it)
@@ -416,18 +418,29 @@ class Converter {
     // the next page keeps its columns
     const x = (g: Glyphs) => g.x - (g.page % 2 ? ODD_PAGE_SHIFT : 0);
     const left = Math.min(...lines.map((line) => Math.min(...line.map(x))));
-    return lines
-      .map((line) => {
-        let out = '';
-        for (const g of [...line].sort((a, b) => a.x - b.x)) {
-          if (!g.str) continue;
-          const column = Math.round((x(g) - left) / letter);
-          if (column > out.length) out = out.padEnd(column);
-          out += g.str;
-        }
-        return out.trimEnd();
-      })
-      .filter((line, i, all) => line || (i > 0 && i < all.length - 1));
+    const text = (line: Glyphs[]) => {
+      let out = '';
+      for (const g of [...line].sort((a, b) => a.x - b.x)) {
+        if (!g.str) continue;
+        const column = Math.round((x(g) - left) / letter);
+        if (column > out.length) out = out.padEnd(column);
+        out += g.str;
+      }
+      return out.trimEnd();
+    };
+    // A blank line of the listing holds no letters: the room it leaves
+    // between two lines on a page says it is there. One on a page break
+    // leaves no room to see
+    const out: string[] = [];
+    lines.forEach((line, i) => {
+      const above = lines[i - 1];
+      if (above?.[0].page === line[0].page) {
+        const steps = Math.round((above[0].y - line[0].y) / CODE_LINE);
+        for (let n = 1; n < steps; n++) out.push('');
+      }
+      out.push(text(line));
+    });
+    return out.filter((line, i, all) => line || (i > 0 && i < all.length - 1));
   }
 
   // A cell's or a list item's text on one line: its paragraphs and lines

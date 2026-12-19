@@ -79,6 +79,8 @@ As we can see in the results, the tab character in our text is represented by `^
 ```text
 [me@linuxbox ~]$ cat > foo.txt
 The quick brown fox
+
+
 jumps over the lazy dog.
 [me@linuxbox ~]$ cat -ns foo.txt
      1  The quick brown fox
@@ -674,8 +676,10 @@ The tac command works like `cat` only in reverse, literally. It concatenates fil
 [me@linuxbox ~]$ tail /var/log/backup.log
 Wed Aug 14 06:00:32 AM EDT 2025: backup (0.6) of linuxbox started.
 Wed Aug 14 06:08:01 AM EDT 2025: backup of linuxbox finished.
+
 Thu Aug 15 07:36:30 AM EDT 2025: backup (0.6) of linuxbox started.
 Thu Aug 15 07:45:57 AM EDT 2025: backup of linuxbox finished.
+
 Fri Aug 16 07:37:57 AM EDT 2025: backup (0.6) of linuxbox started.
 Fri Aug 16 07:44:11 AM EDT 2025: backup of linuxbox finished.
 ```
@@ -686,8 +690,10 @@ As we can see, the log is presented with the latest entry at the bottom. If we w
 [me@linuxbox ~]$ tail /var/log/backup.log | tac
 Fri Aug 16 07:44:11 AM EDT 2025: backup of linuxbox finished.
 Fri Aug 16 07:37:57 AM EDT 2025: backup (0.6) of linuxbox started.
+
 Thu Aug 15 07:45:57 AM EDT 2025: backup of linuxbox finished.
 Thu Aug 15 07:36:30 AM EDT 2025: backup (0.6) of linuxbox started.
+
 Wed Aug 14 06:08:01 AM EDT 2025: backup of linuxbox finished.
 Wed Aug 14 06:00:32 AM EDT 2025: backup (0.6) of linuxbox started.
 ```
@@ -707,8 +713,10 @@ Cute, but what is it good for? The `rev` command is often used with `cut`. Letâ€
 [me@linuxbox ~]$ tail /var/log/backup.log | rev | cut -c 2- | rev
 Wed Aug 14 06:00:32 AM EDT 2025: backup (0.6) of linuxbox started
 Wed Aug 14 06:08:01 AM EDT 2025: backup of linuxbox finished
+
 Thu Aug 15 07:36:30 AM EDT 2025: backup (0.6) of linuxbox started
 Thu Aug 15 07:45:57 AM EDT 2025: backup of linuxbox finished
+
 Fri Aug 16 07:37:57 AM EDT 2025: backup (0.6) of linuxbox started
 Fri Aug 16 07:44:11 AM EDT 2025: backup of linuxbox finished
 ```
@@ -1136,9 +1144,11 @@ So far, we have only given `sed` single commands via the command line. It is als
 
 ```text
 # sed script to produce Linux distributions report
+
 1 i\
 \
 Linux Distributions Report\
+
 s/\([0-9]\{2\}\)\/\([0-9]\{2\}\)\/\([0-9]\{4\}\)$/\3-\1-\2/
 y/abcdefghijklmnopqrstuvwxyz/ABCDEFGHIJKLMNOPQRSTUVWXYZ/
 ```
@@ -1147,7 +1157,9 @@ We will save our `sed` script as `distros.sed` and run it like this:
 
 ```text
 [me@linuxbox ~]$ sed -f distros.sed distros.txt
+
 Linux Distributions Report
+
 SUSE    10.2      2006-12-07
 FEDORA  10        2008-11-25
 SUSE    11.0      2008-06-19
@@ -1225,6 +1237,7 @@ As `aspell` is interactive in the check mode, we will see a screen like this:
 
 ```text
 The quick brown fox jimps over the laxy dog.
+
 1) jumps                                6) limps
 2) imps                                 7) pimps
 3) gimps                                8) wimps
@@ -1234,6 +1247,7 @@ i) Ignore                               I) Ignore all
 r) Replace                              R) Replace all
 a) Add                                  l) Add Lower
 b) Abort                                x) Exit
+
 ?
 ```
 
@@ -1286,6 +1300,7 @@ weâ€™ll get this:
                 <p>The quick brown fox jimps over the laxy dog.</p>
         </body>
 </html>
+
 1) HTML                                 4) Hamel
 2) ht ml                                5) Hamil
 3) ht-ml                                6) hotel
@@ -1293,6 +1308,7 @@ i) Ignore                               I) Ignore all
 r) Replace                              R) Replace all
 a) Add                                  l) Add Lower
 b) Abort                                x) Exit
+
 ?
 ```
 
@@ -1313,6 +1329,8 @@ which will result in this:
                 <p>The quick brown fox jimps over the laxy dog.</p>
         </body>
 </html>
+
+
 1) Mi spelled                           6) Misapplied
 2) Mi-spelled                           7) Miscalled
 3) Misspelled                           8) Respelled
@@ -1322,6 +1340,7 @@ i) Ignore                               I) Ignore all
 r) Replace                              R) Replace all
 a) Add                                  l) Add Lower
 b) Abort                                x) Exit
+
 ?
 ```
 

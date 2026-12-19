@@ -52,6 +52,7 @@ If *parameter* is unset (i.e., does not exist) or is empty, this expansion resul
 [me@linuxbox ~]$ echo ${foo:-"substitute value if unset"}
 substitute value if unset
 [me@linuxbox ~]$ echo $foo
+
 [me@linuxbox ~]$ foo=bar
 [me@linuxbox ~]$ echo ${foo:-"substitute value if unset"}
 bar
@@ -109,6 +110,7 @@ If *parameter* is unset or empty, the expansion results in nothing. If *paramete
 ```text
 [me@linuxbox ~]$ foo=
 [me@linuxbox ~]$ echo ${foo:+"substitute value if set"}
+
 [me@linuxbox ~]$ foo=bar
 [me@linuxbox ~]$ echo ${foo:+"substitute value if set"}
 substitute value if set
@@ -211,7 +213,9 @@ Parameter expansion is a good thing to know. The string manipulation expansions 
 
 ```text
 #!/bin/bash
+
 # longest-word3: find longest string in a file
+
 for i; do
     if [[ -r "$i" ]]; then
         max_word=
@@ -234,12 +238,14 @@ Next, we will compare the efficiency of the two versions by using the `time` com
 [me@linuxbox ~]$ time longest-word2 dirlist-usr-bin.txt
 dirlist-usr-bin.txt: 'scrollkeeper-get-extended-content-list' (38
 characters)
+
 real    0m3.618s
 user    0m1.544s
 sys 0m1.768s
 [me@linuxbox ~]$ time longest-word3 dirlist-usr-bin.txt
 dirlist-usr-bin.txt: 'scrollkeeper-get-extended-content-list' (38
 characters)
+
 real    0m0.060s
 user    0m0.056s
 sys 0m0.008s
@@ -259,9 +265,12 @@ The declare command can be used to normalize strings to either uppercase or lowe
 
 ```text
 #!/bin/bash
+
 # ul-declare: demonstrate case conversion via declare
+
 declare -u upper
 declare -l lower
+
 if [[ $1 ]]; then
         upper="$1"
         lower="$1"
@@ -295,7 +304,9 @@ Here is a script that demonstrates these expansions:
 
 ```text
 #!/bin/bash
+
 # ul-param: demonstrate case conversion via parameter expansion
+
 if [[ "$1" ]]; then
         echo "${1,,}"
         echo "${1,}"
@@ -391,7 +402,9 @@ Calculating the remainder is useful in loops. It allows an operation to be perfo
 
 ```text
 #!/bin/bash
+
 # modulo: demonstrate the modulo operator
+
 for ((i = 0; i <= 20; i = i + 1)); do
     remainder=$((i % 5))
     if (( remainder == 0 )); then
@@ -473,7 +486,9 @@ The ++ and -- operators are often used in conjunction with loops. We will make s
 
 ```text
 #!/bin/bash
+
 # modulo2: demonstrate the modulo operator
+
 for ((i = 0; i <= 20; ++i )); do
     if (((i % 5) == 0 )); then
         printf "<%d> " "$i"
@@ -575,11 +590,14 @@ Next is a more complete example of using arithmetic operators in a script that p
 
 ```text
 #!/bin/bash
+
 # arith-loop: script to demonstrate arithmetic operators
+
 finished=0
 a=0
 printf "a\ta**2\ta**3\n"
 printf "=\t====\t====\n"
+
 until ((finished)); do
     b=$((a**2))
     c=$((a**3))
@@ -613,10 +631,13 @@ The last operator we will look at is the comma operator. It allows us to place m
 
 ```text
 #!/bin/bash
+
 # arith-loop2: script to demonstrate comma arithmetic operator
+
 a=0
 printf "a\ta**2\ta**3\n"
 printf "=\t====\t====\n"
+
 until (( a++, b=a**2, c=a**3, a>10 )); do
     printf "%d\t%d\t%d\n" $a $b $c
 done
@@ -636,6 +657,7 @@ Let’s start with a simple example. We’ll write a `bc` script to add 2 plus 2
 
 ```text
 /* A very simple bc script */
+
 2 + 2
 ```
 
@@ -688,24 +710,33 @@ As a real-world example, we will construct a script that performs a common calcu
 
 ```text
 #!/bin/bash
+
 # loan-calc: script to calculate monthly loan payments
+
 PROGNAME="${0##*/}" # Use parameter expansion to get basename
+
 usage () {
     cat << _EOF_
 Usage: $PROGNAME PRINCIPAL INTEREST MONTHS
+
 Where:
+
 PRINCIPAL is the amount of the loan.
 INTEREST is the APR as a number (7% = 0.07).
 MONTHS is the length of the loan's term.
+
 _EOF_
 }
+
 if (($# != 3)); then
     usage
     exit 1
 fi
+
 principal=$1
 interest=$2
 months=$3
+
 bc <<- EOF
     scale = 10
     i = $interest / 12

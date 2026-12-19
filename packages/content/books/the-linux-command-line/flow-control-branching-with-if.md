@@ -22,6 +22,7 @@ Using the shell, we can code the previous logic as follows:
 
 ```text
 x=5
+
 if [ "$x" -eq 5 ]; then
     echo "x equals 5."
 else
@@ -146,8 +147,11 @@ Here we have a script that demonstrates some of the file expressions:
 
 ```text
 #!/bin/bash
+
 # test-file: Evaluate the status of a file
+
 FILE=~/.bashrc
+
 if [ -e "$FILE" ]; then
     if [ -f "$FILE" ]; then
         echo "$FILE is a regular file."
@@ -168,6 +172,7 @@ else
     echo "$FILE does not exist"
     exit 1
 fi
+
 exit
 ```
 
@@ -177,8 +182,11 @@ Similarly, shell functions can return an exit status by including an integer arg
 
 ```text
 test_file () {
+
     # test-file: Evaluate the status of a file
+
     FILE=~/.bashrc
+
     if [ -e "$FILE" ]; then
         if [ -f "$FILE" ]; then
              echo "$FILE is a regular file."
@@ -199,6 +207,7 @@ test_file () {
         echo "$FILE does not exist"
         return 1
     fi
+
 }
 ```
 
@@ -225,12 +234,16 @@ Here is a script that incorporates string expressions:
 
 ```text
 #!/bin/bash
+
 # test-string: evaluate the value of a string
+
 ANSWER=maybe
+
 if [ -z "$ANSWER" ]; then
     echo "There is no answer." >&2
     exit 1
 fi
+
 if [ "$ANSWER" == "yes" ]; then
     echo "The answer is YES."
 elif [ "$ANSWER" == "no" ]; then
@@ -263,12 +276,16 @@ Here is a script that demonstrates them:
 
 ```text
 #!/bin/bash
+
 # test-integer: evaluate the value of an integer.
+
 INT=-5
+
 if [ -z "$INT" ]; then
     echo "INT is empty." >&2
     exit 1
 fi
+
 if [ "$INT" -eq 0 ]; then
     echo "INT is zero."
 else
@@ -301,8 +318,11 @@ This returns true if *string1* is matched by the extended regular expression *re
 
 ```text
 #!/bin/bash
+
 # test-integer2: evaluate the value of an integer.
+
 INT=-5
+
 if [[ "$INT" =~ ^-?[0-9]+$ ]]; then
     if [ "$INT" -eq 0 ]; then
         echo "INT is zero."
@@ -356,7 +376,9 @@ Using `(( ))`, we can slightly simplify the `test-integer2` script like this:
 ```text
 #!/bin/bash
 # test-integer2a: evaluate the value of an integer.
+
 INT=-5
+
 if [[ "$INT" =~ ^-?[0-9]+$ ]]; then
     if ((INT == 0)); then
         echo "INT is zero."
@@ -396,11 +418,15 @@ Here’s an example of an AND operation. The following script determines whether
 
 ```text
 #!/bin/bash
+
 # test-integer3: determine if an integer is within a
 # specified range of values.
+
 MIN_VAL=1
 MAX_VAL=100
+
 INT=50
+
 if [[ "$INT" =~ ^-?[0-9]+$ ]]; then
     if [[ "$INT" -ge "$MIN_VAL" && "$INT" -le "$MAX_VAL" ]]; then
         echo "$INT is within $MIN_VAL to $MAX_VAL."
@@ -427,11 +453,15 @@ The `!` negation operator reverses the outcome of an expression. It returns true
 
 ```text
 #!/bin/bash
+
 # test-integer4: determine if an integer is outside a
 # specified range of values.
+
 MIN_VAL=1
 MAX_VAL=100
+
 INT=50
+
 if [[ "$INT" =~ ^-?[0-9]+$ ]]; then
     if [[ ! ("$INT" -ge "$MIN_VAL" && "$INT" -le "$MAX_VAL") ]]; then
         echo "$INT is outside $MIN_VAL to $MAX_VAL."

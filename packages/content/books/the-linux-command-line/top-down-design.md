@@ -51,10 +51,13 @@ If we had a command for each of these tasks, we could add them to our script sim
 
 ```text
 #!/bin/bash
+
 # Program to output a system information page
+
 TITLE="System Information Report For $HOSTNAME"
 CURRENT_TIME="$(date +"%x %r %Z")"
 TIMESTAMP="Generated $CURRENT_TIME, by $USER"
+
 cat << _EOF_
 <html>
         <head>
@@ -104,19 +107,25 @@ We’ll add minimal shell function definitions to our script, shown here:
 
 ```text
 #!/bin/bash
+
 # Program to output a system information page
+
 TITLE="System Information Report For $HOSTNAME"
 CURRENT_TIME="$(date +"%x %r %Z")"
 TIMESTAMP="Generated $CURRENT_TIME, by $USER"
+
 report_uptime () {
     return
 }
+
 report_disk_space () {
     return
 }
+
 report_home_space () {
     return
 }
+
 cat << _EOF_
 <html>
     <head>
@@ -145,18 +154,26 @@ Here is an example script that demonstrates how local variables are defined and 
 
 ```text
 #!/bin/bash
+
 # local-vars: script to demonstrate local variables
+
 foo=0   # global variable foo
+
 funct_1 () {
+
     local foo # variable local to funct_1
+
     foo=1
     echo "funct_1: foo = $foo"
 }
 funct_2 () {
+
     local foo # variable local to funct_2
+
     foo=2
     echo "funct_2: foo = $foo"
 }
+
 echo "global:  foo = $foo"
 funct_1
 echo "global:  foo = $foo"
@@ -254,6 +271,9 @@ While developing our program, it is useful to keep the program in a runnable sta
     <body>
         <h1>System Information Report For linuxbox</h1>
         <p>Generated 03/19/2009 04:02:10 PM EDT, by me</p>
+
+
+
     </body>
 </html>
 ```
@@ -265,10 +285,12 @@ report_uptime () {
     echo "Function report_uptime executed."
     return
 }
+
 report_disk_space () {
     echo "Function report_disk_space executed."
     return
 }
+
 report_home_space () {
     echo "Function report_home_space executed."
     return

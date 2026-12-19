@@ -242,6 +242,7 @@ We can demonstrate this as follows: Place the cursor on line 3 and then type `o`
 The quick brown fox jumps over the lazy dog. It was cool.
 Line 2
 Line 3
+
 Line 4
 Line 5
 ```
@@ -253,6 +254,7 @@ Type `O` to open the line above the cursor.
 ```text
 The quick brown fox jumps over the lazy dog. It was cool.
 Line 2
+
 Line 3
 Line 4
 Line 5

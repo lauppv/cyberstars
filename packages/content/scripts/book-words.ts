@@ -72,8 +72,8 @@ export function markdownWords(markdown: string): string[] {
     if (node.type === 'text') pieces.push(node.value.replace(/^\[![A-Z]+\]/, ''));
     else if (node.type === 'inlineCode') pieces.push(node.value);
     // A listing's line the page cut after a hyphen goes on as pdftotext
-    // reads it, on the line below
-    else if (node.type === 'code') pieces.push(node.value.replace(/-\n */g, '-'));
+    // reads it, on the line below, past any blank line, which it leaves out
+    else if (node.type === 'code') pieces.push(node.value.replace(/-\n[\n ]*/g, '-'));
     if (!('children' in node)) return;
     // Words and code inside a paragraph follow each other as written;
     // blocks are apart

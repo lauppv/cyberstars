@@ -4,8 +4,11 @@ The scripts we have written so far lack a feature common in most computer progra
 
 ```text
 #!/bin/bash
+
 # test-integer2: evaluate the value of an integer.
+
 INT=-5
+
 if [[ "$INT" =~ ^-?[0-9]+$ ]]; then
     if [ "$INT" -eq 0 ]; then
         echo "INT is zero."
@@ -41,9 +44,12 @@ Basically, `read` assigns fields from standard input to the specified variables.
 
 ```text
 #!/bin/bash
+
 # read-integer: evaluate the value of an integer.
+
 echo -n "Please enter an integer -> "
 read int
+
 if [[ "$int" =~ ^-?[0-9]+$ ]]; then
     if [ "$int" -eq 0 ]; then
         echo "$int is zero."
@@ -78,9 +84,12 @@ Please enter an integer -> 5
 
 ```text
 #!/bin/bash
+
 # read-multiple: read multiple values from keyboard
+
 echo -n "Enter one or more values > "
 read var1 var2 var3 var4 var5
+
 echo "var1 = '$var1'"
 echo "var2 = '$var2'"
 echo "var3 = '$var3'"
@@ -120,9 +129,12 @@ If no variables are listed after the `read` command, a shell variable, `REPLY`, 
 
 ```text
 #!/bin/bash
+
 # read-single: read multiple values into default variable
+
 echo -n "Enter one or more values > "
 read
+
 echo "REPLY = '$REPLY'"
 ```
 
@@ -157,8 +169,11 @@ Using the various options, we can do interesting things with `read`. For example
 
 ```text
 #!/bin/bash
+
 # read-single: read multiple values into default variable
+
 read -r -p "Enter one or more values > "
+
 echo "REPLY = '$REPLY'"
 ```
 
@@ -167,6 +182,7 @@ With the `-t` and `-s` options, we can write a script that reads “secret” in
 ```text
 #!/bin/bash
 # read-secret: input a secret passphrase
+
 if read -r -t 10 -sp "Enter secret passphrase > " secret_pass; then
     echo -e "\nSecret passphrase = '$secret_pass'"
 else
@@ -181,7 +197,9 @@ It's possible to supply the user with a default response using the `-e` and `-i`
 
 ```text
 #!/bin/bash
+
 # read-default: supply a default value if user presses Enter key.
+
 read -e -p "What is your user name? " -i $USER
 echo "You answered: '$REPLY'"
 ```
@@ -202,10 +220,15 @@ We can adjust the value of `IFS` to control the separation of fields input to `r
 
 ```text
 #!/bin/bash
+
 # read-ifs: read fields from a file
+
 FILE=/etc/passwd
+
 read -r -p "Enter a username > " user_name
+
 file_info="$(grep "^$user_name:" $FILE)"
+
 if [ -n "$file_info" ]; then
     IFS=":" read -r user pw uid gid name home shell <<< "$file_info"
     echo "User =      '$user'"
@@ -265,16 +288,21 @@ Here we have an example program that validates various kinds of input:
 
 ```text
 #!/bin/bash
+
 # read-validate: validate input
+
 invalid_input () {
     echo "Invalid input '$REPLY'" >&2
     exit 1
 }
+
 read -r -p "Enter a single item > "
+
 # input is empty (invalid)
 [[ -z "$REPLY" ]] && invalid_input
 # input is multiple items (invalid)
 (( "$(echo "$REPLY" | wc -w)" > 1 )) && invalid_input
+
 # is input a valid filename?
 if [[ "$REPLY" =~ ^[-[:alnum:]\._]+$ ]]; then
     echo "'$REPLY' is a valid filename."
@@ -283,12 +311,14 @@ if [[ "$REPLY" =~ ^[-[:alnum:]\._]+$ ]]; then
     else
         echo "However, file '$REPLY' does not exist."
     fi
+
     # is input a floating point number?
     if [[ "$REPLY" =~ ^-?[[:digit:]]*\.[[:digit:]]+$ ]]; then
         echo "'$REPLY' is a floating point number."
     else
         echo "'$REPLY' is not a floating point number."
     fi
+
     # is input an integer?
     if [[ "$REPLY" =~ ^-?[[:digit:]]+$ ]]; then
         echo "'$REPLY' is an integer."
@@ -312,6 +342,7 @@ Please Select:
 2. Display Disk Space
 3. Display Home Space Utilization
 0. Quit
+
 Enter selection [0-3] >
 ```
 
@@ -319,16 +350,20 @@ Using what we learned from writing our `sys_info_page` program, we can construct
 
 ```text
 #!/bin/bash
+
 # read-menu: a menu driven system information program
+
 clear
 echo "
 Please Select:
+
 1. Display System Information
 2. Display Disk Space
 3. Display Home Space Utilization
 0. Quit
 "
 read -r -p "Enter selection [0-3] > "
+
 if [[ "$REPLY" =~ ^[0-3]$ ]]; then
     if [[ "$REPLY" == 0 ]]; then
         echo "Program terminated."

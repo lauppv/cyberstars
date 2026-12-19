@@ -394,6 +394,7 @@ Disk /dev/sdd: 250GB
 Sector size (logical/physical): 512B/512B
 Partition Table: msdos
 Disk Flags:
+
 Number  Start   End    Size   Type     File system  Flags
  1      1049kB  250GB  250GB  primary  fat32        lba
 ```
@@ -410,6 +411,7 @@ Disk /dev/sdd: 250GB
 Sector size (logical/physical): 512B/512B
 Partition Table: msdos
 Disk Flags:
+
 Number  Start  End  Size  Type  File system  Flags
 ```
 
@@ -446,6 +448,7 @@ Disk /dev/sdd: 250GB
 Sector size (logical/physical): 512B/512B
 Partition Table: msdos
 Disk Flags:
+
 Number Start   End    Size   Type     File system  Flags
 1      1049kB  120GB  120GB  primary  ext4         lba
 2      120GB   240GB  120GB  primary  ntfs         lba
@@ -487,6 +490,7 @@ Filesystem UUID: 3365d135-d8d9-4b93-a57a-ec3567c8548a
 Superblock backups stored on blocks:
     32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632,
     2654208, 4096000, 7962624, 11239424, 20480000, 23887872
+
 Allocating group tables:   done
 Writing inode tables:   done
 Creating journal (131072 blocks): done

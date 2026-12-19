@@ -229,6 +229,7 @@ Obviously, we don't want to be typing that monster all the time, so we'll want t
 ```text
 PS1="\[\e[s\e[0;0H\e[0;41m\e[K\e[1;33m\t\e[0m\e[u\]
 <\u@\h \W>\$ "
+
 export PS1
 ```
 

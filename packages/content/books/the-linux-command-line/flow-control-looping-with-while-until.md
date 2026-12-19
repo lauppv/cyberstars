@@ -24,8 +24,11 @@ Steps 4 through 7 form a *loop*. The actions within the loop are repeated until 
 
 ```text
 #!/bin/bash
+
 # while-count: display a series of numbers
+
 count=1
+
 while [[ "$count" -le 5 ]]; do
     echo "$count"
     count=$((count + 1))
@@ -55,18 +58,24 @@ We can use a *while loop* to improve the `read-menu` program from the previous c
 
 ```text
 #!/bin/bash
+
 # while-menu: a menu driven system information program
+
 DELAY=3 # Number of seconds to display results
+
 while [[ "$REPLY" != 0 ]]; do
     clear
     cat << _EOF_
         Please Select:
+
         1. Display System Information
         2. Display Disk Space
         3. Display Home Space Utilization
         0. Quit
+
 _EOF_
     read -r -p "Enter selection [0-3] > "
+
     if [[ "$REPLY" =~ ^[0-3]$ ]]; then
         if [[ $REPLY == 1 ]]; then
              echo "Hostname: $HOSTNAME"
@@ -103,18 +112,24 @@ By enclosing the menu in a while loop, we are able to have the program repeat th
 
 ```text
 #!/bin/bash
+
 # while-menu2: a menu driven system information program
+
 DELAY=3 # Number of seconds to display results
+
 while true; do
     clear
     cat << _EOF_
         Please Select:
+
         1. Display System Information
         2. Display Disk Space
         3. Display Home Space Utilization
         0. Quit
+
 _EOF_
     read -p "Enter selection [0-3] > "
+
     if [[ "$REPLY" =~ ^[0-3]$ ]]; then
         if [[ "$REPLY" == 1 ]]; then
              echo "Hostname: $HOSTNAME"
@@ -161,9 +176,12 @@ When `select` executes, it displays the *string*(s) followed by the contents of 
 
 ```text
 #!/bin/bash
+
 # select-demo: select builtin demo
+
 PS3="
 Your choice: "
+
 select my_choice in First Second Third Fourth Quit; do
     echo "REPLY= $REPLY  my_choice= $my_choice"
     [[ "$my_choice" == "Quit" ]] && break
@@ -187,6 +205,7 @@ When `select` first executes, it displays each of our strings preceded by a numb
 ```text
 Your choice: 1
 REPLY= 1  my_choice= First
+
 Your choice: 2
 REPLY= 2  my_choice= Second
 ```
@@ -196,6 +215,7 @@ Here we see the user entered 1, and the `echo` command displays the values of th
 ```text
 Your choice: 6
 REPLY= 6  my_choice=
+
 Your choice: abc
 REPLY= abc  my_choice=
 ```
@@ -220,10 +240,13 @@ Let’s make an alternate version of our system information script replacing our
 
 ```text
 #!/bin/bash
+
 # select-menu: a menu driven system information program
+
 DELAY=3 # Number of seconds to display results
 PS3="
 Enter selection [1-4] > "
+
 select str in \
     "Display System Information" \
     "Display Disk Space" \
@@ -272,8 +295,11 @@ The until command is much like `while`, except instead of exiting a loop when a 
 
 ```text
 #!/bin/bash
+
 # until-count: display a series of numbers
+
 count=1
+
 until [[ "$count" -gt 5 ]]; do
     echo "$count"
     count=$((count + 1))
@@ -289,7 +315,9 @@ By changing the test expression to `$count -gt 5`, `until` will terminate the lo
 
 ```text
 #!/bin/bash
+
 # while-read: read lines from a file
+
 while read -r distro version release; do
     printf "Distro: %s\tVersion: %s\tReleased: %s\n" \
         "$distro" \
@@ -302,7 +330,9 @@ To redirect a file to the loop, we place the redirection operator after the `don
 
 ```text
 #!/bin/bash
+
 # while-read2: read lines from a file
+
 sort -k 1,1 -k 2n distros.txt | while read -r distro version release;
 do
     printf "Distro: %s\tVersion: %s\tReleased: %s\n" \

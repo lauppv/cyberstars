@@ -339,6 +339,7 @@ Using this form, a single command line is passed to the new shell for execution.
 [me@linuxbox ~]$ su -c 'ls -l /root/*'
 Password:
 -rw------- 1 root root     754 2025-08-11 03:19 /root/anaconda-ks.cfg
+
 /root/Mail:
 total 0
 [me@linuxbox ~]$

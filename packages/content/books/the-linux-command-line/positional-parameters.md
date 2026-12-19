@@ -8,7 +8,9 @@ The shell provides a set of variables called *positional parameters* that contai
 
 ```text
 #!/bin/bash
+
 # posit-param: script to view command line parameters
+
 echo "
 \$0 = $0
 \$1 = $1
@@ -43,6 +45,7 @@ Even when no arguments are provided, `$0` will always contain the first item app
 
 ```text
 [me@linuxbox ~]$ posit-param a b c d
+
 $0 = /home/me/bin/posit-param
 $1 = a
 $2 = b
@@ -65,6 +68,7 @@ The shell also provides a variable, $#, that contains the number of arguments on
 ```text
 #!/bin/bash
 # posit-param: script to view command line parameters
+
 echo "
 Number of arguments: $#
 \$0 = $0
@@ -84,6 +88,7 @@ This is the result:
 
 ```text
 [me@linuxbox ~]$ posit-param a b c d
+
 Number of arguments: 4
 $0 = /home/me/bin/posit-param
 $1 = a
@@ -120,8 +125,11 @@ On this example system, the wildcard `*` expands into 82 arguments. How can we p
 
 ```text
 #!/bin/bash
+
 # posit-param2: script to display all arguments
+
 count=1
+
 while [[ $# -gt 0 ]]; do
     echo "Argument $count = $1"
     count=$((count + 1))
@@ -147,8 +155,11 @@ Even without `shift`, it’s possible to write useful applications using positio
 
 ```text
 #!/bin/bash
+
 # file-info: simple file information program
+
 PROGNAME="$(basename "$0")"
+
 if [[ -e "$1" ]]; then
     echo -e "\nFile Type:"
     file "$1"
@@ -168,7 +179,9 @@ Just as positional parameters are used to pass arguments to shell scripts, they 
 
 ```text
 file_info () {
+
     # file_info: function to display file information
+
     if [[ -e "$1" ]]; then
         echo -e "\nFile Type:"
         file "$1"
@@ -204,19 +217,23 @@ Here is a script that shows these special parameters in action:
 
 ```text
 #!/bin/bash
+
 # posit-params3: script to demonstrate $* and $@
+
 print_params () {
     echo "\$1 = $1"
     echo "\$2 = $2"
     echo "\$3 = $3"
     echo "\$4 = $4"
 }
+
 pass_params () {
     echo -e "\n" '$* :';   print_params $*
     echo -e "\n" '"$*" :'; print_params "$*"
     echo -e "\n" '$@ :';   print_params $@
     echo -e "\n" '"$@" :'; print_params "$@"
 }
+
 pass_params "word" "words with spaces"
 ```
 
@@ -224,21 +241,25 @@ In this rather convoluted program, we create two arguments, `word` and `words wi
 
 ```text
 [me@linuxbox ~]$ posit-param3
+
  $* :
 $1 = word
 $2 = words
 $3 = with
 $4 = spaces
+
  "$*" :
 $1 = word words with spaces
 $2 =
 $3 =
 $4 =
+
  $@ :
 $1 = word
 $2 = words
 $3 = with
 $4 = spaces
+
  "$@" :
 $1 = word
 $2 = words with spaces
@@ -275,9 +296,12 @@ usage () {
     echo "$PROGNAME: usage: $PROGNAME [-f file | -i]"
     return
 }
+
 # process command line options
+
 interactive=
 filename=
+
 while [[ -n "$1" ]]; do
     case "$1" in
         -f | --file)        shift
@@ -334,14 +358,18 @@ Yes, this seems a little complicated, but it becomes clearer when we see it in a
 
 ```text
 #!/bin/bash
+
 # getopts-test: process command line options using getopts
+
 PROGNAME="$(basename "$0")"
 interactive=
 filename=
+
 usage () {
     echo "$PROGNAME: usage: $PROGNAME [-f file | -i]"
     return
 }
+
 while getopts :f:ih opt; do
     case "$opt" in
         f)  filename="$OPTARG" ;;
@@ -387,6 +415,7 @@ With the positional parameter code in place, let’s implement the interactive m
 
 ```text
 # interactive mode
+
 if [[ -n "$interactive" ]]; then
     while true; do
         read -r -p "Enter name of output file: " filename
@@ -434,7 +463,9 @@ write_html_page () {
 _EOF_
     return
 }
+
 # output html page
+
 if [[ -n "$filename" ]]; then
     if touch "$filename" && [[ -f "$filename" ]]; then
         write_html_page > "$filename"
@@ -459,11 +490,14 @@ Our `sys_info_page` program has grown in complexity and sophistication. Here is 
 
 ```text
 #!/bin/bash
+
 # sys_info_page: program to output a system information page
+
 PROGNAME="$(basename "$0")"
 TITLE="System Information Report For $HOSTNAME"
 CURRENT_TIME="$(date +"%x %r %Z")"
 TIMESTAMP="Generated $CURRENT_TIME, by $USER"
+
 report_uptime () {
     cat << _EOF_
     <h2>System Uptime</h2>
@@ -471,6 +505,7 @@ report_uptime () {
 _EOF_
     return
 }
+
 report_disk_space () {
     cat << _EOF_
     <h2>Disk Space Utilization</h2>
@@ -478,6 +513,7 @@ report_disk_space () {
 _EOF_
     return
 }
+
 report_home_space () {
     if [[ "$(id -u)" -eq 0 ]]; then
         cat << _EOF_
@@ -492,6 +528,7 @@ _EOF_
     fi
     return
 }
+
 usage () {
     echo "$PROGNAME: usage: $PROGNAME [-f file | -i]"
     return
@@ -513,9 +550,12 @@ write_html_page () {
 _EOF_
     return
 }
+
 # process command line options
+
 interactive=
 filename=
+
 while [[ -n "$1" ]]; do
     case "$1" in
         -f | --file)        shift
@@ -532,7 +572,9 @@ while [[ -n "$1" ]]; do
     esac
     shift
 done
+
 # interactive mode
+
 if [[ -n "$interactive" ]]; then
     while true; do
         read -r -p "Enter name of output file: " filename
@@ -554,7 +596,9 @@ if [[ -n "$interactive" ]]; then
         fi
     done
 fi
+
 # output html page
+
 if [[ -n "$filename" ]]; then
     if touch "$filename" && [[ -f "$filename" ]]; then
         write_html_page > "$filename"

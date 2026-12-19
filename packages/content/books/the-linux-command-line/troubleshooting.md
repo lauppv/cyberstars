@@ -10,8 +10,11 @@ In the following discussions, we will use this script to demonstrate common type
 
 ```text
 #!/bin/bash
+
 # trouble: script to demonstrate common errors
+
 number=1
+
 if [ $number = 1 ]; then
     echo "Number is equal to 1."
 else
@@ -32,8 +35,11 @@ Let’s edit our script and remove the trailing quote from the argument followin
 
 ```text
 #!/bin/bash
+
 # trouble: script to demonstrate common errors
+
 number=1
+
 if [ $number = 1 ]; then
     echo "Number is equal to 1.
 else
@@ -64,8 +70,11 @@ Another common mistake is forgetting to complete a compound command, such as `if
 
 ```text
 #!/bin/bash
+
 # trouble: script to demonstrate common errors
+
 number=1
+
 if [ $number = 1 ] then
     echo "Number is equal to 1."
 else
@@ -90,8 +99,11 @@ It’s possible to have errors that occur only intermittently in a script. Somet
 
 ```text
 #!/bin/bash
+
 # trouble: script to demonstrate common errors
+
 number=
+
 if [ $number = 1 ]; then
     echo "Number is equal to 1."
 else
@@ -361,8 +373,11 @@ file deletion complete
 
 ```text
 #!/bin/bash -x
+
 # trouble: script to demonstrate common errors
+
 number=1
+
 if [ $number = 1 ]; then
     echo "Number is equal to 1."
 else
@@ -395,8 +410,11 @@ To perform a trace on a selected portion of a script, rather than the entire scr
 
 ```text
 #!/bin/bash
+
 # trouble: script to demonstrate common errors
+
 number=1
+
 set -x # Turn on tracing
 if [ $number = 1 ]; then
     echo "Number is equal to 1."
@@ -414,8 +432,11 @@ It is often useful, along with tracing, to display the content of variables to s
 
 ```text
 #!/bin/bash
+
 # trouble: script to demonstrate common errors
+
 number=1
+
 echo "number=$number" # DEBUG
 set -x # Turn on tracing
 if [ $number = 1 ]; then

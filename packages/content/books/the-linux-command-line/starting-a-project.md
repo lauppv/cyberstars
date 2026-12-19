@@ -35,7 +35,9 @@ Enter the following program:
 
 ```text
 #!/bin/bash
+
 # Program to output a system information page
+
 echo "<html>"
 echo "  <head>"
 echo "       <title>Page Title</title>"
@@ -66,7 +68,9 @@ When writing programs, it’s always a good idea to strive for simplicity and cl
 
 ```text
 #!/bin/bash
+
 # Program to output a system information page
+
 echo "<html>
     <head>
         <title>Page Title</title>
@@ -99,6 +103,7 @@ Now that our program can generate a minimal document, let’s put some data in t
 ```text
 #!/bin/bash
 # Program to output a system information page
+
 echo "<html>
         <head>
                 <title>System Information Report</title>
@@ -117,8 +122,11 @@ There is an issue with our script, however. Notice how the string “System Info
 
 ```text
 #!/bin/bash
+
 # Program to output a system information page
+
 title="System Information Report"
+
 echo "<html>
         <head>
                 <title>$title</title>
@@ -138,6 +146,7 @@ So, how do we create a variable? Simple, we just use it. When the shell encounte
 [me@linuxbox ~]$ echo $foo
 yes
 [me@linuxbox ~]$ echo $fool
+
 [me@linuxbox ~]$
 ```
 
@@ -187,8 +196,11 @@ The word “variable” implies a value that changes, and in many applications, 
 
 ```text
 #!/bin/bash
+
 # Program to output a system information page
+
 TITLE="System Information Report For $HOSTNAME"
+
 echo "<html>
         <head>
                 <title>$TITLE</title>
@@ -259,10 +271,13 @@ We’ll take this opportunity to add some data to our report, namely the date an
 
 ```text
 #!/bin/bash
+
 # Program to output a system information page
+
 TITLE="System Information Report For $HOSTNAME"
 CURRENT_TIME="$(date +"%x %r %Z")"
 TIMESTAMP="Generated $CURRENT_TIME, by $USER"
+
 echo "<html>
         <head>
                 <title>$TITLE</title>
@@ -288,10 +303,13 @@ In this example, *command* is the name of command that accepts standard input an
 
 ```text
 #!/bin/bash
+
 # Program to output a system information page
+
 TITLE="System Information Report For $HOSTNAME"
 CURRENT_TIME="$(date +"%x %r %Z")"
 TIMESTAMP="Generated $CURRENT_TIME, by $USER"
+
 cat << _EOF_
 <html>
         <head>
@@ -353,11 +371,14 @@ Here documents can be used with any command that accepts standard input. In this
 
 ```text
 #!/bin/bash
+
 # Script to retrieve a file via FTP
+
 FTP_SERVER="ftp.nl.debian.org"
 FTP_PATH="/debian/dists/bookworm/main/installer-amd64/current/images/
 cdrom"
 REMOTE_FILE="debian-cd_info.tar.gz"
+
 ftp -n << _EOF_
 open $FTP_SERVER
 user anonymous me@linuxbox
@@ -373,7 +394,9 @@ If we change the redirection operator from \<\< to \<\<-, the shell will ignore 
 
 ```text
 #!/bin/bash
+
 # Script to retrieve a file via FTP
+
 FTP_SERVER="ftp.nl.debian.org"
 FTP_PATH="/debian/dists/bookworm/main/installer-amd64/current/images/
 cdrom"
@@ -386,6 +409,7 @@ ftp -n <<- _EOF_
     get $REMOTE_FILE
     bye
     _EOF_
+
 ls -l "$REMOTE_FILE"
 ```
 

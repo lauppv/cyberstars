@@ -79,6 +79,7 @@ Hour  Files  Hour  Files
 09    14     21    0
 10    2      22    0
 11    5      23    0
+
 Total files = 80
 ```
 
@@ -86,23 +87,29 @@ We execute the `hours` program, specifying the current directory as the target. 
 
 ```text
 #!/bin/bash
+
 # hours: script to count files by modification time
+
 usage () {
     echo "usage: ${0##*/} directory" >&2
 }
+
 # Check that argument is a directory
 if [[ ! -d "$1" ]]; then
     usage
     exit 1
 fi
+
 # Initialize array
 for i in {0..23}; do hours[i]=0; done
+
 # Collect data
 for i in $(stat -c %y "$1"/* | cut -c 12-13); do
     j="${i#0}"
     ((++hours[j]))
     ((++count))
 done
+
 # Display data
 echo -e "Hour\tFiles\tHour\tFiles"
 echo -e "----\t-----\t----\t-----"
@@ -247,6 +254,7 @@ To demonstrate `mapfile` in action, we’ll create a short script that produces 
 
 ```text
 #!/bin/bash
+
 # array-mapfile - demonstrate mapfile builtin
 ```
 
@@ -254,12 +262,15 @@ To demonstrate `mapfile` in action, we’ll create a short script that produces 
 DICTIONARY=/usr/share/dict/words
 WORDLIST=~/wordlist.txt
 declare -a words
+
 # create filtered word list
 grep -v \' < "$DICTIONARY" \
     | grep -v "[[:upper:]]" \
     | shuf > "$WORDLIST"
+
 # read WORDLIST into array
 mapfile -t -n 32767 words < "$WORDLIST"
+
 # create four word passphrase
 while [[ -z $REPLY ]]; do
     echo "${words[$RANDOM]}" \
@@ -279,10 +290,15 @@ We next load the first 32,767 words in the file into the `words` array. Why 3276
 ```text
 [me@linuxbox ~]$ ./array-mapfile
 conversions slumbers appendages metastasizing
+
 Enter to continue, q to quit >
+
 kettles rhinestones unused demagnetizes
+
 Enter to continue, q to quit >
+
 wear conveys characterizing extrusion
+
 Enter to continue, q to quit > q
 ```
 
@@ -321,8 +337,11 @@ Just as with spreadsheets, it is often necessary to sort the values in a column 
 
 ```text
 #!/bin/bash
+
 # array-sort: Sort an array
+
 a=(f e d c b a)
+
 echo "Original array: " "${a[@]}"
 a_sorted=($(for i in "${a[@]}"; do echo "$i"; done | sort))
 echo "Sorted array:   " "${a_sorted[@]}"
@@ -348,6 +367,7 @@ To delete an array, use the unset command.
 a b c d e f
 [me@linuxbox ~]$ unset foo
 [me@linuxbox ~]$ echo ${foo[@]}
+
 [me@linuxbox ~]$
 ```
 
@@ -405,8 +425,11 @@ We can use the key-value pair characteristic of associative arrays to perform lo
 
 ```text
 #!/bin/bash
+
 # array-lookup - demonstrate lookup using associative array
+
 declare -A cmds
+
 # fill array with commands and file sizes
 cd /usr/bin || exit 1
 echo "Loading commands..."
@@ -414,6 +437,7 @@ for i in ./*; do
     cmds["$i"]=$(stat -c "%s" "$i")
 done
 echo "${#cmds[@]} commands loaded"
+
 # perform lookup
 while true; do
     read -r -p "Enter command (empty to quit) -> "
@@ -452,8 +476,11 @@ While it’s true `bash` only directly supports single-dimension arrays, it’s 
 
 ```text
 #!/bin/bash
+
 # array-multi - simulate a multi-dimensional array
+
 declare -A multi_array
+
 # Load array with a sequence of numbers
 counter=1
 for row in {1..10}; do
@@ -463,6 +490,7 @@ for row in {1..10}; do
         ((counter++))
     done
 done
+
 # Output array contents
 for row in {1..10}; do
     for col in {1..5}; do
