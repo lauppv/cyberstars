@@ -273,12 +273,16 @@ function tableText(table: Node, write: (blocks: Node[]) => string): string {
     const [, , rowSpan, colSpan, blocks] = cell;
     if (rowSpan !== 1 || colSpan !== 1)
       throw new Error('a table cell over several rows or columns');
-    return write(blocks)
-      .trim()
-      .replace(/(\\| {2,})\n/g, '<br>')
-      .replace(/\n\n+/g, '<br><br>')
-      .replace(/\n/g, ' ')
-      .replace(/\|/g, '\\|');
+    return (
+      write(blocks)
+        .trim()
+        .replace(/(\\| {2,})\n/g, '<br>')
+        .replace(/\n\n+/g, '<br><br>')
+        .replace(/\n/g, ' ')
+        // Pandoc already writes a pipe of the text as \|; only the one in
+        // code is bare
+        .replace(/(?<!\\)\|/g, '\\|')
+    );
   };
   const rowsOf = (rows: Content[]) => rows.map((row: Content) => row[1].map(cellText));
   const headRows = rowsOf(head[1]);
