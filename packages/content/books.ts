@@ -176,7 +176,7 @@ function readBookJson(raw: unknown, courses: CourseLessons): { book?: Book; erro
 
 // The text of a piece of a chapter, as the reader shows it before math is
 // drawn: words, code and the formula's source. A heading's id is made from it
-function headingText(node: Nodes): string {
+export function headingText(node: Nodes): string {
   if ('value' in node && node.type !== 'html') return node.value;
   if ('children' in node) return node.children.map((child) => headingText(child)).join('');
   return '';
