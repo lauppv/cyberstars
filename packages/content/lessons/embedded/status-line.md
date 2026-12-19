@@ -1,5 +1,6 @@
 ```message
-Omar: We heard it! Everybody here is clapping. Now I need numbers: the battery, the temperature outside, and how many wheels touch the ground. All on one line, please, I have a long table to fill in.
+Omar: We heard it! Everybody here is clapping. Now I need numbers: the battery, the temperature outside, and how many wheels work. All on one line, please, I have a long table to fill in.
+Ines: The wheels I can only count while they turn. Let Dusty drive a little forward and back first, then report.
 ```
 
 Until now you sent words that never change. But a report is a mix: some words that stay
@@ -57,11 +58,18 @@ Serial.print("% left");
 
 ## Mission: Dusty's First Report
 
-Ines measured these values for you. Put them in variables:
+First the test drive: **one second** forward, **one second** back, then stop. There are rocks
+in front of Dusty and behind it, so each part must be one second, no more. The wheel
+functions from the first lessons are at the bottom of your program.
+
+Then the report. Ines measured these values for you. Put them in variables:
 
 - `battery` is 87
 - `temperature` is -12
-- `wheels` is 6
+- `wheelCount` is 6
+
+Don't call the last one `wheels`: that name is taken by the wheel function at the bottom of
+your program, and two things with one name don't build.
 
 Then send them, once, in this form:
 
@@ -71,7 +79,8 @@ Battery: 87%, temperature: -12 C, wheels: 6
 
 **Expected result**
 
-One single line in the serial monitor, exactly like the one above.
+Dusty rolls forward, comes back to where it started and stops. Then one single line comes
+in the serial monitor, exactly like the one above.
 
 ```found-in
 A short line of words and numbers is how many machines report how they are.
