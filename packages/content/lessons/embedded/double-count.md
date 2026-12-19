@@ -1,5 +1,5 @@
 ```message
-Ines: I added the waiting you told me about, and the count is still too high! When I press the button it is right. Then I let go, and suddenly there is one press more.
+Ines: I used the waiting you told me about in a program that counts the presses, and the count is still too high! When I press the button it is right. Then I let go, and suddenly there is one press more.
 ```
 
 Read that message again, slowly. Ines tells you **when** it goes wrong, and that is half
