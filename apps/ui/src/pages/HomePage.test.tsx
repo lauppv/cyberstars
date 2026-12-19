@@ -54,8 +54,8 @@ vi.mock('./LandingPage', () => ({
 vi.mock('../components/ui/LoadingSpinner', () => ({
   LoadingSpinner: () => <div>Loading...</div>,
 }));
-vi.mock('../components/updates/UpdatesCard', () => ({
-  UpdatesCard: () => <div>Updates card</div>,
+vi.mock('../components/updates/UpdateLine', () => ({
+  UpdateLine: () => <div>Update line</div>,
 }));
 vi.mock('../components/notifications/DashboardNotices', () => ({
   DashboardNotices: () => <div data-testid="notices" />,
@@ -209,7 +209,7 @@ describe('HomePage', () => {
     });
     const { rerender } = renderPage();
     expect(screen.getByText('Loading...')).toBeDefined();
-    expect(screen.queryByText('Continue where you left off')).toBeNull();
+    expect(screen.queryByRole('region', { name: 'Continue where you left off' })).toBeNull();
     expect(screen.queryByText('Intro')).toBeNull();
 
     mockUseAllProgress.mockReturnValue({
@@ -248,10 +248,10 @@ describe('HomePage', () => {
       </MemoryRouter>,
     );
     expect(screen.queryByText('Loading...')).toBeNull();
-    const card = screen.getByText('Continue where you left off').parentElement!;
-    expect(within(card).getByText('Booleans')).toBeInTheDocument();
+    const card = screen.getByRole('region', { name: 'Continue where you left off' });
+    expect(within(card).getByRole('heading', { name: 'Booleans' })).toBeInTheDocument();
     expect(within(card).queryByText('Intro')).toBeNull();
-    expect(screen.getByRole('img', { name: 'Level 1, 40%' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Level 1')).toBeInTheDocument();
   });
 
   it('shows continue where you left off section', () => {
@@ -292,11 +292,13 @@ describe('HomePage', () => {
       refresh: vi.fn(),
     });
     renderPage();
-    expect(screen.getByText('Continue where you left off')).toBeDefined();
-    expect(screen.getAllByText('Intro').length).toBeGreaterThanOrEqual(1);
+    const card = screen.getByRole('region', { name: 'Continue where you left off' });
+    expect(within(card).getByRole('heading', { name: 'Intro' })).toBeInTheDocument();
+    expect(within(card).getByText('Continue · Python')).toBeInTheDocument();
+    expect(within(card).getByText('Lesson 1 of 2')).toBeInTheDocument();
   });
 
-  it('renders the recently accessed list with formatted timestamps for each entry', () => {
+  it('lists the lessons opened before the one to continue at its foot', () => {
     mockUseAuth.mockReturnValue(loggedInAuth);
     mockUseCurriculum.mockReturnValue({
       courses: [pythonCourse],
@@ -336,9 +338,12 @@ describe('HomePage', () => {
       refresh: vi.fn(),
     });
     renderPage();
-    expect(screen.getByText('Recently accessed')).toBeInTheDocument();
-    // At least one of the entries renders with an "ago" timestamp string.
-    expect(screen.getAllByText(/ago$/i).length).toBeGreaterThan(0);
+    const card = screen.getByRole('region', { name: 'Continue where you left off' });
+    expect(within(card).getByText('Also open:')).toBeInTheDocument();
+    expect(within(card).getByRole('link', { name: 'Booleans' })).toHaveAttribute(
+      'href',
+      '/lesson/python/booleans',
+    );
   });
 
   it('lists no recent lesson of a closed course', () => {
@@ -377,7 +382,7 @@ describe('HomePage', () => {
     expect(screen.queryByText('Arrays')).not.toBeInTheDocument();
   });
 
-  it('keeps the challenge opened last in Recently accessed and leaves out the Continue lesson', () => {
+  it('keeps the challenge opened last among the lessons opened before and leaves out the Continue lesson', () => {
     mockUseAuth.mockReturnValue(loggedInAuth);
     mockUseCurriculum.mockReturnValue({
       courses: [pythonCourse],
@@ -409,13 +414,13 @@ describe('HomePage', () => {
       refresh: vi.fn(),
     });
     renderPage();
-    const recent = screen.getByText('Recently accessed').parentElement!;
-    expect(within(recent).getByText('Two Sum')).toBeInTheDocument();
-    expect(within(recent).getByText('Booleans')).toBeInTheDocument();
-    expect(within(recent).queryByText('Intro')).not.toBeInTheDocument();
+    const card = screen.getByRole('region', { name: 'Continue where you left off' });
+    expect(within(card).getByRole('link', { name: 'Two Sum' })).toBeInTheDocument();
+    expect(within(card).getByRole('link', { name: 'Booleans' })).toBeInTheDocument();
+    expect(within(card).queryByRole('link', { name: 'Intro' })).not.toBeInTheDocument();
   });
 
-  it('makes the whole continue card a link to the lesson', () => {
+  it('continues the lesson from its Continue button', () => {
     mockUseAuth.mockReturnValue(loggedInAuth);
     mockUseCurriculum.mockReturnValue({
       courses: [pythonCourse],
@@ -446,23 +451,24 @@ describe('HomePage', () => {
       refresh: vi.fn(),
     });
     renderPage();
-    const card = screen.getByText('Continue where you left off').closest('div')!;
-    expect(within(card).getByRole('link', { name: 'Intro' })).toHaveAttribute(
+    const card = screen.getByRole('region', { name: 'Continue where you left off' });
+    expect(within(card).getByRole('link', { name: 'Continue' })).toHaveAttribute(
       'href',
       '/lesson/python/intro',
     );
   });
 
-  it('shows activity heatmap when logged in', () => {
+  it('shows this week a day at a time', () => {
     mockUseAuth.mockReturnValue(loggedInAuth);
     renderPage();
-    expect(screen.getByText('Activity')).toBeDefined();
+    expect(screen.getByText('This week')).toBeInTheDocument();
+    expect(screen.getAllByRole('listitem')).toHaveLength(7);
   });
 
-  it('shows a student the updates card', () => {
+  it('shows a student the newest update', () => {
     mockUseAuth.mockReturnValue(loggedInAuth);
     renderPage();
-    expect(screen.getByText('Updates card')).toBeDefined();
+    expect(screen.getByText('Update line')).toBeInTheDocument();
   });
 
   it("opens the admins' announcements and polls on the dashboard", () => {
@@ -477,24 +483,14 @@ describe('HomePage', () => {
     expect(screen.queryByTestId('notices')).toBeNull();
   });
 
-  it("counts the day's lessons, algorithms and recaps from the server on the heatmap", async () => {
+  it('says how many days in a row the server counts', async () => {
     mockUseAuth.mockReturnValue(loggedInAuth);
-    const now = new Date().toISOString();
-    vi.mocked(getActivity).mockResolvedValueOnce({
-      streak: 1,
-      lastActiveAt: now,
-      activity: [
-        { at: now, kind: 'lesson' },
-        { at: now, kind: 'lesson' },
-        { at: now, kind: 'algo' },
-        { at: now, kind: 'recap' },
-      ],
-    });
+    vi.mocked(getActivity).mockResolvedValueOnce({ streak: 3, lastActiveAt: null, activity: [] });
     renderPage();
-    expect(await screen.findByTitle(/: 2 lessons · 1 algorithm · 1 recap$/)).toBeDefined();
+    expect(await screen.findByText('3 days in a row')).toBeInTheDocument();
   });
 
-  it('renders the lesson- and algo-of-the-day cards with XP and bonus', async () => {
+  it('lists the lesson and the algorithm of the day with their XP and bonus', async () => {
     mockUseAuth.mockReturnValue(loggedInAuth);
     mockUseCurriculum.mockReturnValue({
       courses: [pythonCourse],
@@ -507,16 +503,14 @@ describe('HomePage', () => {
       bonusRatio: 0.2,
     } as never);
     renderPage();
-    const heading = await screen.findByText('Lesson of the Day');
-    expect(screen.getByText('Algorithm of the Day')).toBeInTheDocument();
-    // each names its course under the heading and offers the day's bonus
-    const card = heading.closest('.panel') as HTMLElement;
-    expect(within(card).getByText('Python')).toBeInTheDocument();
-    expect(within(card).getByText(/\+20% today/)).toBeInTheDocument();
-    expect(screen.queryByText('Recommended')).toBeNull();
+    const lesson = (await screen.findByText('Lesson of the day · Python')).closest('a')!;
+    expect(lesson).toHaveAttribute('href', '/lesson/python/intro');
+    expect(within(lesson).getByText(/\+20% today/)).toBeInTheDocument();
+    const algo = screen.getByText('Algorithm of the day').closest('a')!;
+    expect(algo).toHaveAttribute('href', '/lesson/python/booleans');
   });
 
-  it('shows the completed state for a done daily pick, the whole card opening it', async () => {
+  it('says a daily pick is completed once it is', async () => {
     mockUseAuth.mockReturnValue(loggedInAuth);
     mockUseCurriculum.mockReturnValue({
       courses: [pythonCourse],
@@ -552,17 +546,16 @@ describe('HomePage', () => {
       bonusRatio: 0,
     } as never);
     renderPage();
-    const heading = await screen.findByText('Lesson of the Day');
-    const card = heading.closest('a');
+    const card = (await screen.findByText('Lesson of the day · Python')).closest('a')!;
     expect(card).toHaveAttribute('href', '/lesson/python/intro');
-    expect(within(card!).getByText('Completed')).toBeInTheDocument();
+    expect(within(card).getByText('Completed')).toBeInTheDocument();
   });
 
   it('keeps the daily section empty when the fetch fails', async () => {
     mockUseAuth.mockReturnValue(loggedInAuth);
     vi.mocked(fetchDaily).mockRejectedValueOnce(new Error('boom'));
     renderPage();
-    await waitFor(() => expect(screen.queryByText('Lesson of the Day')).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByText('For today')).not.toBeInTheDocument());
   });
 
   it('falls back to the raw course key when the daily pick course is unknown', async () => {

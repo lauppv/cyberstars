@@ -245,7 +245,6 @@
   },
   "home": {
     "continueWhereLeftOff": "Continue where you left off",
-    "recentlyAccessed": "Recently accessed",
     "activity": "Activity",
     "dayTue": "Tue",
     "dayThu": "Thu",
@@ -264,11 +263,8 @@
     "minAgo": "{{count}}m ago",
     "hourAgo": "{{count}}h ago",
     "dayAgo": "{{count}}d ago",
-    "lessonOfTheDay": "Lesson of the Day",
-    "algoOfTheDay": "Algorithm of the Day",
+    "algoOfTheDay": "Algorithm of the day",
     "completed": "Completed",
-    "completedLessonToday": "You've completed today's lesson.",
-    "completedAlgoToday": "You've solved today's challenge.",
     "marketing": {
       "title": "Learn to code <1>for free</1>",
       "subtitle": "<1>Python</1>, <3>Java</3>, <5>C</5>, <7>Linux</7>, <9>Git</9>, <11>web development</11> and <13>embedded programming</13>, right in your browser.",
@@ -281,12 +277,21 @@
     "lastMonths_one": "the last month",
     "lastMonths_other": "the last {{count}} months",
     "dailyBonusToday": "+{{pct}}% today",
-    "levelShort": "Level",
+    "split": {
+      "continueIn": "Continue · {{course}}",
+      "position": "Lesson {{at}} of {{total}}",
+      "alsoOpen": "Also open:",
+      "xp": "{{xp}} / {{needed}} XP",
+      "lessonsAndBadges": "{{lessons}} lessons · {{badges}} badges",
+      "thisWeek": "This week",
+      "streak_one": "{{count}} day in a row",
+      "streak_other": "{{count}} days in a row",
+      "forToday": "For today",
+      "lessonOfTheDay": "Lesson of the day · {{course}}"
+    },
     "updates": {
-      "title": "Updates",
-      "nothing_one": "Nothing new in the last {{count}} day.",
-      "nothing_other": "Nothing new in the last {{count}} days.",
-      "failed": "The updates couldn't be loaded."
+      "new": "New",
+      "title": "Updates"
     }
   },
   "landing": {

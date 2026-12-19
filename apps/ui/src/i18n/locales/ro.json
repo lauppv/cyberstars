@@ -261,7 +261,6 @@
   },
   "home": {
     "continueWhereLeftOff": "Continuă de unde ai rămas",
-    "recentlyAccessed": "Accesate recent",
     "activity": "Activitate",
     "dayTue": "Mar",
     "dayThu": "Joi",
@@ -281,11 +280,8 @@
       "recap_other": "{{count}} de recapitulări"
     },
     "minAgo": "acum {{count}} min",
-    "lessonOfTheDay": "Lecția zilei",
     "algoOfTheDay": "Algoritmul zilei",
     "completed": "Finalizată",
-    "completedLessonToday": "Ai finalizat lecția de azi.",
-    "completedAlgoToday": "Ai rezolvat provocarea de azi.",
     "marketing": {
       "title": "Învață să programezi <1>gratuit</1>",
       "subtitle": "<1>Python</1>, <3>Java</3>, <5>C</5>, <7>Linux</7>, <9>Git</9>, <11>dezvoltare web</11> și <13>programare embedded</13>, direct în browser.",
@@ -306,13 +302,22 @@
     "dayAgo_few": "acum {{count}} zile",
     "dayAgo_other": "acum {{count}} de zile",
     "dailyBonusToday": "+{{pct}}% azi",
-    "levelShort": "Nivel",
+    "split": {
+      "continueIn": "Continuă · {{course}}",
+      "position": "Lecția {{at}} din {{total}}",
+      "alsoOpen": "Deschise și:",
+      "xp": "{{xp}} / {{needed}} XP",
+      "lessonsAndBadges": "{{lessons}} lecții · {{badges}} insigne",
+      "thisWeek": "Săptămâna asta",
+      "streak_one": "{{count}} zi la rând",
+      "streak_few": "{{count}} zile la rând",
+      "streak_other": "{{count}} de zile la rând",
+      "forToday": "Pentru azi",
+      "lessonOfTheDay": "Lecția zilei · {{course}}"
+    },
     "updates": {
-      "title": "Noutăți",
-      "nothing_one": "Nimic nou în ultima zi.",
-      "nothing_few": "Nimic nou în ultimele {{count}} zile.",
-      "nothing_other": "Nimic nou în ultimele {{count}} de zile.",
-      "failed": "Noutățile nu s-au putut încărca."
+      "new": "Nou",
+      "title": "Noutăți"
     }
   },
   "landing": {
