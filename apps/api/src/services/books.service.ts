@@ -30,8 +30,7 @@ async function bookFor(userId: number, name: string) {
   const feature = book && courseFeature(book.course);
   if (
     !book ||
-    (feature &&
-      !canAccessFeature(feature, await userRepo.getRole(userId), config.isProduction))
+    (feature && !canAccessFeature(feature, await userRepo.getRole(userId), config.isProduction))
   ) {
     throw new AppError(404, 'Book not found');
   }
