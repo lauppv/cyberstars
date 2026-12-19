@@ -1,0 +1,11 @@
+{
+  "title": "Cum numără un calculator",
+  "translators": ["echipa CyberStars"],
+  "date": "2026-12-19",
+  "chapters": {
+    "counting-in-binary": "Numărarea în binar",
+    "adding-two-numbers": "Adunarea a două numere"
+  },
+  "parts": { "Numbers": "Numere" },
+  "changes": "niciuna: scrisă pentru CyberStars"
+}
