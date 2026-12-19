@@ -1,11 +1,30 @@
-#define LED 13
+#define LEFT_DIR 4
+#define LEFT_SPEED 5
+#define RIGHT_DIR 7
+#define RIGHT_SPEED 6
+
+void drive(int left, int right) {
+  digitalWrite(LEFT_DIR, left > 0);
+  digitalWrite(RIGHT_DIR, right > 0);
+  analogWrite(LEFT_SPEED, constrain(abs(left), 0, 255));
+  analogWrite(RIGHT_SPEED, constrain(abs(right), 0, 255));
+}
 
 void setup() {
-  pinMode(LED, OUTPUT);
+  pinMode(LEFT_DIR, OUTPUT);
+  pinMode(LEFT_SPEED, OUTPUT);
+  pinMode(RIGHT_DIR, OUTPUT);
+  pinMode(RIGHT_SPEED, OUTPUT);
+  pinMode(8, INPUT_PULLUP);
+  pinMode(13, OUTPUT);
+  drive(70, 70);
 }
 
 void loop() {
-  digitalWrite(LED, HIGH);
-  digitalWrite(LED, LOW);
+  digitalWrite(13, HIGH);
+  digitalWrite(13, LOW);
+  if ((PINB & (1 << 0)) == 0) {
+    drive(0, 0);
+  }
   delayMicroseconds(95);
 }
