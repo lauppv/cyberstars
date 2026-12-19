@@ -8,7 +8,7 @@
     "url": "https://creativecommons.org/licenses/by/4.0/"
   },
   "source": {
-    "url": "https://github.com/lauppv/cyberstars/tree/main/packages/content/books/sample-book",
+    "url": "https://github.com/lauppv/cyberstars/tree/main/packages/content/test-fixtures/books/sample-book",
     "version": "written for CyberStars to try the reader"
   },
   "changes": "none: written for CyberStars",
@@ -17,13 +17,13 @@
     {
       "name": "counting-in-binary",
       "title": "Counting in binary",
-      "original": "https://github.com/lauppv/cyberstars/blob/main/packages/content/books/sample-book/counting-in-binary.md",
+      "original": "https://github.com/lauppv/cyberstars/blob/main/packages/content/test-fixtures/books/sample-book/counting-in-binary.md",
       "part": "Numbers"
     },
     {
       "name": "adding-two-numbers",
       "title": "Adding two numbers",
-      "original": "https://github.com/lauppv/cyberstars/blob/main/packages/content/books/sample-book/adding-two-numbers.md",
+      "original": "https://github.com/lauppv/cyberstars/blob/main/packages/content/test-fixtures/books/sample-book/adding-two-numbers.md",
       "part": "Numbers"
     }
   ],

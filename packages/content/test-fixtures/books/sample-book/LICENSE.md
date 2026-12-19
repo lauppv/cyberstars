@@ -1,7 +1,7 @@
 # How a Computer Counts
 
-A sample book written for CyberStars to try the book reader. It goes away
-when the first real book lands.
+A sample book written for CyberStars to test the book reader. It is a test
+fixture, not one of the books the site shows.
 
 Copyright (c) 2026 CyberStars
 
