@@ -3,50 +3,57 @@
     {
       "name": "A clear day",
       "visible": true,
-      "scenario": {
-        "seconds": 2,
-        "devices": ["lightSensor"],
-        "light": 60
-      },
+      "scenario": { "seconds": 2, "devices": ["lightSensor", "motors"], "light": 60 },
       "checks": [
         {
           "kind": "number",
           "value": 3,
           "within": 0.02,
           "label": "At 60% light the sensor gives 3 volts"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.6,
+          "from": 0.6,
+          "label": "With 3 volts Dusty drives at 153, 60% of its power"
         }
       ]
     },
     {
       "name": "Evening",
       "visible": true,
-      "scenario": {
-        "seconds": 2,
-        "devices": ["lightSensor"],
-        "light": 13
-      },
+      "scenario": { "seconds": 3, "devices": ["lightSensor", "motors"], "light": 13 },
       "checks": [
         {
           "kind": "number",
           "value": 0.65,
           "within": 0.02,
           "label": "In the evening it gives 0.65 volts"
-        }
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.13,
+          "from": 0.6,
+          "within": 0.02,
+          "label": "With 0.65 volts Dusty still creeps on, at 33"
+        },
+        { "kind": "distance", "min": 0.15, "label": "Dusty moves in the evening light" }
       ]
     },
     {
       "name": "Full sun",
-      "scenario": {
-        "seconds": 2,
-        "devices": ["lightSensor"],
-        "light": 100
-      },
+      "scenario": { "seconds": 2, "devices": ["lightSensor", "motors"], "light": 100 },
       "checks": [
+        { "kind": "number", "value": 5, "within": 0.02, "label": "In full sun it gives 5 volts" },
         {
-          "kind": "number",
-          "value": 5,
-          "within": 0.02,
-          "label": "In full sun it gives 5 volts"
+          "kind": "duty",
+          "pin": 6,
+          "duty": 1,
+          "from": 0.6,
+          "within": 0.01,
+          "label": "In full sun Dusty drives at full power"
         }
       ]
     }
