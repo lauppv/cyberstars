@@ -266,7 +266,10 @@ function collectPictures(
     for (const file of assetPaths(`${read.demo.html}<style>${read.demo.css}</style>`)) {
       const fail = (message: string) =>
         errors.push(`${chapter.name}.md:${node.position?.start.line ?? '?'}: ${message}`);
-      if (!BOOK_PICTURE_EXTENSIONS.some((ext) => file.toLowerCase().endsWith(ext))) {
+      // A path the page writes encoded (%2e%2e) reads as one that climbs out
+      if (path.relative(dir, path.join(dir, file)).split(path.sep).includes('..')) {
+        fail(`the demo's picture "${file}" must be a file of the book`);
+      } else if (!BOOK_PICTURE_EXTENSIONS.some((ext) => file.toLowerCase().endsWith(ext))) {
         fail(`the demo names "${file}", not a picture the reader shows`);
       } else if (!fs.existsSync(path.join(dir, file))) {
         fail(`the demo's picture "${file}" is missing`);

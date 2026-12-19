@@ -300,6 +300,9 @@ describe('checkBook', () => {
       'two.md:5: the demo\'s picture "images/dog.jpg" is missing',
       'two.md:5: the demo\'s picture "images/tulip.gif" is missing',
     ]);
+    expect(
+      errorsOf({ files: demo({ html: '', css: 'p { background: url(%2e%2e/%2e%2e/x.png) }' }) }),
+    ).toEqual(['two.md:5: the demo\'s picture "../../x.png" must be a file of the book']);
     expect(errorsOf({ files: demo({ html: '<video src="v.webm"></video>', css: '' }) })).toEqual([
       'two.md:5: the demo names "v.webm", not a picture the reader shows',
     ]);
