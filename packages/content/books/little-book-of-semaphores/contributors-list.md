@@ -1,4 +1,4 @@
-# 2 Contributor’s list
+# Contributor’s list
 
 The following are some of the people who have contributed to this book:
 

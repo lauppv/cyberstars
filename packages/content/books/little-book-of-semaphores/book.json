@@ -19,13 +19,11 @@
     {
       "name": "preface",
       "title": "Preface",
-      "number": "1",
       "original": "https://allendowney.github.io/LittleBookOfSemaphores/"
     },
     {
       "name": "contributors-list",
       "title": "Contributor’s list",
-      "number": "2",
       "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/contributors-list.html",
       "part": "Preface"
     },

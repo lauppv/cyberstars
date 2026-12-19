@@ -96,7 +96,9 @@ function chaptersOf(yml: string): Source[] {
 
 // A chapter's file without its front matter, its title as a heading of its
 // own; one whose sections aren't numbered says so, as Quarto's
-// number-sections: false
+// number-sections: false. Quarto still counts such a chapter (Synchronization,
+// after the Preface and the Contributor's list, is 3), but shows no number on
+// its title: its heading is .unshown
 function chapterText(text: string, file: string): string {
   const front = /^---\n([\s\S]*?)\n---\n/.exec(text);
   if (!front) {
@@ -109,7 +111,7 @@ function chapterText(text: string, file: string): string {
   const body = text.slice(front[0].length);
   // Its sections as headings of a level below the chapter's
   const lifted = plainSections ? body.replace(/^(#{2,}) (.+)$/gm, '$1 $2 {.unnumbered}') : body;
-  return `# ${title[1]}\n\n${lifted}`;
+  return `# ${title[1]}${plainSections ? ' {.unshown}' : ''}\n\n${lifted}`;
 }
 
 function transform(blocks: Node[]): Node[] {
@@ -270,7 +272,13 @@ async function main() {
   );
   const blocks = dropPieces(doc.blocks, () => false);
 
-  const chapters: { name: string; title: string; blocks: Node[]; numbered: boolean }[] = [];
+  const chapters: {
+    name: string;
+    title: string;
+    blocks: Node[];
+    numbered: boolean;
+    shown: boolean;
+  }[] = [];
   for (const block of blocks) {
     if (block.t === 'Header' && block.c[0] === 1) {
       chapters.push({
@@ -278,6 +286,7 @@ async function main() {
         title: titleText(block.c[2]),
         blocks: [],
         numbered: !block.c[1][1].includes('unnumbered'),
+        shown: !block.c[1][1].includes('unshown'),
       });
     }
     if (!chapters.length) throw new Error('text before the first chapter');
@@ -312,6 +321,8 @@ async function main() {
     })),
   );
   headers.forEach(({ node }, i) => {
+    // A chapter Quarto counts but shows without its number
+    if (node.c[1][1].includes('unshown')) return;
     node.c = numbered(node, numbers[i]).c;
   });
   const ready = chapters.map((chapter) => ({
@@ -354,6 +365,7 @@ async function main() {
 
   let count = 0;
   const bookChapters: BookChapter[] = chapters.map((chapter, i) => {
+    if (chapter.numbered) count++;
     const source = sources[i];
     const page =
       source.file === 'quarto/index.qmd'
@@ -362,7 +374,7 @@ async function main() {
     return {
       name: chapter.name,
       title: chapter.title,
-      ...(chapter.numbered ? { number: String(++count) } : {}),
+      ...(chapter.numbered && chapter.shown ? { number: String(count) } : {}),
       original: page,
       ...(source.part ? { part: source.part } : {}),
     };

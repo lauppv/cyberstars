@@ -1,4 +1,4 @@
-# 1 Preface
+# Preface
 
 Most undergraduate Operating Systems textbooks have a module on Synchronization, which usually presents a set of primitives (mutexes, semaphores, monitors, and sometimes condition variables), and classical problems like readers-writers and producers-consumers.
 
