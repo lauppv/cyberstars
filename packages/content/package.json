@@ -8,6 +8,7 @@
   },
   "scripts": {
     "books:beej": "tsx scripts/convert-beej.ts",
+    "books:little-book-of-semaphores": "tsx scripts/convert-little-book-of-semaphores.ts",
     "books:think-python": "tsx scripts/convert-think-python.ts"
   },
   "dependencies": {
