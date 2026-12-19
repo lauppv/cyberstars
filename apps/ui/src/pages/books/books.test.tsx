@@ -535,6 +535,11 @@ describe('another chapter beside the page', () => {
     expect(first.link).toHaveFocus();
     fireEvent.click(first.link);
     await screen.findByRole('complementary');
+    const demo = document.createElement('figure');
+    demo.className = 'book-demo';
+    screen.getByRole('complementary').append(demo);
+    fireEvent.keyDown(demo, { key: 'Escape' });
+    expect(screen.getByRole('complementary')).toBeInTheDocument();
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.queryByRole('complementary')).toBeNull();
     fireEvent.click(first.link);
