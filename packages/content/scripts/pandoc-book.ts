@@ -267,7 +267,8 @@ export function numbered(header: Node, number: string | undefined): Node {
 // A Markdown table from Pandoc's table: each cell's blocks written by
 // `write` on one line, its line breaks as <br>
 function tableText(table: Node, write: (blocks: Node[]) => string): string {
-  const [, , colSpecs, head, bodies, foot] = table.c;
+  const [, caption, colSpecs, head, bodies, foot] = table.c;
+  if (caption[0] || caption[1].length) throw new Error('a table with a caption');
   const cellText = (cell: Content): string => {
     const [, , rowSpan, colSpan, blocks] = cell;
     if (rowSpan !== 1 || colSpan !== 1)
