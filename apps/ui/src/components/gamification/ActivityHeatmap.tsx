@@ -1,3 +1,4 @@
+import { Flame } from 'lucide-react';
 import { useMemo, useEffect, useRef } from 'react';
 import { useTranslation, Trans } from 'react-i18next';
 import type { TFunction } from 'i18next';
@@ -108,15 +109,18 @@ const MIN_CELL = 10;
 const MAX_CELL = 16;
 const GAP = 3;
 
-// `framed` sets it in a panel of its own; without, it lies on the page as is
+// `framed` sets it in a panel of its own; without, it lies on the page as is.
+// `streak`, the days in a row, shows beside its heading when given
 export function ActivityHeatmap({
   activityCounts,
   months = 3,
   framed = true,
+  streak = null,
 }: {
   activityCounts: Record<string, DayCounts>;
   months?: number;
   framed?: boolean;
+  streak?: number | null;
 }) {
   const { t, i18n } = useTranslation();
   const data = useMemo(() => buildHeatmapData(activityCounts, months), [activityCounts, months]);
@@ -134,7 +138,15 @@ export function ActivityHeatmap({
   return (
     <div className={framed ? 'p-5 panel rounded-[var(--radius)]' : ''}>
       <div className="flex items-center justify-between mb-3.5">
-        <h3 className="section-label">{t('home.activity')}</h3>
+        <span className="flex items-center gap-4">
+          <h3 className="section-label">{t('home.activity')}</h3>
+          {streak !== null && (
+            <span className="flex items-center gap-1.5 text-xs text-[var(--text2)]">
+              <Flame size={13} className="text-[var(--accent)]" aria-hidden="true" />
+              {t('home.split.streak', { count: streak })}
+            </span>
+          )}
+        </span>
         <span className="text-xs text-[var(--text2)]">
           <Trans
             i18nKey="home.activeDays"
