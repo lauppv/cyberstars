@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RotateCcw } from 'lucide-react';
 import type { BookDemo as Demo } from '@cyberstars/shared/books';
@@ -27,16 +27,33 @@ export function BookDemo({ demo, book }: { demo: Demo; book: string }) {
   const fileUrl = useCallback((path: string) => `/books/${book}/${path}`, [book]);
   const { frame, note, frameRef } = usePreviewFrame(page, fileUrl);
 
+  // The arrow keys move between the tabs, as a tab list's do
+  const onTabKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    const step = e.key === 'ArrowRight' ? 1 : TABS.length - 1;
+    const next = TABS[(TABS.indexOf(tab) + step) % TABS.length];
+    setTab(next);
+    e.currentTarget.querySelector<HTMLElement>(`[data-tab="${next}"]`)?.focus();
+  };
+
   return (
     <>
       <div className="book-demo-bar">
-        <div role="tablist" aria-label={t('books.demo.code')} className="book-demo-tabs">
+        <div
+          role="tablist"
+          aria-label={t('books.demo.code')}
+          onKeyDown={onTabKey}
+          className="book-demo-tabs"
+        >
           {TABS.map((name) => (
             <button
               key={name}
               type="button"
               role="tab"
               aria-selected={tab === name}
+              tabIndex={tab === name ? 0 : -1}
+              data-tab={name}
               onClick={() => setTab(name)}
               className="book-demo-tab"
             >

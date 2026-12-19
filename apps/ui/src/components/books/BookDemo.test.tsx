@@ -37,6 +37,19 @@ describe('BookDemo', () => {
     expect(frame.getAttribute('sandbox')).toBe('allow-scripts allow-forms allow-modals');
   });
 
+  it('moves between its tabs with the arrow keys, one of them in the Tab order', async () => {
+    draw(fence(DEMO));
+    const css = await screen.findByRole('tab', { name: 'CSS' });
+    const html = screen.getByRole('tab', { name: 'HTML' });
+    expect([html.tabIndex, css.tabIndex]).toEqual([-1, 0]);
+    fireEvent.keyDown(css, { key: 'ArrowRight' });
+    expect(html).toHaveAttribute('aria-selected', 'true');
+    expect(html).toHaveFocus();
+    fireEvent.keyDown(html, { key: 'ArrowLeft' });
+    expect(css).toHaveAttribute('aria-selected', 'true');
+    expect(css).toHaveFocus();
+  });
+
   it('opens on HTML when the book names no tab, Reset off until the code changes', async () => {
     draw(fence({ html: '<p>x</p>', css: '' }));
     expect(await screen.findByRole('tab', { name: 'HTML' })).toHaveAttribute(
