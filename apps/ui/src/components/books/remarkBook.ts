@@ -22,7 +22,7 @@ const CODE_TITLE = /(?:^|\s)title="([^"]*)"/;
 
 // The text of a piece of a chapter, as the check reads it: words, code and a
 // formula's source. A heading's id is made from it
-export function nodeText(node: Nodes): string {
+function nodeText(node: Nodes): string {
   if ('value' in node && node.type !== 'html') return node.value;
   if ('children' in node) return node.children.map((child) => nodeText(child as Nodes)).join('');
   return '';

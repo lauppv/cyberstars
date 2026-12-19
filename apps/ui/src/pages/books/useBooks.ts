@@ -15,7 +15,7 @@ export function canReadBooks(role: UserRole | undefined): boolean {
 }
 
 // A course in preview keeps its book hidden like the course itself
-export function canSeeBook(book: Pick<Book, 'course'>, role: UserRole | undefined): boolean {
+function canSeeBook(book: Pick<Book, 'course'>, role: UserRole | undefined): boolean {
   const feature = courseFeature(book.course);
   return canReadBooks(role) && (feature === null || canAccessFeature(feature, role, isProd));
 }
