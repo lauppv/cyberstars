@@ -897,8 +897,9 @@ async function main() {
     }),
   };
 
-  fs.rmSync(OUT, { recursive: true, force: true });
-  fs.mkdirSync(path.join(OUT, PICTURES), { recursive: true });
+  // Every picture is fetched before the old book is removed, so a failed
+  // download or conversion leaves the committed book as it was
+  const pictures = new Map<string, Buffer>();
   for (const [src, file] of [...pictureFiles].sort(([a], [b]) => a.localeCompare(b))) {
     const url = `https://raw.githubusercontent.com/${REPO}/${SITE_COMMIT}/${src}`;
     let content = await download(url);
@@ -914,8 +915,11 @@ async function main() {
         content,
       );
     }
-    fs.writeFileSync(path.join(OUT, file), content);
+    pictures.set(file, content);
   }
+  fs.rmSync(OUT, { recursive: true, force: true });
+  fs.mkdirSync(path.join(OUT, PICTURES), { recursive: true });
+  for (const [file, content] of pictures) fs.writeFileSync(path.join(OUT, file), content);
   fs.writeFileSync(path.join(OUT, 'book.json'), `${JSON.stringify(book, null, 2)}\n`);
   fs.writeFileSync(path.join(OUT, 'LICENSE.md'), LICENCE);
   for (const chapter of chapters) {
