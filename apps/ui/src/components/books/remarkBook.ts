@@ -19,6 +19,7 @@ const BREAK = /^<br\s*\/?>$/i;
 const OUTSIDE_LINK = /^(https?:|mailto:)/;
 const CODE_NUMBERS = /(?:^|\s)numbers(?:=(\d+))?(?=\s|$)/;
 const CODE_TITLE = /(?:^|\s)title="([^"]*)"/;
+const CODE_TITLES = /(?:^|\s)title="[^"]*"/g;
 
 // The text of a piece of a chapter, as the check reads it: words, code and a
 // formula's source. A heading's id is made from it
@@ -152,7 +153,8 @@ export function remarkBook({ book }: { book: string }) {
         }
         case 'code': {
           const meta = node.meta ?? '';
-          const numbers = CODE_NUMBERS.exec(meta);
+          // A title's words never count as the numbers mark
+          const numbers = CODE_NUMBERS.exec(meta.replace(CODE_TITLES, ' '));
           const title = CODE_TITLE.exec(meta);
           setData(node, undefined, {
             dataLang: node.lang ?? 'text',

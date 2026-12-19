@@ -84,6 +84,16 @@ describe('BookText', () => {
     expect(container.querySelector('textarea, .cm-editor, button')).toBeNull();
   });
 
+  it('reads no line numbers from the words of a title', () => {
+    const { container } = draw(
+      '```python title="Adding numbers"\nx = 1\n```\n\n```c title="see numbers=3 below"\nint x;\n```',
+    );
+    const [first, second] = container.querySelectorAll('figure.book-code');
+    expect(first.querySelector('.book-code-title')?.textContent).toBe('Adding numbers');
+    expect(first.querySelector('.book-code-numbers')).toBeNull();
+    expect(second.querySelector('.book-code-numbers')).toBeNull();
+  });
+
   it('breaks a line in a table cell and drops any other HTML', () => {
     const { container } = draw(
       '| a |\n| - |\n| one<br>two |\n\n<div>hidden</div>\n\nSome <b>bold</b>.',
