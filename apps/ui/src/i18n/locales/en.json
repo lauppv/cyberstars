@@ -244,6 +244,10 @@
     "ro": "RO"
   },
   "home": {
+    "fromAlmanac": "From the Almanac",
+    "readTime": "{{time}} read",
+    "readMore": "Read",
+    "recentlyAccessed": "Recently accessed",
     "continueWhereLeftOff": "Continue where you left off",
     "activity": "Activity",
     "dayTue": "Tue",
@@ -280,18 +284,18 @@
     "split": {
       "continueIn": "Continue · {{course}}",
       "position": "Lesson {{at}} of {{total}}",
-      "alsoOpen": "Also open:",
       "xp": "{{xp}} / {{needed}} XP",
       "lessonsAndBadges": "{{lessons}} lessons · {{badges}} badges",
-      "thisWeek": "This week",
       "streak_one": "{{count}} day in a row",
       "streak_other": "{{count}} days in a row",
       "forToday": "For today",
       "lessonOfTheDay": "Lesson of the day · {{course}}"
     },
     "updates": {
-      "new": "New",
-      "title": "Updates"
+      "title": "Updates",
+      "nothing_one": "Nothing new in the last {{count}} day.",
+      "nothing_other": "Nothing new in the last {{count}} days.",
+      "failed": "The updates couldn't be loaded."
     }
   },
   "landing": {

@@ -20,15 +20,17 @@ const SWIPE = 40;
 // The updates in a card of fixed height, one at a time, turned by a swipe, the
 // arrows or the dots; `empty` is what it says with none. A text shows whole
 // when it fits; a click on the card opens it in a window in the middle of the
-// screen.
+// screen. `size` sets its height where a page wants another one.
 export function UpdatesCarousel({
   updates,
   lang,
   empty = '',
+  size = 'h-[240px] @3xl:h-auto @3xl:min-h-[240px]',
 }: {
   updates: readonly UpdateDTO[];
   lang: 'en' | 'ro';
   empty?: string;
+  size?: string;
 }) {
   const { t } = useTranslation();
   const [at, setAt] = useState(0);
@@ -61,7 +63,7 @@ export function UpdatesCarousel({
       {/* The content lies over the card, so beside other cards it takes the row's
         height and never makes it taller; alone it keeps its own */}
       <section
-        className={`relative h-[240px] @3xl:h-auto @3xl:min-h-[240px] panel rounded-[var(--radius-lg)] overflow-hidden ${total > 0 ? 'card-glow' : ''}`}
+        className={`relative ${size} panel rounded-[var(--radius-lg)] overflow-hidden ${total > 0 ? 'card-glow' : ''}`}
         aria-roledescription="carousel"
         aria-label={t('home.updates.title')}
         onClick={(e) => {
@@ -232,7 +234,7 @@ function Slide({ update, lang, shown }: { update: UpdateDTO; lang: 'en' | 'ro'; 
   );
 }
 
-export function UpdateModal({
+function UpdateModal({
   update,
   lang,
   onClose,

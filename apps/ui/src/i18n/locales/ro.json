@@ -260,6 +260,10 @@
     "ro": "RO"
   },
   "home": {
+    "fromAlmanac": "Din Almanah",
+    "readTime": "{{time}} de citit",
+    "readMore": "Citește",
+    "recentlyAccessed": "Accesate recent",
     "continueWhereLeftOff": "Continuă de unde ai rămas",
     "activity": "Activitate",
     "dayTue": "Mar",
@@ -305,10 +309,8 @@
     "split": {
       "continueIn": "Continuă · {{course}}",
       "position": "Lecția {{at}} din {{total}}",
-      "alsoOpen": "Deschise și:",
       "xp": "{{xp}} / {{needed}} XP",
       "lessonsAndBadges": "{{lessons}} lecții · {{badges}} insigne",
-      "thisWeek": "Săptămâna asta",
       "streak_one": "{{count}} zi la rând",
       "streak_few": "{{count}} zile la rând",
       "streak_other": "{{count}} de zile la rând",
@@ -316,8 +318,11 @@
       "lessonOfTheDay": "Lecția zilei · {{course}}"
     },
     "updates": {
-      "new": "Nou",
-      "title": "Noutăți"
+      "title": "Noutăți",
+      "nothing_one": "Nimic nou în ultima zi.",
+      "nothing_few": "Nimic nou în ultimele {{count}} zile.",
+      "nothing_other": "Nimic nou în ultimele {{count}} de zile.",
+      "failed": "Noutățile nu s-au putut încărca."
     }
   },
   "landing": {
