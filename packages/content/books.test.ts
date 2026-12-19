@@ -315,4 +315,12 @@ describe('checkBooks', () => {
     const result = checkBooks(BOOKS_DIR, courseLessons(courses, lessons));
     expect(result.errors).toEqual([]);
   });
+
+  // The sample book the reader's tests read, which the site doesn't publish
+  it('finds no problem in the sample book of the test fixtures', () => {
+    const fixtures = path.join(import.meta.dirname, 'test-fixtures', 'books');
+    const result = checkBooks(fixtures, courseLessons(courses, lessons));
+    expect(result.errors).toEqual([]);
+    expect(result.books.map((book) => book.name)).toEqual(['sample-book']);
+  });
 });
