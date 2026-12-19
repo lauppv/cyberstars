@@ -233,8 +233,17 @@ function checkChapter(
   const errors: string[] = [];
   const fail = (node: Nodes, message: string) =>
     errors.push(`${chapter.name}.md:${node.position?.start.line ?? '?'}: ${message}`);
+  // A picture by reference is refused on its own line, so its address isn't
+  // reported again as a link
+  const pictureRefs = new Set<string>();
+  visit(parsed.tree, 'imageReference', (node) => {
+    pictureRefs.add(node.identifier);
+  });
   visit(parsed.tree, (node, _index, parent) => {
     switch (node.type) {
+      case 'imageReference':
+        fail(node, `the picture "${node.alt ?? ''}" is written by reference: write ![alt](file)`);
+        break;
       case 'html':
         if (!(BREAK.test(node.value.trim()) && parent?.type === 'tableCell')) {
           fail(node, `HTML is not allowed, only <br> in a table cell: ${node.value.slice(0, 60)}`);
@@ -260,6 +269,7 @@ function checkChapter(
       case 'definition': {
         const url = node.url;
         if (OUTSIDE_LINK.test(url)) break;
+        if (node.type === 'definition' && pictureRefs.has(node.identifier)) break;
         const [file, hash] = url.split('#', 2) as [string, string | undefined];
         // The parser writes a non-ASCII id percent-encoded, as in an address
         const id = hash === undefined ? undefined : safeDecode(hash);

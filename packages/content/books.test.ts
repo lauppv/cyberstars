@@ -204,6 +204,19 @@ describe('checkBook', () => {
     ]);
   });
 
+  it('refuses a picture written by reference, inside or outside the book', () => {
+    const chapter = (address: string) => ({
+      'two.md': `# Two\n\n## Loops\n\n![a][r]\n\n[r]: ${address}\n`,
+    });
+    expect(errorsOf({ files: chapter('https://example.org/a.png') })).toEqual([
+      'two.md:5: the picture "a" is written by reference: write ![alt](file)',
+    ]);
+    expect(errorsOf({ files: { ...chapter('pics/a.svg'), 'pics/a.svg': 'x' } })).toEqual([
+      'two.md:5: the picture "a" is written by reference: write ![alt](file)',
+      'pics/a.svg is not part of the book: no chapter shows it',
+    ]);
+  });
+
   it('knows the notes and what a code block may say after its language', () => {
     const chapter = (text: string) => ({ 'two.md': `# Two\n\n## Loops\n\n${text}\n` });
     expect(
