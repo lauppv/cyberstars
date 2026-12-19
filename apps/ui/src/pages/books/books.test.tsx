@@ -1,5 +1,5 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { useEffect } from 'react';
 import type { BookIndex } from '@cyberstars/shared/books';
@@ -303,6 +303,96 @@ describe('a chapter', () => {
     open('/books/py-book/one');
     fireEvent.click(await screen.findByRole('button', { name: 'Try again' }));
     expect(await screen.findByRole('heading', { name: 'Chapter one' })).toBeInTheDocument();
+  });
+});
+
+describe('a chapter in pages', () => {
+  // A layout jsdom doesn't make: the page is 100px tall and each block of the
+  // text 40px, 5px apart
+  let resized: (() => void) | undefined;
+  let width = 600;
+  beforeEach(() => {
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (
+      this: Element,
+    ) {
+      const parent = this.parentElement;
+      const i = parent?.tagName === 'ARTICLE' ? [...parent.children].indexOf(this) : 0;
+      return { top: i * 45, bottom: i * 45 + 40 } as DOMRect;
+    });
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      return this.tagName === 'ARTICLE' ? 100 : 0;
+    });
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(() => width);
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback: () => void) {
+          resized = callback;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+    width = 600;
+  });
+
+  it('shows a page at a time, a heading with the text under it', async () => {
+    open('/books/py-book/two');
+    await screen.findByText('Page 1 of 3');
+    const article = screen.getByRole('article');
+    const shown = () =>
+      [...article.children].filter((b) => !(b as HTMLElement).hidden).map((b) => b.tagName);
+    expect(shown()).toEqual(['H1', 'P']);
+    fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+    expect(screen.getByText('Page 2 of 3')).toBeInTheDocument();
+    expect(shown()).toEqual(['H2', 'P']);
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    expect(shown()).toEqual(['SECTION']);
+    expect(screen.getByRole('button', { name: 'Next chapter' })).toBeEnabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Previous page' }));
+    expect(screen.getByText('Page 2 of 3')).toBeInTheDocument();
+
+    // Made again for another width, on the same place
+    width = 400;
+    act(() => resized?.());
+    expect(screen.getByText('Page 2 of 3')).toBeInTheDocument();
+    // The same size changes nothing
+    act(() => resized?.());
+    expect(shown()).toEqual(['H2', 'P']);
+  });
+
+  it('opens on the last page coming back from the next chapter, and at a section', async () => {
+    const { unmount } = open('/books/py-book/two', { page: 'last' });
+    expect(await screen.findByText('Page 3 of 3')).toBeInTheDocument();
+    unmount();
+    open('/books/py-book/two#later');
+    expect(await screen.findByText('Page 2 of 3')).toBeInTheDocument();
+  });
+
+  it('leaves a swipe over a listing that scrolls sideways to the listing', async () => {
+    h.chapter.mockResolvedValue('```text\nwide\n```');
+    vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      return this.tagName === 'PRE' ? 900 : 0;
+    });
+    open('/books/py-book/two');
+    await screen.findByText('Page 1 of 1');
+    const listing = screen.getByText('wide');
+    fireEvent.pointerDown(listing, {
+      pointerType: 'touch',
+      clientX: 300,
+      clientY: 10,
+      pointerId: 1,
+    });
+    fireEvent.pointerUp(listing, { pointerType: 'touch', clientX: 20, clientY: 10, pointerId: 1 });
+    expect(where).toBe('/books/py-book/two');
   });
 });
 
