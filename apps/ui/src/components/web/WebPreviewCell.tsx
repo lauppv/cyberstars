@@ -1,11 +1,10 @@
-import { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { useContext, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { assetPaths, WEB_PREVIEW_PATH } from '@cyberstars/shared/webFiles';
+import { WEB_PREVIEW_PATH } from '@cyberstars/shared/webFiles';
 import { CodeEditor } from '../code/CodeEditor';
-import { buildPreviewPage, type PreviewPage } from './previewDocument';
-import { PREVIEW_SOURCE } from './previewPrelude';
 import { parsePreviewCell, PreviewCourseContext, shownPart, wholePage } from './previewCell';
-import { assetUrl, loadImage } from './useWebPreview';
+import { assetUrl } from './useWebPreview';
+import { usePreviewFrame } from './usePreviewFrame';
 
 // A preview cell of a web lesson's text (```html preview, ```css preview): the
 // part of a page the lesson is about, in an editor, and under it the page it
@@ -23,16 +22,8 @@ interface WebPreviewCellProps {
   scroll?: boolean;
 }
 
-// How long the code stays still before the page follows it, in ms
-const SETTLE_MS = 300;
-// The frame's height before its page says how tall it is, and its bounds
-const START_HEIGHT = 80;
-const MIN_HEIGHT = 32;
-// A page as tall as its frame (min-height: 100vh) would grow it for ever
-const MAX_HEIGHT = 600;
+// A short frame for a page that scrolls inside it
 const SCROLL_HEIGHT = 160;
-const LOOP_LIMIT_MS = 2000;
-const DOCTYPE = /^\s*<!doctype\s/i;
 
 export function WebPreviewCell({ source, language, scroll = false }: WebPreviewCellProps) {
   const { t } = useTranslation();
@@ -47,89 +38,11 @@ export function WebPreviewCell({ source, language, scroll = false }: WebPreviewC
   const canSplit = cell.hasRest && shown !== null;
   const showingWhole = whole || !canSplit;
 
-  const [frame, setFrame] = useState<{ id: number; page: PreviewPage } | null>(null);
-  const [height, setHeight] = useState(START_HEIGHT);
-  // What a click on a link or a sent form would have done, said under the
-  // page, since the cell's page has nowhere to go
-  const [note, setNote] = useState<string | null>(null);
-  const frameRef = useRef<HTMLIFrameElement>(null);
-  const nextId = useRef(0);
-
-  useEffect(() => {
-    let cancelled = false;
-    const draw = async () => {
-      // The course's pictures, videos and sounds the page names, as the
-      // lesson's own preview has them (img/station.svg)
-      const images: Record<string, string> = {};
-      if (course) {
-        await Promise.all(
-          assetPaths(page).map(async (path) => {
-            const data = await loadImage(assetUrl(course, path));
-            if (data) images[path] = data;
-          }),
-        );
-      }
-      if (cancelled) return;
-      setNote(null);
-      setFrame({
-        id: nextId.current++,
-        page: buildPreviewPage({
-          // A page without a doctype would draw in quirks mode, unlike the
-          // student's own, and its <html> would never be shorter than the frame
-          files: [
-            { path: 'index.html', content: DOCTYPE.test(page) ? page : `<!DOCTYPE html>\n${page}` },
-          ],
-          page: 'index.html',
-          images,
-          prelude: {
-            parentOrigin: window.location.origin,
-            storage: {},
-            loopMessage: t('web.console.loopStopped', { line: '{line}', file: '{file}' }),
-            loopLimitMs: LOOP_LIMIT_MS,
-            evalMessage: t('web.console.evalBlocked'),
-          },
-        }),
-      });
-    };
-    // The first drawing doesn't wait
-    const timer = setTimeout(() => void draw(), nextId.current === 0 ? 0 : SETTLE_MS);
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-    };
-  }, [page, t, course]);
-
-  useEffect(() => {
-    const onMessage = (event: MessageEvent) => {
-      const win = frameRef.current?.contentWindow;
-      if (!win || event.source !== win) return;
-      const data = event.data as {
-        source?: unknown;
-        type?: unknown;
-        height?: unknown;
-        path?: unknown;
-        href?: unknown;
-        fields?: unknown;
-      } | null;
-      if (!data || data.source !== PREVIEW_SOURCE) return;
-      if (data.type === 'runtime' && frame) {
-        win.postMessage(
-          { type: 'cyberstars-render', html: frame.page.html, scripts: frame.page.scripts },
-          '*',
-        );
-      } else if (data.type === 'height' && typeof data.height === 'number') {
-        setHeight(Math.min(MAX_HEIGHT, Math.max(MIN_HEIGHT, data.height)));
-      } else if (data.type === 'navigate' && typeof data.path === 'string') {
-        setNote(t('web.cell.otherPage', { page: data.path }));
-      } else if (data.type === 'outsideLink' && typeof data.href === 'string') {
-        setNote(t('web.console.outsideLink', { href: data.href }));
-      } else if (data.type === 'formSent' && typeof data.fields === 'string') {
-        setNote(t('web.console.formSent', { fields: data.fields }));
-      }
-    };
-    window.addEventListener('message', onMessage);
-    return () => window.removeEventListener('message', onMessage);
-  }, [frame, t]);
+  const fileUrl = useMemo(
+    () => (course ? (path: string) => assetUrl(course, path) : null),
+    [course],
+  );
+  const { frame, height, note, frameRef } = usePreviewFrame(page, fileUrl);
 
   const editShown = (next: string) => setPage(wholePage(cell, next));
 
