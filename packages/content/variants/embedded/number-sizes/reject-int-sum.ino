@@ -1,13 +1,40 @@
 void setup() {
   Serial.begin(9600);
-  int days = 203;
-  int hours = 24;
-  int minutes = 60;
-  long seconds = days * hours * minutes * 60;
-  Serial.print("Trip: ");
-  Serial.print(seconds);
-  Serial.println(" seconds");
+  int distance = 7200;
+  long time = distance * 1000 / 900;
+  Serial.print("Driving for ");
+  Serial.print(time);
+  Serial.println(" ms");
+
+  forward();
+  delay(time);
+  stop();
 }
 
 void loop() {
+}
+
+// Dusty's wheels, from the first lesson
+
+void forward() {
+  wheels(HIGH, HIGH);
+}
+
+void backward() {
+  wheels(LOW, HIGH);
+}
+
+void stop() {
+  wheels(LOW, LOW);
+}
+
+void wheels(int direction, int power) {
+  pinMode(4, OUTPUT);
+  pinMode(5, OUTPUT);
+  pinMode(6, OUTPUT);
+  pinMode(7, OUTPUT);
+  digitalWrite(4, direction);
+  digitalWrite(7, direction);
+  digitalWrite(5, power);
+  digitalWrite(6, power);
 }
