@@ -76,8 +76,10 @@ Dusty rolls slowly toward a rock. Build one byte, `status`, with three answers i
 - bit 1 is 1 while the bumper touches something
 - bit 2 is always 1, it says that Dusty is awake
 
-Read the button and the bumper about fifty times a second, and build `status` new each
-time. Then:
+Read the button and the bumper about fifty times a second, with `delay(20)` at the end of
+`loop()`, and build `status` new each time. Not faster: the button bounces, and a program
+that looks all the time sees every jump of the metal and sends numbers nobody pressed.
+Then:
 
 - Ask bit 1 of `status`, as the table shows. When it is 1, call `stopWheels()`.
 - Send `status` as a normal number, on a line of its own, but only when it is different
