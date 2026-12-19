@@ -507,10 +507,6 @@ And if you get stuck on any of the exercises below, consider asking a VA for hel
 
 Write a function named `print_right` that takes a string named `text` as a parameter and prints the string with enough leading spaces that the last letter of the string is in the 40th column of the display.
 
-```python
-
-```
-
 Hint: Use the `len` function, the string concatenation operator (`+`) and the string repetition operator (`*`).
 
 Here's an example that shows how it should work.
@@ -546,10 +542,6 @@ LLLLL
 ```
 
 ```python
-
-```
-
-```python
 triangle('L', 5)
 ```
 
@@ -570,10 +562,6 @@ HHHHH
 HHHHH
 HHHHH
 HHHHH
-```
-
-```python
-
 ```
 
 ```python
@@ -602,14 +590,6 @@ Write a function called `bottle_verse` that takes a number as a parameter and di
 
 Hint: Consider starting with a function that can print the first, second, or last line of the verse, and then use it to write `bottle_verse`.
 
-```python
-
-```
-
-```python
-
-```
-
 Use this function call to display the first verse.
 
 ```python
@@ -630,10 +610,6 @@ You don't have to completely understand this example---we'll learn more about `f
 for n in range(99, 0, -1):
     bottle_verse(n)
     print()
-```
-
-```python
-
 ```
 
 [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)

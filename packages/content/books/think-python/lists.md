@@ -793,23 +793,7 @@ If the lists of sorted letters are the same, the words are anagrams.
 
 Write a function called `is_anagram` that takes two strings and returns `True` if they are anagrams.
 
-```python
-
-```
-
 Using your function and the word list, find all the anagrams of `takes`.
-
-```python
-
-```
-
-```text
-skate
-stake
-steak
-takes
-teaks
-```
 
 ### Exercise
 
@@ -853,10 +837,6 @@ def reverse_word(word):
 A palindrome is a word that is spelled the same backward and forward, like "noon" and "rotator".
 Write a function called `is_palindrome` that takes a string argument and returns `True` if it is a palindrome and `False` otherwise.
 
-```python
-
-```
-
 You can use the following loop to find all of the palindromes in the word list with at least 7 letters.
 
 ```python
@@ -873,30 +853,10 @@ For example, if the argument is "Reverse this sentence", the result should be "S
 
 Hint: You can use the `capitalize` methods to capitalize the first word and convert the other words to lowercase.
 
-```python
-
-```
-
 ### Exercise
 
 Write a function called `total_length` that takes a list of strings and returns the total length of the strings.
 The total length of the words in `word_list` should be $902{,}728$.
-
-```python
-
-```
-
-```python
-
-```
-
-```text
-902728
-```
-
-```python
-
-```
 
 [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
 

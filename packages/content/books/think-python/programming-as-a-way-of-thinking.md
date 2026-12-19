@@ -688,66 +688,6 @@ The following questions give you a chance to practice writing arithmetic express
 If you already know about variables, you can use them for this exercise.
 If you don't, you can do the exercise without them -- and then we'll see them in the next chapter.
 
-```python
-
-```
-
-```text
-2562
-```
-
-```python
-
-```
-
-```text
-6.211180124223602
-```
-
-```python
-
-```
-
-```text
-412.48200824964016
-```
-
-```python
-
-```
-
-```text
-6.0
-```
-
-```python
-
-```
-
-```text
-52.48000000000002
-```
-
-```python
-
-```
-
-```text
-0.7116666666666667
-```
-
-```python
-
-```
-
-```text
-8.727661571579926
-```
-
-```python
-
-```
-
 [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
 
 Copyright 2024 [Allen B. Downey](https://allendowney.com)

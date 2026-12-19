@@ -964,20 +964,12 @@ def uses_none(word, forbidden):
 Write a version of this function that uses `set` operations instead of a `for` loop.
 Hint: ask a VA, "How do I compute the intersection of Python sets?"
 
-```python
-
-```
-
 ### Exercise
 
 Scrabble is a board game where the objective is to use letter tiles to spell words.
 For example, if we have tiles with the letters `T`, `A`, `B`, `L`, `E`, we can spell `BELT` and `LATE` using a subset of the tiles -- but we can't spell `BEET` because we don't have two `E`s.
 
 Write a function that takes a string of letters and a word, and checks whether the letters can spell the word, taking into account how many times each letter appears.
-
-```python
-
-```
 
 ### Exercise
 
@@ -998,10 +990,6 @@ In one of the exercises from [Chapter 17](inheritance.md), my solution to `has_s
 
 Write a simplified version of this function using a `defaultdict`.
 
-```python
-
-```
-
 ### Exercise
 
 Here's the function from Chapter 11 that computes Fibonacci numbers.
@@ -1018,10 +1006,6 @@ def fibonacci(n):
 ```
 
 Write a version of this function with a single return statement that use two conditional expressions, one nested inside the other.
-
-```python
-
-```
 
 ### Exercise
 The following is a function that computes the binomial coefficient
@@ -1051,10 +1035,6 @@ This function is not very efficient because it ends up computing the same values
 Make it more efficient by memoizing it, as described in [Chapter 10](dictionaries.md#memos).
 
 ```python
-
-```
-
-```python
 binomial_coeff(10, 4)    # should be 210
 ```
 
@@ -1077,10 +1057,6 @@ Here's the `__str__` method from the `Deck` class in [Chapter 17](inheritance.md
 ```
 
 Write a more concise version of this method with a list comprehension or generator expression.
-
-```python
-
-```
 
 [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
 

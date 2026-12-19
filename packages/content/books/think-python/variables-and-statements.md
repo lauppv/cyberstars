@@ -581,28 +581,12 @@ Practice using the Python interpreter as a calculator:
 **Part 1.**  The volume of a sphere with radius $r$ is $\frac{4}{3} \pi r^3$.
 What is the volume of a sphere with radius 5? Start with a variable named `radius` and then assign the result to a variable named `volume`. Display the result. Add comments to indicate that `radius` is in centimeters and `volume` in cubic centimeters.
 
-```python
-
-```
-
-```text
-523.5987755982989
-```
-
 **Part 2.** A rule of trigonometry says that for any value of $x$, $(\cos x)^2 + (\sin x)^2 = 1$. Let's see if it's true for a specific value of $x$ like 42.
 
 Create a variable named `x` with this value.
 Then use `math.cos` and `math.sin` to compute the sine and cosine of $x$, and the sum of their squared.
 
 The result should be close to 1. It might not be exactly 1 because floating-point arithmetic is not exact---it is only approximately correct.
-
-```python
-
-```
-
-```text
-1.0
-```
 
 **Part 3.** In addition to `pi`, the other variable defined in the `math` module is `e`, which represents the base of the natural logarithm, written in math notation as $e$. If you are not familiar with this value, ask a virtual assistant "What is `math.e`?" Now let's compute $e^2$ three ways:
 
@@ -614,34 +598,6 @@ The result should be close to 1. It might not be exactly 1 because floating-poin
 
 You might notice that the last result is slightly different from the other two.
 See if you can find out which is correct.
-
-```python
-
-```
-
-```text
-7.3890560989306495
-```
-
-```python
-
-```
-
-```text
-7.3890560989306495
-```
-
-```python
-
-```
-
-```text
-7.38905609893065
-```
-
-```python
-
-```
 
 [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
 

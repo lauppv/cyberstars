@@ -624,10 +624,6 @@ def uses_none(word, forbidden):
     return None
 ```
 
-```python
-
-```
-
 ### Exercise
 
 Write a function called `uses_only` that takes a word and a string of letters, and that returns `True` if the word contains only letters in the string.
@@ -647,10 +643,6 @@ def uses_only(word, available):
     return None
 ```
 
-```python
-
-```
-
 ### Exercise
 
 Write a function called `uses_all` that takes a word and a string of letters, and that returns `True` if the word contains all of the letters in the string at least once.
@@ -668,10 +660,6 @@ def uses_all(word, required):
     False
     """
     return None
-```
-
-```python
-
 ```
 
 ### Exercise
@@ -708,10 +696,6 @@ def check_word(word, available, required):
     return False
 ```
 
-```python
-
-```
-
 According to the "Spelling Bee" rules,
 
 * Four-letter words are worth 1 point each.
@@ -737,10 +721,6 @@ def word_score(word, available):
     15
     """
     return 0
-```
-
-```python
-
 ```
 
 ### Exercise
@@ -773,10 +753,6 @@ If you got stuck on the previous question, try asking a virtual assistant, "Give
 
 Use `run_doctests` to check the answer.
 
-```python
-
-```
-
 ### Exercise
 
 Now let's see if we can write `uses_all` based on `uses_any`.
@@ -784,10 +760,6 @@ Now let's see if we can write `uses_all` based on `uses_any`.
 Ask a virtual assistant, "Given a function, `uses_any`, which takes two strings and checks whether the first uses any of the letters in the second, can you use it to write `uses_all`, which takes two strings and checks whether the first uses all the letters in the second, allowing repeats."
 
 If it says it can, be sure to test the result!
-
-```python
-
-```
 
 ```python
 # Here's what I got from ChatGPT 4o December 26, 2024
@@ -799,10 +771,6 @@ def uses_all(s1, s2):
         if not uses_any(s1, char):
             return False
     return True
-```
-
-```python
-
 ```
 
 [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)

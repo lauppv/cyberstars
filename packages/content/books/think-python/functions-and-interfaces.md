@@ -469,37 +469,17 @@ def jump(length):
 Write a function called `rectangle` that draws a rectangle with given side lengths.
 For example, here's a rectangle that's `80` units wide and `40` units tall.
 
-```python
-
-```
-
 ![Drawing](pictures/chap04-12.svg)
 
 ### Exercise
 
 Write a function called `rhombus` that draws a rhombus with a given side length and a given interior angle. For example, here's a rhombus with side length `50` and an interior angle of `60` degrees.
 
-```python
-
-```
-
 ![Drawing](pictures/chap04-13.svg)
 
 ### Exercise
 
 Now write a more general function called `parallelogram` that draws a quadrilateral with parallel sides. Then rewrite `rectangle` and `rhombus` to use `parallelogram`.
-
-```python
-
-```
-
-```python
-
-```
-
-```python
-
-```
 
 ![Drawing](pictures/chap04-14.svg)
 
@@ -511,14 +491,6 @@ Write an appropriately general set of functions that can draw shapes like this.
 
 Hint: Write a function called `triangle` that draws one triangular segment, and then a function called `draw_pie` that uses `triangle`.
 
-```python
-
-```
-
-```python
-
-```
-
 ### Exercise
 
 Write an appropriately general set of functions that can draw flowers like this.
@@ -526,14 +498,6 @@ Write an appropriately general set of functions that can draw flowers like this.
 ![](pictures/jupyturtle_flower.png)
 
 Hint: Use `arc` to write a function called `petal` that draws one flower petal.
-
-```python
-
-```
-
-```python
-
-```
 
 ### Ask a virtual assistant
 
@@ -569,18 +533,6 @@ Write a function that draws a spiral.
 Keep in mind that the result might use features we have not seen yet, and it might have errors.
 Copy the code from the VA and see if you can get it working.
 If you didn't get what you wanted, try modifying the prompt.
-
-```python
-
-```
-
-![Drawing](pictures/chap04-17.svg)
-
-```python
-
-```
-
-![Drawing](pictures/chap04-18.svg)
 
 [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
 

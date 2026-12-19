@@ -1058,10 +1058,6 @@ Roo's pouch contains the same contents as Kanga's, including a reference to `roo
 See if you can figure out what went wrong.
 Then ask a virtual assistant, "What's wrong with the following program?" and paste in the definition of `Kangaroo`.
 
-```python
-
-```
-
 [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
 
 Copyright 2024 [Allen B. Downey](https://allendowney.com)

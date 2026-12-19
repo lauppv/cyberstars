@@ -835,82 +835,10 @@ Note: There's a function in the math module called `hypot` that does the same th
 Even if you can write the function correctly on the first try, start with a function that always returns `0` and practice making small changes, testing as you go.
 When you are done, the function should only return a value -- it should not display anything.
 
-```python
-
-```
-
-```python
-
-```
-
-```text
-0
-```
-
-```python
-
-```
-
-```python
-
-```
-
-```text
-25
-```
-
-```text
-0
-```
-
-```python
-
-```
-
-```python
-
-```
-
-```text
-5.0
-```
-
-```text
-0
-```
-
-```python
-
-```
-
-```python
-
-```
-
-```text
-5.0
-```
-
-```python
-
-```
-
-```python
-
-```
-
-```text
-5.0
-```
-
 ### Exercise
 
 Write a boolean function, `is_between(x, y, z)`, that returns `True` if $x < y < z$ or if 
 $z < y < x$, and`False` otherwise.
-
-```python
-
-```
 
 ### Exercise
 
@@ -929,14 +857,6 @@ $$
 Write a function named `ackermann` that evaluates the Ackermann function.
 What happens if you call `ackermann(5, 5)`?
 
-```python
-
-```
-
-```python
-
-```
-
 ### Exercise
 
 The greatest common divisor (GCD) of $a$ and $b$ is the largest number
@@ -948,14 +868,6 @@ b) = gcd(b, r)$. As a base case, we can use $gcd(a, 0) = a$.
 
 Write a function called `gcd` that takes parameters `a` and `b` and
 returns their greatest common divisor.
-
-```python
-
-```
-
-```python
-
-```
 
 [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
 

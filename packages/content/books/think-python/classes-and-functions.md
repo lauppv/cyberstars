@@ -697,10 +697,6 @@ Also, in this chapter we saw one example of a format specifier. For more informa
 
 Write a function called `subtract_time` that takes two `Time` objects and returns the interval between them in seconds -- assuming that they are two times during the same day.
 
-```python
-
-```
-
 ### Exercise
 
 Write a function called `is_after` that takes two `Time` objects and returns `True` if the first time is later in the day than the second, and `False` otherwise.
@@ -719,10 +715,6 @@ def is_after(t1, t2):
     return None
 ```
 
-```python
-
-```
-
 ### Exercise
 
 Here's a definition for a `Date` class that represents a date -- that is, a year, month, and day of the month.
@@ -739,22 +731,6 @@ class Date:
 3. Write a function called `is_after` that takes two `Date` objects as parameters and returns `True` if the first comes after the second. Create a second object that represents September 17, 1933, and check whether it comes after the first object.
 
 Hint: You might find it useful to write a function called `date_to_tuple` that takes a `Date` object and returns a tuple that contains its attributes in year, month, day order.
-
-```python
-
-```
-
-```python
-
-```
-
-```python
-
-```
-
-```python
-
-```
 
 
 

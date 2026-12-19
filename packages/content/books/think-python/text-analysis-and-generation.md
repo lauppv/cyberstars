@@ -952,23 +952,11 @@ If you test your function with the text of _Dr. Jekyll and Mr. Hyde_, you should
 
 Hint: Write a function called `count_trigram` that is similar to `count_bigram`. Then write a function called `process_word_trigram` that is similar to `process_word_bigram`.
 
-```python
-
-```
-
-```python
-
-```
-
 ### Exercise
 
 Now let's implement Markov chain text analysis with a mapping from each bigram to a list of possible successors.
 
 Starting with `add_bigram`, write a function called `add_trigram` that takes a list of three words and either adds or updates an item in `successor_map`, using the first two words as the key and the third word as a possible successor.
-
-```python
-
-```
 
 Here's a version of `process_word_trigram` that calls `add_trigram`.
 
@@ -1021,21 +1009,9 @@ Now write a loop that generates 50 more words following these steps:
 
 For example, if we start with the bigram `('doubted', 'if')` and choose `'from'` as its successor, the next bigram is `('if', 'from')`.
 
-```python
-
-```
-
-```text
-from that day forth utterson desired the society of his ape-like spite and indeed when the night was fully come he set it down to dinner why do you think before you answer for it god bless me the deadliest terror sits by me at the table and still he 
-```
-
 If everything is working, you should find that the generated text is recognizably similar in style to the original, and some phrases make sense, but the text might wander from one topic to another.
 
 As a bonus exercise, modify your solution to the last two exercises to use trigrams as keys in `successor_map`, and see what effect it has on the results.
-
-```python
-
-```
 
 [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
 

@@ -540,14 +540,6 @@ Now let's practice rewriting those functions as methods.
 
 Hint: You might find it useful write a method called `to_tuple` that returns a tuple that contains the attributes of a `Date` object in year-month-day order.
 
-```python
-
-```
-
-```python
-
-```
-
 [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
 
 Copyright 2024 [Allen B. Downey](https://allendowney.com)

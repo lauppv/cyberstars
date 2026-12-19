@@ -918,14 +918,6 @@ t
 
 Write a line of code that appends the value `6` to the end of the second list in `t`. If you display `t`, the result should be `([1, 2, 3], [4, 5, 6])`.
 
-```python
-
-```
-
-```text
-([1, 2, 3], [4, 5, 6])
-```
-
 Try to create a dictionary that maps from `t` to a string, and confirm that you get a `TypeError`.
 
 ```python
@@ -989,19 +981,11 @@ Hints: Use the modulus operator to wrap around from `'z'` back to `'a'`.
 Loop through the letters of the word, shift each one, and append the result to a list of letters.
 Then use `join` to concatenate the letters into a string.
 
-```python
-
-```
-
 ### Exercise
 
 Write a function called `most_frequent_letters` that takes a string and prints the letters in decreasing order of frequency.
 
 To get the items in decreasing order, you can use `reversed` along with `sorted` or you can pass `reverse=True` as a keyword parameter to `sorted`.
-
-```python
-
-```
 
 ### Exercise
 
@@ -1018,19 +1002,11 @@ Here is an example of what the output might look like:
 
 Hint: For each word in the word list, sort the letters and join them back into a string. Make a dictionary that maps from this sorted string to a list of words that are anagrams of it.
 
-```python
-
-```
-
 ### Exercise
 
 Write a function called `word_distance` that takes two words with the same length and returns the number of places where the two words differ.
 
 Hint: Use `zip` to loop through the corresponding letters of the words.
-
-```python
-
-```
 
 ### Exercise
 
@@ -1041,86 +1017,6 @@ Write a program that finds all of the metathesis pairs in the word list.
 Hint: The words in a metathesis pair must be anagrams of each other.
 
 Credit: This exercise is inspired by an example at <http://puzzlers.org>.
-
-```python
-
-```
-
-```text
-aerologies areologies
-antimonies antinomies
-bedrugging begrudging
-certification rectification
-certifications rectifications
-certifiers rectifiers
-certifying rectifying
-certitudes rectitudes
-concerting concreting
-conservation conversation
-conservations conversations
-conserving conversing
-deification edification
-deifications edifications
-denotation detonation
-denotations detonations
-discanting distancing
-dissention distension
-dissentions distensions
-dormancies mordancies
-livenesses vilenesses
-frumenties furmenties
-garmenting margenting
-lamenesses malenesses
-limestones milestones
-misdealing misleading
-molarities moralities
-monarchies nomarchies
-monologies nomologies
-performing preforming
-portending protending
-presetting pretesting
-questionnaire questionniare
-questionnaires questionniares
-regelating relegating
-repertoires repertories
-rowdinesses wordinesses
-sepulchers sepulchres
-solitaires solitaries
-spotlights stoplights
-```
-
-```python
-
-```
-
-```python
-
-```
-
-```python
-
-```
-
-```python
-
-```
-
-```python
-
-```
-
-```text
-wranglers wanglers anglers angers agers ages age ae a 
-wrappings wrapping rapping raping aping ping pig pi i 
-carrousels carousels carouses arouses arouse arose arse are ae a 
-completing competing compting comping coping oping ping pig pi i 
-insolating isolating solating slating sating sting ting tin in i 
-restarting restating estating stating sating sting ting tin in i 
-staunchest stanchest stanches stances stanes sanes anes ane ae a 
-stranglers strangers stranger strange strang stang tang tag ta a 
-twitchiest witchiest withiest withies withes wites wits its is i 
-complecting completing competing compting comping coping oping ping pig pi i 
-```
 
 [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
 

@@ -159,10 +159,6 @@ If you include at least part of the sentence the error appears in, that
 makes it easy for me to search. Page and section numbers are fine, too,
 but not quite as easy to work with. Thanks!
 
-```python
-
-```
-
 [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
 
 Copyright 2024 [Allen B. Downey](https://allendowney.com)

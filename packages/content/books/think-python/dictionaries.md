@@ -696,10 +696,6 @@ Let's see if we can find one longer than `unpredictably`.
 
 Write a function named `has_duplicates` that takes a sequence -- like a list or string -- as a parameter and returns `True` if there is any element that appears in the sequence more than once.
 
-```python
-
-```
-
 ### Exercise
 
 Write a function called `find_repeats` that takes a dictionary that maps from each key to a counter, like the result from `value_counts`.
@@ -717,10 +713,6 @@ def find_repeats(counter):
     return []
 ```
 
-```python
-
-```
-
 ### Exercise
 
 Suppose you run `value_counts` with two different words and save the results in two dictionaries.
@@ -735,18 +727,6 @@ Write a function called `add_counters` that takes two dictionaries like this and
 
 There are many ways to solve this problem.
 Once you have a working solution, consider asking a virtual assistant for different solutions.
-
-```python
-
-```
-
-```python
-
-```
-
-```text
-{'b': 1, 'r': 3, 'o': 3, 'n': 1, 't': 2, 's': 4, 'a': 4, 'u': 4, 'p': 1}
-```
 
 ### Exercise
 
@@ -784,19 +764,11 @@ second
 Write a function called `is_interlocking` that takes a word as an argument and returns `True` if it can be split into two interlocking words.
 
 ```python
-
-```
-
-```python
 for word in word_list:
     if len(word) >= 8 and is_interlocking(word):
         first = word[0::2]
         second = word[1::2]
         print(word, first, second)
-```
-
-```python
-
 ```
 
 [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)

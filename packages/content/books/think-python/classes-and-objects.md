@@ -609,10 +609,6 @@ def __eq__(self, other):
     return None
 ```
 
-```python
-
-```
-
 You can use these examples to test your code.
 
 ```python
@@ -676,10 +672,6 @@ You can use the following outline to get started.
         return Point(0, 0)
 ```
 
-```python
-
-```
-
 You can use the following examples to test your code and draw the result.
 
 ```python
@@ -734,10 +726,6 @@ You can use the following outline to get started.
         return Point(0, 0)
 ```
 
-```python
-
-```
-
 You can use the following example to test your code.
 
 ```python
@@ -786,10 +774,6 @@ You can use this outline to get started.
         return []
 ```
 
-```python
-
-```
-
 You can use the following example to test your code.
 
 ```python
@@ -831,10 +815,6 @@ def draw_circle(radius):
     for i in range(n):
         forward(length)
         left(angle)
-```
-
-```python
-
 ```
 
 You can use the following example to test your code.

@@ -83,10 +83,6 @@ Functional programming requires a different kind of thinking, which changes the 
 
 Good luck!
 
-```python
-
-```
-
 [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
 
 Copyright 2024 [Allen B. Downey](https://allendowney.com)

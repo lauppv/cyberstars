@@ -201,6 +201,9 @@ async function draftChapter(number: number, cells: Cell[]): Promise<Draft> {
       continue;
     }
     if (cell.cell_type !== 'code') continue;
+    // An exercise's cell with its code taken out shows nothing online, not
+    // even the output of the solution it kept
+    if (!source.trim()) continue;
     // Blank lines around the code don't show online (Pygments drops them)
     const code = source.replace(/^\n+/, '');
     if (!tags.includes('remove-input')) blocks.push(fenced('python', code));

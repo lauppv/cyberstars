@@ -831,10 +831,6 @@ If the third parameter is `None`, it should display the lines rather than write 
 
 Consider asking a virtual assistant for help, but if you do, tell it not to use a `with` statement or a `try` statement.
 
-```python
-
-```
-
 ### Exercise
 
 "Wordle" is an online word game where the objective is to guess a five-letter word in six or fewer attempts.
@@ -848,30 +844,11 @@ As a different example, suppose you have guessed the words `SPADE` and `CLERK`, 
 Of the words in the word list, how many could be the target word?
 Write a function called `check_word` that takes a five-letter word and checks whether it could be the target word, given these guesses.
 
-```python
-
-```
-
 You can use any of the functions from the previous chapter, like `uses_any`.
 
 ### Exercise
 
 Continuing the previous exercise, suppose you guess the work `TOTEM` and learn that the `E` is *still* not in the right place, but the `M` is. How many words are left?
-
-```python
-
-```
-
-```python
-
-```
-
-```text
-begum
-enzym
-genom
-venom
-```
 
 ### Exercise
 
@@ -883,26 +860,6 @@ In particular, he says it is "shameless in its repetition of the same adjective,
 To see whether his objection is valid, let's count the number number of lines that contain the word `pale` in any form, including `pale`, `pales`, `paled`, and `paleness`, as well as the related word `pallor`. 
 Use a single regular expression that matches any of these words.
 As an additional challenge, make sure that it doesn't match any other words, like `impale` -- you might want to ask a virtual assistant for help.
-
-```python
-
-```
-
-```python
-
-```
-
-```text
-239
-```
-
-```python
-
-```
-
-```text
-223
-```
 
 [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
 

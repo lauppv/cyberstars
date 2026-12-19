@@ -816,38 +816,6 @@ Use integer division and the modulus operator to compute the number of days sinc
 
 You can read more about the `time` module at <https://docs.python.org/3/library/time.html>.
 
-```python
-
-```
-
-```text
-19865.0
-```
-
-```python
-
-```
-
-```text
-16.0
-```
-
-```python
-
-```
-
-```text
-6.0
-```
-
-```python
-
-```
-
-```text
-41.84661340713501
-```
-
 ### Exercise
 
 If you are given three sticks, you may or may not be able to arrange
@@ -885,14 +853,6 @@ recurse(3, 0)
 6
 ```
 
-```python
-
-```
-
-```text
-'Adds up the numbers from 1 to `n`\n\nn: integer\ns: the sum of the numbers so far\n'
-```
-
 ### Exercise
 
 The following exercises use the `jupyturtle` module, described in Chapter 4.
@@ -919,12 +879,6 @@ def draw(length):
         back(length)
 ```
 
-```python
-
-```
-
-![Drawing](pictures/chap05-2.svg)
-
 ### Exercise
 
 Ask a virtual assistant "What is the Koch curve?"
@@ -950,10 +904,6 @@ The exception is if `x` is less than `5` -- in that case, you can just draw a st
 
 Write a function called `koch` that takes `x` as an argument and draws a Koch curve with the given length.
 
-```python
-
-```
-
 The result should look like this:
 
 ```python
@@ -961,7 +911,7 @@ make_turtle(delay=0)
 koch(120)
 ```
 
-![Drawing](pictures/chap05-3.svg)
+![Drawing](pictures/chap05-2.svg)
 
 ### Exercise
 
@@ -975,10 +925,6 @@ As an example, ask a VA for a program that draws a Sierpiński triangle.
 The code you get should be a good starting place, but you might have to do some debugging.
 If the first attempt doesn't work, you can tell the VA what happened and ask for help -- or you can debug it yourself.
 
-```python
-
-```
-
 Here's what the result might look like, although the version you get might be different.
 
 ```python
@@ -987,11 +933,7 @@ make_turtle(delay=0, height=200)
 draw_sierpinski(100, 3)
 ```
 
-![Drawing](pictures/chap05-4.svg)
-
-```python
-
-```
+![Drawing](pictures/chap05-3.svg)
 
 [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
 

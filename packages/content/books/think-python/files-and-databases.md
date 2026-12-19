@@ -866,10 +866,6 @@ def replace_all(old, new, source_path, dest_path):
     
 ```
 
-```python
-
-```
-
 To test your function, read the file `photos/notes.txt`, replace `'photos'` with `'images'`, and write the result to the file `photos/new_notes.txt`.
 
 ### Exercise
@@ -878,10 +874,6 @@ In [a previous section](#storing-data-structures), we used the `shelve` module t
 To finish the example, write a function called `add_word` that takes as arguments a string and a shelf object.
 
 It should sort the letters of the word to make a key, then check whether the key is already in the shelf. If not, it should make a list that contains the new word and add it to the shelf. If so, it should append the new word to the existing value.
-
-```python
-
-```
 
 ### Exercise
 
@@ -905,21 +897,9 @@ I'll suggest some functions to write first, then we'll bring it all together.
 
 1. To identify image files, write a function called `is_image` that takes a path and a list of file extensions, and returns `True` if the path ends with one of the extensions in the list. Hint: Use `os.path.splitext` -- or ask a virtual assistant to write this function for you.
 
-```python
-
-```
-
 2. Write a function called `add_path` that takes as arguments a path and a shelf. It should use `md5_digest` to compute a digest of the file contents. Then it should update the shelf, either creating a new item that maps from the digest to a list containing the path, or appending the path to the list if it exists.
 
-```python
-
-```
-
 3. Write a version of `walk` called `walk_images` that takes a directory and walks through the files in the directory and its subdirectories. For each file, it should use `is_image` to check whether it's an image file and `add_path` to add it to the shelf.
-
-```python
-
-```
 
 When everything is working, you can use the following program to create the shelf, search the `photos` directory and add paths to the shelf, and then check whether there are multiple files with the same digest.
 
@@ -934,18 +914,6 @@ for digest, paths in db.items():
 
 You should find one pair of files that have the same digest.
 Use `same_contents` to check whether they contain the same data.
-
-```python
-
-```
-
-```text
-True
-```
-
-```python
-
-```
 
 [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
 
