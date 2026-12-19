@@ -571,12 +571,10 @@ class Converter {
       } else if (node.role === 'L') {
         out.push(this.list(node, out.at(-1)));
       } else if (node.role === 'BOOK Note') {
-        out.push(
-          note(
-            '',
-            run((el) => el.role === 'BOOK Note').map((el) => this.inline(el)),
-          ),
-        );
+        const paragraphs = run((el) => el.role === 'BOOK Note').map((el) => this.inline(el));
+        // A tip or a warning says so first
+        const kind = /^(Tip|Warning)\b/.exec(plainText(paragraphs[0]))?.[1].toUpperCase() ?? 'NOTE';
+        out.push(note('', paragraphs, kind));
       } else if (node.role === 'BOOK Quotation') {
         const quote = run((el) => el.role === 'BOOK Quotation').map((el) => this.inline(el));
         out.push(quote.map((p) => `> ${p}`).join('\n>\n'));
@@ -625,8 +623,8 @@ function findAll(node: StructElement, role: string): StructElement[] {
 }
 
 // A note: GitHub's alert, with the box's title when it has one
-function note(title: string, blocks: string[]): string {
-  const lines = [`[!NOTE]${title ? ` ${title}` : ''}`, ...blocks.join('\n\n').split('\n')];
+function note(title: string, blocks: string[], kind = 'NOTE'): string {
+  const lines = [`[!${kind}]${title ? ` ${title}` : ''}`, ...blocks.join('\n\n').split('\n')];
   return lines.map((line) => (line ? `> ${line}` : '>')).join('\n');
 }
 
