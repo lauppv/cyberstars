@@ -175,7 +175,7 @@ Open to everyone since 2026-11-15, in English and Romanian: a run and the code c
 | Method | Endpoint                                   | Auth  | Description                                                                                           |
 | ------ | ------------------------------------------ | ----- | ----------------------------------------------------------------------------------------------------- |
 | POST   | `/api/projects/:language/:slug/run`        | Owner | Run the project's tests (`{ code, lang }`); a pass finishes it for a student. 10/min                  |
-| GET    | `/api/projects/:language/:slug/demo-input` | No    | The input the demo plays into the finished program (`?lang=`), a visible test's. 60/min/IP            |
+| GET    | `/api/projects/:language/:slug/demo-input` | No    | The example input the demo pastes into the finished program (`?lang=`), a visible test's. 60/min/IP   |
 | GET    | `/api/projects/checks`                     | Yes   | The steps the student ticked                                                                          |
 | PUT    | `/api/projects/:language/:slug/steps/:id`  | Yes   | Tick or untick a step (only the student's note, never graded)                                         |
 | GET    | `/api/projects/:language/:slug/langs`      | Yes   | The languages the student has work in on the project                                                  |
