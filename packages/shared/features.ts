@@ -10,7 +10,8 @@ export type FeatureKey =
   | 'webDevelopment'
   | 'gitCourse'
   | 'embeddedCourse'
-  | 'projects';
+  | 'projects'
+  | 'books';
 
 // Features that are "preview": live in the code, but on production only ADMINs
 // can reach them; everyone else sees a "Coming Soon" treatment and the routes
@@ -36,6 +37,10 @@ export const PREVIEW_FEATURES: PreviewFlags<FeatureKey> = {
   // (isClosedCourse), and its build route (#750) answers them only
   embeddedCourse: true,
   projects: false,
+  // The Books (/books, #827): while in preview the sidebar row and the pages
+  // open for admins and the founder only; the book of a course in preview
+  // stays hidden like the course (isClosedCourse)
+  books: true,
 };
 
 // Shared access rule (the access package's, over CyberStars' features and its
