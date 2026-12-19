@@ -520,7 +520,7 @@ class Converter {
 
   // A paragraph of code alone that runs over several lines: its lines as
   // the book breaks them, which code inside a paragraph would join
-  codeParagraph(node: StructElement): string[] | undefined {
+  codeParagraph(node: StructElement, wraps = true): string[] | undefined {
     const onlyCode = (el: StructElement): boolean =>
       CODE.has(el.role) ||
       el.kids.every((kid) => {
@@ -533,7 +533,7 @@ class Converter {
         return true;
       });
     if (!onlyCode(node) || !this.glyphs(node).some((g) => g.str.trim())) return undefined;
-    const lines = this.codeLines([node], true);
+    const lines = this.codeLines([node], wraps);
     return lines.length > 1 ? lines : undefined;
   }
 
@@ -560,8 +560,13 @@ class Converter {
         el.role === 'Span' ||
         el.role === 'BOOK Boxout Text Body'
       ) {
-        // A cell is narrow, so its lines are where the code ran out of room
-        lines.push(this.inline(el));
+        // A paragraph of code alone keeps the book's lines (one form of an
+        // expression a line), but a cell is narrow: a line it cut is named
+        // in LISTING_CUTS, as a listing's is. Words run on over its lines
+        const code = this.codeParagraph(el, false);
+        if (code)
+          lines.push(...code.filter((line) => line.trim()).map((line) => codeSpan(line.trim())));
+        else lines.push(this.inline(el));
       } else {
         throw new Error(`a ${el.role} in a table's cell`);
       }
@@ -811,6 +816,7 @@ const PDFTOTEXT_READS: Record<string, [pdftotext: string, book: string][]> = {
 // marks no cut, nor the space it may stand on, and a listing's output is
 // as wide: each is named, a space before `↵` where the book has one
 const LISTING_CUTS: Record<string, string[]> = {
+  'advanced-keyboard-tricks': ['Alt-↵Backspace'],
   'archiving-and-backup': [
     "--wildcards 'home/me/pla↵yground/dir-*/file-A'",
     "'file-A' -exec tar rf ↵playground.tar",
@@ -835,6 +841,8 @@ const LISTING_CUTS: Record<string, string[]> = {
     'groff -mandoc > ↵~/Desktop/ls.ps',
     '-f distros-tbl↵.sed',
   ],
+  networking: ['ubuntu-24.04-desktop-↵amd64.iso'],
+  'package-management': ['apt, apt-get, ↵aptitude'],
   printing: ['nroff -P -c -man ↵| cat', '-o page-left=36 ↵-o cpi=12', '~/Desktop/ls.ps -L ↵66'],
   redirection: ['>> logfile.txt; ↵command3', '| tail -n +6 > ↵text.txt'],
   'regular-expressions': [

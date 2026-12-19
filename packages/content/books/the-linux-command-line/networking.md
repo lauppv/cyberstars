@@ -203,11 +203,9 @@ ubuntu-24.04-desktop-amd64.iso
 ftp> lcd Desktop
 Local directory now /home/me/Desktop
 ftp> get ubuntu-24.04-desktop-amd64.iso
-local: ubuntu-24.04-desktop-amd64.iso remote: ubuntu-24.04-desktop-
-amd64.iso
+local: ubuntu-24.04-desktop-amd64.iso remote: ubuntu-24.04-desktop-amd64.iso
 200 PORT command successful. Consider using PASV.
-150 Opening BINARY mode data connection for ubuntu-24.04-desktop-
-amd64.iso (733079552 bytes).
+150 Opening BINARY mode data connection for ubuntu-24.04-desktop-amd64.iso (733079552 bytes).
 226 File send OK.
 733079552 bytes received in 68.56 secs (10441.5 kB/s)
 ftp> bye

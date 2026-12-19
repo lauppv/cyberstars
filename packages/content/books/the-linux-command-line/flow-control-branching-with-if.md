@@ -228,7 +228,7 @@ Table 27-2 lists the expressions used to evaluate strings:
 | `string` | *string* is not null. |
 | `-n string` | The length of *string* is greater than zero. |
 | `-z string` | The length of *string* is zero. |
-| `string1 = string2 string1 == string2` | *string1* and *string2* are equal. Single or double equal signs may be used. The use of double equal signs is supported by `bash` and is generally preferred, but it is not POSIX compliant. |
+| `string1 = string2`<br>`string1 == string2` | *string1* and *string2* are equal. Single or double equal signs may be used. The use of double equal signs is supported by `bash` and is generally preferred, but it is not POSIX compliant. |
 | `string1 != string2` | *string1* and *string2* are not equal. |
 | `string1 > string2` | *string1* sorts after *string2*. |
 | `string1 < string2` | *string1* sorts before *string2*. |
