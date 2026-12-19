@@ -585,7 +585,9 @@
   background: var(--surface);
 }
 
-/* Pictures with their caption */
+/* Pictures with their caption. A book's diagrams are drawn for a white page,
+   their labels often dark on a transparent ground, so a picture lies on
+   white; one that paints its own ground covers it */
 .book-figure {
   text-align: center;
 }
@@ -595,6 +597,7 @@
   max-width: 100%;
   height: auto;
   margin: 0 auto;
+  background: #fff;
 }
 
 .book-figure figcaption {
