@@ -1,0 +1,16 @@
+{
+  "title": "Rezolvarea problemelor cu algoritmi și structuri de date în Python",
+  "translators": ["echipa CyberStars, cu ajutorul AI"],
+  "date": "2026-12-19",
+  "chapters": {
+    "preface": "Prefață la edițiile interactive",
+    "introduction": "Introducere",
+    "algorithm-analysis": "Analiza algoritmilor",
+    "basic-data-structures": "Structuri de date de bază",
+    "recursion": "Recursivitate",
+    "searching-and-sorting": "Căutare și sortare",
+    "trees-and-tree-algorithms": "Arbori și algoritmi pe arbori",
+    "graphs-and-graphing-algorithms": "Grafuri și algoritmi pe grafuri",
+    "advanced-topics": "Subiecte avansate"
+  }
+}
