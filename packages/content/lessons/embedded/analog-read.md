@@ -57,7 +57,8 @@ You don't need `pinMode` for `analogRead`. The analog pins listen by themselves.
 
 ### analogRead and analogWrite
 
-The names are like brothers, but they speak different languages. `analogRead` gives 0 to 1023. `analogWrite` takes 0 to 255. If you want to send a reading to a motor or a lamp,
+The names are like brothers, but they speak different languages. `analogRead` gives 0 to
+1023. `analogWrite` takes 0 to 255. If you want to send a reading to a motor or a lamp,
 divide it by 4 first: 1023 / 4 is 255, and 512 / 4 is 128, half power for half the light.
 
 Your `drive()` function hands its numbers to `analogWrite`, so it speaks the small
