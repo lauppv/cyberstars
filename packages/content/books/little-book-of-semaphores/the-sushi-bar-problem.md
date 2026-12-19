@@ -64,7 +64,7 @@ Hint: neither solution uses any additional variables.
 
 The only reason a waiting customer has to reacquire the mutex is to update the state of `eating` and `waiting`, so one way to solve the problem is to make the departing customer, who already has the mutex, do the updating.
 
-```text numbers title="Sushi bar solution \#1"
+```text numbers title="Sushi bar solution #1"
 mutex.wait()
 if must_wait:
     waiting += 1
@@ -96,7 +96,7 @@ A drawback of this approach is that it is a little more difficult to confirm tha
 
 Reek’s alternative solution is based on the counterintuitive notion that we can transfer a mutex from one thread to another! In other words, one thread can acquire a lock and then another thread can release it. As long as both threads understand that the lock has been transferred, there is nothing wrong with this.
 
-```text numbers title="Sushi bar solution \#2"
+```text numbers title="Sushi bar solution #2"
 mutex.wait()
 if must_wait:
     waiting += 1

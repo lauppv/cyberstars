@@ -137,8 +137,11 @@ function transform(blocks: Node[]): Node[] {
           if (other.length) throw new Error(`code of a kind not known: ${other.join(' ')}`);
           const title = pairs
             .find(([key]) => key === 'title')?.[1]
-            // A LaTeX word in a title is the word, as plain text
-            .replace(/\{\\tt (\w+)\}/g, '$1');
+            // A LaTeX word in a title is the word, as plain text, and an
+            // escaped character the character, as online
+            .replace(/\{\\tt (\w+)\}/g, '$1')
+            .replace(/\\([#_&%$])/g, '$1');
+          if (title?.includes('\\')) throw new Error(`LaTeX left in a title: ${title}`);
           for (const [key, value] of pairs) {
             if (key !== 'title' && !(key === 'escapeinside' && value === '')) {
               throw new Error(`code with ${key}="${value}"`);

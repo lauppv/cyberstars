@@ -83,7 +83,7 @@ If there are only four philosophers at the table, then in the worst case each on
 
 We can control the number of philosophers at the table with a Multiplex named `footman` that is initialized to 4. Then the solution looks like this:
 
-```text numbers title="Dining philosophers solution \#1"
+```text numbers title="Dining philosophers solution #1"
 def get_forks(i):
     footman.wait()
     fork[right(i)].wait()

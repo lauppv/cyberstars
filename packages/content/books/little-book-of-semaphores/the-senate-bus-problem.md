@@ -70,7 +70,7 @@ Puzzle: can you find a solution to this problem using the “I’ll do it for yo
 
 Grant Hutchins came up with this solution, which uses fewer variables than the previous one, and doesn’t involve passing around any mutexes. Here are the variables:
 
-```text numbers title="Bus problem solution \#2 (initialization)"
+```text numbers title="Bus problem solution #2 (initialization)"
 waiting = 0
 mutex = Semaphore(1)
 bus = Semaphore(0)
