@@ -6,7 +6,11 @@ In this chapter, we will continue our look at flow control. In Chapter 28, we co
 
 In `bash`, the multiple-choice compound command is called case. It has the following syntax:
 
-`case word in [pattern [| pattern]...) commands ;;]... esac`
+```text
+case word in
+      [pattern [| pattern]...) commands ;;]...
+esac
+```
 
 If we look at the `read-menu` program from Chapter 28, we see the logic used to act on a user’s selection.
 

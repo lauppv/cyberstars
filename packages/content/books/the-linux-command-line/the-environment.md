@@ -437,7 +437,12 @@ Ah, much better! With our changes complete, press `Ctrl-o` to save the modified 
 >
 > You will often see lines in configuration files that are *commented out* to prevent them from being used by the affected program. This is done to give the reader suggestions for possible configuration choices or examples of correct configuration syntax. For example, the `.bashrc` file of Ubuntu 24.04 contains these lines:
 >
-> `# some more ls aliases #alias ll='ls -alF' #alias la='ls -A' #alias l='ls -CF'`
+> ```text
+> # some more ls aliases
+> #alias ll='ls -alF'
+> #alias la='ls -A'
+> #alias l='ls -CF'
+> ```
 >
 > The last three lines are valid alias definitions that have been commented out. If you remove the leading “#” symbols from these three lines, a technique called *uncommenting*, you will activate the aliases. Conversely, if you add a “#” symbol to the beginning of a line, you can deactivate a configuration line while preserving the information it contains.
 

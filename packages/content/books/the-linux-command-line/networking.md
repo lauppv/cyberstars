@@ -403,7 +403,12 @@ Notice the use of the single quotes in the command above. This is done because w
 >
 > Perhaps the most common use of this feature is to allow X Window system traffic to be transmitted. On a system still running an X server (rather than a modern system using Wayland), it is possible to launch and run an X client program (a graphical application) on a remote system and have its display appear on the local system. It’s easy to do; here’s an example. Let’s say we are sitting at a Linux system called `linuxbox` that is running an X server, and we want to run the `xload` program on a remote system named `remote-sys` to see the program’s graphical output on our local system. We could do this:
 >
-> `[me@linuxbox ~]$ ssh -X remote-sys me@remote-sys's password: Last login: Mon Sep 08 13:23:11 2025 [me@remote-sys ~]$ xload`
+> ```text
+> [me@linuxbox ~]$ ssh -X remote-sys
+> me@remote-sys's password:
+> Last login: Mon Sep 08 13:23:11 2025
+> [me@remote-sys ~]$ xload
+> ```
 >
 > After the `xload` command is executed on the remote system, its window appears on the local system. On some systems, you may need to use the “-Y” option rather than the “-X” option to do this.
 

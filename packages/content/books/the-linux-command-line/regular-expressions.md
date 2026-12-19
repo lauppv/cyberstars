@@ -142,7 +142,11 @@ Here we searched the list of files for the string `zip` located at the beginning
 >
 > Did you know that your Linux system contains a dictionary? It does. Take a look in the /usr/share/dict directory and you might find one or several. The dictionary files located there are just long lists of words, one per line, arranged in alphabetical order. On my system, the `words` file contains just over 98,500 words. To find possible answers to my wife’s crossword puzzle question, we could do this:
 >
-> `[me@linuxbox ~]$ grep -i '^..j.r$' /usr/share/dict/words Major major`
+> ```text
+> [me@linuxbox ~]$ grep -i '^..j.r$' /usr/share/dict/words
+> Major
+> major
+> ```
 >
 > Using this regular expression, we can find all the words in our dictionary file that are five letters long and have a `j` in the third position and an `r` in the last position.
 
@@ -307,7 +311,23 @@ Remember, however, that this is not an example of a regular expression; rather, 
 >
 > To see the locale settings, use the locale command.
 >
-> `[me@linuxbox ~]$ locale LANG=en_US.UTF-8 LC_CTYPE="en_US.UTF-8" LC_NUMERIC="en_US.UTF-8" LC_TIME="en_US.UTF-8" LC_COLLATE="en_US.UTF-8" LC_MONETARY="en_US.UTF-8" LC_MESSAGES="en_US.UTF-8" LC_PAPER="en_US.UTF-8" LC_NAME="en_US.UTF-8" LC_ADDRESS="en_US.UTF-8" LC_TELEPHONE="en_US.UTF-8" LC_MEASUREMENT="en_US.UTF-8" LC_IDENTIFICATION="en_US.UTF-8" LC_ALL=`
+> ```text
+> [me@linuxbox ~]$ locale
+> LANG=en_US.UTF-8
+> LC_CTYPE="en_US.UTF-8"
+> LC_NUMERIC="en_US.UTF-8"
+> LC_TIME="en_US.UTF-8"
+> LC_COLLATE="en_US.UTF-8"
+> LC_MONETARY="en_US.UTF-8"
+> LC_MESSAGES="en_US.UTF-8"
+> LC_PAPER="en_US.UTF-8"
+> LC_NAME="en_US.UTF-8"
+> LC_ADDRESS="en_US.UTF-8"
+> LC_TELEPHONE="en_US.UTF-8"
+> LC_MEASUREMENT="en_US.UTF-8"
+> LC_IDENTIFICATION="en_US.UTF-8"
+> LC_ALL=
+> ```
 >
 > To change the locale to use the traditional Unix behaviors, set the LANG variable to `POSIX.`
 >

@@ -599,17 +599,29 @@ In some ways, `join` is like `paste` in that it adds columns to a file, but it u
 
 To see how a join operation is used in a relational database, let’s imagine a small database consisting of two tables, each containing a single record. The first table, called CUSTOMERS, has three fields: a customer number (CUSTNUM), the customer’s first name (FNAME), and the customer’s last name (LNAME):
 
-`CUSTNUM FNAME LNAME ======== ===== ====== 4681934 John Smith`
+```text
+CUSTNUM   FNAME     LNAME
+========  =====     ======
+4681934   John      Smith
+```
 
 The second table is called ORDERS and contains four fields: an order number (ORDERNUM), the customer number (CUSTNUM), the quantity (QUAN), and the item ordered (ITEM).
 
-`ORDERNUM CUSTNUM QUAN ITEM ======== ======= ==== ==== 3014953305 4681934 1 Blue Widget`
+```text
+ORDERNUM       CUSTNUM   QUAN ITEM
+========       =======   ==== ====
+3014953305     4681934   1    Blue Widget
+```
 
 Note that both tables share the field CUSTNUM. This is important, because it allows a relationship between the tables.
 
 Performing a join operation would allow us to combine the fields in the two tables to achieve a useful result, such as preparing an invoice. Using the matching values in the CUSTNUM fields of both tables, a join operation could produce the following:
 
-`FNAME LNAME QUAN ITEM ===== ===== ==== ==== John Smith 1 Blue Widget`
+```text
+FNAME     LNAME     QUAN ITEM
+=====     =====     ==== ====
+John      Smith     1    Blue Widget
+```
 
 To demonstrate the `join` program, we’ll need to make a couple of files with a shared key. To do this, we will use our `distros-by-date.txt` file. From this file, we will construct two additional files. One contains the release dates (which will be our shared key for this demonstration) and the release names, as shown here
 
@@ -927,11 +939,17 @@ Here *dos\_file* is the file to be converted and *unix\_file* is the result. Thi
 > [!NOTE] ROT13: The Not-So-Secret Decoder Ring
 > One amusing use of `tr` is to perform *ROT13 encoding* of text. ROT13 is a trivial type of encryption based on a simple substitution cipher. Calling ROT13 “encryption” is being generous; “text obfuscation” is more accurate. It is used sometimes on text to obscure potentially offensive content. The method simply moves each character 13 places up the alphabet. Since this is halfway up the possible 26 characters, performing the algorithm a second time on the text restores it to its original form. Use the following to perform this encoding with `tr`:
 >
-> `echo "secret text" | tr a-zA-Z n-za-mN-ZA-M frperg grkg`
+> ```text
+> echo "secret text" | tr a-zA-Z n-za-mN-ZA-M
+> frperg grkg
+> ```
 >
 > Performing the same procedure a second time results in the following translation:
 >
-> `echo "frperg grkg" | tr a-zA-Z n-za-mN-ZA-M secret text`
+> ```text
+> echo "frperg grkg" | tr a-zA-Z n-za-mN-ZA-M
+> secret text
+> ```
 >
 > A number of email programs and Usenet news readers support ROT13 encoding. Wikipedia contains a good article on the subject:
 >

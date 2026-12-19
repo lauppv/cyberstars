@@ -8,7 +8,11 @@ A `for` loop is implemented, naturally enough, with the for compound command. In
 
 The original `for` command’s syntax is as follows:
 
-`for variable [in words]; do commands done`
+```text
+for variable [in words]; do
+      commands
+done
+```
 
 Here, `variable` is the name of a variable that will increment during the execution of the loop, `words` is an optional list of items that will be sequentially assigned to `variable`, and `commands` are the commands that are to be executed on each iteration of the loop.
 
@@ -125,13 +129,23 @@ As we can see, we have changed the outermost loop to use `for` in place of `whil
 
 Recent versions of `bash` have added a second form of `for` command syntax, one that resembles the form found in the C programming language. Many other languages support this form as well.
 
-`for (( expression1; expression2; expression3 )); do commands done`
+```text
+for (( expression1; expression2; expression3 )); do
+      commands
+done
+```
 
 Here `expression1`, `expression2`, and `expression3` are arithmetic expressions and `commands` are the commands to be performed during each iteration of the loop.
 
 In terms of behavior, this form is equivalent to the following construct:
 
-`(( expression1 )) while (( expression2 )); do commands (( expression3 )) done`
+```text
+(( expression1 ))
+while (( expression2 )); do
+      commands
+      (( expression3 ))
+done
+```
 
 `expression1` is used to initialize conditions for the loop, `expression2` is used to determine when the loop is finished, and `expression3` is carried out at the end of each iteration of the loop.
 

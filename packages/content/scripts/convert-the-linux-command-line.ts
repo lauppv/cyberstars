@@ -300,6 +300,8 @@ const CODE_LINE = 13.05;
 // 108pt (`readText` checks it)
 const MARGIN = 72.1;
 const ODD_PAGE_SHIFT = 36;
+// How wide the text is, from its left edge
+const TEXT_WIDTH = 468;
 
 class Converter {
   // The words a soft hyphen split at the end of a line, as pdftotext writes
@@ -399,8 +401,11 @@ class Converter {
 
   // A block of code, its lines and columns as printed: the book's
   // typewriter letters are all one width, so a letter's place on the page
-  // gives its column, and a tab's room becomes spaces
-  codeLines(nodes: StructElement[]): string[] {
+  // gives its column, and a tab's room becomes spaces. With `wraps`, a line
+  // that ends less than eight letters short of the text's right edge ran
+  // out of room, and goes on on the next: the book's own breaks come well
+  // before it
+  codeLines(nodes: StructElement[], wraps = false): string[] {
     const glyphs = nodes.flatMap((node) => this.glyphs(node));
     const lines: Glyphs[][] = [];
     for (const g of glyphs) {
@@ -432,15 +437,41 @@ class Converter {
     // between two lines on a page says it is there. One on a page break
     // leaves no room to see
     const out: string[] = [];
+    let wrapped = false;
     lines.forEach((line, i) => {
       const above = lines[i - 1];
-      if (above?.[0].page === line[0].page) {
-        const steps = Math.round((above[0].y - line[0].y) / CODE_LINE);
-        for (let n = 1; n < steps; n++) out.push('');
+      if (wrapped) {
+        out.push(`${out.pop()} ${text(line).trimStart()}`);
+      } else {
+        if (above?.[0].page === line[0].page) {
+          const steps = Math.round((above[0].y - line[0].y) / CODE_LINE);
+          for (let n = 1; n < steps; n++) out.push('');
+        }
+        out.push(text(line));
       }
-      out.push(text(line));
+      const end = Math.max(...line.map((g) => x(g) + g.width));
+      wrapped = wraps && end > MARGIN + TEXT_WIDTH - 8 * letter;
     });
     return out.filter((line, i, all) => line || (i > 0 && i < all.length - 1));
+  }
+
+  // A paragraph of code alone that runs over several lines: its lines as
+  // the book breaks them, which code inside a paragraph would join
+  codeParagraph(node: StructElement): string[] | undefined {
+    const onlyCode = (el: StructElement): boolean =>
+      CODE.has(el.role) ||
+      el.kids.every((kid) => {
+        if (kid.kind === 'content')
+          return (this.text.content.get(`${kid.page}:${kid.mcid}`) ?? []).every(
+            (g) => !g.str.trim(),
+          );
+        if (kid.kind === 'element')
+          return kid.role !== 'Figure' && kid.role !== 'Div' && onlyCode(kid);
+        return true;
+      });
+    if (!onlyCode(node) || !this.glyphs(node).some((g) => g.str.trim())) return undefined;
+    const lines = this.codeLines([node], true);
+    return lines.length > 1 ? lines : undefined;
   }
 
   // A cell's or a list item's text on one line: its paragraphs and lines
@@ -466,6 +497,7 @@ class Converter {
         el.role === 'Span' ||
         el.role === 'BOOK Boxout Text Body'
       ) {
+        // A cell is narrow, so its lines are where the code ran out of room
         lines.push(this.inline(el));
       } else {
         throw new Error(`a ${el.role} in a table's cell`);
@@ -599,7 +631,9 @@ class Converter {
       } else if (PARAGRAPH.has(node.role)) {
         // A paragraph that holds a table is the box's frame
         const tables = findAll(node, 'Table');
+        const code = this.codeParagraph(node);
         if (tables.length) out.push(...tables.map((t) => this.table(t)));
+        else if (code) out.push(fence(code.join('\n')));
         else out.push(this.inline(node));
       } else {
         throw new Error(`a ${node.role} in a chapter`);
@@ -617,7 +651,8 @@ class Converter {
         const words = this.inline(node);
         return [...(words ? [words] : []), ...tables.map((t) => this.table(t))];
       }
-      return [this.inline(node)];
+      const code = this.codeParagraph(node);
+      return [code ? fence(code.join('\n')) : this.inline(node)];
     });
   }
 }

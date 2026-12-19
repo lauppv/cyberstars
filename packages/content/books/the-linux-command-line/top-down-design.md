@@ -76,11 +76,21 @@ _EOF_
 
 We could create these additional commands in two ways. We could write three separate scripts and place them in a directory listed in our PATH, or we could embed the scripts within our program as *shell functions*. As we have mentioned, shell functions are “mini-scripts” that are located inside other scripts and can act as autonomous programs. Shell functions have two common syntactic forms. First, here is the more formal form:
 
-`function name { commands return }`
+```text
+function name {
+     commands
+     return
+}
+```
 
 Here is a simpler (and generally preferred) form:
 
-`name () { commands return }`
+```text
+name () {
+     commands
+     return
+}
+```
 
 In this example, *name* is the name of the function and *commands* is a series of commands contained within the function. Both forms are equivalent and may be used interchangeably. The following is a script that demonstrates the use of a shell function:
 
@@ -358,7 +368,12 @@ We use the du command with the `-sh` options to perform this task. This, however
 > [!NOTE] Shell Functions In Your `.bashrc` File
 > Shell functions make excellent replacements for aliases, and are actually the preferred method of creating small commands for personal use. Aliases are limited in the kind of commands and shell features they support, whereas shell functions allow anything that can be scripted. For example, if we liked the `report_disk_space` shell function that we developed for our script, we could create a similar function named `ds` for our .bashrc file:
 >
-> `ds () { echo “Disk Space Utilization For $HOSTNAME” df -h }`
+> ```text
+> ds () {
+>    echo “Disk Space Utilization For $HOSTNAME”
+>    df -h
+> }
+> ```
 
 ## Summing Up
 

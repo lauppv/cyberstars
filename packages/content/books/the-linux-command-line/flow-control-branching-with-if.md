@@ -47,7 +47,15 @@ In this example, we execute the command twice, once with the value of `x` set to
 
 The `if` compound command has the following syntax, where *commands* is a list of commands:
 
-`if commands; then commands [elif commands; then commands...] [else commands] fi`
+```text
+if commands; then
+     commands
+[elif commands; then
+     commands...]
+[else
+     commands]
+fi
+```
 
 This is a little confusing at first glance. But before we can clear this up, we have to look at how the shell evaluates the success or failure of a command.
 
