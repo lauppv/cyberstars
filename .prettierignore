@@ -8,3 +8,7 @@ packages/content/algorithms/**/*-code.md
 packages/content/variants/web-dev
 public/lessons
 public/curriculum.json
+public/books
+# A book is as its converter wrote it: the book's own text, and a book.json
+# the converter writes again the same way
+packages/content/books

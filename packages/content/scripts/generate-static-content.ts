@@ -16,6 +16,10 @@
 //   <public>/projects/<language>/ : each project's steps (<slug>.md), copied
 //                                   from packages/content/projects/, and
 //                                   its Romanian ones in ro/
+//   <public>/books/<book>/       : each book's chapters, pictures and
+//                                   LICENSE.md, once books.ts finds no
+//                                   problem with it (see packages/shared/books.ts)
+//   <public>/books/index.json    : every book's book.json, with its name
 //
 // The app names its static files folder; the UI runs it before dev and build:
 //
@@ -33,9 +37,11 @@ import {
 import { isAssetPath } from '@cyberstars/shared/webFiles';
 import { courseParts, courses, lessons } from '../curriculum.js';
 import { lessonTitlesRo, partTitlesRo } from '../curriculum-ro.js';
-import { courseDir, PROJECTS_DIR } from '../paths.js';
+import { BOOKS_DIR, courseDir, PROJECTS_DIR } from '../paths.js';
 import { readEmbeddedSetup } from '../embeddedSetups.js';
+import { checkBooks, courseLessons } from '../books.js';
 import { PROJECTS } from '@cyberstars/shared/projects';
+import type { BookIndex } from '@cyberstars/shared/books';
 import { visualFiller } from '../visuals.js';
 
 const [outDir] = process.argv.slice(2);
@@ -242,11 +248,31 @@ for (const project of PROJECTS) {
   }
 }
 
+// Every book, only once none has a problem: a lesson links to one book only,
+// so one book's problem can be another's
+const BOOKS_OUT = path.join(PUBLIC_DIR, 'books');
+fs.rmSync(BOOKS_OUT, { recursive: true, force: true });
+const shelf = checkBooks(BOOKS_DIR, courseLessons(courses, lessons));
+broken.push(...shelf.errors);
+let bookFiles = 0;
+if (!shelf.errors.length) {
+  fs.mkdirSync(BOOKS_OUT, { recursive: true });
+  for (const { name, dir, files } of shelf.books) {
+    for (const file of files.filter((file) => file !== 'book.json')) {
+      fs.mkdirSync(path.dirname(path.join(BOOKS_OUT, name, file)), { recursive: true });
+      fs.copyFileSync(path.join(dir, file), path.join(BOOKS_OUT, name, file));
+      bookFiles++;
+    }
+  }
+  const index: BookIndex = shelf.books.map(({ name, book }) => ({ name, ...book }));
+  fs.writeFileSync(path.join(BOOKS_OUT, 'index.json'), JSON.stringify(index, null, 2) + '\n');
+}
+
 if (broken.length) {
-  console.error(`A lesson or project can't be published:\n  ${broken.join('\n  ')}`);
+  console.error(`A lesson, project or book can't be published:\n  ${broken.join('\n  ')}`);
   process.exit(1);
 }
 
 console.log(
-  `Generated public/curriculum.json (${curriculum.length} courses) and copied ${copied} markdown files, ${setups} embedded setups and ${assets} images to public/lessons/ and ${projectFiles} to public/projects/.`,
+  `Generated public/curriculum.json (${curriculum.length} courses) and copied ${copied} markdown files, ${setups} embedded setups and ${assets} images to public/lessons/ and ${projectFiles} to public/projects/, and ${shelf.books.length} books (${bookFiles} files) to public/books/.`,
 );
