@@ -377,6 +377,20 @@ describe('a chapter', () => {
     field.remove();
   });
 
+  it("leaves the arrow keys to a live example's tabs and buttons", async () => {
+    open('/books/py-book/two');
+    await screen.findByRole('heading', { name: 'Chapter two' });
+    const demo = document.createElement('figure');
+    demo.className = 'book-demo';
+    const tab = document.createElement('button');
+    demo.append(tab);
+    document.body.append(demo);
+    fireEvent.keyDown(tab, { key: 'ArrowRight' });
+    fireEvent.keyDown(tab, { key: 'PageDown' });
+    expect(where).toBe('/books/py-book/two');
+    demo.remove();
+  });
+
   it('leaves the keys to the section beside the page, a dialog, or whoever took them', async () => {
     open('/books/py-book/two');
     await screen.findByRole('heading', { name: 'Chapter two' });
