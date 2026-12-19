@@ -156,6 +156,9 @@ describe('checkBook', () => {
     expect(errorsOf({ files: { 'one.md': '# One\n\n## Printing\n\n[x](two.html)\n' } })).toEqual([
       'one.md:5: the link "two.html" leads to no chapter of the book',
     ]);
+    expect(
+      errorsOf({ files: { 'one.md': '# One\n\n## Printing\n\n[x](two.md#loops#x)\n' } }),
+    ).toEqual(['one.md:5: the link "two.md#loops#x" leads to no section']);
   });
 
   it('follows a link to a heading in other letters, or to a picture of a later chapter', () => {

@@ -280,7 +280,10 @@ function checkChapter(
         const url = node.url;
         if (OUTSIDE_LINK.test(url)) break;
         if (node.type === 'definition' && pictureRefs.has(node.identifier)) break;
-        const [file, hash] = url.split('#', 2) as [string, string | undefined];
+        // Only the first # ends the file: the rest, # included, is the id
+        const cut = url.indexOf('#');
+        const file = cut === -1 ? url : url.slice(0, cut);
+        const hash = cut === -1 ? undefined : url.slice(cut + 1);
         // The parser writes a non-ASCII id percent-encoded, as in an address
         const id = hash === undefined ? undefined : safeDecode(hash);
         const target = file === '' ? parsed : chapters.get(file.replace(/\.md$/, ''));
