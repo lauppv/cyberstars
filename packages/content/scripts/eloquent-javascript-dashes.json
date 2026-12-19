@@ -329,5 +329,205 @@
       "the same place twice. Those are definitely not"
     ],
     ["in the right order—the places that were", "in the right order. The places that were"]
+  ],
+  "bugs-and-errors": [
+    [
+      "process of finding mistakes—bugs—in programs is called",
+      "process of finding mistakes (bugs) in programs is called"
+    ],
+    ["to test this theory—or, if you don’t", "to test this theory, or, if you don’t"],
+    [
+      "that, must somehow recover—maybe by asking again",
+      "that, must somehow recover, maybe by asking again"
+    ],
+    [
+      "the `catch` block finishes—or if the `try` block finishes without problems—the program proceeds beneath",
+      "the `catch` block finishes (or if the `try` block finishes without problems), the program proceeds beneath"
+    ],
+    [
+      "of “routing” them somewhere—for example, over the",
+      "of “routing” them somewhere, for example, over the"
+    ],
+    ["way to write code—we’d be using information", "way to write code. We’d be using information"],
+    ["define anything at all—the class is empty.", "define anything at all. The class is empty."],
+    ["when a call succeeds—as in the", "when a call succeeds (as in the"],
+    ["earlier in this chapter—or use recursion", "earlier in this chapter) or use recursion"]
+  ],
+  "regular-expressions": [
+    [
+      "a set of characters—that is, to express that you want to match any character *except* the ones in the set—you can write a",
+      "a set of characters, that is, to express that you want to match any character *except* the ones in the set, you can write a"
+    ],
+    ["match a whole number—a sequence of one", "match a whole number, a sequence of one"],
+    [
+      "a pattern from matching—it’ll just match zero",
+      "a pattern from matching. It’ll just match zero"
+    ],
+    [
+      "to pass a function—rather than a string—as the second argument",
+      "to pass a function (rather than a string) as the second argument"
+    ],
+    [
+      "`amount` to a number—which always works, since it matched `\\d+` earlier—and makes some adjustments",
+      "`amount` to a number (which always works, since it matched `\\d+` earlier) and makes some adjustments"
+    ],
+    ["not what we wanted—the intention was to", "not what we wanted. The intention was to"],
+    [
+      "for the regular expression—in this case, `\"gi\"`",
+      "for the regular expression, in this case, `\"gi\"`"
+    ],
+    [
+      "where they are necessary—calls to `replace` and places where you want to explicitly use `lastIndex`—are typically the situations",
+      "where they are necessary (calls to `replace` and places where you want to explicitly use `lastIndex`) are typically the situations"
+    ],
+    [
+      "rules for this format—which is a widely used file format, usually called an *INI* file—are as follows:",
+      "rules for this format (which is a widely used file format, usually called an *INI* file) are as follows:"
+    ],
+    [
+      "kinds of significant lines—section headers or property",
+      "kinds of significant lines, section headers or property"
+    ],
+    [
+      "at least one side—something like `/\\P{L}'|'\\P{L}/u`. But",
+      "at least one side, something like `/\\P{L}'|'\\P{L}/u`. But"
+    ],
+    [
+      "dot, and exponent notation—`5e-3` or `1E10`—again with an optional",
+      "dot, and exponent notation (`5e-3` or `1E10`), again with an optional"
+    ],
+    ["separate the two cases—either one or more", "separate the two cases, either one or more"]
+  ],
+  "modules": [
+    [
+      "modules it depends on—and the modules *those* depend on—are loaded, and the",
+      "modules it depends on (and the modules *those* depend on) are loaded, and the"
+    ],
+    [
+      "two packages from NPM—`ordinal` to convert numbers",
+      "two packages from NPM, `ordinal` to convert numbers"
+    ],
+    [
+      "object containing multiple things—`days` and `months` are",
+      "object containing multiple things. `days` and `months` are"
+    ],
+    [
+      "is an interesting concept—it allows a program to create new pieces of program from string data—but also a dangerous",
+      "is an interesting concept (it allows a program to create new pieces of program from string data), but also a dangerous"
+    ],
+    [
+      "to plain old JavaScript—or even to a past version of JavaScript—so that browsers can",
+      "to plain old JavaScript, or even to a past version of JavaScript, so that browsers can"
+    ],
+    [
+      "*multiple* stages of transformation—converting from modern JavaScript",
+      "*multiple* stages of transformation, converting from modern JavaScript"
+    ],
+    [
+      "program design is subjective—there are trade-offs involved,",
+      "program design is subjective. There are trade-offs involved,"
+    ],
+    [
+      "used by multiple people—or even by yourself, in three months when you no longer remember the specifics of what you did—it is helpful if",
+      "used by multiple people (or even by yourself, in three months when you no longer remember the specifics of what you did), it is helpful if"
+    ],
+    ["aspect of module design—the ease with which", "aspect of module design, the ease with which"],
+    [
+      "structures can’t be avoided—only a few  basic",
+      "structures can’t be avoided. Only a few  basic"
+    ],
+    [
+      "hold arrays of strings—the other nodes reachable",
+      "hold arrays of strings, the other nodes reachable"
+    ],
+    [
+      "property values are numbers—the weights of the",
+      "property values are numbers, the weights of the"
+    ],
+    [
+      "a barrier to composition—when various packages are",
+      "a barrier to composition. When various packages are"
+    ],
+    [
+      "from the state object—this reduces dependencies (which",
+      "from the state object. This reduces dependencies (which"
+    ],
+    [
+      "ourselves? In principle, yes—for nontrivial things like",
+      "ourselves? In principle, yes. For nontrivial things like"
+    ]
+  ],
+  "asynchronous-programming": [
+    ["from the hard disk—which is a lot", "from the hard disk, which is a lot"],
+    ["the processor sit idle—there might be some", "the processor sit idle. There might be some"],
+    [
+      "by the operating system—since most modern computers",
+      "by the operating system. Since most modern computers"
+    ],
+    [
+      "while it is *explicit*—under our control—in the asynchronous one.",
+      "while it is *explicit* (under our control) in the asynchronous one."
+    ],
+    [
+      "prominent JavaScript programming platforms—browsers and Node.js—make operations that might",
+      "prominent JavaScript programming platforms (browsers and Node.js) make operations that might"
+    ],
+    [
+      "that has already resolved—your function will still",
+      "that has already resolved. Your function will still"
+    ],
+    [
+      "returns a meaningful value—a promise to give",
+      "returns a meaningful value, a promise to give"
+    ],
+    [
+      "of value comes next—success when they return",
+      "of value comes next, success when they return"
+    ],
+    ["the crows stands out—a large scruffy female", "the crows stands out, a large scruffy female"],
+    [
+      "an odd tapping sound—soft, but persistent. It",
+      "an odd tapping sound, soft, but persistent. It"
+    ],
+    [
+      "does is completely linear—it always waits for",
+      "does is completely linear. It always waits for"
+    ],
+    [
+      "hold the iteration state—generators automatically save their",
+      "hold the iteration state. Generators automatically save their"
+    ],
+    [
+      "function takes two arguments—a network address and a message, which may be anything that can be sent as JSON—and returns a promise",
+      "function takes two arguments (a network address and a message, which may be anything that can be sent as JSON) and returns a promise"
+    ],
+    [
+      "its brightness—0 means off, 3 means maximum brightness.",
+      "its brightness (0 means off, 3 means maximum brightness)."
+    ],
+    [
+      "nine sets of pixels—one for each screen—in the format that",
+      "nine sets of pixels, one for each screen, in the format that"
+    ],
+    [
+      "how closely together events—such as timeouts or incoming requests—happen, a JavaScript environment",
+      "how closely together events (such as timeouts or incoming requests) happen, a JavaScript environment"
+    ],
+    [
+      "programs this is different—they may have *gaps*",
+      "programs this is different. They may have *gaps*"
+    ],
+    [
+      "`textFile` function defined earlier—given a filename, it",
+      "`textFile` function defined earlier. Given a filename, it"
+    ],
+    [
+      "Both types of files—the list of logfiles and the logfiles themselves—have each piece of",
+      "Both types of files (the list of logfiles and the logfiles themselves) have each piece of"
+    ],
+    [
+      "the process completely linear—it waits for each",
+      "the process completely linear. It waits for each"
+    ]
   ]
 }
