@@ -54,6 +54,13 @@ function BookCode({
   );
 }
 
+// Whether a node holds any text but spaces, or a picture
+function hasText(node: Element | ElementContent): boolean {
+  if (node.type === 'text') return node.value.trim() !== '';
+  if (node.type === 'element' && node.tagName === 'img') return true;
+  return 'children' in node && node.children.some(hasText);
+}
+
 function NoteTitle({ kind, children }: { kind: BookNoteKind; children: ReactNode }) {
   const { t } = useTranslation();
   const empty = Array.isArray(children) ? children.length === 0 : children == null;
@@ -118,6 +125,11 @@ const components: Components = {
   },
   img({ node: _node, ...rest }) {
     return <img {...rest} />;
+  },
+  // A table with no heading row has an empty one in GitHub Markdown, which
+  // needs one: it is left out rather than drawn as a thin bar
+  thead({ node, children, ...rest }) {
+    return node && !hasText(node) ? null : <thead {...rest}>{children}</thead>;
   },
   table({ node: _node, children, ...rest }) {
     return (
