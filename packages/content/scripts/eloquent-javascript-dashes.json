@@ -693,5 +693,169 @@
       "interface is quite primitive. Using it requires us"
     ],
     ["in the actor object—include it as a", "in the actor object. Include it as a"]
+  ],
+  "drawing-on-canvas": [
+    ["a meaning in SVG—they draw shapes using", "a meaning in SVG. They draw shapes using"],
+    ["discuss WebGL or WebGPU—we’ll stick to two", "discuss WebGL or WebGPU. We’ll stick to two"],
+    [
+      "can contain multiple shapes—each `moveTo` motion starts",
+      "can contain multiple shapes. Each `moveTo` motion starts"
+    ],
+    ["this method has two—one for each of", "this method has two, one for each of"],
+    ["hard to work with—it’s not always clear", "hard to work with. It’s not always clear"],
+    ["far in this chapter—specifying a picture by", "far in this chapter, specifying a picture by"],
+    [
+      "`translate` method. The interesting—and confusing—thing is that these",
+      "`translate` method. The interesting (and confusing) thing is that these"
+    ],
+    [
+      "`translate` call fixes this—it “cancels” the initial",
+      "`translate` call fixes this. It “cancels” the initial"
+    ],
+    [
+      "and calling itself twice—first rotated to the",
+      "and calling itself twice, first rotated to the"
+    ],
+    ["—namely, the methods `syncState`", ", namely, the methods `syncState`"],
+    [
+      "than the player object—24 instead of 16 pixels to allow some space for feet and arms—the method has to",
+      "than the player object (24 instead of 16 pixels to allow some space for feet and arms), the method has to"
+    ]
+  ],
+  "http-and-forms": [
+    [
+      "implicitly make `GET` requests—to prefetch a resource",
+      "implicitly make `GET` requests, to prefetch a resource"
+    ],
+    ["be specified without value—the fact that it", "be specified without value. The fact that it"],
+    [
+      "similar to radio buttons—they also allow the",
+      "similar to radio buttons. They also allow the"
+    ],
+    [
+      "format for “mini applications”—small helper programs that",
+      "format for “mini applications”, small helper programs that"
+    ],
+    [
+      "cannot use JavaScript bindings—those are thrown away",
+      "cannot use JavaScript bindings. Those are thrown away"
+    ]
+  ],
+  "project-a-pixel-art-editor": [
+    [
+      "let’s consider the alternative—distributing pieces of state",
+      "let’s consider the alternative, distributing pieces of state"
+    ],
+    ["add the color picker—a tool that lets", "add the color picker, a tool that lets"],
+    ["actions and *dispatch* them—give them to a", "actions and *dispatch* them, give them to a"],
+    [
+      "is given a state—which may be the whole application state or some smaller value if it doesn’t need access to everything—and uses that to",
+      "is given a state (which may be the whole application state or some smaller value if it doesn’t need access to everything) and uses that to"
+    ],
+    [
+      "array of updated pixels—objects with `x`, `y`, and `color` properties—and creates a new",
+      "array of updated pixels (objects with `x`, `y`, and `color` properties) and creates a new"
+    ],
+    ["the entire pixel array—the start of the", "the entire pixel array. The start of the"],
+    [
+      "six hexadecimal (base-16) digits—two for the red",
+      "six hexadecimal (base-16) digits, two for the red"
+    ],
+    [
+      "pixel that was clicked—in picture coordinates. This",
+      "pixel that was clicked, in picture coordinates. This"
+    ],
+    [
+      "picture objects are useful—we’ll see another reason",
+      "picture objects are useful. We’ll see another reason"
+    ],
+    ["alpha part represents opacity—when it is 0,", "alpha part represents opacity. When it is 0,"],
+    ["0 to 255 range—two base-16 digits can", "0 to 255 range. Two base-16 digits can"],
+    [
+      "store *every* change, though—just changes that are",
+      "store *every* change, though, just changes that are"
+    ],
+    [
+      "added to address shortcomings—creating even more complexity.",
+      "added to address shortcomings, creating even more complexity."
+    ],
+    ["exists in a vacuum—we’re constrained by our", "exists in a vacuum. We’re constrained by our"],
+    [
+      "*existing* technical reality works—and why it is the way it is—than to rage against",
+      "*existing* technical reality works, and why it is the way it is, than to rage against"
+    ],
+    ["the right is easy—you loop over the", "the right is easy. You loop over the"]
+  ],
+  "nodejs": [
+    [
+      "manage input and output—that is, the reading and writing of data to and from the network and hard drive—can make a big",
+      "manage input and output (that is, the reading and writing of data to and from the network and hard drive) can make a big"
+    ],
+    [
+      "When importing a module—whether with `require` or `import`—Node has to resolve",
+      "When importing a module (whether with `require` or `import`), Node has to resolve"
+    ],
+    [
+      "but it has advantages—it puts each application",
+      "but it has advantages. It puts each application"
+    ],
+    ["publish packages to NPM—though only under a", "publish packages to NPM, though only under a"],
+    [
+      "to specify the encoding—`writeFile` will assume that",
+      "to specify the encoding. `writeFile` will assume that"
+    ],
+    [
+      "this style of programming—the biggest one being",
+      "this style of programming, the biggest one being"
+    ],
+    [
+      "response piece by piece—for example, to stream",
+      "response piece by piece, for example, to stream"
+    ],
+    [
+      "is listening for events—in this case, network connections—`node` will not automatically",
+      "is listening for events (in this case, network connections), `node` will not automatically"
+    ],
+    ["one in the example—it looks at the", "one in the example. It looks at the"],
+    [
+      "all kinds of uses—it allows web applications",
+      "all kinds of uses. It allows web applications"
+    ],
+    [
+      "the system’s path separator—a backslash on Windows",
+      "the system’s path separator, a backslash on Windows"
+    ],
+    ["create has been achieved—the thing is no", "create has been achieved. The thing is no"],
+    ["file exists this time—if it does, we’ll", "file exists this time. If it does, we’ll"],
+    ["request may also fail—for example, if the", "request may also fail, for example, if the"],
+    [
+      "Note the strange capitalization—Node’s filesystem function naming",
+      "Note the strange capitalization. Node’s filesystem function naming"
+    ],
+    [
+      "for modifying the website—from *inside* the website.",
+      "for modifying the website, from *inside* the website."
+    ]
+  ],
+  "project-skill-sharing-website": [
+    ["bit of a challenge—there is no way", "bit of a challenge. There is no way"],
+    [
+      "for serving static files—the HTML and JavaScript",
+      "for serving static files, the HTML and JavaScript"
+    ],
+    ["for responses—handlers in the router", "for responses. Handlers in the router"],
+    [
+      "the long polling process—the `ETag` from the load must be used when polling—we’ll write a function",
+      "the long polling process (the `ETag` from the load must be used when polling), we’ll write a function"
+    ],
+    ["the list of talks—either normally or, if", "the list of talks, either normally or, if"],
+    [
+      "Don’t worry about efficiency—do the simplest thing",
+      "Don’t worry about efficiency. Do the simplest thing"
+    ],
+    [
+      "on the new list—deleting components whose talk",
+      "on the new list, deleting components whose talk"
+    ]
   ]
 }
