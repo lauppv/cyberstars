@@ -116,6 +116,26 @@ function outsideFences(text: string, change: (line: string) => string): string {
     .join('\n');
 }
 
+// A file's footnotes named apart by its place in the book: only the names
+// it defines, outside code, so a character class like `[^a]` in a program
+// stays as written
+function apartFootnotes(text: string, place: number): string {
+  const defined = new Set<string>();
+  outsideFences(text, (line) => {
+    const name = /^\[\^(\w+)\]:/.exec(line)?.[1];
+    if (name) defined.add(name);
+    return line;
+  });
+  // A code span is matched first, so a name inside one stays
+  return outsideFences(text, (line) =>
+    line.replace(/(`+)[^`]*?\1|\[\^(\w+)\]/g, (match, ticks?: string, name?: string) =>
+      ticks === undefined && name !== undefined && defined.has(name)
+        ? `[^${place}-${name}]`
+        : match,
+    ),
+  );
+}
+
 // A chapter's file without its front matter, its title as a heading of its
 // own; one whose sections aren't numbered says so, as Quarto's
 // number-sections: false. Quarto still counts such a chapter (Synchronization,
@@ -285,9 +305,10 @@ async function main() {
   // references go, as nothing links to them
   const text = sources
     .map((source, i) =>
-      chapterText(fs.readFileSync(path.join(dir, source.file), 'utf8'), source.file)
-        .replace(/\[\^(\w+)\]/g, `[^${i}-$1]`)
-        .replace(/^\[\]\{#\w+ label="\w+"\}\n/gm, ''),
+      apartFootnotes(
+        chapterText(fs.readFileSync(path.join(dir, source.file), 'utf8'), source.file),
+        i,
+      ).replace(/^\[\]\{#\w+ label="\w+"\}\n/gm, ''),
     )
     .join('\n\n');
   const doc = readDoc(
