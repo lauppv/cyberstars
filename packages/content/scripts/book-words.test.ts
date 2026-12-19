@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { markdownWords, pdfWords, wordDifference, wordsOf } from './book-words.js';
+import { markdownWords, pdfWords, spacedPaths, wordDifference, wordsOf } from './book-words.js';
 
 describe('wordsOf', () => {
   it('splits at white space, without hyphens, dashes or bullets, in compatible letters', () => {
@@ -64,6 +64,26 @@ describe('markdownWords', () => {
       'c',
       'd',
       'e',
+    ]);
+  });
+});
+
+describe('spacedPaths', () => {
+  it('finds a path a line cuts that the chapter writes with a space', () => {
+    const page = 'the parent of /usr/\nbin, while /\ndev/sdb is a disk, /\nnot a path';
+    expect(spacedPaths([page], 'the parent of `/usr/ bin`, while / dev/sdb is a disk')).toEqual([
+      '/usr/ bin,',
+      '/ dev/sdb',
+    ]);
+    expect(
+      spacedPaths([page], 'the parent of `/usr/bin`, while /dev/sdb is a disk, / not'),
+    ).toEqual([]);
+  });
+
+  it('leaves alone a listing whose lines the page breaks there too', () => {
+    expect(spacedPaths(['s/a/b/\ny/c/d/'], '```text\ns/a/b/\ny/c/d/\n```')).toEqual([]);
+    expect(spacedPaths(['s/a/b/\ny/c/d/'], '```text\ns/a/b/ y/c/d/\n```')).toEqual([
+      's/a/b/ y/c/d/',
     ]);
   });
 });

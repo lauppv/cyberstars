@@ -33,7 +33,7 @@ import { unified } from 'unified';
 import { visit } from 'unist-util-visit';
 import type { Book, BookChapter, BookLessonLink } from '@cyberstars/shared/books';
 import { headingText } from '../books.js';
-import { markdownWords, pdfWords, wordDifference, wordsOf } from './book-words.js';
+import { markdownWords, pdfWords, spacedPaths, wordDifference, wordsOf } from './book-words.js';
 import { readStructTree, type StructElement, type StructKid } from './pdf-structure.js';
 
 const PDF_FILE = 'TLCL-25.12A.pdf';
@@ -960,6 +960,9 @@ function checkWords(
       ),
     );
   }
+  const spaced = spacedPaths(pages, markdown);
+  if (spaced.length)
+    throw new Error(`${chapter.name}: a path the line cuts has a space: ${spaced.join(', ')}`);
   const expected = pdfWords(pages);
   for (const [read, book] of PDFTOTEXT_READS[chapter.name] ?? []) {
     const [from, to] = [read.split(' '), book.split(' ')];

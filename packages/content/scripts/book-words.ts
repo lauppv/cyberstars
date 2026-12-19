@@ -49,8 +49,15 @@ export function pdfWords(pages: string[]): string[] {
 // What a Markdown chapter says to a reader: its text, code, table cells,
 // a picture's caption and a numbered list's numbers, without the marks
 export function markdownWords(markdown: string): string[] {
+  return wordsOf(readerText(markdown, false));
+}
+
+// The same text with its lines: a block and a listing's line each a line of
+// their own, a paragraph's words on one
+function readerText(markdown: string, lines: boolean): string {
   const tree = unified().use(remarkParse).use(remarkGfm).parse(markdown) as Root;
   const pieces: string[] = [];
+  const apart = lines ? '\n' : ' ';
   const walk = (node: Nodes) => {
     if (node.type === 'image') {
       pieces.push(node.title ?? '');
@@ -58,12 +65,12 @@ export function markdownWords(markdown: string): string[] {
     }
     // A line break in a table's cell
     if (node.type === 'html') {
-      pieces.push(' ');
+      pieces.push(apart);
       return;
     }
     if (node.type === 'list' && node.ordered) {
       node.children.forEach((item, i) => {
-        pieces.push(` ${(node.start ?? 1) + i}. `);
+        pieces.push(`${apart}${(node.start ?? 1) + i}. `);
         walk(item);
       });
       return;
@@ -73,18 +80,47 @@ export function markdownWords(markdown: string): string[] {
     else if (node.type === 'inlineCode') pieces.push(node.value);
     // A listing's line the page cut after a hyphen goes on as pdftotext
     // reads it, on the line below, past any blank line, which it leaves out
-    else if (node.type === 'code') pieces.push(node.value.replace(/-\n[\n ]*/g, '-'));
+    else if (node.type === 'code')
+      pieces.push(lines ? node.value : node.value.replace(/-\n[\n ]*/g, '-'));
     if (!('children' in node)) return;
     // Words and code inside a paragraph follow each other as written;
     // blocks are apart
     const inline = node.children.every((child) => PHRASING.has(child.type));
     for (const child of node.children) {
       walk(child);
-      if (!inline) pieces.push(' ');
+      if (!inline) pieces.push(apart);
     }
   };
   walk(tree);
-  return wordsOf(pieces.join(''));
+  return pieces.join('');
+}
+
+// Where pdftotext breaks a line inside a path (`/usr/` then `bin`, or `/`
+// then `usr/bin`) and the chapter has a space there on one line, which the
+// words alone can't tell: either way they are `/usr/` and `bin`. The PDF
+// keeps no space at a line's end, so where the book had one is the
+// converter's guess; this holds it to that guess
+export function spacedPaths(pages: string[], markdown: string): string[] {
+  const lines = readerText(markdown, true)
+    .normalize('NFKC')
+    .split('\n')
+    .map((line) => ` ${line.replace(/\s+/g, ' ')} `);
+  const found: string[] = [];
+  for (const page of pages) {
+    const rows = page
+      .normalize('NFKC')
+      .split(/\r?\n/)
+      .map((row) => row.trim())
+      .filter(Boolean);
+    rows.forEach((row, i) => {
+      const end = row.split(' ').at(-1)!;
+      const start = rows[i + 1]?.split(' ')[0];
+      if (!start || !(/\S\/$/.test(end) || (end === '/' && start.includes('/')))) return;
+      const spaced = `${end} ${start}`;
+      if (lines.some((line) => line.includes(` ${spaced}`))) found.push(spaced);
+    });
+  }
+  return [...new Set(found)];
 }
 
 // How two lists of words differ, as counts: each word one side has more of.
