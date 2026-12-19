@@ -80,8 +80,8 @@ something else that had nothing to do with it. Then strange things happen, at a 
 where you'd never look.
 
 So before you put in a letter, ask if there's still room. One box must stay free for the
-zero: 20 letters, and the zero makes 21. A route never has more than 20 steps, and Omar's
-nap doesn't send Dusty across the whole field.
+zero: 20 letters, and the zero makes 21. So a route never has more than 20 steps, and a
+finger stuck on Omar's keyboard can't send Dusty across the whole field.
 
 ---
 
