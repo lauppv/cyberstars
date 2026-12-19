@@ -94,6 +94,28 @@ function chaptersOf(yml: string): Source[] {
   return out;
 }
 
+// The text with `change` run on each line outside a fenced code block, as
+// Pandoc's Markdown reads a fence: three backticks or tildes or more, up
+// to three spaces in, closed by a run of the same at least as long
+function outsideFences(text: string, change: (line: string) => string): string {
+  let fence: RegExp | undefined;
+  return text
+    .split('\n')
+    .map((line) => {
+      if (fence) {
+        if (fence.test(line)) fence = undefined;
+        return line;
+      }
+      const open = /^ {0,3}(`{3,}|~{3,})/.exec(line);
+      if (open) {
+        fence = new RegExp(`^ {0,3}${open[1][0]}{${open[1].length},}\\s*$`);
+        return line;
+      }
+      return change(line);
+    })
+    .join('\n');
+}
+
 // A chapter's file without its front matter, its title as a heading of its
 // own; one whose sections aren't numbered says so, as Quarto's
 // number-sections: false. Quarto still counts such a chapter (Synchronization,
@@ -109,8 +131,17 @@ function chapterText(text: string, file: string): string {
   if (!title) throw new Error(`${file}: no title`);
   const plainSections = /^number-sections: false$/m.test(front[1]);
   const body = text.slice(front[0].length);
-  // Its sections as headings of a level below the chapter's
-  const lifted = plainSections ? body.replace(/^(#{2,}) (.+)$/gm, '$1 $2 {.unnumbered}') : body;
+  // Its sections as headings of a level below the chapter's, the class
+  // joining the attributes a heading has
+  const lifted = plainSections
+    ? outsideFences(body, (line) =>
+        line.replace(
+          /^(#{2,}) (.+?)(?: \{([^}]*)\})?$/,
+          (_m, level: string, words: string, attributes?: string) =>
+            `${level} ${words} {${attributes ? `${attributes} ` : ''}.unnumbered}`,
+        ),
+      )
+    : body;
   return `# ${title[1]}${plainSections ? ' {.unshown}' : ''}\n\n${lifted}`;
 }
 
