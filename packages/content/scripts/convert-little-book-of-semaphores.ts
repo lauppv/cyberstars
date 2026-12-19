@@ -179,6 +179,22 @@ function transform(blocks: Node[]): Node[] {
   }) as Node[];
 }
 
+// A chapter's title as the website shows it: the digit a formula writes
+// below the line as a subscript digit (Building H₂O); any other formula is
+// one the converter doesn't know how to write
+const SUBSCRIPTS = '₀₁₂₃₄₅₆₇₈₉';
+function titleText(inlines: Node[]): string {
+  const title = plain(
+    inlines.map((node) =>
+      node.t === 'Math'
+        ? str(node.c[1].replace(/_\{?(\d)\}?/g, (_: string, digit: string) => SUBSCRIPTS[+digit]))
+        : node,
+    ),
+  );
+  if (/[\\^_{}$]/.test(title)) throw new Error(`a title with a formula not known: ${title}`);
+  return title;
+}
+
 // The prose with its em dashes rewritten, each edit found exactly once
 function withoutDashes(name: string, text: string, edits: [string, string][]): string {
   let out = text;
@@ -259,7 +275,7 @@ async function main() {
     if (block.t === 'Header' && block.c[0] === 1) {
       chapters.push({
         name: names[chapters.length],
-        title: plain(block.c[2]),
+        title: titleText(block.c[2]),
         blocks: [],
         numbered: !block.c[1][1].includes('unnumbered'),
       });

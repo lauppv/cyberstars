@@ -241,7 +241,7 @@
     },
     {
       "name": "building-ho",
-      "title": "Building H_2O",
+      "title": "Building H₂O",
       "number": "33",
       "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/building-ho.html",
       "part": "Less classical synchronization problems"
