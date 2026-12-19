@@ -994,7 +994,7 @@
     "chapterFailed": "This chapter could not be loaded.",
     "retry": "Try again",
     "pages": "Pages",
-    "pageOf": "Page {{page}} of {{pages}}",
+    "pageOf": "{{page}}/{{pages}}",
     "previousPage": "Previous page",
     "nextPage": "Next page",
     "previousChapter": "Previous chapter",

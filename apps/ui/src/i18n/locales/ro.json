@@ -1039,7 +1039,7 @@
     "chapterFailed": "Capitolul nu s-a putut încărca.",
     "retry": "Încearcă din nou",
     "pages": "Pagini",
-    "pageOf": "Pagina {{page}} din {{pages}}",
+    "pageOf": "{{page}}/{{pages}}",
     "previousPage": "Pagina anterioară",
     "nextPage": "Pagina următoare",
     "previousChapter": "Capitolul anterior",
