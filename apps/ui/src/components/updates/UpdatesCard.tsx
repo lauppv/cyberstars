@@ -5,8 +5,8 @@ import { UPDATE_DAYS, type UpdateDTO } from '@cyberstars/shared/updates';
 import { UpdatesCarousel } from './UpdatesCarousel';
 
 // The dashboard's Updates: what the admins wrote in the last UPDATE_DAYS days;
-// `framed` as UpdatesCarousel takes it
-export function UpdatesCard({ framed }: { framed?: boolean }) {
+// `brief` as UpdatesCarousel takes it
+export function UpdatesCard({ brief }: { brief?: boolean }) {
   const { t, i18n } = useTranslation();
   // null until they load, so "nothing new" is only ever said when it's true
   const [updates, setUpdates] = useState<UpdateDTO[] | null>(null);
@@ -26,7 +26,7 @@ export function UpdatesCard({ framed }: { framed?: boolean }) {
     <UpdatesCarousel
       updates={updates ?? []}
       lang={i18n.language === 'ro' ? 'ro' : 'en'}
-      framed={framed}
+      brief={brief}
       empty={
         failed
           ? t('home.updates.failed')

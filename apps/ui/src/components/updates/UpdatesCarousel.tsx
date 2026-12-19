@@ -25,13 +25,14 @@ export function UpdatesCarousel({
   updates,
   lang,
   empty = '',
-  framed = true,
+  brief = false,
 }: {
   updates: readonly UpdateDTO[];
   lang: 'en' | 'ro';
   empty?: string;
-  // In a panel of its own; without, it lies on the page with no border
-  framed?: boolean;
+  // Brief, it lies on the page with no panel, each update its title and day
+  // only, as tall as that; the whole text still opens on a click
+  brief?: boolean;
 }) {
   const { t } = useTranslation();
   const [at, setAt] = useState(0);
@@ -64,7 +65,7 @@ export function UpdatesCarousel({
       {/* The content lies over the card, so beside other cards it takes the row's
         height and never makes it taller; alone it keeps its own */}
       <section
-        className={`relative h-[240px] @3xl:h-auto @3xl:min-h-[240px] overflow-hidden ${framed ? `panel rounded-[var(--radius-lg)] ${total > 0 ? 'card-glow' : ''}` : ''}`}
+        className={`relative overflow-hidden ${brief ? '' : `h-[240px] @3xl:h-auto @3xl:min-h-[240px] panel rounded-[var(--radius-lg)] ${total > 0 ? 'card-glow' : ''}`}`}
         aria-roledescription="carousel"
         aria-label={t('home.updates.title')}
         onClick={(e) => {
@@ -79,7 +80,7 @@ export function UpdatesCarousel({
           if (e.key === 'ArrowRight') go(at + 1);
         }}
       >
-        <div className={`absolute inset-0 ${framed ? 'p-5' : ''} flex flex-col gap-3`}>
+        <div className={`${brief ? '' : 'absolute inset-0 p-5'} flex flex-col gap-3`}>
           <div className="flex items-center gap-2">
             <h3 className="m-0 flex-1 min-w-0 text-[14px] font-semibold flex items-center gap-2">
               <span className="w-7 h-7 rounded-full bg-[var(--accent)]/15 text-[var(--accent)] flex items-center justify-center flex-shrink-0">
@@ -139,7 +140,7 @@ export function UpdatesCarousel({
                 style={{ transform: `translateX(calc(${-at * 100}% + ${drag?.dx ?? 0}px))` }}
               >
                 {updates.map((u, i) => (
-                  <Slide key={u.id} update={u} lang={lang} shown={i === at} />
+                  <Slide key={u.id} update={u} lang={lang} shown={i === at} brief={brief} />
                 ))}
               </div>
             </div>
@@ -193,7 +194,17 @@ function ArrowButton({
 
 // One update: its mark, title and day, then its text, whole when it fits and
 // fading out when it doesn't
-function Slide({ update, lang, shown }: { update: UpdateDTO; lang: 'en' | 'ro'; shown: boolean }) {
+function Slide({
+  update,
+  lang,
+  shown,
+  brief,
+}: {
+  update: UpdateDTO;
+  lang: 'en' | 'ro';
+  shown: boolean;
+  brief: boolean;
+}) {
   const textRef = useRef<HTMLDivElement>(null);
   const [cut, setCut] = useState(false);
   const text = update.text[lang];
@@ -221,16 +232,18 @@ function Slide({ update, lang, shown }: { update: UpdateDTO; lang: 'en' | 'ro'; 
           <div className="text-[11px] text-[var(--text3)]">{updateDay(update.day, lang)}</div>
         </div>
       </div>
-      <div
-        ref={textRef}
-        className={`relative flex-1 min-h-0 overflow-hidden flex flex-col gap-2 ${cut ? '[mask-image:linear-gradient(to_bottom,black_55%,transparent)]' : ''}`}
-      >
-        {text.split('\n\n').map((para, i) => (
-          <p key={i} className="m-0 text-[13px] leading-relaxed text-[var(--text2)]">
-            {para}
-          </p>
-        ))}
-      </div>
+      {!brief && (
+        <div
+          ref={textRef}
+          className={`relative flex-1 min-h-0 overflow-hidden flex flex-col gap-2 ${cut ? '[mask-image:linear-gradient(to_bottom,black_55%,transparent)]' : ''}`}
+        >
+          {text.split('\n\n').map((para, i) => (
+            <p key={i} className="m-0 text-[13px] leading-relaxed text-[var(--text2)]">
+              {para}
+            </p>
+          ))}
+        </div>
+      )}
     </article>
   );
 }
