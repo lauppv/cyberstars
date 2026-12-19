@@ -16,10 +16,11 @@
 // each dash is written with a comma, a full stop or brackets, as
 // think-java-dashes.json says, and what the online book shows broken, left
 // over from the LaTeX it was converted from, is as the printed book has it:
-// emphasis inside the italic exercises, chapter 5's table, LaTeX escapes in
-// inline code (`\%d`) and appendix B's lost stars of a comment. The
+// a word emphasized inside the italic exercises (set apart, upright),
+// chapter 5's table, LaTeX escapes in inline code (`\%d`) and appendix B's
+// lost stars of a comment. The
 // book's markup becomes the book format: references link to their section,
-// figure or table with the same text (the four that show "[goodbye]" online
+// figure or table with the same text (the four that show a label online, "[goodbye]",
 // show the number of their section), pictures get their caption and an id,
 // the four PDF pictures become SVG, definition lists become a term in bold,
 // boxes like `::: exercise` keep their content, the two footnotes go to the
@@ -351,7 +352,8 @@ const holdsEmph = (node: Node): boolean =>
 
 // Emphasis as LaTeX means it, which Pandoc's Markdown can't say: each mark
 // turns it on or off, so a word emphasized inside an italic exercise is
-// upright, as in the printed book. Pandoc left such marks as asterisks in
+// upright, set apart from it as the printed book sets it apart (there the
+// exercise is upright and the word italic). Pandoc left such marks as asterisks in
 // the text, and the online book shows them; here each asterisk left in the
 // text and each end of an emphasis is a mark, and the line is written
 // again with emphasis where an odd number of marks stand before it
