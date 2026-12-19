@@ -151,7 +151,7 @@ export function createExplorer(
       slug: spot.slug,
       ...made,
       radius: spot.radius,
-      marks: addMarks(THREE, made.group, spot.radius),
+      marks: addMarks(THREE, made.group, made.planet, spot.radius),
       level: 0,
       growth: null,
     };

@@ -17,7 +17,7 @@ function planet(over: Partial<LaniakeaPlanet> = {}): LaniakeaPlanet {
 
 describe('markOf', () => {
   it('marks a planet by whose it is', () => {
-    expect(markOf(planet({ lessonDone: false }), 'locked')).toBe('none');
+    expect(markOf(planet({ lessonDone: false }), 'locked')).toBe('locked');
     expect(markOf(planet({ hasQuiz: false }), 'soon')).toBe('none');
     expect(markOf(planet(), 'conquerable')).toBe('open');
     expect(markOf(planet(), 'retry')).toBe('open');
