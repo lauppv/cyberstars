@@ -16,7 +16,7 @@ vi.mock('../services/lesson-tests.service.js', () => ({
   runProjectTests: (...a: unknown[]) => mockRunProjectTests(...a),
 }));
 
-const { listChecks, setCheck, listCompletions, runTests, getCode, saveCode, workLangs } =
+const { listChecks, setCheck, listCompletions, runTests, getCode, saveCode, workLangs, demoInput } =
   await import('./projects.controller.js');
 
 function mockRes(): Response {
@@ -218,5 +218,29 @@ describe('saveCode', () => {
     const next = vi.fn();
     await saveCode(req, mockRes(), next);
     expect(next).toHaveBeenCalledWith(err);
+  });
+});
+
+describe('demoInput', () => {
+  const ask = (language: string, slug: string, lang?: string) => {
+    const res = mockRes();
+    demoInput({ params: { language, slug }, query: { lang } } as unknown as Request, res);
+    return res;
+  };
+
+  it('answers the input the demo plays, in the language the page shows', () => {
+    const en = ask('python', 'league-table', 'en');
+    const ro = ask('python', 'league-table', 'ro');
+    const input = (res: Response) => vi.mocked(res.json).mock.calls[0][0].input as string;
+    expect(input(en)).toContain('Lions');
+    expect(input(ro)).not.toBe(input(en));
+  });
+
+  it.each([
+    ['a Linux project', 'linux', 'downloads-cleanup'],
+    ['a project not in the catalog', 'python', 'no-such-project'],
+  ])('answers 404 for %s', (_name, language, slug) => {
+    const res = ask(language, slug);
+    expect(res.status).toHaveBeenCalledWith(404);
   });
 });

@@ -4,6 +4,9 @@ import { runProjectTests } from '../services/lesson-tests.service.js';
 import { resolveOwnerKey } from './tests.controller.js';
 import { guestIpOf } from './terminal.controller.js';
 import { requestWaitKey } from './runs.controller.js';
+import { projectExampleInput } from '../services/project-files.js';
+import { findProject } from '@cyberstars/shared/projects';
+import { projectLang } from '@cyberstars/shared/projects-ro';
 
 // Finishing is server-authoritative, as for a lesson: only a passing verdict
 // marks a project done, and only for a signed-in student. A storage failure
@@ -105,4 +108,17 @@ export async function runTests(req: Request, res: Response, next: NextFunction):
   } catch (err) {
     next(err);
   }
+}
+
+// The input a code project's demo plays, in the language its page shows it in
+export function demoInput(req: Request, res: Response): void {
+  const { language, slug } = req.params as Record<string, string>;
+  const project = findProject(language, slug);
+  const lang = typeof req.query.lang === 'string' ? req.query.lang : undefined;
+  const input = project && projectExampleInput(language, slug, projectLang(project, lang));
+  if (!input) {
+    res.status(404).json({ error: 'This project has no demo' });
+    return;
+  }
+  res.json({ input });
 }

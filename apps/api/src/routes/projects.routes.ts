@@ -28,7 +28,19 @@ const runLimiter = limiter({
   handler: execRateLimitHandler,
 });
 
+// A file read, for a demo opened: a guest's too, so by address
+const demoLimiter = limiter({ windowMs: 60_000, limit: 60 });
+
 const router = Router();
+
+// What a code project's demo plays, for anyone who can open the project
+router.get(
+  '/:language/:slug/demo-input',
+  optionalAuth,
+  requireFeatureAccess('projects'),
+  demoLimiter,
+  projectsController.demoInput,
+);
 
 // Anyone who can run code can run a project's tests, a guest too; only a
 // signed-in student's pass finishes the project
