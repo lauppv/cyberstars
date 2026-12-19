@@ -214,7 +214,7 @@ export function HomePage() {
           </div>
 
           <div
-            className={`${HALF} @4xl:flex-[44_1_0%] justify-center @4xl:gap-[clamp(32px,7vh,72px)] @4xl:border-l border-[var(--border)]`}
+            className={`${HALF} @4xl:flex-[44_1_0%] justify-center-safe @4xl:gap-[clamp(32px,7vh,72px)] @4xl:border-l border-[var(--border)]`}
           >
             {(lessonOfTheDay || algoOfTheDay) && (
               <div className="grid grid-cols-1 @xl:grid-cols-2 gap-4">
