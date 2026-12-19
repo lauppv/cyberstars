@@ -101,7 +101,18 @@ export function epsToSvg(eps: string, height: number): string {
         ellipse = [x, y, rx, ry];
         break;
       }
-      case 'm':
+      case 'm': {
+        // A new path: xfig writes `x y m` before a word with no `n` before
+        // it, so the shape still waiting is drawn first and never gets the
+        // word's place as one more corner
+        draw();
+        const y = pop();
+        const x = pop();
+        point = [x, y];
+        path = [point];
+        ellipse = undefined;
+        break;
+      }
       case 'l': {
         const y = pop();
         const x = pop();
