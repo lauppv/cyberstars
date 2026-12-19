@@ -1,11 +1,14 @@
 import { describe, it, expect } from 'vitest';
 import { lessons } from '@cyberstars/content/curriculum';
+import { parseScenario } from '@cyberstars/embedded-sim/scenario';
 import type { TutorEmbeddedRun } from '@cyberstars/shared/tutor';
 import { describeRun, embeddedLesson, embeddedRules, fixRule } from './tutor-embedded.service.js';
 
 const circles = embeddedLesson('embedded', 'round-in-circles')!;
-// A lesson with the LED alone: no motors, so no rover
-const heartbeat = embeddedLesson('embedded', 'heartbeat')!;
+// Every lesson of the course drives now, so the lessons without motors are made here
+const lamp = (fix: boolean) => ({ world: parseScenario({ seconds: 10, devices: ['led'] }), fix });
+const ledOnly = lamp(false);
+const bareBoard = { world: parseScenario({ seconds: 10, devices: [] }), fix: true };
 
 // The starter of round-in-circles at its end, as the simulation plays it
 const spun: TutorEmbeddedRun = {
@@ -38,7 +41,7 @@ describe('embeddedLesson', () => {
     expect(read).not.toContain(null);
     expect(read.filter((l) => l!.fix)).toHaveLength(21);
     expect(circles.fix).toBe(true);
-    expect(heartbeat.fix).toBe(false);
+    expect(embeddedLesson('embedded', 'heartbeat')!.fix).toBe(false);
   });
 
   it('answers null for a lesson that has no world', () => {
@@ -48,7 +51,7 @@ describe('embeddedLesson', () => {
 
 describe('embeddedRules', () => {
   it('names the wires of the lesson and no other, in both languages', () => {
-    const en = embeddedRules(heartbeat, 'en').join('\n');
+    const en = embeddedRules(ledOnly, 'en').join('\n');
     expect(en).toContain('pin 13: the LED, + (the sketch writes it)');
     expect(en).not.toContain('motor');
     expect(embeddedRules(circles, 'en').join('\n')).toContain(
@@ -62,28 +65,33 @@ describe('embeddedRules', () => {
   it('keeps the bug of a "fix it" lesson from the student, and only there', () => {
     expect(fixRule(circles, 'en').join('\n')).toContain('never say which lines to compare');
     expect(fixRule(circles, 'ro').join('\n')).toContain('nu spune ce linii să compare');
-    expect(fixRule(heartbeat, 'en')).toEqual([]);
+    expect(fixRule(ledOnly, 'en')).toEqual([]);
     expect(fixRule(undefined, 'en')).toEqual([]);
   });
 
+  const FIXES: Record<string, ReturnType<typeof lamp>> = {
+    lamp: lamp(true),
+    'bare-board': bareBoard,
+  };
+
   it('sends a "fix it" lesson to where its bug shows: the rover, the board or the serial monitor', () => {
     const rule = (slug: string, lang: 'en' | 'ro' = 'en') =>
-      fixRule(embeddedLesson('embedded', slug), lang).join('\n');
+      fixRule(FIXES[slug] ?? embeddedLesson('embedded', slug), lang).join('\n');
     expect(rule('round-in-circles')).toContain('one side of the rover');
     // Parts but no motors
-    for (const slug of ['dark-light', 'always-zero']) {
+    for (const slug of ['lamp']) {
       expect(rule(slug)).toContain('The rover does not drive in this lesson');
       expect(rule(slug)).toContain('the board beside the code');
       expect(rule(slug)).not.toContain('side of the rover');
     }
     // Nothing wired
-    for (const slug of ['old-letters', 'half-a-message']) {
+    for (const slug of ['bare-board', 'half-a-message']) {
       expect(rule(slug)).toContain('Nothing is wired to the board');
       expect(rule(slug)).not.toMatch(/\bpin\b|side of the rover|board beside/);
       expect(rule(slug, 'ro')).toContain('nu e nimic legat la placă');
       expect(rule(slug, 'ro')).not.toMatch(/pinul|fiecare pin|parte a roverului/);
     }
-    expect(rule('dark-light', 'ro')).toContain('În lecția aceasta roverul nu merge');
+    expect(rule('lamp', 'ro')).toContain('În lecția aceasta roverul nu merge');
   });
 
   it('keeps the place of the bug from the student wherever it shows', () => {
@@ -145,7 +153,7 @@ describe('describeRun', () => {
   });
 
   it('leaves the rover out of a lesson with no motors', () => {
-    const text = said(spun, '```\nhi\n```', heartbeat);
+    const text = said(spun, '```\nhi\n```', ledOnly);
     expect(text).toContain('The end of what it printed over serial:\n```\nhi\n```');
     expect(text).not.toContain('The rover is at');
   });
