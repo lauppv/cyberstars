@@ -245,7 +245,9 @@ export function HomePage() {
 
 // The lesson the student opened last, alone on a tint of the accent: a ring
 // of how far along its course is (`ProgressRing`) beside the course and its
-// place in it, its title big, Continue, and the three lessons opened before it
+// place in it, its title big, Continue, and the three lessons opened before it.
+// The title follows the screen's height and the side's width (`cqw`), so a
+// long word still fits a phone's column whole
 function ContinueSide({
   courseKey,
   courseTitle,
@@ -269,7 +271,7 @@ function ContinueSide({
   return (
     <section
       aria-label={t('home.continueWhereLeftOff')}
-      className="flex-1 flex flex-col justify-center gap-[clamp(14px,2.6vh,28px)]"
+      className="@container flex-1 flex flex-col justify-center gap-[clamp(14px,2.6vh,28px)]"
     >
       <span className="flex items-center gap-4">
         <ProgressRing pct={pct} label={t('courses.percentComplete', { pct })} />
@@ -277,7 +279,7 @@ function ContinueSide({
           {t('home.split.position', { course: courseTitle, at, total })}
         </span>
       </span>
-      <h2 className="m-0 text-[clamp(36px,7vh,76px)] leading-[1.02] font-extrabold tracking-[-0.045em] break-words line-clamp-2">
+      <h2 className="m-0 text-[clamp(28px,min(7vh,10cqw),76px)] leading-[1.02] font-extrabold tracking-[-0.045em] break-words line-clamp-2">
         {title}
       </h2>
       <div className="pt-1">
