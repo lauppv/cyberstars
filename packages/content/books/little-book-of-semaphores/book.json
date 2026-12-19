@@ -1,0 +1,482 @@
+{
+  "title": "The Little Book of Semaphores",
+  "authors": [
+    "Allen B. Downey"
+  ],
+  "edition": "2nd, version 2.2.2",
+  "course": "c",
+  "licence": {
+    "name": "CC BY-NC-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "source": {
+    "url": "https://github.com/AllenDowney/LittleBookOfSemaphores/tree/d3bbeed584e6a095611e82ace85aef9a51f887d6",
+    "version": "d3bbeed584"
+  },
+  "changes": "converted to web pages, each em dash in the prose written with a comma, a full stop or brackets, and the picture of the dining philosophers drawn as SVG",
+  "math": true,
+  "chapters": [
+    {
+      "name": "preface",
+      "title": "Preface",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/"
+    },
+    {
+      "name": "contributors-list",
+      "title": "Contributor’s list",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/contributors-list.html",
+      "part": "Preface"
+    },
+    {
+      "name": "synchronization",
+      "title": "Synchronization",
+      "number": "3",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/synchronization.html",
+      "part": "Introduction"
+    },
+    {
+      "name": "execution-model",
+      "title": "Execution model",
+      "number": "4",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/execution-model.html",
+      "part": "Introduction"
+    },
+    {
+      "name": "serialization-with-messages",
+      "title": "Serialization with messages",
+      "number": "5",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/serialization-with-messages.html",
+      "part": "Introduction"
+    },
+    {
+      "name": "non-determinism",
+      "title": "Non-determinism",
+      "number": "6",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/non-determinism.html",
+      "part": "Introduction"
+    },
+    {
+      "name": "shared-variables",
+      "title": "Shared variables",
+      "number": "7",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/shared-variables.html",
+      "part": "Introduction"
+    },
+    {
+      "name": "semaphores",
+      "title": "Semaphores",
+      "number": "8",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/semaphores.html",
+      "part": "Semaphores"
+    },
+    {
+      "name": "definition",
+      "title": "Definition",
+      "number": "9",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/definition.html",
+      "part": "Semaphores"
+    },
+    {
+      "name": "syntax",
+      "title": "Syntax",
+      "number": "10",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/syntax.html",
+      "part": "Semaphores"
+    },
+    {
+      "name": "why-semaphores",
+      "title": "Why semaphores?",
+      "number": "11",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/why-semaphores.html",
+      "part": "Semaphores"
+    },
+    {
+      "name": "basic-synchronization-patterns",
+      "title": "Basic synchronization patterns",
+      "number": "12",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/basic-synchronization-patterns.html",
+      "part": "Basic synchronization patterns"
+    },
+    {
+      "name": "signaling",
+      "title": "Signaling",
+      "number": "13",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/signaling.html",
+      "part": "Basic synchronization patterns"
+    },
+    {
+      "name": "rendezvous",
+      "title": "Rendezvous",
+      "number": "14",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/rendezvous.html",
+      "part": "Basic synchronization patterns"
+    },
+    {
+      "name": "mutex",
+      "title": "Mutex",
+      "number": "15",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/mutex.html",
+      "part": "Basic synchronization patterns"
+    },
+    {
+      "name": "multiplex",
+      "title": "Multiplex",
+      "number": "16",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/multiplex.html",
+      "part": "Basic synchronization patterns"
+    },
+    {
+      "name": "barrier",
+      "title": "Barrier",
+      "number": "17",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/barrier.html",
+      "part": "Basic synchronization patterns"
+    },
+    {
+      "name": "reusable-barrier",
+      "title": "Reusable barrier",
+      "number": "18",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/reusable-barrier.html",
+      "part": "Basic synchronization patterns"
+    },
+    {
+      "name": "queue",
+      "title": "Queue",
+      "number": "19",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/queue.html",
+      "part": "Basic synchronization patterns"
+    },
+    {
+      "name": "classical-synchronization-problems",
+      "title": "Classical synchronization problems",
+      "number": "20",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/classical-synchronization-problems.html",
+      "part": "Classical synchronization problems"
+    },
+    {
+      "name": "producer-consumer-problem",
+      "title": "Producer-consumer problem",
+      "number": "21",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/producer-consumer-problem.html",
+      "part": "Classical synchronization problems"
+    },
+    {
+      "name": "producer-consumer-with-a-finite-buffer",
+      "title": "Producer-consumer with a finite buffer",
+      "number": "22",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/producer-consumer-with-a-finite-buffer.html",
+      "part": "Classical synchronization problems"
+    },
+    {
+      "name": "readers-writers-problem",
+      "title": "Readers-writers problem",
+      "number": "23",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/readers-writers-problem.html",
+      "part": "Classical synchronization problems"
+    },
+    {
+      "name": "no-starve-mutex",
+      "title": "No-starve mutex",
+      "number": "24",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/no-starve-mutex.html",
+      "part": "Classical synchronization problems"
+    },
+    {
+      "name": "dining-philosophers",
+      "title": "Dining philosophers",
+      "number": "25",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/dining-philosophers.html",
+      "part": "Classical synchronization problems"
+    },
+    {
+      "name": "cigarette-smokers-problem",
+      "title": "Cigarette smokers problem",
+      "number": "26",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/cigarette-smokers-problem.html",
+      "part": "Classical synchronization problems"
+    },
+    {
+      "name": "generalized-smokers-problem",
+      "title": "Generalized Smokers Problem",
+      "number": "27",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/generalized-smokers-problem.html",
+      "part": "Classical synchronization problems"
+    },
+    {
+      "name": "the-dining-savages-problem",
+      "title": "The dining savages problem",
+      "number": "28",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/the-dining-savages-problem.html",
+      "part": "Less classical synchronization problems"
+    },
+    {
+      "name": "the-barbershop-problem",
+      "title": "The barbershop problem",
+      "number": "29",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/the-barbershop-problem.html",
+      "part": "Less classical synchronization problems"
+    },
+    {
+      "name": "the-fifo-barbershop",
+      "title": "The FIFO barbershop",
+      "number": "30",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/the-fifo-barbershop.html",
+      "part": "Less classical synchronization problems"
+    },
+    {
+      "name": "hilzers-barbershop-problem",
+      "title": "Hilzer’s Barbershop problem",
+      "number": "31",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/hilzers-barbershop-problem.html",
+      "part": "Less classical synchronization problems"
+    },
+    {
+      "name": "the-santa-claus-problem",
+      "title": "The Santa Claus problem",
+      "number": "32",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/the-santa-claus-problem.html",
+      "part": "Less classical synchronization problems"
+    },
+    {
+      "name": "building-ho",
+      "title": "Building H₂O",
+      "number": "33",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/building-ho.html",
+      "part": "Less classical synchronization problems"
+    },
+    {
+      "name": "river-crossing-problem",
+      "title": "River crossing problem",
+      "number": "34",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/river-crossing-problem.html",
+      "part": "Less classical synchronization problems"
+    },
+    {
+      "name": "the-roller-coaster-problem",
+      "title": "The roller coaster problem",
+      "number": "35",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/the-roller-coaster-problem.html",
+      "part": "Less classical synchronization problems"
+    },
+    {
+      "name": "multi-car-roller-coaster-problem",
+      "title": "Multi-car Roller Coaster problem",
+      "number": "36",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/multi-car-roller-coaster-problem.html",
+      "part": "Less classical synchronization problems"
+    },
+    {
+      "name": "the-search-insert-delete-problem",
+      "title": "The search-insert-delete problem",
+      "number": "37",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/the-search-insert-delete-problem.html",
+      "part": "Not-so-classical problems"
+    },
+    {
+      "name": "the-unisex-bathroom-problem",
+      "title": "The unisex bathroom problem",
+      "number": "38",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/the-unisex-bathroom-problem.html",
+      "part": "Not-so-classical problems"
+    },
+    {
+      "name": "no-starve-unisex-bathroom-problem",
+      "title": "No-starve unisex bathroom problem",
+      "number": "39",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/no-starve-unisex-bathroom-problem.html",
+      "part": "Not-so-classical problems"
+    },
+    {
+      "name": "baboon-crossing-problem",
+      "title": "Baboon crossing problem",
+      "number": "40",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/baboon-crossing-problem.html",
+      "part": "Not-so-classical problems"
+    },
+    {
+      "name": "the-modus-hall-problem",
+      "title": "The Modus Hall Problem",
+      "number": "41",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/the-modus-hall-problem.html",
+      "part": "Not-so-classical problems"
+    },
+    {
+      "name": "the-sushi-bar-problem",
+      "title": "The sushi bar problem",
+      "number": "42",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/the-sushi-bar-problem.html",
+      "part": "Not remotely classical problems"
+    },
+    {
+      "name": "the-child-care-problem",
+      "title": "The child care problem",
+      "number": "43",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/the-child-care-problem.html",
+      "part": "Not remotely classical problems"
+    },
+    {
+      "name": "the-room-party-problem",
+      "title": "The room party problem",
+      "number": "44",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/the-room-party-problem.html",
+      "part": "Not remotely classical problems"
+    },
+    {
+      "name": "the-senate-bus-problem",
+      "title": "The Senate Bus problem",
+      "number": "45",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/the-senate-bus-problem.html",
+      "part": "Not remotely classical problems"
+    },
+    {
+      "name": "the-faneuil-hall-problem",
+      "title": "The Faneuil Hall problem",
+      "number": "46",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/the-faneuil-hall-problem.html",
+      "part": "Not remotely classical problems"
+    },
+    {
+      "name": "dining-hall-problem",
+      "title": "Dining Hall problem",
+      "number": "47",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/dining-hall-problem.html",
+      "part": "Not remotely classical problems"
+    },
+    {
+      "name": "extended-dining-hall-problem",
+      "title": "Extended Dining Hall problem",
+      "number": "48",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/extended-dining-hall-problem.html",
+      "part": "Not remotely classical problems"
+    },
+    {
+      "name": "synchronization-in-python",
+      "title": "Synchronization in Python",
+      "number": "49",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/synchronization-in-python.html",
+      "part": "Synchronization in Python"
+    },
+    {
+      "name": "mutex-checker-problem",
+      "title": "Mutex checker problem",
+      "number": "50",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/mutex-checker-problem.html",
+      "part": "Synchronization in Python"
+    },
+    {
+      "name": "the-coke-machine-problem",
+      "title": "The coke machine problem",
+      "number": "51",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/the-coke-machine-problem.html",
+      "part": "Synchronization in Python"
+    },
+    {
+      "name": "synchronization-in-c",
+      "title": "Synchronization in C",
+      "number": "52",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/synchronization-in-c.html",
+      "part": "Synchronization in C"
+    },
+    {
+      "name": "mutual-exclusion",
+      "title": "Mutual exclusion",
+      "number": "53",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/mutual-exclusion.html",
+      "part": "Synchronization in C"
+    },
+    {
+      "name": "make-your-own-semaphores",
+      "title": "Make your own semaphores",
+      "number": "54",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/make-your-own-semaphores.html",
+      "part": "Synchronization in C"
+    },
+    {
+      "name": "cleaning-up-python-threads",
+      "title": "Cleaning up Python threads",
+      "number": "55",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/cleaning-up-python-threads.html",
+      "part": "Cleaning up Python threads"
+    },
+    {
+      "name": "semaphore-methods",
+      "title": "Semaphore methods",
+      "number": "56",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/semaphore-methods.html",
+      "part": "Cleaning up Python threads"
+    },
+    {
+      "name": "creating-threads",
+      "title": "Creating threads",
+      "number": "57",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/creating-threads.html",
+      "part": "Cleaning up Python threads"
+    },
+    {
+      "name": "handling-keyboard-interrupts",
+      "title": "Handling keyboard interrupts",
+      "number": "58",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/handling-keyboard-interrupts.html",
+      "part": "Cleaning up Python threads"
+    },
+    {
+      "name": "cleaning-up-posix-threads",
+      "title": "Cleaning up POSIX threads",
+      "number": "59",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/cleaning-up-posix-threads.html",
+      "part": "Cleaning up POSIX threads"
+    },
+    {
+      "name": "compiling-pthread-code",
+      "title": "Compiling Pthread code",
+      "number": "60",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/compiling-pthread-code.html",
+      "part": "Cleaning up POSIX threads"
+    },
+    {
+      "name": "creating-threads-2",
+      "title": "Creating threads",
+      "number": "61",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/creating-threads-2.html",
+      "part": "Cleaning up POSIX threads"
+    },
+    {
+      "name": "joining-threads",
+      "title": "Joining threads",
+      "number": "62",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/joining-threads.html",
+      "part": "Cleaning up POSIX threads"
+    },
+    {
+      "name": "semaphores-2",
+      "title": "Semaphores",
+      "number": "63",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/sections/semaphores-2.html",
+      "part": "Cleaning up POSIX threads"
+    },
+    {
+      "name": "references",
+      "title": "References",
+      "original": "https://allendowney.github.io/LittleBookOfSemaphores/references.html"
+    }
+  ],
+  "lessons": [
+    {
+      "lesson": "os-semaphores-signal",
+      "chapter": "signaling"
+    },
+    {
+      "lesson": "producer-consumer",
+      "chapter": "producer-consumer-with-a-finite-buffer"
+    },
+    {
+      "lesson": "deadlock",
+      "chapter": "dining-philosophers",
+      "section": "251-deadlock-5"
+    },
+    {
+      "lesson": "os-semaphores",
+      "chapter": "semaphores-2"
+    }
+  ]
+}

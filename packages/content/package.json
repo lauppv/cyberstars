@@ -7,8 +7,10 @@
     "./*": "./*.ts"
   },
   "scripts": {
+    "books:beej": "tsx scripts/convert-beej.ts",
     "books:eloquent-javascript": "tsx scripts/convert-eloquent-javascript.ts",
     "books:html-css-guidebook": "tsx scripts/convert-html-css-guidebook.ts",
+    "books:little-book-of-semaphores": "tsx scripts/convert-little-book-of-semaphores.ts",
     "books:pro-git": "tsx scripts/convert-pro-git.ts",
     "books:pythonds": "tsx scripts/convert-pythonds.ts",
     "books:think-java": "tsx scripts/convert-think-java.ts",

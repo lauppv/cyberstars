@@ -1,0 +1,36 @@
+{
+  "cigarette-smokers-problem": [
+    [
+      "keeps the first restriction—you can’t change the agent code—but it drops",
+      "keeps the first restriction (you can’t change the agent code), but it drops"
+    ]
+  ],
+  "dining-philosophers": [
+    [
+      "the third constraint is impossible—if a philosopher",
+      "the third constraint is impossible. If a philosopher"
+    ],
+    [
+      "fairly fragile—a very small change breaks it",
+      "fairly fragile. A very small change breaks it"
+    ]
+  ],
+  "execution-model": [
+    ["The issue is the same—within one processor", "The issue is the same. Within one processor"]
+  ],
+  "readers-writers-problem": [
+    ["turns out the lights—that is, it signals", "turns out the lights, that is, it signals"]
+  ],
+  "synchronization": [
+    [
+      "relationships among events—any number of events, and any kind",
+      "relationships among events, any number of events, and any kind"
+    ]
+  ],
+  "the-modus-hall-problem": [
+    [
+      "may affect efficiency—this solution does not guarantee maximum concurrency—but they don’t affect",
+      "may affect efficiency (this solution does not guarantee maximum concurrency), but they don’t affect"
+    ]
+  ]
+}

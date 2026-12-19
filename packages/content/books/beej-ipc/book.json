@@ -1,0 +1,159 @@
+{
+  "title": "Beej's Guide to Interprocess Communication",
+  "authors": [
+    "Brian “Beej Jorgensen” Hall"
+  ],
+  "edition": "1.5.6",
+  "course": "c",
+  "licence": {
+    "name": "CC BY-NC-ND 3.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/3.0/"
+  },
+  "codeLicence": {
+    "name": "Public domain",
+    "url": "https://beej.us/guide/bgipc/html/split/intro.html#copyright-and-distribution"
+  },
+  "source": {
+    "url": "https://github.com/beejjorgensen/bgipc/tree/c7f2f1562a64da4a8ec00fed4609085132946912",
+    "version": "c7f2f1562a"
+  },
+  "changes": "converted to web pages, text unchanged",
+  "math": false,
+  "chapters": [
+    {
+      "name": "intro",
+      "title": "Intro",
+      "number": "1",
+      "original": "https://beej.us/guide/bgipc/html/split/intro.html"
+    },
+    {
+      "name": "fork",
+      "title": "A fork() Primer",
+      "number": "2",
+      "original": "https://beej.us/guide/bgipc/html/split/fork.html"
+    },
+    {
+      "name": "signals",
+      "title": "Signals",
+      "number": "3",
+      "original": "https://beej.us/guide/bgipc/html/split/signals.html"
+    },
+    {
+      "name": "signals-part-ii",
+      "title": "Signals Part II",
+      "number": "4",
+      "original": "https://beej.us/guide/bgipc/html/split/signals-part-ii.html"
+    },
+    {
+      "name": "pipes",
+      "title": "Pipes",
+      "number": "5",
+      "original": "https://beej.us/guide/bgipc/html/split/pipes.html"
+    },
+    {
+      "name": "fifos",
+      "title": "FIFOs",
+      "number": "6",
+      "original": "https://beej.us/guide/bgipc/html/split/fifos.html"
+    },
+    {
+      "name": "flocking",
+      "title": "File Locking",
+      "number": "7",
+      "original": "https://beej.us/guide/bgipc/html/split/flocking.html"
+    },
+    {
+      "name": "mq",
+      "title": "POSIX Message Queues",
+      "number": "8",
+      "original": "https://beej.us/guide/bgipc/html/split/mq.html"
+    },
+    {
+      "name": "svmq",
+      "title": "System V Message Queues",
+      "number": "9",
+      "original": "https://beej.us/guide/bgipc/html/split/svmq.html"
+    },
+    {
+      "name": "svsemaphores",
+      "title": "System V Semaphores",
+      "number": "10",
+      "original": "https://beej.us/guide/bgipc/html/split/svsemaphores.html"
+    },
+    {
+      "name": "svshm",
+      "title": "System V Shared Memory Segments",
+      "number": "11",
+      "original": "https://beej.us/guide/bgipc/html/split/svshm.html"
+    },
+    {
+      "name": "mmap",
+      "title": "Memory Mapped Files",
+      "number": "12",
+      "original": "https://beej.us/guide/bgipc/html/split/mmap.html"
+    },
+    {
+      "name": "unixsock",
+      "title": "Unix Sockets",
+      "number": "13",
+      "original": "https://beej.us/guide/bgipc/html/split/unixsock.html"
+    },
+    {
+      "name": "references",
+      "title": "More IPC Resources",
+      "number": "14",
+      "original": "https://beej.us/guide/bgipc/html/split/references.html"
+    }
+  ],
+  "lessons": [
+    {
+      "lesson": "os-fork",
+      "chapter": "fork"
+    },
+    {
+      "lesson": "exit-status",
+      "chapter": "fork"
+    },
+    {
+      "lesson": "zombies-orphans",
+      "chapter": "fork"
+    },
+    {
+      "lesson": "signals",
+      "chapter": "signals",
+      "section": "31-catching-signals-for-fun-and-profit"
+    },
+    {
+      "lesson": "sigaction",
+      "chapter": "signals-part-ii",
+      "section": "42-blocking-signals"
+    },
+    {
+      "lesson": "os-pipes",
+      "chapter": "pipes"
+    },
+    {
+      "lesson": "exec",
+      "chapter": "pipes",
+      "section": "53-the-search-for-pipe-as-we-know-it"
+    },
+    {
+      "lesson": "dup2",
+      "chapter": "pipes",
+      "section": "53-the-search-for-pipe-as-we-know-it"
+    },
+    {
+      "lesson": "pipeline",
+      "chapter": "pipes",
+      "section": "53-the-search-for-pipe-as-we-know-it"
+    },
+    {
+      "lesson": "fifo",
+      "chapter": "fifos"
+    },
+    {
+      "lesson": "shared-memory",
+      "chapter": "mmap"
+    }
+  ]
+}
