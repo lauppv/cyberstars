@@ -93,9 +93,6 @@ export function UpdatesCarousel({
             </h3>
             {total > 1 && (
               <div className="flex items-center gap-1 flex-shrink-0">
-                <span className="text-[11px] text-[var(--text3)] tabular-nums mr-1">
-                  {at + 1} / {total}
-                </span>
                 <ArrowButton
                   label={t('common.previous')}
                   disabled={at === 0}
