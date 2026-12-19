@@ -14,7 +14,7 @@ export function markOf(planet: LaniakeaPlanet, status: PlanetStatus): PlanetMark
 
 // The same colours on the board's dots and the map: blue for the student's
 // planets, gold for those kept for good, white for those ready to conquer and
-// grey for the rest.
+// grey for the rest; the map draws a locked one as a small padlock.
 export const MARK_COLOR: Record<PlanetMark, string> = {
   none: 'rgba(150, 155, 180, 0.5)',
   locked: 'rgba(170, 179, 200, 0.55)',
