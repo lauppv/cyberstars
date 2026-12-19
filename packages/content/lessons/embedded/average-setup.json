@@ -1,6 +1,6 @@
 {
   "seconds": 10,
-  "devices": ["lightSensor"],
+  "devices": ["lightSensor", "motors"],
   "light": [
     {
       "at": 0.0,

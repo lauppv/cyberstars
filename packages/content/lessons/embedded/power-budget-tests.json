@@ -4,25 +4,49 @@
       "name": "One night",
       "visible": true,
       "scenario": {
-        "seconds": 20,
-        "devices": ["led"],
+        "seconds": 19.9,
+        "devices": ["led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2,
+            "r": 0.5
+          }
+        ],
         "power": {
-          "capacity": 0.2015
+          "capacity": 0.672
         }
       },
       "checks": [
         {
+          "kind": "distance",
+          "min": 0.6,
+          "label": "Dusty drives to its shelter"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty stops beside the rock"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 1.2,
+          "label": "Dusty stays parked all night"
+        },
+        {
           "kind": "blink",
           "pin": 13,
           "period": 1,
+          "from": 1.5,
           "label": "The lamp flashes once a second"
         },
         {
           "kind": "blink",
           "pin": 13,
           "period": 1,
-          "high": 0.24,
-          "within": 0.092,
+          "high": 0.25,
+          "within": 0.1,
+          "from": 1.5,
           "label": "Each flash is at least 150 ms long"
         },
         {

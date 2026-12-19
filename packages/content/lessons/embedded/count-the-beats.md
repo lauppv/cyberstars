@@ -1,5 +1,6 @@
 ```message
 Ines: Last night a dust storm cut the signal for a while. Now the light blinks again, but I can't tell how much I missed. Could Dusty number its heartbeats?
+Omar: And the counting can do a job too. The next rock is four seconds of driving ahead. Dusty could drive on, count, and stop in time.
 ```
 
 If every heartbeat has a number, a gap is easy to find. After 41 comes 57? Then 15 of
@@ -54,14 +55,18 @@ On a computer you may have heard that global variables are bad. On a small chip 
 normal. `loop()` ends all the time, so whatever it must remember has to live outside it:
 a count, the last reading, which way the rover was going.
 
+And when the count decides something, forgetting is worse than a wrong number. A Dusty that
+must stop at 5, but starts again from 1 every round, never gets to 5. It never stops.
+
 You can also write `photo++`, which means the same as `photo = photo + 1`.
 
 ---
 
 ## Mission: Numbered Heartbeats
 
-Make Dusty's light flash once a second, and number every flash. As soon as the light goes
-on, send the line for it, starting from 1:
+`setup()` already calls `forward()`, so Dusty drives off at the start. Make its light flash
+once a second, and number every flash. As soon as the light goes on, send the line for it,
+starting from 1:
 
 ```text
 Beat 1
@@ -71,9 +76,14 @@ Beat 3
 
 The light stays on for 200 milliseconds in each beat. Use 9600 baud.
 
+When beat 5 starts, Dusty stops with `stop()`, in front of the rock. The light and the
+numbers go on. The wheel functions from the first lessons are at the bottom of your
+program.
+
 **Expected result**
 
-A short flash every second, and with each one a new line with the next number.
+A short flash every second, and with each one a new line with the next number. Dusty drives
+for four beats, stops at "Beat 5" and stays there.
 
 ```found-in
 Counting is one of the first jobs any machine gets.

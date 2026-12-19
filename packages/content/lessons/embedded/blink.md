@@ -1,11 +1,11 @@
-Dusty's light is on, and base can see it. But ten minutes later Ines writes again:
-
 ```message
-Ines: I see your light. But is Dusty awake, or did the program stop with the light on? I can't tell from here.
+Omar: Bad news. Dusty drove right up to a big rock, and now its nose touches it. The only way out is backwards.
+Ines: Then it backs up, like a truck. And a truck that backs up blinks, so nobody walks behind it. Dusty should blink too.
 ```
 
-She is right. A light that stays on says very little. A light that **blinks** says: "I'm
-still here, and my program is still running". So today Dusty learns to blink.
+A light that stays on says "I'm here". A light that **blinks** says "careful, I'm doing
+something". It also says that the program is still running: a program that has stopped
+can't blink. So today Dusty learns to blink.
 
 ### The part that never ends
 
@@ -90,19 +90,22 @@ want to see something, give it time.
 
 ---
 
-## Mission: Still Here
+## Mission: Backing Out
 
-Ines wants a light she can't mistake for anything else. Make Dusty's LED flash **twice
-every second**, without stopping. In each flash, the light is on for as long as it is off.
+`setup()` already calls `backward()`, one of the wheel functions from the last lesson, so
+Dusty backs away from the rock. While it drives, make its LED flash **twice every
+second**, without stopping. In each flash, the light is on for as long as it is off.
 
 How long is each wait? Work it out before you write it.
 
 **Expected result**
 
-In the first three seconds, the light comes on six times. It never stops blinking.
+In the first three seconds, the light comes on six times. Dusty backs away from the rock,
+and the light never stops blinking.
 
 ```found-in
 A small blinking light is the simplest way for a machine to say that it is working.
+- truck: Many trucks blink and beep while they back up, so nobody walks behind them.
 - car: A car's turn signal flashes once or twice a second, so other drivers notice it.
 - bike: A bike's back light often blinks, because a blinking light is easier to notice.
 ```

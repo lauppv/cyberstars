@@ -1,8 +1,15 @@
 {
   "seconds": 20,
-  "devices": ["lightSensor", "temperatureSensor", "led"],
+  "devices": ["lightSensor", "temperatureSensor", "led", "bumper", "motors"],
+  "rocks": [
+    {
+      "x": 0,
+      "z": 1.3,
+      "r": 0.3
+    }
+  ],
   "power": {
-    "capacity": 0.045
+    "capacity": 0.2
   },
   "temperature": -20,
   "light": [
@@ -11,11 +18,11 @@
       "value": 5
     },
     {
-      "at": 16.2,
+      "at": 18.2,
       "value": 5
     },
     {
-      "at": 16.8,
+      "at": 18.8,
       "value": 70
     }
   ]

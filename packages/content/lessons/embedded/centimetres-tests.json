@@ -1,34 +1,11 @@
 {
   "cases": [
     {
-      "name": "A rock at 63 centimetres",
+      "name": "Creeping up to a far rock",
       "visible": true,
       "scenario": {
         "seconds": 3,
-        "devices": ["distanceSensor"],
-        "rocks": [
-          {
-            "x": 0,
-            "z": 1.5,
-            "r": 0.4
-          }
-        ]
-      },
-      "checks": [
-        {
-          "kind": "number",
-          "value": 63,
-          "within": 2.5,
-          "label": "Dusty measures 63 centimetres"
-        }
-      ]
-    },
-    {
-      "name": "A far rock",
-      "scenario": {
-        "seconds": 3,
-        "seed": 8,
-        "devices": ["distanceSensor"],
+        "devices": ["distanceSensor", "motors"],
         "rocks": [
           {
             "x": 0,
@@ -40,22 +17,22 @@
       "checks": [
         {
           "kind": "number",
-          "value": 303,
-          "within": 7,
-          "label": "A far rock is measured right too"
+          "value": 250,
+          "within": 6,
+          "label": "Dusty measures about 250 centimetres at the end"
         }
       ]
     },
     {
-      "name": "A very near rock",
+      "name": "A nearer rock",
       "scenario": {
         "seconds": 3,
-        "seed": 2,
-        "devices": ["distanceSensor"],
+        "seed": 8,
+        "devices": ["distanceSensor", "motors"],
         "rocks": [
           {
             "x": 0,
-            "z": 1.1,
+            "z": 2.5,
             "r": 0.4
           }
         ]
@@ -63,7 +40,30 @@
       "checks": [
         {
           "kind": "number",
-          "value": 23,
+          "value": 112,
+          "within": 4,
+          "label": "A nearer rock is measured right too"
+        }
+      ]
+    },
+    {
+      "name": "A near rock",
+      "scenario": {
+        "seconds": 1.2,
+        "seed": 2,
+        "devices": ["distanceSensor", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.5,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 45,
           "within": 2.5,
           "label": "A near rock is measured right too"
         }

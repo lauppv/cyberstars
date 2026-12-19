@@ -1,12 +1,63 @@
 {
   "cases": [
     {
-      "name": "Five presses",
+      "name": "Start and stop",
       "visible": true,
       "scenario": {
         "seconds": 6,
         "seed": 3,
-        "devices": ["button"],
+        "devices": ["button", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 3.5,
+            "r": 0.4
+          }
+        ],
+        "presses": [
+          {
+            "at": 0.5,
+            "for": 0.2
+          },
+          {
+            "at": 2.5,
+            "for": 0.3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 1.2,
+          "max": 2.4,
+          "label": "The first press starts Dusty"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 2.6,
+          "label": "The second press stops it"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty stops in front of the rock"
+        }
+      ]
+    },
+    {
+      "name": "Again and again",
+      "visible": true,
+      "scenario": {
+        "seconds": 10,
+        "seed": 21,
+        "devices": ["button", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4.5,
+            "r": 0.4
+          }
+        ],
         "presses": [
           {
             "at": 0.5,
@@ -14,72 +65,81 @@
           },
           {
             "at": 1.5,
-            "for": 0.2
-          },
-          {
-            "at": 2.5,
-            "for": 0.8
-          },
-          {
-            "at": 4,
             "for": 0.1
           },
           {
-            "at": 5,
+            "at": 3,
+            "for": 0.4
+          },
+          {
+            "at": 4,
+            "for": 0.2
+          },
+          {
+            "at": 6,
+            "for": 0.1
+          },
+          {
+            "at": 7,
             "for": 0.3
           }
         ]
       },
       "checks": [
         {
-          "kind": "serial",
-          "output": "Presses: 1\nPresses: 2\nPresses: 3\nPresses: 4\nPresses: 5",
-          "label": "Every press is counted once"
+          "kind": "distance",
+          "min": 2,
+          "max": 3.2,
+          "label": "Dusty drives three times, a second each time"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 7.1,
+          "label": "The last press stops it"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty stops in front of the rock"
         }
       ]
     },
     {
-      "name": "Fast fingers",
+      "name": "Quick fingers",
       "scenario": {
-        "seconds": 5,
-        "seed": 21,
-        "devices": ["button"],
+        "seconds": 4,
+        "seed": 8,
+        "devices": ["button", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 3.5,
+            "r": 0.4
+          }
+        ],
         "presses": [
           {
             "at": 0.5,
             "for": 0.1
           },
           {
-            "at": 0.75,
-            "for": 0.1
-          },
-          {
-            "at": 1,
-            "for": 0.12
-          },
-          {
-            "at": 1.3,
-            "for": 0.09
-          },
-          {
-            "at": 1.6,
-            "for": 0.1
-          },
-          {
-            "at": 2,
-            "for": 1.5
-          },
-          {
-            "at": 4,
+            "at": 0.85,
             "for": 0.1
           }
         ]
       },
       "checks": [
         {
-          "kind": "serial",
-          "output": "Presses: 1\nPresses: 2\nPresses: 3\nPresses: 4\nPresses: 5\nPresses: 6\nPresses: 7",
-          "label": "Quick presses are counted too"
+          "kind": "distance",
+          "min": 0.1,
+          "max": 0.6,
+          "label": "A quick second press stops Dusty too"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 0.95,
+          "label": "Dusty stands still after the second press"
         }
       ]
     }

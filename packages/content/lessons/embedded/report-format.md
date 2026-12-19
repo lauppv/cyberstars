@@ -1,5 +1,5 @@
 ```message
-Omar: I have 4,000 lines from Dusty, like "It is quite light and minus 20 degrees". I want to draw a graph. My computer looks at this and has no idea what to do.
+Omar: Dusty drove into the evening yesterday and talked the whole way. I have 4,000 lines like "It is quite light, minus 20 degrees, and I'm driving". I want a graph: the light going down, and the moment Dusty stopped. My computer looks at this and has no idea what to do.
 ```
 
 You've written all your messages for people. People can read almost anything. If you write
@@ -64,20 +64,26 @@ month, you can still work out everything again. With finished degrees you can't 
 
 ## Mission: A Line for the Computer
 
+Your program has the `drive()` function from Part 3 ready. Dusty drives on with
+`drive(200, 200)` while the light reading is **300** or more, the `DARK` at the top of your
+program. Below it, it is too dark to see the stones, and the wheels stop. When it gets light
+again, Dusty drives on.
+
 Once every second, send one line with four values and commas between them, nothing else:
 
 1. the seconds since the start, the first line after one second: `1`, `2`, `3`...
 2. the raw reading of the light, from A0
 3. the raw reading of the temperature, from A1
-4. the button: `1` while it is pressed, `0` when it isn't
+4. the wheels: `1` while Dusty drives, `0` while it stands
 
 ```text
-1,614,61,0
+1,614,61,1
 ```
 
 **Expected result**
 
-Lines that all look the same. Only the numbers change.
+Dusty drives until it gets dark, and the lines say so. They all look the same. Only the
+numbers change, and the last one turns to 0 when the wheels stop.
 
 ```found-in
 Simple lines of values travel between machines all day long.

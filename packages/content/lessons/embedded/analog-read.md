@@ -1,5 +1,6 @@
 ```message
 Omar: Is it day or night where Dusty stands? Please don't say yes or no. I want to know how light it is.
+Ines: And Dusty should know it too. Its wheels drink from the solar panels. In bright sun it can race, in the evening it must go slowly, and at night it must stand still.
 ```
 
 The button knows two words, pressed and not pressed. But the world isn't like this. It
@@ -56,22 +57,31 @@ You don't need `pinMode` for `analogRead`. The analog pins listen by themselves.
 
 ### analogRead and analogWrite
 
-The names are like brothers, but they speak different languages. `analogRead` gives 0 to 1023. `analogWrite` takes 0 to 255. If you want to send a reading to a motor or a lamp,
-divide it by 4 first.
+The names are like brothers, but they speak different languages. `analogRead` gives
+numbers from 0 to 1023, `analogWrite` takes 0 to 255. If you want to send a reading to a
+motor or a lamp, divide it by 4 first: 1023 / 4 is 255, and 512 / 4 is 128, half power
+for half the light.
+
+Your `drive()` function hands its numbers to `analogWrite`, so it speaks the small
+language too. Bright sun gives a big reading, and a big reading divided by 4 is a lot of
+power. Darkness gives 0, and 0 power means the wheels stand still.
 
 ---
 
-## Mission: How Light Is It?
+## Mission: As Fast as the Sun Allows
 
-Read the light sensor **twice a second** and send the number to base, one on each line,
-at 9600 baud.
+Your program has the `drive()` function from Part 3 ready. **Twice a second**:
+
+- read the light sensor and send the number to base, one on each line, at 9600 baud
+- drive forward with that reading divided by 4, the same on both sides
 
 When you press Run on the page, a whole day passes in half a minute: noon, evening, night,
-and morning again. Watch what the number does.
+and morning again. Watch the number, the sky and the wheels.
 
 **Expected result**
 
-A new number every half a second. It falls in the evening and grows again in the morning.
+A new number every half a second. At noon Dusty races. In the evening the number falls
+and Dusty slows down. At night it stands still, and in the morning it sets off again.
 
 ```found-in
 Anything that is "more or less" and not "yes or no" begins with an analog signal.

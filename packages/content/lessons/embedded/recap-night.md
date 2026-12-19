@@ -9,7 +9,7 @@ What you know about the night:
 - use = current \* time. Being awake costs a lot, even when you do nothing.
 - In idle the clock and the serial port go on. In deep sleep everything stops, `millis` too.
 - The watchdog wakes you up after a second. Count the seconds yourself.
-- Before you sleep, let the last message go out.
+- Before you sleep, let the last message go out, and stop the wheels.
 - What should wake you must be switched on before you sleep.
 
 ### A day in a machine's life
@@ -31,21 +31,22 @@ night it reads about 50, in the morning more than 500.
 
 ## Mission: See You in the Morning
 
-In the night, Dusty wakes up once a second. After every **fifth** second of sleep, it sends the
-temperature in whole degrees:
+Your program has the `drive()` function from Part 3 ready, and `sleepOneSecond` too.
 
-```text
--20
-```
+1. In the evening, Dusty drives to its shelter: with `drive(70, 70)` up to the big rock,
+   until the bumper touches. There it stops.
+2. In the night, Dusty wakes up once a second. After every **fifth** second of sleep, it
+   sends the temperature in whole degrees, on a line of its own, like `-20`.
+3. When it's light, more than **50 percent** on the light sensor, the night is over.
+   Dusty sends `Good morning`, turns on the lamp on pin 13, and leaves it on. From then on
+   it sends nothing.
 
-When it's light, more than **50 percent** on the light sensor, the night is over. Dusty sends
-`Good morning`, turns on the lamp on pin 13, and leaves it on. From then on it sends nothing.
-
-At the end, at least **40 percent** of the battery must be left.
+The drive takes most of the battery. At the end, at least **10 percent** must be left.
 
 **Expected result**
 
-A few short lines in the dark. And then, with the sun, a lamp.
+Dusty parks at the rock. A few short lines in the dark. And then, with the sun, a lamp. A
+Dusty that stays awake, or sleeps with its wheels on, is a very expensive stone by morning.
 
 ```found-in
 Sleep, wake, measure, send, sleep: machines everywhere live like this.

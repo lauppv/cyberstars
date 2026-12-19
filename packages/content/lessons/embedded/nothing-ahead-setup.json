@@ -1,6 +1,6 @@
 {
   "seconds": 12,
-  "devices": ["distanceSensor"],
+  "devices": ["distanceSensor", "motors"],
   "scope": {
     "pins": [9, 10],
     "trigger": {
@@ -13,5 +13,12 @@
         "pin": 10
       }
     ]
-  }
+  },
+  "rocks": [
+    {
+      "x": 1.91,
+      "z": -1.1,
+      "r": 0.6
+    }
+  ]
 }

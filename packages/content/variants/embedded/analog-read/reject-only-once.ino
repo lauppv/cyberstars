@@ -1,12 +1,28 @@
 #define LIGHT A0
 int reading;
+#define LEFT_DIR 4
+#define LEFT_SPEED 5
+#define RIGHT_DIR 7
+#define RIGHT_SPEED 6
+
+void drive(int left, int right) {
+  digitalWrite(LEFT_DIR, left > 0);
+  digitalWrite(RIGHT_DIR, right > 0);
+  analogWrite(LEFT_SPEED, constrain(abs(left), 0, 255));
+  analogWrite(RIGHT_SPEED, constrain(abs(right), 0, 255));
+}
 
 void setup() {
+  pinMode(LEFT_DIR, OUTPUT);
+  pinMode(LEFT_SPEED, OUTPUT);
+  pinMode(RIGHT_DIR, OUTPUT);
+  pinMode(RIGHT_SPEED, OUTPUT);
   Serial.begin(9600);
   reading = analogRead(LIGHT);
 }
 
 void loop() {
   Serial.println(reading);
+  drive(reading / 4, reading / 4);
   delay(500);
 }

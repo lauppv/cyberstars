@@ -5,7 +5,7 @@
       "visible": true,
       "scenario": {
         "seconds": 2,
-        "devices": ["lightSensor"],
+        "devices": ["lightSensor", "motors"],
         "light": 60
       },
       "checks": [
@@ -14,6 +14,13 @@
           "value": 614,
           "within": 2,
           "label": "On a clear day the number is about 614"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.6,
+          "from": 0.6,
+          "label": "Dusty drives at 60% of its power"
         }
       ]
     },
@@ -22,40 +29,56 @@
       "visible": true,
       "scenario": {
         "seconds": 2,
-        "devices": ["lightSensor"],
+        "devices": ["lightSensor", "motors"],
         "light": 15
       },
       "checks": [
+        { "kind": "number", "value": 153, "within": 2, "label": "In the evening it is about 153" },
         {
-          "kind": "number",
-          "value": 153,
-          "within": 2,
-          "label": "In the evening it is about 153"
+          "kind": "duty",
+          "pin": 6,
+          "duty": 0.15,
+          "from": 0.6,
+          "label": "Dusty drives slowly, at 15% of its power"
         }
       ]
     },
     {
       "name": "The sun goes down",
+      "visible": true,
       "scenario": {
-        "seconds": 6,
-        "devices": ["lightSensor"],
+        "seconds": 8,
+        "devices": ["lightSensor", "motors"],
         "light": [
-          {
-            "at": 0,
-            "value": 90
-          },
-          {
-            "at": 4,
-            "value": 10
-          }
+          { "at": 0, "value": 90 },
+          { "at": 2, "value": 90 },
+          { "at": 6, "value": 0 }
         ]
       },
       "checks": [
+        { "kind": "distance", "min": 2, "label": "Dusty drives while there is light" },
+        { "kind": "neverHigh", "pin": 5, "from": 6.6, "label": "In the dark Dusty stands still" },
+        { "kind": "number", "value": 0, "within": 3, "label": "In the dark the number is 0" }
+      ]
+    },
+    {
+      "name": "A grey morning",
+      "scenario": {
+        "seconds": 3,
+        "devices": ["lightSensor", "motors"],
+        "light": [
+          { "at": 0, "value": 10 },
+          { "at": 2, "value": 40 }
+        ]
+      },
+      "checks": [
+        { "kind": "number", "value": 409, "within": 3, "label": "The number follows the light" },
         {
-          "kind": "number",
-          "value": 102,
-          "within": 3,
-          "label": "The number follows the light"
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.4,
+          "from": 2.6,
+          "label": "The speed follows the light"
         }
       ]
     }
