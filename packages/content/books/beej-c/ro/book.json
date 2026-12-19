@@ -4,6 +4,7 @@
     "echipa CyberStars, cu ajutorul AI"
   ],
   "date": "2026-12-19",
+  "changes": "convertită în pagini web, textul neschimbat",
   "chapters": {
     "foreword": "Prefață",
     "hello-world": "Hello, World!",
