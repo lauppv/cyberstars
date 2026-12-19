@@ -591,6 +591,12 @@ describe('a chapter in pages', () => {
     });
     fireEvent.pointerUp(listing, { pointerType: 'touch', clientX: 20, clientY: 10, pointerId: 1 });
     expect(where).toBe('/books/py-book/two');
+    // From a drawing in it too, as KaTeX's roots are
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    listing.append(svg);
+    fireEvent.pointerDown(svg, { pointerType: 'touch', clientX: 300, clientY: 10, pointerId: 2 });
+    fireEvent.pointerUp(svg, { pointerType: 'touch', clientX: 20, clientY: 10, pointerId: 2 });
+    expect(where).toBe('/books/py-book/two');
   });
 });
 

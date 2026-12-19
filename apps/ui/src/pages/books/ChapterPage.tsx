@@ -55,9 +55,10 @@ function scrollPage(text: HTMLElement, by: 1 | -1): boolean {
   return true;
 }
 
-// A swipe over a listing or a table that scrolls sideways scrolls it instead
+// A swipe over a listing, a table or a formula that scrolls sideways scrolls
+// it instead; from an SVG in it too (KaTeX draws roots and arrows in SVG)
 function scrollsSideways(target: EventTarget | null, stop: HTMLElement): boolean {
-  for (let el = target instanceof HTMLElement ? target : null; el && el !== stop; ) {
+  for (let el = target instanceof Element ? target : null; el && el !== stop; ) {
     if (el.scrollWidth > el.clientWidth && getComputedStyle(el).overflowX !== 'visible') {
       return true;
     }
