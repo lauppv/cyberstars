@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="en-us"><head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<meta name="Description" content="Links are created using the a element (not the link element). The a element is inline by default. The only required attribute for the a tag is the href attribute. The value of the href is the destination where the link should direct the user, such as a web address or an email.">
+	<title>Links</title>
+
+	<!-- Favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/site.webmanifest">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ffa07a">
+	<meta name="msapplication-TileColor" content="#ffa07a">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/style.css">
+
+	
+
+  </head>
+
+<body>
+	<header class="site-header">
+		
+	<a class='logo' href='/'>
+
+		<svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 416.67">
+			<title>HTML and CSS Guidebook Icon</title>
+			<path class="cls-1" d="M58.68,41.67C26.27,41.67,0,63,0,89.29S26.27,136.9,58.68,136.9H427.25V41.67Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,148.81C26.27,148.81,0,170.13,0,196.43s26.27,47.62,58.68,47.62H357.14V148.81Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,256C26.27,256,0,277.27,0,303.57s26.27,47.62,58.68,47.62H428.57V256Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,363.1C26.27,363.1,0,384.42,0,410.71s26.27,47.62,58.68,47.62H500V363.1Z" transform="translate(0 -41.67)"></path>
+		</svg>
+
+		<span>HTML &amp; CSS Guidebook</span>
+	</a>
+		
+</header>
+
+	<main>
+		<article id="app">
+
+			<header>
+
+				<h1 id="links">Links</h1>
+
+				<p>Links are created using the <code>a</code> element (not the <code>link</code> element). The <code>a</code> element is <em>inline</em> by default. The only required attribute for the <code>a</code> tag is the <code>href</code> attribute. The value of the <code>href</code> is the destination where the link should direct the user, such as a web address or an email.</p>
+
+				
+
+					<nav class="page-nav">
+						<h2 id="on-this-page">On This Page</h2>
+							
+						
+							
+							<ul class="page-nav-listing long-list">
+							
+								<li><a href="/html/links/#absolute-links">Absolute Links</a></li>
+							
+						
+							
+								<li><a href="/html/links/#relative-links">Relative Links</a></li>
+							
+						
+							
+								<li><a href="/html/links/#anchor-links">Anchor Links</a></li>
+							
+						
+							
+								<li><a href="/html/links/#email-links">Email Links</a></li>
+							
+						
+							
+								<li><a href="/html/links/#optional-attributes">Optional Attributes</a></li>
+							
+						
+							
+								<li><a href="/html/links/#video-lesson">Video Lesson</a></li>
+							
+						
+							
+								<li><a href="/html/links/#practice-exercise">Practice Exercise</a></li>
+							
+						
+							
+								<li><a href="/html/links/#tool-links">Tool Links</a></li>
+							
+							</ul>
+							
+						
+					</nav>
+
+				
+
+			</header>
+
+			
+<h2 id="absolute-links">Absolute Links</h2>
+
+<p><strong>Absolute links</strong> are links to a full URL, which can be anywhere on the internet. They require the <code>http://</code> (or <code>https://</code>) at the beginning. Clicking on one of these links queries the DNS system to find the server where the content lives.</p>
+
+<code-block code="<a href=&quot;http://imdb.com&quot;>IMDB</a>"></code-block>
+
+
+<h2 id="relative-links">Relative Links</h2>
+
+<p><strong>Relative links</strong> point to local content in your project directory. You only need to specify the file name and, if present, the folder structure.</p>
+
+<code-block code="<a href=&quot;subfolder/about.html&quot;>About Page</a>"></code-block>
+
+
+<h2 id="anchor-links">Anchor Links</h2>
+
+<p><strong>Anchor links</strong> scroll the current page to the location of specific content. The <code>href</code> attribute points to an <code>id</code> present somewhere on the page (indicated with a hashtag). No scrolling will happen if the browser window is too tall to allow it.</p>
+
+<code-block code="<a href=&quot;#id-name&quot;>Anchor link</a>
+
+<h2 id=&quot;id-name&quot;>Target Element</h2>"></code-block>
+
+
+<h2 id="email-links">Email Links</h2>
+
+<p><strong>Email links</strong>, also known as <strong>mailto links</strong> open a new email draft, addressed to the specified recipient, in the default email app. The user must have a properly configured email app for the link to work. The syntax of the <code>href</code> attribute value is <code>mailto:</code> followed by the recipient email address with no spaces anywhere in the href.</p>
+
+<code-block code="<a href=&quot;mailto:soandso@fake.edu&quot;>Email Me</a>"></code-block>
+
+
+<h2 id="optional-attributes">Optional Attributes</h2>
+
+<h3 id="the-title-attribute">The Title Attribute</h3>
+
+<p>The <code>title</code> attribute contains alternate text describing the link. This will be read by screen-readers, and as such should be employed when a link lacks descriptive text inside it. It also displays a tooltip popup on mouse hover, so, again, it is useful when the link contains no text, such as a linked image.</p>
+
+<code-block code="<a href=&quot;somewhere.html&quot; title=&quot;Title Text&quot;>Link with a title attribute - try hovering over me!</a>"></code-block>
+
+<h3 id="the-target-attribute">The Target Attribute</h3>
+
+<p>The <code>target</code> forces a link to open in a new tab. Really the only useful value for <code>target</code> is <code>_blank</code> (including the underscore), which specified that the link should open in a new tab.</p>
+
+<code-block code="<a href=&quot;http://imdb.com&quot; target=&quot;_blank&quot;>Link with a target attribute</a>"></code-block>
+
+<h2 id="video-lesson">Video Lesson</h2>
+
+<p>The following video demo is fully interactive. You can pause it at any time to directly edit the code, and resume playback to pickup where you left off.</p>
+
+<div class="video-demo">
+	<iframe src="https://scrimba.com/s0ogjh" title="Video Lesson" style="border:0px #ffffff none;" loading="lazy" name="scrimba-demo" scrolling="no" allowfullscreen=""></iframe>
+</div>
+
+
+<h2 id="practice-exercise">Practice Exercise</h2>
+
+<div class="lesson-quiz-container">
+  <div class="quiz-link-wrapper">
+    <a class='quiz-link' href='/quizzes/html-links' target='_blank'>
+      Open exercise in a new tab 
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0z" fill="none"></path><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"></path></svg>
+    </a>
+  </div>
+
+	<div class="lesson-quiz">
+		<iframe src="/quizzes/html-links.html" title="Practice Exercise" name="lesson-quiz" loading="lazy" scrolling="no" allowfullscreen=""></iframe>
+	</div>
+
+</div>
+
+
+<h2 id="tool-links">Tool Links</h2>
+
+<ul>
+	<li><a href="http://robspangler.com/blog/encrypt-mailto-links-to-stop-email-spam/">Encrypt Email Links to Fight Spam</a></li>
+</ul>
+
+			<nav class="chapter-nav">
+
+				<ol>
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="prev-chapter">
+								<div>Previous Chapter:</div>
+								<a href="/html/basic-text/">05: Basic HTML Text Elements</a>
+							</li>
+
+					
+
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="next-chapter">
+								<div>Next Chapter:</div>
+								<a href="/html/ids-classes/">07: IDs &amp; Classes</a>
+							</li>
+
+					
+
+				</ol>
+
+			</nav>
+
+		</article>
+	</main>
+
+	
+
+	<!--Scripts-->
+	<script src="/dependencies/compressed.js"></script>
+	<script src="/dependencies/xml.js"></script>
+	<script src="/dependencies/css.js"></script>
+	<script src="/dependencies/htmlmixed.js"></script>
+	<script src="/js/scripts-dist.js"></script>
+
+
+</body></html>

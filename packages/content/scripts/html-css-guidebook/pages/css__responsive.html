@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="en-us"><head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<meta name="Description" content="Responsive Design is a method for making sure a webpage looks good on all browser sizes, from small phones to ultra-wide desktop monitors. CSS media queries detect the size of a user's browser and accordingly implement different CSS styles. By using a series of media queries and strategic CSS overrides, you can create very different experiences for different browser sizes with a relatively small amount of extra code.">
+	<title>Responsive Design</title>
+
+	<!-- Favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/site.webmanifest">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ffa07a">
+	<meta name="msapplication-TileColor" content="#ffa07a">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/style.css">
+
+	
+
+  </head>
+
+<body>
+	<header class="site-header">
+		
+	<a class='logo' href='/'>
+
+		<svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 416.67">
+			<title>HTML and CSS Guidebook Icon</title>
+			<path class="cls-1" d="M58.68,41.67C26.27,41.67,0,63,0,89.29S26.27,136.9,58.68,136.9H427.25V41.67Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,148.81C26.27,148.81,0,170.13,0,196.43s26.27,47.62,58.68,47.62H357.14V148.81Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,256C26.27,256,0,277.27,0,303.57s26.27,47.62,58.68,47.62H428.57V256Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,363.1C26.27,363.1,0,384.42,0,410.71s26.27,47.62,58.68,47.62H500V363.1Z" transform="translate(0 -41.67)"></path>
+		</svg>
+
+		<span>HTML &amp; CSS Guidebook</span>
+	</a>
+		
+</header>
+
+	<main>
+		<article id="app">
+
+			<header>
+
+				<h1 id="responsive-design">Responsive Design</h1>
+
+				<p>Responsive Design is a method for making sure a webpage looks good on all browser sizes, from small phones to ultra-wide desktop monitors. CSS <strong>media queries</strong> detect the size of a user's browser and accordingly implement different CSS styles. By using a series of media queries and strategic CSS overrides, you can create very different experiences for different browser sizes with a relatively small amount of extra code.</p>
+
+				
+
+					<nav class="page-nav">
+						<h2 id="on-this-page">On This Page</h2>
+							
+						
+							
+							<ul class="page-nav-listing ">
+							
+								<li><a href="/css/responsive/#mobile-first">Mobile First</a></li>
+							
+						
+							
+								<li><a href="/css/responsive/#media-queries">Media Queries</a></li>
+							
+						
+							
+								<li><a href="/css/responsive/#video-lesson">Video Lesson</a></li>
+							
+						
+							
+								<li><a href="/css/responsive/#practice-exercise">Practice Exercise</a></li>
+							
+							</ul>
+							
+						
+					</nav>
+
+				
+
+			</header>
+
+			
+<h2 id="mobile-first">Mobile First</h2>
+
+<p>Because smaller browser viewports usually call for less complexity that a webpage in a large viewport, it is considered best practice to start with CSS for the smallest possible size and add complexity with media queries for larger and larger viewports. This practice is referred to as the <strong>mobile-first</strong> method.</p>
+
+<figure>
+
+	<img src="/images/responsive-gif.gif" alt="A responsive website showing several media sizes">
+	<figcaption>Notice how the smaller layout is the simplest.</figcaption>
+
+</figure>
+
+<h2 id="media-queries">Media Queries</h2>
+
+<p>A media query is basically an <em>if</em> statement for CSS. It basically tells the browser, "If the criteria here are met, apply the CSS contained within." Or, more specifically for the following example, "If the browser window is at least 400px wide, make the paragraph text green."</p>
+
+<p class="big-point">The term <strong>breakpoint</strong> refers to the size at which a change in CSS is triggered.</p>
+
+<pen-demo html-code="<p>Some text in a paragraph</p>" css-code="@media ( min-width: 400px ) {
+
+	p {
+		color: green;
+	}
+
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">In the demo above, try grabbing the bottom-right corner of the demo and dragging to resize it to see how it behaves. Notice how the text is only green when the preview window is wider than 400px.</p>
+
+<p>Media queries can contain multiple declaration blocks for different selectors.</p>
+
+<pen-demo html-code="<h2>A heading</h2>
+
+<p>Some text in a paragraph</p>" css-code="@media ( min-width: 400px ) {
+
+	h2 {
+		color: blue;
+	}
+
+	p {
+		color: green;
+	}
+
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">In the demo above, notice how the single media query contains multiple selector blocks, each with their own styles. Try resizing the demo to see the media query working.</p>
+
+<h3 id="overriding-existing-styles">Overriding existing styles</h3>
+
+<p>Any CSS inside a media query is read by the browser as an override to any CSS that has already been applied. This means that any CSS written <em>outside any media queries</em> is applied unless a media query specifically overrides it. And because that CSS is outside a media query, it is applied starting at a browser width of 0px. Another effect of this logic is that there is no need to repeat previously applied properties within a media query if the value doesn't change.</p>
+
+<div class="big-point">
+	<p>It's like Newton's First Law: Properties that are set tend to <strong>stay set</strong> unless acted upon by another <strong>media query</strong>.</p>
+
+	<p><strong>Or,</strong> you can think of it like speed limit signs: When you see one, you can keep going that speed <strong>until</strong> you see a sign telling you something <strong>different</strong>.</p>
+</div>
+
+<pen-demo html-code="<p>Some text in a paragraph</p>" css-code="p {
+	color: red;
+	font-family: sans-serif;
+}
+
+@media ( min-width: 400px ) {
+
+	p {
+		color: green;
+	}
+
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">Try resizing the demo above. Notice how the color of the text changes to green at sizes above 400px. But also notice how the text remains sans-serif at all sizes because the media query hasn't specifically changed it. What happens if you add more styles outside the media query? Are they still applied when the window is larger than 400px?</p>
+
+<h3 id="multiple-media-queries">Multiple Media Queries</h3>
+
+<p>A webpage usually needs more than one media query to work at all possible browser sizes, and it is common to use a series of media queries targeting ascending browser widths. In such cases, the same logic mentioned above is followed from media query to media query: Any CSS that has been applied from a previous media query stays applied until a new media query specifically overrides it. For instance:</p>
+
+<pen-demo html-code="<p>Some text in a paragraph</p>" css-code="p {
+	color: red;
+	font-family: sans-serif;
+}
+
+@media ( min-width: 400px ) {
+
+	p {
+		color: green;
+		font-size: 1.1rem;
+	}
+
+}
+
+@media ( min-width: 500px ) {
+
+	p {
+		font-size: 1.2rem;
+	}
+
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">Try resizing the demo above. Pay careful attention to how both the color and font size change when the preview is wider than 400px, and how the font size grows more when wider than 500px. Notice how the type remains sans-serif throughout, and how the text remains green even above 500px.</p>
+
+<h2 id="video-lesson">Video Lesson</h2>
+
+<p>The following video demo is fully interactive. You can pause at any time to directly edit the code, and resume playback to restore to where you left off.</p>
+
+<div class="video-demo">
+	<iframe src="https://scrimba.com/s0ptrj" title="Video Lesson" style="border:0px #ffffff none;" loading="lazy" name="scrimba-demo" scrolling="no" allowfullscreen=""></iframe>
+</div>
+
+<h2 id="practice-exercise">Practice Exercise</h2>
+
+<div class="lesson-quiz-container">
+  <div class="quiz-link-wrapper">
+    <a class='quiz-link' href='/quizzes/css-responsive' target='_blank'>
+      Open exercise in a new tab 
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0z" fill="none"></path><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"></path></svg>
+    </a>
+  </div>
+
+	<div class="lesson-quiz">
+		<iframe src="/quizzes/css-responsive.html" title="Practice Exercise" name="lesson-quiz" loading="lazy" scrolling="no" allowfullscreen=""></iframe>
+	</div>
+
+</div>
+
+
+			<nav class="chapter-nav">
+
+				<ol>
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="prev-chapter">
+								<div>Previous Chapter:</div>
+								<a href="/css/fluid-width/">24: Fluid Width</a>
+							</li>
+
+					
+
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="next-chapter">
+								<div>Next Chapter:</div>
+								<a href="/css/display/">26: The Display Property</a>
+							</li>
+
+					
+
+				</ol>
+
+			</nav>
+
+		</article>
+	</main>
+
+	
+
+	<!--Scripts-->
+	<script src="/dependencies/compressed.js"></script>
+	<script src="/dependencies/xml.js"></script>
+	<script src="/dependencies/css.js"></script>
+	<script src="/dependencies/htmlmixed.js"></script>
+	<script src="/js/scripts-dist.js"></script>
+
+
+</body></html>

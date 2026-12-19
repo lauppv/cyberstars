@@ -984,6 +984,13 @@
       "WARNING": "Warning",
       "CAUTION": "Caution"
     },
+    "demo": {
+      "code": "Code",
+      "html": "HTML",
+      "css": "CSS",
+      "reset": "Reset code",
+      "page": "What users see"
+    },
     "footnotes": "Footnotes",
     "footnoteBack": "Back to the text",
     "contents": "Contents",

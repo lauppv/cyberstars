@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="en-us"><head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<meta name="Description" content="In CSS, there are a number of CSS properties aimed at creating specific interesting visual effects. Among them are rounded corners and shadows.">
+	<title>Special Effects</title>
+
+	<!-- Favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/site.webmanifest">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ffa07a">
+	<meta name="msapplication-TileColor" content="#ffa07a">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/style.css">
+
+	
+
+  </head>
+
+<body>
+	<header class="site-header">
+		
+	<a class='logo' href='/'>
+
+		<svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 416.67">
+			<title>HTML and CSS Guidebook Icon</title>
+			<path class="cls-1" d="M58.68,41.67C26.27,41.67,0,63,0,89.29S26.27,136.9,58.68,136.9H427.25V41.67Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,148.81C26.27,148.81,0,170.13,0,196.43s26.27,47.62,58.68,47.62H357.14V148.81Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,256C26.27,256,0,277.27,0,303.57s26.27,47.62,58.68,47.62H428.57V256Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,363.1C26.27,363.1,0,384.42,0,410.71s26.27,47.62,58.68,47.62H500V363.1Z" transform="translate(0 -41.67)"></path>
+		</svg>
+
+		<span>HTML &amp; CSS Guidebook</span>
+	</a>
+		
+</header>
+
+	<main>
+		<article id="app">
+
+			<header>
+
+				<h1 id="special-effects">Special Effects</h1>
+
+				<p>In CSS, there are a number of CSS properties aimed at creating specific interesting visual effects. Among them are rounded corners and shadows.</p>
+
+				
+
+					<nav class="page-nav">
+						<h2 id="on-this-page">On This Page</h2>
+							
+						
+							
+							<ul class="page-nav-listing ">
+							
+								<li><a href="/css/effects/#two-kinds-of-shadows">Two Kinds of Shadows</a></li>
+							
+						
+							
+								<li><a href="/css/effects/#box-shadow">Box Shadow</a></li>
+							
+						
+							
+								<li><a href="/css/effects/#text-shadow">Text Shadow</a></li>
+							
+						
+							
+								<li><a href="/css/effects/#rounded-corners">Rounded Corners</a></li>
+							
+						
+							
+								<li><a href="/css/effects/#video-lesson">Video Lesson</a></li>
+							
+						
+							
+								<li><a href="/css/effects/#practice-exercise">Practice Exercise</a></li>
+							
+						
+							
+								<li><a href="/css/effects/#tool-links">Tool Links</a></li>
+							
+							</ul>
+							
+						
+					</nav>
+
+				
+
+			</header>
+
+			
+<h2 id="two-kinds-of-shadows">Two Kinds of Shadows</h2>
+
+<p>In CSS, shadows can be added to either an element's outer box using <code>box-shadow</code>, or directly to text using <code>text-shadow</code>. The value syntax for both are identical.</p>
+
+<h2 id="box-shadow">Box Shadow</h2>
+
+<p><code>box-shadow</code> places a shadow on an element's outer box (the invisible box behind an element that is made visible when <code>background-color</code> is applied).</p>
+
+<p>The property takes multiple terms for its value in the following order:</p>
+
+<ol>
+	<li><code>[x-offset]</code> — How much the shadow is shifted on the horizontal axis. Positive numbers shift the shadow to the right, and negative numbers shift it to the left.</li>
+	<li><code>[y-offset]</code> —  How much the shadow is shifted on the vertical axis. Positive numbers shift the shadow downward, and negative numbers shift it upward.</li>
+	<li><code>[blur amount]</code> — How much the shadow is feathered or blurred at the edges. Higher values result in a blurrier edge. No value results in a shadow with a hard edge.</li>
+	<li><code>[spread amount]</code> — Positive values cause the shadow to grow larger than the element box. Negative values cause it to shrink. No value results in a shadow the same size as the element box.</li>
+	<li><code>[color]</code> — Determines the color of the shadow.</li>
+	<li><code>inset</code> — Including this keyword causes the shadow to be placed <strong>inside</strong> the element box.</li>
+</ol>
+
+<pen-demo html-code="<h2>Heading 2</h2>" css-code="h2 {
+	box-shadow: 3px 3px 2px cornflowerblue;
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">In the example above, see if you can figure out how to make the edge of the shadow blurrier. Can you make the shadow bigger overall? Try changing the color. What happens if you add the <code>inset</code> keyword to the end of the value?</p>
+
+
+<h2 id="text-shadow">Text Shadow</h2>
+
+<p>Similarly, <code>text-shadow</code> places a shadow directly behind the letterforms of text.</p>
+
+<p>As with <code>box-shadow</code>, <code>text-shadow</code> takes multiple terms for its value in the following order: <code>[x-offset] [y-offset] [blur amount] [color]</code>. The <code>[spread]</code> and <code>inset</code> values <strong>cannot be used</strong> for <code>text-shadow</code>.</p>
+
+<pen-demo html-code="<h2>Heading 2</h2>" css-code="h2 {
+	text-shadow: 3px 3px 2px cornflowerblue;
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">Can you shift the shadow so that it sits to the top and left of the text instead of the bottom right? Can you remove the blur from the shadow so that it is hard-edged?</p>
+
+
+<h2 id="rounded-corners">Rounded Corners</h2>
+
+<p>The CSS <code>border-radius</code> allows the creation of rounded corners on an element box. Any border or background present on the element will honor the rounded corners</p>
+
+<p><code>border-radius</code> accepts any measurement value to determine the size to which the corners are rounded. This single property is actually a shorthand for individual <code>border-top-left-radius</code>, <code>border-top-right-radius</code>, <code>border-bottom-right-radius</code>, and <code>border-bottom-left-radius</code>. As a shorthand, different numbers of values have different meanings:</p>
+
+<ul>
+
+	<li><strong>One value:</strong> all four corners.</li>
+
+	<li><strong>Two values:</strong> top-left &amp; bottom-right together, top-right &amp; bottom-left together.</li>
+	
+	<li><strong>Three values:</strong> top-left, top-right &amp; bottom-left together, bottom-right.</li>
+	
+	<li><strong>Four values:</strong> top-left, top-right, bottom-right, bottom-left (clockwise around from top-left).</li>
+	
+</ul>
+
+<pen-demo html-code="<div class=&quot;one-value&quot;>
+	Div with one value for all corners
+</div>
+
+<div class=&quot;four-value&quot;>
+	Div with separate values for each corner
+</div>" css-code=".one-value {
+	background-color: cornflowerblue;
+	border-radius: .75rem; /*Used on all four corners*/
+	margin-bottom: 1rem;
+	padding: 1rem;
+}
+
+.four-value {
+	background-color: lightsalmon;
+	border-radius: .75rem 25px 5% 3em; /*top-left, top-right, bottom-right, bottom-left*/
+	padding: 2rem;
+}" selected-tab="css"></pen-demo>
+	
+<p class="try-this">In the demo above, can you figure out how to round the corners of the first box enough to form an actual oval? Can you make the only top-left corner of the second box a pointed corner?</p>
+
+<h2 id="video-lesson">Video Lesson</h2>
+
+<p>Of the topics covered in this chapter, this video only covers <code>box-shadow</code> and <code>text-shadow</code>.</p>
+
+<p>The following video demo is fully interactive. You can pause at any time to directly edit the code, and resume playback to restore to where you left off.</p>
+
+<div class="video-demo">
+	<iframe src="https://scrimba.com/s0p2hs" title="Video Lesson" style="border:0px #ffffff none;" loading="lazy" name="scrimba-demo" scrolling="no" allowfullscreen=""></iframe>
+</div>
+
+<h2 id="practice-exercise">Practice Exercise</h2>
+
+<div class="lesson-quiz-container">
+  <div class="quiz-link-wrapper">
+    <a class='quiz-link' href='/quizzes/css-effects' target='_blank'>
+      Open exercise in a new tab 
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0z" fill="none"></path><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"></path></svg>
+    </a>
+  </div>
+
+	<div class="lesson-quiz">
+		<iframe src="/quizzes/css-effects.html" title="Practice Exercise" name="lesson-quiz" loading="lazy" scrolling="no" allowfullscreen=""></iframe>
+	</div>
+
+</div>
+
+<h2 id="tool-links">Tool Links</h2>
+
+<ul>
+	<li><a href="https://cssgenerator.org/box-shadow-css-generator.html">Box-Shadow Generator</a></li>
+	<li><a href="https://cssgenerator.org/text-shadow-css-generator.html">Text-Shadow Generator</a></li>
+</ul>
+
+			<nav class="chapter-nav">
+
+				<ol>
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="prev-chapter">
+								<div>Previous Chapter:</div>
+								<a href="/css/backgrounds/">22: Background Colors &amp; Images</a>
+							</li>
+
+					
+
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="next-chapter">
+								<div>Next Chapter:</div>
+								<a href="/css/fluid-width/">24: Fluid Width</a>
+							</li>
+
+					
+
+				</ol>
+
+			</nav>
+
+		</article>
+	</main>
+
+	
+
+	<!--Scripts-->
+	<script src="/dependencies/compressed.js"></script>
+	<script src="/dependencies/xml.js"></script>
+	<script src="/dependencies/css.js"></script>
+	<script src="/dependencies/htmlmixed.js"></script>
+	<script src="/js/scripts-dist.js"></script>
+
+
+</body></html>

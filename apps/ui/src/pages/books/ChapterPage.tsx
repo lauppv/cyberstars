@@ -379,9 +379,9 @@ function ChapterReader({
     const onKey = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       // In a field the keys move the caret; in the section beside the page,
-      // or under a dialog, they belong there
+      // a live example's tabs and editor, or under a dialog, they belong there
       if (isTyping(e.target)) return;
-      if (e.target instanceof Element && e.target.closest('.chapter-aside')) return;
+      if (e.target instanceof Element && e.target.closest('.chapter-aside, .book-demo')) return;
       if (document.querySelector('[role="dialog"]')) return;
       const text = textRef.current;
       if (e.key === 'ArrowRight' || e.key === 'PageDown') {
@@ -401,6 +401,8 @@ function ChapterReader({
   const swipe = useRef<{ x: number; y: number; id: number } | null>(null);
   const onPointerDown = (e: ReactPointerEvent) => {
     if (e.pointerType === 'mouse' || !textRef.current) return;
+    // A drag in a live example selects code or moves the caret
+    if (e.target instanceof Element && e.target.closest('.book-demo')) return;
     if (scrollsSideways(e.target, textRef.current)) return;
     swipe.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
   };

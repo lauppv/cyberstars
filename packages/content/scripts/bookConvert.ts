@@ -47,9 +47,12 @@ export type Dashes = Record<string, [from: string, to: string][]>;
 
 export const readDashes = (file: string) => JSON.parse(fs.readFileSync(file, 'utf8')) as Dashes;
 
-// The text, code left out: fenced blocks and inline code
+// The text, code left out: fenced blocks (indented ones in a list too, closed
+// by a fence at least as long) and inline code
 const prose = (text: string) =>
-  text.replace(/(`{3,})[^\n]*\n[\s\S]*?\n\1/g, '').replace(/`[^`\n]*`/g, '');
+  text
+    .replace(/^[ \t]*(`{3,})[^\n]*\n(?:[\s\S]*?\n)?[ \t]*\1`*[ \t]*$/gm, '')
+    .replace(/`[^`\n]*`/g, '');
 
 // A chapter with its dashes rewritten; refuses an edit that doesn't find its
 // text exactly once, and a dash left in the prose (a table's `| --- |` row is

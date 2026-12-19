@@ -85,6 +85,7 @@ function book(name: string, course: string, extra: Partial<BookIndex[number]> = 
 
 const SHELF: BookIndex = [
   book('linux-book', 'linux', {
+    edition: undefined,
     codeLicence: { name: 'MIT License', url: 'https://mit.example' },
   }),
   book('py-book', 'python', { illustrators: ['Ida'], publisher: 'Pub House' }),
@@ -219,6 +220,7 @@ describe("a book's page", () => {
         .map((a) => a.textContent),
     ).toEqual(['1One', '2Two', 'Three']);
     const sources = screen.getByRole('region', { name: 'Sources' });
+    expect(within(sources).getByText('edition 2', { exact: false })).toBeInTheDocument();
     expect(within(sources).getByText('Ida')).toBeInTheDocument();
     expect(within(sources).getByText('Publisher')).toBeInTheDocument();
     expect(within(sources).getByText('Pub House')).toBeInTheDocument();
@@ -247,6 +249,13 @@ describe("a book's page", () => {
     );
     expect(within(sources).queryByText('Licence')).not.toBeInTheDocument();
     expect(within(sources).queryByText('Publisher')).not.toBeInTheDocument();
+  });
+
+  it('names no edition for a book that has none', async () => {
+    open('/books/linux-book');
+    const sources = await screen.findByRole('region', { name: 'Sources' });
+    expect(within(sources).getByText('Book linux-book')).toBeInTheDocument();
+    expect(within(sources).queryByText(/edition/)).not.toBeInTheDocument();
   });
 
   it('continues where the reader stopped, or starts from the beginning', async () => {
@@ -389,6 +398,20 @@ describe('a chapter', () => {
     field.remove();
   });
 
+  it("leaves the arrow keys to a live example's tabs and buttons", async () => {
+    open('/books/py-book/two');
+    await screen.findByRole('heading', { name: 'Chapter two' });
+    const demo = document.createElement('figure');
+    demo.className = 'book-demo';
+    const tab = document.createElement('button');
+    demo.append(tab);
+    document.body.append(demo);
+    fireEvent.keyDown(tab, { key: 'ArrowRight' });
+    fireEvent.keyDown(tab, { key: 'PageDown' });
+    expect(where).toBe('/books/py-book/two');
+    demo.remove();
+  });
+
   it('leaves the keys to the section beside the page, a dialog, or whoever took them', async () => {
     open('/books/py-book/two');
     await screen.findByRole('heading', { name: 'Chapter two' });
@@ -432,6 +455,25 @@ describe('a chapter', () => {
     fireEvent.pointerDown(next, { pointerType: 'touch', clientX: 50, clientY: 100, pointerId: 5 });
     fireEvent.pointerUp(next, { pointerType: 'touch', clientX: 300, clientY: 100, pointerId: 5 });
     expect(await screen.findByRole('heading', { name: 'Chapter two' })).toBeInTheDocument();
+  });
+
+  it("leaves a drag in a live example's editor to the editor", async () => {
+    open('/books/py-book/two');
+    const text = (await screen.findByRole('heading', { name: 'Chapter two' })).closest('article')!;
+    const demo = document.createElement('figure');
+    demo.className = 'book-demo';
+    const editor = document.createElement('div');
+    demo.append(editor);
+    text.append(demo);
+    fireEvent.pointerDown(editor, {
+      pointerType: 'touch',
+      clientX: 300,
+      clientY: 100,
+      pointerId: 1,
+    });
+    fireEvent.pointerUp(editor, { pointerType: 'touch', clientX: 50, clientY: 100, pointerId: 1 });
+    expect(where).toBe('/books/py-book/two');
+    demo.remove();
   });
 
   it('opens at a section a link names', async () => {
@@ -533,6 +575,11 @@ describe('another chapter beside the page', () => {
     expect(first.link).toHaveFocus();
     fireEvent.click(first.link);
     await screen.findByRole('complementary');
+    const demo = document.createElement('figure');
+    demo.className = 'book-demo';
+    screen.getByRole('complementary').append(demo);
+    fireEvent.keyDown(demo, { key: 'Escape' });
+    expect(screen.getByRole('complementary')).toBeInTheDocument();
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.queryByRole('complementary')).toBeNull();
     fireEvent.click(first.link);
