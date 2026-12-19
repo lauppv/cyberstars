@@ -775,7 +775,16 @@
     "finishedTag": "Terminat",
     "passedXp": "Proiect terminat: +{{xp}} XP",
     "passedGuest": "Toate testele trec. Conectează-te ca să păstrezi proiectul și XP-ul lui.",
-    "showOutput": "Înapoi la rezultat"
+    "showOutput": "Înapoi la rezultat",
+    "demo": {
+      "open": "Vezi ce vei construi",
+      "title": "Ce vei construi",
+      "example": "Acesta e programul terminat. Uită-te cum lucrează cu exemplul, apoi încearcă-l și tu.",
+      "yourTurn": "E rândul tău: scrie în casetă ce ar scrie cel care îl folosește. Termină inputul (Ctrl + D) îi spune că nu mai vine nimic.",
+      "playExample": "Pornește exemplul",
+      "tryIt": "Încearcă-l tu",
+      "failed": "Exemplul nu s-a putut încărca. Încearcă din nou."
+    }
   },
   "auth": {
     "showPassword": "Arată parola",

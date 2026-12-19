@@ -698,7 +698,16 @@
     "finishedTag": "Finished",
     "passedXp": "Project finished: +{{xp}} XP",
     "passedGuest": "Every test passes. Sign in to keep the project and its XP.",
-    "showOutput": "Back to output"
+    "showOutput": "Back to output",
+    "demo": {
+      "open": "See what you'll build",
+      "title": "What you'll build",
+      "example": "This is the finished program. Watch it work through the example, then try it yourself.",
+      "yourTurn": "Your turn: type into the box as its user would. End input (Ctrl + D) tells it nothing more is coming.",
+      "playExample": "Play the example",
+      "tryIt": "Try it yourself",
+      "failed": "The example couldn't load. Try again."
+    }
   },
   "algorithms": {
     "desc": {
