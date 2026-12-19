@@ -3,10 +3,7 @@
     {
       "name": "The light",
       "visible": true,
-      "scenario": {
-        "seconds": 8,
-        "devices": ["led"]
-      },
+      "scenario": { "seconds": 8, "devices": ["led", "bumper", "motors"] },
       "checks": [
         {
           "kind": "blink",
@@ -15,22 +12,64 @@
           "high": 0.5,
           "from": 1,
           "label": "The LED is on for half a second and off for half a second"
+        },
+        { "kind": "distance", "min": 1, "label": "Dusty rolls forward" }
+      ]
+    },
+    {
+      "name": "A rock ahead",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["led", "bumper", "motors"],
+        "rocks": [{ "x": 0, "z": 2.2, "r": 0.4 }]
+      },
+      "checks": [
+        { "kind": "noCrash", "label": "Dusty touches the rock gently" },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "while": { "pin": 8, "level": 0 },
+          "reaction": 0.05,
+          "label": "The wheels stop as soon as the bumper touches"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 1,
+          "high": 0.5,
+          "from": 1,
+          "label": "The LED goes on blinking after Dusty stops"
         }
       ]
     },
     {
       "name": "The free time",
       "visible": true,
-      "scenario": {
-        "seconds": 6,
-        "devices": ["led"]
-      },
+      "scenario": { "seconds": 6, "devices": ["led", "bumper", "motors"] },
       "checks": [
         {
           "kind": "number",
           "value": 1000000,
           "within": 999000,
           "label": "loop() makes thousands of rounds for each blink"
+        }
+      ]
+    },
+    {
+      "name": "A rock further away",
+      "scenario": {
+        "seconds": 7,
+        "devices": ["led", "bumper", "motors"],
+        "rocks": [{ "x": 0.1, "z": 1.6, "r": 0.3 }]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 6,
+          "while": { "pin": 8, "level": 0 },
+          "reaction": 0.05,
+          "label": "The wheels stop as soon as the bumper touches"
         }
       ]
     }
