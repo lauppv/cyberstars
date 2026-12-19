@@ -9,7 +9,9 @@ import { CopyButton } from '../code/CopyButton';
 const PHONE = '(max-width: 767px)';
 
 // The parsers only load once an answer holds a code block that names its language
-const TutorCode = lazy(() => import('./TutorCode').then((m) => ({ default: m.TutorCode })));
+const HighlightedCode = lazy(() =>
+  import('../code/HighlightedCode').then((m) => ({ default: m.HighlightedCode })),
+);
 
 // The part of the markdown tree react-markdown hands a component
 interface Node {
@@ -49,7 +51,7 @@ function components(onInAppLink: (() => void) | null): Components {
       const code = String(children).replace(/\n$/, '');
       return (
         <Suspense fallback={<code>{code}</code>}>
-          <TutorCode lang={lang} code={code} />
+          <HighlightedCode lang={lang} code={code} />
         </Suspense>
       );
     },

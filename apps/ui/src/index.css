@@ -504,32 +504,33 @@ body {
   color: var(--error);
 }
 
-/* An answer's code in the editor's oneDark colours (TutorCode's tag groups) */
-.tutor-answer .tok-keyword {
+/* An answer's or a book's code in the editor's oneDark colours
+   (HighlightedCode's tag groups) */
+:is(.tutor-answer, .book-text) .tok-keyword {
   color: #c678dd;
 }
-.tutor-answer .tok-name {
+:is(.tutor-answer, .book-text) .tok-name {
   color: #e06c75;
 }
-.tutor-answer .tok-function {
+:is(.tutor-answer, .book-text) .tok-function {
   color: #61afef;
 }
-.tutor-answer .tok-constant {
+:is(.tutor-answer, .book-text) .tok-constant {
   color: #d19a66;
 }
-.tutor-answer .tok-plain {
+:is(.tutor-answer, .book-text) .tok-plain {
   color: #abb2bf;
 }
-.tutor-answer .tok-type {
+:is(.tutor-answer, .book-text) .tok-type {
   color: #e5c07b;
 }
-.tutor-answer .tok-operator {
+:is(.tutor-answer, .book-text) .tok-operator {
   color: #56b6c2;
 }
-.tutor-answer .tok-comment {
+:is(.tutor-answer, .book-text) .tok-comment {
   color: #7d8799;
 }
-.tutor-answer .tok-string {
+:is(.tutor-answer, .book-text) .tok-string {
   color: #98c379;
 }
 
