@@ -2,7 +2,6 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import i18n from 'i18next';
-import { fetchAlmanacSlugs, fetchAlmanacArticle } from '../services/almanacService';
 import { fetchDaily } from '../services/dailyService';
 import { getActivity } from '../services/profileService';
 
@@ -55,8 +54,8 @@ vi.mock('./LandingPage', () => ({
 vi.mock('../components/ui/LoadingSpinner', () => ({
   LoadingSpinner: () => <div>Loading...</div>,
 }));
-vi.mock('../components/updates/UpdatesCard', () => ({
-  UpdatesCard: () => <div>Updates card</div>,
+vi.mock('../components/updates/UpdateLine', () => ({
+  UpdateLine: () => <div>Update line</div>,
 }));
 vi.mock('../components/notifications/DashboardNotices', () => ({
   DashboardNotices: () => <div data-testid="notices" />,
@@ -71,20 +70,6 @@ vi.mock('@cyberstars/shared/constants', async (importOriginal) => ({
 }));
 vi.mock('../services/profileService', () => ({
   getActivity: vi.fn(() => Promise.resolve({ streak: 0, lastActiveAt: null, activity: [] })),
-}));
-
-vi.mock('../services/almanacService', () => ({
-  fetchAlmanacSlugs: vi.fn(() => Promise.resolve(['a', 'b', 'c', 'd'])),
-  fetchAlmanacArticle: vi.fn((slug: string) =>
-    Promise.resolve({
-      slug,
-      cat: 'oss',
-      title: `Story ${slug}`,
-      excerpt: 'excerpt',
-      fullText: 'body',
-      readTime: '5 min',
-    }),
-  ),
 }));
 
 const { useAuth, wasSignedIn } = await import('../context/AuthContext');
@@ -309,58 +294,8 @@ describe('HomePage', () => {
     renderPage();
     const card = screen.getByRole('region', { name: 'Continue where you left off' });
     expect(within(card).getByRole('heading', { name: 'Intro' })).toBeInTheDocument();
-    expect(within(card).getByText('Python')).toBeInTheDocument();
-    expect(within(card).getByText('Lesson 1 of 2')).toBeInTheDocument();
+    expect(within(card).getByText('Python · Lesson 1 of 2')).toBeInTheDocument();
     expect(within(card).getByRole('img', { name: /complete$/ })).toBeInTheDocument();
-  });
-
-  it('lists the lessons opened before the one to continue at its foot', () => {
-    mockUseAuth.mockReturnValue(loggedInAuth);
-    mockUseCurriculum.mockReturnValue({
-      courses: [pythonCourse],
-      isLoading: false,
-      refresh: vi.fn(),
-    });
-    const now = Date.now();
-    const iso = (msAgo: number) => new Date(now - msAgo).toISOString();
-    mockUseAllProgress.mockReturnValue({
-      progressMap: {
-        python: {
-          courseKey: 'python',
-          earnedXp: 0,
-          totalXp: 0,
-          completed: 0,
-          total: 2,
-          lessons: [
-            {
-              slug: 'intro',
-              title: 'Intro',
-              completed: false,
-              completedAt: null,
-              lastAccessedAt: iso(5 * 60_000), // 5 min ago → minAgo
-            },
-            {
-              slug: 'booleans',
-              title: 'Booleans',
-              completed: false,
-              completedAt: null,
-              lastAccessedAt: iso(3 * 60 * 60_000), // 3 hours ago → hourAgo
-            },
-          ],
-        },
-      },
-      failedCourses: new Set(),
-      isLoading: false,
-      refresh: vi.fn(),
-    });
-    renderPage();
-    const card = screen.getByRole('region', { name: 'Continue where you left off' });
-    expect(within(card).getByText('Recently accessed')).toBeInTheDocument();
-    expect(within(card).getByRole('link', { name: 'Booleans' })).toHaveAttribute(
-      'href',
-      '/lesson/python/booleans',
-    );
-    expect(within(card).getByText('3h ago')).toBeInTheDocument();
   });
 
   it('lists no recent lesson of a closed course', () => {
@@ -397,44 +332,6 @@ describe('HomePage', () => {
     renderPage();
     expect(screen.getAllByText('Intro').length).toBeGreaterThan(0);
     expect(screen.queryByText('Arrays')).not.toBeInTheDocument();
-  });
-
-  it('keeps the challenge opened last among the lessons opened before and leaves out the Continue lesson', () => {
-    mockUseAuth.mockReturnValue(loggedInAuth);
-    mockUseCurriculum.mockReturnValue({
-      courses: [pythonCourse],
-      isLoading: false,
-      refresh: vi.fn(),
-    });
-    const lesson = (slug: string, title: string, minutesAgo: number) => ({
-      slug,
-      title,
-      completed: false,
-      completedAt: null,
-      lastAccessedAt: new Date(Date.now() - minutesAgo * 60_000).toISOString(),
-    });
-    const course = (courseKey: string, lessons: ReturnType<typeof lesson>[]) => ({
-      courseKey,
-      earnedXp: 0,
-      totalXp: 0,
-      completed: 0,
-      total: lessons.length,
-      lessons,
-    });
-    mockUseAllProgress.mockReturnValue({
-      progressMap: {
-        python: course('python', [lesson('intro', 'Intro', 2), lesson('booleans', 'Booleans', 9)]),
-        'algo-python': course('algo-python', [lesson('two-sum', 'Two Sum', 1)]),
-      },
-      failedCourses: new Set(),
-      isLoading: false,
-      refresh: vi.fn(),
-    });
-    renderPage();
-    const card = screen.getByRole('region', { name: 'Continue where you left off' });
-    expect(within(card).getByRole('link', { name: 'Two Sum' })).toBeInTheDocument();
-    expect(within(card).getByRole('link', { name: 'Booleans' })).toBeInTheDocument();
-    expect(within(card).queryByRole('link', { name: 'Intro' })).not.toBeInTheDocument();
   });
 
   it('continues the lesson from its Continue button', () => {
@@ -475,63 +372,10 @@ describe('HomePage', () => {
     );
   });
 
-  it('shows activity heatmap when logged in', () => {
+  it('shows a student the newest update', () => {
     mockUseAuth.mockReturnValue(loggedInAuth);
     renderPage();
-    expect(screen.getByText('Activity')).toBeDefined();
-  });
-
-  it('shows a student the updates card', () => {
-    mockUseAuth.mockReturnValue(loggedInAuth);
-    renderPage();
-    expect(screen.getByText('Updates card')).toBeDefined();
-  });
-
-  it('shows almanac highlights when logged in', () => {
-    mockUseAuth.mockReturnValue(loggedInAuth);
-    renderPage();
-    expect(screen.getByText('From the Almanac')).toBeDefined();
-  });
-  it('renders almanac highlight cards after fetch', async () => {
-    mockUseAuth.mockReturnValue(loggedInAuth);
-    renderPage();
-    expect(await screen.findAllByText(/^Story /)).toHaveLength(3);
-  });
-  it('requests Romanian almanac highlights when the UI language is ro', async () => {
-    mockUseAuth.mockReturnValue(loggedInAuth);
-    await i18n.changeLanguage('ro');
-    renderPage();
-    await screen.findAllByText(/^Story /);
-    expect(vi.mocked(fetchAlmanacArticle)).toHaveBeenCalledWith(expect.any(String), 'ro');
-  });
-  it("leads from an almanac highlight to the article's page", async () => {
-    mockUseAuth.mockReturnValue(loggedInAuth);
-    renderPage();
-    const [card] = await screen.findAllByText(/^Story /);
-    const slug = card.textContent!.replace('Story ', '');
-    expect(card.closest('a')).toHaveAttribute('href', `/almanac/${slug}`);
-  });
-  it('hides the almanac section when highlights fail to load', async () => {
-    mockUseAuth.mockReturnValue(loggedInAuth);
-    vi.mocked(fetchAlmanacSlugs).mockRejectedValueOnce(new Error('boom'));
-    renderPage();
-    await waitFor(() => expect(screen.queryByText('From the Almanac')).not.toBeInTheDocument());
-  });
-  it("counts the day's lessons, algorithms and recaps from the server on the heatmap", async () => {
-    mockUseAuth.mockReturnValue(loggedInAuth);
-    const now = new Date().toISOString();
-    vi.mocked(getActivity).mockResolvedValueOnce({
-      streak: 1,
-      lastActiveAt: now,
-      activity: [
-        { at: now, kind: 'lesson' },
-        { at: now, kind: 'lesson' },
-        { at: now, kind: 'algo' },
-        { at: now, kind: 'recap' },
-      ],
-    });
-    renderPage();
-    expect(await screen.findByTitle(/: 2 lessons · 1 algorithm · 1 recap$/)).toBeDefined();
+    expect(screen.getByText('Update line')).toBeDefined();
   });
 
   it("opens the admins' announcements and polls on the dashboard", () => {
@@ -553,7 +397,7 @@ describe('HomePage', () => {
     expect(await screen.findByText(/3 days in a row$/)).toBeInTheDocument();
   });
 
-  it('lists the lesson and the algorithm of the day with their XP and bonus', async () => {
+  it('lists the lesson and the algorithm of the day with their XP', async () => {
     mockUseAuth.mockReturnValue(loggedInAuth);
     mockUseCurriculum.mockReturnValue({
       courses: [pythonCourse],
@@ -568,7 +412,8 @@ describe('HomePage', () => {
     renderPage();
     const lesson = (await screen.findByText('Lesson · Python')).closest('a')!;
     expect(lesson).toHaveAttribute('href', '/lesson/python/intro');
-    expect(within(lesson).getByText(/\+20%$/)).toBeInTheDocument();
+    // its XP, the day's bonus in it, with no bonus line of its own
+    expect(within(lesson).getByText(/^\+\d+ XP$/)).toBeInTheDocument();
     const algo = screen.getByText('Algorithm').closest('a')!;
     expect(algo).toHaveAttribute('href', '/lesson/python/booleans');
   });
