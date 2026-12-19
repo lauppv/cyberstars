@@ -1,0 +1,480 @@
+{
+  "title": "Beej's Guide to C Programming",
+  "authors": [
+    "Brian “Beej Jorgensen” Hall"
+  ],
+  "edition": "1.1.0",
+  "course": "c",
+  "licence": {
+    "name": "CC BY-NC-ND 3.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/3.0/"
+  },
+  "codeLicence": {
+    "name": "Public domain",
+    "url": "https://beej.us/guide/bgc/html/split/foreword.html#copyright-and-distribution"
+  },
+  "source": {
+    "url": "https://github.com/beejjorgensen/bgc/tree/388654e4e2a660008087fc84bb8bf8dda4e71b5b",
+    "version": "388654e4e2"
+  },
+  "changes": "converted to web pages, text unchanged",
+  "math": true,
+  "chapters": [
+    {
+      "name": "foreword",
+      "title": "Foreword",
+      "number": "1",
+      "original": "https://beej.us/guide/bgc/html/split/foreword.html"
+    },
+    {
+      "name": "hello-world",
+      "title": "Hello, World!",
+      "number": "2",
+      "original": "https://beej.us/guide/bgc/html/split/hello-world.html"
+    },
+    {
+      "name": "variables-and-statements",
+      "title": "Variables and Statements",
+      "number": "3",
+      "original": "https://beej.us/guide/bgc/html/split/variables-and-statements.html"
+    },
+    {
+      "name": "functions",
+      "title": "Functions",
+      "number": "4",
+      "original": "https://beej.us/guide/bgc/html/split/functions.html"
+    },
+    {
+      "name": "pointers",
+      "title": "Pointers—Cower In Fear!",
+      "number": "5",
+      "original": "https://beej.us/guide/bgc/html/split/pointers.html"
+    },
+    {
+      "name": "arrays",
+      "title": "Arrays",
+      "number": "6",
+      "original": "https://beej.us/guide/bgc/html/split/arrays.html"
+    },
+    {
+      "name": "strings",
+      "title": "Strings",
+      "number": "7",
+      "original": "https://beej.us/guide/bgc/html/split/strings.html"
+    },
+    {
+      "name": "structs",
+      "title": "Structs",
+      "number": "8",
+      "original": "https://beej.us/guide/bgc/html/split/structs.html"
+    },
+    {
+      "name": "file-inputoutput",
+      "title": "File Input/Output",
+      "number": "9",
+      "original": "https://beej.us/guide/bgc/html/split/file-inputoutput.html"
+    },
+    {
+      "name": "typedef-making-new-types",
+      "title": "typedef: Making New Types",
+      "number": "10",
+      "original": "https://beej.us/guide/bgc/html/split/typedef-making-new-types.html"
+    },
+    {
+      "name": "pointers2",
+      "title": "Pointers II: Arithmetic",
+      "number": "11",
+      "original": "https://beej.us/guide/bgc/html/split/pointers2.html"
+    },
+    {
+      "name": "manual-memory-allocation",
+      "title": "Manual Memory Allocation",
+      "number": "12",
+      "original": "https://beej.us/guide/bgc/html/split/manual-memory-allocation.html"
+    },
+    {
+      "name": "scope",
+      "title": "Scope",
+      "number": "13",
+      "original": "https://beej.us/guide/bgc/html/split/scope.html"
+    },
+    {
+      "name": "types-ii-way-more-types",
+      "title": "Types II: Way More Types!",
+      "number": "14",
+      "original": "https://beej.us/guide/bgc/html/split/types-ii-way-more-types.html"
+    },
+    {
+      "name": "types-iii-conversions",
+      "title": "Types III: Conversions",
+      "number": "15",
+      "original": "https://beej.us/guide/bgc/html/split/types-iii-conversions.html"
+    },
+    {
+      "name": "types-iv-qualifiers-and-specifiers",
+      "title": "Types IV: Qualifiers and Specifiers",
+      "number": "16",
+      "original": "https://beej.us/guide/bgc/html/split/types-iv-qualifiers-and-specifiers.html"
+    },
+    {
+      "name": "multifile-projects",
+      "title": "Multifile Projects",
+      "number": "17",
+      "original": "https://beej.us/guide/bgc/html/split/multifile-projects.html"
+    },
+    {
+      "name": "the-outside-environment",
+      "title": "The Outside Environment",
+      "number": "18",
+      "original": "https://beej.us/guide/bgc/html/split/the-outside-environment.html"
+    },
+    {
+      "name": "the-c-preprocessor",
+      "title": "The C Preprocessor",
+      "number": "19",
+      "original": "https://beej.us/guide/bgc/html/split/the-c-preprocessor.html"
+    },
+    {
+      "name": "structs-ii-more-fun-with-structs",
+      "title": "structs II: More Fun with structs",
+      "number": "20",
+      "original": "https://beej.us/guide/bgc/html/split/structs-ii-more-fun-with-structs.html"
+    },
+    {
+      "name": "characters-and-strings-ii",
+      "title": "Characters and Strings II",
+      "number": "21",
+      "original": "https://beej.us/guide/bgc/html/split/characters-and-strings-ii.html"
+    },
+    {
+      "name": "enumerated-types-enum",
+      "title": "Enumerated Types: enum",
+      "number": "22",
+      "original": "https://beej.us/guide/bgc/html/split/enumerated-types-enum.html"
+    },
+    {
+      "name": "pointers-iii-pointers-to-pointers-and-more",
+      "title": "Pointers III: Pointers to Pointers and More",
+      "number": "23",
+      "original": "https://beej.us/guide/bgc/html/split/pointers-iii-pointers-to-pointers-and-more.html"
+    },
+    {
+      "name": "bitwise-operations",
+      "title": "Bitwise Operations",
+      "number": "24",
+      "original": "https://beej.us/guide/bgc/html/split/bitwise-operations.html"
+    },
+    {
+      "name": "variadic-functions",
+      "title": "Variadic Functions",
+      "number": "25",
+      "original": "https://beej.us/guide/bgc/html/split/variadic-functions.html"
+    },
+    {
+      "name": "locale-and-internationalization",
+      "title": "Locale and Internationalization",
+      "number": "26",
+      "original": "https://beej.us/guide/bgc/html/split/locale-and-internationalization.html"
+    },
+    {
+      "name": "unicode-wide-characters-and-all-that",
+      "title": "Unicode, Wide Characters, and All That",
+      "number": "27",
+      "original": "https://beej.us/guide/bgc/html/split/unicode-wide-characters-and-all-that.html"
+    },
+    {
+      "name": "exiting-a-program",
+      "title": "Exiting a Program",
+      "number": "28",
+      "original": "https://beej.us/guide/bgc/html/split/exiting-a-program.html"
+    },
+    {
+      "name": "signal-handling",
+      "title": "Signal Handling",
+      "number": "29",
+      "original": "https://beej.us/guide/bgc/html/split/signal-handling.html"
+    },
+    {
+      "name": "variable-length-arrays-vlas",
+      "title": "Variable-Length Arrays (VLAs)",
+      "number": "30",
+      "original": "https://beej.us/guide/bgc/html/split/variable-length-arrays-vlas.html"
+    },
+    {
+      "name": "goto",
+      "title": "goto",
+      "number": "31",
+      "original": "https://beej.us/guide/bgc/html/split/goto.html"
+    },
+    {
+      "name": "types-part-v-compound-literals-and-generic-selections",
+      "title": "Types Part V: Compound Literals and Generic Selections",
+      "number": "32",
+      "original": "https://beej.us/guide/bgc/html/split/types-part-v-compound-literals-and-generic-selections.html"
+    },
+    {
+      "name": "arrays-part-ii",
+      "title": "Arrays Part II",
+      "number": "33",
+      "original": "https://beej.us/guide/bgc/html/split/arrays-part-ii.html"
+    },
+    {
+      "name": "setjmp-longjmp",
+      "title": "Long Jumps with setjmp, longjmp",
+      "number": "34",
+      "original": "https://beej.us/guide/bgc/html/split/setjmp-longjmp.html"
+    },
+    {
+      "name": "incomplete-types",
+      "title": "Incomplete Types",
+      "number": "35",
+      "original": "https://beej.us/guide/bgc/html/split/incomplete-types.html"
+    },
+    {
+      "name": "complex-numbers",
+      "title": "Complex Numbers",
+      "number": "36",
+      "original": "https://beej.us/guide/bgc/html/split/complex-numbers.html"
+    },
+    {
+      "name": "fixed-width-integer-types",
+      "title": "Fixed Width Integer Types",
+      "number": "37",
+      "original": "https://beej.us/guide/bgc/html/split/fixed-width-integer-types.html"
+    },
+    {
+      "name": "date-and-time-functionality",
+      "title": "Date and Time Functionality",
+      "number": "38",
+      "original": "https://beej.us/guide/bgc/html/split/date-and-time-functionality.html"
+    },
+    {
+      "name": "multithreading",
+      "title": "Multithreading",
+      "number": "39",
+      "original": "https://beej.us/guide/bgc/html/split/multithreading.html"
+    },
+    {
+      "name": "chapter-atomics",
+      "title": "Atomics",
+      "number": "40",
+      "original": "https://beej.us/guide/bgc/html/split/chapter-atomics.html"
+    },
+    {
+      "name": "function-specifiers-alignment-specifiersoperators",
+      "title": "Function Specifiers, Alignment Specifiers/Operators",
+      "number": "41",
+      "original": "https://beej.us/guide/bgc/html/split/function-specifiers-alignment-specifiersoperators.html"
+    }
+  ],
+  "lessons": [
+    {
+      "lesson": "print",
+      "chapter": "hello-world",
+      "section": "22-hello-world"
+    },
+    {
+      "lesson": "comment",
+      "chapter": "hello-world",
+      "section": "22-hello-world"
+    },
+    {
+      "lesson": "variables-int",
+      "chapter": "variables-and-statements",
+      "section": "312-variable-types"
+    },
+    {
+      "lesson": "variables-float",
+      "chapter": "variables-and-statements",
+      "section": "312-variable-types"
+    },
+    {
+      "lesson": "operators",
+      "chapter": "variables-and-statements",
+      "section": "321-arithmetic"
+    },
+    {
+      "lesson": "ternary",
+      "chapter": "variables-and-statements",
+      "section": "322-ternary-operator"
+    },
+    {
+      "lesson": "booleans",
+      "chapter": "variables-and-statements",
+      "section": "326-boolean-operators"
+    },
+    {
+      "lesson": "if-else",
+      "chapter": "variables-and-statements",
+      "section": "331-the-if-else-statement"
+    },
+    {
+      "lesson": "if-else-if",
+      "chapter": "variables-and-statements",
+      "section": "331-the-if-else-statement"
+    },
+    {
+      "lesson": "while",
+      "chapter": "variables-and-statements",
+      "section": "332-the-while-statement"
+    },
+    {
+      "lesson": "do-while",
+      "chapter": "variables-and-statements",
+      "section": "333-the-do-while-statement"
+    },
+    {
+      "lesson": "for",
+      "chapter": "variables-and-statements",
+      "section": "334-the-for-statement"
+    },
+    {
+      "lesson": "functions",
+      "chapter": "functions"
+    },
+    {
+      "lesson": "pointers",
+      "chapter": "pointers",
+      "section": "51-memory-and-variables"
+    },
+    {
+      "lesson": "pointers-functions",
+      "chapter": "pointers",
+      "section": "54-passing-pointers-as-arguments"
+    },
+    {
+      "lesson": "arrays",
+      "chapter": "arrays",
+      "section": "61-easy-example"
+    },
+    {
+      "lesson": "arrays-for",
+      "chapter": "arrays",
+      "section": "61-easy-example"
+    },
+    {
+      "lesson": "arrays-2d",
+      "chapter": "arrays",
+      "section": "65-multidimensional-arrays"
+    },
+    {
+      "lesson": "strings",
+      "chapter": "strings"
+    },
+    {
+      "lesson": "strings-functions",
+      "chapter": "strings",
+      "section": "75-getting-string-length"
+    },
+    {
+      "lesson": "structs",
+      "chapter": "structs",
+      "section": "81-declaring-a-struct"
+    },
+    {
+      "lesson": "structs-pointers",
+      "chapter": "structs",
+      "section": "84-the-arrow-operator"
+    },
+    {
+      "lesson": "file-io",
+      "chapter": "file-inputoutput"
+    },
+    {
+      "lesson": "read-until-end",
+      "chapter": "file-inputoutput",
+      "section": "93-end-of-file-eof"
+    },
+    {
+      "lesson": "input",
+      "chapter": "file-inputoutput",
+      "section": "94-formatted-input"
+    },
+    {
+      "lesson": "typedef",
+      "chapter": "typedef-making-new-types"
+    },
+    {
+      "lesson": "pointers-arrays",
+      "chapter": "pointers2",
+      "section": "112-arraypointer-equivalence"
+    },
+    {
+      "lesson": "qsort",
+      "chapter": "pointers2",
+      "section": "113-void-pointers"
+    },
+    {
+      "lesson": "malloc-free",
+      "chapter": "manual-memory-allocation",
+      "section": "121-allocating-and-deallocating-malloc-and-free"
+    },
+    {
+      "lesson": "realloc",
+      "chapter": "manual-memory-allocation",
+      "section": "125-changing-allocated-size-with-realloc"
+    },
+    {
+      "lesson": "char-codes",
+      "chapter": "types-ii-way-more-types",
+      "section": "142-character-types"
+    },
+    {
+      "lesson": "text-to-number",
+      "chapter": "types-iii-conversions",
+      "section": "1512-string-to-numeric-value"
+    },
+    {
+      "lesson": "static-scope",
+      "chapter": "types-iv-qualifiers-and-specifiers",
+      "section": "1622-static"
+    },
+    {
+      "lesson": "environment",
+      "chapter": "the-outside-environment",
+      "section": "183-environment-variables"
+    },
+    {
+      "lesson": "preprocessor",
+      "chapter": "the-c-preprocessor"
+    },
+    {
+      "lesson": "linked-list",
+      "chapter": "structs-ii-more-fun-with-structs",
+      "section": "203-self-referential-structs"
+    },
+    {
+      "lesson": "linked-list-delete",
+      "chapter": "structs-ii-more-fun-with-structs",
+      "section": "203-self-referential-structs"
+    },
+    {
+      "lesson": "enums",
+      "chapter": "enumerated-types-enum"
+    },
+    {
+      "lesson": "function-pointers",
+      "chapter": "pointers-iii-pointers-to-pointers-and-more",
+      "section": "237-pointers-to-functions"
+    },
+    {
+      "lesson": "bitwise",
+      "chapter": "bitwise-operations"
+    },
+    {
+      "lesson": "os-threads",
+      "chapter": "multithreading",
+      "section": "394-creating-and-waiting-for-threads"
+    },
+    {
+      "lesson": "thread-args",
+      "chapter": "multithreading",
+      "section": "394-creating-and-waiting-for-threads"
+    },
+    {
+      "lesson": "condition-variables",
+      "chapter": "multithreading",
+      "section": "398-condition-variables"
+    }
+  ]
+}
