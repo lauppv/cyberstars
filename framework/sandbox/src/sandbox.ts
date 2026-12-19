@@ -4,7 +4,7 @@ import { liveRun } from './live-run.js';
 import { slotQueue, type SlotOptions } from './slots.js';
 
 export type { HeldContainer } from './pool.js';
-export type { RunSocket } from './live-run.js';
+export type { RunOptions, RunSocket } from './live-run.js';
 
 export interface SandboxOptions extends PoolOptions {
   // How many sandboxes may be busy at once, across everything that takes a

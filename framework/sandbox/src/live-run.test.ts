@@ -28,7 +28,7 @@ vi.mock('child_process', () => {
   return { spawn, execFile, default: { spawn, execFile } };
 });
 
-const { liveRun } = await import('./live-run.js');
+const { liveRun, HIDDEN_COMPILE_ERROR, HIDDEN_PROGRAM_ERROR } = await import('./live-run.js');
 
 // The pool and the line stand in for the real ones (pool.test.ts, slots.test.ts)
 const LANGUAGES = { python: pythonRuntime, java: javaRuntime, c: cRuntime };
@@ -500,6 +500,50 @@ describe('liveRun', () => {
     await run;
     expect(proc.stdin.write).toHaveBeenCalledWith('early\n');
     expect(sent(ws)).toEqual([{ type: 'started' }]);
+  });
+
+  describe('with its errors hidden', () => {
+    it("sends none of the program's stderr, and says once that it stopped", async () => {
+      const proc = new FakeProc();
+      spawnMock.mockReturnValue(proc);
+      const ws = new FakeWs();
+      await runLive(ws, 'x', 'python', 'user:hidden', undefined, { hideErrors: true });
+      proc.stdout.emit('data', Buffer.from('menu\n'));
+      proc.stderr.emit('data', Buffer.from('  File "/work/user_code.py", line 25\n'));
+      proc.emit('close', 1);
+      await vi.waitFor(() => expect(sent(ws).at(-1)).toEqual({ type: 'exit', code: 1 }));
+      expect(sent(ws)).toEqual([
+        { type: 'started' },
+        { type: 'stdout', data: 'menu\n' },
+        { type: 'stderr', data: HIDDEN_PROGRAM_ERROR },
+        { type: 'exit', code: 1 },
+      ]);
+    });
+
+    it('says nothing more when the program ends well', async () => {
+      const proc = new FakeProc();
+      spawnMock.mockReturnValue(proc);
+      const ws = new FakeWs();
+      await runLive(ws, 'x', 'python', 'user:hidden-ok', undefined, { hideErrors: true });
+      proc.emit('close', 0);
+      await vi.waitFor(() => expect(sent(ws).at(-1)).toEqual({ type: 'exit', code: 0 }));
+      expect(sent(ws).some((m) => m.type === 'stderr')).toBe(false);
+    });
+
+    it("hides a compiler's message, which quotes the code", async () => {
+      let call = 0;
+      execFileMock.mockImplementation((...args: unknown[]) => {
+        const cb = args[args.length - 1] as (e: Error | null, o: string, s: string) => void;
+        call += 1;
+        if (call === 2) cb(new Error('compile failed'), '', 'main.c:3: error: int secret = 1;');
+        else cb(null, '', '');
+        return { stdin: fakeStdin() };
+      });
+      const ws = new FakeWs();
+      await runLive(ws, 'x', 'c', 'user:hidden-c', undefined, { hideErrors: true });
+      expect(sent(ws)).toContainEqual({ type: 'stderr', data: HIDDEN_COMPILE_ERROR });
+      expect(JSON.stringify(sent(ws))).not.toContain('secret');
+    });
   });
 
   it("isn't stopped to make room once its program has finished", async () => {

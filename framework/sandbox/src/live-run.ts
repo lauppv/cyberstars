@@ -57,9 +57,27 @@ function compile(containerId: string, compileCmd: string): Promise<string | null
 // for a sandbox, `started` once the program runs, then `stdout`/`stderr` and
 // one `exit`.
 export function liveRun(options: LiveRunOptions) {
-  return (ws: RunSocket, code: string, language: string, ownerKey: string, group?: string) =>
-    run(options, ws, code, language, ownerKey, group);
+  return (
+    ws: RunSocket,
+    code: string,
+    language: string,
+    ownerKey: string,
+    group?: string,
+    runOptions: RunOptions = {},
+  ) => run(options, ws, code, language, ownerKey, group, runOptions);
 }
+
+export interface RunOptions {
+  // Code the page mustn't read (a project's solution, run as its demo): what
+  // the compiler and the program write to stderr, which can quote its lines,
+  // never goes out. A failed compile or a program that fails says so in a
+  // line of the server's own; its notes (a time limit) still go out.
+  hideErrors?: boolean;
+}
+
+// What a run whose code stays hidden says in place of its errors
+export const HIDDEN_COMPILE_ERROR = 'Could not prepare the run.\n';
+export const HIDDEN_PROGRAM_ERROR = '\nThe program stopped on this input.\n';
 
 async function run(
   { pool, acquireSlot }: LiveRunOptions,
@@ -70,6 +88,7 @@ async function run(
   // The group the owner is in (a guest's network, say), which a new container
   // counts against
   group?: string,
+  { hideErrors = false }: RunOptions = {},
 ) {
   const runtime = pool.runtimeOf(language);
   if (!runtime) {
@@ -204,7 +223,9 @@ async function run(
     const compileErr = await compile(containerId, runtime.compileCmd);
     if (abandoned) return;
     if (compileErr) {
-      ws.send(JSON.stringify({ type: 'stderr', data: compileErr }));
+      ws.send(
+        JSON.stringify({ type: 'stderr', data: hideErrors ? HIDDEN_COMPILE_ERROR : compileErr }),
+      );
       ws.send(JSON.stringify({ type: 'exit', code: 1 }));
       keepContainer(); // a compile error is normal, keep the container for the retry
       return;
@@ -308,7 +329,9 @@ async function run(
   };
 
   proc.stdout.on('data', (chunk: Buffer) => appendOutput('stdout', chunk));
-  proc.stderr.on('data', (chunk: Buffer) => appendOutput('stderr', chunk));
+  proc.stderr.on('data', (chunk: Buffer) => {
+    if (!hideErrors) appendOutput('stderr', chunk);
+  });
 
   // Set when the program has ended on its own. Its exit is told a moment later,
   // once its leftovers are stopped, and input that comes meanwhile goes nowhere.
@@ -320,6 +343,7 @@ async function run(
     // Finished: its slot frees up in a moment anyway
     stopForRoom = null;
     clearTimeout(timer);
+    if (hideErrors && exitCode !== 0) stderrBuf += HIDDEN_PROGRAM_ERROR;
     flushOutput();
     // The program finished normally, so the container is kept for reuse, but
     // only once nothing it started is still running in there
