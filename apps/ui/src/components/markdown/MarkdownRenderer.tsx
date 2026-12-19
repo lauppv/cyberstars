@@ -64,6 +64,10 @@ const SignalFilm = lazy(() =>
 const FoundInCard = lazy(() =>
   import('../embedded/FoundInCard').then((m) => ({ default: m.FoundInCard })),
 );
+// And the chip with its pins (```chip), the same way
+const ChipPicture = lazy(() =>
+  import('../embedded/ChipPicture').then((m) => ({ default: m.ChipPicture })),
+);
 
 // And its examples that run in the text (```cpp run), the same way
 const SketchCell = lazy(() =>
@@ -201,6 +205,13 @@ const components: Components = {
           </Suspense>
         );
       }
+    }
+    if (!isInline && lang === 'chip') {
+      return (
+        <Suspense fallback={<div className="my-4 panel rounded min-h-[180px]" />}>
+          <ChipPicture />
+        </Suspense>
+      );
     }
     if (!isInline && lang === 'team') {
       return (
