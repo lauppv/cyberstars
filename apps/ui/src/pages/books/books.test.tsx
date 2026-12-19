@@ -370,6 +370,11 @@ describe('a chapter in pages', () => {
   it('opens on the last page coming back from the next chapter, and at a section', async () => {
     const { unmount } = open('/books/py-book/two', { page: 'last' });
     expect(await screen.findByText('Page 3 of 3')).toBeInTheDocument();
+    // Turned back a page, it stays there when the pages are made again
+    fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    width = 400;
+    act(() => resized?.());
+    expect(screen.getByText('Page 2 of 3')).toBeInTheDocument();
     unmount();
     open('/books/py-book/two#later');
     expect(await screen.findByText('Page 2 of 3')).toBeInTheDocument();

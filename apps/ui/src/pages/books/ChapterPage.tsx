@@ -140,6 +140,7 @@ function ChapterReader({ book, index }: { book: Book; index: number }) {
     );
     const anchor = anchorRef.current;
     const at = anchor === 'last' ? made.length - 1 : pageOf(made, anchor);
+    anchorRef.current = made[at]?.start ?? 0;
     showPage(blocks, made[at]);
     setPages(made);
     setPage(at);
