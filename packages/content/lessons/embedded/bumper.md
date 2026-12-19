@@ -22,8 +22,8 @@ So it needs a pull-up, and `LOW` means "I'm touching a rock".
 
 You know `forward()` and `stop()`. But a bumper only works if Dusty touches the rock
 slowly, and rolling slowly is something `forward()` can't do. You'll learn how in the next
-part of the course. For today, two small functions are already in your program. You don't have to
-understand what is inside. You only call them:
+part of the course. For today, two small functions are already in your program. You don't
+have to understand what is inside. You only call them:
 
 - `driveSlowly()` makes Dusty roll forward
 - `stopWheels()` makes it stop
