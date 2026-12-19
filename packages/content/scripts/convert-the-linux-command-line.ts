@@ -444,8 +444,9 @@ class Converter {
   // typewriter letters are all one width, so a letter's place on the page
   // gives its column, and a tab's room becomes spaces. With `wraps`, a line
   // that ends less than eight letters short of the text's right edge ran
-  // out of room, and goes on on the next: the book's own breaks come well
-  // before it
+  // out of room: the book's own breaks come well before it. The PDF says
+  // nothing of the space the page cut on, so each such line must be one
+  // `LISTING_CUTS` names
   codeLines(nodes: StructElement[], wraps = false): string[] {
     const glyphs = nodes.flatMap((node) => this.glyphs(node));
     const lines: Glyphs[][] = [];
@@ -485,7 +486,9 @@ class Converter {
       if (cut !== undefined) {
         out.push(`${out.pop()}${cut}${text(line).trimStart()}`);
       } else if (wrapped) {
-        out.push(`${out.pop()} ${text(line).trimStart()}`);
+        throw new Error(
+          `a line of code the page cut, which LISTING_CUTS doesn't name: "${out.at(-1)}↵${text(line).trimStart()}"`,
+        );
       } else {
         if (above?.[0].page === line[0].page) {
           const steps = Math.round((above[0].y - line[0].y) / CODE_LINE);
@@ -846,6 +849,7 @@ const LISTING_CUTS: Record<string, string[]> = {
     "[0-9]{3}-[0-9]{4}$' ↵phonelist.txt",
   ],
   'searching-for-files': [
+    '-or ( -type d -not -perm ↵0700 )',
     '-or \\( -type d ↵-not',
     "'file-B' -exec touch ↵'{}'",
     '0600 \\) -or \\( ↵-type',
