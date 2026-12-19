@@ -246,6 +246,23 @@ describe('a chapter', () => {
     expect(where).toBe('/books/py-book/two');
   });
 
+  it('turns nothing with the arrow keys while the chapter loads or after it failed', async () => {
+    let arrive: (text: string) => void = () => {};
+    h.chapter.mockReturnValueOnce(new Promise<string>((resolve) => (arrive = resolve)));
+    open('/books/py-book/two');
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    expect(where).toBe('/books/py-book/two');
+    await act(async () => arrive('# Chapter two'));
+    await screen.findByRole('heading', { name: 'Chapter two' });
+    h.chapter.mockRejectedValueOnce(new Error('down'));
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    await screen.findByRole('button', { name: 'Try again' });
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    expect(where).toBe('/books/py-book/three');
+  });
+
   it('leaves the arrow keys alone while typing', async () => {
     open('/books/py-book/two');
     await screen.findByRole('heading', { name: 'Chapter two' });

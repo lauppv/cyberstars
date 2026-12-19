@@ -225,17 +225,21 @@ function ChapterReader({ book, index }: { book: Book; index: number }) {
     [book.name, chapter.name],
   );
 
+  // Nothing turns before the chapter is there: a key pressed while it loads,
+  // or after it failed, would skip it unread
   const goNext = useCallback(() => {
+    if (!ready) return;
     if (page < pages.length - 1) show(page + 1);
     else if (next) navigate(`/books/${book.name}/${next.name}`);
-  }, [page, pages.length, show, next, navigate, book.name]);
+  }, [ready, page, pages.length, show, next, navigate, book.name]);
 
   const goPrevious = useCallback(() => {
+    if (!ready) return;
     if (page > 0) show(page - 1);
     else if (previous) {
       navigate(`/books/${book.name}/${previous.name}`, { state: { page: 'last' } });
     }
-  }, [page, show, previous, navigate, book.name]);
+  }, [ready, page, show, previous, navigate, book.name]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
