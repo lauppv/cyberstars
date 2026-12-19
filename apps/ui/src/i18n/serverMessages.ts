@@ -196,6 +196,8 @@ const RUN_RO: Record<string, string> = {
   'A run is already in progress.': 'O rulare e deja în curs.',
   'Could not prepare the run.': 'Nu am putut pregăti rularea.',
   'Internal error.': 'Eroare internă.',
+  'This project has no demo.': 'Proiectul acesta nu are demo.',
+  'The program stopped on this input.': 'Programul s-a oprit la acest input.',
   'Time limit exceeded (20s), program stopped.': 'Timpul a expirat (20s), programul a fost oprit.',
   'Output limit exceeded, program stopped.': 'Programul a afișat prea mult și a fost oprit.',
   'Input limit exceeded, program stopped.': 'Programul a primit prea mult text și a fost oprit.',

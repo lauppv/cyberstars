@@ -22,12 +22,22 @@ vi.mock('./harness.js', () => ({
 
 const openSessionMock = vi.fn();
 const closeSessionMock = vi.fn();
+const sessionOwnersMock = vi.fn((): string[] => []);
+const destroyOwnerMock = vi.fn();
 vi.mock('./sandbox.js', () => ({
   sandbox: {
     run: (...args: unknown[]) => mockRun(...args),
     openSession: (...args: unknown[]) => openSessionMock(...args),
     closeSession: (...args: unknown[]) => closeSessionMock(...args),
+    sessionOwners: () => sessionOwnersMock(),
+    destroyOwner: (...args: unknown[]) => destroyOwnerMock(...args),
   },
+}));
+
+// A project's reference solution, read from disk by the real loader
+vi.mock('./project-files.js', () => ({
+  projectSolution: (language: string, slug: string, lang: string) =>
+    language === 'python' && slug === 'league-table' ? `solution-${lang}` : null,
 }));
 
 const registerUserSocketMock = vi.fn();
@@ -526,7 +536,114 @@ describe('guest runs per IP', () => {
   });
 });
 
+describe('handleConnection: a project demo', () => {
+  const demo = (extra: object = {}) =>
+    JSON.stringify({ type: 'demo', language: 'python', slug: 'league-table', ...extra });
+  const replies = (ws: FakeWs) => ws.send.mock.calls.map((c) => JSON.parse(c[0] as string));
+
+  it("runs the project's solution in a container of its own, never the owner's", async () => {
+    const ws = new FakeWs();
+    handleConnection(ws as unknown as WebSocket, fakeReq(), 4001);
+    ws.emit('message', demo({ lang: 'ro' }));
+    await settle();
+    expect(mockRun).toHaveBeenCalledWith(ws, 'solution-ro', 'python', 'demo:user:4001', undefined, {
+      hideErrors: true,
+    });
+    ws.emit('close');
+  });
+
+  it('shows the English one where the page asks for no language', async () => {
+    const ws = new FakeWs();
+    handleConnection(ws as unknown as WebSocket, fakeReq(), 4002);
+    ws.emit('message', demo());
+    await settle();
+    expect(mockRun).toHaveBeenCalledWith(ws, 'solution-en', 'python', 'demo:user:4002', undefined, {
+      hideErrors: true,
+    });
+    ws.emit('close');
+  });
+
+  it("leaves a guest's run budget alone", async () => {
+    const key = `guest:${gid('demo-budget')}`;
+    for (let i = 0; i < GUEST_RUN_BUDGET; i++) recordGuestRun(key);
+    const ws = new FakeWs();
+    handleConnection(ws as unknown as WebSocket, fakeReq(`guestId=${gid('demo-budget')}`), null);
+    ws.emit('message', demo());
+    await settle();
+    expect(mockRun).toHaveBeenCalledWith(ws, 'solution-en', 'python', `demo:${key}`, '127.0.0.1', {
+      hideErrors: true,
+    });
+    ws.emit('close');
+  });
+
+  it('counts against the runs a minute like any run', async () => {
+    const key = 'user:4003';
+    for (let i = 0; i < 10; i++) {
+      tryStartRun(key);
+      endRun(key);
+    }
+    const ws = new FakeWs();
+    handleConnection(ws as unknown as WebSocket, fakeReq(), 4003);
+    ws.emit('message', demo());
+    await settle();
+    expect(mockRun).not.toHaveBeenCalled();
+    expect(ws.close).toHaveBeenCalledWith(4429, 'Rate limit');
+  });
+
+  it.each([
+    ['a Linux project', { language: 'linux', slug: 'downloads-cleanup' }],
+    ['a project that does not exist', { slug: 'no-such-project' }],
+    ['a project without its solution', { slug: 'library-desk' }],
+    ['a message without a slug', { slug: 3 }],
+  ])('refuses %s', async (_name, extra) => {
+    const ws = new FakeWs();
+    handleConnection(ws as unknown as WebSocket, fakeReq(), 4004);
+    ws.emit('message', demo(extra));
+    await settle();
+    expect(mockRun).not.toHaveBeenCalled();
+    expect(replies(ws)).toEqual([
+      { type: 'stderr', data: 'This project has no demo.\n' },
+      { type: 'exit', code: 1 },
+    ]);
+  });
+
+  it('runs once, whatever else the socket sends', async () => {
+    const ws = new FakeWs();
+    handleConnection(ws as unknown as WebSocket, fakeReq(), 4005);
+    ws.emit('message', demo());
+    ws.emit('message', JSON.stringify({ type: 'run', code: 'print(1)', language: 'python' }));
+    await settle();
+    expect(mockRun).toHaveBeenCalledTimes(1);
+    expect(mockRun.mock.calls[0][3]).toBe('demo:user:4005');
+    ws.emit('close');
+  });
+
+  it('says nothing to a socket closed before the demo starts', async () => {
+    const ws = new FakeWs();
+    handleConnection(ws as unknown as WebSocket, fakeReq(), 4006);
+    ws.emit('message', demo({ slug: 'no-such-project' }));
+    ws.readyState = 3;
+    await settle();
+    expect(ws.send).not.toHaveBeenCalled();
+  });
+});
+
 describe('handlePresenceConnection', () => {
+  it("drops the demo's container once the owner's last tab closes", () => {
+    const ws = new FakeWs();
+    handlePresenceConnection(ws as unknown as WebSocket, fakeReq(), 8);
+    ws.emit('close');
+    expect(destroyOwnerMock).toHaveBeenCalledWith('demo:user:8');
+  });
+
+  it("keeps the demo's container while another tab of the owner is open", () => {
+    sessionOwnersMock.mockReturnValueOnce(['user:9']);
+    const ws = new FakeWs();
+    handlePresenceConnection(ws as unknown as WebSocket, fakeReq(), 9);
+    ws.emit('close');
+    expect(destroyOwnerMock).not.toHaveBeenCalled();
+  });
+
   it('opens a session on connect and closes it on disconnect (authenticated)', () => {
     const ws = new FakeWs();
     handlePresenceConnection(ws as unknown as WebSocket, fakeReq(), 7);

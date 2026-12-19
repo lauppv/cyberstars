@@ -11,6 +11,9 @@ import { registerUserSocket, unregisterUserSocket } from './ws-user.js';
 import { holdConnection } from './ws-connections.js';
 import { guestKey } from './guest-id.js';
 import { canAccessFeature } from '@cyberstars/shared/features';
+import { findProject } from '@cyberstars/shared/projects';
+import { projectLang } from '@cyberstars/shared/projects-ro';
+import { projectSolution } from './project-files.js';
 import * as userRepo from '../repositories/user.repository.js';
 import { auth } from './auth.js';
 
@@ -133,13 +136,16 @@ export type CodeRunGate =
 // lifetime budget, the runs a minute and at once per owner, and for a guest
 // the gate of their network (`guestIp`, already a /56 for IPv6). An editor
 // run and an embedded build (embedded-build.ts) both go through it, so they
-// share the counts. `end` hands the run's place back once it's over.
+// share the counts. `end` hands the run's place back once it's over. A
+// project's demo runs our program, not the guest's, so it leaves their
+// lifetime budget alone (`spendsBudget` false) but counts for the rest.
 export function startCodeRun(
   ownerKey: string,
   isGuest: boolean,
   guestIp: string | undefined,
+  spendsBudget = true,
 ): CodeRunGate {
-  if (isGuest && guestRunsRemaining(ownerKey) <= 0) {
+  if (isGuest && spendsBudget && guestRunsRemaining(ownerKey) <= 0) {
     return {
       ok: false,
       reason: 'budget',
@@ -174,7 +180,7 @@ export function startCodeRun(
         'Too many guest runs from your network right now. Try again in a minute, or sign in.',
     };
   }
-  if (isGuest) recordGuestRun(ownerKey);
+  if (isGuest && spendsBudget) recordGuestRun(ownerKey);
   return {
     ok: true,
     end: () => {
@@ -197,6 +203,38 @@ export function resolveOwner(
   return { ownerKey: ownerKey ?? `ip:${extractIp(req)}`, isGuest: true };
 }
 
+// The container a project's demo runs in: the owner's own, apart from the one
+// their code runs in, so no program of theirs ever shares it with our
+// solution and reads its source. No owner of a student's starts with `demo:`.
+function demoOwner(ownerKey: string): string {
+  return `demo:${ownerKey}`;
+}
+
+// What a demo message names: a code project and the language its page shows
+// it in. Null when it names no such project, or Projects is closed to the
+// account (a preview feature again, say).
+async function demoRun(
+  msg: { language?: unknown; slug?: unknown; lang?: unknown },
+  userId: number | null,
+): Promise<{ code: string; language: string } | null> {
+  if (typeof msg.language !== 'string' || typeof msg.slug !== 'string') return null;
+  const project = findProject(msg.language, msg.slug);
+  if (!project || project.language === 'linux') return null;
+  const isProd = config.isProduction;
+  if (!canAccessFeature('projects', undefined, isProd)) {
+    const role = userId === null ? undefined : await userRepo.getRole(userId);
+    if (!canAccessFeature('projects', role, isProd)) return null;
+  }
+  const lang = projectLang(project, typeof msg.lang === 'string' ? msg.lang : undefined);
+  const code = projectSolution(project.language, project.slug, lang);
+  return code === null ? null : { code, language: project.language };
+}
+
+function refuse(ws: WebSocket, message: string): void {
+  ws.send(JSON.stringify({ type: 'stderr', data: `${message}\n` }));
+  ws.send(JSON.stringify({ type: 'exit', code: 1 }));
+}
+
 export function handleConnection(ws: WebSocket, req: IncomingMessage, userId: number | null): void {
   const { ownerKey: rateKey, isGuest } = resolveOwner(req, userId);
   // An IPv6 holder picks any address in their block at will, so the gate keys
@@ -209,10 +247,46 @@ export function handleConnection(ws: WebSocket, req: IncomingMessage, userId: nu
 
   ws.on('message', (raw) => {
     if (started) return;
-    let msg: { type?: string; code?: string; language?: string; lesson?: unknown };
+    let msg: {
+      type?: string;
+      code?: string;
+      language?: string;
+      lesson?: unknown;
+      slug?: unknown;
+      lang?: unknown;
+    };
     try {
       msg = JSON.parse(typeof raw === 'string' ? raw : raw.toString());
     } catch {
+      return;
+    }
+    // A project's demo: the finished program, our solution, run live for the
+    // student to try, in a container of its own. Its code never leaves here.
+    if (msg.type === 'demo') {
+      started = true;
+      demoRun(msg, userId)
+        .then((demo) => {
+          if (ws.readyState !== ws.OPEN) return;
+          if (!demo) {
+            refuse(ws, 'This project has no demo.');
+            return;
+          }
+          const gate = startCodeRun(rateKey, isGuest, guestIp, false);
+          if (!gate.ok) {
+            refuse(ws, gate.message);
+            ws.close(4429, 'Rate limit');
+            return;
+          }
+          endCounted = gate.end;
+          // Its errors stay hidden: a traceback quotes the solution's lines
+          return sandbox.run(ws, demo.code, demo.language, demoOwner(rateKey), guestIp, {
+            hideErrors: true,
+          });
+        })
+        .catch((err) => {
+          console.error('[ws/run] demo error:', err);
+          if (ws.readyState === ws.OPEN) refuse(ws, 'Internal error.');
+        });
       return;
     }
     if (msg.type !== 'run' || typeof msg.code !== 'string' || typeof msg.language !== 'string') {
@@ -263,7 +337,11 @@ export function handlePresenceConnection(
 ): void {
   const { ownerKey } = resolveOwner(req, userId);
   sandbox.openSession(ownerKey);
-  ws.on('close', () => sandbox.closeSession(ownerKey));
+  ws.on('close', () => {
+    sandbox.closeSession(ownerKey);
+    // The demo's container goes with the owner's last tab too
+    if (!sandbox.sessionOwners().includes(ownerKey)) void sandbox.destroyOwner(demoOwner(ownerKey));
+  });
 }
 
 // The shared per-user event socket. Requires a logged-in user and passes the
