@@ -83,7 +83,7 @@ describe('bookmarks', () => {
     saveBookmark('a', { chapter: 'two', block: 3 }, true);
     expect(api.put).toHaveBeenCalledWith(
       '/api/books/a/bookmark',
-      { chapter: 'two', block: 3 },
+      expect.objectContaining({ chapter: 'two', block: 3 }),
       undefined,
     );
     expect(await getBookmark('a', true)).toEqual({ chapter: 'two', block: 3 });
@@ -96,9 +96,19 @@ describe('bookmarks', () => {
     saveBookmark('a', { chapter: 'two', block: 3 }, true, true);
     expect(api.put).toHaveBeenCalledWith(
       '/api/books/a/bookmark',
-      { chapter: 'two', block: 3 },
+      expect.objectContaining({ chapter: 'two', block: 3 }),
       { keepalive: true },
     );
+  });
+
+  it('numbers each save of this tab, so a late one is dropped', () => {
+    api.put.mockResolvedValue({});
+    saveBookmark('a', { chapter: 'two', block: 3 }, true);
+    saveBookmark('b', { chapter: 'one', block: 0 }, true, true);
+    const [first, second] = api.put.mock.calls.map(([, body]) => body);
+    expect(first.writer).toMatch(/^[0-9a-f-]{36}$/);
+    expect(second.writer).toBe(first.writer);
+    expect(second.seq).toBeGreaterThan(first.seq);
   });
 
   it('reads the place only once the save on its way is done, even a failed one', async () => {

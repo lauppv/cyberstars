@@ -75,6 +75,13 @@ export async function getBookmark(book: string, signedIn: boolean): Promise<Book
   return bookmark;
 }
 
+// This tab, and the number of its last save: the server drops a save that
+// arrives after a newer one of the same tab (the one a second after the pages
+// stop, the one on close and the one as the page goes away are each a request
+// of their own, and may overtake each other)
+let writer: string | null = null;
+let seq = 0;
+
 // A bookmark that fails to save is dropped: the next page turn saves again.
 // `leaving`: the page is going away (a reload, the tab closed), so the save
 // must outlive it
@@ -92,8 +99,10 @@ export function saveBookmark(
     }
     return;
   }
+  writer ??= crypto.randomUUID();
+  const body = { chapter: mark.chapter, block: mark.block, writer, seq: ++seq };
   const done = api
-    .put(`/api/books/${book}/bookmark`, mark, leaving ? { keepalive: true } : undefined)
+    .put(`/api/books/${book}/bookmark`, body, leaving ? { keepalive: true } : undefined)
     .catch(() => {})
     .finally(() => {
       if (saving.get(book) === done) saving.delete(book);
