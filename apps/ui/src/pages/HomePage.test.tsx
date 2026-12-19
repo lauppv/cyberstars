@@ -309,8 +309,9 @@ describe('HomePage', () => {
     renderPage();
     const card = screen.getByRole('region', { name: 'Continue where you left off' });
     expect(within(card).getByRole('heading', { name: 'Intro' })).toBeInTheDocument();
-    expect(within(card).getByText('Continue · Python')).toBeInTheDocument();
+    expect(within(card).getByText('Python')).toBeInTheDocument();
     expect(within(card).getByText('Lesson 1 of 2')).toBeInTheDocument();
+    expect(within(card).getByRole('img', { name: /complete$/ })).toBeInTheDocument();
   });
 
   it('lists the lessons opened before the one to continue at its foot', () => {
@@ -549,7 +550,7 @@ describe('HomePage', () => {
     mockUseAuth.mockReturnValue(loggedInAuth);
     vi.mocked(getActivity).mockResolvedValueOnce({ streak: 3, lastActiveAt: null, activity: [] });
     renderPage();
-    expect(await screen.findByText(/^3 days in a row · /)).toBeInTheDocument();
+    expect(await screen.findByText(/3 days in a row$/)).toBeInTheDocument();
   });
 
   it('lists the lesson and the algorithm of the day with their XP and bonus', async () => {
@@ -565,10 +566,10 @@ describe('HomePage', () => {
       bonusRatio: 0.2,
     } as never);
     renderPage();
-    const lesson = (await screen.findByText('Lesson of the day · Python')).closest('a')!;
+    const lesson = (await screen.findByText('Lesson · Python')).closest('a')!;
     expect(lesson).toHaveAttribute('href', '/lesson/python/intro');
-    expect(within(lesson).getByText(/\+20% today/)).toBeInTheDocument();
-    const algo = screen.getByText('Algorithm of the day').closest('a')!;
+    expect(within(lesson).getByText(/\+20%$/)).toBeInTheDocument();
+    const algo = screen.getByText('Algorithm').closest('a')!;
     expect(algo).toHaveAttribute('href', '/lesson/python/booleans');
   });
 
@@ -608,7 +609,7 @@ describe('HomePage', () => {
       bonusRatio: 0,
     } as never);
     renderPage();
-    const card = (await screen.findByText('Lesson of the day · Python')).closest('a')!;
+    const card = (await screen.findByText('Lesson · Python')).closest('a')!;
     expect(card).toHaveAttribute('href', '/lesson/python/intro');
     expect(within(card).getByText('Completed')).toBeInTheDocument();
   });

@@ -246,7 +246,6 @@
   "home": {
     "fromAlmanac": "From the Almanac",
     "readTime": "{{time}} read",
-    "readMore": "Read",
     "recentlyAccessed": "Recently accessed",
     "continueWhereLeftOff": "Continue where you left off",
     "activity": "Activity",
@@ -267,7 +266,6 @@
     "minAgo": "{{count}}m ago",
     "hourAgo": "{{count}}h ago",
     "dayAgo": "{{count}}d ago",
-    "algoOfTheDay": "Algorithm of the day",
     "completed": "Completed",
     "marketing": {
       "title": "Learn to code <1>for free</1>",
@@ -280,16 +278,19 @@
     "activeDays_other": "<0>{{count}}</0> active days in {{period}}",
     "lastMonths_one": "the last month",
     "lastMonths_other": "the last {{count}} months",
-    "dailyBonusToday": "+{{pct}}% today",
     "split": {
-      "continueIn": "Continue · {{course}}",
+      "lesson": "Lesson · {{course}}",
+      "algo": "Algorithm",
+      "bonus": "+{{pct}}%",
+      "lessons_one": "{{count}} lesson",
+      "lessons_other": "{{count}} lessons",
+      "badges_one": "{{count}} badge",
+      "badges_other": "{{count}} badges",
       "position": "Lesson {{at}} of {{total}}",
       "xp": "{{xp}} / {{needed}} XP",
-      "lessonsAndBadges": "{{lessons}} lessons · {{badges}} badges",
       "streak_one": "{{count}} day in a row",
       "streak_other": "{{count}} days in a row",
-      "forToday": "For today",
-      "lessonOfTheDay": "Lesson of the day · {{course}}"
+      "forToday": "For today"
     },
     "updates": {
       "title": "Updates",

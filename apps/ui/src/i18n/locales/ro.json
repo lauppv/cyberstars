@@ -262,7 +262,6 @@
   "home": {
     "fromAlmanac": "Din Almanah",
     "readTime": "{{time}} de citit",
-    "readMore": "Citește",
     "recentlyAccessed": "Accesate recent",
     "continueWhereLeftOff": "Continuă de unde ai rămas",
     "activity": "Activitate",
@@ -284,7 +283,6 @@
       "recap_other": "{{count}} de recapitulări"
     },
     "minAgo": "acum {{count}} min",
-    "algoOfTheDay": "Algoritmul zilei",
     "completed": "Finalizată",
     "marketing": {
       "title": "Învață să programezi <1>gratuit</1>",
@@ -305,17 +303,22 @@
     "dayAgo_one": "acum o zi",
     "dayAgo_few": "acum {{count}} zile",
     "dayAgo_other": "acum {{count}} de zile",
-    "dailyBonusToday": "+{{pct}}% azi",
     "split": {
-      "continueIn": "Continuă · {{course}}",
+      "lesson": "Lecție · {{course}}",
+      "algo": "Algoritm",
+      "bonus": "+{{pct}}%",
+      "lessons_one": "{{count}} lecție",
+      "lessons_few": "{{count}} lecții",
+      "lessons_other": "{{count}} de lecții",
+      "badges_one": "{{count}} insignă",
+      "badges_few": "{{count}} insigne",
+      "badges_other": "{{count}} de insigne",
       "position": "Lecția {{at}} din {{total}}",
       "xp": "{{xp}} / {{needed}} XP",
-      "lessonsAndBadges": "{{lessons}} lecții · {{badges}} insigne",
       "streak_one": "{{count}} zi la rând",
       "streak_few": "{{count}} zile la rând",
       "streak_other": "{{count}} de zile la rând",
-      "forToday": "Pentru azi",
-      "lessonOfTheDay": "Lecția zilei · {{course}}"
+      "forToday": "Pentru azi"
     },
     "updates": {
       "title": "Noutăți",

@@ -11,7 +11,6 @@ import * as profileService from '../services/profileService';
 import { useCurriculum } from '../context/CurriculumContext';
 import { useAllProgress } from '../context/ProgressContext';
 import type { Course } from '@cyberstars/shared/lesson';
-import { ProgressBar } from '../components/sets/ProgressBar';
 import { useGamification } from '../hooks/useGamification';
 import { ArrowRight } from 'lucide-react';
 import {
@@ -253,16 +252,14 @@ export function HomePage() {
                 <h2 className="section-label">{t('home.split.forToday')}</h2>
                 {lessonOfTheDay && (
                   <PickBlock
-                    heading={t('home.split.lessonOfTheDay', {
-                      course: lessonOfTheDay.courseTitle,
-                    })}
+                    heading={t('home.split.lesson', { course: lessonOfTheDay.courseTitle })}
                     pick={lessonOfTheDay}
                     bonusRatio={bonusRatio}
                   />
                 )}
                 {algoOfTheDay && (
                   <PickBlock
-                    heading={t('home.algoOfTheDay')}
+                    heading={t('home.split.algo')}
                     pick={algoOfTheDay}
                     bonusRatio={bonusRatio}
                   />
@@ -302,7 +299,7 @@ function formatTimeAgo(iso: string, t: TFunction): string {
 
 // The lesson the student opened last fills its own half, on a tint of the
 // accent: the course over it, its place in the course, its title big, how far
-// along the course is (`ProgressBar`, its words over it), Continue, and the
+// along the course is (`ProgressRing`, beside its place), Continue, and the
 // lessons opened before it at the foot, each with how long ago
 function ContinueSide({
   courseKey,
@@ -330,21 +327,18 @@ function ContinueSide({
       className="flex-1 flex flex-col gap-[clamp(14px,2.6vh,28px)]"
     >
       <span className="text-[13px] font-semibold tracking-[0.06em] uppercase text-[var(--accent-light)]">
-        {t('home.split.continueIn', { course: courseTitle })}
+        {courseTitle}
       </span>
       <div className="flex-1 flex flex-col justify-center gap-[clamp(10px,2vh,20px)]">
-        <span className="text-[16px] text-[var(--text2)]">
-          {t('home.split.position', { at, total })}
+        <span className="flex items-center gap-4">
+          <ProgressRing pct={pct} label={t('courses.percentComplete', { pct })} />
+          <span className="text-[16px] text-[var(--text2)]">
+            {t('home.split.position', { at, total })}
+          </span>
         </span>
         <h2 className="m-0 text-[clamp(36px,7vh,76px)] leading-[1.02] font-extrabold tracking-[-0.045em] break-words line-clamp-2">
           {title}
         </h2>
-        <ProgressBar
-          pct={pct}
-          color="var(--accent)"
-          label={t('courses.percentComplete', { pct })}
-          className="max-w-[520px] mt-2"
-        />
         <div className="pt-1">
           <Link
             to={`/lesson/${courseKey}/${slug}`}
@@ -382,10 +376,43 @@ function ContinueSide({
   );
 }
 
+// How far along the course is, as a ring with the percent in it
+function ProgressRing({ pct, label }: { pct: number; label: string }) {
+  const r = 26;
+  const length = 2 * Math.PI * r;
+  return (
+    <span role="img" aria-label={label} className="relative w-16 h-16 shrink-0">
+      <svg viewBox="0 0 64 64" className="w-16 h-16 -rotate-90" aria-hidden="true">
+        <circle cx="32" cy="32" r={r} fill="none" stroke="var(--surface2)" strokeWidth="5" />
+        <circle
+          cx="32"
+          cy="32"
+          r={r}
+          fill="none"
+          stroke="var(--accent)"
+          strokeWidth="5"
+          strokeLinecap="round"
+          strokeDasharray={length}
+          strokeDashoffset={length * (1 - pct / 100)}
+          opacity={pct === 0 ? 0 : 1}
+          className="transition-[stroke-dashoffset] duration-700"
+        />
+      </svg>
+      <span
+        className="absolute inset-0 flex items-center justify-center text-[14px] font-semibold tabular-nums"
+        aria-hidden="true"
+      >
+        {pct}%
+      </span>
+    </span>
+  );
+}
+
 /* ── Where the student stands ── */
 
 // The level as a big number beside its title, the XP toward the next one and
-// a bar of it, then the days in a row, the lessons done and the badges; the
+// a bar of it (the XP in its tooltip, the sidebar shows it already), then the
+// days in a row, the lessons done and the badges, each after its emoji; the
 // whole of it opens Progress
 function LevelBlock({ streak }: { streak: number | null }) {
   const { t } = useTranslation();
@@ -400,23 +427,19 @@ function LevelBlock({ streak }: { streak: number | null }) {
         {g.xp.level}
       </span>
       <span className="flex-1 min-w-0 flex flex-col gap-2">
-        <span className="flex justify-between gap-3 text-[13px]">
-          <span className="font-semibold truncate group-hover:text-[var(--accent-light)] transition-colors">
-            {t(g.xp.titleKey)}
-          </span>
-          <span className="text-[var(--text3)] whitespace-nowrap">
-            {t('home.split.xp', { xp: g.xp.xpIntoLevel, needed: g.xp.xpForLevelSpan })}
-          </span>
+        <span className="text-[13px] font-semibold truncate group-hover:text-[var(--accent-light)] transition-colors">
+          {t(g.xp.titleKey)}
         </span>
         <span
           className="h-1.5 rounded-full bg-[var(--surface2)] overflow-hidden"
-          aria-hidden="true"
+          title={t('home.split.xp', { xp: g.xp.xpIntoLevel, needed: g.xp.xpForLevelSpan })}
         >
           <span className="block h-full bg-[var(--accent)]" style={{ width: `${g.xp.xpPct}%` }} />
         </span>
-        <span className="text-[12px] text-[var(--text3)]">
-          {streak !== null && `${t('home.split.streak', { count: streak })} · `}
-          {t('home.split.lessonsAndBadges', { lessons: g.totalCompleted, badges })}
+        <span className="flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-[var(--text2)]">
+          {streak !== null && <span>🔥 {t('home.split.streak', { count: streak })}</span>}
+          <span>📚 {t('home.split.lessons', { count: g.totalCompleted })}</span>
+          <span>🏅 {t('home.split.badges', { count: badges })}</span>
         </span>
       </span>
     </Link>
@@ -453,7 +476,7 @@ function PickBlock({
             : pick.xp !== null &&
               t('common.xpReward', { xp: pick.xp }) +
                 (bonusRatio > 0
-                  ? ` · ${t('home.dailyBonusToday', { pct: Math.round(bonusRatio * 100) })}`
+                  ? ` · ${t('home.split.bonus', { pct: Math.round(bonusRatio * 100) })}`
                   : '')}
         </span>
       </span>
@@ -488,8 +511,7 @@ function AlmanacList({ articles }: { articles: AlmanacArticle[] | null }) {
                 </span>
                 <span className="flex gap-1.5 text-[12px] text-[var(--text3)]">
                   <StoryMeta card={a} />
-                  <span>· {t('home.readTime', { time: a.readTime })} ·</span>
-                  <span className="text-[var(--accent)]">{t('home.readMore')}</span>
+                  <span>· {t('home.readTime', { time: a.readTime })}</span>
                 </span>
               </Link>
             </li>
