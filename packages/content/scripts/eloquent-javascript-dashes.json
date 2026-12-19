@@ -1,1 +1,152 @@
-{}
+{
+  "introduction": [
+    [
+      "of constructing a *program*—a set of precise",
+      "of constructing a *program*, a set of precise"
+    ],
+    [
+      "get over that fact—and maybe even enjoy the rigor of thinking in terms that dumb machines can deal with—programming can be rewarding.",
+      "get over that fact, and maybe even enjoy the rigor of thinking in terms that dumb machines can deal with, programming can be rewarding."
+    ],
+    [
+      "every modern web browser—and is thus available",
+      "every modern web browser, and is thus available"
+    ],
+    ["capabilities. You are fine—you just need to", "capabilities. You are fine. You just need to"],
+    ["program to a machine—lots of separate parts", "program to a machine. Lots of separate parts"],
+    ["is not only boring—it is ineffective. New", "is not only boring, it is ineffective. New"],
+    [
+      "back and forth anymore—the `while` construct takes",
+      "back and forth anymore. The `while` construct takes"
+    ],
+    [
+      "modern web applications possible—that is, applications with",
+      "modern web applications possible, that is, applications with"
+    ],
+    [
+      "can be used interchangeably—they are two names",
+      "can be used interchangeably. They are two names"
+    ],
+    [
+      "glance over the examples—read them attentively and",
+      "glance over the examples. Read them attentively and"
+    ],
+    [
+      "code in the book—and to experiment with it—is to look it",
+      "code in the book, and to experiment with it, is to look it"
+    ]
+  ],
+  "values-types-and-operators": [
+    ["data, create new data—but that which isn’t", "data, create new data, but that which isn’t"],
+    ["a sea of bits—an ocean of them.", "a sea of bits, an ocean of them."],
+    [
+      "*overflow* such small numbers—to end up with",
+      "*overflow* such small numbers, to end up with"
+    ],
+    [
+      "9 quadrillion (15 zeros)—which is still pleasantly",
+      "9 quadrillion (15 zeros), which is still pleasantly"
+    ],
+    [
+      "more characters than that—about twice as many,",
+      "more characters than that, about twice as many,"
+    ],
+    [
+      "add, but to *concatenate*—to glue two strings",
+      "add, but to *concatenate*, to glue two strings"
+    ],
+    ["very much the same—the only difference lies", "very much the same. The only difference lies"],
+    [
+      "value given to it—`!true` produces `false` and",
+      "value given to it. `!true` produces `false` and"
+    ],
+    [
+      "matter what `X` is—even if it’s a piece of program that does something *terrible*—the result will be",
+      "matter what `X` is, even if it’s a piece of program that does something *terrible*, the result will be"
+    ]
+  ],
+  "program-structure": [
+    [
+      "human languages are nested—a subsentence can contain",
+      "human languages are nested. A subsentence can contain"
+    ],
+    [
+      "values; they *grasp* them—two bindings can refer",
+      "values; they *grasp* them. Two bindings can refer"
+    ],
+    [
+      "part of binding names—`catch22` is a valid name, for example—but the name must",
+      "part of binding names (`catch22` is a valid name, for example), but the name must"
+    ],
+    ["this in real code—but that would have", "this in real code, but that would have"],
+    [
+      "spaces are not required—the computer will accept",
+      "spaces are not required. The computer will accept"
+    ],
+    [
+      "block, but tastes differ—some people use four",
+      "block, but tastes differ. Some people use four"
+    ],
+    [
+      "languages) is somewhat awkward—a chain of `if`",
+      "languages) is somewhat awkward. A chain of `if`"
+    ],
+    ["weather). Be careful, though—it is easy to", "weather). Be careful, though. It is easy to"],
+    [
+      "follow the final style—they capitalize every word",
+      "follow the final style. They capitalize every word"
+    ]
+  ],
+  "functions": [
+    ["is the whole program—you can refer to", "is the whole program. You can refer to"],
+    [
+      "some isolation between functions—each function call acts",
+      "some isolation between functions. Each function call acts"
+    ],
+    [
+      "in which they appear—or throughout the global",
+      "in which they appear, or throughout the global"
+    ],
+    ["have the same name—in that case, code", "have the same name. In that case, code"],
+    [
+      "For example, this function—which outputs the ingredients needed to make a batch of hummus—has another function inside",
+      "For example, this function, which outputs the ingredients needed to make a batch of hummus, has another function inside"
+    ],
+    ["other values can do—you can use it", "other values can do. You can use it"],
+    ["place that called it—line 4. The line", "place that called it, line 4. The line"],
+    [
+      "that it is possible—likely, even—that you’ll accidentally pass",
+      "that it is possible (likely, even) that you’ll accidentally pass"
+    ],
+    ["works as you’d hope—both instances of the", "works as you’d hope. Both instances of the"],
+    [
+      "This feature—being able to reference a specific instance of a local binding in an enclosing scope—is called *closure*. A",
+      "This feature, being able to reference a specific instance of a local binding in an enclosing scope, is called *closure*. A"
+    ],
+    [
+      "that it’s too slow—which it usually isn’t since most code simply isn’t executed often enough to take any significant amount of time—you can measure afterward",
+      "that it’s too slow (which it usually isn’t since most code simply isn’t executed often enough to take any significant amount of time), you can measure afterward"
+    ],
+    [
+      "search has more luck—its first recursive call,",
+      "search has more luck. Its first recursive call,"
+    ],
+    [
+      "function of two arguments—the number of cows",
+      "function of two arguments, the number of cows"
+    ],
+    [
+      "It conflates three things—printing, zero-padding, and adding a label—into a single function.",
+      "It conflates three things (printing, zero-padding, and adding a label) into a single function."
+    ],
+    ["any real work done—you’ll be too busy", "any real work done. You’ll be too busy"],
+    [
+      "effects from other code—for example, it doesn’t",
+      "effects from other code. For example, it doesn’t"
+    ],
+    [
+      "with `var` behave differently—they end up in",
+      "with `var` behave differently. They end up in"
+    ]
+  ]
+}
