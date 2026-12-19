@@ -261,6 +261,9 @@ function write(text: string | null | undefined, wordsOnly: boolean): string {
       code = '';
     } else if (content === CODE_END) {
       if (code === null) throw new Error(`code closed but never opened: ${text}`);
+      // No code in the book holds a backtick: one here is two code spans
+      // Asciidoctor.js read as one, unlike the Ruby Asciidoctor of git-scm.com
+      if (code.includes('`')) throw new Error(`a backtick inside code: ${text}`);
       out += wordsOnly ? code : codeSpan(code);
       code = null;
     } else if (code === null && !wordsOnly) {
@@ -657,6 +660,18 @@ and so is this web version of it.
 Full license text: https://creativecommons.org/licenses/by-nc-sa/3.0/legalcode
 `;
 
+// The refspec section's `+`: Asciidoctor.js reads two `+` code spans on
+// lines one after the other as one passthrough between their pluses, the
+// Ruby Asciidoctor of git-scm.com as two code spans. `{plus}` is a + both
+// read the same
+function plusAsAttribute(repo: string) {
+  const file = path.join(repo, 'book', '10-git-internals', 'sections', 'refspec.asc');
+  const source = fs.readFileSync(file, 'utf8');
+  const count = source.split('`+`').length - 1;
+  if (count !== 3) throw new Error(`refspec.asc: ${count} \`+\` code spans, not 3`);
+  fs.writeFileSync(file, source.replaceAll('`+`', '`{plus}`'));
+}
+
 async function main() {
   const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'progit2-'));
   try {
@@ -676,6 +691,7 @@ async function main() {
     if (tagged !== COMMIT) throw new Error(`${TAG} is ${tagged}, not ${COMMIT}`);
     const list = contributors(repo);
     fs.writeFileSync(path.join(repo, 'book', 'contributors.txt'), list);
+    plusAsAttribute(repo);
 
     const converter = new MarkdownConverter();
     ConverterFactory.register(converter, 'markdown');
