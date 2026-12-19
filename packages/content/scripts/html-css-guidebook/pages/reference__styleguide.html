@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="en-us"><head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<meta name="Description" content="An opinionated set of guidelines for writing and formatting your code. The Golden Rule: Less code is better code.">
+	<title>Code Style Guide</title>
+
+	<!-- Favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/site.webmanifest">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ffa07a">
+	<meta name="msapplication-TileColor" content="#ffa07a">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/style.css">
+
+	
+
+  </head>
+
+<body>
+	<header class="site-header">
+		
+	<a class='logo' href='/'>
+
+		<svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 416.67">
+			<title>HTML and CSS Guidebook Icon</title>
+			<path class="cls-1" d="M58.68,41.67C26.27,41.67,0,63,0,89.29S26.27,136.9,58.68,136.9H427.25V41.67Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,148.81C26.27,148.81,0,170.13,0,196.43s26.27,47.62,58.68,47.62H357.14V148.81Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,256C26.27,256,0,277.27,0,303.57s26.27,47.62,58.68,47.62H428.57V256Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,363.1C26.27,363.1,0,384.42,0,410.71s26.27,47.62,58.68,47.62H500V363.1Z" transform="translate(0 -41.67)"></path>
+		</svg>
+
+		<span>HTML &amp; CSS Guidebook</span>
+	</a>
+		
+</header>
+
+	<main>
+		<article id="app">
+
+			<header>
+
+				<h1 id="code-style-guide">Code Style Guide</h1>
+
+				<p>An opinionated set of guidelines for writing and formatting your code. <strong>The Golden Rule:</strong> Less code is better code.</p>
+
+				
+
+					<nav class="page-nav">
+						<h2 id="on-this-page">On This Page</h2>
+							
+						
+							
+							<ul class="page-nav-listing ">
+							
+								<li><a href="/reference/styleguide/#html-guide">HTML Guide</a></li>
+							
+						
+							
+								<li><a href="/reference/styleguide/#css-guide">CSS Guide</a></li>
+							
+							</ul>
+							
+						
+					</nav>
+
+				
+
+			</header>
+
+			
+<h2 id="html-guide">HTML Guide</h2>
+
+<ul>
+	<li>Use all-lowercase for elements and attributes.</li>
+	<li>Use line breaks to separate content into logical and relatively small chunks.</li>
+	<li><strong>Always</strong> use classes instead of IDs for styling. IDs should only be used for anchor link targets (or javascript targets).</li>
+	<li>Use double quotes for attribute values, e.g. <code>&lt;p class="some-class"&gt;</code>.</li>
+	<li>Order attributes by importance, with required attributes always ordered first.</li>
+	<li>Use all lowercase and kebab-case for class and ID names, e.g. <code>&lt;p class="some-named-class"&gt;</code> instead of <code>&lt;p class="somenamedclass"&gt;</code>.</li>
+	<li>Favor full words rather than abbreviations or truncations in class and ID names e.g. <code>&lt;p class="preview-description"&gt;</code> instead of <code>&lt;p class="prev-desc"&gt;</code>.</li>
+</ul>
+
+<h3 id="html-line-breaks">Line Breaks</h3>
+
+<p>There should always be line breaks between elements. There should also be line breaks between the opening and closing tags of a parent element and any children it contains.</p>
+
+<p>The only exception is in cases of inline content that occurs within text. In this case, the element should be written within the line of the text.</p>
+
+<code-block class="code-example-good" code="<div>
+  <a href=&quot;http://imdb.com&quot;>IMDB</a>
+</div>
+
+<p>Lorem ipsum dolor sit amet, <a href=&quot;http://google.com&quot;>link</a> ut labore et dolore magna aliqua.</p>"></code-block>
+
+<code-block class="code-example-bad" code="<div><a href=&quot;http://imdb.com&quot;>IMDB</a><div>
+
+<p>Lorem ipsum dolor sit amet,
+
+<a href=&quot;http://google.com&quot;>link</a>
+
+ut labore et dolore magna aliqua.</p>"></code-block>
+
+<h3 id="html-indentation">Indentation</h3>
+
+<p>Indent elements relative to their parents, so that each child is indented one tab deeper than its direct parent.</p>
+
+<p class="big-point"><strong>Indent</strong> to show that an element is nested <strong>inside</strong> of another element.</p>
+
+<p>Tabs width should be set to 4-spaces.</p>
+
+<code-block class="code-example-good" code="<div>
+	<a href=&quot;http://imdb.com&quot;>IMDB</a>
+</div>"></code-block>
+
+<code-block class="code-example-bad" code="<div>
+  <a href=&quot;http://imdb.com&quot;>IMDB</a>
+</div>"></code-block>
+
+<p>Use tabs instead of spaces for indentation. Tabs should be set to four spaces wide.</p>
+
+<code-block class="code-example-good" code="<div>
+	<a href=&quot;http://imdb.com&quot;>IMDB</a>
+</div>"></code-block>
+
+<code-block class="code-example-bad" code="<div>
+  <a href=&quot;http://imdb.com&quot;>IMDB</a>
+</div>"></code-block>
+
+<h3 id="html-closing-tags">Self-Closing Tags</h3>
+
+<p>Self-closing tags should be written without a slash at the end.</p>
+
+<code-block class="code-example-good" code="<br>
+<hr>
+<img src=&quot;image.jpg&quot; alt=&quot;Image&quot;>"></code-block>
+
+<code-block class="code-example-bad" code="<br/>
+<hr/>
+<img src=&quot;image.jpg&quot; alt=&quot;Image&quot; />"></code-block>
+
+
+<h2 id="css-guide">CSS Guide</h2>
+
+<ul>
+	<li>Include one declaration per line in a declaration block.</li>
+	<li>Use lowercase and shorthand hex values, e.g., #aaa.</li>
+	<li>Use single or double quotes consistently. Preference is for double quotes, e.g., content: "".</li>
+	<li>Where allowed, avoid specifying units for zero-values, e.g., <code>margin: 0</code> instead of  <code>margin: 0px</code>.</li>
+	<li>Include a semi-colon at the end of the last declaration in a declaration block.</li>
+	<li>Separate each ruleset by a blank line.</li>
+</ul>
+
+<h3 id="css-indentation">Indentation</h3>
+
+<p>Use tabs instead of spaces for indentation. Tabs should be set to four spaces wide.</p>
+
+<p>Properties should be indented one tab from the containing selector. Closing brackets should align to the selector.</p>
+
+<code-block class="code-example-good" lang="css" code=".some-class {
+	position: absolute;
+}"></code-block>
+
+		<code-block class="code-example-bad" lang="css" code=".some-class {
+position: absolute;
+}"></code-block>
+
+<h3 id="css-property-order">Property Order</h3>
+
+<p>Alphabetize your CSS properties in each declaration block to make them easy to find.</p>
+
+<code-block class="code-example-good" lang="css" code=".some-class {
+	border-left: none;
+	left: 0;
+	position: absolute;
+	right: 0;
+}"></code-block>
+
+<code-block class="code-example-bad" lang="css" code=".some-class {
+	position: absolute;
+	left: 0;
+	right: 0;
+	border-left: none;
+}"></code-block>
+
+<p><em>Helpful hint: To quickly alphabetize properties in Sublime Text, highlight the lines you want to sort and go to Edit &gt; Sort Lines or press F5.</em></p>
+
+<h3 id="css-spacing">Spacing</h3>
+
+<p>A single space between a selector and the opening curly bracket of the declaration block is preferred. There should also be a single space between the colon that follows a property name and the value that follows.</p>
+
+<code-block class="code-example-good" lang="css" code=".some-class {
+	border-left: none;
+	left: 0;
+	position: absolute;
+	right: 0;
+}"></code-block>
+
+<code-block class="code-example-bad" lang="css" code=".some-class{
+	border-left:none;
+	left:0;
+	position:absolute;
+	right:0;
+}"></code-block>
+
+	<h3 id="css-class-names">Class Names</h3>
+
+	<p>Class names should be descriptive of role or meaning rather than of style. Avoid class names that do not carry obvious meaning.</p>
+	
+	<p class="big-point">Aim to write class names that are <strong>nouns</strong> rather than adjectives.</p>
+
+	<p>A good method for deciding if a class name is acceptable is to imagine someone reading your CSS who cannot look at the HTML. Would this person be able to make sense of the class? If not, try a more descriptive name.</p>
+
+<code-block class="code-example-good" lang="css" code=".product-listing {}
+.site-logo {}
+.page-footer-nav {}"></code-block>
+
+<code-block class="code-example-bad" lang="css" code=".green {}
+.left-column {}
+.grf-2 {}"></code-block>
+
+<p>Use all lowercase and kebab-case for class and ID names, e.g. <code>&lt;p class="some-named-class"&gt;</code> instead of <code>&lt;p class="somenamedclass"&gt;</code>.</p>
+
+<p>Favor full words rather than abbreviations or truncations in class and ID names e.g. <code>&lt;p class="preview-description"&gt;</code> instead of <code>&lt;p class="prev-desc"&gt;</code>.</p>
+
+<h3 id="css-comments">Comments &amp; Organization</h3>
+
+<p>Make liberal use of comments to break CSS code into discrete sections. Sections should either cover types of global styles (e.g. "Typography") or specific components in your design system (e.g. "Product Listing Card"). It is also sometimes useful to breakup sections into sub-sections.</p>
+
+<code-block class="code-example-good" lang="css" code="/* ==========================================================================
+ Section comment block
+========================================================================== */
+
+/** Sub-section comment block **/"></code-block>
+
+			<nav class="chapter-nav">
+
+				<ol>
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="prev-chapter">
+								<div>Previous Chapter:</div>
+								<a href="/reference/challenges/">40: Practical Challenges</a>
+							</li>
+
+					
+
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="next-chapter">
+								<div>Next Chapter:</div>
+								<a href="/reference/glossary/">42: Glossary</a>
+							</li>
+
+					
+
+				</ol>
+
+			</nav>
+
+		</article>
+	</main>
+
+	
+
+	<!--Scripts-->
+	<script src="/dependencies/compressed.js"></script>
+	<script src="/dependencies/xml.js"></script>
+	<script src="/dependencies/css.js"></script>
+	<script src="/dependencies/htmlmixed.js"></script>
+	<script src="/js/scripts-dist.js"></script>
+
+
+</body></html>

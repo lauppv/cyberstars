@@ -1,0 +1,736 @@
+<!DOCTYPE html><html lang="en-us"><head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<meta name="Description" content="Flexbox is a powerful, flexible CSS system for arranging items in a single line / along a single axis. This article only covers the very basics of flexbox. You may want to research more advanced properties and techniques on your own.">
+	<title>Flexbox</title>
+
+	<!-- Favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/site.webmanifest">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ffa07a">
+	<meta name="msapplication-TileColor" content="#ffa07a">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/style.css">
+
+	
+
+  </head>
+
+<body>
+	<header class="site-header">
+		
+	<a class='logo' href='/'>
+
+		<svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 416.67">
+			<title>HTML and CSS Guidebook Icon</title>
+			<path class="cls-1" d="M58.68,41.67C26.27,41.67,0,63,0,89.29S26.27,136.9,58.68,136.9H427.25V41.67Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,148.81C26.27,148.81,0,170.13,0,196.43s26.27,47.62,58.68,47.62H357.14V148.81Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,256C26.27,256,0,277.27,0,303.57s26.27,47.62,58.68,47.62H428.57V256Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,363.1C26.27,363.1,0,384.42,0,410.71s26.27,47.62,58.68,47.62H500V363.1Z" transform="translate(0 -41.67)"></path>
+		</svg>
+
+		<span>HTML &amp; CSS Guidebook</span>
+	</a>
+		
+</header>
+
+	<main>
+		<article id="app">
+
+			<header>
+
+				<h1 id="flexbox">Flexbox</h1>
+
+				<p>Flexbox is a powerful, flexible CSS system for arranging items in a <strong>single line</strong> / along a single axis. This article only covers the very basics of flexbox. You may want to research more advanced properties and techniques on your own.</p>
+
+				
+
+					<nav class="page-nav">
+						<h2 id="on-this-page">On This Page</h2>
+							
+						
+							
+							<ul class="page-nav-listing ">
+							
+								<li><a href="/css/flexbox/#activating-flexbox">Activating Flexbox</a></li>
+							
+						
+							
+								<li><a href="/css/flexbox/#flex-direction">Flex Direction</a></li>
+							
+						
+							
+								<li><a href="/css/flexbox/#justify-content">Justify Content</a></li>
+							
+						
+							
+								<li><a href="/css/flexbox/#align-items">Align Items</a></li>
+							
+						
+							
+								<li><a href="/css/flexbox/#video-lesson">Video Lesson</a></li>
+							
+						
+							
+								<li><a href="/css/flexbox/#practice-exercise">Practice Exercise</a></li>
+							
+						
+							
+								<li><a href="/css/flexbox/#resource-links">Resource Links</a></li>
+							
+							</ul>
+							
+						
+					</nav>
+
+				
+
+			</header>
+
+				
+<h2 id="activating-flexbox">Activating Flexbox</h2>
+
+<p>Flexbox is activated for a group of elements by applying <code>display: flex;</code> to the <em>direct</em> parent of the elements to be placed in a row. A good mnemonic for remembering that flex properties are applied to the direct parent is:</p>
+
+<p class="big-point">Parents keep <em>their</em> <strong>children</strong> in line (pun intended). They <strong>aren't</strong> responsible for grandchildren or other decendants.</p>
+
+<p>So let's look at some code. If we start with a series of elements within a shared parent:</p>
+
+<pen-demo html-code="<div class=&quot;parent&quot;>
+
+	<div>Div 1</div>
+
+	<div>Div 2</div>
+
+	<ul>
+		<li>List Item 1</li>
+		<li>List Item 2</li>
+		<li>List Item 3</li>
+	</ul>
+
+</div>" css-code=".parent {
+	background-color: ghostwhite;
+}
+
+div, ul {
+	margin: .5rem;
+	padding: .5rem;
+}
+
+div div {
+	background-color: cornflowerblue;
+}
+
+ul {
+	background-color: khaki;
+}" selected-tab="css"></pen-demo>
+
+<p>We can apply <code>display: flex;</code> to the parent div, and its direct children are automatically arranged in a left-justified horizontal line, according to flexbox defaults:</p>
+
+<pen-demo html-code="<div class=&quot;parent&quot;>
+
+	<div>Div 1</div>
+
+	<div>Div 2</div>
+
+	<ul>
+		<li>List Item 1</li>
+		<li>List Item 2</li>
+		<li>List Item 3</li>
+	</ul>
+
+</div>" css-code=".parent {
+	background-color: ghostwhite;
+	display: flex;
+}
+
+div, ul {
+	margin: .5rem;
+	padding: .5rem;
+}
+
+div div {
+	background-color: cornflowerblue;
+}
+
+ul {
+	background-color: khaki;
+}" selected-tab="css"></pen-demo>
+
+<p><em>Notice that the list items still stack on top of one another. This is because they are not direct children of the div that has been set to flex.</em></p>
+
+
+
+<h2 id="flex-direction">Flex Direction</h2>
+
+<p>As mentioned above, by default, flex-children are arranged in a horizontal row, but we can use the <code>flex-direction</code> property on the flex-parent to change the direction of the line. The possible values are:</p>
+
+<ul>
+	<li><code>row</code>: The default value, which places the items in a horizontal line.</li>
+	
+	<li><code>row-reverse</code>: Reverses the order of elements and places them in a horizontal line.</li>
+	<li><code>column</code>: Places the items in a vertical line.</li>
+	<li><code>column-reverse</code>: Reverses the order of the items and places them in a vertical line.</li>
+</ul>
+
+<p>The direction of specified here is referred to as the <strong>main axis</strong>.</p>
+
+<figure>
+	<img src="/images/flex-direction.png" alt="flex-direction illustration">
+	<figcaption>Here, the line with the arrow represents the direction of the main axis.</figcaption>
+</figure>
+
+<p>And here is a similar example with code:</p>
+
+<pen-demo html-code="<h2>Row</h2>
+
+<div class=&quot;row-parent parent&quot;>
+
+	<div>Div 1</div>
+
+	<div>Div 2</div>
+
+	<ul>
+		<li>List Item 1</li>
+		<li>List Item 2</li>
+		<li>List Item 3</li>
+	</ul>
+
+</div>
+
+<h2>Row Reverse</h2>
+
+<div class=&quot;row-reverse-parent parent&quot;>
+
+	<div>Div 1</div>
+
+	<div>Div 2</div>
+
+	<ul>
+		<li>List Item 1</li>
+		<li>List Item 2</li>
+		<li>List Item 3</li>
+	</ul>
+
+</div>
+
+<h2>Column</h2>
+
+<div class=&quot;column-parent parent&quot;>
+
+	<div>Div 1</div>
+
+	<div>Div 2</div>
+
+	<ul>
+		<li>List Item 1</li>
+		<li>List Item 2</li>
+		<li>List Item 3</li>
+	</ul>
+
+</div>
+
+<h2>Column Reverse</h2>
+
+<div class=&quot;column-reverse-parent parent&quot;>
+
+	<div>Div 1</div>
+
+	<div>Div 2</div>
+
+	<ul>
+		<li>List Item 1</li>
+		<li>List Item 2</li>
+		<li>List Item 3</li>
+	</ul>
+
+</div>" css-code=".parent {
+	background-color: ghostwhite;
+}
+
+.row-parent {
+	display: flex;
+	flex-direction: row; /*This is the default*/
+}
+
+.row-reverse-parent {
+	display: flex;
+	flex-direction: row-reverse;
+}
+
+.column-parent {
+	display: flex;
+	flex-direction: column;
+}
+
+.column-reverse-parent {
+	display: flex;
+	flex-direction: column-reverse;
+}
+
+div, ul {
+	margin: .5rem;
+	padding: .5rem;
+}
+
+div div {
+	background-color: cornflowerblue;
+}
+
+ul {
+	background-color: khaki;
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">In the example above, try the different possible values for <code>flex-direction</code> for the <code>.row-parent</code> selector. Pay attention to how the children change direction and order.</p>
+
+
+<h2 id="justify-content">Justify Content</h2>
+
+<p>By default, flex-children are aligned along the <em>main axis</em> at the start of the axis line, kind of like words in a sentence. But this can be changed using the <code>justify-content</code> property on the flex parent. The possible values are:</p>
+
+<ul>
+	<li><code>flex-start</code>: The default value, which groups the items in order at the start of the line of the main axis.</li>
+	<li><code>flex-end</code>: Groups the items at the end of the main axis.</li>
+	<li><code>center</code>: Groups the items at the very center.</li>
+	<li><code>space-between</code>: Distributes the items along the main axis, with the remaining space placed evenly <em>between</em> the items.</li>
+	<li><code>space-around</code>: Distributes the items along the main axis, with the remaining space placed evenly <em>to the sides</em> of each item.</li>
+	<li><code>space-evenly</code>: Distributes the items along the main axis, with the remaining space placed evenly<em>around</em> the items.</li>
+</ul>
+
+<p class="big-point">Justify-content controls how items are <strong>spaced out</strong> from one another in the container.</p>
+
+<figure>
+	<img src="/images/justify-content.png" alt="justify-content illustration">
+	<figcaption>In this illustration, the darker background box represents the flex-parent.</figcaption>
+</figure>
+
+<p>And a code example:</p>
+
+<pen-demo html-code="<h2>Flex-Start</h2>
+
+<div class=&quot;flex-start-parent parent&quot;>
+
+	<div>Div 1</div>
+
+	<div>Div 2</div>
+
+	<ul>
+		<li>List Item 1</li>
+		<li>List Item 2</li>
+		<li>List Item 3</li>
+	</ul>
+
+</div>
+
+<h2>Flex-End</h2>
+
+<div class=&quot;flex-end-parent parent&quot;>
+
+	<div>Div 1</div>
+
+	<div>Div 2</div>
+
+	<ul>
+		<li>List Item 1</li>
+		<li>List Item 2</li>
+		<li>List Item 3</li>
+	</ul>
+
+</div>
+
+<h2>Center</h2>
+
+<div class=&quot;center-parent parent&quot;>
+
+	<div>Div 1</div>
+
+	<div>Div 2</div>
+
+	<ul>
+		<li>List Item 1</li>
+		<li>List Item 2</li>
+		<li>List Item 3</li>
+	</ul>
+
+</div>
+
+<h2>Space-Between</h2>
+
+<div class=&quot;space-between-parent parent&quot;>
+
+	<div>Div 1</div>
+
+	<div>Div 2</div>
+
+	<ul>
+		<li>List Item 1</li>
+		<li>List Item 2</li>
+		<li>List Item 3</li>
+	</ul>
+
+</div>
+
+<h2>Space-Around</h2>
+
+<div class=&quot;space-around-parent parent&quot;>
+
+	<div>Div 1</div>
+
+	<div>Div 2</div>
+
+	<ul>
+		<li>List Item 1</li>
+		<li>List Item 2</li>
+		<li>List Item 3</li>
+	</ul>
+
+</div>
+
+<h2>Space-Evenly</h2>
+
+<div class=&quot;space-evenly-parent parent&quot;>
+
+	<div>Div 1</div>
+
+	<div>Div 2</div>
+
+	<ul>
+		<li>List Item 1</li>
+		<li>List Item 2</li>
+		<li>List Item 3</li>
+	</ul>
+
+</div>" css-code=".parent {
+	background-color: ghostwhite;
+}
+
+.flex-start-parent {
+	display: flex;
+	justify-content: flex-start; /* default */
+}
+
+.flex-end-parent {
+	display: flex;
+	justify-content: flex-end;
+}
+
+.center-parent {
+	display: flex;
+	justify-content: center;
+}
+
+.space-around-parent {
+	display: flex;
+	justify-content: space-around;
+}
+
+.space-between-parent {
+	display: flex;
+	justify-content: space-between;
+}
+
+.space-evenly-parent {
+	display: flex;
+	justify-content: space-evenly;
+}
+
+div, ul {
+	margin: .5rem;
+	padding: .5rem;
+}
+
+div div {
+	background-color: cornflowerblue;
+}
+
+ul {
+	background-color: khaki;
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">In the above example, try the different possible values for <code>justify-content</code> for the <code>.flex-start-parent</code> selector. Pay attention to how the children are redistributed across the main axis.</p>
+
+<h3 id="margin-auto">Margin: Auto</h3>
+
+<p>When <code>margin: auto</code> is applied to one side of a flex-child on the main axis, it serves to push that item and its neighbor as far from one another as possible. This allows an additional element of control along the main axis in addition to what justify-content allows. Notice in the following example how the main axis is defined as <code>justify-content: space-between</code>, but because the middle item has <code>margin-left: auto</code>, it is pushed all the way to the right and sits right next to the last item:</p>
+
+
+
+<p class="big-point">Because <code>margin: auto</code> in flexbox is very powerful in the layout, try to only use it if <strong>no other method</strong> is able to achieve the desired result.</p>
+
+<pen-demo html-code="<div class=&quot;parent&quot;>
+
+<div>Div 1</div>
+
+<div class=&quot;example&quot;>Div w/ margin-left</div>
+
+<ul>
+	<li>List Item 1</li>
+	<li>List Item 2</li>
+	<li>List Item 3</li>
+</ul>
+
+</div>" css-code=".parent {
+	background-color: ghostwhite;
+	display: flex;
+	justify-content: space-between;
+}
+
+.example {
+	margin-left: auto;
+}
+
+div, ul {
+	margin: .5rem;
+	padding: .5rem;
+}
+
+div div {
+	background-color: cornflowerblue;
+}
+
+ul {
+	background-color: khaki;
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">In the above example, try changing <code>margin-left</code> to <code>margin-right</code> for the <code>.example</code> div. If you want to go further, try moving the <code>margin</code> to other selectors to see what happens.</p>
+
+
+<h2 id="align-items">Align Items</h2>
+
+<p>By default, flex-children are stretched so that all are equally sized along the <em>cross axis</em> (at least the containing box is, so a background-color fills that whole space). The position of the item along the cross axis is controlled using the <code>align-items</code> property on the flex parent. Possible values are:</p>
+
+<ul>
+	<li><code>stretch</code>: The default value, which grows the item to fill the available space on the cross axis.</li>
+	<li><code>flex-start</code>: Aligns the items to the start of the cross axis line.</li>
+	<li><code>flex-end</code>: Aligns the items to the end of the cross axis line.</li>
+	<li><code>center</code>: Center aligns the items on the cross axis.</li>
+	<li><code>baseline</code>: Aligns the baselines of the first line of text in each item.</li>
+</ul>
+
+<p class="big-point">Align-items controls how items <strong>line up</strong> with one another.</p>
+
+<figure>
+	<img src="/images/align-items.png" alt="align-items illustration">
+	<figcaption>In this illustration, the darker background box represents the flex-parent.</figcaption>
+</figure>
+
+<pen-demo html-code="<h2>Stretch</h2>
+
+<div class=&quot;stretch-parent parent&quot;>
+
+	<div>Div 1</div>
+
+	<div>Div 2</div>
+
+	<ul>
+		<li>List Item 1</li>
+		<li>List Item 2</li>
+		<li>List Item 3</li>
+	</ul>
+
+</div>
+
+<h2>Flex-Start</h2>
+
+<div class=&quot;flex-start-parent parent&quot;>
+
+	<div>Div 1</div>
+
+	<div>Div 2</div>
+
+	<ul>
+		<li>List Item 1</li>
+		<li>List Item 2</li>
+		<li>List Item 3</li>
+	</ul>
+
+</div>
+
+<h2>Flex-End</h2>
+
+<div class=&quot;flex-end-parent parent&quot;>
+
+	<div>Div 1</div>
+
+	<div>Div 2</div>
+
+	<ul>
+		<li>List Item 1</li>
+		<li>List Item 2</li>
+		<li>List Item 3</li>
+	</ul>
+
+</div>
+
+<h2>Center</h2>
+
+<div class=&quot;center-parent parent&quot;>
+
+	<div>Div 1</div>
+
+	<div>Div 2</div>
+
+	<ul>
+		<li>List Item 1</li>
+		<li>List Item 2</li>
+		<li>List Item 3</li>
+	</ul>
+
+</div>
+
+<h2>Baseline</h2>
+
+<div class=&quot;baseline-parent parent&quot;>
+
+	<div>Div 1</div>
+
+	<div>Div 2</div>
+
+	<ul>
+		<li>List Item 1</li>
+		<li>List Item 2</li>
+		<li>List Item 3</li>
+	</ul>
+
+</div>" css-code=".parent {
+	background-color: ghostwhite;
+}
+
+.stretch-parent {
+	display: flex;
+	align-items: stretch; /* default */
+}
+
+.flex-start-parent {
+	display: flex;
+	align-items: flex-start;
+}
+
+.flex-end-parent {
+	display: flex;
+	align-items: flex-end;
+}
+
+.center-parent {
+	display: flex;
+	align-items: center;
+}
+
+.baseline-parent {
+	display: flex;
+	align-items: baseline;
+}
+
+div, ul {
+	margin: .5rem;
+	padding: .5rem;
+}
+
+div div {
+	background-color: cornflowerblue;
+}
+
+ul {
+	background-color: khaki;
+}" selected-tab="css"></pen-demo>
+	
+<p class="try-this">In the above example, try the different possible values for <code>align-items</code> for the <code>.stretch-parent</code> selector. Pay attention to how the children are realigned on the cross axis.</p>
+
+
+<h2 id="video-lesson">Video Lesson</h2>
+
+<p>The following video demo is fully interactive. You can pause it at any time to directly edit the code, and resume playback to pickup where you left off.</p>
+
+<div class="video-demo">
+	<iframe src="https://scrimba.com/s0ohsl" title="Video Lesson" style="border:0px #ffffff none;" loading="lazy" name="scrimba-demo" scrolling="no" allowfullscreen=""></iframe>
+</div>
+
+<h2 id="practice-exercise">Practice Exercise</h2>
+
+<div class="lesson-quiz-container">
+  <div class="quiz-link-wrapper">
+    <a class='quiz-link' href='/quizzes/css-flexbox' target='_blank'>
+      Open exercise in a new tab 
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0z" fill="none"></path><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"></path></svg>
+    </a>
+  </div>
+
+	<div class="lesson-quiz">
+		<iframe src="/quizzes/css-flexbox.html" title="Practice Exercise" name="lesson-quiz" loading="lazy" scrolling="no" allowfullscreen=""></iframe>
+	</div>
+
+</div>
+
+<h2 id="resource-links">Resource Links</h2>
+
+<ul>
+	<li><a href="https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Flexbox">Flexbox on MDN</a></li>
+	<li><a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/">A Complete Guide to Flexbox</a></li>
+	<li><a href="https://medium.freecodecamp.org/an-animated-guide-to-flexbox-d280cf6afc35">An Animated Guide to Flexbox</a></li>
+	<li><a href="https://www.youtube.com/playlist?list=PLu8EoSxDXHP7xj_y6NIAhy0wuCd4uVdid">Flexbox Video Course</a></li>
+	<li><a href="https://medium.freecodecamp.org/understanding-flexbox-everything-you-need-to-know-b4013d4dc9af">Everything You Need to Know About Flexbox</a></li>
+	<li><a href="https://philipwalton.github.io/solved-by-flexbox/">Solved by Flexbox (demos)</a></li>
+	<li><a href="https://flexboxfroggy.com/">Flexbox Froggy (a learning game)</a></li>
+</ul>
+
+			<nav class="chapter-nav">
+
+				<ol>
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="prev-chapter">
+								<div>Previous Chapter:</div>
+								<a href="/css/transforms/">30: Transform</a>
+							</li>
+
+					
+
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="next-chapter">
+								<div>Next Chapter:</div>
+								<a href="/css/grid/">32: Grid</a>
+							</li>
+
+					
+
+				</ol>
+
+			</nav>
+
+		</article>
+	</main>
+
+	
+
+	<!--Scripts-->
+	<script src="/dependencies/compressed.js"></script>
+	<script src="/dependencies/xml.js"></script>
+	<script src="/dependencies/css.js"></script>
+	<script src="/dependencies/htmlmixed.js"></script>
+	<script src="/js/scripts-dist.js"></script>
+
+
+</body></html>

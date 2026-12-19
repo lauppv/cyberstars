@@ -1,0 +1,56 @@
+{
+  "basic-html-text-elements": [
+    [
+      "two types of basic lists—**Unordered Lists**",
+      "two types of basic lists, **Unordered Lists**"
+    ],
+    ["is not important — that is, where", "is not important, that is, where"]
+  ],
+  "css-transitions-animation": [
+    ["will be transitioned—the keyword", "will be transitioned. The keyword"]
+  ],
+  "file-structure": [
+    [
+      "made up of files — code files like HTML and CSS, and media files like images, video, and audio.",
+      "made up of files (code files like HTML and CSS, and media files like images, video, and audio)."
+    ]
+  ],
+  "fluid-width": [
+    ["is not set—the element will continue", "is not set. The element will continue"]
+  ],
+  "forms": [["something missing—each label should", "something missing. Each label should"]],
+  "git-github": [["**version control**—a system that", "**version control**, a system that"]],
+  "grid": [
+    ["1fr 1fr 1fr 1fr;` — Here", "1fr 1fr 1fr 1fr;`. Here"],
+    ["1fr 1fr 2fr;` — Here", "1fr 1fr 2fr;`. Here"],
+    ["1fr 500px 1fr;` — Here", "1fr 500px 1fr;`. Here"]
+  ],
+  "introduction-to-css": [
+    [
+      "**property**—which is the aspect of the design being determined—paired with a **value**—which is the specific desired behavior",
+      "**property**, which is the aspect of the design being determined, paired with a **value**, which is the specific desired behavior"
+    ]
+  ],
+  "special-effects": [
+    ["`[x-offset]` — How", "`[x-offset]`. How"],
+    ["`[y-offset]` — How", "`[y-offset]`. How"],
+    ["`[blur amount]` — How", "`[blur amount]`. How"],
+    ["`[spread amount]` — Positive", "`[spread amount]`. Positive"],
+    ["`[color]` — Determines", "`[color]`. Determines"],
+    ["`inset` — Including", "`inset`. Including"]
+  ],
+  "styling-a-responsive-nav": [
+    ["for the individual links—they're certainly", "for the individual links. They're certainly"],
+    ["there's a problem—all the text", "there's a problem. All the text"]
+  ],
+  "web-fonts": [
+    [
+      "*system fonts*—those installed on the user's computer—rather than",
+      "*system fonts*, those installed on the user's computer, rather than"
+    ],
+    [
+      "\"web-safe\" fonts—those commonly found pre-installed on most operating systems—could be",
+      "\"web-safe\" fonts, those commonly found pre-installed on most operating systems, could be"
+    ]
+  ]
+}

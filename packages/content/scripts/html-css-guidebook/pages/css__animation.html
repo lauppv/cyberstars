@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="en-us"><head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<meta name="Description" content="In addition to setting the still visual design of website content, CSS has the ability to apply motion to that content for greater interactivity and interest. Transitions allow for smooth animation between two states, while keyframe animations are capable of creating more complex moving visuals.">
+	<title>CSS Transitions &amp; Animation</title>
+
+	<!-- Favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/site.webmanifest">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ffa07a">
+	<meta name="msapplication-TileColor" content="#ffa07a">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/style.css">
+
+	
+
+  </head>
+
+<body>
+	<header class="site-header">
+		
+	<a class='logo' href='/'>
+
+		<svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 416.67">
+			<title>HTML and CSS Guidebook Icon</title>
+			<path class="cls-1" d="M58.68,41.67C26.27,41.67,0,63,0,89.29S26.27,136.9,58.68,136.9H427.25V41.67Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,148.81C26.27,148.81,0,170.13,0,196.43s26.27,47.62,58.68,47.62H357.14V148.81Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,256C26.27,256,0,277.27,0,303.57s26.27,47.62,58.68,47.62H428.57V256Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,363.1C26.27,363.1,0,384.42,0,410.71s26.27,47.62,58.68,47.62H500V363.1Z" transform="translate(0 -41.67)"></path>
+		</svg>
+
+		<span>HTML &amp; CSS Guidebook</span>
+	</a>
+		
+</header>
+
+	<main>
+		<article id="app">
+
+			<header>
+
+				<h1 id="css-transitions-and-animation">CSS Transitions &amp; Animation</h1>
+
+				<p>In addition to setting the still visual design of website content, CSS has the ability to apply motion to that content for greater interactivity and interest. <strong>Transitions</strong> allow for smooth animation between two states, while <strong>keyframe animations</strong> are capable of creating more complex moving visuals.</p>
+
+				
+
+					<nav class="page-nav">
+						<h2 id="on-this-page">On This Page</h2>
+							
+						
+							
+							<ul class="page-nav-listing ">
+							
+								<li><a href="/css/animation/#transitions">Transitions</a></li>
+							
+						
+							
+								<li><a href="/css/animation/#keyframe-animation">Keyframe Animation</a></li>
+							
+						
+							
+								<li><a href="/css/animation/#video-lesson">Video Lesson</a></li>
+							
+						
+							
+								<li><a href="/css/animation/#resource-links">Resource Links</a></li>
+							
+						
+							
+								<li><a href="/css/animation/#tool-links">Tool Links</a></li>
+							
+							</ul>
+							
+						
+					</nav>
+
+				
+
+			</header>
+
+			
+<h2 id="transitions">Transitions</h2>
+
+<p>Whenever CSS properties are changed between two states of an element (such as when a link is hovered), the <code>transition</code> property can be used to add a timed transition between those states. Only properties that exist along a continuum (such as a measurement or a color) can be transitioned. Properties with discreet values (such as display or text-decoration) cannot be transitioned.</p>
+
+<p><code>transition</code> is <strong>shorthand</strong> for:</p> 
+
+<ul>
+	<li><code>transition-property</code>, which determines <strong>what properties</strong> will be transitioned—the keyword <code>all</code> can be used to apply the transition to all possible properties.</li>
+	<li><code>transition-duration</code>, which set the <strong>length of time</strong> over which the transition occurs, typically expressed in seconds (s) or milliseconds (ms).</li>
+	<li><code>transition-timing-function</code>, which determines <strong>the rate at which the change happens</strong> over the given duration, whether that be constant (linear) or gradually speeding up then slowing down (ease). Possible timing function keywords include:
+	
+		<ul>
+			<li><code>linear</code> (the default): A constant speed that doesn't change.</li>
+			<li><code>ease</code>: Starts slow, speeds up, then slows back down.</li>
+			<li><code>ease-in</code>: Starts slow, then speeds up.</li>
+			<li><code>ease-out</code>: Starts fast, then slows down.</li>
+		</ul>
+
+	</li>
+	<li><code>transition-delay</code>, which sets an amount of <strong>time the browser should wait</strong> before performing the transition. Also expressed in seconds or milliseconds.</li>
+</ul>
+
+<p>The order of values for the <code>transition</code> shorthand property is: <code>transition: [transition-property] [transition-duration] [transition-timing-function (optional)] [transition-delay (optional)]</code></p>
+
+<p><strong>A separate transition must defined for each end state.</strong> In the example below, that means we need a transition on the hover state and another on the default state for when the hover ends and the state returns to normal.</p>
+
+<pen-demo html-code="<a href=&quot;&quot; class=&quot;transition-example&quot;>Hover over me!</a>" css-code=".transition-example {
+	background-color: blue;
+	color: white;
+	padding: .5rem;
+	transition: background-color 1s linear;
+}
+
+.transition-example:hover {
+	background-color: red;
+	color: blue;
+	padding: .5rem 1rem;
+	transition: all 1s ease;
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">In the example above, try removing the <code>transition</code> property from the default state, then try hovering on and off the link in the preview window. Notice how it no longer transitions back to the default state. You can also try playing with which properties transition.</p>
+
+<p>Notice in the above example that all properties transition on hover, but only <code>background-image</code> transitions back when the hover ends.</p>
+
+
+<h2 id="keyframe-animation">Keyframe Animation</h2>
+
+<p>Keyframes refer to defined points across the duration of an animation. Using keyframe animation, we can achieve far more complex results than with the simple <code>transition</code> property.</p>
+
+<p>There are two steps to creating a keyframe animation. First you define the animation, which can then be invoked and reused on as many selectors as you like.</p>
+
+<h3 id="defining-the-animation">Defining the Animation</h3>
+
+<p>To define a keyframe animation, you set it up using <code>@keyframes</code> and a name of your choice. Then, you set CSS properties at each point (keyframe) along the duration of the animation (usually expressed in percentages) as are necessary for the effect.</p>
+
+<code-block lang="css" code="@keyframes example-animation {
+	0% {
+		opacity: 0;
+		transform: translatex(-100rem);
+	}
+
+	85% {
+		transform: translatex(1rem);
+	}
+
+	100% {
+		opacity: 1;
+		transform: translatex(0);
+	}
+}"></code-block>
+
+<p>In the above example, since the <code>opacity</code> property isn't updated at the <code>85%</code> value, <code>opacity</code> continues its transition between 0% and 100% as though there were no keyframe between.</p>
+
+<h3 id="using-the-animation">Using the Animation</h3>
+
+<p>Now that we have defined our animation, we must apply it to a selector using the <code>animation</code> property. <code>animation</code> is a shorthand property for:</p>
+
+<ul>
+	<li><code>animation-name</code>, which references the name given when defining the keyframes. In our example, "example-animation".</li>
+	<li><code>animation-duration</code>, which, just as with <code>transition-duration</code>, sets the length of time over which the animation plays. The percentage values given in the keyframe definition are mapped such that 0% occurs at the start of the duration and 100% occurs at the end.</li>
+	<li><code>animation-timing-function</code>, which, just as with <code>transition-timing-function</code>, determines the rate at which the animation plays out. Possible timing function keywords include:
+	
+		<ul>
+			<li><code>linear</code> (the default): A constant speed that doesn't change.</li>
+			<li><code>ease</code>: Starts slow, speeds up, then slows back down.</li>
+			<li><code>ease-in</code>: Starts slow, then speeds up.</li>
+			<li><code>ease-out</code>: Starts fast, then slows down.</li>
+		</ul>
+	
+	</li>
+	<li><code>animation-delay</code>, which can set a delay time before the animation begins.</li>
+</ul>
+
+<p>There are several more advanced properties that can be used for animations, but those listed above cover basic implementation.</p>
+
+<pen-demo html-code="<div class=&quot;keyframes-example&quot;>Hover over me!</div>" css-code=".keyframes-example:hover {
+/* name duration timing-function delay */
+	animation: example-animation 2s ease .5s;
+}
+
+@keyframes example-animation {
+	0% {
+		opacity: 0;
+		transform: translatex(-100rem);
+	}
+
+	85% {
+		transform: translatex(1rem);
+	}
+
+	100% {
+		opacity: 1;
+		transform: translatex(0);
+	}
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">In the example above, try changing the animation to have the text cycle through a series of colors. Add more keyframe steps to use more colors.</p>
+
+<p>An animation is triggered as soon as the CSS selector is recognized by the browser. In the example above, it is triggered on hover, but if the animation is applied to a static element the animation is triggered on page load. This can be utilized to create page-entrance animations.</p>
+
+<p>It is also worth noting that you can use multiple animations on a single selector by comma-separating the declarations. This can be utilized in combination with animation-delay to create complex effects.</p>
+
+<pen-demo html-code="<div class=&quot;multiple-keyframes-example&quot;>Hover over me!</div>" css-code="@keyframes fade-in {
+	0% {
+		opacity: 0;
+	}
+
+	100% {
+		opacity: 1;
+	}
+}
+
+@keyframes pulse {
+	0% {
+		transform: scale(1);
+	}
+
+	50% {
+		transform: scale(1.4);
+	}
+
+	100% {
+		transform: scale(1);
+	}
+}
+
+.multiple-keyframes-example {
+	background-color: orange;
+}
+
+.multiple-keyframes-example:hover {
+	animation: fade-in 1.5s linear, pulse .7s ease .7s;
+}" selected-tab="css"></pen-demo>
+
+<h2 id="video-lesson">Video Lesson</h2>
+
+<p>The following video demo is fully interactive. You can pause at any time to directly edit the code, and resume playback to restore to where you left off.</p>
+
+<div class="video-demo">
+	<iframe src="https://scrimba.com/s0t32b" title="Video Lesson" style="border:0px #ffffff none;" loading="lazy" name="scrimba-demo" scrolling="no" allowfullscreen=""></iframe>
+</div>
+
+<h2 id="quiz">Practice Exercise</h2>
+
+<div class="lesson-quiz-container">
+  <div class="quiz-link-wrapper">
+    <a class='quiz-link' href='/quizzes/css-animation' target='_blank'>
+      Open exercise in a new tab 
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0z" fill="none"></path><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"></path></svg>
+    </a>
+  </div>
+
+	<div class="lesson-quiz">
+		<iframe src="/quizzes/css-animation.html" title="Practice Exercise" name="lesson-quiz" loading="lazy" scrolling="no" allowfullscreen=""></iframe>
+	</div>
+
+</div>
+
+<h2 id="resource-links">Resource Links</h2>
+
+<ul>
+	<li><a href="https://24ways.org/2015/animating-your-brand/">Animating Your Brand</a></li>
+	<li><a href="https://uxplanet.org/disneys-motion-principles-in-designing-interface-animations-9ac7707a2b43">Disney's Motion Principles Applied to Interface Animation</a></li>
+</ul>
+
+<h2 id="tool-links">Tool Links</h2>
+
+<ul>
+	<li><a href="http://animista.net">Animista: A CSS Animation GUI Tool</a></li>
+	<li><a href="https://easings.net/en">Pre-Made Easing Functions</a></li>
+	<li><a href="http://cubic-bezier.com/#.17,.67,.83,.67">Build-Your-Own Cubic Bezier Easing Functions</a></li>
+</ul>
+
+			<nav class="chapter-nav">
+
+				<ol>
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="prev-chapter">
+								<div>Previous Chapter:</div>
+								<a href="/css/position/">28: The Position Property</a>
+							</li>
+
+					
+
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="next-chapter">
+								<div>Next Chapter:</div>
+								<a href="/css/transforms/">30: Transform</a>
+							</li>
+
+					
+
+				</ol>
+
+			</nav>
+
+		</article>
+	</main>
+
+	
+
+	<!--Scripts-->
+	<script src="/dependencies/compressed.js"></script>
+	<script src="/dependencies/xml.js"></script>
+	<script src="/dependencies/css.js"></script>
+	<script src="/dependencies/htmlmixed.js"></script>
+	<script src="/js/scripts-dist.js"></script>
+
+
+</body></html>

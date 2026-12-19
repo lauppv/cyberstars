@@ -7,7 +7,8 @@
     "./*": "./*.ts"
   },
   "scripts": {
-    "books:think-python": "tsx scripts/convert-think-python.ts"
+    "books:think-python": "tsx scripts/convert-think-python.ts",
+    "books:html-css-guidebook": "tsx scripts/convert-html-css-guidebook.ts"
   },
   "dependencies": {
     "github-slugger": "^2.0.0",
@@ -18,6 +19,7 @@
     "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
-    "@types/mdast": "^4.0.4"
+    "@types/mdast": "^4.0.4",
+    "jsdom": "^27.4.0"
   }
 }
