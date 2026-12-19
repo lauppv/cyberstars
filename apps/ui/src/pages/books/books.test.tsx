@@ -68,13 +68,17 @@ const SHELF: BookIndex = [
   book('odd-book', 'unknown-course'),
 ];
 
+const BOOKMARK_DELAY = 1000;
+
 let where = '';
-function seeWhere(path: string) {
+let whereState: unknown = null;
+function seeWhere(path: string, state: unknown) {
   where = path;
+  whereState = state;
 }
 function Where() {
-  const { pathname, hash } = useLocation();
-  useEffect(() => seeWhere(pathname + hash), [pathname, hash]);
+  const { pathname, hash, state } = useLocation();
+  useEffect(() => seeWhere(pathname + hash, state), [pathname, hash, state]);
   return null;
 }
 
@@ -590,6 +594,42 @@ describe('a chapter in pages', () => {
       }
     }
     expect(h.saved).not.toHaveBeenCalled();
+  });
+
+  it('reopens where the reader was after a reload, not where the chapter was opened', async () => {
+    const { unmount } = open('/books/py-book/two#later');
+    await screen.findByText('Page 2 of 3');
+    vi.useFakeTimers();
+    try {
+      fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+      act(() => vi.advanceTimersByTime(BOOKMARK_DELAY));
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(h.saved).toHaveBeenCalledWith('py-book', { chapter: 'two', block: 4 }, false, false);
+    expect(where).toBe('/books/py-book/two');
+    expect(whereState).toEqual({ block: 4 });
+    unmount();
+    // The same history entry, opened again
+    open(where, whereState);
+    expect(await screen.findByText('Page 3 of 3')).toBeInTheDocument();
+  });
+
+  it('writes the place into the history when the page goes away, not once it closed', async () => {
+    open('/books/py-book/two');
+    await screen.findByText('Page 1 of 3');
+    fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+    fireEvent(window, new Event('pagehide'));
+    expect(whereState).toEqual({ block: 2 });
+    // Left for another chapter before the place was saved: saved, and the
+    // other chapter's address kept
+    fireEvent.click(screen.getByRole('button', { name: 'Previous page' }));
+    fireEvent.click(screen.getByRole('link', { name: "three's end" }));
+    const aside = await screen.findByRole('complementary', { name: 'Three, beside the page' });
+    fireEvent.click(within(aside).getByRole('link', { name: 'Open the chapter' }));
+    await screen.findByText('Page 2 of 3');
+    expect(h.saved).toHaveBeenLastCalledWith('py-book', { chapter: 'two', block: 0 }, false, false);
+    expect(where).toBe('/books/py-book/three#later');
   });
 
   it('saves a section followed in the chapter, at its block', async () => {

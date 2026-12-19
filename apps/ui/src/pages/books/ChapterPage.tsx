@@ -266,20 +266,29 @@ function ChapterReader({
       ?.scrollIntoView?.({ block: 'nearest' });
   }, [key, hash, pages, show, moved]);
 
-  // The reader's place, saved once they moved (see `moves`) and the pages stay
-  // still a moment, and at once when the chapter closes or the page goes away (a reload, the tab
-  // closed): the block the reader is at (the top of the page turned to, the
-  // section followed, the bookmark opened), not the top of the page that
-  // holds it, so a place opened on another screen size doesn't creep back
+  // The reader's place, saved once they moved (see `moves`) and the pages
+  // stay still a moment, and at once when the chapter closes or the page goes
+  // away (a reload, the tab closed): the block the reader is at (the top of
+  // the page turned to, the section followed), not the top of the page that
+  // holds it, so a place opened on another screen size doesn't creep back.
+  // While the chapter is open the place is written into its history entry
+  // too, so a reload, or Back and Forward to it, opens where the reader was,
+  // not at the section or the block the chapter was opened with. Not once it
+  // closes: the entry shown then is another page's
   const top = ready ? pages[page]?.start : undefined;
   const unsavedRef = useRef<Bookmark | null>(null);
   const flush = useCallback(
-    (leaving = false) => {
+    (leaving = false, keep = true) => {
       const mark = unsavedRef.current;
       unsavedRef.current = null;
-      if (mark) saveBookmark(book.name, mark, signedIn, leaving);
+      if (!mark) return;
+      saveBookmark(book.name, mark, signedIn, leaving);
+      if (keep) {
+        const state: ChapterState = { block: mark.block };
+        navigate(`/books/${book.name}/${mark.chapter}`, { replace: true, state });
+      }
     },
-    [book.name, signedIn],
+    [book.name, signedIn, navigate],
   );
   useEffect(() => {
     if (top === undefined || moves === 0) return;
@@ -296,7 +305,7 @@ function ChapterReader({
     window.addEventListener('pagehide', onLeave);
     return () => {
       window.removeEventListener('pagehide', onLeave);
-      flush();
+      flush(false, false);
     };
   }, [flush]);
 
