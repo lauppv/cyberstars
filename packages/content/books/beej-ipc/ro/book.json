@@ -1,7 +1,10 @@
 {
   "title": "Ghidul lui Beej pentru comunicarea între procese",
-  "translators": ["echipa CyberStars, cu ajutorul AI"],
+  "translators": [
+    "echipa CyberStars, cu ajutorul AI"
+  ],
   "date": "2026-12-19",
+  "changes": "convertit în pagini web, textul neschimbat",
   "chapters": {
     "intro": "Introducere",
     "fork": "O introducere în fork()",
