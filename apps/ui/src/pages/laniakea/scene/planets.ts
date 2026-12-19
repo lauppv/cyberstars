@@ -283,15 +283,19 @@ export function makePlanet(
   return { group, planet, moons };
 }
 
-// How a planet is marked: not at all while out of reach, a faint white ring
-// while it can be conquered, a blue ring and glow once it is the student's
+// How a planet is marked: a padlock over it, and the planet dimmed, while its
+// lesson isn't done; not at all while it is otherwise out of reach (no
+// questions yet); a faint white ring while it can be conquered, a blue ring and glow once it is the student's
 // (pulsing while its recap is open), and a gold ring besides once it is theirs
 // for good. The glow shows from far away; the map uses the same colours.
-export type PlanetMark = 'none' | 'open' | 'owned' | 'recap' | 'forever';
+export type PlanetMark = 'none' | 'locked' | 'open' | 'owned' | 'recap' | 'forever';
 
 const OWNED_BLUE = 0x4da3ff;
 const OPEN_WHITE = 0xdfe6ff;
 const FOREVER_GOLD = 0xffcc55;
+const LOCK_GREY = 0xaab3c8;
+// How much of its light a locked planet keeps.
+const LOCKED_DIM = 0x8c8c8c;
 
 let glowTexture: any = null;
 function glow(THREE: any) {
@@ -309,14 +313,46 @@ function glow(THREE: any) {
   return glowTexture;
 }
 
+// One padlock for every locked planet: a shackle over a body with a keyhole,
+// light on a clear ground, coloured by the sprite.
+let lockTexture: any = null;
+function padlock(THREE: any) {
+  if (lockTexture) return lockTexture;
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const ctx = c.getContext('2d')!;
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 12;
+  ctx.beginPath();
+  ctx.arc(64, 52, 22, Math.PI, 0);
+  ctx.lineTo(86, 64);
+  ctx.moveTo(42, 52);
+  ctx.lineTo(42, 64);
+  ctx.stroke();
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.roundRect(28, 62, 72, 54, 10);
+  ctx.fill();
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.beginPath();
+  ctx.arc(64, 84, 8, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillRect(60, 86, 8, 16);
+  lockTexture = new THREE.CanvasTexture(c);
+  return lockTexture;
+}
+
 export interface Marks {
   ring: any;
   gold: any;
   halo: any;
+  lock: any;
+  // the planet's own sphere, dimmed while it is locked
+  planet: any;
   mark: PlanetMark;
 }
 
-export function addMarks(THREE: any, group: any, radius: number): Marks {
+export function addMarks(THREE: any, group: any, planet: any, radius: number): Marks {
   const torus = (r: number, color: number) => {
     const mesh = new THREE.Mesh(
       new THREE.TorusGeometry(r, Math.max(2.5, radius * 0.03), 8, 128),
@@ -340,10 +376,25 @@ export function addMarks(THREE: any, group: any, radius: number): Marks {
   halo.scale.set(radius * 7, radius * 7, 1);
   halo.visible = false;
   group.add(halo);
+  const lock = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: padlock(THREE),
+      color: LOCK_GREY,
+      transparent: true,
+      opacity: 0.85,
+      depthWrite: false,
+    }),
+  );
+  lock.scale.set(radius * 0.9, radius * 0.9, 1);
+  lock.position.y = radius * 1.6;
+  lock.visible = false;
+  group.add(lock);
   return {
     ring: torus(radius * 1.9, OWNED_BLUE),
     gold: torus(radius * 2.15, FOREVER_GOLD),
     halo,
+    lock,
+    planet,
     mark: 'none',
   };
 }
@@ -351,12 +402,15 @@ export function addMarks(THREE: any, group: any, radius: number): Marks {
 export function setMark(marks: Marks, mark: PlanetMark): void {
   marks.mark = mark;
   const owned = mark === 'owned' || mark === 'recap' || mark === 'forever';
-  marks.ring.visible = mark !== 'none';
+  const ringed = mark !== 'none' && mark !== 'locked';
+  marks.lock.visible = mark === 'locked';
+  marks.planet.material.color.setHex(mark === 'locked' ? LOCKED_DIM : 0xffffff);
+  marks.ring.visible = ringed;
   marks.ring.material.color.setHex(owned ? OWNED_BLUE : OPEN_WHITE);
   marks.ring.material.opacity = owned ? 0.85 : 0.35;
   marks.gold.visible = mark === 'forever';
   marks.gold.material.opacity = 0.8;
-  marks.halo.visible = mark !== 'none';
+  marks.halo.visible = ringed;
   marks.halo.material.color.setHex(owned ? OWNED_BLUE : OPEN_WHITE);
   marks.halo.material.opacity = owned ? 0.55 : 0.18;
 }
@@ -364,7 +418,7 @@ export function setMark(marks: Marks, mark: PlanetMark): void {
 // Turns the rings slowly and makes an open recap pulse; `dtN` is the frame's
 // time in 16 ms steps.
 export function animateMarks(marks: Marks, now: number, dtN: number): void {
-  if (marks.mark === 'none') return;
+  if (marks.mark === 'none' || marks.mark === 'locked') return;
   marks.ring.rotation.z += 0.002 * dtN;
   marks.gold.rotation.z -= 0.0015 * dtN;
   if (marks.mark === 'recap') {
