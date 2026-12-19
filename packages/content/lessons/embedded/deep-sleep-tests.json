@@ -4,10 +4,10 @@
       "name": "Through the night",
       "visible": true,
       "scenario": {
-        "seconds": 19,
+        "seconds": 11,
         "devices": ["led"],
         "power": {
-          "capacity": 0.02
+          "capacity": 0.012
         }
       },
       "checks": [
@@ -22,13 +22,39 @@
         },
         {
           "kind": "serial",
-          "output": "5\n10\n15",
+          "output": "5\n10",
           "label": "Dusty counts the seconds it slept"
         },
         {
           "kind": "battery",
           "min": 0.5,
           "label": "More than half of the battery is left"
+        }
+      ]
+    },
+    {
+      "name": "Good morning",
+      "visible": true,
+      "scenario": {
+        "seconds": 19,
+        "devices": ["led", "motors"]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "5\n10\n15",
+          "label": "Dusty counts all 15 seconds"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 15,
+          "label": "Dusty stays parked all night"
+        },
+        {
+          "kind": "distance",
+          "min": 1.5,
+          "label": "When the night is over, Dusty drives off"
         }
       ]
     }

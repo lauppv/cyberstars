@@ -1,5 +1,6 @@
 ```message
-Ines: 614, 153, 102... Those are lines on a ruler. When I test the sensor on my desk, I see volts. Can Dusty speak my language?
+Ines: 614, 153, 0... Those are lines on a ruler. When I test the sensor on my desk, I see volts. Can Dusty speak my language?
+Omar: And drive in it? Full power is 255, and the sensor gives at most 5 volts. So each volt is worth 255 / 5 = 51 of power.
 ```
 
 It can, and it's one small calculation. The ruler has its line 0 at 0 volts and its line
@@ -38,6 +39,17 @@ Did you see that the code says `5.0` and not `5`? That little `.0` tells the chi
 count with the part after the point". It looks like nothing, and it is very important.
 One lesson after the next, you'll meet a program where somebody forgot it.
 
+### When the part after the point matters
+
+In the evening the sensor gives 0.65 volts. Times 51, that is 33 of power: slow, but Dusty
+still moves. Put 0.65 in an `int`, and it becomes 0. 0 times 51 is 0, and Dusty stands
+still while there is still light. An `int` knows only 0, 1, 2, 3, 4 and 5 volts, so Dusty
+would have only six speeds.
+
+`drive()` wants whole numbers too. When you give it 33.15, it keeps 33. That is fine:
+nobody sees a part of one step of power. The point is to throw the rest away **at the
+end**, not on the way.
+
 ### Not for free
 
 Why not use `float` everywhere, then? This small chip has no part that can calculate with
@@ -52,12 +64,16 @@ rounded. For a sensor that is more than enough.
 
 ## Mission: The Language of Ines
 
-Twice a second, read the light sensor and send its voltage, with two digits after the
-point. Only the number, one on each line.
+Your program has the `drive()` function from Part 3 ready. Twice a second:
+
+- read the light sensor and send its voltage, with two digits after the point. Only the
+  number, one on each line.
+- drive forward with the voltage times 51, the same on both sides.
 
 **Expected result**
 
-On a clear day, with the light at 60%, you read 3.00, or very near to it.
+On a clear day, with the light at 60%, you read 3.00, or very near to it, and Dusty drives
+at 153. In the evening it reads 0.65 and still creeps on.
 
 ```found-in
 Behind every number on a screen there is a small step from volts to something useful.

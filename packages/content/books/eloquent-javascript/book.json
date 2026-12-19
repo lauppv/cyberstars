@@ -1,0 +1,788 @@
+{
+  "title": "Eloquent JavaScript",
+  "authors": [
+    "Marijn Haverbeke"
+  ],
+  "illustrators": [
+    "Péchane Sumi-e (cover)",
+    "Madalina Tantareanu (chapter illustrations)",
+    "Antonio Perdomo Pastor (pixel art in chapters 7 and 16)",
+    "Jeff Avallone (regular expression diagrams in chapter 9 made with regexper.com)",
+    "Thomas Palef (game concept for chapter 16)"
+  ],
+  "edition": "4",
+  "course": "web-dev",
+  "licence": {
+    "name": "CC BY-NC 3.0",
+    "url": "https://creativecommons.org/licenses/by-nc/3.0/"
+  },
+  "codeLicence": {
+    "name": "MIT License",
+    "url": "https://eloquentjavascript.net/code/LICENSE"
+  },
+  "source": {
+    "url": "https://github.com/marijnh/Eloquent-JavaScript/tree/4a58fbd76ef38763f2f3d850621c80295ccb0361",
+    "version": "4a58fbd76e"
+  },
+  "changes": "converted to web pages; the examples are not runnable here; each long dash written with a comma or a full stop",
+  "chapters": [
+    {
+      "name": "introduction",
+      "title": "Introduction",
+      "original": "https://eloquentjavascript.net/00_intro.html"
+    },
+    {
+      "name": "values-types-and-operators",
+      "title": "Values, Types, and Operators",
+      "number": "1",
+      "original": "https://eloquentjavascript.net/01_values.html"
+    },
+    {
+      "name": "program-structure",
+      "title": "Program Structure",
+      "number": "2",
+      "original": "https://eloquentjavascript.net/02_program_structure.html"
+    },
+    {
+      "name": "functions",
+      "title": "Functions",
+      "number": "3",
+      "original": "https://eloquentjavascript.net/03_functions.html"
+    },
+    {
+      "name": "data-structures-objects-and-arrays",
+      "title": "Data Structures: Objects and Arrays",
+      "number": "4",
+      "original": "https://eloquentjavascript.net/04_data.html"
+    },
+    {
+      "name": "higher-order-functions",
+      "title": "Higher-Order Functions",
+      "number": "5",
+      "original": "https://eloquentjavascript.net/05_higher_order.html"
+    },
+    {
+      "name": "the-secret-life-of-objects",
+      "title": "The Secret Life of Objects",
+      "number": "6",
+      "original": "https://eloquentjavascript.net/06_object.html"
+    },
+    {
+      "name": "project-a-robot",
+      "title": "Project: A Robot",
+      "number": "7",
+      "original": "https://eloquentjavascript.net/07_robot.html"
+    },
+    {
+      "name": "bugs-and-errors",
+      "title": "Bugs and Errors",
+      "number": "8",
+      "original": "https://eloquentjavascript.net/08_error.html"
+    },
+    {
+      "name": "regular-expressions",
+      "title": "Regular Expressions",
+      "number": "9",
+      "original": "https://eloquentjavascript.net/09_regexp.html"
+    },
+    {
+      "name": "modules",
+      "title": "Modules",
+      "number": "10",
+      "original": "https://eloquentjavascript.net/10_modules.html"
+    },
+    {
+      "name": "asynchronous-programming",
+      "title": "Asynchronous Programming",
+      "number": "11",
+      "original": "https://eloquentjavascript.net/11_async.html"
+    },
+    {
+      "name": "project-a-programming-language",
+      "title": "Project: A Programming Language",
+      "number": "12",
+      "original": "https://eloquentjavascript.net/12_language.html"
+    },
+    {
+      "name": "javascript-and-the-browser",
+      "title": "JavaScript and the Browser",
+      "number": "13",
+      "original": "https://eloquentjavascript.net/13_browser.html"
+    },
+    {
+      "name": "the-document-object-model",
+      "title": "The Document Object Model",
+      "number": "14",
+      "original": "https://eloquentjavascript.net/14_dom.html"
+    },
+    {
+      "name": "handling-events",
+      "title": "Handling Events",
+      "number": "15",
+      "original": "https://eloquentjavascript.net/15_event.html"
+    },
+    {
+      "name": "project-a-platform-game",
+      "title": "Project: A Platform Game",
+      "number": "16",
+      "original": "https://eloquentjavascript.net/16_game.html"
+    },
+    {
+      "name": "drawing-on-canvas",
+      "title": "Drawing on Canvas",
+      "number": "17",
+      "original": "https://eloquentjavascript.net/17_canvas.html"
+    },
+    {
+      "name": "http-and-forms",
+      "title": "HTTP and Forms",
+      "number": "18",
+      "original": "https://eloquentjavascript.net/18_http.html"
+    },
+    {
+      "name": "project-a-pixel-art-editor",
+      "title": "Project: A Pixel Art Editor",
+      "number": "19",
+      "original": "https://eloquentjavascript.net/19_paint.html"
+    },
+    {
+      "name": "nodejs",
+      "title": "Node.js",
+      "number": "20",
+      "original": "https://eloquentjavascript.net/20_node.html"
+    },
+    {
+      "name": "project-skill-sharing-website",
+      "title": "Project: Skill-Sharing Website",
+      "number": "21",
+      "original": "https://eloquentjavascript.net/21_skillsharing.html"
+    }
+  ],
+  "lessons": [
+    {
+      "lesson": "numbers-and-operators",
+      "chapter": "values-types-and-operators",
+      "section": "numbers"
+    },
+    {
+      "lesson": "strings-and-template-literals",
+      "chapter": "values-types-and-operators",
+      "section": "strings"
+    },
+    {
+      "lesson": "template-literals",
+      "chapter": "values-types-and-operators",
+      "section": "strings"
+    },
+    {
+      "lesson": "quotes-inside-quotes",
+      "chapter": "values-types-and-operators",
+      "section": "strings"
+    },
+    {
+      "lesson": "booleans-and-equality",
+      "chapter": "values-types-and-operators",
+      "section": "boolean-values"
+    },
+    {
+      "lesson": "and-or-not",
+      "chapter": "values-types-and-operators",
+      "section": "boolean-values"
+    },
+    {
+      "lesson": "ternary",
+      "chapter": "values-types-and-operators",
+      "section": "boolean-values"
+    },
+    {
+      "lesson": "null-or-undefined",
+      "chapter": "values-types-and-operators",
+      "section": "empty-values"
+    },
+    {
+      "lesson": "triple-equals",
+      "chapter": "values-types-and-operators",
+      "section": "automatic-type-conversion"
+    },
+    {
+      "lesson": "truthy-and-falsy",
+      "chapter": "values-types-and-operators",
+      "section": "automatic-type-conversion"
+    },
+    {
+      "lesson": "or-default",
+      "chapter": "values-types-and-operators",
+      "section": "automatic-type-conversion"
+    },
+    {
+      "lesson": "nullish-default",
+      "chapter": "values-types-and-operators",
+      "section": "automatic-type-conversion"
+    },
+    {
+      "lesson": "let-and-const",
+      "chapter": "program-structure",
+      "section": "bindings"
+    },
+    {
+      "lesson": "let",
+      "chapter": "program-structure",
+      "section": "bindings"
+    },
+    {
+      "lesson": "names",
+      "chapter": "program-structure",
+      "section": "binding-names"
+    },
+    {
+      "lesson": "console-log",
+      "chapter": "program-structure",
+      "section": "the-consolelog-function"
+    },
+    {
+      "lesson": "return-values",
+      "chapter": "program-structure",
+      "section": "return-values"
+    },
+    {
+      "lesson": "numbers-from-the-page",
+      "chapter": "program-structure",
+      "section": "control-flow"
+    },
+    {
+      "lesson": "if-else",
+      "chapter": "program-structure",
+      "section": "conditional-execution"
+    },
+    {
+      "lesson": "else-if-and-the-ternary",
+      "chapter": "program-structure",
+      "section": "conditional-execution"
+    },
+    {
+      "lesson": "while-loops",
+      "chapter": "program-structure",
+      "section": "while-and-do-loops"
+    },
+    {
+      "lesson": "for-loops",
+      "chapter": "program-structure",
+      "section": "for-loops"
+    },
+    {
+      "lesson": "for-or-while",
+      "chapter": "program-structure",
+      "section": "for-loops"
+    },
+    {
+      "lesson": "break-and-continue",
+      "chapter": "program-structure",
+      "section": "breaking-out-of-a-loop"
+    },
+    {
+      "lesson": "continue",
+      "chapter": "program-structure",
+      "section": "breaking-out-of-a-loop"
+    },
+    {
+      "lesson": "endless-loops",
+      "chapter": "program-structure",
+      "section": "breaking-out-of-a-loop"
+    },
+    {
+      "lesson": "switch",
+      "chapter": "program-structure",
+      "section": "dispatching-on-a-value-with-switch"
+    },
+    {
+      "lesson": "js-comments",
+      "chapter": "program-structure",
+      "section": "comments"
+    },
+    {
+      "lesson": "functions",
+      "chapter": "functions",
+      "section": "defining-a-function"
+    },
+    {
+      "lesson": "parameters",
+      "chapter": "functions",
+      "section": "defining-a-function"
+    },
+    {
+      "lesson": "scope",
+      "chapter": "functions",
+      "section": "bindings-and-scopes"
+    },
+    {
+      "lesson": "arrow-functions",
+      "chapter": "functions",
+      "section": "arrow-functions"
+    },
+    {
+      "lesson": "default-parameters",
+      "chapter": "functions",
+      "section": "optional-arguments"
+    },
+    {
+      "lesson": "doing-or-working-out",
+      "chapter": "functions",
+      "section": "functions-and-side-effects"
+    },
+    {
+      "lesson": "arrays",
+      "chapter": "data-structures-objects-and-arrays",
+      "section": "datasets"
+    },
+    {
+      "lesson": "changing-arrays",
+      "chapter": "data-structures-objects-and-arrays",
+      "section": "methods"
+    },
+    {
+      "lesson": "objects",
+      "chapter": "data-structures-objects-and-arrays",
+      "section": "objects"
+    },
+    {
+      "lesson": "changing-objects",
+      "chapter": "data-structures-objects-and-arrays",
+      "section": "objects"
+    },
+    {
+      "lesson": "object-keys-and-values",
+      "chapter": "data-structures-objects-and-arrays",
+      "section": "objects"
+    },
+    {
+      "lesson": "arrays-of-objects",
+      "chapter": "data-structures-objects-and-arrays",
+      "section": "the-lycanthropes-log"
+    },
+    {
+      "lesson": "loop-through-array",
+      "chapter": "data-structures-objects-and-arrays",
+      "section": "array-loops"
+    },
+    {
+      "lesson": "for-of",
+      "chapter": "data-structures-objects-and-arrays",
+      "section": "array-loops"
+    },
+    {
+      "lesson": "array-slice",
+      "chapter": "data-structures-objects-and-arrays",
+      "section": "further-arrayology"
+    },
+    {
+      "lesson": "string-length-and-case",
+      "chapter": "data-structures-objects-and-arrays",
+      "section": "strings-and-their-properties"
+    },
+    {
+      "lesson": "trim",
+      "chapter": "data-structures-objects-and-arrays",
+      "section": "strings-and-their-properties"
+    },
+    {
+      "lesson": "string-includes",
+      "chapter": "data-structures-objects-and-arrays",
+      "section": "strings-and-their-properties"
+    },
+    {
+      "lesson": "string-slice",
+      "chapter": "data-structures-objects-and-arrays",
+      "section": "strings-and-their-properties"
+    },
+    {
+      "lesson": "join",
+      "chapter": "data-structures-objects-and-arrays",
+      "section": "strings-and-their-properties"
+    },
+    {
+      "lesson": "split",
+      "chapter": "data-structures-objects-and-arrays",
+      "section": "strings-and-their-properties"
+    },
+    {
+      "lesson": "spread-arrays",
+      "chapter": "data-structures-objects-and-arrays",
+      "section": "rest-parameters"
+    },
+    {
+      "lesson": "spread-objects",
+      "chapter": "data-structures-objects-and-arrays",
+      "section": "rest-parameters"
+    },
+    {
+      "lesson": "rest-parameters",
+      "chapter": "data-structures-objects-and-arrays",
+      "section": "rest-parameters"
+    },
+    {
+      "lesson": "rounding",
+      "chapter": "data-structures-objects-and-arrays",
+      "section": "the-math-object"
+    },
+    {
+      "lesson": "object-destructuring",
+      "chapter": "data-structures-objects-and-arrays",
+      "section": "destructuring"
+    },
+    {
+      "lesson": "array-destructuring",
+      "chapter": "data-structures-objects-and-arrays",
+      "section": "destructuring"
+    },
+    {
+      "lesson": "destructured-parameters",
+      "chapter": "data-structures-objects-and-arrays",
+      "section": "destructuring"
+    },
+    {
+      "lesson": "optional-chaining",
+      "chapter": "data-structures-objects-and-arrays",
+      "section": "optional-property-access"
+    },
+    {
+      "lesson": "json-stringify",
+      "chapter": "data-structures-objects-and-arrays",
+      "section": "json"
+    },
+    {
+      "lesson": "json-parse",
+      "chapter": "data-structures-objects-and-arrays",
+      "section": "json"
+    },
+    {
+      "lesson": "filter",
+      "chapter": "higher-order-functions",
+      "section": "filtering-arrays"
+    },
+    {
+      "lesson": "map",
+      "chapter": "higher-order-functions",
+      "section": "transforming-with-map"
+    },
+    {
+      "lesson": "reduce",
+      "chapter": "higher-order-functions",
+      "section": "summarizing-with-reduce"
+    },
+    {
+      "lesson": "filter-then-map",
+      "chapter": "higher-order-functions",
+      "section": "composability"
+    },
+    {
+      "lesson": "methods",
+      "chapter": "the-secret-life-of-objects",
+      "section": "methods"
+    },
+    {
+      "lesson": "this-keyword",
+      "chapter": "the-secret-life-of-objects",
+      "section": "methods"
+    },
+    {
+      "lesson": "classes",
+      "chapter": "the-secret-life-of-objects",
+      "section": "classes"
+    },
+    {
+      "lesson": "class-methods",
+      "chapter": "the-secret-life-of-objects",
+      "section": "classes"
+    },
+    {
+      "lesson": "private-fields",
+      "chapter": "the-secret-life-of-objects",
+      "section": "private-properties"
+    },
+    {
+      "lesson": "map-collection",
+      "chapter": "the-secret-life-of-objects",
+      "section": "maps"
+    },
+    {
+      "lesson": "getters",
+      "chapter": "the-secret-life-of-objects",
+      "section": "getters-setters-and-statics"
+    },
+    {
+      "lesson": "setters",
+      "chapter": "the-secret-life-of-objects",
+      "section": "getters-setters-and-statics"
+    },
+    {
+      "lesson": "extends",
+      "chapter": "the-secret-life-of-objects",
+      "section": "inheritance"
+    },
+    {
+      "lesson": "super",
+      "chapter": "the-secret-life-of-objects",
+      "section": "inheritance"
+    },
+    {
+      "lesson": "debugger-breakpoints",
+      "chapter": "bugs-and-errors",
+      "section": "debugging"
+    },
+    {
+      "lesson": "step-through",
+      "chapter": "bugs-and-errors",
+      "section": "debugging"
+    },
+    {
+      "lesson": "debugger-keyword",
+      "chapter": "bugs-and-errors",
+      "section": "debugging"
+    },
+    {
+      "lesson": "try-catch",
+      "chapter": "bugs-and-errors",
+      "section": "exceptions"
+    },
+    {
+      "lesson": "throw-error",
+      "chapter": "bugs-and-errors",
+      "section": "exceptions"
+    },
+    {
+      "lesson": "finally",
+      "chapter": "bugs-and-errors",
+      "section": "cleaning-up-after-exceptions"
+    },
+    {
+      "lesson": "regex-test",
+      "chapter": "regular-expressions",
+      "section": "testing-for-matches"
+    },
+    {
+      "lesson": "regex-patterns",
+      "chapter": "regular-expressions",
+      "section": "sets-of-characters"
+    },
+    {
+      "lesson": "dates",
+      "chapter": "regular-expressions",
+      "section": "the-date-class"
+    },
+    {
+      "lesson": "date-text",
+      "chapter": "regular-expressions",
+      "section": "the-date-class"
+    },
+    {
+      "lesson": "days-between",
+      "chapter": "regular-expressions",
+      "section": "the-date-class"
+    },
+    {
+      "lesson": "module-script",
+      "chapter": "modules",
+      "section": "es-modules"
+    },
+    {
+      "lesson": "export",
+      "chapter": "modules",
+      "section": "es-modules"
+    },
+    {
+      "lesson": "import",
+      "chapter": "modules",
+      "section": "es-modules"
+    },
+    {
+      "lesson": "export-default",
+      "chapter": "modules",
+      "section": "es-modules"
+    },
+    {
+      "lesson": "shared-module",
+      "chapter": "modules",
+      "section": "es-modules"
+    },
+    {
+      "lesson": "why-async",
+      "chapter": "asynchronous-programming",
+      "section": "asynchronicity"
+    },
+    {
+      "lesson": "new-promise",
+      "chapter": "asynchronous-programming",
+      "section": "promises"
+    },
+    {
+      "lesson": "promise-then",
+      "chapter": "asynchronous-programming",
+      "section": "promises"
+    },
+    {
+      "lesson": "promise-catch",
+      "chapter": "asynchronous-programming",
+      "section": "failure"
+    },
+    {
+      "lesson": "async-await",
+      "chapter": "asynchronous-programming",
+      "section": "async-functions"
+    },
+    {
+      "lesson": "async-returns-promise",
+      "chapter": "asynchronous-programming",
+      "section": "async-functions"
+    },
+    {
+      "lesson": "promise-all",
+      "chapter": "asynchronous-programming",
+      "section": "a-corvid-art-project"
+    },
+    {
+      "lesson": "script-and-defer",
+      "chapter": "javascript-and-the-browser",
+      "section": "html-and-javascript"
+    },
+    {
+      "lesson": "selecting-elements",
+      "chapter": "the-document-object-model",
+      "section": "finding-elements"
+    },
+    {
+      "lesson": "removing-elements",
+      "chapter": "the-document-object-model",
+      "section": "changing-the-document"
+    },
+    {
+      "lesson": "creating-and-removing-elements",
+      "chapter": "the-document-object-model",
+      "section": "creating-nodes"
+    },
+    {
+      "lesson": "attributes-and-classlist",
+      "chapter": "the-document-object-model",
+      "section": "attributes"
+    },
+    {
+      "lesson": "style-property",
+      "chapter": "the-document-object-model",
+      "section": "styling"
+    },
+    {
+      "lesson": "query-selector-all",
+      "chapter": "the-document-object-model",
+      "section": "query-selectors"
+    },
+    {
+      "lesson": "first-click",
+      "chapter": "handling-events",
+      "section": "event-handlers"
+    },
+    {
+      "lesson": "event-object",
+      "chapter": "handling-events",
+      "section": "event-objects"
+    },
+    {
+      "lesson": "bubbling",
+      "chapter": "handling-events",
+      "section": "propagation"
+    },
+    {
+      "lesson": "event-delegation",
+      "chapter": "handling-events",
+      "section": "propagation"
+    },
+    {
+      "lesson": "prevent-default",
+      "chapter": "handling-events",
+      "section": "default-actions"
+    },
+    {
+      "lesson": "keyboard-events",
+      "chapter": "handling-events",
+      "section": "key-events"
+    },
+    {
+      "lesson": "set-timeout",
+      "chapter": "handling-events",
+      "section": "timers"
+    },
+    {
+      "lesson": "set-interval",
+      "chapter": "handling-events",
+      "section": "timers"
+    },
+    {
+      "lesson": "clear-interval",
+      "chapter": "handling-events",
+      "section": "timers"
+    },
+    {
+      "lesson": "fetch-response",
+      "chapter": "http-and-forms",
+      "section": "fetch"
+    },
+    {
+      "lesson": "response-json",
+      "chapter": "http-and-forms",
+      "section": "fetch"
+    },
+    {
+      "lesson": "response-ok",
+      "chapter": "http-and-forms",
+      "section": "fetch"
+    },
+    {
+      "lesson": "post-request",
+      "chapter": "http-and-forms",
+      "section": "fetch"
+    },
+    {
+      "lesson": "post-from-form",
+      "chapter": "http-and-forms",
+      "section": "fetch"
+    },
+    {
+      "lesson": "change-event",
+      "chapter": "http-and-forms",
+      "section": "form-fields"
+    },
+    {
+      "lesson": "focus-method",
+      "chapter": "http-and-forms",
+      "section": "focus"
+    },
+    {
+      "lesson": "submit-event",
+      "chapter": "http-and-forms",
+      "section": "the-form-as-a-whole"
+    },
+    {
+      "lesson": "field-value",
+      "chapter": "http-and-forms",
+      "section": "text-fields"
+    },
+    {
+      "lesson": "input-event",
+      "chapter": "http-and-forms",
+      "section": "text-fields"
+    },
+    {
+      "lesson": "local-storage",
+      "chapter": "http-and-forms",
+      "section": "storing-data-client-side"
+    },
+    {
+      "lesson": "saving-objects",
+      "chapter": "http-and-forms",
+      "section": "storing-data-client-side"
+    },
+    {
+      "lesson": "remove-item",
+      "chapter": "http-and-forms",
+      "section": "storing-data-client-side"
+    }
+  ]
+}

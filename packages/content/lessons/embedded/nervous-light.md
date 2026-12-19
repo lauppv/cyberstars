@@ -1,8 +1,8 @@
 ```message
-Ines: I put your two limits in my own program, and it got worse! Before, it blinked when a cloud came. Now it blinks even when nothing happens at all.
+Ines: I put your two limits in my own program, and it got worse! Before, Dusty hopped when a cloud came. Now it shakes on the spot even when nothing happens at all: stop, go, stop, go, and the light blinks with it.
 ```
 
-Interesting. Two limits should make a light calmer. Ines's light is more nervous than
+Interesting. Two limits should make Dusty calmer. Ines's Dusty is more nervous than
 with one. The idea is the same, the numbers are the same, and the result is the opposite.
 
 ### Play the chip
@@ -12,7 +12,7 @@ value, and go through the program line by line, as the chip does. Write down wha
 variable holds. Don't skip a line because you "know" what it does.
 
 Which value should you choose? Not 100 and not 900, everything is clear there. Choose the
-place where the trouble is. The light blinks at dusk, so take something between the two
+place where the trouble is. Dusty shakes at dusk, so take something between the two
 limits, like 350.
 
 Play two rounds of `loop()`. Start with the light off. What does the program do in the
@@ -53,13 +53,14 @@ value 350.
 
 ## Mission: Calm It Down
 
-Here is Ines's program. The LED should come on below 300 and go off above 400. Between
-them nothing should happen. Find what is wrong and fix it.
+Here is Ines's program. Below 300 Dusty should stop and turn its LED on. Above 400 it
+should turn the LED off and drive. Between them nothing should change. Find what is wrong
+and fix it.
 
 **Expected result**
 
-The light comes on once at dusk, and it stays on. When the light doesn't change, nothing
-blinks.
+Dusty drives calmly through the dusk. When it gets dark it stops once, its light comes
+on, and both stay so. When the light doesn't change, nothing blinks and nothing shakes.
 
 ```found-in
 The same trouble shows up wherever two rules fight each other.

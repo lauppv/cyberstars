@@ -2,11 +2,14 @@ import { useTranslation } from 'react-i18next';
 import type { Book, BookChapter } from '@cyberstars/shared/books';
 
 // Where a book comes from and under what licence, at the bottom of every
-// chapter and on the book's page: the title, the authors, the edition, the
-// licence (the text's and the code's, when the code has its own), a link to
-// the original (the same chapter in it, under a chapter) and what we changed
+// chapter and on the book's page: the title, the edition, the authors, the
+// publisher when the book has one, the licence (the text's and the code's,
+// when the code has its own), a link to the original (the same chapter in it,
+// under a chapter of a book with a page per chapter; a book whose chapters all
+// lead to one address is that address, the original book) and what we changed
 export function BookSources({ book, chapter }: { book: Book; chapter?: BookChapter }) {
   const { t } = useTranslation();
+  const onePage = new Set(book.chapters.map((c) => c.original)).size === 1;
   const outside = { target: '_blank', rel: 'noreferrer' };
   return (
     <section className="book-sources" aria-label={t('books.sources')}>
@@ -19,6 +22,12 @@ export function BookSources({ book, chapter }: { book: Book; chapter?: BookChapt
         </dd>
         <dt>{t('books.source.authors', { count: book.authors.length })}</dt>
         <dd>{book.authors.join(', ')}</dd>
+        {book.publisher && (
+          <>
+            <dt>{t('books.source.publisher')}</dt>
+            <dd>{book.publisher}</dd>
+          </>
+        )}
         {book.illustrators && book.illustrators.length > 0 && (
           <>
             <dt>{t('books.source.illustrators', { count: book.illustrators.length })}</dt>
@@ -44,7 +53,9 @@ export function BookSources({ book, chapter }: { book: Book; chapter?: BookChapt
         <dt>{t('books.source.original')}</dt>
         <dd>
           <a href={chapter ? chapter.original : book.source.url} {...outside}>
-            {chapter ? t('books.source.originalChapter') : t('books.source.originalBook')}
+            {chapter && !onePage
+              ? t('books.source.originalChapter')
+              : t('books.source.originalBook')}
           </a>{' '}
           ({book.source.version})
         </dd>

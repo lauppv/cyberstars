@@ -76,26 +76,35 @@ milliseconds in which Dusty was awake.
 So if you want to know how long the night already is, count it yourself. You know how often
 you slept, and how long each time.
 
+### Sleep can't drive
+
+In power-down the part that makes the pulses of `analogWrite` sleeps too, and the wheel pins
+stay as they were. Fall asleep with the wheels on, and they may keep turning, with nobody
+awake to stop them. So Dusty stops before it sleeps, and it drives only while it is awake.
+
 ---
 
 ## Mission: Through the Night
 
-`sleepOneSecond` is in your program already. Once a second, let the lamp on pin 13 flash for
-**20 milliseconds**, and sleep in between. After every **fifth** second of sleep, send how
-many seconds you have slept:
+Your program has the `drive()` function from Part 3 ready, and `sleepOneSecond` too. Dusty
+stands in its shelter.
 
-```text
-5
-10
-15
-```
+- Once a second, let the lamp on pin 13 flash for **20 milliseconds**, and sleep in
+  between.
+- After every **fifth** second of sleep, send how many seconds you have slept, each number
+  on a line of its own: `5`, then `10`, then `15`.
 
-After 20 seconds, more than **half** of the small battery must be left. With naps alone,
-it wouldn't last.
+- For this test the night is over after **15** seconds of sleep, the `NIGHT` at the top of
+  your program. Then Dusty stops sleeping and drives off with `drive(200, 200)`.
+
+Sleeping must cost almost nothing. In the test, Dusty gets a tiny battery for the first ten
+seconds, and more than **half** of it must be left. With naps alone, it wouldn't last.
 
 **Expected result**
 
-A short flash every second, a number every five, and a battery that hardly notices.
+A short flash every second, a number every five, and a battery that hardly notices. Then
+the night is over, and Dusty drives off. A program that asks `millis` sleeps right through
+the morning.
 
 ```found-in
 Wake up, do something small, sleep again: that's the life of most small machines.

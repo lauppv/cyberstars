@@ -1,5 +1,5 @@
 ```message
-Omar: This button is for emergencies. I press it, and Dusty has to answer at once. I pressed it ten times today. It answered four times.
+Omar: This button is for emergencies. I press it, and Dusty has to stop at once and answer. I pressed it ten times today. It answered four times. Once it drove on, right into a rock.
 Ines: And the button is new! I changed it yesterday.
 ```
 
@@ -57,12 +57,14 @@ on. That saves you a variable.
 
 ## Mission: Hear Every Press
 
-Here is the program. The LED should be one second on and one second off. And every press
-of the button, even a very short one, must be answered with `I hear you`. Fix it.
+Here is the program. Dusty drives off with `drive(150, 150)`. The LED should be one second
+on and one second off. And every press of the button, even a very short one, must stop
+the wheels and be answered with `I hear you`. Fix it.
 
 **Expected result**
 
-The light blinks as before, and Dusty answers every time, at once.
+The light blinks as before. At the first press Dusty stops at once, before the rock, and
+it answers every press.
 
 ```found-in
 Some buttons must work at any moment, whatever the machine is doing.

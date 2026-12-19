@@ -1,5 +1,6 @@
 ```message
 Ines: I built in something new, and I'm very proud of it. It feels when Dusty turns, and it feels when it leans. It only has two wires, and it speaks its own language.
+Omar: Before Dusty drives off with it, can it check that the part is really there? Last week a wire came loose, and nobody noticed for a whole day.
 ```
 
 The new part is a **gyroscope**. Your phone has one. That's how a phone knows which way
@@ -76,21 +77,31 @@ name tag. In the papers it is called `WHO_AM_I`. Why would you read something th
 changes? Because you know what must come out. If it's right, then the wires, the address
 and your code are right too. It's the "Hello, base" of every new part.
 
+And if a wire is loose? Then nobody answers, and the byte you read is `FF`, all eight bits
+at 1. That's no name tag. A careful rover checks before it moves.
+
 ---
 
 ## Mission: Who Are You?
 
+Your program has the `drive()` function from Part 3 ready.
+
 Read register **0** of the gyroscope and send what is in it, once, in hexadecimal:
 
 ```text
-Gyro: 2A
+Gyro: 52
 ```
 
-This number is only an example. `Serial.println(x, HEX)` writes a number in hexadecimal.
+`Serial.println(x, HEX)` writes a number in hexadecimal. Ines's papers say that the name
+tag of her gyroscope is `0x52`, the `NAME_TAG` at the top of your program.
+
+- If you read the name tag, Dusty drives off with `drive(200, 200)`.
+- If you read anything else, a wire is loose, and Dusty stays where it is.
 
 **Expected result**
 
-The name tag of Ines's gyroscope.
+The name tag of Ines's gyroscope, and Dusty drives off. With a loose wire it says `FF` and
+doesn't move.
 
 ```found-in
 I2C connects the small parts inside almost everything with a screen.

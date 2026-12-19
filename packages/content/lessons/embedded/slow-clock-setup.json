@@ -1,4 +1,5 @@
 {
-  "seconds": 20,
-  "devices": ["lightSensor"]
+  "seconds": 16,
+  "devices": ["lightSensor", "motors"],
+  "rocks": [{ "x": 0, "z": 4.7, "r": 0.4 }]
 }

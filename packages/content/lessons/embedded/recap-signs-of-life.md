@@ -1,6 +1,6 @@
 ```message
-Omar: The big day! In one hour the whole world looks at Dusty. They want to see its light and read its words. No pressure.
-Ines: A little pressure.
+Omar: The big day! In one hour the whole world looks at Dusty. They want to see its light, read its words and watch it drive. No pressure.
+Ines: A little pressure. And there are rocks in front of Dusty and right behind it.
 ```
 
 You have everything you need for this. Let's look back at what Dusty can do now:
@@ -12,6 +12,8 @@ You have everything you need for this. Let's look back at what Dusty can do now:
 - `Serial.begin(9600)` turns the radio on. `print` stays on the line, `println` ends it.
 - A variable outside the functions keeps its value from one round to the next.
 - A function of your own hides the work with the pin and makes the program easy to read.
+- `forward()`, `backward()` and `stop()` start and stop the wheels, and the wheels keep
+  doing what the last one said, through every `delay()`.
 
 ### Before you write
 
@@ -49,9 +51,14 @@ Signal 2
 
 Use 9600 baud.
 
+And the drive, for the cameras: when signal 1 starts, Dusty drives forward. When signal 3
+starts, it drives backward. When signal 5 starts, it stops, back where it landed, and stays
+there. The wheel functions from the first lessons are at the bottom of your program.
+
 **Expected result**
 
-Two lines once, then three quick flashes and a new numbered line every two seconds.
+Two lines once, then three quick flashes and a new numbered line every two seconds. Dusty
+drives out for two signals, comes back for two, and stops between the two rocks.
 
 ```found-in
 A machine that says hello when it starts is easier to trust, and easier to fix.

@@ -1,37 +1,67 @@
 {
   "cases": [
     {
-      "name": "The trip in seconds",
+      "name": "The time in milliseconds",
       "visible": true,
       "scenario": {
         "seconds": 1,
-        "devices": []
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 8.5,
+            "r": 0.5
+          }
+        ]
       },
       "checks": [
         {
           "kind": "number",
-          "value": 17539200,
+          "value": 8000,
           "within": 0.5,
-          "label": "The number of seconds in 203 days is right"
+          "label": "The time for 7200 millimetres is right"
         },
         {
           "kind": "serial",
-          "output": "Trip: 17539200 seconds",
+          "output": "Driving for 8000 ms",
           "label": "Base reads it in the form Omar asked for"
         }
       ]
     },
     {
-      "name": "Sent only once",
+      "name": "The drive",
       "visible": true,
       "scenario": {
-        "seconds": 3,
-        "devices": []
+        "seconds": 12,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 8.5,
+            "r": 0.5
+          }
+        ]
       },
       "checks": [
         {
+          "kind": "distance",
+          "min": 6.9,
+          "max": 7.5,
+          "label": "Dusty drives 7200 millimetres"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 8.2,
+          "label": "Dusty stops after the time it worked out"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty stops in front of the rock"
+        },
+        {
           "kind": "serial",
-          "output": "Trip: 17539200 seconds",
+          "output": "Driving for 8000 ms",
           "label": "The line comes only once"
         }
       ]

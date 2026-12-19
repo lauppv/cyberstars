@@ -1,27 +1,46 @@
 {
   "cases": [
     {
-      "name": "Flash and sleep",
+      "name": "Park, flash and sleep",
       "visible": true,
       "scenario": {
         "seconds": 20,
-        "devices": ["led"],
+        "devices": ["led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2,
+            "r": 0.5
+          }
+        ],
         "power": {
-          "capacity": 0.1
+          "capacity": 0.2389
         }
       },
       "checks": [
+        {
+          "kind": "distance",
+          "min": 0.5,
+          "label": "Dusty drives to its shelter"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 1.2,
+          "label": "Dusty stays parked all night"
+        },
         {
           "kind": "blink",
           "pin": 13,
           "period": 1,
           "high": 0.1,
+          "from": 1.5,
           "label": "The lamp flashes once a second, for 100 ms"
         },
         {
           "kind": "battery",
-          "min": 0.6,
-          "label": "At least 60 percent of the battery is left"
+          "min": 0.1,
+          "label": "The battery lasts the night, with 10 percent left"
         }
       ]
     }

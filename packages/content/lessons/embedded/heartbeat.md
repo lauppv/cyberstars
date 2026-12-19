@@ -1,9 +1,14 @@
 ```message
-Ines: The blinking is great. One small problem: the parachute's light is down there too, and it also blinks. From far away I can't tell which one is Dusty.
+Ines: Dusty got away from the rock, well done. But the parachute landed next to it, and the parachute has a blinking light too. From far away I can't tell which one is Dusty.
+Omar: And I still want a photo of that rock. Can Dusty creep back up to it? Very slowly this time, so it doesn't bump into it again.
 ```
 
 Two lights that blink the same way look the same. Dusty needs a light that nobody can
 mix up with another one. Something like a heartbeat: two quick beats, then a rest.
+
+And creeping? Dusty's wheels know only on and off, full speed or nothing. But a short push,
+a rest, another short push... and the rover moves only a little each time. So the wheels
+get a heartbeat too, and a light that beats and moves can't be the parachute's.
 
 ### A pattern is a list of waits
 
@@ -52,11 +57,28 @@ do thousands of small steps in it. For your eye it is almost nothing. A flash of
 milliseconds is short, but everybody sees it. Go much below 30 and people start to miss
 it. Try it in the example above: change the 200 of the short flash to 20, then to 5.
 
+### The wheels keep going while the chip waits
+
+In the last lesson the light stayed as it was while the chip waited in `delay()`. The
+wheels do the same. `forward()` starts them, and they keep turning, through every `delay()`,
+until the program calls `stop()`. So a push of 100 milliseconds is three lines:
+
+```cpp
+forward();
+delay(100);
+stop();
+```
+
+A push that short doesn't even get Dusty to full speed. It rolls a few centimetres and
+stands. In Part 3 you'll learn a much faster way to switch the motors on and off, and get
+every speed between nothing and full.
+
 ---
 
 ## Mission: Two Beats and a Rest
 
-Give Dusty a heartbeat that takes exactly **one second**:
+The rock is a little more than two metres ahead. Give Dusty a heartbeat that takes exactly
+**one second**:
 
 1. a flash of 100 milliseconds
 2. 100 milliseconds of dark
@@ -65,9 +87,15 @@ Give Dusty a heartbeat that takes exactly **one second**:
 
 Then the next heartbeat starts, and so on, without end. How long is the last wait?
 
+The wheels beat with the light: they push forward while the light is on, and they stand
+while it is dark. The wheel functions from the first lessons are at the bottom of your
+program.
+
 **Expected result**
 
-Two quick flashes at the start of every second, then a rest.
+Two quick flashes at the start of every second, each with a small push. In ten seconds
+Dusty creeps up close to the rock, and doesn't touch it. A Dusty that drives all the time
+is at the rock in two seconds.
 
 ```found-in
 Machines use patterns of light when one light has to say many things.

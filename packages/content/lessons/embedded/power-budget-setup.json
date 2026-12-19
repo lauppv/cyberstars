@@ -1,7 +1,14 @@
 {
   "seconds": 20,
-  "devices": ["led"],
+  "devices": ["led", "motors"],
+  "rocks": [
+    {
+      "x": 0,
+      "z": 2,
+      "r": 0.5
+    }
+  ],
   "power": {
-    "capacity": 0.2015
+    "capacity": 0.672
   }
 }

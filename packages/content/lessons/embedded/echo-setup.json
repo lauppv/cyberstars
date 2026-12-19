@@ -1,6 +1,6 @@
 {
-  "seconds": 20,
-  "devices": ["distanceSensor"],
+  "seconds": 8,
+  "devices": ["distanceSensor", "motors"],
   "rocks": [
     {
       "x": 0,

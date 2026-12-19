@@ -1,5 +1,5 @@
 ```message
-Ines: Dusty has to spend one more night outside. The station opens in the morning. I'll come by from time to time and ask how it is.
+Ines: Dusty has to spend one more night outside. The station opens in the morning. Park it at the big rock, out of the wind. I'll come by from time to time and ask how it is.
 Omar: And if it gets too cold?
 Ines: Then it turns on its lamp, and I run.
 ```
@@ -7,13 +7,14 @@ Ines: Then it turns on its lamp, and I run.
 In this night Dusty has two reasons to wake up. One comes every second, the other one comes when
 it wants. Dusty has to know which one it was, and do the right thing.
 
-The battery is small, and nobody charges it.
+The battery is small, and nobody charges it. The drive to the rock takes most of it.
 
 ---
 
 ## Mission: Two Bells
 
-Dusty sleeps in deep sleep the whole night.
+First Dusty parks: with `drive(70, 70)` up to the big rock, until the bumper touches. Then
+it sleeps in deep sleep the whole night.
 
 **Every second** it looks at the temperature:
 
@@ -27,13 +28,15 @@ temperature in whole degrees. One press, one answer:
 Visit 1: -20
 ```
 
-After **20 seconds**, at least **50 percent** of the battery must be left.
+After **20 seconds**, at least **10 percent** of the battery must be left.
 
-`sleepOneSecond` is in your program. It also comes back earlier if another interrupt wakes it.
+`drive()` and `sleepOneSecond` are in your program. `sleepOneSecond` also comes back
+earlier if another interrupt wakes it.
 
 **Expected result**
 
-A quiet night. Each visit gets its answer, and the lamp shines when it gets dangerous.
+Dusty parks at the rock, and the night is quiet. Each visit gets its answer, and the lamp
+shines when it gets dangerous.
 
 ```found-in
 Sleep, but with open ears: many machines watch over something this way.

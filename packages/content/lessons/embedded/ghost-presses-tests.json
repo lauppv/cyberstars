@@ -6,14 +6,21 @@
       "visible": true,
       "scenario": {
         "seconds": 5,
-        "devices": ["button", "led"]
+        "devices": ["button", "led", "motors"],
+        "rocks": [{ "x": 0, "z": 1.4, "r": 0.4 }]
       },
       "checks": [
         {
           "kind": "neverHigh",
+          "pin": 5,
+          "label": "Dusty doesn't move when nobody presses the button"
+        },
+        {
+          "kind": "neverHigh",
           "pin": 13,
           "label": "The LED stays off when nobody presses the button"
-        }
+        },
+        { "kind": "noCrash", "label": "Dusty doesn't run into the rock" }
       ]
     },
     {
@@ -22,14 +29,10 @@
       "scenario": {
         "seconds": 4,
         "seed": 7,
-        "devices": ["button", "led"],
+        "devices": ["button", "led", "motors"],
         "bounce": false,
-        "presses": [
-          {
-            "at": 1,
-            "for": 1.5
-          }
-        ]
+        "rocks": [{ "x": 0, "z": 2.45, "r": 0.4 }],
+        "presses": [{ "at": 1, "for": 1.2 }]
       },
       "checks": [
         {
@@ -45,18 +48,25 @@
           "pin": 13,
           "duty": 1,
           "from": 1.1,
-          "to": 2.49,
+          "to": 2.19,
           "within": 0.001,
           "label": "The LED is on while the button is held"
         },
         {
-          "kind": "duty",
-          "pin": 13,
-          "duty": 0,
-          "from": 2.6,
-          "within": 0.001,
-          "label": "The LED is off after the button is let go"
-        }
+          "kind": "level",
+          "pin": 5,
+          "at": 1.5,
+          "level": 1,
+          "label": "Dusty drives while the button is held"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "while": { "pin": 12, "level": 1 },
+          "reaction": 0.05,
+          "label": "Dusty drives only while the button is held"
+        },
+        { "kind": "noCrash", "label": "Dusty stops in front of the rock" }
       ]
     }
   ]

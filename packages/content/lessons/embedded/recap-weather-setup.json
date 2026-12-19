@@ -1,17 +1,17 @@
 {
   "seconds": 24,
-  "devices": ["lightSensor", "temperatureSensor", "battery", "led"],
+  "devices": ["lightSensor", "temperatureSensor", "battery", "led", "motors"],
   "light": [
     {
       "at": 0,
       "value": 62
     },
     {
-      "at": 4,
+      "at": 8,
       "value": 62
     },
     {
-      "at": 10,
+      "at": 14,
       "value": 10
     }
   ],
@@ -31,7 +31,7 @@
       "value": 7.9
     },
     {
-      "at": 20,
+      "at": 22,
       "value": 6.7
     }
   ]

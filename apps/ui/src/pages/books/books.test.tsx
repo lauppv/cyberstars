@@ -88,7 +88,7 @@ const SHELF: BookIndex = [
     edition: undefined,
     codeLicence: { name: 'MIT License', url: 'https://mit.example' },
   }),
-  book('py-book', 'python', { illustrators: ['Ida'] }),
+  book('py-book', 'python', { illustrators: ['Ida'], publisher: 'Pub House' }),
   book('rover-book', 'embedded'),
   book('odd-book', 'unknown-course'),
 ];
@@ -222,6 +222,8 @@ describe("a book's page", () => {
     const sources = screen.getByRole('region', { name: 'Sources' });
     expect(within(sources).getByText('edition 2', { exact: false })).toBeInTheDocument();
     expect(within(sources).getByText('Ida')).toBeInTheDocument();
+    expect(within(sources).getByText('Publisher')).toBeInTheDocument();
+    expect(within(sources).getByText('Pub House')).toBeInTheDocument();
     expect(within(sources).getByRole('link', { name: 'The original book' })).toHaveAttribute(
       'href',
       'https://source.example',
@@ -246,6 +248,7 @@ describe("a book's page", () => {
       'https://mit.example',
     );
     expect(within(sources).queryByText('Licence')).not.toBeInTheDocument();
+    expect(within(sources).queryByText('Publisher')).not.toBeInTheDocument();
   });
 
   it('names no edition for a book that has none', async () => {
@@ -314,6 +317,24 @@ describe('a chapter', () => {
     ).toHaveAttribute('href', 'https://source.example/two');
     // Each chapter one page here (jsdom lays nothing out), counted through
     expect(await screen.findByText('2/3')).toBeInTheDocument();
+  });
+
+  it('names the original book under a chapter when every chapter leads to the same page', async () => {
+    const chapters = book('py-book', 'python').chapters.map((c) => ({
+      ...c,
+      original: 'https://source.example/book.php',
+    }));
+    h.books.mockResolvedValue([book('py-book', 'python', { chapters })]);
+    open('/books/py-book/two');
+    await screen.findByRole('heading', { name: 'Chapter two' });
+    const sources = screen.getByRole('region', { name: 'Sources' });
+    expect(within(sources).getByRole('link', { name: 'The original book' })).toHaveAttribute(
+      'href',
+      'https://source.example/book.php',
+    );
+    expect(
+      within(sources).queryByRole('link', { name: 'This chapter in the original' }),
+    ).toBeNull();
   });
 
   it("lists the book's chapters beside the page, the one being read marked", async () => {

@@ -1,10 +1,25 @@
 {
-  "seconds": 30,
-  "devices": [],
+  "seconds": 12,
+  "devices": ["motors"],
+  "rocks": [
+    {
+      "x": 0,
+      "z": 4.1,
+      "r": 0.35
+    }
+  ],
   "messages": [
     {
       "at": 1,
-      "text": "HELLO DUSTY"
+      "text": "FFFF"
+    },
+    {
+      "at": 3,
+      "text": "BBBB"
+    },
+    {
+      "at": 5,
+      "text": "FFFFFFFFFFFFFFFFFFFFFFFFF"
     }
   ]
 }

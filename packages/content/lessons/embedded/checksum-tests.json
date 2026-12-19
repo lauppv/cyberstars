@@ -5,37 +5,36 @@
       "visible": true,
       "scenario": {
         "seconds": 4,
-        "devices": ["led"],
+        "devices": ["motors", "wheelCounters"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.5,
+            "r": 0.3
+          }
+        ],
         "messages": [
           {
             "at": 0.5,
-            "text": "LED ON*146"
+            "text": "DRIVE 20*252"
           },
           {
             "at": 2,
-            "text": "LED OFF*208"
+            "text": "DRIVE 30*253"
           }
         ]
       },
       "checks": [
         {
-          "kind": "level",
-          "pin": 13,
-          "at": 1.5,
-          "level": 1,
-          "label": "A whole LED ON turns on the light"
-        },
-        {
-          "kind": "level",
-          "pin": 13,
-          "at": 3,
-          "level": 0,
-          "label": "A whole LED OFF turns it off"
-        },
-        {
           "kind": "serial",
           "output": "OK\nOK",
           "label": "Whole messages get an OK"
+        },
+        {
+          "kind": "distance",
+          "min": 0.4,
+          "max": 0.7,
+          "label": "Dusty drives 20 and then 30 centimetres"
         }
       ]
     },
@@ -43,53 +42,56 @@
       "name": "Damaged messages",
       "visible": true,
       "scenario": {
-        "seconds": 5,
-        "devices": ["led"],
+        "seconds": 9,
+        "devices": ["motors", "wheelCounters"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.5,
+            "r": 0.3
+          }
+        ],
         "messages": [
           {
             "at": 0.5,
-            "text": "LED ON*147"
-          },
-          {
-            "at": 1,
-            "text": "LED OFF*146"
-          },
-          {
-            "at": 1.5,
-            "text": "LED ON"
+            "text": "DRIVE 20*252"
           },
           {
             "at": 2,
-            "text": "LEE ON*146"
-          },
-          {
-            "at": 2.5,
-            "text": "LED ON*146"
+            "text": "DRIVE 60*252"
           },
           {
             "at": 3,
-            "text": "LED OFF*20"
+            "text": "DRIVE 20"
+          },
+          {
+            "at": 4,
+            "text": "DRIVF 20*252"
+          },
+          {
+            "at": 5,
+            "text": "DRIVE 40*254"
+          },
+          {
+            "at": 7,
+            "text": "DRIVE 50*20"
           }
         ]
       },
       "checks": [
         {
-          "kind": "neverHigh",
-          "pin": 13,
-          "to": 2.4,
-          "label": "Damaged messages don't change the light"
-        },
-        {
-          "kind": "level",
-          "pin": 13,
-          "at": 4,
-          "level": 1,
-          "label": "A damaged LED OFF doesn't turn it off"
-        },
-        {
           "kind": "serial",
-          "output": "DAMAGED\nDAMAGED\nDAMAGED\nDAMAGED\nOK\nDAMAGED",
+          "output": "OK\nDAMAGED\nDAMAGED\nDAMAGED\nOK\nDAMAGED",
           "label": "Dusty notices every damaged message"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Damaged orders don't drive Dusty into the rock"
+        },
+        {
+          "kind": "distance",
+          "min": 0.5,
+          "label": "Whole orders are driven"
         }
       ]
     }

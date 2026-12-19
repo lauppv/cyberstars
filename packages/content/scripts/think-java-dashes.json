@@ -1,0 +1,69 @@
+{
+  "index": [
+    ["Each chapter is 12--14 pages", "Each chapter is 12 to 14 pages"],
+    ["Chapters 1--4:", "Chapters 1 to 4:"],
+    ["Chapters 2--3 are", "Chapters 2 and 3 are"],
+    ["Chapters 5--8:", "Chapters 5 to 8:"],
+    ["Chapters 9--12:", "Chapters 9 to 12:"],
+    ["Chapters 9--10 focus", "Chapters 9 and 10 focus"],
+    ["Chapters 13--17:", "Chapters 13 to 17:"],
+    ["Chapters 13--14 by", "Chapters 13 and 14 by"],
+    ["Chapters 15--17 are", "Chapters 15 to 17 are"],
+    ["introduction to DrJava---an integrated", "introduction to DrJava (an integrated"],
+    ["for students---and other", "for students) and other"]
+  ],
+  "ch01": [["denote ideas---specifically,", "denote ideas, specifically,"]],
+  "ch03": [["is an error---you get something", "is an error. You get something"]],
+  "ch04": [
+    ["trigonometric functions---`sin`{.java}", "trigonometric functions (`sin`{.java}"],
+    ["`tan`{.java}---must be", "`tan`{.java}) must be"]
+  ],
+  "ch05": [
+    [
+      "use braces---even when they are optional---to",
+      "use braces, even when they are optional, to"
+    ],
+    ["semicolon or brace---but", "semicolon or brace, but"]
+  ],
+  "ch07": [
+    ["not executed---which is", "not executed, which is"],
+    ["exam scores---and they", "exam scores (and they"],
+    ["in that case---the teacher", "in that case), the teacher"],
+    ["Wait a minute---that's exactly", "Wait a minute. That's exactly"],
+    ["it falls in---the score", "it falls in, the score"]
+  ],
+  "ch08": [
+    ["grow forever---at least", "grow forever, at least"],
+    ["on your computer---you", "on your computer. You"],
+    ["is correct---by examining", "is correct, by examining"],
+    ["testing the code---you can", "testing the code, you can"]
+  ],
+  "ch10": [
+    ["This syntax---using dot", "This syntax, using dot"],
+    ["a parameter---is more", "a parameter, is more"]
+  ],
+  "ch11": [
+    ["if we had---but we could", "if we had, but we could"],
+    ["remainder operator---it works", "remainder operator. It works"]
+  ],
+  "ch12": [
+    ["are 1--13. We set", "are 1 to 13. We set"],
+    ["`high`{.java}---call it", "`high`{.java} (call it"],
+    ["`mid`{.java}---and compare", "`mid`{.java}) and compare"],
+    ["in the array---like", "in the array (like"],
+    ["Diamonds---we get", "Diamonds), we get"]
+  ],
+  "ch16": [["`mainloop`{.java}---one in", "`mainloop`{.java}, one in"]],
+  "appa": [
+    ["DrJava---an **integrated", "DrJava (an **integrated"],
+    ["for beginners---and other", "for beginners) and other"]
+  ],
+  "appd": [
+    [
+      "method---with or without `this`{.java}---you get",
+      "method, with or without `this`{.java}, you get"
+    ],
+    ["measures---**debugging", "measures, **debugging"],
+    ["common errors---providing", "common errors, providing"]
+  ]
+}

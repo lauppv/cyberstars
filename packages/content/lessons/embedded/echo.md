@@ -1,5 +1,6 @@
 ```message
 Ines: You asked the question a thousand times already. Aren't you curious about the answer?
+Omar: I am. Let Dusty back away from a rock, slowly, and tell us the answer as it goes. If the answer is the distance, we'll see it grow.
 ```
 
 On the scope you saw it: after each question, `ECHO` goes HIGH for a while. How long it
@@ -57,16 +58,18 @@ again.
 
 ## Mission: Measure the Echo
 
-Twice a second, ask the sensor and send the length of the echo in microseconds, only the
-number, on a line of its own. Use 9600 baud.
+Your program has the `drive()` function from Part 3 ready. Start Dusty backing away from
+the rock in front of it, slowly, with `drive(-80, -80)`. Then, twice a second, ask the
+sensor and send the length of the echo in microseconds, only the number, on a line of its
+own. Use 9600 baud.
 
-Try the program on the page: the rock in front of Dusty is about 60 centimetres away. Which
-number do you get?
+At the start the rock is about 60 centimetres in front of Dusty. Which number do you get
+first? How does it change while Dusty backs away?
 
 **Expected result**
 
-A new line every half a second. The numbers are almost the same, but not exactly. No
-sensor is perfect.
+A new line every half a second, and the numbers grow as the rock gets further away. They
+don't grow by exactly the same amount each time. No sensor is perfect.
 
 ```found-in
 Many sensors answer with a time, because time is easy for a chip to measure.
