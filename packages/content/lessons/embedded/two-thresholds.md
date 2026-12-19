@@ -1,5 +1,5 @@
 ```message
-Omar: The light works! But in the evening there were small clouds of dust, and Dusty blinked at me the whole time. On, off, on, off. Is that a secret message?
+Omar: Dusty got through the storm! But in the evening there were small clouds of dust, and Dusty blinked at me the whole time. On, off, on, off. Is that a secret message?
 ```
 
 No message. It's the line you drew. At dusk the light is **near** 300 for a long time.

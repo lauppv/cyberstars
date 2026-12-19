@@ -1149,7 +1149,7 @@ export const lessonTitlesRo: Record<string, Record<string, string>> = {
     temperature: 'Cât de frig e',
     'always-zero': 'Mereu zero',
     average: 'Întreabă de zece ori',
-    headlight: 'Faruri la apus',
+    headlight: 'Așteaptă să treacă furtuna',
     'two-thresholds': 'Două praguri, mai multă liniște',
     'nervous-light': 'Lumina nervoasă',
     'battery-level': 'Cât a mai rămas',

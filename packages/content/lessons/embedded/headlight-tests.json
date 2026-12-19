@@ -1,11 +1,11 @@
 {
   "cases": [
     {
-      "name": "One day and one night",
+      "name": "A storm comes and goes",
       "visible": true,
       "scenario": {
         "seconds": 14,
-        "devices": ["lightSensor", "led"],
+        "devices": ["lightSensor", "led", "motors"],
         "light": [
           {
             "at": 0,
@@ -35,14 +35,14 @@
           "pin": 13,
           "from": 0.2,
           "to": 3.8,
-          "label": "The light is off during the day"
+          "label": "The light is off before the storm"
         },
         {
           "kind": "level",
           "pin": 13,
           "at": 4.4,
           "level": 1,
-          "label": "The light comes on when it gets dark"
+          "label": "The light comes on when the storm comes"
         },
         {
           "kind": "duty",
@@ -51,13 +51,25 @@
           "from": 4.5,
           "to": 9.6,
           "within": 0.02,
-          "label": "The light stays on all night"
+          "label": "The light stays on through the storm"
         },
         {
           "kind": "neverHigh",
           "pin": 13,
           "from": 10.4,
-          "label": "The light goes off in the morning"
+          "label": "The light goes off when the storm is over"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 4.5,
+          "to": 9.6,
+          "label": "Dusty stands still in the storm"
+        },
+        {
+          "kind": "distance",
+          "min": 4,
+          "label": "Dusty drives before the storm and after it"
         }
       ]
     },
@@ -65,7 +77,7 @@
       "name": "Just on this side of the line",
       "scenario": {
         "seconds": 2,
-        "devices": ["lightSensor", "led"],
+        "devices": ["lightSensor", "led", "motors"],
         "light": 30.5
       },
       "checks": [
@@ -81,7 +93,7 @@
       "name": "Just on the other side",
       "scenario": {
         "seconds": 2,
-        "devices": ["lightSensor", "led"],
+        "devices": ["lightSensor", "led", "motors"],
         "light": 28
       },
       "checks": [

@@ -5536,7 +5536,7 @@ export const lessons = [
   {
     courseKey: 'embedded',
     slug: 'headlight',
-    title: 'Lights On at Dusk',
+    title: 'Wait Out the Storm',
     sortOrder: 48,
     hasCodeFile: true,
   },
