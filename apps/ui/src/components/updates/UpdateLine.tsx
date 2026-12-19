@@ -28,7 +28,7 @@ export function UpdateLine({ className }: { className: string }) {
   return (
     <>
       <button onClick={() => setOpen(true)} className={className}>
-        <span className="font-mono text-[13px] text-[var(--accent)]">{t('home.term.new')}</span>
+        <span className="font-mono text-[13px] text-[var(--accent)]">{t('home.updates.new')}</span>
         <span className="text-[16px] font-medium truncate group-hover:text-[var(--accent-light)] transition-colors">
           {update.title[lang]}
         </span>
