@@ -18,6 +18,9 @@ const PITCH = WIDTH / LEGS;
 // With the notch on the left, legs 1-14 run left to right along the bottom
 // and 15-28 right to left along the top, so leg 19 is the top row's tenth
 const LAMP_LEG = 28 - 19;
+// A black body, its edge lighter so it stands out from the dark page
+const BODY = '#15171b';
+const EDGE = '#4b5563';
 
 export function ChipPicture() {
   const { t } = useTranslation();
@@ -51,10 +54,19 @@ export function ChipPicture() {
             fill={i === LAMP_LEG ? PART_COLOR.led : BOARD.pin}
           />
         ))}
-        <rect x={LEFT} y={TOP} width={WIDTH} height={HEIGHT} rx={4} fill="#1c1f24" />
+        <rect
+          x={LEFT}
+          y={TOP}
+          width={WIDTH}
+          height={HEIGHT}
+          rx={4}
+          fill={BODY}
+          stroke={EDGE}
+          strokeWidth={1.5}
+        />
         {/* The notch at pin 1's end, and the dot by pin 1 */}
-        <path d={`M${LEFT} ${TOP + HEIGHT / 2 - 9} a9 9 0 0 1 0 18`} fill="#0e1013" />
-        <circle cx={LEFT + 12} cy={TOP + HEIGHT - 11} r={4} fill="#0e1013" />
+        <path d={`M${LEFT} ${TOP + HEIGHT / 2 - 9} a9 9 0 0 1 0 18`} fill={EDGE} />
+        <circle cx={LEFT + 12} cy={TOP + HEIGHT - 11} r={4} fill={EDGE} />
         <text
           x={LEFT + WIDTH / 2}
           y={TOP + HEIGHT / 2 + 5}
