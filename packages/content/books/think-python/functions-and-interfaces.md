@@ -13,7 +13,7 @@ And you might like this new book-in-progress by Allen Downey, [*You Would Choose
 [Run this notebook on Colab](https://colab.research.google.com/github/AllenDowney/ThinkPython/blob/v3/chapters/chap04.ipynb)
 
 This chapter introduces a module called `jupyturtle`, which allows you to create simple drawings by giving instructions to an imaginary turtle.
-We will use this module to write functions that draw squares, polygons, and circles -- and to demonstrate **interface design**, which is a way of designing functions that work together.
+We will use this module to write functions that draw squares, polygons, and circles, and to demonstrate **interface design**, which is a way of designing functions that work together.
 
 ## The jupyturtle module
 
@@ -36,7 +36,7 @@ jupyturtle.forward(100)
 The circle shows the location of the turtle and the triangle indicates the direction it is facing.
 
 `forward` moves the turtle a given distance in the direction it's facing, drawing a line segment along the way.
-The distance is in arbitrary units -- the actual size depends on your computer's screen.
+The distance is in arbitrary units. The actual size depends on your computer's screen.
 
 We will use functions defined in the `jupyturtle` module many times, so it would be nice if we did not have to write the name of the module every time.
 That's possible if we import the module like this.
@@ -187,7 +187,7 @@ polygon(n=7, length=30)
 These are sometimes called "named arguments" because they include the parameter names.
 But in Python they are more often called **keyword arguments** (not to be confused with Python keywords like `for` and `def`).
 
-This use of the assignment operator, `=`, is a reminder about how arguments and parameters work -- when you call a function, the arguments are assigned to the parameters.
+This use of the assignment operator, `=`, is a reminder about how arguments and parameters work. When you call a function, the arguments are assigned to the parameters.
 
 ## Approximating a circle
 
@@ -211,7 +211,7 @@ It computes `circumference`, which is the circumference of a circle with the giv
 
 This function might take a long time to run.
 We can speed it up by calling `make_turtle` with a keyword argument called `delay` that sets the time, in seconds, the turtle waits after each step.
-The default value is `0.2` seconds -- if we set it to `0.02` it runs about 10 times faster.
+The default value is `0.2` seconds. If we set it to `0.02` it runs about 10 times faster.
 
 ```python
 make_turtle(delay=0.02)
@@ -321,7 +321,7 @@ The steps of this process are:
     example, if you have similar code in several places, consider
     factoring it into an appropriately general function.
 
-This process has some drawbacks -- we will see alternatives later -- but it can be useful if you don't know ahead of time how to divide the program into functions.
+This process has some drawbacks, we will see alternatives later, but it can be useful if you don't know ahead of time how to divide the program into functions.
 This approach lets you design as you go along.
 
 The design of a function has two parts:
@@ -347,7 +347,7 @@ def circle(radius):
     arc(radius,  360)
 ```
 
-These two functions have the same interface -- they take the same parameters and do the same thing -- but they have different implementations.
+These two functions have the same interface, they take the same parameters and do the same thing, but they have different implementations.
 
 ## Docstrings
 

@@ -10,7 +10,9 @@
 // `remove-input` keeps only the output and `remove-output` only the code.
 // The text is not edited. Only the notebook markup becomes the book format
 // (CLAUDE.md, Books): MyST labels go and the links to them lead to their
-// section, tracebacks lose their colour codes, pictures become files.
+// section, tracebacks lose their colour codes, pictures become files. The
+// one change to the text: each double dash is written with a comma or a
+// full stop, rarely brackets, as think-python-dashes.json says.
 // Running it again at the same commit changes no file.
 import fs from 'fs';
 import path from 'path';
@@ -33,7 +35,13 @@ const ONLINE = 'https://allendowney.github.io/ThinkPython';
 const CHAPTERS = 20; // chap00 (the Preface) to chap19
 const PICTURES = 'pictures';
 
-const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'books', 'think-python');
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const OUT = path.join(HERE, '..', 'books', 'think-python');
+// Each chapter's double dashes, rewritten by meaning: the text holding one
+// (once in the chapter) and the same text with a comma or a full stop
+const DASHES = JSON.parse(
+  fs.readFileSync(path.join(HERE, 'think-python-dashes.json'), 'utf8'),
+) as Record<string, [from: string, to: string][]>;
 
 // Each lesson that shows "Read more in the book": the lesson, the chapter's
 // number and the heading of the section that explains the same idea, as its
@@ -303,6 +311,26 @@ function resolveLabels(draft: Draft, labels: Map<string, Target>): string {
     });
 }
 
+// The text, code left out: fenced blocks and inline code
+const prose = (text: string) => text.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '');
+
+// A chapter with its double dashes rewritten; refuses an edit that doesn't
+// find its text exactly once, and a dash left in the prose (a table's
+// `| --- |` row is no dash)
+function withoutDashes(chapter: string, text: string): string {
+  let out = text;
+  for (const [from, to] of DASHES[chapter] ?? []) {
+    const found = out.split(from).length - 1;
+    if (found !== 1) throw new Error(`${chapter}: "${from}" is there ${found} times, not once`);
+    out = out.replace(from, () => to);
+  }
+  const left = prose(out)
+    .split('\n')
+    .filter((line) => line.includes('--') && !/^\|[\s|:-]+\|$/.test(line.trim()));
+  if (left.length) throw new Error(`${chapter}: a double dash is left: ${left[0]}`);
+  return out;
+}
+
 function lessonLinks(drafts: Draft[], texts: Map<string, string>): BookLessonLink[] {
   return LESSON_LINKS.map(([lesson, number, section]) => {
     const draft = drafts.find((d) => d.number === number)!;
@@ -320,7 +348,8 @@ Online: ${ONLINE}/
 
 CyberStars publishes it as web pages, one per chapter, converted from the
 notebooks of the online book (https://github.com/${REPO}, commit
-${SITE_COMMIT}). The text is unchanged.
+${SITE_COMMIT}). The one change to the text: each double dash is written
+with a comma or a full stop, rarely brackets.
 
 ## The text
 
@@ -367,7 +396,9 @@ async function main() {
   for (const draft of drafts) {
     for (const [label, target] of findLabels(draft)) labels.set(label, target);
   }
-  const texts = new Map(drafts.map((draft) => [draft.name, resolveLabels(draft, labels)]));
+  const texts = new Map(
+    drafts.map((draft) => [draft.name, withoutDashes(draft.name, resolveLabels(draft, labels))]),
+  );
 
   const chapters: BookChapter[] = drafts.map((draft) => ({
     name: draft.name,
@@ -388,7 +419,7 @@ async function main() {
       url: `https://github.com/${REPO}/tree/${SITE_COMMIT}`,
       version: SITE_COMMIT.slice(0, 10),
     },
-    changes: 'converted to web pages, text unchanged',
+    changes: 'converted to web pages; each double dash written with a comma or a full stop',
     math: true,
     chapters,
     lessons: lessonLinks(drafts, texts),

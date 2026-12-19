@@ -16,7 +16,7 @@ In the previous chapter we used several functions provided by Python, like `int`
 In this chapter, you will learn how to create your own functions and run them.
 And we'll see how one function can call another.
 As examples, we'll display lyrics from Monty Python songs.
-These silly examples demonstrate an important feature -- the ability to write your own functions is the foundation of programming.
+These silly examples demonstrate an important feature. The ability to write your own functions is the foundation of programming.
 
 This chapter also introduces a new statement, the `for` loop, which is used to repeat a computation.
 
@@ -36,7 +36,7 @@ Anything that's a legal variable name is also a legal function name.
 
 The empty parentheses after the name indicate that this function doesn't take any arguments.
 
-The first line of the function definition is called the **header** -- the rest is called the **body**.
+The first line of the function definition is called the **header**. The rest is called the **body**.
 The header has to end with a colon and the body has to be indented. By convention, indentation is always four spaces. 
 The body of this function is two print statements; in general, the body of a function can contain any number of statements of any kind.
 
@@ -330,7 +330,7 @@ Here's the stack diagram for the previous example.
 ![Diagram](pictures/chap03-1.png)
 
 The frames are arranged in a stack that indicates which function called
-which, and so on. Reading from the bottom, `print` was called by `print_twice`, which was called by `cat_twice`, which was called by `__main__` -- which is a special name for the topmost frame.
+which, and so on. Reading from the bottom, `print` was called by `print_twice`, which was called by `cat_twice`, which was called by `__main__`, which is a special name for the topmost frame.
 When you create a variable outside of any function, it belongs to `__main__`.
 
 In the frame for `print`, the question mark indicates that we don't know the name of the parameter.
@@ -339,7 +339,7 @@ If you are curious, ask a virtual assistant, "What are the parameters of the Pyt
 ## Tracebacks
 
 When a runtime error occurs in a function, Python displays the name of the function that was running, the name of the function that called it, and so on, up the stack.
-To see an example, I'll define a version of `print_twice` that contains an error -- it tries to print `cat`, which is a local variable in another function.
+To see an example, I'll define a version of `print_twice` that contains an error. It tries to print `cat`, which is a local variable in another function.
 
 ```python
 def print_twice(string):
@@ -584,7 +584,7 @@ The song "99 Bottles of Beer" starts with this verse:
 > Take one down, pass it around  
 > 98 bottles of beer on the wall  
 
-Then the second verse is the same, except that it starts with 98 bottles and ends with 97. The song continues -- for a very long time -- until there are 0 bottles of beer.
+Then the second verse is the same, except that it starts with 98 bottles and ends with 97. The song continues, for a very long time, until there are 0 bottles of beer.
 
 Write a function called `bottle_verse` that takes a number as a parameter and displays the verse that starts with the given number of bottles.
 
@@ -604,7 +604,7 @@ Take one down, pass it around
 ```
 
 If you want to print the whole song, you can use this `for` loop, which counts down from `99` to `1`.
-You don't have to completely understand this example---we'll learn more about `for` loops and the `range` function later.
+You don't have to completely understand this example. We'll learn more about `for` loops and the `range` function later.
 
 ```python
 for n in range(99, 0, -1):

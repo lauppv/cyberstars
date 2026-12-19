@@ -70,7 +70,7 @@ remainder
 ```
 
 The modulus operator is more useful than it might seem.
-For example, it can check whether one number is divisible by another -- if `x % y` is zero, then `x` is divisible by `y`.
+For example, it can check whether one number is divisible by another. If `x % y` is zero, then `x` is divisible by `y`.
 
 Also, it can extract the right-most digit or digits from a number.
 For example, `x % 10` yields the right-most digit of `x` (in base 10).
@@ -280,7 +280,7 @@ The boolean expression after `if` is called the **condition**.
 If it is true, the statements in the indented block run. If not, they don't.
 
 There is no limit to the number of statements that can appear in the block, but there has to be at least one.
-Occasionally, it is useful to have a block that does nothing -- usually as a place keeper for code you haven't written yet.
+Occasionally, it is useful to have a block that does nothing, usually as a place keeper for code you haven't written yet.
 In that case, you can use the `pass` statement, which does nothing.
 
 ```python
@@ -572,7 +572,7 @@ It is Arthur, King of the Britons
 'It is Arthur, King of the Britons'
 ```
 
-The sequence `\n` at the end of the prompt represents a **newline**, which is a special character that causes a line break -- that way the user's input appears below the prompt.
+The sequence `\n` at the end of the prompt represents a **newline**, which is a special character that causes a line break. That way the user's input appears below the prompt.
 
 If you expect the user to type an integer, you can use the `int` function to convert the return value to `int`.
 
@@ -656,7 +656,7 @@ ValueError: math domain error
 ```
 
 The error message indicates line 5, but there is nothing wrong with that line.
-The problem is in line 4, which uses integer division instead of floating-point division -- as a result, the value of `ratio` is `0`.
+The problem is in line 4, which uses integer division instead of floating-point division. As a result, the value of `ratio` is `0`.
 When we call `math.log10`, we get a `ValueError` with the message `math domain error`, because `0` is not in the "domain" of valid arguments for `math.log10`, because the logarithm of `0` is undefined.
 
 In general, you should take the time to read error messages carefully, but don't assume that everything they say is correct.
@@ -900,7 +900,7 @@ have to do is
 
 7.  Draw a Koch curve with length `x/3`.
 
-The exception is if `x` is less than `5` -- in that case, you can just draw a straight line with length `x`.
+The exception is if `x` is less than `5`. In that case, you can just draw a straight line with length `x`.
 
 Write a function called `koch` that takes `x` as an argument and draws a Koch curve with the given length.
 
@@ -923,7 +923,7 @@ After that, the VA should be able to generate code that uses this module.
 
 As an example, ask a VA for a program that draws a Sierpiński triangle.
 The code you get should be a good starting place, but you might have to do some debugging.
-If the first attempt doesn't work, you can tell the VA what happened and ask for help -- or you can debug it yourself.
+If the first attempt doesn't work, you can tell the VA what happened and ask for help, or you can debug it yourself.
 
 Here's what the result might look like, although the version you get might be different.
 

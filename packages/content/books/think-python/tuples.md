@@ -137,7 +137,7 @@ tuple('spam') * 2
 ('s', 'p', 'a', 'm', 's', 'p', 'a', 'm')
 ```
 
-The `sorted` function works with tuples -- but the result is a list, not a tuple.
+The `sorted` function works with tuples, but the result is a list, not a tuple.
 
 ```python
 sorted(t)
@@ -191,7 +191,7 @@ t.remove('l')
 AttributeError: 'tuple' object has no attribute 'remove'
 ```
 
-Recall that an "attribute" is a variable or method associated with an object -- this error message means that tuples don't have a method named `remove`.
+Recall that an "attribute" is a variable or method associated with an object. This error message means that tuples don't have a method named `remove`.
 
 Because tuples are immutable, they are hashable, which means they can be used as keys in a dictionary.
 For example, the following dictionary contains two tuples as keys that map to integers.
@@ -243,7 +243,7 @@ You can put a tuple of variables on the left side of an assignment, and a tuple 
 a, b = 1, 2
 ```
 
-The values are assigned to the variables from left to right -- in this example, `a` gets the value `1` and `b` gets the value `2`.
+The values are assigned to the variables from left to right. In this example, `a` gets the value `1` and `b` gets the value `2`.
 We can display the results like this:
 
 ```python
@@ -254,7 +254,7 @@ a, b
 (1, 2)
 ```
 
-More generally, if the left side of an assignment is a tuple, the right side can be any kind of sequence -- string, list or tuple. 
+More generally, if the left side of an assignment is a tuple, the right side can be any kind of sequence, string, list or tuple. 
 For example, to split an email address into a user name and a domain, you could write:
 
 ```python
@@ -262,7 +262,7 @@ email = 'monty@python.org'
 username, domain = email.split('@')
 ```
 
-The return value from `split` is a list with two elements -- the first element is assigned to `username`, the second to `domain`.
+The return value from `split` is a list with two elements. The first element is assigned to `username`, the second to `domain`.
 
 ```python
 username, domain
@@ -273,7 +273,7 @@ username, domain
 ```
 
 The number of variables on the left and the number of values on the
-right have to be the same -- otherwise you get a `ValueError`.
+right have to be the same. Otherwise you get a `ValueError`.
 
 ```python
 a, b = 1, 2, 3
@@ -403,7 +403,7 @@ low, high
 
 Functions can take a variable number of arguments. 
 A parameter name that begins with the `*` operator **packs** arguments into a tuple.
-For example, the following function takes any number of arguments and computes their arithmetic mean -- that is, their sum divided by the number of arguments.
+For example, the following function takes any number of arguments and computes their arithmetic mean, that is, their sum divided by the number of arguments.
 
 ```python
 def mean(*args):
@@ -422,7 +422,7 @@ mean(1, 2, 3)
 ```
 
 If you have a sequence of values and you want to pass them to a function as multiple arguments, you can use the `*` operator to **unpack** the tuple.
-For example, `divmod` takes exactly two arguments -- if you pass a tuple as a parameter, you get an error.
+For example, `divmod` takes exactly two arguments. If you pass a tuple as a parameter, you get an error.
 
 ```python
 t = (7, 3)
@@ -478,7 +478,7 @@ trimmed_mean(1, 2, 3, 10)
 2.5
 ```
 
-This kind of "trimmed" mean is used in some sports with subjective judging -- like diving and gymnastics -- to reduce the effect of a judge whose score deviates from the others.
+This kind of "trimmed" mean is used in some sports with subjective judging, like diving and gymnastics, to reduce the effect of a judge whose score deviates from the others.
 
 ## Zip
 
@@ -615,7 +615,7 @@ If they are equal, it goes on to the next pair of elements, and so on, until it 
 True
 ```
 
-Subsequent elements are not considered -- even if they are really big.
+Subsequent elements are not considered, even if they are really big.
 
 ```python
 (0, 1, 2000000) < (0, 3, 4)
@@ -726,7 +726,7 @@ To find the letter with the lowest count, we could use `min` the same way.
 Suppose you want to invert a dictionary so you can look up a value and get the corresponding key.
 For example, if you have a word counter that maps from each word to the number of times it appears, you could make a dictionary that maps from integers to the words that appear that number of times.
 
-But there's a problem -- the keys in a dictionary have to be unique, but the values don't. For example, in a word counter, there could be many words with the same count.
+But there's a problem. The keys in a dictionary have to be unique, but the values don't. For example, in a word counter, there could be many words with the same count.
 
 So one way to invert a dictionary is to create a new dictionary where the values are lists of keys from the original.
 As an example, let's count the letters in `parrot`.

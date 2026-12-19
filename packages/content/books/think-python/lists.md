@@ -108,7 +108,7 @@ List indices work the same way as string indices:
 -   If an index has a negative value, it counts backward from the end of
     the list.
 
-The `in` operator works on lists -- it checks whether a given element appears anywhere in the list.
+The `in` operator works on lists. It checks whether a given element appears anywhere in the list.
 
 ```python
 'Edam' in cheeses
@@ -126,7 +126,7 @@ True
 False
 ```
 
-Although a list can contain another list, the nested list still counts as a single element -- so in the following list, there are only four elements.
+Although a list can contain another list, the nested list still counts as a single element, so in the following list, there are only four elements.
 
 ```python
 t = ['spam', 2.0, 5, [10, 20]]
@@ -594,7 +594,7 @@ pop_first(letters)
 'a'
 ```
 
-The return value is the first element, which has been removed from the list -- as we can see by displaying the modified list.
+The return value is the first element, which has been removed from the list, as we can see by displaying the modified list.
 
 ```python
 letters
@@ -797,7 +797,7 @@ Using your function and the word list, find all the anagrams of `takes`.
 
 ### Exercise
 
-Python provides a built-in function called `reversed` that takes as an argument a sequence of elements -- like a list or string -- and returns a `reversed` object that contains the elements in reverse order.
+Python provides a built-in function called `reversed` that takes as an argument a sequence of elements, like a list or string, and returns a `reversed` object that contains the elements in reverse order.
 
 ```python
 reversed('parrot')

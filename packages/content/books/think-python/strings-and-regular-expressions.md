@@ -54,7 +54,7 @@ fruit[0]
 'b'
 ```
 
-You can think of `'b'` as the 0th letter of `'banana'` -- pronounced "zero-eth".
+You can think of `'b'` as the 0th letter of `'banana'`, pronounced "zero-eth".
 
 The index in brackets can be a variable.
 
@@ -77,7 +77,7 @@ fruit[i+1]
 'n'
 ```
 
-But the value of the index has to be an integer -- otherwise you get a `TypeError`.
+But the value of the index has to be an integer. Otherwise you get a `TypeError`.
 
 ```python
 fruit[1.5]
@@ -286,7 +286,7 @@ Keep that in mind if you have to defend yourself against a man armed with a Pine
 ## String methods
 
 Strings provide methods that perform a variety of useful operations. 
-A method is similar to a function -- it takes arguments and returns a value -- but the syntax is different.
+A method is similar to a function. It takes arguments and returns a value, but the syntax is different.
 For example, the method `upper` takes a string and returns a new string with all uppercase letters.
 
 Instead of the function syntax `upper(word)`, it uses the method syntax `word.upper()`.
@@ -353,7 +353,7 @@ reader = open('pg345.txt', encoding='utf-8')
 writer = open('pg345_cleaned.txt', 'w', encoding='utf-8')
 ```
 
-`open` takes an optional parameters that specifies the "mode" -- in this example, `'w'` indicates that we're opening the file for writing.
+`open` takes an optional parameters that specifies the "mode". In this example, `'w'` indicates that we're opening the file for writing.
 If the file doesn't exist, it will be created; if it already exists, the contents will be replaced.
 
 As a first step, we'll loop through the file until we find the first special line.
@@ -364,7 +364,7 @@ for line in reader:
         break
 ```
 
-The `break` statement "breaks" out of the loop -- that is, it causes the loop to end immediately, before we get to the end of the file.
+The `break` statement "breaks" out of the loop, that is, it causes the loop to end immediately, before we get to the end of the file.
 
 When the loop exits, `line` contains the special line that made the conditional true.
 
@@ -490,7 +490,7 @@ The result is a new file called `pg345_replaced.txt` that contains a version of 
 ## Regular expressions
 
 If we know exactly what sequence of characters we're looking for, we can use the `in` operator to find it and the `replace` method to replace it.
-But there is another tool, called a **regular expression** that can also perform these operations -- and a lot more.
+But there is another tool, called a **regular expression** that can also perform these operations, and a lot more.
 
 To demonstrate, I'll start with a simple example and we'll work our way up.
 Suppose, again, that we want to find all lines that contain a particular word.
@@ -594,7 +594,7 @@ result.string
 'CHAPTER I. Jonathan Harker’s Journal\n'
 ```
 
-For this example, we didn't have to use regular expressions -- we could have done the same thing more easily with the `in` operator.
+For this example, we didn't have to use regular expressions. We could have done the same thing more easily with the `in` operator.
 But regular expressions can do things the `in` operator cannot.
 
 For example, if the pattern includes the vertical bar character, `'|'`, it can match either the sequence on the left or the sequence on the right.
@@ -777,7 +777,7 @@ A string that contains no characters and has length `0`.
 If the elements of an object cannot be changed, the object is immutable.
 
 **invocation:**
- An expression -- or part of an expression -- that calls a method.
+ An expression, or part of an expression, that calls a method.
 
 **regular expression:**
 A sequence of characters that defines a search pattern.
@@ -859,7 +859,7 @@ In particular, he says it is "shameless in its repetition of the same adjective,
 
 To see whether his objection is valid, let's count the number number of lines that contain the word `pale` in any form, including `pale`, `pales`, `paled`, and `paleness`, as well as the related word `pallor`. 
 Use a single regular expression that matches any of these words.
-As an additional challenge, make sure that it doesn't match any other words, like `impale` -- you might want to ask a virtual assistant for help.
+As an additional challenge, make sure that it doesn't match any other words, like `impale`. You might want to ask a virtual assistant for help.
 
 [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
 

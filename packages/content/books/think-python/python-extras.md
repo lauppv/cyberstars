@@ -17,7 +17,7 @@ When there were two ways to do something, I picked one and avoided mentioning th
 Or sometimes I put the second one into an exercise.
 
 Now I want to go back for some of the good bits that got left behind.
-Python provides a number of features that are not really necessary -- you can write good code without them -- but with them you can write code that's more concise, readable, or efficient, and sometimes all three.
+Python provides a number of features that are not really necessary. You can write good code without them, but with them you can write code that's more concise, readable, or efficient, and sometimes all three.
 
 ## Sets
 
@@ -113,7 +113,7 @@ s1.union(s2)
 ```
 
 Some arithmetic operators work with sets.
-For example, the `-` operator performs set subtraction -- the result is a new set that contains all elements from the first set that are _not_ in the second set.
+For example, the `-` operator performs set subtraction. The result is a new set that contains all elements from the first set that are _not_ in the second set.
 
 ```python
 s1 - s2
@@ -211,7 +211,7 @@ counter['d']
 0
 ```
 
-We can use `Counter` objects to solve one of the exercises from Chapter 10, which asks for a function that takes two words and checks whether they are anagrams -- that is, whether the letters from one can be rearranged to spell the other.
+We can use `Counter` objects to solve one of the exercises from Chapter 10, which asks for a function that takes two words and checks whether they are anagrams, that is, whether the letters from one can be rearranged to spell the other.
 
 Here's a solution using `Counter` objects.
 
@@ -441,7 +441,7 @@ t = [word.capitalize() for word in title.split()]
 The bracket operators indicate that we are constructing a new list.
 The expression inside the brackets specifies the elements of the list, and the `for` clause indicates what sequence we are looping through.
 
-The syntax of a list comprehension might seem strange, because the loop variable -- `word` in this example -- appears in the expression before we get to its definition.
+The syntax of a list comprehension might seem strange, because the loop variable, `word` in this example, appears in the expression before we get to its definition.
 But you get used to it.
 
 As another example, in [Chapter 9](lists.md#making-a-word-list) we used this loop to read words from a file and append them to a list.
@@ -599,7 +599,7 @@ p
 Point(x=1, y=2)
 ```
 
-`Point` also provides an `__eq__` method that checks whether two `Point` objects are equivalent -- that is, whether their attributes are the same.
+`Point` also provides an `__eq__` method that checks whether two `Point` objects are equivalent, that is, whether their attributes are the same.
 
 ```python
 p == Point(1, 2)
@@ -832,7 +832,7 @@ In this example, `test_add` tests the `add` function by calling it, saving the r
 `assertEqual` takes two arguments and checks whether they are equal.
 
 In order to run this test method, we have to run a function in `unittest` called `main` and provide several keyword arguments.
-The following function shows the details -- if you are curious, you can ask a virtual assistant to explain how it works.
+The following function shows the details. If you are curious, you can ask a virtual assistant to explain how it works.
 
 ```python
 import unittest
@@ -841,7 +841,7 @@ def run_unittest():
     unittest.main(argv=[''], verbosity=0, exit=False)
 ```
 
-`run_unittest` does not take `TestExample` as an argument -- instead, it searches for classes that inherit from `TestCase`.
+`run_unittest` does not take `TestExample` as an argument. Instead, it searches for classes that inherit from `TestCase`.
 Then it searches for methods that begin with `test` and runs them.
 This process is called **test discovery**.
 
@@ -967,7 +967,7 @@ Hint: ask a VA, "How do I compute the intersection of Python sets?"
 ### Exercise
 
 Scrabble is a board game where the objective is to use letter tiles to spell words.
-For example, if we have tiles with the letters `T`, `A`, `B`, `L`, `E`, we can spell `BELT` and `LATE` using a subset of the tiles -- but we can't spell `BEET` because we don't have two `E`s.
+For example, if we have tiles with the letters `T`, `A`, `B`, `L`, `E`, we can spell `BELT` and `LATE` using a subset of the tiles, but we can't spell `BEET` because we don't have two `E`s.
 
 Write a function that takes a string of letters and a word, and checks whether the letters can spell the word, taking into account how many times each letter appears.
 

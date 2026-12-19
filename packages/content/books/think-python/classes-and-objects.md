@@ -218,7 +218,7 @@ p1 = Point(200, 100)
 p2 = Point(200, 100)
 ```
 
-If we use the `==` operator to compare them, we get the default behavior for programmer-defined types -- the result is `True` only if they are the same object, which they are not.
+If we use the `==` operator to compare them, we get the default behavior for programmer-defined types. The result is `True` only if they are the same object, which they are not.
 
 ```python
 p1 == p2
@@ -258,7 +258,7 @@ p1 is p2
 False
 ```
 
-It's not possible to override the `is` operator -- it always checks whether the objects are identical.
+It's not possible to override the `is` operator. It always checks whether the objects are identical.
 But for programmer-defined types, you can override the `==` operator so it checks whether the objects are equivalent.
 And you can define what equivalent means.
 
@@ -543,7 +543,7 @@ The third and fourth time through the loop, `shape` refers to a `Rectangle` obje
 In a sense, each object knows how to draw itself.
 This feature is called **polymorphism**.
 The word comes from Greek roots that mean "many shaped".
-In object-oriented programming, polymorphism is the ability of different types to provide the same methods, which makes it possible to perform many computations -- like drawing shapes -- by invoking the same method on different types of objects.
+In object-oriented programming, polymorphism is the ability of different types to provide the same methods, which makes it possible to perform many computations, like drawing shapes, by invoking the same method on different types of objects.
 
 As an exercise at the end of this chapter, you'll define a new class that represents a circle and provides a `draw` method.
 Then you can use polymorphism to draw lines, rectangles, and circles.
@@ -569,7 +569,7 @@ Python provides features that make it easier to avoid modifying objects.
 They are beyond the scope of this book, but if you are curious, ask a virtual assistant, "How do I make a Python object immutable?"
 
 Creating a new object takes more time than modifying an existing one, but the difference seldom matters in practice.
-Programs that avoid shared objects and impure functions are often easier to develop, test, and debug -- and the best kind of debugging is the kind you don't have to do.
+Programs that avoid shared objects and impure functions are often easier to develop, test, and debug, and the best kind of debugging is the kind you don't have to do.
 
 ## Glossary
 
@@ -594,7 +594,7 @@ The ability of a method or operator to work with multiple types of objects.
 ### Ask a virtual assistant
 
 For all of the following exercises, consider asking a virtual assistant for help.
-If you do, you'll want include as part of the prompt the class definitions for `Point`, `Line`, and `Rectangle` -- otherwise the VA will make a guess about their attributes and functions, and the code it generates won't work.
+If you do, you'll want include as part of the prompt the class definitions for `Point`, `Line`, and `Rectangle`. Otherwise the VA will make a guess about their attributes and functions, and the code it generates won't work.
 
 ### Exercise
 
@@ -638,7 +638,7 @@ line_a == line_c     # should be True
 True
 ```
 
-Equivalence should always be transitive -- that is, if `line_a` and `line_b` are equivalent, and `line_a` and `line_c` are equivalent, then `line_b` and `line_c` should also be equivalent.
+Equivalence should always be transitive, that is, if `line_a` and `line_b` are equivalent, and `line_a` and `line_c` are equivalent, then `line_b` and `line_c` should also be equivalent.
 
 ```python
 line_b == line_c     # should be True

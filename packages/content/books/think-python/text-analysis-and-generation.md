@@ -12,7 +12,7 @@ And you might like this new book-in-progress by Allen Downey, [*You Would Choose
 
 [Run this notebook on Colab](https://colab.research.google.com/github/AllenDowney/ThinkPython/blob/v3/chapters/chap12.ipynb)
 
-At this point we have covered Python's core data structures -- lists, dictionaries, and tuples -- and some algorithms that use them.
+At this point we have covered Python's core data structures (lists, dictionaries, and tuples) and some algorithms that use them.
 In this chapter, we'll use them to explore text analysis and Markov generation:
 
 * Text analysis is a way to describe the statistical relationships between the words in a document, like the probability that one word is followed by another, and
@@ -27,7 +27,7 @@ We'll make a simple version of a Markov generator, and as an exercise, you'll ha
 
 ## Unique words
 
-As a first step toward text analysis, let's read a book -- *The Strange Case Of Dr. Jekyll And Mr. Hyde* by Robert Louis Stevenson -- and count the number of unique words.
+As a first step toward text analysis, let's read a book, *The Strange Case Of Dr. Jekyll And Mr. Hyde* by Robert Louis Stevenson, and count the number of unique words.
 Instructions for downloading the book are in the notebook for this chapter.
 
 ```python
@@ -54,7 +54,7 @@ len(unique_words)
 6040
 ```
 
-The length of the dictionary is the number of unique words -- about `6000` by this way of counting.
+The length of the dictionary is the number of unique words, about `6000` by this way of counting.
 But if we inspect them, we'll see that some are not valid words.
 
 For example, let's look at the longest words in `unique_words`.
@@ -84,7 +84,7 @@ So, before we move on, let's deal with dashes and other punctuation.
 
 To identify the words in the text, we need to deal with two issues:
 
-* When a dash appears in a line, we should replace it with a space -- then when we use `split`, the words will be separated.
+* When a dash appears in a line, we should replace it with a space. Then when we use `split`, the words will be separated.
 
 * After splitting the words, we can use `strip` to remove punctuation.
 
@@ -122,9 +122,9 @@ unicodedata.category('A')
 'Lu'
 ```
 
-The category string of `'A'` is `'Lu'` -- the `'L'` means it is a letter and the `'u'` means it is uppercase.
+The category string of `'A'` is `'Lu'`. The `'L'` means it is a letter and the `'u'` means it is uppercase.
 
-The category string of `'.'` is `'Po'` -- the `'P'` means it is punctuation and the `'o'` means its subcategory is "other".
+The category string of `'.'` is `'Po'`. The `'P'` means it is punctuation and the `'o'` means its subcategory is "other".
 
 ```python
 unicodedata.category('.')
@@ -268,7 +268,7 @@ for word, freq in items[:5]:
 ```
 
 In the next section, we'll encapsulate this loop in a function.
-And we'll use it to demonstrate a new feature -- optional parameters.
+And we'll use it to demonstrate a new feature, optional parameters.
 
 ## Optional parameters
 
@@ -283,7 +283,7 @@ round(3.141592653589793, ndigits=3)
 3.142
 ```
 
-But it's not just built-in functions -- we can write functions with optional parameters, too.
+But it's not just built-in functions. We can write functions with optional parameters, too.
 For example, the following function takes two parameters, `word_counter` and `num`.
 
 ```python
@@ -294,7 +294,7 @@ def print_most_common(word_counter, num=5):
         print(freq, word, sep='\t')
 ```
 
-The second parameter looks like an assignment statement, but it's not -- it's an optional parameter.
+The second parameter looks like an assignment statement, but it's not. It's an optional parameter.
 
 If you call this function with one argument, `num` gets the **default value**, which is `5`.
 
@@ -328,12 +328,12 @@ If a function has both required and optional parameters, all of the required par
 
 ## Dictionary subtraction
 
-Suppose we want to spell-check a book -- that is, find a list of words that might be misspelled.
+Suppose we want to spell-check a book, that is, find a list of words that might be misspelled.
 One way to do that is to find words in the book that don't appear in a list of valid words.
 In previous chapters, we've used a list of words that are considered valid in word games like Scrabble.
 Now we'll use this list to spell-check Robert Louis Stevenson.
 
-We can think of this problem as set subtraction -- that is, we want to find all the words from one set (the words in the book) that are not in the other (the words in the list).
+We can think of this problem as set subtraction, that is, we want to find all the words from one set (the words in the book) that are not in the other (the words in the list).
 
 As we've done before, we can read the contents of `words.txt` and split it into a list of strings.
 
@@ -419,7 +419,7 @@ Making a program truly nondeterministic turns out to be difficult, but there are
 One is to use algorithms that generate **pseudorandom** numbers.
 Pseudorandom numbers are not truly random because they are generated by a deterministic computation, but just by looking at the numbers it is all but impossible to distinguish them from random.
 
-The `random` module provides functions that generate pseudorandom numbers -- which I will simply call "random" from here on.
+The `random` module provides functions that generate pseudorandom numbers, which I will simply call "random" from here on.
 We can import it like this.
 
 ```python
@@ -581,7 +581,7 @@ def process_word(word):
 The first time this function is called, it appends the given word to `window`.
 Since there is only one word in the window, we don't have a bigram yet, so the function ends.
 
-The second time it's called -- and every time thereafter -- it appends a second word to `window`.
+The second time it's called, and every time thereafter, it appends a second word to `window`.
 Since there are two words in the window, it calls `count_bigram` to keep track of how many times each bigram appears.
 Then it uses `pop` to remove the first word from the window.
 
@@ -777,7 +777,7 @@ successor_map['going']
 ['east', 'in', 'to', 'to', 'up', 'to', 'of']
 ```
 
-In this list of successors, notice that the word `'to'` appears three times -- the other successors only appear once.
+In this list of successors, notice that the word `'to'` appears three times. The other successors only appear once.
 
 ## Generating text
 
@@ -831,7 +831,7 @@ continue to hesitate and swallowed the smile withered from that
 The result sounds more like a real sentence, but it still doesn't make much sense.
 
 We can do better using more than one word as a key in `successor_map`.
-For example, we can make a dictionary that maps from each bigram -- or trigram -- to the list of words that come next.
+For example, we can make a dictionary that maps from each bigram, or trigram, to the list of words that come next.
 As an exercise, you'll have a chance to implement this analysis and see what the results look like.
 
 ## Debugging
@@ -853,11 +853,11 @@ If you are stuck on a difficult bug, here are a few things to try:
     answer before you finish asking the question. Often you don't need
     the other person; you could just talk to a rubber duck. And that's
     the origin of the well-known strategy called **rubber duck
-    debugging**. I am not making this up -- see
+    debugging**. I am not making this up. See
     <https://en.wikipedia.org/wiki/Rubber_duck_debugging>.
 
-* Retreating: At some point, the best thing to do is back up -- undoing recent
-    changes -- until you get to a program that works. Then you can start rebuilding.
+* Retreating: At some point, the best thing to do is back up, undoing recent
+    changes, until you get to a program that works. Then you can start rebuilding.
     
 * Resting: If you give your brain a break, sometime it will find the problem for you.
 
@@ -942,7 +942,7 @@ Ask a virtual assistant how it works, or copy `add_bigram` into a virtual assist
 
 In this chapter we implemented Markov chain text analysis and generation.
 If you are curious, you can ask a virtual assistant for more information on the topic.
-One of the things you might learn is that virtual assistants use algorithms that are similar in many ways -- but also different in important ways.
+One of the things you might learn is that virtual assistants use algorithms that are similar in many ways, but also different in important ways.
 Ask a VA, "What are the differences between large language models like GPT and Markov chain text analysis?"
 
 ### Exercise

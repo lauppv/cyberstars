@@ -13,7 +13,7 @@ And you might like this new book-in-progress by Allen Downey, [*You Would Choose
 [Run this notebook on Colab](https://colab.research.google.com/github/AllenDowney/ThinkPython/blob/v3/chapters/chap10.ipynb)
 
 This chapter presents a built-in type called a dictionary.
-It is one of Python's best features -- and the building block of many efficient and elegant algorithms.
+It is one of Python's best features, and the building block of many efficient and elegant algorithms.
 
 We'll use dictionaries to compute the number of unique words in a book and the number of times each one appears.
 And in the exercises, we'll use dictionaries to solve word puzzles.
@@ -197,7 +197,7 @@ True
 The items in a Python dictionary are stored in a **hash table**, which is a way of organizing data that has a remarkable property: the `in` operator takes about the same amount of time no matter how many items are in the dictionary.
 That makes it possible to write some remarkably efficient algorithms.
 
-To demonstrate, we'll compare two algorithms for finding pairs of words where one is the reverse of another -- like `stressed` and `desserts`.
+To demonstrate, we'll compare two algorithms for finding pairs of words where one is the reverse of another, like `stressed` and `desserts`.
 We'll start by reading the word list.
 
 ```python
@@ -230,10 +230,10 @@ def too_slow():
 
 This function takes more than a minute to run.
 The problem is that the `in` operator checks the words in the list one at a time, starting at the beginning.
-If it doesn't find what it's looking for -- which happens most of the time -- it has to search all the way to the end.
+If it doesn't find what it's looking for, which happens most of the time, it has to search all the way to the end.
 
 And the `in` operator is inside the loop, so it runs once for each word.
-Since there are more than 100,000 words in the list, and for each one we check more than 100,000 words, the total number of comparisons is the number of words squared -- roughly -- which is almost 13 billion.
+Since there are more than 100,000 words in the list, and for each one we check more than 100,000 words, the total number of comparisons is the number of words squared, roughly, which is almost 13 billion.
 
 ```python
 len(word_list)**2
@@ -252,7 +252,7 @@ for word in word_list:
     word_dict[word] = 1
 ```
 
-The values in `word_dict` are all `1`, but they could be anything, because we won't ever look them up -- we will only use this dictionary to check whether a key exists.
+The values in `word_dict` are all `1`, but they could be anything, because we won't ever look them up. We will only use this dictionary to check whether a key exists.
 
 Now here's a version of the previous function that replaces `word_list` with `word_dict`.
 
@@ -268,7 +268,7 @@ def much_faster():
 This function takes less than one hundredth of a second, so it's about 10,000 times faster than the previous version.
 
 In general, the time it takes to find an element in a list is proportional to the length of the list.
-The time it takes to find a key in a dictionary is almost constant -- regardless of the number of items.
+The time it takes to find a key in a dictionary is almost constant, regardless of the number of items.
 
 ## A collection of counters
 
@@ -430,7 +430,7 @@ But they *can* be used as values.
 ## Accumulating a list
 
 For many programming tasks, it is useful to loop through one list or dictionary while building another.
-As an example, we'll loop through the words in `word_dict` and make a list of palindromes -- that is, words that are spelled the same backward and forward, like "noon" and "rotator".
+As an example, we'll loop through the words in `word_dict` and make a list of palindromes, that is, words that are spelled the same backward and forward, like "noon" and "rotator".
 
 In the previous chapter, one of the exercises asked you to write a function that checks whether a word is a palindrome.
 Here's a solution that uses `reverse_word`.
@@ -580,7 +580,7 @@ As you work with bigger datasets it can become unwieldy to debug by printing and
 
 
 2. Check summaries and types: Instead of printing and checking the entire dataset, consider
-    printing summaries of the data -- for example, the number of items in
+    printing summaries of the data, for example, the number of items in
     a dictionary or the total of a list of numbers.
 
     A common cause of runtime errors is a value that is not the right type. For debugging this kind of error, it is often enough to print the type of a value.
@@ -694,7 +694,7 @@ You should be able to eliminate the `if` statement.
 What is the longest word you can think of where each letter appears only once?
 Let's see if we can find one longer than `unpredictably`.
 
-Write a function named `has_duplicates` that takes a sequence -- like a list or string -- as a parameter and returns `True` if there is any element that appears in the sequence more than once.
+Write a function named `has_duplicates` that takes a sequence, like a list or string, as a parameter and returns `True` if there is any element that appears in the sequence more than once.
 
 ### Exercise
 

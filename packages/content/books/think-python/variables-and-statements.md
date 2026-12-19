@@ -237,7 +237,7 @@ For example, an assignment statement creates a variable and gives it a value, bu
 n = 17
 ```
 
-Similarly, an import statement has an effect -- it imports a module so we can use the variables and functions it contains -- but it has no visible effect.
+Similarly, an import statement has an effect, it imports a module so we can use the variables and functions it contains, but it has no visible effect.
 
 ```python
 import math
@@ -415,7 +415,7 @@ comments at the end of a line:
 miles = 10 / 1.61     # 10 kilometers in miles
 ```
 
-Everything from the `#` to the end of the line is ignored---it has no
+Everything from the `#` to the end of the line is ignored. It has no
 effect on the execution of the program.
 
 Comments are most useful when they document non-obvious features of the code.
@@ -586,7 +586,7 @@ What is the volume of a sphere with radius 5? Start with a variable named `radiu
 Create a variable named `x` with this value.
 Then use `math.cos` and `math.sin` to compute the sine and cosine of $x$, and the sum of their squared.
 
-The result should be close to 1. It might not be exactly 1 because floating-point arithmetic is not exact---it is only approximately correct.
+The result should be close to 1. It might not be exactly 1 because floating-point arithmetic is not exact. It is only approximately correct.
 
 **Part 3.** In addition to `pi`, the other variable defined in the `math` module is `e`, which represents the base of the natural logarithm, written in math notation as $e$. If you are not familiar with this value, ask a virtual assistant "What is `math.e`?" Now let's compute $e^2$ three ways:
 

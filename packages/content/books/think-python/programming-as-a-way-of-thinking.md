@@ -15,7 +15,7 @@ And you might like this new book-in-progress by Allen Downey, [*You Would Choose
 The first goal of this book is to teach you how to program in Python.
 But learning to program means learning a new way to think, so the second goal of this book is to help you think like a computer scientist.
 This way of thinking combines some of the best features of mathematics, engineering, and natural science.
-Like mathematicians, computer scientists use formal languages to denote ideas -- specifically computations.
+Like mathematicians, computer scientists use formal languages to denote ideas, specifically computations.
 Like engineers, they design things, assembling components into systems and evaluating trade-offs among alternatives.
 Like scientists, they observe the behavior of complex systems, form hypotheses, and test predictions.
 
@@ -24,7 +24,7 @@ In this chapter, we'll see how Python represents numbers, letters, and words.
 And you'll learn to perform arithmetic operations.
 
 You will also start to learn the vocabulary of programming, including terms like operator, expression, value, and type.
-This vocabulary is important -- you will need it to understand the rest of the book, to communicate with other programmers, and to use and understand virtual assistants.
+This vocabulary is important. You will need it to understand the rest of the book, to communicate with other programmers, and to use and understand virtual assistants.
 
 ## Arithmetic operators
 
@@ -345,7 +345,7 @@ So far we've seen three kinds of values:
 * `'Hello'` is a string.
 
 A kind of value is called a **type**.
-Every value has a type -- or we sometimes say it "belongs to" a type.
+Every value has a type, or we sometimes say it "belongs to" a type.
 
 Python provides a function called `type` that tells you the type of any value.
 The type of an integer is `int`.
@@ -537,18 +537,18 @@ An operator, `//`, that divides two numbers and rounds down to an integer.
 A combination of variables, values, and operators.
 
 **value:**
-An integer, floating-point number, or string -- or one of other kinds of values we will see later.
+An integer, floating-point number, or string, or one of other kinds of values we will see later.
 
 **function:**
 A named sequence of statements that performs some useful operation.
 Functions may or may not take arguments and may or may not produce a result.
 
 **function call:**
-An expression -- or part of an expression -- that runs a function.
+An expression, or part of an expression, that runs a function.
 It consists of the function name followed by an argument list in parentheses.
 
 **syntax error:**
-An error in a program that makes it impossible to parse -- and therefore impossible to run.
+An error in a program that makes it impossible to parse, and therefore impossible to run.
 
 **string:**
  A type that represents sequences of characters.
@@ -686,7 +686,7 @@ The following questions give you a chance to practice writing arithmetic express
 5.  What is your average speed in miles per hour?
 
 If you already know about variables, you can use them for this exercise.
-If you don't, you can do the exercise without them -- and then we'll see them in the next chapter.
+If you don't, you can do the exercise without them, and then we'll see them in the next chapter.
 
 [Think Python: 3rd Edition](https://allendowney.github.io/ThinkPython/index.html)
 

@@ -13,7 +13,7 @@ And you might like this new book-in-progress by Allen Downey, [*You Would Choose
 ## Who Is This Book For?
 
 If you want to learn to program, you have come to the right place.
-Python is one of the best programming languages for beginners -- and it is also one of the most in-demand skills.
+Python is one of the best programming languages for beginners, and it is also one of the most in-demand skills.
 
 You have also come at the right time, because learning to program now is probably easier than ever.
 With virtual assistants like ChatGPT, you don't have to learn alone.
@@ -35,11 +35,11 @@ And there is a glossary at the end of each chapter that reviews the terms that w
 I also tried to be concise.
 The less mental effort it takes to read the book, the more capacity you will have for programming.
 
-But you can't learn to program just by reading a book -- you have to practice.
+But you can't learn to program just by reading a book. You have to practice.
 For that reason, this book includes exercises at the end of every chapter where you can practice what you have learned.
 
 If you read carefully and work on exercises consistently, you will make progress.
-But I'll warn you now -- learning to program is not easy, and even for experienced programmers it can be frustrating.
+But I'll warn you now. Learning to program is not easy, and even for experienced programmers it can be frustrating.
 As we go, I will suggest strategies to help you write correct programs and fix incorrect ones.
 
 ## Navigating the Book
@@ -49,17 +49,17 @@ Each chapter in this book builds on the previous ones, so you should read them i
 The first six chapters introduce basic elements like arithmetic, conditionals, and loops.
 They also introduce the most important concept in programming, functions, and a powerful way to use them, recursion.
 
-Chapters 7 and 8 introduce strings -- which can represent letter, words, and sentences -- and algorithms for working with them.
+Chapters 7 and 8 introduce strings, which can represent letter, words, and sentences, and algorithms for working with them.
 
-Chapters 9 through 12 introduce Python's core data structures -- lists, dictionaries, and tuples -- which are powerful tools for writing efficient programs.
+Chapters 9 through 12 introduce Python's core data structures (lists, dictionaries, and tuples), which are powerful tools for writing efficient programs.
 Chapter 12 presents algorithms for analyzing text and randomly generating new text.
 Algorithms like these are at the core of large language models (LLMs), so this chapter will give you an idea of how tools like ChatGPT work.
 
-Chapter 13 is about ways to store data in long-term storage -- files and databases.
+Chapter 13 is about ways to store data in long-term storage, files and databases.
 As an exercise, you can write a program that searches a file system and finds duplicate files.
 
 Chapters 14 through 17 introduce object-oriented programming (OOP), which is a way to organize programs and the data they work with.
-Many Python libraries are written in object-oriented style, so these chapters will help you understand their design -- and define your own objects.
+Many Python libraries are written in object-oriented style, so these chapters will help you understand their design, and define your own objects.
 
 The goal of this book is not to cover the entire Python language.
 Rather, I focus on a subset of the language that provides the greatest capability with the fewest concepts.
@@ -70,7 +70,7 @@ Finally, Chapter 19 presents my parting thoughts and suggestions for continuing 
 
 ## What's new in the third edition?
 
-The biggest changes in this edition were driven by two new technologies -- Jupyter notebooks and virtual assistants.
+The biggest changes in this edition were driven by two new technologies, Jupyter notebooks and virtual assistants.
 
 Each chapter of this book is a Jupyter notebook, which is a document that contains both ordinary text and code.
 For me, that makes it easier to write the code, test it, and keep it consistent with the text.
@@ -79,7 +79,7 @@ Instructions for working with the notebooks are in the first chapter.
 
 The other big change is that I've added advice for working with virtual assistants like ChatGPT and using them to accelerate your learning.
 When the previous edition of this book was published in 2016, the predecessors of these tools were far less useful and most people were unaware of them. 
-Now they are a standard tool for software engineering, and I think they will be a transformational tool for learning to program -- and learning a lot of other things, too.
+Now they are a standard tool for software engineering, and I think they will be a transformational tool for learning to program, and learning a lot of other things, too.
 
 The other changes in the book were motivated by my regrets about the second edition.
 
@@ -87,7 +87,7 @@ The first is that I did not emphasize software testing.
 That was already a regrettable omission in 2016, but with the advent of virtual assistants, automated testing has become even more important.
 So this edition presents Python's most widely-used testing tools, `doctest` and `unittest`, and includes several exercises where you can practice working with them.
 
-My other regret is that the exercises in the second edition were uneven -- some were more interesting than others and some were too hard.
+My other regret is that the exercises in the second edition were uneven. Some were more interesting than others and some were too hard.
 Moving to Jupyter notebooks helped me develop and test a more engaging and effective sequence of exercises.
 
 In this revision, the sequence of topics is almost the same, but I rearranged a few of the chapters and compressed two short chapters into one.
@@ -99,7 +99,7 @@ So I replaced it with a new turtle module that should be easier to use.
 
 Finally, I rewrote a substantial fraction of the text, clarifying places that needed it and cutting back in places where I was not as concise as I could be.
 
-I am very proud of this new edition -- I hope you like it!
+I am very proud of this new edition. I hope you like it!
 
 ## Getting started
 
@@ -133,7 +133,7 @@ If you are teaching with this book, here are some resources you might find usefu
 
 * *Teaching and Learning with Jupyter* is an online book with suggestions for using Jupyter effectively in the classroom. You can read the book at <https://jupyter4edu.github.io/jupyter-edu-book>
 
-* One of the best ways to use notebooks is live coding, where an instructor writes code and students follow along in their own notebooks. To learn about live coding -- and get other great advice about teaching programming -- I recommend the instructor training provided by The Carpentries, at <https://carpentries.github.io/instructor-training>
+* One of the best ways to use notebooks is live coding, where an instructor writes code and students follow along in their own notebooks. To learn about live coding, and get other great advice about teaching programming, I recommend the instructor training provided by The Carpentries, at <https://carpentries.github.io/instructor-training>
 
 ## Acknowledgments
 

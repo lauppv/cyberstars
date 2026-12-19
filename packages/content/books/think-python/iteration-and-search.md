@@ -155,7 +155,7 @@ word
 'aah'
 ```
 
-`strip` removes whitespace characters -- including spaces, tabs, and newlines -- from the beginning and end of the string.
+`strip` removes whitespace characters, including spaces, tabs, and newlines, from the beginning and end of the string.
 
 You can also use a file object as part of a `for` loop. 
 This program reads `words.txt` and prints each word, one per line:
@@ -359,7 +359,7 @@ word.lower()
 'gadsby'
 ```
 
-`lower` makes a new string -- it does not modify the existing string -- so the value of `word` is unchanged.
+`lower` makes a new string, it does not modify the existing string, so the value of `word` is unchanged.
 
 ```python
 word
@@ -445,7 +445,7 @@ In the exercises at the end of this chapter, you'll write more functions that us
 
 ## Doctest
 
-In [Chapter 4](functions-and-interfaces.md#docstrings) we used a docstring to document a function -- that is, to explain what it does.
+In [Chapter 4](functions-and-interfaces.md#docstrings) we used a docstring to document a function, that is, to explain what it does.
 It is also possible to use a docstring to *test* a function.
 Here's a version of `uses_any` with a docstring that includes tests.
 
@@ -481,7 +481,7 @@ def run_doctests(func):
     run_docstring_examples(func, globals(), name=func.__name__)
 ```
 
-We haven't learned about `globals` and `__name__` yet -- you can ignore them.
+We haven't learned about `globals` and `__name__` yet. You can ignore them.
 Now we can test `uses_any` like this.
 
 ```python
@@ -492,7 +492,7 @@ run_doctests(uses_any)
 If the result is the expected value, the test **passes**.
 Otherwise it **fails**.
 
-If all tests pass, `run_doctests` displays no output -- in that case, no news is good news.
+If all tests pass, `run_doctests` displays no output. In that case, no news is good news.
 To see what happens when a test fails, here's an incorrect version of `uses_any`.
 
 ```python

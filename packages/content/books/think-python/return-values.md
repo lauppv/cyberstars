@@ -12,7 +12,7 @@ And you might like this new book-in-progress by Allen Downey, [*You Would Choose
 
 [Run this notebook on Colab](https://colab.research.google.com/github/AllenDowney/ThinkPython/blob/v3/chapters/chap06.ipynb)
 
-In previous chapters, we've used built-in functions -- like `abs` and `round` -- and functions in the math module -- like `sqrt` and `pow`.
+In previous chapters, we've used built-in functions, like `abs` and `round`, and functions in the math module, like `sqrt` and `pow`.
 When you call one of these functions, it returns a value you can assign to a variable or use as part of an expression.
 
 The functions we have written so far are different.
@@ -198,7 +198,7 @@ line
 'Spam, Spam, Spam, Spam, '
 ```
 
-A function like this is called a **pure function** because it doesn't display anything or have any other effect -- other than returning a value.
+A function like this is called a **pure function** because it doesn't display anything or have any other effect, other than returning a value.
 
 ## Return values and conditionals
 
@@ -249,7 +249,7 @@ def absolute_value_extra_return(x):
 
 If `x` is negative, the first `return` statement runs and the function ends.
 Otherwise the second `return` statement runs and the function ends.
-Either way, we never get to the third `return` statement -- so it can never run.
+Either way, we never get to the third `return` statement, so it can never run.
 
 Code that can never run is called **dead code**.
 In general, dead code doesn't do any harm, but it often indicates a misunderstanding, and it might be confusing to someone trying to understand the program.
@@ -267,7 +267,7 @@ $$
 \mathrm{distance} = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}
 $$
 
-The first step is to consider what a `distance` function should look like in Python -- that is, what are the inputs (parameters) and what is the output (return value)?
+The first step is to consider what a `distance` function should look like in Python, that is, what are the inputs (parameters) and what is the output (return value)?
 
 For this function, the inputs are the coordinates of the points.
 The return value is the distance.
@@ -278,7 +278,7 @@ def distance(x1, y1, x2, y2):
     return 0.0
 ```
 
-This version doesn't compute distances yet -- it always returns zero.
+This version doesn't compute distances yet. It always returns zero.
 But it is a complete function with a return value, which means that you can test it before you make it more complicated.
 
 To test the new function, we'll call it with sample arguments:
@@ -482,7 +482,7 @@ But the comparison is unnecessary.
 
 ## Recursion with return values
 
-Now that we can write functions with return values, we can write recursive functions with return values, and with that capability, we have passed an important threshold -- the subset of Python we have is now **Turing complete**, which means that we can perform any computation that can be described by an algorithm.
+Now that we can write functions with return values, we can write recursive functions with return values, and with that capability, we have passed an important threshold. The subset of Python we have is now **Turing complete**, which means that we can perform any computation that can be described by an algorithm.
 
 To demonstrate recursion with return values, we'll evaluate a few recursively defined mathematical functions.
 A recursive definition is similar to a circular definition, in the sense that the definition refers to the thing being defined. A truly circular definition is not very useful:
@@ -509,7 +509,7 @@ def factorial(n):
     return 0
 ```
 
-Now let's add the first part of the definition -- if the argument happens to be `0`, all we have to do is return `1`:
+Now let's add the first part of the definition. If the argument happens to be `0`, all we have to do is return `1`:
 
 ```python
 def factorial(n):
@@ -519,7 +519,7 @@ def factorial(n):
         return 0
 ```
 
-Now let's fill in the second part -- if `n` is not `0`, we have to make a recursive
+Now let's fill in the second part. If `n` is not `0`, we have to make a recursive
 call to find the factorial of `n-1` and then multiply the result by `n`:
 
 ```python
@@ -570,7 +570,7 @@ In the last frame, the local variable `recurse` does not exist because the branc
 Following the flow of execution is one way to read programs, but it can quickly become overwhelming. An alternative is what I call the "leap of faith". When you come to a function call, instead of following the flow of execution, you *assume* that the function works correctly and returns the right result.
 
 In fact, you are already practicing this leap of faith when you use built-in functions.
-When you call `abs` or `math.sqrt`, you don't examine the bodies of those functions -- you just assume that they work.
+When you call `abs` or `math.sqrt`, you don't examine the bodies of those functions. You just assume that they work.
 
 The same is true when you call one of your own functions. For example, earlier we wrote a function called `is_divisible` that determines whether one number is divisible by another. Once we convince ourselves that this function is correct, we can use it without looking at the body again.
 
@@ -695,9 +695,9 @@ Checking the parameters of a function to make sure they have the correct types a
 Breaking a large program into smaller functions creates natural checkpoints for debugging.
 If a function is not working, there are three possibilities to consider:
 
--   There is something wrong with the arguments the function is getting -- that is, a precondition is violated.
+-   There is something wrong with the arguments the function is getting, that is, a precondition is violated.
 
--   There is something wrong with the function -- that is, a postcondition is violated.
+-   There is something wrong with the function, that is, a postcondition is violated.
 
 -   The caller is doing something wrong with the return value.
 
@@ -707,7 +707,7 @@ Or you can write code that checks the preconditions explicitly.
 If the parameters look good, you can add a `print` statement before each `return` statement and display the return value.
 If possible, call the function with arguments that make it easy check the result. 
 
-If the function seems to be working, look at the function call to make sure the return value is being used correctly -- or used at all!
+If the function seems to be working, look at the function call to make sure the return value is being used correctly, or used at all!
 
 Adding `print` statements at the beginning and end of a function can help make the flow of execution more visible.
 For example, here is a version of `factorial` with print statements:
@@ -833,7 +833,7 @@ Use incremental development to write a function called `hypot` that returns the 
 Note: There's a function in the math module called `hypot` that does the same thing, but you should not use it for this exercise!
 
 Even if you can write the function correctly on the first try, start with a function that always returns `0` and practice making small changes, testing as you go.
-When you are done, the function should only return a value -- it should not display anything.
+When you are done, the function should only return a value. It should not display anything.
 
 ### Exercise
 

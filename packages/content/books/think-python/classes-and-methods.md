@@ -12,7 +12,7 @@ And you might like this new book-in-progress by Allen Downey, [*You Would Choose
 
 [Run this notebook on Colab](https://colab.research.google.com/github/AllenDowney/ThinkPython/blob/v3/chapters/chap15.ipynb)
 
-Python is an **object-oriented language** -- that is, it provides features that support object-oriented programming, which has these defining characteristics:
+Python is an **object-oriented language**, that is, it provides features that support object-oriented programming, which has these defining characteristics:
 
 -   Most of the computation is expressed in terms of operations on objects.
 
@@ -206,7 +206,7 @@ And here's a version rewritten as a method.
 ```
 
 `add_time` has `self` as a parameter because it is not a static method.
-It is an ordinary method -- also called an **instance method**.
+It is an ordinary method, also called an **instance method**.
 To invoke it, we need a `Time` instance.
 
 ```python
@@ -410,7 +410,7 @@ For every operator, like `+`, there is a corresponding special method, like `__a
 
 ## Debugging
 
-A `Time` object is valid if the values of `minute` and `second` are between `0` and `60` -- including `0` but not `60` -- and if `hour` is positive.
+A `Time` object is valid if the values of `minute` and `second` are between `0` and `60`, including `0` but not `60`, and if `hour` is positive.
 Also, `hour` and `minute` should be integer values, but we might allow `second` to have a fraction part.
 Requirements like these are called **invariants** because they should always be true.
 To put it a different way, if they are not true, something has gone wrong.
@@ -530,7 +530,7 @@ def subtract_time(t1, t2):
 In the previous chapter, a series of exercises asked you to write a `Date` class and several functions that work with `Date` objects.
 Now let's practice rewriting those functions as methods.
 
-1. Write a definition for a `Date` class that represents a date -- that is, a year, month, and day of the month.
+1. Write a definition for a `Date` class that represents a date, that is, a year, month, and day of the month.
 
 2. Write an `__init__` method that takes `year`, `month`, and `day` as parameters and assigns the parameters to attributes. Create an object that represents June 22, 1933.
 

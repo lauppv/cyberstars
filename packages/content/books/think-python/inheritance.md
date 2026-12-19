@@ -15,11 +15,11 @@ And you might like this new book-in-progress by Allen Downey, [*You Would Choose
 The language feature most often associated with object-oriented programming is **inheritance**.
 Inheritance is the ability to define a new class that is a modified version of an existing class.
 In this chapter I demonstrate inheritance using classes that represent playing cards, decks of cards, and poker hands.
-If you don't play poker, don't worry -- I'll tell you what you need to know.
+If you don't play poker, don't worry. I'll tell you what you need to know.
 
 ## Representing cards
 
-There are 52 playing cards in a standard deck -- each of them belongs to one of four suits and one of thirteen ranks. 
+There are 52 playing cards in a standard deck. Each of them belongs to one of four suits and one of thirteen ranks. 
 The suits are Spades, Hearts, Diamonds, and Clubs.
 The ranks are Ace, 2, 3, 4, 5, 6, 7, 8, 9, 10, Jack, Queen, and King.
 Depending on which game you are playing, an Ace can be higher than King or lower than 2.
@@ -104,7 +104,7 @@ Card.rank_names[11]
 
 ## Card attributes
 
-Here's an `__init__` method for the `Card` class -- it takes `suit` and `rank` as parameters and assigns them to attributes with the same names.
+Here's an `__init__` method for the `Card` class. It takes `suit` and `rank` as parameters and assigns them to attributes with the same names.
 
 ```python
 %%add_method_to Card
@@ -242,7 +242,7 @@ False
 ```
 
 If we use the `!=` operator, Python invokes a special method called `__ne__`, if it exists.
-Otherwise it invokes`__eq__` and inverts the result -- so if `__eq__` returns `True`, the result of the `!=` operator is `False`.
+Otherwise it invokes`__eq__` and inverts the result, so if `__eq__` returns `True`, the result of the `!=` operator is `False`.
 
 ```python
 queen != queen2
@@ -272,7 +272,7 @@ TypeError: '<' not supported between instances of 'Card' and 'Card'
 ```
 
 To change the behavior of the `<` operator, we can define a special method called `__lt__`, which is short for "less than".
-For the sake of this example, let's assume that suit is more important than rank -- so all Spades outrank all Hearts, which outrank all Diamonds, and so on.
+For the sake of this example, let's assume that suit is more important than rank, so all Spades outrank all Hearts, which outrank all Diamonds, and so on.
 If two cards have the same suit, the one with the higher rank wins.
 
 To implement this logic, we'll use the following method, which returns a tuple containing a card's suit and rank, in that order.
@@ -394,7 +394,7 @@ To create a list that contains the 52 cards in a standard deck, we'll use the fo
 ```
 
 In `make_cards`, the outer loop enumerates the suits from `0` to `3`.
-The inner loop enumerates the ranks from `2` to `14` -- where `14` represents an Ace that outranks a King.
+The inner loop enumerates the ranks from `2` to `14`, where `14` represents an Ace that outranks a King.
 Each iteration creates a new `Card` with the current suit and rank, and appends it to `cards`.
 
 Here's how we make a list of cards and a `Deck` object that contains it.
@@ -425,7 +425,7 @@ Here is a `__str__` method for `Deck`.
         return '\n'.join(res)
 ```
 
-This method demonstrates an efficient way to accumulate a large string -- building a list of strings and then using the string method `join`. 
+This method demonstrates an efficient way to accumulate a large string, building a list of strings and then using the string method `join`. 
 
 We'll test this method with a deck that only contains two cards.
 
@@ -540,7 +540,7 @@ for card in deck.cards[:4]:
 8 of Diamonds
 ```
 
-To sort the cards, we can use the list method `sort`, which sorts the elements "in place" -- that is, it modifies the list rather than creating a new list.
+To sort the cards, we can use the list method `sort`, which sorts the elements "in place", that is, it modifies the list rather than creating a new list.
 
 ```python
 %%add_method_to Deck
@@ -577,11 +577,11 @@ Passing along responsibility like this is called **delegation**.
 Inheritance is the ability to define a new class that is a modified version of an existing class.
 As an example, let's say we want a class to represent a "hand", that is, the cards held by one player.
 
-* A hand is similar to a deck -- both are made up of a collection of cards, and both require operations like adding and removing cards.
+* A hand is similar to a deck. Both are made up of a collection of cards, and both require operations like adding and removing cards.
 
-* A hand is also different from a deck -- there are operations we want for hands that don't make sense for a deck. For example, in poker we might compare two hands to see which one wins. In bridge, we might compute a score for a hand in order to make a bid.
+* A hand is also different from a deck. There are operations we want for hands that don't make sense for a deck. For example, in poker we might compare two hands to see which one wins. In bridge, we might compute a score for a hand in order to make a bid.
 
-This relationship between classes -- where one is a specialized version of another -- lends itself to inheritance. 
+This relationship between classes, where one is a specialized version of another, lends itself to inheritance. 
 
 To define a new class that is based on an existing class, we put the name of the existing class in parentheses.
 
@@ -603,7 +603,7 @@ This definition indicates that `Hand` inherits from `Deck`, which means that `Ha
 ```
 
 This version of `__init__` takes an optional string as a parameter, and always starts with an empty list of cards.
-When we create a `Hand`, Python invokes this method, not the one in `Deck` -- which we can confirm by checking that the result has a `label` attribute.
+When we create a `Hand`, Python invokes this method, not the one in `Deck`, which we can confirm by checking that the result has a `label` attribute.
 
 ```python
 hand = Hand('player 1')
@@ -638,7 +638,7 @@ Let's encapsulate this code in a `Deck` method called `move_cards`.
             other.put_card(card)
 ```
 
-This method is polymorphic -- that is, it works with more than one type: `self` and `other` can be either a `Hand` or a `Deck`.
+This method is polymorphic, that is, it works with more than one type: `self` and `other` can be either a `Hand` or a `Deck`.
 So we can use this method to deal a card from `Deck` to a `Hand`, from one `Hand` to another, or from a `Hand` back to a `Deck`.
 
 When a new class inherits from an existing one, the existing one is called the **parent** and the new class is called the **child**. In general:
@@ -656,7 +656,7 @@ If you violate these rules, your code will collapse like a house of cards (sorry
 
 ## Specialization
 
-Let's make a class called `BridgeHand` that represents a hand in bridge -- a widely played card game.
+Let's make a class called `BridgeHand` that represents a hand in bridge, a widely played card game.
 We'll inherit from `Hand` and add a new method called `high_card_point_count` that evaluates a hand using a "high card point" method, which adds up points for the high cards in the hand.
 
 Here's a class definition that contains as a class variable a dictionary that maps from card names to their point values.
@@ -699,7 +699,7 @@ The following method loops through the cards in a `BridgeHand` and adds up their
         return count
 ```
 
-To test it, we'll deal a hand with five cards -- a bridge hand usually has thirteen, but it's  easier to test code with small examples.
+To test it, we'll deal a hand with five cards. A bridge hand usually has thirteen, but it's  easier to test code with small examples.
 
 ```python
 hand = BridgeHand('player 2')
@@ -738,7 +738,7 @@ Also, inheritance can facilitate code reuse, since you can customize the behavio
 In some cases, the inheritance structure reflects the natural structure of the problem, which makes the design easier to understand.
 
 On the other hand, inheritance can make programs difficult to read.
-When a method is invoked, it is sometimes not clear where to find its definition -- the relevant code may be spread across several modules.
+When a method is invoked, it is sometimes not clear where to find its definition. The relevant code may be spread across several modules.
 
 Any time you are unsure about the flow of execution through your program, the simplest solution is to add print statements at the beginning of the relevant methods.
 If `Deck.shuffle` prints a message that says something like `Running Deck.shuffle`, then as the program runs it traces the flow of execution.
@@ -755,7 +755,7 @@ def find_defining_class(obj, method_name):
 ```
 
 `find_defining_class` uses the `mro` method to get the list of class objects (types) that will be searched for methods.
-"MRO" stands for "method resolution order", which is the sequence of classes Python searches to "resolve" a method name -- that is, to find the function object the name refers to.
+"MRO" stands for "method resolution order", which is the sequence of classes Python searches to "resolve" a method name, that is, to find the function object the name refers to.
 
 As an example, let's instantiate a `BridgeHand` and then find the defining class of `shuffle`.
 
@@ -813,7 +813,7 @@ Exception reporting mode: Verbose
 
 When it goes well, object-oriented programming can make programs more readable, testable, and reusable.
 But it can also make programs complicated and hard to maintain.
-As a result, OOP is a topic of controversy -- some people love it, and some people don't.
+As a result, OOP is a topic of controversy. Some people love it, and some people don't.
 
 To learn more about the topic, ask a virtual assistant:
 
@@ -901,7 +901,7 @@ For problems like this, it often works well to ask for general advice about stra
 Then you can either write the code yourself or ask for code.
 If you ask for code, you might want to provide the relevant class definitions as part of the prompt.
 
-As a first exercise, we'll write a method called `has_flush` that checks whether a hand has a "flush" -- that is, whether it contains at least five cards of the same suit.
+As a first exercise, we'll write a method called `has_flush` that checks whether a hand has a "flush", that is, whether it contains at least five cards of the same suit.
 
 In most varieties of poker, a hand contains either five or seven cards, but there are some exotic variations where a hand contains other numbers of cards.
 But regardless of how many cards there are in a hand, the only ones that count are the five that make the best hand.
@@ -916,7 +916,7 @@ But a straight cannot "wrap around", so `King`, `Ace`, `2`, `3`, `4` is not a st
 
 ### Exercise
 
-A hand has a straight flush if it contains a set of five cards that are both a straight and a flush -- that is, five cards of the same suit with consecutive ranks.
+A hand has a straight flush if it contains a set of five cards that are both a straight and a flush, that is, five cards of the same suit with consecutive ranks.
 Write a `PokerHand` method that checks whether a hand has a straight flush.
 
 ### Exercise
@@ -1005,7 +1005,7 @@ class Kangaroo:
         self.contents.append(item)
 ```
 
-`__init__` takes two parameters: `name` is required, but `contents` is optional -- if it's not provided, the default value is an empty list.
+`__init__` takes two parameters: `name` is required, but `contents` is optional. If it's not provided, the default value is an empty list.
 
 `__str__` returns a string representation of the object that includes the name and the contents of the pouch.
 

@@ -49,7 +49,7 @@ A string like `'/home/dinsdale'` that identifies a file or directory is called a
 A simple filename like `'memo.txt'` is also considered a path, but it is a **relative path** because it specifies a file name relative to the current directory.
 In this example, the current directory is `/home/dinsdale`, so `'memo.txt'` is equivalent to the complete path `'/home/dinsdale/memo.txt'`.
 
-A path that begins with `/` does not depend on the current directory -- it is called an **absolute path**. 
+A path that begins with `/` does not depend on the current directory. It is called an **absolute path**. 
 To find the absolute path to a file, you can use `abspath`.
 
 ```python
@@ -328,7 +328,7 @@ If you serialize and then deserialize an object, the result should be equivalent
 
 ## Shelve
 
-So far we've been reading and writing text files -- now let's consider databases.
+So far we've been reading and writing text files. Now let's consider databases.
 A **database** is a file that is organized for storing data.
 Some databases are organized like a table with rows and columns of information.
 Others are organized like a dictionary that maps from keys to values; they are sometimes called **key-value stores**.
@@ -574,7 +574,7 @@ Now let's get back to the goal of this chapter: searching for different files th
 One way to check is to read the contents of both files and compare.
 
 If the files contain images, we have to open them with mode `'rb'`, where `'r'` means we want to read the contents and `'b'` indicates **binary mode**.
-In binary mode, the contents are not interpreted as text -- they are treated as a sequence of bytes.
+In binary mode, the contents are not interpreted as text. They are treated as a sequence of bytes.
 
 Here's an example that opens and reads an image file.
 
@@ -588,7 +588,7 @@ type(data1)
 bytes
 ```
 
-The result from `read` is a `bytes` object -- as the name suggests, it contains a sequence of bytes.
+The result from `read` is a `bytes` object. As the name suggests, it contains a sequence of bytes.
 
 In general the contents of an image file and not human-readable.
 But if we read the contents from a second file, we can use the `==` operator to compare.
@@ -622,7 +622,7 @@ An alternative is to use a **hash function**, which takes the contents of a file
 If two files contain the same data, they will have the same digest.
 If two files differ, they will *almost always* have different digests.
 
-The `hashlib` module provides several hash functions -- the one we'll use is called `md5`.
+The `hashlib` module provides several hash functions. The one we'll use is called `md5`.
 We'll start by using `hashlib.md5` to create a `HASH` object.
 
 ```python
@@ -895,7 +895,7 @@ Here's how it will work:
 
 I'll suggest some functions to write first, then we'll bring it all together.
 
-1. To identify image files, write a function called `is_image` that takes a path and a list of file extensions, and returns `True` if the path ends with one of the extensions in the list. Hint: Use `os.path.splitext` -- or ask a virtual assistant to write this function for you.
+1. To identify image files, write a function called `is_image` that takes a path and a list of file extensions, and returns `True` if the path ends with one of the extensions in the list. Hint: Use `os.path.splitext`, or ask a virtual assistant to write this function for you.
 
 2. Write a function called `add_path` that takes as arguments a path and a shelf. It should use `md5_digest` to compute a digest of the file contents. Then it should update the shelf, either creating a new item that maps from the digest to a list containing the path, or appending the path to the list if it exists.
 

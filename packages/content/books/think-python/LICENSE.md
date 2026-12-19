@@ -6,7 +6,8 @@ Online: https://allendowney.github.io/ThinkPython/
 
 CyberStars publishes it as web pages, one per chapter, converted from the
 notebooks of the online book (https://github.com/AllenDowney/ThinkPython, commit
-d006fa23180dd1a224a7f351c22a936b35b48d45). The text is unchanged.
+d006fa23180dd1a224a7f351c22a936b35b48d45). The one change to the text: each double dash is written
+with a comma or a full stop, rarely brackets.
 
 ## The text
 

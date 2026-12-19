@@ -16,12 +16,12 @@ At this point you know how to use functions to organize code and how to use buil
 The next step is **object-oriented programming**, which uses programmer-defined types to organize both code and data.
 
 Object-oriented programming is a big topic, so we will proceed gradually.
-In this chapter, we'll start with code that is not idiomatic -- that is, it is not the kind of code experienced programmers write -- but it is a good place to start.
+In this chapter, we'll start with code that is not idiomatic, that is, it is not the kind of code experienced programmers write, but it is a good place to start.
 In the next two chapters, we will use additional features to write more idiomatic code.
 
 ## Programmer-defined types
 
-We have used many of Python's built-in types -- now we will define a new type.
+We have used many of Python's built-in types. Now we will define a new type.
 As a first example, we'll create a type called `Time` that represents a time of day.
 A programmer-defined type is also called a **class**.
 A class definition looks like this:
@@ -83,7 +83,7 @@ The following diagram shows the state of `lunch` and its attributes after these 
 
 The variable `lunch` refers to a `Time` object, which contains three attributes. 
 Each attribute refers to an integer.
-A state diagram like this -- which shows an object and its attributes -- is called an **object diagram**.
+A state diagram like this, which shows an object and its attributes, is called an **object diagram**.
 
 You can read the value of an attribute using the dot operator.
 
@@ -289,7 +289,7 @@ False
 ```
 
 You might expect `==` to yield `True` because the objects contain the same data.
-But for programmer-defined classes, the default behavior of the `==` operator is the same as the `is` operator -- it checks identity, not equivalence.
+But for programmer-defined classes, the default behavior of the `==` operator is the same as the `is` operator. It checks identity, not equivalence.
 
 ## Pure functions
 
@@ -355,7 +355,7 @@ print_time(end)
 The result is not a valid time.
 The problem is that `increment_time` does not deal with cases where the number of seconds or minutes adds up to more than `60`.
 
-Here's an improved version that checks whether `second` exceeds or equals `60` -- if so, it increments `minute` -- then checks whether `minute` exceeds or equals `60` -- if so, it increments `hour`.
+Here's an improved version that checks whether `second` exceeds or equals `60`. If so, it increments `minute`, then checks whether `minute` exceeds or equals `60`. If so, it increments `hour`.
 
 ```python
 def increment_time(time, hours, minutes, seconds):
@@ -461,22 +461,22 @@ print_time(end)
 
 This section demonstrates a program development plan I call **prototype and patch**.
 We started with a simple prototype that worked correctly for the first example.
-Then we tested it with more difficult examples -- when we found an error, we modified the program to fix it, like putting a patch on tire with a puncture.
+Then we tested it with more difficult examples. When we found an error, we modified the program to fix it, like putting a patch on tire with a puncture.
 
 This approach can be effective, especially if you don't yet have a deep understanding of the problem.
-But incremental corrections can generate code that is unnecessarily complicated -- since it deals with many special cases -- and unreliable -- since it is hard to know if you have
+But incremental corrections can generate code that is unnecessarily complicated, since it deals with many special cases, and unreliable, since it is hard to know if you have
 found all the errors.
 
 ## Design-first development
 
 An alternative plan is **design-first development**, which involves more planning before prototyping. In a design-first process, sometimes a high-level insight into the problem makes the programming much easier.
 
-In this case, the insight is that we can think of a `Time` object as a three-digit number in base 60 -- also known as sexagesimal.
+In this case, the insight is that we can think of a `Time` object as a three-digit number in base 60, also known as sexagesimal.
 The `second` attribute is the "ones column", the `minute` attribute is the "sixties column",
 and the `hour` attribute is the "thirty-six hundreds column".
 When we wrote `increment_time`, we were effectively doing addition in base 60, which is why we had to carry from one column to the next.
 
-This observation suggests another approach to the whole problem -- we can convert `Time` objects to integers and take advantage of the fact that Python knows how to do integer arithmetic.
+This observation suggests another approach to the whole problem. We can convert `Time` objects to integers and take advantage of the fact that Python knows how to do integer arithmetic.
 
 Here is a function that converts from a `Time` to an integer.
 
@@ -504,7 +504,7 @@ time_to_int(time)
 3661
 ```
 
-And here's a function that goes in the other direction -- converting an integer to a `Time` object -- using the `divmod` function.
+And here's a function that goes in the other direction, converting an integer to a `Time` object, using the `divmod` function.
 
 ```python
 def int_to_time(seconds):
@@ -553,13 +553,13 @@ In some ways, converting from base 60 to base 10 and back is harder than
 just dealing with times. Base conversion is more abstract; our intuition
 for dealing with time values is better.
 
-But if we have the insight to treat times as base 60 numbers -- and invest the effort to write the conversion functions `time_to_int` and `int_to_time` -- we get a program that is shorter, easier to read and debug, and more reliable.
+But if we have the insight to treat times as base 60 numbers, and invest the effort to write the conversion functions `time_to_int` and `int_to_time`, we get a program that is shorter, easier to read and debug, and more reliable.
 
 It is also easier to add features later. For example, imagine subtracting two `Time` objects to find the duration between them.
 The naive approach is to implement subtraction with borrowing.
 Using the conversion functions is easier and more likely to be correct.
 
-Ironically, sometimes making a problem harder -- or more general -- makes it easier, because there are fewer special cases and fewer opportunities for error.
+Ironically, sometimes making a problem harder, or more general, makes it easier, because there are fewer special cases and fewer opportunities for error.
 
 ## Debugging
 
@@ -627,7 +627,7 @@ A style of programming that uses objects to organize code and data.
  A programmer-defined type. A class definition creates a new class object.
 
 **class object:**
-An object that represents a class -- it is the result of a class definition.
+An object that represents a class. It is the result of a class definition.
 
 **instantiation:**
 The process of creating an object that belongs to a class.
@@ -683,19 +683,19 @@ Consider asking:
 
 * "What are the pros and cons of pure functions compared to impure functions?"
 
-Because we are just getting started with object oriented programming, the code in this chapter is not idiomatic -- it is not the kind of code experienced programmers write.
+Because we are just getting started with object oriented programming, the code in this chapter is not idiomatic. It is not the kind of code experienced programmers write.
 If you ask a virtual assistant for help with the exercises, you will probably see features we have not covered yet.
 In particular, you are likely to see a method called `__init__` used to initialize the attributes of an instance.
 
 If these features make sense to you, go ahead and use them.
-But if not, be patient -- we will get there soon.
+But if not, be patient. We will get there soon.
 In the meantime, see if you can solve the following exercises using only the features we have covered so far.
 
 Also, in this chapter we saw one example of a format specifier. For more information, ask "What format specifiers can be used in a Python f-string?"
 
 ### Exercise
 
-Write a function called `subtract_time` that takes two `Time` objects and returns the interval between them in seconds -- assuming that they are two times during the same day.
+Write a function called `subtract_time` that takes two `Time` objects and returns the interval between them in seconds, assuming that they are two times during the same day.
 
 ### Exercise
 
@@ -717,7 +717,7 @@ def is_after(t1, t2):
 
 ### Exercise
 
-Here's a definition for a `Date` class that represents a date -- that is, a year, month, and day of the month.
+Here's a definition for a `Date` class that represents a date, that is, a year, month, and day of the month.
 
 ```python
 class Date:

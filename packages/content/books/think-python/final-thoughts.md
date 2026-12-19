@@ -44,13 +44,13 @@ As you work on more complex programs, you will encounter new challenges.
 You might find it helpful to review the sections in this book about debugging.
 In particular, remember the Six R's of debugging from [Chapter 12](text-analysis-and-generation.md#debugging): reading, running, ruminating, rubber-ducking, retreating, and resting.
 
-This book suggests tools to help with debugging, including the `print` and `repr` functions, the `structshape` function in [Chapter 11](tuples.md#debugging) -- and the built-in functions `isinstance`, `hasattr`, and `vars` in [Chapter 14](classes-and-functions.md#debugging).
+This book suggests tools to help with debugging, including the `print` and `repr` functions, the `structshape` function in [Chapter 11](tuples.md#debugging), and the built-in functions `isinstance`, `hasattr`, and `vars` in [Chapter 14](classes-and-functions.md#debugging).
 
 It also suggests tools for testing programs, including the `assert` statement, the `doctest` module, and the `unittest` module.
 Including tests in your programs is one of the best ways to prevent and detect errors, and save time debugging.
 
 But the best kind of debugging is the kind you don't have to do.
-If you use an incremental development process as described in [Chapter 6](return-values.md#incremental-development) -- and test as you go -- you will make fewer errors and find them more quickly when you do.
+If you use an incremental development process as described in [Chapter 6](return-values.md#incremental-development), and test as you go, you will make fewer errors and find them more quickly when you do.
 Also, remember encapsulation and generalization from [Chapter 4](functions-and-interfaces.md#encapsulation-and-generalization), which is particularly useful when you are developing code in Jupyter notebooks.
 
 Throughout this book, I've suggested ways to use virtual assistants to help you learn, program, and debug.
@@ -66,7 +66,7 @@ But the cognitive work you do to compose a prompt and interpret the response can
 
 As you gain programming experience, you might want to explore other development environments.
 I think Jupyter notebooks are a good place to start, but they are relatively new and not as widely-used as conventional integrated development environments (IDE).
-For Python, the most popular IDEs include PyCharm and Spyder -- and Thonny, which is often recommended for beginners.
+For Python, the most popular IDEs include PyCharm and Spyder, and Thonny, which is often recommended for beginners.
 Other IDEs, like Visual Studio Code and Eclipse, work with other programming languages as well.
 Or, as a simpler alternative, you can write Python programs using any text editor you like.
 
