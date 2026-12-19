@@ -21,6 +21,43 @@ export const BOOK_CODE_META = /^(?:\s*(?:numbers(?:=\d+)?|title="[^"]*"))*\s*$/;
 // The picture files a chapter may show
 export const BOOK_PICTURE_EXTENSIONS = ['.svg', '.png', '.jpg', '.jpeg', '.gif', '.webp'] as const;
 
+// A live example (```demo, a fence of its own with no words after it): a
+// small page's HTML and CSS, which the reader shows in tabs the reader may
+// edit, with the page they make in a sandboxed frame beside them. The fence
+// holds JSON of this shape; `tab` is the tab that opens first, HTML when it
+// names none. A picture the page names (`images/dog.jpg`, a `url()` in the
+// CSS) is a file of the book, at that path from the book's folder.
+export interface BookDemo {
+  html: string;
+  css: string;
+  tab?: 'html' | 'css';
+}
+
+export const BOOK_DEMO_LANG = 'demo';
+
+// A demo fence's JSON read, or what is wrong with it
+export function parseBookDemo(text: string): { demo: BookDemo } | { error: string } {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    return { error: 'a demo holds JSON: {"html": "...", "css": "...", "tab": "css"}' };
+  }
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
+    return { error: 'a demo is an object with html and css' };
+  }
+  const demo = raw as Record<string, unknown>;
+  const unknown = Object.keys(demo).find((key) => !['html', 'css', 'tab'].includes(key));
+  if (unknown) return { error: `a demo has no "${unknown}": only html, css and tab` };
+  if (typeof demo.html !== 'string' || typeof demo.css !== 'string') {
+    return { error: 'a demo needs its html and its css, each a text (empty when it has none)' };
+  }
+  if (demo.tab !== undefined && demo.tab !== 'html' && demo.tab !== 'css') {
+    return { error: 'a demo opens on its html or its css tab' };
+  }
+  return { demo: demo as unknown as BookDemo };
+}
+
 export interface BookChapter {
   // The file's name without .md, and the chapter's address
   name: string;
