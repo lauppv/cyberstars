@@ -54,6 +54,7 @@ import { PlaygroundLesson } from '../components/terminal/playground/PlaygroundLe
 import { confirmLeave } from '../components/terminal/files/leaveGuard';
 import type { OpenFileState } from '../components/terminal/files/FilePanel';
 import { MarkdownRenderer } from '../components/markdown/MarkdownRenderer';
+import { LessonBookLink } from '../components/books/LessonBookLink';
 import { TerminalRuns } from '../components/terminal/git/TerminalRuns';
 import { PreviewCourseContext } from '../components/web/previewCell';
 import { EmbeddedOutput } from '../components/embedded/EmbeddedOutput';
@@ -931,6 +932,8 @@ export function LessonPage() {
               </PreviewCourseContext.Provider>
             </VisualSteps.Provider>
           </div>
+
+          <LessonBookLink course={category} lesson={lesson} />
 
           {/* Real links, so a search engine goes from lesson to lesson as a
               student does; with no lesson on that side, a disabled button */}

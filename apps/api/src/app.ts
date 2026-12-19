@@ -32,6 +32,7 @@ import visitsRoutes from './routes/visits.routes.js';
 import runsRoutes from './routes/runs.routes.js';
 import projectsRoutes from './routes/projects.routes.js';
 import embeddedRoutes from './routes/embedded.routes.js';
+import booksRoutes from './routes/books.routes.js';
 import practiceRoutes from './routes/practice.routes.js';
 import { PRACTICE_API_PATH } from '@cyberstars/shared/practice';
 import { isGuestId } from './services/guest-id.js';
@@ -95,6 +96,7 @@ app.use('/api/visits', visitsRoutes);
 app.use('/api/runs', runsRoutes);
 app.use('/api/projects', projectsRoutes);
 app.use('/api/embedded', embeddedRoutes);
+app.use('/api/books', booksRoutes);
 
 // The server's clock, which deploy.sh also asks to know the new backend is up.
 // No auth, no DB, cache-busting headers.

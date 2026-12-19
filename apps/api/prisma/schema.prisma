@@ -129,6 +129,7 @@ model User {
 
   progress           UserLessonProgress[]
   savedCode          UserSavedCode[]
+  bookmarks          UserBookmark[]
   tickets            SupportTicket[]
   supportMessages    SupportMessage[]
   dailyPicks         DailyPick[]
@@ -751,6 +752,28 @@ model UserSavedCode {
   @@unique([userId, courseKey, lessonSlug, language])
   @@index([userId])
   @@map("user_saved_code")
+}
+
+// Where a reader stopped in a book (#828): the chapter, and the block at the
+// top of the page they saw last (a paragraph, a heading, a listing), counted
+// from 0. Never a page number: a page is not the same on a phone and on a
+// laptop. One per book; gone with the account.
+model UserBookmark {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  book      String   @db.VarChar(100)
+  chapter   String   @db.VarChar(100)
+  block     Int
+  // The tab that saved it and the save's number there: a late save of the
+  // same tab is dropped
+  writer    String?  @db.VarChar(36)
+  seq       Int      @default(0)
+  updatedAt DateTime @default(now()) @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, book])
+  @@map("user_bookmarks")
 }
 
 // One page a visitor saw today. The visitor is a hash of their IP and browser
