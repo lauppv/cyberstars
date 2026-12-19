@@ -25,10 +25,13 @@ export function UpdatesCarousel({
   updates,
   lang,
   empty = '',
+  framed = true,
 }: {
   updates: readonly UpdateDTO[];
   lang: 'en' | 'ro';
   empty?: string;
+  // In a panel of its own; without, it lies on the page with no border
+  framed?: boolean;
 }) {
   const { t } = useTranslation();
   const [at, setAt] = useState(0);
@@ -61,7 +64,7 @@ export function UpdatesCarousel({
       {/* The content lies over the card, so beside other cards it takes the row's
         height and never makes it taller; alone it keeps its own */}
       <section
-        className={`relative h-[240px] @3xl:h-auto @3xl:min-h-[240px] panel rounded-[var(--radius-lg)] overflow-hidden ${total > 0 ? 'card-glow' : ''}`}
+        className={`relative h-[240px] @3xl:h-auto @3xl:min-h-[240px] overflow-hidden ${framed ? `panel rounded-[var(--radius-lg)] ${total > 0 ? 'card-glow' : ''}` : ''}`}
         aria-roledescription="carousel"
         aria-label={t('home.updates.title')}
         onClick={(e) => {
@@ -76,7 +79,7 @@ export function UpdatesCarousel({
           if (e.key === 'ArrowRight') go(at + 1);
         }}
       >
-        <div className="absolute inset-0 p-5 flex flex-col gap-3">
+        <div className={`absolute inset-0 ${framed ? 'p-5' : ''} flex flex-col gap-3`}>
           <div className="flex items-center gap-2">
             <h3 className="m-0 flex-1 min-w-0 text-[14px] font-semibold flex items-center gap-2">
               <span className="w-7 h-7 rounded-full bg-[var(--accent)]/15 text-[var(--accent)] flex items-center justify-center flex-shrink-0">
@@ -232,7 +235,7 @@ function Slide({ update, lang, shown }: { update: UpdateDTO; lang: 'en' | 'ro'; 
   );
 }
 
-export function UpdateModal({
+function UpdateModal({
   update,
   lang,
   onClose,
