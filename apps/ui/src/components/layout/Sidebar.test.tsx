@@ -79,7 +79,7 @@ beforeEach(() => {
 });
 
 describe('Sidebar', () => {
-  it('shows a guest only Courses, Algorithms, Projects, the Almanac and a sign in link', () => {
+  it('shows a guest only Courses, Algorithms, Projects, the Almanac, the Books and a sign in link', () => {
     renderSidebar();
     const links = screen
       .getAllByRole('link')
@@ -91,6 +91,7 @@ describe('Sidebar', () => {
       'Algorithms',
       'Projects',
       'Almanac',
+      'Books',
       'Sign in',
     ]);
   });
@@ -114,7 +115,7 @@ describe('Sidebar', () => {
     );
     expect(groups).toEqual([
       ['Dashboard', 'Courses', 'Algorithms', 'Projects', 'Progress'],
-      ['Almanac', 'LaniakeaBeta', 'Leaderboard'],
+      ['Almanac', 'Books', 'LaniakeaBeta', 'Leaderboard'],
       ['Messages', 'Connections'],
       ['Tutor'],
     ]);
@@ -249,6 +250,23 @@ describe('Sidebar', () => {
     expect(h.canAccess).toHaveBeenCalledWith('projects', user?.role, expect.any(Boolean));
     expect(screen.queryByRole('link', { name: /Projects/ })).toBeNull();
     expect(screen.getByText('Projects').parentElement).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  it.each([
+    ['a student', USER],
+    ['a guest', null],
+  ])('leaves the Books out for %s the feature rule keeps out', (_who, user) => {
+    h.auth = { user };
+    h.canAccess.mockImplementation((key) => key !== 'books');
+    renderSidebar();
+    expect(h.canAccess).toHaveBeenCalledWith('books', user?.role, expect.any(Boolean));
+    expect(screen.queryByText('Books')).toBeNull();
+  });
+
+  it('leads to the Books whoever the feature rule lets in', () => {
+    h.auth = { user: { ...USER, role: 'ADMIN' } };
+    renderSidebar();
+    expect(screen.getByRole('link', { name: 'Books' })).toHaveAttribute('href', '/books');
   });
 
   it('opens Projects, still coming soon in preview, to whoever the feature rule lets in', () => {

@@ -10,6 +10,7 @@ import {
   Gauge,
   House,
   Library,
+  BookMarked,
   Lock,
   LifeBuoy,
   LogIn,
@@ -415,6 +416,10 @@ export function Sidebar({
 
         <Section>
           <NavItem to="/almanac" icon={Library} label={t('nav.almanac')} onNavigate={onNavigate} />
+          {/* Only for whoever the feature rule lets in while in preview */}
+          {canAccessFeature('books', user?.role, isProd) && (
+            <NavItem to="/books" icon={BookMarked} label={t('nav.books')} onNavigate={onNavigate} />
+          )}
           {user && <LaniakeaItem badge={sections.laniakea} onNavigate={onNavigate} />}
           {user &&
             (canAccessFeature('leaderboard', user.role, isProd) ? (
