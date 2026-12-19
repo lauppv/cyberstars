@@ -482,9 +482,8 @@ class Writer {
         return this.terms(element);
       case 'DETAILS': {
         const summary = element.querySelector(':scope > summary');
-        const rest = new Writer(this.chapter, this.inCell);
         summary?.remove();
-        return [...(summary ? [this.heading(summary, 3)] : []), ...rest.blocks(element)];
+        return [...(summary ? [this.heading(summary, 3)] : []), ...this.blocks(element)];
       }
       case 'FORM':
         return [this.checklist(element)];
