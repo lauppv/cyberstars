@@ -9,6 +9,7 @@ import { PageContainer, PageLoading } from '../../components/layout/PageContaine
 import { EmptyState } from '../../components/ui/EmptyState';
 import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
 import { BookText, type BookMath } from '../../components/books/BookText';
+import { BookLinkContext, chapterTarget, decodeId } from '../../components/books/bookLinks';
 import {
   blockOfId,
   blocksOf,
@@ -23,6 +24,7 @@ import { useAuth } from '../../context/AuthContext';
 import { fetchChapter } from '../../services/booksService';
 import { NotFoundPage } from '../NotFoundPage';
 import { BookSources } from './BookSources';
+import { ChapterAside, type AsideTarget } from './ChapterAside';
 import { canReadBooks, useBooks } from './useBooks';
 import './BooksPage.css';
 
@@ -198,12 +200,7 @@ function ChapterReader({ book, index }: { book: Book; index: number }) {
   useLayoutEffect(() => {
     if (!pages.length || !hash || followedRef.current === key) return;
     followedRef.current = key;
-    let id = hash.slice(1);
-    try {
-      id = decodeURIComponent(id);
-    } catch {
-      // kept as written
-    }
+    const id = decodeId(hash.slice(1));
     const block = blockOfId(blocksRef.current, id);
     if (block === -1) return;
     show(pageOf(pages, block));
@@ -211,6 +208,20 @@ function ChapterReader({ book, index }: { book: Book; index: number }) {
       ?.querySelector(`[id="${id.replace(/["\\]/g, '\\$&')}"]`)
       ?.scrollIntoView?.({ block: 'nearest' });
   }, [key, hash, pages, show]);
+
+  // A link to another chapter shows its section beside the page, which stays
+  // where it is; one to this chapter is the page's own (above)
+  const [aside, setAside] = useState<AsideTarget | null>(null);
+  const closeAside = useCallback(() => setAside(null), []);
+  const onLink = useCallback(
+    (href: string) => {
+      const to = chapterTarget(href, book.name);
+      if (!to || to.chapter === chapter.name) return false;
+      setAside(to);
+      return true;
+    },
+    [book.name, chapter.name],
+  );
 
   const goNext = useCallback(() => {
     if (page < pages.length - 1) show(page + 1);
@@ -269,66 +280,81 @@ function ChapterReader({ book, index }: { book: Book; index: number }) {
         }}
       />
       <div className="chapter">
-        {loaded === 'failed' ? (
-          <PageContainer width="narrow">
-            <EmptyState
-              icon={BookMarked}
-              title={t('books.chapterFailed')}
-              action={
+        <div className="chapter-main">
+          {loaded === 'failed' ? (
+            <PageContainer width="narrow">
+              <EmptyState
+                icon={BookMarked}
+                title={t('books.chapterFailed')}
+                action={
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => {
+                      setLoaded(null);
+                      setAttempt((n) => n + 1);
+                    }}
+                  >
+                    {t('books.retry')}
+                  </button>
+                }
+              />
+            </PageContainer>
+          ) : loaded === null ? (
+            <div className="chapter-loading">
+              <LoadingSpinner />
+            </div>
+          ) : (
+            <>
+              <article
+                ref={textRef}
+                className="chapter-text book-text"
+                aria-label={chapter.title}
+                onPointerDown={onPointerDown}
+                onPointerUp={onPointerUp}
+                onPointerCancel={() => (swipe.current = null)}
+              >
+                <BookLinkContext value={onLink}>
+                  <BookText text={loaded.text} book={book.name} math={loaded.math} />
+                </BookLinkContext>
+                <BookSources book={book} chapter={chapter} />
+              </article>
+              <nav className="chapter-turns" aria-label={t('books.pages')}>
                 <button
                   type="button"
                   className="btn btn-secondary btn-sm"
-                  onClick={() => {
-                    setLoaded(null);
-                    setAttempt((n) => n + 1);
-                  }}
+                  onClick={goPrevious}
+                  disabled={atStart}
+                  aria-label={page === 0 ? t('books.previousChapter') : t('books.previousPage')}
                 >
-                  {t('books.retry')}
+                  <ChevronLeft size={16} aria-hidden="true" />
                 </button>
-              }
-            />
-          </PageContainer>
-        ) : loaded === null ? (
-          <div className="chapter-loading">
-            <LoadingSpinner />
-          </div>
-        ) : (
-          <>
-            <article
-              ref={textRef}
-              className="chapter-text book-text"
-              aria-label={chapter.title}
-              onPointerDown={onPointerDown}
-              onPointerUp={onPointerUp}
-              onPointerCancel={() => (swipe.current = null)}
-            >
-              <BookText text={loaded.text} book={book.name} math={loaded.math} />
-              <BookSources book={book} chapter={chapter} />
-            </article>
-            <nav className="chapter-turns" aria-label={t('books.pages')}>
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                onClick={goPrevious}
-                disabled={atStart}
-                aria-label={page === 0 ? t('books.previousChapter') : t('books.previousPage')}
-              >
-                <ChevronLeft size={16} aria-hidden="true" />
-              </button>
-              <span className="chapter-page" aria-live="polite">
-                {t('books.pageOf', { page: page + 1, pages: Math.max(pages.length, 1) })}
-              </span>
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                onClick={goNext}
-                disabled={atEnd}
-                aria-label={page >= pages.length - 1 ? t('books.nextChapter') : t('books.nextPage')}
-              >
-                <ChevronRight size={16} aria-hidden="true" />
-              </button>
-            </nav>
-          </>
+                <span className="chapter-page" aria-live="polite">
+                  {t('books.pageOf', { page: page + 1, pages: Math.max(pages.length, 1) })}
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={goNext}
+                  disabled={atEnd}
+                  aria-label={
+                    page >= pages.length - 1 ? t('books.nextChapter') : t('books.nextPage')
+                  }
+                >
+                  <ChevronRight size={16} aria-hidden="true" />
+                </button>
+              </nav>
+            </>
+          )}
+        </div>
+        {aside && (
+          <ChapterAside
+            book={book}
+            reading={chapter.name}
+            target={aside}
+            onTarget={setAside}
+            onClose={closeAside}
+          />
         )}
       </div>
     </>

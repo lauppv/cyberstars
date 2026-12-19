@@ -1039,7 +1039,10 @@
     "previousPage": "Pagina anterioară",
     "nextPage": "Pagina următoare",
     "previousChapter": "Capitolul anterior",
-    "nextChapter": "Capitolul următor"
+    "nextChapter": "Capitolul următor",
+    "aside": "{{chapter}}, lângă pagină",
+    "openChapter": "Deschide capitolul",
+    "closeAside": "Închide"
   },
   "lesson": {
     "difficulty": {

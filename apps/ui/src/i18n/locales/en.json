@@ -994,7 +994,10 @@
     "previousPage": "Previous page",
     "nextPage": "Next page",
     "previousChapter": "Previous chapter",
-    "nextChapter": "Next chapter"
+    "nextChapter": "Next chapter",
+    "aside": "{{chapter}}, beside the page",
+    "openChapter": "Open the chapter",
+    "closeAside": "Close"
   },
   "lesson": {
     "difficulty": {

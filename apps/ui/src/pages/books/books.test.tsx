@@ -101,7 +101,9 @@ beforeEach(() => {
   h.chapter
     .mockReset()
     .mockImplementation((_book: string, chapter: string) =>
-      Promise.resolve(`# Chapter ${chapter}\n\nSome text.\n\n## Later\n\nMore.`),
+      Promise.resolve(
+        `# Chapter ${chapter}\n\nSee [three's end](three.md#later) and [me](${chapter}.md#later).\n\n## Later\n\nMore, [here](#later), [one](one.md) and [two](two.md#later).`,
+      ),
     );
 });
 
@@ -303,6 +305,89 @@ describe('a chapter', () => {
     open('/books/py-book/one');
     fireEvent.click(await screen.findByRole('button', { name: 'Try again' }));
     expect(await screen.findByRole('heading', { name: 'Chapter one' })).toBeInTheDocument();
+  });
+});
+
+describe('another chapter beside the page', () => {
+  async function openAside() {
+    open('/books/py-book/two');
+    await screen.findByRole('heading', { name: 'Chapter two' });
+    const link = screen.getByRole('link', { name: "three's end" });
+    link.focus();
+    fireEvent.click(link);
+    return {
+      aside: await screen.findByRole('complementary', { name: 'Three, beside the page' }),
+      link,
+    };
+  }
+
+  it('shows the section a link names, the page staying where it is', async () => {
+    const { aside } = await openAside();
+    expect(where).toBe('/books/py-book/two');
+    expect(await within(aside).findByRole('heading', { name: 'Later' })).toBeVisible();
+    expect(within(aside).queryByRole('heading', { name: 'Chapter three' })).toBeNull();
+    expect(within(aside).getByRole('link', { name: 'Open the chapter' })).toHaveAttribute(
+      'href',
+      '/books/py-book/three#later',
+    );
+    expect(aside).toHaveFocus();
+    expect(screen.getByRole('heading', { name: 'Chapter two' })).toBeInTheDocument();
+  });
+
+  it('follows its own links there, and one to the chapter being read on the page', async () => {
+    const { aside } = await openAside();
+    await within(aside).findByRole('heading', { name: 'Later' });
+    fireEvent.click(within(aside).getByRole('link', { name: 'one' }));
+    const one = await screen.findByRole('complementary', { name: 'One, beside the page' });
+    expect(await within(one).findByRole('heading', { name: 'Chapter one' })).toBeVisible();
+    fireEvent.click(within(one).getAllByRole('link', { name: 'here' })[0]);
+    expect(within(one).queryByRole('heading', { name: 'Chapter one' })).toBeNull();
+    expect(within(one).getByRole('heading', { name: 'Later' })).toBeVisible();
+    fireEvent.click(within(one).getAllByRole('link', { name: 'two' })[0]);
+    expect(screen.queryByRole('complementary')).toBeNull();
+    expect(where).toBe('/books/py-book/two#later');
+  });
+
+  it('leaves a link to the page it is on, and a click with a key held, to the page', async () => {
+    open('/books/py-book/two');
+    await screen.findByRole('heading', { name: 'Chapter two' });
+    fireEvent.click(screen.getAllByRole('link', { name: 'me' })[0]);
+    expect(where).toBe('/books/py-book/two#later');
+    fireEvent.click(screen.getByRole('link', { name: "three's end" }), { ctrlKey: true });
+    expect(screen.queryByRole('complementary')).toBeNull();
+  });
+
+  it('closes with its X, Escape or a tap beside it, giving the focus back', async () => {
+    const first = await openAside();
+    fireEvent.click(within(first.aside).getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('complementary')).toBeNull();
+    expect(first.link).toHaveFocus();
+    fireEvent.click(first.link);
+    await screen.findByRole('complementary');
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('complementary')).toBeNull();
+    fireEvent.click(first.link);
+    await screen.findByRole('complementary');
+    fireEvent.click(document.querySelector('.chapter-aside-backdrop')!);
+    expect(screen.queryByRole('complementary')).toBeNull();
+  });
+
+  it('opens the chapter in full from its link', async () => {
+    const { aside } = await openAside();
+    fireEvent.click(within(aside).getByRole('link', { name: 'Open the chapter' }));
+    expect(await screen.findByRole('heading', { name: 'Chapter three' })).toBeInTheDocument();
+    expect(where).toBe('/books/py-book/three#later');
+    expect(screen.queryByRole('complementary')).toBeNull();
+  });
+
+  it('says when the section fails to load, and tries again', async () => {
+    open('/books/py-book/two');
+    await screen.findByRole('heading', { name: 'Chapter two' });
+    h.chapter.mockRejectedValueOnce(new Error('down'));
+    fireEvent.click(screen.getByRole('link', { name: "three's end" }));
+    const aside = await screen.findByRole('complementary');
+    fireEvent.click(await within(aside).findByRole('button', { name: 'Try again' }));
+    expect(await within(aside).findByRole('heading', { name: 'Later' })).toBeVisible();
   });
 });
 

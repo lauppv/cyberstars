@@ -173,10 +173,127 @@
 }
 
 /* ===== A chapter: the text in pages the size of the screen ===== */
+/* The page, and beside it another chapter's section a link opened. The
+   room is measured on the chapter, not the window, since the sidebar and the
+   tutor take some of it */
 .chapter {
   display: flex;
-  flex-direction: column;
   height: calc(100dvh - 3rem);
+  container-type: inline-size;
+}
+
+.chapter-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.chapter-aside {
+  width: 400px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border);
+  background: var(--bg2);
+}
+
+.chapter-aside:focus-visible {
+  outline: none;
+}
+
+.chapter-aside-backdrop {
+  display: none;
+}
+
+/* Too narrow for both: a sheet from the bottom over the page */
+@container (max-width: 899px) {
+  .chapter-aside {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 41;
+    width: auto;
+    height: 70%;
+    border-left: none;
+    border-top: 1px solid var(--border);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    box-shadow: 0 -8px 32px #0008;
+  }
+
+  .chapter-aside-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: #0006;
+  }
+}
+
+.chapter-aside-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.chapter-aside-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chapter-aside-close {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: var(--text3);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.chapter-aside-close:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.chapter-aside-text {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 20px 24px;
+  font-size: 14px;
+}
+
+/* The section's first block starts at the panel's top */
+.chapter-aside-text > :not([hidden]) {
+  margin-top: 0;
+}
+
+.chapter-aside-text > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 1em;
+}
+
+.chapter-aside-note {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  font-size: 13px;
+  color: var(--text2);
 }
 
 .chapter-loading {
