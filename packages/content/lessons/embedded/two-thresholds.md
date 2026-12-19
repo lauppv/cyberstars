@@ -1,5 +1,5 @@
 ```message
-Omar: The light works! But in the evening there were small clouds of dust, and Dusty blinked at me the whole time. On, off, on, off. Is that a secret message?
+Omar: Dusty got through the storm! But in the evening there were small clouds of dust, and Dusty blinked at me the whole time. On, off, on, off. And it hopped like a rabbit: drive, stop, drive, stop. Is that a secret message?
 ```
 
 No message. It's the line you drew. At dusk the light is **near** 300 for a long time.
@@ -17,8 +17,8 @@ it gets a tiny bit lighter. Do you get up and turn it off? No. You wait until it
 
 Dusty can do the same with two lines:
 
-- below 300: turn the light **on**
-- above 400: turn the light **off**
+- below 300: stop, and turn the light **on**
+- above 400: turn the light **off**, and drive
 - between them: **leave it as it is**
 
 The last line is the whole trick. Between 300 and 400 there is no single right answer. It
@@ -59,20 +59,24 @@ limits the program writes nothing, and so `heating` keeps its old value.
 ### How far apart?
 
 As far as the disturbance is big. If the clouds move the number by 50, a gap of 20
-doesn't help. If the gap is too big, Dusty turns its light off only at noon. Here the
+doesn't help. If the gap is too big, Dusty waits for noon before it drives on. Here the
 clouds change it by about 80, so 100 is a good gap.
 
 ---
 
-## Mission: No More Blinking
+## Mission: No More Hopping
 
-Look at the light about ten times a second. Turn the LED on when the reading is below
-**300**, and off only when it is above **400**.
+Your program has the `drive()` function from Part 3 ready. Look at the light about ten
+times a second:
+
+- When the reading is below **300**, stop the wheels and turn the LED on.
+- When it is above **400**, turn the LED off and drive with `drive(200, 200)`.
+- Between them, change nothing.
 
 **Expected result**
 
-The light comes on once in the evening and goes off once in the morning, whatever the
-clouds do.
+In the evening Dusty stops once and its light comes on. In the morning the light goes off
+once and Dusty drives on, whatever the clouds do.
 
 ```found-in
 Two limits keep machines calm, and people don't even notice them.

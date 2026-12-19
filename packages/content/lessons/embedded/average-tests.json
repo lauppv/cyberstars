@@ -5,7 +5,7 @@
       "visible": true,
       "scenario": {
         "seconds": 5,
-        "devices": ["lightSensor"],
+        "devices": ["lightSensor", "motors"],
         "light": [
           {
             "at": 0.0,
@@ -135,6 +135,24 @@
           "value": 512,
           "within": 30,
           "label": "The number stays close to 512 in spite of the dust"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.5,
+          "from": 1.2,
+          "to": 1.9,
+          "within": 0.04,
+          "label": "Dusty drives at an even speed, half its power"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.5,
+          "from": 3.2,
+          "to": 3.9,
+          "within": 0.04,
+          "label": "Dusty keeps the same even speed"
         }
       ]
     },
@@ -144,7 +162,7 @@
       "scenario": {
         "seconds": 5,
         "seed": 4,
-        "devices": ["lightSensor"],
+        "devices": ["lightSensor", "motors"],
         "light": [
           {
             "at": 0.0,
@@ -310,6 +328,24 @@
           "value": 512,
           "within": 30,
           "label": "The number stays close to 512 in spite of the dust"
+        },
+        {
+          "kind": "duty",
+          "pin": 6,
+          "duty": 0.5,
+          "from": 2.2,
+          "to": 2.9,
+          "within": 0.04,
+          "label": "Dusty drives at an even speed, half its power"
+        },
+        {
+          "kind": "duty",
+          "pin": 6,
+          "duty": 0.5,
+          "from": 4.2,
+          "to": 4.9,
+          "within": 0.04,
+          "label": "Dusty keeps the same even speed"
         }
       ]
     },
@@ -318,7 +354,7 @@
       "scenario": {
         "seconds": 5,
         "seed": 7,
-        "devices": ["lightSensor"],
+        "devices": ["lightSensor", "motors"],
         "light": [
           {
             "at": 0.0,
@@ -436,6 +472,15 @@
           "value": 256,
           "within": 30,
           "label": "In the evening the number stays close to 256"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.25,
+          "from": 2.2,
+          "to": 2.9,
+          "within": 0.04,
+          "label": "In the evening Dusty drives evenly at a quarter of its power"
         }
       ]
     }

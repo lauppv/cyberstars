@@ -1,6 +1,8 @@
 ```message
-Omar: I tested the new switch on a real button today. Sometimes I press once and the light goes on and off again. It worked perfectly in your simulator!
-Ines: Ah. I think the simulator was too kind to you. Real buttons shake.
+Ines: Space agencies often keep a twin of a rover on Earth, to try programs before they go up. I put your switch on Dusty's twin: one press and it drives, the next press and it stops.
+Ines: Today I pressed once, and it started and stopped by itself. Then it didn't stop, and it nearly hit a rock!
+Omar: But it worked perfectly in your simulator.
+Ines: The simulator was too kind to you. Real buttons shake.
 ```
 
 Ines is right, and it is time to tell you. In the last lessons the button on your screen
@@ -66,21 +68,23 @@ next press.
 
 ---
 
-## Mission: Count Every Press Once
+## Mission: One Press, One Change
 
-Count how many times the button is pressed. At each press, send the new number:
+Ines tests the twin in the Mars Yard, a field of red sand and rocks. A rock lies ahead of
+Dusty. Make the button work like the switch from the last lessons, but for the wheels:
 
-```text
-Presses: 1
-Presses: 2
-```
+- At the start Dusty stands still.
+- The first press starts it with `forward()`.
+- The next press stops it with `stop()`, and so on.
 
-The button bounces, when it is pressed and when it is let go. The count must still be
-right. Use 9600 baud.
+The wheel functions from the first lessons are at the bottom of your program again.
+
+It changes at the moment the press starts. The button bounces, when it is pressed and
+when it is let go. Every press must still count once.
 
 **Expected result**
 
-Five presses give five lines, from 1 to 5, and not one more.
+Press: Dusty drives. Press again: it stops in front of the rock, every time.
 
 ```found-in
 Every machine with real buttons has to deal with the bouncing.

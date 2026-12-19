@@ -83,6 +83,16 @@ describe('checkBook', () => {
     ).toEqual(['book.json: no licence with a name and a link']);
   });
 
+  it('takes a publisher, a name', () => {
+    expect(errorsOf({ json: { publisher: 'Franklin, Beedle & Associates' } })).toEqual([]);
+    expect(errorsOf({ json: { publisher: ' ' } })).toEqual([
+      'book.json: the publisher must be a name',
+    ]);
+    expect(errorsOf({ json: { publisher: ['Apress'] } })).toEqual([
+      'book.json: the publisher must be a name',
+    ]);
+  });
+
   it('takes a code licence of its own, with a name and a link', () => {
     const mit = { name: 'MIT License', url: 'https://mit-license.org/' };
     expect(errorsOf({ json: { codeLicence: mit } })).toEqual([]);

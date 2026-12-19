@@ -5,7 +5,7 @@
       "visible": true,
       "scenario": {
         "seconds": 3,
-        "devices": ["lightSensor", "temperatureSensor", "battery", "led"],
+        "devices": ["lightSensor", "temperatureSensor", "battery", "led", "motors"],
         "light": 62,
         "temperature": -19,
         "battery": 7.9
@@ -22,6 +22,11 @@
           "pin": 13,
           "from": 0.1,
           "label": "The LED is off during the day"
+        },
+        {
+          "kind": "distance",
+          "min": 1,
+          "label": "Dusty drives during the day"
         }
       ]
     },
@@ -30,7 +35,7 @@
       "visible": true,
       "scenario": {
         "seconds": 14,
-        "devices": ["lightSensor", "temperatureSensor", "battery", "led"],
+        "devices": ["lightSensor", "temperatureSensor", "battery", "led", "motors"],
         "light": [
           {
             "at": 0,
@@ -92,6 +97,18 @@
           "value": -30,
           "within": 1,
           "label": "The temperature is right"
+        },
+        {
+          "kind": "distance",
+          "min": 2,
+          "label": "Dusty drives until it gets dark"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 7.2,
+          "to": 10,
+          "label": "Dusty stops in the dark and stays stopped between 30% and 40%"
         }
       ]
     },
@@ -100,7 +117,7 @@
       "visible": true,
       "scenario": {
         "seconds": 2.5,
-        "devices": ["lightSensor", "temperatureSensor", "battery", "led"],
+        "devices": ["lightSensor", "temperatureSensor", "battery", "led", "motors"],
         "light": 10,
         "temperature": -30,
         "battery": 6.8
@@ -116,6 +133,12 @@
           "pin": 13,
           "from": 0.1,
           "label": "The LED is off to save power, even in the dark"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 0.1,
+          "label": "Dusty doesn't move"
         }
       ]
     },
@@ -123,8 +146,8 @@
       "name": "The battery runs down",
       "scenario": {
         "seconds": 6,
-        "devices": ["lightSensor", "temperatureSensor", "battery", "led"],
-        "light": 10,
+        "devices": ["lightSensor", "temperatureSensor", "battery", "led", "motors"],
+        "light": 62,
         "temperature": -30,
         "battery": [
           {
@@ -143,17 +166,21 @@
       },
       "checks": [
         {
-          "kind": "level",
-          "pin": 13,
-          "at": 1.5,
-          "level": 1,
-          "label": "In the dark the LED is on"
+          "kind": "distance",
+          "min": 0.8,
+          "label": "Dusty drives while the battery is good"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 4.3,
+          "label": "Dusty stops when the battery gets low"
         },
         {
           "kind": "neverHigh",
           "pin": 13,
-          "from": 4.3,
-          "label": "The LED goes off when the battery gets low"
+          "from": 0.1,
+          "label": "In daylight the LED stays off"
         }
       ]
     }

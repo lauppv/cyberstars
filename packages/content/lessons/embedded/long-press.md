@@ -1,5 +1,6 @@
 ```message
-Omar: We have one button and two wishes. A short press should mean "take a photo". A long press should mean "send everything you have". Is that possible?
+Ines: Parking the twin with one step for each press works well. But when I go one step too far, I can't come back! Could a short press be a step forward, and a long press a step back?
+Omar: One button and two wishes. Is that possible?
 ```
 
 One button, two meanings. Your phone does this too: a short press turns the screen off, a
@@ -68,16 +69,20 @@ long press look the same.
 
 ## Mission: Two Wishes, One Button
 
-When the button is let go, send one line:
+When the button is let go, Dusty takes one step:
 
-- `Photo` if it was held for less than half a second
-- `Send all` if it was held longer
+- a step forward if the button was held for less than half a second
+- a step back if it was held longer
 
-The button bounces, and the bouncing must not send anything. Use 9600 baud.
+A step forward is `forward()`, half a second of waiting, and `stop()`. A step back is the
+same with `backward()`. The wheel functions are at the bottom of your program.
+
+The button bounces, and the bouncing must not move Dusty. A rock lies ahead, so every
+step forward that you didn't ask for brings Dusty nearer to it.
 
 **Expected result**
 
-One line for each press, with the right meaning.
+Each press gives one step, in the right direction, when you let go.
 
 ```found-in
 When there is room for only one button, how long you press starts to matter.

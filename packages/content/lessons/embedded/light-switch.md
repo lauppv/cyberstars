@@ -1,5 +1,5 @@
 ```message
-Ines: I have to hold the button all the time to keep the light on, and I need both hands for the screws. Can it work like the lamp in my room?
+Ines: Tonight I want to film Dusty driving in the dark. With the button program, it drives and shines only while I hold the button, and I need both hands for the camera. Can it drive by itself, and can its light work like the lamp in my room?
 ```
 
 You press a lamp's button once, and the light stays on. You press again, and it goes off.
@@ -60,13 +60,19 @@ state must change once for each press, at the edge. You already know how to find
 
 ## Mission: A Real Switch
 
+`setup()` already calls `forward()`, one of the wheel functions at the bottom of your
+program, so Dusty drives off by itself and keeps driving. The button is only for its
+light now.
+
 Make the button work like a lamp's switch. The light is off at the start. One press turns
 it on, the next press turns it off, and so on. It changes at the moment the press starts,
-and it doesn't matter how long the button is held.
+and it doesn't matter how long the button is held. The wheels don't care about the
+button: Dusty drives all the time.
 
 **Expected result**
 
-Press: the light goes on and stays on. Press again: it goes off and stays off.
+Dusty drives. Press: its light goes on and stays on. Press again: it goes off and stays
+off.
 
 ```found-in
 One button for on and off saves space and money, so it is everywhere.

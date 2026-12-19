@@ -5,7 +5,14 @@
       "visible": true,
       "scenario": {
         "seconds": 2.7,
-        "devices": ["led"]
+        "devices": ["led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4.0,
+            "r": 0.4
+          }
+        ]
       },
       "checks": [
         {
@@ -25,6 +32,13 @@
           "to": 0.78,
           "within": 0.01,
           "label": "There is a short pause after the first flash"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 0.62,
+          "to": 0.78,
+          "label": "The wheels stand still in the pause"
         },
         {
           "kind": "duty",
@@ -60,7 +74,14 @@
       "visible": true,
       "scenario": {
         "seconds": 9,
-        "devices": ["led"]
+        "devices": ["led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4.0,
+            "r": 0.4
+          }
+        ]
       },
       "checks": [
         {
@@ -124,6 +145,22 @@
           "from": 4.62,
           "within": 0.001,
           "label": "After the word the light stays dark"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 4.62,
+          "label": "After the word Dusty stands still"
+        },
+        {
+          "kind": "distance",
+          "min": 2.4,
+          "max": 3.1,
+          "label": "Dusty rolls with every flash"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty stops in front of the rock"
         }
       ]
     }

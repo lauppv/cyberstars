@@ -1,5 +1,5 @@
 ```message
-Omar: Dusty asked me for the time, and I was getting a sandwich. I was gone for an hour. It stood there the whole time and didn't move. Like a dog in front of a supermarket.
+Omar: Dusty asks me every second if the way ahead is still clear, and drives on while it waits for my yes. Yesterday I went to get a sandwich. Dusty waited for my yes, and drove, and waited, and drove, right into a rock.
 ```
 
 Look at this small loop. You've written many like it:
@@ -66,18 +66,25 @@ And all normal work has to fit in between. If `loop` sometimes needs three secon
 two seconds barks for no reason.
 
 After a reset everything is forgotten. All variables start again. It's not nice. But a rover
-that forgets something is better than one that stands still forever.
+that forgets something is better than one that is stuck forever.
+
+That's also why Dusty's `setup` stops the wheels first. Whatever happened before the reset,
+it starts again standing still.
 
 ---
 
 ## Mission: The Dog on Duty
 
-Dusty asks base for the time, waits for an answer, and says thanks. If base doesn't answer, it
-gets stuck. Add a watchdog of **2 seconds**. The program itself stays as it is.
+Here is the program. Dusty asks base `Clear?`, waits for an answer, and then drives for a
+second with `drive(150, 150)`. While it waits for the next answer, the wheels keep turning.
+If base doesn't answer, Dusty is stuck in the waiting loop, and drives on and on.
+
+Add a watchdog of **2 seconds**. The program itself stays as it is.
 
 **Expected result**
 
-When base is quiet for too long, Dusty starts again and asks once more.
+When base is quiet for too long, Dusty starts again: the wheels stop before the rock, and
+Dusty asks once more. As long as base answers, the dog stays quiet and Dusty drives on.
 
 ```found-in
 A watchdog is in nearly every machine that nobody can walk up to.

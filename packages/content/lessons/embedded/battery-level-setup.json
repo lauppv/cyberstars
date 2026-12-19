@@ -1,5 +1,8 @@
 {
   "seconds": 30,
-  "devices": ["battery"],
-  "battery": 8.2
+  "devices": ["battery", "motors"],
+  "power": {
+    "capacity": 8.9,
+    "charge": 0.6
+  }
 }

@@ -11,6 +11,10 @@ const config: KnipConfig = {
     'apps/api/src/services/lesson-tests.runner.web.cjs',
     'apps/api/src/services/lesson-tests.runner.embedded.ts',
   ],
+  // Eloquent JavaScript's converter runs the book author's own reader, which
+  // imports these by name; the converter points those imports at our copies
+  // with import.meta.resolve, which knip doesn't follow
+  ignoreDependencies: ['markdown-it', 'markdown-it-sub', 'markdown-it-sup'],
   workspaces: {
     '.': {},
     // A package's exports count as public API, so knip would stop reporting

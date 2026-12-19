@@ -4,35 +4,40 @@
     {
       "name": "A normal day on Mars",
       "visible": true,
-      "scenario": {
-        "seconds": 3,
-        "devices": ["temperatureSensor"],
-        "temperature": -20
-      },
+      "scenario": { "seconds": 3, "devices": ["temperatureSensor", "motors"], "temperature": -20 },
       "checks": [
-        {
-          "kind": "number",
-          "value": -20,
-          "within": 1,
-          "label": "Dusty reads about -20 degrees"
-        }
+        { "kind": "number", "value": -20, "within": 1, "label": "Dusty reads about -20 degrees" },
+        { "kind": "distance", "min": 1, "label": "At -20 degrees Dusty drives" }
       ]
     },
     {
       "name": "Next to the warm motor",
       "visible": true,
-      "scenario": {
-        "seconds": 3,
-        "devices": ["temperatureSensor"],
-        "temperature": 31
-      },
+      "scenario": { "seconds": 3, "devices": ["temperatureSensor", "motors"], "temperature": 31 },
       "checks": [
         {
           "kind": "number",
           "value": 31,
           "within": 1,
           "label": "Next to the motor it is about 31 degrees"
-        }
+        },
+        { "kind": "distance", "min": 1, "label": "When it is warm Dusty drives" }
+      ]
+    },
+    {
+      "name": "A cold morning",
+      "scenario": {
+        "seconds": 7,
+        "devices": ["temperatureSensor", "motors"],
+        "temperature": [
+          { "at": 0, "value": -38 },
+          { "at": 2, "value": -38 },
+          { "at": 6, "value": -18 }
+        ]
+      },
+      "checks": [
+        { "kind": "neverHigh", "pin": 5, "to": 3.4, "label": "Dusty waits while it is too cold" },
+        { "kind": "distance", "min": 0.8, "label": "Dusty drives once it is warmer" }
       ]
     }
   ]

@@ -1,5 +1,5 @@
 ```message
-Omar: The radio is very slow today, every letter counts. I only need to know three things: is Dusty awake, is the button pressed, is the bumper touching something. Can you make it short?
+Omar: Dusty is rolling slowly up to a rock today, for a closer look. The radio is very slow, every letter counts. I only need to know three things: is Dusty awake, is the button pressed, is the bumper touching something. And only when one of them changes. Can you make it short?
 ```
 
 Three yes or no questions. You could send three words, or three numbers. But there is a
@@ -69,19 +69,30 @@ Why not write 8 in place of `1 << 3`? You can, it is the same number. But `1 << 
 
 ## Mission: A Very Short Report
 
-Build one byte, `status`, with three answers in it:
+`setup()` already calls `driveSlowly()`, the wheel function from the bumper lesson, so
+Dusty rolls slowly toward a rock. Build one byte, `status`, with three answers in it:
 
 - bit 0 is 1 while the button is pressed
 - bit 1 is 1 while the bumper touches something
 - bit 2 is always 1, it says that Dusty is awake
 
-Send it as a normal number, on a line of its own, once a second. Send the first one as
-soon as Dusty starts. Read the button and the bumper just before you send.
+Read the button and the bumper about fifty times a second, with `delay(20)` at the end of
+`loop()`, and build `status` new each time. Not faster: the button bounces, and a program
+that looks all the time sees every jump of the metal and sends numbers nobody pressed.
+Then:
+
+- Ask bit 1 of `status`, as the table shows. When it is 1, call `stopWheels()`.
+- Send `status` as a normal number, on a line of its own, but only when it is different
+  from the last number you sent.
+
+Keep the last number you sent in a variable outside `loop()`, as you kept the button's
+last reading in the switch lessons. Start it at 0. `status` is never 0, because bit 2 is
+always on, so the first number goes out as soon as Dusty starts.
 
 **Expected result**
 
-`4` when nothing happens, `5` when the button is pressed, `6` when the bumper touches,
-and `7` when both do.
+`4` while Dusty rolls, `5` while the button is pressed, `6` when the bumper touches the
+rock and Dusty stops, and `7` when both happen. Each number comes once, when it changes.
 
 ```found-in
 Packing yes and no answers into bits saves space and time.

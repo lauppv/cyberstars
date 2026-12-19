@@ -5,36 +5,52 @@
       "visible": true,
       "scenario": {
         "seconds": 1.9,
-        "devices": ["distanceSensor"]
+        "devices": ["distanceSensor", "motors"]
       },
       "checks": [
         {
           "kind": "serial",
           "output": "Clear\nClear\nClear\nClear",
           "label": "Dusty says that the way is clear"
+        },
+        {
+          "kind": "heading",
+          "degrees": 46,
+          "within": 15,
+          "label": "Dusty keeps turning, looking for a rock"
         }
       ]
     },
     {
-      "name": "A rock",
+      "name": "A rock to the side",
       "visible": true,
       "scenario": {
-        "seconds": 3,
-        "devices": ["distanceSensor"],
+        "seconds": 6,
+        "devices": ["distanceSensor", "motors"],
         "rocks": [
           {
-            "x": 0,
-            "z": 2.5,
-            "r": 0.5
+            "x": 2.86,
+            "z": 1.65,
+            "r": 0.6
           }
         ]
       },
       "checks": [
         {
+          "kind": "heading",
+          "degrees": 60,
+          "within": 22,
+          "label": "Dusty stops turning when it hears the rock"
+        },
+        {
           "kind": "number",
-          "value": 153,
-          "within": 4,
+          "value": 224,
+          "within": 5,
           "label": "Dusty says how far the rock is"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty doesn't touch the rock"
         }
       ]
     },
@@ -42,7 +58,7 @@
       "name": "A rock too far to hear",
       "scenario": {
         "seconds": 1.9,
-        "devices": ["distanceSensor"],
+        "devices": ["distanceSensor", "motors"],
         "rocks": [
           {
             "x": 0,
@@ -64,7 +80,7 @@
       "scenario": {
         "seconds": 3,
         "seed": 4,
-        "devices": ["distanceSensor"],
+        "devices": ["distanceSensor", "motors"],
         "rocks": [
           {
             "x": 0,
@@ -79,6 +95,12 @@
           "value": 363,
           "within": 8,
           "label": "A rock at more than 3 metres is still a rock"
+        },
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 5,
+          "label": "Dusty stays facing it"
         }
       ]
     }

@@ -1,13 +1,31 @@
 {
   "cases": [
     {
-      "name": "The message arrives",
+      "name": "Out of the shadow",
       "visible": true,
       "scenario": {
-        "seconds": 1,
-        "devices": []
+        "seconds": 3,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.1,
+            "r": 0.4
+          },
+          {
+            "x": 0,
+            "z": -3.2,
+            "r": 0.5
+          }
+        ]
       },
       "checks": [
+        {
+          "kind": "distance",
+          "min": 1.5,
+          "max": 2.1,
+          "label": "Dusty backs away from the rock for two seconds"
+        },
         {
           "kind": "serial",
           "output": "Hello, base. This is Dusty.",
@@ -19,14 +37,36 @@
       "name": "Only once",
       "visible": true,
       "scenario": {
-        "seconds": 5,
-        "devices": []
+        "seconds": 6,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.1,
+            "r": 0.4
+          },
+          {
+            "x": 0,
+            "z": -3.2,
+            "r": 0.5
+          }
+        ]
       },
       "checks": [
         {
           "kind": "serial",
           "output": "Hello, base. This is Dusty.",
           "label": "The message comes only once"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 2.1,
+          "label": "Dusty stops and stays where it stopped"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty doesn't hit the rock behind it"
         }
       ]
     }

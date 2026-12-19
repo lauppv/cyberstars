@@ -1,18 +1,10 @@
 {
   "seconds": 30,
-  "devices": ["temperatureSensor"],
+  "devices": ["temperatureSensor", "motors"],
   "temperature": [
-    {
-      "at": 0,
-      "value": -20
-    },
-    {
-      "at": 5,
-      "value": -20
-    },
-    {
-      "at": 20,
-      "value": 30
-    }
+    { "at": 0, "value": -36 },
+    { "at": 4, "value": -36 },
+    { "at": 16, "value": -20 },
+    { "at": 30, "value": -10 }
   ]
 }

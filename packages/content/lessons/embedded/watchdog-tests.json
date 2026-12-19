@@ -4,28 +4,50 @@
       "name": "Base goes quiet",
       "visible": true,
       "scenario": {
-        "seconds": 8,
-        "devices": [],
+        "seconds": 10,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4.8,
+            "r": 0.4
+          }
+        ],
         "messages": [
           {
-            "at": 0.5,
-            "text": "12:00"
+            "at": 0.3,
+            "text": "yes"
           },
           {
-            "at": 2,
-            "text": "12:01"
+            "at": 1.4,
+            "text": "yes"
           },
           {
-            "at": 6,
-            "text": "12:05"
+            "at": 2.5,
+            "text": "yes"
+          },
+          {
+            "at": 8.5,
+            "text": "yes"
           }
         ]
       },
       "checks": [
         {
           "kind": "serial",
-          "output": "Start\nWhat time is it?\nThanks\nWhat time is it?\nThanks\nWhat time is it?\nStart\nWhat time is it?\nThanks\nWhat time is it?",
+          "output": "Start\nClear?\nClear?\nClear?\nClear?\nStart\nClear?\nStart\nClear?\nClear?",
           "label": "Dusty gets stuck, starts again, and goes on"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 5.7,
+          "to": 8.4,
+          "label": "The wheels stop when the dog barks"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty never reaches the rock"
         }
       ]
     },
@@ -34,35 +56,48 @@
       "visible": true,
       "scenario": {
         "seconds": 8,
-        "devices": [],
+        "devices": ["motors"],
         "messages": [
           {
             "at": 0.5,
             "text": "1"
           },
           {
-            "at": 2,
+            "at": 1.6,
             "text": "2"
           },
           {
-            "at": 3.5,
+            "at": 2.7,
             "text": "3"
           },
           {
-            "at": 5,
+            "at": 3.8,
             "text": "4"
           },
           {
-            "at": 6.5,
+            "at": 4.9,
             "text": "5"
+          },
+          {
+            "at": 6,
+            "text": "6"
+          },
+          {
+            "at": 7.1,
+            "text": "7"
           }
         ]
       },
       "checks": [
         {
           "kind": "serial",
-          "output": "Start\nWhat time is it?\nThanks\nWhat time is it?\nThanks\nWhat time is it?\nThanks\nWhat time is it?\nThanks\nWhat time is it?\nThanks\nWhat time is it?",
+          "output": "Start\nClear?\nClear?\nClear?\nClear?\nClear?\nClear?\nClear?",
           "label": "The dog stays quiet as long as all is well"
+        },
+        {
+          "kind": "distance",
+          "min": 3.4,
+          "label": "Dusty drives on without a stop"
         }
       ]
     }

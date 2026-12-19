@@ -1,14 +1,21 @@
 {
-  "seconds": 30,
-  "devices": [],
+  "seconds": 10,
+  "devices": ["motors"],
+  "rocks": [
+    {
+      "x": 0,
+      "z": 1.8,
+      "r": 0.3
+    }
+  ],
   "messages": [
     {
       "at": 1,
-      "text": "FORWARD"
+      "text": "FFFFFF"
     },
     {
-      "at": 3,
-      "text": "STOP"
+      "at": 3.5,
+      "text": "BB"
     }
   ]
 }
