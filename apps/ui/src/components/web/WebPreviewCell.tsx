@@ -1,8 +1,8 @@
 import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { isAssetPath, resolveWebPath, WEB_PREVIEW_PATH } from '@cyberstars/shared/webFiles';
+import { assetPaths, WEB_PREVIEW_PATH } from '@cyberstars/shared/webFiles';
 import { CodeEditor } from '../code/CodeEditor';
-import { buildPreviewPage, srcsetCandidates, type PreviewPage } from './previewDocument';
+import { buildPreviewPage, type PreviewPage } from './previewDocument';
 import { PREVIEW_SOURCE } from './previewPrelude';
 import { parsePreviewCell, PreviewCourseContext, shownPart, wholePage } from './previewCell';
 import { assetUrl, loadImage } from './useWebPreview';
@@ -33,25 +33,6 @@ const MAX_HEIGHT = 600;
 const SCROLL_HEIGHT = 160;
 const LOOP_LIMIT_MS = 2000;
 const DOCTYPE = /^\s*<!doctype\s/i;
-// A file of the course the page names: a picture, a video or a sound, in a
-// src, a video's poster, a srcset or a url() in its CSS
-const ASSET_REF =
-  /\b(?:src|poster)\s*=\s*["']([^"']+)["']|\bsrcset\s*=\s*["']([^"']+)["']|url\(\s*["']?([^"')]+)["']?\s*\)/gi;
-
-function assetPaths(page: string): string[] {
-  const paths = new Set<string>();
-  for (const match of page.matchAll(ASSET_REF)) {
-    const refs =
-      match[2] !== undefined
-        ? srcsetCandidates(match[2]).map((c) => c.url)
-        : [match[1] ?? match[3] ?? ''];
-    for (const ref of refs) {
-      const path = resolveWebPath('index.html', ref);
-      if (path && isAssetPath(path)) paths.add(path);
-    }
-  }
-  return [...paths];
-}
 
 export function WebPreviewCell({ source, language, scroll = false }: WebPreviewCellProps) {
   const { t } = useTranslation();
