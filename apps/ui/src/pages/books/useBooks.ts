@@ -27,7 +27,7 @@ export type BooksState =
 
 // The books this account may read, from /books/index.json
 export function useBooks(): BooksState {
-  const { user } = useAuth();
+  const { user, isLoading } = useAuth();
   const role = user?.role;
   const [loaded, setLoaded] = useState<BookIndex | 'failed' | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -46,7 +46,8 @@ export function useBooks(): BooksState {
     };
   }, [attempt]);
 
-  if (loaded === null) return { status: 'loading' };
+  // Which books an account sees waits for the account
+  if (loaded === null || isLoading) return { status: 'loading' };
   if (loaded === 'failed') return { status: 'failed', retry };
   return { status: 'ready', books: loaded.filter((book) => canSeeBook(book, role)) };
 }

@@ -39,8 +39,10 @@ function byCourse(books: BookIndex): [string, BookIndex][] {
 // /books: a cover per book, grouped by course
 export function BooksPage() {
   const { t } = useTranslation();
-  const { user } = useAuth();
+  const { user, isLoading } = useAuth();
   const state = useBooks();
+  // Until the account is known, who may read the Books is not either
+  if (isLoading) return <PageLoading />;
   if (!canReadBooks(user?.role)) return <NotFoundPage />;
   if (state.status === 'loading') return <PageLoading />;
 

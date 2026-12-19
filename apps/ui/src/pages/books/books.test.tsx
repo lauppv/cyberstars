@@ -6,6 +6,7 @@ import type { BookIndex } from '@cyberstars/shared/books';
 
 const h = vi.hoisted(() => ({
   role: undefined as string | undefined,
+  authLoading: false,
   // Feature keys this account may not open
   closed: new Set<string>(),
   books: vi.fn(),
@@ -13,7 +14,7 @@ const h = vi.hoisted(() => ({
 }));
 
 vi.mock('../../context/AuthContext', () => ({
-  useAuth: () => ({ user: h.role ? { role: h.role } : null }),
+  useAuth: () => ({ user: h.role ? { role: h.role } : null, isLoading: h.authLoading }),
 }));
 vi.mock('@cyberstars/shared/features', () => ({
   canAccessFeature: (feature: string) => !h.closed.has(feature),
@@ -96,6 +97,7 @@ function open(path: string, state?: unknown) {
 
 beforeEach(() => {
   h.role = undefined;
+  h.authLoading = false;
   h.closed = new Set();
   h.books.mockReset().mockResolvedValue(SHELF);
   h.chapter
@@ -133,6 +135,18 @@ describe('the Books page', () => {
     h.closed = new Set(['books']);
     open('/books');
     expect(screen.getByText('Page not found')).toBeInTheDocument();
+  });
+
+  it('waits for the account before saying a Books page is not there', async () => {
+    h.closed = new Set(['books', 'embeddedCourse']);
+    h.authLoading = true;
+    for (const path of ['/books', '/books/py-book', '/books/py-book/one', '/books/rover-book']) {
+      const { unmount } = open(path);
+      await act(async () => {});
+      expect(screen.queryByText('Page not found')).toBeNull();
+      expect(screen.queryByRole('link', { name: /Book / })).toBeNull();
+      unmount();
+    }
   });
 
   it('says when there are no books', async () => {

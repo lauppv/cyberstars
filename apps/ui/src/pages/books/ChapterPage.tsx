@@ -59,9 +59,11 @@ function scrollsSideways(target: EventTarget | null, stop: HTMLElement): boolean
 // /books/:book/:chapter: the chapter in pages the size of the screen
 export function ChapterPage() {
   const { t } = useTranslation();
-  const { user } = useAuth();
+  const { user, isLoading } = useAuth();
   const { book: bookName = '', chapter: chapterName = '' } = useParams();
   const state = useBooks();
+  // Until the account is known, who may read the Books is not either
+  if (isLoading) return <PageLoading />;
   if (!canReadBooks(user?.role)) return <NotFoundPage />;
   if (state.status === 'loading') return <PageLoading />;
   if (state.status === 'failed') {

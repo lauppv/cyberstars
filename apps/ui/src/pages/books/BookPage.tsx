@@ -16,9 +16,11 @@ import './BooksPage.css';
 // /books/:book: the cover, where the book comes from and its contents
 export function BookPage() {
   const { t } = useTranslation();
-  const { user } = useAuth();
+  const { user, isLoading } = useAuth();
   const { book: name = '' } = useParams();
   const state = useBooks();
+  // Until the account is known, who may read the Books is not either
+  if (isLoading) return <PageLoading />;
   if (!canReadBooks(user?.role)) return <NotFoundPage />;
   if (state.status === 'loading') return <PageLoading />;
   if (state.status === 'failed') {
