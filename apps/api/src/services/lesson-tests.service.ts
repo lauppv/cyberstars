@@ -20,6 +20,7 @@ import { readHarness, studentHarness, studentLines, wrapCode, type Harness } fro
 import { findProject } from '@cyberstars/shared/projects';
 import { projectLang } from '@cyberstars/shared/projects-ro';
 import { runWebLessonTests } from './web-tests.js';
+import { projectSolution } from './project-files.js';
 import { PROJECTS_DIR } from '@cyberstars/content/paths';
 import type {
   LessonTestsSpec,
@@ -454,8 +455,7 @@ export async function runProjectTests(
   const dir = path.join(PROJECTS_DIR, language, lang === 'ro' ? 'ro' : '');
   const specFile = path.join(dir, `${slug}-tests.json`);
   if (!fs.existsSync(specFile)) throw new AppError(404, 'This project has no tests');
-  const md = fs.readFileSync(path.join(dir, `${slug}-solution.md`), 'utf8');
-  const solutionCode = md.match(/```[\w-]*\n([\s\S]*?)```/)?.[1];
+  const solutionCode = projectSolution(language, slug, lang);
   if (!solutionCode) throw new AppError(500, 'Test run failed, please try again');
   return judgeProgram({
     ownerKey,
