@@ -330,8 +330,16 @@ function padlock(THREE: any) {
   ctx.lineTo(42, 64);
   ctx.stroke();
   ctx.fillStyle = '#ffffff';
+  // the body's rounded corners drawn with arcTo, since roundRect is missing
+  // before Safari 16 and Firefox 112
+  const [x, y, w, h, r] = [28, 62, 72, 54, 10];
   ctx.beginPath();
-  ctx.roundRect(28, 62, 72, 54, 10);
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
   ctx.fill();
   ctx.globalCompositeOperation = 'destination-out';
   ctx.beginPath();
