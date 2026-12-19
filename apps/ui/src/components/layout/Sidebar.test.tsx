@@ -7,7 +7,7 @@ const h = vi.hoisted(() => ({
   logout: vi.fn(),
   canAccess: vi.fn((..._a: unknown[]) => true),
   // Launched (false) or still in preview (true)
-  preview: { webDevelopment: false, projects: false } as Record<string, boolean>,
+  preview: { webDevelopment: false, projects: false, books: false } as Record<string, boolean>,
   // Whether a course's card on Courses says New or New lessons
   coursesNew: false,
   auth: {
@@ -69,6 +69,7 @@ beforeEach(() => {
   h.canAccess.mockReturnValue(true);
   h.preview.webDevelopment = false;
   h.preview.projects = false;
+  h.preview.books = false;
   h.coursesNew = false;
   h.auth = { user: null };
   h.messages = { enabled: true, totalUnread: 0 };
@@ -235,9 +236,11 @@ describe('Sidebar', () => {
     h.messages = { enabled: false, totalUnread: 0 };
     h.canAccess.mockReturnValue(false);
     renderSidebar();
-    expect(screen.queryByRole('link', { name: /Messages|Leaderboard|Connections/ })).toBeNull();
+    expect(
+      screen.queryByRole('link', { name: /Messages|Leaderboard|Connections|Books/ }),
+    ).toBeNull();
     expect(screen.queryByRole('button', { name: 'Tutor' })).toBeNull();
-    expect(screen.getAllByText('Coming soon')).toHaveLength(5);
+    expect(screen.getAllByText('Coming soon')).toHaveLength(6);
   });
 
   it.each([
@@ -255,16 +258,27 @@ describe('Sidebar', () => {
   it.each([
     ['a student', USER],
     ['a guest', null],
-  ])('leaves the Books out for %s the feature rule keeps out', (_who, user) => {
+  ])('lists the Books as coming soon to %s the feature rule keeps out', (_who, user) => {
     h.auth = { user };
     h.canAccess.mockImplementation((key) => key !== 'books');
     renderSidebar();
     expect(h.canAccess).toHaveBeenCalledWith('books', user?.role, expect.any(Boolean));
-    expect(screen.queryByText('Books')).toBeNull();
+    expect(screen.queryByRole('link', { name: /Books/ })).toBeNull();
+    const row = screen.getByText('Books').parentElement;
+    expect(row).toHaveAttribute('aria-disabled', 'true');
+    expect(row).toHaveTextContent(/^BooksComing soon$/);
   });
 
-  it('leads to the Books whoever the feature rule lets in', () => {
+  it('opens the Books, still coming soon in preview, to whoever the feature rule lets in', () => {
+    h.preview.books = true;
     h.auth = { user: { ...USER, role: 'ADMIN' } };
+    renderSidebar();
+    const link = screen.getByRole('link', { name: /Books/ });
+    expect(link).toHaveAttribute('href', '/books');
+    expect(link).toHaveTextContent(/^BooksComing soon$/);
+  });
+
+  it('leads to the Books with no mark once they launch', () => {
     renderSidebar();
     expect(screen.getByRole('link', { name: 'Books' })).toHaveAttribute('href', '/books');
   });
