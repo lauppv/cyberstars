@@ -13,7 +13,7 @@ const sh = StreamLanguage.define(shell).parser;
 
 // The parsers the editor reads each course's code with, by the names a code
 // block can give its language
-const PARSERS: Record<string, typeof python> = {
+const PARSERS: Record<string, Pick<typeof python, 'parse'>> = {
   python,
   py: python,
   java,
