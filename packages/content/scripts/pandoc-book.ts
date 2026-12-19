@@ -199,6 +199,42 @@ function tidyInlines(list: Node[], trim: boolean): Node[] {
   return out;
 }
 
+// The inlines that wrap a list of inlines, by where the list is in `c`:
+// the whole of it, or its second item
+const STYLES = new Set([
+  'Emph',
+  'Strong',
+  'Strikeout',
+  'Underline',
+  'Superscript',
+  'Subscript',
+  'SmallCaps',
+]);
+const WRAPPERS_AT_1 = new Set(['Span', 'Link', 'Quoted']);
+
+// The space at either end of a wrapper's words moved out of it: Markdown
+// reads `* foo*` and `**x **` as plain text with asterisks. A style with
+// nothing left in it goes
+function spaceOut(list: Node[]): Node[] {
+  return list.flatMap((node): Node[] => {
+    const at1 = WRAPPERS_AT_1.has(node.t);
+    if (!at1 && !STYLES.has(node.t)) return [node];
+    const words: Node[] = at1 ? node.c[1] : node.c;
+    let start = 0;
+    let end = words.length;
+    while (start < end && blank(words[start])) start++;
+    while (end > start && blank(words[end - 1])) end--;
+    if (start === 0 && end === words.length) return [node];
+    const inner = words.slice(start, end);
+    const kept = at1
+      ? [{ ...node, c: [node.c[0], inner, ...node.c.slice(2)] }]
+      : inner.length
+        ? [{ ...node, c: inner }]
+        : [];
+    return [...words.slice(0, start), ...kept, ...words.slice(end)];
+  });
+}
+
 // The blocks that hold a list of inlines of their own
 const INLINE_BLOCKS = new Set(['Para', 'Plain']);
 
@@ -207,7 +243,7 @@ const INLINE_BLOCKS = new Set(['Para', 'Plain']);
 export function dropPieces(blocks: Node[], drop: (node: Node) => boolean): Node[] {
   return mapLists(blocks, (list, inline) => {
     const kept = list.filter((node) => !drop(node));
-    if (inline) return tidyInlines(kept, false);
+    if (inline) return tidyInlines(spaceOut(kept), false);
     return kept
       .map((node) => {
         if (INLINE_BLOCKS.has(node.t)) return { ...node, c: tidyInlines(node.c, true) };
