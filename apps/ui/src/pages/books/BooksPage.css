@@ -188,6 +188,71 @@
   container-type: inline-size;
 }
 
+/* The book's chapters, beside the page */
+.chapter-nav {
+  width: 260px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  padding: 20px 12px 24px;
+  border-right: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.chapter-nav-book {
+  display: block;
+  padding: 0 8px 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.chapter-nav-part {
+  padding: 12px 8px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text3);
+}
+
+.chapter-nav ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chapter-nav li a {
+  display: flex;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  color: var(--text2);
+  line-height: 1.35;
+}
+
+.chapter-nav li a:hover,
+.chapter-nav li a[aria-current='page'] {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.chapter-nav li a[aria-current='page'] {
+  font-weight: 500;
+}
+
+.chapter-nav-number {
+  min-width: 1.5em;
+  text-align: right;
+  color: var(--text3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Too narrow for the list beside the page: the book's page lists them */
+@container (max-width: 899px) {
+  .chapter-nav {
+    display: none;
+  }
+}
+
 .chapter-main {
   flex: 1;
   min-width: 0;
@@ -212,8 +277,10 @@
   display: none;
 }
 
-/* Too narrow for both: a sheet from the bottom over the page */
-@container (max-width: 899px) {
+/* Too narrow for the list, the page and the section side by side (900px
+   for the page and the section, 260px more for the list): a sheet from the
+   bottom over the page, which keeps its size */
+@container (max-width: 1159px) {
   .chapter-aside {
     position: fixed;
     left: 0;
@@ -310,7 +377,9 @@
 }
 
 /* The page: what doesn't fit goes to the next one, and a block taller than
-   the page, alone on its own, scrolls */
+   the page, alone on its own, scrolls. The scrollbar's room is kept on every
+   page, so one that scrolls is as wide as the rest and its pages, and the
+   book's, are not counted again */
 .chapter-text {
   flex: 1;
   min-height: 0;
@@ -319,6 +388,7 @@
   margin: 0 auto;
   padding: 28px 24px 16px;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   overscroll-behavior: contain;
   touch-action: pan-y pinch-zoom;
 }
@@ -330,6 +400,16 @@
   gap: 16px;
   padding: 8px 16px 12px;
   border-top: 1px solid var(--border);
+}
+
+/* A chapter drawn out of sight to count its pages */
+.chapter-counter {
+  position: fixed;
+  top: 0;
+  left: -100000px;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
 }
 
 .chapter-page {

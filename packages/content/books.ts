@@ -56,13 +56,14 @@ const BOOK_KEYS = new Set([
   'edition',
   'course',
   'licence',
+  'codeLicence',
   'source',
   'changes',
   'math',
   'chapters',
   'lessons',
 ]);
-const CHAPTER_KEYS = new Set(['name', 'title', 'original', 'part']);
+const CHAPTER_KEYS = new Set(['name', 'title', 'number', 'original', 'part']);
 const LESSON_KEYS = new Set(['lesson', 'chapter', 'section']);
 
 const isText = (value: unknown): value is string =>
@@ -104,6 +105,19 @@ function readBookJson(raw: unknown, courses: CourseLessons): { book?: Book; erro
   } else {
     errors.push(...unknownKeys(raw.licence, new Set(['name', 'url']), 'book.json: licence'));
   }
+  if (raw.codeLicence !== undefined) {
+    if (
+      !isObject(raw.codeLicence) ||
+      !isText(raw.codeLicence.name) ||
+      !isWebAddress(raw.codeLicence.url)
+    ) {
+      fail('the code licence needs a name and a link');
+    } else {
+      errors.push(
+        ...unknownKeys(raw.codeLicence, new Set(['name', 'url']), 'book.json: codeLicence'),
+      );
+    }
+  }
   if (!isObject(raw.source) || !isWebAddress(raw.source.url) || !isText(raw.source.version)) {
     fail('no source with a link and a version');
   } else {
@@ -116,6 +130,7 @@ function readBookJson(raw: unknown, courses: CourseLessons): { book?: Book; erro
     fail('no chapters');
   } else {
     const names = new Set<string>();
+    const numbers = new Set<string>();
     const partsDone = new Set<string>();
     let lastPart: string | undefined;
     raw.chapters.forEach((chapter: unknown, i) => {
@@ -130,6 +145,15 @@ function readBookJson(raw: unknown, courses: CourseLessons): { book?: Book; erro
         names.add(chapter.name);
       }
       if (!isText(chapter.title)) fail(`${where}: no title`);
+      if (chapter.number !== undefined) {
+        if (typeof chapter.number !== 'string' || !/^[0-9A-Z]{1,4}$/.test(chapter.number)) {
+          fail(`${where}: the number must be as the book writes it, as "1" or "A"`);
+        } else if (numbers.has(chapter.number)) {
+          fail(`${where}: number ${chapter.number} is another chapter's`);
+        } else {
+          numbers.add(chapter.number);
+        }
+      }
       if (!isWebAddress(chapter.original)) fail(`${where}: no address in the original`);
       if (chapter.part !== undefined) {
         if (!isText(chapter.part)) return fail(`${where}: the part must be a name`);
@@ -162,7 +186,7 @@ function readBookJson(raw: unknown, courses: CourseLessons): { book?: Book; erro
 
 // The text of a piece of a chapter, as the reader shows it before math is
 // drawn: words, code and the formula's source. A heading's id is made from it
-function headingText(node: Nodes): string {
+export function headingText(node: Nodes): string {
   if ('value' in node && node.type !== 'html') return node.value;
   if ('children' in node) return node.children.map((child) => headingText(child)).join('');
   return '';

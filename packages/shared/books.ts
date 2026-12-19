@@ -25,6 +25,9 @@ export interface BookChapter {
   // The file's name without .md, and the chapter's address
   name: string;
   title: string;
+  // Its number as the book writes it (`1`, `A` for an appendix), when the
+  // book numbers it; none for a preface
+  number?: string;
   // The same chapter in the original; the book's page when the book has no
   // page per chapter
   original: string;
@@ -50,6 +53,9 @@ export interface Book {
   // this course
   course: string;
   licence: { name: string; url: string };
+  // The code's own licence, when the book gives its code another one than
+  // its text (Think Python: text CC BY-NC-SA 4.0, code MIT)
+  codeLicence?: { name: string; url: string };
   // Where the text was taken from: a repo and its commit or tag, a file and
   // its hash, or a site and the date it was read
   source: { url: string; version: string };

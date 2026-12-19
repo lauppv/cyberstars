@@ -13,6 +13,8 @@ const h = vi.hoisted(() => ({
   chapter: vi.fn(),
   bookmark: vi.fn(),
   saved: vi.fn(),
+  // Count the other chapters' pages for real, else as the tests set them
+  counter: false,
 }));
 
 vi.mock('../../context/AuthContext', () => ({
@@ -28,6 +30,13 @@ vi.mock('../../services/booksService', () => ({
   getBookmark: (book: string, signedIn: boolean) => h.bookmark(book, signedIn),
   saveBookmark: (...args: unknown[]) => h.saved(...args),
 }));
+vi.mock('./PageCounter', async (importOriginal) => {
+  const real = await importOriginal<typeof import('./PageCounter')>();
+  return {
+    PageCounter: (props: Parameters<typeof real.PageCounter>[0]) =>
+      h.counter ? <real.PageCounter {...props} /> : null,
+  };
+});
 vi.mock('../../components/layout/Topbar', () => ({
   Topbar: ({ breadcrumb }: { breadcrumb?: { course?: string; lesson?: string } }) => (
     <header data-testid="topbar">
@@ -40,6 +49,7 @@ import { BooksPage } from './BooksPage';
 import { BookPage } from './BookPage';
 import { ChapterPage } from './ChapterPage';
 import { partsOf } from './bookParts';
+import { forgetPages, pagesOf, rememberPages } from './bookPages';
 
 function book(name: string, course: string, extra: Partial<BookIndex[number]> = {}) {
   return {
@@ -52,8 +62,20 @@ function book(name: string, course: string, extra: Partial<BookIndex[number]> = 
     source: { url: 'https://source.example', version: 'commit abc' },
     changes: 'converted to web pages, text unchanged',
     chapters: [
-      { name: 'one', title: 'One', original: 'https://source.example/one', part: 'First' },
-      { name: 'two', title: 'Two', original: 'https://source.example/two', part: 'First' },
+      {
+        name: 'one',
+        title: 'One',
+        number: '1',
+        original: 'https://source.example/one',
+        part: 'First',
+      },
+      {
+        name: 'two',
+        title: 'Two',
+        number: '2',
+        original: 'https://source.example/two',
+        part: 'First',
+      },
       { name: 'three', title: 'Three', original: 'https://source.example/three' },
     ],
     lessons: [],
@@ -62,7 +84,9 @@ function book(name: string, course: string, extra: Partial<BookIndex[number]> = 
 }
 
 const SHELF: BookIndex = [
-  book('linux-book', 'linux'),
+  book('linux-book', 'linux', {
+    codeLicence: { name: 'MIT License', url: 'https://mit.example' },
+  }),
   book('py-book', 'python', { illustrators: ['Ida'] }),
   book('rover-book', 'embedded'),
   book('odd-book', 'unknown-course'),
@@ -104,6 +128,8 @@ function open(path: string, state?: unknown) {
 }
 
 beforeEach(() => {
+  forgetPages();
+  h.counter = false;
   h.role = undefined;
   h.authLoading = false;
   h.closed = new Set();
@@ -191,7 +217,7 @@ describe("a book's page", () => {
       within(contents)
         .getAllByRole('link')
         .map((a) => a.textContent),
-    ).toEqual(['1One', '2Two', '3Three']);
+    ).toEqual(['1One', '2Two', 'Three']);
     const sources = screen.getByRole('region', { name: 'Sources' });
     expect(within(sources).getByText('Ida')).toBeInTheDocument();
     expect(within(sources).getByRole('link', { name: 'The original book' })).toHaveAttribute(
@@ -202,6 +228,22 @@ describe("a book's page", () => {
       'href',
       'https://licence.example',
     );
+  });
+
+  it("names the text's licence and the code's when the code has its own", async () => {
+    open('/books/linux-book');
+    const sources = await screen.findByRole('region', { name: 'Sources' });
+    expect(within(sources).getByText('Licence of the text')).toBeInTheDocument();
+    expect(within(sources).getByRole('link', { name: 'CC BY 4.0' })).toHaveAttribute(
+      'href',
+      'https://licence.example',
+    );
+    expect(within(sources).getByText('Licence of the code')).toBeInTheDocument();
+    expect(within(sources).getByRole('link', { name: 'MIT License' })).toHaveAttribute(
+      'href',
+      'https://mit.example',
+    );
+    expect(within(sources).queryByText('Licence')).not.toBeInTheDocument();
   });
 
   it('continues where the reader stopped, or starts from the beginning', async () => {
@@ -252,6 +294,7 @@ describe("a book's page", () => {
 
 describe('a chapter', () => {
   it('shows its text, then its Sources leading to the same chapter in the original', async () => {
+    h.counter = true;
     open('/books/py-book/two');
     expect(await screen.findByRole('heading', { name: 'Chapter two' })).toBeInTheDocument();
     expect(h.chapter).toHaveBeenCalledWith('py-book', 'two');
@@ -260,7 +303,25 @@ describe('a chapter', () => {
     expect(
       within(sources).getByRole('link', { name: 'This chapter in the original' }),
     ).toHaveAttribute('href', 'https://source.example/two');
-    expect(screen.getByText('Page 1 of 1')).toBeInTheDocument();
+    // Each chapter one page here (jsdom lays nothing out), counted through
+    expect(await screen.findByText('2/3')).toBeInTheDocument();
+  });
+
+  it("lists the book's chapters beside the page, the one being read marked", async () => {
+    open('/books/py-book/two');
+    await screen.findByRole('heading', { name: 'Chapter two' });
+    const nav = screen.getByRole('navigation', { name: 'Contents' });
+    expect(within(nav).getByRole('link', { name: 'Book py-book' })).toHaveAttribute(
+      'href',
+      '/books/py-book',
+    );
+    expect(within(nav).getByText('First')).toBeInTheDocument();
+    const chapters = within(nav).getAllByRole('link').slice(1);
+    expect(chapters.map((a) => a.textContent)).toEqual(['1One', '2Two', 'Three']);
+    expect(chapters[1]).toHaveAttribute('aria-current', 'page');
+    expect(chapters[0]).not.toHaveAttribute('aria-current');
+    fireEvent.click(chapters[2]);
+    expect(await screen.findByRole('heading', { name: 'Chapter three' })).toBeInTheDocument();
   });
 
   it('turns to the next and previous chapter with the buttons and the arrow keys', async () => {
@@ -487,6 +548,13 @@ describe('a chapter in pages', () => {
   const tall = new Map<number, number>();
   const heightOf = (i: number) => tall.get(i) ?? block;
   beforeEach(() => {
+    // The chapters around two take 3 pages each at both widths the tests use,
+    // so two's pages are numbered 4 to 6 of 9
+    for (const w of [600, 400]) {
+      for (const chapter of ['one', 'three']) {
+        rememberPages('py-book', chapter, { width: w, height: 100 }, 3);
+      }
+    }
     vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (
       this: Element,
     ) {
@@ -502,6 +570,13 @@ describe('a chapter in pages', () => {
       return this.tagName === 'ARTICLE' ? 100 : 0;
     });
     vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(() => width);
+    // The box with the scrollbar's room, which the book's pages are counted by
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      return this.tagName === 'ARTICLE' ? 100 : 0;
+    });
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(() => width);
     vi.stubGlobal(
       'ResizeObserver',
       class {
@@ -521,26 +596,100 @@ describe('a chapter in pages', () => {
     tall.clear();
   });
 
+  it('numbers the pages through the whole book, counting the other chapters', async () => {
+    forgetPages();
+    h.counter = true;
+    open('/books/py-book/two');
+    // Until every chapter is counted, the page's number in the chapter
+    expect(await screen.findByText('1/3')).toBeInTheDocument();
+    expect(await screen.findByText('4/9')).toBeInTheDocument();
+    expect(h.chapter).toHaveBeenCalledWith('py-book', 'one');
+    expect(h.chapter).toHaveBeenCalledWith('py-book', 'three');
+    // Drawn out of sight only while counting
+    expect(document.querySelector('.chapter-counter')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+    expect(screen.getByText('5/9')).toBeInTheDocument();
+  });
+
+  it("keeps the chapter's numbers while another chapter fails to load, and tries it again", async () => {
+    forgetPages();
+    h.counter = true;
+    const read = h.chapter.getMockImplementation()!;
+    let failures = 1;
+    h.chapter.mockImplementation((book: string, chapter: string) =>
+      chapter === 'one' && failures-- > 0
+        ? Promise.reject(new Error('offline'))
+        : read(book, chapter),
+    );
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      open('/books/py-book/two');
+      await waitFor(() => expect(pagesOf('py-book', 'three', { width: 600, height: 100 })).toBe(3));
+      expect(screen.getByText('1/3')).toBeInTheDocument();
+      act(() => vi.advanceTimersByTime(5000));
+      expect(await screen.findByText('4/9')).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('counts the book again only once a new size stays', async () => {
+    forgetPages();
+    h.counter = true;
+    open('/books/py-book/two');
+    await screen.findByText('4/9');
+    const fetched = h.chapter.mock.calls.length;
+    vi.useFakeTimers();
+    try {
+      for (const w of [590, 580, 400]) {
+        width = w;
+        act(() => resized?.());
+        act(() => vi.advanceTimersByTime(100));
+      }
+      expect(h.chapter).toHaveBeenCalledTimes(fetched);
+      act(() => vi.advanceTimersByTime(300));
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(await screen.findByText('4/9')).toBeInTheDocument();
+    expect(h.chapter).toHaveBeenCalledTimes(fetched + 2);
+    expect(pagesOf('py-book', 'one', { width: 400, height: 100 })).toBe(3);
+    expect(pagesOf('py-book', 'one', { width: 590, height: 100 })).toBeUndefined();
+  });
+
+  it('keeps the pages of the last four sizes only', () => {
+    forgetPages();
+    for (const width of [1, 2, 3, 4, 5])
+      rememberPages('py-book', 'one', { width, height: 9 }, width);
+    expect(pagesOf('py-book', 'one', { width: 1, height: 9 })).toBeUndefined();
+    expect(pagesOf('py-book', 'one', { width: 5, height: 9 })).toBe(5);
+    // A size counted again is the newest
+    rememberPages('py-book', 'two', { width: 2, height: 9 }, 1);
+    rememberPages('py-book', 'one', { width: 6, height: 9 }, 6);
+    expect(pagesOf('py-book', 'one', { width: 2, height: 9 })).toBe(2);
+    expect(pagesOf('py-book', 'one', { width: 3, height: 9 })).toBeUndefined();
+  });
+
   it('shows a page at a time, a heading with the text under it', async () => {
     open('/books/py-book/two');
-    await screen.findByText('Page 1 of 3');
+    await screen.findByText('4/9');
     const article = screen.getByRole('article');
     const shown = () =>
       [...article.children].filter((b) => !(b as HTMLElement).hidden).map((b) => b.tagName);
     expect(shown()).toEqual(['H1', 'P']);
     fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
-    expect(screen.getByText('Page 2 of 3')).toBeInTheDocument();
+    expect(screen.getByText('5/9')).toBeInTheDocument();
     expect(shown()).toEqual(['H2', 'P']);
     fireEvent.keyDown(window, { key: 'ArrowRight' });
     expect(shown()).toEqual(['SECTION']);
     expect(screen.getByRole('button', { name: 'Next chapter' })).toBeEnabled();
     fireEvent.click(screen.getByRole('button', { name: 'Previous page' }));
-    expect(screen.getByText('Page 2 of 3')).toBeInTheDocument();
+    expect(screen.getByText('5/9')).toBeInTheDocument();
 
     // Made again for another width, on the same place
     width = 400;
     act(() => resized?.());
-    expect(screen.getByText('Page 2 of 3')).toBeInTheDocument();
+    expect(screen.getByText('5/9')).toBeInTheDocument();
     // The same size changes nothing
     act(() => resized?.());
     expect(shown()).toEqual(['H2', 'P']);
@@ -548,22 +697,22 @@ describe('a chapter in pages', () => {
 
   it('opens on the last page coming back from the next chapter, and at a section', async () => {
     const { unmount } = open('/books/py-book/two', { page: 'last' });
-    expect(await screen.findByText('Page 3 of 3')).toBeInTheDocument();
+    expect(await screen.findByText('6/9')).toBeInTheDocument();
     // Turned back a page, it stays there when the pages are made again
     fireEvent.keyDown(window, { key: 'ArrowLeft' });
     width = 400;
     act(() => resized?.());
-    expect(screen.getByText('Page 2 of 3')).toBeInTheDocument();
+    expect(screen.getByText('5/9')).toBeInTheDocument();
     unmount();
     open('/books/py-book/two#later');
-    expect(await screen.findByText('Page 2 of 3')).toBeInTheDocument();
+    expect(await screen.findByText('5/9')).toBeInTheDocument();
   });
 
   it('opens on the page holding the bookmarked block, from "Continue reading"', async () => {
     h.bookmark.mockResolvedValue({ chapter: 'two', block: 3 });
     const { unmount } = open('/books/py-book');
     fireEvent.click(await screen.findByRole('link', { name: 'Continue reading' }));
-    expect(await screen.findByText('Page 2 of 3')).toBeInTheDocument();
+    expect(await screen.findByText('5/9')).toBeInTheDocument();
     expect(where).toBe('/books/py-book/two');
     // Only opened, the bookmark stays as it was
     unmount();
@@ -578,7 +727,7 @@ describe('a chapter in pages', () => {
       ['/books/py-book/two', { page: 'last' }],
     ] as const) {
       const { unmount } = open(path, state);
-      await screen.findByText(/Page [23] of 3/);
+      await screen.findByText(/^[56]\/9$/);
       vi.useFakeTimers();
       try {
         act(() => vi.advanceTimersByTime(2000));
@@ -598,7 +747,7 @@ describe('a chapter in pages', () => {
 
   it('reopens where the reader was after a reload, not where the chapter was opened', async () => {
     const { unmount } = open('/books/py-book/two#later');
-    await screen.findByText('Page 2 of 3');
+    await screen.findByText('5/9');
     vi.useFakeTimers();
     try {
       fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
@@ -612,12 +761,12 @@ describe('a chapter in pages', () => {
     unmount();
     // The same history entry, opened again
     open(where, whereState);
-    expect(await screen.findByText('Page 3 of 3')).toBeInTheDocument();
+    expect(await screen.findByText('6/9')).toBeInTheDocument();
   });
 
   it('writes the place into the history when the page goes away, not once it closed', async () => {
     open('/books/py-book/two');
-    await screen.findByText('Page 1 of 3');
+    await screen.findByText('4/9');
     fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
     fireEvent(window, new Event('pagehide'));
     expect(whereState).toEqual({ block: 2 });
@@ -627,16 +776,17 @@ describe('a chapter in pages', () => {
     fireEvent.click(screen.getByRole('link', { name: "three's end" }));
     const aside = await screen.findByRole('complementary', { name: 'Three, beside the page' });
     fireEvent.click(within(aside).getByRole('link', { name: 'Open the chapter' }));
-    await screen.findByText('Page 2 of 3');
+    // Three's second page, after two's three
+    await screen.findByText('8/9');
     expect(h.saved).toHaveBeenLastCalledWith('py-book', { chapter: 'two', block: 0 }, false, false);
     expect(where).toBe('/books/py-book/three#later');
   });
 
   it('saves a section followed in the chapter, at its block', async () => {
     const { unmount } = open('/books/py-book/two');
-    await screen.findByText('Page 1 of 3');
+    await screen.findByText('4/9');
     fireEvent.click(screen.getAllByRole('link', { name: 'me' })[0]);
-    expect(await screen.findByText('Page 2 of 3')).toBeInTheDocument();
+    expect(await screen.findByText('5/9')).toBeInTheDocument();
     unmount();
     expect(h.saved).toHaveBeenCalledTimes(1);
     expect(h.saved).toHaveBeenCalledWith('py-book', { chapter: 'two', block: 2 }, false, false);
@@ -644,16 +794,16 @@ describe('a chapter in pages', () => {
 
   it('saves the chapter a page turn opens, on its first or its last page', async () => {
     const { unmount } = open('/books/py-book/two');
-    await screen.findByText('Page 1 of 3');
+    await screen.findByText('4/9');
     fireEvent.keyDown(window, { key: 'ArrowRight' });
     fireEvent.keyDown(window, { key: 'ArrowRight' });
     fireEvent.keyDown(window, { key: 'ArrowRight' });
     await screen.findByRole('heading', { name: 'Chapter three' });
-    await screen.findByText('Page 1 of 3');
+    await screen.findByText('7/9');
     expect(h.saved).toHaveBeenLastCalledWith('py-book', { chapter: 'two', block: 4 }, false, false);
     fireEvent.keyDown(window, { key: 'ArrowLeft' });
     await waitFor(() => expect(where).toBe('/books/py-book/two'));
-    await screen.findByText('Page 3 of 3');
+    await screen.findByText('6/9');
     expect(h.saved).toHaveBeenLastCalledWith(
       'py-book',
       { chapter: 'three', block: 0 },
@@ -667,7 +817,7 @@ describe('a chapter in pages', () => {
   it('saves the block at the top of the page once the pages stay still', async () => {
     h.role = 'USER';
     open('/books/py-book/two');
-    await screen.findByText('Page 1 of 3');
+    await screen.findByText('4/9');
     vi.useFakeTimers();
     try {
       fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
@@ -684,7 +834,7 @@ describe('a chapter in pages', () => {
 
   it('saves the place at once when the chapter closes, as a guest too', async () => {
     const { unmount } = open('/books/py-book/two');
-    await screen.findByText('Page 1 of 3');
+    await screen.findByText('4/9');
     fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
     unmount();
     expect(h.saved).toHaveBeenCalledTimes(1);
@@ -694,7 +844,7 @@ describe('a chapter in pages', () => {
   it('saves the place so it outlives the page, when the page goes away', async () => {
     h.role = 'USER';
     open('/books/py-book/two');
-    await screen.findByText('Page 1 of 3');
+    await screen.findByText('4/9');
     fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
     fireEvent(window, new Event('pagehide'));
     expect(h.saved).toHaveBeenCalledTimes(1);
@@ -708,21 +858,21 @@ describe('a chapter in pages', () => {
       return this.tagName === 'ARTICLE' ? 250 : 0;
     });
     open('/books/py-book/two');
-    await screen.findByText('Page 1 of 3');
+    await screen.findByText('4/9');
     const article = screen.getByRole('article');
     fireEvent.keyDown(window, { key: 'PageDown' });
     expect(article.scrollTop).toBe(90);
     fireEvent.keyDown(window, { key: 'PageDown' });
     expect(article.scrollTop).toBe(150);
-    expect(screen.getByText('Page 1 of 3')).toBeInTheDocument();
+    expect(screen.getByText('4/9')).toBeInTheDocument();
     fireEvent.keyDown(window, { key: 'PageUp' });
     expect(article.scrollTop).toBe(60);
     fireEvent.keyDown(window, { key: 'PageDown' });
     fireEvent.keyDown(window, { key: 'PageDown' });
-    expect(screen.getByText('Page 2 of 3')).toBeInTheDocument();
+    expect(screen.getByText('5/9')).toBeInTheDocument();
     expect(article.scrollTop).toBe(0);
     fireEvent.keyDown(window, { key: 'PageUp' });
-    expect(screen.getByText('Page 1 of 3')).toBeInTheDocument();
+    expect(screen.getByText('4/9')).toBeInTheDocument();
   });
 
   it('keeps a linked section in view when a picture above it arrives', async () => {
@@ -730,12 +880,12 @@ describe('a chapter in pages', () => {
     block = 20;
     h.chapter.mockResolvedValue('# Chapter two\n\nA\n\nB\n\nC\n\nD\n\nE\n\n## Later\n\nF');
     open('/books/py-book/two#later');
-    expect(await screen.findByText('Page 2 of 3')).toBeInTheDocument();
+    expect(await screen.findByText('5/9')).toBeInTheDocument();
     const later = screen.getByRole('heading', { name: 'Later' });
     expect(later).toBeVisible();
     tall.set(1, 70);
     fireEvent.load(screen.getByText('A'));
-    expect(screen.getByText('Page 3 of 3')).toBeInTheDocument();
+    expect(screen.getByText('6/9')).toBeInTheDocument();
     expect(later).toBeVisible();
   });
 
@@ -743,10 +893,10 @@ describe('a chapter in pages', () => {
     block = 20;
     h.chapter.mockResolvedValue('# Chapter two\n\nA\n\nB\n\nC\n\nD\n\nE');
     open('/books/py-book/two', { page: 'last' });
-    expect(await screen.findByText('Page 2 of 2')).toBeInTheDocument();
+    expect(await screen.findByText('5/8')).toBeInTheDocument();
     tall.set(4, 90);
     fireEvent.load(screen.getByText('D'));
-    expect(screen.getByText('Page 3 of 3')).toBeInTheDocument();
+    expect(screen.getByText('6/9')).toBeInTheDocument();
   });
 
   it('leaves a swipe over a listing that scrolls sideways to the listing', async () => {
@@ -757,7 +907,7 @@ describe('a chapter in pages', () => {
       return this.tagName === 'PRE' ? 900 : 0;
     });
     open('/books/py-book/two');
-    await screen.findByText('Page 1 of 1');
+    await screen.findByText('4/7');
     const listing = screen.getByText('wide');
     fireEvent.pointerDown(listing, {
       pointerType: 'touch',

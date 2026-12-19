@@ -3,8 +3,8 @@ import type { Book, BookChapter } from '@cyberstars/shared/books';
 
 // Where a book comes from and under what licence, at the bottom of every
 // chapter and on the book's page: the title, the authors, the edition, the
-// licence, a link to the original (the same chapter in it, under a chapter)
-// and what we changed
+// licence (the text's and the code's, when the code has its own), a link to
+// the original (the same chapter in it, under a chapter) and what we changed
 export function BookSources({ book, chapter }: { book: Book; chapter?: BookChapter }) {
   const { t } = useTranslation();
   const outside = { target: '_blank', rel: 'noreferrer' };
@@ -24,12 +24,22 @@ export function BookSources({ book, chapter }: { book: Book; chapter?: BookChapt
             <dd>{book.illustrators.join(', ')}</dd>
           </>
         )}
-        <dt>{t('books.source.licence')}</dt>
+        <dt>{book.codeLicence ? t('books.source.textLicence') : t('books.source.licence')}</dt>
         <dd>
           <a href={book.licence.url} {...outside}>
             {book.licence.name}
           </a>
         </dd>
+        {book.codeLicence && (
+          <>
+            <dt>{t('books.source.codeLicence')}</dt>
+            <dd>
+              <a href={book.codeLicence.url} {...outside}>
+                {book.codeLicence.name}
+              </a>
+            </dd>
+          </>
+        )}
         <dt>{t('books.source.original')}</dt>
         <dd>
           <a href={chapter ? chapter.original : book.source.url} {...outside}>

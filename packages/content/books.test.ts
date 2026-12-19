@@ -83,6 +83,17 @@ describe('checkBook', () => {
     ).toEqual(['book.json: no licence with a name and a link']);
   });
 
+  it('takes a code licence of its own, with a name and a link', () => {
+    const mit = { name: 'MIT License', url: 'https://mit-license.org/' };
+    expect(errorsOf({ json: { codeLicence: mit } })).toEqual([]);
+    expect(errorsOf({ json: { codeLicence: { name: 'MIT License' } } })).toEqual([
+      'book.json: the code licence needs a name and a link',
+    ]);
+    expect(errorsOf({ json: { codeLicence: { ...mit, year: 2024 } } })).toEqual([
+      'book.json: codeLicence: unknown key "year"',
+    ]);
+  });
+
   it('fails without a source, or one without its version', () => {
     expect(errorsOf({ json: { source: undefined } })).toEqual([
       'book.json: no source with a link and a version',
@@ -265,6 +276,23 @@ describe('checkBook', () => {
     ]);
   });
 
+  it("takes a chapter's number as the book writes it, once", () => {
+    const numbered = (one: unknown, two: unknown) => ({
+      chapters: [
+        { ...BOOK_JSON.chapters[0], number: one },
+        { ...BOOK_JSON.chapters[1], number: two },
+      ],
+    });
+    expect(errorsOf({ json: numbered('1', 'A') })).toEqual([]);
+    expect(errorsOf({ json: numbered(1, 'one') })).toEqual([
+      'book.json: chapter 1: the number must be as the book writes it, as "1" or "A"',
+      'book.json: chapter 2: the number must be as the book writes it, as "1" or "A"',
+    ]);
+    expect(errorsOf({ json: numbered('2', '2') })).toEqual([
+      "book.json: chapter 2: number 2 is another chapter's",
+    ]);
+  });
+
   it('keeps the chapters of a part together', () => {
     const chapters = [
       { ...BOOK_JSON.chapters[0], part: 'A' },
@@ -303,5 +331,13 @@ describe('checkBooks', () => {
   it('finds no problem in the books of the repo', () => {
     const result = checkBooks(BOOKS_DIR, courseLessons(courses, lessons));
     expect(result.errors).toEqual([]);
+  });
+
+  // The sample book the reader's tests read, which the site doesn't publish
+  it('finds no problem in the sample book of the test fixtures', () => {
+    const fixtures = path.join(import.meta.dirname, 'test-fixtures', 'books');
+    const result = checkBooks(fixtures, courseLessons(courses, lessons));
+    expect(result.errors).toEqual([]);
+    expect(result.books.map((book) => book.name)).toEqual(['sample-book']);
   });
 });

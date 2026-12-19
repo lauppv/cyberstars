@@ -1,0 +1,465 @@
+{
+  "preface": [
+    ["beginners -- and it is", "beginners, and it is"],
+    ["reading a book -- you have", "reading a book. You have"],
+    ["warn you now -- learning", "warn you now. Learning"],
+    [
+      "strings -- which can represent letter, words, and sentences -- and algorithms",
+      "strings, which can represent letter, words, and sentences, and algorithms"
+    ],
+    [
+      "data structures -- lists, dictionaries, and tuples -- which are",
+      "data structures (lists, dictionaries, and tuples), which are"
+    ],
+    ["long-term storage -- files", "long-term storage, files"],
+    ["their design -- and define", "their design, and define"],
+    ["technologies -- Jupyter", "technologies, Jupyter"],
+    ["learning to program -- and learning", "learning to program, and learning"],
+    ["were uneven -- some were", "were uneven. Some were"],
+    ["new edition -- I hope", "new edition. I hope"],
+    [
+      "live coding -- and get other great advice about teaching programming -- I recommend",
+      "live coding, and get other great advice about teaching programming, I recommend"
+    ]
+  ],
+  "programming-as-a-way-of-thinking": [
+    ["denote ideas -- specifically", "denote ideas, specifically"],
+    ["is important -- you will need", "is important. You will need"],
+    ["has a type -- or we", "has a type, or we"],
+    ["or string -- or one", "or string, or one"],
+    [
+      "An expression -- or part of an expression -- that runs",
+      "An expression, or part of an expression, that runs"
+    ],
+    ["to parse -- and therefore", "to parse, and therefore"],
+    ["without them -- and then", "without them, and then"]
+  ],
+  "variables-and-statements": [
+    [
+      "has an effect -- it imports a module so we can use the variables and functions it contains -- but it",
+      "has an effect, it imports a module so we can use the variables and functions it contains, but it"
+    ],
+    ["is ignored---it has no", "is ignored. It has no"],
+    ["not exact---it is only", "not exact. It is only"]
+  ],
+  "functions": [
+    ["important feature -- the ability", "important feature. The ability"],
+    ["the **header** -- the rest", "the **header**. The rest"],
+    ["`__main__` -- which is a special", "`__main__`, which is a special"],
+    ["contains an error -- it tries", "contains an error. It tries"],
+    [
+      "song continues -- for a very long time -- until",
+      "song continues, for a very long time, until"
+    ],
+    ["this example---we'll learn", "this example. We'll learn"]
+  ],
+  "functions-and-interfaces": [
+    ["and circles -- and to demonstrate", "and circles, and to demonstrate"],
+    ["arbitrary units -- the actual", "arbitrary units. The actual"],
+    ["parameters work -- when you call", "parameters work. When you call"],
+    ["seconds -- if we set", "seconds. If we set"],
+    [
+      "some drawbacks -- we will see alternatives later -- but it",
+      "some drawbacks, we will see alternatives later, but it"
+    ],
+    [
+      "same interface -- they take the same parameters and do the same thing -- but they",
+      "same interface, they take the same parameters and do the same thing, but they"
+    ]
+  ],
+  "conditionals-and-recursion": [
+    ["by another -- if `x % y`", "by another. If `x % y`"],
+    ["does nothing -- usually", "does nothing, usually"],
+    ["line break -- that way", "line break. That way"],
+    ["floating-point division -- as a result", "floating-point division. As a result"],
+    ["less than `5` -- in that case", "less than `5`. In that case"],
+    ["for help -- or you can", "for help, or you can"]
+  ],
+  "return-values": [
+    [
+      "built-in functions -- like `abs` and `round` -- and functions in the math module -- like `sqrt` and `pow`.",
+      "built-in functions, like `abs` and `round`, and functions in the math module, like `sqrt` and `pow`."
+    ],
+    ["other effect -- other than", "other effect, other than"],
+    ["statement -- so it can", "statement, so it can"],
+    ["in Python -- that is, what", "in Python, that is, what"],
+    ["distances yet -- it always", "distances yet. It always"],
+    ["important threshold -- the subset", "important threshold. The subset"],
+    ["the definition -- if the argument", "the definition. If the argument"],
+    ["second part -- if `n`", "second part. If `n`"],
+    ["those functions -- you just", "those functions. You just"],
+    ["function is getting -- that is", "function is getting, that is"],
+    ["with the function -- that is", "with the function, that is"],
+    ["used correctly -- or used", "used correctly, or used"],
+    ["return a value -- it should", "return a value. It should"]
+  ],
+  "iteration-and-search": [
+    [
+      "whitespace characters -- including spaces, tabs, and newlines -- from",
+      "whitespace characters, including spaces, tabs, and newlines, from"
+    ],
+    [
+      "new string -- it does not modify the existing string -- so the",
+      "new string, it does not modify the existing string, so the"
+    ],
+    ["a function -- that is, to", "a function, that is, to"],
+    ["`__name__` yet -- you can", "`__name__` yet. You can"],
+    ["no output -- in that case", "no output. In that case"]
+  ],
+  "strings-and-regular-expressions": [
+    ["of `'banana'` -- pronounced", "of `'banana'`, pronounced"],
+    ["has to be an integer -- otherwise you get", "has to be an integer. Otherwise you get"],
+    [
+      "similar to a function -- it takes arguments and returns a value -- but the syntax",
+      "similar to a function. It takes arguments and returns a value, but the syntax"
+    ],
+    ["specifies the \"mode\" -- in this example,", "specifies the \"mode\". In this example,"],
+    ["out of the loop -- that is, it causes", "out of the loop, that is, it causes"],
+    ["perform these operations -- and a lot more.", "perform these operations, and a lot more."],
+    ["use regular expressions -- we could have", "use regular expressions. We could have"],
+    [
+      "An expression -- or part of an expression -- that calls a method.",
+      "An expression, or part of an expression, that calls a method."
+    ],
+    ["like `impale` -- you might want", "like `impale`. You might want"]
+  ],
+  "lists": [
+    ["works on lists -- it checks whether", "works on lists. It checks whether"],
+    ["single element -- so in the following list", "single element, so in the following list"],
+    ["removed from the list -- as we can see", "removed from the list, as we can see"],
+    [
+      "sequence of elements -- like a list or string -- and returns",
+      "sequence of elements, like a list or string, and returns"
+    ]
+  ],
+  "dictionaries": [
+    ["best features -- and the building block", "best features, and the building block"],
+    ["reverse of another -- like `stressed`", "reverse of another, like `stressed`"],
+    [
+      "looking for -- which happens most of the time -- it has to",
+      "looking for, which happens most of the time, it has to"
+    ],
+    ["words squared -- roughly -- which is almost", "words squared, roughly, which is almost"],
+    ["look them up -- we will only use", "look them up. We will only use"],
+    ["almost constant -- regardless of", "almost constant, regardless of"],
+    ["list of palindromes -- that is, words", "list of palindromes, that is, words"],
+    ["summaries of the data -- for example,", "summaries of the data, for example,"],
+    [
+      "takes a sequence -- like a list or string -- as a parameter",
+      "takes a sequence, like a list or string, as a parameter"
+    ]
+  ],
+  "tuples": [
+    ["works with tuples -- but the result", "works with tuples, but the result"],
+    [
+      "associated with an object -- this error message",
+      "associated with an object. This error message"
+    ],
+    ["left to right -- in this example,", "left to right. In this example,"],
+    [
+      "any kind of sequence -- string, list or tuple.",
+      "any kind of sequence, string, list or tuple."
+    ],
+    ["list with two elements -- the first element", "list with two elements. The first element"],
+    [
+      "right have to be the same -- otherwise you get",
+      "right have to be the same. Otherwise you get"
+    ],
+    ["arithmetic mean -- that is, their sum", "arithmetic mean, that is, their sum"],
+    ["exactly two arguments -- if you pass", "exactly two arguments. If you pass"],
+    [
+      "subjective judging -- like diving and gymnastics -- to reduce",
+      "subjective judging, like diving and gymnastics, to reduce"
+    ],
+    ["not considered -- even if they", "not considered, even if they"],
+    ["there's a problem -- the keys in a dictionary", "there's a problem. The keys in a dictionary"]
+  ],
+  "text-analysis-and-generation": [
+    [
+      "data structures -- lists, dictionaries, and tuples -- and some algorithms",
+      "data structures (lists, dictionaries, and tuples) and some algorithms"
+    ],
+    [
+      "let's read a book -- *The Strange Case Of Dr. Jekyll And Mr. Hyde* by Robert Louis Stevenson -- and count",
+      "let's read a book, *The Strange Case Of Dr. Jekyll And Mr. Hyde* by Robert Louis Stevenson, and count"
+    ],
+    ["number of unique words -- about `6000`", "number of unique words, about `6000`"],
+    ["replace it with a space -- then when we use", "replace it with a space. Then when we use"],
+    ["`'Lu'` -- the `'L'` means", "`'Lu'`. The `'L'` means"],
+    ["`'Po'` -- the `'P'` means", "`'Po'`. The `'P'` means"],
+    ["a new feature -- optional parameters.", "a new feature, optional parameters."],
+    ["just built-in functions -- we can write", "just built-in functions. We can write"],
+    ["but it's not -- it's an optional parameter.", "but it's not. It's an optional parameter."],
+    ["spell-check a book -- that is, find", "spell-check a book, that is, find"],
+    ["set subtraction -- that is, we want", "set subtraction, that is, we want"],
+    ["pseudorandom numbers -- which I will", "pseudorandom numbers, which I will"],
+    [
+      "time it's called -- and every time thereafter -- it appends",
+      "time it's called, and every time thereafter, it appends"
+    ],
+    ["appears three times -- the other successors", "appears three times. The other successors"],
+    ["each bigram -- or trigram -- to the list", "each bigram, or trigram, to the list"],
+    ["not making this up -- see", "not making this up. See"],
+    [
+      "back up -- undoing recent\n    changes -- until you get",
+      "back up, undoing recent\n    changes, until you get"
+    ],
+    ["in many ways -- but also different", "in many ways, but also different"]
+  ],
+  "files-and-databases": [
+    ["current directory -- it is called", "current directory. It is called"],
+    ["text files -- now let's consider", "text files. Now let's consider"],
+    ["interpreted as text -- they are treated", "interpreted as text. They are treated"],
+    ["`bytes` object -- as the name suggests,", "`bytes` object. As the name suggests,"],
+    ["several hash functions -- the one we'll use", "several hash functions. The one we'll use"],
+    ["`os.path.splitext` -- or ask a virtual", "`os.path.splitext`, or ask a virtual"]
+  ],
+  "classes-and-functions": [
+    [
+      "In this chapter, we'll start with code that is not idiomatic -- that is, it is not the kind of code experienced programmers write -- but it is a good place to start.",
+      "In this chapter, we'll start with code that is not idiomatic, that is, it is not the kind of code experienced programmers write, but it is a good place to start."
+    ],
+    [
+      "We have used many of Python's built-in types -- now we will define a new type.",
+      "We have used many of Python's built-in types. Now we will define a new type."
+    ],
+    [
+      "A state diagram like this -- which shows an object and its attributes -- is called an **object diagram**.",
+      "A state diagram like this, which shows an object and its attributes, is called an **object diagram**."
+    ],
+    [
+      "But for programmer-defined classes, the default behavior of the `==` operator is the same as the `is` operator -- it checks identity, not equivalence.",
+      "But for programmer-defined classes, the default behavior of the `==` operator is the same as the `is` operator. It checks identity, not equivalence."
+    ],
+    [
+      "Here's an improved version that checks whether `second` exceeds or equals `60` -- if so, it increments `minute` -- then checks whether `minute` exceeds or equals `60` -- if so, it increments `hour`.",
+      "Here's an improved version that checks whether `second` exceeds or equals `60`. If so, it increments `minute`, then checks whether `minute` exceeds or equals `60`. If so, it increments `hour`."
+    ],
+    [
+      "Then we tested it with more difficult examples -- when we found an error, we modified the program to fix it, like putting a patch on tire with a puncture.",
+      "Then we tested it with more difficult examples. When we found an error, we modified the program to fix it, like putting a patch on tire with a puncture."
+    ],
+    [
+      "But incremental corrections can generate code that is unnecessarily complicated -- since it deals with many special cases -- and unreliable -- since it is hard to know if you have",
+      "But incremental corrections can generate code that is unnecessarily complicated, since it deals with many special cases, and unreliable, since it is hard to know if you have"
+    ],
+    [
+      "In this case, the insight is that we can think of a `Time` object as a three-digit number in base 60 -- also known as sexagesimal.",
+      "In this case, the insight is that we can think of a `Time` object as a three-digit number in base 60, also known as sexagesimal."
+    ],
+    [
+      "This observation suggests another approach to the whole problem -- we can convert `Time` objects to integers and take advantage of the fact that Python knows how to do integer arithmetic.",
+      "This observation suggests another approach to the whole problem. We can convert `Time` objects to integers and take advantage of the fact that Python knows how to do integer arithmetic."
+    ],
+    [
+      "And here's a function that goes in the other direction -- converting an integer to a `Time` object -- using the `divmod` function.",
+      "And here's a function that goes in the other direction, converting an integer to a `Time` object, using the `divmod` function."
+    ],
+    [
+      "But if we have the insight to treat times as base 60 numbers -- and invest the effort to write the conversion functions `time_to_int` and `int_to_time` -- we get a program that is shorter, easier to read and debug, and more reliable.",
+      "But if we have the insight to treat times as base 60 numbers, and invest the effort to write the conversion functions `time_to_int` and `int_to_time`, we get a program that is shorter, easier to read and debug, and more reliable."
+    ],
+    [
+      "Ironically, sometimes making a problem harder -- or more general -- makes it easier, because there are fewer special cases and fewer opportunities for error.",
+      "Ironically, sometimes making a problem harder, or more general, makes it easier, because there are fewer special cases and fewer opportunities for error."
+    ],
+    [
+      "An object that represents a class -- it is the result of a class definition.",
+      "An object that represents a class. It is the result of a class definition."
+    ],
+    [
+      "Because we are just getting started with object oriented programming, the code in this chapter is not idiomatic -- it is not the kind of code experienced programmers write.",
+      "Because we are just getting started with object oriented programming, the code in this chapter is not idiomatic. It is not the kind of code experienced programmers write."
+    ],
+    [
+      "But if not, be patient -- we will get there soon.",
+      "But if not, be patient. We will get there soon."
+    ],
+    [
+      "Write a function called `subtract_time` that takes two `Time` objects and returns the interval between them in seconds -- assuming that they are two times during the same day.",
+      "Write a function called `subtract_time` that takes two `Time` objects and returns the interval between them in seconds, assuming that they are two times during the same day."
+    ],
+    [
+      "Here's a definition for a `Date` class that represents a date -- that is, a year, month, and day of the month.",
+      "Here's a definition for a `Date` class that represents a date, that is, a year, month, and day of the month."
+    ]
+  ],
+  "classes-and-methods": [
+    [
+      "Python is an **object-oriented language** -- that is, it provides features that support object-oriented programming, which has these defining characteristics:",
+      "Python is an **object-oriented language**, that is, it provides features that support object-oriented programming, which has these defining characteristics:"
+    ],
+    [
+      "It is an ordinary method -- also called an **instance method**.",
+      "It is an ordinary method, also called an **instance method**."
+    ],
+    [
+      "A `Time` object is valid if the values of `minute` and `second` are between `0` and `60` -- including `0` but not `60` -- and if `hour` is positive.",
+      "A `Time` object is valid if the values of `minute` and `second` are between `0` and `60`, including `0` but not `60`, and if `hour` is positive."
+    ],
+    [
+      "1. Write a definition for a `Date` class that represents a date -- that is, a year, month, and day of the month.",
+      "1. Write a definition for a `Date` class that represents a date, that is, a year, month, and day of the month."
+    ]
+  ],
+  "classes-and-objects": [
+    [
+      "If we use the `==` operator to compare them, we get the default behavior for programmer-defined types -- the result is `True` only if they are the same object, which they are not.",
+      "If we use the `==` operator to compare them, we get the default behavior for programmer-defined types. The result is `True` only if they are the same object, which they are not."
+    ],
+    [
+      "It's not possible to override the `is` operator -- it always checks whether the objects are identical.",
+      "It's not possible to override the `is` operator. It always checks whether the objects are identical."
+    ],
+    [
+      "In object-oriented programming, polymorphism is the ability of different types to provide the same methods, which makes it possible to perform many computations -- like drawing shapes -- by invoking the same method on different types of objects.",
+      "In object-oriented programming, polymorphism is the ability of different types to provide the same methods, which makes it possible to perform many computations, like drawing shapes, by invoking the same method on different types of objects."
+    ],
+    [
+      "Programs that avoid shared objects and impure functions are often easier to develop, test, and debug -- and the best kind of debugging is the kind you don't have to do.",
+      "Programs that avoid shared objects and impure functions are often easier to develop, test, and debug, and the best kind of debugging is the kind you don't have to do."
+    ],
+    [
+      "If you do, you'll want include as part of the prompt the class definitions for `Point`, `Line`, and `Rectangle` -- otherwise the VA will make a guess about their attributes and functions, and the code it generates won't work.",
+      "If you do, you'll want include as part of the prompt the class definitions for `Point`, `Line`, and `Rectangle`. Otherwise the VA will make a guess about their attributes and functions, and the code it generates won't work."
+    ],
+    [
+      "Equivalence should always be transitive -- that is, if `line_a` and `line_b` are equivalent, and `line_a` and `line_c` are equivalent, then `line_b` and `line_c` should also be equivalent.",
+      "Equivalence should always be transitive, that is, if `line_a` and `line_b` are equivalent, and `line_a` and `line_c` are equivalent, then `line_b` and `line_c` should also be equivalent."
+    ]
+  ],
+  "inheritance": [
+    [
+      "If you don't play poker, don't worry -- I'll tell you what you need to know.",
+      "If you don't play poker, don't worry. I'll tell you what you need to know."
+    ],
+    [
+      "There are 52 playing cards in a standard deck -- each of them belongs to one of four suits and one of thirteen ranks. ",
+      "There are 52 playing cards in a standard deck. Each of them belongs to one of four suits and one of thirteen ranks. "
+    ],
+    [
+      "Here's an `__init__` method for the `Card` class -- it takes `suit` and `rank` as parameters and assigns them to attributes with the same names.",
+      "Here's an `__init__` method for the `Card` class. It takes `suit` and `rank` as parameters and assigns them to attributes with the same names."
+    ],
+    [
+      "Otherwise it invokes`__eq__` and inverts the result -- so if `__eq__` returns `True`, the result of the `!=` operator is `False`.",
+      "Otherwise it invokes`__eq__` and inverts the result, so if `__eq__` returns `True`, the result of the `!=` operator is `False`."
+    ],
+    [
+      "For the sake of this example, let's assume that suit is more important than rank -- so all Spades outrank all Hearts, which outrank all Diamonds, and so on.",
+      "For the sake of this example, let's assume that suit is more important than rank, so all Spades outrank all Hearts, which outrank all Diamonds, and so on."
+    ],
+    [
+      "The inner loop enumerates the ranks from `2` to `14` -- where `14` represents an Ace that outranks a King.",
+      "The inner loop enumerates the ranks from `2` to `14`, where `14` represents an Ace that outranks a King."
+    ],
+    [
+      "This method demonstrates an efficient way to accumulate a large string -- building a list of strings and then using the string method `join`. ",
+      "This method demonstrates an efficient way to accumulate a large string, building a list of strings and then using the string method `join`. "
+    ],
+    [
+      "To sort the cards, we can use the list method `sort`, which sorts the elements \"in place\" -- that is, it modifies the list rather than creating a new list.",
+      "To sort the cards, we can use the list method `sort`, which sorts the elements \"in place\", that is, it modifies the list rather than creating a new list."
+    ],
+    [
+      "* A hand is similar to a deck -- both are made up of a collection of cards, and both require operations like adding and removing cards.",
+      "* A hand is similar to a deck. Both are made up of a collection of cards, and both require operations like adding and removing cards."
+    ],
+    [
+      "* A hand is also different from a deck -- there are operations we want for hands that don't make sense for a deck. For example, in poker we might compare two hands to see which one wins. In bridge, we might compute a score for a hand in order to make a bid.",
+      "* A hand is also different from a deck. There are operations we want for hands that don't make sense for a deck. For example, in poker we might compare two hands to see which one wins. In bridge, we might compute a score for a hand in order to make a bid."
+    ],
+    [
+      "This relationship between classes -- where one is a specialized version of another -- lends itself to inheritance. ",
+      "This relationship between classes, where one is a specialized version of another, lends itself to inheritance. "
+    ],
+    [
+      "When we create a `Hand`, Python invokes this method, not the one in `Deck` -- which we can confirm by checking that the result has a `label` attribute.",
+      "When we create a `Hand`, Python invokes this method, not the one in `Deck`, which we can confirm by checking that the result has a `label` attribute."
+    ],
+    [
+      "This method is polymorphic -- that is, it works with more than one type: `self` and `other` can be either a `Hand` or a `Deck`.",
+      "This method is polymorphic, that is, it works with more than one type: `self` and `other` can be either a `Hand` or a `Deck`."
+    ],
+    [
+      "Let's make a class called `BridgeHand` that represents a hand in bridge -- a widely played card game.",
+      "Let's make a class called `BridgeHand` that represents a hand in bridge, a widely played card game."
+    ],
+    [
+      "To test it, we'll deal a hand with five cards -- a bridge hand usually has thirteen, but it's  easier to test code with small examples.",
+      "To test it, we'll deal a hand with five cards. A bridge hand usually has thirteen, but it's  easier to test code with small examples."
+    ],
+    [
+      "When a method is invoked, it is sometimes not clear where to find its definition -- the relevant code may be spread across several modules.",
+      "When a method is invoked, it is sometimes not clear where to find its definition. The relevant code may be spread across several modules."
+    ],
+    [
+      "\"MRO\" stands for \"method resolution order\", which is the sequence of classes Python searches to \"resolve\" a method name -- that is, to find the function object the name refers to.",
+      "\"MRO\" stands for \"method resolution order\", which is the sequence of classes Python searches to \"resolve\" a method name, that is, to find the function object the name refers to."
+    ],
+    [
+      "As a result, OOP is a topic of controversy -- some people love it, and some people don't.",
+      "As a result, OOP is a topic of controversy. Some people love it, and some people don't."
+    ],
+    [
+      "As a first exercise, we'll write a method called `has_flush` that checks whether a hand has a \"flush\" -- that is, whether it contains at least five cards of the same suit.",
+      "As a first exercise, we'll write a method called `has_flush` that checks whether a hand has a \"flush\", that is, whether it contains at least five cards of the same suit."
+    ],
+    [
+      "A hand has a straight flush if it contains a set of five cards that are both a straight and a flush -- that is, five cards of the same suit with consecutive ranks.",
+      "A hand has a straight flush if it contains a set of five cards that are both a straight and a flush, that is, five cards of the same suit with consecutive ranks."
+    ],
+    [
+      "`__init__` takes two parameters: `name` is required, but `contents` is optional -- if it's not provided, the default value is an empty list.",
+      "`__init__` takes two parameters: `name` is required, but `contents` is optional. If it's not provided, the default value is an empty list."
+    ]
+  ],
+  "python-extras": [
+    [
+      "Python provides a number of features that are not really necessary -- you can write good code without them -- but with them you can write code that's more concise, readable, or efficient, and sometimes all three.",
+      "Python provides a number of features that are not really necessary. You can write good code without them, but with them you can write code that's more concise, readable, or efficient, and sometimes all three."
+    ],
+    [
+      "For example, the `-` operator performs set subtraction -- the result is a new set that contains all elements from the first set that are _not_ in the second set.",
+      "For example, the `-` operator performs set subtraction. The result is a new set that contains all elements from the first set that are _not_ in the second set."
+    ],
+    [
+      "We can use `Counter` objects to solve one of the exercises from Chapter 10, which asks for a function that takes two words and checks whether they are anagrams -- that is, whether the letters from one can be rearranged to spell the other.",
+      "We can use `Counter` objects to solve one of the exercises from Chapter 10, which asks for a function that takes two words and checks whether they are anagrams, that is, whether the letters from one can be rearranged to spell the other."
+    ],
+    [
+      "The syntax of a list comprehension might seem strange, because the loop variable -- `word` in this example -- appears in the expression before we get to its definition.",
+      "The syntax of a list comprehension might seem strange, because the loop variable, `word` in this example, appears in the expression before we get to its definition."
+    ],
+    [
+      "`Point` also provides an `__eq__` method that checks whether two `Point` objects are equivalent -- that is, whether their attributes are the same.",
+      "`Point` also provides an `__eq__` method that checks whether two `Point` objects are equivalent, that is, whether their attributes are the same."
+    ],
+    [
+      "The following function shows the details -- if you are curious, you can ask a virtual assistant to explain how it works.",
+      "The following function shows the details. If you are curious, you can ask a virtual assistant to explain how it works."
+    ],
+    [
+      "`run_unittest` does not take `TestExample` as an argument -- instead, it searches for classes that inherit from `TestCase`.",
+      "`run_unittest` does not take `TestExample` as an argument. Instead, it searches for classes that inherit from `TestCase`."
+    ],
+    [
+      "For example, if we have tiles with the letters `T`, `A`, `B`, `L`, `E`, we can spell `BELT` and `LATE` using a subset of the tiles -- but we can't spell `BEET` because we don't have two `E`s.",
+      "For example, if we have tiles with the letters `T`, `A`, `B`, `L`, `E`, we can spell `BELT` and `LATE` using a subset of the tiles, but we can't spell `BEET` because we don't have two `E`s."
+    ]
+  ],
+  "final-thoughts": [
+    [
+      "This book suggests tools to help with debugging, including the `print` and `repr` functions, the `structshape` function in [Chapter 11](tuples.md#debugging) -- and the built-in functions `isinstance`, `hasattr`, and `vars` in [Chapter 14](classes-and-functions.md#debugging).",
+      "This book suggests tools to help with debugging, including the `print` and `repr` functions, the `structshape` function in [Chapter 11](tuples.md#debugging), and the built-in functions `isinstance`, `hasattr`, and `vars` in [Chapter 14](classes-and-functions.md#debugging)."
+    ],
+    [
+      "If you use an incremental development process as described in [Chapter 6](return-values.md#incremental-development) -- and test as you go -- you will make fewer errors and find them more quickly when you do.",
+      "If you use an incremental development process as described in [Chapter 6](return-values.md#incremental-development), and test as you go, you will make fewer errors and find them more quickly when you do."
+    ],
+    [
+      "For Python, the most popular IDEs include PyCharm and Spyder -- and Thonny, which is often recommended for beginners.",
+      "For Python, the most popular IDEs include PyCharm and Spyder, and Thonny, which is often recommended for beginners."
+    ]
+  ]
+}

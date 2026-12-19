@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { BookMarked, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { BookIndex } from '@cyberstars/shared/books';
@@ -24,6 +24,9 @@ import { useAuth } from '../../context/AuthContext';
 import { fetchChapter, saveBookmark, type Bookmark } from '../../services/booksService';
 import { NotFoundPage } from '../NotFoundPage';
 import { BookSources } from './BookSources';
+import { partsOf } from './bookParts';
+import { PageCounter } from './PageCounter';
+import { pagesOf, rememberPages, type PageBox } from './bookPages';
 import { ChapterAside, type AsideTarget } from './ChapterAside';
 import { canReadBooks, useBooks } from './useBooks';
 import './BooksPage.css';
@@ -39,6 +42,10 @@ export interface ChapterState {
   page?: 'last';
   block?: number;
 }
+
+// How long the text's box must keep its size before the book's pages are
+// counted again (a window dragged wider goes through many)
+const BOX_DELAY_MS = 300;
 
 // How long the pages must stay still before the place is saved
 const BOOKMARK_DELAY_MS = 1000;
@@ -83,7 +90,8 @@ function scrollsSideways(target: EventTarget | null, stop: HTMLElement): boolean
   return false;
 }
 
-// /books/:book/:chapter: the chapter in pages the size of the screen
+// /books/:book/:chapter: the book's chapters on the left, the chapter on the
+// right in pages the size of the screen
 export function ChapterPage() {
   const { t } = useTranslation();
   const { user, isLoading } = useAuth();
@@ -179,6 +187,14 @@ function ChapterReader({
     if (turningTo === at) turningTo = null;
   }, [at]);
 
+  // The page's size, for the pages of the whole book (see PageCounter): its
+  // box with the scrollbar's room, as the counter draws the other chapters
+  const [box, setBox] = useState<PageBox | null>(null);
+  const boxRef = useRef<PageBox | null>(null);
+  const boxTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(boxTimer.current), []);
+  const [, counted] = useReducer((n: number) => n + 1, 0);
+
   const layout = useCallback(() => {
     const text = textRef.current;
     if (!text) return;
@@ -199,7 +215,19 @@ function ChapterReader({
     showPage(blocks, made[at]);
     setPages(made);
     setPage(at);
-  }, []);
+    const size = { width: text.offsetWidth, height: text.offsetHeight };
+    rememberPages(book.name, chapter.name, size, made.length);
+    // The first size at once, a new one once it stays
+    clearTimeout(boxTimer.current);
+    const was = boxRef.current;
+    if (was && was.width === size.width && was.height === size.height) return;
+    const keep = () => {
+      boxRef.current = size;
+      setBox(size);
+    };
+    if (was) boxTimer.current = setTimeout(keep, BOX_DELAY_MS);
+    else keep();
+  }, [book.name, chapter.name]);
 
   const ready = loaded !== null && loaded !== 'failed';
 
@@ -387,6 +415,16 @@ function ChapterReader({
     else goPrevious();
   };
 
+  // The page's number in the whole book, once every chapter is counted at
+  // this size; until then, or while a chapter fails to load, in the chapter
+  const counts = box ? book.chapters.map((c) => pagesOf(book.name, c.name, box)) : [];
+  // While a new size waits, this chapter's pages at the old one may not be
+  // the ones shown
+  const allCounted =
+    box !== null && counts.every((n) => n !== undefined) && counts[index] === pages.length;
+  const before = counts.slice(0, index).reduce<number>((sum, n) => sum + (n ?? 0), 0);
+  const total = counts.reduce<number>((sum, n) => sum + (n ?? 0), 0);
+
   const atStart = page === 0 && !previous;
   const atEnd = page >= pages.length - 1 && !next;
 
@@ -400,6 +438,29 @@ function ChapterReader({
         }}
       />
       <div className="chapter">
+        <nav className="chapter-nav" aria-label={t('books.contents')}>
+          <Link to={`/books/${book.name}`} className="chapter-nav-book">
+            {book.title}
+          </Link>
+          {partsOf(book.chapters).map(({ part, chapters }, i) => (
+            <div key={`${part ?? ''}-${i}`}>
+              {part && <p className="chapter-nav-part">{part}</p>}
+              <ol>
+                {chapters.map((c) => (
+                  <li key={c.name}>
+                    <Link
+                      to={`/books/${book.name}/${c.name}`}
+                      aria-current={c.name === chapter.name ? 'page' : undefined}
+                    >
+                      <span className="chapter-nav-number">{c.number}</span>
+                      {c.title}
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </nav>
         <div className="chapter-main">
           {loaded === 'failed' ? (
             <PageContainer width="narrow">
@@ -450,7 +511,11 @@ function ChapterReader({
                   <ChevronLeft size={16} aria-hidden="true" />
                 </button>
                 <span className="chapter-page" aria-live="polite">
-                  {t('books.pageOf', { page: page + 1, pages: Math.max(pages.length, 1) })}
+                  {allCounted
+                    ? t('books.pageOf', { page: before + page + 1, pages: total })
+                    : pages.length
+                      ? t('books.pageOf', { page: page + 1, pages: pages.length })
+                      : t('books.pageOf', { page: '…', pages: '…' })}
                 </span>
                 <button
                   type="button"
@@ -467,6 +532,7 @@ function ChapterReader({
             </>
           )}
         </div>
+        {ready && box && !allCounted && <PageCounter book={book} box={box} onCounted={counted} />}
         {aside && (
           <ChapterAside
             book={book}

@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import counting from '../../../../../packages/content/books/sample-book/counting-in-binary.md?raw';
-import adding from '../../../../../packages/content/books/sample-book/adding-two-numbers.md?raw';
+import counting from '../../../../../packages/content/test-fixtures/books/sample-book/counting-in-binary.md?raw';
+import adding from '../../../../../packages/content/test-fixtures/books/sample-book/adding-two-numbers.md?raw';
 import { BookText } from './BookText';
 import { bookMath } from './bookMath';
 import { chapterHref, pictureId } from './remarkBook';

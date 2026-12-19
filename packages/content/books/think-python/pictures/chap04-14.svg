@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="150">
+    <rect width="100%" height="100%" fill="#F3F3F7" />
+
+<line x1="80.0" y1="75.0" x2="160.0" y2="75.0"
+    stroke="#663399" stroke-width="2" />
+<line x1="160.0" y1="75.0" x2="160.0" y2="35.0"
+    stroke="#663399" stroke-width="2" />
+<line x1="160.0" y1="35.0" x2="80.0" y2="35.0"
+    stroke="#663399" stroke-width="2" />
+<line x1="80.0" y1="35.0" x2="80.0" y2="75.0"
+    stroke="#663399" stroke-width="2" />
+<line x1="180.0" y1="75.0" x2="230.0" y2="75.0"
+    stroke="#663399" stroke-width="2" />
+<line x1="230.0" y1="75.0" x2="255.0" y2="31.7"
+    stroke="#663399" stroke-width="2" />
+<line x1="255.0" y1="31.7" x2="205.0" y2="31.7"
+    stroke="#663399" stroke-width="2" />
+<line x1="205.0" y1="31.7" x2="180.0" y2="75.0"
+    stroke="#663399" stroke-width="2" />
+<line x1="260.0" y1="75.0" x2="340.0" y2="75.0"
+    stroke="#663399" stroke-width="2" />
+<line x1="340.0" y1="75.0" x2="365.0" y2="31.7"
+    stroke="#663399" stroke-width="2" />
+<line x1="365.0" y1="31.7" x2="285.0" y2="31.7"
+    stroke="#663399" stroke-width="2" />
+<line x1="285.0" y1="31.7" x2="260.0" y2="75.0"
+    stroke="#663399" stroke-width="2" />
+
+<g transform="rotate(-90.0,260.0,75.0) translate(260.0, 75.0)">
+    <circle stroke="#63A375" stroke-width="2" fill="transparent" r="5.5" cx="0" cy="0"/>
+    <polygon points="0,12 2,9 -2,9" style="fill:#63A375;stroke:#63A375;stroke-width:2"/>
+</g>
+
+</svg>

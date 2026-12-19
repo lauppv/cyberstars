@@ -1,9 +1,20 @@
-import { describe, it, expect } from 'vitest';
+import path from 'path';
+import { describe, it, expect, vi } from 'vitest';
 import { agent, createAuthenticatedAgent, userIdFor } from './helpers.js';
 import { prisma } from '../../src/config/db.js';
 
-// The sample book under packages/content/books, which a Python lesson's
-// course owns, so it is open to every account
+// The server reads its books from the test fixtures here, so these tests
+// don't hang on a book the site publishes
+vi.mock('@cyberstars/content/paths', async (importOriginal) => {
+  const paths = await importOriginal<typeof import('@cyberstars/content/paths')>();
+  return {
+    ...paths,
+    BOOKS_DIR: path.join(path.dirname(paths.BOOKS_DIR), 'test-fixtures', 'books'),
+  };
+});
+
+// The sample book of packages/content/test-fixtures/books, which a Python
+// lesson's course owns, so it is open to every account
 const BOOKMARK = '/api/books/sample-book/bookmark';
 const TAB = '6f1c2b1e-4d5a-4b8e-9c3f-2a7d8e9f0a1b';
 const OTHER_TAB = '0b9e8d7c-6a5f-4e3d-8c2b-1a0f9e8d7c6b';
