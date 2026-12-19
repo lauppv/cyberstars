@@ -433,13 +433,13 @@ The code for this chapter is in the *ch12* directory of *ThinkJavaCode2*. See pa
 
 3. *A "royal flush" includes the Ace, King, Queen, Jack, and 10 (all in the same suit). Write a method called `hasRoyal` that determines whether an array of cards contains a royal flush.*
 
-**Exercise 12.4**. *Working with cards is more fun if you can display them on the screen. If you have not already read Appendix [20](graphics.md) about 2D graphics, you should read it before working on this exercise. In the code directory for this chapter, *ch12*, you will find the following:*
+**Exercise 12.4**. *Working with cards is more fun if you can display them on the screen. If you have not already read Appendix [20](graphics.md) about 2D graphics, you should read it before working on this exercise. In the code directory for this chapter,* ch12, *you will find the following:*
 
-- cardset-oxymoron*\
-  A directory containing images of playing cards.*
+- cardset-oxymoron\
+  *A directory containing images of playing cards.*
 
-- CardTable.java*\
-  A sample program that demonstrates how to read and display images.*
+- CardTable.java\
+  *A sample program that demonstrates how to read and display images.*
 
 CardTable.java *demonstrates the use of a 2D array; specifically, an array of card images. The declaration looks like this:*
 
@@ -474,8 +474,8 @@ for (int suit = 0; suit <= 3; suit++) {
 
 *The last line of the loop reads the image file, extracts an `Image` object, and assigns it to a location in the array, as specified by the indexes `rank` and `suit`. For example, the image of the Ace of Hearts is stored in row 1, column 2.*
 
-*If you compile and run *CardTable.java*, you should see images of a deck of cards laid out on a green table. You can use this class as a starting place to implement your own card games.*
+*If you compile and run* CardTable.java, *you should see images of a deck of cards laid out on a green table. You can use this class as a starting place to implement your own card games.*
 
 *As a starting place, try placing cards on the table in the starting configuration for the solitaire game Klondike (<https://en.wikipedia.org/wiki/Klondike_(solitaire)>).*
 
-*You can get the image for the back of the card by reading the file *back192.gif*.*
+*You can get the image for the back of the card by reading the file* back192.gif.

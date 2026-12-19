@@ -503,7 +503,7 @@ The code for this chapter is in the *ch09* directory of *ThinkJavaCode2*. See pa
 
 2. *Make a bigger copy of the following table and fill it in. At the intersection of each pair of types, you should indicate whether it is legal to use the `+` operator with these types, the operation that is performed (addition or concatenation), and the type of the result.*
 
-   | | *boolean* | * char * | *  int  * | *double* | *String* |
+   | | *boolean* | *char* | *int* | *double* | *String* |
    | --- | :--- | :--- | :--- | :--- | :--- |
    | *boolean* | | | | | |
    | *char* | | | | | |

@@ -29,7 +29,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import GithubSlugger from 'github-slugger';
-import type { Heading, Root } from 'mdast';
+import type { Heading, Root, RootContent } from 'mdast';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import remarkParse from 'remark-parse';
@@ -330,6 +330,19 @@ function unLatex(code: string): string {
   return code.replace(/\\([%{}_&#$\\])/g, '$1');
 }
 
+// What an emphasis starts with that Markdown wouldn't read as one goes
+// before it: spaces, a line break and the comma or full stop the source
+// left there, since no emphasis opens on a comma right after a word. Spaces
+// at its end go after it, and the padding LaTeX put around a table's
+// heading (`~char~`) is left out in a table
+function emphasize(text: string, inTable: boolean): string {
+  const [, before, inner, after] = /^((?:\s|[,.;:!?]|\\\n)*)([\s\S]*?)(\s*)$/.exec(text)!;
+  const gap = (part: string) =>
+    inTable ? part.replace(/\s+/g, '') : part.replace(/[^\S\n]+/g, ' ');
+  if (!inner) return gap(text);
+  return `${gap(before)}*${inner}*${gap(after)}`;
+}
+
 const TOGGLE = Symbol('toggle');
 const hasStar = (node: Node): boolean =>
   (node.t === 'Str' && node.c.includes('*')) || (node.t === 'Emph' && node.c.some(hasStar));
@@ -447,7 +460,8 @@ class Writer {
       case 'Emph':
         // Emphasis inside emphasis is repaired before (`repairEmphasis`), but
         // inside a link or a note it stays as the text around it
-        return inEmph ? this.inlines(c, true, inTable) : `*${this.inlines(c, true, inTable)}*`;
+        if (inEmph) return this.inlines(c, true, inTable);
+        return emphasize(this.inlines(c, true, inTable), inTable);
       case 'Strong':
         return `**${this.inlines(c, inEmph, inTable)}**`;
       case 'Code': {
@@ -682,6 +696,18 @@ function checkNoDashes(name: string, text: string) {
   if (left.length) throw new Error(`${name}: a dash is left: ${left[0]}`);
 }
 
+// An emphasis Markdown doesn't read as one, which shows as a star in the
+// text, as the online book shows them; a star in a link's address is none
+function checkNoStars(name: string, text: string) {
+  const look = (node: RootContent | Root) => {
+    if (node.type === 'text' && node.value.includes('*')) {
+      throw new Error(`${name}:${node.position?.start.line}: a star is left: ${node.value}`);
+    }
+    if ('children' in node) node.children.forEach(look);
+  };
+  look(parse(text));
+}
+
 const LICENCE = `# Think Java, 2nd edition
 
 Think Java: How to Think Like a Computer Scientist, 2nd edition, by Allen B.
@@ -798,6 +824,7 @@ async function main() {
     const writer = new Writer(file, number, figures, labels, pictureFile, link);
     const text = writer.chapter(tree);
     checkNoDashes(file, text);
+    checkNoStars(file, text);
     return {
       file,
       number,

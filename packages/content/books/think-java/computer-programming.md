@@ -102,7 +102,7 @@ Note that object code, as a low-level language, is not portable. You cannot run 
 
 To address this issue, Java is *both* compiled and interpreted. Instead of translating source code directly into an executable, the Java compiler generates code for a **virtual machine**. This "imaginary" machine has the functionality common to desktops, laptops, tablets, phones, etc. Its language, called Java **byte code**, looks like object code and is easy and fast to interpret.
 
-As a result, it's possible to compile a Java program on one machine, transfer the byte code to another machine, and run the byte code on that other machine. Figure [1.3](#compiler) shows the steps of the development process. The Java compiler is a program named `javac`. It translates *.java* files into *.class* files that store the resulting byte code. The Java interpreter is another program, named `java`, which is short for "Java Virtual Machine" (JVM).
+As a result, it's possible to compile a Java program on one machine, transfer the byte code to another machine, and run the byte code on that other machine. Figure [1.3](#compiler) shows the steps of the development process. The Java compiler is a program named `javac`. It translates .*java* files into .*class* files that store the resulting byte code. The Java interpreter is another program, named `java`, which is short for "Java Virtual Machine" (JVM).
 
 ![Diagram showing the Java development process from source code compilation to byte code execution](pictures/compiler.svg "The process of compiling and running a Java program.")
 
@@ -330,13 +330,13 @@ The code for this chapter is in the *ch01* directory of *ThinkJavaCode2*. See pa
 
 **Exercise 1.1**. *Computer scientists have the annoying habit of using common English words to mean something other than their common English meanings. For example, in English, statements and comments are the same thing, but in programs they are different.*
 
-1. *In computer jargon, what's the difference between a* statement *and a* comment*?*
+1. *In computer jargon, what's the difference between a* statement *and a* comment?
 
-2. *What does it mean to say that a program is *portable*?*
+2. *What does it mean to say that a program is* portable?
 
 3. *In common English, what does the word* compile *mean?*
 
-4. *What is an *executable*? Why is that word used as a noun?*
+4. *What is an* executable? *Why is that word used as a noun?*
 
 *The vocabulary section at the end of each chapter is intended to highlight words and phrases that have special meanings in computer science. When you see familiar words, don't assume that you know what they mean!*
 

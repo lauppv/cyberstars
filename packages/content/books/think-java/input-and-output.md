@@ -480,7 +480,7 @@ public class GuessStarter {
 
 *Then we can use the method `nextInt` to generate a random number. In this example, the result of `nextInt(100)` will be between 0 and 99, including both. Adding 1 yields a number between 1 and 100, including both.*
 
-1. *The definition of `GuessStarter` is in a file called *GuessStarter.java*, in the directory called *ch03*, in the repository for this book.*
+1. *The definition of `GuessStarter` is in a file called* GuessStarter.java, *in the directory called* ch03, *in the repository for this book.*
 
 2. *Compile and run this program.*
 

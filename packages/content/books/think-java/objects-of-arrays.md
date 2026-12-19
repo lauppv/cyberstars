@@ -448,7 +448,7 @@ Hint: *You can use the `+` operator to concatenate strings, but that is not very
 
 *The goal of this exercise is to implement the shuffling algorithm from this chapter.*
 
-1. *In the repository for this book, you should find the file named *Deck.java*. Check that you can compile it in your environment.*
+1. *In the repository for this book, you should find the file named* Deck.java. *Check that you can compile it in your environment.*
 
 2. *Implement the `randomInt` method. You can use the `nextInt` method provided by `java.util.Random`, which you saw in Section [7.6](arrays-and-references.md#76-random-numbers).*
 

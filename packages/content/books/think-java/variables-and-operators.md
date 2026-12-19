@@ -440,7 +440,7 @@ The code for this chapter is in the *ch02* directory of *ThinkJavaCode2*. See pa
 
 If you have not already read Appendix [18.2](tools.md#182-drjava-interactions), now might be a good time. It describes the DrJava Interactions pane, which is a useful way to develop and test short fragments of code without writing a complete class definition.
 
-**Exercise 2.1**. *If you are using this book in a class, you might enjoy this exercise. Find a partner and play *Stump the Chump*:*
+**Exercise 2.1**. *If you are using this book in a class, you might enjoy this exercise. Find a partner and play* Stump the Chump:
 
 *Start with a program that compiles and runs correctly. One player looks away, while the other player adds an error to the program. Then the first player tries to find and fix the error. You get two points if you find the error without compiling the program, one point if you find it using the compiler, and your opponent gets a point if you don't find it.*
 
@@ -448,7 +448,7 @@ If you have not already read Appendix [18.2](tools.md#182-drjava-interactions),
 
 *The point of this exercise is (1) to use string concatenation to display values with different types (`int` and `String`), and (2) to practice developing programs gradually by adding a few statements at a time.*
 
-1. *Create a new program named *Date.java*. Copy or type in something like the Hello World program and make sure you can compile and run it.*
+1. *Create a new program named* Date.java. *Copy or type in something like the Hello World program and make sure you can compile and run it.*
 
 2. *Following the example in Section [2.4](#24-printing-variables), write a program that creates variables named `day`, `date`, `month`, and `year`. The variable `day` will contain the day of the week (like Friday), and `date` will contain the day of the month (like the 13th). Assign values to those variables that represent today's date.*
 
@@ -465,7 +465,7 @@ If you have not already read Appendix [18.2](tools.md#182-drjava-interactions),
 
 **Exercise 2.3**. *The point of this exercise is to (1) use some of the arithmetic operators, and (2) start thinking about compound entities (like time of day) that are represented with multiple values.*
 
-1. *Create a new program called *Time.java*. From now on, we won't remind you to start with a small, working program, but you should.*
+1. *Create a new program called* Time.java. *From now on, we won't remind you to start with a small, working program, but you should.*
 
 2. *Following the example program in Section [2.4](#24-printing-variables), create variables named `hour`, `minute`, and `second`. Assign values that are roughly the current time. Use a 24-hour clock so that at 2:00 PM the value of `hour` is `14`.*
 

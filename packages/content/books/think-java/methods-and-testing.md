@@ -586,7 +586,7 @@ public static void ping(String strangStrung) {
 
 **Exercise 4.6**. *Many computations can be expressed more concisely using the "multadd" operation, which takes three operands and computes `a * b + c`. Some processors even provide a hardware implementation of this operation for floating-point numbers.*
 
-1. *Create a new program called *Multadd.java*.*
+1. *Create a new program called* Multadd.java.
 
 2. *Write a method called `multadd` that takes three `doubles` as parameters and returns `a * b + c`.*
 
