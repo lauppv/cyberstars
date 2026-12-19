@@ -1,4 +1,16 @@
 {
-  "seconds": 5,
-  "devices": []
+  "seconds": 6,
+  "devices": ["motors"],
+  "rocks": [
+    {
+      "x": 0,
+      "z": 1.1,
+      "r": 0.4
+    },
+    {
+      "x": 0,
+      "z": -3.2,
+      "r": 0.5
+    }
+  ]
 }
