@@ -83,6 +83,11 @@ describe('checkBook', () => {
     ).toEqual(['book.json: no licence with a name and a link']);
   });
 
+  it('takes a book with no edition, but not an edition that is no text', () => {
+    expect(errorsOf({ json: { edition: undefined } })).toEqual([]);
+    expect(errorsOf({ json: { edition: 3 } })).toEqual(['book.json: an edition must be a text']);
+  });
+
   it('takes a code licence of its own, with a name and a link', () => {
     const mit = { name: 'MIT License', url: 'https://mit-license.org/' };
     expect(errorsOf({ json: { codeLicence: mit } })).toEqual([]);

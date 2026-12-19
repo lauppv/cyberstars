@@ -14,7 +14,8 @@ export function BookSources({ book, chapter }: { book: Book; chapter?: BookChapt
       <dl>
         <dt>{t('books.source.book')}</dt>
         <dd>
-          <cite>{book.title}</cite>, {t('books.source.edition', { edition: book.edition })}
+          <cite>{book.title}</cite>
+          {book.edition && <>, {t('books.source.edition', { edition: book.edition })}</>}
         </dd>
         <dt>{t('books.source.authors', { count: book.authors.length })}</dt>
         <dd>{book.authors.join(', ')}</dd>

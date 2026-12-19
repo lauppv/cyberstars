@@ -85,6 +85,7 @@ function book(name: string, course: string, extra: Partial<BookIndex[number]> = 
 
 const SHELF: BookIndex = [
   book('linux-book', 'linux', {
+    edition: undefined,
     codeLicence: { name: 'MIT License', url: 'https://mit.example' },
   }),
   book('py-book', 'python', { illustrators: ['Ida'] }),
@@ -219,6 +220,7 @@ describe("a book's page", () => {
         .map((a) => a.textContent),
     ).toEqual(['1One', '2Two', 'Three']);
     const sources = screen.getByRole('region', { name: 'Sources' });
+    expect(within(sources).getByText('edition 2', { exact: false })).toBeInTheDocument();
     expect(within(sources).getByText('Ida')).toBeInTheDocument();
     expect(within(sources).getByRole('link', { name: 'The original book' })).toHaveAttribute(
       'href',
@@ -244,6 +246,13 @@ describe("a book's page", () => {
       'https://mit.example',
     );
     expect(within(sources).queryByText('Licence')).not.toBeInTheDocument();
+  });
+
+  it('names no edition for a book that has none', async () => {
+    open('/books/linux-book');
+    const sources = await screen.findByRole('region', { name: 'Sources' });
+    expect(within(sources).getByText('Book linux-book')).toBeInTheDocument();
+    expect(within(sources).queryByText(/edition/)).not.toBeInTheDocument();
   });
 
   it('continues where the reader stopped, or starts from the beginning', async () => {

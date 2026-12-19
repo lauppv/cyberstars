@@ -99,7 +99,7 @@ function readBookJson(raw: unknown, courses: CourseLessons): { book?: Book; erro
   ) {
     fail('illustrators must be a list of names');
   }
-  if (!isText(raw.edition)) fail('no edition');
+  if (raw.edition !== undefined && !isText(raw.edition)) fail('an edition must be a text');
   if (!isText(raw.course) || !courses.has(raw.course)) {
     fail(`course "${String(raw.course)}" is not a course of the curriculum`);
   }

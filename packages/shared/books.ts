@@ -85,7 +85,8 @@ export interface Book {
   title: string;
   authors: string[];
   illustrators?: string[];
-  edition: string;
+  // The edition, when the book has one (a site read on a day has none)
+  edition?: string;
   // The course key from the curriculum; a lesson link points to a lesson of
   // this course
   course: string;
