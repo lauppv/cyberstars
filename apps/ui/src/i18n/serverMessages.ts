@@ -135,6 +135,10 @@ const RO: Record<string, string> = {
   'Playground not found': 'Locul de joacă nu există',
   'No such lesson': 'Lecția nu există',
   'Code saved': 'Codul a fost salvat',
+  // Books (#828)
+  'Book not found': 'Cartea nu există',
+  'No such chapter': 'Capitolul nu există',
+  'Bookmark saved': 'Locul în carte a fost salvat',
   'Access tracked': 'Vizita a fost înregistrată',
   'The judge is busy right now, please try again in a moment':
     'Evaluatorul e ocupat acum, încearcă din nou peste câteva clipe',
