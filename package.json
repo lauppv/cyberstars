@@ -73,6 +73,12 @@
   "overrides": {
     "shell-quote": "^1.11.0",
     "deepmerge-ts": "^8.0.1",
-    "effect": "^3.22.1"
+    "effect": "^3.22.1",
+    "rehype-katex": {
+      "katex": "0.18.10"
+    },
+    "micromark-extension-math": {
+      "katex": "0.18.10"
+    }
   }
 }
