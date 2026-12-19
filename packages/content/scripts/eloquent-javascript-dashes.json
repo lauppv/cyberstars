@@ -148,5 +148,186 @@
       "with `var` behave differently—they end up in",
       "with `var` behave differently. They end up in"
     ]
+  ],
+  "data-structures-objects-and-arrays": [
+    [
+      "us to group values—including other objects—to build more complex",
+      "us to group values, including other objects, to build more complex"
+    ],
+    [
+      "get creative with strings—after all, strings can have any length, so we can put a lot of data into them—and use `\"2 3",
+      "get creative with strings (after all, strings can have any length, so we can put a lot of data into them) and use `\"2 3"
+    ],
+    [
+      "a property on `value`—but not necessarily the",
+      "a property on `value`, but not necessarily the"
+    ],
+    [
+      "like valid binding names—starting with a letter",
+      "like valid binding names, starting with a letter"
+    ],
+    [
+      "are common in programming—you might remember the",
+      "are common in programming. You might remember the"
+    ],
+    ["number or a string—each entry needs to", "number or a string. Each entry needs to"],
+    [
+      "a shorthand arrow function—you can’t write `n",
+      "a shorthand arrow function. You can’t write `n"
+    ],
+    [
+      "tentacle model of bindings—property bindings are similar.",
+      "tentacle model of bindings, property bindings are similar."
+    ],
+    [
+      "an array of strings—the object’s property names:",
+      "an array of strings, the object’s property names:"
+    ],
+    [
+      "Booleans, are all *immutable*—it is impossible to",
+      "Booleans, are all *immutable*. It is impossible to"
+    ],
+    ["means the same thing—if a property name", "means the same thing. If a property name"],
+    [
+      "evening at 10 p.m.—or sometimes the next morning, after climbing down from the top shelf of his bookcase—Jacques records the day:",
+      "evening at 10 p.m. (or sometimes the next morning, after climbing down from the top shelf of his bookcase), Jacques records the day:"
+    ],
+    ["two are perfectly related—if you know one,", "two are perfectly related. If you know one,"],
+    ["related but are opposites—when one is true,", "related but are opposites. When one is true,"],
+    ["10th grade math class—hold on! I do", "10th grade math class, hold on! I do"],
+    [
+      "pages of cryptic notation—it’s just this one",
+      "pages of cryptic notation. It’s just this one"
+    ],
+    [
+      "common in classical JavaScript—going over arrays one",
+      "common in classical JavaScript. Going over arrays one"
+    ],
+    ["requested value was found—or -1 if it", "requested value was found, or -1 if it"],
+    [
+      "`let` or `const` but—perversely—not for standard bindings",
+      "`let` or `const` but (perversely) not for standard bindings"
+    ],
+    [
+      "The number π (pi)—or at least the closest approximation that fits in a JavaScript number—is available as `Math.PI`.",
+      "The number π (pi), or at least the closest approximation that fits in a JavaScript number, is available as `Math.PI`."
+    ],
+    [
+      "computers are deterministic machines—they always react the same way if given the same input—it is possible to",
+      "computers are deterministic machines (they always react the same way if given the same input), it is possible to"
+    ],
+    ["*elements* of the array—that is, `let n00", "*elements* of the array, that is, `let n00"],
+    [
+      "bits holding the *addresses*—the place in memory—of their contents. An",
+      "bits holding the *addresses* (the place in memory) of their contents. An"
+    ],
+    [
+      "data expressions are allowed—no function calls, bindings, or anything that involves actual computation.",
+      "data expressions are allowed (no function calls, bindings, or anything that involves actual computation)."
+    ],
+    [
+      "writing two separate loops—one for counting up and one for counting down—because the comparison that",
+      "writing two separate loops, one for counting up and one for counting down, because the comparison that"
+    ],
+    [
+      "`Math.floor` to round down—you don’t need to",
+      "`Math.floor` to round down. You don’t need to"
+    ]
+  ],
+  "higher-order-functions": [
+    [
+      "different scripts—Latin, Greek, Arabic, ancient Egyptian, and others](",
+      "different scripts (Latin, Greek, Arabic, ancient Egyptian, and others)]("
+    ],
+    ["program is also big—even bigger than the", "program is also big, even bigger than the"],
+    ["of the first recipe—work out the precise", "of the first recipe, work out the precise"],
+    ["like a `for` loop—it first describes the", "like a `for` loop. It first describes the"],
+    [
+      "a dataset about scripts—writing systems such as",
+      "a dataset about scripts, writing systems such as"
+    ],
+    [
+      "“gap” in the computation—the process of deciding",
+      "“gap” in the computation, the process of deciding"
+    ],
+    [
+      "out of the loop—with `break` or `return`—as soon as it",
+      "out of the loop (with `break` or `return`) as soon as it"
+    ]
+  ],
+  "the-secret-life-of-objects": [
+    [
+      "worry about all that—they have to understand",
+      "worry about all that. They have to understand"
+    ],
+    [
+      "called as a method—looked up as a property and immediately called, as in `object.method()`—the binding called `this`",
+      "called as a method (looked up as a property and immediately called, as in `object.method()`), the binding called `this`"
+    ],
+    [
+      "Arrow functions are different—they do not bind",
+      "Arrow functions are different. They do not bind"
+    ],
+    [
+      "apply only to itself—in this case its type—and derives shared properties",
+      "apply only to itself (in this case its type) and derives shared properties"
+    ],
+    [
+      "a type of object—what methods and properties",
+      "a type of object, what methods and properties"
+    ],
+    [
+      "calling `.join(\",\")` on it—it puts commas between",
+      "calling `.join(\",\")` on it. It puts commas between"
+    ],
+    [
+      "be converted to strings—such as objects—you cannot use an",
+      "be converted to strings, such as objects, you cannot use an"
+    ],
+    [
+      "have a certain interface—in this case, a `toString` method—any kind of object",
+      "have a certain interface (in this case, a `toString` method), any kind of object"
+    ],
+    [
+      "call most array methods—such as `Array.prototype.forEach`—on anything that provides",
+      "call most array methods, such as `Array.prototype.forEach`, on anything that provides"
+    ],
+    [
+      "another case of polymorphism—such loops expect the",
+      "another case of polymorphism. Such loops expect the"
+    ],
+    [
+      "created symbols are unique—you cannot create the",
+      "created symbols are unique. You cannot create the"
+    ],
+    [
+      "no meaning beyond that—multiple symbols may have",
+      "no meaning beyond that. Multiple symbols may have"
+    ],
+    ["class, not an instance—there is no instance", "class, not an instance. There is no instance"],
+    ["length of the vector—that is, the distance", "length of the vector, that is, the distance"],
+    [
+      "other values with those—it just tracks which",
+      "other values with those. It just tracks which"
+    ],
+    ["a set only once—adding it again doesn’t", "a set only once. Adding it again doesn’t"]
+  ],
+  "project-a-robot": [
+    [
+      "from the road strings—which have the form `\"Start-End\"`)—to two-element",
+      "from the road strings (which have the form `\"Start-End\"`) to two-element"
+    ],
+    ["new set of parcels—parcels that the robot", "new set of parcels. Parcels that the robot"],
+    ["need to be delivered—that is, they need", "need to be delivered, that is, they need"],
+    [
+      "on them in isolation—moving to Alice’s house",
+      "on them in isolation. Moving to Alice’s house"
+    ],
+    ["between 0 and 1—but always below 1.", "between 0 and 1, but always below 1."],
+    [
+      "the same place twice—those are definitely not",
+      "the same place twice. Those are definitely not"
+    ],
+    ["in the right order—the places that were", "in the right order. The places that were"]
   ]
 }
