@@ -49,6 +49,8 @@ export interface Book {
   authors: string[];
   illustrators?: string[];
   edition: string;
+  // Who publishes the book on paper, when someone does
+  publisher?: string;
   // The course key from the curriculum; a lesson link points to a lesson of
   // this course
   course: string;
