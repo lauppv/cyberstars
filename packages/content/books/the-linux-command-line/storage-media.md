@@ -16,8 +16,8 @@ We will look at the following commands:
 - `wodim` – Write data to optical storage media
 - `sha256sum` – Compute and check SHA256 checksums
 
-- `parted` – Partition manipulation program
-- `mkfs` – Create a filesystem
+* `parted` – Partition manipulation program
+* `mkfs` – Create a filesystem
 
 ## Mounting and Unmounting Storage Devices
 

@@ -602,4 +602,4 @@ Given that text is so central to the character of Unix-like operating systems, i
 - *Writing Papers With nroff Using* `-me`: <https://docs.freebsd.org/44doc/usd/19.memacros/paper.pdf>
 - `-me` *Reference Manual*: <https://docs.freebsd.org/44doc/usd/20.meref/paper.pdf>
 
-- And, of course, try the following articles at Wikipedia: <https://en.wikipedia.org/wiki/TeX> <https://en.wikipedia.org/wiki/Donald_Knuth> <https://en.wikipedia.org/wiki/Typesetting>
+* And, of course, try the following articles at Wikipedia: <https://en.wikipedia.org/wiki/TeX> <https://en.wikipedia.org/wiki/Donald_Knuth> <https://en.wikipedia.org/wiki/Typesetting>

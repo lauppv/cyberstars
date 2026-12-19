@@ -273,4 +273,4 @@ Spend some time getting to know the package management system for your distribut
 - The home page for the RPM project: <http://www.rpm.org>
 - A good article comparing Snap, Flatpak, and AppImage formats: <https://www.baeldung.com/linux/snaps-flatpak-appimage>
 
-- For a little background, the Wikipedia has an article on metadata: <http://en.wikipedia.org/wiki/Metadata>
+* For a little background, the Wikipedia has an article on metadata: <http://en.wikipedia.org/wiki/Metadata>

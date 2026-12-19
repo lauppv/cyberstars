@@ -124,7 +124,7 @@ When we log on to the system, the `bash` program starts, and reads a series of c
 
 - **A login shell session** A login shell session is one in which we are prompted for our username and password. This happens when we log into a graphical environment, for example. It is also done when we start a virtual console session.
 
-- **A non-login shell session** A non-login shell session typically occurs when we launch a terminal session in the GUI with our terminal emulator.
+* **A non-login shell session** A non-login shell session typically occurs when we launch a terminal session in the GUI with our terminal emulator.
 
 Login shells read one or more startup files as shown in Table 11-2.
 

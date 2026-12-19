@@ -774,4 +774,4 @@ While the basic functionality of the `loan-calc` script is in place, the script 
 - and an article on ternary operations: <https://en.wikipedia.org/wiki/Ternary_operation>
 - as well as a description of the formula for calculating loan payments used in our `loan-calc` script: <https://en.wikipedia.org/wiki/Amortization_calculator>
 
-- The *Wikipedia* has a good article describing bit operations: <https://en.wikipedia.org/wiki/Bit_operation>
+* The *Wikipedia* has a good article describing bit operations: <https://en.wikipedia.org/wiki/Bit_operation>

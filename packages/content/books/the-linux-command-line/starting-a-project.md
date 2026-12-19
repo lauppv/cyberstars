@@ -421,4 +421,4 @@ In this chapter, we started a project that will carry us through the process of 
 
 - For more information about HTML, see the following articles and tutorials: <https://en.wikipedia.org/wiki/Html> <https://en.wikibooks.org/wiki/HTML_Programming>
 
-- The `bash` man page includes a section entitled “Here Documents,” which has a full description of this feature.
+* The `bash` man page includes a section entitled “Here Documents,” which has a full description of this feature.

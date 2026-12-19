@@ -11,7 +11,7 @@ These are the archiving programs:
 
 - `tar` – Tape archiving utility
 
-- `zip` – Package and compress files
+* `zip` – Package and compress files
 
 This is the file synchronization program:
 

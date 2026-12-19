@@ -695,4 +695,4 @@ Even with all that we have covered in this chapter, we have barely scratched the
 - A Wikipedia article on Bill Joy, the creator of `vi`: <https://en.wikipedia.org/wiki/Bill_Joy>
 - A Wikipedia article on Bram Moolenaar, the author of `vim`: <https://en.wikipedia.org/wiki/Bram_Moolenaar>
 
-- *Learning The vi Editor* – A Wikibook from Wikipedia that offers a concise guide to `vi` and several of its work-a-likes including `vim`. It's available at: <https://en.wikibooks.org/wiki/Learning_the_vi_Editor>
+* *Learning The vi Editor* – A Wikibook from Wikipedia that offers a concise guide to `vi` and several of its work-a-likes including `vim`. It's available at: <https://en.wikibooks.org/wiki/Learning_the_vi_Editor>

@@ -573,11 +573,13 @@ class Converter {
   }
 
   // A list, its items' first lines after their marks and the rest indented.
-  // A numbered list right after another takes `)` after its numbers, so
-  // Markdown keeps them two lists, as the book numbers them
+  // A numbered list right after another takes `)` after its numbers, and a
+  // bulleted list right after another `*`, so Markdown keeps them two lists,
+  // as the book's tree has them
   list(list: StructElement, after = ''): string {
     const outer = after.split('\n').filter((line) => /^\S/.test(line));
     const delimiter = /^\d+\. /.test(outer.at(-1) ?? '') ? ')' : '.';
+    const bullet = /^- /.test(outer.at(-1) ?? '') ? '* ' : '- ';
     const items = list.kids.map(element);
     return items
       .map((item) => {
@@ -589,7 +591,7 @@ class Converter {
           .join('')
           .trim();
         const number = /^(\d+)[.)]$/.exec(mark);
-        const marker = number ? `${number[1]}${delimiter} ` : '- ';
+        const marker = number ? `${number[1]}${delimiter} ` : bullet;
         const blocks = this.blocks(body.kids.map(element) as StructElement[]);
         return blocks
           .join('\n\n')
