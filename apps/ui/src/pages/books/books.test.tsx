@@ -281,6 +281,23 @@ describe('a chapter', () => {
     expect(screen.getByText('1/1')).toBeInTheDocument();
   });
 
+  it("lists the book's chapters beside the page, the one being read marked", async () => {
+    open('/books/py-book/two');
+    await screen.findByRole('heading', { name: 'Chapter two' });
+    const nav = screen.getByRole('navigation', { name: 'Contents' });
+    expect(within(nav).getByRole('link', { name: 'Book py-book' })).toHaveAttribute(
+      'href',
+      '/books/py-book',
+    );
+    expect(within(nav).getByText('First')).toBeInTheDocument();
+    const chapters = within(nav).getAllByRole('link').slice(1);
+    expect(chapters.map((a) => a.textContent)).toEqual(['1One', '2Two', '3Three']);
+    expect(chapters[1]).toHaveAttribute('aria-current', 'page');
+    expect(chapters[0]).not.toHaveAttribute('aria-current');
+    fireEvent.click(chapters[2]);
+    expect(await screen.findByRole('heading', { name: 'Chapter three' })).toBeInTheDocument();
+  });
+
   it('turns to the next and previous chapter with the buttons and the arrow keys', async () => {
     open('/books/py-book/two');
     await screen.findByRole('heading', { name: 'Chapter two' });

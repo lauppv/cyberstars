@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { BookMarked, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { BookIndex } from '@cyberstars/shared/books';
@@ -24,6 +24,7 @@ import { useAuth } from '../../context/AuthContext';
 import { fetchChapter, saveBookmark, type Bookmark } from '../../services/booksService';
 import { NotFoundPage } from '../NotFoundPage';
 import { BookSources } from './BookSources';
+import { partsOf } from './bookParts';
 import { ChapterAside, type AsideTarget } from './ChapterAside';
 import { canReadBooks, useBooks } from './useBooks';
 import './BooksPage.css';
@@ -83,7 +84,8 @@ function scrollsSideways(target: EventTarget | null, stop: HTMLElement): boolean
   return false;
 }
 
-// /books/:book/:chapter: the chapter in pages the size of the screen
+// /books/:book/:chapter: the book's chapters on the left, the chapter on the
+// right in pages the size of the screen
 export function ChapterPage() {
   const { t } = useTranslation();
   const { user, isLoading } = useAuth();
@@ -400,6 +402,29 @@ function ChapterReader({
         }}
       />
       <div className="chapter">
+        <nav className="chapter-nav" aria-label={t('books.contents')}>
+          <Link to={`/books/${book.name}`} className="chapter-nav-book">
+            {book.title}
+          </Link>
+          {partsOf(book.chapters).map(({ part, chapters }, i) => (
+            <div key={`${part ?? ''}-${i}`}>
+              {part && <p className="chapter-nav-part">{part}</p>}
+              <ol>
+                {chapters.map((c) => (
+                  <li key={c.name}>
+                    <Link
+                      to={`/books/${book.name}/${c.name}`}
+                      aria-current={c.name === chapter.name ? 'page' : undefined}
+                    >
+                      <span className="chapter-nav-number">{book.chapters.indexOf(c) + 1}</span>
+                      {c.title}
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </nav>
         <div className="chapter-main">
           {loaded === 'failed' ? (
             <PageContainer width="narrow">
