@@ -7,14 +7,16 @@
     "./*": "./*.ts"
   },
   "scripts": {
-    "books:think-python": "tsx scripts/convert-think-python.ts",
-    "books:eloquent-javascript": "tsx scripts/convert-eloquent-javascript.ts"
+    "books:eloquent-javascript": "tsx scripts/convert-eloquent-javascript.ts",
+    "books:pythonds": "tsx scripts/convert-pythonds.ts",
+    "books:think-python": "tsx scripts/convert-think-python.ts"
   },
   "dependencies": {
     "github-slugger": "^2.0.0",
     "remark-gfm": "^4.0.1",
     "remark-math": "^6.0.0",
     "remark-parse": "^11.0.0",
+    "saxes": "^6.0.0",
     "unified": "^11.0.5",
     "unist-util-visit": "^5.2.0"
   },

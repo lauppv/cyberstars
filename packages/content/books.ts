@@ -54,6 +54,7 @@ const BOOK_KEYS = new Set([
   'authors',
   'illustrators',
   'edition',
+  'publisher',
   'course',
   'licence',
   'codeLicence',
@@ -97,6 +98,7 @@ function readBookJson(raw: unknown, courses: CourseLessons): { book?: Book; erro
     fail('illustrators must be a list of names');
   }
   if (!isText(raw.edition)) fail('no edition');
+  if (raw.publisher !== undefined && !isText(raw.publisher)) fail('the publisher must be a name');
   if (!isText(raw.course) || !courses.has(raw.course)) {
     fail(`course "${String(raw.course)}" is not a course of the curriculum`);
   }
