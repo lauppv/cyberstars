@@ -204,6 +204,25 @@ describe('checkBook', () => {
     ]);
   });
 
+  it('gives every picture of a chapter an id of its own', () => {
+    const files = {
+      'two.md': '# Two\n\n## Loops\n\n![a](a/fig.png)\n\n![b](b/fig.png)\n\n![c](a/fig.png)\n',
+      'a/fig.png': 'x',
+      'b/fig.png': 'x',
+    };
+    expect(errorsOf({ files })).toEqual([
+      'two.md:7: the picture "b/fig.png" has the id of "a/fig.png", "fig"',
+      'two.md:9: the picture "a/fig.png" is shown twice in the chapter',
+    ]);
+    // In two chapters the same picture is fine: each has ids of its own
+    const twice = {
+      'one.md': '# One\n\n## Printing\n\n![a](a/fig.png)\n',
+      'two.md': '# Two\n\n## Loops\n\n![a](a/fig.png)\n',
+      'a/fig.png': 'x',
+    };
+    expect(errorsOf({ files: twice })).toEqual([]);
+  });
+
   it('refuses a picture written by reference, inside or outside the book', () => {
     const chapter = (address: string) => ({
       'two.md': `# Two\n\n## Loops\n\n![a][r]\n\n[r]: ${address}\n`,

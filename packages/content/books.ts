@@ -205,6 +205,8 @@ function collectPictures(
   const errors: string[] = [];
   const pictures: string[] = [];
   const headingIds = new Set(parsed.ids);
+  // Each picture's id and the file that has it, so no two share one
+  const shownIds = new Map<string, string>();
   visit(parsed.tree, 'image', (node) => {
     const fail = (message: string) =>
       errors.push(`${chapter.name}.md:${node.position?.start.line ?? '?'}: ${message}`);
@@ -217,7 +219,15 @@ function collectPictures(
     }
     if (!fs.existsSync(path.join(dir, file))) return fail(`the picture "${file}" is missing`);
     const id = pictureId(file);
-    if (headingIds.has(id)) fail(`the picture "${file}" has the id of a heading, "${id}"`);
+    const before = shownIds.get(id);
+    if (before === path.normalize(file)) {
+      fail(`the picture "${file}" is shown twice in the chapter`);
+    } else if (before !== undefined) {
+      fail(`the picture "${file}" has the id of "${before}", "${id}"`);
+    } else if (headingIds.has(id)) {
+      fail(`the picture "${file}" has the id of a heading, "${id}"`);
+    }
+    shownIds.set(id, before ?? path.normalize(file));
     parsed.ids.add(id);
     pictures.push(path.normalize(file));
   });
