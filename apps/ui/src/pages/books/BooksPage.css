@@ -277,8 +277,10 @@
   display: none;
 }
 
-/* Too narrow for both: a sheet from the bottom over the page */
-@container (max-width: 899px) {
+/* Too narrow for the list, the page and the section side by side (900px
+   for the page and the section, 260px more for the list): a sheet from the
+   bottom over the page, which keeps its size */
+@container (max-width: 1159px) {
   .chapter-aside {
     position: fixed;
     left: 0;
