@@ -242,8 +242,7 @@ By adding the trailing *pathname* to the command, `tar` will restore only the sp
 
 ```text
 [me@linuxbox ~]$ cd foo
-[me@linuxbox foo]$ tar xf ../playground2.tar --wildcards 'home/me/pla
-yground/dir-*/file-A'
+[me@linuxbox foo]$ tar xf ../playground2.tar --wildcards 'home/me/playground/dir-*/file-A'
 ```
 
 This command will extract only files matching the specified pathname including the wildcard `dir-*`.
@@ -251,8 +250,7 @@ This command will extract only files matching the specified pathname including t
 `tar` is often used in conjunction with `find` to produce archives. In this example, we will use `find` to produce a set of files to include in an archive.
 
 ```text
-[me@linuxbox ~]$ find playground -name 'file-A' -exec tar rf
-playground.tar '{}' '+'
+[me@linuxbox ~]$ find playground -name 'file-A' -exec tar rf playground.tar '{}' '+'
 ```
 
 Here we use `find` to match all the files in `playground` named `file-A` and then, using the `-exec` action, we invoke `tar` in the append mode (`r`) to add the matching files to the archive `playground.tar`.
@@ -263,8 +261,7 @@ Using `tar` with `find` is a good way of creating *incremental backups* of a dir
 
 ```text
 [me@linuxbox foo]$ cd
-[me@linuxbox ~]$ find playground -name 'file-A' | tar cf - --files-
-from=- | gzip > playground.tgz
+[me@linuxbox ~]$ find playground -name 'file-A' | tar cf - --files-from=- | gzip > playground.tgz
 ```
 
 In this example, we used the `find` program to produce a list of matching files and piped them into `tar`. If the filename `-` is specified, it is taken to mean standard input or output, as needed. (By the way, this convention of using `-` to represent standard input/output is used by a number of other programs, too). The `--files-from` option (which may also be specified as `-T`) causes `tar` to read its list of pathnames from a file rather than the command line. Lastly, the archive produced by `tar` is piped into `gzip` to create the compressed archive `playground.tgz`. The `.tgz` extension is the conventional extension given to `gzip`\-compressed tar files. The extension `.tar.gz` is also used sometimes.
@@ -272,15 +269,13 @@ In this example, we used the `find` program to produce a list of matching files 
 While we used the `gzip` program externally to produce our compressed archive in the above example, modern versions of GNU `tar` support both `gzip` and `bzip2` compression directly with the use of the `z` and `j` options, respectively. Using our previous example as a base, we can simplify it this way:
 
 ```text
-[me@linuxbox ~]$ find playground -name 'file-A' | tar czf
-playground.tgz -T -
+[me@linuxbox ~]$ find playground -name 'file-A' | tar czf playground.tgz -T -
 ```
 
 If we had wanted to create a `bzip2`\-compressed archive instead, we could have done this:
 
 ```text
-[me@linuxbox ~]$ find playground -name 'file-A' | tar cjf
-playground.tbz -T -
+[me@linuxbox ~]$ find playground -name 'file-A' | tar cjf playground.tbz -T -
 ```
 
 By simply changing the compression option from `z` to `j` (and changing the output file’s extension to `.tbz` to indicate a `bzip2`\-compressed tar file) we enabled `bzip2`\-compression.
@@ -290,8 +285,7 @@ Another interesting use of standard input and output with the `tar` command invo
 ```text
 [me@linuxbox ~]$ mkdir remote-stuff
 [me@linuxbox ~]$ cd remote-stuff
-[me@linuxbox remote-stuff]$ ssh remote-sys 'tar cf - Documents' | tar
-xf -
+[me@linuxbox remote-stuff]$ ssh remote-sys 'tar cf - Documents' | tar xf -
 me@remote-sys’s password:
 [me@linuxbox remote-stuff]$ ls
 Documents
@@ -480,15 +474,13 @@ As a practical example, let’s consider the imaginary external hard drive that 
 
 ```text
 [me@linuxbox ~]$ mkdir /media/BigDisk/backup
-[me@linuxbox ~]$ sudo rsync -av --delete /etc /home /usr/local
-/media/BigDisk/backup
+[me@linuxbox ~]$ sudo rsync -av --delete /etc /home /usr/local /media/BigDisk/backup
 ```
 
 In this example, we copied the `/etc`, `/home`, and `/usr/local` directories from our system to our imaginary storage device. We included the `--delete` option to remove files that may have existed on the backup device that no longer existed on the source device (this is irrelevant the first time we make a backup but will be useful on subsequent copies). Repeating the procedure of attaching the external drive and running this `rsync` command would be a useful (though not ideal) way of keeping a small system backed up. Of course, an alias would be helpful here, too. We could create an alias and add it to our `.bashrc` file to provide this feature.
 
 ```text
-alias backup='sudo rsync -av --delete /etc /home /usr/local
-/media/BigDisk/backup'
+alias backup='sudo rsync -av --delete /etc /home /usr/local /media/BigDisk/backup'
 ```
 
 Now all we have to do is attach our external drive and run the `backup` command to do the job.
@@ -498,8 +490,7 @@ Now all we have to do is attach our external drive and run the `backup` command 
 One of the real beauties of `rsync` is that it can be used to copy files over a network. After all, the `r` in `rsync` stands for “remote.” Remote copying can be done in one of two ways. The first way is with another system that has `rsync` installed, along with a remote shell program such as `ssh`. Let’s say we had another system on our local network with a lot of available hard drive space and we wanted to perform our backup operation using the remote system instead of an external drive. Assuming that it already had a directory named `/backup` where we could deliver our files, we could do this:
 
 ```text
-[me@linuxbox ~]$ sudo rsync -av --delete --rsh=ssh /etc /home
-/usr/local remote-sys:/backup
+[me@linuxbox ~]$ sudo rsync -av --delete --rsh=ssh /etc /home /usr/local remote-sys:/backup
 ```
 
 We made two changes to our command to facilitate the network copy. First, we added the `--rsh=ssh` option, which instructs `rsync` to use the `ssh` program as its remote shell. In this way, we were able to use an `ssh`\-encrypted tunnel to securely transfer the data from the local system to the remote host. On modern systems `ssh` is the default, so this option is rarely needed. Second, we specified the remote host by prefixing its name (in this case the remote host is named `remote-sys`) to the destination pathname.
@@ -508,8 +499,7 @@ The second way `rsync` can be used to synchronize files over a network is by usi
 
 ```text
 [me@linuxbox ~]$ mkdir fedora-devel
-[me@linuxbox ~]$ rsync -av –delete rsync://archive.linux.duke.edu/
-fedora/linux/development/rawhide/Everything/x86_64/os/ fedora-devel
+[me@linuxbox ~]$ rsync -av –delete rsync://archive.linux.duke.edu/fedora/linux/development/rawhide/Everything/x86_64/os/ fedora-devel
 ```
 
 In this example, we use the URI of the remote `rsync` server, which consists of a protocol (`rsync://`), followed by the remote host-name (`archive.linux.duke.edu`), followed by the pathname of the repository.

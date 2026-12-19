@@ -375,8 +375,7 @@ Here documents can be used with any command that accepts standard input. In this
 # Script to retrieve a file via FTP
 
 FTP_SERVER="ftp.nl.debian.org"
-FTP_PATH="/debian/dists/bookworm/main/installer-amd64/current/images/
-cdrom"
+FTP_PATH="/debian/dists/bookworm/main/installer-amd64/current/images/cdrom"
 REMOTE_FILE="debian-cd_info.tar.gz"
 
 ftp -n << _EOF_
@@ -398,8 +397,7 @@ If we change the redirection operator from \<\< to \<\<-, the shell will ignore 
 # Script to retrieve a file via FTP
 
 FTP_SERVER="ftp.nl.debian.org"
-FTP_PATH="/debian/dists/bookworm/main/installer-amd64/current/images/
-cdrom"
+FTP_PATH="/debian/dists/bookworm/main/installer-amd64/current/images/cdrom"
 REMOTE_FILE="debian-cd_info.tar.gz"
 ftp -n <<- _EOF_
     open $FTP_SERVER

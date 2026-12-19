@@ -163,8 +163,7 @@ This is not a complete list. The `find` man page has all the details.
 Even with all the tests that `find` provides, we may still need a better way to describe the *logical relationships* between the tests. For example, what if we needed to determine whether all the files and subdirectories in a directory had secure permissions? We would look for all the files with permissions that are not 0600 and the directories with permissions that are not 0700. Fortunately, `find` provides a way to combine tests using *logical operators* to create more complex logical relationships. To express the aforementioned test, we could do this:
 
 ```text
-[me@linuxbox ~]$ find ~ \( -type f -not -perm 0600 \) -or \( -type d
--not -perm 0700 \)
+[me@linuxbox ~]$ find ~ \( -type f -not -perm 0600 \) -or \( -type d -not -perm 0700 \)
 ```
 
 Yikes! That sure looks weird. What is all this stuff? Actually, the operators are not that complicated once you get to know them. Table 17-4 describes the logical operators used with `find.`
@@ -431,8 +430,7 @@ Change: 2025-10-08 15:23:33.000000000 -0400
 Next, let’s use `find` to update some of our playground files.
 
 ```text
-[me@linuxbox ~]$ find playground -type f -name 'file-B' -exec touch
-'{}' ';'
+[me@linuxbox ~]$ find playground -type f -name 'file-B' -exec touch '{}' ';'
 ```
 
 This updates all files in the playground named `file-B`. Next we’ll use `find` to identify the updated files by comparing all the files to the reference file `timestamp`.
@@ -446,16 +444,13 @@ The results contain all 100 instances of `file-B`. Since we performed a `touch` 
 Finally, let’s go back to the bad permissions test we performed earlier and apply it to `playground`.
 
 ```text
-[me@linuxbox ~]$ find playground \( -type f -not -perm 0600 \) -or \(
--type d -not -perm 0700 \)
+[me@linuxbox ~]$ find playground \( -type f -not -perm 0600 \) -or \( -type d -not -perm 0700 \)
 ```
 
 This command lists all 100 directories and 2,600 files in `playground` (as well as `timestamp` and `playground` itself, for a total of 2,702) because none of them meets our definition of “good permissions.” With our knowledge of operators and actions, we can add actions to this command to apply new permissions to the files and directories in our playground.
 
 ```text
-[me@linuxbox ~]$ find playground \( -type f -not -perm 0600 -exec
-chmod 0600 '{}' ';' \) -or \( -type d -not -perm 0700 -exec chmod
-0700 '{}' ';' \)
+[me@linuxbox ~]$ find playground \( -type f -not -perm 0600 -exec chmod 0600 '{}' ';' \) -or \( -type d -not -perm 0700 -exec chmod 0700 '{}' ';' \)
 ```
 
 On a day-to-day basis, we might find it easier to issue two commands, one for the directories and one for the files, rather than this one large compound command, but it’s nice to know that we can do it this way. The important point here is to understand how the operators and actions can be used together to perform useful tasks.

@@ -86,8 +86,7 @@ The script now inserts the `nl` logical page markup and adds a footer at the end
 Next, we’ll produce our enhanced report by combining `sort`, `sed`, and `nl`.
 
 ```text
-[me@linuxbox ~]$ sort -k 1,1 -k 2n distros.txt | sed -f distros-nl.s
-ed | nl
+[me@linuxbox ~]$ sort -k 1,1 -k 2n distros.txt | sed -f distros-nl.sed | nl
 
 
        Linux Distributions Report
@@ -136,8 +135,7 @@ nl -w 3 -s ' '
 *Folding* is the process of breaking lines of text at a specified width. Like our other commands, `fold` accepts either one or more text files or standard input. If we send `fold` a simple stream of text, we can see how it works.
 
 ```text
-[me@linuxbox ~]$ echo "The quick brown fox jumps over the lazy dog."
-| fold -w 12
+[me@linuxbox ~]$ echo "The quick brown fox jumps over the lazy dog." | fold -w 12
 The quick br
 own fox jump
 s over the l
@@ -147,8 +145,7 @@ azy dog.
 Here we see `fold` in action. The text sent by the `echo` command is broken into segments specified by the `-w` option. In this example, we specify a line width of 12 characters. If no width is specified, the default is 80 characters. Notice how the lines are broken regardless of word boundaries. The addition of the `-s` option will cause `fold` to break the line at the last available space before the line width is reached.
 
 ```text
-[me@linuxbox ~]$ echo "The quick brown fox jumps over the lazy dog."
-| fold -w 12 -s
+[me@linuxbox ~]$ echo "The quick brown fox jumps over the lazy dog." | fold -w 12 -s
 The quick
 brown fox
 jumps over
@@ -419,9 +416,7 @@ Line: 01071           3.142 Result:          +32589
 This shows the effect of minimum field width on the spacing of the fields. Or how about formatting a tiny web page?
 
 ```text
-[me@linuxbox ~]$ printf "<html>\n\t<head>\n\t\t<title>%s</title>\n
-\t</head>\n\t<body>\n\t\t<p>%s</p>\n\t</body>\n</html>\n" "Page Tit
-le" "Page Content"
+[me@linuxbox ~]$ printf "<html>\n\t<head>\n\t\t<title>%s</title>\n\t</head>\n\t<body>\n\t\t<p>%s</p>\n\t</body>\n</html>\n" "Page Title" "Page Content"
 <html>
     <head>
         <title>Page Title</title>
@@ -488,8 +483,7 @@ SYNOPSIS
 The reason this is of interest is that man pages are rendered by `groff`, using the `mandoc` macro package. In fact, we can simulate the `man` command with the following pipeline:
 
 ```text
-[me@linuxbox ~]$ zcat /usr/share/man/man1/ls.1.gz | groff -mandoc -T
-ascii | head
+[me@linuxbox ~]$ zcat /usr/share/man/man1/ls.1.gz | groff -mandoc -T ascii | head
 LS(1)                     User Commands                      LS(1)
 
 
@@ -504,8 +498,7 @@ SYNOPSIS
 Here we use the `groff` program with the options set to specify the `mandoc` macro package and the output driver for ASCII. `groff` can produce output in several formats. If no format is specified, PostScript is output by default.
 
 ```text
-[me@linuxbox ~]$ zcat /usr/share/man/man1/ls.1.gz | groff -mandoc |
-head
+[me@linuxbox ~]$ zcat /usr/share/man/man1/ls.1.gz | groff -mandoc | head
 %!PS-Adobe-3.0
 %%Creator: groff version 1.18.1
 %%CreationDate: Thu Feb  5 13:44:37 2025
@@ -521,8 +514,7 @@ head
 We briefly mentioned PostScript in the previous chapter and will again in the next chapter. PostScript is a page description language that is used to describe the contents of a printed page to a typesetter-like device. If we take the output of our command and store it to a file (assuming that we are using a graphical desktop with a `Desktop` directory), an icon for the output file should appear on the desktop.
 
 ```text
-[me@linuxbox ~]$ zcat /usr/share/man/man1/ls.1.gz | groff -mandoc >
-~/Desktop/ls.ps
+[me@linuxbox ~]$ zcat /usr/share/man/man1/ls.1.gz | groff -mandoc > ~/Desktop/ls.ps
 ```
 
 By double-clicking the icon, a page viewer should start up and reveal the file in its rendered form, as shown in Figure 5.
@@ -565,8 +557,7 @@ $ a\
 Note that for the script to work properly, care must been taken to see that the words `Name Version Released` are separated by tabs, not spaces. We’ll save the resulting file as `distros-tbl.sed`. `tbl` uses the `.TS` and `.TE` requests to start and end the table. The rows following the `.TS` request define global properties of the table, which, for our example, are centered horizontally on the page and surrounded by a box. The remaining lines of the definition describe the layout of each table row. Now, if we run our report-generating pipeline again with the new `sed` script, we’ll get the following:
 
 ```text
-[me@linuxbox ~]$ sort -k 1,1 -k 2n distros.txt | sed -f distros-tbl
-.sed | groff -t -T ascii
+[me@linuxbox ~]$ sort -k 1,1 -k 2n distros.txt | sed -f distros-tbl.sed | groff -t -T ascii
                  +------------------------------+
                  | Linux Distributions Report   |
                  +------------------------------+
@@ -596,8 +587,7 @@ Adding the `-t` option to `groff` instructs it to process the text stream with `
 The format of the output is the best we can expect if we are limited to the capabilities of a terminal screen or typewriter-style printer. If we specify PostScript output and graphically view the output, we get a much more satisfying result, as shown in Figure 6.
 
 ```text
-[me@linuxbox ~]$ sort -k 1,1 -k 2n distros.txt | sed -f distros-tbl
-.sed | groff -t > ~/Desktop/foo.ps
+[me@linuxbox ~]$ sort -k 1,1 -k 2n distros.txt | sed -f distros-tbl.sed | groff -t > ~/Desktop/foo.ps
 ```
 
 ![Viewing the finished table](pictures/figure-5.png "Figure 5: Viewing the finished table")

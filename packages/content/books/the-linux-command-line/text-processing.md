@@ -532,15 +532,13 @@ The paste command does the opposite of `cut`. Rather than extracting a column of
 From our earlier work with `sort`, we will first produce a list of distros sorted by date and store the result in a file called `distros-by-date.txt`.
 
 ```text
-[me@linuxbox ~]$ sort -k 3.7nbr -k 3.1nbr -k 3.4nbr distros.txt > dis
-tros-by-date.txt
+[me@linuxbox ~]$ sort -k 3.7nbr -k 3.1nbr -k 3.4nbr distros.txt > distros-by-date.txt
 ```
 
 Next, we will use `cut` to extract the first two fields from the file (the distro name and version) and store that result in a file named `distros-versions.txt`.
 
 ```text
-[me@linuxbox ~]$ cut -f 1,2 distros-by-date.txt > distros-versions.t
-xt
+[me@linuxbox ~]$ cut -f 1,2 distros-by-date.txt > distros-versions.txt
 [me@linuxbox ~]$ head distros-versions.txt
 Fedora  10
 Ubuntu  8.10
@@ -627,8 +625,7 @@ To demonstrate the `join` program, we’ll need to make a couple of files with a
 
 ```text
 [me@linuxbox ~]$ cut -f 1,1 distros-by-date.txt > distros-names.txt
-[me@linuxbox ~]$ paste distros-dates.txt distros-names.txt > distros-
-key-names.txt
+[me@linuxbox ~]$ paste distros-dates.txt distros-names.txt > distros-key-names.txt
 [me@linuxbox ~]$ head distros-key-names.txt
 11/25/2008   Fedora
 10/30/2008   Ubuntu
@@ -646,8 +643,7 @@ The second file contains the release dates and the version numbers, as shown her
 
 ```text
 [me@linuxbox ~]$ cut -f 2,2 distros-by-date.txt > distros-vernums.txt
-[me@linuxbox ~]$ paste distros-dates.txt distros-vernums.txt > distro
-s-key-vernums.txt
+[me@linuxbox ~]$ paste distros-dates.txt distros-vernums.txt > distros-key-vernums.txt
 [me@linuxbox ~]$ head distros-key-vernums.txt
 11/25/2008   10
 10/30/2008   8.10
@@ -664,8 +660,7 @@ s-key-vernums.txt
 We now have two files with a shared key (the “release date” field). It is important to point out that the files must be sorted on the key field for `join` to work properly.
 
 ```text
-[me@linuxbox ~]$ join distros-key-names.txt distros-key-vernums.txt |
-head
+[me@linuxbox ~]$ join distros-key-names.txt distros-key-vernums.txt | head
 11/25/2008 Fedora 10
 10/30/2008 Ubuntu 8.10
 06/19/2008 SUSE 11.0
@@ -1083,8 +1078,7 @@ So far, we’ve looked at two of the `sed` editing commands, `s` and `p`. Table 
 The `s` command is by far the most commonly used editing command. We will demonstrate just some of its power by performing an edit on our `distros.txt` file. We discussed earlier how the date field in `distros.txt` was not in a “computer-friendly” format. While the date is formatted MM/DD/YYYY, it would be better (for ease of sorting) if the format were YYYY-MM-DD. Performing this change on the file by hand would be both time consuming and error prone, but with `sed`, this change can be performed in one step.
 
 ```text
-[me@linuxbox ~]$ sed 's/\([0-9]\{2\}\)\/\([0-9]\{2\}\)\/\([0-9]\{4\}\
-)$/\3-\1-\2/' distros.txt
+[me@linuxbox ~]$ sed 's/\([0-9]\{2\}\)\/\([0-9]\{2\}\)\/\([0-9]\{4\}\)$/\3-\1-\2/' distros.txt
 SUSE    10.2      2006-12-07
 Fedora  10        2008-11-25
 SUSE    11.0      2008-06-19
@@ -1138,8 +1132,7 @@ sed 's/([0-9]{2})/([0-9]{2})/([0-9]{4})$/\3-\1-\2/' distros.txt
 We have two remaining problems. The first is that the extra slashes in our regular expression will confuse `sed` when it tries to interpret the `s` command. The second is that since `sed`, by default, accepts only basic regular expressions, several of the characters in our regular expression will be taken as literals, rather than as metacharacters. We can solve both these problems with a liberal application of backslashes to escape the offending characters.
 
 ```text
-sed 's/\([0-9]\{2\}\)\/\([0-9]\{2\}\)\/\([0-9]\{4\}\)$/\3-\1-\2/' dis
-tros.txt
+sed 's/\([0-9]\{2\}\)\/\([0-9]\{2\}\)\/\([0-9]\{4\}\)$/\3-\1-\2/' distros.txt
 ```
 
 And there we have it!

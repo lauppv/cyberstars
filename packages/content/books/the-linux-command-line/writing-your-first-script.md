@@ -146,9 +146,7 @@ In the interests of reduced typing, short options are preferred when entering op
 When employing long commands, readability can be enhanced by spreading the command over several lines. In Chapter 17, we looked at a particularly long example of the `find` command.
 
 ```text
-[me@linuxbox ~]$ find playground \( -type f -not -perm 0600 -exec
-chmod 0600 ‘{}’ ‘;’ \) -or \( -type d -not -perm 0700 -exec chmod
-0700 ‘{}’ ‘;’ \)
+[me@linuxbox ~]$ find playground \( -type f -not -perm 0600 -exec chmod 0600 ‘{}’ ‘;’ \) -or \( -type d -not -perm 0700 -exec chmod 0700 ‘{}’ ‘;’ \)
 ```
 
 Obviously, this command is a little hard to figure out at first glance. In a script, this command might be easier to understand if written this way:

@@ -34,12 +34,10 @@ Or we can enter it directly at the command line (slightly shortened):
 
 ```text
 [me@linuxbox ~]$ x=5
-[me@linuxbox ~]$ if [ "$x" -eq 5 ]; then echo "equals 5"; else echo
-"does not equal 5"; fi
+[me@linuxbox ~]$ if [ "$x" -eq 5 ]; then echo "equals 5"; else echo "does not equal 5"; fi
 equals 5
 [me@linuxbox ~]$ x=0
-[me@linuxbox ~]$ if [ "$x" -eq 5 ]; then echo "equals 5"; else echo
-"does not equal 5"; fi
+[me@linuxbox ~]$ if [ "$x" -eq 5 ]; then echo "equals 5"; else echo "does not equal 5"; fi
 does not equal 5
 ```
 
@@ -485,8 +483,7 @@ fi
 We also include parentheses around the expression, for grouping. If these were not included, the negation would apply only to the first expression and not the combination of the two. Coding this with `test` would be done this way:
 
 ```text
-    if [ ! \( "$INT" -ge "$MIN_VAL" -a "$INT" -le "$MAX_VAL" \) ];
-then
+    if [ ! \( "$INT" -ge "$MIN_VAL" -a "$INT" -le "$MAX_VAL" \) ]; then
         echo "$INT is outside $MIN_VAL to $MAX_VAL."
     else
         echo "$INT is in range."

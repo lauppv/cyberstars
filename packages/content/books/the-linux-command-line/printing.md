@@ -30,8 +30,7 @@ The second, and more important characteristic of early printers was that printer
 Data is sent to a typewriter-like printer in a simple stream of bytes containing the characters to be printed. For example, to print an “a”, the ASCII character code 97 is sent. In addition, the low-numbered ASCII control codes provided a means of moving the printer’s carriage and paper, using codes for carriage return, line feed, form feed, and so on. Using the control codes, it’s possible to achieve some limited font effects, such as bold, by having the printer print a character, backspace, and print the character again to get a darker print impression on the page. We can actually witness this if we use `nroff` to render a man page and examine the output using `cat -A`.
 
 ```text
-[me@linuxbox ~]$ zcat /usr/share/man/man1/ls.1.gz | nroff -P -c -man
-| cat -A | head
+[me@linuxbox ~]$ zcat /usr/share/man/man1/ls.1.gz | nroff -P -c -man | cat -A | head
 LS(1)                       User Commands                      LS(1)
 $
 $
@@ -169,8 +168,7 @@ Like `lpr`, `lp` accepts either files or standard input for printing. It differs
 We’ll produce our directory listing again, this time printing 12 CPI and 8 LPI with a left margin of one half inch. Note that we have to adjust the `pr` options to account for the new page size:
 
 ```text
-[me@linuxbox ~]$ ls /usr/bin | pr -4 -w 90 -l 88 | lp -o page-left=36
--o cpi=12 -o lpi=8
+[me@linuxbox ~]$ ls /usr/bin | pr -4 -w 90 -l 88 | lp -o page-left=36 -o cpi=12 -o lpi=8
 ```
 
 This pipeline produces a four-column listing using smaller type than the default. The increased number of characters per inch allows us to fit more columns on the page.
@@ -180,8 +178,7 @@ This pipeline produces a four-column listing using smaller type than the default
 The `a2ps` program (available in most repositories) is interesting. As we can surmise from its name, it’s a format conversion program, but it also much more. Its name originally meant “ASCII to PostScript” and it was used to prepare text files for printing on PostScript printers. Over the years, however, the capabilities of the program have grown, and now its name means “Anything to PostScript.” While its name suggests a format-conversion program, it is actually a printing program. It sends its default output to the system’s default printer rather than standard output. The program’s default behavior is that of a “pretty printer,” meaning that it improves the appearance of output. We use the program to create a PostScript file on our desktop.
 
 ```text
-[me@linuxbox ~]$ ls /usr/bin | pr -3 -t | a2ps -o ~/Desktop/ls.ps -L
-66
+[me@linuxbox ~]$ ls /usr/bin | pr -3 -t | a2ps -o ~/Desktop/ls.ps -L 66
 [stdin (plain): 11 pages on 6 sheets]
 [Total: 11 pages on 6 sheets] saved into the file `/home/me/Desktop/
 ls.ps'

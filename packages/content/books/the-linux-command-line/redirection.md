@@ -108,8 +108,7 @@ As we saw in the previous chapter, we can put multiple commands on a single line
 So we could place all of our commands and redirections on a single line:
 
 ```text
-[me@linuxbox ~]$ command1 > logfile.txt; command2 >> logfile.txt;
-command3 >> logfile.txt
+[me@linuxbox ~]$ command1 > logfile.txt; command2 >> logfile.txt; command3 >> logfile.txt
 ```
 
 But what if we could treat the sequence as a single entity with a single output stream? We can do this by creating a *group command*. To do this, we surround our sequence with brace characters:
@@ -398,8 +397,7 @@ zsoelim
 Using the `-n` option with `head` and `tail` together allows us to cut an excerpt from the middle of a file. Let’s imagine we have a text file with a five-line header and a five-line footer that we want to remove leaving only the “good” part in the middle containing the data. We could do a trick like this:
 
 ```text
-[me@linuxbox ~]$ head -n -5 text_header_footer.txt | tail -n +6 >
-text.txt
+[me@linuxbox ~]$ head -n -5 text_header_footer.txt | tail -n +6 > text.txt
 ```
 
 The `-n` option when used with `head` allows a negative value which causes all but the last *n* lines to be output. Similarly, the `-n` option with `tail` allows a plus sign causing all the lines starting with the *n*th line to be output.

@@ -53,8 +53,7 @@ For example, if we wanted to assign abbreviated days of the week to the array `d
 It is also possible to assign values to a specific element by specifying a subscript for each value.
 
 ```text
-[me@linuxbox ~]$ days=([0]=Sun [1]=Mon [2]=Tue [3]=Wed [4]=Thu
-[5]=Fri [6]=Sat)
+[me@linuxbox ~]$ days=([0]=Sun [1]=Mon [2]=Tue [3]=Wed [4]=Thu [5]=Fri [6]=Sat)
 ```
 
 ## Accessing Array Elements

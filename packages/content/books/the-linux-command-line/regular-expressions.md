@@ -426,14 +426,11 @@ In this expression, we follow the parentheses characters with question marks to 
 Let’s try it.
 
 ```text
-[me@linuxbox ~]$ echo "(555) 123-4567" | grep -E '^\(?[0-9][0-9][0-9]
-\)? [0-9][0-9][0-9]-[0-9][0-9][0-9][0-9]$'
+[me@linuxbox ~]$ echo "(555) 123-4567" | grep -E '^\(?[0-9][0-9][0-9]\)? [0-9][0-9][0-9]-[0-9][0-9][0-9][0-9]$'
 (555) 123-4567
-[me@linuxbox ~]$ echo "555 123-4567" | grep -E '^\(?[0-9][0-9][0-9]\)
-? [0-9][0-9][0-9]-[0-9][0-9][0-9][0-9]$'
+[me@linuxbox ~]$ echo "555 123-4567" | grep -E '^\(?[0-9][0-9][0-9]\)? [0-9][0-9][0-9]-[0-9][0-9][0-9][0-9]$'
 555 123-4567
-[me@linuxbox ~]$ echo "AAA 123-4567" | grep -E '^\(?[0-9][0-9][0-9]\)
-? [0-9][0-9][0-9]-[0-9][0-9][0-9][0-9]$'
+[me@linuxbox ~]$ echo "AAA 123-4567" | grep -E '^\(?[0-9][0-9][0-9]\)? [0-9][0-9][0-9]-[0-9][0-9][0-9][0-9]$'
 [me@linuxbox ~]$
 ```
 
@@ -448,14 +445,11 @@ Like the `?` metacharacter, the `*` is used to denote an optional item; however,
 The expression consists of three items: a bracket expression containing the `[:upper:]` character class, a bracket expression containing both the `[:upper:]` and `[:lower:]` character classes and a space, and a period escaped with a backslash. The second element is trailed with an `*` metacharacter so that after the leading uppercase letter in our sentence, any number of uppercase and lowercase letters and spaces may follow it and still match.
 
 ```text
-[me@linuxbox ~]$ echo "This works." | grep -E '^[[:upper:]][[:upper:]
-[:lower:] ]*\.'
+[me@linuxbox ~]$ echo "This works." | grep -E '^[[:upper:]][[:upper:][:lower:] ]*\.'
 This works.
-[me@linuxbox ~]$ echo "This Works." | grep -E '^[[:upper:]][[:upper:]
-[:lower:] ]*\.'
+[me@linuxbox ~]$ echo "This Works." | grep -E '^[[:upper:]][[:upper:][:lower:] ]*\.'
 This Works.
-[me@linuxbox ~]$ echo "this does not" | grep -E '^[[:upper:]][[:upp
-er:][:lower:] ]*\.'
+[me@linuxbox ~]$ echo "this does not" | grep -E '^[[:upper:]][[:upper:][:lower:] ]*\.'
 [me@linuxbox ~]$
 ```
 
@@ -503,14 +497,11 @@ to the following:
 Let’s try it.
 
 ```text
-[me@linuxbox ~]$ echo "(555) 123-4567" | grep -E '^\(?[0-9]{3}\)? [0-
-9]{3}-[0-9]{4}$'
+[me@linuxbox ~]$ echo "(555) 123-4567" | grep -E '^\(?[0-9]{3}\)? [0-9]{3}-[0-9]{4}$'
 (555) 123-4567
-[me@linuxbox ~]$ echo "555 123-4567" | grep -E '^\(?[0-9]{3}\)? [0-9]
-{3}-[0-9]{4}$'
+[me@linuxbox ~]$ echo "555 123-4567" | grep -E '^\(?[0-9]{3}\)? [0-9]{3}-[0-9]{4}$'
 555 123-4567
-[me@linuxbox ~]$ echo "5555 123-4567" | grep -E '^\(?[0-9]{3}\)? [0-9
-]{3}-[0-9]{4}$'
+[me@linuxbox ~]$ echo "5555 123-4567" | grep -E '^\(?[0-9]{3}\)? [0-9]{3}-[0-9]{4}$'
 [me@linuxbox ~]$
 ```
 
@@ -525,8 +516,7 @@ Let’s look at some of the commands we already know and see how they can be use
 In our earlier example, we looked at single phone numbers and checked them for proper formatting. A more realistic scenario would be checking a list of numbers instead, so let’s make a list. We’ll do this by reciting a magical incantation to the command line. It will be magic because we have not covered most of the commands involved, but worry not. We will get there in future chapters. Here is the incantation:
 
 ```text
-[me@linuxbox ~]$ for i in {1..10}; do echo "(${RANDOM:0:3}) ${RANDO
-M:0:3}-${RANDOM:0:4}" >> phonelist.txt; done
+[me@linuxbox ~]$ for i in {1..10}; do echo "(${RANDOM:0:3}) ${RANDOM:0:3}-${RANDOM:0:4}" >> phonelist.txt; done
 ```
 
 This command will produce a file named `phonelist.txt` containing 10 phone numbers. Each time the command is repeated, another 10 numbers are added to the list. We can also change the value `10` near the beginning of the command to produce more or fewer phone numbers. If we examine the contents of the file, however, we see we have a problem.
@@ -550,8 +540,7 @@ Some of the numbers are malformed, which is perfect for our purposes, since we w
 One useful method of validation would be to scan the file for invalid numbers and display the resulting list.
 
 ```text
-[me@linuxbox ~]$ grep -Ev '^\([0-9]{3}\) [0-9]{3}-[0-9]{4}$'
-phonelist.txt
+[me@linuxbox ~]$ grep -Ev '^\([0-9]{3}\) [0-9]{3}-[0-9]{4}$' phonelist.txt
 (292) 108-518
 (129) 44-1379
 [me@linuxbox ~]$

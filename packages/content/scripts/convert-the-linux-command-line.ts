@@ -307,6 +307,9 @@ class Converter {
   // The words a soft hyphen split at the end of a line, as pdftotext writes
   // them: the two halves with a space between
   split = new Set<string>();
+  // The chapter's listing lines the page cut (`LISTING_CUTS`), each with
+  // the times it was found
+  cuts = new Map<string, number>();
 
   constructor(private text: PdfText) {}
 
@@ -446,7 +449,10 @@ class Converter {
     let wrapped = false;
     lines.forEach((line, i) => {
       const above = lines[i - 1];
-      if (wrapped) {
+      const cut = above && this.cut(out.at(-1)!, text(line).trimStart());
+      if (cut !== undefined) {
+        out.push(`${out.pop()}${cut}${text(line).trimStart()}`);
+      } else if (wrapped) {
         out.push(`${out.pop()} ${text(line).trimStart()}`);
       } else {
         if (above?.[0].page === line[0].page) {
@@ -459,6 +465,22 @@ class Converter {
       wrapped = wraps && end > MARGIN + TEXT_WIDTH - 8 * letter;
     });
     return out.filter((line, i, all) => line || (i > 0 && i < all.length - 1));
+  }
+
+  // How a listing's line the page cut goes on: with the space the cut
+  // stood on, if any. A word it cut is one again, where pdftotext writes
+  // two, so the word check knows it as it does a word a soft hyphen split
+  cut(before: string, after: string): string | undefined {
+    for (const [cut, found] of this.cuts) {
+      const [end, start] = cut.split('↵');
+      if (!before.endsWith(end.trimEnd()) || !after.startsWith(start)) continue;
+      this.cuts.set(cut, found + 1);
+      if (end.endsWith(' ')) return ' ';
+      const [last, first] = [wordsOf(before).at(-1), wordsOf(after)[0]];
+      if (last && first) this.split.add(`${last} ${first}`);
+      return '';
+    }
+    return undefined;
   }
 
   // A paragraph of code alone that runs over several lines: its lines as
@@ -747,6 +769,68 @@ const PDFTOTEXT_READS: Record<string, [pdftotext: string, book: string][]> = {
   'flow-control-branching-with-if': [['X=5', 'X = 5']],
 };
 
+// The lines of a listing the page cut, as the chapter has them, `↵` where
+// the cut is: the line goes on, a reader copies a whole command. The PDF
+// marks no cut, nor the space it may stand on, and a listing's output is
+// as wide: each is named, a space before `↵` where the book has one
+const LISTING_CUTS: Record<string, string[]> = {
+  'archiving-and-backup': [
+    "--wildcards 'home/me/pla↵yground/dir-*/file-A'",
+    "'file-A' -exec tar rf ↵playground.tar",
+    'tar cf - --files-↵from=-',
+    "'file-A' | tar czf ↵playground.tgz",
+    "'file-A' | tar cjf ↵playground.tbz",
+    "Documents' | tar ↵xf -",
+    '/home /usr/local ↵/media/BigDisk/backup',
+    '--rsh=ssh /etc /home ↵/usr/local',
+    'archive.linux.duke.edu/↵fedora/',
+  ],
+  arrays: ['[3]=Wed [4]=Thu ↵[5]=Fri'],
+  'flow-control-branching-with-if': ['"equals 5"; else echo ↵"does', '"$MAX_VAL" \\) ]; ↵then'],
+  'flow-control-looping-with-while-until': ['version release; ↵do'],
+  'formatting-output': [
+    '-f distros-nl.s↵ed |',
+    'the lazy dog." ↵| fold',
+    '<title>%s</title>\\n↵\\t</head>',
+    '"Page Tit↵le"',
+    'groff -mandoc -T ↵ascii',
+    'groff -mandoc | ↵head',
+    'groff -mandoc > ↵~/Desktop/ls.ps',
+    '-f distros-tbl↵.sed',
+  ],
+  printing: ['nroff -P -c -man ↵| cat', '-o page-left=36 ↵-o cpi=12', '~/Desktop/ls.ps -L ↵66'],
+  redirection: ['>> logfile.txt; ↵command3', '| tail -n +6 > ↵text.txt'],
+  'regular-expressions': [
+    "'^\\(?[0-9][0-9][0-9]↵\\)? [0-9]",
+    "'^\\(?[0-9][0-9][0-9]\\)↵? [0-9]",
+    "'^[[:upper:]][[:upper:]↵[:lower:]",
+    "'^[[:upper:]][[:upp↵er:][:lower:]",
+    "'^\\(?[0-9]{3}\\)? [0-↵9]{3}-[0-9]{4}$'",
+    "'^\\(?[0-9]{3}\\)? [0-9]↵{3}-[0-9]{4}$'",
+    "'^\\(?[0-9]{3}\\)? [0-9↵]{3}-[0-9]{4}$'",
+    '${RANDO↵M:0:3}',
+    "[0-9]{3}-[0-9]{4}$' ↵phonelist.txt",
+  ],
+  'searching-for-files': [
+    '-or \\( -type d ↵-not',
+    "'file-B' -exec touch ↵'{}'",
+    '0600 \\) -or \\( ↵-type',
+    '-perm 0600 -exec ↵chmod',
+    '0700 -exec chmod ↵0700',
+  ],
+  'starting-a-project': ['current/images/↵cdrom"'],
+  'text-processing': [
+    'distros.txt > dis↵tros-by-date.txt',
+    'distros-versions.t↵xt',
+    'distros-names.txt > distros-↵key-names.txt',
+    'distros-vernums.txt > distro↵s-key-vernums.txt',
+    'distros-key-vernums.txt | ↵head',
+    '\\{4\\}\\↵)$/',
+    "-\\2/' dis↵tros.txt",
+  ],
+  'writing-your-first-script': ['-perm 0600 -exec ↵chmod', '0700 -exec chmod ↵0700'],
+};
+
 // --- The book ---
 
 interface Chapter {
@@ -943,7 +1027,10 @@ async function main() {
   const texts = new Map<string, string>();
   const problems: string[] = [];
   for (const chapter of chapters) {
+    converter.cuts = new Map((LISTING_CUTS[chapter.name] ?? []).map((cut) => [cut, 0]));
     const markdown = `# ${chapter.heading}\n\n${converter.blocks(chapter.nodes, pictures).join('\n\n')}\n`;
+    for (const [cut, found] of converter.cuts)
+      if (!found) problems.push(`${chapter.name}: no listing's line is cut at "${cut}"`);
     try {
       checkWords(
         file,
