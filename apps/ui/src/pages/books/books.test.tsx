@@ -62,7 +62,9 @@ function book(name: string, course: string, extra: Partial<BookIndex[number]> = 
 }
 
 const SHELF: BookIndex = [
-  book('linux-book', 'linux'),
+  book('linux-book', 'linux', {
+    codeLicence: { name: 'MIT License', url: 'https://mit.example' },
+  }),
   book('py-book', 'python', { illustrators: ['Ida'] }),
   book('rover-book', 'embedded'),
   book('odd-book', 'unknown-course'),
@@ -202,6 +204,22 @@ describe("a book's page", () => {
       'href',
       'https://licence.example',
     );
+  });
+
+  it("names the text's licence and the code's when the code has its own", async () => {
+    open('/books/linux-book');
+    const sources = await screen.findByRole('region', { name: 'Sources' });
+    expect(within(sources).getByText('Licence of the text')).toBeInTheDocument();
+    expect(within(sources).getByRole('link', { name: 'CC BY 4.0' })).toHaveAttribute(
+      'href',
+      'https://licence.example',
+    );
+    expect(within(sources).getByText('Licence of the code')).toBeInTheDocument();
+    expect(within(sources).getByRole('link', { name: 'MIT License' })).toHaveAttribute(
+      'href',
+      'https://mit.example',
+    );
+    expect(within(sources).queryByText('Licence')).not.toBeInTheDocument();
   });
 
   it('continues where the reader stopped, or starts from the beginning', async () => {
