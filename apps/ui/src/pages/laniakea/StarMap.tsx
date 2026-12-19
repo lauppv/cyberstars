@@ -8,10 +8,22 @@ import { LINE_LOOK, MARK_COLOR } from './colors';
 import type { StarLine } from './constellations';
 
 const SIZE = 180;
-const RANGE = 9000;
+const RANGE = 11500;
+
+// A padlock a few pixels wide centred on (x, y), in the current fill colour:
+// a body with a shackle over it.
+function drawPadlock(ctx: CanvasRenderingContext2D, x: number, y: number) {
+  ctx.fillRect(x - 2.5, y - 1, 5, 4);
+  ctx.strokeStyle = ctx.fillStyle;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.arc(x, y - 1, 1.6, Math.PI, 0);
+  ctx.stroke();
+}
 
 // The map in the corner, seen from above with the ship in the middle and its
-// nose up: the student's planets in blue, the rest neutral, the target ringed,
+// nose up: the student's planets in blue, the rest neutral, those whose lesson
+// isn't done as padlocks, the target ringed,
 // and the constellations' lines under them.
 // It draws straight from the ship's pose, without rendering the page.
 export function StarMap({
@@ -72,9 +84,13 @@ export function StarMap({
         const mark = marks[spot.slug] ?? 'none';
         ctx.fillStyle = MARK_COLOR[mark];
         ctx.globalAlpha = p.outside ? 0.45 : 1;
-        ctx.beginPath();
-        ctx.arc(x, y, mark === 'none' ? 2 : 3, 0, Math.PI * 2);
-        ctx.fill();
+        if (mark === 'locked') {
+          drawPadlock(ctx, x, y);
+        } else {
+          ctx.beginPath();
+          ctx.arc(x, y, mark === 'none' ? 2 : 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
         if (spot.slug === target) {
           ctx.globalAlpha = 1;
           ctx.strokeStyle = '#afd2f3';
