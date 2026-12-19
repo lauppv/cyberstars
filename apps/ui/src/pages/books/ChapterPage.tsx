@@ -401,6 +401,8 @@ function ChapterReader({
   const swipe = useRef<{ x: number; y: number; id: number } | null>(null);
   const onPointerDown = (e: ReactPointerEvent) => {
     if (e.pointerType === 'mouse' || !textRef.current) return;
+    // A drag in a live example selects code or moves the caret
+    if (e.target instanceof Element && e.target.closest('.book-demo')) return;
     if (scrollsSideways(e.target, textRef.current)) return;
     swipe.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
   };

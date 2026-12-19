@@ -436,6 +436,25 @@ describe('a chapter', () => {
     expect(await screen.findByRole('heading', { name: 'Chapter two' })).toBeInTheDocument();
   });
 
+  it("leaves a drag in a live example's editor to the editor", async () => {
+    open('/books/py-book/two');
+    const text = (await screen.findByRole('heading', { name: 'Chapter two' })).closest('article')!;
+    const demo = document.createElement('figure');
+    demo.className = 'book-demo';
+    const editor = document.createElement('div');
+    demo.append(editor);
+    text.append(demo);
+    fireEvent.pointerDown(editor, {
+      pointerType: 'touch',
+      clientX: 300,
+      clientY: 100,
+      pointerId: 1,
+    });
+    fireEvent.pointerUp(editor, { pointerType: 'touch', clientX: 50, clientY: 100, pointerId: 1 });
+    expect(where).toBe('/books/py-book/two');
+    demo.remove();
+  });
+
   it('opens at a section a link names', async () => {
     const scrolled = vi.fn();
     Element.prototype.scrollIntoView = scrolled;
