@@ -2,9 +2,10 @@ import { useTranslation } from 'react-i18next';
 import type { Book, BookChapter } from '@cyberstars/shared/books';
 
 // Where a book comes from and under what licence, at the bottom of every
-// chapter and on the book's page: the title, the authors, the edition, the
-// licence (the text's and the code's, when the code has its own), a link to
-// the original (the same chapter in it, under a chapter) and what we changed
+// chapter and on the book's page: the title, the edition, the authors, the
+// publisher when the book has one, the licence (the text's and the code's,
+// when the code has its own), a link to the original (the same chapter in
+// it, under a chapter) and what we changed
 export function BookSources({ book, chapter }: { book: Book; chapter?: BookChapter }) {
   const { t } = useTranslation();
   const outside = { target: '_blank', rel: 'noreferrer' };
@@ -18,6 +19,12 @@ export function BookSources({ book, chapter }: { book: Book; chapter?: BookChapt
         </dd>
         <dt>{t('books.source.authors', { count: book.authors.length })}</dt>
         <dd>{book.authors.join(', ')}</dd>
+        {book.publisher && (
+          <>
+            <dt>{t('books.source.publisher')}</dt>
+            <dd>{book.publisher}</dd>
+          </>
+        )}
         {book.illustrators && book.illustrators.length > 0 && (
           <>
             <dt>{t('books.source.illustrators', { count: book.illustrators.length })}</dt>

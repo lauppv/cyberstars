@@ -87,7 +87,7 @@ const SHELF: BookIndex = [
   book('linux-book', 'linux', {
     codeLicence: { name: 'MIT License', url: 'https://mit.example' },
   }),
-  book('py-book', 'python', { illustrators: ['Ida'] }),
+  book('py-book', 'python', { illustrators: ['Ida'], publisher: 'Pub House' }),
   book('rover-book', 'embedded'),
   book('odd-book', 'unknown-course'),
 ];
@@ -220,6 +220,8 @@ describe("a book's page", () => {
     ).toEqual(['1One', '2Two', 'Three']);
     const sources = screen.getByRole('region', { name: 'Sources' });
     expect(within(sources).getByText('Ida')).toBeInTheDocument();
+    expect(within(sources).getByText('Publisher')).toBeInTheDocument();
+    expect(within(sources).getByText('Pub House')).toBeInTheDocument();
     expect(within(sources).getByRole('link', { name: 'The original book' })).toHaveAttribute(
       'href',
       'https://source.example',
@@ -244,6 +246,7 @@ describe("a book's page", () => {
       'https://mit.example',
     );
     expect(within(sources).queryByText('Licence')).not.toBeInTheDocument();
+    expect(within(sources).queryByText('Publisher')).not.toBeInTheDocument();
   });
 
   it('continues where the reader stopped, or starts from the beginning', async () => {
