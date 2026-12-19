@@ -8,7 +8,7 @@ import { LINE_LOOK, MARK_COLOR } from './colors';
 import type { StarLine } from './constellations';
 
 const SIZE = 180;
-const RANGE = 9000;
+const RANGE = 11500;
 
 // The map in the corner, seen from above with the ship in the middle and its
 // nose up: the student's planets in blue, the rest neutral, the target ringed,
