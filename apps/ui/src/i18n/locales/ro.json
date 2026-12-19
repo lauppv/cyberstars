@@ -1044,7 +1044,8 @@
     "nextChapter": "Capitolul următor",
     "aside": "{{chapter}}, lângă pagină",
     "openChapter": "Deschide capitolul",
-    "closeAside": "Închide"
+    "closeAside": "Închide",
+    "readMoreIn": "Citește mai mult în {{book}}"
   },
   "lesson": {
     "difficulty": {
