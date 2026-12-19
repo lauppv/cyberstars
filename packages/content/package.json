@@ -10,6 +10,7 @@
     "books:eloquent-javascript": "tsx scripts/convert-eloquent-javascript.ts",
     "books:pro-git": "tsx scripts/convert-pro-git.ts",
     "books:pythonds": "tsx scripts/convert-pythonds.ts",
+    "books:think-java": "tsx scripts/convert-think-java.ts",
     "books:think-python": "tsx scripts/convert-think-python.ts"
   },
   "dependencies": {
