@@ -108,12 +108,15 @@ const MIN_CELL = 10;
 const MAX_CELL = 16;
 const GAP = 3;
 
+// `framed` sets it in a panel of its own; without, it lies on the page as is
 export function ActivityHeatmap({
   activityCounts,
   months = 3,
+  framed = true,
 }: {
   activityCounts: Record<string, DayCounts>;
   months?: number;
+  framed?: boolean;
 }) {
   const { t, i18n } = useTranslation();
   const data = useMemo(() => buildHeatmapData(activityCounts, months), [activityCounts, months]);
@@ -129,7 +132,7 @@ export function ActivityHeatmap({
   }, [weeks]);
 
   return (
-    <div className="p-5 panel rounded-[var(--radius)]">
+    <div className={framed ? 'p-5 panel rounded-[var(--radius)]' : ''}>
       <div className="flex items-center justify-between mb-3.5">
         <h3 className="section-label">{t('home.activity')}</h3>
         <span className="text-xs text-[var(--text2)]">
@@ -180,12 +183,12 @@ export function ActivityHeatmap({
               gap: GAP,
             }}
           >
-            {/* Day labels */}
+            {/* Day labels, set solid so a row with one is no taller than a cell */}
             {['', t('home.dayTue'), '', t('home.dayThu'), '', t('home.daySat'), ''].map(
               (label, i) => (
                 <div
                   key={`d${i}`}
-                  className="flex items-center text-[9px] text-[var(--text3)] font-medium"
+                  className="flex items-center text-[9px] leading-none text-[var(--text3)] font-medium"
                 >
                   {label}
                 </div>
