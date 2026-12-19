@@ -7,7 +7,12 @@ export async function getBookmark(req: Request, res: Response): Promise<void> {
 }
 
 export async function saveBookmark(req: Request, res: Response): Promise<void> {
-  const { chapter, block } = req.body;
-  await booksService.saveBookmark(req.user!.id, req.params.book as string, { chapter, block });
+  const { chapter, block, writer, seq } = req.body;
+  await booksService.saveBookmark(
+    req.user!.id,
+    req.params.book as string,
+    { chapter, block },
+    { writer, seq },
+  );
   res.json({ message: 'Bookmark saved' });
 }

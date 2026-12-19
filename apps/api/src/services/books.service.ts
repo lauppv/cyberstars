@@ -8,7 +8,7 @@ import { canAccessFeature } from '@cyberstars/shared/features';
 import * as booksRepo from '../repositories/books.repository.js';
 import * as userRepo from '../repositories/user.repository.js';
 import { config } from '../config/index.js';
-import type { Bookmark } from '../repositories/books.repository.js';
+import type { Bookmark, BookmarkWriter } from '../repositories/books.repository.js';
 
 // A book's book.json, as gen:content checked it, or null when there is no
 // such book. Read each time: it is small, and a bookmark is saved at most
@@ -42,10 +42,15 @@ export async function getBookmark(userId: number, name: string): Promise<Bookmar
   return booksRepo.getBookmark(userId, name);
 }
 
-export async function saveBookmark(userId: number, name: string, mark: Bookmark): Promise<void> {
+export async function saveBookmark(
+  userId: number,
+  name: string,
+  mark: Bookmark,
+  writer: BookmarkWriter,
+): Promise<void> {
   const book = await bookFor(userId, name);
   if (!book.chapters.some((c) => c.name === mark.chapter)) {
     throw new AppError(400, 'No such chapter');
   }
-  await booksRepo.saveBookmark(userId, name, mark);
+  await booksRepo.saveBookmark(userId, name, mark, writer);
 }

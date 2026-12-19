@@ -764,6 +764,10 @@ model UserBookmark {
   book      String   @db.VarChar(100)
   chapter   String   @db.VarChar(100)
   block     Int
+  // The tab that saved it and the save's number there: a late save of the
+  // same tab is dropped
+  writer    String?  @db.VarChar(36)
+  seq       Int      @default(0)
   updatedAt DateTime @default(now()) @map("updated_at")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
