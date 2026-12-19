@@ -5,7 +5,7 @@
       "visible": true,
       "scenario": {
         "seconds": 5,
-        "devices": ["button", "led"],
+        "devices": ["button", "led", "motors"],
         "bounce": false,
         "presses": [
           {
@@ -43,6 +43,14 @@
           "from": 3.05,
           "within": 0.001,
           "label": "The second press turns the LED off, and it stays off"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 1,
+          "from": 0.1,
+          "within": 0.001,
+          "label": "Dusty drives all the time, whatever the light does"
         }
       ]
     },
@@ -50,7 +58,7 @@
       "name": "Presses of any length",
       "scenario": {
         "seconds": 8,
-        "devices": ["button", "led"],
+        "devices": ["button", "led", "motors"],
         "bounce": false,
         "presses": [
           {
@@ -106,6 +114,11 @@
           "from": 6.05,
           "within": 0.001,
           "label": "The fourth press turns it off"
+        },
+        {
+          "kind": "distance",
+          "min": 6,
+          "label": "Dusty keeps driving"
         }
       ]
     }

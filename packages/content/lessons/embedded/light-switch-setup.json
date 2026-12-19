@@ -1,5 +1,1 @@
-{
-  "seconds": 30,
-  "devices": ["button", "led"],
-  "bounce": false
-}
+{ "seconds": 30, "devices": ["button", "led", "motors"], "bounce": false }
