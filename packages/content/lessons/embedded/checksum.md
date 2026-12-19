@@ -72,7 +72,9 @@ all letters **before** the star, in one byte.
 - If the checksum is right, answer `OK`, and then drive that many centimetres.
 - If it is wrong or missing, answer `DAMAGED`, and Dusty doesn't move.
 
-Base sends only `DRIVE` orders. `driveCentimetres` is in your program already.
+Base sends only `DRIVE` orders. `driveCentimetres` is in your program already: it counts
+the wheel's pulses, as you did in the lessons about interrupts, so `driveCentimetres(20)`
+drives exactly 20 centimetres forward and stops.
 
 **Expected result**
 
