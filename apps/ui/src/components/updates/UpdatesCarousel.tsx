@@ -232,7 +232,7 @@ function Slide({ update, lang, shown }: { update: UpdateDTO; lang: 'en' | 'ro'; 
   );
 }
 
-function UpdateModal({
+export function UpdateModal({
   update,
   lang,
   onClose,
