@@ -1030,6 +1030,8 @@
     "footnoteBack": "Înapoi la text",
     "contents": "Cuprins",
     "start": "Începe să citești",
+    "continue": "Continuă să citești",
+    "startOver": "Ia-o de la capăt",
     "none": "Nu avem încă nicio carte.",
     "loadFailed": "Cărțile nu s-au putut încărca.",
     "chapterFailed": "Capitolul nu s-a putut încărca.",

@@ -1,14 +1,18 @@
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import type { BookIndex } from '@cyberstars/shared/books';
 import { BookMarked } from 'lucide-react';
 import { Topbar } from '../../components/layout/Topbar';
 import { PageContainer, PageLoading } from '../../components/layout/PageContainer';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { useAuth } from '../../context/AuthContext';
 import { courseTitle } from '../../constants/courses';
+import { getBookmark, type Bookmark } from '../../services/booksService';
 import { NotFoundPage } from '../NotFoundPage';
 import { BookCover } from './BookCover';
 import { BookSources } from './BookSources';
+import type { ChapterState } from './ChapterPage';
 import { partsOf } from './bookParts';
 import { canReadBooks, useBooks } from './useBooks';
 import './BooksPage.css';
@@ -43,6 +47,31 @@ export function BookPage() {
   }
   const book = state.books.find((b) => b.name === name);
   if (!book) return <NotFoundPage />;
+  return <BookHome key={book.name} book={book} signedIn={Boolean(user)} />;
+}
+
+type Book = BookIndex[number];
+
+// Where the reader stopped in this book, once known; null when they never
+// opened it, or when that chapter is no longer in the book
+function useBookmark(book: Book, signedIn: boolean): Bookmark | null {
+  const [mark, setMark] = useState<Bookmark | null>(null);
+  useEffect(() => {
+    let current = true;
+    getBookmark(book.name, signedIn)
+      .then((found) => current && setMark(found))
+      .catch(() => {});
+    return () => {
+      current = false;
+    };
+  }, [book.name, signedIn]);
+  return mark && book.chapters.some((c) => c.name === mark.chapter) ? mark : null;
+}
+
+function BookHome({ book, signedIn }: { book: Book; signedIn: boolean }) {
+  const { t } = useTranslation();
+  const mark = useBookmark(book, signedIn);
+  const resume: ChapterState | undefined = mark ? { block: mark.block } : undefined;
 
   return (
     <>
@@ -52,9 +81,23 @@ export function BookPage() {
           <BookCover book={book} size="large" />
           <div className="book-head-text">
             <p className="book-head-course">{courseTitle(book.course, t)}</p>
-            <Link to={`/books/${book.name}/${book.chapters[0].name}`} className="btn btn-primary">
-              {t('books.start')}
-            </Link>
+            <div className="book-head-actions">
+              {mark && (
+                <Link
+                  to={`/books/${book.name}/${mark.chapter}`}
+                  state={resume}
+                  className="btn btn-primary"
+                >
+                  {t('books.continue')}
+                </Link>
+              )}
+              <Link
+                to={`/books/${book.name}/${book.chapters[0].name}`}
+                className={mark ? 'btn btn-secondary' : 'btn btn-primary'}
+              >
+                {mark ? t('books.startOver') : t('books.start')}
+              </Link>
+            </div>
           </div>
         </div>
 
