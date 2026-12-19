@@ -5,7 +5,7 @@
       "visible": true,
       "scenario": {
         "seconds": 10,
-        "devices": ["lightSensor", "led"],
+        "devices": ["lightSensor", "led", "motors"],
         "light": [
           {
             "at": 0,
@@ -67,6 +67,17 @@
           "from": 3,
           "within": 0.01,
           "label": "A gap between the clouds doesn't turn it off"
+        },
+        {
+          "kind": "distance",
+          "min": 1,
+          "label": "Dusty drives until it gets dark"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 3.2,
+          "label": "Dusty stops once, and a gap between the clouds doesn't make it drive"
         }
       ]
     },
@@ -75,7 +86,7 @@
       "visible": true,
       "scenario": {
         "seconds": 10,
-        "devices": ["lightSensor", "led"],
+        "devices": ["lightSensor", "led", "motors"],
         "light": [
           {
             "at": 0,
@@ -133,6 +144,24 @@
           "pin": 13,
           "from": 4,
           "label": "A cloud in the morning doesn't turn it on again"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 3.4,
+          "label": "Dusty waits until it is clearly light"
+        },
+        {
+          "kind": "distance",
+          "min": 2,
+          "label": "Then Dusty drives on, and a cloud doesn't stop it"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.78,
+          "from": 4.5,
+          "label": "Dusty keeps driving in the morning clouds"
         }
       ]
     }
