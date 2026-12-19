@@ -12,6 +12,10 @@ function wsUrl(): string {
 
 const OUTPUT_DISPLAY_MAX = 256 * 1024;
 
+type RunMessage =
+  | { type: 'run'; code: string; language: string; lesson?: RunLesson }
+  | { type: 'demo'; language: string; slug: string; lang: string };
+
 function appendCapped(prev: string, chunk: string): string {
   const next = prev + chunk;
   if (next.length <= OUTPUT_DISPLAY_MAX) return next;
@@ -37,6 +41,8 @@ export function useCodeExecution(onExit?: (code: number | undefined) => void) {
   const [isRunning, setIsRunning] = useState(false);
   // The student pressed End input (Ctrl+D): the program reads no more
   const [inputEnded, setInputEnded] = useState(false);
+  // The program runs, compiled and reading its input (the server's `started`)
+  const [started, setStarted] = useState(false);
   const wsRef = useRef<WebSocket | null>(null);
   const sendInputRef = useRef<((data: string) => void) | null>(null);
   const endInputRef = useRef<(() => void) | null>(null);
@@ -47,10 +53,10 @@ export function useCodeExecution(onExit?: (code: number | undefined) => void) {
   // This editor's entry in the notice about a run waiting for a sandbox
   const runner = useId();
 
-  // `lesson`: the lesson the code belongs to, so a challenge with a hidden part
-  // runs the student's function inside it.
-  const execute = useCallback(
-    function execute(code: string, language: string, lesson?: RunLesson) {
+  // Starts a run from what the server is sent: code to run, or a project's
+  // demo, which the server runs from its own copy
+  const start = useCallback(
+    function start(message: RunMessage) {
       if (wsRef.current) {
         drop(wsRef.current);
         wsRef.current = null;
@@ -58,6 +64,7 @@ export function useCodeExecution(onExit?: (code: number | undefined) => void) {
 
       setIsRunning(true);
       setInputEnded(false);
+      setStarted(false);
       setOutput('');
       setRunWait(runner, null);
 
@@ -73,7 +80,7 @@ export function useCodeExecution(onExit?: (code: number | undefined) => void) {
       };
 
       ws.onopen = () => {
-        ws.send(JSON.stringify({ type: 'run', code, language, ...(lesson && { lesson }) }));
+        ws.send(JSON.stringify(message));
       };
 
       ws.onmessage = (event) => {
@@ -87,9 +94,11 @@ export function useCodeExecution(onExit?: (code: number | undefined) => void) {
           setRunWait(runner, { kind: 'waiting' });
         } else if (msg.type === 'slot') {
           stopWaiting();
+        } else if (msg.type === 'started') {
+          setStarted(true);
         } else if (msg.type === 'busy') {
           waiting = false;
-          setRunWait(runner, { kind: 'busy', retry: () => execute(code, language, lesson) });
+          setRunWait(runner, { kind: 'busy', retry: () => start(message) });
         } else if (msg.type === 'stdout') {
           setOutput((prev) => appendCapped(prev, msg.data ?? ''));
         } else if (msg.type === 'stderr') {
@@ -135,6 +144,21 @@ export function useCodeExecution(onExit?: (code: number | undefined) => void) {
       };
     },
     [runner],
+  );
+
+  // `lesson`: the lesson the code belongs to, so a challenge with a hidden part
+  // runs the student's function inside it.
+  const execute = useCallback(
+    (code: string, language: string, lesson?: RunLesson) =>
+      start({ type: 'run', code, language, ...(lesson && { lesson }) }),
+    [start],
+  );
+
+  // A code project's finished program, our solution, in `lang`, the language
+  // the page shows the project in. Its code stays on the server.
+  const runDemo = useCallback(
+    (language: string, slug: string, lang: string) => start({ type: 'demo', language, slug, lang }),
+    [start],
   );
 
   // Leaving the page mid-run ends the run: the server only stops the program,
@@ -185,5 +209,16 @@ export function useCodeExecution(onExit?: (code: number | undefined) => void) {
     sendInputRef.current = null;
   }, []);
 
-  return { output, isRunning, inputEnded, execute, stop, sendInput, endInput, clearOutput };
+  return {
+    output,
+    isRunning,
+    inputEnded,
+    started,
+    execute,
+    runDemo,
+    stop,
+    sendInput,
+    endInput,
+    clearOutput,
+  };
 }

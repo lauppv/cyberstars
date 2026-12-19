@@ -24,6 +24,11 @@ export function getWorkLangs(language: string, slug: string) {
   return api.get<{ langs: ProjectLang[] }>(`/api/projects/${language}/${slug}/langs`);
 }
 
+// The input a code project's demo plays into the finished program, in `lang`
+export function getDemoInput(language: string, slug: string, lang: ProjectLang) {
+  return api.get<{ input: string }>(`/api/projects/${language}/${slug}/demo-input?lang=${lang}`);
+}
+
 // The signed-in student's code for a Python, C or Java project in `lang` (each
 // language's tests differ, so each keeps its own) and when it was saved, both
 // null before their first save there

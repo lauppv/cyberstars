@@ -66,6 +66,27 @@ describe('useCodeExecution', () => {
     expect(wsInstances[1].sent).toContain(JSON.stringify({ type: 'stdin', data: 'hi\n' }));
   });
 
+  it("asks for a project's demo by name, sending no code, and says when it runs", async () => {
+    const { result } = renderHook(() => useCodeExecution());
+    act(() => result.current.runDemo('python', 'league-table', 'ro'));
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 10));
+    });
+    const ws = wsInstances[0];
+    expect(JSON.parse(ws.sent[0])).toEqual({
+      type: 'demo',
+      language: 'python',
+      slug: 'league-table',
+      lang: 'ro',
+    });
+    expect(result.current.started).toBe(false);
+    act(() => ws.simulateMessage({ type: 'started' }));
+    expect(result.current.started).toBe(true);
+    // Another run starts unstarted again
+    act(() => result.current.execute('print(1)', 'python'));
+    expect(result.current.started).toBe(false);
+  });
+
   it('shows the wait while the run is in line, hides it with the slot, and sends nothing again', async () => {
     const { result } = renderHook(() => ({ run: useCodeExecution(), wait: useRunWait() }));
     act(() => result.current.run.execute('code', 'python'));
