@@ -148,7 +148,7 @@ Methods with multiple parameters should have separate `@param` tags that describ
 
 ## 19.4 Example Source File
 
-Now let's take a look at a more complete example. The code for this section is in the *appb* directory of *ThinkJavaCode2*. See page  for instructions on how to download the repository.
+Now let's take a look at a more complete example. The code for this section is in the *appb* directory of *ThinkJavaCode2*. See [Using the Code Examples](preface.md#using-the-code-examples) for instructions on how to download the repository.
 
 Professional-grade source files often begin with a copyright statement. This text spans multiple lines, but it is not part of the documentation. So we use a multiline comment (`/*`) rather than a documentation comment (`/**`). Our example source file, *Convert.java*, includes the MIT License (<https://opensource.org/licenses/MIT>):
 

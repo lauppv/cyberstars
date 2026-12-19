@@ -419,7 +419,7 @@ More generally, if the array contains $n$ elements, binary search requires $\log
 
 ## 12.11 Exercises
 
-The code for this chapter is in the *ch12* directory of *ThinkJavaCode2*. See page  for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
+The code for this chapter is in the *ch12* directory of *ThinkJavaCode2*. See [Using the Code Examples](preface.md#using-the-code-examples) for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
 
 **Exercise 12.1**. *Encapsulate the deck-building code from Section [12.6](#126-arrays-of-cards) in a method called `makeDeck` that takes no parameters and returns a fully populated array of `Card`s.*
 

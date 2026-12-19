@@ -467,7 +467,7 @@ If `hour` exceeds 23, we subtract 24 hours, but there's no `days` attribute to c
 
 ## 11.10 Exercises
 
-The code for this chapter is in the *ch11* directory of *ThinkJavaCode2*. See page  for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
+The code for this chapter is in the *ch11* directory of *ThinkJavaCode2*. See [Using the Code Examples](preface.md#using-the-code-examples) for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
 
 **Exercise 11.1**. *The implementation of `increment` in this chapter is not very efficient. Can you rewrite it so it doesn't use any loops?*
 

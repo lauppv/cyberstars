@@ -436,7 +436,7 @@ Identifying logic errors can be hard because you have to work backward, looking 
 
 ## 2.12 Exercises
 
-The code for this chapter is in the *ch02* directory of *ThinkJavaCode2*. See page  for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
+The code for this chapter is in the *ch02* directory of *ThinkJavaCode2*. See [Using the Code Examples](preface.md#using-the-code-examples) for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
 
 If you have not already read Appendix [18.2](tools.md#182-drjava-interactions), now might be a good time. It describes the DrJava Interactions pane, which is a useful way to develop and test short fragments of code without writing a complete class definition.
 

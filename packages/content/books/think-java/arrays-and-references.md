@@ -523,7 +523,7 @@ This example uses methods, `if` statements, `for` loops, arithmetic and logical 
 
 ## 7.11 Exercises
 
-The code for this chapter is in the *ch07* directory of *ThinkJavaCode2*. See page  for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
+The code for this chapter is in the *ch07* directory of *ThinkJavaCode2*. See [Using the Code Examples](preface.md#using-the-code-examples) for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
 
 If you haven't already, take a look at Appendix [21](debugging.md), where we've collected some of our favorite debugging advice. It refers to language features we haven't yet covered, but it's good for you to know what's available when you need it.
 

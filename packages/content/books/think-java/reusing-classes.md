@@ -235,7 +235,7 @@ One of the challenges of object-oriented programming is keeping track of a large
 
 ## 16.6 Exercises
 
-The code for this chapter is in the *ch16* directory of *ThinkJavaCode2*. See page  for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
+The code for this chapter is in the *ch16* directory of *ThinkJavaCode2*. See [Using the Code Examples](preface.md#using-the-code-examples) for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
 
 **Exercise 16.1**. *The last section of this chapter introduced `Automaton` as an abstract class and rewrote `Conway` as a subclass of `Automaton`. Now it's your turn: rewrite `Langton` as a subclass of `Automaton`, removing the code that's no longer needed.*
 

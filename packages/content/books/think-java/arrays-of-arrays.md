@@ -417,7 +417,7 @@ Now our implementation of the Game of Life is complete. We think it's is pretty 
 
 ## 15.12 Exercises
 
-The code for this chapter is in the *ch15* directory of *ThinkJavaCode2*. See page  for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
+The code for this chapter is in the *ch15* directory of *ThinkJavaCode2*. See [Using the Code Examples](preface.md#using-the-code-examples) for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
 
 **Exercise 15.1**. *In `GridCanvas`, write a method named `countOn` that returns the total number of cells that are "on". This method can be used, for example, to track the population in Game of Life over time.*
 

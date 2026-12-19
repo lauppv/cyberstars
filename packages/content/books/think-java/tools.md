@@ -58,7 +58,7 @@ Throughout the book, we illustrate techniques for testing your programs. Most, i
 
 We can automate the process of entering input and comparing *expected output* with *actual output* using the command line. The basic idea is to store the test cases in plain text files and trick Java into thinking they are coming from the keyboard. Here are step-by-step instructions:
 
-1. Make sure you can compile and run the *Convert.java* example in the *ch03* directory of *ThinkJavaCode2*. (See page  for instructions on how to download the repository.)
+1. Make sure you can compile and run the *Convert.java* example in the *ch03* directory of *ThinkJavaCode2*. (See [Using the Code Examples](preface.md#using-the-code-examples) for instructions on how to download the repository.)
 
 2. In the same directory as *Convert.java*, create a plain text file named *test.in* ("in" is for "input"). Enter the following line and save the file:
 

@@ -158,7 +158,7 @@ System.out.println(array[0].x);
 
 Now work your way backward through the program and see where the array and the index come from. Find the nearest assignment statement and see if it is doing the right thing. If either one is a parameter, go to the place where the method is invoked and see where the values are coming from.
 
-**StackOverflowError:** See "Infinite recursion" on page .
+**StackOverflowError:** See [Infinite recursion](#infinite-recursion).
 
 **FileNotFoundException:** This means Java didn't find the file it was looking for. If you are using a project-based development environment like Eclipse, you might have to import the file into the project. Otherwise, make sure the file exists and that the path is correct. This problem depends on your filesystem, so it can be hard to track down.
 
@@ -186,7 +186,7 @@ Logic errors are hard to find because the compiler and interpreter provide no in
 
 The first step is to make a connection between the code and the behavior you get. You need a hypothesis about what the program is actually doing. Here are some questions to ask yourself:
 
-- Is there something the program was supposed to do that doesn't seem to be happening? Find the section of the code that performs that function, and make sure it is executing when you think it should. See "Flow of execution" on page .
+- Is there something the program was supposed to do that doesn't seem to be happening? Find the section of the code that performs that function, and make sure it is executing when you think it should. See [Flow of execution](#flow-of-execution).
 
 - Is something happening that shouldn't? Find code in your program that performs that function, and see if it is executing when it shouldn't.
 
@@ -206,7 +206,7 @@ Here are some common logic errors to check for:
 
 - By default for user-defined types, `equals` checks identity. If you want a different notion of equivalence, you have to override it.
 
-- Inheritance can lead to subtle logic errors, because you can run inherited code without realizing it. See "Flow of execution" on page .
+- Inheritance can lead to subtle logic errors, because you can run inherited code without realizing it. See [Flow of execution](#flow-of-execution).
 
 ### I've got a big, hairy expression and it doesn't do what I expect.
 

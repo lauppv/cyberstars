@@ -18,7 +18,8 @@
 // over from the LaTeX it was converted from, is as the printed book has it:
 // a word emphasized inside the italic exercises (set apart, upright),
 // chapter 5's table, LaTeX escapes in inline code (`\%d`) and appendix B's
-// lost stars of a comment. The
+// lost stars of a comment. The printed book's page references, shown with
+// no number online, link to the section they name. The
 // book's markup becomes the book format: references link to their section,
 // figure or table with the same text (the four that show a label online, "[goodbye]",
 // show the number of their section), pictures get their caption and an id,
@@ -696,6 +697,24 @@ function withoutDashes(file: string, text: string): string {
   return out;
 }
 
+// The printed book's page references, which show online as "page" with no
+// number: each becomes a link to the section it names. A page reference
+// none of these finds stops the converter
+const ref = (label: string, text: string) =>
+  `[${text}](#${label}){reference-type="ref" reference="${label}"}`;
+const PAGE_REFS: [RegExp, string][] = [
+  [/See(\s+)page\u00a0 for/g, `See$1${ref('code', 'Using the Code Examples')} for`],
+  [/See "Infinite recursion" on page\u00a0\./g, `See ${ref('infrec', 'Infinite recursion')}.`],
+  [/See "Flow of execution" on(\s+)page\u00a0\./g, `See ${ref('flowexec', 'Flow of execution')}.`],
+];
+function linkPageRefs(file: string, text: string): string {
+  let out = text;
+  for (const [from, to] of PAGE_REFS) out = out.replace(from, to);
+  const left = /\S*\s+page\u00a0\S*/.exec(out);
+  if (left) throw new Error(`${file}: a page reference is left: ${left[0]}`);
+  return out;
+}
+
 // A dash left in a chapter's prose (a table's `| --- |` row is no dash)
 function checkNoDashes(name: string, text: string) {
   const left = prose(text)
@@ -761,6 +780,7 @@ async function main() {
     // Appendix B's stars of a comment, lost on the way from LaTeX: `*/` and
     // `*` in the printed book
     if (file === 'appb') text = restoreCommentEnds(text);
+    text = linkPageRefs(file, text);
     if (/\[\^\d\]/.test(text)) text = `${text.trimEnd()}\n\n${notes}\n`;
     return { file, number, figures, tree: readPandoc(text) };
   });
@@ -857,7 +877,7 @@ async function main() {
       version: SOURCE_COMMIT.slice(0, 10),
     },
     changes:
-      'converted to web pages; each dash written with a comma, a full stop or brackets; what the online book shows broken (italics in exercises, a table, LaTeX in code) as the printed book has it',
+      'converted to web pages; each dash written with a comma, a full stop or brackets; what the online book shows broken (italics in exercises, a table, LaTeX in code) as the printed book has it; page references link to the section they name',
     math: true,
     chapters: chapters.map(
       (chapter): BookChapter => ({

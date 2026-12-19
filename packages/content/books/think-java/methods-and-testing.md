@@ -456,7 +456,7 @@ As you gain more experience programming, you might write and debug more than one
 
 ## 4.11 Exercises
 
-The code for this chapter is in the *ch04* directory of *ThinkJavaCode2*. See page  for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
+The code for this chapter is in the *ch04* directory of *ThinkJavaCode2*. See [Using the Code Examples](preface.md#using-the-code-examples) for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
 
 If you have not already read Appendix [18.4](tools.md#184-command-line-testing), now might be a good time. It describes an efficient way to test programs that take input from the user and display specific output.
 

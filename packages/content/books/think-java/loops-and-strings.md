@@ -461,7 +461,7 @@ Be sure to skim through the documentation for `String`. Knowing what other metho
 
 ## 6.13 Exercises
 
-The code for this chapter is in the *ch06* directory of *ThinkJavaCode2*. See page  for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
+The code for this chapter is in the *ch06* directory of *ThinkJavaCode2*. See [Using the Code Examples](preface.md#using-the-code-examples) for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
 
 If you have not already read Appendix [18.6](tools.md#186-tracing-with-a-debugger), now might be a good time. It describes the DrJava debugger, which is a useful tool for visualizing the flow of execution through loops.
 

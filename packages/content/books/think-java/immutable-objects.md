@@ -495,7 +495,7 @@ Generalization makes code more versatile, more likely to be reused, and sometime
 
 ## 9.11 Exercises
 
-The code for this chapter is in the *ch09* directory of *ThinkJavaCode2*. See page  for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
+The code for this chapter is in the *ch09* directory of *ThinkJavaCode2*. See [Using the Code Examples](preface.md#using-the-code-examples) for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
 
 **Exercise 9.1**. *The point of this exercise is to explore Java types and fill in some of the details that aren't covered in the chapter.*
 

@@ -485,7 +485,7 @@ It's important to write comments every few lines to make your code easier to und
 
 ## 5.12 Exercises
 
-The code for this chapter is in the *ch05* directory of *ThinkJavaCode2*. See page  for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
+The code for this chapter is in the *ch05* directory of *ThinkJavaCode2*. See [Using the Code Examples](preface.md#using-the-code-examples) for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
 
 If you have not already read Appendix [18.5](tools.md#185-running-checkstyle), now might be a good time. It describes Checkstyle, a tool that analyzes many aspects of your source code.
 

@@ -14,7 +14,7 @@
     "url": "https://github.com/ChrisMayfield/ThinkJava2/tree/012feca6a67950adacade05ce54ead64b362cf1b",
     "version": "012feca6a6"
   },
-  "changes": "converted to web pages; each dash written with a comma, a full stop or brackets; what the online book shows broken (italics in exercises, a table, LaTeX in code) as the printed book has it",
+  "changes": "converted to web pages; each dash written with a comma, a full stop or brackets; what the online book shows broken (italics in exercises, a table, LaTeX in code) as the printed book has it; page references link to the section they name",
   "math": true,
   "chapters": [
     {

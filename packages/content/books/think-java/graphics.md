@@ -148,7 +148,7 @@ You can read more about `Rectangle` and `translate` in Chapter [10](mutable-obj
 
 ## 20.5 Exercises
 
-The code for this chapter is in the *appc* directory of *ThinkJavaCode2*. See page  for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
+The code for this chapter is in the *appc* directory of *ThinkJavaCode2*. See [Using the Code Examples](preface.md#using-the-code-examples) for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
 
 **Exercise 20.1**. *Draw the flag of Japan: a red circle on a white background that is wider than it is tall.*
 

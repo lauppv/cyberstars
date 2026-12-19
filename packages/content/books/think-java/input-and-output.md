@@ -422,7 +422,7 @@ This technique is common when reading `int` or `double` values that appear on th
 
 ## 3.12 Exercises
 
-The code for this chapter is in the *ch03* directory of *ThinkJavaCode2*. See page  for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
+The code for this chapter is in the *ch03* directory of *ThinkJavaCode2*. See [Using the Code Examples](preface.md#using-the-code-examples) for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
 
 If you have not already read Appendix [18.3](tools.md#183-command-line-interface), now might be a good time. It describes the command-line interface, which is a powerful and efficient way to interact with your computer.
 

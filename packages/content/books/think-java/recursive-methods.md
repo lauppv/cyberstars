@@ -444,7 +444,7 @@ Learning to think recursively is an important part of learning to think like a c
 
 ## 8.10 Exercises
 
-The code for this chapter is in the *ch08* directory of *ThinkJavaCode2*. See page  for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
+The code for this chapter is in the *ch08* directory of *ThinkJavaCode2*. See [Using the Code Examples](preface.md#using-the-code-examples) for instructions on how to download the repository. Before you start the exercises, we recommend that you compile and run the examples.
 
 If you have not already read Appendix [18.7](tools.md#187-testing-with-junit), now might be a good time. It describes JUnit, a standard framework for writing test code.
 
