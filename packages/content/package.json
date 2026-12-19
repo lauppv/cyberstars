@@ -8,6 +8,7 @@
   },
   "scripts": {
     "books:eloquent-javascript": "tsx scripts/convert-eloquent-javascript.ts",
+    "books:pro-git": "tsx scripts/convert-pro-git.ts",
     "books:pythonds": "tsx scripts/convert-pythonds.ts",
     "books:think-java": "tsx scripts/convert-think-java.ts",
     "books:think-python": "tsx scripts/convert-think-python.ts"
@@ -22,6 +23,7 @@
     "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
+    "@asciidoctor/core": "4.4.0",
     "@types/mdast": "^4.0.4",
     "markdown-it": "^14.3.4",
     "markdown-it-sub": "^2.0.0",
