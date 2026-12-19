@@ -404,7 +404,7 @@ Even though sets are not considered to be sequential, they do support a few of t
 | --- | --- | --- |
 | membership | `in` | Set membership |
 | length | `len` | Returns the cardinality of the set |
-| `|` | `a_set | other_set` | Returns a new set with all elements from both sets |
+| `\|` | `a_set \| other_set` | Returns a new set with all elements from both sets |
 | `&` | `a_set & other_set` | Returns a new set with only those elements common to both sets |
 | `-` | `a_set - other_set` | Returns a new set with all items from the first set not in the second |
 | `<=` | `a_set <= other_set` | Asks whether all elements of the first set are in the second |

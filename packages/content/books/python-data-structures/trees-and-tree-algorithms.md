@@ -15,7 +15,7 @@ Now that we have studied linear data structures like stacks and queues and have 
 
 Before we begin our study of tree data structures, let's look at a few common examples. Our first example of a tree is a classification tree from biology. [Figure 6.2.1](#biology) shows an example of the biological classification of some animals. From this simple example, we can learn about several properties of trees. The first property this example demonstrates is that trees are hierarchical. By hierarchical, we mean that trees are structured in layers with the more general things near the top and the more specific things near the bottom. The top of the hierarchy is the kingdom, the next layer of the tree (the “children” of the layer above) is the phylum, then the class, and so on. However, no matter how deep we go in the classification tree, all the organisms are still animals.
 
-![image](pictures/trees-and-tree-algorithms/biology.png "Figure 6.2.1. Figure 1: Taxonomy of Some Common Animals Shown as a Tree")
+![Figure 1: Taxonomy of Some Common Animals Shown as a Tree](pictures/trees-and-tree-algorithms/biology.png "Figure 6.2.1. Figure 1: Taxonomy of Some Common Animals Shown as a Tree")
 
 Notice that you can start at the top of the tree and follow a path made of circles and arrows all the way to the bottom. At each level of the tree we might ask ourselves a question and then follow the path that agrees with our answer. For example we might ask, “Is this animal a chordate or an arthropod?” If the answer is “chordate,” then we follow that path and ask, “Is this chordate a mammal?” If not, we are stuck (but only in this simplified example). When we are at the mammal level we ask, “Is this mammal a primate or a carnivore?” We can keep following paths until we get to the very bottom of the tree where we have the common name.
 
@@ -25,7 +25,7 @@ A third property is that each leaf node is unique. We can specify a path from th
 
 Another example of a tree structure that you probably use every day is a file system. In a file system, directories, or folders, are structured as a tree. [Figure 6.2.2](#directory) illustrates a small part of a Unix file system hierarchy.
 
-![image](pictures/trees-and-tree-algorithms/directory.png "Figure 6.2.2. Figure 2: A Small Part of the Unix File System Hierarchy")
+![Figure 2: A Small Part of the Unix File System Hierarchy](pictures/trees-and-tree-algorithms/directory.png "Figure 6.2.2. Figure 2: A Small Part of the Unix File System Hierarchy")
 
 Like the biological classification tree, the file system tree enables you to follow a path from the root to any directory. That path will uniquely identify that subdirectory (and all the files in it). Another important property of trees, derived from their hierarchical nature, is that you can move entire sections of a tree (called a subtree) to a different position in the tree without affecting the lower levels of the hierarchy. For example, we could take the entire subtree staring with /etc/, detach etc/ from the root and reattach it under usr/. This would change the unique pathname to httpd from /etc/httpd to /usr/etc/httpd, but would not affect the contents or any children of the httpd directory.
 
@@ -48,7 +48,7 @@ A final example of a tree is a web page. The code that precedes [Figure 6.2.3](#
 </html>
 ```
 
-![image](pictures/trees-and-tree-algorithms/htmltree.png "Figure 6.2.3. Figure 3: A Tree Corresponding to the Markup Elements of a Web Page")
+![Figure 3: A Tree Corresponding to the Markup Elements of a Web Page](pictures/trees-and-tree-algorithms/htmltree.png "Figure 6.2.3. Figure 3: A Tree Corresponding to the Markup Elements of a Web Page")
 
 The HTML source code and the tree accompanying the source illustrate another hierarchy. Notice that each level of the tree corresponds to a level of nesting inside the HTML tags. The first tag in the source is `<html>` and the last is `</html>`. All the rest of the tags in the page are inside the pair. If you check, you will see that this nesting property is true at all levels of the tree.
 
@@ -101,11 +101,11 @@ With the basic vocabulary now defined, we can move on to a formal definition of 
 
 [Figure 6.3.1](#treedef1) illustrates a tree that fits definition one. The arrowheads on the edges indicate the direction of the connection.
 
-![image](pictures/trees-and-tree-algorithms/treedef1.png "Figure 6.3.1. Figure 3: A Tree Consisting of a Set of Nodes and Edges")
+![Figure 3: A Tree Consisting of a Set of Nodes and Edges](pictures/trees-and-tree-algorithms/treedef1.png "Figure 6.3.1. Figure 3: A Tree Consisting of a Set of Nodes and Edges")
 
 *Definition Two:* A tree is either empty or consists of a root and zero or more subtrees, each of which is also a tree. The root of each subtree is connected to the root of the parent tree by an edge. [Figure 6.3.2](#treedefrecursive) illustrates this recursive definition of a tree. Using the recursive definition of a tree, we know that the tree in [Figure 6.3.2](#treedefrecursive) has at least four nodes since each of the triangles representing a subtree must have a root. It may have many more nodes than that, but we do not know unless we look deeper into the tree.
 
-![image](pictures/trees-and-tree-algorithms/TreeDefRecursive.png "Figure 6.3.2. Figure 4: A Recursive Definition of a Tree")
+![Figure 4: A Recursive Definition of a Tree](pictures/trees-and-tree-algorithms/TreeDefRecursive.png "Figure 6.3.2. Figure 4: A Recursive Definition of a Tree")
 
 ## 6.4 Implementation
 
@@ -304,7 +304,7 @@ testEqual(get_root_val(get_right_child(get_right_child(ttree))), "f")
 
 Our second method to represent a tree uses nodes and references. In this case we will define a class that has attributes for the root value as well as the left and right subtrees. Using nodes and references, we might think of the tree as being structured like the one shown in [Figure 6.6.1](#treerecs). Since this representation more closely follows the object-oriented programming paradigm, we will continue to use this representation for the remainder of the chapter.
 
-![image](pictures/trees-and-tree-algorithms/treerecs.png "Figure 6.6.1. Figure 2: A Simple Tree Using a Nodes and References Approach")
+![Figure 2: A Simple Tree Using a Nodes and References Approach](pictures/trees-and-tree-algorithms/treerecs.png "Figure 6.6.1. Figure 2: A Simple Tree Using a Nodes and References Approach")
 
 We will start out with a simple class definition for the nodes and references approach as shown in [Listing 6.6.2](#66-nodes-and-references). The important thing to remember about this representation is that the attributes `left_child` and `right_child` will become references to other instances of the `BinaryTree` class. For example, when we insert a new left child into the tree, we create another instance of `BinaryTree` and modify `self.left_child` in the root to reference the new tree.
 
@@ -434,15 +434,15 @@ testEqual(ttree.get_right_child().get_left_child().get_root_val(), "e")
 
 With the implementation of our tree data structure complete, we now look at an example of how a tree can be used to solve some real problems. In this section we will look at **parse trees**. Parse trees can be used to represent real-world constructions like sentences or mathematical expressions.
 
-![image](pictures/trees-and-tree-algorithms/nlParse.png "Figure 6.7.1. Figure 1: A Parse Tree for a Simple Sentence")
+![Figure 1: A Parse Tree for a Simple Sentence](pictures/trees-and-tree-algorithms/nlParse.png "Figure 6.7.1. Figure 1: A Parse Tree for a Simple Sentence")
 
 [Figure 6.7.1](#nlparse) shows the hierarchical structure of a simple sentence. Representing a sentence as a tree structure allows us to work with the individual parts of the sentence by using subtrees.
 
-![image](pictures/trees-and-tree-algorithms/meParse.png "Figure 6.7.2. Figure 2: Parse Tree for ((7 + 3) \\cdot (5 - 2))")
+![Figure 2: Parse Tree for ((7 + 3) \\cdot (5 - 2))](pictures/trees-and-tree-algorithms/meParse.png "Figure 6.7.2. Figure 2: Parse Tree for ((7 + 3) \\cdot (5 - 2))")
 
 We can also represent a mathematical expression such as $((7 + 3) \cdot (5 - 2))$ as a parse tree, as shown in [Figure 6.7.2](#meparse). We have already looked at fully parenthesized expressions, so what do we know about this expression? We know that multiplication has a higher precedence than either addition or subtraction. Because of the parentheses, we know that before we can do the multiplication we must evaluate the parenthesized addition and subtraction expressions. The hierarchy of the tree helps us understand the order of evaluation for the whole expression. Before we can evaluate the top-level multiplication, we must evaluate the addition and the subtraction in the subtrees. The addition, which is the left subtree, evaluates to 10. The subtraction, which is the right subtree, evaluates to 3. Using the hierarchical structure of trees, we can simply replace an entire subtree with one node once we have evaluated the expressions in the children. Applying this replacement procedure gives us the simplified tree shown in [Figure 6.7.3](#mesimple).
 
-![image](pictures/trees-and-tree-algorithms/meSimple.png "Figure 6.7.3. Figure 3: A Simplified Parse Tree for ((7 + 3) \\cdot (5 - 2))")
+![Figure 3: A Simplified Parse Tree for ((7 + 3) \\cdot (5 - 2))](pictures/trees-and-tree-algorithms/meSimple.png "Figure 6.7.3. Figure 3: A Simplified Parse Tree for ((7 + 3) \\cdot (5 - 2))")
 
 In the rest of this section we are going to examine parse trees in more detail. In particular we will look at
 
@@ -461,21 +461,21 @@ Using the information from above we can define four rules as follows:
 
 Before writing the Python code, let's look at an example of the rules outlined above in action. We will use the expression $(3 + (4 * 5))$. We will parse this expression into the following list of character tokens: `["(", "3", "+", "(", "4", "*", "5", ")", ")"]`. Initially we will start out with a parse tree that consists of an empty root node. [Figure 6.7.4](#buildexp1) illustrates the structure and contents of the parse tree as each new token is processed.
 
-![image](pictures/trees-and-tree-algorithms/buildExp1.png "Figure 6.7.4.")
+![Figure](pictures/trees-and-tree-algorithms/buildExp1.png "Figure 6.7.4.")
 
-![image](pictures/trees-and-tree-algorithms/buildExp2.png "Figure 6.7.5.")
+![Figure](pictures/trees-and-tree-algorithms/buildExp2.png "Figure 6.7.5.")
 
-![image](pictures/trees-and-tree-algorithms/buildExp3.png "Figure 6.7.6.")
+![Figure](pictures/trees-and-tree-algorithms/buildExp3.png "Figure 6.7.6.")
 
-![image](pictures/trees-and-tree-algorithms/buildExp4.png "Figure 6.7.7.")
+![Figure](pictures/trees-and-tree-algorithms/buildExp4.png "Figure 6.7.7.")
 
-![image](pictures/trees-and-tree-algorithms/buildExp5.png "Figure 6.7.8.")
+![Figure](pictures/trees-and-tree-algorithms/buildExp5.png "Figure 6.7.8.")
 
-![image](pictures/trees-and-tree-algorithms/buildExp6.png "Figure 6.7.9.")
+![Figure](pictures/trees-and-tree-algorithms/buildExp6.png "Figure 6.7.9.")
 
-![image](pictures/trees-and-tree-algorithms/buildExp7.png "Figure 6.7.10.")
+![Figure](pictures/trees-and-tree-algorithms/buildExp7.png "Figure 6.7.10.")
 
-![image](pictures/trees-and-tree-algorithms/buildExp8.png "Figure 6.7.11. Figure 4: Tracing Parse Tree Construction")
+![Figure 4: Tracing Parse Tree Construction](pictures/trees-and-tree-algorithms/buildExp8.png "Figure 6.7.11. Figure 4: Tracing Parse Tree Construction")
 
 Using [Figure 6.7.4](#buildexp1) and the example expression from the previous paragraph, let's walk through the example step by step:
 
@@ -586,7 +586,7 @@ Now that we have examined the basic functionality of our tree data structure, it
 
 Let's look at some examples that illustrate each of these three kinds of traversals. First let's look at the preorder traversal using a book as an example tree. The book is the root of the tree, and each chapter is a child of the root. Each section within a chapter is a child of the chapter, each subsection is a child of its section, and so on. [Figure 6.8.1](#booktree) shows a limited version of a book with only two chapters. Note that the traversal algorithm works for trees with any number of children, but we will stick with binary trees for now.
 
-![image](pictures/trees-and-tree-algorithms/booktree.png "Figure 6.8.1. Figure 5: Representing a Book as a Tree")
+![Figure 5: Representing a Book as a Tree](pictures/trees-and-tree-algorithms/booktree.png "Figure 6.8.1. Figure 5: Representing a Book as a Tree")
 
 Suppose that you wanted to read this book from front to back. The preorder traversal gives you exactly that ordering. Starting at the root of the tree (the Book node) we will follow the preorder traversal instructions. We recursively call `preorder` on the left child, in this case Chapter1. We again recursively call `preorder` on the left child to get to Section 1.1. Since Section 1.1 has no children, we do not make any additional recursive calls. When we are finished with Section 1.1, we move up the tree to Chapter 1. At this point we still need to visit the right subtree of Chapter 1, which is Section 1.2. As before we visit the left subtree, which brings us to Section 1.2.1, then we visit the node for Section 1.2.2. With Section 1.2 finished, we return to Chapter 1. Then we return to the Book node and follow the same procedure for Chapter 2.
 
@@ -712,7 +712,7 @@ print(my_heap.delete())
 
 In order to make our heap work efficiently, we will take advantage of the logarithmic nature of the binary tree to represent our heap. In order to guarantee logarithmic performance, we must keep our tree balanced. A balanced binary tree has roughly the same number of nodes in the left and right subtrees of the root. In our heap implementation we keep the tree balanced by creating a **complete binary tree**. A complete binary tree is a tree in which each level has all of its nodes. The exception to this is the bottom level of the tree, which we fill in from left to right. [Figure 6.11.1](#comptree) shows an example of a complete binary tree.
 
-![image](pictures/trees-and-tree-algorithms/compTree.png "Figure 6.11.1. Figure 1: A Complete Binary Tree")
+![Figure 1: A Complete Binary Tree](pictures/trees-and-tree-algorithms/compTree.png "Figure 6.11.1. Figure 1: A Complete Binary Tree")
 
 Another interesting property of a complete tree is that we can represent it using a single list. We do not need to use nodes and references or even lists of lists. Because the tree is complete, the left child of a parent (at position $p$) is the node that is found in position $2p + 1$ in the list. Similarly, the right child of the parent is at position $2p + 2$ in the list. To find the parent of any node in the tree, we can simply use Python's integer division. Given that a node is at position $n$ in the list, the parent is at position $(n - 1) // 2$. [Figure 6.11.2](#heaporder) shows a complete binary tree and also gives the list representation of the tree. Note the $2p + 1$ and $2p + 2$ relationship between parent and children. The list representation of the tree, along with the full structure property, allows us to efficiently traverse a complete binary tree using only a few simple mathematical operations. We will see that this also leads to an efficient implementation of our binary heap.
 
@@ -720,7 +720,7 @@ Another interesting property of a complete tree is that we can represent it usin
 
 The method that we will use to store items in a heap relies on maintaining the heap order property. The **heap order property** is as follows: in a heap, for every node $x$ with parent $p$, the key in $p$ is smaller than or equal to the key in $x$. [Figure 6.11.2](#heaporder) also illustrates a complete binary tree that has the heap order property.
 
-![image](pictures/trees-and-tree-algorithms/heapOrder.png "Figure 6.11.2. Figure 2: A Complete Binary Tree, along with Its List Representation")
+![Figure 2: A Complete Binary Tree, along with Its List Representation](pictures/trees-and-tree-algorithms/heapOrder.png "Figure 6.11.2. Figure 2: A Complete Binary Tree, along with Its List Representation")
 
 ### 6.11.3 Heap Operations
 
@@ -734,7 +734,7 @@ class BinaryHeap:
 
 The next method we will implement is `insert`. The easiest, and most efficient, way to add an item to a list is to simply append the item to the end of the list. The good news about appending is that it guarantees that we will maintain the complete tree property. The bad news about appending is that we will very likely violate the heap structure property. However, it is possible to write a method that will allow us to regain the heap structure property by comparing the newly added item with its parent. If the newly added item is less than its parent, then we can swap the item with its parent. [Figure 6.11.4](#percup) shows the series of swaps needed to percolate the newly added item up to its proper position in the tree.
 
-![image](pictures/trees-and-tree-algorithms/percUp.png "Figure 6.11.4. Figure 2: Percolate the New Node up to Its Proper Position")
+![Figure 2: Percolate the New Node up to Its Proper Position](pictures/trees-and-tree-algorithms/percUp.png "Figure 6.11.4. Figure 2: Percolate the New Node up to Its Proper Position")
 
 Notice that when we percolate an item up, we are restoring the heap property between the newly added item and the parent. We are also preserving the heap property for any siblings. Of course, if the newly added item is very small, we may still need to swap it up another level. In fact, we may need to keep swapping until we get to the top of the tree. [Listing 6.11.5](#6113-heap-operations) shows the `_perc_up` method, which percolates a new item as far up in the tree as it needs to go to maintain the heap property. We used a leading underscore (`_`) in the name of the method as it is an internal operation. The parent of the current node can be computed by subtracting 1 from the index of the current node and dividing the result by 2.
 
@@ -760,7 +760,7 @@ def insert(self, item):
 
 With the `insert` method properly defined, we can now look at the `delete` method. Since the heap property requires that the root of the tree be the smallest item in the tree, finding the minimum item is easy. The hard part of `delete` is restoring full compliance with the heap structure and heap order properties after the root has been removed. We can restore our heap in two steps. First, we will restore the root item by taking the last item in the list and moving it to the root position. Moving the last item maintains our heap structure property. However, we have probably destroyed the heap order property of our binary heap. Second, we will restore the heap order property by pushing the new root node down the tree to its proper position. [Figure 6.11.7](#percdown) shows the series of swaps needed to move the new root node to its proper position in the heap.
 
-![image](pictures/trees-and-tree-algorithms/percDown.png "Figure 6.11.7. Figure 3: Percolating the Root Node down the Tree")
+![Figure 3: Percolating the Root Node down the Tree](pictures/trees-and-tree-algorithms/percDown.png "Figure 6.11.7. Figure 3: Percolating the Root Node down the Tree")
 
 In order to maintain the heap order property, all we need to do is swap the root with its smaller child that is less than the root. After the initial swap, we may repeat the swapping process with a node and its children until the node is swapped into a position on the tree where it is already less than both children. The code for percolating a node down the tree is found in the `_perc_down` and `_get_min_child` methods in [Listing 6.11.8](#6113-heap-operations).
 
@@ -806,7 +806,7 @@ def heapify(self, not_a_heap):
         i = i - 1
 ```
 
-![image](pictures/trees-and-tree-algorithms/buildheap.png "Figure 6.11.11. Figure 4: Building a Heap from the List [9, 6, 5, 2, 3]")
+![Figure 4: Building a Heap from the List \[9, 6, 5, 2, 3\]](pictures/trees-and-tree-algorithms/buildheap.png "Figure 6.11.11. Figure 4: Building a Heap from the List [9, 6, 5, 2, 3]")
 
 [Figure 6.11.11](#buildheap) shows the swaps that the `heapify` method makes as it moves the nodes in an initial tree of \[9, 6, 5, 2, 3\] into their proper positions. Although we start out in the middle of the tree and work our way back toward the root, the `_perc_down` method ensures that the largest child is always moved down the tree. Because the heap is a complete binary tree, any nodes past the halfway point will be leaves and therefore have no children. Notice that when `i = 0`, we are percolating down from the root of the tree, so this may require multiple swaps. As you can see in the rightmost two trees of [Figure 6.11.11](#buildheap), first the 9 is moved out of the root position, but after 9 is moved down one level in the tree, `_perc_down` ensures that we check the next set of children farther down in the tree to ensure that it is pushed as low as it can go. In this case it results in a second swap with 3. Now that 9 has been moved to the lowest level of the tree, no further swapping can be done. It is useful to compare the list representation of this series of swaps with the tree representation shown in [Figure 6.11.11](#buildheap)
 

@@ -75,11 +75,11 @@ There are a few key ideas in this listing to look at. First, on line 2 we are ch
 
 [Figure 4.3.3](#sumlistin) shows the series of **recursive calls** that are needed to sum the list $[1, 3, 5, 7, 9]$. You should think of this series of calls as a series of simplifications. Each time we make a recursive call we are solving a smaller problem, until we reach the point where the problem cannot get any smaller.
 
-![image](pictures/recursion/sumlistIn.png "Figure 4.3.3.")
+![Figure](pictures/recursion/sumlistIn.png "Figure 4.3.3.")
 
 When we reach the point where the problem is as simple as it can get, we begin to piece together the solutions of each of the small problems until the initial problem is solved. [Figure 4.3.4](#sumlistout) shows the additions that are performed as `list_sum` works its way backward through the series of calls. When `list_sum` returns from the topmost problem, we have the solution to the whole problem.
 
-![image](pictures/recursion/sumlistOut.png "Figure 4.3.4.")
+![Figure](pictures/recursion/sumlistOut.png "Figure 4.3.4.")
 
 ## 4.4 The Three Laws of Recursion
 
@@ -145,7 +145,7 @@ The next step is to figure out how to change state and make progress toward the 
 
 Using integer division to divide 769 by 10, we get 76 with a remainder of 9. This gives us two good results. First, the remainder is a number less than our base that can be converted to a string immediately by lookup. Second, we get a number that is smaller than our original and moves us toward the base case of having a single number less than our base. Now our job is to convert 76 to its string representation. Again we will use integer division plus remainder to get results of 7 and 6 respectively. Finally, we have reduced the problem to converting 7, which we can do easily since it satisfies the base case condition of $n < base$, where $base = 10$. The series of operations we have just performed is illustrated in [Figure 4.5.1](#tostr). Notice that the numbers we want to remember are in the remainder boxes along the right side of the diagram.
 
-![image](pictures/recursion/toStr.png "Figure 4.5.1.")
+![Figure](pictures/recursion/toStr.png "Figure 4.5.1.")
 
 [Listing 4.5.2](#45-converting-an-integer-to-a-string-in-any-base) shows the Python code that implements the algorithm outlined above for any base between 2 and 16.
 
@@ -164,7 +164,7 @@ Notice that in line 3 we check for the base case where `n` is less than the base
 
 Let's trace the algorithm shown in [Listing 4.5.2](#45-converting-an-integer-to-a-string-in-any-base) again; this time we will convert the number 10 to its base 2 string representation (`"1010"`).
 
-![image](pictures/recursion/toStrBase2.png "Figure 4.5.3.")
+![Figure](pictures/recursion/toStrBase2.png "Figure 4.5.3.")
 
 [Figure 4.5.3](#tostrbase2) shows that we get the results we are looking for, but it looks like the digits are in the wrong order. The algorithm works correctly because we make the recursive call first on line 6, then we add the string representation of the remainder. If we reversed returning the `convert_string` lookup and returning the `to_str` call, the resulting string would be backward! But by delaying the concatenation operation until after the recursive call has returned, we get the result in the proper order. This should remind you of our discussion of stacks back in the previous chapter.
 
@@ -869,7 +869,7 @@ The trouble with the algorithm in [Listing 4.12.1](#412-dynamic-programming) is 
 
 Each node in the graph corresponds to a call to `make_change_1`. The label on the node indicates the amount of change for which we are computing the number of coins. The label on the arrow indicates the coin that we just used. By following the graph we can see the combination of coins that got us to any point in the graph. The main problem is that we are redoing too many calculations. For example, the graph shows that the algorithm would recalculate the optimal number of coins to make change for 15 cents at least three times. Each of these computations to find the optimal number of coins for 15 cents itself takes 52 function calls. Clearly we are wasting a lot of time and effort recalculating old results.
 
-![image](pictures/recursion/callTree.png "Figure 4.12.2. Figure 14: Call Tree for Listing 17")
+![Figure 14: Call Tree for Listing 17](pictures/recursion/callTree.png "Figure 4.12.2. Figure 14: Call Tree for Listing 17")
 
 The key to cutting down on the amount of work we do is to remember some of the past results so we can avoid recomputing results we already know. A simple solution is to store the results for the minimum number of coins in a table when we find them. Then before we compute a new minimum, we first check the table to see if a result is already known. If there is already a result in the table, we use the value from the table rather than recomputing. [Listing 4.12.3](#412-dynamic-programming) shows a modified algorithm to incorporate our table lookup scheme.
 

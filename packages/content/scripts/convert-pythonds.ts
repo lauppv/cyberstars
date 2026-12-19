@@ -495,7 +495,9 @@ function picture(w: Writer, el: El, title: string, words = title): string {
   let file = `${dir}/${base}${ext}`;
   for (let n = 2; taken.has(pictureId(file)); n++) file = `${dir}/${base}-${n}${ext}`;
   w.files.set(file, source);
-  const description = el.attrs.alt ?? plainText(child(el, 'description') ?? '').trim();
+  // `image`, the alt text of many pictures, says nothing the caption doesn't
+  const own = el.attrs.alt === 'image' ? undefined : el.attrs.alt;
+  const description = own ?? plainText(child(el, 'description') ?? '').trim();
   const alt = collapse(description || words || 'Figure')
     .trim()
     .replace(/[[\]\\]/g, '\\$&');
@@ -649,8 +651,15 @@ function block(w: Writer, el: El, level: number): string[] {
       const title = child(tabular, 'title');
       // Its title as the figures' captions are, plain words
       const words = `**Table ${w.numbers.number.get(el)}.**${title ? ` ${escapeText(captionText(title))}` : ''}`;
+      // A `|` splits a table's cell even inside code, so every one is
+      // escaped there, and a line break is the `<br>` a cell takes
       const rows = elements(tabular, 'row').map((row) =>
-        elements(row, 'cell').map((cell) => line(inline(w, cell.children)).replace(/\n/g, ' ')),
+        elements(row, 'cell').map((cell) =>
+          line(inline(w, cell.children))
+            .replace(/\\\n/g, '<br>')
+            .replace(/\n/g, ' ')
+            .replace(/(?<!\\)\|/g, '\\|'),
+        ),
       );
       const width = Math.max(...rows.map((row) => row.length));
       const cells = (row: string[]) =>
