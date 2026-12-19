@@ -54,7 +54,6 @@ export interface Node {
   t: string;
   c?: Content;
 }
-export type Attr = [id: string, classes: string[], pairs: [string, string][]];
 export interface Doc {
   'pandoc-api-version': number[];
   meta: Record<string, unknown>;
@@ -67,7 +66,7 @@ export function readDoc(text: string, args: string[] = [], dir?: string): Doc {
   return JSON.parse(pandoc(['-f', 'markdown', '-t', 'json', ...args], text, dir)) as Doc;
 }
 
-export function writeMarkdown(doc: Doc): string {
+function writeMarkdown(doc: Doc): string {
   return pandoc(['-f', 'json', '-t', WRITER, '--wrap=preserve'], JSON.stringify(doc));
 }
 
@@ -163,7 +162,7 @@ const blank = (node: Node) => node.t === 'Space' || node.t === 'SoftBreak';
 
 // A list of inlines with the space that a dropped piece left behind folded:
 // one space or line end between words, none at the ends
-export function tidyInlines(list: Node[], trim: boolean): Node[] {
+function tidyInlines(list: Node[], trim: boolean): Node[] {
   const out: Node[] = [];
   for (const node of list) {
     if (node.t === 'Str' && node.c === '') continue;
@@ -209,7 +208,7 @@ export const str = (text: string): Node => ({ t: 'Str', c: text });
 export const raw = (text: string): Node => ({ t: 'RawBlock', c: ['commonmark', text] });
 
 // A fence longer than Content run of backticks in the code
-export function fenced(info: string, text: string): string {
+function fenced(info: string, text: string): string {
   const longest = Math.max(0, ...(text.match(/`+/g) ?? []).map((run) => run.length));
   const fence = '`'.repeat(Math.max(3, longest + 1));
   return `${fence}${info}\n${text.replace(/\n+$/, '')}\n${fence}`;
@@ -229,18 +228,10 @@ export function codeBlock(language: string, text: string, numbers?: number, titl
 // Numbers the headings as Pandoc's --number-sections does: a counter per
 // level, the chapters' over the whole book; `numbered` says which headings
 // take one. Gives each heading its number, or none
-export function numberHeadings(
-  headers: { level: number; numbered: boolean }[],
-  first = 1,
-): (string | undefined)[] {
+export function numberHeadings(headers: { level: number; numbered: boolean }[]) {
   const counters: number[] = [];
-  let started = false;
   return headers.map(({ level, numbered }) => {
     if (!numbered) return undefined;
-    if (level === 1 && !started) {
-      counters[0] = first - 1;
-      started = true;
-    }
     counters[level - 1] = (counters[level - 1] ?? 0) + 1;
     counters.length = level;
     for (let i = 0; i < level; i++) counters[i] ??= 0;
@@ -259,7 +250,7 @@ export function numbered(header: Node, number: string | undefined): Node {
 
 // A Markdown table from Pandoc's table: each cell's blocks written by
 // `write` on one line, its line breaks as <br>
-export function tableText(table: Node, write: (blocks: Node[]) => string): string {
+function tableText(table: Node, write: (blocks: Node[]) => string): string {
   const [, , colSpecs, head, bodies, foot] = table.c;
   const cellText = (cell: Content): string => {
     const [, , rowSpan, colSpan, blocks] = cell;
@@ -297,7 +288,7 @@ export function tableText(table: Node, write: (blocks: Node[]) => string): strin
 
 // A display formula on lines of its own, as the reader's parser wants a
 // block of math
-export function displayMath(text: string): string {
+function displayMath(text: string): string {
   return text.replace(/^\$\$([\s\S]+?)\$\$[ \t]*$/gm, (_m, formula: string) => {
     return `$$\n${formula.trim()}\n$$`;
   });
@@ -362,7 +353,7 @@ export async function listRepo(repo: string, commit: string, folder: string): Pr
 const FRAGMENT = 'CYBERSTARS-FRAGMENT';
 
 // Several lists of blocks written in one run of Pandoc, each on its own
-export function writeFragments(api: number[], fragments: Node[][]): string[] {
+function writeFragments(api: number[], fragments: Node[][]): string[] {
   if (!fragments.length) return [];
   eachNode(fragments, (node) => {
     if (node.t === 'Note') throw new Error('a footnote inside a fragment');
@@ -381,14 +372,14 @@ export interface LinkTarget {
   heading?: number;
 }
 
-export interface Chapter {
+interface Chapter {
   name: string;
   blocks: Node[];
 }
 
 // A display formula inside a paragraph, which online breaks it, as a
 // block of its own between the paragraph's two halves
-export function splitDisplayMath(blocks: Node[]): Node[] {
+function splitDisplayMath(blocks: Node[]): Node[] {
   return mapLists(blocks, (list, inline) => {
     if (inline) return list;
     return list.flatMap((node) => {
