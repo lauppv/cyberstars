@@ -491,14 +491,13 @@ export function writeChapters(
       const rows = [...head[1], ...bodies.flatMap((b: Content) => [...b[2], ...b[3]]), ...foot[1]];
       for (const row of rows) {
         for (const cell of row[1]) {
+          // The notes in the order they read: mapLists reaches a list inside
+          // emphasis or a link before the words around it
+          eachNode(cell[4], (node) => {
+            if (node.t === 'Note') notes[k].push(node);
+          });
           cell[4] = mapLists(cell[4], (list, inline) =>
-            inline
-              ? list.map((node) => {
-                  if (node.t !== 'Note') return node;
-                  notes[k].push(node);
-                  return str(NOTE_TOKEN);
-                })
-              : list,
+            inline ? list.map((node) => (node.t === 'Note' ? str(NOTE_TOKEN) : node)) : list,
           );
           cells.push(cell[4]);
         }
