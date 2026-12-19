@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { useAuth, wasSignedIn } from '../context/AuthContext';
 import { Topbar } from '../components/layout/Topbar';
 import { PageLoading } from '../components/layout/PageContainer';
+import { ActivityHeatmap } from '../components/gamification/ActivityHeatmap';
+import { bucketByLocalDay, type DayCounts } from '../components/gamification/heatmap-utils';
 import * as profileService from '../services/profileService';
 import { useCurriculum } from '../context/CurriculumContext';
 import { useAllProgress } from '../context/ProgressContext';
@@ -21,6 +23,9 @@ import { DashboardNotices } from '../components/notifications/DashboardNotices';
 import { LandingPage } from './LandingPage';
 import { fetchDaily } from '../services/dailyService';
 import type { DailyResponse } from '@cyberstars/shared/daily';
+
+// The dashboard's heatmap covers the year, as on Progress
+const HEATMAP_MONTHS = 12;
 
 // A half of the dashboard: its spacing grows and shrinks with the screen's
 // height, so both fit it; a screen too short for them scrolls the half alone
@@ -40,6 +45,7 @@ export function HomePage() {
   const { t } = useTranslation();
   const { isLoggedIn, isLoading, user } = useAuth();
   const [daily, setDaily] = useState<DailyResponse | null>(null);
+  const [activityCounts, setActivityCounts] = useState<Record<string, DayCounts>>({});
   const [streak, setStreak] = useState<number | null>(null);
   const { courses: allCourses } = useCurriculum();
   const { progressMap, isLoading: progressLoading, refresh: refreshProgress } = useAllProgress();
@@ -109,14 +115,17 @@ export function HomePage() {
     if (isLoggedIn) refreshProgress();
   }, [isLoggedIn, refreshProgress]);
 
-  // The days in a row, counted by the server as on the profile
+  // Lessons, algorithms and Laniakea tests a day and the days in a row,
+  // counted by the server as on the profile
   useEffect(() => {
     if (!isLoggedIn) return;
     let cancelled = false;
     profileService
       .getActivity()
       .then((a) => {
-        if (!cancelled) setStreak(a.streak);
+        if (cancelled) return;
+        setActivityCounts(bucketByLocalDay(a.activity));
+        setStreak(a.streak);
       })
       .catch(() => {});
     return () => {
@@ -157,11 +166,12 @@ export function HomePage() {
         <Topbar />
 
         {/* Two halves, each as tall as the screen under the topbar: the
-          lesson to continue on a tinted side, alone in its middle; the level,
+          lesson to continue on a tinted side, in its middle, over the year's
+          activity; the level,
           what today holds and the newest update on the other. One under the
           other where the page is narrow */}
         <div className="flex-1 flex flex-col @4xl:flex-none @4xl:flex-row @4xl:h-[calc(100dvh-3rem)]">
-          <div className={`${HALF} @4xl:flex-[56_1_0%] justify-center bg-[var(--accent-wash)]`}>
+          <div className={`${HALF} @4xl:flex-[56_1_0%] bg-[var(--accent-wash)]`}>
             {continueTo && (
               <ContinueSide
                 courseKey={continueTo.course.key}
@@ -173,6 +183,7 @@ export function HomePage() {
                 total={continueTo.total}
               />
             )}
+            <ActivityHeatmap activityCounts={activityCounts} months={HEATMAP_MONTHS} />
           </div>
 
           <div
@@ -234,7 +245,7 @@ function ContinueSide({
   return (
     <section
       aria-label={t('home.continueWhereLeftOff')}
-      className="flex flex-col gap-[clamp(14px,2.6vh,28px)]"
+      className="flex-1 flex flex-col justify-center gap-[clamp(14px,2.6vh,28px)]"
     >
       <span className="flex items-center gap-4">
         <ProgressRing pct={pct} label={t('courses.percentComplete', { pct })} />

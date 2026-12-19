@@ -372,6 +372,29 @@ describe('HomePage', () => {
     );
   });
 
+  it('shows activity heatmap when logged in', () => {
+    mockUseAuth.mockReturnValue(loggedInAuth);
+    renderPage();
+    expect(screen.getByText('Activity')).toBeDefined();
+  });
+
+  it("counts the day's lessons, algorithms and recaps from the server on the heatmap", async () => {
+    mockUseAuth.mockReturnValue(loggedInAuth);
+    const now = new Date().toISOString();
+    vi.mocked(getActivity).mockResolvedValueOnce({
+      streak: 1,
+      lastActiveAt: now,
+      activity: [
+        { at: now, kind: 'lesson' },
+        { at: now, kind: 'lesson' },
+        { at: now, kind: 'algo' },
+        { at: now, kind: 'recap' },
+      ],
+    });
+    renderPage();
+    expect(await screen.findByTitle(/: 2 lessons · 1 algorithm · 1 recap$/)).toBeDefined();
+  });
+
   it('shows a student the newest update', () => {
     mockUseAuth.mockReturnValue(loggedInAuth);
     renderPage();
