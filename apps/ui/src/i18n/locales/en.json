@@ -1428,6 +1428,8 @@
   },
   "embeddedBlocks": {
     "wiringTitle": "The wiring",
+    "chipTitle": "The chip, seen from above",
+    "chipInWords": "A small black chip with 14 metal legs along each long side. These legs are its pins. The green one is pin 13, wired to the lamp.",
     "board": "Arduino Uno",
     "wire": {
       "out": "Pin {{pin}} → {{label}} ({{part}})",

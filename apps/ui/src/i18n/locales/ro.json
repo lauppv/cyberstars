@@ -1477,6 +1477,8 @@
   },
   "embeddedBlocks": {
     "wiringTitle": "Legăturile",
+    "chipTitle": "Cipul, văzut de sus",
+    "chipInWords": "Un cip mic și negru, cu câte 14 piciorușe de metal pe fiecare latură lungă. Piciorușele sunt pinii lui. Cel verde e pinul 13, legat la lampă.",
     "board": "Arduino Uno",
     "wire": {
       "out": "Pinul {{pin}} → {{label}} ({{part}})",
