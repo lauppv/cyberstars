@@ -452,7 +452,7 @@ drwxrwsr-x 2 root music 4096 2025-03-21 18:05 /usr/local/share/Music
 
 Using the `chown` command, `janet` sets the group owner of the directory to `music` and then uses `chmod` to set the directory permissions to 2775. This sets the `setguid` to cause all files in the directory to inherit the same group ownership as the directory. We did this by executing `chmod 2775` but we could have done the same thing by using the symbolic method with `chmod g+s`.
 
-What does this all mean? It means that we now have a directory, `/usr/local/ share/Music` that is owned by `root` and allows read and write access to group `music`. Group `music` has members `janet` and `tony`; thus, `janet` and `tony` can create files in directory `/usr/local/share/Music`. Other users can list the contents of the directory but cannot create files there.
+What does this all mean? It means that we now have a directory, `/usr/local/share/Music` that is owned by `root` and allows read and write access to group `music`. Group `music` has members `janet` and `tony`; thus, `janet` and `tony` can create files in directory `/usr/local/share/Music`. Other users can list the contents of the directory but cannot create files there.
 
 But we still have a problem. The default `umask` on this system is 0022, which prevents group members from writing files belonging to other members of the group. This would not be a problem if the shared directory contained only files, but since this directory will store music, and music is usually organized in a hierarchy of artists and albums, members of the group will need the ability to create files and directories inside directories created by other members. We need to change the `umask` used by `janet` and `tony` to 0002 instead.
 

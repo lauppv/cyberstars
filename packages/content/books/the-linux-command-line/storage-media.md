@@ -94,7 +94,7 @@ codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro)
 /dev/sdb1 on /home type ext4 (rw,relatime)
 ```
 
-We piped the output through `grep` to only list the `/dev/sd*` devices in the list for clarity. We can see that this system has two hard disks, `/dev/sda` and `/dev/sdb`. There are two partitions on `/dev/sda`. They are `/dev/sda1` and `/dev/sda2` while `/ dev/sdb` has a single partition, `/dev/sdb1`.
+We piped the output through `grep` to only list the `/dev/sd*` devices in the list for clarity. We can see that this system has two hard disks, `/dev/sda` and `/dev/sdb`. There are two partitions on `/dev/sda`. They are `/dev/sda1` and `/dev/sda2` while `/dev/sdb` has a single partition, `/dev/sdb1`.
 
 Like many modern Linux distributions, this system will attempt to automatically mount the flash drive after insertion. After we insert the drive, we see the following:
 
@@ -191,9 +191,9 @@ The contents of this listing reveal some patterns of device naming. Table 15-2 o
 | `/dev/sd*` | SCSI disks. On modern Linux systems, the kernel treats all disk-like devices (including PATA/SATA hard disks, flash drives, and USB mass storage devices such as portable music players and digital cameras) as SCSI disks. The rest of the naming system is similar to the older `/dev/hd*` naming scheme described above. |
 | `/dev/sr*` | Optical drives (CD/DVD readers and burners). |
 
-In addition, we often see symbolic links such as /dev/cdrom, /dev/dvd, and / dev/floppy, which point to the actual device files, provided as a convenience.
+In addition, we often see symbolic links such as /dev/cdrom, /dev/dvd, and /dev/floppy, which point to the actual device files, provided as a convenience.
 
-If we are working on a system that does not automatically mount removable devices, we can use the following technique to determine how the removable device is named when it is attached. First, start a real-time view of the /var/log/messages or /var/log/ syslog file (you may require superuser privileges for this).
+If we are working on a system that does not automatically mount removable devices, we can use the following technique to determine how the removable device is named when it is attached. First, start a real-time view of the /var/log/messages or /var/log/syslog file (you may require superuser privileges for this).
 
 ```text
 [me@linuxbox ~]$ sudo tail -f /var/log/syslog

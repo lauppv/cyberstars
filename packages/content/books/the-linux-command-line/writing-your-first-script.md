@@ -81,7 +81,7 @@ For the script to run, we must precede the script name with an explicit path. If
 bash: hello_world: command not found
 ```
 
-Why is this? What makes our script different from other programs? As it turns out, nothing. Our script is fine. Its location is the problem. In Chapter 11, we discussed the `PATH` environment variable and its effect on how the system searches for executable programs. To recap, the system searches a list of directories each time it needs to find an executable program, if no explicit path is specified. This is how the system knows to execute `/ bin/ls` when we type `ls` at the command line. The `/bin` directory is one of the directories that the system automatically searches. The list of directories is held within an environment variable named `PATH`. The `PATH` variable contains a colon-separated list of directories to be searched. We can view the contents of `PATH`.
+Why is this? What makes our script different from other programs? As it turns out, nothing. Our script is fine. Its location is the problem. In Chapter 11, we discussed the `PATH` environment variable and its effect on how the system searches for executable programs. To recap, the system searches a list of directories each time it needs to find an executable program, if no explicit path is specified. This is how the system knows to execute `/bin/ls` when we type `ls` at the command line. The `/bin` directory is one of the directories that the system automatically searches. The list of directories is held within an environment variable named `PATH`. The `PATH` variable contains a colon-separated list of directories to be searched. We can view the contents of `PATH`.
 
 ```text
 [me@linuxbox ~]$ echo $PATH
@@ -89,7 +89,7 @@ Why is this? What makes our script different from other programs? As it turns ou
 /bin:/usr/games
 ```
 
-Here we see our list of directories. If our script iswere located in any of the directories in the list, our problem would be solved. Notice the first directory in the list, `/home/me/ bin`. Most Linux distributions configure the `PATH` variable to contain a `bin` directory in the user’s home directory to allow users to execute their own programs. So, if we create the `bin` directory and place our script within it, it should start to work like other programs.
+Here we see our list of directories. If our script iswere located in any of the directories in the list, our problem would be solved. Notice the first directory in the list, `/home/me/bin`. Most Linux distributions configure the `PATH` variable to contain a `bin` directory in the user’s home directory to allow users to execute their own programs. So, if we create the `bin` directory and place our script within it, it should start to work like other programs.
 
 ```text
 [me@linuxbox ~]$ mkdir bin
@@ -119,7 +119,7 @@ The dot (`.`) command is a synonym for the source command, a shell builtin that 
 
 ### Good Locations for Scripts
 
-The `~/bin` directory is a good place to put scripts intended for personal use. If we write a script that everyone on a system is allowed to use, the traditional location is /usr/ local/bin. Scripts intended for use by the system administrator are often located in /usr/local/sbin. In most cases, locally supplied software, whether scripts or compiled programs, should be placed in the `/usr/local` hierarchy and not in `/bin` or `/ usr/bin.` These directories are specified by the Linux Filesystem Hierarchy Standard to contain only files supplied and maintained by the Linux distributor.
+The `~/bin` directory is a good place to put scripts intended for personal use. If we write a script that everyone on a system is allowed to use, the traditional location is /usr/local/bin. Scripts intended for use by the system administrator are often located in /usr/local/sbin. In most cases, locally supplied software, whether scripts or compiled programs, should be placed in the `/usr/local` hierarchy and not in `/bin` or `/usr/bin.` These directories are specified by the Linux Filesystem Hierarchy Standard to contain only files supplied and maintained by the Linux distributor.
 
 ## More Formatting Tricks
 

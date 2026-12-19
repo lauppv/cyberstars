@@ -353,7 +353,7 @@ class Converter {
 
   // A paragraph's words as Markdown, its code in backticks and its italic
   // and bold marked: a line's end is a space, unless a soft hyphen or a
-  // word's own hyphen ends it, or it cuts an address
+  // word's own hyphen ends it, or it cuts an address, a path or an option
   inline(node: StructElement): string {
     type Piece = { text: string; code: boolean; emphasis: string };
     const pieces: Piece[] = [];
@@ -390,10 +390,18 @@ class Converter {
             const own =
               /^https?:\/\//.test(g.str) || (/^www\./.test(g.str) && !before.endsWith('://'));
             const address = link && /(https?:\/\/|www\.)\S*$/.test(before) && !own;
-            // pdftotext writes the address as two words, as it does a word
-            // a soft hyphen split
-            if (soft || (address && !/-$/.test(before))) add(SOFT_HYPHEN, code, last.emphasis);
-            else if (!address && !/[\p{L}\p{N}]-$/u.test(before)) add(' ', code, last.emphasis);
+            // A path the line cuts goes on too: the line ends in a slash
+            // after a letter, or in a slash alone before the rest of a path
+            // (`/` then `usr/bin`). So does an option in code (`--` then
+            // `regex`), where a dash in the prose is a word of its own
+            const path = /\S\/$/.test(before) || (/(^|\s)\/$/.test(before) && /^\S*\//.test(g.str));
+            const option = pieces.at(-1)!.code && /\S-$/.test(before);
+            // pdftotext writes the address or the path as two words, as it
+            // does a word a soft hyphen split
+            if (soft || ((address || path) && !/-$/.test(before)))
+              add(SOFT_HYPHEN, code, last.emphasis);
+            else if (!address && !option && !/[\p{L}\p{N}]-$/u.test(before))
+              add(' ', code, last.emphasis);
           }
           add(g.str, code, g.emphasis);
           soft = false;

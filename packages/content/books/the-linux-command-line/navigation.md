@@ -60,7 +60,7 @@ Now we can see that we have changed the current working directory to `/usr/bin` 
 
 Where an absolute pathname starts from the root directory and leads to its destination, a relative pathname starts from the working directory. To do this, it uses a couple of special notations to represent relative positions in the filesystem tree. These special notations are "." (dot) and ".." (dot dot).
 
-The `.` notation refers to the working directory, and the `..` notation refers to the working directory's parent directory. For example, let's change the working directory to `/usr/ bin` again.
+The `.` notation refers to the working directory, and the `..` notation refers to the working directory's parent directory. For example, let's change the working directory to `/usr/bin` again.
 
 ```text
 [me@linuxbox ~]$ cd /usr/bin
@@ -68,7 +68,7 @@ The `.` notation refers to the working directory, and the `..` notation refers t
 /usr/bin
 ```
 
-Now let's say that we wanted to change the working directory to the parent of `/usr/ bin`, which is `/usr`. We could do that two different ways, either using an absolute pathname
+Now let's say that we wanted to change the working directory to the parent of `/usr/bin`, which is `/usr`. We could do that two different ways, either using an absolute pathname
 
 ```text
 [me@linuxbox bin]$ cd /usr

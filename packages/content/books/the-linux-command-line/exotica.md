@@ -77,7 +77,7 @@ As we can see, the group command is able to modify the value of `foo` in the cur
 
 In general, however, unless a script requires a subshell, group commands are preferable to subshells. Group commands are both faster and require less memory.
 
-In the script that follows, we will use group commands and look at several programming techniques that can be employed in conjunction with associative arrays. This script, called `array-2`, when given the name of a directory, prints a listing of the files in the directory along with the names of the file's owner and group owner. At the end of the listing, the script prints a tally of the number of files belonging to each owner and group. Here we see the results (condensed for brevity) when the script is given the directory `/ usr/bin`:
+In the script that follows, we will use group commands and look at several programming techniques that can be employed in conjunction with associative arrays. This script, called `array-2`, when given the name of a directory, prints a listing of the files in the directory along with the names of the file's owner and group owner. At the end of the listing, the script prints a tally of the number of files belonging to each owner and group. Here we see the results (condensed for brevity) when the script is given the directory `/usr/bin`:
 
 ```text
 [me@linuxbox ~]$ array-2 /usr/bin

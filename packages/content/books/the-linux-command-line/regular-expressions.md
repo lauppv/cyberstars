@@ -564,7 +564,7 @@ Because of the requirement for an exact match of the entire pathname, we use `.*
 
 ### Searching for Files with `locate`
 
-The `locate` program supports both basic (the `--regexp` option) and extended (the `-- regex` option) regular expressions. With it, we can perform many of the same operations that we performed earlier with our `dirlist` files.
+The `locate` program supports both basic (the `--regexp` option) and extended (the `--regex` option) regular expressions. With it, we can perform many of the same operations that we performed earlier with our `dirlist` files.
 
 ```text
 [me@linuxbox ~]$ locate --regex 'bin/(bz|gz|zip)'

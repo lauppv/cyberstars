@@ -266,7 +266,7 @@ IFS="$OLD_IFS"
 
 Here we store the value of `IFS`, assign a new value, perform the `read` command, and then restore `IFS` to its original value. Clearly, placing the variable assignment in front of the command is a more concise way of doing the same thing.
 
-The \<\<\< operator indicates a *here string*. A here string is like a here document, only shorter, consisting of a single string. In our example, the line of data from the `/etc/ passwd` file is fed to the standard input of the `read` command. We might wonder why this rather oblique method was chosen rather than this:
+The \<\<\< operator indicates a *here string*. A here string is like a here document, only shorter, consisting of a single string. In our example, the line of data from the `/etc/passwd` file is fed to the standard input of the `read` command. We might wonder why this rather oblique method was chosen rather than this:
 
 `echo "$file_info" | IFS=":" read user pw uid gid name home shell`
 

@@ -217,7 +217,7 @@ Looking again at a line from our `ls` output, as follows, we can see that a line
 -rwxr-xr-x 1 root   root    8234216 2016-04-07 17:42 inkscape
 ```
 
-For our next series of experiments, let’s consider the following file containing the history of three popular Linux distributions released from 2006 to 2008. Each line in the file has three fields: the distribution name, version number, and date of release in MM/DD/ YYYY format.
+For our next series of experiments, let’s consider the following file containing the history of three popular Linux distributions released from 2006 to 2008. Each line in the file has three fields: the distribution name, version number, and date of release in MM/DD/YYYY format.
 
 ```text
 SUSE    10.2      12/07/2006
@@ -314,7 +314,7 @@ Fedora  5         03/20/2006
 
 By specifying `-k 3.7`, we instruct `sort` to use a sort key that begins at the seventh character within the third field, which corresponds to the start of the year. Likewise, we specify `-k 3.1` and `-k 3.4` to isolate the month and day portions of the date. We also add the `n` and `r` options to achieve a reverse numeric sort. The `b` option is included to suppress the leading spaces (whose numbers vary from line to line, thereby affecting the outcome of the sort) in the date field.
 
-Some files don’t use tabs and spaces as field delimiters; for example, here’s the /etc/ passwd file:
+Some files don’t use tabs and spaces as field delimiters; for example, here’s the /etc/passwd file:
 
 ```text
 [me@linuxbox ~]$ head /etc/passwd

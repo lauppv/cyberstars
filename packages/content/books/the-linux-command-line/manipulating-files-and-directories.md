@@ -75,7 +75,7 @@ If we look at our home directory with `ls` using the `-a` option, we will notice
 > - > [!NOTE]
 >   > In Nautilus (the file manager for GNOME), you can select files by pressing Ctrl-s and entering a file selection pattern with wildcards and the files in the currently displayed directory will be selected.
 > - > [!NOTE]
->   > In Dolphin (the file manager for KDE) there is an option called “Filter…” that you can use to perform wildcard selection. For example, if you want to see all the files starting with a lowercase “u” in the /usr/bin directory, enter “/usr/ bin/u\*” in the filter prompt and it will display the result.
+>   > In Dolphin (the file manager for KDE) there is an option called “Filter…” that you can use to perform wildcard selection. For example, if you want to see all the files starting with a lowercase “u” in the /usr/bin directory, enter “/usr/bin/u\*” in the filter prompt and it will display the result.
 >
 > Many ideas originally found in the command line interface make their way into the graphical interface, too. It is one of the many things that make the Linux desktop so powerful.
 
