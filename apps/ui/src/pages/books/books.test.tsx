@@ -561,9 +561,67 @@ describe('a chapter in pages', () => {
     fireEvent.click(await screen.findByRole('link', { name: 'Continue reading' }));
     expect(await screen.findByText('Page 2 of 3')).toBeInTheDocument();
     expect(where).toBe('/books/py-book/two');
-    // Not turned, the place stays that block, not the top of its page
+    // Only opened, the bookmark stays as it was
     unmount();
-    expect(h.saved).toHaveBeenCalledWith('py-book', { chapter: 'two', block: 3 }, false, false);
+    expect(h.saved).not.toHaveBeenCalled();
+  });
+
+  it('saves nothing for a chapter only opened: at a section, a block or its last page', async () => {
+    h.role = 'USER';
+    for (const [path, state] of [
+      ['/books/py-book/two#later', undefined],
+      ['/books/py-book/two', { block: 3 }],
+      ['/books/py-book/two', { page: 'last' }],
+    ] as const) {
+      const { unmount } = open(path, state);
+      await screen.findByText(/Page [23] of 3/);
+      vi.useFakeTimers();
+      try {
+        act(() => vi.advanceTimersByTime(2000));
+        // Made again for another width, the reader still hasn't moved
+        width = 400;
+        act(() => resized?.());
+        act(() => vi.advanceTimersByTime(2000));
+        fireEvent(window, new Event('pagehide'));
+        unmount();
+      } finally {
+        vi.useRealTimers();
+        width = 600;
+      }
+    }
+    expect(h.saved).not.toHaveBeenCalled();
+  });
+
+  it('saves a section followed in the chapter, at its block', async () => {
+    const { unmount } = open('/books/py-book/two');
+    await screen.findByText('Page 1 of 3');
+    fireEvent.click(screen.getAllByRole('link', { name: 'me' })[0]);
+    expect(await screen.findByText('Page 2 of 3')).toBeInTheDocument();
+    unmount();
+    expect(h.saved).toHaveBeenCalledTimes(1);
+    expect(h.saved).toHaveBeenCalledWith('py-book', { chapter: 'two', block: 2 }, false, false);
+  });
+
+  it('saves the chapter a page turn opens, on its first or its last page', async () => {
+    const { unmount } = open('/books/py-book/two');
+    await screen.findByText('Page 1 of 3');
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    await screen.findByRole('heading', { name: 'Chapter three' });
+    await screen.findByText('Page 1 of 3');
+    expect(h.saved).toHaveBeenLastCalledWith('py-book', { chapter: 'two', block: 4 }, false, false);
+    fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    await waitFor(() => expect(where).toBe('/books/py-book/two'));
+    await screen.findByText('Page 3 of 3');
+    expect(h.saved).toHaveBeenLastCalledWith(
+      'py-book',
+      { chapter: 'three', block: 0 },
+      false,
+      false,
+    );
+    unmount();
+    expect(h.saved).toHaveBeenLastCalledWith('py-book', { chapter: 'two', block: 4 }, false, false);
   });
 
   it('saves the block at the top of the page once the pages stay still', async () => {
