@@ -1,0 +1,389 @@
+{
+  "title": "Think Java",
+  "authors": [
+    "Allen B. Downey",
+    "Chris Mayfield"
+  ],
+  "edition": "2",
+  "course": "java",
+  "licence": {
+    "name": "CC BY-NC-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "source": {
+    "url": "https://github.com/ChrisMayfield/ThinkJava2/tree/012feca6a67950adacade05ce54ead64b362cf1b",
+    "version": "012feca6a6"
+  },
+  "changes": "converted to web pages; each dash written with a comma, a full stop or brackets; what the online book shows broken (italics in exercises, a table, LaTeX in code) as the printed book has it",
+  "math": true,
+  "chapters": [
+    {
+      "name": "preface",
+      "title": "Preface",
+      "original": "https://chrismayfield.github.io/ThinkJava2/index.html"
+    },
+    {
+      "name": "computer-programming",
+      "title": "Computer Programming",
+      "number": "1",
+      "original": "https://chrismayfield.github.io/ThinkJava2/ch01.html"
+    },
+    {
+      "name": "variables-and-operators",
+      "title": "Variables and Operators",
+      "number": "2",
+      "original": "https://chrismayfield.github.io/ThinkJava2/ch02.html"
+    },
+    {
+      "name": "input-and-output",
+      "title": "Input and Output",
+      "number": "3",
+      "original": "https://chrismayfield.github.io/ThinkJava2/ch03.html"
+    },
+    {
+      "name": "methods-and-testing",
+      "title": "Methods and Testing",
+      "number": "4",
+      "original": "https://chrismayfield.github.io/ThinkJava2/ch04.html"
+    },
+    {
+      "name": "conditionals-and-logic",
+      "title": "Conditionals and Logic",
+      "number": "5",
+      "original": "https://chrismayfield.github.io/ThinkJava2/ch05.html"
+    },
+    {
+      "name": "loops-and-strings",
+      "title": "Loops and Strings",
+      "number": "6",
+      "original": "https://chrismayfield.github.io/ThinkJava2/ch06.html"
+    },
+    {
+      "name": "arrays-and-references",
+      "title": "Arrays and References",
+      "number": "7",
+      "original": "https://chrismayfield.github.io/ThinkJava2/ch07.html"
+    },
+    {
+      "name": "recursive-methods",
+      "title": "Recursive Methods",
+      "number": "8",
+      "original": "https://chrismayfield.github.io/ThinkJava2/ch08.html"
+    },
+    {
+      "name": "immutable-objects",
+      "title": "Immutable Objects",
+      "number": "9",
+      "original": "https://chrismayfield.github.io/ThinkJava2/ch09.html"
+    },
+    {
+      "name": "mutable-objects",
+      "title": "Mutable Objects",
+      "number": "10",
+      "original": "https://chrismayfield.github.io/ThinkJava2/ch10.html"
+    },
+    {
+      "name": "designing-classes",
+      "title": "Designing Classes",
+      "number": "11",
+      "original": "https://chrismayfield.github.io/ThinkJava2/ch11.html"
+    },
+    {
+      "name": "arrays-of-objects",
+      "title": "Arrays of Objects",
+      "number": "12",
+      "original": "https://chrismayfield.github.io/ThinkJava2/ch12.html"
+    },
+    {
+      "name": "objects-of-arrays",
+      "title": "Objects of Arrays",
+      "number": "13",
+      "original": "https://chrismayfield.github.io/ThinkJava2/ch13.html"
+    },
+    {
+      "name": "extending-classes",
+      "title": "Extending Classes",
+      "number": "14",
+      "original": "https://chrismayfield.github.io/ThinkJava2/ch14.html"
+    },
+    {
+      "name": "arrays-of-arrays",
+      "title": "Arrays of Arrays",
+      "number": "15",
+      "original": "https://chrismayfield.github.io/ThinkJava2/ch15.html"
+    },
+    {
+      "name": "reusing-classes",
+      "title": "Reusing Classes",
+      "number": "16",
+      "original": "https://chrismayfield.github.io/ThinkJava2/ch16.html"
+    },
+    {
+      "name": "advanced-topics",
+      "title": "Advanced Topics",
+      "number": "17",
+      "original": "https://chrismayfield.github.io/ThinkJava2/ch17.html"
+    },
+    {
+      "name": "tools",
+      "title": "Tools",
+      "number": "18",
+      "original": "https://chrismayfield.github.io/ThinkJava2/appa.html"
+    },
+    {
+      "name": "javadoc",
+      "title": "Javadoc",
+      "number": "19",
+      "original": "https://chrismayfield.github.io/ThinkJava2/appb.html"
+    },
+    {
+      "name": "graphics",
+      "title": "Graphics",
+      "number": "20",
+      "original": "https://chrismayfield.github.io/ThinkJava2/appc.html"
+    },
+    {
+      "name": "debugging",
+      "title": "Debugging",
+      "number": "21",
+      "original": "https://chrismayfield.github.io/ThinkJava2/appd.html"
+    }
+  ],
+  "lessons": [
+    {
+      "lesson": "print",
+      "chapter": "computer-programming",
+      "section": "13-the-hello-world-program"
+    },
+    {
+      "lesson": "comment",
+      "chapter": "computer-programming",
+      "section": "13-the-hello-world-program"
+    },
+    {
+      "lesson": "variables-int",
+      "chapter": "variables-and-operators",
+      "section": "21-declaring-variables"
+    },
+    {
+      "lesson": "variables-str",
+      "chapter": "variables-and-operators",
+      "section": "21-declaring-variables"
+    },
+    {
+      "lesson": "operators",
+      "chapter": "variables-and-operators",
+      "section": "25-arithmetic-operators"
+    },
+    {
+      "lesson": "concat",
+      "chapter": "variables-and-operators",
+      "section": "28-operators-for-strings"
+    },
+    {
+      "lesson": "input",
+      "chapter": "input-and-output",
+      "section": "32-the-scanner-class"
+    },
+    {
+      "lesson": "final-keyword",
+      "chapter": "input-and-output",
+      "section": "34-literals-and-constants"
+    },
+    {
+      "lesson": "casting",
+      "chapter": "input-and-output",
+      "section": "37-type-cast-operators"
+    },
+    {
+      "lesson": "methods",
+      "chapter": "methods-and-testing",
+      "section": "41-defining-new-methods"
+    },
+    {
+      "lesson": "pass-by-value",
+      "chapter": "methods-and-testing",
+      "section": "43-parameters-and-arguments"
+    },
+    {
+      "lesson": "math-class",
+      "chapter": "methods-and-testing",
+      "section": "46-math-methods"
+    },
+    {
+      "lesson": "return-values",
+      "chapter": "methods-and-testing",
+      "section": "48-return-values"
+    },
+    {
+      "lesson": "if-else",
+      "chapter": "conditionals-and-logic",
+      "section": "52-the-if-else-statement"
+    },
+    {
+      "lesson": "if-else-if",
+      "chapter": "conditionals-and-logic",
+      "section": "53-chaining-and-nesting"
+    },
+    {
+      "lesson": "switch",
+      "chapter": "conditionals-and-logic",
+      "section": "54-the-switch-statement"
+    },
+    {
+      "lesson": "booleans",
+      "chapter": "conditionals-and-logic",
+      "section": "57-boolean-variables"
+    },
+    {
+      "lesson": "while",
+      "chapter": "loops-and-strings",
+      "section": "61-the-while-statement"
+    },
+    {
+      "lesson": "for",
+      "chapter": "loops-and-strings",
+      "section": "63-the-for-statement"
+    },
+    {
+      "lesson": "char",
+      "chapter": "loops-and-strings",
+      "section": "65-characters"
+    },
+    {
+      "lesson": "strings-methods",
+      "chapter": "loops-and-strings",
+      "section": "67-string-iteration"
+    },
+    {
+      "lesson": "string-format",
+      "chapter": "loops-and-strings",
+      "section": "611-string-formatting"
+    },
+    {
+      "lesson": "arrays",
+      "chapter": "arrays-and-references",
+      "section": "71-creating-arrays"
+    },
+    {
+      "lesson": "arrays-class",
+      "chapter": "arrays-and-references",
+      "section": "73-displaying-arrays"
+    },
+    {
+      "lesson": "recursion",
+      "chapter": "recursive-methods",
+      "section": "81-recursive-void-methods"
+    },
+    {
+      "lesson": "recursion-practice",
+      "chapter": "recursive-methods",
+      "section": "83-value-returning-methods"
+    },
+    {
+      "lesson": "wrapper-classes",
+      "chapter": "immutable-objects",
+      "section": "94-wrapper-classes"
+    },
+    {
+      "lesson": "string-builder",
+      "chapter": "mutable-objects",
+      "section": "1011-stringbuilder-objects"
+    },
+    {
+      "lesson": "classes-objects",
+      "chapter": "designing-classes",
+      "section": "111-the-time-class"
+    },
+    {
+      "lesson": "access-modifiers",
+      "chapter": "designing-classes",
+      "section": "111-the-time-class"
+    },
+    {
+      "lesson": "constructors",
+      "chapter": "designing-classes",
+      "section": "112-constructors"
+    },
+    {
+      "lesson": "method-overloading",
+      "chapter": "designing-classes",
+      "section": "113-value-constructors"
+    },
+    {
+      "lesson": "getters-setters",
+      "chapter": "designing-classes",
+      "section": "114-getters-and-setters"
+    },
+    {
+      "lesson": "tostring",
+      "chapter": "designing-classes",
+      "section": "116-the-tostring-method"
+    },
+    {
+      "lesson": "inheritance-override",
+      "chapter": "designing-classes",
+      "section": "116-the-tostring-method"
+    },
+    {
+      "lesson": "equals-hashcode",
+      "chapter": "designing-classes",
+      "section": "117-the-equals-method"
+    },
+    {
+      "lesson": "classes-methods",
+      "chapter": "designing-classes",
+      "section": "118-adding-times"
+    },
+    {
+      "lesson": "static-keyword",
+      "chapter": "arrays-of-objects",
+      "section": "123-class-variables"
+    },
+    {
+      "lesson": "arraylist",
+      "chapter": "objects-of-arrays",
+      "section": "139-piles-of-cards"
+    },
+    {
+      "lesson": "inheritance",
+      "chapter": "extending-classes",
+      "section": "142-inheritance"
+    },
+    {
+      "lesson": "object-class",
+      "chapter": "extending-classes",
+      "section": "142-inheritance"
+    },
+    {
+      "lesson": "composition",
+      "chapter": "extending-classes",
+      "section": "146-class-relationships"
+    },
+    {
+      "lesson": "arrays-2d",
+      "chapter": "arrays-of-arrays",
+      "section": "153-two-dimensional-arrays"
+    },
+    {
+      "lesson": "exceptions",
+      "chapter": "arrays-of-arrays",
+      "section": "158-exception-handling"
+    },
+    {
+      "lesson": "abstract-classes",
+      "chapter": "reusing-classes",
+      "section": "163-abstract-classes"
+    },
+    {
+      "lesson": "polymorphism",
+      "chapter": "advanced-topics",
+      "section": "175-an-initial-drawing"
+    },
+    {
+      "lesson": "interfaces",
+      "chapter": "advanced-topics",
+      "section": "177-interfaces"
+    }
+  ]
+}
