@@ -325,8 +325,12 @@ function cutAtFormulas(nodes: Node[]): (Node[] | string)[] {
 
 // Inline code Pandoc kept as LaTeX wrote it (`\%d`, `\{`): the code the
 // printed book shows. Code without these escapes is left alone, so an
-// escape sequence like `\\` stays
+// escape sequence like `\\` stays, but for the code here, whose backslash
+// is doubled only in the source: the printed book shows `'\t'`
+const DOUBLED_BACKSLASH = new Map([["'\\\\t'", "'\\t'"]]);
 function unLatex(code: string): string {
+  const printed = DOUBLED_BACKSLASH.get(code);
+  if (printed) return printed;
   if (!/\\[%{}]/.test(code)) return code;
   return code.replace(/\\([%{}_&#$\\])/g, '$1');
 }

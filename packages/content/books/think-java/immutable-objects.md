@@ -568,7 +568,7 @@ $$
    1.0     2.708333333333333     2.718281828459045
    ```
 
-   *Use the escape sequence `'\\t'` to display a tab character between each of the values.*
+   *Use the escape sequence `'\t'` to display a tab character between each of the values.*
 
 4. *Vary the number of terms in the series (the second argument that `check` sends to `myexp`) and see the effect on the accuracy of the result. Adjust this value until the estimated value agrees with the correct answer when `x` is 1.*
 

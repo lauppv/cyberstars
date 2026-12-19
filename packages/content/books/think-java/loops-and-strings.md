@@ -208,7 +208,7 @@ if (letter == 'A') {
 }
 ```
 
-Character literals, like `'A'`, appear in single quotes. Unlike string literals, which appear in double quotes, character literals can contain only a single character. Escape sequences, like `'\\t'`, are legal because they represent a single character.
+Character literals, like `'A'`, appear in single quotes. Unlike string literals, which appear in double quotes, character literals can contain only a single character. Escape sequences, like `'\t'`, are legal because they represent a single character.
 
 The increment and decrement operators also work with characters. So this loop displays the letters of the alphabet:
 
