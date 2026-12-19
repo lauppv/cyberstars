@@ -1,0 +1,622 @@
+{
+  "title": "The Linux Command Line",
+  "authors": [
+    "William Shotts"
+  ],
+  "edition": "7 (25.12A)",
+  "course": "linux",
+  "licence": {
+    "name": "CC BY-NC-ND 3.0 United States",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/3.0/us/"
+  },
+  "source": {
+    "url": "https://sourceforge.net/projects/linuxcommand/files/TLCL/25.12/TLCL-25.12A.pdf",
+    "version": "TLCL-25.12A.pdf, SHA-256 c6c564db237ea1d5f5758c5a0df5d8c804041ef483585259687d04d9ecf2cd05"
+  },
+  "changes": "converted to web pages, text unchanged",
+  "chapters": [
+    {
+      "name": "introduction",
+      "title": "Introduction",
+      "original": "https://linuxcommand.org/tlcl.php"
+    },
+    {
+      "name": "what-is-the-shell",
+      "title": "What Is the Shell?",
+      "number": "1",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 1 – Learning the Shell"
+    },
+    {
+      "name": "navigation",
+      "title": "Navigation",
+      "number": "2",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 1 – Learning the Shell"
+    },
+    {
+      "name": "exploring-the-system",
+      "title": "Exploring the System",
+      "number": "3",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 1 – Learning the Shell"
+    },
+    {
+      "name": "manipulating-files-and-directories",
+      "title": "Manipulating Files and Directories",
+      "number": "4",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 1 – Learning the Shell"
+    },
+    {
+      "name": "working-with-commands",
+      "title": "Working with Commands",
+      "number": "5",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 1 – Learning the Shell"
+    },
+    {
+      "name": "redirection",
+      "title": "Redirection",
+      "number": "6",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 1 – Learning the Shell"
+    },
+    {
+      "name": "seeing-the-world-as-the-shell-sees-it",
+      "title": "Seeing the World as the Shell Sees It",
+      "number": "7",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 1 – Learning the Shell"
+    },
+    {
+      "name": "advanced-keyboard-tricks",
+      "title": "Advanced Keyboard Tricks",
+      "number": "8",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 1 – Learning the Shell"
+    },
+    {
+      "name": "permissions",
+      "title": "Permissions",
+      "number": "9",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 1 – Learning the Shell"
+    },
+    {
+      "name": "processes",
+      "title": "Processes",
+      "number": "10",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 1 – Learning the Shell"
+    },
+    {
+      "name": "the-environment",
+      "title": "The Environment",
+      "number": "11",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 2 – Configuration and the Environment"
+    },
+    {
+      "name": "a-gentle-introduction-to-vim",
+      "title": "A Gentle Introduction to vi(m)",
+      "number": "12",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 2 – Configuration and the Environment"
+    },
+    {
+      "name": "customizing-the-prompt",
+      "title": "Customizing the Prompt",
+      "number": "13",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 2 – Configuration and the Environment"
+    },
+    {
+      "name": "package-management",
+      "title": "Package Management",
+      "number": "14",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 3 – Common Tasks and Essential Tools"
+    },
+    {
+      "name": "storage-media",
+      "title": "Storage Media",
+      "number": "15",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 3 – Common Tasks and Essential Tools"
+    },
+    {
+      "name": "networking",
+      "title": "Networking",
+      "number": "16",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 3 – Common Tasks and Essential Tools"
+    },
+    {
+      "name": "searching-for-files",
+      "title": "Searching for Files",
+      "number": "17",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 3 – Common Tasks and Essential Tools"
+    },
+    {
+      "name": "archiving-and-backup",
+      "title": "Archiving and Backup",
+      "number": "18",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 3 – Common Tasks and Essential Tools"
+    },
+    {
+      "name": "regular-expressions",
+      "title": "Regular Expressions",
+      "number": "19",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 3 – Common Tasks and Essential Tools"
+    },
+    {
+      "name": "text-processing",
+      "title": "Text Processing",
+      "number": "20",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 3 – Common Tasks and Essential Tools"
+    },
+    {
+      "name": "formatting-output",
+      "title": "Formatting Output",
+      "number": "21",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 3 – Common Tasks and Essential Tools"
+    },
+    {
+      "name": "printing",
+      "title": "Printing",
+      "number": "22",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 3 – Common Tasks and Essential Tools"
+    },
+    {
+      "name": "compiling-programs",
+      "title": "Compiling Programs",
+      "number": "23",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 3 – Common Tasks and Essential Tools"
+    },
+    {
+      "name": "writing-your-first-script",
+      "title": "Writing Your First Script",
+      "number": "24",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 4 – Writing Shell Scripts"
+    },
+    {
+      "name": "starting-a-project",
+      "title": "Starting a Project",
+      "number": "25",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 4 – Writing Shell Scripts"
+    },
+    {
+      "name": "top-down-design",
+      "title": "Top-Down Design",
+      "number": "26",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 4 – Writing Shell Scripts"
+    },
+    {
+      "name": "flow-control-branching-with-if",
+      "title": "Flow Control: Branching with if",
+      "number": "27",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 4 – Writing Shell Scripts"
+    },
+    {
+      "name": "reading-keyboard-input",
+      "title": "Reading Keyboard Input",
+      "number": "28",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 4 – Writing Shell Scripts"
+    },
+    {
+      "name": "flow-control-looping-with-while-until",
+      "title": "Flow Control: Looping with while / until",
+      "number": "29",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 4 – Writing Shell Scripts"
+    },
+    {
+      "name": "troubleshooting",
+      "title": "Troubleshooting",
+      "number": "30",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 4 – Writing Shell Scripts"
+    },
+    {
+      "name": "flow-control-branching-with-case",
+      "title": "Flow Control: Branching with case",
+      "number": "31",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 4 – Writing Shell Scripts"
+    },
+    {
+      "name": "positional-parameters",
+      "title": "Positional Parameters",
+      "number": "32",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 4 – Writing Shell Scripts"
+    },
+    {
+      "name": "flow-control-looping-with-for",
+      "title": "Flow Control: Looping with for",
+      "number": "33",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 4 – Writing Shell Scripts"
+    },
+    {
+      "name": "strings-and-numbers",
+      "title": "Strings and Numbers",
+      "number": "34",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 4 – Writing Shell Scripts"
+    },
+    {
+      "name": "arrays",
+      "title": "Arrays",
+      "number": "35",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 4 – Writing Shell Scripts"
+    },
+    {
+      "name": "exotica",
+      "title": "Exotica",
+      "number": "36",
+      "original": "https://linuxcommand.org/tlcl.php",
+      "part": "Part 4 – Writing Shell Scripts"
+    }
+  ],
+  "lessons": [
+    {
+      "lesson": "what-is-terminal",
+      "chapter": "what-is-the-shell",
+      "section": "terminal-emulators"
+    },
+    {
+      "lesson": "df-du",
+      "chapter": "what-is-the-shell",
+      "section": "try-some-simple-commands"
+    },
+    {
+      "lesson": "tree-paths",
+      "chapter": "navigation",
+      "section": "understanding-the-filesystem-tree"
+    },
+    {
+      "lesson": "pwd",
+      "chapter": "navigation",
+      "section": "the-current-working-directory"
+    },
+    {
+      "lesson": "ls",
+      "chapter": "navigation",
+      "section": "listing-the-contents-of-a-directory"
+    },
+    {
+      "lesson": "cd",
+      "chapter": "navigation",
+      "section": "changing-the-current-working-directory"
+    },
+    {
+      "lesson": "ls-options",
+      "chapter": "exploring-the-system",
+      "section": "more-fun-with-ls"
+    },
+    {
+      "lesson": "which-file",
+      "chapter": "exploring-the-system",
+      "section": "determining-a-files-type-with-file"
+    },
+    {
+      "lesson": "less",
+      "chapter": "exploring-the-system",
+      "section": "viewing-file-contents-with-less"
+    },
+    {
+      "lesson": "wildcards",
+      "chapter": "manipulating-files-and-directories",
+      "section": "wildcards"
+    },
+    {
+      "lesson": "mkdir",
+      "chapter": "manipulating-files-and-directories",
+      "section": "mkdir--create-directories"
+    },
+    {
+      "lesson": "cp",
+      "chapter": "manipulating-files-and-directories",
+      "section": "cp--copy-files-and-directories"
+    },
+    {
+      "lesson": "mv",
+      "chapter": "manipulating-files-and-directories",
+      "section": "mv--move-and-rename-files"
+    },
+    {
+      "lesson": "rm",
+      "chapter": "manipulating-files-and-directories",
+      "section": "rm--remove-files-and-directories"
+    },
+    {
+      "lesson": "rm-dir",
+      "chapter": "manipulating-files-and-directories",
+      "section": "rm--remove-files-and-directories"
+    },
+    {
+      "lesson": "links",
+      "chapter": "manipulating-files-and-directories",
+      "section": "ln--create-links"
+    },
+    {
+      "lesson": "getting-help",
+      "chapter": "working-with-commands",
+      "section": "getting-a-commands-documentation"
+    },
+    {
+      "lesson": "aliases",
+      "chapter": "working-with-commands",
+      "section": "creating-our-own-commands-with-alias"
+    },
+    {
+      "lesson": "redirect-out",
+      "chapter": "redirection",
+      "section": "redirecting-standard-output"
+    },
+    {
+      "lesson": "redirect-append",
+      "chapter": "redirection",
+      "section": "redirecting-standard-output"
+    },
+    {
+      "lesson": "stderr",
+      "chapter": "redirection",
+      "section": "redirecting-standard-error"
+    },
+    {
+      "lesson": "redirect-in",
+      "chapter": "redirection",
+      "section": "redirecting-standard-input"
+    },
+    {
+      "lesson": "cat",
+      "chapter": "redirection",
+      "section": "cat--concatenate-files"
+    },
+    {
+      "lesson": "cat-options",
+      "chapter": "redirection",
+      "section": "cat--concatenate-files"
+    },
+    {
+      "lesson": "pipe",
+      "chapter": "redirection",
+      "section": "pipelines"
+    },
+    {
+      "lesson": "pipelines",
+      "chapter": "redirection",
+      "section": "filters"
+    },
+    {
+      "lesson": "wc",
+      "chapter": "redirection",
+      "section": "wc--print-line-word-and-byte-counts"
+    },
+    {
+      "lesson": "grep",
+      "chapter": "redirection",
+      "section": "grep--print-lines-matching-a-pattern"
+    },
+    {
+      "lesson": "head",
+      "chapter": "redirection",
+      "section": "head--tail--print-first--last-part-of-files"
+    },
+    {
+      "lesson": "tail",
+      "chapter": "redirection",
+      "section": "head--tail--print-first--last-part-of-files"
+    },
+    {
+      "lesson": "command-substitution",
+      "chapter": "seeing-the-world-as-the-shell-sees-it",
+      "section": "command-substitution"
+    },
+    {
+      "lesson": "quotes",
+      "chapter": "seeing-the-world-as-the-shell-sees-it",
+      "section": "quoting"
+    },
+    {
+      "lesson": "date-history",
+      "chapter": "advanced-keyboard-tricks",
+      "section": "using-history"
+    },
+    {
+      "lesson": "whoami-id",
+      "chapter": "permissions",
+      "section": "users-group-members-and-everybody-else"
+    },
+    {
+      "lesson": "permissions-intro",
+      "chapter": "permissions",
+      "section": "reading-writing-and-executing"
+    },
+    {
+      "lesson": "chmod-symbolic",
+      "chapter": "permissions",
+      "section": "chmod--change-file-mode"
+    },
+    {
+      "lesson": "chmod-numeric",
+      "chapter": "permissions",
+      "section": "chmod--change-file-mode"
+    },
+    {
+      "lesson": "ps",
+      "chapter": "processes",
+      "section": "viewing-processes"
+    },
+    {
+      "lesson": "top",
+      "chapter": "processes",
+      "section": "viewing-processes-dynamically-with-top"
+    },
+    {
+      "lesson": "kill",
+      "chapter": "processes",
+      "section": "sending-signals-to-processes-with-kill"
+    },
+    {
+      "lesson": "env-path",
+      "chapter": "the-environment",
+      "section": "what-is-stored-in-the-environment"
+    },
+    {
+      "lesson": "checksums",
+      "chapter": "storage-media",
+      "section": "verifying-data"
+    },
+    {
+      "lesson": "find",
+      "chapter": "searching-for-files",
+      "section": "find--find-files-the-hard-way"
+    },
+    {
+      "lesson": "find-filters",
+      "chapter": "searching-for-files",
+      "section": "tests"
+    },
+    {
+      "lesson": "find-actions",
+      "chapter": "searching-for-files",
+      "section": "predefined-actions"
+    },
+    {
+      "lesson": "xargs",
+      "chapter": "searching-for-files",
+      "section": "xargs"
+    },
+    {
+      "lesson": "touch",
+      "chapter": "searching-for-files",
+      "section": "a-return-to-the-playground"
+    },
+    {
+      "lesson": "gzip",
+      "chapter": "archiving-and-backup",
+      "section": "gzip"
+    },
+    {
+      "lesson": "tar-create",
+      "chapter": "archiving-and-backup",
+      "section": "tar"
+    },
+    {
+      "lesson": "tar-extract",
+      "chapter": "archiving-and-backup",
+      "section": "tar"
+    },
+    {
+      "lesson": "grep-regex",
+      "chapter": "regular-expressions",
+      "section": "what-are-regular-expressions"
+    },
+    {
+      "lesson": "grep-options",
+      "chapter": "regular-expressions",
+      "section": "grep"
+    },
+    {
+      "lesson": "sort",
+      "chapter": "text-processing",
+      "section": "sort"
+    },
+    {
+      "lesson": "sort-options",
+      "chapter": "text-processing",
+      "section": "sort"
+    },
+    {
+      "lesson": "uniq",
+      "chapter": "text-processing",
+      "section": "uniq"
+    },
+    {
+      "lesson": "cut",
+      "chapter": "text-processing",
+      "section": "cut"
+    },
+    {
+      "lesson": "diff",
+      "chapter": "text-processing",
+      "section": "diff"
+    },
+    {
+      "lesson": "decode",
+      "chapter": "text-processing",
+      "section": "tr"
+    },
+    {
+      "lesson": "sed",
+      "chapter": "text-processing",
+      "section": "sed"
+    },
+    {
+      "lesson": "first-script",
+      "chapter": "writing-your-first-script",
+      "section": "how-to-write-a-shell-script"
+    },
+    {
+      "lesson": "script-run",
+      "chapter": "writing-your-first-script",
+      "section": "executable-permissions"
+    },
+    {
+      "lesson": "variables",
+      "chapter": "starting-a-project",
+      "section": "variables-and-constants"
+    },
+    {
+      "lesson": "functions",
+      "chapter": "top-down-design",
+      "section": "shell-functions"
+    },
+    {
+      "lesson": "exit-codes",
+      "chapter": "flow-control-branching-with-if",
+      "section": "exit-status"
+    },
+    {
+      "lesson": "if-test",
+      "chapter": "flow-control-branching-with-if",
+      "section": "using-test"
+    },
+    {
+      "lesson": "while-read",
+      "chapter": "flow-control-looping-with-while-until",
+      "section": "reading-files-with-loops"
+    },
+    {
+      "lesson": "script-errors",
+      "chapter": "troubleshooting"
+    },
+    {
+      "lesson": "script-arguments",
+      "chapter": "positional-parameters",
+      "section": "accessing-the-command-line"
+    },
+    {
+      "lesson": "for-loop",
+      "chapter": "flow-control-looping-with-for",
+      "section": "for-traditional-shell-form"
+    }
+  ]
+}

@@ -13,6 +13,7 @@
     "books:little-book-of-semaphores": "tsx scripts/convert-little-book-of-semaphores.ts",
     "books:pro-git": "tsx scripts/convert-pro-git.ts",
     "books:pythonds": "tsx scripts/convert-pythonds.ts",
+    "books:the-linux-command-line": "tsx scripts/convert-the-linux-command-line.ts",
     "books:think-java": "tsx scripts/convert-think-java.ts",
     "books:think-python": "tsx scripts/convert-think-python.ts"
   },
@@ -32,6 +33,7 @@
     "jsdom": "^27.4.0",
     "markdown-it": "^14.3.4",
     "markdown-it-sub": "^2.0.0",
-    "markdown-it-sup": "^2.0.0"
+    "markdown-it-sup": "^2.0.0",
+    "pdfjs-dist": "^6.5.438"
   }
 }
