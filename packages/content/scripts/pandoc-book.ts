@@ -30,10 +30,26 @@ const PANDOC_IMAGE =
 // lists, and math between dollars
 const WRITER = 'commonmark+footnotes+pipe_tables+tex_math_dollars+strikeout+task_lists';
 
+// Pulls the image once, before the first run: `docker run` would write the
+// pull's progress on stderr, which `pandoc` takes as Pandoc's own warnings
+let pulled = false;
+function pullImage() {
+  if (pulled) return;
+  const have = spawnSync('docker', ['image', 'inspect', PANDOC_IMAGE], { stdio: 'ignore' });
+  if (have.error) throw have.error;
+  if (have.status !== 0) {
+    const pull = spawnSync('docker', ['pull', '--quiet', PANDOC_IMAGE], { encoding: 'utf8' });
+    if (pull.error) throw pull.error;
+    if (pull.status !== 0) throw new Error(`docker pull ${PANDOC_IMAGE}: ${pull.stderr}`);
+  }
+  pulled = true;
+}
+
 // Runs Pandoc on a text; `dir`, when given, is its working folder, for the
 // files the text names (a bibliography)
 export function pandoc(args: string[], input: string, dir?: string): string {
-  const docker = ['run', '--rm', '-i'];
+  pullImage();
+  const docker = ['run', '--rm', '-i', '--pull=never'];
   if (dir) docker.push('-v', `${dir}:/data:ro`, '-w', '/data');
   const run = spawnSync('docker', [...docker, PANDOC_IMAGE, ...args], {
     input,
