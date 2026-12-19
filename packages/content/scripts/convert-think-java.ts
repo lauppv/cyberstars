@@ -353,10 +353,11 @@ const holdsEmph = (node: Node): boolean =>
 // Emphasis as LaTeX means it, which Pandoc's Markdown can't say: each mark
 // turns it on or off, so a word emphasized inside an italic exercise is
 // upright, set apart from it as the printed book sets it apart (there the
-// exercise is upright and the word italic). Pandoc left such marks as asterisks in
-// the text, and the online book shows them; here each asterisk left in the
-// text and each end of an emphasis is a mark, and the line is written
-// again with emphasis where an odd number of marks stand before it
+// exercise is upright and the word italic). Pandoc left such marks as
+// asterisks in the text, and the online book shows them; here each
+// asterisk left in the text and each end of an emphasis is a mark, and the
+// line is written again with emphasis where an odd number of marks stand
+// before it
 function repairEmphasis(nodes: Node[]): Node[] {
   const nested = nodes.some((node) => node.t === 'Emph' && holdsEmph(node));
   if (!nested && !nodes.some(hasStar)) return nodes;
@@ -428,10 +429,10 @@ class Writer {
   headingNumbers: (string | undefined)[] = [];
   notes: string[] = [];
   title?: string;
-  // The figures taken out of this file
   constructor(
     readonly file: string,
     readonly number: string | undefined,
+    // The figures taken out of this file
     readonly figures: FigureSource[],
     readonly labels: Labels,
     readonly pictureFile: (src: string) => string,
@@ -528,9 +529,10 @@ class Writer {
       case 'Para':
       case 'Plain': {
         const mark = c.length === 1 && c[0].t === 'Str' && c[0].c.startsWith(FIGURE_MARK);
-        return mark
-          ? this.figure(this.figures[Number(c[0].c.slice(FIGURE_MARK.length))])
-          : this.paragraph(repairEmphasis(c));
+        if (mark) return this.figure(this.figures[Number(c[0].c.slice(FIGURE_MARK.length))]);
+        // Its emphasis repaired before it is cut at its formulas, since a
+        // mark's pair may stand across one
+        return this.paragraph(repairEmphasis(c));
       }
       case 'Header':
         return this.heading(c[0], c[1], c[2]);
@@ -735,7 +737,7 @@ Full license text: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
 
 async function main() {
   // The source of every file, the footnotes moved to the chapters that use
-  // them: Pandoc wrote them all at the end of the last appendix
+  // them: the source has them all at the end of the last appendix
   const sources = new Map<string, string>();
   for (const [file] of FILES) {
     const url = `https://raw.githubusercontent.com/${REPO}/${SOURCE_COMMIT}/quarto/${file}.qmd`;
