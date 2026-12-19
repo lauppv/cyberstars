@@ -5,9 +5,16 @@
       "visible": true,
       "scenario": {
         "seconds": 20,
-        "devices": ["lightSensor", "temperatureSensor", "led"],
+        "devices": ["lightSensor", "temperatureSensor", "led", "bumper", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.3,
+            "r": 0.3
+          }
+        ],
         "power": {
-          "capacity": 0.045
+          "capacity": 0.2
         },
         "temperature": -20,
         "light": [
@@ -16,16 +23,31 @@
             "value": 5
           },
           {
-            "at": 16.2,
+            "at": 18.2,
             "value": 5
           },
           {
-            "at": 16.8,
+            "at": 18.8,
             "value": 70
           }
         ]
       },
       "checks": [
+        {
+          "kind": "distance",
+          "min": 0.4,
+          "label": "Dusty drives to its shelter"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty touches the rock gently"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 3,
+          "label": "Dusty stays parked all night"
+        },
         {
           "kind": "serial",
           "output": "-20\n-20\n-20\nGood morning",
@@ -34,20 +56,20 @@
         {
           "kind": "neverHigh",
           "pin": 13,
-          "to": 16,
+          "to": 18,
           "label": "The lamp is dark all night"
         },
         {
           "kind": "level",
           "pin": 13,
-          "at": 19,
+          "at": 19.8,
           "level": 1,
           "label": "In the morning it is on"
         },
         {
           "kind": "battery",
-          "min": 0.4,
-          "label": "At least 40 percent of the battery is left"
+          "min": 0.1,
+          "label": "At least 10 percent of the battery is left"
         }
       ]
     },
@@ -55,9 +77,16 @@
       "name": "A short night",
       "scenario": {
         "seconds": 10,
-        "devices": ["lightSensor", "temperatureSensor", "led"],
+        "devices": ["lightSensor", "temperatureSensor", "led", "bumper", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.3,
+            "r": 0.3
+          }
+        ],
         "power": {
-          "capacity": 0.045
+          "capacity": 0.2
         },
         "temperature": -31.2,
         "light": [
@@ -66,11 +95,11 @@
             "value": 5
           },
           {
-            "at": 7.2,
+            "at": 8.6,
             "value": 5
           },
           {
-            "at": 7.8,
+            "at": 9.2,
             "value": 70
           }
         ]

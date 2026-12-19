@@ -5,50 +5,55 @@
       "visible": true,
       "scenario": {
         "seconds": 6,
-        "devices": ["button"],
+        "devices": ["button", "motors"],
         "bounce": false,
+        "rocks": [{ "x": 0, "z": 2.4, "r": 0.4 }],
         "presses": [
-          {
-            "at": 0.5,
-            "for": 0.1
-          },
-          {
-            "at": 1.5,
-            "for": 3
-          },
-          {
-            "at": 5,
-            "for": 0.2
-          }
+          { "at": 0.5, "for": 0.1 },
+          { "at": 1.5, "for": 3 },
+          { "at": 5, "for": 0.2 }
         ]
       },
       "checks": [
         {
-          "kind": "serial",
-          "output": "Hello!\nHello!\nHello!",
-          "label": "One line for each press"
-        }
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 2.1,
+          "to": 4.9,
+          "label": "A long press is still one step"
+        },
+        {
+          "kind": "distance",
+          "min": 0.9,
+          "max": 1.4,
+          "label": "Three presses take Dusty three steps"
+        },
+        { "kind": "noCrash", "label": "Dusty stops in front of the rock" }
       ]
     },
     {
-      "name": "The line comes when the press starts",
+      "name": "The step starts with the press",
       "visible": true,
       "scenario": {
-        "seconds": 2,
-        "devices": ["button"],
+        "seconds": 3,
+        "devices": ["button", "motors"],
         "bounce": false,
-        "presses": [
-          {
-            "at": 0.5,
-            "for": 1.5
-          }
-        ]
+        "rocks": [{ "x": 0, "z": 2.4, "r": 0.4 }],
+        "presses": [{ "at": 0.5, "for": 1.5 }]
       },
       "checks": [
         {
-          "kind": "serial",
-          "output": "Hello!",
-          "label": "The line comes while the button is still held"
+          "kind": "level",
+          "pin": 5,
+          "at": 0.6,
+          "level": 1,
+          "label": "Dusty starts its step while the button is still held"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 1.1,
+          "label": "Letting go of the button doesn't move Dusty"
         }
       ]
     },
@@ -56,16 +61,10 @@
       "name": "Nobody presses",
       "scenario": {
         "seconds": 2,
-        "devices": ["button"],
+        "devices": ["button", "motors"],
         "bounce": false
       },
-      "checks": [
-        {
-          "kind": "serial",
-          "output": "",
-          "label": "No press, no line"
-        }
-      ]
+      "checks": [{ "kind": "neverHigh", "pin": 5, "label": "No press, no step" }]
     }
   ]
 }

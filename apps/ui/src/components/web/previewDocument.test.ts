@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { WebFile } from '@cyberstars/shared/webFiles';
-import { buildPreviewPage, srcsetCandidates } from './previewDocument';
+import { buildPreviewPage } from './previewDocument';
 
 const prelude = {
   parentOrigin: 'http://localhost:5173',
@@ -282,19 +282,5 @@ describe('buildPreviewPage', () => {
   it('shows an empty page for a page the site lacks', () => {
     const { doc } = build([{ path: 'index.html', content: '<p>x</p>' }], 'other.html');
     expect(doc.body.textContent).toBe('');
-  });
-});
-
-describe('srcsetCandidates', () => {
-  it('reads each URL to its first space, with what follows it to the next comma', () => {
-    expect(srcsetCandidates(' a.jpg 640w ,b.jpg  2x,c.jpg,, data:image/png;base64,QQ 3x ')).toEqual(
-      [
-        { url: 'a.jpg', descriptor: '640w' },
-        { url: 'b.jpg', descriptor: '2x' },
-        { url: 'c.jpg', descriptor: '' },
-        { url: 'data:image/png;base64,QQ', descriptor: '3x' },
-      ],
-    );
-    expect(srcsetCandidates('')).toEqual([]);
   });
 });

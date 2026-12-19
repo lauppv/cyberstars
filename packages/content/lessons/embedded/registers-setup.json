@@ -1,6 +1,13 @@
 {
-  "seconds": 1,
-  "devices": ["led"],
+  "seconds": 8,
+  "devices": ["led", "bumper", "motors"],
+  "rocks": [
+    {
+      "x": 0,
+      "z": 2.2,
+      "r": 0.4
+    }
+  ],
   "scope": {
     "pins": [13],
     "trigger": {

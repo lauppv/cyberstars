@@ -92,18 +92,43 @@ A program full of 13s is hard to read. So we give the number a name at the top, 
 From then on you write `LED`, and everybody can see what the line is about. In the
 missions, this part is already written for you.
 
+### Dusty's wheels
+
+The motors are wired to pins too, two pins for each side of the rover:
+
+- pins 4 and 7 say which way the left and the right wheels turn: `HIGH` is forward, `LOW`
+  is backward
+- pins 5 and 6 turn the left and the right motor on (`HIGH`) or off (`LOW`)
+
+So driving is nothing new. It is `pinMode` and `digitalWrite`, as for the lamp, only on
+four pins. Writing those eight lines every time would be boring, so in the missions they
+are ready for you, at the bottom of the program, in four functions:
+
+- `wheels(direction, power)` does the four `pinMode`s and the four `digitalWrite`s. The
+  other three call it, so you don't have to.
+- `forward()` starts both wheels forward.
+- `backward()` starts both wheels backward.
+- `stop()` turns both motors off.
+
+The wheels keep doing what the last call said, until you call another one. In Part 3
+you'll make Dusty go slower, faster and around corners.
+
 ---
 
 ## Mission: A Sign of Life
 
-Omar is waiting. Turn Dusty's light on, and leave it on.
+Omar is waiting. To him Dusty is a tiny dot on a photo, among thousands of red rocks. A
+light makes it the only dot that shines, so Omar can follow it.
 
-Press Run to try your program on the board. When the light does what you want, press
-Run Tests.
+`setup()` already calls `forward()`, so Dusty drives away from where it landed. Turn its
+lamp on and leave it on. Write your lines above `forward()`, so the lamp is on before
+Dusty moves.
+
+Press Run to try your program. When Dusty does what you want, press Run Tests.
 
 **Expected result**
 
-The LED goes on as soon as Dusty gets power, and it stays on.
+The LED goes on as soon as Dusty gets power, and it stays on while Dusty drives away.
 
 ```found-in
 Almost every machine has a small light that says it has power.

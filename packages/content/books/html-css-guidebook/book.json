@@ -1,0 +1,910 @@
+{
+  "title": "HTML & CSS Guidebook",
+  "authors": [
+    "Josiah Spence"
+  ],
+  "course": "web-dev",
+  "licence": {
+    "name": "CC BY-NC 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+  },
+  "source": {
+    "url": "https://htmlandcssguidebook.com/",
+    "version": "read on 2026-12-19"
+  },
+  "changes": "converted to web pages; videos and quizzes replaced by links; each long dash written with a comma or a full stop",
+  "chapters": [
+    {
+      "name": "what-is-a-website",
+      "title": "What is a website?",
+      "number": "1",
+      "part": "Introductions",
+      "original": "https://htmlandcssguidebook.com/introductions/what-is-a-website/"
+    },
+    {
+      "name": "html-introduction",
+      "title": "HTML Introduction",
+      "number": "2",
+      "part": "HTML: Content and Structure",
+      "original": "https://htmlandcssguidebook.com/html/html-intro/"
+    },
+    {
+      "name": "file-structure",
+      "title": "File Structure",
+      "number": "3",
+      "part": "HTML: Content and Structure",
+      "original": "https://htmlandcssguidebook.com/html/file-structure/"
+    },
+    {
+      "name": "skeleton-code",
+      "title": "Skeleton Code",
+      "number": "4",
+      "part": "HTML: Content and Structure",
+      "original": "https://htmlandcssguidebook.com/html/skeleton-code/"
+    },
+    {
+      "name": "basic-html-text-elements",
+      "title": "Basic HTML Text Elements",
+      "number": "5",
+      "part": "HTML: Content and Structure",
+      "original": "https://htmlandcssguidebook.com/html/basic-text/"
+    },
+    {
+      "name": "links",
+      "title": "Links",
+      "number": "6",
+      "part": "HTML: Content and Structure",
+      "original": "https://htmlandcssguidebook.com/html/links/"
+    },
+    {
+      "name": "ids-classes",
+      "title": "IDs & Classes",
+      "number": "7",
+      "part": "HTML: Content and Structure",
+      "original": "https://htmlandcssguidebook.com/html/ids-classes/"
+    },
+    {
+      "name": "semantic-elements",
+      "title": "Semantic Elements",
+      "number": "8",
+      "part": "HTML: Content and Structure",
+      "original": "https://htmlandcssguidebook.com/html/html5-semantic/"
+    },
+    {
+      "name": "divs-spans",
+      "title": "Divs & Spans",
+      "number": "9",
+      "part": "HTML: Content and Structure",
+      "original": "https://htmlandcssguidebook.com/html/div-span/"
+    },
+    {
+      "name": "images",
+      "title": "Images",
+      "number": "10",
+      "part": "HTML: Content and Structure",
+      "original": "https://htmlandcssguidebook.com/html/images/"
+    },
+    {
+      "name": "forms",
+      "title": "Forms",
+      "number": "11",
+      "part": "HTML: Content and Structure",
+      "original": "https://htmlandcssguidebook.com/html/forms/"
+    },
+    {
+      "name": "interactive-elements",
+      "title": "Interactive Elements",
+      "number": "12",
+      "part": "HTML: Content and Structure",
+      "original": "https://htmlandcssguidebook.com/html/interactive/"
+    },
+    {
+      "name": "introduction-to-css",
+      "title": "Introduction to CSS",
+      "number": "13",
+      "part": "CSS: Style and Layout",
+      "original": "https://htmlandcssguidebook.com/css/css-intro/"
+    },
+    {
+      "name": "css-selectors",
+      "title": "CSS Selectors",
+      "number": "14",
+      "part": "CSS: Style and Layout",
+      "original": "https://htmlandcssguidebook.com/css/selectors/"
+    },
+    {
+      "name": "common-size-units",
+      "title": "Common Size Units",
+      "number": "15",
+      "part": "CSS: Style and Layout",
+      "original": "https://htmlandcssguidebook.com/css/size-units/"
+    },
+    {
+      "name": "css-color-definitions",
+      "title": "CSS Color Definitions",
+      "number": "16",
+      "part": "CSS: Style and Layout",
+      "original": "https://htmlandcssguidebook.com/css/colors/"
+    },
+    {
+      "name": "typographic-properties",
+      "title": "Typographic Properties",
+      "number": "17",
+      "part": "CSS: Style and Layout",
+      "original": "https://htmlandcssguidebook.com/css/type-css/"
+    },
+    {
+      "name": "styling-lists",
+      "title": "Styling Lists",
+      "number": "18",
+      "part": "CSS: Style and Layout",
+      "original": "https://htmlandcssguidebook.com/css/list-styles/"
+    },
+    {
+      "name": "the-box-model",
+      "title": "The Box Model",
+      "number": "19",
+      "part": "CSS: Style and Layout",
+      "original": "https://htmlandcssguidebook.com/css/box-model/"
+    },
+    {
+      "name": "link-states",
+      "title": "Link States",
+      "number": "20",
+      "part": "CSS: Style and Layout",
+      "original": "https://htmlandcssguidebook.com/css/link-states/"
+    },
+    {
+      "name": "float-clear",
+      "title": "Float & Clear",
+      "number": "21",
+      "part": "CSS: Style and Layout",
+      "original": "https://htmlandcssguidebook.com/css/float-clear/"
+    },
+    {
+      "name": "background-colors-images",
+      "title": "Background Colors & Images",
+      "number": "22",
+      "part": "CSS: Style and Layout",
+      "original": "https://htmlandcssguidebook.com/css/backgrounds/"
+    },
+    {
+      "name": "special-effects",
+      "title": "Special Effects",
+      "number": "23",
+      "part": "CSS: Style and Layout",
+      "original": "https://htmlandcssguidebook.com/css/effects/"
+    },
+    {
+      "name": "fluid-width",
+      "title": "Fluid Width",
+      "number": "24",
+      "part": "CSS: Style and Layout",
+      "original": "https://htmlandcssguidebook.com/css/fluid-width/"
+    },
+    {
+      "name": "responsive-design",
+      "title": "Responsive Design",
+      "number": "25",
+      "part": "CSS: Style and Layout",
+      "original": "https://htmlandcssguidebook.com/css/responsive/"
+    },
+    {
+      "name": "the-display-property",
+      "title": "The Display Property",
+      "number": "26",
+      "part": "CSS: Style and Layout",
+      "original": "https://htmlandcssguidebook.com/css/display/"
+    },
+    {
+      "name": "web-fonts",
+      "title": "Web Fonts",
+      "number": "27",
+      "part": "CSS: Style and Layout",
+      "original": "https://htmlandcssguidebook.com/css/web-fonts/"
+    },
+    {
+      "name": "the-position-property",
+      "title": "The Position Property",
+      "number": "28",
+      "part": "CSS: Style and Layout",
+      "original": "https://htmlandcssguidebook.com/css/position/"
+    },
+    {
+      "name": "css-transitions-animation",
+      "title": "CSS Transitions & Animation",
+      "number": "29",
+      "part": "CSS: Style and Layout",
+      "original": "https://htmlandcssguidebook.com/css/animation/"
+    },
+    {
+      "name": "transform",
+      "title": "Transform",
+      "number": "30",
+      "part": "CSS: Style and Layout",
+      "original": "https://htmlandcssguidebook.com/css/transforms/"
+    },
+    {
+      "name": "flexbox",
+      "title": "Flexbox",
+      "number": "31",
+      "part": "CSS: Style and Layout",
+      "original": "https://htmlandcssguidebook.com/css/flexbox/"
+    },
+    {
+      "name": "grid",
+      "title": "Grid",
+      "number": "32",
+      "part": "CSS: Style and Layout",
+      "original": "https://htmlandcssguidebook.com/css/grid/"
+    },
+    {
+      "name": "advanced-typographic-css",
+      "title": "Advanced Typographic CSS",
+      "number": "33",
+      "part": "CSS: Style and Layout",
+      "original": "https://htmlandcssguidebook.com/css/type-advanced/"
+    },
+    {
+      "name": "variables",
+      "title": "Variables",
+      "number": "34",
+      "part": "CSS: Style and Layout",
+      "original": "https://htmlandcssguidebook.com/css/variables/"
+    },
+    {
+      "name": "css-generated-content",
+      "title": "CSS-Generated Content",
+      "number": "35",
+      "part": "CSS: Style and Layout",
+      "original": "https://htmlandcssguidebook.com/css/pseudo-elements/"
+    },
+    {
+      "name": "styling-a-responsive-nav",
+      "title": "Styling a Responsive Nav",
+      "number": "36",
+      "part": "Advanced / Other",
+      "original": "https://htmlandcssguidebook.com/advanced/responsive-nav/"
+    },
+    {
+      "name": "site-icons-favicons",
+      "title": "Site Icons (Favicons)",
+      "number": "37",
+      "part": "Advanced / Other",
+      "original": "https://htmlandcssguidebook.com/advanced/favicons/"
+    },
+    {
+      "name": "git-github",
+      "title": "Git / Github",
+      "number": "38",
+      "part": "Advanced / Other",
+      "original": "https://htmlandcssguidebook.com/advanced/github/"
+    },
+    {
+      "name": "going-beyond",
+      "title": "Going Beyond",
+      "number": "39",
+      "part": "Advanced / Other",
+      "original": "https://htmlandcssguidebook.com/advanced/beyond/"
+    },
+    {
+      "name": "practical-challenges",
+      "title": "Practical Challenges",
+      "number": "40",
+      "part": "Reference Resources",
+      "original": "https://htmlandcssguidebook.com/reference/challenges/"
+    },
+    {
+      "name": "code-style-guide",
+      "title": "Code Style Guide",
+      "number": "41",
+      "part": "Reference Resources",
+      "original": "https://htmlandcssguidebook.com/reference/styleguide/"
+    },
+    {
+      "name": "glossary",
+      "title": "Glossary",
+      "number": "42",
+      "part": "Reference Resources",
+      "original": "https://htmlandcssguidebook.com/reference/glossary/"
+    },
+    {
+      "name": "website-project-checklist",
+      "title": "Website Project Checklist",
+      "number": "43",
+      "part": "Reference Resources",
+      "original": "https://htmlandcssguidebook.com/reference/checklist/"
+    },
+    {
+      "name": "reference-index",
+      "title": "Reference Index",
+      "number": "44",
+      "part": "Reference Resources",
+      "original": "https://htmlandcssguidebook.com/reference/reference-index/"
+    }
+  ],
+  "lessons": [
+    {
+      "lesson": "first-page",
+      "chapter": "html-introduction",
+      "section": "elements"
+    },
+    {
+      "lesson": "attributes-and-lang",
+      "chapter": "html-introduction",
+      "section": "attributes"
+    },
+    {
+      "lesson": "second-page",
+      "chapter": "file-structure",
+      "section": "home-page"
+    },
+    {
+      "lesson": "page-frame",
+      "chapter": "skeleton-code",
+      "section": "overview"
+    },
+    {
+      "lesson": "any-letter",
+      "chapter": "skeleton-code",
+      "section": "meta"
+    },
+    {
+      "lesson": "viewport",
+      "chapter": "skeleton-code",
+      "section": "meta"
+    },
+    {
+      "lesson": "page-title",
+      "chapter": "skeleton-code",
+      "section": "title"
+    },
+    {
+      "lesson": "headings",
+      "chapter": "basic-html-text-elements",
+      "section": "headings"
+    },
+    {
+      "lesson": "headings-by-meaning",
+      "chapter": "basic-html-text-elements",
+      "section": "headings"
+    },
+    {
+      "lesson": "paragraphs",
+      "chapter": "basic-html-text-elements",
+      "section": "paragraph-and-small"
+    },
+    {
+      "lesson": "bold-italic-and-friends",
+      "chapter": "basic-html-text-elements",
+      "section": "strong-and-emphasis"
+    },
+    {
+      "lesson": "more-text-tags",
+      "chapter": "basic-html-text-elements",
+      "section": "strong-and-emphasis"
+    },
+    {
+      "lesson": "lists",
+      "chapter": "basic-html-text-elements",
+      "section": "lists"
+    },
+    {
+      "lesson": "ordered-lists",
+      "chapter": "basic-html-text-elements",
+      "section": "lists"
+    },
+    {
+      "lesson": "paragraphs-and-line-breaks",
+      "chapter": "basic-html-text-elements",
+      "section": "breaking-elements"
+    },
+    {
+      "lesson": "line-breaks",
+      "chapter": "basic-html-text-elements",
+      "section": "breaking-elements"
+    },
+    {
+      "lesson": "links",
+      "chapter": "links",
+      "section": "absolute-links"
+    },
+    {
+      "lesson": "paths",
+      "chapter": "links",
+      "section": "relative-links"
+    },
+    {
+      "lesson": "jump-links",
+      "chapter": "links",
+      "section": "anchor-links"
+    },
+    {
+      "lesson": "email-links",
+      "chapter": "links",
+      "section": "email-links"
+    },
+    {
+      "lesson": "new-tab-links",
+      "chapter": "links",
+      "section": "optional-attributes"
+    },
+    {
+      "lesson": "class-or-id",
+      "chapter": "ids-classes",
+      "section": "usage-rules"
+    },
+    {
+      "lesson": "ids",
+      "chapter": "ids-classes",
+      "section": "ids"
+    },
+    {
+      "lesson": "landmarks",
+      "chapter": "semantic-elements"
+    },
+    {
+      "lesson": "header-and-footer",
+      "chapter": "semantic-elements",
+      "section": "header"
+    },
+    {
+      "lesson": "main-element",
+      "chapter": "semantic-elements",
+      "section": "main"
+    },
+    {
+      "lesson": "article-element",
+      "chapter": "semantic-elements",
+      "section": "article"
+    },
+    {
+      "lesson": "section-element",
+      "chapter": "semantic-elements",
+      "section": "section"
+    },
+    {
+      "lesson": "aside-element",
+      "chapter": "semantic-elements",
+      "section": "aside"
+    },
+    {
+      "lesson": "nav",
+      "chapter": "semantic-elements",
+      "section": "nav"
+    },
+    {
+      "lesson": "figure-and-figcaption",
+      "chapter": "semantic-elements",
+      "section": "figure--figcaption"
+    },
+    {
+      "lesson": "div-and-span",
+      "chapter": "divs-spans",
+      "section": "div-versus-span"
+    },
+    {
+      "lesson": "span",
+      "chapter": "divs-spans",
+      "section": "div-versus-span"
+    },
+    {
+      "lesson": "images-and-alt",
+      "chapter": "images",
+      "section": "the-image-element"
+    },
+    {
+      "lesson": "alt-text",
+      "chapter": "images",
+      "section": "the-image-element"
+    },
+    {
+      "lesson": "image-size",
+      "chapter": "images",
+      "section": "the-image-element"
+    },
+    {
+      "lesson": "forms",
+      "chapter": "forms",
+      "section": "the-form-element"
+    },
+    {
+      "lesson": "form-action",
+      "chapter": "forms",
+      "section": "the-form-element"
+    },
+    {
+      "lesson": "text-fields",
+      "chapter": "forms",
+      "section": "the-input-element"
+    },
+    {
+      "lesson": "input-types",
+      "chapter": "forms",
+      "section": "the-input-element"
+    },
+    {
+      "lesson": "number-fields",
+      "chapter": "forms",
+      "section": "the-input-element"
+    },
+    {
+      "lesson": "textareas",
+      "chapter": "forms",
+      "section": "the-textarea-element"
+    },
+    {
+      "lesson": "select-lists",
+      "chapter": "forms",
+      "section": "select--option"
+    },
+    {
+      "lesson": "field-names",
+      "chapter": "forms",
+      "section": "the-name-attribute"
+    },
+    {
+      "lesson": "labels",
+      "chapter": "forms",
+      "section": "the-label-element"
+    },
+    {
+      "lesson": "button-types",
+      "chapter": "forms",
+      "section": "submit-buttons"
+    },
+    {
+      "lesson": "placeholder",
+      "chapter": "forms",
+      "section": "additional-attributes"
+    },
+    {
+      "lesson": "required-fields",
+      "chapter": "forms",
+      "section": "additional-attributes"
+    },
+    {
+      "lesson": "what-is-css",
+      "chapter": "introduction-to-css",
+      "section": "css-files"
+    },
+    {
+      "lesson": "css-rules",
+      "chapter": "introduction-to-css",
+      "section": "syntax"
+    },
+    {
+      "lesson": "two-rules",
+      "chapter": "introduction-to-css",
+      "section": "the-cascade"
+    },
+    {
+      "lesson": "cascade-specificity-inheritance",
+      "chapter": "introduction-to-css",
+      "section": "the-cascade"
+    },
+    {
+      "lesson": "order-wins",
+      "chapter": "introduction-to-css",
+      "section": "the-cascade"
+    },
+    {
+      "lesson": "inheritance",
+      "chapter": "introduction-to-css",
+      "section": "the-cascade"
+    },
+    {
+      "lesson": "browser-styles",
+      "chapter": "introduction-to-css",
+      "section": "default-styles"
+    },
+    {
+      "lesson": "selectors",
+      "chapter": "css-selectors",
+      "section": "class-selector"
+    },
+    {
+      "lesson": "combinators",
+      "chapter": "css-selectors",
+      "section": "decendant-combinator"
+    },
+    {
+      "lesson": "attribute-selectors",
+      "chapter": "css-selectors",
+      "section": "attribute-selector"
+    },
+    {
+      "lesson": "child-combinator",
+      "chapter": "css-selectors",
+      "section": "advanced-selectors"
+    },
+    {
+      "lesson": "sibling-combinators",
+      "chapter": "css-selectors",
+      "section": "advanced-selectors"
+    },
+    {
+      "lesson": "first-last-nth",
+      "chapter": "css-selectors",
+      "section": "advanced-selectors"
+    },
+    {
+      "lesson": "units",
+      "chapter": "common-size-units",
+      "section": "pixels"
+    },
+    {
+      "lesson": "rem",
+      "chapter": "common-size-units",
+      "section": "rems"
+    },
+    {
+      "lesson": "hex-colors",
+      "chapter": "css-color-definitions",
+      "section": "hexadecimal"
+    },
+    {
+      "lesson": "rgb-and-alpha",
+      "chapter": "css-color-definitions",
+      "section": "rgb--rgba"
+    },
+    {
+      "lesson": "colors",
+      "chapter": "css-color-definitions",
+      "section": "named-colors"
+    },
+    {
+      "lesson": "text-and-fonts",
+      "chapter": "typographic-properties",
+      "section": "font-family"
+    },
+    {
+      "lesson": "weight-and-style",
+      "chapter": "typographic-properties",
+      "section": "font-weight"
+    },
+    {
+      "lesson": "text-spacing",
+      "chapter": "typographic-properties",
+      "section": "line-height"
+    },
+    {
+      "lesson": "nested-lists",
+      "chapter": "styling-lists",
+      "section": "nested-lists"
+    },
+    {
+      "lesson": "box-model",
+      "chapter": "the-box-model"
+    },
+    {
+      "lesson": "box-sizing-and-sizes",
+      "chapter": "the-box-model",
+      "section": "width--height"
+    },
+    {
+      "lesson": "margins",
+      "chapter": "the-box-model",
+      "section": "margin"
+    },
+    {
+      "lesson": "one-side-or-four",
+      "chapter": "the-box-model",
+      "section": "margin"
+    },
+    {
+      "lesson": "margins-and-centering",
+      "chapter": "the-box-model",
+      "section": "horizontal-centering-with-margin"
+    },
+    {
+      "lesson": "borders",
+      "chapter": "the-box-model",
+      "section": "border"
+    },
+    {
+      "lesson": "one-border",
+      "chapter": "the-box-model",
+      "section": "border"
+    },
+    {
+      "lesson": "border-box",
+      "chapter": "the-box-model",
+      "section": "box-sizing"
+    },
+    {
+      "lesson": "pseudo-classes",
+      "chapter": "link-states",
+      "section": "hover"
+    },
+    {
+      "lesson": "focus",
+      "chapter": "link-states",
+      "section": "focus"
+    },
+    {
+      "lesson": "background-color",
+      "chapter": "background-colors-images",
+      "section": "background-color"
+    },
+    {
+      "lesson": "backgrounds-and-gradients",
+      "chapter": "background-colors-images",
+      "section": "background-image"
+    },
+    {
+      "lesson": "shadows",
+      "chapter": "special-effects",
+      "section": "box-shadow"
+    },
+    {
+      "lesson": "borders-radius-shadows",
+      "chapter": "special-effects",
+      "section": "rounded-corners"
+    },
+    {
+      "lesson": "images-that-fit",
+      "chapter": "fluid-width",
+      "section": "max-width--min-width"
+    },
+    {
+      "lesson": "min-and-max",
+      "chapter": "fluid-width",
+      "section": "max-width--min-width"
+    },
+    {
+      "lesson": "mobile-first",
+      "chapter": "responsive-design",
+      "section": "mobile-first"
+    },
+    {
+      "lesson": "media-queries",
+      "chapter": "responsive-design",
+      "section": "media-queries"
+    },
+    {
+      "lesson": "breakpoints",
+      "chapter": "responsive-design",
+      "section": "media-queries"
+    },
+    {
+      "lesson": "layout-by-width",
+      "chapter": "responsive-design",
+      "section": "media-queries"
+    },
+    {
+      "lesson": "display",
+      "chapter": "the-display-property"
+    },
+    {
+      "lesson": "inline-and-block",
+      "chapter": "the-display-property",
+      "section": "block"
+    },
+    {
+      "lesson": "position-relative",
+      "chapter": "the-position-property",
+      "section": "relative"
+    },
+    {
+      "lesson": "position-absolute",
+      "chapter": "the-position-property",
+      "section": "absolute"
+    },
+    {
+      "lesson": "position-fixed",
+      "chapter": "the-position-property",
+      "section": "fixed"
+    },
+    {
+      "lesson": "transitions",
+      "chapter": "css-transitions-animation",
+      "section": "transitions"
+    },
+    {
+      "lesson": "transition-timing",
+      "chapter": "css-transitions-animation",
+      "section": "transitions"
+    },
+    {
+      "lesson": "keyframes",
+      "chapter": "css-transitions-animation",
+      "section": "keyframe-animation"
+    },
+    {
+      "lesson": "translate",
+      "chapter": "transform",
+      "section": "common-transform-functions"
+    },
+    {
+      "lesson": "rotate-and-scale",
+      "chapter": "transform",
+      "section": "common-transform-functions"
+    },
+    {
+      "lesson": "display-flex",
+      "chapter": "flexbox",
+      "section": "activating-flexbox"
+    },
+    {
+      "lesson": "flex-direction",
+      "chapter": "flexbox",
+      "section": "flex-direction"
+    },
+    {
+      "lesson": "justify-content",
+      "chapter": "flexbox",
+      "section": "justify-content"
+    },
+    {
+      "lesson": "margin-auto",
+      "chapter": "flexbox",
+      "section": "margin-auto"
+    },
+    {
+      "lesson": "align-items",
+      "chapter": "flexbox",
+      "section": "align-items"
+    },
+    {
+      "lesson": "display-grid",
+      "chapter": "grid",
+      "section": "activating-grid"
+    },
+    {
+      "lesson": "fr-unit",
+      "chapter": "grid",
+      "section": "grid-template"
+    },
+    {
+      "lesson": "grid-rows",
+      "chapter": "grid",
+      "section": "grid-template"
+    },
+    {
+      "lesson": "repeat",
+      "chapter": "grid",
+      "section": "grid-template"
+    },
+    {
+      "lesson": "gap",
+      "chapter": "grid",
+      "section": "grid-gap"
+    },
+    {
+      "lesson": "grid-cell-align",
+      "chapter": "grid",
+      "section": "justify-items"
+    },
+    {
+      "lesson": "grid-span",
+      "chapter": "grid",
+      "section": "positioning-grid-children"
+    },
+    {
+      "lesson": "grid-lines",
+      "chapter": "grid",
+      "section": "positioning-grid-children"
+    },
+    {
+      "lesson": "custom-properties",
+      "chapter": "variables",
+      "section": "defining-variables"
+    },
+    {
+      "lesson": "theme-variables",
+      "chapter": "variables",
+      "section": "redefining-and-overriding"
+    },
+    {
+      "lesson": "pseudo-elements",
+      "chapter": "css-generated-content",
+      "section": "pseudo-elements"
+    },
+    {
+      "lesson": "more-pseudo-elements",
+      "chapter": "css-generated-content",
+      "section": "pseudo-elements"
+    }
+  ]
+}

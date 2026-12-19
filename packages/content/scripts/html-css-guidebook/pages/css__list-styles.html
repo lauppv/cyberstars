@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="en-us"><head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<meta name="Description" content="By default, list items have either bullets or numbers, depending on the list type. However, CSS offers a number of techniques for customizing the style and positioning of list item markers.">
+	<title>Styling Lists</title>
+
+	<!-- Favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/site.webmanifest">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ffa07a">
+	<meta name="msapplication-TileColor" content="#ffa07a">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/style.css">
+
+	
+
+  </head>
+
+<body>
+	<header class="site-header">
+		
+	<a class='logo' href='/'>
+
+		<svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 416.67">
+			<title>HTML and CSS Guidebook Icon</title>
+			<path class="cls-1" d="M58.68,41.67C26.27,41.67,0,63,0,89.29S26.27,136.9,58.68,136.9H427.25V41.67Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,148.81C26.27,148.81,0,170.13,0,196.43s26.27,47.62,58.68,47.62H357.14V148.81Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,256C26.27,256,0,277.27,0,303.57s26.27,47.62,58.68,47.62H428.57V256Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,363.1C26.27,363.1,0,384.42,0,410.71s26.27,47.62,58.68,47.62H500V363.1Z" transform="translate(0 -41.67)"></path>
+		</svg>
+
+		<span>HTML &amp; CSS Guidebook</span>
+	</a>
+		
+</header>
+
+	<main>
+		<article id="app">
+
+			<header>
+
+				<h1 id="styling-lists">Styling Lists</h1>
+
+				<p>By default, list items have either bullets or numbers, depending on the list type. However, CSS offers a number of techniques for customizing the <strong>style</strong> and <strong>positioning</strong> of list item markers.</p>
+
+				
+
+					<nav class="page-nav">
+						<h2 id="on-this-page">On This Page</h2>
+							
+						
+							
+							<ul class="page-nav-listing ">
+							
+								<li><a href="/css/list-styles/#list-style-type">List Style Type</a></li>
+							
+						
+							
+								<li><a href="/css/list-styles/#nested-lists">Nested Lists</a></li>
+							
+						
+							
+								<li><a href="/css/list-styles/#default-padding">Default Padding</a></li>
+							
+						
+							
+								<li><a href="/css/list-styles/#list-style-position">List Style Position</a></li>
+							
+						
+							
+								<li><a href="/css/list-styles/#practice-exercise">Practice Exercise</a></li>
+							
+						
+							
+								<li><a href="/css/list-styles/#resource-links">Resource Links</a></li>
+							
+							</ul>
+							
+						
+					</nav>
+
+				
+
+			</header>
+
+			
+<h2 id="list-style-type">List Style Type</h2>
+
+<p>The <code>list-style-type</code> property determines what style of bullet or numeric indicator is applied to each list item. This property will work if applied to the list as a whole (<code>ul</code> or <code>ol</code>), or if it is applied directly to the list items (<code>li</code>). Some common possible values are:</p>
+
+<ul>
+	<li style="list-style-type: disc"><code>disc</code>: The default value. A filled circle.</li>
+	<li style="list-style-type: none"><code>none</code>: No marker is shown.</li>
+	<li style="list-style-type: circle"><code>circle</code>: A hollow circle.</li>
+	<li style="list-style-type: square"><code>square</code>: A filled square.</li>
+	<li style="list-style-type: decimal"><code>decimal</code>: Decimal numbers, counting up from 1.</li>
+	<li style="list-style-type: decimal-leading-zero"><code>decimal-leading-zero</code>: Decimal numbers with a leading zero, counting up from 01.</li>
+	<li style="list-style-type: upper-roman"><code>upper-roman</code>: Uppercase roman numerals, counting up from I.</li>
+	<li style="list-style-type: lower-roman"><code>lower-roman</code>: Lowercase roman numerals, counting up from i.</li>
+	<li style="list-style-type: upper-latin"><code>upper-latin</code>: Uppercase alphabetical letters, counting up from A.</li>
+	<li style="list-style-type: lower-latin"><code>lower-latin</code>: Lowercase alphabetical letters, counting up from a.</li>
+</ul>
+
+<h2 id="nested-lists">Nested Lists</h2>
+
+<p>By default, a list nested inside another list receives different bullets/numbers from the parent list. This is great for creating visual distinction between the different levels of hierarchy. To create custom nested list styles, you can use a decendant selector. <code>ul ul</code> selects for any list inside another list. And <code>ul ul ul</code> selects for any list nested at least two deep. And so on.</p>
+
+<pen-demo html-code="<ul>
+
+<li>List Item</li>
+
+	<li>List Item
+
+		<ul>
+
+			<li>Nested List Item</li>
+
+			<li>Nested List Item</li>
+
+			<li>Nested List Item</li>
+
+		</ul>
+
+	</li>
+
+	<li>List Item</li>
+
+</ul>
+
+<ol>
+
+	<li>List Item</li>
+
+	<li>List Item
+
+		<ol>
+
+			<li>Nested List Item</li>
+
+			<li>Nested List Item</li>
+
+			<li>Nested List Item</li>
+
+		</ol>
+
+	</li>
+
+	<li>List Item</li>
+
+</ol>" css-code="ul {
+	list-style-type: square;
+}
+
+ul ul {
+	list-style-type: circle;
+}
+
+ol {
+	list-style-type: upper-roman;
+}
+
+ol ol {
+	list-style-type: lower-roman;
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">In the example above, try out different values for <code>list-style-type</code> for the different lists. Can you figure out how to make only the nested <code>ol</code> show decimal numbers?</p>
+
+<h2 id="default-padding">Default Padding</h2>
+
+<p>By default, lists have a certain amount of <code>padding-left</code>, which is responsible for the indentation of the text. And, by default, the bullet sits inside of the padded area. If you wish to remove or adjust the indentation, you can simply apply a custom value, e.g. <code>padding-left: 0;</code></p>
+
+<h2 id="list-style-position">List Style Position</h2>
+
+<p>By default, the bullets / numeric indicator associated with list items are placed outside the layout, to the left of the alignment of the text. However, this can be changed using the <code>list-style-position</code> property. The default value is <code>outside</code>. By changing the value to <code>inside</code>, the bullets / indicators are treated like a part of the text. This is perhaps best understood by example:</p>
+
+<pen-demo html-code="<h2>Position Outside (default)</h2>
+
+<ul>
+
+	<li>“But now,&quot; says the Once-ler, &quot;now that you are here, the word of the Lorax seems perfectly clear. Unless someone like you cares a whole awful lot, nothing is going to get better. It is not.”</li>
+
+	<li>Catch! calls the Once-ler. He lets something fall. It is a Truffula Seed. It is the last one of all! You are in charge of the last of the Truffula Seeds. And Truffula Trees are what everyone needs.</li>
+
+</ul>
+
+<h2>Position Inside</h2>
+
+<ul class=&quot;inside-list&quot;>
+
+	<li>“But now,&quot; says the Once-ler, &quot;now that you are here, the word of the Lorax seems perfectly clear. Unless someone like you cares a whole awful lot, nothing is going to get better. It is not.”</li>
+
+	<li>Catch! calls the Once-ler. He lets something fall. It is a Truffula Seed. It is the last one of all! You are in charge of the last of the Truffula Seeds. And Truffula Trees are what everyone needs.</li>
+
+</ul>" css-code=".inside-list {
+	list-style-position: inside;
+}" selected-tab="css"></pen-demo>
+
+
+<h2 id="practice-exercise">Practice Exercise</h2>
+
+<div class="lesson-quiz-container">
+  <div class="quiz-link-wrapper">
+    <a class='quiz-link' href='/quizzes/css-list-styles' target='_blank'>
+      Open exercise in a new tab 
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0z" fill="none"></path><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"></path></svg>
+    </a>
+  </div>
+
+	<div class="lesson-quiz">
+		<iframe src="/quizzes/css-list-styles.html" title="Practice Exercise" name="lesson-quiz" loading="lazy" scrolling="no" allowfullscreen=""></iframe>
+	</div>
+
+</div>
+
+<h2 id="resource-links">Resource Links</h2>
+
+<ul>
+	<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Lists_and_Counters">MDN CSS for Lists Documentation</a></li>
+	<li><a href="https://www.smashingmagazine.com/2019/07/css-lists-markers-counters/">All About CSS Lists, Markers, And Counters</a></li>
+</ul>
+
+			<nav class="chapter-nav">
+
+				<ol>
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="prev-chapter">
+								<div>Previous Chapter:</div>
+								<a href="/css/type-css/">17: Typographic Properties</a>
+							</li>
+
+					
+
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="next-chapter">
+								<div>Next Chapter:</div>
+								<a href="/css/box-model/">19: The Box Model</a>
+							</li>
+
+					
+
+				</ol>
+
+			</nav>
+
+		</article>
+	</main>
+
+	
+
+	<!--Scripts-->
+	<script src="/dependencies/compressed.js"></script>
+	<script src="/dependencies/xml.js"></script>
+	<script src="/dependencies/css.js"></script>
+	<script src="/dependencies/htmlmixed.js"></script>
+	<script src="/js/scripts-dist.js"></script>
+
+
+</body></html>

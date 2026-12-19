@@ -1,0 +1,861 @@
+{
+  "introduction": [
+    [
+      "of constructing a *program*—a set of precise",
+      "of constructing a *program*, a set of precise"
+    ],
+    [
+      "get over that fact—and maybe even enjoy the rigor of thinking in terms that dumb machines can deal with—programming can be rewarding.",
+      "get over that fact, and maybe even enjoy the rigor of thinking in terms that dumb machines can deal with, programming can be rewarding."
+    ],
+    [
+      "every modern web browser—and is thus available",
+      "every modern web browser, and is thus available"
+    ],
+    ["capabilities. You are fine—you just need to", "capabilities. You are fine. You just need to"],
+    ["program to a machine—lots of separate parts", "program to a machine. Lots of separate parts"],
+    ["is not only boring—it is ineffective. New", "is not only boring, it is ineffective. New"],
+    [
+      "back and forth anymore—the `while` construct takes",
+      "back and forth anymore. The `while` construct takes"
+    ],
+    [
+      "modern web applications possible—that is, applications with",
+      "modern web applications possible, that is, applications with"
+    ],
+    [
+      "can be used interchangeably—they are two names",
+      "can be used interchangeably. They are two names"
+    ],
+    [
+      "glance over the examples—read them attentively and",
+      "glance over the examples. Read them attentively and"
+    ],
+    [
+      "code in the book—and to experiment with it—is to look it",
+      "code in the book, and to experiment with it, is to look it"
+    ]
+  ],
+  "values-types-and-operators": [
+    ["data, create new data—but that which isn’t", "data, create new data, but that which isn’t"],
+    ["a sea of bits—an ocean of them.", "a sea of bits, an ocean of them."],
+    [
+      "*overflow* such small numbers—to end up with",
+      "*overflow* such small numbers, to end up with"
+    ],
+    [
+      "9 quadrillion (15 zeros)—which is still pleasantly",
+      "9 quadrillion (15 zeros), which is still pleasantly"
+    ],
+    [
+      "more characters than that—about twice as many,",
+      "more characters than that, about twice as many,"
+    ],
+    [
+      "add, but to *concatenate*—to glue two strings",
+      "add, but to *concatenate*, to glue two strings"
+    ],
+    ["very much the same—the only difference lies", "very much the same. The only difference lies"],
+    [
+      "value given to it—`!true` produces `false` and",
+      "value given to it. `!true` produces `false` and"
+    ],
+    [
+      "matter what `X` is—even if it’s a piece of program that does something *terrible*—the result will be",
+      "matter what `X` is, even if it’s a piece of program that does something *terrible*, the result will be"
+    ]
+  ],
+  "program-structure": [
+    [
+      "human languages are nested—a subsentence can contain",
+      "human languages are nested. A subsentence can contain"
+    ],
+    [
+      "values; they *grasp* them—two bindings can refer",
+      "values; they *grasp* them. Two bindings can refer"
+    ],
+    [
+      "part of binding names—`catch22` is a valid name, for example—but the name must",
+      "part of binding names (`catch22` is a valid name, for example), but the name must"
+    ],
+    ["this in real code—but that would have", "this in real code, but that would have"],
+    [
+      "spaces are not required—the computer will accept",
+      "spaces are not required. The computer will accept"
+    ],
+    [
+      "block, but tastes differ—some people use four",
+      "block, but tastes differ. Some people use four"
+    ],
+    [
+      "languages) is somewhat awkward—a chain of `if`",
+      "languages) is somewhat awkward. A chain of `if`"
+    ],
+    ["weather). Be careful, though—it is easy to", "weather). Be careful, though. It is easy to"],
+    [
+      "follow the final style—they capitalize every word",
+      "follow the final style. They capitalize every word"
+    ]
+  ],
+  "functions": [
+    ["is the whole program—you can refer to", "is the whole program. You can refer to"],
+    [
+      "some isolation between functions—each function call acts",
+      "some isolation between functions. Each function call acts"
+    ],
+    [
+      "in which they appear—or throughout the global",
+      "in which they appear, or throughout the global"
+    ],
+    ["have the same name—in that case, code", "have the same name. In that case, code"],
+    [
+      "For example, this function—which outputs the ingredients needed to make a batch of hummus—has another function inside",
+      "For example, this function, which outputs the ingredients needed to make a batch of hummus, has another function inside"
+    ],
+    ["other values can do—you can use it", "other values can do. You can use it"],
+    ["place that called it—line 4. The line", "place that called it, line 4. The line"],
+    [
+      "that it is possible—likely, even—that you’ll accidentally pass",
+      "that it is possible (likely, even) that you’ll accidentally pass"
+    ],
+    ["works as you’d hope—both instances of the", "works as you’d hope. Both instances of the"],
+    [
+      "This feature—being able to reference a specific instance of a local binding in an enclosing scope—is called *closure*. A",
+      "This feature, being able to reference a specific instance of a local binding in an enclosing scope, is called *closure*. A"
+    ],
+    [
+      "that it’s too slow—which it usually isn’t since most code simply isn’t executed often enough to take any significant amount of time—you can measure afterward",
+      "that it’s too slow (which it usually isn’t since most code simply isn’t executed often enough to take any significant amount of time), you can measure afterward"
+    ],
+    [
+      "search has more luck—its first recursive call,",
+      "search has more luck. Its first recursive call,"
+    ],
+    [
+      "function of two arguments—the number of cows",
+      "function of two arguments, the number of cows"
+    ],
+    [
+      "It conflates three things—printing, zero-padding, and adding a label—into a single function.",
+      "It conflates three things (printing, zero-padding, and adding a label) into a single function."
+    ],
+    ["any real work done—you’ll be too busy", "any real work done. You’ll be too busy"],
+    [
+      "effects from other code—for example, it doesn’t",
+      "effects from other code. For example, it doesn’t"
+    ],
+    [
+      "with `var` behave differently—they end up in",
+      "with `var` behave differently. They end up in"
+    ]
+  ],
+  "data-structures-objects-and-arrays": [
+    [
+      "us to group values—including other objects—to build more complex",
+      "us to group values, including other objects, to build more complex"
+    ],
+    [
+      "get creative with strings—after all, strings can have any length, so we can put a lot of data into them—and use `\"2 3",
+      "get creative with strings (after all, strings can have any length, so we can put a lot of data into them) and use `\"2 3"
+    ],
+    [
+      "a property on `value`—but not necessarily the",
+      "a property on `value`, but not necessarily the"
+    ],
+    [
+      "like valid binding names—starting with a letter",
+      "like valid binding names, starting with a letter"
+    ],
+    [
+      "are common in programming—you might remember the",
+      "are common in programming. You might remember the"
+    ],
+    ["number or a string—each entry needs to", "number or a string. Each entry needs to"],
+    [
+      "a shorthand arrow function—you can’t write `n",
+      "a shorthand arrow function. You can’t write `n"
+    ],
+    [
+      "tentacle model of bindings—property bindings are similar.",
+      "tentacle model of bindings, property bindings are similar."
+    ],
+    [
+      "an array of strings—the object’s property names:",
+      "an array of strings, the object’s property names:"
+    ],
+    [
+      "Booleans, are all *immutable*—it is impossible to",
+      "Booleans, are all *immutable*. It is impossible to"
+    ],
+    ["means the same thing—if a property name", "means the same thing. If a property name"],
+    [
+      "evening at 10 p.m.—or sometimes the next morning, after climbing down from the top shelf of his bookcase—Jacques records the day:",
+      "evening at 10 p.m. (or sometimes the next morning, after climbing down from the top shelf of his bookcase), Jacques records the day:"
+    ],
+    ["two are perfectly related—if you know one,", "two are perfectly related. If you know one,"],
+    ["related but are opposites—when one is true,", "related but are opposites. When one is true,"],
+    ["10th grade math class—hold on! I do", "10th grade math class, hold on! I do"],
+    [
+      "pages of cryptic notation—it’s just this one",
+      "pages of cryptic notation. It’s just this one"
+    ],
+    [
+      "common in classical JavaScript—going over arrays one",
+      "common in classical JavaScript. Going over arrays one"
+    ],
+    ["requested value was found—or -1 if it", "requested value was found, or -1 if it"],
+    [
+      "`let` or `const` but—perversely—not for standard bindings",
+      "`let` or `const` but (perversely) not for standard bindings"
+    ],
+    [
+      "The number π (pi)—or at least the closest approximation that fits in a JavaScript number—is available as `Math.PI`.",
+      "The number π (pi), or at least the closest approximation that fits in a JavaScript number, is available as `Math.PI`."
+    ],
+    [
+      "computers are deterministic machines—they always react the same way if given the same input—it is possible to",
+      "computers are deterministic machines (they always react the same way if given the same input), it is possible to"
+    ],
+    ["*elements* of the array—that is, `let n00", "*elements* of the array, that is, `let n00"],
+    [
+      "bits holding the *addresses*—the place in memory—of their contents. An",
+      "bits holding the *addresses* (the place in memory) of their contents. An"
+    ],
+    [
+      "data expressions are allowed—no function calls, bindings, or anything that involves actual computation.",
+      "data expressions are allowed (no function calls, bindings, or anything that involves actual computation)."
+    ],
+    [
+      "writing two separate loops—one for counting up and one for counting down—because the comparison that",
+      "writing two separate loops, one for counting up and one for counting down, because the comparison that"
+    ],
+    [
+      "`Math.floor` to round down—you don’t need to",
+      "`Math.floor` to round down. You don’t need to"
+    ]
+  ],
+  "higher-order-functions": [
+    [
+      "different scripts—Latin, Greek, Arabic, ancient Egyptian, and others](",
+      "different scripts (Latin, Greek, Arabic, ancient Egyptian, and others)]("
+    ],
+    ["program is also big—even bigger than the", "program is also big, even bigger than the"],
+    ["of the first recipe—work out the precise", "of the first recipe, work out the precise"],
+    ["like a `for` loop—it first describes the", "like a `for` loop. It first describes the"],
+    [
+      "a dataset about scripts—writing systems such as",
+      "a dataset about scripts, writing systems such as"
+    ],
+    [
+      "“gap” in the computation—the process of deciding",
+      "“gap” in the computation, the process of deciding"
+    ],
+    [
+      "out of the loop—with `break` or `return`—as soon as it",
+      "out of the loop (with `break` or `return`) as soon as it"
+    ]
+  ],
+  "the-secret-life-of-objects": [
+    [
+      "worry about all that—they have to understand",
+      "worry about all that. They have to understand"
+    ],
+    [
+      "called as a method—looked up as a property and immediately called, as in `object.method()`—the binding called `this`",
+      "called as a method (looked up as a property and immediately called, as in `object.method()`), the binding called `this`"
+    ],
+    [
+      "Arrow functions are different—they do not bind",
+      "Arrow functions are different. They do not bind"
+    ],
+    [
+      "apply only to itself—in this case its type—and derives shared properties",
+      "apply only to itself (in this case its type) and derives shared properties"
+    ],
+    [
+      "a type of object—what methods and properties",
+      "a type of object, what methods and properties"
+    ],
+    [
+      "calling `.join(\",\")` on it—it puts commas between",
+      "calling `.join(\",\")` on it. It puts commas between"
+    ],
+    [
+      "be converted to strings—such as objects—you cannot use an",
+      "be converted to strings, such as objects, you cannot use an"
+    ],
+    [
+      "have a certain interface—in this case, a `toString` method—any kind of object",
+      "have a certain interface (in this case, a `toString` method), any kind of object"
+    ],
+    [
+      "call most array methods—such as `Array.prototype.forEach`—on anything that provides",
+      "call most array methods, such as `Array.prototype.forEach`, on anything that provides"
+    ],
+    [
+      "another case of polymorphism—such loops expect the",
+      "another case of polymorphism. Such loops expect the"
+    ],
+    [
+      "created symbols are unique—you cannot create the",
+      "created symbols are unique. You cannot create the"
+    ],
+    [
+      "no meaning beyond that—multiple symbols may have",
+      "no meaning beyond that. Multiple symbols may have"
+    ],
+    ["class, not an instance—there is no instance", "class, not an instance. There is no instance"],
+    ["length of the vector—that is, the distance", "length of the vector, that is, the distance"],
+    [
+      "other values with those—it just tracks which",
+      "other values with those. It just tracks which"
+    ],
+    ["a set only once—adding it again doesn’t", "a set only once. Adding it again doesn’t"]
+  ],
+  "project-a-robot": [
+    [
+      "from the road strings—which have the form `\"Start-End\"`)—to two-element",
+      "from the road strings (which have the form `\"Start-End\"`) to two-element"
+    ],
+    ["new set of parcels—parcels that the robot", "new set of parcels. Parcels that the robot"],
+    ["need to be delivered—that is, they need", "need to be delivered, that is, they need"],
+    [
+      "on them in isolation—moving to Alice’s house",
+      "on them in isolation. Moving to Alice’s house"
+    ],
+    ["between 0 and 1—but always below 1.", "between 0 and 1, but always below 1."],
+    [
+      "the same place twice—those are definitely not",
+      "the same place twice. Those are definitely not"
+    ],
+    ["in the right order—the places that were", "in the right order. The places that were"]
+  ],
+  "bugs-and-errors": [
+    [
+      "process of finding mistakes—bugs—in programs is called",
+      "process of finding mistakes (bugs) in programs is called"
+    ],
+    ["to test this theory—or, if you don’t", "to test this theory, or, if you don’t"],
+    [
+      "that, must somehow recover—maybe by asking again",
+      "that, must somehow recover, maybe by asking again"
+    ],
+    [
+      "the `catch` block finishes—or if the `try` block finishes without problems—the program proceeds beneath",
+      "the `catch` block finishes (or if the `try` block finishes without problems), the program proceeds beneath"
+    ],
+    [
+      "of “routing” them somewhere—for example, over the",
+      "of “routing” them somewhere, for example, over the"
+    ],
+    ["way to write code—we’d be using information", "way to write code. We’d be using information"],
+    ["define anything at all—the class is empty.", "define anything at all. The class is empty."],
+    ["when a call succeeds—as in the", "when a call succeeds (as in the"],
+    ["earlier in this chapter—or use recursion", "earlier in this chapter) or use recursion"]
+  ],
+  "regular-expressions": [
+    [
+      "a set of characters—that is, to express that you want to match any character *except* the ones in the set—you can write a",
+      "a set of characters, that is, to express that you want to match any character *except* the ones in the set, you can write a"
+    ],
+    ["match a whole number—a sequence of one", "match a whole number, a sequence of one"],
+    [
+      "a pattern from matching—it’ll just match zero",
+      "a pattern from matching. It’ll just match zero"
+    ],
+    [
+      "to pass a function—rather than a string—as the second argument",
+      "to pass a function (rather than a string) as the second argument"
+    ],
+    [
+      "`amount` to a number—which always works, since it matched `\\d+` earlier—and makes some adjustments",
+      "`amount` to a number (which always works, since it matched `\\d+` earlier) and makes some adjustments"
+    ],
+    ["not what we wanted—the intention was to", "not what we wanted. The intention was to"],
+    [
+      "for the regular expression—in this case, `\"gi\"`",
+      "for the regular expression, in this case, `\"gi\"`"
+    ],
+    [
+      "where they are necessary—calls to `replace` and places where you want to explicitly use `lastIndex`—are typically the situations",
+      "where they are necessary (calls to `replace` and places where you want to explicitly use `lastIndex`) are typically the situations"
+    ],
+    [
+      "rules for this format—which is a widely used file format, usually called an *INI* file—are as follows:",
+      "rules for this format (which is a widely used file format, usually called an *INI* file) are as follows:"
+    ],
+    [
+      "kinds of significant lines—section headers or property",
+      "kinds of significant lines, section headers or property"
+    ],
+    [
+      "at least one side—something like `/\\P{L}'|'\\P{L}/u`. But",
+      "at least one side, something like `/\\P{L}'|'\\P{L}/u`. But"
+    ],
+    [
+      "dot, and exponent notation—`5e-3` or `1E10`—again with an optional",
+      "dot, and exponent notation (`5e-3` or `1E10`), again with an optional"
+    ],
+    ["separate the two cases—either one or more", "separate the two cases, either one or more"]
+  ],
+  "modules": [
+    [
+      "modules it depends on—and the modules *those* depend on—are loaded, and the",
+      "modules it depends on (and the modules *those* depend on) are loaded, and the"
+    ],
+    [
+      "two packages from NPM—`ordinal` to convert numbers",
+      "two packages from NPM, `ordinal` to convert numbers"
+    ],
+    [
+      "object containing multiple things—`days` and `months` are",
+      "object containing multiple things. `days` and `months` are"
+    ],
+    [
+      "is an interesting concept—it allows a program to create new pieces of program from string data—but also a dangerous",
+      "is an interesting concept (it allows a program to create new pieces of program from string data), but also a dangerous"
+    ],
+    [
+      "to plain old JavaScript—or even to a past version of JavaScript—so that browsers can",
+      "to plain old JavaScript, or even to a past version of JavaScript, so that browsers can"
+    ],
+    [
+      "*multiple* stages of transformation—converting from modern JavaScript",
+      "*multiple* stages of transformation, converting from modern JavaScript"
+    ],
+    [
+      "program design is subjective—there are trade-offs involved,",
+      "program design is subjective. There are trade-offs involved,"
+    ],
+    [
+      "used by multiple people—or even by yourself, in three months when you no longer remember the specifics of what you did—it is helpful if",
+      "used by multiple people (or even by yourself, in three months when you no longer remember the specifics of what you did), it is helpful if"
+    ],
+    ["aspect of module design—the ease with which", "aspect of module design, the ease with which"],
+    [
+      "structures can’t be avoided—only a few  basic",
+      "structures can’t be avoided. Only a few  basic"
+    ],
+    [
+      "hold arrays of strings—the other nodes reachable",
+      "hold arrays of strings, the other nodes reachable"
+    ],
+    [
+      "property values are numbers—the weights of the",
+      "property values are numbers, the weights of the"
+    ],
+    [
+      "a barrier to composition—when various packages are",
+      "a barrier to composition. When various packages are"
+    ],
+    [
+      "from the state object—this reduces dependencies (which",
+      "from the state object. This reduces dependencies (which"
+    ],
+    [
+      "ourselves? In principle, yes—for nontrivial things like",
+      "ourselves? In principle, yes. For nontrivial things like"
+    ]
+  ],
+  "asynchronous-programming": [
+    ["from the hard disk—which is a lot", "from the hard disk, which is a lot"],
+    ["the processor sit idle—there might be some", "the processor sit idle. There might be some"],
+    [
+      "by the operating system—since most modern computers",
+      "by the operating system. Since most modern computers"
+    ],
+    [
+      "while it is *explicit*—under our control—in the asynchronous one.",
+      "while it is *explicit* (under our control) in the asynchronous one."
+    ],
+    [
+      "prominent JavaScript programming platforms—browsers and Node.js—make operations that might",
+      "prominent JavaScript programming platforms (browsers and Node.js) make operations that might"
+    ],
+    [
+      "that has already resolved—your function will still",
+      "that has already resolved. Your function will still"
+    ],
+    [
+      "returns a meaningful value—a promise to give",
+      "returns a meaningful value, a promise to give"
+    ],
+    [
+      "of value comes next—success when they return",
+      "of value comes next, success when they return"
+    ],
+    ["the crows stands out—a large scruffy female", "the crows stands out, a large scruffy female"],
+    [
+      "an odd tapping sound—soft, but persistent. It",
+      "an odd tapping sound, soft, but persistent. It"
+    ],
+    [
+      "does is completely linear—it always waits for",
+      "does is completely linear. It always waits for"
+    ],
+    [
+      "hold the iteration state—generators automatically save their",
+      "hold the iteration state. Generators automatically save their"
+    ],
+    [
+      "function takes two arguments—a network address and a message, which may be anything that can be sent as JSON—and returns a promise",
+      "function takes two arguments (a network address and a message, which may be anything that can be sent as JSON) and returns a promise"
+    ],
+    [
+      "its brightness—0 means off, 3 means maximum brightness.",
+      "its brightness (0 means off, 3 means maximum brightness)."
+    ],
+    [
+      "nine sets of pixels—one for each screen—in the format that",
+      "nine sets of pixels, one for each screen, in the format that"
+    ],
+    [
+      "how closely together events—such as timeouts or incoming requests—happen, a JavaScript environment",
+      "how closely together events (such as timeouts or incoming requests) happen, a JavaScript environment"
+    ],
+    [
+      "programs this is different—they may have *gaps*",
+      "programs this is different. They may have *gaps*"
+    ],
+    [
+      "`textFile` function defined earlier—given a filename, it",
+      "`textFile` function defined earlier. Given a filename, it"
+    ],
+    [
+      "Both types of files—the list of logfiles and the logfiles themselves—have each piece of",
+      "Both types of files (the list of logfiles and the logfiles themselves) have each piece of"
+    ],
+    [
+      "the process completely linear—it waits for each",
+      "the process completely linear. It waits for each"
+    ]
+  ],
+  "project-a-programming-language": [
+    ["a tiny, simple language—but one that is", "a tiny, simple language, but one that is"],
+    ["do not evaluate anything—we just and pass", "do not evaluate anything. We just and pass"],
+    ["it produces a value—namely, the result of", "it produces a value, namely, the result of"],
+    [
+      "the equivalent JavaScript program—but not bad for",
+      "the equivalent JavaScript program, but not bad for"
+    ],
+    [
+      "understands, takes more effort—but the way it",
+      "understands, takes more effort, but the way it"
+    ]
+  ],
+  "javascript-and-the-browser": [
+    ["would be no JavaScript—or if there were,", "would be no JavaScript, or if there were,"],
+    [
+      "ways, which were then—sometimes—adopted by others, and",
+      "ways, which were then, sometimes, adopted by others, and"
+    ],
+    ["which bits can flow—the machines on both", "which bits can flow. The machines on both"],
+    [
+      "(`<h1>`, meaning “heading 1”—`<h2>` to `<h6>` produce",
+      "(`<h1>`, meaning “heading 1”, `<h2>` to `<h6>` produce"
+    ],
+    [
+      "a dialog when opened—the `alert` function resembles",
+      "a dialog when opened. The `alert` function resembles"
+    ],
+    [
+      "contains the same program—`alert(\"hello!\")`. When an HTML",
+      "contains the same program, `alert(\"hello!\")`. When an HTML"
+    ],
+    ["all is well again—until the next problem", "all is well again, until the next problem"],
+    [
+      "start using those features—never mind the other",
+      "start using those features, never mind the other"
+    ],
+    [
+      "of a single vendor—Google, this time—having enough control over",
+      "of a single vendor (Google, this time) having enough control over"
+    ]
+  ],
+  "the-document-object-model": [
+    [
+      "really should have known—before you started.",
+      "really should have known, before you started."
+    ],
+    ["other systems as well—not just for HTML", "other systems as well, not just for HTML"],
+    [
+      "structure of the document—a structure you might",
+      "structure of the document, a structure you might"
+    ],
+    [
+      "language. For historical reasons—some old JavaScript implementations could not handle property names that matched keywords—the property used to",
+      "language. For historical reasons (some old JavaScript implementations could not handle property names that matched keywords), the property used to"
+    ],
+    [
+      "inline. Some add styling—`<strong>` makes its content",
+      "inline. Some add styling. `<strong>` makes its content"
+    ],
+    [
+      "not displayed at all—`display: none` prevents an",
+      "not displayed at all. `display: none` prevents an"
+    ],
+    [
+      "I introduced *selector* syntax—the notation used in style sheets to determine which elements a set of styles apply to—is that we can",
+      "I introduced *selector* syntax (the notation used in style sheets to determine which elements a set of styles apply to) is that we can"
+    ],
+    ["the normal document flow—that is, it no", "the normal document flow, that is, it no"],
+    [
+      "why we need `requestAnimationFrame`—it lets the browser",
+      "why we need `requestAnimationFrame`. It lets the browser"
+    ],
+    ["than 0 are valid—the rotation repeats so", "than 0 are valid. The rotation repeats so"],
+    ["angles is called radians—a full circle is", "angles is called radians. A full circle is"],
+    [
+      "your style being ignored—unless the number is",
+      "your style being ignored, unless the number is"
+    ]
+  ],
+  "handling-events": [
+    [
+      "power over your mind—not outside events. Realize",
+      "power over your mind, not outside events. Realize"
+    ],
+    [
+      "a well-organized data structure—it comes in piece",
+      "a well-organized data structure. It comes in piece"
+    ],
+    ["most types of events—you can attach a", "most types of events. You can attach a"],
+    [
+      "the more specific handler—the one on the button—gets to go first.",
+      "the more specific handler, the one on the button, gets to go first."
+    ],
+    [
+      "name of the key—`\"v\"` becomes `\"V\"`, and",
+      "name of the key. `\"v\"` becomes `\"V\"`, and"
+    ],
+    ["codes for those buttons—the left button has", "codes for those buttons. The left button has"],
+    ["only in straightforward cases—if you add a", "only in straightforward cases. If you add a"],
+    [
+      "the total scrollable height—you can’t keep scrolling",
+      "the total scrollable height. You can’t keep scrolling"
+    ],
+    ["be sent as messages—the other side will", "be sent as messages. The other side will"],
+    [
+      "unit in the value—for example, pixels (`10px`).",
+      "unit in the value, for example, pixels (`10px`)."
+    ],
+    [
+      "that updates the size—both the binding and the style of the balloon in the DOM—so that you can",
+      "that updates the size (both the binding and the style of the balloon in the DOM) so that you can"
+    ],
+    ["was the *mouse trail*—a series of elements", "was the *mouse trail*, a series of elements"]
+  ],
+  "project-a-platform-game": [
+    [
+      "stories (sort of) unfolded—more, I suppose, because",
+      "stories (sort of) unfolded, more, I suppose, because"
+    ],
+    [
+      "constrained to the grid—their coordinates may be",
+      "constrained to the grid. Their coordinates may be"
+    ],
+    [
+      "character represents an element—either a part of",
+      "character represents an element, either a part of"
+    ],
+    [
+      "`v` indicates *dripping* lava—vertically moving lava that",
+      "`v` indicates *dripping* lava, vertically moving lava that"
+    ],
+    [
+      "a persistent data structure—updating the game state",
+      "a persistent data structure. Updating the game state"
+    ],
+    [
+      "thing the actor does—moving in response to the arrow keys for the player and bouncing back and forth for the lava—and returns a new,",
+      "thing the actor does (moving in response to the arrow keys for the player and bouncing back and forth for the lava) and returns a new,"
+    ],
+    [
+      "type of the actor—`\"player\"`, `\"coin\"`, or `\"lava\"`.",
+      "type of the actor, `\"player\"`, `\"coin\"`, or `\"lava\"`."
+    ],
+    ["when drawing the game—the look of the", "when drawing the game. The look of the"],
+    [
+      "scale these coordinates up—everything in the game",
+      "scale these coordinates up. Everything in the game"
+    ],
+    ["property of the level—each row of the", "property of the level. Each row of the"],
+    [
+      "two blurred white shadows—one to the upper left and one to the upper right—to create a white",
+      "two blurred white shadows, one to the upper left and one to the upper right, to create a white"
+    ],
+    ["area. This is okay—the DOM will constrain", "area. This is okay. The DOM will constrain"],
+    ["the type of actor—the player will stop,", "the type of actor. The player will stop,"],
+    ["`true` when they touch—which is the case", "`true` when they touch, which is the case"],
+    ["of the lava block—dripping lava has a", "of the lava block. Dripping lava has a"],
+    [
+      "interface is quite primitive—using it requires us",
+      "interface is quite primitive. Using it requires us"
+    ],
+    ["in the actor object—include it as a", "in the actor object. Include it as a"]
+  ],
+  "drawing-on-canvas": [
+    ["a meaning in SVG—they draw shapes using", "a meaning in SVG. They draw shapes using"],
+    ["discuss WebGL or WebGPU—we’ll stick to two", "discuss WebGL or WebGPU. We’ll stick to two"],
+    [
+      "can contain multiple shapes—each `moveTo` motion starts",
+      "can contain multiple shapes. Each `moveTo` motion starts"
+    ],
+    ["this method has two—one for each of", "this method has two, one for each of"],
+    ["hard to work with—it’s not always clear", "hard to work with. It’s not always clear"],
+    ["far in this chapter—specifying a picture by", "far in this chapter, specifying a picture by"],
+    [
+      "`translate` method. The interesting—and confusing—thing is that these",
+      "`translate` method. The interesting (and confusing) thing is that these"
+    ],
+    [
+      "`translate` call fixes this—it “cancels” the initial",
+      "`translate` call fixes this. It “cancels” the initial"
+    ],
+    [
+      "and calling itself twice—first rotated to the",
+      "and calling itself twice, first rotated to the"
+    ],
+    ["—namely, the methods `syncState`", ", namely, the methods `syncState`"],
+    [
+      "than the player object—24 instead of 16 pixels to allow some space for feet and arms—the method has to",
+      "than the player object (24 instead of 16 pixels to allow some space for feet and arms), the method has to"
+    ]
+  ],
+  "http-and-forms": [
+    [
+      "implicitly make `GET` requests—to prefetch a resource",
+      "implicitly make `GET` requests, to prefetch a resource"
+    ],
+    ["be specified without value—the fact that it", "be specified without value. The fact that it"],
+    [
+      "similar to radio buttons—they also allow the",
+      "similar to radio buttons. They also allow the"
+    ],
+    [
+      "format for “mini applications”—small helper programs that",
+      "format for “mini applications”, small helper programs that"
+    ],
+    [
+      "cannot use JavaScript bindings—those are thrown away",
+      "cannot use JavaScript bindings. Those are thrown away"
+    ]
+  ],
+  "project-a-pixel-art-editor": [
+    [
+      "let’s consider the alternative—distributing pieces of state",
+      "let’s consider the alternative, distributing pieces of state"
+    ],
+    ["add the color picker—a tool that lets", "add the color picker, a tool that lets"],
+    ["actions and *dispatch* them—give them to a", "actions and *dispatch* them, give them to a"],
+    [
+      "is given a state—which may be the whole application state or some smaller value if it doesn’t need access to everything—and uses that to",
+      "is given a state (which may be the whole application state or some smaller value if it doesn’t need access to everything) and uses that to"
+    ],
+    [
+      "array of updated pixels—objects with `x`, `y`, and `color` properties—and creates a new",
+      "array of updated pixels (objects with `x`, `y`, and `color` properties) and creates a new"
+    ],
+    ["the entire pixel array—the start of the", "the entire pixel array. The start of the"],
+    [
+      "six hexadecimal (base-16) digits—two for the red",
+      "six hexadecimal (base-16) digits, two for the red"
+    ],
+    [
+      "pixel that was clicked—in picture coordinates. This",
+      "pixel that was clicked, in picture coordinates. This"
+    ],
+    [
+      "picture objects are useful—we’ll see another reason",
+      "picture objects are useful. We’ll see another reason"
+    ],
+    ["alpha part represents opacity—when it is 0,", "alpha part represents opacity. When it is 0,"],
+    ["0 to 255 range—two base-16 digits can", "0 to 255 range. Two base-16 digits can"],
+    [
+      "store *every* change, though—just changes that are",
+      "store *every* change, though, just changes that are"
+    ],
+    [
+      "added to address shortcomings—creating even more complexity.",
+      "added to address shortcomings, creating even more complexity."
+    ],
+    ["exists in a vacuum—we’re constrained by our", "exists in a vacuum. We’re constrained by our"],
+    [
+      "*existing* technical reality works—and why it is the way it is—than to rage against",
+      "*existing* technical reality works, and why it is the way it is, than to rage against"
+    ],
+    ["the right is easy—you loop over the", "the right is easy. You loop over the"]
+  ],
+  "nodejs": [
+    [
+      "manage input and output—that is, the reading and writing of data to and from the network and hard drive—can make a big",
+      "manage input and output (that is, the reading and writing of data to and from the network and hard drive) can make a big"
+    ],
+    [
+      "When importing a module—whether with `require` or `import`—Node has to resolve",
+      "When importing a module (whether with `require` or `import`), Node has to resolve"
+    ],
+    [
+      "but it has advantages—it puts each application",
+      "but it has advantages. It puts each application"
+    ],
+    ["publish packages to NPM—though only under a", "publish packages to NPM, though only under a"],
+    [
+      "to specify the encoding—`writeFile` will assume that",
+      "to specify the encoding. `writeFile` will assume that"
+    ],
+    [
+      "this style of programming—the biggest one being",
+      "this style of programming, the biggest one being"
+    ],
+    [
+      "response piece by piece—for example, to stream",
+      "response piece by piece, for example, to stream"
+    ],
+    [
+      "is listening for events—in this case, network connections—`node` will not automatically",
+      "is listening for events (in this case, network connections), `node` will not automatically"
+    ],
+    ["one in the example—it looks at the", "one in the example. It looks at the"],
+    [
+      "all kinds of uses—it allows web applications",
+      "all kinds of uses. It allows web applications"
+    ],
+    [
+      "the system’s path separator—a backslash on Windows",
+      "the system’s path separator, a backslash on Windows"
+    ],
+    ["create has been achieved—the thing is no", "create has been achieved. The thing is no"],
+    ["file exists this time—if it does, we’ll", "file exists this time. If it does, we’ll"],
+    ["request may also fail—for example, if the", "request may also fail, for example, if the"],
+    [
+      "Note the strange capitalization—Node’s filesystem function naming",
+      "Note the strange capitalization. Node’s filesystem function naming"
+    ],
+    [
+      "for modifying the website—from *inside* the website.",
+      "for modifying the website, from *inside* the website."
+    ]
+  ],
+  "project-skill-sharing-website": [
+    ["bit of a challenge—there is no way", "bit of a challenge. There is no way"],
+    [
+      "for serving static files—the HTML and JavaScript",
+      "for serving static files, the HTML and JavaScript"
+    ],
+    ["for responses—handlers in the router", "for responses. Handlers in the router"],
+    [
+      "the long polling process—the `ETag` from the load must be used when polling—we’ll write a function",
+      "the long polling process (the `ETag` from the load must be used when polling), we’ll write a function"
+    ],
+    ["the list of talks—either normally or, if", "the list of talks, either normally or, if"],
+    [
+      "Don’t worry about efficiency—do the simplest thing",
+      "Don’t worry about efficiency. Do the simplest thing"
+    ],
+    [
+      "on the new list—deleting components whose talk",
+      "on the new list, deleting components whose talk"
+    ]
+  ]
+}

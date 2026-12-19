@@ -5,7 +5,7 @@
       "visible": true,
       "scenario": {
         "seconds": 8,
-        "devices": ["button", "led"],
+        "devices": ["button", "led", "motors"],
         "presses": [
           {
             "at": 1.2,
@@ -39,6 +39,77 @@
           "from": 1.1,
           "within": 0.03,
           "label": "The LED keeps its beat all the time"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 1.15,
+          "label": "Dusty waits for the first press"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.59,
+          "from": 1.3,
+          "to": 2.5,
+          "label": "The first press starts Dusty"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 2.7,
+          "to": 4.3,
+          "label": "The second press stops it"
+        },
+        {
+          "kind": "duty",
+          "pin": 6,
+          "duty": 0.59,
+          "from": 4.5,
+          "to": 6.7,
+          "label": "The third press starts it again"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 6,
+          "from": 6.9,
+          "label": "The fourth press stops it"
+        }
+      ]
+    },
+    {
+      "name": "Stop before the rock",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["button", "led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.2,
+            "r": 0.4
+          }
+        ],
+        "presses": [
+          {
+            "at": 0.5,
+            "for": 0.7
+          },
+          {
+            "at": 2.25,
+            "for": 0.1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 0.5,
+          "label": "Dusty drives after the first press"
+        },
+        {
+          "kind": "noCrash",
+          "label": "A short press stops Dusty before the rock"
         }
       ]
     },
@@ -47,7 +118,7 @@
       "scenario": {
         "seconds": 5,
         "seed": 5,
-        "devices": ["button", "led"],
+        "devices": ["button", "led", "motors"],
         "presses": [
           {
             "at": 1,
@@ -81,6 +152,12 @@
           "value": 6,
           "within": 0.1,
           "label": "Six fast presses are six"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 3.6,
+          "label": "After six presses Dusty stands still"
         },
         {
           "kind": "blink",

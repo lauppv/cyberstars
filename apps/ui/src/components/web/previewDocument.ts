@@ -1,4 +1,9 @@
-import { extensionOf, resolveWebPath, type WebFile } from '@cyberstars/shared/webFiles';
+import {
+  extensionOf,
+  resolveWebPath,
+  srcsetCandidates,
+  type WebFile,
+} from '@cyberstars/shared/webFiles';
 import { guardScript } from './scriptGuard';
 import { PRACTICE_API_PATH, PRACTICE_API_URL } from '@cyberstars/shared/practice';
 import { previewPrelude, type PreludeConfig } from './previewPrelude';
@@ -50,32 +55,6 @@ const JS_TYPES = new Set([
   'text/ecmascript',
   'application/ecmascript',
 ]);
-
-// The files a srcset offers, each with what says when it fits (`640w`,
-// `2x`), read as a browser reads them: a URL runs to the first space, and
-// commas at its end close it (a data: URL keeps the comma inside it)
-export function srcsetCandidates(value: string): { url: string; descriptor: string }[] {
-  const candidates: { url: string; descriptor: string }[] = [];
-  let i = 0;
-  while (i < value.length) {
-    while (i < value.length && /[\s,]/.test(value[i])) i++;
-    if (i >= value.length) break;
-    let end = i;
-    while (end < value.length && !/\s/.test(value[end])) end++;
-    let url = value.slice(i, end);
-    let descriptor = '';
-    i = end;
-    if (url.endsWith(',')) url = url.replace(/,+$/, '');
-    else {
-      const comma = value.indexOf(',', i);
-      const stop = comma < 0 ? value.length : comma;
-      descriptor = value.slice(i, stop).trim();
-      i = stop;
-    }
-    if (url) candidates.push({ url, descriptor });
-  }
-  return candidates;
-}
 
 // A JSON value written inside a <script>: no `<` can end it early
 function scriptJson(value: unknown): string {

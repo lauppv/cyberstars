@@ -1,10 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import {
+  assetPaths,
   isValidWebFolder,
   isValidWebPath,
   parseWebFiles,
   resolveWebPath,
   serializeWebFiles,
+  srcsetCandidates,
   startWebSite,
   WEB_MAX_FILES,
   WEB_MAX_LENGTH,
@@ -169,5 +171,37 @@ describe('resolveWebPath', () => {
     ]) {
       expect(resolveWebPath('index.html', ref), ref).toBeNull();
     }
+  });
+});
+
+describe('srcsetCandidates', () => {
+  it('reads each URL to its first space, with what follows it to the next comma', () => {
+    expect(srcsetCandidates(' a.jpg 640w ,b.jpg  2x,c.jpg,, data:image/png;base64,QQ 3x ')).toEqual(
+      [
+        { url: 'a.jpg', descriptor: '640w' },
+        { url: 'b.jpg', descriptor: '2x' },
+        { url: 'c.jpg', descriptor: '' },
+        { url: 'data:image/png;base64,QQ', descriptor: '3x' },
+      ],
+    );
+    expect(srcsetCandidates('')).toEqual([]);
+  });
+});
+
+describe('assetPaths', () => {
+  it('finds the pictures, videos and sounds a page names, once each', () => {
+    const page = `<img src="/images/dog.jpg"><img src='img/a.png'>
+<picture><source srcset="img/b.webp 2x, img/a.png 1x"></picture>
+<video poster="img/p.svg" src="video/v.webm"></video>
+<style>div { background: url("images/circle.png") } p { background: url(img/a.png) }</style>
+<a href="page.html">x</a><img src="https://example.com/x.png"><script src="app.js"></script>`;
+    expect(assetPaths(page)).toEqual([
+      'images/dog.jpg',
+      'img/a.png',
+      'img/b.webp',
+      'img/p.svg',
+      'video/v.webm',
+      'images/circle.png',
+    ]);
   });
 });

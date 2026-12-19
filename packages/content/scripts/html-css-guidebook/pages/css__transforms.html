@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="en-us"><head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<meta name="Description" content="The transform CSS property allows you to rotate, scale, skew, or move an element without removing it from its position in the document flow. Transforms can be great for animation.">
+	<title>Transform</title>
+
+	<!-- Favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/site.webmanifest">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ffa07a">
+	<meta name="msapplication-TileColor" content="#ffa07a">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/style.css">
+
+	
+
+  </head>
+
+<body>
+	<header class="site-header">
+		
+	<a class='logo' href='/'>
+
+		<svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 416.67">
+			<title>HTML and CSS Guidebook Icon</title>
+			<path class="cls-1" d="M58.68,41.67C26.27,41.67,0,63,0,89.29S26.27,136.9,58.68,136.9H427.25V41.67Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,148.81C26.27,148.81,0,170.13,0,196.43s26.27,47.62,58.68,47.62H357.14V148.81Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,256C26.27,256,0,277.27,0,303.57s26.27,47.62,58.68,47.62H428.57V256Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,363.1C26.27,363.1,0,384.42,0,410.71s26.27,47.62,58.68,47.62H500V363.1Z" transform="translate(0 -41.67)"></path>
+		</svg>
+
+		<span>HTML &amp; CSS Guidebook</span>
+	</a>
+		
+</header>
+
+	<main>
+		<article id="app">
+
+			<header>
+
+				<h1 id="transform">Transform</h1>
+
+				<p>The <code>transform</code> CSS property allows you to rotate, scale, skew, or move an element without removing it from its position in the <a href="/css/position.html#document-flow">document flow</a>. Transforms can be great for animation.</p>
+
+				
+
+					<nav class="page-nav">
+						<h2 id="on-this-page">On This Page</h2>
+							
+						
+							
+							<ul class="page-nav-listing ">
+							
+								<li><a href="/css/transforms/#basic-usage">Basic Usage</a></li>
+							
+						
+							
+								<li><a href="/css/transforms/#common-transform-functions">Common Transform Functions</a></li>
+							
+							</ul>
+							
+						
+					</nav>
+
+				
+
+			</header>
+
+			
+<h2 id="basic-usage">Basic Usage</h2>
+
+<p>The <code>transform</code> property accepts a <em>transform function</em> as an indicator of the desired behavior, and the transform function then accepts its own value in parentheses. An example will make this more clear. Here the <code>rotate()</code> transform function is applied:</p>
+
+<figure>
+	
+	<code-block lang="css" code="transform: rotate(30deg);"></code-block>
+	
+	<figcaption>The element is rotated 30 degrees clockwise.</figcaption>
+	
+</figure>
+
+<p>Different transform functions may accept different units for their values. So while the <code>rotate()</code> function accepts <code>deg</code> units (degrees), the <code>scale()</code> function accepts a unitless number, where <code>1</code> is equal to 100% of the original scale:</p>
+
+<figure>
+	
+	<code-block lang="css" code="transform: scale(2);"></code-block>
+	
+	<figcaption>The element grows to twice its original size.</figcaption>
+	
+</figure>
+
+<h2 id="common-transform-functions">Common Transform Functions</h2>
+
+<p>Some of the most common transform fuctions include:</p>
+
+<dl>
+	<dt><code>translateX()</code>:</dt>
+	<dd>Moves the element horizontally. Accepts any size unit (px, rem, em, etcetera).</dd>
+	<dt><code>translateY()</code>:</dt>
+	<dd>Moves the element vertically. Accepts any size unit (px, rem, em, etcetera).</dd>
+	<dt><code>translate()</code>:</dt>
+	<dd>Shorthand for <code>translateX</code> and <code>translateY</code>. Requires two comma-separated values: X value, then Y value. Accepts any size unit (px, rem, em, etcetera).</dd>
+	<dt><code>scale()</code>:</dt>
+	<dd>Makes the element larger or smaller. Accepts a unitless number, where <code>1</code> is equal to 100% of the original size.</dd>
+	<dt><code>rotate()</code>:</dt>
+	<dd>Rotates (turns) the element. Accepts <code>deg</code> units, which represent degrees of angle.</dd>
+	<dt><code>skewX()</code>:</dt>
+	<dd>Distorts the element on the horizontal plane. Accepts <code>deg</code> units, which represent degrees of angle.</dd>
+	<dt><code>skewY()</code>:</dt>
+	<dd>Distorts the element on the vertical plane. Accepts <code>deg</code> units, which represent degrees of angle.</dd>
+	<dt><code>skew()</code>:</dt>
+	<dd>Shorthand for <code>skewX</code> and <code>skewY</code>. Requires two comma-separated values: X value, then Y value. Accepts <code>deg</code> units, which represent degrees of angle.</dd>
+</dl>
+
+<h3 id="example-usage">Example Usage</h3>
+
+<pen-demo html-code="<h2>No Transform</h2>
+
+<figure>
+	<div>No Transform</div>
+</figure>
+
+<h2>translateX()</h2>
+
+<figure>
+	<div class=&quot;translatex&quot;>translateX()</div>
+</figure>
+
+<h2>translateY()</h2>
+
+<figure>
+	<div class=&quot;translatey&quot;>translateY()</div>
+</figure>
+
+<h2>translate()</h2>
+
+<figure>
+	<div class=&quot;translate&quot;>translate()</div>
+</figure>
+
+<h2>Scale()</h2>
+
+<figure>
+	<div class=&quot;scale&quot;>scale()</div>
+</figure>
+
+<h2>rotate()</h2>
+
+<figure>
+	<div class=&quot;rotate&quot;>rotate()</div>
+</figure>
+
+<h2>skewX()</h2>
+
+<figure>
+	<div class=&quot;skewx&quot;>skewX()</div>
+</figure>
+
+<h2>skewY()</h2>
+
+<figure>
+	<div class=&quot;skewy&quot;>skewY()</div>
+</figure>
+
+<h2>skew()</h2>
+
+<figure>
+	<div class=&quot;skew&quot;>skew()</div>
+</figure>" css-code="div {
+	background-color: lightsalmon;
+	height: 5rem;
+	padding: .25rem;
+	width: 5rem;
+}
+
+figure {
+	background-color: ghostwhite;
+	margin: 2rem 0;
+	padding: 1rem;
+}
+
+.translatex {
+	transform: translateX(2rem);
+}
+
+.translatey {
+	transform: translateY(2rem);
+}
+
+.translate {
+	transform: translate(2rem,1rem);
+}
+
+.scale {
+	transform: scale(.5);
+}
+
+.rotate {
+	transform: rotate(45deg);
+}
+
+.skewx {
+	transform: skewX(15deg);
+}
+
+.skewy {
+	transform: skewY(20deg);
+}
+
+.skew {
+	transform: skew(15deg,20deg);
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">In the demo above, can you make the <code>translateX()</code> example move left instead of right? Can you turn the text of the <code>rotate()</code> example upside down?</p>
+
+			<nav class="chapter-nav">
+
+				<ol>
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="prev-chapter">
+								<div>Previous Chapter:</div>
+								<a href="/css/animation/">29: CSS Transitions &amp; Animation</a>
+							</li>
+
+					
+
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="next-chapter">
+								<div>Next Chapter:</div>
+								<a href="/css/flexbox/">31: Flexbox</a>
+							</li>
+
+					
+
+				</ol>
+
+			</nav>
+
+		</article>
+	</main>
+
+	
+
+	<!--Scripts-->
+	<script src="/dependencies/compressed.js"></script>
+	<script src="/dependencies/xml.js"></script>
+	<script src="/dependencies/css.js"></script>
+	<script src="/dependencies/htmlmixed.js"></script>
+	<script src="/js/scripts-dist.js"></script>
+
+
+</body></html>

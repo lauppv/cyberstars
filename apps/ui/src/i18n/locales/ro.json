@@ -1013,6 +1013,7 @@
       "illustrators_one": "Ilustrator",
       "illustrators_few": "Ilustratori",
       "illustrators_other": "Ilustratori",
+      "publisher": "Editura",
       "licence": "Licența",
       "textLicence": "Licența textului",
       "codeLicence": "Licența codului",
@@ -1027,6 +1028,13 @@
       "IMPORTANT": "Important",
       "WARNING": "Atenție",
       "CAUTION": "Ai grijă"
+    },
+    "demo": {
+      "code": "Cod",
+      "html": "HTML",
+      "css": "CSS",
+      "reset": "Pune codul înapoi",
+      "page": "Ce văd utilizatorii"
     },
     "footnotes": "Note de subsol",
     "footnoteBack": "Înapoi la text",

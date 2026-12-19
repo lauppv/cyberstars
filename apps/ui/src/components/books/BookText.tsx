@@ -1,4 +1,4 @@
-import { memo, useContext } from 'react';
+import { memo, useContext, useMemo } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
 import type { Components, Options } from 'react-markdown';
@@ -9,6 +9,9 @@ import type { Element, ElementContent } from 'hast';
 import { HighlightedCode } from '../code/HighlightedCode';
 import { remarkBook, type BookNoteKind } from './remarkBook';
 import { BookLinkContext } from './bookLinks';
+import { BookDemoBlock } from './BookDemoBlock';
+import { BookDemoContext } from './bookDemoContext';
+import { BOOK_DEMO_LANG } from '@cyberstars/shared/books';
 
 // What a book that turns math on adds: remark-math and rehype-katex, loaded
 // with KaTeX's styles only for such a book (bookMath.ts)
@@ -54,6 +57,13 @@ function BookCode({
   );
 }
 
+// Whether a node holds any text but spaces, or a picture
+function hasText(node: Element | ElementContent): boolean {
+  if (node.type === 'text') return node.value.trim() !== '';
+  if (node.type === 'element' && node.tagName === 'img') return true;
+  return 'children' in node && node.children.some(hasText);
+}
+
 function NoteTitle({ kind, children }: { kind: BookNoteKind; children: ReactNode }) {
   const { t } = useTranslation();
   const empty = Array.isArray(children) ? children.length === 0 : children == null;
@@ -88,6 +98,7 @@ const components: Components = {
     const code = node?.children[0];
     if (code?.type !== 'element' || code.tagName !== 'code') return <pre />;
     const props = (code as Element).properties;
+    if (props.dataLang === BOOK_DEMO_LANG) return <BookDemoBlock source={textOf(code)} />;
     return (
       <BookCode
         code={textOf(code).replace(/\n$/, '')}
@@ -119,6 +130,11 @@ const components: Components = {
   img({ node: _node, ...rest }) {
     return <img {...rest} />;
   },
+  // A table with no heading row has an empty one in GitHub Markdown, which
+  // needs one: it is left out rather than drawn as a thin bar
+  thead({ node, children, ...rest }) {
+    return node && !hasText(node) ? null : <thead {...rest}>{children}</thead>;
+  },
   table({ node: _node, children, ...rest }) {
     return (
       <div className="book-table">
@@ -130,28 +146,35 @@ const components: Components = {
 
 // A chapter's text as the book writes it: GitHub Markdown with notes, figures,
 // footnotes and task lists (shown, not saved), math when the book turns it
-// on, and code that never runs. It knows nothing of the lessons' blocks.
+// on, code that never runs and live examples of a page (```demo). It knows
+// nothing of the lessons' blocks. Drawn `still`, as the page counter draws
+// it, a live example keeps its size but loads no editor and no page.
 export const BookText = memo(function BookText({
   text,
   book,
   math,
+  still = false,
 }: {
   text: string;
   book: string;
   math?: BookMath;
+  still?: boolean;
 }) {
   const { t } = useTranslation();
+  const demos = useMemo(() => ({ book, live: !still }), [book, still]);
   return (
-    <ReactMarkdown
-      remarkPlugins={[remarkGfm, ...(math ? [math.remark] : []), [remarkBook, { book }]]}
-      rehypePlugins={math ? [math.rehype] : []}
-      remarkRehypeOptions={{
-        footnoteLabel: t('books.footnotes'),
-        footnoteBackLabel: t('books.footnoteBack'),
-      }}
-      components={components}
-    >
-      {text}
-    </ReactMarkdown>
+    <BookDemoContext.Provider value={demos}>
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm, ...(math ? [math.remark] : []), [remarkBook, { book }]]}
+        rehypePlugins={math ? [math.rehype] : []}
+        remarkRehypeOptions={{
+          footnoteLabel: t('books.footnotes'),
+          footnoteBackLabel: t('books.footnoteBack'),
+        }}
+        components={components}
+      >
+        {text}
+      </ReactMarkdown>
+    </BookDemoContext.Provider>
   );
 });

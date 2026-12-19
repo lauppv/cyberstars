@@ -2,63 +2,84 @@
   "fix": true,
   "cases": [
     {
-      "name": "A long word, then a short one",
+      "name": "A long route, then a short one",
       "visible": true,
       "scenario": {
-        "seconds": 4,
-        "devices": [],
+        "seconds": 5,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.8,
+            "r": 0.3
+          }
+        ],
         "messages": [
           {
             "at": 0.5,
-            "text": "FORWARD"
+            "text": "FFFFFF"
           },
           {
-            "at": 1.5,
-            "text": "STOP"
+            "at": 2.8,
+            "text": "BB"
           }
         ]
       },
       "checks": [
         {
           "kind": "serial",
-          "output": "FORWARD\nSTOP",
-          "label": "Each answer is exactly the line that came"
+          "output": "Route: FFFFFF\nRoute: BB",
+          "label": "Each route comes back exactly as it was sent"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty backs off and stays clear of the rock"
+        },
+        {
+          "kind": "distance",
+          "max": 1.4,
+          "label": "Dusty drives only the steps it was sent"
         }
       ]
     },
     {
       "name": "Shorter and shorter",
       "scenario": {
-        "seconds": 5,
-        "devices": [],
+        "seconds": 6,
+        "devices": ["motors"],
         "messages": [
           {
             "at": 0.5,
-            "text": "BATTERY LEVEL"
+            "text": "FFFFFFFF"
           },
           {
             "at": 1,
-            "text": "LIGHT"
+            "text": "BBBB"
           },
           {
             "at": 1.5,
-            "text": "GO"
+            "text": "FF"
           },
           {
             "at": 2,
-            "text": "X"
+            "text": "B"
           },
           {
             "at": 2.5,
-            "text": "TURN RIGHT"
+            "text": "X"
           }
         ]
       },
       "checks": [
         {
           "kind": "serial",
-          "output": "BATTERY LEVEL\nLIGHT\nGO\nX\nTURN RIGHT",
-          "label": "No old letters in any answer"
+          "output": "Route: FFFFFFFF\nRoute: BBBB\nRoute: FF\nRoute: B\nRoute: X",
+          "label": "No old letters in any route"
+        },
+        {
+          "kind": "distance",
+          "max": 2.4,
+          "label": "No old steps either"
         }
       ]
     }

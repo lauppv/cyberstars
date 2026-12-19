@@ -1,43 +1,94 @@
 {
   "cases": [
     {
-      "name": "A quiet day",
+      "name": "Into the evening",
       "visible": true,
       "scenario": {
         "seconds": 4.5,
-        "devices": ["lightSensor", "temperatureSensor", "button"],
-        "light": 60.01,
+        "devices": ["lightSensor", "temperatureSensor", "motors"],
+        "light": [
+          {
+            "at": 0,
+            "value": 60.01
+          },
+          {
+            "at": 2.5,
+            "value": 60.01
+          },
+          {
+            "at": 2.5,
+            "value": 20.07
+          }
+        ],
         "temperature": -19.97
       },
       "checks": [
         {
           "kind": "serial",
-          "output": "1,614,61,0\n2,614,61,0\n3,614,61,0\n4,614,61,0",
+          "output": "1,614,61,1\n2,614,61,1\n3,205,61,0\n4,205,61,0",
           "label": "Every line has the same four values in the same order"
+        },
+        {
+          "kind": "distance",
+          "min": 1.2,
+          "label": "Dusty drives while it is light"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 2.6,
+          "label": "The wheels stop when it gets dark"
         }
       ]
     },
     {
-      "name": "With the button",
+      "name": "A cloud passes",
       "visible": true,
       "scenario": {
-        "seconds": 4.5,
+        "seconds": 5.5,
         "seed": 3,
-        "devices": ["lightSensor", "temperatureSensor", "button"],
-        "light": 20.07,
-        "temperature": 10.3,
-        "presses": [
+        "devices": ["lightSensor", "temperatureSensor", "motors"],
+        "light": [
           {
-            "at": 1.6,
-            "for": 1.7
+            "at": 0,
+            "value": 60.01
+          },
+          {
+            "at": 1.5,
+            "value": 60.01
+          },
+          {
+            "at": 1.5,
+            "value": 20.07
+          },
+          {
+            "at": 3.5,
+            "value": 20.07
+          },
+          {
+            "at": 3.5,
+            "value": 60.01
           }
-        ]
+        ],
+        "temperature": 10.3
       },
       "checks": [
         {
           "kind": "serial",
-          "output": "1,205,123,0\n2,205,123,1\n3,205,123,1\n4,205,123,0",
-          "label": "The last value is 1 while the button is pressed"
+          "output": "1,614,123,1\n2,205,123,0\n3,205,123,0\n4,614,123,1\n5,614,123,1",
+          "label": "The last value says if the wheels turn"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 1.6,
+          "to": 3.4,
+          "label": "Dusty waits under the cloud"
+        },
+        {
+          "kind": "distance",
+          "min": 2,
+          "label": "Dusty drives on when it gets light again"
         }
       ]
     }

@@ -105,6 +105,18 @@ describe('BookText', () => {
     expect(container.querySelector('b')).toBeNull();
   });
 
+  it('leaves out an empty heading row, which a table without one has, and keeps a real one', () => {
+    const { container } = draw(
+      '|  |  |\n| - | - |\n| one | two |\n\n| a | |\n| - | - |\n| 1 | 2 |\n\n| ![x](p.png) | |\n| - | - |\n| 3 | 4 |',
+    );
+    const tables = container.querySelectorAll('table');
+    expect(tables).toHaveLength(3);
+    expect(tables[0].querySelector('thead')).toBeNull();
+    expect(tables[0].querySelectorAll('td')).toHaveLength(2);
+    expect(tables[1].querySelector('thead th')?.textContent).toBe('a');
+    expect(tables[2].querySelector('thead img')).not.toBeNull();
+  });
+
   it('leads links between chapters to the reader and outside links to a new tab', () => {
     draw(
       '[next](other.md#a-section) [whole](other.md) [here](#top) [out](https://example.org) [file](notes.txt)',

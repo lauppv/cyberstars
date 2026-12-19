@@ -84,6 +84,8 @@ export function ChapterAside({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // A live example's editor takes Escape (then Tab leaves it)
+      if (e.target instanceof Element && e.target.closest('.book-demo')) return;
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);

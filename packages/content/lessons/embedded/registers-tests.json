@@ -5,7 +5,7 @@
       "visible": true,
       "scenario": {
         "seconds": 0.2,
-        "devices": ["led"]
+        "devices": ["led", "bumper", "motors"]
       },
       "checks": [
         {
@@ -25,18 +25,81 @@
       ]
     },
     {
-      "name": "The other pins",
+      "name": "Up to the rock",
+      "visible": true,
       "scenario": {
-        "seconds": 0.3,
-        "devices": ["led"]
+        "seconds": 8,
+        "devices": ["led", "bumper", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.2,
+            "r": 0.4
+          }
+        ]
       },
       "checks": [
         {
-          "kind": "blink",
+          "kind": "duty",
           "pin": 13,
-          "period": 0.0001,
-          "within": 0.15,
-          "label": "The flashes don't stop"
+          "duty": 0,
+          "to": 0.3,
+          "within": 0.009,
+          "label": "The flashes stay short while Dusty drives"
+        },
+        {
+          "kind": "distance",
+          "min": 1.2,
+          "label": "Dusty drives up to the rock"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty touches the rock gently"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "while": {
+            "pin": 8,
+            "level": 0
+          },
+          "reaction": 0.05,
+          "label": "The wheels stop as soon as the bumper touches"
+        }
+      ]
+    },
+    {
+      "name": "A rock further away",
+      "scenario": {
+        "seconds": 13,
+        "devices": ["led", "bumper", "motors"],
+        "rocks": [
+          {
+            "x": 0.1,
+            "z": 3.7,
+            "r": 0.6
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 2.4,
+          "label": "Dusty drives up to the rock"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty touches the rock gently"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 6,
+          "while": {
+            "pin": 8,
+            "level": 0
+          },
+          "reaction": 0.05,
+          "label": "The wheels stop as soon as the bumper touches"
         }
       ]
     }

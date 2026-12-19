@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="en-us"><head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<meta name="Description" content="Whether a simple color, a repeating pattern, or a large heroic image, CSS allows you to set custom backgrounds behind any HTML content and offers a great deal of customization options.">
+	<title>Background Colors &amp; Images</title>
+
+	<!-- Favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/site.webmanifest">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ffa07a">
+	<meta name="msapplication-TileColor" content="#ffa07a">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/style.css">
+
+	
+
+  </head>
+
+<body>
+	<header class="site-header">
+		
+	<a class='logo' href='/'>
+
+		<svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 416.67">
+			<title>HTML and CSS Guidebook Icon</title>
+			<path class="cls-1" d="M58.68,41.67C26.27,41.67,0,63,0,89.29S26.27,136.9,58.68,136.9H427.25V41.67Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,148.81C26.27,148.81,0,170.13,0,196.43s26.27,47.62,58.68,47.62H357.14V148.81Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,256C26.27,256,0,277.27,0,303.57s26.27,47.62,58.68,47.62H428.57V256Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,363.1C26.27,363.1,0,384.42,0,410.71s26.27,47.62,58.68,47.62H500V363.1Z" transform="translate(0 -41.67)"></path>
+		</svg>
+
+		<span>HTML &amp; CSS Guidebook</span>
+	</a>
+		
+</header>
+
+	<main>
+		<article id="app">
+
+			<header>
+
+				<h1 id="background-colors-and-images">Background Colors &amp; Images</h1>
+
+				<p>Whether a simple color, a repeating pattern, or a large heroic image, CSS allows you to set custom backgrounds behind any HTML content and offers a great deal of customization options.</p>
+
+				
+
+					<nav class="page-nav">
+						<h2 id="on-this-page">On This Page</h2>
+							
+						
+							
+							<ul class="page-nav-listing long-list">
+							
+								<li><a href="/css/backgrounds/#background-color">Background Color</a></li>
+							
+						
+							
+								<li><a href="/css/backgrounds/#background-image">Background Image</a></li>
+							
+						
+							
+								<li><a href="/css/backgrounds/#background-repeat">Background Repeat</a></li>
+							
+						
+							
+								<li><a href="/css/backgrounds/#background-position">Background Position</a></li>
+							
+						
+							
+								<li><a href="/css/backgrounds/#background-attachment">Background Attachment</a></li>
+							
+						
+							
+								<li><a href="/css/backgrounds/#background-size">Background Size</a></li>
+							
+						
+							
+								<li><a href="/css/backgrounds/#video-lesson">Video Lesson</a></li>
+							
+						
+							
+								<li><a href="/css/backgrounds/#practice-exercise">Practice Exercise</a></li>
+							
+						
+							
+								<li><a href="/css/backgrounds/#resource-links">Resource Links</a></li>
+							
+							</ul>
+							
+						
+					</nav>
+
+				
+
+			</header>
+
+			
+<h2 id="background-color">Background Color</h2>
+
+<p>A background color can be added to almost any html element using the <code>background-color</code> property followed by a valid color definition (see the <a href="/css/colors/">CSS Color Definitions guide</a>).</p>
+
+<p>Background colors sit behind any text, images, or other content and extend to the bounds of the element, including any padding applied.</p>
+
+<pen-demo html-code="<div class=&quot;background-color-example&quot;>I have a background-color</div>" css-code=".background-color-example {
+	background-color: salmon;
+	color: white;
+	padding: 1rem;
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">In the demo above, try changing the background color using other named colors, hexadecimal colors, or rgb colors.</p>
+
+
+<h2 id="background-image">Background Image</h2>
+
+<p>A background image can be applied with the <code>background-image</code> property and a reference to the image path.</p>
+
+<p>By default, a background image:</p>
+
+<ul>
+	<li>Repeats on both the x and y axes.</li>
+	<li>Is top-left aligned to the element.</li>
+	<li>Is sized the actual scale of the image file.</li>
+</ul>
+
+<pen-demo html-code="<div class=&quot;background-image-example&quot;>I have a background-image. Note how it repeats.</div>" css-code=".background-image-example {
+	background-image: url(&quot;images/tulip.gif&quot;);
+	padding: 5rem 1rem;
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">In the demo above, try replacing the image url with another image you find on the internet. Pay attention to how the size of the image affects its behavior. What happens when you use a really small image? What about a really large one?</p>
+
+<h2 id="background-repeat">Background Repeat</h2>
+
+<p>By default, background images repeat in both directions if they aren't large enough to fill all the available space. The <code>background-repeat</code> property can specify for a background image to repeat only in one direction or the other, or to not repeat at all.</p>
+
+<h4 id="repeat-x">repeat-x</h4>
+
+<pen-demo html-code="<div class=&quot;background-repeat-x-example&quot;>My background image only repeats horizontally (the x-axis).</div>" css-code=".background-repeat-x-example {
+	background-image: url(&quot;images/circle.png&quot;);
+	background-repeat: repeat-x;
+	padding: 5rem 1rem;
+}" selected-tab="css"></pen-demo>
+
+<h4 id="repeat-y">repeat-y</h4>
+
+<pen-demo html-code="<div class=&quot;background-repeat-y-example&quot;>My background image only repeats horizontally (the x-axis).</div>" css-code=".background-repeat-y-example {
+	background-image: url(&quot;images/circle.png&quot;);
+	background-repeat: repeat-y;
+	padding: 5rem 1rem;
+}" selected-tab="css"></pen-demo>
+
+<h4 id="no-repeat">no-repeat</h4>
+
+<pen-demo html-code="<div class=&quot;background-no-repeat-example&quot;>My background image only repeats horizontally (the x-axis).</div>" css-code=".background-no-repeat-example {
+	background-image: url(&quot;images/circle.png&quot;);
+	background-repeat: no-repeat;
+	padding: 5rem 1rem;
+}" selected-tab="css"></pen-demo>
+
+<h2 id="background-position">Background Position</h2>
+
+<p>Notice in the previous examples that by default a background image is positioned in the top-left of the element to which it is applied. This can be changed using the <code>background-position</code> property. It will accept two values: an x-axis position and a y-axis position.</p>
+
+<h4 id="keywords">Keywords</h4>
+
+<p>The simplest way to provide values for <code>background-position</code> is to use the available keywords: <code>left</code>, <code>right</code>, <code>top</code>, <code>bottom</code>, or <code>center</code>. Each behaves as you would expect.</p>
+
+<pen-demo html-code="<div class=&quot;background-position-keyword-example&quot;>My background image is positioned on the right side, and centered on the vertical axis.</div>" css-code=".background-position-keyword-example {
+	background-image: url(&quot;images/circle.png&quot;);
+	background-position: right center;
+	background-repeat: no-repeat;
+	padding: 5rem 1rem;
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">In the example above, try changing the values for the <code>background-position</code> property. What happens when you use <code>left</code> or <code>center</code> for the first value? What happens when you use <code>bottom</code> or <code>top</code> for the second value? What if you only provide one value?</p>
+
+<h4 id="measurements">Measurements</h4>
+
+<p>You can also specify specific values using any appropriate CSS measurement unit. Positions are measured from the left and top.</p>
+
+<pen-demo html-code="<div class=&quot;background-position-measurement-example&quot;>My background image is positioned 40% of the distance from the left edge and 2rem down from the top.</div>" css-code=".background-position-measurement-example {
+	background-image: url(&quot;images/circle.png&quot;);
+	background-position: 40% 2rem;
+	background-repeat: no-repeat;
+	padding: 5rem 1rem;
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">In the example above, try out different measurement values for the <code>background-position</code> property. Play with different unit types and different numbers.</p>
+
+<h2 id="background-attachment">Background Attachment</h2>
+
+<p>By default, a background image moves with the element to which it is applied. If the page is scrolled and the top of the element is repositioned, so too is the top of the background image. This behavior can be changed with the <code>background-attachment</code> property. Combined with a value of <code>fixed</code>, the background image stays anchored in place as the element slides away, allowing for parallax-style effects.</p>
+
+<pen-demo html-code="<div class=&quot;background-attachment-example&quot;>My background image stays put while I move on scroll.</div>
+
+<p>Additional text so we can scroll. Additional text so we can scroll. Additional text so we can scroll. Additional text so we can scroll. Additional text so we can scroll. Additional text so we can scroll. Additional text so we can scroll. Additional text so we can scroll. Additional text so we can scroll. Additional text so we can scroll. Additional text so we can scroll. Additional text so we can scroll. Additional text so we can scroll. Additional text so we can scroll. Additional text so we can scroll. Additional text so we can scroll.</p>" css-code=".background-attachment-example {
+	background-image: url(&quot;images/intersection.png&quot;);
+	background-attachment: fixed;
+	padding: 5rem 1rem;
+}" selected-tab="css"></pen-demo>
+
+<h2 id="background-size">Background Size</h2>
+
+<p>By default, a background image is scaled to match the actual pixel dimensions of the image file. However, this can be changed in a number of ways using the <code>background-size</code> property.</p>
+
+<h4 id="keywords">Keywords</h4>
+
+<p>There are a number of named keywords for scaling background images.</p>
+
+<h5 id="contain">contain</h5>
+
+<p><code>contain</code> scales an image so that the entire image is visible within the element.</p>
+
+<pen-demo html-code="<div class=&quot;background-contain-example&quot;>The whole background image is visible.</div>" css-code=".background-contain-example {
+	background-image: url(&quot;images/tulip.gif&quot;);
+	background-size: contain;
+	padding: 5rem 1rem;
+}" selected-tab="css"></pen-demo>
+
+<h5 id="cover">cover</h5>
+
+<p><code>cover</code> scales an image so that the entire element is always covered.</p>
+
+<pen-demo html-code="<div class=&quot;background-cover-example&quot;>The background image covers the whole element. (Note that it is scaled to the point of pixelation - Something to look out for.)</div>" css-code=".background-cover-example {
+	background-image: url(&quot;images/tulip.gif&quot;);
+	background-size: cover;
+	padding: 5rem 1rem;
+}" selected-tab="css"></pen-demo>
+
+<h4 id="numerical-size-measurements">Numerical Size Measurements</h4>
+
+<p>The <code>background-size</code> property can also be used with any appropriate numerical size measurement. The values are read <em>width</em> then <em>height</em>.</p>
+
+<p class="big-point"><strong>Be careful</strong> when using numerical size values. They can cause an image to be stretched if improperly applied, like in the example below.</p>
+
+<pen-demo html-code="<div class=&quot;background-size-numerical-example&quot;>My background image is half my width and 4rem tall.</div>" css-code=".background-size-numerical-example {
+	background-image: url(&quot;images/tulip.gif&quot;);
+	background-size: 50% 4rem;
+	padding: 5rem 1rem;
+}" selected-tab="css"></pen-demo>
+
+<h2 id="video-lesson">Video Lesson</h2>
+
+<p>The following video demo is fully interactive. You can pause at any time to directly edit the code, and resume playback to restore to where you left off.</p>
+
+<div class="video-demo">
+	<iframe src="https://scrimba.com/s0utqj" title="Video Lesson" style="border:0px #ffffff none;" loading="lazy" name="scrimba-demo" scrolling="no" allowfullscreen=""></iframe>
+</div>
+
+<h2 id="practice-exercise">Practice Exercise</h2>
+
+<div class="lesson-quiz-container">
+  <div class="quiz-link-wrapper">
+    <a class='quiz-link' href='/quizzes/css-backgrounds' target='_blank'>
+      Open exercise in a new tab 
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0z" fill="none"></path><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"></path></svg>
+    </a>
+  </div>
+
+	<div class="lesson-quiz">
+		<iframe src="/quizzes/css-backgrounds.html" title="Practice Exercise" name="lesson-quiz" loading="lazy" scrolling="no" allowfullscreen=""></iframe>
+	</div>
+
+</div>
+
+<h2 id="resource-links">Resource Links</h2>
+
+<ul>
+	<li><a href="https://yoksel.github.io/url-encoder/">SVG Background Encoding Tool</a></li>
+	<li><a href="https://www.heropatterns.com/">Hero Patterns | SVG Backgrounds</a></li>
+	<li><a href="https://unsplash.com/">Unsplash | Free Stock Images</a></li>
+</ul>
+
+			<nav class="chapter-nav">
+
+				<ol>
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="prev-chapter">
+								<div>Previous Chapter:</div>
+								<a href="/css/float-clear/">21: Float &amp; Clear</a>
+							</li>
+
+					
+
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="next-chapter">
+								<div>Next Chapter:</div>
+								<a href="/css/effects/">23: Special Effects</a>
+							</li>
+
+					
+
+				</ol>
+
+			</nav>
+
+		</article>
+	</main>
+
+	
+
+	<!--Scripts-->
+	<script src="/dependencies/compressed.js"></script>
+	<script src="/dependencies/xml.js"></script>
+	<script src="/dependencies/css.js"></script>
+	<script src="/dependencies/htmlmixed.js"></script>
+	<script src="/js/scripts-dist.js"></script>
+
+
+</body></html>

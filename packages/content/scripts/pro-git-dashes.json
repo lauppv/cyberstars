@@ -1,0 +1,455 @@
+{
+  "introduction": [
+    ["Git basics — no technical stuff, just", "Git basics, no technical stuff, just"],
+    ["basic Git usage — how to use Git", "basic Git usage, how to use Git"],
+    ["incredible power of Git — and this chapter", "incredible power of Git, and this chapter"]
+  ],
+  "getting-started": [
+    [
+      "lose absolutely everything — the entire history",
+      "lose absolutely everything, the entire history"
+    ],
+    ["from this same problem — whenever you have", "from this same problem. Whenever you have"],
+    ["Subversion or Perforce — doing so will help", "Subversion or Perforce. Doing so will help"],
+    [
+      "resources to operate — generally no information",
+      "resources to operate. Generally no information"
+    ],
+    ["display it for you — it simply reads", "display it for you. It simply reads"],
+    ["Pay attention now — here is the main thing", "Pay attention now. Here is the main thing"],
+    ["*all* Git commands — most of the GUIs", "*all* Git commands. Most of the GUIs"]
+  ],
+  "git-basics": [
+    [
+      "necessary repository files — a Git repository skeleton",
+      "necessary repository files, a Git repository skeleton"
+    ],
+    [
+      "existing Git repository — for example, a project you’d like to contribute to — the command",
+      "existing Git repository (for example, a project you’d like to contribute to), the command"
+    ],
+    [
+      "This is an important distinction — instead of",
+      "This is an important distinction. Instead of"
+    ],
+    ["would be there — see [Getting Git", "would be there, see [Getting Git"],
+    ["are everything else — any files in your", "are everything else, any files in your"],
+    ["`git add <files>` — that was to begin", "`git add <files>`. That was to begin"],
+    [
+      "“Changes not staged for commit” — which means",
+      "“Changes not staged for commit”, which means"
+    ],
+    ["is a multipurpose command — you use it", "is a multipurpose command. You use it"],
+    ["two columns to the output — the left-hand", "two columns to the output. The left-hand"],
+    ["“.o” or “.a” — object and archive files", "“.o” or “.a”, object and archive files"],
+    [
+      "is too vague for you — you want to know exactly what you changed, not just which files were changed — you can",
+      "is too vague for you (you want to know exactly what you changed, not just which files were changed), you can"
+    ],
+    [
+      "lines added and removed — the patch, as it were",
+      "lines added and removed, the patch, as it were"
+    ],
+    ["since your last commit — only changes that", "since your last commit, only changes that"],
+    [
+      "that is still unstaged — any files you have created or modified that you haven’t run `git add` on since you edited them — won’t go",
+      "that is still unstaged (any files you have created or modified that you haven’t run `git add` on since you edited them) won’t go"
+    ],
+    ["environment variable — usually vim or emacs", "environment variable, usually vim or emacs"],
+    ["after the fact — we’ll deal with", "after the fact. We’ll deal with"],
+    [
+      "instead of three — it’s a convenience function",
+      "instead of three. It’s a convenience function"
+    ],
+    ["for machine parsing — because you specify", "for machine parsing. Because you specify"],
+    ["both of you get credit — you as the author", "both of you get credit, you as the author"],
+    ["options to `git log` — there are many more", "options to `git log`. There are many more"],
+    ["one such option already — the `-2` option", "one such option already, the `-2` option"],
+    ["lots of formats — you can specify", "lots of formats. You can specify"],
+    ["with a single commit — the second commit", "with a single commit. The second commit"],
+    [
+      "### Unmodifying a Modified File\n\nWhat if you realize that you don’t want to keep your changes to the `CONTRIBUTING.md` file?\nHow can you easily unmodify it — revert it back",
+      "### Unmodifying a Modified File\n\nWhat if you realize that you don’t want to keep your changes to the `CONTRIBUTING.md` file?\nHow can you easily unmodify it, revert it back"
+    ],
+    [
+      "`git checkout -- <file>` is a dangerous command.\n> Any local changes you made to that file are gone — Git just",
+      "`git checkout -- <file>` is a dangerous command.\n> Any local changes you made to that file are gone. Git just"
+    ],
+    [
+      "with git restore\n\nWhat if you realize that you don’t want to keep your changes to the `CONTRIBUTING.md` file?\nHow can you easily unmodify it — revert it back",
+      "with git restore\n\nWhat if you realize that you don’t want to keep your changes to the `CONTRIBUTING.md` file?\nHow can you easily unmodify it, revert it back"
+    ],
+    [
+      "`git restore <file>` is a dangerous command.\n> Any local changes you made to that file are gone — Git just",
+      "`git restore <file>` is a dangerous command.\n> Any local changes you made to that file are gone. Git just"
+    ],
+    ["see `origin` — that is the default name", "see `origin`. That is the default name"],
+    ["locally as `pb/master` — you can merge", "locally as `pb/master`. You can merge"],
+    [
+      "your local repository — it doesn’t automatically",
+      "your local repository. It doesn’t automatically"
+    ],
+    [
+      "for some reason — you’ve moved the server or are no longer using a particular mirror, or perhaps a contributor isn’t contributing anymore — you can",
+      "for some reason (you’ve moved the server or are no longer using a particular mirror, or perhaps a contributor isn’t contributing anymore), you can"
+    ],
+    ["doesn’t change — it’s just a pointer", "doesn’t change. It’s just a pointer"],
+    ["stored in a file — no other information", "stored in a file. No other information"],
+    ["sharing remote branches — you can run", "sharing remote branches. You can run"],
+    [
+      "need to make changes — say you’re fixing a bug on an older version, for instance — you will",
+      "need to make changes (say you’re fixing a bug on an older version, for instance), you will"
+    ],
+    [
+      "basic local Git operations — creating or cloning",
+      "basic local Git operations, creating or cloning"
+    ]
+  ],
+  "git-branching": [
+    ["*created* a new branch — it didn’t switch", "*created* a new branch. It didn’t switch"],
+    ["at the same time — this can be done", "at the same time. This can be done"],
+    [
+      "divergent work to merge together — this is called",
+      "divergent work to merge together. This is called"
+    ],
+    ["no longer need it — the `master` branch", "no longer need it. The `master` branch"],
+    [
+      "in their `master` branch — possibly only code",
+      "in their `master` branch, possibly only code"
+    ],
+    ["to test stability — it isn’t necessarily", "to test stability. It isn’t necessarily"],
+    ["quickly and completely — because your work", "quickly and completely. Because your work"],
+    [
+      "in your Git repository — there is no communication",
+      "in your Git repository. There is no communication"
+    ],
+    [
+      "remotes you write to — you have to explicitly",
+      "remotes you write to. You have to explicitly"
+    ],
+    ["does the same thing — it says", "does the same thing. It says"],
+    ["new `serverfix` branch — you have only", "new `serverfix` branch. You have only"],
+    ["if you wish — ones that track", "if you wish, ones that track"],
+    [
+      "with a remote branch — say you and your collaborators",
+      "with a remote branch. Say you and your collaborators"
+    ],
+    ["on a remote branch — perhaps in a project", "on a remote branch, perhaps in a project"],
+    ["any integration work — just a fast-forward", "any integration work, just a fast-forward"],
+    ["is the same snapshot — it’s only the history", "is the same snapshot. It’s only the history"],
+    [
+      "<basebranch> <topicbranch>` — which checks out",
+      "<basebranch> <topicbranch>`, which checks out"
+    ]
+  ],
+  "git-on-the-server": [
+    ["your computer is offline — having a more", "your computer is offline. Having a more"],
+    ["a *bare repository* — a Git repository that", "a *bare repository*, a Git repository that"],
+    [
+      "or objects left out — generally after an import",
+      "or objects left out, generally after an import"
+    ],
+    ["any static web server — just put the bare", "any static web server. Just put the bare"],
+    ["set up in most places — and if it isn’t", "set up in most places, and if it isn’t"],
+    ["relatively easy to set up — SSH daemons", "relatively easy to set up. SSH daemons"],
+    [
+      "access over SSH is secure — all data transfer",
+      "access over SSH is secure. All data transfer"
+    ],
+    [
+      "`git-daemon-export-ok` file — the daemon won’t serve a repository without that file in it — but, other",
+      "`git-daemon-export-ok` file (the daemon won’t serve a repository without that file in it), but, other"
+    ],
+    [
+      "into a new bare repository — a repository that doesn’t",
+      "into a new bare repository, a repository that doesn’t"
+    ],
+    [
+      "several people have access — just add SSH-able",
+      "several people have access. Just add SSH-able"
+    ],
+    ["You’re ready to go — nothing else needed", "You’re ready to go. Nothing else needed"],
+    ["commit data in any way — the SSH user", "commit data in any way. The SSH user"],
+    ["or something else — as long as you get", "or something else, as long as you get"],
+    [
+      "your open source code — it’s generally easier",
+      "your open source code. It’s generally easier"
+    ]
+  ],
+  "distributed-git": [
+    [
+      "single collaboration model — the centralized workflow.",
+      "single collaboration model, the centralized workflow."
+    ],
+    [
+      "developers are nodes — consumers of that hub — and synchronize",
+      "developers are nodes (consumers of that hub) and synchronize"
+    ],
+    ["incorporate their changes — each party", "incorporate their changes. Each party"],
+    ["how you should contribute — every project", "how you should contribute. Every project"],
+    ["active contributor count — how many users", "active contributor count. How many users"],
+    ["submit patches — you can read it", "submit patches. You can read it"],
+    ["check for this — before you commit", "check for this. Before you commit"],
+    ["changes digestible — don’t code", "changes digestible. Don’t code"],
+    [
+      "interactively staging files — use these tools",
+      "interactively staging files. Use these tools"
+    ],
+    ["previous behavior — this is a good", "previous behavior. This is a good"],
+    ["well-formatted commit messages — try running", "well-formatted commit messages. Try running"],
+    ["means closed-source — not accessible", "means closed-source, not accessible"],
+    ["does the same thing — clones the repository", "does the same thing, clones the repository"],
+    ["first — they’re both upstream", "first. They’re both upstream"],
+    ["branch — only the integrators do — so she", "branch (only the integrators do), so she"],
+    ["maintainer to review — see [Rewriting", "maintainer to review. See [Rewriting"],
+    [
+      "via the website — GitHub has its own “Pull Request” mechanism that we’ll go over in [GitHub](github.md) — or you can run",
+      "via the website (GitHub has its own “Pull Request” mechanism that we’ll go over in [GitHub](github.md)) or you can run"
+    ],
+    ["sent to the maintainer — it tells them", "sent to the maintainer. It tells them"],
+    ["you just pushed up — start over", "you just pushed up. Start over"],
+    [
+      "within a silo — similar to a patch queue — that you can",
+      "within a silo (similar to a patch queue) that you can"
+    ],
+    ["accepting patches — you’ll need to check", "accepting patches. You’ll need to check"],
+    ["the previous use case — you create", "the previous use case. You create"],
+    ["email to the list — it turns each commit", "email to the list. It turns each commit"],
+    ["*topic branch* — a temporary branch", "*topic branch*, a temporary branch"],
+    ["branches as well — such as", "branches as well, such as"],
+    ["create a commit for you — after running it", "create a commit for you. After running it"],
+    ["actually applying it — you can run", "actually applying it. You can run"],
+    ["much the same way — edit the file", "much the same way. Edit the file"],
+    [
+      "If you do have that commit — if the patch was based on a public commit — then the",
+      "If you do have that commit (if the patch was based on a public commit), then the"
+    ],
+    ["make this easier — it depends largely", "make this easier. It depends largely"],
+    [
+      "added to the topic branch — the work you’ll introduce",
+      "added to the topic branch, the work you’ll introduce"
+    ],
+    ["(formerly 'pu' — proposed updates)", "(formerly 'pu', proposed updates)"],
+    ["recorded resolution” — it’s a way", "recorded resolution”. It’s a way"]
+  ],
+  "github": [
+    ["the “unified” diff — that is, the total", "the “unified” diff, that is, the total"],
+    ["update the comment — you don’t have to", "update the comment. You don’t have to"],
+    ["push to `origin` — all of those", "push to `origin`. All of those"],
+    ["and boom — you have", "and boom, you have"],
+    ["small diffstat — a list of files", "small diffstat, a list of files"],
+    ["fetch from the server — the process", "fetch from the server. The process"],
+    ["send you a payload for — the default", "send you a payload for. The default"],
+    ["issues, commits — just about anything", "issues, commits, just about anything"],
+    ["do on the website — creating and setting", "do on the website, creating and setting"],
+    ["validly signed — any number of things.", "validly signed, any number of things."],
+    ["also provide a status — the “context” field", "also provide a status. The “context” field"]
+  ],
+  "git-tools": [
+    ["keep a “reflog” — a log of where", "keep a “reflog”, a log of where"],
+    ["strictly local — it’s a log only", "strictly local. It’s a log only"],
+    ["two months ago — if you cloned", "two months ago. If you cloned"],
+    ["more than one parent — the *first* parent", "more than one parent. The *first* parent"],
+    ["“the grandparent” — it traverses", "“the grandparent”. It traverses"],
+    ["combine these syntaxes — you can get", "combine these syntaxes. You can get"],
+    ["managing your branches — if you have", "managing your branches. If you have"],
+    ["`master..experiment` — that means", "`master..experiment`. That means"],
+    [
+      "the opposite — all commits in `master` that aren’t in `experiment` — you can reverse",
+      "the opposite (all commits in `master` that aren’t in `experiment`), you can reverse"
+    ],
+    ["origin/master..` — Git substitutes", "origin/master..`. Git substitutes"],
+    ["probably used to — basically, the same", "probably used to. Basically, the same"],
+    ["partial-file staging — you can start", "partial-file staging. You can start"],
+    [
+      "working directory — that is, your modified tracked files and staged changes — and saves it",
+      "working directory (that is, your modified tracked files and staged changes) and saves it"
+    ],
+    ["when you apply a stash — Git gives you", "when you apply a stash. Git gives you"],
+    ["apply the stashed work — you continue", "apply the stashed work. You continue"],
+    ["removing commits entirely — all before", "removing commits entirely, all before"],
+    ["basically the same way — first make", "basically the same way. First make"],
+    ["very small rebase — don’t amend", "very small rebase. Don’t amend"],
+    ["rebasing command — every commit", "rebasing command. Every commit"],
+    ["to a central server — doing so will", "to a central server. Doing so will"],
+    ["in some scriptable way — for instance,", "in some scriptable way, for instance,"],
+    [
+      "not technically a tree structure — it’s actually implemented as a flattened manifest — but for our",
+      "not technically a tree structure (it’s actually implemented as a flattened manifest), but for our"
+    ],
+    ["index and HEAD differ — that is, our", "index and HEAD differ, that is, our"],
+    ["sort of makes sense — HEAD is just", "sort of makes sense. HEAD is just"],
+    ["newfound power — squashing commits.", "newfound power, squashing commits."],
+    ["a bit smarter than that — it tries", "a bit smarter than that. It tries"],
+    [
+      "let you run that) — it’s not working-directory safe",
+      "let you run that). It’s not working-directory safe"
+    ],
+    ["'WD Safe?' column — if it says", "'WD Safe?' column. If it says"],
+    ["from another branch — you can do the merge", "from another branch. You can do the merge"],
+    ["under that subdirectory — as though", "under that subdirectory, as though"],
+    ["do the opposite — make changes", "do the opposite, make changes"],
+    [
+      "branch — to see if you need to merge them — you can’t",
+      "branch (to see if you need to merge them), you can’t"
+    ],
+    ["rebase it instead — you likely", "rebase it instead, you likely"],
+    ["state of the resolution — what you started", "state of the resolution, what you started"],
+    [
+      "from that commit — the author name and the authored date of that commit — so you can",
+      "from that commit (the author name and the authored date of that commit), so you can"
+    ],
+    [
+      "rather than a submodule — you get this error:",
+      "rather than a submodule, you get this error:"
+    ],
+    ["with the HTTP protocols — every connection", "with the HTTP protocols. Every connection"]
+  ],
+  "customizing-git": [
+    ["are client-side — configuring your", "are client-side, configuring your"],
+    ["set it to `true` — this converts", "set it to `true`. This converts"],
+    [
+      "six primary whitespace issues — three are enabled",
+      "six primary whitespace issues. Three are enabled"
+    ],
+    ["branches or tags — no user can do it.", "branches or tags. No user can do it."],
+    ["lightweight database – you can’t merge", "lightweight database. You can’t merge"],
+    [
+      "It’s not perfect – formatting changes wouldn’t show up here – but it certainly works.",
+      "It’s not perfect (formatting changes wouldn’t show up here), but it certainly works."
+    ],
+    ["their EXIF information – metadata that", "their EXIF information, metadata that"],
+    ["include a datestamp – the SHA-1 isn’t", "include a datestamp. The SHA-1 isn’t"],
+    ["print the results – it should be simple", "print the results. It should be simple"],
+    ["will work fine – you can write them", "will work fine. You can write them"],
+    ["ticket-tracking system – you can even parse", "ticket-tracking system. You can even parse"],
+    ["any language will work – all the sample hook", "any language will work. All the sample hook"],
+    ["Don’t judge – it’s easier", "Don’t judge, it’s easier"],
+    ["only two differences – otherwise, the script", "only two differences. Otherwise, the script"],
+    [
+      "trying to push up – meaning it’s a fast-forward.",
+      "trying to push up, meaning it’s a fast-forward."
+    ],
+    ["often unnecessary – if you don’t try", "often unnecessary. If you don’t try"]
+  ],
+  "git-and-other-systems": [
+    ["server to collaborate – doing so will", "server to collaborate. Doing so will"],
+    ["change revprops – the easy way", "change revprops. The easy way"],
+    ["another repository – it’s ridiculously", "another repository. It’s ridiculously"],
+    [
+      "two commands – `git svn init` followed by `git svn fetch` – on the URL",
+      "two commands (`git svn init` followed by `git svn fetch`) on the URL"
+    ],
+    ["work with Subversion – you can do several", "work with Subversion. You can do several"],
+    ["using a Git server – in Git, you can fully", "using a Git server. In Git, you can fully"],
+    [
+      "before running `git svn rebase` – otherwise, the command",
+      "before running `git svn rebase`. Otherwise, the command"
+    ],
+    [
+      "on the `experiment` branch – instead, all those",
+      "on the `experiment` branch. Instead, all those"
+    ],
+    [
+      "branches in your history – you should have only one",
+      "branches in your history. You should have only one"
+    ],
+    ["will be wrong – the `dcommit` makes", "will be wrong. The `dcommit` makes"],
+    [
+      "avoid this situation – Subversion can’t store",
+      "avoid this situation. Subversion can’t store"
+    ],
+    [
+      "one for each repository – these are the configuration",
+      "one for each repository. These are the configuration"
+    ],
+    [
+      "throw at it – if you try to rewrite history that’s already been pushed, Git Fusion will reject it – but Git Fusion",
+      "throw at it (if you try to rewrite history that’s already been pushed, Git Fusion will reject it), but Git Fusion"
+    ],
+    ["time to do so – before you start", "time to do so, before you start"],
+    ["importer online – quality importers", "importer online. Quality importers"],
+    ["familiar with – it just needs", "familiar with. It just needs"],
+    ["the end your lines – `git fast-import` is", "the end your lines. `git fast-import` is"],
+    ["in a directory – you can print out", "in a directory. You can print out"],
+    ["more complex – you may as well", "more complex. You may as well"],
+    ["There you go – a nice, clean", "There you go, a nice, clean"],
+    ["nothing is checked out – you don’t have", "nothing is checked out. You don’t have"],
+    ["the `fast-import` tool – handle different", "the `fast-import` tool, handle different"]
+  ],
+  "git-internals": [
+    ["up to this point — in either case", "up to this point. In either case"],
+    ["`git init` repository — it’s what you see", "`git init` repository. It’s what you see"],
+    ["the SHA-1 hash — a checksum", "the SHA-1 hash, a checksum"],
+    ["content initially — as a single file", "content initially, as a single file"],
+    ["in your system — just the content.", "in your system, just the content."],
+    [
+      "a single entry — the first version of your `test.txt` file — you can use",
+      "a single entry (the first version of your `test.txt` file), you can use"
+    ],
+    ["much less flexible — these three modes", "much less flexible. These three modes"],
+    ["option is needed — calling this command", "option is needed. Calling this command"],
+    ["`git commit` commands — it stores blobs", "`git commit` commands. It stores blobs"],
+    [
+      "Git objects — the blob, the tree, and the commit — are initially",
+      "Git objects (the blob, the tree, and the commit) are initially"
+    ],
+    [
+      "store a blob object — in this case, the string “what is up, doc?” — interactively",
+      "store a blob object (in this case, the string “what is up, doc?”) interactively"
+    ],
+    ["type of object — in this case, a blob.", "type of object, in this case, a blob."],
+    ["That’s it – you’ve created", "That’s it, you’ve created"],
+    ["different types – instead of the string", "different types. Instead of the string"],
+    ["commit object — it contains a tagger", "commit object. It contains a tagger"],
+    ["never moves — it always points", "never moves. It always points"],
+    [
+      "lightweight tag is — a reference that never moves.",
+      "lightweight tag is, a reference that never moves."
+    ],
+    [
+      "non-commit-pointing tag object — the first tag",
+      "non-commit-pointing tag object. The first tag"
+    ],
+    ["with 11 objects — four blobs", "with 11 objects, four blobs"],
+    ["Grit library — this is about", "Grit library. This is about"],
+    ["by any commit — in this case", "by any commit. In this case"],
+    ["stored as a delta — this is because", "stored as a delta. This is because"],
+    ["You get an object back – that object", "You get an object back. That object"],
+    ["more objects to retrieve – `cfda3b`", "more objects to retrieve, `cfda3b`"],
+    ["Oops – it looks like that tree", "Oops, it looks like that tree"],
+    ["reasons for this – the object could", "reasons for this. The object could"],
+    ["packfiles there – this is a nice", "packfiles there. This is a nice"],
+    ["object is in it – because the index", "object is in it, because the index"],
+    ["intelligent about Git – it can read", "intelligent about Git. It can read"],
+    ["it currently has – in this case", "it currently has, in this case"],
+    ["nothing was there before – because you’re", "nothing was there before, because you’re"],
+    ["do some cleanup – make a repository", "do some cleanup, make a repository"],
+    [
+      "lost the top two commits – you have no branch",
+      "lost the top two commits. You have no branch"
+    ],
+    ["latest commit SHA-1 – it’s not like", "latest commit SHA-1. It’s not like"],
+    ["Cool – now you have", "Cool, now you have"],
+    ["not in the reflog – you can simulate", "not in the reflog. You can simulate"],
+    ["you’re fine – otherwise, you have to notify", "you’re fine. Otherwise, you have to notify"],
+    ["Oops – you didn’t want", "Oops, you didn’t want"],
+    ["closer to 2K – clearly, removing", "closer to 2K. Clearly, removing"],
+    ["`git rm --cached` – you must remove", "`git rm --cached`. You must remove"],
+    ["is speed – because Git doesn’t", "is speed. Because Git doesn’t"],
+    ["or “2” – the trace category", "or “2”. The trace category"],
+    ["starting with `/` – the trace output", "starting with `/`. The trace output"],
+    ["plumbing commands — commands that are lower", "plumbing commands, commands that are lower"]
+  ],
+  "git-in-other-environments": [
+    ["workflow-oriented tools – rather than expose", "workflow-oriented tools. Rather than expose"],
+    ["“evergreen” – updates are downloaded", "“evergreen”. Updates are downloaded"]
+  ],
+  "embedding-git-in-your-applications": [
+    ["use Maven – the integration", "use Maven. The integration"],
+    ["look at an example — doing something like", "look at an example, doing something like"]
+  ],
+  "git-commands": [
+    ["of the `merge` command — generally just", "of the `merge` command, generally just"]
+  ]
+}

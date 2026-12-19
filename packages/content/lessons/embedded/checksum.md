@@ -1,5 +1,5 @@
 ```message
-Ines: There was a storm on the sun last night. One bit changed on the way, and "DRIVE 20" became "DRIVE 60". Dusty checked it. It is a known word, and 60 is a fine number. So it drove.
+Ines: There was a storm on the sun last night. One bit changed on the way, and "DRIVE 20" became "DRIVE 60". Dusty checked it. It is a known word, and 60 is a fine number. So it drove, 40 centimetres further than we wanted. Into a rock.
 ```
 
 Your checks find nonsense. But a damaged message doesn't have to look like nonsense. It can
@@ -66,17 +66,20 @@ place after it.
 
 ## Mission: Only Whole Messages
 
-Base now sends its orders with a checksum: `LED ON*146` and `LED OFF*208`. The checksum is
-the sum of all letters **before** the star, in one byte.
+Base now sends its orders with a checksum, like `DRIVE 20*252`. The checksum is the sum of
+all letters **before** the star, in one byte.
 
-- If the checksum is right, obey and answer `OK`.
-- If it is wrong or missing, do nothing and answer `DAMAGED`.
+- If the checksum is right, answer `OK`, and then drive that many centimetres.
+- If it is wrong or missing, answer `DAMAGED`, and Dusty doesn't move.
 
-Base sends only these two orders.
+Base sends only `DRIVE` orders. `driveCentimetres` is in your program already: it counts
+the wheel's pulses, as you did in the lessons about interrupts, so `driveCentimetres(20)`
+drives exactly 20 centimetres forward and stops.
 
 **Expected result**
 
-Whole messages are obeyed. Damaged ones are noticed, even when they look good.
+Whole messages are obeyed. Damaged ones are noticed, even when they look good, and Dusty
+stays clear of the rock in front of it.
 
 ```found-in
 There is a check number hidden in many things around you.

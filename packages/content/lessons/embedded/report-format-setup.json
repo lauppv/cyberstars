@@ -1,13 +1,13 @@
 {
   "seconds": 20,
-  "devices": ["lightSensor", "temperatureSensor", "button"],
+  "devices": ["lightSensor", "temperatureSensor", "motors"],
   "light": [
     {
       "at": 0,
       "value": 60
     },
     {
-      "at": 20,
+      "at": 12,
       "value": 20
     }
   ]
