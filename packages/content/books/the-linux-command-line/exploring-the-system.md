@@ -267,5 +267,5 @@ With our tour behind us, we have learned a lot about our system. We've seen vari
 ## Further Reading
 
 - The full version of the *Linux Filesystem Hierarchy Standard* can be found here: <https://refspecs.linuxfoundation.org/fhs.shtml>
-- An article about the directory structure of Unix and Unix-like systems: http:// en.wikipedia.org/wiki/Unix\_directory\_structure
-- A detailed description of the ASCII text format: <http://en.wikipedia.org/wiki/> ASCII
+- An article about the directory structure of Unix and Unix-like systems: <http://en.wikipedia.org/wiki/Unix_directory_structure>
+- A detailed description of the ASCII text format: <http://en.wikipedia.org/wiki/ASCII>

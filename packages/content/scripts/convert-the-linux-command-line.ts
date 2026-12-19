@@ -340,7 +340,7 @@ class Converter {
     // tell where a line ends: a new page, or a new line on the page
     let soft = false;
     let last: Glyphs | undefined;
-    const walk = (el: StructElement, code: boolean, link: { text: string } | undefined) => {
+    const walk = (el: StructElement, code: boolean, link: boolean) => {
       for (const kid of el.kids) {
         if (kid.kind === 'object') continue;
         if (kid.kind === 'element') {
@@ -349,26 +349,32 @@ class Converter {
             continue;
           }
           if (kid.role === 'Figure' || kid.role === 'Div') continue;
-          walk(kid, code || CODE.has(kid.role), kid.role === 'Link' ? { text: '' } : link);
+          walk(kid, code || CODE.has(kid.role), link || kid.role === 'Link');
           continue;
         }
         for (const g of this.text.content.get(`${kid.page}:${kid.mcid}`) ?? []) {
           if (!g.str) continue;
           if (last && (last.page !== g.page || Math.abs(last.y - g.y) > LINE)) {
             const before = pieces.map((p) => p.text).join('');
-            // An address a line cuts goes on without a space
-            const address = link && /^(https?:\/\/|www\.)\S*$/.test(link.text);
-            if (soft) add(SOFT_HYPHEN, code, last.emphasis);
+            // An address a line cuts goes on without a space: the line ends
+            // in one, and a link that starts no address of its own goes on
+            // (a `www.` after a bare `https://` is the same one). The book
+            // makes a link of the address's second half only
+            const own =
+              /^https?:\/\//.test(g.str) || (/^www\./.test(g.str) && !before.endsWith('://'));
+            const address = link && /(https?:\/\/|www\.)\S*$/.test(before) && !own;
+            // pdftotext writes the address as two words, as it does a word
+            // a soft hyphen split
+            if (soft || (address && !/-$/.test(before))) add(SOFT_HYPHEN, code, last.emphasis);
             else if (!address && !/[\p{L}\p{N}]-$/u.test(before)) add(' ', code, last.emphasis);
           }
           add(g.str, code, g.emphasis);
-          if (link) link.text += g.str;
           soft = false;
           last = g;
         }
       }
     };
-    walk(node, CODE.has(node.role), node.role === 'Link' ? { text: '' } : undefined);
+    walk(node, CODE.has(node.role), node.role === 'Link');
     // Each word a soft hyphen split, for the word check: pdftotext writes it
     // as two words
     for (const word of pieces

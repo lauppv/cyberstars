@@ -271,6 +271,6 @@ Spend some time getting to know the package management system for your distribut
 
 - The *Debian GNU/Linux FAQ* chapter on package management provides an overview of package management on Debian systems : <https://www.debian.org/doc/manuals/debian-faq/pkg-basics.en.html>
 - The home page for the RPM project: <http://www.rpm.org>
-- A good article comparing Snap, Flatpak, and AppImage formats: https:// [www.baeldung.com/linux/snaps-flatpak-appimage](http://www.baeldung.com/linux/snaps-flatpak-appimage)
+- A good article comparing Snap, Flatpak, and AppImage formats: <https://www.baeldung.com/linux/snaps-flatpak-appimage>
 
 - For a little background, the Wikipedia has an article on metadata: <http://en.wikipedia.org/wiki/Metadata>

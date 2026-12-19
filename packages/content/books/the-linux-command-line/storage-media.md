@@ -681,6 +681,6 @@ In this chapter we looked at the basic storage management tasks. There are, of c
 Take a look at the man pages of the commands we have covered. Some of them support huge numbers of options and operations. Also, look for on-line tutorials for adding hard drives to a Linux system (there are many) and working with optical media.
 
 - The Arch Wiki has a good article about partitioning: <https://wiki.archlinux.org/title/Partitioning>
-- The full GNU Parted User Manual is available at: <https://www.gnu.org/software/> parted/manual/parted.html
+- The full GNU Parted User Manual is available at: <https://www.gnu.org/software/parted/manual/parted.html>
 - A Wikipedia article about checksums: <https://en.wikipedia.org/wiki/Checksum>
-- The Wikipedia entry for everybody’s favorite, SCSI: <https://en.wikipedia.org/> wiki/SCSI
+- The Wikipedia entry for everybody’s favorite, SCSI: <https://en.wikipedia.org/wiki/SCSI>
