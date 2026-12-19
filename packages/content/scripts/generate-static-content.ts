@@ -13,9 +13,10 @@
 //                                   the course's visuals put into its lessons
 //                                   (see visuals.ts); a web course also
 //                                   gets its images, <courseKey>/assets/
-//   <public>/projects/<language>/ : each project's steps (<slug>.md), copied
-//                                   from packages/content/projects/, and
-//                                   its Romanian ones in ro/
+//   <public>/projects/<language>/ : each project's steps (<slug>.md) and a
+//                                   code project's demo guide (<slug>-demo.md),
+//                                   copied from packages/content/projects/,
+//                                   and its Romanian ones in ro/
 //   <public>/books/<book>/       : each book's chapters, pictures and
 //                                   LICENSE.md, once books.ts finds no
 //                                   problem with it (see packages/shared/books.ts)
@@ -244,6 +245,19 @@ for (const project of PROJECTS) {
   if (fs.existsSync(roSrc)) {
     fs.mkdirSync(path.join(PROJECTS_OUT, project.language, 'ro'), { recursive: true });
     fs.copyFileSync(roSrc, path.join(PROJECTS_OUT, project.language, 'ro', file));
+    projectFiles++;
+  }
+  // A code project's demo guide, what to try in the finished program, in both
+  // languages; a Linux project has no demo
+  if (project.language === 'linux') continue;
+  for (const dir of ['', 'ro']) {
+    const guide = `${project.slug}-demo.md`;
+    const guideSrc = path.join(PROJECTS_DIR, project.language, dir, guide);
+    if (!fs.existsSync(guideSrc)) {
+      broken.push(`projects/${project.language}/${dir ? `${dir}/` : ''}${guide}: missing`);
+      continue;
+    }
+    fs.copyFileSync(guideSrc, path.join(PROJECTS_OUT, project.language, dir, guide));
     projectFiles++;
   }
 }

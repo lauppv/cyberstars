@@ -145,6 +145,22 @@ describe.each(PROJECTS.map((p) => [`${p.language}/${p.slug}`, p] as const))('%s'
     }
   });
 
+  // A code project's demo guide says how to paste the example and what to try
+  // on its own, in both languages, what is typed into the program in ASCII
+  if (project.language !== 'linux') {
+    it('has its demo guide, in English and Romanian', () => {
+      for (const dir of [path.join(PROJECTS_DIR, project.language), roDir]) {
+        const guide = fs.readFileSync(path.join(dir, `${project.slug}-demo.md`), 'utf8');
+        const [paste, own, ...rest] = guide.trim().split('\n\n');
+        expect(rest, dir).toEqual([]);
+        expect(paste).toMatch(/^\*\*(Paste the example|Lipește exemplul)\*\*/);
+        expect(own).toMatch(/^\*\*(Your own|Încearcă tu):\*\* /);
+        const typed = [...guide.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
+        expect(withDiacritics(typed.join('\n')), dir).toEqual([]);
+      }
+    });
+  }
+
   it('names each step once, in a form the database keeps', () => {
     const ids = project.steps.map((s) => s.id);
     expect(new Set(ids).size).toBe(ids.length);
