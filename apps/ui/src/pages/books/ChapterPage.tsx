@@ -1,0 +1,335 @@
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { PointerEvent as ReactPointerEvent } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router';
+import { useTranslation } from 'react-i18next';
+import { BookMarked, ChevronLeft, ChevronRight } from 'lucide-react';
+import type { BookIndex } from '@cyberstars/shared/books';
+import { Topbar } from '../../components/layout/Topbar';
+import { PageContainer, PageLoading } from '../../components/layout/PageContainer';
+import { EmptyState } from '../../components/ui/EmptyState';
+import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
+import { BookText, type BookMath } from '../../components/books/BookText';
+import {
+  blockOfId,
+  blocksOf,
+  keepsWithNext,
+  measure,
+  pageOf,
+  paginate,
+  showPage,
+  type Page,
+} from '../../components/books/pagination';
+import { useAuth } from '../../context/AuthContext';
+import { fetchChapter } from '../../services/booksService';
+import { NotFoundPage } from '../NotFoundPage';
+import { BookSources } from './BookSources';
+import { canReadBooks, useBooks } from './useBooks';
+import './BooksPage.css';
+
+type Book = BookIndex[number];
+
+// How far a finger must travel sideways for a swipe to turn the page
+const SWIPE_PX = 50;
+
+// Coming from the next chapter's first page, a chapter opens on its last
+interface ChapterState {
+  page?: 'last';
+}
+
+function isTyping(target: EventTarget | null): boolean {
+  return (
+    target instanceof HTMLElement &&
+    (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
+  );
+}
+
+// A swipe over a listing or a table that scrolls sideways scrolls it instead
+function scrollsSideways(target: EventTarget | null, stop: HTMLElement): boolean {
+  for (let el = target instanceof HTMLElement ? target : null; el && el !== stop; ) {
+    if (el.scrollWidth > el.clientWidth && getComputedStyle(el).overflowX !== 'visible') {
+      return true;
+    }
+    el = el.parentElement;
+  }
+  return false;
+}
+
+// /books/:book/:chapter: the chapter in pages the size of the screen
+export function ChapterPage() {
+  const { t } = useTranslation();
+  const { user } = useAuth();
+  const { book: bookName = '', chapter: chapterName = '' } = useParams();
+  const state = useBooks();
+  if (!canReadBooks(user?.role)) return <NotFoundPage />;
+  if (state.status === 'loading') return <PageLoading />;
+  if (state.status === 'failed') {
+    return (
+      <>
+        <Topbar />
+        <PageContainer width="narrow">
+          <EmptyState
+            icon={BookMarked}
+            title={t('books.loadFailed')}
+            action={
+              <button type="button" className="btn btn-secondary btn-sm" onClick={state.retry}>
+                {t('books.retry')}
+              </button>
+            }
+          />
+        </PageContainer>
+      </>
+    );
+  }
+  const book = state.books.find((b) => b.name === bookName);
+  const index = book ? book.chapters.findIndex((c) => c.name === chapterName) : -1;
+  if (!book || index === -1) return <NotFoundPage />;
+  return <ChapterReader key={`${book.name}/${chapterName}`} book={book} index={index} />;
+}
+
+type Loaded = { text: string; math?: BookMath } | 'failed' | null;
+
+function ChapterReader({ book, index }: { book: Book; index: number }) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const chapter = book.chapters[index];
+  const previous = book.chapters[index - 1];
+  const next = book.chapters[index + 1];
+
+  const [loaded, setLoaded] = useState<Loaded>(null);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let current = true;
+    Promise.all([
+      fetchChapter(book.name, chapter.name),
+      book.math
+        ? import('../../components/books/bookMath').then((m) => m.bookMath)
+        : Promise.resolve(undefined),
+    ])
+      .then(([text, math]) => current && setLoaded({ text, math }))
+      .catch(() => current && setLoaded('failed'));
+    return () => {
+      current = false;
+    };
+  }, [book.name, book.math, chapter.name, attempt]);
+
+  const textRef = useRef<HTMLDivElement>(null);
+  const blocksRef = useRef<HTMLElement[]>([]);
+  const [pages, setPages] = useState<Page[]>([]);
+  const [page, setPage] = useState(0);
+  // The block at the top of the page shown, kept when the pages are made
+  // again for another size; 'last' for a chapter opened from the next one
+  const anchorRef = useRef<number | 'last'>(
+    (location.state as ChapterState | null)?.page === 'last' ? 'last' : 0,
+  );
+
+  const layout = useCallback(() => {
+    const text = textRef.current;
+    if (!text) return;
+    const blocks = blocksOf(text);
+    blocksRef.current = blocks;
+    const style = getComputedStyle(text);
+    const height =
+      text.clientHeight -
+      parseFloat(style.paddingTop || '0') -
+      parseFloat(style.paddingBottom || '0');
+    const made = paginate(
+      measure(text, blocks),
+      height > 0 ? height : Infinity,
+      blocks.map(keepsWithNext),
+    );
+    const anchor = anchorRef.current;
+    const at = anchor === 'last' ? made.length - 1 : pageOf(made, anchor);
+    showPage(blocks, made[at]);
+    setPages(made);
+    setPage(at);
+  }, []);
+
+  const ready = loaded !== null && loaded !== 'failed';
+
+  // Pages are made once the text is drawn, and again when its room changes,
+  // a picture arrives or the fonts load
+  useLayoutEffect(() => {
+    if (!ready) return;
+    const text = textRef.current;
+    if (!text) return;
+    layout();
+    let width = text.clientWidth;
+    let height = text.clientHeight;
+    const observer =
+      typeof ResizeObserver === 'undefined'
+        ? null
+        : new ResizeObserver(() => {
+            if (text.clientWidth === width && text.clientHeight === height) return;
+            width = text.clientWidth;
+            height = text.clientHeight;
+            layout();
+          });
+    observer?.observe(text);
+    const onLoad = () => layout();
+    text.addEventListener('load', onLoad, true);
+    let current = true;
+    void document.fonts?.ready.then(() => current && layout());
+    return () => {
+      current = false;
+      observer?.disconnect();
+      text.removeEventListener('load', onLoad, true);
+    };
+  }, [ready, layout]);
+
+  const show = useCallback(
+    (at: number) => {
+      const target = pages[at];
+      if (!target) return;
+      anchorRef.current = target.start;
+      showPage(blocksRef.current, target);
+      setPage(at);
+      if (textRef.current) textRef.current.scrollTop = 0;
+    },
+    [pages],
+  );
+
+  // A link to a section opens the page where it starts, once each time it is
+  // followed, not again when the pages are made for another size
+  const hash = location.hash;
+  const key = location.key;
+  const followedRef = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    if (!pages.length || !hash || followedRef.current === key) return;
+    followedRef.current = key;
+    let id = hash.slice(1);
+    try {
+      id = decodeURIComponent(id);
+    } catch {
+      // kept as written
+    }
+    const block = blockOfId(blocksRef.current, id);
+    if (block === -1) return;
+    show(pageOf(pages, block));
+    textRef.current
+      ?.querySelector(`[id="${id.replace(/["\\]/g, '\\$&')}"]`)
+      ?.scrollIntoView?.({ block: 'nearest' });
+  }, [key, hash, pages, show]);
+
+  const goNext = useCallback(() => {
+    if (page < pages.length - 1) show(page + 1);
+    else if (next) navigate(`/books/${book.name}/${next.name}`);
+  }, [page, pages.length, show, next, navigate, book.name]);
+
+  const goPrevious = useCallback(() => {
+    if (page > 0) show(page - 1);
+    else if (previous) {
+      navigate(`/books/${book.name}/${previous.name}`, { state: { page: 'last' } });
+    }
+  }, [page, show, previous, navigate, book.name]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || isTyping(e.target)) return;
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        e.preventDefault();
+        goNext();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        goPrevious();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [goNext, goPrevious]);
+
+  const swipe = useRef<{ x: number; y: number; id: number } | null>(null);
+  const onPointerDown = (e: ReactPointerEvent) => {
+    if (e.pointerType === 'mouse' || !textRef.current) return;
+    if (scrollsSideways(e.target, textRef.current)) return;
+    swipe.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+  };
+  const onPointerUp = (e: ReactPointerEvent) => {
+    const start = swipe.current;
+    swipe.current = null;
+    if (!start || start.id !== e.pointerId) return;
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
+    if (Math.abs(dx) < SWIPE_PX || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0) goNext();
+    else goPrevious();
+  };
+
+  const atStart = page === 0 && !previous;
+  const atEnd = page >= pages.length - 1 && !next;
+
+  return (
+    <>
+      <Topbar
+        breadcrumb={{
+          course: book.title,
+          courseHref: `/books/${book.name}`,
+          lesson: chapter.title,
+        }}
+      />
+      <div className="chapter">
+        {loaded === 'failed' ? (
+          <PageContainer width="narrow">
+            <EmptyState
+              icon={BookMarked}
+              title={t('books.chapterFailed')}
+              action={
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => {
+                    setLoaded(null);
+                    setAttempt((n) => n + 1);
+                  }}
+                >
+                  {t('books.retry')}
+                </button>
+              }
+            />
+          </PageContainer>
+        ) : loaded === null ? (
+          <div className="chapter-loading">
+            <LoadingSpinner />
+          </div>
+        ) : (
+          <>
+            <article
+              ref={textRef}
+              className="chapter-text book-text"
+              aria-label={chapter.title}
+              onPointerDown={onPointerDown}
+              onPointerUp={onPointerUp}
+              onPointerCancel={() => (swipe.current = null)}
+            >
+              <BookText text={loaded.text} book={book.name} math={loaded.math} />
+              <BookSources book={book} chapter={chapter} />
+            </article>
+            <nav className="chapter-turns" aria-label={t('books.pages')}>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={goPrevious}
+                disabled={atStart}
+                aria-label={page === 0 ? t('books.previousChapter') : t('books.previousPage')}
+              >
+                <ChevronLeft size={16} aria-hidden="true" />
+              </button>
+              <span className="chapter-page" aria-live="polite">
+                {t('books.pageOf', { page: page + 1, pages: Math.max(pages.length, 1) })}
+              </span>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={goNext}
+                disabled={atEnd}
+                aria-label={page >= pages.length - 1 ? t('books.nextChapter') : t('books.nextPage')}
+              >
+                <ChevronRight size={16} aria-hidden="true" />
+              </button>
+            </nav>
+          </>
+        )}
+      </div>
+    </>
+  );
+}

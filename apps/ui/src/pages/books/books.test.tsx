@@ -1,0 +1,317 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
+import { useEffect } from 'react';
+import type { BookIndex } from '@cyberstars/shared/books';
+
+const h = vi.hoisted(() => ({
+  role: undefined as string | undefined,
+  // Feature keys this account may not open
+  closed: new Set<string>(),
+  books: vi.fn(),
+  chapter: vi.fn(),
+}));
+
+vi.mock('../../context/AuthContext', () => ({
+  useAuth: () => ({ user: h.role ? { role: h.role } : null }),
+}));
+vi.mock('@cyberstars/shared/features', () => ({
+  canAccessFeature: (feature: string) => !h.closed.has(feature),
+  PREVIEW_FEATURES: {},
+}));
+vi.mock('../../services/booksService', () => ({
+  fetchBooks: () => h.books(),
+  fetchChapter: (book: string, chapter: string) => h.chapter(book, chapter),
+}));
+vi.mock('../../components/layout/Topbar', () => ({
+  Topbar: ({ breadcrumb }: { breadcrumb?: { course?: string; lesson?: string } }) => (
+    <header data-testid="topbar">
+      {breadcrumb ? `${breadcrumb.course} / ${breadcrumb.lesson}` : 'no breadcrumb'}
+    </header>
+  ),
+}));
+
+import { BooksPage } from './BooksPage';
+import { BookPage } from './BookPage';
+import { ChapterPage } from './ChapterPage';
+import { partsOf } from './bookParts';
+
+function book(name: string, course: string, extra: Partial<BookIndex[number]> = {}) {
+  return {
+    name,
+    title: `Book ${name}`,
+    authors: ['Ada', 'Grace'],
+    edition: '2',
+    course,
+    licence: { name: 'CC BY 4.0', url: 'https://licence.example' },
+    source: { url: 'https://source.example', version: 'commit abc' },
+    changes: 'converted to web pages, text unchanged',
+    chapters: [
+      { name: 'one', title: 'One', original: 'https://source.example/one', part: 'First' },
+      { name: 'two', title: 'Two', original: 'https://source.example/two', part: 'First' },
+      { name: 'three', title: 'Three', original: 'https://source.example/three' },
+    ],
+    lessons: [],
+    ...extra,
+  };
+}
+
+const SHELF: BookIndex = [
+  book('linux-book', 'linux'),
+  book('py-book', 'python', { illustrators: ['Ida'] }),
+  book('rover-book', 'embedded'),
+  book('odd-book', 'unknown-course'),
+];
+
+let where = '';
+function seeWhere(path: string) {
+  where = path;
+}
+function Where() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => seeWhere(pathname + hash), [pathname, hash]);
+  return null;
+}
+
+function open(path: string, state?: unknown) {
+  return render(
+    <MemoryRouter
+      initialEntries={[
+        {
+          pathname: path.split('#')[0],
+          hash: path.split('#')[1] ? `#${path.split('#')[1]}` : '',
+          state,
+        },
+      ]}
+    >
+      <Routes>
+        <Route path="/books" element={<BooksPage />} />
+        <Route path="/books/:book" element={<BookPage />} />
+        <Route path="/books/:book/:chapter" element={<ChapterPage />} />
+      </Routes>
+      <Where />
+    </MemoryRouter>,
+  );
+}
+
+beforeEach(() => {
+  h.role = undefined;
+  h.closed = new Set();
+  h.books.mockReset().mockResolvedValue(SHELF);
+  h.chapter
+    .mockReset()
+    .mockImplementation((_book: string, chapter: string) =>
+      Promise.resolve(`# Chapter ${chapter}\n\nSome text.\n\n## Later\n\nMore.`),
+    );
+});
+
+describe('the Books page', () => {
+  it('shows every book by course, in the order of the courses', async () => {
+    open('/books');
+    const headings = await screen.findAllByRole('heading', { level: 2 });
+    expect(headings.map((h) => h.textContent)).toEqual([
+      'Python',
+      'Linux',
+      'Embedded Programming',
+      'unknown-course',
+    ]);
+    const link = screen.getByRole('link', { name: /Book py-book/ });
+    expect(link).toHaveAttribute('href', '/books/py-book');
+    expect(link).toHaveTextContent('Ada, Grace');
+  });
+
+  it('hides the book of a course in preview', async () => {
+    h.closed = new Set(['embeddedCourse']);
+    open('/books');
+    await screen.findByRole('link', { name: /Book py-book/ });
+    expect(screen.queryByRole('link', { name: /Book rover-book/ })).toBeNull();
+  });
+
+  it('is not there for an account the Books are closed to', () => {
+    h.closed = new Set(['books']);
+    open('/books');
+    expect(screen.getByText('Page not found')).toBeInTheDocument();
+  });
+
+  it('says when there are no books', async () => {
+    h.books.mockResolvedValue([]);
+    open('/books');
+    expect(await screen.findByText('No books yet.')).toBeInTheDocument();
+  });
+
+  it('says when the books fail to load, and tries again', async () => {
+    h.books.mockRejectedValueOnce(new Error('down'));
+    open('/books');
+    fireEvent.click(await screen.findByRole('button', { name: 'Try again' }));
+    expect(await screen.findByRole('link', { name: /Book py-book/ })).toBeInTheDocument();
+    expect(h.books).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("a book's page", () => {
+  it('shows the cover, the contents by part and the Sources', async () => {
+    open('/books/py-book');
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Book py-book' }),
+    ).toBeInTheDocument();
+    expect(screen.getByTestId('topbar')).toHaveTextContent('Books / Book py-book');
+    expect(screen.getByRole('link', { name: 'Start reading' })).toHaveAttribute(
+      'href',
+      '/books/py-book/one',
+    );
+    const contents = screen.getByRole('navigation', { name: 'Contents' });
+    expect(within(contents).getByRole('heading', { name: 'First' })).toBeInTheDocument();
+    expect(
+      within(contents)
+        .getAllByRole('link')
+        .map((a) => a.textContent),
+    ).toEqual(['1One', '2Two', '3Three']);
+    const sources = screen.getByRole('region', { name: 'Sources' });
+    expect(within(sources).getByText('Ida')).toBeInTheDocument();
+    expect(within(sources).getByRole('link', { name: 'The original book' })).toHaveAttribute(
+      'href',
+      'https://source.example',
+    );
+    expect(within(sources).getByRole('link', { name: 'CC BY 4.0' })).toHaveAttribute(
+      'href',
+      'https://licence.example',
+    );
+  });
+
+  it('is not there for a book that is not, or one of a course in preview', async () => {
+    const { unmount } = open('/books/no-book');
+    expect(await screen.findByText('Page not found')).toBeInTheDocument();
+    unmount();
+    h.closed = new Set(['embeddedCourse']);
+    open('/books/rover-book');
+    expect(await screen.findByText('Page not found')).toBeInTheDocument();
+  });
+
+  it('is not there while the Books are closed, and tries again after a failure', async () => {
+    h.closed = new Set(['books']);
+    const { unmount } = open('/books/py-book');
+    expect(screen.getByText('Page not found')).toBeInTheDocument();
+    unmount();
+    h.closed = new Set();
+    h.books.mockRejectedValueOnce(new Error('down'));
+    open('/books/py-book');
+    fireEvent.click(await screen.findByRole('button', { name: 'Try again' }));
+    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('Book py-book');
+  });
+});
+
+describe('a chapter', () => {
+  it('shows its text, then its Sources leading to the same chapter in the original', async () => {
+    open('/books/py-book/two');
+    expect(await screen.findByRole('heading', { name: 'Chapter two' })).toBeInTheDocument();
+    expect(h.chapter).toHaveBeenCalledWith('py-book', 'two');
+    expect(screen.getByTestId('topbar')).toHaveTextContent('Book py-book / Two');
+    const sources = screen.getByRole('region', { name: 'Sources' });
+    expect(
+      within(sources).getByRole('link', { name: 'This chapter in the original' }),
+    ).toHaveAttribute('href', 'https://source.example/two');
+    expect(screen.getByText('Page 1 of 1')).toBeInTheDocument();
+  });
+
+  it('turns to the next and previous chapter with the buttons and the arrow keys', async () => {
+    open('/books/py-book/two');
+    await screen.findByRole('heading', { name: 'Chapter two' });
+    fireEvent.click(screen.getByRole('button', { name: 'Next chapter' }));
+    expect(await screen.findByRole('heading', { name: 'Chapter three' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Next chapter' })).toBeDisabled();
+    fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    expect(await screen.findByRole('heading', { name: 'Chapter two' })).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: 'PageUp' });
+    expect(await screen.findByRole('heading', { name: 'Chapter one' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Previous chapter' })).toBeDisabled();
+    fireEvent.keyDown(window, { key: 'ArrowRight', ctrlKey: true });
+    fireEvent.keyDown(window, { key: 'ArrowRight', target: document.body });
+    expect(await screen.findByRole('heading', { name: 'Chapter two' })).toBeInTheDocument();
+    expect(where).toBe('/books/py-book/two');
+  });
+
+  it('leaves the arrow keys alone while typing', async () => {
+    open('/books/py-book/two');
+    await screen.findByRole('heading', { name: 'Chapter two' });
+    const field = document.createElement('input');
+    document.body.append(field);
+    fireEvent.keyDown(field, { key: 'ArrowRight' });
+    expect(where).toBe('/books/py-book/two');
+    field.remove();
+  });
+
+  it('turns with a swipe on a touch screen, not with a mouse drag', async () => {
+    open('/books/py-book/two');
+    const text = (await screen.findByRole('heading', { name: 'Chapter two' })).closest('article')!;
+    fireEvent.pointerDown(text, { pointerType: 'mouse', clientX: 300, clientY: 100, pointerId: 1 });
+    fireEvent.pointerUp(text, { pointerType: 'mouse', clientX: 50, clientY: 100, pointerId: 1 });
+    expect(where).toBe('/books/py-book/two');
+    // Mostly up and down is a scroll
+    fireEvent.pointerDown(text, { pointerType: 'touch', clientX: 300, clientY: 100, pointerId: 2 });
+    fireEvent.pointerUp(text, { pointerType: 'touch', clientX: 240, clientY: 300, pointerId: 2 });
+    expect(where).toBe('/books/py-book/two');
+    fireEvent.pointerDown(text, { pointerType: 'touch', clientX: 300, clientY: 100, pointerId: 3 });
+    fireEvent.pointerUp(text, { pointerType: 'touch', clientX: 50, clientY: 110, pointerId: 3 });
+    expect(await screen.findByRole('heading', { name: 'Chapter three' })).toBeInTheDocument();
+    const next = screen.getByRole('heading', { name: 'Chapter three' }).closest('article')!;
+    fireEvent.pointerDown(next, { pointerType: 'touch', clientX: 50, clientY: 100, pointerId: 4 });
+    fireEvent.pointerCancel(next);
+    fireEvent.pointerUp(next, { pointerType: 'touch', clientX: 300, clientY: 100, pointerId: 4 });
+    expect(where).toBe('/books/py-book/three');
+    fireEvent.pointerDown(next, { pointerType: 'touch', clientX: 50, clientY: 100, pointerId: 5 });
+    fireEvent.pointerUp(next, { pointerType: 'touch', clientX: 300, clientY: 100, pointerId: 5 });
+    expect(await screen.findByRole('heading', { name: 'Chapter two' })).toBeInTheDocument();
+  });
+
+  it('opens at a section a link names', async () => {
+    const scrolled = vi.fn();
+    Element.prototype.scrollIntoView = scrolled;
+    open('/books/py-book/two#later');
+    await screen.findByRole('heading', { name: 'Later' });
+    await waitFor(() => expect(scrolled).toHaveBeenCalled());
+    expect(scrolled.mock.contexts[0]).toBe(screen.getByRole('heading', { name: 'Later' }));
+  });
+
+  it('says when the chapter fails to load, and tries again', async () => {
+    h.chapter.mockRejectedValueOnce(new Error('down'));
+    open('/books/py-book/one');
+    fireEvent.click(await screen.findByRole('button', { name: 'Try again' }));
+    expect(await screen.findByRole('heading', { name: 'Chapter one' })).toBeInTheDocument();
+  });
+
+  it('loads the math only for a book that turns it on', async () => {
+    h.books.mockResolvedValue([book('maths', 'python', { math: true }), book('plain', 'java')]);
+    h.chapter.mockResolvedValue('Then $x^2$.');
+    const { unmount, container } = open('/books/plain/one');
+    await screen.findByText('Then $x^2$.');
+    expect(container.querySelector('.katex')).toBeNull();
+    unmount();
+    const drawn = open('/books/maths/one');
+    await waitFor(() => expect(drawn.container.querySelector('.katex')).not.toBeNull());
+  });
+
+  it('is not there for a chapter that is not, or while the Books are closed', async () => {
+    open('/books/py-book/nine');
+    expect(await screen.findByText('Page not found')).toBeInTheDocument();
+    h.closed = new Set(['books']);
+    open('/books/py-book/one');
+    expect(screen.getAllByText('Page not found')).toHaveLength(2);
+  });
+
+  it('tries the books again after they fail to load', async () => {
+    h.books.mockRejectedValueOnce(new Error('down'));
+    open('/books/py-book/one');
+    fireEvent.click(await screen.findByRole('button', { name: 'Try again' }));
+    expect(await screen.findByRole('heading', { name: 'Chapter one' })).toBeInTheDocument();
+  });
+});
+
+describe('partsOf', () => {
+  it('keeps the chapters of a part together, in order', () => {
+    const parts = partsOf(book('a', 'python').chapters);
+    expect(parts.map((p) => [p.part, p.chapters.map((c) => c.name)])).toEqual([
+      ['First', ['one', 'two']],
+      [undefined, ['three']],
+    ]);
+  });
+});

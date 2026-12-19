@@ -7,6 +7,7 @@
     "leaderboard": "Clasament",
     "messages": "Mesaje",
     "almanac": "Almanah",
+    "books": "Cărți",
     "laniakea": "Laniakea",
     "projects": "Proiecte"
   },
@@ -1000,6 +1001,45 @@
     "pages": "Pagini",
     "previousPage": "Pagina anterioară",
     "nextPage": "Pagina următoare"
+  },
+  "books": {
+    "sources": "Surse",
+    "source": {
+      "book": "Cartea",
+      "edition": "ediția {{edition}}",
+      "authors_one": "Autor",
+      "authors_few": "Autori",
+      "authors_other": "Autori",
+      "illustrators_one": "Ilustrator",
+      "illustrators_few": "Ilustratori",
+      "illustrators_other": "Ilustratori",
+      "licence": "Licența",
+      "original": "Originalul",
+      "originalChapter": "Capitolul acesta în original",
+      "originalBook": "Cartea originală",
+      "changes": "Ce am schimbat"
+    },
+    "note": {
+      "NOTE": "Notă",
+      "TIP": "Sfat",
+      "IMPORTANT": "Important",
+      "WARNING": "Atenție",
+      "CAUTION": "Ai grijă"
+    },
+    "footnotes": "Note de subsol",
+    "footnoteBack": "Înapoi la text",
+    "contents": "Cuprins",
+    "start": "Începe să citești",
+    "none": "Nu avem încă nicio carte.",
+    "loadFailed": "Cărțile nu s-au putut încărca.",
+    "chapterFailed": "Capitolul nu s-a putut încărca.",
+    "retry": "Încearcă din nou",
+    "pages": "Pagini",
+    "pageOf": "Pagina {{page}} din {{pages}}",
+    "previousPage": "Pagina anterioară",
+    "nextPage": "Pagina următoare",
+    "previousChapter": "Capitolul anterior",
+    "nextChapter": "Capitolul următor"
   },
   "lesson": {
     "difficulty": {

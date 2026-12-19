@@ -1,0 +1,45 @@
+import { useTranslation } from 'react-i18next';
+import type { Book, BookChapter } from '@cyberstars/shared/books';
+
+// Where a book comes from and under what licence, at the bottom of every
+// chapter and on the book's page: the title, the authors, the edition, the
+// licence, a link to the original (the same chapter in it, under a chapter)
+// and what we changed
+export function BookSources({ book, chapter }: { book: Book; chapter?: BookChapter }) {
+  const { t } = useTranslation();
+  const outside = { target: '_blank', rel: 'noreferrer' };
+  return (
+    <section className="book-sources" aria-label={t('books.sources')}>
+      <h2 className="book-sources-heading">{t('books.sources')}</h2>
+      <dl>
+        <dt>{t('books.source.book')}</dt>
+        <dd>
+          <cite>{book.title}</cite>, {t('books.source.edition', { edition: book.edition })}
+        </dd>
+        <dt>{t('books.source.authors', { count: book.authors.length })}</dt>
+        <dd>{book.authors.join(', ')}</dd>
+        {book.illustrators && book.illustrators.length > 0 && (
+          <>
+            <dt>{t('books.source.illustrators', { count: book.illustrators.length })}</dt>
+            <dd>{book.illustrators.join(', ')}</dd>
+          </>
+        )}
+        <dt>{t('books.source.licence')}</dt>
+        <dd>
+          <a href={book.licence.url} {...outside}>
+            {book.licence.name}
+          </a>
+        </dd>
+        <dt>{t('books.source.original')}</dt>
+        <dd>
+          <a href={chapter ? chapter.original : book.source.url} {...outside}>
+            {chapter ? t('books.source.originalChapter') : t('books.source.originalBook')}
+          </a>{' '}
+          ({book.source.version})
+        </dd>
+        <dt>{t('books.source.changes')}</dt>
+        <dd>{book.changes}</dd>
+      </dl>
+    </section>
+  );
+}

@@ -19,6 +19,7 @@ const TITLES: [string, string][] = [
   ['/algorithms', 'nav.algorithms'],
   ['/projects', 'nav.projects'],
   ['/almanac', 'nav.almanac'],
+  ['/books', 'nav.books'],
   ['/leaderboard', 'nav.leaderboard'],
   ['/messages', 'messages.title'],
   ['/connections', 'connections.title'],

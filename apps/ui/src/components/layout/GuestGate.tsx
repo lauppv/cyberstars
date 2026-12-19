@@ -5,9 +5,9 @@ import { CONFIRM_EMAIL_PATH } from '../../constants/confirmEmail';
 
 // The only pages a guest can open: the welcome page, the placement test,
 // sign-in, the courses, algorithm challenges and projects they can run code in
-// (their runs share one guest budget), the Almanac, and the page the email
-// confirmation link opens, often on another device. Every other page, a new
-// one included, takes an account.
+// (their runs share one guest budget), the Almanac, the Books, and the page
+// the email confirmation link opens, often on another device. Every other
+// page, a new one included, takes an account.
 const GUEST_PATHS = [
   '/',
   '/getstarted',
@@ -22,6 +22,9 @@ const GUEST_PATHS = [
   '/projects/:language/:slug',
   '/almanac',
   '/almanac/:slug',
+  '/books',
+  '/books/:book',
+  '/books/:book/:chapter',
   CONFIRM_EMAIL_PATH,
 ];
 

@@ -58,6 +58,15 @@ const AlmanacArticlePage = lazy(() =>
 const AlmanacPage = lazy(() =>
   import('./pages/AlmanacPage').then((m) => ({ default: m.AlmanacPage })),
 );
+const BooksPage = lazy(() =>
+  import('./pages/books/BooksPage').then((m) => ({ default: m.BooksPage })),
+);
+const BookPage = lazy(() =>
+  import('./pages/books/BookPage').then((m) => ({ default: m.BookPage })),
+);
+const ChapterPage = lazy(() =>
+  import('./pages/books/ChapterPage').then((m) => ({ default: m.ChapterPage })),
+);
 const LaniakeaPage = lazy(() =>
   import('./pages/laniakea/LaniakeaPage').then((m) => ({ default: m.LaniakeaPage })),
 );
@@ -157,6 +166,9 @@ function App() {
                                   <Route path="/profile" element={<ProfilePage />} />
                                   <Route path="/almanac" element={<AlmanacPage />} />
                                   <Route path="/almanac/:slug" element={<AlmanacArticlePage />} />
+                                  <Route path="/books" element={<BooksPage />} />
+                                  <Route path="/books/:book" element={<BookPage />} />
+                                  <Route path="/books/:book/:chapter" element={<ChapterPage />} />
                                   <Route path="/laniakea" element={<LaniakeaPage />} />
                                   <Route path="/rules" element={<RulesPage />} />
                                   <Route path="/usage" element={<UsagePage />} />

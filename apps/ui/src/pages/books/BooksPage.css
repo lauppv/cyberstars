@@ -1,0 +1,451 @@
+/* ===== The Books page: a shelf of covers per course ===== */
+.books-shelves {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.books-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 24px 20px;
+  margin-top: 12px;
+}
+
+.books-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.books-item:hover .book-cover {
+  border-color: var(--book-colour);
+}
+
+.books-item:focus-visible {
+  outline: none;
+}
+
+.books-item:focus-visible .book-cover {
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+/* ===== A cover, drawn in its course's colour ===== */
+.book-cover {
+  aspect-ratio: 2 / 3;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius) var(--radius-lg) var(--radius-lg) var(--radius);
+  border-left: 6px solid var(--book-colour);
+  background:
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--book-colour) 22%, transparent),
+      transparent 70%
+    ),
+    var(--surface);
+  transition: border-color 0.15s;
+  overflow: hidden;
+}
+
+.book-cover-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.book-cover-authors {
+  margin-top: auto;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text2);
+}
+
+.book-cover-large {
+  width: 180px;
+  flex-shrink: 0;
+  padding: 18px;
+}
+
+.book-cover-large .book-cover-title {
+  font-size: 18px;
+}
+
+/* ===== A book's page ===== */
+.book-head {
+  display: flex;
+  gap: 24px;
+  align-items: flex-end;
+}
+
+.book-head-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.book-head-course {
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--text2);
+}
+
+@media (max-width: 480px) {
+  .book-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.book-contents {
+  margin-top: 32px;
+}
+
+.book-part {
+  margin-top: 12px;
+}
+
+.book-part-name {
+  margin: 16px 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text2);
+}
+
+.book-contents ol a {
+  display: flex;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.book-contents ol a:hover {
+  background: var(--surface);
+}
+
+.book-contents-number {
+  min-width: 1.5em;
+  color: var(--text3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Sources, under every chapter and on the book's page ===== */
+.book-sources {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text2);
+}
+
+.book-sources .book-sources-heading {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.book-sources dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+}
+
+.book-sources dt {
+  color: var(--text3);
+}
+
+.book-sources a {
+  color: var(--accent);
+}
+
+/* ===== A chapter: the text in pages the size of the screen ===== */
+.chapter {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 3rem);
+}
+
+.chapter-loading {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The page: what doesn't fit goes to the next one, and a block taller than
+   the page, alone on its own, scrolls */
+.chapter-text {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 24px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y pinch-zoom;
+}
+
+.chapter-turns {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 8px 16px 12px;
+  border-top: 1px solid var(--border);
+}
+
+.chapter-page {
+  min-width: 8em;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== A book's text ===== */
+.book-text {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text2);
+  overflow-wrap: break-word;
+}
+
+.book-text > * + *,
+.book-text li > * + * {
+  margin-top: 1em;
+}
+
+.book-text strong,
+.book-text em {
+  color: var(--text);
+}
+
+.book-text em {
+  font-style: italic;
+}
+
+.book-text h1,
+.book-text h2,
+.book-text h3,
+.book-text h4 {
+  color: var(--text);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.3px;
+}
+
+.book-text > h2,
+.book-text > h3,
+.book-text > h4 {
+  margin-top: 1.6em;
+}
+
+.book-text h1 {
+  font-size: 24px;
+}
+
+.book-text h2 {
+  font-size: 20px;
+}
+
+.book-text h3 {
+  font-size: 17px;
+}
+
+.book-text h4 {
+  font-size: 15px;
+}
+
+.book-text a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.book-text a:hover {
+  text-decoration: underline;
+}
+
+.book-text ul,
+.book-text ol {
+  padding-left: 1.5em;
+  list-style: revert;
+}
+
+.book-text li + li {
+  margin-top: 0.4em;
+}
+
+/* A task list's boxes show what the book ticked, nothing more */
+.book-text li:has(> input[type='checkbox']) {
+  list-style: none;
+  margin-left: -1.3em;
+}
+
+.book-text input[type='checkbox'] {
+  margin-right: 0.5em;
+  accent-color: var(--accent);
+}
+
+.book-text code {
+  font-family: var(--mono);
+  font-feature-settings: var(--mono-features);
+}
+
+.book-text :not(pre) > code {
+  font-size: 13px;
+  background: var(--surface2);
+  color: var(--output);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.book-text blockquote {
+  padding-left: 14px;
+  border-left: 3px solid var(--border);
+}
+
+/* Code: read-only, in the editor's colours, numbers beside it */
+.book-code-title {
+  margin-bottom: 4px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text3);
+}
+
+.book-code-body {
+  display: flex;
+  overflow-x: auto;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.book-code-body pre {
+  margin: 0;
+  padding: 10px 12px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.book-code-numbers {
+  flex-shrink: 0;
+  position: sticky;
+  left: 0;
+  text-align: right;
+  color: var(--text3);
+  background: var(--glass);
+  border-right: 1px solid var(--border);
+  user-select: none;
+}
+
+.book-code-text {
+  flex: 1;
+  color: #abb2bf;
+}
+
+/* Tables scroll sideways when wider than the page */
+.book-table {
+  overflow-x: auto;
+}
+
+.book-table table {
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.book-table th,
+.book-table td {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.book-table th {
+  color: var(--text);
+  font-weight: 600;
+  background: var(--surface);
+}
+
+/* Pictures with their caption */
+.book-figure {
+  text-align: center;
+}
+
+.book-figure img,
+.book-text img {
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.book-figure figcaption {
+  margin-top: 6px;
+  font-size: 13px;
+  font-style: normal;
+  color: var(--text3);
+}
+
+/* Notes, in GitHub's five kinds */
+.book-note {
+  --note: var(--accent);
+  padding: 10px 14px;
+  border-left: 3px solid var(--note);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: color-mix(in srgb, var(--note) 8%, transparent);
+}
+
+.book-note-tip {
+  --note: var(--success);
+}
+
+.book-note-important {
+  --note: var(--accent-light);
+}
+
+.book-note-warning {
+  --note: var(--warning);
+}
+
+.book-note-caution {
+  --note: var(--error);
+}
+
+.book-note-title {
+  font-weight: 600;
+  color: var(--note);
+}
+
+.book-note > * + * {
+  margin-top: 0.5em;
+}
+
+/* Math */
+.book-text .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+}
+
+/* Footnotes */
+.book-text .footnotes {
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
