@@ -247,8 +247,9 @@ function checkChapter(
   // reported again as a link, unless a link by reference uses it too
   const pictureRefs = new Set<string>();
   const linkRefs = new Set<string>();
-  visit(parsed.tree, ['imageReference', 'linkReference'], (node) => {
-    (node.type === 'imageReference' ? pictureRefs : linkRefs).add(node.identifier);
+  visit(parsed.tree, (node) => {
+    if (node.type === 'imageReference') pictureRefs.add(node.identifier);
+    else if (node.type === 'linkReference') linkRefs.add(node.identifier);
   });
   visit(parsed.tree, (node, _index, parent) => {
     switch (node.type) {
