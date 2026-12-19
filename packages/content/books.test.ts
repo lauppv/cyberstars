@@ -385,9 +385,18 @@ describe('checkBooks', () => {
     ]);
   });
 
-  it('finds no problem in the books of the repo', () => {
-    const result = checkBooks(BOOKS_DIR, courseLessons(courses, lessons));
-    expect(result.errors).toEqual([]);
+  // One test per book, so each stays under the time limit as books are added;
+  // the build runs checkBooks on them all, a lesson linked from two books too
+  const repoBooks = fs
+    .readdirSync(BOOKS_DIR, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+
+  it.each(repoBooks)('finds no problem in the book %s of the repo', (name) => {
+    expect(checkBook(path.join(BOOKS_DIR, name), courseLessons(courses, lessons)).errors).toEqual(
+      [],
+    );
   });
 
   // The sample book the reader's tests read, which the site doesn't publish
