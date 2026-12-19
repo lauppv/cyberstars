@@ -424,16 +424,21 @@ describe('another chapter beside the page', () => {
 
 describe('a chapter in pages', () => {
   // A layout jsdom doesn't make: the page is 100px tall and each block of the
-  // text 40px, 5px apart
+  // text 40px (or as `tall` says), 5px apart
   let resized: (() => void) | undefined;
   let width = 600;
+  let block = 40;
+  const tall = new Map<number, number>();
+  const heightOf = (i: number) => tall.get(i) ?? block;
   beforeEach(() => {
     vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (
       this: Element,
     ) {
       const parent = this.parentElement;
       const i = parent?.tagName === 'ARTICLE' ? [...parent.children].indexOf(this) : 0;
-      return { top: i * 45, bottom: i * 45 + 40 } as DOMRect;
+      let top = 0;
+      for (let j = 0; j < i; j++) top += heightOf(j) + 5;
+      return { top, bottom: top + heightOf(i) } as DOMRect;
     });
     vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(function (
       this: HTMLElement,
@@ -456,6 +461,8 @@ describe('a chapter in pages', () => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
     width = 600;
+    block = 40;
+    tall.clear();
   });
 
   it('shows a page at a time, a heading with the text under it', async () => {
@@ -494,6 +501,30 @@ describe('a chapter in pages', () => {
     unmount();
     open('/books/py-book/two#later');
     expect(await screen.findByText('Page 2 of 3')).toBeInTheDocument();
+  });
+
+  it('keeps a linked section in view when a picture above it arrives', async () => {
+    // Four blocks to a page: the section starts in the middle of page 2
+    block = 20;
+    h.chapter.mockResolvedValue('# Chapter two\n\nA\n\nB\n\nC\n\nD\n\nE\n\n## Later\n\nF');
+    open('/books/py-book/two#later');
+    expect(await screen.findByText('Page 2 of 3')).toBeInTheDocument();
+    const later = screen.getByRole('heading', { name: 'Later' });
+    expect(later).toBeVisible();
+    tall.set(1, 70);
+    fireEvent.load(screen.getByText('A'));
+    expect(screen.getByText('Page 3 of 3')).toBeInTheDocument();
+    expect(later).toBeVisible();
+  });
+
+  it('stays on the last page when a picture on it arrives', async () => {
+    block = 20;
+    h.chapter.mockResolvedValue('# Chapter two\n\nA\n\nB\n\nC\n\nD\n\nE');
+    open('/books/py-book/two', { page: 'last' });
+    expect(await screen.findByText('Page 2 of 2')).toBeInTheDocument();
+    tall.set(4, 90);
+    fireEvent.load(screen.getByText('D'));
+    expect(screen.getByText('Page 3 of 3')).toBeInTheDocument();
   });
 
   it('leaves a swipe over a listing that scrolls sideways to the listing', async () => {

@@ -121,8 +121,9 @@ function ChapterReader({ book, index }: { book: Book; index: number }) {
   const blocksRef = useRef<HTMLElement[]>([]);
   const [pages, setPages] = useState<Page[]>([]);
   const [page, setPage] = useState(0);
-  // The block at the top of the page shown, kept when the pages are made
-  // again for another size; 'last' for a chapter opened from the next one
+  // The block the reader is at, kept when the pages are made again (another
+  // size, a picture, the fonts): the top of the page turned to, the section a
+  // link names, or 'last' for a chapter opened from the next one
   const anchorRef = useRef<number | 'last'>(
     (location.state as ChapterState | null)?.page === 'last' ? 'last' : 0,
   );
@@ -144,7 +145,6 @@ function ChapterReader({ book, index }: { book: Book; index: number }) {
     );
     const anchor = anchorRef.current;
     const at = anchor === 'last' ? made.length - 1 : pageOf(made, anchor);
-    anchorRef.current = made[at]?.start ?? 0;
     showPage(blocks, made[at]);
     setPages(made);
     setPage(at);
@@ -206,6 +206,7 @@ function ChapterReader({ book, index }: { book: Book; index: number }) {
     const block = blockOfId(blocksRef.current, id);
     if (block === -1) return;
     show(pageOf(pages, block));
+    anchorRef.current = block;
     textRef.current
       ?.querySelector(`[id="${id.replace(/["\\]/g, '\\$&')}"]`)
       ?.scrollIntoView?.({ block: 'nearest' });
