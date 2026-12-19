@@ -183,7 +183,11 @@ export function HomePage() {
                 total={continueTo.total}
               />
             )}
-            <ActivityHeatmap activityCounts={activityCounts} months={HEATMAP_MONTHS} />
+            <ActivityHeatmap
+              activityCounts={activityCounts}
+              months={HEATMAP_MONTHS}
+              framed={false}
+            />
           </div>
 
           <div
