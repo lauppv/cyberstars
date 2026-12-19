@@ -1,6 +1,6 @@
 ```message
-Omar: Tomorrow morning I want to open my computer and read the weather on Mars. From our own station!
-Ines: And if the battery is low, I want to hear only that. Everything else can wait.
+Omar: Tomorrow morning I want to open my computer and read the weather on Mars. From our own station! A station on wheels, that measures as it drives.
+Ines: And if the battery is low, I want to hear only that, and Dusty parks. Everything else can wait.
 ```
 
 You've met three sensors that don't say yes or no. This is what you know about them:
@@ -9,7 +9,8 @@ You've met three sensors that don't say yes or no. This is what you know about t
 - The part's paper tells you what a voltage means. Then you turn the rule round.
 - If both numbers are whole, the part after the point is lost. Write `5.0`.
 - An average makes a jumping number calm.
-- A threshold turns a number into a decision. Two of them keep it from blinking.
+- A threshold turns a number into a decision. Two of them keep it from blinking and
+  hopping.
 - `map` goes from one ruler to another, and `constrain` puts up fences.
 
 ### Small functions, short loop
@@ -22,7 +23,7 @@ list of what Dusty does.
 ### The important question first
 
 In what order should the program ask? Ines said it: if the battery is low, nothing else
-matters. So ask that first, and do the rest only if the answer is no. Programs that save
+matters, not even the dark. So ask that first, and do the rest only if the answer is no. Programs that save
 power, or save lives, look like this: first the question that can stop everything.
 
 ### Numbers for the battery and the light
@@ -37,8 +38,10 @@ volts more for each degree.
 
 Once a second:
 
-**If the battery is below 20%**, send only `Battery low`, and keep the LED off to save
-power.
+Your program has the `drive()` function from Part 3 ready.
+
+**If the battery is below 20%**, send only `Battery low`, stop the wheels, and keep the
+LED off to save power.
 
 **If not**, send one line with the light in percent and the temperature in degrees:
 
@@ -46,13 +49,15 @@ power.
 Light: 62%, temperature: -19.2
 ```
 
-And take care of the LED: on when the light is below **30%**, off when it is above
-**40%**, between them as it was.
+And take care of the LED and the wheels, as in the storm: below **30%** light, stop and
+turn the LED on. Above **40%**, turn the LED off and drive with `drive(200, 200)`.
+Between them, change nothing.
 
 **Expected result**
 
-A weather line every second. At dusk the LED comes on. When the battery gets low, there
-is only one short message, and no light.
+A weather line every second while Dusty drives. At dusk it stops and its LED comes on.
+When the battery gets low, there is only one short message, no light, and Dusty stays
+parked.
 
 ```found-in
 Small stations like yours measure the weather all over the world.
