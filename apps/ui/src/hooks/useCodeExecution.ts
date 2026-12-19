@@ -41,8 +41,6 @@ export function useCodeExecution(onExit?: (code: number | undefined) => void) {
   const [isRunning, setIsRunning] = useState(false);
   // The student pressed End input (Ctrl+D): the program reads no more
   const [inputEnded, setInputEnded] = useState(false);
-  // The program runs, compiled and reading its input (the server's `started`)
-  const [started, setStarted] = useState(false);
   const wsRef = useRef<WebSocket | null>(null);
   const sendInputRef = useRef<((data: string) => void) | null>(null);
   const endInputRef = useRef<(() => void) | null>(null);
@@ -64,7 +62,6 @@ export function useCodeExecution(onExit?: (code: number | undefined) => void) {
 
       setIsRunning(true);
       setInputEnded(false);
-      setStarted(false);
       setOutput('');
       setRunWait(runner, null);
 
@@ -94,8 +91,6 @@ export function useCodeExecution(onExit?: (code: number | undefined) => void) {
           setRunWait(runner, { kind: 'waiting' });
         } else if (msg.type === 'slot') {
           stopWaiting();
-        } else if (msg.type === 'started') {
-          setStarted(true);
         } else if (msg.type === 'busy') {
           waiting = false;
           setRunWait(runner, { kind: 'busy', retry: () => start(message) });
@@ -213,7 +208,6 @@ export function useCodeExecution(onExit?: (code: number | undefined) => void) {
     output,
     isRunning,
     inputEnded,
-    started,
     execute,
     runDemo,
     stop,

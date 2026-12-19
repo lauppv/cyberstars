@@ -54,8 +54,7 @@ function compile(containerId: string, compileCmd: string): Promise<string | null
 // A program run live over a WebSocket: the code goes into the owner's
 // container, its output streams back as it comes and the socket's `stdin`
 // messages go to it. The page hears `waiting` and `slot` while the run waits
-// for a sandbox, `started` once the program runs, then `stdout`/`stderr` and
-// one `exit`.
+// for a sandbox, then `stdout`/`stderr` and one `exit`.
 export function liveRun(options: LiveRunOptions) {
   return (
     ws: RunSocket,
@@ -397,9 +396,6 @@ async function run(
 
   deliver = onMessage;
   for (const msg of early.splice(0)) onMessage(msg);
-  // The program runs now, compiled and reading its input: a page that types
-  // into it on its own (a project's demo) starts from here
-  if (ws.readyState === ws.OPEN) ws.send(JSON.stringify({ type: 'started' }));
 
   stopForRoom = () => {
     if (exited) return false;

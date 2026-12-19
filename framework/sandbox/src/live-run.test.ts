@@ -480,7 +480,6 @@ describe('liveRun', () => {
     expect(destroyMock).toHaveBeenCalledWith('user:room');
     expect(releaseSlotMock).toHaveBeenCalled();
     expect(sent(ws)).toEqual([
-      { type: 'started' },
       {
         type: 'stderr',
         data: '\nProgram stopped to make room for others: the server is full right now. Run it again in a moment.\n',
@@ -489,17 +488,6 @@ describe('liveRun', () => {
     ]);
     // Once stopped, there's nothing left to stop
     expect(stop!()).toBe(false);
-  });
-
-  it('says when the program runs, after the input sent early went to it', async () => {
-    const proc = new FakeProc();
-    spawnMock.mockReturnValue(proc);
-    const ws = new FakeWs();
-    const run = runLive(ws, 'input()', 'python', 'user:started');
-    ws.emit('message', JSON.stringify({ type: 'stdin', data: 'early\n' }));
-    await run;
-    expect(proc.stdin.write).toHaveBeenCalledWith('early\n');
-    expect(sent(ws)).toEqual([{ type: 'started' }]);
   });
 
   describe('with its errors hidden', () => {
@@ -513,7 +501,6 @@ describe('liveRun', () => {
       proc.emit('close', 1);
       await vi.waitFor(() => expect(sent(ws).at(-1)).toEqual({ type: 'exit', code: 1 }));
       expect(sent(ws)).toEqual([
-        { type: 'started' },
         { type: 'stdout', data: 'menu\n' },
         { type: 'stderr', data: HIDDEN_PROGRAM_ERROR },
         { type: 'exit', code: 1 },
