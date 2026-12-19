@@ -163,10 +163,22 @@ const linkMacros = (guide: Guide): Record<string, string> => ({
 const INDEX = '\\index{x}';
 const HYPHENATION = '\\hyphenation{x}';
 
+// A tab goes to the next tab stop, every 4 columns, as Pandoc reads it
+function expandTabs(line: string): string {
+  let out = '';
+  let column = 0;
+  for (const char of line) {
+    const width = char === '\t' ? 4 - (column % 4) : 1;
+    out += char === '\t' ? ' '.repeat(width) : char;
+    column += width;
+  }
+  return out;
+}
+
 // Beej's markup, as his build reads it: each macro ends at the first `]`
 // or `|` that can end it, over several lines too
 function unmacro(text: string, guide: Guide): string {
-  let out = text.replace(/\t/g, '    ');
+  let out = text.split('\n').map(expandTabs).join('\n');
   for (const [macro, base] of Object.entries(linkMacros(guide))) {
     out = out.replace(
       new RegExp(`\\[${macro}\\[(.+?)\\|(.+?)\\]\\]`, 'gs'),
