@@ -11,7 +11,10 @@ const run = vi.hoisted(() => ({
   endInput: vi.fn(),
 }));
 vi.mock('../../hooks/useCodeExecution', () => ({ useCodeExecution: () => ({ ...run }) }));
-vi.mock('../../services/projectsService', () => ({ getDemoInput: vi.fn() }));
+vi.mock('../../services/projectsService', () => ({
+  getDemoInput: vi.fn(),
+  getDemoGuide: vi.fn(),
+}));
 
 const projectsService = await import('../../services/projectsService');
 const { ProjectDemo } = await import('./ProjectDemo');
@@ -29,6 +32,9 @@ beforeEach(() => {
   vi.clearAllMocks();
   Object.assign(run, { output: '', isRunning: true, inputEnded: false });
   vi.mocked(projectsService.getDemoInput).mockResolvedValue({ input: 'Lions 2-1 Tigers\n\nEnd' });
+  vi.mocked(projectsService.getDemoGuide).mockResolvedValue(
+    '**Paste the example**: a season.\n\n**Your own:** type `Lions 2-1 Tigers`.\n',
+  );
 });
 
 describe('ProjectDemo', () => {
@@ -39,6 +45,23 @@ describe('ProjectDemo', () => {
     expect(screen.getByTestId('stdin-input')).toBeInTheDocument();
     expect(screen.getByTestId('end-input')).toBeInTheDocument();
     expect(projectsService.getDemoInput).not.toHaveBeenCalled();
+  });
+
+  it("shows the project's guide, in the language asked, its input as code", async () => {
+    render(demo());
+    await settle();
+    expect(projectsService.getDemoGuide).toHaveBeenCalledWith('python', 'league-table', 'ro');
+    const guide = screen.getByTestId('demo-guide');
+    expect(guide).toHaveTextContent('Paste the example: a season.');
+    expect(guide.querySelector('code')).toHaveTextContent('Lions 2-1 Tigers');
+  });
+
+  it("leaves the guide out when it can't load, and the program still runs", async () => {
+    vi.mocked(projectsService.getDemoGuide).mockRejectedValueOnce(new Error('down'));
+    render(demo());
+    await settle();
+    expect(screen.queryByTestId('demo-guide')).toBeNull();
+    expect(screen.getByTestId('stdin-input')).toBeInTheDocument();
   });
 
   it('pastes the example at once, as a paste would, and leaves End input to the student', async () => {

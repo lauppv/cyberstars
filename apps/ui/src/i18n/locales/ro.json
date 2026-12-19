@@ -779,7 +779,7 @@
     "demo": {
       "open": "Vezi ce vei construi",
       "title": "Ce vei construi",
-      "intro": "Acesta e programul terminat, deja pornit. Folosește-l cum l-ar folosi cineva: scrie în casetă sau lipește exemplul. Termină inputul (Ctrl + D) îi spune că nu mai vine nimic.",
+      "intro": "Acesta e programul terminat, deja pornit: folosește-l cum l-ar folosi cineva.",
       "pasteExample": "Lipește exemplul",
       "startOver": "Pornește din nou",
       "failed": "Exemplul nu s-a putut încărca. Încearcă din nou."

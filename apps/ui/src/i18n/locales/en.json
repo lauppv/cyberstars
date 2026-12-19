@@ -702,7 +702,7 @@
     "demo": {
       "open": "See what you'll build",
       "title": "What you'll build",
-      "intro": "This is the finished program, already running. Use it as its user would: type into the box, or paste the example. End input (Ctrl + D) tells it nothing more is coming.",
+      "intro": "This is the finished program, already running: use it as its user would.",
       "pasteExample": "Paste the example",
       "startOver": "Start over",
       "failed": "The example couldn't load. Try again."

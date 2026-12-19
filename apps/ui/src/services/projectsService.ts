@@ -99,7 +99,16 @@ export function getProjectText(
   slug: string,
   lang: 'en' | 'ro' = 'en',
 ): Promise<string> {
-  const path = `/projects/${language}/${lang === 'ro' ? 'ro/' : ''}${slug}.md`;
+  return staticText(`/projects/${language}/${lang === 'ro' ? 'ro/' : ''}${slug}.md`);
+}
+
+// A code project's demo guide: how to paste the example and what to try on
+// its own, beside its text
+export function getDemoGuide(language: string, slug: string, lang: ProjectLang): Promise<string> {
+  return staticText(`/projects/${language}/${lang === 'ro' ? 'ro/' : ''}${slug}-demo.md`);
+}
+
+function staticText(path: string): Promise<string> {
   const hit = texts.get(path);
   if (hit) return hit;
   const pending = fetch(path)
