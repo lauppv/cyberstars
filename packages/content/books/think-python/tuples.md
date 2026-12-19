@@ -184,7 +184,6 @@ TypeError: 'tuple' object does not support item assignment
 And tuples don't have any of the methods that modify lists, like `append` and `remove`.
 
 ```python
-
 t.remove('l')
 ```
 
@@ -930,7 +929,6 @@ Write a line of code that appends the value `6` to the end of the second list in
 Try to create a dictionary that maps from `t` to a string, and confirm that you get a `TypeError`.
 
 ```python
-
 d = {t: 'this tuple contains two lists'}
 ```
 

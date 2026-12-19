@@ -452,7 +452,6 @@ In the long run, we expect to get every element about the same number of times.
 If you use `choice` with a dictionary, you get a `KeyError`.
 
 ```python
-
 random.choice(word_counter)
 ```
 

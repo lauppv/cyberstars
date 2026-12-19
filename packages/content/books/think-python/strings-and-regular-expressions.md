@@ -80,7 +80,6 @@ fruit[i+1]
 But the value of the index has to be an integer -- otherwise you get a `TypeError`.
 
 ```python
-
 fruit[1.5]
 ```
 
@@ -102,7 +101,6 @@ n
 To get the last letter of a string, you might be tempted to write this:
 
 ```python
-
 fruit[n]
 ```
 
@@ -197,7 +195,6 @@ It is tempting to use the `[]` operator on the left side of an
 assignment, with the intention of changing a character in a string, like this:
 
 ```python
-
 greeting = 'Hello, world!'
 greeting[0] = 'J'
 ```

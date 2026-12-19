@@ -264,7 +264,6 @@ Now suppose we want to compare two cards to see which is bigger.
 If we use one of the relational operators, we get a `TypeError`.
 
 ```python
-
 queen < queen2
 ```
 

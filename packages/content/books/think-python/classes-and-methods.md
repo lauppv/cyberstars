@@ -457,7 +457,6 @@ print(duration)
 ```
 
 ```python
-
 start.is_after(duration)
 ```
 

@@ -221,7 +221,6 @@ This statement means "get the current value of `x`, add one, and assign the resu
 If you try to update a variable that doesn't exist, you get an error, because Python evaluates the expression on the right before it assigns a value to the variable on the left.
 
 ```python
-
 z = z + 1
 ```
 

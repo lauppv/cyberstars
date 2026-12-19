@@ -113,7 +113,6 @@ a
 But we can't access `area`.
 
 ```python
-
 area
 ```
 
@@ -616,7 +615,6 @@ In [Chapter 10](dictionaries.md#memos) I'll explain why and suggest a way to imp
 What happens if we call `factorial` and give it `1.5` as an argument?
 
 ```python
-
 factorial(1.5)
 ```
 

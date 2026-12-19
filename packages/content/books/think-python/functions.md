@@ -305,7 +305,6 @@ When `cat_twice` runs, it creates a local variable named `cat`, which is destroy
 If we try to display it, we get a `NameError`:
 
 ```python
-
 print(cat)
 ```
 
@@ -362,7 +361,6 @@ Exception reporting mode: Verbose
 ```
 
 ```python
-
 cat_twice(line1, line2)
 ```
 

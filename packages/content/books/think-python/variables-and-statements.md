@@ -111,7 +111,6 @@ If you give a variable an illegal name, you get a syntax error.
 The name `million!` is illegal because it contains punctuation.
 
 ```python
-
 million! = 1000000
 ```
 
@@ -125,7 +124,6 @@ SyntaxError: invalid syntax
 `76trombones` is illegal because it starts with a number.
 
 ```python
-
 76trombones = 'big parade'
 ```
 
@@ -139,7 +137,6 @@ SyntaxError: invalid decimal literal
 `class` is also illegal, but it might not be obvious why.
 
 ```python
-
 class = 'Self-Defence Against Fresh Fruit'
 ```
 
@@ -369,7 +366,6 @@ Any number of arguments
 If you call a function and provide too many arguments, that's a `TypeError`.
 
 ```python
-
 float('123.0', 2)
 ```
 
@@ -380,7 +376,6 @@ TypeError: float expected at most 1 argument, got 2
 If you provide too few arguments, that's also a `TypeError`.
 
 ```python
-
 math.pow(2)
 ```
 
@@ -391,7 +386,6 @@ TypeError: pow expected 2 arguments, got 1
 And if you provide an argument with a type the function can't handle, that's a `TypeError`, too.
 
 ```python
-
 math.sqrt('123')
 ```
 
@@ -456,7 +450,6 @@ It is useful to distinguish between them in order to track them down more quickl
 As we've seen, an illegal variable name is a syntax error.
 
 ```python
-
 million! = 1000000
 ```
 
@@ -470,7 +463,6 @@ SyntaxError: invalid syntax
 If you use an operator with a type it doesn't support, that's a runtime error.
 
 ```python
-
 '126' / 3
 ```
 

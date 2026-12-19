@@ -324,7 +324,6 @@ t
 If the element you ask for is not in the list, that's a ValueError.
 
 ```python
-
 t.remove('d')
 ```
 
@@ -714,7 +713,6 @@ t = t.remove(3)           # WRONG!
 `remove` modifies the list and returns `None`, so next operation you perform with `t` is likely to fail.
 
 ```python
-
 t.remove(2)
 ```
 

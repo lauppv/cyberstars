@@ -642,7 +642,6 @@ But `namedtuple` objects are immutable.
 After the attributes are initialized, they can't be changed.
 
 ```python
-
 p[0] = 3
 ```
 
@@ -651,7 +650,6 @@ TypeError: 'Point' object does not support item assignment
 ```
 
 ```python
-
 p.x = 3
 ```
 
@@ -694,7 +692,6 @@ But the `*` operator doesn't pack keyword arguments.
 So calling this function with a keyword argument causes an error.
 
 ```python
-
 mean(1, 2, start=3)
 ```
 
@@ -760,7 +757,6 @@ Point(x=1, y=2)
 Without the unpack operator, `d` is treated as a single positional argument, so it gets assigned to `x`, and we get a `TypeError` because there's no second argument to assign to `y`.
 
 ```python
-
 d = dict(x=1, y=2)
 Point(d)
 ```

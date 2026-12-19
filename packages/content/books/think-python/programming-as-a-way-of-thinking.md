@@ -212,7 +212,6 @@ When you call a function, the parentheses are required.
 If you leave them out, you get an error message.
 
 ```python
-
 abs 42
 ```
 
@@ -323,7 +322,6 @@ When you create a string, be sure to use straight quotes.
 The back quote, also known as a backtick, causes a syntax error.
 
 ```python
-
 `Hello`
 ```
 
@@ -425,7 +423,6 @@ str
 If you try to use it like a number, you might get an error.
 
 ```python
-
 '126' / 3
 ```
 

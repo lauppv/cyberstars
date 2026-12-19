@@ -201,7 +201,9 @@ async function draftChapter(number: number, cells: Cell[]): Promise<Draft> {
       continue;
     }
     if (cell.cell_type !== 'code') continue;
-    if (!tags.includes('remove-input')) blocks.push(fenced('python', source));
+    // Blank lines around the code don't show online (Pygments drops them)
+    const code = source.replace(/^\n+/, '');
+    if (!tags.includes('remove-input')) blocks.push(fenced('python', code));
     if (tags.includes('remove-output')) continue;
     // Streams of one kind that follow each other are one box online
     let stream: { name: string; text: string } | undefined;

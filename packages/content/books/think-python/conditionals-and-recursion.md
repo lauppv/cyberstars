@@ -511,7 +511,6 @@ In Python, there is a limit to the number of frames that can be on the stack at 
 If a program exceeds the limit, it causes a runtime error.
 
 ```python
-
 recurse()
 ```
 
@@ -595,7 +594,6 @@ What do you mean: an African or European swallow?
 But if they type something that's not an integer, you'll get a runtime error.
 
 ```python
-
 int(speed)
 ```
 
