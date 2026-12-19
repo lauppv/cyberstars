@@ -21,7 +21,7 @@ import {
   type Page,
 } from '../../components/books/pagination';
 import { useAuth } from '../../context/AuthContext';
-import { fetchChapter } from '../../services/booksService';
+import { fetchChapter, saveBookmark, type Bookmark } from '../../services/booksService';
 import { NotFoundPage } from '../NotFoundPage';
 import { BookSources } from './BookSources';
 import { ChapterAside, type AsideTarget } from './ChapterAside';
@@ -33,9 +33,20 @@ type Book = BookIndex[number];
 // How far a finger must travel sideways for a swipe to turn the page
 const SWIPE_PX = 50;
 
-// Coming from the next chapter's first page, a chapter opens on its last
-interface ChapterState {
+// Coming from the next chapter's first page, a chapter opens on its last;
+// from "Continue reading", on the page holding the bookmark's block
+export interface ChapterState {
   page?: 'last';
+  block?: number;
+}
+
+// How long the pages must stay still before the place is saved
+const BOOKMARK_DELAY_MS = 1000;
+
+function startAnchor(state: ChapterState | null): number | 'last' {
+  if (state?.page === 'last') return 'last';
+  const block = state?.block;
+  return typeof block === 'number' && Number.isInteger(block) && block >= 0 ? block : 0;
 }
 
 function isTyping(target: EventTarget | null): boolean {
@@ -98,12 +109,27 @@ export function ChapterPage() {
   const book = state.books.find((b) => b.name === bookName);
   const index = book ? book.chapters.findIndex((c) => c.name === chapterName) : -1;
   if (!book || index === -1) return <NotFoundPage />;
-  return <ChapterReader key={`${book.name}/${chapterName}`} book={book} index={index} />;
+  return (
+    <ChapterReader
+      key={`${book.name}/${chapterName}`}
+      book={book}
+      index={index}
+      signedIn={Boolean(user)}
+    />
+  );
 }
 
 type Loaded = { text: string; math?: BookMath } | 'failed' | null;
 
-function ChapterReader({ book, index }: { book: Book; index: number }) {
+function ChapterReader({
+  book,
+  index,
+  signedIn,
+}: {
+  book: Book;
+  index: number;
+  signedIn: boolean;
+}) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
@@ -135,9 +161,7 @@ function ChapterReader({ book, index }: { book: Book; index: number }) {
   // The block the reader is at, kept when the pages are made again (another
   // size, a picture, the fonts): the top of the page turned to, the section a
   // link names, or 'last' for a chapter opened from the next one
-  const anchorRef = useRef<number | 'last'>(
-    (location.state as ChapterState | null)?.page === 'last' ? 'last' : 0,
-  );
+  const anchorRef = useRef<number | 'last'>(startAnchor(location.state as ChapterState | null));
 
   const layout = useCallback(() => {
     const text = textRef.current;
@@ -222,6 +246,37 @@ function ChapterReader({ book, index }: { book: Book; index: number }) {
       ?.querySelector(`[id="${id.replace(/["\\]/g, '\\$&')}"]`)
       ?.scrollIntoView?.({ block: 'nearest' });
   }, [key, hash, pages, show]);
+
+  // The reader's place, saved once the pages stay still a moment, and at
+  // once when the chapter closes or the page goes away (a reload, the tab
+  // closed): the block the reader is at (the top of the page turned to, the
+  // section followed, the bookmark opened), not the top of the page that
+  // holds it, so a place opened on another screen size doesn't creep back
+  const top = ready ? pages[page]?.start : undefined;
+  const unsavedRef = useRef<Bookmark | null>(null);
+  const flush = useCallback(
+    (leaving = false) => {
+      const mark = unsavedRef.current;
+      unsavedRef.current = null;
+      if (mark) saveBookmark(book.name, mark, signedIn, leaving);
+    },
+    [book.name, signedIn],
+  );
+  useEffect(() => {
+    if (top === undefined) return;
+    const at = anchorRef.current;
+    unsavedRef.current = { chapter: chapter.name, block: typeof at === 'number' ? at : top };
+    const timer = setTimeout(() => flush(), BOOKMARK_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [top, chapter.name, flush]);
+  useEffect(() => {
+    const onLeave = () => flush(true);
+    window.addEventListener('pagehide', onLeave);
+    return () => {
+      window.removeEventListener('pagehide', onLeave);
+      flush();
+    };
+  }, [flush]);
 
   // A link to another chapter shows its section beside the page, which stays
   // where it is; one to this chapter is the page's own (above)
