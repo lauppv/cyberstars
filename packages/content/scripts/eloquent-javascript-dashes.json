@@ -529,5 +529,169 @@
       "the process completely linear—it waits for each",
       "the process completely linear. It waits for each"
     ]
+  ],
+  "project-a-programming-language": [
+    ["a tiny, simple language—but one that is", "a tiny, simple language, but one that is"],
+    ["do not evaluate anything—we just and pass", "do not evaluate anything. We just and pass"],
+    ["it produces a value—namely, the result of", "it produces a value, namely, the result of"],
+    [
+      "the equivalent JavaScript program—but not bad for",
+      "the equivalent JavaScript program, but not bad for"
+    ],
+    [
+      "understands, takes more effort—but the way it",
+      "understands, takes more effort, but the way it"
+    ]
+  ],
+  "javascript-and-the-browser": [
+    ["would be no JavaScript—or if there were,", "would be no JavaScript, or if there were,"],
+    [
+      "ways, which were then—sometimes—adopted by others, and",
+      "ways, which were then, sometimes, adopted by others, and"
+    ],
+    ["which bits can flow—the machines on both", "which bits can flow. The machines on both"],
+    [
+      "(`<h1>`, meaning “heading 1”—`<h2>` to `<h6>` produce",
+      "(`<h1>`, meaning “heading 1”, `<h2>` to `<h6>` produce"
+    ],
+    [
+      "a dialog when opened—the `alert` function resembles",
+      "a dialog when opened. The `alert` function resembles"
+    ],
+    [
+      "contains the same program—`alert(\"hello!\")`. When an HTML",
+      "contains the same program, `alert(\"hello!\")`. When an HTML"
+    ],
+    ["all is well again—until the next problem", "all is well again, until the next problem"],
+    [
+      "start using those features—never mind the other",
+      "start using those features, never mind the other"
+    ],
+    [
+      "of a single vendor—Google, this time—having enough control over",
+      "of a single vendor (Google, this time) having enough control over"
+    ]
+  ],
+  "the-document-object-model": [
+    [
+      "really should have known—before you started.",
+      "really should have known, before you started."
+    ],
+    ["other systems as well—not just for HTML", "other systems as well, not just for HTML"],
+    [
+      "structure of the document—a structure you might",
+      "structure of the document, a structure you might"
+    ],
+    [
+      "language. For historical reasons—some old JavaScript implementations could not handle property names that matched keywords—the property used to",
+      "language. For historical reasons (some old JavaScript implementations could not handle property names that matched keywords), the property used to"
+    ],
+    [
+      "inline. Some add styling—`<strong>` makes its content",
+      "inline. Some add styling. `<strong>` makes its content"
+    ],
+    [
+      "not displayed at all—`display: none` prevents an",
+      "not displayed at all. `display: none` prevents an"
+    ],
+    [
+      "I introduced *selector* syntax—the notation used in style sheets to determine which elements a set of styles apply to—is that we can",
+      "I introduced *selector* syntax (the notation used in style sheets to determine which elements a set of styles apply to) is that we can"
+    ],
+    ["the normal document flow—that is, it no", "the normal document flow, that is, it no"],
+    [
+      "why we need `requestAnimationFrame`—it lets the browser",
+      "why we need `requestAnimationFrame`. It lets the browser"
+    ],
+    ["than 0 are valid—the rotation repeats so", "than 0 are valid. The rotation repeats so"],
+    ["angles is called radians—a full circle is", "angles is called radians. A full circle is"],
+    [
+      "your style being ignored—unless the number is",
+      "your style being ignored, unless the number is"
+    ]
+  ],
+  "handling-events": [
+    [
+      "power over your mind—not outside events. Realize",
+      "power over your mind, not outside events. Realize"
+    ],
+    [
+      "a well-organized data structure—it comes in piece",
+      "a well-organized data structure. It comes in piece"
+    ],
+    ["most types of events—you can attach a", "most types of events. You can attach a"],
+    [
+      "the more specific handler—the one on the button—gets to go first.",
+      "the more specific handler, the one on the button, gets to go first."
+    ],
+    [
+      "name of the key—`\"v\"` becomes `\"V\"`, and",
+      "name of the key. `\"v\"` becomes `\"V\"`, and"
+    ],
+    ["codes for those buttons—the left button has", "codes for those buttons. The left button has"],
+    ["only in straightforward cases—if you add a", "only in straightforward cases. If you add a"],
+    [
+      "the total scrollable height—you can’t keep scrolling",
+      "the total scrollable height. You can’t keep scrolling"
+    ],
+    ["be sent as messages—the other side will", "be sent as messages. The other side will"],
+    [
+      "unit in the value—for example, pixels (`10px`).",
+      "unit in the value, for example, pixels (`10px`)."
+    ],
+    [
+      "that updates the size—both the binding and the style of the balloon in the DOM—so that you can",
+      "that updates the size (both the binding and the style of the balloon in the DOM) so that you can"
+    ],
+    ["was the *mouse trail*—a series of elements", "was the *mouse trail*, a series of elements"]
+  ],
+  "project-a-platform-game": [
+    [
+      "stories (sort of) unfolded—more, I suppose, because",
+      "stories (sort of) unfolded, more, I suppose, because"
+    ],
+    [
+      "constrained to the grid—their coordinates may be",
+      "constrained to the grid. Their coordinates may be"
+    ],
+    [
+      "character represents an element—either a part of",
+      "character represents an element, either a part of"
+    ],
+    [
+      "`v` indicates *dripping* lava—vertically moving lava that",
+      "`v` indicates *dripping* lava, vertically moving lava that"
+    ],
+    [
+      "a persistent data structure—updating the game state",
+      "a persistent data structure. Updating the game state"
+    ],
+    [
+      "thing the actor does—moving in response to the arrow keys for the player and bouncing back and forth for the lava—and returns a new,",
+      "thing the actor does (moving in response to the arrow keys for the player and bouncing back and forth for the lava) and returns a new,"
+    ],
+    [
+      "type of the actor—`\"player\"`, `\"coin\"`, or `\"lava\"`.",
+      "type of the actor, `\"player\"`, `\"coin\"`, or `\"lava\"`."
+    ],
+    ["when drawing the game—the look of the", "when drawing the game. The look of the"],
+    [
+      "scale these coordinates up—everything in the game",
+      "scale these coordinates up. Everything in the game"
+    ],
+    ["property of the level—each row of the", "property of the level. Each row of the"],
+    [
+      "two blurred white shadows—one to the upper left and one to the upper right—to create a white",
+      "two blurred white shadows, one to the upper left and one to the upper right, to create a white"
+    ],
+    ["area. This is okay—the DOM will constrain", "area. This is okay. The DOM will constrain"],
+    ["the type of actor—the player will stop,", "the type of actor. The player will stop,"],
+    ["`true` when they touch—which is the case", "`true` when they touch, which is the case"],
+    ["of the lava block—dripping lava has a", "of the lava block. Dripping lava has a"],
+    [
+      "interface is quite primitive—using it requires us",
+      "interface is quite primitive. Using it requires us"
+    ],
+    ["in the actor object—include it as a", "in the actor object. Include it as a"]
   ]
 }
