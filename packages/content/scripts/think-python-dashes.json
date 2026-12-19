@@ -1,17 +1,8 @@
 {
   "preface": [
-    [
-      "beginners -- and it is",
-      "beginners, and it is"
-    ],
-    [
-      "reading a book -- you have",
-      "reading a book. You have"
-    ],
-    [
-      "warn you now -- learning",
-      "warn you now. Learning"
-    ],
+    ["beginners -- and it is", "beginners, and it is"],
+    ["reading a book -- you have", "reading a book. You have"],
+    ["warn you now -- learning", "warn you now. Learning"],
     [
       "strings -- which can represent letter, words, and sentences -- and algorithms",
       "strings, which can represent letter, words, and sentences, and algorithms"
@@ -20,122 +11,53 @@
       "data structures -- lists, dictionaries, and tuples -- which are",
       "data structures (lists, dictionaries, and tuples), which are"
     ],
-    [
-      "long-term storage -- files",
-      "long-term storage, files"
-    ],
-    [
-      "their design -- and define",
-      "their design, and define"
-    ],
-    [
-      "technologies -- Jupyter",
-      "technologies, Jupyter"
-    ],
-    [
-      "learning to program -- and learning",
-      "learning to program, and learning"
-    ],
-    [
-      "were uneven -- some were",
-      "were uneven. Some were"
-    ],
-    [
-      "new edition -- I hope",
-      "new edition. I hope"
-    ],
+    ["long-term storage -- files", "long-term storage, files"],
+    ["their design -- and define", "their design, and define"],
+    ["technologies -- Jupyter", "technologies, Jupyter"],
+    ["learning to program -- and learning", "learning to program, and learning"],
+    ["were uneven -- some were", "were uneven. Some were"],
+    ["new edition -- I hope", "new edition. I hope"],
     [
       "live coding -- and get other great advice about teaching programming -- I recommend",
       "live coding, and get other great advice about teaching programming, I recommend"
     ]
   ],
   "programming-as-a-way-of-thinking": [
-    [
-      "denote ideas -- specifically",
-      "denote ideas, specifically"
-    ],
-    [
-      "is important -- you will need",
-      "is important. You will need"
-    ],
-    [
-      "has a type -- or we",
-      "has a type, or we"
-    ],
-    [
-      "or string -- or one",
-      "or string, or one"
-    ],
+    ["denote ideas -- specifically", "denote ideas, specifically"],
+    ["is important -- you will need", "is important. You will need"],
+    ["has a type -- or we", "has a type, or we"],
+    ["or string -- or one", "or string, or one"],
     [
       "An expression -- or part of an expression -- that runs",
       "An expression, or part of an expression, that runs"
     ],
-    [
-      "to parse -- and therefore",
-      "to parse, and therefore"
-    ],
-    [
-      "without them -- and then",
-      "without them, and then"
-    ]
+    ["to parse -- and therefore", "to parse, and therefore"],
+    ["without them -- and then", "without them, and then"]
   ],
   "variables-and-statements": [
     [
       "has an effect -- it imports a module so we can use the variables and functions it contains -- but it",
       "has an effect, it imports a module so we can use the variables and functions it contains, but it"
     ],
-    [
-      "is ignored---it has no",
-      "is ignored. It has no"
-    ],
-    [
-      "not exact---it is only",
-      "not exact. It is only"
-    ]
+    ["is ignored---it has no", "is ignored. It has no"],
+    ["not exact---it is only", "not exact. It is only"]
   ],
   "functions": [
-    [
-      "important feature -- the ability",
-      "important feature. The ability"
-    ],
-    [
-      "the **header** -- the rest",
-      "the **header**. The rest"
-    ],
-    [
-      "`__main__` -- which is a special",
-      "`__main__`, which is a special"
-    ],
-    [
-      "contains an error -- it tries",
-      "contains an error. It tries"
-    ],
+    ["important feature -- the ability", "important feature. The ability"],
+    ["the **header** -- the rest", "the **header**. The rest"],
+    ["`__main__` -- which is a special", "`__main__`, which is a special"],
+    ["contains an error -- it tries", "contains an error. It tries"],
     [
       "song continues -- for a very long time -- until",
       "song continues, for a very long time, until"
     ],
-    [
-      "this example---we'll learn",
-      "this example. We'll learn"
-    ]
+    ["this example---we'll learn", "this example. We'll learn"]
   ],
   "functions-and-interfaces": [
-    [
-      "and circles -- and to demonstrate",
-      "and circles, and to demonstrate"
-    ],
-    [
-      "arbitrary units -- the actual",
-      "arbitrary units. The actual"
-    ],
-    [
-      "parameters work -- when you call",
-      "parameters work. When you call"
-    ],
-    [
-      "seconds -- if we set",
-      "seconds. If we set"
-    ],
+    ["and circles -- and to demonstrate", "and circles, and to demonstrate"],
+    ["arbitrary units -- the actual", "arbitrary units. The actual"],
+    ["parameters work -- when you call", "parameters work. When you call"],
+    ["seconds -- if we set", "seconds. If we set"],
     [
       "some drawbacks -- we will see alternatives later -- but it",
       "some drawbacks, we will see alternatives later, but it"
@@ -146,84 +68,30 @@
     ]
   ],
   "conditionals-and-recursion": [
-    [
-      "by another -- if `x % y`",
-      "by another. If `x % y`"
-    ],
-    [
-      "does nothing -- usually",
-      "does nothing, usually"
-    ],
-    [
-      "line break -- that way",
-      "line break. That way"
-    ],
-    [
-      "floating-point division -- as a result",
-      "floating-point division. As a result"
-    ],
-    [
-      "less than `5` -- in that case",
-      "less than `5`. In that case"
-    ],
-    [
-      "for help -- or you can",
-      "for help, or you can"
-    ]
+    ["by another -- if `x % y`", "by another. If `x % y`"],
+    ["does nothing -- usually", "does nothing, usually"],
+    ["line break -- that way", "line break. That way"],
+    ["floating-point division -- as a result", "floating-point division. As a result"],
+    ["less than `5` -- in that case", "less than `5`. In that case"],
+    ["for help -- or you can", "for help, or you can"]
   ],
   "return-values": [
     [
       "built-in functions -- like `abs` and `round` -- and functions in the math module -- like `sqrt` and `pow`.",
       "built-in functions, like `abs` and `round`, and functions in the math module, like `sqrt` and `pow`."
     ],
-    [
-      "other effect -- other than",
-      "other effect, other than"
-    ],
-    [
-      "statement -- so it can",
-      "statement, so it can"
-    ],
-    [
-      "in Python -- that is, what",
-      "in Python, that is, what"
-    ],
-    [
-      "distances yet -- it always",
-      "distances yet. It always"
-    ],
-    [
-      "important threshold -- the subset",
-      "important threshold. The subset"
-    ],
-    [
-      "the definition -- if the argument",
-      "the definition. If the argument"
-    ],
-    [
-      "second part -- if `n`",
-      "second part. If `n`"
-    ],
-    [
-      "those functions -- you just",
-      "those functions. You just"
-    ],
-    [
-      "function is getting -- that is",
-      "function is getting, that is"
-    ],
-    [
-      "with the function -- that is",
-      "with the function, that is"
-    ],
-    [
-      "used correctly -- or used",
-      "used correctly, or used"
-    ],
-    [
-      "return a value -- it should",
-      "return a value. It should"
-    ]
+    ["other effect -- other than", "other effect, other than"],
+    ["statement -- so it can", "statement, so it can"],
+    ["in Python -- that is, what", "in Python, that is, what"],
+    ["distances yet -- it always", "distances yet. It always"],
+    ["important threshold -- the subset", "important threshold. The subset"],
+    ["the definition -- if the argument", "the definition. If the argument"],
+    ["second part -- if `n`", "second part. If `n`"],
+    ["those functions -- you just", "those functions. You just"],
+    ["function is getting -- that is", "function is getting, that is"],
+    ["with the function -- that is", "with the function, that is"],
+    ["used correctly -- or used", "used correctly, or used"],
+    ["return a value -- it should", "return a value. It should"]
   ],
   "iteration-and-search": [
     [
@@ -234,158 +102,77 @@
       "new string -- it does not modify the existing string -- so the",
       "new string, it does not modify the existing string, so the"
     ],
-    [
-      "a function -- that is, to",
-      "a function, that is, to"
-    ],
-    [
-      "`__name__` yet -- you can",
-      "`__name__` yet. You can"
-    ],
-    [
-      "no output -- in that case",
-      "no output. In that case"
-    ]
+    ["a function -- that is, to", "a function, that is, to"],
+    ["`__name__` yet -- you can", "`__name__` yet. You can"],
+    ["no output -- in that case", "no output. In that case"]
   ],
   "strings-and-regular-expressions": [
-    [
-      "of `'banana'` -- pronounced",
-      "of `'banana'`, pronounced"
-    ],
-    [
-      "has to be an integer -- otherwise you get",
-      "has to be an integer. Otherwise you get"
-    ],
+    ["of `'banana'` -- pronounced", "of `'banana'`, pronounced"],
+    ["has to be an integer -- otherwise you get", "has to be an integer. Otherwise you get"],
     [
       "similar to a function -- it takes arguments and returns a value -- but the syntax",
       "similar to a function. It takes arguments and returns a value, but the syntax"
     ],
-    [
-      "specifies the \"mode\" -- in this example,",
-      "specifies the \"mode\". In this example,"
-    ],
-    [
-      "out of the loop -- that is, it causes",
-      "out of the loop, that is, it causes"
-    ],
-    [
-      "perform these operations -- and a lot more.",
-      "perform these operations, and a lot more."
-    ],
-    [
-      "use regular expressions -- we could have",
-      "use regular expressions. We could have"
-    ],
+    ["specifies the \"mode\" -- in this example,", "specifies the \"mode\". In this example,"],
+    ["out of the loop -- that is, it causes", "out of the loop, that is, it causes"],
+    ["perform these operations -- and a lot more.", "perform these operations, and a lot more."],
+    ["use regular expressions -- we could have", "use regular expressions. We could have"],
     [
       "An expression -- or part of an expression -- that calls a method.",
       "An expression, or part of an expression, that calls a method."
     ],
-    [
-      "like `impale` -- you might want",
-      "like `impale`. You might want"
-    ]
+    ["like `impale` -- you might want", "like `impale`. You might want"]
   ],
   "lists": [
-    [
-      "works on lists -- it checks whether",
-      "works on lists. It checks whether"
-    ],
-    [
-      "single element -- so in the following list",
-      "single element, so in the following list"
-    ],
-    [
-      "removed from the list -- as we can see",
-      "removed from the list, as we can see"
-    ],
+    ["works on lists -- it checks whether", "works on lists. It checks whether"],
+    ["single element -- so in the following list", "single element, so in the following list"],
+    ["removed from the list -- as we can see", "removed from the list, as we can see"],
     [
       "sequence of elements -- like a list or string -- and returns",
       "sequence of elements, like a list or string, and returns"
     ]
   ],
   "dictionaries": [
-    [
-      "best features -- and the building block",
-      "best features, and the building block"
-    ],
-    [
-      "reverse of another -- like `stressed`",
-      "reverse of another, like `stressed`"
-    ],
+    ["best features -- and the building block", "best features, and the building block"],
+    ["reverse of another -- like `stressed`", "reverse of another, like `stressed`"],
     [
       "looking for -- which happens most of the time -- it has to",
       "looking for, which happens most of the time, it has to"
     ],
-    [
-      "words squared -- roughly -- which is almost",
-      "words squared, roughly, which is almost"
-    ],
-    [
-      "look them up -- we will only use",
-      "look them up. We will only use"
-    ],
-    [
-      "almost constant -- regardless of",
-      "almost constant, regardless of"
-    ],
-    [
-      "list of palindromes -- that is, words",
-      "list of palindromes, that is, words"
-    ],
-    [
-      "summaries of the data -- for example,",
-      "summaries of the data, for example,"
-    ],
+    ["words squared -- roughly -- which is almost", "words squared, roughly, which is almost"],
+    ["look them up -- we will only use", "look them up. We will only use"],
+    ["almost constant -- regardless of", "almost constant, regardless of"],
+    ["list of palindromes -- that is, words", "list of palindromes, that is, words"],
+    ["summaries of the data -- for example,", "summaries of the data, for example,"],
     [
       "takes a sequence -- like a list or string -- as a parameter",
       "takes a sequence, like a list or string, as a parameter"
     ]
   ],
   "tuples": [
-    [
-      "works with tuples -- but the result",
-      "works with tuples, but the result"
-    ],
+    ["works with tuples -- but the result", "works with tuples, but the result"],
     [
       "associated with an object -- this error message",
       "associated with an object. This error message"
     ],
-    [
-      "left to right -- in this example,",
-      "left to right. In this example,"
-    ],
+    ["left to right -- in this example,", "left to right. In this example,"],
     [
       "any kind of sequence -- string, list or tuple.",
       "any kind of sequence, string, list or tuple."
     ],
-    [
-      "list with two elements -- the first element",
-      "list with two elements. The first element"
-    ],
+    ["list with two elements -- the first element", "list with two elements. The first element"],
     [
       "right have to be the same -- otherwise you get",
       "right have to be the same. Otherwise you get"
     ],
-    [
-      "arithmetic mean -- that is, their sum",
-      "arithmetic mean, that is, their sum"
-    ],
-    [
-      "exactly two arguments -- if you pass",
-      "exactly two arguments. If you pass"
-    ],
+    ["arithmetic mean -- that is, their sum", "arithmetic mean, that is, their sum"],
+    ["exactly two arguments -- if you pass", "exactly two arguments. If you pass"],
     [
       "subjective judging -- like diving and gymnastics -- to reduce",
       "subjective judging, like diving and gymnastics, to reduce"
     ],
-    [
-      "not considered -- even if they",
-      "not considered, even if they"
-    ],
-    [
-      "there's a problem -- the keys in a dictionary",
-      "there's a problem. The keys in a dictionary"
-    ]
+    ["not considered -- even if they", "not considered, even if they"],
+    ["there's a problem -- the keys in a dictionary", "there's a problem. The keys in a dictionary"]
   ],
   "text-analysis-and-generation": [
     [
@@ -396,96 +183,36 @@
       "let's read a book -- *The Strange Case Of Dr. Jekyll And Mr. Hyde* by Robert Louis Stevenson -- and count",
       "let's read a book, *The Strange Case Of Dr. Jekyll And Mr. Hyde* by Robert Louis Stevenson, and count"
     ],
-    [
-      "number of unique words -- about `6000`",
-      "number of unique words, about `6000`"
-    ],
-    [
-      "replace it with a space -- then when we use",
-      "replace it with a space. Then when we use"
-    ],
-    [
-      "`'Lu'` -- the `'L'` means",
-      "`'Lu'`. The `'L'` means"
-    ],
-    [
-      "`'Po'` -- the `'P'` means",
-      "`'Po'`. The `'P'` means"
-    ],
-    [
-      "a new feature -- optional parameters.",
-      "a new feature, optional parameters."
-    ],
-    [
-      "just built-in functions -- we can write",
-      "just built-in functions. We can write"
-    ],
-    [
-      "but it's not -- it's an optional parameter.",
-      "but it's not. It's an optional parameter."
-    ],
-    [
-      "spell-check a book -- that is, find",
-      "spell-check a book, that is, find"
-    ],
-    [
-      "set subtraction -- that is, we want",
-      "set subtraction, that is, we want"
-    ],
-    [
-      "pseudorandom numbers -- which I will",
-      "pseudorandom numbers, which I will"
-    ],
+    ["number of unique words -- about `6000`", "number of unique words, about `6000`"],
+    ["replace it with a space -- then when we use", "replace it with a space. Then when we use"],
+    ["`'Lu'` -- the `'L'` means", "`'Lu'`. The `'L'` means"],
+    ["`'Po'` -- the `'P'` means", "`'Po'`. The `'P'` means"],
+    ["a new feature -- optional parameters.", "a new feature, optional parameters."],
+    ["just built-in functions -- we can write", "just built-in functions. We can write"],
+    ["but it's not -- it's an optional parameter.", "but it's not. It's an optional parameter."],
+    ["spell-check a book -- that is, find", "spell-check a book, that is, find"],
+    ["set subtraction -- that is, we want", "set subtraction, that is, we want"],
+    ["pseudorandom numbers -- which I will", "pseudorandom numbers, which I will"],
     [
       "time it's called -- and every time thereafter -- it appends",
       "time it's called, and every time thereafter, it appends"
     ],
-    [
-      "appears three times -- the other successors",
-      "appears three times. The other successors"
-    ],
-    [
-      "each bigram -- or trigram -- to the list",
-      "each bigram, or trigram, to the list"
-    ],
-    [
-      "not making this up -- see",
-      "not making this up. See"
-    ],
+    ["appears three times -- the other successors", "appears three times. The other successors"],
+    ["each bigram -- or trigram -- to the list", "each bigram, or trigram, to the list"],
+    ["not making this up -- see", "not making this up. See"],
     [
       "back up -- undoing recent\n    changes -- until you get",
       "back up, undoing recent\n    changes, until you get"
     ],
-    [
-      "in many ways -- but also different",
-      "in many ways, but also different"
-    ]
+    ["in many ways -- but also different", "in many ways, but also different"]
   ],
   "files-and-databases": [
-    [
-      "current directory -- it is called",
-      "current directory. It is called"
-    ],
-    [
-      "text files -- now let's consider",
-      "text files. Now let's consider"
-    ],
-    [
-      "interpreted as text -- they are treated",
-      "interpreted as text. They are treated"
-    ],
-    [
-      "`bytes` object -- as the name suggests,",
-      "`bytes` object. As the name suggests,"
-    ],
-    [
-      "several hash functions -- the one we'll use",
-      "several hash functions. The one we'll use"
-    ],
-    [
-      "`os.path.splitext` -- or ask a virtual",
-      "`os.path.splitext`, or ask a virtual"
-    ]
+    ["current directory -- it is called", "current directory. It is called"],
+    ["text files -- now let's consider", "text files. Now let's consider"],
+    ["interpreted as text -- they are treated", "interpreted as text. They are treated"],
+    ["`bytes` object -- as the name suggests,", "`bytes` object. As the name suggests,"],
+    ["several hash functions -- the one we'll use", "several hash functions. The one we'll use"],
+    ["`os.path.splitext` -- or ask a virtual", "`os.path.splitext`, or ask a virtual"]
   ],
   "classes-and-functions": [
     [
