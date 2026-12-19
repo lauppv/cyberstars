@@ -1,0 +1,411 @@
+{
+  "title": "Think Python",
+  "authors": [
+    "Allen B. Downey"
+  ],
+  "edition": "3",
+  "course": "python",
+  "licence": {
+    "name": "CC BY-NC-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "codeLicence": {
+    "name": "MIT License",
+    "url": "https://mit-license.org/"
+  },
+  "source": {
+    "url": "https://github.com/AllenDowney/ThinkPython/tree/d006fa23180dd1a224a7f351c22a936b35b48d45",
+    "version": "d006fa2318"
+  },
+  "changes": "converted to web pages, text unchanged",
+  "math": true,
+  "chapters": [
+    {
+      "name": "preface",
+      "title": "Preface",
+      "original": "https://allendowney.github.io/ThinkPython/chap00.html"
+    },
+    {
+      "name": "programming-as-a-way-of-thinking",
+      "title": "Programming as a way of thinking",
+      "original": "https://allendowney.github.io/ThinkPython/chap01.html"
+    },
+    {
+      "name": "variables-and-statements",
+      "title": "Variables and Statements",
+      "original": "https://allendowney.github.io/ThinkPython/chap02.html"
+    },
+    {
+      "name": "functions",
+      "title": "Functions",
+      "original": "https://allendowney.github.io/ThinkPython/chap03.html"
+    },
+    {
+      "name": "functions-and-interfaces",
+      "title": "Functions and Interfaces",
+      "original": "https://allendowney.github.io/ThinkPython/chap04.html"
+    },
+    {
+      "name": "conditionals-and-recursion",
+      "title": "Conditionals and Recursion",
+      "original": "https://allendowney.github.io/ThinkPython/chap05.html"
+    },
+    {
+      "name": "return-values",
+      "title": "Return Values",
+      "original": "https://allendowney.github.io/ThinkPython/chap06.html"
+    },
+    {
+      "name": "iteration-and-search",
+      "title": "Iteration and Search",
+      "original": "https://allendowney.github.io/ThinkPython/chap07.html"
+    },
+    {
+      "name": "strings-and-regular-expressions",
+      "title": "Strings and Regular Expressions",
+      "original": "https://allendowney.github.io/ThinkPython/chap08.html"
+    },
+    {
+      "name": "lists",
+      "title": "Lists",
+      "original": "https://allendowney.github.io/ThinkPython/chap09.html"
+    },
+    {
+      "name": "dictionaries",
+      "title": "Dictionaries",
+      "original": "https://allendowney.github.io/ThinkPython/chap10.html"
+    },
+    {
+      "name": "tuples",
+      "title": "Tuples",
+      "original": "https://allendowney.github.io/ThinkPython/chap11.html"
+    },
+    {
+      "name": "text-analysis-and-generation",
+      "title": "Text Analysis and Generation",
+      "original": "https://allendowney.github.io/ThinkPython/chap12.html"
+    },
+    {
+      "name": "files-and-databases",
+      "title": "Files and Databases",
+      "original": "https://allendowney.github.io/ThinkPython/chap13.html"
+    },
+    {
+      "name": "classes-and-functions",
+      "title": "Classes and Functions",
+      "original": "https://allendowney.github.io/ThinkPython/chap14.html"
+    },
+    {
+      "name": "classes-and-methods",
+      "title": "Classes and Methods",
+      "original": "https://allendowney.github.io/ThinkPython/chap15.html"
+    },
+    {
+      "name": "classes-and-objects",
+      "title": "Classes and Objects",
+      "original": "https://allendowney.github.io/ThinkPython/chap16.html"
+    },
+    {
+      "name": "inheritance",
+      "title": "Inheritance",
+      "original": "https://allendowney.github.io/ThinkPython/chap17.html"
+    },
+    {
+      "name": "python-extras",
+      "title": "Python Extras",
+      "original": "https://allendowney.github.io/ThinkPython/chap18.html"
+    },
+    {
+      "name": "final-thoughts",
+      "title": "Final thoughts",
+      "original": "https://allendowney.github.io/ThinkPython/chap19.html"
+    }
+  ],
+  "lessons": [
+    {
+      "lesson": "print",
+      "chapter": "variables-and-statements",
+      "section": "the-print-function"
+    },
+    {
+      "lesson": "variables-str",
+      "chapter": "variables-and-statements",
+      "section": "variables"
+    },
+    {
+      "lesson": "variables-int",
+      "chapter": "variables-and-statements",
+      "section": "variables"
+    },
+    {
+      "lesson": "comment",
+      "chapter": "variables-and-statements",
+      "section": "comments"
+    },
+    {
+      "lesson": "import",
+      "chapter": "variables-and-statements",
+      "section": "the-import-statement"
+    },
+    {
+      "lesson": "math-module",
+      "chapter": "variables-and-statements",
+      "section": "the-import-statement"
+    },
+    {
+      "lesson": "operators",
+      "chapter": "programming-as-a-way-of-thinking",
+      "section": "arithmetic-operators"
+    },
+    {
+      "lesson": "functions",
+      "chapter": "functions",
+      "section": "defining-new-functions"
+    },
+    {
+      "lesson": "for",
+      "chapter": "functions",
+      "section": "repetition"
+    },
+    {
+      "lesson": "scope",
+      "chapter": "functions",
+      "section": "variables-and-parameters-are-local"
+    },
+    {
+      "lesson": "keyword-args",
+      "chapter": "functions-and-interfaces",
+      "section": "encapsulation-and-generalization"
+    },
+    {
+      "lesson": "booleans",
+      "chapter": "conditionals-and-recursion",
+      "section": "boolean-expressions"
+    },
+    {
+      "lesson": "if-else",
+      "chapter": "conditionals-and-recursion",
+      "section": "the-else-clause"
+    },
+    {
+      "lesson": "if-elif-else",
+      "chapter": "conditionals-and-recursion",
+      "section": "chained-conditionals"
+    },
+    {
+      "lesson": "input",
+      "chapter": "conditionals-and-recursion",
+      "section": "keyboard-input"
+    },
+    {
+      "lesson": "recursion-intro",
+      "chapter": "conditionals-and-recursion",
+      "section": "recursion"
+    },
+    {
+      "lesson": "return",
+      "chapter": "return-values",
+      "section": "some-functions-have-return-values"
+    },
+    {
+      "lesson": "problem-decomposition",
+      "chapter": "return-values",
+      "section": "incremental-development"
+    },
+    {
+      "lesson": "recursion-practice",
+      "chapter": "return-values",
+      "section": "recursion-with-return-values"
+    },
+    {
+      "lesson": "read-file",
+      "chapter": "iteration-and-search",
+      "section": "reading-the-word-list"
+    },
+    {
+      "lesson": "read-lines",
+      "chapter": "iteration-and-search",
+      "section": "reading-the-word-list"
+    },
+    {
+      "lesson": "pattern-counter",
+      "chapter": "iteration-and-search",
+      "section": "looping-and-counting"
+    },
+    {
+      "lesson": "linear-search",
+      "chapter": "iteration-and-search",
+      "section": "search"
+    },
+    {
+      "lesson": "slicing-steps",
+      "chapter": "strings-and-regular-expressions",
+      "section": "string-slices"
+    },
+    {
+      "lesson": "strings-methods",
+      "chapter": "strings-and-regular-expressions",
+      "section": "string-methods"
+    },
+    {
+      "lesson": "write-file",
+      "chapter": "strings-and-regular-expressions",
+      "section": "writing-files"
+    },
+    {
+      "lesson": "break-continue",
+      "chapter": "strings-and-regular-expressions",
+      "section": "writing-files"
+    },
+    {
+      "lesson": "lists",
+      "chapter": "lists",
+      "section": "a-list-is-a-sequence"
+    },
+    {
+      "lesson": "lists-for",
+      "chapter": "lists",
+      "section": "looping-through-a-list"
+    },
+    {
+      "lesson": "split-join",
+      "chapter": "lists",
+      "section": "lists-and-strings"
+    },
+    {
+      "lesson": "dictionaries",
+      "chapter": "dictionaries",
+      "section": "a-dictionary-is-a-mapping"
+    },
+    {
+      "lesson": "frequency-dict",
+      "chapter": "dictionaries",
+      "section": "a-collection-of-counters"
+    },
+    {
+      "lesson": "dictionaries-loop",
+      "chapter": "dictionaries",
+      "section": "looping-and-dictionaries"
+    },
+    {
+      "lesson": "nested-data",
+      "chapter": "dictionaries",
+      "section": "lists-and-dictionaries"
+    },
+    {
+      "lesson": "pattern-accumulator",
+      "chapter": "dictionaries",
+      "section": "accumulating-a-list"
+    },
+    {
+      "lesson": "tuples",
+      "chapter": "tuples",
+      "section": "tuples-are-like-lists"
+    },
+    {
+      "lesson": "multiple-return",
+      "chapter": "tuples",
+      "section": "tuples-as-return-values"
+    },
+    {
+      "lesson": "args",
+      "chapter": "tuples",
+      "section": "argument-packing"
+    },
+    {
+      "lesson": "enumerate",
+      "chapter": "tuples",
+      "section": "zip"
+    },
+    {
+      "lesson": "zip",
+      "chapter": "tuples",
+      "section": "zip"
+    },
+    {
+      "lesson": "sorted-key",
+      "chapter": "tuples",
+      "section": "comparing-and-sorting"
+    },
+    {
+      "lesson": "default-params",
+      "chapter": "text-analysis-and-generation",
+      "section": "optional-parameters"
+    },
+    {
+      "lesson": "random-module",
+      "chapter": "text-analysis-and-generation",
+      "section": "random-numbers"
+    },
+    {
+      "lesson": "print-f",
+      "chapter": "files-and-databases",
+      "section": "f-strings"
+    },
+    {
+      "lesson": "classes-objects",
+      "chapter": "classes-and-functions",
+      "section": "programmer-defined-types"
+    },
+    {
+      "lesson": "methods",
+      "chapter": "classes-and-methods",
+      "section": "defining-methods"
+    },
+    {
+      "lesson": "str-method",
+      "chapter": "classes-and-methods",
+      "section": "the-__str__-method"
+    },
+    {
+      "lesson": "init",
+      "chapter": "classes-and-methods",
+      "section": "the-init-method"
+    },
+    {
+      "lesson": "class-attributes",
+      "chapter": "inheritance",
+      "section": "card-attributes"
+    },
+    {
+      "lesson": "comparing-objects",
+      "chapter": "inheritance",
+      "section": "comparing-cards"
+    },
+    {
+      "lesson": "inheritance",
+      "chapter": "inheritance",
+      "section": "parents-and-children"
+    },
+    {
+      "lesson": "overriding",
+      "chapter": "inheritance",
+      "section": "specialization"
+    },
+    {
+      "lesson": "sets",
+      "chapter": "python-extras",
+      "section": "sets"
+    },
+    {
+      "lesson": "collections-module",
+      "chapter": "python-extras",
+      "section": "counters"
+    },
+    {
+      "lesson": "list-comprehension",
+      "chapter": "python-extras",
+      "section": "list-comprehensions"
+    },
+    {
+      "lesson": "generator-expressions",
+      "chapter": "python-extras",
+      "section": "any-and-all"
+    },
+    {
+      "lesson": "kwargs",
+      "chapter": "python-extras",
+      "section": "packing-keyword-arguments"
+    }
+  ]
+}

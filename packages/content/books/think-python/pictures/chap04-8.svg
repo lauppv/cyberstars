@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="150">
+    <rect width="100%" height="100%" fill="#F3F3F7" />
+
+<line x1="150" y1="75" x2="180.0" y2="75.0"
+    stroke="#663399" stroke-width="2" />
+<line x1="180.0" y1="75.0" x2="198.7" y2="51.5"
+    stroke="#663399" stroke-width="2" />
+<line x1="198.7" y1="51.5" x2="192.0" y2="22.3"
+    stroke="#663399" stroke-width="2" />
+<line x1="192.0" y1="22.3" x2="165.0" y2="9.3"
+    stroke="#663399" stroke-width="2" />
+<line x1="165.0" y1="9.3" x2="138.0" y2="22.3"
+    stroke="#663399" stroke-width="2" />
+<line x1="138.0" y1="22.3" x2="131.3" y2="51.5"
+    stroke="#663399" stroke-width="2" />
+<line x1="131.3" y1="51.5" x2="150.0" y2="75.0"
+    stroke="#663399" stroke-width="2" />
+
+<g transform="rotate(270.0,150.0,75.0) translate(150.0, 75.0)">
+    <circle stroke="#63A375" stroke-width="2" fill="transparent" r="5.5" cx="0" cy="0"/>
+    <polygon points="0,12 2,9 -2,9" style="fill:#63A375;stroke:#63A375;stroke-width:2"/>
+</g>
+
+</svg>
