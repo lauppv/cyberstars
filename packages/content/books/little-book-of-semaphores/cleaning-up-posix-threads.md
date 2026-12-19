@@ -1,0 +1,5 @@
+# 59 Cleaning up POSIX threads
+
+In this section, I present some utility code I use to make multithreading in C a little more pleasant. The examples in Section [Synchronization in C](synchronization-in-c.md) are based on this code.
+
+Probably the most popular threading standard used with C is POSIX Threads, or Pthreads for short. The POSIX standard defines a thread model and an interface for creating and controlling threads. Most versions of UNIX provide an implementation of Pthreads.
