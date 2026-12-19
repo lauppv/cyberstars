@@ -1,0 +1,535 @@
+{
+  "title": "Pro Git",
+  "authors": [
+    "Scott Chacon",
+    "Ben Straub"
+  ],
+  "edition": "2",
+  "course": "git",
+  "licence": {
+    "name": "CC BY-NC-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+  },
+  "source": {
+    "url": "https://github.com/progit/progit2/tree/2.1.450",
+    "version": "2.1.450 (a013e3230a)"
+  },
+  "changes": "converted to web pages; each dash written with a comma, a full stop or brackets",
+  "chapters": [
+    {
+      "name": "book-license",
+      "title": "License",
+      "original": "https://github.com/progit/progit2/blob/2.1.450/book/license.asc"
+    },
+    {
+      "name": "preface-by-scott-chacon",
+      "title": "Preface by Scott Chacon",
+      "original": "https://github.com/progit/progit2/blob/2.1.450/book/preface_schacon.asc"
+    },
+    {
+      "name": "preface-by-ben-straub",
+      "title": "Preface by Ben Straub",
+      "original": "https://github.com/progit/progit2/blob/2.1.450/book/preface_ben.asc"
+    },
+    {
+      "name": "dedications",
+      "title": "Dedications",
+      "original": "https://github.com/progit/progit2/blob/2.1.450/book/dedication.asc"
+    },
+    {
+      "name": "contributors",
+      "title": "Contributors",
+      "original": "https://github.com/progit/progit2/blob/2.1.450/book/contributors.asc"
+    },
+    {
+      "name": "introduction",
+      "title": "Introduction",
+      "original": "https://github.com/progit/progit2/blob/2.1.450/book/introduction.asc"
+    },
+    {
+      "name": "getting-started",
+      "title": "Getting Started",
+      "number": "1",
+      "original": "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control"
+    },
+    {
+      "name": "git-basics",
+      "title": "Git Basics",
+      "number": "2",
+      "original": "https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository"
+    },
+    {
+      "name": "git-branching",
+      "title": "Git Branching",
+      "number": "3",
+      "original": "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell"
+    },
+    {
+      "name": "git-on-the-server",
+      "title": "Git on the Server",
+      "number": "4",
+      "original": "https://git-scm.com/book/en/v2/Git-on-the-Server-The-Protocols"
+    },
+    {
+      "name": "distributed-git",
+      "title": "Distributed Git",
+      "number": "5",
+      "original": "https://git-scm.com/book/en/v2/Distributed-Git-Distributed-Workflows"
+    },
+    {
+      "name": "github",
+      "title": "GitHub",
+      "number": "6",
+      "original": "https://git-scm.com/book/en/v2/GitHub-Account-Setup-and-Configuration"
+    },
+    {
+      "name": "git-tools",
+      "title": "Git Tools",
+      "number": "7",
+      "original": "https://git-scm.com/book/en/v2/Git-Tools-Revision-Selection"
+    },
+    {
+      "name": "customizing-git",
+      "title": "Customizing Git",
+      "number": "8",
+      "original": "https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration"
+    },
+    {
+      "name": "git-and-other-systems",
+      "title": "Git and Other Systems",
+      "number": "9",
+      "original": "https://git-scm.com/book/en/v2/Git-and-Other-Systems-Git-as-a-Client"
+    },
+    {
+      "name": "git-internals",
+      "title": "Git Internals",
+      "number": "10",
+      "original": "https://git-scm.com/book/en/v2/Git-Internals-Plumbing-and-Porcelain"
+    },
+    {
+      "name": "git-in-other-environments",
+      "title": "Appendix A: Git in Other Environments",
+      "number": "A1",
+      "original": "https://git-scm.com/book/en/v2/Appendix-A:-Git-in-Other-Environments-Graphical-Interfaces"
+    },
+    {
+      "name": "embedding-git-in-your-applications",
+      "title": "Appendix B: Embedding Git in your Applications",
+      "number": "A2",
+      "original": "https://git-scm.com/book/en/v2/Appendix-B:-Embedding-Git-in-your-Applications-Command-line-Git"
+    },
+    {
+      "name": "git-commands",
+      "title": "Appendix C: Git Commands",
+      "number": "A3",
+      "original": "https://git-scm.com/book/en/v2/Appendix-C:-Git-Commands-Setup-and-Config"
+    }
+  ],
+  "lessons": [
+    {
+      "lesson": "meet-git",
+      "chapter": "getting-started",
+      "section": "13-what-is-git"
+    },
+    {
+      "lesson": "git-config",
+      "chapter": "getting-started",
+      "section": "16-first-time-git-setup"
+    },
+    {
+      "lesson": "config-levels",
+      "chapter": "getting-started",
+      "section": "16-first-time-git-setup"
+    },
+    {
+      "lesson": "git-restore",
+      "chapter": "git-basics",
+      "section": "undoing-things-with-git-restore"
+    },
+    {
+      "lesson": "restore-staged",
+      "chapter": "git-basics",
+      "section": "undoing-things-with-git-restore"
+    },
+    {
+      "lesson": "git-status",
+      "chapter": "git-basics",
+      "section": "checking-the-status-of-your-files"
+    },
+    {
+      "lesson": "git-add",
+      "chapter": "git-basics",
+      "section": "tracking-new-files"
+    },
+    {
+      "lesson": "gitignore",
+      "chapter": "git-basics",
+      "section": "ignoring-files"
+    },
+    {
+      "lesson": "git-diff",
+      "chapter": "git-basics",
+      "section": "viewing-your-staged-and-unstaged-changes"
+    },
+    {
+      "lesson": "git-diff-staged",
+      "chapter": "git-basics",
+      "section": "viewing-your-staged-and-unstaged-changes"
+    },
+    {
+      "lesson": "git-commit",
+      "chapter": "git-basics",
+      "section": "committing-your-changes"
+    },
+    {
+      "lesson": "commit-all",
+      "chapter": "git-basics",
+      "section": "skipping-the-staging-area"
+    },
+    {
+      "lesson": "git-rm",
+      "chapter": "git-basics",
+      "section": "removing-files"
+    },
+    {
+      "lesson": "rm-cached",
+      "chapter": "git-basics",
+      "section": "removing-files"
+    },
+    {
+      "lesson": "git-mv",
+      "chapter": "git-basics",
+      "section": "moving-files"
+    },
+    {
+      "lesson": "git-log",
+      "chapter": "git-basics",
+      "section": "23-viewing-the-commit-history"
+    },
+    {
+      "lesson": "log-graph",
+      "chapter": "git-basics",
+      "section": "23-viewing-the-commit-history"
+    },
+    {
+      "lesson": "log-author",
+      "chapter": "git-basics",
+      "section": "limiting-log-output"
+    },
+    {
+      "lesson": "log-since",
+      "chapter": "git-basics",
+      "section": "limiting-log-output"
+    },
+    {
+      "lesson": "log-grep",
+      "chapter": "git-basics",
+      "section": "limiting-log-output"
+    },
+    {
+      "lesson": "log-path",
+      "chapter": "git-basics",
+      "section": "limiting-log-output"
+    },
+    {
+      "lesson": "git-alias",
+      "chapter": "git-basics",
+      "section": "27-git-aliases"
+    },
+    {
+      "lesson": "git-init",
+      "chapter": "git-basics",
+      "section": "initializing-a-repository-in-an-existing-directory"
+    },
+    {
+      "lesson": "git-clone",
+      "chapter": "git-basics",
+      "section": "cloning-an-existing-repository"
+    },
+    {
+      "lesson": "git-tag",
+      "chapter": "git-basics",
+      "section": "26-tagging"
+    },
+    {
+      "lesson": "fix-tag",
+      "chapter": "git-basics",
+      "section": "26-tagging"
+    },
+    {
+      "lesson": "detached-head",
+      "chapter": "git-basics",
+      "section": "checking-out-tags"
+    },
+    {
+      "lesson": "git-remote",
+      "chapter": "git-basics",
+      "section": "25-working-with-remotes"
+    },
+    {
+      "lesson": "fetch-prune",
+      "chapter": "git-basics",
+      "section": "25-working-with-remotes"
+    },
+    {
+      "lesson": "git-fetch",
+      "chapter": "git-basics",
+      "section": "fetching-and-pulling-from-your-remotes"
+    },
+    {
+      "lesson": "git-push",
+      "chapter": "git-basics",
+      "section": "pushing-to-your-remotes"
+    },
+    {
+      "lesson": "branch-delete",
+      "chapter": "git-branching",
+      "section": "33-branch-management"
+    },
+    {
+      "lesson": "branch-merged",
+      "chapter": "git-branching",
+      "section": "33-branch-management"
+    },
+    {
+      "lesson": "branch-rename",
+      "chapter": "git-branching",
+      "section": "changing-a-branch-name"
+    },
+    {
+      "lesson": "push-new-branch",
+      "chapter": "git-branching",
+      "section": "pushing"
+    },
+    {
+      "lesson": "track-remote-branch",
+      "chapter": "git-branching",
+      "section": "tracking-branches"
+    },
+    {
+      "lesson": "git-pull",
+      "chapter": "git-branching",
+      "section": "pulling"
+    },
+    {
+      "lesson": "delete-remote-branch",
+      "chapter": "git-branching",
+      "section": "deleting-remote-branches"
+    },
+    {
+      "lesson": "git-rebase",
+      "chapter": "git-branching",
+      "section": "the-basic-rebase"
+    },
+    {
+      "lesson": "pull-rebase",
+      "chapter": "git-branching",
+      "section": "rebase-when-you-rebase"
+    },
+    {
+      "lesson": "release-branch",
+      "chapter": "git-branching",
+      "section": "long-running-branches"
+    },
+    {
+      "lesson": "git-branch",
+      "chapter": "git-branching",
+      "section": "creating-a-new-branch"
+    },
+    {
+      "lesson": "git-switch",
+      "chapter": "git-branching",
+      "section": "switching-branches"
+    },
+    {
+      "lesson": "switch-create",
+      "chapter": "git-branching",
+      "section": "switching-branches"
+    },
+    {
+      "lesson": "merge-fast-forward",
+      "chapter": "git-branching",
+      "section": "basic-branching"
+    },
+    {
+      "lesson": "merge-commit",
+      "chapter": "git-branching",
+      "section": "basic-merging"
+    },
+    {
+      "lesson": "merge-conflict",
+      "chapter": "git-branching",
+      "section": "basic-merge-conflicts"
+    },
+    {
+      "lesson": "practice-conflicts",
+      "chapter": "git-branching",
+      "section": "basic-merge-conflicts"
+    },
+    {
+      "lesson": "commit-messages",
+      "chapter": "distributed-git",
+      "section": "commit-guidelines"
+    },
+    {
+      "lesson": "push-rejected",
+      "chapter": "distributed-git",
+      "section": "private-small-team"
+    },
+    {
+      "lesson": "merge-squash",
+      "chapter": "distributed-git",
+      "section": "forked-public-project"
+    },
+    {
+      "lesson": "cherry-pick",
+      "chapter": "distributed-git",
+      "section": "integrating-contributed-work"
+    },
+    {
+      "lesson": "git-describe",
+      "chapter": "distributed-git",
+      "section": "generating-a-build-number"
+    },
+    {
+      "lesson": "git-archive",
+      "chapter": "distributed-git",
+      "section": "preparing-a-release"
+    },
+    {
+      "lesson": "shortlog",
+      "chapter": "distributed-git",
+      "section": "the-shortlog"
+    },
+    {
+      "lesson": "changelog",
+      "chapter": "distributed-git",
+      "section": "the-shortlog"
+    },
+    {
+      "lesson": "upstream-remote",
+      "chapter": "github",
+      "section": "keep-your-github-public-repository-up-to-date"
+    },
+    {
+      "lesson": "reset-soft",
+      "chapter": "git-tools",
+      "section": "the-role-of-reset"
+    },
+    {
+      "lesson": "reset-mixed",
+      "chapter": "git-tools",
+      "section": "the-role-of-reset"
+    },
+    {
+      "lesson": "reset-hard",
+      "chapter": "git-tools",
+      "section": "the-role-of-reset"
+    },
+    {
+      "lesson": "git-show",
+      "chapter": "git-tools",
+      "section": "single-revisions"
+    },
+    {
+      "lesson": "relative-refs",
+      "chapter": "git-tools",
+      "section": "ancestry-references"
+    },
+    {
+      "lesson": "ranges",
+      "chapter": "git-tools",
+      "section": "commit-ranges"
+    },
+    {
+      "lesson": "merge-abort",
+      "chapter": "git-tools",
+      "section": "aborting-a-merge"
+    },
+    {
+      "lesson": "git-revert",
+      "chapter": "git-tools",
+      "section": "reverse-the-commit"
+    },
+    {
+      "lesson": "git-blame",
+      "chapter": "git-tools",
+      "section": "file-annotation"
+    },
+    {
+      "lesson": "git-bisect",
+      "chapter": "git-tools",
+      "section": "binary-search"
+    },
+    {
+      "lesson": "bisect-run",
+      "chapter": "git-tools",
+      "section": "binary-search"
+    },
+    {
+      "lesson": "commit-amend",
+      "chapter": "git-tools",
+      "section": "changing-the-last-commit"
+    },
+    {
+      "lesson": "fixup-autosquash",
+      "chapter": "git-tools",
+      "section": "squashing-commits"
+    },
+    {
+      "lesson": "git-grep",
+      "chapter": "git-tools",
+      "section": "git-grep"
+    },
+    {
+      "lesson": "log-pickaxe",
+      "chapter": "git-tools",
+      "section": "git-log-searching"
+    },
+    {
+      "lesson": "git-stash",
+      "chapter": "git-tools",
+      "section": "stashing-your-work"
+    },
+    {
+      "lesson": "stash-list",
+      "chapter": "git-tools",
+      "section": "stashing-your-work"
+    },
+    {
+      "lesson": "stash-untracked",
+      "chapter": "git-tools",
+      "section": "creative-stashing"
+    },
+    {
+      "lesson": "stash-branch",
+      "chapter": "git-tools",
+      "section": "creating-a-branch-from-a-stash"
+    },
+    {
+      "lesson": "git-clean",
+      "chapter": "git-tools",
+      "section": "cleaning-your-working-directory"
+    },
+    {
+      "lesson": "hook-pre-commit",
+      "chapter": "customizing-git",
+      "section": "client-side-hooks"
+    },
+    {
+      "lesson": "hook-commit-msg",
+      "chapter": "customizing-git",
+      "section": "client-side-hooks"
+    },
+    {
+      "lesson": "inside-git",
+      "chapter": "git-internals",
+      "section": "101-plumbing-and-porcelain"
+    },
+    {
+      "lesson": "git-reflog",
+      "chapter": "git-internals",
+      "section": "data-recovery"
+    }
+  ]
+}
