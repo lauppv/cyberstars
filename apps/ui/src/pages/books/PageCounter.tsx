@@ -7,6 +7,9 @@ import { countPages, pagesOf, rememberPages, type PageBox } from './bookPages';
 
 type Book = BookIndex[number];
 
+// How long a chapter that didn't load waits before it is tried again
+const RETRY_MS = 5000;
+
 // A picture still loading changes the height of what holds it
 function picturesLoaded(text: HTMLElement): Promise<unknown> {
   const waiting = Array.from(text.querySelectorAll('img')).filter((img) => !img.complete);
@@ -37,8 +40,13 @@ export function PageCounter({
   onCounted: () => void;
 }) {
   const [loaded, setLoaded] = useState<Loaded | null>(null);
-  // A chapter that didn't load is left uncounted, and the book's pages with it
+  // A chapter that didn't load is skipped for a while, then tried again
   const [failed, setFailed] = useState<Set<string>>(() => new Set());
+  useEffect(() => {
+    if (!failed.size) return;
+    const timer = setTimeout(() => setFailed(new Set()), RETRY_MS);
+    return () => clearTimeout(timer);
+  }, [failed]);
   const todo = book.chapters.find(
     (c) => !failed.has(c.name) && pagesOf(book.name, c.name, box) === undefined,
   );

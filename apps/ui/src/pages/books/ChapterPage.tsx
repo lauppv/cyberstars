@@ -399,7 +399,7 @@ function ChapterReader({
   };
 
   // The page's number in the whole book, once every chapter is counted at
-  // this size
+  // this size; until then, or while a chapter fails to load, in the chapter
   const counts = box ? book.chapters.map((c) => pagesOf(book.name, c.name, box)) : [];
   const allCounted = box !== null && counts.every((n) => n !== undefined);
   const before = counts.slice(0, index).reduce<number>((sum, n) => sum + (n ?? 0), 0);
@@ -493,7 +493,9 @@ function ChapterReader({
                 <span className="chapter-page" aria-live="polite">
                   {allCounted
                     ? t('books.pageOf', { page: before + page + 1, pages: total })
-                    : t('books.pageOf', { page: '…', pages: '…' })}
+                    : pages.length
+                      ? t('books.pageOf', { page: page + 1, pages: pages.length })
+                      : t('books.pageOf', { page: '…', pages: '…' })}
                 </span>
                 <button
                   type="button"

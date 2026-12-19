@@ -49,7 +49,7 @@ import { BooksPage } from './BooksPage';
 import { BookPage } from './BookPage';
 import { ChapterPage } from './ChapterPage';
 import { partsOf } from './bookParts';
-import { forgetPages, rememberPages } from './bookPages';
+import { forgetPages, pagesOf, rememberPages } from './bookPages';
 
 function book(name: string, course: string, extra: Partial<BookIndex[number]> = {}) {
   return {
@@ -581,8 +581,8 @@ describe('a chapter in pages', () => {
     forgetPages();
     h.counter = true;
     open('/books/py-book/two');
-    // Until every chapter is counted, no number
-    expect(await screen.findByText('…/…')).toBeInTheDocument();
+    // Until every chapter is counted, the page's number in the chapter
+    expect(await screen.findByText('1/3')).toBeInTheDocument();
     expect(await screen.findByText('4/9')).toBeInTheDocument();
     expect(h.chapter).toHaveBeenCalledWith('py-book', 'one');
     expect(h.chapter).toHaveBeenCalledWith('py-book', 'three');
@@ -590,6 +590,28 @@ describe('a chapter in pages', () => {
     expect(document.querySelector('.chapter-counter')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
     expect(screen.getByText('5/9')).toBeInTheDocument();
+  });
+
+  it("keeps the chapter's numbers while another chapter fails to load, and tries it again", async () => {
+    forgetPages();
+    h.counter = true;
+    const read = h.chapter.getMockImplementation()!;
+    let failures = 1;
+    h.chapter.mockImplementation((book: string, chapter: string) =>
+      chapter === 'one' && failures-- > 0
+        ? Promise.reject(new Error('offline'))
+        : read(book, chapter),
+    );
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      open('/books/py-book/two');
+      await waitFor(() => expect(pagesOf('py-book', 'three', { width: 600, height: 100 })).toBe(3));
+      expect(screen.getByText('1/3')).toBeInTheDocument();
+      act(() => vi.advanceTimersByTime(5000));
+      expect(await screen.findByText('4/9')).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('shows a page at a time, a heading with the text under it', async () => {
