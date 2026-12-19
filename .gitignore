@@ -27,6 +27,7 @@ uploads/
 apps/ui/public/lessons/
 apps/ui/public/curriculum.json
 apps/ui/public/projects/
+apps/ui/public/books/
 
 # Deploy-time maintenance flag (created/removed by deploy/deploy.sh on the VPS)
 maintenance.on
