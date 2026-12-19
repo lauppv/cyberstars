@@ -24,7 +24,7 @@ export function getWorkLangs(language: string, slug: string) {
   return api.get<{ langs: ProjectLang[] }>(`/api/projects/${language}/${slug}/langs`);
 }
 
-// The input a code project's demo plays into the finished program, in `lang`
+// The example a code project's demo pastes into the finished program, in `lang`
 export function getDemoInput(language: string, slug: string, lang: ProjectLang) {
   return api.get<{ input: string }>(`/api/projects/${language}/${slug}/demo-input?lang=${lang}`);
 }

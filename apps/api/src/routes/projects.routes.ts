@@ -33,7 +33,7 @@ const demoLimiter = limiter({ windowMs: 60_000, limit: 60 });
 
 const router = Router();
 
-// What a code project's demo plays, for anyone who can open the project
+// The example a code project's demo pastes, for anyone who can open the project
 router.get(
   '/:language/:slug/demo-input',
   optionalAuth,

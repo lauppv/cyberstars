@@ -16,7 +16,7 @@ export function projectSolution(language: string, slug: string, lang: ProjectLan
   return fs.readFileSync(file, 'utf8').match(/```[\w-]*\n([\s\S]*?)```/)?.[1] ?? null;
 }
 
-// What a code project's demo plays: the input of its first visible test in
+// The example a code project's demo pastes: the input of its first visible test in
 // `lang`, which the student sees anyway when that test fails. Null for a
 // Linux project or one without such a test.
 export function projectExampleInput(

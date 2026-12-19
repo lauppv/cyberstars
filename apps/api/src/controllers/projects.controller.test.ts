@@ -228,7 +228,7 @@ describe('demoInput', () => {
     return res;
   };
 
-  it('answers the input the demo plays, in the language the page shows', () => {
+  it('answers the example the demo pastes, in the language the page shows', () => {
     const en = ask('python', 'league-table', 'en');
     const ro = ask('python', 'league-table', 'ro');
     const input = (res: Response) => vi.mocked(res.json).mock.calls[0][0].input as string;

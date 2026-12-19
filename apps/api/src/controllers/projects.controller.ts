@@ -110,7 +110,7 @@ export async function runTests(req: Request, res: Response, next: NextFunction):
   }
 }
 
-// The input a code project's demo plays, in the language its page shows it in
+// The example a code project's demo pastes, in the language its page shows it in
 export function demoInput(req: Request, res: Response): void {
   const { language, slug } = req.params as Record<string, string>;
   const project = findProject(language, slug);
