@@ -1,9 +1,6 @@
 {
   "seconds": 15,
-  "devices": ["button"],
-  "power": {
-    "capacity": 0.012
-  },
+  "devices": ["button", "motors"],
   "presses": [
     {
       "at": 4,
