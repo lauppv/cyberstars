@@ -273,6 +273,28 @@ describe('a chapter', () => {
     field.remove();
   });
 
+  it('leaves the keys to the section beside the page, a dialog, or whoever took them', async () => {
+    open('/books/py-book/two');
+    await screen.findByRole('heading', { name: 'Chapter two' });
+    fireEvent.click(screen.getByRole('link', { name: "three's end" }));
+    const aside = await screen.findByRole('complementary');
+    fireEvent.keyDown(aside, { key: 'ArrowRight' });
+    expect(where).toBe('/books/py-book/two');
+    fireEvent.keyDown(window, { key: 'Escape' });
+    const dialog = document.createElement('div');
+    dialog.setAttribute('role', 'dialog');
+    document.body.append(dialog);
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    expect(where).toBe('/books/py-book/two');
+    dialog.remove();
+    const taken = new KeyboardEvent('keydown', { key: 'ArrowRight', cancelable: true });
+    taken.preventDefault();
+    act(() => void window.dispatchEvent(taken));
+    expect(where).toBe('/books/py-book/two');
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    expect(await screen.findByRole('heading', { name: 'Chapter three' })).toBeInTheDocument();
+  });
+
   it('turns with a swipe on a touch screen, not with a mouse drag', async () => {
     open('/books/py-book/two');
     const text = (await screen.findByRole('heading', { name: 'Chapter two' })).closest('article')!;
