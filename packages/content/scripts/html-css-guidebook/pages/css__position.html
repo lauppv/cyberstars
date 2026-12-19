@@ -1,0 +1,388 @@
+<!DOCTYPE html><html lang="en-us"><head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<meta name="Description" content="The position property in CSS allows for advanced positioning of elements on a page. It is not a catch-all, and should be used only when the default Document Flow (see below) is insufficient to achieve the desired result.">
+	<title>The Position Property</title>
+
+	<!-- Favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/site.webmanifest">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ffa07a">
+	<meta name="msapplication-TileColor" content="#ffa07a">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/style.css">
+
+	
+
+  </head>
+
+<body>
+	<header class="site-header">
+		
+	<a class='logo' href='/'>
+
+		<svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 416.67">
+			<title>HTML and CSS Guidebook Icon</title>
+			<path class="cls-1" d="M58.68,41.67C26.27,41.67,0,63,0,89.29S26.27,136.9,58.68,136.9H427.25V41.67Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,148.81C26.27,148.81,0,170.13,0,196.43s26.27,47.62,58.68,47.62H357.14V148.81Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,256C26.27,256,0,277.27,0,303.57s26.27,47.62,58.68,47.62H428.57V256Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,363.1C26.27,363.1,0,384.42,0,410.71s26.27,47.62,58.68,47.62H500V363.1Z" transform="translate(0 -41.67)"></path>
+		</svg>
+
+		<span>HTML &amp; CSS Guidebook</span>
+	</a>
+		
+</header>
+
+	<main>
+		<article id="app">
+
+			<header>
+
+				<h1 id="the-position-property">The Position Property</h1>
+
+				<p>The <code>position</code> property in CSS allows for advanced positioning of elements on a page. It is not a catch-all, and should be used only when the default Document Flow (see below) is insufficient to achieve the desired result.</p>
+
+				
+
+					<nav class="page-nav">
+						<h2 id="on-this-page">On This Page</h2>
+							
+						
+							
+							<ul class="page-nav-listing ">
+							
+								<li><a href="/css/position/#position-basics">Position Basics</a></li>
+							
+						
+							
+								<li><a href="/css/position/#document-flow">Document Flow</a></li>
+							
+						
+							
+								<li><a href="/css/position/#relative">Relative</a></li>
+							
+						
+							
+								<li><a href="/css/position/#absolute">Absolute</a></li>
+							
+						
+							
+								<li><a href="/css/position/#fixed">Fixed</a></li>
+							
+						
+							
+								<li><a href="/css/position/#video-lesson">Video Lesson</a></li>
+							
+						
+							
+								<li><a href="/css/position/#practice-exercise">Practice Exercise</a></li>
+							
+							</ul>
+							
+						
+					</nav>
+
+				
+
+			</header>
+
+			
+<h2 id="position-basics">Position Basics</h2>
+
+<p>The <code>position</code> property has a number of values that either tweak or completely override the Document Flow positioning of an element. The values we will explore are: <code>relative</code>, <code>absolute</code> (which behaves differently on its own versus when paired with a <code>relative</code> parent element), and <code>fixed</code>. Each of these values specifies a <em>type of positioning behavior</em> the element will obey.</p>
+
+<p>The <code>position</code> property is usually used in conjunction with the <code>top</code>, <code>bottom</code>, <code>right</code>, and <code>left</code> properties, with which the element can be precisely moved according to the behavior specified by the <code>position</code> value.</p>
+
+<h2 id="document-flow">Document Flow</h2>
+
+<p>By default, elements are positioned on a page according to the order in which they are written in the HTML and whether their behavior is inline or block. The position of each element affects the position of the element(s) that comes after. This default positioning behavior is called <strong>Document Flow</strong>.</p>
+
+<p class="big-point"><strong>Document Flow</strong> describes the default way block and inline items are laid out and affect each other.</p>
+
+<pen-demo html-code="<h1>Heading 1 (block)</h1>
+
+<h2>Heading 2 (block)</h2>
+
+<p>Paragraph with some text (block). <strong>Strong (inline).</strong> More paragraph text.</p>
+
+<a href=&quot;#&quot;>Link (inline)</a>
+
+<a href=&quot;#&quot;>Link (inline)</a>
+
+<a href=&quot;#&quot;>Link (inline)</a>
+
+<h3>Heading 3 (block)</h3>
+
+<h2>Heading 2 (block)</h2>" css-code=""></pen-demo>
+
+<h2 id="relative">Relative</h2>
+
+<p><code>position: relative;</code> keeps the element in its initial position within the document flow, but allows use of the <code>top</code>, <code>bottom</code>, <code>right</code>, and <code>left</code> properties to shift it in various directions from the origin of its original position. The space it originally occupied in the document flow is left intact.</p>
+
+<p>In this example, the <code>h3</code> (given a blue background for easy identification) has been set to <code>relative</code> and has been shifted up and to the right.</p>
+
+<pen-demo html-code="<h1>Heading 1 (block)</h1>
+
+<h2>Heading 2 (block)</h2>
+
+<p>Paragraph with some text (block). <strong>Strong (inline).</strong> More paragraph text.</p>
+
+<a href=&quot;#&quot;>Link (inline)</a>
+
+<a href=&quot;#&quot;>Link (inline)</a>
+
+<a href=&quot;#&quot;>Link (inline)</a>
+
+<h3>Heading 3 (block)</h3>
+
+<h2>Heading 2 (block)</h2>" css-code="h3 {
+	background-color: powderblue;
+	bottom: 1.5rem;
+	position: relative;
+	right: -2rem;
+}" selected-tab="css"></pen-demo>
+
+<p>Notice that in the above example we used a positive number for the <code>bottom</code> property to push the element <em>from</em> the bottom. And we used a negative value for the <code>right</code> property to push the element <em>toward</em> the right. Alternatively, we could achieve the same result using <code>top</code> and <code>left</code> with opposite values:</p>
+
+<pen-demo html-code="<h1>Heading 1 (block)</h1>
+
+<h2>Heading 2 (block)</h2>
+
+<p>Paragraph with some text (block). <strong>Strong (inline).</strong> More paragraph text.</p>
+
+<a href=&quot;#&quot;>Link (inline)</a>
+
+<a href=&quot;#&quot;>Link (inline)</a>
+
+<a href=&quot;#&quot;>Link (inline)</a>
+
+<h3>Heading 3 (block)</h3>
+
+<h2>Heading 2 (block)</h2>" css-code="h3 {
+	background-color: powderblue;
+	left: 2rem;
+	position: relative;
+	top: -1.5rem;
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">In the example above, try changing the values for <code>left</code> and <code>top</code>. Note how the element is repositioned based on your values.</p>
+
+<h2 id="absolute">Absolute</h2>
+
+<p><code>position: absolute;</code> takes the element <em>out of the document flow</em>, causing the rest of the elements on the page to behave as though it was never there. The <code>top</code>, <code>bottom</code>, <code>right</code>, and <code>left</code> can be used to position the element <strong>in relation to the page as a whole.</strong> Note that the element moves with the page as it scrolls.</p>
+
+<pen-demo html-code="<h1>Heading 1 (block)</h1>
+
+<h2>Heading 2 (block)</h2>
+
+<p>Paragraph with some text (block). <strong>Strong (inline).</strong> More paragraph text.</p>
+
+<a href=&quot;#&quot;>Link (inline)</a>
+
+<a href=&quot;#&quot;>Link (inline)</a>
+
+<a href=&quot;#&quot;>Link (inline)</a>
+
+<h3>Heading 3 (block)</h3>
+
+<h2>Heading 2 (block)</h2>
+
+<p>A Paragraph with enough text to make things scroll. Yadda yadda yadda. Whatnot and soforth. Stuff and things. Etcetera etcetera. And so on. Ad infinitum. Until the cows come home. A Paragraph with enough text to make things scroll. Yadda yadda yadda. Whatnot and soforth. Stuff and things. Etcetera etcetera. And so on. Ad infinitum. Until the cows come home. A Paragraph with enough text to make things scroll. Yadda yadda yadda. Whatnot and soforth. Stuff and things. Etcetera etcetera. And so on. Ad infinitum. Until the cows come home.</p>" css-code="h3 {
+	background-color: powderblue;
+	margin-top: 0;
+	position: absolute;
+	right: 1rem;
+	top: 1rem;
+}" selected-tab="css"></pen-demo>
+
+<p>Notice that block elements with <code>position: absolute;</code> no longer span the entire width of the container, but are only wide enough to fit their contents. However, we can combine values for the <code>top</code> and <code>bottom</code> properties or the <code>right</code> and <code>left</code> properties to stretch the element to obey both values:</p>
+
+<pen-demo html-code="<h1>Heading 1 (block)</h1>
+
+<h2>Heading 2 (block)</h2>
+
+<p>Paragraph with some text (block). <strong>Strong (inline).</strong> More paragraph text.</p>
+
+<a href=&quot;#&quot;>Link (inline)</a>
+
+<a href=&quot;#&quot;>Link (inline)</a>
+
+<a href=&quot;#&quot;>Link (inline)</a>
+
+<h3>Heading 3 (block)</h3>
+
+<h2>Heading 2 (block)</h2>
+
+<p>A Paragraph with enough text to make things scroll. Yadda yadda yadda. Whatnot and soforth. Stuff and things. Etcetera etcetera. And so on. Ad infinitum. Until the cows come home. A Paragraph with enough text to make things scroll. Yadda yadda yadda. Whatnot and soforth. Stuff and things. Etcetera etcetera. And so on. Ad infinitum. Until the cows come home. A Paragraph with enough text to make things scroll. Yadda yadda yadda. Whatnot and soforth. Stuff and things. Etcetera etcetera. And so on. Ad infinitum. Until the cows come home.</p>" css-code="h3 {
+	background-color: powderblue;
+	left: 0;
+	margin-top: 0;
+	position: absolute;
+	right: 0;
+	top: 0;
+}" selected-tab="css"></pen-demo>
+
+<h3 id="absolute-relative-parent">Absolute with a Relative Parent</h3>
+
+<p>Normally an element with <code>position: absolute;</code> is positioned with reference to the page as a whole. However, if a parent, grandparent, etcetera has <code>position: relative;</code> the absolutely positioned element is positioned <strong>with reference to the relative parent</strong>.</p>
+
+<pen-demo html-code="<h1>Heading 1</h1>
+
+<h2>Heading 2</h2>
+
+<p>Paragraph with some text. <strong>Strong.</strong> More paragraph text.</p>
+
+<a href=&quot;#&quot;>Link</a>
+
+<a href=&quot;#&quot;>Link</a>
+
+<a href=&quot;#&quot;>Link</a>
+
+<div>
+
+<h2>Heading 2</h2>
+
+<h3>Heading 3</h3>
+
+<p>Paragraph with some text. <strong>Strong.</strong> More paragraph text.</p>
+
+</div>
+
+<p>A Paragraph with enough text to make things scroll. Yadda yadda yadda. Whatnot and soforth. Stuff and things. Etcetera etcetera. And so on. Ad infinitum. Until the cows come home. A Paragraph with enough text to make things scroll. Yadda yadda yadda. Whatnot and soforth. Stuff and things. Etcetera etcetera. And so on. Ad infinitum. Until the cows come home. A Paragraph with enough text to make things scroll. Yadda yadda yadda. Whatnot and soforth. Stuff and things. Etcetera etcetera. And so on. Ad infinitum. Until the cows come home.</p>" css-code="div {
+	background-color: lightcoral;
+	position: relative;
+}
+
+h3 {
+	background-color: powderblue;
+	margin-top: 0;
+	position: absolute;
+	right: 0;
+	top: 0;
+}" selected-tab="css"></pen-demo>
+
+
+
+<h2 id="fixed">Fixed</h2>
+
+<p><code>position: fixed;</code> takes the element <em>out of the document flow</em>, causing the rest of the elements on the page to behave as though it was never there. The <code>top</code>, <code>bottom</code>, <code>right</code>, and <code>left</code> can be used to position the element <strong>in relation to the browser window.</strong> Note that the element stays fixed in place as the page scrolls.</p>
+
+<pen-demo html-code="<h1>Heading 1 (block)</h1>
+
+<h2>Heading 2 (block)</h2>
+
+<p>Paragraph with some text (block). <strong>Strong (inline).</strong> More paragraph text.</p>
+
+<a href=&quot;#&quot;>Link (inline)</a>
+
+<a href=&quot;#&quot;>Link (inline)</a>
+
+<a href=&quot;#&quot;>Link (inline)</a>
+
+<h3>Heading 3 (block)</h3>
+
+<h2>Heading 2 (block)</h2>
+
+<p>A Paragraph with enough text to make things scroll. Yadda yadda yadda. Whatnot and soforth. Stuff and things. Etcetera etcetera. And so on. Ad infinitum. Until the cows come home. A Paragraph with enough text to make things scroll. Yadda yadda yadda. Whatnot and soforth. Stuff and things. Etcetera etcetera. And so on. Ad infinitum. Until the cows come home. A Paragraph with enough text to make things scroll. Yadda yadda yadda. Whatnot and soforth. Stuff and things. Etcetera etcetera. And so on. Ad infinitum. Until the cows come home.</p>
+
+<p>A Paragraph with enough text to make things scroll. Yadda yadda yadda. Whatnot and soforth. Stuff and things. Etcetera etcetera. And so on. Ad infinitum. Until the cows come home. A Paragraph with enough text to make things scroll. Yadda yadda yadda. Whatnot and soforth. Stuff and things. Etcetera etcetera. And so on. Ad infinitum. Until the cows come home. A Paragraph with enough text to make things scroll. Yadda yadda yadda. Whatnot and soforth. Stuff and things. Etcetera etcetera. And so on. Ad infinitum. Until the cows come home.</p>
+
+<p>A Paragraph with enough text to make things scroll. Yadda yadda yadda. Whatnot and soforth. Stuff and things. Etcetera etcetera. And so on. Ad infinitum. Until the cows come home. A Paragraph with enough text to make things scroll. Yadda yadda yadda. Whatnot and soforth. Stuff and things. Etcetera etcetera. And so on. Ad infinitum. Until the cows come home. A Paragraph with enough text to make things scroll. Yadda yadda yadda. Whatnot and soforth. Stuff and things. Etcetera etcetera. And so on. Ad infinitum. Until the cows come home.</p>
+
+<p>A Paragraph with enough text to make things scroll. Yadda yadda yadda. Whatnot and soforth. Stuff and things. Etcetera etcetera. And so on. Ad infinitum. Until the cows come home. A Paragraph with enough text to make things scroll. Yadda yadda yadda. Whatnot and soforth. Stuff and things. Etcetera etcetera. And so on. Ad infinitum. Until the cows come home. A Paragraph with enough text to make things scroll. Yadda yadda yadda. Whatnot and soforth. Stuff and things. Etcetera etcetera. And so on. Ad infinitum. Until the cows come home.</p>" css-code="h3 {
+	background-color: powderblue;
+	left: 2rem;
+	margin-top: 0;
+	position: fixed;
+	right: 0;
+	top: 0;
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">In the example above, scroll the preview area and notice how the <code>h3</code> stays in place. Can you figure out how to make the <code>h3</code> stay at the bottom of the preview area instead of the top?</p>
+
+<h2 id="video-lesson">Video Lesson</h2>
+
+<p>The following video demo is fully interactive. You can pause at any time to directly edit the code, and resume playback to restore to where you left off.</p>
+
+<div class="video-demo">
+	<iframe src="https://scrimba.com/s0p6eh" title="Video Lesson" style="border:0px #ffffff none;" loading="lazy" name="scrimba-demo" scrolling="no" allowfullscreen=""></iframe>
+</div>
+
+<h2 id="practice-exercise">Practice Exercise</h2>
+
+<div class="lesson-quiz-container">
+  <div class="quiz-link-wrapper">
+    <a class='quiz-link' href='/quizzes/css-position' target='_blank'>
+      Open exercise in a new tab 
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0z" fill="none"></path><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"></path></svg>
+    </a>
+  </div>
+
+	<div class="lesson-quiz">
+		<iframe src="/quizzes/css-position.html" title="Practice Exercise" name="lesson-quiz" loading="lazy" scrolling="no" allowfullscreen=""></iframe>
+	</div>
+
+</div>
+
+			<nav class="chapter-nav">
+
+				<ol>
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="prev-chapter">
+								<div>Previous Chapter:</div>
+								<a href="/css/web-fonts/">27: Web Fonts</a>
+							</li>
+
+					
+
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="next-chapter">
+								<div>Next Chapter:</div>
+								<a href="/css/animation/">29: CSS Transitions &amp; Animation</a>
+							</li>
+
+					
+
+				</ol>
+
+			</nav>
+
+		</article>
+	</main>
+
+	
+
+	<!--Scripts-->
+	<script src="/dependencies/compressed.js"></script>
+	<script src="/dependencies/xml.js"></script>
+	<script src="/dependencies/css.js"></script>
+	<script src="/dependencies/htmlmixed.js"></script>
+	<script src="/js/scripts-dist.js"></script>
+
+
+</body></html>

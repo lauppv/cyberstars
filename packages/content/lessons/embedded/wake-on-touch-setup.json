@@ -1,13 +1,20 @@
 {
   "seconds": 20,
-  "devices": ["button", "led"],
+  "devices": ["button", "led", "motors"],
+  "rocks": [
+    {
+      "x": 0,
+      "z": 1.4,
+      "r": 0.3
+    }
+  ],
   "power": {
-    "capacity": 0.05
+    "capacity": 0.2083
   },
   "presses": [
     {
       "at": 4,
-      "for": 0.2
+      "for": 0.8
     }
   ]
 }

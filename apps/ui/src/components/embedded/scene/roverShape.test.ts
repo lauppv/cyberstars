@@ -6,6 +6,7 @@ import {
   WHEEL_WIDTH,
   beamOf,
   cameraHome,
+  daylightOf,
   OVER,
   drawnHeight,
   gridMesh,
@@ -357,5 +358,20 @@ describe('lineStrip', () => {
     expect(positions[13]).toBeCloseTo(0.2, 6);
     expect(positions[14]).toBe(-2);
     expect(index).toEqual([0, 1, 2, 1, 3, 2, 2, 3, 4, 3, 5, 4]);
+  });
+});
+
+describe('daylightOf', () => {
+  it('is a clear day without a light sensor, and at its light or brighter', () => {
+    expect(daylightOf(undefined)).toBe(1);
+    expect(daylightOf(3)).toBe(1);
+    expect(daylightOf(5)).toBe(1);
+  });
+
+  it('darkens with the light, in steps, down to a floor', () => {
+    expect(daylightOf(1.5)).toBe(0.5);
+    expect(daylightOf(1.52)).toBe(0.5);
+    expect(daylightOf(0.25)).toBe(0.25);
+    expect(daylightOf(0)).toBe(0.25);
   });
 });

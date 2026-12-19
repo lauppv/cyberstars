@@ -12,5 +12,7 @@ public/books
 # A book is as its converter wrote it: the book's own text, and a book.json
 # the converter writes again the same way
 packages/content/books
+# The pages of a site a book is read from, kept as the site served them
+packages/content/scripts/html-css-guidebook
 # The sample book the tests read, kept as a book's converter would write it
 packages/content/test-fixtures/books

@@ -1,5 +1,5 @@
 ```message
-Ines: I wrote the program for the button myself. Dusty went to sleep very nicely. That was yesterday. I have pressed the button forty times.
+Ines: I wrote the program for the button myself. One press in the morning, and Dusty wakes up and drives to work. It went to sleep very nicely. That was yesterday. I have pressed the button forty times, and it hasn't moved a wheel.
 ```
 
 This is the mistake that every engineer is most afraid of. A program that crashes can tell you
@@ -34,12 +34,13 @@ works while it's awake. If it doesn't ring now, it won't ring at night.
 
 ## Mission: The Missing Bell
 
-Dusty should sleep deeply, and send `I am awake` when somebody presses the button. It never
-wakes up. Go through the list, and add what's missing.
+Dusty should sleep deeply. When somebody presses the button, it sends `I am awake` and
+drives ahead for one second, then it stops and sleeps again. It never wakes up. Go through
+the list, and add what's missing.
 
 **Expected result**
 
-Dusty sleeps, and one press on the button wakes it up.
+Dusty sleeps, and one press on the button wakes it up and sends it on its way.
 
 ```found-in
 A machine far away must never fall asleep without a bell.

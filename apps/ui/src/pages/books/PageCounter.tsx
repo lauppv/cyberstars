@@ -91,7 +91,7 @@ export function PageCounter({
       className="chapter-text book-text chapter-counter"
       style={{ width: box.width, height: box.height }}
     >
-      <BookText text={shown.text} book={book.name} math={shown.math} />
+      <BookText text={shown.text} book={book.name} math={shown.math} still />
       <BookSources book={book} chapter={todo} />
     </article>
   );

@@ -2,13 +2,22 @@
   "fix": true,
   "cases": [
     {
-      "name": "Twelve seconds",
+      "name": "Ten seconds to the rock",
       "visible": true,
       "scenario": {
         "seconds": 12.5,
-        "devices": ["lightSensor"]
+        "devices": ["lightSensor", "motors"],
+        "rocks": [{ "x": 0, "z": 4.7, "r": 0.4 }]
       },
       "checks": [
+        { "kind": "noCrash", "label": "Dusty stops before the rock" },
+        {
+          "kind": "reach",
+          "x": 0,
+          "z": 3.45,
+          "within": 0.2,
+          "label": "Dusty drives for ten seconds, up to the rock"
+        },
         {
           "kind": "number",
           "value": 12,
@@ -19,10 +28,7 @@
     },
     {
       "name": "Five seconds",
-      "scenario": {
-        "seconds": 5.5,
-        "devices": ["lightSensor"]
-      },
+      "scenario": { "seconds": 5.5, "devices": ["lightSensor", "motors"] },
       "checks": [
         {
           "kind": "serial",

@@ -66,15 +66,20 @@ questions a second is a good pace.
 
 ## Mission: Ten Questions a Second
 
-Send a pulse of 10 microseconds on `TRIG`, **ten times a second**, without end. Set both
-pins to the right mode: you send on one and listen on the other.
+Your program has the `drive()` function from Part 3 ready. Make Dusty turn slowly on the
+spot with `drive(100, -100)`, like the light on top of a lighthouse, so that its nose
+points at every rock around it.
 
-Press Run and look at the scope. Do you see the answer on the second line?
+While it turns, send a pulse of 10 microseconds on `TRIG`, **ten times a second**, without
+end. Set both pins to the right mode: you send on one and listen on the other.
+
+Press Run and watch Dusty: each question is a thin beam from its nose, and where it meets
+a rock you see a dot. Then look at the scope. Do you see the answer on the second line?
 
 **Expected result**
 
-A short pulse on TRIG every 100 milliseconds, and a longer one on ECHO after each of
-them.
+Dusty turns round and round. A short pulse goes out on TRIG every 100 milliseconds, and a
+longer one comes back on ECHO after each of them.
 
 ```found-in
 Sending a sound and waiting for it to come back is an old and clever trick.

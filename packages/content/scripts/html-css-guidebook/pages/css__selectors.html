@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="en-us"><head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<meta name="Description" content="To style HTML content with CSS, that content must first be selected, or identified, in the CSS code. CSS includes a number of different methods to select for different types of content and different combinations of content. This chapter explores the most common of them.">
+	<title>CSS Selectors</title>
+
+	<!-- Favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/site.webmanifest">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ffa07a">
+	<meta name="msapplication-TileColor" content="#ffa07a">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/style.css">
+
+	
+
+  </head>
+
+<body>
+	<header class="site-header">
+		
+	<a class='logo' href='/'>
+
+		<svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 416.67">
+			<title>HTML and CSS Guidebook Icon</title>
+			<path class="cls-1" d="M58.68,41.67C26.27,41.67,0,63,0,89.29S26.27,136.9,58.68,136.9H427.25V41.67Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,148.81C26.27,148.81,0,170.13,0,196.43s26.27,47.62,58.68,47.62H357.14V148.81Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,256C26.27,256,0,277.27,0,303.57s26.27,47.62,58.68,47.62H428.57V256Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,363.1C26.27,363.1,0,384.42,0,410.71s26.27,47.62,58.68,47.62H500V363.1Z" transform="translate(0 -41.67)"></path>
+		</svg>
+
+		<span>HTML &amp; CSS Guidebook</span>
+	</a>
+		
+</header>
+
+	<main>
+		<article id="app">
+
+			<header>
+
+				<h1 id="css-selectors">CSS Selectors</h1>
+
+				<p>To style HTML content with CSS, that content must first be <strong>selected</strong>, or identified, in the CSS code. CSS includes a number of different methods to select for different types of content and different combinations of content. This chapter explores the most common of them.</p>
+
+				
+
+					<nav class="page-nav">
+						<h2 id="on-this-page">On This Page</h2>
+							
+						
+							
+							<ul class="page-nav-listing ">
+							
+								<li><a href="/css/selectors/#element-selector">Element Selector</a></li>
+							
+						
+							
+								<li><a href="/css/selectors/#class-selector">Class Selector</a></li>
+							
+						
+							
+								<li><a href="/css/selectors/#decendant-combinator">Decendant Combinator</a></li>
+							
+						
+							
+								<li><a href="/css/selectors/#selector-list">Selector List</a></li>
+							
+						
+							
+								<li><a href="/css/selectors/#attribute-selector">Attribute Selector</a></li>
+							
+						
+							
+								<li><a href="/css/selectors/#advanced-selectors">Advanced Selectors</a></li>
+							
+						
+							
+								<li><a href="/css/selectors/#practice-exercise">Practice Exercise</a></li>
+							
+							</ul>
+							
+						
+					</nav>
+
+				
+
+			</header>
+
+			
+<h2 id="element-selector">Element Selector</h2>
+
+<p>The most straightforward way to select HTML is to directly reference an element by its name. Any element can be selected this way, and the CSS styles are applied to <strong>all instances</strong> of that element.</p>
+
+<p>For instance, in the following example the CSS selects for the <code>p</code> (paragraph) element, and the color style written within the selector block is applied to all paragraphs on the page:</p>
+
+<pen-demo html-code="<h1>I am a heading, so the color is not applied to me.</h1>
+
+<p>I am a paragraph, so the color is applied to me.</p>
+
+<p>I am also paragraph, so I get the color too.</p>
+
+<p>Me too. I am another paragraph.</p>" css-code="p {
+	color: #6a266e;
+}" selected-tab="css"></pen-demo>
+
+<h2 id="class-selector">Class Selector</h2>
+
+<p>Sometimes, you don't want to select <em>all</em> the instances of a particular element, but would instead like to select just one or just a few specific instances. In this case, the <strong>class selector</strong> can be used.</p>
+
+<p>As discussed in the chapter about <a href="/html/ids-classes/">IDs and Classes</a> in HTML, classes are custom names that can be applied to one or more HTML elements using an attribute. So an element written like <code>&lt;h3 class="special-heading"&gt;Heading Text&lt;/h3&gt;</code> represents a third-level heading with a class name of <em>special-heading</em>.</p>
+
+<p>Classes can be selected in CSS by writing a period (.) followed by the name of the class. So for the example in the previous paragraph, you can select the class in CSS by writing <code>.special-heading</code>. Note that it isn't necessary to write the name of the <em>element</em> at all.</p>
+
+<p>In the following example, only the second paragraph has the class selected in the CSS, so only it receives the text color.</p>
+
+<pen-demo html-code="<p>I am  a paragraph with no class, so the color is not applied to me.</p>
+
+<p class=&quot;special-paragraph&quot;>I am  paragraph with the correct class, so I get the color.</p>
+
+<p class=&quot;another-paragraph&quot;>I have a different class, so I do not get the color.</p>" css-code=".special-paragraph {
+	color: #cf8600;
+}" selected-tab="css"></pen-demo>
+
+<h2 id="decendant-combinator">Decendant Combinator</h2>
+
+<p>HTML is structured into a series of <em>nested</em> elements, and we use the terminology of a family tree (such as parent, child, sibling, decendant, et cetera) to refer to this structure. Sometimes in CSS, it is necessary to write selectors that reference these relationships. The <strong>decendant combinator</strong> selects for an element that is a child, grandchild, or further decendant of one or more specific selectors.</p>
+
+<p>Decendant combinators are written as a space-separated series of selectors, parent first. For instance, <code>div h2</code> selects for any <code>h2</code> element that is a <em>decendant</em> of (nested within) a <code>div</code> element, whether as a direct child or as a great-great-great-grandchild.</p>
+
+<p>In decendant combinators that select for deep nesting it is <strong>not</strong> necessary to include intermediate elements from the family tree. For instance, if selecting for a <code>span</code> nested within a <code>li</code> nested within a <code>ul</code>, you <em>could</em> write <code>ul li span</code>, but it would be simpler to write <code>ul span</code> and skip the <code>li</code> unless there is some reason to be extra specific.</p>
+
+<p>Another important thing to know is that <strong>any type of selector can be used</strong> as part of a decendant relationship. For instance, you could use a class as the parent and an element as the decendant: <code>.product-item h3</code>, which selects for any <code>h3</code> that is a decendant of an element with a class of <code>product-item</code>.</p>
+
+<p>In this example, there are two decendant combinators: one that selects for a direct child, and one that selects for a grandchild. Be sure to check the HTML view to see the structure of the elements.</p>
+
+<pen-demo html-code="<section class=&quot;parent-section&quot;>
+
+<h3>I am an h3 that is the child of the &quot;parent-section&quot; class, so I get a pink background.</h3>
+
+<div>
+
+	<p>I am paragraph that is a grandchild of the &quot;parent-section&quot; class, so I get a blue background.</p>
+
+</div>
+
+</section>" css-code=".parent-section h3 {
+	background-color: lightpink;
+}
+
+.parent-section p {
+	background-color: lightblue;
+}" selected-tab="css"></pen-demo>
+
+<h2 id="selector-list">Selector List</h2>
+
+<p>Sometimes you want to apply the same CSS styles to several different elements at once. You could of course write the same styles multiple times in different selector blocks, but a <strong>selector list</strong> makes it possible to write those styles only once by allowing you to select for multiple elements at a time.</p>
+
+<p>Selector lists are written by comma-separating each individual selector. For instance, <code>h1, h2, h3</code> selects for every <code>h1</code>, <code>h2</code>, and <code>h3</code>. Any type of selector or combinator may be used in a selector list and it is okay to mix selector types. For example, <code>blockquote, .featured-paragraph</code> selects for all <code>blockquote</code> elements and all elements with a class of <code>featured-paragraph</code>.</p>
+
+<p>When selecting lists that include the decendant combinator or other combinators, it is important to know that each comma completely resets the selector. <code>section h2, p</code> does <strong>not</strong> select for paragraphs inside a section. It selects for all <code>h2</code> elements inside a <code>section</code> element and all <code>p</code> elements everywhere. To select for all <code>h2</code> elements inside a <code>section</code> and all <code>p</code> elements inside a <code>section</code>, you would need to write <code>section h2, section p</code>.</p>
+
+<p>Here are some examples of selector lists. Be sure to check the HTML tab to see the structure of the elements.</p>
+
+<pen-demo html-code="<h1>Heading 1</h1>
+
+<h2>Heading 2</h2>
+
+<h3>Heading 3</h3>
+
+<p class=&quot;fancy&quot;>I am paragraph with a class of &quot;fancy&quot;.</p>
+
+<section class=&quot;parent-section&quot;>
+
+		<p>I am paragraph inside a section with a class of &quot;parent-section&quot;.</p>
+
+		<blockquote>I am blockquote inside a section with a class of &quot;parent-section&quot;.</blockquote>
+
+</section>" css-code="h1, h2, h3, .fancy {
+	font-style: italic;
+}
+
+.parent-section p, .parent-section blockquote {
+	border-left: 3px solid orange;
+	margin-left: 0;
+	padding-left: 1rem;
+}" selected-tab="css"></pen-demo>
+
+<h2 id="attribute-selector">Attribute Selector</h2>
+
+<p>In addition to classes and IDs, HTML elements can have many other <a href="/html/html-intro/#attributes">attributes</a> (such as <code>href</code> for links or <code>required</code> for form fields) to apply extra meaning or functionality, and sometimes it is helpful to select for those attributes in CSS directly. To write the selector, the attribute is indicated within square brackets (<code>[]</code>). For instance, a form field element with the <code>required</code> attribute could be selected using <code>[required]</code>.</p>
+
+<p>For attributes that include a value, the square brackets can include the value in quotes after an equals sign, just like how the selector is written in the HTML tag. So for an HTML element like <code>&lt;input type="email"&gt;</code>, the CSS selector would be written <code>[type="email"]</code>.</p>
+
+<p>Take a look at the following examples of attribute selectors. Be sure to check the HTML tab to see where and how the attributes are applied to the elements.</p>
+
+<pen-demo html-code="<label for=&quot;example-1&quot;>An input with a &quot;disabled&quot; attribute:</label>
+<input type=&quot;text&quot; id=&quot;example-1&quot; disabled>
+
+<label for=&quot;example-2&quot;>An input with a &quot;type&quot; attribute of &quot;email&quot;:</label>
+<input type=&quot;email&quot; id=&quot;example-2&quot;>" css-code="input {
+	display: block;
+	margin: .5rem 0 1.5rem;
+}
+					
+[disabled] {
+	background-color: #c4dcff;
+}
+
+[type=&quot;email&quot;] {
+	border: 2px solid #0060f7;
+}" selected-tab="css"></pen-demo>
+
+<h2 id="advanced-selectors">Advanced Selectors</h2>
+
+<p>A number of other selectors and combinators provide greater levels of control for more niche use cases. The following table explains and gives brief examples of several of these.</p>
+
+<table class="dominant-example" dir="ltr">
+	<tbody>
+		
+		<tr>
+			<th>Selector</th>
+			<th>Meaning</th>
+			<th>Example(s)</th>
+		</tr>
+
+		<tr>
+			<td>Universal Selector</td>
+			<td>Using an asterisk character targets every element on a page. Take care when using this selector.</td>
+			<td>
+				
+				<p><code>* { }</code></p>
+				<small>Targets every single element on the page.</small>
+				
+			</td>
+		</tr>
+		
+		<tr>
+			<td>Direct Child Combinator</td>
+			<td>Matches an element that is a <strong>direct child</strong> of another.</td>
+			<td>
+				
+				<p><code>li &gt; a { }</code></p>
+				<small>Targets any <code>&lt;a&gt;</code> elements that are children of an <code>&lt;li&gt;</code> element (but not other <code>&lt;a&gt;</code> elements in the page).</small>
+				
+			</td>
+		</tr>
+		
+		<tr>
+			<td>General Sibling Combinator</td>
+			<td>Matches an element that is a sibling following another.</td>
+			<td>
+				
+				<p><code>h1 ~ p { }</code></p>
+				<small>Targets any <code>&lt;p&gt;</code> element that comes after any <code>&lt;h1&gt;</code> element (but not other <code>&lt;p&gt;</code> elements).</small>
+				
+			</td>
+		</tr>
+		
+		<tr>
+			<td>Adjacent Sibling Combinator</td>
+			<td>Matches an element that is the <strong>next</strong> sibling of another.</td>
+			<td>
+				
+				<p><code>h1 + p { }</code></p>
+				<small>Targets the first <code>&lt;p&gt;</code> element after any <code>&lt;h1&gt;</code> element (but not other <code>&lt;p&gt;</code> elements).</small>
+				
+			</td>
+		</tr>
+		
+		<tr>
+			<td>Pseudo-classes</td>
+			<td>A set of special modifiers for advanced selections. A <a href="https://developer.mozilla.org/en-US/docs/Learn/CSS/Introduction_to_CSS/Pseudo-classes_and_pseudo-elements#Pseudo-classes">full list</a> can be found on MDN.</td>
+			<td>
+				
+				<p><code>a:hover { }</code></p>
+				<small>Targets any link over which the user is hovering the cursor.</small>
+					
+				<p><code>li:first-child { }</code></p>
+				<small>Targets any <code>&lt;li&gt;</code> that is the first child of a parent element.</small>
+				
+			</td>
+		</tr>
+		
+		<tr>
+			<td>ID Selector</td>
+			<td>Matches an element whose <em>id</em> attribute has a value that matches the one specified after the pound or hash symbol. While they are shown here for reference, <strong>it's best not to use IDs for CSS at all.</strong></td>
+			<td>
+				
+				<p><code>#introduction { }</code></p>
+				<small>Targets the element whose <em>id</em> attribute has a value of <em>introduction</em>.</small>
+				
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<h2 id="practice-exercise">Practice Exercise</h2>
+
+<div class="lesson-quiz-container">
+  <div class="quiz-link-wrapper">
+    <a class='quiz-link' href='/quizzes/css-selectors' target='_blank'>
+      Open exercise in a new tab 
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0z" fill="none"></path><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"></path></svg>
+    </a>
+  </div>
+
+	<div class="lesson-quiz">
+		<iframe src="/quizzes/css-selectors.html" title="Practice Exercise" name="lesson-quiz" loading="lazy" scrolling="no" allowfullscreen=""></iframe>
+	</div>
+
+</div>
+
+
+			<nav class="chapter-nav">
+
+				<ol>
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="prev-chapter">
+								<div>Previous Chapter:</div>
+								<a href="/css/css-intro/">13: Introduction to CSS</a>
+							</li>
+
+					
+
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="next-chapter">
+								<div>Next Chapter:</div>
+								<a href="/css/size-units/">15: Common Size Units</a>
+							</li>
+
+					
+
+				</ol>
+
+			</nav>
+
+		</article>
+	</main>
+
+	
+
+	<!--Scripts-->
+	<script src="/dependencies/compressed.js"></script>
+	<script src="/dependencies/xml.js"></script>
+	<script src="/dependencies/css.js"></script>
+	<script src="/dependencies/htmlmixed.js"></script>
+	<script src="/js/scripts-dist.js"></script>
+
+
+</body></html>

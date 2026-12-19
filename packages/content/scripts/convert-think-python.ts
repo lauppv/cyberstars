@@ -18,13 +18,16 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import GithubSlugger from 'github-slugger';
-import type { Heading, Root } from 'mdast';
-import remarkGfm from 'remark-gfm';
-import remarkMath from 'remark-math';
-import remarkParse from 'remark-parse';
-import { unified } from 'unified';
 import type { Book, BookChapter, BookLessonLink } from '@cyberstars/shared/books';
 import { headingText } from '../books.js';
+import {
+  download,
+  fenced,
+  headingsOf,
+  parseChapter,
+  readDashes,
+  withoutDashes,
+} from './bookConvert.js';
 
 const REPO = 'AllenDowney/ThinkPython';
 // gh-pages: the built site, its notebooks with their outputs
@@ -39,9 +42,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(HERE, '..', 'books', 'think-python');
 // Each chapter's double dashes, rewritten by meaning: the text holding one
 // (once in the chapter) and the same text with a comma or a full stop
-const DASHES = JSON.parse(
-  fs.readFileSync(path.join(HERE, 'think-python-dashes.json'), 'utf8'),
-) as Record<string, [from: string, to: string][]>;
+const DASHES = readDashes(path.join(HERE, 'think-python-dashes.json'));
 
 // Each lesson that shows "Read more in the book": the lesson, the chapter's
 // number and the heading of the section that explains the same idea, as its
@@ -139,19 +140,6 @@ const REPO_PICTURE = new RegExp(
   `!\\[([^\\]]*)\\]\\(https://github\\.com/${REPO}/raw/v3/([\\w.-]+)\\)`,
   'g',
 );
-
-// A fence longer than any run of backticks in the code
-function fenced(language: string, text: string): string {
-  const longest = Math.max(0, ...(text.match(/`+/g) ?? []).map((run) => run.length));
-  const fence = '`'.repeat(Math.max(3, longest + 1));
-  return `${fence}${language}\n${text.replace(/\n+$/, '')}\n${fence}`;
-}
-
-async function download(url: string): Promise<Buffer> {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`${url}: ${response.status} ${response.statusText}`);
-  return Buffer.from(await response.arrayBuffer());
-}
 
 interface Draft {
   number: number;
@@ -254,18 +242,6 @@ async function draftChapter(number: number, cells: Cell[]): Promise<Draft> {
   return { number, name, title, text: `${blocks.join('\n\n')}\n`, pictures, labels };
 }
 
-const parse = (text: string) =>
-  unified().use(remarkParse).use(remarkGfm).use(remarkMath).parse(text) as Root;
-
-// Every heading of a chapter in order, with its id, made as the reader and
-// `checkBooks` make them
-function headingsOf(tree: Root): { node: Heading; id: string; text: string }[] {
-  const slugger = new GithubSlugger();
-  return tree.children
-    .filter((node): node is Heading => node.type === 'heading')
-    .map((node) => ({ node, id: slugger.slug(headingText(node)), text: headingText(node) }));
-}
-
 interface Target {
   chapter: string;
   // Empty for a label on the chapter's title
@@ -275,7 +251,7 @@ interface Target {
 
 // Each label's heading: the one after its mark
 function findLabels(draft: Draft): Map<string, Target> {
-  const tree = parse(draft.text);
+  const tree = parseChapter(draft.text, true);
   const headings = headingsOf(tree);
   const found = new Map<string, Target>();
   tree.children.forEach((node, i) => {
@@ -311,30 +287,12 @@ function resolveLabels(draft: Draft, labels: Map<string, Target>): string {
     });
 }
 
-// The text, code left out: fenced blocks and inline code
-const prose = (text: string) => text.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '');
-
-// A chapter with its double dashes rewritten; refuses an edit that doesn't
-// find its text exactly once, and a dash left in the prose (a table's
-// `| --- |` row is no dash)
-function withoutDashes(chapter: string, text: string): string {
-  let out = text;
-  for (const [from, to] of DASHES[chapter] ?? []) {
-    const found = out.split(from).length - 1;
-    if (found !== 1) throw new Error(`${chapter}: "${from}" is there ${found} times, not once`);
-    out = out.replace(from, () => to);
-  }
-  const left = prose(out)
-    .split('\n')
-    .filter((line) => line.includes('--') && !/^\|[\s|:-]+\|$/.test(line.trim()));
-  if (left.length) throw new Error(`${chapter}: a double dash is left: ${left[0]}`);
-  return out;
-}
-
 function lessonLinks(drafts: Draft[], texts: Map<string, string>): BookLessonLink[] {
   return LESSON_LINKS.map(([lesson, number, section]) => {
     const draft = drafts.find((d) => d.number === number)!;
-    const heading = headingsOf(parse(texts.get(draft.name)!)).find((h) => h.text === section);
+    const heading = headingsOf(parseChapter(texts.get(draft.name)!, true)).find(
+      (h) => h.text === section,
+    );
     if (!heading) throw new Error(`${lesson}: chapter ${number} has no section "${section}"`);
     return { lesson, chapter: draft.name, section: heading.id };
   });
@@ -397,7 +355,10 @@ async function main() {
     for (const [label, target] of findLabels(draft)) labels.set(label, target);
   }
   const texts = new Map(
-    drafts.map((draft) => [draft.name, withoutDashes(draft.name, resolveLabels(draft, labels))]),
+    drafts.map((draft) => [
+      draft.name,
+      withoutDashes(DASHES, '--', draft.name, resolveLabels(draft, labels)),
+    ]),
   );
 
   const chapters: BookChapter[] = drafts.map((draft) => ({

@@ -197,3 +197,50 @@ export function resolveWebPath(from: string, ref: string): string | null {
   }
   return parts.length ? parts.join('/') : null;
 }
+
+// The files a srcset offers, each with what says when it fits (`640w`,
+// `2x`), read as a browser reads them: a URL runs to the first space, and
+// commas at its end close it (a data: URL keeps the comma inside it)
+export function srcsetCandidates(value: string): { url: string; descriptor: string }[] {
+  const candidates: { url: string; descriptor: string }[] = [];
+  let i = 0;
+  while (i < value.length) {
+    while (i < value.length && /[\s,]/.test(value[i])) i++;
+    if (i >= value.length) break;
+    let end = i;
+    while (end < value.length && !/\s/.test(value[end])) end++;
+    let url = value.slice(i, end);
+    let descriptor = '';
+    i = end;
+    if (url.endsWith(',')) url = url.replace(/,+$/, '');
+    else {
+      const comma = value.indexOf(',', i);
+      const stop = comma < 0 ? value.length : comma;
+      descriptor = value.slice(i, stop).trim();
+      i = stop;
+    }
+    if (url) candidates.push({ url, descriptor });
+  }
+  return candidates;
+}
+
+// A picture, a video or a sound a page names, in a src, a video's poster, a
+// srcset or a url() in its CSS: what a preview cell loads from its course
+// and a book's live example from its book
+const ASSET_REF =
+  /\b(?:src|poster)\s*=\s*["']([^"']+)["']|\bsrcset\s*=\s*["']([^"']+)["']|url\(\s*["']?([^"')]+)["']?\s*\)/gi;
+
+export function assetPaths(page: string): string[] {
+  const paths = new Set<string>();
+  for (const match of page.matchAll(ASSET_REF)) {
+    const refs =
+      match[2] !== undefined
+        ? srcsetCandidates(match[2]).map((c) => c.url)
+        : [match[1] ?? match[3] ?? ''];
+    for (const ref of refs) {
+      const path = resolveWebPath('index.html', ref);
+      if (path && isAssetPath(path)) paths.add(path);
+    }
+  }
+  return [...paths];
+}

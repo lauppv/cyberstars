@@ -1,10 +1,10 @@
 ```message
-Omar: Who is pressing the button? Dusty's light goes on and off like crazy, and I can promise you that there is nobody on Mars.
+Omar: Who is pressing the button? Dusty's light goes on and off like crazy, and its wheels jump forward by themselves. There is a rock half a metre in front of it, and I can promise you that there is nobody on Mars.
 Ines: I wrote a new version of the button program this morning. I was in a hurry. Maybe I broke something?
 ```
 
-A light that goes on by itself is a little scary, and a little interesting. The button is
-fine. The wire is fine. So why does Dusty feel presses that never happened?
+A rover that drives by itself is scary, and a little interesting. The button is fine. The
+wire is fine. So why does Dusty feel presses that never happened?
 
 ### A pin that hangs in the air
 
@@ -51,12 +51,14 @@ while the program runs.
 
 ## Mission: No More Ghosts
 
-Here is Ines's program. The light should be on only while the button is held. Find out
-why it goes on by itself, and fix it. One line is enough.
+Here is Ines's program. Dusty should drive, with its light on, only while the button is
+held, as in the last lesson. Find out why it drives by itself, and fix it before it hits
+the rock. One line is enough.
 
 **Expected result**
 
-Nobody presses, and the light stays off. You press, and it goes on until you let go.
+Nobody presses, and Dusty stands still with its light off. You press, and it drives until
+you let go.
 
 ```found-in
 A wire that ends in the air can confuse any machine.

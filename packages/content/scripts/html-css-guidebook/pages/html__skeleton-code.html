@@ -1,0 +1,276 @@
+<!DOCTYPE html><html lang="en-us"><head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<meta name="Description" content="There is certain code that should be in every HTML document to establish a basic structure and let the browser know some important information about the page.">
+	<title>Skeleton Code</title>
+
+	<!-- Favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/site.webmanifest">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ffa07a">
+	<meta name="msapplication-TileColor" content="#ffa07a">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/style.css">
+
+	
+
+  </head>
+
+<body>
+	<header class="site-header">
+		
+	<a class='logo' href='/'>
+
+		<svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 416.67">
+			<title>HTML and CSS Guidebook Icon</title>
+			<path class="cls-1" d="M58.68,41.67C26.27,41.67,0,63,0,89.29S26.27,136.9,58.68,136.9H427.25V41.67Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,148.81C26.27,148.81,0,170.13,0,196.43s26.27,47.62,58.68,47.62H357.14V148.81Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,256C26.27,256,0,277.27,0,303.57s26.27,47.62,58.68,47.62H428.57V256Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,363.1C26.27,363.1,0,384.42,0,410.71s26.27,47.62,58.68,47.62H500V363.1Z" transform="translate(0 -41.67)"></path>
+		</svg>
+
+		<span>HTML &amp; CSS Guidebook</span>
+	</a>
+		
+</header>
+
+	<main>
+		<article id="app">
+
+			<header>
+
+				<h1 id="skeleton-code">Skeleton Code</h1>
+
+				<p>There is certain code that should be in <strong>every</strong> HTML document to establish a basic structure and let the browser know some important information about the page.</p>
+
+				
+
+					<nav class="page-nav">
+						<h2 id="on-this-page">On This Page</h2>
+							
+						
+							
+							<ul class="page-nav-listing long-list">
+							
+								<li><a href="/html/skeleton-code/#overview">Overview</a></li>
+							
+						
+							
+								<li><a href="/html/skeleton-code/#doctype">Doctype</a></li>
+							
+						
+							
+								<li><a href="/html/skeleton-code/#html">HTML</a></li>
+							
+						
+							
+								<li><a href="/html/skeleton-code/#head">Head</a></li>
+							
+						
+							
+								<li><a href="/html/skeleton-code/#meta">Meta</a></li>
+							
+						
+							
+								<li><a href="/html/skeleton-code/#title">Title</a></li>
+							
+						
+							
+								<li><a href="/html/skeleton-code/#body">Body</a></li>
+							
+						
+							
+								<li><a href="/html/skeleton-code/#video-lesson">Video Lesson</a></li>
+							
+						
+							
+								<li><a href="/html/skeleton-code/#practice-exercise">Practice Exercise</a></li>
+							
+							</ul>
+							
+						
+					</nav>
+
+				
+
+			</header>
+
+			
+<h2 id="overview">Overview</h2>
+
+<p>First, let's look at a broad overview of typical skeleton code. Then we'll break it down into the individual elements.</p>
+
+<figure>
+	<code-block code="<!DOCTYPE html>
+<html lang=&quot;en-US&quot;>
+
+<head>
+
+	<meta charset=&quot;UTF-8&quot;>
+	<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>
+
+	<title>Page Title</title>
+
+	<!--Additional elements for browsers and robots go here-->
+
+</head>
+
+<body>
+	<!--Elements visible to users go here-->
+</body>
+
+</html>"></code-block>
+	
+	<figcaption>Note that the instructions about where additional content goes. These are HTML comments, which are notes for the author.</figcaption>
+	
+</figure>
+
+<h2 id="doctype">Doctype</h2>
+
+<p>The <code>doctype</code> simply lets the browser know which version of HTML the document uses. For most modern uses, a simple value of "html" is most appropriate.</p>
+
+<p>This tag is self-closing.</p>
+
+<code-block lang="markup" code="<!DOCTYPE html>"></code-block>
+
+
+<h2 id="html">HTML</h2>
+
+<p>The <code>html</code> element is a container for everything in an HTML document. The only thing that should be outside of this tag is the <code>doctype</code>.</p>
+
+<p>The <code>lang</code> attribute lets the browser and search engine know the language (human, not code) of the website's contents. For our purposes, we use "en", for English. After the dash, we put "US" to indicate that the site uses the United States dialect of English.</p>
+
+<code-block lang="markup" code="<html lang=&quot;en-US&quot;>
+</html>"></code-block>
+
+
+<h2 id="head">Head</h2>
+
+<p>The <code>head</code> element exists to hold a variety of content that <strong>is not for display</strong> on the page itself. Mostly, the content in the <code>head</code> exists to tell the browser, search engines, and other robots important information about the page.</p>
+
+<code-block lang="markup" code="<head>
+<!--Elements for browsers and robots goes here goes here-->
+</head>"></code-block>
+
+
+<h2 id="meta">Meta</h2>
+
+<p>The <code>meta</code> element may contain a variety of different attributes to communicate important information to the browser.</p>
+
+<p>This tag is self-closing.</p>
+
+<h3 id="charset-meta">Charset Meta</h3>
+
+<p>Every page should include the <code>meta</code> tag with the <code>charset</code> attribute, which indicates which style of keyboard was used to code the page. American keyboards use "UTF-8" encoding, so this is the appropriate value for our purposes. The code should always be exactly the same.</p>
+
+<code-block lang="markup" code="<meta charset=&quot;UTF-8&quot;>"></code-block>
+
+<h3 id="viewport-meta">Viewport Meta</h3>
+
+<p>Every page should also include the <code>meta</code> tag with the shown attributes for the viewport. This code indicates that the browser should not zoom in on the page and should respect any responsive CSS code. The code should always be exactly the same.</p>
+
+<code-block lang="markup" code="<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>"></code-block>
+
+
+<h2 id="title">Title</h2>
+
+<p>The <code>title</code> element should contain a unique title indicating the content or purpose of the page. While this title is not displayed on the page itself, it is what shows in the browser tab and in search listings on Google and other search engines.</p>
+
+<code-block lang="markup" code="<title>Page Title</title>"></code-block>
+
+
+<h2 id="body">Body</h2>
+
+<p>The <code>body</code> element holds all content that is for display on the page itself. Anything a user is intended to see or interact with should go inside the <code>body</code>.</p>
+
+<code-block lang="markup" code="<body>
+<!--Elements visible to users goes here-->
+</body>"></code-block>
+
+<h2 id="video-lesson">Video Lesson</h2>
+
+<p>The following video demo is fully interactive. You can pause it at any time to directly edit the code, and resume playback to pickup where you left off.</p>
+
+<div class="video-demo">
+	<iframe src="https://scrimba.com/s0ov4o" title="Video Lesson" style="border:0px #ffffff none;" loading="lazy" name="scrimba-demo" scrolling="no" allowfullscreen=""></iframe>
+</div>
+
+
+<h2 id="practice-exercise">Practice Exercise</h2>
+
+<div class="lesson-quiz-container">
+  <div class="quiz-link-wrapper">
+    <a class='quiz-link' href='/quizzes/html-skeleton' target='_blank'>
+      Open exercise in a new tab 
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0z" fill="none"></path><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"></path></svg>
+    </a>
+  </div>
+
+	<div class="lesson-quiz">
+		<iframe src="/quizzes/html-skeleton.html" title="Practice Exercise" name="lesson-quiz" loading="lazy" scrolling="no" allowfullscreen=""></iframe>
+	</div>
+
+</div>
+
+
+			<nav class="chapter-nav">
+
+				<ol>
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="prev-chapter">
+								<div>Previous Chapter:</div>
+								<a href="/html/file-structure/">03: File Structure</a>
+							</li>
+
+					
+
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="next-chapter">
+								<div>Next Chapter:</div>
+								<a href="/html/basic-text/">05: Basic HTML Text Elements</a>
+							</li>
+
+					
+
+				</ol>
+
+			</nav>
+
+		</article>
+	</main>
+
+	
+
+	<!--Scripts-->
+	<script src="/dependencies/compressed.js"></script>
+	<script src="/dependencies/xml.js"></script>
+	<script src="/dependencies/css.js"></script>
+	<script src="/dependencies/htmlmixed.js"></script>
+	<script src="/js/scripts-dist.js"></script>
+
+
+</body></html>

@@ -5,7 +5,14 @@
       "visible": true,
       "scenario": {
         "seconds": 3.6,
-        "devices": ["led"]
+        "devices": ["led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4.85,
+            "r": 0.4
+          }
+        ]
       },
       "checks": [
         {
@@ -27,7 +34,14 @@
       "visible": true,
       "scenario": {
         "seconds": 11.6,
-        "devices": ["led"]
+        "devices": ["led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4.85,
+            "r": 0.4
+          }
+        ]
       },
       "checks": [
         {
@@ -40,6 +54,22 @@
           "pin": 13,
           "period": 1,
           "label": "The LED keeps its pace"
+        },
+        {
+          "kind": "distance",
+          "min": 3.2,
+          "max": 3.9,
+          "label": "Dusty drives for four beats"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 4.1,
+          "label": "Dusty stops at beat 5 and stays there"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty stops in front of the rock"
         }
       ]
     }

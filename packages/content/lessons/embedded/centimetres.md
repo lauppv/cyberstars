@@ -1,5 +1,5 @@
 ```message
-Omar: Dusty writes "3650". Three thousand six hundred and fifty what? Can I have it in centimetres, like normal people?
+Omar: Dusty writes "3675", then "4158", then more, as it backs away. Three thousand six hundred and seventy-five what? Can I have it in centimetres, like normal people?
 ```
 
 You have a time, and you want a distance. The thing that joins them is the speed of
@@ -66,19 +66,25 @@ void loop() {
 
 ## Mission: A Ruler Made of Sound
 
+Your program has the `drive()` function from Part 3 ready. Let Dusty creep toward the
+rock ahead with `drive(60, 60)`.
+
 Write `distance()`, so that it returns the distance to the rock in whole centimetres.
 Then use it to send a line twice a second:
 
 ```text
-Distance: 63 cm
+Distance: 300 cm
 ```
 
 The number is the one that Dusty measures. Use 9600 baud.
 
+Dusty doesn't stop by itself yet, so the run on the page ends before it reaches the rock.
+In the next lesson it will use this number to stop.
+
 **Expected result**
 
-The numbers are right for a near rock and for a far one. One or two centimetres more or
-less are normal.
+The numbers go down as Dusty creeps nearer, by about 10 centimetres a line. They are
+right for a far rock and for a near one. One or two centimetres more or less are normal.
 
 ```found-in
 Whenever you know the speed and the time, you know the way.

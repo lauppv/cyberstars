@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="en-us"><head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<meta name="Description" content="Because users might be viewing a web page on virtually any size of device or browser window, it is important to ensure content fits within their viewport. Fluid design is one technique for dealing with this by allowing content to scale and reflow automatically based on the size of the container.">
+	<title>Fluid Width</title>
+
+	<!-- Favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/site.webmanifest">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ffa07a">
+	<meta name="msapplication-TileColor" content="#ffa07a">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/style.css">
+
+	
+
+  </head>
+
+<body>
+	<header class="site-header">
+		
+	<a class='logo' href='/'>
+
+		<svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 416.67">
+			<title>HTML and CSS Guidebook Icon</title>
+			<path class="cls-1" d="M58.68,41.67C26.27,41.67,0,63,0,89.29S26.27,136.9,58.68,136.9H427.25V41.67Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,148.81C26.27,148.81,0,170.13,0,196.43s26.27,47.62,58.68,47.62H357.14V148.81Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,256C26.27,256,0,277.27,0,303.57s26.27,47.62,58.68,47.62H428.57V256Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,363.1C26.27,363.1,0,384.42,0,410.71s26.27,47.62,58.68,47.62H500V363.1Z" transform="translate(0 -41.67)"></path>
+		</svg>
+
+		<span>HTML &amp; CSS Guidebook</span>
+	</a>
+		
+</header>
+
+	<main>
+		<article id="app">
+
+			<header>
+
+				<h1 id="fluid-width">Fluid Width</h1>
+
+				<p>Because users might be viewing a web page on virtually any size of device or browser window, it is important to ensure content fits within their viewport. <strong>Fluid design</strong> is one technique for dealing with this by allowing content to <strong>scale</strong> and <strong>reflow</strong> automatically based on the size of the container.</p>
+
+				
+
+					<nav class="page-nav">
+						<h2 id="on-this-page">On This Page</h2>
+							
+						
+							
+							<ul class="page-nav-listing ">
+							
+								<li><a href="/css/fluid-width/#setting-fixed-widths">Setting Fixed Widths</a></li>
+							
+						
+							
+								<li><a href="/css/fluid-width/#percentage-widths">Percentage Widths</a></li>
+							
+						
+							
+								<li><a href="/css/fluid-width/#max-width-and-min-width">Max-Width &amp; Min-Width</a></li>
+							
+						
+							
+								<li><a href="/css/fluid-width/#height-properties">Height Properties</a></li>
+							
+						
+							
+								<li><a href="/css/fluid-width/#video-lesson">Video Lesson</a></li>
+							
+						
+							
+								<li><a href="/css/fluid-width/#practice-exercise">Practice Exercise</a></li>
+							
+							</ul>
+							
+						
+					</nav>
+
+				
+
+			</header>
+
+			
+<h2 id="setting-fixed-widths">Setting Fixed Widths</h2>
+
+<p>Any element can be given a set width using absolute CSS measurement units like <code>px</code> or <code>rem</code>. However, if the browser or container shrinks to smaller than the size set for the element, the element overflows / sticks out of the container. If it is the browser window that is too small, a horizontal scrollbar appears.</p>
+
+<pen-demo html-code="<p>One morning, when Gregor Samsa woke from troubled dreams, he found himself transformed in his bed into a horrible vermin. He lay on his armour-like back, and if he lifted his head a little he could see his brown belly, slightly domed and divided by arches into stiff sections. The bedding was hardly able to cover it and seemed ready to slide off any moment. His many legs, pitifully thin compared with the size of the rest of him, waved about helplessly as he looked. &quot;What has happened to me?&quot; he thought.</p>" css-code="p {
+	width: 700px;
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">Try resizing the example above by grabbing the bottom right corner and dragging. Notice how the content fails to resize based on the size of the preview window.</p>
+
+
+<h2 id="percentage-widths">Percentage Widths</h2>
+
+<p>One solution is to use a percent (<code>%</code>) value for the width. No matter how the container resizes, the element always resizes to occupy the given percentage of the container's width.</p>
+
+<pen-demo html-code="<p>One morning, when Gregor Samsa woke from troubled dreams, he found himself transformed in his bed into a horrible vermin. He lay on his armour-like back, and if he lifted his head a little he could see his brown belly, slightly domed and divided by arches into stiff sections. The bedding was hardly able to cover it and seemed ready to slide off any moment. His many legs, pitifully thin compared with the size of the rest of him, waved about helplessly as he looked. &quot;What has happened to me?&quot; he thought.</p>" css-code="p {
+	width: 80%;
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">Resize the preview window above by grabbing and dragging the bottom right corner to see how this content responds. Try changing the percentage size of the <code>width</code> value to see how the content behaves.</p>
+
+
+<h2 id="max-width-and-min-width">Max-Width &amp; Min-Width</h2>
+
+<h3 id="max-width">max-width</h3>
+
+<p>Percentage widths can be problematic if the width of the container is not set—the element will continue to expand as the browser grows, even past the point of looking good. The solution to this is to use the <code>max-width</code> property instead of the <code>width</code> property. With <code>max-width</code>, the element remains fluid and respond to the size of the container if the container is smaller than the size specified, but it doesn't grow beyond that size. <strong>It is an upper limit to the size of the element.</strong></p>
+
+<pen-demo html-code="<p>One morning, when Gregor Samsa woke from troubled dreams, he found himself transformed in his bed into a horrible vermin. He lay on his armour-like back, and if he lifted his head a little he could see his brown belly, slightly domed and divided by arches into stiff sections. The bedding was hardly able to cover it and seemed ready to slide off any moment. His many legs, pitifully thin compared with the size of the rest of him, waved about helplessly as he looked. &quot;What has happened to me?&quot; he thought.</p>" css-code="p {
+	max-width: 25rem;
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">Resize the preview window above to see how this example responds. Notice how the content is fluid up until it reaches 25rem, but then grows no wider. Try changing the <code>max-width</code> value.</p>
+
+
+<h3 id="min-width">min-width</h3>
+
+<p>Similarly, the <code>min-width</code> property sets a lower limit to the width of the element.</p>
+
+<pen-demo html-code="<p>One morning, when Gregor Samsa woke from troubled dreams, he found himself transformed in his bed into a horrible vermin. He lay on his armour-like back, and if he lifted his head a little he could see his brown belly, slightly domed and divided by arches into stiff sections. The bedding was hardly able to cover it and seemed ready to slide off any moment. His many legs, pitifully thin compared with the size of the rest of him, waved about helplessly as he looked. &quot;What has happened to me?&quot; he thought.</p>" css-code="p {
+	min-width: 24rem;
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">Resize the preview window above to see how this example responds. Notice how the content reflows to fit in the window until it is less than 24rem wide, but then it refuses to shrink further. Try changing the <code>min-width</code> value.</p>
+
+
+<h2 id="height-properties">Height Properties</h2>
+
+<p>Similar to <code>width</code> and its related properties, similar properties exist for <code>height</code>, <code>max-height</code>, and <code>min-height</code>, which all behave as you would expect. However, <code>height</code> properties should be used with caution because they can interfere with the natural flow of content vertically down the page.</p>
+
+<pen-demo html-code="<p>One morning, when Gregor Samsa woke from troubled dreams, he found himself transformed in his bed into a horrible vermin. He lay on his armour-like back, and if he lifted his head a little he could see his brown belly, slightly domed and divided by arches into stiff sections. The bedding was hardly able to cover it and seemed ready to slide off any moment. His many legs, pitifully thin compared with the size of the rest of him, waved about helplessly as he looked. &quot;What has happened to me?&quot; he thought.</p>" css-code="p {
+	background-color: lightblue;
+	max-height: 4rem;
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">Notice how the content spills out of the background because there is not enough height allowed. Try changing the <code>min-height</code> value. How do you think it will behave if you change it to <code>min-height</code> instead?</p>
+
+<h2 id="video-lesson">Video Lesson</h2>
+
+<p>The following video demo is fully interactive. You can pause at any time to directly edit the code, and resume playback to restore to where you left off.</p>
+
+<div class="video-demo">
+	<iframe src="https://scrimba.com/s0t7pf" title="Video Lesson" style="border:0px #ffffff none;" loading="lazy" name="scrimba-demo" scrolling="no" allowfullscreen=""></iframe>
+</div>
+
+
+<h2 id="practice-exercise">Practice Exercise</h2>
+
+<div class="lesson-quiz-container">
+  <div class="quiz-link-wrapper">
+    <a class='quiz-link' href='/quizzes/css-fluid-width' target='_blank'>
+      Open exercise in a new tab 
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0z" fill="none"></path><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"></path></svg>
+    </a>
+  </div>
+
+	<div class="lesson-quiz">
+		<iframe src="/quizzes/css-fluid-width.html" title="Practice Exercise" name="lesson-quiz" loading="lazy" scrolling="no" allowfullscreen=""></iframe>
+	</div>
+
+</div>
+
+
+			<nav class="chapter-nav">
+
+				<ol>
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="prev-chapter">
+								<div>Previous Chapter:</div>
+								<a href="/css/effects/">23: Special Effects</a>
+							</li>
+
+					
+
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="next-chapter">
+								<div>Next Chapter:</div>
+								<a href="/css/responsive/">25: Responsive Design</a>
+							</li>
+
+					
+
+				</ol>
+
+			</nav>
+
+		</article>
+	</main>
+
+	
+
+	<!--Scripts-->
+	<script src="/dependencies/compressed.js"></script>
+	<script src="/dependencies/xml.js"></script>
+	<script src="/dependencies/css.js"></script>
+	<script src="/dependencies/htmlmixed.js"></script>
+	<script src="/js/scripts-dist.js"></script>
+
+
+</body></html>

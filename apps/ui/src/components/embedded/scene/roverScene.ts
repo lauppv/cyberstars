@@ -13,6 +13,7 @@ import {
   WHEEL_WIDTH,
   beamOf,
   cameraHome,
+  daylightOf,
   OVER,
   drawnHeight,
   gridMesh,
@@ -46,6 +47,9 @@ export interface RoverScene {
 }
 
 const SKY = 0xd8a47f;
+/** The sky's and the sun's light on a clear day; a light sensor's dark scales both down */
+const SKY_LIGHT = 1.1;
+const SUN_LIGHT = 2.2;
 const SAND = 0xb8714a;
 const TREAD = 0x6e3b22;
 const ROCK = 0x7c5446;
@@ -150,8 +154,9 @@ export function createRoverScene(
   controls.maxPolarAngle = Math.PI * 0.47;
 
   // Light: the sky and one sun, whose shadows follow the rover
-  scene.add(new THREE.HemisphereLight(0xffe3c8, 0x5a2e1a, 1.1));
-  const sun = new THREE.DirectionalLight(0xfff1de, 2.2);
+  const sky = new THREE.HemisphereLight(0xffe3c8, 0x5a2e1a, SKY_LIGHT);
+  scene.add(sky);
+  const sun = new THREE.DirectionalLight(0xfff1de, SUN_LIGHT);
   sun.castShadow = true;
   sun.shadow.mapSize.set(coarse ? 512 : 1024, coarse ? 512 : 1024);
   const shade = sun.shadow.camera;
@@ -489,6 +494,7 @@ export function createRoverScene(
   let turnLeft = 0;
   let turnRight = 0;
   let ledGlow = -1;
+  let daylight = 1;
   let crashed: number | null = null;
   let shakeFrom = 0;
   let pingSeconds = -1;
@@ -671,6 +677,19 @@ export function createRoverScene(
         wheel.mesh.rotation.x = wheel.side === 'left' ? turnLeft : turnRight;
       }
       changed = true;
+    }
+    if (parts.includes('lightSensor')) {
+      // The sky darkens as the light the sensor reads, and the LED, which no light dims, shows in it
+      const level = daylightOf(frame?.analog.light);
+      if (level !== daylight) {
+        daylight = level;
+        sky.intensity = SKY_LIGHT * level;
+        sun.intensity = SUN_LIGHT * level;
+        const color = new THREE.Color(SKY).multiplyScalar(level);
+        (scene.background as InstanceType<Three['Color']>).copy(color);
+        scene.fog!.color.copy(color);
+        changed = true;
+      }
     }
     if (parts.includes('led')) {
       // Lit as much of the frame as pin 13 was high, so PWM dims it

@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="en-us"><head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<meta name="Description" content="Websites are made up of files — code files like HTML and CSS, and media files like images, video, and audio. For everything to work as it should, it's important to pay careful attention to the structure of the folders that are home to those files.">
+	<title>File Structure</title>
+
+	<!-- Favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/site.webmanifest">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ffa07a">
+	<meta name="msapplication-TileColor" content="#ffa07a">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/style.css">
+
+	
+
+  </head>
+
+<body>
+	<header class="site-header">
+		
+	<a class='logo' href='/'>
+
+		<svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 416.67">
+			<title>HTML and CSS Guidebook Icon</title>
+			<path class="cls-1" d="M58.68,41.67C26.27,41.67,0,63,0,89.29S26.27,136.9,58.68,136.9H427.25V41.67Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,148.81C26.27,148.81,0,170.13,0,196.43s26.27,47.62,58.68,47.62H357.14V148.81Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,256C26.27,256,0,277.27,0,303.57s26.27,47.62,58.68,47.62H428.57V256Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,363.1C26.27,363.1,0,384.42,0,410.71s26.27,47.62,58.68,47.62H500V363.1Z" transform="translate(0 -41.67)"></path>
+		</svg>
+
+		<span>HTML &amp; CSS Guidebook</span>
+	</a>
+		
+</header>
+
+	<main>
+		<article id="app">
+
+			<header>
+
+				<h1 id="file-structure">File Structure</h1>
+
+				<p>Websites are made up of files — code files like HTML and CSS, and media files like images, video, and audio. For everything to work as it should, it's important to pay careful attention to the structure of the folders that are home to those files.</p>
+
+				
+
+					<nav class="page-nav">
+						<h2 id="on-this-page">On This Page</h2>
+							
+						
+							
+							<ul class="page-nav-listing ">
+							
+								<li><a href="/html/file-structure/#project-folder">Project Folder</a></li>
+							
+						
+							
+								<li><a href="/html/file-structure/#home-page">Home Page</a></li>
+							
+						
+							
+								<li><a href="/html/file-structure/#subfolders">Subfolders</a></li>
+							
+						
+							
+								<li><a href="/html/file-structure/#parent-folders">Parent Folders</a></li>
+							
+						
+							
+								<li><a href="/html/file-structure/#practice-exercise">Practice Exercise</a></li>
+							
+							</ul>
+							
+						
+					</nav>
+
+				
+
+			</header>
+
+			
+<h2 id="project-folder">Project Folder</h2>
+
+<p>Every website project should have its own home folder. This is referred to as the <strong>root directory</strong>. (<em>Directory</em> is a web jargon term for <em>folder</em>.)</p>
+
+<figure>
+	<img src="/images/root-directory.png" alt="Root directory in a file structure">
+</figure>
+
+<p>When you are developing the site locally (on your own computer), the root directory serves as a way to keep your files together and properly structured. When you move the site onto a server for use on the web, the root directory is all the more important because it is where the browser looks for files when it finds the server's IP address.</p>
+
+<p>By keeping all website files in a shared root directory, we make it possible to use <a href="/html/links.html#relative">relative links</a> between pages and files within the website. Otherwise, the browser has to look for the files the hard way, by reaching out to DNS and looking for an <a href="/html/links.html#absolute">absolute</a> address. This helps pages load faster and makes writing links easier.</p>
+
+<h2 id="home-page">Home Page</h2>
+
+<p>The HTML file for the homepage of a website should <strong>always</strong> be named <code>index.html</code>. This is because a browser that has been directed to a server or a directory always looks to display a file with this name if it hasn't been specifically pointed to another file.</p>
+
+<figure>
+	<img src="/images/index-file.png" alt="Index.html in a file structure">
+</figure>
+
+<p>As such, the <code>index.html</code> file should always be placed directly within the root directory, not in any sub-folders.</p>
+
+<p>Side note: Any folder can have its own <code>index.html</code> file, and a browser directed to that folder with no specific file specified will display <code>index.html</code>. For example, if a browser was directed to <code>https://site.com/folder</code>, it would display <code>https://site.com/folder/index.html</code>, if an <code>index.html</code> file was present.</p>
+
+<h2 id="subfolders">Subfolders</h2>
+
+<p>A website project can contain any subfolder / subdirectories the author desires. For instance, it is common to use a subfolder to hold any project images. But any group of pages or other files can exist in a subfolder or even in nested subfolders.</p>
+
+<figure>
+	<img src="/images/subfolder.png" alt="Subfolder in a file structure">
+</figure>
+
+<p>To refer to a file in a subfolder, the <strong>file path</strong> (the written location of a file) must be written to include the folder name, followed by a slash: <code>subfolder/file.html</code>. If there are multiple folders, each one can be written using the same format: <code>subfolder/sub-subfolder/file.html</code>.</p>
+
+<h2 id="parent-folders">Parent Folders</h2>
+
+<p>To point to a folder that is a <em>parent</em> to the folder containing the current file, writing two periods and a slash (<code>../</code>) in the file path indicates the move up the file tree. So <code>../file.html</code> would point to a file one folder <em>up</em> from the file in which the file path is written.</p>
+
+<p>To move up multiple folders, the same pattern may be repeated as many times as necessary: <code>../../../file.html</code> points to a file three folders up from the file in which it is written.</p>
+
+
+<h2 id="practice-exercise">Practice Exercise</h2>
+
+<div class="lesson-quiz-container">
+  <div class="quiz-link-wrapper">
+    <a class='quiz-link' href='/quizzes/html-structure' target='_blank'>
+      Open exercise in a new tab 
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0z" fill="none"></path><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"></path></svg>
+    </a>
+  </div>
+
+	<div class="lesson-quiz">
+		<iframe src="/quizzes/html-structure.html" title="Practice Exercise" name="lesson-quiz" loading="lazy" scrolling="no" allowfullscreen=""></iframe>
+	</div>
+
+</div>
+
+			<nav class="chapter-nav">
+
+				<ol>
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="prev-chapter">
+								<div>Previous Chapter:</div>
+								<a href="/html/html-intro/">02: HTML Introduction</a>
+							</li>
+
+					
+
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="next-chapter">
+								<div>Next Chapter:</div>
+								<a href="/html/skeleton-code/">04: Skeleton Code</a>
+							</li>
+
+					
+
+				</ol>
+
+			</nav>
+
+		</article>
+	</main>
+
+	
+
+	<!--Scripts-->
+	<script src="/dependencies/compressed.js"></script>
+	<script src="/dependencies/xml.js"></script>
+	<script src="/dependencies/css.js"></script>
+	<script src="/dependencies/htmlmixed.js"></script>
+	<script src="/js/scripts-dist.js"></script>
+
+
+</body></html>

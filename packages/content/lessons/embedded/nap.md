@@ -1,5 +1,5 @@
 ```message
-Ines: I did the calculation. The lamp isn't the problem at all. The chip is! It needs five times as much as the lamp, and it does nothing but wait.
+Ines: I did the calculation. The lamp isn't the problem at all. The chip is! It needs three times as much as the lamp, and it does nothing but wait.
 ```
 
 What does the chip do during `delay(800)`? You'd think it rests. It doesn't. It looks at the
@@ -58,6 +58,11 @@ in front of `sleep_mode();` and run it again. That's how often it looks when it'
 Asleep it draws 4 mA, awake 15. The time between two flashes is the same. Only now it doesn't
 cost so much.
 
+### And the wheels?
+
+They keep turning. In idle the clock goes on, and with it the part that makes the pulses of
+`analogWrite`. So Dusty can nap while it drives, too. The wheels don't notice.
+
 ### Build your own delay
 
 You can make a function that waits like `delay`, but sleeps while it waits. Then you only have
@@ -67,13 +72,21 @@ to change one word everywhere else.
 
 ## Mission: The Same Light for Less
 
-Let the lamp on pin 13 flash once a second, each time for **100 milliseconds**. After **20
-seconds**, at least **60 percent** of the battery must be left. With `delay` it would be
-almost empty.
+Your program has the `drive()` function from Part 3 ready.
+
+1. First Dusty drives to its shelter: **one second** with `drive(200, 200)`, and then it
+   stops.
+2. Then the lamp on pin 13 flashes once a second, each time for **100 milliseconds**, all
+   night.
+
+Tonight the battery is smaller. With `delay`, it runs empty in the middle of the night, and
+the lamp goes dark. Let Dusty sleep while it waits. After **20 seconds**, at least **10
+percent** of the battery must be left.
 
 **Expected result**
 
-From outside nothing is different. But look at the battery.
+From outside nothing is different: Dusty parks, and the lamp flashes. But look at the
+battery. It lasts until the morning.
 
 ```found-in
 Most chips in the world sleep most of the time.

@@ -1,10 +1,25 @@
 {
   "seconds": 20,
-  "devices": ["distanceSensor"],
+  "devices": ["distanceSensor", "motors"],
   "rocks": [
     {
       "x": 0,
       "z": 1.5,
+      "r": 0.4
+    },
+    {
+      "x": 2,
+      "z": 0.5,
+      "r": 0.5
+    },
+    {
+      "x": -1.2,
+      "z": -2,
+      "r": 0.6
+    },
+    {
+      "x": 1.5,
+      "z": -1.8,
       "r": 0.4
     }
   ],

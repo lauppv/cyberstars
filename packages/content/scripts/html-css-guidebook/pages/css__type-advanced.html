@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="en-us"><head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<meta name="Description" content="We've already covered the basic CSS properties that govern typography in CSS, but there are a number of more advanced techniques that can provide additional control and unity to a site's type.">
+	<title>Advanced Typographic CSS</title>
+
+	<!-- Favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="manifest" href="/site.webmanifest">
+	<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ffa07a">
+	<meta name="msapplication-TileColor" content="#ffa07a">
+	<meta name="theme-color" content="#ffffff">
+
+	<link rel="stylesheet" href="/style.css">
+
+	
+
+  </head>
+
+<body>
+	<header class="site-header">
+		
+	<a class='logo' href='/'>
+
+		<svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 416.67">
+			<title>HTML and CSS Guidebook Icon</title>
+			<path class="cls-1" d="M58.68,41.67C26.27,41.67,0,63,0,89.29S26.27,136.9,58.68,136.9H427.25V41.67Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,148.81C26.27,148.81,0,170.13,0,196.43s26.27,47.62,58.68,47.62H357.14V148.81Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,256C26.27,256,0,277.27,0,303.57s26.27,47.62,58.68,47.62H428.57V256Z" transform="translate(0 -41.67)"></path>
+			<path class="cls-1" d="M58.68,363.1C26.27,363.1,0,384.42,0,410.71s26.27,47.62,58.68,47.62H500V363.1Z" transform="translate(0 -41.67)"></path>
+		</svg>
+
+		<span>HTML &amp; CSS Guidebook</span>
+	</a>
+		
+</header>
+
+	<main>
+		<article id="app">
+
+			<header>
+
+				<h1 id="advanced-typographic-css">Advanced Typographic CSS</h1>
+
+				<p>We've already covered the <a href="/css/type-css.html">basic CSS properties</a> that govern typography in CSS, but there are a number of more advanced techniques that can provide additional control and unity to a site's type.</p>
+
+				
+
+					<nav class="page-nav">
+						<h2 id="on-this-page">On This Page</h2>
+							
+						
+							
+							<ul class="page-nav-listing ">
+							
+								<li><a href="/css/type-advanced/#modular-scales">Modular Scales</a></li>
+							
+						
+							
+								<li><a href="/css/type-advanced/#responsive-type">Responsive Type</a></li>
+							
+						
+							
+								<li><a href="/css/type-advanced/#video-lesson">Video Lesson</a></li>
+							
+						
+							
+								<li><a href="/css/type-advanced/#resource-links">Resource Links</a></li>
+							
+						
+							
+								<li><a href="/css/type-advanced/#tool-links">Tool Links</a></li>
+							
+							</ul>
+							
+						
+					</nav>
+
+				
+
+			</header>
+
+			
+<h2 id="modular-scales">Modular Scales</h2>
+
+<p>One of the key functions of typographic CSS, especially for headings, is to create a visual hierarchy of information. This can be achieved many ways, but one of the most common techniques is to use different type sizes for the various headings using the <code>font-size</code> property. Determining the size of each heading is a question of design, but one way to ensure a harmonious set of sizes is to use a little math. A <strong>modular scale</strong> for type uses a numeric ratio as a multiplier to arrive at each new size. For instance:</p>
+
+<ul>
+	<li>Let's say we want to use a ratio of <code>1.5</code>.</li>
+	<li>We know our body copy is sized to <code>1rem</code>.</li>
+	<li>So to arrive at our next size, we multiply <code>1rem</code> by <code>1.5</code> to arrive at a value of <code>1.5rem</code>. That's our first heading size.</li>
+	<li>To get our second size, we multiply out <em>first size</em> by the ratio. So <code>1.5rem</code> multiplied by <code>1.5</code> gives us a second size of <code>2.25rem</code>.</li>
+	<li>Likewise, for a third size, we multiply the <em>second size</em>, by the ratio. That gives us a third size of <code>3.375rem</code>.</li>
+	<li>And so on until we have as many sizes as we need.</li>
+</ul>
+
+<p>Here it is in action. Notice how the sizes scale harmoniously:</p>
+
+<pen-demo html-code="<h1>Heading 1</h1>
+
+<h2>Heading 2</h2>
+
+<h3>Heading 3</h3>
+
+<p>Paragraph</p>" css-code="h1 {
+	font-size: 3.375rem;
+}
+				
+h2 {
+	font-size: 2.25rem;
+}
+				
+h3 {
+	font-size: 1.5rem;
+}" selected-tab="css"></pen-demo>
+
+<h3 id="letting-the-browser-do-the-math">Letting the Browser Do the Math</h3>
+
+<p>The modular scale technique is a nice design tool, but we can make things easier to manage by letting the browser do the math for us. To make this work, we'll need to make use of <a href="/css/variables.html">CSS Variables</a> and the CSS <em>calc function</em>, which is like an in-code calculator tool.</p>
+
+<p>By creating each size as a variable, we can use the calc function to multiply the ratio by the previous size:</p>
+
+<pen-demo html-code="<h1>Heading 1</h1>
+
+<h2>Heading 2</h2>
+
+<h3>Heading 3</h3>
+
+<p>Paragraph</p>" css-code="html {
+	--ratio: 		1.5;
+	--size-one: 	calc( 1rem * var(--ratio) );
+	--size-two: 	calc( var(--size-one) * var(--ratio) );
+	--size-three: 	calc( var(--size-two) * var(--ratio) );
+}
+				
+h1 {
+	font-size: var(--size-three);
+}
+				
+h2 {
+	font-size: var(--size-two);
+}
+				
+h3 {
+	font-size: var(--size-one);
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">What happens if you try changing the value of the <em>ratio</em> variable? Notice how all the sizes are recalculated and all the type scales accordingly. Can you figure out how to create a fourth size?</p>
+
+<h2 id="responsive-type">Responsive Type</h2>
+
+<p>As with everything on the web, typography should be <em>responsive</em> because there is no way to know what size screen any user might be using to view the page. Usually, this is as simple as sizing the type up in a series of <a href="/css/responsive.html">media queries</a> based on the user's viewport.</p>
+
+<p>If we use absolute units like <code>px</code> to size our type, each individual element must be sized one-at-a-time in each new media query:</p>
+
+<code-block lang="css" code="h1 {
+	font-size: 25px;
+}
+												  
+h2 {
+	font-size: 20px;
+}
+												  
+@media ( min-width: 600px ) {
+	
+	html {
+		font-size: 18px;
+	}
+												  
+	h1 {
+		font-size: 30px;
+	}
+
+	h2 {
+		font-size: 22.5px;
+	}											  
+	
+}"></code-block>
+			
+<p>But there's a better way! By using the <code>rem</code> unit to size all type, the process becomes much easier. The <code>rem</code> unit is a <em>relative</em> unit, meaning, as long as all other elements are sized using the <code>rem</code> unit, we can change the size of all elements by changing a single number. This is because the definition of <code>1rem</code> is changeable. Specifically, <code>1rem</code> is equal to whatever font size is set on the <code>html</code> selector. By default, this is <code>16px</code>, but we can change this size to be whatever we want:</p>
+
+<pen-demo html-code="<h1>Heading 1</h1>
+
+<h2>Heading 2</h2>
+
+<h3>Heading 3</h3>
+
+<p>Paragraph</p>" css-code="h1 {
+	font-size: 2rem;
+}
+				
+h2 {
+	font-size: 1.5rem;
+}
+				
+h3 {
+	font-size: 1.25rem;
+}
+
+@media ( min-width: 600px ) {
+
+	html {
+		font-size: 20px;
+	}
+
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">Try grabbing the lower-right corner of the demo above and resizing it. Notice how <em>all</em> the elements change size in response to the viewport size. What happens if you change the font size that is set in the media query?</p>
+
+<h3 id="responsive-modular-scale-with-variables">Responsive Modular Scale with Variables</h3>
+
+<p>While changing the value of <code>1rem</code> is a powerful technique for making type responsive, you might sometimes find that the jump in sizes between headings needs to use a larger ratio on desktop sizes than on mobile sizes. If you use a modular scale with calc and variables as shown above, you can simply change the <em>ratio variable</em> in a media query and all the size variables are recalculated at that viewport width:</p>
+
+<pen-demo html-code="<h1>Heading 1</h1>
+
+<h2>Heading 2</h2>
+
+<h3>Heading 3</h3>
+
+<p>Paragraph</p>" css-code="html {
+	--ratio: 		1.2;
+	--size-one: 	calc( 1rem * var(--ratio) );
+	--size-two: 	calc( var(--size-one) * var(--ratio) );
+	--size-three: 	calc( var(--size-two) * var(--ratio) );
+}
+
+h1 {
+	font-size: var(--size-three);
+}
+
+h2 {
+	font-size: var(--size-two);
+}
+
+h3 {
+	font-size: var(--size-one);
+}
+
+@media ( min-width: 600px ) {
+
+	html {
+		--ratio: 1.6;
+	}
+
+}" selected-tab="css"></pen-demo>
+
+<p class="try-this">Try grabbing the lower-right corner of the demo above and resizing it. Notice how <em>all</em> the elements change size when the ratio variable changes. What happens if you change the number for the ratio variable in the media query?</p>
+
+
+
+<h2 id="video-lesson">Video Lesson</h2>
+
+<div class="video-demo">
+	<iframe src="https://scrimba.com/s0t0l1" title="Video Lesson" style="border:0px #ffffff none;" loading="lazy" name="scrimba-demo" scrolling="no" allowfullscreen=""></iframe>
+</div>
+
+
+<h2 id="resource-links">Resource Links</h2>
+
+<ul>
+	<li><a href="https://practicaltypography.com/">Practical Typography: A Free Online Book on the Art of Typography</a></li>
+	<li><a href="https://prowebtype.com/">Pro Web Type: A Free Online Book about Type on the Web</a></li>
+	<li><a href="https://viljamis.com/2016/typography-for-user-interfaces/">Typography for User Interfaces</a></li>
+	<li><a href="http://typecast.com/blog/show-and-tell-a-practical-look-at-choosing-type">A Practical Look at Choosing Typefaces</a></li>
+	<li><a href="https://www.smashingmagazine.com/2013/10/an-exploration-of-type-focused-websites/">An Exploration of Type-Focused Websites</a></li>
+	<li><a href="https://www.zachleat.com/web/obnoxiously-readable/">Obnoxiously Readable Text with Viewport Units</a></li>
+</ul>
+
+<h2 id="tool-links">Tool Links</h2>
+
+<ul>
+	<li><a href="https://type-scale.com/">A Tool for Creating Modular Type Scales</a></li>
+	<li><a href="https://www.toptal.com/designers/htmlarrows/">HTML Character Entities Reference</a></li>
+</ul>
+
+			<nav class="chapter-nav">
+
+				<ol>
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="prev-chapter">
+								<div>Previous Chapter:</div>
+								<a href="/css/grid/">32: Grid</a>
+							</li>
+
+					
+
+
+					
+					
+					
+
+					
+
+						
+							
+						
+
+							<li class="next-chapter">
+								<div>Next Chapter:</div>
+								<a href="/css/variables/">34: Variables</a>
+							</li>
+
+					
+
+				</ol>
+
+			</nav>
+
+		</article>
+	</main>
+
+	
+
+	<!--Scripts-->
+	<script src="/dependencies/compressed.js"></script>
+	<script src="/dependencies/xml.js"></script>
+	<script src="/dependencies/css.js"></script>
+	<script src="/dependencies/htmlmixed.js"></script>
+	<script src="/js/scripts-dist.js"></script>
+
+
+</body></html>
