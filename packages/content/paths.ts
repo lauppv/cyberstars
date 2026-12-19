@@ -9,6 +9,9 @@ const ALGO_DIR = path.join(import.meta.dirname, 'algorithms');
 // packages/shared/projects.ts.
 export const PROJECTS_DIR = path.join(import.meta.dirname, 'projects');
 
+// Books: books/<book>/, one folder per book (see packages/shared/books.ts).
+export const BOOKS_DIR = path.join(import.meta.dirname, 'books');
+
 // Accepted and rejected solutions per lesson: variants/<course>/<slug>/, and
 // variants/<course>/<language>/<slug>/ on a multi-language course.
 export const VARIANTS_DIR = path.join(import.meta.dirname, 'variants');
