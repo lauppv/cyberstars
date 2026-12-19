@@ -21,7 +21,7 @@ void loop() {
   delay(15);
 }
 
-// Dusty's wheels: see "Dusty's wheels" in the lesson
+// Dusty's wheels, from the first lesson
 
 void forward() {
   wheels(HIGH, HIGH);
