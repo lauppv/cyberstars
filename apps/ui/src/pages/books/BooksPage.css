@@ -377,7 +377,9 @@
 }
 
 /* The page: what doesn't fit goes to the next one, and a block taller than
-   the page, alone on its own, scrolls */
+   the page, alone on its own, scrolls. The scrollbar's room is kept on every
+   page, so one that scrolls is as wide as the rest and its pages, and the
+   book's, are not counted again */
 .chapter-text {
   flex: 1;
   min-height: 0;
@@ -386,6 +388,7 @@
   margin: 0 auto;
   padding: 28px 24px 16px;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   overscroll-behavior: contain;
   touch-action: pan-y pinch-zoom;
 }

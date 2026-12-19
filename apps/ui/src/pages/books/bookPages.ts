@@ -8,18 +8,30 @@ export interface PageBox {
 
 // How many pages each chapter takes in a box of that size, counted once a
 // visit: the page numbers run through the whole book (x/300), and a page
-// differs between a phone and a laptop
-const counted = new Map<string, number>();
+// differs between a phone and a laptop. Only the last few sizes are kept (a
+// phone turned, the tutor opened and closed), not every one a window dragged
+// wider went through
+const SIZES_KEPT = 4;
+const counted = new Map<string, Map<string, number>>();
 
-const keyOf = (book: string, chapter: string, box: PageBox) =>
-  `${book}/${chapter}@${box.width}x${box.height}`;
+const sizeOf = (box: PageBox) => `${box.width}x${box.height}`;
 
 export function pagesOf(book: string, chapter: string, box: PageBox): number | undefined {
-  return counted.get(keyOf(book, chapter, box));
+  return counted.get(sizeOf(box))?.get(`${book}/${chapter}`);
 }
 
 export function rememberPages(book: string, chapter: string, box: PageBox, pages: number) {
-  counted.set(keyOf(book, chapter, box), pages);
+  const size = sizeOf(box);
+  let chapters = counted.get(size);
+  if (chapters) {
+    // The size used last is the newest
+    counted.delete(size);
+  } else {
+    chapters = new Map();
+    if (counted.size >= SIZES_KEPT) counted.delete(counted.keys().next().value!);
+  }
+  counted.set(size, chapters);
+  chapters.set(`${book}/${chapter}`, pages);
 }
 
 // Only for the tests: forget every chapter counted

@@ -43,6 +43,10 @@ export interface ChapterState {
   block?: number;
 }
 
+// How long the text's box must keep its size before the book's pages are
+// counted again (a window dragged wider goes through many)
+const BOX_DELAY_MS = 300;
+
 // How long the pages must stay still before the place is saved
 const BOOKMARK_DELAY_MS = 1000;
 
@@ -183,8 +187,12 @@ function ChapterReader({
     if (turningTo === at) turningTo = null;
   }, [at]);
 
-  // The page's size, for the pages of the whole book (see PageCounter)
+  // The page's size, for the pages of the whole book (see PageCounter): its
+  // box with the scrollbar's room, as the counter draws the other chapters
   const [box, setBox] = useState<PageBox | null>(null);
+  const boxRef = useRef<PageBox | null>(null);
+  const boxTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(boxTimer.current), []);
   const [, counted] = useReducer((n: number) => n + 1, 0);
 
   const layout = useCallback(() => {
@@ -207,9 +215,18 @@ function ChapterReader({
     showPage(blocks, made[at]);
     setPages(made);
     setPage(at);
-    const size = { width: text.clientWidth, height: text.clientHeight };
+    const size = { width: text.offsetWidth, height: text.offsetHeight };
     rememberPages(book.name, chapter.name, size, made.length);
-    setBox((was) => (was && was.width === size.width && was.height === size.height ? was : size));
+    // The first size at once, a new one once it stays
+    clearTimeout(boxTimer.current);
+    const was = boxRef.current;
+    if (was && was.width === size.width && was.height === size.height) return;
+    const keep = () => {
+      boxRef.current = size;
+      setBox(size);
+    };
+    if (was) boxTimer.current = setTimeout(keep, BOX_DELAY_MS);
+    else keep();
   }, [book.name, chapter.name]);
 
   const ready = loaded !== null && loaded !== 'failed';
@@ -401,7 +418,10 @@ function ChapterReader({
   // The page's number in the whole book, once every chapter is counted at
   // this size; until then, or while a chapter fails to load, in the chapter
   const counts = box ? book.chapters.map((c) => pagesOf(book.name, c.name, box)) : [];
-  const allCounted = box !== null && counts.every((n) => n !== undefined);
+  // While a new size waits, this chapter's pages at the old one may not be
+  // the ones shown
+  const allCounted =
+    box !== null && counts.every((n) => n !== undefined) && counts[index] === pages.length;
   const before = counts.slice(0, index).reduce<number>((sum, n) => sum + (n ?? 0), 0);
   const total = counts.reduce<number>((sum, n) => sum + (n ?? 0), 0);
 

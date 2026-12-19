@@ -558,6 +558,13 @@ describe('a chapter in pages', () => {
       return this.tagName === 'ARTICLE' ? 100 : 0;
     });
     vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(() => width);
+    // The box with the scrollbar's room, which the book's pages are counted by
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      return this.tagName === 'ARTICLE' ? 100 : 0;
+    });
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(() => width);
     vi.stubGlobal(
       'ResizeObserver',
       class {
@@ -612,6 +619,43 @@ describe('a chapter in pages', () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it('counts the book again only once a new size stays', async () => {
+    forgetPages();
+    h.counter = true;
+    open('/books/py-book/two');
+    await screen.findByText('4/9');
+    const fetched = h.chapter.mock.calls.length;
+    vi.useFakeTimers();
+    try {
+      for (const w of [590, 580, 400]) {
+        width = w;
+        act(() => resized?.());
+        act(() => vi.advanceTimersByTime(100));
+      }
+      expect(h.chapter).toHaveBeenCalledTimes(fetched);
+      act(() => vi.advanceTimersByTime(300));
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(await screen.findByText('4/9')).toBeInTheDocument();
+    expect(h.chapter).toHaveBeenCalledTimes(fetched + 2);
+    expect(pagesOf('py-book', 'one', { width: 400, height: 100 })).toBe(3);
+    expect(pagesOf('py-book', 'one', { width: 590, height: 100 })).toBeUndefined();
+  });
+
+  it('keeps the pages of the last four sizes only', () => {
+    forgetPages();
+    for (const width of [1, 2, 3, 4, 5])
+      rememberPages('py-book', 'one', { width, height: 9 }, width);
+    expect(pagesOf('py-book', 'one', { width: 1, height: 9 })).toBeUndefined();
+    expect(pagesOf('py-book', 'one', { width: 5, height: 9 })).toBe(5);
+    // A size counted again is the newest
+    rememberPages('py-book', 'two', { width: 2, height: 9 }, 1);
+    rememberPages('py-book', 'one', { width: 6, height: 9 }, 6);
+    expect(pagesOf('py-book', 'one', { width: 2, height: 9 })).toBe(2);
+    expect(pagesOf('py-book', 'one', { width: 3, height: 9 })).toBeUndefined();
   });
 
   it('shows a page at a time, a heading with the text under it', async () => {
