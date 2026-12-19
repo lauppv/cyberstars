@@ -1,0 +1,30 @@
+{
+  "title": "Eloquent JavaScript",
+  "translators": ["echipa CyberStars, cu ajutorul AI"],
+  "date": "2026-12-19",
+  "changes": "transformată în pagini web; exemplele nu se pot rula aici; fiecare linie de pauză scrisă cu o virgulă sau un punct",
+  "chapters": {
+    "introduction": "Introducere",
+    "values-types-and-operators": "Valori, tipuri și operatori",
+    "program-structure": "Structura programului",
+    "functions": "Funcții",
+    "data-structures-objects-and-arrays": "Structuri de date: obiecte și array-uri",
+    "higher-order-functions": "Funcții de ordin superior",
+    "the-secret-life-of-objects": "Viața secretă a obiectelor",
+    "project-a-robot": "Proiect: un robot",
+    "bugs-and-errors": "Buguri și erori",
+    "regular-expressions": "Expresii regulate",
+    "modules": "Module",
+    "asynchronous-programming": "Programare asincronă",
+    "project-a-programming-language": "Proiect: un limbaj de programare",
+    "javascript-and-the-browser": "JavaScript și browserul",
+    "the-document-object-model": "Document Object Model (DOM)",
+    "handling-events": "Tratarea evenimentelor",
+    "project-a-platform-game": "Proiect: un joc de platforme",
+    "drawing-on-canvas": "Desenarea pe canvas",
+    "http-and-forms": "HTTP și formulare",
+    "project-a-pixel-art-editor": "Proiect: un editor de pixel art",
+    "nodejs": "Node.js",
+    "project-skill-sharing-website": "Proiect: un site pentru împărtășit cunoștințe"
+  }
+}
