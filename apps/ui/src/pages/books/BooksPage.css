@@ -586,6 +586,12 @@
   background: var(--surface);
 }
 
+/* GitHub's tables always have a header: a book's table without one has
+   its header cells empty, and shows no header row */
+.book-table thead:not(:has(th:not(:empty))) {
+  display: none;
+}
+
 /* Pictures with their caption */
 .book-figure {
   text-align: center;
