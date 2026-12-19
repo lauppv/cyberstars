@@ -45,6 +45,7 @@ light, a motor, a sensor. Your program can put electricity on a pin or take it a
 That is how code moves things in the real world.
 
 ```chip
+
 ```
 
 Dusty's chip sits on a board called Arduino Uno, which you can buy in a shop. The same
