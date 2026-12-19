@@ -397,6 +397,16 @@
   border-top: 1px solid var(--border);
 }
 
+/* A chapter drawn out of sight to count its pages */
+.chapter-counter {
+  position: fixed;
+  top: 0;
+  left: -100000px;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+}
+
 .chapter-page {
   min-width: 8em;
   text-align: center;

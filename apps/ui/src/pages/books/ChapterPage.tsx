@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
@@ -25,6 +25,8 @@ import { fetchChapter, saveBookmark, type Bookmark } from '../../services/booksS
 import { NotFoundPage } from '../NotFoundPage';
 import { BookSources } from './BookSources';
 import { partsOf } from './bookParts';
+import { PageCounter } from './PageCounter';
+import { pagesOf, rememberPages, type PageBox } from './bookPages';
 import { ChapterAside, type AsideTarget } from './ChapterAside';
 import { canReadBooks, useBooks } from './useBooks';
 import './BooksPage.css';
@@ -181,6 +183,10 @@ function ChapterReader({
     if (turningTo === at) turningTo = null;
   }, [at]);
 
+  // The page's size, for the pages of the whole book (see PageCounter)
+  const [box, setBox] = useState<PageBox | null>(null);
+  const [, counted] = useReducer((n: number) => n + 1, 0);
+
   const layout = useCallback(() => {
     const text = textRef.current;
     if (!text) return;
@@ -201,7 +207,10 @@ function ChapterReader({
     showPage(blocks, made[at]);
     setPages(made);
     setPage(at);
-  }, []);
+    const size = { width: text.clientWidth, height: text.clientHeight };
+    rememberPages(book.name, chapter.name, size, made.length);
+    setBox((was) => (was && was.width === size.width && was.height === size.height ? was : size));
+  }, [book.name, chapter.name]);
 
   const ready = loaded !== null && loaded !== 'failed';
 
@@ -389,6 +398,13 @@ function ChapterReader({
     else goPrevious();
   };
 
+  // The page's number in the whole book, once every chapter is counted at
+  // this size
+  const counts = box ? book.chapters.map((c) => pagesOf(book.name, c.name, box)) : [];
+  const allCounted = box !== null && counts.every((n) => n !== undefined);
+  const before = counts.slice(0, index).reduce<number>((sum, n) => sum + (n ?? 0), 0);
+  const total = counts.reduce<number>((sum, n) => sum + (n ?? 0), 0);
+
   const atStart = page === 0 && !previous;
   const atEnd = page >= pages.length - 1 && !next;
 
@@ -475,7 +491,9 @@ function ChapterReader({
                   <ChevronLeft size={16} aria-hidden="true" />
                 </button>
                 <span className="chapter-page" aria-live="polite">
-                  {t('books.pageOf', { page: page + 1, pages: Math.max(pages.length, 1) })}
+                  {allCounted
+                    ? t('books.pageOf', { page: before + page + 1, pages: total })
+                    : t('books.pageOf', { page: '…', pages: '…' })}
                 </span>
                 <button
                   type="button"
@@ -492,6 +510,7 @@ function ChapterReader({
             </>
           )}
         </div>
+        {ready && box && !allCounted && <PageCounter book={book} box={box} onCounted={counted} />}
         {aside && (
           <ChapterAside
             book={book}
