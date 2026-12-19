@@ -1027,6 +1027,8 @@ async function main() {
   const texts = new Map<string, string>();
   const problems: string[] = [];
   for (const chapter of chapters) {
+    // A chapter's word check knows only the words its own soft hyphens split
+    converter.split = new Set();
     converter.cuts = new Map((LISTING_CUTS[chapter.name] ?? []).map((cut) => [cut, 0]));
     const markdown = `# ${chapter.heading}\n\n${converter.blocks(chapter.nodes, pictures).join('\n\n')}\n`;
     for (const [cut, found] of converter.cuts)
