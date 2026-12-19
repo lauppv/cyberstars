@@ -1028,6 +1028,13 @@
       "WARNING": "Atenție",
       "CAUTION": "Ai grijă"
     },
+    "demo": {
+      "code": "Cod",
+      "html": "HTML",
+      "css": "CSS",
+      "reset": "Pune codul înapoi",
+      "page": "Ce văd utilizatorii"
+    },
     "footnotes": "Note de subsol",
     "footnoteBack": "Înapoi la text",
     "contents": "Cuprins",

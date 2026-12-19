@@ -562,6 +562,106 @@
   color: #abb2bf;
 }
 
+/* A live example: its code in tabs over the page it makes. Its height comes
+   from its lines alone (BookDemoBlock), so the pages are shared out the same
+   before and after the editor and the page load */
+.book-demo {
+  --demo-bar: 34px;
+  --demo-line: 20px;
+  --demo-frame: 18rem;
+  display: flex;
+  flex-direction: column;
+  height: calc(
+    var(--demo-bar) + var(--demo-lines) * var(--demo-line) + 16px + var(--demo-frame) + 2px
+  );
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--glass);
+}
+
+.book-demo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  height: var(--demo-bar);
+  padding: 0 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.book-demo-tabs {
+  display: flex;
+  gap: 2px;
+}
+
+.book-demo-tab {
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--text3);
+}
+
+.book-demo-tab[aria-selected='true'] {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.book-demo-reset {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  color: var(--text2);
+}
+
+.book-demo-reset:disabled {
+  opacity: 0.4;
+}
+
+.book-demo-code {
+  flex-shrink: 0;
+  height: calc(var(--demo-lines) * var(--demo-line) + 16px);
+  overflow: auto;
+  border-bottom: 1px solid var(--border);
+}
+
+.book-demo-code .cm-line {
+  line-height: var(--demo-line);
+}
+
+.book-demo-page {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* As wide as the text, made narrower by its corner as the book asks */
+.book-demo-frame {
+  display: block;
+  width: 100%;
+  min-width: 120px;
+  max-width: 100%;
+  height: 100%;
+  border: none;
+  background: white;
+  resize: horizontal;
+  overflow: auto;
+}
+
+.book-demo-note {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--text2);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
 /* Tables scroll sideways when wider than the page */
 .book-table {
   overflow-x: auto;
