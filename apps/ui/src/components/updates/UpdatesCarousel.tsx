@@ -63,9 +63,10 @@ export function UpdatesCarousel({
   return (
     <>
       {/* The content lies over the card, so beside other cards it takes the row's
-        height and never makes it taller; alone it keeps its own */}
+        height and never makes it taller; alone it keeps its own. Brief, it
+        doesn't clip, so the focus rings of the slide and the arrows show whole */}
       <section
-        className={`relative overflow-hidden ${brief ? '' : `h-[240px] @3xl:h-auto @3xl:min-h-[240px] panel rounded-[var(--radius-lg)] ${total > 0 ? 'card-glow' : ''}`}`}
+        className={`relative ${brief ? '' : `overflow-hidden h-[240px] @3xl:h-auto @3xl:min-h-[240px] panel rounded-[var(--radius-lg)] ${total > 0 ? 'card-glow' : ''}`}`}
         aria-roledescription="carousel"
         aria-label={t('home.updates.title')}
         onClick={(e) => {
