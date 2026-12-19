@@ -16,13 +16,6 @@ const updates = [
   update(2, 'Web Development in Romanian', 'The whole course.\n\nAll 9 parts.'),
   update(1, 'Search in Messages', 'Find a conversation by name.', 'search'),
 ];
-// Which update the card shows: the dot that is current, counted from 1
-const shown = () =>
-  screen
-    .getAllByRole('button')
-    .filter((b) => b.hasAttribute('aria-current'))
-    .findIndex((b) => b.getAttribute('aria-current') === 'true') + 1;
-
 const show = (list = updates, lang: 'en' | 'ro' = 'en') =>
   render(<UpdatesCarousel updates={list} lang={lang} empty="Nothing new." />);
 
@@ -44,10 +37,10 @@ describe('UpdatesCarousel', () => {
     expect(screen.queryByLabelText('Next')).toBeNull();
   });
 
-  it('shows the first update with New, its dot current', () => {
+  it('shows the first update with New and where it stands', () => {
     show();
     expect(screen.getByText('New')).toBeInTheDocument();
-    expect(shown()).toBe(1);
+    expect(screen.getByText('1 / 2')).toBeInTheDocument();
     expect(screen.getByLabelText('Previous')).toBeDisabled();
     expect(screen.getByText('All 9 parts.')).toBeInTheDocument();
   });
@@ -55,10 +48,10 @@ describe('UpdatesCarousel', () => {
   it('turns to the next update with the arrow, the dots and a swipe', () => {
     show();
     fireEvent.click(screen.getByLabelText('Next'));
-    expect(shown()).toBe(2);
+    expect(screen.getByText('2 / 2')).toBeInTheDocument();
     expect(screen.getByLabelText('Next')).toBeDisabled();
     fireEvent.click(screen.getByRole('button', { name: 'Web Development in Romanian' }));
-    expect(shown()).toBe(1);
+    expect(screen.getByText('1 / 2')).toBeInTheDocument();
 
     // The shown update's box comes before its dot
     const [viewport] = screen.getAllByRole('button', { name: 'Web Development in Romanian' });
@@ -66,7 +59,7 @@ describe('UpdatesCarousel', () => {
     fireEvent.pointerDown(viewport, { clientX: 200, pointerId: 1 });
     fireEvent.pointerMove(viewport, { clientX: 100, pointerId: 1 });
     fireEvent.pointerUp(viewport, { clientX: 100, pointerId: 1 });
-    expect(shown()).toBe(2);
+    expect(screen.getByText('2 / 2')).toBeInTheDocument();
     // The click a swipe ends in opens nothing
     fireEvent.click(viewport);
     expect(screen.queryByRole('dialog')).toBeNull();
@@ -91,5 +84,6 @@ describe('UpdatesCarousel', () => {
     show([updates[0]], 'ro');
     expect(screen.getByText('Web Development in Romanian RO')).toBeInTheDocument();
     expect(screen.getByText('8 dec.')).toBeInTheDocument();
+    expect(screen.queryByText('1 / 1')).toBeNull();
   });
 });
