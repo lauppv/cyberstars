@@ -6,6 +6,7 @@ import {
   measure,
   pageOf,
   paginate,
+  sectionOf,
   showPage,
 } from './pagination';
 
@@ -144,5 +145,28 @@ describe('blockOfId and keepsWithNext', () => {
   it('keeps headings with what follows them', () => {
     const el = text('<h3>h</h3><p>p</p>');
     expect(blocksOf(el).map(keepsWithNext)).toEqual([true, false]);
+  });
+});
+
+describe('sectionOf', () => {
+  const el = () =>
+    text(
+      '<h1 id="top">t</h1><p>a</p><h2 id="one">1</h2><p>b</p><h3 id="deep">d</h3><p>c</p><h2 id="two">2</h2><figure><img id="pic"></figure><section><p id="fn">f</p></section>',
+    );
+
+  it('runs from a heading to the next of its level or above', () => {
+    const blocks = [...el().children] as HTMLElement[];
+    expect(sectionOf(blocks, 'one')).toEqual({ start: 2, end: 6 });
+    expect(sectionOf(blocks, 'deep')).toEqual({ start: 4, end: 6 });
+    expect(sectionOf(blocks, 'two')).toEqual({ start: 6, end: 9 });
+    expect(sectionOf(blocks, 'top')).toEqual({ start: 0, end: 9 });
+  });
+
+  it('takes the block of any other id, and the whole text without one', () => {
+    const blocks = [...el().children] as HTMLElement[];
+    expect(sectionOf(blocks, 'pic')).toEqual({ start: 7, end: 8 });
+    expect(sectionOf(blocks, 'fn')).toEqual({ start: 8, end: 9 });
+    expect(sectionOf(blocks, undefined)).toEqual({ start: 0, end: 9 });
+    expect(sectionOf(blocks, 'nowhere')).toEqual({ start: 0, end: 9 });
   });
 });

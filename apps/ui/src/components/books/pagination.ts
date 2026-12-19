@@ -113,3 +113,24 @@ export function blockOfId(blocks: readonly HTMLElement[], id: string): number {
   const selector = `[id="${id.replace(/["\\]/g, '\\$&')}"]`;
   return blocks.findIndex((block) => block.id === id || block.querySelector(selector) !== null);
 }
+
+// The blocks a section takes, for a look at it beside the page: from the
+// heading with that id to the next heading of its level or above, the block
+// holding the id for anything else (a picture, a footnote), every block
+// without an id or for one the text doesn't have
+export function sectionOf(blocks: readonly HTMLElement[], id: string | undefined): Page {
+  const all = { start: 0, end: blocks.length };
+  if (id === undefined) return all;
+  const start = blockOfId(blocks, id);
+  if (start === -1) return all;
+  const level = headingLevel(blocks[start]);
+  if (level === null || blocks[start].id !== id) return { start, end: start + 1 };
+  let end = start + 1;
+  while (end < blocks.length && (headingLevel(blocks[end]) ?? 7) > level) end++;
+  return { start, end };
+}
+
+function headingLevel(block: HTMLElement): number | null {
+  const match = /^H([1-6])$/.exec(block.tagName);
+  return match ? Number(match[1]) : null;
+}
