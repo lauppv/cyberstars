@@ -22,6 +22,10 @@ export const APP_ONLY_PATHS = [
   '/rules',
   '/support',
   '/laniakea',
+  // The books and their chapters: not pre-rendered yet
+  '/books',
+  '/books/:book',
+  '/books/:book/:chapter',
   ...(PREVIEW_FEATURES.projects ? PROJECT_PATHS : []),
   '/admin',
   // The web courses' card: a list of courses, each with its own pre-rendered page

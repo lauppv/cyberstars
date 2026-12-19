@@ -8,6 +8,7 @@
     "leaderboard": "Leaderboard",
     "messages": "Messages",
     "almanac": "Almanac",
+    "books": "Books",
     "laniakea": "Laniakea"
   },
   "sidebar": {
@@ -957,6 +958,46 @@
     "pages": "Pages",
     "previousPage": "Previous page",
     "nextPage": "Next page"
+  },
+  "books": {
+    "sources": "Sources",
+    "source": {
+      "book": "Book",
+      "edition": "edition {{edition}}",
+      "authors_one": "Author",
+      "authors_other": "Authors",
+      "illustrators_one": "Illustrator",
+      "illustrators_other": "Illustrators",
+      "licence": "Licence",
+      "original": "Original",
+      "originalChapter": "This chapter in the original",
+      "originalBook": "The original book",
+      "changes": "What we changed"
+    },
+    "note": {
+      "NOTE": "Note",
+      "TIP": "Tip",
+      "IMPORTANT": "Important",
+      "WARNING": "Warning",
+      "CAUTION": "Caution"
+    },
+    "footnotes": "Footnotes",
+    "footnoteBack": "Back to the text",
+    "contents": "Contents",
+    "start": "Start reading",
+    "none": "No books yet.",
+    "loadFailed": "The books could not be loaded.",
+    "chapterFailed": "This chapter could not be loaded.",
+    "retry": "Try again",
+    "pages": "Pages",
+    "pageOf": "Page {{page}} of {{pages}}",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "previousChapter": "Previous chapter",
+    "nextChapter": "Next chapter",
+    "aside": "{{chapter}}, beside the page",
+    "openChapter": "Open the chapter",
+    "closeAside": "Close"
   },
   "lesson": {
     "difficulty": {

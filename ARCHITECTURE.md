@@ -104,6 +104,8 @@ Not API routes: static files generated from `packages/content/` at build time in
 | `/lessons/:courseKey/ro/:slug.md`   | Its Romanian copy, falling back to English       |
 | `/lessons/:courseKey/:language/...` | The same per language on a multi-language course |
 | `/almanac/...`                      | Almanac cards and articles, with `ro/` copies    |
+| `/books/index.json`                 | Every book's `book.json`, with its name          |
+| `/books/:book/:chapter.md`          | A book's chapter, its pictures beside it         |
 
 ### Web lessons and the practice API
 

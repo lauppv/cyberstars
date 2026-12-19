@@ -1,0 +1,157 @@
+import { memo, useContext } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import ReactMarkdown from 'react-markdown';
+import type { Components, Options } from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import { Link } from 'react-router';
+import { useTranslation } from 'react-i18next';
+import type { Element, ElementContent } from 'hast';
+import { HighlightedCode } from '../code/HighlightedCode';
+import { remarkBook, type BookNoteKind } from './remarkBook';
+import { BookLinkContext } from './bookLinks';
+
+// What a book that turns math on adds: remark-math and rehype-katex, loaded
+// with KaTeX's styles only for such a book (bookMath.ts)
+export interface BookMath {
+  remark: NonNullable<Options['remarkPlugins']>[number];
+  rehype: NonNullable<Options['rehypePlugins']>[number];
+}
+
+function textOf(node: ElementContent): string {
+  if (node.type === 'text') return node.value;
+  if (node.type === 'element') return node.children.map(textOf).join('');
+  return '';
+}
+
+// A code listing as the book has it: read-only, in the editor's colours, with
+// its title over it and its line numbers beside it when the book gives them
+function BookCode({
+  code,
+  lang,
+  start,
+  title,
+}: {
+  code: string;
+  lang: string;
+  start?: number;
+  title?: string;
+}) {
+  const lines = code.split('\n').length;
+  return (
+    <figure className="book-code">
+      {title !== undefined && <figcaption className="book-code-title">{title}</figcaption>}
+      <div className="book-code-body">
+        {start !== undefined && (
+          <pre className="book-code-numbers" aria-hidden="true">
+            {Array.from({ length: lines }, (_, i) => start + i).join('\n')}
+          </pre>
+        )}
+        <pre className="book-code-text">
+          <HighlightedCode lang={lang} code={code} />
+        </pre>
+      </div>
+    </figure>
+  );
+}
+
+function NoteTitle({ kind, children }: { kind: BookNoteKind; children: ReactNode }) {
+  const { t } = useTranslation();
+  const empty = Array.isArray(children) ? children.length === 0 : children == null;
+  return <p className="book-note-title">{empty ? t(`books.note.${kind}`) : children}</p>;
+}
+
+// A link inside the book: whoever draws the text may take a plain click on it
+// (BookLinkContext), as the reader does to show another chapter beside this
+// one; a click with a key held, for a new tab, stays the browser's
+function BookLink({
+  href,
+  children,
+  ...rest
+}: { href: string; children?: ReactNode } & Omit<ComponentProps<'a'>, 'href'>) {
+  const onLink = useContext(BookLinkContext);
+  return (
+    <Link
+      {...rest}
+      to={href}
+      onClick={(e) => {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (onLink?.(href)) e.preventDefault();
+      }}
+    >
+      {children}
+    </Link>
+  );
+}
+
+const components: Components = {
+  pre({ node }) {
+    const code = node?.children[0];
+    if (code?.type !== 'element' || code.tagName !== 'code') return <pre />;
+    const props = (code as Element).properties;
+    return (
+      <BookCode
+        code={textOf(code).replace(/\n$/, '')}
+        lang={String(props.dataLang ?? 'text')}
+        start={props.dataStart === undefined ? undefined : Number(props.dataStart)}
+        title={props.dataTitle === undefined ? undefined : String(props.dataTitle)}
+      />
+    );
+  },
+  p({ node, children, ...rest }) {
+    const kind = node?.properties.dataNote as BookNoteKind | undefined;
+    if (kind) return <NoteTitle kind={kind}>{children}</NoteTitle>;
+    return <p {...rest}>{children}</p>;
+  },
+  a({ href = '', children, node: _node, ...rest }) {
+    if (href.startsWith('#') || (href.startsWith('/') && !href.startsWith('//'))) {
+      return (
+        <BookLink {...rest} href={href}>
+          {children}
+        </BookLink>
+      );
+    }
+    return (
+      <a {...rest} href={href} target="_blank" rel="noreferrer">
+        {children}
+      </a>
+    );
+  },
+  img({ node: _node, ...rest }) {
+    return <img {...rest} />;
+  },
+  table({ node: _node, children, ...rest }) {
+    return (
+      <div className="book-table">
+        <table {...rest}>{children}</table>
+      </div>
+    );
+  },
+};
+
+// A chapter's text as the book writes it: GitHub Markdown with notes, figures,
+// footnotes and task lists (shown, not saved), math when the book turns it
+// on, and code that never runs. It knows nothing of the lessons' blocks.
+export const BookText = memo(function BookText({
+  text,
+  book,
+  math,
+}: {
+  text: string;
+  book: string;
+  math?: BookMath;
+}) {
+  const { t } = useTranslation();
+  return (
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm, ...(math ? [math.remark] : []), [remarkBook, { book }]]}
+      rehypePlugins={math ? [math.rehype] : []}
+      remarkRehypeOptions={{
+        footnoteLabel: t('books.footnotes'),
+        footnoteBackLabel: t('books.footnoteBack'),
+      }}
+      components={components}
+    >
+      {text}
+    </ReactMarkdown>
+  );
+});

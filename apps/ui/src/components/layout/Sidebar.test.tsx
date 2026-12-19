@@ -7,7 +7,7 @@ const h = vi.hoisted(() => ({
   logout: vi.fn(),
   canAccess: vi.fn((..._a: unknown[]) => true),
   // Launched (false) or still in preview (true)
-  preview: { webDevelopment: false, projects: false } as Record<string, boolean>,
+  preview: { webDevelopment: false, projects: false, books: false } as Record<string, boolean>,
   // Whether a course's card on Courses says New or New lessons
   coursesNew: false,
   auth: {
@@ -69,6 +69,7 @@ beforeEach(() => {
   h.canAccess.mockReturnValue(true);
   h.preview.webDevelopment = false;
   h.preview.projects = false;
+  h.preview.books = false;
   h.coursesNew = false;
   h.auth = { user: null };
   h.messages = { enabled: true, totalUnread: 0 };
@@ -79,7 +80,7 @@ beforeEach(() => {
 });
 
 describe('Sidebar', () => {
-  it('shows a guest only Courses, Algorithms, Projects, the Almanac and a sign in link', () => {
+  it('shows a guest only Courses, Algorithms, Projects, the Almanac, the Books and a sign in link', () => {
     renderSidebar();
     const links = screen
       .getAllByRole('link')
@@ -91,6 +92,7 @@ describe('Sidebar', () => {
       'Algorithms',
       'Projects',
       'Almanac',
+      'Books',
       'Sign in',
     ]);
   });
@@ -114,7 +116,7 @@ describe('Sidebar', () => {
     );
     expect(groups).toEqual([
       ['Dashboard', 'Courses', 'Algorithms', 'Projects', 'Progress'],
-      ['Almanac', 'LaniakeaBeta', 'Leaderboard'],
+      ['Almanac', 'Books', 'LaniakeaBeta', 'Leaderboard'],
       ['Messages', 'Connections'],
       ['Tutor'],
     ]);
@@ -234,9 +236,11 @@ describe('Sidebar', () => {
     h.messages = { enabled: false, totalUnread: 0 };
     h.canAccess.mockReturnValue(false);
     renderSidebar();
-    expect(screen.queryByRole('link', { name: /Messages|Leaderboard|Connections/ })).toBeNull();
+    expect(
+      screen.queryByRole('link', { name: /Messages|Leaderboard|Connections|Books/ }),
+    ).toBeNull();
     expect(screen.queryByRole('button', { name: 'Tutor' })).toBeNull();
-    expect(screen.getAllByText('Coming soon')).toHaveLength(5);
+    expect(screen.getAllByText('Coming soon')).toHaveLength(6);
   });
 
   it.each([
@@ -249,6 +253,34 @@ describe('Sidebar', () => {
     expect(h.canAccess).toHaveBeenCalledWith('projects', user?.role, expect.any(Boolean));
     expect(screen.queryByRole('link', { name: /Projects/ })).toBeNull();
     expect(screen.getByText('Projects').parentElement).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  it.each([
+    ['a student', USER],
+    ['a guest', null],
+  ])('lists the Books as coming soon to %s the feature rule keeps out', (_who, user) => {
+    h.auth = { user };
+    h.canAccess.mockImplementation((key) => key !== 'books');
+    renderSidebar();
+    expect(h.canAccess).toHaveBeenCalledWith('books', user?.role, expect.any(Boolean));
+    expect(screen.queryByRole('link', { name: /Books/ })).toBeNull();
+    const row = screen.getByText('Books').parentElement;
+    expect(row).toHaveAttribute('aria-disabled', 'true');
+    expect(row).toHaveTextContent(/^BooksComing soon$/);
+  });
+
+  it('opens the Books, still coming soon in preview, to whoever the feature rule lets in', () => {
+    h.preview.books = true;
+    h.auth = { user: { ...USER, role: 'ADMIN' } };
+    renderSidebar();
+    const link = screen.getByRole('link', { name: /Books/ });
+    expect(link).toHaveAttribute('href', '/books');
+    expect(link).toHaveTextContent(/^BooksComing soon$/);
+  });
+
+  it('leads to the Books with no mark once they launch', () => {
+    renderSidebar();
+    expect(screen.getByRole('link', { name: 'Books' })).toHaveAttribute('href', '/books');
   });
 
   it('opens Projects, still coming soon in preview, to whoever the feature rule lets in', () => {

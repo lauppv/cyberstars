@@ -25,6 +25,7 @@ function renderAt(path: string) {
           <Route path="/algorithms/:lang" element={<span>algorithms</span>} />
           <Route path="/lesson/:category/:lesson" element={<span>lesson</span>} />
           <Route path="/almanac" element={<span>almanac</span>} />
+          <Route path="/books/:book/:chapter" element={<span>chapter</span>} />
           <Route path="/projects" element={<span>projects</span>} />
           <Route path="/projects/:language/:slug" element={<span>project</span>} />
           <Route path="/messages" element={<span>messages</span>} />
@@ -42,6 +43,7 @@ describe('GuestGate', () => {
     ['/algorithms/python', 'algorithms'],
     ['/lesson/python/print', 'lesson'],
     ['/almanac', 'almanac'],
+    ['/books/sample-book/counting-in-binary', 'chapter'],
     ['/projects', 'projects'],
     ['/projects/python/library-desk', 'project'],
     ['/confirm-email?token=x', 'confirm email'],

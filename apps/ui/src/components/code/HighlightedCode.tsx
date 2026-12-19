@@ -3,19 +3,35 @@ import { highlightCode, tagHighlighter, tags as t } from '@lezer/highlight';
 import { parser as cpp } from '@lezer/cpp';
 import { parser as java } from '@lezer/java';
 import { parser as python } from '@lezer/python';
+import { StreamLanguage } from '@codemirror/language';
+import { shell } from '@codemirror/legacy-modes/mode/shell';
+import { cssLanguage } from '@codemirror/lang-css';
+import { htmlLanguage } from '@codemirror/lang-html';
+import { javascriptLanguage } from '@codemirror/lang-javascript';
 
-// The parsers the editor reads each course's code with, by the names an answer
-// can give a code block
-const PARSERS: Record<string, typeof python> = {
+const sh = StreamLanguage.define(shell).parser;
+
+// The parsers the editor reads each course's code with, by the names a code
+// block can give its language
+const PARSERS: Record<string, Pick<typeof python, 'parse'>> = {
   python,
   py: python,
   java,
   c: cpp,
   cpp,
   'c++': cpp,
+  arduino: cpp,
+  ino: cpp,
+  javascript: javascriptLanguage.parser,
+  js: javascriptLanguage.parser,
+  html: htmlLanguage.parser,
+  css: cssLanguage.parser,
+  bash: sh,
+  sh,
+  shell: sh,
 };
 
-// oneDark's own tag groups, coloured in index.css, so an answer's code reads
+// oneDark's own tag groups, coloured in index.css (.tok-*), so the code reads
 // like the editor's
 const highlighter = tagHighlighter([
   { tag: t.keyword, class: 'tok-keyword' },
@@ -45,9 +61,9 @@ const highlighter = tagHighlighter([
   { tag: [t.processingInstruction, t.string, t.inserted], class: 'tok-string' },
 ]);
 
-// A code block of an answer in the editor's colours; one in a language the
-// editor doesn't know stays plain
-export function TutorCode({ lang, code }: { lang: string; code: string }) {
+// A block of code in the editor's colours; one in a language the editor
+// doesn't know stays plain
+export function HighlightedCode({ lang, code }: { lang: string; code: string }) {
   const parser = PARSERS[lang.toLowerCase()];
   if (!parser) return <code>{code}</code>;
   const parts: ReactNode[] = [];
