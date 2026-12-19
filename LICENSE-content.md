@@ -18,4 +18,10 @@ Under the following terms:
 
 Full license text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
 
+## Books
+
+The books in `packages/content/books/` are not covered by this license. Each one
+keeps its own, named in its folder's `LICENSE.md` and `book.json` together with
+its authors and source, and shown at the bottom of every chapter.
+
 Copyright (c) 2025 CyberStars
