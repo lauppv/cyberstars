@@ -12,7 +12,7 @@ import { useCurriculum } from '../context/CurriculumContext';
 import { useAllProgress } from '../context/ProgressContext';
 import type { Course } from '@cyberstars/shared/lesson';
 import { useGamification } from '../hooks/useGamification';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Award, BookCheck, Flame } from 'lucide-react';
 import {
   LISTED_COURSE_KEYS,
   isClosedCourse,
@@ -412,7 +412,7 @@ function ProgressRing({ pct, label }: { pct: number; label: string }) {
 
 // The level as a big number beside its title, the XP toward the next one and
 // a bar of it (the XP in its tooltip, the sidebar shows it already), then the
-// days in a row, the lessons done and the badges, each after its emoji; the
+// days in a row, the lessons done and the badges, each after its icon, as the stats had them; the
 // whole of it opens Progress
 function LevelBlock({ streak }: { streak: number | null }) {
   const { t } = useTranslation();
@@ -437,9 +437,20 @@ function LevelBlock({ streak }: { streak: number | null }) {
           <span className="block h-full bg-[var(--accent)]" style={{ width: `${g.xp.xpPct}%` }} />
         </span>
         <span className="flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-[var(--text2)]">
-          {streak !== null && <span>🔥 {t('home.split.streak', { count: streak })}</span>}
-          <span>📚 {t('home.split.lessons', { count: g.totalCompleted })}</span>
-          <span>🏅 {t('home.split.badges', { count: badges })}</span>
+          {streak !== null && (
+            <span className="flex items-center gap-1.5">
+              <Flame size={14} className="text-[var(--accent)]" aria-hidden="true" />
+              {t('home.split.streak', { count: streak })}
+            </span>
+          )}
+          <span className="flex items-center gap-1.5">
+            <BookCheck size={14} className="text-[var(--accent)]" aria-hidden="true" />
+            {t('home.split.lessons', { count: g.totalCompleted })}
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Award size={14} className="text-[var(--accent)]" aria-hidden="true" />
+            {t('home.split.badges', { count: badges })}
+          </span>
         </span>
       </span>
     </Link>
