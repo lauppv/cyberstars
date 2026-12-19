@@ -1,0 +1,55 @@
+{
+  "keep": ["Newton–Raphson", "key–value", "FOOL–SAGE", "state–current", ")–[", "\\]–\\["],
+  "edits": {
+    "introduction": [
+      ["they are just that––tools.", "they are just that, tools."],
+      ["up to—but not including—the item", "up to, but not including, the item"],
+      [
+        "Values are taken—in order, left to right—from the collection",
+        "Values are taken (in order, left to right) from the collection"
+      ],
+      [
+        "**deep equality**–equality by the same value, not the same reference–by overriding",
+        "**deep equality** (equality by the same value, not the same reference) by overriding"
+      ]
+    ],
+    "algorithm-analysis": [
+      [
+        "in the list—or anywhere in the middle it—is",
+        "in the list (or anywhere in the middle it) is"
+      ]
+    ],
+    "basic-data-structures": [
+      [
+        "implement–`size`, `search`, and `remove`–are all",
+        "implement (`size`, `search`, and `remove`) are all"
+      ]
+    ],
+    "recursion": [
+      [
+        "third laws–by making the recursive call and by reducing the problem size–using division.",
+        "third laws, by making the recursive call and by reducing the problem size, using division."
+      ],
+      ["Kanakanak – a town", "Kanakanak, a town"],
+      ["Wassamassaw – a town", "Wassamassaw, a town"],
+      ["poles—a pile of books", "poles. A pile of books"]
+    ],
+    "searching-and-sorting": [
+      [
+        "two items–the list and the item we are looking for–and returns",
+        "two items (the list and the item we are looking for) and returns"
+      ],
+      [
+        "increment of one—in other words, a standard insertion sort.",
+        "increment of one (in other words, a standard insertion sort)."
+      ],
+      [
+        "two position markers—let's call them `left_mark` and `right_mark`—at the beginning",
+        "two position markers (let's call them `left_mark` and `right_mark`) at the beginning"
+      ]
+    ],
+    "graphs-and-graphing-algorithms": [
+      ["many problems— provided we can", "many problems, provided we can"]
+    ]
+  }
+}
