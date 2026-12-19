@@ -779,10 +779,9 @@
     "demo": {
       "open": "Vezi ce vei construi",
       "title": "Ce vei construi",
-      "example": "Acesta e programul terminat. Uită-te cum lucrează cu exemplul, apoi încearcă-l și tu.",
-      "yourTurn": "E rândul tău: scrie în casetă ce ar scrie cel care îl folosește. Termină inputul (Ctrl + D) îi spune că nu mai vine nimic.",
-      "playExample": "Pornește exemplul",
-      "tryIt": "Încearcă-l tu",
+      "intro": "Acesta e programul terminat, deja pornit. Folosește-l cum l-ar folosi cineva: scrie în casetă sau lipește exemplul. Termină inputul (Ctrl + D) îi spune că nu mai vine nimic.",
+      "pasteExample": "Lipește exemplul",
+      "startOver": "Pornește din nou",
       "failed": "Exemplul nu s-a putut încărca. Încearcă din nou."
     }
   },

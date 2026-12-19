@@ -702,10 +702,9 @@
     "demo": {
       "open": "See what you'll build",
       "title": "What you'll build",
-      "example": "This is the finished program. Watch it work through the example, then try it yourself.",
-      "yourTurn": "Your turn: type into the box as its user would. End input (Ctrl + D) tells it nothing more is coming.",
-      "playExample": "Play the example",
-      "tryIt": "Try it yourself",
+      "intro": "This is the finished program, already running. Use it as its user would: type into the box, or paste the example. End input (Ctrl + D) tells it nothing more is coming.",
+      "pasteExample": "Paste the example",
+      "startOver": "Start over",
       "failed": "The example couldn't load. Try again."
     }
   },
