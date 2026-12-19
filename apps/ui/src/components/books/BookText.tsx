@@ -1,5 +1,5 @@
-import { memo } from 'react';
-import type { ReactNode } from 'react';
+import { memo, useContext } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
 import type { Components, Options } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import type { Element, ElementContent } from 'hast';
 import { HighlightedCode } from '../code/HighlightedCode';
 import { remarkBook, type BookNoteKind } from './remarkBook';
+import { BookLinkContext } from './bookLinks';
 
 // What a book that turns math on adds: remark-math and rehype-katex, loaded
 // with KaTeX's styles only for such a book (bookMath.ts)
@@ -59,6 +60,29 @@ function NoteTitle({ kind, children }: { kind: BookNoteKind; children: ReactNode
   return <p className="book-note-title">{empty ? t(`books.note.${kind}`) : children}</p>;
 }
 
+// A link inside the book: whoever draws the text may take a plain click on it
+// (BookLinkContext), as the reader does to show another chapter beside this
+// one; a click with a key held, for a new tab, stays the browser's
+function BookLink({
+  href,
+  children,
+  ...rest
+}: { href: string; children?: ReactNode } & Omit<ComponentProps<'a'>, 'href'>) {
+  const onLink = useContext(BookLinkContext);
+  return (
+    <Link
+      {...rest}
+      to={href}
+      onClick={(e) => {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (onLink?.(href)) e.preventDefault();
+      }}
+    >
+      {children}
+    </Link>
+  );
+}
+
 const components: Components = {
   pre({ node }) {
     const code = node?.children[0];
@@ -81,9 +105,9 @@ const components: Components = {
   a({ href = '', children, node: _node, ...rest }) {
     if (href.startsWith('#') || (href.startsWith('/') && !href.startsWith('//'))) {
       return (
-        <Link {...rest} to={href}>
+        <BookLink {...rest} href={href}>
           {children}
-        </Link>
+        </BookLink>
       );
     }
     return (
