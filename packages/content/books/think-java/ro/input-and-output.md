@@ -177,7 +177,7 @@ Rezultatul este acesta:
 100 in = 254.000000 cm
 ```
 
-Ca și `print`, `printf` nu adaugă un rând nou la final. De aceea stringurile de format se termină adesea cu un caracter de rând nou.
+Ca și `print`, `printf` nu adaugă o linie nouă la final. De aceea stringurile de format se termină adesea cu un caracter de linie nouă.
 
 Specificatorul de format `%d` afișează valori întregi („d” vine de la „decimal”, adică întreg în baza 10). Valorile sunt puse în pereche cu specificatorii de format în ordine, așa că `inch` este afișat cu `%d`, iar `cm` cu `%f`.
 
@@ -373,7 +373,7 @@ Săgeata arată următorul caracter pe care îl va citi `Scanner`. Când rulezi 
 
 ![Diagramă care arată starea fluxului de caractere după ce nextInt a citit valoarea numerică](pictures/hopper2.svg "Un flux de caractere după ce rulează nextInt.")
 
-În acest moment, `nextInt` returnează valoarea `45`. Apoi programul afișează prompt-ul `"What is your name? "` și rulează `nextLine`, care citește caractere până ajunge la un caracter de rând nou. Dar cum următorul caracter este deja un rând nou, `nextLine` returnează stringul gol `""`.
+În acest moment, `nextInt` returnează valoarea `45`. Apoi programul afișează prompt-ul `"What is your name? "` și rulează `nextLine`, care citește caractere până ajunge la un caracter de linie nouă. Dar cum următorul caracter este deja o linie nouă, `nextLine` returnează stringul gol `""`.
 
 Ca să rezolvi problema, ai nevoie de un `nextLine` în plus după `nextInt`:
 
@@ -386,7 +386,7 @@ name = in.nextLine();
 System.out.printf("Hello %s, age %d\n", name, age);
 ```
 
-Tehnica aceasta e des folosită când citești valori `int` sau `double` care stau singure pe linia lor. Întâi citești numărul, apoi citești restul liniei, care e doar un caracter de rând nou.
+Tehnica aceasta e des folosită când citești valori `int` sau `double` care stau singure pe linia lor. Întâi citești numărul, apoi citești restul liniei, care e doar un caracter de linie nouă.
 
 ## 3.11 Vocabular {#311-vocabulary}
 
