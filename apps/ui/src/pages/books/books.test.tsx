@@ -307,6 +307,24 @@ describe('a chapter', () => {
     expect(await screen.findByText('2/3')).toBeInTheDocument();
   });
 
+  it('names the original book under a chapter when every chapter leads to the same page', async () => {
+    const chapters = book('py-book', 'python').chapters.map((c) => ({
+      ...c,
+      original: 'https://source.example/book.php',
+    }));
+    h.books.mockResolvedValue([book('py-book', 'python', { chapters })]);
+    open('/books/py-book/two');
+    await screen.findByRole('heading', { name: 'Chapter two' });
+    const sources = screen.getByRole('region', { name: 'Sources' });
+    expect(within(sources).getByRole('link', { name: 'The original book' })).toHaveAttribute(
+      'href',
+      'https://source.example/book.php',
+    );
+    expect(
+      within(sources).queryByRole('link', { name: 'This chapter in the original' }),
+    ).toBeNull();
+  });
+
   it("lists the book's chapters beside the page, the one being read marked", async () => {
     open('/books/py-book/two');
     await screen.findByRole('heading', { name: 'Chapter two' });
