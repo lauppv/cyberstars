@@ -311,7 +311,7 @@ Un program care alternează în mod repetat între citirea informațiilor de lay
 
 Am văzut că diferitele elemente HTML sunt desenate diferit. Unele sunt afișate ca blocuri, altele inline. Unele adaugă stil. `<strong>` face conținutul îngroșat (bold), iar `<a>` îl face albastru și îl subliniază.
 
-Felul în care un tag `<img>` arată o imagine sau un tag `<a>` face să fie urmat un link când se dă clic pe el e strâns legat de tipul elementului. Dar putem schimba stilul asociat cu un element, cum ar fi culoarea textului sau sublinierea. Iată un exemplu care folosește proprietatea `style`:
+Felul în care un tag `<img>` arată o imagine sau un tag `<a>` face să fie urmat un link când se dă click pe el e strâns legat de tipul elementului. Dar putem schimba stilul asociat cu un element, cum ar fi culoarea textului sau sublinierea. Iată un exemplu care folosește proprietatea `style`:
 
 ```html
 <p><a href=".">Normal link</a></p>

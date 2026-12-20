@@ -146,7 +146,7 @@ Un tag script trebuie mereu închis cu `</script>`, chiar dacă trimite la un fi
 
 Poți încărca module ES (vezi [Capitolul 10](modules.md#es-modules)) în browser dând tagului script un atribut `type="module"`. Astfel de module pot depinde de alte module folosind URL-uri relative la ele însele ca nume de module în declarațiile `import`.
 
-Și unele atribute pot conține un program JavaScript. Tagul `<button>` (care apare ca un buton) suportă un atribut `onclick`. Valoarea atributului va fi rulată de fiecare dată când se dă clic pe buton.
+Și unele atribute pot conține un program JavaScript. Tagul `<button>` (care apare ca un buton) suportă un atribut `onclick`. Valoarea atributului va fi rulată de fiecare dată când se dă click pe buton.
 
 ```html
 <button onclick="alert('Boom!');">DO NOT PRESS</button>
