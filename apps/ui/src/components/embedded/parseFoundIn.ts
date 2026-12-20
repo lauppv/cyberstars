@@ -1,6 +1,8 @@
-// The card that ends an embedded lesson (```found-in): where the part or the
-// idea is used in real life, a line or two, then one to three uses, each
-// with a picture from FOUND_IN_ICONS:
+// How an embedded lesson ends (```found-in): where the part or the idea is
+// used in real life, a line or two, then one to three uses, each named by a
+// picture from FOUND_IN_ICONS. The page no longer draws the picture (#872);
+// the name still has to be one of them, so the lessons stay alike and the
+// pictures can come back without touching them:
 //
 //   ```found-in
 //   The same sensor sits in machines that must not bump into things.
@@ -9,7 +11,7 @@
 //   - drone: A drone keeps its height above the ground.
 //   ```
 //
-// A Romanian lesson translates the words and keeps the pictures. A card that
+// A Romanian lesson translates the words and keeps the names. An ending that
 // doesn't read gets a reason, which the content check prints and the lesson
 // shows the fence as plain text for.
 
