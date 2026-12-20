@@ -563,9 +563,9 @@ export default function WebWorkspace({
           // With the lesson and the code side by side, the side widens to
           // hold 10rem of lesson beside the code, as far as the site keeps
           // room for its buttons. In dev mode the side never takes that
-          // room, whatever it shows (24.5rem: Run, Run Tests, Reset, the menu
-          // and the save line)
-          className={`${view === 'site' ? 'hidden' : 'flex'} @2xl:flex w-full @2xl:w-[var(--split)] @2xl:flex-none ${devMode ? '@2xl:max-w-[calc(100%-24.5rem-6px)]' : ''} ${!bothShown ? 'min-w-0' : filesSplit.closed ? 'min-w-[min(calc(22rem+12px),calc(100%-24.5rem-6px))]' : 'min-w-[min(calc(28rem+12px),calc(100%-24.5rem-6px))]'} flex-col bg-[var(--panel-bg)]`}
+          // room, whatever it shows (26.5rem: Run, Run Tests, the code
+          // size, the menu and the save line)
+          className={`${view === 'site' ? 'hidden' : 'flex'} @2xl:flex w-full @2xl:w-[var(--split)] @2xl:flex-none ${devMode ? '@2xl:max-w-[calc(100%-26.5rem-6px)]' : ''} ${!bothShown ? 'min-w-0' : filesSplit.closed ? 'min-w-[min(calc(22rem+12px),calc(100%-26.5rem-6px))]' : 'min-w-[min(calc(28rem+12px),calc(100%-26.5rem-6px))]'} flex-col bg-[var(--panel-bg)]`}
         >
           <div className="shrink-0 h-12 flex items-center justify-between gap-2 px-3 border-b border-[var(--border)]">
             <div className="hidden @2xl:flex items-center gap-2">
