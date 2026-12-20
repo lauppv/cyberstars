@@ -107,7 +107,7 @@ mai multe tipuri, și din mai multe baze!
 | `strtold` | String în `long double` |
 
 Toate funcțiile astea se folosesc după un tipar asemănător și sunt, pentru
-mulți oameni, prima întâlnire cu pointerii la pointeri! Dar nu-ți face
+mulți oameni, prima întâlnire cu pointerii către pointeri! Dar nu-ți face
 griji – e mai ușor decât pare.
 
 Hai să facem un exemplu în care convertim un string într-un `unsigned
@@ -160,7 +160,7 @@ Bun, toate astea sunt distractive, dar ce caută `NULL`-ul ăla acolo? La ce
 folosește?
 
 Ne ajută să aflăm dacă a apărut o eroare la procesarea string-ului. E un
-pointer la un pointer la un `char`, ceea ce sună înfricoșător, dar nu mai
+pointer către un pointer către un `char`, ceea ce sună înfricoșător, dar nu mai
 e odată ce-ți intră în cap.
 
 Hai să facem un exemplu în care dăm intenționat un număr greșit și vom
@@ -520,9 +520,9 @@ să-l folosesc dacă trebuie.
 
 [^2]: <https://en.wikipedia.org/wiki/ASCII>
 
-[^3]: Trebuie să-i dăm lui `strtoul()` un pointer la `badchar`, altfel n-o
+[^3]: Trebuie să-i dăm lui `strtoul()` un pointer către `badchar`, altfel n-o
     să-l poată modifica în niciun fel pe care să-l vedem noi, la fel cum
-    trebuie să dai unei funcții un pointer la un `int` dacă vrei ca funcția
+    trebuie să dai unei funcții un pointer către un `int` dacă vrei ca funcția
     să poată schimba valoarea acelui `int`.
 
 [^4]: Fiecare caracter are o valoare asociată în orice schemă de

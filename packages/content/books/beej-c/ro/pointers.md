@@ -113,7 +113,7 @@ pointerul ca să accesăm datele însele.
 (Deși încă nu pare deosebit de util, totul devine indispensabil când e
 folosit cu apeluri de funcții. Ai răbdare cu mine până ajungem acolo.)
 
-Deci, dacă avem un `int`, să zicem, și vrem un pointer la el, ce vrem e
+Deci, dacă avem un `int`, să zicem, și vrem un pointer către el, ce vrem e
 un mod de a obține adresa acelui `int`, nu? Până la urmă, pointerul
 conține doar *adresa* datelor. Ce operator crezi că am folosi ca să aflăm
 *adresa* lui `int`?
@@ -162,7 +162,7 @@ And its address is 0x7ffddf7072a4
 Dacă ești curios, acel număr hexazecimal e 140.727.326.896.068 în
 zecimal (baza 10, exact ca cea pe care o folosea bunica). Acesta e indexul
 din memorie la care sunt stocate datele variabilei `i`. E adresa lui `i`.
-E locația lui `i`. E un pointer la `i`.
+E locația lui `i`. E un pointer către `i`.
 
 > **Stai – ai 140 de terabytes de RAM?** Da! Tu n-ai? Dar mint de stau
 > munții; bineînțeles că n-am (în jurul lui 2024). Calculatoarele moderne
@@ -184,7 +184,7 @@ anumită casă, acest număr ne indică unde în memorie putem găsi valoarea
 lui `i`. Arată spre `i`.
 
 Din nou, în general nu ne pasă cu adevărat care e numărul exact al
-adresei. Ne pasă doar că e un pointer la `i`.
+adresei. Ne pasă doar că e un pointer către `i`.
 
 ## 5.2 Tipuri de pointeri {#52-pointer-types}
 
@@ -222,7 +222,7 @@ spre `int`-uri, pentru că e de tipul `int*` (citit „int-pointer”).
 Când faci o atribuire într-o variabilă pointer, tipul din partea dreaptă a
 atribuirii trebuie să fie același cu tipul variabilei pointer. Din
 fericire pentru noi, când iei adresa (`address-of`) unei variabile, tipul
-rezultat e un pointer la tipul acelei variabile, așa că atribuiri ca
+rezultat e un pointer către tipul acelei variabile, așa că atribuiri ca
 următoarea sunt perfecte:
 
 ```c
@@ -234,8 +234,8 @@ p = &i;  // p is assigned the address of i--p now "points to" i
 
 În stânga atribuirii avem o variabilă de tip pointer-la-`int` (`int*`), iar
 în partea dreaptă avem o expresie de tip pointer-la-`int`, pentru că `i`
-e un `int` (pentru că adresa unui `int` îți dă un pointer la `int`).
-Adresa unui lucru poate fi stocată într-un pointer la acel lucru.
+e un `int` (pentru că adresa unui `int` îți dă un pointer către `int`).
+Adresa unui lucru poate fi stocată într-un pointer către acel lucru.
 
 Ai prins? Știu că încă nu prea are mult sens, pentru că n-ai văzut o
 folosire reală a variabilei pointer, dar facem pași mici aici, ca să nu
@@ -250,7 +250,7 @@ altă variabilă arătând spre ea. Rar o să auzi pe cineva din lumea C
 vorbind despre „a se referi” sau despre „referințe”, dar aduc vorba doar
 ca numele acestui operator să aibă puțin mai mult sens.
 
-Când ai un pointer la o variabilă (aproximativ „o referință la o
+Când ai un pointer către o variabilă (aproximativ „o referință la o
 variabilă”), poți folosi variabila originală prin pointer,
 *dereferențiind* pointerul. (Te poți gândi la asta ca la
 „de-pointerizarea” pointerului, dar nimeni nu spune vreodată
@@ -260,7 +260,7 @@ Revenind la analogia noastră, asta seamănă vag cu a te uita la adresa unei
 case și apoi a merge la acea casă.
 
 Acum, ce vreau să spun prin „obții acces la variabila originală”? Ei
-bine, dacă ai o variabilă numită `i` și ai un pointer la `i` numit `p`,
+bine, dacă ai o variabilă numită `i` și ai un pointer către `i` numit `p`,
 poți folosi pointerul dereferențiat `p` *exact ca și cum ar fi variabila
 originală `i`*!
 
@@ -331,7 +331,7 @@ vedea variabila însăși, dar poate foarte bine să dereferențieze un pointer
 la acea variabilă!
 
 E ca și cum ai scrie o adresă de acasă pe o bucată de hârtie și apoi ai
-copia-o pe o altă bucată de hârtie. Acum ai *doi* pointeri la acea casă și
+copia-o pe o altă bucată de hârtie. Acum ai *doi* pointeri către acea casă și
 amândoi sunt la fel de buni ca să te ducă la casa însăși.
 
 În cazul unui apel de funcție, una dintre copii e stocată într-o variabilă
@@ -367,7 +367,7 @@ Ok! Sunt câteva lucruri de văzut aici… nu în ultimul rând faptul că
 funcția `increment()` primește ca argument un `int*`. În apel îi transmitem
 un `int*`, transformând variabila `int` `i` într-un `int*` cu operatorul
 `address-of`. (Ține minte, un pointer conține o adresă, așa că facem
-pointeri la variabile trecându-le prin operatorul `address-of`.)
+pointeri către variabile trecându-le prin operatorul `address-of`.)
 
 Funcția `increment()` primește o copie a pointerului. Atât pointerul
 original `j` (din `main()`), cât și copia acelui pointer, `p` (parametrul
@@ -388,7 +388,7 @@ printf("i is %d\n", i);  // prints "11"!
 
 Ca regulă generală, dacă vrei ca funcția să modifice lucrul pe care i-l
 transmiți, astfel încât să vezi rezultatul, va trebui să transmiți un
-pointer la acel lucru.
+pointer către acel lucru.
 
 ## 5.5 Pointerul `NULL` {#55-the-null-pointer}
 

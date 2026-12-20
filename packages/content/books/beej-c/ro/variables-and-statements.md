@@ -1041,7 +1041,7 @@ tipuri întregi. Dar mai multe despre asta în capitolul despre `enum`.
     (virgulă mobilă), iar C va converti bucuros acel tip într-un `float`.
     Pe scurt, nu-ți face griji de asta până mai târziu.
 
-[^4]: Citește asta ca „pointer la un char” sau „char pointer”. „Char” de
+[^4]: Citește asta ca „pointer către un char” sau „char pointer”. „Char” de
     la character (caracter). Deși nu găsesc un studiu, din ce am auzit se
     pare că majoritatea oamenilor pronunță „ciar”, o minoritate spune
     „car”, iar câțiva spun „ker” (ca în „care”). Vom vorbi mai mult despre

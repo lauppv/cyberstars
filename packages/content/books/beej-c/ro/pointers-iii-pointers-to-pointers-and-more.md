@@ -1,20 +1,20 @@
-# 23 Pointeri III: pointeri la pointeri și altele {#23-pointers-iii-pointers-to-pointers-and-more}
+# 23 Pointeri III: pointeri către pointeri și altele {#23-pointers-iii-pointers-to-pointers-and-more}
 
 Aici ne ocupăm de câteva utilizări intermediare și avansate ale pointerilor.
 Dacă nu stăpânești bine pointerii, recitește capitolele anterioare despre
 [pointeri](pointers.md) și [aritmetica pointerilor](pointers2.md) înainte să
 te apuci de chestiile astea.
 
-## 23.1 Pointeri la pointeri {#231-pointers-to-pointers}
+## 23.1 Pointeri către pointeri {#231-pointers-to-pointers}
 
 Dacă poți avea un pointer către o variabilă, iar o variabilă poate fi un
 pointer, poți avea un pointer către o variabilă care e ea însăși un pointer?
 
-Da! Ăsta e un pointer la un pointer și e păstrat într-o variabilă de tip
+Da! Ăsta e un pointer către un pointer și e păstrat într-o variabilă de tip
 pointer-pointer.
 
 Înainte să ne apucăm de asta, vreau să încerc să-ți dau o *intuiție* despre
-cum funcționează pointerii la pointeri.
+cum funcționează pointerii către pointeri.
 
 Ține minte că un pointer e doar un număr. E un număr care reprezintă un index
 în memoria calculatorului, de obicei unul unde se află o valoare care ne
@@ -25,7 +25,7 @@ memoria, la fel ca orice altceva[^1].
 
 Dar pentru că e păstrat în memorie, trebuie să aibă un index la care e
 păstrat, nu? Pointerul trebuie să aibă un index în memorie unde e păstrat. Iar
-indexul ăla e un număr. E adresa pointerului. E un pointer la pointer.
+indexul ăla e un număr. E adresa pointerului. E un pointer către pointer.
 
 Hai să începem cu un pointer obișnuit către un `int`, ca în capitolele de
 dinainte:
@@ -62,7 +62,7 @@ Dacă `x` e un `int`, atunci `&x` e un pointer către un `int`, pe care l-am
 păstrat în `p`, care e de tip `int*`. Mă urmărești? (Repetă paragraful ăsta
 până când da!)
 
-Și prin urmare `&p` e un pointer către un `int*`, adică un „pointer la un
+Și prin urmare `&p` e un pointer către un `int*`, adică un „pointer către un
 pointer către un `int`”. Adică „`int`-pointer-pointer”.
 
 Ai prins? (Repetă paragraful de dinainte până când da!)
@@ -117,7 +117,7 @@ e păstrat la indexul ăla.
 Acum uită-te ce am făcut pe linia 9 din exemplul de dinainte: l-am
 *dereferențiat de două ori* pe `q` ca să ajungem înapoi la `3490`-ul nostru.
 
-Ăsta e lucrul important despre pointeri și pointeri la pointeri:
+Ăsta e lucrul important despre pointeri și pointeri către pointeri:
 
 - Poți obține un pointer către orice cu `&` (inclusiv către un pointer!)
 - Poți obține lucrul către care arată un pointer cu `*` (inclusiv un
@@ -128,7 +128,7 @@ ca la inversul lui – merge în direcția opusă lui `&` – ca să ajungi la l
 către care se arată.
 
 Din punctul de vedere al tipului, de fiecare dată când aplici `&`, se adaugă
-încă un nivel de pointer la tip.
+încă un nivel de pointer către tip.
 
 | Dacă ai | Atunci rulezi | Tipul rezultatului e |
 | :--- | :---: | :--- |
@@ -170,7 +170,7 @@ int ****s = &r;   // Type: int ****, you get the idea
 int *****t = &s;  // Type: int *****
 ```
 
-### 23.1.1 Pointeri la pointeri și `const` {#2311-pointer-pointers-and-const}
+### 23.1.1 Pointeri către pointeri și `const` {#2311-pointer-pointers-and-const}
 
 Dacă îți amintești, declararea unui pointer în felul ăsta:
 
@@ -385,7 +385,7 @@ chestii hardware de nivel jos. Rezultatele unor astfel de mașinațiuni sunt
 definite de implementare, deci nu sunt portabile. Și se pot întâmpla
 *lucruri ciudate*.
 
-Totuși, C face o garanție: poți converti un pointer la tipul `uintptr_t` și
+Totuși, C face o garanție: poți converti un pointer în tipul `uintptr_t` și
 vei putea să-l convertești înapoi într-un pointer fără să pierzi vreo dată.
 
 `uintptr_t` e definit în `<stdint.h>`[^8].
@@ -566,7 +566,7 @@ printf("%td\n", d);  // Print decimal: 40
 printf("%tX\n", d);  // Print hex:     28
 ```
 
-## 23.7 Pointeri la funcții {#237-pointers-to-functions}
+## 23.7 Pointeri către funcții {#237-pointers-to-functions}
 
 Funcțiile sunt doar colecții de instrucțiuni mașină în memorie, așa că nu e
 niciun motiv să nu putem obține un pointer către prima instrucțiune a funcției.
@@ -709,7 +709,7 @@ piesele care lucrează. Un lucru care îmi sare mereu în ochi e secvența
 funcție.
 
 În sfârșit, întoarce-te la capitolul *Pointeri II* pentru un exemplu de
-pointer la funcție [care folosește funcția încorporată
+pointer către funcție [care folosește funcția încorporată
 `qsort()`](pointers2.md#113-void-pointers).
 
 [^1]: E ceva drac ascuns în detalii

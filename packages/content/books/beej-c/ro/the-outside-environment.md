@@ -189,9 +189,9 @@ dar, din cauza echivalenței, ai putea scrie și:
 int main(int argc, char **argv)
 ```
 
-Da, ăsta e un pointer la un pointer, n-ai ce zice! Dacă îți e mai ușor,
-gândește-te la el ca la un pointer la un string. Dar, de fapt, e un
-pointer la o valoare care arată spre un `char`.
+Da, ăsta e un pointer către un pointer, n-ai ce zice! Dacă îți e mai ușor,
+gândește-te la el ca la un pointer către un string. Dar, de fapt, e un
+pointer către o valoare care arată spre un `char`.
 
 Amintește-ți și că acestea sunt echivalente:
 
@@ -451,7 +451,7 @@ programului tău C.
 Hai să scriem un program care folosește funcția standard `getenv()` ca să
 caute o valoare pe care ai setat-o în shell.
 
-`getenv()` va returna un pointer la string-ul cu valoarea sau, altfel,
+`getenv()` va returna un pointer către string-ul cu valoarea sau, altfel,
 `NULL` dacă variabila de mediu nu există.
 
 ```c numbers

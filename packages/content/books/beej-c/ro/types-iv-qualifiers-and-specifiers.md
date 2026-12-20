@@ -185,8 +185,8 @@ scrierilor în memorie.)
 
 Hai să scriem o funcție care interschimbă două variabile și să folosim
 cuvântul cheie `restrict` ca să-l asigurăm pe C că nu vom transmite
-niciodată pointeri la același lucru. Iar apoi hai s-o dăm în bară și să
-încercăm să transmitem pointeri la același lucru.
+niciodată pointeri către același lucru. Iar apoi hai s-o dăm în bară și să
+încercăm să transmitem pointeri către același lucru.
 
 ```c numbers
 void swap(int *restrict a, int *restrict b)
