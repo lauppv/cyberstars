@@ -3,9 +3,11 @@ import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import counting from '../../../../../packages/content/test-fixtures/books/sample-book/counting-in-binary.md?raw';
 import adding from '../../../../../packages/content/test-fixtures/books/sample-book/adding-two-numbers.md?raw';
+import countingRo from '../../../../../packages/content/test-fixtures/books/sample-book/ro/counting-in-binary.md?raw';
 import { BookText } from './BookText';
 import { bookMath } from './bookMath';
 import { chapterHref, pictureId } from './remarkBook';
+import { chapterTarget, sameChapterId } from './bookLinks';
 
 function draw(text: string, math = false) {
   return render(
@@ -144,6 +146,19 @@ describe('BookText', () => {
     expect(container.querySelector('section.footnotes')).toHaveTextContent('Its source.');
   });
 
+  it("keeps the page's query on a footnote and its way back", () => {
+    render(
+      <MemoryRouter initialEntries={['/books/a-book/one?lang=en']}>
+        <BookText text={'A fact[^1].\n\n[^1]: Its source.'} book="a-book" />
+      </MemoryRouter>,
+    );
+    const [mark, back] = screen.getAllByRole('link');
+    expect(mark).toHaveAttribute('href', '/books/a-book/one?lang=en#user-content-fn-1');
+    expect(back.getAttribute('href')).toMatch(
+      /^\/books\/a-book\/one\?lang=en#user-content-fnref-1/,
+    );
+  });
+
   it('reads $ as a dollar unless the book turns math on', () => {
     const { container, unmount } = draw('It costs $5 and $x^2$.');
     expect(container.textContent).toContain('$5 and $x^2$');
@@ -183,6 +198,50 @@ describe('BookText', () => {
   });
 });
 
+describe('a chapter of a translation', () => {
+  it("takes each heading's id from its end and doesn't show it", () => {
+    render(
+      <MemoryRouter>
+        <BookText
+          text={
+            '# Metoda `__str__` {#the-\\_\\_str\\_\\_-method}\n\n## Fără id\n\n## Afișare  {#printing}'
+          }
+          book="a-book"
+          translated
+        />
+      </MemoryRouter>,
+    );
+    const headings = screen.getAllByRole('heading');
+    expect(headings.map((h) => h.id)).toEqual(['the-__str__-method', '', 'printing']);
+    expect(headings.map((h) => h.textContent)).toEqual(['Metoda __str__', 'Fără id', 'Afișare']);
+  });
+
+  it('has the English ids, so the same links lead to the same sections', () => {
+    const { container } = render(
+      <MemoryRouter>
+        <BookText
+          text={countingRo}
+          book="sample-book"
+          math={bookMath}
+          translated
+          query="?lang=en"
+        />
+      </MemoryRouter>,
+    );
+    const english = render(
+      <MemoryRouter>
+        <BookText text={counting} book="sample-book" math={bookMath} />
+      </MemoryRouter>,
+    );
+    const ids = (root: Element) => [...root.querySelectorAll('h1, h2, h3')].map((h) => h.id);
+    expect(ids(container)).toEqual(ids(english.container));
+    expect(screen.getByRole('link', { name: 'Adunarea a două numere' })).toHaveAttribute(
+      'href',
+      '/books/sample-book/adding-two-numbers?lang=en#one-bit-at-a-time',
+    );
+  });
+});
+
 describe('the reader addresses', () => {
   it('makes a picture id from its file name only', () => {
     expect(pictureId('pictures/Half Adder.svg')).toBe('half-adder');
@@ -194,5 +253,17 @@ describe('the reader addresses', () => {
     expect(chapterHref('#x', 'b')).toBe('#x');
     expect(chapterHref('c.md#x#y', 'b')).toBe('/books/b/c#x#y');
     expect(chapterHref('pictures/a.svg', 'b')).toBe('pictures/a.svg');
+  });
+
+  it('keeps the text in English with the query on every link in the book', () => {
+    expect(chapterHref('#x', 'b', '?lang=en')).toBe('?lang=en#x');
+    expect(chapterHref('c.md#x', 'b', '?lang=en')).toBe('/books/b/c?lang=en#x');
+    expect(chapterHref('c.md', 'b', '?lang=en')).toBe('/books/b/c?lang=en');
+    expect(chapterHref('https://a.b/c.md', 'b', '?lang=en')).toBe('https://a.b/c.md');
+    expect(chapterTarget('/books/b/c?lang=en#x', 'b')).toEqual({ chapter: 'c', id: 'x' });
+    expect(chapterTarget('/books/b/c?lang=en', 'b')).toEqual({ chapter: 'c' });
+    expect(sameChapterId('?lang=en#a%20b')).toBe('a b');
+    expect(sameChapterId('#x')).toBe('x');
+    expect(sameChapterId('/books/b/c#x')).toBeNull();
   });
 });

@@ -29,6 +29,7 @@ import { SaxesParser } from 'saxes';
 import { unified } from 'unified';
 import type { Book, BookChapter, BookLessonLink } from '@cyberstars/shared/books';
 import { headingText, pictureId } from '../books.js';
+import { clearBook } from './bookConvert.js';
 
 const REPO = 'RunestoneInteractive/pythonds';
 const COMMIT = '946c02ed651768bc99ea9751961fabd20bb8194d';
@@ -893,7 +894,7 @@ async function main() {
     pictures.set(file, await download(`${RAW}/assets/${source}`));
   }
 
-  fs.rmSync(OUT, { recursive: true, force: true });
+  clearBook(OUT);
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, 'book.json'), `${JSON.stringify(book, null, 2)}\n`);
   fs.writeFileSync(path.join(OUT, 'LICENSE.md'), LICENCE);

@@ -35,6 +35,7 @@ import {
   parseChapter,
   readDashes,
   withoutDashes,
+  clearBook,
 } from './bookConvert.js';
 
 const SITE = 'https://htmlandcssguidebook.com';
@@ -797,7 +798,7 @@ function convert() {
     ),
   };
 
-  fs.rmSync(OUT, { recursive: true, force: true });
+  clearBook(OUT);
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, 'book.json'), `${JSON.stringify(book, null, 2)}\n`);
   fs.writeFileSync(path.join(OUT, 'LICENSE.md'), licence(read));
