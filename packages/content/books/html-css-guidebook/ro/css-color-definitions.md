@@ -1,6 +1,6 @@
 # Definirea culorilor în CSS {#css-color-definitions}
 
-CSS oferă destul de multe moduri de a scrie culori pentru text, fundaluri, borduri și altele. Pagina aceasta arată câteva dintre cele mai des folosite formate pentru valorile de culoare. S-ar putea să întâlnești și altele.
+CSS oferă destul de multe moduri de a scrie culori pentru text, fundaluri, border-uri și altele. Pagina aceasta arată câteva dintre cele mai des folosite formate pentru valorile de culoare. S-ar putea să întâlnești și altele.
 
 ## Hexazecimal {#hexadecimal}
 
