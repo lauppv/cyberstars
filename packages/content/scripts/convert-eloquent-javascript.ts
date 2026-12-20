@@ -60,6 +60,7 @@ import {
   parseChapter,
   readDashes,
   withoutDashes,
+  clearBook,
 } from './bookConvert.js';
 
 const REPO = 'marijnh/Eloquent-JavaScript';
@@ -839,7 +840,7 @@ async function main() {
     lessons: lessonLinks(drafts, texts),
   };
 
-  fs.rmSync(OUT, { recursive: true, force: true });
+  clearBook(OUT);
   fs.mkdirSync(path.join(OUT, PICTURES), { recursive: true });
   fs.writeFileSync(path.join(OUT, 'book.json'), `${JSON.stringify(book, null, 2)}\n`);
   fs.writeFileSync(path.join(OUT, 'LICENSE.md'), LICENCE);
