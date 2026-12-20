@@ -186,7 +186,7 @@ int main(int argc, char *argv[])
 }
 ```
 
-Asta e tot. Compilează drăcia aia și rulează-l cu o linie de comandă de
+Asta e tot. Compilează chestia aia și rulează programul cu o linie de comandă de
 genul:
 
 ```text
