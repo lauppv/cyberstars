@@ -244,7 +244,7 @@ Când este afișată, valoarea arată că `abs` este o funcție și include cât
 ## String-uri {#strings}
 
 Pe lângă numere, Python poate reprezenta și secvențe de litere, care se numesc **string-uri** pentru că literele sunt înșirate una după alta, ca mărgelele pe un colier (*to string* înseamnă „a înșira” în engleză).
-Ca să scriem un string, putem pune o secvență de litere între ghilimele drepte simple.
+Ca să scriem un string, putem pune o secvență de litere între ghilimele drepte.
 
 ```python
 'Hello'
