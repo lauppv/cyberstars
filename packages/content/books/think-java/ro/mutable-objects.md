@@ -239,7 +239,7 @@ Ca să rezumăm ce ai învățat până acum, obiectele `Point` și `Rectangle` 
 
 Fiecare clasă este reprezentată de o casetă cu numele clasei, o listă de atribute și o listă de metode.
 
-Ca să arate tipurile atributelor și ale parametrilor, UML folosește o sintaxă independentă de limbaj, precum `x: int`, în locul sintaxei Java, `int x`.
+Ca să arate tipurile atributelor și ale parametrilor, UML folosește o sintaxă independentă de limbaj, precum `x: int`, în locul sintaxei Java, `int x`.
 
 Semnul plus (`+`) marchează atributele și metodele `public`. Un semn minus (`-`) marchează atributele și metodele `private`, despre care vorbim în capitolul următor.
 

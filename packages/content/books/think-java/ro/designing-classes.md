@@ -330,7 +330,7 @@ public boolean equals(Time that) {
 }
 ```
 
-`equals` este o metodă de instanță, deci nu are cuvântul cheie `static`. Folosește `this` ca să se refere la obiectul curent și `that` ca să se refere la celălalt. `that` *nu* este un cuvânt cheie, deci am fi putut da acestui parametru alt nume. Dar folosind `that` („acela”, pereche cu `this`, „acesta”), codul se citește frumos.
+`equals` este o metodă de instanță, deci nu are cuvântul cheie `static`. Folosește `this` ca să se refere la obiectul curent și `that` ca să se refere la celălalt. `that` *nu* este un cuvânt cheie, deci am fi putut da acestui parametru alt nume. Dar folosind `that` („acela”, pereche cu this, „acesta”), codul se citește frumos.
 
 Putem invoca `equals` așa:
 

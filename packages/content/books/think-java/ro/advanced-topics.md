@@ -23,11 +23,11 @@ p.addPoint(143, 110);
 
 Pe dinăuntru, obiectele `Polygon` au trei atribute:
 
-- `public int npoints;` `   ` `// total number of points`
+- `public int npoints;` `   ` `// total number of points`
 
-- `public int[] xpoints;` ` ` `// array of X coordinates`
+- `public int[] xpoints;` ` ` `// array of X coordinates`
 
-- `public int[] ypoints;` ` ` `// array of Y coordinates`
+- `public int[] ypoints;` ` ` `// array of Y coordinates`
 
 Când este creat un `Polygon`, `npoints` este `0`, iar cele două array-uri sunt inițializate cu lungimea 4. Pe măsură ce se adaugă puncte, `npoints` este incrementat. Dacă `npoints` depășește lungimea array-urilor, se creează array-uri mai mari și valorile anterioare sunt copiate în ele (asemănător cu felul în care funcționează `ArrayList`).
 
@@ -532,9 +532,9 @@ Acum că știi despre interfețe și evenimente, îți putem arăta un mod mai b
 
 Un `Timer` este util ca să execuți cod la intervale regulate. Constructorul lui `Timer` primește doi parametri:
 
-- `int delay` `               ` `// milliseconds between events`
+- `int delay` `               ` `// milliseconds between events`
 
-- `ActionListener listener` ` ` `// for handling timer events`
+- `ActionListener listener` ` ` `// for handling timer events`
 
 Interfața `ActionListener` cere o singură metodă, `actionPerformed`. Aceasta este metoda pe care `Timer`-ul o invocă după pauza dată.
 
