@@ -28,7 +28,7 @@ Putem aplica `display: flex;` div-ului părinte, iar copiii lui direcți sunt a�
 }
 ```
 
-*Observă că elementele de listă tot se așază unul peste altul. Asta pentru că nu sunt copii direcți ai div-ului setat pe flex.*
+*Observă că elementele de listă tot se așază unul sub altul. Asta pentru că nu sunt copii direcți ai div-ului setat pe flex.*
 
 ## Direcția flex {#flex-direction}
 
