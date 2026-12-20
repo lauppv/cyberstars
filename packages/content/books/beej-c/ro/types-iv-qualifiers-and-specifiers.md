@@ -323,7 +323,7 @@ acestei variabile, împărțită între apeluri.”
 
 Adică valoarea ei se va păstra de la un apel la altul.
 
-O variabilă `static` cu domeniu de vizibilitate de bloc și cu inițializator
+O variabilă `static` cu domeniu de vizibilitate de bloc și cu inițializare
 va fi inițializată o singură dată, la pornirea programului, nu de fiecare
 dată când e apelată funcția.
 
