@@ -81,7 +81,7 @@ Elementul `select` creează o listă derulantă din care alegi, iar elementul `o
 
 ### Atributul value {#the-value-attribute}
 
-Uneori vrei ca utilizatorul să vadă la un `option` altceva decât datele care se salvează când se trimite formularul. De exemplu, într-o listă de state, poate vrei ca utilizatorul să le vadă scrise întreg (Texas), dar formularul să trimită de fapt codul poștal (TX). În astfel de cazuri, poți folosi atributul `value` ca să spui ce date trebuie trimise:
+Uneori vrei ca utilizatorul să vadă la un `option` altceva decât datele care se salvează când se trimite formularul. De exemplu, într-o listă de state, poate vrei ca utilizatorul să le vadă scrise întreg (Texas), dar formularul să trimită de fapt abrevierea statului (TX). În astfel de cazuri, poți folosi atributul `value` ca să spui ce date trebuie trimise:
 
 ```demo
 {
