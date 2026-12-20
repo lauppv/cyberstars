@@ -1,6 +1,6 @@
 # 45 Problema autobuzului Senate {#45-the-senate-bus-problem}
 
-Această problemă s-a inspirat la origine din autobuzul Senate de la Wellesley College. Pasagerii vin într-o stație și așteaptă un autobuz. Când sosește autobuzul, toți pasagerii care așteaptă apelează `boardBus`, dar oricine sosește în timp ce autobuzul se îmbarcă trebuie să aștepte autobuzul următor. Capacitatea autobuzului este de 50 de persoane; dacă așteaptă mai mult de 50 de persoane, unele vor trebui să aștepte autobuzul următor.
+Această problemă s-a inspirat la origine din autobuzul Senate de la Wellesley College. Pasagerii vin într-o stație și așteaptă un autobuz. Când sosește autobuzul, toți pasagerii care așteaptă apelează `boardBus`, dar oricine sosește în timpul îmbarcării trebuie să aștepte autobuzul următor. Capacitatea autobuzului este de 50 de persoane; dacă așteaptă mai mult de 50 de persoane, unele vor trebui să aștepte autobuzul următor.
 
 Când toți pasagerii care așteptau s-au urcat, autobuzul poate apela `depart`. Dacă autobuzul sosește când nu e niciun pasager, ar trebui să plece imediat.
 
@@ -110,4 +110,4 @@ board()
 boarded.signal()
 ```
 
-Provocare suplimentară: dacă pasagerii sosesc în timp ce autobuzul se îmbarcă, s-ar putea să fie deranjați dacă îi pui să aștepte următorul. Poți găsi o soluție care le permite celor întârziați să urce fără să încalce celelalte constrângeri?
+Provocare suplimentară: dacă pasagerii sosesc în timpul îmbarcării, s-ar putea să fie deranjați dacă îi pui să aștepte următorul. Poți găsi o soluție care le permite celor întârziați să urce fără să încalce celelalte constrângeri?
