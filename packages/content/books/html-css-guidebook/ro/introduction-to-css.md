@@ -18,7 +18,7 @@ Apoi trebuie să le spui tuturor fișierelor HTML unde să caute fișierul CSS. 
 
 ## Sintaxă {#syntax}
 
-![Diagramă cu părțile unei reguli CSS](images/css-diagram.png "Părțile unei reguli CSS și o declarație CSS din ea.")
+![Diagramă cu părțile unui set de reguli CSS](images/css-diagram.png "Părțile unui set de reguli CSS și o declarație CSS din el.")
 
 ### Selectori {#selectors}
 
