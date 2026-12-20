@@ -336,7 +336,7 @@ public void addCard(Card card) {
 }
 ```
 
-`ArrayList` oferă o metodă, `add`, care adaugă un element la sfârșitul colecției, pe care ni-l închipuim ca fiind partea de jos a grămezii.
+`ArrayList` oferă o metodă, `add`, care adaugă un element la sfârșitul colecției, pe care ni-l închipuim ca fiind partea de jos a teancului.
 
 Ca să știm când să oprim jocul, trebuie să verificăm dacă unul dintre teancuri este gol. Iată o metodă care face asta:
 
