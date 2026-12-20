@@ -24,7 +24,7 @@ luat *foarte* în serios.)
 
 Cât despre folosire, un proces poate crea o coadă de mesaje nouă sau se
 poate conecta la una existentă. Așa, prin a doua variantă, două procese
-pot schimba informații prin aceeași coadă de mesaje. Gol!
+pot schimba informații prin aceeași coadă de mesaje. Bingo!
 
 Încă ceva despre IPC-ul System V: când creezi o coadă de mesaje, ea nu
 dispare până n-o distrugi, exact cum fișierele nu dispar până nu le
