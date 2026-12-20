@@ -1450,8 +1450,6 @@
     "mapLabel": "The rover seen from above, at x {{x}} m, z {{z}} m",
     "crashed": "It hit a rock",
     "crashedAt": "It hit the rock at x {{x}} m, z {{z}} m",
-    "finished": "The run is over",
-    "batteryEmpty": "The battery ran empty",
     "sceneLabel": "The rover on Mars in 3D; drag to turn the view, scroll or pinch to zoom",
     "status": {
       "idle": "Press Run to start the board.",

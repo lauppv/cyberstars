@@ -113,30 +113,31 @@ describe('RoverView', () => {
       expect(scene.dispose).toHaveBeenCalled();
     });
 
-    it('says which rock it hit, and when the run is over', async () => {
+    it('says which rock it hit, over the scene beside the words it is given', async () => {
       const { runner, send } = setup();
-      render(<RoverView runner={runner} scenario={scenario} />);
+      const { container } = render(
+        <RoverView runner={runner} scenario={scenario} hud={<p>Where the run stands</p>} />,
+      );
+      const hud = container.querySelector('[data-rover-hud]')!;
+      expect(hud).toHaveTextContent('Where the run stands');
+      expect(screen.queryByRole('status')).toBeNull();
       await act(() => runner.run('x', scenario));
       send(
         frame({
           rover: { ...frame().rover, z: 2.05, crashed: true, crashedInto: 0, bumping: false },
         }),
       );
+      expect(hud).toContainElement(screen.getByRole('status'));
       expect(screen.getByRole('status')).toHaveTextContent('It hit the rock at x 0.0 m, z 3.0 m');
-
-      await act(() => runner.run('x', scenario));
-      send(frame({ seconds: 10, done: true }));
-      expect(screen.getByRole('status')).toHaveTextContent('The run is over');
     });
 
-    it('says the battery ran empty, not that the run is over', async () => {
+    it('leaves the end of the run and an empty battery to the words it is given', async () => {
       const { runner, send } = setup();
       render(<RoverView runner={runner} scenario={scenario} />);
       await act(() => runner.run('x', scenario));
       const drawing = { chip: 0, motors: 0, led: 0, sensors: 0 };
       send(frame({ seconds: 4.2, done: true, battery: { charge: 0, drawing } }));
-      expect(screen.getByRole('status')).toHaveTextContent('The battery ran empty');
-      expect(screen.getByRole('status')).not.toHaveTextContent('The run is over');
+      expect(screen.queryByRole('status')).toBeNull();
     });
 
     it('says where it tipped over', async () => {

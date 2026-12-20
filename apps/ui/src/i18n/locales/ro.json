@@ -1501,8 +1501,6 @@
     "mapLabel": "Roverul văzut de sus, la x {{x}} m, z {{z}} m",
     "crashed": "A lovit o stâncă",
     "crashedAt": "A lovit stânca de la x {{x}} m, z {{z}} m",
-    "finished": "Rularea s-a terminat",
-    "batteryEmpty": "Bateria s-a golit",
     "sceneLabel": "Roverul pe Marte, în 3D; trage ca să rotești imaginea, derulează sau apropie degetele ca să faci zoom",
     "status": {
       "idle": "Apasă Rulează ca să pornești placa.",

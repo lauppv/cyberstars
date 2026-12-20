@@ -167,7 +167,7 @@ describe('RoverPanel', () => {
         },
       }),
     );
-    expect(screen.getByRole('status')).toHaveTextContent('It hit a rock');
+    expect(screen.getByRole('status')).toHaveTextContent('It hit the rock at x 0.0 m, z 3.0 m');
     // One frame that keeps up doesn't hide it: it waits, so it doesn't blink
     expect(screen.getByText(/Slow motion/)).toBeInTheDocument();
 
