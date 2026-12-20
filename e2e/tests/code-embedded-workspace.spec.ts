@@ -223,9 +223,10 @@ test('without WebGL the map stands in for the scene, and Run still drives the ro
 
   await writeCode(page, DRIVE);
   await page.getByRole('button', { name: /Run$/ }).click();
-  await expect(page.getByRole('status').filter({ hasText: 'It hit a rock' })).toBeVisible({
-    timeout: 30_000,
-  });
+  await expect(page.getByRole('status').filter({ hasText: 'It hit the rock' })).toHaveText(
+    'It hit the rock at x 0.0 m, z 3.0 m',
+    { timeout: 30_000 },
+  );
   await expect(map).not.toHaveAttribute('aria-label', /z 0\.0 m/);
 });
 
