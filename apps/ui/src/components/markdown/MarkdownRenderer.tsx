@@ -12,6 +12,7 @@ import { parseMessages } from '../terminal/git/parseMessages';
 import { parseWiring } from '../embedded/parseWiring';
 import { parseSignal } from '../embedded/parseSignal';
 import { parseFoundIn } from '../embedded/parseFoundIn';
+import { FoundInCard } from '../embedded/FoundInCard';
 import { isSketchRun, parseSketchRun } from '../embedded/parseSketchRun';
 import { PLAYGROUND_NAME, PLAYGROUND_NAME_MAX } from '@cyberstars/shared/terminal';
 import type { Components } from 'react-markdown';
@@ -53,16 +54,14 @@ const Playground = lazy(() =>
   import('../terminal/playground/Playground').then((m) => ({ default: m.Playground })),
 );
 
-// An embedded lesson's wiring picture (```wiring), signals (```signal) and the
-// card that ends it (```found-in), the same way
+// An embedded lesson's wiring picture (```wiring) and signals (```signal), the
+// same way. How it ends (```found-in) is plain text, small enough to come with
+// the page, so it doesn't jump into place.
 const WiringPicture = lazy(() =>
   import('../embedded/WiringPicture').then((m) => ({ default: m.WiringPicture })),
 );
 const SignalFilm = lazy(() =>
   import('../embedded/SignalFilm').then((m) => ({ default: m.SignalFilm })),
-);
-const FoundInCard = lazy(() =>
-  import('../embedded/FoundInCard').then((m) => ({ default: m.FoundInCard })),
 );
 // And the chip with its pins (```chip), the same way
 const ChipPicture = lazy(() =>
@@ -199,11 +198,7 @@ const components: Components = {
     if (!isInline && lang === 'found-in') {
       const read = parseFoundIn(String(children));
       if ('foundIn' in read) {
-        return (
-          <Suspense fallback={<div className="my-6 rounded min-h-[140px]" />}>
-            <FoundInCard foundIn={read.foundIn} />
-          </Suspense>
-        );
+        return <FoundInCard foundIn={read.foundIn} />;
       }
     }
     if (!isInline && lang === 'chip') {

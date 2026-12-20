@@ -1568,8 +1568,7 @@
     "signalTitle": "Semnale în timp",
     "previous": "Înapoi",
     "next": "Înainte",
-    "step": "{{at}} / {{of}}",
-    "foundInTitle": "Unde se folosește"
+    "step": "{{at}} / {{of}}"
   },
   "gitRepo": {
     "detached": "HEAD e detașat: arată spre un commit, nu spre un branch."

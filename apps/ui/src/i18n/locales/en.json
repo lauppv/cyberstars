@@ -1517,8 +1517,7 @@
     "signalTitle": "Signals over time",
     "previous": "Previous",
     "next": "Next",
-    "step": "{{at}} / {{of}}",
-    "foundInTitle": "Where you find this"
+    "step": "{{at}} / {{of}}"
   },
   "gitRepo": {
     "detached": "HEAD is detached: it points at a commit, not at a branch."

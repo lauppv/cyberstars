@@ -1,6 +1,8 @@
-// The card that ends an embedded lesson (```found-in): where the part or the
-// idea is used in real life, a line or two, then one to three uses, each
-// with a picture from FOUND_IN_ICONS:
+// How an embedded lesson ends (```found-in): where the part or the idea is
+// used in real life, a line or two, then one to three uses, each named by a
+// picture from FOUND_IN_ICONS. The page no longer draws the picture (#872);
+// the name still has to be one of them, so the lessons stay alike and the
+// pictures can come back without touching them:
 //
 //   ```found-in
 //   The same sensor sits in machines that must not bump into things.
@@ -9,11 +11,11 @@
 //   - drone: A drone keeps its height above the ground.
 //   ```
 //
-// A Romanian lesson translates the words and keeps the pictures. A card that
+// A Romanian lesson translates the words and keeps the names. An ending that
 // doesn't read gets a reason, which the content check prints and the lesson
 // shows the fence as plain text for.
 
-export const FOUND_IN_ICONS = [
+const FOUND_IN_ICONS = [
   'air-vent',
   'alarm-clock',
   'ambulance',
@@ -78,7 +80,7 @@ export const FOUND_IN_ICONS = [
   'wind',
 ] as const;
 
-export type FoundInIcon = (typeof FOUND_IN_ICONS)[number];
+type FoundInIcon = (typeof FOUND_IN_ICONS)[number];
 
 export interface FoundIn {
   text: string;
