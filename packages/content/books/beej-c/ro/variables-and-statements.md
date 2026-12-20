@@ -53,7 +53,7 @@ Poți folosi orice caractere din intervalele 0-9, A-Z, a-z și underscore
   mare A-Z.
 
 Pentru Unicode, încearcă și vezi. Specificația are în §D.2 niște reguli
-despre ce intervale de codepoint-uri Unicode sunt permise în ce părți ale
+despre ce intervale de coduri Unicode (code points) sunt permise în ce părți ale
 identificatorilor, dar e prea mult de scris aici și probabil oricum nu va
 trebui să te gândești vreodată la asta.
 

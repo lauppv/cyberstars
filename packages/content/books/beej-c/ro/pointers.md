@@ -107,7 +107,7 @@ conțină adresa acelei variabile de date.
 Nu e variabila de date însăși, dar, ca în cazul adresei unei case, ne
 spune unde s-o găsim.
 
-Când avem asta, spunem că avem un „pointer la” acele date. Și putem urma
+Când avem asta, spunem că avem un „pointer către” acele date. Și putem urma
 pointerul ca să accesăm datele însele.
 
 (Deși încă nu pare deosebit de util, totul devine indispensabil când e
@@ -232,8 +232,8 @@ int *p;  // p is a pointer, but is uninitialized and points to garbage
 p = &i;  // p is assigned the address of i--p now "points to" i
 ```
 
-În stânga atribuirii avem o variabilă de tip pointer-la-`int` (`int*`), iar
-în partea dreaptă avem o expresie de tip pointer-la-`int`, pentru că `i`
+În stânga atribuirii avem o variabilă de tip pointer-către-`int` (`int*`), iar
+în partea dreaptă avem o expresie de tip pointer-către-`int`, pentru că `i`
 e un `int` (pentru că adresa unui `int` îți dă un pointer către `int`).
 Adresa unui lucru poate fi stocată într-un pointer către acel lucru.
 
@@ -328,7 +328,7 @@ Dar, și asta e partea isteață: vom fi pregătit dinainte pointerul ca să
 arate spre o variabilă… iar apoi funcția își poate dereferenția copia
 pointerului ca să ajungă înapoi la variabila originală! Funcția nu poate
 vedea variabila însăși, dar poate foarte bine să dereferențieze un pointer
-la acea variabilă!
+către acea variabilă!
 
 E ca și cum ai scrie o adresă de acasă pe o bucată de hârtie și apoi ai
 copia-o pe o altă bucată de hârtie. Acum ai *doi* pointeri către acea casă și
