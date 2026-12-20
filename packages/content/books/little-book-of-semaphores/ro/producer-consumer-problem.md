@@ -50,7 +50,7 @@ Există mai multe feluri în care se poate implementa asta în medii diferite:
 
 - Dacă thread-urile sunt reprezentate ca obiecte, putem adăuga un atribut fiecărui obiect thread.
 
-- Dacă thread-urile au ID-uri unice, putem folosi ID-urile ca index într-un tablou sau într-un hash table și putem păstra acolo datele fiecărui thread.
+- Dacă thread-urile au ID-uri unice, putem folosi ID-urile ca index într-un tablou sau într-o tabelă de dispersie (hash table) și putem păstra acolo datele fiecărui thread.
 
 În majoritatea programelor, majoritatea variabilelor sunt locale dacă nu sunt declarate altfel, dar în această carte majoritatea variabilelor sunt partajate, așa că vom presupune că variabilele sunt partajate dacă nu sunt declarate explicit `local`.
 
