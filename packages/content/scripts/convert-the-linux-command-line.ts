@@ -1135,6 +1135,15 @@ async function main() {
       }),
     ),
     lessons,
+    // The author allows a translation only with his permission, and never a
+    // machine one, so the book stays in English; a reader of the site in
+    // Romanian is told why
+    notTranslated: {
+      ro: {
+        note: 'Cartea aceasta nu a putut fi tradusă în română din cauza drepturilor autorului: o traducere are nevoie de permisiunea lui, iar regulile lui nu permit traducerea automată.',
+        url: 'https://linuxcommand.org/lc3_translations.php',
+      },
+    },
   };
 
   fs.rmSync(OUT, { recursive: true, force: true });
