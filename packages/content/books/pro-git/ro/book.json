@@ -1,0 +1,29 @@
+{
+  "title": "Pro Git",
+  "translators": [
+    "echipa CyberStars, cu ajutorul AI"
+  ],
+  "date": "2026-12-20",
+  "changes": "transformată în pagini web; fiecare linie de pauză scrisă cu o virgulă, un punct sau paranteze",
+  "chapters": {
+    "book-license": "Licență",
+    "preface-by-scott-chacon": "Prefața lui Scott Chacon",
+    "preface-by-ben-straub": "Prefața lui Ben Straub",
+    "dedications": "Dedicații",
+    "contributors": "Contributori",
+    "introduction": "Introducere",
+    "getting-started": "Primii pași",
+    "git-basics": "Bazele Git",
+    "git-branching": "Lucrul cu branch-uri în Git",
+    "git-on-the-server": "Git pe server",
+    "distributed-git": "Git distribuit",
+    "github": "GitHub",
+    "git-tools": "Uneltele Git",
+    "customizing-git": "Cum îți personalizezi Git",
+    "git-and-other-systems": "Git și alte sisteme",
+    "git-internals": "Git pe dinăuntru",
+    "git-in-other-environments": "Anexa A: Git în alte medii",
+    "embedding-git-in-your-applications": "Anexa B: Git integrat în aplicațiile tale",
+    "git-commands": "Anexa C: Comenzi Git"
+  }
+}
