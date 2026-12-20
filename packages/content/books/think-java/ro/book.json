@@ -1,0 +1,32 @@
+{
+  "title": "Think Java",
+  "translators": [
+    "echipa CyberStars, cu ajutorul AI"
+  ],
+  "date": "2026-12-20",
+  "changes": "transformată în pagini web; fiecare linie de pauză scrisă cu o virgulă, un punct sau paranteze; ce arată stricat cartea online (italicele din exerciții, un tabel, LaTeX în cod) scris ca în cartea tipărită; trimiterile la pagini duc la secțiunea pe care o numesc",
+  "chapters": {
+    "preface": "Prefață",
+    "computer-programming": "Programarea calculatoarelor",
+    "variables-and-operators": "Variabile și operatori",
+    "input-and-output": "Intrare și ieșire",
+    "methods-and-testing": "Metode și testare",
+    "conditionals-and-logic": "Condiții și logică",
+    "loops-and-strings": "Bucle și stringuri",
+    "arrays-and-references": "Array-uri și referințe",
+    "recursive-methods": "Metode recursive",
+    "immutable-objects": "Obiecte imutabile",
+    "mutable-objects": "Obiecte mutabile",
+    "designing-classes": "Proiectarea claselor",
+    "arrays-of-objects": "Array-uri de obiecte",
+    "objects-of-arrays": "Obiecte care conțin array-uri",
+    "extending-classes": "Extinderea claselor",
+    "arrays-of-arrays": "Array-uri de array-uri",
+    "reusing-classes": "Reutilizarea claselor",
+    "advanced-topics": "Subiecte avansate",
+    "tools": "Unelte",
+    "javadoc": "Javadoc",
+    "graphics": "Grafică",
+    "debugging": "Depanare"
+  }
+}
