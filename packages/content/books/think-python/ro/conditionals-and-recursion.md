@@ -707,7 +707,7 @@ O recursivitate care nu are un caz de bază sau nu ajunge niciodată la el.
 Până la urmă, o recursivitate infinită produce o eroare la rulare.
 
 **caracter de linie nouă (newline):**
-Un caracter care creează o trecere la rând nou între două părți ale unui string.
+Un caracter care creează o linie nouă între două părți ale unui string.
 
 ## Exerciții {#exercises}
 

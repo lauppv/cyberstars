@@ -443,9 +443,9 @@ str(small_deck)
 'Queen of Diamonds\n6 of Diamonds'
 ```
 
-Când Jupyter afișează un string, arată forma de „reprezentare” a string-ului, care reprezintă un rând nou prin secvența `\n`.
+Când Jupyter afișează un string, arată forma de „reprezentare” a string-ului, care reprezintă o linie nouă prin secvența `\n`.
 
-Totuși, dacă afișăm rezultatul cu print, Jupyter arată forma „de afișare” a string-ului, care afișează rândul nou ca spațiu alb.
+Totuși, dacă afișăm rezultatul cu print, Jupyter arată forma „de afișare” a string-ului, care afișează linia nouă ca spațiu alb.
 
 ```python
 print(small_deck)
