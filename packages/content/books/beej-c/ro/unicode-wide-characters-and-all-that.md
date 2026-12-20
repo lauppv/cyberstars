@@ -128,7 +128,7 @@ video grozav despre UTF-8 cu Tom
 Scott](https://www.youtube.com/watch?v=MijmeoH9LT4)[^6].
 
 Ultima parte e un lucru simpatic la Unicode și UTF-8 dintr-o perspectivă
-nord-americană: e compatibil cu codificarea ASCII pe 7 biți! Deci, dacă ești
+nord-americană: e retrocompatibil cu codificarea ASCII pe 7 biți! Deci, dacă ești
 obișnuit cu ASCII, UTF-8 e la fel! Orice document codificat în ASCII e codificat
 și în UTF-8! (Dar nu și invers, evident.)
 
