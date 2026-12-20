@@ -732,7 +732,7 @@ While T is not yet a spanning tree
   Add the new edge to T
 ```
 
-Șmecheria stă în pasul care ne spune să „găsim o muchie sigură”. Definim o muchie sigură ca orice muchie care leagă un nod aflat în arborele parțial de un nod care nu este în arborele parțial. Asta face ca arborele să rămână mereu un arbore și, prin urmare, să nu aibă cicluri.
+Șmecheria stă în pasul care ne spune să „găsim o muchie sigură” (*find an edge that is safe*). Definim o muchie sigură ca orice muchie care leagă un nod aflat în arborele parțial de un nod care nu este în arborele parțial. Asta face ca arborele să rămână mereu un arbore și, prin urmare, să nu aibă cicluri.
 
 Codul Python care implementează algoritmul lui Prim este arătat în [Listing 7.22.3](#722-prims-spanning-tree-algorithm). Algoritmul lui Prim seamănă cu algoritmul lui Dijkstra prin faptul că amândoi folosesc o coadă de priorități ca să aleagă următorul nod de adăugat în graful care crește.
 
