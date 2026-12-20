@@ -1,14 +1,25 @@
 import { useTranslation } from 'react-i18next';
-import type { Book, BookChapter } from '@cyberstars/shared/books';
+import type { Book, BookChapter, BookTranslation } from '@cyberstars/shared/books';
 
 // Where a book comes from and under what licence, at the bottom of every
 // chapter and on the book's page: the title, the edition, the authors, the
 // publisher when the book has one, the licence (the text's and the code's,
 // when the code has its own), a link to the original (the same chapter in it,
 // under a chapter of a book with a page per chapter; a book whose chapters all
-// lead to one address is that address, the original book) and what we changed
-export function BookSources({ book, chapter }: { book: Book; chapter?: BookChapter }) {
-  const { t } = useTranslation();
+// lead to one address is that address, the original book) and what we changed.
+// Read in a translation, they name the translators and the day it was
+// finished, and the translation's licence, the original's; what we changed
+// is said in the translation's language when it says it
+export function BookSources({
+  book,
+  chapter,
+  translation,
+}: {
+  book: Book;
+  chapter?: BookChapter;
+  translation?: BookTranslation;
+}) {
+  const { t, i18n } = useTranslation();
   const onePage = new Set(book.chapters.map((c) => c.original)).size === 1;
   const outside = { target: '_blank', rel: 'noreferrer' };
   return (
@@ -59,8 +70,30 @@ export function BookSources({ book, chapter }: { book: Book; chapter?: BookChapt
           </a>{' '}
           ({book.source.version})
         </dd>
+        {translation && (
+          <>
+            <dt>{t('books.source.translation')}</dt>
+            <dd>
+              {t('books.source.translatedBy', {
+                translators: translation.translators.join(', '),
+                date: new Date(`${translation.date}T00:00:00Z`).toLocaleDateString(i18n.language, {
+                  timeZone: 'UTC',
+                  day: 'numeric',
+                  month: 'long',
+                  year: 'numeric',
+                }),
+              })}
+            </dd>
+            <dt>{t('books.source.translationLicence')}</dt>
+            <dd>
+              <a href={book.licence.url} {...outside}>
+                {book.licence.name}
+              </a>
+            </dd>
+          </>
+        )}
         <dt>{t('books.source.changes')}</dt>
-        <dd>{book.changes}</dd>
+        <dd>{translation?.changes ?? book.changes}</dd>
       </dl>
     </section>
   );
