@@ -618,5 +618,11 @@
       "chapter": "flow-control-looping-with-for",
       "section": "for-traditional-shell-form"
     }
-  ]
+  ],
+  "notTranslated": {
+    "ro": {
+      "note": "Cartea aceasta nu a putut fi tradusă în română din cauza drepturilor autorului: o traducere are nevoie de permisiunea lui, iar regulile lui nu permit traducerea automată.",
+      "url": "https://linuxcommand.org/lc3_translations.php"
+    }
+  }
 }

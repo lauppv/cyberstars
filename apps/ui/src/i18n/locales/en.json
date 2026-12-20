@@ -975,7 +975,10 @@
       "original": "Original",
       "originalChapter": "This chapter in the original",
       "originalBook": "The original book",
-      "changes": "What we changed"
+      "changes": "What we changed",
+      "translation": "Translation",
+      "translatedBy": "Translated from English by {{translators}}, {{date}}",
+      "translationLicence": "Licence of the translation"
     },
     "note": {
       "NOTE": "Note",
@@ -1010,7 +1013,10 @@
     "aside": "{{chapter}}, beside the page",
     "openChapter": "Open the chapter",
     "closeAside": "Close",
-    "readMoreIn": "Read more in {{book}}"
+    "readMoreIn": "Read more in {{book}}",
+    "readInEnglish": "Read in English",
+    "readInTranslation": "Read the translation",
+    "notTranslatedRules": "The author's rules for translations"
   },
   "lesson": {
     "difficulty": {

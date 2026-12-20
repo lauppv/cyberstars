@@ -1020,7 +1020,10 @@
       "original": "Originalul",
       "originalChapter": "Capitolul acesta în original",
       "originalBook": "Cartea originală",
-      "changes": "Ce am schimbat"
+      "changes": "Ce am schimbat",
+      "translation": "Traducerea",
+      "translatedBy": "Tradus din engleză de {{translators}}, {{date}}",
+      "translationLicence": "Licența traducerii"
     },
     "note": {
       "NOTE": "Notă",
@@ -1055,7 +1058,10 @@
     "aside": "{{chapter}}, lângă pagină",
     "openChapter": "Deschide capitolul",
     "closeAside": "Închide",
-    "readMoreIn": "Citește mai mult în {{book}}"
+    "readMoreIn": "Citește mai mult în {{book}}",
+    "readInEnglish": "Citește în engleză",
+    "readInTranslation": "Citește în română",
+    "notTranslatedRules": "Regulile autorului pentru traduceri"
   },
   "lesson": {
     "difficulty": {
