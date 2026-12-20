@@ -9,7 +9,7 @@ treaba lui.
 Totuși, când începi să faci `fork()` la procese, te gândești imediat la
 toate lucrurile grozave, cu mai mulți utilizatori, pe care le-ai putea
 face dacă procesele ar putea vorbi ușor între ele. Așa că încerci să faci
-un array global și apoi să dai `fork()`, ca să vezi dacă e împărțit. (Adică
+un array global și apoi să dai `fork()`, ca să vezi dacă e partajat. (Adică
 să vezi dacă și procesul copil, și cel părinte folosesc același array.)
 Curând, firește, descoperi că procesul copil are propria lui copie a
 array-ului, iar părintele habar n-are de schimbările pe care copilul le
