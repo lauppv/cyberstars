@@ -2,7 +2,7 @@
 
 Problema aceasta vine dintr-un set de probleme scris de Anthony Joseph la U.C. Berkeley, dar nu știu dacă el e autorul original. Seamănă cu problema H$_2$O, în sensul că e un fel ciudat de barieră, care lasă thread-urile să treacă doar în anumite combinații.
 
-Undeva lângă Redmond, Washington, există o barcă cu vâsle folosită atât de hackeri Linux, cât și de angajați Microsoft (iobagi) ca să traverseze un râu. Barca poate lua exact patru persoane; nu pleacă de la mal nici cu mai mulți, nici cu mai puțini. Ca să fie garantată siguranța pasagerilor, nu e voie să pui un hacker în barcă cu trei iobagi, nici un iobag cu trei hackeri. Orice altă combinație e sigură.
+Undeva lângă Redmond, Washington, există o barcă cu vâsle folosită atât de hackeri Linux, cât și de angajați Microsoft (iobagi) ca să traverseze un râu. Barca poate lua exact patru persoane; nu pleacă de la mal nici cu mai multe, nici cu mai puține. Ca să fie garantată siguranța pasagerilor, nu e voie să pui un hacker în barcă cu trei iobagi, nici un iobag cu trei hackeri. Orice altă combinație e sigură.
 
 Pe măsură ce urcă în barcă, fiecare thread trebuie să apeleze o funcție numită `board`. Trebuie să garantezi că toate cele patru thread-uri ale fiecărei încărcături de barcă apelează `board` înainte ca vreunul dintre thread-urile următoarei încărcături să o facă.
 

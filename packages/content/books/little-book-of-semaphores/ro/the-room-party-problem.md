@@ -35,7 +35,7 @@ lieIn = Semaphore(0)
 
 ## 44.2 Soluția pentru petrecerea din cameră {#442-room-party-solution}
 
-Problema asta e grea. Am trecut prin o mulțime de versiuni până să ajung la aceasta. Versiunea care a apărut în prima ediție era în mare parte corectă, dar uneori Decanul intra în cameră și descoperea că nu putea nici să percheziționeze, nici să spargă petrecerea, așa că trebuia să se strecoare afară într-o tăcere stânjenită.
+Problema asta e grea. Am trecut printr-o mulțime de versiuni până să ajung la aceasta. Versiunea care a apărut în prima ediție era în mare parte corectă, dar uneori Decanul intra în cameră și descoperea că nu putea nici să percheziționeze, nici să spargă petrecerea, așa că trebuia să se strecoare afară într-o tăcere stânjenită.
 
 Matt Tesch a scris o soluție care l-a scutit de această umilință, dar rezultatul era destul de complicat încât ne-a fost greu să ne convingem că e corect. Totuși, soluția aceea m-a dus la aceasta, care e ceva mai ușor de citit.
 
