@@ -13,7 +13,7 @@
 // doesn't read gets a reason, which the content check prints and the lesson
 // shows the fence as plain text for.
 
-export const FOUND_IN_ICONS = [
+const FOUND_IN_ICONS = [
   'air-vent',
   'alarm-clock',
   'ambulance',
@@ -78,7 +78,7 @@ export const FOUND_IN_ICONS = [
   'wind',
 ] as const;
 
-export type FoundInIcon = (typeof FOUND_IN_ICONS)[number];
+type FoundInIcon = (typeof FOUND_IN_ICONS)[number];
 
 export interface FoundIn {
   text: string;
