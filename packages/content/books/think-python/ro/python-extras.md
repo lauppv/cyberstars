@@ -232,7 +232,7 @@ counter.most_common()
 [('a', 3), ('n', 2), ('b', 1)]
 ```
 
-Obiectele `Counter` au și metode și operatori pentru operații ca la mulțimi, printre care adunarea, scăderea, reuniunea și intersecția.
+Ele au și metode și operatori pentru operații ca la mulțimi, printre care adunarea, scăderea, reuniunea și intersecția.
 De exemplu, operatorul `+` combină două obiecte `Counter` și creează un `Counter` nou care conține cheile din amândouă și sumele numărătorilor.
 
 Îl putem testa dacă facem un `Counter` cu literele din `'bans'` și îl adunăm la literele din `'banana'`.

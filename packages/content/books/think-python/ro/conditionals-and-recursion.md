@@ -726,7 +726,7 @@ Exception reporting mode: Verbose
 
 * Întreabă un asistent virtual: „La ce se folosește operatorul modulo?”
 
-* Python are operatori pentru operațiile logice `and`, `or` și `not`, dar nu are un operator pentru operația „sau exclusiv”, scrisă de obicei `xor`. Întreabă un asistent: „Ce este operația logică xor și cum o calculez în Python?”
+* Python are operatori pentru operațiile logice `and`, `or` și `not`, dar nu are un operator pentru operația `or` exclusiv („sau exclusiv”), scrisă de obicei `xor`. Întreabă un asistent: „Ce este operația logică xor și cum o calculez în Python?”
 
 În acest capitol am văzut două feluri de a scrie o instrucțiune `if` cu trei ramuri: cu o condiție înlănțuită sau cu o condiție imbricată.
 Poți folosi un asistent virtual ca să treci de la una la cealaltă.
