@@ -4,7 +4,7 @@
     "echipa CyberStars, cu ajutorul AI"
   ],
   "date": "2026-12-20",
-  "changes": "convertit în pagini web; lecțiile video și testele înlocuite cu linkuri; fiecare linie de pauză scrisă cu o virgulă sau un punct",
+  "changes": "convertit în pagini web; lecțiile video și testele înlocuite cu linkuri; fiecare linie de pauză scrisă cu o virgulă sau un punct; câteva greșeli evidente din original corectate",
   "chapters": {
     "what-is-a-website": "Ce este un site?",
     "html-introduction": "Introducere în HTML",
