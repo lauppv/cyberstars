@@ -5,8 +5,7 @@ pune „cârlige” (hooks), ca o funcție să ruleze când un program se înche
 
 În capitolul ăsta o să ne scufundăm și o să le vedem pe toate.
 
-Am vorbit deja despre ce înseamnă codul de stare la ieșire (exit status) în
-secțiunea [Starea la
+Am vorbit deja despre ce înseamnă codul de ieșire în secțiunea [Codul de
 ieșire](the-outside-environment.md#182-exit-status), așa că întoarce-te acolo
 și recitește dacă e nevoie.
 
@@ -37,7 +36,7 @@ dacă îl lași deoparte, C ți-l pune acolo.
 
 Deci… iată regulile pentru `return` în `main()`:
 
-- Poți returna o stare de ieșire din `main()` cu o instrucțiune `return`.
+- Poți returna un cod de ieșire din `main()` cu o instrucțiune `return`.
   `main()` e singura funcție cu acest comportament special. Dacă folosești
   `return` în orice altă funcție, doar te întorci din funcția aia la cel
   care a apelat-o.
@@ -49,7 +48,7 @@ Deci… iată regulile pentru `return` în `main()`:
 Și asta și-a făcut apariția de câteva ori. Dacă apelezi `exit()` de oriunde
 din programul tău, programul se va încheia în punctul ăla.
 
-Argumentul pe care i-l dai lui `exit()` e starea de ieșire.
+Argumentul pe care i-l dai lui `exit()` e codul de ieșire.
 
 ### 28.1.3 Cum pui handler-e de ieșire cu `atexit()` {#2813-setting-up-exit-handlers-with-atexit}
 
