@@ -1,7 +1,7 @@
 # Primii pași {#getting-started}
 
 Capitolul acesta este despre primii pași cu Git.
-Începem cu puțin context despre uneltele de control al versiunilor, apoi vedem cum pornești Git pe sistemul tău și, la final, cum îl configurezi ca să te apuci de lucru.
+Începem cu puțin context despre uneltele de control al versiunilor, apoi vedem cum faci Git să meargă pe sistemul tău și, la final, cum îl configurezi ca să te apuci de lucru.
 La sfârșitul capitolului ar trebui să înțelegi de ce există Git, de ce ar trebui să-l folosești și ar trebui să fii pregătit să faci asta.
 
 ## 1.1 Despre controlul versiunilor {#11-about-version-control}
@@ -150,7 +150,7 @@ E greu să faci sistemul să facă ceva ce nu se poate anula sau să-l faci să 
 Ca la orice VCS, poți pierde sau strica schimbări cărora nu le-ai făcut încă commit, dar după ce ai salvat un snapshot în Git cu commit, e foarte greu să-l pierzi, mai ales dacă dai push regulat cu baza ta de date într-un alt repository.
 
 Asta face folosirea lui Git o plăcere, pentru că știm că putem experimenta fără pericolul de a strica ceva grav.
-Pentru o privire mai în profunzime asupra felului în care Git își stochează datele și cum poți recupera date care par pierdute, vezi [Anularea lucrurilor](git-basics.md#24-undoing-things).
+Pentru o privire mai în profunzime asupra felului în care Git își stochează datele și cum poți recupera date care par pierdute, vezi [Cum anulezi lucruri](git-basics.md#24-undoing-things).
 
 ### Cele trei stări {#the-three-states}
 
@@ -422,7 +422,7 @@ color.diff=auto
 S-ar putea să vezi unele chei de mai multe ori, pentru că Git citește aceeași cheie din fișiere diferite (`[path]/etc/gitconfig` și `~/.gitconfig`, de exemplu).
 În cazul ăsta, Git folosește ultima valoare pe care o vede pentru fiecare cheie.
 
-Poți verifica și ce crede Git că valoarea unei anumite chei este, scriind `git config <key>`:
+Poți verifica și ce valoare crede Git că are o anumită cheie, scriind `git config <key>`:
 
 ```console
 $ git config user.name

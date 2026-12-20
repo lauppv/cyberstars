@@ -127,7 +127,7 @@ Deocamdată, acel branch e mereu `master`, care e cel implicit; nu-ți bate capu
 > [!NOTE]
 > GitHub a schimbat numele branch-ului implicit din `master` în `main` la jumătatea lui 2020, iar alte gazde Git i-au urmat exemplul.
 > Așa că s-ar putea să vezi că în unele repository-uri create recent numele branch-ului implicit e `main`, nu `master`.
-> În plus, numele branch-ului implicit se poate schimba (cum ai văzut în [Numele branch-ului implicit](getting-started.md#your-default-branch-name)), așa că s-ar putea să vezi alt nume pentru branch-ul implicit.
+> În plus, numele branch-ului implicit se poate schimba (cum ai văzut în [Numele implicit al branch-ului](getting-started.md#your-default-branch-name)), așa că s-ar putea să vezi alt nume pentru branch-ul implicit.
 >
 > Totuși, Git însuși folosește încă `master` ca nume implicit, așa că îl vom folosi în toată cartea.
 
@@ -1165,7 +1165,7 @@ Gestionarea repository-urilor remote include să știi cum să adaugi repository
 > [!NOTE] Repository-urile remote pot fi pe calculatorul tău.
 > E cât se poate de posibil să lucrezi cu un repository „remote” care, de fapt, e pe același calculator ca tine.
 > Cuvântul „remote” (la distanță) nu înseamnă neapărat că repository-ul e în altă parte în rețea sau pe Internet, ci doar că e în altă parte.
-> Lucrul cu un astfel de repository remote ar include tot operațiile obișnuite de push, pull și fetch, ca la orice alt remote.
+> Lucrul cu un astfel de repository remote ar include toate operațiile obișnuite de push, pull și fetch, ca la orice alt remote.
 
 ### Cum îți vezi remote-urile {#showing-your-remotes}
 
