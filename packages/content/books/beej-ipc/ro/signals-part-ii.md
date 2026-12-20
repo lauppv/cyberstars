@@ -337,7 +337,7 @@ pselect(readset, timeout, sigmask):
 ```
 
 Partea esențială e că, fiind un apel de sistem, toate astea se întâmplă
-atomic din perspectiva noastră. N-am putea scrie asta în user space fără
+atomic din perspectiva noastră. N-am putea scrie asta în spațiul utilizatorului (user space) fără
 să fie plin de condiții de cursă.
 
 Hai să ne uităm la exemplul [`pselect.c`](https://beej.us/guide/bgipc/source/examples/pselect.c)[^8], care e
