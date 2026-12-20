@@ -114,7 +114,7 @@ const components: Components = {
     return <p {...rest}>{children}</p>;
   },
   a({ href = '', children, node: _node, ...rest }) {
-    if (href.startsWith('#') || (href.startsWith('/') && !href.startsWith('//'))) {
+    if (/^[#?]/.test(href) || (href.startsWith('/') && !href.startsWith('//'))) {
       return (
         <BookLink {...rest} href={href}>
           {children}
@@ -148,24 +148,34 @@ const components: Components = {
 // footnotes and task lists (shown, not saved), math when the book turns it
 // on, code that never runs and live examples of a page (```demo). It knows
 // nothing of the lessons' blocks. Drawn `still`, as the page counter draws
-// it, a live example keeps its size but loads no editor and no page.
+// it, a live example keeps its size but loads no editor and no page. A
+// chapter of a translation is `translated`: its headings carry their ids.
+// `query` goes with every link in the book (`?lang=en`).
 export const BookText = memo(function BookText({
   text,
   book,
   math,
   still = false,
+  translated = false,
+  query = '',
 }: {
   text: string;
   book: string;
   math?: BookMath;
   still?: boolean;
+  translated?: boolean;
+  query?: string;
 }) {
   const { t } = useTranslation();
   const demos = useMemo(() => ({ book, live: !still }), [book, still]);
   return (
     <BookDemoContext.Provider value={demos}>
       <ReactMarkdown
-        remarkPlugins={[remarkGfm, ...(math ? [math.remark] : []), [remarkBook, { book }]]}
+        remarkPlugins={[
+          remarkGfm,
+          ...(math ? [math.remark] : []),
+          [remarkBook, { book, translated, query }],
+        ]}
         rehypePlugins={math ? [math.rehype] : []}
         remarkRehypeOptions={{
           footnoteLabel: t('books.footnotes'),

@@ -2,7 +2,7 @@ import GithubSlugger from 'github-slugger';
 import type { Properties } from 'hast';
 import type { Nodes, Paragraph, PhrasingContent, Root, RootContent } from 'mdast';
 import { visit, SKIP } from 'unist-util-visit';
-import { BOOK_NOTE_KINDS } from '@cyberstars/shared/books';
+import { BOOK_HEADING_ID, BOOK_NOTE_KINDS } from '@cyberstars/shared/books';
 
 // What a book's chapter needs before it is drawn, done on its Markdown tree
 // with the same rules as the book's check (packages/content/books.ts), so a
@@ -10,7 +10,9 @@ import { BOOK_NOTE_KINDS } from '@cyberstars/shared/books';
 // GitHub way, a picture's id from its file name, notes from GitHub's alert
 // marks, a picture alone in its paragraph as a figure with its caption, the
 // code's line numbers and title, links between chapters as the reader's
-// addresses, and no HTML but a line break in a table cell.
+// addresses, and no HTML but a line break in a table cell. A translated
+// chapter's headings end with the English ones' ids (` {#id}`), which become
+// their ids and are not shown.
 
 export type BookNoteKind = (typeof BOOK_NOTE_KINDS)[number];
 
@@ -38,14 +40,35 @@ export function pictureId(file: string): string {
 }
 
 // The reader's address for a link a chapter holds: another chapter's file
-// becomes its page, a section the same page's, an outside link stays
-export function chapterHref(url: string, book: string): string {
-  if (OUTSIDE_LINK.test(url) || url.startsWith('#')) return url;
+// becomes its page, a section the same page's, an outside link stays. The
+// query (`?lang=en`, the English text read in the Romanian interface) goes
+// with every address in the book, so its links keep the text's language
+export function chapterHref(url: string, book: string, query = ''): string {
+  if (OUTSIDE_LINK.test(url)) return url;
+  if (url.startsWith('#')) return `${query}${url}`;
   const cut = url.indexOf('#');
   const file = cut === -1 ? url : url.slice(0, cut);
   const hash = cut === -1 ? '' : url.slice(cut);
   if (!file.endsWith('.md')) return url;
-  return `/books/${book}/${file.slice(0, -'.md'.length)}${hash}`;
+  return `/books/${book}/${file.slice(0, -'.md'.length)}${query}${hash}`;
+}
+
+// A translated heading's id, cut off its end: the id, or null when it has none
+function takeHeadingId(heading: Extract<RootContent, { type: 'heading' }>): string | null {
+  const found = BOOK_HEADING_ID.exec(nodeText(heading));
+  if (!found) return null;
+  // The id is read as the heading's text (an escaped `\_` is `_`), and cut
+  // off the text at its end
+  let left = found[0].length;
+  for (let i = heading.children.length - 1; i >= 0 && left > 0; i--) {
+    const child = heading.children[i];
+    if (child.type !== 'text') break;
+    const cut = Math.min(left, child.value.length);
+    child.value = child.value.slice(0, child.value.length - cut);
+    left -= cut;
+    if (!child.value) heading.children.splice(i, 1);
+  }
+  return found[1];
 }
 
 function setData(node: Nodes, hName: string | undefined, hProperties: Properties) {
@@ -113,14 +136,25 @@ function makeNote(quote: Extract<RootContent, { type: 'blockquote' }>) {
   });
 }
 
-export function remarkBook({ book }: { book: string }) {
+export function remarkBook({
+  book,
+  translated = false,
+  query = '',
+}: {
+  book: string;
+  // A chapter of a translation, whose headings carry their ids
+  translated?: boolean;
+  query?: string;
+}) {
   return (tree: Root) => {
     const slugger = new GithubSlugger();
     visit(tree, (node, index, parent) => {
       switch (node.type) {
-        case 'heading':
-          setData(node, undefined, { id: slugger.slug(nodeText(node)) });
+        case 'heading': {
+          const id = translated ? takeHeadingId(node) : slugger.slug(nodeText(node));
+          if (id !== null) setData(node, undefined, { id });
           return;
+        }
         case 'blockquote':
           makeNote(node);
           return;
@@ -165,7 +199,7 @@ export function remarkBook({ book }: { book: string }) {
         }
         case 'link':
         case 'definition':
-          node.url = chapterHref(node.url, book);
+          node.url = chapterHref(node.url, book, query);
           return;
         case 'html':
           // Only a line break in a table cell is drawn; the check refuses any
