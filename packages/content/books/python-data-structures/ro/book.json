@@ -4,7 +4,7 @@
     "echipa CyberStars, cu ajutorul AI"
   ],
   "date": "2026-12-20",
-  "changes": "transformată în pagini web; programele nu pot fi rulate aici, animațiile de sortare sunt omise, răspunsurile de la „Verifică-te” sunt arătate sub fiecare întrebare, iar fiecare linie de pauză este scrisă cu o virgulă, un punct sau paranteze",
+  "changes": "transformată în pagini web; programele nu pot fi rulate aici, animațiile de sortare sunt omise, răspunsurile de la „Verifică-te” sunt arătate sub fiecare întrebare, iar fiecare linie de pauză este scrisă cu o virgulă, un punct sau paranteze; câteva greșeli evidente din original corectate",
   "chapters": {
     "preface": "Prefață la edițiile interactive",
     "introduction": "Introducere",
