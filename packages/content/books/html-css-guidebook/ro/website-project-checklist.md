@@ -27,7 +27,7 @@ Lista de mai jos cuprinde multe dintre lucrurile la care trebuie să te **gânde
 ## Pentru CSS {#css-specific}
 
 - [ ] Tot CSS-ul e într-un singur fișier CSS, folosit de toate paginile
-- [ ] Toate *proprietățile* sunt în ordine alfabetică în regulile lor
+- [ ] Toate *proprietățile* sunt în ordine alfabetică în seturile lor de reguli
 - [ ] Niciun ID nu a fost folosit ca selector CSS
 - [ ] Pozele au stiluri care le împiedică să iasă din containerul lor
 - [ ] Toate blocurile de selectori, media queries și keyframes au acoladele de închidere necesare

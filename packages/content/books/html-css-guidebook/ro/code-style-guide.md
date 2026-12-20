@@ -93,7 +93,7 @@ Tagurile care se închid singure ar trebui scrise fără bară oblică la sfâr�
 - Folosește ghilimele simple sau duble, dar mereu pe aceleași. Preferăm ghilimelele duble, de exemplu content: "".
 - Acolo unde se poate, nu pune unități la valorile zero, de exemplu `margin: 0` în loc de `margin: 0px`.
 - Pune punct și virgulă și la sfârșitul ultimei declarații dintr-un bloc de declarații.
-- Desparte fiecare regulă de următoarea printr-un rând gol.
+- Desparte fiecare set de reguli de următorul printr-un rând gol.
 
 ### Indentare {#indentation-1}
 
