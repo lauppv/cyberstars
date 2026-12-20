@@ -29,7 +29,7 @@ def list_sum(num_list):
 print(list_sum([1, 3, 5, 7, 9]))
 ```
 
-Imaginează-te pentru un minut că nu ai bucle `while` sau bucle `for`. Cum ai calcula suma unei liste de numere? Dacă ai fi matematician, ai putea începe prin a-ți aminti că adunarea este o funcție definită pentru doi parametri, o pereche de numere. Ca să transformăm problema adunării unei liste în adunarea unor perechi de numere, am putea rescrie lista ca o expresie complet pusă în paranteze. O astfel de expresie arată așa:
+Imaginează-ți pentru un minut că nu ai bucle `while` sau bucle `for`. Cum ai calcula suma unei liste de numere? Dacă ai fi matematician, ai putea începe prin a-ți aminti că adunarea este o funcție definită pentru doi parametri, o pereche de numere. Ca să transformăm problema adunării unei liste în adunarea unor perechi de numere, am putea rescrie lista ca o expresie complet pusă în paranteze. O astfel de expresie arată așa:
 
 $$
 ((((1 + 3) + 5) + 7) + 9)

@@ -179,6 +179,7 @@ Răspunsul la a doua întrebare este simplu, dată fiind a treia teoremă de mai
 
 1. Inițializează rezultatul cu 1.
 2. Repetă de $n$ ori:
+
    1. Înmulțește rezultatul cu $x$.
    2. Aplică operația modulo rezultatului.
 
