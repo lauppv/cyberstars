@@ -91,7 +91,7 @@ void check_array (Shared *shared)
 
 Poți descărca acest program (inclusiv codul de curățare) de la
 
-Dacă compilezi și rulezi programul, ar trebui să vezi un output ca acesta:
+Dacă compilezi și rulezi programul, ar trebui să vezi ceva de felul acesta:
 
 ```text
 Starting child at counter 0
