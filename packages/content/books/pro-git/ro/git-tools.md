@@ -977,7 +977,7 @@ Aici vedem că doar cel mai recent commit e semnat și valid, iar commit-urile a
 
 În Git 1.8.3 și mai noi, lui `git merge` și lui `git pull` li se poate spune, cu comanda `--verify-signatures`, să inspecteze și să refuze merge-ul unui commit care nu are o semnătură GPG de încredere.
 
-Dacă folosești opțiunea asta când faci merge la un branch și branch-ul conține commit-uri care nu sunt semnate și valide, merge-ul nu va merge.
+Dacă folosești opțiunea asta când faci merge la un branch și branch-ul conține commit-uri care nu sunt semnate și valide, merge-ul nu va funcționa.
 
 ```console
 $ git merge --verify-signatures non-verify
@@ -1544,9 +1544,9 @@ Comenzile astea sunt două dintre cele mai confuze părți din Git când le înt
 Fac atât de multe lucruri, încât pare fără speranță să le înțelegi cu adevărat și să le folosești cum trebuie.
 Pentru asta, îți recomandăm o metaforă simplă.
 
-### Cei trei arbori {#the-three-trees}
+### Cele trei tree-uri {#the-three-trees}
 
-Un mod mai ușor de a te gândi la `reset` și `checkout` e să-ți imaginezi Git ca pe un manager de conținut pentru trei arbori (tree) diferiți.
+Un mod mai ușor de a te gândi la `reset` și `checkout` e să-ți imaginezi Git ca pe un manager de conținut pentru trei tree-uri diferite.
 Prin „tree” înțelegem aici de fapt „colecție de fișiere”, nu neapărat structura de date.
 Există câteva cazuri în care indexul nu se comportă exact ca un tree, dar pentru ce ne trebuie nouă e mai ușor deocamdată să ne gândim așa.
 
@@ -1877,7 +1877,7 @@ end
 hello()
 ```
 
-În repository-ul nostru creăm un branch nou numit `whitespace` și apucăm să schimbăm toate sfârșiturile de linie Unix în sfârșituri de linie DOS, practic modificând fiecare linie din fișier, dar doar la spațiile albe.
+În repository-ul nostru creăm un branch nou numit `whitespace` și ne apucăm să schimbăm toate sfârșiturile de linie Unix în sfârșituri de linie DOS, practic modificând fiecare linie din fișier, dar doar la spațiile albe.
 Apoi schimbăm linia „hello world” în „hello mundo”.
 
 ```console
@@ -2389,7 +2389,7 @@ Istoricul cu commit-ul de revert arată așa:
 
 ![Istoricul după \`git revert -m 1\`](pictures/undomerge-revert.png "Figura 157. Istoricul după git revert -m 1")
 
-Commit-ul nou `^M` are exact același conținut ca `C6`, așa că de aici încolo e ca și cum merge-ul n-ar fi avut loc niciodată, doar că commit-urile care acum nu mai sunt îmbinate sunt încă în istoricul lui `HEAD`.
+Commit-ul nou `^M` are exact același conținut ca `C6`, așa că de aici încolo e ca și cum merge-ul n-ar fi avut loc niciodată, doar că commit-urile scoase acum din merge sunt încă în istoricul lui `HEAD`.
 Git se va încurca dacă încerci din nou să faci merge la `topic` în `master`:
 
 ```console
@@ -2430,7 +2430,7 @@ Implicit, când Git vede un conflict între două branch-uri la care face merge,
 Dacă ai prefera ca Git să aleagă pur și simplu o anumită parte și s-o ignore pe cealaltă, în loc să te lase să rezolvi conflictul de mână, poți să-i dai comenzii `merge` fie `-Xours`, fie `-Xtheirs`.
 
 Dacă Git vede asta, nu va adăuga marcaje de conflict.
-Orice diferențe care se pot îmbina, le îmbină.
+La orice diferențe la care se poate face merge, face merge.
 La orice diferențe care intră în conflict, va alege pur și simplu în întregime partea pe care ai specificat-o, inclusiv la fișierele binare.
 
 Dacă ne întoarcem la exemplul „hello world” pe care îl foloseam înainte, vedem că merge-ul cu branch-ul nostru provoacă conflicte.
@@ -3362,7 +3362,7 @@ Your branch is up-to-date with 'origin/master'.
 nothing to commit, working tree clean
 ```
 
-Reține că, să fii sigur, ar trebui să rulezi `git submodule update` cu flag-ul `--init`, în caz că prin commit-urile din MainProject pe care tocmai le-ai adus s-au adăugat submodule noi, și cu flag-ul `--recursive`, dacă vreun submodul are submodule îmbricate.
+Reține că, pentru siguranță, ar trebui să rulezi `git submodule update` cu flag-ul `--init`, în caz că prin commit-urile din MainProject pe care tocmai le-ai adus s-au adăugat submodule noi, și cu flag-ul `--recursive`, dacă vreun submodul are submodule îmbricate.
 
 Dacă vrei să automatizezi procesul ăsta, poți adăuga flag-ul `--recurse-submodules` la comanda `git pull` (de la Git 2.14).
 Asta îl face pe Git să ruleze `git submodule update` imediat după pull, punând submodulele în starea corectă.
@@ -3562,7 +3562,7 @@ Adică, dacă istoricele submodulului s-au despărțit și sunt salvate în comm
 Dacă unul dintre commit-uri e strămoș direct al celuilalt (un merge fast-forward), Git îl va alege pur și simplu pe cel mai nou pentru merge, deci totul merge bine.
 
 Git nu va încerca însă pentru tine nici măcar un merge banal.
-Dacă commit-urile din submodul s-au despărțit și trebuie îmbinate, vei primi ceva care arată așa:
+Dacă commit-urile din submodul s-au despărțit și trebuie să faci merge între ele, vei primi ceva care arată așa:
 
 ```console
 $ git pull
@@ -3579,7 +3579,7 @@ CONFLICT (submodule): Merge conflict in DbConnector
 Automatic merge failed; fix conflicts and then commit the result.
 ```
 
-Practic, ce s-a întâmplat aici e că Git și-a dat seama că cele două branch-uri înregistrează puncte din istoricul submodulului care s-au despărțit și trebuie îmbinate.
+Practic, ce s-a întâmplat aici e că Git și-a dat seama că cele două branch-uri înregistrează puncte din istoricul submodulului care s-au despărțit și la care trebuie făcut merge.
 Explică asta prin „merge following commits not found” (nu am găsit un commit de merge care să le urmeze), ceea ce e derutant, dar vom explica imediat de ce e așa.
 
 Ca să rezolvi problema, trebuie să-ți dai seama în ce stare ar trebui să fie submodulul.
@@ -3694,7 +3694,7 @@ $ git add DbConnector
 $ git commit -am 'Fast forward to a common submodule child'
 ```
 
-Asta face același lucru, dar măcar așa poți verifica că merge și ai codul în folderul submodulului când termini.
+Asta face același lucru, dar măcar așa poți verifica că funcționează și ai codul în folderul submodulului când termini.
 
 ### Sfaturi pentru submodule {#submodule-tips}
 
