@@ -289,13 +289,12 @@ describe("the static pages of the Embedded course's fences (#756)", () => {
     expect(gitLesson('```chip\n```', 'ro')).toContain('<p>Un cip mic și negru');
   });
 
-  it('draws the card that ends the lesson as its title, words and uses, in the page language', () => {
+  it('draws the words that end the lesson as a paragraph and its uses, with no title', () => {
     const fence =
       '```found-in\nIn machines.\n- car: Parking sensors.\n- drone: Keeps its height.\n```';
     expect(gitLesson(fence)).toContain(
-      '<p><strong>Where you find this</strong></p><p>In machines.</p><ul><li>Parking sensors.</li><li>Keeps its height.</li></ul>',
+      '<p>In machines.</p><ul><li>Parking sensors.</li><li>Keeps its height.</li></ul>',
     );
-    expect(gitLesson(fence, 'ro')).toContain('<p><strong>Unde se folosește</strong></p>');
   });
 
   it('keeps a fence that does not read a plain code block', () => {

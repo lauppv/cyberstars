@@ -189,9 +189,6 @@ function embeddedFence(lang: string, source: string, lng: string): ReactNode | n
     return (
       <>
         <p>
-          <strong>{t('embeddedBlocks.foundInTitle')}</strong>
-        </p>
-        <p>
           <Words text={read.foundIn.text} />
         </p>
         <ul>

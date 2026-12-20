@@ -1,10 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { FoundInCard } from './FoundInCard';
-import { FOUND_IN_ICONS } from './parseFoundIn';
 
 describe('FoundInCard', () => {
-  it('shows its title, words and each use with its picture', () => {
+  it('shows its words and each use as plain text, with no title or pictures', () => {
     const { container } = render(
       <FoundInCard
         foundIn={{
@@ -16,20 +15,15 @@ describe('FoundInCard', () => {
         }}
       />,
     );
-    expect(screen.getByText('Where you find this')).toBeInTheDocument();
-    expect(screen.getByText('Machines that must not bump into things.')).toBeInTheDocument();
+    expect(
+      screen.getByText('Machines that must not bump into things.').closest('p'),
+    ).not.toBeNull();
     expect(screen.getByText('pulseIn').tagName).toBe('CODE');
-    const uses = [...container.querySelectorAll('[data-use]')];
-    expect(uses.map((u) => u.getAttribute('data-use'))).toEqual(['car', 'robot']);
-    expect(uses.every((u) => u.querySelector('svg'))).toBe(true);
-  });
-
-  it('draws every picture a card may name', () => {
-    const { container } = render(
-      <FoundInCard
-        foundIn={{ text: 'All.', uses: FOUND_IN_ICONS.map((icon) => ({ icon, text: icon })) }}
-      />,
-    );
-    expect(container.querySelectorAll('[data-use] svg')).toHaveLength(FOUND_IN_ICONS.length);
+    expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual([
+      'Parking sensors use pulseIn too.',
+      'A robot vacuum.',
+    ]);
+    expect(screen.queryByText('Where you find this')).not.toBeInTheDocument();
+    expect(container.querySelector('svg')).toBeNull();
   });
 });
