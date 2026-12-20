@@ -300,7 +300,7 @@ Acum că avem clase care reprezintă cărți și pachete, hai să le folosim ca 
 
 La început, pachetul este împărțit în mod egal în două teancuri, câte una pentru fiecare jucător. În fiecare rundă, fiecare jucător ia cartea de deasupra din teancul lui și o pune, cu fața în sus, la mijloc. Cine are cartea cu valoarea cea mai mare, fără să conteze culoarea, ia cele două cărți și le adaugă sub teancul lui. Jocul continuă până când un jucător a câștigat tot pachetul.
 
-Am putea folosi clasa `Deck` ca să reprezentăm grămezile individuale. Însă implementarea noastră pentru `Deck` folosește un array de `Card`, iar lungimea unui array nu se poate schimba. Pe măsură ce jocul avansează, trebuie să putem adăuga cărți în grămezi și să scoatem cărți din ele.
+Am putea folosi clasa `Deck` ca să reprezentăm fiecare teanc în parte. Însă implementarea noastră pentru `Deck` folosește un array de `Card`, iar lungimea unui array nu se poate schimba. Pe măsură ce jocul avansează, trebuie să putem adăuga cărți în teancuri și să scoatem cărți din ele.
 
 Putem rezolva această problemă cu un `ArrayList`, care se află în pachetul `java.util`. Un `ArrayList` este o **colecție**, adică un obiect care conține alte obiecte. Oferă metode ca să adaugi și să elimini elemente, și crește și scade automat.
 
@@ -318,7 +318,7 @@ public class Pile {
 
 Când declari un `ArrayList`, specifici între paranteze unghiulare (`<>`) tipul pe care îl conține. Această declarație spune că `cards` nu este doar un `ArrayList`; este un `ArrayList` de obiecte `Card`. Constructorul inițializează `this.cards` cu un `ArrayList` gol.
 
-Acum să ne gândim la metodele de care avem nevoie ca să jucăm jocul. La începutul fiecărei runde, fiecare jucător trage o carte de deasupra grămezii lui. Așa că definim o metodă care face asta:
+Acum să ne gândim la metodele de care avem nevoie ca să jucăm jocul. La începutul fiecărei runde, fiecare jucător trage o carte de deasupra teancului lui. Așa că definim o metodă care face asta:
 
 ```java
 public Card popCard() {
@@ -326,7 +326,7 @@ public Card popCard() {
 }
 ```
 
-`popCard` elimină obiectul `Card` de la începutul lui `ArrayList`, pe care ni-l închipuim ca fiind partea de deasupra a grămezii. Pentru că folosim `ArrayList.remove`, aceasta mută automat cărțile rămase ca să umple golul.
+`popCard` elimină obiectul `Card` de la începutul lui `ArrayList`, pe care ni-l închipuim ca fiind partea de deasupra a teancului. Pentru că folosim `ArrayList.remove`, aceasta mută automat cărțile rămase ca să umple golul.
 
 La sfârșitul fiecărei runde, câștigătorul adaugă cărți sub teancul lui. Așa că definim o metodă care face asta:
 
