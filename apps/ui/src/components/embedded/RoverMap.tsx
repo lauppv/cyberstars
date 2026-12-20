@@ -86,7 +86,8 @@ export function RoverMap({
           })}
           viewBox={`${left} ${top} ${VIEW_W} ${VIEW_H}`}
           preserveAspectRatio="xMidYMid meet"
-          className="w-full flex-1 min-h-[140px] rounded-[var(--radius-sm)] bg-[#2a1712]"
+          // Words laid over it take room, so it stands as tall as the 3D scene then
+          className={`w-full flex-1 ${overlay === undefined ? 'min-h-[140px]' : 'min-h-[220px]'} rounded-[var(--radius-sm)] bg-[#2a1712]`}
         >
           {scenario.hills.map((hill, i) => (
             <g key={i} data-hill fill={hill.height > 0 ? '#ffffff' : '#000000'}>
