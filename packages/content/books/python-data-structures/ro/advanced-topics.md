@@ -1173,7 +1173,7 @@ Ca și în cazul grafului DFA din secțiunea anterioară, căutarea unui tipar c
     - `pop`: Implementează metoda pop cu și fără parametru de poziție.
     - `index`: Caută o valoare dată în `ArrayList`. Returnează poziția ei în listă dacă este găsită și -1 dacă elementul nu este prezent.
     - `__iter__`: Fă `ArrayList` iterabil.
-12. Modifică metoda `encrypt` a cifrului lui Caesar (Listing \[lst\_enc\]) astfel încât să primească un parametru care specifică cheia de criptare.
+12. Modifică metoda `encrypt` a cifrului lui Cezar (Listing \[lst\_enc\]) astfel încât să primească un parametru care specifică cheia de criptare.
 13. Lista din Python suportă atât concatenarea, cât și repetarea. Adaugă în `ArrayList` suport pentru operatorii `+` și `*`.
 14. Implementează metoda `delete` pentru un skip list. Poți presupune că cheia este prezentă.
 15. Implementează pentru un skip list metode care îi vor permite map-ului să facă următoarele operații:
