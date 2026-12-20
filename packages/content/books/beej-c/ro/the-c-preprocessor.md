@@ -1443,7 +1443,7 @@ că asta e o ciudățenie C de modă veche, din aia bună.
 
 [^3]: O implementare găzduită înseamnă, practic, că rulezi C-ul standard complet, probabil pe un sistem de operare de vreun fel. Ceea ce probabil și faci. Dacă rulezi direct pe hardware (bare metal) într-un sistem embedded de vreun fel, probabil ești pe o *implementare de sine stătătoare* (standalone implementation).
 
-[^4]: OK, știu că a fost un răspuns de complezență. Practic, există o extensie opțională pe care compilatoarele o pot implementa, prin care se angajează să limiteze anumite tipuri de comportament nedefinit, ca să fie codul C mai ușor de analizat static. E puțin probabil să ai nevoie de asta.
+[^4]: OK, știu că a fost un răspuns evaziv. Practic, există o extensie opțională pe care compilatoarele o pot implementa, prin care se angajează să limiteze anumite tipuri de comportament nedefinit, ca să fie codul C mai ușor de analizat static. E puțin probabil să ai nevoie de asta.
 
 [^5]: *Breakin’ the law… breakin’ the
     law…* (Încalc legea… încalc legea…)
