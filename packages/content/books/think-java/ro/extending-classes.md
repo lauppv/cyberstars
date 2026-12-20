@@ -222,7 +222,7 @@ System.out.printf("Draw Pile has %d cards.\n",
                   drawPile.size());
 ```
 
-Pentru că pachetul este amestecat aleator, ar trebui să obții o mână diferită de fiecare dată când rulezi acest exemplu. Rezultatul va arăta cam așa:
+Pentru că pachetul este amestecat aleator, ar trebui să obții o mână diferită de fiecare dată când rulezi acest exemplu. Ieșirea va arăta cam așa:
 
 ```text
 Hand:

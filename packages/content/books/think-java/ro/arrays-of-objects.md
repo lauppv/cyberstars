@@ -122,7 +122,7 @@ public String toString() {
 }
 ```
 
-Când afișăm o carte, `println` apelează automat `toString`. Rezultatul afișat de codul următor este `Jack of Diamonds`:
+Când afișăm o carte, `println` apelează automat `toString`. Ieșirea codului următor este `Jack of Diamonds`:
 
 ```java
 Card card = new Card(11, 1);
@@ -381,7 +381,7 @@ Card card = new Card(11, 0);
 System.out.println(binarySearch(cards, card));
 ```
 
-Ne așteptăm să găsim această carte pe poziția 10 (pentru că asul de treflă este pe poziția 0). Iată rezultatul afișat de `binarySearch`:
+Ne așteptăm să găsim această carte pe poziția 10 (pentru că asul de treflă este pe poziția 0). Iată ieșirea lui `binarySearch`:
 
 ```text
 0, 51
