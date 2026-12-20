@@ -41,7 +41,7 @@ int add(int x, int y)
 }
 ```
 
-Și la fișierul `foo.c`, care conține `main`:
+Și la fișierul `foo.c`, care conține main:
 
 ```c numbers
 // File foo.c

@@ -1027,7 +1027,7 @@ lucrurile care m-au ajutat să răzbat prin ele:
   - [Acquire and Release Semantics](https://preshing.com/20120913/acquire-and-release-semantics/)[^15] (semantica acquire și release)
   - [The *Happens-Before* Relation](https://preshing.com/20130702/the-happens-before-relation/)[^16] (relația *se-întâmplă-înainte*)
   - [The *Synchronizes-With* Relation](https://preshing.com/20130823/the-synchronizes-with-relation/)[^17] (relația *se-sincronizează-cu*)
-  - [The Purpose of `memory_order_consume` in C++11](https://preshing.com/20140709/the-purpose-of-memory_order_consume-in-cpp11/)[^18] (rostul lui `memory_order_consume` în C++11)
+  - [The Purpose of `memory_order_consume` in C++11](https://preshing.com/20140709/the-purpose-of-memory_order_consume-in-cpp11/)[^18] (rostul lui memory_order_consume în C++11)
   - [You Can Do Any Kind of Atomic Read-Modify-Write Operation](https://preshing.com/20150402/you-can-do-any-kind-of-atomic-read-modify-write-operation/)[^19] (poți face orice fel de operație atomică de citire-modificare-scriere)
 
 - CPPReference:

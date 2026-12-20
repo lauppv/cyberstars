@@ -490,7 +490,7 @@ int b = *(a + 2); // Undefined behavior!
 int c = a[2];     // Undefined behavior!
 ```
 
-Faptul că nu poți lua adresa unei variabile `register` îi lasă
+Faptul că nu poți lua adresa unei variabile register îi lasă
 compilatorului mâna liberă să facă optimizări pe baza acestei presupuneri,
 dacă nu și-a dat deja seama de ele. De asemenea, adăugarea lui `register`
 la o variabilă `const` te împiedică să-i transmiți din greșeală pointerul

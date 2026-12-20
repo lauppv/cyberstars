@@ -377,7 +377,7 @@ scrisă aceeași adresă de acasă.) Dereferențiind oricare dintre ei poți
 modifica variabila originală `i`! Funcția poate modifica o variabilă din
 alt domeniu de vizibilitate! Tare de tot!
 
-Exemplul de mai sus se scrie adesea mai concis, folosind `address-of`
+Exemplul de mai sus se scrie adesea mai concis, folosind address-of
 direct în lista de argumente a apelului:
 
 ```c

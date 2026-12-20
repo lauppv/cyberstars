@@ -101,7 +101,7 @@ for (int i = 0; i < 3; i++) {
 }
 ```
 
-Cum vedem, `continue`-ul ăla, ca toate `continue`-urile, trece la următoarea
+Cum vedem, `continue`-ul ăla, ca toate `continues`, trece la următoarea
 iterație a celei mai apropiate bucle care îl conține. Ce facem dacă vrem să
 facem `continue` în bucla de un nivel mai afară, bucla cu `i`?
 

@@ -110,8 +110,8 @@ Toate funcțiile astea se folosesc după un tipar asemănător și sunt, pentru
 mulți oameni, prima întâlnire cu pointerii către pointeri! Dar nu-ți face
 griji – e mai ușor decât pare.
 
-Hai să facem un exemplu în care convertim un string într-un `unsigned
-long`, ignorând informațiile despre erori (adică informațiile despre
+Hai să facem un exemplu în care convertim un string într-un
+`unsigned long`, ignorând informațiile despre erori (adică informațiile despre
 caracterele greșite din string-ul de intrare):
 
 ```c numbers
