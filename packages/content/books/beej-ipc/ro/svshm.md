@@ -1,7 +1,7 @@
 # 11 Segmente de memorie partajată System V {#11-system-v-shared-memory-segments}
 
 Partea mișto la segmentele de memorie partajată e că sunt exact ce
-spune numele: un segment de memorie împărțit între procese. Adică, gândește-te
+spune numele: un segment de memorie partajat între procese. Adică, gândește-te
 ce potențial are asta! Ai putea aloca un bloc cu informațiile
 jucătorilor pentru un joc multiplayer și fiecare proces să-l acceseze
 când are chef! Distracție, distracție, distracție. (Desigur, fișierele
