@@ -144,11 +144,11 @@ describe('MarkdownRenderer', () => {
     expect(container.querySelector('code.language-signal')).toHaveTextContent('LED: HIGH');
   });
 
-  it('renders the words that end an embedded lesson as plain text, loaded on demand', async () => {
+  it('renders the words that end an embedded lesson as plain text, with the page', () => {
     render(
       <MarkdownRenderer content={'```found-in\nIn machines.\n- car: Parking sensors.\n```'} />,
     );
-    expect(await screen.findByText('Parking sensors.')).toBeInTheDocument();
+    expect(screen.getByText('Parking sensors.')).toBeInTheDocument();
     expect(screen.getByText('In machines.').closest('p')).not.toBeNull();
   });
 
