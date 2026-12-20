@@ -28,7 +28,7 @@ ar fi înlocuit cu un anumit număr de biți):
 - Întregi care au cel puțin o anumită mărime și sunt cât se poate de rapizi
   (`int_fastN_t`)[^1]
 
-Cât de rapid e `fast`? Categoric poate puțin mai rapid. Probabil.
+Cu cât e mai rapid `fast`? Categoric poate puțin mai rapid. Probabil.
 Specificația nu spune cu cât mai rapid, doar că vor fi cei mai rapizi pe
 arhitectura respectivă. Totuși, majoritatea compilatoarelor C sunt destul de
 bune, așa că probabil vei vedea asta folosit doar în locuri unde trebuie
