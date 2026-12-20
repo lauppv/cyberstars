@@ -399,7 +399,7 @@ fel de bine să rămâi portabil.
     global de timp. În plus, unele țări s-ar putea să ajusteze GMT pentru ora
     de vară, pe când UTC nu e ajustat niciodată pentru ora de vară.
 
-[^3]: Ce-i drept, sunt mai multe de două.
+[^3]: Ce-i drept, sunt mai mult de două.
 
 [^4]: <https://en.wikipedia.org/wiki/Unix_time>
 
