@@ -130,7 +130,7 @@ $ git checkout master
 Comanda aceea a făcut două lucruri.
 A mutat pointerul HEAD înapoi, ca să arate spre branch-ul `master`, și a readus fișierele din folderul tău de lucru la snapshot-ul spre care arată `master`.
 Asta mai înseamnă și că modificările pe care le faci de acum înainte se vor desprinde dintr-o versiune mai veche a proiectului.
-În esență, dă înapoi munca pe care ai făcut-o pe branch-ul `testing`, ca să poți o lua în altă direcție.
+În esență, dă înapoi munca pe care ai făcut-o pe branch-ul `testing`, ca s-o poți lua în altă direcție.
 
 > [!NOTE] Când schimbi branch-ul, se schimbă fișierele din folderul de lucru
 > E important de reținut că atunci când schimbi branch-ul în Git, fișierele din folderul tău de lucru se vor schimba.
@@ -645,7 +645,7 @@ Asta înseamnă că poți avea mai multe branch-uri care sunt mereu deschise și
 
 Mulți programatori Git au un flux de lucru care adoptă această abordare, de exemplu să aibă pe branch-ul `master` doar cod complet stabil, poate doar cod care a fost sau va fi lansat.
 Mai au un branch paralel, numit `develop` sau `next`, pe care lucrează sau pe care îl folosesc ca să testeze stabilitatea. Nu e neapărat mereu stabil, dar ori de câte ori ajunge într-o stare stabilă, se poate face merge la el în `master`.
-E folosit ca să aducă branch-urile de subiect (topic branches: branch-uri de scurtă durată, ca branch-ul tău `iss53` de mai devreme) când sunt gata, ca să se asigure că trec toate testele și nu introduc bug-uri.
+E folosit ca să aducă branch-urile tematice (topic branches: branch-uri de scurtă durată, ca branch-ul tău `iss53` de mai devreme) când sunt gata, ca să se asigure că trec toate testele și nu introduc bug-uri.
 
 În realitate, vorbim despre pointeri care urcă pe linia de commit-uri pe care le faci.
 Branch-urile stabile sunt mai jos pe linie în istoricul commit-urilor, iar branch-urile de ultimă oră (bleeding-edge) sunt mai sus în istoric.
@@ -661,10 +661,10 @@ Unele proiecte mai mari au și un branch `proposed` sau `pu` (proposed updates, 
 Ideea e că branch-urile tale sunt la diferite niveluri de stabilitate; când ajung la un nivel mai stabil, li se face merge în branch-ul de deasupra lor.
 Încă o dată, nu e necesar să ai mai multe branch-uri de lungă durată, dar adesea ajută, mai ales când ai de-a face cu proiecte foarte mari sau complexe.
 
-### Branch-uri de subiect {#topic-branches}
+### Branch-uri tematice {#topic-branches}
 
-Branch-urile de subiect (topic branches), în schimb, sunt utile în proiecte de orice mărime.
-Un branch de subiect e un branch de scurtă durată pe care îl creezi și îl folosești pentru o singură funcționalitate anume sau pentru muncă legată de ea.
+Branch-urile tematice (topic branches), în schimb, sunt utile în proiecte de orice mărime.
+Un branch tematic e un branch de scurtă durată pe care îl creezi și îl folosești pentru o singură funcționalitate anume sau pentru muncă legată de ea.
 Probabil n-ai mai făcut asta până acum cu un VCS, pentru că, în general, e prea costisitor să creezi branch-uri și să le faci merge.
 Dar în Git e ceva obișnuit să creezi branch-uri, să lucrezi pe ele, să le faci merge și să le ștergi de mai multe ori pe zi.
 
@@ -676,7 +676,7 @@ Poți ține modificările acolo minute, zile sau luni și le poți face merge c�
 Ia un exemplu în care lucrezi ceva (pe `master`), faci un branch pentru o problemă (`iss91`), lucrezi puțin la ea, faci din al doilea branch încă un branch ca să încerci alt mod de a rezolva același lucru (`iss91v2`), te întorci pe branch-ul `master` și lucrezi acolo o vreme, apoi faci de acolo un branch ca să lucrezi la ceva despre care nu ești sigur că e o idee bună (branch-ul `dumbidea`).
 Istoricul tău de commit-uri va arăta cam așa:
 
-![Mai multe branch-uri de subiect](pictures/topic-branches-1.png "Figura 28. Mai multe branch-uri de subiect")
+![Mai multe branch-uri tematice](pictures/topic-branches-1.png "Figura 28. Mai multe branch-uri tematice")
 
 Acum, să zicem că hotărăști că îți place cel mai mult a doua soluție pentru problema ta (`iss91v2`); și i-ai arătat colegilor branch-ul `dumbidea` și s-a dovedit genial.
 Poți arunca branch-ul `iss91` original (pierzând commit-urile `C5` și `C6`) și poți face merge la celelalte două.
@@ -741,7 +741,7 @@ Pentru că serverul acela are o parte din datele pe care le are acum serverul t�
 
 Când vrei să împarți un branch cu lumea, trebuie să-i dai push pe un remote la care ai drept de scriere.
 Branch-urile tale locale nu se sincronizează automat cu remote-urile pe care scrii. Trebuie să dai explicit push la branch-urile pe care vrei să le împarți.
-Așa poți folosi branch-uri private pentru munca pe care nu vrei s-o împarți și poți da push doar la branch-urile de subiect la care vrei să colaborezi.
+Așa poți folosi branch-uri private pentru munca pe care nu vrei s-o împarți și poți da push doar la branch-urile tematice la care vrei să colaborezi.
 
 Dacă ai un branch numit `serverfix` la care vrei să lucrezi cu alții, îi poți da push la fel cum i-ai dat push primului tău branch.
 Rulează `git push <remote> <branch>`:
@@ -949,12 +949,12 @@ Rebase-ul reia modificările de pe o linie de lucru pe alta în ordinea în care
 ### Rebase-uri mai interesante {#more-interesting-rebases}
 
 Poți să faci și ca rebase-ul să reia modificările pe altceva decât branch-ul țintă al rebase-ului.
-Ia, de exemplu, un istoric ca cel din [Un istoric cu un branch de subiect pornit din alt branch de subiect](#interesting-rebase-1).
-Ai făcut un branch de subiect (`server`) ca să adaugi niște funcționalități pe partea de server a proiectului și ai făcut un commit.
+Ia, de exemplu, un istoric ca cel din [Un istoric cu un branch tematic pornit din alt branch tematic](#interesting-rebase-1).
+Ai făcut un branch tematic (`server`) ca să adaugi niște funcționalități pe partea de server a proiectului și ai făcut un commit.
 Apoi ai făcut din el un branch ca să faci modificările pe partea de client (`client`) și ai dat commit de câteva ori.
 În final, te-ai întors pe branch-ul `server` și ai mai făcut câteva commit-uri.
 
-![Un istoric cu un branch de subiect pornit din alt branch de subiect](pictures/interesting-rebase-1.png "Figura 39. Un istoric cu un branch de subiect pornit din alt branch de subiect")
+![Un istoric cu un branch tematic pornit din alt branch tematic](pictures/interesting-rebase-1.png "Figura 39. Un istoric cu un branch tematic pornit din alt branch tematic")
 
 Să presupunem că hotărăști că vrei să faci merge la modificările de pe partea de client în linia principală pentru o lansare, dar vrei să mai aștepți cu modificările de pe partea de server până sunt testate mai bine.
 Poți lua modificările de pe `client` care nu sunt pe `server` (`C8` și `C9`) și să le reiei pe branch-ul `master` folosind opțiunea `--onto` a comenzii `git rebase`:
@@ -966,7 +966,7 @@ $ git rebase --onto master server client
 Asta spune, practic: „Ia branch-ul `client`, află patch-urile de când s-a desprins din branch-ul `server` și reia aceste patch-uri pe branch-ul `client`, ca și cum ar fi pornit direct din branch-ul `master`”.
 E puțin complicat, dar rezultatul e destul de tare.
 
-![Rebase pentru un branch de subiect pornit din alt branch de subiect](pictures/interesting-rebase-2.png "Figura 40. Rebase pentru un branch de subiect pornit din alt branch de subiect")
+![Rebase pentru un branch tematic pornit din alt branch tematic](pictures/interesting-rebase-2.png "Figura 40. Rebase pentru un branch tematic pornit din alt branch tematic")
 
 Acum poți face fast-forward la branch-ul `master` (vezi [Fast-forward pentru branch-ul `master` ca să includă modificările de pe branch-ul `client`](#interesting-rebase-3)):
 
@@ -978,7 +978,7 @@ $ git merge client
 ![Fast-forward pentru branch-ul \`master\` ca să includă modificările de pe branch-ul \`client\`](pictures/interesting-rebase-3.png "Figura 41. Fast-forward pentru branch-ul master ca să includă modificările de pe branch-ul client")
 
 Să zicem că hotărăști să aduci și branch-ul `server`.
-Poți face rebase la branch-ul `server` pe branch-ul `master` fără să faci mai întâi checkout pe el, rulând `git rebase <basebranch> <topicbranch>`, care face checkout în locul tău pe branch-ul de subiect (în cazul ăsta, `server`) și îl reia pe branch-ul de bază (`master`):
+Poți face rebase la branch-ul `server` pe branch-ul `master` fără să faci mai întâi checkout pe el, rulând `git rebase <basebranch> <topicbranch>`, care face checkout în locul tău pe branch-ul tematic (în cazul ăsta, `server`) și îl reia pe branch-ul de bază (`master`):
 
 ```console
 $ git rebase master server
@@ -1044,7 +1044,7 @@ E destul de sigur să presupui că celălalt programator nu vrea ca `C4` și `C6
 ### Rebase peste rebase {#rebase-when-you-rebase}
 
 Dacă **chiar** ajungi într-o situație ca asta, Git mai are niște magie care te-ar putea ajuta.
-Dacă cineva din echipa ta dă force push la modificări care suprascriu munca pe care ți-ai bazat-o pe a ta, provocarea ta e să-ți dai seama ce e al tău și ce a rescris el.
+Dacă cineva din echipa ta dă force push la modificări care suprascriu munca pe care ți-ai bazat propria muncă, provocarea ta e să-ți dai seama ce e al tău și ce a rescris el.
 
 Se pare că, pe lângă checksum-ul SHA-1 al commit-ului, Git calculează și un checksum bazat doar pe patch-ul introdus de commit.
 Acesta se numește „patch-id”.
@@ -1074,7 +1074,7 @@ Dacă faci rebase doar la commit-uri care n-au plecat niciodată de pe calculato
 Dacă faci rebase la commit-uri cărora le-ai dat push, dar pe care nimeni altcineva nu și-a bazat commit-uri, o să fie tot în regulă.
 Dacă faci rebase la commit-uri cărora li s-a dat deja push public și pe care alții s-ar putea să-și fi bazat munca, s-ar putea să te aștepte niște probleme frustrante și disprețul colegilor de echipă.
 
-Dacă tu sau un partener ajungeți la un moment dat să fie nevoie de așa ceva, asigură-te că toată lumea știe să ruleze `git pull --rebase`, ca să facă durerea de după ceva mai ușor de suportat.
+Dacă tu sau un partener ajungeți la un moment dat să aveți nevoie de așa ceva, asigură-te că toată lumea știe să ruleze `git pull --rebase`, ca să facă durerea de după ceva mai ușor de suportat.
 
 ### Rebase vs. merge {#rebase-vs-merge}
 

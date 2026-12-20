@@ -1,7 +1,7 @@
 # Uneltele Git {#git-tools}
 
 Până acum ai învățat majoritatea comenzilor și fluxurilor de lucru de zi cu zi de care ai nevoie ca să administrezi sau să întreții un repository Git pentru controlul codului sursă.
-Te-ai descurcat cu sarcinile de bază, să urmărești fișiere și să le faci commit, și ai pus la treabă puterea zonei de staging și a lucrului ușor cu branch-uri de subiect (topic branches) și cu merge-uri.
+Te-ai descurcat cu sarcinile de bază, să urmărești fișiere și să le faci commit, și ai pus la treabă puterea zonei de staging și a lucrului ușor cu branch-uri tematice (topic branches) și cu merge-uri.
 
 Acum vei explora o serie de lucruri foarte puternice pe care le poate face Git, pe care poate nu le folosești zi de zi, dar de care s-ar putea să ai nevoie la un moment dat.
 

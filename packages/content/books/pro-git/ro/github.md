@@ -123,12 +123,12 @@ După câteva secunde, ajungi pe pagina noului tău proiect, cu propria ta copie
 
 GitHub e construit în jurul unui anumit flux de lucru pentru colaborare, centrat pe Pull Request-uri.
 Fluxul ăsta funcționează fie că lucrezi cu o echipă strâns unită într-un singur repository comun, fie cu o companie răspândită pe tot globul sau cu o rețea de necunoscuți care contribuie la un proiect prin zeci de fork-uri.
-Se bazează pe fluxul de lucru [Branch-uri de subiect](git-branching.md#topic-branches) descris în [Lucrul cu branch-uri în Git](git-branching.md).
+Se bazează pe fluxul de lucru [Branch-uri tematice](git-branching.md#topic-branches) descris în [Lucrul cu branch-uri în Git](git-branching.md).
 
 Iată cum funcționează în general:
 
 1. Faci fork la proiect.
-2. Creezi un branch de subiect (topic branch) din `master`.
+2. Creezi un branch tematic (topic branch) din `master`.
 3. Faci câteva commit-uri ca să îmbunătățești proiectul.
 4. Dai push la branch-ul ăsta în proiectul tău de pe GitHub.
 5. Deschizi un Pull Request pe GitHub.
@@ -157,7 +157,7 @@ Așa că hai să îmbunătățim programul și să-l trimitem înapoi proiectulu
 
 Mai întâi, apăsăm butonul „Fork”, cum am zis mai devreme, ca să avem propria copie a proiectului.
 Numele nostru de utilizator aici e „tonychacon”, deci copia noastră a proiectului e la `https://github.com/tonychacon/blink` și acolo o putem modifica.
-O clonăm local, creăm un branch de subiect, facem schimbarea în cod și, la final, dăm push la schimbare înapoi pe GitHub.
+O clonăm local, creăm un branch tematic, facem schimbarea în cod și, la final, dăm push la schimbare înapoi pe GitHub.
 
 ```console
 $ git clone https://github.com/tonychacon/blink (1)
@@ -202,13 +202,13 @@ To https://github.com/tonychacon/blink
 ```
 
 1. Clonăm local fork-ul nostru al proiectului.
-2. Creăm un branch de subiect cu un nume care spune ce face.
+2. Creăm un branch tematic cu un nume care spune ce face.
 3. Facem schimbarea în cod.
 4. Verificăm că schimbarea e bună.
-5. Facem commit la schimbare în branch-ul de subiect.
-6. Dăm push la noul branch de subiect înapoi în fork-ul nostru de pe GitHub.
+5. Facem commit la schimbare în branch-ul tematic.
+6. Dăm push la noul branch tematic înapoi în fork-ul nostru de pe GitHub.
 
-Acum, dacă ne întoarcem la fork-ul nostru de pe GitHub, vedem că GitHub a observat că am dat push la un branch de subiect nou și ne arată un buton mare și verde ca să ne verificăm schimbările și să deschidem un Pull Request către proiectul original.
+Acum, dacă ne întoarcem la fork-ul nostru de pe GitHub, vedem că GitHub a observat că am dat push la un branch tematic nou și ne arată un buton mare și verde ca să ne verificăm schimbările și să deschidem un Pull Request către proiectul original.
 
 Poți să mergi și pe pagina „Branches” (branch-uri), la `https://github.com/<user>/<project>/branches`, ca să-ți găsești branch-ul și să deschizi un Pull Request nou de acolo.
 
@@ -217,7 +217,7 @@ Poți să mergi și pe pagina „Branches” (branch-uri), la `https://github.co
 Dacă apăsăm butonul ăla verde, vedem un ecran care ne cere să-i dăm Pull Request-ului un titlu și o descriere.
 Aproape întotdeauna merită să te străduiești puțin aici, pentru că o descriere bună îl ajută pe proprietarul proiectului original să înțeleagă ce ai încercat să faci, dacă schimbările propuse sunt corecte și dacă, acceptându-le, proiectul original ar deveni mai bun.
 
-Mai vedem o listă cu commit-urile din branch-ul nostru de subiect care sunt „înaintea” branch-ului `master` (în cazul ăsta, doar unul) și un diff unificat al tuturor schimbărilor care vor fi făcute dacă proprietarul proiectului face merge la branch-ul ăsta.
+Mai vedem o listă cu commit-urile din branch-ul nostru tematic care sunt „înaintea” branch-ului `master` (în cazul ăsta, doar unul) și un diff unificat al tuturor schimbărilor care vor fi făcute dacă proprietarul proiectului face merge la branch-ul ăsta.
 
 ![Pagina de creare a unui Pull Request](pictures/blink-03-pull-request-open.png "Figura 91. Pagina de creare a unui Pull Request")
 
@@ -225,7 +225,7 @@ Când apeși butonul „Create pull request” (creează pull request) de pe ecr
 
 > [!NOTE]
 > Deși Pull Request-urile se folosesc des în proiecte publice ca ăsta, când contributorul are gata o schimbare completă, ele sunt folosite des și în proiecte interne, *la începutul* ciclului de dezvoltare.
-> Pentru că poți continua să dai push în branch-ul de subiect chiar și **după** ce s-a deschis Pull Request-ul, el e deschis adesea devreme și folosit ca un mod de a lucra pe rând, în echipă, la ceva, într-un context comun, în loc să fie deschis chiar la finalul procesului.
+> Pentru că poți continua să dai push în branch-ul tematic chiar și **după** ce s-a deschis Pull Request-ul, el e deschis adesea devreme și folosit ca un mod de a lucra pe rând, în echipă, la ceva, într-un context comun, în loc să fie deschis chiar la finalul procesului.
 
 #### Cum lucrezi mai departe la un Pull Request {#iterating-on-a-pull-request}
 
@@ -250,14 +250,14 @@ Vezi că și comentariile pe cod sunt aduse în conversație.
 
 Acum contributorul vede ce are de făcut ca schimbarea să-i fie acceptată.
 Din fericire, e foarte simplu.
-Dacă prin email ar trebui poate să-ți refaci seria de patch-uri și s-o trimiți din nou pe lista de discuții (mailing list), cu GitHub pur și simplu faci din nou commit în branch-ul de subiect și dai push, iar asta actualizează automat Pull Request-ul.
+Dacă prin email ar trebui poate să-ți refaci seria de patch-uri și s-o trimiți din nou pe lista de discuții (mailing list), cu GitHub pur și simplu faci din nou commit în branch-ul tematic și dai push, iar asta actualizează automat Pull Request-ul.
 În [Pull Request-ul final](#blink-06-final) mai vezi și că vechiul comentariu pe cod a fost restrâns în Pull Request-ul actualizat, pentru că fusese făcut pe o linie care între timp s-a schimbat.
 
 Când adaugi commit-uri la un Pull Request existent, nu se trimite nicio notificare, așa că, după ce dă push la corecturi, Tony decide să lase un comentariu ca să-l anunțe pe proprietarul proiectului că a făcut schimbarea cerută.
 
 ![Pull Request-ul final](pictures/blink-06-final.png "Figura 95. Pull Request-ul final")
 
-Un lucru interesant de observat: dacă dai clic pe tabul „Files Changed” (fișiere schimbate) al acestui Pull Request, primești diff-ul „unificat”, adică diferența totală, adunată, pe care ar aduce-o în branch-ul tău principal un merge al acestui branch de subiect.
+Un lucru interesant de observat: dacă dai clic pe tabul „Files Changed” (fișiere schimbate) al acestui Pull Request, primești diff-ul „unificat”, adică diferența totală, adunată, pe care ar aduce-o în branch-ul tău principal un merge al acestui branch tematic.
 În termeni de `git diff`, practic îți arată automat `git diff master...<branch>` pentru branch-ul pe care se bazează Pull Request-ul ăsta.
 Vezi [Cum afli ce se introduce](distributed-git.md#determining-what-is-introduced) pentru mai multe despre tipul ăsta de diff.
 
@@ -269,11 +269,11 @@ Dacă preferi, poți pur și simplu să aduci branch-ul cu pull și să-i faci m
 Dacă faci merge la branch-ul ăsta în branch-ul `master` și dai push pe GitHub, Pull Request-ul se închide automat.
 
 Ăsta e fluxul de lucru de bază pe care îl folosesc cele mai multe proiecte de pe GitHub.
-Se creează branch-uri de subiect, se deschid Pull Request-uri pe ele, urmează o discuție, poate se mai lucrează pe branch și, la final, cererea e fie închisă, fie i se face merge.
+Se creează branch-uri tematice, se deschid Pull Request-uri pe ele, urmează o discuție, poate se mai lucrează pe branch și, la final, cererea e fie închisă, fie i se face merge.
 
 > [!NOTE] Nu doar fork-uri
 > E important de știut că poți deschide un Pull Request și între două branch-uri din același repository.
-> Dacă lucrezi la o funcție cu cineva și amândoi aveți drept de scriere în proiect, poți da push la un branch de subiect în repository și poți deschide pe el un Pull Request către branch-ul `master` al aceluiași proiect, ca să porniți procesul de code review și de discuție.
+> Dacă lucrezi la o funcție cu cineva și amândoi aveți drept de scriere în proiect, poți da push la un branch tematic în repository și poți deschide pe el un Pull Request către branch-ul `master` al aceluiași proiect, ca să porniți procesul de code review și de discuție.
 > Nu e nevoie de niciun fork.
 
 ### Pull Request-uri avansate {#advanced-pull-requests}
@@ -309,7 +309,7 @@ Poți fie să-i faci rebase branch-ului tău peste branch-ul țintă, oricare ar
 Cei mai mulți programatori de pe GitHub aleg a doua variantă, din aceleași motive prin care tocmai am trecut în secțiunea anterioară.
 Contează istoricul și merge-ul final, așa că rebase-ul nu-ți aduce mare lucru în afară de un istoric puțin mai curat și, în schimb, e **mult** mai greu și mai ușor de greșit.
 
-Dacă vrei să faci merge la branch-ul țintă ca Pull Request-ului tău să i se poată face merge, adaugi repository-ul original ca remote nou, faci fetch din el, faci merge la branch-ul principal al acelui repository în branch-ul tău de subiect, rezolvi eventualele probleme și, la final, dai push înapoi în același branch pe care ai deschis Pull Request-ul.
+Dacă vrei să faci merge la branch-ul țintă ca Pull Request-ului tău să i se poată face merge, adaugi repository-ul original ca remote nou, faci fetch din el, faci merge la branch-ul principal al acelui repository în branch-ul tău tematic, rezolvi eventualele probleme și, la final, dai push înapoi în același branch pe care ai deschis Pull Request-ul.
 
 De exemplu, să zicem că, în exemplul cu „tonychacon” pe care l-am folosit înainte, autorul original a făcut o schimbare care ar crea un conflict în Pull Request.
 Hai să trecem prin pașii ăștia.
@@ -348,9 +348,9 @@ To https://github.com/tonychacon/blink
 
 1. Adaugi repository-ul original ca remote cu numele `upstream`.
 2. Faci fetch la cea mai nouă muncă din remote-ul ăla.
-3. Faci merge la branch-ul principal al acelui repository în branch-ul tău de subiect.
+3. Faci merge la branch-ul principal al acelui repository în branch-ul tău tematic.
 4. Rezolvi conflictul apărut.
-5. Dai push înapoi în același branch de subiect.
+5. Dai push înapoi în același branch tematic.
 
 După ce faci asta, Pull Request-ul se actualizează automat și e verificat din nou, ca să se vadă dacă i se poate face merge curat.
 
@@ -654,7 +654,7 @@ Sunt câteva lucruri de observat la emailul ăsta.
 
 Dacă observi linia care zice `git pull <url> patch-1`, ăsta e un mod simplu de a face merge la un branch remote fără să trebuiască să adaugi un remote.
 Am trecut repede prin asta în [Cum faci checkout la branch-uri remote](distributed-git.md#checking-out-remote-branches).
-Dacă vrei, poți crea un branch de subiect, să treci pe el și apoi să rulezi comanda asta ca să faci merge la schimbările din Pull Request.
+Dacă vrei, poți crea un branch tematic, să treci pe el și apoi să rulezi comanda asta ca să faci merge la schimbările din Pull Request.
 
 Celelalte URL-uri interesante sunt cele cu `.diff` și `.patch`, care, cum poate ai ghicit, dau versiunile de diff unificat și de patch ale Pull Request-ului.
 Tehnic, ai putea face merge la munca din Pull Request cu ceva de genul ăsta:

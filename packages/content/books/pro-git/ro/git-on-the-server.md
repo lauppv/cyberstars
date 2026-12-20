@@ -287,7 +287,7 @@ Totuși, ține minte că, pentru a colabora cu câțiva oameni la un proiect pri
 
 ### Configurări mici {#small-setups}
 
-Dacă sunteți o firmă mică sau doar încercați Git în organizația voastră și aveți doar câțiva programatori, lucrurile pot fi simple pentru tine.
+Dacă ești o firmă mică sau doar încerci Git în organizația ta și ai doar câțiva programatori, lucrurile pot fi simple pentru tine.
 Unul dintre cele mai complicate aspecte când pui la punct un server Git e administrarea utilizatorilor.
 Dacă vrei ca unele repository-uri să fie doar pentru citire pentru anumiți utilizatori și de citire/scriere pentru alții, accesul și permisiunile pot fi ceva mai greu de aranjat.
 
@@ -747,7 +747,7 @@ Fiecare grup are un namespace de proiecte (la fel ca utilizatorii), deci dacă g
 ![Ecranul de administrare a grupurilor din GitLab](pictures/gitlab-groups.png "Figura 52. Ecranul de administrare a grupurilor din GitLab")
 
 Fiecare grup e asociat cu un număr de utilizatori, fiecare cu un nivel de permisiuni pentru proiectele grupului și pentru grupul însuși.
-Nivelurile merg de la „Guest” (doar issues și chat) până la „Owner” (control complet asupra grupului, a membrilor și a proiectelor lui).
+Nivelurile merg de la „Guest” (doar issue-uri și chat) până la „Owner” (control complet asupra grupului, a membrilor și a proiectelor lui).
 Tipurile de permisiuni sunt prea multe ca să le enumerăm aici, dar GitLab are un link util pe ecranul de administrare.
 
 #### Proiectele {#projects}
@@ -805,7 +805,7 @@ Utilizatorii cu acces direct pot pur și simplu să creeze un branch, să dea pu
 Utilizatorii care nu au drept de push într-un repository îi pot face „fork” ca să-și creeze propria copie, pot da push cu commit-uri în copia *lor* și pot deschide un merge request din fork-ul lor înapoi către proiectul principal.
 Modelul ăsta îi lasă proprietarului controlul complet asupra a ce intră în repository și când, permițând în același timp contribuții de la utilizatori în care nu are încredere.
 
-Merge request-urile și issues sunt principalele unități de discuție de durată în GitLab.
+Merge request-urile și issue-urile sunt principalele unități de discuție de durată în GitLab.
 Fiecare merge request permite o discuție linie cu linie a modificării propuse (care susține un fel de code review ușor), plus un fir de discuție general.
 Ambele pot fi atribuite unor utilizatori sau organizate în milestones (etape).
 
