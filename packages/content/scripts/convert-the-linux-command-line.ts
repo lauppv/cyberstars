@@ -35,6 +35,7 @@ import type { Book, BookChapter, BookLessonLink } from '@cyberstars/shared/books
 import { headingText } from '../books.js';
 import { markdownWords, pdfWords, spacedPaths, wordDifference, wordsOf } from './book-words.js';
 import { readStructTree, type StructElement, type StructKid } from './pdf-structure.js';
+import { clearBook } from './bookConvert.js';
 
 const PDF_FILE = 'TLCL-25.12A.pdf';
 const PDF_DOWNLOAD = `https://downloads.sourceforge.net/project/linuxcommand/TLCL/25.12/${PDF_FILE}`;
@@ -1146,7 +1147,7 @@ async function main() {
     },
   };
 
-  fs.rmSync(OUT, { recursive: true, force: true });
+  clearBook(OUT);
   fs.mkdirSync(path.join(OUT, PICTURES), { recursive: true });
   fs.writeFileSync(path.join(OUT, 'book.json'), `${JSON.stringify(book, null, 2)}\n`);
   fs.writeFileSync(path.join(OUT, 'LICENSE.md'), LICENCE);

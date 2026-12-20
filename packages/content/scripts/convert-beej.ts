@@ -36,6 +36,7 @@ import {
   type LinkTarget,
   type Node,
 } from './pandoc-book.js';
+import { clearBook } from './bookConvert.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const BOOKS = path.join(HERE, '..', 'books');
@@ -451,7 +452,7 @@ async function convert(guide: Guide) {
   };
 
   const out = path.join(BOOKS, guide.folder);
-  fs.rmSync(out, { recursive: true, force: true });
+  clearBook(out);
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, 'book.json'), `${JSON.stringify(book, null, 2)}\n`);
   fs.writeFileSync(path.join(out, 'LICENSE.md'), licenceText(guide));
