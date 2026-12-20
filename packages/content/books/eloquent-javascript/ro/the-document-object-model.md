@@ -459,7 +459,7 @@ Scriptul folosește `requestAnimationFrame` ca să programeze rularea funcției 
 
 Dacă am actualiza pur și simplu DOM-ul într-o buclă, pagina ar îngheța și nu s-ar vedea nimic pe ecran. Browserele nu își actualizează afișajul cât timp rulează un program JavaScript și nici nu permit vreo interacțiune cu pagina. De aceea avem nevoie de `requestAnimationFrame`. Îi spune browserului că am terminat deocamdată și că se poate apuca de lucrurile pe care le fac browserele, cum ar fi actualizarea ecranului și răspunsul la acțiunile utilizatorului.
 
-Funcția de animație primește ca argument timpul curent. Ca mișcarea pisicii pe milisecundă să fie constantă, ea calculează viteza cu care se schimbă unghiul pe baza diferenței dintre timpul curent și ultima dată când a rulat funcția. Dacă ar muta unghiul cu o cantitate fixă la fiecare pas, mișcarea ar sacada când, de exemplu, o altă sarcină grea care rulează pe același calculator ar împiedica funcția să ruleze pentru o fracțiune de secundă.
+Funcția de animație primește ca argument timpul curent. Ca mișcarea pisicii pe milisecundă să fie constantă, ea calculează viteza cu care se schimbă unghiul pe baza diferenței dintre timpul curent și ultima dată când a rulat funcția. Dacă ar muta unghiul cu o cantitate fixă la fiecare pas, mișcarea ar deveni sacadată când, de exemplu, o altă sarcină grea care rulează pe același calculator ar împiedica funcția să ruleze pentru o fracțiune de secundă.
 
 Mișcarea în cerc se face cu funcțiile trigonometrice `Math.cos` și `Math.sin`. Pentru cei care nu le cunosc, le voi prezenta pe scurt, pentru că le vom folosi din când în când în cartea asta.
 

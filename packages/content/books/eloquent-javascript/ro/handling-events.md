@@ -44,7 +44,7 @@ Fiecare handler de eveniment din browser e înregistrat într-un context. În ex
 </script>
 ```
 
-Exemplul acesta atașează un handler nodului buton. Clicurile pe buton fac handlerul să ruleze, dar click-urile pe restul documentului, nu.
+Exemplul acesta atașează un handler nodului buton. Click-urile pe buton fac handlerul să ruleze, dar click-urile pe restul documentului, nu.
 
 Dacă îi dai unui nod un atribut `onclick`, efectul e asemănător. Asta merge pentru majoritatea tipurilor de evenimente. Poți atașa un handler prin atributul al cărui nume e numele evenimentului cu `on` în față.
 
@@ -200,7 +200,7 @@ Ca să observe când s-a scris ceva, elementele în care poți scrie, cum sunt t
 
 În prezent, există două feluri larg folosite de a arăta spre lucruri pe un ecran: mouse-urile (inclusiv dispozitivele care se poartă ca un mouse, cum sunt touchpadurile și trackballurile) și ecranele tactile. Acestea produc tipuri diferite de evenimente.
 
-### Clicuri de mouse {#mouse-clicks}
+### Click-uri de mouse {#mouse-clicks}
 
 Apăsarea unui buton al mouse-ului declanșează mai multe evenimente. Evenimentele `"mousedown"` și `"mouseup"` seamănă cu `"keydown"` și `"keyup"` și se declanșează când butonul e apăsat și eliberat. Ele au loc pe nodurile DOM aflate chiar sub cursorul mouse-ului când are loc evenimentul.
 
@@ -391,7 +391,7 @@ Captura de ecran de mai jos arată textul de ajutor pentru câmpul de vârstă:
 
 ![Captură de ecran cu textul de ajutor sub câmpul de vârstă](pictures/help-field.png)
 
-Obiectul fereastră primește evenimente `"focus"` și `"blur"` când utilizatorul trece de pe sau pe tabul sau fereastra browserului în care e afișat documentul.
+Obiectul fereastră primește evenimente `"focus"` și `"blur"` când utilizatorul iese din sau intră în tabul sau fereastra browserului în care e afișat documentul.
 
 ## Evenimentul de încărcare {#load-event}
 
@@ -538,7 +538,7 @@ După ce merge asta, adaugă o funcționalitate: dacă umfli balonul peste o anu
 
 În primele zile ale JavaScriptului, care au fost perioada de glorie a paginilor personale țipătoare, cu multe imagini animate, oamenii au născocit niște feluri cu adevărat inspirate de a folosi limbajul. Unul dintre ele era *urma mouse-ului* (mouse trail), o serie de elemente care urmau cursorul mouse-ului când îl mișcai pe pagină.
 
-În acest exercițiu, vreau să faci o urmă a mouse-ului. Folosește elemente `<div>` poziționate absolut, cu o mărime și o culoare de fundal fixe (uită-te la [codul](#mouse-clicks) din secțiunea „Clicuri de mouse” pentru un exemplu). Creează o grămadă de astfel de elemente și, când se mișcă mouse-ul, afișează-le în urma cursorului.
+În acest exercițiu, vreau să faci o urmă a mouse-ului. Folosește elemente `<div>` poziționate absolut, cu o mărime și o culoare de fundal fixe (uită-te la [codul](#mouse-clicks) din secțiunea „Click-uri de mouse” pentru un exemplu). Creează o grămadă de astfel de elemente și, când se mișcă mouse-ul, afișează-le în urma cursorului.
 
 Sunt posibile diverse abordări aici. Poți face urma cât de simplă sau cât de complexă vrei. O soluție simplă cu care să începi e să păstrezi un număr fix de elemente pentru urmă și să treci prin ele pe rând, mutându-l pe următorul în poziția curentă a mouse-ului de fiecare dată când are loc un eveniment `"mousemove"`.
 
