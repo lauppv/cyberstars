@@ -1,4 +1,4 @@
-# Lista contributorilor {#contributors-list}
+# Lista contribuitorilor {#contributors-list}
 
 Iată câțiva dintre oamenii care au contribuit la această carte:
 
@@ -10,7 +10,7 @@ Iată câțiva dintre oamenii care au contribuit la această carte:
 
 - Daniel Zingaro a găsit o gaură în Problema dansatorilor, ceea ce m-a făcut să rescriu acea secțiune. Nu pot decât să sper că acum are mai mult sens. Daniel a mai semnalat o greșeală într-o versiune mai veche a soluției mele la problema H$_2$O, iar apoi mi-a scris din nou, un an mai târziu, cu câteva greșeli de tipar.
 
-- Thomas Hansen a găsit o greșeală de tipar în Problema fumătorilor.
+- Thomas Hansen a găsit o greșeală de tipar în Problema fumătorilor de țigări.
 
 - Pascal Rütten a semnalat mai multe greșeli de tipar, inclusiv felul jenant în care am scris greșit numele lui Edsger Dijkstra.
 
@@ -40,7 +40,7 @@ Iată câțiva dintre oamenii care au contribuit la această carte:
 
 - Erich Nahum a găsit o problemă în adaptarea mea a soluției lui Kenneth Reek la Problema barului de sushi.
 
-- Martin Storsjö a trimis o corectură la problema generalizată a fumătorilor.
+- Martin Storsjö a trimis o corectură la Problema generalizată a fumătorilor.
 
 - Cris Hawkins a semnalat o variabilă nefolosită.
 

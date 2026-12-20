@@ -7,7 +7,7 @@
   "changes": "transformată în pagini web, fiecare linie de pauză lungă (em dash) din text scrisă cu o virgulă, un punct sau paranteze, iar desenul filozofilor la masă refăcut ca SVG",
   "chapters": {
     "preface": "Prefață",
-    "contributors-list": "Lista contributorilor",
+    "contributors-list": "Lista contribuitorilor",
     "synchronization": "Sincronizare",
     "execution-model": "Modelul de execuție",
     "serialization-with-messages": "Serializare cu mesaje",
