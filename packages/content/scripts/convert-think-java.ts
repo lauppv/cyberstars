@@ -38,6 +38,7 @@ import remarkParse from 'remark-parse';
 import { unified } from 'unified';
 import type { Book, BookChapter, BookLessonLink } from '@cyberstars/shared/books';
 import { headingText, pictureId } from '../books.js';
+import { clearBook } from './bookConvert.js';
 
 const REPO = 'ChrisMayfield/ThinkJava2';
 // master: the Quarto files the online book is built from
@@ -917,7 +918,7 @@ async function main() {
     }
     pictures.set(file, content);
   }
-  fs.rmSync(OUT, { recursive: true, force: true });
+  clearBook(OUT);
   fs.mkdirSync(path.join(OUT, PICTURES), { recursive: true });
   for (const [file, content] of pictures) fs.writeFileSync(path.join(OUT, file), content);
   fs.writeFileSync(path.join(OUT, 'book.json'), `${JSON.stringify(book, null, 2)}\n`);

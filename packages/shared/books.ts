@@ -106,7 +106,44 @@ export interface Book {
   math?: boolean;
   chapters: BookChapter[];
   lessons: BookLessonLink[];
+  // Why the book has no translation in a language, said to whoever reads the
+  // site in it: a note in that language and a page that tells more (The
+  // Linux Command Line: its author allows a translation only with his
+  // permission, and never a machine one)
+  notTranslated?: Partial<Record<BookLanguage, { note: string; url: string }>>;
 }
 
-// public/books/index.json: every book, with its name
-export type BookIndex = (Book & { name: string })[];
+// The languages a book may be translated into, beside its English
+export const BOOK_LANGUAGES = ['ro'] as const;
+export type BookLanguage = (typeof BOOK_LANGUAGES)[number];
+
+// A translation lives in the book's folder, in a folder named by its
+// language (ro/): one chapter per English one, with the same file name, and
+// a book.json of this shape. Each chapter keeps the English one's headings
+// (each Romanian heading ends with ` {#id}`, the English heading's id), its
+// top-level blocks in the same order, its pictures at the same paths from
+// the book's folder, and its code, inline code, math and link addresses as
+// they are, so bookmarks, lesson links and links between chapters lead to
+// the same place in both. Its licence is the original's.
+export interface BookTranslation {
+  title: string;
+  translators: string[];
+  // The day the translation was finished, YYYY-MM-DD
+  date: string;
+  // Each chapter's title, by chapter name
+  chapters: Record<string, string>;
+  // Each part's name, by its English name, when the book has parts
+  parts?: Record<string, string>;
+  // What we changed, in the translation's language, when it is said
+  changes?: string;
+}
+
+// A heading of a translated chapter ends with the English heading's id
+export const BOOK_HEADING_ID = /[ \t]*\{#([^}\s]+)\}[ \t]*$/;
+
+// public/books/index.json: every book, with its name and, once every
+// chapter is translated, its translation into each language
+export type BookIndex = (Book & {
+  name: string;
+  translations?: Partial<Record<BookLanguage, BookTranslation>>;
+})[];
