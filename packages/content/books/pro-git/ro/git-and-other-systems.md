@@ -305,7 +305,7 @@ Dacă dai push pe un server Subversion prin `git svn`, poate vrei să faci de fi
 Motivul pentru care e de preferat rebase-ul e că Subversion are un istoric liniar și nu se descurcă cu merge-urile cum se descurcă Git, așa că `git svn` urmează doar primul părinte când transformă snapshot-urile în commit-uri Subversion.
 
 Să zicem că istoricul tău arată așa: ai creat un branch `experiment`, ai făcut două commit-uri și apoi le-ai făcut merge înapoi în `master`.
-Când rulezi `dcommit`, vezi un output ca acesta:
+Când rulezi `dcommit`, vezi o ieșire ca aceasta:
 
 ```console
 $ git svn dcommit
@@ -378,7 +378,7 @@ Iată câteva comenzi care îți dau ce îți dădea Subversion.
 
 ##### Istoric în stil SVN {#svn-style-history}
 
-Dacă ești obișnuit cu Subversion și vrei să-ți vezi istoricul în stilul output-ului SVN, poți rula `git svn log` ca să vezi istoricul commit-urilor în formatul SVN:
+Dacă ești obișnuit cu Subversion și vrei să-ți vezi istoricul în stilul ieșirii SVN, poți rula `git svn log` ca să vezi istoricul commit-urilor în formatul SVN:
 
 ```console
 $ git svn log
@@ -407,7 +407,7 @@ E mai degrabă ultima stare cunoscută a commit-urilor de pe serverul Subversion
 ##### Adnotare SVN {#svn-annotation}
 
 Așa cum comanda `git svn log` simulează offline comanda `svn log`, poți obține echivalentul lui `svn annotate` rulând `git svn blame [FILE]`.
-Output-ul arată așa:
+Ieșirea arată așa:
 
 ```console
 $ git svn blame README.txt
@@ -453,7 +453,7 @@ Dacă clonezi un repository Subversion care are setate pe undeva proprietăți `
 `git svn` are două comenzi care te ajută cu asta.
 Prima e `git svn create-ignore`, care îți creează automat fișierele `.gitignore` corespunzătoare, ca următorul tău commit să le poată include.
 
-A doua comandă e `git svn show-ignore`, care afișează la stdout liniile pe care trebuie să le pui într-un fișier `.gitignore`, ca să poți redirecționa output-ul în fișierul de excluderi al proiectului:
+A doua comandă e `git svn show-ignore`, care afișează la stdout liniile pe care trebuie să le pui într-un fișier `.gitignore`, ca să poți redirecționa ieșirea în fișierul de excluderi al proiectului:
 
 ```console
 $ git svn show-ignore > .git/info/exclude
@@ -1250,7 +1250,7 @@ Applying: Change page title
  1 file changed, 1 insertion(+), 1 deletion(-)
 ```
 
-Probabil îți dai seama din output, dar `git p4 rebase` e o scurtătură pentru `git p4 sync` urmat de `git rebase p4/master`.
+Probabil îți dai seama din ieșire, dar `git p4 rebase` e o scurtătură pentru `git p4 sync` urmat de `git rebase p4/master`.
 E puțin mai deștept de atât, mai ales când lucrezi cu mai multe branch-uri, dar e o aproximare bună.
 
 Acum istoricul nostru e din nou liniar și suntem gata să trimitem înapoi în Perforce schimbările noastre.
@@ -1310,7 +1310,7 @@ Git-p4 încearcă să respecte separat setările tale din Git și din Perforce c
 De exemplu, dacă commit-ul Git pe care îl imporți a fost scris de un contributor care nu are cont de utilizator Perforce, s-ar putea totuși să vrei ca changeset-ul rezultat să arate ca și cum l-a scris el (și nu tu).
 
 Git-p4 a importat, foarte util, mesajul din commit-ul Git drept conținut pentru acest changeset Perforce, așa că tot ce avem de făcut e să salvăm și să ieșim, de două ori (o dată pentru fiecare commit).
-Output-ul rezultat în shell va arăta cam așa:
+Ieșirea rezultată în shell va arăta cam așa:
 
 ```console
 $ git p4 submit
@@ -1413,7 +1413,7 @@ $ git log --oneline --all --graph --decorate
 * 70eaf78 Initial import of //depot/www/live/ from the state at revision #head
 ```
 
-Istoricul nostru a devenit liniar, exact ca și cum am fi făcut rebase înainte să trimitem (ceea ce, de fapt, exact asta s-a întâmplat).
+Istoricul nostru a devenit liniar, exact ca și cum am fi făcut rebase înainte să trimitem (ceea ce, de fapt, exact așa s-a și întâmplat).
 Asta înseamnă că poți crea, lucra pe, arunca și face merge la branch-uri pe partea Git fără teamă că istoricul tău va deveni cumva incompatibil cu Perforce.
 Dacă îi poți face rebase, îl poți trimite pe un server Perforce.
 
@@ -1500,7 +1500,7 @@ Dacă vrei istoricul, îl poți avea cam în cât timp poți scoate datele de pe
 Totuși, importul nu e perfect; și pentru că va dura atât de mult, mai bine îl faci cum trebuie.
 Prima problemă sunt informațiile despre autor.
 În Subversion, fiecare persoană care face commit are un utilizator în sistem, care e înregistrat în informațiile commit-ului.
-Exemplele din secțiunea de mai devreme arată `schacon` în unele locuri, de exemplu în output-ul lui `blame` și în `git svn log`.
+Exemplele din secțiunea de mai devreme arată `schacon` în unele locuri, de exemplu în ieșirea lui `blame` și în `git svn log`.
 Dacă vrei să transformi asta în date de autor Git mai bune, ai nevoie de o mapare de la utilizatorii Subversion la autorii Git.
 Creează un fișier numit `users.txt` care are această mapare într-un format ca acesta:
 
@@ -1516,9 +1516,9 @@ $ svn log --xml --quiet | grep author | sort -u | \
   perl -pe 's/.*>(.*?)<.*/$1 = /'
 ```
 
-Asta generează output-ul log-ului în format XML, apoi păstrează doar liniile cu informații despre autor, aruncă duplicatele și scoate tag-urile XML.
+Asta generează ieșirea log-ului în format XML, apoi păstrează doar liniile cu informații despre autor, aruncă duplicatele și scoate tag-urile XML.
 Evident, asta merge doar pe un calculator care are instalate `grep`, `sort` și `perl`.
-Apoi redirecționează output-ul în fișierul tău `users.txt`, ca să poți adăuga lângă fiecare intrare datele echivalente ale utilizatorului Git.
+Apoi redirecționează ieșirea în fișierul tău `users.txt`, ca să poți adăuga lângă fiecare intrare datele echivalente ale utilizatorului Git.
 
 > [!NOTE]
 > Dacă încerci asta pe un calculator cu Windows, aici e momentul în care o să dai de probleme.
@@ -1680,7 +1680,7 @@ $ /tmp/fast-export/hg-fast-export.sh -r /tmp/hg-repo -A /tmp/authors
 
 Flag-ul `-r` îi spune lui hg-fast-export unde găsește repository-ul Mercurial pe care vrem să-l convertim, iar flag-ul `-A` îi spune unde găsește fișierul de mapare a autorilor (fișierele de mapare pentru branch-uri și tag-uri se dau cu flag-urile `-B` și, respectiv, `-T`).
 Scriptul citește changeset-urile Mercurial și le transformă într-un script pentru funcția „fast-import” a lui Git (despre care vom vorbi în detaliu puțin mai târziu).
-Durează puțin (deși e *mult* mai rapid decât ar fi prin rețea), iar output-ul e destul de vorbăreț:
+Durează puțin (deși e *mult* mai rapid decât ar fi prin rețea), iar ieșirea e destul de vorbăreață:
 
 ```console
 $ /tmp/fast-export/hg-fast-export.sh -r /tmp/hg-repo -A /tmp/authors
@@ -1808,7 +1808,7 @@ Rewrite e5da1c909e5db3036475419f6379f2c73710c4e6 (125/125)
 Ref 'refs/heads/master' was rewritten
 ```
 
-Dacă rulezi `git log`, poți vedea că toate checksum-urile SHA-1 ale commit-urilor s-au schimbat, dar șirurile `git-p4` nu mai sunt în mesajele de commit:
+Dacă rulezi `git log`, poți vedea că toate sumele de control SHA-1 ale commit-urilor s-au schimbat, dar șirurile `git-p4` nu mai sunt în mesajele de commit:
 
 ```console
 $ git log -2
@@ -1834,7 +1834,7 @@ Dacă niciuna dintre aceste unelte nu merge pentru tine, ai o unealtă mai obscu
 Comanda aceasta citește instrucțiuni simple din stdin ca să scrie anumite date Git.
 E mult mai ușor să creezi obiecte Git așa decât să rulezi comenzile Git de nivel jos sau să încerci să scrii obiectele brute (vezi [Git pe dinăuntru](git-internals.md) pentru mai multe informații).
 Așa, poți scrie un script de import care citește informațiile necesare din sistemul din care imporți și afișează instrucțiuni simple în stdout.
-Poți apoi rula acest program și trimite output-ul lui prin pipe către `git fast-import`.
+Poți apoi rula acest program și trimite ieșirea lui prin pipe către `git fast-import`.
 
 Ca să arătăm repede, vei scrie un importator simplu.
 Să presupunem că lucrezi în `current`, îți faci backup la proiect copiind din când în când folderul într-un folder de backup cu dată, `back_YYYY_MM_DD`, și vrei să imporți asta în Git.
@@ -1878,7 +1878,7 @@ Dir.chdir(ARGV[0]) do
 end
 ```
 
-Rulezi `print_export` în fiecare folder; metoda primește manifestul și marcajul snapshot-ului de dinainte și îl întoarce pe cel al snapshot-ului curent; așa le poți lega cum trebuie.
+Rulezi `print_export` în fiecare folder; metoda primește manifestul și marcajul snapshot-ului de dinainte și le întoarce pe cele ale snapshot-ului curent; așa le poți lega cum trebuie.
 „Mark” (marcaj) e termenul din `fast-import` pentru un identificator pe care îl dai unui commit; pe măsură ce creezi commit-uri, dai fiecăruia un marcaj pe care îl poți folosi ca să-l legi din alte commit-uri.
 Așa că primul lucru de făcut în metoda ta `print_export` e să generezi un marcaj din numele folderului:
 
@@ -2108,7 +2108,7 @@ M 644 inline README.md
 (...)
 ```
 
-Ca să rulezi importatorul, trimite acest output prin pipe către `git fast-import`, stând în folderul Git în care vrei să imporți.
+Ca să rulezi importatorul, trimite această ieșire prin pipe către `git fast-import`, stând în folderul Git în care vrei să imporți.
 Poți crea un folder nou și rula `git init` în el ca punct de plecare, apoi rulezi scriptul:
 
 ```console
