@@ -132,7 +132,7 @@ Iată cum funcționează în general:
 3. Faci câteva commit-uri ca să îmbunătățești proiectul.
 4. Dai push la branch-ul ăsta în proiectul tău de pe GitHub.
 5. Deschizi un Pull Request pe GitHub.
-6. Discutați și, dacă vrei, continui să faci commit-uri.
+6. Discuți și, dacă vrei, continui să faci commit-uri.
 7. Proprietarul proiectului face merge la Pull Request sau îl închide.
 8. Sincronizezi `master`-ul actualizat înapoi în fork-ul tău.
 
@@ -225,7 +225,7 @@ Când apeși butonul „Create pull request” (creează pull request) de pe ecr
 
 > [!NOTE]
 > Deși Pull Request-urile se folosesc des în proiecte publice ca ăsta, când contributorul are gata o schimbare completă, ele sunt folosite des și în proiecte interne, *la începutul* ciclului de dezvoltare.
-> Pentru că poți continua să dai push în branch-ul tematic chiar și **după** ce s-a deschis Pull Request-ul, el e deschis adesea devreme și folosit ca un mod de a lucra pe rând, în echipă, la ceva, într-un context comun, în loc să fie deschis chiar la finalul procesului.
+> Pentru că poți continua să dai push în branch-ul tematic chiar și **după** ce s-a deschis Pull Request-ul, el e deschis adesea devreme și folosit ca un mod de a lucra în echipă, pas cu pas, la ceva, într-un context comun, în loc să fie deschis chiar la finalul procesului.
 
 #### Cum lucrezi mai departe la un Pull Request {#iterating-on-a-pull-request}
 
@@ -250,7 +250,7 @@ Vezi că și comentariile pe cod sunt aduse în conversație.
 
 Acum contributorul vede ce are de făcut ca schimbarea să-i fie acceptată.
 Din fericire, e foarte simplu.
-Dacă prin email ar trebui poate să-ți refaci seria de patch-uri și s-o trimiți din nou pe lista de discuții (mailing list), cu GitHub pur și simplu faci din nou commit în branch-ul tematic și dai push, iar asta actualizează automat Pull Request-ul.
+Dacă prin email ar trebui poate să-ți refaci seria de patch-uri și s-o trimiți din nou pe lista de email (mailing list), cu GitHub pur și simplu faci din nou commit în branch-ul tematic și dai push, iar asta actualizează automat Pull Request-ul.
 În [Pull Request-ul final](#blink-06-final) mai vezi și că vechiul comentariu pe cod a fost restrâns în Pull Request-ul actualizat, pentru că fusese făcut pe o linie care între timp s-a schimbat.
 
 Când adaugi commit-uri la un Pull Request existent, nu se trimite nicio notificare, așa că, după ce dă push la corecturi, Tony decide să lase un comentariu ca să-l anunțe pe proprietarul proiectului că a făcut schimbarea cerută.
@@ -259,7 +259,7 @@ Când adaugi commit-uri la un Pull Request existent, nu se trimite nicio notific
 
 Un lucru interesant de observat: dacă dai clic pe tabul „Files Changed” (fișiere schimbate) al acestui Pull Request, primești diff-ul „unificat”, adică diferența totală, adunată, pe care ar aduce-o în branch-ul tău principal un merge al acestui branch tematic.
 În termeni de `git diff`, practic îți arată automat `git diff master...<branch>` pentru branch-ul pe care se bazează Pull Request-ul ăsta.
-Vezi [Cum afli ce se introduce](distributed-git.md#determining-what-is-introduced) pentru mai multe despre tipul ăsta de diff.
+Vezi [Cum afli ce aduce nou un branch](distributed-git.md#determining-what-is-introduced) pentru mai multe despre tipul ăsta de diff.
 
 Celălalt lucru pe care îl vei observa e că GitHub verifică dacă Pull Request-ului i se poate face merge fără probleme și îți dă un buton ca să faci merge-ul pentru tine, pe server.
 Butonul ăsta apare doar dacă ai drept de scriere în repository și dacă e posibil un merge trivial.
@@ -282,10 +282,10 @@ Acum că am trecut prin bazele contribuției la un proiect de pe GitHub, hai să
 
 #### Pull Request-urile ca patch-uri {#pull-requests-as-patches}
 
-E important să înțelegi că multe proiecte nu se gândesc la Pull Request-uri ca la cozi de patch-uri perfecte, care ar trebui aplicate curat, în ordine, cum se gândesc la contribuțiile sub formă de serii de patch-uri cele mai multe proiecte bazate pe liste de discuții (mailing lists).
+E important să înțelegi că multe proiecte nu se gândesc la Pull Request-uri ca la cozi de patch-uri perfecte, care ar trebui aplicate curat, în ordine, cum se gândesc la contribuțiile sub formă de serii de patch-uri cele mai multe proiecte bazate pe liste de email (mailing lists).
 Cele mai multe proiecte de pe GitHub văd branch-urile din Pull Request-uri ca pe niște conversații pe care le duci pas cu pas în jurul unei schimbări propuse, încheiate cu un diff unificat aplicat printr-un merge.
 
-E o diferență importantă, pentru că, în general, schimbarea e propusă înainte să se creadă că și codul e perfect, lucru mult mai rar la contribuțiile sub formă de serii de patch-uri trimise pe liste de discuții.
+E o diferență importantă, pentru că, în general, schimbarea e propusă înainte să se creadă că codul e perfect, lucru mult mai rar la contribuțiile sub formă de serii de patch-uri trimise pe liste de email.
 Asta permite o discuție mai devreme cu maintainer-ii, așa că ajungerea la soluția potrivită e mai mult un efort al comunității.
 Când codul e propus printr-un Pull Request, iar maintainer-ii sau comunitatea sugerează o schimbare, seria de patch-uri în general nu e refăcută, ci diferența e trimisă cu push ca un commit nou în branch, ducând conversația mai departe cu contextul muncii de dinainte păstrat întreg.
 
@@ -511,7 +511,7 @@ Nu că ar fi incredibil de util, dar adaugă un strop de distracție și de emo�
 
 > [!NOTE]
 > De fapt, în ziua de azi sunt destul de multe servicii web care folosesc caractere emoji.
-> O fițuică grozavă, ca să găsești emoji-ul care exprimă ce vrei să spui, găsești la:
+> O fițuică grozavă, în care găsești emoji-ul care exprimă ce vrei să spui, e la:
 >
 > <https://www.webfx.com/tools/emoji-cheat-sheet/>
 
@@ -640,7 +640,7 @@ Singura diferență e că cele dintr-un fork vin des de la oameni în al căror 
 
 Pentru exemplele astea, să presupunem că tu ești „tonychacon” și ai creat un proiect nou de cod pentru Arduino, numit „fade”.
 
-#### Notificările pe email {#email-notifications}
+#### Notificări pe email {#email-notifications}
 
 Vine cineva, face o schimbare în codul tău și îți trimite un Pull Request.
 Ar trebui să primești un email care te anunță despre noul Pull Request și care ar trebui să arate cam ca în [Notificare pe email despre un Pull Request nou](#maint-01-email).
@@ -653,7 +653,7 @@ Sunt câteva lucruri de observat la emailul ăsta.
 Îți mai dă și câteva URL-uri pe care le poți folosi din linia de comandă.
 
 Dacă observi linia care zice `git pull <url> patch-1`, ăsta e un mod simplu de a face merge la un branch remote fără să trebuiască să adaugi un remote.
-Am trecut repede prin asta în [Cum faci checkout la branch-uri remote](distributed-git.md#checking-out-remote-branches).
+Am trecut repede prin asta în [Checkout pe branch-uri remote](distributed-git.md#checking-out-remote-branches).
 Dacă vrei, poți crea un branch tematic, să treci pe el și apoi să rulezi comanda asta ca să faci merge la schimbările din Pull Request.
 
 Celelalte URL-uri interesante sunt cele cu `.diff` și `.patch`, care, cum poate ai ghicit, dau versiunile de diff unificat și de patch ale Pull Request-ului.
@@ -684,7 +684,7 @@ Cum vezi în [Butonul de merge și instrucțiunile pentru un merge manual la un 
 
 Dacă decizi că nu vrei să-i faci merge, poți și să închizi pur și simplu Pull Request-ul, iar persoana care l-a deschis va fi anunțată.
 
-#### Ref-urile Pull Request-urilor {#pull-request-refs}
+#### Ref-urile pull request-urilor {#pull-request-refs}
 
 Dacă ai de-a face cu **foarte multe** Pull Request-uri și nu vrei să adaugi o grămadă de remote-uri sau să faci de fiecare dată câte un pull de unică folosință, există un truc frumos pe care ți-l permite GitHub.
 E un truc cam avansat și vom intra puțin mai mult în detaliile lui în [Refspec-ul](git-internals.md#105-the-refspec), dar poate fi destul de util.
@@ -718,7 +718,7 @@ Sunt două referințe pentru fiecare Pull Request: cea care se termină în `/he
 Deci, dacă cineva deschide un Pull Request în repository-ul nostru, iar branch-ul lui se numește `bug-fix` și arată spre commit-ul `a5a775`, atunci în repository-ul **nostru** nu vom avea un branch `bug-fix` (pentru că ăla e în fork-ul lui), dar *vom avea* `pull/<pr#>/head`, care arată spre `a5a775`.
 Asta înseamnă că putem aduce destul de ușor, dintr-o singură mișcare, toate branch-urile de Pull Request, fără să trebuiască să adăugăm o grămadă de remote-uri.
 
-Acum, ai putea face ceva de genul să faci fetch direct la referință.
+Acum, ai putea, de exemplu, să faci fetch direct la referință.
 
 ```console
 $ git fetch origin refs/pull/958/head
@@ -775,7 +775,7 @@ Branch pr/2 set up to track remote branch pr/2 from origin.
 Switched to a new branch 'pr/2'
 ```
 
-Cei cu ochi de vultur dintre voi vor observa `head` de la finalul părții de remote a refspec-ului.
+Dacă ai ochi de vultur, vei observa `head` de la finalul părții de remote a refspec-ului.
 Pe partea GitHub mai există și un ref `refs/pull/#/merge`, care reprezintă commit-ul care ar rezulta dacă ai apăsa butonul „merge” de pe site.
 Asta îți permite să testezi merge-ul chiar înainte să apeși butonul.
 
@@ -822,7 +822,7 @@ Dacă mergi în tabul „Notification center” (centrul de notificări) din pag
 
 Cele două variante sunt să primești notificări prin „Email” și prin „Web” și poți alege una dintre ele, niciuna sau pe amândouă, atât pentru când participi activ la ceva, cât și pentru activitatea din repository-urile pe care le urmărești.
 
-##### Notificările web {#web-notifications}
+##### Notificări web {#web-notifications}
 
 Notificările web există doar pe GitHub și le poți verifica doar pe GitHub.
 Dacă ai opțiunea asta bifată în preferințe și primești o notificare, vei vedea un mic punct albastru peste iconița de notificări din partea de sus a ecranului, cum se vede în [Notification center](#maint-08-notifications-page).
@@ -837,7 +837,7 @@ Lângă fiecare bifă mai e și un buton de mute (amuțește), pe care îl poți
 Toate uneltele astea sunt foarte utile când ai de gestionat un număr mare de notificări.
 Mulți utilizatori avansați ai GitHub pur și simplu opresc de tot notificările pe email și își gestionează toate notificările din ecranul ăsta.
 
-##### Notificările pe email {#email-notifications-1}
+##### Notificări pe email {#email-notifications-1}
 
 Notificările pe email sunt celălalt mod prin care poți gestiona notificările de la GitHub.
 Dacă le ai pornite, primești câte un email pentru fiecare notificare.

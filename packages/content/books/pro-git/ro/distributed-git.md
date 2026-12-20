@@ -25,7 +25,7 @@ Asta înseamnă că, dacă doi programatori clonează din centru și amândoi fa
 Al doilea programator trebuie să facă întâi merge cu munca primului înainte să dea push, ca să nu suprascrie modificările primului programator.
 Ideea asta e la fel de valabilă în Git ca în Subversion (sau în orice CVCS), iar modelul acesta merge perfect în Git.
 
-Dacă în firma sau echipa ta v-ați obișnuit deja cu un flux de lucru centralizat, poți continua liniștit să-l folosești și cu Git.
+Dacă în firma sau echipa ta te-ai obișnuit deja cu un flux de lucru centralizat, poți continua liniștit să-l folosești și cu Git.
 Pur și simplu faci un singur repository și le dai tuturor din echipă drept de push; Git nu-i va lăsa pe utilizatori să-și suprascrie munca unul altuia.
 
 Să zicem că John și Jessica încep amândoi să lucreze în același timp.
@@ -185,7 +185,7 @@ Proiectul Git are mesaje de commit bine formatate. Încearcă să rulezi `git lo
 >
 > Pe scurt, fă ce zicem, nu ce facem.
 
-### Echipă mică, privată {#private-small-team}
+### Echipă mică privată {#private-small-team}
 
 Cea mai simplă configurație de care probabil o să dai e un proiect privat cu încă unul sau doi programatori.
 „Privat”, în contextul acesta, înseamnă cu sursă închisă, inaccesibil lumii din afară.
@@ -544,7 +544,7 @@ Succesiunea fluxului de lucru pe care l-ai văzut aici arată cam așa:
 
 ![Succesiunea de bază a acestui flux de lucru cu echipă cu manager](pictures/managed-team-flow.png "Figura 68. Succesiunea de bază a acestui flux de lucru cu echipă cu manager")
 
-### Proiect public, prin fork {#forked-public-project}
+### Proiect public cu fork {#forked-public-project}
 
 Contribuția la proiectele publice e un pic diferită.
 Pentru că nu ai permisiunea să actualizezi direct branch-urile proiectului, trebuie să le duci munca maintainer-ilor pe altă cale.
@@ -666,7 +666,7 @@ Asta înseamnă că viitorul tău commit va avea un singur părinte și îți pe
 
 ![Istoricul de commit-uri după munca la \`featureBv2\`](pictures/public-small-3.png "Figura 71. Istoricul de commit-uri după munca la featureBv2")
 
-### Proiect public, prin email {#public-project-over-email}
+### Proiect public prin email {#public-project-over-email}
 
 Multe proiecte au proceduri stabilite pentru primirea patch-urilor. Va trebui să verifici regulile fiecărui proiect, pentru că diferă.
 Pentru că există câteva proiecte mai vechi și mai mari care primesc patch-uri printr-o listă de email a programatorilor (mailing list), o să trecem acum printr-un exemplu de felul acesta.
@@ -1015,7 +1015,7 @@ From https://github.com/onetimeguy/project
 Merge made by the 'recursive' strategy.
 ```
 
-### Cum afli ce se introduce {#determining-what-is-introduced}
+### Cum afli ce aduce nou un branch {#determining-what-is-introduced}
 
 Acum ai un branch tematic care conține munca primită.
 În acest moment poți decide ce vrei să faci cu ea.
