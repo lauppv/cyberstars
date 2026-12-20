@@ -10,7 +10,7 @@ Am scris prima ediție a acestei cărți cu scopul de a identifica idiomuri și 
 
 Cu toate acestea, am găsit pattern-uri în soluțiile pe care le-am văzut și am descoperit cel puțin câteva moduri sistematice de a asambla soluții despre care se poate demonstra că sunt corecte.
 
-Am avut ocazia să încerc această abordare când am predat Sisteme de operare la Wellesley College. Am folosit prima ediție a cărții *The Little Book of Semaphores* („Mica carte a semafoarelor”) împreună cu unul dintre manualele standard și am predat sincronizarea ca un fir paralel (thread) pe toată durata cursului. În fiecare săptămână le dădeam studenților câteva pagini din carte, care se terminau cu o provocare și uneori cu un indiciu. Le spuneam să nu se uite la indiciu decât dacă se blocau de tot.
+Am avut ocazia să încerc această abordare când am predat Sisteme de operare la Wellesley College. Am folosit prima ediție a cărții *The Little Book of Semaphores* („Mica carte a semafoarelor”) împreună cu unul dintre manualele standard și am predat sincronizarea ca un fir concurent (thread) pe toată durata cursului. În fiecare săptămână le dădeam studenților câteva pagini din carte, care se terminau cu o provocare și uneori cu un indiciu. Le spuneam să nu se uite la indiciu decât dacă se blocau de tot.
 
 Le-am dat și câteva unelte cu care să-și testeze soluțiile: o mică tablă magnetică pe care puteau scrie cod și un teanc de magneți care reprezentau thread-urile care execută codul.
 
