@@ -156,7 +156,7 @@ Descarcă: [Fișierele de pornire](https://htmlandcssguidebook.com/challenge-fil
    3. Adaugă următorul spațiu **între element și conținutul din jur:** `4rem` de spațiu sus, deloc spațiu în părți și `2rem` de spațiu jos.
 
 8. În sfârșit, hai să începem să ne pregătim pentru momentul în care vom adăuga pagini noi pe site. Mai exact, în `index.html`, hai să adăugăm o listă de elemente care să fie meniul principal de navigare al site-ului, făcând următoarele:
-   1. În interiorul elementului `header` al paginii, imediat după `div`-ul cu numele site-ului, **adaugă elementul semantic potrivit pentru navigarea în pagină**.
+   1. În interiorul elementului `header` al paginii, imediat după `div`-ul cu numele site-ului, **adaugă elementul semantic potrivit pentru meniul de navigare al paginii**.
 
    2. În interiorul elementului pe care tocmai l-ai adăugat, scrie o **listă neordonată care conține elementele următoare** (deocamdată doar textul; le vom face linkuri într-o provocare viitoare):
 
