@@ -1,0 +1,24 @@
+{
+  "title": "Ghidul lui Beej pentru comunicarea între procese",
+  "translators": [
+    "echipa CyberStars, cu ajutorul AI"
+  ],
+  "date": "2026-12-20",
+  "changes": "convertit în pagini web, textul neschimbat",
+  "chapters": {
+    "intro": "Introducere",
+    "fork": "O introducere în fork()",
+    "signals": "Semnale",
+    "signals-part-ii": "Semnale, partea a II-a",
+    "pipes": "Pipe-uri",
+    "fifos": "FIFO-uri",
+    "flocking": "Blocarea fișierelor",
+    "mq": "Cozi de mesaje POSIX",
+    "svmq": "Cozi de mesaje System V",
+    "svsemaphores": "Semafoare System V",
+    "svshm": "Segmente de memorie partajată System V",
+    "mmap": "Fișiere mapate în memorie",
+    "unixsock": "Socket-uri Unix",
+    "references": "Alte resurse despre IPC"
+  }
+}
