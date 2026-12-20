@@ -114,7 +114,7 @@ int[] a = {1, 2, 3, 4};
 System.out.println(a);
 ```
 
-Rezultatul arată cam așa:
+Ieșirea arată cam așa:
 
 ```text
 [I@bf3f7e0
@@ -134,7 +134,7 @@ public static void printArray(int[] a) {
 }
 ```
 
-Pentru array-ul de mai devreme, rezultatul lui `printArray` este următorul:
+Pentru array-ul de mai devreme, ieșirea lui `printArray` este următoarea:
 
 ```text
 {1, 2, 3, 4}
@@ -146,7 +146,7 @@ Biblioteca Java conține o clasă, `java.util.Arrays`, care oferă metode pentru
 System.out.println(Arrays.toString(a));
 ```
 
-Iar rezultatul este acesta:
+Iar ieșirea este aceasta:
 
 ```text
 [1, 2, 3, 4]
@@ -237,7 +237,7 @@ public static int search(double[] array, double target) {
 
 Dacă găsim în array valoarea căutată, îi returnăm imediat indexul. Dacă bucla se termină fără să găsească valoarea căutată, metoda returnează `-1`, o valoare specială aleasă ca să arate o căutare nereușită. (Acest cod face, în esență, ce face metoda `String.indexOf`.)
 
-Codul următor caută într-un array valoarea `1.23`, care este al treilea element. Pentru că indecșii unui array încep de la 0, rezultatul este `2`:
+Codul următor caută într-un array valoarea `1.23`, care este al treilea element. Pentru că indecșii unui array încep de la 0, ieșirea este `2`:
 
 ```java
 double[] array = {3.14, -55.0, 1.23, -0.8};
@@ -291,7 +291,7 @@ public static void main(String[] args) {
 }
 ```
 
-De fiecare dată când rulezi programul, ar trebui să obții alte valori. Rezultatul va arăta cam așa:
+De fiecare dată când rulezi programul, ar trebui să obții alte valori. Ieșirea va arăta cam așa:
 
 ```text
 {15, 62, 46, 74, 67, 52, 51, 10}
@@ -566,7 +566,7 @@ public static int pineapple(int[] a, int apple) {
 }
 ```
 
-**Exercițiul 7.2**. *Care este rezultatul afișat de programul următor? Descrie în câteva cuvinte ce face `mus`. Desenează o diagramă de stivă chiar înainte ca `mus` să returneze.*
+**Exercițiul 7.2**. *Care este ieșirea programului următor? Descrie în câteva cuvinte ce face `mus`. Desenează o diagramă de stivă chiar înainte ca `mus` să returneze.*
 
 ```java
 public static int[] make(int n) {
