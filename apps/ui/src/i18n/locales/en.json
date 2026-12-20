@@ -1058,7 +1058,7 @@
     "confirmLoadSaved": "Your saved code has loaded. Put it in the editor instead of the code there now?",
     "showSolution": "Show Solution",
     "askTutor": "Ask the tutor",
-    "devModeReset": "Put the panels back to their first sizes",
+    "devModeReset": "Restore the panels",
     "codeSmaller": "Smaller code",
     "codeBigger": "Bigger code",
     "solutionConfirmTitle": "Show the solution?",

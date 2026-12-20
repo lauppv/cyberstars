@@ -25,6 +25,7 @@ function Lesson({
   testsError?: string | null;
   verdictShown?: number;
   devMode?: boolean;
+  onPanelsReset?: (reset: (() => void) | null) => void;
 }) {
   const [text, setText] = useState(start);
   return (
@@ -366,22 +367,21 @@ describe('WebWorkspace', () => {
       onChange: vi.fn(),
       lesson: null,
       actions: <button type="button">Lesson actions</button>,
+      onPanelsReset: (next: (() => void) | null) => (reset = next),
     };
+    let reset: (() => void) | null = null;
     const split = () =>
       ['--split', '--site-split', '--files']
         .map((v) => document.querySelector(`[style*="${v}"]`)!.getAttribute('style'))
         .join(' ');
     const { rerender } = render(<WebWorkspace {...props} />);
     expect(split()).toBe('--split: 50%; --site-split: 70%; --files: 15%;');
-    expect(
-      screen.queryByRole('button', { name: 'Put the panels back to their first sizes' }),
-    ).toBeNull();
+    // The way back goes to the lesson's ⋯ menu, only in dev mode
+    expect(reset).toBeNull();
 
     rerender(<WebWorkspace {...props} devMode />);
     expect(split()).toBe('--split: 40%; --site-split: 55%; --files: 35%;');
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Put the panels back to their first sizes' }),
-    );
+    act(() => reset!());
     expect(split()).toBe('--split: 50%; --site-split: 70%; --files: 15%;');
     expect(localStorage.getItem('cyberstars.devMode.webSides')).toBeNull();
     expect(localStorage.getItem('cyberstars.devMode.webFiles')).toBeNull();
@@ -503,12 +503,11 @@ describe('WebWorkspace', () => {
     localStorage.setItem('cyberstars.devMode.webPanes', 'both');
     localStorage.setItem('cyberstars.devMode.webPanesSplit', '35');
     localStorage.setItem('cyberstars.devMode.webFiles.closed', '1');
-    render(<Lesson devMode />);
+    let reset: (() => void) | null = null;
+    render(<Lesson devMode onPanelsReset={(next) => (reset = next)} />);
     expect(screen.getByText('The lesson text').parentElement).toHaveStyle({ '--panes': '35%' });
     expect(screen.getByRole('button', { name: 'Show the files' })).toBeInTheDocument();
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Put the panels back to their first sizes' }),
-    );
+    act(() => reset!());
     const sides = screen.getByRole('group', { name: 'What the left side shows' });
     expect(within(sides).getByRole('button', { name: 'Lesson' })).toHaveAttribute(
       'aria-pressed',

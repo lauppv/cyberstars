@@ -234,6 +234,12 @@ export function LessonPage() {
   const [verdictShown, setVerdictShown] = useState(0);
   const [optimisticCompleted, setOptimisticCompleted] = useState<boolean | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  // How a web lesson's IDE puts its panels back, while it has some to
+  const [webPanelsReset, setWebPanelsReset] = useState<(() => void) | null>(null);
+  const keepWebPanelsReset = useCallback(
+    (reset: (() => void) | null) => setWebPanelsReset(() => reset),
+    [],
+  );
   // The set's drawer over the lesson, open for the lesson it was opened on, so
   // a row that goes to another lesson leaves it closed there, and forgotten
   // once the lesson changes, so coming back doesn't open it again
@@ -1043,6 +1049,17 @@ export function LessonPage() {
         ];
   // What the lesson's code can do (save, solution, reset, the tutor)
   // and how its saving went
+  // Dev mode's panels back to their first sizes, from the ⋯ menu; a web
+  // lesson's IDE keeps splits of its own and hands over how to reset them
+  const resetPanels = !devMode
+    ? null
+    : isWeb
+      ? webPanelsReset
+      : () => {
+          devHSplit.reset();
+          devVSplit.reset();
+          devCodeSplit.reset();
+        };
   const actions = (
     <div className="flex items-center gap-2">
       {/* On a narrow page the tab bar above carries it */}
@@ -1063,23 +1080,6 @@ export function LessonPage() {
         </span>
       )}
       {!isTerminal && <EditorZoom />}
-      {/* A web lesson's IDE keeps splits of its own */}
-      {devMode && !isWeb && (
-        <button
-          type="button"
-          data-track="dev-mode-reset"
-          onClick={() => {
-            devHSplit.reset();
-            devVSplit.reset();
-            devCodeSplit.reset();
-          }}
-          aria-label={t('lesson.devModeReset')}
-          title={t('lesson.devModeReset')}
-          className="w-8 h-8 flex items-center justify-center rounded-[var(--radius-sm)] text-[var(--text2)] hover:text-[var(--text)] hover:bg-[var(--surface)] transition cursor-pointer bg-transparent border border-[var(--border)]"
-        >
-          <LayoutPanelLeft size={14} aria-hidden="true" />
-        </button>
-      )}
       <div className="relative" ref={menuRef}>
         <button
           onClick={() => setMenuOpen((v) => !v)}
@@ -1139,6 +1139,20 @@ export function LessonPage() {
               >
                 <Save size={16} strokeWidth={1.75} className="text-[var(--text3)]" />
                 {t('lesson.save')}
+              </button>
+            )}
+            {resetPanels && (
+              <button
+                role="menuitem"
+                data-track="dev-mode-reset"
+                onClick={() => {
+                  setMenuOpen(false);
+                  resetPanels();
+                }}
+                className="w-full flex items-center gap-2.5 text-left px-4 py-2.5 text-[13px] text-[var(--text)] hover:bg-[var(--surface)] transition cursor-pointer bg-transparent border-none"
+              >
+                <LayoutPanelLeft size={16} strokeWidth={1.75} className="text-[var(--text3)]" />
+                {t('lesson.devModeReset')}
               </button>
             )}
             {resetTargets.map((target) => (
@@ -1284,6 +1298,7 @@ export function LessonPage() {
                 onConsole={setWebConsole}
                 lesson={lessonColumn}
                 actions={actions}
+                onPanelsReset={keepWebPanelsReset}
                 barButtons={sidebarButton}
                 contentsButton={contentsButton}
                 banner={
