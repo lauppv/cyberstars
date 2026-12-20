@@ -67,7 +67,7 @@ Pentru fiecare dintre aceste proprietăți, poți defini oricâte coloane/rându
 > [!TIP] Încearcă
 > În exemplul de mai sus, vezi ce se întâmplă când schimbi valorile proprietăților grid template. Adaugă sau șterge valori (ține minte că valorile trebuie separate prin spațiu). Ce se întâmplă când amesteci tipuri de unități de măsură?
 
-Rezultatul este că div-urile sunt așezate pe trei coloane (pentru că sunt date trei valori pentru `grid-template-columns`), iar coloanele au 100px, 200px și, respectiv, 300px lățime. Iar div-urile sunt așezate pe două rânduri (pentru că sunt date două valori pentru `grid-template-rows`), iar coloanele au 4rem și, respectiv, 2rem înălțime.
+Rezultatul este că div-urile sunt așezate pe trei coloane (pentru că sunt date trei valori pentru `grid-template-columns`), iar coloanele au 100px, 200px și, respectiv, 300px lățime. Iar div-urile sunt așezate pe două rânduri (pentru că sunt date două valori pentru `grid-template-rows`), iar rândurile au 4rem și, respectiv, 2rem înălțime.
 
 > Numărul de coloane depinde de numărul de mărimi date în valoarea grid-template-column.
 
@@ -188,7 +188,7 @@ Acum, cealaltă direcție. Când conținutul unui copil grid nu e destul de mare
 
 ## Poziționarea copiilor grid {#positioning-grid-children}
 
-Uneori vrem să controlăm unde anume în grid trebuie să stea un anumit copil grid. Uneori vrem ca o singură celulă să se întindă pe mai multe griduri sau rânduri. Sau poate vrem să lăsăm goale unele celule ale gridului. Există foarte multe layouturi sofisticate care se pot obține doar cu un control atât de fin asupra fiecărui copil grid. Pentru asta putem folosi proprietățile `grid-column-start`, `grid-column-end`, `grid-row-start` și `grid-row-end` pe un copil grid.
+Uneori vrem să controlăm unde anume în grid trebuie să stea un anumit copil grid. Uneori vrem ca o singură celulă să se întindă pe mai multe coloane sau rânduri. Sau poate vrem să lăsăm goale unele celule ale gridului. Există foarte multe layouturi sofisticate care se pot obține doar cu un control atât de fin asupra fiecărui copil grid. Pentru asta putem folosi proprietățile `grid-column-start`, `grid-column-end`, `grid-row-start` și `grid-row-end` pe un copil grid.
 
 Ca să folosești aceste proprietăți, trebuie să înțelegi că coloanele și rândurile gridului au linii numerotate pe marginile lor, numite **liniile gridului**. Cel mai bine se explică printr-o ilustrație:
 
