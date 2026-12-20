@@ -274,7 +274,7 @@ Ceee…? Unde e `THREAD 0`? Și de ce avem un `THREAD 5`, când e clar că `i`
 nu e niciodată mai mare de `4` când apelăm `thrd_create()`? Și doi de
 `THREAD 2`? Nebunie!
 
-Aici intrăm pe tărâmul distractiv al *race condition*-urilor (condiții de cursă). Thread-ul principal
+Aici intrăm pe tărâmul distractiv al *race condition*-urilor. Thread-ul principal
 modifică `i` înainte ca thread-ul să apuce să-l copieze. Ba chiar `i`
 ajunge până la `5` și termină bucla înainte ca ultimul thread să apuce să-l
 copieze.
@@ -1246,7 +1246,7 @@ int run(void *arg)
 
 [^2]: Eu personal sunt mai degrabă fan al abordării shared-nothing (fără
     nimic partajat), iar abilitățile mele cu constructele clasice de
-    multithreading sunt ruginite, ca să zic așa.
+    multithreading sunt ruginite, ca să nu zic mai mult.
 
 [^3]: Da, `pthreads` cu
     „`p`”. Vine de la POSIX threads, o bibliotecă din care C11 a împrumutat
