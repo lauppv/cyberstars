@@ -51,7 +51,7 @@ public class NewLine {
 
 În acest exemplu, numele clasei este `NewLine`. Prin convenție, numele de clase încep cu literă mare. `NewLine` conține trei metode, `newLine`, `threeLine` și `main`. Ține minte că Java face diferența între literele mari și mici, deci `NewLine` și `newLine` nu sunt același lucru.
 
-Prin convenție, numele de metode încep cu literă mică și folosesc „camel case” (scrierea „cămilă”), care este un nume drăguț pentru `jammingWordsTogetherLikeThis`. Poți folosi orice nume vrei pentru metode, în afară de `main` sau de oricare dintre cuvintele cheie din Java.
+Prin convenție, numele de metode încep cu literă mică și folosesc „camelCase” (scrierea „cămilă”), care este un nume drăguț pentru `jammingWordsTogetherLikeThis`. Poți folosi orice nume vrei pentru metode, în afară de `main` sau de oricare dintre cuvintele cheie din Java.
 
 ## 4.2 Fluxul de execuție {#42-flow-of-execution}
 
@@ -342,7 +342,7 @@ Oamenii fac adesea greșeala de a scrie mult cod înainte să încerce să-l com
 
 - Pornește de la un program care funcționează și fă schimbări mici, pas cu pas. Dacă apare o eroare în orice moment, vei ști unde să cauți.
 
-- Folosește variabile ca să păstrezi valorile intermediare, ca să le poți verifica, fie cu instrucțiuni de afișare, fie cu un depanator.
+- Folosește variabile ca să păstrezi valorile intermediare, ca să le poți verifica, fie cu instrucțiuni de afișare, fie cu un debugger.
 
 - Când programul funcționează, poți strânge mai multe instrucțiuni în expresii compuse (dar numai dacă asta nu face programul mai greu de citit).
 
