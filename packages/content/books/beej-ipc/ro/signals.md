@@ -213,7 +213,7 @@ Depinde de sistem.
 ## 3.2 Și cu `signal()` cum rămâne {#32-what-about-signal}
 
 ANSI C definește o funcție numită `signal()` care poate fi folosită ca
-să prinzi semnale. Nu e la fel de sigură sau de completă ca
+să prinzi semnale. Nu e la fel de fiabilă sau de completă ca
 `sigaction()`, așa că, în general, folosirea lui `signal()` nu e
 recomandată.
 
