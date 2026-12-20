@@ -35,6 +35,7 @@ import type { Difficulty } from '../constants/difficulty';
 import { TutorFace } from '../components/tutor/TutorFace';
 import { AchievementToast } from '../components/gamification/AchievementToast';
 import { TutorToast } from '../components/tutor/TutorToast';
+import { EditorZoom } from '../components/code/CodeZoom';
 import { CodeEditor } from '../components/code/CodeEditor';
 import { CodeOutput } from '../components/code/CodeOutput';
 import { RunButton } from '../components/code/RunButton';
@@ -1061,6 +1062,7 @@ export function LessonPage() {
           {t('lesson.completed')}
         </span>
       )}
+      {!isTerminal && <EditorZoom />}
       {/* A web lesson's IDE keeps splits of its own */}
       {devMode && !isWeb && (
         <button
@@ -1399,7 +1401,6 @@ export function LessonPage() {
                           value={userCode}
                           onChange={setUserCode}
                           language={editorLanguage}
-                          fontSize="16px"
                           onRun={handleRun}
                           problems={isEmbedded ? editorProblems : undefined}
                         />

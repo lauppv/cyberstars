@@ -1059,6 +1059,8 @@
     "showSolution": "Show Solution",
     "askTutor": "Ask the tutor",
     "devModeReset": "Put the panels back to their first sizes",
+    "codeSmaller": "Smaller code",
+    "codeBigger": "Bigger code",
     "solutionConfirmTitle": "Show the solution?",
     "solutionConfirmBody": "Try to solve it yourself first. You learn more from the struggle. Revealing the solution uses one of your daily reveals.",
     "solutionConfirmCta": "Reveal solution",

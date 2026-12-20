@@ -1104,6 +1104,8 @@
     "showSolution": "Arată soluția",
     "askTutor": "Întreabă tutorul",
     "devModeReset": "Pune panourile înapoi la mărimile de la început",
+    "codeSmaller": "Cod mai mic",
+    "codeBigger": "Cod mai mare",
     "solutionConfirmTitle": "Vezi soluția?",
     "solutionConfirmBody": "Încearcă întâi să rezolvi singur. Înveți mai mult din efort. Fiecare soluție pe care o vezi se scade din cele pe care le poți vedea într-o zi.",
     "solutionConfirmCta": "Dezvăluie soluția",

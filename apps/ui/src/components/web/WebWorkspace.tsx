@@ -428,7 +428,6 @@ export default function WebWorkspace({
             value={activeFile.content}
             onChange={edit}
             language={extensionOf(activeFile.path)}
-            fontSize="14px"
             onRun={run}
           />
         )}

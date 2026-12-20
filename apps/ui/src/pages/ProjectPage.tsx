@@ -24,6 +24,7 @@ import { ResizeHandle } from '../components/ui/ResizeHandle';
 import { PanelTabs } from '../components/judge/PanelTabs';
 import { MarkdownRenderer } from '../components/markdown/MarkdownRenderer';
 import { EndInputContext } from '../components/code/endInput';
+import { EditorZoom } from '../components/code/CodeZoom';
 import { CodeEditor } from '../components/code/CodeEditor';
 import { CodeOutput } from '../components/code/CodeOutput';
 import { RunButton } from '../components/code/RunButton';
@@ -620,6 +621,7 @@ function ProjectView({
                     {meta.langLabel}
                   </div>
                   <div className="flex items-center gap-2">
+                    <EditorZoom />
                     {devMode && (
                       <button
                         type="button"
@@ -670,7 +672,6 @@ function ProjectView({
                       value={code}
                       onChange={projectCode.change}
                       language={project.language}
-                      fontSize="16px"
                       onRun={run}
                     />
                   </div>
