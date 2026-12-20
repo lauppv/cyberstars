@@ -11,7 +11,7 @@ Partea centrală a unui calculator, partea care execută pașii individuali din 
 
 Dar multe programe interacționează cu lucruri din afara procesorului. De exemplu, pot comunica printr-o rețea de calculatoare sau pot cere date de pe hard disk, ceea ce e mult mai lent decât să le iei din memorie.
 
-Când se întâmplă așa ceva, ar fi păcat să lași procesorul să stea degeaba. S-ar putea să existe altă treabă pe care s-o facă între timp. În parte, de asta se ocupă sistemul de operare, care mută procesorul de la un program la altul dintre mai multe programe care rulează. Dar asta nu ajută când vrem ca un *singur* program să poată avansa în timp ce așteaptă o cerere prin rețea.
+Când se întâmplă așa ceva, ar fi păcat să lași procesorul să stea degeaba. S-ar putea să existe altă treabă pe care s-o facă între timp. În parte, de asta se ocupă sistemul de operare, care comută procesorul între mai multe programe care rulează. Dar asta nu ajută când vrem ca un *singur* program să poată avansa în timp ce așteaptă o cerere prin rețea.
 
 ## Asincronicitate {#asynchronicity}
 
@@ -27,7 +27,7 @@ Soluția la această problemă, într-un sistem sincron, e să pornești fire de
 
 În diagrama următoare, liniile groase reprezintă timpul în care programul rulează normal, iar liniile subțiri reprezintă timpul petrecut așteptând rețeaua. În modelul sincron, timpul luat de rețea face *parte* din cronologia unui fir de control. În modelul asincron, pornirea unei acțiuni de rețea îi permite programului să ruleze mai departe în timp ce comunicarea prin rețea are loc în paralel, iar programul e anunțat când ea se termină.
 
-![Diagramă care arată fluxul de control în programele sincrone și asincrone. Prima parte arată un program sincron, unde fazele active și cele de așteptare ale programului se petrec toate pe o singură linie, una după alta. A doua parte arată un program sincron cu mai multe threaduri, cu două linii paralele, pe care părțile de așteptare se petrec una lângă alta, așa că programul se termină mai repede. Ultima parte arată un program asincron, unde mai multe acțiuni asincrone se desprind din programul principal, care la un moment dat se oprește și apoi își reia lucrul de fiecare dată când se termină primul lucru pe care îl aștepta.](pictures/control-io.svg)
+![Diagramă care arată fluxul de control în programele sincrone și asincrone. Prima parte arată un program sincron, unde fazele active și cele de așteptare ale programului se petrec toate pe o singură linie, una după alta. A doua parte arată un program sincron cu mai multe threaduri, cu două linii paralele, pe care părțile de așteptare se petrec una lângă alta, așa că programul se termină mai repede. Ultima parte arată un program asincron, unde mai multe acțiuni asincrone se desprind din programul principal, care la un moment dat se oprește și apoi își reia lucrul când se termină primul lucru pe care îl aștepta.](pictures/control-io.svg)
 
 Alt fel de a descrie diferența e că așteptarea terminării acțiunilor e *implicită* în modelul sincron, în timp ce în cel asincron e *explicită* (sub controlul nostru).
 
@@ -108,7 +108,7 @@ Observă că, spre deosebire de funcțiile în stil callback, această funcție 
 
 Un lucru util la metoda `then` e că ea însăși returnează alt promise. Acesta se rezolvă cu valoarea returnată de funcția callback sau, dacă valoarea returnată e un promise, cu valoarea cu care se rezolvă acel promise. Astfel, poți „înlănțui” mai multe apeluri `then` ca să pregătești o secvență de acțiuni asincrone.
 
-Funcția următoare, care citește un fișier plin de nume de fișiere și returnează conținutul unui fișier ales la întâmplare din acea listă, arată acest gen de șir asincron de promise-uri:
+Funcția următoare, care citește un fișier plin de nume de fișiere și returnează conținutul unui fișier ales la întâmplare din acea listă, arată acest gen de conductă asincronă de promise-uri:
 
 ```javascript
 function randomFile(listFile) {
