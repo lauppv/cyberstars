@@ -428,6 +428,10 @@
   line-height: 1.5;
 }
 
+.book-untranslated a {
+  color: var(--accent);
+}
+
 .book-untranslated svg {
   flex-shrink: 0;
   margin-top: 3px;
