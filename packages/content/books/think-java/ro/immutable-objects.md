@@ -108,7 +108,7 @@ text = text.replace("Computer Science", "CS");
 
 La fel ca la `toUpperCase`, e important să atribui valoarea returnată (lui `text`). Dacă nu atribui valoarea returnată, invocarea lui `text.replace` nu are niciun efect.
 
-Stringurile sunt imutabile intenționat, pentru că așa e mai simplu să le dai ca parametri și să le returnezi. Și, din moment ce conținutul unui string nu se poate schimba niciodată, două variabile se pot referi la același string fără ca una să-l strice din greșeală pe celălalt.
+Stringurile sunt imutabile intenționat, pentru că așa e mai simplu să le dai ca parametri și să le returnezi. Și, din moment ce conținutul unui string nu se poate schimba niciodată, două variabile se pot referi la același string fără ca una s-o strice din greșeală pe cealaltă.
 
 ## 9.4 Clase wrapper {#94-wrapper-classes}
 
