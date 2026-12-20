@@ -37,7 +37,7 @@ Una dintre cele mai utile proprietăți ale stivelor se vede când elementele su
 
 ![Figura 3: Proprietatea de inversare a stivelor](pictures/basic-data-structures/simplereversal.png "Figura 3.3.3. Figura 3: Proprietatea de inversare a stivelor")
 
-Având în vedere această proprietate de inversare, poate te gândești la exemple de stive care apar când folosești calculatorul. De exemplu, orice browser web are un buton Back. Pe măsură ce navighezi de la o pagină web la alta, paginile acelea sunt puse pe o stivă (de fapt, URL-urile sunt cele care ajung pe stivă). Pagina curentă pe care o vezi este în vârf, iar prima pagină pe care te-ai uitat este la bază. Dacă dai clic pe butonul Back, începi să te miști în ordine inversă prin pagini.
+Având în vedere această proprietate de inversare, poate te gândești la exemple de stive care apar când folosești calculatorul. De exemplu, orice browser web are un buton Înapoi (Back). Pe măsură ce navighezi de la o pagină web la alta, paginile acelea sunt puse pe o stivă (de fapt, URL-urile sunt cele care ajung pe stivă). Pagina curentă pe care o vezi este în vârf, iar prima pagină pe care te-ai uitat este la bază. Dacă dai clic pe butonul Înapoi, începi să te miști în ordine inversă prin pagini.
 
 ## 3.4 Tipul abstract de date stivă {#34-the-stack-abstract-data-type}
 
@@ -1041,7 +1041,7 @@ Average Wait 376.05 secs 1 tasks remaining.
 >>>
 ```
 
-După cele 10 încercări, putem vedea că media timpilor medii de așteptare este (165.38 + 95.07 + 65.05 + 99.74 + 17.27 + 239.61 + 75.11 + 48.33 + 39.31 + 376.05) / 10 = 122.09 secunde. Poți vedea și că timpul mediu de așteptare variază mult, cu o medie minimă de 17.27 secunde și una maximă de 376.05 secunde. Poate observi și că doar în două dintre cazuri au fost terminate toate sarcinile.
+După cele 10 încercări, putem vedea că media timpilor medii de așteptare este (165,38 + 95,07 + 65,05 + 99,74 + 17,27 + 239,61 + 75,11 + 48,33 + 39,31 + 376,05) / 10 = 122,09 secunde. Poți vedea și că timpul mediu de așteptare variază mult, cu o medie minimă de 17,27 secunde și una maximă de 376,05 secunde. Poate observi și că doar în două dintre cazuri au fost terminate toate sarcinile.
 
 Acum vom ajusta viteza la 10 pagini pe minut și vom face din nou cele 10 încercări. Cu o viteză mai mare, speranța noastră ar fi ca mai multe sarcini să fie terminate în intervalul de o oră.
 

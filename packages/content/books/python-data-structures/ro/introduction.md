@@ -61,7 +61,7 @@ Toate datele din calculator sunt reprezentate ca șiruri de cifre binare. Ca să
 
 De exemplu, majoritatea limbajelor de programare oferă un tip de date pentru numere întregi. Șirurile de cifre binare din memoria calculatorului pot fi interpretate ca numere întregi și primesc sensurile obișnuite pe care le asociem cu numerele întregi (de exemplu 23, 654 și -19). În plus, un tip de date oferă și o descriere a operațiilor la care pot participa datele. Pentru numerele întregi, operații precum adunarea, scăderea și înmulțirea sunt obișnuite. Ne așteptăm ca tipurile numerice de date să poată participa la aceste operații aritmetice.
 
-Dificultatea care apare adesea pentru noi este faptul că problemele și soluțiile lor sunt foarte complexe. Aceste construcții și tipuri de date simple, oferite de limbaj, deși sunt cu siguranță suficiente pentru a reprezenta soluții complexe, sunt de obicei un dezavantaj pe măsură ce lucrăm la rezolvarea problemei. Avem nevoie de moduri de a ține sub control această complexitate și de a ne ajuta să creăm soluții.
+Dificultatea care apare adesea pentru noi este faptul că problemele și soluțiile lor sunt foarte complexe. Aceste construcții și tipuri de date simple, oferite de limbaj, deși sunt cu siguranță suficiente pentru a reprezenta soluții complexe, ne pun de obicei în dezavantaj pe măsură ce lucrăm la rezolvarea problemei. Avem nevoie de moduri de a ține sub control această complexitate și de a ne ajuta să creăm soluții.
 
 ## 1.5 De ce să studiem structurile de date și tipurile abstracte de date? {#15-why-study-data-structures-and-abstract-data-types}
 
