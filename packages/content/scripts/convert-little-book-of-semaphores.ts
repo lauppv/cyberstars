@@ -38,6 +38,7 @@ import {
   type LinkTarget,
   type Node,
 } from './pandoc-book.js';
+import { clearBook } from './bookConvert.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(HERE, '..', 'books', 'little-book-of-semaphores');
@@ -451,7 +452,7 @@ async function main() {
     lessons,
   };
 
-  fs.rmSync(OUT, { recursive: true, force: true });
+  clearBook(OUT);
   fs.mkdirSync(path.join(OUT, PICTURES), { recursive: true });
   fs.writeFileSync(path.join(OUT, 'book.json'), `${JSON.stringify(book, null, 2)}\n`);
   fs.writeFileSync(path.join(OUT, 'LICENSE.md'), LICENCE);

@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { useEffect } from 'react';
+import i18n from 'i18next';
 import type { BookIndex } from '@cyberstars/shared/books';
 
 const h = vi.hoisted(() => ({
@@ -26,7 +27,8 @@ vi.mock('@cyberstars/shared/features', () => ({
 }));
 vi.mock('../../services/booksService', () => ({
   fetchBooks: () => h.books(),
-  fetchChapter: (book: string, chapter: string) => h.chapter(book, chapter),
+  fetchChapter: (book: string, chapter: string, lang?: string) =>
+    lang ? h.chapter(book, chapter, lang) : h.chapter(book, chapter),
   getBookmark: (book: string, signedIn: boolean) => h.bookmark(book, signedIn),
   saveBookmark: (...args: unknown[]) => h.saved(...args),
 }));
@@ -102,22 +104,15 @@ function seeWhere(path: string, state: unknown) {
   whereState = state;
 }
 function Where() {
-  const { pathname, hash, state } = useLocation();
-  useEffect(() => seeWhere(pathname + hash, state), [pathname, hash, state]);
+  const { pathname, search, hash, state } = useLocation();
+  useEffect(() => seeWhere(pathname + search + hash, state), [pathname, search, hash, state]);
   return null;
 }
 
 function open(path: string, state?: unknown) {
+  const { pathname, search, hash } = new URL(path, 'http://site.test');
   return render(
-    <MemoryRouter
-      initialEntries={[
-        {
-          pathname: path.split('#')[0],
-          hash: path.split('#')[1] ? `#${path.split('#')[1]}` : '',
-          state,
-        },
-      ]}
-    >
+    <MemoryRouter initialEntries={[{ pathname, search, hash, state }]}>
       <Routes>
         <Route path="/books" element={<BooksPage />} />
         <Route path="/books/:book" element={<BookPage />} />
@@ -128,7 +123,9 @@ function open(path: string, state?: unknown) {
   );
 }
 
-beforeEach(() => {
+beforeEach(async () => {
+  // A test that switched to Romanian and failed leaves the next in English
+  await i18n.changeLanguage('en');
   forgetPages();
   h.counter = false;
   h.role = undefined;
@@ -607,6 +604,120 @@ describe('another chapter beside the page', () => {
   });
 });
 
+describe('a translated book', () => {
+  const RO = {
+    title: 'Cartea py',
+    translators: ['echipa CyberStars'],
+    date: '2026-12-19',
+    chapters: { one: 'Unu', two: 'Doi', three: 'Trei' },
+    parts: { First: 'Prima' },
+    changes: 'convertită în pagini web',
+  };
+  const TRANSLATED: BookIndex = [
+    book('py-book', 'python', { translations: { ro: RO } }),
+    book('linux-book', 'linux', {
+      notTranslated: { ro: { note: 'Nu se poate traduce.', url: 'https://rules.example' } },
+    }),
+  ];
+  beforeEach(() => {
+    h.books.mockResolvedValue(TRANSLATED);
+    h.chapter.mockImplementation((_book: string, chapter: string, lang?: string) =>
+      Promise.resolve(
+        lang === 'ro'
+          ? `# Capitolul ${chapter} {#chapter-${chapter}}\n\nVezi [doi](two.md#later).\n\n## Mai târziu {#later}\n\nMai mult.`
+          : `# Chapter ${chapter}\n\nSee [two](two.md#later).\n\n## Later\n\nMore.`,
+      ),
+    );
+  });
+  afterEach(async () => {
+    await i18n.changeLanguage('en');
+  });
+
+  it('shows its cover, contents and parts in Romanian, its Sources naming the translation', async () => {
+    await i18n.changeLanguage('ro');
+    const shelf = open('/books');
+    expect(await screen.findByText('Cartea py')).toBeInTheDocument();
+    shelf.unmount();
+    open('/books/py-book');
+    expect(await screen.findByRole('heading', { name: 'Cartea py', level: 1 })).toBeInTheDocument();
+    const contents = screen.getByRole('navigation', { name: 'Cuprins' });
+    expect(within(contents).getByRole('heading', { name: 'Prima' })).toBeInTheDocument();
+    expect(
+      within(contents)
+        .getAllByRole('link')
+        .map((a) => a.textContent),
+    ).toEqual(['1Unu', '2Doi', 'Trei']);
+    const sources = screen.getByRole('region', { name: 'Surse' });
+    expect(within(sources).getByText('Book py-book')).toBeInTheDocument();
+    expect(
+      within(sources).getByText('Tradus din engleză de echipa CyberStars, 19 decembrie 2026'),
+    ).toBeInTheDocument();
+    expect(within(sources).getByText('Licența traducerii')).toBeInTheDocument();
+    expect(within(sources).getByText('convertită în pagini web')).toBeInTheDocument();
+  });
+
+  it('opens a chapter in Romanian, its English one a click away at the same place', async () => {
+    await i18n.changeLanguage('ro');
+    open('/books/py-book/two');
+    expect(await screen.findByRole('heading', { name: 'Capitolul two' })).toHaveAttribute(
+      'id',
+      'chapter-two',
+    );
+    expect(h.chapter).toHaveBeenCalledWith('py-book', 'two', 'ro');
+    expect(screen.getByTestId('topbar')).toHaveTextContent('Cartea py / Doi');
+    expect(screen.getByRole('link', { name: '2Doi' })).toHaveAttribute(
+      'href',
+      '/books/py-book/two',
+    );
+    const sources = screen.getByRole('region', { name: 'Surse' });
+    expect(within(sources).getByText('Traducerea')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Citește în engleză' }));
+    expect(await screen.findByRole('heading', { name: 'Chapter two' })).toBeInTheDocument();
+    expect(where).toBe('/books/py-book/two?lang=en');
+    expect(whereState).toEqual({ block: 0 });
+    // The book named as its text, in English, its links keeping the English text
+    expect(screen.getByRole('link', { name: '1One' })).toHaveAttribute(
+      'href',
+      '/books/py-book/one?lang=en',
+    );
+    expect(screen.getByRole('link', { name: 'two' })).toHaveAttribute(
+      'href',
+      '/books/py-book/two?lang=en#later',
+    );
+    expect(screen.queryByText('Traducerea')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Citește în română' }));
+    expect(await screen.findByRole('heading', { name: 'Capitolul two' })).toBeInTheDocument();
+    expect(where).toBe('/books/py-book/two');
+    // Switching the language moves the reader nowhere: nothing is saved
+    expect(h.saved).not.toHaveBeenCalled();
+  });
+
+  it('opens in English with the site in English, with no language to switch to', async () => {
+    open('/books/py-book/two');
+    expect(await screen.findByRole('heading', { name: 'Chapter two' })).toBeInTheDocument();
+    expect(h.chapter).toHaveBeenCalledWith('py-book', 'two');
+    expect(screen.getByTestId('topbar')).toHaveTextContent('Book py-book / Two');
+    expect(screen.queryByRole('button', { name: /Read/ })).toBeNull();
+  });
+
+  it('says in Romanian why a book has no translation, and nothing in English', async () => {
+    await i18n.changeLanguage('ro');
+    const ro = open('/books/linux-book/one');
+    await screen.findByRole('heading', { name: 'Chapter one' });
+    expect(screen.getByText('Nu se poate traduce.', { exact: false })).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'Regulile autorului pentru traduceri' }),
+    ).toHaveAttribute('href', 'https://rules.example');
+    expect(screen.queryByRole('button', { name: /Citește/ })).toBeNull();
+    ro.unmount();
+    await i18n.changeLanguage('en');
+    open('/books/linux-book/one');
+    await screen.findByRole('heading', { name: 'Chapter one' });
+    expect(screen.queryByText('Nu se poate traduce.', { exact: false })).toBeNull();
+  });
+});
+
 describe('a chapter in pages', () => {
   // A layout jsdom doesn't make: the page is 100px tall and each block of the
   // text 40px (or as `tall` says), 5px apart
@@ -774,6 +885,32 @@ describe('a chapter in pages', () => {
     unmount();
     open('/books/py-book/two#later');
     expect(await screen.findByText('5/9')).toBeInTheDocument();
+  });
+
+  it('keeps the place in either language: a bookmark, and a switch to the other', async () => {
+    await i18n.changeLanguage('ro');
+    const ro = { title: 'Cartea py', translators: ['echipa'], date: '2026-12-19', chapters: {} };
+    h.books.mockResolvedValue([book('py-book', 'python', { translations: { ro } })]);
+    // The translation's chapters are counted apart, here as the English ones
+    for (const chapter of ['one', 'three']) {
+      rememberPages('py-book/ro', chapter, { width: 600, height: 100 }, 3);
+    }
+    // A bookmark made reading in English opens on the same block in Romanian
+    h.bookmark.mockResolvedValue({ chapter: 'two', block: 3 });
+    open('/books/py-book');
+    fireEvent.click(await screen.findByRole('link', { name: 'Continuă să citești' }));
+    expect(await screen.findByText('5/9')).toBeInTheDocument();
+    expect(h.chapter).toHaveBeenCalledWith('py-book', 'two', 'ro');
+    fireEvent.click(screen.getByRole('button', { name: 'Pagina următoare' }));
+    expect(screen.getByText('6/9')).toBeInTheDocument();
+    // The English chapter opens on the same page, the place saved as it closes
+    fireEvent.click(screen.getByRole('button', { name: 'Citește în engleză' }));
+    await waitFor(() => expect(where).toBe('/books/py-book/two?lang=en'));
+    expect(await screen.findByText('6/9')).toBeInTheDocument();
+    const [, saved] = h.saved.mock.calls[0];
+    expect(saved).toEqual({ chapter: 'two', block: 4 });
+    expect(whereState).toEqual({ block: 4 });
+    await i18n.changeLanguage('en');
   });
 
   it('opens on the page holding the bookmarked block, from "Continue reading"', async () => {
