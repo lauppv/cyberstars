@@ -328,7 +328,7 @@ public static double calculateArea(double radius) {
 }
 ```
 
-Pe de altă parte, **variabilele temporare** precum `result` fac adesea depanarea mai ușoară, mai ales când parcurgi codul pas cu pas cu un depanator interactiv (vezi Anexa [18.6](tools.md#186-tracing-with-a-debugger)).
+Pe de altă parte, **variabilele temporare** precum `result` fac adesea depanarea mai ușoară, mai ales când parcurgi codul pas cu pas cu un debugger interactiv (vezi Anexa [18.6](tools.md#186-tracing-with-a-debugger)).
 
 Figura [4.2](#param) arată cum circulă valorile prin program. Când metoda `main` apelează `calculateArea`, valoarea `5.0` este atribuită parametrului `radius`. Apoi `calculateArea` returnează valoarea `78.54`, care este atribuită variabilei `area`.
 
