@@ -102,7 +102,7 @@ Nu există o ordine anume în care trebuie scrise atributele, dar de obicei se p
 
 ## Fișiere HTML {#html-files}
 
-HTML se scrie de obicei în fișiere `.html`. Un fișier HTML poate avea orice nume, cât timp se termină cu extensia `.html`. E bine să nu folosești niciodată spații sau litere mari în numele fișierelor de pe web, ca să nu încurci browserele. În locul spațiilor, se obișnuiește să se pună liniuțe, în ceea ce se numește, amuzant, „kebab-case” (te prinzi? cuvintele stau înșirate ca pe o frigăruie): `about-our-company.html`
+HTML se scrie de obicei în fișiere `.html`. Un fișier HTML poate avea orice nume, cât timp se termină cu extensia `.html`. E bine să nu folosești niciodată spații sau litere mari în numele fișierelor de pe web, ca să nu încurci browserele. În locul spațiilor, se obișnuiește să se pună liniuțe, în ceea ce se numește, amuzant, „kebab-case” (te prinzi?): `about-our-company.html`
 
 > Fișierul HTML al **paginii principale** a unui site trebuie să se numească mereu **index.html**.
 
