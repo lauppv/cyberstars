@@ -19,7 +19,9 @@
 //   <public>/books/<book>/       : each book's chapters, pictures and
 //                                   LICENSE.md, once books.ts finds no
 //                                   problem with it (see packages/shared/books.ts)
-//   <public>/books/index.json    : every book's book.json, with its name
+//   <public>/books/index.json    : every book's book.json, with its name and
+//                                   its translations whose every chapter is
+//                                   there (their chapters in <book>/ro/)
 //
 // The app names its static files folder; the UI runs it before dev and build:
 //
@@ -264,7 +266,13 @@ if (!shelf.errors.length) {
       bookFiles++;
     }
   }
-  const index: BookIndex = shelf.books.map(({ name, book }) => ({ name, ...book }));
+  // A translation with every chapter there is listed with its book, its
+  // chapters published beside the English ones (files holds them)
+  const index: BookIndex = shelf.books.map(({ name, book, translations }) => ({
+    name,
+    ...book,
+    ...(Object.keys(translations).length ? { translations } : {}),
+  }));
   fs.writeFileSync(path.join(BOOKS_OUT, 'index.json'), JSON.stringify(index, null, 2) + '\n');
 }
 

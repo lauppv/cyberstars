@@ -1,4 +1,5 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import i18n from 'i18next';
 import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import type { BookIndex } from '@cyberstars/shared/books';
@@ -101,5 +102,31 @@ describe('LessonBookLink', () => {
     h.authLoading = true;
     show('c', 'pointers');
     expect(h.books).not.toHaveBeenCalled();
+  });
+
+  describe('in Romanian', () => {
+    afterEach(async () => {
+      await i18n.changeLanguage('en');
+    });
+
+    it('names a translated book by its Romanian title, which the link opens in', async () => {
+      const translations = {
+        ro: { title: 'Prima carte', translators: ['echipa'], date: '2026-12-19', chapters: {} },
+      };
+      h.books.mockResolvedValue([
+        { ...book('c-first', 'c', [{ lesson: 'pointers', chapter: 'one' }]), translations },
+      ]);
+      await i18n.changeLanguage('ro');
+      show('c', 'pointers');
+      expect(
+        await screen.findByRole('link', { name: 'Citește mai mult în Prima carte' }),
+      ).toHaveAttribute('href', '/books/c-first/one');
+    });
+
+    it('keeps the English title of a book with no translation', async () => {
+      await i18n.changeLanguage('ro');
+      show('c', 'pointers');
+      expect(await screen.findByText('Citește mai mult în Book c-first')).toBeInTheDocument();
+    });
   });
 });
