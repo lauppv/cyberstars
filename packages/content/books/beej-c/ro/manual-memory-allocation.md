@@ -14,7 +14,7 @@ memoria asociată cu el va fi eliberată.
 Dar C nu e chiar așa, nu în totalitate.
 
 Desigur, în C unele variabile sunt alocate și eliberate automat când intră
-și ies din domeniul de vizibilitate (scope). Le numim variabile automate.
+și ies din domeniul de vizibilitate (scope). Le numim variabile automatice.
 Sunt variabilele „locale” obișnuite, banale, cu domeniu de vizibilitate de
 bloc. Nicio problemă.
 
@@ -36,7 +36,7 @@ Deci cum facem asta? Vom învăța câteva funcții noi și ne vom folosi de
 operatorul `sizeof` ca să aflăm câți bytes trebuie să alocăm.
 
 În jargonul obișnuit din C, programatorii spun că variabilele locale
-automate sunt alocate „pe stivă” (on the stack), iar memoria alocată manual
+automatice sunt alocate „pe stivă” (on the stack), iar memoria alocată manual
 e „pe heap”. Specificația nu vorbește despre niciunul dintre lucrurile
 astea, dar toți programatorii C vor ști despre ce vorbești dacă le
 pomenești.
@@ -81,7 +81,7 @@ free(p);  // All done with that memory
 ```
 
 Acum, în exemplul ăsta făcut special, nu prea câștigăm nimic. Puteam folosi
-pur și simplu un `int` automat și ar fi mers. Dar vom vedea că posibilitatea
+pur și simplu un `int` automatic și ar fi mers. Dar vom vedea că posibilitatea
 de a aloca memorie în felul ăsta are avantajele ei, mai ales cu structuri de
 date mai complexe.
 
