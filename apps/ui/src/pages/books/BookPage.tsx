@@ -14,6 +14,8 @@ import { BookCover } from './BookCover';
 import { BookSources } from './BookSources';
 import type { ChapterState } from './ChapterPage';
 import { partsOf } from './bookParts';
+import { localizeBook, siteTranslation } from './bookLanguage';
+import { NotTranslatedNote } from './NotTranslatedNote';
 import { canReadBooks, useBooks } from './useBooks';
 import './BooksPage.css';
 
@@ -69,16 +71,19 @@ function useBookmark(book: Book, signedIn: boolean): Bookmark | null {
 }
 
 function BookHome({ book, signedIn }: { book: Book; signedIn: boolean }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const mark = useBookmark(book, signedIn);
+  // In the site's language when the book is translated into it
+  const lang = siteTranslation(book, i18n.language);
+  const shown = localizeBook(book, lang);
   const resume: ChapterState | undefined = mark ? { block: mark.block } : undefined;
 
   return (
     <>
-      <Topbar breadcrumb={{ course: t('nav.books'), courseHref: '/books', lesson: book.title }} />
+      <Topbar breadcrumb={{ course: t('nav.books'), courseHref: '/books', lesson: shown.title }} />
       <PageContainer width="narrow">
         <div className="book-head">
-          <BookCover book={book} size="large" />
+          <BookCover book={shown} size="large" />
           <div className="book-head-text">
             <p className="book-head-course">{courseTitle(book.course, t)}</p>
             <div className="book-head-actions">
@@ -103,7 +108,7 @@ function BookHome({ book, signedIn }: { book: Book; signedIn: boolean }) {
 
         <nav className="book-contents" aria-label={t('books.contents')}>
           <h2 className="section-label">{t('books.contents')}</h2>
-          {partsOf(book.chapters).map(({ part, chapters }, i) => (
+          {partsOf(shown.chapters).map(({ part, chapters }, i) => (
             <div key={`${part ?? ''}-${i}`} className="book-part">
               {part && <h3 className="book-part-name">{part}</h3>}
               <ol>
@@ -120,7 +125,8 @@ function BookHome({ book, signedIn }: { book: Book; signedIn: boolean }) {
           ))}
         </nav>
 
-        <BookSources book={book} />
+        <NotTranslatedNote book={book} />
+        <BookSources book={book} translation={lang ? book.translations?.[lang] : undefined} />
       </PageContainer>
     </>
   );

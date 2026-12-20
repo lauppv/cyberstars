@@ -2,10 +2,10 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { X } from 'lucide-react';
-import type { BookIndex } from '@cyberstars/shared/books';
+import type { BookIndex, BookLanguage } from '@cyberstars/shared/books';
 import { LoadingSpinner } from '../../components/ui/LoadingSpinner';
 import { BookText, type BookMath } from '../../components/books/BookText';
-import { BookLinkContext, chapterTarget, decodeId } from '../../components/books/bookLinks';
+import { BookLinkContext, chapterTarget, sameChapterId } from '../../components/books/bookLinks';
 import { sectionOf } from '../../components/books/pagination';
 import { fetchChapter } from '../../services/booksService';
 
@@ -22,14 +22,20 @@ type Loaded = { chapter: string; text: string; math?: BookMath } | 'failed' | nu
 // looks it up without leaving their page: a column on the right on a wide
 // screen, a sheet from the bottom on a narrow one. Its own links to a section
 // show that section here; one to the chapter being read goes there and closes it.
+// It is in the language the page is read in (`lang`, null for the English),
+// the book named in it, and its links carry the page's `query`.
 export function ChapterAside({
   book,
+  lang,
+  query,
   reading,
   target,
   onTarget,
   onClose,
 }: {
   book: Book;
+  lang: BookLanguage | null;
+  query: string;
   // The chapter on the page
   reading: string;
   target: AsideTarget;
@@ -44,7 +50,7 @@ export function ChapterAside({
   useEffect(() => {
     let current = true;
     Promise.all([
-      fetchChapter(book.name, target.chapter),
+      fetchChapter(book.name, target.chapter, lang ?? undefined),
       book.math
         ? import('../../components/books/bookMath').then((m) => m.bookMath)
         : Promise.resolve(undefined),
@@ -54,7 +60,7 @@ export function ChapterAside({
     return () => {
       current = false;
     };
-  }, [book.name, book.math, target.chapter, attempt]);
+  }, [book.name, book.math, target.chapter, lang, attempt]);
 
   // Only the section shows, from its top
   const textRef = useRef<HTMLDivElement>(null);
@@ -94,8 +100,9 @@ export function ChapterAside({
 
   const onLink = useCallback(
     (href: string) => {
-      if (href.startsWith('#')) {
-        onTarget({ chapter: target.chapter, id: decodeId(href.slice(1)) });
+      const id = sameChapterId(href);
+      if (id !== null) {
+        onTarget({ chapter: target.chapter, id });
         return true;
       }
       const to = chapterTarget(href, book.name);
@@ -112,7 +119,7 @@ export function ChapterAside({
   );
 
   if (!chapter) return null;
-  const address = `/books/${book.name}/${chapter.name}${target.id ? `#${encodeURIComponent(target.id)}` : ''}`;
+  const address = `/books/${book.name}/${chapter.name}${query}${target.id ? `#${encodeURIComponent(target.id)}` : ''}`;
 
   return (
     <>
@@ -159,7 +166,13 @@ export function ChapterAside({
         ) : (
           <BookLinkContext value={onLink}>
             <div ref={textRef} className="chapter-aside-text book-text">
-              <BookText text={loaded.text} book={book.name} math={loaded.math} />
+              <BookText
+                text={loaded.text}
+                book={book.name}
+                math={loaded.math}
+                translated={lang !== null}
+                query={query}
+              />
             </div>
           </BookLinkContext>
         )}

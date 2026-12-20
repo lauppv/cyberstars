@@ -15,6 +15,7 @@ import { useAuth } from '../../context/AuthContext';
 import { courseTitle } from '../../constants/courses';
 import { NotFoundPage } from '../NotFoundPage';
 import { BookCover } from './BookCover';
+import { localizeBook, siteTranslation } from './bookLanguage';
 import { canReadBooks, useBooks } from './useBooks';
 import './BooksPage.css';
 
@@ -38,7 +39,7 @@ function byCourse(books: BookIndex): [string, BookIndex][] {
 
 // /books: a cover per book, grouped by course
 export function BooksPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user, isLoading } = useAuth();
   const state = useBooks();
   // Until the account is known, who may read the Books is not either
@@ -73,7 +74,9 @@ export function BooksPage() {
                   {books.map((book) => (
                     <li key={book.name}>
                       <Link to={`/books/${book.name}`} className="books-item">
-                        <BookCover book={book} />
+                        <BookCover
+                          book={localizeBook(book, siteTranslation(book, i18n.language))}
+                        />
                       </Link>
                     </li>
                   ))}

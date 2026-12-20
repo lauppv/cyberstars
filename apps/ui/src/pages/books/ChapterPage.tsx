@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useReducer, useRef, useState }
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { BookMarked, ChevronLeft, ChevronRight } from 'lucide-react';
+import { BookMarked, ChevronLeft, ChevronRight, Languages } from 'lucide-react';
 import type { BookIndex } from '@cyberstars/shared/books';
 import { Topbar } from '../../components/layout/Topbar';
 import { PageContainer, PageLoading } from '../../components/layout/PageContainer';
@@ -28,6 +28,8 @@ import { partsOf } from './bookParts';
 import { PageCounter } from './PageCounter';
 import { pagesOf, rememberPages, type PageBox } from './bookPages';
 import { ChapterAside, type AsideTarget } from './ChapterAside';
+import { ENGLISH_QUERY, useBookLanguage } from './bookLanguage';
+import { NotTranslatedNote } from './NotTranslatedNote';
 import { canReadBooks, useBooks } from './useBooks';
 import './BooksPage.css';
 
@@ -96,6 +98,9 @@ export function ChapterPage() {
   const { t } = useTranslation();
   const { user, isLoading } = useAuth();
   const { book: bookName = '', chapter: chapterName = '' } = useParams();
+  const { search } = useLocation();
+  // The English text and the translation of a chapter are two readers
+  const textLang = new URLSearchParams(search).get('lang') ?? '';
   const state = useBooks();
   // Until the account is known, who may read the Books is not either
   if (isLoading) return <PageLoading />;
@@ -124,7 +129,7 @@ export function ChapterPage() {
   if (!book || index === -1) return <NotFoundPage />;
   return (
     <ChapterReader
-      key={`${book.name}/${chapterName}`}
+      key={`${book.name}/${chapterName}/${textLang}`}
       book={book}
       index={index}
       signedIn={Boolean(user)}
@@ -146,16 +151,24 @@ function ChapterReader({
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
+  // The text in the site's language when the book is translated into it:
+  // `shown` names the book and its chapters in it; the Sources name the
+  // original, which `book` and `chapter` stay
+  const { lang, site, query, shown } = useBookLanguage(book);
+  const translation = lang ? book.translations?.[lang] : undefined;
   const chapter = book.chapters[index];
+  const shownChapter = shown.chapters[index];
   const previous = book.chapters[index - 1];
   const next = book.chapters[index + 1];
+  // The pages a chapter takes are counted for each language
+  const pagesKey = lang ? `${book.name}/${lang}` : book.name;
 
   const [loaded, setLoaded] = useState<Loaded>(null);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let current = true;
     Promise.all([
-      fetchChapter(book.name, chapter.name),
+      fetchChapter(book.name, chapter.name, lang ?? undefined),
       book.math
         ? import('../../components/books/bookMath').then((m) => m.bookMath)
         : Promise.resolve(undefined),
@@ -165,7 +178,7 @@ function ChapterReader({
     return () => {
       current = false;
     };
-  }, [book.name, book.math, chapter.name, attempt]);
+  }, [book.name, book.math, chapter.name, lang, attempt]);
 
   const textRef = useRef<HTMLDivElement>(null);
   const blocksRef = useRef<HTMLElement[]>([]);
@@ -216,7 +229,7 @@ function ChapterReader({
     setPages(made);
     setPage(at);
     const size = { width: text.offsetWidth, height: text.offsetHeight };
-    rememberPages(book.name, chapter.name, size, made.length);
+    rememberPages(pagesKey, chapter.name, size, made.length);
     // The first size at once, a new one once it stays
     clearTimeout(boxTimer.current);
     const was = boxRef.current;
@@ -227,7 +240,7 @@ function ChapterReader({
     };
     if (was) boxTimer.current = setTimeout(keep, BOX_DELAY_MS);
     else keep();
-  }, [book.name, chapter.name]);
+  }, [pagesKey, chapter.name]);
 
   const ready = loaded !== null && loaded !== 'failed';
 
@@ -313,10 +326,10 @@ function ChapterReader({
       saveBookmark(book.name, mark, signedIn, leaving);
       if (keep) {
         const state: ChapterState = { block: mark.block };
-        navigate(`/books/${book.name}/${mark.chapter}`, { replace: true, state });
+        navigate(`/books/${book.name}/${mark.chapter}${query}`, { replace: true, state });
       }
     },
-    [book.name, signedIn, navigate],
+    [book.name, signedIn, navigate, query],
   );
   useEffect(() => {
     if (top === undefined || moves === 0) return;
@@ -360,9 +373,9 @@ function ChapterReader({
       moved();
     } else if (next) {
       turningTo = `${book.name}/${next.name}`;
-      navigate(`/books/${book.name}/${next.name}`);
+      navigate(`/books/${book.name}/${next.name}${query}`);
     }
-  }, [ready, page, pages.length, show, moved, next, navigate, book.name]);
+  }, [ready, page, pages.length, show, moved, next, navigate, book.name, query]);
 
   const goPrevious = useCallback(() => {
     if (!ready) return;
@@ -371,9 +384,19 @@ function ChapterReader({
       moved();
     } else if (previous) {
       turningTo = `${book.name}/${previous.name}`;
-      navigate(`/books/${book.name}/${previous.name}`, { state: { page: 'last' } });
+      navigate(`/books/${book.name}/${previous.name}${query}`, { state: { page: 'last' } });
     }
-  }, [ready, page, show, moved, previous, navigate, book.name]);
+  }, [ready, page, show, moved, previous, navigate, book.name, query]);
+
+  // The same chapter in the other language, at the same place: the blocks
+  // of a translated chapter are the English one's. Not a move, so it saves
+  // no place
+  const otherLanguage = () => {
+    const anchor = anchorRef.current;
+    const block = typeof anchor === 'number' ? anchor : (pages[page]?.start ?? 0);
+    const state: ChapterState = { block };
+    navigate(`/books/${book.name}/${chapter.name}${lang ? ENGLISH_QUERY : ''}`, { state });
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -419,7 +442,7 @@ function ChapterReader({
 
   // The page's number in the whole book, once every chapter is counted at
   // this size; until then, or while a chapter fails to load, in the chapter
-  const counts = box ? book.chapters.map((c) => pagesOf(book.name, c.name, box)) : [];
+  const counts = box ? book.chapters.map((c) => pagesOf(pagesKey, c.name, box)) : [];
   // While a new size waits, this chapter's pages at the old one may not be
   // the ones shown
   const allCounted =
@@ -434,24 +457,24 @@ function ChapterReader({
     <>
       <Topbar
         breadcrumb={{
-          course: book.title,
+          course: shown.title,
           courseHref: `/books/${book.name}`,
-          lesson: chapter.title,
+          lesson: shownChapter.title,
         }}
       />
       <div className="chapter">
         <nav className="chapter-nav" aria-label={t('books.contents')}>
           <Link to={`/books/${book.name}`} className="chapter-nav-book">
-            {book.title}
+            {shown.title}
           </Link>
-          {partsOf(book.chapters).map(({ part, chapters }, i) => (
+          {partsOf(shown.chapters).map(({ part, chapters }, i) => (
             <div key={`${part ?? ''}-${i}`}>
               {part && <p className="chapter-nav-part">{part}</p>}
               <ol>
                 {chapters.map((c) => (
                   <li key={c.name}>
                     <Link
-                      to={`/books/${book.name}/${c.name}`}
+                      to={`/books/${book.name}/${c.name}${query}`}
                       aria-current={c.name === chapter.name ? 'page' : undefined}
                     >
                       <span className="chapter-nav-number">{c.number}</span>
@@ -464,6 +487,15 @@ function ChapterReader({
           ))}
         </nav>
         <div className="chapter-main">
+          <NotTranslatedNote book={book} />
+          {site && (
+            <div className="chapter-language">
+              <button type="button" className="btn btn-secondary btn-sm" onClick={otherLanguage}>
+                <Languages size={14} aria-hidden="true" />
+                {lang ? t('books.readInEnglish') : t('books.readInTranslation')}
+              </button>
+            </div>
+          )}
           {loaded === 'failed' ? (
             <PageContainer width="narrow">
               <EmptyState
@@ -492,15 +524,21 @@ function ChapterReader({
               <article
                 ref={textRef}
                 className="chapter-text book-text"
-                aria-label={chapter.title}
+                aria-label={shownChapter.title}
                 onPointerDown={onPointerDown}
                 onPointerUp={onPointerUp}
                 onPointerCancel={() => (swipe.current = null)}
               >
                 <BookLinkContext value={onLink}>
-                  <BookText text={loaded.text} book={book.name} math={loaded.math} />
+                  <BookText
+                    text={loaded.text}
+                    book={book.name}
+                    math={loaded.math}
+                    translated={lang !== null}
+                    query={query}
+                  />
                 </BookLinkContext>
-                <BookSources book={book} chapter={chapter} />
+                <BookSources book={book} chapter={chapter} translation={translation} />
               </article>
               <nav className="chapter-turns" aria-label={t('books.pages')}>
                 <button
@@ -534,10 +572,14 @@ function ChapterReader({
             </>
           )}
         </div>
-        {ready && box && !allCounted && <PageCounter book={book} box={box} onCounted={counted} />}
+        {ready && box && !allCounted && (
+          <PageCounter book={book} lang={lang} box={box} onCounted={counted} />
+        )}
         {aside && (
           <ChapterAside
-            book={book}
+            book={shown}
+            lang={lang}
+            query={query}
             reading={chapter.name}
             target={aside}
             onTarget={setAside}
