@@ -76,7 +76,7 @@ lui `init`. N-ar fi fericit administratorul tău de sistem?
 Misiunea ta: ai grijă ca procesul tău părinte fie să ignore `SIGCHLD`,
 fie să facă `wait()` pentru toți copiii cărora le face `fork()`. Mă rog,
 nu trebuie *mereu* să faci asta (de exemplu, dacă pornești un daemon sau
-ceva de genul ăsta), dar scrii codul cu grijă dacă ești începător la
+ceva de genul ăsta), dar scrie codul cu grijă dacă ești începător la
 `fork()`. În rest, simte-te liber să te lansezi în stratosferă.
 
 Pe scurt: copiii devin defuncți până când părintele face `wait()`, în
