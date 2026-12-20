@@ -87,7 +87,7 @@ Expresia regulată aceea arată absolut groaznic, nu? Jumătate din ea sunt back
 
 Codurile acestea cu backslash pot fi folosite și între paranteze pătrate. De exemplu, `[\d.]` înseamnă orice cifră sau un caracter punct. Punctul însuși, între paranteze pătrate, își pierde sensul special. La fel se întâmplă și cu alte caractere speciale, cum ar fi semnul plus (`+`).
 
-Ca să *inversezi* un set de caractere, adică să spui că vrei să potrivești orice caracter *în afară de* cele din set, poți scrie un caracter accent circumflex (`^`) după paranteza de deschidere.
+Ca să *inversezi* un set de caractere, adică să spui că vrei să potrivești orice caracter *în afară de* cele din set, poți scrie un caracter accent circumflex (`^`) după paranteza pătrată de deschidere.
 
 ```javascript
 let nonBinary = /[^01]/;
@@ -254,7 +254,7 @@ JavaScript folosește o convenție în care numerele lunilor încep de la zero (
 
 Ultimele patru argumente (orele, minutele, secundele și milisecundele) sunt opționale și se consideră zero când nu sunt date.
 
-Momentele de timp sunt păstrate ca numărul de milisecunde de la începutul anului 1970, în fusul orar UTC. Asta urmează o convenție stabilită de „Unix time” (timpul Unix), care a fost inventat cam pe atunci. Poți folosi numere negative pentru momente dinainte de 1970. Metoda `getTime` a unui obiect dată returnează acest număr. E mare, după cum îți închipui.
+Marcajele de timp sunt păstrate ca numărul de milisecunde de la începutul anului 1970, în fusul orar UTC. Asta urmează o convenție stabilită de „Unix time” (timpul Unix), care a fost inventat cam pe atunci. Poți folosi numere negative pentru momente dinainte de 1970. Metoda `getTime` a unui obiect dată returnează acest număr. E mare, după cum îți închipui.
 
 ```javascript
 console.log(new Date(2013, 11, 19).getTime());
@@ -609,7 +609,7 @@ Există două feluri de linii importante: antete de secțiune sau linii cu propr
 
 Observă folosirea repetată a lui `^` și `$`, ca să ne asigurăm că expresia se potrivește cu toată linia, nu doar cu o parte din ea. Dacă le lași deoparte, obții un cod care merge de cele mai multe ori, dar se poartă ciudat pentru unele intrări, ceea ce poate fi un bug greu de găsit.
 
-Tiparul `if (match = string.match(...))` folosește faptul că valoarea unei expresii de atribuire (`=`) e valoarea atribuită. De multe ori nu ești sigur că apelul la `match` va reuși, așa că poți folosi obiectul rezultat doar într-o instrucțiune `if` care verifică asta. Ca să nu rupem frumosul lanț de forme `else if`, atribuim rezultatul potrivirii unei variabile și folosim imediat atribuirea aceea drept test pentru instrucțiunea `if`.
+Construcția `if (match = string.match(...))` folosește faptul că valoarea unei expresii de atribuire (`=`) e valoarea atribuită. De multe ori nu ești sigur că apelul la `match` va reuși, așa că poți folosi obiectul rezultat doar într-o instrucțiune `if` care verifică asta. Ca să nu rupem frumosul lanț de forme `else if`, atribuim rezultatul potrivirii unei variabile și folosim imediat atribuirea aceea drept test pentru instrucțiunea `if`.
 
 Dacă o linie nu e nici antet de secțiune, nici proprietate, funcția verifică dacă e un comentariu sau o linie goală, folosind expresia `/^\s*(;|$)/` ca să potrivească liniile care conțin fie doar spații albe, fie spații albe urmate de punct și virgulă (ceea ce face din restul liniei un comentariu). Când o linie nu se potrivește cu niciuna dintre formele așteptate, funcția aruncă o excepție.
 

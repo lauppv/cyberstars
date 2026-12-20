@@ -303,7 +303,7 @@ function transfer(from, amount) {
 }
 ```
 
-Această versiune a funcției își urmărește progresul și, dacă la ieșire observă că a fost întreruptă într-un punct în care crease o stare nevalidă a programului, repară stricăciunea pe care a făcut-o.
+Această versiune a funcției își urmărește progresul și, dacă la ieșire observă că a fost întreruptă într-un punct în care crease o stare incoerentă a programului, repară stricăciunea pe care a făcut-o.
 
 Observă că, deși codul din `finally` rulează când e aruncată o excepție în blocul `try`, nu se amestecă în excepție. După ce rulează blocul `finally`, stiva continuă să se desfășoare.
 
@@ -403,7 +403,7 @@ Nu îți recomand să încerci să scrii aserțiuni pentru orice fel posibil de 
 
 O parte importantă a programării e să găsești, să diagnostichezi și să repari buguri. Problemele pot fi mai ușor de observat dacă ai o suită de teste automate sau dacă adaugi aserțiuni în programe.
 
-De problemele cauzate de factori pe care programul nu-i controlează ar trebui de obicei să te pregătești activ. Uneori, când problema poate fi tratată pe loc, valorile returnate speciale sunt o metodă bună de a ține evidența lor. Altfel, s-ar putea ca excepțiile să fie de preferat.
+De problemele cauzate de factori pe care programul nu-i controlează ar trebui de obicei să te pregătești activ. Uneori, când problema poate fi tratată local, valorile returnate speciale sunt o metodă bună de a ține evidența lor. Altfel, s-ar putea ca excepțiile să fie de preferat.
 
 Aruncarea unei excepții face ca stiva de apeluri să fie desfășurată până la următorul bloc `try/catch` care o cuprinde sau până la fundul stivei. Valoarea excepției va fi dată blocului `catch` care o prinde, iar acesta ar trebui să verifice că e chiar felul de excepție așteptat și apoi să facă ceva cu ea. Ca să te ajute cu fluxul de control imprevizibil cauzat de excepții, poți folosi blocuri `finally`, care asigură că o bucată de cod rulează *mereu* când se termină un bloc.
 
