@@ -376,6 +376,206 @@ describe('checkBook', () => {
   });
 });
 
+describe('a translation', () => {
+  const RO_JSON = {
+    title: 'O carte mică',
+    translators: ['echipa CyberStars, cu ajutorul AI'],
+    date: '2026-12-19',
+    chapters: { one: 'Unu', two: 'Doi' },
+  };
+  const RO: Record<string, string | null> = {
+    'ro/book.json': JSON.stringify(RO_JSON),
+    'ro/one.md': '# Unu {#one}\n\n## Afișare {#printing}\n\nVezi [bucla](two.md#loops).\n',
+    'ro/two.md': '# Doi {#two}\n\n## Bucle {#loops}\n\nÎnapoi la [afișare](one.md#printing).\n',
+  };
+  const translated = (files: Record<string, string | null> = {}, json = {}) =>
+    makeBook({ json, files: { ...RO, ...files } });
+  const roErrors = (files: Record<string, string | null> = {}, json = {}) =>
+    checkBook(translated(files, json), COURSES).errors;
+
+  it('is published once every chapter is there, its book.json in the index', () => {
+    const result = checkBook(translated(), COURSES);
+    expect(result.errors).toEqual([]);
+    expect(result.checked?.translations).toEqual({ ro: RO_JSON });
+    expect(result.checked?.files.sort()).toEqual([
+      'LICENSE.md',
+      'book.json',
+      'one.md',
+      'ro/one.md',
+      'ro/two.md',
+      'two.md',
+    ]);
+  });
+
+  it('is checked but not published while a chapter is still missing', () => {
+    const result = checkBook(translated({ 'ro/two.md': null }), COURSES);
+    expect(result.errors).toEqual([]);
+    expect(result.checked?.translations).toEqual({});
+    expect(result.checked?.files).not.toContain('ro/one.md');
+    expect(roErrors({ 'ro/two.md': null, 'ro/one.md': '# Unu\n' })).toContain(
+      'ro/one.md:1: the heading has no {#id}: it ends with {#one}',
+    );
+  });
+
+  it("needs a book.json with every chapter's title and every part's name", () => {
+    expect(roErrors({ 'ro/book.json': null })).toEqual(['ro/book.json is missing']);
+    expect(
+      roErrors({
+        'ro/book.json': JSON.stringify({
+          ...RO_JSON,
+          translators: [],
+          date: '2026-02-30',
+          chapters: { one: 'Unu', three: 'Trei' },
+          licence: 'CC',
+        }),
+      }),
+    ).toEqual([
+      'ro/book.json: unknown key "licence"',
+      'ro/book.json: no translators',
+      'ro/book.json: the date must be a day, as YYYY-MM-DD',
+      'ro/book.json: no title for the chapter "two"',
+      'ro/book.json: "three" is not a chapter of the book',
+    ]);
+    const parted = {
+      chapters: BOOK_JSON.chapters.map((chapter) => ({ ...chapter, part: 'Basics' })),
+    };
+    expect(roErrors({}, parted)).toEqual(['ro/book.json: no name for the part "Basics"']);
+    expect(
+      roErrors(
+        { 'ro/book.json': JSON.stringify({ ...RO_JSON, parts: { Basics: 'Baze' } }) },
+        parted,
+      ),
+    ).toEqual([]);
+    expect(roErrors({ 'ro/book.json': JSON.stringify({ ...RO_JSON, changes: 'nimic' }) })).toEqual(
+      [],
+    );
+  });
+
+  it("keeps the English headings: each one's id and level", () => {
+    expect(
+      roErrors({
+        'ro/one.md': '# Unu {#one}\n\n### Afișare {#print}\n\nVezi [bucla](two.md#loops).\n',
+      }),
+    ).toEqual([
+      "ro/one.md:3: the heading's id is print, the English one's printing",
+      "ro/one.md:3: a heading of level 3, the English one's is 2",
+    ]);
+    expect(roErrors({ 'ro/one.md': '# Unu {#one}\n\nVezi [bucla](two.md#loops).\n' })).toEqual([
+      'ro/one.md: 1 headings, the English chapter has 2',
+      'ro/one.md:3: block 2 is paragraph, the English one heading (2 blocks, the English chapter has 3)',
+    ]);
+  });
+
+  it('reads an id as the heading is read, so an escaped one keeps its underscores', () => {
+    const dir = translated({
+      'one.md':
+        '# One\n\n## Printing\n\n## The `__str__` method\n\nSee [the loop](two.md#loops).\n',
+      'ro/one.md':
+        '# Unu {#one}\n\n## Afișare {#printing}\n\n## Metoda `__str__` {#the-\\_\\_str\\_\\_-method}\n\nVezi [bucla](two.md#loops).\n',
+    });
+    expect(checkBook(dir, COURSES).errors).toEqual([]);
+  });
+
+  it('keeps the blocks in the order and number of the English ones, a list item by item', () => {
+    expect(
+      roErrors({
+        'ro/two.md':
+          '# Doi {#two}\n\n## Bucle {#loops}\n\nÎnapoi la [afișare](one.md#printing).\n\nÎncă un paragraf.\n',
+      }),
+    ).toEqual([
+      'ro/two.md:7: block 4 is paragraph, the English one missing (4 blocks, the English chapter has 3)',
+    ]);
+    expect(
+      roErrors({
+        'two.md': '# Two\n\n## Loops\n\n- a\n- b\n\nBack to [printing](one.md#printing).\n',
+        'ro/two.md':
+          '# Doi {#two}\n\n## Bucle {#loops}\n\n- a b\n\nÎnapoi la [afișare](one.md#printing).\n',
+      }),
+    ).toEqual([
+      'ro/two.md:5: block 3 is list of 1, the English one list of 2 (4 blocks, the English chapter has 4)',
+    ]);
+  });
+
+  it('keeps code, inline code, math, link addresses, pictures and footnotes as they are', () => {
+    const en =
+      '# One\n\n## Printing\n\nUse `print` and $x$[^a].\n\n![A box](box.svg "Box")\n\n```python\nprint(1)\n```\n\nSee [the loop](two.md#loops).\n\n[^a]: A note.\n';
+    const ro =
+      '# Unu {#one}\n\n## Afișare {#printing}\n\nFolosește `print` și $x$[^a].\n\n![O cutie](box.svg "Cutie")\n\n```python\nprint(1)\n```\n\nVezi [bucla](two.md#loops).\n\n[^a]: O notă.\n';
+    const files = { 'box.svg': '<svg/>', 'one.md': en };
+    const math = { math: true };
+    expect(roErrors({ ...files, 'ro/one.md': ro }, math)).toEqual([]);
+    expect(
+      roErrors(
+        {
+          ...files,
+          'ro/one.md': ro
+            .replace('`print`', '`afiseaza`')
+            .replace('$x$', '$y$')
+            .replace('print(1)', 'print(2)')
+            .replace('two.md#loops', 'one.md#printing')
+            .replace('[^a]: O', '[^b]: O')
+            .replace('[^a].', '[^b].'),
+        },
+        math,
+      ),
+    ).toEqual([
+      'ro/one.md: code block 1 is not the English one as it is',
+      'ro/one.md: inline code: lacks "print"',
+      'ro/one.md: inline code: adds "afiseaza"',
+      'ro/one.md: math: lacks "x"',
+      'ro/one.md: math: adds "y"',
+      'ro/one.md: link address: lacks "two.md#loops"',
+      'ro/one.md: link address: adds "one.md#printing"',
+      'ro/one.md: footnote: lacks "a"',
+      'ro/one.md: footnote: adds "b"',
+    ]);
+    expect(
+      roErrors(
+        {
+          ...files,
+          'other.svg': '<svg/>',
+          'ro/one.md': ro.replace('](box.svg', '](other.svg'),
+        },
+        math,
+      ),
+    ).toEqual([
+      'ro/one.md: the pictures are not the English ones, at the same paths and in the same order',
+    ]);
+  });
+
+  it('checks its links as the English ones, and refuses a file no chapter is', () => {
+    expect(
+      roErrors({
+        'ro/one.md': '# Unu {#one}\n\n## Afișare {#printing}\n\nVezi [bucla](two.md#nowhere).\n',
+      }),
+    ).toEqual([
+      'ro/one.md:5: the link "two.md#nowhere" leads to no section',
+      'ro/one.md: link address: lacks "two.md#loops"',
+      'ro/one.md: link address: adds "two.md#nowhere"',
+    ]);
+    expect(roErrors({ 'ro/terms.md': 'commit = commit\n' })).toEqual([
+      'ro/terms.md is not part of the book: no chapter shows it',
+    ]);
+  });
+
+  it('is refused for a book that says why it has none', () => {
+    const note = { ro: { note: 'Nu se poate.', url: 'https://example.org/why' } };
+    expect(errorsOf({ json: { notTranslated: note } })).toEqual([]);
+    expect(roErrors({}, { notTranslated: note })).toEqual([
+      'ro/: the book says it has no translation into ro (notTranslated)',
+      'ro/book.json is not part of the book: no chapter shows it',
+      'ro/one.md is not part of the book: no chapter shows it',
+      'ro/two.md is not part of the book: no chapter shows it',
+    ]);
+    expect(
+      errorsOf({ json: { notTranslated: { fr: { note: 'Non.', url: 'https://example.org' } } } }),
+    ).toEqual(['book.json: notTranslated.fr: not a language a book is translated into']);
+    expect(errorsOf({ json: { notTranslated: { ro: { note: 'Nu.' } } } })).toEqual([
+      'book.json: notTranslated.ro: needs a note and a link',
+    ]);
+  });
+});
+
 describe('checkBooks', () => {
   it('fails on a lesson that links to two books', () => {
     const first = makeBook({ name: 'first-book' });
@@ -405,5 +605,8 @@ describe('checkBooks', () => {
     const result = checkBooks(fixtures, courseLessons(courses, lessons));
     expect(result.errors).toEqual([]);
     expect(result.books.map((book) => book.name)).toEqual(['sample-book']);
+    // with its Romanian translation, whole, which the reader's tests read too
+    expect(result.books[0].translations.ro?.title).toBe('Cum numără un calculator');
+    expect(result.books[0].files).toContain('ro/adding-two-numbers.md');
   });
 });

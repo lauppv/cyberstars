@@ -5,13 +5,25 @@
 // its converter.
 
 import fs from 'fs';
+import path from 'path';
 import GithubSlugger from 'github-slugger';
 import type { Heading, Root } from 'mdast';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import remarkParse from 'remark-parse';
 import { unified } from 'unified';
+import { BOOK_LANGUAGES } from '@cyberstars/shared/books';
 import { headingText } from '../books.js';
+
+// A book's folder emptied for its converter to write again, but for its
+// translations (`ro/`), which no converter writes
+export function clearBook(dir: string): void {
+  if (!fs.existsSync(dir)) return;
+  for (const entry of fs.readdirSync(dir)) {
+    if ((BOOK_LANGUAGES as readonly string[]).includes(entry)) continue;
+    fs.rmSync(path.join(dir, entry), { recursive: true, force: true });
+  }
+}
 
 // A fence longer than any run of backticks in the code, with what follows the
 // language (`title="..."`) when there is some

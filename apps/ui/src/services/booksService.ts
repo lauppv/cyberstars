@@ -1,4 +1,4 @@
-import type { BookIndex } from '@cyberstars/shared/books';
+import type { BookIndex, BookLanguage } from '@cyberstars/shared/books';
 import { api } from './apiClient';
 
 // The books are static files gen:content publishes to /books/ (see
@@ -28,10 +28,10 @@ export function fetchBooks(): Promise<BookIndex> {
   return cached('books', async () => (await get('/books/index.json')).json() as Promise<BookIndex>);
 }
 
-export function fetchChapter(book: string, chapter: string): Promise<string> {
-  return cached(`chapter:${book}/${chapter}`, async () =>
-    (await get(`/books/${book}/${chapter}.md`)).text(),
-  );
+// A chapter in English, or in a translation the book has (its ro/ folder)
+export function fetchChapter(book: string, chapter: string, lang?: BookLanguage): Promise<string> {
+  const file = lang ? `${book}/${lang}/${chapter}` : `${book}/${chapter}`;
+  return cached(`chapter:${file}`, async () => (await get(`/books/${file}.md`)).text());
 }
 
 // Only for the tests: forget every file fetched

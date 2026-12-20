@@ -16,12 +16,16 @@ import { assetPaths } from '@cyberstars/shared/webFiles';
 import {
   BOOK_CODE_META,
   BOOK_DEMO_LANG,
+  BOOK_HEADING_ID,
+  BOOK_LANGUAGES,
   BOOK_NAME,
   BOOK_NOTE_KINDS,
   BOOK_PICTURE_EXTENSIONS,
   type Book,
   type BookChapter,
+  type BookLanguage,
   type BookLessonLink,
+  type BookTranslation,
   parseBookDemo,
 } from '@cyberstars/shared/books';
 
@@ -50,6 +54,8 @@ export interface CheckedBook {
   book: Book;
   // Every file to publish, relative to the book's folder
   files: string[];
+  // Each translation with every chapter there, by language
+  translations: Partial<Record<BookLanguage, BookTranslation>>;
 }
 
 const BOOK_KEYS = new Set([
@@ -66,6 +72,7 @@ const BOOK_KEYS = new Set([
   'math',
   'chapters',
   'lessons',
+  'notTranslated',
 ]);
 const CHAPTER_KEYS = new Set(['name', 'title', 'number', 'original', 'part']);
 const LESSON_KEYS = new Set(['lesson', 'chapter', 'section']);
@@ -130,6 +137,22 @@ function readBookJson(raw: unknown, courses: CourseLessons): { book?: Book; erro
   }
   if (!isText(raw.changes)) fail('no changes: say what we changed');
   if (raw.math !== undefined && typeof raw.math !== 'boolean') fail('math must be true or false');
+  if (raw.notTranslated !== undefined) {
+    if (!isObject(raw.notTranslated)) {
+      fail('notTranslated must say, by language, why there is no translation');
+    } else {
+      for (const [lang, why] of Object.entries(raw.notTranslated)) {
+        const where = `notTranslated.${lang}`;
+        if (!(BOOK_LANGUAGES as readonly string[]).includes(lang)) {
+          fail(`${where}: not a language a book is translated into`);
+        } else if (!isObject(why) || !isText(why.note) || !isWebAddress(why.url)) {
+          fail(`${where}: needs a note and a link`);
+        } else {
+          errors.push(...unknownKeys(why, new Set(['note', 'url']), `book.json: ${where}`));
+        }
+      }
+    }
+  }
 
   if (!Array.isArray(raw.chapters) || !raw.chapters.length) {
     fail('no chapters');
@@ -210,18 +233,28 @@ interface ParsedChapter {
   tree: Root;
   // Heading and picture ids, for the links that point here
   ids: Set<string>;
+  // The headings in order, each with its level and id; a translated one's id
+  // is the one it ends with, null when it has none
+  headings: { depth: number; id: string | null; line?: number }[];
 }
 
-function parseChapter(text: string, math: boolean): ParsedChapter {
+// A chapter's tree and ids. A translated chapter's headings end with the
+// English ones' ids (` {#id}`), which become their own
+function parseChapter(text: string, math: boolean, translated = false): ParsedChapter {
   const processor = unified().use(remarkParse).use(remarkGfm);
   if (math) processor.use(remarkMath);
   const tree = processor.parse(text) as Root;
   const ids = new Set<string>();
+  const headings: ParsedChapter['headings'] = [];
   const slugger = new GithubSlugger();
   visit(tree, 'heading', (node) => {
-    ids.add(slugger.slug(headingText(node)));
+    const id = translated
+      ? (BOOK_HEADING_ID.exec(headingText(node))?.[1] ?? null)
+      : slugger.slug(headingText(node));
+    if (id !== null) ids.add(id);
+    headings.push({ depth: node.depth, id, line: node.position?.start.line });
   });
-  return { tree, ids };
+  return { tree, ids, headings };
 }
 
 // The pictures a chapter shows, each checked and its id added to the
@@ -376,6 +409,207 @@ function filesUnder(dir: string, prefix = ''): string[] {
   });
 }
 
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const TRANSLATION_KEYS = new Set(['title', 'translators', 'date', 'chapters', 'parts', 'changes']);
+
+// A translation's book.json (packages/shared/books.ts): every chapter's title
+// and every part's name, whatever chapters are translated yet
+function readTranslationJson(raw: unknown, book: Book, where: string): string[] {
+  const errors: string[] = [];
+  const fail = (message: string) => errors.push(`${where}: ${message}`);
+  if (!isObject(raw)) return [`${where}: not an object`];
+  errors.push(...unknownKeys(raw, TRANSLATION_KEYS, where));
+  if (!isText(raw.title)) fail('no title');
+  if (
+    !Array.isArray(raw.translators) ||
+    !raw.translators.length ||
+    !raw.translators.every(isText)
+  ) {
+    fail('no translators');
+  }
+  const day = isText(raw.date) && DATE.test(raw.date) ? new Date(`${raw.date}T00:00:00Z`) : null;
+  if (!day || Number.isNaN(day.getTime()) || day.toISOString().slice(0, 10) !== raw.date) {
+    fail('the date must be a day, as YYYY-MM-DD');
+  }
+  if (raw.changes !== undefined && !isText(raw.changes)) fail('changes must be a text');
+  const names = new Set(book.chapters.map((chapter) => chapter.name));
+  if (!isObject(raw.chapters)) {
+    fail("no chapters: each chapter's title, by its name");
+  } else {
+    for (const name of names) {
+      if (!isText(raw.chapters[name])) fail(`no title for the chapter "${name}"`);
+    }
+    for (const name of Object.keys(raw.chapters)) {
+      if (!names.has(name)) fail(`"${name}" is not a chapter of the book`);
+    }
+  }
+  const parts = new Set(book.chapters.flatMap((chapter) => chapter.part ?? []));
+  if (raw.parts !== undefined && !isObject(raw.parts)) {
+    fail("parts must give each part's name, by its English name");
+  } else {
+    const named = (raw.parts ?? {}) as Record<string, unknown>;
+    for (const part of parts) {
+      if (!isText(named[part])) fail(`no name for the part "${part}"`);
+    }
+    for (const part of Object.keys(named)) {
+      if (!parts.has(part)) fail(`"${part}" is not a part of the book`);
+    }
+  }
+  return errors;
+}
+
+// The pieces of a chapter a translation keeps as they are
+function keptPieces(tree: Root) {
+  const code: string[] = [];
+  const inline: string[] = [];
+  const math: string[] = [];
+  const links: string[] = [];
+  const pictures: string[] = [];
+  const footnotes: string[] = [];
+  visit(tree, (node) => {
+    if (node.type === 'code') code.push(`${node.lang ?? ''} ${node.meta ?? ''}\n${node.value}`);
+    else if (node.type === 'inlineCode') inline.push(node.value);
+    else if (node.type === 'math' || node.type === 'inlineMath') math.push(node.value);
+    else if (node.type === 'link' || node.type === 'definition') links.push(node.url);
+    else if (node.type === 'image') pictures.push(node.url);
+    else if (node.type === 'footnoteDefinition') footnotes.push(node.identifier);
+  });
+  return { code, inline, math, links, pictures, footnotes };
+}
+
+// What one list holds that the other lacks, a piece each
+function differences(english: string[], translated: string[]): string[] {
+  const count = new Map<string, number>();
+  for (const piece of english) count.set(piece, (count.get(piece) ?? 0) + 1);
+  for (const piece of translated) count.set(piece, (count.get(piece) ?? 0) - 1);
+  const short = (piece: string) =>
+    JSON.stringify(piece.length > 80 ? piece.slice(0, 80) + '…' : piece);
+  return [...count]
+    .filter(([, n]) => n !== 0)
+    .map(([piece, n]) => `${n > 0 ? 'lacks' : 'adds'} ${short(piece)}`);
+}
+
+// The page's top-level blocks: their kinds, and each list's items, which the
+// reader shows as blocks of their own
+const blockShape = (tree: Root) =>
+  tree.children.map((node) =>
+    node.type === 'list' ? `list of ${node.children.length}` : node.type,
+  );
+
+// A translated chapter against its English one: the same headings with the
+// same ids and levels, the same blocks in the same order (a bookmark is a
+// block, the same in both), and the code, inline code, math, link addresses,
+// pictures and footnotes as they are
+function compareTranslation(file: string, english: ParsedChapter, translated: ParsedChapter) {
+  const errors: string[] = [];
+  const fail = (message: string, line?: number) =>
+    errors.push(`${file}${line === undefined ? '' : `:${line}`}: ${message}`);
+  const en = english.headings;
+  const tr = translated.headings;
+  if (en.length !== tr.length) fail(`${tr.length} headings, the English chapter has ${en.length}`);
+  for (let i = 0; i < Math.min(en.length, tr.length); i++) {
+    if (tr[i].id === null) {
+      fail(`the heading has no {#id}: it ends with {#${en[i].id}}`, tr[i].line);
+    } else if (tr[i].id !== en[i].id) {
+      fail(`the heading's id is ${tr[i].id}, the English one's ${en[i].id}`, tr[i].line);
+    }
+    if (tr[i].depth !== en[i].depth) {
+      fail(`a heading of level ${tr[i].depth}, the English one's is ${en[i].depth}`, tr[i].line);
+    }
+  }
+  const enBlocks = blockShape(english.tree);
+  const trBlocks = blockShape(translated.tree);
+  const at = enBlocks.findIndex((kind, i) => kind !== trBlocks[i]);
+  if (at !== -1 || enBlocks.length !== trBlocks.length) {
+    const i = at === -1 ? Math.min(enBlocks.length, trBlocks.length) : at;
+    fail(
+      `block ${i + 1} is ${trBlocks[i] ?? 'missing'}, the English one ${enBlocks[i] ?? 'missing'} (${trBlocks.length} blocks, the English chapter has ${enBlocks.length})`,
+      translated.tree.children[i]?.position?.start.line,
+    );
+  }
+  const enKept = keptPieces(english.tree);
+  const trKept = keptPieces(translated.tree);
+  if (enKept.code.length !== trKept.code.length) {
+    fail(`${trKept.code.length} code blocks, the English chapter has ${enKept.code.length}`);
+  }
+  enKept.code.forEach((code, i) => {
+    if (i < trKept.code.length && trKept.code[i] !== code) {
+      fail(`code block ${i + 1} is not the English one as it is`);
+    }
+  });
+  if (enKept.pictures.join('\n') !== trKept.pictures.join('\n')) {
+    fail('the pictures are not the English ones, at the same paths and in the same order');
+  }
+  for (const [kind, name] of [
+    ['inline', 'inline code'],
+    ['math', 'math'],
+    ['links', 'link address'],
+    ['footnotes', 'footnote'],
+  ] as const) {
+    for (const diff of differences(enKept[kind], trKept[kind])) fail(`${name}: ${diff}`);
+  }
+  return errors;
+}
+
+// A translation in the book's folder (ro/): its book.json and each chapter
+// there, against the English one. Only a translation with every chapter is
+// published; the chapters of one still under way are checked all the same,
+// so they can be merged a few at a time
+function checkTranslation(
+  dir: string,
+  lang: BookLanguage,
+  book: Book,
+  english: Map<string, ParsedChapter>,
+): { errors: string[]; known: string[]; translation?: BookTranslation; shown: string[] } {
+  const errors: string[] = [];
+  const known: string[] = [];
+  const shown: string[] = [];
+  const jsonFile = path.join(lang, 'book.json');
+  let translation: BookTranslation | undefined;
+  if (!fs.existsSync(path.join(dir, jsonFile))) {
+    errors.push(`${jsonFile} is missing`);
+  } else {
+    known.push(jsonFile);
+    try {
+      const raw: unknown = JSON.parse(fs.readFileSync(path.join(dir, jsonFile), 'utf8'));
+      const jsonErrors = readTranslationJson(raw, book, jsonFile);
+      errors.push(...jsonErrors);
+      if (!jsonErrors.length) translation = raw as BookTranslation;
+    } catch (err) {
+      errors.push(`${jsonFile}: ${(err as Error).message}`);
+    }
+  }
+  let whole = true;
+  for (const chapter of book.chapters) {
+    const file = path.join(lang, `${chapter.name}.md`);
+    if (!fs.existsSync(path.join(dir, file))) {
+      whole = false;
+      continue;
+    }
+    known.push(file);
+    const original = english.get(chapter.name);
+    if (!original) continue;
+    const parsed = parseChapter(
+      fs.readFileSync(path.join(dir, file), 'utf8'),
+      book.math === true,
+      true,
+    );
+    const named = { ...chapter, name: `${lang}/${chapter.name}` };
+    const pictures = collectPictures(named, parsed, dir);
+    errors.push(...pictures.errors);
+    shown.push(...pictures.pictures);
+    // Its links lead to the translated chapters, whose ids are the English ones
+    errors.push(...checkChapter(named, parsed, english));
+    errors.push(...compareTranslation(`${file}`, original, parsed));
+  }
+  return {
+    errors,
+    known,
+    shown,
+    translation: whole && !errors.length ? translation : undefined,
+  };
+}
+
 export function checkBook(
   dir: string,
   courses: CourseLessons,
@@ -433,17 +667,38 @@ export function checkBook(
     }
   });
 
+  const translations: CheckedBook['translations'] = {};
+  const translatedFiles: string[] = [];
+  const known: string[] = [];
+  for (const lang of BOOK_LANGUAGES) {
+    if (!fs.existsSync(path.join(dir, lang))) continue;
+    if (book.notTranslated?.[lang]) {
+      errors.push(`${lang}/: the book says it has no translation into ${lang} (notTranslated)`);
+      continue;
+    }
+    const result = checkTranslation(dir, lang, book, chapters);
+    errors.push(...result.errors);
+    known.push(...result.known);
+    result.shown.forEach((file) => shown.add(file));
+    if (result.translation) {
+      translations[lang] = result.translation;
+      translatedFiles.push(...book.chapters.map((chapter) => `${lang}/${chapter.name}.md`));
+    }
+  }
+
+  // A translation's book.json is published in index.json, like the book's
   const files = [
     'book.json',
     LICENCE_FILE,
     ...book.chapters.map((chapter) => `${chapter.name}.md`),
+    ...translatedFiles,
     ...shown,
   ];
-  const listed = new Set(files.map((file) => path.normalize(file)));
+  const listed = new Set([...files, ...known].map((file) => path.normalize(file)));
   for (const file of filesUnder(dir)) {
     if (!listed.has(file)) errors.push(`${file} is not part of the book: no chapter shows it`);
   }
-  return errors.length ? { errors } : { checked: { name, dir, book, files }, errors };
+  return errors.length ? { errors } : { checked: { name, dir, book, files, translations }, errors };
 }
 
 // Every book under a folder, and every problem with each, by book; a lesson
