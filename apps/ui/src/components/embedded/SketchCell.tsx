@@ -3,6 +3,8 @@ import type { Scenario } from '@cyberstars/embedded-sim/scenario';
 import { useGuestSignupPrompt } from '../../context/GuestSignupPromptContext';
 import { CodeEditor } from '../code/CodeEditor';
 import { RunButton } from '../code/RunButton';
+import { CodeZoom } from '../code/CodeZoom';
+import { CODE_FONT_DEFAULT } from '../code/codeZoom';
 import { EmbeddedOutput } from './EmbeddedOutput';
 import { LiveBoard } from './LiveBoard';
 import type { LiveRunner } from './liveRun';
@@ -35,20 +37,30 @@ export function SketchCell({ source, scenario }: { source: string; scenario: Sce
   }, [status, notifyRunComplete]);
 
   const prints = usesSerial(played);
+  // A size of its own, as every code cell has
+  const [fontSize, setFontSize] = useState(CODE_FONT_DEFAULT);
   const broken = status === 'failed' || status === 'error';
 
   return (
     <div data-sketch-cell className="lesson-embed my-4 panel rounded p-3">
-      <CodeEditor value={code} onChange={setCode} language="cpp" minHeight="60px" />
-      <RunButton
-        onClick={() => {
-          setPlayed(code);
-          void runner.run(code, scenario);
-        }}
-        isRunning={going}
-        onStop={() => runner.stop()}
-        className="mt-2"
+      <CodeEditor
+        value={code}
+        onChange={setCode}
+        language="cpp"
+        minHeight="60px"
+        fontSize={`${fontSize}px`}
       />
+      <div className="mt-2 flex items-center justify-between gap-2">
+        <RunButton
+          onClick={() => {
+            setPlayed(code);
+            void runner.run(code, scenario);
+          }}
+          isRunning={going}
+          onStop={() => runner.stop()}
+        />
+        <CodeZoom size={fontSize} onSize={setFontSize} />
+      </div>
       {status !== 'idle' && (
         <div className="mt-3 flex flex-col gap-3">
           {!broken && (

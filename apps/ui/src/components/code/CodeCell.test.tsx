@@ -54,7 +54,7 @@ describe('CodeCell', () => {
 
   it('maps aliased languages through LANG_MAP when running', () => {
     render(<CodeCell initialCode="print(1)" language="PY" />);
-    fireEvent.click(screen.getByRole('button'));
+    fireEvent.click(screen.getByRole('button', { name: /Run/ }));
     expect(execute).toHaveBeenCalledWith('print(1)', 'python', undefined);
   });
 
@@ -65,13 +65,30 @@ describe('CodeCell', () => {
         <CodeCell initialCode="def max_depth(root): return 0" language="py" />
       </RunLessonContext.Provider>,
     );
-    fireEvent.click(screen.getByRole('button'));
+    fireEvent.click(screen.getByRole('button', { name: /Run/ }));
     expect(execute).toHaveBeenCalledWith('def max_depth(root): return 0', 'python', lesson);
   });
 
   it('falls back to the lowercased language when not in LANG_MAP', () => {
     render(<CodeCell initialCode="puts 1" language="Ruby" />);
-    fireEvent.click(screen.getByRole('button'));
+    fireEvent.click(screen.getByRole('button', { name: /Run/ }));
     expect(execute).toHaveBeenCalledWith('puts 1', 'ruby', undefined);
+  });
+
+  it('zooms each cell on its own, apart from the others and the editor', () => {
+    const { container } = render(
+      <>
+        <CodeCell initialCode="print(1)" language="py" />
+        <CodeCell initialCode="print(2)" language="py" />
+      </>,
+    );
+    const sizes = () =>
+      [...container.querySelectorAll<HTMLElement>('.cm-theme')].map((cell) => cell.style.fontSize);
+    expect(sizes()).toEqual(['14px', '14px']);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Bigger code' })[0]);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Bigger code' })[0]);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Smaller code' })[1]);
+    expect(sizes()).toEqual(['16px', '13px']);
+    expect(localStorage.getItem('cyberstars.codeFontSize')).toBeNull();
   });
 });

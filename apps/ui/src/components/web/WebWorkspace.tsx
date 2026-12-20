@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { LayoutPanelLeft, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import {
   WEB_MAX_FILES,
   WEB_MAX_LENGTH,
@@ -45,6 +45,9 @@ interface WebWorkspaceProps {
   lesson: ReactNode;
   // The lesson's actions (save, solution, reset, the tutor, dev mode)
   actions: ReactNode;
+  // Hears how to put dev mode's panels back, or null while there are none to
+  // put back, for the actions' menu
+  onPanelsReset?: (reset: (() => void) | null) => void;
   // The button first on the left, before Lesson and Code: dev mode's sidebar
   // button
   barButtons?: ReactNode;
@@ -133,6 +136,7 @@ export default function WebWorkspace({
   onConsole,
   lesson,
   actions,
+  onPanelsReset,
   devMode = false,
   barButtons,
   contentsButton,
@@ -261,6 +265,25 @@ export default function WebWorkspace({
     observer.observe(band);
     return () => observer.disconnect();
   }, []);
+
+  // Dev mode's panels back to their first sizes, the lesson alone and the
+  // tree open, from the actions' menu; the ref keeps the newest splits
+  const resetPanels = useRef(() => {});
+  useEffect(() => {
+    resetPanels.current = () => {
+      devSides.reset();
+      devSite.reset();
+      devFiles.reset();
+      devPanes.reset();
+      pickPanes('lesson');
+    };
+  });
+  const canResetPanels = wide && devMode;
+  useEffect(() => {
+    if (!onPanelsReset) return;
+    onPanelsReset(canResetPanels ? () => resetPanels.current() : null);
+    return () => onPanelsReset(null);
+  }, [canResetPanels, onPanelsReset]);
 
   // Tabs whose file went away (a reset, a rename, a delete) close
   const first = firstToOpen(files);
@@ -428,7 +451,6 @@ export default function WebWorkspace({
             value={activeFile.content}
             onChange={edit}
             language={extensionOf(activeFile.path)}
-            fontSize="14px"
             onRun={run}
           />
         )}
@@ -541,9 +563,9 @@ export default function WebWorkspace({
           // With the lesson and the code side by side, the side widens to
           // hold 10rem of lesson beside the code, as far as the site keeps
           // room for its buttons. In dev mode the side never takes that
-          // room, whatever it shows (24.5rem: Run, Run Tests, Reset, the menu
-          // and the save line)
-          className={`${view === 'site' ? 'hidden' : 'flex'} @2xl:flex w-full @2xl:w-[var(--split)] @2xl:flex-none ${devMode ? '@2xl:max-w-[calc(100%-24.5rem-6px)]' : ''} ${!bothShown ? 'min-w-0' : filesSplit.closed ? 'min-w-[min(calc(22rem+12px),calc(100%-24.5rem-6px))]' : 'min-w-[min(calc(28rem+12px),calc(100%-24.5rem-6px))]'} flex-col bg-[var(--panel-bg)]`}
+          // room, whatever it shows (26.5rem: Run, Run Tests, the code
+          // size, the menu and the save line)
+          className={`${view === 'site' ? 'hidden' : 'flex'} @2xl:flex w-full @2xl:w-[var(--split)] @2xl:flex-none ${devMode ? '@2xl:max-w-[calc(100%-26.5rem-6px)]' : ''} ${!bothShown ? 'min-w-0' : filesSplit.closed ? 'min-w-[min(calc(22rem+12px),calc(100%-26.5rem-6px))]' : 'min-w-[min(calc(28rem+12px),calc(100%-26.5rem-6px))]'} flex-col bg-[var(--panel-bg)]`}
         >
           <div className="shrink-0 h-12 flex items-center justify-between gap-2 px-3 border-b border-[var(--border)]">
             <div className="hidden @2xl:flex items-center gap-2">
@@ -663,24 +685,6 @@ export default function WebWorkspace({
               className="shrink-0"
             />
             {runTests && <div className="shrink-0">{runTests}</div>}
-            {wide && devMode && (
-              <button
-                type="button"
-                data-track="dev-mode-reset"
-                onClick={() => {
-                  devSides.reset();
-                  devSite.reset();
-                  devFiles.reset();
-                  devPanes.reset();
-                  pickPanes('lesson');
-                }}
-                aria-label={t('lesson.devModeReset')}
-                title={t('lesson.devModeReset')}
-                className="w-8 h-8 shrink-0 flex items-center justify-center rounded-[var(--radius-sm)] text-[var(--text2)] hover:text-[var(--text)] hover:bg-[var(--surface)] transition cursor-pointer bg-transparent border border-[var(--border)]"
-              >
-                <LayoutPanelLeft size={14} aria-hidden="true" />
-              </button>
-            )}
             {wide && <div className="shrink-0">{actions}</div>}
           </div>
           <div

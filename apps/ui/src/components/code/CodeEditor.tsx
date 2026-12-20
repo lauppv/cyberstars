@@ -12,12 +12,14 @@ import { shell } from '@codemirror/legacy-modes/mode/shell';
 import { lintGutter, linter, setDiagnostics, type Diagnostic } from '@codemirror/lint';
 import { EditorView, keymap } from '@codemirror/view';
 import { Prec, type Extension } from '@codemirror/state';
+import { useCodeFontSize } from './codeZoom';
 
 interface CodeEditorProps {
   value: string;
   onChange?: (value: string) => void;
   language: string;
   minHeight?: string;
+  // The code's size; without it the one the student picked with CodeZoom
   fontSize?: string;
   onRun?: () => void;
   // Ctrl+S (Cmd+S on a Mac) calls it rather than the browser's own save
@@ -113,13 +115,14 @@ export function CodeEditor({
   onChange,
   language,
   minHeight = '100px',
-  fontSize = '16px',
+  fontSize,
   onRun,
   onSave,
   readOnly = false,
   problems,
 }: CodeEditorProps) {
   const viewRef = useRef<EditorView | null>(null);
+  const zoom = useCodeFontSize();
   const marks = problems !== undefined;
   // Marked again whenever the list changes; edits after it move the marks along
   useEffect(() => {
@@ -170,7 +173,7 @@ export function CodeEditor({
       theme={oneDark}
       extensions={extensions}
       onChange={onChange}
-      style={{ fontSize }}
+      style={{ fontSize: fontSize ?? `${zoom}px` }}
       readOnly={readOnly}
       editable={!readOnly}
       onCreateEditor={(view) => {

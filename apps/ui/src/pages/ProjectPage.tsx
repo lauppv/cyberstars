@@ -24,6 +24,7 @@ import { ResizeHandle } from '../components/ui/ResizeHandle';
 import { PanelTabs } from '../components/judge/PanelTabs';
 import { MarkdownRenderer } from '../components/markdown/MarkdownRenderer';
 import { EndInputContext } from '../components/code/endInput';
+import { EditorZoom } from '../components/code/CodeZoom';
 import { CodeEditor } from '../components/code/CodeEditor';
 import { CodeOutput } from '../components/code/CodeOutput';
 import { RunButton } from '../components/code/RunButton';
@@ -620,21 +621,7 @@ function ProjectView({
                     {meta.langLabel}
                   </div>
                   <div className="flex items-center gap-2">
-                    {devMode && (
-                      <button
-                        type="button"
-                        data-track="dev-mode-reset"
-                        onClick={() => {
-                          devHSplit.reset();
-                          devVSplit.reset();
-                        }}
-                        aria-label={t('lesson.devModeReset')}
-                        title={t('lesson.devModeReset')}
-                        className="w-8 h-8 flex items-center justify-center rounded-[var(--radius-sm)] text-[var(--text2)] hover:text-[var(--text)] hover:bg-[var(--surface)] transition cursor-pointer bg-transparent border border-[var(--border)]"
-                      >
-                        <LayoutPanelLeft size={14} aria-hidden="true" />
-                      </button>
-                    )}
+                    <EditorZoom />
                     <CodeActions
                       signedIn={!!user}
                       saved={projectCode.saved}
@@ -642,6 +629,14 @@ function ProjectView({
                       onAskTutor={askTutor}
                       onSave={projectCode.save}
                       onReset={() => projectCode.change('')}
+                      onResetPanels={
+                        devMode
+                          ? () => {
+                              devHSplit.reset();
+                              devVSplit.reset();
+                            }
+                          : undefined
+                      }
                     />
                     {devBell}
                   </div>
@@ -670,7 +665,6 @@ function ProjectView({
                       value={code}
                       onChange={projectCode.change}
                       language={project.language}
-                      fontSize="16px"
                       onRun={run}
                     />
                   </div>
@@ -843,6 +837,7 @@ function CodeActions({
   onAskTutor,
   onSave,
   onReset,
+  onResetPanels,
 }: {
   signedIn: boolean;
   saved: boolean;
@@ -850,6 +845,8 @@ function CodeActions({
   onAskTutor?: () => void;
   onSave: () => void;
   onReset: () => void;
+  // Dev mode's panels back to their first sizes
+  onResetPanels?: () => void;
 }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -920,6 +917,17 @@ function CodeActions({
               <button role="menuitem" onClick={pick(onSave)} className={item}>
                 <Save size={16} strokeWidth={1.75} className="text-[var(--text3)]" />
                 {t('lesson.save')}
+              </button>
+            )}
+            {onResetPanels && (
+              <button
+                role="menuitem"
+                data-track="dev-mode-reset"
+                onClick={pick(onResetPanels)}
+                className={item}
+              >
+                <LayoutPanelLeft size={16} strokeWidth={1.75} className="text-[var(--text3)]" />
+                {t('lesson.devModeReset')}
               </button>
             )}
             <button

@@ -2,6 +2,8 @@ import { useContext, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { WEB_PREVIEW_PATH } from '@cyberstars/shared/webFiles';
 import { CodeEditor } from '../code/CodeEditor';
+import { CodeZoom } from '../code/CodeZoom';
+import { CODE_FONT_DEFAULT } from '../code/codeZoom';
 import { parsePreviewCell, PreviewCourseContext, shownPart, wholePage } from './previewCell';
 import { assetUrl } from './useWebPreview';
 import { usePreviewFrame } from './usePreviewFrame';
@@ -45,6 +47,8 @@ export function WebPreviewCell({ source, language, scroll = false }: WebPreviewC
   const { frame, height, note, frameRef } = usePreviewFrame(page, fileUrl);
 
   const editShown = (next: string) => setPage(wholePage(cell, next));
+  // A size of its own, as every code cell has
+  const [fontSize, setFontSize] = useState(CODE_FONT_DEFAULT);
 
   return (
     <div className="my-4 panel rounded p-3" data-testid="web-preview-cell">
@@ -53,17 +57,23 @@ export function WebPreviewCell({ source, language, scroll = false }: WebPreviewC
         onChange={showingWhole ? setPage : editShown}
         language={showingWhole ? 'html' : language}
         minHeight="40px"
+        fontSize={`${fontSize}px`}
       />
-      {canSplit && (
-        <button
-          type="button"
-          onClick={() => setWhole((on) => !on)}
-          aria-expanded={whole}
-          className="btn btn-secondary btn-sm mt-2"
-        >
-          {whole ? t('web.cell.hideRest') : t('web.cell.viewAll')}
-        </button>
-      )}
+      <div className="mt-2 flex items-center justify-between gap-2">
+        {canSplit && (
+          <button
+            type="button"
+            onClick={() => setWhole((on) => !on)}
+            aria-expanded={whole}
+            className="btn btn-secondary btn-sm"
+          >
+            {whole ? t('web.cell.hideRest') : t('web.cell.viewAll')}
+          </button>
+        )}
+        <div className="ml-auto">
+          <CodeZoom size={fontSize} onSize={setFontSize} />
+        </div>
+      </div>
       <div className="mt-2 rounded-[var(--radius-sm)] overflow-hidden border border-[var(--border)] bg-white">
         {frame && (
           <iframe
