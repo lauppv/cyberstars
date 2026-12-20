@@ -294,11 +294,11 @@ Problema este că `cards` este o variabilă de instanță, deci este *nestatică
 
 Pentru începători, mesajele de eroare despre contextul nestatic pot fi derutante și frustrante. Sperăm că această secțiune te ajută.
 
-## 13.9 Grămezi de cărți {#139-piles-of-cards}
+## 13.9 Teancuri de cărți {#139-piles-of-cards}
 
 Acum că avem clase care reprezintă cărți și pachete, hai să le folosim ca să facem un joc. Unul dintre cele mai simple jocuri de cărți pe care le joacă copiii se numește „Război” (vezi <https://en.wikipedia.org/wiki/War_(card_game)>).
 
-La început, pachetul este împărțit în mod egal în două teancuri, câte una pentru fiecare jucător. În fiecare rundă, fiecare jucător ia cartea de deasupra din teancul lui și o pune, cu fața în sus, la mijloc. Cine are cartea cu valoarea cea mai mare, fără să conteze culoarea, ia cele două cărți și le adaugă sub teancul lui. Jocul continuă până când un jucător a câștigat tot pachetul.
+La început, pachetul este împărțit în mod egal în două teancuri, câte unul pentru fiecare jucător. În fiecare rundă, fiecare jucător ia cartea de deasupra din teancul lui și o pune, cu fața în sus, la mijloc. Cine are cartea cu valoarea cea mai mare, fără să conteze culoarea, ia cele două cărți și le adaugă sub teancul lui. Jocul continuă până când un jucător a câștigat tot pachetul.
 
 Am putea folosi clasa `Deck` ca să reprezentăm fiecare teanc în parte. Însă implementarea noastră pentru `Deck` folosește un array de `Card`, iar lungimea unui array nu se poate schimba. Pe măsură ce jocul avansează, trebuie să putem adăuga cărți în teancuri și să scoatem cărți din ele.
 
