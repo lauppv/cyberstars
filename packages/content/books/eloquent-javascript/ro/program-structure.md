@@ -116,7 +116,7 @@ Colecția de variabile și de valori ale lor care există la un moment dat se nu
 
 ## Funcții {#functions}
 
-Multe dintre valorile din mediul implicit sunt de tip *function*. O funcție e o bucată de program împachetată într-o valoare. Astfel de valori pot fi *aplicate*, ca să ruleze programul împachetat. De exemplu, într-un mediu de browser, variabila `prompt` ține o funcție care arată o mică fereastră de dialog ce cere utilizatorului să scrie ceva. Se folosește așa:
+Multe dintre valorile din mediul implicit sunt de tip *funcție*. O funcție e o bucată de program împachetată într-o valoare. Astfel de valori pot fi *aplicate*, ca să ruleze programul împachetat. De exemplu, într-un mediu de browser, variabila `prompt` ține o funcție care arată o mică fereastră de dialog ce cere utilizatorului să scrie ceva. Se folosește așa:
 
 ```javascript
 prompt("Enter passcode");
@@ -436,7 +436,7 @@ Primul stil poate fi greu de citit. Mie îmi place destul de mult cum arată und
 
 ## Comentarii {#comments}
 
-Adesea, codul gol nu transmite toate informațiile pe care vrei ca un program să le transmită cititorilor umani sau le transmite într-un fel atât de criptic încât oamenii s-ar putea să nu le înțeleagă. Alteori, poate vrei doar să incluzi niște gânduri legate de program ca parte din el. Pentru asta sunt *comentariile*.
+Adesea, codul în sine nu transmite toate informațiile pe care vrei ca un program să le transmită cititorilor umani sau le transmite într-un fel atât de criptic încât oamenii s-ar putea să nu le înțeleagă. Alteori, poate vrei doar să incluzi niște gânduri legate de program ca parte din el. Pentru asta sunt *comentariile*.
 
 Un comentariu e o bucată de text care face parte dintr-un program, dar e ignorată complet de calculator. JavaScript are două feluri de a scrie comentarii. Ca să scrii un comentariu pe o singură linie, poți folosi două bare oblice (`//`) și apoi textul comentariului după ele:
 
@@ -521,7 +521,7 @@ După ce asta merge, modifică programul ca să afișeze `"FizzBuzz"` pentru num
 >
 > În prima versiune, pentru fiecare număr sunt trei rezultate posibile, așa că va trebui să faci un lanț `if`/`else if`/`else`.
 >
-> A doua versiune a programului are o soluție directă și una isteață. Soluția simplă e să adaugi încă o „ramură” condițională, care să testeze exact condiția dată. Pentru soluția isteață, construiește un string care conține cuvântul sau cuvintele de afișat și afișează fie acest cuvânt, fie numărul dacă nu e niciun cuvânt, eventual folosind cu folos operatorul `||`.
+> A doua versiune a programului are o soluție directă și una isteață. Soluția simplă e să adaugi încă o „ramură” condițională, care să testeze exact condiția dată. Pentru soluția isteață, construiește un string care conține cuvântul sau cuvintele de afișat și afișează fie acest cuvânt, fie numărul dacă nu e niciun cuvânt, eventual folosind cu pricepere operatorul `||`.
 
 ### Tabla de șah {#chessboard}
 

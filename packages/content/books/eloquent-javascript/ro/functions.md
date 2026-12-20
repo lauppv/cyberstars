@@ -48,7 +48,7 @@ console.log(roundTo(23, 10));
 
 Unele funcții, ca `roundTo` și `square`, produc o valoare, iar altele nu, ca `makeNoise`, al cărei singur rezultat e un efect secundar. O instrucțiune `return` stabilește valoarea pe care o returnează funcția. Când fluxul de control dă peste o astfel de instrucțiune, sare imediat afară din funcția curentă și îi dă valoarea returnată codului care a apelat funcția. Un cuvânt cheie `return` fără nicio expresie după el face ca funcția să returneze `undefined`. Funcțiile care nu au deloc o instrucțiune `return`, ca `makeNoise`, returnează tot `undefined`.
 
-Parametrii unei funcții se poartă ca niște variabile obișnuite, dar valorile lor de început le dă *cel care apelează* funcția, nu codul din funcția însăși.
+Parametrii unei funcții se poartă ca niște variabile obișnuite, dar valorile lor de început le dă *apelantul* funcției, nu codul din funcția însăși.
 
 ## Variabile și scope-uri {#bindings-and-scopes}
 
@@ -149,7 +149,7 @@ function future() {
 
 Codul de mai sus merge, deși funcția e definită *sub* codul care o folosește. Declarațiile de funcții nu fac parte din fluxul de control obișnuit, de sus în jos. Ele sunt mutate, conceptual, la începutul scope-ului lor și pot fi folosite de tot codul din acel scope. Asta e uneori util, pentru că îți dă libertatea să ordonezi codul cum ți se pare cel mai clar, fără să-ți faci griji că trebuie să definești toate funcțiile înainte să fie folosite.
 
-## Funcții săgeată {#arrow-functions}
+## Arrow functions {#arrow-functions}
 
 Există și o a treia notație pentru funcții, care arată foarte diferit de celelalte. În loc de cuvântul cheie `function`, folosește o săgeată (`=>`) formată dintr-un semn egal și un semn „mai mare” (să nu fie confundată cu operatorul „mai mare sau egal”, care se scrie `>=`):
 
@@ -169,7 +169,7 @@ const square1 = (x) => { return x * x; };
 const square2 = x => x * x;
 ```
 
-Când o funcție săgeată nu are deloc parametri, lista ei de parametri e doar o pereche de paranteze goale.
+Când un arrow function (o funcție săgeată) nu are deloc parametri, lista lui de parametri e doar o pereche de paranteze goale.
 
 ```javascript
 const horn = () => {
@@ -177,7 +177,7 @@ const horn = () => {
 };
 ```
 
-Nu există un motiv profund pentru care limbajul are și funcții săgeată, și expresii `function`. În afară de un mic detaliu, despre care vom vorbi în [Capitolul 6](the-secret-life-of-objects.md), ele fac același lucru. Funcțiile săgeată (arrow functions) au fost adăugate în 2015, mai ales ca să poți scrie expresii mici de funcții într-un fel mai puțin vorbăreț. Le vom folosi des în [Capitolul 5](higher-order-functions.md).
+Nu există un motiv profund pentru care limbajul are și arrow functions, și expresii `function`. În afară de un mic detaliu, despre care vom vorbi în [Capitolul 6](the-secret-life-of-objects.md), ele fac același lucru. Arrow functions au fost adăugate în 2015, mai ales ca să poți scrie expresii mici de funcții într-un fel mai puțin vorbăreț. Le vom folosi des în [Capitolul 5](higher-order-functions.md).
 
 ## Stiva de apeluri {#the-call-stack}
 
@@ -494,7 +494,7 @@ Totuși, nu trebuie să te simți prost când scrii funcții care nu sunt pure. 
 
 ## Rezumat {#summary}
 
-Acest capitol te-a învățat cum să-ți scrii propriile funcții. Cuvântul cheie `function`, folosit ca expresie, poate crea o valoare de tip funcție. Folosit ca instrucțiune, poate declara o variabilă și să-i dea o funcție ca valoare. Funcțiile săgeată sunt încă un fel de a crea funcții.
+Acest capitol te-a învățat cum să-ți scrii propriile funcții. Cuvântul cheie `function`, folosit ca expresie, poate crea o valoare de tip funcție. Ca instrucțiune, poate fi folosit ca să declare o variabilă și să-i dea o funcție ca valoare. Arrow functions sunt încă un fel de a crea funcții.
 
 ```javascript
 // Define f to hold a function value

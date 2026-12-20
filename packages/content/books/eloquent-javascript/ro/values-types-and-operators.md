@@ -59,7 +59,7 @@ Pentru numere foarte mari sau foarte mici, poți folosi și notația științifi
 
 Asta înseamnă 2,998 × 10⁸ = 299.800.000.
 
-Calculele cu numere întregi mai mici decât cele 9 biliarde de mai sus sunt garantat mereu exacte. Din păcate, calculele cu numere cu zecimale în general nu sunt. Așa cum π (pi) nu poate fi scris exact cu un număr finit de cifre zecimale, multe numere pierd din precizie când au doar 64 de biți în care să fie stocate. E păcat, dar asta creează probleme practice doar în situații anume. Important e să știi de asta și să tratezi numerele cu zecimale din calculator ca aproximări, nu ca valori exacte.
+Calculele cu numere întregi (în engleză, *integers*) mai mici decât cele 9 biliarde de mai sus sunt garantat mereu exacte. Din păcate, calculele cu numere cu zecimale în general nu sunt. Așa cum π (pi) nu poate fi scris exact cu un număr finit de cifre zecimale, multe numere pierd din precizie când au doar 64 de biți în care să fie stocate. E păcat, dar asta creează probleme practice doar în situații anume. Important e să știi de asta și să tratezi numerele cu zecimale din calculator ca aproximări, nu ca valori exacte.
 
 ### Aritmetică {#arithmetic}
 
@@ -306,7 +306,7 @@ console.log("Agnes" || "user")
 // → Agnes
 ```
 
-Putem folosi această funcționalitate ca să ne întoarcem la o valoare implicită. Dacă ai o valoare care s-ar putea să fie goală, poți pune după ea `||` și o valoare de rezervă. Dacă valoarea de la început poate fi transformată în fals, vei primi în schimb valoarea de rezervă. Regulile de transformare a stringurilor și numerelor în valori booleene spun că `0`, `NaN` și stringul gol (`""`) contează ca fals, iar toate celelalte valori contează ca adevărat. Asta înseamnă că `0 || -1` dă `-1`, iar `"" || "!?"` dă `"!?"`.
+Putem folosi această funcționalitate ca să recurgem la o valoare implicită. Dacă ai o valoare care s-ar putea să fie goală, poți pune după ea `||` și o valoare de rezervă. Dacă valoarea de la început poate fi transformată în fals, vei primi în schimb valoarea de rezervă. Regulile de transformare a stringurilor și numerelor în valori booleene spun că `0`, `NaN` și stringul gol (`""`) contează ca fals, iar toate celelalte valori contează ca adevărat. Asta înseamnă că `0 || -1` dă `-1`, iar `"" || "!?"` dă `"!?"`.
 
 Operatorul `??` seamănă cu `||`, dar returnează valoarea din dreapta doar dacă cea din stânga e `null` sau `undefined`, nu și dacă e o altă valoare care poate fi transformată în `false`. De multe ori, asta e preferabil comportamentului lui `||`.
 

@@ -10,7 +10,7 @@ Aceasta e o carte despre cum dai instrucțiuni calculatoarelor. Azi, calculatoar
 
 Dacă treaba pe care o ai pentru calculator e una obișnuită și bine înțeleasă, cum ar fi să-ți arate emailul sau să se poarte ca un calculator de buzunar, poți deschide aplicația potrivită și te poți apuca de lucru. Dar pentru treburi unice sau fără un capăt clar, de multe ori nu există o aplicație potrivită.
 
-Aici poate intra în joc programarea. *Programarea* înseamnă să construiești un *program*, un set de instrucțiuni precise care îi spun unui calculator ce să facă. Pentru că sunt niște bestii proaste și pedante, programarea calculatoarelor e, în fond, plictisitoare și frustrantă.
+Aici poate intra în joc programarea. *Programarea* înseamnă să construiești un *program*, un set de instrucțiuni precise care îi spun unui calculator ce să facă. Pentru că calculatoarele sunt niște bestii proaste și pedante, programarea e, în fond, plictisitoare și frustrantă.
 
 Din fericire, dacă treci peste asta și poate chiar ajungi să te bucuri de rigoarea de a gândi în termeni cu care se descurcă niște mașini proaste, programarea poate aduce multe satisfacții. Îți permite să faci în câteva secunde lucruri care ar dura *o veșnicie* de mână. E un fel de a-ți face unealta, calculatorul, să facă lucruri pe care nu le putea face înainte. Pe deasupra, e un joc minunat de rezolvat puzzle-uri și de gândire abstractă.
 
@@ -58,7 +58,7 @@ La început, când s-a născut informatica, nu existau limbaje de programare. Pr
 01100010 00000000 00000000
 ```
 
-Acesta e un program care adună numerele de la 1 la 10 și afișează rezultatul: `1 + 2 + ... + 10 = 55`. Ar putea rula pe o mașină simplă, imaginară. Ca să programezi primele calculatoare, trebuia să pui în poziția corectă șiruri mari de comutatoare sau să dai găuri în benzi de carton și să le dai calculatorului. Îți poți imagina cât de plictisitor era acest procedeu și cât de ușor era să greșești. Chiar și programele simple cereau multă isteție și disciplină. Cele complexe erau aproape de neconceput.
+Acesta e un program care adună numerele de la 1 la 10 și afișează rezultatul: `1 + 2 + ... + 10 = 55`. Ar putea rula pe o mașină simplă, imaginară. Ca să programezi primele calculatoare, trebuia să pui în poziția corectă șiruri mari de comutatoare sau să perforezi benzi de carton și să le bagi în calculator. Îți poți imagina cât de plictisitor era acest procedeu și cât de ușor era să greșești. Chiar și programele simple cereau multă isteție și disciplină. Cele complexe erau aproape de neconceput.
 
 Desigur, să introduci de mână aceste tipare misterioase de biți (unii și zerouri) îi dădea programatorului un sentiment profund că e un vrăjitor puternic. Iar asta trebuie să valoreze ceva când vine vorba de mulțumirea la locul de muncă.
 
@@ -149,7 +149,7 @@ Ca să rulezi programele din această carte în afara site-ului ei, trebuie să 
 
 ## Ce cuprinde cartea {#overview-of-this-book}
 
-Cartea are, cam, trei părți. Primele 12 capitole vorbesc despre limbajul JavaScript. Următoarele șapte capitole sunt despre browsere și despre cum e folosit JavaScript ca să le programezi. La final, două capitole sunt dedicate Node.js, un alt mediu în care poți programa în JavaScript. În carte sunt cinci *capitole-proiect*, care descriu programe de exemplu mai mari, ca să-ți dea un gust al programării adevărate.
+Cartea are cam trei părți. Primele 12 capitole vorbesc despre limbajul JavaScript. Următoarele șapte capitole sunt despre browsere și despre cum e folosit JavaScript ca să le programezi. La final, două capitole sunt dedicate Node.js, un alt mediu în care poți programa în JavaScript. În carte sunt cinci *capitole-proiect*, care descriu programe de exemplu mai mari, ca să-ți dea un gust al programării adevărate.
 
 Partea despre limbaj începe cu patru capitole care prezintă structura de bază a limbajului JavaScript. Ele vorbesc despre [structurile de control](program-structure.md) (cum e cuvântul `while` pe care l-ai văzut în această introducere), despre [funcții](functions.md) (cum îți scrii propriile cărămizi) și despre [structurile de date](data-structures-objects-and-arrays.md). După ele, vei putea scrie programe simple. Apoi, Capitolele [5](higher-order-functions.md) și [6](the-secret-life-of-objects.md) prezintă tehnici prin care folosești funcții și obiecte ca să scrii cod mai *abstract* și să ții complexitatea sub control.
 
