@@ -75,7 +75,7 @@ int minute = 59;
 
 Pentru că Java folosește simbolul `=` pentru atribuire, e tentant să interpretezi instrucțiunea `a = b` ca pe o afirmație de egalitate. Nu este!
 
-Egalitatea este comutativă, iar atribuirea nu este. De exemplu, în matematică, dacă $a = 7$, atunci $7 = a$. În Java, `a = 7;` este o instrucțiune de atribuire corectă, dar `7 = a;` nu este. Partea din stânga a unei instrucțiuni de atribuire trebuie să fie numele unei variabile (o locație de stocare).
+Egalitatea este comutativă, iar atribuirea nu este. De exemplu, în matematică, dacă $a = 7$, atunci $7 = a$. În Java, `a = 7;` este o instrucțiune de atribuire validă, dar `7 = a;` nu este. Partea din stânga a unei instrucțiuni de atribuire trebuie să fie numele unei variabile (o locație de stocare).
 
 În plus, în matematică, o egalitate este adevărată pentru totdeauna. Dacă $a = b$ acum, atunci $a$ este mereu egal cu $b$. În Java, o instrucțiune de atribuire poate face ca două variabile să fie egale, dar ele nu trebuie să rămână așa:
 
@@ -113,7 +113,7 @@ System.out.print("The value of firstLine is ");
 System.out.println(firstLine);
 ```
 
-Pentru acest exemplu, rezultatul afișat este:
+Pentru acest exemplu, ieșirea este:
 
 ```text
 The value of firstLine is Hello, again!
@@ -152,7 +152,7 @@ System.out.print("Number of minutes since midnight: ");
 System.out.println(hour * 60 + minute);
 ```
 
-Rezultatul afișat este:
+Ieșirea este:
 
 ```text
 Number of minutes since midnight: 719
@@ -172,7 +172,7 @@ System.out.print("Fraction of the hour that has passed: ");
 System.out.println(minute / 60);
 ```
 
-Rezultatul afișat este:
+Ieșirea este:
 
 ```text
 Fraction of the hour that has passed: 0
@@ -188,7 +188,7 @@ System.out.print("Percent of the hour that has passed: ");
 System.out.println(minute * 100 / 60);
 ```
 
-Noul rezultat afișat este:
+Noua ieșire este:
 
 ```text
 Percent of the hour that has passed: 98
@@ -221,7 +221,7 @@ Fraction of the hour that has passed: 0.9833333333333333
 
 Deși numerele în virgulă mobilă sunt utile, ele pot fi o sursă de confuzie. De exemplu, Java face diferența între valoarea întreagă `1` și valoarea în virgulă mobilă `1.0`, chiar dacă par să fie același număr. Ele aparțin unor tipuri de date diferite și, strict vorbind, nu ai voie să faci atribuiri între tipuri.
 
-Codul următor nu este permis, pentru că variabila din stânga este un `int`, iar valoarea din dreapta este un `double`:
+Codul următor nu este valid, pentru că variabila din stânga este un `int`, iar valoarea din dreapta este un `double`:
 
 ```java
 int x = 1.1;  // compiler error
@@ -233,13 +233,13 @@ E ușor să uiți această regulă, pentru că în multe cazuri Java transformă
 double y = 1;  // legal, but bad style
 ```
 
-Exemplul de mai sus ar trebui să nu fie permis, dar Java îl acceptă, transformând automat valoarea `int` `1` în valoarea `double` `1.0`. Această îngăduință e comodă, dar deseori le creează probleme începătorilor. De exemplu:
+Exemplul de mai sus ar trebui să nu fie valid, dar Java îl acceptă, transformând automat valoarea `int` `1` în valoarea `double` `1.0`. Această îngăduință e comodă, dar deseori le creează probleme începătorilor. De exemplu:
 
 ```java
 double y = 1 / 3;  // common mistake
 ```
 
-Te-ai putea aștepta ca variabila `y` să primească valoarea `0.333333`, care este o valoare în virgulă mobilă corectă. Dar ea primește de fapt valoarea `0.0`. Expresia din dreapta împarte două numere întregi, așa că Java face împărțire întreagă, care dă valoarea `int` `0`. Transformată în `double`, valoarea atribuită lui `y` este `0.0`.
+Te-ai putea aștepta ca variabila `y` să primească valoarea `0.333333`, care este o valoare în virgulă mobilă validă. Dar ea primește de fapt valoarea `0.0`. Expresia din dreapta împarte două numere întregi, așa că Java face împărțire întreagă, care dă valoarea `int` `0`. Transformată în `double`, valoarea atribuită lui `y` este `0.0`.
 
 Un mod de a rezolva problema (după ce ai descoperit bug-ul) este să faci din partea dreaptă o expresie în virgulă mobilă. Codul următor îi dă lui `y` valoarea `0.333333`, cum ne așteptam:
 
@@ -261,7 +261,7 @@ System.out.println(0.1 + 0.1 + 0.1 + 0.1 + 0.1
                  + 0.1 + 0.1 + 0.1 + 0.1 + 0.1);
 ```
 
-Dar pe multe mașini, rezultatul afișat este:
+Dar pe multe mașini, ieșirea este:
 
 ```text
 1.0
@@ -286,7 +286,7 @@ Această soluție funcționează atâta timp cât numărul de cenți nu depășe
 
 ## 2.8 Operatori pentru stringuri {#28-operators-for-strings}
 
-În general, nu poți face operații matematice cu stringuri, chiar dacă stringurile arată ca niște numere. Expresiile următoare nu sunt permise:
+În general, nu poți face operații matematice cu stringuri, chiar dacă stringurile arată ca niște numere. Expresiile următoare nu sunt valide:
 
 ```java
 "Hello" - 1     "World" / 123     "Hello" * "World"
@@ -322,7 +322,7 @@ Vezi tutorialele oficiale Java pentru un tabel complet cu prioritatea operatoril
 
 Într-un program pot apărea trei feluri de erori: erori de compilare, erori la rulare și erori de logică. E util să le deosebești, ca să le găsești mai repede.
 
-Erorile **de compilare** apar când încalci regulile limbajului Java. De exemplu, parantezele rotunde și acoladele trebuie să vină în perechi potrivite. Deci `(1 + 2)` este corect, dar `8)` nu este. În al doilea caz, programul nu poate fi compilat, iar compilatorul afișează o „eroare de sintaxă”.
+Erorile **de compilare** apar când încalci regulile limbajului Java. De exemplu, parantezele rotunde și acoladele trebuie să vină în perechi potrivite. Deci `(1 + 2)` este valid, dar `8)` nu este. În al doilea caz, programul nu poate fi compilat, iar compilatorul afișează o „eroare de sintaxă”.
 
 Mesajele de eroare de la compilator arată de obicei unde în program a apărut eroarea. Uneori îți pot spune exact care este eroarea. Ca exemplu, să ne întoarcem la programul Hello World din Secțiunea [1.3](computer-programming.md#13-the-hello-world-program):
 
@@ -388,7 +388,7 @@ Hello,
 World!
 ```
 
-Dacă voiam ca rezultatul să fie pe o singură linie, asta nu e corect. Problema este că prima linie folosește `println`, când probabil voiam să folosim `print` (vezi exemplul „Goodbye, cruel world” din Secțiunea [1.5](computer-programming.md#15-displaying-two-messages)).
+Dacă voiam ca ieșirea să fie pe o singură linie, asta nu e corect. Problema este că prima linie folosește `println`, când probabil voiam să folosim `print` (vezi exemplul „Goodbye, cruel world” din Secțiunea [1.5](computer-programming.md#15-displaying-two-messages)).
 
 Erorile de logică pot fi greu de găsit, pentru că trebuie să lucrezi de la coadă la cap: te uiți la ce afișează programul și încerci să-ți dai seama de ce face ce nu trebuie și cum să-l faci să facă ce trebuie. De obicei, compilatorul și interpretorul nu te pot ajuta, pentru că nu știu care este lucrul corect.
 
@@ -456,7 +456,7 @@ Dacă n-ai citit încă Anexa [18.2](tools.md#182-drjava-interactions), acum ar 
 
 4. *Modifică programul astfel încât să afișeze data în formatul american obișnuit; de exemplu: `Thursday, July 18, 2019`.*
 
-5. *Modifică programul astfel încât să afișeze data și în format european. Rezultatul final ar trebui să fie:*
+5. *Modifică programul astfel încât să afișeze data și în format european. Ieșirea finală ar trebui să fie:*
 
    ```text
    American format: Thursday, July 18, 2019
