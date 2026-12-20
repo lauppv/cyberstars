@@ -239,7 +239,7 @@ lock-free. Și poți atribui unui obiect care e `volatile sig_atomic_t`.
 Dar poți citi din el? Sincer, nu văd de ce nu, doar că specificația insistă
 foarte apăsat să menționeze atribuirea. Dar dacă trebuie să-l citești și să
 iei vreun fel de decizie pe baza lui, s-ar putea să deschizi loc pentru
-niște race conditions (condiții de cursă).
+niște race conditions.
 
 Având asta în minte, putem rescrie codul nostru „apasă `CTRL-C` de două ori ca
 să ieși” ca să fie un pic mai portabil, deși cu mai puține vorbe la ieșire.
