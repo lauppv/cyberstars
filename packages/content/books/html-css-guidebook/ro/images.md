@@ -103,7 +103,7 @@ Demonstrația video de mai jos e complet interactivă. O poți opri oricând ca 
 
 ## Unelte {#tool-links}
 
-- [IconSVG: o unealtă pentru pictograme SVG personalizate](https://iconsvg.xyz/)
+- [IconSVG: o unealtă pentru iconițe SVG personalizate](https://iconsvg.xyz/)
 - [Material Design Icons: fișiere SVG gratuite de descărcat](https://material.io/tools/icons/?style=baseline)
 - [Feather Icons: fișiere SVG gratuite de descărcat](https://feathericons.com/)
 - [UXWing Icons: fișiere SVG și PNG gratuite de descărcat](https://uxwing.com/)
