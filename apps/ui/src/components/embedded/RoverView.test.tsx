@@ -141,6 +141,12 @@ describe('RoverView', () => {
       expect(screen.getByRole('status')).toHaveClass('sr-only');
     });
 
+    it('draws no box over the rover when it has nothing to say', () => {
+      const { runner } = setup();
+      const { container } = render(<RoverView runner={runner} scenario={scenario} />);
+      expect(container.querySelector('[data-rover-hud]')).toBeNull();
+    });
+
     it('reads out a run that went its whole time', async () => {
       const { runner, send } = setup();
       render(<RoverView runner={runner} scenario={scenario} />);

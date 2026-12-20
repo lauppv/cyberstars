@@ -93,23 +93,25 @@ export function RoverView({
     : tipped;
   const overlay = (
     <div className="absolute top-2 left-2 right-2 flex pointer-events-none">
-      <div
-        data-rover-hud
-        className="max-w-full flex flex-col gap-0.5 rounded-[var(--radius-sm)] bg-[rgba(10,12,18,0.72)] px-2.5 py-1.5 [&_p]:text-[#d0d4de]"
-      >
-        {hud}
-        {stopped && (
-          <span role="status" className="text-[12px] font-semibold text-[var(--error)]">
-            {stopped}
-          </span>
-        )}
-        {/* The run line shows the end but isn't read out, so a screen reader hears it here */}
-        {!stopped && done && (
-          <span role="status" className="sr-only">
-            {t(emptied ? 'embeddedRun.batteryEmpty' : 'embeddedRun.finished')}
-          </span>
-        )}
-      </div>
+      {(hud || stopped) && (
+        <div
+          data-rover-hud
+          className="max-w-full flex flex-col gap-0.5 rounded-[var(--radius-sm)] bg-[rgba(10,12,18,0.72)] px-2.5 py-1.5 [&_p]:text-[#d0d4de]"
+        >
+          {hud}
+          {stopped && (
+            <span role="status" className="text-[12px] font-semibold text-[var(--error)]">
+              {stopped}
+            </span>
+          )}
+        </div>
+      )}
+      {/* The run line shows the end but isn't read out, so a screen reader hears it here */}
+      {!stopped && done && (
+        <span role="status" className="sr-only">
+          {t(emptied ? 'embeddedRun.batteryEmpty' : 'embeddedRun.finished')}
+        </span>
+      )}
     </div>
   );
 
