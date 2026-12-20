@@ -18,7 +18,7 @@ Ca să facem aceste cerințe mai precise, să dăm thread-urilor niște funcții
 
 - Imigranții nu pot face `getCertificate` până când judecătorul n-a executat `confirm`.
 
-## 46.1 Indiciu pentru Problema Faneuil Hall {#461-faneuil-hall-problem-hint}
+## 46.1 Indiciu pentru problema Faneuil Hall {#461-faneuil-hall-problem-hint}
 
 ```text numbers title="Faneuil Hall problem hint"
 noJudge = Semaphore(1)
@@ -32,7 +32,7 @@ confirmed = Semaphore(0)
 
 `confirmed` semnalizează că judecătorul a executat `confirm`.
 
-## 46.2 Soluția pentru Problema Faneuil Hall {#462-faneuil-hall-problem-solution}
+## 46.2 Soluția pentru problema Faneuil Hall {#462-faneuil-hall-problem-solution}
 
 Iată codul imigranților:
 
@@ -114,7 +114,7 @@ Observație: în această soluție, imigranții pot rămâne blocați, după ce 
 
 Provocare: modifică această soluție ca să trateze constrângerea suplimentară că, după ce pleacă judecătorul, toți imigranții care au depus jurământul trebuie să plece înainte ca judecătorul să poată intra din nou.
 
-## 46.3 Indiciu pentru Problema Faneuil Hall extinsă {#463-extended-faneuil-hall-problem-hint}
+## 46.3 Indiciu pentru problema Faneuil Hall extinsă {#463-extended-faneuil-hall-problem-hint}
 
 Soluția mea folosește următoarele variabile suplimentare:
 
@@ -127,7 +127,7 @@ Cum problema extinsă implică un rendezvous în plus, o putem rezolva cu două 
 
 Încă un indiciu: mi s-a părut util să folosesc din nou pattern-ul „Predă ștafeta”.
 
-## 46.4 Soluția pentru Problema Faneuil Hall extinsă {#464-extended-faneuil-hall-problem-solution}
+## 46.4 Soluția pentru problema Faneuil Hall extinsă {#464-extended-faneuil-hall-problem-solution}
 
 Jumătatea de sus a acestei soluții este la fel ca înainte. Diferența începe la Linia 21. Aici imigranții așteaptă ca judecătorul să plece.
 

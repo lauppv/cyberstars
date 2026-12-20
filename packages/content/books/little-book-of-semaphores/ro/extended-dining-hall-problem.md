@@ -10,7 +10,7 @@ Se aplică aceeași constrângere de sincronizare: un student nu poate sta nicio
 
 Provocare: scrie cod care impune aceste constrângeri.
 
-## 48.1 Indiciu pentru Problema extinsă a cantinei {#481-extended-dining-hall-problem-hint}
+## 48.1 Indiciu pentru problema extinsă a cantinei {#481-extended-dining-hall-problem-hint}
 
 Iată variabilele pe care le-am folosit în soluția mea:
 
@@ -29,7 +29,7 @@ Dacă un student se află într-o situație în care nu poate continua, așteapt
 
 Am mai folosit o variabilă proprie fiecărui thread, numită `hasMutex`, ca să țin evidența dacă un thread deține sau nu mutex-ul.
 
-## 48.2 Soluția pentru Problema extinsă a cantinei {#482-extended-dining-hall-problem-solution}
+## 48.2 Soluția pentru problema extinsă a cantinei {#482-extended-dining-hall-problem-solution}
 
 Din nou, dacă analizăm constrângerile, ne dăm seama că există o singură situație în care un student gata de mâncat trebuie să aștepte: dacă nu mănâncă nimeni și nimeni altcineva nu e gata de mâncat. Iar singura ieșire este să sosească altcineva gata de mâncat.
 

@@ -16,7 +16,7 @@ multiplex = Semaphore(0)
 
 Provocare: care este problema?
 
-## 43.2 Non-soluție pentru creșă {#432-child-care-non-solution}
+## 43.2 Creșa: o non-soluție {#432-child-care-non-solution}
 
 Iată cum arată codul adulților în non-soluția lui Hailperin:
 

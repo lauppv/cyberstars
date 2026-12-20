@@ -8,7 +8,7 @@ Constrângerea de sincronizare care se aplică studenților este că, pentru a p
 
 Provocare: scrie cod care impune această constrângere.
 
-## 47.1 Indiciu pentru Problema cantinei {#471-dining-hall-problem-hint}
+## 47.1 Indiciu pentru problema cantinei {#471-dining-hall-problem-hint}
 
 ```text numbers title="Dining Hall problem hint"
 eating = 0
@@ -21,7 +21,7 @@ okToLeave = Semaphore(0)
 
 Dacă un student e gata de plecare, dar alt student ar rămâne singur la masă, el așteaptă la `okToLeave` până când alt student schimbă situația și semnalizează.
 
-## 47.2 Soluția pentru Problema cantinei {#472-dining-hall-problem-solution}
+## 47.2 Soluția pentru problema cantinei {#472-dining-hall-problem-solution}
 
 Dacă analizezi constrângerile, îți vei da seama că există o singură situație în care un student trebuie să aștepte: dacă un student mănâncă și un student vrea să plece. Dar există două feluri de a ieși din această situație: poate sosi alt student să mănânce, sau studentul care mănâncă poate termina.
 
