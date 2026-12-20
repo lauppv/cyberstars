@@ -211,7 +211,7 @@ nevoie, ca să ai numărul corect de cifre.
 | `\123` | Inserează byte-ul cu valoarea în octal `123`, exact 3 cifre. |
 | `\x4D` | Inserează byte-ul cu valoarea în hexazecimal `4D`, 2 cifre. |
 | `\u2620` | Inserează caracterul Unicode cu codul (code point) în hexazecimal `2620`, 4 cifre. |
-| `\U0001243F` | Inserează caracterul Unicode cu codul (code point) în hexazecimal `1243F`, 8 cifre. |
+| `\U0001243F` | Inserează caracterul Unicode cu codul în hexazecimal `1243F`, 8 cifre. |
 
 Iată un exemplu cu notația în octal, mai rar folosită, ca să reprezentăm
 litera `B` între `A` și `C`. În mod normal, asta s-ar folosi pentru un fel
@@ -248,7 +248,7 @@ ești, probabil niște gunoaie):
 
 Dar ăsta e un mod jalnic de a lucra cu Unicode. Poți folosi secvențele
 escape `\u` (16 biți) sau `\U` (32 de biți) ca să te referi direct la
-caracterul Unicode prin numărul codului său (code point). Bulina e `2022`
+caracterul Unicode prin numărul codului său. Bulina e `2022`
 (hexazecimal) în Unicode, așa că poți face asta și obții rezultate mai
 portabile:
 
