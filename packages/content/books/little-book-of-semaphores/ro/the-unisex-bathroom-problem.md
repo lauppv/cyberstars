@@ -26,7 +26,7 @@ femaleMultiplex = Semaphore(3)
 
 `empty` e 1 dacă încăperea e goală și 0 altfel.
 
-`maleSwitch` le permite bărbaților să le blocheze femeilor accesul în încăpere. Când intră primul bărbat, lightswitch-ul blochează `empty`, ținându-le pe femei afară; când iese ultimul bărbat, deblochează `empty`, permițându-le femeilor să intre. Femeile fac la fel folosind `femaleSwitch`.
+`maleSwitch` le permite bărbaților să le blocheze femeilor accesul în încăpere. Când intră primul bărbat, Lightswitch-ul blochează `empty`, ținându-le pe femei afară; când iese ultimul bărbat, deblochează `empty`, permițându-le femeilor să intre. Femeile fac la fel folosind `femaleSwitch`.
 
 `maleMultiplex` și `femaleMultiplex` garantează că nu sunt mai mult de trei bărbați și trei femei în sistem la un moment dat.
 
