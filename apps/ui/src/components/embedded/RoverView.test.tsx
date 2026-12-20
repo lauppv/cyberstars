@@ -131,13 +131,22 @@ describe('RoverView', () => {
       expect(screen.getByRole('status')).toHaveTextContent('It hit the rock at x 0.0 m, z 3.0 m');
     });
 
-    it('leaves the end of the run and an empty battery to the words it is given', async () => {
+    it('reads out the end of the run and an empty battery, which only the run line shows', async () => {
       const { runner, send } = setup();
       render(<RoverView runner={runner} scenario={scenario} />);
       await act(() => runner.run('x', scenario));
       const drawing = { chip: 0, motors: 0, led: 0, sensors: 0 };
       send(frame({ seconds: 4.2, done: true, battery: { charge: 0, drawing } }));
-      expect(screen.queryByRole('status')).toBeNull();
+      expect(screen.getByRole('status')).toHaveTextContent('The battery ran empty');
+      expect(screen.getByRole('status')).toHaveClass('sr-only');
+    });
+
+    it('reads out a run that went its whole time', async () => {
+      const { runner, send } = setup();
+      render(<RoverView runner={runner} scenario={scenario} />);
+      await act(() => runner.run('x', scenario));
+      send(frame({ seconds: 10, done: true }));
+      expect(screen.getByRole('status')).toHaveTextContent('The run is over');
     });
 
     it('says where it tipped over', async () => {
