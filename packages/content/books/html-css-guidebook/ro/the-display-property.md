@@ -60,7 +60,7 @@ Elementele inline se comportă ca niște cuvinte și când sunt puse *în interi
 }
 ```
 
-## Inline-block {#inline-block}
+## Inline-Block {#inline-block}
 
 Dăm de probleme când încercăm să aplicăm padding, margin sau border pe verticală (sus și jos) elementelor **inline**. Ca să păstreze poziția textului pe rând, aceste proprietăți nu schimbă poziția elementului:
 

@@ -125,7 +125,7 @@ Deci `repeat( 3, 5rem )` ar crea trei coloane de câte 5rem. Iar `repeat( 4, 20p
 
 Prescurtarea repeat poate fi amestecată cu valori normale de template, așa că `100px repeat( 2, 8rem )` ar crea o coloană de 100px, urmată de două coloane de câte 8rem.
 
-## Grid gap {#grid-gap}
+## Grid Gap {#grid-gap}
 
 Deseori vrei spațiu între rândurile și/sau coloanele unui grid. Ai putea aplica margin direct copiilor grid, dar poate deveni greu de gestionat. Ca să fie ușor, CSS grid oferă `grid-column-gap`, `grid-row-gap` și `grid-gap`, care e o prescurtare ce le combină pe primele două. La `grid-gap`, o singură valoare se aplică și rândurilor, și coloanelor.
 

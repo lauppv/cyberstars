@@ -30,7 +30,7 @@ Putem aplica `display: flex;` div-ului părinte, iar copiii lui direcți sunt a�
 
 *Observă că elementele de listă tot se așază unul sub altul. Asta pentru că nu sunt copii direcți ai div-ului setat pe flex.*
 
-## Direcția flex {#flex-direction}
+## Flex Direction {#flex-direction}
 
 Cum am spus mai sus, implicit copiii flex sunt așezați pe un rând orizontal, dar putem folosi proprietatea `flex-direction` pe părintele flex ca să schimbăm direcția liniei. Valorile posibile sunt:
 
@@ -84,7 +84,7 @@ Implicit, copiii flex sunt aliniați pe *axa principală* la începutul liniei a
 > [!TIP] Încearcă
 > În exemplul de mai sus, încearcă diferitele valori posibile pentru `justify-content` la selectorul `.flex-start-parent`. Fii atent cum sunt redistribuiți copiii de-a lungul axei principale.
 
-### Margin: auto {#margin-auto}
+### Margin: Auto {#margin-auto}
 
 Când `margin: auto` e aplicat pe o latură a unui copil flex, pe axa principală, el împinge acel element și vecinul lui cât mai departe unul de altul. Asta îți dă un control în plus pe axa principală, pe lângă ce permite justify-content. Observă în exemplul următor cum axa principală e definită ca `justify-content: space-between`, dar pentru că elementul din mijloc are `margin-left: auto`, el e împins până la capăt în dreapta și stă chiar lângă ultimul element:
 

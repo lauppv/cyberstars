@@ -2,7 +2,7 @@
 
 Fie că e o culoare simplă, un model care se repetă sau o imagine mare, impunătoare, CSS îți permite să pui fundaluri proprii în spatele oricărui conținut HTML și îți oferă foarte multe opțiuni de personalizare.
 
-## Culoarea de fundal {#background-color}
+## Background Color {#background-color}
 
 Poți adăuga o culoare de fundal aproape oricărui element HTML cu proprietatea `background-color`, urmată de o definiție de culoare validă (vezi [ghidul despre definirea culorilor în CSS](css-color-definitions.md)).
 
@@ -19,7 +19,7 @@ Culorile de fundal stau în spatele textului, al pozelor sau al oricărui alt co
 > [!TIP] Încearcă
 > În demo-ul de mai sus, încearcă să schimbi culoarea de fundal folosind alte culori cu nume, culori hexazecimale sau culori rgb.
 
-## Imaginea de fundal {#background-image}
+## Background Image {#background-image}
 
 Poți aplica o imagine de fundal cu proprietatea `background-image` și o referință la calea pozei.
 
