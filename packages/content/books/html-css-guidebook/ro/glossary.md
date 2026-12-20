@@ -1,6 +1,6 @@
 # Glosar {#glossary}
 
-Ca la orice lucru de natură tehnică, e extrem de util să înțelegi **terminologia** legată de HTML, CSS și dezvoltarea web front-end.
+Ca la orice lucru de natură tehnică, e extrem de util să înțelegi **terminologia** legată de HTML, CSS și dezvoltarea web frontend.
 
 ## Termeni generali {#general-terms}
 
