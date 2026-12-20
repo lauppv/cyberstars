@@ -1,0 +1,28 @@
+{
+  "title": "Think Python",
+  "translators": ["echipa CyberStars, cu ajutorul AI"],
+  "date": "2026-12-20",
+  "changes": "convertită în pagini web; fiecare liniuță dublă scrisă cu o virgulă sau un punct",
+  "chapters": {
+    "preface": "Prefață",
+    "programming-as-a-way-of-thinking": "Programarea ca mod de a gândi",
+    "variables-and-statements": "Variabile și instrucțiuni",
+    "functions": "Funcții",
+    "functions-and-interfaces": "Funcții și interfețe",
+    "conditionals-and-recursion": "Condiții și recursivitate",
+    "return-values": "Valori returnate",
+    "iteration-and-search": "Iterație și căutare",
+    "strings-and-regular-expressions": "String-uri și expresii regulate",
+    "lists": "Liste",
+    "dictionaries": "Dicționare",
+    "tuples": "Tupluri",
+    "text-analysis-and-generation": "Analiza și generarea textului",
+    "files-and-databases": "Fișiere și baze de date",
+    "classes-and-functions": "Clase și funcții",
+    "classes-and-methods": "Clase și metode",
+    "classes-and-objects": "Clase și obiecte",
+    "inheritance": "Moștenire",
+    "python-extras": "Extra în Python",
+    "final-thoughts": "Gânduri de final"
+  }
+}
