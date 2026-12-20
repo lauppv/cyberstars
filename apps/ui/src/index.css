@@ -73,6 +73,8 @@
   --glass: #21262b;
   /* Floating surfaces that must stay readable over whatever they cover. */
   --popover: #21262b;
+  /* A see-through dark box for words laid over a picture (the rover's run line) */
+  --scrim: rgba(10, 12, 18, 0.72);
   /* Sticky app chrome (the topbar). */
   --chrome: #101419;
   --page-bg: #101419;

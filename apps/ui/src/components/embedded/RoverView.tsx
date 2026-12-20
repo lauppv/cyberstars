@@ -96,7 +96,7 @@ export function RoverView({
       {(hud || stopped) && (
         <div
           data-rover-hud
-          className="max-w-full flex flex-col gap-0.5 rounded-[var(--radius-sm)] bg-[rgba(10,12,18,0.72)] px-2.5 py-1.5 [&_p]:text-[#d0d4de]"
+          className="max-w-full flex flex-col gap-0.5 rounded-[var(--radius-sm)] bg-[var(--scrim)] px-2.5 py-1.5 [&_p]:text-[var(--text)]"
         >
           {hud}
           {stopped && (
