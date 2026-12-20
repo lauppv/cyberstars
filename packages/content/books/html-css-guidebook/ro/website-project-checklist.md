@@ -7,7 +7,7 @@ Lista de mai jos cuprinde multe dintre lucrurile la care trebuie să te **gânde
 - [ ] Niciun nume de fișier sau de folder nu are spații sau litere mari
 - [ ] Paginile au fost verificate la toate mărimile de browser, să nu apară bare de derulare orizontale nedorite
 - [ ] Toate pozele proiectului sunt într-un subfolder potrivit
-- [ ] Nicio poză a proiectului nu e legată cu un link absolut de pe web: toate sunt descărcate în directorul tău
+- [ ] Nicio poză a proiectului nu e legată cu un link absolut de pe web: toate sunt descărcate în folderul tău
 - [ ] Toate fișierele cu poze au fost redimensionate la mărimea potrivită pentru locul unde sunt folosite
 - [ ] Proiectul îndeplinește toate cerințele
 - [ ] Dacă se cere, proiectul a fost urcat pe un hosting și URL-ul lui public a fost trimis
