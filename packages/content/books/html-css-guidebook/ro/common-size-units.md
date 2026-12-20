@@ -30,7 +30,7 @@ Unitățile `%` sunt unități relative, pe o scară de 100%.
 
 Când le folosești pentru lucruri ca mărimea fontului, procentele sunt relative la mărimea textului din elementul care le conține. Deci, dacă setezi o mărime a fontului de `200%` din textul implicit din body, vei obține o mărime a fontului egală cu `32px`.
 
-Când le folosești pentru lungimi ca lățimea sau marginea, procentele sunt relative la elementul care le conține. Deci un `div` care este copil direct al lui `body`, cu lățimea setată la `50%`, ar avea o lățime egală cu jumătate din lățimea curentă a ferestrei browserului.
+Când le folosești pentru lungimi ca lățimea sau margin-ul, procentele sunt relative la elementul care le conține. Deci un `div` care este copil direct al lui `body`, cu lățimea setată la `50%`, ar avea o lățime egală cu jumătate din lățimea curentă a ferestrei browserului.
 
 ```css
 .example{

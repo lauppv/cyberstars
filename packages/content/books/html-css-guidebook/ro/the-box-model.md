@@ -258,4 +258,4 @@ Demonstrația video de mai jos e complet interactivă. O poți opri oricând ca 
 
 ## Resurse {#resource-links}
 
-- [Tot ce trebuie să știi despre marginile în CSS](https://www.smashingmagazine.com/2019/07/margins-in-css/)
+- [Tot ce trebuie să știi despre margin în CSS](https://www.smashingmagazine.com/2019/07/margins-in-css/)

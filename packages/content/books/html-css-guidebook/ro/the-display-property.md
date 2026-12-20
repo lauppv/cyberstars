@@ -28,7 +28,7 @@ Titlurile, paragrafele, div-urile și multe alte elemente se comportă implicit 
 
 Observă că, deși niciunul dintre elementele din exemplul de mai sus nu are destul text ca să umple tot spațiul orizontal liber, fiecare e înconjurat de o cutie invizibilă care se întinde până la marginea din dreapta a containerului. Putem face cutia aceasta vizibilă adăugând o culoare de fundal.
 
-*Observă că în acest exemplu spațiul dintre elemente vine din marginile implicite pe care browserul le dă acestor elemente.*
+*Observă că în acest exemplu spațiul dintre elemente vine din margin-ul implicit pe care browserul îl dă acestor elemente.*
 
 ```demo
 {
