@@ -17,9 +17,9 @@ pthread_t make_thread(void *(*entry)(void *), Shared *shared)
 }
 ```
 
-Tipul întors de `pthread_create` este `pthread_t`, la care te poți gândi ca la un handle pentru thread-ul nou. N-ar trebui să-ți faci griji pentru implementarea lui `pthread_t`, dar trebuie să știi că are semantica unui tip primitiv[^1]. Asta înseamnă că te poți gândi la handle-ul unui thread ca la o valoare imuabilă, deci îl poți copia sau transmite prin valoare fără să creezi probleme. Menționez asta acum pentru că nu e adevărat pentru semafoare, la care ajung într-un minut.
+Tipul returnat de `pthread_create` este `pthread_t`, la care te poți gândi ca la un handle pentru thread-ul nou. N-ar trebui să-ți faci griji pentru implementarea lui `pthread_t`, dar trebuie să știi că are semantica unui tip primitiv[^1]. Asta înseamnă că te poți gândi la handle-ul unui thread ca la o valoare imuabilă, deci îl poți copia sau transmite prin valoare fără să creezi probleme. Menționez asta acum pentru că nu e adevărat pentru semafoare, la care ajung într-un minut.
 
-Dacă `pthread_create` reușește, întoarce 0, iar funcția mea întoarce handle-ul thread-ului nou. Dacă apare o eroare, `pthread_create` întoarce un cod de eroare, iar funcția mea afișează un mesaj de eroare și iese.
+Dacă `pthread_create` reușește, returnează 0, iar funcția mea returnează handle-ul thread-ului nou. Dacă apare o eroare, `pthread_create` returnează un cod de eroare, iar funcția mea afișează un mesaj de eroare și iese.
 
 Parametrii lui `pthread_create` cer ceva explicații. Începând cu al doilea, `Shared` este o structură definită de utilizator care conține variabilele partajate. Următoarea instrucțiune `typedef` creează tipul nou:
 
@@ -56,4 +56,4 @@ Parametrul lui `entry` trebuie declarat ca pointer `void`, dar în acest program
 
 Când `child_code` se întoarce, apelăm `pthread_exit`, care poate fi folosit ca să transmită o valoare oricărui thread (de obicei părintele) care face join cu acest thread. În cazul acesta, copilul nu are nimic de spus, deci transmitem `NULL`.
 
-[^1]: Ca un întreg, de exemplu, care este ce e un `pthread_t` în toate implementările pe care le cunosc.
+[^1]: Ca un întreg, de exemplu, care e chiar ce este un `pthread_t` în toate implementările pe care le cunosc.

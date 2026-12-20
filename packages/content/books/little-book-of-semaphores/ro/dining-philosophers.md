@@ -45,7 +45,7 @@ Pentru că trebuie să impunem accesul exclusiv la furculițe, e firesc să folo
 forks = [Semaphore(1) for i in range(5)]
 ```
 
-Această notație pentru inițializarea unei liste s-ar putea să nu le fie cunoscută cititorilor care nu folosesc Python. Funcția `range` întoarce o listă cu 5 elemente; pentru fiecare element al acestei liste, Python creează un semafor cu valoarea inițială 1 și strânge rezultatul într-o listă numită `forks`.
+Această notație pentru inițializarea unei liste s-ar putea să nu le fie cunoscută cititorilor care nu folosesc Python. Funcția `range` returnează o listă cu 5 elemente; pentru fiecare element al acestei liste, Python creează un semafor cu valoarea inițială 1 și strânge rezultatul într-o listă numită `forks`.
 
 Iată o primă încercare pentru `get_fork` și `put_fork`:
 

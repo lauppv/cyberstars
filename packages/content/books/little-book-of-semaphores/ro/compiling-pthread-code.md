@@ -23,9 +23,9 @@ Primele două sunt standard; al treilea este pentru Pthreads, iar al patrulea pe
 gcc -g -O2 -o array array.c -lpthread
 ```
 
-Comanda compilează `array.c` cu informații de debugging și cu optimizare, îl leagă cu biblioteca Pthread și generează un executabil numit `array`.
+Comanda compilează `array.c` cu informații de depanare (debugging) și cu optimizare, îl leagă cu biblioteca Pthread și generează un executabil numit `array`.
 
-Dacă ești obișnuit cu un limbaj ca Python, care oferă tratarea excepțiilor, probabil te vor enerva limbajele ca C, care te obligă să verifici explicit condițiile de eroare. Adesea îmi ușurez corvoada asta împachetând apelurile la funcțiile de bibliotecă, împreună cu codul lor de verificare a erorilor, în funcții proprii. De exemplu, iată o versiune a lui `malloc` care verifică valoarea întoarsă.
+Dacă ești obișnuit cu un limbaj ca Python, care oferă tratarea excepțiilor, probabil te vor enerva limbajele ca C, care te obligă să verifici explicit condițiile de eroare. Adesea îmi ușurez corvoada asta împachetând apelurile la funcțiile de bibliotecă, împreună cu codul lor de verificare a erorilor, în funcții proprii. De exemplu, iată o versiune a lui `malloc` care verifică valoarea returnată.
 
 ```text numbers
 void *check_malloc(int size)

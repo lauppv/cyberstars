@@ -33,7 +33,7 @@ sem_wait(mutex);
 sem_post(mutex);
 ```
 
-Din păcate, semafoarele POSIX folosesc `post` în loc de `signal`, dar putem repara asta:
+Enervant este că semafoarele POSIX folosesc `post` în loc de `signal`, dar putem repara asta:
 
 ```text numbers
 int sem_signal(Semaphore *sem)
