@@ -41,7 +41,7 @@ Un calculator specializat care păstrează fișierele și conținutul site-urilo
 E ideea că, în cod, conținutul și stilul unei pagini web trebuie ținute separat. HTML-ul ar trebui să stabilească conținutul, iar stilul / prezentarea ar trebui lăsate în seama CSS-ului. Metoda asta a apărut ca site-urile să fie mai ușor de întreținut, de schimbat ca temă și de analizat.
 
 **Sintaxă (Syntax)**\
-Părțile unui limbaj de programare și ordinea lor corectă, ca să formeze o instrucțiune validă. La fel cum în engleză propozițiile sunt făcute din cuvinte și simboluri care trebuie să vină într-o anumită ordine ca să transmită un anumit înțeles, și instrucțiunile din limbajele de programare trebuie construite corect ca să aibă efectul dorit.
+Părțile unui limbaj de cod și ordinea lor corectă, ca să formeze o instrucțiune validă. La fel cum în engleză propozițiile sunt făcute din cuvinte și simboluri care trebuie să vină într-o anumită ordine ca să transmită un anumit înțeles, și instrucțiunile din limbajele de cod trebuie construite corect ca să aibă efectul dorit.
 
 **Viewport**\
 Zona vizibilă a unei pagini web în fereastra browserului. Dimensiunile viewport-ului variază după mărimea ecranului dispozitivului, orientare și scalarea ferestrei.
@@ -72,7 +72,7 @@ Codul scris care ține de un *element*. De obicei e format din numele elementulu
 ## Termeni CSS {#css-terms}
 
 **CSS (Cascading Style Sheets)**\
-Un limbaj de programare cu care definești stilul vizual și de prezentare al unei pagini web. Codul CSS caută bucățile de HTML potrivite și *declară* reguli anume pentru felul în care sunt prezentate.
+Un limbaj de cod cu care definești stilul vizual și de prezentare al unei pagini web. Codul CSS caută bucățile de HTML potrivite și *declară* reguli anume pentru felul în care sunt prezentate.
 
 **Declarație / regulă (Declaration / Rule)**\
 O pereche *proprietate* / *valoare* care definește stilul pentru un aspect al elementului selectat. De exemplu `padding: 2rem`, unde *padding* e proprietatea, iar *2rem* e valoarea.
