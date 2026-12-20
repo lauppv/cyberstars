@@ -35,6 +35,6 @@ Multe site-uri au o [listă cu toate culorile CSS cu nume](https://htmlcolorcode
 
 ## Unelte {#tool-links}
 
-- [Coolors: un instrument pentru crearea paletelor de culori](https://coolors.co/app)
-- [Colorbox: un instrument pentru crearea de nuanțe și tonuri](https://www.colorbox.io/)
-- [CopyPalette: un alt instrument pentru crearea de nuanțe și tonuri](https://copypalette.netlify.com/)
+- [Coolors: o unealtă pentru crearea paletelor de culori](https://coolors.co/app)
+- [Colorbox: o unealtă pentru crearea de nuanțe și tonuri](https://www.colorbox.io/)
+- [CopyPalette: o altă unealtă pentru crearea de nuanțe și tonuri](https://copypalette.netlify.com/)

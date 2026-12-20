@@ -154,7 +154,7 @@ Demonstrația video de mai jos e complet interactivă. O poți opri oricând ca 
 
 ## Unelte {#tool-links}
 
-- [Un instrument pentru crearea scărilor tipografice modulare](https://type-scale.com/)
+- [O unealtă pentru crearea scărilor tipografice modulare](https://type-scale.com/)
 - [Referință pentru entitățile de caractere HTML](https://www.toptal.com/designers/htmlarrows/)
 
 > Ca să afli mai multe despre stilizarea textului, citește capitolul [CSS tipografic avansat](advanced-typographic-css.md).
