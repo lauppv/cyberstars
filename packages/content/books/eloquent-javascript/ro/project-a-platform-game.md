@@ -273,7 +273,7 @@ function elt(name, attrs, ...children) {
 }
 ```
 
-O afișare e creată dându-i un element părinte la care să se adauge și un obiect nivel.
+O afișare e creată dându-i un element părinte, la care să se adauge, și un obiect nivel.
 
 ```javascript
 class DOMDisplay {

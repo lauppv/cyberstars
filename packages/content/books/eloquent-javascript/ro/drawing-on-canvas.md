@@ -10,7 +10,7 @@ Browserele ne dau mai multe feluri de a afișa grafică. Cel mai simplu e să fo
 
 Dar am folosi DOM-ul pentru ceva pentru care nu a fost gândit la început. Unele treburi, cum ar fi să desenezi o linie între două puncte oarecare, sunt extrem de incomode cu elemente HTML obișnuite.
 
-Există două alternative. Prima se bazează pe DOM, dar folosește *Scalable Vector Graphics* (SVG) în loc de HTML. Gândește-te la SVG ca la un dialect de marcare a documentelor care se ocupă de forme, nu de text. Poți include un document SVG direct într-un document HTML sau îl poți include cu un tag `<img>`.
+Există două alternative. Prima se bazează pe DOM, dar folosește *Scalable Vector Graphics* (SVG) în loc de HTML. Gândește-te la SVG ca la un dialect de marcare a documentelor care se ocupă de forme, nu de text. Poți pune un document SVG direct într-un document HTML sau îl poți include cu un tag `<img>`.
 
 A doua alternativă se numește *canvas*. Un canvas e un singur element DOM care încapsulează o imagine. Oferă o interfață de programare cu care desenezi forme în spațiul ocupat de nod. Diferența principală dintre un canvas și o imagine SVG e că în SVG descrierea originală a formelor se păstrează, așa că ele pot fi mutate sau redimensionate oricând. Un canvas, în schimb, transformă formele în pixeli (puncte colorate pe o rețea) imediat ce sunt desenate și nu ține minte ce reprezintă acești pixeli. Singurul fel de a muta o formă pe un canvas e să ștergi canvasul (sau partea din canvas din jurul formei) și să o redesenezi cu forma într-o poziție nouă.
 

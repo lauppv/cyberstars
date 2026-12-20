@@ -94,7 +94,7 @@ GET /example/message.html?name=Jean&message=Yes%3F HTTP/1.1
 
 Semnul întrebării marchează sfârșitul părții de cale a URL-ului și începutul interogării. E urmat de perechi de nume și valori, care corespund atributului `name` al elementelor câmp din formular și, respectiv, conținutului acelor elemente. Caracterul ampersand (`&`) e folosit ca să despartă perechile.
 
-Mesajul propriu-zis codificat în URL e „Yes?”, dar semnul întrebării e înlocuit cu un cod ciudat. Unele caractere din query string trebuie escapate. Semnul întrebării, reprezentat ca `%3F`, e unul dintre ele. Pare să existe o regulă nescrisă că fiecare format are nevoie de propriul fel de a escapa caracterele. Acesta, numit *codificare URL*, folosește un semn de procent urmat de două cifre hexazecimale (în baza 16) care codifică codul caracterului. În cazul acesta, 3F, adică 63 în notație zecimală, e codul caracterului semnul întrebării. JavaScript oferă funcțiile `encodeURIComponent` și `decodeURIComponent` ca să codifici și să decodifici acest format.
+Mesajul propriu-zis codificat în URL e „Yes?”, dar semnul întrebării e înlocuit cu un cod ciudat. Unele caractere din query string trebuie escapate. Semnul întrebării, reprezentat ca `%3F`, e unul dintre ele. Pare să existe o regulă nescrisă că fiecare format are nevoie de propriul fel de a escapa caracterele. Acesta, numit *codificare URL*, folosește un semn de procent urmat de două cifre hexazecimale (în baza 16) care codifică codul caracterului. În cazul acesta, 3F, adică 63 în notație zecimală, e codul semnului întrebării. JavaScript oferă funcțiile `encodeURIComponent` și `decodeURIComponent` ca să codifici și să decodifici acest format.
 
 ```javascript
 console.log(encodeURIComponent("Yes?"));
@@ -525,7 +525,7 @@ Ce nu au e o proprietate care să conțină conținutul fișierului. Ca să ajun
 </script>
 ```
 
-Citirea unui fișier se face creând un obiect `FileReader`, înregistrând pentru el un handler pentru evenimentul `"load"` și apelând metoda lui `readAsText`, căreia îi dai fișierul pe care vrem să-l citim. Când se termină încărcarea, proprietatea `result` a cititorului conține conținutul fișierului.
+Citirea unui fișier se face creând un obiect `FileReader`, înregistrând pentru el un handler pentru evenimentul `"load"` și apelând metoda lui `readAsText`, căreia îi dăm fișierul pe care vrem să-l citim. Când se termină încărcarea, proprietatea `result` a cititorului conține conținutul fișierului.
 
 Obiectele `FileReader` declanșează și un eveniment `"error"` când citirea fișierului eșuează din orice motiv. Obiectul eroare în sine va ajunge în proprietatea `error` a cititorului. Interfața aceasta a fost gândită înainte ca promise-urile să facă parte din limbaj. Ai putea s-o învelești într-un promise așa:
 
