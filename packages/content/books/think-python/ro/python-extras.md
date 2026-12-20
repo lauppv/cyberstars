@@ -658,7 +658,7 @@ AttributeError: can't set attribute
 ```
 
 `namedtuple` oferă un mod rapid de a defini clase simple.
-Dezavantajul e că, de multe ori, clasele simple nu rămân simple.
+Dezavantajul e că clasele simple nu rămân întotdeauna simple.
 Ai putea decide mai târziu că vrei să adaugi metode unui tuplu cu nume.
 În acest caz, poți defini o clasă nouă care moștenește din tuplul cu nume.
 
