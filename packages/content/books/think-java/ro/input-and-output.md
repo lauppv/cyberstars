@@ -204,7 +204,7 @@ Observă că valorile pe care i le dai lui `printf` sunt despărțite prin virgu
 System.out.printf("inches = %d" + inch);  // error
 ```
 
-Linia aceasta de cod este corectă din punctul de vedere al limbajului, așa că compilatorul nu va prinde greșeala. În schimb, când rulezi programul, ea produce o excepție:
+Linia aceasta de cod este validă, așa că compilatorul nu va prinde greșeala. În schimb, când rulezi programul, ea produce o excepție:
 
 ```text
 Exception in thread "main" java.util.MissingFormatArgumentException:
