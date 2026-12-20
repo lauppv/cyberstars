@@ -264,7 +264,7 @@ console.log(Rabbit.prototype.teeth);
 
 Diagrama următoare schițează situația după ce rulează codul acesta. Prototipurile `Rabbit` și `Object` stau în spatele lui `killerRabbit` ca un fel de fundal, unde pot fi căutate proprietățile care nu se găsesc în obiectul însuși.
 
-![O diagramă care arată structura obiectelor pentru iepuri și prototipurile lor. E o cutie pentru instanța 'killerRabbit' (care ține proprietăți de instanță ca 'type'), cu cele două prototipuri ale ei, 'Rabbit.prototype' (care ține metoda 'speak') și 'Object.prototype' (care ține metode ca 'toString'), așezate unul în spatele celuilalt în spatele ei.](pictures/rabbits.svg)
+![O diagramă care arată structura obiectelor pentru iepuri și prototipurile lor. E o cutie pentru instanța 'killerRabbit' (care ține proprietăți de instanță ca 'type'), cu cele două prototipuri ale ei, 'Rabbit.prototype' (care ține metoda 'speak') și 'Object.prototype' (care ține metode ca 'toString'), stivuite în spatele ei.](pictures/rabbits.svg)
 
 Suprascrierea proprietăților care există într-un prototip poate fi un lucru util. Cum arată exemplul cu dinții iepurelui, suprascrierea poate fi folosită ca să exprimi proprietăți excepționale în instanțele unei clase de obiecte mai generale, lăsând obiectele obișnuite să ia o valoare standard din prototipul lor.
 
@@ -278,7 +278,7 @@ console.log([1, 2].toString());
 // → 1,2
 ```
 
-Dacă apelezi `toString` pe un array, primești un rezultat asemănător cu ce obții apelând `.join(",")` pe el. Pune virgule între valorile din array. Dacă apelezi direct `Object.prototype.toString` cu un array, primești un alt string. Funcția aceea nu știe de array-uri, așa că pune pur și simplu cuvântul *object* și numele tipului între paranteze drepte.
+Dacă apelezi `toString` pe un array, primești un rezultat asemănător cu ce obții apelând `.join(",")` pe el. Pune virgule între valorile din array. Dacă apelezi direct `Object.prototype.toString` cu un array, primești un alt string. Funcția aceea nu știe de array-uri, așa că pune pur și simplu cuvântul *object* și numele tipului între paranteze pătrate.
 
 ```javascript
 console.log(Object.prototype.toString.call([1, 2]));
@@ -464,7 +464,7 @@ console.log([1, 2][length]);
 // → 0
 ```
 
-Poți include proprietăți simbol în expresii de obiect și în clase punând paranteze drepte în jurul numelui proprietății. Asta face ca expresia dintre paranteze să fie evaluată ca să producă numele proprietății, la fel ca la notația cu paranteze drepte pentru accesarea proprietăților.
+Poți include proprietăți simbol în expresii de obiect și în clase punând paranteze pătrate în jurul numelui proprietății. Asta face ca expresia dintre paranteze să fie evaluată ca să producă numele proprietății, la fel ca la notația cu paranteze pătrate pentru accesarea proprietăților.
 
 ```javascript
 let myTrip = {
