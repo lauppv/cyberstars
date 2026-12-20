@@ -447,5 +447,5 @@ bine le folosești.
 
 [^3]: <https://beej.us/guide/bgipc/source/examples/semrm.c>
 
-[^4]: Sau orice joc FPS care creează dependență e la modă în zilele
+[^4]: Sau ce joc FPS care creează dependență o mai fi la modă în zilele
     noastre.
