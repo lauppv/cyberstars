@@ -614,8 +614,8 @@ $ git cat-file blob junio-gpg-pub
 ### Remote-urile {#remotes}
 
 Al treilea tip de referință pe care îl vei vedea e referința remote.
-Dacă adaugi un remote și dai push în el, Git stochează în folderul `refs/remotes`, pentru fiecare branch, valoarea în care ai dat ultima dată push în acel remote.
-De exemplu, poți adăuga un remote numit `origin` și poți da push în el branch-ului tău `master`:
+Dacă adaugi un remote și dai push în el, Git stochează în folderul `refs/remotes`, pentru fiecare branch, ultima valoare pe care ai trimis-o cu push în acel remote.
+De exemplu, poți adăuga un remote numit `origin` și poți da push în el la branch-ul tău `master`:
 
 ```console
 $ git remote add origin git@github.com:schacon/simplegit-progit.git
@@ -885,7 +885,7 @@ Dacă ai un flux de lucru complex, în care echipa de QA dă push la branch-uri,
 E frumos că poți aduce cu fetch referințe puse în spații de nume în felul acesta, dar cum își pune echipa de QA branch-urile, de la bun început, într-un spațiu de nume `qa/`?
 Faci asta folosind refspec-uri la push.
 
-Dacă echipa de QA vrea să dea push branch-ului ei `master` în `qa/master` pe serverul remote, poate rula:
+Dacă echipa de QA vrea să dea push la branch-ul ei `master` în `qa/master` pe serverul remote, poate rula:
 
 ```console
 $ git push origin master:refs/heads/qa/master
@@ -900,7 +900,7 @@ Dacă vor ca Git să facă asta automat de fiecare dată când rulează `git pus
 	push = refs/heads/master:refs/heads/qa/master
 ```
 
-Din nou, asta va face ca un `git push origin` să dea implicit push branch-ului local `master` în branch-ul remote `qa/master`.
+Din nou, asta va face ca un `git push origin` să dea implicit push la branch-ul local `master` în branch-ul remote `qa/master`.
 
 > [!NOTE]
 > Nu poți folosi refspec-ul ca să faci fetch dintr-un repository și push în altul.
@@ -1200,7 +1200,7 @@ Secțiunea aceasta acoperă câteva dintre aceste situații.
 Din când în când, Git rulează automat o comandă numită „auto gc”.
 De cele mai multe ori, comanda aceasta nu face nimic.
 Totuși, dacă sunt prea multe obiecte libere (obiecte care nu sunt într-un packfile) sau prea multe packfile-uri, Git pornește o comandă `git gc` în toată regula.
-„gc” vine de la garbage collect (strângerea gunoiului), iar comanda face mai multe lucruri: adună toate obiectele libere și le pune în packfile-uri, unește packfile-urile într-un singur packfile mare și șterge obiectele care nu sunt accesibile din niciun commit și au câteva luni vechime.
+„gc” vine de la garbage collect (curățenie), iar comanda face mai multe lucruri: adună toate obiectele libere și le pune în packfile-uri, unește packfile-urile într-un singur packfile mare și șterge obiectele care nu sunt accesibile din niciun commit și au câteva luni vechime.
 
 Poți rula `auto gc` de mână, așa:
 
@@ -1436,7 +1436,7 @@ dadf7258d699da2c8d89b09ef6670edb7d5f91b4 commit 229 159 12
 ```
 
 Obiectul mare e jos de tot: 5MB.
-Ca să afli ce fișier e, vei folosi comanda `rev-list`, pe care ai folosit-o pe scurt în [Impunerea unui anumit format pentru mesajele commit-urilor](customizing-git.md#enforcing-a-specific-commit-message-format).
+Ca să afli ce fișier e, vei folosi comanda `rev-list`, pe care ai folosit-o pe scurt în [Cum impui un anumit format pentru mesajele de commit](customizing-git.md#enforcing-a-specific-commit-message-format).
 Dacă îi dai `--objects` lui `rev-list`, listează toate SHA-1-urile de commit și, în plus, SHA-1-urile de blob, cu căile fișierelor asociate lor.
 Poți folosi asta ca să afli numele blob-ului tău:
 

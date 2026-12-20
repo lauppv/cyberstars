@@ -152,7 +152,7 @@ error = git_repository_open(&repo, "some-path");
 error = git_repository_set_odb(repo, odb); (4)
 ```
 
-*Reține că erorile sunt prinse, dar nu sunt tratate. Sperăm că al tău cod e mai bun decât al nostru.*
+*Reține că erorile sunt prinse, dar nu sunt tratate. Sperăm că codul tău e mai bun decât al nostru.*
 
 1. Inițializează un „frontend” gol de bază de date de obiecte (ODB), care va fi un container pentru „backend-uri”, cele care fac de fapt treaba.
 2. Inițializează un backend ODB personalizat.
@@ -440,7 +440,7 @@ for _, c := range history {
 
 ### Funcționalități avansate {#advanced-functionality-1}
 
-go-git are câteva funcții avansate notabile, una dintre ele fiind un sistem de stocare în care îți poți conecta propria implementare, asemănător cu backend-urile din Libgit2.
+go-git are câteva funcții avansate notabile, una dintre ele fiind un sistem de stocare interschimbabil (pluggable), asemănător cu backend-urile din Libgit2.
 Implementarea implicită e stocarea în memorie, care e foarte rapidă.
 
 ```go

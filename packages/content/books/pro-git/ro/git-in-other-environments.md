@@ -61,7 +61,7 @@ Poți pune în staging bucăți individuale (hunks) sau linii individuale dând 
 
 În dreapta jos e zona pentru mesaj și acțiuni.
 Scrie mesajul în căsuța de text și dă click pe „Commit” ca să faci ceva asemănător cu `git commit`.
-Poți alege și să modifici (amend) ultimul commit, alegând butonul radio „Amend”, care va actualiza zona „Staged Changes” cu conținutul ultimului commit.
+Poți alege și să faci amend la ultimul commit, alegând butonul radio „Amend”, care va actualiza zona „Staged Changes” cu conținutul ultimului commit.
 Apoi poți pur și simplu să pui în staging sau să scoți din staging câteva schimbări, să modifici mesajul commit-ului și să dai din nou click pe „Commit”, ca să înlocuiești commit-ul vechi cu unul nou.
 
 `gitk` și `git-gui` sunt exemple de unelte orientate pe sarcini.

@@ -76,7 +76,7 @@ Tabelul 4. Lista completă a comenzilor de configurare pentru `core.editor`
 Comanda `git help` îți arată toată documentația care vine cu Git despre orice comandă.
 Deși în anexa asta facem o trecere în revistă aproximativă a celor mai populare comenzi, pentru lista completă a tuturor opțiunilor și flag-urilor posibile ale fiecărei comenzi poți rula oricând `git help <command>`.
 
-Am prezentat comanda `git help` în [Cum primești ajutor](getting-started.md#17-getting-help) și ți-am arătat cum s-o folosești ca să afli mai multe despre `git shell` în [Configurarea serverului](git-on-the-server.md#44-setting-up-the-server).
+Am prezentat comanda `git help` în [Cum primești ajutor](getting-started.md#17-getting-help) și ți-am arătat cum s-o folosești ca să afli mai multe despre `git shell` în [Cum pui la punct serverul](git-on-the-server.md#44-setting-up-the-server).
 
 ## A3.2 Cum obții și cum creezi proiecte {#a32-getting-and-creating-projects}
 
@@ -91,7 +91,7 @@ Prima dată o prezentăm în [Cum obții un repository Git](git-basics.md#21-get
 
 Vorbim pe scurt despre cum poți schimba numele implicit al branch-ului, „master”, în [Branch-uri remote](git-branching.md#35-remote-branches).
 
-Folosim comanda asta ca să creăm un repository bare (fără folder de lucru) gol pentru un server în [Cum pui repository-ul bare pe un server](git-on-the-server.md#putting-the-bare-repository-on-a-server).
+Folosim comanda asta ca să creăm un repository bare (fără folder de lucru) gol pentru un server în [Cum pui bare repository-ul pe un server](git-on-the-server.md#putting-the-bare-repository-on-a-server).
 
 În sfârșit, trecem prin câteva detalii despre ce face ea de fapt în culise în [Plumbing și porcelain](git-internals.md#101-plumbing-and-porcelain).
 
@@ -187,7 +187,7 @@ Prima dată ne ocupăm efectiv de cea mai simplă folosire a lui `git reset` în
 
 Apoi ne ocupăm de ea destul de în detaliu în [Reset pe înțelesul tuturor](git-tools.md#77-reset-demystified), care e dedicată în întregime explicării acestei comenzi.
 
-Folosim `git reset --hard` ca să anulăm un merge în [Cum anulezi un merge](git-tools.md#aborting-a-merge), unde folosim și `git merge --abort`, care e un fel de înveliș peste comanda `git reset`.
+Folosim `git reset --hard` ca să anulăm un merge în [Cum abandonezi un merge](git-tools.md#aborting-a-merge), unde folosim și `git merge --abort`, care e un fel de înveliș peste comanda `git reset`.
 
 ### git rm {#git-rm}
 
@@ -226,7 +226,7 @@ Prima dată o prezentăm în [Crearea unui branch nou](git-branching.md#creating
 
 În [Branch-uri urmăritoare](git-branching.md#tracking-branches) folosim opțiunea `git branch -u` ca să setăm un branch urmăritor.
 
-În sfârșit, trecem prin o parte din ce face ea în fundal în [Referințele Git](git-internals.md#103-git-references).
+În sfârșit, trecem printr-o parte din ce face ea în fundal în [Referințele Git](git-internals.md#103-git-references).
 
 ### git checkout {#git-checkout}
 
@@ -298,9 +298,9 @@ De asta ne ocupăm practic în întregime în [Stash și curățenie](git-tools.
 ### git tag {#git-tag}
 
 Comanda `git tag` se folosește ca să pui un semn de carte permanent într-un anumit punct din istoricul codului.
-În general se folosește pentru lucruri precum release-urile.
+În general se folosește pentru lucruri precum versiunile lansate.
 
-Comanda e prezentată și explicată în detaliu în [Tag-uri](git-basics.md#26-tagging) și o folosim în practică în [Cum pui tag-uri pe release-uri](distributed-git.md#tagging-your-releases).
+Comanda e prezentată și explicată în detaliu în [Tag-uri](git-basics.md#26-tagging) și o folosim în practică în [Cum pui tag-uri pe versiunile tale](distributed-git.md#tagging-your-releases).
 
 Ne ocupăm și de cum creezi un tag semnat cu GPG, cu flag-ul `-s`, și cum verifici unul, cu flag-ul `-v`, în [Cum îți semnezi munca](git-tools.md#74-signing-your-work).
 
@@ -329,7 +329,7 @@ O prezentăm repede în [Fetch și pull de la remote-uri](git-basics.md#fetching
 
 Vedem și cum o folosești ca să te ajute cu încurcăturile de la rebase în [Rebase peste rebase](git-branching.md#rebase-when-you-rebase).
 
-Arătăm cum o folosești cu un URL ca să aduci schimbări o singură dată, ad-hoc, în [Checkout la branch-uri remote](distributed-git.md#checking-out-remote-branches).
+Arătăm cum o folosești cu un URL ca să aduci schimbări o singură dată, ad-hoc, în [Checkout pe branch-uri remote](distributed-git.md#checking-out-remote-branches).
 
 În sfârșit, pomenim foarte pe scurt că îi poți da opțiunea `--verify-signatures` ca să verifici că commit-urile pe care le aduci cu pull au fost semnate cu GPG, în [Semnarea commit-urilor](git-tools.md#signing-commits).
 
@@ -368,7 +368,7 @@ E folosită și în aproape fiecare capitol care urmează din carte, dar mereu �
 
 Comanda `git archive` se folosește ca să creezi un fișier arhivă dintr-un anumit snapshot al proiectului.
 
-Folosim `git archive` ca să creăm un tarball al unui proiect, ca să-l împărțim cu alții, în [Pregătirea unui release](distributed-git.md#preparing-a-release).
+Folosim `git archive` ca să creăm un tarball al unui proiect, ca să-l împărțim cu alții, în [Cum pregătești o versiune](distributed-git.md#preparing-a-release).
 
 ### git submodule {#git-submodule}
 
@@ -403,7 +403,7 @@ Am arătat cum o folosești ca să creezi un changelog frumos în [Shortlog-ul](
 Comanda `git describe` ia orice duce la un commit și produce un șir de caractere oarecum ușor de citit de un om, care nu se va schimba.
 E un mod de a obține o descriere a unui commit care e la fel de neambiguă ca SHA-1-ul commit-ului, dar mai ușor de înțeles.
 
-Folosim `git describe` în [Cum generezi un număr de build](distributed-git.md#generating-a-build-number) și în [Pregătirea unui release](distributed-git.md#preparing-a-release) ca să obținem un șir după care să numim fișierul release-ului.
+Folosim `git describe` în [Cum generezi un număr de build](distributed-git.md#generating-a-build-number) și în [Cum pregătești o versiune](distributed-git.md#preparing-a-release) ca să obținem un șir după care să numim fișierul versiunii.
 
 ## A3.7 Depanare {#a37-debugging}
 
@@ -450,7 +450,7 @@ Rebase-ul e explicat în detaliu în [Rebase](git-branching.md#36-rebasing), inc
 
 O folosim în practică într-un exemplu în care îți împarți istoricul în două repository-uri separate, în [Replace](git-tools.md#713-replace), folosind și flag-ul `--onto`.
 
-Trecem prin un conflict de merge apărut în timpul unui rebase în [Rerere](git-tools.md#79-rerere).
+Trecem printr-un conflict de merge apărut în timpul unui rebase în [Rerere](git-tools.md#79-rerere).
 
 O folosim și într-un mod interactiv, scriptat, cu opțiunea `-i`, în [Cum schimbi mesajele mai multor commit-uri](git-tools.md#changing-multiple-commit-messages).
 
@@ -488,19 +488,19 @@ O folosim și ca să aplicăm schimbările dintr-un pull request de pe GitHub, f
 
 Comanda `git format-patch` se folosește ca să generezi un șir de patch-uri în format mbox, pe care le poți trimite, formatate cum trebuie, unei liste de email.
 
-Trecem prin un exemplu de contribuție la un proiect cu unealta `git format-patch` în [Proiect public prin email](distributed-git.md#public-project-over-email).
+Trecem printr-un exemplu de contribuție la un proiect cu unealta `git format-patch` în [Proiect public prin email](distributed-git.md#public-project-over-email).
 
 ### git imap-send {#git-imap-send}
 
 Comanda `git imap-send` încarcă o căsuță de email generată cu `git format-patch` într-un folder de ciorne IMAP.
 
-Trecem prin un exemplu de contribuție la un proiect trimițând patch-uri cu unealta `git imap-send` în [Proiect public prin email](distributed-git.md#public-project-over-email).
+Trecem printr-un exemplu de contribuție la un proiect trimițând patch-uri cu unealta `git imap-send` în [Proiect public prin email](distributed-git.md#public-project-over-email).
 
 ### git send-email {#git-send-email}
 
 Comanda `git send-email` se folosește ca să trimiți pe email patch-uri generate cu `git format-patch`.
 
-Trecem prin un exemplu de contribuție la un proiect trimițând patch-uri cu unealta `git send-email` în [Proiect public prin email](distributed-git.md#public-project-over-email).
+Trecem printr-un exemplu de contribuție la un proiect trimițând patch-uri cu unealta `git send-email` în [Proiect public prin email](distributed-git.md#public-project-over-email).
 
 ### git request-pull {#git-request-pull}
 
@@ -549,7 +549,7 @@ Comanda `git reflog` trece printr-un jurnal cu toate locurile pe unde au fost he
 
 Ne ocupăm de comanda asta mai ales în [Nume scurte din reflog](git-tools.md#reflog-shortnames), unde arătăm folosirea obișnuită și cum folosești `git log -g` ca să vezi aceleași informații în formatul de ieșire al lui `git log`.
 
-Trecem și prin un exemplu practic de recuperare a unui astfel de branch pierdut în [Recuperarea datelor](git-internals.md#data-recovery).
+Trecem și printr-un exemplu practic de recuperare a unui astfel de branch pierdut în [Recuperarea datelor](git-internals.md#data-recovery).
 
 ### git filter-branch {#git-filter-branch}
 
