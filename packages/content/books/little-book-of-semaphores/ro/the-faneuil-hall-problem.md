@@ -110,7 +110,7 @@ spectate()
 leave()
 ```
 
-Observație: în această soluție, imigranții pot rămâne blocați, după ce își primesc certificatul, de un alt judecător care vine să depună jurământul următorului grup de imigranți. Dacă se întâmplă asta, s-ar putea să trebuiască să aștepte până se termină încă o ceremonie de depunere a jurământului.
+Observație: în această soluție, imigranții pot rămâne blocați, după ce își primesc certificatul, de un alt judecător care vine să le ia jurământul imigranților din grupul următor. Dacă se întâmplă asta, s-ar putea să trebuiască să aștepte până se termină încă o ceremonie de depunere a jurământului.
 
 Provocare: modifică această soluție ca să trateze constrângerea suplimentară că, după ce pleacă judecătorul, toți imigranții care au depus jurământul trebuie să plece înainte ca judecătorul să poată intra din nou.
 
