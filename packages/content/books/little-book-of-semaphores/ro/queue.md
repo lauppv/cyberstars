@@ -2,7 +2,7 @@
 
 Semafoarele pot fi folosite și ca să reprezinte o coadă. În acest caz, valoarea inițială este 0 și de obicei codul este scris astfel încât să nu se poată semnaliza decât dacă așteaptă un thread, așa că valoarea semaforului nu e niciodată pozitivă.
 
-De exemplu, imaginează-ți că thread-urile sunt dansatori de dans de societate și că două feluri de dansatori, conducători (leaders) și însoțitori (followers), așteaptă la două cozi înainte să intre pe ringul de dans. Când sosește un conducător, verifică dacă așteaptă un însoțitor. Dacă da, pot continua amândoi. Altfel, așteaptă.
+De exemplu, imaginează-ți că thread-urile sunt dansatori la un bal și că două feluri de dansatori, conducători (leaders) și însoțitori (followers), așteaptă la două cozi înainte să intre pe ringul de dans. Când sosește un conducător, verifică dacă așteaptă un însoțitor. Dacă da, pot continua amândoi. Altfel, așteaptă.
 
 La fel, când sosește un însoțitor, verifică dacă există un conducător și, după caz, fie continuă, fie așteaptă.
 
