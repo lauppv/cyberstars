@@ -84,6 +84,6 @@ describe('WebPreviewCell', () => {
   it('has no View button when nothing is hidden', () => {
     const { container } = render(<WebPreviewCell source={'<h1>Hi</h1>'} language="html" />);
     expect(editorText(container)).toBe('<h1>Hi</h1>');
-    expect(screen.queryByRole('button')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'View all the code' })).toBeNull();
   });
 });
