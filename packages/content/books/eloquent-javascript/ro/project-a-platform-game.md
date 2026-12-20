@@ -92,7 +92,7 @@ Metoda `trim` e folosită ca să ștergem spațiile albe de la începutul și de
 
 Așadar, `rows` conține un array de array-uri de caractere, rândurile planului. Din ele putem afla lățimea și înălțimea nivelului. Dar tot trebuie să separăm elementele care se mișcă de grila de fundal. Elementele care se mișcă le vom numi *actori*. Ei vor fi păstrați într-un array de obiecte. Fundalul va fi un array de array-uri de stringuri, care conțin tipuri de câmpuri precum `"empty"`, `"wall"` sau `"lava"`.
 
-Ca să creăm aceste array-uri, aplicăm `map` pe rânduri și apoi pe conținutul lor. Amintește-ți că `map` îi dă funcției de mapare indexul din array ca al doilea argument, ceea ce ne spune coordonatele x și y ale unui anumit caracter. Pozițiile din joc vor fi păstrate ca perechi de coordonate, colțul din stânga sus fiind 0,0, iar fiecare pătrat de fundal având înălțimea și lățimea de 1 unitate.
+Ca să creăm aceste array-uri, aplicăm map pe rânduri și apoi pe conținutul lor. Amintește-ți că `map` îi dă funcției de mapare indexul din array ca al doilea argument, ceea ce ne spune coordonatele x și y ale unui anumit caracter. Pozițiile din joc vor fi păstrate ca perechi de coordonate, colțul din stânga sus fiind 0,0, iar fiecare pătrat de fundal având înălțimea și lățimea de 1 unitate.
 
 Ca să interpreteze caracterele din plan, constructorul `Level` folosește obiectul `levelChars`, care, pentru fiecare caracter folosit în descrierile nivelurilor, conține un string dacă e un tip de fundal și o clasă dacă produce un actor. Când `type` e o clasă de actor, metoda ei statică `create` e folosită ca să creeze un obiect, care e adăugat în `startActors`, iar funcția de mapare returnează `"empty"` pentru acest pătrat de fundal.
 

@@ -118,7 +118,7 @@ This is the first line
 And this is the second
 ```
 
-Desigur, sunt situații în care vrei ca un backslash dintr-un string să fie doar un backslash, nu un cod special. Dacă două backslash-uri vin unul după altul, ele se contopesc și în valoarea stringului rezultat rămâne doar unul. Iată cum poate fi scris stringul „*A newline character is written like `"`\\n`"`.*” (adică „un caracter de linie nouă se scrie ca `"\n"`.”):
+Desigur, sunt situații în care vrei ca un backslash dintr-un string să fie doar un backslash, nu un cod special. Dacă două backslash-uri vin unul după altul, ele se contopesc și în valoarea stringului rezultat rămâne doar unul. Iată cum poate fi scris stringul „*A newline character is written like `"`\\n`"`.*” (adică „un caracter de linie nouă se scrie ca "\n".”):
 
 ```javascript
 "A newline character is written like \"\\n\"."

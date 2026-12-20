@@ -758,7 +758,7 @@ Poți parcurge array-urile folosind un fel special de buclă `for`: `for (let el
 console.log(sum(range(1, 10)));
 ```
 
-Scrie o funcție `range` care primește două argumente, `start` și `end`, și returnează un array care conține toate numerele de la `start` până la `end`, inclusiv `end`.
+Scrie o funcție `range` care primește două argumente, `start` și `end`, și returnează un array care conține toate numerele de la `start` până la `end` inclusiv.
 
 Apoi scrie o funcție `sum` care primește un array de numere și returnează suma acestor numere. Rulează programul de exemplu și vezi dacă returnează într-adevăr 55.
 

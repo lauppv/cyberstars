@@ -324,7 +324,7 @@ for (let power of powers(3)) {
 // → 27
 ```
 
-La început, când apelezi `powers`, funcția e înghețată la începutul ei. De fiecare dată când apelezi `next` pe iterator, funcția rulează până dă de o expresie `yield`, care o pune pe pauză și face ca valoarea dată de `yield` să devină următoarea valoare produsă de iterator. Când funcția se întoarce (cea din exemplu nu se întoarce niciodată), iteratorul a terminat.
+La început, când apelezi `powers`, funcția e înghețată la începutul ei. De fiecare dată când apelezi `next` pe iterator, funcția rulează până dă de o expresie `yield`, care o pune pe pauză și face ca valoarea dată (yielded) să devină următoarea valoare produsă de iterator. Când funcția se întoarce (cea din exemplu nu se întoarce niciodată), iteratorul a terminat.
 
 Scrierea iteratorilor e adesea mult mai ușoară când folosești funcții generator. Iteratorul pentru clasa `Group` (din exercițiul din [Capitolul 6](the-secret-life-of-objects.md#iterable-groups)) poate fi scris cu acest generator:
 
@@ -336,11 +336,11 @@ Group.prototype[Symbol.iterator] = function*() {
 };
 ```
 
-Nu mai e nevoie să creezi un obiect care să țină starea iterației. Generatoarele își salvează automat starea locală de fiecare dată când fac `yield`.
+Nu mai e nevoie să creezi un obiect care să țină starea iterației. Generatoarele își salvează automat starea locală de fiecare dată când fac yield.
 
-Astfel de expresii `yield` pot apărea doar direct în funcția generator însăși, nu și într-o funcție interioară pe care o definești în ea. Starea pe care o salvează un generator când face `yield` e doar mediul lui *local* și poziția în care a făcut `yield`.
+Astfel de expresii `yield` pot apărea doar direct în funcția generator însăși, nu și într-o funcție interioară pe care o definești în ea. Starea pe care o salvează un generator când face yield e doar mediul lui *local* și poziția în care a făcut yield.
 
-O funcție `async` e un tip special de generator. Produce un promise când e apelată, care e rezolvat când ea se întoarce (termină) și respins când aruncă o excepție. De fiecare dată când face `yield` (adică `await`) pe un promise, rezultatul acelui promise (o valoare sau o excepție aruncată) e rezultatul expresiei `await`.
+O funcție `async` e un tip special de generator. Produce un promise când e apelată, care e rezolvat când ea se întoarce (termină) și respins când aruncă o excepție. De fiecare dată când face yield (adică await) pe un promise, rezultatul acelui promise (o valoare sau o excepție aruncată) e rezultatul expresiei `await`.
 
 ## Un proiect artistic al ciorilor {#a-corvid-art-project}
 
@@ -404,7 +404,7 @@ function displayFrame(frame) {
 }
 ```
 
-Codul aplică `map` pe imaginile din `frame` (care e un array de array-uri cu date de afișare) ca să creeze un array de promise-uri de cereri. Apoi returnează un promise care le combină pe toate.
+Codul aplică map pe imaginile din `frame` (care e un array de array-uri cu date de afișare) ca să creeze un array de promise-uri de cereri. Apoi returnează un promise care le combină pe toate.
 
 Ca să se poată opri un video care rulează, procesul e învelit într-o clasă. Clasa are o metodă asincronă `play`, care returnează un promise ce se rezolvă abia când redarea e oprită din nou prin metoda `stop`.
 
@@ -521,7 +521,7 @@ Problema stă în operatorul `+=`, care ia valoarea *curentă* a lui `list` în 
 
 Dar între momentul în care instrucțiunea începe să se execute și momentul în care se termină, există un gol asincron. Expresia `map` rulează înainte să se fi adăugat ceva în listă, așa că fiecare dintre operatorii `+=` pornește de la un string gol și ajunge, când i se termină citirea din memoria de stocare, să seteze `list` la rezultatul adăugării liniei lui la stringul gol.
 
-Asta ar fi putut fi evitat ușor returnând liniile din promise-urile create cu `map` și apelând `join` pe rezultatul lui `Promise.all`, în loc să construiești lista modificând o variabilă. Ca de obicei, calcularea unor valori noi e mai puțin predispusă la erori decât modificarea valorilor existente.
+Asta ar fi putut fi evitat ușor returnând liniile din promise-urile create cu map și apelând `join` pe rezultatul lui `Promise.all`, în loc să construiești lista modificând o variabilă. Ca de obicei, calcularea unor valori noi e mai puțin predispusă la erori decât modificarea valorilor existente.
 
 ```javascript
 async function fileSizes(files) {
@@ -581,7 +581,7 @@ Dacă unul dintre fișierele din lista de fișiere are o greșeală de scriere �
 
 > [!TIP] Indicii
 >
-> Cea mai directă abordare pentru scrierea acestei funcții e să folosești un lanț de apeluri `then`. Primul promise e produs de citirea listei de fișiere jurnal. Primul callback poate împărți această listă și poate aplica `textFile` pe ea cu `map`, ca să obțină un array de promise-uri pe care să-l dea lui `Promise.all`. Poate returna obiectul returnat de `Promise.all`, ca orice returnează acesta să devină rezultatul valorii returnate de acest prim `then`.
+> Cea mai directă abordare pentru scrierea acestei funcții e să folosești un lanț de apeluri `then`. Primul promise e produs de citirea listei de fișiere jurnal. Primul callback poate împărți această listă și poate aplica `textFile` pe ea cu map, ca să obțină un array de promise-uri pe care să-l dea lui `Promise.all`. Poate returna obiectul returnat de `Promise.all`, ca orice returnează acesta să devină rezultatul valorii returnate de acest prim `then`.
 >
 > Acum avem un promise care returnează un array de fișiere jurnal. Putem apela din nou `then` pe el și putem pune acolo logica de numărare a marcajelor de timp. Ceva de genul:
 >
