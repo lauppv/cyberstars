@@ -8,7 +8,7 @@
 
 Un program mare e un program costisitor, și nu doar din cauza timpului în care îl construiești. Mărimea aduce aproape mereu complexitate, iar complexitatea îi încurcă pe programatori. La rândul lor, programatorii încurcați strecoară greșeli (*buguri*) în programe. Un program mare oferă apoi mult loc în care aceste buguri să se ascundă, așa că sunt greu de găsit.
 
-Hai să ne întoarcem pe scurt la ultimele două programe de exemplu din introducere. Primul se descurcă singur și are șase linii.
+Hai să ne întoarcem pe scurt la ultimele două programe de exemplu din introducere. Primul nu depinde de nimic din afară și are șase linii.
 
 ```javascript
 let total = 0, count = 1;
@@ -164,7 +164,7 @@ Un domeniu în care funcțiile de ordin superior strălucesc e prelucrarea datel
 
 Îți amintești de Unicode, sistemul care dă un număr fiecărui caracter din limba scrisă, din [Capitolul 1](values-types-and-operators.md#strings)? Cele mai multe dintre aceste caractere țin de un anumit sistem de scriere. Standardul conține 140 de sisteme de scriere diferite, dintre care 81 sunt folosite și azi, iar 59 sunt istorice.
 
-Deși eu pot citi cu ușurință doar caractere latine, apreciez faptul că oamenii scriu texte în cel puțin alte 80 de sisteme de scriere, multe dintre ele pe care nici măcar nu le-aș recunoaște. De exemplu, iată o mostră de scris de mână în tamilă:
+Deși eu pot citi cu ușurință doar caractere latine, apreciez faptul că oamenii scriu texte în cel puțin alte 80 de sisteme de scriere, iar pe multe dintre ele nici măcar nu le-aș recunoaște. De exemplu, iată o mostră de scris de mână în tamilă:
 
 ![Un vers scris de mână în tamilă. Caracterele sunt relativ simple și bine despărțite, dar complet diferite de cele latine.](pictures/tamil.png)
 
@@ -243,7 +243,7 @@ Un alt lucru obișnuit pe care îl faci cu array-urile e să calculezi din ele o
 
 Operația de ordin superior care reprezintă acest tipar se numește *reduce* (uneori i se spune și *fold*). Ea construiește o valoare luând, iar și iar, câte un element din array și combinându-l cu valoarea curentă. Când aduni numere, ai începe cu numărul zero și, pentru fiecare element, l-ai aduna la sumă.
 
-Parametrii lui `reduce` sunt, pe lângă array, o funcție de combinare și o valoare de început. Funcția aceasta e puțin mai puțin directă decât `filter` și `map`, așa că uită-te atent la ea:
+Parametrii lui `reduce` sunt, pe lângă array, o funcție de combinare și o valoare de început. Funcția aceasta e ceva mai greu de urmărit decât `filter` și `map`, așa că uită-te atent la ea:
 
 ```javascript
 function reduce(array, combine, start) {
@@ -335,7 +335,7 @@ console.log(Math.round(total / count));
 
 Totuși, e mai greu de văzut ce se calcula și cum. Și, pentru că rezultatele intermediare nu sunt reprezentate ca valori coerente, ar fi mult mai multă muncă să scoți ceva de genul `average` într-o funcție separată.
 
-Din punctul de vedere a ceea ce face efectiv calculatorul, cele două abordări sunt și ele destul de diferite. Prima va construi array-uri noi când rulează `filter` și `map`, pe când a doua calculează doar niște numere, deci face mai puțină muncă. De obicei îți poți permite abordarea ușor de citit, dar dacă prelucrezi array-uri uriașe, și o faci de multe ori, stilul mai puțin abstract ar putea merita pentru viteza în plus.
+Cât despre ce face efectiv calculatorul, și aici cele două abordări sunt destul de diferite. Prima va construi array-uri noi când rulează `filter` și `map`, pe când a doua calculează doar niște numere, deci face mai puțină muncă. De obicei îți poți permite abordarea ușor de citit, dar dacă prelucrezi array-uri uriașe, și o faci de multe ori, stilul mai puțin abstract ar putea merita pentru viteza în plus.
 
 ## Stringuri și coduri de caractere {#strings-and-character-codes}
 
@@ -459,7 +459,7 @@ Array-urile oferă câteva metode de ordin superior utile. Poți folosi `forEach
 
 ### Aplatizare {#flattening}
 
-Folosește metoda `reduce` împreună cu metoda `concat` ca să „aplatizezi” un array de array-uri într-un singur array, care are toate elementele array-urilor de la început.
+Folosește metoda `reduce` împreună cu metoda `concat` ca să „aplatizezi” un array de array-uri într-un singur array, care are toate elementele array-urilor inițiale.
 
 ### Bucla ta {#your-own-loop}
 
