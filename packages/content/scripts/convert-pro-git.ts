@@ -27,6 +27,7 @@ import remarkParse from 'remark-parse';
 import { unified } from 'unified';
 import type { Book, BookChapter, BookLessonLink } from '@cyberstars/shared/books';
 import { headingText, pictureId } from '../books.js';
+import { clearBook } from './bookConvert.js';
 
 const REPO = 'progit/progit2';
 const TAG = '2.1.450';
@@ -826,7 +827,7 @@ async function main() {
       lessons: lessonLinks(drafts, texts),
     };
 
-    fs.rmSync(OUT, { recursive: true, force: true });
+    clearBook(OUT);
     fs.mkdirSync(path.join(OUT, PICTURES), { recursive: true });
     fs.writeFileSync(path.join(OUT, 'book.json'), `${JSON.stringify(book, null, 2)}\n`);
     fs.writeFileSync(path.join(OUT, 'LICENSE.md'), LICENCE);
