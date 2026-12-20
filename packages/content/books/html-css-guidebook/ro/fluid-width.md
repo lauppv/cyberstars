@@ -66,7 +66,7 @@ La fel, proprietatea `min-width` pune o limită de jos pentru lățimea elementu
 
 ## Proprietăți pentru înălțime {#height-properties}
 
-La fel ca `width` și proprietățile înrudite cu ea, există proprietăți asemănătoare pentru înălțime: `height`, `max-height` și `min-height`, care se comportă toate cum te-ai aștepta. Totuși, proprietățile pentru înălțime trebuie folosite cu grijă, pentru că pot strica curgerea naturală a conținutului în jos pe pagină.
+La fel ca `width` și proprietățile înrudite cu ea, există proprietăți asemănătoare pentru înălțime: `height`, `max-height` și `min-height`, care se comportă toate cum te-ai aștepta. Totuși, proprietățile `height` trebuie folosite cu grijă, pentru că pot strica curgerea naturală a conținutului în jos pe pagină.
 
 ```demo
 {
