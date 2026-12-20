@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from 'react';
 import ReactMarkdown from 'react-markdown';
 import type { Components, Options } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import type { Element, ElementContent } from 'hast';
 import { HighlightedCode } from '../code/HighlightedCode';
@@ -72,17 +72,20 @@ function NoteTitle({ kind, children }: { kind: BookNoteKind; children: ReactNode
 
 // A link inside the book: whoever draws the text may take a plain click on it
 // (BookLinkContext), as the reader does to show another chapter beside this
-// one; a click with a key held, for a new tab, stays the browser's
+// one; a click with a key held, for a new tab, stays the browser's. A link to
+// a place on this page that the book's links did not make (a footnote and its
+// way back) keeps the page's query, so `?lang=en` stays
 function BookLink({
   href,
   children,
   ...rest
 }: { href: string; children?: ReactNode } & Omit<ComponentProps<'a'>, 'href'>) {
   const onLink = useContext(BookLinkContext);
+  const { search } = useLocation();
   return (
     <Link
       {...rest}
-      to={href}
+      to={href.startsWith('#') ? { search, hash: href } : href}
       onClick={(e) => {
         if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         if (onLink?.(href)) e.preventDefault();

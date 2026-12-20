@@ -146,6 +146,19 @@ describe('BookText', () => {
     expect(container.querySelector('section.footnotes')).toHaveTextContent('Its source.');
   });
 
+  it("keeps the page's query on a footnote and its way back", () => {
+    render(
+      <MemoryRouter initialEntries={['/books/a-book/one?lang=en']}>
+        <BookText text={'A fact[^1].\n\n[^1]: Its source.'} book="a-book" />
+      </MemoryRouter>,
+    );
+    const [mark, back] = screen.getAllByRole('link');
+    expect(mark).toHaveAttribute('href', '/books/a-book/one?lang=en#user-content-fn-1');
+    expect(back.getAttribute('href')).toMatch(
+      /^\/books\/a-book\/one\?lang=en#user-content-fnref-1/,
+    );
+  });
+
   it('reads $ as a dollar unless the book turns math on', () => {
     const { container, unmount } = draw('It costs $5 and $x^2$.');
     expect(container.textContent).toContain('$5 and $x^2$');
