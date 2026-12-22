@@ -1,0 +1,42 @@
+{
+  "title": "Controllere embedded cu C și Arduino",
+  "translators": [
+    "echipa CyberStars, cu ajutorul AI"
+  ],
+  "date": "2026-12-22",
+  "changes": "convertită în pagini web; referința Arduino, citată de pe arduino.cc, și fragmentele citate din documentația Atmel rămân în engleză",
+  "chapters": {
+    "introduction": "Introducere",
+    "course-introduction": "Introducere în curs",
+    "c-memory-organization": "Organizarea memoriei în C",
+    "c-language-basics": "Bazele limbajului C",
+    "c-basics-ii": "Bazele limbajului C, partea a II-a",
+    "c-storage-types-and-scope": "Tipuri de stocare și domeniu de vizibilitate în C",
+    "c-arrays-and-strings": "Array-uri și string-uri în C",
+    "c-conditionals-and-looping": "Condiții și bucle în C",
+    "c-pointers-and-addresses": "Pointeri și adrese în C",
+    "c-look-up-tables": "Tabele de căutare în C",
+    "c-structures": "Structuri în C",
+    "c-linked-lists": "Liste înlănțuite în C",
+    "c-memory": "Memoria în C",
+    "c-file-io": "Lucrul cu fișiere în C",
+    "c-command-line-args-and-more": "Argumente în linia de comandă și altele, în C",
+    "embedded-programming": "Programare embedded",
+    "hardware-architecture": "Arhitectura hardware",
+    "avr-atmega-328p-overview": "Privire de ansamblu asupra AVR ATmega 328P",
+    "include-and-define": "Bits & Pieces: #include și #define",
+    "digital-output-circuitry": "Bits & Pieces: Circuitul de ieșire digitală",
+    "digital-input-circuitry": "Bits & Pieces: Circuitul de intrare digitală",
+    "pinmode": "Bits & Pieces: pinMode()",
+    "digitalwrite": "Bits & Pieces: digitalWrite()",
+    "delay": "Bits & Pieces: delay()",
+    "digitalread": "Bits & Pieces: digitalRead()",
+    "analog-input-circuitry": "Bits & Pieces: Circuitul de intrare analogică",
+    "analogread": "Bits & Pieces: analogRead()",
+    "analogwrite": "Bits & Pieces: analogWrite()",
+    "timer-counters": "Bits & Pieces: Timere/numărătoare",
+    "interrupts": "Bits & Pieces: Întreruperi",
+    "atmega-328p-register-map": "Harta registrelor ATmega 328P",
+    "answers-to-selected-problems": "Răspunsuri la o parte din probleme"
+  }
+}
