@@ -1,0 +1,70 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "O denivelare mică",
+      "visible": true,
+      "scenario": {
+        "seconds": 12,
+        "devices": ["motors", "gyro"],
+        "gyro": {
+          "drift": 1.5,
+          "noise": 0.3
+        },
+        "hills": [
+          {
+            "x": 1.5,
+            "z": 2.5,
+            "r": 1.8,
+            "height": 0.3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 6,
+          "from": 0,
+          "to": 12,
+          "label": "Dusty privește tot timpul drept înainte"
+        },
+        {
+          "kind": "distance",
+          "min": 3,
+          "label": "Dusty trece de denivelare"
+        }
+      ]
+    },
+    {
+      "name": "Un deal în stânga",
+      "scenario": {
+        "seconds": 14,
+        "seed": 4,
+        "devices": ["motors", "gyro"],
+        "gyro": {
+          "drift": -1.5,
+          "noise": 0.3
+        },
+        "hills": [
+          {
+            "x": -3,
+            "z": 3,
+            "r": 3.6,
+            "height": 1.2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 8,
+          "from": 0,
+          "to": 14,
+          "label": "Un deal mai mare nu schimbă nimic"
+        }
+      ]
+    }
+  ]
+}

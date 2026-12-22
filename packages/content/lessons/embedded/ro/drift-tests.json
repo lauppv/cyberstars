@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "name": "Deriva e spre dreapta",
+      "visible": true,
+      "scenario": {
+        "seconds": 14,
+        "devices": ["motors", "gyro"],
+        "gyro": {
+          "drift": 5,
+          "noise": 0.5
+        }
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 7.9,
+          "label": "Dusty stă pe loc 8 secunde"
+        },
+        {
+          "kind": "heading",
+          "degrees": 90,
+          "within": 4,
+          "label": "Apoi se rotește 90 de grade"
+        }
+      ]
+    },
+    {
+      "name": "Deriva e spre stânga",
+      "scenario": {
+        "seconds": 14,
+        "seed": 5,
+        "devices": ["motors", "gyro"],
+        "gyro": {
+          "drift": -4.2,
+          "noise": 0.5
+        }
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 90,
+          "within": 4,
+          "label": "Alt giroscop are deriva în cealaltă parte, și Dusty se rotește tot 90 de grade"
+        }
+      ]
+    }
+  ]
+}

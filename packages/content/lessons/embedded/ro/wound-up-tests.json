@@ -1,0 +1,67 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "Butonul vine târziu",
+      "visible": true,
+      "scenario": {
+        "seconds": 16,
+        "devices": ["motors", "gyro", "button"],
+        "gyro": {
+          "drift": 1,
+          "noise": 0.2
+        },
+        "presses": [
+          {
+            "at": 8,
+            "for": 0.3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 7.9,
+          "label": "Dusty așteaptă butonul"
+        },
+        {
+          "kind": "heading",
+          "degrees": 40,
+          "within": 8,
+          "from": 11,
+          "to": 16,
+          "label": "După trei secunde Dusty privește la 40 de grade și rămâne așa"
+        }
+      ]
+    },
+    {
+      "name": "Butonul vine imediat",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["motors", "gyro", "button"],
+        "gyro": {
+          "drift": 1,
+          "noise": 0.2
+        },
+        "presses": [
+          {
+            "at": 1.2,
+            "for": 0.3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 40,
+          "within": 8,
+          "from": 5,
+          "to": 9,
+          "label": "Fără așteptare lungă funcționează ca înainte"
+        }
+      ]
+    }
+  ]
+}

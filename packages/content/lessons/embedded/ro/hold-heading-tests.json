@@ -1,0 +1,75 @@
+{
+  "cases": [
+    {
+      "name": "Un deal în dreapta",
+      "visible": true,
+      "scenario": {
+        "seconds": 14,
+        "devices": ["motors", "gyro"],
+        "gyro": {
+          "drift": 2,
+          "noise": 0.3
+        },
+        "hills": [
+          {
+            "x": 3,
+            "z": 3,
+            "r": 3.6,
+            "height": 1.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 8,
+          "from": 0,
+          "to": 14,
+          "label": "Dusty privește tot timpul drept înainte"
+        },
+        {
+          "kind": "distance",
+          "min": 3.8,
+          "label": "Dusty trece de deal"
+        }
+      ]
+    },
+    {
+      "name": "Un deal în stânga",
+      "visible": true,
+      "scenario": {
+        "seconds": 14,
+        "seed": 4,
+        "devices": ["motors", "gyro"],
+        "gyro": {
+          "drift": -1.5,
+          "noise": 0.3
+        },
+        "hills": [
+          {
+            "x": -3,
+            "z": 3,
+            "r": 3.6,
+            "height": 1.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 8,
+          "from": 0,
+          "to": 14,
+          "label": "Un deal pe partea cealaltă nu schimbă nimic"
+        },
+        {
+          "kind": "distance",
+          "min": 3.8,
+          "label": "Dusty trece de deal"
+        }
+      ]
+    }
+  ]
+}
