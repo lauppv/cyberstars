@@ -21,6 +21,7 @@ const PHRASING = new Set([
   'image',
   'html',
   'break',
+  'footnoteReference',
 ]);
 
 // The words of some text, in order: split at white space, with the layout's
@@ -63,8 +64,8 @@ function readerText(markdown: string, lines: boolean): string {
       pieces.push(node.title ?? '');
       return;
     }
-    // A line break in a table's cell
-    if (node.type === 'html') {
+    // A line break, in a table's cell or a paragraph
+    if (node.type === 'html' || node.type === 'break') {
       pieces.push(apart);
       return;
     }
