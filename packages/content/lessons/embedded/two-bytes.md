@@ -6,7 +6,7 @@ Omar: In two drawers? For one number?
 A register holds one byte, and a byte ends at 255. The gyroscope wants to say things like
 "1,204". So it cuts the number in two and puts one half in each drawer.
 
-### Hundreds and ones
+### Tens and ones
 
 You can do this with normal numbers too. Take 47 and cut it in two digits, 4 and 7. To put
 them together again, you say: the first one is worth ten times as much. 4 \* 10 + 7 = 47.
