@@ -4,7 +4,7 @@
 
 În acest tur începem să ne uităm la IO-ul digital. IO-ul digital ne va permite să citim starea unui pin de intrare și să producem un high sau un low logic la un pin de ieșire. Printre exemple se numără citirea stării unui întrerupător extern și pornirea și oprirea unui LED sau a unui motor.
 
-Dacă fiecare posibilă conexiune externă dintre un microcontroler și lumea exterioară ar avea firul ei dedicat, capsulele controllerelor ar avea un număr uriaș de pini. ATmega 328P de pe placa Uno are patru porturi de 8 biți plus conexiuni pentru alimentare, masă și altele asemenea, și totuși are doar 28 de pini fizici. Cum e posibil? Simplu, *multiplexăm* pinii, adică îi dăm fiecăruia mai multe utilizări. Dacă, de exemplu, ne-am uita la bitul 0 al portului IO B, el duce la un singur pin extern. Acest pin poate fi programat să se comporte fie în modul de intrare (citire), fie în modul de ieșire (scriere). În general, fiecare bit al unui port poate fi programat independent; unii ca intrare, alții ca ieșire, sau toți la fel. Evident, înainte să folosim un port, trebuie să-i spunem controllerului cum să se comporte acesta. În sistemul Arduino, asta se face de obicei printr-un apel la funcția de bibliotecă `pinMode()`. Iată descrierea funcției din referința online[^1]:
+Dacă fiecare posibilă conexiune externă dintre un microcontroler și lumea exterioară ar avea firul ei dedicat, capsulele controlerelor ar avea un număr uriaș de pini. ATmega 328P de pe placa Uno are patru porturi de 8 biți plus conexiuni pentru alimentare, masă și altele asemenea, și totuși are doar 28 de pini fizici. Cum e posibil? Simplu, *multiplexăm* pinii, adică îi dăm fiecăruia mai multe utilizări. Dacă, de exemplu, ne-am uita la bitul 0 al portului IO B, el duce la un singur pin extern. Acest pin poate fi programat să se comporte fie în modul de intrare (citire), fie în modul de ieșire (scriere). În general, fiecare bit al unui port poate fi programat independent; unii ca intrare, alții ca ieșire, sau toți la fel. Evident, înainte să folosim un port, trebuie să-i spunem controlerului cum să se comporte acesta. În sistemul Arduino, asta se face de obicei printr-un apel la funcția de bibliotecă `pinMode()`. Iată descrierea funcției din referința online[^1]:
 
 > **pinMode()**
 >
@@ -57,7 +57,7 @@ Deci, mai întâi ar trebui să gândim în termeni de număr de pin Arduino, nu
 
 *Figura 21.2, definițiile pinilor Arduino Uno*
 
-Convenția de nume este destul de logică, dar nu chiar perfectă. Observă că notațiile de la A0 la A5 sunt pentru intrările analogice, iar restul sunt pentru IO digital. A0 până la A5 sunt, de fapt, constante globale predefinite, care corespund unor valori numerice (de exemplu, A0 este 14 pe Uno; vezi fișierul pins_arduino.h pentru detalii). Trebuie spus și că aceste canale analogice sunt doar de intrare. Controllerul nu poate produce singur tensiuni analogice care variază continuu. Asta nu înseamnă că e imposibil să obții control analogic, ci doar că va cere ceva mai multă muncă (cum vom vedea destul de curând).
+Convenția de nume este destul de logică, dar nu chiar perfectă. Observă că notațiile de la A0 la A5 sunt pentru intrările analogice, iar restul sunt pentru IO digital. A0 până la A5 sunt, de fapt, constante globale predefinite, care corespund unor valori numerice (de exemplu, A0 este 14 pe Uno; vezi fișierul pins_arduino.h pentru detalii). Trebuie spus și că aceste canale analogice sunt doar de intrare. Controlerul nu poate produce singur tensiuni analogice care variază continuu. Asta nu înseamnă că e imposibil să obții control analogic, ci doar că va cere ceva mai multă muncă (cum vom vedea destul de curând).
 
 Practic vorbind, convenția de nume a pinilor nu e chiar atât de rea, pentru că pinii sunt etichetați direct pe placă, vezi Figura 21.3.
 
@@ -69,7 +69,7 @@ De exemplu, chiar deasupra logo-ului Arduino Uno poți zări un „8” lângă 
 pinMode( 8, OUTPUT );
 ```
 
-OK, dar dacă folosim acest controller într-un sistem care nu e Arduino? Și există o cale mai rapidă de a face asta (ca execuție a codului)? Să ne uităm la codul acestei funcții. Se găsește într-un fișier numit wiring_digital.c. Iată bucățile relevante (ușor modificate, ca unele părți să fie puțin mai clare):
+OK, dar dacă folosim acest controler într-un sistem care nu e Arduino? Și există o cale mai rapidă de a face asta (ca execuție a codului)? Să ne uităm la codul acestei funcții. Se găsește într-un fișier numit wiring_digital.c. Iată bucățile relevante (ușor modificate, ca unele părți să fie puțin mai clare):
 
 ```c
 void pinMode(uint8_t pin, uint8_t mode)
@@ -138,7 +138,7 @@ const uint16_t PROGMEM port_to_mode_PGM[] = {
 };
 ```
 
-`pgm_read_word` este o funcție specială, folosită pentru a citi valori din spațiul de program, nu din spațiul normal de date (ține minte, acest controller folosește o arhitectură Harvard, cu memorie separată).
+`pgm_read_word` este o funcție specială, folosită pentru a citi valori din spațiul de program, nu din spațiul normal de date (ține minte, acest controler folosește o arhitectură Harvard, cu memorie separată).
 
 Rezultatul final este că vom primi înapoi adresa registrului de direcție a datelor de care avem nevoie, iar pe acesta trebuie să-l accesăm ca să stabilim modul de intrare sau de ieșire.
 

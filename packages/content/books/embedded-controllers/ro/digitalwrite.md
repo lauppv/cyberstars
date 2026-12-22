@@ -99,7 +99,7 @@ Să-l desfacem bucată cu bucată, bit cu bit. După declarațiile inițiale de 
 	if (port == NOT_A_PIN) return;
 ```
 
-Controllerele din seria AVR, ca majoritatea controllerelor, conțin timere/numărătoare interne. Acestea îi permit controllerului să cronometreze precis evenimente sau să producă semnale sub formă de pulsuri (mai exact, modulare în lățime a pulsurilor). Sistemul Arduino preconfigurează cu timere șase dintre ieșirile disponibile, pentru a fi folosite cu funcția `analogWrite()`. Cum nu toți pinii au această posibilitate, trebuie să traducem pinul Arduino într-un timer asociat, cu funcția `digitalPinToTimer()`. Vom privi mai îndeaproape timerele mai târziu, dar deocamdată e important doar să înțelegi că orice timer asociat trebuie oprit înainte să putem folosi funcția noastră de bază de scriere digitală.
+Controlerele din seria AVR, ca majoritatea controlerelor, conțin timere/numărătoare interne. Acestea îi permit controlerului să cronometreze precis evenimente sau să producă semnale sub formă de pulsuri (mai exact, modulare în lățime a pulsurilor). Sistemul Arduino preconfigurează cu timere șase dintre ieșirile disponibile, pentru a fi folosite cu funcția `analogWrite()`. Cum nu toți pinii au această posibilitate, trebuie să traducem pinul Arduino într-un timer asociat, cu funcția `digitalPinToTimer()`. Vom privi mai îndeaproape timerele mai târziu, dar deocamdată e important doar să înțelegi că orice timer asociat trebuie oprit înainte să putem folosi funcția noastră de bază de scriere digitală.
 
 ```c
 	if (timer != NOT_ON_TIMER)	turnOffPWM( timer );

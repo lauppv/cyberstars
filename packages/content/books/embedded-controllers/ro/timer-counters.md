@@ -43,7 +43,7 @@ Cele două registre de control (`TCCRnA/B`) indică modul de funcționare. Regis
 
 *Figura 28.5, registrul TCCR2B (Atmel 2014)*
 
-Primele lucruri care ne interesează sunt biții `CS`. Aceștia sunt biții de prescalare a ceasului (Clock preScale) și permit perioade mai lungi ale timer-ului, împărțind ceasul sistemului înainte ca el să ajungă la numărător. De exemplu, dacă controllerul rulează la 16 MHz, fiecare tact de ceas reprezintă 1/16 MHz, adică 62,5 nanosecunde. Numărarea de la 0 la 255 ar da o întârziere maximă de numai 62,5 nanosecunde ori 256, adică 16 microsecunde. Dacă prescaler-ul (divizorul de frecvență) e setat la opt, fiecare tact se lungește de opt ori, ceea ce dă o întârziere maximă de 128 de microsecunde în acest exemplu. Setările de prescaler pentru TC2 apar în Figura 28.6.
+Primele lucruri care ne interesează sunt biții `CS`. Aceștia sunt biții de prescalare a ceasului (Clock preScale) și permit perioade mai lungi ale timer-ului, împărțind ceasul sistemului înainte ca el să ajungă la numărător. De exemplu, dacă controlerul rulează la 16 MHz, fiecare tact de ceas reprezintă 1/16 MHz, adică 62,5 nanosecunde. Numărarea de la 0 la 255 ar da o întârziere maximă de numai 62,5 nanosecunde ori 256, adică 16 microsecunde. Dacă prescaler-ul (divizorul de frecvență) e setat la opt, fiecare tact se lungește de opt ori, ceea ce dă o întârziere maximă de 128 de microsecunde în acest exemplu. Setările de prescaler pentru TC2 apar în Figura 28.6.
 
 | CS22 | CS21 | CS20 | Împarte la |
 | --- | --- | --- | --- |

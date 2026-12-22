@@ -4,7 +4,7 @@
 
 Când programezi în C, ajută să știi măcar câte ceva despre cum funcționează pe dinăuntru sistemele de calcul simple. Pentru că C tinde să fie „aproape de metal”, vei înțelege mai ușor felul în care se fac anumite lucruri și de ce sunt preferate unele tehnici de programare.
 
-Mai întâi, să restrângem puțin domeniul: vom studia doar un sistem destul de simplu, genul pe care l-ai putea vedea într-o aplicație embedded. Asta înseamnă un procesor de bază și memorie cu semiconductori. Nu ne batem capul cu unități de disc, monitoare și așa mai departe. Detaliile despre arhitectura controllerului, hardware-ul memoriei și circuitele interne de intrare/ieșire sunt tratate în capitolele următoare.
+Mai întâi, să restrângem puțin domeniul: vom studia doar un sistem destul de simplu, genul pe care l-ai putea vedea într-o aplicație embedded. Asta înseamnă un procesor de bază și memorie cu semiconductori. Nu ne batem capul cu unități de disc, monitoare și așa mai departe. Detaliile despre arhitectura controlerului, hardware-ul memoriei și circuitele interne de intrare/ieșire sunt tratate în capitolele următoare.
 
 ## 2.2 Curs introductiv de măruntaie {#22-guts-101}
 

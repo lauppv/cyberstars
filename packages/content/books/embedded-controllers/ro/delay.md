@@ -326,7 +326,7 @@ void delayMicroseconds(unsigned int us)
 
 *Figura 23.7, codul delayMicroseconds*
 
-Problema majoră cu folosirea lui `delay()` e menționată în documentația lui online, și anume că, în timpul unei bucle de așteptare activă, nu se poate face nicio altă treabă. Controllerul practic „se învârte în gol”. O cale mai eficientă de a întârzia e să folosești direct funcția `millis()`. Ideea de bază e să verifici timpul cu `millis()` și apoi să faci ce ai de făcut în interiorul unei bucle, verificând la fiecare iterație cât timp a trecut. Iată un fragment de cod ca exemplu.
+Problema majoră cu folosirea lui `delay()` e menționată în documentația lui online, și anume că, în timpul unei bucle de așteptare activă, nu se poate face nicio altă treabă. Controlerul practic „se învârte în gol”. O cale mai eficientă de a întârzia e să folosești direct funcția `millis()`. Ideea de bază e să verifici timpul cu `millis()` și apoi să faci ce ai de făcut în interiorul unei bucle, verificând la fiecare iterație cât timp a trecut. Iată un fragment de cod ca exemplu.
 
 ```c
 	unsigned long currentMillis, previousMillis, intervalToWait;
