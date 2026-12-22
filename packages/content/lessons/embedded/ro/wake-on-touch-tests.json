@@ -1,0 +1,103 @@
+{
+  "cases": [
+    {
+      "name": "Două vizite",
+      "visible": true,
+      "scenario": {
+        "seconds": 20,
+        "devices": ["button", "led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.4,
+            "r": 0.3
+          }
+        ],
+        "power": {
+          "capacity": 0.2083
+        },
+        "presses": [
+          {
+            "at": 4,
+            "for": 0.8
+          },
+          {
+            "at": 12,
+            "for": 1.0
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Sunt bine\nSunt bine",
+          "label": "O apăsare, un răspuns"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 4.3,
+          "level": 1,
+          "label": "Lampa se aprinde"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 4.7,
+          "to": 11.9,
+          "label": "După o jumătate de secundă e iar întuneric"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 4.7,
+          "to": 11.9,
+          "label": "O apăsare, un pas"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty nu atinge stânca"
+        },
+        {
+          "kind": "battery",
+          "min": 0.3,
+          "label": "Rămân cel puțin 30 de procente din baterie"
+        }
+      ]
+    },
+    {
+      "name": "Nu vine nimeni",
+      "scenario": {
+        "seconds": 10,
+        "devices": ["button", "led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.4,
+            "r": 0.3
+          }
+        ],
+        "power": {
+          "capacity": 0.005
+        }
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "",
+          "label": "Dusty nu spune nimic când nu apasă nimeni"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "label": "Dusty nu se mișcă"
+        },
+        {
+          "kind": "battery",
+          "min": 0.7,
+          "label": "Și nu consumă aproape nimic"
+        }
+      ]
+    }
+  ]
+}

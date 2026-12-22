@@ -1,0 +1,62 @@
+{
+  "cases": [
+    {
+      "name": "Toată noaptea",
+      "visible": true,
+      "scenario": {
+        "seconds": 11,
+        "devices": ["led"],
+        "power": {
+          "capacity": 0.012
+        }
+      },
+      "checks": [
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 1.02,
+          "high": 0.02,
+          "from": 1.5,
+          "within": 0.03,
+          "label": "Lampa clipește o dată pe secundă, timp de 20 ms"
+        },
+        {
+          "kind": "serial",
+          "output": "5\n10",
+          "label": "Dusty numără secundele în care a dormit"
+        },
+        {
+          "kind": "battery",
+          "min": 0.5,
+          "label": "Rămâne mai mult de jumătate din baterie"
+        }
+      ]
+    },
+    {
+      "name": "Bună dimineața",
+      "visible": true,
+      "scenario": {
+        "seconds": 19,
+        "devices": ["led", "motors"]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "5\n10\n15",
+          "label": "Dusty numără toate cele 15 secunde"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 15,
+          "label": "Dusty stă parcat toată noaptea"
+        },
+        {
+          "kind": "distance",
+          "min": 1.5,
+          "label": "Când se termină noaptea, Dusty pleacă la drum"
+        }
+      ]
+    }
+  ]
+}

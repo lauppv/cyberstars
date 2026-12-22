@@ -1,0 +1,48 @@
+{
+  "cases": [
+    {
+      "name": "Parchează, clipește și dormi",
+      "visible": true,
+      "scenario": {
+        "seconds": 20,
+        "devices": ["led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2,
+            "r": 0.5
+          }
+        ],
+        "power": {
+          "capacity": 0.2389
+        }
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 0.5,
+          "label": "Dusty merge la adăpost"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 1.2,
+          "label": "Dusty stă parcat toată noaptea"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 1,
+          "high": 0.1,
+          "from": 1.5,
+          "label": "Lampa clipește o dată pe secundă, timp de 100 ms"
+        },
+        {
+          "kind": "battery",
+          "min": 0.1,
+          "label": "Bateria ține toată noaptea și mai rămân 10 procente"
+        }
+      ]
+    }
+  ]
+}
