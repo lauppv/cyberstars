@@ -1,0 +1,42 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "Un metru",
+      "visible": true,
+      "scenario": {
+        "seconds": 6,
+        "devices": ["motors", "wheelCounters"]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 0.95,
+          "max": 1.2,
+          "label": "Dusty merge cam un metru și se oprește"
+        },
+        {
+          "kind": "serial",
+          "output": "25",
+          "label": "Dusty trimite numărul de pulsuri"
+        }
+      ]
+    },
+    {
+      "name": "Discuri cu 30 de fante",
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors", "wheelCounters"],
+        "wheelPulses": 30
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 0.64,
+          "max": 0.85,
+          "label": "Cu mai multe fante pe discuri, cele 25 de pulsuri vin mai repede și Dusty se oprește mai repede"
+        }
+      ]
+    }
+  ]
+}

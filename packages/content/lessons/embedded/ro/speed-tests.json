@@ -1,0 +1,52 @@
+{
+  "cases": [
+    {
+      "name": "Partea lentă",
+      "visible": true,
+      "scenario": {
+        "seconds": 3.5,
+        "devices": ["motors", "wheelCounters"]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 35,
+          "within": 4.5,
+          "label": "Cu puterea 100, Dusty merge cu aproximativ 35 cm/s"
+        }
+      ]
+    },
+    {
+      "name": "Partea rapidă",
+      "visible": true,
+      "scenario": {
+        "seconds": 8.5,
+        "devices": ["motors", "wheelCounters"]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 70.6,
+          "within": 5,
+          "label": "Cu puterea 200, Dusty merge cu aproximativ 70 cm/s"
+        }
+      ]
+    },
+    {
+      "name": "Discuri cu 40 de fante",
+      "scenario": {
+        "seconds": 3.5,
+        "devices": ["motors", "wheelCounters"],
+        "wheelPulses": 40
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 70.6,
+          "within": 5,
+          "label": "Viteza vine din pulsuri: de două ori mai multe fante o fac de două ori mai mare"
+        }
+      ]
+    }
+  ]
+}
