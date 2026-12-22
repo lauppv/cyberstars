@@ -144,18 +144,16 @@ beforeEach(async () => {
 });
 
 describe('the Books page', () => {
-  it('shows every book by course, in the order of the courses', async () => {
+  it('shows every book in one grid, in the order of the courses, each naming its own', async () => {
     open('/books');
-    const headings = await screen.findAllByRole('heading', { level: 2 });
-    expect(headings.map((h) => h.textContent)).toEqual([
-      'Python',
-      'Linux',
-      'Embedded Programming',
-      'unknown-course',
+    await screen.findByRole('link', { name: /Book py-book/ });
+    const covers = within(screen.getByRole('list')).getAllByRole('link');
+    expect(covers.map((a) => [a.getAttribute('href'), a.textContent])).toEqual([
+      ['/books/py-book', 'PythonBook py-bookAda, Grace'],
+      ['/books/linux-book', 'LinuxBook linux-bookAda, Grace'],
+      ['/books/rover-book', 'Embedded ProgrammingBook rover-bookAda, Grace'],
+      ['/books/odd-book', 'unknown-courseBook odd-bookAda, Grace'],
     ]);
-    const link = screen.getByRole('link', { name: /Book py-book/ });
-    expect(link).toHaveAttribute('href', '/books/py-book');
-    expect(link).toHaveTextContent('Ada, Grace');
   });
 
   it('hides the book of a course in preview', async () => {

@@ -12,7 +12,6 @@ import { Topbar } from '../../components/layout/Topbar';
 import { PageContainer, PageLoading } from '../../components/layout/PageContainer';
 import { EmptyState } from '../../components/ui/EmptyState';
 import { useAuth } from '../../context/AuthContext';
-import { courseTitle } from '../../constants/courses';
 import { NotFoundPage } from '../NotFoundPage';
 import { BookCover } from './BookCover';
 import { localizeBook, siteTranslation } from './bookLanguage';
@@ -27,17 +26,16 @@ const COURSE_ORDER: readonly string[] = [
   ...EMBEDDED_COURSE_KEYS,
 ];
 
-function byCourse(books: BookIndex): [string, BookIndex][] {
-  const groups = new Map<string, BookIndex>();
-  for (const book of books) groups.set(book.course, [...(groups.get(book.course) ?? []), book]);
+// The books in the order of their courses, a course's own staying as they come
+function inCourseOrder(books: BookIndex): BookIndex {
   const rank = (course: string) => {
     const i = COURSE_ORDER.indexOf(course);
     return i === -1 ? COURSE_ORDER.length : i;
   };
-  return [...groups].sort(([a], [b]) => rank(a) - rank(b));
+  return [...books].sort((a, b) => rank(a.course) - rank(b.course));
 }
 
-// /books: a cover per book, grouped by course
+// /books: a cover per book, all in one grid
 export function BooksPage() {
   const { t, i18n } = useTranslation();
   const { user, isLoading } = useAuth();
@@ -64,26 +62,15 @@ export function BooksPage() {
         ) : state.books.length === 0 ? (
           <EmptyState icon={BookMarked} title={t('books.none')} />
         ) : (
-          <div className="books-shelves">
-            {byCourse(state.books).map(([course, books]) => (
-              <section key={course} aria-labelledby={`books-${course}`}>
-                <h2 id={`books-${course}`} className="section-label">
-                  {courseTitle(course, t)}
-                </h2>
-                <ul className="books-shelf">
-                  {books.map((book) => (
-                    <li key={book.name}>
-                      <Link to={`/books/${book.name}`} className="books-item">
-                        <BookCover
-                          book={localizeBook(book, siteTranslation(book, i18n.language))}
-                        />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
+          <ul className="books-grid">
+            {inCourseOrder(state.books).map((book) => (
+              <li key={book.name}>
+                <Link to={`/books/${book.name}`} className="books-item">
+                  <BookCover book={localizeBook(book, siteTranslation(book, i18n.language))} />
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
       </PageContainer>
     </>

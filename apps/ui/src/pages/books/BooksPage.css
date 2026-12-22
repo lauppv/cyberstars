@@ -1,15 +1,8 @@
-/* ===== The Books page: a shelf of covers per course ===== */
-.books-shelves {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-}
-
-.books-shelf {
+/* ===== The Books page: every cover in one grid ===== */
+.books-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 24px 20px;
-  margin-top: 12px;
 }
 
 .books-item {
@@ -51,6 +44,15 @@
     var(--surface);
   transition: border-color 0.15s;
   overflow: hidden;
+}
+
+.book-cover-course {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--text2);
 }
 
 .book-cover-title {
