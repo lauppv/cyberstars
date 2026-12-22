@@ -1182,8 +1182,33 @@ export function auditEmbeddedSpec(spec: EmbeddedTestsSpec): string[] {
   return messages;
 }
 
+// A serial check's text without its words: the numbers on each of its lines
+function serialShape(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(serialShape);
+  if (!value || typeof value !== 'object') return value;
+  const entries = Object.entries(value).map(([key, v]) => [key, serialShape(v)]);
+  const copy = Object.fromEntries(entries) as Record<string, unknown>;
+  if (copy.kind === 'serial' && typeof copy.output === 'string') {
+    copy.output = copy.output.split('\n').map((line) => line.match(/-?\d+(\.\d+)?/g) ?? []);
+  }
+  return copy;
+}
+
+// A RO embedded spec with a RO solution of its own checks what the English one
+// checks, on the same run: only its names, its labels and the words its sketch
+// prints are in Romanian. Null when it does.
+export function sameEmbeddedChecks(
+  english: EmbeddedTestsSpec,
+  romanian: EmbeddedTestsSpec,
+): string | null {
+  const shape = (spec: EmbeddedTestsSpec) => JSON.stringify(serialShape(withoutWords(spec)));
+  return shape(english) === shape(romanian)
+    ? null
+    : 'tests differ from the English ones in more than names, labels and printed words';
+}
+
 // Every embedded course's tested lessons: a solution, the spec's shape, and
-// a RO spec, on its own RO solution or with only the English one's words changed
+// a RO spec, which may change only the words of the English one
 function checkEmbeddedCourses(problems: Problem[]): void {
   for (const courseKey of EMBEDDED_COURSE_KEYS) {
     const baseDir = contentDir(courseKey);
@@ -1224,6 +1249,10 @@ function checkEmbeddedCourses(problems: Problem[]): void {
               slug,
               message: `ro/${slug}: fix differs from the English tests'`,
             });
+          }
+          if (!english) {
+            const message = sameEmbeddedChecks(read(baseDir), spec);
+            if (message) problems.push({ courseKey, slug, message: `ro/${slug}: ${message}` });
           }
         }
       }

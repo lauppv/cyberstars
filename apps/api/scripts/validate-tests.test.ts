@@ -14,6 +14,7 @@ import {
   MAX_CASES,
   MAX_WEB_CASES,
   sameButWords,
+  sameEmbeddedChecks,
 } from './validate-tests.js';
 import type { WebTestsSpec } from '@cyberstars/shared/webTests';
 import type { EmbeddedTestsSpec } from '@cyberstars/shared/embeddedTests';
@@ -590,6 +591,37 @@ describe('sameButWords', () => {
     const base = write(english);
     fs.rmSync(path.join(base, 'page-tests.json'));
     expect(sameButWords(base, path.join(base, 'ro'), 'page')).toMatch(/no English tests file/);
+  });
+});
+
+// A RO sketch of its own may print Romanian words, so its spec may expect them
+describe('sameEmbeddedChecks', () => {
+  const spec = (name: string, label: string, output: string, seconds = 5) =>
+    ({
+      cases: [
+        {
+          name,
+          visible: true,
+          scenario: { seconds, devices: ['motors'] },
+          checks: [{ kind: 'serial', output, label }],
+        },
+      ],
+    }) as unknown as EmbeddedTestsSpec;
+  const english = spec('The report', 'One report', 'Battery: 87%\nDone');
+
+  it('passes a spec with its names, labels and printed words in Romanian', () => {
+    const romanian = spec('Raportul', 'Un singur raport', 'Baterie: 87%\nGata');
+    expect(sameEmbeddedChecks(english, romanian)).toBeNull();
+  });
+
+  it('refuses another number, a missing line or another run', () => {
+    for (const romanian of [
+      spec('Raportul', 'Un singur raport', 'Baterie: 78%\nGata'),
+      spec('Raportul', 'Un singur raport', 'Baterie: 87%'),
+      spec('Raportul', 'Un singur raport', 'Baterie: 87%\nGata', 6),
+    ]) {
+      expect(sameEmbeddedChecks(english, romanian)).toMatch(/more than names, labels/);
+    }
   });
 });
 
