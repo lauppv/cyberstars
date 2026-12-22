@@ -66,13 +66,12 @@ English is the source; Romanian is optional and can come later, since a missing 
 
 The almanac is plain JSON in `apps/ui/public/almanac/`, served as it is. The shapes are in `packages/shared/almanac.ts`.
 
-A new article touches five files, six with a Romanian text:
+A new article touches three files, four with a Romanian text:
 
 1. `articles/<slug>.json`: the whole article. The slug is the title in lowercase words joined by dashes (`the-first-computer-bug`). It is also the file name and the article's address, `/almanac/<slug>`.
-2. `index.json`: the article's card at the end of the list, with the same fields except `fullText`. The almanac list, its topic filter, the read of the day and the article's page for search engines all come from here.
-3. `slugs.json`: the slug at the end. A student's dashboard picks its three almanac reads from here.
-4. `ro/index.json`: the card again, in Romanian or copied in English. Romanian readers get this list instead of `index.json`, so a card missing here hides the article from them, even if there is no Romanian text.
-5. `ro/articles/<slug>.json` (optional): the Romanian article, with the same slug. Without it, Romanian readers get the English one.
+2. `index.json`: the article's card at the end of the list, with the same fields except `fullText`. The almanac list, its topic filter, the read of the day, the dashboard's three stories and the article's page for search engines all come from here.
+3. `ro/index.json`: the card again, in Romanian or copied in English. Romanian readers get this list instead of `index.json`, so a card missing here hides the article from them, even if there is no Romanian text.
+4. `ro/articles/<slug>.json` (optional): the Romanian article, with the same slug. Without it, Romanian readers get the English one.
 
 The fields:
 
@@ -81,7 +80,7 @@ The fields:
 - `title`, `excerpt`: the card's title and its one to three sentences, at most 125 characters.
 - `fullText`: the article, with an empty line (`\n\n`) between paragraphs. About 400 words, in short sentences and simple words: somebody who is still learning English should be able to read it. Explain a technical word the first time it comes up.
 - `readTime`: the words divided by 150, in minutes (`3 min`). The dashboard shows it.
-- `photo` (optional): a real picture under a free licence, saved as `photos/<name>.webp` (at most 1200px wide). `src` is its address, `alt` what it shows (translated in `ro/`), `credit` its author, `source` the page it comes from, `license` and `licenseUrl` its licence, and `focus` the part a card keeps when it crops it (`50% 25%` for a portrait). Show only what the article is about. Without one, the card has no picture.
+- `photo` (optional): a real picture under a free licence, saved as `photos/<name>.webp` (at most 1200px wide). `src` is its address, `alt` what it shows (translated in `ro/`), `credit` its author, `source` the page it comes from, `license` and `licenseUrl` its licence, and `focus` the part a card keeps when it crops it (`50% 25%` for a portrait). Show only what the article is about. Without one, the card has no picture, and the article is never the read of the day or on the dashboard.
 
 A fun fact goes at the end of `funFacts` in `extras.json`: `text` (one to three short sentences) and `src` (who and when). A quote goes at the end of `quotes`: `text`, `author` and `context` (when and where). Put the same item at the same place in `ro/extras.json`: Romanian readers get only that file, so an item missing there never shows in Romanian. Add only what is true, in your own words, and link the source in the PR, for an article too: every fact in it needs one.
 
