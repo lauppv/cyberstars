@@ -23,7 +23,7 @@ npm run dev                   # migrates, seeds, serves the app on :5173 and the
 
 - The password must match `DB_PASSWORD` and `DATABASE_URL` in `.env` (`change-me` by default).
 - On macOS use `psql postgres` instead of `sudo -u postgres psql`. On Linux your user must be in the `docker` group.
-- Without the sandbox image everything works except the Linux terminal lessons.
+- Each sandbox image serves its own courses, and the rest works without it: the Linux one the Linux and Git lessons, the web one Run Tests on Web Development lessons, the embedded one the Embedded Programming lessons.
 - Run every npm script from the repo root.
 
 ## Where things are
@@ -50,9 +50,68 @@ npm run dev                   # migrates, seeds, serves the app on :5173 and the
 - Next to the tests, keep variants in `packages/content/variants/<course>/<slug>/`: `accept-*` must pass, `reject-*` (hardcoded output, a near miss, the right output without the taught construct) must fail. Add a reject for every construct the lesson requires.
 - An algorithm challenge states its input limits (`1 <= N <= 200`), and every test case stays within them.
 - Check with `npm run validate:tests` and `npm run check:tests <course>/<slug>` (the real judge, in Docker). CI runs it on the lessons a PR changes.
-- An Embedded Programming lesson is checked the same way, in its own image: build it once (`docker build -t cyberstars-embedded-sandbox apps/api/src/runtimes/embedded-sandbox`), then `npm run check:tests embedded/<slug>`. Besides the solution and the variants (`accept-*.ino`, `reject-*.ino`), it grades the starter, which must build and fail. A "fix it" lesson has `"fix": true` in its tests, and its solution may change at most three lines of the starter.
+- An Embedded Programming lesson has more files than these: see [Embedded lessons](#embedded-lessons).
 
 Formats (tests, hidden parts, step-by-step visuals, multi-language courses) are in [ARCHITECTURE.md](ARCHITECTURE.md#lesson-format). Copy an existing lesson when in doubt.
+
+### Embedded lessons
+
+In Embedded Programming the student writes C for an Arduino Uno, and an emulated board drives Dusty, a rover on Mars. A lesson is judged on what the pins and the rover did, never on the text of the code.
+
+These are the files of a lesson, in `packages/content/lessons/embedded/`. `blink` is a short one to copy.
+
+| File                   | What it holds                                                                                                      |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `<slug>.md`            | The text: the rover's problem, the idea, an example, `## Mission: ...`, the expected result and a `found-in` block |
+| `<slug>-code.md`       | The starter: the sketch alone, no code fence. It must build and fail the tests                                     |
+| `<slug>-solution.md`   | A solution, in one ` ```cpp ` block                                                                                |
+| `<slug>-setup.json`    | The world the student's Run plays in: how many seconds, which parts are wired, where the rocks are                 |
+| `<slug>-tests.json`    | The cases the judge runs, each with a world of its own and what must happen in it                                  |
+| `ro/` (can come later) | The Romanian text, starter, solution and tests. The setup is shared                                                |
+
+To add one:
+
+1. Write the files. The course doesn't explain what a variable or a loop is, and a lesson uses nothing that a later lesson teaches. The example in the text is never the mission.
+2. Register it in `packages/content/curriculum.ts`: a line in `lessons`, with `hasCodeFile: true`, and its slug in a part of `courseParts.embedded`. The `sortOrder` numbers have no gaps, so a lesson in the middle moves every lesson after it by one, and then `PART_STARTS` in `packages/shared/constants.ts` changes too.
+3. Add its Romanian title to `packages/content/curriculum-ro.ts`, even if the text has no translation yet.
+4. Run `npm run dev` and open `/lesson/embedded/<slug>`. Run plays your setup and Run Tests asks the judge.
+5. Write the variants, then check everything:
+
+```bash
+npm run validate:tests
+npm run check:tests embedded/<slug>
+npx vitest run packages/content lessonEmbeddedBlocks
+```
+
+A part always sits on the same pins. The setup and every test case name the parts they need in `devices`:
+
+| Part in `devices`                             | Pins                                                                     |
+| --------------------------------------------- | ------------------------------------------------------------------------ |
+| `motors`                                      | 4 and 7 direction, 5 and 6 speed (left, right)                           |
+| `led`                                         | 13                                                                       |
+| `button`                                      | 12, needs `INPUT_PULLUP`                                                 |
+| `bumper`                                      | 8, needs `INPUT_PULLUP`                                                  |
+| `distanceSensor`                              | 9 TRIG, 10 ECHO                                                          |
+| `wheelCounters`                               | 2 left, 3 right                                                          |
+| `lightSensor`, `temperatureSensor`, `battery` | A0, A1, A2                                                               |
+| `lineSensor`                                  | A3                                                                       |
+| `gyro`                                        | A4 SDA, A5 SCL                                                           |
+| always there                                  | 0 and 1, the serial line to base (`Serial`), so it isn't named as a part |
+
+Tests:
+
+- A case has a `name`, a `scenario` (written like the setup, its fields in `packages/embedded-sim/src/scenario.ts`) and `checks`. Each check has a `kind` and a `label`, the sentence the student reads when it fails.
+- The kinds are `level`, `blink`, `duty` and `neverHigh` for a pin, `serial` and `number` for what was printed, `distance`, `reach`, `heading`, `noCrash` and `line` for the rover, and `battery`. What each one takes is in `packages/shared/embeddedTests.ts`.
+- Mark at least one case `"visible": true`, so the student sees what went wrong. Add a hidden case in another world (a nearer rock, a longer press) when a program could be written for the visible one alone.
+- A case runs at most 20 simulated seconds, and all the cases of a lesson at most 30.
+
+Variants are whole sketches in `packages/content/variants/embedded/<slug>/`: at least one `accept-*.ino`, another way to solve it, and `reject-*.ino` for the mistakes a student would make.
+
+A "fix it" lesson gives a whole program with one bug. Put `"fix": true` in its tests. The solution may change at most three lines of the starter, and the text says what the rover does wrong, never which line is to blame.
+
+The text can draw the wires (` ```wiring `), signals over time (` ```signal `), the team's messages (` ```message `) and examples that run where they stand (` ```cpp run led `). These blocks are described in [ARCHITECTURE.md](ARCHITECTURE.md#lesson-format), and what a scenario can hold in [its simulation section](ARCHITECTURE.md#the-embedded-programming-simulation).
+
+In the Romanian copy the names the lesson makes up, the comments and the printed words are Romanian, without diacritics. C, Arduino's names and base's orders (`DRIVE 100`) stay. Its tests may differ from the English ones only in names, labels and printed words.
 
 ## Translations
 

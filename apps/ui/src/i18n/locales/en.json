@@ -1901,7 +1901,7 @@
     "projectListTitle": "Free {{language}} projects, no card | CyberStars",
     "projectTitle": "{{project}}: a free {{language}} project, no card | CyberStars",
     "home": "Home",
-    "imageAlt": "CyberStars: learn to code for free, right in your browser. Python, Java, C, Linux, Git, HTML, CSS and JavaScript."
+    "imageAlt": "CyberStars: learn to code for free, right in your browser. Python, Java, C, Linux, HTML, CSS, JavaScript, Git and Embedded."
   },
   "notFound": {
     "title": "Page not found",
