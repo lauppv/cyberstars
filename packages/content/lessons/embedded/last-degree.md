@@ -25,7 +25,7 @@ for a long time becomes a big sum. And this sum helps with the steering:
 
 > sum = sum + error \* how long since last time
 >
-> steering = error _ strength + sum _ patience
+> steering = error × strength + sum × patience
 
 When the error is finally 0, the sum stops growing. But it keeps its value, and it holds
 against the hill all by itself.
