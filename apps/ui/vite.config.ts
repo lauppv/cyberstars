@@ -6,6 +6,11 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   // The .env lives at the repo root, where the server reads it too
   envDir: '../..',
+  build: {
+    // Vite writes a file under 4 KB into the CSS as a data: URL, which the
+    // site's CSP (font-src 'self') refuses: KaTeX's big brackets are that small
+    assetsInlineLimit: (file) => (/\.(woff2?|ttf)$/.test(file) ? false : undefined),
+  },
   server: {
     port: 5173,
     // Vite's own CORS answers every preflight itself, before the proxy, and
