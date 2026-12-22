@@ -27,8 +27,8 @@ import { StoryMeta } from './StoryMeta';
 import { UpdatesCard } from '../components/updates/UpdatesCard';
 import { DashboardNotices } from '../components/notifications/DashboardNotices';
 import { LandingPage } from './LandingPage';
-import { fetchAlmanacSlugs, fetchAlmanacArticle } from '../services/almanacService';
-import type { AlmanacArticle } from '@cyberstars/shared/almanac';
+import { fetchAlmanacIndex } from '../services/almanacService';
+import type { AlmanacCard } from '@cyberstars/shared/almanac';
 import { fetchDaily } from '../services/dailyService';
 import type { DailyResponse } from '@cyberstars/shared/daily';
 
@@ -65,7 +65,7 @@ export function HomePage() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language === 'ro' ? 'ro' : 'en';
   const { isLoggedIn, isLoading, user } = useAuth();
-  const [almanacHighlights, setAlmanacHighlights] = useState<AlmanacArticle[] | null>(null);
+  const [almanacHighlights, setAlmanacHighlights] = useState<AlmanacCard[] | null>(null);
   const [daily, setDaily] = useState<DailyResponse | null>(null);
   const [activityCounts, setActivityCounts] = useState<Record<string, DayCounts>>({});
   const [streak, setStreak] = useState<number | null>(null);
@@ -186,12 +186,11 @@ export function HomePage() {
   useEffect(() => {
     if (!isLoggedIn) return;
     let cancelled = false;
-    fetchAlmanacSlugs()
-      .then((slugs) =>
-        Promise.all(seededPick(slugs, 3, TODAY_SEED).map((s) => fetchAlmanacArticle(s, lang))),
-      )
-      .then((articles) => {
-        if (!cancelled) setAlmanacHighlights(articles);
+    fetchAlmanacIndex(lang)
+      .then((cards) => {
+        // Only stories with a picture are picked
+        const pictured = cards.filter((c) => c.photo);
+        if (!cancelled) setAlmanacHighlights(seededPick(pictured, 3, TODAY_SEED));
       })
       .catch(() => {
         if (!cancelled) setAlmanacHighlights([]);

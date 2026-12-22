@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import i18n from 'i18next';
-import { fetchAlmanacSlugs, fetchAlmanacArticle } from '../services/almanacService';
+import { fetchAlmanacIndex } from '../services/almanacService';
 import { fetchDaily } from '../services/dailyService';
 import { getActivity } from '../services/profileService';
 
@@ -73,16 +73,26 @@ vi.mock('../services/profileService', () => ({
   getActivity: vi.fn(() => Promise.resolve({ streak: 0, lastActiveAt: null, activity: [] })),
 }));
 vi.mock('../services/almanacService', () => ({
-  fetchAlmanacSlugs: vi.fn(() => Promise.resolve(['a', 'b', 'c', 'd'])),
-  fetchAlmanacArticle: vi.fn((slug: string) =>
-    Promise.resolve({
-      slug,
-      cat: 'oss',
-      title: `Story ${slug}`,
-      excerpt: 'excerpt',
-      fullText: 'body',
-      readTime: '5 min',
-    }),
+  fetchAlmanacIndex: vi.fn(() =>
+    Promise.resolve(
+      ['a', 'b', 'c', 'd', 'plain'].map((slug) => ({
+        slug,
+        cat: 'oss',
+        title: `Story ${slug}`,
+        excerpt: 'excerpt',
+        readTime: '5 min',
+        photo:
+          slug === 'plain'
+            ? undefined
+            : {
+                src: `/almanac/photos/${slug}.webp`,
+                alt: '',
+                credit: 'credit',
+                source: 'source',
+                license: 'CC0',
+              },
+      })),
+    ),
   ),
 }));
 
@@ -491,12 +501,22 @@ describe('HomePage', () => {
     expect(await screen.findAllByText(/^Story /)).toHaveLength(3);
   });
 
+  it('leaves out of the almanac highlights the stories without a picture', async () => {
+    mockUseAuth.mockReturnValue(loggedInAuth);
+    vi.mocked(fetchAlmanacIndex).mockImplementationOnce(async (lang) =>
+      (await fetchAlmanacIndex(lang)).filter((c) => ['a', 'b', 'plain'].includes(c.slug)),
+    );
+    renderPage();
+    const titles = await screen.findAllByText(/^Story /);
+    expect(titles.map((el) => el.textContent).sort()).toEqual(['Story a', 'Story b']);
+  });
+
   it('requests Romanian almanac highlights when the UI language is ro', async () => {
     mockUseAuth.mockReturnValue(loggedInAuth);
     await i18n.changeLanguage('ro');
     renderPage();
     await screen.findAllByText(/^Story /);
-    expect(vi.mocked(fetchAlmanacArticle)).toHaveBeenCalledWith(expect.any(String), 'ro');
+    expect(vi.mocked(fetchAlmanacIndex)).toHaveBeenCalledWith('ro');
   });
 
   it("leads from an almanac highlight to the article's page", async () => {
@@ -521,7 +541,7 @@ describe('HomePage', () => {
 
   it('hides the almanac section when highlights fail to load', async () => {
     mockUseAuth.mockReturnValue(loggedInAuth);
-    vi.mocked(fetchAlmanacSlugs).mockRejectedValueOnce(new Error('boom'));
+    vi.mocked(fetchAlmanacIndex).mockRejectedValueOnce(new Error('boom'));
     renderPage();
     await waitFor(() => expect(screen.queryByText('From the Almanac')).not.toBeInTheDocument());
   });
