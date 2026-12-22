@@ -416,14 +416,21 @@ export function Sidebar({
 
         <Section>
           <NavItem to="/almanac" icon={Library} label={t('nav.almanac')} onNavigate={onNavigate} />
-          {/* Coming soon while in preview, so students see it is on its way,
-              opening only to whoever the feature rule lets in */}
+          {/* New for a while once launched; in preview Coming soon, so students
+              see it is on its way, opening only to whoever the feature rule
+              lets in */}
           {canAccessFeature('books', user?.role, isProd) ? (
             <NavItem
               to="/books"
               icon={BookMarked}
               label={t('nav.books')}
-              tag={PREVIEW_FEATURES.books ? <ComingSoonTag /> : undefined}
+              tag={
+                isMarkedNew('books') ? (
+                  <NewTag />
+                ) : PREVIEW_FEATURES.books ? (
+                  <ComingSoonTag />
+                ) : undefined
+              }
               onNavigate={onNavigate}
             />
           ) : (
