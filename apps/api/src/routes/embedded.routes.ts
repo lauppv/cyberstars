@@ -18,7 +18,7 @@ const router = Router();
 
 // A build counts as a code run, against the editor's own limits and a
 // guest's budget (startCodeRun in ws-run.ts), so no limiter of its own here.
-// Closed on production, as its course is, until the course launches
+// Closed on production while its course is in preview
 router.post(
   '/build',
   optionalAuth,
