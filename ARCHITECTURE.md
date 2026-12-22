@@ -37,8 +37,7 @@ cyberstars/
 │       ├── lessons/               # Courses: python (112), c (106), java (109), linux (87),
 │       │                          #   trees-graphs (12) in python/, java/, c/ plus visuals/,
 │       │                          #   web-dev (375, English + ro/), git (112, English + ro/) and
-│       │                          #   embedded (112, English + ro/), the last two closed to all but
-│       │                          #   admins on production for now
+│       │                          #   embedded (112, English + ro/)
 │       ├── algorithms/            # Challenge sets: python (20), java (20), c (40), and
 │       │                          #   trees-graphs (40) in python/, java/, c/
 │       ├── projects/              # Projects: python, java, c and linux, 10 each, catalogued
@@ -153,7 +152,7 @@ There is no endpoint that marks a lesson complete: only the judge does, on a pas
 
 The judge runs the student's code in the owner's container and the reference solution in a container of the judge's own, which no student's code enters, and compares the outputs on the server, so neither the solution nor the expected output reaches the student's container. It stops at the first failing test and never shows a hidden test's expected output.
 
-An Embedded Programming lesson has no reference solution to compare with (#752): its sketch is built in the owner's embedded sandbox, and a runner bundled with the simulation package (`lesson-tests.runner.embedded.ts`, made into one file by esbuild in `embedded-runner.ts`) plays each case's scenario there with no screen and prints what the run did. The server holds the checks and judges the report (`embedded-tests.ts`), so no expected value enters the sandbox, and whatever the sketch prints over serial reaches the server only as a string inside the runner's JSON. While the course is closed, its Run Tests answers 404 on production to everyone but admins, as its builds do.
+An Embedded Programming lesson has no reference solution to compare with (#752): its sketch is built in the owner's embedded sandbox, and a runner bundled with the simulation package (`lesson-tests.runner.embedded.ts`, made into one file by esbuild in `embedded-runner.ts`) plays each case's scenario there with no screen and prints what the run did. The server holds the checks and judges the report (`embedded-tests.ts`), so no expected value enters the sandbox, and whatever the sketch prints over serial reaches the server only as a string inside the runner's JSON. Were the course back in preview, its Run Tests would answer 404 on production to everyone but admins, as its builds would.
 
 ### Terminal (Linux and Git courses)
 

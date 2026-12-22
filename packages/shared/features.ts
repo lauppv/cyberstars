@@ -35,7 +35,7 @@ export const PREVIEW_FEATURES: PreviewFlags<FeatureKey> = {
   // The Embedded Programming course (EMBEDDED_COURSE_KEY): while in preview
   // its card opens for admins and the founder only, it is listed nowhere else
   // (isClosedCourse), and its build route (#750) answers them only
-  embeddedCourse: true,
+  embeddedCourse: false,
   projects: false,
   // The Books (/books, #827): while in preview the sidebar row and the pages
   // open for admins and the founder only; the book of a course in preview

@@ -120,12 +120,11 @@ const linuxCourse = {
   lessons: [{ slug: 'what-is-terminal', title: 'What Is a Terminal', sortOrder: 1 }],
 };
 
-// Registered before its lessons are written
 const embeddedCourse = {
   key: 'embedded',
   title: 'Embedded Programming',
   description: 'Drive a rover on Mars',
-  lessons: [],
+  lessons: [{ slug: 'first-light', title: 'First Light', sortOrder: 1 }],
 };
 
 const webCourse = {
@@ -312,7 +311,8 @@ describe('CoursesPage', () => {
   });
 
   it('in preview shows Embedded Programming as coming soon to everyone in production, opening for admins and the founder only', () => {
-    expect(PREVIEW_FEATURES.embeddedCourse).toBe(true);
+    const original = PREVIEW_FEATURES.embeddedCourse;
+    PREVIEW_FEATURES.embeddedCourse = true;
     vi.stubEnv('PROD', true);
     mockUseCurriculum.mockReturnValue({
       courses: [pythonCourse, gitCourse, embeddedCourse],
@@ -339,6 +339,29 @@ describe('CoursesPage', () => {
         const inside = renderPage('/courses/embedded');
         expect(screen.queryByRole('dialog') !== null).toBe(opens);
         inside.unmount();
+      }
+    } finally {
+      PREVIEW_FEATURES.embeddedCourse = original;
+      signedInAs();
+    }
+  });
+
+  it('once launched shows Embedded Programming like any other course, marked New', () => {
+    vi.stubEnv('PROD', true);
+    mockUseCurriculum.mockReturnValue({
+      courses: [pythonCourse, embeddedCourse],
+      isLoading: false,
+      refresh: vi.fn(),
+    });
+    try {
+      for (const role of [undefined, 'USER'] as const) {
+        signedInAs(role);
+        const { unmount } = renderPage('/courses/embedded');
+        const card = setCard('Embedded Programming');
+        expect(within(card).queryByText('Coming soon')).toBeNull();
+        expect(within(card).getByText('New')).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: /First Light/ })).toBeInTheDocument();
+        unmount();
       }
     } finally {
       signedInAs();

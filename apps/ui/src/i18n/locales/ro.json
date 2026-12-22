@@ -429,7 +429,7 @@
       "courses": {
         "title": "Cursuri",
         "text": "Python, Java, C, Linux, Git, dezvoltare web și programare embedded, de la primul print la procese și fire de execuție, apoi Arbori și grafuri în Python, Java și C.",
-        "picture": "Fiecare curs cu numărul lui de lecții: Python, Java, C, Arbori și grafuri, Linux, Git și Dezvoltare web."
+        "picture": "Fiecare curs cu numărul lui de lecții: Python, Java, C, Arbori și grafuri, Linux, Git, Dezvoltare web și Programare embedded."
       },
       "algorithms": {
         "title": "Provocări de algoritmi",
