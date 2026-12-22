@@ -12,7 +12,7 @@ import {
 // card on Courses), Projects (its sidebar row), a course behind a feature (its
 // card on Courses) and a feature the landing page lists. Taking a key out
 // takes its marks away
-const MARKED_NEW: readonly FeatureKey[] = ['gitCourse'];
+const MARKED_NEW: readonly FeatureKey[] = ['gitCourse', 'embeddedCourse'];
 
 // New only once launched: while in preview it says Coming soon instead
 export function isMarkedNew(feature: FeatureKey): boolean {

@@ -127,11 +127,11 @@ describe('FeaturesSection', () => {
     expect(within(picture).getByTitle('main')).toBeDefined();
   });
 
-  it("shows Embedded Programming as Coming soon while the course is in preview, its picture a lesson text's sketch and the rover", () => {
+  it("shows Embedded Programming as New once the course is launched, its picture a lesson text's sketch and the rover", () => {
     renderSection();
     const row = parts().getByRole('heading', { name: 'Embedded Programming' }).closest('li')!;
-    expect(within(row).getByText('Coming soon')).toBeDefined();
-    expect(within(row).queryByText('New')).toBeNull();
+    expect(within(row).getByText('New')).toBeDefined();
+    expect(within(row).queryByText('Coming soon')).toBeNull();
     expect(row).toHaveTextContent(/drive a rover on Mars/);
     const picture = within(row).getByRole('img', { name: /An embedded lesson: a sketch/ });
     expect(picture).toHaveTextContent('sketch.ino');
