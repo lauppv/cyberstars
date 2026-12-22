@@ -32,7 +32,7 @@ Dama era tot mai interesată și voia mai multe detalii. „Grozav, dar cât poa
 
 Se părea că Arduino ascunde ceva. „Sună bine, dar nu-mi spui toată povestea, nu-i așa?”, îl întrebă ea. „Care-i șmecheria?” „Nicio șmecherie”, răspunse Arduino, „dar e un lucru. Un lucru mic care îi mușcă uneori pe începători.” Dama ridică din sprâncene și ceru: „Și anume?”
 
-„Ca majoritatea controlerelor”, începu Arduino, „AVR folosește o adresă IO mapată în memorie pentru scrierea într-un port. De exemplu, ați putea scrie în PORTB ca să aprindeți un LED.” „Și?”, răspunse dama. „Nu-i nimic ciudat.” „Foarte adevărat”, spuse Arduino, „dar când vine vorba de citit de pe aceiași pini fizici, se folosește o altă adresă, în cazul ăsta PINB, în loc să se refolosească PORTB.”
+„Ca majoritatea controllerelor”, începu Arduino, „AVR folosește o adresă IO mapată în memorie pentru scrierea într-un port. De exemplu, ați putea scrie în PORTB ca să aprindeți un LED.” „Și?”, răspunse dama. „Nu-i nimic ciudat.” „Foarte adevărat”, spuse Arduino, „dar când vine vorba de citit de pe aceiași pini fizici, se folosește o altă adresă, în cazul ăsta PINB, în loc să se refolosească PORTB.”
 
 „Stai”, se bâlbâi dama, „e același pin fizic, și dacă scriu pe el folosesc PORTB, dar dacă citesc de pe el folosesc PINB?”
 
