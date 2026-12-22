@@ -23,7 +23,7 @@ npm run dev                   # migrates, seeds, serves the app on :5173 and the
 
 - The password must match `DB_PASSWORD` and `DATABASE_URL` in `.env` (`change-me` by default).
 - On macOS use `psql postgres` instead of `sudo -u postgres psql`. On Linux your user must be in the `docker` group.
-- Without the sandbox image everything works except the Linux terminal lessons.
+- Each sandbox image serves its own courses, and the rest works without it: the Linux one the Linux and Git lessons, the web one Run Tests on Web Development lessons, the embedded one the Embedded Programming lessons.
 - Run every npm script from the repo root.
 
 ## Where things are
