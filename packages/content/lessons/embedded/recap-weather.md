@@ -37,9 +37,9 @@ volts more for each degree.
 
 ## Mission: The Weather on Mars
 
-Once a second:
-
 Your program has the `drive()` function from Part 3 ready.
+
+Once a second:
 
 **If the battery is below 20%**, send only `Battery low`, stop the wheels, and keep the
 LED off to save power.
