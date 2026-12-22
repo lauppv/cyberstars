@@ -40,7 +40,7 @@ export const PREVIEW_FEATURES: PreviewFlags<FeatureKey> = {
   // The Books (/books, #827): while in preview the sidebar row and the pages
   // open for admins and the founder only; the book of a course in preview
   // stays hidden like the course (isClosedCourse)
-  books: true,
+  books: false,
 };
 
 // Shared access rule (the access package's, over CyberStars' features and its
