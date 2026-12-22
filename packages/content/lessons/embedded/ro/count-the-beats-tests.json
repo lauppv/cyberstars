@@ -1,0 +1,77 @@
+{
+  "cases": [
+    {
+      "name": "Primele patru bătăi",
+      "visible": true,
+      "scenario": {
+        "seconds": 3.6,
+        "devices": ["led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4.85,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Bataia 1\nBataia 2\nBataia 3\nBataia 4",
+          "label": "Fiecare bătaie are numărul următor"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 1,
+          "high": 0.2,
+          "label": "LED-ul clipește o dată pe secundă, câte 0,2 secunde"
+        }
+      ]
+    },
+    {
+      "name": "Numără mai departe",
+      "visible": true,
+      "scenario": {
+        "seconds": 11.6,
+        "devices": ["led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4.85,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Bataia 1\nBataia 2\nBataia 3\nBataia 4\nBataia 5\nBataia 6\nBataia 7\nBataia 8\nBataia 9\nBataia 10\nBataia 11\nBataia 12",
+          "label": "Numărătoarea trece de zece"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 1,
+          "label": "LED-ul își păstrează ritmul"
+        },
+        {
+          "kind": "distance",
+          "min": 3.2,
+          "max": 3.9,
+          "label": "Dusty merge patru bătăi"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 4.1,
+          "label": "Dusty se oprește la bătaia 5 și rămâne acolo"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty se oprește în fața stâncii"
+        }
+      ]
+    }
+  ]
+}

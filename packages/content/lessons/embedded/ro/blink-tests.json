@@ -1,0 +1,66 @@
+{
+  "cases": [
+    {
+      "name": "Două clipiri pe secundă",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.3,
+            "r": 0.6
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 0.5,
+          "label": "LED-ul clipește de două ori pe secundă"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0.5,
+          "label": "LED-ul stă aprins exact cât stă stins"
+        }
+      ]
+    },
+    {
+      "name": "Nu se oprește niciodată",
+      "visible": true,
+      "scenario": {
+        "seconds": 12,
+        "devices": ["led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.3,
+            "r": 0.6
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 0.5,
+          "high": 0.25,
+          "label": "LED-ul clipește mai departe în același ritm"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty nu se lovește de stâncă"
+        },
+        {
+          "kind": "distance",
+          "min": 3,
+          "label": "Dusty se îndepărtează de stâncă"
+        }
+      ]
+    }
+  ]
+}

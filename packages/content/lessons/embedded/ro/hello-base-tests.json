@@ -1,0 +1,74 @@
+{
+  "cases": [
+    {
+      "name": "Afară din umbră",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.1,
+            "r": 0.4
+          },
+          {
+            "x": 0,
+            "z": -3.2,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 1.5,
+          "max": 2.1,
+          "label": "Dusty se îndepărtează de stâncă timp de două secunde"
+        },
+        {
+          "kind": "serial",
+          "output": "Alo, baza. Aici Dusty.",
+          "label": "Baza citește mesajul"
+        }
+      ]
+    },
+    {
+      "name": "O singură dată",
+      "visible": true,
+      "scenario": {
+        "seconds": 6,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.1,
+            "r": 0.4
+          },
+          {
+            "x": 0,
+            "z": -3.2,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Alo, baza. Aici Dusty.",
+          "label": "Mesajul vine o singură dată"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 2.1,
+          "label": "Dusty se oprește și rămâne unde s-a oprit"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty nu lovește stânca din spate"
+        }
+      ]
+    }
+  ]
+}

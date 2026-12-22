@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "name": "Timpul în milisecunde",
+      "visible": true,
+      "scenario": {
+        "seconds": 1,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 8.5,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 8000,
+          "within": 0.5,
+          "label": "Timpul pentru 7200 de milimetri e corect"
+        },
+        {
+          "kind": "serial",
+          "output": "Merg 8000 ms",
+          "label": "Baza îl citește în forma cerută de Omar"
+        }
+      ]
+    },
+    {
+      "name": "Drumul",
+      "visible": true,
+      "scenario": {
+        "seconds": 12,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 8.5,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 6.9,
+          "max": 7.5,
+          "label": "Dusty merge 7200 de milimetri"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 8.2,
+          "label": "Dusty se oprește după timpul pe care l-a calculat"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty se oprește în fața stâncii"
+        },
+        {
+          "kind": "serial",
+          "output": "Merg 8000 ms",
+          "label": "Rândul vine o singură dată"
+        }
+      ]
+    }
+  ]
+}

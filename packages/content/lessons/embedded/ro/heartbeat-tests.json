@@ -1,0 +1,141 @@
+{
+  "cases": [
+    {
+      "name": "O bătaie de inimă",
+      "visible": true,
+      "scenario": {
+        "seconds": 1.2,
+        "devices": ["led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.6,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.05,
+          "level": 1,
+          "label": "Prima clipire vine imediat"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.15,
+          "level": 0,
+          "label": "E întuneric între cele două clipiri"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.25,
+          "level": 1,
+          "label": "A doua clipire vine după 0,2 secunde"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.35,
+          "level": 0,
+          "label": "A doua clipire se termină după 0,3 secunde"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0,
+          "from": 0.31,
+          "to": 0.99,
+          "within": 0.001,
+          "label": "Rămâne întuneric până se termină secunda"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 1.05,
+          "level": 1,
+          "label": "Următoarea bătaie de inimă începe după o secundă"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 0.32,
+          "to": 0.99,
+          "label": "Roțile stau pe loc în timpul pauzei"
+        }
+      ]
+    },
+    {
+      "name": "Bătaie după bătaie",
+      "visible": true,
+      "scenario": {
+        "seconds": 10,
+        "devices": ["led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.6,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0.2,
+          "within": 0.005,
+          "label": "LED-ul e aprins 0,2 secunde din fiecare secundă"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 8.05,
+          "level": 1,
+          "label": "A noua bătaie de inimă începe la timp"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 8.15,
+          "level": 0,
+          "label": "A noua bătaie de inimă are două clipiri"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 8.25,
+          "level": 1,
+          "label": "A noua bătaie de inimă are două clipiri"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 8.6,
+          "level": 0,
+          "label": "A noua bătaie de inimă se termină cu o pauză"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 8.32,
+          "to": 8.99,
+          "label": "Roțile stau pe loc în timpul fiecărei pauze"
+        },
+        {
+          "kind": "distance",
+          "min": 1.2,
+          "max": 1.8,
+          "label": "Dusty se strecoară înainte, puțin la fiecare bătaie"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty nu atinge stânca"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "cases": [
+    {
+      "name": "Litera O",
+      "visible": true,
+      "scenario": {
+        "seconds": 2.7,
+        "devices": ["led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4.0,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 0.02,
+          "to": 0.58,
+          "within": 0.01,
+          "label": "O începe cu o clipire lungă"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0,
+          "from": 0.62,
+          "to": 0.78,
+          "within": 0.01,
+          "label": "După prima clipire e o pauză scurtă"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 0.62,
+          "to": 0.78,
+          "label": "Roțile stau pe loc în pauză"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 0.82,
+          "to": 1.38,
+          "within": 0.01,
+          "label": "A doua clipire din O e lungă"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0,
+          "from": 1.42,
+          "to": 1.58,
+          "within": 0.01,
+          "label": "După a doua clipire e o pauză scurtă"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 1.62,
+          "to": 2.18,
+          "within": 0.01,
+          "label": "A treia clipire din O e lungă"
+        }
+      ]
+    },
+    {
+      "name": "Litera K",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4.0,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0,
+          "from": 2.22,
+          "to": 2.78,
+          "within": 0.01,
+          "label": "Pauza dintre litere durează 0,6 secunde"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 2.82,
+          "to": 3.38,
+          "within": 0.01,
+          "label": "K începe cu o clipire lungă"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0,
+          "from": 3.42,
+          "to": 3.58,
+          "within": 0.01,
+          "label": "În interiorul lui K e o pauză scurtă"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 3.62,
+          "to": 3.78,
+          "within": 0.01,
+          "label": "A doua clipire din K e scurtă"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0,
+          "from": 3.82,
+          "to": 3.98,
+          "within": 0.01,
+          "label": "A doua clipire din K se termină după 0,2 secunde"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 4.02,
+          "to": 4.58,
+          "within": 0.01,
+          "label": "K se termină cu o clipire lungă"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0,
+          "from": 4.62,
+          "within": 0.001,
+          "label": "După cuvânt, lumina rămâne stinsă"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 4.62,
+          "label": "După cuvânt, Dusty stă pe loc"
+        },
+        {
+          "kind": "distance",
+          "min": 2.4,
+          "max": 3.1,
+          "label": "Dusty înaintează la fiecare clipire"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty se oprește în fața stâncii"
+        }
+      ]
+    }
+  ]
+}

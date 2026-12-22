@@ -1,0 +1,67 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "Lumina clipește",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.3,
+            "r": 0.6
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.5,
+          "level": 1,
+          "label": "LED-ul e aprins în prima secundă"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 2,
+          "high": 1,
+          "label": "LED-ul stă o secundă aprins și o secundă stins"
+        },
+        {
+          "kind": "distance",
+          "min": 3,
+          "label": "Dusty se îndepărtează de stâncă"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty nu se lovește de stâncă"
+        }
+      ]
+    },
+    {
+      "name": "Mesajele sunt tot acolo",
+      "visible": true,
+      "scenario": {
+        "seconds": 3.5,
+        "devices": ["led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.3,
+            "r": 0.6
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Clipirea lenta a inceput\nLumina aprinsa\nLumina stinsa\nLumina aprinsa\nLumina stinsa",
+          "label": "Mesajele spun ce face lumina"
+        }
+      ]
+    }
+  ]
+}
