@@ -69,7 +69,7 @@ Dusty se întoarce pe loc, se uită în cealaltă parte și se oprește.
 
 ```found-in
 Orice are motor pe ambele părți se poate întoarce pe loc.
-- robot: Un robot de aspirat se întoarce așa în colțul camerei.
+- robot: Un robot aspirator se întoarce așa în colțul camerei.
 - construction: Excavatoarele pe șenile de metal se întorc cu o șenilă înainte și una înapoi.
 - tractor: Unele tractorașe de grădină ocolesc fiecare copac fără să facă un cerc larg.
 ```

@@ -82,7 +82,7 @@ Dusty privește în ambele părți, se întoarce spre cea liberă și iese.
 
 ```found-in
 Măsoară în multe direcții și compară: așa își găsesc mașinile drumul.
-- robot: Un aspirator robot măsoară de jur împrejur și construiește o hartă a casei tale.
+- robot: Un robot aspirator măsoară de jur împrejur și construiește o hartă a casei tale.
 - car: Mașinile care merg singure rotesc un laser ca să vadă în toate părțile.
 - headphones: Și urechile tale compară. Un sunet din stânga ajunge întâi la urechea stângă.
 ```

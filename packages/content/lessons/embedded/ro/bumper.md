@@ -68,7 +68,7 @@ Dusty merge până la stâncă, o atinge ușor și stă pe loc.
 
 ```found-in
 Să simți lumea atingând-o e simplu și încă merge foarte bine.
-- robot: Un robot de aspirat are o bară în față și se întoarce când atinge un scaun.
+- robot: Un robot aspirator are o bară în față și se întoarce când atinge un scaun.
 - printer: O imprimantă 3D află unde i se termină cursa când atinge un întrerupător mic.
 - door: Ușa unui lift se deschide la loc când îi atinge ceva marginea.
 ```

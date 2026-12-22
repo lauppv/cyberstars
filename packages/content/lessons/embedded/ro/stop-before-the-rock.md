@@ -79,6 +79,6 @@ Dusty merge până la stâncă, se oprește în fața ei fără să o atingă ș
 ```found-in
 Privește, hotărăște, acționează, din nou: bucla asta conduce aproape tot ce se mișcă singur.
 - car: O mașină care frânează singură măsoară de multe ori pe secundă distanța până la cea din față.
-- robot: Un aspirator robot încetinește în fața canapelei și se întoarce.
+- robot: Un robot aspirator încetinește în fața canapelei și se întoarce.
 - drone: O dronă se oprește în aer când un copac e prea aproape.
 ```

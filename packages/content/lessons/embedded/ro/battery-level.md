@@ -94,5 +94,5 @@ rămasă. Un program care merge mai departe se stinge în mijlocul câmpului.
 Numărul acela mic din colțul unui ecran e o presupunere bine gândită.
 - car: O mașină electrică îți arată kilometri, ceea ce e și mai greu de ghicit.
 - drone: O dronă zboară singură acasă când îi scade tensiunea.
-- robot: Un aspirator robot se întoarce la încărcător înainte să i se golească bateria.
+- robot: Un robot aspirator se întoarce la încărcător înainte să i se golească bateria.
 ```
