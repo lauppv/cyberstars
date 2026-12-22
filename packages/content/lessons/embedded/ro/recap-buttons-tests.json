@@ -1,0 +1,138 @@
+{
+  "cases": [
+    {
+      "name": "Primul drum",
+      "visible": true,
+      "scenario": {
+        "seconds": 10,
+        "devices": ["bumper", "button", "led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.2,
+            "r": 0.4
+          }
+        ],
+        "presses": [
+          {
+            "at": 1.5,
+            "for": 0.2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 1.49,
+          "label": "Roțile stau pe loc înainte de apăsare"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "to": 1.49,
+          "label": "Lumina e stinsă înainte de apăsare"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 2,
+          "level": 1,
+          "label": "Lumina e aprinsă cât timp merge Dusty"
+        },
+        {
+          "kind": "distance",
+          "min": 1.2,
+          "label": "Dusty merge până la stâncă"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty atinge stânca ușor"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "while": {
+            "pin": 8,
+            "level": 0
+          },
+          "reaction": 0.05,
+          "label": "Roțile se opresc când bara atinge stânca"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "while": {
+            "pin": 8,
+            "level": 0
+          },
+          "reaction": 0.05,
+          "label": "Lumina se stinge când bara atinge stânca"
+        },
+        {
+          "kind": "serial",
+          "output": "Am plecat\nAm atins o stanca",
+          "label": "Baza citește ambele rânduri"
+        }
+      ]
+    },
+    {
+      "name": "Altă stâncă, altă apăsare",
+      "scenario": {
+        "seconds": 12,
+        "seed": 4,
+        "devices": ["bumper", "button", "led", "motors"],
+        "rocks": [
+          {
+            "x": -0.1,
+            "z": 3,
+            "r": 0.5
+          }
+        ],
+        "presses": [
+          {
+            "at": 0.6,
+            "for": 1.2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.8,
+          "level": 1,
+          "label": "Dusty pornește imediat când e apăsat butonul"
+        },
+        {
+          "kind": "distance",
+          "min": 1.8,
+          "label": "Dusty merge până la stâncă"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty atinge stânca ușor"
+        },
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 11.5,
+          "level": 0,
+          "label": "Dusty rămâne unde e"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 11.5,
+          "level": 0,
+          "label": "Lumina e stinsă la sfârșit"
+        },
+        {
+          "kind": "serial",
+          "output": "Am plecat\nAm atins o stanca",
+          "label": "Fiecare rând vine o singură dată"
+        }
+      ]
+    }
+  ]
+}

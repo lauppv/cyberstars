@@ -1,0 +1,92 @@
+{
+  "cases": [
+    {
+      "name": "O stâncă în față",
+      "visible": true,
+      "scenario": {
+        "seconds": 8,
+        "devices": ["bumper", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.2,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 1.2,
+          "label": "Dusty merge până la stâncă"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty atinge stânca ușor"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "while": {
+            "pin": 8,
+            "level": 0
+          },
+          "reaction": 0.05,
+          "label": "Roțile din stânga se opresc imediat ce bara atinge stânca"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 6,
+          "while": {
+            "pin": 8,
+            "level": 0
+          },
+          "reaction": 0.05,
+          "label": "Roțile din dreapta se opresc imediat ce bara atinge stânca"
+        }
+      ]
+    },
+    {
+      "name": "O stâncă mai departe",
+      "scenario": {
+        "seconds": 14,
+        "devices": ["bumper", "motors"],
+        "rocks": [
+          {
+            "x": 0.1,
+            "z": 3.7,
+            "r": 0.6
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 2.4,
+          "label": "Dusty merge până la stâncă"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty atinge stânca ușor"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "while": {
+            "pin": 8,
+            "level": 0
+          },
+          "reaction": 0.05,
+          "label": "Roțile se opresc imediat ce bara atinge stânca"
+        },
+        {
+          "kind": "level",
+          "pin": 6,
+          "at": 13.5,
+          "level": 0,
+          "label": "Roțile rămân oprite"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "cases": [
+    {
+      "name": "Pornit și oprit",
+      "visible": true,
+      "scenario": {
+        "seconds": 6,
+        "seed": 3,
+        "devices": ["button", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 3.5,
+            "r": 0.4
+          }
+        ],
+        "presses": [
+          {
+            "at": 0.5,
+            "for": 0.2
+          },
+          {
+            "at": 2.5,
+            "for": 0.3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 1.2,
+          "max": 2.4,
+          "label": "Prima apăsare îl pornește pe Dusty"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 2.6,
+          "label": "A doua apăsare îl oprește"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty se oprește în fața stâncii"
+        }
+      ]
+    },
+    {
+      "name": "Iar și iar",
+      "visible": true,
+      "scenario": {
+        "seconds": 10,
+        "seed": 21,
+        "devices": ["button", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4.5,
+            "r": 0.4
+          }
+        ],
+        "presses": [
+          {
+            "at": 0.5,
+            "for": 0.2
+          },
+          {
+            "at": 1.5,
+            "for": 0.1
+          },
+          {
+            "at": 3,
+            "for": 0.4
+          },
+          {
+            "at": 4,
+            "for": 0.2
+          },
+          {
+            "at": 6,
+            "for": 0.1
+          },
+          {
+            "at": 7,
+            "for": 0.3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 2,
+          "max": 3.2,
+          "label": "Dusty merge de trei ori, câte o secundă"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 7.1,
+          "label": "Ultima apăsare îl oprește"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty se oprește în fața stâncii"
+        }
+      ]
+    },
+    {
+      "name": "Degete rapide",
+      "scenario": {
+        "seconds": 4,
+        "seed": 8,
+        "devices": ["button", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 3.5,
+            "r": 0.4
+          }
+        ],
+        "presses": [
+          {
+            "at": 0.5,
+            "for": 0.1
+          },
+          {
+            "at": 0.85,
+            "for": 0.1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 0.1,
+          "max": 0.6,
+          "label": "Și o a doua apăsare rapidă îl oprește pe Dusty"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 0.95,
+          "label": "Dusty stă pe loc după a doua apăsare"
+        }
+      ]
+    }
+  ]
+}

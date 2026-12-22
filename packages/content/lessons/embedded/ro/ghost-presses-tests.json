@@ -1,0 +1,73 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "Nu apasă nimeni",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["button", "led", "motors"],
+        "rocks": [{ "x": 0, "z": 1.4, "r": 0.4 }]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "label": "Dusty nu se mișcă atunci când nimeni nu apasă butonul"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "label": "LED-ul rămâne stins când nimeni nu apasă butonul"
+        },
+        { "kind": "noCrash", "label": "Dusty nu se lovește de stâncă" }
+      ]
+    },
+    {
+      "name": "O apăsare",
+      "visible": true,
+      "scenario": {
+        "seconds": 4,
+        "seed": 7,
+        "devices": ["button", "led", "motors"],
+        "bounce": false,
+        "rocks": [{ "x": 0, "z": 2.45, "r": 0.4 }],
+        "presses": [{ "at": 1, "for": 1.2 }]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0,
+          "to": 0.99,
+          "within": 0.001,
+          "label": "LED-ul e stins înainte de apăsare"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 1.1,
+          "to": 2.19,
+          "within": 0.001,
+          "label": "LED-ul e aprins cât timp butonul e ținut apăsat"
+        },
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 1.5,
+          "level": 1,
+          "label": "Dusty merge cât timp butonul e ținut apăsat"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "while": { "pin": 12, "level": 1 },
+          "reaction": 0.05,
+          "label": "Dusty merge doar cât timp butonul e ținut apăsat"
+        },
+        { "kind": "noCrash", "label": "Dusty se oprește în fața stâncii" }
+      ]
+    }
+  ]
+}

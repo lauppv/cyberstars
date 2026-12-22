@@ -1,0 +1,143 @@
+{
+  "cases": [
+    {
+      "name": "Una scurtă, una lungă",
+      "visible": true,
+      "scenario": {
+        "seconds": 4,
+        "seed": 2,
+        "devices": ["button", "motors"],
+        "rocks": [{ "x": 0, "z": 2, "r": 0.4 }],
+        "presses": [
+          { "at": 0.5, "for": 0.15 },
+          { "at": 1.5, "for": 1.5 }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 0.9,
+          "level": 1,
+          "label": "O apăsare scurtă îl mișcă pe Dusty când butonul e lăsat liber"
+        },
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 0.9,
+          "level": 1,
+          "label": "O apăsare scurtă e un pas înainte"
+        },
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 3.25,
+          "level": 1,
+          "label": "O apăsare lungă îl mișcă pe Dusty când butonul e lăsat liber"
+        },
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 3.25,
+          "level": 0,
+          "label": "O apăsare lungă e un pas înapoi"
+        },
+        {
+          "kind": "distance",
+          "min": 0.6,
+          "max": 1.1,
+          "label": "Dusty face un pas, apoi pe celălalt"
+        },
+        { "kind": "noCrash", "label": "Dusty nu se lovește de stâncă" }
+      ]
+    },
+    {
+      "name": "Pasul vine când dai drumul",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "seed": 2,
+        "devices": ["button", "motors"],
+        "rocks": [{ "x": 0, "z": 2, "r": 0.4 }],
+        "presses": [{ "at": 0.5, "for": 2.5 }]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "label": "Dusty nu se mișcă atât timp cât butonul e încă ținut apăsat"
+        }
+      ]
+    },
+    {
+      "name": "Multe apăsări",
+      "scenario": {
+        "seconds": 8.5,
+        "seed": 9,
+        "devices": ["button", "motors"],
+        "rocks": [{ "x": 0, "z": 2.3, "r": 0.4 }],
+        "presses": [
+          { "at": 0.3, "for": 0.1 },
+          { "at": 1.2, "for": 0.35 },
+          { "at": 2.4, "for": 0.7 },
+          { "at": 4, "for": 0.12 },
+          { "at": 5, "for": 1.5 },
+          { "at": 7.4, "for": 0.2 }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 0.65,
+          "level": 1,
+          "label": "Prima apăsare e un pas înainte"
+        },
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 1.8,
+          "level": 1,
+          "label": "A doua apăsare e un pas înainte"
+        },
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 3.35,
+          "level": 0,
+          "label": "A treia apăsare e un pas înapoi"
+        },
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 4.37,
+          "level": 1,
+          "label": "A patra apăsare e un pas înainte"
+        },
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 6.75,
+          "level": 0,
+          "label": "A cincea apăsare e un pas înapoi"
+        },
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 7.85,
+          "level": 1,
+          "label": "Ultima apăsare e un pas înainte"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 5.05,
+          "to": 6.45,
+          "label": "Nimic nu se mișcă atât timp cât butonul e ținut apăsat"
+        },
+        { "kind": "distance", "min": 2.2, "max": 3, "label": "Fiecare apăsare e un singur pas" },
+        { "kind": "noCrash", "label": "Dusty nu se lovește de stâncă" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "Pornit și oprit",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "seed": 5,
+        "devices": ["button", "motors"],
+        "rocks": [{ "x": 0, "z": 2.9, "r": 0.4 }],
+        "presses": [
+          { "at": 0.5, "for": 0.3 },
+          { "at": 2, "for": 0.3 }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 1,
+          "from": 0.55,
+          "to": 1.95,
+          "within": 0.001,
+          "label": "Dusty merge de la prima apăsare până la a doua, iar când dai drumul nu se schimbă nimic"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 2.05,
+          "label": "A doua apăsare îl oprește pe Dusty, iar când dai drumul nu se schimbă nimic"
+        },
+        { "kind": "noCrash", "label": "Dusty se oprește în fața stâncii" }
+      ]
+    },
+    {
+      "name": "Multe apăsări",
+      "scenario": {
+        "seconds": 6,
+        "seed": 11,
+        "devices": ["button", "motors"],
+        "rocks": [{ "x": 0, "z": 3.6, "r": 0.4 }],
+        "presses": [
+          { "at": 0.4, "for": 0.1 },
+          { "at": 0.9, "for": 0.2 },
+          { "at": 1.4, "for": 0.1 },
+          { "at": 2, "for": 1 },
+          { "at": 3.5, "for": 0.1 },
+          { "at": 4, "for": 0.1 },
+          { "at": 4.6, "for": 0.6 },
+          { "at": 5.5, "for": 0.2 }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 1,
+          "from": 0.45,
+          "to": 0.85,
+          "within": 0.001,
+          "label": "Prima apăsare îl pornește pe Dusty"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0,
+          "from": 0.95,
+          "to": 1.35,
+          "within": 0.001,
+          "label": "A doua apăsare îl oprește"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 1,
+          "from": 1.45,
+          "to": 1.95,
+          "within": 0.001,
+          "label": "A treia apăsare îl pornește"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0,
+          "from": 2.05,
+          "to": 3.45,
+          "within": 0.001,
+          "label": "O apăsare lungă îl oprește o singură dată"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 1,
+          "from": 3.55,
+          "to": 3.95,
+          "within": 0.001,
+          "label": "A cincea apăsare îl pornește"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0,
+          "from": 4.05,
+          "to": 4.55,
+          "within": 0.001,
+          "label": "A șasea apăsare îl oprește"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 1,
+          "from": 4.65,
+          "to": 5.45,
+          "within": 0.001,
+          "label": "A șaptea apăsare îl pornește"
+        },
+        { "kind": "neverHigh", "pin": 5, "from": 5.55, "label": "Ultima apăsare îl oprește" },
+        { "kind": "noCrash", "label": "Dusty nu se lovește de stâncă" }
+      ]
+    }
+  ]
+}
