@@ -1,0 +1,153 @@
+{
+  "cases": [
+    {
+      "name": "O noapte rece",
+      "visible": true,
+      "scenario": {
+        "seconds": 20,
+        "devices": ["button", "temperatureSensor", "led", "bumper", "motors"],
+        "power": {
+          "capacity": 0.21
+        },
+        "presses": [
+          {
+            "at": 3.4,
+            "for": 0.3
+          },
+          {
+            "at": 16.2,
+            "for": 1.6
+          }
+        ],
+        "temperature": [
+          {
+            "at": 0,
+            "value": -15
+          },
+          {
+            "at": 5,
+            "value": -15
+          },
+          {
+            "at": 9,
+            "value": -34
+          },
+          {
+            "at": 11,
+            "value": -28
+          },
+          {
+            "at": 12,
+            "value": -28
+          },
+          {
+            "at": 14,
+            "value": -20
+          }
+        ],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.3,
+            "r": 0.3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 0.4,
+          "label": "Dusty merge la adăpost"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty atinge stânca ușor"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 3,
+          "label": "Dusty stă parcat toată noaptea"
+        },
+        {
+          "kind": "serial",
+          "output": "Vizita 1: -15\nVizita 2: -20",
+          "label": "O apăsare, un răspuns, și când cineva apasă lung"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "to": 8,
+          "label": "Lampa e stinsă cât timp nu e prea frig"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 9.9,
+          "level": 1,
+          "label": "Sub -30 de grade se aprinde"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 11.9,
+          "level": 1,
+          "label": "La -28 rămâne aprinsă"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 15,
+          "level": 0,
+          "label": "Peste -25 se stinge"
+        },
+        {
+          "kind": "battery",
+          "min": 0.1,
+          "label": "Rămân cel puțin 10 procente din baterie"
+        }
+      ]
+    },
+    {
+      "name": "Multe vizite",
+      "scenario": {
+        "seconds": 9,
+        "seed": 6,
+        "devices": ["button", "temperatureSensor", "led", "bumper", "motors"],
+        "temperature": -19.97,
+        "presses": [
+          {
+            "at": 2.0,
+            "for": 0.3
+          },
+          {
+            "at": 3.0,
+            "for": 0.4
+          },
+          {
+            "at": 4.5,
+            "for": 0.3
+          },
+          {
+            "at": 7,
+            "for": 0.5
+          }
+        ],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.1,
+            "r": 0.3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Vizita 1: -20\nVizita 2: -20\nVizita 3: -20\nVizita 4: -20",
+          "label": "Dusty numără fiecare vizită"
+        }
+      ]
+    }
+  ]
+}
