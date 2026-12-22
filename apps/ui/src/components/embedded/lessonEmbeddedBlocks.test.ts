@@ -45,6 +45,16 @@ function problemOf({ kind, source }: Fence): string | null {
   return 'problem' in read ? read.problem : null;
 }
 
+// A signal is named as the lesson's code names its pin, so a Romanian lesson,
+// whose code has Romanian names, may name these so. The parts' own (LED,
+// TRIG, ECHO) are the same in both.
+const ROMANIAN_SIGNALS: Record<string, string> = {
+  BUTON: 'BUTTON',
+  GATA: 'DONE',
+  ROATA: 'WHEEL',
+  VITEZA: 'SPEED',
+};
+
 // What a fence draws without its words, which a Romanian copy must keep
 function drawing({ kind, source }: Fence): string {
   const lines = source
@@ -52,7 +62,10 @@ function drawing({ kind, source }: Fence): string {
     .map((line) => line.trim())
     .filter(Boolean);
   if (kind === 'signal')
-    return lines.map((line) => line.replace(/^(caption|step):.*/, '$1:')).join('\n');
+    return lines
+      .map((line) => line.replace(/^(caption|step):.*/, '$1:'))
+      .map((line) => line.replace(/^[A-Z]+(?=:)/, (name) => ROMANIAN_SIGNALS[name] ?? name))
+      .join('\n');
   if (kind === 'found-in')
     return lines
       .filter((line) => line.startsWith('-'))
@@ -159,6 +172,11 @@ describe('the Embedded lessons’ wiring, signals and cards', () => {
     ]);
     expect(twinProblems('ro/a.md', english, romanian.replace('- car:', '- bus:'))).toEqual([
       'ro/a.md, found-in fence 3: it draws other than the English one',
+    ]);
+    const button = '```signal\nBUTTON: HIGH 1ms\n```\n';
+    expect(twinProblems('ro/a.md', button, button.replace('BUTTON', 'BUTON'))).toEqual([]);
+    expect(twinProblems('ro/a.md', button, button.replace('BUTTON', 'LED'))).toEqual([
+      'ro/a.md, signal fence 1: it draws other than the English one',
     ]);
     const run = '```cpp run led\nvoid loop() {}\n```\n';
     expect(twinProblems('ro/a.md', run, run.replace('run led', 'run button'))).toEqual([
