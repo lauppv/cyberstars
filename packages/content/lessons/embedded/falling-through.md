@@ -12,7 +12,7 @@ A `switch` is a bit like a tall slide in a playground with a door on every floor
 state tells you at which door you get on. But then you slide down, past all the other
 doors, to the bottom. Unless somebody stops you.
 
-Look at this small program. The state is 1, and it never changes:
+Look at this small program. The floor is 1, and it never changes:
 
 ```cpp run
 void say(int floor) {

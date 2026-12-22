@@ -1,0 +1,48 @@
+{
+  "cases": [
+    {
+      "name": "Rotește-te și rămâi",
+      "visible": true,
+      "scenario": {
+        "seconds": 10,
+        "devices": ["motors", "gyro"],
+        "gyro": {
+          "drift": 1.5,
+          "noise": 0.3
+        }
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 90,
+          "within": 3.5,
+          "from": 4,
+          "to": 10,
+          "label": "De la secunda 4, Dusty privește spre dreapta și rămâne așa"
+        }
+      ]
+    },
+    {
+      "name": "Alt giroscop",
+      "scenario": {
+        "seconds": 10,
+        "seed": 8,
+        "devices": ["motors", "gyro"],
+        "gyro": {
+          "drift": -2,
+          "noise": 0.3
+        }
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 90,
+          "within": 3.5,
+          "from": 4,
+          "to": 10,
+          "label": "Funcționează și cu alt giroscop"
+        }
+      ]
+    }
+  ]
+}

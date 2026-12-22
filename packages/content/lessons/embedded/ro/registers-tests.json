@@ -1,0 +1,107 @@
+{
+  "cases": [
+    {
+      "name": "Sclipirile",
+      "visible": true,
+      "scenario": {
+        "seconds": 0.2,
+        "devices": ["led", "bumper", "motors"]
+      },
+      "checks": [
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 0.0001,
+          "within": 0.15,
+          "label": "LED-ul sclipește de aproximativ 10.000 de ori pe secundă"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0,
+          "within": 0.009,
+          "label": "Fiecare sclipire e mai scurtă de o microsecundă"
+        }
+      ]
+    },
+    {
+      "name": "Până la stâncă",
+      "visible": true,
+      "scenario": {
+        "seconds": 8,
+        "devices": ["led", "bumper", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.2,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0,
+          "to": 0.3,
+          "within": 0.009,
+          "label": "Sclipirile rămân scurte cât timp Dusty merge"
+        },
+        {
+          "kind": "distance",
+          "min": 1.2,
+          "label": "Dusty merge până la stâncă"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty atinge ușor stânca"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "while": {
+            "pin": 8,
+            "level": 0
+          },
+          "reaction": 0.05,
+          "label": "Roțile se opresc imediat ce bara atinge stânca"
+        }
+      ]
+    },
+    {
+      "name": "O stâncă mai îndepărtată",
+      "scenario": {
+        "seconds": 13,
+        "devices": ["led", "bumper", "motors"],
+        "rocks": [
+          {
+            "x": 0.1,
+            "z": 3.7,
+            "r": 0.6
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 2.4,
+          "label": "Dusty merge până la stâncă"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty atinge ușor stânca"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 6,
+          "while": {
+            "pin": 8,
+            "level": 0
+          },
+          "reaction": 0.05,
+          "label": "Roțile se opresc imediat ce bara atinge stânca"
+        }
+      ]
+    }
+  ]
+}

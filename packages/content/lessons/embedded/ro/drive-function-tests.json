@@ -1,0 +1,84 @@
+{
+  "cases": [
+    {
+      "name": "Traseul lui Omar",
+      "visible": true,
+      "scenario": {
+        "seconds": 12,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "reach",
+          "x": 0,
+          "z": 1.41,
+          "within": 0.2,
+          "label": "Dusty ajunge la colțul L-ului"
+        },
+        {
+          "kind": "reach",
+          "x": 1.41,
+          "z": 1.41,
+          "within": 0.25,
+          "label": "Dusty ajunge la capătul L-ului"
+        },
+        {
+          "kind": "heading",
+          "degrees": 90,
+          "within": 6,
+          "label": "Dusty se uită spre dreapta la sfârșit"
+        },
+        {
+          "kind": "distance",
+          "min": 2.6,
+          "max": 3.05,
+          "label": "Ambele părți ale drumului au lungimea corectă"
+        }
+      ]
+    },
+    {
+      "name": "Cu stânci în jur",
+      "scenario": {
+        "seconds": 12,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.8,
+            "r": 0.4
+          },
+          {
+            "x": 1.3,
+            "z": 0.3,
+            "r": 0.4
+          },
+          {
+            "x": 2.6,
+            "z": 1.4,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty rămâne pe traseu"
+        },
+        {
+          "kind": "reach",
+          "x": 1.41,
+          "z": 1.41,
+          "within": 0.25,
+          "label": "Dusty ajunge la capătul L-ului"
+        },
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 11.5,
+          "level": 0,
+          "label": "Dusty se oprește la capăt"
+        }
+      ]
+    }
+  ]
+}

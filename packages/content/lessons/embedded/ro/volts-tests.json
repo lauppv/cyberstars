@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "name": "O zi senină",
+      "visible": true,
+      "scenario": {
+        "seconds": 2,
+        "devices": ["lightSensor", "motors"],
+        "light": 60
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 3,
+          "within": 0.02,
+          "label": "La 60% lumină, senzorul dă 3 volți"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.6,
+          "from": 0.6,
+          "label": "Cu 3 volți, Dusty merge cu 153, adică 60% din putere"
+        }
+      ]
+    },
+    {
+      "name": "Seara",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["lightSensor", "motors"],
+        "light": 13
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 0.65,
+          "within": 0.02,
+          "label": "Seara dă 0,65 volți"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.13,
+          "from": 0.6,
+          "within": 0.02,
+          "label": "Cu 0,65 volți, Dusty încă înaintează încet, cu 33"
+        },
+        {
+          "kind": "distance",
+          "min": 0.15,
+          "label": "Dusty se mișcă în lumina serii"
+        }
+      ]
+    },
+    {
+      "name": "Plin soare",
+      "scenario": {
+        "seconds": 2,
+        "devices": ["lightSensor", "motors"],
+        "light": 100
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 5,
+          "within": 0.02,
+          "label": "În plin soare dă 5 volți"
+        },
+        {
+          "kind": "duty",
+          "pin": 6,
+          "duty": 1,
+          "from": 0.6,
+          "within": 0.01,
+          "label": "În plin soare, Dusty merge la putere maximă"
+        }
+      ]
+    }
+  ]
+}

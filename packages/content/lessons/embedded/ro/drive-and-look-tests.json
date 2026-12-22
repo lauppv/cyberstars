@@ -1,0 +1,90 @@
+{
+  "cases": [
+    {
+      "name": "Până la stâncă",
+      "visible": true,
+      "scenario": {
+        "seconds": 10,
+        "devices": ["motors", "distanceSensor", "led"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty nu atinge stânca"
+        },
+        {
+          "kind": "distance",
+          "min": 2.55,
+          "max": 2.97,
+          "label": "Dusty se oprește aproape de stâncă"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 0.5,
+          "high": 0.25,
+          "from": 0.6,
+          "within": 0.18,
+          "label": "LED-ul clipește tot timpul"
+        }
+      ]
+    },
+    {
+      "name": "Nimic în față",
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors", "distanceSensor", "led"]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 2.2,
+          "label": "Pe teren liber, Dusty merge mai departe"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 0.5,
+          "high": 0.25,
+          "from": 0.6,
+          "within": 0.18,
+          "label": "LED-ul clipește și pe teren liber"
+        }
+      ]
+    },
+    {
+      "name": "Altă stâncă",
+      "scenario": {
+        "seconds": 7,
+        "seed": 5,
+        "devices": ["motors", "distanceSensor", "led"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.5,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty nu atinge stânca"
+        },
+        {
+          "kind": "distance",
+          "min": 1.05,
+          "max": 1.47,
+          "label": "Dusty se oprește aproape de stâncă"
+        }
+      ]
+    }
+  ]
+}

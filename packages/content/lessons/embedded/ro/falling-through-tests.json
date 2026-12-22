@@ -1,0 +1,68 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "Traseul lui Omar",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "reach",
+          "x": 0,
+          "z": 1.06,
+          "within": 0.2,
+          "label": "Dusty face primul pas, înainte"
+        },
+        {
+          "kind": "heading",
+          "degrees": 90,
+          "within": 8,
+          "label": "Dusty se întoarce la dreapta"
+        },
+        {
+          "kind": "reach",
+          "x": 1.1,
+          "z": 1.06,
+          "within": 0.25,
+          "label": "Dusty ajunge la capătul L-ului"
+        },
+        {
+          "kind": "distance",
+          "min": 1.95,
+          "max": 2.4,
+          "label": "Ambele părți ale drumului au lungimea bună"
+        }
+      ]
+    },
+    {
+      "name": "Și apoi se oprește",
+      "scenario": {
+        "seconds": 12,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 2.6,
+            "z": 1.1,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty se oprește la capătul traseului"
+        },
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 11,
+          "level": 0,
+          "label": "Roțile sunt oprite la final"
+        }
+      ]
+    }
+  ]
+}

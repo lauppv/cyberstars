@@ -1,0 +1,64 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "Drept înainte",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 2,
+          "from": 0,
+          "to": 5,
+          "label": "Dusty se uită drept înainte tot timpul"
+        },
+        {
+          "kind": "reach",
+          "x": 0,
+          "z": 1.8,
+          "within": 0.15,
+          "label": "Dusty ajunge în locul din față"
+        },
+        {
+          "kind": "distance",
+          "min": 1.65,
+          "max": 1.95,
+          "label": "Dusty merge trei secunde"
+        }
+      ]
+    },
+    {
+      "name": "Apoi se oprește",
+      "visible": true,
+      "scenario": {
+        "seconds": 8,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 3.1,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty se oprește înainte de stâncă"
+        },
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 4,
+          "level": 0,
+          "label": "Roțile sunt oprite la sfârșit"
+        }
+      ]
+    }
+  ]
+}

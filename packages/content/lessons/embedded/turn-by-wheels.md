@@ -10,7 +10,7 @@ spot, its wheels roll too. And how far they roll depends on how far it turns.
 Draw it from above. Dusty turns round its middle. Each side is 44 centimetres away from
 the middle, so each side rolls along a circle with a radius of 44 centimetres.
 
-The whole circle is 2 _ 3.14 _ 44 = 276 centimetres long. If Dusty turns all the way
+The whole circle is 2 × 3.14 × 44 = 276 centimetres long. If Dusty turns all the way
 round, each wheel rolls 276 centimetres. And for a quarter turn it rolls a quarter of
 that, 69 centimetres.
 

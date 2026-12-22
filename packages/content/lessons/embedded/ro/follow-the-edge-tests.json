@@ -1,0 +1,71 @@
+{
+  "cases": [
+    {
+      "name": "Până la capătul liniei",
+      "visible": true,
+      "scenario": {
+        "seconds": 20,
+        "devices": ["motors", "lineSensor"],
+        "line": {
+          "from": {
+            "x": -0.05,
+            "z": 0,
+            "heading": 0
+          },
+          "parts": [
+            {
+              "straight": 1
+            },
+            {
+              "turn": 30,
+              "radius": 3
+            },
+            {
+              "straight": 0.3
+            },
+            {
+              "turn": -30,
+              "radius": 3
+            }
+          ]
+        }
+      },
+      "checks": [
+        {
+          "kind": "line",
+          "label": "Dusty urmează linia până la capăt"
+        }
+      ]
+    },
+    {
+      "name": "Invers",
+      "scenario": {
+        "seconds": 10,
+        "seed": 3,
+        "devices": ["motors", "lineSensor"],
+        "line": {
+          "from": {
+            "x": -0.05,
+            "z": 0,
+            "heading": 0
+          },
+          "parts": [
+            {
+              "straight": 0.6
+            },
+            {
+              "turn": -25,
+              "radius": 2.5
+            }
+          ]
+        }
+      },
+      "checks": [
+        {
+          "kind": "line",
+          "label": "Merge și o linie care se curbează în partea cealaltă"
+        }
+      ]
+    }
+  ]
+}

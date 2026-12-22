@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "name": "O noapte",
+      "visible": true,
+      "scenario": {
+        "seconds": 19.9,
+        "devices": ["led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2,
+            "r": 0.5
+          }
+        ],
+        "power": {
+          "capacity": 0.672
+        }
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 0.6,
+          "label": "Dusty merge la adăpost"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty se oprește lângă stâncă"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 1.2,
+          "label": "Dusty stă parcat toată noaptea"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 1,
+          "from": 1.5,
+          "label": "Lampa clipește o dată pe secundă"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 1,
+          "high": 0.25,
+          "within": 0.1,
+          "from": 1.5,
+          "label": "Fiecare sclipire durează cel puțin 150 ms"
+        },
+        {
+          "kind": "battery",
+          "min": 0.5,
+          "label": "Jumătate din baterie rămâne pentru dimineață"
+        }
+      ]
+    }
+  ]
+}

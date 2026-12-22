@@ -1,0 +1,87 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "Un traseu lung, apoi unul scurt",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.8,
+            "r": 0.3
+          }
+        ],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "FFFFFF"
+          },
+          {
+            "at": 2.8,
+            "text": "BB"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Route: FFFFFF\nRoute: BB",
+          "label": "Fiecare traseu se întoarce exact cum a fost trimis"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty dă înapoi și rămâne departe de stâncă"
+        },
+        {
+          "kind": "distance",
+          "max": 1.4,
+          "label": "Dusty face doar pașii care i-au fost trimiși"
+        }
+      ]
+    },
+    {
+      "name": "Din ce în ce mai scurt",
+      "scenario": {
+        "seconds": 6,
+        "devices": ["motors"],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "FFFFFFFF"
+          },
+          {
+            "at": 1,
+            "text": "BBBB"
+          },
+          {
+            "at": 1.5,
+            "text": "FF"
+          },
+          {
+            "at": 2,
+            "text": "B"
+          },
+          {
+            "at": 2.5,
+            "text": "X"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Route: FFFFFFFF\nRoute: BBBB\nRoute: FF\nRoute: B\nRoute: X",
+          "label": "Nicio literă veche în niciun traseu"
+        },
+        {
+          "kind": "distance",
+          "max": 2.4,
+          "label": "Și niciun pas vechi"
+        }
+      ]
+    }
+  ]
+}

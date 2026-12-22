@@ -1,0 +1,109 @@
+{
+  "cases": [
+    {
+      "name": "O zi obișnuită pe Marte",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["temperatureSensor", "motors"],
+        "temperature": -20
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": -20,
+          "within": 1,
+          "label": "Dusty citește cam -20 de grade"
+        },
+        {
+          "kind": "distance",
+          "min": 1,
+          "label": "La -20 de grade, Dusty merge"
+        }
+      ]
+    },
+    {
+      "name": "O dimineață rece",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["temperatureSensor", "motors"],
+        "temperature": [
+          {
+            "at": 0,
+            "value": -40
+          },
+          {
+            "at": 2,
+            "value": -40
+          },
+          {
+            "at": 8,
+            "value": -15
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 4.2,
+          "label": "Dusty așteaptă cât timp e mai frig de -30 de grade"
+        },
+        {
+          "kind": "distance",
+          "min": 1,
+          "label": "Dusty merge după ce se încălzește"
+        },
+        {
+          "kind": "number",
+          "value": -15,
+          "within": 1,
+          "label": "Numărul urmează temperatura"
+        }
+      ]
+    },
+    {
+      "name": "O zi caldă",
+      "scenario": {
+        "seconds": 3,
+        "devices": ["temperatureSensor", "motors"],
+        "temperature": 18
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 18,
+          "within": 1,
+          "label": "Dusty citește cam 18 grade"
+        },
+        {
+          "kind": "distance",
+          "min": 1,
+          "label": "Într-o zi caldă, Dusty merge"
+        }
+      ]
+    },
+    {
+      "name": "O noapte geroasă",
+      "scenario": {
+        "seconds": 3,
+        "devices": ["temperatureSensor", "motors"],
+        "temperature": -38
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": -38,
+          "within": 1,
+          "label": "Dusty citește cam -38 de grade"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 6,
+          "label": "La -38 de grade, Dusty nu se mișcă"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "cases": [
+    {
+      "name": "Toate cele patru răspunsuri",
+      "visible": true,
+      "scenario": {
+        "seconds": 6,
+        "seed": 3,
+        "devices": ["button", "bumper", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.6,
+            "r": 0.4
+          }
+        ],
+        "presses": [
+          {
+            "at": 0.5,
+            "for": 1
+          },
+          {
+            "at": 4.5,
+            "for": 1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 0.6,
+          "label": "Dusty merge până la stâncă"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 4,
+          "label": "Dusty se oprește când bara lui atinge stânca"
+        },
+        {
+          "kind": "serial",
+          "output": "4\n5\n4\n6\n7\n6",
+          "label": "Pleacă un număr de fiecare dată când se schimbă ceva, și doar atunci"
+        }
+      ]
+    },
+    {
+      "name": "Altă poveste",
+      "scenario": {
+        "seconds": 8,
+        "seed": 12,
+        "devices": ["button", "bumper", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2,
+            "r": 0.4
+          }
+        ],
+        "presses": [
+          {
+            "at": 1,
+            "for": 0.3
+          },
+          {
+            "at": 2,
+            "for": 0.5
+          },
+          {
+            "at": 4,
+            "for": 3
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 1,
+          "label": "Dusty merge până la stâncă"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 6,
+          "label": "Dusty se oprește când bara lui atinge stânca"
+        },
+        {
+          "kind": "serial",
+          "output": "4\n5\n4\n5\n4\n5\n7\n6",
+          "label": "Pleacă un număr de fiecare dată când se schimbă ceva, și doar atunci"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "cases": [
+    {
+      "name": "Urcarea",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.25,
+          "from": 0.4,
+          "to": 0.6,
+          "within": 0.07,
+          "label": "După o jumătate de secundă, puterea e cam un sfert"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.5,
+          "from": 0.9,
+          "to": 1.1,
+          "within": 0.07,
+          "label": "După o secundă, puterea e cam jumătate"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.75,
+          "from": 1.4,
+          "to": 1.6,
+          "within": 0.07,
+          "label": "După o secundă și jumătate, puterea e cam trei sferturi"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 1,
+          "from": 2.2,
+          "to": 2.8,
+          "within": 0.02,
+          "label": "După două secunde, Dusty merge la putere maximă"
+        },
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 3,
+          "label": "Dusty merge drept"
+        }
+      ]
+    },
+    {
+      "name": "Coborârea",
+      "visible": true,
+      "scenario": {
+        "seconds": 8,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 6,
+          "duty": 0.75,
+          "from": 3.4,
+          "to": 3.6,
+          "within": 0.08,
+          "label": "La o jumătate de secundă de când începe coborârea, puterea e cam trei sferturi"
+        },
+        {
+          "kind": "duty",
+          "pin": 6,
+          "duty": 0.5,
+          "from": 3.9,
+          "to": 4.1,
+          "within": 0.08,
+          "label": "La o secundă de când începe coborârea, puterea e cam jumătate"
+        },
+        {
+          "kind": "duty",
+          "pin": 6,
+          "duty": 0.25,
+          "from": 4.4,
+          "to": 4.6,
+          "within": 0.08,
+          "label": "La o secundă și jumătate de când începe coborârea, puterea e cam un sfert"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 5.3,
+          "label": "Partea stângă e oprită la final"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 6,
+          "from": 5.3,
+          "label": "Partea dreaptă e oprită la final"
+        },
+        {
+          "kind": "distance",
+          "min": 2.4,
+          "max": 3,
+          "label": "Tot drumul are cam 2,7 metri"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "cases": [
+    {
+      "name": "Un drum liniștit",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.4,
+          "from": 0.1,
+          "to": 2.9,
+          "within": 0.015,
+          "label": "Partea stângă primește 40% din putere"
+        },
+        {
+          "kind": "duty",
+          "pin": 6,
+          "duty": 0.4,
+          "from": 0.1,
+          "to": 2.9,
+          "within": 0.015,
+          "label": "Partea dreaptă primește 40% din putere"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 3.2,
+          "label": "Partea stângă se oprește după trei secunde"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 6,
+          "from": 3.2,
+          "label": "Partea dreaptă se oprește după trei secunde"
+        }
+      ]
+    },
+    {
+      "name": "Cum a mers",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "reach",
+          "x": 0,
+          "z": 1.08,
+          "within": 0.1,
+          "label": "Dusty merge cam un metru înainte"
+        },
+        {
+          "kind": "distance",
+          "max": 1.2,
+          "label": "Dusty nu merge prea departe"
+        }
+      ]
+    }
+  ]
+}

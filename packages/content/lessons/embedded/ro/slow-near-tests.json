@@ -1,0 +1,101 @@
+{
+  "cases": [
+    {
+      "name": "Până la stâncă",
+      "visible": true,
+      "scenario": {
+        "seconds": 11,
+        "devices": ["motors", "distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty nu atinge stânca"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.784,
+          "from": 0.3,
+          "to": 2,
+          "within": 0.02,
+          "label": "Departe de stâncă, puterea e 200"
+        },
+        {
+          "kind": "distance",
+          "min": 2.74,
+          "max": 2.87,
+          "label": "Dusty se oprește cam la 20 de centimetri înaintea stâncii"
+        }
+      ]
+    },
+    {
+      "name": "Felul în care încetinește",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors", "distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.4,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.44,
+          "from": 1.5,
+          "to": 1.7,
+          "within": 0.08,
+          "label": "Puterea scade pe măsură ce stânca se apropie"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.085,
+          "from": 2.5,
+          "to": 2.7,
+          "within": 0.05,
+          "label": "Lângă stâncă puterea e mică"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty nu atinge stânca"
+        }
+      ]
+    },
+    {
+      "name": "Nimic în față",
+      "scenario": {
+        "seconds": 4,
+        "devices": ["motors", "distanceSensor"]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 6,
+          "duty": 0.784,
+          "from": 0.3,
+          "within": 0.02,
+          "label": "Pe teren liber puterea e 200"
+        },
+        {
+          "kind": "distance",
+          "min": 2.5,
+          "label": "Pe teren liber Dusty merge mai departe"
+        }
+      ]
+    }
+  ]
+}

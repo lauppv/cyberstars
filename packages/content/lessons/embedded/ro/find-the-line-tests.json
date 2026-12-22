@@ -1,0 +1,75 @@
+{
+  "cases": [
+    {
+      "name": "O linie la doi metri în față",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["motors", "lineSensor"],
+        "line": {
+          "from": {
+            "x": -2,
+            "z": 2,
+            "heading": 90
+          },
+          "parts": [
+            {
+              "straight": 4
+            }
+          ]
+        }
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 1.6,
+          "max": 1.7,
+          "label": "Dusty se oprește cu senzorul pe linie"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 7,
+          "label": "Dusty rămâne acolo"
+        },
+        {
+          "kind": "serial",
+          "output": "Am gasit-o",
+          "label": "Dusty o spune o singură dată"
+        }
+      ]
+    },
+    {
+      "name": "O linie aproape",
+      "scenario": {
+        "seconds": 6,
+        "devices": ["motors", "lineSensor"],
+        "line": {
+          "from": {
+            "x": -2,
+            "z": 1.1,
+            "heading": 90
+          },
+          "parts": [
+            {
+              "straight": 4
+            }
+          ]
+        }
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 0.7,
+          "max": 0.8,
+          "label": "Dusty găsește linia și în alt loc"
+        },
+        {
+          "kind": "serial",
+          "output": "Am gasit-o",
+          "label": "Dusty o spune o singură dată"
+        }
+      ]
+    }
+  ]
+}

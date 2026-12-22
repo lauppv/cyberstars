@@ -1,0 +1,75 @@
+{
+  "cases": [
+    {
+      "name": "O pantă lungă",
+      "visible": true,
+      "scenario": {
+        "seconds": 15,
+        "devices": ["motors", "gyro"],
+        "gyro": {
+          "drift": 1,
+          "noise": 0.2
+        },
+        "hills": [
+          {
+            "x": 4,
+            "z": 6,
+            "r": 8,
+            "height": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 2.3,
+          "from": 8,
+          "to": 15,
+          "label": "De la secunda 8, Dusty privește drept înainte"
+        },
+        {
+          "kind": "distance",
+          "min": 2.8,
+          "label": "Dusty merge în continuare"
+        }
+      ]
+    },
+    {
+      "name": "Panta pe partea cealaltă",
+      "visible": true,
+      "scenario": {
+        "seconds": 15,
+        "seed": 6,
+        "devices": ["motors", "gyro"],
+        "gyro": {
+          "drift": -1,
+          "noise": 0.2
+        },
+        "hills": [
+          {
+            "x": -4,
+            "z": 6,
+            "r": 8,
+            "height": 2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 2.3,
+          "from": 8,
+          "to": 15,
+          "label": "Funcționează și pe partea cealaltă a dealului"
+        },
+        {
+          "kind": "distance",
+          "min": 2.8,
+          "label": "Dusty merge în continuare"
+        }
+      ]
+    }
+  ]
+}

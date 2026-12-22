@@ -1,0 +1,105 @@
+{
+  "cases": [
+    {
+      "name": "Omar apasă",
+      "visible": true,
+      "scenario": {
+        "seconds": 10,
+        "devices": ["motors", "button"],
+        "presses": [
+          {
+            "at": 1.5,
+            "for": 0.2
+          },
+          {
+            "at": 7,
+            "for": 0.2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Pornit de mana",
+          "label": "Dusty spune, o singură dată, că a fost pornit de mână"
+        },
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 2,
+          "level": 1,
+          "label": "Dusty pornește imediat"
+        },
+        {
+          "kind": "distance",
+          "min": 1.65,
+          "max": 1.95,
+          "label": "Dusty merge două secunde, o singură dată"
+        }
+      ]
+    },
+    {
+      "name": "Omar e la dentist",
+      "visible": true,
+      "scenario": {
+        "seconds": 10,
+        "seed": 2,
+        "devices": ["motors", "button"]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 4.9,
+          "label": "Dusty așteaptă cinci secunde"
+        },
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 5.5,
+          "level": 1,
+          "label": "Apoi pornește singur"
+        },
+        {
+          "kind": "serial",
+          "output": "Pornit singur",
+          "label": "Dusty spune că a pornit singur"
+        },
+        {
+          "kind": "distance",
+          "min": 1.65,
+          "max": 1.95,
+          "label": "Dusty merge două secunde, o singură dată"
+        }
+      ]
+    },
+    {
+      "name": "În ultima clipă",
+      "scenario": {
+        "seconds": 8,
+        "seed": 6,
+        "devices": ["motors", "button"],
+        "presses": [
+          {
+            "at": 4.5,
+            "for": 1.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Pornit de mana",
+          "label": "O apăsare în ultima clipă tot contează"
+        },
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 4.8,
+          "level": 1,
+          "label": "Dusty pornește imediat"
+        }
+      ]
+    }
+  ]
+}

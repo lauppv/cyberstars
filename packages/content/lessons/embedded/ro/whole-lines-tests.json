@@ -1,0 +1,99 @@
+{
+  "cases": [
+    {
+      "name": "Înainte și înapoi",
+      "visible": true,
+      "scenario": {
+        "seconds": 4,
+        "devices": ["motors"],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "FFFF"
+          },
+          {
+            "at": 2,
+            "text": "BB"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Route: FFFF\nRoute: BB",
+          "label": "Dusty repetă fiecare traseu întreg"
+        },
+        {
+          "kind": "distance",
+          "min": 0.8,
+          "max": 1.0,
+          "label": "Dusty face patru pași înainte și doi înapoi"
+        }
+      ]
+    },
+    {
+      "name": "Omar adoarme pe F",
+      "visible": true,
+      "scenario": {
+        "seconds": 8,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4.1,
+            "r": 0.35
+          }
+        ],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+          },
+          {
+            "at": 1,
+            "text": "B"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Route: FFFFFFFFFFFFFFFFFFFF\nRoute: B",
+          "label": "Dusty păstrează primele 20 de litere dintr-un rând lung"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty se oprește înainte de stâncă"
+        }
+      ]
+    },
+    {
+      "name": "Rânduri apropiate",
+      "scenario": {
+        "seconds": 3,
+        "devices": ["motors"],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "F"
+          },
+          {
+            "at": 0.52,
+            "text": "BB"
+          },
+          {
+            "at": 0.6,
+            "text": "X"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Route: F\nRoute: BB\nRoute: X",
+          "label": "Rândurile scurte și cele lungi nu se amestecă"
+        }
+      ]
+    }
+  ]
+}

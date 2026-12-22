@@ -1,0 +1,94 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "O apăsare",
+      "visible": true,
+      "scenario": {
+        "seconds": 7,
+        "devices": ["button", "motors"],
+        "presses": [
+          {
+            "at": 4,
+            "for": 0.2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Sunt treaz",
+          "label": "Butonul îl trezește pe Dusty"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 3.9,
+          "label": "Dusty așteaptă butonul"
+        },
+        {
+          "kind": "distance",
+          "min": 0.5,
+          "label": "Apoi pleacă la drum"
+        }
+      ]
+    },
+    {
+      "name": "Până atunci doarme",
+      "scenario": {
+        "seconds": 10,
+        "devices": ["button"],
+        "power": {
+          "capacity": 0.03
+        },
+        "presses": [
+          {
+            "at": 8,
+            "for": 0.2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Sunt treaz",
+          "label": "Butonul îl trezește pe Dusty"
+        },
+        {
+          "kind": "battery",
+          "min": 0.7,
+          "label": "Până atunci Dusty doarme adânc"
+        }
+      ]
+    },
+    {
+      "name": "Două apăsări",
+      "scenario": {
+        "seconds": 12,
+        "devices": ["button", "motors"],
+        "presses": [
+          {
+            "at": 2,
+            "for": 0.2
+          },
+          {
+            "at": 9,
+            "for": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Sunt treaz\nSunt treaz",
+          "label": "Se trezește de fiecare dată"
+        },
+        {
+          "kind": "distance",
+          "min": 1.0,
+          "label": "Și pleacă la drum de fiecare dată"
+        }
+      ]
+    }
+  ]
+}

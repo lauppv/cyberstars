@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "name": "Livrarea",
+      "visible": true,
+      "scenario": {
+        "seconds": 20,
+        "devices": ["motors", "led"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4.3,
+            "r": 0.4
+          },
+          {
+            "x": 1.3,
+            "z": 1.4,
+            "r": 0.5
+          },
+          {
+            "x": 3.4,
+            "z": 3,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty nu atinge nicio stâncă"
+        },
+        {
+          "kind": "reach",
+          "x": 2,
+          "z": 3,
+          "within": 0.3,
+          "label": "Dusty ajunge la locul cerut"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 18,
+          "label": "Dusty stă pe loc la final"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "to": 4,
+          "label": "Lumina e stinsă cât timp merge Dusty"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0.03,
+          "within": 0.002,
+          "label": "Lumina clipește de trei ori, câte 0,2 secunde de fiecare dată"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 19.5,
+          "level": 0,
+          "label": "Lumina e stinsă la final"
+        }
+      ]
+    }
+  ]
+}

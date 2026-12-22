@@ -1,0 +1,73 @@
+{
+  "cases": [
+    {
+      "name": "Încet spre o stâncă îndepărtată",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["distanceSensor", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 250,
+          "within": 6,
+          "label": "Dusty măsoară vreo 250 de centimetri la final"
+        }
+      ]
+    },
+    {
+      "name": "O stâncă mai apropiată",
+      "scenario": {
+        "seconds": 3,
+        "seed": 8,
+        "devices": ["distanceSensor", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.5,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 112,
+          "within": 4,
+          "label": "Și o stâncă mai apropiată e măsurată corect"
+        }
+      ]
+    },
+    {
+      "name": "O stâncă foarte aproape",
+      "scenario": {
+        "seconds": 1.2,
+        "seed": 2,
+        "devices": ["distanceSensor", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.5,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 45,
+          "within": 2.5,
+          "label": "Și o stâncă foarte apropiată e măsurată corect"
+        }
+      ]
+    }
+  ]
+}

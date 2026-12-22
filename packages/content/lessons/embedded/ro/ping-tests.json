@@ -1,0 +1,95 @@
+{
+  "cases": [
+    {
+      "name": "Întrebările",
+      "visible": true,
+      "scenario": {
+        "seconds": 2,
+        "devices": ["distanceSensor", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.5,
+            "r": 0.4
+          },
+          {
+            "x": 2,
+            "z": 0.5,
+            "r": 0.5
+          },
+          {
+            "x": -1.2,
+            "z": -2,
+            "r": 0.6
+          },
+          {
+            "x": 1.5,
+            "z": -1.8,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "blink",
+          "pin": 9,
+          "period": 0.1,
+          "within": 0.03,
+          "label": "Un puls pleacă pe TRIG de zece ori pe secundă"
+        },
+        {
+          "kind": "duty",
+          "pin": 9,
+          "duty": 0,
+          "within": 0.002,
+          "label": "Pulsurile de pe TRIG sunt foarte scurte"
+        }
+      ]
+    },
+    {
+      "name": "Răspunsurile",
+      "visible": true,
+      "scenario": {
+        "seconds": 4,
+        "devices": ["distanceSensor", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.5,
+            "r": 0.4
+          },
+          {
+            "x": 2,
+            "z": 0.5,
+            "r": 0.5
+          },
+          {
+            "x": -1.2,
+            "z": -2,
+            "r": 0.6
+          },
+          {
+            "x": 1.5,
+            "z": -1.8,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "blink",
+          "pin": 10,
+          "period": 0.1,
+          "within": 0.03,
+          "label": "Senzorul înțelege fiecare întrebare și răspunde pe ECHO"
+        },
+        {
+          "kind": "heading",
+          "degrees": 180,
+          "within": 30,
+          "label": "Dusty se rotește pe loc și privește de jur împrejur"
+        }
+      ]
+    }
+  ]
+}

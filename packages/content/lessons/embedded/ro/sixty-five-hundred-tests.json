@@ -1,0 +1,37 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "La dreapta",
+      "visible": true,
+      "scenario": {
+        "seconds": 1.8,
+        "devices": ["motors", "gyro"]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 46.3,
+          "within": 1.5,
+          "label": "La dreapta, Dusty se rotește cu aproximativ 46 de grade pe secundă"
+        }
+      ]
+    },
+    {
+      "name": "La stânga",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors", "gyro"]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": -45.8,
+          "within": 1.5,
+          "label": "La stânga, Dusty se rotește cu aproximativ -46 de grade pe secundă"
+        }
+      ]
+    }
+  ]
+}

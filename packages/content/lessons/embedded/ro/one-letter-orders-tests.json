@@ -1,0 +1,135 @@
+{
+  "cases": [
+    {
+      "name": "Înainte, stop, înapoi, stop",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["motors"],
+        "messages": [
+          {
+            "at": 1,
+            "text": "F"
+          },
+          {
+            "at": 4,
+            "text": "S"
+          },
+          {
+            "at": 5,
+            "text": "B"
+          },
+          {
+            "at": 7,
+            "text": "S"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 0.95,
+          "label": "Dusty așteaptă primul ordin"
+        },
+        {
+          "kind": "reach",
+          "x": 0,
+          "z": 1.06,
+          "within": 0.12,
+          "label": "F: Dusty merge înainte"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 4.1,
+          "to": 4.95,
+          "label": "S: Dusty se oprește"
+        },
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 6,
+          "level": 0,
+          "label": "B: Dusty merge înapoi"
+        },
+        {
+          "kind": "distance",
+          "min": 1.6,
+          "max": 1.95,
+          "label": "Dusty ascultă de fiecare ordin până la următorul"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 6,
+          "from": 7.1,
+          "label": "S: Dusty se oprește din nou"
+        }
+      ]
+    },
+    {
+      "name": "Litere pe care nu le știe",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors"],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "F"
+          },
+          {
+            "at": 1.5,
+            "text": "X"
+          },
+          {
+            "at": 2,
+            "text": "s"
+          },
+          {
+            "at": 2.5,
+            "text": "?"
+          },
+          {
+            "at": 3.5,
+            "text": "S"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 0.95,
+          "max": 1.2,
+          "label": "Literele care nu înseamnă nimic nu schimbă nimic"
+        }
+      ]
+    },
+    {
+      "name": "Două ordine deodată",
+      "scenario": {
+        "seconds": 4,
+        "devices": ["motors"],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "FB"
+          },
+          {
+            "at": 2.5,
+            "text": "S"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "reach",
+          "x": 0,
+          "z": -0.7,
+          "within": 0.15,
+          "label": "Când vin două litere împreună, câștigă ultima"
+        }
+      ]
+    }
+  ]
+}

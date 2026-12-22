@@ -1,0 +1,63 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "Urgență",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["button", "led", "motors"],
+        "rocks": [{ "x": 0, "z": 2.25, "r": 0.4 }],
+        "presses": [
+          { "at": 1.4, "for": 0.1 },
+          { "at": 3.5, "for": 0.1 },
+          { "at": 4.6, "for": 0.1 },
+          { "at": 7.3, "for": 0.1 }
+        ]
+      },
+      "checks": [
+        { "kind": "noCrash", "label": "Dusty se oprește înainte de stâncă" },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 1.5,
+          "label": "Dusty se oprește imediat la prima apăsare"
+        },
+        {
+          "kind": "serial",
+          "output": "Te aud\nTe aud\nTe aud\nTe aud",
+          "label": "Dusty răspunde la fiecare apăsare"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 2,
+          "high": 1,
+          "from": 0.5,
+          "label": "LED-ul stă o secundă aprins și o secundă stins"
+        }
+      ]
+    },
+    {
+      "name": "Cât timp lumina e aprinsă",
+      "scenario": {
+        "seconds": 6,
+        "seed": 4,
+        "devices": ["button", "led", "motors"],
+        "presses": [
+          { "at": 1.2, "for": 0.08 },
+          { "at": 1.5, "for": 0.08 },
+          { "at": 1.8, "for": 0.08 }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Te aud\nTe aud\nTe aud",
+          "label": "Dusty aude apăsările și cât timp lumina e aprinsă"
+        },
+        { "kind": "neverHigh", "pin": 6, "from": 1.3, "label": "Dusty se oprește la prima apăsare" }
+      ]
+    }
+  ]
+}

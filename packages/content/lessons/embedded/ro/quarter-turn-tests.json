@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "name": "Întoarce-te, apoi mergi",
+      "visible": true,
+      "scenario": {
+        "seconds": 12,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 90,
+          "within": 6,
+          "label": "Dusty se întoarce 90 de grade spre dreapta"
+        },
+        {
+          "kind": "reach",
+          "x": 1,
+          "z": 0,
+          "within": 0.15,
+          "label": "Dusty ajunge în locul aflat la un metru în dreapta"
+        },
+        {
+          "kind": "distance",
+          "min": 0.85,
+          "max": 1.15,
+          "label": "Dusty merge un metru"
+        }
+      ]
+    },
+    {
+      "name": "O stâncă în spatele acelui loc",
+      "scenario": {
+        "seconds": 12,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 2.1,
+            "z": 0,
+            "r": 0.4
+          },
+          {
+            "x": 0.9,
+            "z": 1.2,
+            "r": 0.5
+          },
+          {
+            "x": 0.9,
+            "z": -1.2,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty merge drept și se oprește la timp"
+        },
+        {
+          "kind": "reach",
+          "x": 1,
+          "z": 0,
+          "within": 0.15,
+          "label": "Dusty ajunge în locul aflat la un metru în dreapta"
+        }
+      ]
+    }
+  ]
+}

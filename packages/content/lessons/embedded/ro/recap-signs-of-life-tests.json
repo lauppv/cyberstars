@@ -1,0 +1,154 @@
+{
+  "cases": [
+    {
+      "name": "Raportul de aterizare",
+      "visible": true,
+      "scenario": {
+        "seconds": 1.5,
+        "devices": ["led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4.7,
+            "r": 0.4
+          },
+          {
+            "x": 0,
+            "z": -1.3,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Dusty a aterizat\nBaterie: 94%\nSemnal 1",
+          "label": "Baza citește raportul, apoi primul semnal"
+        }
+      ]
+    },
+    {
+      "name": "Lumina semnalului",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4.7,
+            "r": 0.4
+          },
+          {
+            "x": 0,
+            "z": -1.3,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.05,
+          "level": 1,
+          "label": "Prima clipire vine imediat"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.15,
+          "level": 0,
+          "label": "E întuneric între clipiri"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.25,
+          "level": 1,
+          "label": "A doua clipire vine după 0,2 secunde"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.35,
+          "level": 0,
+          "label": "E întuneric între clipiri"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.45,
+          "level": 1,
+          "label": "A treia clipire vine după 0,4 secunde"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0,
+          "from": 0.53,
+          "to": 1.98,
+          "within": 0.001,
+          "label": "Rămâne întuneric până se termină cele două secunde"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 2.07,
+          "level": 1,
+          "label": "Al doilea semnal începe după două secunde"
+        }
+      ]
+    },
+    {
+      "name": "Semnal după semnal",
+      "visible": true,
+      "scenario": {
+        "seconds": 13,
+        "devices": ["led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4.7,
+            "r": 0.4
+          },
+          {
+            "x": 0,
+            "z": -1.3,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Dusty a aterizat\nBaterie: 94%\nSemnal 1\nSemnal 2\nSemnal 3\nSemnal 4\nSemnal 5\nSemnal 6\nSemnal 7",
+          "label": "Raportul vine o singură dată și fiecare semnal are numărul următor"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 12.45,
+          "level": 1,
+          "label": "Al șaptelea semnal are tot trei clipiri, la timp"
+        },
+        {
+          "kind": "distance",
+          "min": 6.4,
+          "max": 7.6,
+          "label": "Dusty se depărtează timp de două semnale și se întoarce timp de două"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 8.1,
+          "label": "Dusty se oprește când începe semnalul 5 și rămâne acolo"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty nu lovește nicio stâncă"
+        }
+      ]
+    }
+  ]
+}

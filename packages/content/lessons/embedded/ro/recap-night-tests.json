@@ -1,0 +1,116 @@
+{
+  "cases": [
+    {
+      "name": "O noapte",
+      "visible": true,
+      "scenario": {
+        "seconds": 20,
+        "devices": ["lightSensor", "temperatureSensor", "led", "bumper", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.3,
+            "r": 0.3
+          }
+        ],
+        "power": {
+          "capacity": 0.2
+        },
+        "temperature": -20,
+        "light": [
+          {
+            "at": 0,
+            "value": 5
+          },
+          {
+            "at": 18.2,
+            "value": 5
+          },
+          {
+            "at": 18.8,
+            "value": 70
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 0.4,
+          "label": "Dusty merge la adăpost"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty atinge stânca ușor"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 3,
+          "label": "Dusty stă parcat toată noaptea"
+        },
+        {
+          "kind": "serial",
+          "output": "-20\n-20\n-20\nBuna dimineata",
+          "label": "Trei rapoarte noaptea și un salut"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "to": 18,
+          "label": "Lampa e stinsă toată noaptea"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 19.8,
+          "level": 1,
+          "label": "Dimineața e aprinsă"
+        },
+        {
+          "kind": "battery",
+          "min": 0.1,
+          "label": "Rămân cel puțin 10 procente din baterie"
+        }
+      ]
+    },
+    {
+      "name": "O noapte scurtă",
+      "scenario": {
+        "seconds": 10,
+        "devices": ["lightSensor", "temperatureSensor", "led", "bumper", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.3,
+            "r": 0.3
+          }
+        ],
+        "power": {
+          "capacity": 0.2
+        },
+        "temperature": -31.2,
+        "light": [
+          {
+            "at": 0,
+            "value": 5
+          },
+          {
+            "at": 8.6,
+            "value": 5
+          },
+          {
+            "at": 9.2,
+            "value": 70
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "-31\nBuna dimineata",
+          "label": "Merge și o noapte mai rece și mai scurtă"
+        }
+      ]
+    }
+  ]
+}

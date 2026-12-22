@@ -1,0 +1,121 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "Se lasă seara",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["lightSensor", "led", "motors"],
+        "light": [
+          {
+            "at": 0,
+            "value": 60
+          },
+          {
+            "at": 2,
+            "value": 34
+          },
+          {
+            "at": 5,
+            "value": 34
+          },
+          {
+            "at": 6,
+            "value": 20
+          },
+          {
+            "at": 7,
+            "value": 34
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 0.2,
+          "to": 5,
+          "label": "Lumina rămâne stinsă cât timp citirea e între limite"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 5.9,
+          "within": 0.01,
+          "label": "Sub 300 se aprinde și rămâne aprinsă"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.78,
+          "from": 0.5,
+          "to": 5.5,
+          "label": "Dusty merge liniștit mai departe cât timp citirea e între limite"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 6.1,
+          "label": "Sub 300 Dusty se oprește și rămâne parcat"
+        }
+      ]
+    },
+    {
+      "name": "Dimineața",
+      "visible": true,
+      "scenario": {
+        "seconds": 8,
+        "devices": ["lightSensor", "led", "motors"],
+        "light": [
+          {
+            "at": 0,
+            "value": 15
+          },
+          {
+            "at": 2,
+            "value": 34
+          },
+          {
+            "at": 5,
+            "value": 34
+          },
+          {
+            "at": 7,
+            "value": 60
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 0.2,
+          "to": 5,
+          "within": 0.01,
+          "label": "Lumina rămâne aprinsă cât timp citirea e între limite"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 6,
+          "label": "Peste 400 se stinge"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 0.2,
+          "to": 5,
+          "label": "Dusty rămâne parcat cât timp citirea e între limite"
+        },
+        {
+          "kind": "distance",
+          "min": 1,
+          "label": "Peste 400 Dusty merge mai departe"
+        }
+      ]
+    }
+  ]
+}

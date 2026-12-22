@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "name": "Cu spatele, tot mai departe de o stâncă",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["distanceSensor", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.5,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 7450,
+          "within": 150,
+          "label": "Ultimul număr este ecoul din locul unde se află Dusty la final, la vreo 1,3 metri de stâncă"
+        }
+      ]
+    },
+    {
+      "name": "O stâncă aflată departe",
+      "scenario": {
+        "seconds": 3,
+        "seed": 5,
+        "devices": ["distanceSensor", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 3.8,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 20380,
+          "within": 450,
+          "label": "O stâncă mai îndepărtată dă un ecou mai lung"
+        }
+      ]
+    }
+  ]
+}

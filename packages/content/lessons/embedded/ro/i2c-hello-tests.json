@@ -1,0 +1,51 @@
+{
+  "cases": [
+    {
+      "name": "Eticheta cu numele",
+      "visible": true,
+      "scenario": {
+        "seconds": 2,
+        "devices": ["gyro", "motors"]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Giroscop: 52",
+          "label": "Dusty citește numărul din registrul 0"
+        },
+        {
+          "kind": "level",
+          "pin": 18,
+          "at": 1.8,
+          "level": 1,
+          "label": "Dusty folosește firele spre giroscop"
+        },
+        {
+          "kind": "distance",
+          "min": 0.8,
+          "label": "Cu eticheta corectă, Dusty pornește"
+        }
+      ]
+    },
+    {
+      "name": "Un fir desprins",
+      "visible": true,
+      "scenario": {
+        "seconds": 2,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Giroscop: FF",
+          "label": "Nu răspunde nimeni, iar Dusty spune asta"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "label": "Fără giroscop, Dusty nu se mișcă"
+        }
+      ]
+    }
+  ]
+}

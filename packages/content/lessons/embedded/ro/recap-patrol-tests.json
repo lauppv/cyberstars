@@ -1,0 +1,116 @@
+{
+  "cases": [
+    {
+      "name": "În patrulă",
+      "visible": true,
+      "scenario": {
+        "seconds": 12.5,
+        "seed": 20,
+        "devices": ["motors", "distanceSensor", "button", "led"],
+        "randomRocks": {
+          "count": 35,
+          "within": 14
+        }
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty nu atinge nicio stâncă"
+        },
+        {
+          "kind": "distance",
+          "min": 4,
+          "label": "Dusty merge tot timpul"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 0.5,
+          "high": 0.25,
+          "from": 0.6,
+          "within": 0.18,
+          "label": "LED-ul clipește în patrulă"
+        },
+        {
+          "kind": "serial",
+          "output": "Timp: 2 s\nTimp: 4 s\nTimp: 6 s\nTimp: 8 s\nTimp: 10 s\nTimp: 12 s",
+          "label": "Vine un raport la fiecare două secunde"
+        }
+      ]
+    },
+    {
+      "name": "Oprire și din nou la drum",
+      "visible": true,
+      "scenario": {
+        "seconds": 12.5,
+        "seed": 5,
+        "devices": ["motors", "distanceSensor", "button", "led"],
+        "rocks": [
+          {
+            "x": 0.1,
+            "z": 2.1,
+            "r": 0.5
+          },
+          {
+            "x": 2.1,
+            "z": 0.6,
+            "r": 0.5
+          },
+          {
+            "x": -2,
+            "z": 0.2,
+            "r": 0.4
+          }
+        ],
+        "randomRocks": {
+          "count": 35,
+          "within": 14
+        },
+        "presses": [
+          {
+            "at": 3,
+            "for": 0.2
+          },
+          {
+            "at": 7,
+            "for": 0.2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty nu atinge nicio stâncă"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 3.2,
+          "to": 6.9,
+          "label": "După prima apăsare, roțile sunt oprite"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 3.2,
+          "to": 6.9,
+          "label": "După prima apăsare, LED-ul e stins"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 0.5,
+          "high": 0.25,
+          "from": 7.8,
+          "within": 0.18,
+          "label": "După a doua apăsare, patrula continuă"
+        },
+        {
+          "kind": "serial",
+          "output": "Timp: 2 s\nTimp: 4 s\nTimp: 6 s\nTimp: 8 s\nTimp: 10 s\nTimp: 12 s",
+          "label": "Rapoartele vin și în timpul pauzei"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "cases": [
+    {
+      "name": "O jumătate de tură",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 1.3,
+            "z": 0,
+            "r": 0.5
+          },
+          {
+            "x": -1.3,
+            "z": 0,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty nu atinge stâncile"
+        },
+        {
+          "kind": "heading",
+          "degrees": 180,
+          "within": 10,
+          "label": "Dusty se uită în cealaltă parte"
+        },
+        {
+          "kind": "distance",
+          "max": 0.15,
+          "label": "Dusty rămâne pe locul lui"
+        }
+      ]
+    },
+    {
+      "name": "Și așa rămâne",
+      "visible": true,
+      "scenario": {
+        "seconds": 14,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 180,
+          "within": 10,
+          "label": "Dusty nu se mai întoarce"
+        },
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 13,
+          "level": 0,
+          "label": "Partea stângă e oprită"
+        },
+        {
+          "kind": "level",
+          "pin": 6,
+          "at": 13,
+          "level": 0,
+          "label": "Partea dreaptă e oprită"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "name": "Doi metri",
+      "visible": true,
+      "scenario": {
+        "seconds": 10,
+        "devices": ["motors", "wheelCounters"]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 1.92,
+          "max": 2.08,
+          "label": "Dusty se oprește la doi metri în față"
+        },
+        {
+          "kind": "reach",
+          "x": 0,
+          "z": 2,
+          "within": 0.09,
+          "label": "Dusty merge drept"
+        }
+      ]
+    },
+    {
+      "name": "Discuri cu 30 de fante",
+      "visible": true,
+      "scenario": {
+        "seconds": 10,
+        "devices": ["motors", "wheelCounters"],
+        "wheelPulses": 30
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 1.25,
+          "max": 1.45,
+          "label": "Dusty se ia după pulsuri: cu mai multe fante pe discuri, ele vin mai repede"
+        }
+      ]
+    }
+  ]
+}

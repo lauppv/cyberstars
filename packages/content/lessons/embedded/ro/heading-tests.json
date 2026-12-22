@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "name": "Un sfert de tură",
+      "visible": true,
+      "scenario": {
+        "seconds": 8,
+        "devices": ["motors", "gyro"],
+        "gyro": {
+          "drift": 0,
+          "noise": 0.2
+        }
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 90,
+          "within": 4,
+          "label": "Dusty privește spre dreapta, la 90 de grade"
+        },
+        {
+          "kind": "number",
+          "value": 90,
+          "within": 5,
+          "label": "Dusty își știe direcția"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 7.5,
+          "label": "La final Dusty stă pe loc"
+        }
+      ]
+    }
+  ]
+}

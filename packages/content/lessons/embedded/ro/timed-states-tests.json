@@ -1,0 +1,90 @@
+{
+  "cases": [
+    {
+      "name": "O stâncă",
+      "visible": true,
+      "scenario": {
+        "seconds": 11,
+        "devices": ["motors", "distanceSensor", "led"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 3.2,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty nu atinge nicio stâncă"
+        },
+        {
+          "kind": "reach",
+          "x": 0,
+          "z": 1.88,
+          "within": 0.15,
+          "label": "Dusty merge până la stâncă"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 0.091,
+          "within": 0.012,
+          "label": "LED-ul e aprins o secundă, cât Dusty dă înapoi"
+        },
+        {
+          "kind": "heading",
+          "degrees": 90,
+          "within": 8,
+          "label": "Dusty se întoarce un sfert de tură la dreapta"
+        },
+        {
+          "kind": "reach",
+          "x": 1.5,
+          "z": 1.36,
+          "within": 0.3,
+          "label": "Dusty merge mai departe spre dreapta"
+        }
+      ]
+    },
+    {
+      "name": "Două stânci",
+      "visible": true,
+      "scenario": {
+        "seconds": 17,
+        "seed": 4,
+        "devices": ["motors", "distanceSensor", "led"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.4,
+            "r": 0.5
+          },
+          {
+            "x": 2.6,
+            "z": 0.55,
+            "r": 0.6
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty nu atinge nicio stâncă"
+        },
+        {
+          "kind": "heading",
+          "degrees": 180,
+          "within": 14,
+          "label": "După două stânci, Dusty privește înapoi"
+        },
+        {
+          "kind": "distance",
+          "min": 5,
+          "label": "Dusty nu se oprește niciodată mult timp"
+        }
+      ]
+    }
+  ]
+}

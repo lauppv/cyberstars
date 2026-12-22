@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "name": "În jurul stâncii",
+      "visible": true,
+      "scenario": {
+        "seconds": 14,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 1.5,
+            "z": 0,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty nu atinge stânca"
+        },
+        {
+          "kind": "reach",
+          "x": 1.5,
+          "z": 1.5,
+          "within": 0.3,
+          "label": "Dusty trece prin spatele stâncii"
+        },
+        {
+          "kind": "reach",
+          "x": 3,
+          "z": 0,
+          "within": 0.35,
+          "label": "Dusty ajunge pe partea cealaltă"
+        },
+        {
+          "kind": "heading",
+          "degrees": 180,
+          "within": 20,
+          "label": "Dusty privește înapoi la final"
+        },
+        {
+          "kind": "distance",
+          "min": 4.2,
+          "max": 5.3,
+          "label": "Dusty merge jumătate de cerc, nu mai mult"
+        }
+      ]
+    },
+    {
+      "name": "O singură curbă lină",
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 1.5,
+            "z": 0,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 2,
+          "level": 1,
+          "label": "Partea stângă merge înainte"
+        },
+        {
+          "kind": "level",
+          "pin": 7,
+          "at": 2,
+          "level": 1,
+          "label": "Partea dreaptă merge înainte"
+        },
+        {
+          "kind": "reach",
+          "x": 0.44,
+          "z": 1.06,
+          "within": 0.3,
+          "label": "Dusty e pe curbă după o optime de cerc"
+        }
+      ]
+    }
+  ]
+}

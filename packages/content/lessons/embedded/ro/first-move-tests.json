@@ -1,0 +1,73 @@
+{
+  "cases": [
+    {
+      "name": "Două secunde înainte",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 1.6,
+          "max": 2,
+          "label": "Dusty merge două secunde la viteză maximă"
+        },
+        {
+          "kind": "reach",
+          "x": 0,
+          "z": 1.8,
+          "within": 0.2,
+          "label": "Dusty merge drept înainte"
+        },
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 2,
+          "label": "Dusty se uită tot înainte la sfârșit"
+        },
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 2.3,
+          "level": 0,
+          "label": "Partea stângă e oprită după două secunde"
+        },
+        {
+          "kind": "level",
+          "pin": 6,
+          "at": 2.3,
+          "level": 0,
+          "label": "Partea dreaptă e oprită după două secunde"
+        }
+      ]
+    },
+    {
+      "name": "O stâncă puțin mai departe",
+      "scenario": {
+        "seconds": 8,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 3.1,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty se oprește și nu mai merge"
+        },
+        {
+          "kind": "distance",
+          "min": 1.6,
+          "max": 2,
+          "label": "Dusty merge o singură dată"
+        }
+      ]
+    }
+  ]
+}

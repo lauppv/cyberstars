@@ -1,0 +1,63 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "Urcarea",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.5,
+          "from": 0.9,
+          "to": 1.1,
+          "within": 0.08,
+          "label": "Puterea crește în continuare lin"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 1,
+          "from": 2.2,
+          "within": 0.02,
+          "label": "Partea stângă ajunge la putere maximă și rămâne acolo"
+        },
+        {
+          "kind": "duty",
+          "pin": 6,
+          "duty": 1,
+          "from": 2.2,
+          "within": 0.02,
+          "label": "Partea dreaptă ajunge la putere maximă și rămâne acolo"
+        }
+      ]
+    },
+    {
+      "name": "Mult mai târziu",
+      "visible": true,
+      "scenario": {
+        "seconds": 10,
+        "devices": ["motors"]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 1,
+          "from": 3,
+          "within": 0.005,
+          "label": "Puterea nu mai cade niciodată"
+        },
+        {
+          "kind": "distance",
+          "min": 7.6,
+          "label": "Dusty își păstrează viteza maximă"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "cases": [
+    {
+      "name": "Patru apăsări",
+      "visible": true,
+      "scenario": {
+        "seconds": 8,
+        "devices": ["button", "led", "motors"],
+        "presses": [
+          {
+            "at": 1.2,
+            "for": 0.15
+          },
+          {
+            "at": 2.6,
+            "for": 0.4
+          },
+          {
+            "at": 4.4,
+            "for": 1.2
+          },
+          {
+            "at": 6.8,
+            "for": 0.1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Apasari: 1\nApasari: 2\nApasari: 3\nApasari: 4",
+          "label": "Fiecare apăsare e numărată o singură dată"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 1,
+          "high": 0.5,
+          "from": 1.1,
+          "within": 0.03,
+          "label": "LED-ul își ține ritmul tot timpul"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 1.15,
+          "label": "Dusty așteaptă prima apăsare"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.59,
+          "from": 1.3,
+          "to": 2.5,
+          "label": "Prima apăsare îl pornește pe Dusty"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 2.7,
+          "to": 4.3,
+          "label": "A doua apăsare îl oprește"
+        },
+        {
+          "kind": "duty",
+          "pin": 6,
+          "duty": 0.59,
+          "from": 4.5,
+          "to": 6.7,
+          "label": "A treia apăsare îl pornește din nou"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 6,
+          "from": 6.9,
+          "label": "A patra apăsare îl oprește"
+        }
+      ]
+    },
+    {
+      "name": "Oprire înainte de stâncă",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["button", "led", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.2,
+            "r": 0.4
+          }
+        ],
+        "presses": [
+          {
+            "at": 0.5,
+            "for": 0.7
+          },
+          {
+            "at": 2.25,
+            "for": 0.1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 0.5,
+          "label": "Dusty merge după prima apăsare"
+        },
+        {
+          "kind": "noCrash",
+          "label": "O apăsare scurtă îl oprește pe Dusty înainte de stâncă"
+        }
+      ]
+    },
+    {
+      "name": "Degete rapide",
+      "scenario": {
+        "seconds": 5,
+        "seed": 5,
+        "devices": ["button", "led", "motors"],
+        "presses": [
+          {
+            "at": 1,
+            "for": 0.06
+          },
+          {
+            "at": 1.15,
+            "for": 0.06
+          },
+          {
+            "at": 1.3,
+            "for": 0.06
+          },
+          {
+            "at": 1.45,
+            "for": 0.06
+          },
+          {
+            "at": 1.6,
+            "for": 0.06
+          },
+          {
+            "at": 3.5,
+            "for": 0.06
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 6,
+          "within": 0.1,
+          "label": "Șase apăsări rapide sunt șase"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 3.6,
+          "label": "După șase apăsări, Dusty stă pe loc"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 1,
+          "high": 0.5,
+          "from": 1.1,
+          "within": 0.03,
+          "label": "LED-ul își ține ritmul tot timpul"
+        }
+      ]
+    }
+  ]
+}

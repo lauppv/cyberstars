@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "name": "Lumina se aprinde",
+      "visible": true,
+      "scenario": {
+        "seconds": 2,
+        "devices": ["led", "motors"]
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 0.5,
+          "level": 1,
+          "label": "LED-ul e aprins la scurt timp după pornire"
+        }
+      ]
+    },
+    {
+      "name": "Lumina rămâne aprinsă",
+      "visible": true,
+      "scenario": {
+        "seconds": 6,
+        "devices": ["led", "motors"]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 0.1,
+          "within": 0.001,
+          "label": "LED-ul stă aprins tot timpul"
+        },
+        {
+          "kind": "distance",
+          "min": 3,
+          "label": "Dusty pleacă de la locul aterizării"
+        }
+      ]
+    }
+  ]
+}
