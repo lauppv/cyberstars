@@ -46,7 +46,7 @@ Uno obține PWM cu ajutorul celor trei numărătoare interne ale sale. Fiecare d
 
 *Figura 27.1, documentația analogWrite*
 
-Pe scurt, apelezi analogWrite() doar cu pinul care te interesează și cu o valoare pentru factorul de umplere, care merge de la 0 (oprit) la 255 (pornit complet). Asta e tot. Dar de ce domeniul e de la 0 la 255 și nu cel mai evident, de la 0 la 100 la sută? Să ne uităm la cod, ca de obicei puțin curățat pentru confortul tău (codul original se găsește în fișierul wiring_analog.c):
+Pe scurt, apelezi analogWrite() doar cu pinul care te interesează și cu o valoare pentru factorul de umplere, care merge de la 0 (oprit) la 255 (pornit complet). Asta e tot. Dar de ce domeniul e de la 0 la 255 și nu cel la care te-ai aștepta, de la 0 la 100 la sută? Să ne uităm la cod, ca de obicei puțin curățat, ca să-ți fie mai ușor (codul original se găsește în fișierul wiring_analog.c):
 
 ```c
 void analogWrite(uint8_t pin, int val)
