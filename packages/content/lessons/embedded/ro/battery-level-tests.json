@@ -1,0 +1,104 @@
+{
+  "cases": [
+    {
+      "name": "Un drum lung",
+      "visible": true,
+      "scenario": {
+        "seconds": 14,
+        "devices": ["battery", "motors"],
+        "power": {
+          "capacity": 8.9,
+          "charge": 0.36
+        }
+      },
+      "checks": [
+        {
+          "kind": "battery",
+          "min": 0.12,
+          "label": "Bateria nu se golește niciodată"
+        },
+        {
+          "kind": "distance",
+          "min": 4,
+          "label": "Dusty merge până când bateria e slabă"
+        },
+        {
+          "kind": "number",
+          "value": 19,
+          "within": 2,
+          "label": "Dusty parchează la 20%"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 10,
+          "label": "Dusty rămâne parcat"
+        }
+      ]
+    },
+    {
+      "name": "Pe jumătate plină",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["battery", "motors"],
+        "battery": 7.5
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 50,
+          "within": 2,
+          "label": "La 7,5 volți, bateria e pe jumătate plină"
+        }
+      ]
+    },
+    {
+      "name": "Aproape goală",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["battery", "motors"],
+        "battery": 6.8
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 11,
+          "within": 2,
+          "label": "La 6,8 volți au mai rămas cam 11%"
+        }
+      ]
+    },
+    {
+      "name": "Abia încărcată",
+      "scenario": {
+        "seconds": 1.5,
+        "devices": ["battery", "motors"],
+        "battery": 8.7
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Baterie: 100%\nBaterie: 100%",
+          "label": "Nu spune niciodată mai mult de 100%"
+        }
+      ]
+    },
+    {
+      "name": "Complet goală",
+      "scenario": {
+        "seconds": 1.5,
+        "devices": ["battery", "motors"],
+        "battery": 6.2
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Baterie: 0%\nBaterie: 0%",
+          "label": "Nu spune niciodată mai puțin de 0%"
+        }
+      ]
+    }
+  ]
+}

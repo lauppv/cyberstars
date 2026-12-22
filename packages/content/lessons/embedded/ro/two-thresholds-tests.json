@@ -1,0 +1,169 @@
+{
+  "cases": [
+    {
+      "name": "Nori seara",
+      "visible": true,
+      "scenario": {
+        "seconds": 10,
+        "devices": ["lightSensor", "led", "motors"],
+        "light": [
+          {
+            "at": 0,
+            "value": 60
+          },
+          {
+            "at": 2,
+            "value": 34
+          },
+          {
+            "at": 3,
+            "value": 26
+          },
+          {
+            "at": 4,
+            "value": 36
+          },
+          {
+            "at": 5,
+            "value": 27
+          },
+          {
+            "at": 6,
+            "value": 37
+          },
+          {
+            "at": 7,
+            "value": 26
+          },
+          {
+            "at": 8,
+            "value": 36
+          },
+          {
+            "at": 9,
+            "value": 20
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 0.2,
+          "to": 2.5,
+          "label": "Lumina e stinsă cât timp nu e întuneric"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 3,
+          "level": 1,
+          "label": "Lumina se aprinde sub 300"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 3,
+          "within": 0.01,
+          "label": "O spărtură între nori nu o stinge"
+        },
+        {
+          "kind": "distance",
+          "min": 1,
+          "label": "Dusty merge până se întunecă"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 3.2,
+          "label": "Dusty se oprește o singură dată, iar o spărtură între nori nu îl pornește"
+        }
+      ]
+    },
+    {
+      "name": "Nori dimineața",
+      "visible": true,
+      "scenario": {
+        "seconds": 10,
+        "devices": ["lightSensor", "led", "motors"],
+        "light": [
+          {
+            "at": 0,
+            "value": 15
+          },
+          {
+            "at": 2,
+            "value": 36
+          },
+          {
+            "at": 3,
+            "value": 31
+          },
+          {
+            "at": 4,
+            "value": 45
+          },
+          {
+            "at": 5,
+            "value": 33
+          },
+          {
+            "at": 6,
+            "value": 42
+          },
+          {
+            "at": 7,
+            "value": 32
+          },
+          {
+            "at": 8,
+            "value": 60
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 0.2,
+          "to": 3.4,
+          "within": 0.01,
+          "label": "Lumina rămâne aprinsă până când e clar că s-a luminat"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 4,
+          "level": 0,
+          "label": "Lumina se stinge peste 400"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 4,
+          "label": "Un nor de dimineață nu o aprinde din nou"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 3.4,
+          "label": "Dusty așteaptă până când e clar că s-a luminat"
+        },
+        {
+          "kind": "distance",
+          "min": 2,
+          "label": "Apoi Dusty merge mai departe, iar un nor nu îl oprește"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.78,
+          "from": 4.5,
+          "label": "Dusty continuă să meargă printre norii de dimineață"
+        }
+      ]
+    }
+  ]
+}

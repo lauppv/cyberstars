@@ -1,0 +1,83 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "O zi obișnuită pe Marte",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["temperatureSensor", "motors"],
+        "temperature": -20
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": -20,
+          "within": 1,
+          "label": "Dusty citește cam -20 de grade"
+        },
+        {
+          "kind": "distance",
+          "min": 1,
+          "label": "La -20 de grade, Dusty merge"
+        }
+      ]
+    },
+    {
+      "name": "Lângă motorul cald",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["temperatureSensor", "motors"],
+        "temperature": 31
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 31,
+          "within": 1,
+          "label": "Lângă motor sunt cam 31 de grade"
+        },
+        {
+          "kind": "distance",
+          "min": 1,
+          "label": "Când e cald, Dusty merge"
+        }
+      ]
+    },
+    {
+      "name": "O dimineață rece",
+      "scenario": {
+        "seconds": 7,
+        "devices": ["temperatureSensor", "motors"],
+        "temperature": [
+          {
+            "at": 0,
+            "value": -38
+          },
+          {
+            "at": 2,
+            "value": -38
+          },
+          {
+            "at": 6,
+            "value": -18
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 3.4,
+          "label": "Dusty așteaptă cât timp e prea frig"
+        },
+        {
+          "kind": "distance",
+          "min": 0.8,
+          "label": "Dusty merge după ce se încălzește"
+        }
+      ]
+    }
+  ]
+}

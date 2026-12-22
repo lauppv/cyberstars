@@ -1,0 +1,110 @@
+{
+  "cases": [
+    {
+      "name": "O furtună vine și trece",
+      "visible": true,
+      "scenario": {
+        "seconds": 14,
+        "devices": ["lightSensor", "led", "motors"],
+        "light": [
+          {
+            "at": 0,
+            "value": 70
+          },
+          {
+            "at": 2,
+            "value": 70
+          },
+          {
+            "at": 5,
+            "value": 10
+          },
+          {
+            "at": 9,
+            "value": 10
+          },
+          {
+            "at": 12,
+            "value": 70
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 0.2,
+          "to": 3.8,
+          "label": "Lumina e stinsă înainte de furtună"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 4.4,
+          "level": 1,
+          "label": "Lumina se aprinde când vine furtuna"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 4.5,
+          "to": 9.6,
+          "within": 0.02,
+          "label": "Lumina rămâne aprinsă cât ține furtuna"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 10.4,
+          "label": "Lumina se stinge când s-a terminat furtuna"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 4.5,
+          "to": 9.6,
+          "label": "Dusty stă pe loc în timpul furtunii"
+        },
+        {
+          "kind": "distance",
+          "min": 4,
+          "label": "Dusty merge înainte de furtună și după ea"
+        }
+      ]
+    },
+    {
+      "name": "Chiar dincoace de linie",
+      "scenario": {
+        "seconds": 2,
+        "devices": ["lightSensor", "led", "motors"],
+        "light": 30.5
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 0.2,
+          "label": "La 312 încă nu e întuneric"
+        }
+      ]
+    },
+    {
+      "name": "Chiar dincolo de linie",
+      "scenario": {
+        "seconds": 2,
+        "devices": ["lightSensor", "led", "motors"],
+        "light": 28
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 1.5,
+          "level": 1,
+          "label": "La 287 e întuneric"
+        }
+      ]
+    }
+  ]
+}

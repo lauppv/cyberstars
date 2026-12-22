@@ -1,0 +1,125 @@
+{
+  "cases": [
+    {
+      "name": "O zi senină",
+      "visible": true,
+      "scenario": {
+        "seconds": 2,
+        "devices": ["lightSensor", "motors"],
+        "light": 60
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 614,
+          "within": 2,
+          "label": "Într-o zi senină, numărul e cam 614"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.6,
+          "from": 0.6,
+          "label": "Dusty merge la 60% din putere"
+        }
+      ]
+    },
+    {
+      "name": "Seara",
+      "visible": true,
+      "scenario": {
+        "seconds": 2,
+        "devices": ["lightSensor", "motors"],
+        "light": 15
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 153,
+          "within": 2,
+          "label": "Seara numărul e cam 153"
+        },
+        {
+          "kind": "duty",
+          "pin": 6,
+          "duty": 0.15,
+          "from": 0.6,
+          "label": "Dusty merge încet, la 15% din putere"
+        }
+      ]
+    },
+    {
+      "name": "Apune soarele",
+      "visible": true,
+      "scenario": {
+        "seconds": 8,
+        "devices": ["lightSensor", "motors"],
+        "light": [
+          {
+            "at": 0,
+            "value": 90
+          },
+          {
+            "at": 2,
+            "value": 90
+          },
+          {
+            "at": 6,
+            "value": 0
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 2,
+          "label": "Dusty merge cât timp e lumină"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 6.6,
+          "label": "Pe întuneric Dusty stă pe loc"
+        },
+        {
+          "kind": "number",
+          "value": 0,
+          "within": 3,
+          "label": "Pe întuneric numărul e 0"
+        }
+      ]
+    },
+    {
+      "name": "O dimineață mohorâtă",
+      "scenario": {
+        "seconds": 3,
+        "devices": ["lightSensor", "motors"],
+        "light": [
+          {
+            "at": 0,
+            "value": 10
+          },
+          {
+            "at": 2,
+            "value": 40
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 409,
+          "within": 3,
+          "label": "Numărul urmează lumina"
+        },
+        {
+          "kind": "duty",
+          "pin": 5,
+          "duty": 0.4,
+          "from": 2.6,
+          "label": "Viteza urmează lumina"
+        }
+      ]
+    }
+  ]
+}

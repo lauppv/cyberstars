@@ -1,0 +1,188 @@
+{
+  "cases": [
+    {
+      "name": "O zi pe Marte",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["lightSensor", "temperatureSensor", "battery", "led", "motors"],
+        "light": 62,
+        "temperature": -19,
+        "battery": 7.9
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": -19,
+          "within": 1,
+          "label": "Temperatura e la sfârșitul rândului"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 0.1,
+          "label": "LED-ul e stins în timpul zilei"
+        },
+        {
+          "kind": "distance",
+          "min": 1,
+          "label": "Dusty merge în timpul zilei"
+        }
+      ]
+    },
+    {
+      "name": "O seară cu nori",
+      "visible": true,
+      "scenario": {
+        "seconds": 14,
+        "devices": ["lightSensor", "temperatureSensor", "battery", "led", "motors"],
+        "light": [
+          {
+            "at": 0,
+            "value": 60
+          },
+          {
+            "at": 2,
+            "value": 35
+          },
+          {
+            "at": 5,
+            "value": 35
+          },
+          {
+            "at": 6,
+            "value": 20
+          },
+          {
+            "at": 7,
+            "value": 35
+          },
+          {
+            "at": 10,
+            "value": 35
+          },
+          {
+            "at": 11,
+            "value": 60
+          }
+        ],
+        "temperature": -30,
+        "battery": 7.6
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 0.1,
+          "to": 5.2,
+          "label": "LED-ul e încă stins între 30% și 40%"
+        },
+        {
+          "kind": "duty",
+          "pin": 13,
+          "duty": 1,
+          "from": 7.2,
+          "to": 10,
+          "within": 0.01,
+          "label": "Se aprinde pe întuneric și rămâne aprins între 30% și 40%"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 12.5,
+          "label": "Se stinge când e din nou lumină"
+        },
+        {
+          "kind": "number",
+          "value": -30,
+          "within": 1,
+          "label": "Temperatura e corectă"
+        },
+        {
+          "kind": "distance",
+          "min": 2,
+          "label": "Dusty merge până se întunecă"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 7.2,
+          "to": 10,
+          "label": "Dusty se oprește pe întuneric și rămâne oprit între 30% și 40%"
+        }
+      ]
+    },
+    {
+      "name": "Bateria e slabă",
+      "visible": true,
+      "scenario": {
+        "seconds": 2.5,
+        "devices": ["lightSensor", "temperatureSensor", "battery", "led", "motors"],
+        "light": 10,
+        "temperature": -30,
+        "battery": 6.8
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Baterie slaba\nBaterie slaba\nBaterie slaba",
+          "label": "Dusty trimite doar că bateria e slabă"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 0.1,
+          "label": "LED-ul e stins ca să economisească energie, chiar și pe întuneric"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 0.1,
+          "label": "Dusty nu se mișcă"
+        }
+      ]
+    },
+    {
+      "name": "Bateria se descarcă",
+      "scenario": {
+        "seconds": 6,
+        "devices": ["lightSensor", "temperatureSensor", "battery", "led", "motors"],
+        "light": 62,
+        "temperature": -30,
+        "battery": [
+          {
+            "at": 0,
+            "value": 7.6
+          },
+          {
+            "at": 2,
+            "value": 7.6
+          },
+          {
+            "at": 3,
+            "value": 6.8
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 0.8,
+          "label": "Dusty merge cât timp bateria e bună"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 4.3,
+          "label": "Dusty se oprește când bateria slăbește"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "from": 0.1,
+          "label": "La lumina zilei, LED-ul rămâne stins"
+        }
+      ]
+    }
+  ]
+}
