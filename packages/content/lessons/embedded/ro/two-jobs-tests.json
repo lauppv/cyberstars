@@ -1,0 +1,79 @@
+{
+  "cases": [
+    {
+      "name": "Amândouă deodată",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["led", "motors"]
+      },
+      "checks": [
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 0.5,
+          "high": 0.25,
+          "from": 0.6,
+          "label": "LED-ul clipește uniform tot timpul"
+        },
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 1.5,
+          "level": 1,
+          "label": "Dusty merge întâi înainte"
+        },
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 3.5,
+          "level": 0,
+          "label": "După două secunde, Dusty merge înapoi"
+        },
+        {
+          "kind": "level",
+          "pin": 7,
+          "at": 5.5,
+          "level": 1,
+          "label": "După încă două secunde, Dusty merge din nou înainte"
+        },
+        {
+          "kind": "level",
+          "pin": 7,
+          "at": 7.5,
+          "level": 0,
+          "label": "Și iar înapoi, la fiecare două secunde"
+        },
+        {
+          "kind": "distance",
+          "min": 3,
+          "label": "Dusty patrulează tot timpul"
+        }
+      ]
+    },
+    {
+      "name": "Înainte de prima schimbare de sens",
+      "scenario": {
+        "seconds": 1.9,
+        "devices": ["led", "motors"]
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 1.8,
+          "level": 1,
+          "label": "În primele două secunde, Dusty merge înainte"
+        },
+        {
+          "kind": "blink",
+          "pin": 13,
+          "period": 0.5,
+          "high": 0.25,
+          "from": 0.6,
+          "label": "LED-ul clipește de la început"
+        }
+      ]
+    }
+  ]
+}

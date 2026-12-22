@@ -1,0 +1,137 @@
+{
+  "cases": [
+    {
+      "name": "Nimeni nu apasă",
+      "visible": true,
+      "scenario": {
+        "seconds": 3,
+        "devices": ["motors", "distanceSensor", "button", "led"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "max": 0.02,
+          "label": "Dusty nu se mișcă înainte de apăsare"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "label": "LED-ul e stins cât timp Dusty așteaptă"
+        }
+      ]
+    },
+    {
+      "name": "Tot drumul",
+      "visible": true,
+      "scenario": {
+        "seconds": 14,
+        "devices": ["motors", "distanceSensor", "button", "led"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4,
+            "r": 0.5
+          }
+        ],
+        "presses": [
+          {
+            "at": 2,
+            "for": 0.2
+          },
+          {
+            "at": 10,
+            "for": 0.2
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 1.9,
+          "label": "Dusty așteaptă apăsarea"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "to": 4,
+          "label": "LED-ul e stins cât timp Dusty merge"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty nu atinge stânca"
+        },
+        {
+          "kind": "distance",
+          "min": 2.4,
+          "max": 2.85,
+          "label": "Dusty ajunge la stâncă"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 9,
+          "level": 1,
+          "label": "LED-ul se aprinde când Dusty a ajuns"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "from": 9,
+          "label": "A doua apăsare nu schimbă nimic"
+        }
+      ]
+    },
+    {
+      "name": "Stânca se rostogolește mai încolo",
+      "scenario": {
+        "seconds": 8,
+        "seed": 2,
+        "devices": ["motors", "distanceSensor", "button", "led"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.2,
+            "r": 0.5
+          }
+        ],
+        "presses": [
+          {
+            "at": 0.5,
+            "for": 0.1
+          },
+          {
+            "at": 5,
+            "for": 1
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty nu atinge o stâncă mai apropiată"
+        },
+        {
+          "kind": "distance",
+          "min": 0.65,
+          "max": 1.05,
+          "label": "Dusty ajunge la o stâncă mai apropiată"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 7.5,
+          "level": 1,
+          "label": "LED-ul rămâne aprins"
+        }
+      ]
+    }
+  ]
+}

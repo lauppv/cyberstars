@@ -1,0 +1,53 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "Zece secunde până la stâncă",
+      "visible": true,
+      "scenario": {
+        "seconds": 12.5,
+        "devices": ["lightSensor", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4.7,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty se oprește înaintea stâncii"
+        },
+        {
+          "kind": "reach",
+          "x": 0,
+          "z": 3.45,
+          "within": 0.2,
+          "label": "Dusty merge zece secunde, până la stâncă"
+        },
+        {
+          "kind": "number",
+          "value": 12,
+          "within": 0.1,
+          "label": "După douăsprezece secunde, Dusty a numărat 12"
+        }
+      ]
+    },
+    {
+      "name": "Cinci secunde",
+      "scenario": {
+        "seconds": 5.5,
+        "devices": ["lightSensor", "motors"]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Secunda: 1\nSecunda: 2\nSecunda: 3\nSecunda: 4\nSecunda: 5",
+          "label": "După cinci secunde sunt cinci rânduri"
+        }
+      ]
+    }
+  ]
+}
