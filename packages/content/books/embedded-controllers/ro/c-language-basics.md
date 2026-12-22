@@ -8,7 +8,7 @@ Spre deosebire de multe limbaje, C nu e orientat pe linii, ci are o formă liber
 
 ## 3.2 Numele, tipurile și declararea variabilelor {#32-variable-naming-types-and-declaration}
 
-Numirea variabilelor e destul de simplă. Numele de variabile sunt o combinație de litere, cifre și liniuță de subliniere (underscore). Literele mari și mici pot fi amestecate, iar lungimea e de obicei de cel mult 31 de caractere, dar limita reală depinde de compilatorul de C folosit. În plus, numele variabilei nu poate fi un cuvânt rezervat (cuvânt cheie) și nici nu poate conține caractere speciale precum `. ; , * -` și așa mai departe. Așadar, nume permise sunt, de exemplu, `x`, `volts`, `resistor7` sau chiar `I_Wanna_Go_Home_Now`.
+Denumirea variabilelor e destul de simplă. Numele de variabile sunt o combinație de litere, cifre și liniuță de subliniere (underscore). Literele mari și mici pot fi amestecate, iar lungimea e de obicei de cel mult 31 de caractere, dar limita reală depinde de compilatorul de C folosit. În plus, numele variabilei nu poate fi un cuvânt rezervat (cuvânt cheie) și nici nu poate conține caractere speciale precum `. ; , * -` și așa mai departe. Așadar, nume permise sunt, de exemplu, `x`, `volts`, `resistor7` sau chiar `I_Wanna_Go_Home_Now`.
 
 C are câteva tipuri de variabile. Printre ele sunt numerele în virgulă mobilă, adică reale, în două variante de bază: `float`, un număr pe 32 de biți, și `double`, o versiune cu precizie mai mare, care folosește 64 de biți. Mai sunt și câteva tipuri întregi, printre care `char`, pe 8 biți, `short int`, pe 16 biți, și `long int`, pe 32 de biți. Pentru că `char` are 8 biți, poate ține 2 la puterea a 8-a combinații, adică 256 de valori diferite. Ajunge pentru un singur caracter ASCII, de unde și numele. La fel, un `short int` (sau `short`, pe scurt!) poate ține 2 la puterea a 16-a combinații, adică 65.536 de valori. Tipurile `char` și `int` pot fi `signed` sau `unsigned` (implicit sunt `signed`, care permite valori negative). Mai există și simplul `int`, care poate avea fie 16, fie 32 de biți, în funcție de ce e mai eficient pentru compilator (ca să fii în siguranță, nu folosi niciodată simplul `int` dacă valoarea ar putea avea nevoie de mai mult de 16 biți).
 
@@ -159,7 +159,7 @@ Programul acesta nu face decât să afișeze pe ecran mesajul *Hello world.* Com
 float add_mult_div( float a, float b );
 ```
 
-Dacă vrei, ți-ai putea face propria bibliotecă de funcții. Ca să le folosești, ți-ar trebui doar o instrucțiune `include` potrivită în cod și să nu uiți să adaugi codul bibliotecii tale cu linkerul. Așa vei putea refolosi codul și vei economisi timp. Vom vedea proiecte cu mai multe fișiere și mai multe despre biblioteci într-o secțiune ulterioară.
+Dacă vrei, ți-ai putea face propria bibliotecă de funcții. Ca să le folosești, ți-ar trebui doar o instrucțiune `include` potrivită în cod și să nu uiți să adaugi codul bibliotecii tale cu linker-ul. Așa vei putea refolosi codul și vei economisi timp. Vom vedea proiecte cu mai multe fișiere și mai multe despre biblioteci într-o secțiune ulterioară.
 
 Prin urmare, dacă vrem să afișăm răspunsul primului program, ajungem la ceva ca în Figura 3.6, pe pagina următoare:
 
@@ -213,7 +213,7 @@ Ca să creezi un program în C:
 1. Fă munca de gândire necesară. E partea cea mai importantă.
 2. Creează codul sursă C. O poți face cu un editor de text, dar în mod normal se face în IDE (mediul de dezvoltare integrat). Fișierele sursă C sunt text simplu și se salvează cu extensia „.c”.
 3. Compilează codul sursă. Se creează un fișier de ieșire în limbaj de asamblare. În mod normal, compilarea pornește automat asamblorul, care transformă fișierul de asamblare într-un fișier de ieșire în limbaj mașină.
-4. Leagă fișierul de ieșire cu bibliotecile necesare, folosind linkerul. Se creează un fișier executabil. Pentru dezvoltarea pe desktop, acesta e gata de testat.
+4. Leagă fișierul de ieșire cu bibliotecile necesare, folosind linker-ul. Se creează un fișier executabil. Pentru dezvoltarea pe desktop, acesta e gata de testat.
 5. Pentru dezvoltarea embedded, descarcă executabilul rezultat pe hardware-ul țintă (în cazul nostru, placa de dezvoltare Arduino). La Arduino, pașii 3, 4 și 5 pot fi combinați alegând „Build” din meniul IDE-ului.
 6. Testează executabilul. Dacă nu se comportă cum trebuie, întoarce-te la pasul unu.
 

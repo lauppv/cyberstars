@@ -84,7 +84,7 @@ Uneori vrei să faci operații pe biți în loc de matematică obișnuită. De e
 | --- | --- |
 | `&` | ȘI (AND) |
 | `\|` | SAU (OR) |
-| `^` | SAU exclusiv (XOR) |
+| `^` | SAU EXCLUSIV (XOR) |
 | `~` | Complement față de unu |
 | `>>` | Deplasare la dreapta |
 | `<<` | Deplasare la stânga |
