@@ -1,10 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import {
-  fetchAlmanacSlugs,
-  fetchAlmanacIndex,
-  fetchAlmanacExtras,
-  fetchAlmanacArticle,
-} from './almanacService';
+import { fetchAlmanacIndex, fetchAlmanacExtras, fetchAlmanacArticle } from './almanacService';
 
 function jsonResponse(body: unknown, ok = true) {
   return Promise.resolve({ ok, status: ok ? 200 : 404, json: () => Promise.resolve(body) });
@@ -15,13 +10,6 @@ afterEach(() => {
 });
 
 describe('almanacService', () => {
-  it('fetches and parses slugs', async () => {
-    const fetchMock = vi.fn(() => jsonResponse(['a', 'b']));
-    vi.stubGlobal('fetch', fetchMock);
-    expect(await fetchAlmanacSlugs()).toEqual(['a', 'b']);
-    expect(fetchMock).toHaveBeenCalledWith('/almanac/slugs.json');
-  });
-
   it('fetches the index and extras', async () => {
     const fetchMock = vi.fn((url: string) =>
       jsonResponse(url.includes('index') ? [{ slug: 'x' }] : { funFacts: [], quotes: [] }),
