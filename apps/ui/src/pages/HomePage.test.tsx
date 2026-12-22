@@ -501,7 +501,7 @@ describe('HomePage', () => {
     expect(await screen.findAllByText(/^Story /)).toHaveLength(3);
   });
 
-  it('leaves out of the almanac highlights the stories without a picture', async () => {
+  it('shows the picture of every almanac highlight, leaving out stories without one', async () => {
     mockUseAuth.mockReturnValue(loggedInAuth);
     vi.mocked(fetchAlmanacIndex).mockImplementationOnce(async (lang) =>
       (await fetchAlmanacIndex(lang)).filter((c) => ['a', 'b', 'plain'].includes(c.slug)),
@@ -509,6 +509,13 @@ describe('HomePage', () => {
     renderPage();
     const titles = await screen.findAllByText(/^Story /);
     expect(titles.map((el) => el.textContent).sort()).toEqual(['Story a', 'Story b']);
+    for (const el of titles) {
+      const slug = el.textContent!.replace('Story ', '');
+      expect(el.closest('a')!.querySelector('img')).toHaveAttribute(
+        'src',
+        `/almanac/photos/${slug}.webp`,
+      );
+    }
   });
 
   it('requests Romanian almanac highlights when the UI language is ro', async () => {

@@ -188,7 +188,7 @@ export function HomePage() {
     let cancelled = false;
     fetchAlmanacIndex(lang)
       .then((cards) => {
-        // Only stories with a picture are picked
+        // Each story shows its picture, so only those with one are picked
         const pictured = cards.filter((c) => c.photo);
         if (!cancelled) setAlmanacHighlights(seededPick(pictured, 3, TODAY_SEED));
       })
@@ -281,7 +281,7 @@ export function HomePage() {
                       return (
                         <div
                           key={i}
-                          className="p-5 panel rounded-[var(--radius-lg)] animate-pulse h-[168px]"
+                          className="panel rounded-[var(--radius-lg)] animate-pulse h-[340px]"
                         />
                       );
                     }
@@ -289,25 +289,36 @@ export function HomePage() {
                       <Link
                         key={a.slug}
                         to={`/almanac/${a.slug}`}
-                        className="no-underline text-[var(--text)] p-5 panel rounded-[var(--radius-lg)] card-glow flex flex-col"
+                        className="no-underline text-[var(--text)] panel rounded-[var(--radius-lg)] card-glow flex flex-col overflow-hidden"
                       >
-                        <div className="mb-1.5">
-                          <StoryMeta card={a} />
-                        </div>
-                        <div className="text-sm font-bold tracking-[-0.2px] leading-tight mb-1.5 line-clamp-2">
-                          {a.title}
-                        </div>
-                        <div className="text-xs text-[var(--text2)] leading-relaxed flex-1 line-clamp-3 mb-2.5">
-                          {a.excerpt}
-                        </div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-[11px] text-[var(--text3)]">
-                            {t('home.readTime', { time: a.readTime })}
-                          </span>
-                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--accent)]">
-                            {t('home.readMore')}
-                            <ArrowRight size={11} aria-hidden="true" />
-                          </span>
+                        {a.photo && (
+                          <img
+                            src={a.photo.src}
+                            alt=""
+                            loading="lazy"
+                            className="block w-full aspect-video object-cover"
+                            style={{ objectPosition: a.photo.focus }}
+                          />
+                        )}
+                        <div className="p-5 flex-1 flex flex-col">
+                          <div className="mb-1.5">
+                            <StoryMeta card={a} />
+                          </div>
+                          <div className="text-sm font-bold tracking-[-0.2px] leading-tight mb-1.5 line-clamp-2">
+                            {a.title}
+                          </div>
+                          <div className="text-xs text-[var(--text2)] leading-relaxed flex-1 line-clamp-3 mb-2.5">
+                            {a.excerpt}
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-[11px] text-[var(--text3)]">
+                              {t('home.readTime', { time: a.readTime })}
+                            </span>
+                            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--accent)]">
+                              {t('home.readMore')}
+                              <ArrowRight size={11} aria-hidden="true" />
+                            </span>
+                          </div>
                         </div>
                       </Link>
                     );
