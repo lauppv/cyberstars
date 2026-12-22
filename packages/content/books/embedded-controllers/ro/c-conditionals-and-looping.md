@@ -56,7 +56,7 @@ E foarte important de reținut că egalitatea folosește un semn egal dublu. Un 
 
 *Figura 7.2, operatori logici*
 
-Reține că operatorii logici **nu** se comportă la fel ca operatorii pe biți cu nume asemănătoare. De exemplu, un AND logic returnează TRUE dacă cele două argumente ale lui sunt diferite de zero, nu neapărat dacă au aceiași biți. Adică `1 & 2` dă `0`, dar `1 && 2` dă TRUE. **TRUE înseamnă orice valoare diferită de zero.** Orice variabilă sau expresie care, evaluată, dă altă valoare decât zero este TRUE din punct de vedere logic. Dacă rezultatul este zero, atunci este FALSE din punct de vedere logic. E timpul pentru câteva exemple. Condiția e scrisă ca fragment, urmată de o explicație:
+Reține că operatorii logici **nu** se comportă la fel ca operatorii pe biți cu nume asemănătoare. De exemplu, un ȘI logic returnează TRUE dacă cele două argumente ale lui sunt diferite de zero, nu neapărat dacă au aceiași biți. Adică `1 & 2` dă `0`, dar `1 && 2` dă TRUE. **TRUE înseamnă orice valoare diferită de zero.** Orice variabilă sau expresie care, evaluată, dă altă valoare decât zero este TRUE din punct de vedere logic. Dacă rezultatul este zero, atunci este FALSE din punct de vedere logic. E timpul pentru câteva exemple. Condiția e scrisă ca fragment, urmată de o explicație:
 
 ```c
 if( a==6 )
@@ -138,7 +138,7 @@ else
 }
 ```
 
-Poți merge pe câte niveluri vrei. Reține că C, spre deosebire de Python, nu *cere* indentarea de aici, dar toată lumea se așteaptă la formatarea asta. Ca să alegi o singură valoare dintr-o listă, poți folosi construcția switch/case. Modelul arată așa:
+Poți merge pe câte niveluri vrei. Reține că C, spre deosebire de Python, nu *cere* indentarea de aici, dar toată lumea se așteaptă la formatarea asta. Ca să alegi o singură valoare dintr-o listă, poți folosi construcția switch/case. Șablonul arată așa:
 
 ```c
 switch( test_variable )
@@ -212,7 +212,7 @@ switch( bias_choice )
 
 ## 7.3 Bucle {#73-looping}
 
-În C există trei construcții pentru bucle: `while()`, `do-while()` și `for()`. `do-while()` este de fapt un `while()` cu testul de continuare pus la sfârșit, nu la început. De aceea, ai întotdeauna cel puțin o iterație. Testul de continuare urmează aceleași reguli ca la construcția `if()`. Iată modelele pentru `while()` și `do-while()`:
+În C există trei construcții pentru bucle: `while()`, `do-while()` și `for()`. `do-while()` este de fapt un `while()` cu testul de continuare pus la sfârșit, nu la început. De aceea, ai întotdeauna cel puțin o iterație. Testul de continuare urmează aceleași reguli ca la construcția `if()`. Iată șabloanele pentru `while()` și `do-while()`:
 
 ```c
 while( test condition(s)... )
@@ -270,7 +270,7 @@ a*=2;	/* equivalent to a=a*2; */
 
 O să vezi toate cele trei forme de incrementare în exemple și în codul din producție, deși, în general, sunt preferați operatorii de incrementare și decrementare.
 
-Construcția `for()` este în general preferată față de `while()` dacă se știe numărul exact de iterații. Modelul este:
+Construcția `for()` este în general preferată față de `while()` dacă se știe numărul exact de iterații. Șablonul este:
 
 ```c
 for( initialization(s); termination test(s); increment(s) )
