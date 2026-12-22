@@ -1,0 +1,99 @@
+{
+  "cases": [
+    {
+      "name": "Mesaje întregi",
+      "visible": true,
+      "scenario": {
+        "seconds": 4,
+        "devices": ["motors", "wheelCounters"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.5,
+            "r": 0.3
+          }
+        ],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "DRIVE 20*252"
+          },
+          {
+            "at": 2,
+            "text": "DRIVE 30*253"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "OK\nOK",
+          "label": "Mesajele întregi primesc un OK"
+        },
+        {
+          "kind": "distance",
+          "min": 0.4,
+          "max": 0.7,
+          "label": "Dusty merge 20 și apoi 30 de centimetri"
+        }
+      ]
+    },
+    {
+      "name": "Mesaje stricate",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["motors", "wheelCounters"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 1.5,
+            "r": 0.3
+          }
+        ],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "DRIVE 20*252"
+          },
+          {
+            "at": 2,
+            "text": "DRIVE 60*252"
+          },
+          {
+            "at": 3,
+            "text": "DRIVE 20"
+          },
+          {
+            "at": 4,
+            "text": "DRIVF 20*252"
+          },
+          {
+            "at": 5,
+            "text": "DRIVE 40*254"
+          },
+          {
+            "at": 7,
+            "text": "DRIVE 50*20"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "OK\nDAMAGED\nDAMAGED\nDAMAGED\nOK\nDAMAGED",
+          "label": "Dusty observă fiecare mesaj stricat"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Ordinele stricate nu-l duc pe Dusty în stâncă"
+        },
+        {
+          "kind": "distance",
+          "min": 0.5,
+          "label": "Ordinele întregi sunt îndeplinite"
+        }
+      ]
+    }
+  ]
+}

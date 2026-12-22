@@ -1,0 +1,89 @@
+{
+  "cases": [
+    {
+      "name": "DRIVE 120",
+      "visible": true,
+      "scenario": {
+        "seconds": 9,
+        "devices": ["motors", "wheelCounters"],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "DRIVE 120"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "neverHigh",
+          "pin": 5,
+          "to": 0.45,
+          "label": "Dusty așteaptă ordinul"
+        },
+        {
+          "kind": "distance",
+          "min": 1.08,
+          "max": 1.32,
+          "label": "Dusty merge 1,2 metri"
+        },
+        {
+          "kind": "serial",
+          "output": "Done",
+          "label": "Dusty spune când a terminat"
+        }
+      ]
+    },
+    {
+      "name": "Două ordine",
+      "visible": true,
+      "scenario": {
+        "seconds": 12,
+        "devices": ["motors", "wheelCounters"],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "DRIVE 50"
+          },
+          {
+            "at": 1,
+            "text": "DRIVE 80"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 1.15,
+          "max": 1.5,
+          "label": "Ambele ordine sunt îndeplinite, 50 și 80 de centimetri"
+        },
+        {
+          "kind": "serial",
+          "output": "Done\nDone",
+          "label": "Dusty spune de două ori că a terminat"
+        }
+      ]
+    },
+    {
+      "name": "Un drum scurt",
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors", "wheelCounters"],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "DRIVE 30"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 0.2,
+          "max": 0.42,
+          "label": "Dusty merge 30 de centimetri"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "cases": [
+    {
+      "name": "Ordine bune",
+      "visible": true,
+      "scenario": {
+        "seconds": 8,
+        "devices": ["motors", "wheelCounters", "led"],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "LED ON"
+          },
+          {
+            "at": 1.5,
+            "text": "LED OFF"
+          },
+          {
+            "at": 2,
+            "text": "DRIVE 100"
+          },
+          {
+            "at": 7,
+            "text": "LED ON"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 1.2,
+          "level": 1,
+          "label": "LED ON aprinde lumina"
+        },
+        {
+          "kind": "level",
+          "pin": 13,
+          "at": 1.8,
+          "level": 0,
+          "label": "LED OFF o stinge"
+        },
+        {
+          "kind": "distance",
+          "min": 0.88,
+          "max": 1.12,
+          "label": "DRIVE 100 înseamnă un metru de mers"
+        },
+        {
+          "kind": "serial",
+          "output": "OK\nOK\nOK\nOK",
+          "label": "Fiecare ordin bun primește un OK"
+        }
+      ]
+    },
+    {
+      "name": "Ordine greșite",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors", "wheelCounters", "led"],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "DRIVE 10000"
+          },
+          {
+            "at": 1,
+            "text": "DRIVE fast"
+          },
+          {
+            "at": 1.5,
+            "text": "DANCE"
+          },
+          {
+            "at": 2,
+            "text": "LED"
+          },
+          {
+            "at": 2.5,
+            "text": "DRIVE -50"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "ERROR\nERROR\nERROR\nERROR\nERROR",
+          "label": "Fiecare ordin greșit primește un ERROR"
+        },
+        {
+          "kind": "distance",
+          "max": 0.02,
+          "label": "Dusty nu se mișcă"
+        },
+        {
+          "kind": "neverHigh",
+          "pin": 13,
+          "label": "Lumina rămâne stinsă"
+        }
+      ]
+    },
+    {
+      "name": "Amestecate",
+      "scenario": {
+        "seconds": 10,
+        "devices": ["motors", "wheelCounters", "led"],
+        "messages": [
+          {
+            "at": 0.5,
+            "text": "LED ONE"
+          },
+          {
+            "at": 1,
+            "text": "DRIVE 0"
+          },
+          {
+            "at": 1.5,
+            "text": "DRIVE 200"
+          },
+          {
+            "at": 8.5,
+            "text": "DRIVE 201"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "ERROR\nERROR\nOK\nERROR",
+          "label": "Dusty deosebește ordinele bune de cele aproape bune"
+        },
+        {
+          "kind": "distance",
+          "min": 1.85,
+          "max": 2.15,
+          "label": "200 de centimetri sunt încă permiși"
+        }
+      ]
+    }
+  ]
+}
