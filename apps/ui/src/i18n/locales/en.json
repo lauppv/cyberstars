@@ -397,7 +397,7 @@
       "courses": {
         "title": "Courses",
         "text": "Python, Java, C, Linux, Git, web development and embedded programming, from your first print to processes and threads, then Trees and Graphs in Python, Java and C.",
-        "picture": "Each course with its number of lessons: Python, Java, C, Trees and Graphs, Linux, Git and Web Development."
+        "picture": "Each course with its number of lessons: Python, Java, C, Trees and Graphs, Linux, Git, Web Development and Embedded Programming."
       },
       "algorithms": {
         "title": "Algorithm challenges",
