@@ -28,7 +28,7 @@
   },
   "devDependencies": {
     "@asciidoctor/core": "4.4.0",
-    "@types/jsdom": "^27.0.0",
+    "@types/jsdom": "^28.0.3",
     "@types/mdast": "^4.0.4",
     "jsdom": "^27.4.0",
     "markdown-it": "^14.3.4",
