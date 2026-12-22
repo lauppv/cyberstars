@@ -9,6 +9,7 @@
   "scripts": {
     "books:beej": "tsx scripts/convert-beej.ts",
     "books:eloquent-javascript": "tsx scripts/convert-eloquent-javascript.ts",
+    "books:embedded-controllers": "tsx scripts/convert-embedded-controllers.ts",
     "books:html-css-guidebook": "tsx scripts/convert-html-css-guidebook.ts",
     "books:little-book-of-semaphores": "tsx scripts/convert-little-book-of-semaphores.ts",
     "books:pro-git": "tsx scripts/convert-pro-git.ts",
@@ -28,7 +29,7 @@
   },
   "devDependencies": {
     "@asciidoctor/core": "4.4.0",
-    "@types/jsdom": "^27.0.0",
+    "@types/jsdom": "^28.0.3",
     "@types/mdast": "^4.0.4",
     "jsdom": "^27.4.0",
     "markdown-it": "^14.3.4",

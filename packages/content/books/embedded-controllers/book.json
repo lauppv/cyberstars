@@ -1,0 +1,303 @@
+{
+  "title": "Embedded Controllers Using C and Arduino",
+  "authors": [
+    "James M. Fiore"
+  ],
+  "edition": "2 (2.1.11)",
+  "course": "embedded",
+  "licence": {
+    "name": "CC BY-NC-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+  },
+  "source": {
+    "url": "https://www.jimfiore.org/Books.html",
+    "version": "EmbeddedControllers.odt, SHA-256 e2a36b6e868f0cf32e2bf39b1ece72f8a23bee7c5ba3fccaa8e497a31302dea7"
+  },
+  "changes": "converted to web pages, text unchanged; the Arduino reference quoted in it comes from arduino.cc",
+  "chapters": [
+    {
+      "name": "introduction",
+      "title": "Introduction",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "course-introduction",
+      "title": "Course Introduction",
+      "number": "1",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "c-memory-organization",
+      "title": "C Memory Organization",
+      "number": "2",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "c-language-basics",
+      "title": "C Language Basics",
+      "number": "3",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "c-basics-ii",
+      "title": "C Basics II",
+      "number": "4",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "c-storage-types-and-scope",
+      "title": "C Storage Types and Scope",
+      "number": "5",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "c-arrays-and-strings",
+      "title": "C Arrays and Strings",
+      "number": "6",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "c-conditionals-and-looping",
+      "title": "C Conditionals and Looping",
+      "number": "7",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "c-pointers-and-addresses",
+      "title": "C Pointers and Addresses",
+      "number": "8",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "c-look-up-tables",
+      "title": "C Look-up Tables",
+      "number": "9",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "c-structures",
+      "title": "C Structures",
+      "number": "10",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "c-linked-lists",
+      "title": "C Linked Lists",
+      "number": "11",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "c-memory",
+      "title": "C Memory",
+      "number": "12",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "c-file-io",
+      "title": "C File IO",
+      "number": "13",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "c-command-line-args-and-more",
+      "title": "C Command Line Args and More",
+      "number": "14",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "embedded-programming",
+      "title": "Embedded Programming",
+      "number": "15",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "hardware-architecture",
+      "title": "Hardware Architecture",
+      "number": "16",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "avr-atmega-328p-overview",
+      "title": "AVR ATmega 328P Overview",
+      "number": "17",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "include-and-define",
+      "title": "Bits & Pieces: #include and #define",
+      "number": "18",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "digital-output-circuitry",
+      "title": "Bits & Pieces: Digital Output Circuitry",
+      "number": "19",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "digital-input-circuitry",
+      "title": "Bits & Pieces: Digital Input Circuitry",
+      "number": "20",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "pinmode",
+      "title": "Bits & Pieces: pinMode()",
+      "number": "21",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "digitalwrite",
+      "title": "Bits & Pieces: digitalWrite()",
+      "number": "22",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "delay",
+      "title": "Bits & Pieces: delay()",
+      "number": "23",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "digitalread",
+      "title": "Bits & Pieces: digitalRead()",
+      "number": "24",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "analog-input-circuitry",
+      "title": "Bits & Pieces: Analog Input Circuitry",
+      "number": "25",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "analogread",
+      "title": "Bits & Pieces: analogRead()",
+      "number": "26",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "analogwrite",
+      "title": "Bits & Pieces: analogWrite()",
+      "number": "27",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "timer-counters",
+      "title": "Bits & Pieces: Timer/Counters",
+      "number": "28",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "interrupts",
+      "title": "Bits & Pieces: Interrupts",
+      "number": "29",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "atmega-328p-register-map",
+      "title": "ATmega 328P Register Map",
+      "number": "A",
+      "original": "https://www.jimfiore.org/Books.html"
+    },
+    {
+      "name": "answers-to-selected-problems",
+      "title": "Answers to Selected Problems",
+      "number": "B",
+      "original": "https://www.jimfiore.org/Books.html"
+    }
+  ],
+  "lessons": [
+    {
+      "lesson": "number-sizes",
+      "chapter": "c-basics-ii",
+      "section": "42-variable-sizes"
+    },
+    {
+      "lesson": "status-byte",
+      "chapter": "c-basics-ii",
+      "section": "44-bitwise-operations"
+    },
+    {
+      "lesson": "registers",
+      "chapter": "include-and-define"
+    },
+    {
+      "lesson": "ghost-presses",
+      "chapter": "digital-input-circuitry"
+    },
+    {
+      "lesson": "dark-light",
+      "chapter": "pinmode"
+    },
+    {
+      "lesson": "first-light",
+      "chapter": "digitalwrite"
+    },
+    {
+      "lesson": "blink",
+      "chapter": "delay"
+    },
+    {
+      "lesson": "heartbeat",
+      "chapter": "delay"
+    },
+    {
+      "lesson": "blink-without-delay",
+      "chapter": "delay"
+    },
+    {
+      "lesson": "two-jobs",
+      "chapter": "delay"
+    },
+    {
+      "lesson": "millis",
+      "chapter": "delay"
+    },
+    {
+      "lesson": "read-a-button",
+      "chapter": "digitalread"
+    },
+    {
+      "lesson": "one-press",
+      "chapter": "digitalread"
+    },
+    {
+      "lesson": "light-switch",
+      "chapter": "digitalread"
+    },
+    {
+      "lesson": "bumper",
+      "chapter": "digitalread"
+    },
+    {
+      "lesson": "volts",
+      "chapter": "analog-input-circuitry"
+    },
+    {
+      "lesson": "analog-read",
+      "chapter": "analogread"
+    },
+    {
+      "lesson": "temperature",
+      "chapter": "analogread"
+    },
+    {
+      "lesson": "half-speed",
+      "chapter": "analogwrite"
+    },
+    {
+      "lesson": "pwm-on-the-scope",
+      "chapter": "analogwrite"
+    },
+    {
+      "lesson": "soft-start",
+      "chapter": "analogwrite"
+    },
+    {
+      "lesson": "interrupt",
+      "chapter": "interrupts",
+      "section": "292-external-interrupts"
+    }
+  ]
+}

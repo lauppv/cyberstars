@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 192.1" width="480" height="192.1" font-family="'Courier New', monospace" font-size="15">
+  <rect width="480" height="192.1" fill="#ffffff"/>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+  <rect x="24" y="36" width="72" height="108" fill="#ffffff" stroke="#000000"/>
+  <line x1="24" y1="60" x2="96" y2="60" stroke="#000000"/>
+  <rect x="24" y="36" width="72" height="36" fill="#ffffff" stroke="#000000"/>
+  <text x="60" y="59" text-anchor="middle">ptr=&amp;B</text>
+  <text x="60" y="179" text-anchor="middle">A</text>
+  <rect x="144" y="36" width="72" height="108" fill="#ffffff" stroke="#000000"/>
+  <line x1="144" y1="71.9" x2="216" y2="72" stroke="#000000"/>
+  <rect x="144" y="36" width="72" height="36" fill="#ffffff" stroke="#000000"/>
+  <text x="180" y="59" text-anchor="middle">ptr=&amp;C</text>
+  <text x="180" y="179" text-anchor="middle">B</text>
+  <rect x="264" y="36" width="72" height="108" fill="#ffffff" stroke="#000000"/>
+  <line x1="264" y1="60" x2="336" y2="60.1" stroke="#000000"/>
+  <rect x="264" y="35.9" width="72" height="36" fill="#ffffff" stroke="#000000"/>
+  <text x="300" y="58.9" text-anchor="middle">ptr=&amp;D</text>
+  <text x="300" y="179" text-anchor="middle">C</text>
+  <rect x="384" y="36" width="72" height="108" fill="#ffffff" stroke="#000000"/>
+  <line x1="384" y1="59.9" x2="456" y2="60" stroke="#000000"/>
+  <rect x="384" y="35.9" width="72" height="36" fill="#ffffff" stroke="#000000"/>
+  <text x="420" y="58.9" text-anchor="middle">ptr=0</text>
+  <text x="420" y="178.9" text-anchor="middle">D</text>
+  <line x1="96" y1="48" x2="144" y2="48" stroke="#000000" marker-end="url(#arrow)"/>
+  <line x1="336" y1="48" x2="384" y2="48" stroke="#000000" marker-end="url(#arrow)"/>
+  <line x1="216" y1="48" x2="264" y2="48" stroke="#000000" marker-end="url(#arrow)"/>
+</svg>

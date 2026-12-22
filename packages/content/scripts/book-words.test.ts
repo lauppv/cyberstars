@@ -40,6 +40,16 @@ describe('markdownWords', () => {
     expect(markdownWords('# One\n\ntwo\n\n```text\nthree\n```')).toEqual(['One', 'two', 'three']);
   });
 
+  it("keeps a footnote's mark out of a word, and apart two lines of a paragraph", () => {
+    expect(markdownWords('a `volatile`[^1], b\\\nc\n\n[^1]: note')).toEqual([
+      'a',
+      'volatile,',
+      'b',
+      'c',
+      'note',
+    ]);
+  });
+
   it('joins a listing line the page cut after a hyphen', () => {
     expect(markdownWords('```text\ntar --files-\n   from=-\n```')).toEqual(['tar', 'filesfrom=']);
     expect(markdownWords('```text\nmode -rw-\n\nName: a\n```')).toEqual(['mode', 'rwName:', 'a']);
