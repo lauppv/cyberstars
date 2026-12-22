@@ -1,0 +1,108 @@
+{
+  "cases": [
+    {
+      "name": "Nimic, doar nisip",
+      "visible": true,
+      "scenario": {
+        "seconds": 1.9,
+        "devices": ["distanceSensor", "motors"]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Liber\nLiber\nLiber\nLiber",
+          "label": "Dusty spune că drumul e liber"
+        },
+        {
+          "kind": "heading",
+          "degrees": 46,
+          "within": 15,
+          "label": "Dusty se tot rotește, căutând o stâncă"
+        }
+      ]
+    },
+    {
+      "name": "O stâncă într-o parte",
+      "visible": true,
+      "scenario": {
+        "seconds": 6,
+        "devices": ["distanceSensor", "motors"],
+        "rocks": [
+          {
+            "x": 2.86,
+            "z": 1.65,
+            "r": 0.6
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "heading",
+          "degrees": 60,
+          "within": 22,
+          "label": "Dusty nu se mai rotește când aude stânca"
+        },
+        {
+          "kind": "number",
+          "value": 224,
+          "within": 5,
+          "label": "Dusty spune cât de departe e stânca"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty nu atinge stânca"
+        }
+      ]
+    },
+    {
+      "name": "O stâncă prea departe ca să fie auzită",
+      "scenario": {
+        "seconds": 1.9,
+        "devices": ["distanceSensor", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 6,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "serial",
+          "output": "Liber\nLiber\nLiber\nLiber",
+          "label": "O stâncă aflată la peste 4 metri nu poate fi auzită"
+        }
+      ]
+    },
+    {
+      "name": "O stâncă aproape prea departe",
+      "scenario": {
+        "seconds": 3,
+        "seed": 4,
+        "devices": ["distanceSensor", "motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4.6,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "number",
+          "value": 363,
+          "within": 8,
+          "label": "O stâncă aflată la peste 3 metri tot stâncă este"
+        },
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 5,
+          "label": "Dusty rămâne cu fața spre ea"
+        }
+      ]
+    }
+  ]
+}

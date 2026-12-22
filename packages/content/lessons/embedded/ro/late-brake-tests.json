@@ -1,0 +1,83 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "O stâncă în față",
+      "visible": true,
+      "scenario": {
+        "seconds": 8,
+        "devices": ["motors", "distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty se oprește înaintea stâncii"
+        },
+        {
+          "kind": "distance",
+          "min": 2.4,
+          "label": "Dusty merge până la stâncă"
+        }
+      ]
+    },
+    {
+      "name": "Altă stâncă",
+      "scenario": {
+        "seconds": 6,
+        "seed": 2,
+        "devices": ["motors", "distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 3.3,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty se oprește înaintea stâncii"
+        },
+        {
+          "kind": "distance",
+          "min": 1.7,
+          "label": "Dusty merge până la stâncă"
+        }
+      ]
+    },
+    {
+      "name": "Și încă una",
+      "scenario": {
+        "seconds": 8,
+        "seed": 3,
+        "devices": ["motors", "distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 4.6,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty se oprește înaintea stâncii"
+        },
+        {
+          "kind": "distance",
+          "min": 3,
+          "label": "Dusty merge până la stâncă"
+        }
+      ]
+    }
+  ]
+}

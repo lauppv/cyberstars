@@ -1,0 +1,53 @@
+{
+  "fix": true,
+  "cases": [
+    {
+      "name": "Teren liber",
+      "visible": true,
+      "scenario": {
+        "seconds": 5,
+        "devices": ["motors", "distanceSensor"]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 2.2,
+          "label": "Dusty merge când nu e nimic în față"
+        },
+        {
+          "kind": "number",
+          "value": 651,
+          "within": 15,
+          "label": "Numărul pentru „nimic în față” e cam 650, nu sub zero"
+        }
+      ]
+    },
+    {
+      "name": "Apare o stâncă",
+      "visible": true,
+      "scenario": {
+        "seconds": 14,
+        "devices": ["motors", "distanceSensor"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 7,
+            "r": 0.5
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "noCrash",
+          "label": "Dusty se oprește în continuare înaintea unei stânci"
+        },
+        {
+          "kind": "distance",
+          "min": 5.5,
+          "max": 5.97,
+          "label": "Dusty se oprește cam la 30 de centimetri înaintea stâncii"
+        }
+      ]
+    }
+  ]
+}
