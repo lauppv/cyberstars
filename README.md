@@ -20,7 +20,7 @@ Live at [cyberstars.app](https://cyberstars.app), in English and Romanian.
 - **Eight courses**: Python (112 lessons), Java (109), C (106), Linux in a real terminal (87), Trees and Graphs (12, each lesson in all three languages), Web Development (375, a website of your own in HTML, CSS and JavaScript, with a live preview), Git (112, in a real terminal, on the team that builds CyberStars) and Embedded Programming (112, in C, driving a rover on Mars)
 - **160 algorithm challenges** from Easy to Hard, graded against hidden tests, with your runtime next to the reference solution
 - **40 projects**: real programs in Python, C, Java and Linux, built step by step and finished by passing the judge
-- **Git as at work**: the Git course runs in a real terminal, and a small list says where each file is after every command: not staged, staged, committed or on the remote
+- **Git as at work**: the Git course runs in a real terminal, on repositories with a history of their own, with small practice terminals in the lesson's text
 - **A rover to drive**: in the Embedded Programming course your C is compiled for the chip of an Arduino Uno and runs on an emulated one, with the rover on Mars in 3D, its board and the serial monitor beside the code
 - **Split-screen lessons**: the lesson on the left, a live editor on the right, and every example in the text runnable
 - **Graded, not honor-system**: a lesson counts as done only once the server's judge passes it
