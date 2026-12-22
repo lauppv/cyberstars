@@ -1,0 +1,104 @@
+{
+  "cases": [
+    {
+      "name": "Dus",
+      "visible": true,
+      "scenario": {
+        "seconds": 1.95,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.5,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "distance",
+          "min": 1.15,
+          "max": 1.5,
+          "label": "Dusty merge înainte o secundă și jumătate"
+        },
+        {
+          "kind": "reach",
+          "x": 0,
+          "z": 1.35,
+          "within": 0.2,
+          "label": "Dusty ajunge aproape de piatră"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty nu atinge piatra"
+        },
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 1.8,
+          "level": 0,
+          "label": "Dusty stă pe loc pentru poză"
+        }
+      ]
+    },
+    {
+      "name": "Și întors",
+      "visible": true,
+      "scenario": {
+        "seconds": 7,
+        "devices": ["motors"],
+        "rocks": [
+          {
+            "x": 0,
+            "z": 2.5,
+            "r": 0.4
+          },
+          {
+            "x": 0,
+            "z": -1.4,
+            "r": 0.4
+          }
+        ]
+      },
+      "checks": [
+        {
+          "kind": "level",
+          "pin": 4,
+          "at": 2.5,
+          "level": 0,
+          "label": "Partea stângă merge înapoi"
+        },
+        {
+          "kind": "level",
+          "pin": 7,
+          "at": 2.5,
+          "level": 0,
+          "label": "Partea dreaptă merge înapoi"
+        },
+        {
+          "kind": "distance",
+          "min": 2.5,
+          "max": 2.9,
+          "label": "Drumul înapoi e la fel de lung ca drumul dus"
+        },
+        {
+          "kind": "noCrash",
+          "label": "Dusty nu atinge nimic pe drumul înapoi"
+        },
+        {
+          "kind": "heading",
+          "degrees": 0,
+          "within": 3,
+          "label": "Dusty se uită tot înainte"
+        },
+        {
+          "kind": "level",
+          "pin": 5,
+          "at": 5,
+          "level": 0,
+          "label": "Dusty rămâne la start"
+        }
+      ]
+    }
+  ]
+}
