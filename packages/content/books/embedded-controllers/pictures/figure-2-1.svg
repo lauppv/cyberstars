@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 205.2 242.1" width="205.2" height="242.1" font-family="Georgia, serif" font-size="15">
+  <rect width="205.2" height="242.1" fill="#ffffff"/>
+  <rect x="12" y="12" width="89.7" height="37.5" fill="#ffebd7" stroke="#000000"/>
+  <rect x="12" y="49.5" width="89.7" height="36.1" fill="#ffebd7" stroke="#000000"/>
+  <rect x="12" y="85.6" width="89.7" height="36.1" fill="#ffebd7" stroke="#000000"/>
+  <rect x="12" y="121.7" width="89.7" height="36.1" fill="#ffebd7" stroke="#000000"/>
+  <rect x="12" y="157.9" width="89.7" height="36.1" fill="#ffebd7" stroke="#000000"/>
+  <rect x="12" y="194" width="89.7" height="36.1" fill="#ffebd7" stroke="#000000"/>
+  <text x="125.7" y="35.7">address 0</text>
+  <text x="125.7" y="72.5">address 1</text>
+  <text x="125.7" y="108.7">address 2</text>
+  <text x="125.7" y="144.8">address 3</text>
+  <text x="125.7" y="180.9">address 4</text>
+  <text x="125.7" y="217.1">address 5</text>
+</svg>

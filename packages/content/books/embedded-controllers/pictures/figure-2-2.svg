@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368.8 274.2" width="368.8" height="274.2" font-family="Georgia, serif" font-size="15">
+  <rect width="368.8" height="274.2" fill="#ffffff"/>
+  <rect x="12" y="12" width="65.8" height="77.2" fill="#bee0fe" stroke="#000000"/>
+  <rect x="12" y="89.2" width="65.8" height="107.2" fill="#a5fda1" stroke="#000000"/>
+  <rect x="12" y="196.4" width="65.8" height="65.8" fill="#ffbdbd" stroke="#000000"/>
+  <text x="44.9" y="214.4" text-anchor="middle">↑</text>
+  <text x="101.8" y="25">address 0</text>
+  <text x="101.8" y="55.6">area used by code and data</text>
+  <text x="101.8" y="147.8">area currently unused</text>
+  <text x="101.8" y="234.3">stack area, grows toward address 0</text>
+  <text x="101.8" y="260.2">address 65,535</text>
+</svg>
