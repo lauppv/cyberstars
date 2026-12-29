@@ -476,14 +476,15 @@ function TicketConversation({
             e.preventDefault();
             void sendReply();
           }}
-          className="flex gap-2"
+          className="flex items-end gap-2"
         >
-          <input
+          <textarea
             value={reply}
             onChange={(e) => setReply(e.target.value)}
             placeholder={t('support.replyPlaceholder')}
             maxLength={SUPPORT_MESSAGE_MAX_LENGTH}
-            className={INPUT_CLS + ' flex-1'}
+            rows={3}
+            className={INPUT_CLS + ' flex-1 resize-y'}
           />
           <button type="submit" disabled={sending || !reply.trim()} className="btn btn-primary">
             {sending ? '...' : t('support.send')}
