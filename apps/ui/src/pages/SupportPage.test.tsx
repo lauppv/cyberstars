@@ -211,6 +211,17 @@ describe('SupportPage', () => {
       expect(mockAddMessage).toHaveBeenCalledWith(7, 'Thanks');
     });
 
+    it('takes a reply of several lines, in a box that can be made taller', async () => {
+      await openTicket();
+      const box = screen.getByPlaceholderText('Type a reply...');
+      expect(box).toHaveClass('resize-y');
+      fireEvent.change(box, { target: { value: 'First line\nSecond line' } });
+      fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+      await waitFor(() =>
+        expect(mockAddMessage).toHaveBeenCalledWith(7, 'First line\nSecond line'),
+      );
+    });
+
     it('stops a reply at what the server takes', async () => {
       await openTicket();
       expect(screen.getByPlaceholderText('Type a reply...')).toHaveAttribute('maxLength', '5000');
