@@ -351,6 +351,7 @@ describe('auditWebSpec', () => {
     expect(
       one([
         { select: '#seat', option: 'window', label: 'the seat list' },
+        { write: '.card h3', text: 'A long name', label: 'a name' },
         { scroll: 600 },
         { scroll: 'end' },
         { value: '#name', equals: 'Ida', label: 'the name field' },
@@ -377,6 +378,9 @@ describe('auditWebSpec', () => {
     ).toEqual([]);
     expect(one([{ select: '#seat', label: 'x' }])).toEqual([
       expect.stringMatching(/without its option/),
+    ]);
+    expect(one([{ write: '.card h3', label: 'x' }])).toEqual([
+      expect.stringMatching(/write step without its text/),
     ]);
     expect(one([{ scroll: 0 }])).toEqual([expect.stringMatching(/scroll is a number/)]);
     expect(one([{ value: '#n', label: 'x' }])).toEqual([

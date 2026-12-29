@@ -80,6 +80,12 @@ export type WebAction =
    * stays on its page, as in the preview, and `sent` reads what it sent.
    */
   | ({ submit: string } & Labelled)
+  /**
+   * Puts another text in the first element, as if the page had been written
+   * with it: a long name in the student's own card. Unlike a page replaced
+   * through `files`, the student's classes and tags stay, so their CSS holds.
+   */
+  | ({ write: string; text: string } & Labelled)
   /** Scrolls the page down by this many px (up when below 0), or to its end. */
   | { scroll: number | 'end' }
   /** Opens another page of the site, as typing its address would. */
@@ -284,6 +290,7 @@ export const WEB_ACTION_KEYS = [
   'select',
   'press',
   'submit',
+  'write',
   'scroll',
   'open',
   'wait',

@@ -1137,6 +1137,42 @@ describe.skipIf(!hasBrowser())('web runner', { timeout: 30_000 }, () => {
     ]);
   });
 
+  it("writes a long text into the student's own element, its classes and tags kept", () => {
+    const page = (card: string, css: string) => `<!DOCTYPE html><html><head><style>
+        .card { width: 200px; } ${css}
+      </style></head><body>${card}</body></html>`;
+    const cut = 'white-space: nowrap; overflow: hidden; text-overflow: ellipsis;';
+    const cases: WebTestCase[] = [
+      {
+        name: 'A long name stays on one line',
+        visible: true,
+        steps: [
+          {
+            write: '.card h3',
+            text: 'Maximiliana Ostrowski-Lindqvist de la Vega',
+            label: 'a name',
+          },
+          {
+            text: '.card h3',
+            equals: 'Maximiliana Ostrowski-Lindqvist de la Vega',
+            label: 'a name',
+          },
+          { size: '.card h3', maxWidth: 200, maxHeight: 40, label: 'a long name' },
+        ],
+      },
+    ];
+    const run = (card: string, css: string) =>
+      verdicts({ 'index.html': page(card, css) }, cases)[0];
+    const plain = '<div class="card"><h3>Mara Vega</h3></div>';
+    const classed = '<div class="card"><h3 class="name">Mara Vega</h3></div>';
+    const nested = '<div class="card"><h3><span class="name">Mara</span> <b>Vega</b></h3></div>';
+    expect(run(plain, `.card h3 { ${cut} }`).passed).toBe(true);
+    expect(run(classed, `.name { ${cut} }`).passed).toBe(true);
+    expect(run(nested, `.name { display: block; ${cut} }`).passed).toBe(true);
+    expect(run(plain, '').web).toMatchObject({ kind: 'size', label: 'a long name' });
+    expect(run('<div class="card"></div>', '').web).toEqual({ kind: 'missing', label: 'a name' });
+  });
+
   it('scrolls, and tells a sticky header from one that scrolled away', () => {
     const page = (position: string) => `<!DOCTYPE html><html><body style="margin: 0">
       <header style="position: ${position}; top: 0; height: 60px; background: #123; color: white; z-index: 1">Station</header>
