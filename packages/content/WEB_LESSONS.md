@@ -64,6 +64,7 @@ The mission asks for a result, not for code. It never repeats the example's valu
 - **Only what's been taught.** The mission uses this lesson's idea and earlier ones, nothing else.
 - **One requirement per bullet.** Each bullet is one plain sentence, something you can check by looking at the page or the console. Name ids and classes as such: "the list with the id `ships`".
 - **No hidden requirement.** Everything the tests check is said in the mission. A test never checks something the mission leaves to the student.
+- **The student's own page.** A student may style their page through classes of their own. So a test that needs a longer text, one more card or another theme changes the student's own page (`write`, `copy`, `remove`, `set`), and swaps the whole page (`files`) only when the mission says what that page has, or that the rule holds for elements added later.
 - **No hint that gives the answer.** A closing hint stays only where it helps without solving, written plainly ("If the page shows `[object PointerEvent]`, read Break it on purpose again."). No "Psst".
 
 Bad (`web-dev/box-model.md`): "a background of its own, so the card shows against the page, with its text still readable on it". You can't see the finish line, and "readable" is a hidden rule.
