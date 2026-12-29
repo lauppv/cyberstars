@@ -732,8 +732,22 @@ async function act(page, step, nav, stepMs, clocked) {
     await settle(page, nav, stepMs);
     return { ok: true };
   }
+  // Nothing to take off is the page as the case wants it, not a miss
+  if ('remove' in step) {
+    await page.locator(`css=${step.remove}`).evaluateAll((all) => all.forEach((el) => el.remove()));
+    await settle(page, nav, stepMs);
+    return { ok: true };
+  }
   const selector =
-    step.click ?? step.hover ?? step.fill ?? step.select ?? step.submit ?? step.write ?? step.on;
+    step.click ??
+    step.hover ??
+    step.fill ??
+    step.select ??
+    step.submit ??
+    step.write ??
+    step.copy ??
+    step.set ??
+    step.on;
   if (selector !== undefined) {
     const element = page.locator(`css=${selector}`);
     if ((await element.count()) === 0) return { ok: false };
@@ -770,6 +784,24 @@ async function act(page, step, nav, stepMs, clocked) {
           node.data = i === 0 ? text : '';
         });
       }, step.text);
+    } else if ('copy' in step) {
+      const done = await first.evaluate((el, after) => {
+        const place = after === undefined ? el : document.querySelector(after);
+        if (!place) return false;
+        const copy = el.cloneNode(true);
+        for (const one of [copy, ...copy.querySelectorAll('[id]')]) one.removeAttribute('id');
+        place.after(copy);
+        return true;
+      }, step.after);
+      if (!done) return { ok: false };
+    } else if ('set' in step) {
+      await first.evaluate(
+        (el, { name, to }) => {
+          if (name === 'class') el.classList.add(...to.split(/\s+/).filter(Boolean));
+          else el.setAttribute(name, to);
+        },
+        { name: step.name, to: step.to },
+      );
     } else await first.press(step.press, { timeout: stepMs });
   } else {
     await page.keyboard.press(step.press);

@@ -134,11 +134,15 @@
     },
     {
       "name": "Every card follows the cards' color",
-      "page": "colors.html",
-      "files": {
-        "colors.html": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>Colors</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n    <style>\n      html:root {\n        --page-bg: rgb(1, 2, 3);\n        --text: rgb(4, 5, 6);\n        --card-bg: rgb(7, 8, 9);\n        --accent: rgb(10, 11, 12);\n        --heading: rgb(13, 14, 15);\n        --link: rgb(16, 17, 18);\n      }\n    </style>\n  </head>\n  <body>\n    <header><p class=\"site-name\">Orbital Station 7</p></header>\n    <main>\n      <h1>Colors</h1>\n      <p>A paragraph with <a href=\"index.html\">a link</a>.</p>\n      <h2>Cards</h2>\n      <div class=\"card\">A crew card</div>\n      <div class=\"wiki-list\"><article><h2>A wiki card</h2></article></div>\n      <section class=\"stats\"><article class=\"stat\"><h2>Oxygen</h2><p class=\"stat-value\">98%</p></article></section>\n      <ol class=\"week\"><li>Mon</li></ol>\n    </main>\n  </body>\n</html>\n"
-      },
+      "page": "crew.html",
+      "clock": "2031-05-14T09:30:00",
       "steps": [
+        {
+          "set": "html",
+          "name": "style",
+          "to": "--card-bg: rgb(7, 8, 9)",
+          "label": "the page"
+        },
         {
           "style": ".card",
           "prop": "background-color",
@@ -146,10 +150,28 @@
           "label": "a crew card, after --card-bg changed"
         },
         {
+          "open": "wiki.html"
+        },
+        {
+          "set": "html",
+          "name": "style",
+          "to": "--card-bg: rgb(7, 8, 9)",
+          "label": "the page"
+        },
+        {
           "style": ".wiki-list article",
           "prop": "background-color",
           "equals": "rgb(7, 8, 9)",
           "label": "a wiki card, after --card-bg changed"
+        },
+        {
+          "open": "dashboard.html"
+        },
+        {
+          "set": "html",
+          "name": "style",
+          "to": "--card-bg: rgb(7, 8, 9)",
+          "label": "the page"
         },
         {
           "style": ".stat",

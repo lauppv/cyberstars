@@ -1173,6 +1173,50 @@ describe.skipIf(!hasBrowser())('web runner', { timeout: 30_000 }, () => {
     expect(run('<div class="card"></div>', '').web).toEqual({ kind: 'missing', label: 'a name' });
   });
 
+  it("copies, removes and changes elements of the student's own page", () => {
+    const files = {
+      'index.html': `<!DOCTYPE html><html><head><style>
+        .mine { width: 100px; } .light .mine { width: 50px; }
+      </style></head><body><div id="list"><p class="mine" id="first">One <b id="b">!</b></p><hr></div></body></html>`,
+    };
+    const one = (name: string, steps: WebTestCase['steps']): WebTestCase => ({
+      name,
+      visible: true,
+      steps,
+    });
+    const results = verdicts(files, [
+      one('A copy keeps its classes, not its ids', [
+        { copy: '#first', label: 'the card' },
+        { count: '#list > .mine', equals: 2, label: 'cards' },
+        { count: '#first, #b', equals: 2, label: 'ids' },
+        { size: '#list > :nth-child(2)', maxWidth: 100, label: 'the copy' },
+      ]),
+      one('A copy goes where it is told', [
+        { copy: '#first', after: 'hr', label: 'the card' },
+        { exists: 'hr + .mine', label: 'a copy after the line' },
+      ]),
+      one('Every match goes, and none is fine', [
+        { copy: '#first', label: 'the card' },
+        { remove: '.mine' },
+        { remove: '.mine' },
+        { count: '#list > *', equals: 1, label: 'things left' },
+      ]),
+      one('A class is added, another attribute replaced', [
+        { set: '#first', name: 'class', to: 'wide', label: 'the card' },
+        { exists: '.mine.wide', label: 'the card with both classes' },
+        { set: 'html', name: 'class', to: 'light', label: 'the page' },
+        { size: '#first', maxWidth: 50, label: 'the card' },
+        { set: '#first', name: 'style', to: 'width: 30px', label: 'the card' },
+        { size: '#first', maxWidth: 30, label: 'the card' },
+      ]),
+      one('Nothing to copy', [{ copy: '.none', label: 'a card' }]),
+      one('Nowhere to put it', [{ copy: '#first', after: '.none', label: 'the card' }]),
+      one('Nothing to set', [{ set: '.none', name: 'class', to: 'x', label: 'a card' }]),
+    ]);
+    expect(results.map((c) => c.passed)).toEqual([true, true, true, true, false, false, false]);
+    expect(results[4].web).toEqual({ kind: 'missing', label: 'a card' });
+  });
+
   it('scrolls, and tells a sticky header from one that scrolled away', () => {
     const page = (position: string) => `<!DOCTYPE html><html><body style="margin: 0">
       <header style="position: ${position}; top: 0; height: 60px; background: #123; color: white; z-index: 1">Station</header>

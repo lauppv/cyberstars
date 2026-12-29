@@ -358,8 +358,9 @@ function sizeFailure(
 // Why the step failed, or null when the page is as the mission asks
 export function judgeStep(step: WebStep, seen: WebObservation, width: number): WebFailure | null {
   if (isWebAction(step)) {
-    // open, wait and scroll can't miss; the others name an element the page may lack
-    if (seen.ok !== false || 'open' in step || 'wait' in step || 'scroll' in step) return null;
+    // open, wait, scroll and remove can't miss; the others name an element the page may lack
+    if (seen.ok !== false) return null;
+    if ('open' in step || 'wait' in step || 'scroll' in step || 'remove' in step) return null;
     return { kind: 'missing', label: step.label ?? ('on' in step ? step.on : undefined) };
   }
   if ('fits' in step) {

@@ -352,6 +352,10 @@ describe('auditWebSpec', () => {
       one([
         { select: '#seat', option: 'window', label: 'the seat list' },
         { write: '.card h3', text: 'A long name', label: 'a name' },
+        { copy: '.card', label: 'a card' },
+        { copy: '.card', after: '#cards', label: 'a card' },
+        { remove: '.card:nth-child(n + 3)' },
+        { set: 'html', name: 'class', to: 'light', label: 'the page' },
         { scroll: 600 },
         { scroll: 'end' },
         { value: '#name', equals: 'Ida', label: 'the name field' },
@@ -381,6 +385,12 @@ describe('auditWebSpec', () => {
     ]);
     expect(one([{ write: '.card h3', label: 'x' }])).toEqual([
       expect.stringMatching(/write step without its text/),
+    ]);
+    expect(one([{ copy: '.card', after: '', label: 'x' }])).toEqual([
+      expect.stringMatching(/copy step's after/),
+    ]);
+    expect(one([{ set: 'html', name: 'class', label: 'x' }])).toEqual([
+      expect.stringMatching(/set step needs name/),
     ]);
     expect(one([{ scroll: 0 }])).toEqual([expect.stringMatching(/scroll is a number/)]);
     expect(one([{ value: '#n', label: 'x' }])).toEqual([
