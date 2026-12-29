@@ -27,6 +27,17 @@
       "page": "crew.html",
       "steps": [
         {
+          "write": ".card h3",
+          "text": "Maximiliana Ostrowski-Lindqvist de la Vega",
+          "label": "a long name"
+        },
+        {
+          "size": ".card h3",
+          "maxWidth": 261,
+          "maxHeight": 40,
+          "label": "a long name"
+        },
+        {
           "style": ".card h3",
           "prop": "overflow-x",
           "every": true,
@@ -36,7 +47,7 @@
         {
           "size": ".card",
           "maxWidth": 261,
-          "label": "the card"
+          "label": "its card"
         }
       ]
     }
