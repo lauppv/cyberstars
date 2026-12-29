@@ -732,7 +732,8 @@ async function act(page, step, nav, stepMs, clocked) {
     await settle(page, nav, stepMs);
     return { ok: true };
   }
-  const selector = step.click ?? step.hover ?? step.fill ?? step.select ?? step.submit ?? step.on;
+  const selector =
+    step.click ?? step.hover ?? step.fill ?? step.select ?? step.submit ?? step.write ?? step.on;
   if (selector !== undefined) {
     const element = page.locator(`css=${selector}`);
     if ((await element.count()) === 0) return { ok: false };
@@ -755,6 +756,20 @@ async function act(page, step, nav, stepMs, clocked) {
         if (form instanceof HTMLFormElement) form.requestSubmit();
         else form.closest('form')?.requestSubmit();
       });
+    } else if ('write' in step) {
+      // The new text takes the place of the first one, inside whatever tags
+      // the student put round it, and the element's other texts go
+      await first.evaluate((el, text) => {
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        const texts = [];
+        while (walker.nextNode()) {
+          if (walker.currentNode.data.trim() !== '') texts.push(walker.currentNode);
+        }
+        if (texts.length === 0) el.append(text);
+        texts.forEach((node, i) => {
+          node.data = i === 0 ? text : '';
+        });
+      }, step.text);
     } else await first.press(step.press, { timeout: stepMs });
   } else {
     await page.keyboard.press(step.press);
