@@ -86,6 +86,19 @@ export type WebAction =
    * through `files`, the student's classes and tags stay, so their CSS holds.
    */
   | ({ write: string; text: string } & Labelled)
+  /**
+   * Puts a copy of the first element right after it, or after the first
+   * `after` element: one more card, with the classes the student gave it.
+   * The copy has no ids, so the page's own stay the only ones.
+   */
+  | ({ copy: string; after?: string } & Labelled)
+  /** Takes every match off the page (none is fine): a list with fewer cards. */
+  | { remove: string }
+  /**
+   * Gives the first element's attribute another value; a `class` is added to
+   * the ones the student gave it.
+   */
+  | ({ set: string; name: string; to: string } & Labelled)
   /** Scrolls the page down by this many px (up when below 0), or to its end. */
   | { scroll: number | 'end' }
   /** Opens another page of the site, as typing its address would. */
@@ -291,6 +304,9 @@ export const WEB_ACTION_KEYS = [
   'press',
   'submit',
   'write',
+  'copy',
+  'remove',
+  'set',
   'scroll',
   'open',
   'wait',

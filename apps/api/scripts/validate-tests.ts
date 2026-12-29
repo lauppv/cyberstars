@@ -495,6 +495,9 @@ const WEB_STEP_KEYS: Record<string, string[]> = {
   press: ['on', 'label'],
   submit: ['label'],
   write: ['text', 'label'],
+  copy: ['after', 'label'],
+  remove: [],
+  set: ['name', 'to', 'label'],
   scroll: [],
   open: [],
   wait: [],
@@ -541,6 +544,8 @@ const NEEDS_LABEL = new Set([
   'fill',
   'submit',
   'write',
+  'copy',
+  'set',
   'exists',
   'count',
   'text',
@@ -707,6 +712,12 @@ function auditWebStep(step: Record<string, unknown>, sitePaths: Set<string>): st
   if (!isText(value)) return `a ${own} step without a selector`;
   if (own === 'fill' && typeof step.text !== 'string') return 'a fill step without its text';
   if (own === 'write' && !isText(step.text)) return 'a write step without its text';
+  if (own === 'copy' && step.after !== undefined && !isText(step.after)) {
+    return "a copy step's after is a selector or left out";
+  }
+  if (own === 'set' && !(isText(step.name) && typeof step.to === 'string')) {
+    return 'a set step needs name, the attribute, and to, its value';
+  }
   if (own === 'shows') {
     if (!(isText(step.file) && isValidWebPath(step.file))) {
       return 'a shows step names the file of the site it shows';
