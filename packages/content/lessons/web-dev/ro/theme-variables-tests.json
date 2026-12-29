@@ -127,10 +127,13 @@
     {
       "name": "Wiki-ul în tema deschisă",
       "page": "wiki.html",
-      "files": {
-        "wiki.html": "<!DOCTYPE html>\n<html lang=\"en\" class=\"light\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <meta name=\"description\" content=\"The station wiki: what the crew of Orbital Station 7 knows about life on board.\" />\n    <title>Station Wiki</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n    <script src=\"wiki.js\" defer></script>\n    <script src=\"menu.js\" defer></script>\n  </head>\n  <body>\n    <header>\n      <p class=\"site-name\">Orbital Station 7</p>\n      <button type=\"button\" id=\"menu-button\" aria-expanded=\"false\">Menu</button>\n      <nav aria-label=\"Main menu\">\n        <a href=\"index.html\">Home</a>\n        <a href=\"crew.html\">Crew</a>\n        <a href=\"schedule.html\">Schedule</a>\n        <a href=\"boarding.html\">Boarding</a>\n        <a href=\"wiki.html\">Wiki</a>\n        <a href=\"dashboard.html\">Dashboard</a>\n        <a href=\"settings.html\">Settings</a>\n      </nav>\n    </header>\n    <main>\n    <h1>Station Wiki</h1>\n    <p>What the crew knows about life on board, written down for everyone.</p>\n    <p id=\"article-count\"></p>\n    <p>Text size: <button type=\"button\" id=\"text-smaller\">Smaller</button> <button type=\"button\" id=\"text-bigger\">Bigger</button></p>\n\n    <p>Next to read: <span id=\"picked\">nothing yet</span></p>\n\n    <div class=\"wiki-list\">\n      <article>\n        <h2>The Greenhouse</h2>\n        <p>Where our food grows, under blue and red lamps.</p>\n        <p><a href=\"wiki-greenhouse.html\">Read about the greenhouse</a></p>\n      </article>\n      <article>\n        <h2>The Airlock</h2>\n        <p>The small room between the station and space.</p>\n        <p><a href=\"wiki-airlock.html\">Read about the airlock</a></p>\n      </article>\n      <article>\n        <h2>Tools &amp; Spare Parts <span class=\"badge\">New</span></h2>\n        <p>Everything we need to fix the station, and where to find it.</p>\n        <p><a href=\"wiki-tools.html\">Read about tools &amp; spare parts</a></p>\n      </article>\n    </div>\n\n    <p>To add a page to the wiki, copy an entry from &lt;article&gt; to &lt;/article&gt; and change its words.</p>\n    <button type=\"button\" id=\"thank\">Thank the writers</button>\n    <p id=\"wiki-message\"></p>\n    <p id=\"thanks-count\">Thanks: 0</p>\n    </main>\n\n    <footer>\n      <p>Orbital Station 7 · Docking Ring B · Low Earth Orbit</p>\n      <p>Written by the crew, for everyone on board and back on Earth.</p>\n      <a class=\"to-top\" href=\"#top\">Back to top</a>\n    </footer>\n  </body>\n</html>\n"
-      },
       "steps": [
+        {
+          "set": "html",
+          "name": "class",
+          "to": "light",
+          "label": "pagina"
+        },
         {
           "contrast": "h1",
           "atLeast": 4.5,
