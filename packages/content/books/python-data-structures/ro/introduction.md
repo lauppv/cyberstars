@@ -895,7 +895,7 @@ Please enter an integer -23
 >>> print(math.sqrt(a_number))
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
-ValueError: math domain error
+ValueError: expected a nonnegative input, got -23.0
 ```
 
 Putem trata această excepție apelând funcția `print` dintr-un bloc `try`. Un bloc `except` corespunzător „prinde” excepția și îi afișează utilizatorului un mesaj, în cazul în care apare o excepție. De exemplu:
