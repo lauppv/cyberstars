@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach, type MockInstance } from 'vitest';
 import request from 'supertest';
 
 process.env.DB_USER = 'test';
@@ -100,6 +100,38 @@ describe('cors', () => {
   it('gives an origin not on the list no CORS header', async () => {
     const res = await request(app).get('/api/time').set('Origin', 'https://evil.example');
     expect(res.headers['access-control-allow-origin']).toBeUndefined();
+  });
+});
+
+describe('a malformed request', () => {
+  let log: MockInstance;
+  beforeEach(() => {
+    log = vi.spyOn(console, 'error').mockImplementation(() => {});
+  });
+  afterEach(() => log.mockRestore());
+
+  const post = (body: string) =>
+    request(app).post('/auth/login').set('Content-Type', 'application/json').send(body);
+
+  it('gets a 400 when its body is not JSON', async () => {
+    const res = await post('{bad');
+    expect(res.status).toBe(400);
+    expect(res.body).toEqual({ error: 'Invalid request' });
+    expect(log).not.toHaveBeenCalled();
+  });
+
+  it('gets a 413 when its body is over 1 MB', async () => {
+    const res = await post(JSON.stringify({ email: 'x'.repeat(1024 * 1024) }));
+    expect(res.status).toBe(413);
+    expect(res.body).toEqual({ error: 'The request is too large' });
+    expect(log).not.toHaveBeenCalled();
+  });
+
+  it('gets a 400 when its path has broken percent-encoding', async () => {
+    const res = await request(app).get('/api/runs/%E0%A4%A/waiting');
+    expect(res.status).toBe(400);
+    expect(res.body).toEqual({ error: 'Invalid request' });
+    expect(log).not.toHaveBeenCalled();
   });
 });
 

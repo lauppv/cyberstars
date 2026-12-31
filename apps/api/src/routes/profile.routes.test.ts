@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach, type MockInstance } from 'vitest';
 import request from 'supertest';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -351,6 +351,40 @@ describe('POST /api/profile/avatar', () => {
     expect(res.status).toBe(400);
     expect(res.body.error).toMatch(/couldn't read/);
     expect(mockUserRepo.updateProfile).not.toHaveBeenCalled();
+  });
+});
+
+describe('POST /api/profile/avatar with a request it cannot read', () => {
+  let log: MockInstance;
+  beforeEach(() => {
+    log = vi.spyOn(console, 'error').mockImplementation(() => {});
+  });
+  afterEach(() => log.mockRestore());
+
+  const post = () => request(app).post('/api/profile/avatar').set('Cookie', SESSION_COOKIE);
+
+  it('answers 413 to a picture over 2 MB, and logs nothing', async () => {
+    const res = await post().attach('avatar', Buffer.alloc(2 * 1024 * 1024 + 1), 'big.png');
+    expect(res.status).toBe(413);
+    expect(res.body).toEqual({ error: 'This picture is too big. Try a smaller one.' });
+    expect(log).not.toHaveBeenCalled();
+    expect(mockUserRepo.updateProfile).not.toHaveBeenCalled();
+  });
+
+  it('answers 400 to a file under another name, and logs nothing', async () => {
+    const res = await post().attach('photo', Buffer.from('x'), 'a.png');
+    expect(res.status).toBe(400);
+    expect(res.body).toEqual({ error: 'Invalid request' });
+    expect(log).not.toHaveBeenCalled();
+  });
+
+  it('answers 400 to a form cut short, and logs nothing', async () => {
+    const res = await post()
+      .set('Content-Type', 'multipart/form-data; boundary=x')
+      .send('--x\r\nbroken');
+    expect(res.status).toBe(400);
+    expect(res.body).toEqual({ error: 'Invalid request' });
+    expect(log).not.toHaveBeenCalled();
   });
 });
 

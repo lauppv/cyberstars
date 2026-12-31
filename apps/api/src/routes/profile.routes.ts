@@ -1,8 +1,9 @@
 import { Router } from 'express';
-import type { Request } from 'express';
+import type { Request, RequestHandler } from 'express';
 import multer from 'multer';
 import { limiter } from '../middleware/rateLimit.js';
 import { authenticateToken } from '../middleware/auth.js';
+import { AppError } from '@cyberstars-framework/server-kit/errors';
 import { validateBody } from '@cyberstars-framework/server-kit/validate';
 import {
   updateProfileSchema,
@@ -19,6 +20,23 @@ const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 2 * 1024 * 1024 },
 });
+
+// multer's errors carry no status. The picture is only read into memory, so
+// when that fails the request is at fault: too big, or not a proper form.
+const readAvatar: RequestHandler = (req, res, next) => {
+  upload.single('avatar')(req, res, (err?: unknown) => {
+    if (!err) {
+      next();
+      return;
+    }
+    const tooBig = err instanceof multer.MulterError && err.code === 'LIMIT_FILE_SIZE';
+    next(
+      tooBig
+        ? new AppError(413, 'This picture is too big. Try a smaller one.')
+        : new AppError(400, 'Invalid request'),
+    );
+  });
+};
 
 // Same shape as authLimiter: caps password guessing on the change endpoint.
 const passwordLimiter = limiter({
@@ -68,7 +86,7 @@ router.post(
   '/avatar',
   authenticateToken,
   avatarLimiter,
-  upload.single('avatar'),
+  readAvatar,
   profileController.uploadAvatar,
 );
 router.delete('/avatar', authenticateToken, profileController.deleteAvatar);
