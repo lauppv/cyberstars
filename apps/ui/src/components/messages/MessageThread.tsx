@@ -383,6 +383,9 @@ export function MessageThread({
   // The newest message the server sent here, in a page or live. Not one the
   // student sent: while the socket is down it's newer than the ones missed.
   const newestRef = useRef(0);
+  // Bumped when the thread starts over, so older messages asked for before
+  // that aren't joined to it
+  const startsRef = useRef(0);
 
   // Load history whenever the open conversation changes.
   useEffect(() => {
@@ -499,7 +502,10 @@ export function MessageThread({
         // More came than a page holds: the thread starts over from this one,
         // and Load older messages leads to the rest
         const gap = res.hasMore && first > newestKnown;
-        if (gap) setHasMore(true);
+        if (gap) {
+          startsRef.current++;
+          setHasMore(true);
+        }
         setMessages((prev) => [
           ...(gap ? [] : prev.filter((m) => m.id < first)),
           ...page,
@@ -561,16 +567,20 @@ export function MessageThread({
   const loadOlder = useCallback(() => {
     const oldest = messages[0]?.id;
     if (oldest == null) return;
+    const start = startsRef.current;
     messagesService
       .getHistory(conversationId, 30, oldest)
       .then((res) => {
+        if (start !== startsRef.current) return;
         const el = scrollRef.current;
         if (el) prependRef.current = { height: el.scrollHeight, top: el.scrollTop };
         setMessages((prev) => [...[...res.messages].reverse(), ...prev]);
         setHasMore(res.hasMore);
         clearErrors();
       })
-      .catch((err: unknown) => setOlderError(errMsg(err)));
+      .catch((err: unknown) => {
+        if (start === startsRef.current) setOlderError(errMsg(err));
+      });
   }, [conversationId, messages, clearErrors]);
 
   const send = useCallback(

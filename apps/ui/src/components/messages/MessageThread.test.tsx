@@ -963,4 +963,18 @@ describe('MessageThread after a dropped socket', () => {
     await early(page([theirs(100)]));
     expect(shown()).toEqual(['message 100', 'message 101']);
   });
+
+  it('drops older messages asked for before it started over', async () => {
+    h.service.getHistory.mockResolvedValueOnce(page([theirs(100)], true));
+    renderThread();
+    await screen.findByText('message 100');
+    const older = heldPage();
+    fireEvent.click(screen.getByText('Load older messages'));
+
+    h.service.getHistory.mockResolvedValueOnce(page([theirs(140), theirs(141)], true));
+    await act(async () => h.onReopen?.());
+    await older(page([theirs(98), theirs(99)]));
+    expect(shown()).toEqual(['message 140', 'message 141']);
+    expect(screen.getByText('Load older messages')).toBeInTheDocument();
+  });
 });
