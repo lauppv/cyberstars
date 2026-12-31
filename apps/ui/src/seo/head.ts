@@ -41,6 +41,23 @@ function swap(html: string, pattern: RegExp, replacement: string): string {
 const meta = (attr: string, name: string) =>
   new RegExp(`<meta\\s+${attr}="${name}"\\s+content="[^"]*"\\s*/>`);
 
+// Names each language's texts on boot.js's tag, which asks for the one its page
+// needs. Vite puts a hash in the names, so they are read from the built files
+export function withTexts(shell: string, assets: string[]): string {
+  const names = (['en', 'ro'] as const).map((lang) => {
+    const files = assets.filter((file) => new RegExp(`^${lang}-[\\w-]+\\.js$`).test(file));
+    if (files.length !== 1) {
+      throw new Error(`prerender: expected one file of ${lang} texts, found ${files.length}`);
+    }
+    return `data-${lang}="/assets/${files[0]}"`;
+  });
+  return swap(
+    shell,
+    /<script src="\/boot\.js"><\/script>/,
+    `<script src="/boot.js" ${names.join(' ')}></script>`,
+  );
+}
+
 export function withHead(shell: string, page: Page, body: string): string {
   const url = `${ORIGIN}${page.path}`;
   const title = escape(page.title);

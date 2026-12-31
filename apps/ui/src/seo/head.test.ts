@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { sitemap, withHead } from './head';
+import { sitemap, withHead, withTexts } from './head';
 import type { Page } from './pages';
 
 // The tags of apps/ui/index.html that each page rewrites
@@ -7,6 +7,7 @@ const shell = `<!doctype html>
 <html lang="en">
   <head>
     <title>Landing</title>
+    <script src="/boot.js"></script>
     <meta
       name="description"
       content="Landing description"
@@ -39,6 +40,21 @@ const page: Page = {
   lastmod: '2026-10-13',
   jsonLd: { name: '</script><script>alert(1)' },
 };
+
+describe('withTexts', () => {
+  const assets = ['index-a.js', 'en-B4ix_Az.js', 'en-B4ix_Az.js.map', 'ro-d9-HZg.js', 'rows-x.js'];
+
+  it("names both languages' texts for boot.js", () => {
+    expect(withTexts(shell, assets)).toContain(
+      '<script src="/boot.js" data-en="/assets/en-B4ix_Az.js" data-ro="/assets/ro-d9-HZg.js"></script>',
+    );
+  });
+
+  it('fails the build when it cannot tell which file holds the texts', () => {
+    expect(() => withTexts(shell, ['ro-d9-HZg.js'])).toThrow('one file of en texts, found 0');
+    expect(() => withTexts(shell, [...assets, 'ro-other.js'])).toThrow('ro texts, found 2');
+  });
+});
 
 describe('withHead', () => {
   const html = withHead(shell, page, '<h1>Print</h1>');
