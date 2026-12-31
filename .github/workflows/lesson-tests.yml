@@ -25,7 +25,7 @@ jobs:
     steps:
       # A PR checks out its merge commit: HEAD^1 is the base branch, so
       # HEAD^1..HEAD is exactly what the PR changes.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 2
       - uses: ./.github/actions/setup-node-and-deps
@@ -48,7 +48,7 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup-node-and-deps
       # The web judge's image, the terminal's and the embedded one are the app's own, built from the repo
       - run: if [ -n "$BUILD" ]; then docker build -t "$IMAGE" "$BUILD"; else docker pull "$IMAGE"; fi
