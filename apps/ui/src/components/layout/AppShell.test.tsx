@@ -95,11 +95,12 @@ beforeEach(() => {
 });
 
 describe('AppShell', () => {
-  it('puts the open tutor beside the page and pushes it aside once there is room', () => {
+  it('puts the open tutor beside the page and pushes it aside once there is room', async () => {
     h.tutor = { open: true };
     renderShell('/courses');
-    expect(screen.getByRole('complementary', { name: 'Tutor' })).toBeInTheDocument();
+    // The panel's code is fetched when it opens, and the page stays up meanwhile
     const page = screen.getByText(/toggle/).parentElement;
+    expect(await screen.findByRole('complementary', { name: 'Tutor' })).toBeInTheDocument();
     expect(page).toHaveClass('@container');
     expect(page).toHaveStyle({ paddingRight: '400px' });
   });
