@@ -12,7 +12,8 @@ import { ArrowLeft, Ban, Check, CheckCheck, Smile, Trash2 } from 'lucide-react';
 import { Avatar } from '../ui/Avatar';
 import i18next from 'i18next';
 import { useMessages } from '../../context/MessagesContext';
-import { useUserSocketFrames, useUserSocketReopen } from '../../context/UserSocketContext';
+import { useUserSocketFrames } from '../../context/UserSocketContext';
+import { useCatchUp } from '../../hooks/useCatchUp';
 import { MessageComposer } from './MessageComposer';
 import { MessageActions } from './MessageActions';
 import { BlockDialog, ConfirmDialog } from './ConfirmDialog';
@@ -383,6 +384,10 @@ export function MessageThread({
   // The newest message the server sent here, in a page or live. Not one the
   // student sent: while the socket is down it's newer than the ones missed.
   const newestRef = useRef(0);
+  // Set from the socket's return until the thread has caught up: the newest
+  // message from before the drop, and whether one came live since, which isn't
+  // marked read while others before it are missing
+  const behindRef = useRef<{ from: number; unread: boolean } | null>(null);
   // Bumped when the thread starts over, so older messages asked for before
   // that aren't joined to it
   const startsRef = useRef(0);
@@ -442,7 +447,8 @@ export function MessageThread({
         setMessages((prev) => (prev.some((m) => m.id === msg.id) ? prev : [...prev, msg]));
         newestRef.current = Math.max(newestRef.current, msg.id);
         if (msg.senderId !== currentUserId) {
-          markReadUpTo(msg.id);
+          if (behindRef.current) behindRef.current.unread = true;
+          else markReadUpTo(msg.id);
           stopTyping();
         }
       } else if (frame.type === 'typing' && frame.payload.conversationId === conversationId) {
@@ -474,47 +480,38 @@ export function MessageThread({
   );
   useUserSocketFrames(onFrame);
 
-  // Left while a request is on its way: nothing more is marked read
-  const openRef = useRef(true);
-  useEffect(() => {
-    openRef.current = true;
-    return () => {
-      openRef.current = false;
-    };
-  }, []);
-
   // What was sent, edited or read while the socket was down never came, so the
   // newest page is read again and takes the place of what the thread holds of it
-  useUserSocketReopen(() => {
+  useCatchUp(async (current) => {
     // A history still on its way may have been read before the socket was back
     if (loading || loadFailed) {
       retryLoad();
       return;
     }
-    const newestKnown = newestRef.current;
-    messagesService
-      .getHistory(conversationId)
-      .then((res) => {
-        const page = [...res.messages].reverse();
-        if (!openRef.current || page.length === 0) return;
-        const first = page[0].id;
-        const last = page[page.length - 1].id;
-        // More came than a page holds: the thread starts over from this one,
-        // and Load older messages leads to the rest
-        const gap = res.hasMore && first > newestKnown;
-        if (gap) {
-          startsRef.current++;
-          setHasMore(true);
-        }
-        setMessages((prev) => [
-          ...(gap ? [] : prev.filter((m) => m.id < first)),
-          ...page,
-          ...prev.filter((m) => m.id > last),
-        ]);
-        newestRef.current = Math.max(newestRef.current, last);
-        if (page.some((m) => m.senderId !== currentUserId && !m.readAt)) markReadUpTo(last);
-      })
-      .catch(() => {}); // the thread stays as it was, and is live again
+    const behind = (behindRef.current ??= { from: newestRef.current, unread: false });
+    const res = await messagesService.getHistory(conversationId);
+    if (!current()) return;
+    behindRef.current = null;
+    const page = [...res.messages].reverse();
+    if (page.length === 0) return;
+    const first = page[0].id;
+    const last = page[page.length - 1].id;
+    // More came than a page holds: the thread starts over from this one, and
+    // Load older messages leads to the rest
+    const gap = res.hasMore && first > behind.from;
+    if (gap) {
+      startsRef.current++;
+      setHasMore(true);
+    }
+    setMessages((prev) => [
+      ...(gap ? [] : prev.filter((m) => m.id < first)),
+      ...page,
+      ...prev.filter((m) => m.id > last),
+    ]);
+    newestRef.current = Math.max(newestRef.current, last);
+    if (behind.unread || page.some((m) => m.senderId !== currentUserId && !m.readAt)) {
+      markReadUpTo(newestRef.current);
+    }
   });
 
   // Whether the thread was at its newest message when last scrolled, and which

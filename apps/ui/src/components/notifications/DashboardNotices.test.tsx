@@ -107,6 +107,22 @@ describe('DashboardNotices', () => {
     expect(screen.getByText('Announcement 4')).toBeInTheDocument();
   });
 
+  it('tries again when that read fails', async () => {
+    renderNotices();
+    await waitFor(() => expect(h.service.getNotices).toHaveBeenCalledTimes(1));
+    vi.useFakeTimers();
+    try {
+      h.service.getNotices.mockRejectedValueOnce(new Error('down'));
+      h.service.getNotices.mockResolvedValue([notice(4)]);
+      await act(async () => h.reopen?.());
+      expect(screen.queryByRole('dialog')).toBeNull();
+      await act(async () => vi.advanceTimersByTimeAsync(3_000));
+      expect(screen.getByText('Announcement 4')).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('shows a single one with its day and only Done, which closes it as shown', async () => {
     h.service.getNotices.mockResolvedValue([notice(3, { data: { text: 'Exams next week' } })]);
     renderNotices();

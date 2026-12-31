@@ -977,4 +977,28 @@ describe('MessageThread after a dropped socket', () => {
     expect(shown()).toEqual(['message 140', 'message 141']);
     expect(screen.getByText('Load older messages')).toBeInTheDocument();
   });
+
+  it('tries a failed read again, and marks nothing read until it caught up', async () => {
+    h.service.getHistory.mockResolvedValueOnce(page([theirs(100)]));
+    renderThread();
+    await screen.findByText('message 100');
+    h.service.markRead.mockClear();
+    vi.useFakeTimers();
+    try {
+      h.service.getHistory.mockRejectedValueOnce(new ApiClientError(502, ''));
+      await act(async () => h.onReopen?.());
+      act(() => h.onFrame?.({ channel: 'dm', type: 'message', payload: theirs(104) }));
+      expect(shown()).toEqual(['message 100', 'message 104']);
+      expect(h.service.markRead).not.toHaveBeenCalled();
+
+      h.service.getHistory.mockResolvedValueOnce(
+        page([theirs(100), theirs(101), theirs(102), theirs(104)]),
+      );
+      await act(async () => vi.advanceTimersByTimeAsync(3_000));
+      expect(shown()).toEqual(['message 100', 'message 101', 'message 102', 'message 104']);
+      expect(h.service.markRead).toHaveBeenCalledExactlyOnceWith(10, 104);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
