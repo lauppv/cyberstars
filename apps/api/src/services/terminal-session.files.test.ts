@@ -4,8 +4,9 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 // scripts mocked: terminal-session.service.test.ts runs them for real when the
 // sandbox image is there.
 
-const { dockerExec, files, gitState, repoMock, setup } = vi.hoisted(() => ({
+const { dockerExec, dockerOutcome, files, gitState, repoMock, setup } = vi.hoisted(() => ({
   dockerExec: vi.fn(),
+  dockerOutcome: vi.fn(),
   files: { listFiles: vi.fn(), readFile: vi.fn(), writeFile: vi.fn() },
   gitState: { readGitState: vi.fn() },
   repoMock: { findTerminal: vi.fn(), saveTerminal: vi.fn(), deleteTerminal: vi.fn() },
@@ -15,6 +16,7 @@ const { dockerExec, files, gitState, repoMock, setup } = vi.hoisted(() => ({
 vi.mock('@cyberstars-framework/sandbox/docker', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   dockerExec,
+  dockerOutcome,
   killLeftovers: vi.fn(async () => {}),
 }));
 vi.mock('./terminal-files.js', () => files);
@@ -68,6 +70,9 @@ const REPO = { kind: 'none' };
 // What `packFiles` reads back: a gzip's first bytes, then tar's exit status
 const PACKED = `${Buffer.from([0x1f, 0x8b, 8, 0]).toString('base64')}\n0`;
 
+// How a command that printed nothing ends
+const RAN = { stdout: '', stderr: '', status: 0 };
+
 let container = 0;
 beforeEach(() => {
   vi.clearAllMocks();
@@ -78,6 +83,7 @@ beforeEach(() => {
     if (args.join(' ').includes('tar czf')) return PACKED;
     return '';
   });
+  dockerOutcome.mockResolvedValue(RAN);
   files.listFiles.mockResolvedValue(LISTED);
   files.readFile.mockResolvedValue({ kind: 'text', content: 'hi\n', version: '3:1' });
   files.writeFile.mockResolvedValue({ saved: true, version: '4:2' });
@@ -141,24 +147,19 @@ describe('a session with the file panel', () => {
 
   it('waits for no command: one running turns a read or a save away', async () => {
     const { sessionId } = await createSession('linux', 'test', 'user:1');
-    let finish: (out: string) => void = () => {};
-    dockerExec.mockImplementationOnce(() => new Promise<string>((resolve) => (finish = resolve)));
-    const running = execCommand(sessionId, 'sleep 1', 'user:1');
-    await vi.waitFor(() =>
-      expect(dockerExec).toHaveBeenCalledWith(
-        expect.arrayContaining(['bash', '-s']),
-        expect.anything(),
-        expect.anything(),
-        { keepIndent: true },
-      ),
+    let finish: () => void = () => {};
+    dockerOutcome.mockImplementationOnce(
+      () => new Promise((resolve) => (finish = () => resolve(RAN))),
     );
+    const running = execCommand(sessionId, 'sleep 1', 'user:1');
+    await vi.waitFor(() => expect(dockerOutcome).toHaveBeenCalled());
     await expect(readSessionFile(sessionId, 'user:1', 'a.txt')).rejects.toMatchObject({
       statusCode: 409,
     });
     await expect(saveSessionFile(sessionId, 'user:1', 'a.txt', 'x', '1:1')).rejects.toMatchObject({
       statusCode: 409,
     });
-    finish('');
+    finish();
     await running;
     // And a save holds the session the same way
     let saved: (v: unknown) => void = () => {};
@@ -297,20 +298,15 @@ describe('what the tutor gets of a lesson’s session (#734)', () => {
     expect(await tutorTerminalView(sessionId, 'user:1', GIT, 'a.txt')).toEqual({ repo: REPO });
 
     files.readFile.mockClear();
-    let finish: (out: string) => void = () => {};
-    dockerExec.mockImplementationOnce(() => new Promise<string>((resolve) => (finish = resolve)));
-    const running = execCommand(sessionId, 'sleep 1', 'user:1');
-    await vi.waitFor(() =>
-      expect(dockerExec).toHaveBeenCalledWith(
-        expect.arrayContaining(['bash', '-s']),
-        expect.anything(),
-        expect.anything(),
-        { keepIndent: true },
-      ),
+    let finish: () => void = () => {};
+    dockerOutcome.mockImplementationOnce(
+      () => new Promise((resolve) => (finish = () => resolve(RAN))),
     );
+    const running = execCommand(sessionId, 'sleep 1', 'user:1');
+    await vi.waitFor(() => expect(dockerOutcome).toHaveBeenCalled());
     expect(await tutorTerminalView(sessionId, 'user:1', GIT, 'a.txt')).toEqual({ repo: REPO });
     expect(files.readFile).not.toHaveBeenCalled();
-    finish('');
+    finish();
     await running;
   });
 

@@ -182,9 +182,16 @@ export type GitRepoView = { kind: 'none' } | { kind: 'unreadable' } | GitRepo;
 // to this much gzipped
 export const MAX_KEPT_FILES_BYTES = 512 * 1024;
 
+// How long a typed command may run before it is stopped
+export const COMMAND_SECONDS = 5;
+
 export interface TerminalExecResult {
+  // What the command printed, up to where it was stopped if it was
   output: string;
   cwd: string;
+  // Why the command didn't run to its end: past `COMMAND_SECONDS`, printed
+  // more than a command may, or the sandbox couldn't run it
+  stopped?: 'time' | 'output' | 'failed';
   // A signed-in student's Linux project couldn't keep its files after this
   // command: past the size kept, a file the student can't read, a newer
   // session of the project (another tab) keeping them, or the save failed

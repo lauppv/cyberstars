@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import {
+  COMMAND_SECONDS,
   MAX_KEPT_FILES_BYTES,
   type TerminalSetup,
   type TerminalSessionInfo,
@@ -21,7 +22,12 @@ import { AppError } from '@cyberstars-framework/server-kit/errors';
 import { contentDir } from './paths.js';
 import { inLine } from './run-waits.js';
 import { addGuestSandboxSource, makeRoomForGuest } from './guest-sandboxes.js';
-import { dockerExec, killLeftovers, SANDBOX_KEEPALIVE } from '@cyberstars-framework/sandbox/docker';
+import {
+  dockerExec,
+  dockerOutcome,
+  killLeftovers,
+  SANDBOX_KEEPALIVE,
+} from '@cyberstars-framework/sandbox/docker';
 import { sandbox, SANDBOX_LABEL } from './sandbox.js';
 import { readGitState } from './git-state.js';
 import { listFiles, readFile, writeFile } from './terminal-files.js';
@@ -37,7 +43,8 @@ const IDLE_TTL = 15 * 60 * 1000;
 // A playground is tried and left while the student reads on, so its sandbox
 // goes sooner; Restart starts it again
 const PLAYGROUND_IDLE_TTL = 10 * 60 * 1000;
-const EXEC_TIMEOUT = 5;
+// The status `timeout` ends with when it stopped what it ran
+const TIMEOUT_STATUS = 124;
 // Each session is a live 128 MB sandbox container, so the total must be bounded
 // or a burst of /session calls OOMs the box. Mirrors the code sandbox's global cap.
 const MAX_SESSIONS = Number(process.env.TERMINAL_MAX_SESSIONS ?? 50);
@@ -735,6 +742,39 @@ async function readRepo(session: Session, cwd: string): Promise<void> {
   await stopLeftovers(session);
 }
 
+// Runs a command's script in the sandbox and gives back what the student sees
+// of it. The script sends everything the command prints to its stdout, so its
+// stderr holds only bash's own words about the script, or docker's or
+// `timeout`'s about a sandbox that didn't run it. Those can name the
+// container, so they go to the log.
+async function runTyped(
+  containerId: string,
+  script: string,
+): Promise<{ output: string; stopped?: TerminalExecResult['stopped']; ranToEnd: boolean }> {
+  try {
+    // The script goes in on stdin, not as an argument, so ps shows the
+    // student `bash -s` rather than their command wrapped in ours
+    const ran = await dockerOutcome(
+      ['exec', '-i', containerId, 'timeout', String(COMMAND_SECONDS), 'bash', '-s'],
+      (COMMAND_SECONDS + 2) * 1000,
+      script + '\n',
+    );
+    // Only its end is trimmed: a first line may start with spaces (`wc`)
+    const output = ran.stdout.trimEnd();
+    if (ran.status === 0) return { output, ranToEnd: true };
+    // `timeout` ends with 124 when it stops the command. One that ignores the
+    // polite stop runs on until docker's own time is up
+    const stopped = ran.status === TIMEOUT_STATUS ? 'time' : ran.stopped;
+    if (stopped) return { output, stopped, ranToEnd: false };
+    const said = ran.stderr.trimEnd();
+    if (said && !said.startsWith('bash: ')) throw new Error(said);
+    return { output: [output, said].filter(Boolean).join('\n'), ranToEnd: false };
+  } catch (e: unknown) {
+    console.error('[terminal] a command could not run:', e instanceof Error ? e.message : e);
+    return { output: '', stopped: 'failed', ranToEnd: false };
+  }
+}
+
 export async function execCommand(
   sessionId: string,
   command: string,
@@ -766,27 +806,13 @@ export async function execCommand(
 
     const script = commandScript(command, session.history);
 
-    let output: string;
-    // Only what a command that ran to its end printed
-    let printed: string | null = null;
+    let ran: Awaited<ReturnType<typeof runTyped>>;
     let newCwd = session.cwd;
     let packed: Packed;
     let files: TerminalFilesView | undefined;
     try {
-      try {
-        // The script goes in on stdin, not as an argument, so ps shows the
-        // student `bash -s` rather than their command wrapped in ours
-        output = await dockerExec(
-          ['exec', '-i', session.containerId, 'timeout', String(EXEC_TIMEOUT), 'bash', '-s'],
-          (EXEC_TIMEOUT + 2) * 1000,
-          script + '\n',
-          { keepIndent: true },
-        );
-        printed = output;
-      } catch (e: unknown) {
-        output = e instanceof Error ? e.message : 'Command failed';
-      }
-      // The 5s limit stops the command, not what it sent to the background
+      ran = await runTyped(session.containerId, script);
+      // The time limit stops the command, not what it sent to the background
       await stopLeftovers(session);
 
       try {
@@ -808,12 +834,14 @@ export async function execCommand(
     }
 
     session.cwd = newCwd;
-    if (printed !== null) keepPrinted(session, printedAt, printed);
+    // Only what a command that ran to its end printed
+    if (ran.ranToEnd) keepPrinted(session, printedAt, ran.output);
 
     const notKept = await keepFiles(session, packed);
     return {
-      output,
+      output: ran.output,
       cwd: newCwd,
+      ...(ran.stopped && { stopped: ran.stopped }),
       ...(notKept && { notKept }),
       ...(files && { files }),
     };

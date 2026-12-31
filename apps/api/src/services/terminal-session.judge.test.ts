@@ -4,8 +4,9 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 // mocked: terminal-session.service.test.ts runs a real sandbox when the image
 // is there.
 
-const { dockerExec, killLeftovers, setup } = vi.hoisted(() => ({
+const { dockerExec, dockerOutcome, killLeftovers, setup } = vi.hoisted(() => ({
   dockerExec: vi.fn(),
+  dockerOutcome: vi.fn(),
   killLeftovers: vi.fn(async () => {}),
   setup: { json: '' },
 }));
@@ -13,6 +14,7 @@ const { dockerExec, killLeftovers, setup } = vi.hoisted(() => ({
 vi.mock('@cyberstars-framework/sandbox/docker', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   dockerExec,
+  dockerOutcome,
   killLeftovers,
 }));
 vi.mock('fs', async (importOriginal) => {
@@ -36,10 +38,14 @@ vi.mock('./terminal-files.js', () => ({
 const { createSession, execCommand, judgeSession, readSessionFile, destroyAllSessions } =
   await import('./terminal-session.service.js');
 
+// How a command that printed nothing ends
+const RAN = { stdout: '', stderr: '', status: 0 };
+
 let container = 0;
 beforeEach(() => {
   vi.clearAllMocks();
   setup.json = JSON.stringify({ cwd: '/home/student', dirs: [], files: [], filePanel: true });
+  dockerOutcome.mockResolvedValue(RAN);
   dockerExec.mockImplementation(async (args: string[]) => {
     if (args[0] === 'run') return `container-${++container}`;
     // A setup program's pid
@@ -49,9 +55,6 @@ beforeEach(() => {
   });
 });
 afterEach(() => destroyAllSessions());
-
-// The command's own exec, the one that runs what the student typed
-const isCommand = (args: string[]) => args.includes('bash') && args.includes('-s');
 
 describe('the judge’s turn with a session', () => {
   it('judges only the owner’s own session, someone else’s being "not found"', async () => {
@@ -78,19 +81,19 @@ describe('the judge’s turn with a session', () => {
 
   it('never runs beside a command: one running turns the check away', async () => {
     const { sessionId } = await createSession('linux', 'test', 'user:1');
-    let finish: (out: string) => void = () => {};
-    dockerExec.mockImplementationOnce(() => new Promise<string>((resolve) => (finish = resolve)));
-    const running = execCommand(sessionId, 'sleep 1', 'user:1');
-    await vi.waitFor(() =>
-      expect(dockerExec.mock.calls.some(([args]) => isCommand(args))).toBe(true),
+    let finish: () => void = () => {};
+    dockerOutcome.mockImplementationOnce(
+      () => new Promise((resolve) => (finish = () => resolve(RAN))),
     );
+    const running = execCommand(sessionId, 'sleep 1', 'user:1');
+    await vi.waitFor(() => expect(dockerOutcome).toHaveBeenCalled());
     const judge = vi.fn(async () => 'verdict');
     await expect(judgeSession(sessionId, 'user:1', judge)).rejects.toMatchObject({
       statusCode: 409,
       message: 'A command is already running in this session',
     });
     expect(judge).not.toHaveBeenCalled();
-    finish('');
+    finish();
     await running;
     expect(await judgeSession(sessionId, 'user:1', judge)).toBe('verdict');
   });
@@ -113,12 +116,12 @@ describe('the judge’s turn with a session', () => {
     await expect(judgeSession(sessionId, 'user:1', async () => {})).rejects.toMatchObject({
       statusCode: 409,
     });
-    expect(dockerExec.mock.calls.some(([args]) => isCommand(args))).toBe(false);
+    expect(dockerOutcome).not.toHaveBeenCalled();
     done();
     await judging;
     // Once it is over, the session takes commands again
     await execCommand(sessionId, 'ls', 'user:1');
-    expect(dockerExec.mock.calls.some(([args]) => isCommand(args))).toBe(true);
+    expect(dockerOutcome).toHaveBeenCalled();
   });
 
   it('lets the session go when the judge fails', async () => {
