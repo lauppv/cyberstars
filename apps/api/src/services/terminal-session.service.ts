@@ -48,6 +48,8 @@ const TIMEOUT_STATUS = 124;
 // The status of a command whose shell was killed (128 + SIGKILL): the sandbox
 // ran out of memory, or the student killed the shell
 const KILLED_STATUS = 137;
+// How docker's words begin when it can't start a process in the sandbox
+const NOT_STARTED = 'OCI runtime exec failed: ';
 // How much is shown of a command stopped for printing too much, in characters:
 // the whole 1 MB can be half a million lines, which freeze the page
 const CUT_OUTPUT_SHOWN = 32 * 1024;
@@ -776,6 +778,8 @@ async function runTyped(
     }
     if (stopped) return { output, stopped, ranToEnd: false };
     if (ran.status === KILLED_STATUS) return { output, stopped: 'killed', ranToEnd: false };
+    // docker says on stdout, not stderr, that it couldn't start the command
+    if (output.startsWith(NOT_STARTED)) throw new Error(output);
     const said = ran.stderr.trimEnd();
     if (said && !said.startsWith('bash: ')) throw new Error(said);
     return { output: [output, said].filter(Boolean).join('\n'), ranToEnd: false };

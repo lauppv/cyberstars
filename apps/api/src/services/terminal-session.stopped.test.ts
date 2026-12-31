@@ -86,6 +86,13 @@ describe('a command that did not run to its end', () => {
     expect((await run(gone)).result).toEqual({ output: '', cwd: CWD, stopped: 'failed' });
     expect(console.error).toHaveBeenCalledWith(expect.any(String), gone.stderr);
 
+    const notStarted = {
+      stdout: 'OCI runtime exec failed: exec failed: unable to start container process: ...\n',
+      status: 126,
+    };
+    expect((await run(notStarted)).result).toEqual({ output: '', cwd: CWD, stopped: 'failed' });
+    expect(console.error).toHaveBeenCalledWith(expect.any(String), notStarted.stdout.trimEnd());
+
     const { sessionId } = await createSession('linux', 'no-such-lesson-xyz', 'user:2');
     dockerOutcome.mockRejectedValueOnce(new Error('spawn docker ENOENT'));
     expect(await execCommand(sessionId, 'ls', 'user:2')).toEqual({
