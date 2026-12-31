@@ -175,7 +175,6 @@ const RO: Record<string, string> = {
   'This terminal has no file panel': 'Terminalul ăsta nu are panou de fișiere',
   'Too many guest runs from your network right now. Try again in a minute, or sign in.':
     'Prea multe rulări fără cont din rețeaua ta acum. Încearcă peste un minut sau conectează-te.',
-  'Command failed': 'Comanda a eșuat',
   'Could not check your work, please try again':
     'Nu am putut verifica ce ai făcut, încearcă din nou',
   'Could not get the terminal ready for the check, please try again':

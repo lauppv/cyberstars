@@ -12,6 +12,7 @@ import {
   touchTerminalSession,
 } from '../services/terminalService';
 import {
+  COMMAND_SECONDS,
   MAX_KEPT_FILES_BYTES,
   type TerminalExecResult,
   type TerminalFileRead,
@@ -179,6 +180,12 @@ export function useTerminalSession(
         if (left()) return;
         if (result.output) {
           setLines((prev) => [...prev, { type: 'output', text: result.output }]);
+        }
+        if (result.stopped) {
+          const text = i18next.t(`terminal.stopped.${result.stopped}`, {
+            seconds: COMMAND_SECONDS,
+          });
+          setLines((prev) => [...prev, { type: 'system', text }]);
         }
         noteNotKept(result.notKept);
         setCwd(result.cwd);
