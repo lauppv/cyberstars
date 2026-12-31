@@ -412,7 +412,7 @@ d[letters] = 4
 ```
 
 ```text
-TypeError: unhashable type: 'list'
+TypeError: cannot use 'list' as a dict key (unhashable type: 'list')
 ```
 
 Am spus mai devreme că dicționarele folosesc tabele hash, iar asta înseamnă că cheile trebuie să fie **hashable**.

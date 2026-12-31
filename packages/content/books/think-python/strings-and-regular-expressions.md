@@ -84,7 +84,7 @@ fruit[1.5]
 ```
 
 ```text
-TypeError: string indices must be integers
+TypeError: string indices must be integers, not 'float'
 ```
 
 As we saw in Chapter 1, we can use the built-in function `len` to get the length of a string.

@@ -619,7 +619,7 @@ factorial(1.5)
 ```
 
 ```text
-RecursionError: maximum recursion depth exceeded in comparison
+RecursionError: maximum recursion depth exceeded
 ```
 
 It looks like an infinite recursion. How can that be? The function has base cases when `n == 1` or `n == 0`.

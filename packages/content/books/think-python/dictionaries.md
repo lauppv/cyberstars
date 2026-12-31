@@ -412,7 +412,7 @@ d[letters] = 4
 ```
 
 ```text
-TypeError: unhashable type: 'list'
+TypeError: cannot use 'list' as a dict key (unhashable type: 'list')
 ```
 
 I mentioned earlier that dictionaries use hash tables, and that means that the keys have to be **hashable**.

@@ -895,7 +895,7 @@ Please enter an integer -23
 >>> print(math.sqrt(a_number))
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
-ValueError: math domain error
+ValueError: expected a nonnegative input, got -23.0
 ```
 
 We can handle this exception by calling the `print` function from within a `try` block. A corresponding `except` block “catches” the exception and prints a message back to the user in the event that an exception occurs. For example:

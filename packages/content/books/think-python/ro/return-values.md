@@ -619,7 +619,7 @@ factorial(1.5)
 ```
 
 ```text
-RecursionError: maximum recursion depth exceeded in comparison
+RecursionError: maximum recursion depth exceeded
 ```
 
 Arată ca o recursivitate infinită. Cum e posibil? Funcția are cazuri de bază când `n == 1` sau `n == 0`.

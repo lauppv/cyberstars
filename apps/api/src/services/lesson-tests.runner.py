@@ -1,5 +1,5 @@
 # Trusted judge runner, executed inside a sandbox container
-# (python:3.10-slim, --network=none, pids/memory capped). Reads a payload JSON
+# (python:3.14-slim, --network=none, pids/memory capped). Reads a payload JSON
 # ({userCode, structure, cases}), checks the code's structure with the ast
 # module, injects each case's values into the lesson's input variables and/or
 # feeds the case's stdin, runs the program once per case (timing only its own

@@ -280,7 +280,7 @@ a, b = 1, 2, 3
 ```
 
 ```text
-ValueError: too many values to unpack (expected 2)
+ValueError: too many values to unpack (expected 2, got 3)
 ```
 
 Tuple assignment is useful if you want to swap the values of two variables.
@@ -932,7 +932,7 @@ Cell In[77], line 1
         d = {1: 'a', 2: 'b', 3: 'c'}
         t = ([1, 2, 3], [4, 5, 6])
 
-TypeError: unhashable type: 'list'
+TypeError: cannot use 'tuple' as a dict key (unhashable type: 'list')
 ```
 
 For more on this topic, ask a virtual assistant, "Are Python tuples always hashable?"
