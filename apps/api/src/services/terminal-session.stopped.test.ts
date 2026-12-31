@@ -57,6 +57,13 @@ describe('a command that did not run to its end', () => {
     expect(printed).toEqual([null]);
   });
 
+  it('sends only the start of an output past the limit, so the page can draw it', async () => {
+    const stdout = 'y\n'.repeat(512 * 1024);
+    const { result } = await run({ stdout, status: null, stopped: 'output' });
+    expect(result.stopped).toBe('output');
+    expect(result.output).toBe(stdout.slice(0, 32 * 1024).trimEnd());
+  });
+
   it('shows only what a shell that ended by itself printed', async () => {
     const { result } = await run({ stdout: 'a\n', status: 137 });
     expect(result).toEqual({ output: 'a', cwd: CWD });

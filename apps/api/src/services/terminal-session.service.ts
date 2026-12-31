@@ -45,6 +45,9 @@ const IDLE_TTL = 15 * 60 * 1000;
 const PLAYGROUND_IDLE_TTL = 10 * 60 * 1000;
 // The status `timeout` ends with when it stopped what it ran
 const TIMEOUT_STATUS = 124;
+// How much is shown of a command stopped for printing too much, in characters:
+// the whole 1 MB can be half a million lines, which freeze the page
+const CUT_OUTPUT_SHOWN = 32 * 1024;
 // Each session is a live 128 MB sandbox container, so the total must be bounded
 // or a burst of /session calls OOMs the box. Mirrors the code sandbox's global cap.
 const MAX_SESSIONS = Number(process.env.TERMINAL_MAX_SESSIONS ?? 50);
@@ -765,6 +768,9 @@ async function runTyped(
     // `timeout` ends with 124 when it stops the command. One that ignores the
     // polite stop runs on until docker's own time is up
     const stopped = ran.status === TIMEOUT_STATUS ? 'time' : ran.stopped;
+    if (stopped === 'output') {
+      return { output: output.slice(0, CUT_OUTPUT_SHOWN).trimEnd(), stopped, ranToEnd: false };
+    }
     if (stopped) return { output, stopped, ranToEnd: false };
     const said = ran.stderr.trimEnd();
     if (said && !said.startsWith('bash: ')) throw new Error(said);
