@@ -1412,6 +1412,12 @@
     "enterToRun": "Enter pentru a rula",
     "running": "Comanda rulează",
     "startFailed": "Terminalul n-a putut porni: {{reason}}",
+    "stopped": {
+      "time": "Comanda încă rula după {{seconds}} secunde, așa că a fost oprită.",
+      "output": "Comanda a afișat prea mult, așa că restul a fost tăiat.",
+      "killed": "Comanda a fost oprită forțat înainte să se termine, de obicei pentru că a folosit prea multă memorie.",
+      "failed": "Comanda n-a putut rula. Încearcă din nou sau resetează sandbox-ul dacă se repetă."
+    },
     "notKept": {
       "tooBig": "Fișierele tale sunt prea mari ca să fie păstrate acum (peste {{size}} KB împachetate). Șterge din ele ca să le păstrăm pentru data viitoare.",
       "unreadable": "Unele dintre fișierele tale nu pot fi citite, așa că nu s-a păstrat nimic după această comandă. Dă-ți drept de citire pe ele ca să-ți păstrăm din nou fișierele.",

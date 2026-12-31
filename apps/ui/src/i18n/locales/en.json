@@ -1361,6 +1361,12 @@
     "enterToRun": "Enter to run",
     "running": "The command is running",
     "startFailed": "Couldn't start the terminal: {{reason}}",
+    "stopped": {
+      "time": "This command was still running after {{seconds}} seconds, so it was stopped.",
+      "output": "This command printed too much, so the rest of its output was cut.",
+      "killed": "This command was killed before it finished, most often because it used too much memory.",
+      "failed": "The command couldn't run. Try again, or reset the sandbox if it keeps happening."
+    },
     "notKept": {
       "tooBig": "Your files are too big to keep now (more than {{size}} KB packed). Delete some to keep them for next time.",
       "unreadable": "Some of your files can't be read, so none were kept after this command. Give yourself read permission on them to keep your files again.",

@@ -360,6 +360,7 @@ export function TerminalPanel({
 function lineClass(type: TerminalLine['type']): string {
   switch (type) {
     case 'system':
+    case 'stopped':
       return 'text-[var(--accent)] mb-2';
     case 'output':
       return 'text-[var(--text)] mb-0.5';

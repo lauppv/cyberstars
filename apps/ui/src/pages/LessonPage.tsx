@@ -17,7 +17,7 @@ import { useLesson } from '../hooks/useLesson';
 import { useCodeSave } from '../hooks/useCodeSave';
 import { useCodeLanguage } from '../hooks/useCodeLanguage';
 import { useCodeExecution } from '../hooks/useCodeExecution';
-import { useTerminalSession } from '../hooks/useTerminalSession';
+import { terminalText, useTerminalSession } from '../hooks/useTerminalSession';
 import { useProgress } from '../hooks/useProgress';
 import { useGamification } from '../hooks/useGamification';
 import { useAuth } from '../context/AuthContext';
@@ -435,13 +435,9 @@ export function LessonPage() {
   }, []);
   useEffect(() => {
     if (isTerminal) {
-      const session = terminal.lines
-        .filter((line) => line.type !== 'system')
-        .map((line) => (line.type === 'input' ? `$ ${line.text}` : line.text))
-        .join('\n');
       tutorWork.current = {
         code: '',
-        runOutput: session.slice(-TUTOR_RUN_OUTPUT_MAX_LENGTH),
+        runOutput: terminalText(terminal.lines).slice(-TUTOR_RUN_OUTPUT_MAX_LENGTH),
         ...(terminal.sessionId && { sessionId: terminal.sessionId }),
         ...(terminalTestResult && {
           checks: terminalTestResult.checks.map((check) => ({

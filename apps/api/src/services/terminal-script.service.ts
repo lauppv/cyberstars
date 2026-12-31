@@ -14,7 +14,7 @@ import { sandbox } from './sandbox.js';
 // (terminal-tests.service). Everything here runs as the student.
 
 const HOME = '/home/student';
-// As long as a typed command may run (EXEC_TIMEOUT in the session service)
+// As long as a typed command may run (COMMAND_SECONDS in shared/terminal.ts)
 const CASE_SECONDS = 5;
 // What a case needs besides its run: writing its files, stopping what the
 // script left running and removing its folder. With less of the check's time

@@ -411,6 +411,38 @@ describe('execCommand', () => {
   );
 
   itDocker(
+    'says a command ran too long or printed too much, with what it printed',
+    async () => {
+      mockExistsSync.mockReturnValue(false);
+      const { sessionId } = await createSession('linux', 'test', 'user:1');
+      sessionsToClean.push(sessionId);
+      const run = async (command: string) => {
+        const { output, stopped } = await execCommand(sessionId, command, 'user:1');
+        return { output, stopped };
+      };
+
+      expect(await run('echo hi; sleep 6')).toEqual({ output: 'hi', stopped: 'time' });
+      const stubborn = "trap '' TERM; echo hi; while :; do sleep 1; done";
+      expect(await run(stubborn)).toEqual({ output: 'hi', stopped: 'time' });
+      const long = await run('yes | head -c 2000000');
+      expect(long.stopped).toBe('output');
+      expect(long.output).toMatch(/^y\ny\n/);
+
+      // Its shell killed, by the memory limit or by the student
+      const hungry = "echo a; x=$(head -c 300000000 /dev/zero | tr '\\0' a); echo b";
+      expect(await run(hungry)).toEqual({ output: 'a', stopped: 'killed' });
+      expect(await run('echo a; kill -9 $$')).toEqual({ output: 'a', stopped: 'killed' });
+
+      // One that ends by itself is never "stopped"
+      expect(await run('false')).toEqual({ output: '' });
+      expect(await run('grep nothing /etc/hostname')).toEqual({ output: '' });
+      expect((await run('ls nofile')).output).toContain('No such file');
+      expect(await run('echo a; exec false')).toEqual({ output: 'a' });
+    },
+    40_000,
+  );
+
+  itDocker(
     'keeps a session’s outputs under its total, the oldest dropped first',
     async () => {
       mockExistsSync.mockReturnValue(false);

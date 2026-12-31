@@ -7,15 +7,8 @@ export const SANDBOX_KEEPALIVE = ['sh', '-c', 'while :; do sleep 3600; done'];
 
 // One `docker` CLI call: buffers stdout (1MB cap), rejects with stderr on
 // failure, and optionally pipes `stdin` into the process. Its stdout comes
-// back trimmed at both ends, unless `keepIndent`: then only its end is, so a
-// first line that starts with spaces (`cat -n`, `wc`, `uniq -c`) keeps them,
-// as a terminal shows what a student's command printed.
-export function dockerExec(
-  args: string[],
-  timeout = 10_000,
-  stdin?: string,
-  { keepIndent = false }: { keepIndent?: boolean } = {},
-): Promise<string> {
+// back trimmed at both ends.
+export function dockerExec(args: string[], timeout = 10_000, stdin?: string): Promise<string> {
   return new Promise((resolve, reject) => {
     const proc = execFile(
       'docker',
@@ -23,7 +16,7 @@ export function dockerExec(
       { maxBuffer: 1024 * 1024, timeout },
       (err, stdout, stderr) => {
         if (err) reject(new Error(stderr || err.message));
-        else resolve(keepIndent ? stdout.trimEnd() : stdout.trim());
+        else resolve(stdout.trim());
       },
     );
     if (stdin != null) {
@@ -51,6 +44,41 @@ export function dockerRun(
       else if (typeof err.code === 'number' && !err.killed) {
         resolve({ stdout, stderr, status: err.code });
       } else reject(new Error(stderr || err.message));
+    });
+    proc.stdin?.on('error', () => {});
+    proc.stdin?.end(stdin);
+  });
+}
+
+// How a `docker` CLI call whose output is shown to someone ended. `stopped`
+// says what cut it short, with what it printed until then in `stdout`: `time`
+// is this call's own `timeout`, `output` stdout past `maxBuffer`. `status` is
+// null for one that was stopped.
+export interface DockerOutcome {
+  stdout: string;
+  stderr: string;
+  status: number | null;
+  stopped?: 'time' | 'output';
+}
+
+// As `dockerRun`, but a call stopped halfway is an answer too, with the output
+// it had: it rejects only when docker couldn't be started.
+export function dockerOutcome(
+  args: string[],
+  timeout: number,
+  stdin = '',
+  maxBuffer = 1024 * 1024,
+): Promise<DockerOutcome> {
+  return new Promise((resolve, reject) => {
+    const proc = execFile('docker', args, { maxBuffer, timeout }, (err, stdout, stderr) => {
+      // Node hands over the output up to the limit, and stops the process
+      if ((err?.code as unknown) === 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER') {
+        resolve({ stdout, stderr, status: null, stopped: 'output' });
+        // Asked of the process, not the error: docker ends with 0 when stopped
+      } else if (proc.killed) resolve({ stdout, stderr, status: null, stopped: 'time' });
+      else if (!err) resolve({ stdout, stderr, status: 0 });
+      else if (typeof err.code === 'number') resolve({ stdout, stderr, status: err.code });
+      else reject(err);
     });
     proc.stdin?.on('error', () => {});
     proc.stdin?.end(stdin);

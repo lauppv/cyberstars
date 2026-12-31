@@ -16,7 +16,7 @@ vi.mock('child_process', async (importOriginal) => {
   return { ...patched, default: patched };
 });
 
-const { dockerExec, dockerConverse, killLeftovers, removeStraySandboxes } =
+const { dockerExec, dockerOutcome, dockerConverse, killLeftovers, removeStraySandboxes } =
   await import('./docker.js');
 
 type ExecCallback = (err: Error | null, stdout: string, stderr: string) => void;
@@ -34,18 +34,6 @@ describe('dockerExec', () => {
     );
     await expect(dockerExec(['exec', 'cid', 'cat'], 1000, 'payload')).resolves.toBe('out');
     expect(written.join('')).toBe('payload');
-  });
-
-  it("keeps a first line's leading spaces with keepIndent, trimming only the end", async () => {
-    mockExecFile.mockImplementationOnce(
-      (_cmd: string, _args: string[], _opts: unknown, cb: ExecCallback) => {
-        setImmediate(() => cb(null, '     1\tRoses\n     2\tViolets\n\n', ''));
-        return {};
-      },
-    );
-    await expect(
-      dockerExec(['exec', 'cid', 'cat'], 1000, undefined, { keepIndent: true }),
-    ).resolves.toBe('     1\tRoses\n     2\tViolets');
   });
 
   it('rejects with stderr, or the error message when stderr is empty', async () => {
@@ -80,6 +68,57 @@ describe('dockerExec', () => {
     await expect(dockerExec(['exec', '-i', 'gone', 'cat'], 1000, 'payload')).rejects.toThrow(
       'no such container',
     );
+  });
+});
+
+describe('dockerOutcome', () => {
+  // Ends the next docker call as execFile would
+  function end(err: object | null, stdout = '', stderr = '', killed = false) {
+    mockExecFile.mockImplementationOnce(
+      (_cmd: string, _args: string[], _opts: unknown, cb: ExecCallback) => {
+        const failed = err && Object.assign(new Error('Command failed: docker'), err);
+        setImmediate(() => cb(failed, stdout, stderr));
+        return { killed };
+      },
+    );
+  }
+
+  it('gives back the output as it is and the status, a failed one too', async () => {
+    end(null, '  3 a\n');
+    await expect(dockerOutcome(['x'], 1000)).resolves.toEqual({
+      stdout: '  3 a\n',
+      stderr: '',
+      status: 0,
+    });
+    end({ code: 2, killed: false }, 'a\n', 'b\n');
+    await expect(dockerOutcome(['x'], 1000)).resolves.toEqual({
+      stdout: 'a\n',
+      stderr: 'b\n',
+      status: 2,
+    });
+  });
+
+  it('keeps what was printed until the time ran out', async () => {
+    const late = { stdout: 'hi\n', status: null, stopped: 'time' };
+    end({ code: null, killed: true, signal: 'SIGTERM' }, 'hi\n', '', true);
+    await expect(dockerOutcome(['x'], 1000)).resolves.toMatchObject(late);
+    // docker may end with 0 when it is stopped, which is no error to Node
+    end(null, 'hi\n', '', true);
+    await expect(dockerOutcome(['x'], 1000)).resolves.toMatchObject(late);
+  });
+
+  it('keeps the start of an output past the limit', async () => {
+    end({ code: 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER' }, 'yyy', '', true);
+    await expect(dockerOutcome(['x'], 1000)).resolves.toMatchObject({
+      stdout: 'yyy',
+      status: null,
+      stopped: 'output',
+    });
+  });
+
+  it('rejects only when docker could not be started', async () => {
+    end({ code: 'ENOENT' });
+    await expect(dockerOutcome(['x'], 1000)).rejects.toThrow('Command failed: docker');
   });
 });
 

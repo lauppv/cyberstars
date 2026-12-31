@@ -22,7 +22,8 @@ vi.mock('../services/terminalService', () => ({
   touchTerminalSession: (...a: unknown[]) => h.touch(...a),
 }));
 
-import { useTerminalSession } from './useTerminalSession';
+import i18next from 'i18next';
+import { terminalText, useTerminalSession } from './useTerminalSession';
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -113,6 +114,42 @@ describe('useTerminalSession', () => {
       expect.stringMatching(/couldn't be kept/),
     ]);
   });
+
+  it.each([
+    ['en', 'time', 'This command was still running after 5 seconds, so it was stopped.'],
+    ['ro', 'time', 'Comanda încă rula după 5 secunde, așa că a fost oprită.'],
+    ['en', 'output', 'This command printed too much, so the rest of its output was cut.'],
+    ['ro', 'output', 'Comanda a afișat prea mult, așa că restul a fost tăiat.'],
+    [
+      'en',
+      'killed',
+      'This command was killed before it finished, most often because it used too much memory.',
+    ],
+    [
+      'ro',
+      'killed',
+      'Comanda a fost oprită forțat înainte să se termine, de obicei pentru că a folosit prea multă memorie.',
+    ],
+  ])(
+    'says in %s why a command was stopped (%s), after what it printed',
+    async (lang, stopped, text) => {
+      await i18next.changeLanguage(lang);
+      try {
+        const { result } = renderHook(() => useTerminalSession('linux', 'intro'));
+        await waitFor(() => expect(result.current.isReady).toBe(true));
+        h.exec.mockResolvedValue({ output: 'hi', cwd: '/home/student', stopped });
+        await act(async () => result.current.execute('echo hi; sleep 6'));
+        expect(result.current.lines.slice(-2)).toEqual([
+          { type: 'output', text: 'hi' },
+          { type: 'stopped', text },
+        ]);
+        // The tutor reads why too, or it takes the command for a finished one
+        expect(terminalText(result.current.lines)).toBe(`$ echo hi; sleep 6\nhi\n${text}`);
+      } finally {
+        await i18next.changeLanguage('en');
+      }
+    },
+  );
 
   it('drops an answer that comes after the lesson changed', async () => {
     const filesA = { kind: 'files', entries: [{ path: 'a', kind: 'file', version: '1:1' }] };
