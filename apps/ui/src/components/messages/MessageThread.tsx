@@ -12,7 +12,7 @@ import { ArrowLeft, Ban, Check, CheckCheck, Smile, Trash2 } from 'lucide-react';
 import { Avatar } from '../ui/Avatar';
 import i18next from 'i18next';
 import { useMessages } from '../../context/MessagesContext';
-import { useUserSocketFrames } from '../../context/UserSocketContext';
+import { useUserSocketFrames, useUserSocketReopen } from '../../context/UserSocketContext';
 import { MessageComposer } from './MessageComposer';
 import { MessageActions } from './MessageActions';
 import { BlockDialog, ConfirmDialog } from './ConfirmDialog';
@@ -463,6 +463,45 @@ export function MessageThread({
     [conversationId, currentUserId, markReadUpTo, heardTyping, stopTyping],
   );
   useUserSocketFrames(onFrame);
+
+  // Left while a request is on its way: nothing more is marked read
+  const openRef = useRef(true);
+  useEffect(() => {
+    openRef.current = true;
+    return () => {
+      openRef.current = false;
+    };
+  }, []);
+
+  // What was sent, edited or read while the socket was down never came, so the
+  // newest page is read again and takes the place of what the thread holds of it
+  useUserSocketReopen(() => {
+    if (loading) return;
+    if (loadFailed) {
+      retryLoad();
+      return;
+    }
+    const newestKnown = messages[messages.length - 1]?.id ?? 0;
+    messagesService
+      .getHistory(conversationId)
+      .then((res) => {
+        const page = [...res.messages].reverse();
+        if (!openRef.current || page.length === 0) return;
+        const first = page[0].id;
+        const last = page[page.length - 1].id;
+        // More came than a page holds: the thread starts over from this one,
+        // and Load older messages leads to the rest
+        const gap = res.hasMore && first > newestKnown;
+        if (gap) setHasMore(true);
+        setMessages((prev) => [
+          ...(gap ? [] : prev.filter((m) => m.id < first)),
+          ...page,
+          ...prev.filter((m) => m.id > last),
+        ]);
+        if (page.some((m) => m.senderId !== currentUserId && !m.readAt)) markReadUpTo(last);
+      })
+      .catch(() => {}); // the thread stays as it was, and is live again
+  });
 
   // Whether the thread was at its newest message when last scrolled, and which
   // message was the newest then
