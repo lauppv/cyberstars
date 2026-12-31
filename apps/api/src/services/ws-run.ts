@@ -9,6 +9,7 @@ import { sandbox } from './sandbox.js';
 import { GUEST_RUN_BUDGET, guestRunsRemaining, recordGuestRun } from './guest-budget.service.js';
 import { registerUserSocket, unregisterUserSocket } from './ws-user.js';
 import { holdConnection } from './ws-connections.js';
+import { keepAlive } from './ws-keepalive.js';
 import { guestKey } from './guest-id.js';
 import { canAccessFeature } from '@cyberstars/shared/features';
 import * as userRepo from '../repositories/user.repository.js';
@@ -254,8 +255,8 @@ export function handleConnection(ws: WebSocket, req: IncomingMessage, userId: nu
 }
 
 // A presence connection carries no messages; its lifetime is the signal that the
-// owner is on a lesson page. When their last presence socket closes (tab closed),
-// closeSession tears down their idle run container promptly.
+// owner has a page open. When their last presence socket closes (tab closed) and
+// none opens again within seconds, their run container is torn down.
 export function handlePresenceConnection(
   ws: WebSocket,
   req: IncomingMessage,
@@ -385,9 +386,13 @@ export function attachRunWebSocket(server: HttpServer): { close: () => void } {
     });
   };
   server.on('upgrade', onUpgrade);
+  // Nothing is sent on a presence socket, and a user's is silent between two
+  // pushes. A run's lasts only as long as its program, which has a time limit
+  const stopPings = keepAlive([presenceWss, userWss]);
 
   return {
     close: () => {
+      stopPings();
       server.off('upgrade', onUpgrade);
       runWss.close();
       presenceWss.close();
