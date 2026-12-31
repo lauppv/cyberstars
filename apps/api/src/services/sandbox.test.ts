@@ -5,7 +5,7 @@ import { onlineGuests, sandbox } from './sandbox.js';
 // together, is driven in terminal-session.caps.test.ts
 describe('the code sandbox', () => {
   it('runs Python, Java and C, and nothing by a course name', () => {
-    expect(sandbox.runtimeOf('python')?.image).toBe('python:3.10-slim');
+    expect(sandbox.runtimeOf('python')?.image).toBe('python:3.14-slim');
     expect(sandbox.runtimeOf('java')?.memory).toBe('256m');
     expect(sandbox.runtimeOf('c')?.image).toBe('gcc:16.1.0');
     expect(sandbox.runtimeOf('algo-java')).toBeNull();

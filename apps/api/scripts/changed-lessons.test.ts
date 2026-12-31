@@ -61,7 +61,7 @@ describe('planChecks', () => {
         'packages/content/variants/python/string-reverse/reject-slice-in-helper.py',
       ]),
     ).toEqual([
-      { name: 'python', image: 'python:3.10-slim', targets: 'python/string-reverse' },
+      { name: 'python', image: 'python:3.14-slim', targets: 'python/string-reverse' },
       { name: 'c', image: 'gcc:16.1.0', targets: 'algo-c/binary-search-c' },
       { name: 'java', image: 'eclipse-temurin:21-jdk-alpine', targets: 'java/hashmap' },
     ]);
@@ -76,7 +76,7 @@ describe('planChecks', () => {
         'packages/content/lessons/trees-graphs/python/trees.md',
       ]),
     ).toEqual([
-      { name: 'python', image: 'python:3.10-slim', targets: 'trees-graphs/python/trees' },
+      { name: 'python', image: 'python:3.14-slim', targets: 'trees-graphs/python/trees' },
       { name: 'c', image: 'gcc:16.1.0', targets: 'trees-graphs/c/trees' },
       { name: 'java', image: 'eclipse-temurin:21-jdk-alpine', targets: 'trees-graphs/java/trees' },
     ]);
@@ -90,7 +90,7 @@ describe('planChecks', () => {
         'packages/content/variants/algo-trees-graphs/python/max-depth/reject-counts-edges.py',
       ]),
     ).toEqual([
-      { name: 'python', image: 'python:3.10-slim', targets: 'algo-trees-graphs/python/max-depth' },
+      { name: 'python', image: 'python:3.14-slim', targets: 'algo-trees-graphs/python/max-depth' },
       { name: 'c', image: 'gcc:16.1.0', targets: 'algo-trees-graphs/c/max-depth' },
       {
         name: 'java',
