@@ -14,14 +14,20 @@ const h = vi.hoisted(() => ({
   },
   polls: { getPoll: vi.fn(), vote: vi.fn() },
   frameHandler: null as ((f: UserSocketFrame) => void) | null,
+  reopen: null as (() => void) | null,
 }));
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: () => h.authState }));
 vi.mock('../../services/notificationsService', () => h.service);
 vi.mock('../../services/pollsService', () => h.polls);
 vi.mock('../../hooks/useUserSocket', () => ({
-  useUserSocket: (_enabled: boolean, onFrame: (f: UserSocketFrame) => void) => {
+  useUserSocket: (
+    _enabled: boolean,
+    onFrame: (f: UserSocketFrame) => void,
+    onReopen: () => void,
+  ) => {
     h.frameHandler = onFrame;
+    h.reopen = onReopen;
   },
 }));
 
@@ -90,6 +96,15 @@ describe('DashboardNotices', () => {
     h.authState.user = null;
     renderNotices();
     expect(h.service.getNotices).not.toHaveBeenCalled();
+  });
+
+  it('opens one sent while the socket was down once it is back', async () => {
+    renderNotices();
+    await waitFor(() => expect(h.service.getNotices).toHaveBeenCalledTimes(1));
+    h.service.getNotices.mockResolvedValue([notice(4)]);
+    act(() => h.reopen?.());
+    await dialog();
+    expect(screen.getByText('Announcement 4')).toBeInTheDocument();
   });
 
   it('shows a single one with its day and only Done, which closes it as shown', async () => {

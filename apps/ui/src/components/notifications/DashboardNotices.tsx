@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { useNotifications } from '../../context/NotificationContext';
-import { useUserSocketFrames } from '../../context/UserSocketContext';
+import { useUserSocketFrames, useUserSocketReopen } from '../../context/UserSocketContext';
 import * as notificationsService from '../../services/notificationsService';
 import { announcementDay } from './announcementDay';
 import { PollVote } from './PollVote';
@@ -60,6 +60,10 @@ export function DashboardNotices() {
     [load],
   );
   useUserSocketFrames(onFrame);
+  // One sent while the socket was down never came
+  useUserSocketReopen(() => {
+    if (enabled) load();
+  });
 
   const open = notices.length > 0 && !bellWindow;
   const current = open ? notices[at] : undefined;
