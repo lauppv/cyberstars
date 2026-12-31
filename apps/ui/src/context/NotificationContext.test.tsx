@@ -16,6 +16,7 @@ const h = vi.hoisted(() => ({
     markSectionRead: vi.fn(),
   },
   frameHandler: null as ((f: UserSocketFrame) => void) | null,
+  reopen: null as (() => void) | null,
 }));
 
 vi.mock('./AuthContext', () => ({ useAuth: () => h.auth }));
@@ -24,8 +25,13 @@ vi.mock('@cyberstars/shared/features', () => ({
 }));
 vi.mock('../services/notificationsService', () => h.service);
 vi.mock('../hooks/useUserSocket', () => ({
-  useUserSocket: (_enabled: boolean, onFrame: (f: UserSocketFrame) => void) => {
+  useUserSocket: (
+    _enabled: boolean,
+    onFrame: (f: UserSocketFrame) => void,
+    onReopen: () => void,
+  ) => {
     h.frameHandler = onFrame;
+    h.reopen = onReopen;
   },
 }));
 
@@ -130,6 +136,25 @@ describe('NotificationContext', () => {
     renderProvider();
     expect(await screen.findByTestId('count')).toHaveTextContent('1');
     expect(screen.getByTestId('unread')).toHaveTextContent('1');
+  });
+
+  it('reads the counts and rows again once the socket is back', async () => {
+    renderProvider();
+    await waitFor(() => expect(screen.getByTestId('unread')).toHaveTextContent('1'));
+    h.service.getNotifications.mockResolvedValue(
+      page([notif({ id: 101 }), notif({ id: 100 })], 2, SOME_SECTIONS),
+    );
+    act(() => h.reopen?.());
+    await waitFor(() => expect(screen.getByTestId('unread')).toHaveTextContent('2'));
+    expect(screen.getByTestId('ids')).toHaveTextContent('101,100');
+    expect(screen.getByTestId('connections')).toHaveTextContent('2');
+  });
+
+  it('asks for nothing when the socket is back while disabled', () => {
+    h.auth = { isLoggedIn: false, user: null };
+    renderProvider();
+    act(() => h.reopen?.());
+    expect(h.service.getNotifications).not.toHaveBeenCalled();
   });
 
   it('resets and skips loading when disabled', async () => {

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import i18next from 'i18next';
 import { useAuth } from './AuthContext';
 import { canAccessFeature } from '@cyberstars/shared/features';
-import { useUserSocketFrames } from './UserSocketContext';
+import { useUserSocketFrames, useUserSocketReopen } from './UserSocketContext';
 import * as notificationsService from '../services/notificationsService';
 import { EMPTY_SECTIONS } from '@cyberstars/shared/notifications';
 import type {
@@ -129,6 +129,10 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
     }
   }, []);
   useUserSocketFrames(onFrame);
+  // Counts and rows pushed while the socket was down never came
+  useUserSocketReopen(() => {
+    if (enabled) reload();
+  });
 
   const loadMore = useCallback(() => {
     const before = items[items.length - 1]?.id;
