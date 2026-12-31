@@ -1302,10 +1302,6 @@
     "copied": "Copied",
     "copyFailed": "Couldn't copy"
   },
-  "maintenance": {
-    "title": "We're applying an update",
-    "body": "CyberStars is updating right now. It takes 1-3 minutes. Your work stays on this page, and this screen goes away by itself when everything is ready."
-  },
   "emailConfirm": {
     "ask": "Confirm your email {{email}}, so you can always get back into your account.",
     "waiting": "Confirm your email: we sent a link to {{email}}. Can't find it? Look in spam or send a new one.",
@@ -1986,6 +1982,7 @@
     "placeholder": "Ask the tutor",
     "send": "Send",
     "earlier": "Show earlier messages",
+    "panelFailed": "The tutor couldn't be loaded. Save your work, then reload the page.",
     "loadFailed": "Your earlier messages couldn't be loaded. Close the panel and open it again to retry.",
     "cut": "The answer was cut short.",
     "blocked": "The tutor can't help with this one. Try asking another way.",

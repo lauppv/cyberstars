@@ -1,29 +1,16 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import i18n from 'i18next';
+import en from './locales/en.json';
+import ro from './locales/ro.json';
+import { SUPPORTED_LANGS, langFromPath, startI18n, switchLanguage, twinPath } from './index';
 
 beforeEach(() => {
   vi.unstubAllGlobals();
 });
 
 describe('i18n', () => {
-  it('persists language changes to localStorage', async () => {
-    const setItem = vi.fn();
-    vi.stubGlobal('localStorage', {
-      getItem: () => null,
-      setItem,
-      removeItem: vi.fn(),
-    });
-
-    // Side-effect import wires the languageChanged listener
-    await import('./index');
-    await i18n.changeLanguage('ro');
-
-    expect(setItem).toHaveBeenCalledWith('cyberstars.lang.v2', 'ro');
-  });
-
-  it('exports SUPPORTED_LANGS', async () => {
-    const mod = await import('./index');
-    expect(mod.SUPPORTED_LANGS).toEqual(['en', 'ro']);
+  it('exports SUPPORTED_LANGS', () => {
+    expect(SUPPORTED_LANGS).toEqual(['en', 'ro']);
   });
 
   it('reads the language from the address and clears the legacy key', async () => {
@@ -31,11 +18,13 @@ describe('i18n', () => {
     vi.stubGlobal('localStorage', { getItem: () => null, setItem: vi.fn(), removeItem });
     window.history.replaceState(null, '', '/ro/courses');
 
-    vi.resetModules();
-    await import('./index');
-    const i18nMod = (await import('i18next')).default;
+    await startI18n();
 
-    expect(i18nMod.language).toBe('ro');
+    expect(i18n.language).toBe('ro');
+    expect(document.documentElement.lang).toBe('ro');
+    expect(i18n.t('common.retry')).toBe(ro.common.retry);
+    // A visit fetches its own language only
+    expect(i18n.hasResourceBundle('en', 'translation')).toBe(false);
     expect(removeItem).toHaveBeenCalledWith('cyberstars.lang');
     window.history.replaceState(null, '', '/');
   });
@@ -47,11 +36,11 @@ describe('i18n', () => {
       removeItem: vi.fn(),
     });
 
-    vi.resetModules();
-    await import('./index');
-    const i18nMod = (await import('i18next')).default;
+    await startI18n();
 
-    expect(i18nMod.language).toBe('en');
+    expect(i18n.language).toBe('en');
+    expect(i18n.t('common.retry')).toBe(en.common.retry);
+    expect(i18n.hasResourceBundle('ro', 'translation')).toBe(false);
   });
 
   it('still starts when localStorage is unavailable', async () => {
@@ -65,25 +54,21 @@ describe('i18n', () => {
       },
     });
 
-    vi.resetModules();
-    await import('./index');
-    const i18nMod = (await import('i18next')).default;
+    await startI18n();
 
-    expect(i18nMod.language).toBe('en');
+    expect(i18n.language).toBe('en');
   });
 });
 
 describe('language addresses', () => {
-  it('tells the language from the address', async () => {
-    const { langFromPath } = await import('./index');
+  it('tells the language from the address', () => {
     expect(langFromPath('/')).toBe('en');
     expect(langFromPath('/ro')).toBe('ro');
     expect(langFromPath('/ro/lesson/python/print')).toBe('ro');
     expect(langFromPath('/robots')).toBe('en');
   });
 
-  it('finds the same page in the other language', async () => {
-    const { twinPath } = await import('./index');
+  it('finds the same page in the other language', () => {
     expect(twinPath('/courses', 'ro')).toBe('/ro/courses');
     expect(twinPath('/', 'ro')).toBe('/ro');
     expect(twinPath('/ro/courses', 'en')).toBe('/courses');
@@ -92,26 +77,24 @@ describe('language addresses', () => {
     expect(twinPath('/courses', 'en')).toBe('/courses');
   });
 
-  it('switches language and moves to the twin address', async () => {
+  it('remembers the picked language and moves to the twin address', () => {
     const assign = vi.fn();
+    const setItem = vi.fn();
+    vi.stubGlobal('localStorage', { setItem });
     vi.stubGlobal('location', { pathname: '/courses', search: '?open=c', hash: '', assign });
-    const { switchLanguage } = await import('./index');
 
-    switchLanguage('ro');
+    expect(switchLanguage('ro')).toBe(true);
 
-    expect(i18n.language).toBe('ro');
+    expect(setItem).toHaveBeenCalledWith('cyberstars.lang.v2', 'ro');
     expect(assign).toHaveBeenCalledWith('/ro/courses?open=c');
-    await i18n.changeLanguage('en');
   });
 
-  it('stays put when the address already has that language', async () => {
+  it('stays put when the address already has that language', () => {
     const assign = vi.fn();
     vi.stubGlobal('location', { pathname: '/ro/courses', search: '', hash: '', assign });
-    const { switchLanguage } = await import('./index');
 
-    switchLanguage('ro');
+    expect(switchLanguage('ro')).toBe(false);
 
     expect(assign).not.toHaveBeenCalled();
-    await i18n.changeLanguage('en');
   });
 });

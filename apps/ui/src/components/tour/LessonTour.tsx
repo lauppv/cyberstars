@@ -51,9 +51,10 @@ export function LessonTour({ userName, completed, onFinish, skip, onCardOpen }: 
   if (!card) return null;
 
   const pickLanguage = (lang: 'ro' | 'en') => {
-    setLanguagePicked(true);
     store(LANGUAGE_KEY, lang);
-    switchLanguage(lang);
+    // In the other language the page is left, and the tour goes on after the
+    // reload: a welcome shown until then would be in the old one
+    if (!switchLanguage(lang)) setLanguagePicked(true);
   };
   const begin = () => {
     setWelcomed(true);

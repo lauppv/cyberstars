@@ -11,7 +11,7 @@
 // sends for its address. Blocks render visible by default, which keeps the
 // landing page readable here, where no script ever touches it.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { renderToString } from 'react-dom/server';
 import { MemoryRouter } from 'react-router';
@@ -19,12 +19,11 @@ import i18n from 'i18next';
 import type { Course } from '@cyberstars/shared/lesson';
 import type { AlmanacArticle, AlmanacCard } from '@cyberstars/shared/almanac';
 import { PROJECTS_DIR, courseDir } from '../../../packages/content/paths';
-import '../src/i18n';
-import type { Lang } from '../src/i18n';
+import { SUPPORTED_LANGS, startI18n, type Lang } from '../src/i18n';
 import { CurriculumProvider } from '../src/context/CurriculumContext';
 import { LandingPage } from '../src/pages/LandingPage';
 import { buildPages, type ContentSource, type Page } from '../src/seo/pages';
-import { sitemap, withHead } from '../src/seo/head';
+import { sitemap, withHead, withTexts } from '../src/seo/head';
 import { StaticPage } from '../src/seo/StaticPages';
 
 const dist = path.join(import.meta.dirname, '../dist');
@@ -122,7 +121,11 @@ function outputFile(page: Page): string {
   return page.path === '/' ? path.join(dist, 'index.html') : path.join(dist, `${page.path}.html`);
 }
 
-const shell = readFileSync(path.join(dist, 'index.html'), 'utf8');
+const shell = withTexts(
+  readFileSync(path.join(dist, 'index.html'), 'utf8'),
+  readdirSync(path.join(dist, 'assets')),
+);
+await startI18n(SUPPORTED_LANGS);
 const pages = buildPages(source);
 for (const page of pages) {
   // LandingPage reads the language from i18n, like the rest of the app

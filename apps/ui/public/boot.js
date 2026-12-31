@@ -18,6 +18,18 @@ try {
     location.replace(location.hash.slice(1));
   } else if (!onRo && localStorage.getItem('cyberstars.lang.v2') === 'ro') {
     location.replace('/ro' + (path === '/' ? '' : path) + location.search + location.hash);
+  } else {
+    // The app draws nothing before it has its texts, a file per language, so
+    // that file is asked for here, beside the app's script and not after it. The
+    // build writes the files' names on this script's tag (seo/head.ts)
+    var texts = document.currentScript.dataset[onRo ? 'ro' : 'en'];
+    if (texts) {
+      var link = document.createElement('link');
+      link.rel = 'modulepreload';
+      link.crossOrigin = '';
+      link.href = texts;
+      document.head.appendChild(link);
+    }
   }
   var landing = path === '/' || path === '/ro';
   if (!landing || localStorage.getItem('cyberstars.student') !== null) {

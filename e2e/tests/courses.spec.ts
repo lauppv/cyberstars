@@ -53,3 +53,17 @@ test('a multi-language lesson opens in Python, switches language and keeps the p
     'true',
   );
 });
+
+test('a language switch opens the page in the other language', async ({ page }) => {
+  await page.goto('/');
+  const languages = page.getByRole('group', { name: 'Switch language' });
+  await languages.getByRole('button', { name: 'RO' }).click();
+
+  await expect(page).toHaveURL(/\/ro$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ro');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Învață să programezi gratuit');
+
+  // The choice holds on the next visit, at an English address too.
+  await page.goto('/courses');
+  await expect(page).toHaveURL(/\/ro\/courses$/);
+});

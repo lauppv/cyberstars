@@ -2,11 +2,15 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import { useLocation } from 'react-router';
 import { useAuth } from '../../context/AuthContext';
 import { useTutor } from '../../context/TutorContext';
-import { TutorPanel } from '../tutor/TutorPanel';
+import { loadTutorPanel } from '../tutor/tutorPanelCode';
+import { TutorPanelSlot } from '../tutor/TutorPanelSlot';
 import { TutorWelcomeBack } from '../tutor/TutorWelcomeBack';
 import { tutorRoom, useTutorWidthValue } from '../tutor/tutorWidth';
 import { RunWaitNotice } from '../code/RunWaitNotice';
 import { Sidebar, type SidebarState } from './Sidebar';
+
+// How long the page has the connection to itself before the tutor's code comes
+const TUTOR_CODE_AFTER_MS = 3000;
 
 // Above this width the sidebar pushes the page aside. Below it there is no room
 // for that, so it slides over the page as a drawer and waits to be asked for.
@@ -107,6 +111,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { isLoggedIn, isLoading, user } = useAuth();
   const tutor = useTutor();
   const tutorOpen = tutor?.open ?? false;
+  const tutorEnabled = tutor?.enabled ?? false;
   const [remembered] = useState(readRemembered);
   const [toggled, setToggled] = useState<boolean | null>(null);
   const [floating, setFloatingState] = useState(false);
@@ -126,6 +131,15 @@ export function AppShell({ children }: { children: ReactNode }) {
   // A new account held on the tour lesson (TourGate) gets no sidebar, so it
   // has no way off it
   const state: SidebarState = user && !user.onboardedAt ? 'closed' : chosen;
+
+  // The tutor's code comes in the background, so the panel still opens in a tab
+  // left open across a deploy, whose files are gone by then. When it can't be
+  // fetched, the panel says so once it opens
+  useEffect(() => {
+    if (!tutorEnabled) return;
+    const timer = setTimeout(() => void loadTutorPanel().catch(() => {}), TUTOR_CODE_AFTER_MS);
+    return () => clearTimeout(timer);
+  }, [tutorEnabled]);
 
   function toggle() {
     // A floating sidebar's opening is not the one the shell remembers
@@ -205,7 +219,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <PageRoom sidebar={room} tutorOpen={tutorOpen} historyOpen={tutor?.historyOpen ?? false}>
         {children}
       </PageRoom>
-      {tutorOpen && <TutorPanel />}
+      {tutorOpen && <TutorPanelSlot />}
       <TutorWelcomeBack />
       <RunWaitNotice />
     </SidebarContext.Provider>
