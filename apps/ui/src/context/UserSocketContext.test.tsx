@@ -6,17 +6,23 @@ const h = vi.hoisted(() => ({
   auth: { isLoggedIn: true, user: { id: 1, role: 'USER' } as { id: number; role: string } | null },
   enabledArg: undefined as boolean | undefined,
   frameHandler: null as ((f: UserSocketFrame) => void) | null,
+  reopen: null as (() => void) | null,
 }));
 
 vi.mock('./AuthContext', () => ({ useAuth: () => h.auth }));
 vi.mock('../hooks/useUserSocket', () => ({
-  useUserSocket: (enabled: boolean, onFrame: (f: UserSocketFrame) => void) => {
+  useUserSocket: (
+    enabled: boolean,
+    onFrame: (f: UserSocketFrame) => void,
+    onReopen: () => void,
+  ) => {
     h.enabledArg = enabled;
     h.frameHandler = onFrame;
+    h.reopen = onReopen;
   },
 }));
 
-import { UserSocketProvider, useUserSocketFrames } from './UserSocketContext';
+import { UserSocketProvider, useUserSocketFrames, useUserSocketReopen } from './UserSocketContext';
 
 const frame: UserSocketFrame = {
   channel: 'notification',
@@ -39,6 +45,7 @@ beforeEach(() => {
   h.auth = { isLoggedIn: true, user: { id: 1, role: 'USER' } };
   h.enabledArg = undefined;
   h.frameHandler = null;
+  h.reopen = null;
 });
 
 describe('UserSocketProvider', () => {
@@ -88,6 +95,30 @@ describe('UserSocketProvider', () => {
     h.frameHandler?.(frame);
     expect(document.getElementById('a')!.textContent).toBe('1');
     expect(document.getElementById('b')).toBeNull();
+  });
+
+  it('tells every mounted listener that the socket is back', () => {
+    const first = vi.fn();
+    const second = vi.fn();
+    const Reopened = ({ on }: { on: () => void }) => {
+      useUserSocketReopen(on);
+      return null;
+    };
+    const { rerender } = render(
+      <UserSocketProvider>
+        <Reopened on={first} />
+        <Reopened on={second} />
+      </UserSocketProvider>,
+    );
+    h.reopen?.();
+    rerender(
+      <UserSocketProvider>
+        <Reopened on={first} />
+      </UserSocketProvider>,
+    );
+    h.reopen?.();
+    expect(first).toHaveBeenCalledTimes(2);
+    expect(second).toHaveBeenCalledTimes(1);
   });
 
   it('useUserSocketFrames is a no-op without a provider', () => {

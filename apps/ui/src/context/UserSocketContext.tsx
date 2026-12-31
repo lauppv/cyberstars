@@ -9,6 +9,7 @@ type FrameHandler = (frame: UserSocketFrame) => void;
 
 interface UserSocketContextValue {
   subscribe: (handler: FrameHandler) => () => void;
+  subscribeReopen: (handler: () => void) => () => void;
 }
 
 const UserSocketContext = createContext<UserSocketContextValue | null>(null);
@@ -24,11 +25,15 @@ export function UserSocketProvider({ children }: { children: ReactNode }) {
       canAccessFeature('messaging', user?.role, import.meta.env.PROD));
 
   const handlers = useRef(new Set<FrameHandler>());
+  const reopenHandlers = useRef(new Set<() => void>());
 
   const onFrame = useCallback((frame: UserSocketFrame) => {
     for (const handler of handlers.current) handler(frame);
   }, []);
-  useUserSocket(enabled, onFrame);
+  const onReopen = useCallback(() => {
+    for (const handler of reopenHandlers.current) handler();
+  }, []);
+  useUserSocket(enabled, onFrame, onReopen);
 
   const subscribe = useCallback((handler: FrameHandler) => {
     handlers.current.add(handler);
@@ -37,7 +42,14 @@ export function UserSocketProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  return <UserSocketContext value={{ subscribe }}>{children}</UserSocketContext>;
+  const subscribeReopen = useCallback((handler: () => void) => {
+    reopenHandlers.current.add(handler);
+    return () => {
+      reopenHandlers.current.delete(handler);
+    };
+  }, []);
+
+  return <UserSocketContext value={{ subscribe, subscribeReopen }}>{children}</UserSocketContext>;
 }
 
 // Subscribe to the shared socket for the lifetime of the calling component. The
@@ -52,5 +64,20 @@ export function useUserSocketFrames(onFrame: FrameHandler): void {
   useEffect(() => {
     if (!ctx) return;
     return ctx.subscribe((frame) => ref.current(frame));
+  }, [ctx]);
+}
+
+// Calls `onReopen` each time the shared socket is back after a drop, to read
+// again what may have been pushed meanwhile.
+// eslint-disable-next-line react-refresh/only-export-components
+export function useUserSocketReopen(onReopen: () => void): void {
+  const ctx = useContext(UserSocketContext);
+  const ref = useRef(onReopen);
+  useEffect(() => {
+    ref.current = onReopen;
+  });
+  useEffect(() => {
+    if (!ctx) return;
+    return ctx.subscribeReopen(() => ref.current());
   }, [ctx]);
 }
