@@ -1,26 +1,12 @@
-import {
-  createContext,
-  lazy,
-  Suspense,
-  useCallback,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from 'react';
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { useAuth } from '../../context/AuthContext';
 import { useTutor } from '../../context/TutorContext';
+import { TutorPanelSlot } from '../tutor/TutorPanelSlot';
 import { TutorWelcomeBack } from '../tutor/TutorWelcomeBack';
 import { tutorRoom, useTutorWidthValue } from '../tutor/tutorWidth';
 import { RunWaitNotice } from '../code/RunWaitNotice';
 import { Sidebar, type SidebarState } from './Sidebar';
-
-// Its answers bring the markdown renderer, which a page without the panel open
-// may never need
-const TutorPanel = lazy(() =>
-  import('../tutor/TutorPanel').then((m) => ({ default: m.TutorPanel })),
-);
 
 // Above this width the sidebar pushes the page aside. Below it there is no room
 // for that, so it slides over the page as a drawer and waits to be asked for.
@@ -219,11 +205,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <PageRoom sidebar={room} tutorOpen={tutorOpen} historyOpen={tutor?.historyOpen ?? false}>
         {children}
       </PageRoom>
-      {tutorOpen && (
-        <Suspense fallback={null}>
-          <TutorPanel />
-        </Suspense>
-      )}
+      {tutorOpen && <TutorPanelSlot />}
       <TutorWelcomeBack />
       <RunWaitNotice />
     </SidebarContext.Provider>
