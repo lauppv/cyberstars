@@ -55,7 +55,6 @@ up() {
   # A fresh database every time, so two runs of the test start from the same place
   echo "==> Starting the app on a fresh database"
   in_box "${INNER[@]}" down -v --remove-orphans >/dev/null 2>&1 || true
-  in_box rm -rf /tmp/cyberstars-runs
   in_box env BOX_PORT="$PORT" "${INNER[@]}" up -d --no-build --quiet-pull 2>&1 | grep -v -E '^ (Container|Network|Volume) ' || true
 
   echo "==> Waiting for http://localhost:$PORT/api/time"
