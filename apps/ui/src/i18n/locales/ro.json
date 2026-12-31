@@ -1415,6 +1415,7 @@
     "stopped": {
       "time": "Comanda încă rula după {{seconds}} secunde, așa că a fost oprită.",
       "output": "Comanda a afișat prea mult, așa că restul a fost tăiat.",
+      "killed": "Comanda a fost oprită forțat înainte să se termine, de obicei pentru că a folosit prea multă memorie.",
       "failed": "Comanda n-a putut rula. Încearcă din nou sau resetează sandbox-ul dacă se repetă."
     },
     "notKept": {

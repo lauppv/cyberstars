@@ -65,8 +65,14 @@ describe('a command that did not run to its end', () => {
   });
 
   it('shows only what a shell that ended by itself printed', async () => {
-    const { result } = await run({ stdout: 'a\n', status: 137 });
+    const { result } = await run({ stdout: 'a\n', status: 1 });
     expect(result).toEqual({ output: 'a', cwd: CWD });
+  });
+
+  it('says its shell was killed, as when the sandbox runs out of memory', async () => {
+    const { result, printed } = await run({ stdout: 'before\n', status: 137 });
+    expect(result).toEqual({ output: 'before', cwd: CWD, stopped: 'killed' });
+    expect(printed).toEqual([null]);
   });
 
   it("shows bash's own words about a script it gave up on", async () => {

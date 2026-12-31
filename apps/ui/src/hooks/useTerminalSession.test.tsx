@@ -120,6 +120,16 @@ describe('useTerminalSession', () => {
     ['ro', 'time', 'Comanda încă rula după 5 secunde, așa că a fost oprită.'],
     ['en', 'output', 'This command printed too much, so the rest of its output was cut.'],
     ['ro', 'output', 'Comanda a afișat prea mult, așa că restul a fost tăiat.'],
+    [
+      'en',
+      'killed',
+      'This command was killed before it finished, most often because it used too much memory.',
+    ],
+    [
+      'ro',
+      'killed',
+      'Comanda a fost oprită forțat înainte să se termine, de obicei pentru că a folosit prea multă memorie.',
+    ],
   ])(
     'says in %s why a command was stopped (%s), after what it printed',
     async (lang, stopped, text) => {

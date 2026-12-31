@@ -45,6 +45,9 @@ const IDLE_TTL = 15 * 60 * 1000;
 const PLAYGROUND_IDLE_TTL = 10 * 60 * 1000;
 // The status `timeout` ends with when it stopped what it ran
 const TIMEOUT_STATUS = 124;
+// The status of a command whose shell was killed (128 + SIGKILL): the sandbox
+// ran out of memory, or the student killed the shell
+const KILLED_STATUS = 137;
 // How much is shown of a command stopped for printing too much, in characters:
 // the whole 1 MB can be half a million lines, which freeze the page
 const CUT_OUTPUT_SHOWN = 32 * 1024;
@@ -772,6 +775,7 @@ async function runTyped(
       return { output: output.slice(0, CUT_OUTPUT_SHOWN).trimEnd(), stopped, ranToEnd: false };
     }
     if (stopped) return { output, stopped, ranToEnd: false };
+    if (ran.status === KILLED_STATUS) return { output, stopped: 'killed', ranToEnd: false };
     const said = ran.stderr.trimEnd();
     if (said && !said.startsWith('bash: ')) throw new Error(said);
     return { output: [output, said].filter(Boolean).join('\n'), ranToEnd: false };

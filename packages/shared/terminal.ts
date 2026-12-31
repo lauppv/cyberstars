@@ -190,8 +190,9 @@ export interface TerminalExecResult {
   output: string;
   cwd: string;
   // Why the command didn't run to its end: past `COMMAND_SECONDS`, printed
-  // more than a command may, or the sandbox couldn't run it
-  stopped?: 'time' | 'output' | 'failed';
+  // more than a command may, its shell was killed (out of memory, most often),
+  // or the sandbox couldn't run it
+  stopped?: 'time' | 'output' | 'killed' | 'failed';
   // A signed-in student's Linux project couldn't keep its files after this
   // command: past the size kept, a file the student can't read, a newer
   // session of the project (another tab) keeping them, or the save failed

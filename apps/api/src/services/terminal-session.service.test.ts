@@ -428,12 +428,16 @@ describe('execCommand', () => {
       expect(long.stopped).toBe('output');
       expect(long.output).toMatch(/^y\ny\n/);
 
+      // Its shell killed, by the memory limit or by the student
+      const hungry = "echo a; x=$(head -c 300000000 /dev/zero | tr '\\0' a); echo b";
+      expect(await run(hungry)).toEqual({ output: 'a', stopped: 'killed' });
+      expect(await run('echo a; kill -9 $$')).toEqual({ output: 'a', stopped: 'killed' });
+
       // One that ends by itself is never "stopped"
       expect(await run('false')).toEqual({ output: '' });
       expect(await run('grep nothing /etc/hostname')).toEqual({ output: '' });
       expect((await run('ls nofile')).output).toContain('No such file');
       expect(await run('echo a; exec false')).toEqual({ output: 'a' });
-      expect(await run('echo a; kill -9 $$')).toEqual({ output: 'a' });
     },
     40_000,
   );
