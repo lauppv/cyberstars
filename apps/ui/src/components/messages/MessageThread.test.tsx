@@ -937,6 +937,43 @@ describe('MessageThread after a dropped socket', () => {
     return (value: unknown) => act(async () => answer(value));
   }
 
+  it('keeps a delete, an edit and a reaction that came before an older answer', async () => {
+    h.service.getHistory.mockResolvedValueOnce(page([theirs(100), theirs(101), theirs(102)]));
+    renderThread();
+    await screen.findByText('message 102');
+
+    const answer = heldPage();
+    act(() => h.onReopen?.());
+    act(() => {
+      h.onFrame?.({
+        channel: 'dm',
+        type: 'deleted',
+        payload: theirs(100, { deleted: true, content: '' }),
+      });
+      h.onFrame?.({
+        channel: 'dm',
+        type: 'edited',
+        payload: theirs(101, { content: 'message 101, edited' }),
+      });
+      h.onFrame?.({
+        channel: 'dm',
+        type: 'reaction',
+        payload: { conversationId: 10, messageId: 102, reactions: [{ userId: 2, emoji: '👍' }] },
+      });
+    });
+    await answer(page([theirs(100), theirs(101), theirs(102)]));
+    expect(shown()).toEqual(['message 101, edited', 'message 102']);
+    expect(screen.getByRole('button', { name: /👍/ })).toBeInTheDocument();
+  });
+
+  it('keeps a live change that came before the first history', async () => {
+    const answer = heldPage();
+    renderThread();
+    act(() => h.onFrame?.({ channel: 'dm', type: 'message', payload: theirs(101) }));
+    await answer(page([theirs(100)]));
+    expect(shown()).toEqual(['message 100', 'message 101']);
+  });
+
   it('starts over when the only newer message it holds was sent from here', async () => {
     h.service.getHistory.mockResolvedValueOnce(page([theirs(100)]));
     renderThread();
