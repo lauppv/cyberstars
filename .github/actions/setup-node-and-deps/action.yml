@@ -8,14 +8,14 @@ runs:
   using: 'composite'
   steps:
     - name: Set Up Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version-file: '.node-version'
         cache: 'npm'
 
     - name: Cache node_modules
       id: cache-deps
-      uses: actions/cache@v4
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: node_modules
         # Key on every manifest: a package.json change that drifts from the

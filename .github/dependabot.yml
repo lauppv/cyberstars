@@ -1,0 +1,18 @@
+version: 2
+
+# Keeps the actions' pinned commits fresh. npm packages are left out on purpose.
+updates:
+  - package-ecosystem: github-actions
+    # "/" covers .github/workflows only; the repo's own actions need their folder.
+    directories:
+      - /
+      - /.github/actions/*
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    # One pull request a week: each one runs the whole CI.
+    groups:
+      actions:
+        patterns:
+          - '*'
