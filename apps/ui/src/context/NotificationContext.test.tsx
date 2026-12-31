@@ -150,6 +150,31 @@ describe('NotificationContext', () => {
     expect(screen.getByTestId('connections')).toHaveTextContent('2');
   });
 
+  it('asks again when a row comes before an older answer', async () => {
+    renderProvider();
+    await waitFor(() => expect(screen.getByTestId('ids')).toHaveTextContent('100'));
+    let answer: (value: unknown) => void = () => {};
+    h.service.getNotifications.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+    h.service.getNotifications.mockResolvedValue(page([notif({ id: 101 }), notif({ id: 100 })], 2));
+    act(() => h.reopen?.());
+    dispatch({ channel: 'notification', type: 'new', payload: notif({ id: 101 }) });
+    await act(async () => answer(page([notif({ id: 100 })], 1)));
+    expect(screen.getByTestId('ids')).toHaveTextContent('101,100');
+    expect(screen.getByTestId('unread')).toHaveTextContent('2');
+  });
+
+  it('drops more rows asked for before the list was read again', async () => {
+    renderProvider();
+    await waitFor(() => expect(screen.getByTestId('ids')).toHaveTextContent('100'));
+    let more: (value: unknown) => void = () => {};
+    h.service.getNotifications.mockReturnValueOnce(new Promise((resolve) => (more = resolve)));
+    fireEvent.click(screen.getByText('more'));
+    h.service.getNotifications.mockResolvedValue(page([notif({ id: 140 })], 1));
+    await act(async () => h.reopen?.());
+    await act(async () => more(page([notif({ id: 90 })], 1)));
+    expect(screen.getByTestId('ids')).toHaveTextContent(/^140$/);
+  });
+
   it('asks for nothing when the socket is back while disabled', () => {
     h.auth = { isLoggedIn: false, user: null };
     renderProvider();

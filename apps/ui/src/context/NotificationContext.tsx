@@ -3,7 +3,8 @@ import type { ReactNode } from 'react';
 import i18next from 'i18next';
 import { useAuth } from './AuthContext';
 import { canAccessFeature } from '@cyberstars/shared/features';
-import { useUserSocketFrames, useUserSocketReopen } from './UserSocketContext';
+import { useUserSocketFrames } from './UserSocketContext';
+import { useCatchUp } from '../hooks/useCatchUp';
 import * as notificationsService from '../services/notificationsService';
 import { EMPTY_SECTIONS } from '@cyberstars/shared/notifications';
 import type {
@@ -69,36 +70,49 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
   // Bumped by each first-page load and by its cancel, so only the latest
   // load's answer lands.
   const loads = useRef(0);
+  // Bumped by each change made here, live or by the student. One that comes
+  // while the first page is on its way may be missing from it, so the page is
+  // then asked for again
+  const changes = useRef(0);
+  // Bumped when a first page takes the list's place, so a "load more" of the
+  // list before it isn't joined to it
+  const lists = useRef(0);
 
-  // Loads the first page; the function it returns drops the answer of any
-  // load still on its way, this one or a retry after it.
-  const loadFirstPage = useCallback(() => {
+  // Rejects when the first page can't be read
+  const loadFirstPage = useCallback(async () => {
     const load = ++loads.current;
     setLoading(true);
     setLoadFailed(false);
-    notificationsService
-      .getNotifications(PAGE_SIZE)
-      .then((page) => {
+    try {
+      let seen: number;
+      let page: Awaited<ReturnType<typeof notificationsService.getNotifications>>;
+      do {
+        seen = changes.current;
+        page = await notificationsService.getNotifications(PAGE_SIZE);
         if (load !== loads.current) return;
-        setItems(page.items);
-        setUnreadCount(page.unreadCount);
-        setSections(page.sections);
-        setHasMore(page.items.length === PAGE_SIZE);
-        setMoreError(null);
-      })
-      .catch(() => {
-        if (load === loads.current) setLoadFailed(true);
-      })
-      .finally(() => {
-        if (load === loads.current) setLoading(false);
-      });
-    return () => {
-      loads.current++;
-    };
+      } while (seen !== changes.current);
+      lists.current++;
+      setItems(page.items);
+      setUnreadCount(page.unreadCount);
+      setSections(page.sections);
+      setHasMore(page.items.length === PAGE_SIZE);
+      setMoreError(null);
+    } catch (err) {
+      if (load !== loads.current) return;
+      setLoadFailed(true);
+      throw err;
+    } finally {
+      if (load === loads.current) setLoading(false);
+    }
+  }, []);
+
+  // Drops the answer of any first page still on its way
+  const dropLoad = useCallback(() => {
+    loads.current++;
   }, []);
 
   const reload = useCallback(() => {
-    loadFirstPage();
+    loadFirstPage().catch(() => {});
   }, [loadFirstPage]);
 
   // Initial load (and reset when the feature turns off, e.g. logout).
@@ -112,12 +126,14 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       setMoreError(null);
       return;
     }
-    return loadFirstPage();
-  }, [enabled, loadFirstPage]);
+    reload();
+    return dropLoad;
+  }, [enabled, reload, dropLoad]);
 
   // Live updates over the shared /ws/user socket.
   const onFrame = useCallback((frame: UserSocketFrame) => {
     if (frame.channel !== 'notification') return;
+    changes.current++;
     if (frame.type === 'unread-count') {
       setUnreadCount(frame.payload.unreadCount);
       setSections(frame.payload.sections);
@@ -130,17 +146,19 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
   }, []);
   useUserSocketFrames(onFrame);
   // Counts and rows pushed while the socket was down never came
-  useUserSocketReopen(() => {
-    if (enabled) reload();
+  useCatchUp(async () => {
+    if (enabled) await loadFirstPage();
   });
 
   const loadMore = useCallback(() => {
     const before = items[items.length - 1]?.id;
     if (before == null) return;
     setMoreError(null);
+    const list = lists.current;
     notificationsService
       .getNotifications(PAGE_SIZE, before)
       .then((page) => {
+        if (list !== lists.current) return;
         // Dedupe: a server-side collapse between two pages replaces a row with a
         // fresh id, which can shift the keyset and resend a row we already hold.
         setItems((prev) => [
@@ -149,7 +167,9 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
         ]);
         setHasMore(page.items.length === PAGE_SIZE);
       })
-      .catch((err: unknown) => setMoreError(errMsg(err)));
+      .catch((err: unknown) => {
+        if (list === lists.current) setMoreError(errMsg(err));
+      });
   }, [items]);
 
   const markAllRead = useCallback(() => {
@@ -158,6 +178,7 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
     // as long as no stale row slipped in, so take the true max to be safe.
     const upToId = Math.max(...items.map((n) => n.id));
     const now = new Date().toISOString();
+    changes.current++;
     setItems((prev) => prev.map((n) => (n.readAt ? n : { ...n, readAt: now })));
     setUnreadCount(0);
     notificationsService.markRead(upToId).catch(() => {});
@@ -168,6 +189,7 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       const target = items.find((n) => n.id === id);
       if (!target || target.readAt) return;
       const now = new Date().toISOString();
+      changes.current++;
       setItems((prev) => prev.map((n) => (n.id === id ? { ...n, readAt: now } : n)));
       setUnreadCount((c) => Math.max(0, c - 1));
       notificationsService.markOneRead(id).catch(() => {});
@@ -176,6 +198,7 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
   );
 
   const clearSection = useCallback((section: NotificationSection, entityId?: number) => {
+    changes.current++;
     setSections((prev) => {
       if (section === 'support') {
         const left =
@@ -199,6 +222,7 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
 
   const noteRead = useCallback((id: number) => {
     const now = new Date().toISOString();
+    changes.current++;
     setItems((prev) => prev.map((n) => (n.id === id && !n.readAt ? { ...n, readAt: now } : n)));
   }, []);
 
