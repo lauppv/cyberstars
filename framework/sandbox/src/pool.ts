@@ -42,6 +42,8 @@ interface OwnerContainer {
   group?: string;
   // The owner left while a run was using it, so it goes once the run is over
   ownerLeft?: boolean;
+  // Aborts the run using it now, when that run can be
+  signal?: AbortSignal;
 }
 
 // How long an owner's container waits for them after their last session
@@ -140,13 +142,18 @@ export function createPool(options: PoolOptions) {
   // swaps it when the language changes, and throws if a run is already in
   // progress for the owner (one container can only serve one run at a time).
   // An owner in a group passes it, and a new container counts against it.
+  // Aborting `signal` while the run goes removes the container under it, and
+  // the owner can run again at once. Such a run settles with its container's
+  // id, so it never touches the one a newer run has by then.
   async function acquireForRun(
     ownerKey: string,
     language: string,
     group?: string,
+    signal?: AbortSignal,
   ): Promise<string> {
     const runtime = runtimeOf(language);
     if (!runtime) throw new Error('Language not supported');
+    signal?.throwIfAborted();
 
     const existing = containers.get(ownerKey);
     if (existing) {
@@ -154,6 +161,7 @@ export function createPool(options: PoolOptions) {
       if (existing.language === language) {
         existing.busy = true;
         existing.lastActivity = Date.now();
+        dropOnAbort(ownerKey, existing, signal);
         return existing.containerId;
       }
       // Language switched, so tear the old container down and build a fresh one.
@@ -175,6 +183,7 @@ export function createPool(options: PoolOptions) {
       group,
     };
     containers.set(ownerKey, reserved);
+    dropOnAbort(ownerKey, reserved, signal);
 
     let containerId: string;
     try {
@@ -196,6 +205,14 @@ export function createPool(options: PoolOptions) {
     return containerId;
   }
 
+  function dropOnAbort(ownerKey: string, c: OwnerContainer, signal?: AbortSignal): void {
+    c.signal = signal;
+    signal?.addEventListener('abort', () => {
+      // Not once that run is over and the container idle or another run's
+      if (c.signal === signal && containers.get(ownerKey) === c) void destroyOwner(ownerKey);
+    });
+  }
+
   // Whether one of the owner's runs is using their container right now. A
   // second run asks first, so it's refused at once instead of waiting in line
   // for a sandbox slot only to hear it then.
@@ -203,17 +220,24 @@ export function createPool(options: PoolOptions) {
     return containers.get(ownerKey)?.busy ?? false;
   }
 
-  function releaseAfterRun(ownerKey: string): void {
+  // The owner's container, or none when it's no longer the one asked about
+  function containerOf(ownerKey: string, containerId?: string): OwnerContainer | undefined {
     const c = containers.get(ownerKey);
+    return containerId === undefined || c?.containerId === containerId ? c : undefined;
+  }
+
+  function releaseAfterRun(ownerKey: string, containerId?: string): void {
+    const c = containerOf(ownerKey, containerId);
     if (c) {
       c.busy = false;
+      c.signal = undefined;
       c.lastActivity = Date.now();
       if (c.ownerLeft) void destroyOwner(ownerKey);
     }
   }
 
-  async function destroyOwner(ownerKey: string): Promise<void> {
-    const c = containers.get(ownerKey);
+  async function destroyOwner(ownerKey: string, containerId?: string): Promise<void> {
+    const c = containerOf(ownerKey, containerId);
     if (!c) return;
     containers.delete(ownerKey);
     await removeContainer(c.containerId);
