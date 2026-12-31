@@ -112,12 +112,14 @@ describe('LandingPage', () => {
     expect(nav.queryByRole('button', { name: 'Open menu' })).toBeNull();
   });
 
-  it('switches the page to Romanian from the navbar', async () => {
+  it('moves to the Romanian page from the navbar', () => {
+    const assign = vi.fn();
+    vi.stubGlobal('location', { pathname: '/', search: '', hash: '', assign });
     renderPage();
     const languages = within(header()).getByRole('group', { name: 'Switch language' });
     fireEvent.click(within(languages).getByRole('button', { name: 'RO' }));
-    expect(await screen.findByRole('link', { name: 'Codul sursă' })).toBeDefined();
-    expect(i18n.language).toBe('ro');
+    expect(assign).toHaveBeenCalledWith('/ro');
+    vi.unstubAllGlobals();
   });
 
   it("scrolls from the footer to the page's own sections", () => {

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 
-const switchLanguage = vi.hoisted(() => vi.fn());
+const switchLanguage = vi.hoisted(() => vi.fn<(lang: string) => boolean>());
 vi.mock('../../i18n', () => ({ switchLanguage }));
 
 import { LessonTour } from './LessonTour';
@@ -23,7 +23,7 @@ function setup(completed = false) {
 
 beforeEach(() => {
   sessionStorage.clear();
-  switchLanguage.mockClear();
+  switchLanguage.mockReset().mockReturnValue(false);
 });
 
 afterEach(() => {
@@ -31,6 +31,17 @@ afterEach(() => {
 });
 
 describe('LessonTour', () => {
+  it('waits on the language choice while the page moves to the other language', () => {
+    switchLanguage.mockReturnValue(true);
+    const { unmount } = setup();
+    fireEvent.click(screen.getByRole('button', { name: 'Română' }));
+    expect(screen.getByRole('dialog')).toHaveTextContent('Select language · Selectează limba');
+    // The page that opens in its place goes on from there
+    unmount();
+    setup();
+    expect(screen.getByRole('dialog')).toHaveTextContent('Welcome aboard, Ada');
+  });
+
   it('opens on a language choice and keeps the pick for the tab', () => {
     setup();
     expect(screen.getByRole('dialog')).toHaveTextContent('Select language · Selectează limba');

@@ -1,10 +1,14 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import en from './locales/en.json';
-import ro from './locales/ro.json';
 
 export const SUPPORTED_LANGS = ['en', 'ro'] as const;
 export type Lang = (typeof SUPPORTED_LANGS)[number];
+
+// Each language's texts are a file of their own, so a visit fetches one of them
+const TEXTS = {
+  en: () => import('./locales/en.json'),
+  ro: () => import('./locales/ro.json'),
+};
 
 // Bumped from 'cyberstars.lang' so users with an older cached preference get
 // reset to the EN default once; they can re-select RO from the topbar menu.
@@ -35,37 +39,36 @@ function initialLang(): Lang {
   return typeof window === 'undefined' ? 'en' : langFromPath(window.location.pathname);
 }
 
-i18n.use(initReactI18next).init({
-  resources: {
-    en: { translation: en },
-    ro: { translation: ro },
-  },
-  lng: initialLang(),
-  fallbackLng: 'en',
-  interpolation: { escapeValue: false },
-});
-
-// The page says which language it is in, for screen readers and browsers: an
-// app-only page arrives in the English shell even under /ro
-function markDocument(lng: string): void {
+// Fetches the texts and starts i18next on them. Nothing may render before it is
+// done, or the page would show keys in place of its text. A visit needs only the
+// language of its address; the pre-render and the tests draw pages in both
+export async function startI18n(langs?: readonly Lang[]): Promise<void> {
+  const lng = initialLang();
+  // The page says which language it is in, for screen readers and browsers: an
+  // app-only page arrives in the English shell even under /ro
   if (typeof document !== 'undefined') document.documentElement.lang = lng;
+  const loaded = await Promise.all(
+    (langs ?? [lng]).map(async (lang) => [lang, { translation: (await TEXTS[lang]()).default }]),
+  );
+  await i18n.use(initReactI18next).init({
+    resources: Object.fromEntries(loaded),
+    lng,
+    fallbackLng: 'en',
+    interpolation: { escapeValue: false },
+  });
 }
-markDocument(i18n.language);
 
-i18n.on('languageChanged', (lng) => {
-  markDocument(lng);
+// A language switch in the UI: remembers the choice and moves the browser to the
+// same page on the other language's address, which loads that language's texts.
+// Says whether the page is being left
+export function switchLanguage(lng: Lang): boolean {
   try {
     localStorage.setItem(STORAGE_KEY, lng);
   } catch {
     // ignore persistence failure
   }
-});
-
-// A language switch in the UI: the page redraws in the new language at once,
-// then the browser moves to the same page on the other language's address
-export function switchLanguage(lng: Lang): void {
-  i18n.changeLanguage(lng);
   const { pathname, search, hash } = window.location;
-  if (langFromPath(pathname) !== lng)
-    window.location.assign(twinPath(pathname, lng) + search + hash);
+  if (langFromPath(pathname) === lng) return false;
+  window.location.assign(twinPath(pathname, lng) + search + hash);
+  return true;
 }

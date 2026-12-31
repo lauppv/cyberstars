@@ -19,8 +19,7 @@ import i18n from 'i18next';
 import type { Course } from '@cyberstars/shared/lesson';
 import type { AlmanacArticle, AlmanacCard } from '@cyberstars/shared/almanac';
 import { PROJECTS_DIR, courseDir } from '../../../packages/content/paths';
-import '../src/i18n';
-import type { Lang } from '../src/i18n';
+import { SUPPORTED_LANGS, startI18n, type Lang } from '../src/i18n';
 import { CurriculumProvider } from '../src/context/CurriculumContext';
 import { LandingPage } from '../src/pages/LandingPage';
 import { buildPages, type ContentSource, type Page } from '../src/seo/pages';
@@ -123,6 +122,7 @@ function outputFile(page: Page): string {
 }
 
 const shell = readFileSync(path.join(dist, 'index.html'), 'utf8');
+await startI18n(SUPPORTED_LANGS);
 const pages = buildPages(source);
 for (const page of pages) {
   // LandingPage reads the language from i18n, like the rest of the app
