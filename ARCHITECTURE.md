@@ -126,7 +126,7 @@ The practice API answers any origin, with no cookies: it is mounted before the s
 | Method | Endpoint                   | Auth  | Description                                                       |
 | ------ | -------------------------- | ----- | ----------------------------------------------------------------- |
 | WS     | `/ws/run`                  | No    | Run code interactively                                            |
-| WS     | `/ws/presence`             | No    | One per tab; closing it frees the owner's container               |
+| WS     | `/ws/presence`             | No    | One per tab; soon after the last closes, the sandbox is freed     |
 | GET    | `/api/runs/:runId/waiting` | Owner | Whether a Run Tests or terminal command still waits for a sandbox |
 | GET    | `/api/time`                | No    | The server's clock; the deploy's health check                     |
 
