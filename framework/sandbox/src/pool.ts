@@ -40,7 +40,14 @@ interface OwnerContainer {
   lastActivity: number;
   busy: boolean;
   group?: string;
+  // The owner left while a run was using it, so it goes once the run is over
+  ownerLeft?: boolean;
 }
+
+// How long an owner's container waits for them after their last session
+// closes. A connection that drops comes back within seconds (the page tries
+// again after 3), and only one that doesn't means the owner left
+const LEAVE_GRACE_MS = 10_000;
 
 // Hardening every container gets: no capabilities and no way to gain any, a
 // read-only root with writable tmpfs scratch, and a fixed uid
@@ -201,6 +208,7 @@ export function createPool(options: PoolOptions) {
     if (c) {
       c.busy = false;
       c.lastActivity = Date.now();
+      if (c.ownerLeft) void destroyOwner(ownerKey);
     }
   }
 
@@ -224,23 +232,41 @@ export function createPool(options: PoolOptions) {
   }
 
   // Presence ref-count: each open page holds one session. The owner's
-  // container is torn down promptly when the last one closes (multi-tab
-  // safe); the idle GC is only the backstop for sessions that never close
+  // container goes a few seconds after the last one closes (multi-tab safe),
+  // unless a session opens again by then, and never under a run still using
+  // it; the idle GC is only the backstop for sessions that never close
   // cleanly.
   const sessionRefs = new Map<string, number>();
+  const leaveTimers = new Map<string, ReturnType<typeof setTimeout>>();
+
+  function stopLeaving(ownerKey: string): void {
+    clearTimeout(leaveTimers.get(ownerKey));
+    leaveTimers.delete(ownerKey);
+  }
 
   function openSession(ownerKey: string): void {
     sessionRefs.set(ownerKey, (sessionRefs.get(ownerKey) ?? 0) + 1);
+    stopLeaving(ownerKey);
+    const c = containers.get(ownerKey);
+    if (c) c.ownerLeft = false;
   }
 
   function closeSession(ownerKey: string): void {
     const remaining = (sessionRefs.get(ownerKey) ?? 0) - 1;
     if (remaining > 0) {
       sessionRefs.set(ownerKey, remaining);
-    } else {
-      sessionRefs.delete(ownerKey);
-      void destroyOwner(ownerKey);
+      return;
     }
+    sessionRefs.delete(ownerKey);
+    stopLeaving(ownerKey);
+    const timer = setTimeout(() => {
+      leaveTimers.delete(ownerKey);
+      const c = containers.get(ownerKey);
+      if (c?.busy) c.ownerLeft = true;
+      else void destroyOwner(ownerKey);
+    }, LEAVE_GRACE_MS);
+    timer.unref?.();
+    leaveTimers.set(ownerKey, timer);
   }
 
   // The owners with a session open, once each
@@ -255,6 +281,7 @@ export function createPool(options: PoolOptions) {
       clearInterval(gcTimer);
       gcTimer = null;
     }
+    for (const ownerKey of [...leaveTimers.keys()]) stopLeaving(ownerKey);
     await Promise.allSettled(ids.map((id) => removeContainer(id)));
   }
 

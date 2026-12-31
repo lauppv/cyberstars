@@ -240,16 +240,75 @@ describe('releaseAfterRun', () => {
 });
 
 describe('session ref-counting', () => {
-  it('destroys the container only when the last session closes', async () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('destroys the container a few seconds after the last session closes', async () => {
     const id = await pool.acquireForRun('user:s', 'python');
     pool.releaseAfterRun('user:s');
     pool.openSession('user:s');
     pool.openSession('user:s'); // two tabs open
     pool.closeSession('user:s'); // one tab closes
+    vi.advanceTimersByTime(10_000);
     expect(pool.liveMetrics().activeContainers).toBe(1); // container still alive for the other tab
     pool.closeSession('user:s'); // last tab closes
+    vi.advanceTimersByTime(9_999);
+    expect(pool.liveMetrics().activeContainers).toBe(1); // the connection may still come back
+    vi.advanceTimersByTime(1);
     expect(pool.liveMetrics().activeContainers).toBe(0);
     expect(dockerCalls().some((a) => a[0] === 'rm' && a.includes(id))).toBe(true);
+  });
+
+  it('keeps the container of an owner whose connection dropped and came back', async () => {
+    const id = await pool.acquireForRun('user:drop', 'python');
+    pool.releaseAfterRun('user:drop');
+    pool.openSession('user:drop');
+    pool.closeSession('user:drop');
+    vi.advanceTimersByTime(3_000);
+    pool.openSession('user:drop');
+    vi.advanceTimersByTime(30_000);
+    expect(await pool.acquireForRun('user:drop', 'python')).toBe(id);
+  });
+
+  it('waits the whole time again after each drop', async () => {
+    await pool.acquireForRun('user:drops', 'python');
+    pool.releaseAfterRun('user:drops');
+    pool.openSession('user:drops');
+    pool.closeSession('user:drops');
+    vi.advanceTimersByTime(6_000);
+    pool.openSession('user:drops');
+    pool.closeSession('user:drops');
+    vi.advanceTimersByTime(6_000);
+    expect(pool.liveMetrics().activeContainers).toBe(1);
+    vi.advanceTimersByTime(4_000);
+    expect(pool.liveMetrics().activeContainers).toBe(0);
+  });
+
+  it('never removes a container a run is using, only once the run is over', async () => {
+    const id = await pool.acquireForRun('user:mid', 'python');
+    pool.openSession('user:mid');
+    pool.closeSession('user:mid');
+    vi.advanceTimersByTime(20_000);
+    expect(pool.isRunning('user:mid')).toBe(true);
+    expect(dockerCalls().some((a) => a[0] === 'rm')).toBe(false);
+    pool.releaseAfterRun('user:mid');
+    expect(pool.liveMetrics().activeContainers).toBe(0);
+    expect(dockerCalls().some((a) => a[0] === 'rm' && a.includes(id))).toBe(true);
+  });
+
+  it('keeps the container after the run when the owner came back during it', async () => {
+    const id = await pool.acquireForRun('user:back', 'python');
+    pool.openSession('user:back');
+    pool.closeSession('user:back');
+    vi.advanceTimersByTime(12_000);
+    pool.openSession('user:back');
+    pool.releaseAfterRun('user:back');
+    expect(await pool.acquireForRun('user:back', 'python')).toBe(id);
   });
 
   it('closing a session with no container is a harmless no-op', () => {
