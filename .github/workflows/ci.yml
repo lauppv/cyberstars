@@ -99,7 +99,7 @@ jobs:
         run: cat coverage-comment.txt >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload coverage reports
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: coverage-reports
@@ -246,7 +246,7 @@ jobs:
       # fonts and xvfb through apt, which took up to 11 min on a slow mirror
       - run: npx playwright install chromium
       - run: npm run test:e2e:browser
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
           name: playwright-report-browser
@@ -294,7 +294,7 @@ jobs:
       - run: docker build -t cyberstars-web-sandbox apps/api/src/runtimes/web-sandbox
       - run: docker build -t cyberstars-embedded-sandbox apps/api/src/runtimes/embedded-sandbox
       - run: npm run test:e2e:docker
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
           name: playwright-report-docker
@@ -322,7 +322,7 @@ jobs:
       # The deploy ships this artifact, so it keeps dot files too (a future
       # .well-known/, say), which upload-artifact leaves out by default.
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: build
           path: apps/ui/dist/
@@ -368,7 +368,7 @@ jobs:
       ARCHIVE: ui-dist-${{ github.sha }}.tar.gz
       KEEP: 20
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: build
           path: dist
