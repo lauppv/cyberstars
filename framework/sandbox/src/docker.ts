@@ -57,6 +57,41 @@ export function dockerRun(
   });
 }
 
+// How a `docker` CLI call whose output is shown to someone ended. `stopped`
+// says what cut it short, with what it printed until then in `stdout`: `time`
+// is this call's own `timeout`, `output` stdout past `maxBuffer`. `status` is
+// null for one that was stopped.
+export interface DockerOutcome {
+  stdout: string;
+  stderr: string;
+  status: number | null;
+  stopped?: 'time' | 'output';
+}
+
+// As `dockerRun`, but a call stopped halfway is an answer too, with the output
+// it had: it rejects only when docker couldn't be started.
+export function dockerOutcome(
+  args: string[],
+  timeout: number,
+  stdin = '',
+  maxBuffer = 1024 * 1024,
+): Promise<DockerOutcome> {
+  return new Promise((resolve, reject) => {
+    const proc = execFile('docker', args, { maxBuffer, timeout }, (err, stdout, stderr) => {
+      // Node hands over the output up to the limit, and stops the process
+      if ((err?.code as unknown) === 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER') {
+        resolve({ stdout, stderr, status: null, stopped: 'output' });
+        // Asked of the process, not the error: docker ends with 0 when stopped
+      } else if (proc.killed) resolve({ stdout, stderr, status: null, stopped: 'time' });
+      else if (!err) resolve({ stdout, stderr, status: 0 });
+      else if (typeof err.code === 'number') resolve({ stdout, stderr, status: err.code });
+      else reject(err);
+    });
+    proc.stdin?.on('error', () => {});
+    proc.stdin?.end(stdin);
+  });
+}
+
 // Stops everything left running in a sandbox once a run or a command is over,
 // like a program's own `&` children, so they can't keep the CPU busy while
 // the sandbox sits idle. `kill -9 -1` reaches every process but PID 1 and the
