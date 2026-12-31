@@ -406,6 +406,7 @@ A lesson is `<slug>.md` (the text, with runnable code blocks) and `<slug>-code.m
 | `DB_NAME`                   | Yes      | none                                  | Database name                                                                    |
 | `DB_PASSWORD`               | Yes      | none                                  | Database password                                                                |
 | `DB_PORT`                   | No       | `5432`                                | PostgreSQL port                                                                  |
+| `BIND_ADDRESS`              | No       | `127.0.0.1`                           | Address `docker-compose.yml` publishes the database and the app on               |
 | `DATABASE_URL`              | Yes      | none                                  | Prisma CLI connection string                                                     |
 | `EXPRESS_PORT`              | No       | `5000`                                | Backend port (dev)                                                               |
 | `PORT`                      | No       | `8080`                                | Backend port (production)                                                        |
