@@ -46,7 +46,7 @@ function mockReq(overrides: Partial<Request> = {}): Request {
 }
 
 function mockRes(): Response {
-  return { json: vi.fn().mockReturnThis() } as unknown as Response;
+  return { json: vi.fn().mockReturnThis(), on: vi.fn() } as unknown as Response;
 }
 
 const next: NextFunction = vi.fn();
@@ -92,6 +92,19 @@ describe('runTests', () => {
 
     expect(mockMarkComplete).not.toHaveBeenCalled();
     expect(res.json).toHaveBeenCalledWith({ status: 'passed' });
+  });
+
+  it('ends the run and answers nothing once the page is gone', async () => {
+    const res = mockRes();
+    mockRunLessonTests.mockImplementation(async (...args: unknown[]) => {
+      const close = vi.mocked(res.on).mock.calls.find(([event]) => event === 'close')![1];
+      close();
+      (args.at(-1) as AbortSignal).throwIfAborted();
+    });
+    await ctrl.runTests(mockReq({ user: { id: 7 } as Request['user'] }), res, next);
+    expect(mockRunLessonTests).toHaveBeenCalled();
+    expect(res.json).not.toHaveBeenCalled();
+    expect(next).not.toHaveBeenCalled();
   });
 
   it('does not mark complete when the verdict is not passed', async () => {
@@ -192,6 +205,7 @@ describe('runTests submission history', () => {
       'c',
       undefined,
       null,
+      expect.any(AbortSignal),
     );
     expect(mockMarkComplete).toHaveBeenCalledWith(7, 'trees-graphs', 'trees');
     expect(mockRecord).toHaveBeenCalledWith(

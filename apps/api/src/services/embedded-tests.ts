@@ -488,6 +488,7 @@ export async function runEmbeddedLessonTests(
   lang?: string,
   guestIp?: string,
   waitKey: string | null = null,
+  signal?: AbortSignal,
 ): Promise<RunTestsResponse> {
   const found = localizedSpecFile(courseKey, lessonSlug, lang);
   if (!found) throw new AppError(404, 'This lesson has no tests');
@@ -503,11 +504,22 @@ export async function runEmbeddedLessonTests(
   const source = await prepareSketch(code);
 
   if (sandbox.isRunning(ownerKey)) throw new AppError(409, 'A run is already in progress');
-  const releaseSlot = await inLine(waitKey, (onWait) => acquireJudgeSlot({ onWait }));
+  const releaseSlot = await inLine(waitKey, (onWait) => acquireJudgeSlot({ onWait, signal }));
   try {
-    const releaseSandbox = await inLine(waitKey, (onWait) => sandbox.acquireSlot({ onWait }));
+    const releaseSandbox = await inLine(waitKey, (onWait) =>
+      sandbox.acquireSlot({ onWait, signal }),
+    );
     try {
-      return await runInContainer(ownerKey, guestIp, spec, found.lang, scenarios, source, lang);
+      return await runInContainer(
+        ownerKey,
+        guestIp,
+        spec,
+        found.lang,
+        scenarios,
+        source,
+        lang,
+        signal,
+      );
     } finally {
       releaseSandbox();
     }
@@ -525,10 +537,11 @@ async function runInContainer(
   source: string,
   // The page's, which the compiler's errors are told in
   lang?: string,
+  signal?: AbortSignal,
 ): Promise<RunTestsResponse> {
   let containerId: string;
   try {
-    containerId = await sandbox.acquireForRun(ownerKey, EMBEDDED_LANGUAGE, guestIp);
+    containerId = await sandbox.acquireForRun(ownerKey, EMBEDDED_LANGUAGE, guestIp, signal);
   } catch (err) {
     if (err instanceof AppError) throw err;
     if (err instanceof Error && err.message === 'A run is already in progress') {
@@ -609,7 +622,7 @@ async function runInContainer(
   } finally {
     if (keep) {
       await killLeftovers(containerId);
-      sandbox.releaseAfterRun(ownerKey);
-    } else void sandbox.destroyOwner(ownerKey);
+      sandbox.releaseAfterRun(ownerKey, containerId);
+    } else void sandbox.destroyOwner(ownerKey, containerId);
   }
 }
