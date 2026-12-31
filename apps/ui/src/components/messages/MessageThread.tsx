@@ -476,8 +476,8 @@ export function MessageThread({
   // What was sent, edited or read while the socket was down never came, so the
   // newest page is read again and takes the place of what the thread holds of it
   useUserSocketReopen(() => {
-    if (loading) return;
-    if (loadFailed) {
+    // A history still on its way may have been read before the socket was back
+    if (loading || loadFailed) {
       retryLoad();
       return;
     }

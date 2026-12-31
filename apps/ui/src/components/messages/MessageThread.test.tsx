@@ -929,4 +929,20 @@ describe('MessageThread after a dropped socket', () => {
     await act(async () => answer(page([theirs(100), theirs(101)])));
     expect(h.service.markRead).not.toHaveBeenCalled();
   });
+
+  // A page the test answers when it wants
+  function heldPage() {
+    let answer: (value: unknown) => void = () => {};
+    h.service.getHistory.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+    return (value: unknown) => act(async () => answer(value));
+  }
+
+  it('reads the history again when the socket is back before it loaded', async () => {
+    const early = heldPage();
+    renderThread();
+    h.service.getHistory.mockResolvedValueOnce(page([theirs(100), theirs(101)]));
+    await act(async () => h.onReopen?.());
+    await early(page([theirs(100)]));
+    expect(shown()).toEqual(['message 100', 'message 101']);
+  });
 });
