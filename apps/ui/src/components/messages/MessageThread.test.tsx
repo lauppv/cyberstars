@@ -937,6 +937,24 @@ describe('MessageThread after a dropped socket', () => {
     return (value: unknown) => act(async () => answer(value));
   }
 
+  it('starts over when the only newer message it holds was sent from here', async () => {
+    h.service.getHistory.mockResolvedValueOnce(page([theirs(100)]));
+    renderThread();
+    await screen.findByText('message 100');
+    h.service.sendMessage.mockResolvedValueOnce({ message: msg({ id: 150, content: 'mine' }) });
+    fireEvent.change(box(), { target: { value: 'mine' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+    await screen.findByText('mine');
+
+    h.service.getHistory.mockResolvedValueOnce(
+      page([theirs(121), msg({ id: 150, content: 'mine' })], true),
+    );
+    await act(async () => h.onReopen?.());
+    expect(shown()).toEqual(['message 121']);
+    expect(screen.getByText('mine')).toBeInTheDocument();
+    expect(screen.getByText('Load older messages')).toBeInTheDocument();
+  });
+
   it('reads the history again when the socket is back before it loaded', async () => {
     const early = heldPage();
     renderThread();

@@ -380,6 +380,10 @@ export function MessageThread({
     return () => document.removeEventListener('visibilitychange', flush);
   }, [markReadUpTo]);
 
+  // The newest message the server sent here, in a page or live. Not one the
+  // student sent: while the socket is down it's newer than the ones missed.
+  const newestRef = useRef(0);
+
   // Load history whenever the open conversation changes.
   useEffect(() => {
     setActiveConversation(conversationId);
@@ -393,7 +397,9 @@ export function MessageThread({
         setMessages(asc);
         setHasMore(res.hasMore);
         const newest = asc[asc.length - 1];
-        if (newest) markReadUpTo(newest.id);
+        if (!newest) return;
+        newestRef.current = Math.max(newestRef.current, newest.id);
+        markReadUpTo(newest.id);
       })
       .catch(() => {
         if (!cancelled) setLoadFailed(true);
@@ -431,6 +437,7 @@ export function MessageThread({
       if (frame.type === 'message' && frame.payload.conversationId === conversationId) {
         const msg = frame.payload;
         setMessages((prev) => (prev.some((m) => m.id === msg.id) ? prev : [...prev, msg]));
+        newestRef.current = Math.max(newestRef.current, msg.id);
         if (msg.senderId !== currentUserId) {
           markReadUpTo(msg.id);
           stopTyping();
@@ -481,7 +488,7 @@ export function MessageThread({
       retryLoad();
       return;
     }
-    const newestKnown = messages[messages.length - 1]?.id ?? 0;
+    const newestKnown = newestRef.current;
     messagesService
       .getHistory(conversationId)
       .then((res) => {
@@ -498,6 +505,7 @@ export function MessageThread({
           ...page,
           ...prev.filter((m) => m.id > last),
         ]);
+        newestRef.current = Math.max(newestRef.current, last);
         if (page.some((m) => m.senderId !== currentUserId && !m.readAt)) markReadUpTo(last);
       })
       .catch(() => {}); // the thread stays as it was, and is live again
