@@ -652,12 +652,12 @@ Cell In[51], line 5
       4 ratio = numerator // denominator
 ----> 5 decibels = 10 * math.log10(ratio)
 
-ValueError: math domain error
+ValueError: expected a positive input
 ```
 
 The error message indicates line 5, but there is nothing wrong with that line.
 The problem is in line 4, which uses integer division instead of floating-point division. As a result, the value of `ratio` is `0`.
-When we call `math.log10`, we get a `ValueError` with the message `math domain error`, because `0` is not in the "domain" of valid arguments for `math.log10`, because the logarithm of `0` is undefined.
+When we call `math.log10`, we get a `ValueError` with the message `expected a positive input`, because the logarithm of `0` is undefined.
 
 In general, you should take the time to read error messages carefully, but don't assume that everything they say is correct.
 

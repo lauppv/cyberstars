@@ -652,12 +652,12 @@ Cell In[51], line 5
       4 ratio = numerator // denominator
 ----> 5 decibels = 10 * math.log10(ratio)
 
-ValueError: math domain error
+ValueError: expected a positive input
 ```
 
 Mesajul de eroare indică linia 5, dar linia aceea n-are nicio problemă.
 Problema e în linia 4, care folosește împărțirea întreagă în loc de împărțirea cu virgulă. Din cauza asta, valoarea lui `ratio` este `0`.
-Când apelăm `math.log10`, primim un `ValueError` cu mesajul `math domain error`, pentru că `0` nu este în „domeniul” argumentelor valide pentru `math.log10`, deoarece logaritmul lui `0` nu este definit.
+Când apelăm `math.log10`, primim un `ValueError` cu mesajul `expected a positive input` (se aștepta un număr pozitiv), pentru că logaritmul lui `0` nu este definit.
 
 În general, ar trebui să-ți faci timp să citești cu atenție mesajele de eroare, dar nu presupune că tot ce spun ele e corect.
 
