@@ -8,12 +8,16 @@ const h = vi.hoisted(() => ({
     isLoading: boolean;
     user?: { onboardedAt: string | null };
   },
-  tutor: null as null | { open: boolean; historyOpen?: boolean },
+  loadPanel: vi.fn(),
+  tutor: null as null | { open: boolean; enabled?: boolean; historyOpen?: boolean },
 }));
 
 vi.mock('../../context/AuthContext', () => ({ useAuth: () => h.auth }));
 vi.mock('../../context/TutorContext', () => ({ useTutor: () => h.tutor }));
-vi.mock('../tutor/TutorPanel', () => ({ TutorPanel: () => <aside aria-label="Tutor" /> }));
+vi.mock('../tutor/tutorPanelCode', () => ({
+  loadedTutorPanel: () => null,
+  loadTutorPanel: h.loadPanel,
+}));
 vi.mock('../tutor/TutorWelcomeBack', () => ({ TutorWelcomeBack: () => null }));
 vi.mock('./Sidebar', () => ({
   Sidebar: ({
@@ -91,6 +95,7 @@ beforeEach(() => {
   wide = true;
   h.auth = { isLoggedIn: true, isLoading: false };
   h.tutor = null;
+  h.loadPanel.mockReset().mockResolvedValue(() => <aside aria-label="Tutor" />);
   vi.stubGlobal('matchMedia', (q: string) => ({ matches: wide, media: q }));
 });
 
@@ -151,6 +156,25 @@ describe('AppShell', () => {
     renderShell('/courses');
     expect(screen.queryByRole('complementary', { name: 'Tutor' })).toBeNull();
     expect(screen.getByText(/toggle/).parentElement?.style.paddingRight).toBe('');
+  });
+
+  it("fetches the tutor's code in the background, only for who has the tutor", () => {
+    vi.useFakeTimers();
+    try {
+      h.tutor = { open: false, enabled: false };
+      const { unmount } = renderShell('/courses');
+      vi.advanceTimersByTime(10_000);
+      expect(h.loadPanel).not.toHaveBeenCalled();
+      unmount();
+
+      h.tutor = { open: false, enabled: true };
+      renderShell('/courses');
+      expect(h.loadPanel).not.toHaveBeenCalled();
+      vi.advanceTimersByTime(10_000);
+      expect(h.loadPanel).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('leaves the bare routes without chrome', () => {
