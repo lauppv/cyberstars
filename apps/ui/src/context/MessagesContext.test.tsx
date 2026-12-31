@@ -15,14 +15,20 @@ const h = vi.hoisted(() => ({
   },
   // Captures the fan-out handler UserSocketProvider hands to the raw socket hook.
   frameHandler: null as ((f: UserSocketFrame) => void) | null,
+  reopen: null as (() => void) | null,
 }));
 
 vi.mock('../context/AuthContext', () => ({ useAuth: () => h.auth }));
 vi.mock('./AuthContext', () => ({ useAuth: () => h.auth }));
 vi.mock('../services/messagesService', () => h.service);
 vi.mock('../hooks/useUserSocket', () => ({
-  useUserSocket: (_enabled: boolean, onFrame: (f: UserSocketFrame) => void) => {
+  useUserSocket: (
+    _enabled: boolean,
+    onFrame: (f: UserSocketFrame) => void,
+    onReopen: () => void,
+  ) => {
     h.frameHandler = onFrame;
+    h.reopen = onReopen;
   },
 }));
 
@@ -117,6 +123,17 @@ describe('MessagesContext', () => {
     // '0'), so "found" doesn't mean the inbox fetch has resolved yet.
     await waitFor(() => expect(screen.getByTestId('count')).toHaveTextContent('1'));
     expect(screen.getByTestId('unread')).toHaveTextContent('2');
+  });
+
+  it('reads the inbox again once the socket is back', async () => {
+    renderProvider();
+    await waitFor(() => expect(screen.getByTestId('unread')).toHaveTextContent('2'));
+    h.service.getConversations.mockResolvedValue({
+      conversations: [conv({ unreadCount: 3 }), conv({ id: 11, unreadCount: 1 })],
+    });
+    act(() => h.reopen?.());
+    await waitFor(() => expect(screen.getByTestId('unread')).toHaveTextContent('4'));
+    expect(screen.getByTestId('ids')).toHaveTextContent('10,11');
   });
 
   it('drops a conversation from the inbox at once', async () => {

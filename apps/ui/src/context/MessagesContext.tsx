@@ -10,7 +10,7 @@ import {
 import type { ReactNode } from 'react';
 import { useAuth } from './AuthContext';
 import { canAccessFeature } from '@cyberstars/shared/features';
-import { useUserSocketFrames } from './UserSocketContext';
+import { useUserSocketFrames, useUserSocketReopen } from './UserSocketContext';
 import * as messagesService from '../services/messagesService';
 import type { ConversationDTO, MessageDTO } from '@cyberstars/shared/messages';
 import type { UserSocketFrame } from '@cyberstars/shared/notifications';
@@ -159,6 +159,8 @@ export function MessagesProvider({ children }: { children: ReactNode }) {
     [applyIncoming, applyEdited, applyDeleted, applyOwnRead, applyHidden, user?.id],
   );
   useUserSocketFrames(onFrame);
+  // Messages sent while the socket was down never came
+  useUserSocketReopen(load);
 
   // The conversation lands in the inbox before the page opens it
   const startWith = useCallback(async (recipientId: number, content: string) => {
