@@ -23,7 +23,7 @@ vi.mock('../services/terminalService', () => ({
 }));
 
 import i18next from 'i18next';
-import { useTerminalSession } from './useTerminalSession';
+import { terminalText, useTerminalSession } from './useTerminalSession';
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -141,8 +141,10 @@ describe('useTerminalSession', () => {
         await act(async () => result.current.execute('echo hi; sleep 6'));
         expect(result.current.lines.slice(-2)).toEqual([
           { type: 'output', text: 'hi' },
-          { type: 'system', text },
+          { type: 'stopped', text },
         ]);
+        // The tutor reads why too, or it takes the command for a finished one
+        expect(terminalText(result.current.lines)).toBe(`$ echo hi; sleep 6\nhi\n${text}`);
       } finally {
         await i18next.changeLanguage('en');
       }

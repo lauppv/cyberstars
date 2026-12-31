@@ -29,9 +29,19 @@ const KEEP_ALIVE_MS = 60_000;
 const NO_RUNS: readonly string[] = [];
 
 export interface TerminalLine {
-  type: 'input' | 'output' | 'system';
+  // `stopped` says why the command above it didn't run to its end
+  type: 'input' | 'output' | 'system' | 'stopped';
   text: string;
   prompt?: string;
+}
+
+// The terminal as the tutor reads it: the commands, what they printed and why
+// one was stopped, without the page's own notes
+export function terminalText(lines: TerminalLine[]): string {
+  return lines
+    .filter((line) => line.type !== 'system')
+    .map((line) => (line.type === 'input' ? `$ ${line.text}` : line.text))
+    .join('\n');
 }
 
 // A lesson's sandbox, or with `kind` 'project' the Linux project `lessonSlug`
@@ -185,7 +195,7 @@ export function useTerminalSession(
           const text = i18next.t(`terminal.stopped.${result.stopped}`, {
             seconds: COMMAND_SECONDS,
           });
-          setLines((prev) => [...prev, { type: 'system', text }]);
+          setLines((prev) => [...prev, { type: 'stopped', text }]);
         }
         noteNotKept(result.notKept);
         setCwd(result.cwd);
