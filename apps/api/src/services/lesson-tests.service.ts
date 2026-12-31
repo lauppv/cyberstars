@@ -389,10 +389,21 @@ export async function runLessonTests(
   guestIp?: string,
   // Where the run counts as waiting while it's in a line (run-waits.ts)
   waitKey: string | null = null,
+  // Aborted once nobody waits for the verdict, which ends the run
+  signal?: AbortSignal,
 ): Promise<RunTestsResponse> {
   // A web lesson's site is graded in a browser (web-tests.ts)
   if (WEB_COURSE_KEYS.includes(courseKey)) {
-    return runWebLessonTests(ownerKey, courseKey, lessonSlug, userCode, lang, guestIp, waitKey);
+    return runWebLessonTests(
+      ownerKey,
+      courseKey,
+      lessonSlug,
+      userCode,
+      lang,
+      guestIp,
+      waitKey,
+      signal,
+    );
   }
   // An embedded lesson's sketch is graded on what it did in the simulation (embedded-tests.ts)
   if ((EMBEDDED_COURSE_KEYS as readonly string[]).includes(courseKey)) {
@@ -407,6 +418,7 @@ export async function runLessonTests(
       lang,
       guestIp,
       waitKey,
+      signal,
     );
   }
   const spec = loadTestsSpec(courseKey, lessonSlug, lang, language);
@@ -419,6 +431,7 @@ export async function runLessonTests(
     ownerKey,
     guestIp,
     waitKey,
+    signal,
     spec,
     runtime,
     // A multi-language course's lesson is one per language.
@@ -445,6 +458,7 @@ export async function runProjectTests(
   guestIp?: string,
   waitKey: string | null = null,
   pageLang?: string,
+  signal?: AbortSignal,
 ): Promise<RunTestsResponse> {
   const project = findProject(language, slug);
   if (!project || project.language === 'linux') {
@@ -461,6 +475,7 @@ export async function runProjectTests(
     ownerKey,
     guestIp,
     waitKey,
+    signal,
     spec: JSON.parse(fs.readFileSync(specFile, 'utf8')) as LessonTestsSpec,
     runtime: language,
     cacheCourse: `project/${language}`,
@@ -476,6 +491,7 @@ interface JudgeRequest {
   ownerKey: string;
   guestIp?: string;
   waitKey: string | null;
+  signal?: AbortSignal;
   spec: LessonTestsSpec;
   // The runtime the program runs in, which picks the runner and the container
   runtime: string;
@@ -493,6 +509,7 @@ async function judgeProgram({
   ownerKey,
   guestIp,
   waitKey,
+  signal,
   spec,
   runtime,
   cacheCourse,
@@ -514,12 +531,14 @@ async function judgeProgram({
 
   // Refused at once rather than after waiting in line for a slot
   if (sandbox.isRunning(ownerKey)) throw new AppError(409, 'A run is already in progress');
-  const releaseSlot = await inLine(waitKey, (onWait) => acquireJudgeSlot({ onWait }));
+  const releaseSlot = await inLine(waitKey, (onWait) => acquireJudgeSlot({ onWait, signal }));
   try {
     // A judge run is a busy sandbox too, so it also takes one of the slots
     // editor runs and terminal commands share. Our solution's container and
     // the student's take turns under it, never busy at once.
-    const releaseSandbox = await inLine(waitKey, (onWait) => sandbox.acquireSlot({ onWait }));
+    const releaseSandbox = await inLine(waitKey, (onWait) =>
+      sandbox.acquireSlot({ onWait, signal }),
+    );
     try {
       const result = await runInContainer(ownerKey, guestIp, program, prepared, {
         language: languageOf(runtime),
@@ -527,6 +546,7 @@ async function judgeProgram({
         spec,
         solutionCode,
         keys: referenceKeys(spec, cacheCourse, slug, lang, solutionCode),
+        signal,
       });
       if (!result.syntaxError) return result;
       return { ...result, syntaxError: studentLines(result.syntaxError, harness) };
@@ -547,6 +567,8 @@ interface JudgeRun {
   solutionCode: string;
   // The cache key of each case's reference output, null for one never reused
   keys: (string | null)[];
+  // Ends the student's run, never the reference ones, which others wait for
+  signal?: AbortSignal;
 }
 
 // What a runner gets: the program and the cases to run it on. The C runner
@@ -572,10 +594,11 @@ export async function withContainer<T>(
   guestIp: string | undefined,
   work: (containerId: string) => Promise<T>,
   failure = 'Test run failed, please try again',
+  signal?: AbortSignal,
 ): Promise<T> {
   let containerId: string;
   try {
-    containerId = await sandbox.acquireForRun(ownerKey, language, guestIp);
+    containerId = await sandbox.acquireForRun(ownerKey, language, guestIp, signal);
   } catch (err) {
     // The guest's network holds as many sandboxes as it may, all busy
     if (err instanceof AppError) throw err;
@@ -595,8 +618,8 @@ export async function withContainer<T>(
     if (keep) {
       // Nothing the program started outlives the run
       await killLeftovers(containerId);
-      sandbox.releaseAfterRun(ownerKey);
-    } else void sandbox.destroyOwner(ownerKey);
+      sandbox.releaseAfterRun(ownerKey, containerId);
+    } else void sandbox.destroyOwner(ownerKey, containerId);
   }
 }
 
@@ -736,7 +759,7 @@ async function runInContainer(
   const { judge, spec } = run;
   // The student's container is theirs from here on, so a second run of theirs
   // is refused while this one gets our solution's outputs.
-  return withContainer(ownerKey, run.language, guestIp, async (containerId) => {
+  const work = async (containerId: string) => {
     // The load test, always last, runs our solution every time, for the
     // runtime shown next to the student's. It waits until the student's
     // program got through the test: most runs stop before it.
@@ -786,5 +809,6 @@ async function runInContainer(
       prepared ? prepared.structureFailures : (header.structureFailures ?? []),
       cases,
     );
-  });
+  };
+  return withContainer(ownerKey, run.language, guestIp, work, undefined, run.signal);
 }

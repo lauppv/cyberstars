@@ -24,6 +24,7 @@ function mockRes(): Response {
     json: vi.fn().mockReturnThis(),
     status: vi.fn().mockReturnThis(),
     end: vi.fn().mockReturnThis(),
+    on: vi.fn(),
   } as unknown as Response;
 }
 
@@ -104,6 +105,7 @@ describe('runTests', () => {
       undefined,
       null,
       'ro',
+      expect.any(AbortSignal),
     );
     expect(mockService.complete).toHaveBeenCalledWith(7, 'python', 'library-desk');
     expect(res.json).toHaveBeenCalledWith({ status: 'passed' });

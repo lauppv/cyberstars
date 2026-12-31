@@ -13,6 +13,7 @@ import { Avatar } from '../ui/Avatar';
 import i18next from 'i18next';
 import { useMessages } from '../../context/MessagesContext';
 import { useUserSocketFrames } from '../../context/UserSocketContext';
+import { useCatchUp } from '../../hooks/useCatchUp';
 import { MessageComposer } from './MessageComposer';
 import { MessageActions } from './MessageActions';
 import { BlockDialog, ConfirmDialog } from './ConfirmDialog';
@@ -50,6 +51,8 @@ function dateTimeLabel(iso: string): string {
     minute: '2-digit',
   });
 }
+
+type Change = (messages: MessageDTO[]) => MessageDTO[];
 
 // Draws the thread again at the reader's midnight, so an open thread moves
 // Today to Yesterday without waiting for a new message.
@@ -380,20 +383,54 @@ export function MessageThread({
     return () => document.removeEventListener('visibilitychange', flush);
   }, [markReadUpTo]);
 
+  // The changes made while a page is on its way: a live frame, or something the
+  // student did
+  const changesRef = useRef<Change[] | null>(null);
+  const change = useCallback((next: Change) => {
+    changesRef.current?.push(next);
+    setMessages(next);
+  }, []);
+
+  // Reads the newest page, oldest message first. It can be older than what
+  // changed here while it was on its way, so `replay` makes those changes again
+  // on top of it.
+  const readNewest = useCallback(async () => {
+    const changes: Change[] = [];
+    changesRef.current = changes;
+    try {
+      const res = await messagesService.getHistory(conversationId);
+      const replay: Change = (messages) => changes.reduce((now, next) => next(now), messages);
+      return { page: [...res.messages].reverse(), hasMore: res.hasMore, replay };
+    } finally {
+      if (changesRef.current === changes) changesRef.current = null;
+    }
+  }, [conversationId]);
+
+  // The newest message the server sent here, in a page or live. Not one the
+  // student sent: while the socket is down it's newer than the ones missed.
+  const newestRef = useRef(0);
+  // Set from the socket's return until the thread has caught up: the newest
+  // message from before the drop, and whether one came live since, which isn't
+  // marked read while others before it are missing
+  const behindRef = useRef<{ from: number; unread: boolean } | null>(null);
+  // Bumped when the thread starts over, so older messages asked for before
+  // that aren't joined to it
+  const startsRef = useRef(0);
+
   // Load history whenever the open conversation changes.
   useEffect(() => {
     setActiveConversation(conversationId);
     let cancelled = false;
     setLoading(true); // eslint-disable-line react-hooks/set-state-in-effect
-    messagesService
-      .getHistory(conversationId)
-      .then((res) => {
+    readNewest()
+      .then(({ page, hasMore: more, replay }) => {
         if (cancelled) return;
-        const asc = [...res.messages].reverse();
-        setMessages(asc);
-        setHasMore(res.hasMore);
-        const newest = asc[asc.length - 1];
-        if (newest) markReadUpTo(newest.id);
+        setMessages(replay(page));
+        setHasMore(more);
+        const newest = page[page.length - 1];
+        if (!newest) return;
+        newestRef.current = Math.max(newestRef.current, newest.id);
+        markReadUpTo(newest.id);
       })
       .catch(() => {
         if (!cancelled) setLoadFailed(true);
@@ -406,7 +443,7 @@ export function MessageThread({
       pendingReadRef.current = null; // a deferred read must not leak across conversations
       setActiveConversation(null);
     };
-  }, [conversationId, setActiveConversation, markReadUpTo, attempt]);
+  }, [conversationId, setActiveConversation, markReadUpTo, readNewest, attempt]);
 
   const retryLoad = () => {
     setLoadFailed(false);
@@ -430,9 +467,11 @@ export function MessageThread({
       if (frame.channel !== 'dm') return;
       if (frame.type === 'message' && frame.payload.conversationId === conversationId) {
         const msg = frame.payload;
-        setMessages((prev) => (prev.some((m) => m.id === msg.id) ? prev : [...prev, msg]));
+        change((prev) => (prev.some((m) => m.id === msg.id) ? prev : [...prev, msg]));
+        newestRef.current = Math.max(newestRef.current, msg.id);
         if (msg.senderId !== currentUserId) {
-          markReadUpTo(msg.id);
+          if (behindRef.current) behindRef.current.unread = true;
+          else markReadUpTo(msg.id);
           stopTyping();
         }
       } else if (frame.type === 'typing' && frame.payload.conversationId === conversationId) {
@@ -442,10 +481,10 @@ export function MessageThread({
         frame.payload.conversationId === conversationId
       ) {
         const msg = frame.payload;
-        setMessages((prev) => prev.map((m) => (m.id === msg.id ? msg : m)));
+        change((prev) => prev.map((m) => (m.id === msg.id ? msg : m)));
       } else if (frame.type === 'reaction' && frame.payload.conversationId === conversationId) {
         const { messageId, reactions } = frame.payload;
-        setMessages((prev) => prev.map((m) => (m.id === messageId ? { ...m, reactions } : m)));
+        change((prev) => prev.map((m) => (m.id === messageId ? { ...m, reactions } : m)));
       } else if (frame.type === 'read' && frame.payload.conversationId === conversationId) {
         // Only the *other* participant's read marks my messages as seen. The
         // frame is also echoed to my own tabs (to sync the inbox badge), and
@@ -453,16 +492,51 @@ export function MessageThread({
         if (frame.payload.readerId === currentUserId) return;
         const upTo = frame.payload.upToMessageId;
         const at = new Date().toISOString();
-        setMessages((prev) =>
+        change((prev) =>
           prev.map((m) =>
             m.senderId === currentUserId && !m.readAt && m.id <= upTo ? { ...m, readAt: at } : m,
           ),
         );
       }
     },
-    [conversationId, currentUserId, markReadUpTo, heardTyping, stopTyping],
+    [conversationId, currentUserId, change, markReadUpTo, heardTyping, stopTyping],
   );
   useUserSocketFrames(onFrame);
+
+  // What was sent, edited or read while the socket was down never came, so the
+  // newest page is read again and takes the place of what the thread holds of it
+  useCatchUp(async (current) => {
+    // A history still on its way may have been read before the socket was back
+    if (loading || loadFailed) {
+      retryLoad();
+      return;
+    }
+    const behind = (behindRef.current ??= { from: newestRef.current, unread: false });
+    const { page, hasMore: more, replay } = await readNewest();
+    if (!current()) return;
+    behindRef.current = null;
+    if (page.length === 0) return;
+    const first = page[0].id;
+    const last = page[page.length - 1].id;
+    // More came than a page holds: the thread starts over from this one, and
+    // Load older messages leads to the rest
+    const gap = more && first > behind.from;
+    if (gap) {
+      startsRef.current++;
+      setHasMore(true);
+    }
+    setMessages((prev) =>
+      replay([
+        ...(gap ? [] : prev.filter((m) => m.id < first)),
+        ...page,
+        ...prev.filter((m) => m.id > last),
+      ]),
+    );
+    newestRef.current = Math.max(newestRef.current, last);
+    if (behind.unread || page.some((m) => m.senderId !== currentUserId && !m.readAt)) {
+      markReadUpTo(newestRef.current);
+    }
+  });
 
   // Whether the thread was at its newest message when last scrolled, and which
   // message was the newest then
@@ -514,23 +588,27 @@ export function MessageThread({
   const loadOlder = useCallback(() => {
     const oldest = messages[0]?.id;
     if (oldest == null) return;
+    const start = startsRef.current;
     messagesService
       .getHistory(conversationId, 30, oldest)
       .then((res) => {
+        if (start !== startsRef.current) return;
         const el = scrollRef.current;
         if (el) prependRef.current = { height: el.scrollHeight, top: el.scrollTop };
         setMessages((prev) => [...[...res.messages].reverse(), ...prev]);
         setHasMore(res.hasMore);
         clearErrors();
       })
-      .catch((err: unknown) => setOlderError(errMsg(err)));
+      .catch((err: unknown) => {
+        if (start === startsRef.current) setOlderError(errMsg(err));
+      });
   }, [conversationId, messages, clearErrors]);
 
   const send = useCallback(
     async (content: string) => {
       try {
         const { message } = await messagesService.sendMessage(conversationId, content);
-        setMessages((prev) => (prev.some((m) => m.id === message.id) ? prev : [...prev, message]));
+        change((prev) => (prev.some((m) => m.id === message.id) ? prev : [...prev, message]));
         // The next words typed tell the other side at once
         typing.reset();
         clearErrors();
@@ -539,7 +617,7 @@ export function MessageThread({
         throw err; // the composer keeps the text
       }
     },
-    [conversationId, clearErrors, typing],
+    [conversationId, change, clearErrors, typing],
   );
 
   const startEdit = (m: MessageDTO) => {
@@ -567,25 +645,25 @@ export function MessageThread({
     messagesService
       .editMessage(id, content)
       .then(({ message }) => {
-        setMessages((prev) => prev.map((m) => (m.id === id ? message : m)));
+        change((prev) => prev.map((m) => (m.id === id ? message : m)));
         clearErrors();
         setEditing(null);
       })
       // The editor stays open with the draft, so the change isn't lost
       .catch((err: unknown) => setEditError(errMsg(err)));
-  }, [editing, messages, clearErrors]);
+  }, [editing, messages, change, clearErrors]);
 
   const remove = useCallback(
     (id: number) => {
       messagesService
         .deleteMessage(id)
         .then(({ message }) => {
-          setMessages((prev) => prev.map((m) => (m.id === id ? message : m)));
+          change((prev) => prev.map((m) => (m.id === id ? message : m)));
           clearErrors();
         })
         .catch((err: unknown) => setActionError(errMsg(err)));
     },
-    [clearErrors],
+    [change, clearErrors],
   );
 
   const react = useCallback(
@@ -593,12 +671,12 @@ export function MessageThread({
       messagesService
         .toggleReaction(messageId, emoji)
         .then(({ message }) => {
-          setMessages((prev) => prev.map((m) => (m.id === messageId ? message : m)));
+          change((prev) => prev.map((m) => (m.id === messageId ? message : m)));
           clearErrors();
         })
         .catch((err: unknown) => setActionError(errMsg(err)));
     },
-    [clearErrors],
+    [change, clearErrors],
   );
 
   const sendReport = async () => {

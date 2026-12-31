@@ -4,7 +4,7 @@ import * as progressService from '../services/progress.service.js';
 import * as submissionsService from '../services/submissions.service.js';
 import { AppError } from '@cyberstars-framework/server-kit/errors';
 import { guestIpOf } from './terminal.controller.js';
-import { requestWaitKey } from './runs.controller.js';
+import { requestSignal, requestWaitKey } from './runs.controller.js';
 import { guestKey } from '../services/guest-id.js';
 import { codeLanguageOf, type CodeLanguage } from '@cyberstars/shared/constants';
 
@@ -16,6 +16,7 @@ export function resolveOwnerKey(req: Request): string | null {
 }
 
 export async function runTests(req: Request, res: Response, next: NextFunction) {
+  const signal = requestSignal(res);
   try {
     const courseKey = req.params.courseKey as string;
     const lessonSlug = req.params.lessonSlug as string;
@@ -28,6 +29,7 @@ export async function runTests(req: Request, res: Response, next: NextFunction) 
       req.body.language,
       guestIpOf(req),
       requestWaitKey(req),
+      signal,
     );
     // Completion is server-authoritative: only a judge-confirmed pass marks the
     // lesson complete, and only for a logged-in user (guests have no progress).
@@ -68,6 +70,8 @@ export async function runTests(req: Request, res: Response, next: NextFunction) 
     }
     res.json(result);
   } catch (err) {
+    // Nobody is left to answer
+    if (signal.aborted) return;
     next(err);
   }
 }

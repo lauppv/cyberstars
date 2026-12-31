@@ -11,6 +11,7 @@ import type { ReactNode } from 'react';
 import { useAuth } from './AuthContext';
 import { canAccessFeature } from '@cyberstars/shared/features';
 import { useUserSocketFrames } from './UserSocketContext';
+import { useCatchUp } from '../hooks/useCatchUp';
 import * as messagesService from '../services/messagesService';
 import type { ConversationDTO, MessageDTO } from '@cyberstars/shared/messages';
 import type { UserSocketFrame } from '@cyberstars/shared/notifications';
@@ -51,18 +52,49 @@ export function MessagesProvider({ children }: { children: ReactNode }) {
     knownIds.current = new Set(conversations.map((c) => c.id));
   }, [conversations]);
 
-  const load = useCallback(() => {
+  // Bumped by each load and when the inbox goes away, so only the latest
+  // load's answer lands
+  const loads = useRef(0);
+  // Bumped by each change made here. One that comes while a load is on its way
+  // may be missing from the answer, which is then asked for again
+  const changes = useRef(0);
+  const change = useCallback((next: (prev: ConversationDTO[]) => ConversationDTO[]) => {
+    changes.current++;
+    setConversations(next);
+  }, []);
+
+  // Rejects when the inbox can't be read
+  const load = useCallback(async () => {
     if (!enabled) return;
+    const mine = ++loads.current;
     setLoading(true);
-    messagesService
-      .getConversations()
-      .then((res) => {
-        setConversations(res.conversations);
-        setLoadFailed(false);
-      })
-      .catch(() => setLoadFailed(true))
-      .finally(() => setLoading(false));
+    try {
+      let seen: number;
+      let inbox: ConversationDTO[];
+      do {
+        seen = changes.current;
+        inbox = (await messagesService.getConversations()).conversations;
+        if (mine !== loads.current) return;
+      } while (seen !== changes.current);
+      setConversations(inbox);
+      setLoadFailed(false);
+    } catch (err) {
+      if (mine !== loads.current) return;
+      setLoadFailed(true);
+      throw err;
+    } finally {
+      if (mine === loads.current) setLoading(false);
+    }
   }, [enabled]);
+
+  // Drops the answer of any load still on its way
+  const dropLoad = useCallback(() => {
+    loads.current++;
+  }, []);
+
+  const refresh = useCallback(() => {
+    load().catch(() => {});
+  }, [load]);
 
   useEffect(() => {
     if (!enabled) {
@@ -70,8 +102,9 @@ export function MessagesProvider({ children }: { children: ReactNode }) {
       setLoadFailed(false);
       return;
     }
-    load();
-  }, [enabled, load]);
+    refresh();
+    return dropLoad;
+  }, [enabled, refresh, dropLoad]);
 
   // Fold a fresh message into the inbox: update last message, bump to the top,
   // and (unless the thread is on screen) increment unread.
@@ -80,15 +113,16 @@ export function MessagesProvider({ children }: { children: ReactNode }) {
       // First message from someone new: the conversation isn't in the inbox yet,
       // so refetch rather than trying to synthesize it here.
       if (!knownIds.current.has(message.conversationId)) {
-        load();
+        refresh();
         return;
       }
       const mine = message.senderId === user?.id;
       const active = activeRef.current === message.conversationId;
       const bump = !mine && !active ? 1 : 0;
-      setConversations((prev) => {
+      change((prev) => {
         const conv = prev.find((c) => c.id === message.conversationId);
-        if (!conv) return prev;
+        // A load that landed before this frame has the message already
+        if (!conv || (conv.lastMessage && conv.lastMessage.id >= message.id)) return prev;
         const updated: ConversationDTO = {
           ...conv,
           lastMessage: message,
@@ -98,20 +132,23 @@ export function MessagesProvider({ children }: { children: ReactNode }) {
         return [updated, ...prev.filter((c) => c.id !== message.conversationId)];
       });
     },
-    [user?.id, load],
+    [user?.id, refresh, change],
   );
 
   // An edited message refreshes the inbox preview in place when it's the last
   // message of its conversation, with no reordering, no unread change.
-  const applyEdited = useCallback((message: MessageDTO) => {
-    setConversations((prev) =>
-      prev.map((c) =>
-        c.id === message.conversationId && c.lastMessage?.id === message.id
-          ? { ...c, lastMessage: message }
-          : c,
-      ),
-    );
-  }, []);
+  const applyEdited = useCallback(
+    (message: MessageDTO) => {
+      change((prev) =>
+        prev.map((c) =>
+          c.id === message.conversationId && c.lastMessage?.id === message.id
+            ? { ...c, lastMessage: message }
+            : c,
+        ),
+      );
+    },
+    [change],
+  );
 
   // A deleted message redacts the inbox preview, with no reordering. If it was
   // still unread (sent by the other side, never read), it no longer counts:
@@ -119,7 +156,7 @@ export function MessagesProvider({ children }: { children: ReactNode }) {
   const applyDeleted = useCallback(
     (message: MessageDTO) => {
       const wasUnread = message.senderId !== user?.id && !message.readAt;
-      setConversations((prev) =>
+      change((prev) =>
         prev.map((c) => {
           if (c.id !== message.conversationId) return c;
           return {
@@ -130,21 +167,24 @@ export function MessagesProvider({ children }: { children: ReactNode }) {
         }),
       );
     },
-    [user?.id],
+    [user?.id, change],
   );
 
   // The reader's own `read` echo (readerId === me, possibly from another tab):
   // clear that conversation's unread count so the badge syncs across tabs.
-  const applyOwnRead = useCallback((conversationId: number) => {
-    setConversations((prev) =>
-      prev.map((c) => (c.id === conversationId ? { ...c, unreadCount: 0 } : c)),
-    );
-  }, []);
+  const markConversationRead = useCallback(
+    (id: number) => {
+      change((prev) => prev.map((c) => (c.id === id ? { ...c, unreadCount: 0 } : c)));
+    },
+    [change],
+  );
 
-  // Deleted in another tab: it leaves this tab's inbox too
-  const applyHidden = useCallback((conversationId: number) => {
-    setConversations((prev) => prev.filter((c) => c.id !== conversationId));
-  }, []);
+  const dropConversation = useCallback(
+    (id: number) => {
+      change((prev) => prev.filter((c) => c.id !== id));
+    },
+    [change],
+  );
 
   const onFrame = useCallback(
     (frame: UserSocketFrame) => {
@@ -153,30 +193,28 @@ export function MessagesProvider({ children }: { children: ReactNode }) {
       else if (frame.type === 'edited') applyEdited(frame.payload);
       else if (frame.type === 'deleted') applyDeleted(frame.payload);
       else if (frame.type === 'read' && frame.payload.readerId === user?.id)
-        applyOwnRead(frame.payload.conversationId);
-      else if (frame.type === 'hidden') applyHidden(frame.payload.conversationId);
+        markConversationRead(frame.payload.conversationId);
+      // Deleted in another tab: it leaves this tab's inbox too
+      else if (frame.type === 'hidden') dropConversation(frame.payload.conversationId);
     },
-    [applyIncoming, applyEdited, applyDeleted, applyOwnRead, applyHidden, user?.id],
+    [applyIncoming, applyEdited, applyDeleted, markConversationRead, dropConversation, user?.id],
   );
   useUserSocketFrames(onFrame);
+  // Messages sent while the socket was down never came
+  useCatchUp(load);
 
   // The conversation lands in the inbox before the page opens it
-  const startWith = useCallback(async (recipientId: number, content: string) => {
-    const { conversation } = await messagesService.startConversation(recipientId, content);
-    setConversations((prev) => [conversation, ...prev.filter((c) => c.id !== conversation.id)]);
-    return conversation;
-  }, []);
+  const startWith = useCallback(
+    async (recipientId: number, content: string) => {
+      const { conversation } = await messagesService.startConversation(recipientId, content);
+      change((prev) => [conversation, ...prev.filter((c) => c.id !== conversation.id)]);
+      return conversation;
+    },
+    [change],
+  );
 
   const setActiveConversation = useCallback((id: number | null) => {
     activeRef.current = id;
-  }, []);
-
-  const markConversationRead = useCallback((id: number) => {
-    setConversations((prev) => prev.map((c) => (c.id === id ? { ...c, unreadCount: 0 } : c)));
-  }, []);
-
-  const dropConversation = useCallback((id: number) => {
-    setConversations((prev) => prev.filter((c) => c.id !== id));
   }, []);
 
   const totalUnread = useMemo(
@@ -192,7 +230,7 @@ export function MessagesProvider({ children }: { children: ReactNode }) {
         totalUnread,
         loading,
         loadFailed,
-        refresh: load,
+        refresh,
         startWith,
         setActiveConversation,
         markConversationRead,

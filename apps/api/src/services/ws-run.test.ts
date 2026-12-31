@@ -57,6 +57,7 @@ vi.mock('ws', async (importOriginal) => {
   const actual = await importOriginal<typeof import('ws')>();
   const { EventEmitter: EE } = await import('node:events');
   class FakeWebSocketServer extends EE {
+    clients = new Set();
     close = vi.fn();
     handleUpgrade(
       req: unknown,
@@ -64,6 +65,7 @@ vi.mock('ws', async (importOriginal) => {
       _head: unknown,
       cb: (ws: unknown, req: unknown) => void,
     ) {
+      this.clients.add(upgradedSocket);
       cb(upgradedSocket, req);
     }
   }
@@ -94,6 +96,7 @@ class FakeWs extends EventEmitter {
   readyState = 1;
   send = vi.fn();
   close = vi.fn();
+  ping = vi.fn();
 }
 
 // The network socket of an upgrade. Its 'error' with no listener throws, as it
@@ -633,6 +636,24 @@ describe('upgrade routing', () => {
     const ws = await upgrade('/ws/run');
     ws.emit('message', JSON.stringify({ type: 'run', language: 'python', code: 'print(1)' }));
     expect(mockRun).toHaveBeenCalled();
+  });
+
+  // Cloudflare closes a socket that stays silent, and a run's ends by itself
+  it.each([
+    ['/ws/presence', 1],
+    ['/ws/user', 1],
+    ['/ws/run', 0],
+  ])('pings an open %s socket every 30 seconds: %i', async (url, pings) => {
+    const pingTimer = vi.spyOn(globalThis, 'setInterval');
+    try {
+      const ws = await upgrade(url, `session=${token(7)}`);
+      const [ping, everyMs] = pingTimer.mock.calls[0];
+      expect(everyMs).toBe(30_000);
+      ping();
+      expect(ws.ping).toHaveBeenCalledTimes(pings);
+    } finally {
+      pingTimer.mockRestore();
+    }
   });
 
   it('routes /ws/presence to the presence handler', async () => {

@@ -293,11 +293,14 @@ describe('runLessonTests', () => {
     expect(mockKillLeftovers.mock.invocationCallOrder[0]).toBeLessThan(
       mockRelease.mock.invocationCallOrder[0],
     );
-    expect(mockRelease).toHaveBeenCalledWith('user:1');
+    expect(mockRelease).toHaveBeenCalledWith('user:1', STUDENT);
     expect(mockDestroy).not.toHaveBeenCalled();
     expect(mockReleaseSandbox).toHaveBeenCalledTimes(1);
     // A judge run is never stopped to make room: it takes its slot without `stop`
-    expect(mockAcquireSandbox).toHaveBeenCalledWith({ onWait: expect.any(Function) });
+    expect(mockAcquireSandbox).toHaveBeenCalledWith({
+      onWait: expect.any(Function),
+      signal: undefined,
+    });
   });
 
   it("passes on a guest's network and its 429 when the network is full", async () => {
@@ -308,7 +311,33 @@ describe('runLessonTests', () => {
     await expect(
       runLessonTests('guest:g', 'python', 'print', 'print("ok")', 'en', undefined, '1.2.3.4'),
     ).rejects.toMatchObject({ statusCode: 429, message: 'full' });
-    expect(mockAcquire).toHaveBeenCalledWith('guest:g', 'python', '1.2.3.4');
+    expect(mockAcquire).toHaveBeenCalledWith('guest:g', 'python', '1.2.3.4', undefined);
+  });
+
+  it("hands the request's signal to the line and the student's container, never to the judge's own", async () => {
+    stubFiles({ comparator: 'trimmed', structure: {}, cases: [{ visible: true, stdin: '7\n' }] });
+    stubVerdict({ syntaxError: null, cases: [{ user: program(), solution: program() }] });
+    const { signal } = new AbortController();
+
+    await runLessonTests(
+      'user:1',
+      'python',
+      'print',
+      'print("ok")',
+      'en',
+      undefined,
+      undefined,
+      null,
+      signal,
+    );
+    expect(mockAcquireSandbox).toHaveBeenCalledWith({ onWait: expect.any(Function), signal });
+    expect(mockAcquire).toHaveBeenCalledWith('user:1', 'python', undefined, signal);
+    expect(mockAcquire).toHaveBeenCalledWith(
+      'judge:reference:python',
+      'python',
+      undefined,
+      undefined,
+    );
   });
 
   it("refuses at once, without waiting for a slot, while the owner's container is in use", async () => {
@@ -354,8 +383,8 @@ describe('runLessonTests', () => {
     expect(read[1]).toContain(path.join('trees-graphs', 'c', 'trees-solution.md'));
     // The container is the C one the editor's runs in C use too, and our
     // solution runs in the judge's C one.
-    expect(mockAcquire).toHaveBeenCalledWith('user:1', 'c', undefined);
-    expect(mockAcquire).toHaveBeenCalledWith('judge:reference:c', 'c', undefined);
+    expect(mockAcquire).toHaveBeenCalledWith('user:1', 'c', undefined, undefined);
+    expect(mockAcquire).toHaveBeenCalledWith('judge:reference:c', 'c', undefined, undefined);
     expect(mockPrepareC).toHaveBeenCalled();
   });
 
@@ -374,7 +403,7 @@ describe('runLessonTests', () => {
     expect(String(mockReadFileSync.mock.calls[0][0])).toContain(
       path.join('trees-graphs', 'python', 'trees-tests.json'),
     );
-    expect(mockAcquire).toHaveBeenCalledWith('user:1', 'python', undefined);
+    expect(mockAcquire).toHaveBeenCalledWith('user:1', 'python', undefined, undefined);
   });
 
   it("runs an algorithm challenge in its set language's container, the one the editor uses", async () => {
@@ -389,7 +418,7 @@ describe('runLessonTests', () => {
 
     await runLessonTests('user:1', 'algo-java', 'two-sum', 'code');
 
-    expect(mockAcquire).toHaveBeenCalledWith('user:1', 'java', undefined);
+    expect(mockAcquire).toHaveBeenCalledWith('user:1', 'java', undefined, undefined);
   });
 
   it("tells the page how the lesson compares outputs, 'trimmed' when the spec doesn't say", async () => {
@@ -642,7 +671,7 @@ describe('runLessonTests', () => {
     await expect(runLessonTests('user:1', 'python', 'print', 'code')).rejects.toMatchObject({
       statusCode: 500,
     });
-    expect(mockDestroy).toHaveBeenCalledWith('user:1');
+    expect(mockDestroy).toHaveBeenCalledWith('user:1', STUDENT);
   });
 
   it('500s when the runner sends no header or more cases than the spec has', async () => {
@@ -743,8 +772,8 @@ describe('runLessonTests', () => {
       statusCode: 500,
     });
     // Both containers start clean next time, and the student's program never ran.
-    expect(mockDestroy).toHaveBeenCalledWith('judge:reference:python');
-    expect(mockDestroy).toHaveBeenCalledWith('user:1');
+    expect(mockDestroy).toHaveBeenCalledWith('judge:reference:python', JUDGE);
+    expect(mockDestroy).toHaveBeenCalledWith('user:1', STUDENT);
     expect(payloads(STUDENT)).toEqual([]);
   });
 
@@ -809,7 +838,12 @@ describe('runLessonTests', () => {
 
     await runLessonTests('user:1', 'python', 'print', 'print("mine")');
 
-    expect(mockAcquire).toHaveBeenCalledWith('judge:reference:python', 'python', undefined);
+    expect(mockAcquire).toHaveBeenCalledWith(
+      'judge:reference:python',
+      'python',
+      undefined,
+      undefined,
+    );
     expect(judgePayloads()).toEqual([
       { userCode: 'print("ok")\n', structure: {}, cases: [{ visible: true, stdin: '5\n' }] },
     ]);
@@ -824,7 +858,7 @@ describe('runLessonTests', () => {
     expect(sentToStudent.some((sent) => sent.includes('print("ok")'))).toBe(false);
     // What our solution left running is stopped too, before its container is free.
     expect(mockKillLeftovers).toHaveBeenCalledWith(JUDGE);
-    expect(mockRelease).toHaveBeenCalledWith('judge:reference:python');
+    expect(mockRelease).toHaveBeenCalledWith('judge:reference:python', JUDGE);
   });
 
   it("believes no word of the student's container about our solution, for them or anyone after", async () => {
@@ -1122,7 +1156,7 @@ describe('runLessonTests', () => {
     await expect(runLessonTests('user:1', 'python', 'print', 'code')).rejects.toMatchObject({
       statusCode: 500,
     });
-    expect(mockDestroy).toHaveBeenCalledWith('user:1');
+    expect(mockDestroy).toHaveBeenCalledWith('user:1', STUDENT);
     expect(mockRelease).not.toHaveBeenCalled();
   });
 });

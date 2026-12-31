@@ -906,7 +906,7 @@ describe('runWebLessonTests', () => {
       'A side note is small and a word is highlighted',
     ]);
     expect(replies).toEqual(['next', 'next', 'next']);
-    expect(mockAcquire).toHaveBeenCalledWith('user:1', 'web', undefined);
+    expect(mockAcquire).toHaveBeenCalledWith('user:1', 'web', undefined, undefined);
     // The runner, then the payload: the site and the steps, no expected value
     const payload = JSON.parse(mockDockerExec.mock.calls[1][2]);
     expect(payload.files['index.html']).toContain('<title>Station Log</title>');
@@ -921,7 +921,7 @@ describe('runWebLessonTests', () => {
       '/work/_payload.json',
     ]);
     expect(mockKillLeftovers).toHaveBeenCalledWith('container-1');
-    expect(mockRelease).toHaveBeenCalledWith('user:1');
+    expect(mockRelease).toHaveBeenCalledWith('user:1', 'container-1');
   });
 
   it('stops at the first failing case and says why', async () => {
@@ -948,7 +948,7 @@ describe('runWebLessonTests', () => {
     await expect(runWebLessonTests('user:1', 'web-dev', LESSON, SOLUTION)).rejects.toThrow(
       'Test run failed',
     );
-    expect(mockDestroy).toHaveBeenCalledWith('user:1');
+    expect(mockDestroy).toHaveBeenCalledWith('user:1', 'container-1');
     expect(mockRelease).not.toHaveBeenCalled();
   });
 
@@ -964,8 +964,20 @@ describe('runWebLessonTests', () => {
 
   it('is what Run Tests runs on a web course', async () => {
     stubRunner({ ready: true }, PASSING);
-    const result = await runLessonTests('guest:g', 'web-dev', LESSON, SOLUTION, 'en');
+    const { signal } = new AbortController();
+    const result = await runLessonTests(
+      'guest:g',
+      'web-dev',
+      LESSON,
+      SOLUTION,
+      'en',
+      undefined,
+      undefined,
+      null,
+      signal,
+    );
     expect(result.status).toBe('passed');
-    expect(mockAcquire).toHaveBeenCalledWith('guest:g', 'web', undefined);
+    expect(mockAcquire).toHaveBeenCalledWith('guest:g', 'web', undefined, signal);
+    expect(mockAcquireSlot).toHaveBeenCalledWith({ onWait: expect.any(Function), signal });
   });
 });

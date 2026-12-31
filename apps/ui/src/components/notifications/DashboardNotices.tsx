@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { useNotifications } from '../../context/NotificationContext';
 import { useUserSocketFrames } from '../../context/UserSocketContext';
+import { useCatchUp } from '../../hooks/useCatchUp';
 import * as notificationsService from '../../services/notificationsService';
 import { announcementDay } from './announcementDay';
 import { PollVote } from './PollVote';
@@ -34,32 +35,32 @@ export function DashboardNotices() {
 
   // Oldest first and each once: a later load only adds the newer ones, after
   // those on screen
-  const load = useCallback(() => {
-    notificationsService
-      .getNotices()
-      .then((list) =>
-        setNotices((prev) => {
-          const have = new Set(prev.map((n) => n.id));
-          const more = list.filter((n) => !have.has(n.id) && !closed.current.has(n.id));
-          return more.length ? [...prev, ...more].sort((a, b) => a.id - b.id) : prev;
-        }),
-      )
-      .catch(() => {});
+  const load = useCallback(async () => {
+    const list = await notificationsService.getNotices();
+    setNotices((prev) => {
+      const have = new Set(prev.map((n) => n.id));
+      const more = list.filter((n) => !have.has(n.id) && !closed.current.has(n.id));
+      return more.length ? [...prev, ...more].sort((a, b) => a.id - b.id) : prev;
+    });
   }, []);
 
   useEffect(() => {
-    if (enabled) load();
+    if (enabled) load().catch(() => {});
   }, [enabled, load]);
 
   const onFrame = useCallback(
     (frame: UserSocketFrame) => {
       if (frame.channel === 'notification' && frame.type === 'new') {
-        if (NOTICE_TYPES.includes(frame.payload.type)) load();
+        if (NOTICE_TYPES.includes(frame.payload.type)) load().catch(() => {});
       }
     },
     [load],
   );
   useUserSocketFrames(onFrame);
+  // One sent while the socket was down never came
+  useCatchUp(async () => {
+    if (enabled) await load();
+  });
 
   const open = notices.length > 0 && !bellWindow;
   const current = open ? notices[at] : undefined;

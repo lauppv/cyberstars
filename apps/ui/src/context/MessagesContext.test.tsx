@@ -15,14 +15,20 @@ const h = vi.hoisted(() => ({
   },
   // Captures the fan-out handler UserSocketProvider hands to the raw socket hook.
   frameHandler: null as ((f: UserSocketFrame) => void) | null,
+  reopen: null as (() => void) | null,
 }));
 
 vi.mock('../context/AuthContext', () => ({ useAuth: () => h.auth }));
 vi.mock('./AuthContext', () => ({ useAuth: () => h.auth }));
 vi.mock('../services/messagesService', () => h.service);
 vi.mock('../hooks/useUserSocket', () => ({
-  useUserSocket: (_enabled: boolean, onFrame: (f: UserSocketFrame) => void) => {
+  useUserSocket: (
+    _enabled: boolean,
+    onFrame: (f: UserSocketFrame) => void,
+    onReopen: () => void,
+  ) => {
     h.frameHandler = onFrame;
+    h.reopen = onReopen;
   },
 }));
 
@@ -117,6 +123,47 @@ describe('MessagesContext', () => {
     // '0'), so "found" doesn't mean the inbox fetch has resolved yet.
     await waitFor(() => expect(screen.getByTestId('count')).toHaveTextContent('1'));
     expect(screen.getByTestId('unread')).toHaveTextContent('2');
+  });
+
+  it('reads the inbox again once the socket is back', async () => {
+    renderProvider();
+    await waitFor(() => expect(screen.getByTestId('unread')).toHaveTextContent('2'));
+    h.service.getConversations.mockResolvedValue({
+      conversations: [conv({ unreadCount: 3 }), conv({ id: 11, unreadCount: 1 })],
+    });
+    act(() => h.reopen?.());
+    await waitFor(() => expect(screen.getByTestId('unread')).toHaveTextContent('4'));
+    expect(screen.getByTestId('ids')).toHaveTextContent('10,11');
+  });
+
+  it('asks again when a message comes before an older answer', async () => {
+    renderProvider();
+    await waitFor(() => expect(screen.getByTestId('unread')).toHaveTextContent('2'));
+    await flushEffects();
+    let answer: (value: unknown) => void = () => {};
+    h.service.getConversations.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+    const live = msg({ id: 500, conversationId: 10 });
+    h.service.getConversations.mockResolvedValue({
+      conversations: [conv({ unreadCount: 3, lastMessage: live })],
+    });
+    act(() => h.reopen?.());
+    dispatch({ channel: 'dm', type: 'message', payload: live });
+    expect(screen.getByTestId('unread')).toHaveTextContent('3');
+    await act(async () => answer({ conversations: [conv({ unreadCount: 2 })] }));
+    expect(screen.getByTestId('unread')).toHaveTextContent('3');
+    expect(h.service.getConversations).toHaveBeenCalledTimes(3);
+  });
+
+  it('counts a message once when the inbox had it before its frame', async () => {
+    const live = msg({ id: 500, conversationId: 10 });
+    h.service.getConversations.mockResolvedValue({
+      conversations: [conv({ unreadCount: 3, lastMessage: live })],
+    });
+    renderProvider();
+    await waitFor(() => expect(screen.getByTestId('unread')).toHaveTextContent('3'));
+    await flushEffects();
+    dispatch({ channel: 'dm', type: 'message', payload: live });
+    expect(screen.getByTestId('unread')).toHaveTextContent('3');
   });
 
   it('drops a conversation from the inbox at once', async () => {

@@ -3,7 +3,7 @@ import * as projectsService from '../services/projects.service.js';
 import { runProjectTests } from '../services/lesson-tests.service.js';
 import { resolveOwnerKey } from './tests.controller.js';
 import { guestIpOf } from './terminal.controller.js';
-import { requestWaitKey } from './runs.controller.js';
+import { requestSignal, requestWaitKey } from './runs.controller.js';
 
 // Finishing is server-authoritative, as for a lesson: only a passing verdict
 // marks a project done, and only for a signed-in student. A storage failure
@@ -89,6 +89,7 @@ export async function saveCode(req: Request, res: Response, next: NextFunction):
 }
 
 export async function runTests(req: Request, res: Response, next: NextFunction): Promise<void> {
+  const signal = requestSignal(res);
   try {
     const { language, slug } = req.params as Record<string, string>;
     const result = await runProjectTests(
@@ -99,10 +100,13 @@ export async function runTests(req: Request, res: Response, next: NextFunction):
       guestIpOf(req),
       requestWaitKey(req),
       req.body.lang,
+      signal,
     );
     await completeIfPassed(req, result.status === 'passed', language, slug);
     res.json(result);
   } catch (err) {
+    // Nobody is left to answer
+    if (signal.aborted) return;
     next(err);
   }
 }

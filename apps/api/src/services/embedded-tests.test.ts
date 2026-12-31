@@ -603,7 +603,7 @@ describe('runEmbeddedLessonTests', () => {
     expect(result).toMatchObject({ status: 'passed', passedCount: 2, total: 2 });
     expect(result.cases.map((c) => c.name)).toEqual(['The LED blinks', undefined]);
     expect(replies).toEqual(['next', 'next']);
-    expect(mockAcquire).toHaveBeenCalledWith('user:1', 'embedded', undefined);
+    expect(mockAcquire).toHaveBeenCalledWith('user:1', 'embedded', undefined, undefined);
     // The sketch as the Arduino IDE makes it, built in the container held
     expect(mockCompile.mock.calls[0][0]).toBe('container-1');
     expect(mockCompile.mock.calls[0][1]).toMatch(/^#include <Arduino.h>/);
@@ -616,7 +616,7 @@ describe('runEmbeddedLessonTests', () => {
     });
     expect(payload).not.toMatch(/label|period|twice/);
     expect(mockKillLeftovers).toHaveBeenCalledWith('container-1');
-    expect(mockRelease).toHaveBeenCalledWith('user:1');
+    expect(mockRelease).toHaveBeenCalledWith('user:1', 'container-1');
     expect(mockDestroy).not.toHaveBeenCalled();
   });
 
@@ -640,7 +640,7 @@ describe('runEmbeddedLessonTests', () => {
       passedCount: 0,
     });
     expect(mockConverse).not.toHaveBeenCalled();
-    expect(mockRelease).toHaveBeenCalledWith('user:1');
+    expect(mockRelease).toHaveBeenCalledWith('user:1', 'container-1');
   });
 
   it('tells a case that never came back as a timeout, and drops the container', async () => {
@@ -657,7 +657,7 @@ describe('runEmbeddedLessonTests', () => {
       { index: 1, visible: false, passed: false, error: 'timeout' },
     ]);
     expect(result.status).toBe('failed');
-    expect(mockDestroy).toHaveBeenCalledWith('user:1');
+    expect(mockDestroy).toHaveBeenCalledWith('user:1', 'container-1');
     expect(mockRelease).not.toHaveBeenCalled();
   });
 
@@ -684,7 +684,7 @@ describe('runEmbeddedLessonTests', () => {
     await expect(runEmbeddedLessonTests('user:1', 'embedded', 'blink', '')).rejects.toMatchObject({
       statusCode: 500,
     });
-    expect(mockDestroy).toHaveBeenCalledWith('user:1');
+    expect(mockDestroy).toHaveBeenCalledWith('user:1', 'container-1');
   });
 
   it('refuses a second run and a lesson without tests', async () => {
@@ -700,8 +700,20 @@ describe('runEmbeddedLessonTests', () => {
 
   it('is where Run Tests sends an embedded lesson', async () => {
     stubRunner({ ready: true });
-    const result = await runLessonTests('user:1', 'embedded', 'blink', '');
+    const { signal } = new AbortController();
+    const result = await runLessonTests(
+      'user:1',
+      'embedded',
+      'blink',
+      '',
+      'en',
+      undefined,
+      undefined,
+      null,
+      signal,
+    );
     expect(result.status).toBe('passed');
-    expect(mockAcquire).toHaveBeenCalledWith('user:1', 'embedded', undefined);
+    expect(mockAcquire).toHaveBeenCalledWith('user:1', 'embedded', undefined, signal);
+    expect(mockAcquireSlot).toHaveBeenCalledWith({ onWait: expect.any(Function), signal });
   });
 });

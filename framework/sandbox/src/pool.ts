@@ -40,7 +40,16 @@ interface OwnerContainer {
   lastActivity: number;
   busy: boolean;
   group?: string;
+  // The owner left while a run was using it, so it goes once the run is over
+  ownerLeft?: boolean;
+  // Aborts the run using it now, when that run can be
+  signal?: AbortSignal;
 }
+
+// How long an owner's container waits for them after their last session
+// closes. A connection that drops comes back within seconds (the page tries
+// again after 3), and only one that doesn't means the owner left
+const LEAVE_GRACE_MS = 10_000;
 
 // Hardening every container gets: no capabilities and no way to gain any, a
 // read-only root with writable tmpfs scratch, and a fixed uid
@@ -133,13 +142,18 @@ export function createPool(options: PoolOptions) {
   // swaps it when the language changes, and throws if a run is already in
   // progress for the owner (one container can only serve one run at a time).
   // An owner in a group passes it, and a new container counts against it.
+  // Aborting `signal` while the run goes removes the container under it, and
+  // the owner can run again at once. Such a run settles with its container's
+  // id, so it never touches the one a newer run has by then.
   async function acquireForRun(
     ownerKey: string,
     language: string,
     group?: string,
+    signal?: AbortSignal,
   ): Promise<string> {
     const runtime = runtimeOf(language);
     if (!runtime) throw new Error('Language not supported');
+    signal?.throwIfAborted();
 
     const existing = containers.get(ownerKey);
     if (existing) {
@@ -147,6 +161,7 @@ export function createPool(options: PoolOptions) {
       if (existing.language === language) {
         existing.busy = true;
         existing.lastActivity = Date.now();
+        dropOnAbort(ownerKey, existing, signal);
         return existing.containerId;
       }
       // Language switched, so tear the old container down and build a fresh one.
@@ -168,6 +183,7 @@ export function createPool(options: PoolOptions) {
       group,
     };
     containers.set(ownerKey, reserved);
+    dropOnAbort(ownerKey, reserved, signal);
 
     let containerId: string;
     try {
@@ -189,6 +205,14 @@ export function createPool(options: PoolOptions) {
     return containerId;
   }
 
+  function dropOnAbort(ownerKey: string, c: OwnerContainer, signal?: AbortSignal): void {
+    c.signal = signal;
+    signal?.addEventListener('abort', () => {
+      // Not once that run is over and the container idle or another run's
+      if (c.signal === signal && containers.get(ownerKey) === c) void destroyOwner(ownerKey);
+    });
+  }
+
   // Whether one of the owner's runs is using their container right now. A
   // second run asks first, so it's refused at once instead of waiting in line
   // for a sandbox slot only to hear it then.
@@ -196,16 +220,24 @@ export function createPool(options: PoolOptions) {
     return containers.get(ownerKey)?.busy ?? false;
   }
 
-  function releaseAfterRun(ownerKey: string): void {
+  // The owner's container, or none when it's no longer the one asked about
+  function containerOf(ownerKey: string, containerId?: string): OwnerContainer | undefined {
     const c = containers.get(ownerKey);
+    return containerId === undefined || c?.containerId === containerId ? c : undefined;
+  }
+
+  function releaseAfterRun(ownerKey: string, containerId?: string): void {
+    const c = containerOf(ownerKey, containerId);
     if (c) {
       c.busy = false;
+      c.signal = undefined;
       c.lastActivity = Date.now();
+      if (c.ownerLeft) void destroyOwner(ownerKey);
     }
   }
 
-  async function destroyOwner(ownerKey: string): Promise<void> {
-    const c = containers.get(ownerKey);
+  async function destroyOwner(ownerKey: string, containerId?: string): Promise<void> {
+    const c = containerOf(ownerKey, containerId);
     if (!c) return;
     containers.delete(ownerKey);
     await removeContainer(c.containerId);
@@ -224,23 +256,41 @@ export function createPool(options: PoolOptions) {
   }
 
   // Presence ref-count: each open page holds one session. The owner's
-  // container is torn down promptly when the last one closes (multi-tab
-  // safe); the idle GC is only the backstop for sessions that never close
+  // container goes a few seconds after the last one closes (multi-tab safe),
+  // unless a session opens again by then, and never under a run still using
+  // it; the idle GC is only the backstop for sessions that never close
   // cleanly.
   const sessionRefs = new Map<string, number>();
+  const leaveTimers = new Map<string, ReturnType<typeof setTimeout>>();
+
+  function stopLeaving(ownerKey: string): void {
+    clearTimeout(leaveTimers.get(ownerKey));
+    leaveTimers.delete(ownerKey);
+  }
 
   function openSession(ownerKey: string): void {
     sessionRefs.set(ownerKey, (sessionRefs.get(ownerKey) ?? 0) + 1);
+    stopLeaving(ownerKey);
+    const c = containers.get(ownerKey);
+    if (c) c.ownerLeft = false;
   }
 
   function closeSession(ownerKey: string): void {
     const remaining = (sessionRefs.get(ownerKey) ?? 0) - 1;
     if (remaining > 0) {
       sessionRefs.set(ownerKey, remaining);
-    } else {
-      sessionRefs.delete(ownerKey);
-      void destroyOwner(ownerKey);
+      return;
     }
+    sessionRefs.delete(ownerKey);
+    stopLeaving(ownerKey);
+    const timer = setTimeout(() => {
+      leaveTimers.delete(ownerKey);
+      const c = containers.get(ownerKey);
+      if (c?.busy) c.ownerLeft = true;
+      else void destroyOwner(ownerKey);
+    }, LEAVE_GRACE_MS);
+    timer.unref?.();
+    leaveTimers.set(ownerKey, timer);
   }
 
   // The owners with a session open, once each
@@ -255,6 +305,7 @@ export function createPool(options: PoolOptions) {
       clearInterval(gcTimer);
       gcTimer = null;
     }
+    for (const ownerKey of [...leaveTimers.keys()]) stopLeaving(ownerKey);
     await Promise.allSettled(ids.map((id) => removeContainer(id)));
   }
 

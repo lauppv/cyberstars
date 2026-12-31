@@ -13,13 +13,14 @@ const judge = slotQueue(
 );
 
 // Resolves with a release function once a slot is free; call it exactly once
-// when the run ends, however it ends. `onWait` hears when it joins the line.
+// when the run ends, however it ends. `onWait` hears when it joins the
+// line, and aborting `signal` takes it out of it.
 export function acquireJudgeSlot(
-  { onWait }: Pick<SlotOptions, 'onWait'> = {},
+  { onWait, signal }: Pick<SlotOptions, 'onWait' | 'signal'> = {},
   max = MAX_CONCURRENT,
   timeoutMs = QUEUE_TIMEOUT_MS,
 ): Promise<() => void> {
-  return judge.acquire(max, timeoutMs, { onWait });
+  return judge.acquire(max, timeoutMs, { onWait, signal });
 }
 
 // The Run Tests turned away as busy (and the most at once) since the last

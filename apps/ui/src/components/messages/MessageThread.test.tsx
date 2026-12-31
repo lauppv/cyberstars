@@ -8,6 +8,8 @@ import { ApiClientError } from '../../services/apiClient';
 const h = vi.hoisted(() => ({
   // The thread's live frame handler, to push frames as the socket would
   onFrame: null as null | ((frame: UserSocketFrame) => void),
+  // What the thread does once a dropped socket is back
+  onReopen: null as null | (() => void),
   service: {
     getHistory: vi.fn(),
     sendMessage: vi.fn(),
@@ -37,6 +39,9 @@ vi.mock('../../context/MessagesContext', () => ({
 vi.mock('../../context/UserSocketContext', () => ({
   useUserSocketFrames: (fn: (frame: UserSocketFrame) => void) => {
     h.onFrame = fn;
+  },
+  useUserSocketReopen: (fn: () => void) => {
+    h.onReopen = fn;
   },
 }));
 vi.mock('../ui/UserLink', () => ({
@@ -839,6 +844,198 @@ describe('MessageThread days and groups (#507)', () => {
       expect(screen.getByText('Ieri')).toBeInTheDocument();
     } finally {
       await i18next.changeLanguage('en');
+    }
+  });
+});
+
+describe('MessageThread after a dropped socket', () => {
+  const theirs = (id: number, over: Partial<MessageDTO> = {}) =>
+    msg({ id, senderId: 2, content: `message ${id}`, ...over });
+  const shown = () => screen.queryAllByText(/^message \d+/).map((el) => el.textContent);
+  // As the server sends a page, newest first
+  const page = (messages: MessageDTO[], hasMore = false) => ({
+    messages: [...messages].reverse(),
+    hasMore,
+  });
+
+  it('shows what was sent and changed meanwhile, and marks it read', async () => {
+    h.service.getHistory.mockResolvedValueOnce(page([theirs(100), theirs(101)], true));
+    renderThread();
+    await screen.findByText('message 101');
+    h.service.markRead.mockClear();
+
+    h.service.getHistory.mockResolvedValueOnce(
+      page([theirs(101, { content: 'message 101, edited' }), theirs(102)], true),
+    );
+    await act(async () => h.onReopen?.());
+    expect(shown()).toEqual(['message 100', 'message 101, edited', 'message 102']);
+    expect(h.service.markRead).toHaveBeenCalledWith(10, 102);
+  });
+
+  it('keeps a message that came live before the answer', async () => {
+    h.service.getHistory.mockResolvedValueOnce(page([theirs(100)]));
+    renderThread();
+    await screen.findByText('message 100');
+
+    let answer: (value: unknown) => void = () => {};
+    h.service.getHistory.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+    act(() => h.onReopen?.());
+    act(() => h.onFrame?.({ channel: 'dm', type: 'message', payload: theirs(102) }));
+    await act(async () => answer(page([theirs(100), theirs(101)])));
+    expect(shown()).toEqual(['message 100', 'message 101', 'message 102']);
+  });
+
+  it('starts over from the newest page when more came than it holds', async () => {
+    h.service.getHistory.mockResolvedValueOnce(page([theirs(100)]));
+    renderThread();
+    await screen.findByText('message 100');
+    expect(screen.queryByText('Load older messages')).toBeNull();
+
+    h.service.getHistory.mockResolvedValueOnce(page([theirs(140), theirs(141)], true));
+    await act(async () => h.onReopen?.());
+    expect(shown()).toEqual(['message 140', 'message 141']);
+    expect(screen.getByText('Load older messages')).toBeInTheDocument();
+  });
+
+  it('stays as it was when the read fails', async () => {
+    h.service.getHistory.mockResolvedValueOnce(page([theirs(100)]));
+    renderThread();
+    await screen.findByText('message 100');
+    h.service.getHistory.mockRejectedValueOnce(new Error('down'));
+    await act(async () => h.onReopen?.());
+    expect(shown()).toEqual(['message 100']);
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('loads a history that had failed', async () => {
+    h.service.getHistory.mockRejectedValueOnce(new Error('down'));
+    renderThread();
+    await screen.findByRole('alert');
+    h.service.getHistory.mockResolvedValueOnce(page([theirs(100)]));
+    await act(async () => h.onReopen?.());
+    expect(shown()).toEqual(['message 100']);
+  });
+
+  it('marks nothing read once the thread is left', async () => {
+    h.service.getHistory.mockResolvedValueOnce(page([theirs(100)]));
+    const { unmount } = renderThread();
+    await screen.findByText('message 100');
+    h.service.markRead.mockClear();
+
+    let answer: (value: unknown) => void = () => {};
+    h.service.getHistory.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+    act(() => h.onReopen?.());
+    unmount();
+    await act(async () => answer(page([theirs(100), theirs(101)])));
+    expect(h.service.markRead).not.toHaveBeenCalled();
+  });
+
+  // A page the test answers when it wants
+  function heldPage() {
+    let answer: (value: unknown) => void = () => {};
+    h.service.getHistory.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
+    return (value: unknown) => act(async () => answer(value));
+  }
+
+  it('keeps a delete, an edit and a reaction that came before an older answer', async () => {
+    h.service.getHistory.mockResolvedValueOnce(page([theirs(100), theirs(101), theirs(102)]));
+    renderThread();
+    await screen.findByText('message 102');
+
+    const answer = heldPage();
+    act(() => h.onReopen?.());
+    act(() => {
+      h.onFrame?.({
+        channel: 'dm',
+        type: 'deleted',
+        payload: theirs(100, { deleted: true, content: '' }),
+      });
+      h.onFrame?.({
+        channel: 'dm',
+        type: 'edited',
+        payload: theirs(101, { content: 'message 101, edited' }),
+      });
+      h.onFrame?.({
+        channel: 'dm',
+        type: 'reaction',
+        payload: { conversationId: 10, messageId: 102, reactions: [{ userId: 2, emoji: '👍' }] },
+      });
+    });
+    await answer(page([theirs(100), theirs(101), theirs(102)]));
+    expect(shown()).toEqual(['message 101, edited', 'message 102']);
+    expect(screen.getByRole('button', { name: /👍/ })).toBeInTheDocument();
+  });
+
+  it('keeps a live change that came before the first history', async () => {
+    const answer = heldPage();
+    renderThread();
+    act(() => h.onFrame?.({ channel: 'dm', type: 'message', payload: theirs(101) }));
+    await answer(page([theirs(100)]));
+    expect(shown()).toEqual(['message 100', 'message 101']);
+  });
+
+  it('starts over when the only newer message it holds was sent from here', async () => {
+    h.service.getHistory.mockResolvedValueOnce(page([theirs(100)]));
+    renderThread();
+    await screen.findByText('message 100');
+    h.service.sendMessage.mockResolvedValueOnce({ message: msg({ id: 150, content: 'mine' }) });
+    fireEvent.change(box(), { target: { value: 'mine' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+    await screen.findByText('mine');
+
+    h.service.getHistory.mockResolvedValueOnce(
+      page([theirs(121), msg({ id: 150, content: 'mine' })], true),
+    );
+    await act(async () => h.onReopen?.());
+    expect(shown()).toEqual(['message 121']);
+    expect(screen.getByText('mine')).toBeInTheDocument();
+    expect(screen.getByText('Load older messages')).toBeInTheDocument();
+  });
+
+  it('reads the history again when the socket is back before it loaded', async () => {
+    const early = heldPage();
+    renderThread();
+    h.service.getHistory.mockResolvedValueOnce(page([theirs(100), theirs(101)]));
+    await act(async () => h.onReopen?.());
+    await early(page([theirs(100)]));
+    expect(shown()).toEqual(['message 100', 'message 101']);
+  });
+
+  it('drops older messages asked for before it started over', async () => {
+    h.service.getHistory.mockResolvedValueOnce(page([theirs(100)], true));
+    renderThread();
+    await screen.findByText('message 100');
+    const older = heldPage();
+    fireEvent.click(screen.getByText('Load older messages'));
+
+    h.service.getHistory.mockResolvedValueOnce(page([theirs(140), theirs(141)], true));
+    await act(async () => h.onReopen?.());
+    await older(page([theirs(98), theirs(99)]));
+    expect(shown()).toEqual(['message 140', 'message 141']);
+    expect(screen.getByText('Load older messages')).toBeInTheDocument();
+  });
+
+  it('tries a failed read again, and marks nothing read until it caught up', async () => {
+    h.service.getHistory.mockResolvedValueOnce(page([theirs(100)]));
+    renderThread();
+    await screen.findByText('message 100');
+    h.service.markRead.mockClear();
+    vi.useFakeTimers();
+    try {
+      h.service.getHistory.mockRejectedValueOnce(new ApiClientError(502, ''));
+      await act(async () => h.onReopen?.());
+      act(() => h.onFrame?.({ channel: 'dm', type: 'message', payload: theirs(104) }));
+      expect(shown()).toEqual(['message 100', 'message 104']);
+      expect(h.service.markRead).not.toHaveBeenCalled();
+
+      h.service.getHistory.mockResolvedValueOnce(
+        page([theirs(100), theirs(101), theirs(102), theirs(104)]),
+      );
+      await act(async () => vi.advanceTimersByTimeAsync(3_000));
+      expect(shown()).toEqual(['message 100', 'message 101', 'message 102', 'message 104']);
+      expect(h.service.markRead).toHaveBeenCalledExactlyOnceWith(10, 104);
+    } finally {
+      vi.useRealTimers();
     }
   });
 });
