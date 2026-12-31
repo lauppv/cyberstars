@@ -19,7 +19,7 @@ services:
       # Plain socket inside the box, no TLS: nothing outside it talks to this daemon
       DOCKER_TLS_CERTDIR: ''
     ports:
-      - '${BOX_PORT:-8080}:8080'
+      - '127.0.0.1:${BOX_PORT:-8080}:8080'
     volumes:
       - docker:/var/lib/docker
       # The repo, for its docker-compose.yml and the linux sandbox's build context

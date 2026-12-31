@@ -7,7 +7,8 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: ${DB_NAME}
     ports:
-      - '${DB_PORT:-5432}:5432'
+      # This computer only, unless BIND_ADDRESS says otherwise (.env.example)
+      - '${BIND_ADDRESS:-127.0.0.1}:${DB_PORT:-5432}:5432'
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -52,17 +53,13 @@ services:
       DATABASE_URL: postgresql://${DB_USER}:${DB_PASSWORD}@db:5432/${DB_NAME}
       NODE_ENV: production
       PORT: 8080
-      CODE_RUN_DIR: /tmp/cyberstars-runs
       DOCKER_HOST: ${DOCKER_HOST:-unix:///var/run/docker.sock}
     volumes:
       # Docker socket is required for sandboxed code execution (C, Python, Java, Linux terminal, the web judge).
       # The app spawns docker run commands inside the container via this socket.
       - ${DOCKER_SOCK:-/var/run/docker.sock}:/var/run/docker.sock
-      # Shared directory for code execution, same path on host and in container,
-      # so Docker daemon can resolve bind-mount paths correctly (DooD pattern).
-      - /tmp/cyberstars-runs:/tmp/cyberstars-runs
     ports:
-      - '8080:8080'
+      - '${BIND_ADDRESS:-127.0.0.1}:8080:8080'
 
 volumes:
   pgdata:
