@@ -68,3 +68,23 @@ test('a dropped presence socket leaves a Run Tests going', async ({ authedPage: 
   await dropPresence(page);
   await expect(result).toContainText('Accepted', { timeout: 60_000 });
 });
+
+// The reload ends the Run Tests with its request, so the student isn't refused
+// until the endless loop runs out of time
+test('a reload under an endless Run Tests lets the next run start', async ({
+  authedPage: page,
+}) => {
+  await page.goto('/lesson/python/print');
+  await typeCode(page, 'while True: pass');
+  const graded = page.waitForRequest('**/api/tests/python/print/run');
+  await page.getByRole('button', { name: 'Run Tests' }).click();
+  await graded;
+  await page.waitForTimeout(1500);
+  await page.reload();
+
+  await typeCode(page, 'print("back again")');
+  await page.getByRole('button', { name: '▶ Run' }).last().click();
+  await expect(page.getByTestId('code-output').last()).toContainText('back again', {
+    timeout: 10_000,
+  });
+});
