@@ -2,19 +2,18 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { X } from 'lucide-react';
 import { useTutor } from '../../context/TutorContext';
-import { LoadError } from '../ui/LoadError';
 import { TutorFrame } from './TutorFrame';
 import { loadedTutorPanel, loadTutorPanel } from './tutorPanelCode';
 
 // The tutor's panel, whose code comes in a file of its own: its answers bring the
 // markdown renderer, which a page without the panel may never need. When the file
-// can't be fetched the panel says so, and the page beside it stays as it is
+// can't be fetched the panel says so, and the page beside it stays as it is. There is
+// no button to try again: a browser keeps a failed module until the page reloads
 export function TutorPanelSlot() {
   const { t } = useTranslation();
   const { close } = useTutor()!;
   const [Panel, setPanel] = useState(loadedTutorPanel);
   const [failed, setFailed] = useState(false);
-  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let gone = false;
@@ -25,15 +24,10 @@ export function TutorPanelSlot() {
     return () => {
       gone = true;
     };
-  }, [attempt]);
+  }, []);
 
   if (Panel) return <Panel />;
   if (!failed) return null;
-
-  function retry() {
-    setFailed(false);
-    setAttempt((n) => n + 1);
-  }
 
   return (
     <TutorFrame label={t('tutor.title')} resizeLabel={t('tutor.resize')} onClose={close}>
@@ -49,9 +43,9 @@ export function TutorPanelSlot() {
           <X size={16} strokeWidth={1.75} />
         </button>
       </header>
-      <div className="p-4">
-        <LoadError text={t('tutor.panelFailed')} onRetry={retry} />
-      </div>
+      <p role="alert" className="p-4 text-[13px] text-[var(--error)]">
+        {t('tutor.panelFailed')}
+      </p>
     </TutorFrame>
   );
 }

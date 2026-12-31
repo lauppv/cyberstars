@@ -2031,7 +2031,7 @@
     "placeholder": "Întreabă tutorul",
     "send": "Trimite",
     "earlier": "Arată mesajele anterioare",
-    "panelFailed": "Tutorul nu s-a putut încărca. Încearcă din nou. Dacă tot nu se deschide, salvează ce ai lucrat și reîncarcă pagina.",
+    "panelFailed": "Tutorul nu s-a putut încărca. Salvează ce ai lucrat, apoi reîncarcă pagina.",
     "loadFailed": "Mesajele anterioare nu s-au putut încărca. Închide panoul și deschide-l din nou ca să reîncerci.",
     "cut": "Răspunsul s-a întrerupt.",
     "blocked": "Tutorul nu te poate ajuta cu asta. Încearcă să întrebi altfel.",

@@ -133,8 +133,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const state: SidebarState = user && !user.onboardedAt ? 'closed' : chosen;
 
   // The tutor's code comes in the background, so the panel still opens in a tab
-  // left open across a deploy, whose files are gone by then. One that can't be
-  // fetched now is asked for again when the panel opens
+  // left open across a deploy, whose files are gone by then. When it can't be
+  // fetched, the panel says so once it opens
   useEffect(() => {
     if (!tutorEnabled) return;
     const timer = setTimeout(() => void loadTutorPanel().catch(() => {}), TUTOR_CODE_AFTER_MS);
