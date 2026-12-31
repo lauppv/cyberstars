@@ -1,4 +1,6 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach, type MockInstance } from 'vitest';
+import express from 'express';
+import request from 'supertest';
 import { AppError, errorHandler } from './errors.js';
 import type { Request, Response, NextFunction } from 'express';
 
@@ -38,6 +40,63 @@ describe('errorHandler', () => {
     errorHandler(new Error('oops'), {} as Request, res, vi.fn() as unknown as NextFunction);
     expect(res.status).toHaveBeenCalledWith(500);
     expect(res.json).toHaveBeenCalledWith({ error: 'Internal server error' });
+    expect(spy).toHaveBeenCalledOnce();
     spy.mockRestore();
+  });
+});
+
+describe('errorHandler behind express', () => {
+  const app = express();
+  app.use(express.json({ limit: '1kb' }));
+  app.post('/echo', (req, res) => void res.json(req.body));
+  app.get('/runs/:id', (req, res) => void res.json(req.params.id));
+  app.get('/page', (_req, res) => res.sendFile('/no/such/page.html'));
+  app.get('/upstream', () => {
+    throw Object.assign(new Error('their key is wrong'), { status: 400 });
+  });
+  app.use(errorHandler);
+
+  let log: MockInstance;
+  beforeEach(() => {
+    log = vi.spyOn(console, 'error').mockImplementation(() => {});
+  });
+  afterEach(() => log.mockRestore());
+
+  const post = (body: string) =>
+    request(app).post('/echo').set('Content-Type', 'application/json').send(body);
+
+  it('answers 400 to a body that is not JSON, and logs nothing', async () => {
+    const res = await post('{bad');
+    expect(res.status).toBe(400);
+    expect(res.body).toEqual({ error: 'Invalid request' });
+    expect(log).not.toHaveBeenCalled();
+  });
+
+  it('answers 413 to a body over the limit, and logs nothing', async () => {
+    const res = await post(JSON.stringify({ text: 'x'.repeat(2000) }));
+    expect(res.status).toBe(413);
+    expect(res.body).toEqual({ error: 'The request is too large' });
+    expect(log).not.toHaveBeenCalled();
+  });
+
+  it('answers 415 to a charset it cannot read, and logs nothing', async () => {
+    const res = await post('{}').set('Content-Type', 'application/json; charset=nope');
+    expect(res.status).toBe(415);
+    expect(res.body).toEqual({ error: 'Invalid request' });
+    expect(log).not.toHaveBeenCalled();
+  });
+
+  it('answers 400 to a path with broken percent-encoding, and logs nothing', async () => {
+    const res = await request(app).get('/runs/%E0%A4%A');
+    expect(res.status).toBe(400);
+    expect(res.body).toEqual({ error: 'Invalid request' });
+    expect(log).not.toHaveBeenCalled();
+  });
+
+  it.each(['/page', '/upstream'])('keeps the 500 and the log for %s', async (path) => {
+    const res = await request(app).get(path);
+    expect(res.status).toBe(500);
+    expect(res.body).toEqual({ error: 'Internal server error' });
+    expect(log).toHaveBeenCalledOnce();
   });
 });

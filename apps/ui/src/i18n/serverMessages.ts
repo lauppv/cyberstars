@@ -187,6 +187,8 @@ const RO: Record<string, string> = {
   // anything else
   'Not found': 'Nu există',
   'Invalid request body': 'Cerere invalidă',
+  'Invalid request': 'Cerere invalidă',
+  'The request is too large': 'Cererea e prea mare',
   'Internal server error': 'Eroare pe server. Încearcă din nou.',
   'Something went wrong': 'Ceva n-a mers. Încearcă din nou.',
 };
