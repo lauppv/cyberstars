@@ -876,3 +876,23 @@ model ServerMinute {
   @@index([startedAt])
   @@map("server_minutes")
 }
+
+// How long one Run (kind "run", an embedded sketch's build too) or Run Tests
+// ("tests") took, for the admin page's Runs section: never whose it was, on
+// which lesson or its code. wait_ms is what it waited before it started;
+// compile_ms is null where nothing compiles or, for "tests", where the judge
+// compiles case by case; run_ms is null for a run that didn't compile, took
+// input or was stopped, and for "tests" it is the time to the verdict. Kept
+// RUNS_KEEP_DAYS days.
+model CodeRun {
+  id        Int      @id @default(autoincrement())
+  kind      String   @db.VarChar(10)
+  language  String   @db.VarChar(10)
+  waitMs    Int      @map("wait_ms")
+  compileMs Int?     @map("compile_ms")
+  runMs     Int?     @map("run_ms")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([createdAt])
+  @@map("code_runs")
+}
