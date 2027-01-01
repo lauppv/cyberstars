@@ -288,7 +288,9 @@ describe('liveRun', () => {
     let finishCleanup: (() => void) | undefined;
     execFileMock.mockImplementationOnce((_cmd: string, args: string[], _opts, cb) => {
       expect(args.slice(0, 4)).toEqual(['exec', 'test-container', 'sh', '-c']);
-      expect(args[4]).toMatch(/^kill -9 -1 .*find \/work \/tmp -mindepth 1 -delete/);
+      expect(args[4]).toMatch(
+        /^kill -9 -1 .*find \/work \/tmp \/dev\/shm \/dev\/mqueue -mindepth 1 -delete/,
+      );
       finishCleanup = () =>
         (cb as (e: Error | null, o: string, s: string) => void)(null, 'clean\n', '');
       return { stdin: fakeStdin() };
