@@ -112,3 +112,25 @@ test('an algorithm without a load test shows no runtime', async ({ authedPage: p
   await expect(result).toContainText('Accepted', { timeout: 60_000 });
   await expect(result).not.toContainText('Runtime');
 });
+
+test('a run leaves nothing in its sandbox for the next one (CYB-149)', async ({
+  authedPage: page,
+}) => {
+  await page.goto('/lesson/python/print');
+  const editor = page.locator('.cm-content').last();
+  const output = page.getByTestId('code-output').last();
+  const run = async (code: string) => {
+    await editor.click();
+    await page.keyboard.press('ControlOrMeta+A');
+    await page.keyboard.type(code);
+    await page.getByRole('button', { name: '▶ Run' }).last().click();
+  };
+
+  // A file in /tmp, which nothing emptied, and one in /work whose name starts
+  // with a dot, which the wipe before a run left
+  await run('open("/tmp/left", "w").write("x"); open(".left", "w").write("x"); print("wrote")');
+  await expect(output).toContainText('wrote', { timeout: 30_000 });
+
+  await run('import os; print("left:", os.listdir("/tmp"), os.path.exists(".left"))');
+  await expect(output).toContainText('left: [] False', { timeout: 30_000 });
+});
