@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import request from 'supertest';
@@ -156,8 +156,9 @@ function memorySessions(store: ReturnType<typeof memoryStore>) {
 
 function setup({
   limitsInTests = false,
+  proxied = false,
   account,
-}: { limitsInTests?: boolean; account?: (user: Row) => unknown } = {}) {
+}: { limitsInTests?: boolean; proxied?: boolean; account?: (user: Row) => unknown } = {}) {
   const store = memoryStore();
   const sessions = memorySessions(store);
   const sendResetCode = vi.fn().mockResolvedValue(undefined);
@@ -185,6 +186,8 @@ function setup({
     limiter: makeLimiter(() => !limitsInTests),
   });
   const app = express();
+  // behind one proxy, so a test can come from several addresses (X-Forwarded-For)
+  if (proxied) app.set('trust proxy', 1);
   app.use(express.json());
   app.use(cookieParser());
   app.use('/auth', auth.router);
@@ -720,20 +723,287 @@ describe('POST /reset-password', () => {
   });
 });
 
-describe('the sign-in limit', () => {
-  it('allows ten tries in 15 minutes per address', async () => {
+// Passwords are hashed and checked one at a time, so a burst of logins leaves
+// the server's only thread free between two of them (CYB-152)
+describe('a burst of logins', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('checks one password at a time, and goes on after one that fails', async () => {
+    const { app } = setup();
+    await signUp(app);
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    let running = 0;
+    let most = 0;
+    let checks = 0;
+    vi.spyOn(bcrypt, 'compare').mockImplementation(async (password) => {
+      const first = ++checks === 1;
+      most = Math.max(most, ++running);
+      await new Promise((done) => setTimeout(done, 5));
+      running--;
+      if (first) throw new Error('broken');
+      return password === ADA.password;
+    });
+    const answers = await Promise.all(
+      Array.from({ length: 8 }, () =>
+        request(app).post('/auth/login').send({ email: ADA.email, password: ADA.password }),
+      ),
+    );
+    expect(answers.map((res) => res.status).sort()).toEqual([...Array(7).fill(200), 500]);
+    expect(checks).toBe(8);
+    expect(most).toBe(1);
+  });
+});
+
+// Each kind of request has a limit of its own (CYB-152)
+describe('the limits', () => {
+  const TOO_MANY = { error: 'Too many attempts, try again later' };
+  const student = (n: number) => ({
+    name: `Student ${n}`,
+    email: `student${n}@test.com`,
+    password: 'secret123',
+  });
+  // `from` is the address it comes from, for an app set up as `proxied`
+  const login = (app: express.Express, email: string, password: string, from?: string) => {
+    const req = request(app).post('/auth/login');
+    if (from) void req.set('X-Forwarded-For', from);
+    return req.send({ email, password });
+  };
+  const statuses = async (count: number, ask: (i: number) => PromiseLike<request.Response>) => {
+    const seen = [];
+    for (let i = 0; i < count; i++) seen.push((await ask(i)).status);
+    return seen;
+  };
+
+  // A password is hashed cheaply here: the tests below sign in hundreds of
+  // times, which at the real cost takes most of a minute
+  const hash = bcrypt.hash.bind(bcrypt);
+  const hashSync = bcrypt.hashSync.bind(bcrypt);
+  beforeEach(() => {
+    vi.spyOn(bcrypt, 'hash').mockImplementation((password) => hash(password, 4));
+    vi.spyOn(bcrypt, 'hashSync').mockImplementation((password) => hashSync(password, 4));
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('lets a class sign up and sign in from one address', async () => {
     const { app } = setup({ limitsInTests: true });
-    const tries = [];
-    for (let i = 0; i < 11; i++) {
-      tries.push(
-        (await request(app).post('/auth/login').send({ email: ADA.email, password: 'x' })).status,
-      );
-    }
-    expect(tries).toEqual([...Array(10).fill(401), 429]);
-    const res = await request(app).post('/auth/signup').send(ADA);
+    const signUps = await statuses(30, (i) => request(app).post('/auth/signup').send(student(i)));
+    expect(signUps).toEqual(Array(30).fill(200));
+    const logins = await statuses(30, (i) =>
+      request(app)
+        .post('/auth/login')
+        .send({ email: student(i).email, password: student(i).password }),
+    );
+    expect(logins).toEqual(Array(30).fill(200));
+  });
+
+  it('takes sixty sign-ups an hour per address, and a login after them', async () => {
+    const { app } = setup({ limitsInTests: true });
+    // a form with a mistake in it takes no turn
+    const mistyped = await statuses(61, () =>
+      request(app)
+        .post('/auth/signup')
+        .send({ ...ADA, password: 'x' }),
+    );
+    expect(mistyped).toEqual(Array(61).fill(400));
+    // a taken email does
+    await signUp(app);
+    const taken = await statuses(59, () => request(app).post('/auth/signup').send(ADA));
+    expect(taken).toEqual(Array(59).fill(409));
+    const res = await request(app).post('/auth/signup').send(student(1));
     expect(res.status).toBe(429);
-    expect(res.body).toEqual({ error: 'Too many attempts, try again later' });
+    expect(res.body).toEqual(TOO_MANY);
+    expect(res.headers['ratelimit-policy']).toBe('60;w=3600');
+    await request(app).post('/auth/login').send({ email: ADA.email, password: 'x' }).expect(401);
+  });
+
+  it('takes a hundred failed logins per address, whatever the emails', async () => {
+    const { app } = setup({ limitsInTests: true });
+    await signUp(app);
+    const tries = await statuses(100, (i) => login(app, `nobody${i}@test.com`, 'x'));
+    expect(tries).toEqual(Array(100).fill(401));
+    // the address gets no login now, with the right password either
+    const res = await login(app, ADA.email, ADA.password);
+    expect(res.status).toBe(429);
+    expect(res.body).toEqual(TOO_MANY);
+    expect(res.headers['ratelimit-policy']).toBe('100;w=900');
+    // sign-up has its own limit
+    await request(app).post('/auth/signup').send(student(1)).expect(200);
+  });
+
+  it("doesn't count the right passwords as failed, and takes three hundred logins", async () => {
+    const { app } = setup({ limitsInTests: true });
+    await signUp(app);
+    const logins = await statuses(300, () => login(app, ADA.email, ADA.password));
+    expect(logins).toEqual(Array(300).fill(200));
+    const res = await login(app, ADA.email, ADA.password);
+    expect(res.status).toBe(429);
+    expect(res.body).toEqual(TOO_MANY);
+    expect(res.headers['ratelimit-policy']).toBe('300;w=900');
+  });
+
+  // Ten failed logins on the email from each of ten addresses
+  const failFromTenAddresses = async (app: express.Express, email: string) => {
+    for (let a = 0; a < 10; a++) {
+      const tries = await statuses(10, () => login(app, email, 'wrong', `10.0.1.${a}`));
+      expect(tries).toEqual(Array(10).fill(401));
+    }
+  };
+
+  it('refuses an email after ten failed logins from one address, there alone', async () => {
+    const { app } = setup({ limitsInTests: true, proxied: true });
+    await signUp(app);
+    await signUp(app, student(1));
+    await statuses(10, () => login(app, ADA.email, 'wrong', '10.0.1.1'));
+    // the right password too
+    const res = await login(app, ADA.email, ADA.password, '10.0.1.1');
+    expect(res.status).toBe(429);
+    expect(res.body).toEqual(TOO_MANY);
     expect(res.headers['ratelimit-policy']).toBe('10;w=900');
+    // another account signs in from there, and the owner from elsewhere,
+    // however long the stranger goes on
+    await login(app, student(1).email, student(1).password, '10.0.1.1').expect(200);
+    await statuses(150, () => login(app, ADA.email, 'wrong', '10.0.1.1'));
+    await login(app, ADA.email, ADA.password, '10.0.2.1').expect(200);
+  });
+
+  it('takes one IPv6 block as one address', async () => {
+    const { app } = setup({ limitsInTests: true, proxied: true });
+    await statuses(10, (i) => login(app, ADA.email, 'wrong', `2001:db8:1:1::${i + 1}`));
+    await login(app, ADA.email, 'wrong', '2001:db8:1:1::ff').expect(429);
+    await login(app, ADA.email, 'wrong', '2001:db9:1:1::1').expect(401);
+  });
+
+  it('refuses an email after a hundred failed logins from all addresses together', async () => {
+    const { app, sendResetCode } = setup({ limitsInTests: true, proxied: true });
+    await signUp(app);
+    await failFromTenAddresses(app, ADA.email);
+    // from an address that never failed
+    const res = await login(app, ADA.email, ADA.password, '10.0.2.1');
+    expect(res.status).toBe(429);
+    expect(res.body).toEqual(TOO_MANY);
+    expect(res.headers['ratelimit-policy']).toBe('100;w=900');
+    // a reset lets the owner in
+    await request(app).post('/auth/forgot-password').send({ email: ADA.email }).expect(200);
+    await request(app)
+      .post('/auth/reset-password')
+      .send({ email: ADA.email, code: sentCode(sendResetCode), password: 'newpass1' })
+      .expect(200);
+    await login(app, ADA.email, 'newpass1', '10.0.2.1').expect(200);
+  });
+
+  it('answers the same for an email with no account', async () => {
+    const { app } = setup({ limitsInTests: true, proxied: true });
+    await failFromTenAddresses(app, 'nobody@test.com');
+    const here = await login(app, 'nobody@test.com', 'wrong', '10.0.1.0');
+    const elsewhere = await login(app, 'nobody@test.com', 'wrong', '10.0.2.1');
+    for (const res of [here, elsewhere]) {
+      expect(res.status).toBe(429);
+      expect(res.body).toEqual(TOO_MANY);
+    }
+  });
+
+  it('counts an email however it is typed', async () => {
+    const { app } = setup({ limitsInTests: true });
+    await signUp(app);
+    await statuses(10, () => login(app, ADA.email, 'wrong'));
+    await login(app, ` ${ADA.email.toUpperCase()} `, ADA.password).expect(429);
+  });
+
+  it('keeps nine failed logins from locking the account', async () => {
+    const { app } = setup({ limitsInTests: true });
+    await signUp(app);
+    await statuses(9, () => login(app, ADA.email, 'wrong'));
+    await login(app, ADA.email, ADA.password).expect(200);
+    // the right one didn't count: one more wrong try is the tenth
+    await login(app, ADA.email, 'wrong').expect(401);
+    await login(app, ADA.email, ADA.password).expect(429);
+  });
+
+  it('counts no login the server failed to answer', async () => {
+    const { app, store } = setup({ limitsInTests: true });
+    await signUp(app);
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const down = vi.spyOn(store, 'findLogin').mockRejectedValue(new Error('database down'));
+    const tries = await statuses(100, () => login(app, ADA.email, ADA.password));
+    expect(tries).toEqual(Array(100).fill(500));
+    down.mockRestore();
+    await login(app, ADA.email, ADA.password).expect(200);
+  });
+
+  it("keeps a refused email's tries and badly formed ones off the address", async () => {
+    const { app } = setup({ limitsInTests: true });
+    await signUp(app);
+    await statuses(10, () => login(app, 'nobody@test.com', 'wrong'));
+    const refused = await statuses(60, () => login(app, 'nobody@test.com', 'wrong'));
+    expect(refused).toEqual(Array(60).fill(429));
+    const malformed = await statuses(60, () => login(app, 'not an email', 'wrong'));
+    expect(malformed).toEqual(Array(60).fill(400));
+    await login(app, ADA.email, ADA.password).expect(200);
+  });
+
+  it('still sends a reset code to a refused email, and the reset lets it sign in', async () => {
+    const { app, sendResetCode } = setup({ limitsInTests: true });
+    await signUp(app);
+    await statuses(10, () => login(app, ADA.email, 'wrong'));
+    await login(app, ADA.email, ADA.password).expect(429);
+
+    await request(app).post('/auth/forgot-password').send({ email: ADA.email }).expect(200);
+    await request(app)
+      .post('/auth/reset-password')
+      .send({ email: ADA.email, code: sentCode(sendResetCode), password: 'newpass1' })
+      .expect(200);
+    await login(app, ADA.email, 'newpass1').expect(200);
+  });
+
+  it('keeps a refused email refused after a reset that failed', async () => {
+    const { app } = setup({ limitsInTests: true });
+    await signUp(app);
+    await statuses(10, () => login(app, ADA.email, 'wrong'));
+    await request(app).post('/auth/forgot-password').send({ email: ADA.email }).expect(200);
+    await request(app)
+      .post('/auth/reset-password')
+      .send({ email: ADA.email, code: '000000', password: 'newpass1' })
+      .expect(400);
+    await login(app, ADA.email, ADA.password).expect(429);
+  });
+
+  it('stops a flood of forgot, of reset and of confirm, each by itself', async () => {
+    const { app } = setup({ limitsInTests: true });
+    const forgot = (i: number) =>
+      request(app)
+        .post('/auth/forgot-password')
+        .send({ email: `nobody${i}@test.com` });
+    const reset = () =>
+      request(app)
+        .post('/auth/reset-password')
+        .send({ email: 'nobody@test.com', code: '123456', password: 'newpass1' });
+    const confirm = () =>
+      request(app)
+        .post('/auth/confirm-email')
+        .send({ token: 'a'.repeat(43) });
+
+    expect(await statuses(30, forgot)).toEqual(Array(30).fill(200));
+    const refused = await forgot(30);
+    expect(refused.status).toBe(429);
+    expect(refused.body).toEqual(TOO_MANY);
+    expect(refused.headers['ratelimit-policy']).toBe('30;w=900');
+
+    expect(await statuses(30, reset)).toEqual(Array(30).fill(400));
+    expect((await reset()).headers['ratelimit-policy']).toBe('30;w=900');
+    await reset().expect(429);
+
+    expect(await statuses(60, confirm)).toEqual(Array(60).fill(400));
+    const late = await confirm();
+    expect(late.status).toBe(429);
+    expect(late.headers['ratelimit-policy']).toBe('60;w=900');
+
+    // none of them took a login's or a sign-up's turn
+    await login(app, ADA.email, 'x').expect(401);
+    await request(app).post('/auth/signup').send(ADA).expect(200);
   });
 
   it("follows the app's rule for tests", async () => {
