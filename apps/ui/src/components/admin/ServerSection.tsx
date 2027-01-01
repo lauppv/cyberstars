@@ -10,6 +10,7 @@ import {
 } from '@cyberstars/shared/server';
 import { getServerHealth } from '../../services/adminService';
 import { ServerChart, type ServerField } from './ServerChart';
+import { ServerRangeButtons } from './ServerRangeButtons';
 
 // How the server did over the last day, week or 30 days (CYB-148), measured by
 // the API itself once a minute: what it counted, then a chart per measure. It
@@ -96,22 +97,7 @@ export function ServerSection({ className, reload }: { className: string; reload
     <section className={className}>
       <div className="flex items-center justify-between mb-1 gap-3">
         <h2 className="text-[14px] font-semibold">{t('admin.server.title')}</h2>
-        <div className="flex gap-1" role="group" aria-label={t('admin.range')}>
-          {SERVER_RANGES.map((r) => (
-            <button
-              key={r}
-              onClick={() => setRange(r)}
-              aria-pressed={range === r}
-              className={`px-2.5 py-1 rounded-[var(--radius-sm)] text-[12px] border cursor-pointer transition ${
-                range === r
-                  ? 'border-[var(--accent)] text-[var(--text)]'
-                  : 'border-[var(--border)] text-[var(--text3)] hover:text-[var(--text2)]'
-              }`}
-            >
-              {t(`admin.server.range${r}`)}
-            </button>
-          ))}
-        </div>
+        <ServerRangeButtons range={range} onPick={setRange} />
       </div>
       <p className="mt-0 mb-4 text-[11px] text-[var(--text3)]">{t('admin.server.hint')}</p>
 
