@@ -11,6 +11,10 @@ const mockService = {
   workLangs: vi.fn(),
 };
 vi.mock('../services/projects.service.js', () => mockService);
+const mockNoteRun = vi.fn();
+vi.mock('../services/run-times.service.js', () => ({
+  noteRun: (...args: unknown[]) => mockNoteRun(...args),
+}));
 const mockRunProjectTests = vi.fn();
 vi.mock('../services/lesson-tests.service.js', () => ({
   runProjectTests: (...a: unknown[]) => mockRunProjectTests(...a),
@@ -108,6 +112,10 @@ describe('runTests', () => {
       expect.any(AbortSignal),
     );
     expect(mockService.complete).toHaveBeenCalledWith(7, 'python', 'library-desk');
+    expect(mockNoteRun).toHaveBeenCalledWith(
+      { userId: 7 },
+      expect.objectContaining({ kind: 'tests', language: 'python', waitMs: 0 }),
+    );
     expect(res.json).toHaveBeenCalledWith({ status: 'passed' });
   });
 

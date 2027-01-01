@@ -6,6 +6,9 @@ import { AppError } from '@cyberstars-framework/server-kit/errors';
 import { guestIpOf } from './terminal.controller.js';
 import { requestSignal, requestWaitKey } from './runs.controller.js';
 import { guestKey } from '../services/guest-id.js';
+import { noteRun } from '../services/run-times.service.js';
+import { timeLines } from '../services/run-waits.js';
+import { languageOf } from '../runtimes/registry.js';
 import { codeLanguageOf, type CodeLanguage } from '@cyberstars/shared/constants';
 
 // Same owner keyspace as the editor's WebSocket runs (ws-run.ts), so a test run
@@ -20,16 +23,28 @@ export async function runTests(req: Request, res: Response, next: NextFunction) 
   try {
     const courseKey = req.params.courseKey as string;
     const lessonSlug = req.params.lessonSlug as string;
-    const result = await runLessonTests(
-      resolveOwnerKey(req)!,
-      courseKey,
-      lessonSlug,
-      req.body.code,
-      req.body.lang,
-      req.body.language,
-      guestIpOf(req),
-      requestWaitKey(req),
-      signal,
+    const { result, waitMs, totalMs } = await timeLines(() =>
+      runLessonTests(
+        resolveOwnerKey(req)!,
+        courseKey,
+        lessonSlug,
+        req.body.code,
+        req.body.lang,
+        req.body.language,
+        guestIpOf(req),
+        requestWaitKey(req),
+        signal,
+      ),
+    );
+    noteRun(
+      { userId: req.user?.id ?? null, lesson: { courseKey, lessonSlug } },
+      {
+        kind: 'tests',
+        language: languageOf(codeLanguageOf(courseKey, req.body.language)),
+        waitMs,
+        compileMs: null,
+        runMs: totalMs - waitMs,
+      },
     );
     // Completion is server-authoritative: only a judge-confirmed pass marks the
     // lesson complete, and only for a logged-in user (guests have no progress).

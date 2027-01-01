@@ -15,6 +15,10 @@ const mockGetForUser = vi.fn();
 vi.mock('../services/lesson-tests.service.js', () => ({
   runLessonTests: (...args: unknown[]) => mockRunLessonTests(...args),
 }));
+const mockNoteRun = vi.fn();
+vi.mock('../services/run-times.service.js', () => ({
+  noteRun: (...args: unknown[]) => mockNoteRun(...args),
+}));
 vi.mock('../services/progress.service.js', () => ({
   markComplete: (...args: unknown[]) => mockMarkComplete(...args),
 }));
@@ -92,6 +96,29 @@ describe('runTests', () => {
 
     expect(mockMarkComplete).not.toHaveBeenCalled();
     expect(res.json).toHaveBeenCalledWith({ status: 'passed' });
+  });
+
+  it('notes how long the verdict took, in the language the code ran in', async () => {
+    mockRunLessonTests.mockResolvedValue({ status: 'failed' });
+    const params = { courseKey: 'algo-trees-graphs', lessonSlug: 'max-depth' };
+    const body = { code: 'x', lang: 'en', language: 'java' };
+    await ctrl.runTests(mockReq({ params, body, cookies: { guestId: GUEST } }), mockRes(), next);
+    expect(mockNoteRun).toHaveBeenCalledWith(
+      { userId: null, lesson: params },
+      {
+        kind: 'tests',
+        language: 'java',
+        waitMs: 0,
+        compileMs: null,
+        runMs: expect.any(Number),
+      },
+    );
+  });
+
+  it('notes nothing for a run with no verdict', async () => {
+    mockRunLessonTests.mockRejectedValue(new Error('busy'));
+    await ctrl.runTests(mockReq(), mockRes(), next);
+    expect(mockNoteRun).not.toHaveBeenCalled();
   });
 
   it('ends the run and answers nothing once the page is gone', async () => {
