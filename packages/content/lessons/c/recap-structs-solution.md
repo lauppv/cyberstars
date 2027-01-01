@@ -31,7 +31,7 @@ int main(void) {
     scanf("%d", &n);
     for (int i = 0; i < n; i++) {
         char name[50], phone[20];
-        scanf("%s %s", name, phone);
+        scanf("%49s %19s", name, phone);
         add_contact(book, &count, name, phone);
     }
 
@@ -39,7 +39,7 @@ int main(void) {
     scanf("%d", &q);
     for (int i = 0; i < q; i++) {
         char query[50];
-        scanf("%s", query);
+        scanf("%49s", query);
         find_contact(book, count, query);
     }
 

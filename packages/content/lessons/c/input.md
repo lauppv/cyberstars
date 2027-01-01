@@ -69,7 +69,27 @@ The user types two numbers separated by space (or Enter), scanf reads both. Noti
 
 ---
 
-But what if we want to read a full line with spaces? **scanf("%s")** stops at the first space, so if the user types Dennis Ritchie, scanf only reads Dennis. For full lines, we use **fgets**
+To read a single word, use **%s** with a **width**, the number between % and s
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    char name[64];
+
+    printf("First name: ");
+    scanf("%63s", name);
+
+    printf("Hello %s\n", name);
+    return 0;
+}
+```
+
+The width is the size of the array minus one: at most 63 characters from the keyboard, and the last place stays free for **\0**, the character that ends every string. Without a width, a longer word is written past the end of the array, over whatever is next to it in memory
+
+---
+
+But what if we want to read a full line with spaces? **%63s** stops at the first space, so if the user types Dennis Ritchie, scanf only reads Dennis. For full lines, we use **fgets**
 
 ```c
 #include <stdio.h>
@@ -91,7 +111,7 @@ fgets takes three arguments:
 - **sizeof(name)**: the maximum number of characters to read (prevents a buffer overflow!)
 - **stdin**: read from standard input (the keyboard)
 
-Unlike scanf, fgets is **safe**: it will never write more characters than the buffer can hold. This is why fgets is preferred over scanf for reading strings in real C programs
+Unlike scanf without a width, fgets is **safe**: it will never write more characters than the buffer can hold. This is why fgets is preferred over scanf for reading strings in real C programs
 
 One small catch: fgets keeps the newline character (**\n**) at the end. To remove it
 

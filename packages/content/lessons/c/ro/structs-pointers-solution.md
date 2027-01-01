@@ -20,7 +20,7 @@ void retrage(struct ContOre *cont, int ore) {
 
 int main(void) {
     struct ContOre cont;
-    scanf("%s", cont.proprietar);
+    scanf("%49s", cont.proprietar);
     scanf("%d", &cont.sold);
 
     for (int i = 0; i < 3; i++) {

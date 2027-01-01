@@ -4,7 +4,7 @@
 
 int main(void) {
     char parola[64];
-    scanf("%s", parola);
+    scanf("%63s", parola);
 
     int are_lungime = strlen(parola) >= 8;
     int are_litera_mare = 0;

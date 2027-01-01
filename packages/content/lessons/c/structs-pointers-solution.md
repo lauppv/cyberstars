@@ -20,7 +20,7 @@ void withdraw(struct HourAccount *acc, int hours) {
 
 int main(void) {
     struct HourAccount acc;
-    scanf("%s", acc.owner);
+    scanf("%49s", acc.owner);
     scanf("%d", &acc.balance);
 
     for (int i = 0; i < 3; i++) {

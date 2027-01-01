@@ -42,7 +42,7 @@ int main(void) {
     for (int i = 0; i < n; i++) {
         char title[100];
         int code;
-        scanf("%s %d", title, &code);
+        scanf("%99s %d", title, &code);
         tasks[i] = create_task(title);
         update_status(tasks[i], (Status)code);
     }
