@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useId, useRef, useSyncExternalStore } from 'react';
 import { ApiClientError } from '../services/apiClient';
 import { isRunWaiting } from '../services/runsService';
 
@@ -57,7 +57,7 @@ const ASK_EVERY_MS = 1000;
 
 // A Run Tests still without its verdict after this long says so on the notice,
 // so the student isn't left looking at a button (`slowAfterMs`)
-export const SLOW_RUN_MS = 3000;
+const SLOW_RUN_MS = 3000;
 
 // Run Tests and terminal commands answer only once they're done, so while one
 // hasn't, the page asks the server every second whether it's waiting in a line,
@@ -118,4 +118,24 @@ export async function withRunWait<T>(
     clearTimeout(timer);
     clearTimeout(slowTimer);
   }
+}
+
+// A page's Run Tests: `withRunWait` with its own entry on the notice, which
+// says when the run is slow. The entry goes with the page, and a run that
+// outlives it shows nothing on the next one.
+export function useTestsWait() {
+  const runner = useId();
+  const left = useRef(false);
+  useEffect(() => {
+    left.current = false;
+    return () => {
+      left.current = true;
+      setRunWait(runner, null);
+    };
+  }, [runner]);
+  return useCallback(
+    <T>(send: (runId: string) => Promise<T>, retry: () => void): Promise<T> =>
+      withRunWait(runner, send, retry, () => left.current, SLOW_RUN_MS),
+    [runner],
+  );
 }

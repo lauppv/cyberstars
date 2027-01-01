@@ -7,7 +7,6 @@ import {
   useCallback,
   useRef,
   useMemo,
-  useId,
   type CSSProperties,
 } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -71,7 +70,7 @@ import { useResizeSplit } from '../hooks/useResizeSplit';
 import { useDevMode } from '../hooks/useDevMode';
 import { DevModeWindow } from '../components/layout/DevModeWindow';
 import { useSubmissions } from '../hooks/useSubmissions';
-import { setRunWait, SLOW_RUN_MS, withRunWait } from '../hooks/useRunWait';
+import { useTestsWait } from '../hooks/useRunWait';
 import type { LessonMeta, RunLesson } from '@cyberstars/shared/lesson';
 import type { RunTestsResponse } from '@cyberstars/shared/tests';
 import type { TerminalTestResult } from '@cyberstars/shared/terminal';
@@ -254,7 +253,7 @@ export function LessonPage() {
   const [isTesting, setIsTesting] = useState(false);
   // Run Tests' entry in the notice about a run waiting for a sandbox, and the
   // run its Try again starts
-  const testsRunner = useId();
+  const waitForTests = useTestsWait();
   const runTestsRef = useRef<() => Promise<void>>(async () => {});
   const [testsError, setTestsError] = useState<string | null>(null);
   const [terminalTestResult, setTerminalTestResult] = useState<TerminalTestResult | null>(null);
@@ -653,12 +652,9 @@ export function LessonPage() {
     setTestsError(null);
     try {
       const lang = i18n.language === 'ro' ? 'ro' : 'en';
-      const results = await withRunWait(
-        testsRunner,
+      const results = await waitForTests(
         (runId) => testsService.runTests(category, lesson, userCode, lang, shownLanguage, runId),
         () => void runTestsRef.current(),
-        undefined,
-        SLOW_RUN_MS,
       );
       setTestResults(results);
       setFailedRuns((n) => (results.status === 'passed' ? 0 : n + 1));
@@ -703,12 +699,11 @@ export function LessonPage() {
     refreshGamification,
     autoSave,
     addSubmission,
-    testsRunner,
+    waitForTests,
   ]);
   useEffect(() => {
     runTestsRef.current = handleRunTests;
   }, [handleRunTests]);
-  useEffect(() => () => setRunWait(testsRunner, null), [testsRunner]);
 
   // Terminal (Linux) judge: validates sandbox state against the live session
   // container (no code; the student's typed commands built the state). Same

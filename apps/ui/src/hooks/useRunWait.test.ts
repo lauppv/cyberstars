@@ -7,7 +7,8 @@ vi.mock('../services/runsService', () => ({
   isRunWaiting: (...a: unknown[]) => mockIsRunWaiting(...a),
 }));
 
-const { dismissBusy, isBusy, setRunWait, useRunWait, withRunWait } = await import('./useRunWait');
+const { dismissBusy, isBusy, setRunWait, useRunWait, useTestsWait, withRunWait } =
+  await import('./useRunWait');
 
 beforeEach(() => {
   mockIsRunWaiting.mockReset();
@@ -230,6 +231,52 @@ describe('withRunWait', () => {
 
     await act(async () => {
       turnAway();
+      await expect(run).rejects.toBe(busy);
+    });
+    expect(result.current).toBeNull();
+  });
+});
+
+describe('useTestsWait', () => {
+  // A page's Run Tests that hasn't answered yet
+  const startTests = () => {
+    const page = renderHook(() => useTestsWait(), { reactStrictMode: true });
+    let turnAway: (err: Error) => void = () => {};
+    const run = page.result.current(
+      () => new Promise<void>((_, reject) => (turnAway = reject)),
+      () => {},
+    );
+    return { page, run, turnAway: (err: Error) => turnAway(err) };
+  };
+
+  it('says the tests still run after 3 seconds, until the page is left', async () => {
+    vi.useFakeTimers();
+    const { result } = renderHook(() => useRunWait());
+    mockIsRunWaiting.mockResolvedValue({ waiting: false });
+    const { page } = startTests();
+    await act(() => vi.advanceTimersByTimeAsync(3000));
+    expect(result.current).toEqual({ kind: 'slow' });
+    act(() => page.unmount());
+    expect(result.current).toBeNull();
+    await act(() => vi.advanceTimersByTimeAsync(3000));
+    expect(result.current).toBeNull();
+  });
+
+  it('shows nothing on the next page when it is left before that', async () => {
+    vi.useFakeTimers();
+    const { result } = renderHook(() => useRunWait());
+    mockIsRunWaiting.mockResolvedValue({ waiting: false });
+    const { page, run, turnAway } = startTests();
+    await act(() => vi.advanceTimersByTimeAsync(1000));
+    act(() => page.unmount());
+    await act(() => vi.advanceTimersByTimeAsync(5000));
+    expect(result.current).toBeNull();
+    const busy = new ApiClientError(
+      503,
+      'The judge is busy right now, please try again in a moment',
+    );
+    await act(async () => {
+      turnAway(busy);
       await expect(run).rejects.toBe(busy);
     });
     expect(result.current).toBeNull();

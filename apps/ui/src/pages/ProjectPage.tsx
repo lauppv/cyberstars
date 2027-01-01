@@ -1,7 +1,6 @@
 import {
   useCallback,
   useEffect,
-  useId,
   useMemo,
   useRef,
   useState,
@@ -31,7 +30,7 @@ import { RunButton } from '../components/code/RunButton';
 import { TerminalPanel } from '../components/terminal/TerminalPanel';
 import { confirmLeave } from '../components/terminal/files/leaveGuard';
 import { ResultPanel } from '../components/judge/ResultPanel';
-import { setRunWait, SLOW_RUN_MS, withRunWait } from '../hooks/useRunWait';
+import { useTestsWait } from '../hooks/useRunWait';
 import { useAuth } from '../context/AuthContext';
 import { useTutor } from '../context/TutorContext';
 import { TutorFace } from '../components/tutor/TutorFace';
@@ -332,7 +331,7 @@ function ProjectView({
   const [results, setResults] = useState<RunTestsResponse | null>(null);
   const [testing, setTesting] = useState(false);
   const [testsError, setTestsError] = useState<string | null>(null);
-  const testsRunner = useId();
+  const waitForTests = useTestsWait();
   const runTestsRef = useRef<() => Promise<void>>(async () => {});
   const bandRef = useRef<HTMLDivElement>(null);
   const workspaceRef = useRef<HTMLDivElement>(null);
@@ -413,7 +412,6 @@ function ProjectView({
       live = false;
     };
   }, [user, project]);
-  useEffect(() => () => setRunWait(testsRunner, null), [testsRunner]);
 
   const retry = () => {
     setFailed(false);
@@ -450,12 +448,9 @@ function ProjectView({
     setTesting(true);
     setTestsError(null);
     try {
-      const verdict = await withRunWait(
-        testsRunner,
+      const verdict = await waitForTests(
         (runId) => projectsService.runTests(project.language, project.slug, code, shownLang, runId),
         () => void runTestsRef.current(),
-        undefined,
-        SLOW_RUN_MS,
       );
       setResults(verdict);
       passed(verdict.status === 'passed');
