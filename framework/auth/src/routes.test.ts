@@ -156,8 +156,9 @@ function memorySessions(store: ReturnType<typeof memoryStore>) {
 
 function setup({
   limitsInTests = false,
+  proxied = false,
   account,
-}: { limitsInTests?: boolean; account?: (user: Row) => unknown } = {}) {
+}: { limitsInTests?: boolean; proxied?: boolean; account?: (user: Row) => unknown } = {}) {
   const store = memoryStore();
   const sessions = memorySessions(store);
   const sendResetCode = vi.fn().mockResolvedValue(undefined);
@@ -185,6 +186,8 @@ function setup({
     limiter: makeLimiter(() => !limitsInTests),
   });
   const app = express();
+  // behind one proxy, so a test can come from several addresses (X-Forwarded-For)
+  if (proxied) app.set('trust proxy', 1);
   app.use(express.json());
   app.use(cookieParser());
   app.use('/auth', auth.router);
@@ -728,8 +731,12 @@ describe('the limits', () => {
     email: `student${n}@test.com`,
     password: 'secret123',
   });
-  const login = (app: express.Express, email: string, password: string) =>
-    request(app).post('/auth/login').send({ email, password });
+  // `from` is the address it comes from, for an app set up as `proxied`
+  const login = (app: express.Express, email: string, password: string, from?: string) => {
+    const req = request(app).post('/auth/login');
+    if (from) void req.set('X-Forwarded-For', from);
+    return req.send({ email, password });
+  };
   const statuses = async (count: number, ask: (i: number) => PromiseLike<request.Response>) => {
     const seen = [];
     for (let i = 0; i < count; i++) seen.push((await ask(i)).status);
@@ -793,6 +800,47 @@ describe('the limits', () => {
     expect(res.status).toBe(429);
     expect(res.body).toEqual(TOO_MANY);
     expect(res.headers['ratelimit-policy']).toBe('300;w=900');
+  });
+
+  it('refuses an email after ten failed logins from any addresses', async () => {
+    const { app } = setup({ limitsInTests: true, proxied: true });
+    await signUp(app);
+    await signUp(app, student(1));
+    const tries = await statuses(10, (i) => login(app, ADA.email, 'wrong', `10.0.1.${i}`));
+    expect(tries).toEqual(Array(10).fill(401));
+    // the right password too, from an address that never failed
+    const res = await login(app, ADA.email, ADA.password, '10.0.2.1');
+    expect(res.status).toBe(429);
+    expect(res.body).toEqual(TOO_MANY);
+    expect(res.headers['ratelimit-policy']).toBe('10;w=900');
+    // another account signs in, from an address that failed on this one too
+    await login(app, student(1).email, student(1).password, '10.0.1.0').expect(200);
+  });
+
+  it('answers the same for an email with no account', async () => {
+    const { app } = setup({ limitsInTests: true, proxied: true });
+    const tries = await statuses(10, (i) => login(app, 'nobody@test.com', 'wrong', `10.0.1.${i}`));
+    expect(tries).toEqual(Array(10).fill(401));
+    const res = await login(app, 'nobody@test.com', 'wrong', '10.0.2.1');
+    expect(res.status).toBe(429);
+    expect(res.body).toEqual(TOO_MANY);
+  });
+
+  it('counts an email however it is typed', async () => {
+    const { app } = setup({ limitsInTests: true });
+    await signUp(app);
+    await statuses(10, () => login(app, ADA.email, 'wrong'));
+    await login(app, ` ${ADA.email.toUpperCase()} `, ADA.password).expect(429);
+  });
+
+  it('keeps nine failed logins from locking the account', async () => {
+    const { app } = setup({ limitsInTests: true });
+    await signUp(app);
+    await statuses(9, () => login(app, ADA.email, 'wrong'));
+    await login(app, ADA.email, ADA.password).expect(200);
+    // the right one didn't count: one more wrong try is the tenth
+    await login(app, ADA.email, 'wrong').expect(401);
+    await login(app, ADA.email, ADA.password).expect(429);
   });
 
   it('stops a flood of forgot, of reset and of confirm, each by itself', async () => {

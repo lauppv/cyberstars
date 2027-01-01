@@ -203,6 +203,9 @@ const LIMIT_WINDOW_MS = 15 * 60 * 1000;
 // login at all until the window ends, so it holds a class's typos: thirty
 // students with three wrong tries each
 const FAILED_LOGINS_PER_ADDRESS = 100;
+// Failed logins on one email, from all addresses together: what a guesser
+// with many addresses gets
+const FAILED_LOGINS_PER_ACCOUNT = 10;
 // Every login checks a password, which keeps the server busy for a moment, so
 // the right ones have a ceiling too, far above a class's
 const LOGINS_PER_ADDRESS = 300;
@@ -469,6 +472,18 @@ export function createAuth<
     message: tooMany,
   });
 
+  // Keyed by the email typed, not the IP, and counted whether or not an
+  // account uses it, so the answer never tells. Past it even the right
+  // password is refused until the window ends. Runs after validation, so the
+  // email is always there
+  const accountLoginLimiter = limiter({
+    windowMs: LIMIT_WINDOW_MS,
+    limit: FAILED_LOGINS_PER_ACCOUNT,
+    skipSuccessfulRequests: true,
+    keyGenerator: (req) => req.body.email,
+    message: tooMany,
+  });
+
   const confirmEmailLimiter = limiter({
     windowMs: LIMIT_WINDOW_MS,
     limit: CONFIRMATIONS_PER_ADDRESS,
@@ -580,6 +595,7 @@ export function createAuth<
     loginLimiter,
     failedLoginLimiter,
     validateBody(loginSchema),
+    accountLoginLimiter,
     async (req, res) => {
       const { email, password } = req.body as { email: string; password: string };
       const account = await store.findLogin(email);
