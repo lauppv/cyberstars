@@ -191,16 +191,19 @@ describe('cleanAfterRun', () => {
       },
     );
 
-  it('kills what is left, then empties /work and /tmp, names with a dot and locked folders too', async () => {
+  it('kills what is left, then empties every folder a program can write to, names with a dot and locked folders too', async () => {
     answer(null, 'clean\n');
     await expect(cleanAfterRun('cid')).resolves.toBe(true);
     const args = mockExecFile.mock.lastCall?.[1] as string[];
     expect(args.slice(0, 4)).toEqual(['exec', 'cid', 'sh', '-c']);
     const steps = args[4].split('; ');
     expect(steps[0]).toBe('kill -9 -1 2>/dev/null');
-    expect(steps[1]).toBe('chmod -R u+rwx /work /tmp 2>/dev/null');
-    expect(steps[2]).toBe('find /work /tmp -mindepth 1 -delete 2>/dev/null');
-    expect(steps[3]).toMatch(/find \/work \/tmp -mindepth 1 .*&& echo clean$/);
+    const folders = '/work /tmp /dev/shm /dev/mqueue';
+    expect(steps[1]).toBe(`chmod -R u+rwx ${folders} 2>/dev/null`);
+    expect(steps[2]).toBe(`find ${folders} -mindepth 1 -delete 2>/dev/null`);
+    expect(steps[3]).toContain(`find ${folders} -mindepth 1 2>&1`);
+    // System V shared memory, queues and semaphores are in no folder
+    expect(steps[3]).toMatch(/\/proc\/sysvipc\/shm .*msg .*sem .*-eq 3 \] && echo clean$/);
   });
 
   it('is false unless the sandbox itself says it is clean', async () => {
