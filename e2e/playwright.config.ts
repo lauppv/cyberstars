@@ -4,12 +4,13 @@ export default defineConfig({
   globalSetup: './global-setup.ts',
   testDir: './tests',
   timeout: 60_000,
-  retries: 1,
+  // None: a test that passes only the second time has a cause to find
+  retries: 0,
   workers: 1,
   reporter: [['html', { open: 'never' }], ['list']],
   use: {
     baseURL: 'http://localhost:5173',
-    trace: 'on-first-retry',
+    trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
   projects: [
