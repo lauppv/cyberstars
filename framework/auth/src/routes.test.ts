@@ -723,6 +723,39 @@ describe('POST /reset-password', () => {
   });
 });
 
+// Passwords are hashed and checked one at a time, so a burst of logins leaves
+// the server's only thread free between two of them (CYB-152)
+describe('a burst of logins', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('checks one password at a time, and goes on after one that fails', async () => {
+    const { app } = setup();
+    await signUp(app);
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    let running = 0;
+    let most = 0;
+    let checks = 0;
+    vi.spyOn(bcrypt, 'compare').mockImplementation(async (password) => {
+      const first = ++checks === 1;
+      most = Math.max(most, ++running);
+      await new Promise((done) => setTimeout(done, 5));
+      running--;
+      if (first) throw new Error('broken');
+      return password === ADA.password;
+    });
+    const answers = await Promise.all(
+      Array.from({ length: 8 }, () =>
+        request(app).post('/auth/login').send({ email: ADA.email, password: ADA.password }),
+      ),
+    );
+    expect(answers.map((res) => res.status).sort()).toEqual([...Array(7).fill(200), 500]);
+    expect(checks).toBe(8);
+    expect(most).toBe(1);
+  });
+});
+
 // Each kind of request has a limit of its own (CYB-152)
 describe('the limits', () => {
   const TOO_MANY = { error: 'Too many attempts, try again later' };
@@ -745,8 +778,10 @@ describe('the limits', () => {
 
   // A password is hashed cheaply here: the tests below sign in hundreds of
   // times, which at the real cost takes most of a minute
+  const hash = bcrypt.hash.bind(bcrypt);
   const hashSync = bcrypt.hashSync.bind(bcrypt);
   beforeEach(() => {
+    vi.spyOn(bcrypt, 'hash').mockImplementation((password) => hash(password, 4));
     vi.spyOn(bcrypt, 'hashSync').mockImplementation((password) => hashSync(password, 4));
   });
   afterEach(() => {

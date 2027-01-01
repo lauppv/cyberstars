@@ -244,10 +244,25 @@ export function createAuth<
   // A throwaway hash compared against when the email is unknown. Running one
   // bcrypt comparison on every login keeps response timing the same whether
   // or not the account exists, so timing can't be used to enumerate users.
-  const DUMMY_PASSWORD_HASH = hashPassword(crypto.randomUUID());
+  const DUMMY_PASSWORD_HASH = bcrypt.hashSync(crypto.randomUUID(), BCRYPT_COST);
 
-  function hashPassword(password: string): string {
-    return bcrypt.hashSync(password, BCRYPT_COST);
+  // Hashing and checking a password keeps the server's only thread busy for
+  // about a tenth of a second, and many started together run back to back with
+  // nothing else getting a turn, the async ones too. So they wait in one line,
+  // and between two of them every other request moves on
+  let lastInLine: Promise<unknown> = Promise.resolve();
+  function inLine<T>(work: () => Promise<T>): Promise<T> {
+    const done = lastInLine.then(work);
+    lastInLine = done.catch(() => {});
+    return done;
+  }
+
+  function hashPassword(password: string): Promise<string> {
+    return inLine(() => bcrypt.hash(password, BCRYPT_COST));
+  }
+
+  function passwordMatches(password: string, hash: string): Promise<boolean> {
+    return inLine(() => bcrypt.compare(password, hash));
   }
 
   function hashSecret(secret: string): string {
@@ -369,7 +384,7 @@ export function createAuth<
   // hears of it. The session that made a change in Settings starts a new one
   // after (startSession), so it alone stays signed in
   async function setPassword(userId: number, newPassword: string): Promise<void> {
-    await store.setPassword(userId, hashPassword(newPassword));
+    await store.setPassword(userId, await hashPassword(newPassword));
     await sessions.deleteForUser(userId);
     options.onSessionsEnded?.(userId);
   }
@@ -400,7 +415,7 @@ export function createAuth<
   async function checkCurrentPassword(userId: number, password: string): Promise<void> {
     const hash = await store.passwordHash(userId);
     if (hash === null) throw new AppError(404, 'User not found');
-    if (!bcrypt.compareSync(password, hash)) {
+    if (!(await passwordMatches(password, hash))) {
       throw new AppError(401, 'Current password is incorrect');
     }
   }
@@ -572,7 +587,7 @@ export function createAuth<
     signupLimiter,
     async (req, res) => {
       const { password, ...fields } = req.body as Signup;
-      const id = await store.create({ ...fields, passwordHash: hashPassword(password) });
+      const id = await store.create({ ...fields, passwordHash: await hashPassword(password) });
       if (id === null) throw new AppError(409, 'User already exists');
       await endSession(req);
       await startSession(res, id);
@@ -628,7 +643,7 @@ export function createAuth<
 
       // One generic message for both "no such email" and "wrong password" so the
       // response never reveals which accounts exist (user enumeration).
-      const valid = bcrypt.compareSync(password, account?.passwordHash ?? DUMMY_PASSWORD_HASH);
+      const valid = await passwordMatches(password, account?.passwordHash ?? DUMMY_PASSWORD_HASH);
       if (!account || !valid) {
         throw new AppError(401, 'Invalid email or password');
       }
