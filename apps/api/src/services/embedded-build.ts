@@ -1,5 +1,5 @@
 import type { Node } from 'web-tree-sitter';
-import { dockerExec, dockerRun } from '@cyberstars-framework/sandbox/docker';
+import { dockerExec, dockerRun, EMPTY_WORK } from '@cyberstars-framework/sandbox/docker';
 import { AppError } from '@cyberstars-framework/server-kit/errors';
 import { parseC } from './c-analysis.js';
 import { sandbox } from './sandbox.js';
@@ -221,7 +221,7 @@ export function parseBuildErrors(stderr: string): BuildError[] {
 export async function compileIn(containerId: string, source: string): Promise<BuildResult> {
   // Nothing of an earlier run stays for the compiler to find
   await dockerExec(
-    ['exec', '-i', containerId, 'sh', '-c', 'rm -rf /work/* && cat > /work/sketch.cpp'],
+    ['exec', '-i', containerId, 'sh', '-c', `${EMPTY_WORK} && cat > /work/sketch.cpp`],
     WRITE_TIMEOUT_MS,
     source,
   );
