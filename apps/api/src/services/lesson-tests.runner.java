@@ -1,7 +1,7 @@
 // Trusted judge runner for Java lessons, executed inside a sandbox container
 // (eclipse-temurin:21-jdk-alpine, --network=none, pids/memory capped).
-// Compiled once per container into /tmp/_judge by the service, then invoked
-// as `java Runner /work/_payload.json` per test run.
+// Compiled into /tmp/_judge by the service at the start of each test run,
+// then invoked as `java Runner /work/_payload.json`.
 //
 // Mirrors lesson-tests.runner.py: reads a payload JSON ({userCode, structure,
 // cases}), checks the code's structure via the Compiler Tree API, injects each
@@ -1296,10 +1296,11 @@ public class Runner {
     Compiled timer;
 
     /**
-     * The timer (see TIMER_SOURCE), compiled once per container: its classes
-     * sit next to the runner's own, which outlive a run, with its source
-     * beside them, written last, so a deploy that changes it compiles it again.
-     * A javac per run cost about a second on the first case.
+     * The timer (see TIMER_SOURCE), compiled once for as long as the runner's
+     * own classes last: its classes sit next to them, with its source beside
+     * them, written last, so a deploy that changes it compiles it again. The
+     * sandbox's /tmp is emptied after every run, so today that is once a run,
+     * about a second on the first case.
      */
     Compiled timer() {
       if (timer != null) return timer;

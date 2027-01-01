@@ -7,7 +7,12 @@ import {
   isMultiLanguage,
 } from '@cyberstars/shared/constants';
 import { contentDir } from './paths.js';
-import { dockerExec, dockerConverse, killLeftovers } from '@cyberstars-framework/sandbox/docker';
+import {
+  cleanAfterRun,
+  dockerExec,
+  dockerConverse,
+  EMPTY_WORK,
+} from '@cyberstars-framework/sandbox/docker';
 import { sandbox } from './sandbox.js';
 import { getRuntime, languageOf } from '../runtimes/registry.js';
 import { FAST_START, FAST_START_JAVAC } from '@cyberstars-framework/sandbox/languages';
@@ -44,15 +49,14 @@ const SERVICES_DIR = import.meta.dirname;
 
 const WRITE_TIMEOUT_MS = 10_000;
 
-// The Java runner is compiled once per container into /tmp/_judge (only /work
-// is wiped between runs) and recompiled when the shipped source changes (a
-// deploy while the container is warm). `exec` keeps the verdict as the sole
-// stdout of the docker exec. C1 only, as the programs: the full JIT kept
-// compiling javac in the background, on the same half core each program then
-// started on, and took 9.8 s where this takes 5.9 (12 cases, java/polymorphism).
+// The Java runner is compiled into /tmp/_judge at the start of every run,
+// about 4 s on the sandbox's half core: /tmp is emptied after each run
+// (cleanAfterRun), so nothing compiled stays from one to the next. `exec`
+// keeps the verdict as the sole stdout of the docker exec. C1 only, as the
+// programs: the full JIT kept compiling javac in the background, on the same
+// half core each program then started on.
 const JAVA_BOOT =
-  'cmp -s /work/Runner.java /tmp/_judge/Runner.java 2>/dev/null || ' +
-  `{ mkdir -p /tmp/_judge && javac ${FAST_START_JAVAC} -d /tmp/_judge /work/Runner.java && cp /work/Runner.java /tmp/_judge/Runner.java; } && ` +
+  `mkdir -p /tmp/_judge && javac ${FAST_START_JAVAC} -d /tmp/_judge /work/Runner.java && ` +
   `exec java ${FAST_START} -Xmx96m -cp /tmp/_judge Runner /work/_payload.json`;
 
 interface JudgeRunner {
@@ -102,7 +106,7 @@ const RUNNERS: Record<string, JudgeRunner> = {
     containerFile: '/work/Runner.java',
     runCmd: ['sh', '-c', JAVA_BOOT],
     // Each case may compile user + solution in-process on top of the two runs;
-    // the base covers the one-time runner bootstrap compile on a cold container.
+    // the base covers the runner's own compile at the start of the run.
     // ~0.3 s per injected case (javac + 2 JVM starts), so 20 cases take ~6 s.
     budgetMs: 45_000,
     caseBudgetMs: 26_000,
@@ -615,9 +619,8 @@ export async function withContainer<T>(
     keep = false;
     throw err instanceof AppError ? err : new AppError(500, failure);
   } finally {
-    if (keep) {
-      // Nothing the program started outlives the run
-      await killLeftovers(containerId);
+    // Kept only once nothing the program started or wrote outlives the run
+    if (keep && (await cleanAfterRun(containerId))) {
       sandbox.releaseAfterRun(ownerKey, containerId);
     } else void sandbox.destroyOwner(ownerKey, containerId);
   }
@@ -635,7 +638,7 @@ async function converse(
 ): Promise<RunnerHeader> {
   const runner = fs.readFileSync(judge.runnerPath, 'utf8');
   await dockerExec(
-    ['exec', '-i', containerId, 'sh', '-c', `rm -rf /work/* && cat > ${judge.containerFile}`],
+    ['exec', '-i', containerId, 'sh', '-c', `${EMPTY_WORK} && cat > ${judge.containerFile}`],
     WRITE_TIMEOUT_MS,
     runner,
   );
