@@ -4,15 +4,16 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { courseDir } from '@cyberstars/content/paths';
 import { WEB_ACTION_KEYS, type WebStep, type WebTestCase } from '@cyberstars/shared/webTests';
 
-const { mockDockerExec, mockConverse, mockKillLeftovers } = vi.hoisted(() => ({
+const { mockDockerExec, mockConverse, mockCleanAfterRun } = vi.hoisted(() => ({
   mockDockerExec: vi.fn(),
   mockConverse: vi.fn(),
-  mockKillLeftovers: vi.fn(),
+  mockCleanAfterRun: vi.fn(),
 }));
 vi.mock('@cyberstars-framework/sandbox/docker', () => ({
   dockerExec: (...args: unknown[]) => mockDockerExec(...args),
   dockerConverse: (...args: unknown[]) => mockConverse(...args),
-  killLeftovers: (...args: unknown[]) => mockKillLeftovers(...args),
+  cleanAfterRun: (...args: unknown[]) => mockCleanAfterRun(...args),
+  EMPTY_WORK: 'find /work -mindepth 1 -delete',
 }));
 
 const { mockAcquire, mockRelease, mockDestroy, mockIsRunning, mockAcquireSlot } = vi.hoisted(
@@ -48,7 +49,7 @@ beforeEach(() => {
   mockAcquire.mockResolvedValue('container-1');
   mockAcquireSlot.mockResolvedValue(() => {});
   mockDockerExec.mockResolvedValue('');
-  mockKillLeftovers.mockResolvedValue(undefined);
+  mockCleanAfterRun.mockResolvedValue(true);
 });
 
 describe('judgeStep', () => {
@@ -920,8 +921,17 @@ describe('runWebLessonTests', () => {
       '/work/_runner.cjs',
       '/work/_payload.json',
     ]);
-    expect(mockKillLeftovers).toHaveBeenCalledWith('container-1');
+    expect(mockCleanAfterRun).toHaveBeenCalledWith('container-1');
     expect(mockRelease).toHaveBeenCalledWith('user:1', 'container-1');
+  });
+
+  it("removes a sandbox that couldn't be emptied after the run, and still answers", async () => {
+    stubRunner({ ready: true }, PASSING);
+    mockCleanAfterRun.mockResolvedValue(false);
+    const result = await runWebLessonTests('user:1', 'web-dev', LESSON, SOLUTION);
+    expect(result.status).toBe('passed');
+    expect(mockDestroy).toHaveBeenCalledWith('user:1', 'container-1');
+    expect(mockRelease).not.toHaveBeenCalled();
   });
 
   it('stops at the first failing case and says why', async () => {
