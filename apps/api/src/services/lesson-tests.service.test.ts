@@ -291,7 +291,7 @@ describe('runLessonTests', () => {
     expect(res.cases).toHaveLength(2);
     expect(res.cases.every((c) => c.passed)).toBe(true);
     // What the program left running or wrote is gone before the container is reused
-    expect(mockCleanAfterRun).toHaveBeenCalledWith('cid-1');
+    expect(mockCleanAfterRun).toHaveBeenCalledWith('cid-1', undefined);
     expect(mockCleanAfterRun.mock.invocationCallOrder[0]).toBeLessThan(
       mockRelease.mock.invocationCallOrder[0],
     );
@@ -818,8 +818,8 @@ describe('runLessonTests', () => {
       mockReadFileSync.mock.calls.some((c) => String(c[0]).endsWith('lesson-tests.runner.java')),
     ).toBe(true);
     // Runner source lands in /work, emptied first, names with a dot too; the
-    // bootstrap compiles it into /tmp/_judge and hands stdout over to the
-    // runner via exec.
+    // bootstrap compiles it into /tmp/_judge, unless the same source is there
+    // already, and hands stdout over to the runner via exec.
     const writes = mockDockerExec.mock.calls.map(([args]) => (args as string[]).join(' '));
     expect(writes.filter((w) => w.includes(STUDENT))[0]).toContain(
       'find /work -mindepth 1 -delete && cat > /work/Runner.java',
@@ -828,6 +828,7 @@ describe('runLessonTests', () => {
     // The run is a conversation: stdin stays attached for the server's replies.
     expect(runArgs.slice(0, 3)).toEqual(['exec', '-i', 'cid-1']);
     expect(runArgs).toContain('sh');
+    expect(runArgs.join(' ')).toContain('cmp -s /work/Runner.java /tmp/_judge/Runner.java');
     // The runner and its javac run on C1 alone, as the programs do.
     expect(runArgs.join(' ')).toContain(
       'javac -J-XX:TieredStopAtLevel=1 -J-XX:+UseSerialGC -d /tmp/_judge /work/Runner.java',
@@ -880,8 +881,10 @@ describe('runLessonTests', () => {
       .filter(([args]) => (args as string[])[2] === STUDENT)
       .map(([, , stdin]) => String(stdin));
     expect(sentToStudent.some((sent) => sent.includes('print("ok")'))).toBe(false);
-    // What our solution left running or wrote goes too, before its container is free.
-    expect(mockCleanAfterRun).toHaveBeenCalledWith(JUDGE);
+    // What our solution left running or wrote goes too, before its container is
+    // free. Only there the compiled Java runner stays, for the next reference run.
+    expect(mockCleanAfterRun).toHaveBeenCalledWith(JUDGE, '/tmp/_judge');
+    expect(mockCleanAfterRun).toHaveBeenCalledWith(STUDENT, undefined);
     expect(mockRelease).toHaveBeenCalledWith('judge:reference:python', JUDGE);
   });
 

@@ -115,13 +115,16 @@ const WRITABLE = '/work /tmp /dev/shm /dev/mqueue';
 // gone, a cleanup that ran out of time or a file that couldn't be removed is
 // false, and the sandbox is then removed instead of kept. So is one where the
 // program made System V shared memory, queues or semaphores, which outlive it
-// outside any folder: /proc/sysvipc lists them, under a header line per file
-export function cleanAfterRun(containerId: string): Promise<boolean> {
+// outside any folder: /proc/sysvipc lists them, under a header line per file.
+// `keep` is a folder left as it is, for a sandbox only the app's own programs
+// run in
+export function cleanAfterRun(containerId: string, keep?: string): Promise<boolean> {
+  const left = `find ${WRITABLE} -mindepth 1${keep ? ` ! -path '${keep}' ! -path '${keep}/*'` : ''}`;
   const script =
     'kill -9 -1 2>/dev/null; ' +
     `chmod -R u+rwx ${WRITABLE} 2>/dev/null; ` +
-    `find ${WRITABLE} -mindepth 1 -delete 2>/dev/null; ` +
-    `[ -z "$(find ${WRITABLE} -mindepth 1 2>&1 | head -n 1)" ] && ` +
+    `${left} -delete 2>/dev/null; ` +
+    `[ -z "$(${left} 2>&1 | head -n 1)" ] && ` +
     '[ "$(cat /proc/sysvipc/shm /proc/sysvipc/msg /proc/sysvipc/sem | wc -l)" -eq 3 ] && ' +
     'echo clean';
   return dockerExec(['exec', containerId, 'sh', '-c', script], 5_000).then(

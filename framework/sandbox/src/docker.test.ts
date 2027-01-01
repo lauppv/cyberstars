@@ -206,6 +206,16 @@ describe('cleanAfterRun', () => {
     expect(steps[3]).toMatch(/\/proc\/sysvipc\/shm .*msg .*sem .*-eq 3 \] && echo clean$/);
   });
 
+  it('leaves the folder it is told to keep, and still checks the rest', async () => {
+    answer(null, 'clean\n');
+    await expect(cleanAfterRun('cid', '/tmp/ours')).resolves.toBe(true);
+    const steps = (mockExecFile.mock.lastCall?.[1] as string[])[4].split('; ');
+    const left =
+      "find /work /tmp /dev/shm /dev/mqueue -mindepth 1 ! -path '/tmp/ours' ! -path '/tmp/ours/*'";
+    expect(steps[2]).toBe(`${left} -delete 2>/dev/null`);
+    expect(steps[3]).toContain(`${left} 2>&1`);
+  });
+
   it('is false unless the sandbox itself says it is clean', async () => {
     // Something couldn't be removed
     answer(null, '');
