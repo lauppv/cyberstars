@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import { inLine, isWaiting, waitKey } from './run-waits.js';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { inLine, isWaiting, timeLines, waitKey } from './run-waits.js';
 
 describe('waitKey', () => {
   it("keys a request by its owner and the page's id", () => {
@@ -51,5 +51,37 @@ describe('inLine', () => {
       return () => {};
     });
     expect(waitingMeanwhile).toBe(false);
+  });
+});
+
+describe('timeLines', () => {
+  beforeEach(() => void vi.useFakeTimers());
+  afterEach(() => void vi.useRealTimers());
+
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+  it('adds up the lines the work waited in, apart from the rest of it', async () => {
+    const line = (ms: number) => inLine(null, () => sleep(ms));
+    const timed = timeLines(async () => {
+      await line(40);
+      await sleep(60);
+      await line(40);
+      return 'verdict';
+    });
+    await vi.advanceTimersByTimeAsync(140);
+    expect(await timed).toEqual({ result: 'verdict', waitMs: 80, totalMs: 140 });
+  });
+
+  it("never counts another request's line", async () => {
+    const both = Promise.all([
+      timeLines(() => sleep(30)),
+      timeLines(() => inLine(null, () => sleep(30))),
+    ]);
+    await vi.advanceTimersByTimeAsync(30);
+    expect((await both).map((timed) => timed.waitMs)).toEqual([0, 30]);
+  });
+
+  it('hands a failure on', async () => {
+    await expect(timeLines(() => Promise.reject(new Error('busy')))).rejects.toThrow('busy');
   });
 });
