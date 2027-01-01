@@ -562,12 +562,14 @@ export function createAuth<
   // form needn't name: it is read before the form strips what it doesn't)
   router.post(
     '/signup',
-    signupLimiter,
     (req, res, next) => {
       res.locals.lang = typeof req.body?.lang === 'string' ? req.body.lang : undefined;
       next();
     },
     validateBody(options.signupSchema),
+    // After validation, so a mistyped form takes no turn of the class's. A
+    // taken email does, so nobody can try emails without end
+    signupLimiter,
     async (req, res) => {
       const { password, ...fields } = req.body as Signup;
       const id = await store.create({ ...fields, passwordHash: hashPassword(password) });

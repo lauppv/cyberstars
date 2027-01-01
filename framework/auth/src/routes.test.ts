@@ -767,10 +767,18 @@ describe('the limits', () => {
 
   it('takes sixty sign-ups an hour per address, and a login after them', async () => {
     const { app } = setup({ limitsInTests: true });
-    // a form that is refused counts too
-    const tries = await statuses(60, () => request(app).post('/auth/signup').send({}));
-    expect(tries).toEqual(Array(60).fill(400));
-    const res = await request(app).post('/auth/signup').send(ADA);
+    // a form with a mistake in it takes no turn
+    const mistyped = await statuses(61, () =>
+      request(app)
+        .post('/auth/signup')
+        .send({ ...ADA, password: 'x' }),
+    );
+    expect(mistyped).toEqual(Array(61).fill(400));
+    // a taken email does
+    await signUp(app);
+    const taken = await statuses(59, () => request(app).post('/auth/signup').send(ADA));
+    expect(taken).toEqual(Array(59).fill(409));
+    const res = await request(app).post('/auth/signup').send(student(1));
     expect(res.status).toBe(429);
     expect(res.body).toEqual(TOO_MANY);
     expect(res.headers['ratelimit-policy']).toBe('60;w=3600');
