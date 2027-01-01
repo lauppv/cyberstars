@@ -69,7 +69,27 @@ Utilizatorul tastează două numere separate prin spațiu (sau Enter), scanf le 
 
 ---
 
-Dar ce facem dacă vrem să citim o linie întreagă cu spații? **scanf("%s")** se oprește la primul spațiu, deci dacă utilizatorul tastează Dennis Ritchie, scanf citește doar Dennis. Pentru linii întregi, folosim **fgets**
+Pentru a citi un singur cuvânt, folosim **%s** cu o **lățime**, numărul dintre % și s
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    char nume[64];
+
+    printf("Prenumele: ");
+    scanf("%63s", nume);
+
+    printf("Salut %s\n", nume);
+    return 0;
+}
+```
+
+Lățimea este dimensiunea array-ului minus unu: cel mult 63 de caractere de la tastatură, iar ultimul loc rămâne liber pentru **\0**, caracterul care încheie orice șir. Fără lățime, un cuvânt mai lung este scris dincolo de sfârșitul array-ului, peste ce se află lângă el în memorie
+
+---
+
+Dar ce facem dacă vrem să citim o linie întreagă cu spații? **%63s** se oprește la primul spațiu, deci dacă utilizatorul tastează Dennis Ritchie, scanf citește doar Dennis. Pentru linii întregi, folosim **fgets**
 
 ```c
 #include <stdio.h>
@@ -91,7 +111,7 @@ fgets primește trei argumente:
 - **sizeof(nume)**: numărul maxim de caractere de citit (previne un buffer overflow!)
 - **stdin**: citește de la standard input (tastatura)
 
-Spre deosebire de scanf, fgets este **sigur**: nu va scrie niciodată mai multe caractere decât poate ține buffer-ul. De aceea fgets este preferat față de scanf pentru citirea string-urilor în programele C reale
+Spre deosebire de scanf fără lățime, fgets este **sigur**: nu va scrie niciodată mai multe caractere decât poate ține buffer-ul. De aceea fgets este preferat față de scanf pentru citirea string-urilor în programele C reale
 
 O mică capcană: fgets păstrează caracterul de linie nouă (**\n**) la final. Ca să-l eliminăm
 

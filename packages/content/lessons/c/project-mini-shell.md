@@ -58,7 +58,7 @@ You are the night-shift operator at the computing center. A teletype in the lab 
 
 Write a program that
 
-1. Reads words from input, one at a time, with scanf("%s", ...), in a loop
+1. Reads words from input, one at a time, with scanf("%49s", command) into a char command[50], in a loop
 2. If you just read "exit", stop the loop immediately, without calling run_command
 3. Otherwise, call run_command with the word you read. The child process checks the string and prints
    - "time" prints "12:04"

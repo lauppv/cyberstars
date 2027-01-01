@@ -17,7 +17,7 @@ int main(void) {
     }
     char name[50];
     int incidents;
-    while (fscanf(f, "%s %d", name, &incidents) == 2) {
+    while (fscanf(f, "%49s %d", name, &incidents) == 2) {
         printf("Technician: %s, Incidents: %d\n", name, incidents);
     }
     fclose(f);

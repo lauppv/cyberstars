@@ -65,7 +65,7 @@ int main(void) {
     char name[50];
     int code;
 
-    while (fscanf(f, "%s %d", name, &code) == 2) {
+    while (fscanf(f, "%49s %d", name, &code) == 2) {
         printf("%s reported code %d\n", name, code);
     }
     fclose(f);

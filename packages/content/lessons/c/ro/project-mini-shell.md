@@ -58,7 +58,7 @@ Ești operator de noapte la centrul de calcul. Un teletype din laborator îți t
 
 Scrie un program care
 
-1. Citește cuvinte din input, unul câte unul, cu scanf("%s", ...), într-o buclă
+1. Citește cuvinte din input, unul câte unul, cu scanf("%49s", comanda) într-un char comanda[50], într-o buclă
 2. Dacă tocmai ai citit "iesire", oprește bucla imediat, fără să mai apelezi ruleaza_comanda
 3. Altfel, apelează ruleaza_comanda cu cuvântul citit. Procesul copil verifică șirul și afișează
    - "ora" afișează "12:04"

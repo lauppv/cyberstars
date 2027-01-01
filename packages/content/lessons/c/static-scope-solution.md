@@ -14,7 +14,7 @@ int take_ticket(char window) {
 
 int main(void) {
     char line[64];
-    scanf("%s", line);
+    scanf("%63s", line);
 
     for (int i = 0; line[i] != '\0'; i++) {
         printf("%c%d\n", line[i], take_ticket(line[i]));

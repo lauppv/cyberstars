@@ -42,7 +42,7 @@ int main(void) {
     for (int i = 0; i < n; i++) {
         char titlu[100];
         int cod;
-        scanf("%s %d", titlu, &cod);
+        scanf("%99s %d", titlu, &cod);
         sarcini[i] = creeaza_sarcina(titlu);
         actualizeaza_status(sarcini[i], (Status)cod);
     }

@@ -14,7 +14,7 @@ int ia_bon(char ghiseu) {
 
 int main(void) {
     char linie[64];
-    scanf("%s", linie);
+    scanf("%63s", linie);
 
     for (int i = 0; linie[i] != '\0'; i++) {
         printf("%c%d\n", linie[i], ia_bon(linie[i]));

@@ -4,7 +4,7 @@
 
 int main(void) {
     char password[64];
-    scanf("%s", password);
+    scanf("%63s", password);
 
     int has_length = strlen(password) >= 8;
     int has_uppercase = 0;

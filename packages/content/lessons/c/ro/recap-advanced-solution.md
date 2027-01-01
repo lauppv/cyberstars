@@ -27,7 +27,7 @@ int main(void) {
     if (f == NULL) {
         return 1;
     }
-    while (scanf("%s %d", nume, &permisiuni) == 2) {
+    while (scanf("%49s %d", nume, &permisiuni) == 2) {
         fprintf(f, "%s %d\n", nume, permisiuni);
     }
     fclose(f);
@@ -36,7 +36,7 @@ int main(void) {
     if (f == NULL) {
         return 1;
     }
-    while (fscanf(f, "%s %d", nume, &permisiuni) == 2) {
+    while (fscanf(f, "%49s %d", nume, &permisiuni) == 2) {
         afiseaza_permisiuni(nume, permisiuni);
     }
     fclose(f);

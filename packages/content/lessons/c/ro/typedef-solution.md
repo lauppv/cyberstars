@@ -13,7 +13,7 @@ int main(void) {
 
     Operator operatori[100];
     for (int i = 0; i < n; i++) {
-        scanf("%s %d %lf", operatori[i].nume, &operatori[i].grad, &operatori[i].evaluare);
+        scanf("%49s %d %lf", operatori[i].nume, &operatori[i].grad, &operatori[i].evaluare);
     }
 
     for (int i = 0; i < n; i++) {
