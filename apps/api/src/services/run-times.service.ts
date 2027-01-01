@@ -15,8 +15,9 @@ const RUNS_KEEP_DAYS = 30;
 // What a program reads its input with. The sandbox leaves out the run time of
 // a program that got input; one that never got any was waiting for it until
 // its time limit, so the run time of a program that reads input never counts.
+// The keyboard is also file descriptor 0: read(0, ...) in C, open(0) in Python.
 const READS_INPUT =
-  /\binput\s*\(|\bstdin\b|\bSystem\s*\.\s*(in\b|console\b)|\bScanner\b|\b(scanf|getchar|gets)\s*\(|\bSTDIN_FILENO\b/;
+  /\binput\s*\(|\bstdin\b|\bSystem\s*\.\s*(in\b|console\b)|\bScanner\b|\b(scanf|getchar|gets)\s*\(|\bSTDIN_FILENO\b|\bread\s*\(\s*0\s*,|\bopen\s*\(\s*0\s*[,)]/;
 
 export function readsInput(program: string): boolean {
   return READS_INPUT.test(program);

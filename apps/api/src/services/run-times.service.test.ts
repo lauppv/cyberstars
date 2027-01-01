@@ -27,12 +27,18 @@ describe('readsInput', () => {
     'scanf("%d", &n);',
     'fgets(name, 20, stdin);',
     'int c = getchar();',
+    'while ((n = read(0, buf, sizeof(buf))) > 0)',
+    'lines = open(0).read()',
   ])('sees %s', (code) => expect(readsInput(code)).toBe(true));
 
-  it.each(['print("input")', 'int inputs = 3;', 'sscanf(text, "%d", &n);', 'while True: pass'])(
-    'leaves %s',
-    (code) => expect(readsInput(code)).toBe(false),
-  );
+  it.each([
+    'print("input")',
+    'int inputs = 3;',
+    'sscanf(text, "%d", &n);',
+    'while True: pass',
+    'read(fd, buf, sizeof(buf));',
+    'open("notes.txt")',
+  ])('leaves %s', (code) => expect(readsInput(code)).toBe(false));
 });
 
 describe('noteRun', () => {
