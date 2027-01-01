@@ -82,7 +82,67 @@ describe('withRunWait', () => {
     await expect(run).resolves.toBe('done');
   });
 
-  it('never shows a run that is only slow, and stops asking when it answers', async () => {
+  it('shows a run asked to say when it is slow, after its time and until it answers', async () => {
+    vi.useFakeTimers();
+    const { result } = renderHook(() => useRunWait());
+    let answer: () => void = () => {};
+    mockIsRunWaiting.mockResolvedValue({ waiting: false });
+    const run = withRunWait(
+      'tests',
+      () => new Promise<void>((resolve) => (answer = resolve)),
+      () => {},
+      undefined,
+      3000,
+    );
+    await act(() => vi.advanceTimersByTimeAsync(2999));
+    expect(result.current).toBeNull();
+    await act(() => vi.advanceTimersByTimeAsync(1));
+    expect(result.current).toEqual({ kind: 'slow' });
+    // The asks that follow leave it there
+    await act(() => vi.advanceTimersByTimeAsync(2000));
+    expect(result.current).toEqual({ kind: 'slow' });
+    answer();
+    await act(() => run);
+    expect(result.current).toBeNull();
+    // A run that answered in time never shows it
+    const quick = withRunWait(
+      'tests',
+      async () => 'done',
+      () => {},
+      undefined,
+      3000,
+    );
+    await act(() => quick);
+    await act(() => vi.advanceTimersByTimeAsync(5000));
+    expect(result.current).toBeNull();
+  });
+
+  it('shows the line first while a slow run still waits in it, then that it is slow', async () => {
+    vi.useFakeTimers();
+    const { result } = renderHook(() => useRunWait());
+    let answer: () => void = () => {};
+    mockIsRunWaiting
+      .mockResolvedValueOnce({ waiting: true })
+      .mockResolvedValueOnce({ waiting: true })
+      .mockResolvedValueOnce({ waiting: true })
+      .mockResolvedValue({ waiting: false });
+    const run = withRunWait(
+      'tests',
+      () => new Promise<void>((resolve) => (answer = resolve)),
+      () => {},
+      undefined,
+      3000,
+    );
+    await act(() => vi.advanceTimersByTimeAsync(3000));
+    expect(result.current).toEqual({ kind: 'waiting' });
+    await act(() => vi.advanceTimersByTimeAsync(1000));
+    expect(result.current).toEqual({ kind: 'slow' });
+    answer();
+    await act(() => run);
+    expect(result.current).toBeNull();
+  });
+
+  it('never shows a run that is only slow unless asked to, and stops asking when it answers', async () => {
     vi.useFakeTimers();
     const { result } = renderHook(() => useRunWait());
     let answer: () => void = () => {};
