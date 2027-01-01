@@ -10,6 +10,7 @@ import { LoadingSpinner } from '../components/ui/LoadingSpinner';
 import { courseTitle } from '../constants/courses';
 import * as adminService from '../services/adminService';
 import { VisitorsSection } from '../components/admin/VisitorsSection';
+import { RunTimesSection } from '../components/admin/RunTimesSection';
 import { ServerSection } from '../components/admin/ServerSection';
 import { NoticesSection } from '../components/admin/NoticesSection';
 import type { AdminStatsDTO } from '@cyberstars/shared/admin';
@@ -258,6 +259,8 @@ export function AdminPage() {
                   </div>
                 </div>
               </section>
+
+              <RunTimesSection className={CARD_CLS + ' @2xl:col-span-3'} reload={reloads} />
 
               <ServerSection className={CARD_CLS + ' @2xl:col-span-3'} reload={reloads} />
             </div>

@@ -7,6 +7,9 @@ vi.mock('../components/layout/Topbar', () => ({ Topbar: () => <nav>Topbar</nav> 
 vi.mock('../components/admin/VisitorsSection', () => ({
   VisitorsSection: () => null,
 }));
+vi.mock('../components/admin/RunTimesSection', () => ({
+  RunTimesSection: () => <section>Run times</section>,
+}));
 vi.mock('../components/admin/ServerSection', () => ({
   ServerSection: () => <section>Server</section>,
 }));

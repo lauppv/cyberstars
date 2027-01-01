@@ -3,6 +3,7 @@ import type { AdminStatsDTO, AnnouncementDTO, AnnouncementSentDTO } from '@cyber
 import type { PollResultsDTO, PollSentDTO } from '@cyberstars/shared/polls';
 import type { AdminUpdateDTO, UpdateInput } from '@cyberstars/shared/updates';
 import type { AdminServerDTO, ServerRange } from '@cyberstars/shared/server';
+import type { AdminRunTimesDTO } from '@cyberstars/shared/runTimes';
 
 export function getStats(force = false) {
   return api.get<AdminStatsDTO>(`/api/admin/stats${force ? '?fresh=1' : ''}`);
@@ -11,6 +12,11 @@ export function getStats(force = false) {
 // How the server did over the range; fresh skips the API's minute cache
 export function getServerHealth(range: ServerRange, fresh = false) {
   return api.get<AdminServerDTO>(`/api/admin/server?range=${range}${fresh ? '&fresh=1' : ''}`);
+}
+
+// How long the students' code took to compile and run over the range
+export function getRunTimes(range: ServerRange) {
+  return api.get<AdminRunTimesDTO>(`/api/admin/runs?range=${range}`);
 }
 
 export function getAnnouncements() {

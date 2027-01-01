@@ -214,6 +214,21 @@
       "voters": "{{voters}} of {{recipients}} voted",
       "ignored": "Seen, no vote: {{ignored}} · Not opened yet: {{unopened}}"
     },
+    "runTimes": {
+      "title": "Compile and run times",
+      "hint": "Students and guests only. Under each average, the time 95% of them stayed under. A program that reads input, or that the student stopped, counts as a run but not in the run time: their typing would count too. Run Tests compiles C and Java as it goes, so compiling is in the time to the verdict.",
+      "runs": "Run",
+      "tests": "Run Tests",
+      "all": "All",
+      "language": "Language",
+      "count": "Runs",
+      "start": "Until it starts",
+      "compile": "Compile",
+      "run": "Run",
+      "line": "In line",
+      "verdict": "To the verdict",
+      "p95": "95% under {{time}}"
+    },
     "server": {
       "title": "Server",
       "hint": "Measured by the API itself once a minute. Each point shows the worst minute in it.",
