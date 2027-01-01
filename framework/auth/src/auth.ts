@@ -3,7 +3,7 @@ import bcrypt from 'bcryptjs';
 import { Router, type Request, type Response, type NextFunction } from 'express';
 import type { ZodType } from 'zod';
 import { AppError } from '@cyberstars-framework/server-kit/errors';
-import type { makeLimiter } from '@cyberstars-framework/server-kit/rate-limit';
+import { ipKeyGenerator, type makeLimiter } from '@cyberstars-framework/server-kit/rate-limit';
 import { validateBody } from '@cyberstars-framework/server-kit/validate';
 import {
   confirmEmailSchema,
@@ -193,6 +193,32 @@ const MAX_RESET_ATTEMPTS = 5;
 const CONFIRM_TOKEN_BYTES = 32;
 const CONFIRM_LINK_HOURS = 24;
 
+// The limits per address (CYB-152), each request's own so one never uses up
+// another's, sized for a class behind one school address. Every sign-up sends
+// an email, so an hour holds this many
+const SIGNUPS_PER_HOUR = 60;
+// The rest count over this long
+const LIMIT_WINDOW_MS = 15 * 60 * 1000;
+// Failed logins, a right password costing nothing. Past it the address gets no
+// login at all until the window ends, so it holds a class's typos: thirty
+// students with three wrong tries each
+const FAILED_LOGINS_PER_ADDRESS = 100;
+// Failed logins on one email from one address. Past it only that address is
+// refused, so a stranger's wrong passwords don't keep the owner out
+const FAILED_LOGINS_PER_ACCOUNT_AND_ADDRESS = 10;
+// Failed logins on one email, from all addresses together: what a guesser
+// with many addresses gets. One address adds at most ten, so it takes ten of
+// them to refuse the owner too
+const FAILED_LOGINS_PER_ACCOUNT = 100;
+// Every login checks a password, which keeps the server busy for a moment, so
+// the right ones have a ceiling too, far above a class's
+const LOGINS_PER_ADDRESS = 300;
+// A class confirms its emails from the lab it signed up in
+const CONFIRMATIONS_PER_ADDRESS = 60;
+// The reset is limited per email (three codes an hour, five tries a code), so
+// per address forgot and reset only stop floods
+const RESET_REQUESTS_PER_ADDRESS = 30;
+
 // Accounts and sessions: a random token in an httpOnly cookie, kept by the app
 // as a session row and checked on every request. An app creates one with its
 // user and session stores, its admin rule, its session lifetimes with the
@@ -218,10 +244,25 @@ export function createAuth<
   // A throwaway hash compared against when the email is unknown. Running one
   // bcrypt comparison on every login keeps response timing the same whether
   // or not the account exists, so timing can't be used to enumerate users.
-  const DUMMY_PASSWORD_HASH = hashPassword(crypto.randomUUID());
+  const DUMMY_PASSWORD_HASH = bcrypt.hashSync(crypto.randomUUID(), BCRYPT_COST);
 
-  function hashPassword(password: string): string {
-    return bcrypt.hashSync(password, BCRYPT_COST);
+  // Hashing and checking a password keeps the server's only thread busy for
+  // about a tenth of a second, and many started together run back to back with
+  // nothing else getting a turn, the async ones too. So they wait in one line,
+  // and between two of them every other request moves on
+  let lastInLine: Promise<unknown> = Promise.resolve();
+  function inLine<T>(work: () => Promise<T>): Promise<T> {
+    const done = lastInLine.then(work);
+    lastInLine = done.catch(() => {});
+    return done;
+  }
+
+  function hashPassword(password: string): Promise<string> {
+    return inLine(() => bcrypt.hash(password, BCRYPT_COST));
+  }
+
+  function passwordMatches(password: string, hash: string): Promise<boolean> {
+    return inLine(() => bcrypt.compare(password, hash));
   }
 
   function hashSecret(secret: string): string {
@@ -343,7 +384,7 @@ export function createAuth<
   // hears of it. The session that made a change in Settings starts a new one
   // after (startSession), so it alone stays signed in
   async function setPassword(userId: number, newPassword: string): Promise<void> {
-    await store.setPassword(userId, hashPassword(newPassword));
+    await store.setPassword(userId, await hashPassword(newPassword));
     await sessions.deleteForUser(userId);
     options.onSessionsEnded?.(userId);
   }
@@ -374,7 +415,7 @@ export function createAuth<
   async function checkCurrentPassword(userId: number, password: string): Promise<void> {
     const hash = await store.passwordHash(userId);
     if (hash === null) throw new AppError(404, 'User not found');
-    if (!bcrypt.compareSync(password, hash)) {
+    if (!(await passwordMatches(password, hash))) {
       throw new AppError(401, 'Current password is incorrect');
     }
   }
@@ -427,10 +468,77 @@ export function createAuth<
     }
   }
 
-  const authLimiter = limiter({
-    windowMs: 15 * 60 * 1000,
-    limit: 10,
-    message: { error: 'Too many attempts, try again later' },
+  const tooMany = { error: 'Too many attempts, try again later' };
+
+  const signupLimiter = limiter({
+    windowMs: 60 * 60 * 1000,
+    limit: SIGNUPS_PER_HOUR,
+    message: tooMany,
+  });
+
+  const loginLimiter = limiter({
+    windowMs: LIMIT_WINDOW_MS,
+    limit: LOGINS_PER_ADDRESS,
+    message: tooMany,
+  });
+
+  // What the limits on failed logins count: a wrong email or password alone. A
+  // right password costs nothing, and neither does an answer that says nothing
+  // about the password: a server error, a badly formed email or a 429
+  const failedLoginsOnly = {
+    skipSuccessfulRequests: true,
+    requestWasSuccessful: (_req: Request, res: Response) => res.statusCode !== 401,
+  };
+
+  const failedLoginLimiter = limiter({
+    windowMs: LIMIT_WINDOW_MS,
+    limit: FAILED_LOGINS_PER_ADDRESS,
+    ...failedLoginsOnly,
+    message: tooMany,
+  });
+
+  // The two limits on one email count it as typed, whether or not an account
+  // uses it, so the answer never tells. Past one even the right password is
+  // refused, until the window ends or the password is reset, which clears both
+  // counts. They run after validation, so the email is always there
+
+  // From one address. It comes first, so what it refuses never reaches the
+  // count of all addresses
+  const emailAndAddress = (req: Request) => `${ipKeyGenerator(req.ip ?? '')} ${req.body.email}`;
+  const accountAddressLoginLimiter = limiter({
+    windowMs: LIMIT_WINDOW_MS,
+    limit: FAILED_LOGINS_PER_ACCOUNT_AND_ADDRESS,
+    ...failedLoginsOnly,
+    keyGenerator: emailAndAddress,
+    message: tooMany,
+  });
+
+  // From all addresses together
+  const accountLoginLimiter = limiter({
+    windowMs: LIMIT_WINDOW_MS,
+    limit: FAILED_LOGINS_PER_ACCOUNT,
+    ...failedLoginsOnly,
+    keyGenerator: (req) => req.body.email,
+    message: tooMany,
+  });
+
+  const confirmEmailLimiter = limiter({
+    windowMs: LIMIT_WINDOW_MS,
+    limit: CONFIRMATIONS_PER_ADDRESS,
+    message: tooMany,
+  });
+
+  // Forgot and reset each get their own, so typing codes never keeps a new
+  // code from being asked for
+  const forgotPasswordLimiter = limiter({
+    windowMs: LIMIT_WINDOW_MS,
+    limit: RESET_REQUESTS_PER_ADDRESS,
+    message: tooMany,
+  });
+  const resetPasswordLimiter = limiter({
+    windowMs: LIMIT_WINDOW_MS,
+    limit: RESET_REQUESTS_PER_ADDRESS,
+    message: tooMany,
   });
 
   // Keyed by the email, not the IP: three reset codes an hour per address from
@@ -469,15 +577,17 @@ export function createAuth<
   // form needn't name: it is read before the form strips what it doesn't)
   router.post(
     '/signup',
-    authLimiter,
     (req, res, next) => {
       res.locals.lang = typeof req.body?.lang === 'string' ? req.body.lang : undefined;
       next();
     },
     validateBody(options.signupSchema),
+    // After validation, so a mistyped form takes no turn of the class's. A
+    // taken email does, so nobody can try emails without end
+    signupLimiter,
     async (req, res) => {
       const { password, ...fields } = req.body as Signup;
-      const id = await store.create({ ...fields, passwordHash: hashPassword(password) });
+      const id = await store.create({ ...fields, passwordHash: await hashPassword(password) });
       if (id === null) throw new AppError(409, 'User already exists');
       await endSession(req);
       await startSession(res, id);
@@ -492,13 +602,18 @@ export function createAuth<
 
   // The link from the email. It needs no session, since it is often opened on
   // another device than the one that signed up
-  router.post('/confirm-email', authLimiter, validateBody(confirmEmailSchema), async (req, res) => {
-    const { token } = req.body as { token: string };
-    const id = await store.confirmEmail(hashSecret(token));
-    if (id === null) throw new AppError(400, 'This link has expired or was already used');
-    options.onEmailConfirmed?.(id);
-    res.json({ message: 'Email confirmed' });
-  });
+  router.post(
+    '/confirm-email',
+    confirmEmailLimiter,
+    validateBody(confirmEmailSchema),
+    async (req, res) => {
+      const { token } = req.body as { token: string };
+      const id = await store.confirmEmail(hashSecret(token));
+      if (id === null) throw new AppError(400, 'This link has expired or was already used');
+      options.onEmailConfirmed?.(id);
+      res.json({ message: 'Email confirmed' });
+    },
+  );
 
   // A new link for the signed-in account, the earlier one no longer working
   router.post(
@@ -515,21 +630,29 @@ export function createAuth<
     },
   );
 
-  router.post('/login', authLimiter, validateBody(loginSchema), async (req, res) => {
-    const { email, password } = req.body as { email: string; password: string };
-    const account = await store.findLogin(email);
+  router.post(
+    '/login',
+    loginLimiter,
+    failedLoginLimiter,
+    validateBody(loginSchema),
+    accountAddressLoginLimiter,
+    accountLoginLimiter,
+    async (req, res) => {
+      const { email, password } = req.body as { email: string; password: string };
+      const account = await store.findLogin(email);
 
-    // One generic message for both "no such email" and "wrong password" so the
-    // response never reveals which accounts exist (user enumeration).
-    const valid = bcrypt.compareSync(password, account?.passwordHash ?? DUMMY_PASSWORD_HASH);
-    if (!account || !valid) {
-      throw new AppError(401, 'Invalid email or password');
-    }
+      // One generic message for both "no such email" and "wrong password" so the
+      // response never reveals which accounts exist (user enumeration).
+      const valid = await passwordMatches(password, account?.passwordHash ?? DUMMY_PASSWORD_HASH);
+      if (!account || !valid) {
+        throw new AppError(401, 'Invalid email or password');
+      }
 
-    await endSession(req);
-    await startSession(res, account.id, account.passwordHash);
-    res.json({ message: 'Login successful' });
-  });
+      await endSession(req);
+      await startSession(res, account.id, account.passwordHash);
+      res.json({ message: 'Login successful' });
+    },
+  );
 
   // Ends this browser's session on the server, so a copy of its cookie signs no
   // one in either, and has the browser drop the cookie. The cookie goes first,
@@ -543,7 +666,7 @@ export function createAuth<
 
   router.post(
     '/forgot-password',
-    authLimiter,
+    forgotPasswordLimiter,
     validateBody(forgotPasswordSchema(options.emailLanguages)),
     resetCodeLimiter,
     async (req, res) => {
@@ -565,7 +688,7 @@ export function createAuth<
 
   router.post(
     '/reset-password',
-    authLimiter,
+    resetPasswordLimiter,
     validateBody(resetPasswordSchema),
     async (req, res) => {
       const { email, code, password } = req.body as {
@@ -583,6 +706,11 @@ export function createAuth<
         throw new AppError(400, 'Invalid or expired code');
       }
       await setPassword(id, password);
+      // The reset ended every session and started none, so the owner logs in
+      // next: the failed logins that came before, from all addresses together
+      // and from this one, no longer count against them
+      await accountLoginLimiter.resetKey(email);
+      await accountAddressLoginLimiter.resetKey(emailAndAddress(req));
       // The code reached the inbox, which is all a confirmation link proves
       await store.markEmailConfirmed(id);
       options.onEmailConfirmed?.(id);

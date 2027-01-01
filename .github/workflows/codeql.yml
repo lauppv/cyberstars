@@ -1,11 +1,11 @@
 name: CodeQL
 
 # GitHub's own code scanning, over the site's code and over the workflows
-# themselves. What it finds shows under Security > Code scanning.
+# themselves. What it finds shows under Security > Code scanning. Once a week on
+# main, not on pull requests: there it comments on test files and old code too.
 on:
-  pull_request:
   schedule:
-    # Mondays, 05:23 UTC: new checks also run over code that did not change
+    # Mondays, 05:23 UTC
     - cron: '23 5 * * 1'
 
 permissions:
