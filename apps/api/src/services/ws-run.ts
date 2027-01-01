@@ -2,10 +2,12 @@ import type { IncomingMessage, Server as HttpServer } from 'http';
 import type { Duplex } from 'stream';
 import { WebSocketServer, type WebSocket } from 'ws';
 import { ipKeyGenerator } from 'express-rate-limit';
+import type { RunTimes } from '@cyberstars-framework/sandbox/sandbox';
 import { config } from '../config/index.js';
-import { programForRun } from './harness.js';
+import { isRunLesson, programForRun } from './harness.js';
 import { isEditorLanguage, languageOf } from '../runtimes/registry.js';
 import { sandbox } from './sandbox.js';
+import { noteRun, readsInput } from './run-times.service.js';
 import { GUEST_RUN_BUDGET, guestRunsRemaining, recordGuestRun } from './guest-budget.service.js';
 import { registerUserSocket, unregisterUserSocket } from './ws-user.js';
 import { holdConnection } from './ws-connections.js';
@@ -237,7 +239,18 @@ export function handleConnection(ws: WebSocket, req: IncomingMessage, userId: nu
     const program = programForRun(msg.code, msg.language, msg.lesson);
     // The page names a course or a language; the sandbox knows only languages
     const language = languageOf(msg.language);
-    sandbox.run(ws, program, language, rateKey, guestIp).catch((err) => {
+    const lesson = isRunLesson(msg.lesson) ? msg.lesson : undefined;
+    const onTimes = (times: RunTimes) =>
+      noteRun(
+        { userId, lesson },
+        {
+          kind: 'run',
+          language,
+          ...times,
+          runMs: readsInput(program) ? null : times.runMs,
+        },
+      );
+    sandbox.run(ws, program, language, rateKey, guestIp, onTimes).catch((err) => {
       console.error('[ws/run] execution error:', err);
       if (ws.readyState === ws.OPEN) {
         ws.send(JSON.stringify({ type: 'stderr', data: 'Internal error.\n' }));

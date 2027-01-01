@@ -4,6 +4,8 @@ import { runProjectTests } from '../services/lesson-tests.service.js';
 import { resolveOwnerKey } from './tests.controller.js';
 import { guestIpOf } from './terminal.controller.js';
 import { requestSignal, requestWaitKey } from './runs.controller.js';
+import { noteRun } from '../services/run-times.service.js';
+import { timeLines } from '../services/run-waits.js';
 
 // Finishing is server-authoritative, as for a lesson: only a passing verdict
 // marks a project done, and only for a signed-in student. A storage failure
@@ -92,15 +94,21 @@ export async function runTests(req: Request, res: Response, next: NextFunction):
   const signal = requestSignal(res);
   try {
     const { language, slug } = req.params as Record<string, string>;
-    const result = await runProjectTests(
-      resolveOwnerKey(req)!,
-      language,
-      slug,
-      req.body.code,
-      guestIpOf(req),
-      requestWaitKey(req),
-      req.body.lang,
-      signal,
+    const { result, waitMs, totalMs } = await timeLines(() =>
+      runProjectTests(
+        resolveOwnerKey(req)!,
+        language,
+        slug,
+        req.body.code,
+        guestIpOf(req),
+        requestWaitKey(req),
+        req.body.lang,
+        signal,
+      ),
+    );
+    noteRun(
+      { userId: req.user?.id ?? null },
+      { kind: 'tests', language, waitMs, compileMs: null, runMs: totalMs - waitMs },
     );
     await completeIfPassed(req, result.status === 'passed', language, slug);
     res.json(result);

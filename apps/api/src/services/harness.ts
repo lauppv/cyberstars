@@ -75,7 +75,7 @@ export function studentHarness(
   return first;
 }
 
-function isRunLesson(lesson: unknown): lesson is RunLesson {
+export function isRunLesson(lesson: unknown): lesson is RunLesson {
   if (typeof lesson !== 'object' || lesson === null) return false;
   const { courseKey, lessonSlug, lang } = lesson as Record<string, unknown>;
   return (

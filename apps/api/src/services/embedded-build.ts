@@ -245,7 +245,10 @@ export async function buildSketch(
   isGuest: boolean,
   guestIp: string | undefined,
   waitKey: string | null,
+  // Hears how long it waited and compiled once it built, or didn't compile
+  onTimes?: (times: { waitMs: number; compileMs: number }) => void,
 ): Promise<BuildResult> {
+  const askedAt = performance.now();
   // Loaded here, not at the top: ws-run.ts needs the app's config and its
   // database settings, which the judge's check-tests in CI runs without
   const { startCodeRun } = await import('./ws-run.js');
@@ -261,7 +264,12 @@ export async function buildSketch(
         ownerKey,
         EMBEDDED_LANGUAGE,
         guestIp,
-        (containerId) => compileIn(containerId, source),
+        async (containerId) => {
+          const readyAt = performance.now();
+          const built = await compileIn(containerId, source);
+          onTimes?.({ waitMs: readyAt - askedAt, compileMs: performance.now() - readyAt });
+          return built;
+        },
         'The build failed, please try again',
       );
     } finally {

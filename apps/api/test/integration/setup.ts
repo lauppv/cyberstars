@@ -12,6 +12,7 @@ beforeEach(async () => {
       "updates",
       "page_visits",
       "server_minutes",
+      "code_runs",
       "visit_salts",
       "visit_totals",
       "visit_steps",

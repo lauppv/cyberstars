@@ -653,3 +653,87 @@ describe('liveRun', () => {
     expect(destroyMock).toHaveBeenCalledWith('user:gone');
   });
 });
+
+describe('how long a run took', () => {
+  const start = async (language = 'python') => {
+    const proc = new FakeProc();
+    spawnMock.mockReturnValue(proc);
+    const ws = new FakeWs();
+    const onTimes = vi.fn();
+    await runLive(ws, 'x', language, 'user:times', undefined, onTimes);
+    return { proc, ws, onTimes };
+  };
+  it('tells the wait, the compile and the run once the program ends', async () => {
+    vi.useFakeTimers();
+    acquireSlotMock.mockImplementation(async () => {
+      await new Promise((r) => setTimeout(r, 300));
+      return releaseSlotMock;
+    });
+    execFileMock.mockImplementation((...args: unknown[]) => {
+      const cb = args[args.length - 1] as (e: Error | null, o: string, s: string) => void;
+      const isCompile = String((args[1] as string[]).at(-1)).startsWith('javac');
+      if (isCompile) setTimeout(() => cb(null, '', ''), 900);
+      else cb(null, '', '');
+      return { stdin: fakeStdin() };
+    });
+    const starting = start('java');
+    await vi.advanceTimersByTimeAsync(1200);
+    const { proc, ws, onTimes } = await starting;
+    expect(onTimes).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(50);
+    proc.emit('close', 0);
+    await vi.advanceTimersByTimeAsync(0);
+    ws.emit('close');
+    expect(onTimes.mock.calls).toEqual([[{ waitMs: 300, compileMs: 900, runMs: 50 }]]);
+  });
+
+  it('has no compile time for Python', async () => {
+    const { proc, onTimes } = await start();
+    proc.emit('close', 0);
+    expect(onTimes.mock.calls[0][0]).toMatchObject({ compileMs: null, runMs: expect.any(Number) });
+  });
+
+  it('has no run time for a program that took input or its end', async () => {
+    for (const message of [{ type: 'stdin', data: 'Ana\n' }, { type: 'eof' }]) {
+      const { proc, ws, onTimes } = await start();
+      ws.emit('message', JSON.stringify(message));
+      proc.emit('close', 0);
+      expect(onTimes.mock.calls).toEqual([[expect.objectContaining({ runMs: null })]]);
+    }
+  });
+
+  it('has no run time for a program the page stopped', async () => {
+    const { ws, onTimes } = await start();
+    ws.emit('close');
+    expect(onTimes.mock.calls).toEqual([[expect.objectContaining({ runMs: null })]]);
+  });
+
+  it('has no run time for a program stopped to make room', async () => {
+    const { onTimes } = await start();
+    expect(acquireSlotMock.mock.calls[0][0].stop()).toBe(true);
+    expect(onTimes.mock.calls).toEqual([[expect.objectContaining({ runMs: null })]]);
+  });
+
+  it('counts a program its time limit stopped for all of it', async () => {
+    vi.useFakeTimers();
+    const { onTimes } = await start();
+    vi.advanceTimersByTime(20_000);
+    expect(onTimes.mock.calls).toEqual([[expect.objectContaining({ runMs: 20_000 })]]);
+  });
+
+  it('tells the compile of a program that did not compile, and nothing when it never started', async () => {
+    execFileMock.mockImplementation((...args: unknown[]) => {
+      const cb = args[args.length - 1] as (e: Error | null, o: string, s: string) => void;
+      const isCompile = String((args[1] as string[]).at(-1)).startsWith('javac');
+      cb(isCompile ? new Error('no') : null, '', isCompile ? 'Main.java:1: error' : '');
+      return { stdin: fakeStdin() };
+    });
+    const { onTimes } = await start('java');
+    expect(onTimes.mock.calls).toEqual([
+      [{ waitMs: expect.any(Number), compileMs: expect.any(Number), runMs: null }],
+    ]);
+
+    acquireSlotMock.mockRejectedValue(new Error('busy'));
+    expect((await start()).onTimes).not.toHaveBeenCalled();
+  });
+});

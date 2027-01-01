@@ -229,6 +229,21 @@
       "voters": "Au votat {{voters}} din {{recipients}}",
       "ignored": "Văzut, fără vot: {{ignored}} · Nedeschis încă: {{unopened}}"
     },
+    "runTimes": {
+      "title": "Timpi de compilare și rulare",
+      "hint": "Doar elevi și vizitatori fără cont. Sub fiecare medie e timpul sub care s-au încadrat 95% dintre ele. Un program care citește de la tastatură sau pe care elevul l-a oprit se numără, dar nu intră în timpul de rulare: s-ar pune și cât a stat elevul să scrie. La teste, C și Java compilează pe parcurs, deci compilarea e în timpul până la verdict.",
+      "runs": "Rulează",
+      "tests": "Rulează testele",
+      "all": "Toate",
+      "language": "Limbaj",
+      "count": "Rulări",
+      "start": "Până pornește",
+      "compile": "Compilare",
+      "run": "Rulare",
+      "line": "La coadă",
+      "verdict": "Până la verdict",
+      "p95": "95% sub {{time}}"
+    },
     "server": {
       "title": "Server",
       "hint": "Măsurat de API o dată pe minut. Fiecare punct arată cel mai rău minut din el.",
