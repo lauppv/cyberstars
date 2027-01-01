@@ -73,11 +73,17 @@ beforeEach(() => {
   acquireMock.mockResolvedValue('test-container');
   acquireSlotMock.mockResolvedValue(releaseSlotMock);
   isRunningMock.mockReturnValue(false);
-  // Default: every docker exec (write source / compile / rm) succeeds.
+  // Default: every docker exec (write source / compile / cleanup) succeeds,
+  // and the cleanup after a run says the sandbox is clean.
   execFileMock.mockImplementation((...args: unknown[]) => {
     const cb = args[args.length - 1];
     if (typeof cb === 'function') {
-      (cb as (e: Error | null, o: string, s: string) => void)(null, '', '');
+      const script = String((args[1] as string[]).at(-1));
+      (cb as (e: Error | null, o: string, s: string) => void)(
+        null,
+        script.includes('echo clean') ? 'clean\n' : '',
+        '',
+      );
     }
     return { stdin: fakeStdin() };
   });
@@ -209,7 +215,7 @@ describe('liveRun', () => {
     expect(sent(ws)).toContainEqual({ type: 'exit', code: 124 });
   });
 
-  it('ignores input that comes after the program ended, while its leftovers are stopped', async () => {
+  it('ignores input that comes after the program ended, while the sandbox is cleaned', async () => {
     const proc = new FakeProc();
     spawnMock.mockReturnValue(proc);
     const ws = new FakeWs();
@@ -217,7 +223,8 @@ describe('liveRun', () => {
 
     let finishKill: (() => void) | undefined;
     execFileMock.mockImplementationOnce((_cmd: string, _args: string[], _opts, cb) => {
-      finishKill = () => (cb as (e: Error | null, o: string, s: string) => void)(null, '', '');
+      finishKill = () =>
+        (cb as (e: Error | null, o: string, s: string) => void)(null, 'clean\n', '');
       return { stdin: fakeStdin() };
     });
     proc.emit('close', 0);
@@ -272,25 +279,46 @@ describe('liveRun', () => {
     expect(sent(ws).some((m) => m.type === 'exit' && m.code === 0)).toBe(true);
   });
 
-  it('stops what the program left running before the exit and the reuse', async () => {
+  it('stops what the program left running and empties its folders before the exit and the reuse', async () => {
     const proc = new FakeProc();
     spawnMock.mockReturnValue(proc);
     const ws = new FakeWs();
     await runLive(ws, 'print(1)', 'python', 'user:bg');
 
-    let finishKill: (() => void) | undefined;
+    let finishCleanup: (() => void) | undefined;
     execFileMock.mockImplementationOnce((_cmd: string, args: string[], _opts, cb) => {
-      expect(args).toEqual(['exec', 'test-container', 'sh', '-c', 'kill -9 -1']);
-      finishKill = () => (cb as (e: Error | null, o: string, s: string) => void)(null, '', '');
+      expect(args.slice(0, 4)).toEqual(['exec', 'test-container', 'sh', '-c']);
+      expect(args[4]).toMatch(/^kill -9 -1 .*find \/work \/tmp -mindepth 1 -delete/);
+      finishCleanup = () =>
+        (cb as (e: Error | null, o: string, s: string) => void)(null, 'clean\n', '');
       return { stdin: fakeStdin() };
     });
     proc.emit('close', 0);
-    await vi.waitFor(() => expect(finishKill).toBeDefined());
+    await vi.waitFor(() => expect(finishCleanup).toBeDefined());
     expect(sent(ws).some((m) => m.type === 'exit')).toBe(false);
     expect(releaseMock).not.toHaveBeenCalled();
 
-    finishKill!();
+    finishCleanup!();
     await vi.waitFor(() => expect(releaseMock).toHaveBeenCalledWith('user:bg'));
+    expect(sent(ws).some((m) => m.type === 'exit' && m.code === 0)).toBe(true);
+    expect(destroyMock).not.toHaveBeenCalled();
+  });
+
+  it("drops a container that couldn't be emptied, and still tells the exit", async () => {
+    const proc = new FakeProc();
+    spawnMock.mockReturnValue(proc);
+    const ws = new FakeWs();
+    await runLive(ws, 'print(1)', 'python', 'user:full');
+
+    // The cleanup ran, but something was left: it never says `clean`
+    execFileMock.mockImplementationOnce((_cmd: string, _args: string[], _opts, cb) => {
+      (cb as (e: Error | null, o: string, s: string) => void)(null, '', '');
+      return { stdin: fakeStdin() };
+    });
+    proc.emit('close', 0);
+    await vi.waitFor(() => expect(destroyMock).toHaveBeenCalledWith('user:full'));
+    expect(releaseMock).not.toHaveBeenCalled();
+    expect(releaseSlotMock).toHaveBeenCalled();
     expect(sent(ws).some((m) => m.type === 'exit' && m.code === 0)).toBe(true);
   });
 

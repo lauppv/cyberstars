@@ -1,6 +1,6 @@
 import { spawn, execFile } from 'child_process';
 import { AppError } from '@cyberstars-framework/server-kit/errors';
-import { dockerExec, killLeftovers } from './docker.js';
+import { cleanAfterRun, dockerExec, EMPTY_WORK } from './docker.js';
 import type { Pool } from './pool.js';
 import type { SlotOptions } from './slots.js';
 
@@ -36,7 +36,7 @@ const EARLY_INPUT_MAX = 64 * 1024;
 // Write the user's source into the run container, wiping any leftover files from
 // the owner's previous run first so a stale binary/output can't resurface.
 function writeSource(containerId: string, sourceFile: string, code: string): Promise<void> {
-  const script = `rm -rf /work/* 2>/dev/null; cat > /work/${sourceFile}`;
+  const script = `${EMPTY_WORK} 2>/dev/null; cat > /work/${sourceFile}`;
   return dockerExec(['exec', '-i', containerId, 'sh', '-c', script], 10_000, code).then(() => {});
 }
 
@@ -321,10 +321,12 @@ async function run(
     clearTimeout(timer);
     flushOutput();
     // The program finished normally, so the container is kept for reuse, but
-    // only once nothing it started is still running in there
-    void killLeftovers(containerId).then(() => {
+    // only once nothing it started is still running in there and nothing it
+    // wrote is left. One that can't be emptied is dropped instead
+    void cleanAfterRun(containerId).then((clean) => {
       sendExit(exitCode ?? 0);
-      keepContainer();
+      if (clean) keepContainer();
+      else dropContainer();
     });
   });
 
