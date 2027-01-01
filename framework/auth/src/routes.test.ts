@@ -802,28 +802,65 @@ describe('the limits', () => {
     expect(res.headers['ratelimit-policy']).toBe('300;w=900');
   });
 
-  it('refuses an email after ten failed logins from any addresses', async () => {
+  // Ten failed logins on the email from each of ten addresses
+  const failFromTenAddresses = async (app: express.Express, email: string) => {
+    for (let a = 0; a < 10; a++) {
+      const tries = await statuses(10, () => login(app, email, 'wrong', `10.0.1.${a}`));
+      expect(tries).toEqual(Array(10).fill(401));
+    }
+  };
+
+  it('refuses an email after ten failed logins from one address, there alone', async () => {
     const { app } = setup({ limitsInTests: true, proxied: true });
     await signUp(app);
     await signUp(app, student(1));
-    const tries = await statuses(10, (i) => login(app, ADA.email, 'wrong', `10.0.1.${i}`));
-    expect(tries).toEqual(Array(10).fill(401));
-    // the right password too, from an address that never failed
-    const res = await login(app, ADA.email, ADA.password, '10.0.2.1');
+    await statuses(10, () => login(app, ADA.email, 'wrong', '10.0.1.1'));
+    // the right password too
+    const res = await login(app, ADA.email, ADA.password, '10.0.1.1');
     expect(res.status).toBe(429);
     expect(res.body).toEqual(TOO_MANY);
     expect(res.headers['ratelimit-policy']).toBe('10;w=900');
-    // another account signs in, from an address that failed on this one too
-    await login(app, student(1).email, student(1).password, '10.0.1.0').expect(200);
+    // another account signs in from there, and the owner from elsewhere,
+    // however long the stranger goes on
+    await login(app, student(1).email, student(1).password, '10.0.1.1').expect(200);
+    await statuses(150, () => login(app, ADA.email, 'wrong', '10.0.1.1'));
+    await login(app, ADA.email, ADA.password, '10.0.2.1').expect(200);
+  });
+
+  it('takes one IPv6 block as one address', async () => {
+    const { app } = setup({ limitsInTests: true, proxied: true });
+    await statuses(10, (i) => login(app, ADA.email, 'wrong', `2001:db8:1:1::${i + 1}`));
+    await login(app, ADA.email, 'wrong', '2001:db8:1:1::ff').expect(429);
+    await login(app, ADA.email, 'wrong', '2001:db9:1:1::1').expect(401);
+  });
+
+  it('refuses an email after a hundred failed logins from all addresses together', async () => {
+    const { app, sendResetCode } = setup({ limitsInTests: true, proxied: true });
+    await signUp(app);
+    await failFromTenAddresses(app, ADA.email);
+    // from an address that never failed
+    const res = await login(app, ADA.email, ADA.password, '10.0.2.1');
+    expect(res.status).toBe(429);
+    expect(res.body).toEqual(TOO_MANY);
+    expect(res.headers['ratelimit-policy']).toBe('100;w=900');
+    // a reset lets the owner in
+    await request(app).post('/auth/forgot-password').send({ email: ADA.email }).expect(200);
+    await request(app)
+      .post('/auth/reset-password')
+      .send({ email: ADA.email, code: sentCode(sendResetCode), password: 'newpass1' })
+      .expect(200);
+    await login(app, ADA.email, 'newpass1', '10.0.2.1').expect(200);
   });
 
   it('answers the same for an email with no account', async () => {
     const { app } = setup({ limitsInTests: true, proxied: true });
-    const tries = await statuses(10, (i) => login(app, 'nobody@test.com', 'wrong', `10.0.1.${i}`));
-    expect(tries).toEqual(Array(10).fill(401));
-    const res = await login(app, 'nobody@test.com', 'wrong', '10.0.2.1');
-    expect(res.status).toBe(429);
-    expect(res.body).toEqual(TOO_MANY);
+    await failFromTenAddresses(app, 'nobody@test.com');
+    const here = await login(app, 'nobody@test.com', 'wrong', '10.0.1.0');
+    const elsewhere = await login(app, 'nobody@test.com', 'wrong', '10.0.2.1');
+    for (const res of [here, elsewhere]) {
+      expect(res.status).toBe(429);
+      expect(res.body).toEqual(TOO_MANY);
+    }
   });
 
   it('counts an email however it is typed', async () => {

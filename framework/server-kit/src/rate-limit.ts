@@ -1,4 +1,4 @@
-import rateLimit, { type Options } from 'express-rate-limit';
+import rateLimit, { ipKeyGenerator, type Options } from 'express-rate-limit';
 
 export type LimiterOptions = Partial<Options> & {
   // Keeps counting in tests, for a limiter whose own tests check its limit
@@ -15,3 +15,7 @@ export function makeLimiter(inTests: () => boolean) {
       ...(inTests() && !alsoInTests && { skip: () => true }),
     });
 }
+
+// For a limiter's own key that holds the address: an IPv6 one counts as its
+// whole block, since anyone can pick a fresh address inside their own
+export { ipKeyGenerator };

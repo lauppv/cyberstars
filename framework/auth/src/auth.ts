@@ -3,7 +3,7 @@ import bcrypt from 'bcryptjs';
 import { Router, type Request, type Response, type NextFunction } from 'express';
 import type { ZodType } from 'zod';
 import { AppError } from '@cyberstars-framework/server-kit/errors';
-import type { makeLimiter } from '@cyberstars-framework/server-kit/rate-limit';
+import { ipKeyGenerator, type makeLimiter } from '@cyberstars-framework/server-kit/rate-limit';
 import { validateBody } from '@cyberstars-framework/server-kit/validate';
 import {
   confirmEmailSchema,
@@ -203,9 +203,13 @@ const LIMIT_WINDOW_MS = 15 * 60 * 1000;
 // login at all until the window ends, so it holds a class's typos: thirty
 // students with three wrong tries each
 const FAILED_LOGINS_PER_ADDRESS = 100;
+// Failed logins on one email from one address. Past it only that address is
+// refused, so a stranger's wrong passwords don't keep the owner out
+const FAILED_LOGINS_PER_ACCOUNT_AND_ADDRESS = 10;
 // Failed logins on one email, from all addresses together: what a guesser
-// with many addresses gets
-const FAILED_LOGINS_PER_ACCOUNT = 10;
+// with many addresses gets. One address adds at most ten, so it takes ten of
+// them to refuse the owner too
+const FAILED_LOGINS_PER_ACCOUNT = 100;
 // Every login checks a password, which keeps the server busy for a moment, so
 // the right ones have a ceiling too, far above a class's
 const LOGINS_PER_ADDRESS = 300;
@@ -478,10 +482,23 @@ export function createAuth<
     message: tooMany,
   });
 
-  // Keyed by the email typed, not the IP, and counted whether or not an
-  // account uses it, so the answer never tells. Past it even the right
-  // password is refused until the window ends or the password is reset, which
-  // clears the count. Runs after validation, so the email is always there
+  // The two limits on one email count it as typed, whether or not an account
+  // uses it, so the answer never tells. Past one even the right password is
+  // refused, until the window ends or the password is reset, which clears both
+  // counts. They run after validation, so the email is always there
+
+  // From one address. It comes first, so what it refuses never reaches the
+  // count of all addresses
+  const emailAndAddress = (req: Request) => `${ipKeyGenerator(req.ip ?? '')} ${req.body.email}`;
+  const accountAddressLoginLimiter = limiter({
+    windowMs: LIMIT_WINDOW_MS,
+    limit: FAILED_LOGINS_PER_ACCOUNT_AND_ADDRESS,
+    ...failedLoginsOnly,
+    keyGenerator: emailAndAddress,
+    message: tooMany,
+  });
+
+  // From all addresses together
   const accountLoginLimiter = limiter({
     windowMs: LIMIT_WINDOW_MS,
     limit: FAILED_LOGINS_PER_ACCOUNT,
@@ -601,6 +618,7 @@ export function createAuth<
     loginLimiter,
     failedLoginLimiter,
     validateBody(loginSchema),
+    accountAddressLoginLimiter,
     accountLoginLimiter,
     async (req, res) => {
       const { email, password } = req.body as { email: string; password: string };
@@ -672,8 +690,10 @@ export function createAuth<
       }
       await setPassword(id, password);
       // The reset ended every session and started none, so the owner logs in
-      // next: the failed logins that came before no longer count against them
+      // next: the failed logins that came before, from all addresses together
+      // and from this one, no longer count against them
       await accountLoginLimiter.resetKey(email);
+      await accountAddressLoginLimiter.resetKey(emailAndAddress(req));
       // The code reached the inbox, which is all a confirmation link proves
       await store.markEmailConfirmed(id);
       options.onEmailConfirmed?.(id);
