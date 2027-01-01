@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import request from 'supertest';
@@ -720,20 +720,114 @@ describe('POST /reset-password', () => {
   });
 });
 
-describe('the sign-in limit', () => {
-  it('allows ten tries in 15 minutes per address', async () => {
+// Each kind of request has a limit of its own (CYB-152)
+describe('the limits', () => {
+  const TOO_MANY = { error: 'Too many attempts, try again later' };
+  const student = (n: number) => ({
+    name: `Student ${n}`,
+    email: `student${n}@test.com`,
+    password: 'secret123',
+  });
+  const login = (app: express.Express, email: string, password: string) =>
+    request(app).post('/auth/login').send({ email, password });
+  const statuses = async (count: number, ask: (i: number) => PromiseLike<request.Response>) => {
+    const seen = [];
+    for (let i = 0; i < count; i++) seen.push((await ask(i)).status);
+    return seen;
+  };
+
+  // A password is hashed cheaply here: the tests below sign in hundreds of
+  // times, which at the real cost takes most of a minute
+  const hashSync = bcrypt.hashSync.bind(bcrypt);
+  beforeEach(() => {
+    vi.spyOn(bcrypt, 'hashSync').mockImplementation((password) => hashSync(password, 4));
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('lets a class sign up and sign in from one address', async () => {
     const { app } = setup({ limitsInTests: true });
-    const tries = [];
-    for (let i = 0; i < 11; i++) {
-      tries.push(
-        (await request(app).post('/auth/login').send({ email: ADA.email, password: 'x' })).status,
-      );
-    }
-    expect(tries).toEqual([...Array(10).fill(401), 429]);
+    const signUps = await statuses(30, (i) => request(app).post('/auth/signup').send(student(i)));
+    expect(signUps).toEqual(Array(30).fill(200));
+    const logins = await statuses(30, (i) =>
+      request(app)
+        .post('/auth/login')
+        .send({ email: student(i).email, password: student(i).password }),
+    );
+    expect(logins).toEqual(Array(30).fill(200));
+  });
+
+  it('takes sixty sign-ups an hour per address, and a login after them', async () => {
+    const { app } = setup({ limitsInTests: true });
+    // a form that is refused counts too
+    const tries = await statuses(60, () => request(app).post('/auth/signup').send({}));
+    expect(tries).toEqual(Array(60).fill(400));
     const res = await request(app).post('/auth/signup').send(ADA);
     expect(res.status).toBe(429);
-    expect(res.body).toEqual({ error: 'Too many attempts, try again later' });
-    expect(res.headers['ratelimit-policy']).toBe('10;w=900');
+    expect(res.body).toEqual(TOO_MANY);
+    expect(res.headers['ratelimit-policy']).toBe('60;w=3600');
+    await request(app).post('/auth/login').send({ email: ADA.email, password: 'x' }).expect(401);
+  });
+
+  it('takes a hundred failed logins per address, whatever the emails', async () => {
+    const { app } = setup({ limitsInTests: true });
+    await signUp(app);
+    const tries = await statuses(100, (i) => login(app, `nobody${i}@test.com`, 'x'));
+    expect(tries).toEqual(Array(100).fill(401));
+    // the address gets no login now, with the right password either
+    const res = await login(app, ADA.email, ADA.password);
+    expect(res.status).toBe(429);
+    expect(res.body).toEqual(TOO_MANY);
+    expect(res.headers['ratelimit-policy']).toBe('100;w=900');
+    // sign-up has its own limit
+    await request(app).post('/auth/signup').send(student(1)).expect(200);
+  });
+
+  it("doesn't count the right passwords as failed, and takes three hundred logins", async () => {
+    const { app } = setup({ limitsInTests: true });
+    await signUp(app);
+    const logins = await statuses(300, () => login(app, ADA.email, ADA.password));
+    expect(logins).toEqual(Array(300).fill(200));
+    const res = await login(app, ADA.email, ADA.password);
+    expect(res.status).toBe(429);
+    expect(res.body).toEqual(TOO_MANY);
+    expect(res.headers['ratelimit-policy']).toBe('300;w=900');
+  });
+
+  it('stops a flood of forgot, of reset and of confirm, each by itself', async () => {
+    const { app } = setup({ limitsInTests: true });
+    const forgot = (i: number) =>
+      request(app)
+        .post('/auth/forgot-password')
+        .send({ email: `nobody${i}@test.com` });
+    const reset = () =>
+      request(app)
+        .post('/auth/reset-password')
+        .send({ email: 'nobody@test.com', code: '123456', password: 'newpass1' });
+    const confirm = () =>
+      request(app)
+        .post('/auth/confirm-email')
+        .send({ token: 'a'.repeat(43) });
+
+    expect(await statuses(30, forgot)).toEqual(Array(30).fill(200));
+    const refused = await forgot(30);
+    expect(refused.status).toBe(429);
+    expect(refused.body).toEqual(TOO_MANY);
+    expect(refused.headers['ratelimit-policy']).toBe('30;w=900');
+
+    expect(await statuses(30, reset)).toEqual(Array(30).fill(400));
+    expect((await reset()).headers['ratelimit-policy']).toBe('30;w=900');
+    await reset().expect(429);
+
+    expect(await statuses(60, confirm)).toEqual(Array(60).fill(400));
+    const late = await confirm();
+    expect(late.status).toBe(429);
+    expect(late.headers['ratelimit-policy']).toBe('60;w=900');
+
+    // none of them took a login's or a sign-up's turn
+    await login(app, ADA.email, 'x').expect(401);
+    await request(app).post('/auth/signup').send(ADA).expect(200);
   });
 
   it("follows the app's rule for tests", async () => {

@@ -193,6 +193,25 @@ const MAX_RESET_ATTEMPTS = 5;
 const CONFIRM_TOKEN_BYTES = 32;
 const CONFIRM_LINK_HOURS = 24;
 
+// The limits per address (CYB-152), each request's own so one never uses up
+// another's, sized for a class behind one school address. Every sign-up sends
+// an email, so an hour holds this many
+const SIGNUPS_PER_HOUR = 60;
+// The rest count over this long
+const LIMIT_WINDOW_MS = 15 * 60 * 1000;
+// Failed logins, a right password costing nothing. Past it the address gets no
+// login at all until the window ends, so it holds a class's typos: thirty
+// students with three wrong tries each
+const FAILED_LOGINS_PER_ADDRESS = 100;
+// Every login checks a password, which keeps the server busy for a moment, so
+// the right ones have a ceiling too, far above a class's
+const LOGINS_PER_ADDRESS = 300;
+// A class confirms its emails from the lab it signed up in
+const CONFIRMATIONS_PER_ADDRESS = 60;
+// The reset is limited per email (three codes an hour, five tries a code), so
+// per address forgot and reset only stop floods
+const RESET_REQUESTS_PER_ADDRESS = 30;
+
 // Accounts and sessions: a random token in an httpOnly cookie, kept by the app
 // as a session row and checked on every request. An app creates one with its
 // user and session stores, its admin rule, its session lifetimes with the
@@ -427,10 +446,46 @@ export function createAuth<
     }
   }
 
-  const authLimiter = limiter({
-    windowMs: 15 * 60 * 1000,
-    limit: 10,
-    message: { error: 'Too many attempts, try again later' },
+  const tooMany = { error: 'Too many attempts, try again later' };
+
+  const signupLimiter = limiter({
+    windowMs: 60 * 60 * 1000,
+    limit: SIGNUPS_PER_HOUR,
+    message: tooMany,
+  });
+
+  const loginLimiter = limiter({
+    windowMs: LIMIT_WINDOW_MS,
+    limit: LOGINS_PER_ADDRESS,
+    message: tooMany,
+  });
+
+  // Only the logins that fail count (the answer is an error), so a class that
+  // signs in with the right passwords never reaches it
+  const failedLoginLimiter = limiter({
+    windowMs: LIMIT_WINDOW_MS,
+    limit: FAILED_LOGINS_PER_ADDRESS,
+    skipSuccessfulRequests: true,
+    message: tooMany,
+  });
+
+  const confirmEmailLimiter = limiter({
+    windowMs: LIMIT_WINDOW_MS,
+    limit: CONFIRMATIONS_PER_ADDRESS,
+    message: tooMany,
+  });
+
+  // Forgot and reset each get their own, so typing codes never keeps a new
+  // code from being asked for
+  const forgotPasswordLimiter = limiter({
+    windowMs: LIMIT_WINDOW_MS,
+    limit: RESET_REQUESTS_PER_ADDRESS,
+    message: tooMany,
+  });
+  const resetPasswordLimiter = limiter({
+    windowMs: LIMIT_WINDOW_MS,
+    limit: RESET_REQUESTS_PER_ADDRESS,
+    message: tooMany,
   });
 
   // Keyed by the email, not the IP: three reset codes an hour per address from
@@ -469,7 +524,7 @@ export function createAuth<
   // form needn't name: it is read before the form strips what it doesn't)
   router.post(
     '/signup',
-    authLimiter,
+    signupLimiter,
     (req, res, next) => {
       res.locals.lang = typeof req.body?.lang === 'string' ? req.body.lang : undefined;
       next();
@@ -492,13 +547,18 @@ export function createAuth<
 
   // The link from the email. It needs no session, since it is often opened on
   // another device than the one that signed up
-  router.post('/confirm-email', authLimiter, validateBody(confirmEmailSchema), async (req, res) => {
-    const { token } = req.body as { token: string };
-    const id = await store.confirmEmail(hashSecret(token));
-    if (id === null) throw new AppError(400, 'This link has expired or was already used');
-    options.onEmailConfirmed?.(id);
-    res.json({ message: 'Email confirmed' });
-  });
+  router.post(
+    '/confirm-email',
+    confirmEmailLimiter,
+    validateBody(confirmEmailSchema),
+    async (req, res) => {
+      const { token } = req.body as { token: string };
+      const id = await store.confirmEmail(hashSecret(token));
+      if (id === null) throw new AppError(400, 'This link has expired or was already used');
+      options.onEmailConfirmed?.(id);
+      res.json({ message: 'Email confirmed' });
+    },
+  );
 
   // A new link for the signed-in account, the earlier one no longer working
   router.post(
@@ -515,21 +575,27 @@ export function createAuth<
     },
   );
 
-  router.post('/login', authLimiter, validateBody(loginSchema), async (req, res) => {
-    const { email, password } = req.body as { email: string; password: string };
-    const account = await store.findLogin(email);
+  router.post(
+    '/login',
+    loginLimiter,
+    failedLoginLimiter,
+    validateBody(loginSchema),
+    async (req, res) => {
+      const { email, password } = req.body as { email: string; password: string };
+      const account = await store.findLogin(email);
 
-    // One generic message for both "no such email" and "wrong password" so the
-    // response never reveals which accounts exist (user enumeration).
-    const valid = bcrypt.compareSync(password, account?.passwordHash ?? DUMMY_PASSWORD_HASH);
-    if (!account || !valid) {
-      throw new AppError(401, 'Invalid email or password');
-    }
+      // One generic message for both "no such email" and "wrong password" so the
+      // response never reveals which accounts exist (user enumeration).
+      const valid = bcrypt.compareSync(password, account?.passwordHash ?? DUMMY_PASSWORD_HASH);
+      if (!account || !valid) {
+        throw new AppError(401, 'Invalid email or password');
+      }
 
-    await endSession(req);
-    await startSession(res, account.id, account.passwordHash);
-    res.json({ message: 'Login successful' });
-  });
+      await endSession(req);
+      await startSession(res, account.id, account.passwordHash);
+      res.json({ message: 'Login successful' });
+    },
+  );
 
   // Ends this browser's session on the server, so a copy of its cookie signs no
   // one in either, and has the browser drop the cookie. The cookie goes first,
@@ -543,7 +609,7 @@ export function createAuth<
 
   router.post(
     '/forgot-password',
-    authLimiter,
+    forgotPasswordLimiter,
     validateBody(forgotPasswordSchema(options.emailLanguages)),
     resetCodeLimiter,
     async (req, res) => {
@@ -565,7 +631,7 @@ export function createAuth<
 
   router.post(
     '/reset-password',
-    authLimiter,
+    resetPasswordLimiter,
     validateBody(resetPasswordSchema),
     async (req, res) => {
       const { email, code, password } = req.body as {
