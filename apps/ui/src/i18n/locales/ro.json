@@ -1384,6 +1384,7 @@
   },
   "runWait": {
     "waiting": "Serverul e foarte aglomerat acum. Nu e nevoie să reîncarci pagina: răspunsul vine imediat ce se eliberează un sandbox.",
+    "slow": "Testele tale încă rulează. Unele durează câteva secunde.",
     "busy": "Tot aglomerat: nu s-a eliberat niciun sandbox la timp.",
     "tryAgain": "Încearcă din nou",
     "lines": [

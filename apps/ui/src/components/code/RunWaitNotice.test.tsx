@@ -30,6 +30,16 @@ describe('RunWaitNotice', () => {
     expect(line()).not.toBe(first);
   });
 
+  it('says a slow Run Tests is still running, with the same light lines', () => {
+    render(<RunWaitNotice />);
+    act(() => setRunWait('editor', { kind: 'slow' }));
+    const notice = screen.getByRole('status');
+    expect(notice).toHaveTextContent('Still running your tests');
+    expect(notice).not.toHaveTextContent('a lot of traffic');
+    expect(notice.querySelector('p:last-child')!.textContent).toMatch(/^Meanwhile: /);
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+
   it('offers Try again once the run waited in vain, and goes when closed', () => {
     const retry = vi.fn();
     render(<RunWaitNotice />);
