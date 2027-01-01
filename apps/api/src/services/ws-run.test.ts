@@ -18,6 +18,13 @@ const mockProgramForRun = vi.fn((code: string, _language: string, lesson: unknow
 vi.mock('./harness.js', () => ({
   programForRun: (code: string, language: string, lesson: unknown) =>
     mockProgramForRun(code, language, lesson),
+  isRunLesson: (lesson: unknown) => Boolean(lesson),
+}));
+
+const noteRunMock = vi.fn();
+vi.mock('./run-times.service.js', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('./run-times.service.js')>()),
+  noteRun: (...args: unknown[]) => noteRunMock(...args),
 }));
 
 const openSessionMock = vi.fn();
@@ -310,7 +317,14 @@ describe('handleConnection', () => {
     expect(ws.close).not.toHaveBeenCalled();
     ws.emit('message', JSON.stringify({ type: 'run', code: 'print(1)', language: 'python' }));
     // A guest's network goes along, for the sandboxes it may hold
-    expect(mockRun).toHaveBeenCalledWith(ws, 'print(1)', 'python', 'ip:10.0.0.50', '10.0.0.50');
+    expect(mockRun).toHaveBeenCalledWith(
+      ws,
+      'print(1)',
+      'python',
+      'ip:10.0.0.50',
+      '10.0.0.50',
+      expect.any(Function),
+    );
     ws.emit('close');
   });
 
@@ -318,7 +332,14 @@ describe('handleConnection', () => {
     const ws = new FakeWs();
     handleConnection(ws as unknown as WebSocket, fakeReq(), 2001);
     ws.emit('message', JSON.stringify({ type: 'run', code: 'print(1)', language: 'python' }));
-    expect(mockRun).toHaveBeenCalledWith(ws, 'print(1)', 'python', 'user:2001', undefined);
+    expect(mockRun).toHaveBeenCalledWith(
+      ws,
+      'print(1)',
+      'python',
+      'user:2001',
+      undefined,
+      expect.any(Function),
+    );
     ws.emit('close');
   });
 
@@ -327,7 +348,14 @@ describe('handleConnection', () => {
     handleConnection(ws as unknown as WebSocket, fakeReq(), 2010);
     ws.emit('message', JSON.stringify({ type: 'run', code: 'x', language: 'algo-java' }));
     expect(mockProgramForRun).toHaveBeenCalledWith('x', 'algo-java', undefined);
-    expect(mockRun).toHaveBeenCalledWith(ws, 'x', 'java', 'user:2010', undefined);
+    expect(mockRun).toHaveBeenCalledWith(
+      ws,
+      'x',
+      'java',
+      'user:2010',
+      undefined,
+      expect.any(Function),
+    );
     ws.emit('close');
   });
 
@@ -337,7 +365,40 @@ describe('handleConnection', () => {
     const lesson = { courseKey: 'algo-trees-graphs', lessonSlug: 'max-depth', lang: 'en' };
     ws.emit('message', JSON.stringify({ type: 'run', code: 'f()', language: 'python', lesson }));
     expect(mockProgramForRun).toHaveBeenCalledWith('f()', 'python', lesson);
-    expect(mockRun).toHaveBeenCalledWith(ws, 'wrapped: f()', 'python', 'user:2003', undefined);
+    expect(mockRun).toHaveBeenCalledWith(
+      ws,
+      'wrapped: f()',
+      'python',
+      'user:2003',
+      undefined,
+      expect.any(Function),
+    );
+    ws.emit('close');
+  });
+
+  it('notes how long the run took, by whom and on which lesson', () => {
+    const ws = new FakeWs();
+    handleConnection(ws as unknown as WebSocket, fakeReq(), 2004);
+    const lesson = { courseKey: 'algo-java', lessonSlug: 'two-sum', lang: 'en' };
+    ws.emit('message', JSON.stringify({ type: 'run', code: 'x', language: 'algo-java', lesson }));
+    mockRun.mock.calls[0][5]({ waitMs: 5, compileMs: 900, runMs: 120 });
+    expect(noteRunMock).toHaveBeenCalledWith(
+      { userId: 2004, lesson },
+      { kind: 'run', language: 'java', waitMs: 5, compileMs: 900, runMs: 120 },
+    );
+    ws.emit('close');
+  });
+
+  it('gives a program that reads input no run time, even one that never got any', () => {
+    const ws = new FakeWs();
+    handleConnection(ws as unknown as WebSocket, fakeReq(undefined, '10.0.0.51'), null);
+    const code = 'name = input()';
+    ws.emit('message', JSON.stringify({ type: 'run', code, language: 'python' }));
+    mockRun.mock.calls[0][5]({ waitMs: 5, compileMs: null, runMs: 20_000 });
+    expect(noteRunMock).toHaveBeenCalledWith(
+      { userId: null, lesson: undefined },
+      { kind: 'run', language: 'python', waitMs: 5, compileMs: null, runMs: null },
+    );
     ws.emit('close');
   });
 
@@ -357,7 +418,14 @@ describe('handleConnection', () => {
       'message',
       Buffer.from(JSON.stringify({ type: 'run', code: 'print(1)', language: 'python' })),
     );
-    expect(mockRun).toHaveBeenCalledWith(ws, 'print(1)', 'python', 'user:2050', undefined);
+    expect(mockRun).toHaveBeenCalledWith(
+      ws,
+      'print(1)',
+      'python',
+      'user:2050',
+      undefined,
+      expect.any(Function),
+    );
     ws.emit('close');
   });
 
@@ -394,6 +462,7 @@ describe('handleConnection', () => {
       'python',
       `guest:${gid('budget-ok')}`,
       '127.0.0.1',
+      expect.any(Function),
     );
     ws.emit('close');
   });
