@@ -843,6 +843,32 @@ describe('the limits', () => {
     await login(app, ADA.email, ADA.password).expect(429);
   });
 
+  it('still sends a reset code to a refused email, and the reset lets it sign in', async () => {
+    const { app, sendResetCode } = setup({ limitsInTests: true });
+    await signUp(app);
+    await statuses(10, () => login(app, ADA.email, 'wrong'));
+    await login(app, ADA.email, ADA.password).expect(429);
+
+    await request(app).post('/auth/forgot-password').send({ email: ADA.email }).expect(200);
+    await request(app)
+      .post('/auth/reset-password')
+      .send({ email: ADA.email, code: sentCode(sendResetCode), password: 'newpass1' })
+      .expect(200);
+    await login(app, ADA.email, 'newpass1').expect(200);
+  });
+
+  it('keeps a refused email refused after a reset that failed', async () => {
+    const { app } = setup({ limitsInTests: true });
+    await signUp(app);
+    await statuses(10, () => login(app, ADA.email, 'wrong'));
+    await request(app).post('/auth/forgot-password').send({ email: ADA.email }).expect(200);
+    await request(app)
+      .post('/auth/reset-password')
+      .send({ email: ADA.email, code: '000000', password: 'newpass1' })
+      .expect(400);
+    await login(app, ADA.email, ADA.password).expect(429);
+  });
+
   it('stops a flood of forgot, of reset and of confirm, each by itself', async () => {
     const { app } = setup({ limitsInTests: true });
     const forgot = (i: number) =>

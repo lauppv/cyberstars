@@ -474,8 +474,8 @@ export function createAuth<
 
   // Keyed by the email typed, not the IP, and counted whether or not an
   // account uses it, so the answer never tells. Past it even the right
-  // password is refused until the window ends. Runs after validation, so the
-  // email is always there
+  // password is refused until the window ends or the password is reset, which
+  // clears the count. Runs after validation, so the email is always there
   const accountLoginLimiter = limiter({
     windowMs: LIMIT_WINDOW_MS,
     limit: FAILED_LOGINS_PER_ACCOUNT,
@@ -665,6 +665,9 @@ export function createAuth<
         throw new AppError(400, 'Invalid or expired code');
       }
       await setPassword(id, password);
+      // The reset ended every session and started none, so the owner logs in
+      // next: the failed logins that came before no longer count against them
+      await accountLoginLimiter.resetKey(email);
       // The code reached the inbox, which is all a confirmation link proves
       await store.markEmailConfirmed(id);
       options.onEmailConfirmed?.(id);
