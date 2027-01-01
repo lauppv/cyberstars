@@ -11,12 +11,14 @@ export class AppError extends Error {
 }
 
 // What the body parser and the router refuse a bad request with. No 403 or 404:
-// those come from res.sendFile, about a file of ours it couldn't send.
-const BAD_REQUEST = new Set([400, 413, 415]);
+// those come from res.sendFile, about a file of ours it couldn't send. Its 416
+// is the request's: a `Range` past the end of the file.
+const BAD_REQUEST = new Set([400, 413, 415, 416]);
 
-// An error the request itself caused, as an AppError. The body parser marks its
-// own with `expose`, and the router throws a URIError for a path it can't
-// decode. A bare `status` isn't enough: it may be what another service told us.
+// An error the request itself caused, as an AppError. The body parser and
+// res.sendFile mark theirs with `expose`, and the router throws a URIError for
+// a path it can't decode. A bare `status` isn't enough: it may be what another
+// service told us.
 function badRequest(err: unknown): AppError | undefined {
   const { status, expose } = err as { status?: number; expose?: boolean };
   if (!status || !BAD_REQUEST.has(status)) return undefined;

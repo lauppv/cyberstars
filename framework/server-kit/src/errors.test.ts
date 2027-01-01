@@ -1,8 +1,11 @@
 import { describe, it, expect, vi, beforeEach, afterEach, type MockInstance } from 'vitest';
+import { fileURLToPath } from 'url';
 import express from 'express';
 import request from 'supertest';
 import { AppError, errorHandler } from './errors.js';
 import type { Request, Response, NextFunction } from 'express';
+
+const PACKAGE_JSON = fileURLToPath(new URL('../package.json', import.meta.url));
 
 function mockRes() {
   const res = {
@@ -51,6 +54,7 @@ describe('errorHandler behind express', () => {
   app.post('/echo', (req, res) => void res.json(req.body));
   app.get('/runs/:id', (req, res) => void res.json(req.params.id));
   app.get('/page', (_req, res) => res.sendFile('/no/such/page.html'));
+  app.get('/file', (_req, res) => res.sendFile(PACKAGE_JSON));
   app.get('/upstream', () => {
     throw Object.assign(new Error('their key is wrong'), { status: 400 });
   });
@@ -89,6 +93,13 @@ describe('errorHandler behind express', () => {
   it('answers 400 to a path with broken percent-encoding, and logs nothing', async () => {
     const res = await request(app).get('/runs/%E0%A4%A');
     expect(res.status).toBe(400);
+    expect(res.body).toEqual({ error: 'Invalid request' });
+    expect(log).not.toHaveBeenCalled();
+  });
+
+  it('answers 416 to a range past the end of a file, and logs nothing', async () => {
+    const res = await request(app).get('/file').set('Range', 'bytes=99999999-');
+    expect(res.status).toBe(416);
     expect(res.body).toEqual({ error: 'Invalid request' });
     expect(log).not.toHaveBeenCalled();
   });
