@@ -35,12 +35,15 @@ export async function completeLessons(email: string, courseKey: string, count: n
   return lessons.map((l) => l.slug);
 }
 
+// The ids go on from test to test (no RESTART IDENTITY): the server counts a
+// user's runs a minute and keeps their sandboxes by id, so a test whose account
+// had the last one's id would start with that one's runs already counted
 export async function resetDB() {
   await prisma.$executeRawUnsafe(`
     TRUNCATE
       "support_messages", "support_tickets",
       "user_saved_code", "user_lesson_progress", "users"
-    RESTART IDENTITY CASCADE
+    CASCADE
   `);
   await prisma.user.create({
     data: { name: 'Sentinel', email: 'sentinel@test.local', password: 'x', role: 'ADMIN' },
