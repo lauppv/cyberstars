@@ -5,7 +5,7 @@ import { announcementSchema, pollSchema } from '../schemas/admin.schema.js';
 import { updateSchema } from '../schemas/updates.schema.js';
 import * as adminController from '../controllers/admin.controller.js';
 import { getGuestVisits, getVisits } from '../controllers/visits.controller.js';
-import { getServerHealth } from '../controllers/server.controller.js';
+import { getRunTimes, getServerHealth } from '../controllers/server.controller.js';
 import {
   changeUpdate,
   createUpdate,
@@ -19,6 +19,7 @@ router.get('/stats', authenticateToken, requireAdmin, adminController.getStats);
 router.get('/visits', authenticateToken, requireAdmin, getVisits);
 router.get('/visits/guests', authenticateToken, requireAdmin, getGuestVisits);
 router.get('/server', authenticateToken, requireAdmin, getServerHealth);
+router.get('/runs', authenticateToken, requireAdmin, getRunTimes);
 router.get('/announcements', authenticateToken, requireAdmin, adminController.getAnnouncements);
 router.post(
   '/announcements',

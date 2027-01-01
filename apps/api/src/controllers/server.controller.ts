@@ -1,5 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
 import { SERVER_RANGES } from '@cyberstars/shared/server';
+import * as runTimes from '../services/run-times.service.js';
 import * as serverHealth from '../services/server-health.service.js';
 
 // Only the ranges the page offers; anything else is the first
@@ -18,6 +19,15 @@ export async function getServerHealth(
   try {
     if (req.query.fresh === '1') serverHealth.clearCache();
     res.json(await serverHealth.report(rangeOf(req)));
+  } catch (err) {
+    next(err);
+  }
+}
+
+// How long the students' code took to compile and run over the range
+export async function getRunTimes(req: Request, res: Response, next: NextFunction): Promise<void> {
+  try {
+    res.json(await runTimes.report(rangeOf(req)));
   } catch (err) {
     next(err);
   }
