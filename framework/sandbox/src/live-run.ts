@@ -13,6 +13,18 @@ export interface RunSocket {
   on(event: 'message', listener: (data: Buffer | string) => void): unknown;
 }
 
+// How long a live run took, in ms, once its program was compiled. `waitMs`:
+// until it could compile or start, the line for a slot and the container's
+// start together. `compileMs`: null for a language with no compile step.
+// `runMs`: how long the program ran; null when it never ran (it didn't
+// compile), was given input, whose typing would count too, or was stopped by
+// the page or to make room.
+export interface RunTimes {
+  waitMs: number;
+  compileMs: number | null;
+  runMs: number | null;
+}
+
 interface LiveRunOptions {
   pool: Pick<
     Pool,
@@ -54,10 +66,17 @@ function compile(containerId: string, compileCmd: string): Promise<string | null
 // A program run live over a WebSocket: the code goes into the owner's
 // container, its output streams back as it comes and the socket's `stdin`
 // messages go to it. The page hears `waiting` and `slot` while the run waits
-// for a sandbox, then `stdout`/`stderr` and one `exit`.
+// for a sandbox, then `stdout`/`stderr` and one `exit`. `onTimes` hears once
+// how long it took, unless it ended before its program could start.
 export function liveRun(options: LiveRunOptions) {
-  return (ws: RunSocket, code: string, language: string, ownerKey: string, group?: string) =>
-    run(options, ws, code, language, ownerKey, group);
+  return (
+    ws: RunSocket,
+    code: string,
+    language: string,
+    ownerKey: string,
+    group?: string,
+    onTimes?: (times: RunTimes) => void,
+  ) => run(options, ws, code, language, ownerKey, group, onTimes);
 }
 
 async function run(
@@ -69,7 +88,9 @@ async function run(
   // The group the owner is in (a guest's network, say), which a new container
   // counts against
   group?: string,
+  onTimes?: (times: RunTimes) => void,
 ) {
+  const askedAt = performance.now();
   const runtime = pool.runtimeOf(language);
   if (!runtime) {
     ws.send(JSON.stringify({ type: 'stderr', data: 'Language not supported.\n' }));
@@ -199,16 +220,33 @@ async function run(
     return;
   }
 
+  const readyAt = performance.now();
+  const waitMs = readyAt - askedAt;
+  let compileMs: number | null = null;
   if (runtime.compileCmd) {
     const compileErr = await compile(containerId, runtime.compileCmd);
     if (abandoned) return;
+    compileMs = performance.now() - readyAt;
     if (compileErr) {
+      onTimes?.({ waitMs, compileMs, runMs: null });
       ws.send(JSON.stringify({ type: 'stderr', data: compileErr }));
       ws.send(JSON.stringify({ type: 'exit', code: 1 }));
       keepContainer(); // a compile error is normal, keep the container for the retry
       return;
     }
   }
+
+  const startedAt = performance.now();
+  let gotInput = false;
+  let timesTold = false;
+  // Told as the program ends, before its leftovers are stopped. `stopped`: by
+  // the page or to make room, so how long it ran says nothing about it
+  const tellTimes = (stopped = false) => {
+    if (timesTold) return;
+    timesTold = true;
+    const runMs = stopped || gotInput ? null : performance.now() - startedAt;
+    onTimes?.({ waitMs, compileMs, runMs });
+  };
 
   const proc = spawn('docker', ['exec', '-i', containerId, 'sh', '-c', runtime.runCmd]);
   // A program that ends, or is stopped, with input it never read makes the
@@ -262,6 +300,7 @@ async function run(
   // whole container: that reliably stops the program and any children inside it
   // (killing the `docker exec` client alone would leave them running).
   const killAll = () => {
+    tellTimes();
     proc.kill('SIGKILL');
     dropContainer();
   };
@@ -315,6 +354,7 @@ async function run(
 
   proc.on('close', (exitCode) => {
     if (exited) return;
+    tellTimes();
     programEnded = true;
     // Finished: its slot frees up in a moment anyway
     stopForRoom = null;
@@ -350,6 +390,7 @@ async function run(
       const parsed = JSON.parse(msg) as { type: string; data?: unknown };
       if (exited || programEnded || stdinEnded || proc.killed) return;
       if (parsed.type === 'stdin' && typeof parsed.data === 'string') {
+        gotInput = true;
         inputTotal += Buffer.byteLength(parsed.data);
         if (inputTotal > INPUT_TOTAL_MAX) {
           killAll();
@@ -361,6 +402,7 @@ async function run(
         proc.stdin.write(parsed.data);
         resetTimer();
       } else if (parsed.type === 'eof') {
+        gotInput = true;
         stdinEnded = true;
         proc.stdin.end();
         resetTimer();
@@ -375,6 +417,7 @@ async function run(
 
   stopForRoom = () => {
     if (exited) return false;
+    tellTimes(true);
     killAll();
     stderrBuf +=
       '\nProgram stopped to make room for others: the server is full right now. Run it again in a moment.\n';
@@ -388,6 +431,7 @@ async function run(
     if (flushTimer) clearTimeout(flushTimer);
     if (!exited) {
       // The page was closed mid-run, so kill the program and drop the container.
+      tellTimes(true);
       proc.kill('SIGKILL');
       dropContainer();
     }
