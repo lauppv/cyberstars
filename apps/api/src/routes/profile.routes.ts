@@ -38,7 +38,7 @@ const readAvatar: RequestHandler = (req, res, next) => {
   });
 };
 
-// Same shape as authLimiter: caps password guessing on the change endpoint.
+// Caps password guessing on the change endpoint: ten tries every 15 minutes.
 const passwordLimiter = limiter({
   windowMs: 15 * 60 * 1000,
   limit: 10,
