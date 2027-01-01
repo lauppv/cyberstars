@@ -1,6 +1,6 @@
 Welcome to probably one of the most important lessons we can learn in the world of programming - the **for** loop
 
-Why is it important? Let's suppose we want to display all the numbers from 0 to 10
+Why is it important? Let's suppose we want to display all the numbers from 1 to 10
 
 We could do it like this
 
@@ -17,14 +17,14 @@ print("9")
 print("10")
 ```
 
-It's clear that we repeated the code, and that is completely forbidden. Why? Because we don't always know how many times we'll need to do something. For example, the spaceport may have a different number of ships depending on which ones are away on missions. If we need to check each ship for fuel and food supplies, we can't write a separate check for every ship. We need a way to repeat the same instructions for each ship in the list.
+It's clear that we repeated the code, and that is completely forbidden. Why? Because we don't always know how many times we'll need to do something. For example, the spaceport may have a different number of ships depending on which ones are away on missions. If we need to check each ship for fuel and food supplies, we can't write a separate check for every ship. We need a way to repeat the same instructions for each ship.
 
 ```py
-ships = ["Voyager", "Odyssey", "Pioneer"]
-
-for ship in ships:
-    print("Check fuel and food for", ship)
+for ship in range(1, 4):
+    print("Check fuel and food for ship", ship)
 ```
+
+With three ships, this prints the message for ship **1**, ship **2** and ship **3**. Why we wrote **4**, we'll see right away
 
 This is where the power of the for loop comes in
 
@@ -44,7 +44,7 @@ Now we see all the numbers from 1 to 1000
 
 Let's explain this code
 
-**for** takes one value at a time from what comes after **in** and puts it in the variable **i**. With range(1, 1001), you can think of those values as if they were a list: 1, 2, 3, ..., 1000. Notice that we wrote **1001** in range(), but the numbers only go up to **1000**. The last number in range() is not included. The for loop takes each number in turn and puts it in i. The important difference is that range() doesn't create and store a real list of all those numbers. It gives the loop the next number when it needs it.
+**for** takes one value at a time from what comes after **in** and puts it in the variable **i**. With range(1, 1001), those values are 1, 2, 3, ..., 1000. Notice that we wrote **1001** in range(), but the numbers only go up to **1000**. The last number in range() is not included. The for loop takes each number in turn and puts it in i. range() doesn't prepare and store all those numbers in advance. It gives the loop the next number when it needs it.
 
 First, **i = 1**, then it enters the block and prints it, after which for gives i the next number of range()
 
@@ -139,7 +139,9 @@ for i in range(1, 11):
         print(i)
 ```
 
-On each value of i, we enter the loop and check **if i % 2 == 0** (that is, "the remainder of the division by 2 is 0", so the number is even). If yes, we print it. If not, we skip it and move on
+Remember **%** from the Operators lesson? It gives us the remainder of a division. An even number divides by 2 with remainder **0**, and an odd number leaves remainder **1**
+
+On each value of i, we enter the loop and check **if i % 2 == 0**, that is, whether the number is even. If yes, we print it. If not, we skip it and move on
 
 This prints **2, 4, 6, 8, 10**
 

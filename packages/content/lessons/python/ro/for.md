@@ -1,6 +1,6 @@
 Bun venit la probabil una dintre cele mai importante lecții pe care le putem învăța în lumea programării - bucla **for**
 
-De ce este importantă? Să presupunem că vrem să afișăm toate numerele de la 0 la 10
+De ce este importantă? Să presupunem că vrem să afișăm toate numerele de la 1 la 10
 
 Am putea face așa
 
@@ -17,14 +17,14 @@ print("9")
 print("10")
 ```
 
-E clar că am repetat codul, iar asta este complet interzis. De ce? Pentru că nu știm întotdeauna de câte ori va trebui să facem ceva. De exemplu, în ambar poate fi un număr diferit de nave, în funcție de câte sunt plecate în misiune. Dacă vrem să verificăm pentru fiecare navă dacă are nevoie de combustibil și provizii pentru piloți, nu putem scrie câte o verificare separată pentru fiecare navă. Avem nevoie de o metodă prin care să repetăm aceleași instrucțiuni pentru fiecare navă din listă.
+E clar că am repetat codul, iar asta este complet interzis. De ce? Pentru că nu știm întotdeauna de câte ori va trebui să facem ceva. De exemplu, în ambar poate fi un număr diferit de nave, în funcție de câte sunt plecate în misiune. Dacă vrem să verificăm pentru fiecare navă dacă are nevoie de combustibil și provizii pentru piloți, nu putem scrie câte o verificare separată pentru fiecare navă. Avem nevoie de o metodă prin care să repetăm aceleași instrucțiuni pentru fiecare navă.
 
 ```py
-nave = ["Voyager", "Odyssey", "Pioneer"]
-
-for nava in nave:
-    print("Verifica combustibilul si proviziile pentru", nava)
+for nava in range(1, 4):
+    print("Verifica combustibilul si proviziile pentru nava", nava)
 ```
+
+Cu trei nave, asta afișează mesajul pentru nava **1**, nava **2** și nava **3**. De ce am scris **4**, vedem imediat
 
 Aici intervine puterea buclei for
 
@@ -44,7 +44,7 @@ Acum vedem toate numerele de la 1 la 1000
 
 Hai să explicăm acest cod
 
-**for** ia câte o valoare din ceea ce urmează după **in** și o pune în variabila **i**. Pentru range(1, 1001), ne putem imagina valorile ca și cum ar fi într-o listă: 1, 2, 3, ..., 1000. Observă că am scris **1001** în range(), dar numerele ajung doar până la **1000**. Ultimul număr din range() nu este inclus. Bucla for ia fiecare număr pe rând și îl pune în i. Diferența importantă este că range() nu creează și nu stochează o listă adevărată cu toate aceste numere. Îi dă buclei următorul număr atunci când are nevoie de el.
+**for** ia câte o valoare din ceea ce urmează după **in** și o pune în variabila **i**. Pentru range(1, 1001), valorile sunt 1, 2, 3, ..., 1000. Observă că am scris **1001** în range(), dar numerele ajung doar până la **1000**. Ultimul număr din range() nu este inclus. Bucla for ia fiecare număr pe rând și îl pune în i. range() nu pregătește și nu stochează dinainte toate aceste numere. Îi dă buclei următorul număr atunci când are nevoie de el.
 
 Mai întâi, **i = 1**, apoi intră în bloc și îl afișează, după care for îi dă lui i următorul număr din range()
 
@@ -139,7 +139,9 @@ for i in range(1, 11):
         print(i)
 ```
 
-La fiecare valoare a lui i, intrăm în buclă și verificăm **if i % 2 == 0** (adică „restul împărțirii la 2 este 0", deci numărul e par). Dacă da, îl afișăm. Dacă nu, sărim peste și mergem mai departe
+Îți amintești **%** din lecția despre operatori? Ne dă restul unei împărțiri. Un număr par se împarte la 2 cu restul **0**, iar unul impar lasă restul **1**
+
+La fiecare valoare a lui i, intrăm în buclă și verificăm **if i % 2 == 0**, adică dacă numărul este par. Dacă da, îl afișăm. Dacă nu, sărim peste și mergem mai departe
 
 Aceasta afișează **2, 4, 6, 8, 10**
 
