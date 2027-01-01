@@ -1,6 +1,11 @@
 import fs from 'fs';
 import path from 'path';
-import { dockerConverse, dockerExec, killLeftovers } from '@cyberstars-framework/sandbox/docker';
+import {
+  cleanAfterRun,
+  dockerConverse,
+  dockerExec,
+  EMPTY_WORK,
+} from '@cyberstars-framework/sandbox/docker';
 import { AppError } from '@cyberstars-framework/server-kit/errors';
 import { isAssetPath, isValidWebPath, parseWebFiles } from '@cyberstars/shared/webFiles';
 import { PRACTICE_API_URL } from '@cyberstars/shared/practice';
@@ -757,7 +762,7 @@ async function runInContainer(
       })),
     });
     await dockerExec(
-      ['exec', '-i', containerId, 'sh', '-c', 'rm -rf /work/* && cat > /work/_runner.cjs'],
+      ['exec', '-i', containerId, 'sh', '-c', `${EMPTY_WORK} && cat > /work/_runner.cjs`],
       WRITE_TIMEOUT_MS,
       fs.readFileSync(RUNNER_PATH, 'utf8'),
     );
@@ -805,8 +810,8 @@ async function runInContainer(
     keep = false;
     throw err instanceof AppError ? err : new AppError(500, 'Test run failed, please try again');
   } finally {
-    if (keep) {
-      await killLeftovers(containerId);
+    // Kept only once nothing the run started or wrote is left in it
+    if (keep && (await cleanAfterRun(containerId))) {
       sandbox.releaseAfterRun(ownerKey, containerId);
     } else void sandbox.destroyOwner(ownerKey, containerId);
   }

@@ -1333,6 +1333,7 @@
   },
   "runWait": {
     "waiting": "The server has a lot of traffic right now. No need to refresh: the answer comes as soon as a sandbox frees up.",
+    "slow": "Still running your tests. Some take a few seconds.",
     "busy": "Still busy: no sandbox freed up in time.",
     "tryAgain": "Try again",
     "lines": [

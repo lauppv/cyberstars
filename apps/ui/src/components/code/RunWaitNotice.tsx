@@ -11,8 +11,8 @@ function pickLine(count: number, not?: number): number {
   return not !== undefined && picked >= not ? picked + 1 : picked;
 }
 
-// While a run waits for a free sandbox, a light line under the notice, a new
-// one every few seconds
+// While a run waits for a free sandbox or takes a while, a light line under
+// the notice, a new one every few seconds
 function WaitingLine() {
   const { t } = useTranslation();
   const lines = t('runWait.lines', { returnObjects: true }) as string[];
@@ -28,7 +28,7 @@ function WaitingLine() {
 }
 
 // Bottom right, above the tutor's toasts: a run is waiting for a free sandbox,
-// or waited in vain and can be tried again
+// is taking a while, or waited in vain and can be tried again
 export function RunWaitNotice() {
   const { t } = useTranslation();
   const wait = useRunWait();
@@ -44,9 +44,11 @@ export function RunWaitNotice() {
         }}
       >
         <Hourglass size={18} className="shrink-0 mt-0.5 text-[var(--accent)]" aria-hidden="true" />
-        {wait.kind === 'waiting' ? (
+        {wait.kind !== 'busy' ? (
           <div className="min-w-0 pr-1">
-            <p className="m-0 text-sm font-semibold text-[var(--text)]">{t('runWait.waiting')}</p>
+            <p className="m-0 text-sm font-semibold text-[var(--text)]">
+              {t(wait.kind === 'waiting' ? 'runWait.waiting' : 'runWait.slow')}
+            </p>
             <WaitingLine />
           </div>
         ) : (

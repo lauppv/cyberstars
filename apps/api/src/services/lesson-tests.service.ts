@@ -7,7 +7,12 @@ import {
   isMultiLanguage,
 } from '@cyberstars/shared/constants';
 import { contentDir } from './paths.js';
-import { dockerExec, dockerConverse, killLeftovers } from '@cyberstars-framework/sandbox/docker';
+import {
+  cleanAfterRun,
+  dockerExec,
+  dockerConverse,
+  EMPTY_WORK,
+} from '@cyberstars-framework/sandbox/docker';
 import { sandbox } from './sandbox.js';
 import { getRuntime, languageOf } from '../runtimes/registry.js';
 import { FAST_START, FAST_START_JAVAC } from '@cyberstars-framework/sandbox/languages';
@@ -44,16 +49,21 @@ const SERVICES_DIR = import.meta.dirname;
 
 const WRITE_TIMEOUT_MS = 10_000;
 
-// The Java runner is compiled once per container into /tmp/_judge (only /work
-// is wiped between runs) and recompiled when the shipped source changes (a
-// deploy while the container is warm). `exec` keeps the verdict as the sole
+// Where the Java runner's classes are, in the container
+const JAVA_JUDGE_DIR = '/tmp/_judge';
+
+// The Java runner is compiled at the start of a run, about 4 s on the
+// sandbox's half core. A student's container is emptied after each run
+// (cleanAfterRun), so there that is every run. The judge's own container
+// keeps the classes, and compiles them again only when the shipped source
+// changes (a deploy while it is warm). `exec` keeps the verdict as the sole
 // stdout of the docker exec. C1 only, as the programs: the full JIT kept
 // compiling javac in the background, on the same half core each program then
-// started on, and took 9.8 s where this takes 5.9 (12 cases, java/polymorphism).
+// started on.
 const JAVA_BOOT =
-  'cmp -s /work/Runner.java /tmp/_judge/Runner.java 2>/dev/null || ' +
-  `{ mkdir -p /tmp/_judge && javac ${FAST_START_JAVAC} -d /tmp/_judge /work/Runner.java && cp /work/Runner.java /tmp/_judge/Runner.java; } && ` +
-  `exec java ${FAST_START} -Xmx96m -cp /tmp/_judge Runner /work/_payload.json`;
+  `cmp -s /work/Runner.java ${JAVA_JUDGE_DIR}/Runner.java 2>/dev/null || ` +
+  `{ mkdir -p ${JAVA_JUDGE_DIR} && javac ${FAST_START_JAVAC} -d ${JAVA_JUDGE_DIR} /work/Runner.java && cp /work/Runner.java ${JAVA_JUDGE_DIR}/Runner.java; } && ` +
+  `exec java ${FAST_START} -Xmx96m -cp ${JAVA_JUDGE_DIR} Runner /work/_payload.json`;
 
 interface JudgeRunner {
   runnerPath: string;
@@ -102,7 +112,7 @@ const RUNNERS: Record<string, JudgeRunner> = {
     containerFile: '/work/Runner.java',
     runCmd: ['sh', '-c', JAVA_BOOT],
     // Each case may compile user + solution in-process on top of the two runs;
-    // the base covers the one-time runner bootstrap compile on a cold container.
+    // the base covers the runner's own compile at the start of the run.
     // ~0.3 s per injected case (javac + 2 JVM starts), so 20 cases take ~6 s.
     budgetMs: 45_000,
     caseBudgetMs: 26_000,
@@ -587,7 +597,8 @@ function runnerPayload(
 // Reserves the owner's container for the length of `work`. Anything that
 // breaks it (stuck exec, bad container state) drops the container, so the
 // next attempt starts clean, and answers `failure`. An embedded build
-// (embedded-build.ts) takes the container the same way.
+// (embedded-build.ts) takes the container the same way. `keepFolder` is left
+// as it is after the run, which only the judge's own container may ask for.
 export async function withContainer<T>(
   ownerKey: string,
   language: string,
@@ -595,6 +606,7 @@ export async function withContainer<T>(
   work: (containerId: string) => Promise<T>,
   failure = 'Test run failed, please try again',
   signal?: AbortSignal,
+  keepFolder?: string,
 ): Promise<T> {
   let containerId: string;
   try {
@@ -615,9 +627,8 @@ export async function withContainer<T>(
     keep = false;
     throw err instanceof AppError ? err : new AppError(500, failure);
   } finally {
-    if (keep) {
-      // Nothing the program started outlives the run
-      await killLeftovers(containerId);
+    // Kept only once nothing the program started or wrote outlives the run
+    if (keep && (await cleanAfterRun(containerId, keepFolder))) {
       sandbox.releaseAfterRun(ownerKey, containerId);
     } else void sandbox.destroyOwner(ownerKey, containerId);
   }
@@ -635,7 +646,7 @@ async function converse(
 ): Promise<RunnerHeader> {
   const runner = fs.readFileSync(judge.runnerPath, 'utf8');
   await dockerExec(
-    ['exec', '-i', containerId, 'sh', '-c', `rm -rf /work/* && cat > ${judge.containerFile}`],
+    ['exec', '-i', containerId, 'sh', '-c', `${EMPTY_WORK} && cat > ${judge.containerFile}`],
     WRITE_TIMEOUT_MS,
     runner,
   );
@@ -702,7 +713,7 @@ async function runReference(
   const prepared = judge.prepare ? await judge.prepare(solutionCode, cases) : null;
   if (prepared?.syntaxError) failRun();
 
-  return withContainer(referenceOwner(language), language, undefined, async (containerId) => {
+  const work = async (containerId: string) => {
     const runs: Reference[] = [];
     const header = await converse(
       containerId,
@@ -716,7 +727,19 @@ async function runReference(
     );
     if (header.syntaxError || runs.length !== indexes.length) failRun();
     return runs;
-  });
+  };
+  // No student's program runs here, so the compiled Java runner stays: every
+  // reference run of a language waits for the one before, and each would
+  // compile it again
+  return withContainer(
+    referenceOwner(language),
+    language,
+    undefined,
+    work,
+    undefined,
+    undefined,
+    JAVA_JUDGE_DIR,
+  );
 }
 
 // Each case's reference output before the student's program runs: from the

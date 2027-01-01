@@ -55,8 +55,7 @@ vi.mock('../services/projectsService', () => ({
 }));
 vi.mock('../context/TutorContext', () => ({ useTutor: vi.fn() }));
 vi.mock('../hooks/useRunWait', () => ({
-  setRunWait: vi.fn(),
-  withRunWait: (_: string, send: (id: string) => Promise<unknown>) => send('run-1'),
+  useTestsWait: () => (send: (id: string) => Promise<unknown>) => send('run-1'),
 }));
 vi.mock('../components/judge/ResultPanel', () => ({
   ResultPanel: ({ results, next }: { results: { status: string }; next: React.ReactNode }) => (

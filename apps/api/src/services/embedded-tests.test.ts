@@ -8,16 +8,17 @@ import type { PinEntry } from '@cyberstars/embedded-sim/pin-trace';
 import { CLOCK_HZ } from '@cyberstars/embedded-sim/wiring';
 import type { EmbeddedCheck, EmbeddedTestCase } from '@cyberstars/shared/embeddedTests';
 
-const { mockDockerExec, mockConverse, mockKillLeftovers } = vi.hoisted(() => ({
+const { mockDockerExec, mockConverse, mockCleanAfterRun } = vi.hoisted(() => ({
   mockDockerExec: vi.fn(),
   mockConverse: vi.fn(),
-  mockKillLeftovers: vi.fn(),
+  mockCleanAfterRun: vi.fn(),
 }));
 vi.mock('@cyberstars-framework/sandbox/docker', () => ({
   dockerExec: (...args: unknown[]) => mockDockerExec(...args),
   dockerConverse: (...args: unknown[]) => mockConverse(...args),
   dockerRun: vi.fn(),
-  killLeftovers: (...args: unknown[]) => mockKillLeftovers(...args),
+  cleanAfterRun: (...args: unknown[]) => mockCleanAfterRun(...args),
+  EMPTY_WORK: 'find /work -mindepth 1 -delete',
 }));
 
 const { mockAcquire, mockRelease, mockDestroy, mockIsRunning, mockAcquireSlot } = vi.hoisted(
@@ -80,7 +81,7 @@ beforeEach(() => {
   mockAcquire.mockResolvedValue('container-1');
   mockAcquireSlot.mockResolvedValue(() => {});
   mockDockerExec.mockResolvedValue('');
-  mockKillLeftovers.mockResolvedValue(undefined);
+  mockCleanAfterRun.mockResolvedValue(true);
   mockCompile.mockResolvedValue({ hex: hex('drive') });
 });
 
@@ -615,9 +616,18 @@ describe('runEmbeddedLessonTests', () => {
       cases: SPEC.cases.map((c) => parseScenario(c.scenario)),
     });
     expect(payload).not.toMatch(/label|period|twice/);
-    expect(mockKillLeftovers).toHaveBeenCalledWith('container-1');
+    expect(mockCleanAfterRun).toHaveBeenCalledWith('container-1');
     expect(mockRelease).toHaveBeenCalledWith('user:1', 'container-1');
     expect(mockDestroy).not.toHaveBeenCalled();
+  });
+
+  it("removes a sandbox that couldn't be emptied after the run, and still answers", async () => {
+    stubRunner({ ready: true });
+    mockCleanAfterRun.mockResolvedValue(false);
+    const result = await runEmbeddedLessonTests('user:1', 'embedded', 'blink', 'void setup(){}');
+    expect(result.status).toBe('passed');
+    expect(mockDestroy).toHaveBeenCalledWith('user:1', 'container-1');
+    expect(mockRelease).not.toHaveBeenCalled();
   });
 
   it('stops at the first failing case', async () => {

@@ -22,9 +22,15 @@ test('a multi-language lesson passed in Java is ticked once, whatever language i
   await page.keyboard.press('ControlOrMeta+A');
   await page.keyboard.type(JAVA_SOLUTION);
   await page.getByRole('button', { name: 'Run Tests' }).click();
+  // The Java judge compiles its runner first, a few seconds on the sandbox's
+  // half core: the notice says the tests still run, and goes with the verdict
+  const notice = page.getByRole('status').filter({ hasText: 'Still running your tests' });
+  await expect(notice).toBeVisible({ timeout: 30_000 });
+  await expect(notice).toContainText('Meanwhile: ');
   const result = page.locator('[data-testid="result"]');
   await expect(result).toContainText('Accepted', { timeout: 90_000 });
   await expect(result).toContainText('12 / 12');
+  await expect(notice).toHaveCount(0);
 
   // The switch sits above the lesson text, behind the Result tab now on screen.
   await page.getByRole('tab', { name: 'Lesson', exact: true }).click();

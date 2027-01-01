@@ -96,6 +96,43 @@ export function killLeftovers(containerId: string): Promise<void> {
   );
 }
 
+// Empties /work, the folder a sandbox's programs run in, before the next one
+// is written there. Names starting with a dot go too, which `rm -rf /work/*`
+// left behind
+export const EMPTY_WORK = 'find /work -mindepth 1 -delete';
+
+// Every folder a program in a sandbox can write to, all kept in memory: the two
+// pool.ts mounts, and the two Docker gives any container for shared memory and
+// message queues, writable under --read-only too
+const WRITABLE = '/work /tmp /dev/shm /dev/mqueue';
+
+// Ends a run in a sandbox kept for the owner's next one: stops everything
+// left running, as killLeftovers does, then empties the folders a program can
+// write to, or what a run left there would be held in memory for as long as
+// the sandbox sits idle. A folder the program locked (`chmod 000`) is opened
+// first, or it couldn't be emptied. Resolves true only when nothing is known
+// to be left: the script says so itself on its last line, so a sandbox already
+// gone, a cleanup that ran out of time or a file that couldn't be removed is
+// false, and the sandbox is then removed instead of kept. So is one where the
+// program made System V shared memory, queues or semaphores, which outlive it
+// outside any folder: /proc/sysvipc lists them, under a header line per file.
+// `keep` is a folder left as it is, for a sandbox only the app's own programs
+// run in
+export function cleanAfterRun(containerId: string, keep?: string): Promise<boolean> {
+  const left = `find ${WRITABLE} -mindepth 1${keep ? ` ! -path '${keep}' ! -path '${keep}/*'` : ''}`;
+  const script =
+    'kill -9 -1 2>/dev/null; ' +
+    `chmod -R u+rwx ${WRITABLE} 2>/dev/null; ` +
+    `${left} -delete 2>/dev/null; ` +
+    `[ -z "$(${left} 2>&1 | head -n 1)" ] && ` +
+    '[ "$(cat /proc/sysvipc/shm /proc/sysvipc/msg /proc/sysvipc/sem | wc -l)" -eq 3 ] && ' +
+    'echo clean';
+  return dockerExec(['exec', containerId, 'sh', '-c', script], 5_000).then(
+    (stdout) => stdout === 'clean',
+    () => false,
+  );
+}
+
 // Removes the sandboxes carrying `label` that a previous run of the server
 // left behind. A restart that kills the server before its shutdown is through
 // leaves them running, and nothing tracks them any more: they hold memory

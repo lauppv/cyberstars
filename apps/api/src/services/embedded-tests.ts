@@ -1,5 +1,5 @@
 import fs from 'fs';
-import { dockerConverse, dockerExec, killLeftovers } from '@cyberstars-framework/sandbox/docker';
+import { cleanAfterRun, dockerConverse, dockerExec } from '@cyberstars-framework/sandbox/docker';
 import { AppError } from '@cyberstars-framework/server-kit/errors';
 import { percentLeft } from '@cyberstars/embedded-sim/battery';
 import { headingAt } from '@cyberstars/embedded-sim/path';
@@ -620,8 +620,8 @@ async function runInContainer(
     keep = false;
     throw err instanceof AppError ? err : new AppError(500, 'Test run failed, please try again');
   } finally {
-    if (keep) {
-      await killLeftovers(containerId);
+    // Kept only once nothing the run started or wrote is left in it
+    if (keep && (await cleanAfterRun(containerId))) {
       sandbox.releaseAfterRun(ownerKey, containerId);
     } else void sandbox.destroyOwner(ownerKey, containerId);
   }

@@ -16,15 +16,16 @@ vi.mock('fs', async (importOriginal) => {
   return { ...patched, default: patched };
 });
 
-const { mockDockerExec, mockConverse, mockKillLeftovers } = vi.hoisted(() => ({
+const { mockDockerExec, mockConverse, mockCleanAfterRun } = vi.hoisted(() => ({
   mockDockerExec: vi.fn(),
   mockConverse: vi.fn(),
-  mockKillLeftovers: vi.fn(),
+  mockCleanAfterRun: vi.fn(),
 }));
 vi.mock('@cyberstars-framework/sandbox/docker', () => ({
   dockerExec: (...args: unknown[]) => mockDockerExec(...args),
   dockerConverse: (...args: unknown[]) => mockConverse(...args),
-  killLeftovers: (...args: unknown[]) => mockKillLeftovers(...args),
+  cleanAfterRun: (...args: unknown[]) => mockCleanAfterRun(...args),
+  EMPTY_WORK: 'find /work -mindepth 1 -delete',
 }));
 
 const { mockAcquire, mockRelease, mockDestroy, mockIsRunning } = vi.hoisted(() => ({
@@ -191,6 +192,7 @@ beforeEach(() => {
     owner.startsWith('judge:reference:') ? JUDGE : STUDENT,
   );
   mockDockerExec.mockResolvedValue('');
+  mockCleanAfterRun.mockResolvedValue(true);
   mockConverse.mockImplementation(async (args: string[], _timeout: number, onLine: OnLine) =>
     args[2] === JUDGE ? playSolution(onLine) : playStudent(onLine),
   );
@@ -288,9 +290,9 @@ describe('runLessonTests', () => {
     expect(res.status).toBe('passed');
     expect(res.cases).toHaveLength(2);
     expect(res.cases.every((c) => c.passed)).toBe(true);
-    // What the program left running is stopped before the container is reused
-    expect(mockKillLeftovers).toHaveBeenCalledWith('cid-1');
-    expect(mockKillLeftovers.mock.invocationCallOrder[0]).toBeLessThan(
+    // What the program left running or wrote is gone before the container is reused
+    expect(mockCleanAfterRun).toHaveBeenCalledWith('cid-1', undefined);
+    expect(mockCleanAfterRun.mock.invocationCallOrder[0]).toBeLessThan(
       mockRelease.mock.invocationCallOrder[0],
     );
     expect(mockRelease).toHaveBeenCalledWith('user:1', STUDENT);
@@ -815,14 +817,18 @@ describe('runLessonTests', () => {
     expect(
       mockReadFileSync.mock.calls.some((c) => String(c[0]).endsWith('lesson-tests.runner.java')),
     ).toBe(true);
-    // Runner source lands in /work; the bootstrap compiles it once into
-    // /tmp/_judge and hands stdout over to the runner via exec.
+    // Runner source lands in /work, emptied first, names with a dot too; the
+    // bootstrap compiles it into /tmp/_judge, unless the same source is there
+    // already, and hands stdout over to the runner via exec.
     const writes = mockDockerExec.mock.calls.map(([args]) => (args as string[]).join(' '));
-    expect(writes.filter((w) => w.includes(STUDENT))[0]).toContain('cat > /work/Runner.java');
+    expect(writes.filter((w) => w.includes(STUDENT))[0]).toContain(
+      'find /work -mindepth 1 -delete && cat > /work/Runner.java',
+    );
     const runArgs = mockConverse.mock.calls.at(-1)![0] as string[];
     // The run is a conversation: stdin stays attached for the server's replies.
     expect(runArgs.slice(0, 3)).toEqual(['exec', '-i', 'cid-1']);
     expect(runArgs).toContain('sh');
+    expect(runArgs.join(' ')).toContain('cmp -s /work/Runner.java /tmp/_judge/Runner.java');
     // The runner and its javac run on C1 alone, as the programs do.
     expect(runArgs.join(' ')).toContain(
       'javac -J-XX:TieredStopAtLevel=1 -J-XX:+UseSerialGC -d /tmp/_judge /work/Runner.java',
@@ -830,6 +836,25 @@ describe('runLessonTests', () => {
     expect(runArgs.join(' ')).toContain(
       'exec java -XX:TieredStopAtLevel=1 -XX:+UseSerialGC -Xmx96m -cp /tmp/_judge Runner',
     );
+  });
+
+  it("removes a container that couldn't be emptied after the run, and still answers the verdict", async () => {
+    stubFiles();
+    stubVerdict({
+      syntaxError: null,
+      structureFailures: [],
+      cases: [
+        { user: program(), solution: program() },
+        { user: program({ stdout: '0\n' }), solution: program({ stdout: '0\n' }) },
+      ],
+    });
+    mockCleanAfterRun.mockImplementation(async (containerId: string) => containerId !== STUDENT);
+
+    const res = await runLessonTests('user:1', 'python', 'print', 'print("ok")');
+    expect(res.status).toBe('passed');
+    expect(mockDestroy).toHaveBeenCalledWith('user:1', STUDENT);
+    expect(mockRelease).not.toHaveBeenCalledWith('user:1', STUDENT);
+    expect(mockReleaseSandbox).toHaveBeenCalledTimes(1);
   });
 
   it("runs our solution only in the judge's container, and sends none of it to the student's", async () => {
@@ -856,8 +881,10 @@ describe('runLessonTests', () => {
       .filter(([args]) => (args as string[])[2] === STUDENT)
       .map(([, , stdin]) => String(stdin));
     expect(sentToStudent.some((sent) => sent.includes('print("ok")'))).toBe(false);
-    // What our solution left running is stopped too, before its container is free.
-    expect(mockKillLeftovers).toHaveBeenCalledWith(JUDGE);
+    // What our solution left running or wrote goes too, before its container is
+    // free. Only there the compiled Java runner stays, for the next reference run.
+    expect(mockCleanAfterRun).toHaveBeenCalledWith(JUDGE, '/tmp/_judge');
+    expect(mockCleanAfterRun).toHaveBeenCalledWith(STUDENT, undefined);
     expect(mockRelease).toHaveBeenCalledWith('judge:reference:python', JUDGE);
   });
 
