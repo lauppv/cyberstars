@@ -71,7 +71,7 @@ import { useResizeSplit } from '../hooks/useResizeSplit';
 import { useDevMode } from '../hooks/useDevMode';
 import { DevModeWindow } from '../components/layout/DevModeWindow';
 import { useSubmissions } from '../hooks/useSubmissions';
-import { setRunWait, withRunWait } from '../hooks/useRunWait';
+import { setRunWait, SLOW_RUN_MS, withRunWait } from '../hooks/useRunWait';
 import type { LessonMeta, RunLesson } from '@cyberstars/shared/lesson';
 import type { RunTestsResponse } from '@cyberstars/shared/tests';
 import type { TerminalTestResult } from '@cyberstars/shared/terminal';
@@ -657,6 +657,8 @@ export function LessonPage() {
         testsRunner,
         (runId) => testsService.runTests(category, lesson, userCode, lang, shownLanguage, runId),
         () => void runTestsRef.current(),
+        undefined,
+        SLOW_RUN_MS,
       );
       setTestResults(results);
       setFailedRuns((n) => (results.status === 'passed' ? 0 : n + 1));

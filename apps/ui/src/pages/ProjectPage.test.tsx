@@ -56,6 +56,7 @@ vi.mock('../services/projectsService', () => ({
 vi.mock('../context/TutorContext', () => ({ useTutor: vi.fn() }));
 vi.mock('../hooks/useRunWait', () => ({
   setRunWait: vi.fn(),
+  SLOW_RUN_MS: 3000,
   withRunWait: (_: string, send: (id: string) => Promise<unknown>) => send('run-1'),
 }));
 vi.mock('../components/judge/ResultPanel', () => ({

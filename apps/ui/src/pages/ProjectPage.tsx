@@ -31,7 +31,7 @@ import { RunButton } from '../components/code/RunButton';
 import { TerminalPanel } from '../components/terminal/TerminalPanel';
 import { confirmLeave } from '../components/terminal/files/leaveGuard';
 import { ResultPanel } from '../components/judge/ResultPanel';
-import { setRunWait, withRunWait } from '../hooks/useRunWait';
+import { setRunWait, SLOW_RUN_MS, withRunWait } from '../hooks/useRunWait';
 import { useAuth } from '../context/AuthContext';
 import { useTutor } from '../context/TutorContext';
 import { TutorFace } from '../components/tutor/TutorFace';
@@ -454,6 +454,8 @@ function ProjectView({
         testsRunner,
         (runId) => projectsService.runTests(project.language, project.slug, code, shownLang, runId),
         () => void runTestsRef.current(),
+        undefined,
+        SLOW_RUN_MS,
       );
       setResults(verdict);
       passed(verdict.status === 'passed');
