@@ -843,6 +843,28 @@ describe('the limits', () => {
     await login(app, ADA.email, ADA.password).expect(429);
   });
 
+  it('counts no login the server failed to answer', async () => {
+    const { app, store } = setup({ limitsInTests: true });
+    await signUp(app);
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const down = vi.spyOn(store, 'findLogin').mockRejectedValue(new Error('database down'));
+    const tries = await statuses(100, () => login(app, ADA.email, ADA.password));
+    expect(tries).toEqual(Array(100).fill(500));
+    down.mockRestore();
+    await login(app, ADA.email, ADA.password).expect(200);
+  });
+
+  it("keeps a refused email's tries and badly formed ones off the address", async () => {
+    const { app } = setup({ limitsInTests: true });
+    await signUp(app);
+    await statuses(10, () => login(app, 'nobody@test.com', 'wrong'));
+    const refused = await statuses(60, () => login(app, 'nobody@test.com', 'wrong'));
+    expect(refused).toEqual(Array(60).fill(429));
+    const malformed = await statuses(60, () => login(app, 'not an email', 'wrong'));
+    expect(malformed).toEqual(Array(60).fill(400));
+    await login(app, ADA.email, ADA.password).expect(200);
+  });
+
   it('still sends a reset code to a refused email, and the reset lets it sign in', async () => {
     const { app, sendResetCode } = setup({ limitsInTests: true });
     await signUp(app);

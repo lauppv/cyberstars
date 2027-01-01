@@ -463,12 +463,18 @@ export function createAuth<
     message: tooMany,
   });
 
-  // Only the logins that fail count (the answer is an error), so a class that
-  // signs in with the right passwords never reaches it
+  // What the limits on failed logins count: a wrong email or password alone. A
+  // right password costs nothing, and neither does an answer that says nothing
+  // about the password: a server error, a badly formed email or a 429
+  const failedLoginsOnly = {
+    skipSuccessfulRequests: true,
+    requestWasSuccessful: (_req: Request, res: Response) => res.statusCode !== 401,
+  };
+
   const failedLoginLimiter = limiter({
     windowMs: LIMIT_WINDOW_MS,
     limit: FAILED_LOGINS_PER_ADDRESS,
-    skipSuccessfulRequests: true,
+    ...failedLoginsOnly,
     message: tooMany,
   });
 
@@ -479,7 +485,7 @@ export function createAuth<
   const accountLoginLimiter = limiter({
     windowMs: LIMIT_WINDOW_MS,
     limit: FAILED_LOGINS_PER_ACCOUNT,
-    skipSuccessfulRequests: true,
+    ...failedLoginsOnly,
     keyGenerator: (req) => req.body.email,
     message: tooMany,
   });
