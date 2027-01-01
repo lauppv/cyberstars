@@ -96,6 +96,32 @@ export function killLeftovers(containerId: string): Promise<void> {
   );
 }
 
+// Empties /work, the folder a sandbox's programs run in, before the next one
+// is written there. Names starting with a dot go too, which `rm -rf /work/*`
+// left behind
+export const EMPTY_WORK = 'find /work -mindepth 1 -delete';
+
+// Ends a run in a sandbox kept for the owner's next one: stops everything
+// left running, as killLeftovers does, then empties /work and /tmp, the two
+// folders a program can write to (pool.ts). Both are kept in memory, so what
+// a run left there would be held for as long as the sandbox sits idle. A
+// folder the program locked (`chmod 000`) is opened first, or it couldn't be
+// emptied. Resolves true only when both folders are known to be empty: the
+// script says so itself on its last line, so a sandbox already gone, a
+// cleanup that ran out of time or a file that couldn't be removed is false,
+// and the sandbox is then removed instead of kept
+export function cleanAfterRun(containerId: string): Promise<boolean> {
+  const script =
+    'kill -9 -1 2>/dev/null; ' +
+    'chmod -R u+rwx /work /tmp 2>/dev/null; ' +
+    'find /work /tmp -mindepth 1 -delete 2>/dev/null; ' +
+    '[ -z "$(find /work /tmp -mindepth 1 2>&1 | head -n 1)" ] && echo clean';
+  return dockerExec(['exec', containerId, 'sh', '-c', script], 5_000).then(
+    (stdout) => stdout === 'clean',
+    () => false,
+  );
+}
+
 // Removes the sandboxes carrying `label` that a previous run of the server
 // left behind. A restart that kills the server before its shutdown is through
 // leaves them running, and nothing tracks them any more: they hold memory
