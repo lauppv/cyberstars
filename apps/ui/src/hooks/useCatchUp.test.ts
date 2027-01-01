@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
 
@@ -30,6 +31,19 @@ describe('useCatchUp', () => {
     expect(read).toHaveBeenCalledTimes(1);
     await reopen();
     expect(read).toHaveBeenCalledTimes(2);
+  });
+
+  it('reads with what the page shows when the socket is back right after a change', () => {
+    const { rerender } = renderHook(
+      ({ loading }) => {
+        useCatchUp(() => read(() => loading));
+        // The change is on the page, and the effects haven't run yet
+        useLayoutEffect(() => h.reopen?.(), [loading]);
+      },
+      { initialProps: { loading: true } },
+    );
+    rerender({ loading: false });
+    expect(read.mock.calls.map(([loading]) => loading())).toEqual([true, false]);
   });
 
   it('tries again, waiting longer each time, until a read goes through', async () => {

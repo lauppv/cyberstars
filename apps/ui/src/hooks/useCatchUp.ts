@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useUserSocketReopen } from '../context/UserSocketContext';
 import { ApiClientError } from '../services/apiClient';
 
@@ -24,7 +24,9 @@ function isRefusal(err: unknown): boolean {
 // whose answer is the one to take.
 export function useCatchUp(read: (current: () => boolean) => Promise<void>): void {
   const readRef = useRef(read);
-  useEffect(() => {
+  // Before the page paints: an effect runs a moment after, and a socket back in
+  // between would read with what the last render knew
+  useLayoutEffect(() => {
     readRef.current = read;
   });
   const reads = useRef(0);
