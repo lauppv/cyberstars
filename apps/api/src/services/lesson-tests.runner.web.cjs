@@ -810,6 +810,48 @@ async function act(page, step, nav, stepMs, clocked) {
   return { ok: true };
 }
 
+// How many turns in a row a page must ask for nothing to count as quiet, and
+// how long a page that keeps asking (a fetch on a short interval) is waited for
+const QUIET_TURNS = 4;
+const QUIET_MS = 1_000;
+
+// One turn of the page's own event loop: what was in line on it has run. Its
+// timers may be faked by a case's clock; a message channel isn't
+function pageTurn(page) {
+  return page.evaluate(
+    () =>
+      new Promise((done) => {
+        const { port1, port2 } = new MessageChannel();
+        port1.onmessage = () => {
+          port1.close();
+          done();
+        };
+        port2.postMessage(0);
+      }),
+  );
+}
+
+// Waits for the page to ask for nothing for a few turns in a row. Counted in
+// the page's turns, not in Node's time: the sandbox has half a CPU, and once it
+// has spent its share everything in it stops for up to 100 ms. Node's timer is
+// then over as soon as it wakes up, before the page ran the script it has just
+// loaded, whose own fetch would go unseen
+async function quiet(page, nav, until) {
+  let asked = nav.asked;
+  let turns = 0;
+  while (turns < QUIET_TURNS && Date.now() < until) {
+    await page.waitForTimeout(10);
+    // A page that moves on in the middle of a turn isn't quiet
+    const turned = await pageTurn(page).then(
+      () => true,
+      () => false,
+    );
+    const still = turned && !nav.pending && nav.inflight === 0 && nav.asked === asked;
+    turns = still ? turns + 1 : 0;
+    asked = nav.asked;
+  }
+}
+
 // Waits until the page has nothing left to load: a navigation the action
 // started (it shows up as a request first) and every file or fetch answer its
 // scripts asked for, then a moment for what they do with them. All of it is
@@ -824,6 +866,7 @@ async function settle(page, nav, stepMs) {
     else if (nav.inflight > 0) await page.waitForTimeout(20);
     else break;
   }
+  await quiet(page, nav, Math.min(until, Date.now() + QUIET_MS));
   // A page just loaded under a fixed clock gets one frame of it: what it
   // starts on load (setTimeout(fn, 0), requestAnimationFrame) runs, as in a
   // browser, and the time moves on by at most FRAME_MS
@@ -850,8 +893,9 @@ async function runCase(browser, files, testCase, limits) {
   // Requests whose fixed answer is held: the steps don't wait for them
   const held = new WeakSet();
   const clocked = typeof testCase.clock === 'string';
-  // `loads` counts the pages loaded, `framed` those given their first frame
-  const nav = { pending: false, inflight: 0, clocked, loads: 0, framed: 0 };
+  // `asked` counts the requests so far, `loads` the pages loaded, `framed`
+  // those given their first frame
+  const nav = { pending: false, inflight: 0, asked: 0, clocked, loads: 0, framed: 0 };
   let crashed = false;
   let onCrash;
   const crash = new Promise((_, reject) => {
@@ -940,6 +984,7 @@ async function runCase(browser, files, testCase, limits) {
         return;
       }
       nav.inflight += 1;
+      nav.asked += 1;
       if (request.isNavigationRequest() && request.frame() === page.mainFrame()) nav.pending = true;
     });
     const done = (request) => {

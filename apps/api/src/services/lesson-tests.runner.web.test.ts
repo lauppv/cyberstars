@@ -197,6 +197,40 @@ describe.skipIf(!hasBrowser())('web runner', { timeout: 30_000 }, () => {
     expect(hidden.web).toEqual({ kind: 'logged', found: 'loaded 2', hidden: true });
   });
 
+  // In the sandbox a pause of its half CPU falls between a script's arrival and
+  // its run; here the script holds the page as long itself
+  it('waits for what a script asks for once it has run, however late it runs', () => {
+    const files = {
+      'index.html': `<p id="out"></p><script>import('./crew.js')</script>`,
+      'crew.js': `const until = Date.now() + 200;
+        while (Date.now() < until);
+        fetch('crew.json').then((r) => r.json()).then((crew) => {
+          document.getElementById('out').textContent = crew[0];
+          console.log('loaded ' + crew.length);
+        });`,
+      'crew.json': '["Ada", "Linus"]',
+    };
+    const [late] = verdicts(files, [
+      {
+        name: 'The crew shows',
+        visible: true,
+        steps: [{ logged: 'loaded 2' }, { text: '#out', equals: 'Ada', label: 'the first' }],
+      },
+    ]);
+    expect(late).toMatchObject({ passed: true });
+  });
+
+  it('judges a page that never stops asking, a fetch on a short interval', () => {
+    const files = {
+      'index.html': `<p>Radar</p><script>setInterval(() => fetch('scan.json'), 40)</script>`,
+      'scan.json': '{}',
+    };
+    const [busy] = verdicts(files, [
+      { name: 'It shows', visible: true, steps: [{ text: 'p', equals: 'Radar', label: 'it' }] },
+    ]);
+    expect(busy).toMatchObject({ passed: true });
+  });
+
   it('answers fetch of an outside address only as the case says', () => {
     const page = `<p id="out"></p><script>
       fetch('https://api.station.test/crew').then((r) => r.json())
