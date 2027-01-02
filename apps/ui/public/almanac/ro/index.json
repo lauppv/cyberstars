@@ -1747,5 +1747,22 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
+  },
+  {
+    "slug": "doom-why-people-run-it-on-everything",
+    "cat": "games",
+    "year": "1993",
+    "title": "Doom: jocul pe care oamenii îl rulează pe aproape orice",
+    "excerpt": "Calculatoare de buzunar, imprimante, un satelit: de ce un joc din 1993 apare pe tot felul de aparate ciudate.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/john-carmack.webp",
+      "alt": "John Carmack vorbind la microfon în timp ce primește un premiu, în 2010",
+      "credit": "Official GDC",
+      "source": "https://commons.wikimedia.org/wiki/File:John_Carmack_GDC_2010.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "50% 30%"
+    }
   }
 ]

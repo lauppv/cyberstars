@@ -1747,5 +1747,22 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
+  },
+  {
+    "slug": "doom-why-people-run-it-on-everything",
+    "cat": "games",
+    "year": "1993",
+    "title": "Doom: the game that people run on almost anything",
+    "excerpt": "Calculators, printers, a satellite: why a game from 1993 keeps showing up on strange machines.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/john-carmack.webp",
+      "alt": "John Carmack speaking into a microphone as he receives an award in 2010",
+      "credit": "Official GDC",
+      "source": "https://commons.wikimedia.org/wiki/File:John_Carmack_GDC_2010.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "50% 30%"
+    }
   }
 ]
