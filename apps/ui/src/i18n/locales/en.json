@@ -1253,6 +1253,7 @@
       "orderHint": "Pick a line, then the line whose place it takes. The arrows move it one line.",
       "moveUp": "Move line {{n}} up",
       "moveDown": "Move line {{n}} down",
+      "askedAnew": "This test was opened in another tab, so the question is now asked another way. Answer it again.",
       "rightOrder": "The right order",
       "trueFalsePrompt": "True or false: the program prints exactly what you see under it.",
       "true": "True",

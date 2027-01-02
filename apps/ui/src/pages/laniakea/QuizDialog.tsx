@@ -11,6 +11,7 @@ import {
   type QuizReply,
   type QuizView,
 } from '@cyberstars/shared/laniakea';
+import { ApiClientError } from '../../services/apiClient';
 import * as laniakeaService from '../../services/laniakeaService';
 import { formatWait } from './waitText';
 import { withCode } from './codeText';
@@ -87,20 +88,21 @@ export function QuizDialog({
   const [result, setResult] = useState<QuizAnswerResult | null>(null);
   const card = useRef<HTMLDivElement>(null);
 
+  const take = useCallback((v: QuizView) => {
+    setView(v);
+    setAnswers(v.answers);
+    setShown(Math.min(v.answers.length, v.questions.length - 1));
+    setPhase('asking');
+  }, []);
   const open = useCallback(() => {
     laniakeaService
       .startQuiz(slug, lang)
-      .then((v) => {
-        setView(v);
-        setAnswers(v.answers);
-        setShown(Math.min(v.answers.length, v.questions.length - 1));
-        setPhase('asking');
-      })
+      .then(take)
       .catch((err: Error) => {
         setError(err.message);
         setPhase('failed');
       });
-  }, [slug, lang]);
+  }, [slug, lang, take]);
 
   useEffect(open, [open]);
   // The field of a question to type takes the keys at once; otherwise the card
@@ -108,7 +110,7 @@ export function QuizDialog({
   useEffect(() => {
     const field = card.current?.querySelector<HTMLElement>('.lnk-typed-field:not(:disabled)');
     (field ?? card.current)?.focus();
-  }, [phase, shown, answers.length]);
+  }, [phase, shown, answers.length, view]);
 
   const answered = answers[shown];
   const wrong = answers.filter((a) => !a.correct).length;
@@ -127,6 +129,20 @@ export function QuizDialog({
       .then((r) => {
         setAnswers((list) => [...list, { reply: r.reply, correct: r.correct, right: r.right }]);
         setResult(r);
+      })
+      .catch(async (err: Error) => {
+        // A tab from before this way of asking has the server ask the test's
+        // questions with their options, so the answer no longer fits: the test
+        // is read again and the question shows as it is asked now
+        if (err instanceof ApiClientError && err.status === 400) {
+          const again = await laniakeaService.startQuiz(slug, lang);
+          if (again.questions[shown]?.form !== view.questions[shown].form) {
+            take(again);
+            setError(t('laniakea.quiz.askedAnew'));
+            return;
+          }
+        }
+        setError(err.message);
       })
       .catch((err: Error) => setError(err.message))
       .finally(() => setPending(false));

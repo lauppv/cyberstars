@@ -9,6 +9,7 @@ vi.mock('../../services/laniakeaService', () => service);
 const support = vi.hoisted(() => ({ createTicket: vi.fn() }));
 vi.mock('../../services/supportService', () => support);
 
+import { ApiClientError } from '../../services/apiClient';
 import { QuizDialog } from './QuizDialog';
 
 const NOW = Date.parse('2026-10-24T12:00:00Z');
@@ -577,6 +578,34 @@ describe('QuizDialog line questions', () => {
     expect(support.createTicket.mock.calls[0][0].message).toBe(
       'Odd\n\nPut the lines in order so that the program prints the output.\nOutput:\n5\nPut in this order:\nprint(a)\na = 2\na = a + 3\nRight:\na = 2\na = a + 3\nprint(a)',
     );
+  });
+
+  const MISFIT = new ApiClientError(400, "This answer doesn't fit the question");
+
+  it('asks the question again when another tab had it asked another way', async () => {
+    service.startQuiz.mockResolvedValueOnce(puzzle()).mockResolvedValueOnce(quiz());
+    service.answerQuiz.mockRejectedValueOnce(MISFIT).mockResolvedValueOnce(reply());
+    open();
+    fireEvent.click(await screen.findByRole('button', { name: 'Check' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'This test was opened in another tab, so the question is now asked another way.',
+    );
+    const option = screen.getByRole('button', { name: /b1/ });
+    await waitFor(() => expect(option).toBeEnabled());
+    fireEvent.click(option);
+    expect(await screen.findByText('Right')).toBeInTheDocument();
+    expect(service.answerQuiz).toHaveBeenLastCalledWith('print', 0, 1);
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('keeps the lines as put when the question is still asked the same way', async () => {
+    service.startQuiz.mockResolvedValue(puzzle());
+    service.answerQuiz.mockRejectedValue(MISFIT);
+    open();
+    fireEvent.click(await screen.findByRole('button', { name: 'Move line 1 down' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent("doesn't fit the question");
+    expect(order()).toEqual(['Line 1: a = 2', 'Line 2: print(a)', 'Line 3: a = a + 3']);
   });
 
   it('asks whether a program prints what is under it, true or false', async () => {
