@@ -2354,5 +2354,20 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
+  },
+  {
+    "slug": "new-horizons-nine-years-to-pluto",
+    "cat": "space",
+    "year": "2015",
+    "title": "New Horizons: nine years to reach Pluto",
+    "excerpt": "Ten days before Pluto, the spacecraft went silent. The team had one chance, and no way to stop the trip.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/new-horizons-pluto-true-color.webp",
+      "alt": "Pluto, with its large pale heart-shaped plain, photographed by New Horizons in July 2015",
+      "credit": "NASA/JHUAPL/SwRI/Alex Parker",
+      "source": "https://commons.wikimedia.org/wiki/File:Pluto_in_True_Color_-_High-Res.jpg",
+      "license": "Public domain"
+    }
   }
 ]

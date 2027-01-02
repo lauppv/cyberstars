@@ -2354,5 +2354,20 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
+  },
+  {
+    "slug": "new-horizons-nine-years-to-pluto",
+    "cat": "space",
+    "year": "2015",
+    "title": "New Horizons: nouă ani până la Pluto",
+    "excerpt": "Cu zece zile înainte de Pluto, sonda a amuțit. Echipa avea o singură șansă și niciun mod de a opri călătoria.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/new-horizons-pluto-true-color.webp",
+      "alt": "Pluto, cu marea sa câmpie deschisă în formă de inimă, fotografiat de New Horizons în iulie 2015",
+      "credit": "NASA/JHUAPL/SwRI/Alex Parker",
+      "source": "https://commons.wikimedia.org/wiki/File:Pluto_in_True_Color_-_High-Res.jpg",
+      "license": "Domeniu public"
+    }
   }
 ]
