@@ -2092,5 +2092,22 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
       "focus": "50% 75%"
     }
+  },
+  {
+    "slug": "donald-knuth-and-the-books-never-finished",
+    "cat": "legends",
+    "year": "1962",
+    "title": "Donald Knuth: the books that are never finished",
+    "excerpt": "He paid 2.56 dollars for each mistake, and many people framed the cheque instead of cashing it.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/donald-knuth.webp",
+      "alt": "Donald Knuth, with glasses, a grey sweater and a red shirt collar, in 2011",
+      "credit": "Alex Handy",
+      "source": "https://commons.wikimedia.org/wiki/File:Donald_Ervin_Knuth_(cropped).jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "focus": "50% 30%"
+    }
   }
 ]

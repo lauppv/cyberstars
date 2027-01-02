@@ -1,0 +1,18 @@
+{
+  "slug": "donald-knuth-and-the-books-never-finished",
+  "cat": "legends",
+  "year": "1962",
+  "title": "Donald Knuth: the books that are never finished",
+  "excerpt": "He paid 2.56 dollars for each mistake, and many people framed the cheque instead of cashing it.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/donald-knuth.webp",
+    "alt": "Donald Knuth, with glasses, a grey sweater and a red shirt collar, in 2011",
+    "credit": "Alex Handy",
+    "source": "https://commons.wikimedia.org/wiki/File:Donald_Ervin_Knuth_(cropped).jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "focus": "50% 30%"
+  },
+  "fullText": "Some books are never finished. Donald Knuth began his in 1962.\n\nHe was born in Milwaukee, in the United States, in 1938. At school, he entered a contest. The task was to make words from the letters in \"Ziegler's Giant Bar\", a sweet. The judges had a list of words. Knuth found more than 4,000, far more than the list had.\n\nIn 1962, he was still a student. A publisher asked him to write a book about compilers, the programs that translate code. The plan grew and grew. It became The Art of Computer Programming, a series about algorithms. The first volume came out in 1968. He planned seven volumes. In 2022, the second part of volume 4 came out.\n\nThen he stopped to fix a different problem. In 1977, he saw test pages for a new edition of one volume. The letters and formulas looked bad. So he decided to make his own typesetting program, which places text and symbols on a page.\n\nHe called it TeX. Today, many scientists and mathematicians use it to write their work. Its version number is unusual. Each new version adds one more digit, so the number gets closer and closer to pi: 3.14159 and so on.\n\nKnuth also wanted his books to be correct. So he offered money to the first person who found each mistake: 2.56 dollars. That is 256 cents, one \"hexadecimal dollar\", a joke for programmers. Many people did not cash their cheques. They framed them and kept them.\n\nIn 2008, cheque fraud made real cheques risky. Since then, he has sent certificates from an imaginary bank, the Bank of San Serriffe.\n\nHis way of working is unusual too. He stopped using email on January 1, 1990. Email helps people stay on top of things, he wrote. His own role, he said, is to be on the bottom of things.\n\nIn 2026, there was a new problem. AI tools helped readers find errors, and reports came faster than he could read them. He wanted to check each one himself. So in November, he paused new reports for a while."
+}
