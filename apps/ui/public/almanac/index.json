@@ -2264,5 +2264,21 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
       "focus": "40% 35%"
     }
+  },
+  {
+    "slug": "heartbleed-a-small-mistake-that-leaked-secrets",
+    "cat": "security",
+    "year": "2014",
+    "title": "Heartbleed: a small mistake that leaked secrets",
+    "excerpt": "In 2014 the world learned that one missing check let strangers read secrets from many websites.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/heartbleed-servers.webp",
+      "alt": "Racks full of web servers of the Wikimedia Foundation in 2012, computers of the kind that Heartbleed put in danger",
+      "credit": "Victor Grigas",
+      "source": "https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_35.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
   }
 ]
