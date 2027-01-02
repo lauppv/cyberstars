@@ -477,4 +477,43 @@ describe('QuizDialog line questions', () => {
       'Odd\n\nPut the lines in order so that the program prints the output.\nOutput:\n5\nPut in this order:\nprint(a)\na = 2\na = a + 3\nRight:\na = 2\na = a + 3\nprint(a)',
     );
   });
+
+  it('asks whether a program prints what is under it, true or false', async () => {
+    service.startQuiz.mockResolvedValue(
+      quiz({
+        questions: [
+          {
+            form: 'true-false',
+            text: 'What does this print?',
+            code: 'print(2 + 3)',
+            output: '23',
+          },
+          ...quiz().questions.slice(1),
+        ],
+      }),
+    );
+    service.answerQuiz.mockResolvedValue(reply({ reply: true, correct: false, right: false }));
+    support.createTicket.mockResolvedValue({ ticketId: 4 });
+    open();
+    expect(
+      await screen.findByText('True or false: the program prints exactly what you see under it.'),
+    ).toBeInTheDocument();
+    expect(screen.getByText('print(2 + 3)')).toBeInTheDocument();
+    expect(screen.getByText('23')).toBeInTheDocument();
+    // The label would say as a fact what the question asks
+    expect(screen.queryByText('It prints')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'True' }));
+    expect(service.answerQuiz).toHaveBeenCalledWith('print', 0, true);
+    expect(await screen.findByText('Wrong')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'True' })).toHaveClass('lnk-wrong');
+    expect(screen.getByRole('button', { name: 'False' })).toHaveClass('lnk-right');
+
+    fireEvent.click(screen.getByRole('button', { name: /Something off/ }));
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Odd' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+    await waitFor(() => expect(support.createTicket).toHaveBeenCalled());
+    expect(support.createTicket.mock.calls[0][0].message).toBe(
+      'Odd\n\nTrue or false: the program prints exactly the output.\nprint(2 + 3)\nOutput:\n23\nSaid: true\nRight: false',
+    );
+  });
 });

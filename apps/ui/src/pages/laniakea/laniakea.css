@@ -647,6 +647,15 @@ kbd.lnk-kbd {
     height: 36px;
   }
 }
+.lnk-true-false {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.lnk-true-false .lnk-option {
+  justify-content: center;
+}
 .lnk-options {
   display: grid;
   gap: 8px;

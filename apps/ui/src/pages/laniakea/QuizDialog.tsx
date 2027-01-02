@@ -19,6 +19,7 @@ import { SendFeedback } from '../../components/support/SendFeedback';
 import { TypedAnswer } from './TypedAnswer';
 import { LineAnswer } from './LineAnswer';
 import { OrderAnswer } from './OrderAnswer';
+import { TrueFalseAnswer } from './TrueFalseAnswer';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
@@ -40,6 +41,10 @@ function asShown(question: QuizQuestion, answer: QuizAnswer): string {
     lines.push(
       `Clicked line ${Number(answer.reply) + 1}, the right one is ${Number(answer.right) + 1}`,
     );
+  }
+  if (question.form === 'true-false') {
+    lines[0] = 'True or false: the program prints exactly the output.';
+    lines.push(`Said: ${answer.reply}`, `Right: ${answer.right}`);
   }
   if (question.form === 'choose') {
     lines.push(
@@ -261,7 +266,11 @@ export function QuizDialog({
               {t('laniakea.quiz.question', { n: shown + 1, total: QUIZ_LENGTH })}
             </div>
             <p className="lnk-question">
-              {question.form === 'order' ? t('laniakea.quiz.orderPrompt') : withCode(question.text)}
+              {question.form === 'order'
+                ? t('laniakea.quiz.orderPrompt')
+                : question.form === 'true-false'
+                  ? t('laniakea.quiz.trueFalsePrompt')
+                  : withCode(question.text)}
             </p>
             {question.form === 'click-line' && question.code ? (
               <LineAnswer
@@ -276,7 +285,9 @@ export function QuizDialog({
             )}
             {question.output && (
               <>
-                <div className="lnk-label mb-1">{t('laniakea.quiz.output')}</div>
+                {question.form !== 'true-false' && (
+                  <div className="lnk-label mb-1">{t('laniakea.quiz.output')}</div>
+                )}
                 <pre className="lnk-code">{question.output}</pre>
               </>
             )}
@@ -288,6 +299,9 @@ export function QuizDialog({
                 pending={pending}
                 onReply={reply}
               />
+            )}
+            {question.form === 'true-false' && (
+              <TrueFalseAnswer answer={answered} pending={pending} onReply={reply} />
             )}
             {question.form === 'choose' && (
               <ul className="lnk-options">
