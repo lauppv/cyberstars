@@ -1945,5 +1945,21 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
       "focus": "50% 30%"
     }
+  },
+  {
+    "slug": "emoji-from-japanese-phones-to-everyone",
+    "cat": "internet",
+    "year": "1997",
+    "title": "Emoji: from Japanese phones to everyone",
+    "excerpt": "A famous set from 1999 is in a museum, but it was not the first. The story starts earlier.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/iphone-emoji-keyboard.webp",
+      "alt": "Hands holding an iPhone with the emoji keyboard open while writing a message (2013)",
+      "credit": "Intel Free Press",
+      "source": "https://commons.wikimedia.org/wiki/File:Texting_Emoji.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
   }
 ]
