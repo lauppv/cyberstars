@@ -1715,5 +1715,21 @@
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     }
+  },
+  {
+    "slug": "the-jacquard-loom",
+    "cat": "history",
+    "year": "1804",
+    "title": "Războiul de țesut care citea cartele cu găuri",
+    "excerpt": "În 1804 un francez a pus cartele cu găuri să-i spună războiului ce să țeasă. Ideea a ajuns mai târziu la calculatoare.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/jacquard-silk-portrait.webp",
+      "alt": "Portretul lui Joseph-Marie Jacquard țesut în mătase: stă pe un scaun într-un atelier, cu cartele perforate sub mână",
+      "credit": "Michel-Marie Carquillat",
+      "source": "https://commons.wikimedia.org/wiki/File:A_la_m%C3%A9moire_de_J.M._Jacquard.jpg",
+      "license": "Domeniu public",
+      "focus": "50% 25%"
+    }
   }
 ]

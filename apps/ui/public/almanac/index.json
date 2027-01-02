@@ -1715,5 +1715,21 @@
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     }
+  },
+  {
+    "slug": "the-jacquard-loom",
+    "cat": "history",
+    "year": "1804",
+    "title": "The loom that read cards with holes",
+    "excerpt": "In 1804 a Frenchman let cards with holes tell a loom what to weave. The idea later reached computers.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/jacquard-silk-portrait.webp",
+      "alt": "The portrait of Joseph-Marie Jacquard woven in silk: he sits in a chair in a workshop, with punched cards under his hand",
+      "credit": "Michel-Marie Carquillat",
+      "source": "https://commons.wikimedia.org/wiki/File:A_la_m%C3%A9moire_de_J.M._Jacquard.jpg",
+      "license": "Public domain",
+      "focus": "50% 25%"
+    }
   }
 ]
