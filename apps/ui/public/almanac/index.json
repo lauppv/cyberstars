@@ -2460,5 +2460,21 @@
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     }
+  },
+  {
+    "slug": "crowdstrike-one-bad-update-millions-of-blue-screens",
+    "cat": "security",
+    "year": "2024",
+    "title": "CrowdStrike: one bad update, millions of blue screens",
+    "excerpt": "In July 2024, a small faulty file from a security company stopped Windows computers worldwide.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/crowdstrike-boise-airport.webp",
+      "alt": "A blue Windows recovery screen at a gate in Boise airport, July 19, 2024",
+      "credit": "DJ Cane",
+      "source": "https://commons.wikimedia.org/wiki/File:Boise_Airport_2024_CrowdStrike_Issue.jpeg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   }
 ]

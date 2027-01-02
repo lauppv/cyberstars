@@ -1,0 +1,17 @@
+{
+  "slug": "crowdstrike-one-bad-update-millions-of-blue-screens",
+  "cat": "security",
+  "year": "2024",
+  "title": "CrowdStrike: one bad update, millions of blue screens",
+  "excerpt": "In July 2024, a small faulty file from a security company stopped Windows computers worldwide.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/crowdstrike-boise-airport.webp",
+    "alt": "A blue Windows recovery screen at a gate in Boise airport, July 19, 2024",
+    "credit": "DJ Cane",
+    "source": "https://commons.wikimedia.org/wiki/File:Boise_Airport_2024_CrowdStrike_Issue.jpeg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "fullText": "It was Friday, July 19, 2024. Many Windows computers around the world suddenly showed a blue error screen. Many of them restarted, crashed and restarted again. Flights were stopped. Hospitals and banks had trouble too.\n\nIt was not an attack by hackers. The cause was a bad update from CrowdStrike, a security company. Its program, called Falcon, watches computers and looks for attacks. It works very deep inside Windows. So a mistake there can stop the whole computer.\n\nThe update was not a new program. It was a small file with fresh information, to help Falcon catch a new trick used by attackers. Falcon gets such files often, because new tricks keep appearing. Mac and Linux computers did not have this problem.\n\nCrowdStrike later explained the mistake. One part of the program expected 20 pieces of information. The new rules asked for number 21. The program tried to read something that was not there, and Windows crashed. Before a file goes out, a checking tool looks at it. That tool should have stopped the bad file. But the tool had a bug too.\n\nCrowdStrike took the file back the same day. Computers that had not received it were safe. But many crashed computers could not simply download a fix. People had to repair them by hand, often one by one.\n\nMicrosoft estimated that the update hit 8.5 million Windows devices. That was less than one percent of all Windows machines. Still, many of them did important work.\n\nCrowdStrike promised to change how it sends such updates. They would go to a small group of computers first, and later to more. Customers would also get more control over when they arrive.\n\nThere is a good lesson here for anyone who writes programs. A small file of data can be as dangerous as new code. Test it with the same care. Check that what you expect is really there before you read it. And when you send a change to many people, do it in small steps. Then a mistake can be caught while it is still small."
+}

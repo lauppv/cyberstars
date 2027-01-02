@@ -2460,5 +2460,21 @@
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     }
+  },
+  {
+    "slug": "crowdstrike-one-bad-update-millions-of-blue-screens",
+    "cat": "security",
+    "year": "2024",
+    "title": "CrowdStrike: o actualizare greșită, milioane de ecrane albastre",
+    "excerpt": "În iulie 2024, un fișier mic și greșit de la o firmă de securitate a blocat calculatoare în toată lumea.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/crowdstrike-boise-airport.webp",
+      "alt": "Un ecran albastru de recuperare Windows la o poartă din aeroportul Boise, 19 iulie 2024",
+      "credit": "DJ Cane",
+      "source": "https://commons.wikimedia.org/wiki/File:Boise_Airport_2024_CrowdStrike_Issue.jpeg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   }
 ]
