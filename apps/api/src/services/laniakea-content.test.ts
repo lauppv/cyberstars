@@ -5,13 +5,17 @@ import {
   LANIAKEA_COURSE,
   QUIZ_LENGTH,
   QUIZ_SAME_TEXT,
+  borrowedId,
   planetLessons,
+  questionOwner,
+  quizSources,
 } from '@cyberstars/shared/laniakea';
 import { contentDir } from './paths.js';
 import {
   loadQuiz,
   pairProblems,
   quizFiles,
+  quizPlanets,
   quizSlugs,
   type QuizQuestionSpec,
 } from './laniakea-quiz.js';
@@ -158,5 +162,44 @@ describe('Laniakea questions', () => {
     const dir = contentDir(LANIAKEA_COURSE);
     const stray = [...made(dir), ...made(`${dir}/ro`)].filter((slug) => !slugs.includes(slug));
     expect(stray).toEqual([]);
+  });
+});
+
+// A recap or a project planet with no quiz file asks other planets' questions:
+// a recap its chapter's, a project those of every planet before it. So it asks
+// only what was taught by then, in both languages, and every question keeps
+// one name wherever it is asked.
+describe('Laniakea planets that borrow their questions', () => {
+  const own = new Set(quizSlugs());
+  const borrowing = quizPlanets().filter((slug) => !own.has(slug));
+  const sourcesOf = (slug: string) =>
+    (quizSources(planetOrder, slug)?.planets ?? []).filter((planet) => own.has(planet));
+
+  it('are recaps and projects, each asking planets that come before it', () => {
+    const off = borrowing.filter((slug) => {
+      const sources = sourcesOf(slug);
+      const before = (planet: string) => planetOrder.indexOf(planet) < planetOrder.indexOf(slug);
+      return sources.length === 0 || !sources.every(before);
+    });
+    expect(off).toEqual([]);
+  });
+
+  it.each(borrowing)('%s asks every question of its sources, each under one name', (slug) => {
+    const en = loadQuiz(slug, 'en')!;
+    const ro = loadQuiz(slug, 'ro')!;
+    expect(pairProblems(en, ro)).toEqual([]);
+    expect(new Set(en.questions.map((q) => q.id)).size).toBe(en.questions.length);
+    const owners = en.questions.map((q) => questionOwner(slug, q.id).planet);
+    expect([...new Set(owners)]).toEqual(sourcesOf(slug));
+    for (const lang of ['en', 'ro'] as const) {
+      const theirs = sourcesOf(slug).flatMap((planet) =>
+        loadQuiz(planet, lang)!.questions.map((q) => ({
+          ...q,
+          id: borrowedId(planet, q.id),
+          template: borrowedId(planet, q.template),
+        })),
+      );
+      expect((lang === 'en' ? en : ro).questions).toEqual(theirs);
+    }
   });
 });
