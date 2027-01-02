@@ -7,10 +7,13 @@ const mockService = {
   answerQuiz: vi.fn(),
 };
 const mockRecaps = { markSeen: vi.fn() };
+const mockRecapTest = { startRecap: vi.fn(), answerRecap: vi.fn() };
 vi.mock('../services/laniakea.service.js', () => mockService);
 vi.mock('../services/laniakea-recaps.service.js', () => mockRecaps);
+vi.mock('../services/laniakea-recap-test.service.js', () => mockRecapTest);
 
-const { answerQuiz, getState, markSeen, startQuiz } = await import('./laniakea.controller.js');
+const { answerQuiz, answerRecap, getState, markSeen, startQuiz, startRecap } =
+  await import('./laniakea.controller.js');
 
 function req(params: Record<string, string> = {}, body: object = {}, query = {}): Request {
   return { user: { id: 7 }, params, body, query } as unknown as Request;
@@ -62,6 +65,26 @@ describe('laniakea controller', () => {
     expect(mockService.answerQuiz).toHaveBeenCalledWith(7, 'print', 2, 1);
   });
 
+  it('opens the recap from the board, or for the planet landed on', async () => {
+    mockRecapTest.startRecap.mockResolvedValue({ key: 'k1' });
+    const r = res();
+    await startRecap(req({}, { lang: 'ro' }), r, vi.fn());
+    await startRecap(req({}, { slug: 'lists' }), res(), vi.fn());
+    expect(mockRecapTest.startRecap.mock.calls).toEqual([
+      [7, 'ro', null],
+      [7, 'en', 'lists'],
+    ]);
+    expect(r.json).toHaveBeenCalledWith({ key: 'k1' });
+  });
+
+  it('answers a question of the recap the answer names', async () => {
+    mockRecapTest.answerRecap.mockResolvedValue({ correct: true });
+    const r = res();
+    await answerRecap(req({}, { key: 'k1', index: 2, reply: 'Hi' }), r, vi.fn());
+    expect(mockRecapTest.answerRecap).toHaveBeenCalledWith(7, 'k1', 2, 'Hi');
+    expect(r.json).toHaveBeenCalledWith({ correct: true });
+  });
+
   it('marks the recaps seen with no body back', async () => {
     mockRecaps.markSeen.mockResolvedValue(undefined);
     const r = res();
@@ -77,11 +100,15 @@ describe('laniakea controller', () => {
     mockService.startQuiz.mockRejectedValue(boom);
     mockService.answerQuiz.mockRejectedValue(boom);
     mockRecaps.markSeen.mockRejectedValue(boom);
+    mockRecapTest.startRecap.mockRejectedValue(boom);
+    mockRecapTest.answerRecap.mockRejectedValue(boom);
     const next = vi.fn();
     await getState(req(), res(), next);
     await startQuiz(req({ slug: 'print' }), res(), next);
     await answerQuiz(req({ slug: 'print' }, { index: 0, reply: 0 }), res(), next);
     await markSeen(req(), res(), next);
-    expect(next.mock.calls).toEqual([[boom], [boom], [boom], [boom]]);
+    await startRecap(req(), res(), next);
+    await answerRecap(req({}, { key: 'k1', index: 0, reply: 0 }), res(), next);
+    expect(next.mock.calls).toEqual([[boom], [boom], [boom], [boom], [boom], [boom]]);
   });
 });

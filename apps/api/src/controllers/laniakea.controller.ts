@@ -1,6 +1,8 @@
 import type { Request, Response, NextFunction } from 'express';
+import type { QuizReply } from '@cyberstars/shared/laniakea';
 import * as laniakeaService from '../services/laniakea.service.js';
 import * as recapsService from '../services/laniakea-recaps.service.js';
+import * as recapTestService from '../services/laniakea-recap-test.service.js';
 
 export async function getState(req: Request, res: Response, next: NextFunction) {
   try {
@@ -44,6 +46,24 @@ export async function answerQuiz(req: Request, res: Response, next: NextFunction
         (reply ?? choice)!,
       ),
     );
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function startRecap(req: Request, res: Response, next: NextFunction) {
+  try {
+    const { lang, slug } = req.body as { lang?: 'en' | 'ro'; slug?: string };
+    res.json(await recapTestService.startRecap(req.user!.id, lang ?? 'en', slug ?? null));
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function answerRecap(req: Request, res: Response, next: NextFunction) {
+  try {
+    const { key, index, reply } = req.body as { key: string; index: number; reply: QuizReply };
+    res.json(await recapTestService.answerRecap(req.user!.id, key, index, reply));
   } catch (err) {
     next(err);
   }
