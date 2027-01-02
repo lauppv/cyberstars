@@ -136,7 +136,8 @@
       "code": "class Persoana:\n    def salut(self):\n        return \"salut\"\n\nclass Pilot(___):\n    pass\n\nprint(Pilot().salut())",
       "output": "salut",
       "options": ["Persoana", "Pilot", "persoana", "self"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "043125"]
     },
     {
       "id": "ih-gap-23948a",
@@ -144,7 +145,8 @@
       "code": "class Animal:\n    def mananca(self):\n        return \"mananca\"\n\nclass Pisica(___):\n    pass\n\nprint(Pisica().mananca())",
       "output": "mananca",
       "options": ["Animal", "Pisica", "animal", "self"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "043125"]
     },
     {
       "id": "ih-gap-9c88be",
@@ -152,7 +154,8 @@
       "code": "class Unealta:\n    def taie(self):\n        return \"lucreaza\"\n\nclass Fierastrau(___):\n    pass\n\nprint(Fierastrau().taie())",
       "output": "lucreaza",
       "options": ["Unealta", "Fierastrau", "unealta", "self"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "043125"]
     },
     {
       "id": "ih-gap-line-8be921",

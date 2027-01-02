@@ -144,7 +144,8 @@
       "code": "class DocInchis(___):\n    pass\n\ntry:\n    raise DocInchis(\"inchis\")\nexcept DocInchis as e:\n    print(\"refuzat:\", e)",
       "output": "refuzat: inchis",
       "options": ["Exception", "Error", "DocInchis", "str"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ow-gap-0a26ee",
@@ -152,7 +153,8 @@
       "code": "class FaraVieti(___):\n    pass\n\ntry:\n    raise FaraVieti(\"gol\")\nexcept FaraVieti as e:\n    print(\"refuzat:\", e)",
       "output": "refuzat: gol",
       "options": ["Exception", "Error", "FaraVieti", "str"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ow-gap-c43ded",
@@ -160,7 +162,8 @@
       "code": "class PreaGreu(___):\n    pass\n\ntry:\n    raise PreaGreu(\"greu\")\nexcept PreaGreu as e:\n    print(\"refuzat:\", e)",
       "output": "refuzat: greu",
       "options": ["Exception", "Error", "PreaGreu", "str"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ow-gap-line-ad800a",
@@ -173,7 +176,8 @@
         "except ValueError as e:",
         "except e as BaterieDescarcata:"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ow-gap-line-31d3c1",
@@ -186,7 +190,8 @@
         "except ValueError as e:",
         "except e as StocEpuizat:"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ow-gap-line-74e219",
@@ -199,7 +204,8 @@
         "except ValueError as e:",
         "except e as PreaPutiniOameni:"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ow-bad-40a4d2",

@@ -6,21 +6,24 @@
       "text": "What does this print?",
       "code": "def tens(limit):\n    n = 10\n    while n <= limit:\n        yield n\n        n += 10\n\nprint(list(tens(40)))",
       "options": ["[10, 20, 30, 40]", "10", "[20, 30, 40, 50]", "[20, 30, 40]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ge-list-0fd1cd",
       "text": "What does this print?",
       "code": "def powers(limit):\n    n = 1\n    while n < limit:\n        yield n\n        n *= 2\n\nprint(list(powers(20)))",
       "options": ["[1, 2, 4, 8, 16]", "1", "[2, 4, 8, 16, 32]", "[2, 4, 8, 16]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ge-list-59d34b",
       "text": "What does this print?",
       "code": "def steps(limit):\n    n = 9\n    while n > limit:\n        yield n\n        n -= 3\n\nprint(list(steps(0)))",
       "options": ["[9, 6, 3]", "9", "[6, 3, 0]", "[6, 3]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ge-next-ce6ff4",
@@ -77,7 +80,8 @@
       "code": "def big(numbers):\n    for x in numbers:\n        if x > 10:\n            ___ x\n\nprint(list(big([4, 12, 30])))",
       "output": "[12, 30]",
       "options": ["yield", "return", "print", "next"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ge-gap-a03b8a",
@@ -85,7 +89,8 @@
       "code": "def small(readings):\n    for x in readings:\n        if x < 5:\n            ___ x\n\nprint(list(small([3, 8, 1])))",
       "output": "[3, 1]",
       "options": ["yield", "return", "print", "next"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ge-gap-4e8c6f",
@@ -93,7 +98,8 @@
       "code": "def scan(names):\n    for x in names:\n        if len(x) == 3:\n            ___ x\n\nprint(list(scan([\"Ada\", \"Alan\", \"Ken\"])))",
       "output": "['Ada', 'Ken']",
       "options": ["yield", "return", "print", "next"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ge-bad-8d780e",
@@ -157,7 +163,8 @@
         "def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nprint(list(countdown(3)))",
         "def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nprint(next(countdown(3)))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ge-which-0f6685",
@@ -169,7 +176,8 @@
         "def steps(n):\n    while n > 0:\n        yield n\n        n -= 5\n\nprint(list(steps(15)))",
         "def steps(n):\n    while n > 0:\n        yield n\n        n -= 5\n\nprint(next(steps(15)))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ge-which-e7fa7e",
@@ -181,7 +189,8 @@
         "def timer(n):\n    while n > 0:\n        yield n\n        n -= 2\n\nprint(list(timer(6)))",
         "def timer(n):\n    while n > 0:\n        yield n\n        n -= 2\n\nprint(next(timer(6)))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ge-gap-line-96d536",

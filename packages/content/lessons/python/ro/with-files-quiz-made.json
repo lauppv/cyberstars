@@ -6,28 +6,32 @@
       "text": "Ce afișează?",
       "code": "with open(\"preturi.txt\", \"w\") as f:\n    for x in [5, 8]:\n        f.write(str(x * 2) + \"\\n\")\nwith open(\"preturi.txt\") as f:\n    print(f.read().splitlines())",
       "options": ["['10', '16']", "['5', '8']", "['1016']", "['10']"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wi-loop-5af8e7",
       "text": "Ce afișează?",
       "code": "with open(\"varste.txt\", \"w\") as f:\n    for x in [10, 11, 12]:\n        f.write(str(x + 1) + \"\\n\")\nwith open(\"varste.txt\") as f:\n    print(f.read().splitlines())",
       "options": ["['11', '12', '13']", "['10', '11', '12']", "['111213']", "['11']"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wi-loop-51dfcb",
       "text": "Ce afișează?",
       "code": "with open(\"temperaturi.txt\", \"w\") as f:\n    for x in [30, 25]:\n        f.write(str(x - 5) + \"\\n\")\nwith open(\"temperaturi.txt\") as f:\n    print(f.read().splitlines())",
       "options": ["['25', '20']", "['30', '25']", "['2520']", "['25']"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wi-loop-c0798c",
       "text": "Ce afișează?",
       "code": "with open(\"niveluri.txt\", \"w\") as f:\n    for x in [2, 3]:\n        f.write(str(x * 10) + \"\\n\")\nwith open(\"niveluri.txt\") as f:\n    print(f.read().splitlines())",
       "options": ["['20', '30']", "['2', '3']", "['2030']", "['20']"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wi-copy-9b0546",
@@ -89,7 +93,8 @@
         "with open(\"culori.txt\", \"w\"):",
         "f = open(\"culori.txt\", \"w\"):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "wi-gap-line-e886b8",
@@ -102,7 +107,8 @@
         "with open(\"pasi.txt\", \"w\"):",
         "f = open(\"pasi.txt\", \"w\"):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "wi-gap-line-5b0082",
@@ -115,7 +121,8 @@
         "with open(\"planete.txt\", \"w\"):",
         "f = open(\"planete.txt\", \"w\"):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "wi-gap-1ed4cf",
@@ -123,7 +130,8 @@
       "code": "with open(\"meniu.txt\", \"w\") as f:\n    f.write(\"orez\\nceai\\n\")\nwith open(\"meniu.txt\") as ___:\n    print(lines.read().splitlines())",
       "output": "['orez', 'ceai']",
       "options": ["lines", "f", "read", "text"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "wi-gap-042478",
@@ -131,7 +139,8 @@
       "code": "with open(\"agenda.txt\", \"w\") as f:\n    f.write(\"luna\\n\")\nwith open(\"agenda.txt\") as ___:\n    print(notite.read().strip())",
       "output": "luna",
       "options": ["notite", "f", "agenda", "text"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "wi-gap-7e4fd3",
@@ -139,7 +148,8 @@
       "code": "with open(\"camere.txt\", \"w\") as f:\n    f.write(\"laborator\\nsala\\n\")\nwith open(\"camere.txt\") as ___:\n    print(sursa.readline().strip())",
       "output": "laborator",
       "options": ["sursa", "f", "camere", "text"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "wi-bad-b64399",
@@ -211,7 +221,8 @@
         "with open(\"culori.txt\", \"w\") as f:\n    f.write(\"albastru\")\nwith open(\"culori.txt\", \"a\") as f:\n    f.write(\"rosu\\n\")\nwith open(\"culori.txt\") as f:\n    print(f.read())",
         "with open(\"culori.txt\", \"w\") as f:\n    f.write(\"albastru\\n\")\nwith open(\"culori.txt\", \"a\") as f:\n    pass\nf.write(\"rosu\\n\")\nwith open(\"culori.txt\") as f:\n    print(f.read())"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "450321"]
     },
     {
       "id": "wi-which-6e6930",
@@ -223,7 +234,8 @@
         "with open(\"scoruri.txt\", \"w\") as f:\n    f.write(\"40\")\nwith open(\"scoruri.txt\", \"a\") as f:\n    f.write(\"55\\n\")\nwith open(\"scoruri.txt\") as f:\n    print(f.read())",
         "with open(\"scoruri.txt\", \"w\") as f:\n    f.write(\"40\\n\")\nwith open(\"scoruri.txt\", \"a\") as f:\n    pass\nf.write(\"55\\n\")\nwith open(\"scoruri.txt\") as f:\n    print(f.read())"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "450321"]
     },
     {
       "id": "wi-which-838d5b",
@@ -235,7 +247,8 @@
         "with open(\"notita.txt\", \"w\") as f:\n    f.write(\"stea\")\nwith open(\"notita.txt\", \"a\") as f:\n    f.write(\"luna\\n\")\nwith open(\"notita.txt\") as f:\n    print(f.read())",
         "with open(\"notita.txt\", \"w\") as f:\n    f.write(\"stea\\n\")\nwith open(\"notita.txt\", \"a\") as f:\n    pass\nf.write(\"luna\\n\")\nwith open(\"notita.txt\") as f:\n    print(f.read())"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "450321"]
     },
     {
       "id": "wi-holds-618328",

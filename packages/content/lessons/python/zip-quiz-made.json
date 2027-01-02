@@ -11,7 +11,8 @@
         "Tommy\nLance",
         "Tommy Vega"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "zp-pairs-4e4d8d",
@@ -23,21 +24,24 @@
         "red\ngreen\nblue",
         "red 2\ngreen 6"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "zp-pairs-2eb8be",
       "text": "What does this print?",
       "code": "crew = [\"Ada\", \"Alan\", \"Grace\"]\nscores = [7, 9]\nfor a, b in zip(crew, scores):\n    print(a, b)",
       "options": ["Ada 7\nAlan 9", "7 Ada\n9 Alan", "Ada\nAlan", "Ada 9"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "zp-pairs-537b05",
       "text": "What does this print?",
       "code": "levels = [1, 2]\ntools = [\"drill\", \"rope\", \"lamp\"]\nfor a, b in zip(levels, tools):\n    print(a, b)",
       "options": ["1 drill\n2 rope", "drill 1\nrope 2", "1\n2", "1 rope\n2 lamp"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "zp-dict-holds-ad4a17",
@@ -80,21 +84,24 @@
       "text": "What does this print?",
       "code": "heights = [100, 140, 130, 190]\nfor before, after in zip(heights, heights[1:]):\n    print(after - before)",
       "options": ["40\n-10\n60", "-40\n10\n-60", "0\n0\n0\n0", "30\n50"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "zp-next-e975b9",
       "text": "What does this print?",
       "code": "temps = [20, 25, 22]\nfor before, after in zip(temps, temps[1:]):\n    print(after - before)",
       "options": ["5\n-3", "-5\n3", "0\n0\n0", "2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "zp-next-2d8200",
       "text": "What does this print?",
       "code": "speeds = [5, 9, 14, 10]\nfor before, after in zip(speeds, speeds[1:]):\n    print(after - before)",
       "options": ["4\n5\n-4", "-4\n-5\n4", "0\n0\n0\n0", "9\n1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "zp-gap-137bb4",
@@ -102,7 +109,8 @@
       "code": "levels = [1, 2, 3]\nfor a, b in zip(levels, levels[___]):\n    print(a, b)",
       "output": "1 2\n2 3",
       "options": ["1:", "2:", ":1", ":-1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "zp-gap-63eeb6",
@@ -110,7 +118,8 @@
       "code": "colors = [\"red\", \"green\", \"blue\", \"red\"]\nfor a, b in zip(colors, colors[___]):\n    print(a, b)",
       "output": "red green\ngreen blue\nblue red",
       "options": ["1:", "2:", ":1", ":-1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "zp-gap-d51288",
@@ -118,7 +127,8 @@
       "code": "crew = [\"Ada\", \"Alan\", \"Grace\"]\nfor a, b in zip(crew, crew[___]):\n    print(a, b)",
       "output": "Ada Alan\nAlan Grace",
       "options": ["1:", "2:", ":1", ":-1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "zp-gap-666f1b",
@@ -126,7 +136,8 @@
       "code": "temps = [20, 25, 22, 30]\nfor a, b in zip(temps, temps[___]):\n    print(a, b)",
       "output": "20 25\n25 22\n22 30",
       "options": ["1:", "2:", ":1", ":-1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "zp-bad-total-613b14",
@@ -198,7 +209,8 @@
         "crew = [\"Ada\", \"Alan\"]\nages = [36, 41]\nfor a, b in enumerate(crew):\n    print(a, b)",
         "crew = [\"Ada\", \"Alan\"]\nages = [36, 41]\nfor a, b in zip(crew, ages):\n    print(a)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "zp-which-f7db7a",
@@ -210,7 +222,8 @@
         "planets = [\"Mars\", \"Earth\"]\nmoons = [2, 1]\nfor a, b in enumerate(planets):\n    print(a, b)",
         "planets = [\"Mars\", \"Earth\"]\nmoons = [2, 1]\nfor a, b in zip(planets, moons):\n    print(a)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "zp-which-a40751",
@@ -222,7 +235,8 @@
         "items = [\"fuel\", \"water\", \"food\"]\ncounts = [40, 25, 10]\nfor a, b in enumerate(items):\n    print(a, b)",
         "items = [\"fuel\", \"water\", \"food\"]\ncounts = [40, 25, 10]\nfor a, b in zip(items, counts):\n    print(a)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "zp-gap-line-3bbb41",
@@ -235,7 +249,8 @@
         "for n, (a, b) in enumerate(zip(crew, ages)):",
         "for n, (a, b) in zip(crew, ages):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "zp-gap-line-012c5b",
@@ -248,7 +263,8 @@
         "for n, (a, b) in enumerate(zip(pilots, ships)):",
         "for n, (a, b) in zip(pilots, ships):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "zp-gap-line-664121",
@@ -261,7 +277,8 @@
         "for n, (a, b) in enumerate(zip(colors, seats)):",
         "for n, (a, b) in zip(colors, seats):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "zp-input-4c2c6b",

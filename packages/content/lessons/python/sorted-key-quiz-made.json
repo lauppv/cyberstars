@@ -215,7 +215,8 @@
         "scores = scores.sort(reverse=True)",
         "scores.sort()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sk-gap-line-ea7229",
@@ -228,7 +229,8 @@
         "temps = temps.sort(key=lambda n: n * n)",
         "temps.sort()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sk-gap-line-6b26d5",
@@ -241,35 +243,40 @@
         "readings = readings.sort(reverse=True)",
         "readings.sort()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sk-last-e50233",
       "text": "Who comes last? What does this print?",
       "code": "racers = [(\"Kai\", 50), (\"Ada\", 42), (\"Ben\", 50)]\norder = sorted(racers, key=lambda p: (p[1], p[0]))\nprint(order[-1][0])",
       "options": ["Kai", "Ada", "('Kai', 50)", "Ben"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sk-last-6b8597",
       "text": "Who comes last? What does this print?",
       "code": "crew = [(\"Mia\", 3), (\"Ken\", 8), (\"Tom\", 8), (\"Zoe\", 1)]\norder = sorted(crew, key=lambda p: (p[1], p[0]))\nprint(order[-1][0])",
       "options": ["Tom", "Zoe", "('Tom', 8)", "Ken"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sk-last-f3c4d3",
       "text": "Who comes last? What does this print?",
       "code": "teams = [(\"red\", 7), (\"blue\", 7), (\"green\", 4)]\norder = sorted(teams, key=lambda p: (p[1], p[0]))\nprint(order[-1][0])",
       "options": ["red", "green", "('red', 7)", "blue"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sk-last-f4c8c5",
       "text": "Who comes last? What does this print?",
       "code": "cities = [(\"Oslo\", 2), (\"Rome\", 9), (\"Cairo\", 5)]\norder = sorted(cities, key=lambda p: (p[1], p[0]))\nprint(order[-1][0])",
       "options": ["Rome", "Oslo", "('Rome', 9)", "Cairo"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     }
   ]
 }

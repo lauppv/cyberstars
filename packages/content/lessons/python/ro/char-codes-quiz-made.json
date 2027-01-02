@@ -128,7 +128,8 @@
         "urmatoarea = chr(litera) + 1",
         "urmatoarea = litera + 1"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "cc-gap-line-b5751a",
@@ -141,7 +142,8 @@
         "urmatoarea = chr(prima) + 1",
         "urmatoarea = prima + 1"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "cc-gap-line-10e5f6",
@@ -154,7 +156,8 @@
         "urmatoarea = chr(ch) + 1",
         "urmatoarea = ch + 1"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "cc-bad-digit-fe5bec",

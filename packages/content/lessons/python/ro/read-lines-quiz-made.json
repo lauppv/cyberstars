@@ -96,21 +96,24 @@
       "text": "Ce afișează?",
       "code": "with open(\"jurnal.txt\", \"w\") as f:\n    f.write(\"pornire\\nproblema\\noprire\\n\")\nwith open(\"jurnal.txt\") as f:\n    for numar, linie in enumerate(f, start=1):\n        if \"problema\" in linie:\n            print(numar, linie.strip())",
       "options": ["2 problema", "1 problema", "problema 2", "problema"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rl-where-eb79cf",
       "text": "Ce afișează?",
       "code": "with open(\"planete.txt\", \"w\") as f:\n    f.write(\"Venus\\nPamant\\nMarte\\n\")\nwith open(\"planete.txt\") as f:\n    for numar, linie in enumerate(f, start=0):\n        if \"Marte\" in linie:\n            print(numar, linie.strip())",
       "options": ["2 Marte", "3 Marte", "Marte 2", "Marte"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rl-where-15c5b3",
       "text": "Ce afișează?",
       "code": "with open(\"pasi.txt\", \"w\") as f:\n    f.write(\"trezire\\nmasa\\nsalvare\\nlansare\\n\")\nwith open(\"pasi.txt\") as f:\n    for numar, linie in enumerate(f, start=1):\n        if \"salvare\" in linie:\n            print(numar, linie.strip())",
       "options": ["3 salvare", "2 salvare", "salvare 3", "salvare"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rl-pairs-55428d",
@@ -139,7 +142,8 @@
       "code": "with open(\"echipaj.txt\", \"w\") as f:\n    f.write(\"Ken\\nAda\\n\")\nwith open(\"echipaj.txt\") as f:\n    for linie in ___:\n        print(linie.strip())",
       "output": "Ken\nAda",
       "options": ["f", "f.read()", "f.readline()", "\"echipaj.txt\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rl-gap-ce0338",
@@ -147,7 +151,8 @@
       "code": "with open(\"meniu.txt\", \"w\") as f:\n    f.write(\"lapte\\npaine\\n\")\nwith open(\"meniu.txt\") as f:\n    for linie in ___:\n        print(linie.strip().upper())",
       "output": "LAPTE\nPAINE",
       "options": ["f", "f.read()", "f.readline()", "\"meniu.txt\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rl-gap-f75d14",
@@ -155,7 +160,8 @@
       "code": "with open(\"camere.txt\", \"w\") as f:\n    f.write(\"hangar\\nlaborator\\n\")\nwith open(\"camere.txt\") as f:\n    for linie in ___:\n        print(linie.strip(), \"ok\")",
       "output": "hangar ok\nlaborator ok",
       "options": ["f", "f.read()", "f.readline()", "\"camere.txt\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rl-gap-line-61f3b6",
@@ -168,7 +174,8 @@
         "nume = linie.split()",
         "puncte, nume = linie.split()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rl-gap-line-a60847",
@@ -181,7 +188,8 @@
         "nume = linie.split()",
         "cantitate, nume = linie.split()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rl-gap-line-c460a2",
@@ -194,7 +202,8 @@
         "nume = linie.split()",
         "locuri, nume = linie.split()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rl-bad-e2a097",

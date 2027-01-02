@@ -6,28 +6,32 @@
       "text": "What does this print?",
       "code": "with open(\"prices.txt\", \"w\") as f:\n    for x in [5, 8]:\n        f.write(str(x * 2) + \"\\n\")\nwith open(\"prices.txt\") as f:\n    print(f.read().splitlines())",
       "options": ["['10', '16']", "['5', '8']", "['1016']", "['10']"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wi-loop-5af8e7",
       "text": "What does this print?",
       "code": "with open(\"ages.txt\", \"w\") as f:\n    for x in [10, 11, 12]:\n        f.write(str(x + 1) + \"\\n\")\nwith open(\"ages.txt\") as f:\n    print(f.read().splitlines())",
       "options": ["['11', '12', '13']", "['10', '11', '12']", "['111213']", "['11']"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wi-loop-51dfcb",
       "text": "What does this print?",
       "code": "with open(\"temps.txt\", \"w\") as f:\n    for x in [30, 25]:\n        f.write(str(x - 5) + \"\\n\")\nwith open(\"temps.txt\") as f:\n    print(f.read().splitlines())",
       "options": ["['25', '20']", "['30', '25']", "['2520']", "['25']"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wi-loop-c0798c",
       "text": "What does this print?",
       "code": "with open(\"levels.txt\", \"w\") as f:\n    for x in [2, 3]:\n        f.write(str(x * 10) + \"\\n\")\nwith open(\"levels.txt\") as f:\n    print(f.read().splitlines())",
       "options": ["['20', '30']", "['2', '3']", "['2030']", "['20']"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wi-copy-9b0546",
@@ -89,7 +93,8 @@
         "with open(\"colors.txt\", \"w\"):",
         "f = open(\"colors.txt\", \"w\"):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "wi-gap-line-e886b8",
@@ -102,7 +107,8 @@
         "with open(\"steps.txt\", \"w\"):",
         "f = open(\"steps.txt\", \"w\"):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "wi-gap-line-5b0082",
@@ -115,7 +121,8 @@
         "with open(\"planets.txt\", \"w\"):",
         "f = open(\"planets.txt\", \"w\"):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "wi-gap-1ed4cf",
@@ -123,7 +130,8 @@
       "code": "with open(\"menu.txt\", \"w\") as f:\n    f.write(\"rice\\ntea\\n\")\nwith open(\"menu.txt\") as ___:\n    print(lines.read().splitlines())",
       "output": "['rice', 'tea']",
       "options": ["lines", "f", "read", "text"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "wi-gap-042478",
@@ -131,7 +139,8 @@
       "code": "with open(\"diary.txt\", \"w\") as f:\n    f.write(\"moon\\n\")\nwith open(\"diary.txt\") as ___:\n    print(notes.read().strip())",
       "output": "moon",
       "options": ["notes", "f", "diary", "text"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "wi-gap-7e4fd3",
@@ -139,7 +148,8 @@
       "code": "with open(\"rooms.txt\", \"w\") as f:\n    f.write(\"lab\\ngym\\n\")\nwith open(\"rooms.txt\") as ___:\n    print(source.readline().strip())",
       "output": "lab",
       "options": ["source", "f", "rooms", "text"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "wi-bad-b64399",
@@ -211,7 +221,8 @@
         "with open(\"colors.txt\", \"w\") as f:\n    f.write(\"blue\")\nwith open(\"colors.txt\", \"a\") as f:\n    f.write(\"red\\n\")\nwith open(\"colors.txt\") as f:\n    print(f.read())",
         "with open(\"colors.txt\", \"w\") as f:\n    f.write(\"blue\\n\")\nwith open(\"colors.txt\", \"a\") as f:\n    pass\nf.write(\"red\\n\")\nwith open(\"colors.txt\") as f:\n    print(f.read())"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "450321"]
     },
     {
       "id": "wi-which-6e6930",
@@ -223,7 +234,8 @@
         "with open(\"scores.txt\", \"w\") as f:\n    f.write(\"40\")\nwith open(\"scores.txt\", \"a\") as f:\n    f.write(\"55\\n\")\nwith open(\"scores.txt\") as f:\n    print(f.read())",
         "with open(\"scores.txt\", \"w\") as f:\n    f.write(\"40\\n\")\nwith open(\"scores.txt\", \"a\") as f:\n    pass\nf.write(\"55\\n\")\nwith open(\"scores.txt\") as f:\n    print(f.read())"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "450321"]
     },
     {
       "id": "wi-which-838d5b",
@@ -235,7 +247,8 @@
         "with open(\"note.txt\", \"w\") as f:\n    f.write(\"star\")\nwith open(\"note.txt\", \"a\") as f:\n    f.write(\"moon\\n\")\nwith open(\"note.txt\") as f:\n    print(f.read())",
         "with open(\"note.txt\", \"w\") as f:\n    f.write(\"star\\n\")\nwith open(\"note.txt\", \"a\") as f:\n    pass\nf.write(\"moon\\n\")\nwith open(\"note.txt\") as f:\n    print(f.read())"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "450321"]
     },
     {
       "id": "wi-holds-618328",

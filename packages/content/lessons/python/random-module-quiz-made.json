@@ -6,49 +6,56 @@
       "text": "What does this print?",
       "code": "import random\n\nrandom.seed(7)\nfirst = random.randint(1, 1000)\nrandom.seed(7)\nsecond = random.randint(1, 1000)\nprint(first == second, 1 <= first <= 1000)",
       "options": ["True True", "False True", "True False", "False False"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "014325", "021345", "021435", "021453", "041253", "041325"]
     },
     {
       "id": "rn-same-e8e94b",
       "text": "What does this print?",
       "code": "import random\n\nrandom.seed(3)\nfirst = random.randint(100, 900)\nrandom.seed(3)\nsecond = random.randint(100, 900)\nprint(first == second, 100 <= first <= 900)",
       "options": ["True True", "False True", "True False", "False False"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "014325", "021345", "021435", "021453", "041253", "041325"]
     },
     {
       "id": "rn-same-82707e",
       "text": "What does this print?",
       "code": "import random\n\nrandom.seed(12)\nfirst = random.randint(0, 5000)\nrandom.seed(12)\nsecond = random.randint(0, 5000)\nprint(first == second, 0 <= first <= 5000)",
       "options": ["True True", "False True", "True False", "False False"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "014325", "021345", "021435", "021453", "041253", "041325"]
     },
     {
       "id": "rn-sample-594f0b",
       "text": "What does this print?",
       "code": "import random\n\nnames = [\"Ada\", \"Alan\", \"Grace\", \"Kai\"]\npicked = random.sample(names, 2)\nprint(len(picked), len(names))",
       "options": ["2 4", "4 2", "2 2", "4 4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "rn-sample-9fec52",
       "text": "What does this print?",
       "code": "import random\n\ncolors = [\"red\", \"green\", \"blue\"]\npicked = random.sample(colors, 1)\nprint(len(picked), len(colors))",
       "options": ["1 3", "3 1", "1 2", "3 3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "rn-sample-efeaa9",
       "text": "What does this print?",
       "code": "import random\n\nquestions = [11, 12, 13, 14, 15]\npicked = random.sample(questions, 3)\nprint(len(picked), len(questions))",
       "options": ["3 5", "5 3", "3 2", "5 5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "rn-sample-12a0b2",
       "text": "What does this print?",
       "code": "import random\n\nrooms = [\"lab\", \"gym\", \"dock\"]\npicked = random.sample(rooms, 2)\nprint(len(picked), len(rooms))",
       "options": ["2 3", "3 2", "2 1", "3 3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "rn-sorted-d8acbb",
@@ -84,7 +91,8 @@
       "code": "import random\n\nrolls = [random.randint(___) for i in range(2000)]\nprint(min(rolls), max(rolls))",
       "output": "1 6",
       "options": ["1, 6", "0, 6", "1, 7", "6"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rn-gap-0d739c",
@@ -92,7 +100,8 @@
       "code": "import random\n\nrolls = [random.randint(___) for i in range(2000)]\nprint(min(rolls), max(rolls))",
       "output": "0 9",
       "options": ["0, 9", "1, 9", "0, 10", "9"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rn-gap-a14a6b",
@@ -100,7 +109,8 @@
       "code": "import random\n\nrolls = [random.randint(___) for i in range(2000)]\nprint(min(rolls), max(rolls))",
       "output": "10 20",
       "options": ["10, 20", "10, 21", "11, 20", "20, 10"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rn-gap-d07d62",
@@ -108,7 +118,8 @@
       "code": "import random\n\nrolls = [random.randint(___) for i in range(2000)]\nprint(min(rolls), max(rolls))",
       "output": "1 4",
       "options": ["1, 4", "0, 4", "1, 5", "4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rn-bad-ad1547",
@@ -193,7 +204,8 @@
         "import random\n\ncrew = [\"Ada\", \"Alan\", \"Kai\"]\nwinner = crew.pop()\nprint(winner in crew, len(crew))",
         "import random\n\ncrew = [\"Ada\", \"Alan\", \"Kai\"]\nwinner = random.randint(crew)\nprint(winner in crew, len(crew))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "rn-which-5a7c23",
@@ -205,7 +217,8 @@
         "import random\n\ncards = [\"A\", \"K\", \"Q\", \"J\"]\ncard = cards.pop()\nprint(card in cards, len(cards))",
         "import random\n\ncards = [\"A\", \"K\", \"Q\", \"J\"]\ncard = random.randint(cards)\nprint(card in cards, len(cards))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "rn-which-577136",
@@ -217,7 +230,8 @@
         "import random\n\nteams = [\"red\", \"blue\"]\nteam = teams.pop()\nprint(team in teams, len(teams))",
         "import random\n\nteams = [\"red\", \"blue\"]\nteam = random.randint(teams)\nprint(team in teams, len(teams))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "rn-gap-line-3ae828",
@@ -230,7 +244,8 @@
         "picked = random.sample(2, names)",
         "picked = random.sample(names, 3)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "rn-gap-line-635c17",
@@ -243,7 +258,8 @@
         "picked = random.sample(4, stars)",
         "picked = random.sample(stars, 2)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "rn-gap-line-fcd42d",
@@ -256,7 +272,8 @@
         "picked = random.sample(2, rooms)",
         "picked = random.sample(rooms, 1)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     }
   ]
 }

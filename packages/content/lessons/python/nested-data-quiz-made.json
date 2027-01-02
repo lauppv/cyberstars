@@ -6,28 +6,32 @@
       "text": "What does this print?",
       "code": "crew = [\n    {\"name\": \"Ada\", \"age\": 36},\n    {\"name\": \"Alan\", \"age\": 41},\n]\nprint(crew[1][\"name\"])",
       "options": ["Alan", "Ada", "41", "{'name': 'Alan', 'age': 41}"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "nd-pick-0b9ff3",
       "text": "What does this print?",
       "code": "ships = [\n    {\"name\": \"Apollo\", \"seats\": 3},\n    {\"name\": \"Vega\", \"seats\": 5},\n]\nprint(ships[0][\"seats\"])",
       "options": ["3", "5", "Apollo", "{'name': 'Apollo', 'seats': 3}"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "nd-pick-77a739",
       "text": "What does this print?",
       "code": "rooms = [\n    {\"name\": \"lab\", \"level\": 2},\n    {\"name\": \"gym\", \"level\": 7},\n]\nprint(rooms[1][\"level\"])",
       "options": ["7", "2", "gym", "{'name': 'gym', 'level': 7}"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "nd-pick-642593",
       "text": "What does this print?",
       "code": "pets = [\n    {\"name\": \"Rex\", \"age\": 4},\n    {\"name\": \"Tom\", \"age\": 9},\n]\nprint(pets[0][\"name\"])",
       "options": ["Rex", "Tom", "4", "{'name': 'Rex', 'age': 4}"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "nd-inner-06291f",
@@ -182,7 +186,8 @@
         "moons = {\"Earth\": [\"Moon\"], \"Mars\": [\"Phobos\", \"Deimos\"]}\nfor k, found in moons.items():\n    print(k, len(k))",
         "moons = {\"Earth\": [\"Moon\"], \"Mars\": [\"Phobos\", \"Deimos\"]}\nfor k, found in moons.items():\n    print(k, found[0])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "nd-which-ad5035",
@@ -194,7 +199,8 @@
         "teams = {\"red\": [\"Ada\", \"Alan\", \"Grace\"], \"blue\": [\"Tommy\", \"Lance\"]}\nfor k, found in teams.items():\n    print(k, len(k))",
         "teams = {\"red\": [\"Ada\", \"Alan\", \"Grace\"], \"blue\": [\"Tommy\", \"Lance\"]}\nfor k, found in teams.items():\n    print(k, found[0])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "nd-which-e6d56a",
@@ -206,7 +212,8 @@
         "shelves = {\"top\": [4, 8], \"bottom\": [15, 16, 23, 42]}\nfor k, found in shelves.items():\n    print(k, len(k))",
         "shelves = {\"top\": [4, 8], \"bottom\": [15, 16, 23, 42]}\nfor k, found in shelves.items():\n    print(k, found[0])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "nd-gap-line-b3af64",
@@ -219,7 +226,8 @@
         "moons[\"Mars\"] = \"Deimos\"",
         "moons[\"Earth\"].append(\"Deimos\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "nd-gap-line-651d73",
@@ -232,7 +240,8 @@
         "teams[\"blue\"] = \"Ken\"",
         "teams[\"red\"].append(\"Ken\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "nd-gap-line-9a6459",
@@ -245,7 +254,8 @@
         "shelves[\"bottom\"] = 15",
         "shelves[\"top\"].append(15)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "nd-input-7f3a1b",

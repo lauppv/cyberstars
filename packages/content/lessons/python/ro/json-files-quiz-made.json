@@ -85,21 +85,24 @@
       "text": "Ce afișează?",
       "code": "import json\n\ntext = '{\"nava\": \"Vega\", \"echipaj\": [\"Ada\", \"Kai\"]}'\ndate = json.loads(text)\nprint(date[\"echipaj\"][1])",
       "options": ["Kai", "Ada", "['Ada', 'Kai']", "Vega"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "js-get-dde7c3",
       "text": "Ce afișează?",
       "code": "import json\n\ntext = '{\"planeta\": \"Marte\", \"luni\": [22, 12]}'\ndate = json.loads(text)\nprint(date[\"luni\"][0])",
       "options": ["22", "12", "[22, 12]", "Marte"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "js-get-ca5f06",
       "text": "Ce afișează?",
       "code": "import json\n\ntext = '{\"membru\": \"Mia\", \"pasi\": [300, 450, 120]}'\ndate = json.loads(text)\nprint(date[\"pasi\"][2])",
       "options": ["120", "450", "[300, 450, 120]", "Mia"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "js-file-a7eaba",
@@ -138,7 +141,8 @@
       "code": "import json\n\ntext = '{\"nivel\": 3}'\nrezultat = json.___\nprint(rezultat[\"nivel\"] + 1)",
       "output": "4",
       "options": ["loads(text)", "load(text)", "dumps(text)", "dump(text)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "js-gap-1f48a3",
@@ -146,7 +150,8 @@
       "code": "import json\n\nculori = [\"rosu\", \"albastru\"]\nrezultat = json.___\nprint(rezultat)",
       "output": "[\"rosu\", \"albastru\"]",
       "options": ["dumps(culori)", "dump(culori)", "loads(culori)", "load(culori)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "js-gap-1cf70d",
@@ -154,7 +159,8 @@
       "code": "import json\n\ntext = '[10, 20, 30]'\nrezultat = json.___\nprint(rezultat[2])",
       "output": "30",
       "options": ["loads(text)", "load(text)", "dumps(text)", "list(text)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "js-gap-16b88e",
@@ -162,7 +168,8 @@
       "code": "import json\n\nnava = {\"gata\": True}\nrezultat = json.___\nprint(rezultat)",
       "output": "{\"gata\": true}",
       "options": ["dumps(nava)", "dump(nava)", "loads(nava)", "load(nava)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "js-gap-line-bf7940",
@@ -175,7 +182,8 @@
         "json.dumps(jucator, f)",
         "f.write(jucator)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "js-gap-line-2e1977",
@@ -188,7 +196,8 @@
         "json.dumps(camere, f)",
         "f.write(camere)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "js-gap-line-3c7119",
@@ -201,7 +210,8 @@
         "json.dumps(baterie, f)",
         "f.write(baterie)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "js-bad-27df5e",

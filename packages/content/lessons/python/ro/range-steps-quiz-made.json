@@ -183,7 +183,8 @@
         "planete = [\"Mercur\", \"Venus\", \"Terra\", \"Marte\", \"Jupiter\"]\nfor i in range(0 + 1, len(planete), 2):\n    print(i, planete[i])",
         "planete = [\"Mercur\", \"Venus\", \"Terra\", \"Marte\", \"Jupiter\"]\nfor i in range(0, len(planete), 2):\n    print(planete[i])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rs-which-0353c4",
@@ -195,7 +196,8 @@
         "echipaj = [\"Tommy\", \"Lance\", \"Ken\", \"Mia\"]\nfor i in range(1 + 1, len(echipaj), 2):\n    print(i, echipaj[i])",
         "echipaj = [\"Tommy\", \"Lance\", \"Ken\", \"Mia\"]\nfor i in range(1, len(echipaj), 2):\n    print(echipaj[i])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rs-which-9979fc",
@@ -207,7 +209,8 @@
         "niveluri = [10, 20, 30, 40, 50, 60]\nfor i in range(0 + 1, len(niveluri), 3):\n    print(i, niveluri[i])",
         "niveluri = [10, 20, 30, 40, 50, 60]\nfor i in range(0, len(niveluri), 3):\n    print(niveluri[i])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rs-gap-line-f3bd1c",
@@ -220,7 +223,8 @@
         "for i in range(len(culori)):",
         "for i in range(len(culori) - 1, 0, -1):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rs-gap-line-acc9d1",
@@ -233,7 +237,8 @@
         "for i in range(len(niveluri)):",
         "for i in range(len(niveluri) - 1, 0, -1):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rs-gap-line-044171",
@@ -246,7 +251,8 @@
         "for i in range(len(echipaj)):",
         "for i in range(len(echipaj) - 1, 0, -1):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rs-input-0ead96",

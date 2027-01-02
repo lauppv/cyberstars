@@ -6,28 +6,32 @@
       "text": "Ce afișează?",
       "code": "class Nava:\n    def __init__(self, nume, viteza=10):\n        self.nume = nume\n        self.viteza = viteza\n\nsperanta = Nava(\"Speranta\")\nprint(speranta.nume, speranta.viteza)",
       "options": ["Speranta 10", "Speranta None", "10 Speranta", "Speranta"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "013245"]
     },
     {
       "id": "in-args-dc8592",
       "text": "Ce afișează?",
       "code": "class Camera:\n    def __init__(self, locuri, etaj=1):\n        self.locuri = locuri\n        self.etaj = etaj\n\nlaborator = Camera(4, 2)\nprint(laborator.locuri, laborator.etaj)",
       "options": ["4 2", "4 1", "2 4", "2 1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "013245"]
     },
     {
       "id": "in-args-67f1d7",
       "text": "Ce afișează?",
       "code": "class Robot:\n    def __init__(self, energie, nivel=5):\n        self.energie = energie\n        self.nivel = nivel\n\nrob = Robot(nivel=3, energie=80)\nprint(rob.energie, rob.nivel)",
       "options": ["80 3", "3 80", "80 5", "3 5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "013245"]
     },
     {
       "id": "in-args-aa9067",
       "text": "Ce afișează?",
       "code": "class Excursie:\n    def __init__(self, zile, locuri=20):\n        self.zile = zile\n        self.locuri = locuri\n\nexcursie = Excursie(7)\nprint(excursie.zile, excursie.locuri)",
       "options": ["7 20", "20 7", "7 7", "7 0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "013245"]
     },
     {
       "id": "in-work-out-7ca00b",
@@ -120,7 +124,8 @@
       "code": "class Nava:\n    def ___(self, viteza):\n        self.viteza = viteza\n\nprint(Nava(12).viteza)",
       "output": "12",
       "options": ["__init__", "init", "_init_", "__start__"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "in-gap-eac50e",
@@ -128,7 +133,8 @@
       "code": "class Carte:\n    def ___(self, pagini):\n        self.pagini = pagini\n\nprint(Carte(300).pagini)",
       "output": "300",
       "options": ["__init__", "init", "_init_", "__start__"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "in-gap-fc00bc",
@@ -136,7 +142,8 @@
       "code": "class Camera:\n    def ___(self, nume):\n        self.nume = nume\n\nprint(Camera(\"laborator\").nume)",
       "output": "laborator",
       "options": ["__init__", "init", "_init_", "__start__"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "in-gap-line-28c902",
@@ -149,7 +156,8 @@
         "viteza = self.viteza",
         "self = viteza"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "013245"]
     },
     {
       "id": "in-gap-line-bb195a",
@@ -157,7 +165,8 @@
       "code": "class Elev:\n    def __init__(self, nume, nivel):\n        self.nume = nume\n        ___\n\nprimul = Elev(\"Mia\", 4)\nprint(primul.nume, primul.nivel)",
       "output": "Mia 4",
       "options": ["self.nivel = nivel", "nivel = nivel", "nivel = self.nivel", "self = nivel"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "013245"]
     },
     {
       "id": "in-gap-line-bd0070",
@@ -165,7 +174,8 @@
       "code": "class Planeta:\n    def __init__(self, nume, luni):\n        self.nume = nume\n        ___\n\nmarte = Planeta(\"Mars\", 2)\nprint(marte.nume, marte.luni)",
       "output": "Mars 2",
       "options": ["self.luni = luni", "luni = luni", "luni = self.luni", "self = luni"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "013245"]
     },
     {
       "id": "in-bad-4c282b",
@@ -216,7 +226,8 @@
         "class Nava:\n    def __init__(self, echipaj):\n        echipaj = echipaj\n\nsperanta = Nava(6)\nprint(speranta.echipaj)",
         "class Nava:\n    def __init__(self, echipaj):\n        self.echipaj = echipaj\n\nsperanta = Nava()\nprint(speranta.echipaj)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "in-which-861291",
@@ -228,7 +239,8 @@
         "class Cutie:\n    def __init__(self, marime):\n        marime = marime\n\ncutie = Cutie(45)\nprint(cutie.marime)",
         "class Cutie:\n    def __init__(self, marime):\n        self.marime = marime\n\ncutie = Cutie()\nprint(cutie.marime)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "in-which-6b924b",
@@ -240,7 +252,8 @@
         "class Robot:\n    def __init__(self, nume):\n        nume = nume\n\nprimul = Robot(\"Bip\")\nprint(primul.nume)",
         "class Robot:\n    def __init__(self, nume):\n        self.nume = nume\n\nprimul = Robot()\nprint(primul.nume)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "in-input-695799",

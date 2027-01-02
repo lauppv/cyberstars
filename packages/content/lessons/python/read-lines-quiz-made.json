@@ -91,21 +91,24 @@
       "text": "What does this print?",
       "code": "with open(\"log.txt\", \"w\") as f:\n    f.write(\"boot\\nerror\\nstop\\n\")\nwith open(\"log.txt\") as f:\n    for number, line in enumerate(f, start=1):\n        if \"error\" in line:\n            print(number, line.strip())",
       "options": ["2 error", "1 error", "error 2", "error"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rl-where-eb79cf",
       "text": "What does this print?",
       "code": "with open(\"planets.txt\", \"w\") as f:\n    f.write(\"Venus\\nEarth\\nMars\\n\")\nwith open(\"planets.txt\") as f:\n    for number, line in enumerate(f, start=0):\n        if \"Mars\" in line:\n            print(number, line.strip())",
       "options": ["2 Mars", "3 Mars", "Mars 2", "Mars"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rl-where-15c5b3",
       "text": "What does this print?",
       "code": "with open(\"steps.txt\", \"w\") as f:\n    f.write(\"wake\\neat\\nsave\\nlaunch\\n\")\nwith open(\"steps.txt\") as f:\n    for number, line in enumerate(f, start=1):\n        if \"save\" in line:\n            print(number, line.strip())",
       "options": ["3 save", "2 save", "save 3", "save"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rl-pairs-55428d",
@@ -134,7 +137,8 @@
       "code": "with open(\"crew.txt\", \"w\") as f:\n    f.write(\"Ken\\nAda\\n\")\nwith open(\"crew.txt\") as f:\n    for line in ___:\n        print(line.strip())",
       "output": "Ken\nAda",
       "options": ["f", "f.read()", "f.readline()", "\"crew.txt\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rl-gap-ce0338",
@@ -142,7 +146,8 @@
       "code": "with open(\"menu.txt\", \"w\") as f:\n    f.write(\"milk\\nbread\\n\")\nwith open(\"menu.txt\") as f:\n    for line in ___:\n        print(line.strip().upper())",
       "output": "MILK\nBREAD",
       "options": ["f", "f.read()", "f.readline()", "\"menu.txt\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rl-gap-f75d14",
@@ -150,7 +155,8 @@
       "code": "with open(\"rooms.txt\", \"w\") as f:\n    f.write(\"dock\\nlab\\n\")\nwith open(\"rooms.txt\") as f:\n    for line in ___:\n        print(line.strip(), \"ok\")",
       "output": "dock ok\nlab ok",
       "options": ["f", "f.read()", "f.readline()", "\"rooms.txt\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rl-gap-line-61f3b6",
@@ -163,7 +169,8 @@
         "name = line.split()",
         "points, name = line.split()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rl-gap-line-a60847",
@@ -176,7 +183,8 @@
         "name = line.split()",
         "count, name = line.split()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rl-gap-line-c460a2",
@@ -189,7 +197,8 @@
         "name = line.split()",
         "seats, name = line.split()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rl-bad-e2a097",

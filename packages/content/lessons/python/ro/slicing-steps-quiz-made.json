@@ -238,7 +238,8 @@
         "coada = numere[-2]",
         "coada = numere[2:]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ss-gap-tail-ead271",
@@ -251,7 +252,8 @@
         "ultimul = echipaj[-2]",
         "ultimul = echipaj[2:]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ss-gap-tail-a1a3fb",
@@ -264,7 +266,8 @@
         "final = scoruri[-2]",
         "final = scoruri[2:]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     }
   ]
 }

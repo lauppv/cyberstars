@@ -126,7 +126,8 @@
       "code": "class Person:\n    def hello(self):\n        return \"hello\"\n\nclass Pilot(___):\n    pass\n\nprint(Pilot().hello())",
       "output": "hello",
       "options": ["Person", "Pilot", "person", "self"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "043125"]
     },
     {
       "id": "ih-gap-23948a",
@@ -134,7 +135,8 @@
       "code": "class Animal:\n    def eat(self):\n        return \"eats\"\n\nclass Cat(___):\n    pass\n\nprint(Cat().eat())",
       "output": "eats",
       "options": ["Animal", "Cat", "animal", "self"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "043125"]
     },
     {
       "id": "ih-gap-9c88be",
@@ -142,7 +144,8 @@
       "code": "class Tool:\n    def cut(self):\n        return \"works\"\n\nclass Saw(___):\n    pass\n\nprint(Saw().cut())",
       "output": "works",
       "options": ["Tool", "Saw", "tool", "self"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "043125"]
     },
     {
       "id": "ih-gap-line-8be921",

@@ -11,7 +11,8 @@
         "Lada(unelte, 10)",
         "unelte 10"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "da-show-811e9b",
@@ -23,7 +24,8 @@
         "Nava(Fulger, True)",
         "Fulger True"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "da-show-29ce9b",
@@ -35,7 +37,8 @@
         "Camera(20, 1)",
         "20 1"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "da-show-f3d2e1",
@@ -47,7 +50,8 @@
         "Elev(Mia, 6)",
         "Mia 6"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "da-sorted-53cecf",
@@ -133,7 +137,8 @@
       "code": "from dataclasses import dataclass\n\n@___\nclass Planeta:\n    nume: str\n    luni: int\n\nprint(Planeta(\"Terra\", 1).luni)",
       "output": "1",
       "options": ["dataclass", "dataclasses", "class", "planeta"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "da-gap-6c1a23",
@@ -141,7 +146,8 @@
       "code": "from dataclasses import dataclass\n\n@___\nclass Carte:\n    nume: str\n    pagini: int\n\nprint(Carte(\"Dune\", 412).pagini)",
       "output": "412",
       "options": ["dataclass", "dataclasses", "class", "carte"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "da-gap-14ce61",
@@ -149,7 +155,8 @@
       "code": "from dataclasses import dataclass\n\n@___\nclass Nava:\n    nume: str\n    viteza: int\n\nprint(Nava(\"Speranta\", 12).viteza)",
       "output": "12",
       "options": ["dataclass", "dataclasses", "class", "nava"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "da-gap-line-d47f62",
@@ -157,7 +164,8 @@
       "code": "from dataclasses import dataclass\n\n@dataclass\nclass Lada:\n    eticheta: str\n    ___\n\nprint(Lada(\"mancare\").greutate, Lada(\"mancare\", 40).greutate)",
       "output": "10 40",
       "options": ["greutate: int = 10", "greutate: int", "greutate = 10", "self.greutate = 10"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "da-gap-line-26dd52",
@@ -165,7 +173,8 @@
       "code": "from dataclasses import dataclass\n\n@dataclass\nclass Lampa:\n    culoare: str\n    ___\n\nprint(Lampa(\"rosie\").lumina, Lampa(\"rosie\", 8).lumina)",
       "output": "5 8",
       "options": ["lumina: int = 5", "lumina: int", "lumina = 5", "self.lumina = 5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "da-gap-line-69f0e1",
@@ -173,7 +182,8 @@
       "code": "from dataclasses import dataclass\n\n@dataclass\nclass Elev:\n    nume: str\n    ___\n\nprint(Elev(\"Kai\").puncte, Elev(\"Kai\", 70).puncte)",
       "output": "0 70",
       "options": ["puncte: int = 0", "puncte: int", "puncte = 0", "self.puncte = 0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "da-error-92db3f",
@@ -252,7 +262,8 @@
         "from dataclasses import dataclass\n\n@dataclass\nclass Elev:\n    nume: str\n    puncte: int\n\nprint(\"Ada\", 90)",
         "from dataclasses import dataclass\n\n@dataclass\nclass Elev:\n    nume: str\n    puncte: int\n\nprint(Elev)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "da-which-c61f41",
@@ -264,7 +275,8 @@
         "from dataclasses import dataclass\n\n@dataclass\nclass Punct:\n    x: int\n    y: int\n\nprint(3, 8)",
         "from dataclasses import dataclass\n\n@dataclass\nclass Punct:\n    x: int\n    y: int\n\nprint(Punct)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     }
   ]
 }
