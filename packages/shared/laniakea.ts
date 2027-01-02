@@ -199,7 +199,7 @@ export interface QuizAnswerResult extends QuizAnswer {
 }
 
 // A question of the recap, with the planet it is about.
-export type RecapQuestion = QuizQuestion & { planet: string };
+type RecapQuestion = QuizQuestion & { planet: string };
 
 export interface RecapView {
   // Names this test, so an answer meant for an earlier one is told apart.
