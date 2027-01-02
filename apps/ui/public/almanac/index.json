@@ -2402,5 +2402,22 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
+  },
+  {
+    "slug": "firefox-from-netscape-to-a-community",
+    "cat": "oss",
+    "year": "1998",
+    "title": "Firefox: how Netscape's open code led to a community browser",
+    "excerpt": "Netscape gave away its browser code in 1998. Six years later, fans paid for a newspaper ad about Firefox.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/firefox-window-2026.webp",
+      "alt": "A 2026 version of Firefox showing the Wikipedia article about Firefox",
+      "credit": "Mozilla and Wikimedia contributors",
+      "source": "https://commons.wikimedia.org/wiki/File:Firefox_157.0_opening_Wikipedia_article_on_Linux_screenshot.png",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "focus": "50% 0%"
+    }
   }
 ]

@@ -1,0 +1,18 @@
+{
+  "slug": "firefox-from-netscape-to-a-community",
+  "cat": "oss",
+  "year": "1998",
+  "title": "Firefox: de la codul deschis de Netscape la un browser al comunității",
+  "excerpt": "Netscape a dat codul browserului său în 1998. După șase ani, fanii au plătit o reclamă în ziar despre Firefox.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/firefox-window-2026.webp",
+    "alt": "O versiune Firefox din 2026 care arată articolul de pe Wikipedia despre Firefox",
+    "credit": "Mozilla and Wikimedia contributors",
+    "source": "https://commons.wikimedia.org/wiki/File:Firefox_157.0_opening_Wikipedia_article_on_Linux_screenshot.png",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": "50% 0%"
+  },
+  "fullText": "În decembrie 2004, ziarul The New York Times a tipărit o reclamă neobișnuită. Era plină de nume, mii de nume. Acei oameni dăduseră bani ca lumea să afle de un browser web gratuit numit Firefox.\n\nPovestea începe în anii '90, cu o firmă numită Netscape. Browserul ei era foarte popular. Apoi Microsoft a pus propriul browser, Internet Explorer, în Windows, iar Netscape a pierdut teren.\n\nÎn ianuarie 1998, Netscape a luat o decizie surprinzătoare. Urma să facă browserul gratuit. Urma să publice și codul sursă. Acesta este textul pe care programatorii îl scriu ca să construiască un program. Pe 31 martie 1998, codul a apărut pe internet. Proiectul din jurul lui s-a numit Mozilla. Acesta era un vechi nume de cod al browserului Netscape.\n\nLa început nu a mers bine. Unele părți din cod erau ale altor firme și nu puteau fi publicate. Restul era greu de lucrat. Așa că echipa a hotărât să scrie browserul din nou, de la zero. Asta a durat ani. Mozilla 1.0 a apărut în 2002, dar până atunci Internet Explorer domina webul.\n\nUnii oameni din comunitate voiau ceva mai mic. Programul Mozilla avea într-un singur pachet mare un browser, e-mail și alte unelte. Ei au păstrat doar browserul și l-au făcut rapid. Prima versiune de test a apărut în 2002 sub numele Phoenix, ca pasărea care renaște din cenușă.\n\nNumele nu a rezistat. O firmă numită Phoenix avea deja un produs asemănător, așa că browserul a devenit Firebird. Dar exista și o bază de date numită Firebird. Așa că numele s-a schimbat încă o dată, în Firefox.\n\nFirefox este gratuit și oricine îi poate citi codul. În 2003, Mozilla a primit propria fundație, adică o organizație care nu urmărește profitul. Pe 9 noiembrie 2004 a apărut Firefox 1.0. Fanii nu l-au doar descărcat. Le-au povestit prietenilor despre el și au strâns bani pentru ziar.\n\nCu șase ani înainte, Netscape își deschisese codul pentru că pierdea. Netscape a pierdut lupta, dar proiectul pornit de ea nu a murit. În acea zi de decembrie, unii fani puteau să deschidă ziarul și să își găsească numele."
+}

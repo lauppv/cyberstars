@@ -2402,5 +2402,22 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
+  },
+  {
+    "slug": "firefox-from-netscape-to-a-community",
+    "cat": "oss",
+    "year": "1998",
+    "title": "Firefox: de la codul deschis de Netscape la un browser al comunității",
+    "excerpt": "Netscape a dat codul browserului său în 1998. După șase ani, fanii au plătit o reclamă în ziar despre Firefox.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/firefox-window-2026.webp",
+      "alt": "O versiune Firefox din 2026 care arată articolul de pe Wikipedia despre Firefox",
+      "credit": "Mozilla and Wikimedia contributors",
+      "source": "https://commons.wikimedia.org/wiki/File:Firefox_157.0_opening_Wikipedia_article_on_Linux_screenshot.png",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "focus": "50% 0%"
+    }
   }
 ]
