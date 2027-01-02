@@ -9,7 +9,6 @@ import {
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight, Megaphone } from 'lucide-react';
-import { NEW_TONE } from '../../constants/newMarks';
 import type { UpdateDTO } from '@cyberstars/shared/updates';
 import { UpdateMark } from './UpdateMark';
 import { updateDay } from './updateDay';
@@ -83,11 +82,6 @@ export function UpdatesCarousel({
                 <Megaphone size={14} strokeWidth={1.75} />
               </span>
               {t('home.updates.title')}
-              {total > 0 && (
-                <span className={`text-[10px] font-bold px-1.5 py-px rounded ${NEW_TONE}`}>
-                  {t('common.new')}
-                </span>
-              )}
             </h3>
             {total > 1 && (
               <div className="flex items-center gap-1 flex-shrink-0">
