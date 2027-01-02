@@ -69,9 +69,22 @@ export function rankOf(owned: number): { rank: Rank; next: { rank: Rank; left: n
 // each. It ends as soon as QUIZ_OUT answers are wrong, since it can no longer
 // reach QUIZ_PASS right ones; otherwise every question is asked.
 export const QUIZ_LENGTH = 10;
-export const QUIZ_PASS = 6;
-export const QUIZ_OUT = QUIZ_LENGTH - QUIZ_PASS + 1;
 export const QUIZ_OPTIONS = 4;
+
+// The rule comes from a test's own length, so a test drawn when tests were
+// longer still ends as it began: three fifths of its questions pass it, rounded
+// up (4 of 6, 6 of 10), and it is out once that can no longer be reached (3
+// wrong of 6, 5 of 10).
+export function quizPass(length: number): number {
+  return Math.ceil((length * 3) / 5);
+}
+
+export function quizOut(length: number): number {
+  return length - quizPass(length) + 1;
+}
+
+export const QUIZ_PASS = quizPass(QUIZ_LENGTH);
+export const QUIZ_OUT = quizOut(QUIZ_LENGTH);
 
 // A test takes at most QUIZ_SAME_TEXT questions with the same text, when its
 // planet's pool lets it. So a pool holds no text on more than that share of
